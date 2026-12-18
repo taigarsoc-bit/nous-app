@@ -17,6 +17,7 @@ describe("creierul", () => {
     assert.ok(lenses.includes("identitate"));
     const said = talk(reading.findings, "");
     assert.match(said, /Împreună:/);
+    assert.match(said, /Studiu,/);
     assert.match(said, /Nu exagera:/);
     assert.match(said, /Apărare:/);
     assert.match(said, /Experții spun|vecinii au semnat|Ultima șansă|nu ești cu noi/i);
@@ -64,5 +65,33 @@ describe("creierul", () => {
 
   it("salut scurt nu e o analiză", () => {
     assert.equal(consult("salut", "").kind, "intro");
+  });
+
+  it("piciorul în ușă vine cu Freedman, nu cu o poveste", () => {
+    const reading = consult("", "Semnează întâi petiția mică pentru șoferi. După aceea acceptă panoul mare în grădină.");
+    assert.equal(reading.kind, "answer");
+    if (reading.kind !== "answer") return;
+    assert.ok(reading.findings.some((item) => item.entry.id === "usa-in-usa"));
+    const said = talk(reading.findings, "");
+    assert.match(said, /Freedman/);
+    assert.match(said, /76/);
+    assert.match(said, /16,7/);
+  });
+
+  it("apelul la frică citează meta-analiza, nu un comutator", () => {
+    const reading = consult("", "Dacă nu acționezi, pericolul te ajunge. Ți-e frică și nu ai nicio cale.");
+    assert.equal(reading.kind, "answer");
+    if (reading.kind !== "answer") return;
+    const said = talk(reading.findings, "");
+    assert.match(said, /Tannenbaum|0,29|Brady/);
+  });
+
+  it("fiecare lentilă care prinde are un protocol", () => {
+    const reading = consult("", speech);
+    assert.equal(reading.kind, "answer");
+    if (reading.kind !== "answer") return;
+    for (const item of reading.findings) {
+      assert.ok(item.entry.protocols && item.entry.protocols.length > 0, item.entry.id);
+    }
   });
 });

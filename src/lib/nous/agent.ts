@@ -317,7 +317,7 @@ const desks: Array<{
     name: "Frica",
     angle: "saliență, amenințare, indignare",
     cues: ["frica", "teama", "amenint", "pericol", "groaza", "panica", "indign", "furie", "ura "],
-    entries: ["deturnare-amigdala", "salienta", "negativitate", "amplificare-vizuala"],
+    entries: ["apel-frica", "deturnare-amigdala", "salienta", "negativitate", "amplificare-vizuala"],
     miss: "Nicio amenințare explicită.",
   },
   {
@@ -333,7 +333,7 @@ const desks: Array<{
     name: "Angajament",
     angle: "da mic, consistență, semnătură",
     cues: ["de acord", "scrieti", "scrie 10", "scrie da", "semneaza", "semnat", "petiti", "consecvent"],
-    entries: ["consistenta", "angajament-prealabil", "disonanta"],
+    entries: ["usa-in-usa", "usa-in-fata", "minge-joasa", "consistenta", "angajament-prealabil", "disonanta"],
     miss: "Niciun da public sau semnătură.",
   },
   {
@@ -365,7 +365,7 @@ const desks: Array<{
     name: "Identitate",
     angle: "noi/ei, morală, apartenență",
     cues: ["impotriva", "tradator", "echipa", "identitat", "valorile", "moral", "ai nostri", "dusman"],
-    entries: ["identitate-sociala", "ratiune-identitara", "fundamente-morale"],
+    entries: ["identitate-sociala", "polarizare-grup", "consens-fals", "ratiune-identitara", "fundamente-morale"],
     miss: "Niciun noi-contra-ei.",
   },
   {
@@ -391,6 +391,22 @@ const desks: Array<{
     cues: ["optiun", "cadru", "ancora", "risc", "meniu", "implicit", "alegerea"],
     entries: ["incadrare", "ancorare", "prospect", "meniu-algoritmic", "arhitectura-alegerii"],
     miss: "Niciun cadru sau ancoră.",
+  },
+  {
+    id: "reciprocitate",
+    name: "Reciprocitate",
+    angle: "dar mic, datorie, concesie",
+    cues: ["cadou", "gratis", "iti dau", "ti-am dat", "ti am dat", "dator", "reciproc", "nesolicitat"],
+    entries: ["reciprocitate", "usa-in-fata"],
+    miss: "Niciun dar și nicio concesie.",
+  },
+  {
+    id: "reactanta",
+    name: "Reactanță",
+    angle: "interzis, libertate luată",
+    cues: ["interzis", "nu ai voie", "ti se ia", "obligatoriu sa", "nu ai dreptul"],
+    entries: ["reactanta", "scarcitate"],
+    miss: "Nicio libertate luată.",
   },
 ];
 
@@ -425,6 +441,16 @@ const laws: Array<{ keys: string[]; id: string }> = [
   { keys: ["ellul", "mit colectiv", "propaganda moderna"], id: "ellul" },
   { keys: ["hare", "psihopat", "snakes in suits", "pcl"], id: "hare" },
   { keys: ["loftus", "amintiri false", "memorie falsa"], id: "protocol-loftus" },
+  { keys: ["freedman", "fraser", "foot in the door", "picior in usa", "petitie mica"], id: "usa-in-usa" },
+  { keys: ["door in the face", "usa in fata", "usi in fata"], id: "usa-in-fata" },
+  { keys: ["low ball", "low-ball", "minge joasa"], id: "minge-joasa" },
+  { keys: ["tannenbaum", "apel la frica", "fear appeal"], id: "apel-frica" },
+  { keys: ["paulhus", "triada intunecata", "dark triad", "machiavel"], id: "triada-intunecata" },
+  { keys: ["friestad", "persuasion knowledge"], id: "cunoastere-persuasiunii" },
+  { keys: ["polarizare de grup", "group polarization"], id: "polarizare-grup" },
+  { keys: ["a treia persoana", "third person", "davison"], id: "a-treia-persoana" },
+  { keys: ["consens fals", "false consensus"], id: "consens-fals" },
+  { keys: ["adancime explicativa", "rozenblit", "iluzia adancimii"], id: "adancime-explicativa" },
 ];
 
 function namedFindings(body: string): Finding[] {
@@ -522,6 +548,8 @@ const said: Record<string, string> = {
   Milgram: "Cineva cu halat a zis. Oameni obișnuiți au continuat. Autoritatea mută responsabilitatea.",
   Cialdini: "Șapte pârghii. Reciprocitate, angajament, dovadă socială, simpatie, autoritate, raritate, unitate.",
   Loftus: "Îți poți aminti ceva ce nu s-a întâmplat. Întrebarea schimbă amintirea.",
+  Reciprocitate: "Un dar mic deschide o datorie. Da-ul închide contul, nu pentru că vrei lucrul.",
+  Reactanță: "Ți se ia o libertate. Vrei exact lucrul interzis, uneori doar pentru că e interzis.",
   Kahneman: "Sistemul rapid decide. Cel lent justifică. Ancora, cadrul, disponibilitatea.",
 };
 
@@ -565,6 +593,9 @@ const stacks: Array<{ a: string; b: string; line: string }> = [
   { a: "autoritate", b: "pierdere", line: "Specialistul spune că e ultima șansă. Eticheta grăbește." },
   { a: "angajament", b: "identitate", line: "Ai spus da în fața alor tăi. Să te răzgândești înseamnă să ieși din noi." },
   { a: "atentie", b: "memorie", line: "Golul te ține până la capăt, repetiția face finalul să pară cunoscut." },
+  { a: "reciprocitate", b: "angajament", line: "Darul deschide. Da-ul mic închide. Datoria și consecvența se țin." },
+  { a: "reactanta", b: "autoritate", line: "Ordinul îți ia o libertate. O parte ascultă. O parte vrea exact lucrul interzis." },
+  { a: "frica", b: "reciprocitate", line: "Întâi te sperie, apoi îți dă o salvare. Datoria e față de cel care a oprit frica." },
 ];
 
 function stackLine(findings: Finding[]) {
@@ -578,11 +609,20 @@ function stackLine(findings: Finding[]) {
   return lines.slice(0, 2).join(" ");
 }
 
+const statusLabel = { ține: "ține", mort: "nu s-a ținut", mic: "efect mic", contestat: "contestat" } as const;
+
+function studyLine(entry: Entry) {
+  const row = entry.protocols?.find((item) => item.status === "ține") ?? entry.protocols?.[0];
+  if (!row) return "Studiu: fișa nu are încă un protocol cu N. Nu completez eu cifra.";
+  return `Studiu, ${statusLabel[row.status]}: ${row.cite}. ${row.n}. ${clip(row.result, 320)}`;
+}
+
 function readingOf(item: Finding) {
   const quote = clip(item.quote, 90);
   return [
     `• „${quote}”`,
     `  ${voiceOf(item.agent, item.entry)}`,
+    `  ${studyLine(item.entry)}`,
     `  Recunoști: ${firstLine(item.entry.recognize)}`,
     `  Nu exagera: ${firstLine(item.entry.limits)}`,
   ].join("\n");
@@ -621,16 +661,15 @@ function findingFor(message: string, findings: Finding[]) {
 }
 
 function explain(hit: Finding) {
-  const protocol = hit.entry.protocols?.[0];
   return [
     hit.entry.title,
     `„${clip(hit.quote, 160)}”`,
     voiceOf(hit.agent, hit.entry),
+    studyLine(hit.entry),
     `Mecanism: ${firstLine(hit.entry.mechanism)}`,
     `Dovadă: ${firstLine(hit.entry.evidence)}`,
     `Limită: ${firstLine(hit.entry.limits)}`,
     `Apărare: ${firstLine(hit.entry.design)}`,
-    protocol ? `Protocol: ${protocol.cite} — ${protocol.status}. ${firstLine(protocol.result)}` : "",
     `Refuz: ${firstLine(hit.entry.refuse)}`,
   ]
     .filter(Boolean)

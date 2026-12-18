@@ -12,6 +12,8 @@ import { part10 } from "@/lib/nous/data/part10";
 import { part11 } from "@/lib/nous/data/part11";
 import { part12 } from "@/lib/nous/data/part12";
 import { part13 } from "@/lib/nous/data/part13";
+import { part14 } from "@/lib/nous/data/part14";
+import { researchById } from "@/lib/nous/research";
 
 export const nodes: { id: NodeId; label: string; role: string; x: number; y: number }[] = [
   { id: "pfc", label: "Prefrontal", role: "Control", x: 50, y: 12 },
@@ -32,7 +34,15 @@ export const domainLabel: Record<Entry["domain"], string> = {
   protocol: "Protocol",
 };
 
-export const entries: Entry[] = [
+function attachResearch(list: Entry[]): Entry[] {
+  return list.map((entry) => {
+    const extra = researchById[entry.id];
+    if (!extra?.length) return entry;
+    return { ...entry, protocols: [...(entry.protocols ?? []), ...extra] };
+  });
+}
+
+export const entries: Entry[] = attachResearch([
   ...part1,
   ...part2,
   ...part3,
@@ -46,7 +56,8 @@ export const entries: Entry[] = [
   ...part11,
   ...part12,
   ...part13,
-];
+  ...part14,
+]);
 
 export const entryById = new Map(entries.map((item) => [item.id, item]));
 
@@ -132,6 +143,17 @@ export const trails: Trail[] = [
       { kind: "lab", id: "gol" },
       { kind: "entry", id: "inca-unul" },
       { kind: "lab", id: "inca-unul" },
+    ],
+  },
+  {
+    id: "complianta",
+    title: "Trei cereri, cu N",
+    blurb: "Da-ul mic, refuzul mare, frica cu interval.",
+    steps: [
+      { kind: "entry", id: "usa-in-usa" },
+      { kind: "entry", id: "usa-in-fata" },
+      { kind: "entry", id: "apel-frica" },
+      { kind: "entry", id: "norme-dovada" },
     ],
   },
   {
