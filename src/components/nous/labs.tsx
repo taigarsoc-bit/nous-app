@@ -30,6 +30,16 @@ export function Labs({
   lab?: LabId;
   go: (next: NousSearch) => void;
 }) {
+  const [query, setQuery] = useState("");
+  const needle = query
+    .trim()
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "");
+  const list = catalog.filter((item) => {
+    if (!needle) return true;
+    return `${item.title} ${item.source} ${item.blurb}`.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").includes(needle);
+  });
   if (!lab) {
     return (
       <div className="mx-auto flex max-w-3xl flex-col gap-4">
@@ -41,8 +51,15 @@ export function Labs({
             aproape toate, diferențe între grupuri, nu sentințe despre un om.
           </p>
         </header>
+        <input
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder="Caută: Asch, ancoră, Stroop"
+          className="min-h-11 w-full rounded-lg border border-line bg-surface px-4 text-base text-fg outline-none placeholder:text-subtle"
+        />
+        {list.length === 0 && <p className="text-sm text-muted">Nicio probă pentru „{query.trim()}”.</p>}
         <div className="grid gap-3">
-          {catalog.map((item) => (
+          {list.map((item) => (
             <a
               key={item.id}
               href={`?view=lab&lab=${item.id}`}

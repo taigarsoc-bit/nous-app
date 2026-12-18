@@ -734,6 +734,32 @@ function asksOf(body: string) {
   return asks;
 }
 
+export type LineKind = "fapt" | "cerere" | "presiune" | "spus";
+
+export type LineMark = { text: string; kind: LineKind; note: string };
+
+export function markSpeech(text: string): LineMark[] {
+  const body = contentOf(plainBody(text));
+  return sentencesOf(body)
+    .slice(0, 14)
+    .map((sentence) => {
+      const folded = fold(sentence);
+      if (/scrieti|comentati|de acord/.test(folded)) {
+        return { text: sentence, kind: "cerere" as const, note: "Da mic, în public. Nu hotărăște." };
+      }
+      if (/\bdati\b|le cer|semnati|semneaza|distribui/.test(folded)) {
+        return { text: sentence, kind: "cerere" as const, note: "Cererea către cine poate face lucrul." };
+      }
+      if (/\d/.test(sentence) || /lege|impozit|taxa|martie/.test(folded)) {
+        return { text: sentence, kind: "fapt" as const, note: "Se poate verifica." };
+      }
+      if (/ultima|urgent|toti au|daca nu |interzis|tradator|dusman/.test(folded)) {
+        return { text: sentence, kind: "presiune" as const, note: "Împinge înainte de fapt." };
+      }
+      return { text: sentence, kind: "spus" as const, note: "Se spune. Nu cere." };
+    });
+}
+
 function spokenCut(body: string) {
   const sentences = sentencesOf(body);
   const drop = /scrieti|comentati|de acord/;
@@ -810,6 +836,7 @@ function gradeDraft(text: string, findings: Finding[], task: string) {
           .map((item) => voiceOf(item.agent, item.entry))
           .join(" ")}`;
   const cut = spokenCut(body);
+  const marks = markSpeech(body).filter((item) => item.kind !== "spus").slice(0, 8);
   return [
     `${score} din 10. ${where}.`,
     cerereLine,
@@ -817,9 +844,12 @@ function gradeDraft(text: string, findings: Finding[], task: string) {
     `Fapte: ${numbers.size === 0 ? "niciun număr." : `${[...numbers].slice(0, 6).join(", ")}.`} ${hasDate ? "E și o dată." : "Nu e o dată."} Cine ascultă poate verifica.`,
     presiuneLine,
     `Canal: ${hook ? "prima frază are un fapt." : "prima frază nu oprește degetul."} ${asks.length > 1 ? "Ultima cere altceva decât prima." : "Se închide pe aceeași cerere."}`,
+    marks.length > 0 ? `Pe fraze:\n${marks.map((item) => `${item.kind === "fapt" ? "Fapt" : item.kind === "cerere" ? "Cerere" : "Presiune"}. „${clip(item.text, 110)}” ${item.note}`).join("\n")}` : "",
     cut ? `De spus, din frazele tale:\n${cut}` : "De spus: nu am găsit frazele cu legea și cu cifra.",
     "Nu am scris o frază nouă. Nota e despre cât de bine se spune, nu un studiu. Spune „mai scurt” sau „scoate pârghiile”.",
-  ].join("\n\n");
+  ]
+    .filter(Boolean)
+    .join("\n\n");
 }
 
 function contentOf(text: string) {

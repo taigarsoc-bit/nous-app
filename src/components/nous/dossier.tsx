@@ -12,14 +12,13 @@ const statusLabel = {
 } as const;
 
 const blocks = [
-  ["mechanism", "Mecanism"],
-  ["substrate", "Substrat"],
-  ["evidence", "Dovadă"],
-  ["signature", "Semnătură"],
   ["recognize", "Cum recunoști"],
+  ["limits", "Limită"],
+  ["mechanism", "Mecanism"],
+  ["evidence", "Dovadă"],
   ["design", "Cum proiectezi cinstit"],
   ["refuse", "Ce nu se face"],
-  ["limits", "Limită"],
+  ["substrate", "Substrat"],
 ] as const;
 
 export function Dossier({
@@ -60,6 +59,7 @@ export function Dossier({
         </Kicker>
         <h1 className="font-display text-2xl leading-tight text-fg md:text-4xl">{entry.title}</h1>
         <p className="nous-read text-lg text-fg">{entry.summary}</p>
+        <p className="border-l-2 border-accent pl-3 text-base text-muted">{entry.signature}</p>
       </header>
       <div className="flex flex-wrap gap-2">
         <Btn variant={saved.includes(entry.id) ? "solid" : "ghost"} onClick={() => toggleSaved(entry.id)}>
@@ -94,7 +94,7 @@ export function Dossier({
             {related.map((item) => (
               <a
                 key={item.id}
-                href={`?view=creier&id=${item.id}`}
+                href={`?view=${back}&id=${item.id}`}
                 className="flex min-h-11 items-center rounded-sm border border-line px-3 text-left text-sm"
               >
                 {item.title}

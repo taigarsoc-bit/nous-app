@@ -52,8 +52,9 @@ export function Caiet({ ready }: { go: (next: NousSearch) => void; ready: boolea
               if (!entry) return null;
               return (
                 <div key={id} className="flex items-center gap-2 rounded-lg border border-line px-3">
-                  <a href={`?view=caiet&id=${id}`} className="flex min-h-11 flex-1 items-center text-left text-sm">
-                    {entry.title}
+                  <a href={`?view=caiet&id=${id}`} className="flex min-h-11 flex-1 flex-col justify-center py-2 text-left">
+                    <span className="text-sm">{entry.title}</span>
+                    <span className="text-xs text-subtle">{entry.kicker}</span>
                   </a>
                   <Btn variant="quiet" onClick={() => toggleSaved(id)}>
                     Scoate
@@ -77,6 +78,9 @@ export function Caiet({ ready }: { go: (next: NousSearch) => void; ready: boolea
                 </a>
               )}
               <p className="nous-read text-sm">{note.body}</p>
+              <p className="mt-2 font-mono text-xs text-subtle">
+                {new Date(note.at).toLocaleString("ro-RO", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
+              </p>
               <Btn className="mt-3" variant="quiet" onClick={() => removeNote(note.id)}>
                 Șterge
               </Btn>

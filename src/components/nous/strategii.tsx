@@ -1,9 +1,22 @@
 import { entries } from "@/lib/nous/catalog";
 import type { NousSearch } from "@/lib/nous/types";
 import { Kicker, Panel } from "@/components/nous/ui";
+import { useMemo, useState } from "react";
+
+function fold(value: string) {
+  return value.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+}
 
 export function Strategii(_props: { go: (next: NousSearch) => void }) {
-  const list = entries.filter((entry) => entry.domain === "strategie");
+  const [query, setQuery] = useState("");
+  const list = useMemo(() => {
+    const needle = fold(query.trim());
+    return entries.filter((entry) => {
+      if (entry.domain !== "strategie") return false;
+      if (!needle) return true;
+      return fold([entry.title, entry.kicker, entry.summary, entry.signature, entry.tags.join(" ")].join(" ")).includes(needle);
+    });
+  }, [query]);
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-4">
       <header>
@@ -14,11 +27,19 @@ export function Strategii(_props: { go: (next: NousSearch) => void }) {
           și unde se oprește. Influența care moare dacă e mărturisită nu e strategie. E o capcană.
         </p>
       </header>
+      <input
+        value={query}
+        onChange={(event) => setQuery(event.target.value)}
+        placeholder="Caută: raritate, normă, angajament"
+        className="min-h-11 w-full rounded-lg border border-line bg-surface px-4 text-base text-fg outline-none placeholder:text-subtle"
+      />
+      {list.length === 0 && <p className="text-sm text-muted">Nicio strategie pentru „{query.trim()}”.</p>}
       {list.map((entry) => (
         <Panel key={entry.id}>
           <Kicker>{entry.kicker}</Kicker>
           <h2 className="mt-2 font-display text-2xl">{entry.title}</h2>
           <p className="nous-read mt-2">{entry.summary}</p>
+          <p className="mt-2 border-l-2 border-line pl-3 text-sm text-muted">{entry.signature}</p>
           <dl className="mt-4 flex flex-col gap-3 text-sm">
             <div>
               <dt className="text-subtle">Recunoști</dt>

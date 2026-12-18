@@ -103,6 +103,9 @@ describe("creierul", () => {
     assert.match(said, /scornicesti/i);
     assert.match(said, /De spus/);
     assert.match(said, /600/);
+    assert.match(said, /Pe fraze/);
+    assert.match(said, /Fapt/);
+    assert.match(said, /Cerere/);
     assert.match(said, /Freedman/);
     const spoken = said.split("De spus, din frazele tale:\n")[1]?.split("\n\n")[0] ?? "";
     assert.match(spoken, /10%/);

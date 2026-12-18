@@ -1,4 +1,4 @@
-import { brainContext, consult, cutNote, deepenReady, endsClean, replyTo, splitJob, talk, type Finding } from "@/lib/nous/agent";
+import { brainContext, consult, cutNote, deepenReady, endsClean, markSpeech, replyTo, splitJob, talk, type Finding, type LineKind } from "@/lib/nous/agent";
 import { deepenReading } from "@/lib/nous/deepen";
 import { audit, entriesByNode, nodes, trails } from "@/lib/nous/catalog";
 import type { NodeId } from "@/lib/nous/types";
@@ -158,6 +158,8 @@ export function Creier({ nodeId }: { initialQ?: string; initialText?: string; in
 
   const words = draft.trim().split(/\s+/).filter(Boolean).length;
   const tail = draft.trim().slice(-80);
+  const marks = useMemo(() => (draft.trim().length > 40 ? markSpeech(draft) : []), [draft]);
+  const kindLabel: Record<LineKind, string> = { fapt: "Fapt", cerere: "Cerere", presiune: "Presiune", spus: "Spus" };
   const bubbles: Turn[] =
     log.length > 0
       ? log
@@ -222,6 +224,19 @@ export function Creier({ nodeId }: { initialQ?: string; initialText?: string; in
             {words} de cuvinte. Se termină cu: „{tail}”
             {endsClean(draft) ? "" : ". Nu are punct la final."}
           </p>
+        )}
+        {marks.length > 0 && (
+          <div className="flex max-h-48 flex-col gap-1 overflow-y-auto">
+            {marks.map((item, index) => (
+              <p key={`${item.kind}-${index}`} className="text-sm text-muted">
+                <span className={item.kind === "presiune" ? "text-signal" : item.kind === "cerere" ? "text-accent" : "text-ok"}>
+                  {kindLabel[item.kind]}
+                </span>
+                {" · "}
+                {item.text}
+              </p>
+            ))}
+          </div>
         )}
         <label className="flex flex-col gap-1">
           <span className="text-sm text-muted">Ce vrei de la text</span>

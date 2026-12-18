@@ -1,7 +1,14 @@
 import { domainLabel, entries } from "@/lib/nous/catalog";
-import type { Domain } from "@/lib/nous/types";
-import { Kicker, Jump } from "@/components/nous/ui";
+import type { Domain, Protocol } from "@/lib/nous/types";
+import { Kicker } from "@/components/nous/ui";
 import { useMemo, useState } from "react";
+
+const statusLabel: Record<Protocol["status"], string> = {
+  ține: "Ține",
+  mort: "Nu s-a ținut",
+  mic: "Efect mic",
+  contestat: "Contestat",
+};
 
 const filters: Array<Domain | "toate"> = ["toate", "protocol", "creier", "individ", "masa", "strategie"];
 
@@ -54,15 +61,27 @@ export function Atlas() {
         ))}
       </div>
       <p className="font-mono text-xs text-subtle tabular-nums">{list.length} rezultate</p>
+      {list.length === 0 && <p className="text-sm text-muted">Nicio fișă pentru „{query.trim()}”.</p>}
       <div className="flex flex-col gap-2">
-        {list.map((entry) => (
-          <Jump
-            key={entry.id}
-            query={{ view: "atlas", id: entry.id }}
-            label={entry.title}
-            className="min-h-12 rounded-lg border border-line bg-surface px-4 text-left text-base"
-          />
-        ))}
+        {list.map((entry) => {
+          const protocol = entry.protocols?.find((item) => item.status === "ține") ?? entry.protocols?.[0];
+          return (
+            <a
+              key={entry.id}
+              href={`?view=atlas&id=${entry.id}`}
+              className="block rounded-lg border border-line bg-surface px-4 py-3 text-left"
+            >
+              <span className="flex items-baseline justify-between gap-3">
+                <span className="font-mono text-xs text-subtle">
+                  {domainLabel[entry.domain]} · {entry.kicker}
+                </span>
+                {protocol && <span className="shrink-0 font-mono text-xs text-accent">{statusLabel[protocol.status]}</span>}
+              </span>
+              <span className="mt-1 block text-base text-fg">{entry.title}</span>
+              <span className="mt-1 block text-sm text-muted">{entry.summary.split(/(?<=[.!?])\s/)[0]}</span>
+            </a>
+          );
+        })}
       </div>
     </div>
   );
