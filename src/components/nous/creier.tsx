@@ -1,15 +1,15 @@
-import { brainContext, consult, replyTo, splitJob, talk } from "@/lib/nous/agent";
+import { brainContext, consult, cutNote, deepenReady, endsClean, replyTo, splitJob, talk, type Finding } from "@/lib/nous/agent";
 import { deepenReading } from "@/lib/nous/deepen";
 import { audit, entriesByNode, nodes, trails } from "@/lib/nous/catalog";
 import type { NodeId } from "@/lib/nous/types";
 import { Connectome } from "@/components/nous/connectome";
 import { Jump, Kicker, Panel } from "@/components/nous/ui";
-import { useEffect, useRef, useState, useMemo, type FormEvent } from "react";
+import { useEffect, useRef, useState, useMemo } from "react";
 
 type Turn = { role: "user" | "agent"; text: string };
 
-const LOG_KEY = "nous-chat-log";
-const TEXT_KEY = "nous-working-text";
+const LOG_KEY = "nous-chat-v2";
+const TEXT_KEY = "nous-draft-v2";
 
 function loadLog(): Turn[] {
   if (typeof window === "undefined") return [];
@@ -54,69 +54,81 @@ function saveText(value: string) {
   }
 }
 
-export function Creier({
-  initialQ,
-  initialText,
-  initialMessage,
-  nodeId,
-}: {
-  initialQ?: string;
-  initialText?: string;
-  initialMessage?: string;
-  nodeId?: string;
-}) {
-  const node: NodeId | undefined = nodes.some((item) => item.id === nodeId)
-    ? (nodeId as NodeId)
-    : undefined;
+function separate(draft: string, ask: string) {
+  const pasted = draft.trim();
+  const asked = ask.trim();
+  const job = splitJob(pasted);
+  if (asked) return { task: asked, speech: (job.draft || pasted).trim() };
+  if (job.draft) return { task: job.task, speech: job.draft.trim() };
+  return { task: "", speech: pasted };
+}
+
+export function Creier({ nodeId }: { initialQ?: string; initialText?: string; initialMessage?: string; nodeId?: string }) {
+  const node: NodeId | undefined = nodes.some((item) => item.id === nodeId) ? (nodeId as NodeId) : undefined;
   const nodeMeta = nodes.find((item) => item.id === node);
   const cluster = node ? entriesByNode(node) : [];
   const clusterRef = useRef<HTMLDivElement>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
-  const boxRef = useRef<HTMLTextAreaElement>(null);
-  const textRef = useRef("");
   const logRef = useRef<Turn[]>([]);
-  const booted = useRef(false);
 
   const [log, setLog] = useState<Turn[]>([]);
+  const [draft, setDraft] = useState("");
+  const [ask, setAsk] = useState("");
   const [working, setWorking] = useState("");
   const [deepening, setDeepening] = useState(false);
-  const deepenedFor = useRef("");
 
-  function run(raw: string) {
-    const trimmed = raw.trim();
-    if (!trimmed) return;
+  useEffect(() => {
+    const savedLog = loadLog();
+    logRef.current = savedLog;
+    setLog(savedLog);
+    const saved = loadText();
+    setDraft(saved);
+    if (saved && endsClean(saved)) setWorking(saved);
+  }, []);
+
+  useEffect(() => {
+    if (node) clusterRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, [node]);
+
+  function send() {
+    const { task, speech } = separate(draft, ask);
+    if (!speech && !task) return;
+    const userLine = task ? `${task}\n\n${speech}` : speech;
     const last = [...logRef.current].reverse().find((item) => item.role === "user");
-    if (last?.text === trimmed) return;
+    if (last?.text === userLine) return;
 
-    const job = splitJob(trimmed);
-    const task = job.draft ? job.task : trimmed.length >= 180 ? "" : trimmed;
-    const next = job.draft || (trimmed.length >= 180 ? trimmed : textRef.current);
-    const reading = next.trim().length >= 3 ? consult("", next) : { kind: "idle" as const };
-    const found = reading.kind === "answer" || reading.kind === "guard" ? reading.findings : [];
-    const local = task
-      ? replyTo("", next, task, found)
-      : reading.kind === "guard"
-        ? reading.text
-        : reading.kind === "answer"
-          ? talk(found, "")
-          : reading.kind === "outside"
-            ? reading.text
-            : "Lipește textul întreg, apoi spune ce vrei de la el.";
+    let found: Finding[] = [];
+    let local: string;
+    if (!speech) {
+      local = "Lipește textul în căsuța de sus. Întrebarea stă dedesubt.";
+    } else if (speech.length > 80 && !endsClean(speech)) {
+      local = cutNote(speech);
+    } else if (task) {
+      const reading = consult("", speech);
+      found = reading.kind === "answer" || reading.kind === "guard" ? reading.findings : [];
+      local = reading.kind === "guard" ? reading.text : replyTo("", speech, task, found);
+    } else {
+      const reading = consult("", speech);
+      found = reading.kind === "answer" || reading.kind === "guard" ? reading.findings : [];
+      local =
+        reading.kind === "guard"
+          ? reading.text
+          : reading.kind === "answer"
+            ? talk(found, "")
+            : reading.kind === "outside"
+              ? reading.text
+              : "Lipește textul.";
+    }
 
-    textRef.current = next;
-    setWorking(next);
-    if (next) saveText(next);
-    const nextLog = [...logRef.current, { role: "user" as const, text: trimmed }, { role: "agent" as const, text: local }].slice(-40);
+    if (speech && endsClean(speech)) setWorking(speech);
+    const nextLog = [...logRef.current, { role: "user" as const, text: userLine }, { role: "agent" as const, text: local }].slice(-40);
     logRef.current = nextLog;
     setLog(nextLog);
     saveLog(nextLog);
 
-    if (reading.kind === "guard" || local.startsWith("Nu îți scriu")) return;
-    const question = task || "Ce pârghii sunt în text și ce limită au?";
-    if (question.length < 8) return;
-    deepenedFor.current = trimmed;
+    if (!deepenReady(task, local) || !speech) return;
     setDeepening(true);
-    void deepenReading({ data: { question: question.slice(0, 800), context: brainContext(next, found, local) } })
+    void deepenReading({ data: { question: task.slice(0, 800), context: brainContext(speech, found, local) } })
       .then((result) => {
         if (!result.ok) return;
         const extra = result.text.trim();
@@ -124,7 +136,7 @@ export function Creier({
         const copy = [...logRef.current];
         const idx = copy.length - 1;
         const user = [...copy].reverse().find((item) => item.role === "user");
-        if (user?.text !== trimmed || copy[idx]?.role !== "agent" || !copy[idx].text.startsWith(local.slice(0, 48))) return;
+        if (user?.text !== userLine || copy[idx]?.role !== "agent" || !copy[idx].text.startsWith(local.slice(0, 40))) return;
         copy[idx] = { role: "agent", text: `${local}\n\n${extra}` };
         logRef.current = copy;
         saveLog(copy);
@@ -134,43 +146,27 @@ export function Creier({
       .finally(() => setDeepening(false));
   }
 
-  useEffect(() => {
-    if (booted.current) return;
-    booted.current = true;
-    const savedLog = loadLog();
-    logRef.current = savedLog;
-    setLog(savedLog);
-    textRef.current = initialText || loadText();
-    setWorking(textRef.current);
-    const message = initialMessage?.trim() ?? "";
-    if (message) run(message);
-    if (typeof window !== "undefined" && (window.location.search.includes("m=") || window.location.search.includes("t="))) {
-      const url = new URL(window.location.href);
-      url.searchParams.delete("m");
-      url.searchParams.delete("t");
-      window.history.replaceState({}, "", url.toString());
-    }
-  }, [initialMessage, initialText]);
-
-  useEffect(() => {
-    if (node) clusterRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  }, [node]);
-
   const live = useMemo(
-    () => (working.trim().length >= 3 ? consult("", working) : { kind: "idle" as const }),
+    () => (working.trim().length >= 3 && endsClean(working) ? consult("", working) : { kind: "idle" as const }),
     [working],
   );
   const liveFindings = live.kind === "answer" || live.kind === "guard" ? live.findings : [];
-  const words = working.split(/\s+/).filter(Boolean).length;
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [log]);
 
+  const words = draft.trim().split(/\s+/).filter(Boolean).length;
+  const tail = draft.trim().slice(-80);
   const bubbles: Turn[] =
     log.length > 0
       ? log
-      : [{ role: "agent", text: "Lipește textul întreg și, deasupra, ce vrei de la el. Notă de la 1 la 10, pentru un video, sau scoate pârghiile. Îl țin pe tot." }];
+      : [
+          {
+            role: "agent",
+            text: "Textul stă în căsuța de sus, întrebarea dedesubt. Poți lipi tot, cu 10% și cu ultima frază, și apoi cere nota.",
+          },
+        ];
 
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-6">
@@ -191,7 +187,6 @@ export function Creier({
           </div>
         ))}
         <div ref={bottomRef} />
-        {words > 0 && <p className="text-sm text-subtle">{words} de cuvinte în textul de lucru. Nu se taie.</p>}
         {deepening && <p className="text-sm text-subtle">Mai citesc fișele.</p>}
         {liveFindings.length > 0 && (
           <details>
@@ -207,45 +202,63 @@ export function Creier({
         )}
       </div>
 
-      <form
-        className="sticky bottom-20 z-20 flex flex-col gap-2 bg-bg pb-2 md:bottom-0"
-        onSubmit={(event: FormEvent<HTMLFormElement>) => {
-          event.preventDefault();
-          const raw = boxRef.current?.value ?? "";
-          if (!raw.trim()) return;
-          run(raw);
-          if (boxRef.current) boxRef.current.value = "";
-        }}
-      >
-        <textarea
-          ref={boxRef}
-          rows={6}
-          placeholder="Lipește textul întreg. Deasupra: notă de la 1 la 10, pentru un video."
-          className="min-h-32 w-full rounded-2xl border border-line bg-surface px-4 py-3 text-base text-fg outline-none placeholder:text-subtle"
-        />
-        <div className="flex gap-2">
-          <input
-            type="submit"
-            value="Trimite"
-            className="min-h-12 flex-1 rounded-sm bg-accent text-base font-medium text-accent-fg"
+      <div className="sticky bottom-20 z-20 flex flex-col gap-2 bg-bg pb-2 md:bottom-0">
+        <label className="flex flex-col gap-1">
+          <span className="text-sm text-muted">Textul</span>
+          <textarea
+            value={draft}
+            rows={8}
+            onChange={(event) => {
+              const value = event.target.value;
+              setDraft(value);
+              saveText(value);
+            }}
+            placeholder="Lipește tot textul aici, până la ultima frază."
+            className="min-h-40 w-full rounded-2xl border border-line bg-surface px-4 py-3 text-base text-fg outline-none placeholder:text-subtle"
           />
+        </label>
+        {draft.trim() && (
+          <p className="text-sm text-subtle">
+            {words} de cuvinte. Se termină cu: „{tail}”
+            {endsClean(draft) ? "" : ". Nu are punct la final."}
+          </p>
+        )}
+        <label className="flex flex-col gap-1">
+          <span className="text-sm text-muted">Ce vrei de la text</span>
+          <input
+            value={ask}
+            onChange={(event) => setAsk(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.key === "Enter") {
+                event.preventDefault();
+                send();
+              }
+            }}
+            placeholder="De la 1 la 10, pentru un video pe Facebook"
+            className="min-h-12 w-full rounded-2xl border border-line bg-surface px-4 text-base text-fg outline-none placeholder:text-subtle"
+          />
+        </label>
+        <div className="flex gap-2">
+          <button type="button" onClick={send} className="min-h-12 flex-1 rounded-sm bg-accent text-base font-medium text-accent-fg">
+            Citește
+          </button>
           <button
             type="button"
             onClick={() => {
               logRef.current = [];
-              textRef.current = "";
               setLog([]);
+              setDraft("");
+              setAsk("");
               setWorking("");
               saveLog([]);
               saveText("");
-              deepenedFor.current = "";
             }}
             className="min-h-12 rounded-sm border border-line px-4 text-sm text-muted"
           >
             Șterge
           </button>
         </div>
-      </form>
+      </div>
 
       <details {...(log.length > 0 ? {} : { open: true })}>
         <summary className="min-h-11 cursor-pointer text-sm text-muted">Noduri, audit și trasee</summary>
@@ -279,12 +292,7 @@ export function Creier({
             <p className="mb-2 text-sm font-medium text-fg">Trasee</p>
             <div className="flex flex-col gap-1">
               {trails.map((trail) => (
-                <Jump
-                  key={trail.id}
-                  query={{ view: "trasee", id: trail.id }}
-                  label={trail.title}
-                  className="text-sm text-accent"
-                />
+                <Jump key={trail.id} query={{ view: "trasee", id: trail.id }} label={trail.title} className="text-sm text-accent" />
               ))}
             </div>
           </Panel>

@@ -372,7 +372,7 @@ const desks: Array<{
     id: "atentie",
     name: "Atenție",
     angle: "clip, gol, încă unul",
-    cues: ["clip", "video", "curios", "inca un", "scroll", "zeigarnik", "nu te opri", "gol de"],
+    cues: ["clip", "video", "curios", "inca unul", "scroll", "zeigarnik", "nu te opri", "gol de"],
     entries: ["gol-curiozitate", "zeigarnik", "scroll-infinit", "inca-unul", "kuleshov"],
     miss: "Nicio buclă de atenție.",
   },
@@ -679,6 +679,24 @@ function explain(hit: Finding) {
 const taskCue =
   /nota|notez|\bscor\b|1\s*la\s*10|de la 1|cat de (bun|bine|bn)|pentru un video|vorbesc|lucreaz|rescrie|textul final|scoate pargh|mai scurt/;
 
+export function endsClean(text: string) {
+  return /[.!?…]["”»')\]]?\s*$/.test(text.trim());
+}
+
+export function deepenReady(task: string, local: string) {
+  const folded = fold(task);
+  if (!folded || local.startsWith("Nu îți scriu")) return false;
+  if (/din 10|nu a intrat|textul final|textul are /.test(fold(local))) return false;
+  return /de ce|ce inseamna|explica|mecanism/.test(folded);
+}
+
+export function cutNote(text: string) {
+  const trimmed = text.trim();
+  const words = trimmed.split(/\s+/).filter(Boolean).length;
+  const tail = trimmed.slice(-70);
+  return `Textul are ${words} de cuvinte și se oprește la „${tail}”. Restul nu a intrat. Lipește-l din nou în căsuța de text, până la ultima frază.`;
+}
+
 export function splitJob(message: string): { task: string; draft: string } {
   const text = message.trim();
   if (!text) return { task: "", draft: "" };
@@ -811,7 +829,7 @@ function contentOf(text: string) {
   const contentLines = lines.filter((line) => {
     const folded = fold(line);
     return !(
-      /^(de la \d|cat de bun|da mi|da-mi|textul final|rescrie|pe inteles|explica|vorbesc in fata|sa filez|sa pun|cat de bun e|scoate pargh)/.test(
+      /^(de la \d|cat de (bun|bine|bn)|da mi|da-mi|textul final|rescrie|pe inteles|explica|vorbesc in fata|sa filez|sa pun|scoate pargh)/.test(
         folded,
       ) || folded.length < 12
     );
@@ -866,6 +884,13 @@ export function replyTo(
   const material = (job.draft || text).trim();
   if (!asked) return "Spune-mi: de la 1 la 10, de ce, scoate pârghiile, sau textul final.";
   const folded = fold(asked);
+  if (
+    material.length > 80 &&
+    !endsClean(material) &&
+    /(1\s*la\s*10|de la 1|cat de |video|vorbesc|textul final|nota)/.test(folded)
+  ) {
+    return cutNote(material);
+  }
   const askedLaw = namedFindings(asked)[0];
   if (askedLaw && /(ce e|ce este|explica|cine e|legea|pe inteles|ce zice|parerea)/.test(folded)) {
     return explain({ ...askedLaw, lens: lensFor(askedLaw.entry) });
@@ -918,16 +943,16 @@ export function replyTo(
 }
 
 function finalDraft(text: string, findings: Finding[]) {
-  const body = contentOf(text);
-  if (!body) return "Nu am un text de rescris. Lipește-l sus.";
-  const notes =
-    findings.length > 0
-      ? `\n\n${findings
-          .slice(0, 4)
-          .map((item) => `• „${clip(item.quote, 80)}” — ${voiceOf(item.agent, item.entry)} Apărare: ${firstLine(item.entry.design)}`)
-          .join("\n")}\n\nTu decizi ce rămâne.`
-      : "";
-  return `Textul final:\n\n${body}${notes}\nSpune „scoate pârghiile” dacă vrei varianta fără ele.`;
+  const speech = splitJob(text).draft || text;
+  const body = contentOf(speech);
+  if (!body) return "Nu am un text de rescris. Lipește-l în căsuța de text.";
+  if (!endsClean(body)) return cutNote(body);
+  const notes = findings
+    .filter((item) => item.lens && fold(body).includes(fold(item.quote).slice(0, 24)))
+    .slice(0, 3)
+    .map((item) => `• „${clip(item.quote, 80)}” — ${voiceOf(item.agent, item.entry)}`)
+    .join("\n");
+  return `Textul final:\n\n${body}${notes ? `\n\n${notes}` : ""}\n\nFără fraza cu care ai întrebat.`;
 }
 
 function tagHits(entry: Entry, tokens: string[]) {

@@ -107,7 +107,19 @@ describe("creierul", () => {
     const spoken = said.split("De spus, din frazele tale:\n")[1]?.split("\n\n")[0] ?? "";
     assert.match(spoken, /10%/);
     assert.doesNotMatch(spoken, /scrieți/i);
+    assert.doesNotMatch(said, /Te ține în clip/);
+    assert.doesNotMatch(said, /alegeri americane/);
     assert.ok(spoken.length > 80);
+  });
+
+  it("un text tăiat înainte de punct nu e notat ca discurs", () => {
+    const cut =
+      "cat de bn e textul asta de la 1 la 10 pentur un video sa ogvrbesc pe facebook pentru scornicesti? Impozitul pe casa dumneavoastră a crescut în 2026. Și o să-l plătiți din nou. Dar se poate plăti mai puțin. Legea permite o reducere de 1";
+    const said = replyTo("", "", cut, []);
+    assert.match(said, /nu a intrat/);
+    assert.match(said, /reducere de 1/);
+    assert.doesNotMatch(said, /din 10/);
+    assert.doesNotMatch(said, /Te ține în clip/);
   });
 
   it("fiecare lentilă care prinde are un protocol", () => {
