@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { consult, replyTo, talk } from "./agent.ts";
+import { consult, replyTo, splitJob, talk } from "./agent.ts";
 
 const speech =
   "Ultima șansă. Experții spun că toți vecinii au semnat deja împotriva lor. Dacă nu ești cu noi, pierzi tot.";
@@ -84,6 +84,30 @@ describe("creierul", () => {
     if (reading.kind !== "answer") return;
     const said = talk(reading.findings, "");
     assert.match(said, /Tannenbaum|0,29|Brady/);
+  });
+
+  it("notează textul întreg pentru un video, nu doar primele rânduri", () => {
+    const clip =
+      "cat de bn e textul asta de la 1 la 10 pentur un video sa ogvrbesc pe facebook pentru scornicesti? Impozitul pe casa dumneavoastră a crescut în 2026. Și o să-l plătiți din nou. Dar se poate plăti mai puțin. Legea permite o reducere de 10% pentru cine plătește tot impozitul pe an până pe 31 martie. La casă, la teren și la mașină. Dar reducerea nu vine singură: o votează consiliul local. Acum, până la sfârșitul lunii. Primarul a anunțat că taxele nu cresc în 2027. E un lucru bun și îl spun deschis. Acum le cer primăriei și consiliului local încă un pas: dați reducerea de 10%, cea maximă pe care o permite legea. Pentru un bunic cu un impozit de 600 de lei, înseamnă 60 de lei rămași în buzunar. Nu e o favoare. Sunt banii oamenilor. Dacă sunteți de acord, scrieți «10%». Vă spun eu ce se hotărăște.";
+    const job = splitJob(clip);
+    assert.match(job.task, /1 la 10/);
+    assert.match(job.task, /facebook/i);
+    assert.match(job.draft, /600 de lei/);
+    assert.ok(job.draft.length > 600);
+    const reading = consult("", job.draft);
+    assert.equal(reading.kind, "answer");
+    if (reading.kind !== "answer") return;
+    const said = replyTo("", "", clip, reading.findings);
+    assert.match(said, /[0-9] din 10/);
+    assert.match(said, /Facebook/);
+    assert.match(said, /scornicesti/i);
+    assert.match(said, /De spus/);
+    assert.match(said, /600/);
+    assert.match(said, /Freedman/);
+    const spoken = said.split("De spus, din frazele tale:\n")[1]?.split("\n\n")[0] ?? "";
+    assert.match(spoken, /10%/);
+    assert.doesNotMatch(spoken, /scrieți/i);
+    assert.ok(spoken.length > 80);
   });
 
   it("fiecare lentilă care prinde are un protocol", () => {

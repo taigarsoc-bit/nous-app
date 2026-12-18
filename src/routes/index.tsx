@@ -28,8 +28,8 @@ export const Route = createFileRoute("/")({
     const id = typeof search.id === "string" ? search.id : undefined;
     const lab = labIds.includes(search.lab as LabId) ? (search.lab as LabId) : undefined;
     const q = typeof search.q === "string" ? search.q.slice(0, 800) : undefined;
-    const t = typeof search.t === "string" ? search.t.slice(0, 4000) : undefined;
-    const m = typeof search.m === "string" ? search.m.slice(0, 600) : undefined;
+    const t = typeof search.t === "string" ? search.t.slice(0, 12000) : undefined;
+    const m = typeof search.m === "string" ? search.m.slice(0, 12000) : undefined;
     const c = typeof search.c === "string" ? search.c.slice(0, 2500) : undefined;
     const nod = typeof search.nod === "string" ? search.nod.slice(0, 8) : undefined;
     return { view, id, lab, q, t, m, c, nod };

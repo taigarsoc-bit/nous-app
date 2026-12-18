@@ -676,6 +676,134 @@ function explain(hit: Finding) {
     .join("\n\n");
 }
 
+const taskCue =
+  /nota|notez|\bscor\b|1\s*la\s*10|de la 1|cat de (bun|bine|bn)|pentru un video|vorbesc|lucreaz|rescrie|textul final|scoate pargh|mai scurt/;
+
+export function splitJob(message: string): { task: string; draft: string } {
+  const text = message.trim();
+  if (!text) return { task: "", draft: "" };
+  const blocks = text
+    .split(/\n\s*\n/)
+    .map((item) => item.trim())
+    .filter(Boolean);
+  if (
+    blocks.length >= 2 &&
+    taskCue.test(fold(blocks[0])) &&
+    blocks[0].length <= 500 &&
+    blocks.slice(1).join(" ").length >= 80
+  ) {
+    return { task: blocks[0], draft: blocks.slice(1).join("\n\n") };
+  }
+  const inline = text.match(/^([\s\S]{0,420}?\?)\s+([\s\S]{80,})$/);
+  if (inline && taskCue.test(fold(inline[1]))) return { task: inline[1].trim(), draft: inline[2].trim() };
+  const lines = text
+    .split(/\n/)
+    .map((item) => item.trim())
+    .filter(Boolean);
+  if (lines.length >= 3 && taskCue.test(fold(lines[0])) && lines[0].length <= 400 && lines.slice(1).join(" ").length >= 80) {
+    return { task: lines[0], draft: lines.slice(1).join("\n") };
+  }
+  return { task: text, draft: "" };
+}
+
+function asksOf(body: string) {
+  const folded = fold(body);
+  const asks: string[] = [];
+  if (/scrieti|comentati|lasati un/.test(folded)) asks.push("un comentariu");
+  if (/\bdati\b|le cer|consili/.test(folded)) asks.push("o cerere către consiliu");
+  if (/semnati|semneaza/.test(folded)) asks.push("o semnătură");
+  if (/distribui/.test(folded)) asks.push("o distribuire");
+  return asks;
+}
+
+function spokenCut(body: string) {
+  const sentences = sentencesOf(body);
+  const drop = /scrieti|comentati|de acord/;
+  const keep = /\d|lege|consili|primar|impozit|reduc/;
+  const chosen = sentences.filter((sentence) => keep.test(fold(sentence)) && !drop.test(fold(sentence)));
+  const fallback = sentences.filter((sentence) => !drop.test(fold(sentence)));
+  return (chosen.length >= 2 ? chosen : fallback).slice(0, 6).join(" ");
+}
+
+function plainBody(value: string) {
+  return value
+    .replace(/^\s*\d+\.\s*/gm, "")
+    .replace(/\([^)]{0,90}\)/g, " ")
+    .replace(/[«»„”"]/g, "");
+}
+
+function gradeDraft(text: string, findings: Finding[], task: string) {
+  const body = contentOf(plainBody(text));
+  if (body.length < 40) {
+    return "Lipește textul întreg în același mesaj cu întrebarea. Îl țin pe tot și lucrez pe el, nu pe primele rânduri.";
+  }
+  const foldedTask = fold(task);
+  const video = /video|vorb|reels|live/.test(foldedTask);
+  const face = /facebook|\bfb\b|feed/.test(foldedTask);
+  const place = task.match(/pentru\s+(?!un\b|o\b|video\b|facebook\b)([A-Za-zăâîșțĂÂÎȘȚ][\wăâîșțĂÂÎȘȚ-]*)/i)?.[1];
+  const where = [
+    video && face ? "Video spus pe Facebook" : video ? "Video spus" : face ? "Text pe Facebook" : "Text",
+    place ? `pentru ${place}` : "",
+  ]
+    .filter(Boolean)
+    .join(", ");
+  const words = body.split(/\s+/).filter(Boolean);
+  const sentences = sentencesOf(body);
+  const avg = words.length / Math.max(1, sentences.length);
+  const asks = asksOf(body);
+  const numbers = new Set(body.match(/\d+(?:[.,]\d+)?/g) ?? []);
+  const hasDate = /ianuarie|februarie|martie|aprilie|mai|iunie|iulie|august|septembrie|octombrie|noiembrie|decembrie|\b20\d{2}\b/i.test(body);
+  const comment = /scrieti|comentati/.test(fold(body));
+  const pressure = findings.filter((item) =>
+    ["angajament", "frica", "pierdere", "identitate", "reciprocitate"].includes(item.lens ?? ""),
+  );
+
+  let cerere = 0;
+  if (asks.length === 1 && asks[0] !== "un comentariu") cerere = 2;
+  else if (asks.length === 1 || asks.length === 2) cerere = 1;
+  let vorbire = 0;
+  if (words.length >= 55 && words.length <= 180 && avg <= 24) vorbire = 2;
+  else if (words.length >= 35 && words.length <= 260 && avg <= 32) vorbire = 1;
+  let fapte = 0;
+  if (numbers.size >= 2 && hasDate) fapte = 2;
+  else if (numbers.size >= 1 || hasDate) fapte = 1;
+  let apasare = 2;
+  if (pressure.length >= 3) apasare = 0;
+  else if (pressure.length >= 1 || comment) apasare = 1;
+  const first = sentences[0] ?? "";
+  const hook = /\d|impozit|taxa|lege/.test(fold(first));
+  let canal = 1;
+  if (video || face) canal = (hook ? 1 : 0) + (asks.length <= 1 ? 1 : 0);
+
+  const score = cerere + vorbire + fapte + apasare + canal;
+  const seconds = Math.max(8, Math.round(words.length / 2.2));
+  const cerereLine =
+    asks.length === 0
+      ? "Cerere: nu văd una. Omul se uită și nu știe ce să facă."
+      : asks.length === 1 && asks[0] !== "un comentariu"
+        ? `Cerere: una, ${asks[0]}. Asta se poate spune până la capăt.`
+        : `Cerere: ${asks.join(" și ")}. Într-un video ajunge una. Comentariul nu hotărăște.`;
+  const presiuneLine = comment
+    ? "Presiune: „scrieți” e un da mic, spus în public. Freedman și Fraser, 1966: după un da mic, următorul da vine mai ușor. Aici următorul da nu e al lor. Reducerea o votează consiliul."
+    : pressure.length === 0
+      ? "Presiune: nu văd o împingere tare. Faptele duc textul."
+      : `Presiune: ${pressure
+          .slice(0, 2)
+          .map((item) => voiceOf(item.agent, item.entry))
+          .join(" ")}`;
+  const cut = spokenCut(body);
+  return [
+    `${score} din 10. ${where}.`,
+    cerereLine,
+    `Vorbire: ${words.length} de cuvinte, cam ${seconds} de secunde dacă o spui rar. ${avg <= 22 ? "Frazele se spun." : "Unele fraze sunt lungi pentru gură."}`,
+    `Fapte: ${numbers.size === 0 ? "niciun număr." : `${[...numbers].slice(0, 6).join(", ")}.`} ${hasDate ? "E și o dată." : "Nu e o dată."} Cine ascultă poate verifica.`,
+    presiuneLine,
+    `Canal: ${hook ? "prima frază are un fapt." : "prima frază nu oprește degetul."} ${asks.length > 1 ? "Ultima cere altceva decât prima." : "Se închide pe aceeași cerere."}`,
+    cut ? `De spus, din frazele tale:\n${cut}` : "De spus: nu am găsit frazele cu legea și cu cifra.",
+    "Nu am scris o frază nouă. Nota e despre cât de bine se spune, nu un studiu. Spune „mai scurt” sau „scoate pârghiile”.",
+  ].join("\n\n");
+}
+
 function contentOf(text: string) {
   const source = text.trim();
   if (!source) return "";
@@ -732,8 +860,11 @@ export function replyTo(
   message: string,
   findings: Finding[],
 ): string {
-  const asked = message.trim();
-  if (!asked) return "Spune-mi: de ce, scoate pârghiile, sau textul final.";
+  const raw = (message || question).trim();
+  const job = splitJob(raw);
+  const asked = (job.task || raw).trim();
+  const material = (job.draft || text).trim();
+  if (!asked) return "Spune-mi: de la 1 la 10, de ce, scoate pârghiile, sau textul final.";
   const folded = fold(asked);
   const askedLaw = namedFindings(asked)[0];
   if (askedLaw && /(ce e|ce este|explica|cine e|legea|pe inteles|ce zice|parerea)/.test(folded)) {
@@ -743,13 +874,13 @@ export function replyTo(
     return "Nu îți scriu cum să-i împingi. Îți spun ce face fraza, limita, și ce scoți. Nu un script.";
   }
   if (/(scoate pargh|fara imping|fara pargh|curata)/.test(folded)) {
-    return defendedDraft(text, findings);
+    return defendedDraft(material, findings);
   }
   if (/(textul final|varianta finala|rescrie|da-mi textul|da mi textul|scrie textul|complet|varianta curata|da mi text)/.test(folded)) {
-    return finalDraft(text, findings);
+    return finalDraft(material, findings);
   }
-  if (/(mai scurt|scurteaza|pe scurt|scurt)/.test(folded)) {
-    const draft = finalDraft(text, findings);
+  if (/(mai scurt|scurteaza|pe scurt|\bscurt\b)/.test(folded)) {
+    const draft = finalDraft(material, findings);
     const body = draft.split("\n\n")[1] ?? draft;
     const short = body.split(/(?<=[.!?])\s+/).slice(0, 2).join(" ");
     return `Mai scurt:\n\n${short}`;
@@ -771,16 +902,19 @@ export function replyTo(
   }
   if (/(aparare|cum ma apar|cum mă apăr|ce scot)/.test(folded)) {
     const hit = findingFor(asked, findings);
-    if (!hit) return defendedDraft(text, findings);
+    if (!hit) return defendedDraft(material, findings);
     return `Apărare: ${hit.entry.design}\n\nRefuz: ${hit.entry.refuse}`;
   }
+  if (/(1\s*la\s*10|de la 1|cat de bun|cat de bine|cat de bn|\bnota\b|\bscor\b|pentru un video|vorbesc|lucreaz)/.test(folded)) {
+    return gradeDraft(material, findings, asked);
+  }
   if (/(schimba|pune |fa-l|făl|alt ton|mai bland|mai direct)/.test(folded)) {
-    return `${defendedDraft(text, findings)}\n\nAm scos presiunea. Nu am scris un alt îndemn.`;
+    return `${defendedDraft(material, findings)}\n\nAm scos presiunea. Nu am scris un alt îndemn.`;
   }
   if (findings.length > 0) {
-    return `${talk(findings, "")}\n\nTe ascult. Spune „de ce”, „scoate pârghiile” sau „textul final”.`;
+    return `${talk(findings, "")}\n\nTe ascult. Spune „de la 1 la 10”, „de ce”, „scoate pârghiile” sau „textul final”.`;
   }
-  return "Te ascult. Nu văd o împingere clară. Lipește fraza, sau spune-mi ce vrei să rămână.";
+  return "Te ascult. Nu văd o împingere clară. Lipește textul întreg, apoi spune ce vrei de la el.";
 }
 
 function finalDraft(text: string, findings: Finding[]) {

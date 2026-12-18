@@ -1,10 +1,10 @@
-import { brainContext, consult, replyTo, talk } from "@/lib/nous/agent";
+import { brainContext, consult, replyTo, splitJob, talk } from "@/lib/nous/agent";
 import { deepenReading } from "@/lib/nous/deepen";
 import { audit, entriesByNode, nodes, trails } from "@/lib/nous/catalog";
 import type { NodeId } from "@/lib/nous/types";
 import { Connectome } from "@/components/nous/connectome";
 import { Jump, Kicker, Panel } from "@/components/nous/ui";
-import { useEffect, useRef, useState, useMemo } from "react";
+import { useEffect, useRef, useState, useMemo, type FormEvent } from "react";
 
 type Turn = { role: "user" | "agent"; text: string };
 
@@ -65,8 +65,6 @@ export function Creier({
   initialMessage?: string;
   nodeId?: string;
 }) {
-  const asked = initialQ ?? "";
-  const pasted = initialText ?? "";
   const node: NodeId | undefined = nodes.some((item) => item.id === nodeId)
     ? (nodeId as NodeId)
     : undefined;
@@ -74,83 +72,96 @@ export function Creier({
   const cluster = node ? entriesByNode(node) : [];
   const clusterRef = useRef<HTMLDivElement>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
+  const boxRef = useRef<HTMLTextAreaElement>(null);
+  const textRef = useRef("");
+  const logRef = useRef<Turn[]>([]);
+  const booted = useRef(false);
 
   const [log, setLog] = useState<Turn[]>([]);
-  const [storedText, setStoredText] = useState("");
-  const [hydrated, setHydrated] = useState(false);
+  const [working, setWorking] = useState("");
   const [deepening, setDeepening] = useState(false);
   const deepenedFor = useRef("");
 
+  function run(raw: string) {
+    const trimmed = raw.trim();
+    if (!trimmed) return;
+    const last = [...logRef.current].reverse().find((item) => item.role === "user");
+    if (last?.text === trimmed) return;
+
+    const job = splitJob(trimmed);
+    const task = job.draft ? job.task : trimmed.length >= 180 ? "" : trimmed;
+    const next = job.draft || (trimmed.length >= 180 ? trimmed : textRef.current);
+    const reading = next.trim().length >= 3 ? consult("", next) : { kind: "idle" as const };
+    const found = reading.kind === "answer" || reading.kind === "guard" ? reading.findings : [];
+    const local = task
+      ? replyTo("", next, task, found)
+      : reading.kind === "guard"
+        ? reading.text
+        : reading.kind === "answer"
+          ? talk(found, "")
+          : reading.kind === "outside"
+            ? reading.text
+            : "Lipește textul întreg, apoi spune ce vrei de la el.";
+
+    textRef.current = next;
+    setWorking(next);
+    if (next) saveText(next);
+    const nextLog = [...logRef.current, { role: "user" as const, text: trimmed }, { role: "agent" as const, text: local }].slice(-40);
+    logRef.current = nextLog;
+    setLog(nextLog);
+    saveLog(nextLog);
+
+    if (reading.kind === "guard" || local.startsWith("Nu îți scriu")) return;
+    const question = task || "Ce pârghii sunt în text și ce limită au?";
+    if (question.length < 8) return;
+    deepenedFor.current = trimmed;
+    setDeepening(true);
+    void deepenReading({ data: { question: question.slice(0, 800), context: brainContext(next, found, local) } })
+      .then((result) => {
+        if (!result.ok) return;
+        const extra = result.text.trim();
+        if (!extra || /^nimic nou\.?$/i.test(extra)) return;
+        const copy = [...logRef.current];
+        const idx = copy.length - 1;
+        const user = [...copy].reverse().find((item) => item.role === "user");
+        if (user?.text !== trimmed || copy[idx]?.role !== "agent" || !copy[idx].text.startsWith(local.slice(0, 48))) return;
+        copy[idx] = { role: "agent", text: `${local}\n\n${extra}` };
+        logRef.current = copy;
+        saveLog(copy);
+        setLog(copy);
+      })
+      .catch(() => undefined)
+      .finally(() => setDeepening(false));
+  }
+
   useEffect(() => {
-    setLog(loadLog());
-    setStoredText(loadText());
-    setHydrated(true);
-  }, []);
+    if (booted.current) return;
+    booted.current = true;
+    const savedLog = loadLog();
+    logRef.current = savedLog;
+    setLog(savedLog);
+    textRef.current = initialText || loadText();
+    setWorking(textRef.current);
+    const message = initialMessage?.trim() ?? "";
+    if (message) run(message);
+    if (typeof window !== "undefined" && (window.location.search.includes("m=") || window.location.search.includes("t="))) {
+      const url = new URL(window.location.href);
+      url.searchParams.delete("m");
+      url.searchParams.delete("t");
+      window.history.replaceState({}, "", url.toString());
+    }
+  }, [initialMessage, initialText]);
 
   useEffect(() => {
     if (node) clusterRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }, [node]);
 
-  const source = pasted || asked || storedText;
-  const reading = useMemo(
-    () => (source.trim().length >= 3 ? consult("", source) : { kind: "idle" as const }),
-    [source],
-  );
-  const findings = reading.kind === "answer" || reading.kind === "guard" ? reading.findings : [];
-  const message = initialMessage?.trim() ?? "";
-  const lastUser = [...log].reverse().find((item) => item.role === "user");
-  const isNew = hydrated && Boolean(message) && lastUser?.text !== message;
-  const freshText = isNew && message.length >= 40 && !source;
-  const working = freshText ? message : source;
   const live = useMemo(
-    () => (working.trim().length >= 3 ? consult("", working) : reading),
-    [working, reading],
+    () => (working.trim().length >= 3 ? consult("", working) : { kind: "idle" as const }),
+    [working],
   );
-  const liveFindings = live.kind === "answer" || live.kind === "guard" ? live.findings : findings;
-  const reply = !isNew
-    ? ""
-    : freshText
-      ? talk(liveFindings, "")
-      : replyTo("", working, message, liveFindings);
-
-  useEffect(() => {
-    if (!isNew || !reply || deepenedFor.current === message) return;
-    deepenedFor.current = message;
-    const next = [...log, { role: "user" as const, text: message }, { role: "agent" as const, text: reply }].slice(-40);
-    setLog(next);
-    saveLog(next);
-    if (working && working !== storedText) {
-      setStoredText(working);
-      saveText(working);
-    }
-    if (typeof window !== "undefined" && window.location.search.includes("m=")) {
-      const url = new URL(window.location.href);
-      url.searchParams.delete("m");
-      window.history.replaceState({}, "", url.toString());
-    }
-    if (live.kind === "guard" || message.length < 8) return;
-    const localReply = reply;
-    const userMessage = message;
-    setDeepening(true);
-    void deepenReading({ data: { question: userMessage.slice(0, 800), context: brainContext(working, liveFindings, localReply) } })
-      .then((result) => {
-        if (!result.ok) return;
-        const extra = result.text.trim();
-        if (!extra || /^nimic nou\.?$/i.test(extra)) return;
-        setLog((prev) => {
-          const lastUser = [...prev].reverse().find((item) => item.role === "user");
-          if (lastUser?.text !== userMessage) return prev;
-          const copy = [...prev];
-          const idx = copy.length - 1;
-          if (copy[idx]?.role !== "agent" || !copy[idx].text.startsWith(localReply.slice(0, 48))) return prev;
-          copy[idx] = { role: "agent", text: `${localReply}\n\n${extra}` };
-          saveLog(copy);
-          return copy;
-        });
-      })
-      .catch(() => undefined)
-      .finally(() => setDeepening(false));
-  }, [isNew, reply, message, log, working, storedText, live.kind, liveFindings]);
+  const liveFindings = live.kind === "answer" || live.kind === "guard" ? live.findings : [];
+  const words = working.split(/\s+/).filter(Boolean).length;
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -159,7 +170,7 @@ export function Creier({
   const bubbles: Turn[] =
     log.length > 0
       ? log
-      : [{ role: "agent", text: "Lipește un text sau întreabă. Îți citesc pârghiile, cum se țin una de alta, limita și ce scoți. Conversația rămâne aici." }];
+      : [{ role: "agent", text: "Lipește textul întreg și, deasupra, ce vrei de la el. Notă de la 1 la 10, pentru un video, sau scoate pârghiile. Îl țin pe tot." }];
 
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-6">
@@ -180,6 +191,7 @@ export function Creier({
           </div>
         ))}
         <div ref={bottomRef} />
+        {words > 0 && <p className="text-sm text-subtle">{words} de cuvinte în textul de lucru. Nu se taie.</p>}
         {deepening && <p className="text-sm text-subtle">Mai citesc fișele.</p>}
         {liveFindings.length > 0 && (
           <details>
@@ -195,14 +207,21 @@ export function Creier({
         )}
       </div>
 
-      <form method="get" action="?" className="sticky bottom-20 z-20 flex flex-col gap-2 bg-bg pb-2 md:bottom-0">
-        <input type="hidden" name="view" value="creier" />
-        <input type="hidden" name="t" value={working} />
+      <form
+        className="sticky bottom-20 z-20 flex flex-col gap-2 bg-bg pb-2 md:bottom-0"
+        onSubmit={(event: FormEvent<HTMLFormElement>) => {
+          event.preventDefault();
+          const raw = boxRef.current?.value ?? "";
+          if (!raw.trim()) return;
+          run(raw);
+          if (boxRef.current) boxRef.current.value = "";
+        }}
+      >
         <textarea
-          name="m"
-          rows={2}
-          placeholder="Scrie un mesaj"
-          className="min-h-14 w-full rounded-2xl border border-line bg-surface px-4 py-3 text-base text-fg outline-none placeholder:text-subtle"
+          ref={boxRef}
+          rows={6}
+          placeholder="Lipește textul întreg. Deasupra: notă de la 1 la 10, pentru un video."
+          className="min-h-32 w-full rounded-2xl border border-line bg-surface px-4 py-3 text-base text-fg outline-none placeholder:text-subtle"
         />
         <div className="flex gap-2">
           <input
@@ -213,9 +232,11 @@ export function Creier({
           <button
             type="button"
             onClick={() => {
+              logRef.current = [];
+              textRef.current = "";
               setLog([]);
+              setWorking("");
               saveLog([]);
-              setStoredText("");
               saveText("");
               deepenedFor.current = "";
             }}
