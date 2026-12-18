@@ -1,4 +1,5 @@
-import { consult, replyTo, talk } from "@/lib/nous/agent";
+import { brainContext, consult, replyTo, talk } from "@/lib/nous/agent";
+import { deepenReading } from "@/lib/nous/deepen";
 import { audit, entriesByNode, nodes, trails } from "@/lib/nous/catalog";
 import type { NodeId } from "@/lib/nous/types";
 import { Connectome } from "@/components/nous/connectome";
@@ -77,6 +78,8 @@ export function Creier({
   const [log, setLog] = useState<Turn[]>([]);
   const [storedText, setStoredText] = useState("");
   const [hydrated, setHydrated] = useState(false);
+  const [deepening, setDeepening] = useState(false);
+  const deepenedFor = useRef("");
 
   useEffect(() => {
     setLog(loadLog());
@@ -111,7 +114,8 @@ export function Creier({
       : replyTo("", working, message, liveFindings);
 
   useEffect(() => {
-    if (!isNew || !reply) return;
+    if (!isNew || !reply || deepenedFor.current === message) return;
+    deepenedFor.current = message;
     const next = [...log, { role: "user" as const, text: message }, { role: "agent" as const, text: reply }].slice(-40);
     setLog(next);
     saveLog(next);
@@ -124,7 +128,29 @@ export function Creier({
       url.searchParams.delete("m");
       window.history.replaceState({}, "", url.toString());
     }
-  }, [isNew, reply, message, log, working, storedText]);
+    if (live.kind === "guard" || message.length < 8) return;
+    const localReply = reply;
+    const userMessage = message;
+    setDeepening(true);
+    void deepenReading({ data: { question: userMessage.slice(0, 800), context: brainContext(working, liveFindings, localReply) } })
+      .then((result) => {
+        if (!result.ok) return;
+        const extra = result.text.trim();
+        if (!extra || /^nimic nou\.?$/i.test(extra)) return;
+        setLog((prev) => {
+          const lastUser = [...prev].reverse().find((item) => item.role === "user");
+          if (lastUser?.text !== userMessage) return prev;
+          const copy = [...prev];
+          const idx = copy.length - 1;
+          if (copy[idx]?.role !== "agent" || !copy[idx].text.startsWith(localReply.slice(0, 48))) return prev;
+          copy[idx] = { role: "agent", text: `${localReply}\n\n${extra}` };
+          saveLog(copy);
+          return copy;
+        });
+      })
+      .catch(() => undefined)
+      .finally(() => setDeepening(false));
+  }, [isNew, reply, message, log, working, storedText, live.kind, liveFindings]);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -133,7 +159,7 @@ export function Creier({
   const bubbles: Turn[] =
     log.length > 0
       ? log
-      : [{ role: "agent", text: "Scrie aici. Lipește un text sau întreabă. Îți răspund în aceeași conversație. Tot ce vorbim rămâne." }];
+      : [{ role: "agent", text: "Lipește un text sau întreabă. Îți citesc pârghiile, cum se țin una de alta, limita și ce scoți. Conversația rămâne aici." }];
 
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-6">
@@ -154,13 +180,14 @@ export function Creier({
           </div>
         ))}
         <div ref={bottomRef} />
+        {deepening && <p className="text-sm text-subtle">Mai citesc fișele.</p>}
         {liveFindings.length > 0 && (
           <details>
-            <summary className="min-h-11 cursor-pointer text-sm text-subtle">Doctoratul, înăuntru</summary>
+            <summary className="min-h-11 cursor-pointer text-sm text-subtle">Fișele prinse</summary>
             <div className="mt-2 flex flex-col gap-1">
               {liveFindings.map((item) => (
                 <a key={item.entry.id} href={`?view=creier&id=${item.entry.id}`} className="min-h-11 text-sm text-accent">
-                  {item.entry.title}
+                  {item.agent === item.entry.title ? item.entry.title : `${item.agent} · ${item.entry.title}`}
                 </a>
               ))}
             </div>
@@ -190,6 +217,7 @@ export function Creier({
               saveLog([]);
               setStoredText("");
               saveText("");
+              deepenedFor.current = "";
             }}
             className="min-h-12 rounded-sm border border-line px-4 text-sm text-muted"
           >

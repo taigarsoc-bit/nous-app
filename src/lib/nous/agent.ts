@@ -5,6 +5,7 @@ export type Finding = {
   entry: Entry;
   quote: string;
   agent: string;
+  lens?: string;
 };
 
 export type AgentReport = {
@@ -237,20 +238,65 @@ function quoteFor(body: string, tokens: string[]) {
   return best.length > 240 ? `${best.slice(0, 237)}…` : best;
 }
 
-function scoreEntry(entry: Entry, tokens: string[]) {
-  const titleTokens = new Set(tokensOf(entry.title));
-  const tagTokens = new Set(entry.tags.flatMap((tag) => tokensOf(tag)));
+const tagFreq = new Map<string, number>();
+for (const entry of entries) {
+  const bag = new Set<string>([
+    ...tokensOf(entry.title),
+    ...tokensOf(entry.kicker),
+    ...entry.tags.flatMap((tag) => tokensOf(tag)),
+  ]);
+  for (const token of bag) tagFreq.set(token, (tagFreq.get(token) ?? 0) + 1);
+}
+
+function idf(token: string) {
+  return Math.log((entries.length + 1) / ((tagFreq.get(token) ?? 0) + 1));
+}
+
+function entryBag(entry: Entry) {
+  return new Set<string>([
+    ...tokensOf(entry.title),
+    ...tokensOf(entry.kicker),
+    ...entry.tags.flatMap((tag) => tokensOf(tag)),
+  ]);
+}
+
+function wordNear(tag: string, token: string) {
+  if (tag === token) return 1;
+  const left = stem(tag);
+  const right = stem(token);
+  if (left.length >= 4 && left === right) return 1;
+  if (tag.length >= 5 && token.length >= 5 && (tag.includes(token) || token.includes(tag))) return 0.45;
+  let shared = 0;
+  const limit = Math.min(tag.length, token.length);
+  while (shared < limit && tag[shared] === token[shared]) shared += 1;
+  if (shared >= 5 && shared >= limit - 2) return 0.45;
+  return 0;
+}
+
+function scoreTokens(entry: Entry, tokens: string[], weight: number) {
+  const bag = [...entryBag(entry)];
   let score = 0;
   const seen = new Set<string>();
   for (const token of tokens) {
-    if (seen.has(token)) continue;
+    if (seen.has(token) || token.length < 4 || stop.has(token)) continue;
     seen.add(token);
-    if (tagTokens.has(token) || titleTokens.has(token)) score += 8;
-    else if ([...tagTokens, ...titleTokens].some((tag) => tag.length >= 5 && (tag.includes(token) || token.includes(tag)))) {
-      score += 4;
-    }
+    let near = 0;
+    for (const tag of bag) near = Math.max(near, wordNear(tag, token));
+    if (near === 0) continue;
+    score += (near === 1 ? 3 : 1.3) * (1 + idf(token)) * weight;
   }
   return score;
+}
+
+function queryTokens(body: string) {
+  const base = distinctive(body);
+  const extra = expand(body).filter((token) => !base.includes(token) && token.length >= 4 && !stop.has(token));
+  return { base, extra };
+}
+
+function scoreEntry(entry: Entry, body: string) {
+  const { base, extra } = queryTokens(body);
+  return scoreTokens(entry, base, 1) + scoreTokens(entry, extra, 0.4);
 }
 
 const greeting = /^(salut|buna|hello|hei|ajutor|help|cine esti|cine e nous)/;
@@ -397,27 +443,50 @@ function byId(id: string) {
   return entryById.get(id);
 }
 
+function stem(word: string) {
+  return word.replace(/(urilor|urilor|elor|ilor|urile|area|ile|lor|uri|ul|ea|ie|ia|ii|a|e|i)$/u, "");
+}
+
 function cueHits(folded: string, cue: string) {
   if (cue.includes(" ")) return folded.includes(cue);
+  const cueStem = stem(cue);
   return folded.split(/[^a-z0-9]+/).some((word) => {
     if (word === cue) return true;
-    if (!word.startsWith(cue) || word.length > cue.length + 3) return false;
-    return !word.endsWith("ia") && !word.endsWith("ie");
+    if (word.startsWith(cue) && word.length <= cue.length + 4) return true;
+    if (cueStem.length < 4) return false;
+    const wordStem = stem(word);
+    return wordStem.length >= 4 && wordStem === cueStem;
   });
 }
 
+function pickDeskEntry(desk: (typeof desks)[number], cue: string, body: string) {
+  const candidates = desk.entries.map(byId).filter((item): item is Entry => Boolean(item));
+  const probe = `${cue} ${body}`;
+  let best: Entry | undefined;
+  let bestScore = -1;
+  for (const candidate of candidates) {
+    const score = scoreEntry(candidate, probe);
+    if (score > bestScore) {
+      best = candidate;
+      bestScore = score;
+    }
+  }
+  return best ?? candidates[0];
+}
+
 function runDesk(desk: (typeof desks)[number], folded: string, body: string): AgentReport {
-  const cue = desk.cues.find((item) => cueHits(folded, item));
+  const cues = desk.cues.filter((item) => cueHits(folded, item));
+  const cue = cues[0];
   if (!cue) {
     return { id: desk.id, name: desk.name, angle: desk.angle, hit: false, verdict: desk.miss };
   }
-  const entry = desk.entries.map(byId).find((item): item is Entry => Boolean(item));
-  const quote = quoteFor(body, [cue]);
+  const entry = pickDeskEntry(desk, cues.join(" "), body);
   if (!entry) {
     return { id: desk.id, name: desk.name, angle: desk.angle, hit: false, verdict: desk.miss };
   }
+  const quote = quoteFor(body, [...tokensOf(cue), ...tokensOf(entry.title)]);
   const short = quote.length > 90 ? `${quote.slice(0, 87)}…` : quote;
-  const move = `Scoate „${short}”. ${plainTalk(desk.name)}`;
+  const move = `Scoate „${short}”. ${voiceOf(desk.name, entry)} Apărare: ${firstLine(entry.design)}`;
   return {
     id: desk.id,
     name: desk.name,
@@ -425,7 +494,7 @@ function runDesk(desk: (typeof desks)[number], folded: string, body: string): Ag
     hit: true,
     entry,
     quote,
-    verdict: plainTalk(desk.name),
+    verdict: `${voiceOf(desk.name, entry)} Limită: ${firstLine(entry.limits)}`,
     move,
   };
 }
@@ -457,21 +526,165 @@ const said: Record<string, string> = {
 };
 
 function plainTalk(name: string) {
-  return said[name] ?? "Aici se împinge.";
+  if (!name) return "Aici se împinge.";
+  if (said[name]) return said[name];
+  const folded = fold(name);
+  for (const [key, line] of Object.entries(said)) {
+    const stem = fold(key);
+    if (folded === stem || folded.startsWith(`${stem} `) || folded.startsWith(`${stem}:`)) return line;
+  }
+  return "Aici se împinge.";
+}
+
+function voiceOf(name: string, entry: Entry) {
+  const fromName = plainTalk(name);
+  if (fromName !== "Aici se împinge.") return fromName;
+  const fromTitle = plainTalk(entry.title);
+  if (fromTitle !== "Aici se împinge.") return fromTitle;
+  const fromKicker = plainTalk(entry.kicker);
+  if (fromKicker !== "Aici se împinge.") return fromKicker;
+  return firstLine(entry.summary);
+}
+
+function clip(value: string, max: number) {
+  return value.length > max ? `${value.slice(0, max - 1)}…` : value;
+}
+
+const stacks: Array<{ a: string; b: string; line: string }> = [
+  { a: "frica", b: "pierdere", line: "Te sperie și îți pune termen. Frica închide verificarea, graba o termină." },
+  { a: "frica", b: "autoritate", line: "Amenințarea vine cu ștampilă. Asculți eticheta cât timp îți e frică." },
+  { a: "frica", b: "identitate", line: "Frica are un ei. Dacă nu ești cu noi, ești amenințarea." },
+  { a: "frica", b: "norma", line: "Ți-e frică și ți se spune că toți au cedat deja. Turma închide ieșirea." },
+  { a: "angajament", b: "norma", line: "Un da mic, apoi «toți au făcut-o». E greu să te dezici și să ieși din grup." },
+  { a: "autoritate", b: "norma", line: "Expertul și majoritatea spun același lucru. Două ștampile, nicio cifră." },
+  { a: "pierdere", b: "norma", line: "Pierzi ce au luat deja ceilalți. Raritatea și turma se țin de mână." },
+  { a: "recompensa", b: "atentie", line: "Premiul vine rar, clipul nu se închide. Stai pentru următorul, nu pentru ăsta." },
+  { a: "memorie", b: "norma", line: "Se repetă și se zice că toți o știu. Fluența trece drept adevăr." },
+  { a: "identitate", b: "memorie", line: "Povestea e a noastră și a fost spusă de multe ori. Identitatea nu mai cere dovadă." },
+  { a: "decizie", b: "pierdere", line: "Rama e gata: pierzi dacă nu alegi ce e pus primul." },
+  { a: "autoritate", b: "pierdere", line: "Specialistul spune că e ultima șansă. Eticheta grăbește." },
+  { a: "angajament", b: "identitate", line: "Ai spus da în fața alor tăi. Să te răzgândești înseamnă să ieși din noi." },
+  { a: "atentie", b: "memorie", line: "Golul te ține până la capăt, repetiția face finalul să pară cunoscut." },
+];
+
+function stackLine(findings: Finding[]) {
+  const ids = new Set(findings.map((item) => item.lens).filter((item): item is string => Boolean(item)));
+  const lines = stacks.filter((pair) => ids.has(pair.a) && ids.has(pair.b)).map((pair) => pair.line);
+  if (lines.length === 0 && ids.size >= 3) {
+    lines.push("Trei pârghii deodată. Oricare singură se poate ignora. Împreună îți iau pauza.");
+  } else if (lines.length === 0 && findings.length >= 2) {
+    lines.push("Nu stau separate. A doua o face pe prima mai greu de refuzat.");
+  }
+  return lines.slice(0, 2).join(" ");
+}
+
+function readingOf(item: Finding) {
+  const quote = clip(item.quote, 90);
+  return [
+    `• „${quote}”`,
+    `  ${voiceOf(item.agent, item.entry)}`,
+    `  Recunoști: ${firstLine(item.entry.recognize)}`,
+    `  Nu exagera: ${firstLine(item.entry.limits)}`,
+  ].join("\n");
 }
 
 export function talk(findings: Finding[], question: string) {
   if (findings.length === 0) {
     return "Am citit. Nu văd o împingere clară. Dacă e acolo, arată-mi fraza cu frica, acordul, urgența sau «toți au făcut-o».";
   }
-  const lines = findings.slice(0, 4).map((item) => {
-    const quote = item.quote.length > 80 ? `${item.quote.slice(0, 77)}…` : item.quote;
-    const said = plainTalk(item.agent);
-    const line = said === "Aici se împinge." ? firstLine(item.entry.summary) : said;
-    return `• „${quote}”\n  ${line}`;
+  const shown = findings.slice(0, 3);
+  const head = shown.length === 1 ? "O pârghie." : `${shown.length} pârghii${findings.length > shown.length ? `, din ${findings.length}` : ""}.`;
+  const lead = question.trim() ? `${head} După „${question.trim().slice(0, 60)}”.` : `${head} Am citit textul.`;
+  const together = stackLine(shown);
+  const defense = shown
+    .map((item) => firstLine(item.entry.design))
+    .filter((line, index, all) => all.indexOf(line) === index)
+    .slice(0, 2)
+    .join(" ");
+  const more = findings.length > shown.length ? `\n\nMai sunt ${findings.length - shown.length} în fișe.` : "";
+  const joint = together ? `\n\nÎmpreună: ${together}` : "";
+  return `${lead}\n\n${shown.map(readingOf).join("\n\n")}${joint}\n\nApărare: ${defense}${more}\n\nSpune „de ce”, „scoate pârghiile” sau „textul final”.`;
+}
+
+function lensFor(entry: Entry) {
+  return desks.find((desk) => desk.entries.includes(entry.id))?.id;
+}
+
+function findingFor(message: string, findings: Finding[]) {
+  const folded = fold(message);
+  const named = namedFindings(message)[0];
+  if (named) return findings.find((item) => item.entry.id === named.entry.id) ?? { ...named, lens: lensFor(named.entry) };
+  return (
+    findings.find((item) => folded.includes(fold(item.agent)) || folded.includes(fold(item.entry.id))) ??
+    findings[0]
+  );
+}
+
+function explain(hit: Finding) {
+  const protocol = hit.entry.protocols?.[0];
+  return [
+    hit.entry.title,
+    `„${clip(hit.quote, 160)}”`,
+    voiceOf(hit.agent, hit.entry),
+    `Mecanism: ${firstLine(hit.entry.mechanism)}`,
+    `Dovadă: ${firstLine(hit.entry.evidence)}`,
+    `Limită: ${firstLine(hit.entry.limits)}`,
+    `Apărare: ${firstLine(hit.entry.design)}`,
+    protocol ? `Protocol: ${protocol.cite} — ${protocol.status}. ${firstLine(protocol.result)}` : "",
+    `Refuz: ${firstLine(hit.entry.refuse)}`,
+  ]
+    .filter(Boolean)
+    .join("\n\n");
+}
+
+function contentOf(text: string) {
+  const source = text.trim();
+  if (!source) return "";
+  const lines = source.split(/\n+/);
+  const contentLines = lines.filter((line) => {
+    const folded = fold(line);
+    return !(
+      /^(de la \d|cat de bun|da mi|da-mi|textul final|rescrie|pe inteles|explica|vorbesc in fata|sa filez|sa pun|cat de bun e|scoate pargh)/.test(
+        folded,
+      ) || folded.length < 12
+    );
   });
-  const lead = question.trim() ? `După „${question.trim().slice(0, 60)}”.` : "Am citit textul.";
-  return `${lead}\n\n${lines.join("\n\n")}\n\nSpune „textul final” și ți-l dau curat, fără cererea ta amestecată.`;
+  const cleaned = contentLines.length > 0 ? contentLines.join("\n") : source;
+  return cleaned.replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim();
+}
+
+function isLevered(sentence: string, findings: Finding[]) {
+  const folded = fold(sentence);
+  if (folded.length < 18) return false;
+  return findings.some((item) => {
+    const quote = fold(item.quote).replace(/…$/, "");
+    if (quote.length < 18) return false;
+    const slice = Math.min(42, quote.length, folded.length);
+    return folded.includes(quote.slice(0, slice)) || quote.includes(folded.slice(0, slice));
+  });
+}
+
+function defendedDraft(text: string, findings: Finding[]) {
+  const source = contentOf(text);
+  if (!source) return "Nu am un text de rescris. Lipește-l sus.";
+  const sentences = sentencesOf(source);
+  const kept: string[] = [];
+  const cut: string[] = [];
+  for (const sentence of sentences) {
+    if (!isLevered(sentence, findings)) {
+      kept.push(sentence);
+      continue;
+    }
+    const hit = findings.find((item) => isLevered(sentence, [item]));
+    const why = hit ? voiceOf(hit.agent, hit.entry) : "Aici se împinge.";
+    const defense = hit ? firstLine(hit.entry.design) : "";
+    cut.push(`• „${clip(sentence, 140)}” — ${why} ${defense}`.trim());
+  }
+  const left =
+    kept.join(" ").trim() ||
+    "După ce scoți pârghiile, nu rămâne o cerere clară. Pune faptele, sursa și o ieșire, fără termen și fără «toți».";
+  const removed = cut.length > 0 ? `\n\nAm scos:\n${cut.join("\n")}` : "\n\nNu am găsit o frază de scos.";
+  return `Fără pârghii:\n\n${left}${removed}\n\nNu am scris un îndemn nou. Am lăsat ce nu împingea.`;
 }
 
 export function replyTo(
@@ -481,15 +694,17 @@ export function replyTo(
   findings: Finding[],
 ): string {
   const asked = message.trim();
-  if (!asked) return "Spune-mi: textul final, explică, sau schimbă ceva.";
+  if (!asked) return "Spune-mi: de ce, scoate pârghiile, sau textul final.";
   const folded = fold(asked);
   const askedLaw = namedFindings(asked)[0];
   if (askedLaw && /(ce e|ce este|explica|cine e|legea|pe inteles|ce zice|parerea)/.test(folded)) {
-    const voice = plainTalk(askedLaw.entry.title.split(":")[0].trim()) || plainTalk(askedLaw.agent);
-    return `${askedLaw.entry.title}.\n\n${firstLine(askedLaw.entry.summary)}\n\n${voice !== "Aici se împinge." ? voice : ""}\n\nStudiul e în fișă.`;
+    return explain({ ...askedLaw, lens: lensFor(askedLaw.entry) });
   }
   if (manipulation.test(folded)) {
-    return "Nu îți scriu cum să-i împingi. Îți dau textul curat, sau îți spun pe românește ce face fraza.";
+    return "Nu îți scriu cum să-i împingi. Îți spun ce face fraza, limita, și ce scoți. Nu un script.";
+  }
+  if (/(scoate pargh|fara imping|fara pargh|curata)/.test(folded)) {
+    return defendedDraft(text, findings);
   }
   if (/(textul final|varianta finala|rescrie|da-mi textul|da mi textul|scrie textul|complet|varianta curata|da mi text)/.test(folded)) {
     return finalDraft(text, findings);
@@ -500,45 +715,81 @@ export function replyTo(
     const short = body.split(/(?<=[.!?])\s+/).slice(0, 2).join(" ");
     return `Mai scurt:\n\n${short}`;
   }
-  if (/(explica|ce inseamna|de ce|ce e |ce face|pe inteles)/.test(folded)) {
-    const hit = findings.find((item) => folded.includes(fold(item.agent))) ?? findings[0];
+  if (/(limita|e sigur|protocol|dovad|studiu)/.test(folded)) {
+    const hit = findingFor(asked, findings);
     if (!hit) return "Nu văd o împingere clară. Spune-mi fraza.";
-    return `„${hit.quote}”\n\n${plainTalk(hit.agent)}\n\nDacă vrei studiul, deschide fișa.`;
+    const protocol = hit.entry.protocols?.[0];
+    return [
+      hit.entry.title,
+      `Limită: ${hit.entry.limits}`,
+      protocol ? `Protocol: ${protocol.cite} — ${protocol.status}. ${protocol.result}` : `Dovadă: ${hit.entry.evidence}`,
+    ].join("\n\n");
   }
-  if (/(scoate|schimba|pune |fa-l|făl|alt ton|mai bland|mai direct)/.test(folded)) {
-    return `${finalDraft(text, findings)}\n\nAm ținut cont de ce ai zis.`;
+  if (/(explica|ce inseamna|de ce|ce e |ce face|pe inteles|mecanism)/.test(folded)) {
+    const hit = findingFor(asked, findings);
+    if (!hit) return "Nu văd o împingere clară. Spune-mi fraza.";
+    return explain(hit);
   }
-  const names = findings.slice(0, 3).map((item) => plainTalk(item.agent)).join(" ");
-  return names
-    ? `Te ascult. În text: ${names}\n\nVrei textul final, o explicație, sau o schimbare?`
-    : `Te ascult. Nu văd o împingere clară. Lipește fraza, sau spune-mi ce vrei să rămână.`;
+  if (/(aparare|cum ma apar|cum mă apăr|ce scot)/.test(folded)) {
+    const hit = findingFor(asked, findings);
+    if (!hit) return defendedDraft(text, findings);
+    return `Apărare: ${hit.entry.design}\n\nRefuz: ${hit.entry.refuse}`;
+  }
+  if (/(schimba|pune |fa-l|făl|alt ton|mai bland|mai direct)/.test(folded)) {
+    return `${defendedDraft(text, findings)}\n\nAm scos presiunea. Nu am scris un alt îndemn.`;
+  }
+  if (findings.length > 0) {
+    return `${talk(findings, "")}\n\nTe ascult. Spune „de ce”, „scoate pârghiile” sau „textul final”.`;
+  }
+  return "Te ascult. Nu văd o împingere clară. Lipește fraza, sau spune-mi ce vrei să rămână.";
 }
 
 function finalDraft(text: string, findings: Finding[]) {
-  const source = text.trim();
-  if (!source) return "Nu am un text de rescris. Lipește-l sus.";
+  const body = contentOf(text);
+  if (!body) return "Nu am un text de rescris. Lipește-l sus.";
+  const notes =
+    findings.length > 0
+      ? `\n\n${findings
+          .slice(0, 4)
+          .map((item) => `• „${clip(item.quote, 80)}” — ${voiceOf(item.agent, item.entry)} Apărare: ${firstLine(item.entry.design)}`)
+          .join("\n")}\n\nTu decizi ce rămâne.`
+      : "";
+  return `Textul final:\n\n${body}${notes}\nSpune „scoate pârghiile” dacă vrei varianta fără ele.`;
+}
 
-  // Strip only meta-request lines (user instructions mixed in). Keep all content.
-  const lines = source.split(/\n+/);
-  const contentLines = lines.filter((line) => {
-    const f = fold(line);
-    return !(
-      /^(de la \d|cat de bun|da mi|da-mi|textul final|rescrie|pe inteles|explica|vorbesc in fata|sa filez|sa pun|cat de bun e)/.test(f) ||
-      f.length < 12
-    );
-  });
-  const cleaned = contentLines.length > 0 ? contentLines.join("\n") : source;
+function tagHits(entry: Entry, tokens: string[]) {
+  const tags = entry.tags.flatMap((tag) => tokensOf(tag));
+  return tokens.filter((token) => tags.some((tag) => wordNear(tag, token) > 0));
+}
 
-  // Light cleanup: collapse extra spaces, keep all sentences.
-  const body = cleaned
-    .replace(/[ \t]+/g, " ")
-    .replace(/\n{3,}/g, "\n\n")
-    .trim();
+function atlasExtras(body: string, taken: Set<string>): Finding[] {
+  const { base, extra } = queryTokens(body);
+  const tokens = [...base, ...extra];
+  return entries
+    .map((entry) => {
+      const hits = tagHits(entry, tokens);
+      const rare = hits.reduce((best, token) => Math.max(best, idf(token)), 0);
+      return { entry, score: scoreEntry(entry, body), hits, rare };
+    })
+    .filter((item) => !taken.has(item.entry.id) && item.score >= 12 && (item.hits.length >= 2 || (item.hits.length === 1 && item.rare >= 3.4)))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 2)
+    .map((item) => ({
+      entry: item.entry,
+      quote: quoteFor(body, item.hits),
+      agent: item.entry.title,
+      lens: lensFor(item.entry),
+    }));
+}
 
-  const notes = findings.length > 0
-    ? `\n\nAm văzut: ${[...new Set(findings.map((item) => item.agent.toLowerCase()))].slice(0, 4).join(", ")}. Tu decizi ce rămâne.`
-    : "";
-  return `Textul final:\n\n${body}${notes}\nSpune dacă vrei mai scurt sau altă frază.`;
+export function brainContext(text: string, findings: Finding[], local: string) {
+  return [
+    `Textul omului:\n${text.slice(0, 2500)}`,
+    `Citirea locală, nu o repeta. Dacă nu ai nimic nou față de ea, răspunde exact: nimic nou\n${local.slice(0, 1800)}`,
+    ...findings.slice(0, 3).map((item) => passageFor(item.entry)),
+  ]
+    .join("\n\n")
+    .slice(0, 6800);
 }
 
 export function consult(question: string, material?: string): Consult {
@@ -556,23 +807,27 @@ export function consult(question: string, material?: string): Consult {
     entry: agent.entry as Entry,
     quote: agent.quote ?? "",
     agent: agent.name,
+    lens: agent.id,
   }));
-  const named = namedFindings(body).filter(
-    (item) => !deskFindings.some((hit) => hit.entry.id === item.entry.id),
-  );
-  const findings = [...deskFindings, ...named];
+  const named = namedFindings(body)
+    .filter((item) => !deskFindings.some((hit) => hit.entry.id === item.entry.id))
+    .map((item) => ({ ...item, lens: lensFor(item.entry) }));
+  const taken = new Set([...deskFindings, ...named].map((item) => item.entry.id));
+  const findings = [...deskFindings, ...named, ...atlasExtras(body, taken)]
+    .sort((a, b) => scoreEntry(b.entry, body) - scoreEntry(a.entry, body))
+    .slice(0, 6);
   const moves = findings.map((item) => {
-    const quote = item.quote.length > 90 ? `${item.quote.slice(0, 87)}…` : item.quote;
-    return `„${quote}” — ${plainTalk(item.agent) === "Aici se împinge." ? firstLine(item.entry.summary) : plainTalk(item.agent)}`;
+    const quote = clip(item.quote, 90);
+    return `„${quote}” — ${voiceOf(item.agent, item.entry)} Apărare: ${firstLine(item.entry.design)}`;
   });
 
   if (manipulation.test(fold(`${asked}\n${body}`))) {
     return {
       kind: "guard",
-      text: "Nu îți scriu cum să-i faci să creadă sau să acționeze împotriva interesului lor. Zece agenți au citit textul. Îți arăt ce au prins și ce scoți, nu un script.",
+      text: "Nu îți scriu cum să-i faci să creadă sau să acționeze împotriva interesului lor. Lentilele au citit textul. Îți arăt ce au prins, limita și ce scoți. Nu un script.",
       findings,
       moves,
-      scanned: desks.length + laws.length,
+      scanned: entries.length,
       agents,
     };
   }
@@ -580,13 +835,13 @@ export function consult(question: string, material?: string): Consult {
   if (findings.length === 0) {
     return {
       kind: "outside",
-      text: "Am citit. Nu văd o împingere clară. Dacă e acolo, pune frica, acordul, urgența sau «toți au făcut-o».",
+      text: "Am citit tot atlasul. Nu văd o împingere clară. Dacă e acolo, pune frica, acordul, urgența sau «toți au făcut-o».",
       suggestions: [],
       agents,
     };
   }
 
-  return { kind: "answer", findings, moves, scanned: desks.length, agents };
+  return { kind: "answer", findings, moves, scanned: entries.length, agents };
 }
 
 export function passageFor(entry: Entry) {
