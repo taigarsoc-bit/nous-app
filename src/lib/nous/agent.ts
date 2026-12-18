@@ -776,11 +776,21 @@ function plainBody(value: string) {
     .replace(/[«»„”"]/g, "");
 }
 
-function gradeDraft(text: string, findings: Finding[], task: string) {
+export type ScoreBar = { label: string; value: number; line: string };
+
+export type SpeechScore = {
+  score: number;
+  where: string;
+  words: number;
+  seconds: number;
+  bars: ScoreBar[];
+  marks: LineMark[];
+  spoken: string;
+};
+
+export function scoreSpeech(text: string, findings: Finding[], task: string): SpeechScore | null {
   const body = contentOf(plainBody(text));
-  if (body.length < 40) {
-    return "Lipește textul întreg în același mesaj cu întrebarea. Îl țin pe tot și lucrez pe el, nu pe primele rânduri.";
-  }
+  if (body.length < 40) return null;
   const foldedTask = fold(task);
   const video = /video|vorb|reels|live/.test(foldedTask);
   const face = /facebook|\bfb\b|feed/.test(foldedTask);
@@ -836,16 +846,40 @@ function gradeDraft(text: string, findings: Finding[], task: string) {
           .map((item) => voiceOf(item.agent, item.entry))
           .join(" ")}`;
   const cut = spokenCut(body);
-  const marks = markSpeech(body).filter((item) => item.kind !== "spus").slice(0, 8);
+  const marks = markSpeech(body);
+  const vorbireLine = `Vorbire: ${words.length} de cuvinte, cam ${seconds} de secunde dacă o spui rar. ${avg <= 22 ? "Frazele se spun." : "Unele fraze sunt lungi pentru gură."}`;
+  const fapteLine = `Fapte: ${numbers.size === 0 ? "niciun număr." : `${[...numbers].slice(0, 6).join(", ")}.`} ${hasDate ? "E și o dată." : "Nu e o dată."} Cine ascultă poate verifica.`;
+  const canalLine = `Canal: ${hook ? "prima frază are un fapt." : "prima frază nu oprește degetul."} ${asks.length > 1 ? "Ultima cere altceva decât prima." : "Se închide pe aceeași cerere."}`;
+  return {
+    score,
+    where,
+    words: words.length,
+    seconds,
+    bars: [
+      { label: "Cerere", value: cerere, line: cerereLine },
+      { label: "Vorbire", value: vorbire, line: vorbireLine },
+      { label: "Fapte", value: fapte, line: fapteLine },
+      { label: "Presiune", value: apasare, line: presiuneLine },
+      { label: "Canal", value: canal, line: canalLine },
+    ],
+    marks,
+    spoken: cut,
+  };
+}
+
+function gradeDraft(text: string, findings: Finding[], task: string) {
+  const scored = scoreSpeech(text, findings, task);
+  if (!scored) {
+    return "Lipește textul întreg în același mesaj cu întrebarea. Îl țin pe tot și lucrez pe el, nu pe primele rânduri.";
+  }
+  const marked = scored.marks.filter((item) => item.kind !== "spus").slice(0, 8);
   return [
-    `${score} din 10. ${where}.`,
-    cerereLine,
-    `Vorbire: ${words.length} de cuvinte, cam ${seconds} de secunde dacă o spui rar. ${avg <= 22 ? "Frazele se spun." : "Unele fraze sunt lungi pentru gură."}`,
-    `Fapte: ${numbers.size === 0 ? "niciun număr." : `${[...numbers].slice(0, 6).join(", ")}.`} ${hasDate ? "E și o dată." : "Nu e o dată."} Cine ascultă poate verifica.`,
-    presiuneLine,
-    `Canal: ${hook ? "prima frază are un fapt." : "prima frază nu oprește degetul."} ${asks.length > 1 ? "Ultima cere altceva decât prima." : "Se închide pe aceeași cerere."}`,
-    marks.length > 0 ? `Pe fraze:\n${marks.map((item) => `${item.kind === "fapt" ? "Fapt" : item.kind === "cerere" ? "Cerere" : "Presiune"}. „${clip(item.text, 110)}” ${item.note}`).join("\n")}` : "",
-    cut ? `De spus, din frazele tale:\n${cut}` : "De spus: nu am găsit frazele cu legea și cu cifra.",
+    `${scored.score} din 10. ${scored.where}.`,
+    ...scored.bars.map((item) => item.line),
+    marked.length > 0
+      ? `Pe fraze:\n${marked.map((item) => `${item.kind === "fapt" ? "Fapt" : item.kind === "cerere" ? "Cerere" : "Presiune"}. „${clip(item.text, 110)}” ${item.note}`).join("\n")}`
+      : "",
+    scored.spoken ? `De spus, din frazele tale:\n${scored.spoken}` : "De spus: nu am găsit frazele cu legea și cu cifra.",
     "Nu am scris o frază nouă. Nota e despre cât de bine se spune, nu un studiu. Spune „mai scurt” sau „scoate pârghiile”.",
   ]
     .filter(Boolean)

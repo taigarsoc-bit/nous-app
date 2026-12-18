@@ -5,6 +5,7 @@ import { Creier } from "@/components/nous/creier";
 import { Dossier } from "@/components/nous/dossier";
 import { Labs } from "@/components/nous/labs";
 import { Strategii } from "@/components/nous/strategii";
+import { Traseu } from "@/components/nous/traseu";
 import { useNous } from "@/lib/nous/store";
 import { views, type NousSearch, type ViewId } from "@/lib/nous/types";
 import { Jump } from "@/components/nous/ui";
@@ -36,6 +37,7 @@ export function Shell({ search }: { search: NousSearch }) {
         m: next.m,
         c: next.c,
         nod: next.nod,
+        trail: next.trail,
       },
     });
   };
@@ -62,15 +64,17 @@ export function Shell({ search }: { search: NousSearch }) {
         </aside>
         <main>
           {search.id ? (
-            <Dossier id={search.id} go={go} back={search.view} />
+            <Dossier id={search.id} go={go} back={search.view} trail={search.trail} />
           ) : search.view === "atlas" ? (
             <Atlas />
           ) : search.view === "lab" ? (
-            <Labs lab={search.lab} go={go} />
+            <Labs lab={search.lab} go={go} trail={search.trail} />
           ) : search.view === "strategii" ? (
             <Strategii go={go} />
           ) : search.view === "caiet" ? (
             <Caiet go={go} ready={ready} />
+          ) : search.trail ? (
+            <Traseu id={search.trail} />
           ) : (
             <Creier initialQ={search.q} initialText={search.t} initialMessage={search.m} nodeId={search.nod} />
           )}

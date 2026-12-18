@@ -24,10 +24,12 @@ const blocks = [
 export function Dossier({
   id,
   back,
+  trail,
 }: {
   id: string;
   go: (next: NousSearch) => void;
   back: NousSearch["view"];
+  trail?: string;
 }) {
   const entry = getEntry(id);
   const saved = useNous((state) => state.saved);
@@ -50,8 +52,11 @@ export function Dossier({
 
   return (
     <article className="mx-auto flex max-w-3xl flex-col gap-4">
-      <a href={`?view=${back}`} className="inline-flex min-h-11 items-center text-sm text-muted">
-        Înapoi
+      <a
+        href={trail ? `?view=${back}&trail=${trail}` : `?view=${back}`}
+        className="inline-flex min-h-11 items-center text-sm text-muted"
+      >
+        {trail ? "Înapoi la traseu" : "Înapoi"}
       </a>
       <header className="flex flex-col gap-2">
         <Kicker>
@@ -94,7 +99,7 @@ export function Dossier({
             {related.map((item) => (
               <a
                 key={item.id}
-                href={`?view=${back}&id=${item.id}`}
+                href={`?view=${back}&id=${item.id}${trail ? `&trail=${trail}` : ""}`}
                 className="flex min-h-11 items-center rounded-sm border border-line px-3 text-left text-sm"
               >
                 {item.title}

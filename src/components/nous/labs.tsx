@@ -4,7 +4,7 @@ import { GapLab, KuleshovLab, OneMoreLab } from "@/components/nous/labs-gaze";
 import { Btn, Kicker, Panel } from "@/components/nous/ui";
 import { useMemo, useState } from "react";
 
-const catalog: { id: LabId; title: string; source: string; blurb: string }[] = [
+export const labCatalog: { id: LabId; title: string; source: string; blurb: string }[] = [
   { id: "ancorare", title: "Ancorarea", source: "Tversky & Kahneman, 1974", blurb: "Un număr absurd, pus înainte, trage estimarea." },
   { id: "incadrare", title: "Încadrarea", source: "Tversky & Kahneman, 1981", blurb: "Aceeași matematică, două rame, două alegeri." },
   { id: "pierdere", title: "Aversiunea la pierdere", source: "Kahneman & Tversky, 1979", blurb: "Un pariu cu valoare pozitivă, refuzat." },
@@ -26,9 +26,11 @@ const catalog: { id: LabId; title: string; source: string; blurb: string }[] = [
 
 export function Labs({
   lab,
+  trail,
 }: {
   lab?: LabId;
   go: (next: NousSearch) => void;
+  trail?: string;
 }) {
   const [query, setQuery] = useState("");
   const needle = query
@@ -36,16 +38,21 @@ export function Labs({
     .toLowerCase()
     .normalize("NFD")
     .replace(/\p{M}/gu, "");
-  const list = catalog.filter((item) => {
+  const list = labCatalog.filter((item) => {
     if (!needle) return true;
     return `${item.title} ${item.source} ${item.blurb}`.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").includes(needle);
   });
   if (!lab) {
     return (
       <div className="mx-auto flex max-w-3xl flex-col gap-4">
+        {trail && (
+          <a href={`?view=creier&trail=${trail}`} className="inline-flex min-h-11 items-center text-sm text-muted">
+            Înapoi la traseu
+          </a>
+        )}
         <header>
           <Kicker>Laborator</Kicker>
-          <h1 className="mt-2 font-display text-2xl md:text-4xl">{catalog.length} probe, pe tine.</h1>
+          <h1 className="mt-2 font-display text-2xl md:text-4xl">{labCatalog.length} probe, pe tine.</h1>
           <p className="nous-read mt-3 text-muted">
             O încercare nu te diagnostichează. Îți arată protocolul. Efectele clasice sunt,
             aproape toate, diferențe între grupuri, nu sentințe despre un om.
@@ -62,7 +69,7 @@ export function Labs({
           {list.map((item) => (
             <a
               key={item.id}
-              href={`?view=lab&lab=${item.id}`}
+              href={`?view=lab&lab=${item.id}${trail ? `&trail=${trail}` : ""}`}
               className="block rounded-xl border border-line bg-surface p-4 text-left"
             >
               <span className="font-mono text-xs text-subtle">{item.source}</span>
@@ -75,12 +82,19 @@ export function Labs({
     );
   }
 
-  const meta = catalog.find((item) => item.id === lab);
+  const meta = labCatalog.find((item) => item.id === lab);
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-4">
-      <a href="?view=lab" className="inline-flex min-h-11 items-center text-sm text-muted">
-        Toate probele
-      </a>
+      <div className="flex flex-wrap gap-4">
+        <a href={trail ? `?view=lab&trail=${trail}` : "?view=lab"} className="inline-flex min-h-11 items-center text-sm text-muted">
+          Toate probele
+        </a>
+        {trail && (
+          <a href={`?view=creier&trail=${trail}`} className="inline-flex min-h-11 items-center text-sm text-muted">
+            Înapoi la traseu
+          </a>
+        )}
+      </div>
       <header>
         <Kicker>{meta?.source}</Kicker>
         <h1 className="mt-2 font-display text-2xl md:text-4xl">{meta?.title}</h1>

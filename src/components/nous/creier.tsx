@@ -1,9 +1,9 @@
-import { brainContext, consult, cutNote, deepenReady, endsClean, markSpeech, replyTo, splitJob, talk, type Finding, type LineKind } from "@/lib/nous/agent";
+import { brainContext, consult, cutNote, deepenReady, endsClean, markSpeech, replyTo, scoreSpeech, splitJob, talk, type Finding, type LineKind, type SpeechScore } from "@/lib/nous/agent";
 import { deepenReading } from "@/lib/nous/deepen";
 import { audit, entriesByNode, nodes, trails } from "@/lib/nous/catalog";
 import type { NodeId } from "@/lib/nous/types";
 import { Connectome } from "@/components/nous/connectome";
-import { Jump, Kicker, Panel } from "@/components/nous/ui";
+import { Kicker, Panel } from "@/components/nous/ui";
 import { useEffect, useRef, useState, useMemo } from "react";
 
 type Turn = { role: "user" | "agent"; text: string };
@@ -93,7 +93,7 @@ export function Creier({ nodeId }: { initialQ?: string; initialText?: string; in
   function send() {
     const { task, speech } = separate(draft, ask);
     if (!speech && !task) return;
-    const userLine = task ? `${task}\n\n${speech}` : speech;
+    const userLine = task || "Citește textul din căsuță.";
     const last = [...logRef.current].reverse().find((item) => item.role === "user");
     if (last?.text === userLine) return;
 
@@ -160,6 +160,30 @@ export function Creier({ nodeId }: { initialQ?: string; initialText?: string; in
   const tail = draft.trim().slice(-80);
   const marks = useMemo(() => (draft.trim().length > 40 ? markSpeech(draft) : []), [draft]);
   const kindLabel: Record<LineKind, string> = { fapt: "Fapt", cerere: "Cerere", presiune: "Presiune", spus: "Spus" };
+  const [board, setBoard] = useState<SpeechScore | null>(null);
+  const [gap, setGap] = useState("");
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    const text = draft.trim();
+    if (text.length < 80) {
+      setBoard(null);
+      setGap("");
+      return;
+    }
+    if (!endsClean(text)) {
+      setBoard(null);
+      setGap(cutNote(text));
+      return;
+    }
+    setGap("");
+    const handle = window.setTimeout(() => {
+      const reading = consult("", text);
+      const found = reading.kind === "answer" || reading.kind === "guard" ? reading.findings : [];
+      setBoard(scoreSpeech(text, found, ask.trim()));
+    }, 420);
+    return () => window.clearTimeout(handle);
+  }, [draft, ask]);
   const bubbles: Turn[] =
     log.length > 0
       ? log
@@ -176,6 +200,75 @@ export function Creier({ nodeId }: { initialQ?: string; initialText?: string; in
         <Kicker>Chat</Kicker>
         <h1 className="font-display text-2xl text-fg">NOUS</h1>
       </header>
+
+      {gap && <p className="text-sm text-signal">{gap}</p>}
+      {board && (
+        <Panel>
+          <div className="flex items-end justify-between gap-4">
+            <p className="font-display text-5xl tabular-nums text-fg">
+              {board.score}
+              <span className="text-2xl text-muted">/10</span>
+            </p>
+            <p className="text-right text-sm text-muted">
+              {board.where}
+              <br />
+              {board.words} de cuvinte · {board.seconds}s
+            </p>
+          </div>
+          <div className="mt-4 flex flex-col gap-3">
+            {board.bars.map((bar) => (
+              <div key={bar.label} className="flex items-center gap-3">
+                <span className="w-24 shrink-0 text-sm text-fg">{bar.label}</span>
+                <span className="flex flex-1 gap-1">
+                  {[0, 1].map((step) => (
+                    <span key={step} className={`h-2 flex-1 rounded-xs ${step < bar.value ? "bg-accent" : "bg-elevated"}`} />
+                  ))}
+                </span>
+                <span className="w-8 text-right font-mono text-xs text-subtle tabular-nums">{bar.value}/2</span>
+              </div>
+            ))}
+          </div>
+          <details className="mt-4">
+            <summary className="min-h-11 cursor-pointer text-sm text-muted">De ce nota asta</summary>
+            <div className="mt-2 flex flex-col gap-2">
+              {board.bars.map((bar) => (
+                <p key={bar.label} className="nous-read text-sm text-muted">
+                  {bar.line}
+                </p>
+              ))}
+            </div>
+          </details>
+          {board.spoken && (
+            <div className="mt-4 border-t border-line pt-4">
+              <div className="flex items-center justify-between gap-3">
+                <Kicker>De spus</Kicker>
+                <button
+                  type="button"
+                  onClick={() => {
+                    void navigator.clipboard.writeText(board.spoken).then(
+                      () => {
+                        setCopied(true);
+                        window.setTimeout(() => setCopied(false), 1400);
+                      },
+                      () => undefined,
+                    );
+                  }}
+                  className="min-h-11 px-2 text-sm text-accent"
+                >
+                  {copied ? "Copiat" : "Copiază"}
+                </button>
+              </div>
+              <div className="mt-2 flex flex-col gap-2">
+                {board.spoken.split(/(?<=[.!?])\s+/).map((line, index) => (
+                  <p key={`${index}-${line.slice(0, 24)}`} className="nous-read text-base text-fg">
+                    {line}
+                  </p>
+                ))}
+              </div>
+            </div>
+          )}
+        </Panel>
+      )}
 
       <div className="flex flex-col gap-2">
         {bubbles.map((turn, index) => (
@@ -225,7 +318,7 @@ export function Creier({ nodeId }: { initialQ?: string; initialText?: string; in
             {endsClean(draft) ? "" : ". Nu are punct la final."}
           </p>
         )}
-        {marks.length > 0 && (
+        {marks.length > 0 && !board && (
           <div className="flex max-h-48 flex-col gap-1 overflow-y-auto">
             {marks.map((item, index) => (
               <p key={`${item.kind}-${index}`} className="text-sm text-muted">
@@ -297,17 +390,20 @@ export function Creier({ nodeId }: { initialQ?: string; initialText?: string; in
             <p className="mb-2 text-sm font-medium text-fg">Audit</p>
             <div className="flex flex-col gap-2 text-sm text-muted">
               {audit.map((row) => (
-                <p key={row.claim}>
+                <a key={row.claim} href={`?view=creier&id=${row.id}`} className="min-h-11">
                   <span className="text-fg">{row.claim}</span> — {row.verdict}
-                </p>
+                </a>
               ))}
             </div>
           </Panel>
           <Panel>
             <p className="mb-2 text-sm font-medium text-fg">Trasee</p>
-            <div className="flex flex-col gap-1">
+            <div className="flex flex-col gap-2">
               {trails.map((trail) => (
-                <Jump key={trail.id} query={{ view: "trasee", id: trail.id }} label={trail.title} className="text-sm text-accent" />
+                <a key={trail.id} href={`?view=creier&trail=${trail.id}`} className="min-h-11 text-sm text-accent">
+                  <span className="block text-fg">{trail.title}</span>
+                  <span className="text-muted">{trail.blurb}</span>
+                </a>
               ))}
             </div>
           </Panel>

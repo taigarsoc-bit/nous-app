@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { consult, replyTo, splitJob, talk } from "./agent.ts";
+import { consult, replyTo, scoreSpeech, splitJob, talk } from "./agent.ts";
 
 const speech =
   "Ultima șansă. Experții spun că toți vecinii au semnat deja împotriva lor. Dacă nu ești cu noi, pierzi tot.";
@@ -113,6 +113,11 @@ describe("creierul", () => {
     assert.doesNotMatch(said, /Te ține în clip/);
     assert.doesNotMatch(said, /alegeri americane/);
     assert.ok(spoken.length > 80);
+    const board = scoreSpeech(job.draft, reading.findings, job.task);
+    assert.ok(board);
+    assert.equal(board?.bars.length, 5);
+    assert.equal(board?.score, Number(said.match(/(\d+) din 10/)?.[1]));
+    assert.doesNotMatch(board?.spoken ?? "", /scrieți/i);
   });
 
   it("un text tăiat înainte de punct nu e notat ca discurs", () => {

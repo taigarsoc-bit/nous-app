@@ -79,4 +79,5 @@ export type NousSearch = {
   m?: string;
   c?: string;
   nod?: string;
+  trail?: string;
 };

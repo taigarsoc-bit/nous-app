@@ -11,6 +11,7 @@ const statusLabel: Record<Protocol["status"], string> = {
 };
 
 const filters: Array<Domain | "toate"> = ["toate", "protocol", "creier", "individ", "masa", "strategie"];
+const statuses: Array<Protocol["status"] | "toate"> = ["toate", "ține", "mort", "mic", "contestat"];
 
 function fold(value: string) {
   return value
@@ -22,15 +23,19 @@ function fold(value: string) {
 export function Atlas() {
   const [query, setQuery] = useState("");
   const [domain, setDomain] = useState<Domain | "toate">("toate");
+  const [status, setStatus] = useState<Protocol["status"] | "toate">("toate");
   const list = useMemo(() => {
     const needle = fold(query.trim());
     return entries.filter((entry) => {
       if (domain !== "toate" && entry.domain !== domain) return false;
+      if (status !== "toate" && !entry.protocols?.some((item) => item.status === status)) return false;
       if (!needle) return true;
-      const hay = fold([entry.title, entry.kicker, entry.summary, entry.tags.join(" ")].join(" "));
+      const hay = fold(
+        [entry.title, entry.kicker, entry.summary, entry.tags.join(" "), entry.protocols?.map((item) => item.cite).join(" ")].join(" "),
+      );
       return hay.includes(needle);
     });
-  }, [query, domain]);
+  }, [query, domain, status]);
 
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-4">
@@ -60,8 +65,28 @@ export function Atlas() {
           </button>
         ))}
       </div>
+      <div className="flex gap-2 overflow-x-auto pb-1">
+        {statuses.map((item) => (
+          <button
+            key={item}
+            type="button"
+            onClick={() => setStatus(item)}
+            className={
+              status === item
+                ? "min-h-11 shrink-0 rounded-sm bg-accent px-3 text-sm text-accent-fg"
+                : "min-h-11 shrink-0 rounded-sm border border-line px-3 text-sm text-muted"
+            }
+          >
+            {item === "toate" ? "Orice studiu" : statusLabel[item]}
+          </button>
+        ))}
+      </div>
       <p className="font-mono text-xs text-subtle tabular-nums">{list.length} rezultate</p>
-      {list.length === 0 && <p className="text-sm text-muted">Nicio fișă pentru „{query.trim()}”.</p>}
+      {list.length === 0 && (
+        <p className="text-sm text-muted">
+          {query.trim() ? `Nicio fișă pentru „${query.trim()}”.` : "Nicio fișă cu filtrul ăsta."}
+        </p>
+      )}
       <div className="flex flex-col gap-2">
         {list.map((entry) => {
           const protocol = entry.protocols?.find((item) => item.status === "ține") ?? entry.protocols?.[0];
@@ -79,6 +104,7 @@ export function Atlas() {
               </span>
               <span className="mt-1 block text-base text-fg">{entry.title}</span>
               <span className="mt-1 block text-sm text-muted">{entry.summary.split(/(?<=[.!?])\s/)[0]}</span>
+              {protocol && <span className="mt-2 block font-mono text-xs text-subtle">{protocol.n}</span>}
             </a>
           );
         })}
