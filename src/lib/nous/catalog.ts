@@ -1,0 +1,320 @@
+import type { Entry, NodeId, Trail } from "@/lib/nous/types";
+import { part1 } from "@/lib/nous/data/part1";
+import { part2 } from "@/lib/nous/data/part2";
+import { part3 } from "@/lib/nous/data/part3";
+import { part4 } from "@/lib/nous/data/part4";
+import { part5 } from "@/lib/nous/data/part5";
+import { part6 } from "@/lib/nous/data/part6";
+import { part7 } from "@/lib/nous/data/part7";
+import { part8 } from "@/lib/nous/data/part8";
+import { part9 } from "@/lib/nous/data/part9";
+import { part10 } from "@/lib/nous/data/part10";
+import { part11 } from "@/lib/nous/data/part11";
+import { part12 } from "@/lib/nous/data/part12";
+
+export const nodes: { id: NodeId; label: string; role: string; x: number; y: number }[] = [
+  { id: "pfc", label: "Prefrontal", role: "Control", x: 50, y: 12 },
+  { id: "acc", label: "Cingulat", role: "Conflict", x: 22, y: 30 },
+  { id: "dmn", label: "DMN", role: "Sine", x: 78, y: 30 },
+  { id: "ins", label: "Insulă", role: "Corp", x: 24, y: 52 },
+  { id: "amy", label: "Amigdală", role: "Saliență", x: 76, y: 52 },
+  { id: "hip", label: "Hipocamp", role: "Memorie", x: 32, y: 72 },
+  { id: "str", label: "Striatum", role: "Recompensă", x: 68, y: 72 },
+  { id: "hpa", label: "HPA", role: "Stres", x: 50, y: 86 },
+];
+
+export const domainLabel: Record<Entry["domain"], string> = {
+  creier: "Creier",
+  individ: "Individ",
+  masa: "Mase",
+  strategie: "Strategie",
+  protocol: "Protocol",
+};
+
+export const entries: Entry[] = [
+  ...part1,
+  ...part2,
+  ...part3,
+  ...part4,
+  ...part5,
+  ...part6,
+  ...part7,
+  ...part8,
+  ...part9,
+  ...part10,
+  ...part11,
+  ...part12,
+];
+
+export const entryById = new Map(entries.map((item) => [item.id, item]));
+
+export const trails: Trail[] = [
+  {
+    id: "decizie",
+    title: "Cum se ia o decizie",
+    blurb: "Două sisteme, o ramă, același număr.",
+    steps: [
+      { kind: "entry", id: "sisteme-duale" },
+      { kind: "entry", id: "prospect" },
+      { kind: "lab", id: "incadrare" },
+      { kind: "lab", id: "pierdere" },
+    ],
+  },
+  {
+    id: "dorinta",
+    title: "Dorință, nu plăcere",
+    blurb: "Dopamina nu este fericirea.",
+    steps: [
+      { kind: "entry", id: "rpe" },
+      { kind: "entry", id: "wanting-liking" },
+      { kind: "entry", id: "obicei" },
+      { kind: "lab", id: "stroop" },
+    ],
+  },
+  {
+    id: "grup",
+    title: "Grupul din craniu",
+    blurb: "Linii clare, acorduri goale, tăceri.",
+    steps: [
+      { kind: "entry", id: "conformitate" },
+      { kind: "entry", id: "ignoranta-pluralista" },
+      { kind: "lab", id: "conformitate" },
+      { kind: "lab", id: "ignoranta" },
+    ],
+  },
+  {
+    id: "multime",
+    title: "Mulțimea nu are un suflet",
+    blurb: "Praguri, cascade, un vaccin.",
+    steps: [
+      { kind: "entry", id: "praguri" },
+      { kind: "entry", id: "cascada-informationala" },
+      { kind: "lab", id: "cascada" },
+      { kind: "entry", id: "inoculare" },
+    ],
+  },
+  {
+    id: "captura",
+    title: "Auditul capturii",
+    blurb: "De la saliență la meniu, cu ce nu rezistă din versiunea populară.",
+    steps: [
+      { kind: "entry", id: "deturnare-amigdala" },
+      { kind: "entry", id: "recompensa-variabila" },
+      { kind: "lab", id: "variabila" },
+      { kind: "entry", id: "zeigarnik" },
+      { kind: "lab", id: "indignare" },
+      { kind: "entry", id: "aparare-feed" },
+    ],
+  },
+  {
+    id: "feed",
+    title: "Feed-ul nu e o oglindă",
+    blurb: "Negativitate, comparație, un raft deja ales.",
+    steps: [
+      { kind: "entry", id: "negativitate" },
+      { kind: "lab", id: "negativitate" },
+      { kind: "entry", id: "comparatie-sociala" },
+      { kind: "lab", id: "comparatie" },
+      { kind: "entry", id: "meniu-algoritmic" },
+      { kind: "lab", id: "meniu" },
+    ],
+  },
+  {
+    id: "privire",
+    title: "Cadrul nu te lasă să ieși",
+    blurb: "Tăietura scrie emoția. Golul te ține. Încă unul nu a fost ales.",
+    steps: [
+      { kind: "entry", id: "kuleshov" },
+      { kind: "lab", id: "kuleshov" },
+      { kind: "entry", id: "gol-curiozitate" },
+      { kind: "lab", id: "gol" },
+      { kind: "entry", id: "inca-unul" },
+      { kind: "lab", id: "inca-unul" },
+    ],
+  },
+  {
+    id: "registre",
+    title: "Protocoale, nu eseuri",
+    blurb: "N-ul, intervalul, și ce a murit când a fost numărat din nou.",
+    steps: [
+      { kind: "entry", id: "protocol-replicare" },
+      { kind: "entry", id: "protocol-backfire" },
+      { kind: "entry", id: "protocol-latane" },
+      { kind: "entry", id: "protocol-loftus" },
+      { kind: "entry", id: "protocol-somn-amigdala" },
+      { kind: "entry", id: "protocol-fmri" },
+    ],
+  },
+];
+
+export const audit: { claim: string; id: string; verdict: string }[] = [
+  {
+    claim: "95% din decizii sunt emoționale",
+    id: "sisteme-duale",
+    verdict: "Nu e din Kahneman. Nu e măsurat. Sistemul rapid propune. Nu există procentul ăsta.",
+  },
+  {
+    claim: "Westen: rațiunea nu se activează",
+    id: "creier-politic",
+    verdict: "Parțial. La 30 de partizani, dorsolateralul nu a crescut la amenințarea propriului candidat. Nu e un electorat.",
+  },
+  {
+    claim: "Deturnarea amigdalei",
+    id: "deturnare-amigdala",
+    verdict: "Parțial. Saliența și stresul îngustează prefrontalul. Nu există un comutator care stinge gândirea.",
+  },
+  {
+    claim: "Skinner, recompensa imprevizibilă",
+    id: "conditionare-operanta",
+    verdict: "Ține. Raportul variabil e real. Omul nu e porumbelul: mai există și informație, nu doar peleți.",
+  },
+  {
+    claim: "Pavlov pe relații și pe ton",
+    id: "conditionare-clasica",
+    verdict: "Tonul devine predictor. Apăsarea e operant, nu Pavlov. Sunt două mecanisme înlănțuite.",
+  },
+  {
+    claim: "Fogg, trigger intern și extern",
+    id: "modelul-fogg",
+    verdict: "Cadru de design, nu lege neurală. Prompt plus ușurință explică reflexul mai bine decât voința slabă.",
+  },
+  {
+    claim: "Zeigarnik, notificarea necitită",
+    id: "zeigarnik",
+    verdict: "Ipoteză bună, replicare neregulată. Badge-ul e o buclă deschisă, nu o garanție de revenire.",
+  },
+  {
+    claim: "Trauma bonding cu telefonul",
+    id: "intermitenta-sociala",
+    verdict: "Nu. Intermitența explică preocuparea. Trauma bonding cere abuz, frică și alinare de la același om.",
+  },
+  {
+    claim: "Plictiseala atrofiată",
+    id: "plictiseala",
+    verdict: "Toleranța la gol se subțiază. Creația garantată prin plictiseală e supra-vândută.",
+  },
+  {
+    claim: "Liberul arbitru e o iluzie a meniului",
+    id: "meniu-algoritmic",
+    verdict: "Meniul e deja o alegere. Libet nu dovedește că agentul nu există. Nu confunda degetul cu raftul.",
+  },
+  {
+    claim: "Validarea tribală, like-ul",
+    id: "sociometru",
+    verdict: "Sociometrul e real. Cifra publică îl externalizează. Nu orice like rănește pe termen lung.",
+  },
+  {
+    claim: "Comparație și dismorfie de filtru",
+    id: "dismorfie-filtru",
+    verdict: "Discrepanța de sine e reală. Snapchat dysmorphia nu e diagnostic. Seria clinică nu e o epidemie.",
+  },
+  {
+    claim: "FOMO",
+    id: "fomo",
+    verdict: "Definit de Przybylski. Verificarea nu poate să-l satureze, pentru că feed-ul produce mereu încă o absență.",
+  },
+  {
+    claim: "Bias de negativitate în algoritm",
+    id: "negativitate",
+    verdict: "Ține. Alarma captează. Algoritmul nu trebuie să iubească ura, doar să măsoare oprirea degetului.",
+  },
+  {
+    claim: "Bias de confirmare, toată lumea gândește la fel",
+    id: "camera-ecou",
+    verdict: "Confirmarea e reală. Bula ermetică e exagerată. Oamenii văd și opusul, apoi îl resping mai tare.",
+  },
+  {
+    claim: "Dopamina de dependență și detox-ul",
+    id: "dependenta-dezbatere",
+    verdict: "Wanting-ul se sensibilizează. Nu există un rezervor de dopamină pe care scroll-ul îl golește.",
+  },
+  {
+    claim: "Streak, serie, flacără",
+    id: "streak",
+    verdict: "Pierderea seriei doare mai tare decât ziua. Numărul poate înlocui obiceiul pe care îl măsura.",
+  },
+  {
+    claim: "Dark patterns",
+    id: "tipare-intunecate",
+    verdict: "Nu e persuasiune. Este fricțiune pusă doar pe refuz, ca să se poată spune că ai ales.",
+  },
+  {
+    claim: "Imaginea te lovește înaintea gândului",
+    id: "kuleshov",
+    verdict: "Frica mută judecata unei fețe neutre. Bucuria, în Calbi 2017, nu se deosebește de neutru (p = 0,17). Eye-tracking-ul lui Barratt nu a confirmat mitul.",
+  },
+  {
+    claim: "Neuronii oglindă te fac să simți clipul",
+    id: "mimica-faciala",
+    verdict: "Imitația feței, în milisecunde, e reală și mică. Povestea tare cu neuronii oglindă, la om, e supra-vândută.",
+  },
+  {
+    claim: "Nu mă pot opri din încă unul",
+    id: "inca-unul",
+    verdict: "Modelul de cost scufundat ține. Procentul pe o sesiune de video nu e în dosar, ca să nu fie inventat.",
+  },
+  {
+    claim: "Titlul cu gaură mă ține până la capăt",
+    id: "gol-curiozitate",
+    verdict: "Kang 2009: oamenii plătesc timp sau jetoane, caudatul anticipează. „Doare” nu a fost măsurat.",
+  },
+  {
+    claim: "Dopamina din cadru mă ține lipit",
+    id: "orientare-ne",
+    verdict: "Prima smulgere e noradrenalină, un reset de atenție. Dopamina e wanting-ul de după, nu plăcerea din pixeli.",
+  },
+  {
+    claim: "Următorul video trebuie să fie mai tare",
+    id: "escaladare",
+    verdict: "După un vârf, același cadru nu mai ajunge. Fluxul care premiază contrastul alunecă spre extrem.",
+  },
+  {
+    claim: "Corecția îi face pe oameni mai greșiți",
+    id: "protocol-backfire",
+    verdict: "Nu ca regulă. Nyhan, 2010, a văzut inversarea pe unele condiții. Wood și Porter: peste 10.100 de oameni, 52 de teme, niciun backfire.",
+  },
+  {
+    claim: "Când sunt mulți, nimeni nu ajută",
+    id: "protocol-latane",
+    verdict: "Probabilitatea ta scade: 85% singur, 31% dacă mai crezi că sunt patru. În 219 conflicte filmate, cineva a intervenit în 90,9%.",
+  },
+  {
+    claim: "Memoria e înregistrarea",
+    id: "protocol-loftus",
+    verdict: "Același film. Smashed 40,8 mph, contacted 31,8. O săptămână mai târziu, 16 din 50 au văzut cioburi care nu existau.",
+  },
+  {
+    claim: "Paradoxul alegerii",
+    id: "protocol-optiuni",
+    verdict: "Pe 5.036 de oameni, d = 0,02. Intervalul trece prin zero. Raftul lung nu e o lege.",
+  },
+  {
+    claim: "Dunning-Kruger, proștii se cred genii",
+    id: "protocol-dunning",
+    verdict: "Cvartila de jos era pe la percentila 12 și s-a estimat pe la 62. Graficul ține. Mecanismul special e contestat: regresia spre medie desenează și ea curba.",
+  },
+  {
+    claim: "70% din studiile de creier sunt false",
+    id: "protocol-fmri",
+    verdict: "Până la 70% fals-pozitive pe cluster, sub ipoteza nulă, nu 70% din lucrări. După corecție, extrapolarea a coborât spre circa 3.500 de analize de tipul acela.",
+  },
+  {
+    claim: "O lună fără Facebook îți repară mintea",
+    id: "protocol-facebook",
+    verdict: "Bunăstarea a urcat cu 0,09 abateri. Ai pierdut și știri. Nu e un rezervor de dopamină golit.",
+  },
+  {
+    claim: "Pixul din dinți te face fericit",
+    id: "protocol-zambet",
+    verdict: "Metoda a murit: 0,04 puncte, interval prin zero, 3.878 de oameni. O față făcută voit dă un plus mic, 0,40–0,49.",
+  },
+];
+
+export function getEntry(id: string | undefined) {
+  if (!id) return undefined;
+  return entries.find((entry) => entry.id === id);
+}
+
+export function entriesByNode(node: NodeId) {
+  return entries.filter((entry) => entry.node === node);
+}

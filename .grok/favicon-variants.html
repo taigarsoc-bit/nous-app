@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body { margin: 0; background: #666; display: flex; gap: 8px; padding: 8px; }
+      .cell { width: 16px; height: 16px; }
+      svg { width: 16px; height: 16px; display: block; }
+    </style>
+  </head>
+  <body>
+    <!-- A filled ring, nodes on midline -->
+    <div class="cell">
+      <svg viewBox="0 0 16 16">
+        <rect width="16" height="16" fill="#090A0C"/>
+        <circle cx="8" cy="8" r="5.15" fill="#B7C4CC"/>
+        <circle cx="8" cy="8" r="3.55" fill="#090A0C"/>
+        <circle cx="8" cy="2.85" r="1.55" fill="#ECEAE4"/>
+        <circle cx="12.46" cy="10.57" r="1.55" fill="#ECEAE4"/>
+        <circle cx="3.54" cy="10.57" r="1.55" fill="#ECEAE4"/>
+      </svg>
+    </div>
+    <!-- B stroke, square, thicker -->
+    <div class="cell">
+      <svg viewBox="0 0 16 16">
+        <rect width="16" height="16" fill="#090A0C"/>
+        <circle cx="8" cy="8" r="4.6" fill="none" stroke="#B7C4CC" stroke-width="1.6"/>
+        <circle cx="8" cy="3.4" r="1.55" fill="#ECEAE4"/>
+        <circle cx="11.98" cy="10.3" r="1.55" fill="#ECEAE4"/>
+        <circle cx="4.02" cy="10.3" r="1.55" fill="#ECEAE4"/>
+      </svg>
+    </div>
+    <!-- C rounded tile, filled ring -->
+    <div class="cell">
+      <svg viewBox="0 0 16 16">
+        <rect width="16" height="16" rx="3" fill="#090A0C"/>
+        <circle cx="8" cy="8" r="4.7" fill="#B7C4CC"/>
+        <circle cx="8" cy="8" r="3.25" fill="#090A0C"/>
+        <circle cx="8" cy="3.3" r="1.45" fill="#ECEAE4"/>
+        <circle cx="12.07" cy="10.35" r="1.45" fill="#ECEAE4"/>
+        <circle cx="3.93" cy="10.35" r="1.45" fill="#ECEAE4"/>
+      </svg>
+    </div>
+    <!-- D pixel-biased stroke on half pixels -->
+    <div class="cell">
+      <svg viewBox="0 0 16 16">
+        <rect width="16" height="16" rx="2" fill="#090A0C"/>
+        <circle cx="8" cy="8" r="5" fill="none" stroke="#B7C4CC" stroke-width="1.5"/>
+        <circle cx="8" cy="3" r="1.6" fill="#ECEAE4"/>
+        <circle cx="12.33" cy="10.5" r="1.6" fill="#ECEAE4"/>
+        <circle cx="3.67" cy="10.5" r="1.6" fill="#ECEAE4"/>
+      </svg>
+    </div>
+  </body>
+</html>

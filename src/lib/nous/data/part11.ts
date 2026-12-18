@@ -1,0 +1,48 @@
+import type { Entry } from "@/lib/nous/types";
+
+export const part11: Entry[] = [
+  {
+    id: "psihologia-multimilor",
+    domain: "masa",
+    node: "amy",
+    title: "Mulțimea nu are un suflet unic",
+    kicker: "Le Bon · 1895, și ce a rămas",
+    summary:
+      "Gustave Le Bon a descris cum, în mulțime, omul devine mai emoțional și mai sugestionabil. Ideea a fost citită de liderii secolului XX. Mecanismul real e mai simplu: pierderea inhibiției când ești anonim și când norma grupului schimbă ce e permis.",
+    mechanism:
+      "Le Bon vorbea de submersiune a personalității, sugestibilitate hipnotică și contagiune. Ce se vede azi: anonimatul reduce costul social al unui act, iar identitatea de grup redefinește ce e corect în acel moment. Nu e o «minte colectivă». Sunt decizii individuale sub informație locală și sub o normă schimbată.",
+    substrate:
+      "Nu există un organ al mulțimii. Contagiunea emoțională trece prin mimică, ritm și semnale autonome (insula, amigdală). Anonimatul și deindividualizarea reduc semnalele de răspundere personală. Modelul SIDE (identitate socială elaborată) arată că oamenii urmează norma grupului care e salient, nu se «transformă în bestie».",
+    evidence:
+      "Psychologie des foules, 1895. Le Bon a lucrat din anecdote și din Revoluția Franceză, pe care istoria ulterioară a corectat-o. Zimbardo și Diener au arătat efecte de anonimat în lab. Reicher și Drury au arătat că mulțimile reale au norme și scopuri, nu doar impuls. Contagiunea e reală pe emoție scurtă; pe comportament riscant cere întărire repetată (Centola).",
+    signature: "În sală se ridică tonul și se coboară pragul. Pe hol, același om e mai precaut. Sau: «toți strigau, așa că am strigat și eu».",
+    recognize: "Dacă comportamentul apare doar când nimeni nu poate fi numit și dispare când apare un martor, nu e «sufletul mulțimii». E costul răspunderii.",
+    design: "Fă vizibil cine face ce. Un nume, o cameră, o regulă spusă înainte. Protejează primul dezacord: un aliat prăbușește efectul de unanimitate.",
+    refuse: "Nu trata mulțimea ca pe o bestie de exploatat sau de temut în bloc. Nu inventa o «minte colectivă» ca să justifici forța sau propaganda. Le Bon a fost citit de Mussolini și de Hitler; nu e o recomandare.",
+    limits: "Cartea e de secol XIX, ideologică, rasistă pe alocuri, fără date sistematice. Nu prezice revoltele moderne. Nu înlocuiește modelele de prag (Granovetter) sau de identitate socială. «Mulțimea e întotdeauna proastă» e o propoziție falsă.",
+    tags: ["le bon", "lebon", "multime", "foules", "contagiune", "deindividualizare", "sugestie"],
+    related: ["deindividualizare", "contagiune", "praguri", "identitate-sociala", "conformitate"],
+  },
+  {
+    id: "principii-cialdini",
+    domain: "strategie",
+    node: "pfc",
+    title: "Șapte scurtături de da",
+    kicker: "Cialdini · Influența",
+    summary:
+      "Reciprocitate, angajament, dovadă socială, simpatie, autoritate, raritate, unitate. Nu sunt legi. Sunt scurtături pe care creierul le folosește când e grăbit sau nesigur. Fiecare are condiții și fiecare poate fi refuzat.",
+    mechanism:
+      "Cialdini a observat vânzători, fundraiseri și reclame, apoi a legat observațiile de experimente. Reciprocitatea creează o datorie mică. Angajamentul public închide ușa înapoi. Dovada socială umple golul de informație. Simpatia coboară garda. Autoritatea reduce incertitudinea. Raritatea ridică valoarea percepută. Unitatea face cererea să pară din interiorul grupului.",
+    substrate:
+      "Niciun circuit unic. Reciprocitatea și datoria ating rețele de datorie socială. Dovada socială folosește norma și incertitudinea. Autoritatea recrutează evaluarea de status. Raritatea atinge aversiunea la pierdere. Unitatea se sprijină pe identitate (Tajfel).",
+    evidence:
+      "Influence, 1984; Pre-Suasion, 2016, adaugă unitatea. Reciprocitatea și dovada socială au cele mai solide replicări pe teren. Angajamentul depinde de public și de liber. Raritatea e reală pe bunuri reale, slabă pe countdown-uri false. Unitatea e mai subțire ca dovadă directă, dar se sprijină pe identitate, care e solidă.",
+    signature: "«Mi-au dat ceva, deci datorez.» «Toți au luat.» «E expert.» «Ultimul loc.» «Suntem de-ai noștri.»",
+    recognize: "Dacă poți numi care scurtătură a fost folosită înainte să spui da, ai câștigat o secundă. Dacă nu, scurtătura a lucrat.",
+    design: "Folosește una, pe o cerere reală, cu o ieșire clară. Reciprocitate: dă ceva util fără șir. Dovadă: numere reale, de oameni comparabili. Autoritate: expertiză verificabilă pe subiectul exact.",
+    refuse: "Nu fabrica recenzii, stocuri, datorii sau «familie». Un principiu mincinos e manipulare, nu influență. Nu le stivui pe toate pe același mesaj: se anulează.",
+    limits: "Nu sunt 7 butoane. Efectele depind de context, de implicare (ELM) și de identitate. Multe «aplicații» de marketing nu au fost testate în condițiile pe care le pretind.",
+    tags: ["cialdini", "influenta", "reciprocitate", "dovada", "autoritate", "raritate", "unitate", "angajament"],
+    related: ["reciprocitate", "norme-dovada", "autoritate", "scarcitate", "simpatie", "unitate", "presuasiune", "ruta-periferica"],
+  },
+];

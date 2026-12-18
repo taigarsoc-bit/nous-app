@@ -1,0 +1,224 @@
+import type { Entry } from "@/lib/nous/types";
+
+export const part10: Entry[] = [
+  {
+    id: "marker-somatic",
+    domain: "creier",
+    node: "pfc",
+    title: "Fără emoție, decizia se blochează",
+    kicker: "Damasio · markerul somatic",
+    summary:
+      "Logica singură nu alege. Oamenii cu prefrontalul ventromedial lovit au inteligența intactă și tot nu pot hotărî: le lipsește semnalul din corp care marchează o variantă ca bună sau rea.",
+    mechanism:
+      "Un marker somatic e o senzație învățată, legată de un rezultat viitor. Înainte să calculezi, corpul înclină balanța. Fără el, variantele rămân egale pe hârtie și omul se învârte.",
+    substrate:
+      "Prefrontal ventromedial, amigdală, semnale viscerale. În proba de la Iowa, pielea celor sănătoși reacționează înainte de cărțile proaste. La pacienți, reacția anticipată lipsește.",
+    evidence:
+      "Bechara, Damasio, Damasio și Anderson, Cognition, 1994. Pacienții cu leziune ventromedială continuă pachetele care dau câștig mare și pierdere și mai mare. Controalele trec pe pachetele sigure. Ipoteza e contestată în detalii: Maia și McClelland, 2004, arată că unii știu regula și tot aleg prost. Nu e «emoția e totul». E «fără un semnal de valoare, calculul nu pornește».",
+    signature: "Știe argumentele și tot amână. Sau alege varianta care arată bine acum și doare mai târziu.",
+    recognize: "Dacă omul poate recita pro și contra și tot nu se mișcă, nu-i lipsește logica. Îi lipsește o miză simțită.",
+    design: "Fă costul viitor simțit acum: o sumă, o față, o consecință concretă. Nu un tabel.",
+    refuse: "Nu fabrica o emoție ca să înlocuiești o alegere. Un marker mincinos e o capcană, nu un ajutor.",
+    limits: "Nu orice leziune frontală face asta. Nu orice indecizie e neurologie. Proba de la Iowa nu e viața.",
+    tags: ["damasio", "somatic", "emotie", "decizie", "ventromedial", "iowa"],
+    related: ["sisteme-duale", "heuristica-afect", "prospect"],
+  },
+  {
+    id: "creier-politic",
+    domain: "masa",
+    node: "acc",
+    title: "Candidatul tău nu se judecă la rece",
+    kicker: "Westen · creierul politic",
+    summary:
+      "Când un partizan aude ceva rău despre omul lui, zona rațiunii reci aproape nu se aprinde. Se aprind conflictul și emoția. Concluzia e deja de partea echipei.",
+    mechanism:
+      "Raționamentul motivat: creierul caută ieșirea care păstrează identitatea și stinge disconfortul. Cifrele despre celălalt intră. Cifrele despre al tău sunt renegociate până dorul dispare.",
+    substrate:
+      "Westen și colegii, 2006: la 30 de partizani, amenințarea la propriul candidat a activat prefrontalul ventromedial, cingulatul, insula și orbitalul. Dorsolateralul, asociat cu raționamentul rece, nu a crescut.",
+    evidence:
+      "Journal of Cognitive Neuroscience, 2006, 18:1947–1958. n = 30, alegerile din 2004, SUA. E un studiu de imagistică, nu un recensământ. Spune unde se aprinde rețeaua, nu că «oamenii nu gândesc». Imagistica de grup din acei ani are și probleme de prag, vezi auditul fMRI.",
+    signature: "Aceeași faptă, două verdicte, după tricou. După justificare, o ușurare, ca și cum s-a închis un cont.",
+    recognize: "Dacă argumentul tău e respins doar când lovește echipa, nu ai o problemă de cifre. Ai o problemă de identitate.",
+    design: "Începe din valoarea lui, nu din atacul la omul lui. O poveste în care el rămâne cine crede că este trece mai departe decât un tabel.",
+    refuse: "Nu folosi loialitatea ca să ascunzi o faptă. Apărarea identității nu face fapta adevărată.",
+    limits: "30 de oameni într-un scaner nu sunt un electorat. Nu există un «comutator al rațiunii» stins. Efectul e despre miză personală, nu despre prostie.",
+    tags: ["westen", "partizan", "motivat", "fmri", "candidat", "identitate"],
+    related: ["ratiune-identitara", "identitate-sociala", "confirmare"],
+  },
+  {
+    id: "reciprocitate",
+    domain: "strategie",
+    node: "str",
+    title: "Datoria unui dar mic",
+    kicker: "Cialdini · reciprocitate",
+    summary:
+      "Un dar nesolicitat creează o datorie. Omul vrea să o închidă, chiar dacă darul nu l-a cerut și chiar dacă întoarcerea e mai scumpă.",
+    mechanism:
+      "Norma de schimb e veche: cine primește și nu dă înapoi rămâne dator. Darul mută cadrul din «vreau eu asta?» în «cum închid contul?».",
+    substrate:
+      "Nu e un circuit unic. E o normă socială cu o alarmă de statut: datoria neplătită se simte ca o restanță.",
+    evidence:
+      "Regan, 1971: o cola nesolicitată a dublat cumpărarea de bilete de tombolă față de condiția fără cadou. Efectul a ținut și când oamenii nu-l plăceau pe vânzător. Cialdini a făcut din asta primul principiu. Mărimea variază. Un cadou vizibil ca truc slăbește efectul.",
+    signature: "Primești ceva mic, apoi vine cererea. Refuzul se simte urât, nu calculat.",
+    recognize: "Dacă darul a venit înaintea cererii și nu l-ai cerut, e reciprocitate, nu generozitate.",
+    design: "Dă ceva care e chiar folositor și spune că nu obligă. O favoare cu nota de plată ascunsă nu e un dar.",
+    refuse: "Nu trimite cadouri ca să cumperi un da. Datoria fabricată nu e consimțământ.",
+    limits: "Nu orice cafea cumpără un vot. Oamenii care văd tehnica o resping. În unele culturi refuzul unui dar e politicos.",
+    tags: ["reciprocitate", "cialdini", "dar", "datorie", "regan"],
+    related: ["norme-dovada", "consistenta", "autoritate"],
+  },
+  {
+    id: "simpatie",
+    domain: "strategie",
+    node: "str",
+    title: "Spunem da celor care ne plac",
+    kicker: "Cialdini · simpatia",
+    summary:
+      "Cererea trece mai ușor de la cineva plăcut: asemănător, atrăgător, care ne face complimente sau cu care am râs.",
+    mechanism:
+      "Simpatia e o scurtătură. Dacă îmi place omul, presupun că și cererea e în regulă. Asemănarea și cooperarea cresc plăcerea. Competiția o scade.",
+    substrate:
+      "Evaluare socială rapidă: față, voce, apartenență. Nu e un modul separat. E același circuit care decide dacă cineva e de-al nostru.",
+    evidence:
+      "Efectele de atractivitate și de asemănare sunt dintre cele mai replicate în persuasiune. Complimentul funcționează chiar și când e vizibil, până la un punct. Dincolo, devine lingușeală și se întoarce.",
+    signature: "Da-ul vine înaintea argumentului, și vine cu un zâmbet.",
+    recognize: "Dacă ți-a plăcut omul și abia apoi ai auzit cererea, ai luat-o pe ruta simpatiei.",
+    design: "Fii clar și respectuos. Nu cumpăra plăcerea. O cerere cinstită nu are nevoie de un compliment ca să treacă.",
+    refuse: "Nu fabrica asemănare și nu flata ca să deschizi o ușă. Simpatia mimată e o mască.",
+    limits: "Plăcerea nu mută o decizie cu miză mare și cu timp de gândit. La urnă, identitatea bate zâmbetul.",
+    tags: ["simpatie", "cialdini", "placere", "asemanare", "compliment"],
+    related: ["identitate-sociala", "autoritate", "ruta-periferica"],
+  },
+  {
+    id: "unitate",
+    domain: "strategie",
+    node: "dmn",
+    title: "Unitatea: nu «ca mine», ci «de-al meu»",
+    kicker: "Cialdini · al șaptelea principiu",
+    summary:
+      "Dincolo de simpatie este unitatea: aceeași familie, același loc, aceeași credință. Cererea nu mai e de la un străin plăcut. E din interiorul nostru.",
+    mechanism:
+      "«Noi» schimbă standardul. Ce face unul de-ai noștri e aproape ce aș face eu. Refuzul se simte ca o trădare, nu ca o alegere.",
+    substrate:
+      "Identitate socială, Tajfel, plus loialitatea din fundamentele lui Haidt. Nu e un circuit nou. E apartenența pusă la lucru.",
+    evidence:
+      "Cialdini a adăugat unitatea după cele șase principii clasice, în Pre-Suasion, 2016. Dovezile sunt mai subțiri decât la reciprocitate sau la dovada socială. Efectul se sprijină pe identitate, care e solidă, nu pe o cifră unică.",
+    signature: "«Noi, ai locului» înainte de orice cerere. Ieșirea pare că te scoate din neam.",
+    recognize: "Dacă mesajul te primește în familie înainte să-ți spună ce vrea, e unitate.",
+    design: "Apartenența reală se spune o dată, cinstit. Nu o închiria ca să vinzi.",
+    refuse: "Nu inventa o familie ca să închizi refuzul. «Ești de-al nostru sau ești trădător» nu e unitate. E o capcană.",
+    limits: "Unitatea nu mișcă pe cineva a cărui identitate e construită împotriva grupului pe care i-l oferi.",
+    tags: ["unitate", "cialdini", "noi", "familie", "loialitate"],
+    related: ["identitate-sociala", "fundamente-morale", "simpatie"],
+  },
+  {
+    id: "presuasiune",
+    domain: "strategie",
+    node: "pfc",
+    title: "Ce se întâmplă înainte de mesaj",
+    kicker: "Cialdini · pre-suasiune",
+    summary:
+      "Momentul dinaintea frazei schimbă ce auzi în frază. O întrebare, o imagine, un cuvânt pus înainte deschide o ușă și închide alta.",
+    mechanism:
+      "Atenția e canalul. Ce e în față în secunda dinainte devine criteriul cu care judeci ce urmează. Nu convinge. Pregătește.",
+    substrate:
+      "Primește, apoi evaluează. Un indiciu recent crește accesibilitatea unei idei. E același mecanism ca ancorarea și ca disponibilitatea, mutat cu o secundă mai devreme.",
+    evidence:
+      "Cialdini, Pre-Suasion, 2016, adună studii de primire și de canalizare a atenției. Unele efecte de primire din acei ani nu s-au ținut la replicare. Direcția e reală: contextul dinainte schimbă interpretarea. Mărimea, nu. Nu trata cartea ca pe o lege.",
+    signature: "Înainte de cerere, o întrebare care nu pare o cerere. După, cererea pare consecința ta.",
+    recognize: "Dacă ți s-a pus o întrebare care îți ocupă mintea chiar înainte de mesaj, mesajul nu a început cu mesajul.",
+    design: "Spune contextul pe față. O întrebare cinstită înaintea unei cereri cinstite e în regulă. Una care îți fură criteriul, nu.",
+    refuse: "Nu planta un cadru ca omul să creadă că a ales singur. Pregătirea ascunsă e manipulare, chiar dacă fraza finală e adevărată.",
+    limits: "Oamenii atenți și inoculați văd cadrul. Efectele de primire sunt dintre cele mai fragile din literatură.",
+    tags: ["presuasiune", "cialdini", "inainte", "priming", "cadru"],
+    related: ["ancorare", "ruta-periferica", "inoculare"],
+  },
+  {
+    id: "bernays",
+    domain: "masa",
+    node: "dmn",
+    title: "Consimțământul fabricat",
+    kicker: "Bernays · relații publice, 1928",
+    summary:
+      "Bernays a descris meseria de a face o mulțime să își dorească ce i s-a pregătit, fără să vadă mâna. Nu e o lege a creierului. E o meserie. Merită cunoscută ca să o vezi.",
+    mechanism:
+      "Leagă o cerere de o dorință deja existentă: statut, frică, apartenență, expert. Nu argumentează cererea. O pune în haina unei nevoi vechi. Grupuri de fațadă și «știri» plantate fac cererea să pară că vine din altă parte.",
+    substrate:
+      "Nu are un circuit. Folosește dovada socială, autoritatea și identitatea. Creierul e același. Regia e nouă.",
+    evidence:
+      "Propaganda, 1928. Bernays a lucrat pentru industrie și pentru stat. Cartea e un manual de meserie, nu un experiment. Ce descrie se sprijină pe mecanisme care au fost măsurate mai târziu: norme, autoritate, transport narativ. Nu cita cartea ca dovadă că tehnica merge. Citeaz-o ca origine a meseriei.",
+    signature: "O dorință aparent spontană, cu aceiași oameni în spate și cu aceeași frază în guri diferite.",
+    recognize: "Dacă trei «voci independente» spun aceeași propoziție în aceeași săptămână, caută mâna.",
+    design: "Spune cine plătește și ce vrea. O campanie care moare dacă își spune numele era o fabrică de consimțământ.",
+    refuse: "Nu planta grupuri, nu pune știri, nu lega o marfă de o frică. A ști tehnica e ca să o refuzi, nu ca să o conduci.",
+    limits: "Nu orice mesaj coordonat e Bernays. Uneori oamenii chiar vor același lucru. Nu diagnostica o conspirație dintr-o frază repetată.",
+    tags: ["bernays", "propaganda", "consimtamant", "relatii", "fatada"],
+    related: ["inoculare", "transport-narativ", "norme-dovada"],
+  },
+  {
+    id: "prebunking",
+    domain: "masa",
+    node: "pfc",
+    title: "Vaccinul: vezi tehnica înainte",
+    kicker: "van der Linden · Foolproof",
+    summary:
+      "Dacă îți arăt tehnica înainte, pe un exemplu slab, atacul adevărat prinde mai greu. Nu te fac imun. Te fac atent la tipar.",
+    mechanism:
+      "Inocularea lui McGuire, mutată pe dezinformare: un avertisment, o doză mică din tehnică, o refutație. Recunoști scheletul data viitoare, nu doar exemplul.",
+    substrate:
+      "Nu e un vaccin biologic. E o schemă învățată: «asta e o tehnică, nu un fapt». Prefrontalul are un criteriu gata când vine atacul.",
+    evidence:
+      "McGuire, anii 1960, inoculare clasică. van der Linden și colegii au mutat-o pe prebunking: jocuri și clipuri scurte care arată tehnici ca emoția, polarizarea, falsul expert. Efectele pe recunoașterea tehnicii sunt reale și, în studii, țin zile sau săptămâni. Nu șterg o identitate. Nu opresc un om hotărât.",
+    signature: "După un exemplu, omul spune «asta e tehnica» înainte să spună «asta e adevărat».",
+    recognize: "Dacă poți numi tehnica dintr-o frază nouă, vaccinul a prins. Dacă doar repeți exemplul, nu.",
+    design: "Arată tehnica pe un caz neutru, apoi taci. Omul face legătura. Nu-i ține tu predica.",
+    refuse: "Nu numi «vaccin» o contra-poveste care e tot o manipulare. Prebunking-ul arată mecanismul. Nu îl înlocuiește cu altul.",
+    limits: "Efectul e pe recunoaștere, nu pe vot. Se stinge fără repetare. Nu bate o identitate amenințată.",
+    tags: ["linden", "foolproof", "prebunking", "inoculare", "vaccin", "tehnica"],
+    related: ["inoculare", "bernays", "ruta-periferica"],
+  },
+  {
+    id: "mobilizare-fata",
+    domain: "strategie",
+    node: "str",
+    title: "Votul îl aduce ușa, nu afișul",
+    kicker: "Gerber și Green · Get Out the Vote",
+    summary:
+      "Peste o sută de experimente pe teren: vizita față în față aduce voturi. Afișele, apelurile automate și mesajele în masă aduc aproape nimic.",
+    mechanism:
+      "Prezența unui om la ușă e o normă vie și o datorie mică. O hârtie nu e. Creierul răspunde la o persoană care a venit, nu la un slogan care a trecut.",
+    substrate:
+      "Nu e un circuit de campanie. E reciprocitate plus normă, în persoană. Distanța omoară ambele.",
+    evidence:
+      "Gerber și Green, American Political Science Review, 2000: circa 30.000 de alegători în New Haven, 1998. Canvassing-ul personal a crescut prezența cu aproximativ 6 puncte la cei contactați. Poșta, puțin. Telefonul, deloc. Meta-analizele ulterioare țin direcția: ușa bate hârtia.",
+    signature: "Mulți bani pe afișe, puțină mișcare la urnă. O după-amiază pe străzi mută mai mult.",
+    recognize: "Dacă planul e doar mesaj și nu e nimeni la ușă, planul pariază pe ce studiile nu găsesc.",
+    design: "Pune oamenii la ușă, cu o cerere simplă și o dată. Spune cine ești. Nu trimite un robot să pară un vecin.",
+    refuse: "Nu minți la ușă și nu nota vulnerabilitățile ca să revii cu o poveste. Prezența nu e o licență.",
+    limits: "6 puncte e dintr-un oraș, un an, un mesaj nepartizan. La alegeri mari și la alegători deja hotărâți, efectul e mai mic. Nu e o lege de 6%.",
+    tags: ["gerber", "green", "vot", "usa", "canvassing", "afis"],
+    related: ["norme-dovada", "reciprocitate", "frictiune"],
+  },
+  {
+    id: "canvass-adanc",
+    domain: "strategie",
+    node: "dmn",
+    title: "Zece minute în care asculți",
+    kicker: "Broockman și Kalla · deep canvassing",
+    summary:
+      "O conversație de circa 10 minute, în care asculți povestea omului în loc să îi ții un discurs, i-a mutat opinia pentru luni. Discursul nu. Ascultatul, da.",
+    mechanism:
+      "Omul își spune o poveste despre el și o leagă de celălalt. Nu i se dă o concluzie. Și-o construiește, ca să rămână consecvent cu ce a spus despre sine.",
+    substrate:
+      "Consistență plus perspectivă. Nu e hipnoză. E o autobiografie scurtă, ghidată, în care celălalt încape.",
+    evidence:
+      "Broockman și Kalla, Science, 2016, 352:220. 56 de oameni la ușă, 501 alegători în Florida de Sud, conversații de circa 10 minute despre prejudecata față de persoanele trans. Efectul a ținut cel puțin 3 luni și a fost de ordinul a 10 puncte pe un termometru de sentiment, la circa unul din zece. Nu a contat dacă persoana de la ușă era sau nu din grup. Studiul anterior, LaCour și Green 2014, a fost retras. Ăsta e cel care a rămas.",
+    signature: "Nu un discurs. O întrebare: «ți s-a întâmplat și ție să fii judecat?». Apoi tăcere.",
+    recognize: "Dacă ți se cere povestea înaintea concluziei, e canvass adânc, nu un sondaj.",
+    design: "Ascultă cu adevărat. Zece minute. Fără foaie de vorbe. Omul pleacă cu povestea lui, nu cu a ta.",
+    refuse: "Nu mima ascultatul ca să îl duci unde voiai. O ureche falsă e tot un discurs, mai urât.",
+    limits: "Un studiu, o temă, un loc. Nu mută orice opinie. Nu înlocuiește o faptă. Efectul nu e universal și nu e etern.",
+    tags: ["kalla", "broockman", "canvass", "asculta", "perspectiva", "science"],
+    related: ["consistenta", "identitate-sociala", "mobilizare-fata"],
+  },
+];

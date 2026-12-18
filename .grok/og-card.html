@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        background: #090a0c;
+        overflow: hidden;
+      }
+      .card {
+        width: 1200px;
+        height: 630px;
+        background: #090a0c;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 30px;
+      }
+      .word {
+        font-family: "Liberation Serif", "Times New Roman", serif;
+        font-weight: 400;
+        font-style: normal;
+        font-size: 168px;
+        line-height: 0.8;
+        letter-spacing: 0.16em;
+        padding-left: 0.16em;
+        color: #eceae4;
+      }
+      .tag {
+        margin: 0;
+        font-family: "Liberation Serif", "Times New Roman", serif;
+        font-weight: 400;
+        font-style: normal;
+        font-size: 36px;
+        line-height: 1;
+        letter-spacing: 0.01em;
+        color: #b7c4cc;
+      }
+      svg.mark {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="word">NOUS</div>
+      <svg class="mark" width="156" height="156" viewBox="0 0 176 176" aria-hidden="true">
+        <g fill="none" stroke="#B7C4CC" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="88" cy="88" r="64" stroke-width="2.25" />
+          <path d="M88 24 L143.425 120 L32.575 120 Z" stroke-width="1.65" />
+        </g>
+        <g fill="#ECEAE4">
+          <circle cx="88" cy="24" r="5.6" />
+          <circle cx="143.425" cy="120" r="5.6" />
+          <circle cx="32.575" cy="120" r="5.6" />
+        </g>
+      </svg>
+      <p class="tag">„Doar mintea și mulțimea.”</p>
+    </div>
+  </body>
+</html>

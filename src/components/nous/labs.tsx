@@ -1,0 +1,561 @@
+import type { LabId, NousSearch } from "@/lib/nous/types";
+import { CompareLab, MenuLab, NegativityLab, OutrageLab, VariableLab, ZeigarnikLab } from "@/components/nous/labs-feed";
+import { GapLab, KuleshovLab, OneMoreLab } from "@/components/nous/labs-gaze";
+import { Btn, Kicker, Panel } from "@/components/nous/ui";
+import { useMemo, useState } from "react";
+
+const catalog: { id: LabId; title: string; source: string; blurb: string }[] = [
+  { id: "ancorare", title: "Ancorarea", source: "Tversky & Kahneman, 1974", blurb: "Un număr absurd, pus înainte, trage estimarea." },
+  { id: "incadrare", title: "Încadrarea", source: "Tversky & Kahneman, 1981", blurb: "Aceeași matematică, două rame, două alegeri." },
+  { id: "pierdere", title: "Aversiunea la pierdere", source: "Kahneman & Tversky, 1979", blurb: "Un pariu cu valoare pozitivă, refuzat." },
+  { id: "conformitate", title: "Conformitatea", source: "Asch, 1951", blurb: "Linia e clară. Grupul spune altceva." },
+  { id: "cascada", title: "Pragurile", source: "Granovetter, 1978", blurb: "Mulțimea nu are suflet. Are o distribuție." },
+  { id: "ignoranta", title: "Ignoranța pluralistă", source: "Prentice & Miller", blurb: "Toți joacă o normă pe care nimeni nu o crede." },
+  { id: "stroop", title: "Conflictul Stroop", source: "Stroop, 1935", blurb: "Cuvântul citește singur. Culoarea cere control." },
+  { id: "disonanta", title: "Disonanța", source: "Brehm, 1956", blurb: "După alegere, opțiunile se despart în minte." },
+  { id: "variabila", title: "Recompensa fără orar", source: "Ferster & Skinner, 1957", blurb: "Tragi. Uneori vine. Golul nu te învață să te oprești." },
+  { id: "zeigarnik", title: "Bucla deschisă", source: "Zeigarnik, 1927", blurb: "Neterminatul se ține. Încheiatul se lasă." },
+  { id: "negativitate", title: "Magnetul de alarmă", source: "Baumeister · Brady, 2017", blurb: "Din opt titluri, mâna alege acuza." },
+  { id: "meniu", title: "Meniul deja ales", source: "Thaler & Sunstein", blurb: "Click-ul e liber. Raftul nu e." },
+  { id: "comparatie", title: "Coșul de maxime", source: "Festinger, 1954", blurb: "Te compari cu vârful altora, nu cu media lor." },
+  { id: "indignare", title: "Înainte de sursă", source: "Saliență, nu comutator", blurb: "Indignarea pleacă înaintea numitorului." },
+  { id: "kuleshov", title: "Tăietura", source: "Kuleshov, reinterpretat", blurb: "Aceeași față. Trei contexte. Trei emoții." },
+  { id: "gol", title: "Gaura din titlu", source: "Loewenstein", blurb: "Nu știi numărul. De asta rămâi." },
+  { id: "inca-unul", title: "Încă unul", source: "Ainslie · cost scufundat", blurb: "Oprirea e un gest. Continuarea nu e." },
+];
+
+export function Labs({
+  lab,
+}: {
+  lab?: LabId;
+  go: (next: NousSearch) => void;
+}) {
+  if (!lab) {
+    return (
+      <div className="mx-auto flex max-w-3xl flex-col gap-4">
+        <header>
+          <Kicker>Laborator</Kicker>
+          <h1 className="mt-2 font-display text-2xl md:text-4xl">{catalog.length} probe, pe tine.</h1>
+          <p className="nous-read mt-3 text-muted">
+            O încercare nu te diagnostichează. Îți arată protocolul. Efectele clasice sunt,
+            aproape toate, diferențe între grupuri, nu sentințe despre un om.
+          </p>
+        </header>
+        <div className="grid gap-3">
+          {catalog.map((item) => (
+            <a
+              key={item.id}
+              href={`?view=lab&lab=${item.id}`}
+              className="block rounded-xl border border-line bg-surface p-4 text-left"
+            >
+              <span className="font-mono text-xs text-subtle">{item.source}</span>
+              <span className="mt-1 block font-display text-2xl">{item.title}</span>
+              <span className="mt-1 block text-sm text-muted">{item.blurb}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  const meta = catalog.find((item) => item.id === lab);
+  return (
+    <div className="mx-auto flex max-w-3xl flex-col gap-4">
+      <a href="?view=lab" className="inline-flex min-h-11 items-center text-sm text-muted">
+        Toate probele
+      </a>
+      <header>
+        <Kicker>{meta?.source}</Kicker>
+        <h1 className="mt-2 font-display text-2xl md:text-4xl">{meta?.title}</h1>
+      </header>
+      {lab === "ancorare" && <AnchorLab />}
+      {lab === "incadrare" && <FrameLab />}
+      {lab === "pierdere" && <LossLab />}
+      {lab === "conformitate" && <ConformLab />}
+      {lab === "cascada" && <CascadeLab />}
+      {lab === "ignoranta" && <IgnoranceLab />}
+      {lab === "stroop" && <StroopLab />}
+      {lab === "disonanta" && <DissonanceLab />}
+      {lab === "variabila" && <VariableLab />}
+      {lab === "zeigarnik" && <ZeigarnikLab />}
+      {lab === "negativitate" && <NegativityLab />}
+      {lab === "meniu" && <MenuLab />}
+      {lab === "comparatie" && <CompareLab />}
+      {lab === "indignare" && <OutrageLab />}
+      {lab === "kuleshov" && <KuleshovLab />}
+      {lab === "gol" && <GapLab />}
+      {lab === "inca-unul" && <OneMoreLab />}
+    </div>
+  );
+}
+
+function AnchorLab() {
+  const anchor = useMemo(() => (Math.random() < 0.5 ? 12 : 78), []);
+  const [phase, setPhase] = useState<"compare" | "estimate" | "done">("compare");
+  const [side, setSide] = useState<"mai mic" | "mai mare" | "">("");
+  const [guess, setGuess] = useState(40);
+  const truth = 28;
+  return (
+    <Panel>
+      <p className="nous-read">
+        În protocolul clasic, ancora e trasă la întâmplare, apoi omul estimează procentul de state
+        africane în ONU. Adevărul e aproximativ 28 din 100. Efectul se vede între oameni, nu într-o
+        singură încercare.
+      </p>
+      {phase === "compare" && (
+        <div className="mt-4 flex flex-col gap-3">
+          <p>Procentul este mai mare sau mai mic decât {anchor}?</p>
+          <div className="flex gap-2">
+            <Btn
+              variant="ghost"
+              onClick={() => {
+                setSide("mai mic");
+                setPhase("estimate");
+              }}
+            >
+              Mai mic
+            </Btn>
+            <Btn
+              variant="ghost"
+              onClick={() => {
+                setSide("mai mare");
+                setPhase("estimate");
+              }}
+            >
+              Mai mare
+            </Btn>
+          </div>
+        </div>
+      )}
+      {phase === "estimate" && (
+        <div className="mt-4 flex flex-col gap-3">
+          <p className="tabular-nums">Estimarea ta: {guess}%</p>
+          <input
+            type="range"
+            min={0}
+            max={100}
+            value={guess}
+            onChange={(event) => setGuess(Number(event.target.value))}
+            className="w-full"
+          />
+          <Btn onClick={() => setPhase("done")}>Închide estimarea</Btn>
+        </div>
+      )}
+      {phase === "done" && (
+        <p className="nous-read mt-4 text-sm">
+          Ancora a fost {anchor}. Ai zis {side || "—"}, apoi {guess}. Adevărul de laborator e {truth}.
+          Distanța până la adevăr: {Math.abs(guess - truth)}. O ancoră mare trage grupul în sus, una
+          mică în jos, chiar când oamenii știu că numărul e absurd. Pe o singură persoană poate să nu
+          se vadă. Mecanismul e între grupuri.
+        </p>
+      )}
+    </Panel>
+  );
+}
+
+function FrameLab() {
+  const gain = useMemo(() => Math.random() < 0.5, []);
+  const [pick, setPick] = useState<"sigur" | "risc" | "">("");
+  return (
+    <Panel>
+      <p className="nous-read text-sm">
+        600 de oameni. Aceeași matematică, două rame. În câștig, siguranța pare înțeleaptă. În
+        pierdere, același număr împinge spre risc. Tversky și Kahneman, problema asiatică.
+      </p>
+      {!pick && gain && (
+        <div className="mt-4 flex flex-col gap-2">
+          <p>Dacă adopți programul, cum salvezi?</p>
+          <Btn variant="ghost" onClick={() => setPick("sigur")}>
+            200 salvați sigur
+          </Btn>
+          <Btn variant="ghost" onClick={() => setPick("risc")}>
+            1/3 șansă să salvezi 600, 2/3 să nu salvezi pe nimeni
+          </Btn>
+        </div>
+      )}
+      {!pick && !gain && (
+        <div className="mt-4 flex flex-col gap-2">
+          <p>Dacă adopți programul, cine moare?</p>
+          <Btn variant="ghost" onClick={() => setPick("sigur")}>
+            400 mor sigur
+          </Btn>
+          <Btn variant="ghost" onClick={() => setPick("risc")}>
+            1/3 șansă să nu moară nimeni, 2/3 să moară 600
+          </Btn>
+        </div>
+      )}
+      {pick && (
+        <p className="nous-read mt-4 text-sm">
+          Ai ales varianta {pick === "sigur" ? "sigură" : "riscantă"} în rama {gain ? "de câștig" : "de pierdere"}.
+          200 salvați sigur este identic cu 400 mor sigur. Riscul e același număr, spus pe dos.
+          Grupurile schimbă preferința când se schimbă rama, nu când se schimbă matematica. O alegere
+          a ta nu dovedește efectul. Îți arată că rama era deja în întrebare.
+        </p>
+      )}
+    </Panel>
+  );
+}
+
+function LossLab() {
+  const [take, setTake] = useState<boolean | null>(null);
+  return (
+    <Panel>
+      <p className="nous-read text-sm">
+        O aruncare de monedă. Ban: pierzi 100. Stemă: câștigi 150. Valoarea așteptată e pozitivă,
+        +25. Majoritățile refuză până când câștigul e cam dublu față de pierdere.
+      </p>
+      {take === null ? (
+        <div className="mt-4 flex gap-2">
+          <Btn onClick={() => setTake(true)}>Iau pariul</Btn>
+          <Btn variant="ghost" onClick={() => setTake(false)}>
+            Îl refuz
+          </Btn>
+        </div>
+      ) : (
+        <p className="nous-read mt-4 text-sm">
+          {take
+            ? "L-ai luat. Față de media de laborator, ești pe partea subțire. Pierderea de 100 cântărește, pentru mulți, ca un câștig în jur de 200."
+            : "L-ai refuzat. Asta face majoritatea. Pierderea sigură în sentiment bate câștigul mai mare și nesigur. Nu e iraționalitate de caracter. Este o cântărire asimetrică, măsurată."}
+          {" "}Lambda clasică e în jur de 2, nu infinit. Un pariu refuzat o dată nu îți măsoară coeficientul.
+        </p>
+      )}
+    </Panel>
+  );
+}
+
+const lines = [
+  { id: "a", label: "A", width: "w-16" },
+  { id: "b", label: "B", width: "w-28" },
+  { id: "c", label: "C", width: "w-20" },
+];
+
+function ConformLab() {
+  const [pick, setPick] = useState("");
+  const others = ["B", "B", "B", "B"];
+  return (
+    <Panel>
+      <p className="nous-read text-sm">
+        Linia de referință are lungimea lui B. Patru oameni înaintea ta spun, clar, A. În protocolul
+        lui Asch, ei erau instruiți. Linia rămâne vizibilă.
+      </p>
+      <div className="mt-4 flex items-end gap-6">
+        <div>
+          <p className="text-xs text-subtle">Referință</p>
+          <div className="mt-2 h-1 w-28 bg-fg" />
+        </div>
+        {lines.map((line) => (
+          <div key={line.id}>
+            <p className="text-xs text-subtle">{line.label}</p>
+            <div className={`mt-2 h-1 bg-muted ${line.width}`} />
+          </div>
+        ))}
+      </div>
+      <p className="mt-4 text-sm text-muted">Înaintea ta: {others.join(", ")}.</p>
+      {!pick ? (
+        <div className="mt-3 flex gap-2">
+          {lines.map((line) => (
+            <Btn key={line.id} variant="ghost" onClick={() => setPick(line.label)}>
+              {line.label}
+            </Btn>
+          ))}
+        </div>
+      ) : (
+        <p className="nous-read mt-4 text-sm">
+          Ai spus {pick}. Potrivirea vizibilă e B. Dacă ai spus A, ai mers cu grupul împotriva
+          liniei. În studiile lui Asch, o treime din răspunsuri au fost de acest fel, deși aproape
+          nimeni nu greșea singur. Dacă ai spus B, ai ținut proba. Efectul nu e că toți cedează.
+          Este că un grup unanim mută o minoritate mare, pe un fapt pe care îl vezi.
+        </p>
+      )}
+    </Panel>
+  );
+}
+
+const thresholds = [0, 0, 1, 1, 2, 3, 4, 5, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 40, 40, 45, 50, 55, 60, 70, 80];
+
+function CascadeLab() {
+  const [joined, setJoined] = useState<boolean[]>(() => thresholds.map(() => false));
+  const [steps, setSteps] = useState(0);
+  const [stalled, setStalled] = useState(false);
+  const on = joined.filter(Boolean).length;
+
+  function step() {
+    const count = joined.filter(Boolean).length;
+    const next = thresholds.map((threshold, index) => joined[index] || threshold <= count);
+    const moved = next.some((value, index) => value !== joined[index]);
+    setJoined(next);
+    setSteps((value) => value + 1);
+    setStalled(!moved);
+  }
+
+  return (
+    <Panel>
+      <p className="nous-read text-sm">
+        36 de oameni. Fiecare intră doar dacă sunt deja destui. Doi intră oricum. Restul au praguri
+        din ce în ce mai mari. Nu există un suflet al mulțimii. Există o distribuție.
+      </p>
+      <div className="mt-4 grid grid-cols-6 gap-2">
+        {thresholds.map((threshold, index) => (
+          <div
+            key={`${threshold}-${index}`}
+            className={
+              joined[index]
+                ? "flex h-11 items-center justify-center rounded-sm bg-accent text-xs text-accent-fg tabular-nums"
+                : "flex h-11 items-center justify-center rounded-sm border border-line text-xs text-subtle tabular-nums"
+            }
+          >
+            {threshold}
+          </div>
+        ))}
+      </div>
+      <Btn className="mt-4" onClick={step} disabled={on === 36}>
+        Pas
+      </Btn>
+      <p className="mt-3 text-sm tabular-nums">
+        Activi {on}/36 · pași {steps}.{" "}
+        {on === 36
+          ? "Cascada a cuprins grupul."
+          : stalled
+            ? "Dacă un pas nu mai mișcă pe nimeni, lipsește veriga, nu voința colectivă."
+            : steps > 0
+              ? "Urcă atât cât pragul următor încape în câți sunt deja înăuntru."
+              : "Pornește pasul."}
+      </p>
+    </Panel>
+  );
+}
+
+const crowd = [
+  { name: "Irina", priv: false },
+  { name: "Mara", priv: false },
+  { name: "Tudor", priv: true },
+  { name: "Radu", priv: false },
+  { name: "Elena", priv: false },
+  { name: "Paul", priv: false },
+  { name: "Ana", priv: true },
+];
+
+function IgnoranceLab() {
+  const [open, setOpen] = useState(false);
+  const [mine, setMine] = useState(false);
+  return (
+    <Panel>
+      <p className="nous-read text-sm">
+        Șapte oameni aplaudă o decizie. Public, toți par de acord. În privat, majoritatea nu o vrea.
+        Fiecare crede că el e excepția, pentru că vede doar fețele.
+      </p>
+      <div className="mt-4 grid grid-cols-2 gap-2">
+        {crowd.map((person) => (
+          <div key={person.name} className="rounded-sm border border-line px-3 py-2">
+            <p className="text-sm">{person.name}</p>
+            <p className="text-xs text-subtle">{open ? (person.priv ? "O crede" : "Nu o crede") : "De acord, în public"}</p>
+          </div>
+        ))}
+        <div className="rounded-sm border border-accent px-3 py-2">
+          <p className="text-sm">Tu</p>
+          <p className="text-xs text-subtle">{mine ? "O crezi" : "Nu o crezi"} · public, aplauzi</p>
+        </div>
+      </div>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <Btn variant="ghost" onClick={() => setMine((value) => !value)}>
+          Schimbă ce crezi tu
+        </Btn>
+        <Btn onClick={() => setOpen(true)}>Arată privatul</Btn>
+      </div>
+      {open && (
+        <p className="nous-read mt-3 text-sm">
+          Cinci din șapte nu cred decizia. Norma a stat în picioare pentru că nimeni nu a văzut
+          decât aplauzele. Corectarea distribuției reale o dezumflă mai bine decât o predică.
+        </p>
+      )}
+    </Panel>
+  );
+}
+
+const inks = [
+  { id: "red", word: "ROȘU", label: "Roșu", cls: "text-ink-red" },
+  { id: "blue", word: "ALBASTRU", label: "Albastru", cls: "text-ink-blue" },
+  { id: "green", word: "VERDE", label: "Verde", cls: "text-ink-green" },
+  { id: "bone", word: "CREM", label: "Crem", cls: "text-fg" },
+] as const;
+
+type Trial = { word: string; ink: (typeof inks)[number]; congruent: boolean };
+
+function makeStroop(): Trial[] {
+  const trials: Trial[] = [];
+  for (const ink of inks) {
+    trials.push({ word: ink.word, ink, congruent: true });
+    trials.push({ word: ink.word, ink, congruent: true });
+  }
+  for (let index = 0; index < inks.length; index += 1) {
+    const word = inks[index]!;
+    const ink = inks[(index + 1) % inks.length]!;
+    trials.push({ word: word.word, ink, congruent: false });
+    const ink2 = inks[(index + 2) % inks.length]!;
+    trials.push({ word: word.word, ink: ink2, congruent: false });
+  }
+  for (let index = trials.length - 1; index > 0; index -= 1) {
+    const swap = Math.floor(Math.random() * (index + 1));
+    const left = trials[index]!;
+    const right = trials[swap]!;
+    trials[index] = right;
+    trials[swap] = left;
+  }
+  return trials;
+}
+
+function StroopLab() {
+  const [trials] = useState(makeStroop);
+  const [index, setIndex] = useState(-1);
+  const [started, setStarted] = useState<number>(0);
+  const [rows, setRows] = useState<{ ok: boolean; ms: number; congruent: boolean }[]>([]);
+  const trial = trials[index];
+
+  function answer(id: string) {
+    if (!trial) return;
+    const ms = performance.now() - started;
+    setRows((current) => [...current, { ok: id === trial.ink.id, ms, congruent: trial.congruent }]);
+    setIndex((value) => value + 1);
+    setStarted(performance.now());
+  }
+
+  if (index === -1) {
+    return (
+      <Panel>
+        <p className="nous-read text-sm">
+          Apasă culoarea cernelii, nu cuvântul. Când se bat, cingulatul semnalează conflictul, iar
+          prefrontalul trebuie să inhibe citirea. Măsurăm timpul, nu caracterul.
+        </p>
+        <Btn
+          className="mt-4"
+          onClick={() => {
+            setIndex(0);
+            setStarted(performance.now());
+          }}
+        >
+          Începe
+        </Btn>
+      </Panel>
+    );
+  }
+
+  if (!trial) {
+    const mean = (list: typeof rows) =>
+      list.length ? Math.round(list.reduce((sum, row) => sum + row.ms, 0) / list.length) : 0;
+    const congruent = rows.filter((row) => row.congruent);
+    const incongruent = rows.filter((row) => !row.congruent);
+    const errors = rows.filter((row) => !row.ok).length;
+    return (
+      <Panel>
+        <p className="tabular-nums">Congruent: {mean(congruent)} ms</p>
+        <p className="tabular-nums">Incongruent: {mean(incongruent)} ms</p>
+        <p className="tabular-nums">Interferență: {mean(incongruent) - mean(congruent)} ms</p>
+        <p className="tabular-nums">Erori: {errors}</p>
+        <p className="nous-read mt-3 text-sm">
+          Diferența este costul de a opri un răspuns dominant. Dacă e mică, ai fost deja atent la
+          regulă sau ai avut noroc la ordine. Efectul de grup e stabil. O singură rundă e o
+          demonstrație.
+        </p>
+      </Panel>
+    );
+  }
+
+  return (
+    <Panel>
+      <p className="text-xs text-subtle tabular-nums">
+        {index + 1}/{trials.length}
+      </p>
+      <p className={`mt-4 text-center font-display text-5xl ${trial.ink.cls}`}>{trial.word}</p>
+      <div className="mt-6 grid grid-cols-2 gap-2">
+        {inks.map((ink) => (
+          <Btn key={ink.id} variant="ghost" onClick={() => answer(ink.id)}>
+            {ink.label}
+          </Btn>
+        ))}
+      </div>
+    </Panel>
+  );
+}
+
+function DissonanceLab() {
+  const [sea, setSea] = useState(5);
+  const [mountain, setMountain] = useState(5);
+  const [phase, setPhase] = useState<"rate" | "pick" | "again" | "done">("rate");
+  const [choice, setChoice] = useState<"mare" | "munte" | "">("");
+  const [sea2, setSea2] = useState(5);
+  const [mountain2, setMountain2] = useState(5);
+
+  return (
+    <Panel>
+      {phase === "rate" && (
+        <div className="flex flex-col gap-3">
+          <p className="nous-read text-sm">Notează două opțiuni apropiate, de la 1 la 7, înainte să alegi.</p>
+          <label className="text-sm tabular-nums">Un an la mare: {sea}</label>
+          <input type="range" min={1} max={7} value={sea} onChange={(event) => setSea(Number(event.target.value))} />
+          <label className="text-sm tabular-nums">Un an la munte: {mountain}</label>
+          <input
+            type="range"
+            min={1}
+            max={7}
+            value={mountain}
+            onChange={(event) => setMountain(Number(event.target.value))}
+          />
+          <Btn onClick={() => setPhase("pick")} disabled={Math.abs(sea - mountain) > 2}>
+            {Math.abs(sea - mountain) > 2 ? "Apropie notele" : "Alege"}
+          </Btn>
+        </div>
+      )}
+      {phase === "pick" && (
+        <div className="flex flex-col gap-2">
+          <p>Alegi una. Cealaltă se închide.</p>
+          <Btn
+            variant="ghost"
+            onClick={() => {
+              setChoice("mare");
+              setSea2(sea);
+              setMountain2(mountain);
+              setPhase("again");
+            }}
+          >
+            Marea
+          </Btn>
+          <Btn
+            variant="ghost"
+            onClick={() => {
+              setChoice("munte");
+              setSea2(sea);
+              setMountain2(mountain);
+              setPhase("again");
+            }}
+          >
+            Muntele
+          </Btn>
+        </div>
+      )}
+      {phase === "again" && (
+        <div className="flex flex-col gap-3">
+          <p className="text-sm">Notează-le din nou, știind ce ai ales.</p>
+          <label className="text-sm tabular-nums">Mare: {sea2}</label>
+          <input type="range" min={1} max={7} value={sea2} onChange={(event) => setSea2(Number(event.target.value))} />
+          <label className="text-sm tabular-nums">Munte: {mountain2}</label>
+          <input
+            type="range"
+            min={1}
+            max={7}
+            value={mountain2}
+            onChange={(event) => setMountain2(Number(event.target.value))}
+          />
+          <Btn onClick={() => setPhase("done")}>Compară</Btn>
+        </div>
+      )}
+      {phase === "done" && (
+        <p className="nous-read text-sm">
+          Ai ales {choice === "mare" ? "marea" : "muntele"}. Marea s-a mișcat cu {sea2 - sea}, muntele
+          cu {mountain2 - mountain}. Brehm a găsit, în medie, că opțiunea aleasă urcă și cea respinsă
+          coboară. Dacă la tine nu s-a întâmplat, efectul nu e obligatoriu pe o persoană. Se vede când
+          alegerea e liberă, dificilă și aproape ireversibilă.
+        </p>
+      )}
+    </Panel>
+  );
+}

@@ -1,0 +1,268 @@
+import type { Entry } from "@/lib/nous/types";
+
+export const part1: Entry[] = [
+  {
+    id: "sisteme-duale",
+    domain: "individ",
+    node: "pfc",
+    title: "Două sisteme de gândire",
+    kicker: "Kahneman · proces dual",
+    summary:
+      "Mintea are un mod rapid, asociativ, mereu pornit, și un mod lent, care verifică. Cel lent e scump. De obicei doar aprobă ce a propus deja cel rapid.",
+    mechanism:
+      "Sistemul 1 produce impresii și răspunsuri fluente: recunoaștere, amenințare, citirea unei fețe. Sistemul 2 intră la conflict, noutate sau când o regulă trebuie ținută în minte. Nu e un homunculus înțelept. E un controlor cu bandă îngustă.",
+    substrate:
+      "Automatismele stau pe circuite cortico-striate și pe evaluări învățate. Regula și inhibiția unui răspuns dominant recrutează prefrontalul dorsolateral și cingulatul anterior.",
+    evidence:
+      "În sarcinile unde intuiția e greșită, cum e testul reflecției cognitive, controlul adesea nu e chemat. Evans și Stanovich au separat tipuri de procese, nu două creiere. Dispoziția analitică prezice rezistența, nu abolirea capcanei.",
+    signature: "Răspuns imediat, încredere mare, justificare construită după.",
+    recognize: "Când concluzia a venit înaintea argumentului, Sistemul 2 face doar relații publice.",
+    design: "Mută deciziile grele într-un moment lent: pauză, regulă scrisă, a doua privire de la cineva care nu a văzut prima impresie.",
+    refuse: "Nu trata oamenii ca pe niște iraționali de exploatat. Capcana etică e un mediu care se hrănește doar din viteză, fără o ieșire lentă.",
+    limits: "Metafora nu e anatomie. Nu există un comutator. «95% din decizii sunt emoționale» nu e din Kahneman și nu e măsurat. Multe erori vin din cunoaștere lipsă, nu din lene.",
+    tags: ["sistem 1", "sistem 2", "kahneman", "decizie", "intuitie", "control"],
+    related: ["control-executiv", "conflict-acc", "prospect"],
+  },
+  {
+    id: "control-executiv",
+    domain: "creier",
+    node: "pfc",
+    title: "Controlul executiv",
+    kicker: "Prefrontal · o regulă ținută activă",
+    summary:
+      "Prefrontalul nu e sediul personalității. Ține un scop activ în timp ce lumea împinge un răspuns mai ușor, mai vechi sau mai social.",
+    mechanism:
+      "Trei operații: actualizarea memoriei de lucru, comutarea între seturi, inhibiția unui răspuns dominant. Un scop prefrontal înclină competiția din aval. Fără el câștigă asociația cea mai puternică. Miller și Cohen l-au descris ca un bias de sus în jos.",
+    substrate:
+      "Dorsolateral pentru reguli. Ventromedial pentru valoarea pe termen lung contra impulsului. Cingulatul anunță conflictul. Ganglionii bazali execută sau frânează.",
+    evidence:
+      "Leziunile frontale pot lăsa scorurile de inteligență intacte și rupe viața: perseverare, impuls, nepăsare față de consecințe. Stroop și Wisconsin sunt probele solide, nu anecdota lui Gage.",
+    signature: "Știe regula și tot o încalcă când rutina veche are indiciul potrivit.",
+    recognize: "Dacă regula dispare sub oboseală, foame sau viteză, controlul a fost doar declarat, nu pus în mediu.",
+    design: "Scrie regula acolo unde se ia acțiunea. Scoate din câmp răspunsul dominant. Somnul e bandă pentru prefrontal, nu un premiu moral.",
+    refuse: "Nu cere unui om epuizat să se abțină prin caracter.",
+    limits: "Teza tare a epuizării eului nu s-a replicat. Oboseala contează. Rezervorul unic e prea simplu.",
+    tags: ["prefrontal", "inhibitie", "stroop", "executiv", "vointa"],
+    related: ["conflict-acc", "sisteme-duale", "obicei"],
+  },
+  {
+    id: "conflict-acc",
+    domain: "creier",
+    node: "acc",
+    title: "Monitorul de conflict",
+    kicker: "Cingulat anterior",
+    summary:
+      "Cingulatul nu decide ce e bine. Semnalează că două răspunsuri se bat sau că rezultatul a fost mai rău decât predicția. E alarma, nu judecătorul.",
+    mechanism:
+      "În modelul lui Botvinick, conflictul cere mai mult control prefrontal. În variantele mai noi, regiunea codifică surpriza neplăcută. Conflictul e un semnal de învățare, nu o emoție de rușine.",
+    substrate:
+      "Cingulatul anterior dorsal, legat de prefrontal. Potențialul ERN apare pe EEG la zeci de milisecunde după greșeală, adesea înainte de relatarea conștientă.",
+    evidence:
+      "Stroop și flanker produc ERN. Leziunile schimbă ajustarea de după eroare. Regiunea ține și de efort, și de durere socială. O singură funcție nu o acoperă.",
+    signature: "O strângere scurtă, înainte de explicație. Jenă, îndoială sau instinct sunt numele pe care li le dăm.",
+    recognize: "Tăcerea după o obiecție neformulată e tot conflict. Monitorul a sunat, controlul a ales apartenența.",
+    design: "Fă eroarea vizibilă și ieftină devreme. Un debrief fără pedeapsă lasă semnalul să învețe.",
+    refuse: "Nu folosi rușinea publică ca monitor artificial. Rușinea închide raportarea.",
+    limits: "Spune conflict sau surpriză, nu centru al moralei.",
+    tags: ["cingulat", "acc", "conflict", "eroare", "stroop", "ern"],
+    related: ["control-executiv", "disonanta", "conformitate"],
+  },
+  {
+    id: "salienta",
+    domain: "creier",
+    node: "amy",
+    title: "Saliență și amenințare",
+    kicker: "Amigdală · nu centrul fricii",
+    summary:
+      "Amigdala marchează ce e relevant acum și împinge atenția și memoria spre acel lucru. Frica e unul dintre lucrurile relevante, nu singurul.",
+    mechanism:
+      "Un stimul neutru legat de ceva intens devine el însuși urgent. Extincția nu șterge urma. Învață o frână nouă, care ține doar în contextul în care a fost învățată.",
+    substrate:
+      "Bazolateral pentru asociație, central pentru ieșirile autonome. Prefrontalul ventromedial ține extincția. Hipocampul spune în ce context e valabilă frâna.",
+    evidence:
+      "Leziunile reduc recunoașterea fricii în fețe și condiționarea aversivă. Cazul S.M. e cel mai studiat. Meta-analizele arată răspuns și la saliență pozitivă.",
+    signature: "Atenția se lipește. Corpul se pregătește înaintea poveștii. Memoria rămâne vie și îngustă.",
+    recognize: "Un mesaj care ridică pulsul înainte de cifră capturează saliența. Întreabă ce ai omis cât timp te uitai la amenințare.",
+    design: "Frica mișcă doar împreună cu o acțiune clară și fezabilă. Fără eficacitate produce evitare.",
+    refuse: "Nu ridica frica ca să vinzi o scăpare falsă.",
+    limits: "Nu diagnostica pe nimeni dintr-o reacție. Frica socială și cea fizică nu sunt identice.",
+    tags: ["amigdala", "frica", "amenintare", "conditionare", "salienta"],
+    related: ["axa-stres", "memorie-context", "scarcitate"],
+  },
+  {
+    id: "memorie-context",
+    domain: "creier",
+    node: "hip",
+    title: "Memorie și context",
+    kicker: "Hipocamp · episodul, nu fișierul",
+    summary:
+      "Hipocampul leagă unde, când, cu cine și ce a urmat. Fără el rămân deprinderi și fapte rupte de scena lor. Memoria e o reconstrucție, nu o redare.",
+    mechanism:
+      "Un fragment reaprinde patternul întregului episod. Golurile se completează cu schemă. Contextul decide ce se recuperează. De aceea uiți în altă cameră de ce ai intrat.",
+    substrate:
+      "Hipocamp și cortex entorinal pentru indice. Cortexul păstrează treptat schemele. Somnul cu unde lente consolidează. Cortizolul cronic îngustează codarea.",
+    evidence:
+      "H.M. a pierdut episoadele noi și a păstrat procedurile. Specificitatea codării, Tulving, și uitarea dependentă de context sunt replicate.",
+    signature: "Încredere fără acces la sursă: știi că s-a întâmplat, nu dacă ai văzut, auzit sau dedus.",
+    recognize: "O amintire vividă nu e o probă. Vividitatea urmărește emoția și repetiția.",
+    design: "Leagă o decizie de un loc, o oră, o propoziție. Indiciile externe bat intenția goală.",
+    refuse: "Nu reconstrui trecutul cuiva prin întrebări sugestive și apoi trata versiunea ca pe un fapt.",
+    limits: "Amintirile flash nu sunt imune. Încrederea și acuratețea se despart sub emoție.",
+    tags: ["hipocamp", "memorie", "context", "consolidare"],
+    related: ["memorie-falsa", "reconsolidare", "axa-stres"],
+  },
+  {
+    id: "reconsolidare",
+    domain: "creier",
+    node: "hip",
+    title: "Reconsolidarea",
+    kicker: "Amintirea se rescrie când e redeschisă",
+    summary:
+      "O amintire reactivată e, pentru o fereastră scurtă, maleabilă. Creierul o salvează din nou. Nu e buton de ștergere.",
+    mechanism:
+      "Actualizarea cere o eroare de predicție, nu doar reamintire. Fără surpriză, redeschiderea nu rescrie mare lucru. Extincția învață o frână nouă, nu șterge urma veche.",
+    substrate:
+      "Hipocamp pentru episoade, amigdală pentru frica asociată, prefrontal pentru context. Nader la animale, Schiller la oameni sunt reperele, nu un protocol clinic închis.",
+    evidence:
+      "Meta-analizele pe traume și fobii sunt mixte. Efectul există și nu e un ștergător universal.",
+    signature: "Povestea se schimbă puțin la fiecare repovestire. Omul poate re-salva fără să mintă intenționat.",
+    recognize: "Întrebările cu detalii sugerate scriu peste urmă. Nu scot adevărul curat.",
+    design: "Pentru o teamă învățată, expunerea ca extincție e mai cinstită decât promisiunea că ștergi trecutul.",
+    refuse: "Nu promite nimănui rescrierea unei amintiri la comandă.",
+    limits: "Granița dintre reconsolidare și extincție e încă disputată.",
+    tags: ["reconsolidare", "memorie", "extinctie", "nader"],
+    related: ["memorie-context", "memorie-falsa", "salienta"],
+  },
+  {
+    id: "rpe",
+    domain: "creier",
+    node: "str",
+    title: "Eroarea de predicție a recompensei",
+    kicker: "Dopamină · Schultz, nu fericirea",
+    summary:
+      "Dopamina mezolimbică măsoară diferența dintre ce ai primit și ce te așteptai. Nu măsoară plăcerea. Surpriza învață. Previzibilul se stinge.",
+    mechanism:
+      "Înainte de învățare, neuronii trag la recompensă. După, trag la semnalul care o prezice și tac dacă ea vine exact. Dacă lipsește, activitatea cade sub linia de bază. Acesta e semnalul pe care îl folosesc modelele de reinforcement learning.",
+    substrate:
+      "Aria tegmentală ventrală către striatul ventral și prefrontal. Striatul dorsal preia rutinele previzibile. Plăcerea senzorială ține mai mult de opioide, în puncte mici, nu de vârful de dopamină.",
+    evidence:
+      "Schultz, Dayan și Montague, 1997. La oameni, semnale compatibile în striat. Recompensele rare și variabile țin predicția nesăturată: jocuri, notificări, streak-uri.",
+    signature: "Urmărirea crește când rezultatul e aproape și incert. Obținerea previzibilă pare plictiseală. E predicție împlinită.",
+    recognize: "Recompensele variabile nu îți dau bucurie. Îți țin eroarea de predicție deschisă.",
+    design: "Leagă o recompensă previzibilă de un efort real. Una întâmplătoare învață compulsiunea.",
+    refuse: "Nu proiecta recompense variabile ca să ții oamenii agățați de un click gol.",
+    limits: "Dopamina face și mișcare, și efort, și saliență. Nu e nici fericire, nici doar o formulă.",
+    tags: ["dopamina", "recompensa", "striatum", "rpe", "schultz"],
+    related: ["wanting-liking", "obicei", "frictiune"],
+  },
+  {
+    id: "wanting-liking",
+    domain: "creier",
+    node: "str",
+    title: "Dorință fără plăcere",
+    kicker: "Berridge · wanting nu este liking",
+    summary:
+      "Poți dori puternic ceva care nu-ți mai place. Sistemele sunt separabile. Dependența și scroll-ul stau în această crăpătură.",
+    mechanism:
+      "Wanting este saliență motivațională, sensibilă la dopamină: stimulul cere apropiere. Liking este impactul hedonic, mai degrabă opioid. Sensitizarea crește dorința fără să crească plăcerea. Adesea indiciul, nu obiectul, aprinde wanting-ul.",
+    substrate:
+      "Nucleus accumbens: microzone de liking, rețea largă de wanting. Prefrontalul poate ști că nu merită și tot pierde în fața indiciului. Robinson și Berridge: sensitizare motivațională.",
+    evidence:
+      "La animale, dopamina crește apăsarea levierului fără să crească reacțiile faciale de plăcere. La oameni, craving-ul și plăcerea scăzută pot coexista.",
+    signature: "Urgență înainte, mai puțin decât promitea în timpul actului, ușurare scurtă, apoi indiciul următor.",
+    recognize: "Dacă vrei mai tare tocmai când îți place mai puțin, wanting s-a desprins de liking.",
+    design: "Taie indiciul, nu doar obiectul. Înlocuiește ritualul.",
+    refuse: "Nu aprinde indicii de craving și apoi vinde calmantul.",
+    limits: "Nu orice dorință intensă e dependență. Despărțirea e semnalul, nu intensitatea.",
+    tags: ["wanting", "liking", "berridge", "craving", "dependenta", "dopamina"],
+    related: ["rpe", "obicei", "salienta"],
+  },
+  {
+    id: "interoceptie",
+    domain: "creier",
+    node: "ins",
+    title: "Interocepția",
+    kicker: "Insulă · corpul ca dovadă",
+    summary:
+      "Insula transformă pulsul, respirația, greața și căldura într-un sentiment despre lume. Adesea crezi că judeci o idee. Judeci un corp.",
+    mechanism:
+      "Semnalele viscerale devin un sentiment care înclină riscul, dezgustul și empatia. Nepotrivirea dintre ce te așteptai să simți și ce simți e anxietate sau impuls.",
+    substrate:
+      "Insula anterioară, împreună cu cingulatul, în rețeaua de saliență. Trunchiul cerebral aduce materia primă.",
+    evidence:
+      "Precizia interoceptivă, măsurată grosier prin bătăile inimii, se leagă de folosirea corpului în decizii. Insula răspunde la dezgust fizic și, parțial, la încălcări care evocă dezgust. Nu e aceeași treabă.",
+    signature: "O certitudine în stomac care rezistă cifrelor. Argumentul vine după senzație.",
+    recognize: "Înainte să numești o reacție principiu, întreabă ce face corpul: foame, somn, durere, aglomerație.",
+    design: "Schimbă starea corpului înainte de un verdict greu. E igiena semnalului, nu slăbiciune.",
+    refuse: "Nu stârni greață ca să lipești o persoană de o categorie. Dezgustul generalizează murdar.",
+    limits: "Insula face și durere, și gust. Nu e busolă morală.",
+    tags: ["insula", "interoceptie", "corp", "dezgust", "anxietate", "emotie"],
+    related: ["reglare-emotie", "fundamente-morale", "salienta"],
+  },
+  {
+    id: "sine-narativ",
+    domain: "creier",
+    node: "dmn",
+    title: "Sinele narativ",
+    kicker: "Rețeaua implicită",
+    summary:
+      "Când nu ai o sarcină, creierul simulează trecut, viitor și locul tău în poveste. Identitatea e o simulație repetată, nu un obiect găsit.",
+    mechanism:
+      "Scenele dau continuitate. Prin ele intră și grupul: îți împrumuți vocea ca să rămâi un personaj coerent. O critică care atinge povestea doare mai tare decât una care atinge performanța.",
+    substrate:
+      "Prefrontal medial, precuneus, cingulat posterior, joncțiune temporo-parietală. Rețeaua e anticorlată cu atenția executivă. Ruminația e o rețea care nu mai cedează.",
+    evidence:
+      "Raichle a descris consumul de energie în repaus. Mentalizarea și memoria autobiografică se suprapun parțial pe aceleași noduri.",
+    signature: "Eu sunt genul de om care. Trăsătura e apărată apoi ca un teritoriu.",
+    recognize: "Dacă o critică doare disproporționat față de fapte, a atins povestea.",
+    design: "Schimbă comportamentul înaintea poveștii. Identitatea se actualizează din dovezi repetate.",
+    refuse: "Nu pune pe cineva într-o etichetă din care nu poate ieși fără să se trădeze.",
+    limits: "Rețeaua nu e sinele întreg. Sinele include corp, obicei și roluri.",
+    tags: ["dmn", "sine", "narativ", "identitate", "mentalizare"],
+    related: ["identitate-sociala", "atribuire", "transport-narativ"],
+  },
+  {
+    id: "predictie",
+    domain: "creier",
+    node: "pfc",
+    title: "Creierul care prezice",
+    kicker: "Clark · Friston",
+    summary:
+      "Percepția e o ipoteză verificată cu simțurile. Creierul trimite o predicție în jos și primește înapoi mai ales eroarea: ce nu se potrivea.",
+    mechanism:
+      "Precizia decide cine câștigă, predicția sau dovada. Predicție prea sigură: ignori datele. Simțuri prea zgomotoase și luate de bune: orice fir pare mesaj. Atenția, în acest cadru, e precizie mărită pe un canal.",
+    substrate:
+      "Nu e o regiune. E o organizare: predicții în jos, erori în sus. Cadrul e puternic și, pe alocuri, prea elastic ca să fie ușor de falsificat.",
+    evidence:
+      "Iluziile, pata oarbă umplută și potențialele de tip mismatch arată că creierul calculează abateri de la un model.",
+    signature: "Lumea pare clară exact unde modelul e puternic. Surpriza adevărată se trăiește ca dezorientare.",
+    recognize: "Când toate faptele noi ți se așază perfect, caută eroarea pe care modelul nu o poate înghiți.",
+    design: "Schimbă o convingere cu o eroare mică, precisă, integrabilă, nu cu un volum care prăbușește modelul.",
+    refuse: "Nu inunda pe cineva cu stimuli ca să-i strici modelul și să-i vinzi apoi al tău.",
+    limits: "Procesarea predictivă riscă să explice orice. E o lentilă, nu o dovadă.",
+    tags: ["predictie", "friston", "clark", "perceptie", "atentie"],
+    related: ["sisteme-duale", "confirmare", "rpe"],
+  },
+  {
+    id: "axa-stres",
+    domain: "creier",
+    node: "hpa",
+    title: "Axa de stres",
+    kicker: "HPA · cortizolul nu e dușmanul",
+    summary:
+      "Stresul acut mobilizează. Stresul fără recuperare lasă amigdala tare, hipocampul fără context și prefrontalul fără scop lung.",
+    mechanism:
+      "Simpaticul răspunde în secunde. Axa hipotalamus-hipofiză-corticosuprarenală, în minute. Cortizolul ar trebui să și stingă răspunsul. Dacă semnalul nu se stinge, vigilența rămâne sus și controlul scade.",
+    substrate:
+      "Hipotalamus, hipofiză, corticosuprarenală. Hipocampul și prefrontalul au receptori de glucocorticoizi și sunt vulnerabile la expunerea lungă. Amigdala poate fi facilitată.",
+    evidence:
+      "Sapolsky a documentat costul rangului instabil la primate. La oameni, somnul rupt scade performanța prefrontală. Nu orice cortizol ridicat e boală: trezirea are propriul vârf.",
+    signature: "Gândire scurtă, iritabilitate, hipervigilență la ton. Omul pare dificil. Sistemul nu a primit semnalul de terminat.",
+    recognize: "O decizie în vârf de stres e o stare, nu o filozofie.",
+    design: "Recuperarea e parte din sistem: somn, un capăt al zilei, control asupra a ceva mic, o prezență sigură.",
+    refuse: "Nu ține oamenii în nesiguranță ca să-i faci docili. Stresul cronic nu produce loialitate.",
+    limits: "Provocarea aleasă, cu recuperare, construiește. Amenințarea fără ieșire uzează.",
+    tags: ["stres", "cortizol", "hpa", "somn", "sapolsky"],
+    related: ["salienta", "control-executiv", "memorie-context"],
+  },
+];

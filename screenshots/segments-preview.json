@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "NOUS",
+      "hasCanvas": false,
+      "bodyTextLen": 6700,
+      "bodyTextHash": "ee1b6a32f62dde9e6274da53d0f91ee71f64df2d68bcc6dc5f22c14ce66b77fb",
+      "bodyTextPrefix": "NOUS Agent activ Creier Atlas Laborator Strategii Caiet UN AGENT",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/segments-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "NOUS",
+      "hasCanvas": false,
+      "bodyTextLen": 6683,
+      "bodyTextHash": "34522b28cb3089e817b193914e1adabb6e2d6f1bec65207ac4277190f09a0278",
+      "bodyTextPrefix": "UN AGENT. UN SINGUR OBIECT. Doar mintea și mulțimea. NOUS citeșt",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/segments-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/segments-preview.json"
+}

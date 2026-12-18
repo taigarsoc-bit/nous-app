@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "NOUS",
+      "hasCanvas": false,
+      "bodyTextLen": 8414,
+      "bodyTextHash": "25222d1bef95fbf52e866c55084db715fdc919cd29a5fe031d98ae428fa090a3",
+      "bodyTextPrefix": "NOUS Agent activ Creier Atlas Lab Strategie Caiet UN AGENT. UN S",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "NOUS",
+      "hasCanvas": false,
+      "bodyTextLen": 8397,
+      "bodyTextHash": "9d5102426156931853f080a46fb3d57a708e0e5a986bd47b7d9fe76a3ba52d58",
+      "bodyTextPrefix": "UN AGENT. UN SINGUR OBIECT. Doar mintea și mulțimea. NOUS citeșt",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}

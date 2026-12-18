@@ -1,0 +1,89 @@
+import { getEntry } from "@/lib/nous/catalog";
+import { useNous } from "@/lib/nous/store";
+import type { NousSearch } from "@/lib/nous/types";
+import { Btn, Kicker, Panel } from "@/components/nous/ui";
+import { useState } from "react";
+
+export function Caiet({ ready }: { go: (next: NousSearch) => void; ready: boolean }) {
+  const saved = useNous((state) => state.saved);
+  const notes = useNous((state) => state.notes);
+  const addNote = useNous((state) => state.addNote);
+  const removeNote = useNous((state) => state.removeNote);
+  const toggleSaved = useNous((state) => state.toggleSaved);
+  const [body, setBody] = useState("");
+
+  return (
+    <div className="mx-auto flex max-w-3xl flex-col gap-4">
+      <header>
+        <Kicker>Caiet · rămâne pe aparatul ăsta</Kicker>
+        <h1 className="mt-2 font-display text-2xl md:text-4xl">Ce păstrezi.</h1>
+      </header>
+      <Panel>
+        <Kicker>Notă liberă</Kicker>
+        <textarea
+          value={body}
+          onChange={(event) => setBody(event.target.value)}
+          rows={3}
+          placeholder="O observație, fără fișă"
+          className="mt-3 w-full resize-none rounded-sm border border-line bg-bg px-3 py-3 text-sm outline-none placeholder:text-subtle"
+        />
+        <Btn
+          className="mt-3"
+          variant="ghost"
+          disabled={body.trim().length < 2}
+          onClick={() => {
+            addNote(body);
+            setBody("");
+          }}
+        >
+          Adaugă
+        </Btn>
+      </Panel>
+      <section>
+        <Kicker>Fișe păstrate</Kicker>
+        {!ready ? (
+          <p className="mt-2 text-sm text-subtle">Se încarcă caietul.</p>
+        ) : saved.length === 0 ? (
+          <p className="mt-2 text-sm text-muted">Nicio fișă încă. Deschide atlasul și păstrează una.</p>
+        ) : (
+          <div className="mt-2 flex flex-col gap-2">
+            {saved.map((id) => {
+              const entry = getEntry(id);
+              if (!entry) return null;
+              return (
+                <div key={id} className="flex items-center gap-2 rounded-lg border border-line px-3">
+                  <a href={`?view=caiet&id=${id}`} className="flex min-h-11 flex-1 items-center text-left text-sm">
+                    {entry.title}
+                  </a>
+                  <Btn variant="quiet" onClick={() => toggleSaved(id)}>
+                    Scoate
+                  </Btn>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </section>
+      <section className="flex flex-col gap-2">
+        <Kicker>Note</Kicker>
+        {notes.length === 0 && <p className="text-sm text-muted">Nicio notă.</p>}
+        {notes.map((note) => {
+          const entry = note.entryId ? getEntry(note.entryId) : undefined;
+          return (
+            <Panel key={note.id}>
+              {entry && (
+                <a href={`?view=caiet&id=${entry.id}`} className="mb-2 inline-flex min-h-11 items-center text-xs text-subtle">
+                  {entry.title}
+                </a>
+              )}
+              <p className="nous-read text-sm">{note.body}</p>
+              <Btn className="mt-3" variant="quiet" onClick={() => removeNote(note.id)}>
+                Șterge
+              </Btn>
+            </Panel>
+          );
+        })}
+      </section>
+    </div>
+  );
+}

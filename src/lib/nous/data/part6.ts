@@ -1,0 +1,466 @@
+import type { Entry } from "@/lib/nous/types";
+
+export const part6: Entry[] = [
+  {
+    id: "sociometru",
+    domain: "masa",
+    node: "str",
+    title: "Sociometrul",
+    kicker: "Leary · apartenența măsurată",
+    summary:
+      "Oamenii urmăresc cât de acceptați sunt, ca pe un instrument de supraviețuire. Like-ul nu inventează nevoia. O transformă într-o cifră publică.",
+    mechanism:
+      "Mark Leary: stima de sine funcționează ca un sociometru, un indicator al apartenenței, nu ca un trofeu interior. În grupurile mici, semnalul era rar și grosier. O platformă îl dă continuu, comparabil și vizibil și altora. Cuantificarea schimbă ținta: nu mai cauți să fii în regulă cu ai tăi, cauți să urci un contor. Contorul poate fi manipulat fără ca apartenența reală să se schimbe.",
+    substrate:
+      "Recompensa socială recrutează striatumul, inclusiv la vedere de fețe aprobatoare. Durerea socială împărțește circuite cu durerea fizică în insulă și cingulat dorsal, fără să fie aceeași durere.",
+    evidence:
+      "Teoria sociometrului prezice că respingerea coboară starea și că oamenii își reglează comportamentul ca să recupereze apartenența. Experimentele de excludere, Williams, o arată acut. Cât din like-ul zilnic mișcă stima pe termen lung e mai mic decât spune panica populară.",
+    signature: "O postare fără cifră pare nepublicată, chiar dacă oamenii potriviți au văzut-o.",
+    recognize: "Dacă valoarea zilei urmărește un număr, sociometrul a fost externalizat.",
+    design: "Aprecieri invizibile autorului, sau deloc. Feedback de la oameni cu nume, nu de la un contor. Apartenența reală nu are nevoie de clasament.",
+    refuse: "Nu vinde unui om propria acceptare la bucată.",
+    limits: "Nu orice metrică e umilitoare. Unele comunități folosesc numerele ca pe un joc explicit. Rana începe când numărul înlocuiește relația și omul nu a consimțit la joc.",
+    tags: ["like", "sociometru", "leary", "apartenenta", "validare", "statut", "follower"],
+    related: ["identitate-sociala", "dezvoltare-adolescent", "comparatie-sociala", "goodhart"],
+  },
+  {
+    id: "comparatie-sociala",
+    domain: "individ",
+    node: "dmn",
+    title: "Comparația de sus în jos",
+    kicker: "Festinger · highlight-ul altuia, ziua ta",
+    summary:
+      "Ne situăm uitându-ne la alții. Un feed de vârfuri face ca viața medie a tuturor să pară un eșec privat.",
+    mechanism:
+      "Festinger, 1954: în lipsa unei măsuri obiective, comparația socială e instrumentul. În sus, către cineva mai bine, poate motiva sau poate coborî starea, după cât de departe e ținta și cât de controlabil pare golul. Feed-ul nu arată media. Arată vârful selectat, filtrat, postat. Te compari cu un coș de maxime, nu cu un om.",
+    substrate:
+      "Rețeaua implicită simulează sinele în raport cu celălalt. Insula marchează inferioritatea ca senzație, nu doar ca idee. Nu e un centru al invidiei.",
+    evidence:
+      "Meta-analizele leagă comparația de sus de pe rețele de o stare mai proastă, cu efecte mici spre moderate. Orben și Przybylski: asocierea timp-ecran cu bunăstarea adolescenților e mică la scară de populație. Mecanismul local poate fi ascuțit fără ca telefonul să explice depresia unei generații.",
+    signature: "După zece minute de vieți străine, ziua ta, neschimbată, pare mai săracă.",
+    recognize: "Dacă starea ți s-a mișcat fără să se fi întâmplat nimic în viața ta, comparația a lucrat.",
+    design: "Arată și restul, nu doar vârful. Sau nu arăta deloc viețile altora ca pe un clasament. Pentru tine: o întrebare după feed — ce s-a schimbat, de fapt, în camera asta?",
+    refuse: "Nu construi un raft de vârfuri și să-l numești comunitate.",
+    limits: "Comparația în jos și cea cu oameni apropiați poate și ajuta. Nu orice tristețe după internet e acest mecanism.",
+    tags: ["comparatie", "festinger", "invidie", "highlight", "insta", "bine"],
+    related: ["sociometru", "dismorfie-filtru", "sine-narativ", "disponibilitate"],
+  },
+  {
+    id: "dismorfie-filtru",
+    domain: "individ",
+    node: "ins",
+    title: "Fața filtrată ca standard",
+    kicker: "Higgins · discrepanța dintre sinele real și cel editat",
+    summary:
+      "Când versiunea editată devine referința, fața reală pare defectul. Nu e un diagnostic numit Snapchat. E o discrepanță de sine cu o oglindă mincinoasă.",
+    mechanism:
+      "Higgins: golul dintre sinele actual și cel ideal produce rușine sau dezamăgire, după a cui e standardul. Un filtru mută idealul în afara biologiei, apoi camera frontală îl pune lângă original de o sută de ori pe zi. Rajanala și colegii, 2018, au descris pacienți care cereau chirurgie ca să semene cu selfie-ul filtrat. Asta e o serie clinică, nu o epidemie măsurată.",
+    substrate:
+      "Recunoașterea feței proprii e specială. Insula și cingulatul răspund la discrepanța dintre ce simți că ești și ce vezi. Nu există un centru al dismorfiei de filtru.",
+    evidence:
+      "Tulburarea dismorfică corporală e o entitate reală, rară față de nemulțumirea obișnuită. Filtrele pot alimenta comparația. Nu creează, singure, o boală la cine nu avea vulnerabilitate. Studiile sunt încă tinere și multe sunt transversale.",
+    signature: "Fotografia nefiltrată pare o defecțiune a camerei, nu o față.",
+    recognize: "Dacă nu poți posta originalul fără o senzație de expunere, standardul s-a mutat în filtru.",
+    design: "Oglinzi fără corecție în fluxul implicit. Niciun produs pentru minori care apropie fața de un ideal statistic.",
+    refuse: "Nu vinde un ideal deformat și apoi chirurgia sau filtrul care îl promite.",
+    limits: "Joaca cu imaginea nu e boală. Termenul Snapchat dysmorphia e jurnalistic. Nu îl trata ca pe un cod medical.",
+    tags: ["filtru", "snapchat", "dismorfie", "selfie", "higgins", "fata", "rușine"],
+    related: ["comparatie-sociala", "sine-narativ", "dezvoltare-adolescent", "sociometru"],
+  },
+  {
+    id: "fomo",
+    domain: "individ",
+    node: "amy",
+    title: "Frica de a rămâne pe dinafară",
+    kicker: "Przybylski · absența ca amenințare",
+    summary:
+      "FOMO este teama că alții trăiesc ceva important fără tine și că vei regreta absența. Feed-ul face absența vizibilă în fiecare minut.",
+    mechanism:
+      "Przybylski, 2013: FOMO stă pe nevoia de relație nemulțumită și pe teama de regret. Nu e doar curiozitate. Este o evaluare că a nu ști echivalează cu a pierde apartenența. Vizualizarea continuă a altora ține amenințarea activă, așa că deconectarea nu se simte ca odihnă, ci ca risc. Se leagă de verificare, nu pentru că știrea e bună, ci pentru că tăcerea e interpretată ca pierdere.",
+    substrate:
+      "Amigdala tratează excluderea posibilă ca saliență. Striatumul răspunde la șansa de a nu rata. Nu e un modul FOMO.",
+    evidence:
+      "Scala lui Przybylski se leagă de folosirea mai mare a rețelelor și de o stare mai proastă. Direcția cauzală e în ambele sensuri: FOMO duce la scroll, scroll-ul oferă și mai multe ocazii de a te simți exclus.",
+    signature: "Pui telefonul jos și îl iei imediat, nu din dor, din teama că s-a întâmplat ceva.",
+    recognize: "Dacă întrebarea din minte e ce pierd, nu ce vreau, e FOMO.",
+    design: "Rezumate alese, nu flux viu. Grupuri în care absența e normală și recuperabilă. Arată că evenimentul rămâne povestibil și mâine.",
+    refuse: "Nu notifica pe cineva că prietenii lui sunt undeva fără el, ca să-l aduci înapoi în aplicație.",
+    limits: "Uneori chiar ratezi ceva relevant. Frica e adaptativă la doză mică. Devine buclă când verificarea nu mai poate, structural, să o satureze.",
+    tags: ["fomo", "przybylski", "exclus", "rata", "absenta", "regret"],
+    related: ["sociometru", "aversiune-pierdere", "verificare-siguranta", "comparatie-sociala"],
+  },
+  {
+    id: "negativitate",
+    domain: "masa",
+    node: "amy",
+    title: "Negativitatea ca magnet",
+    kicker: "Baumeister · răul trage mai tare",
+    summary:
+      "Amenințarea, furia și pierderea captează atenția mai puternic decât vestea bună de aceeași mărime. Un clasament al atenției va urca conflictul, chiar fără o conspirație.",
+    mechanism:
+      "Biasul de negativitate: evenimentele negative sunt procesate mai adânc, ținute mai bine și cântărite mai greu. Rozin și Royzman, Baumeister. Într-un sistem care optimizează timpul de privire, furia și frica sunt combustibil eficient. Brady și colegii au arătat că cuvintele moral-emoționale cresc difuzarea. Algoritmul nu trebuie să iubească ura. Trebuie doar să măsoare oprirea degetului.",
+    substrate:
+      "Detectarea de amenințare e ieftină și veche: amigdală, saliență, orientare a privirii. Veștile bune nu au același sistem de alarmă. De aceea echilibrul nu se face de la sine.",
+    evidence:
+      "Brady și colab., PNAS, 2017, n = 563.312, IRR = 1,19: circa 19% în plus la retweet pentru fiecare cuvânt moral-emoțional, mai ales în interiorul taberei. Negativitatea în judecată și memorie e replicată. Nu rezultă că oamenii și-au pierdut calmul. Rezultă că meniul e înclinat.",
+    signature: "Din douăzeci de titluri, mâna alege pe cel care acuză.",
+    recognize: "Dacă după un feed poți numi trei dușmani și nici o cifră, negativitatea a ocupat banda.",
+    design: "Separă urgența reală de tonul urgent. Un clasament care nu premiază timpul de indignare. Pentru tine: o regulă de deschidere — titlul fără verb de acuzare, întâi.",
+    refuse: "Nu scrie ca să doară doar ca să oprești degetul.",
+    limits: "Jurnalismul de amenințare există pentru că amenințările există. Biasul nu spune să ignori răul. Spune că senzația de cât de mult rău e nu e o măsură.",
+    tags: ["negativ", "furie", "frica", "baumeister", "brady", "stire", "outrage"],
+    related: ["deturnare-amigdala", "disponibilitate", "grandstanding", "heuristica-afect"],
+  },
+  {
+    id: "camera-ecou",
+    domain: "masa",
+    node: "pfc",
+    title: "Camera de ecou, cu măsura ei",
+    kicker: "Expunere selectivă · nu o bulă ermetică",
+    summary:
+      "Oamenii preferă ce le confirmă credința. Platformele o servesc mai ușor. Bula perfect închisă e însă mai rară decât spune metafora.",
+    mechanism:
+      "Biasul de confirmare alege proba. Expunerea selectivă alege sursa. Personalizarea face alegerea și mai ieftină. Pariser a numit asta filter bubble. Măsurătorile lui Guess, Nyhan și alții au găsit mai multă expunere încrucișată decât sugerează metafora, mai ales la știri, și homofilie mai tare în unele rețele sociale. Identitatea, nu doar algoritmul, face ca proba potrivnică să fie citită ca atac.",
+    substrate:
+      "Conflictul dintre fapt și tabără se vede în cingulat. Actualizarea e scumpă când credința e insignă. Algoritmul nu creează insigna. O hrănește dacă insigna prezice click-ul.",
+    evidence:
+      "Wason și Lord rămân pentru confirmare. Studiile de trace-uri digitale temperează teza bulei totale. Ambele pot fi adevărate: oamenii văd și tabăra cealaltă, și o resping mai tare. Asta e polarizare, nu ignoranță pură.",
+    signature: "Ai văzut opinia opusă și ai ieșit mai sigur pe a ta.",
+    recognize: "Dacă sursele dintr-o săptămână au aceeași concluzie și același dușman, meniul e selectat, chiar dacă mai există o lume în afară.",
+    design: "O doză de opus cu oțel, nu cu paie: cel mai bun argument al celeilalte părți, nu caricatura. Algoritmi care nu optimizează doar timpul petrecut în acord.",
+    refuse: "Nu livra doar confirmarea și spune că utilizatorul a ales liber dintre lucruri deja triate.",
+    limits: "Unele consensuri sunt corecte. A căuta opusul la nesfârșit e și el un viciu. Camera de ecou e o înclinație, nu o închisoare sigură.",
+    tags: ["ecou", "bula", "filtru", "confirmare", "pariser", "nyhan", "polarizare"],
+    related: ["confirmare", "ratiune-identitara", "meniu-algoritmic", "adevar-iluzoriu"],
+  },
+  {
+    id: "meniu-algoritmic",
+    domain: "strategie",
+    node: "pfc",
+    title: "Meniul este deja alegerea",
+    kicker: "Arhitectură · liberul arbitru simțit",
+    summary:
+      "Click-ul se simte liber pentru că degetul e al tău. Lista pe care a apărut click-ul nu e a ta. Autoria gestului nu e autoria meniului.",
+    mechanism:
+      "Thaler și Sunstein: cine compune opțiunile compune și distribuția alegerilor, fără să interzică nimic. Un clasament, o implicită, o omisiune sunt alegeri ale arhitectului. Senzația de descoperire personală e reală și incompletă. Experimentele Libet nu dovedesc că liberul arbitru nu există. Dovedesc, în cel mai bun caz, că pregătirea motorie precedă relatarea conștientă a unei mișcări banale. Nu le folosi ca filosofie de produs.",
+    substrate:
+      "Sensul de agent vine din potrivirea dintre intenție și efect, nu din faptul că meniul era neutru. Prefrontalul poate aproba o opțiune și rata că setul era înclinat.",
+    evidence:
+      "Efectele de opțiune implicită și de ordine sunt printre cele mai replicabile din decizie. Cât de mult un feed anume mută opinii, față de predispoziții, e mai mic și mai contestat decât afirmă atât apologeții, cât și panica.",
+    signature: "Spui că ai ales tu, dar nu poți numi trei alternative pe care nu le-ai văzut.",
+    recognize: "Întreabă ce lipsește din raft, nu doar ce ai luat.",
+    design: "Arată criteriul de ordine. Oferă o ieșire către cronologie sau către surse alese de om. Un meniu cinstit poate fi și el proiectat. Diferența e că omul poate vedea mâna arhitectului.",
+    refuse: "Nu numi descoperire o listă din care ai scos dinainte ce nu-ți convenea.",
+    limits: "Orice mediu are un meniu. Fără unul nu există alegere, există haos. Problema nu e că există arhitectură. E că e ascunsă și optimizată împotriva interesului celui care alege.",
+    tags: ["meniu", "algoritm", "arbitru", "liber", "implicit", "thaler", "libet"],
+    related: ["arhitectura-alegerii", "camera-ecou", "frictiune", "ruta-periferica"],
+  },
+  {
+    id: "intermitenta-sociala",
+    domain: "individ",
+    node: "str",
+    title: "Căldura care vine rar",
+    kicker: "Răspuns variabil · legătura nu e traumă din oficiu",
+    summary:
+      "O prezență caldă, imprevizibilă, leagă mai tare decât una stabilă. Mecanismul e de întărire. Eticheta de traumă cere mai mult decât un mesaj întârziat.",
+    mechanism:
+      "În atașament, răspunsul inconsecvent al figurii importante e asociat cu preocupare și cu strategie anxioasă. În condiționare, întărirea intermitentă rezistă la extincție. Puse împreună, explică de ce un om care apare și dispare ocupă mai multă minte decât unul previzibil. Trauma bonding adaugă frică, izolare și dependență de cel care și rănește, și alină. Fără acest cuplu, ai intermitență, nu un diagnostic de abuz.",
+    substrate:
+      "Aceeași eroare de predicție care marchează surpriza socială. Sistemele de atașament nu sunt un alt creier. Sunt aceleași circuite, cu miză mare.",
+    evidence:
+      "Atașamentul anxios și programele variabile sunt literaturi solide, separate. Puntea dintre ele și notificări este o analogie folositoare, nu un studiu care să fi pus semnul egal.",
+    signature: "Gândul se întoarce la cine răspunde rar, nu la cine răspunde bine.",
+    recognize: "Dacă intensitatea urmărește raritatea, nu bunătatea, programul lucrează.",
+    design: "În produse: nu juca disponibilitatea. În viață: consecvența este mai puțin cinematografică și mai puțin captivantă. Asta e o virtute, nu o pierdere.",
+    refuse: "Nu dispărea ca tehnică de farmec. Nu spune unei persoane că neliniștea ei e chimie rară.",
+    limits: "Oamenii ocupați nu sunt abuzatori. Raritatea poate fi și dor real. Mecanismul spune cum se amplifică preocuparea, nu cine e vinovat.",
+    tags: ["intermitent", "trauma", "bonding", "raspuns", "caldura", "disparitie"],
+    related: ["incertitudine-mesaj", "atasament", "recompensa-variabila", "conditionare-operanta"],
+  },
+  {
+    id: "scroll-infinit",
+    domain: "strategie",
+    node: "str",
+    title: "Fluxul fără fund",
+    kicker: "Niciun criteriu de oprire",
+    summary:
+      "Un ziar se termină. Un flux infinit nu are ultima pagină, deci nu are momentul în care oprirea e comportamentul normal.",
+    mechanism:
+      "Oamenii se opresc la margini: capitol, farfurie goală, stație. Infinite scroll și autoplay șterg marginea. Următoarea unitate e deja încărcată, așa că inerția bate decizia. Peak-end, care face ca finalul să cântărească în amintire, nu are unde se prinde. Fiecare unitate e și o recompensă variabilă posibilă. Fără margine, programul nu intră în extincție pentru că nu există un după.",
+    substrate:
+      "Oprirea e un act de control prefrontal. Continuarea e implicitul striatal. Când implicitul e deja încărcat, controlul trebuie să învingă de fiecare dată, nu o dată pe zi.",
+    evidence:
+      "Studiile de interfață arată că fluxul continuu crește timpul față de paginare. Nu arată că orice minut în plus e rău. Arată că marginea era o decizie și a fost scoasă.",
+    signature: "Voiai un minut și ai ieșit fără să știi când s-a terminat intenția.",
+    recognize: "Dacă nu poți spune care ar fi fost ultima piesă, marginea a fost ștearsă.",
+    design: "Paginare, un capăt vizibil, autoplay oprit implicit. O margine este un respect, nu o fricțiune ostilă.",
+    refuse: "Nu încărca următorul înainte ca omul să fi cerut. Nu numi timp liber ceva din care nu există ieșire naturală.",
+    limits: "Unii vor flux continuu și îl folosesc ca pe un radio. Implicitul e problema, nu existența opțiunii.",
+    tags: ["scroll", "autoplay", "infinit", "oprire", "feed", "margine"],
+    related: ["recompensa-variabila", "frictiune", "somn-deplasare", "modelul-fogg"],
+  },
+  {
+    id: "streak",
+    domain: "strategie",
+    node: "str",
+    title: "Șirul care nu trebuie rupt",
+    kicker: "Pierdere de serie · progres înzestrat",
+    summary:
+      "Un streak transformă o absență neutră într-o pierdere. Continui nu pentru ziua de azi, ci ca să nu ucizi zilele deja numărate.",
+    mechanism:
+      "Aversiunea la pierdere face ca ruperea unui șir să doară mai tare decât bucuria de a-l ține. Nunes și Drèze, endowed progress: un progres deja început, chiar artificial, cere completare. Aplicația îți dă o serie, apoi te amenință cu moartea ei. Motivația migrează de la activitate la apărarea numărului. Când numărul moare, mulți abandonează și activitatea, pentru că identitatea era seria.",
+    substrate:
+      "Striatumul ține anticiparea pierderii. Cingulatul semnalează conflictul în seara în care nu vrei, dar seria ar muri. Nu e loialitate. E contabilitate emoțională.",
+    evidence:
+      "Pierderea e mai grea decât câștigul simetric în zeci de paradigme. Efectul de progres înzestrat e replicat în loialitate comercială. Cât de mult un streak de aplicație schimbă obiceiul real, față de deschiderea goală, e mai puțin studiat.",
+    signature: "Deschizi seara târziu doar ca să nu se stingă flacăra, fără să faci lucrul.",
+    recognize: "Dacă gestul de azi nu are nici o valoare fără numărul de ieri, numărul te are pe tine.",
+    design: "Serii private, iertare automată, o absență care nu șterge. Progresul cinstit se măsoară în lucru, nu în zile de deschidere.",
+    refuse: "Nu amenința un minor cu moartea unei mascote ca să deschidă aplicația.",
+    limits: "Unele serii ajută la început, ca un schelet. Devine captură când costul ruperii depășește valoarea zilei.",
+    tags: ["streak", "serie", "flacara", "pierdere", "progres", "loialitate"],
+    related: ["aversiune-pierdere", "goodhart", "angajament-prealabil", "disonanta"],
+  },
+  {
+    id: "reactanta",
+    domain: "individ",
+    node: "pfc",
+    title: "Reactanța",
+    kicker: "Brehm · interdicția face pofta",
+    summary:
+      "Când o libertate pare luată, crește dorința pentru exact lucrul interzis. O blocare brutală poate întări comportamentul pe care voia să-l oprească.",
+    mechanism:
+      "Jack Brehm: oamenii reacționează la amenințarea unei libertăți prin a o reafirma. Mesajul tu nu ai voie urcă atractivitatea opțiunii și scade simpatia pentru sursa interdicției. De aceea predica și blocajul total, fără o libertate de înlocuit, produc ocolire, nu convingere. Frictiunea mică, aleasă de om, nu declanșează același reflex. Impunerea din afară, da.",
+    substrate:
+      "Conflictul dintre normă externă și agent este o temă prefrontală și de insulă: furie, nu doar dorință. Nu e un centru al rebeliunii.",
+    evidence:
+      "Reactanța e replicată în sănătate și în persuasiune. Efectele sunt mai mari când libertatea era importantă și tonul e controlling. Nu orice limită produce reactanță. Limitele explicate și alese de om produc mai puțină.",
+    signature: "După o interdicție, gândul la lucrul interzis e mai des decât înainte.",
+    recognize: "Dacă motivația de acum este să nu ți se spună ție, ai părăsit scopul inițial.",
+    design: "Oferă controlul: ore alese de om, nu un lacăt străin. Explică limita. Lasă o libertate vizibilă lângă restricție.",
+    refuse: "Nu interzice ca să creezi dorință. Nu folosi reactanța ca pe un condiment de marketing.",
+    limits: "Copiii și unele dependențe au nevoie de limite care nu sunt negociate în clipa impulsului. Reactanța nu anulează regula. Spune cum să n-o transformi într-un magnet.",
+    tags: ["reactanta", "brehm", "interdictie", "libertate", "rebeliune", "blocare"],
+    related: ["frictiune", "aparare-feed", "disonanta", "control-executiv"],
+  },
+  {
+    id: "dezinhibitie",
+    domain: "masa",
+    node: "pfc",
+    title: "Dezinhibiția online",
+    kicker: "Suler · ecranul slăbește frâna socială",
+    summary:
+      "Oamenii spun și fac online ce n-ar spune în cameră. Nu pentru că au devenit alții. Pentru că indiciile care țin frâna sunt scoase.",
+    mechanism:
+      "John Suler a descris șase contribuții: anonimatul, invizibilitatea, asincronia, solipsismul de a-l vedea pe celălalt ca pe un text, disocierea actului de viața reală și minimizarea autorității. Fără față, fără pauză, fără consecință imediată, norma socială nu are de ce să se agațe. Efectul benign există: oameni timizi se destăinuie. Efectul toxic e același mecanism cu altă sarcină.",
+    substrate:
+      "Inhibiția socială e un control prefrontal hrănit de semnale de față și de rang. Fără ele, răspunsul dominant — furie, glumă crudă, confesiune — trece mai ușor.",
+    evidence:
+      "Cadrul lui Suler e descriptiv, nu un experiment unic. Studiile de anonimat și de deindividualizare îl susțin parțial. Nu orice comentariu dur e dezinhibiție. Uneori e chiar părerea omului, spusă și în stradă.",
+    signature: "Tonul din comentariu nu încape în vocea lui de la masă.",
+    recognize: "Dacă n-ai spune propoziția cu numele tău, în față, ecranul îți ține loc de curaj fals.",
+    design: "Nume reale acolo unde consecința contează. Pauză înainte de trimitere. Fețe, nu doar mânere, în conflicte.",
+    refuse: "Nu construi anonimatul ca armă și apoi te mira de cruzime.",
+    limits: "Anonimatul protejează și pe cei vulnerabili. Scoaterea lui nu e mereu etică. Mecanismul cere context, nu o regulă unică.",
+    tags: ["suler", "anonim", "comentariu", "cruzime", "ecran", "inhib"],
+    related: ["deindividualizare", "grandstanding", "norme-dovada", "control-executiv"],
+  },
+  {
+    id: "parasocial",
+    domain: "masa",
+    node: "dmn",
+    title: "Relația parasocială",
+    kicker: "Horton & Wohl · intimitate într-un singur sens",
+    summary:
+      "Poți cunoaște vocea, fața și ziua cuiva care nu te cunoaște. Creierul social tratează expunerea repetată ca pe o relație. Celălalt capăt nu există.",
+    mechanism:
+      "Horton și Wohl, 1956: mass-media creează o iluzie de conversație față în față. Repetiția, privirea în cameră și detaliul intim cresc familiaritatea. Familiaritatea e citită ca apropiere. Platformele au scurtat distanța: răspunsul ocazional al creatorului întărește intermitent iluzia. Durerea la dispariția lui e reală, deși relația era asimetrică.",
+    substrate:
+      "Rețelele de citire a feței și a intenției răspund la o față de pe ecran. Nu disting perfect între prezență și înregistrare. DMN simulează o relație cu materialul pe care îl are.",
+    evidence:
+      "Literatura parasocială e amplă, de la televiziune la influenceri. Asociată cu atașament și, la doză mare, cu singurătate, în ambele sensuri cauzale. Nu e, prin ea însăși, patologie.",
+    signature: "Doliu sau gelozie pentru cineva care nu ți-ar recunoaște fața.",
+    recognize: "Dacă timpul emoțional se duce către oameni care nu pot veni la tine la nevoie, portofoliul de relații e înclinat.",
+    design: "Spune asimetria. Nu simula intimitate reciprocă cu un automat sau cu o echipă care semnează în numele unei fețe.",
+    refuse: "Nu fabrica o prietenie ca să vinzi. Mai ales nu unui minor.",
+    limits: "Admirația și ucenicia față de un autor sunt vechi și pot fi sănătoase. Parasocialul e problemă când înlocuiește relațiile în care poți fi văzut și tu.",
+    tags: ["parasocial", "influencer", "intimitate", "horton", "fan", "creator"],
+    related: ["comparatie-sociala", "intermitenta-sociala", "sine-narativ", "transport-narativ"],
+  },
+  {
+    id: "grandstanding",
+    domain: "masa",
+    node: "str",
+    title: "Grandstanding moral",
+    kicker: "Tosi & Warmke · indignarea ca statut",
+    summary:
+      "O parte din furia publică nu caută dreptatea. Caută să fie văzută ca dreaptă. Publicul transformă morala într-o licitație de puritate.",
+    mechanism:
+      "Tosi și Warmke: grandstanding-ul folosește vorbirea morală ca să urce statutul în ochii unui public. Într-o licitație, poziția trebuie să fie mai tare decât a precedentului, altfel nu se vede. Asta împinge discursul către extreme, pedepsește nuanța și transformă rușinea altuia în monedă. Indignarea e ieftin de produs și scump de contestat, pentru că opoziția pare imoralitate.",
+    substrate:
+      "Statutul social e recompensă striatală. Amenințarea morală e saliență de amigdală. Împreună: furie care se simte ca virtute și se întărește ca aprobare.",
+    evidence:
+      "Scala de grandstanding prezice conflicte publice și o nevoie de recunoaștere morală. Nu spune că orice protest e vanitate. Spune că mediul cu aplauze vizibile selectează varianta de statut a moralei.",
+    signature: "Poziția se înăsprește exact când e publică, nu când e doar adevărată.",
+    recognize: "Dacă ai pierde interesul pentru temă în clipa în care nimeni nu te vede susținând-o, miza era statutul.",
+    design: "Deliberare fără contor de aplauze. Laudă acțiunea făcută în privat, nu formularea cea mai tare.",
+    refuse: "Nu urca oamenii pe o scară de puritate ca să țină o audiență. Nu rușina ca să vinzi bilete la rușine.",
+    limits: "Mânia morală poate fi justă și necesară. Testul nu e intensitatea. E dacă ar rămâne în picioare fără spectatori.",
+    tags: ["grandstanding", "indignare", "statut", "puritate", "tosi", "moral"],
+    related: ["deturnare-amigdala", "negativitate", "fundamente-morale", "sociometru"],
+  },
+  {
+    id: "contagiune-experiment",
+    domain: "masa",
+    node: "ins",
+    title: "Contagiunea emoțională din feed",
+    kicker: "Kramer 2014 · efect mic, problemă mare de consimțământ",
+    summary:
+      "Emoția din flux se ia, puțin. Experimentul Facebook a arătat un efect mic și a arătat, mai ales, că un feed poate fi înclinat fără ca oamenii să știe.",
+    mechanism:
+      "Contagiunea emoțională înseamnă că expresia afectivă a altora îți schimbă starea, fără o conversație. Kramer, Guillory și Hancock au filtrat, pentru sute de mii de oameni, postările pozitive sau negative. Cei cu mai puțin pozitiv au postat puțin mai negativ, și invers. Efectul pe persoană a fost mic. Faptul că meniul emoțional e un buton, nu.",
+    substrate:
+      "Imitația afectivă și insula. Nu e hipnoză. E aliniere mică, repetată, a tonului propriu la tonul mediului.",
+    evidence:
+      "Kramer, Guillory și Hancock, PNAS, 2014, N = 689.003. d până la 0,001. Când pozitivul a fost tăiat, cuvintele pozitive au scăzut cu circa o zecime de punct. Direcția există. Mărimea, pe persoană, nu se simte. Consimțământul a lipsit.",
+    signature: "Ieși dintr-un flux furios furios, fără să ți se fi întâmplat nimic.",
+    recognize: "Dacă starea ta urmărește tonul, nu faptele zilei, ai importat afect.",
+    design: "Nu optimiza pentru o emoție. Dacă un experiment schimbă ce văd oamenii, spune-le înainte, nu în termeni de serviciu.",
+    refuse: "Nu coborî sau urca starea unei mulțimi ca să măsori, sau ca să vinzi.",
+    limits: "Efectul individual a fost mic. Oamenii nu sunt bureți. Lecția etică e mai tare decât lecția de mărime.",
+    tags: ["kramer", "facebook", "contagiune", "experiment", "ton", "consimtamant"],
+    related: ["contagiune", "negativitate", "meniu-algoritmic", "heuristica-afect"],
+  },
+  {
+    id: "phubbing",
+    domain: "individ",
+    node: "ins",
+    title: "Telefonul între doi oameni",
+    kicker: "Technoference · prezența tăiată",
+    summary:
+      "Când telefonul intră într-o conversație, celălalt înregistrează o micro-excludere. Nu e sensibilitate. Este un semnal vechi: nu ești prioritar.",
+    mechanism:
+      "McDaniel a numit technoference întreruperea relației de către tehnologie. Phubbing, phone plus snubbing, este cazul în care privirea pleacă la ecran. Partenerul îl citește ca pe o scădere a apartenenței, exact pe sociometru. Chiar telefonul cu fața în jos, prin simpla disponibilitate, împarte atenția. Conflictul nu vine din gelozie pe aparat. Vine din semnalul de rang: ce e pe ecran a câștigat în fața omului din cameră.",
+    substrate:
+      "Excluderea socială aprinde cingulatul dorsal și insula. Nu e nevoie de o ceartă. Ajunge secunda în care privirea nu se întoarce.",
+    evidence:
+      "Experimente de conversație cu telefonul prezent găsesc o calitate percepută mai mică a interacțiunii, inclusiv la necunoscuți. Efectele din cupluri sunt corelaționale și în ambele sensuri: relațiile deja tensionate folosesc și mai mult telefonul.",
+    signature: "Vorbești și vezi că răspunsul lui așteaptă un ecran, nu sfârșitul frazei tale.",
+    recognize: "Dacă nu poți lăsa aparatul într-o altă cameră pe durata unei cine, prezența e deja împărțită implicit.",
+    design: "Un loc la masă fără telefoane, ca regulă a camerei, nu ca reproș de moment. Reproșul de moment declanșează reactanță.",
+    refuse: "Nu proiecta notificări care să câștige în fața unei fețe prezente.",
+    limits: "Unele mesaje sunt o grijă reală. Mecanismul nu cere izolare. Cere ca implicitul să fie omul din cameră, nu fluxul.",
+    tags: ["phubbing", "technoference", "mcdaniel", "cuplu", "prezenta", "masa"],
+    related: ["sociometru", "reziduu-atentie", "fomo", "reactanta"],
+  },
+  {
+    id: "tipare-intunecate",
+    domain: "strategie",
+    node: "pfc",
+    title: "Tipare care se văd doar la ieșire",
+    kicker: "Brignull · consimțământul desenat greșit",
+    summary:
+      "Un dark pattern nu convinge. Face drumul cinstit mai lung decât drumul care folosește firmei. Ieșirea există, ca să se poată spune că ai ales.",
+    mechanism:
+      "Harry Brignull: confirmshaming te face să pari rău dacă refuzi, roach motel te lasă să intri ușor și să ieși greu, preselecțiile pun consimțământul pe implicit, urgența falsă îți împrumută o pierdere. Toate folosesc frictiune asimetrică și normă socială. Nu sunt persuasiune. Sunt costuri puse doar pe refuz. Omul obosit ia drumul ieftin și apoi i se spune că a decis.",
+    substrate:
+      "Oboseala de decizie predă controlul prefrontal implicitului. Nu e nevoie de un creier nou. E nevoie de un drum mai scurt către ceea ce nu ai fi ales odihnit.",
+    evidence:
+      "Auditurile de interfață, inclusiv lucrări ale autorităților de consum, găsesc aceste tipare des. Experimentele arată că preselecția și rușinea de confirmare mută ratele. Mutarea nu e consimțământ informat.",
+    signature: "Ieșirea cere cinci ecrane. Intrarea cere unul. Ți se spune că ești liber.",
+    recognize: "Numără pașii până la nu. Dacă sunt mai mulți decât până la da, mâna a fost desenată.",
+    design: "Simetrie: refuzul la fel de scurt ca acceptarea. Fără rușine în textul butonului. Implicitul pe varianta pe care omul odihnit ar alege-o.",
+    refuse: "Nu ascunde ieșirea. Nu scrie nu, vreau să rămân ignorant. Asta nu e copie. Este un atac pe refuz.",
+    limits: "Nu orice fricțiune e un tipar întunecat. O fricțiune care protejează, simetrică și explicată, este apărare. Diferența e cine plătește pașii și dacă poate vedea prețul.",
+    tags: ["dark", "brignull", "confirmshaming", "roach", "preselectie", "iesire", "pattern"],
+    related: ["frictiune", "arhitectura-alegerii", "meniu-algoritmic", "reactanta"],
+  },
+  {
+    id: "dependenta-dezbatere",
+    domain: "individ",
+    node: "str",
+    title: "Dependență, sau doar un obicei puternic",
+    kicker: "Nu orice wanting e o boală",
+    summary:
+      "Folosirea intensă nu este automat dependență. Cadrul clinic cere pierdere de control, continuare în ciuda vătămării și o viață care se îngustează. Detoxifierea de dopamină nu e un tratament.",
+    mechanism:
+      "Dependențele comportamentale, acolo unde sunt recunoscute, împart cu substanțele sensibilizarea wanting-ului și slăbirea controlului, nu o plăcere din ce în ce mai mare. OMS a introdus tulburarea de joc video cu praguri stricte și cu controversă. Social media nu are, acum, același statut. Kardefelt-Winther: o parte din folosire e compensare pentru o viață săracă în altă parte. Dacă tratezi compensația ca pe o boală de ecran, ratezi cauza.",
+    substrate:
+      "Sensibilizarea striatală de wanting, nu epuizarea unei rezerve de dopamină. Nu există o rezervă pe care scroll-ul o golește și abstinența o reumple ca pe un rezervor. Metafora detox este falsă.",
+    evidence:
+      "Billieux și Panova au criticat inflația diagnostică. Studiile de abstinență scurtă arată efecte mici și amestecate asupra stării. Unele persoane se simt mai rău, pentru că au pierdut și legătura, nu doar capcana.",
+    signature: "Vrei să te oprești, nu te oprești, și restul vieții se subțiază. Asta e mai aproape de pragul clinic decât numărul de ore.",
+    recognize: "Întreabă ce se strică și ce încerci să repari cu ecranul. Ora singură nu pune diagnosticul.",
+    design: "Ajută controlul: margini, loturi, scoaterea variabilității. În paralel, repară lipsa pe care ecranul o compensa: somn, oameni, o sarcină cu sfârșit.",
+    refuse: "Nu numi o generație dependentă ca să vinzi panica, și nu numi captarea un stil de viață ca să vinzi produsul.",
+    limits: "Unele cazuri sunt severe și merită ajutor clinic. Prudența față de cuvânt nu e o negare a suferinței.",
+    tags: ["dependenta", "detox", "dopamina", "joc", "compensare", "billieux", "ore"],
+    related: ["wanting-liking", "recompensa-variabila", "obicei", "verificare-siguranta"],
+  },
+  {
+    id: "goodhart",
+    domain: "strategie",
+    node: "str",
+    title: "Cifra care mănâncă scopul",
+    kicker: "Goodhart · metrica devine ținta",
+    summary:
+      "Când o măsură devine țintă, încetează să mai fie o măsură bună. Like-ul începe ca semnal de valoare și ajunge să fie valoarea.",
+    mechanism:
+      "Goodhart, apoi Strathern: o metrică folosită pentru control își pierde relația cu lucrul pe care îl măsura. Oamenii optimizează numărul: ora de postare, indignarea, momeala, nu lucrul pentru care numărul era un proxy. Publicul învață și el să citească numărul drept calitate. Se naște un echilibru în care toți urmăresc umbra, și lucrul poate să scadă în timp ce umbra crește.",
+    substrate:
+      "Nu e un circuit Goodhart. Este un striat care învață proxy-ul, pentru că proxy-ul e cel întărit. Scopul inițial, prefrontal, rămâne declarat și neîntărit.",
+    evidence:
+      "Legea e un principiu de sisteme, observat în educație, spitale și platforme. Nu are un singur experiment. Are prea multe cazuri ca să fie o glumă de economist.",
+    signature: "Faci lucrul care ia cifră și simți că ai făcut lucrul care conta.",
+    recognize: "Dacă ai putea urca metrica în timp ce scopul real cade, și tot ești mulțumit, metrica a mâncat scopul.",
+    design: "Mai multe măsuri, unele private, unele de rezultat întârziat. Niciodată un singur contor public ca definiție a valorii unui om.",
+    refuse: "Nu plăti, nu clasa și nu umili pe o singură cifră care poate fi jucată.",
+    limits: "Fără măsură, te minți în cealaltă direcție. Goodhart nu spune să nu măsori. Spune să nu te închini măsurii.",
+    tags: ["goodhart", "metrica", "like", "kpi", "proxy", "cifra", "follower"],
+    related: ["sociometru", "streak", "consistenta", "arhitectura-alegerii"],
+  },
+  {
+    id: "expunere-mera",
+    domain: "individ",
+    node: "hip",
+    title: "Simpla expunere",
+    kicker: "Zajonc · familiarul pare mai bun",
+    summary:
+      "Ce vezi des îți place mai mult, înainte să ai un argument. Repetiția nu doar convinge că e adevărat. Convinge că e al tău.",
+    mechanism:
+      "Robert Zajonc: expunerea repetată la un stimul neutru îi crește evaluarea, chiar când oamenii nu își amintesc că l-au mai văzut. Fluenta e citită ca siguranță și ca preferință. Un logo, o față, o teză, un refren. Într-un feed, cine își permite repetiția își cumpără și afecțiune, nu doar notorietate. Se oprește sau se inversează când stimulul era deja urât, sau când repetiția devine sâcâială conștientă.",
+    substrate:
+      "Familiaritatea perceptuală nu cere recuperarea sursei. De aceea poate ocoli argumentul. Hipocampul poate tăcea în timp ce evaluarea se mișcă.",
+    evidence:
+      "Efectul e replicat de multe ori, cu mărimi mici spre moderate, mai tare pentru stimuli slabi la început. Nu transformă un dușman în prieten prin simpla apariție.",
+    signature: "Îl recunoști, deci îți inspiră mai puțină suspiciune, fără să știi de ce.",
+    recognize: "Dacă preferința a crescut și dovezile nu, ai fost expus, nu informat.",
+    design: "Pentru un mesaj cinstit, repetiția se însoțește de substanță. Pentru apărare, observă când ceva ți-e drag doar pentru că e mereu acolo.",
+    refuse: "Nu cumpăra afecțiune prin saturație, mai ales pentru un produs sau un om pe care publicul nu l-a putut evita.",
+    limits: "Familiaritatea e și un semn corect: ce e în jurul tău chiar e, adesea, mai sigur. Eroarea e să o iei drept judecată terminată.",
+    tags: ["expunere", "zajonc", "familiar", "logo", "repetitie", "preferinta"],
+    related: ["adevar-iluzoriu", "disponibilitate", "parasocial", "conditionare-clasica"],
+  },
+  {
+    id: "aparare-feed",
+    domain: "strategie",
+    node: "pfc",
+    title: "Apărarea fluxului",
+    kicker: "Loturi, margini, prebunking",
+    summary:
+      "Nu câștigi cu voința împotriva unui program variabil. Câștigi scoțând semnalul, punând o margine și știind mecanismul înainte să te lovească.",
+    mechanism:
+      "Trei pârghii, toate din fișele deja ținute. Fogg: scoți promptul sau urci abilitatea necesară, și comportamentul cade chiar dacă motivația rămâne. Frictiunea pe drumul automat și ușurința pe drumul ales. Prebunking, van der Linden în descendența inoculării: spui mecanismul înainte — variabil, negativ, meniu, buclă deschisă — și captura pierde din fluență. Loturile închid și Zeigarnik, și reziduul, pentru că restanța are o oră, nu o viață.",
+    substrate:
+      "Nu e o pastilă. Este prefrontalul pus în mediu, nu în fiecare secundă. O regulă scrisă o dată bate o rezistență de o mie de ori.",
+    evidence:
+      "Loturile de notificări reduc verificarea în studiile de intervenție. Frictiunea adăugată de utilizator, nu de predică, are aderență mai bună decât abstinența totală, care cade în reactanță. Prebunking-ul are efecte mici, reale, pe recunoașterea manipulării.",
+    signature: "Telefonul nu mai sună pentru orice, și nu simți că ai pierdut lumea.",
+    recognize: "Dacă apărarea ta e o promisiune de dimineață, nu un mediu schimbat, programul va câștiga până seara.",
+    design: "Notificări doar de la oameni, în trei ferestre. Autoplay oprit. Un ecran de sfârșit. O frază de prebunking salvată: asta e un program variabil, nu o urgență.",
+    refuse: "Nu vinde detox-ul ca pe o identitate. Nu cere unui om epuizat să fie eroul propriei atenții în timp ce produsul trage cu ambele mâini.",
+    limits: "Mediul unui loc de muncă sau al unei familii poate reumple prompturile. Apărarea individuală nu înlocuiește designul cinstit. Este ce poți face luni, nu toată politica.",
+    tags: ["aparare", "batch", "lot", "prebunking", "margine", "detox", "gri"],
+    related: ["modelul-fogg", "inoculare", "frictiune", "reactanta", "scroll-infinit"],
+  },
+];

@@ -1,0 +1,730 @@
+import type { Entry, NodeId, Protocol } from "@/lib/nous/types";
+
+function study(row: {
+  id: string;
+  node: NodeId;
+  title: string;
+  kicker: string;
+  summary: string;
+  mechanism: string;
+  substrate: string;
+  evidence: string;
+  signature: string;
+  recognize: string;
+  design: string;
+  refuse: string;
+  limits: string;
+  tags: string[];
+  related: string[];
+  protocols: Protocol[];
+}): Entry {
+  return { domain: "protocol", ...row };
+}
+
+export const part7: Entry[] = [
+  study({
+    id: "protocol-sm",
+    node: "amy",
+    title: "Pacienta SM și panica la CO₂",
+    kicker: "Feinstein, Nature Neuroscience, 2013",
+    summary:
+      "Trei oameni fără amigdală, inclusiv SM, nu se sperie de păianjeni, case bântuite sau filme. La 35% dioxid de carbon au făcut atac de panică. Amigdala nu este necesară pentru frică.",
+    mechanism:
+      "Leziunea bilaterală din boala Urbach-Wiethe scoate detecția amenințării externe. Interocepția de sufocare, prin trunchi și insulă, rămâne. De aceea „centrul fricii” nu supraviețuiește probei care separă amenințarea din afară de alarma din corp.",
+    substrate:
+      "SM are amigdale distruse. Comparație: 12 femei fără leziune. Toți trei pacienții au panicat la prima inhalare și la repetări.",
+    evidence:
+      "Feinstein, Buzza, Hurlemann și colaboratorii, 2013. Panică la toți trei pacienții. Grupul de comparație a panicat mult mai rar. Rezultatul desparte frica de stimul extern de panica internă.",
+    signature: "Cine îți arată un desen cu cortexul „oprit” și amigdala „pornită” nu a citit cazul SM.",
+    recognize: "Dacă explicația nu poate spune de ce SM panică fără amigdală, este un desen, nu un mecanism.",
+    design: "Vorbește de circuite de amenințare și de alarmă interoceptivă, separat. Nu de un comutator.",
+    refuse: "Nu vinde hijack-ul ca pe o anatomie închisă.",
+    limits: "Trei pacienți. Boala nu șterge doar amigdala. Cazul ucide teza „fără amigdală nu există frică”, nu harta completă a emoției.",
+    tags: ["sm", "feinstein", "co2", "amigdala", "panica", "urbach"],
+    related: ["deturnare-amigdala", "protocol-ledoux", "interoceptie"],
+    protocols: [
+      {
+        cite: "Feinstein et al., 2013, Nat. Neurosci.",
+        n: "3 pacienți Urbach-Wiethe, 12 comparații",
+        result: "35% CO₂ a produs panică la toți trei, inclusiv la SM, care nu se teme de amenințări externe.",
+        status: "ține",
+      },
+      {
+        cite: "LeDoux, Psychology Today, 2015",
+        n: "retragere conceptuală",
+        result: "Activitatea amigdalei nu înseamnă că frica este simțită. Circuitul defensiv și sentimentul nu sunt același sistem.",
+        status: "ține",
+      },
+    ],
+  }),
+  study({
+    id: "protocol-ledoux",
+    node: "amy",
+    title: "Două sisteme, nu o cale joasă de basm",
+    kicker: "LeDoux & Pine, 2016 · Pessoa & Adolphs, 2010",
+    summary:
+      "Calea rapidă talamus–amigdală este un rezultat pe șobolan, pentru un sunet condiționat. La om, Pessoa și Adolphs au argumentat că evaluarea trece pe multe căi corticale. LeDoux a separat răspunsul defensiv de sentimentul de frică.",
+    mechanism:
+      "În „Coming to Terms with Fear”, 2014, LeDoux cere să nu mai numim „frică” și circuitul care îngheață corpul, și experiența conștientă. LeDoux și Pine, American Journal of Psychiatry, 2016: două sisteme. Fanselow nu e de acord cu tăietura, pentru că la animal nu poți întreba ce simte. Dezbaterea e deschisă. Desenul cu cortexul stins nu e în ea.",
+    substrate:
+      "Nucleul lateral al amigdalei primește semnal talamic și cortical. La om, cortexul nu e ocolit ca în schema de manual.",
+    evidence:
+      "Pessoa și Adolphs, Nature Reviews Neuroscience, 2010: de la „low road” la „many roads”. Metafora lui Goleman rămâne pedagogie, nu circuit.",
+    signature: "O săgeată roșie unică, desenată peste un creier de profil, fără citare.",
+    recognize: "Dacă schema are două culori și zero lucrări, e poster.",
+    design: "Ține separat: detecție de amenințare, pregătire a corpului, construcția sentimentului.",
+    refuse: "Nu spune că omul e incapabil de gândire critică pentru că amigdala a preluat creierul.",
+    limits: "Separarea lui LeDoux e o propunere, nu un consens. Nu o înlocui cu cealaltă caricatură.",
+    tags: ["ledoux", "pine", "pessoa", "lowroad", "frica"],
+    related: ["protocol-sm", "deturnare-amigdala", "salienta"],
+    protocols: [
+      {
+        cite: "LeDoux, PNAS, 2014",
+        n: "sinteză de circuit",
+        result: "„Fear conditioning” amestecă un sentiment cu un răspuns defensiv neconștient. Amigdala nu e semnătura fricii simțite.",
+        status: "ține",
+      },
+      {
+        cite: "Pessoa & Adolphs, Nat. Rev. Neurosci., 2010",
+        n: "review",
+        result: "La primate, evaluarea semnificației biologice nu stă pe o singură cale subcorticală.",
+        status: "ține",
+      },
+      {
+        cite: "Fanselow & Pennington, 2018",
+        n: "critică",
+        result: "Tăierea în două sisteme îngreunează cercetarea acolo unde animalul nu poate raporta sentimentul.",
+        status: "contestat",
+      },
+    ],
+  }),
+  study({
+    id: "protocol-brady",
+    node: "amy",
+    title: "20% în plus la fiecare cuvânt moral-emoțional",
+    kicker: "Brady, Wills, Jost, Tucker, Van Bavel, PNAS, 2017",
+    summary:
+      "Nu „algoritmul iubește ura”. Pe 563.312 mesaje despre arme, căsătorie și climă, un cuvânt care e și moral, și emoțional a urcat retweet-ul cu circa 19–20%. Efectul e mai tare în interiorul taberei decât între tabere.",
+    mechanism:
+      "Limbajul doar moral sau doar emoțional nu a prezis la fel de stabil. Combinația da. Contagiunea morală e mărginită de grup: îți inflamează pe ai tăi mai mult decât îi convertește pe ceilalți.",
+    substrate:
+      "Nu e o măsurătoare de amigdală. Este difuzie de text. Legătura cu saliența e o inferență, nu un fMRI al celor 563 de mii.",
+    evidence:
+      "IRR = 1,19, p < 0,001, interval 1,14–1,23 pe efectul principal. Abstractul rotunjește la 20% pentru fiecare cuvânt în plus.",
+    signature: "O propoziție cu „trădare”, „copii” și „ascuns” călătorește fără o cifră.",
+    recognize: "Numără cuvintele care judecă și dor. Dacă sunt și una, și alta, ai combustibilul măsurat, nu o conspirație necesară.",
+    design: "Scoate adjectivul moral din titlu dacă vrei ca propoziția să fie judecată, nu transportată.",
+    refuse: "Nu adăuga cuvinte moral-emoționale ca să cumperi difuzia.",
+    limits: "Trei teme, o platformă, o perioadă. 20% e pe retweet, nu pe schimbarea unei credințe. Nu spune că furia închide cortexul.",
+    tags: ["brady", "pnas", "moral", "retweet", "contagiune", "20"],
+    related: ["negativitate", "grandstanding", "deturnare-amigdala"],
+    protocols: [
+      {
+        cite: "Brady et al., PNAS, 2017",
+        n: "563.312 comunicări",
+        result: "IRR 1,19: un cuvânt moral-emoțional crește rata așteptată de retweet cu 19%. Mai puternic în interiorul rețelei ideologice.",
+        status: "ține",
+      },
+    ],
+  }),
+  study({
+    id: "protocol-orben",
+    node: "pfc",
+    title: "Ecranul explică cel mult 0,4%",
+    kicker: "Orben & Przybylski, Nature Human Behaviour, 2019",
+    summary:
+      "Pe 355.358 de adolescenți, asocierea dintre tehnologia digitală și bunăstare este negativă și mică. Explică cel mult 0,4% din variație. Bullying-ul și somnul sunt în alt ordin de mărime.",
+    mechanism:
+      "Specification curve analysis: aceleași date, sute de feluri legitime de a le tăia. Curba arată de ce lucrările se contrazic. Când lași analistul să aleagă tăietura, poate ieși o poveste. Când le arăți pe toate, efectul stă lângă zero.",
+    substrate:
+      "Nu e un creier. Sunt trei cohorturi: Monitoring the Future, Youth Risk Behavior, Millennium Cohort, 2007–2016.",
+    evidence:
+      "Autorii scriu că efectul e prea mic ca să justifice, singur, o schimbare de politică. Ochelarii corectori aveau o asociere mai rea. Marijuana de circa 2,7 ori, bullying-ul de circa 4,3 ori, față de ecran, în comunicarea lor.",
+    signature: "Un grafic cu o singură specificație, aleasă după ce a ieșit alarma.",
+    recognize: "Cere intervalul peste toate specificațiile, nu coeficientul din titlu.",
+    design: "Dacă vrei bunăstarea unui adolescent, măsoară somnul, micul dejun, bullying-ul și relațiile înainte să măsori orele.",
+    refuse: "Nu transforma 0,4% într-o generație distrusă, și nu folosi mica asociere ca permis pentru un produs fără margini.",
+    limits: "Este corelație, nu cauză. Un efect mic în medie poate fi mare pentru o minoritate. Lucrarea nu spune că designul variabilei e inocent.",
+    tags: ["orben", "przybylski", "0.4", "ecran", "adolescent", "wellbeing"],
+    related: ["dezvoltare-adolescent", "comparatie-sociala", "dependenta-dezbatere"],
+    protocols: [
+      {
+        cite: "Orben & Przybylski, Nat. Hum. Behav., 2019",
+        n: "355.358",
+        result: "Asociere negativă, cel mult 0,4% din variația bunăstării. Prea mică, spun autorii, pentru o politică bazată doar pe ea.",
+        status: "mic",
+      },
+    ],
+  }),
+  study({
+    id: "protocol-kramer",
+    node: "ins",
+    title: "Contagiunea care aproape nu se vede",
+    kicker: "Kramer, Guillory, Hancock, PNAS, 2014",
+    summary:
+      "689.003 de oameni. Feed-ul emoțional a fost subțiat fără să li se spună. Efectul pe cuvintele pe care le-au scris apoi a fost de ordinul unei miimi. Problema etică e mare. Efectul psihologic, pe persoană, nu e.",
+    mechanism:
+      "Când postările pozitive scădeau, oamenii scriau un pic mai puțin pozitiv și un pic mai negativ. Invers pentru negativ. Autorii dau d până la 0,001. Procentul de cuvinte pozitive s-a mișcat în jurul unei zecimi de punct, de la circa 5,25 la 5,15 în citirile critice.",
+    substrate:
+      "Măsura e un dicționar de cuvinte, nu o stare. Sarcasmul nu e în dicționar. Nu au măsurat amigdala nimănui.",
+    evidence:
+      "Reducerea negativului: B = −0,07% cuvinte negative, d = 0,02. Autorii scriu explicit că efectele sunt mici, până la d = 0,001.",
+    signature: "„Facebook ne controlează emoțiile”, fără d.",
+    recognize: "La N de sute de mii, p < 0,001 nu înseamnă că simți diferența.",
+    design: "Orice înclinare a unui flux este o intervenție. Se spune înainte. Nu se justifică prin mărimea efectului și nu se ascunde prin ea.",
+    refuse: "Nu optimiza starea unei mulțimi pe ascuns, nici când efectul e mic.",
+    limits: "Efectul mic nu anulează capacitatea de a înclina meniul. Anulează panica că un comutator face o țară tristă într-o săptămână.",
+    tags: ["kramer", "facebook", "689003", "d", "contagiune"],
+    related: ["contagiune-experiment", "protocol-brady", "meniu-algoritmic"],
+    protocols: [
+      {
+        cite: "Kramer et al., PNAS, 2014",
+        n: "689.003",
+        result: "d până la 0,001. Direcția există. Mărimea, pe persoană, este sub pragul la care ai simți-o.",
+        status: "mic",
+      },
+    ],
+  }),
+  study({
+    id: "protocol-asch",
+    node: "acc",
+    title: "O treime din răspunsuri, nu o treime din oameni",
+    kicker: "Asch, 1951 și 1956",
+    summary:
+      "Linia era evidentă. Controlul, singur, greșea în sub 1% din cazuri. În grup, circa o treime din răspunsurile critice au urmat majoritatea greșită. Circa trei sferturi s-au conformate măcar o dată. Un sfert niciodată.",
+    mechanism:
+      "Monografia din 1956, Psychological Monographs, are 123 de studenți. Raportul timpuriu, adesea citat, are 50 în condiția experimentală și 37 în control, 18 încercări din care 12 critice. 12% au urmat grupul aproape mereu. 26% nu l-au urmat deloc. Cifra „oamenii se conformează” ascunde că majoritatea răspunsurilor au rămas corecte.",
+    substrate:
+      "Nu e imagistică. Este o sarcină de discriminare vizuală cu unanimitate fabricată.",
+    evidence:
+      "Wikipedia și monografia se întâlnesc: o treime din răspunsurile critice, 74–75% măcar o dată, sub 1% eroare fără grup.",
+    signature: "„Asch a dovedit că nu ne credem ochilor.” Nu. A dovedit că unanimitatea mută o minoritate mare de răspunsuri.",
+    recognize: "Cere unitatea: răspunsuri sau oameni. Și cere condiția de control.",
+    design: "Un singur dezacord vizibil. Asch a arătat că aliatul prăbușește efectul. Nu predica.",
+    refuse: "Nu construi o unanimitate falsă ca să muți un fapt vizibil.",
+    limits: "Bărbați, studenți, Statele Unite, anii 1950. Mărimea nu e o constantă. Protocolul rămâne.",
+    tags: ["asch", "123", "75", "conformitate", "linie"],
+    related: ["conformitate", "protocol-milgram"],
+    protocols: [
+      {
+        cite: "Asch, 1951, raportul cu 50",
+        n: "50 experimental, 37 control",
+        result: "Circa o treime din răspunsurile critice conforme. 74% măcar o eroare. Control sub 1%.",
+        status: "ține",
+      },
+      {
+        cite: "Asch, Psychological Monographs, 1956",
+        n: "123",
+        result: "Aceeași logică, pe eșantionul mare: independența există, unanimitatea tot mușcă.",
+        status: "ține",
+      },
+    ],
+  }),
+  study({
+    id: "protocol-milgram",
+    node: "pfc",
+    title: "65% este o condiție, nu omul",
+    kicker: "Milgram, 1963 · Haslam, PLOS One, 2014",
+    summary:
+      "În varianta devenită faimoasă, 26 din 40 au ajuns la 450 de volți. Pe 21 de condiții, obediința totală este 323 din 740, adică 43,6%. Psihiatrii întrebați înainte au prezis în jur de 1%.",
+    mechanism:
+      "Haslam și Reicher citesc arhiva ca followership angajat: oamenii continuă când se identifică cu proiectul științific, nu când sunt doar comandați. Condițiile în care experimentatorul e ilegitim, inconsecvent sau departe, și în care victima e aproape, scad rata. A spune „oamenii se supun orbește” alege condiția de 65% pentru că era nici prea mică, nici de 100%.",
+    substrate:
+      "Nu există un centru al obedienței. Există identificarea cu o cauză, pași de 15 volți și o victimă în altă cameră.",
+    evidence:
+      "Meta-Milgram, PLOS One, 2014: opt factori prezic continuarea până la 450 V. Distanța, legitimitatea, presiunea grupului de a se opri.",
+    signature: "Un singur procent, 65, scos dintr-un tabel cu zeci de procente.",
+    recognize: "Cere condiția. Dacă nu ți se spune câți s-au oprit când victima era în aceeași cameră, ți se vinde posterul.",
+    design: "Legitimitatea se retrage când scopul e spus pe șleau și când cineva refuză vizibil.",
+    refuse: "Nu urca pe o scară de 15 de volți, cu victima abstractă și cu lauda pentru cine nu întreabă.",
+    limits: "Followership-ul angajat este o reinterpretare puternică, nu un consens care șterge rezultatul. 65% din acea cameră s-a întâmplat.",
+    tags: ["milgram", "65", "450", "haslam", "reicher", "obedienta"],
+    related: ["obedienta", "protocol-stanford", "autoritate"],
+    protocols: [
+      {
+        cite: "Milgram, 1963, condiția devenită poster",
+        n: "40",
+        result: "26/40, 65%, până la 450 V. Toți au trecut de 300 V. Predicția experților era în jur de 1%.",
+        status: "ține",
+      },
+      {
+        cite: "Haslam & Loughnan, PLOS One, 2014",
+        n: "740, 21 de condiții",
+        result: "43,6% până la capăt. Rata se mișcă cu legitimitatea, distanța și presiunea de a se opri.",
+        status: "ține",
+      },
+    ],
+  }),
+  study({
+    id: "protocol-stanford",
+    node: "pfc",
+    title: "Închisoarea care a fost regizată",
+    kicker: "Le Texier, American Psychologist, 2019",
+    summary:
+      "Experimentul închisorii Stanford nu arată că un rol te transformă singur în tiran. Arhiva arată cereri, indicații către gardieni și o concluzie scrisă înainte ca datele să o poată susține.",
+    mechanism:
+      "Relatarea populară: oameni obișnuiți, puși gardieni, devin cruzi pentru că rolul îi înghite. Critica: Zimbardo a vrut o demonstrație, le-a spus gardienilor ce fel de duritate caută, iar „prizonierii” știau scenariul. Haslam și Reicher citesc cruzimea ca identificare cu scopul cercetătorului, nu ca o alunecare oarbă în rol.",
+    substrate:
+      "Nu e un creier de gardian. Este o cerere experimentală. Efectul cererii este el însuși un mecanism: oamenii produc ce cred că se așteaptă de la ei.",
+    evidence:
+      "Le Texier, 2019, pe arhive. Zimbardo a contestat lectura. Pentru un protocol, lecția care rămâne este negativă: nu cita SPE ca dovadă că situația singură fabrică cruzimea.",
+    signature: "„S-a văzut la Stanford” ca înlocuitor de protocol.",
+    recognize: "Dacă gardienii au fost instruiți să fie duri, nu ai măsurat rolul. Ai măsurat regia.",
+    design: "Un rol fără cerere ascunsă. Dacă vrei să știi ce face situația, nu-i șopti rezultatul.",
+    refuse: "Nu folosi închisoarea Stanford ca permis teoretic pentru cruzime sau ca dovadă închisă.",
+    limits: "Critica nu dovedește că rolurile sunt neputincioase. Dovedește că acest studiu nu e proba.",
+    tags: ["stanford", "zimbardo", "letexier", "rol", "gardian"],
+    related: ["protocol-milgram", "deindividualizare", "obedienta"],
+    protocols: [
+      {
+        cite: "Zimbardo, 1971, relatarea de manual",
+        n: "24 de studenți, jumătate gardieni",
+        result: "Cruzime rapidă, studiu oprit. Predat decenii ca dovadă că rolul înghite persoana.",
+        status: "mort",
+      },
+      {
+        cite: "Le Texier, American Psychologist, 2019",
+        n: "arhivă",
+        result: "Indicații către gardieni, cerere experimentală, concluzii care nu erau lăsate să iasă din date.",
+        status: "contestat",
+      },
+    ],
+  }),
+  study({
+    id: "protocol-asian",
+    node: "pfc",
+    title: "72% și 22%, aceeași matematică",
+    kicker: "Tversky & Kahneman, Science, 1981",
+    summary:
+      "600 de oameni, boală. „200 salvați sigur” a fost ales de 72% din 152. „400 mor sigur”, același lucru, a fost ales de 22% din 155. Restul au luat riscul.",
+    mechanism:
+      "Nu e loss aversion, deși așa se predă. Este curbura: concavă pe câștiguri, deci se preferă siguranța; convexă pe pierderi, deci se preferă riscul care poate șterge pierderea. Rama mută punctul de referință. Numerele nu se mută.",
+    substrate:
+      "Două grupuri independente. Nu aceiași oameni citind ambele forme. De aceea nu e o contradicție înăuntrul unui cap, ci o răsturnare între grupuri.",
+    evidence:
+      "Programul A, 200 salvați: 72%. Programul B, riscul echivalent: 28%. Programul C, 400 mor: 22%. Programul D: 78%.",
+    signature: "Aceeași politică, două procente, nici o mențiune că e același număr.",
+    recognize: "Rescrie propoziția cu verbul opus. Dacă alegerea se răstoarnă, rama lucra.",
+    design: "Arată ambele rame înainte de vot. Siguranța și riscul, în câștig și în pierdere.",
+    refuse: "Nu alege rama după rezultatul pe care îl vrei și nu spune că ai prezentat faptele.",
+    limits: "Este o problemă ipotetică, pe studenți și pe public, în 1981. Direcția s-a replicat des. Procentele exacte nu sunt o lege.",
+    tags: ["incadrare", "asian", "72", "tversky", "kahneman", "rama"],
+    related: ["incadrare", "prospect", "protocol-milgram"],
+    protocols: [
+      {
+        cite: "Tversky & Kahneman, Science, 1981",
+        n: "152 și 155",
+        result: "72% sigur în rama de câștig. 22% sigur în rama de pierdere. Matematica identică.",
+        status: "ține",
+      },
+    ],
+  }),
+  study({
+    id: "protocol-ego",
+    node: "pfc",
+    title: "Rezervorul de voință nu a trecut proba",
+    kicker: "Hagger et al., 2016, 23 de laboratoare",
+    summary:
+      "În 1998, cine rezista la fursecuri abandona mai repede un puzzle: 8,35 minute față de 18,90. Meta-analiza din 2010 dădea d = 0,62. Proba preregistrată, pe 2.141 de oameni, a dat d = 0,04, intervalul trece prin zero.",
+    mechanism:
+      "Modelul spunea că autocontrolul e un mușchi cu glicogen. Oboseala există. Rezervorul unic, golit de orice efort anterior și măsurat cu două sarcini la rând, nu s-a ținut. O altă combinație de sarcini, 12 laboratoare, N = 1.775, a găsit g = 0,12, mic dar peste zero. Deci nu e „totul e fals”. Este „efectul mare din manual nu e real”.",
+    substrate:
+      "Baumeister, experimentul 1, N = 67. Hagger, 23 de laboratoare, protocol comun: tăiere de litere, apoi MSIT.",
+    evidence:
+      "Carter și McCullough au arătat bias de publicare în meta-analiza mare. Estimarea corectată nu se deosebea de zero.",
+    signature: "„Nu mai am voință, mi s-a golit rezervorul”, spus după o reclamă.",
+    recognize: "Dacă intervenția promite să-ți umple voința ca pe un rezervor, îți vinde modelul care a căzut.",
+    design: "Schimbă mediul și somnul. Nu conta pe o resursă unică care se golește în cincisprezece minute de litere.",
+    refuse: "Nu epuiza pe cineva ca să-i vinzi apoi impulsul. Și nu-ți baza produsul pe un efect cu d = 0,04.",
+    limits: "Hagger a testat un protocol, nu toate protocoalele. Oboseala, foamea și somnul rămân reale. Metafora rezervorului nu.",
+    tags: ["ego", "depletion", "hagger", "baumeister", "vointa", "0.04"],
+    related: ["control-executiv", "obicei", "somn-deplasare"],
+    protocols: [
+      {
+        cite: "Baumeister et al., 1998, exp. 1",
+        n: "67",
+        result: "Ridichi 8,35 min pe puzzle, fursecuri 18,90, fără mâncare 20,86.",
+        status: "contestat",
+      },
+      {
+        cite: "Hagger et al., Perspect. Psychol. Sci., 2016",
+        n: "2.141, k = 23",
+        result: "d = 0,04, interval −0,07 până la 0,15. Compatibil cu zero.",
+        status: "mort",
+      },
+      {
+        cite: "Dang și colab., 12 laboratoare",
+        n: "1.775",
+        result: "g = 0,12, interval 0,02–0,21, pe alt cuplu de sarcini. Mic.",
+        status: "mic",
+      },
+    ],
+  }),
+  study({
+    id: "protocol-lally",
+    node: "str",
+    title: "66 de zile nu este o lege",
+    kicker: "Lally, van Jaarsveld, Potts, Wardle, 2010",
+    summary:
+      "96 de oameni și-au ales un comportament zilnic, 12 săptămâni. Mediana de 66 de zile se citează de pe cei la care curba s-a potrivit bine. Intervalul din lucrare este 18–254 de zile. O zi ratată nu strică formarea.",
+    mechanism:
+      "Automatitatea urcă în curbă spre o asimptotă, nu sare în ziua 21. 21 de zile vine dintr-o carte de chirurg estetician, Maxwell Maltz, 1960, nu dintr-un studiu. Abstractul: 82 au dat date suficiente, modelul s-a potrivit la 62, bine la 39. Consistența prezice potrivirea, nu un număr magic.",
+    substrate:
+      "Self-Report Habit Index, zilnic. Nu un scan al striatului. Comportamente alese de om: mâncare, băutură, o acțiune, în același context.",
+    evidence:
+      "European Journal of Social Psychology, online 2009, tipar 2010. „66” este mediana până la 95% din asimptota personală, pe subsetul cu potrivire bună.",
+    signature: "O aplicație care sărbătorește ziua 21 sau ziua 66 ca și cum creierul ar avea un calendar.",
+    recognize: "Dacă ți se promite o zi fixă, ți se vinde Maltz sau un titlu, nu curba.",
+    design: "Același context, în fiecare zi, și răbdare pentru coda lungă. O ratare nu resetează nimic.",
+    refuse: "Nu vinde un termen de formare. Nu rupe o serie ca pedeapsă pentru o zi.",
+    limits: "Nu e un esantion clinic. Nu măsoară obiceiuri impuse de un produs cu recompensă variabilă. Acelea pot fi mai lipicioase sau mai goale.",
+    tags: ["lally", "66", "21", "obicei", "maltz", "automat"],
+    related: ["obicei", "streak", "modelul-fogg"],
+    protocols: [
+      {
+        cite: "Lally et al., Eur. J. Soc. Psychol., 2010",
+        n: "96 înscriși, 39 cu potrivire bună",
+        result: "18–254 de zile până la 95% din asimptotă. Mediana citată: 66. O zi lipsă nu anulează curba.",
+        status: "ține",
+      },
+      {
+        cite: "Maltz, Psycho-Cybernetics, 1960",
+        n: "nicio probă",
+        result: "21 de zile, din observații de chirurgie plastică. Nu este un rezultat.",
+        status: "mort",
+      },
+    ],
+  }),
+  study({
+    id: "protocol-libet",
+    node: "pfc",
+    title: "Potențialul de pregătire nu este decizia",
+    kicker: "Libet, 1983 · Schurger, 2012",
+    summary:
+      "Libet a văzut o rampă electrică înainte ca omul să spună că a decis să miște un deget. De aici s-a scos „creierul a decis înaintea ta”. Schurger a arătat că rampa poate fi o acumulare zgomotoasă, nu o decizie inconștientă.",
+    mechanism:
+      "În sarcina lui Libet nu există un motiv să miști acum sau mai târziu. Omul alege un moment gol. Potențialul de pregătire urcă pentru că semnalul difuzează până trece un prag, iar momentul în care trece este tocmai momentul mișcării. Nu ai măsurat o decizie morală, o alegere de meniu sau un vot.",
+    substrate:
+      "EEG, zona motorie suplimentară, mișcare de deget. Raportul verbal al „intenției” este el însuși o sarcină, întârziată și reconstruită.",
+    evidence:
+      "Decalajul clasic este de ordinul a câteva sute de milisecunde între rampă și relatare, și mai scurt între relatare și mișcare. Nu este o fereastră în care altcineva îți trăiește viața.",
+    signature: "„Liberul arbitru a murit în 1983”, pus lângă un algoritm de feed.",
+    recognize: "Dacă sarcina nu are miză, nu exporta concluzia la o miză.",
+    design: "Atacă meniul, nu metafizica. Omul poate fi autorul gestului și totuși să nu fi văzut raftul.",
+    refuse: "Nu cita Libet ca să spui că utilizatorul oricum nu alege, deci meniul poate fi cum vrei.",
+    limits: "Schurger nu dovedește liberul arbitru. Dovedește că proba celebră nu l-a ucis.",
+    tags: ["libet", "schurger", "arbitru", "pregatire", "eeg"],
+    related: ["meniu-algoritmic", "control-executiv"],
+    protocols: [
+      {
+        cite: "Libet et al., Brain, 1983",
+        n: "mișcări de deget, EEG",
+        result: "Rampa începe înaintea relatării conștiente a intenției. Sarcina nu are miză.",
+        status: "contestat",
+      },
+      {
+        cite: "Schurger et al., 2012",
+        n: "model de acumulare",
+        result: "Rampa poate fi zgomot care trece un prag. Nu e o decizie inconștientă citită în avans.",
+        status: "ține",
+      },
+    ],
+  }),
+  study({
+    id: "protocol-mituri",
+    node: "pfc",
+    title: "Cimitirul pe scurt",
+    kicker: "Ce se predă încă și nu are protocol",
+    summary:
+      "O mână de propoziții circulă pentru că sunt simetrice, nu pentru că au supraviețuit. 10% din creier. Creierul stâng și dreptul ca personalități. Creierul triun, cu șopârla la subsol. Stiluri de învățare. Mozart care urcă IQ-ul. Pozarea de putere care urcă hormonii.",
+    mechanism:
+      "Fiecare a avut un sâmbure: imagistica folosește o parte din creier într-o sarcină, emisferele sunt specializate pentru unele funcții, Maltz și MacLean au scris cărți memorabile, Rauscher a găsit un efect scurt pe o sarcină spațială, Carney a raportat hormoni pe un eșantion mic. Replicarea și anatomia nu au ținut forma populară.",
+    substrate:
+      "Nielsen și colegii, PLOS One, 2013: conexiunile nu se împart în oameni „de stânga” și „de dreapta”. MacLean: modelul reptilian nu este anatomia folosită azi. Pashler, McDaniel, Rohrer și Bjork, 2008: nu există dovadă adecvată că predarea pe stilul declarat îmbunătățește învățarea.",
+    evidence:
+      "Ranehill și colegii, Psychological Science, 2015, N = 200: poziția de putere nu a schimbat cortizolul sau testosteronul. Wagenmakers și 17 laboratoare, 2016: pixul în dinți nu a replicat feedback-ul facial al lui Strack.",
+    signature: "O listă de „fapte despre creier” fără un singur N.",
+    recognize: "Dacă propoziția încape pe o cană, cere protocolul înainte să o crezi.",
+    design: "Predă mecanismul care a rămas: specializare locală, nu personalitate de emisferă. Atenție și somn, nu Mozart.",
+    refuse: "Nu clasifica oameni în stiluri, emisfere sau creiere reptiliene ca să le vinzi o metodă.",
+    limits: "Un efect mort nu înseamnă că domeniul e gol. Înseamnă că forma aceea a murit. Unele versiuni slabe, subiective, ale posturii încă se discută. Hormonii, nu.",
+    tags: ["mit", "mozart", "stiluri", "triun", "emisfera", "putere", "10"],
+    related: ["protocol-ego", "protocol-lally", "sisteme-duale"],
+    protocols: [
+      {
+        cite: "Pashler, McDaniel, Rohrer, Bjork, 2008",
+        n: "review",
+        result: "Nu există dovadă adecvată pentru predarea după stilul de învățare declarat.",
+        status: "mort",
+      },
+      {
+        cite: "Ranehill et al., Psychol. Sci., 2015",
+        n: "200",
+        result: "Power pose: nici cortizol, nici testosteron.",
+        status: "mort",
+      },
+      {
+        cite: "Wagenmakers et al., 2016",
+        n: "17 laboratoare",
+        result: "Feedback-ul facial, pixul în gură, nu s-a replicat.",
+        status: "mort",
+      },
+      {
+        cite: "Nielsen et al., PLOS One, 2013",
+        n: "conectivitate în repaus",
+        result: "Nu există oameni de emisferă stângă și dreaptă în date.",
+        status: "mort",
+      },
+    ],
+  }),
+  study({
+    id: "protocol-priming",
+    node: "pfc",
+    title: "Bătrânii care nu au încetinit mersul",
+    kicker: "Bargh, 1996 · Doyen, 2012",
+    summary:
+      "Cuvinte legate de bătrânețe, pe furiș, ar fi încetinit mersul spre lift. Efectul a devenit simbolul primingului social. Când experimentatorul nu știa ce condiție rulează, efectul a căzut.",
+    mechanism:
+      "Doyen și colegii au arătat că așteptarea celui care măsoară poate produce diferența. Nu cuvintele. Criza primingului social nu spune că nicio pregătire perceptivă nu există. Spune că efectele mari, spectaculoase, nemăsurate orb, nu sunt de crezut.",
+    substrate:
+      "Cronometrare de mers pe hol. Variabila ascunsă era cunoașterea ipotezei de către cel cu cronometrul.",
+    evidence:
+      "Bargh, Chen și Burrows, 1996, Journal of Personality and Social Psychology. Doyen și colegii, PLOS One, 2012, replicare cu și fără orbire.",
+    signature: "„Creierul face X doar dacă citește cuvântul Y”, dintr-un studiu cu N mic și fără orbire.",
+    recognize: "Cere dacă cel care măsoară știa rezultatul dorit.",
+    design: "Orbește măsurarea. Publică și nulul. Un efect care trăiește doar în laboratorul inventatorului nu e un mecanism.",
+    refuse: "Nu proiecta un produs pe un priming social care nu a trecut orbirea.",
+    limits: "Primingul perceptual, de milisecunde, pe cuvinte și fețe, este alt capitol și este real. Nu îl arunca odată cu holul.",
+    tags: ["priming", "bargh", "doyen", "orbire", "mers"],
+    related: ["protocol-ego", "protocol-mituri", "sisteme-duale"],
+    protocols: [
+      {
+        cite: "Bargh, Chen & Burrows, 1996",
+        n: "studiu clasic, neorb",
+        result: "Cuvinte despre bătrânețe, mers mai lent. A devenit manual.",
+        status: "mort",
+      },
+      {
+        cite: "Doyen et al., PLOS One, 2012",
+        n: "replicare cu orbire",
+        result: "Fără așteptarea experimentatorului, efectul nu apare. Cu așteptare, apare.",
+        status: "ține",
+      },
+    ],
+  }),
+  study({
+    id: "protocol-numeracy",
+    node: "pfc",
+    title: "Cifra nu vindecă tabăra",
+    kicker: "Kahan, motivarea numeratiei",
+    summary:
+      "Oamenii mai buni la numere nu sunt, automat, mai aproape de fapt când faptul lovește tabăra. Pe o problemă identică, despre o cremă, numeratia ajută. Despre controlul armelor, numeratia mare polarizează mai tare.",
+    mechanism:
+      "Kahan și colegii au dat aceeași tabelă de 2×2. Când concluzia corectă jignește grupul, cei mai numerati găsesc mai ușor citirea care îi salvează identitatea. Rațiunea nu e un judecător neutru pus peste identitate. Este, des, avocatul ei, și unul mai priceput.",
+    substrate:
+      "Nu e un lob special. Este performanță pe o sarcină de covariere, măsurată împreună cu identitatea culturală.",
+    evidence:
+      "Lucrarea de referință este Kahan, Peters, Dawson și Slovic, „Motivated numeracy and enlightened self-government”, 2017. Direcția: abilitatea crește polarizarea pe tema identitară, nu o scade.",
+    signature: "„Dacă le arătăm datele, se liniștesc.” Pe tema de tabără, datele sunt muniție.",
+    recognize: "Dă aceeași tabelă pe un subiect neutru și pe unul de identitate. Dacă doar a doua se rupe, ai motivare, nu analfabetism.",
+    design: "Schimbă sursa, nu doar cifra. O cifră spusă de ai lor intră. Aceeași cifră, spusă de dușman, antrenează avocatul.",
+    refuse: "Nu inunda o tabără cu tabele și numește asta informare. Ai crescut avocatul.",
+    limits: "Nu pe toate temele și nu la toți. Efectul nu spune că nimeni nu-și schimbă părerea. Spune că abilitatea nu e suficientă.",
+    tags: ["kahan", "numeratie", "identitate", "polarizare", "tabela"],
+    related: ["ratiune-identitara", "camera-ecou", "confirmare"],
+    protocols: [
+      {
+        cite: "Kahan, Peters, Dawson, Slovic, 2017",
+        n: "aceeași tabelă 2×2, două povești",
+        result: "Pe cremă, numeratia ajută. Pe arme, numeratia mare se desparte și mai tare după tabără.",
+        status: "ține",
+      },
+    ],
+  }),
+  study({
+    id: "protocol-fals",
+    node: "hip",
+    title: "Știrea falsă circulă mai repede",
+    kicker: "Vosoughi, Roy, Aral, Science, 2018",
+    summary:
+      "Pe Twitter, între 2006 și 2017, știrile false au ajuns mai departe, mai repede și la mai mulți oameni decât cele adevărate. Noutatea și emoția explică mai mult decât boții.",
+    mechanism:
+      "Autorii au urmărit circa 126.000 de cascade, distribuite de circa 3 milioane de oameni. Falsul era cu circa 70% mai probabil să fie retweetat. Adevărul ajungea mai greu la o audiență de mărimea miilor. Oamenii, nu boții, purtau diferența. Mecanismul propus: falsul e mai nou, iar noutatea atrage.",
+    substrate:
+      "Nu e o măsură de memorie individuală. Este difuzie. Se leagă de disponibilitate și de adevărul iluzoriu doar după ce repetiția a făcut falsul familiar.",
+    evidence:
+      "Science, 2018. Criticile ulterioare nu anulează diferența de viteză. Atrag atenția că „fals” și „adevărat” depind de verificatori și că noutatea e o variabilă, nu o sentință morală.",
+    signature: "O poveste nouă, fără numitor, care ajunge la tine de trei ori într-o oră.",
+    recognize: "Viteza nu e un proxy pentru adevăr. Este, în datele astea, un proxy pentru noutate.",
+    design: "Încetinește distribuirea la prima vedere. Pune sursa lângă propoziție, nu după ce fluența s-a instalat.",
+    refuse: "Nu fabrica noutate ca să câștigi cursa pe care datele o descriu.",
+    limits: "O platformă, o perioadă, un mod de a eticheta adevărul. Nu spune că orice lucru repetat e fals. Spune că falsul are un avantaj de viteză.",
+    tags: ["vosoughi", "fals", "70", "cascade", "noutate", "twitter"],
+    related: ["adevar-iluzoriu", "disponibilitate", "influenta-continua", "protocol-brady"],
+    protocols: [
+      {
+        cite: "Vosoughi, Roy & Aral, Science, 2018",
+        n: "~126.000 de cascade, ~3 milioane de oameni",
+        result: "Falsul, cu circa 70% mai probabil să fie retweetat. Mai departe, mai repede, mai mult. Boții nu explică diferența.",
+        status: "ține",
+      },
+    ],
+  }),
+  study({
+    id: "protocol-bani",
+    node: "acc",
+    title: "Un dolar convinge mai tare decât douăzeci",
+    kicker: "Festinger & Carlsmith, 1959",
+    summary:
+      "După o sarcină plicticoasă, cine a fost plătit cu un dolar să spună că a fost interesantă a raportat, apoi, că chiar a fost mai interesantă decât cine a luat douăzeci. Minciuna ieftină nu avea o justificare externă. Atitudinea s-a mutat ca să închidă golul.",
+    mechanism:
+      "Disonanța: două cogniții care nu încap. „A fost plictisitor” și „am spus că a fost interesant”, fără bani care să explice vorba. Douăzeci de dolari, în 1959, explicau vorba. Un dolar nu. Atunci se schimbă ce spui că ai simțit. Nu se schimbă trecutul. Se schimbă relatarea, și uneori evaluarea.",
+    substrate:
+      "Nu e un circuit numit disonanță. Conflictul se vede în cingulat când oamenii sunt puși să susțină ce nu cred, în studiile ulterioare. Aici proba este comportamentală.",
+    evidence:
+      "Journal of Abnormal and Social Psychology, 1959. Direcția, plată mică duce la mai multă schimbare de atitudine decât plata mare, este rezultatul clasic. Mărimile exacte variază în replici.",
+    signature: "Un angajament public mic, apoi entuziasm crescut pentru ce ai făcut.",
+    recognize: "Dacă lauda crește după ce ieșirea s-a închis și plata a fost simbolică, s-a închis disonanța.",
+    design: "Nu cere unui om să-și laude propria capcană pe gratis. Dacă vrei o părere, plătește-i independența, nu rolul.",
+    refuse: "Nu smulge un angajament mic ca să produci, apoi, convingerea.",
+    limits: "Studiile clasice au N mic și proceduri care azi nu ar trece un comitet fără modificări. Direcția s-a văzut de multe ori. Nu transforma un efect de laborator într-o tehnică de convertire.",
+    tags: ["festinger", "dolar", "disonanta", "1", "20", "carlsmith"],
+    related: ["disonanta", "consistenta", "angajament-prealabil"],
+    protocols: [
+      {
+        cite: "Festinger & Carlsmith, 1959",
+        n: "sarcină plicticoasă, două plăti",
+        result: "1 dolar a produs o evaluare mai favorabilă decât 20. Justificarea externă mare a protejat atitudinea inițială.",
+        status: "ține",
+      },
+    ],
+  }),
+  study({
+    id: "protocol-wason",
+    node: "pfc",
+    title: "Cartea care ar putea ucide regula",
+    kicker: "Wason, 1966 · regula 2-4-6, 1960",
+    summary:
+      "Pe patru cărți, ca să testezi „dacă vocală pe o parte, atunci număr par pe cealaltă”, majoritatea întorc cartea care confirmă. Cartea care poate ucide regula rămâne cu fața în jos. În 2-4-6, oamenii caută triplete care se potrivesc, nu triplete care ar dărâma.",
+    mechanism:
+      "Testul selecției: A, B, 2, 3. Corect este A și 3. A confirmă sau infirmă. 3 infirmă dacă are vocală. 2 nu poate infirma. B nu poate infirma. Circa 10% aleg perechea care poate falsifica. Restul caută unde regula e vie.",
+    substrate:
+      "Este o sarcină de logică, nu o leziune. Când regula e concretă și deontică, „dacă bei, ai peste vârsta legală”, performanța urcă. Conținutul schimbă rata, nu doar „iraționalitatea”.",
+    evidence:
+      "Wason, 1966, pentru cărți. Wason, 1960, Quarterly Journal of Experimental Psychology, pentru 2-4-6. Puțini descoperă regula „orice trei numere crescătoare”, pentru că nu propun triplete care ar fi respinse.",
+    signature: "O bibliografie formată doar din cazuri care se potrivesc.",
+    recognize: "Scrie tripleta care, dacă iese, te face să arunci ipoteza. Dacă nu există, nu testezi.",
+    design: "Dă-i cuiva, ca sarcină, cartea care ucide. Nu ca drept.",
+    refuse: "Nu-i arăta omului doar cărțile care confirmă și spune că a verificat.",
+    limits: "10% nu e o constantă transculturală. Este ordinul de mărime al probei clasice, abstracte. Regulile sociale se descurcă mai bine.",
+    tags: ["wason", "falsificare", "2-4-6", "carti", "confirmare"],
+    related: ["confirmare", "protocol-numeracy", "sisteme-duale"],
+    protocols: [
+      {
+        cite: "Wason, 1966, patru cărți",
+        n: "proba clasică",
+        result: "Circa 10% aleg A și 3. Majoritatea alege A și 2, adică confirmarea.",
+        status: "ține",
+      },
+      {
+        cite: "Wason, 1960, 2-4-6",
+        n: "proba de inducție",
+        result: "Oamenii propun exemple care se potrivesc. Regula mai largă rămâne nevăzută.",
+        status: "ține",
+      },
+    ],
+  }),
+  study({
+    id: "protocol-rpe",
+    node: "str",
+    title: "Dopamina înseamnă diferența, nu plăcerea",
+    kicker: "Schultz · Berridge",
+    summary:
+      "Neuronii dopaminergici din mezencefal urcă când recompensa e mai mare decât predicția și cad când e mai mică. Plăcerea, „liking”, stă pe opioide, în puncte mici din striat și pallidum. Wanting-ul, urmărirea, stă pe dopamină. De aceea poți dori tare ceva care nu-ți mai place.",
+    mechanism:
+      "Schultz, Dayan și Montague, Science, 1997: semnalul fazic este o eroare de predicție, nu un semnal de plăcere. Berridge și Robinson au separat wanting de liking prin leziuni și prin agonisti. Un animal poate urmări un stimul pe care, măsurat pe reacția facială, nu îl place.",
+    substrate:
+      "Aria tegmentală ventrală și substantia nigra spre nucleul accumbens și striatul dorsal. Hedonic hotspots: porțiuni mici din accumbens și pallidumul ventral, opioide și endocanabinoide.",
+    evidence:
+      "Predicția învățată mută semnalul de pe recompensă pe semnalul care o anunță. De aceea tonul notificării poate trage mai tare decât mesajul, odată ce mesajul e așteptat. Surpriza reaprinde semnalul.",
+    signature: "„Am nevoie de dopamină” spus despre o plăcere. Dacă ar fi plăcere, sațietatea te-ar opri. Wanting-ul nu se satură la fel.",
+    recognize: "Urmărești, dar fața nu arată plăcere când primești. Asta e wanting fără liking.",
+    design: "Fă recompensa previzibilă dacă vrei să stingi urmărirea. Surpriza este motorul, nu conținutul.",
+    refuse: "Nu proiecta surpriză pe o recompensă care nu mai place, și nu numi asta fericire.",
+    limits: "Dopamina face și alte lucruri: mișcare, saliență, învățare. A reduce totul la RPE este tot un manual. Este însă manualul bun, nu cel cu rezervorul de plăcere.",
+    tags: ["schultz", "berridge", "rpe", "wanting", "liking", "dopamina", "1997"],
+    related: ["rpe", "wanting-liking", "recompensa-variabila", "dependenta-dezbatere"],
+    protocols: [
+      {
+        cite: "Schultz, Dayan, Montague, Science, 1997",
+        n: "înregistrări pe neuron",
+        result: "Fazic: plus când recompensa depășește predicția, minus când o ratează. Semnalul se mută pe predictor.",
+        status: "ține",
+      },
+      {
+        cite: "Berridge & Robinson",
+        n: "leziuni și farmacologie",
+        result: "Dopamina poate fi scoasă și plăcerea facială rămâne. Urmărirea cade. Wanting ≠ liking.",
+        status: "ține",
+      },
+    ],
+  }),
+  study({
+    id: "protocol-arnsten",
+    node: "pfc",
+    title: "Stresul nu stinge cortexul. Îi schimbă modul",
+    kicker: "Arnsten, Nature Reviews Neuroscience, 2009",
+    summary:
+      "Prefrontalul dorsolateral ține informația prin conexiuni recurente, dependente de un nivel potrivit de noradrenalină și dopamină. Sub stres acut, catecolaminele urcă, canalele se deschid, reprezentarea cade. Câștigă amigdala și striatul, care în stres funcționează bine.",
+    mechanism:
+      "Nu e un întrerupător pus de amigdală. Este o chimie: prea multă noradrenalină pe receptori alfa-1 și prea multă dopamină pe D1 deschid canale HCN, prin cAMP, și neuronii prefrontali nu mai își țin semnalul. Reflexul și obiceiul rămân. De aceea sub frică alegi rapid și greșit, deși „știi” regula când ești liniștit.",
+    substrate:
+      "Arnsten descrie exact această cascadă. Cortizolul, pe durată mai lungă, întărește amigdala și subțiază funcția prefrontală. Nu o șterge.",
+    evidence:
+      "Review-ul din 2009 este sinteza de citat. Datele sunt din fiziologie pe animal și din sarcini pe om sub stres. Nu dintr-un tweet.",
+    signature: "Știi regula și, cu pulsul sus, faci opusul. Apoi îți construiești motivul.",
+    recognize: "Dacă performanța cade doar când ești activat, nu când recitești regula pe hârtie, modul s-a schimbat.",
+    design: "Mută decizia în afara vârfurilor de catecolamine. Scrie regula acolo unde mâna ajunge înaintea pulsului.",
+    refuse: "Nu lua decizii de la oameni pe care îi ții în alarmă și nu numi rezultatul caracterul lor.",
+    limits: "Un stres moderat poate și ascuți. Curba e inversată în U, nu o prăpastie. „Orice emoție stinge cortexul” este fals.",
+    tags: ["arnsten", "noradrenalina", "hcn", "stres", "prefrontal", "2009"],
+    related: ["deturnare-amigdala", "control-executiv", "axa-stres"],
+    protocols: [
+      {
+        cite: "Arnsten, Nat. Rev. Neurosci., 2009",
+        n: "sinteză de fiziologie",
+        result: "Stresul acut scoate prefrontalul din modul de lucru prin catecolamine și canale HCN. Amigdala și obiceiul rămân online.",
+        status: "ține",
+      },
+    ],
+  }),
+  study({
+    id: "protocol-centola",
+    node: "dmn",
+    title: "Unele comportamente nu sar prin străini",
+    kicker: "Centola, Science, 2010",
+    summary:
+      "O informație simplă poate circula prin legături slabe. Un comportament costisitor, nu. Centola a arătat că adoptarea unui comportament de sănătate s-a întins mai bine în rețele grupate, unde același om primea semnalul de la mai mulți cunoscuți, decât în rețele întinse, la întâmplare.",
+    mechanism:
+      "Contagiunea complexă: pragul nu e un singur contact. E redundanța. Granovetter explica de ce legăturile slabe aduc noutăți. Centola explică de ce noutatea nu ajunge ca să schimbi un comportament. Îți trebuie mai multe confirmări din oameni care seamănă între ei.",
+    substrate:
+      "Experiment online pe rețele construite, nu pe un creier. Diferența este de topologie: clustering versus legături lungi.",
+    evidence:
+      "Science, 2010. Rezultatul a fost replicat în alte comportamente și în modele. Nu spune că zvonul are nevoie de clustering. Spune că obiceiul da.",
+    signature: "Un mesaj trimis la cât mai mulți străini, și mirarea că nimeni nu și-a schimbat comportamentul.",
+    recognize: "Dacă adopția apare doar după al doilea și al treilea semnal din același cerc, e contagiune complexă.",
+    design: "Pentru un comportament: densitate locală, nu reach. Pentru o știre: legătura slabă ajunge, și tocmai de aceea zvonul o ia înaintea obiceiului bun.",
+    refuse: "Nu confunda impresia de audiență cu schimbarea unui comportament.",
+    limits: "Nu orice comportament are același prag. Unele se iau dintr-un singur model prestigios. Protocolul spune să măsori pragul, nu să-l presupui unu.",
+    tags: ["centola", "complex", "clustering", "granovetter", "prag", "science"],
+    related: ["contagiune-complexa", "praguri", "protocol-brady"],
+    protocols: [
+      {
+        cite: "Centola, Science, 2010",
+        n: "rețele experimentale online",
+        result: "Comportamentul de sănătate s-a întins mai departe în rețele grupate decât în rețele aleatorii cu aceleași legături.",
+        status: "ține",
+      },
+    ],
+  }),
+];

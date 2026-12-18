@@ -1,0 +1,356 @@
+import type { Entry } from "@/lib/nous/types";
+
+export const part5: Entry[] = [
+  {
+    id: "deturnare-amigdala",
+    domain: "creier",
+    node: "amy",
+    title: "Deturnarea amigdalei",
+    kicker: "Goleman a numit-o. Anatomia e mai îngustă.",
+    summary:
+      "Indignarea și frica fac amenințarea mai salientă și îngustează controlul. Nu sting prefrontalul ca pe un întrerupător și nu te lasă biologic incapabil să gândești.",
+    mechanism:
+      "Amigdala marchează ce e urgent: amenințare, noutate, relevanță socială. Sub noradrenalină și cortizol, prefrontalul dorsolateral își pierde banda pentru reguli, iar ventromedialul cântărește mai prost viitorul. Răspunsul dominant — furie, share, ripostă — câștigă pentru că e ieftin, nu pentru că rațiunea a murit. Goleman a numit asta hijack. LeDoux a retractat povestea populară a unei căi subcorticale rapide, sigure, la om.",
+    substrate:
+      "Amigdală pentru saliență. Arnsten: stresul trece prefrontalul de pe modul de lucru pe reflex. Cingulatul anunță conflictul dacă mai e loc să-l auzi. Insula adaugă senzația de alarmă în corp.",
+    evidence:
+      "Brady și colab., PNAS, 2017, n = 563.312: un cuvânt moral-emoțional urcă retweet-ul cu circa 19% (IRR 1,19). Feinstein, 2013: trei pacienți fără amigdală au panicat la 35% CO₂. Comutatorul total nu e.",
+    signature: "Puls, sentință gata, argument căutat după. Verificarea sursei pare o trădare.",
+    recognize: "Dacă nu poți enunța propoziția fără adjectivul moral, ești în saliență, nu în dosar.",
+    design: "O singură întrebare înainte de distribuire: care e numitorul, care e sursa, ce ar spune oponenul onest. Frictiunea de zece secunde e suficientă ca să reintre regula.",
+    refuse: "Nu ține o mulțime în alarmă ca să-i vinzi atenția. Nu numi asta trezire civică.",
+    limits: "Nu orice furie e deturnare. Unele amenințări sunt reale. Hijack-ul e o metaforă clinic-populară, nu un diagnostic de imagistică.",
+    tags: ["amigdala", "hijack", "indignare", "frica", "stres", "goleman", "outrage", "fight"],
+    related: ["salienta", "axa-stres", "control-executiv", "negativitate", "grandstanding"],
+  },
+  {
+    id: "conditionare-operanta",
+    domain: "creier",
+    node: "str",
+    title: "Condiționarea operantă",
+    kicker: "Skinner · programul, nu caracterul",
+    summary:
+      "Ce urmează după o acțiune îi schimbă frecvența. Recompensa variabilă produce verificarea cea mai încăpățânată, rezistentă la dispariție.",
+    mechanism:
+      "Operant înseamnă că răspunsul e emis ca să schimbe mediul. Raportul variabil, ca la păcănele, dă multe răspunsuri pentru puține întăriri și nu învață animalul când să se oprească, pentru că oprirea nu e semnalată. Like-ul, mesajul, noutatea sunt întăriri sociale, nu peleți. Analogia e de program de întărire, nu de identitate între om și porumbel.",
+    substrate:
+      "Striatumul dorsal învață obiceiul. Eroarea de predicție dopaminergică marchează întărirea surprinzătoare, nu plăcerea. Vezi wanting, nu o supă de dopamină.",
+    evidence:
+      "Ferster și Skinner, 1957, pe programe. La oameni, recompensele variabile cresc verificarea în sarcini de laborator. Cât din timpul pe telefon e pur VR, și cât e informație reală, nu e măsurat ca un singur procent cinstit.",
+    signature: "Deschizi aplicația fără să știi ce cauți. Golul de după nu te învață să te oprești.",
+    recognize: "Dacă nu poți spune ce anume ar conta ca destul, programul nu are criteriu de oprire.",
+    design: "Întărire previzibilă și rară, la o oră aleasă, nu la fiecare deschidere. Oprirea trebuie să aibă un semnal la fel de clar ca recompensa.",
+    refuse: "Nu proiecta un raport variabil asupra atenției cuiva care nu a cerut să fie antrenat.",
+    limits: "Nu orice folos intens e condiționare. Oamenii mai au scopuri. Programul explică persistența, nu tot conținutul.",
+    tags: ["skinner", "operant", "intarire", "pacanele", "variabil", "extinctie"],
+    related: ["recompensa-variabila", "rpe", "wanting-liking", "obicei"],
+  },
+  {
+    id: "conditionare-clasica",
+    domain: "creier",
+    node: "amy",
+    title: "Semnalul care sună înainte",
+    kicker: "Pavlov · sunetul nu e mesajul",
+    summary:
+      "Un sunet neutru, pus mereu înaintea unei vești, devine el însuși o tragere. Telefonul condiționează anticiparea, nu doar livrează știri.",
+    mechanism:
+      "În condiționarea clasică, stimulul condiționat precedă pe cel necondiționat. Tonul notificării, vibrația, badge-ul roșu prezic posibilitatea unei recompense sociale. Corpul se pregătește înainte să știi cine a scris. Asta e Pavlov. Apăsarea ca să vezi ce e — aia e operant. Cele două se înlănțuie: semnalul trezește anticiparea, acțiunea o consumă.",
+    substrate:
+      "Amigdala și striatumul învață predicția. Nucleul accumbens răspunde la semnalul care anunță, adesea mai tare decât la recompensa deja așteptată.",
+    evidence:
+      "Pavlov e solid la asociere. La telefoane, studiile arată arousal la propriul ton, nu la unul străin. Nu dovedește că sunetul te robește. Dovedește că a devenit predictor.",
+    signature: "Tresari la un ton din altă cameră, apoi ești dezamăgit că nu era al tău.",
+    recognize: "Dacă inima urcă înainte să citești, semnalul a fost dresat. Conținutul nici n-a intrat.",
+    design: "Același sunet doar pentru oameni aleși. Restul, fără ton. Predicția se stinge dacă semnalul nu mai anunță nimic important.",
+    refuse: "Nu pune un ton pe orice ca să împrumuți urgenta unei vești reale.",
+    limits: "Extincția merge dacă semnalul rămâne fără urmare. Dacă din când în când tot vine ceva mare, predicția se păstrează. Asta e intermitența, nu magie.",
+    tags: ["pavlov", "clasic", "notificare", "sunet", "anticipare", "ton"],
+    related: ["conditionare-operanta", "recompensa-variabila", "salienta", "incertitudine-mesaj"],
+  },
+  {
+    id: "modelul-fogg",
+    domain: "individ",
+    node: "str",
+    title: "Comportamentul are nevoie de un prompt",
+    kicker: "Fogg · motivație, abilitate, semnal",
+    summary:
+      "Un obicei pornește când motivația, ușurința și un semnal cad în aceeași secundă. Fără semnal, intenția rămâne un discurs.",
+    mechanism:
+      "B.J. Fogg: comportamentul apare când motivația și abilitatea trec împreună un prag, în clipa unui prompt. Motivația oscilează. Abilitatea e design: câți pași, câtă gândire. Promptul poate fi extern — badge — sau intern — plictiseală, singurătate, o pauză în conversație. Stanford Persuasive Tech a predat asta ca proiectare, nu ca destin neurologic.",
+    substrate:
+      "Nu e un centru Fogg. E o rețetă de mediu peste circuite de obicei deja descrise: indiciu striatal, scop prefrontal slab dacă abilitatea e prea mare.",
+    evidence:
+      "Modelul e un cadru de design, testat în intervenții mici și în produse, nu o lege ca gravitația. Laboratorul lui Fogg a format o generație de designeri. Asta e istorie intelectuală, nu un efect de mărime unică.",
+    signature: "Deschizi telefonul în fiecare micro-pauză, fără să-ți amintești decizia.",
+    recognize: "Întreabă: care a fost semnalul, cât de ieftină era acțiunea, ce emoție o cerea. Dacă toate trei erau acolo, n-a fost voință slabă.",
+    design: "Ca să crești un obicei cinstit, ușurează-l și leagă-l de un semnal stabil. Ca să-l oprești, scoate semnalul sau urcă costul cu un pas, nu cu o predică.",
+    refuse: "Nu lega un prompt de singurătatea cuiva ca să-i vinzi prezență falsă.",
+    limits: "Fogg insistă pe etică și pe obiceiuri mărunte. Cadrul nu justifică captarea. Motivația nu e un rezervor măsurabil.",
+    tags: ["fogg", "prompt", "trigger", "abilitate", "captologie", "obicei", "plictiseala"],
+    related: ["obicei", "frictiune", "conditionare-clasica", "plictiseala", "aparare-feed"],
+  },
+  {
+    id: "zeigarnik",
+    domain: "individ",
+    node: "acc",
+    title: "Bucla deschisă",
+    kicker: "Zeigarnik · neterminatul trage",
+    summary:
+      "Creierul ține mai ușor sarcinile neîncheiate. Un badge, o conversație tăiată, un episod oprit la jumătate sunt bucle care cer să fie închise.",
+    mechanism:
+      "Bluma Zeigarnik, 1927: sarcinile întrerupte sunt reamintite mai bine decât cele terminate. Ovsiankina a arătat tendința de a relua, nu doar de a ține minte. O notificare necitită e o sarcină fără sfârșit. Tensiunea nu e morală. E o restanță de scop. Designul care taie intenționat la climax folosește aceeași restanță.",
+    substrate:
+      "Cingulatul anterior semnalează conflictul dintre scopul deschis și ceea ce faci acum. Memoria de lucru ține restanța până se închide sau decade.",
+    evidence:
+      "Efectul clasic s-a replicat neregulat. Depinde de cât de important era scopul și de cât de curată a fost întreruperea. E o ipoteză bună pentru badge-uri, nu o lege care garantează că orice punct roșu te aduce înapoi.",
+    signature: "Nu numeri notificările. Le simți ca pe o ușă întredeschisă.",
+    recognize: "Dacă revii ca să stingi un număr, nu ca să faci ceva, bucla e a produsului, nu a ta.",
+    design: "Închide buclele la ore alese. Zero nesfârșit pe ecranul de blocare. Un final vizibil bate o infinitate de puncte.",
+    refuse: "Nu tăia o conversație sau un episod doar ca să lași o restanță care readuce omul.",
+    limits: "Oamenii uită și bucle importante. Anxietatea și perfecționismul umflă efectul. Nu e universal.",
+    tags: ["zeigarnik", "bucla", "neterminat", "notificare", "badge", "ovsiankina"],
+    related: ["conflict-acc", "modelul-fogg", "scroll-infinit", "incertitudine-mesaj"],
+  },
+  {
+    id: "recompensa-variabila",
+    domain: "creier",
+    node: "str",
+    title: "Recompensa care nu are orar",
+    kicker: "Raport variabil · rezistă la gol",
+    summary:
+      "Dacă uneori vine ceva și de multe ori nu, verificarea continuă. Golul nu stinge comportamentul. Îl prelungește.",
+    mechanism:
+      "Pe un program variabil, următoarea întărire poate fi peste un răspuns sau peste treizeci. Oprirea e irațională local, pentru că următorul gest poate fi cel câștigător. Feed-ul, mesajele văzute fără răspuns și loot box-urile împart structura, nu neapărat aceeași putere. Eroarea de predicție e mare exact când nu te așteptai.",
+    substrate:
+      "Dopamina de wanting urcă la semnal și la surpriză, nu la sațietate. Striatumul leagă gestul de șansa, nu de plăcerea de după, care e adesea mică.",
+    evidence:
+      "La animale, raportul variabil e cel mai rezistent la extincție. La oameni, jocurile și rețelele sunt citate de designeri ca intenție. Dovezile de teren sunt mai slabe decât sloganul. Mecanismul de laborator e solid.",
+    signature: "Încă o dată, deși ultimele zece n-au dat nimic.",
+    recognize: "Dacă justifici următoarea deschidere prin faptul că asta ar putea fi cea bună, ești în program, nu în curiozitate.",
+    design: "Arată când nu mai e nimic nou. Un gol cinstit stinge mai repede decât un gol care poate fi premiu.",
+    refuse: "Nu ascunde golul ca să vinzi încă o tragere.",
+    limits: "Nu e identic cu dependența de joc. Multe trageri sunt și sociale, și informative. Programul e o componentă, nu tot diagnosticul.",
+    tags: ["variabil", "slot", "extinctie", "like", "loot", "dopamina", "wanting"],
+    related: ["conditionare-operanta", "rpe", "wanting-liking", "incertitudine-mesaj"],
+  },
+  {
+    id: "incertitudine-mesaj",
+    domain: "individ",
+    node: "ins",
+    title: "Mesajul văzut și tăcerea",
+    kicker: "Incertitudine · nu e automat traumă",
+    summary:
+      "Un răspuns care vine când vrea el ține verificarea trează. Asta seamănă cu un program variabil. Nu este, prin ea însăși, legătură traumatică.",
+    mechanism:
+      "Intoleranța la incertitudine, descrisă de Dugas, face starea de nu știu încă mai greu de purtat decât un nu clar. Văzut-fără-răspuns e un semnal că ceva s-a întâmplat și rezultatul nu e închis. Verificarea reduce pe moment anxietatea și o antrenează pe termen lung, ca un comportament de siguranță. Răspunsul cald venit rar întărește mai tare decât răspunsul constant.",
+    substrate:
+      "Insula ține neliniștea interoceptivă. Amigdala marchează ambiguitatea socială ca posibilă amenințare. Atașamentul anxios îngustează pragul, nu inventează mecanismul.",
+    evidence:
+      "Programele variabile și comportamentele de siguranță sunt bine studiate separat. Trauma bonding, Dutton și Painter, descrie legătura în abuz, cu frică și dependență de agresor. Să numești un mesaj necitit traumă bonding extinde un termen clinic până se rupe.",
+    signature: "Citești conversația pe care nu o deschizi, ca să nu rămână în aer.",
+    recognize: "Dacă verifici ca să stingi o senzație, nu ca să afli ceva nou, gestul a devenit siguranță.",
+    design: "Răspunsuri cu orar sau tăceri explicite. Pentru tine: o fereastră de răspuns, nu o vigilență continuă.",
+    refuse: "Nu dispărea și nu reveni ca tactică. Nu numi asta chimie.",
+    limits: "Oamenii au și vieți în care nu pot răspunde. Ambiguitatea doare fără să fie strategie. Nu diagnostica o relație dintr-un badge.",
+    tags: ["incertitudine", "vazut", "mesaj", "trauma", "atasament", "siguranta", "intermitent"],
+    related: ["recompensa-variabila", "atasament", "intermitenta-sociala", "verificare-siguranta"],
+  },
+  {
+    id: "plictiseala",
+    domain: "creier",
+    node: "dmn",
+    title: "Plictiseala nu e un gol de umplut",
+    kicker: "DMN · mintea fără sarcină",
+    summary:
+      "Plictiseala e semnalul că sarcina e prea ușoară sau prea fără sens. Umplută instant, dispare și antrenamentul de a sta cu propriile gânduri.",
+    mechanism:
+      "Eastwood: plictiseala e dorința neîmplinită de angajare, nu simplă lipsă de stimuli. Rețeaua implicită se aprinde când nu ai o sarcină externă: simulare, amintire, proiect. Creația și ruminația folosesc aceeași rețea. Dacă orice secundă goală e astupată, rămâne anxietatea la contactul cu golul, nu pentru că golul e periculos, ci pentru că a devenit neantrenat.",
+    substrate:
+      "DMN: prefrontal medial, precuneus, joncțiune temporo-parietală. Saliența te scoate din ea la primul punct roșu. Telefonul prezent, chiar cu fața în jos, ocupă o parte din banda de lucru.",
+    evidence:
+      "Ward și colegii, 2017: simpla prezență a telefonului reduce capacitatea cognitivă disponibilă. Legătura plictiseală–creativitate e mică și instabilă. Nu vinde plictiseala ca pe un tonic garantat. Vinde-o ca pe o stare pe care merită să o poți tolera.",
+    signature: "Trei secunde de coadă și mâna a găsit deja sticla.",
+    recognize: "Dacă golul de două minute produce neliniște corporală, toleranța s-a subțiat. Nu e dependență dovedită. E un reflex de umplere.",
+    design: "Lasă pauze fără ecran în tranziții: drum, masă, adormire. Un singur loc fără telefon antrenează mai mult decât o regulă globală.",
+    refuse: "Nu umple fiecare așteptare a cuiva cu un stimul ca să nu simtă că există.",
+    limits: "Plictiseala cronică poate fi și depresie sau mediu sărac, nu doar telefon. DMN nu e muzeul creativității.",
+    tags: ["plictiseala", "dmn", "gol", "telefon", "ward", "creativitate", "rumina"],
+    related: ["sine-narativ", "modelul-fogg", "reziduu-atentie", "somn-deplasare"],
+  },
+  {
+    id: "reziduu-atentie",
+    domain: "individ",
+    node: "pfc",
+    title: "Reziduul de atenție",
+    kicker: "Leroy · comutarea nu e gratis",
+    summary:
+      "Când sari dintr-o sarcină, o parte din ea rămâne aprinsă. Două lucruri făcute deodată sunt, de fapt, două lucruri făcute mai prost pe rând.",
+    mechanism:
+      "Sophie Leroy: după o comutare, scopul vechi nu se stinge instant. Monsell: schimbarea de set are un cost măsurabil. Notificarea nu durează o secundă. Durează cât îi ia prefrontalului să reîncarce regula anterioară. Multitasking-ul media, Ophir, Nass și Wagner, a fost legat de o filtrare mai slabă. Replicările sunt amestecate. Direcția costului nu e.",
+    substrate:
+      "Prefrontalul ține un singur set dominant. Cingulatul plătește conflictul la fiecare salt. Nu există un modul de paralelism pentru două judecăți verbale.",
+    evidence:
+      "Costurile de switch sunt printre cele mai sigure efecte din cognitiv. Cât de mult dăunează notificarea reală, în muncă reală, variază cu cât de neterminată era sarcina și cu anxietatea celui care sare.",
+    signature: "Te întorci la text și recitești aceeași propoziție.",
+    recognize: "Dacă ai nevoie de un minut ca să știi din nou ce făceai, secunda de ecran a fost un împrumut cu dobândă.",
+    design: "Loturi: mesaje de trei ori pe zi, nu la fiecare vibrație. O sarcină închisă lasă mai puțin reziduu decât una abandonată la mijloc.",
+    refuse: "Nu întrerupe munca adâncă a cuiva cu un prompt care putea aștepta un lot.",
+    limits: "Unele comutări sunt necesare. Expertiza reduce costul, nu îl șterge. Un studiu vechi de multitasking nu e o sentință despre o generație.",
+    tags: ["reziduu", "switch", "multitasking", "leroy", "notificare", "cost"],
+    related: ["control-executiv", "conflict-acc", "zeigarnik", "aparare-feed"],
+  },
+  {
+    id: "ruta-periferica",
+    domain: "individ",
+    node: "pfc",
+    title: "Ruta periferică",
+    kicker: "Petty & Cacioppo · când nu mai e bandă",
+    summary:
+      "Când ești grăbit, speriat sau obosit, nu cântărești argumentul. Cântărești semnele din jur: sursa, mulțimea, furia, frumusețea.",
+    mechanism:
+      "Modelul probabilității de elaborare: ruta centrală cere motivație și abilitate ca să examinezi argumentele. Ruta periferică folosește indicii — câți au distribuit, cât de indignat e tonul, dacă pare un expert. Stresul și încărcarea mută oamenii pe periferic fără să le spună. Indignarea e un indiciu periferic excelent: simți că ai înțeles înainte să fi citit.",
+    substrate:
+      "Elaborarea centrală consumă prefrontal. Indiciile periferice sunt evaluări rapide de saliență și de normă, ieftine pentru amigdală și pentru citirea socială.",
+    evidence:
+      "ELM e unul dintre cadrele cele mai testate în persuasiune. Oamenii procesează central când subiectul îi privește și au timp. Altfel, indiciul câștigă. Nu înseamnă că argumentul bun e inutil. Înseamnă că mediul îi decide șansa.",
+    signature: "Știi că e adevărat pentru că toți sunt furioși, nu pentru că ai văzut cifra.",
+    recognize: "Dacă poți numi emoția și nu poți numi propoziția, ai mers pe periferic.",
+    design: "Dă timp și o singură cifră verificabilă înainte de cor. Scade indiciile de turmă lângă o afirmație care se vrea judecată.",
+    refuse: "Nu îngropa un argument slab sub indignare, sub o mulțime și sub o față. Asta e periferic folosit ca să nu existe central.",
+    limits: "Unele indicii periferice sunt informate: o instituție serioasă chiar prezice calitatea. Scurtătura nu e mereu eroare.",
+    tags: ["elm", "periferic", "elaborare", "petty", "oboseala", "indiciu"],
+    related: ["sisteme-duale", "deturnare-amigdala", "autoritate", "norme-dovada"],
+  },
+  {
+    id: "adevar-iluzoriu",
+    domain: "individ",
+    node: "hip",
+    title: "Adevărul prin repetare",
+    kicker: "Hasher · fluent înseamnă familiar",
+    summary:
+      "O propoziție repetată se simte mai adevărată, chiar când prima dată ai știut că e îndoielnică. Fluenta se deghizează în dovadă.",
+    mechanism:
+      "Efectul adevărului iluzoriu: repetiția crește ușurința de procesare, iar ușurința e citită, greșit, ca familiaritate verificată. Funcționează și pentru afirmații pe care omul le-ar putea contrazice, dacă nu e atent în clipa aia. Un feed care reia aceeași teză de cinci ori nu argumentează. Crește fluența.",
+    substrate:
+      "Familiaritatea are o semnătură de memorie, distinctă de recuperarea sursei. Hipocampul ține episodul. Dacă sursa cade și fluența rămâne, rămâne senzația de deja știut.",
+    evidence:
+      "Hasher, Goldstein și Toppino, 1977, apoi zeci de replicări, inclusiv pe știri false etichetate. Eticheta ajută doar dacă e procesată. Repetiția poate câștiga în fața ei.",
+    signature: "A treia oară când o auzi, nu mai simți nevoia de sursă.",
+    recognize: "Întreabă: de unde o știu, sau doar de câte ori. Dacă nu găsești prima sursă, ai fluență.",
+    design: "Nu repeta o teză ca s-o faci evidentă. Arată-o o dată, cu proba lângă. Pentru apărare: varianta prebunking spune mecanismul înainte de repetiție.",
+    refuse: "Nu inunda un public cu aceeași propoziție ca să se simtă cercetată.",
+    limits: "Repetiția nu convertește orice. O credință puternică și opusă rezistă. Efectul e pe evaluarea de moment, mai ales la afirmații pe care nu le verifici.",
+    tags: ["repetitie", "fluent", "hasher", "iluzoriu", "familiar", "minciuna"],
+    related: ["disponibilitate", "influenta-continua", "memorie-falsa", "inoculare"],
+  },
+  {
+    id: "influenta-continua",
+    domain: "individ",
+    node: "hip",
+    title: "Influența care rămâne după corectare",
+    kicker: "Informația retrasă nu pleacă",
+    summary:
+      "O știre falsă, corectată, continuă să-ți miște judecata. Corectura spune că nu e așa. Modelul din cap încă o folosește.",
+    mechanism:
+      "Efectul de influență continuă: odată integrată într-o poveste cauzală, informația nu se șterge prin negație. Creierul preferă o cauză, chiar retrasă, unui gol. Corecturile funcționează mai bine când oferă o cauză alternativă, nu doar un nu e adevărat. De aceea un dezmințit sec pierde în fața poveștii inițiale.",
+    substrate:
+      "Memoria episodică poate marca sursa ca falsă în timp ce inferența, deja consolidată, rămâne disponibilă. Cele două nu se actualizează împreună.",
+    evidence:
+      "Johnson și Seifert, 1994, și literatura lui Lewandowsky. Corectura imediată și alternativa cauzală reduc efectul. Nu îl anulează mereu. Repetiția corecturii ajută mai puțin decât o poveste de înlocuire.",
+    signature: "Știi că s-a dezmințit și tot povestești varianta veche, cu un se zice.",
+    recognize: "Dacă corectura ta e doar o negație, povestea inițială a rămas singura cauză din cameră.",
+    design: "Înlocuiește cauza, nu o șterge. Spune ce s-a întâmplat de fapt, în aceeași lungime în care a circulat falsul.",
+    refuse: "Nu lansa o cauză falsă ca să câștigi ziua, știind că dezmințirea de mâine nu o scoate din modele.",
+    limits: "Oamenii motivați să verifice reduc efectul. Nu e o condamnare la minciună permanentă. E o inerție a poveștii.",
+    tags: ["dezmintire", "continua", "lewandowsky", "sursa", "cauza", "fals"],
+    related: ["adevar-iluzoriu", "memorie-falsa", "reconsolidare", "transport-narativ"],
+  },
+  {
+    id: "heuristica-afect",
+    domain: "individ",
+    node: "ins",
+    title: "Heuristica afectului",
+    kicker: "Slovic · întâi senzația, apoi riscul",
+    summary:
+      "Dacă ceva îți place sau te îngrozește, cifrele i se supun. Riscul și beneficiul, care în lume merg adesea împreună, în minte se despart după sentiment.",
+    mechanism:
+      "Slovic: consultăm un sentiment rezumat și din el deducem faptele. Ce e iubit pare folositor și sigur. Ce e urât pare inutil și periculos. De aceea o tehnologie temută nu poate avea, în același cap, și beneficii, până nu se schimbă afectul. Feed-ul care livrează numai afect livrează și concluzia.",
+    substrate:
+      "Insula și amigdala dau valența rapidă. Prefrontalul ventromedial integrează valoarea. Când afectul e puternic, integrarea confirmă, nu corectează.",
+    evidence:
+      "Când oamenii sunt puși să judece riscul și beneficiul sub timp, corelația dintre ele devine negativă: mult beneficiu înseamnă puțin risc, împotriva datelor tehnice. Efectul e stabil în decizii de risc.",
+    signature: "Cifra care contrazice senzația e citită ca propagandă.",
+    recognize: "Notează sentimentul într-un cuvânt înainte de procente. Dacă nu poți trece peste cuvânt, afectul judecă.",
+    design: "Separă în timp emoția de decizie. Arată riscul și beneficiul pe același rând, cu sursa, nu în două clipuri opuse.",
+    refuse: "Nu stârni întâi dezgustul sau adorația ca să nu mai încapă cifra.",
+    limits: "Afectul e și informație. Un pericol real trebuie simțit. Heuristica e eroare când senzația înlocuiește măsura, nu când o însoțește.",
+    tags: ["afect", "slovic", "risc", "sentiment", "dezgust", "valoare"],
+    related: ["prospect", "deturnare-amigdala", "interoceptie", "disponibilitate"],
+  },
+  {
+    id: "dezvoltare-adolescent",
+    domain: "creier",
+    node: "pfc",
+    title: "Creierul încă sensibil la grup",
+    kicker: "Blakemore · adolescența nu e un defect",
+    summary:
+      "În adolescență, evaluarea socială cântărește mai greu, iar controlul pe termen lung e încă în construcție. Nu e o lipsă de morală. E o fereastră de sensibilitate.",
+    mechanism:
+      "Sarah-Jayne Blakemore și Eveline Crone: regiunile sociale se maturizează într-un ritm altul decât controlul prefrontal. Prezența semenilor crește asumarea de risc mai mult la adolescenți decât la adulți. Like-urile nu creează nevoia de statut. O găsesc la intensitate maximă și o cuantifică. Aceeași fereastră face posibil și învățatul social, nu doar rana.",
+    substrate:
+      "Striatumul răspunde puternic la recompensa socială în acești ani. Prefrontalul își rafinează conexiunile mai lent. Nu e un frontal lipsă. E un frontal încă scump de folosit sub presiunea grupului.",
+    evidence:
+      "Gardner și Steinberg: riscul crește cu semenii în mașină, mai ales la tineri. Meta-analizele pe ecrane și bunăstare, Orben și Przybylski, găsesc asocieri mici la nivel de populație. Mecanismul de sensibilitate socială e mai sigur decât sentința că telefoanele distrug o generație.",
+    signature: "O tăcere a grupului doare mai tare decât o pierdere privată.",
+    recognize: "Dacă un adolescent verifică înainte să simtă, mediul a pus un contor pe o sensibilitate normală.",
+    design: "Spații fără metrici publice. Norme de grup care premiază și absența, nu doar prezența. Nu predici către un striat care tocmai a primit un like.",
+    refuse: "Nu exploata fereastra de statut a unui minor cu metrici, streak-uri și comparație publică.",
+    limits: "Adolescenții nu sunt incapabili de judecată. Mulți o folosesc bine. Vârsta nu e o diagnoză și nici o scuză pentru design prădător.",
+    tags: ["adolescent", "blakemore", "semeni", "statut", "risc", "minor"],
+    related: ["control-executiv", "sociometru", "comparatie-sociala", "identitate-sociala"],
+  },
+  {
+    id: "somn-deplasare",
+    domain: "creier",
+    node: "hpa",
+    title: "Somnul e împins, nu doar luminat",
+    kicker: "Deplasare · lumina albastră e supra-vândută",
+    summary:
+      "Telefonul strică somnul mai ales pentru că fură ora și ține arousal-ul, nu pentru că un pixel albastru îți oprește melatonina ca într-o reclamă.",
+    mechanism:
+      "Două căi, de puteri diferite. Lumina seara poate deplasa ceasul, dar doza unui ecran obișnuit e mică față de luminile camerei și față de soarele de dimineață. Calea mare e deplasarea: încă un episod în locul somnului, plus arousal din conflict, joc sau mesaj. Axa de stres nu coboară la comandă când închizi ecranul. Prefrontalul de a doua zi plătește datoria, și controlul slab de a doua zi redeschide telefonul.",
+    substrate:
+      "Nucleul suprachiasmatic pentru ceas. HPA și noradrenalina pentru starea de veghe. Somnul cu unde lente consolidează. Tăierea lui subțiază a doua zi exact controlul de care ai nevoie ca să nu tai din nou somnul.",
+    evidence:
+      "Recenzii recente găsesc efecte mici ale luminii albastre de ecran asupra melatoninei, și efecte mai clare ale folosirii târzii asupra duratei și ale stării de dinaintea somnului. Nu vinde ochelari galbeni ca soluție principală.",
+    signature: "Promiți că asta e ultima și ora se mută de două ori.",
+    recognize: "Dacă problema e ora, nu nuanța, filtrul de culoare e un ritual, nu o intervenție.",
+    design: "Un încărcător în afara patului și o oră de oprire a feed-ului. Lumina de dimineață bate filtrul de noapte.",
+    refuse: "Nu proiecta autoplay după ora la care omul a spus că doarme.",
+    limits: "Unii au insomnie fără ecran. Un telefon poate fi și unealta unui om de noapte. Mecanismul nu acoperă toate veghile.",
+    tags: ["somn", "albastru", "melatonina", "deplasare", "noapte", "autoplay"],
+    related: ["axa-stres", "control-executiv", "scroll-infinit", "plictiseala"],
+  },
+  {
+    id: "verificare-siguranta",
+    domain: "individ",
+    node: "acc",
+    title: "Verificarea ca liniștire",
+    kicker: "Comportament de siguranță · anxietatea învață",
+    summary:
+      "Gestul care îți taie anxietatea pe loc o învață că fără gest nu erai în siguranță. Verificarea e tratament de o secundă și antrenament de un an.",
+    mechanism:
+      "În modelele de anxietate, comportamentul de siguranță previne catastrofa temută și astfel nu lași catastrofa să fie infirmată. Verificarea mesajului, a like-ului, a știrii îngrozitoare reduce tensiunea. Creierul înregistrează: tensiunea a trecut pentru că am verificat. Data viitoare, pragul e mai jos. Este aceeași logică ca la reassurance seeking, nu o voință slabă.",
+    substrate:
+      "Cingulatul ține conflictul deschis până la gest. Închiderea lui e întărire negativă: nu primești un premiu, scapi de o stare. Scăparea se învață la fel de bine.",
+    evidence:
+      "Salkovskis pe comportamente de siguranță în anxietate. Experimentele în care siguranța e blocată arată că anxietatea urcă scurt și apoi coboară dacă nu apare catastrofa. Fără acest test, bucla rămâne.",
+    signature: "Te liniștești trei minute, apoi nu mai știi dacă ai verificat bine.",
+    recognize: "Dacă funcția gestului e să stingă o senzație, nu să îndeplinească o sarcină, e siguranță.",
+    design: "Amână verificarea cu o fereastră fixă. Lasă anxietatea să coboare fără gest, o dată, ca să învețe cealaltă lecție.",
+    refuse: "Nu trimite alarme ca să creezi o tensiune pe care doar produsul tău o poate închide.",
+    limits: "Unele verificări sunt justificate: un copil, o gardă, o știre care chiar schimbă ziua. Criteriul e catastrofa, nu obiceiul.",
+    tags: ["siguranta", "anxietate", "verificare", "linistire", "salkovskis", "bucla"],
+    related: ["incertitudine-mesaj", "axa-stres", "zeigarnik", "conflict-acc"],
+  },
+];

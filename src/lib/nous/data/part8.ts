@@ -1,0 +1,251 @@
+import type { Entry } from "@/lib/nous/types";
+
+export const part8: Entry[] = [
+  {
+    id: "amplificare-vizuala",
+    domain: "protocol",
+    node: "amy",
+    title: "Fața de frică primește plus vizual doar dacă amigdala e întreagă",
+    kicker: "Vuilleumier, Nature Neuroscience, 2004",
+    summary:
+      "Fețele de frică urcă activarea în cortexul vizual. Dacă amigdala e lezată, plusul dispare, deși cortexul vizual e intact. Fața tot se vede. Nu se vede mai tare.",
+    mechanism:
+      "Protocolul pune fețe de frică sau neutre în poziție relevantă sau irelevantă pentru sarcină. Toți subiecții, inclusiv cei cu leziuni, au urcat fusiformul când fața era relevantă. Doar frica a mai adăugat un plus în fusiform și occipital, și doar dacă amigdala funcționa. Leziunea de hipocamp nu a șters plusul. Deci amigdala nu este ochiul și nu stinge judecata. Este câștigul pe care frica îl pune peste reprezentarea vizuală.",
+    substrate:
+      "Amigdală către cortex vizual, la distanță. Pacienții au scleroză de lob temporal medial. Cortexul vizual, structural, era întreg.",
+    evidence:
+      "Vuilleumier, Richardson, Armony, Driver și Dolan, Nature Neuroscience, 2004, 7:1271–1278. 26 de pacienți și 13 controale. Relația a fost și parametrică: cu cât leziunea de amigdală era mai mare, cu atât plusul emoțional din fusiform era mai mic.",
+    signature: "Ții minte fața și nu ții minte cifra scrisă lângă ea.",
+    recognize: "Dacă poți redesena cadrul și nu poți restabili propoziția, cadrul a primit banda.",
+    design: "Cifra înaintea cadrului, la fel de mare. Nu în competiție cu o față de frică.",
+    refuse: "Nu acoperi un dosar subțire cu o față care se prelucrează mai tare decât faptele.",
+    limits:
+      "Sunt pacienți, fețe de frică, nu un flux de clipuri. Lucrarea nu măsoară o cale de 12 milisecunde și nu arată un cortex stins.",
+    tags: ["vuilleumier", "fusiform", "frica", "leziune", "vedere"],
+    related: ["deturnare-amigdala", "protocol-sm", "salienta"],
+    protocols: [
+      {
+        cite: "Vuilleumier et al., Nat. Neurosci., 2004, 7:1271",
+        n: "26 pacienți cu scleroză temporală medială + 13 controale",
+        status: "ține",
+        result:
+          "Plusul vizual pentru frică lipsește când amigdala e lezată și rămâne când e lezat doar hipocampul. Relevanța sarcinii urcă fusiformul la toți.",
+      },
+    ],
+  },
+  {
+    id: "kuleshov",
+    domain: "protocol",
+    node: "ins",
+    title: "Tăietura mută frica, nu bucuria",
+    kicker: "Barratt 2016 · Calbi 2017 · EEG 2019",
+    summary:
+      "Aceeași față neutră, alt context. Frica mută judecata. Bucuria, în replicarea din 2017, nu se deosebește de contextul neutru. Legenda că orice tăietură rescrie orice emoție este mai mare decât datele.",
+    mechanism:
+      "Pelicula originală a lui Kuleshov s-a pierdut. Protocolul modern arată o față neutră după o scenă și cere valență, arousal și o categorie. Barratt, 2016, cu 36 de oameni și 24 de secvențe pe 6 contexte, a găsit că categoria aleasă tinde să urmeze contextul. Eye-tracking-ul nu a arătat diferențele așteptate între emoții pe zonele feței. Calbi, 2017, a găsit efectul pe valență și arousal în condiția de frică, nu în cea de bucurie. EEG-ul din 2019 vede N170 și LPP sensibile la congruență, iar autorii citesc asta ca o așteptare pusă de context, nu ca o schimbare a perceptului feței.",
+    substrate:
+      "Nu există un centru al tăieturii. Este atribuire: scena pregătește o categorie, fața ambiguă o primește. Nu s-a arătat că pixelii feței se schimbă în cortexul vizual.",
+    evidence:
+      "Calbi și colegii, Frontiers in Psychology, 2017: contextul de frică a urcat scorul mediu cu 1,29 puncte față de neutru (β = 1,29, SE = 0,2, t = 5,9, p < 0,0001). Contextul vesel: β = 0,33, t = 1,4, p = 0,17. Scientific Reports, 2019: valența în frică, −0,93 față de neutru (p = 0,0001); arousal, +0,79 (p = 0,005). Vesel contra neutru pe valență, p = 0,35.",
+    signature: "Scoți cadrul de dinainte și emoția feței cade. Dacă scena era veselă, căderea e mică.",
+    recognize: "Acoperă contextul. Dacă verdictul nu stă pe față singură, era al tăieturii. Nu te aștepta la același efect pentru bucurie.",
+    design: "Scena întreagă, nu cuplul care forțează cauza. Sunet neutru când vrei judecată.",
+    refuse: "Nu lipi o față reală de un context care îi inventează vina.",
+    limits:
+      "Efectul e pe fețe neutre, de laborator. Nu rescrie o expresie clară. Nu a fost măsurat ca mărime pe un feed.",
+    tags: ["kuleshov", "barratt", "calbi", "taietura", "frica", "eeg"],
+    related: ["amplificare-vizuala", "heuristica-afect", "transport-narativ"],
+    protocols: [
+      {
+        cite: "Barratt et al., Perception, 2016, 45:847",
+        n: "36 de oameni, 24 de secvențe, 6 contexte, eye-tracking",
+        status: "mic",
+        result:
+          "Categoria urmează contextul. Privirea pe față nu a arătat diferența așteptată între emoții.",
+      },
+      {
+        cite: "Calbi et al., Front. Psychol., 2017",
+        n: "față neutră după frică, neutru sau bucurie",
+        status: "ține",
+        result: "Frica: +1,29 puncte față de neutru. Bucuria nu se deosebește de neutru (p = 0,17).",
+      },
+      {
+        cite: "Calbi et al., Sci. Rep., 2019",
+        n: "EEG, N170 și LPP",
+        status: "contestat",
+        result:
+          "Valență în frică: −0,93. Autorii spun că e așteptarea pusă de context, nu emoția citită de pe față.",
+      },
+    ],
+  },
+  {
+    id: "gol-curiozitate",
+    domain: "protocol",
+    node: "acc",
+    title: "Curiozitatea se plătește, nu s-a măsurat ca durere",
+    kicker: "Kang, Psychological Science, 2009",
+    summary:
+      "Oamenii cheltuiesc jetoane și timp ca să afle un răspuns inutil, mai ales când sunt curioși. Caudatul se activează la anticipare. Teoria că golul doare este o teorie, nu un scor de durere.",
+    mechanism:
+      "Loewenstein, 1994, a descris golul de informație. Kang și colegii au pus întrebări de cultură generală în scanner. Curiozitatea la citirea întrebării a covariat cu regiuni caudate legate de anticiparea recompensei. Apoi oamenii au plătit, în jetoane sau în așteptare, ca să vadă răspunsul. Memoria, la 1–2 săptămâni, a fost mai bună pentru răspunsurile care îi curiosaseră, în special când ghiciseră greșit. Bromberg-Martin și Hikosaka, la macac, au arătat că neuronii dopaminergici care semnalează câtă apă vine semnalează și că urmează informație despre apă. Un titlu care promite un număr și nu îl dă are aceeași structură. Nu are același n.",
+    substrate:
+      "Caudat la anticiparea răspunsului, la om, în Kang 2009. Mezencefal dopaminergic, la macac, pentru informația anunțată. Nu cita un cingulat al mâncărimii: nu e în protocolul ăsta.",
+    evidence:
+      "Kang, Hsu, Krajbich, Loewenstein, McClure, Wang și Camerer, Psychological Science, 2009. Bromberg-Martin și Hikosaka, Neuron, 2009, 63:119–126. Gruber, Gelman și Ranganath, Neuron, 2014, leagă starea de curiozitate de mezencefal și de memorie, inclusiv pentru material întâmplător. Nu pun un n pentru 2014: nu l-am recitit acum în sursă.",
+    signature: "Stai până afli și, după, nu poți spune la ce îți folosește.",
+    recognize: "Dacă nu poți formula ce ai învăța și tot nu ieși, produsul e gaura, nu faptul.",
+    design: "Faptul în titlu, când faptul e util. Suspansul rămâne pentru ficțiunea pe care omul a cerut-o.",
+    refuse: "Nu deschide o gaură pe care nu o umpli cu ceva ce omul ar fi vrut și la rece.",
+    limits:
+      "Niciunul dintre studiile astea nu e pe un titlu de rețea. Saltul este de structură. „Doare” nu a fost măsurat cu o scală de durere.",
+    tags: ["kang", "curiozitate", "caudat", "loewenstein", "informatie", "macac"],
+    related: ["zeigarnik", "rpe", "aproape-ratat"],
+    protocols: [
+      {
+        cite: "Kang et al., Psychol. Sci., 2009",
+        n: "întrebări de cultură generală, apoi jetoane sau timp de așteptare",
+        status: "ține",
+        result:
+          "Curiozitatea covariază cu caudatul. Oamenii plătesc ca să afle. Răspunsul se ține minte mai bine la 1–2 săptămâni, mai ales după un ghic greșit.",
+      },
+      {
+        cite: "Bromberg-Martin & Hikosaka, Neuron, 2009, 63:119",
+        n: "macaci, informație despre mărimea apei",
+        status: "ține",
+        result: "Aceiași neuroni dopaminergici semnalează apa așteptată și informația așteptată. Nu e un studiu pe oameni.",
+      },
+    ],
+  },
+  {
+    id: "aproape-ratat",
+    domain: "protocol",
+    node: "str",
+    title: "Aproape-câștigul e neplăcut și tot te face să mai joci",
+    kicker: "Clark, Neuron, 2009",
+    summary:
+      "La un slot, near-miss-ul se simte mai rău decât un ratat clar. Dorința de a continua urcă doar dacă tu ai aranjat jocul. Striatul răspunde ca la un câștig, fără câștig.",
+    mechanism:
+      "Clark, Lawrence, Astley-Jones și Gray au comparat near-miss cu full-miss. Evaluarea afectivă și pofta de joc s-au despărțit: aproape-câștigul e mai puțin plăcut, dar crește dorința de a juca. Creșterea dorinței a fost limitată la încercările cu control personal. Fără control, pofta nu urcă la fel. Un clip tăiat înainte de răspuns nu este acest experiment. Împrumută doar structura: eșec aproape de țintă, plus senzația că tu ai tras.",
+    substrate:
+      "Striat ventral și insulă anterioară, regiuni care răspund și la câștigul în bani. Cingulatul rostral a variat cu controlul personal. Nu rezultă că eroarea de predicție e pozitivă. Rezultă că un eșec apropiat recrutează circuite de câștig și, separat, e trăit urât.",
+    evidence:
+      "Neuron, 2009, 61:481–490. Abstractul este explicit: mai puțin plăcut, mai multă dorință, doar cu control personal. Extensia la „aproape ai înțeles clipul” este analogie, marcată ca atare.",
+    signature: "Nu ai aflat nimic și tot simți că următoarea tragere e cea bună, pentru că tu ai apăsat.",
+    recognize: "Scrie propoziția pe care ai câștigat-o. Dacă e goală, nu ai progres. Ai un near-miss. Întreabă cine a tras.",
+    design: "Răspunsul în aceeași unitate în care a fost promis. Fără un buton de control care nu controlează nimic.",
+    refuse: "Nu tăia la 90 la sută și nu da un gest de control fals ca să crești pofta.",
+    limits: "Slot, voluntari, nu o sesiune de video. Dorința de a continua nu înseamnă că aproape-câștigul place.",
+    tags: ["clark", "near", "slot", "striat", "control", "insula"],
+    related: ["gol-curiozitate", "rpe", "wanting-liking"],
+    protocols: [
+      {
+        cite: "Clark et al., Neuron, 2009, 61:481",
+        n: "slot simplificat, cu și fără control personal",
+        status: "ține",
+        result:
+          "Near-miss: mai puțin plăcut decât ratatul clar, dar mai multă poftă de joc doar când subiectul a aranjat el jocul. Striatul și insula răspund ca la câștig.",
+      },
+    ],
+  },
+  {
+    id: "o-singura-fata",
+    domain: "protocol",
+    node: "ins",
+    title: "O fată identificată ia banii statisticii",
+    kicker: "Small, Loewenstein & Slovic, OBHDP, 2007",
+    summary:
+      "O victimă cu nume primește mai mulți bani decât o statistică. Dacă le pui împreună, statistica nu urcă mila. O coboară pe cea pentru față. Lecția despre bias a redus darea, nu a echilibrat-o.",
+    mechanism:
+      "Identifiabilitatea concentrează afectul. Deliberarea, în studiul lor, nu a mutat mila către număr. A tăiat mila către persoană. De aceea un cadru cu o față și o cifră în același ecran poate scoate cifra din joc și, mai rău, poate strica și fața, dacă cifra e citită ca „oricum nu contează cât dau”. Efectul nu spune că un caz nu merită ajutor. Spune că fața falsifică proporția, iar predica despre bias nu repară proporția.",
+    substrate:
+      "Nu e un fMRI. Este o decizie de donație. Fața intră pe afect. Statistica cere comparație și pierde banda.",
+    evidence:
+      "Organizational Behavior and Human Decision Processes, 2007, 102:143–153. În analiza raportată cu F(1,115): victima identificabilă a primit în medie 2,12 dolari, cea statistică 1,21, F = 6,75, p < 0,05, eta pătrat parțial 0,06. Intervenția care explica biasul a redus donațiile (1,31 contra 2,00), F = 4,15, p < 0,05. Interacțiunea F = 5,32. Efectul e mic ca varianță explicată și clar ca direcție.",
+    signature: "După un caz vorbești ca și cum ai văzut clasa întreagă.",
+    recognize: "Cere numitorul înainte să muți furia sau banii. Dacă numitorul îți scade mila și nu îți crește grija pentru număr, e exact rezultatul lor.",
+    design: "Fața și frecvența, cu frecvența la fel de lizibilă. Nu o lecție care doar rușinează mila.",
+    refuse: "Nu folosi o suferință reală ca să vinzi un fenomen pe care numărul nu-l ține.",
+    limits:
+      "Donații de laborator și de teren, dolari puțini, nu o politică publică. Eta 0,06 înseamnă efect mic. Un caz poate fi, moral, suficient. Protocolul nu spune să ignori omul.",
+    tags: ["small", "victima", "donatie", "statistica", "fata", "2dolari"],
+    related: ["disponibilitate", "heuristica-afect", "amplificare-vizuala"],
+    protocols: [
+      {
+        cite: "Small, Loewenstein & Slovic, OBHDP, 2007, 102:143",
+        n: "F(1,115); medii 2,12 $ contra 1,21 $",
+        status: "ține",
+        result:
+          "Identificabilul primește mai mult. Eta pătrat parțial 0,06. Lecția despre bias a scăzut darea către față și nu a crescut-o către statistică.",
+      },
+    ],
+  },
+  {
+    id: "efect-adormit",
+    domain: "protocol",
+    node: "hip",
+    title: "Avertismentul moare dacă vine după, separat",
+    kicker: "Kumkale & Albarracín, Psychological Bulletin, 2004",
+    summary:
+      "Mesajul cu o sursă slabă poate convinge mai tare mai târziu, nu mai devreme. Meta-analiza nu spune că orice avertisment se uită. Spune în ce condiții se întâmplă.",
+    mechanism:
+      "Efectul adormit: imediat, indiciul de reducere (sursa nu e credibilă) ține persuasiunea jos. Mai târziu, dacă indiciul și argumentul s-au desprins, persuasiunea urcă. Kumkale și Albarracín au strâns 24 de rapoarte, 72 de seturi de date. Creșterea a fost mai clară când și mesajul, și indiciul avuseseră un impact inițial tare, când omul avea abilitatea și motivația să se gândească, și când indiciul venea după mesaj, nu înainte. Un „reclamă” scris mic, după cadru, este mai aproape de condiția în care efectul apare. Un avertisment împletit în fiecare propoziție, nu.",
+    substrate:
+      "Memoria sursei cade altfel decât familiaritatea mesajului. Nu e un circuit unic. Este o desprindere între două urme.",
+    evidence:
+      "Psychological Bulletin, 2004, 130(1):143–172. 72 de seturi. Efectul nu e universal. Este condiționat, și condiția cea mai favorabilă e indiciul după mesaj, la oameni care au procesat.",
+    signature: "Peste zile repeți scena și nu mai știi de ce nu trebuia crezută.",
+    recognize: "Dacă ții lovitura și ai pierdut reducerea, reducerea a fost pusă separat, după.",
+    design: "Limita în aceeași propoziție cu afirmația, nu în credits.",
+    refuse: "Nu pune avertismentul unde se uită și lovitura unde se ține minte.",
+    limits:
+      "Meta-analiza e pe persuasiune de laborator, nu pe un montaj viral. Dacă indiciul nu a avut impact la început, nu are ce să se desprindă.",
+    tags: ["sleeper", "kumkale", "albarracin", "sursa", "meta", "avertisment"],
+    related: ["adevar-iluzoriu", "influenta-continua", "o-singura-fata"],
+    protocols: [
+      {
+        cite: "Kumkale & Albarracín, Psychol. Bull., 2004, 130:143",
+        n: "24 de rapoarte, 72 de seturi de date",
+        status: "ține",
+        result:
+          "Persuasiunea urcă în timp când mesajul și indiciul au avut impact inițial, iar indiciul a venit după mesaj, la oameni care puteau să se gândească.",
+      },
+    ],
+  },
+  {
+    id: "inca-unul",
+    domain: "protocol",
+    node: "pfc",
+    title: "„Încă unul” nu are un n pe sesiunea de video",
+    kicker: "Modelul e real. Măsura pe clip nu e publicată aici",
+    summary:
+      "Discounting-ul hiperbolic și costul scufundat sunt literare serioase. Că o sesiune de video le instanțiază cu o mărime anume nu este un rezultat pe care să-l pot cita fără să inventez.",
+    mechanism:
+      "Ainslie și Mazur descriu o hiperbolă: recompensa apropiată e supra-ponderată față de costul care stă peste câteva minute. Arkes și Blumer, 1985, au arătat că banii deja cheltuiți trag continuarea, deși nu se recuperează. Ambele predic că „încă unul” se simte mic și că minutele deja date fac ieșirea să pară pierdere. Predicția nu este o măsurătoare a unei aplicații. Unde nu am un n, nu pun un procent de oameni care nu se opresc.",
+    substrate:
+      "Valoarea imediată înclină evaluarea. Oprirea e un act separat. Nu atribui un vârf de striat unei sesiuni pe care nimeni nu a scanat-o în protocolul citat.",
+    evidence:
+      "Arkes și Blumer, Organizational Behavior and Human Decision Processes, 1985, pe costul scufundat. Hiperbola este un model de alegere, nu un experiment cu autoplay. Clark 2009, pe slot, este cea mai apropiată măsurătoare de „mai vreau o tură”, și e legată de control personal, nu de un feed.",
+    signature: "Spui că acesta e ultimul și nu există un moment în care chiar ai ales ora.",
+    recognize: "Dacă motivul să rămâi e că ai stat deja, costul scufundat e ipoteza. Nu e, încă, un diagnostic.",
+    design: "Continuarea cere un gest. Ieșirea nu. Asta schimbă implicitul. Nu pretinde că ai măsurat câți se opresc.",
+    refuse: "Nu face din continuat drumul fără gest.",
+    limits:
+      "Nu cita un procent de sesiune. Nu există în dosarul ăsta. Mecanismul e o ipoteză legată de două literaturi, nu un efect de clip.",
+    tags: ["inca", "scufundat", "arkes", "hiperbola", "sesiune"],
+    related: ["aproape-ratat", "scroll-infinit", "protocol-libet"],
+    protocols: [
+      {
+        cite: "Arkes & Blumer, OBHDP, 1985",
+        n: "cost scufundat, nu video",
+        status: "ține",
+        result: "Banii deja cheltuiți cresc continuarea, deși nu se mai întorc.",
+      },
+      {
+        cite: "Aplicarea la „încă un clip”",
+        n: "fără protocol publicat în dosarul ăsta",
+        status: "contestat",
+        result: "Structura seamănă. Mărimea pe o sesiune de video nu este citată, ca să nu fie inventată.",
+      },
+    ],
+  },
+];
