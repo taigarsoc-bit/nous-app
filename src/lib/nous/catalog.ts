@@ -11,6 +11,7 @@ import { part9 } from "@/lib/nous/data/part9";
 import { part10 } from "@/lib/nous/data/part10";
 import { part11 } from "@/lib/nous/data/part11";
 import { part12 } from "@/lib/nous/data/part12";
+import { part13 } from "@/lib/nous/data/part13";
 
 export const nodes: { id: NodeId; label: string; role: string; x: number; y: number }[] = [
   { id: "pfc", label: "Prefrontal", role: "Control", x: 50, y: 12 },
@@ -44,6 +45,7 @@ export const entries: Entry[] = [
   ...part10,
   ...part11,
   ...part12,
+  ...part13,
 ];
 
 export const entryById = new Map(entries.map((item) => [item.id, item]));

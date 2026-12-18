@@ -370,6 +370,15 @@ const laws: Array<{ keys: string[]; id: string }> = [
   { keys: ["chaiken", "euristic sistematic", "heuristic"], id: "model-euristic" },
   { keys: ["vosoughi", "stiri false", "false news", "6 ori"], id: "stiri-false" },
   { keys: ["kunda", "rationament motivat", "motivated"], id: "rationament-motivat" },
+  { keys: ["goebbels", "goebels", "ministrul propagandei"], id: "goebbels" },
+  { keys: ["ivy lee", "ivy", "comunicat de presa"], id: "ivy-lee" },
+  { keys: ["munzenberg", "munzenberg", "fatada", "comintern"], id: "munzenberg" },
+  { keys: ["cambridge", "analytica", "microtargeting"], id: "cambridge-analytica" },
+  { keys: ["lifton", "thought reform", "8 criterii", "opt criterii"], id: "lifton" },
+  { keys: ["schein", "coercitiv", "coercive"], id: "schein" },
+  { keys: ["ellul", "mit colectiv", "propaganda moderna"], id: "ellul" },
+  { keys: ["hare", "psihopat", "snakes in suits", "pcl"], id: "hare" },
+  { keys: ["loftus", "amintiri false", "memorie falsa"], id: "protocol-loftus" },
 ];
 
 function namedFindings(body: string): Finding[] {
@@ -432,6 +441,19 @@ const said: Record<string, string> = {
   Atenție: "Te ține în clip. Încă unul, că nu s-a închis.",
   Memorie: "O repetă până pare adevărată.",
   Decizie: "Îți aranjează alegerile. Ce vezi primul pare că l-ai ales tu.",
+  Goebbels: "Repetă și dă un dușman. Emoția vine înaintea dovezii. Asta e avertisment, nu model.",
+  "Ivy Lee": "Primul mesaj după scandal controlează ce se spune. Comunicatul nu e adevărul. E versiunea.",
+  Münzenberg: "Mai multe organizații, același mesaj. Pare consens. E coordonare.",
+  "Cambridge Analytica": "Același subiect, mesaje diferite. Știe ce te mișcă din ce ai dat click.",
+  Lifton: "Grupul controlează ce auzi și ce poți spune. Dacă nu poți pleca, e tiparul.",
+  Schein: "Presiune de la cei din jur, apoi ușurare când cedezi. Nu e magie. E cost.",
+  Ellul: "Nu îți spune ce să crezi. Îți dă o poveste în care ce crezi deja are sens.",
+  Hare: "Charm la început. Apoi folosire. Apoi nicio remușcare. Uită-te la timp, nu la prima impresie.",
+  Bernays: "Nu vinzi produsul. Vinzi dorința. Omul crede că a ales.",
+  Milgram: "Cineva cu halat a zis. Oameni obișnuiți au continuat. Autoritatea mută responsabilitatea.",
+  Cialdini: "Șapte pârghii. Reciprocitate, angajament, dovadă socială, simpatie, autoritate, raritate, unitate.",
+  Loftus: "Îți poți aminti ceva ce nu s-a întâmplat. Întrebarea schimbă amintirea.",
+  Kahneman: "Sistemul rapid decide. Cel lent justifică. Ancora, cadrul, disponibilitatea.",
 };
 
 function plainTalk(name: string) {
@@ -462,8 +484,9 @@ export function replyTo(
   if (!asked) return "Spune-mi: textul final, explică, sau schimbă ceva.";
   const folded = fold(asked);
   const askedLaw = namedFindings(asked)[0];
-  if (askedLaw && /(ce e|ce este|explica|cine e|legea|pe inteles)/.test(folded)) {
-    return `${askedLaw.entry.title}.\n\n${firstLine(askedLaw.entry.summary)}\n\nStudiul e în fișă, jos.`;
+  if (askedLaw && /(ce e|ce este|explica|cine e|legea|pe inteles|ce zice|parerea)/.test(folded)) {
+    const voice = plainTalk(askedLaw.entry.title.split(":")[0].trim()) || plainTalk(askedLaw.agent);
+    return `${askedLaw.entry.title}.\n\n${firstLine(askedLaw.entry.summary)}\n\n${voice !== "Aici se împinge." ? voice : ""}\n\nStudiul e în fișă.`;
   }
   if (manipulation.test(folded)) {
     return "Nu îți scriu cum să-i împingi. Îți dau textul curat, sau îți spun pe românește ce face fraza.";
