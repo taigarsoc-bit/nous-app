@@ -249,9 +249,9 @@ export const researchById: Record<string, Protocol[]> = {
   ],
   "arhitectura-alegerii": [
     {
-      cite: "Thaler & Sunstein; meta-analize de nudge",
-      n: "nu e un experiment cu N citit aici. implicitul la pensii și la donarea de organe, plus meta-analize",
-      result: "Implicitul schimbă participarea mult când ieșirea rămâne deschisă. Efectele medii sunt reale și adesea mici, mai mari pentru implicite decât pentru predici. Succesurile se publică mai des.",
+      cite: "Johnson & Goldstein, Science, 2003",
+      n: "161 de respondenți online",
+      result: "Opt-in 42%, opt-out 82%, neutru 79%. Între țări, consimțământul explicit stă jos și cel prezumat sus, fără suprapunere, aproape 60 de puncte: Danemarca 4,25%, Austria 99,98%. Comparația între țări nu e un experiment.",
       status: "ține",
     },
   ],

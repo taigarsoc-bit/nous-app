@@ -204,6 +204,10 @@ describe("creierul", () => {
     const miss = readTurn("ce e clark");
     assert.doesNotMatch(miss.reply, /Creierul care prezice/);
     assert.match(miss.reply, /40/);
+    const nudge = readTurn("ce e arhitectura alegerii");
+    assert.match(nudge.reply, /161/);
+    assert.match(nudge.reply, /42%/);
+    assert.match(nudge.reply, /nu e un experiment/);
     const prime = readTurn("ce e priming");
     assert.match(prime.reply, /6,27/);
     assert.doesNotMatch(prime.reply, /ar fi încetinit/);

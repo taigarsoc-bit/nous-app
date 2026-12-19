@@ -1,5 +1,5 @@
 import { getEntry } from "@/lib/nous/catalog";
-import { leadProtocol } from "@/lib/nous/protocol";
+import { hasCountedN, leadProtocol } from "@/lib/nous/protocol";
 import type { LabId, NousSearch } from "@/lib/nous/types";
 import { CompareLab, MenuLab, NegativityLab, OutrageLab, VariableLab, ZeigarnikLab } from "@/components/nous/labs-feed";
 import { GapLab, KuleshovLab, OneMoreLab } from "@/components/nous/labs-gaze";
@@ -85,6 +85,16 @@ export function Labs({
   }
 
   const meta = labCatalog.find((item) => item.id === lab);
+  if (!meta) {
+    return (
+      <div className="mx-auto flex max-w-3xl flex-col gap-3">
+        <a href="?view=lab" className="inline-flex min-h-11 items-center text-sm text-muted">
+          Toate probele
+        </a>
+        <p>Proba nu există.</p>
+      </div>
+    );
+  }
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-4">
       <div className="flex flex-wrap gap-4">
@@ -156,7 +166,8 @@ function LabSource({ lab }: { lab: LabId }) {
       <p className="nous-read mt-1 text-sm text-muted">{entry.limits}</p>
       {protocol ? (
         <p className="mt-2 font-mono text-xs text-subtle">
-          {protocol.cite} · {protocol.n}
+          {protocol.cite}
+          {hasCountedN(protocol.n) ? ` · ${protocol.n}` : " · fără un N citit"}
         </p>
       ) : (
         <p className="mt-2 text-sm text-muted">Fișa nu are încă un studiu cu N.</p>
@@ -268,9 +279,9 @@ function FrameLab() {
       {pick && (
         <p className="nous-read mt-4 text-sm">
           Ai ales varianta {pick === "sigur" ? "sigură" : "riscantă"} în rama {gain ? "de câștig" : "de pierdere"}.
-          200 salvați sigur este identic cu 400 mor sigur. Riscul e același număr, spus pe dos.
-          Grupurile schimbă preferința când se schimbă rama, nu când se schimbă matematica. O alegere
-          a ta nu dovedește efectul. Îți arată că rama era deja în întrebare.
+          200 salvați sigur este identic cu 400 mor sigur. În 1981, din 152 de oameni în rama de câștig,
+          72% au ales siguranța. Din 155 în rama de pierdere, 78% au ales riscul. O alegere a ta nu
+          dovedește efectul. Îți arată că rama era deja în întrebare.
         </p>
       )}
     </Panel>
@@ -282,8 +293,9 @@ function LossLab() {
   return (
     <Panel>
       <p className="nous-read text-sm">
-        O aruncare de monedă. Ban: pierzi 100. Stemă: câștigi 150. Valoarea așteptată e pozitivă,
-        +25. Majoritățile refuză până când câștigul e cam dublu față de pierdere.
+        O aruncare de monedă. Ban: pierzi 100. Stemă: câștigi 150. Valoarea așteptată e +25. În
+        estimarea clasică, pierderea cântărește cam de două ori un câștig egal, deci 150 nu ajunge
+        la prag. Nu e un sondaj pe pariul ăsta.
       </p>
       {take === null ? (
         <div className="mt-4 flex gap-2">
@@ -295,9 +307,9 @@ function LossLab() {
       ) : (
         <p className="nous-read mt-4 text-sm">
           {take
-            ? "L-ai luat. Față de media de laborator, ești pe partea subțire. Pierderea de 100 cântărește, pentru mulți, ca un câștig în jur de 200."
-            : "L-ai refuzat. Asta face majoritatea. Pierderea sigură în sentiment bate câștigul mai mare și nesigur. Nu e iraționalitate de caracter. Este o cântărire asimetrică, măsurată."}
-          {" "}Lambda clasică e în jur de 2, nu infinit. Un pariu refuzat o dată nu îți măsoară coeficientul.
+            ? "L-ai luat. 150 contra 100 e peste valoarea așteptată și sub dublu."
+            : "L-ai refuzat. Sub pragul clasic, cam 2 la 1, refuzul e așteptat."}
+          {" "}O singură aruncare nu îți măsoară coeficientul.
         </p>
       )}
     </Panel>
@@ -312,7 +324,7 @@ const lines = [
 
 function ConformLab() {
   const [pick, setPick] = useState("");
-  const others = ["B", "B", "B", "B"];
+  const others = ["A", "A", "A", "A"];
   return (
     <Panel>
       <p className="nous-read text-sm">
@@ -342,10 +354,10 @@ function ConformLab() {
         </div>
       ) : (
         <p className="nous-read mt-4 text-sm">
-          Ai spus {pick}. Potrivirea vizibilă e B. Dacă ai spus A, ai mers cu grupul împotriva
-          liniei. În studiile lui Asch, o treime din răspunsuri au fost de acest fel, deși aproape
-          nimeni nu greșea singur. Dacă ai spus B, ai ținut proba. Efectul nu e că toți cedează.
-          Este că un grup unanim mută o minoritate mare, pe un fapt pe care îl vezi.
+          Ai spus {pick}. Potrivirea vizibilă e B, iar grupul a spus A. Dacă ai spus A, ai mers cu
+          grupul împotriva liniei. La Asch, 1951: 50 în grup și 37 singuri. Circa o treime din
+          răspunsurile critice au urmat grupul, nu o treime din oameni. 74% măcar o dată, controlul
+          sub 1%. Dacă ai spus B, ai ținut proba. Efectul nu e că toți cedează.
         </p>
       )}
     </Panel>
@@ -372,8 +384,8 @@ function CascadeLab() {
   return (
     <Panel>
       <p className="nous-read text-sm">
-        36 de oameni. Fiecare intră doar dacă sunt deja destui. Doi intră oricum. Restul au praguri
-        din ce în ce mai mari. Nu există un suflet al mulțimii. Există o distribuție.
+        Un model cu 36 de praguri, nu un sondaj. Doi intră oricum. Restul intră doar dacă sunt deja
+        destui. Ultimele praguri trec de 36, deci cascada se oprește înainte să ia pe toți.
       </p>
       <div className="mt-4 grid grid-cols-6 gap-2">
         {thresholds.map((threshold, index) => (
@@ -422,8 +434,8 @@ function IgnoranceLab() {
   return (
     <Panel>
       <p className="nous-read text-sm">
-        Șapte oameni aplaudă o decizie. Public, toți par de acord. În privat, majoritatea nu o vrea.
-        Fiecare crede că el e excepția, pentru că vede doar fețele.
+        Șapte oameni aplaudă o decizie. Grila e o demonstrație. La Prentice și Miller, 1993, N=132,
+        confortul propriu cu băutul a fost 5,33, iar cel atribuit studentului mediu 7,04.
       </p>
       <div className="mt-4 grid grid-cols-2 gap-2">
         {crowd.map((person) => (
@@ -541,9 +553,9 @@ function StroopLab() {
         <p className="tabular-nums">Interferență: {mean(incongruent) - mean(congruent)} ms</p>
         <p className="tabular-nums">Erori: {errors}</p>
         <p className="nous-read mt-3 text-sm">
-          Diferența este costul de a opri un răspuns dominant. Dacă e mică, ai fost deja atent la
-          regulă sau ai avut noroc la ordine. Efectul de grup e stabil. O singură rundă e o
-          demonstrație.
+          Diferența este costul de a opri un răspuns dominant. La Stroop, 1935, experimentul 2, N=100,
+          numirea culorii incompatibile a luat 110,3 secunde, iar controlul 63,3. O rundă a ta nu e
+          acel eșantion.
         </p>
       </Panel>
     );

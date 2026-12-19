@@ -14,7 +14,7 @@ export const part4: Entry[] = [
     substrate:
       "Ocolește momentul în care prefrontalul ar fi trebuit să muncească. Funcționează mai bine pe decizii rare și confuze decât pe pasiunile identitare.",
     evidence:
-      "Înscrierea implicită la pensii și la donarea de organe schimbă participarea mult, cu drept de ieșire. Meta-analizele arată efecte reale, adesea mici, mai mari pentru implicite decât pentru predici. Succesurile se publică mai des decât eșecurile.",
+      "Johnson și Goldstein, Science, 2003: 161 de respondenți. Opt-in 42%, opt-out 82%, neutru 79%. Între țări, explicitul și prezumatul nu se suprapun, aproape 60 de puncte, de la Danemarca 4,25% la Austria 99,98%. Țările nu sunt un experiment. Meta-analizele de nudge găsesc efecte reale, adesea mici.",
     signature: "Oamenii spun că au ales, iar alegerea coincide cu căsuța deja bifată.",
     recognize: "Caută ce se întâmplă dacă nu faci nimic. Acolo stă arhitectura, nu în slogan.",
     design: "Pune implicit opțiunea pe care majoritatea o vrea când i se explică încet, lasă ieșirea ușoară și spune că există un implicit. Un nudge care moare dacă e mărturisit era o manipulare.",
