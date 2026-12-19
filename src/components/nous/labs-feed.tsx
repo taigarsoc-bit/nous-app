@@ -247,8 +247,8 @@ export function MenuLab() {
             ))}
           </ul>
           <p className="nous-read mt-3 text-sm">
-            Senzația de descoperire e reală. Este incompletă. Libet nu dovedește că nu există
-            agent. Dovedește doar că nu trebuie să confunzi degetul cu arhitectul listei.
+            Senzația de descoperire e reală. Este incompletă. Ai ales din ce era pe raft. Ce lipsea
+            nu a putut fi ales, chiar dacă click-ul a fost al tău.
           </p>
         </div>
       )}

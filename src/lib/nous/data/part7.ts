@@ -564,7 +564,7 @@ export const part7: Entry[] = [
     protocols: [
       {
         cite: "Vosoughi, Roy & Aral, Science, 2018",
-        n: "~126.000 de cascade, ~3 milioane de oameni",
+        n: "circa 126.000 de cascade, circa 3 milioane de oameni, peste 4,5 milioane de distribuiri",
         result: "Falsul, cu circa 70% mai probabil să fie retweetat. Mai departe, mai repede, mai mult. Boții nu explică diferența.",
         status: "ține",
       },

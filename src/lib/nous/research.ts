@@ -562,6 +562,12 @@ export const researchById: Record<string, Protocol[]> = {
   ],
   "comparatie-sociala": [
     {
+      cite: "Festinger, Human Relations, 1954",
+      n: "nu e un experiment cu N citit aici. teorie din 1954, fără N în textul citit",
+      result: "Fără o măsură obiectivă, omul își evaluează părerile și abilitățile prin comparație cu alții. Lucrarea spune că trei experimente au confirmat predicțiile, fără să le număr.",
+      status: "ține",
+    },
+    {
       cite: "Orben & Przybylski, Nature Human Behaviour, 2019",
       n: "355.358 de adolescenți, trei seturi de date",
       result:

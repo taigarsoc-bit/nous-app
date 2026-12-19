@@ -19,7 +19,7 @@ export const labCatalog: { id: LabId; title: string; source: string; blurb: stri
   { id: "zeigarnik", title: "Bucla deschisă", source: "Zeigarnik, 1927", blurb: "În 1927 se ținea. Meta-analiza pe 38 de publicații dă 0,99." },
   { id: "negativitate", title: "Magnetul de alarmă", source: "Baumeister · Brady, 2017", blurb: "Din opt titluri, mâna alege acuza." },
   { id: "meniu", title: "Meniul deja ales", source: "Thaler & Sunstein", blurb: "Click-ul e liber. Raftul nu e." },
-  { id: "comparatie", title: "Coșul de maxime", source: "Festinger, 1954", blurb: "Te compari cu vârful altora, nu cu media lor." },
+  { id: "comparatie", title: "Coșul de maxime", source: "Festinger, 1954", blurb: "Te compari cu vârful altora, nu cu media lor. Orben, 2019: ecranul explică cel mult 0,4%." },
   { id: "indignare", title: "Înainte de sursă", source: "Saliență, nu comutator", blurb: "Indignarea pleacă înaintea numitorului." },
   { id: "kuleshov", title: "Tăietura", source: "Calbi, 2017", blurb: "Frica mută fața neutră. Bucuria, la 28 de oameni, nu." },
   { id: "gol", title: "Gaura din titlu", source: "Loewenstein", blurb: "Nu știi numărul. De asta rămâi." },
