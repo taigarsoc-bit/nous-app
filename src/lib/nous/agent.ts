@@ -774,7 +774,7 @@ export function splitJob(message: string): { task: string; draft: string } {
   ) {
     return { task: blocks[0], draft: blocks.slice(1).join("\n\n") };
   }
-  const inline = text.match(/^([\s\S]{0,420}?\?)\s+([\s\S]{80,})$/);
+  const inline = text.match(/^([\s\S]{0,420}?[?.!])\s+([\s\S]{80,})$/);
   if (inline && taskCue.test(fold(inline[1]))) return { task: inline[1].trim(), draft: inline[2].trim() };
   const lines = text
     .split(/\n/)
@@ -815,7 +815,7 @@ export function markSpeech(text: string): LineMark[] {
       if (/\d/.test(sentence) || /lege|impozit|taxa|martie/.test(folded)) {
         return { text: sentence, kind: "fapt" as const, note: "Se poate verifica." };
       }
-      if (/ultima|urgent|toti au|daca nu |interzis|tradator|dusman/.test(folded)) {
+      if (/ultima|urgent|toti au|toti vecinii|daca nu |pierzi|interzis|tradator|dusman/.test(folded)) {
         return { text: sentence, kind: "presiune" as const, note: "Împinge înainte de fapt." };
       }
       return { text: sentence, kind: "spus" as const, note: "Se spune. Nu cere." };
@@ -823,11 +823,13 @@ export function markSpeech(text: string): LineMark[] {
 }
 
 function spokenCut(body: string) {
-  const sentences = sentencesOf(body);
+  const marks = markSpeech(body);
   const drop = /scrieti|comentati|de acord/;
+  const safe = marks.filter((item) => item.kind !== "presiune" && !drop.test(fold(item.text)));
+  if (marks.some((item) => item.kind === "presiune") && !safe.some((item) => item.kind === "fapt")) return "";
   const keep = /\d|lege|consili|primar|impozit|reduc/;
-  const chosen = sentences.filter((sentence) => keep.test(fold(sentence)) && !drop.test(fold(sentence)));
-  const fallback = sentences.filter((sentence) => !drop.test(fold(sentence)));
+  const chosen = safe.filter((item) => keep.test(fold(item.text))).map((item) => item.text);
+  const fallback = safe.map((item) => item.text);
   return (chosen.length >= 2 ? chosen : fallback).slice(0, 6).join(" ");
 }
 
@@ -941,7 +943,11 @@ function gradeDraft(text: string, findings: Finding[], task: string) {
     marked.length > 0
       ? `Pe fraze:\n${marked.map((item) => `${item.kind === "fapt" ? "Fapt" : item.kind === "cerere" ? "Cerere" : "Presiune"}. „${clip(item.text, 110)}” ${item.note}`).join("\n")}`
       : "",
-    scored.spoken ? `De spus, din frazele tale:\n${scored.spoken}` : "De spus: nu am găsit frazele cu legea și cu cifra.",
+    scored.spoken
+      ? `De spus, din frazele tale:\n${scored.spoken}`
+      : scored.marks.some((item) => item.kind === "presiune")
+        ? "De spus: nu îți dau înapoi frazele de presiune."
+        : "De spus: nu am găsit frazele cu legea și cu cifra.",
     "Nu am scris o frază nouă. Nota e despre cât de bine se spune, nu un studiu. Spune „mai scurt” sau „scoate pârghiile”.",
   ]
     .filter(Boolean)

@@ -611,7 +611,7 @@ export const part7: Entry[] = [
     substrate:
       "Este o sarcină de logică, nu o leziune. Când regula e concretă și deontică, „dacă bei, ai peste vârsta legală”, performanța urcă. Conținutul schimbă rata, nu doar „iraționalitatea”.",
     evidence:
-      "Wason, 1966, pentru cărți. Wason, 1960, Quarterly Journal of Experimental Psychology, pentru 2-4-6. Puțini descoperă regula „orice trei numere crescătoare”, pentru că nu propun triplete care ar fi respinse.",
+      "Wason, 1960, Quarterly Journal of Experimental Psychology: 29 de studenți, 17 bărbați și 12 femei. 6 au anunțat regula corectă din prima. 22 au greșit prima dată. Unul nu a anunțat nimic. Regula era orice trei numere crescătoare. Proba cu patru cărți, Wason 1966, nu are aici un N citit.",
     signature: "O bibliografie formată doar din cazuri care se potrivesc.",
     recognize: "Scrie tripleta care, dacă iese, te face să arunci ipoteza. Dacă nu există, nu testezi.",
     design: "Dă-i cuiva, ca sarcină, cartea care ucide. Nu ca drept.",
@@ -627,9 +627,9 @@ export const part7: Entry[] = [
         status: "ține",
       },
       {
-        cite: "Wason, 1960, 2-4-6",
-        n: "nu e un experiment cu N citit aici. proba de inducție",
-        result: "Oamenii propun exemple care se potrivesc. Regula mai largă rămâne nevăzută.",
+        cite: "Wason, Quarterly Journal of Experimental Psychology, 1960",
+        n: "29 de studenți la psihologie, 17 bărbați și 12 femei",
+        result: "6 din 29 au anunțat din prima regula corectă: orice trei numere crescătoare. 22 au greșit prima dată. 13 au greșit o dată, 9 de două ori sau mai mult, unul nu a anunțat nimic. Cine a greșit de mai multe ori nu și-a testat ipoteza.",
         status: "ține",
       },
     ],

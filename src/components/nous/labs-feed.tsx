@@ -302,8 +302,9 @@ export function CompareLab() {
         <p className="nous-read text-sm">
           Înainte {before}, după {after}, diferență {after - before}. Festinger: fără o măsură
           obiectivă, te situezi prin alții. Feed-ul nu îți arată media lor. Îți arată un coș de
-          maxime. Orben și Przybylski au găsit, la populație, efecte mici. O seară poate tot să se
-          mute. Nu e un diagnostic. Este o comparație cu un raft trucat.
+          maxime. Orben și Przybylski, 2019: pe 355.358 de adolescenți, asocierea a fost cel mult
+          0,4% din variația bunăstării. O seară poate tot să se mute. Nu e un diagnostic. Este o
+          comparație cu un raft trucat.
         </p>
       )}
     </Panel>

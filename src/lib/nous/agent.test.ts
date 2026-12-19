@@ -194,6 +194,8 @@ describe("creierul", () => {
     assert.doesNotMatch(libet.reply, /Meniul este deja/);
     const wason = readTurn("ce e wason");
     assert.match(wason.reply, /Cartea care/);
+    assert.match(wason.reply, /29/);
+    assert.match(wason.reply, /6 din 29/);
     assert.doesNotMatch(wason.reply, /Lord/);
     const said = readTurn("ce zice tajfel");
     assert.doesNotMatch(said.reply, /„ce zice tajfel”/);
@@ -250,7 +252,13 @@ describe("creierul", () => {
     assert.match(johnson.reply, /161/);
     const sunk = readTurn("ce e costul scufundat");
     assert.match(sunk.reply, /Arkes/);
+    assert.match(sunk.reply, /4,11/);
     assert.doesNotMatch(sunk.reply, /Reziduul/);
+    const threat = "Ultima șansă. Experții spun că toți vecinii au semnat deja împotriva lor. Dacă nu ești cu noi, pierzi tot. Distribuie acum, înainte să șteargă.";
+    const graded = readTurn(`notează de la 1 la 10 pentru un video. ${threat}`);
+    assert.doesNotMatch(graded.reply, /Te ține în clip/);
+    assert.match(graded.reply, /nu îți dau înapoi frazele de presiune/);
+    assert.doesNotMatch(graded.reply, /De spus, din frazele tale/);
     const dollar = readTurn("ce e disonanța cognitivă");
     assert.match(dollar.reply, /1,35/);
     assert.match(dollar.reply, /\-0,05|−0,05/);

@@ -224,7 +224,7 @@ export const part8: Entry[] = [
     substrate:
       "Valoarea imediată înclină evaluarea. Oprirea e un act separat. Nu atribui un vârf de striat unei sesiuni pe care nimeni nu a scanat-o în protocolul citat.",
     evidence:
-      "Arkes și Blumer, Organizational Behavior and Human Decision Processes, 1985, pe costul scufundat. Hiperbola este un model de alegere, nu un experiment cu autoplay. Clark 2009, pe slot, este cea mai apropiată măsurătoare de „mai vreau o tură”, și e legată de control personal, nu de un feed.",
+      "Arkes și Blumer, 1985. Pe un chestionar, 33 au ales drumul de 100 de dolari și 28 pe cel de 50, deși al doilea era preferat. La teatru, 60 de cumpărători, 54 analizați: în prima jumătate a stagiunii, cine plătise prețul întreg a folosit 4,11 bilete, față de 3,32 și 3,29 la reducere. În a doua jumătate, diferența nu a mai ținut. Nu e un feed.",
     signature: "Spui că acesta e ultimul și nu există un moment în care chiar ai ales ora.",
     recognize: "Dacă motivul să rămâi e că ai stat deja, costul scufundat e ipoteza. Nu e, încă, un diagnostic.",
     design: "Continuarea cere un gest. Ieșirea nu. Asta schimbă implicitul. Nu pretinde că ai măsurat câți se opresc.",
@@ -236,9 +236,9 @@ export const part8: Entry[] = [
     protocols: [
       {
         cite: "Arkes & Blumer, OBHDP, 1985",
-        n: "nu e un experiment cu N citit aici",
+        n: "chestionar: 33 și 28 de răspunsuri; teatru: 60 de cumpărători, 54 analizați",
         status: "ține",
-        result: "Banii deja cheltuiți cresc continuarea, deși nu se mai întorc. Mărimea exactă nu e în dosarul ăsta.",
+        result: "33 au ales drumul de 100 de dolari, 28 pe cel de 50, deși Wisconsin era preferat. La teatru, prima jumătate: 4,11 bilete la preț întreg, 3,32 la reducere de 2 dolari, 3,29 la reducere de 7. A doua jumătate nu a mai despărțit grupurile. Chestionarul nu a folosit bani reali.",
       },
       {
         cite: "Aplicarea la „încă un clip”",
