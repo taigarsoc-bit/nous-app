@@ -8,12 +8,12 @@ import { useEffect, useState } from "react";
 
 export const labCatalog: { id: LabId; title: string; source: string; blurb: string }[] = [
   { id: "ancorare", title: "Ancorarea", source: "Tversky & Kahneman, 1974", blurb: "Un număr absurd, pus înainte, trage estimarea." },
-  { id: "incadrare", title: "Încadrarea", source: "Tversky & Kahneman, 1981", blurb: "Aceeași matematică, două rame, două alegeri." },
+  { id: "incadrare", title: "Încadrarea", source: "Tversky & Kahneman, 1981", blurb: "Aceeași matematică. 152 și 155 de oameni. 72% sigur, 78% risc." },
   { id: "pierdere", title: "Aversiunea la pierdere", source: "Kahneman, Knetsch & Thaler, 1990", blurb: "Cana s-a vândut la 5,75 și s-a cumpărat la 2,25." },
-  { id: "conformitate", title: "Conformitatea", source: "Asch, 1951", blurb: "Linia e clară. Grupul spune altceva." },
+  { id: "conformitate", title: "Conformitatea", source: "Asch, 1951", blurb: "68% din estimări au rămas corecte. Media: 3,84 greșeli din 12." },
   { id: "cascada", title: "Pragurile", source: "Granovetter, 1978", blurb: "Mulțimea nu are suflet. Are o distribuție." },
   { id: "ignoranta", title: "Ignoranța pluralistă", source: "Prentice & Miller", blurb: "Toți joacă o normă pe care nimeni nu o crede." },
-  { id: "stroop", title: "Conflictul Stroop", source: "Stroop, 1935", blurb: "Cuvântul citește singur. Culoarea cere control." },
+  { id: "stroop", title: "Conflictul Stroop", source: "Stroop, 1935", blurb: "N=100. Culoarea incompatibilă: 110,3 secunde. Controlul: 63,3." },
   { id: "disonanta", title: "Disonanța", source: "Brehm, 1956", blurb: "După alegere, opțiunile se despart în minte." },
   { id: "variabila", title: "Recompensa fără orar", source: "Ferster & Skinner, 1957", blurb: "Tragi. Uneori vine. Golul nu te învață să te oprești." },
   { id: "zeigarnik", title: "Bucla deschisă", source: "Zeigarnik, 1927", blurb: "În 1927 se ținea. Meta-analiza pe 38 de publicații dă 0,99." },
@@ -381,6 +381,8 @@ function CascadeLab() {
   const [steps, setSteps] = useState(0);
   const [stalled, setStalled] = useState(false);
   const on = joined.filter(Boolean).length;
+  const waiting = thresholds.filter((threshold, index) => !joined[index]);
+  const nextNeed = waiting.length ? Math.min(...waiting) : null;
 
   function step() {
     const count = joined.filter(Boolean).length;
@@ -394,8 +396,8 @@ function CascadeLab() {
   return (
     <Panel>
       <p className="nous-read text-sm">
-        Un model cu 36 de praguri, nu un sondaj. Doi intră oricum. Restul intră doar dacă sunt deja
-        destui. Ultimele praguri trec de 36, deci cascada se oprește înainte să ia pe toți.
+        Un model cu 36 de praguri, nu un sondaj. Doi intră oricum. Următorul intră doar dacă pragul lui
+        încape în câți sunt deja înăuntru. Când nu încape, cascada se oprește înainte să ia pe toți.
       </p>
       <div className="mt-4 grid grid-cols-6 gap-2">
         {thresholds.map((threshold, index) => (
@@ -419,7 +421,7 @@ function CascadeLab() {
         {on === 36
           ? "Cascada a cuprins grupul."
           : stalled
-            ? "Dacă un pas nu mai mișcă pe nimeni, lipsește veriga, nu voința colectivă."
+            ? `S-a oprit la ${on} din 36. Următorul cere ${nextNeed}, iar înăuntru sunt ${on}.`
             : steps > 0
               ? "Urcă atât cât pragul următor încape în câți sunt deja înăuntru."
               : "Pornește pasul."}
