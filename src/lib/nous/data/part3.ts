@@ -196,7 +196,7 @@ export const part3: Entry[] = [
     design: "Vot secret, runde scrise înainte de vorbire, protecție pentru primul care spune altfel.",
     refuse: "Nu ocupa microfoanele ca să faci o părere să pară deja câștigătoare. Tăcerea produsă nu e adeziune.",
     limits: "Nu orice tăcere e frică. Nu diagnistica o spirală doar pentru că nu ești aplaudat.",
-    tags: ["spirala tacerii", "opinie", "izolare", "climat"],
+    tags: ["spirala tacerii", "opinie", "izolare", "climat", "noelle", "neumann"],
     related: ["conformitate", "ignoranta-pluralista", "gandire-grup"],
   },
   {

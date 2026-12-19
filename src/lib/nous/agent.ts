@@ -1138,9 +1138,29 @@ const conceptEntry: Record<string, string> = {
   norma: "norme-dovada",
   norme: "norme-dovada",
   raritate: "scarcitate",
+  "10% din creier": "protocol-mituri",
+  "folosim 10% din creier": "protocol-mituri",
+  "sunk cost": "inca-unul",
+  "mere exposure": "expunere-mera",
+  "save more tomorrow": "angajament-prealabil",
+  "bad news": "prebunking",
+  "jocul bad news": "prebunking",
+  bakshy: "camera-ecou",
+  noelle: "spirala-tacerii",
+  "noelle neumann": "spirala-tacerii",
+  "noelle-neumann": "spirala-tacerii",
+  benartzi: "angajament-prealabil",
+  "power pose": "protocol-mituri",
+  "power posing": "protocol-mituri",
+  "2-4-6": "protocol-wason",
+  "optiunea implicita": "arhitectura-alegerii",
+  "opt in": "arhitectura-alegerii",
+  "opt-in": "arhitectura-alegerii",
+  default: "arhitectura-alegerii",
 };
 
-const commonShort = new Set(["dar", "gol", "gri", "lot", "ora", "ore", "joc", "noi", "ton", "mit", "rol", "usa", "vot", "zoo", "pix", "fan"]);
+const commonShort = new Set(["dar", "din", "gol", "gri", "lot", "ora", "ore", "joc", "noi", "ton", "mit", "rol", "usa", "zoo", "pix", "fan"]);
+const weakIds = new Set(["creier", "protocol", "efect", "studiu", "liking"]);
 
 function topicTokens(topic: string) {
   return topic.split(/[^a-z0-9]+/).filter((word) => word.length >= 4 || (word.length === 3 && !commonShort.has(word)));
@@ -1155,7 +1175,7 @@ function resolveTopic(topic: string): Entry | undefined {
   if (tokens.length === 0) return undefined;
   const idHits = entries.filter((entry) => {
     const parts = fold(entry.id).split("-");
-    return tokens.some((token) => parts.includes(token));
+    return tokens.some((token) => !weakIds.has(token) && parts.includes(token));
   });
   if (idHits.length === 1) return idHits[0];
   const primary = idHits.filter((entry) => {
@@ -1180,7 +1200,9 @@ function topicSiblings(topic: string): Entry[] {
   if (conceptEntry[topic] || entryNamed(`ce e ${topic}`)) return [];
   const tokens = topicTokens(topic);
   if (tokens.length === 0) return [];
-  const idHits = entries.filter((entry) => tokens.some((token) => fold(entry.id).split("-").includes(token)));
+  const idHits = entries.filter((entry) =>
+    tokens.some((token) => !weakIds.has(token) && fold(entry.id).split("-").includes(token)),
+  );
   if (idHits.length === 1) return [];
   const tagged = entries.filter((entry) =>
     tokens.some((token) => entry.tags.some((tag) => fold(tag).split(/[^a-z0-9]+/).includes(token))),
@@ -1220,7 +1242,7 @@ export function readTurn(raw: string, previous = ""): { reply: string; speech: s
   const text = raw.trim();
   if (!text) return { reply: "Scrie o întrebare sau un text.", speech: "", task: "", findings: [] };
   const topic = askTopic(text);
-  const siblings = topic ? topicSiblings(topic) : [];
+  const siblings = topic && !/^limita\b/.test(fold(text)) ? topicSiblings(topic) : [];
   const namedEntry = siblings.length > 1 ? undefined : topic ? resolveTopic(topic) : undefined;
   const follow =
     siblings.length === 0 &&

@@ -42,7 +42,7 @@ export const part4: Entry[] = [
     design: "Angajamentul să fie ales de om, cu cost pe măsura scopului lui și cu o ieșire pentru urgențe reale.",
     refuse: "Nu lega pe cineva de un angajament neînțeles la rece și nu folosi rușinea ca frânghie. Ulise a cerut singur să fie legat.",
     limits: "Angajamentele prea dure sunt tăiate. O frânghie ocolită nu a fost un angajament.",
-    tags: ["angajament", "precommitment", "ulise", "amanare"],
+    tags: ["angajament", "precommitment", "ulise", "amanare", "benartzi"],
     related: ["intentii-implementare", "obicei", "aversiune-pierdere"],
   },
   {

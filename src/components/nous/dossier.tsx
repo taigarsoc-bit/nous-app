@@ -5,6 +5,13 @@ import type { NousSearch } from "@/lib/nous/types";
 import { Btn, Kicker, Panel } from "@/components/nous/ui";
 import { useState } from "react";
 
+function dossierBack(back: NousSearch["view"], trail?: string, lab?: string) {
+  const params = new URLSearchParams({ view: back });
+  if (back === "lab" && lab) params.set("lab", lab);
+  if (trail) params.set("trail", trail);
+  return `?${params.toString()}`;
+}
+
 const statusLabel = {
   ține: "Ține",
   mort: "Nu s-a ținut",
@@ -26,11 +33,13 @@ export function Dossier({
   id,
   back,
   trail,
+  lab,
 }: {
   id: string;
   go: (next: NousSearch) => void;
   back: NousSearch["view"];
   trail?: string;
+  lab?: string;
 }) {
   const entry = getEntry(id);
   const saved = useNous((state) => state.saved);
@@ -55,7 +64,7 @@ export function Dossier({
   return (
     <article className="mx-auto flex max-w-3xl flex-col gap-4">
       <a
-        href={trail ? `?view=${back}&trail=${trail}` : `?view=${back}`}
+        href={dossierBack(back, trail, lab)}
         className="inline-flex min-h-11 items-center text-sm text-muted"
       >
         {trail ? "Înapoi la traseu" : "Înapoi"}
@@ -109,7 +118,7 @@ export function Dossier({
             {related.map((item) => (
               <a
                 key={item.id}
-                href={`?view=${back}&id=${item.id}${trail ? `&trail=${trail}` : ""}`}
+                href={`${dossierBack(back, trail, lab)}&id=${item.id}`}
                 className="flex min-h-11 items-center rounded-sm border border-line px-3 text-left text-sm"
               >
                 {item.title}

@@ -55,6 +55,7 @@ function saveText(value: string) {
 }
 
 export function Creier({ nodeId }: { initialQ?: string; initialText?: string; initialMessage?: string; nodeId?: string }) {
+  const missingNode = Boolean(nodeId) && !nodes.some((item) => item.id === nodeId);
   const node: NodeId | undefined = nodes.some((item) => item.id === nodeId) ? (nodeId as NodeId) : undefined;
   const nodeMeta = nodes.find((item) => item.id === node);
   const cluster = node ? entriesByNode(node) : [];
@@ -85,7 +86,10 @@ export function Creier({ nodeId }: { initialQ?: string; initialText?: string; in
     const raw = draft.trim();
     if (!raw) return;
     const last = [...logRef.current].reverse().find((item) => item.role === "user");
-    if (last?.text === raw) return;
+    if (last?.text === raw) {
+      setGap("Același mesaj e deja trimis.");
+      return;
+    }
 
     const turn = readTurn(raw, working);
     const found = turn.findings;
@@ -188,6 +192,7 @@ export function Creier({ nodeId }: { initialQ?: string; initialText?: string; in
         <h1 className="font-display text-2xl text-fg">NOUS</h1>
       </header>
 
+      {missingNode && <p className="text-sm text-muted">Nodul nu există.</p>}
       {gap && <p className="text-sm text-signal">{gap}</p>}
       {board && (
         <Panel>
@@ -237,7 +242,7 @@ export function Creier({ nodeId }: { initialQ?: string; initialText?: string; in
                         setCopied(true);
                         window.setTimeout(() => setCopied(false), 1400);
                       },
-                      () => undefined,
+                      () => setGap("Nu s-a putut copia."),
                     );
                   }}
                   className="min-h-11 px-2 text-sm text-accent"

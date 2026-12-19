@@ -55,7 +55,16 @@ export function Caiet({ ready }: { go: (next: NousSearch) => void; ready: boolea
           <div className="mt-2 flex flex-col gap-2">
             {saved.map((id) => {
               const entry = getEntry(id);
-              if (!entry) return null;
+              if (!entry) {
+                return (
+                  <div key={id} className="flex items-center gap-2 rounded-lg border border-line px-3">
+                    <p className="flex min-h-11 flex-1 items-center text-sm text-muted">Fișa nu mai e în atlas.</p>
+                    <Btn variant="quiet" onClick={() => toggleSaved(id)}>
+                      Scoate
+                    </Btn>
+                  </div>
+                );
+              }
               return (
                 <div key={id} className="flex items-center gap-2 rounded-lg border border-line px-3">
                   <a href={`?view=caiet&id=${id}`} className="flex min-h-11 flex-1 flex-col justify-center py-2 text-left">

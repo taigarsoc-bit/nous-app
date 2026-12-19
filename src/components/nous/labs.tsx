@@ -128,7 +128,7 @@ export function Labs({
       {lab === "kuleshov" && <KuleshovLab />}
       {lab === "gol" && <GapLab />}
       {lab === "inca-unul" && <OneMoreLab />}
-      <LabSource lab={meta.id} />
+      <LabSource lab={meta.id} trail={trail} />
     </div>
   );
 }
@@ -158,7 +158,7 @@ function metaSource(lab: LabId) {
   return source.split(",")[0]?.trim().toLowerCase() ?? "";
 }
 
-function LabSource({ lab }: { lab: LabId }) {
+function LabSource({ lab, trail }: { lab: LabId; trail?: string }) {
   const entry = getEntry(labEntry[lab]);
   if (!entry) return null;
   const named = entry.protocols?.find((item) => item.cite.toLowerCase().includes(metaSource(lab)));
@@ -166,7 +166,10 @@ function LabSource({ lab }: { lab: LabId }) {
   return (
     <Panel>
       <Kicker>Fișa din atlas</Kicker>
-      <a href={`?view=lab&id=${entry.id}`} className="mt-2 flex min-h-11 items-center text-base text-fg">
+      <a
+        href={`?view=lab&lab=${lab}&id=${entry.id}${trail ? `&trail=${trail}` : ""}`}
+        className="mt-2 flex min-h-11 items-center text-base text-fg"
+      >
         {entry.title}
       </a>
       <p className="nous-read mt-1 text-sm text-muted">{entry.limits}</p>

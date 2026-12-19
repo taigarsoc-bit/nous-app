@@ -30,7 +30,7 @@ export const part9: Entry[] = [
     summary:
       "O sută de studii din trei reviste de psihologie au fost refăcute cu putere mai mare. 97% din originale erau semnificative. 36% din replicări au rămas semnificative. Efectul mediu a căzut de la r = 0,403 la r = 0,197.",
     mechanism:
-      "Nu e o conspirație a unei discipline. Este flexibilitatea dinainte de a bloca analiza, plus reviste care publică surpriza. Puterea originală prezice replicarea mai bine decât numele laboratorului. Dacă presupui că originalele n-au părtinire și le combini cu replicările, rămân semnificative 68%.",
+      "Nu e o conspirație a unei discipline. Este flexibilitatea dinainte de a bloca analiza, plus reviste care publică surpriza. Puterea originală prezice replicarea mai bine decât numele laboratorului. Dacă presupui că originalele n-au părtinire și combini originalele cu replicările, 51 din 75 de combinații, adică 68%, rămân semnificative. Nu e 68 din cele 100 de studii.",
     substrate:
       "Nu e un circuit. Este o proprietate a literaturii: efectul tipărit nu este efectul pe care îl vei găsi data viitoare.",
     evidence:
@@ -48,7 +48,7 @@ export const part9: Entry[] = [
         cite: "Open Science Collaboration, Science, 2015",
         n: "100 de studii, trei reviste",
         result:
-          "Semnificative: 97% originale, 36% replicări. r mediu 0,403 → 0,197. 47% din efectele originale în intervalul replicării.",
+          "Semnificative: 97% originale, 36% replicări. r mediu 0,403 → 0,197. 47% din efectele originale în intervalul replicării. Combinate, 51 din 75, adică 68%, dacă originalele n-au părtinire.",
         status: "ține",
       },
     ],
@@ -72,7 +72,7 @@ export const part9: Entry[] = [
     refuse: "Nu folosi frica de backfire ca motiv să lași o minciună necitată.",
     limits:
       "Oamenii nu devin automat de acord. Se mișcă, în medie, spre enunțul factual. Încrederea, votul și identitatea sunt alte variabile. Un studiu vechi, mic, poate încă găsi inversarea. Nu e regula.",
-    tags: ["backfire", "nyhan", "reifler", "wood", "porter", "corectie", "fapt"],
+    tags: ["backfire", "nyhan", "reifler", "wood", "porter", "corectie", "corectura", "fapt"],
     related: ["influenta-continua", "protocol-fals", "inoculare", "protocol-numeracy"],
     protocols: [
       {

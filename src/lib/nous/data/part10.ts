@@ -86,7 +86,7 @@ export const part10: Entry[] = [
     design: "Fii clar și respectuos. Nu cumpăra plăcerea. O cerere cinstită nu are nevoie de un compliment ca să treacă.",
     refuse: "Nu fabrica asemănare și nu flata ca să deschizi o ușă. Simpatia mimată e o mască.",
     limits: "Plăcerea nu mută o decizie cu miză mare și cu timp de gândit. La urnă, identitatea bate zâmbetul.",
-    tags: ["simpatie", "cialdini", "placere", "asemanare", "compliment"],
+    tags: ["simpatie", "cialdini", "placere", "asemanare", "compliment", "liking"],
     related: ["identitate-sociala", "autoritate", "ruta-periferica"],
   },
   {
@@ -174,7 +174,7 @@ export const part10: Entry[] = [
     design: "Arată tehnica pe un caz neutru, apoi taci. Omul face legătura. Nu-i ține tu predica.",
     refuse: "Nu numi «vaccin» o contra-poveste care e tot o manipulare. Prebunking-ul arată mecanismul. Nu îl înlocuiește cu altul.",
     limits: "Efectul e pe recunoaștere, nu pe vot. Lucrarea din 2019 nu măsoară săptămânile de după. Nu bate o identitate amenințată.",
-    tags: ["linden", "foolproof", "prebunking", "inoculare", "vaccin", "tehnica"],
+    tags: ["linden", "foolproof", "prebunking", "inoculare", "vaccin", "tehnica", "news"],
     related: ["inoculare", "bernays", "ruta-periferica"],
   },
   {
@@ -196,7 +196,7 @@ export const part10: Entry[] = [
     design: "Pune oamenii la ușă, cu o cerere simplă și o dată. Spune cine ești. Nu trimite un robot să pară un vecin.",
     refuse: "Nu minți la ușă și nu nota vulnerabilitățile ca să revii cu o poveste. Prezența nu e o licență.",
     limits: "8,7 puncte e efectul la cei găsiți acasă, într-un oraș, un an, un mesaj nepartizan. Pe toți cei vizați, urcarea a fost 2,43 puncte. Nu e o lege de 8,7%.",
-    tags: ["gerber", "green", "vot", "usa", "canvassing", "afis"],
+    tags: ["gerber", "green", "vot", "votul", "usa", "canvassing", "afis"],
     related: ["norme-dovada", "reciprocitate", "frictiune"],
   },
   {
@@ -218,7 +218,7 @@ export const part10: Entry[] = [
     design: "Ascultă cu adevărat. Zece minute. Fără foaie de vorbe. Omul pleacă cu povestea lui, nu cu a ta.",
     refuse: "Nu mima ascultatul ca să îl duci unde voiai. O ureche falsă e tot un discurs, mai urât.",
     limits: "Un studiu, o temă, un loc. Nu mută orice opinie. Nu înlocuiește o faptă. Efectul nu e universal și nu e etern.",
-    tags: ["kalla", "broockman", "canvass", "asculta", "perspectiva", "science"],
+    tags: ["kalla", "broockman", "canvass", "asculta", "perspectiva", "science", "votul"],
     related: ["consistenta", "identitate-sociala", "mobilizare-fata"],
   },
 ];

@@ -130,7 +130,7 @@ export const part6: Entry[] = [
     design: "O doză de opus cu oțel, nu cu paie: cel mai bun argument al celeilalte părți, nu caricatura. Algoritmi care nu optimizează doar timpul petrecut în acord.",
     refuse: "Nu livra doar confirmarea și spune că utilizatorul a ales liber dintre lucruri deja triate.",
     limits: "Unele consensuri sunt corecte. A căuta opusul la nesfârșit e și el un viciu. Camera de ecou e o înclinație, nu o închisoare sigură.",
-    tags: ["ecou", "bula", "filtru", "confirmare", "pariser", "nyhan", "polarizare"],
+    tags: ["ecou", "bula", "filtru", "confirmare", "pariser", "nyhan", "polarizare", "bakshy"],
     related: ["confirmare", "ratiune-identitara", "meniu-algoritmic", "adevar-iluzoriu"],
   },
   {
@@ -438,7 +438,7 @@ export const part6: Entry[] = [
     design: "Pentru un mesaj cinstit, repetiția se însoțește de substanță. Pentru apărare, observă când ceva ți-e drag doar pentru că e mereu acolo.",
     refuse: "Nu cumpăra afecțiune prin saturație, mai ales pentru un produs sau un om pe care publicul nu l-a putut evita.",
     limits: "Familiaritatea e și un semn corect: ce e în jurul tău chiar e, adesea, mai sigur. Eroarea e să o iei drept judecată terminată.",
-    tags: ["expunere", "zajonc", "familiar", "logo", "repetitie", "preferinta"],
+    tags: ["expunere", "zajonc", "familiar", "logo", "repetitie", "preferinta", "exposure"],
     related: ["adevar-iluzoriu", "disponibilitate", "parasocial", "conditionare-clasica"],
   },
   {

@@ -203,7 +203,7 @@ export const part7: Entry[] = [
     design: "Un singur dezacord vizibil. Asch a arătat că aliatul prăbușește efectul. Nu predica.",
     refuse: "Nu construi o unanimitate falsă ca să muți un fapt vizibil.",
     limits: "Bărbați, studenți, Statele Unite, anii 1950. Mărimea nu e o constantă. Protocolul rămâne.",
-    tags: ["asch", "123", "75", "conformitate", "linie"],
+    tags: ["asch", "123", "conformitate", "linie"],
     related: ["conformitate", "protocol-milgram"],
     protocols: [
       {
