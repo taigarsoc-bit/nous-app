@@ -137,9 +137,9 @@ export const researchById: Record<string, Protocol[]> = {
   ],
   "aversiune-pierdere": [
     {
-      cite: "Kahneman, Knetsch & Thaler, căni",
-      n: "piețe de laborator cu obiecte reale",
-      result: "Prețul cerut ca să vinzi a stat peste prețul oferit ca să cumperi. Meta-analizele găsesc coeficientul mai mic la bunuri de schimb și mai mare la obiecte legate de identitate. Nu există lambda universal 2.",
+      cite: "Kahneman, Knetsch & Thaler, J. Political Economy, 1990",
+      n: "experimentul 5: 29 de cumpărători și 30 de vânzători",
+      result: "Mediana de vânzare a cănii a fost 5,75 dolari, mediana de cumpărare 2,25. Mediile: 5,78 și 2,21. S-au făcut 6 schimburi, nu cele 14,5 așteptate. Nu există lambda universal 2.",
       status: "ține",
     },
   ],
@@ -193,9 +193,9 @@ export const researchById: Record<string, Protocol[]> = {
   ],
   "adevar-iluzoriu": [
     {
-      cite: "Hasher, Goldstein & Toppino, 1977; Fazio et al., 2015",
-      n: "zeci de replicări, inclusiv pe enunțuri false cunoscute",
-      result: "Repetiția urcă judecata de adevăr. Eticheta de fals ajută doar dacă e procesată. Altfel, fluența poate câștiga în fața ei.",
+      cite: "Hasher, Goldstein & Toppino, J. Verbal Learning, 1977",
+      n: "40 de studenți analizați; 10 excluși pentru că au lipsit",
+      result: "Pe o scală de la 1 la 7, enunțurile repetate au urcat de la 4,35 la 4,67 și 4,74 în trei ședințe. Cele nereluate au rămas pe loc, de la 4,25 la 4,16. Urcarea a apărut și la enunțurile false.",
       status: "ține",
     },
   ],

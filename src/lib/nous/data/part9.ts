@@ -507,8 +507,8 @@ export const part9: Entry[] = [
     protocols: [
       {
         cite: "Goldstein, Cialdini & Griskevicius, JCR, 2008, exp. 1",
-        n: "camere de hotel, reutilizare da/nu",
-        result: "Norma descriptivă: 44,1% au refolosit măcar un prosop, semnificativ peste apelul la mediu.",
+        n: "433 de ocazii în prima zi eligibilă, din 190 de camere",
+        result: "Norma descriptivă: 44,1% au refolosit măcar un prosop, față de 35,1% la apelul de mediu. φ=0,09. Efectul e mic.",
         status: "ține",
       },
       {

@@ -80,7 +80,7 @@ export const part2: Entry[] = [
     substrate:
       "Pierderea potențială implică amigdala și insula. La unii pacienți cu leziuni amigdaliene, aversiunea de laborator scade. Nu e o singură pată.",
     evidence:
-      "Kahneman, Knetsch și Thaler, căni. Meta-analizele găsesc un efect mai slab la bunuri de schimb și mai tare la obiecte legate de identitate.",
+      "Kahneman, Knetsch și Thaler, 1990, experimentul 5: 29 de cumpărători și 30 de vânzători. Mediana de vânzare a cănii a fost 5,75 dolari, mediana de cumpărare 2,25. S-au făcut 6 schimburi din 14,5 așteptate.",
     signature: "Argumentele pentru statu-quo apar abia după ce proprietatea a fost simțită.",
     recognize: "Dacă singurul motiv să continui e că ai investit deja, e cost irecuperabil plus durerea de a închide contul.",
     design: "Lasă o ieșire ușoară. Ea reduce durerea anticipată și ajută decizia, nu doar vânzarea.",

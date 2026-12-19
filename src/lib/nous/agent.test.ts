@@ -182,6 +182,12 @@ describe("creierul", () => {
     const tribe = readTurn("ce e identitatea socială");
     assert.match(tribe.reply, /54/);
     assert.match(tribe.reply, /64/);
+    const mugs = readTurn("ce e aversiunea la pierdere");
+    assert.match(mugs.reply, /5,75/);
+    assert.match(mugs.reply, /2,25/);
+    const repeat = readTurn("ce e adevărul prin repetare");
+    assert.match(repeat.reply, /4,35/);
+    assert.match(repeat.reply, /4,74/);
   });
 
   it("fiecare lentilă care prinde are un protocol", () => {

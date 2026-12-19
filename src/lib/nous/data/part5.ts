@@ -234,7 +234,7 @@ export const part5: Entry[] = [
     substrate:
       "Familiaritatea are o semnătură de memorie, distinctă de recuperarea sursei. Hipocampul ține episodul. Dacă sursa cade și fluența rămâne, rămâne senzația de deja știut.",
     evidence:
-      "Hasher, Goldstein și Toppino, 1977, apoi zeci de replicări, inclusiv pe știri false etichetate. Eticheta ajută doar dacă e procesată. Repetiția poate câștiga în fața ei.",
+      "Hasher, Goldstein și Toppino, 1977: 40 de studenți. Enunțurile repetate au urcat de la 4,35 la 4,74 pe o scală de la 1 la 7, inclusiv cele false. Cele nereluate au rămas pe loc.",
     signature: "A treia oară când o auzi, nu mai simți nevoia de sursă.",
     recognize: "Întreabă: de unde o știu, sau doar de câte ori. Dacă nu găsești prima sursă, ai fluență.",
     design: "Nu repeta o teză ca s-o faci evidentă. Arată-o o dată, cu proba lângă. Pentru apărare: varianta prebunking spune mecanismul înainte de repetiție.",
