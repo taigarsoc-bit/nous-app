@@ -83,8 +83,8 @@ export function ZeigarnikLab() {
         <div className="flex flex-col gap-3">
           <p className="nous-read text-sm">
             Citește cele șase restanțe. Trei sunt închise, trei rămân deschise. Apoi le ascundem.
-            Zeigarnik a găsit că neterminatul se ține mai bine. Replicarea e neregulată: proba îți
-            arată protocolul, nu îți pune un diagnostic.
+            Zeigarnik, 1927, a găsit că neterminatul se ține mai bine. Meta-analiza din 2025, pe 38 de
+            publicații, a găsit un raport de 0,99. Proba îți arată protocolul, nu îți pune un diagnostic.
           </p>
           {loops.map((item) => (
             <p key={item.id} className="rounded-sm border border-line px-3 py-2 text-sm">

@@ -46,7 +46,7 @@ export const part8: Entry[] = [
     substrate:
       "Nu există un centru al tăieturii. Este atribuire: scena pregătește o categorie, fața ambiguă o primește. Nu s-a arătat că pixelii feței se schimbă în cortexul vizual.",
     evidence:
-      "Calbi și colegii, Frontiers in Psychology, 2017: contextul de frică a urcat scorul mediu cu 1,29 puncte față de neutru (β = 1,29, SE = 0,2, t = 5,9, p < 0,0001). Contextul vesel: β = 0,33, t = 1,4, p = 0,17. Scientific Reports, 2019: valența în frică, −0,93 față de neutru (p = 0,0001); arousal, +0,79 (p = 0,005). Vesel contra neutru pe valență, p = 0,35.",
+      "Calbi și colegii, Frontiers in Psychology, 2017: 28 de adulți. Contextul de frică a urcat scorul mediu cu 1,29 puncte față de neutru (β = 1,29, SE = 0,2, t = 5,9, p < 0,0001). Contextul vesel: β = 0,33, t = 1,4, p = 0,17. Scientific Reports, 2019: valența în frică, −0,93 față de neutru (p = 0,0001); arousal, +0,79 (p = 0,005). Vesel contra neutru pe valență, p = 0,35.",
     signature: "Scoți cadrul de dinainte și emoția feței cade. Dacă scena era veselă, căderea e mică.",
     recognize: "Acoperă contextul. Dacă verdictul nu stă pe față singură, era al tăieturii. Nu te aștepta la același efect pentru bucurie.",
     design: "Scena întreagă, nu cuplul care forțează cauza. Sunet neutru când vrei judecată.",
@@ -65,7 +65,7 @@ export const part8: Entry[] = [
       },
       {
         cite: "Calbi et al., Front. Psychol., 2017",
-        n: "față neutră după frică, neutru sau bucurie",
+        n: "28 de adulți, 18 secvențe",
         status: "ține",
         result: "Frica: +1,29 puncte față de neutru. Bucuria nu se deosebește de neutru (p = 0,17).",
       },
@@ -110,7 +110,7 @@ export const part8: Entry[] = [
       },
       {
         cite: "Bromberg-Martin & Hikosaka, Neuron, 2009, 63:119",
-        n: "macaci, informație despre mărimea apei",
+        n: "nu e un experiment cu N citit aici. macaci, informație despre mărimea apei",
         status: "ține",
         result: "Aceiași neuroni dopaminergici semnalează apa așteptată și informația așteptată. Nu e un studiu pe oameni.",
       },
@@ -129,7 +129,7 @@ export const part8: Entry[] = [
     substrate:
       "Striat ventral și insulă anterioară, regiuni care răspund și la câștigul în bani. Cingulatul rostral a variat cu controlul personal. Nu rezultă că eroarea de predicție e pozitivă. Rezultă că un eșec apropiat recrutează circuite de câștig și, separat, e trăit urât.",
     evidence:
-      "Neuron, 2009, 61:481–490. Abstractul este explicit: mai puțin plăcut, mai multă dorință, doar cu control personal. Extensia la „aproape ai înțeles clipul” este analogie, marcată ca atare.",
+      "Neuron, 2009, 61:481–490. Experimentul comportamental: 40 de voluntari. În scanner: 17 recrutați, 15 analizați. Mai puțin plăcut, mai multă dorință, doar cu control personal. Extensia la „aproape ai înțeles clipul” este analogie, marcată ca atare.",
     signature: "Nu ai aflat nimic și tot simți că următoarea tragere e cea bună, pentru că tu ai apăsat.",
     recognize: "Scrie propoziția pe care ai câștigat-o. Dacă e goală, nu ai progres. Ai un near-miss. Întreabă cine a tras.",
     design: "Răspunsul în aceeași unitate în care a fost promis. Fără un buton de control care nu controlează nimic.",
@@ -140,7 +140,7 @@ export const part8: Entry[] = [
     protocols: [
       {
         cite: "Clark et al., Neuron, 2009, 61:481",
-        n: "slot simplificat, cu și fără control personal",
+        n: "40 de voluntari; în scanner, 15 analizați din 17",
         status: "ține",
         result:
           "Near-miss: mai puțin plăcut decât ratatul clar, dar mai multă poftă de joc doar când subiectul a aranjat el jocul. Striatul și insula răspund ca la câștig.",
@@ -242,7 +242,7 @@ export const part8: Entry[] = [
       },
       {
         cite: "Aplicarea la „încă un clip”",
-        n: "fără protocol publicat în dosarul ăsta",
+        n: "nu e un experiment cu N citit aici. fără protocol publicat în dosarul ăsta",
         status: "contestat",
         result: "Structura seamănă. Mărimea pe o sesiune de video nu este citată, ca să nu fie inventată.",
       },

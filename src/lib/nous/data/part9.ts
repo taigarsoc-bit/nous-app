@@ -77,7 +77,7 @@ export const part9: Entry[] = [
     protocols: [
       {
         cite: "Nyhan & Reifler, Polit. Behav., 2010",
-        n: "patru experimente, unele cu inversare",
+        n: "nu e un experiment cu N citit aici. patru experimente, unele cu inversare",
         result:
           "Pe unele condiții, conservatorii cărora li s-a spus că nu s-au găsit arme în Irak au devenit mai siguri că se găsiseră.",
         status: "contestat",
@@ -213,7 +213,7 @@ export const part9: Entry[] = [
     substrate:
       "Hipocamp și cortex semantic. Eroarea e de sursă: semnalul de familiaritate există, episodul nu. Unele liste o produc masiv, altele aproape deloc.",
     evidence:
-      "Journal of Experimental Psychology: Learning, Memory, and Cognition, 1995, 21:803–814. Experimentul 1: recall corect 0,65, momeală critică 0,40. Experimentul 2: recall corect 0,62, momeală 0,55, iar alarmele false la recunoaștere au fost comparabile cu loviturile corecte. Stadler, Roediger și McDermott, 1999: pe 36 de liste, window și sleep trec de 60% recall fals și de 80% recunoaștere falsă. Lista lui king: 10% recall fals, 27% recunoaștere falsă.",
+      "Journal of Experimental Psychology: Learning, Memory, and Cognition, 1995, 21:803–814. Experimentul 1, 36 de studenți: recall corect 0,65, momeală critică 0,40. Experimentul 2, 30 de studenți: recall corect 0,62, momeală 0,55, iar alarmele false la recunoaștere au fost comparabile cu loviturile corecte. Stadler, Roediger și McDermott, 1999: pe 36 de liste, window și sleep trec de 60% recall fals și de 80% recunoaștere falsă. Lista lui king: 10% recall fals, 27% recunoaștere falsă.",
     signature: "Încredere mare pe un detaliu pe care nimeni nu l-a spus, pentru că toate celelalte trăgeau într-acolo.",
     recognize: "Dacă amintirea e exact cuvântul care leagă lista, întreabă de sursă, nu de încredere. Încrederea urcă și pe momeli.",
     design: "Nu evalua un martor doar prin cât de sigur vorbește. Cere detalii care nu sunt implicate de restul poveștii.",
@@ -225,13 +225,13 @@ export const part9: Entry[] = [
     protocols: [
       {
         cite: "Roediger & McDermott, 1995, exp. 1",
-        n: "liste de asociați, recall imediat",
+        n: "36 de studenți, 6 liste",
         result: "Cuvântul neprezentat a fost reprodus cu probabilitatea 0,40. Cuvintele studiate, 0,65.",
         status: "ține",
       },
       {
         cite: "Roediger & McDermott, 1995, exp. 2",
-        n: "set lărgit de liste",
+        n: "30 de studenți, 16 liste",
         result: "Recall fals 0,55. La recunoaștere, alarma pe momeală a stat lângă răspunsul corect.",
         status: "ține",
       },
@@ -274,7 +274,7 @@ export const part9: Entry[] = [
       },
       {
         cite: "Yoo et al., Nat. Neurosci., 2007",
-        n: "o noapte de privare, înainte de învățare",
+        n: "nu e un experiment cu N citit aici. o noapte de privare, înainte de învățare",
         result: "Encodarea hipocampică și reținerea ulterioară scad. Somnul dinainte contează, nu doar cel de după.",
         status: "ține",
       },
@@ -311,7 +311,7 @@ export const part9: Entry[] = [
       },
       {
         cite: "Corecția și schimbul din PNAS, 2016–2017",
-        n: "extrapolare revizuită",
+        n: "nu e un experiment cu N citit aici. extrapolare revizuită",
         result:
           "Nu 40.000 de studii automat moarte. Ordinul citat după corecție este circa 3.500 pentru practica vizată. 70% e vârful, nu rata fiecărui articol.",
         status: "contestat",
@@ -409,7 +409,7 @@ export const part9: Entry[] = [
       },
       {
         cite: "Critica prin regresie spre medie, 2002",
-        n: "reevaluare statistică",
+        n: "nu e un experiment cu N citit aici. reevaluare statistică",
         result:
           "Același desen poate ieși din regresie și din „mai bun decât media”, fără un deficit metacognitiv special. Teza mecanismului rămâne deschisă.",
         status: "contestat",
@@ -581,7 +581,7 @@ export const part9: Entry[] = [
       },
       {
         cite: "Aceeași lucrare, descompunerea distribuirii",
-        n: "model pe titluri",
+        n: "nu e un experiment cu N citit aici. model pe titluri",
         result: "Neatenție 51,2%, confuzie 33,1%, preferință pentru conținutul fals 15,8%.",
         status: "ține",
       },

@@ -33,7 +33,7 @@ export const researchById: Record<string, Protocol[]> = {
   "recompensa-variabila": [
     {
       cite: "Ferster & Skinner, Schedules of Reinforcement, 1957",
-      n: "programe de laborator, porumbei și șobolani",
+      n: "nu e un experiment cu N citit aici. programe de laborator, porumbei și șobolani",
       result: "Raportul variabil rezistă la extincție mai bine decât recompensa de fiecare dată. Cât din timpul pe telefon e pur acest program nu e măsurat ca un singur procent.",
       status: "ține",
     },
@@ -41,7 +41,7 @@ export const researchById: Record<string, Protocol[]> = {
   "wanting-liking": [
     {
       cite: "Berridge & Robinson, wanting fără liking",
-      n: "modele animale; la om, craving și plăcere se despart clinic",
+      n: "nu e un experiment cu N citit aici. modele animale; la om, craving și plăcere se despart clinic",
       result: "Dopamina crește apăsarea, nu reacția facială de plăcere. Dorința poate urca în timp ce plăcerea scade.",
       status: "ține",
     },
@@ -170,7 +170,7 @@ export const researchById: Record<string, Protocol[]> = {
   "fundamente-morale": [
     {
       cite: "Haidt, Koller & Dias, dumbfounding; Moral Foundations Questionnaire",
-      n: "demonstrații și chestionar, nu un efect cu un singur d",
+      n: "nu e un experiment cu N citit aici. demonstrații și chestionar, nu un efect cu un singur d",
       result: "Condamnare imediată, apoi incapacitate de a explica, pe scenarii inofensive dar dezgustătoare. Diferențele de grup pe chestionar s-au replicat parțial și au fost criticate structural.",
       status: "mic",
     },
@@ -210,7 +210,7 @@ export const researchById: Record<string, Protocol[]> = {
   "influenta-continua": [
     {
       cite: "Johnson & Seifert, 1994; sinteze Lewandowsky",
-      n: "corecturi care lasă o gaură cauzală",
+      n: "nu e un experiment cu N citit aici. corecturi care lasă o gaură cauzală",
       result: "Retragerea faptului nu șterge influența dacă nu pui o cauză alternativă. Repetiția corecturii ajută mai puțin decât o poveste de înlocuire.",
       status: "ține",
     },
@@ -218,7 +218,7 @@ export const researchById: Record<string, Protocol[]> = {
   "expunere-mera": [
     {
       cite: "Zajonc, 1968, și replicările de simplă expunere",
-      n: "efecte mici spre moderate, mai tari la stimuli slabi la început",
+      n: "nu e un experiment cu N citit aici. efecte mici spre moderate, mai tari la stimuli slabi la început",
       result: "Repetiția crește plăcerea față de un stimul neutru. Nu transformă un dușman în prieten prin simpla apariție.",
       status: "ține",
     },
@@ -250,7 +250,7 @@ export const researchById: Record<string, Protocol[]> = {
   "arhitectura-alegerii": [
     {
       cite: "Thaler & Sunstein; meta-analize de nudge",
-      n: "implicitul la pensii și la donarea de organe, plus meta-analize",
+      n: "nu e un experiment cu N citit aici. implicitul la pensii și la donarea de organe, plus meta-analize",
       result: "Implicitul schimbă participarea mult când ieșirea rămâne deschisă. Efectele medii sunt reale și adesea mici, mai mari pentru implicite decât pentru predici. Succesurile se publică mai des.",
       status: "ține",
     },
@@ -258,7 +258,7 @@ export const researchById: Record<string, Protocol[]> = {
   streak: [
     {
       cite: "Nu există un experiment doctoral pe flacăra de pe ecran",
-      n: "mecanism împrumutat: aversiunea la pierdere",
+      n: "nu e un experiment cu N citit aici. mecanism împrumutat: aversiunea la pierdere",
       result: "Pierderea seriei doare prin pierdere, nu printr-o lege proprie a numărului. Cifra poate înlocui obiceiul pe care îl măsura.",
       status: "mic",
     },
@@ -290,7 +290,7 @@ export const researchById: Record<string, Protocol[]> = {
   reactanta: [
     {
       cite: "Brehm, A Theory of Psychological Reactance, 1966",
-      n: "replicată în sănătate și în persuasiune, fără un singur d canonic",
+      n: "nu e un experiment cu N citit aici. replicată în sănătate și în persuasiune, fără un singur d canonic",
       result: "O libertate importantă, luată pe un ton care controlează, crește dorința pentru lucrul interzis. Limita explicată și aleasă produce mai puțină reactanță.",
       status: "ține",
     },
@@ -298,7 +298,7 @@ export const researchById: Record<string, Protocol[]> = {
   "transport-narativ": [
     {
       cite: "Green & Brock, 2000, și studiile de educație prin divertisment",
-      n: "scale de transport, nu un singur procent de convertire",
+      n: "nu e un experiment cu N citit aici. scale de transport, nu un singur procent de convertire",
       result: "Transportul prezice schimbarea de atitudine independent de cât de plăcută a fost povestea. O ficțiune părtinitoare poate muta o normă la fel de bine ca una cinstită.",
       status: "ține",
     },
@@ -306,7 +306,7 @@ export const researchById: Record<string, Protocol[]> = {
   "ruta-periferica": [
     {
       cite: "Petty & Cacioppo, Communication and Persuasion, 1986",
-      n: "cadrul cel mai testat în persuasiune",
+      n: "nu e un experiment cu N citit aici. cadrul cel mai testat în persuasiune",
       result: "Când subiectul te privește și ai timp, argumentul contează. Când nu, câștigă indiciul: sursă, lungime, număr. Cadrul nu spune că argumentul bun e inutil.",
       status: "ține",
     },
@@ -314,7 +314,7 @@ export const researchById: Record<string, Protocol[]> = {
   inoculare: [
     {
       cite: "McGuire, anii 1960; jocurile de prebunking",
-      n: "efecte mici-moderate pe recunoașterea tehnicii",
+      n: "nu e un experiment cu N citit aici. efecte mici-moderate pe recunoașterea tehnicii",
       result: "Amenințarea slabă plus refutația reduc prinderea unui atac ulterior. Efectul se stinge dacă nu e repetat. Nu e imunitate și nu mută o identitate.",
       status: "ține",
     },
@@ -824,7 +824,7 @@ export const researchById: Record<string, Protocol[]> = {
   unitate: [
     {
       cite: "Cialdini, Pre-Suasion, 2016",
-      n: "principiu adăugat, dovezi mai subțiri decât la reciprocitate",
+      n: "nu e un experiment cu N citit aici. principiu adăugat, dovezi mai subțiri decât la reciprocitate",
       result:
         "Unitatea spune «de-al meu», nu doar «ca mine». Cialdini a adunat studii de identitate comună. Nu am un singur N de teren, verificat aici, care să stea lângă reciprocitate. Nu inventez procentul.",
       status: "mic",
@@ -968,7 +968,7 @@ export const researchById: Record<string, Protocol[]> = {
   prebunking: [
     {
       cite: "van der Linden și colegii, prebunking",
-      n: "jocuri și clipuri scurte pe tehnici, nu pe o minciună anume",
+      n: "nu e un experiment cu N citit aici. jocuri și clipuri scurte pe tehnici, nu pe o minciună anume",
       result: "Recunoașterea tehnicii (emoție, polarizare, fals expert) ține zile sau săptămâni în studii. Nu oprește un om deja hotărât.",
       status: "ține",
     },

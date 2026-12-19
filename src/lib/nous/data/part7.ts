@@ -51,7 +51,7 @@ export const part7: Entry[] = [
       },
       {
         cite: "LeDoux, Psychology Today, 2015",
-        n: "retragere conceptuală",
+        n: "nu e un experiment cu N citit aici. retragere conceptuală",
         result: "Activitatea amigdalei nu înseamnă că frica este simțită. Circuitul defensiv și sentimentul nu sunt același sistem.",
         status: "ține",
       },
@@ -80,19 +80,19 @@ export const part7: Entry[] = [
     protocols: [
       {
         cite: "LeDoux, PNAS, 2014",
-        n: "sinteză de circuit",
+        n: "nu e un experiment cu N citit aici. sinteză de circuit",
         result: "„Fear conditioning” amestecă un sentiment cu un răspuns defensiv neconștient. Amigdala nu e semnătura fricii simțite.",
         status: "ține",
       },
       {
         cite: "Pessoa & Adolphs, Nat. Rev. Neurosci., 2010",
-        n: "review",
+        n: "nu e un experiment cu N citit aici. review",
         result: "La primate, evaluarea semnificației biologice nu stă pe o singură cale subcorticală.",
         status: "ține",
       },
       {
         cite: "Fanselow & Pennington, 2018",
-        n: "critică",
+        n: "nu e un experiment cu N citit aici. critică",
         result: "Tăierea în două sisteme îngreunează cercetarea acolo unde animalul nu poate raporta sentimentul.",
         status: "contestat",
       },
@@ -284,7 +284,7 @@ export const part7: Entry[] = [
       },
       {
         cite: "Le Texier, American Psychologist, 2019",
-        n: "arhivă",
+        n: "nu e un experiment cu N citit aici. arhivă",
         result: "Indicații către gardieni, cerere experimentală, concluzii care nu erau lăsate să iasă din date.",
         status: "contestat",
       },
@@ -389,7 +389,7 @@ export const part7: Entry[] = [
       },
       {
         cite: "Maltz, Psycho-Cybernetics, 1960",
-        n: "nicio probă",
+        n: "nu e un experiment cu N citit aici. nicio probă",
         result: "21 de zile, din observații de chirurgie plastică. Nu este un rezultat.",
         status: "mort",
       },
@@ -453,7 +453,7 @@ export const part7: Entry[] = [
     protocols: [
       {
         cite: "Pashler, McDaniel, Rohrer, Bjork, 2008",
-        n: "review",
+        n: "nu e un experiment cu N citit aici. review",
         result: "Nu există dovadă adecvată pentru predarea după stilul de învățare declarat.",
         status: "mort",
       },
@@ -471,7 +471,7 @@ export const part7: Entry[] = [
       },
       {
         cite: "Nielsen et al., PLOS One, 2013",
-        n: "conectivitate în repaus",
+        n: "nu e un experiment cu N citit aici. conectivitate în repaus",
         result: "Nu există oameni de emisferă stângă și dreaptă în date.",
         status: "mort",
       },
@@ -483,7 +483,7 @@ export const part7: Entry[] = [
     title: "Bătrânii care nu au încetinit mersul",
     kicker: "Bargh, 1996 · Doyen, 2012",
     summary:
-      "Cuvinte legate de bătrânețe, pe furiș, ar fi încetinit mersul spre lift. Efectul a devenit simbolul primingului social. Când experimentatorul nu știa ce condiție rulează, efectul a căzut.",
+      "Când cronometrul nu știa ipoteza, cuvintele despre bătrânețe nu au încetinit mersul: 6,27 secunde față de 6,39, la 120 de oameni. Efectul a apărut doar când experimentatorul se aștepta la el, și s-a inversat când se aștepta la contrariu.",
     mechanism:
       "Doyen și colegii au arătat că așteptarea celui care măsoară poate produce diferența. Nu cuvintele. Criza primingului social nu spune că nicio pregătire perceptivă nu există. Spune că efectele mari, spectaculoase, nemăsurate orb, nu sunt de crezut.",
     substrate:
@@ -500,7 +500,7 @@ export const part7: Entry[] = [
     protocols: [
       {
         cite: "Bargh, Chen & Burrows, 1996",
-        n: "studiu clasic, neorb",
+        n: "nu e un experiment cu N citit aici. studiu clasic, neorb",
         result: "Cuvinte despre bătrânețe, mers mai lent. A devenit manual.",
         status: "mort",
       },
@@ -622,13 +622,13 @@ export const part7: Entry[] = [
     protocols: [
       {
         cite: "Wason, 1966, patru cărți",
-        n: "proba clasică",
+        n: "nu e un experiment cu N citit aici. proba clasică",
         result: "Circa 10% aleg A și 3. Majoritatea alege A și 2, adică confirmarea.",
         status: "ține",
       },
       {
         cite: "Wason, 1960, 2-4-6",
-        n: "proba de inducție",
+        n: "nu e un experiment cu N citit aici. proba de inducție",
         result: "Oamenii propun exemple care se potrivesc. Regula mai largă rămâne nevăzută.",
         status: "ține",
       },
@@ -657,13 +657,13 @@ export const part7: Entry[] = [
     protocols: [
       {
         cite: "Schultz, Dayan, Montague, Science, 1997",
-        n: "înregistrări pe neuron",
+        n: "nu e un experiment cu N citit aici. înregistrări pe neuron",
         result: "Fazic: plus când recompensa depășește predicția, minus când o ratează. Semnalul se mută pe predictor.",
         status: "ține",
       },
       {
         cite: "Berridge & Robinson",
-        n: "leziuni și farmacologie",
+        n: "nu e un experiment cu N citit aici. leziuni și farmacologie",
         result: "Dopamina poate fi scoasă și plăcerea facială rămâne. Urmărirea cade. Wanting ≠ liking.",
         status: "ține",
       },
@@ -692,7 +692,7 @@ export const part7: Entry[] = [
     protocols: [
       {
         cite: "Arnsten, Nat. Rev. Neurosci., 2009",
-        n: "sinteză de fiziologie",
+        n: "nu e un experiment cu N citit aici. sinteză de fiziologie",
         result: "Stresul acut scoate prefrontalul din modul de lucru prin catecolamine și canale HCN. Amigdala și obiceiul rămân online.",
         status: "ține",
       },

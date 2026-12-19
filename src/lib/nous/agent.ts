@@ -1132,6 +1132,12 @@ function resolveTopic(topic: string): Entry | undefined {
     tokens.some((token) => entry.tags.some((tag) => fold(tag).split(/[^a-z0-9]+/).includes(token))),
   );
   if (tagged.length === 1) return tagged[0];
+  if (tagged.length > 1) {
+    const counted = tagged.filter((entry) =>
+      entry.protocols?.some((item) => hasCountedN(item.n) && /\d/.test(item.n)),
+    );
+    if (counted.length === 1) return counted[0];
+  }
   const law = laws.find((item) =>
     item.keys.some((key) => {
       const foldedKey = fold(key);

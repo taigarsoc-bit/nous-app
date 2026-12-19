@@ -220,7 +220,7 @@ export const part14: Entry[] = [
     protocols: [
       {
         cite: "Moscovici & Zavalloni, 1969; Isenberg, 1986",
-        n: "discuții de grup cu o înclinație inițială",
+        n: "nu e un experiment cu N citit aici. discuții de grup cu o înclinație inițială",
         result: "Media de după stă mai departe în direcția de dinainte, nu la mijloc. Mărimea depinde de cât de clară era înclinația.",
         status: "ține",
       },

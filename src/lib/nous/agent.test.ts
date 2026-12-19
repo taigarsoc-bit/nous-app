@@ -197,6 +197,16 @@ describe("creierul", () => {
     assert.doesNotMatch(wason.reply, /Lord/);
     const said = readTurn("ce zice tajfel");
     assert.doesNotMatch(said.reply, /„ce zice tajfel”/);
+    const face = readTurn("ce e kuleshov");
+    assert.match(face.reply, /28/);
+    const lure = readTurn("ce e drm");
+    assert.match(lure.reply, /36/);
+    const miss = readTurn("ce e clark");
+    assert.doesNotMatch(miss.reply, /Creierul care prezice/);
+    assert.match(miss.reply, /40/);
+    const prime = readTurn("ce e priming");
+    assert.match(prime.reply, /6,27/);
+    assert.doesNotMatch(prime.reply, /ar fi încetinit/);
     const sunk = readTurn("ce e costul scufundat");
     assert.match(sunk.reply, /Arkes/);
     assert.doesNotMatch(sunk.reply, /Reziduul/);

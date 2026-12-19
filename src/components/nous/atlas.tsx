@@ -104,8 +104,8 @@ export function Atlas() {
               href={`?view=atlas&id=${entry.id}`}
               className="block rounded-lg border border-line bg-surface px-4 py-3 text-left"
             >
-              <span className="flex items-baseline justify-between gap-3">
-                <span className="font-mono text-xs text-subtle">
+              <span className="flex items-start justify-between gap-3">
+                <span className="min-w-0 font-mono text-xs text-subtle">
                   {domainLabel[entry.domain]} · {entry.kicker}
                 </span>
                 <span className="shrink-0 font-mono text-xs text-accent">
@@ -114,7 +114,11 @@ export function Atlas() {
               </span>
               <span className="mt-1 block text-base text-fg">{entry.title}</span>
               <span className="mt-1 block text-sm text-muted">{entry.summary.split(/(?<=[.!?])\s/)[0]}</span>
-              {protocol && <span className="mt-2 block font-mono text-xs text-subtle">{protocol.n}</span>}
+              {protocol && (
+                <span className="mt-2 line-clamp-2 block font-mono text-xs text-subtle">
+                  {counted ? protocol.n : protocol.result}
+                </span>
+              )}
             </a>
           );
         })}
