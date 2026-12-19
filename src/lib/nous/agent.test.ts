@@ -188,6 +188,21 @@ describe("creierul", () => {
     const repeat = readTurn("ce e adevărul prin repetare");
     assert.match(repeat.reply, /4,35/);
     assert.match(repeat.reply, /4,74/);
+    const libet = readTurn("ce e libet");
+    assert.match(libet.reply, /350/);
+    assert.match(libet.reply, /5 oameni/);
+    assert.doesNotMatch(libet.reply, /Meniul este deja/);
+    const wason = readTurn("ce e wason");
+    assert.match(wason.reply, /Cartea care/);
+    assert.doesNotMatch(wason.reply, /Lord/);
+    const said = readTurn("ce zice tajfel");
+    assert.doesNotMatch(said.reply, /„ce zice tajfel”/);
+    const sunk = readTurn("ce e costul scufundat");
+    assert.match(sunk.reply, /Arkes/);
+    assert.doesNotMatch(sunk.reply, /Reziduul/);
+    const dollar = readTurn("ce e disonanța cognitivă");
+    assert.match(dollar.reply, /1,35/);
+    assert.match(dollar.reply, /\-0,05|−0,05/);
   });
 
   it("fiecare lentilă care prinde are un protocol", () => {

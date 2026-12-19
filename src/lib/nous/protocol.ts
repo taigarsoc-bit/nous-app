@@ -7,7 +7,7 @@ function fold(value: string) {
 
 export function hasCountedN(n: string) {
   const text = fold(n);
-  return !/(nu e un studiu|nu e un experiment|nu un experiment|nu un singur n|nu un singur esantion|recenzie, nu|eseu, nu|manual de meserie|istorie, nu|istorie de meserie|analogie, nu|interviuri cu|instrument clinic|cadru de design|cadru matematic|cadru teoretic|cadru, nu|nu e in dosar)/.test(
+  return !/(nu e un studiu|nu e un experiment|nu un experiment|nu un singur n|nu un singur esantion|nu un esantion de oameni|nu o populatie|nu un singur experiment|nu un singur laborator|nu un singur d|fara un procent unic|recenzie, nu|eseu, nu|manual de meserie|istorie, nu|istorie de meserie|analogie, nu|interviuri cu|instrument clinic|cadru de design|cadru matematic|cadru teoretic|cadru, nu|nu e in dosar)/.test(
     text,
   );
 }

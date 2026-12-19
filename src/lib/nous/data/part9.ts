@@ -403,8 +403,8 @@ export const part9: Entry[] = [
     protocols: [
       {
         cite: "Kruger & Dunning, JPSP, 1999",
-        n: "patru studii, umor, gramatică, logică",
-        result: "Cvartila de jos: în jur de percentila 12 la test, estimare în jur de percentila 62.",
+        n: "65, 45, 84 și 140 de studenți, în patru studii",
+        result: "Rezumatul pe cele patru studii: coada de jos era la percentila 12 și s-a estimat la 62. La umor, N=65, aceeași coadă (16 oameni) s-a estimat la 58. La logică, N=45, scorul estimat a fost 62.",
         status: "ține",
       },
       {

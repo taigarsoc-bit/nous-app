@@ -666,16 +666,22 @@ function findingFor(message: string, findings: Finding[]) {
 function explain(hit: Finding) {
   const bare = fold(hit.quote);
   const quote =
-    !hit.quote || bare === fold(hit.entry.title) || /^(ce e|ce este|explica|cine e)\b/.test(bare)
+    !hit.quote ||
+    bare === fold(hit.entry.title) ||
+    /^(ce e|ce este|explica|cine e|ce zice|de ce|limita)\b/.test(bare)
       ? ""
       : `„${clip(hit.quote, 160)}”`;
+  const proof = firstLine(hit.entry.evidence);
+  const study = studyLine(hit.entry);
+  const digits = proof.match(/\d[\d.,]*/g) ?? [];
+  const repeats = digits.length > 0 && digits.every((digit) => study.includes(digit));
   return [
     hit.entry.title,
     quote,
     voiceOf(hit.agent, hit.entry),
-    studyLine(hit.entry),
+    study,
     `Mecanism: ${firstLine(hit.entry.mechanism)}`,
-    `Dovadă: ${firstLine(hit.entry.evidence)}`,
+    repeats ? "" : `Dovadă: ${proof}`,
     `Limită: ${firstLine(hit.entry.limits)}`,
     `Apărare: ${firstLine(hit.entry.design)}`,
     `Refuz: ${firstLine(hit.entry.refuse)}`,
@@ -1101,6 +1107,40 @@ function atlasExtras(body: string, taken: Set<string>): Finding[] {
     }));
 }
 
+function askTopic(text: string) {
+  const folded = fold(text).replace(/[?!.]+$/g, "").trim();
+  if (folded.length > 120) return "";
+  return folded.match(/^(?:ce e|ce este|cine e|cine este|ce zice|ce face|explica|de ce|limita|protocolul|studiul)\s+(.+)$/)?.[1]?.trim() ?? "";
+}
+
+function resolveTopic(topic: string): Entry | undefined {
+  const titled = entryNamed(`ce e ${topic}`);
+  if (titled) return titled;
+  const tokens = topic.split(/[^a-z0-9]+/).filter((word) => word.length >= 4);
+  if (tokens.length === 0) return undefined;
+  const idHits = entries.filter((entry) => {
+    const parts = fold(entry.id).split("-");
+    return tokens.some((token) => parts.includes(token));
+  });
+  if (idHits.length === 1) return idHits[0];
+  const primary = idHits.filter((entry) => {
+    const id = fold(entry.id);
+    return tokens.some((token) => id === token || id === `protocol-${token}` || id.endsWith(`-${token}`));
+  });
+  if (primary.length === 1) return primary[0];
+  const tagged = entries.filter((entry) =>
+    tokens.some((token) => entry.tags.some((tag) => fold(tag).split(/[^a-z0-9]+/).includes(token))),
+  );
+  if (tagged.length === 1) return tagged[0];
+  const law = laws.find((item) =>
+    item.keys.some((key) => {
+      const foldedKey = fold(key);
+      return foldedKey === topic || topic.includes(foldedKey) || tokens.includes(foldedKey);
+    }),
+  );
+  return law ? entryById.get(law.id) : undefined;
+}
+
 function entryNamed(text: string): Entry | undefined {
   const folded = fold(text);
   if (folded.length > 120) return undefined;
@@ -1126,7 +1166,10 @@ function entryNamed(text: string): Entry | undefined {
 export function readTurn(raw: string, previous = ""): { reply: string; speech: string; task: string; findings: Finding[] } {
   const text = raw.trim();
   if (!text) return { reply: "Scrie o întrebare sau un text.", speech: "", task: "", findings: [] };
+  const topic = askTopic(text);
+  const namedEntry = topic ? resolveTopic(topic) : undefined;
   const follow =
+    !namedEntry &&
     previous.trim().length > 40 &&
     text.length < 90 &&
     /^(de ce|explica|mai scurt|scoate|textul final|limita|ce scot|aparare|cum ma apar)/.test(fold(text));
@@ -1134,6 +1177,23 @@ export function readTurn(raw: string, previous = ""): { reply: string; speech: s
     const reading = consult("", previous);
     const findings = reading.kind === "answer" || reading.kind === "guard" ? reading.findings : [];
     return { reply: replyTo("", previous, text, findings), speech: previous, task: text, findings };
+  }
+  if (namedEntry) {
+    const hit: Finding = { entry: namedEntry, quote: namedEntry.title, agent: namedEntry.title, lens: lensFor(namedEntry) };
+    if (/^limita\b/.test(fold(text))) {
+      const protocol = leadProtocol(namedEntry.protocols);
+      return {
+        reply: [
+          namedEntry.title,
+          `Limită: ${namedEntry.limits}`,
+          protocol ? `Protocol: ${protocol.cite} — ${statusLabel[protocol.status]}. ${protocol.result}` : `Dovadă: ${namedEntry.evidence}`,
+        ].join("\n\n"),
+        speech: "",
+        task: text,
+        findings: [hit],
+      };
+    }
+    return { reply: explain(hit), speech: "", task: text, findings: [hit] };
   }
   const job = splitJob(text);
   const questionOnly = !job.draft && isQuestion(text) && sentencesOf(text).length <= 2 && text.length < 500;

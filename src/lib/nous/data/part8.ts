@@ -236,9 +236,9 @@ export const part8: Entry[] = [
     protocols: [
       {
         cite: "Arkes & Blumer, OBHDP, 1985",
-        n: "cost scufundat, nu video",
+        n: "nu e un experiment cu N citit aici",
         status: "ține",
-        result: "Banii deja cheltuiți cresc continuarea, deși nu se mai întorc.",
+        result: "Banii deja cheltuiți cresc continuarea, deși nu se mai întorc. Mărimea exactă nu e în dosarul ăsta.",
       },
       {
         cite: "Aplicarea la „încă un clip”",

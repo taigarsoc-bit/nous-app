@@ -407,7 +407,7 @@ export const part7: Entry[] = [
     substrate:
       "EEG, zona motorie suplimentară, mișcare de deget. Raportul verbal al „intenției” este el însuși o sarcină, întârziată și reconstruită.",
     evidence:
-      "Decalajul clasic este de ordinul a câteva sute de milisecunde între rampă și relatare, și mai scurt între relatare și mișcare. Nu este o fereastră în care altcineva îți trăiește viața.",
+      "Libet și colegii, Brain, 1983: 5 oameni, cel puțin 6 ședințe. La mișcările fără plan, rampa a precedat relatarea intenției cu circa 350 ms în medie, minimum circa 150 ms. Nu e o fereastră în care altcineva îți trăiește viața.",
     signature: "„Liberul arbitru a murit în 1983”, pus lângă un algoritm de feed.",
     recognize: "Dacă sarcina nu are miză, nu exporta concluzia la o miză.",
     design: "Atacă meniul, nu metafizica. Omul poate fi autorul gestului și totuși să nu fi văzut raftul.",
@@ -418,13 +418,13 @@ export const part7: Entry[] = [
     protocols: [
       {
         cite: "Libet et al., Brain, 1983",
-        n: "mișcări de deget, EEG",
-        result: "Rampa începe înaintea relatării conștiente a intenției. Sarcina nu are miză.",
+        n: "5 oameni, cel puțin 6 ședințe, mișcări de deget",
+        result: "La seriile fără plan, rampa a precedat relatarea intenției cu circa 350 ms în medie și minimum circa 150 ms. Sarcina nu are miză.",
         status: "contestat",
       },
       {
         cite: "Schurger et al., 2012",
-        n: "model de acumulare",
+        n: "nu e un experiment cu N citit aici",
         result: "Rampa poate fi zgomot care trece un prag. Nu e o decizie inconștientă citită în avans.",
         status: "ține",
       },
@@ -489,7 +489,7 @@ export const part7: Entry[] = [
     substrate:
       "Cronometrare de mers pe hol. Variabila ascunsă era cunoașterea ipotezei de către cel cu cronometrul.",
     evidence:
-      "Bargh, Chen și Burrows, 1996, Journal of Personality and Social Psychology. Doyen și colegii, PLOS One, 2012, replicare cu și fără orbire.",
+      "Doyen și colegii, PLOS One, 2012. Experimentul 1: 120 de studenți, cronometru cu infraroșu. Primul grup a parcurs holul în 6,27 secunde, al doilea în 6,39. Fără așteptarea experimentatorului, diferența nu a apărut. Experimentul 2: 50 de oameni. Efectul a apărut doar când experimentatorul se aștepta la el, și s-a inversat când se aștepta la contrariu.",
     signature: "„Creierul face X doar dacă citește cuvântul Y”, dintr-un studiu cu N mic și fără orbire.",
     recognize: "Cere dacă cel care măsoară știa rezultatul dorit.",
     design: "Orbește măsurarea. Publică și nulul. Un efect care trăiește doar în laboratorul inventatorului nu e un mecanism.",
@@ -506,8 +506,8 @@ export const part7: Entry[] = [
       },
       {
         cite: "Doyen et al., PLOS One, 2012",
-        n: "replicare cu orbire",
-        result: "Fără așteptarea experimentatorului, efectul nu apare. Cu așteptare, apare.",
+        n: "120 în experimentul orb; 50 când așteptarea a fost manipulată",
+        result: "Orb, timpii au fost 6,27 și 6,39 secunde. Cu așteptarea că vor merge mai încet, diferența a apărut. Cu așteptarea contrară, s-a inversat.",
         status: "ține",
       },
     ],
@@ -582,7 +582,7 @@ export const part7: Entry[] = [
     substrate:
       "Nu e un circuit numit disonanță. Conflictul se vede în cingulat când oamenii sunt puși să susțină ce nu cred, în studiile ulterioare. Aici proba este comportamentală.",
     evidence:
-      "Journal of Abnormal and Social Psychology, 1959. Direcția, plată mică duce la mai multă schimbare de atitudine decât plata mare, este rezultatul clasic. Mărimile exacte variază în replici.",
+      "Festinger și Carlsmith, Journal of Abnormal and Social Psychology, 1959. 20 de oameni în fiecare condiție. Pe scala de la −5 la +5, sarcina a luat −0,45 fără minciună, +1,35 după un dolar și −0,05 după 20 de dolari.",
     signature: "Un angajament public mic, apoi entuziasm crescut pentru ce ai făcut.",
     recognize: "Dacă lauda crește după ce ieșirea s-a închis și plata a fost simbolică, s-a închis disonanța.",
     design: "Nu cere unui om să-și laude propria capcană pe gratis. Dacă vrei o părere, plătește-i independența, nu rolul.",
@@ -593,8 +593,8 @@ export const part7: Entry[] = [
     protocols: [
       {
         cite: "Festinger & Carlsmith, 1959",
-        n: "sarcină plicticoasă, două plăti",
-        result: "1 dolar a produs o evaluare mai favorabilă decât 20. Justificarea externă mare a protejat atitudinea inițială.",
+        n: "20 de oameni în fiecare condiție",
+        result: "Plăcerea sarcinii: −0,45 în control, +1,35 după un dolar, −0,05 după 20 de dolari. Justificarea mare a protejat atitudinea.",
         status: "ține",
       },
     ],

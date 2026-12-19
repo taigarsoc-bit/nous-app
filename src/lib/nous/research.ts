@@ -73,8 +73,8 @@ export const researchById: Record<string, Protocol[]> = {
   disonanta: [
     {
       cite: "Festinger & Carlsmith, J. Abnorm. Soc. Psychol., 1959",
-      n: "trei condiții: control, 1 dolar, 20 de dolari",
-      result: "Plata de 1 dolar a mutat atitudinea față de sarcina plicticoasă mai tare decât 20 de dolari. Suma mare justifică minciuna. Suma mică nu, așa că se schimbă părerea.",
+      n: "20 de oameni în fiecare condiție, pe o scală de la −5 la +5",
+      result: "Sarcina a fost notată −0,45 fără minciună, +1,35 după un dolar și −0,05 după 20 de dolari. Plata mare a justificat vorba. Plata mică a mutat părerea.",
       status: "ține",
     },
   ],

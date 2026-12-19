@@ -168,7 +168,7 @@ export const part2: Entry[] = [
     substrate:
       "Conflictul seamănă cu semnalul din cingulat, urmat de o reevaluare care liniștește tensiunea. Harta pe creier e mai puțin solidă decât efectul comportamental.",
     evidence:
-      "Festinger și Carlsmith, 1959: plata mică pentru o minciună mută atitudinea, plata mare o justifică. Brehm, 1956: alegerea schimbă notele.",
+      "Festinger și Carlsmith, 1959: 20 de oameni în fiecare condiție. Plăcerea sarcinii, de la −5 la +5, a fost −0,45 în control, +1,35 după un dolar și −0,05 după 20 de dolari. Brehm, 1956, e alt protocol: alegerea schimbă notele.",
     signature: "Entuziasmul pentru o decizie proastă crește exact după ce ieșirea s-a închis.",
     recognize: "Dacă lauda crește după ireversibilitate, s-a închis disonanța, nu s-a descoperit valoarea.",
     design: "Ține deciziile reversibile cât timp înveți. Reversibilitatea reduce nevoia de a te minți că ai ales perfect.",

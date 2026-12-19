@@ -37,6 +37,7 @@ export function Dossier({
   const toggleSaved = useNous((state) => state.toggleSaved);
   const addNote = useNous((state) => state.addNote);
   const [note, setNote] = useState("");
+  const [noted, setNoted] = useState(false);
   if (!entry) {
     return (
       <Panel>
@@ -121,7 +122,10 @@ export function Dossier({
         <Kicker>Notă proprie</Kicker>
         <textarea
           value={note}
-          onChange={(event) => setNote(event.target.value)}
+          onChange={(event) => {
+            setNote(event.target.value);
+            setNoted(false);
+          }}
           rows={3}
           placeholder="Ce vrei să ții minte din fișa asta"
           className="mt-3 w-full resize-none rounded-sm border border-line bg-bg px-3 py-3 text-sm text-fg outline-none placeholder:text-subtle"
@@ -133,10 +137,12 @@ export function Dossier({
           onClick={() => {
             addNote(note, entry.id);
             setNote("");
+            setNoted(true);
           }}
         >
           Salvează nota
         </Btn>
+        {noted && <p className="mt-2 text-sm text-muted">Nota e în caiet, pe aparatul ăsta.</p>}
       </Panel>
     </article>
   );
