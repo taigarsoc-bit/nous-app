@@ -273,6 +273,9 @@ describe("creierul", () => {
     const jam = readTurn("ce e gem");
     assert.match(jam.reply, /5.036|5036/);
     assert.match(jam.reply, /0,02/);
+    const missing = readTurn("ce e halo");
+    assert.match(missing.reply, /Nu e în atlas/);
+    assert.doesNotMatch(missing.reply, /Spune-mi fraza/);
     const said = readTurn("ce zice tajfel");
     assert.doesNotMatch(said.reply, /„ce zice tajfel”/);
     const face = readTurn("ce e kuleshov");

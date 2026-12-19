@@ -1377,6 +1377,14 @@ export function readTurn(raw: string, previous = ""): { reply: string; speech: s
     return { reply: holdAnswer(), speech, task: task || text, findings };
   }
   if (reading.kind === "guard") return { reply: reading.text, speech, task, findings };
+  if (topic && findings.length === 0) {
+    return {
+      reply: `Nu e în atlas: ${topic}. Scrie numele studiului sau un cuvânt din titlul fișei.`,
+      speech: "",
+      task: text,
+      findings: [],
+    };
+  }
   if (task) return { reply: replyTo("", speech, task, findings), speech, task, findings };
   if (reading.kind === "answer") return { reply: talk(findings, ""), speech, task, findings };
   if (reading.kind === "outside") return { reply: reading.text, speech, task, findings };
