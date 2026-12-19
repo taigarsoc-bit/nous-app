@@ -141,6 +141,16 @@ describe("creierul", () => {
     assert.doesNotMatch(said, /Te ține în clip/);
   });
 
+  it("o întrebare scurtă deschide fișa, iar «de ce» rămâne pe textul dinainte", () => {
+    const named = readTurn("ce e efectul spectatorului");
+    assert.match(named.reply, /Darley/);
+    assert.match(named.reply, /85/);
+    const speech = "Ultima șansă. Experții spun că toți vecinii au semnat deja împotriva lor. Dacă nu ești cu noi, pierzi tot.";
+    const follow = readTurn("de ce", speech);
+    assert.match(follow.reply, /Mecanism:/);
+    assert.equal(follow.speech, speech);
+  });
+
   it("fiecare lentilă care prinde are un protocol", () => {
     const reading = consult("", speech);
     assert.equal(reading.kind, "answer");

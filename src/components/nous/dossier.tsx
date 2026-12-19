@@ -71,6 +71,14 @@ export function Dossier({
           {saved.includes(entry.id) ? "Păstrat în caiet" : "Păstrează în caiet"}
         </Btn>
       </div>
+      {(!entry.protocols || entry.protocols.length === 0) && (
+        <Panel>
+          <Kicker>Protocol</Kicker>
+          <p className="nous-read mt-2 text-sm text-muted">
+            Fișa asta nu are încă un studiu cu N. Ce urmează e mecanism și limită, nu o cifră.
+          </p>
+        </Panel>
+      )}
       {entry.protocols && entry.protocols.length > 0 && (
         <div className="flex flex-col gap-2">
           <Kicker>Protocoale</Kicker>

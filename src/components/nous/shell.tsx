@@ -54,7 +54,7 @@ export function Shell({ search }: { search: NousSearch }) {
                 key={view}
                 href={`?view=${view}`}
                 className={`flex min-h-11 items-center rounded-sm px-2 text-sm ${
-                  search.view === view ? "text-accent" : "text-muted"
+                  search.view === view ? "bg-surface text-fg" : "text-muted"
                 }`}
               >
                 {labels[view]}

@@ -100,7 +100,9 @@ export function Atlas() {
                 <span className="font-mono text-xs text-subtle">
                   {domainLabel[entry.domain]} · {entry.kicker}
                 </span>
-                {protocol && <span className="shrink-0 font-mono text-xs text-accent">{statusLabel[protocol.status]}</span>}
+                <span className="shrink-0 font-mono text-xs text-accent">
+                  {protocol ? statusLabel[protocol.status] : "Fără N"}
+                </span>
               </span>
               <span className="mt-1 block text-base text-fg">{entry.title}</span>
               <span className="mt-1 block text-sm text-muted">{entry.summary.split(/(?<=[.!?])\s/)[0]}</span>

@@ -1,3 +1,4 @@
+import { getEntry } from "@/lib/nous/catalog";
 import type { LabId, NousSearch } from "@/lib/nous/types";
 import { CompareLab, MenuLab, NegativityLab, OutrageLab, VariableLab, ZeigarnikLab } from "@/components/nous/labs-feed";
 import { GapLab, KuleshovLab, OneMoreLab } from "@/components/nous/labs-gaze";
@@ -116,7 +117,50 @@ export function Labs({
       {lab === "kuleshov" && <KuleshovLab />}
       {lab === "gol" && <GapLab />}
       {lab === "inca-unul" && <OneMoreLab />}
+      <LabSource lab={lab} />
     </div>
+  );
+}
+
+const labEntry: Record<LabId, string> = {
+  ancorare: "ancorare",
+  incadrare: "protocol-asian",
+  pierdere: "aversiune-pierdere",
+  conformitate: "protocol-asch",
+  cascada: "praguri",
+  ignoranta: "ignoranta-pluralista",
+  stroop: "conflict-acc",
+  disonanta: "disonanta",
+  variabila: "recompensa-variabila",
+  zeigarnik: "zeigarnik",
+  negativitate: "negativitate",
+  meniu: "meniu-algoritmic",
+  comparatie: "comparatie-sociala",
+  indignare: "salienta",
+  kuleshov: "kuleshov",
+  gol: "gol-curiozitate",
+  "inca-unul": "inca-unul",
+};
+
+function LabSource({ lab }: { lab: LabId }) {
+  const entry = getEntry(labEntry[lab]);
+  if (!entry) return null;
+  const protocol = entry.protocols?.[0];
+  return (
+    <Panel>
+      <Kicker>Fișa din atlas</Kicker>
+      <a href={`?view=lab&id=${entry.id}`} className="mt-2 flex min-h-11 items-center text-base text-fg">
+        {entry.title}
+      </a>
+      <p className="nous-read mt-1 text-sm text-muted">{entry.limits}</p>
+      {protocol ? (
+        <p className="mt-2 font-mono text-xs text-subtle">
+          {protocol.cite} · {protocol.n}
+        </p>
+      ) : (
+        <p className="mt-2 text-sm text-muted">Fișa nu are încă un studiu cu N.</p>
+      )}
+    </Panel>
   );
 }
 

@@ -1093,9 +1093,40 @@ function atlasExtras(body: string, taken: Set<string>): Finding[] {
     }));
 }
 
-export function readTurn(raw: string): { reply: string; speech: string; task: string; findings: Finding[] } {
+function entryNamed(text: string): Entry | undefined {
+  const folded = fold(text);
+  if (folded.length > 120) return undefined;
+  let best: Entry | undefined;
+  let bestScore = 0;
+  for (const entry of entries) {
+    const title = fold(entry.title);
+    let score = 0;
+    if (title.length >= 8 && folded.includes(title)) score = 100 + title.length;
+    else {
+      const words = title.split(/[^a-z0-9]+/).filter((word) => word.length >= 7 && word !== "efectul" && word !== "protocol");
+      const hit = words.filter((word) => folded.includes(word)).length;
+      if (hit > 0 && (hit === words.length || words.length === 1)) score = hit * 10 + title.length;
+    }
+    if (score > bestScore) {
+      bestScore = score;
+      best = entry;
+    }
+  }
+  return best;
+}
+
+export function readTurn(raw: string, previous = ""): { reply: string; speech: string; task: string; findings: Finding[] } {
   const text = raw.trim();
   if (!text) return { reply: "Scrie o întrebare sau un text.", speech: "", task: "", findings: [] };
+  const follow =
+    previous.trim().length > 40 &&
+    text.length < 90 &&
+    /^(de ce|explica|mai scurt|scoate|textul final|limita|ce scot|aparare|cum ma apar)/.test(fold(text));
+  if (follow) {
+    const reading = consult("", previous);
+    const findings = reading.kind === "answer" || reading.kind === "guard" ? reading.findings : [];
+    return { reply: replyTo("", previous, text, findings), speech: previous, task: text, findings };
+  }
   const job = splitJob(text);
   const questionOnly = !job.draft && isQuestion(text) && sentencesOf(text).length <= 2 && text.length < 500;
   const speech = job.draft || (questionOnly ? "" : text);
@@ -1105,6 +1136,13 @@ export function readTurn(raw: string): { reply: string; speech: string; task: st
   }
   const reading = speech ? consult("", speech) : consult(task, "");
   const findings = reading.kind === "answer" || reading.kind === "guard" ? reading.findings : [];
+  if (questionOnly) {
+    const named = entryNamed(text);
+    if (named) {
+      const hit: Finding = { entry: named, quote: named.title, agent: named.title, lens: lensFor(named) };
+      return { reply: explain(hit), speech: "", task: text, findings: [hit] };
+    }
+  }
   if (isHoldAsk(text) || isHoldAsk(task) || isHoldAsk(speech)) {
     return { reply: holdAnswer(), speech, task: task || text, findings };
   }

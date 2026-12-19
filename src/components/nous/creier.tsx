@@ -86,7 +86,7 @@ export function Creier({ nodeId }: { initialQ?: string; initialText?: string; in
     const last = [...logRef.current].reverse().find((item) => item.role === "user");
     if (last?.text === raw) return;
 
-    const turn = readTurn(raw);
+    const turn = readTurn(raw, working);
     const found = turn.findings;
     const local = turn.reply;
     if (turn.speech && !looksCut(turn.speech)) setWorking(turn.speech);

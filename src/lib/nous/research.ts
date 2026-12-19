@@ -104,9 +104,10 @@ export const researchById: Record<string, Protocol[]> = {
   ],
   "ignoranta-pluralista": [
     {
-      cite: "Prentice & Miller, norma de campus",
-      n: "studenți care estimează confortul celorlalți cu beția",
-      result: "Supraestimează cât de confortabili sunt ceilalți și se aliniază la o medie care nu există. Corectarea normei percepute bate predica.",
+      cite: "Prentice & Miller, JPSP, 1993, studiul 1",
+      n: "N=132",
+      result:
+        "Confortul propriu cu băutul pe campus a fost în medie 5,33. Confortul atribuit studentului mediu, 7,04. Oamenii se credeau mai rezervați decât norma pe care o vedeau.",
       status: "ține",
     },
   ],
@@ -315,6 +316,51 @@ export const researchById: Record<string, Protocol[]> = {
       cite: "McGuire, anii 1960; jocurile de prebunking",
       n: "efecte mici-moderate pe recunoașterea tehnicii",
       result: "Amenințarea slabă plus refutația reduc prinderea unui atac ulterior. Efectul se stinge dacă nu e repetat. Nu e imunitate și nu mută o identitate.",
+      status: "ține",
+    },
+  ],
+  spectator: [
+    {
+      cite: "Darley & Latané, JPSP, 1968",
+      n: "72 studenți, 70 analizați; grupuri de 13, 26 și 13",
+      result:
+        "Când credeau că sunt singuri, 85% au anunțat criza înainte să se termine. Cu încă patru martori, 31%. Timpul mediu: 52 de secunde față de 166. E un laborator cu voci înregistrate, nu o stradă.",
+      status: "ține",
+    },
+  ],
+  "intentii-implementare": [
+    {
+      cite: "Gollwitzer & Sheeran, 2006",
+      n: "94 de teste, 8.461 de participanți",
+      result:
+        "Planul „dacă apare Y, fac X” a ajutat atingerea scopului, d = 0,65, interval 0,60–0,70. Nu înlocuiește un scop pe care omul nu îl are.",
+      status: "ține",
+    },
+  ],
+  "stiri-false": [
+    {
+      cite: "Vosoughi, Roy & Aral, Science, 2018",
+      n: "circa 126.000 de cascade, circa 3 milioane de oameni, peste 4,5 milioane de distribuiri",
+      result:
+        "Falsul a mers mai departe, mai repede și mai adânc decât adevărul. Un tweet fals a fost cu circa 70% mai probabil să fie redistribuit. Studiul nu arată că noutatea e cauza.",
+      status: "ține",
+    },
+  ],
+  "mobilizare-fata": [
+    {
+      cite: "Gerber & Green, APSR, 2000",
+      n: "29.380 de alegători înregistrați, New Haven, 1998",
+      result:
+        "Contactul personal la ușă a urcat prezența la vot cu 8,7 puncte procentuale printre cei contactați, eroare standard 2,6. Apelul telefonic nu a avut efect măsurabil. Poșta a mișcat puțin.",
+      status: "ține",
+    },
+  ],
+  rpe: [
+    {
+      cite: "Schultz, Dayan & Montague, Science, 1997",
+      n: "neuroni dopaminergici la maimuțe, nu un eșantion de oameni",
+      result:
+        "Neuronii răspund la recompensa neașteptată, tac când recompensa prezisă vine, și scad sub linie când recompensa promisă lipsește. E o sinteză de fiziologie, nu un procent de comportament uman.",
       status: "ține",
     },
   ],
