@@ -1,5 +1,5 @@
 import { domainLabel, entries } from "@/lib/nous/catalog";
-import { hasCountedN, leadProtocol } from "@/lib/nous/protocol";
+import { hasCountedN, leadProtocol, sampleNote } from "@/lib/nous/protocol";
 import type { Domain, Entry, Protocol } from "@/lib/nous/types";
 import { Kicker } from "@/components/nous/ui";
 import { useMemo, useState } from "react";
@@ -104,6 +104,10 @@ export function Atlas() {
       <div className="flex flex-col gap-2">
         {list.map((entry) => {
           const protocol = shownProtocol(entry);
+          const first = entry.protocols?.[0];
+          const unreadFirst = Boolean(
+            first && protocol && first !== protocol && !hasCountedN(first.n) && hasCountedN(protocol.n),
+          );
           const counted = protocol ? hasCountedN(protocol.n) : false;
           return (
             <a
@@ -116,14 +120,18 @@ export function Atlas() {
                   {domainLabel[entry.domain]} · {entry.kicker}
                 </span>
                 <span className="shrink-0 font-mono text-xs text-accent">
-                  {protocol && counted ? statusLabel[protocol.status] : "Fără N"}
+                  {unreadFirst && protocol
+                    ? `Fără N · ${statusLabel[protocol.status]}`
+                    : protocol && counted
+                      ? statusLabel[protocol.status]
+                      : "Fără N"}
                 </span>
               </span>
               <span className="mt-1 block text-base text-fg">{entry.title}</span>
               <span className="mt-1 block text-sm text-muted">{entry.summary.split(/(?<=[.!?])\s/)[0]}</span>
               {protocol && (
                 <span className="mt-2 line-clamp-2 block font-mono text-xs text-subtle">
-                  {counted ? protocol.n : protocol.result}
+                  {unreadFirst && first ? `${first.cite} · ${sampleNote(first.n)}` : counted ? protocol.n : protocol.result}
                 </span>
               )}
             </a>
