@@ -263,6 +263,10 @@ describe("creierul", () => {
     assert.match(norm.reply, /Norme și dovadă socială/);
     const choice = readTurn("ce e disonanța cognitivă");
     assert.match(choice.reply, /1,35/);
+    const chaiken = readTurn("ce e chaiken");
+    assert.match(chaiken.reply, /183/);
+    assert.match(chaiken.reply, /207/);
+    assert.match(chaiken.reply, /2,59/);
     const door = readTurn("ce e gerber");
     assert.match(door.reply, /8,7/);
     assert.match(door.reply, /2,43/);

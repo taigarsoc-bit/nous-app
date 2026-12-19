@@ -500,9 +500,9 @@ export const researchById: Record<string, Protocol[]> = {
   "model-euristic": [
     {
       cite: "Chaiken, JPSP, 1980",
-      n: "experimentul 1 a pornit de la 207 studenți; experimentul 2, 80",
+      n: "207 au început experimentul 1; 9 eliminați, 15 scoși, rămân 183. Experimentul 2: 80, câte 20 pe celulă",
       result:
-        "La implicare înaltă, mai multe argumente au mutat opinia, iar plăcerea vorbitorului nu. La implicare joasă, plăcerea a mutat, numărul de argumente nu. Schimbarea pe conținut a ținut mai mult.",
+        "La implicare înaltă, mai multe argumente au mutat opinia, iar plăcerea vorbitorului nu. La implicare joasă, plăcerea a mutat, numărul de argumente nu. După circa 10 zile, schimbarea la implicare înaltă a rămas; la implicare joasă, cu vorbitorul plăcut, a scăzut de la 2,59 la 1,65.",
       status: "ține",
     },
   ],

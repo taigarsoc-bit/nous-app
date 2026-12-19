@@ -58,7 +58,7 @@ export const part12: Entry[] = [
     substrate:
       "Nu e un circuit. E o alocare de resurse. Implicarea ridicată recrutează elaborare. Implicarea joasă lasă indiciile de sursă.",
     evidence:
-      "Chaiken, JPSP, 1980, 39:752–766. Experiment 1: 183 de studenți. Implicare înaltă: mai multe argumente schimbă opinia, plăcerea vorbitorului nu. Implicare joasă: plăcerea schimbă, numărul de argumente nu. Experiment 2: n = 80, aceeași direcție. Schimbarea pe conținut ține mai mult decât cea pe sursă.",
+      "Chaiken, JPSP, 1980, 39:752–766. Experimentul 1: 207 au început, 183 au rămas după eliminări. Implicare înaltă: mai multe argumente schimbă opinia, plăcerea vorbitorului nu. Implicare joasă: plăcerea schimbă, numărul de argumente nu. Experimentul 2: 80. După circa 10 zile, schimbarea pe implicare înaltă a rămas.",
     signature: "Da-ul vine de la «pare expert» sau de la «e lung», nu de la propoziție.",
     recognize: "Dacă poți spune de ce ești de acord fără să repeți un argument, ai mers pe euristic.",
     design: "Pentru o decizie grea, ridică implicarea: o întrebare care cere răspunsul tău. Pentru una ușoară, un indiciu clar e suficient.",
