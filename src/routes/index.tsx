@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Shell } from "@/components/nous/shell";
-import { trails } from "@/lib/nous/catalog";
 import { views, type ViewId } from "@/lib/nous/types";
 
 export const Route = createFileRoute("/")({
@@ -13,7 +12,7 @@ export const Route = createFileRoute("/")({
     const m = typeof search.m === "string" ? search.m.slice(0, 12000) : undefined;
     const c = typeof search.c === "string" ? search.c.slice(0, 2500) : undefined;
     const nod = typeof search.nod === "string" ? search.nod.slice(0, 8) : undefined;
-    const trail = trails.some((item) => item.id === search.trail) ? (search.trail as string) : undefined;
+    const trail = typeof search.trail === "string" ? search.trail.slice(0, 40) : undefined;
     return { view, id, lab, q, t, m, c, nod, trail };
   },
   component: Home,

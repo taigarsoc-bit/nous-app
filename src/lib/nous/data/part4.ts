@@ -20,7 +20,7 @@ export const part4: Entry[] = [
     design: "Pune implicit opțiunea pe care majoritatea o vrea când i se explică încet, lasă ieșirea ușoară și spune că există un implicit. Un nudge care moare dacă e mărturisit era o manipulare.",
     refuse: "Nu ascunde costuri în implicit și nu îngreuna ieșirea. Dark patterns nu sunt nudges. Sunt capcane.",
     limits: "Un implicit nu face o opțiune proastă să fie bună. O face doar mai frecventă.",
-    tags: ["nudge", "thaler", "implicit", "arhitectura", "alegere", "sunstein"],
+    tags: ["nudge", "thaler", "implicit", "arhitectura", "alegere", "sunstein", "johnson", "goldstein"],
     related: ["frictiune", "incadrare", "control-executiv"],
   },
   {
@@ -174,7 +174,7 @@ export const part4: Entry[] = [
     design: "Spune că e o poveste, nu un eșantion. Pune numărul lângă chip. Un caz plus o rată e informare. Un caz în locul ratei e transport.",
     refuse: "Nu construi un personaj-țintă ca să lipești o clasă întreagă de o crimă sau o trădare.",
     limits: "Nu orice emoție narativă e manipulare. Linia se trece când povestea e construită să înlocuiască proba.",
-    tags: ["narativ", "transport", "poveste", "personaj", "propaganda"],
+    tags: ["narativ", "transport", "poveste", "personaj", "propaganda", "green", "brock"],
     related: ["sine-narativ", "disponibilitate", "inoculare"],
   },
 ];

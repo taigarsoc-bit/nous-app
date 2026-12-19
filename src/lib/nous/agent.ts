@@ -1113,7 +1113,15 @@ function askTopic(text: string) {
   return folded.match(/^(?:ce e|ce este|cine e|cine este|ce zice|ce face|explica|de ce|limita|protocolul|studiul)\s+(.+)$/)?.[1]?.trim() ?? "";
 }
 
+const conceptEntry: Record<string, string> = {
+  norma: "norme-dovada",
+  norme: "norme-dovada",
+  raritate: "scarcitate",
+};
+
 function resolveTopic(topic: string): Entry | undefined {
+  const concept = conceptEntry[topic] ? entryById.get(conceptEntry[topic]) : undefined;
+  if (concept) return concept;
   const titled = entryNamed(`ce e ${topic}`);
   if (titled) return titled;
   const tokens = topic.split(/[^a-z0-9]+/).filter((word) => word.length >= 4);
@@ -1142,7 +1150,7 @@ function resolveTopic(topic: string): Entry | undefined {
 }
 
 function topicSiblings(topic: string): Entry[] {
-  if (entryNamed(`ce e ${topic}`)) return [];
+  if (conceptEntry[topic] || entryNamed(`ce e ${topic}`)) return [];
   const tokens = topic.split(/[^a-z0-9]+/).filter((word) => word.length >= 4);
   if (tokens.length === 0) return [];
   const idHits = entries.filter((entry) => tokens.some((token) => fold(entry.id).split("-").includes(token)));

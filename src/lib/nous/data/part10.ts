@@ -173,7 +173,7 @@ export const part10: Entry[] = [
     recognize: "Dacă poți numi tehnica dintr-o frază nouă, vaccinul a prins. Dacă doar repeți exemplul, nu.",
     design: "Arată tehnica pe un caz neutru, apoi taci. Omul face legătura. Nu-i ține tu predica.",
     refuse: "Nu numi «vaccin» o contra-poveste care e tot o manipulare. Prebunking-ul arată mecanismul. Nu îl înlocuiește cu altul.",
-    limits: "Efectul e pe recunoaștere, nu pe vot. Se stinge fără repetare. Nu bate o identitate amenințată.",
+    limits: "Efectul e pe recunoaștere, nu pe vot. Lucrarea din 2019 nu măsoară săptămânile de după. Nu bate o identitate amenințată.",
     tags: ["linden", "foolproof", "prebunking", "inoculare", "vaccin", "tehnica"],
     related: ["inoculare", "bernays", "ruta-periferica"],
   },

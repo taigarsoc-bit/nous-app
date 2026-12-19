@@ -262,7 +262,7 @@ export const part5: Entry[] = [
     design: "Înlocuiește cauza, nu o șterge. Spune ce s-a întâmplat de fapt, în aceeași lungime în care a circulat falsul.",
     refuse: "Nu lansa o cauză falsă ca să câștigi ziua, știind că dezmințirea de mâine nu o scoate din modele.",
     limits: "Oamenii motivați să verifice reduc efectul. Nu e o condamnare la minciună permanentă. E o inerție a poveștii.",
-    tags: ["dezmintire", "continua", "lewandowsky", "sursa", "cauza", "fals"],
+    tags: ["dezmintire", "continua", "lewandowsky", "sursa", "cauza", "fals", "johnson", "seifert"],
     related: ["adevar-iluzoriu", "memorie-falsa", "reconsolidare", "transport-narativ"],
   },
   {
