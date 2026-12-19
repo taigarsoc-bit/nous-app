@@ -215,7 +215,14 @@ describe("creierul", () => {
     assert.match(wason.reply, /Cartea care/);
     assert.match(wason.reply, /29/);
     assert.match(wason.reply, /6 din 29/);
+    assert.match(wason.reply, /Fără N/);
+    assert.match(wason.reply, /1966/);
     assert.doesNotMatch(wason.reply, /Lord/);
+    const echo = readTurn("ce e camera de ecou");
+    assert.match(echo.reply, /24%/);
+    assert.match(echo.reply, /35%/);
+    assert.match(echo.reply, /10,1/);
+    assert.doesNotMatch(echo.reply, /15%/);
     const said = readTurn("ce zice tajfel");
     assert.doesNotMatch(said.reply, /„ce zice tajfel”/);
     const face = readTurn("ce e kuleshov");

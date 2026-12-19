@@ -643,7 +643,7 @@ export const researchById: Record<string, Protocol[]> = {
       cite: "Bakshy, Messing & Adamic, Science, 2015",
       n: "10,1 milioane de utilizatori Facebook din SUA",
       result:
-        "Din știrile tari împărțite de prieteni, 24% tăiau tabăra la liberali și 35% la conservatori. Oamenii nu văd doar tabăra lor. Alegerea prietenilor și click-ul limitează cealaltă tabără mai mult decât o bulă ermetică.",
+        "Din știrile tari împărțite de prieteni, 24% tăiau tabăra la liberali și 35% la conservatori. La întâmplare ar fi circa 45% și 40%. Alegerea a ceea ce citesc a limitat mai tare decât clasamentul din feed.",
       status: "ține",
     },
   ],

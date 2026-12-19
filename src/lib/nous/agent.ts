@@ -632,7 +632,7 @@ function studyLine(entry: Entry, hint = "") {
       ? `Fără N de laborator: ${item.cite}. ${sampleNote(item.n)}. ${clip(item.result, 320)}`
       : `Studiu, ${statusLabel[item.status]}: ${item.cite}. ${item.n}. ${clip(item.result, 320)}`;
   const first = pool[0];
-  if (!named && first && first !== row && !hasCountedN(first.n) && hasCountedN(row.n)) {
+  if (!year && first && first !== row && !hasCountedN(first.n) && hasCountedN(row.n)) {
     return `${line(first)}\n${line(row)}`;
   }
   return line(row);

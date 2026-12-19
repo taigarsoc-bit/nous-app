@@ -124,7 +124,7 @@ export const part6: Entry[] = [
     substrate:
       "Conflictul dintre fapt și tabără se vede în cingulat. Actualizarea e scumpă când credința e insignă. Algoritmul nu creează insigna. O hrănește dacă insigna prezice click-ul.",
     evidence:
-      "Wason și Lord rămân pentru confirmare. Studiile de trace-uri digitale temperează teza bulei totale. Ambele pot fi adevărate: oamenii văd și tabăra cealaltă, și o resping mai tare. Asta e polarizare, nu ignoranță pură.",
+      "Bakshy, Messing și Adamic, Science, 2015: 10,1 milioane de utilizatori Facebook din SUA. Din știrile tari împărțite de prietenii liberalilor, 24% tăiau tabăra. La conservatori, 35%. Dacă știrile ar veni de la alții la întâmplare, ar fi circa 45% și 40%. Ce aleg oamenii să citească a limitat expunerea mai tare decât clasamentul din feed. Bula ermetică nu e ce au măsurat.",
     signature: "Ai văzut opinia opusă și ai ieșit mai sigur pe a ta.",
     recognize: "Dacă sursele dintr-o săptămână au aceeași concluzie și același dușman, meniul e selectat, chiar dacă mai există o lume în afară.",
     design: "O doză de opus cu oțel, nu cu paie: cel mai bun argument al celeilalte părți, nu caricatura. Algoritmi care nu optimizează doar timpul petrecut în acord.",
