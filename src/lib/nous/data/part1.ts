@@ -262,7 +262,7 @@ export const part1: Entry[] = [
     design: "Recuperarea e parte din sistem: somn, un capăt al zilei, control asupra a ceva mic, o prezență sigură.",
     refuse: "Nu ține oamenii în nesiguranță ca să-i faci docili. Stresul cronic nu produce loialitate.",
     limits: "Provocarea aleasă, cu recuperare, construiește. Amenințarea fără ieșire uzează.",
-    tags: ["stres", "cortizol", "hpa", "somn", "sapolsky"],
+    tags: ["stres", "cortizol", "hpa", "sapolsky"],
     related: ["salienta", "control-executiv", "memorie-context"],
   },
 ];

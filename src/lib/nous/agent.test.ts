@@ -242,6 +242,12 @@ describe("creierul", () => {
     const witness = readTurn("ce e marturie oculara");
     assert.match(witness.reply, /40,8/);
     assert.doesNotMatch(witness.reply, /Latané/);
+    const sleep = readTurn("ce e somn");
+    assert.match(sleep.reply, /Sunt mai multe/);
+    assert.match(sleep.reply, /noapte albă|Somnul e împins/);
+    assert.doesNotMatch(sleep.reply, /Axa de stres/);
+    const diffuse = readTurn("ce e difuziune");
+    assert.match(diffuse.reply, /spectatorului|85%/);
     const said = readTurn("ce zice tajfel");
     assert.doesNotMatch(said.reply, /„ce zice tajfel”/);
     const face = readTurn("ce e kuleshov");

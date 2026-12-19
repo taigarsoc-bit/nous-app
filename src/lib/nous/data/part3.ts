@@ -108,7 +108,7 @@ export const part3: Entry[] = [
     design: "Arată o persoană, dă-i o sarcină, spune ce se întâmplă în cuvinte concrete. Tu, cheamă salvarea.",
     refuse: "Nu crea scene ambigue în care răul arată a normalitate.",
     limits: "Oamenii intervin des când pericolul e clar. Efectul nu spune că mulțimea e rece.",
-    tags: ["spectator", "bystander", "latane", "urgenta", "responsabilitate"],
+    tags: ["spectator", "bystander", "latane", "urgenta", "responsabilitate", "difuziune"],
     related: ["ignoranta-pluralista", "conformitate", "atribuire"],
   },
   {
