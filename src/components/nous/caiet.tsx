@@ -12,6 +12,7 @@ export function Caiet({ ready }: { go: (next: NousSearch) => void; ready: boolea
   const toggleSaved = useNous((state) => state.toggleSaved);
   const [body, setBody] = useState("");
   const [noted, setNoted] = useState(false);
+  const [pending, setPending] = useState("");
 
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-4">
@@ -96,9 +97,26 @@ export function Caiet({ ready }: { go: (next: NousSearch) => void; ready: boolea
               <p className="mt-2 font-mono text-xs text-subtle">
                 {new Date(note.at).toLocaleString("ro-RO", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
               </p>
-              <Btn className="mt-3" variant="quiet" onClick={() => removeNote(note.id)}>
-                Șterge
-              </Btn>
+              {pending === note.id ? (
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <Btn
+                    variant="quiet"
+                    onClick={() => {
+                      removeNote(note.id);
+                      setPending("");
+                    }}
+                  >
+                    Da, șterge
+                  </Btn>
+                  <Btn variant="quiet" onClick={() => setPending("")}>
+                    Păstrează
+                  </Btn>
+                </div>
+              ) : (
+                <Btn className="mt-3" variant="quiet" onClick={() => setPending(note.id)}>
+                  Șterge
+                </Btn>
+              )}
             </Panel>
           );
         })}

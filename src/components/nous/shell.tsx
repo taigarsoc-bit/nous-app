@@ -64,7 +64,7 @@ export function Shell({ search }: { search: NousSearch }) {
         </aside>
         <main>
           {search.id ? (
-            <Dossier id={search.id} go={go} back={search.view} trail={search.trail} lab={search.lab} />
+            <Dossier id={search.id} go={go} back={search.view} trail={search.trail} lab={search.lab} nod={search.nod} />
           ) : search.view === "atlas" ? (
             <Atlas />
           ) : search.view === "lab" ? (

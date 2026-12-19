@@ -361,7 +361,7 @@ export function Creier({ nodeId }: { initialQ?: string; initialText?: string; in
                 <p className="mb-2 text-sm font-medium text-fg">{nodeMeta?.label ?? node}</p>
                 <div className="flex flex-col gap-1">
                   {cluster.map((item) => (
-                    <a key={item.id} href={`?view=creier&id=${item.id}`} className="min-h-11 text-sm text-accent">
+                    <a key={item.id} href={`?view=creier&nod=${node}&id=${item.id}`} className="min-h-11 text-sm text-accent">
                       {item.title}
                     </a>
                   ))}
