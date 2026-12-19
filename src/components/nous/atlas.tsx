@@ -11,7 +11,7 @@ const statusLabel: Record<Protocol["status"], string> = {
 };
 
 const filters: Array<Domain | "toate"> = ["toate", "protocol", "creier", "individ", "masa", "strategie"];
-const statuses: Array<Protocol["status"] | "toate"> = ["toate", "ține", "mort", "mic", "contestat"];
+const statuses: Array<Protocol["status"] | "toate" | "fara"> = ["toate", "ține", "mort", "mic", "contestat", "fara"];
 
 function fold(value: string) {
   return value
@@ -23,12 +23,13 @@ function fold(value: string) {
 export function Atlas() {
   const [query, setQuery] = useState("");
   const [domain, setDomain] = useState<Domain | "toate">("toate");
-  const [status, setStatus] = useState<Protocol["status"] | "toate">("toate");
+  const [status, setStatus] = useState<Protocol["status"] | "toate" | "fara">("toate");
   const list = useMemo(() => {
     const needle = fold(query.trim());
     return entries.filter((entry) => {
       if (domain !== "toate" && entry.domain !== domain) return false;
-      if (status !== "toate" && !entry.protocols?.some((item) => item.status === status)) return false;
+      if (status === "fara" && entry.protocols?.length) return false;
+      if (status !== "toate" && status !== "fara" && !entry.protocols?.some((item) => item.status === status)) return false;
       if (!needle) return true;
       const hay = fold(
         [entry.title, entry.kicker, entry.summary, entry.tags.join(" "), entry.protocols?.map((item) => item.cite).join(" ")].join(" "),
@@ -49,7 +50,7 @@ export function Atlas() {
         placeholder="Caută: dopamină, Asch, prag, inoculare"
         className="min-h-11 w-full rounded-lg border border-line bg-surface px-4 text-base text-fg outline-none placeholder:text-subtle"
       />
-      <div className="flex gap-2 overflow-x-auto pb-1">
+      <div className="flex flex-wrap gap-2">
         {filters.map((item) => (
           <button
             key={item}
@@ -65,7 +66,7 @@ export function Atlas() {
           </button>
         ))}
       </div>
-      <div className="flex gap-2 overflow-x-auto pb-1">
+      <div className="flex flex-wrap gap-2">
         {statuses.map((item) => (
           <button
             key={item}
@@ -77,7 +78,7 @@ export function Atlas() {
                 : "min-h-11 shrink-0 rounded-sm border border-line px-3 text-sm text-muted"
             }
           >
-            {item === "toate" ? "Orice studiu" : statusLabel[item]}
+            {item === "toate" ? "Orice studiu" : item === "fara" ? "Fără N" : statusLabel[item]}
           </button>
         ))}
       </div>

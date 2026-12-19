@@ -168,7 +168,7 @@ export const part5: Entry[] = [
     substrate:
       "DMN: prefrontal medial, precuneus, joncțiune temporo-parietală. Saliența te scoate din ea la primul punct roșu. Telefonul prezent, chiar cu fața în jos, ocupă o parte din banda de lucru.",
     evidence:
-      "Ward și colegii, 2017: simpla prezență a telefonului reduce capacitatea cognitivă disponibilă. Legătura plictiseală–creativitate e mică și instabilă. Nu vinde plictiseala ca pe un tonic garantat. Vinde-o ca pe o stare pe care merită să o poți tolera.",
+      "Ward și colegii, 2017, au găsit că telefonul pe birou coboară memoria de lucru. Replicarea din 2022 nu a găsit efectul. Legătura plictiseală–creativitate e mică și instabilă. Nu vinde plictiseala ca pe un tonic garantat. Vinde-o ca pe o stare pe care merită să o poți tolera.",
     signature: "Trei secunde de coadă și mâna a găsit deja sticla.",
     recognize: "Dacă golul de două minute produce neliniște corporală, toleranța s-a subțiat. Nu e dependență dovedită. E un reflex de umplere.",
     design: "Lasă pauze fără ecran în tranziții: drum, masă, adormire. Un singur loc fără telefon antrenează mai mult decât o regulă globală.",

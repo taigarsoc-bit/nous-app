@@ -66,6 +66,7 @@ export function Creier({ nodeId }: { initialQ?: string; initialText?: string; in
   const [draft, setDraft] = useState("");
   const [working, setWorking] = useState("");
   const [deepening, setDeepening] = useState(false);
+  const [caught, setCaught] = useState<Finding[]>([]);
 
   useEffect(() => {
     const savedLog = loadLog();
@@ -73,7 +74,7 @@ export function Creier({ nodeId }: { initialQ?: string; initialText?: string; in
     setLog(savedLog);
     const saved = loadText();
     setDraft(saved);
-    if (saved && endsClean(saved)) setWorking(saved);
+    if (saved && endsClean(saved) && !isQuestion(saved)) setWorking(saved);
   }, []);
 
   useEffect(() => {
@@ -89,7 +90,10 @@ export function Creier({ nodeId }: { initialQ?: string; initialText?: string; in
     const turn = readTurn(raw, working);
     const found = turn.findings;
     const local = turn.reply;
+    setCaught(found);
     if (turn.speech && !looksCut(turn.speech)) setWorking(turn.speech);
+    setDraft("");
+    saveText("");
     const nextLog = [...logRef.current, { role: "user" as const, text: raw }, { role: "agent" as const, text: local }].slice(-40);
     logRef.current = nextLog;
     setLog(nextLog);
@@ -266,11 +270,11 @@ export function Creier({ nodeId }: { initialQ?: string; initialText?: string; in
         ))}
         <div ref={bottomRef} />
         {deepening && <p className="text-sm text-subtle">Gândesc.</p>}
-        {liveFindings.length > 0 && (
+        {(caught.length > 0 || liveFindings.length > 0) && (
           <details>
             <summary className="min-h-11 cursor-pointer text-sm text-subtle">Fișele prinse</summary>
             <div className="mt-2 flex flex-col gap-1">
-              {liveFindings.map((item) => (
+              {(caught.length > 0 ? caught : liveFindings).map((item) => (
                 <a key={item.entry.id} href={`?view=creier&id=${item.entry.id}`} className="min-h-11 text-sm text-accent">
                   {item.agent === item.entry.title ? item.entry.title : `${item.agent} · ${item.entry.title}`}
                 </a>
@@ -290,6 +294,12 @@ export function Creier({ nodeId }: { initialQ?: string; initialText?: string; in
               const value = event.target.value;
               setDraft(value);
               saveText(value);
+            }}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
+                event.preventDefault();
+                send();
+              }
             }}
             placeholder="O întrebare, un text, sau amândouă."
             className="min-h-40 w-full rounded-2xl border border-line bg-surface px-4 py-3 text-base text-fg outline-none placeholder:text-subtle"
@@ -325,6 +335,7 @@ export function Creier({ nodeId }: { initialQ?: string; initialText?: string; in
               setLog([]);
               setDraft("");
               setWorking("");
+              setCaught([]);
               saveLog([]);
               saveText("");
             }}

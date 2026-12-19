@@ -149,6 +149,9 @@ describe("creierul", () => {
     const follow = readTurn("de ce", speech);
     assert.match(follow.reply, /Mecanism:/);
     assert.equal(follow.speech, speech);
+    const namedStudy = readTurn("ce e biasul de confirmare");
+    assert.match(namedStudy.reply, /Lord/);
+    assert.match(namedStudy.reply, /48/);
   });
 
   it("fiecare lentilă care prinde are un protocol", () => {

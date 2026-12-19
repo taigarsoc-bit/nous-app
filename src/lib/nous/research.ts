@@ -364,6 +364,193 @@ export const researchById: Record<string, Protocol[]> = {
       status: "ține",
     },
   ],
+  "sisteme-duale": [
+    {
+      cite: "Frederick, Journal of Economic Perspectives, 2005",
+      n: "3.428 de răspunsuri, 35 de studii",
+      result:
+        "Media la testul de reflecție a fost 1,24 din 3. 33% au greșit toate cele trei probleme. 17% le-au nimerit pe toate. Răspunsul rapid „10 cenți” e greșit. Testul măsoară oprirea, nu un al doilea creier.",
+      status: "ține",
+    },
+  ],
+  confirmare: [
+    {
+      cite: "Lord, Ross & Lepper, JPSP, 1979",
+      n: "151 chestionați, 48 în experiment: 24 pentru pedeapsa cu moartea, 24 contra",
+      result:
+        "Aceleași două studii au fost judecate mai convingătoare de tabăra pe care o confirmau. După dovezi amestecate, părerile s-au depărtat, nu s-au apropiat.",
+      status: "ține",
+    },
+  ],
+  disponibilitate: [
+    {
+      cite: "Tversky & Kahneman, Cognitive Psychology, 1973, studiul 3",
+      n: "N=152",
+      result:
+        "105 au judecat că litera stă mai des pe primul loc decât pe al treilea. În text, cele cinci litere testate stau cam de două ori mai des pe locul al treilea. Ce vine ușor în minte pare mai frecvent.",
+      status: "ține",
+    },
+    {
+      cite: "Lichtenstein, Slovic, Fischhoff, Layman & Combs, 1978",
+      n: "5 experimente, 660 de adulți",
+      result:
+        "Oamenii au supraestimat morțile rare și le-au subestimat pe cele frecvente. Cauzele vii în minte au părut mai dese. Instrucțiunea de a corecta biasul nu l-a scos.",
+      status: "ține",
+    },
+  ],
+  atribuire: [
+    {
+      cite: "Jones & Harris, JESP, 1967, experimentul 1",
+      n: "N=51",
+      result:
+        "Pe o scală de la 10 la 70, eseul pro-Castro scris la alegere a fost citit ca atitudine 59,62. Același sens, impus de profesor, a rămas la 44,10. Constrângerea a mutat cifra. Nu a șters-o.",
+      status: "ține",
+    },
+  ],
+  "contagiune-complexa": [
+    {
+      cite: "Centola, Science, 2010",
+      n: "1.528 de participanți, șase perechi de rețele",
+      result:
+        "Înscrierea la un forum de sănătate a ajuns în medie la 53,8% în rețelele grupate și la 38,3% în cele aleatorii. Comportamentul a cerut mai multe surse. Nu s-a răspândit ca un zvon cu o singură atingere.",
+      status: "ține",
+    },
+  ],
+  "dezvoltare-adolescent": [
+    {
+      cite: "Gardner & Steinberg, Developmental Psychology, 2005",
+      n: "N=306: 106 adolescenți, 105 tineri, 95 adulți",
+      result:
+        "Cu doi semeni în cameră, oamenii au luat mai multe riscuri decât singuri. Diferența a fost mai mare la adolescenți și la tineri decât la adulți. E un joc de condus, nu o stradă.",
+      status: "ține",
+    },
+  ],
+  plictiseala: [
+    {
+      cite: "Ward, Duke, Gneezy & Bos, 2017; Ruiz Pardo & Minda, 2022",
+      n: "520 în primul experiment Ward; replicarea a recrutat 453",
+      result:
+        "În 2017, telefonul pe birou, stins, a coborât scorul la memoria de lucru față de telefonul din altă cameră. Replicarea preregistrată din 2022 nu a găsit efectul. Nu trata prezența telefonului ca pe o lege.",
+      status: "contestat",
+    },
+  ],
+  "reziduu-atentie": [
+    {
+      cite: "Leroy, OBHDP, 2009",
+      n: "84 în primul experiment, 78 în al doilea",
+      result:
+        "După o sarcină neterminată, cuvintele ei au rămas mai active în minte la trecerea pe sarcina următoare. Comutarea nu e gratis. Cât costă o notificare reală, în muncă reală, studiul nu măsoară.",
+      status: "ține",
+    },
+  ],
+  fomo: [
+    {
+      cite: "Przybylski, Murayama, DeHaan & Gladwell, 2013",
+      n: "1.013 în studiul scalei; 2.079 adulți din Marea Britanie în studiul 2",
+      result:
+        "Scala de frică de a rămâne pe dinafară s-a legat de o stare mai proastă și de o satisfacție mai mică cu viața. Legătura e corelațională. Nu spune că telefonul a cauzat starea.",
+      status: "ține",
+    },
+  ],
+  "marker-somatic": [
+    {
+      cite: "Bechara, Damasio, Damasio & Anderson, Cognition, 1994",
+      n: "7 pacienți cu leziune ventromedială, 44 de controale sănătoase",
+      result:
+        "Controalele au tras mai mult din pachetele care câștigă pe termen lung. Pacienții au tras mai mult din pachetele cu câștig mare și pierdere și mai mare. E un eșantion mic, de leziune, nu o regulă pentru orice decizie.",
+      status: "ține",
+    },
+  ],
+  "creier-politic": [
+    {
+      cite: "Westen, Blagov, Harenski, Kilts & Hamann, JOCN, 2006",
+      n: "n=30: 15 democrați și 15 republicani, bărbați dreptaci",
+      result:
+        "Când informația lovea propriul candidat, s-au aprins zone de emoție și de conflict, nu zonele de raționament rece. E imagistică pe 30 de oameni, în 2004, nu un recensământ.",
+      status: "mic",
+    },
+  ],
+  "canvass-adanc": [
+    {
+      cite: "Broockman & Kalla, Science, 2016",
+      n: "56 de oameni la ușă, 501 alegători, Florida de Sud",
+      result:
+        "O conversație de circa 10 minute a urcat termometrul de sentiment față de persoanele trans cu circa 10 puncte. Efectul a ținut cel puțin 3 luni. Nu a contat dacă omul de la ușă era sau nu din grup.",
+      status: "ține",
+    },
+  ],
+  "model-euristic": [
+    {
+      cite: "Chaiken, JPSP, 1980",
+      n: "experimentul 1 a pornit de la 207 studenți; experimentul 2, 80",
+      result:
+        "La implicare înaltă, mai multe argumente au mutat opinia, iar plăcerea vorbitorului nu. La implicare joasă, plăcerea a mutat, numărul de argumente nu. Schimbarea pe conținut a ținut mai mult.",
+      status: "ține",
+    },
+  ],
+  "contagiune-experiment": [
+    {
+      cite: "Kramer, Guillory & Hancock, PNAS, 2014",
+      n: "N=689.003",
+      result:
+        "Când postările pozitive au fost reduse, cuvintele pozitive au scăzut cu 0,1 puncte procentuale, d=0,02. Efectele încrucișate au fost și mai mici, până la d=0,001. Direcția există. Pe un om, nu se simte. Consimțământul a lipsit.",
+      status: "mic",
+    },
+  ],
+  "heuristica-afect": [
+    {
+      cite: "Finucane, Alhakami, Slovic & Johnson, 2000, studiul 1",
+      n: "N=54",
+      result:
+        "Pe 23 de activități, riscul și beneficiul judecate au mers invers: corelație −0,80 sub presiune de timp și −0,75 fără presiune. Ce e plăcut pare mai puțin riscant. Eșantionul e mic, de studenți.",
+      status: "ține",
+    },
+  ],
+  "reglare-emotie": [
+    {
+      cite: "Gross, JPSP, 1998",
+      n: "N=120, câte 40 pe condiție",
+      result:
+        "Reevaluarea a scăzut dezgustul simțit. Suprimarea feței a scăzut expresia, dar nu dezgustul, și a urcat activarea simpatică. Fața liniștită nu e același lucru cu emoția stinsă.",
+      status: "ține",
+    },
+  ],
+  reconsolidare: [
+    {
+      cite: "Nader, Schafe & LeDoux, Nature, 2000",
+      n: "șobolani, frică de un sunet, nu un eșantion de oameni",
+      result:
+        "După ce amintirea a fost redeschisă, blocarea sintezei de proteine în amigdală a șters frica la testul următor. Fără redeschidere, același tratament a lăsat frica intactă. Nu e un ștergător clinic.",
+      status: "ține",
+    },
+  ],
+  frictiune: [
+    {
+      cite: "Johnson & Goldstein, Science, 2003",
+      n: "161 în experimentul online; registre din țări europene",
+      result:
+        "Cu acord implicit, 42% au acceptat să fie donatori. Cu refuz implicit, 82%. În țările cu consimțământ presupus, ratele au fost aproape de 100%. Un clic schimba alegerea. Implicitul a mutat-o oricum.",
+      status: "ține",
+    },
+  ],
+  sociometru: [
+    {
+      cite: "Williams, Cheung & Choi, JPSP, 2000, studiul 1",
+      n: "1.486 de participanți din 62 de țări",
+      result:
+        "Într-un joc online cu doi jucători fictivi, cu cât omul primea mai rar mingea, cu atât raporta stare mai proastă, mai puțin control și mai puțină apartenență. Excluderea scurtă se simte. Studiul nu măsoară like-ul zilnic.",
+      status: "ține",
+    },
+  ],
+  "comparatie-sociala": [
+    {
+      cite: "Orben & Przybylski, Nature Human Behaviour, 2019",
+      n: "355.358 de adolescenți, trei seturi de date",
+      result:
+        "Legătura dintre folosirea tehnologiei și starea de bine a fost negativă și mică: cel mult 0,4% din variația stării. Comparația de pe ecran poate ustura local. Nu explică, singură, starea unei generații.",
+      status: "mic",
+    },
+  ],
   prebunking: [
     {
       cite: "van der Linden și colegii, prebunking",
