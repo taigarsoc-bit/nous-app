@@ -248,6 +248,13 @@ describe("creierul", () => {
     assert.doesNotMatch(sleep.reply, /Axa de stres/);
     const diffuse = readTurn("ce e difuziune");
     assert.match(diffuse.reply, /spectatorului|85%/);
+    const fear = readTurn("ce e frica");
+    assert.match(fear.reply, /Saliență/);
+    assert.doesNotMatch(fear.reply, /Apelul la frică/);
+    const appeal = readTurn("ce e apelul la frica");
+    assert.match(appeal.reply, /Apelul la frică/);
+    const chang = readTurn("ce e chang");
+    assert.match(chang.reply, /12 adulți|melatonin/);
     const said = readTurn("ce zice tajfel");
     assert.doesNotMatch(said.reply, /„ce zice tajfel”/);
     const face = readTurn("ce e kuleshov");

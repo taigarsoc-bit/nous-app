@@ -1188,6 +1188,8 @@ const conceptEntry: Record<string, string> = {
   "creierul foloseste 10": "protocol-mituri",
   "creierul foloseste 10%": "protocol-mituri",
   "marturie oculara": "protocol-loftus",
+  frica: "salienta",
+  teama: "salienta",
 };
 
 const commonShort = new Set(["dar", "din", "gol", "gri", "lot", "ora", "ore", "joc", "noi", "ton", "mit", "rol", "usa", "zoo", "pix", "fan"]);

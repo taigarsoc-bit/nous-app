@@ -328,7 +328,7 @@ export const part5: Entry[] = [
     design: "Un încărcător în afara patului și o oră de oprire a feed-ului. Lumina de dimineață bate filtrul de noapte.",
     refuse: "Nu proiecta autoplay după ora la care omul a spus că doarme.",
     limits: "Unii au insomnie fără ecran. Un telefon poate fi și unealta unui om de noapte. Mecanismul nu acoperă toate veghile.",
-    tags: ["somn", "albastru", "melatonina", "deplasare", "noapte", "autoplay"],
+    tags: ["somn", "albastru", "melatonina", "deplasare", "noapte", "autoplay", "chang"],
     related: ["axa-stres", "control-executiv", "scroll-infinit", "plictiseala"],
   },
   {
