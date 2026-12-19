@@ -49,7 +49,7 @@ export function VariableLab() {
           {extinct
             ? "De șaisprezece încoace e gol. Oprirea e rațională abia acum, și tot se simte prematură. Asta e rezistența la extincție, nu lipsa de caracter."
             : last === "semnal"
-              ? "Semnalul a venit fără program. Creierul de wanting notează surpriza, nu sațietatea."
+              ? "Semnalul a venit fără program. Sistemul de wanting notează surpriza, nu sațietatea."
               : "Golul nu e un semn de oprire. Pe un program variabil, golul este cea mai mare parte a timpului."}
         </p>
       )}
