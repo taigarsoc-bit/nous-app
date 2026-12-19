@@ -239,6 +239,9 @@ describe("creierul", () => {
     assert.match(mythAsk.reply, /Cimitirul/);
     const scarceTypo = readTurn("ce e scaritate");
     assert.match(scarceTypo.reply, /Scarcitatea/);
+    const witness = readTurn("ce e marturie oculara");
+    assert.match(witness.reply, /40,8/);
+    assert.doesNotMatch(witness.reply, /Latané/);
     const said = readTurn("ce zice tajfel");
     assert.doesNotMatch(said.reply, /„ce zice tajfel”/);
     const face = readTurn("ce e kuleshov");

@@ -184,7 +184,7 @@ export const part9: Entry[] = [
     refuse: "Nu planta detalii într-o întrebare către un martor, un copil sau un om speriat și apoi numi răspunsul amintire.",
     limits:
       "Sunt filme scurte, studenți, nu un proces. Efectul arată că formularea mută relatarea. Nu spune ce procent din amintirile reale, de pe stradă, sunt inventate.",
-    tags: ["loftus", "palmer", "memorie", "martor", "cioburi", "verb", "1974", "smashed"],
+    tags: ["loftus", "palmer", "memorie", "martor", "marturie", "eyewitness", "cioburi", "verb", "1974", "smashed"],
     related: ["memorie-falsa", "reconsolidare", "protocol-drm"],
     protocols: [
       {
