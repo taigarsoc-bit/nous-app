@@ -204,6 +204,12 @@ describe("creierul", () => {
     const miss = readTurn("ce e clark");
     assert.doesNotMatch(miss.reply, /Creierul care prezice/);
     assert.match(miss.reply, /40/);
+    const story = readTurn("ce e transportul narativ");
+    assert.match(story.reply, /97/);
+    assert.match(story.reply, /11,35/);
+    const route = readTurn("ce e ruta periferică");
+    assert.match(route.reply, /145/);
+    assert.match(route.reply, /0,36/);
     const nudge = readTurn("ce e arhitectura alegerii");
     assert.match(nudge.reply, /161/);
     assert.match(nudge.reply, /42%/);

@@ -212,7 +212,7 @@ export const part5: Entry[] = [
     substrate:
       "Elaborarea centrală consumă prefrontal. Indiciile periferice sunt evaluări rapide de saliență și de normă, ieftine pentru amigdală și pentru citirea socială.",
     evidence:
-      "ELM e unul dintre cadrele cele mai testate în persuasiune. Oamenii procesează central când subiectul îi privește și au timp. Altfel, indiciul câștigă. Nu înseamnă că argumentul bun e inutil. Înseamnă că mediul îi decide șansa.",
+      "Petty, Cacioppo și Goldman, JPSP, 1981, 145 de studenți. Când examenul era anul următor, argumentul tare a bătut argumentul slab. Când era peste 10 ani, a contat dacă sursa părea expertă. Argumentele tari: acord mediu 0,36. Cele slabe: −0,36.",
     signature: "Știi că e adevărat pentru că toți sunt furioși, nu pentru că ai văzut cifra.",
     recognize: "Dacă poți numi emoția și nu poți numi propoziția, ai mers pe periferic.",
     design: "Dă timp și o singură cifră verificabilă înainte de cor. Scade indiciile de turmă lângă o afirmație care se vrea judecată.",

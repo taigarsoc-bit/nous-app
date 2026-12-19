@@ -168,7 +168,7 @@ export const part4: Entry[] = [
     substrate:
       "Rețeaua implicită construiește scena și mintea personajului. Conflictul critic rămâne mai liniștit cât timp forma e poveste, nu dezbatere. De aceea un roman convinge unde un editorial cu aceleași teze enervează.",
     evidence:
-      "Scalele de transport prezic schimbarea de atitudine independent de cât de plăcută a fost povestea. Serialele de educație prin divertisment mută norme, cu același risc de a muta o normă printr-o ficțiune părtinitoare.",
+      "Green și Brock, JPSP, 2000. Experimentul 1, 97 de studenți: transportul mare a urcat estimarea violenței la 11,35, față de 10,26. Eticheta de ficțiune nu a stins efectul. Experimentele următoare au avut 69, 274 și 258 de oameni.",
     signature: "Omul repetă morala și nu poate repeta argumentul. Își amintește chipul, nu tabela.",
     recognize: "După o poveste care te-a mișcat: ce rată lipsește, cine nu a încăput în scenă, ce aș crede dacă arcul l-ar avea tabăra cealaltă.",
     design: "Spune că e o poveste, nu un eșantion. Pune numărul lângă chip. Un caz plus o rată e informare. Un caz în locul ratei e transport.",

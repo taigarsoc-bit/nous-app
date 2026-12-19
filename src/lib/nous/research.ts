@@ -297,17 +297,17 @@ export const researchById: Record<string, Protocol[]> = {
   ],
   "transport-narativ": [
     {
-      cite: "Green & Brock, 2000, și studiile de educație prin divertisment",
-      n: "nu e un experiment cu N citit aici. scale de transport, nu un singur procent de convertire",
-      result: "Transportul prezice schimbarea de atitudine independent de cât de plăcută a fost povestea. O ficțiune părtinitoare poate muta o normă la fel de bine ca una cinstită.",
+      cite: "Green & Brock, JPSP, 2000",
+      n: "97 în experimentul 1; apoi 69, 274 și 258",
+      result: "Cine a fost mai transportat a văzut violența mai probabilă: 11,35 față de 10,26. Eticheta „ficțiune” nu a stins efectul. În experimentul 2, cei transportați au găsit mai puține note false în poveste.",
       status: "ține",
     },
   ],
   "ruta-periferica": [
     {
-      cite: "Petty & Cacioppo, Communication and Persuasion, 1986",
-      n: "nu e un experiment cu N citit aici. cadrul cel mai testat în persuasiune",
-      result: "Când subiectul te privește și ai timp, argumentul contează. Când nu, câștigă indiciul: sursă, lungime, număr. Cadrul nu spune că argumentul bun e inutil.",
+      cite: "Petty, Cacioppo & Goldman, JPSP, 1981",
+      n: "145 de studenți",
+      result: "Când examenul îi privea anul următor, a contat calitatea argumentului. Când era peste 10 ani, a contat expertul, nu argumentul. Argumentele tari au avut acord mediu 0,36, cele slabe −0,36.",
       status: "ține",
     },
   ],
