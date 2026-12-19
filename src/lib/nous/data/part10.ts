@@ -190,12 +190,12 @@ export const part10: Entry[] = [
     substrate:
       "Nu e un circuit de campanie. E reciprocitate plus normă, în persoană. Distanța omoară ambele.",
     evidence:
-      "Gerber și Green, American Political Science Review, 2000: circa 30.000 de alegători în New Haven, 1998. Canvassing-ul personal a crescut prezența cu aproximativ 6 puncte la cei contactați. Poșta, puțin. Telefonul, deloc. Meta-analizele ulterioare țin direcția: ușa bate hârtia.",
+      "Gerber și Green, American Political Science Review, 2000: 29.380 de alegători în New Haven, 1998. Printre cei contactați la ușă, prezența a urcat cu 8,7 puncte, eroare standard 2,6. Între cei repartizați la vizită și control, diferența brută a fost 2,43 puncte, pentru că doar 27,9% au fost găsiți acasă. Poșta: 0,6 puncte pe plic. Telefonul: niciun efect.",
     signature: "Mulți bani pe afișe, puțină mișcare la urnă. O după-amiază pe străzi mută mai mult.",
     recognize: "Dacă planul e doar mesaj și nu e nimeni la ușă, planul pariază pe ce studiile nu găsesc.",
     design: "Pune oamenii la ușă, cu o cerere simplă și o dată. Spune cine ești. Nu trimite un robot să pară un vecin.",
     refuse: "Nu minți la ușă și nu nota vulnerabilitățile ca să revii cu o poveste. Prezența nu e o licență.",
-    limits: "6 puncte e dintr-un oraș, un an, un mesaj nepartizan. La alegeri mari și la alegători deja hotărâți, efectul e mai mic. Nu e o lege de 6%.",
+    limits: "8,7 puncte e efectul la cei găsiți acasă, într-un oraș, un an, un mesaj nepartizan. Pe toți cei vizați, urcarea a fost 2,43 puncte. Nu e o lege de 8,7%.",
     tags: ["gerber", "green", "vot", "usa", "canvassing", "afis"],
     related: ["norme-dovada", "reciprocitate", "frictiune"],
   },

@@ -1137,7 +1137,7 @@ function topicTokens(topic: string) {
 function resolveTopic(topic: string): Entry | undefined {
   const concept = conceptEntry[topic] ? entryById.get(conceptEntry[topic]) : undefined;
   if (concept) return concept;
-  const titled = entryNamed(`ce e ${topic}`);
+  const titled = entryNamed(`ce e ${topic}`) ?? titlePrefix(topic);
   if (titled) return titled;
   const tokens = topicTokens(topic);
   if (tokens.length === 0) return undefined;
@@ -1174,6 +1174,12 @@ function topicSiblings(topic: string): Entry[] {
     tokens.some((token) => entry.tags.some((tag) => fold(tag).split(/[^a-z0-9]+/).includes(token))),
   );
   return tagged.length >= 2 && tagged.length <= 3 ? tagged : [];
+}
+
+function titlePrefix(topic: string): Entry | undefined {
+  if (topic.length < 12) return undefined;
+  const hits = entries.filter((entry) => fold(entry.title).startsWith(topic));
+  return hits.length === 1 ? hits[0] : undefined;
 }
 
 function entryNamed(text: string): Entry | undefined {

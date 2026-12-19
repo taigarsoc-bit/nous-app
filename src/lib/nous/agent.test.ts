@@ -261,6 +261,14 @@ describe("creierul", () => {
     assert.doesNotMatch(scarce.reply, /Șapte scurtături/);
     const norm = readTurn("ce e norma");
     assert.match(norm.reply, /Norme și dovadă socială/);
+    const choice = readTurn("ce e disonanța cognitivă");
+    assert.match(choice.reply, /1,35/);
+    const door = readTurn("ce e gerber");
+    assert.match(door.reply, /8,7/);
+    assert.match(door.reply, /2,43/);
+    assert.doesNotMatch(door.reply, /aproximativ 6/);
+    const shortTitle = readTurn("ce e votul îl aduce ușa");
+    assert.match(shortTitle.reply, /29.380|29380/);
     const green = readTurn("ce e green");
     assert.match(green.reply, /Sunt mai multe/);
     assert.match(green.reply, /29.380|29380/);

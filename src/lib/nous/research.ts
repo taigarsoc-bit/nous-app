@@ -77,6 +77,12 @@ export const researchById: Record<string, Protocol[]> = {
       result: "Sarcina a fost notată −0,45 fără minciună, +1,35 după un dolar și −0,05 după 20 de dolari. Plata mare a justificat vorba. Plata mică a mutat părerea.",
       status: "ține",
     },
+    {
+      cite: "Brehm, J. Abnorm. Soc. Psychol., 1956",
+      n: "225 de studente înscrise; în tabel, 27, 27, 33 și 30 la alegere, 30 cadou; 48 scoase",
+      result: "După o alegere grea, fără informație nouă, obiectul respins a scăzut cu 0,66 pe scara corectată. La cadou, nota corectată nu s-a mișcat. Informația nouă nu a mărit reducerea.",
+      status: "ține",
+    },
   ],
   "norme-dovada": [
     {
@@ -363,7 +369,7 @@ export const researchById: Record<string, Protocol[]> = {
       cite: "Gerber & Green, APSR, 2000",
       n: "29.380 de alegători înregistrați, New Haven, 1998",
       result:
-        "Contactul personal la ușă a urcat prezența la vot cu 8,7 puncte procentuale printre cei contactați, eroare standard 2,6. Apelul telefonic nu a avut efect măsurabil. Poșta a mișcat puțin.",
+        "La ușă, printre cei contactați: +8,7 puncte, eroare standard 2,6. Doar 27,9% au fost găsiți, așa că diferența brută între grupuri a fost 2,43 puncte. Poșta: +0,6 puncte pe plic. Telefonul: 44,5% față de 45,5%, fără efect.",
       status: "ține",
     },
   ],

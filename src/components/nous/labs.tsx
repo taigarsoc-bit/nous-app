@@ -153,10 +153,16 @@ const labEntry: Record<LabId, string> = {
   "inca-unul": "inca-unul",
 };
 
+function metaSource(lab: LabId) {
+  const source = labCatalog.find((item) => item.id === lab)?.source ?? "";
+  return source.split(",")[0]?.trim().toLowerCase() ?? "";
+}
+
 function LabSource({ lab }: { lab: LabId }) {
   const entry = getEntry(labEntry[lab]);
   if (!entry) return null;
-  const protocol = leadProtocol(entry.protocols);
+  const named = entry.protocols?.find((item) => item.cite.toLowerCase().includes(metaSource(lab)));
+  const protocol = named ?? leadProtocol(entry.protocols);
   return (
     <Panel>
       <Kicker>Fișa din atlas</Kicker>
@@ -652,9 +658,9 @@ function DissonanceLab() {
       {phase === "done" && (
         <p className="nous-read text-sm">
           Ai ales {choice === "mare" ? "marea" : "muntele"}. Marea s-a mișcat cu {sea2 - sea}, muntele
-          cu {mountain2 - mountain}. Brehm a găsit, în medie, că opțiunea aleasă urcă și cea respinsă
-          coboară. Dacă la tine nu s-a întâmplat, efectul nu e obligatoriu pe o persoană. Se vede când
-          alegerea e liberă, dificilă și aproape ireversibilă.
+          cu {mountain2 - mountain}. Brehm, 1956: după o alegere grea, obiectul respins a scăzut cu 0,66
+          pe nota corectată. La cadou, nota nu s-a mișcat. Dacă la tine nu s-a întâmplat, efectul nu e
+          obligatoriu pe o persoană.
         </p>
       )}
     </Panel>
