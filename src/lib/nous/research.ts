@@ -385,9 +385,9 @@ export const researchById: Record<string, Protocol[]> = {
   "sisteme-duale": [
     {
       cite: "Frederick, Journal of Economic Perspectives, 2005",
-      n: "3.428 de răspunsuri, 35 de studii",
+      n: "3.428 de răspunsuri, 35 de studii, mai ales studenți",
       result:
-        "Media la testul de reflecție a fost 1,24 din 3. 33% au greșit toate cele trei probleme. 17% le-au nimerit pe toate. Răspunsul rapid „10 cenți” e greșit. Testul măsoară oprirea, nu un al doilea creier.",
+        "Media a fost 1,24 din 3. 33% au avut scor 0, 17% scor 3. MIT 2,18, Toledo 0,57. „10 cenți” e răspunsul rapid greșit. Testul măsoară oprirea, nu un al doilea creier.",
       status: "ține",
     },
   ],

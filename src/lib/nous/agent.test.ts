@@ -338,6 +338,12 @@ describe("creierul", () => {
     assert.match(year.reply, /Brehm/);
     const fake = readTurn("ce e fake news");
     assert.match(fake.reply, /Falsul circulă/);
+    const compare = readTurn("ce e comparatia");
+    assert.match(compare.reply, /Fără N/);
+    assert.match(compare.reply, /0,4%/);
+    const dual = readTurn("ce e sistemul 1");
+    assert.match(dual.reply, /3.428|3428/);
+    assert.match(dual.reply, /1,24/);
     const bothBrehm = readTurn("ce e brehm");
     assert.match(bothBrehm.reply, /Reactanța/);
     assert.match(bothBrehm.reply, /0,66|225/);

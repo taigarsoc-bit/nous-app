@@ -14,7 +14,7 @@ export const part1: Entry[] = [
     substrate:
       "Automatismele stau pe circuite cortico-striate și pe evaluări învățate. Regula și inhibiția unui răspuns dominant recrutează prefrontalul dorsolateral și cingulatul anterior.",
     evidence:
-      "În sarcinile unde intuiția e greșită, cum e testul reflecției cognitive, controlul adesea nu e chemat. Evans și Stanovich au separat tipuri de procese, nu două creiere. Dispoziția analitică prezice rezistența, nu abolirea capcanei.",
+      "Frederick, 2005: 3.428 de răspunsuri în 35 de studii, mai ales studenți. Media la testul de reflecție a fost 1,24 din 3. 33% au avut scor 0. 17% au avut scor 3. La MIT media a fost 2,18, la Toledo 0,57. Evans și Stanovich au separat tipuri de procese, nu două creiere.",
     signature: "Răspuns imediat, încredere mare, justificare construită după.",
     recognize: "Când concluzia a venit înaintea argumentului, Sistemul 2 face doar relații publice.",
     design: "Mută deciziile grele într-un moment lent: pauză, regulă scrisă, a doua privire de la cineva care nu a văzut prima impresie.",

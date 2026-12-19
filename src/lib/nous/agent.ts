@@ -627,8 +627,15 @@ function studyLine(entry: Entry, hint = "") {
   const named = matched.find((item) => hasCountedN(item.n)) ?? matched[0];
   const row = named ?? leadProtocol(entry.protocols);
   if (!row) return "Studiu: fișa nu are încă un protocol cu N. Nu completez eu cifra.";
-  if (!hasCountedN(row.n)) return `Fără N de laborator: ${row.cite}. ${sampleNote(row.n)}. ${clip(row.result, 320)}`;
-  return `Studiu, ${statusLabel[row.status]}: ${row.cite}. ${row.n}. ${clip(row.result, 320)}`;
+  const line = (item: NonNullable<Entry["protocols"]>[number]) =>
+    !hasCountedN(item.n)
+      ? `Fără N de laborator: ${item.cite}. ${sampleNote(item.n)}. ${clip(item.result, 320)}`
+      : `Studiu, ${statusLabel[item.status]}: ${item.cite}. ${item.n}. ${clip(item.result, 320)}`;
+  const first = pool[0];
+  if (!named && first && first !== row && !hasCountedN(first.n) && hasCountedN(row.n)) {
+    return `${line(first)}\n${line(row)}`;
+  }
+  return line(row);
 }
 
 function readingOf(item: Finding) {
