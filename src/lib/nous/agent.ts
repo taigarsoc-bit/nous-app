@@ -1190,6 +1190,10 @@ const conceptEntry: Record<string, string> = {
   "marturie oculara": "protocol-loftus",
   frica: "salienta",
   teama: "salienta",
+  gem: "protocol-optiuni",
+  jam: "protocol-optiuni",
+  gemuri: "protocol-optiuni",
+  gemurile: "protocol-optiuni",
 };
 
 const commonShort = new Set(["dar", "din", "gol", "gri", "lot", "ora", "ore", "joc", "noi", "ton", "mit", "rol", "usa", "zoo", "pix", "fan"]);

@@ -270,6 +270,9 @@ describe("creierul", () => {
     assert.match(dopamine.reply, /Sunt mai multe/);
     assert.match(dopamine.reply, /Dorință fără plăcere/);
     assert.match(dopamine.reply, /Eroarea de predicție/);
+    const jam = readTurn("ce e gem");
+    assert.match(jam.reply, /5.036|5036/);
+    assert.match(jam.reply, /0,02/);
     const said = readTurn("ce zice tajfel");
     assert.doesNotMatch(said.reply, /„ce zice tajfel”/);
     const face = readTurn("ce e kuleshov");
