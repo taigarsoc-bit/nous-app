@@ -255,6 +255,13 @@ describe("creierul", () => {
     assert.match(appeal.reply, /Apelul la frică/);
     const chang = readTurn("ce e chang");
     assert.match(chang.reply, /12 adulți|melatonin/);
+    const groupAsk = readTurn("ce e grup");
+    assert.match(groupAsk.reply, /Sunt mai multe/);
+    assert.match(groupAsk.reply, /Conformitatea/);
+    assert.match(groupAsk.reply, /Polarizarea/);
+    const groupthink = readTurn("ce e gandirea de grup");
+    assert.match(groupthink.reply, /Gândirea de grup/);
+    assert.doesNotMatch(groupthink.reply, /Sunt mai multe/);
     const said = readTurn("ce zice tajfel");
     assert.doesNotMatch(said.reply, /„ce zice tajfel”/);
     const face = readTurn("ce e kuleshov");

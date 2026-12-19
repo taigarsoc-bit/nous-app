@@ -1246,6 +1246,11 @@ function resolveTopic(topic: string): Entry | undefined {
 }
 
 function topicSiblings(topic: string): Entry[] {
+  if (topic === "grup") {
+    return ["conformitate", "identitate-sociala", "gandire-grup", "polarizare-grup"]
+      .map((id) => entryById.get(id))
+      .filter((entry): entry is Entry => Boolean(entry));
+  }
   if (conceptEntry[topic] || fullCover(topic) || entryNamed(`ce e ${topic}`)) return [];
   const tokens = topicTokens(topic);
   if (tokens.length === 0) return [];
