@@ -208,7 +208,7 @@ export const part14: Entry[] = [
     substrate:
       "Nu e o mulțime care își pierde sinele. Este o cameră în care argumentele și statutul au aceeași direcție. Deindividualizarea e alt dosar.",
     evidence:
-      "Revista de după Moscovici și Zavalloni, 1969, și sinteza lui Isenberg, 1986, găsesc polarizare pe atitudini, nu doar pe risc. Direcția ține. Mărimea depinde de cât de clară era înclinația de dinainte.",
+      "Moscovici și Zavalloni, JPSP, 1969: 140 de liceeni din Paris, 18–19 ani, grupuri de 4. Consensul a fost mai extrem decât media individuală de dinainte, pe de Gaulle, pe americani și pe judecăți. Notele private de după au rămas lângă consens.",
     signature: "Ieșiți mai siguri decât ați intrat, și nimeni nu a adus un fapt nou din afară.",
     recognize: "Dacă după discuție nimeni nu e mai aproape de îndoială, camera a amplificat, nu a deliberat.",
     design: "Pune în cameră, înainte de rundă, argumentul cel mai bun al celeilalte părți, spus de cineva din grup.",
@@ -219,9 +219,9 @@ export const part14: Entry[] = [
     related: ["identitate-sociala", "gandire-grup", "camera-ecou"],
     protocols: [
       {
-        cite: "Moscovici & Zavalloni, 1969; Isenberg, 1986",
-        n: "nu e un experiment cu N citit aici. discuții de grup cu o înclinație inițială",
-        result: "Media de după stă mai departe în direcția de dinainte, nu la mijloc. Mărimea depinde de cât de clară era înclinația.",
+        cite: "Moscovici & Zavalloni, JPSP, 1969",
+        n: "140 de liceeni, grupuri de câte 4",
+        result: "După discuția până la consens, consensul a stat mai departe de punctul neutru decât media de dinainte. Notele private de după au urmat consensul. 10 grupuri pe de Gaulle, 5 pe americani, 20 pe judecăți.",
         status: "ține",
       },
     ],

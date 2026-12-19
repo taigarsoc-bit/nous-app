@@ -11,6 +11,7 @@ export function Caiet({ ready }: { go: (next: NousSearch) => void; ready: boolea
   const removeNote = useNous((state) => state.removeNote);
   const toggleSaved = useNous((state) => state.toggleSaved);
   const [body, setBody] = useState("");
+  const [noted, setNoted] = useState(false);
 
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-4">
@@ -22,7 +23,10 @@ export function Caiet({ ready }: { go: (next: NousSearch) => void; ready: boolea
         <Kicker>Notă liberă</Kicker>
         <textarea
           value={body}
-          onChange={(event) => setBody(event.target.value)}
+          onChange={(event) => {
+            setBody(event.target.value);
+            setNoted(false);
+          }}
           rows={3}
           placeholder="O observație, fără fișă"
           className="mt-3 w-full resize-none rounded-sm border border-line bg-bg px-3 py-3 text-sm outline-none placeholder:text-subtle"
@@ -34,10 +38,12 @@ export function Caiet({ ready }: { go: (next: NousSearch) => void; ready: boolea
           onClick={() => {
             addNote(body);
             setBody("");
+            setNoted(true);
           }}
         >
           Adaugă
         </Btn>
+        {noted && <p className="mt-2 text-sm text-muted">Nota e în caiet, pe aparatul ăsta.</p>}
       </Panel>
       <section>
         <Kicker>Fișe păstrate</Kicker>

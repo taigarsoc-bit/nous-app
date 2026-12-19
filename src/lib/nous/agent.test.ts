@@ -204,6 +204,11 @@ describe("creierul", () => {
     const miss = readTurn("ce e clark");
     assert.doesNotMatch(miss.reply, /Creierul care prezice/);
     assert.match(miss.reply, /40/);
+    const group = readTurn("ce e polarizarea de grup");
+    assert.match(group.reply, /140/);
+    const vaccine = readTurn("ce e prebunking");
+    assert.match(vaccine.reply, /2,61/);
+    assert.match(vaccine.reply, /14\.266|14,266/);
     const story = readTurn("ce e transportul narativ");
     assert.match(story.reply, /97/);
     assert.match(story.reply, /11,35/);

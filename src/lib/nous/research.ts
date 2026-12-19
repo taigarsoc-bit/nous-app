@@ -967,9 +967,9 @@ export const researchById: Record<string, Protocol[]> = {
   ],
   prebunking: [
     {
-      cite: "van der Linden și colegii, prebunking",
-      n: "nu e un experiment cu N citit aici. jocuri și clipuri scurte pe tehnici, nu pe o minciună anume",
-      result: "Recunoașterea tehnicii (emoție, polarizare, fals expert) ține zile sau săptămâni în studii. Nu oprește un om deja hotărât.",
+      cite: "Roozenbeek & van der Linden, Palgrave Communications, 2019",
+      n: "14.266 de perechi înainte-după, din 43.687 de răspunsuri",
+      result: "Încrederea în știrile false a coborât de la 2,61 la 2,06, d = 0,52. Știrile reale aproape nu s-au mișcat. Nu a existat grup de control randomizat. Eșantionul s-a oferit singur.",
       status: "ține",
     },
   ],

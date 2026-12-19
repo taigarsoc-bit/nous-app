@@ -168,7 +168,7 @@ export const part10: Entry[] = [
     substrate:
       "Nu e un vaccin biologic. E o schemă învățată: «asta e o tehnică, nu un fapt». Prefrontalul are un criteriu gata când vine atacul.",
     evidence:
-      "McGuire, anii 1960, inoculare clasică. van der Linden și colegii au mutat-o pe prebunking: jocuri și clipuri scurte care arată tehnici ca emoția, polarizarea, falsul expert. Efectele pe recunoașterea tehnicii sunt reale și, în studii, țin zile sau săptămâni. Nu șterg o identitate. Nu opresc un om hotărât.",
+      "Roozenbeek și van der Linden, 2019, jocul Bad News: 14.266 de perechi înainte-după. Încrederea în știrile false a coborât de la 2,61 la 2,06. Știrile reale aproape nu s-au mișcat. Nu a fost un grup de control randomizat, iar jucătorii s-au oferit singuri. Nu măsoară săptămânile de după.",
     signature: "După un exemplu, omul spune «asta e tehnica» înainte să spună «asta e adevărat».",
     recognize: "Dacă poți numi tehnica dintr-o frază nouă, vaccinul a prins. Dacă doar repeți exemplul, nu.",
     design: "Arată tehnica pe un caz neutru, apoi taci. Omul face legătura. Nu-i ține tu predica.",
