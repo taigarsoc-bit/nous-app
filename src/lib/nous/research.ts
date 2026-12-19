@@ -102,8 +102,8 @@ export const researchById: Record<string, Protocol[]> = {
   ],
   conformitate: [
     {
-      cite: "Asch, Psychological Monographs, 1956",
-      n: "condiția clasică 50 contra 37 de controale; monografia N=123",
+      cite: "Asch, Groups, Leadership and Men, 1951",
+      n: "50 în grup, 37 de controale; monografia din 1956, N=123",
       result: "68% din estimările critice au rămas corecte. Media: 3,84 greșeli din 12, față de 0,08 la control. Un sfert nu a cedat deloc. O treime a mers cu grupul la cel puțin jumătate din încercări.",
       status: "ține",
     },

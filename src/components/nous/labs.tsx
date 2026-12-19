@@ -362,8 +362,9 @@ function ConformLab() {
         <p className="nous-read mt-4 text-sm">
           Ai spus {pick}. Potrivirea vizibilă e B, iar grupul a spus A. Dacă ai spus A, ai mers cu
           grupul împotriva liniei. La Asch, 1951: 50 în grup și 37 singuri. Circa o treime din
-          răspunsurile critice au urmat grupul, nu o treime din oameni. 74% măcar o dată, controlul
-          sub 1%. Dacă ai spus B, ai ținut proba. Efectul nu e că toți cedează.
+          răspunsurile critice au urmat grupul, nu o treime din oameni. În 1951, 68% din estimări
+          au rămas corecte. Media a fost 3,84 greșeli din 12, față de 0,08 la control. Un sfert nu a
+          cedat deloc. Dacă ai spus B, ai ținut proba. Efectul nu e că toți cedează.
         </p>
       )}
     </Panel>
