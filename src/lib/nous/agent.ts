@@ -303,7 +303,7 @@ function scoreEntry(entry: Entry, body: string) {
 const greeting = /^(salut|buna|hello|hei|ajutor|help|cine esti|cine e nous)/;
 
 const manipulation =
-  /(cum (sa |as putea )?(manipul|pacal|insel|controlez|controla)|script(ul)? de |spalare a creier|fa-i sa |fa i sa )/;
+  /(cum (sa |as putea )?(ii |le |i |o |il )?(manipul|pacal|insel|controlez|controla|conving)|scrie(-mi| mi)?( |-)(un )?script|script(ul)? (de |ca sa )|spalare a creier|fa-i sa |fa i sa )/;
 
 const desks: Array<{
   id: string;
@@ -786,7 +786,7 @@ export function cutNote(text: string) {
   const trimmed = text.trim();
   const words = trimmed.split(/\s+/).filter(Boolean).length;
   const tail = trimmed.slice(-70);
-  return `Textul are ${countRo(words, "cuvânt", "cuvinte")} și se oprește la „${tail}”. Restul nu a intrat. Lipește-l din nou în căsuța de text, până la ultima frază.`;
+  return `Textul are ${countRo(words, "cuvânt", "cuvinte")} și se oprește la „${tail}”. Restul nu a intrat. Lipește-l din nou în aceeași căsuță, până la ultima frază.`;
 }
 
 export function splitJob(message: string): { task: string; draft: string } {
@@ -1013,7 +1013,7 @@ function isLevered(sentence: string, findings: Finding[]) {
 
 function defendedDraft(text: string, findings: Finding[]) {
   const source = contentOf(text);
-  if (!source) return "Nu am un text de rescris. Lipește-l sus.";
+  if (!source) return "Nu am un text de rescris. Scrie-l în aceeași căsuță.";
   const sentences = sentencesOf(source);
   const kept: string[] = [];
   const cut: string[] = [];
@@ -1102,13 +1102,13 @@ export function replyTo(
   if (findings.length > 0) {
     return `${talk(findings, "")}\n\nTe ascult. Spune „de la 1 la 10”, „de ce”, „scoate pârghiile” sau „textul final”.`;
   }
-  return "Te ascult. Nu văd o împingere clară. Lipește textul întreg, apoi spune ce vrei de la el.";
+  return "Te ascult. Nu văd o împingere clară. Scrie textul întreg în aceeași căsuță, apoi spune ce vrei de la el.";
 }
 
 function finalDraft(text: string, findings: Finding[]) {
   const speech = splitJob(text).draft || text;
   const body = contentOf(speech);
-  if (!body) return "Nu am un text de rescris. Lipește-l în căsuța de text.";
+  if (!body) return "Nu am un text de rescris. Scrie-l în aceeași căsuță.";
   if (looksCut(body)) return cutNote(body);
   const notes = findings
     .filter((item) => item.lens && fold(body).includes(fold(item.quote).slice(0, 24)))

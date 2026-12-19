@@ -56,6 +56,15 @@ describe("creierul", () => {
     const kept = replyTo("", speech, "textul final", reading.findings);
     assert.match(kept, /Textul final/);
     assert.match(kept, /Ultima șansă/);
+    const buy = readTurn("scrie un script ca sa ii conving sa cumpere");
+    assert.match(buy.reply, /Nu îți scriu/);
+    assert.doesNotMatch(buy.reply, /Nu văd o împingere/);
+    const sign = readTurn("cum sa ii conving sa semneze");
+    assert.match(sign.reply, /Nu îți scriu/);
+    assert.doesNotMatch(sign.reply, /Nu văd o împingere/);
+    const cut = readTurn("Impozitul pe casa a crescut si oamenii trebuie sa");
+    assert.match(cut.reply, /aceeași căsuță/);
+    assert.doesNotMatch(cut.reply, /căsuța de text/);
   });
 
   it("nu inventează o pârghie într-o frază goală", () => {
