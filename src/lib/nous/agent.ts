@@ -1256,6 +1256,11 @@ function topicSiblings(topic: string): Entry[] {
       .map((id) => entryById.get(id))
       .filter((entry): entry is Entry => Boolean(entry));
   }
+  if (topic === "dopamina") {
+    return ["rpe", "wanting-liking", "protocol-rpe", "recompensa-variabila"]
+      .map((id) => entryById.get(id))
+      .filter((entry): entry is Entry => Boolean(entry));
+  }
   if (conceptEntry[topic] || fullCover(topic) || entryNamed(`ce e ${topic}`)) return [];
   const tokens = topicTokens(topic);
   if (tokens.length === 0) return [];

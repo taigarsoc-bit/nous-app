@@ -266,6 +266,10 @@ describe("creierul", () => {
     assert.match(memory.reply, /Sunt mai multe/);
     assert.match(memory.reply, /Memorie și context/);
     assert.match(memory.reply, /40,8/);
+    const dopamine = readTurn("ce e dopamina");
+    assert.match(dopamine.reply, /Sunt mai multe/);
+    assert.match(dopamine.reply, /Dorință fără plăcere/);
+    assert.match(dopamine.reply, /Eroarea de predicție/);
     const said = readTurn("ce zice tajfel");
     assert.doesNotMatch(said.reply, /„ce zice tajfel”/);
     const face = readTurn("ce e kuleshov");
