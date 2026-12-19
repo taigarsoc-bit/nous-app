@@ -81,7 +81,7 @@ export const trails: Trail[] = [
       { kind: "entry", id: "rpe" },
       { kind: "entry", id: "wanting-liking" },
       { kind: "entry", id: "obicei" },
-      { kind: "lab", id: "stroop" },
+      { kind: "entry", id: "protocol-rpe" },
     ],
   },
   {
