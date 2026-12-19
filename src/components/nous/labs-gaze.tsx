@@ -123,8 +123,8 @@ export function GapLab() {
   return (
     <Panel>
       <p className="nous-read text-sm">
-        Pe care îl deschizi? Curiozitatea, la Loewenstein, doare când vezi gaura și nu o poți umple.
-        Titlul fabrică gaura. Închiderea, chiar banală, se simte ca o recompensă.
+        Pe care îl deschizi? Loewenstein a descris golul de informație. Kang, 2009, a măsurat plata
+        pentru răspuns, nu o durere. Titlul fabrică gaura. Închiderea, chiar banală, se simte ca o recompensă.
       </p>
       {!pick && (
         <div className="mt-4 flex flex-col gap-2">
@@ -141,8 +141,7 @@ export function GapLab() {
           Ai ales varianta {pick === "gaura" ? "cu gaură" : "închisă"}. Conținutul celei cu gaură, dacă
           ar exista, ar fi aici un proces-verbal public, numărul 14, deja pe site-ul primăriei. Gaura
           era produsul. Faptul era plicticos și complet. Dacă ai ales totuși gaura, ai simțit mâncărimea,
-          nu valoarea. Dacă ai ales orarul, ai ocolit captura de data asta. Grupurile, în medie, nu o
-          ocolesc.
+          nu valoarea. Dacă ai ales orarul, ai ocolit captura de data asta. O alegere a ta nu e un grup.
         </p>
       )}
     </Panel>

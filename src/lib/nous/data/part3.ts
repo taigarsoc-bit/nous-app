@@ -322,7 +322,7 @@ export const part3: Entry[] = [
     substrate:
       "E o schemă prefrontală de detectare. Odată învățată, detectarea devine mai rapidă. Merită antrenată înainte, nu în mijlocul furiei.",
     evidence:
-      "McGuire pe atitudini culturale. Jocurile de prebunking reduc încrederea în știri fabricate, cu efecte mici-moderate, care se sting dacă nu sunt repetate. Nu e imunitate permanentă.",
+      "McGuire, Sociometry, 1961: 168 de studenți. Atacul singur a dus credința de la 12,44 la 9,94. Cu apărare, 11,32. Refutația a ținut când atacul repeta contraargumentele refutate și nu a ținut pe contraargumente noi. Lucrarea nu măsoară săptămânile de după. Prebunking-ul din 2019 e pe altă fișă.",
     signature: "Omul numește trucul înainte să se lase în conținut. Ăsta e scarcitate, nu o ofertă.",
     recognize: "Emoție înainte de fapt, un inamic caricaturizat, urgență să distribui: oprește-te la formă.",
     design: "Învață tehnicile pe exemple slabe, înainte de campanie, și arată că trucul poate fi și al taberei tale. Un vaccin într-un singur sens e recrutare.",

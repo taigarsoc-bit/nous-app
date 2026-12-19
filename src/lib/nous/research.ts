@@ -217,9 +217,21 @@ export const researchById: Record<string, Protocol[]> = {
   ],
   "expunere-mera": [
     {
-      cite: "Zajonc, 1968, și replicările de simplă expunere",
-      n: "nu e un experiment cu N citit aici. efecte mici spre moderate, mai tari la stimuli slabi la început",
-      result: "Repetiția crește plăcerea față de un stimul neutru. Nu transformă un dușman în prieten prin simpla apariție.",
+      cite: "Zajonc, JPSP Monograph Supplement, 1968",
+      n: "72 de subiecți în experimentul I, câte 12 pe replicare",
+      result: "Cuvintele fără sens, pronunțate, au fost notate mai bine pe scara bun-rău după 0, 1, 2, 5, 10 și 25 de expuneri: F = 5,64, df = 5/355. Toate cele 12 cuvinte au urcat. Nota era „ce înseamnă”, nu „cât îmi place”.",
+      status: "ține",
+    },
+    {
+      cite: "Zajonc, JPSP Monograph Supplement, 1968, experimentul II",
+      n: "nu e un experiment cu N citit aici. textul spune că, în rest, a fost identic cu primul",
+      result: "Caractere privite pasiv, circa 2 secunde, fără pronunție: F = 4,72, df = 5/335. Efectul a apărut la toate stimulii în afară de unul. Tot o notă de sens, nu de plăcere.",
+      status: "ține",
+    },
+    {
+      cite: "Zajonc, JPSP Monograph Supplement, 1968, fețe",
+      n: "nu e un experiment cu N citit aici. același desen ca la caractere",
+      result: "Pe fotografii, nota a fost cât de mult ar putea să le placă omul: F = 9,96, df = 5/355. Doar 9 din 12 fețe au arătat efectul. Nu e o lege pe orice față.",
       status: "ține",
     },
   ],
@@ -289,9 +301,9 @@ export const researchById: Record<string, Protocol[]> = {
   ],
   reactanta: [
     {
-      cite: "Brehm, A Theory of Psychological Reactance, 1966",
-      n: "nu e un experiment cu N citit aici. replicată în sănătate și în persuasiune, fără un singur d canonic",
-      result: "O libertate importantă, luată pe un ton care controlează, crește dorința pentru lucrul interzis. Limita explicată și aleasă produce mai puțină reactanță.",
+      cite: "Brehm & Cole, JPSP, 1966",
+      n: "77 de studenți bărbați recrutați, 60 analizați, 15 pe celulă",
+      result: "După o cola nesolicitată, 14 din 15 au ajutat la stivuit hârtii când nota conta puțin. Când nota conta mult, doar 2 din 15 au ajutat. Fără cola, 16 din 30 au ajutat. Nu e studiul cu jucăria interzisă. E un favor care ia libertatea de a nu datora.",
       status: "ține",
     },
   ],
@@ -313,9 +325,9 @@ export const researchById: Record<string, Protocol[]> = {
   ],
   inoculare: [
     {
-      cite: "McGuire, anii 1960; jocurile de prebunking",
-      n: "nu e un experiment cu N citit aici. efecte mici-moderate pe recunoașterea tehnicii",
-      result: "Amenințarea slabă plus refutația reduc prinderea unui atac ulterior. Efectul se stinge dacă nu e repetat. Nu e imunitate și nu mută o identitate.",
+      cite: "McGuire, Sociometry, 1961",
+      n: "168 de studenți la psihologie introductivă, Universitatea Illinois",
+      result: "Fără atac, credința a stat la 12,44 pe o scară de 15. Atacul singur a coborât-o la 9,94. Cu apărare, media a fost 11,32. Refutația a ținut aproape de control când atacul folosea aceleași contraargumente, 12,26. Pe contraargumente noi, refutația singură nu a ținut: 9,96 și 9,62. Lucrarea nu măsoară săptămânile de după. Sunt truisme de sănătate, nu o identitate.",
       status: "ține",
     },
   ],

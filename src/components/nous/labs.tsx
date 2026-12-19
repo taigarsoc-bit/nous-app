@@ -30,7 +30,7 @@ export function Labs({
   lab,
   trail,
 }: {
-  lab?: LabId;
+  lab?: string;
   go: (next: NousSearch) => void;
   trail?: string;
 }) {
@@ -128,7 +128,7 @@ export function Labs({
       {lab === "kuleshov" && <KuleshovLab />}
       {lab === "gol" && <GapLab />}
       {lab === "inca-unul" && <OneMoreLab />}
-      <LabSource lab={lab} />
+      <LabSource lab={meta.id} />
     </div>
   );
 }

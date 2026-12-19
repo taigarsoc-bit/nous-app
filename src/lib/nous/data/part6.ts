@@ -234,7 +234,7 @@ export const part6: Entry[] = [
     substrate:
       "Conflictul dintre normă externă și agent este o temă prefrontală și de insulă: furie, nu doar dorință. Nu e un centru al rebeliunii.",
     evidence:
-      "Reactanța e replicată în sănătate și în persuasiune. Efectele sunt mai mari când libertatea era importantă și tonul e controlling. Nu orice limită produce reactanță. Limitele explicate și alese de om produc mai puțină.",
+      "Brehm și Cole, 1966: 60 de bărbați analizați. După un favor, 14 din 15 au întors ajutorul când miza era mică, și doar 2 din 15 când miza era mare. Cartea din 1966 nu e citită aici ca experiment cu N. Nu orice limită produce reactanță.",
     signature: "După o interdicție, gândul la lucrul interzis e mai des decât înainte.",
     recognize: "Dacă motivația de acum este să nu ți se spună ție, ai părăsit scopul inițial.",
     design: "Oferă controlul: ore alese de om, nu un lacăt străin. Explică limita. Lasă o libertate vizibilă lângă restricție.",
@@ -432,7 +432,7 @@ export const part6: Entry[] = [
     substrate:
       "Familiaritatea perceptuală nu cere recuperarea sursei. De aceea poate ocoli argumentul. Hipocampul poate tăcea în timp ce evaluarea se mișcă.",
     evidence:
-      "Efectul e replicat de multe ori, cu mărimi mici spre moderate, mai tare pentru stimuli slabi la început. Nu transformă un dușman în prieten prin simpla apariție.",
+      "Zajonc, 1968, experimentul I: 72 de oameni. Expunerea a urcat nota de sens, F = 5,64. În experimentul II, privirea pasivă a dat F = 4,72, fără ca textul să rescrie N. Pe fețe, doar 9 din 12 au urmat tiparul. Nu transformă un dușman în prieten.",
     signature: "Îl recunoști, deci îți inspiră mai puțină suspiciune, fără să știi de ce.",
     recognize: "Dacă preferința a crescut și dovezile nu, ai fost expus, nu informat.",
     design: "Pentru un mesaj cinstit, repetiția se însoțește de substanță. Pentru apărare, observă când ceva ți-e drag doar pentru că e mereu acolo.",

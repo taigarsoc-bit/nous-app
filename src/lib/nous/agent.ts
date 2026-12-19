@@ -1,5 +1,5 @@
 import { entries, entryById } from "@/lib/nous/catalog";
-import { hasCountedN, leadProtocol } from "@/lib/nous/protocol";
+import { hasCountedN, leadProtocol, sampleNote } from "@/lib/nous/protocol";
 import type { Entry } from "@/lib/nous/types";
 
 export type Finding = {
@@ -616,7 +616,7 @@ const statusLabel = { ține: "ține", mort: "nu s-a ținut", mic: "efect mic", c
 function studyLine(entry: Entry) {
   const row = leadProtocol(entry.protocols);
   if (!row) return "Studiu: fișa nu are încă un protocol cu N. Nu completez eu cifra.";
-  if (!hasCountedN(row.n)) return `Fără N de laborator: ${row.cite}. ${row.n}. ${clip(row.result, 320)}`;
+  if (!hasCountedN(row.n)) return `Fără N de laborator: ${row.cite}. ${sampleNote(row.n)}. ${clip(row.result, 320)}`;
   return `Studiu, ${statusLabel[row.status]}: ${row.cite}. ${row.n}. ${clip(row.result, 320)}`;
 }
 
@@ -1132,12 +1132,6 @@ function resolveTopic(topic: string): Entry | undefined {
     tokens.some((token) => entry.tags.some((tag) => fold(tag).split(/[^a-z0-9]+/).includes(token))),
   );
   if (tagged.length === 1) return tagged[0];
-  if (tagged.length > 1) {
-    const counted = tagged.filter((entry) =>
-      entry.protocols?.some((item) => hasCountedN(item.n) && /\d/.test(item.n)),
-    );
-    if (counted.length === 1) return counted[0];
-  }
   const law = laws.find((item) =>
     item.keys.some((key) => {
       const foldedKey = fold(key);
@@ -1145,6 +1139,18 @@ function resolveTopic(topic: string): Entry | undefined {
     }),
   );
   return law ? entryById.get(law.id) : undefined;
+}
+
+function topicSiblings(topic: string): Entry[] {
+  if (entryNamed(`ce e ${topic}`)) return [];
+  const tokens = topic.split(/[^a-z0-9]+/).filter((word) => word.length >= 4);
+  if (tokens.length === 0) return [];
+  const idHits = entries.filter((entry) => tokens.some((token) => fold(entry.id).split("-").includes(token)));
+  if (idHits.length === 1) return [];
+  const tagged = entries.filter((entry) =>
+    tokens.some((token) => entry.tags.some((tag) => fold(tag).split(/[^a-z0-9]+/).includes(token))),
+  );
+  return tagged.length >= 2 && tagged.length <= 3 ? tagged : [];
 }
 
 function entryNamed(text: string): Entry | undefined {
@@ -1173,8 +1179,10 @@ export function readTurn(raw: string, previous = ""): { reply: string; speech: s
   const text = raw.trim();
   if (!text) return { reply: "Scrie o întrebare sau un text.", speech: "", task: "", findings: [] };
   const topic = askTopic(text);
-  const namedEntry = topic ? resolveTopic(topic) : undefined;
+  const siblings = topic ? topicSiblings(topic) : [];
+  const namedEntry = siblings.length > 1 ? undefined : topic ? resolveTopic(topic) : undefined;
   const follow =
+    siblings.length === 0 &&
     !namedEntry &&
     previous.trim().length > 40 &&
     text.length < 90 &&
@@ -1183,6 +1191,15 @@ export function readTurn(raw: string, previous = ""): { reply: string; speech: s
     const reading = consult("", previous);
     const findings = reading.kind === "answer" || reading.kind === "guard" ? reading.findings : [];
     return { reply: replyTo("", previous, text, findings), speech: previous, task: text, findings };
+  }
+  if (siblings.length > 1) {
+    const findings = siblings.map((entry) => ({ entry, quote: entry.title, agent: entry.title, lens: lensFor(entry) }));
+    return {
+      reply: ["Sunt mai multe fișe.", ...siblings.map((entry) => `${entry.title}\n${studyLine(entry)}`)].join("\n\n"),
+      speech: "",
+      task: text,
+      findings,
+    };
   }
   if (namedEntry) {
     const hit: Finding = { entry: namedEntry, quote: namedEntry.title, agent: namedEntry.title, lens: lensFor(namedEntry) };

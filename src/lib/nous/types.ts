@@ -73,7 +73,7 @@ export type Trail = {
 export type NousSearch = {
   view: ViewId;
   id?: string;
-  lab?: LabId;
+  lab?: string;
   q?: string;
   t?: string;
   m?: string;

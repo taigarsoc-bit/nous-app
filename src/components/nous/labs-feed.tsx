@@ -119,10 +119,10 @@ export function ZeigarnikLab() {
       )}
       {phase === "done" && (
         <p className="nous-read text-sm">
-          Deschise ținute minte: {openHits} din 3. Închise: {closedHits} din 3. Dacă deschisele au
-          câștigat, ai văzut efectul pe tine, o dată. Dacă nu, e tot compatibil cu literatura:
-          restanța trage mai ales când scopul conta. Un badge face exact asta — lasă bucla fără
-          sfârșit, ca să rămâi cu ea.
+          Deschise ținute minte: {openHits} din 3. Închise: {closedHits} din 3. O rundă a ta nu e
+          studiul din 1927 și nu răstoarnă meta-analiza: raportul ponderat a fost 0,99. Un badge
+          lasă restanța fără oră de închidere. Asta e o buclă, nu dovada că neterminatul se ține
+          mai bine în memorie.
         </p>
       )}
     </Panel>

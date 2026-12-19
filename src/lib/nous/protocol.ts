@@ -20,6 +20,12 @@ function animalOnly(n: string, result: string) {
   return !/\bla om\b/.test(sample);
 }
 
+export function sampleNote(n: string) {
+  if (hasCountedN(n)) return n;
+  const rest = n.replace(/^nu e un experiment cu N citit aici\.?\s*/i, "").trim();
+  return rest || "fără un N citit";
+}
+
 export function leadProtocol<T extends { n: string; result: string; status: string }>(protocols?: T[]) {
   if (!protocols?.length) return undefined;
   const human = protocols.filter((item) => hasCountedN(item.n) && !animalOnly(item.n, item.result));
