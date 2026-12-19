@@ -262,6 +262,10 @@ describe("creierul", () => {
     const groupthink = readTurn("ce e gandirea de grup");
     assert.match(groupthink.reply, /Gândirea de grup/);
     assert.doesNotMatch(groupthink.reply, /Sunt mai multe/);
+    const memory = readTurn("ce e memorie");
+    assert.match(memory.reply, /Sunt mai multe/);
+    assert.match(memory.reply, /Memorie și context/);
+    assert.match(memory.reply, /40,8/);
     const said = readTurn("ce zice tajfel");
     assert.doesNotMatch(said.reply, /„ce zice tajfel”/);
     const face = readTurn("ce e kuleshov");
