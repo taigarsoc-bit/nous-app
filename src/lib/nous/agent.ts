@@ -613,8 +613,11 @@ function stackLine(findings: Finding[]) {
 
 const statusLabel = { ține: "ține", mort: "nu s-a ținut", mic: "efect mic", contestat: "contestat" } as const;
 
-function studyLine(entry: Entry) {
-  const row = leadProtocol(entry.protocols);
+function studyLine(entry: Entry, hint = "") {
+  const named = hint
+    ? entry.protocols?.find((item) => fold(item.cite).split(/[^a-z0-9]+/).includes(hint))
+    : undefined;
+  const row = named ?? leadProtocol(entry.protocols);
   if (!row) return "Studiu: fișa nu are încă un protocol cu N. Nu completez eu cifra.";
   if (!hasCountedN(row.n)) return `Fără N de laborator: ${row.cite}. ${sampleNote(row.n)}. ${clip(row.result, 320)}`;
   return `Studiu, ${statusLabel[row.status]}: ${row.cite}. ${row.n}. ${clip(row.result, 320)}`;
@@ -1125,12 +1128,18 @@ const conceptEntry: Record<string, string> = {
   raritate: "scarcitate",
 };
 
+const commonShort = new Set(["dar", "gol", "gri", "lot", "ora", "ore", "joc", "noi", "ton", "mit", "rol", "usa", "vot", "zoo", "pix", "fan"]);
+
+function topicTokens(topic: string) {
+  return topic.split(/[^a-z0-9]+/).filter((word) => word.length >= 4 || (word.length === 3 && !commonShort.has(word)));
+}
+
 function resolveTopic(topic: string): Entry | undefined {
   const concept = conceptEntry[topic] ? entryById.get(conceptEntry[topic]) : undefined;
   if (concept) return concept;
   const titled = entryNamed(`ce e ${topic}`);
   if (titled) return titled;
-  const tokens = topic.split(/[^a-z0-9]+/).filter((word) => word.length >= 4);
+  const tokens = topicTokens(topic);
   if (tokens.length === 0) return undefined;
   const idHits = entries.filter((entry) => {
     const parts = fold(entry.id).split("-");
@@ -1157,7 +1166,7 @@ function resolveTopic(topic: string): Entry | undefined {
 
 function topicSiblings(topic: string): Entry[] {
   if (conceptEntry[topic] || entryNamed(`ce e ${topic}`)) return [];
-  const tokens = topic.split(/[^a-z0-9]+/).filter((word) => word.length >= 4);
+  const tokens = topicTokens(topic);
   if (tokens.length === 0) return [];
   const idHits = entries.filter((entry) => tokens.some((token) => fold(entry.id).split("-").includes(token)));
   if (idHits.length === 1) return [];
@@ -1209,7 +1218,7 @@ export function readTurn(raw: string, previous = ""): { reply: string; speech: s
   if (siblings.length > 1) {
     const findings = siblings.map((entry) => ({ entry, quote: entry.title, agent: entry.title, lens: lensFor(entry) }));
     return {
-      reply: ["Sunt mai multe fișe.", ...siblings.map((entry) => `${entry.title}\n${studyLine(entry)}`)].join("\n\n"),
+      reply: ["Sunt mai multe fișe.", ...siblings.map((entry) => `${entry.title}\n${studyLine(entry, topic)}`)].join("\n\n"),
       speech: "",
       task: text,
       findings,

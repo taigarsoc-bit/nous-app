@@ -59,7 +59,7 @@ export const part9: Entry[] = [
     title: "Corecția nu îi face, de regulă, mai greșiți",
     kicker: "Nyhan & Reifler, 2010 · Wood & Porter, 2019",
     summary:
-      "Backfire-ul spune că un fapt care îți lovește tabăra te împinge și mai departe de fapt. Nyhan și Reifler l-au văzut în unele condiții, inclusiv pe armele din Irak. Wood și Porter au testat 52 de corecții pe peste 10.100 de oameni și nu au găsit niciuna care să dea backfire.",
+      "Backfire-ul spune că un fapt care îți lovește tabăra te împinge și mai departe de fapt. Nyhan și Reifler, 2010, l-au văzut în unele condiții: 130 de studenți în 2005, apoi 197 în 2006. În 2006, corecția despre armele din Irak nu a mai inversat conservatorii ca grup. Wood și Porter au testat 52 de corecții pe peste 10.100 de oameni și nu au găsit niciuna care să dea backfire.",
     mechanism:
       "Identitatea poate face corecția să doară și să fie respinsă. Asta nu e același lucru cu a te mișca în direcția opusă. În eșantioanele mari, oamenii se apropie de fapt, inclusiv când faptul le contrazice tabăra. Refuzul rămâne. Inversarea nu e legea.",
     substrate:
@@ -77,9 +77,9 @@ export const part9: Entry[] = [
     protocols: [
       {
         cite: "Nyhan & Reifler, Polit. Behav., 2010",
-        n: "nu e un experiment cu N citit aici. patru experimente, unele cu inversare",
+        n: "130 de studenți în 2005; 197 în 2006, modelele pe 195",
         result:
-          "Pe unele condiții, conservatorii cărora li s-a spus că nu s-au găsit arme în Irak au devenit mai siguri că se găsiseră.",
+          "În 2005, conservatorii corectați au crezut mai tare că Irakul avea arme. În 2006, pe taxe, acordul lor a urcat de la 36% la 67%, n=60. Pe Irak, inversarea nu a ținut la conservatori ca grup. Studenți, nu un eșantion național.",
         status: "contestat",
       },
       {
@@ -267,15 +267,15 @@ export const part9: Entry[] = [
     protocols: [
       {
         cite: "Yoo et al., Curr. Biol., 2007",
-        n: "26, din care 14 priveați ~35 h",
+        n: "26, din care 14 privați ~35 h",
         result:
           "+60% activare de amigdală la imagini negative, t(24) = 3,2, p = 0,004. Volum activat ~3×. Cuplaj mai slab cu prefrontalul medial.",
         status: "ține",
       },
       {
         cite: "Yoo et al., Nat. Neurosci., 2007",
-        n: "nu e un experiment cu N citit aici. o noapte de privare, înainte de învățare",
-        result: "Encodarea hipocampică și reținerea ulterioară scad. Somnul dinainte contează, nu doar cel de după.",
+        n: "28 de oameni, 14 în fiecare grup",
+        result: "După circa 35 de ore fără somn, d′ a fost 2,17, față de 2,58 după o noapte de somn. Deficitul raportat e 19%. La encodare, hipocampul posterior a fost mai puțin activ. E alt studiu decât cel cu amigdala.",
         status: "ține",
       },
     ],

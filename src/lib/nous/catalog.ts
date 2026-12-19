@@ -295,7 +295,7 @@ export const audit: { claim: string; id: string; verdict: string }[] = [
   {
     claim: "Corecția îi face pe oameni mai greșiți",
     id: "protocol-backfire",
-    verdict: "Nu ca regulă. Nyhan, 2010, a văzut inversarea pe unele condiții. Wood și Porter: peste 10.100 de oameni, 52 de teme, niciun backfire.",
+    verdict: "Nu ca regulă. Nyhan, 2010: 130, apoi 197. În 2005, pe armele din Irak, unii conservatori au devenit mai siguri de greșeală. În 2006, pe aceeași temă, nu. Wood și Porter: peste 10.100 de oameni, 52 de teme, niciun backfire.",
   },
   {
     claim: "Când sunt mulți, nimeni nu ajută",
