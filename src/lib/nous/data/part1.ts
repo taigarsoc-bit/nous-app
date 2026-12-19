@@ -20,7 +20,7 @@ export const part1: Entry[] = [
     design: "Mută deciziile grele într-un moment lent: pauză, regulă scrisă, a doua privire de la cineva care nu a văzut prima impresie.",
     refuse: "Nu trata oamenii ca pe niște iraționali de exploatat. Capcana etică e un mediu care se hrănește doar din viteză, fără o ieșire lentă.",
     limits: "Metafora nu e anatomie. Nu există un comutator. «95% din decizii sunt emoționale» nu e din Kahneman și nu e măsurat. Multe erori vin din cunoaștere lipsă, nu din lene.",
-    tags: ["sistem 1", "sistem 2", "kahneman", "decizie", "intuitie", "control"],
+    tags: ["sistem 1", "sistem 2", "kahneman", "decizie", "intuitie", "control", "frederick", "crt", "reflectie"],
     related: ["control-executiv", "conflict-acc", "prospect"],
   },
   {

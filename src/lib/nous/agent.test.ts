@@ -229,6 +229,16 @@ describe("creierul", () => {
     const asian = readTurn("ce e problema asiatica");
     assert.match(asian.reply, /600 de vieți/);
     assert.doesNotMatch(asian.reply, /600 de oameni/);
+    const sunkAsk = readTurn("ce e cost scufundat");
+    assert.match(sunkAsk.reply, /4,11/);
+    assert.doesNotMatch(sunkAsk.reply, /Sunt mai multe/);
+    assert.doesNotMatch(sunkAsk.reply, /Reziduul/);
+    const crtAsk = readTurn("ce e testul de reflectie");
+    assert.match(crtAsk.reply, /1,24/);
+    const mythAsk = readTurn("ce e 10 la suta din creier");
+    assert.match(mythAsk.reply, /Cimitirul/);
+    const scarceTypo = readTurn("ce e scaritate");
+    assert.match(scarceTypo.reply, /Scarcitatea/);
     const said = readTurn("ce zice tajfel");
     assert.doesNotMatch(said.reply, /„ce zice tajfel”/);
     const face = readTurn("ce e kuleshov");

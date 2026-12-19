@@ -1182,6 +1182,11 @@ const conceptEntry: Record<string, string> = {
   amigdala: "deturnare-amigdala",
   "problema asiatica": "protocol-asian",
   "boala asiatica": "protocol-asian",
+  "testul de reflectie": "sisteme-duale",
+  "reflectie cognitiva": "sisteme-duale",
+  "10 la suta din creier": "protocol-mituri",
+  "creierul foloseste 10": "protocol-mituri",
+  "creierul foloseste 10%": "protocol-mituri",
 };
 
 const commonShort = new Set(["dar", "din", "gol", "gri", "lot", "ora", "ore", "joc", "noi", "ton", "mit", "rol", "usa", "zoo", "pix", "fan"]);

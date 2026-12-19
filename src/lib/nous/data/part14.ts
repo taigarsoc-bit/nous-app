@@ -92,7 +92,7 @@ export const part14: Entry[] = [
     refuse: "Nu ascunde costul până după da.",
     limits:
       "Efectul ține în laboratorul de complianță. Nu spune cât de des se întâmplă la un abonament sau la o mașină. Acolo se amestecă și fricțiunea de ieșire, care e alt mecanism.",
-    tags: ["lowball", "cialdini", "cost", "angajament", "ora", "dimineata"],
+    tags: ["lowball", "cialdini", "angajament", "ora", "dimineata"],
     related: ["usa-in-usa", "consistenta", "frictiune"],
     protocols: [
       {

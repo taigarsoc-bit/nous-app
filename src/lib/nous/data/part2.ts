@@ -86,7 +86,7 @@ export const part2: Entry[] = [
     design: "Lasă o ieșire ușoară. Ea reduce durerea anticipată și ajută decizia, nu doar vânzarea.",
     refuse: "Nu fabrica o posesie, e deja al tău, ca să faci renunțarea dureroasă.",
     limits: "Uneori refuzul de risc e precauție rațională, nu o biasare. Ruina reală nu e o cană.",
-    tags: ["pierdere", "endowment", "dotare", "status quo", "thaler"],
+    tags: ["pierdere", "endowment", "dotare", "status quo", "thaler", "cana"],
     related: ["prospect", "angajament-prealabil", "scarcitate"],
   },
   {

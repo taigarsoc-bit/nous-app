@@ -196,7 +196,7 @@ export const part5: Entry[] = [
     design: "Loturi: mesaje de trei ori pe zi, nu la fiecare vibrație. O sarcină închisă lasă mai puțin reziduu decât una abandonată la mijloc.",
     refuse: "Nu întrerupe munca adâncă a cuiva cu un prompt care putea aștepta un lot.",
     limits: "Unele comutări sunt necesare. Expertiza reduce costul, nu îl șterge. Un studiu vechi de multitasking nu e o sentință despre o generație.",
-    tags: ["reziduu", "switch", "multitasking", "leroy", "notificare", "cost"],
+    tags: ["reziduu", "switch", "multitasking", "leroy", "notificare"],
     related: ["control-executiv", "conflict-acc", "zeigarnik", "aparare-feed"],
   },
   {
