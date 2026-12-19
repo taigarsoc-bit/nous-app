@@ -1,5 +1,5 @@
 import { Btn, Panel } from "@/components/nous/ui";
-import { useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 
 const pulls = [1, 2, 4, 7, 11, 16];
 
@@ -141,7 +141,10 @@ const headlines = [
 ];
 
 export function NegativityLab() {
-  const order = useMemo(() => [...headlines].sort(() => Math.random() - 0.5), []);
+  const [order, setOrder] = useState(headlines);
+  useEffect(() => {
+    setOrder([...headlines].sort(() => Math.random() - 0.5));
+  }, []);
   const [picked, setPicked] = useState<string[]>([]);
 
   function toggle(id: string) {

@@ -91,7 +91,7 @@ export const part8: Entry[] = [
     substrate:
       "Caudat la anticiparea răspunsului, la om, în Kang 2009. Mezencefal dopaminergic, la macac, pentru informația anunțată. Nu cita un cingulat al mâncărimii: nu e în protocolul ăsta.",
     evidence:
-      "Kang, Hsu, Krajbich, Loewenstein, McClure, Wang și Camerer, Psychological Science, 2009. Bromberg-Martin și Hikosaka, Neuron, 2009, 63:119–126. Gruber, Gelman și Ranganath, Neuron, 2014, leagă starea de curiozitate de mezencefal și de memorie, inclusiv pentru material întâmplător. Nu pun un n pentru 2014: nu l-am recitit acum în sursă.",
+      "Kang, Hsu, Krajbich, Loewenstein, McClure, Wang și Camerer, Psychological Science, 2009: 19 studenți scanați, 40 de întrebări. Curiozitatea a covariat cu caudatul stâng. Bromberg-Martin și Hikosaka, Neuron, 2009, e pe macac. Gruber, Gelman și Ranganath, Neuron, 2014: nu pun un n, nu l-am recitit acum în sursă.",
     signature: "Stai până afli și, după, nu poți spune la ce îți folosește.",
     recognize: "Dacă nu poți formula ce ai învăța și tot nu ieși, produsul e gaura, nu faptul.",
     design: "Faptul în titlu, când faptul e util. Suspansul rămâne pentru ficțiunea pe care omul a cerut-o.",
@@ -103,10 +103,10 @@ export const part8: Entry[] = [
     protocols: [
       {
         cite: "Kang et al., Psychol. Sci., 2009",
-        n: "întrebări de cultură generală, apoi jetoane sau timp de așteptare",
-        status: "ține",
+        n: "19 studenți, 40 de întrebări de cultură generală",
+        status: "mic",
         result:
-          "Curiozitatea covariază cu caudatul. Oamenii plătesc ca să afle. Răspunsul se ține minte mai bine la 1–2 săptămâni, mai ales după un ghic greșit.",
+          "Curiozitatea la citirea întrebării a covariat cu caudatul stâng. Oamenii au plătit jetoane sau timp ca să afle. Eșantionul e mic. „Doare” nu a fost măsurat.",
       },
       {
         cite: "Bromberg-Martin & Hikosaka, Neuron, 2009, 63:119",

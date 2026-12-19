@@ -163,6 +163,25 @@ describe("creierul", () => {
     const loop = readTurn("ce e bucla deschisă");
     assert.match(loop.reply, /0,99/);
     assert.match(loop.reply, /nu s-a ținut/);
+    const gift = readTurn("ce e datoria unui dar mic");
+    assert.match(gift.reply, /1,73/);
+    assert.doesNotMatch(gift.reply, /Șapte pârghii/);
+    const numeracy = readTurn("ce e rațiunea care apără tabăra");
+    assert.match(numeracy.reply, /3.154|3154/);
+    assert.match(numeracy.reply, /contestat/);
+    const curiosity = readTurn("ce e curiozitatea se plătește, nu s-a măsurat ca durere");
+    assert.match(curiosity.reply, /19/);
+    assert.match(curiosity.reply, /Kang/);
+    assert.doesNotMatch(curiosity.reply, /macaci/);
+    const anchor = readTurn("ce e ancorarea");
+    assert.match(anchor.reply, /25/);
+    assert.match(anchor.reply, /45/);
+    const lowball = readTurn("ce e mingea joasă");
+    assert.match(lowball.reply, /53%/);
+    assert.match(lowball.reply, /24%/);
+    const tribe = readTurn("ce e identitatea socială");
+    assert.match(tribe.reply, /54/);
+    assert.match(tribe.reply, /64/);
   });
 
   it("fiecare lentilă care prinde are un protocol", () => {

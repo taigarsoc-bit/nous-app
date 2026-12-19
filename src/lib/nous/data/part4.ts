@@ -124,7 +124,7 @@ export const part4: Entry[] = [
     substrate:
       "Alarma de rată e saliență: amigdală, insulă, wanting striat. Sub presiune de timp se adaugă ancora și dovada socială.",
     evidence:
-      "Borcane aproape goale, interdicții care cresc dorința, oferte cu cronometru. Efectul slăbește când raritatea e teatrală sau când omul a fost inoculat.",
+      "Worchel, Lee și Adewole, 1975: 146 de studente, 134 analizate. Pe scala unde 1 e plăcerea maximă, prăjiturile rare din cerere au avut media 2,25, cele din accident 3,27, cele neschimbate 4,08. Interdicțiile și cronometrul sunt alte dosare.",
     signature: "Grabă în corp înainte de calcul. După cumpărare, obiectul redevine banal.",
     recognize: "Dacă urgența a apărut odată cu cronometrul, întreabă dacă peste o săptămână lucrul mai există.",
     design: "Termenele reale se spun o dată, cinstit, împreună cu ce se întâmplă dacă omul așteaptă.",

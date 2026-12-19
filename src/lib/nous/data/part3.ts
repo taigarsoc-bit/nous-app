@@ -58,7 +58,7 @@ export const part3: Entry[] = [
     substrate:
       "Categoria se simulează în rețelele de mentalizare, acolo unde stă și povestea despre mine. Nu e un modul al tribului. E sinele extins la plural.",
     evidence:
-      "Tajfel, 1971, grupul minimal. Favoritismul intern e mai robust decât ura explicită. Ostilitatea crește la competiție, Sherif, și scade la un scop care nu poate fi atins decât împreună.",
+      "Tajfel, Billig, Bundy și Flament, 1971: 64 de băieți, 54 au favorizat propriul grup. În al doilea experiment, 48 de băieți, 47 analizați, 34 au avut majoritatea alegerilor pentru grupul propriu. Ostilitatea crește la competiție, Sherif, și scade la un scop care nu poate fi atins decât împreună.",
     signature: "Ei sunt toți la fel. Noi suntem nuanțați. Critica grupului se simte ca o rană personală.",
     recognize: "Dacă nu poți numi două dezacorduri serioase în tabăra ta, vezi o categorie, nu un grup.",
     design: "Scopuri comune concrete bat discursul despre unitate. Contactul între egali, pe o treabă reală, reduce omogenizarea.",
@@ -212,7 +212,7 @@ export const part3: Entry[] = [
     substrate:
       "Cifra care lovește identitatea e o eroare de predicție personală. Rezolvarea comodă, reinterpretarea cifrei, folosește exact capacitatea analitică pe care ai spera să te salveze.",
     evidence:
-      "La Kahan, cei mai numerici se polarizează mai tare pe teme identitare și sunt mai exacți pe aceeași matematică când tema e neutră.",
+      "Kahan și colegii, 2017, pe 1.111 adulți: cei mai numerici au fost mai exacți pe o cremă și mai polarizați pe controlul armelor. Replicarea din 2021, pe 3.154 de oameni, nu a găsit același tipar.",
     signature: "Aceeași persoană citește fin metoda când rezultatul convine și o distruge, cu talent, când nu.",
     recognize: "Dacă priceperea apare doar într-o direcție, e apărare. Testează pe o cifră care te costă.",
     design: "Schimbă miza identitară înainte de date: un mesager din interior, o valoare pe care grupul o are deja.",

@@ -85,7 +85,7 @@ export const part14: Entry[] = [
     substrate:
       "Consistență și cost de ieșire, nu o nouă dorință. Prefrontalul recalculează prost după ce actul public a fost făcut.",
     evidence:
-      "Journal of Personality and Social Psychology, 1978. Procedura: oamenii acceptă o oră de experiment, apoi află că e la 7 dimineața. Complianța rămâne mai mare decât la cei cărora li s-a spus ora de la început. Nu rescriu aici un procent pe care nu l-am recitit în tabel.",
+      "Cialdini, Cacioppo, Bassett și Miller, JPSP, 1978, experimentul 1: 63 de studenți. Au venit la 7 dimineața 53% (18 din 34) după mingea joasă și 24% (7 din 29) când ora fusese spusă de la început. Acordul verbal a fost 56% față de 31%.",
     signature: "„Am zis deja da” ține loc de recalcul.",
     recognize: "Dacă detaliul care doare vine după acord, oprește-te și judecă oferta întreagă ca și cum ai auzi-o prima dată.",
     design: "Costul, ora, taxa și consecința stau în prima propoziție. Un da pe o ofertă incompletă nu e un contract curat.",
@@ -97,8 +97,8 @@ export const part14: Entry[] = [
     protocols: [
       {
         cite: "Cialdini, Cacioppo, Bassett & Miller, JPSP, 1978",
-        n: "da, apoi costul dezvăluit",
-        result: "După acord, spunerea orei de la 7 dimineața a lăsat mai multă complianță decât cererea cu ora spusă de la început. Fără procent rescris din memorie.",
+        n: "63 de studenți; 34 în mingea joasă, 29 în control",
+        result: "Au venit la 7 dimineața 53% (18 din 34) după ce ora a fost spusă abia după acord, și 24% (7 din 29) când ora era cunoscută de la început. Acordul verbal: 56% față de 31%.",
         status: "ține",
       },
     ],
@@ -146,7 +146,7 @@ export const part14: Entry[] = [
     substrate:
       "Nu e un centru al răului. Sunt trăsături de personalitate măsurate prin chestionar la oameni care nu sunt în închisoare. PCL-R-ul lui Hare e alt instrument, clinic, nu acest articol.",
     evidence:
-      "Journal of Research in Personality, 2002. Paulhus și Williams au arătat că cele trei se suprapun moderat și tot prezic lucruri diferite. Nu pun aici un coeficient rescris din memorie.",
+      "Paulhus și Williams, Journal of Research in Personality, 2002: 245 de studenți, 65% femei. Cea mai mare corelație dintre cele trei a fost 0,50, între psihopatie și narcisism. Autorii le-au tratat ca suprapuse și distincte.",
     signature: "Laudă, grabă, apoi un folos pe care doar tu îl plătești. Fără jenă după.",
     recognize: "Uită-te la trei momente, nu la prima impresie: ce face când nu e privit, ce rămâne la tine după ajutor, dacă povestea se schimbă când apar faptele.",
     design: "Contracte, martori, timp. Farmecul nu înlocuiește un termen scris.",
@@ -158,8 +158,8 @@ export const part14: Entry[] = [
     protocols: [
       {
         cite: "Paulhus & Williams, J. Research in Personality, 2002",
-        n: "eșantion de oameni care nu sunt în închisoare",
-        result: "Machiavelism, narcisism și psihopatie se suprapun și rămân distincte. Fără coeficient rescris din memorie.",
+        n: "245 de studenți, 65% femei",
+        result: "Cea mai mare corelație a fost 0,50, între psihopatie și narcisism. Chiar corectată de fidelitate, a rămas 0,61. Cele trei se suprapun și nu sunt același scor.",
         status: "ține",
       },
     ],
@@ -239,7 +239,7 @@ export const part14: Entry[] = [
     substrate:
       "Este o comparație socială despre vulnerabilitate, nu o măsură de cât de mult te-a mișcat mesajul de fapt. Cei doi lucruri se despart.",
     evidence:
-      "Public Opinion Quarterly, 1983. Davison a formulat efectul. Meta-analizele de după îl găsesc stabil, mai mare pentru mesaje nedorite. Nu pun un d rescris din memorie.",
+      "Davison, Public Opinion Quarterly, 1983: primul sondaj, 33 de studenți. Influența estimată asupra newyorkezilor a avut media 3,4, asupra lor 2,26, pe o scală de la 0 la 7. 48% au văzut un efect mai mare asupra altora, 6% asupra lor. Autorul le-a numit încercări mici, informale.",
     signature: "„Pe mine nu mă prinde, dar lumea o să cadă.”",
     recognize: "Dacă sfatul tău pentru alții e mai dur decât regula pe care ți-o impui ție, ești în a treia persoană.",
     design: "Măsoară efectul pe tine și pe un grup numit, cu aceeași întrebare. Nu legifera din estimarea despre „oameni”.",
@@ -251,9 +251,9 @@ export const part14: Entry[] = [
     protocols: [
       {
         cite: "Davison, Public Opinion Quarterly, 1983",
-        n: "cadru, apoi meta-analize",
-        result: "Oamenii estimează un efect mai mare asupra altora decât asupra lor, mai ales la mesaje nedorite. Fără un d pus din memorie.",
-        status: "ține",
+        n: "33 de studenți în primul sondaj; alte trei grupuri de circa 25",
+        result: "Media pentru efectul asupra altora a fost 3,4, pentru efectul asupra lor 2,26. 48% au văzut mai mult efect asupra altora, 6% asupra lor. Eșantioanele sunt mici și informale.",
+        status: "mic",
       },
     ],
   }),
@@ -270,7 +270,7 @@ export const part14: Entry[] = [
     substrate:
       "Nu e narcisism. Este o eroare de eșantion și de atribuire, replicată pe alegeri mărunte. La identitate se îngroașă, nu se naște.",
     evidence:
-      "Journal of Experimental Social Psychology, 1977. Ross, Greene și House au arătat supraestimarea celor care ar alege la fel și judecata mai dură despre cei care aleg altfel. Fără un procent canonic unic pe care să-l fixez aici.",
+      "Ross, Greene și House, 1977. În studiul 4, cu panoul purtat pe campus, cei care au acceptat au estimat că 62,2% ar accepta; cei care au refuzat au estimat 33,0%. În studiul 1 au fost 320 de studenți, pe povești ipotetice.",
     signature: "„Toți oamenii normali ar face la fel.” Spus înainte de a întreba pe cineva.",
     recognize: "Numără. Dacă nu poți numi trei oameni apropiați care ar refuza, consensul tău e din cap, nu din cameră.",
     design: "Arată distribuția reală, inclusiv refuzul. Nu lăsa estimarea vorbitorului să țină loc de numărătoare.",
@@ -282,8 +282,8 @@ export const part14: Entry[] = [
     protocols: [
       {
         cite: "Ross, Greene & House, JESP, 1977",
-        n: "alegeri și estimări despre ceilalți",
-        result: "Oamenii supraestimează câți ar alege ca ei și judecă mai aspru alegerea opusă. Fără un procent unic fixat aici.",
+        n: "studiul 4: 48 au purtat panoul, 32 au refuzat; studiul 1: 320",
+        result: "Cine a purtat panoul a estimat că 62,2% ar face la fel. Cine a refuzat a estimat că doar 33,0% ar purta panoul. Ambele grupuri și-au văzut alegerea ca majoritară.",
         status: "ține",
       },
     ],
@@ -301,7 +301,7 @@ export const part14: Entry[] = [
     substrate:
       "Nu e Dunning-Kruger, care compară performanța cu estimarea pe un test. Aici obiectul este un sistem: closetul, politica, creierul. Nivelul de detaliu pe care îl ai e mai mic decât nivelul pe care îl simți.",
     evidence:
-      "Cognitive Science, 2002. Rozenblit și Keil au măsurat încrederea înainte și după o explicație scrisă. Încrederea cade. Nu pun aici diferența de puncte din memorie.",
+      "Rozenblit și Keil, Cognitive Science, 2002. Studiul 1: 16 absolvenți. Studiul 2: 33 de studenți. După ce au încercat să explice mecanismul, scorul de înțelegere a coborât. Articolul arată căderea în figură, nu o pun eu în puncte.",
     signature: "„E simplu” spus înainte de a putea înșira trei cauze.",
     recognize: "Cere-ți explicația cu voce tare, fără notițe. Unde te oprești, acolo se termina modelul.",
     design: "Învață mecanismul până la pasul la care se rupe, nu până la numele fenomenului. Numele e fluență.",
@@ -313,8 +313,8 @@ export const part14: Entry[] = [
     protocols: [
       {
         cite: "Rozenblit & Keil, Cognitive Science, 2002",
-        n: "încredere înainte și după o explicație scrisă",
-        result: "Scorul de înțelegere coboară după ce omul încearcă să explice mecanismul. Fără diferența de puncte rescrisă din memorie.",
+        n: "16 absolvenți în studiul 1; 33 de studenți în studiul 2",
+        result: "După explicația scrisă, scorul de înțelegere a coborât în ambele studii. Diferența de puncte stă în figură. Nu o citesc eu din grafic.",
         status: "ține",
       },
     ],

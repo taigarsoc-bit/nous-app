@@ -1,5 +1,5 @@
 import { domainLabel, entries } from "@/lib/nous/catalog";
-import { hasCountedN } from "@/lib/nous/protocol";
+import { hasCountedN, leadProtocol } from "@/lib/nous/protocol";
 import type { Domain, Entry, Protocol } from "@/lib/nous/types";
 import { Kicker } from "@/components/nous/ui";
 import { useMemo, useState } from "react";
@@ -15,11 +15,7 @@ const filters: Array<Domain | "toate"> = ["toate", "protocol", "creier", "indivi
 const statuses: Array<Protocol["status"] | "toate" | "fara"> = ["toate", "ține", "mort", "mic", "contestat", "fara"];
 
 function shownProtocol(entry: Entry) {
-  return (
-    entry.protocols?.find((item) => hasCountedN(item.n) && item.status === "ține") ??
-    entry.protocols?.find((item) => hasCountedN(item.n)) ??
-    entry.protocols?.[0]
-  );
+  return leadProtocol(entry.protocols);
 }
 
 function fold(value: string) {

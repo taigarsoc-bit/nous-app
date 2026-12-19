@@ -1,4 +1,5 @@
 import { entries } from "@/lib/nous/catalog";
+import { hasCountedN, leadProtocol } from "@/lib/nous/protocol";
 import type { NousSearch } from "@/lib/nous/types";
 import { Kicker, Panel } from "@/components/nous/ui";
 import { useMemo, useState } from "react";
@@ -40,17 +41,19 @@ export function Strategii(_props: { go: (next: NousSearch) => void }) {
           <h2 className="mt-2 font-display text-2xl">{entry.title}</h2>
           <p className="nous-read mt-2">{entry.summary}</p>
           <p className="mt-2 border-l-2 border-line pl-3 text-sm text-muted">{entry.signature}</p>
-          {entry.protocols?.[0] && (
+          {leadProtocol(entry.protocols) && (
             <p className="mt-2 font-mono text-xs text-subtle">
-              {entry.protocols[0].status === "ține"
-                ? "Ține"
-                : entry.protocols[0].status === "mort"
-                  ? "Nu s-a ținut"
-                  : entry.protocols[0].status === "mic"
-                    ? "Efect mic"
-                    : "Contestat"}
+              {!hasCountedN(leadProtocol(entry.protocols)!.n)
+                ? "Fără N"
+                : leadProtocol(entry.protocols)!.status === "ține"
+                  ? "Ține"
+                  : leadProtocol(entry.protocols)!.status === "mort"
+                    ? "Nu s-a ținut"
+                    : leadProtocol(entry.protocols)!.status === "mic"
+                      ? "Efect mic"
+                      : "Contestat"}
               {" · "}
-              {entry.protocols[0].cite}
+              {leadProtocol(entry.protocols)!.cite}
             </p>
           )}
           <dl className="mt-4 flex flex-col gap-3 text-sm">

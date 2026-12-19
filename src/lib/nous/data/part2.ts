@@ -102,7 +102,7 @@ export const part2: Entry[] = [
     substrate:
       "Ajustarea cere memorie de lucru. Sub încărcare, rămâi mai aproape de ancoră. Nu există un nucleu al ancorei.",
     evidence:
-      "Tversky și Kahneman, 1974, roata norocului și procentul țărilor africane în ONU. Efectul apare la judecători, medici, negociatori. Expertiza îl micșorează, nu îl șterge.",
+      "Tversky și Kahneman, Science, 1974: medianele pentru procentul țărilor africane din ONU au fost 25 și 45, după ancorele 10 și 65. Textul demonstrației nu dă N. Efectul apare și la judecători, medici, negociatori.",
     signature: "Oferta de deschidere devine intervalul rezonabilului.",
     recognize: "Notează un interval propriu înainte să vezi cifra lor. Diferența e ancora.",
     design: "Orice număr pe care îl pui în lume va ancora. Alege-l pentru că e adevărat.",

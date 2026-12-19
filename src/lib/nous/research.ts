@@ -130,8 +130,8 @@ export const researchById: Record<string, Protocol[]> = {
   scarcitate: [
     {
       cite: "Worchel, Lee & Adewole, JPSP, 1975",
-      n: "evaluări de borcane cu prăjituri",
-      result: "Borcanul aproape gol a făcut prăjitura mai dorită, mai ales când raritatea părea să vină din cererea altora. Un cronometru resetat nu e același studiu.",
+      n: "146 de studente recrutate, 134 analizate",
+      result: "Pe scala de plăcere, 1 înseamnă foarte mult. La participare mare și raritate, mediile au fost 2,25 când scăderea venea din cerere, 3,27 din accident și 4,08 fără schimbare. Prețul estimat a fost 71,5, 60,9 și 45,8 cenți. Un cronometru resetat nu e același studiu.",
       status: "ține",
     },
   ],
@@ -153,18 +153,18 @@ export const researchById: Record<string, Protocol[]> = {
   ],
   "identitate-sociala": [
     {
-      cite: "Tajfel, grupul minimal, 1971",
-      n: "grupuri făcute printr-o etichetă, fără istorie și fără câștig personal",
-      result: "Au favorizat propriul grup la împărțirea punctelor. Favoritismul intern e mai robust decât ura explicită. Un scop care nu poate fi atins decât împreună o reduce.",
+      cite: "Tajfel, Billig, Bundy & Flament, EJSP, 1971",
+      n: "64 de băieți în experimentul 1; 48 în experimentul 2, 47 analizați",
+      result: "În experimentul 1, 54 din 64 au favorizat propriul grup la alegerile dintre grupuri. În experimentul 2, 34 din 47 au avut majoritatea alegerilor în favoarea grupului propriu. Eticheta a fost trasă, fără istorie și fără câștig personal.",
       status: "ține",
     },
   ],
   "ratiune-identitara": [
     {
       cite: "Kahan, Peters, Dawson & Slovic, Behavioural Public Policy, 2017",
-      n: "aceeași matematică, o dată pe o cremă, o dată pe controlul armelor",
-      result: "Cei mai numerici au fost mai exacți pe tema neutră și mai polarizați pe tema identitară. Numărul nu te apără când rezultatul îți lovește tabăra.",
-      status: "ține",
+      n: "1.111 adulți în original; 3.154 în replicarea din 2021",
+      result: "În 2017, cei mai numerici au fost mai exacți pe cremă și mai polarizați pe controlul armelor. Replicarea preregistrată pe 3.154 de oameni nu a găsit același tipar. Nu trata numeracy-ul ca pe o armă care apără mereu tabăra.",
+      status: "contestat",
     },
   ],
   "fundamente-morale": [
@@ -178,9 +178,9 @@ export const researchById: Record<string, Protocol[]> = {
   "gol-curiozitate": [
     {
       cite: "Kang et al., Psychological Science, 2009",
-      n: "oameni care plătesc timp sau jetoane ca să închidă un gol",
-      result: "Caudatul anticipează răspunsul. „Doare” nu a fost măsurat. N-ul exact nu e rescris aici, ca să nu fie inventat.",
-      status: "ține",
+      n: "19 studenți, 40 de întrebări de cultură generală",
+      result: "Curiozitatea la citirea întrebării a covariat cu caudatul stâng. Eșantionul e mic. „Doare” nu a fost măsurat.",
+      status: "mic",
     },
   ],
   zeigarnik: [
@@ -234,8 +234,8 @@ export const researchById: Record<string, Protocol[]> = {
   ancorare: [
     {
       cite: "Tversky & Kahneman, Science, 1974",
-      n: "roata norocului și procentul țărilor africane în ONU",
-      result: "O ancoră arbitrară mută estimarea. Expertiza o micșorează. Nu o șterge. Nu pun aici medianele din memorie, ca să nu le încurc.",
+      n: "nu e un experiment cu N în textul din 1974",
+      result: "Medianele pentru procentul țărilor africane din ONU au fost 25 și 45, după ancorele 10 și 65. Plata pentru acuratețe nu a șters efectul. Ancora arbitrară mută estimarea.",
       status: "ține",
     },
   ],

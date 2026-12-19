@@ -1,5 +1,5 @@
 import { entries, entryById } from "@/lib/nous/catalog";
-import { hasCountedN } from "@/lib/nous/protocol";
+import { hasCountedN, leadProtocol } from "@/lib/nous/protocol";
 import type { Entry } from "@/lib/nous/types";
 
 export type Finding = {
@@ -566,6 +566,7 @@ function plainTalk(name: string) {
 }
 
 function voiceOf(name: string, entry: Entry) {
+  if (fold(name) === fold(entry.title)) return firstLine(entry.summary);
   const fromName = plainTalk(name);
   if (fromName !== "Aici se împinge.") return fromName;
   const fromTitle = plainTalk(entry.title);
@@ -613,9 +614,7 @@ function stackLine(findings: Finding[]) {
 const statusLabel = { ține: "ține", mort: "nu s-a ținut", mic: "efect mic", contestat: "contestat" } as const;
 
 function studyLine(entry: Entry) {
-  const counted = entry.protocols?.find((item) => hasCountedN(item.n) && item.status === "ține")
-    ?? entry.protocols?.find((item) => hasCountedN(item.n));
-  const row = counted ?? entry.protocols?.[0];
+  const row = leadProtocol(entry.protocols);
   if (!row) return "Studiu: fișa nu are încă un protocol cu N. Nu completez eu cifra.";
   if (!hasCountedN(row.n)) return `Fără N de laborator: ${row.cite}. ${row.n}. ${clip(row.result, 320)}`;
   return `Studiu, ${statusLabel[row.status]}: ${row.cite}. ${row.n}. ${clip(row.result, 320)}`;
@@ -1035,7 +1034,7 @@ export function replyTo(
   if (/(limita|e sigur|protocol|dovad|studiu)/.test(folded)) {
     const hit = findingFor(asked, findings);
     if (!hit) return "Nu văd o împingere clară. Spune-mi fraza.";
-    const protocol = hit.entry.protocols?.[0];
+    const protocol = leadProtocol(hit.entry.protocols);
     return [
       hit.entry.title,
       `Limită: ${hit.entry.limits}`,

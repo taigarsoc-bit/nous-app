@@ -1,9 +1,10 @@
 import { getEntry } from "@/lib/nous/catalog";
+import { leadProtocol } from "@/lib/nous/protocol";
 import type { LabId, NousSearch } from "@/lib/nous/types";
 import { CompareLab, MenuLab, NegativityLab, OutrageLab, VariableLab, ZeigarnikLab } from "@/components/nous/labs-feed";
 import { GapLab, KuleshovLab, OneMoreLab } from "@/components/nous/labs-gaze";
 import { Btn, Kicker, Panel } from "@/components/nous/ui";
-import { useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 
 export const labCatalog: { id: LabId; title: string; source: string; blurb: string }[] = [
   { id: "ancorare", title: "Ancorarea", source: "Tversky & Kahneman, 1974", blurb: "Un număr absurd, pus înainte, trage estimarea." },
@@ -145,7 +146,7 @@ const labEntry: Record<LabId, string> = {
 function LabSource({ lab }: { lab: LabId }) {
   const entry = getEntry(labEntry[lab]);
   if (!entry) return null;
-  const protocol = entry.protocols?.[0];
+  const protocol = leadProtocol(entry.protocols);
   return (
     <Panel>
       <Kicker>Fișa din atlas</Kicker>
@@ -165,17 +166,19 @@ function LabSource({ lab }: { lab: LabId }) {
 }
 
 function AnchorLab() {
-  const anchor = useMemo(() => (Math.random() < 0.5 ? 12 : 78), []);
+  const [anchor, setAnchor] = useState(10);
+  useEffect(() => {
+    setAnchor(Math.random() < 0.5 ? 10 : 65);
+  }, []);
   const [phase, setPhase] = useState<"compare" | "estimate" | "done">("compare");
   const [side, setSide] = useState<"mai mic" | "mai mare" | "">("");
   const [guess, setGuess] = useState(40);
-  const truth = 28;
   return (
     <Panel>
       <p className="nous-read">
-        În protocolul clasic, ancora e trasă la întâmplare, apoi omul estimează procentul de state
-        africane în ONU. Adevărul e aproximativ 28 din 100. Efectul se vede între oameni, nu într-o
-        singură încercare.
+        În protocolul din 1974, roata a dat 10 sau 65, apoi oamenii au estimat procentul țărilor
+        africane din ONU. Medianele au fost 25 și 45. Textul nu dă N și nu dă procentul real. O
+        singură încercare aici nu e studiul.
       </p>
       {phase === "compare" && (
         <div className="mt-4 flex flex-col gap-3">
@@ -218,10 +221,10 @@ function AnchorLab() {
       )}
       {phase === "done" && (
         <p className="nous-read mt-4 text-sm">
-          Ancora a fost {anchor}. Ai zis {side || "—"}, apoi {guess}. Adevărul de laborator e {truth}.
-          Distanța până la adevăr: {Math.abs(guess - truth)}. O ancoră mare trage grupul în sus, una
-          mică în jos, chiar când oamenii știu că numărul e absurd. Pe o singură persoană poate să nu
-          se vadă. Mecanismul e între grupuri.
+          Ancora a fost {anchor}. Ai zis {side || "—"}, apoi {guess}. Distanța până la ancoră:{" "}
+          {Math.abs(guess - anchor)}. În studiul din 1974, medianele au fost 25 după ancora 10 și 45
+          după ancora 65. O ancoră mare trage grupul în sus, una mică în jos. Pe o singură persoană
+          poate să nu se vadă.
         </p>
       )}
     </Panel>
@@ -229,7 +232,10 @@ function AnchorLab() {
 }
 
 function FrameLab() {
-  const gain = useMemo(() => Math.random() < 0.5, []);
+  const [gain, setGain] = useState(true);
+  useEffect(() => {
+    setGain(Math.random() < 0.5);
+  }, []);
   const [pick, setPick] = useState<"sigur" | "risc" | "">("");
   return (
     <Panel>
@@ -469,18 +475,26 @@ function makeStroop(): Trial[] {
     const ink2 = inks[(index + 2) % inks.length]!;
     trials.push({ word: word.word, ink: ink2, congruent: false });
   }
-  for (let index = trials.length - 1; index > 0; index -= 1) {
-    const swap = Math.floor(Math.random() * (index + 1));
-    const left = trials[index]!;
-    const right = trials[swap]!;
-    trials[index] = right;
-    trials[swap] = left;
-  }
   return trials;
 }
 
+function shuffleTrials(trials: Trial[]) {
+  const next = [...trials];
+  for (let index = next.length - 1; index > 0; index -= 1) {
+    const swap = Math.floor(Math.random() * (index + 1));
+    const left = next[index]!;
+    const right = next[swap]!;
+    next[index] = right;
+    next[swap] = left;
+  }
+  return next;
+}
+
 function StroopLab() {
-  const [trials] = useState(makeStroop);
+  const [trials, setTrials] = useState(makeStroop);
+  useEffect(() => {
+    setTrials(shuffleTrials(makeStroop()));
+  }, []);
   const [index, setIndex] = useState(-1);
   const [started, setStarted] = useState<number>(0);
   const [rows, setRows] = useState<{ ok: boolean; ms: number; congruent: boolean }[]>([]);
