@@ -191,13 +191,13 @@ export const part7: Entry[] = [
     title: "O treime din răspunsuri, nu o treime din oameni",
     kicker: "Asch, 1951 și 1956",
     summary:
-      "Linia era evidentă. Controlul, singur, greșea în sub 1% din cazuri. În grup, circa o treime din răspunsurile critice au urmat majoritatea greșită. Circa trei sferturi s-au conformate măcar o dată. Un sfert niciodată.",
+      "Linia era evidentă. În 1951, 68% din estimările critice au rămas corecte. Media a fost 3,84 greșeli din 12, față de 0,08 la control. Un sfert nu a cedat deloc.",
     mechanism:
-      "Monografia din 1956, Psychological Monographs, are 123 de studenți. Raportul timpuriu, adesea citat, are 50 în condiția experimentală și 37 în control, 18 încercări din care 12 critice. 12% au urmat grupul aproape mereu. 26% nu l-au urmat deloc. Cifra „oamenii se conformează” ascunde că majoritatea răspunsurilor au rămas corecte.",
+      "Raportul din 1951 are 50 în condiția experimentală și 37 în control, 12 încercări critice. Un sfert nu a cedat deloc. O treime a mers cu grupul la jumătate din încercări sau mai mult. Monografia din 1956 are 123 de studenți. Cifra „oamenii se conformează” ascunde că majoritatea răspunsurilor au rămas corecte.",
     substrate:
       "Nu e imagistică. Este o sarcină de discriminare vizuală cu unanimitate fabricată.",
     evidence:
-      "Wikipedia și monografia se întâlnesc: o treime din răspunsurile critice, 74–75% măcar o dată, sub 1% eroare fără grup.",
+      "Asch, 1951: 50 și 37. 68% din estimările critice au rămas corecte. Media 3,84 greșeli din 12, față de 0,08 la control. Un sfert nu a cedat deloc.",
     signature: "„Asch a dovedit că nu ne credem ochilor.” Nu. A dovedit că unanimitatea mută o minoritate mare de răspunsuri.",
     recognize: "Cere unitatea: răspunsuri sau oameni. Și cere condiția de control.",
     design: "Un singur dezacord vizibil. Asch a arătat că aliatul prăbușește efectul. Nu predica.",
@@ -209,7 +209,7 @@ export const part7: Entry[] = [
       {
         cite: "Asch, 1951, raportul cu 50",
         n: "50 experimental, 37 control",
-        result: "Circa o treime din răspunsurile critice conforme. 74% măcar o eroare. Control sub 1%.",
+        result: "68% din estimările critice au rămas corecte. Media 3,84 greșeli din 12, față de 0,08 la control. Un sfert nu a cedat deloc. O treime a cedat la cel puțin jumătate din încercări.",
         status: "ține",
       },
       {

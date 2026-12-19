@@ -1,4 +1,4 @@
-import { answerContext, consult, endsClean, isQuestion, looksCut, markSpeech, readTurn, scoreSpeech, splitJob, type Finding, type LineKind, type SpeechScore } from "@/lib/nous/agent";
+import { answerContext, consult, countRo, endsClean, isQuestion, looksCut, markSpeech, readTurn, scoreSpeech, splitJob, type Finding, type LineKind, type SpeechScore } from "@/lib/nous/agent";
 import { answerNous } from "@/lib/nous/deepen";
 import { audit, entriesByNode, nodes, trails } from "@/lib/nous/catalog";
 import type { NodeId } from "@/lib/nous/types";
@@ -199,7 +199,7 @@ export function Creier({ nodeId }: { initialQ?: string; initialText?: string; in
             <p className="text-right text-sm text-muted">
               {board.where}
               <br />
-              {board.words} de cuvinte · {board.seconds}s
+              {countRo(board.words, "cuvânt", "cuvinte")} · {board.seconds}s
             </p>
           </div>
           <div className="mt-4 flex flex-col gap-3">
@@ -307,7 +307,7 @@ export function Creier({ nodeId }: { initialQ?: string; initialText?: string; in
         </label>
         {draft.trim() && (
           <p className="text-sm text-subtle">
-            {words} de cuvinte. Se termină cu: „{tail}”
+            {countRo(words, "cuvânt", "cuvinte")}. Se termină cu: „{tail}”
             {looksCut(draft) ? ". Pare tăiat." : ""}
           </p>
         )}

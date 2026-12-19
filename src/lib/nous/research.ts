@@ -104,7 +104,7 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Asch, Psychological Monographs, 1956",
       n: "condiția clasică 50 contra 37 de controale; monografia N=123",
-      result: "Cam o treime din răspunsurile critice au fost conforme. Circa 74% s-au conformat măcar o dată, circa 26% niciodată. Controalele au greșit sub 1%. Un aliat prăbușește efectul.",
+      result: "68% din estimările critice au rămas corecte. Media: 3,84 greșeli din 12, față de 0,08 la control. Un sfert nu a cedat deloc. O treime a mers cu grupul la cel puțin jumătate din încercări.",
       status: "ține",
     },
   ],

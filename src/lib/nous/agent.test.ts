@@ -131,6 +131,16 @@ describe("creierul", () => {
     assert.doesNotMatch(said, /la secunda|pune hook|taie la climax|scriptul este/);
   });
 
+  it("o frază oprită la «să» nu e notată ca discurs", () => {
+    const cut = readTurn("Impozitul pe casă a crescut și oamenii trebuie să");
+    assert.match(cut.reply, /nu a intrat/);
+    assert.match(cut.reply, /9 cuvinte/);
+    assert.doesNotMatch(cut.reply, /9 de cuvinte/);
+    assert.doesNotMatch(cut.reply, /din 10/);
+    const ask = readTurn("ce e wason");
+    assert.doesNotMatch(ask.reply, /nu a intrat/);
+  });
+
   it("un text tăiat înainte de punct nu e notat ca discurs", () => {
     const cut =
       "cat de bn e textul asta de la 1 la 10 pentur un video sa ogvrbesc pe facebook pentru scornicesti? Impozitul pe casa dumneavoastră a crescut în 2026. Și o să-l plătiți din nou. Dar se poate plăti mai puțin. Legea permite o reducere de 1";
@@ -268,6 +278,9 @@ describe("creierul", () => {
     assert.match(chaiken.reply, /183/);
     assert.match(chaiken.reply, /207/);
     assert.match(chaiken.reply, /2,59/);
+    const asch = readTurn("ce e asch");
+    assert.match(asch.reply, /3,84|68%/);
+    assert.doesNotMatch(asch.reply, /74%/);
     const door = readTurn("ce e gerber");
     assert.match(door.reply, /8,7/);
     assert.match(door.reply, /2,43/);

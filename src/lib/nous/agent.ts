@@ -702,13 +702,18 @@ export function endsClean(text: string) {
 
 const closedShort = new Set(["si", "de", "la", "cu", "pe", "nu", "e", "o", "un", "al", "ai", "au", "le", "se", "ca", "sa", "da", "ok", "ma", "te"]);
 
+const cutTail = new Set(["sa", "la", "de", "si", "ca", "cu", "pe"]);
+
 export function looksCut(text: string) {
   const trimmed = text.trim();
-  if (trimmed.length < 80 || endsClean(trimmed)) return false;
+  if (endsClean(trimmed) || isQuestion(trimmed)) return false;
+  if (trimmed.length < 24) return false;
   if (/[,:;–—(\-/]$/.test(trimmed)) return true;
   const last = (trimmed.split(/\s+/).pop() ?? "").replace(/["”»')\]]+$/g, "");
   if (/\d/.test(last) || /-$/.test(last)) return true;
   const token = fold(last);
+  if (cutTail.has(token)) return true;
+  if (trimmed.length < 80) return false;
   return token.length <= 2 && !closedShort.has(token);
 }
 
@@ -755,11 +760,18 @@ export function deepenReady(task: string, local: string) {
   return /de ce|ce inseamna|explica|mecanism/.test(folded);
 }
 
+export function countRo(n: number, one: string, many: string) {
+  if (n === 1) return `1 ${one}`;
+  const last = Math.abs(n) % 100;
+  const glue = last === 0 || last >= 20 ? " de" : "";
+  return `${n}${glue} ${many}`;
+}
+
 export function cutNote(text: string) {
   const trimmed = text.trim();
   const words = trimmed.split(/\s+/).filter(Boolean).length;
   const tail = trimmed.slice(-70);
-  return `Textul are ${words} de cuvinte și se oprește la „${tail}”. Restul nu a intrat. Lipește-l din nou în căsuța de text, până la ultima frază.`;
+  return `Textul are ${countRo(words, "cuvânt", "cuvinte")} și se oprește la „${tail}”. Restul nu a intrat. Lipește-l din nou în căsuța de text, până la ultima frază.`;
 }
 
 export function splitJob(message: string): { task: string; draft: string } {
@@ -914,7 +926,7 @@ export function scoreSpeech(text: string, findings: Finding[], task: string): Sp
           .join(" ")}`;
   const cut = spokenCut(body);
   const marks = markSpeech(body);
-  const vorbireLine = `Vorbire: ${words.length} de cuvinte, cam ${seconds} de secunde dacă o spui rar. ${avg <= 22 ? "Frazele se spun." : "Unele fraze sunt lungi pentru gură."}`;
+  const vorbireLine = `Vorbire: ${countRo(words.length, "cuvânt", "cuvinte")}, cam ${countRo(seconds, "secundă", "secunde")} dacă o spui rar. ${avg <= 22 ? "Frazele se spun." : "Unele fraze sunt lungi pentru gură."}`;
   const fapteLine = `Fapte: ${numbers.size === 0 ? "niciun număr." : `${[...numbers].slice(0, 6).join(", ")}.`} ${hasDate ? "E și o dată." : "Nu e o dată."} Cine ascultă poate verifica.`;
   const canalLine = `Canal: ${hook ? "prima frază are un fapt." : "prima frază nu oprește degetul."} ${asks.length > 1 ? "Ultima cere altceva decât prima." : "Se închide pe aceeași cerere."}`;
   return {

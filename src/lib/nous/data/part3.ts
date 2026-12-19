@@ -14,7 +14,7 @@ export const part3: Entry[] = [
     substrate:
       "Dezacordul activează conflictul. La unii, conformitatea schimbă și relatările perceptive, nu doar vorba. Excluderea atinge cingulatul și insula. Prefrontalul poate susține răspunsul propriu, cu cost.",
     evidence:
-      "Asch, 1951: 50 în grup, 37 de controale, 12 încercări critice. Cam o treime din răspunsurile critice au fost conforme. Circa 74% s-au conformat măcar o dată, circa 26% niciodată. Controalele au greșit sub 1%. Monografia din 1956 are n = 123. Un aliat prăbușește efectul. Majoritatea răspunsurilor au rămas corecte.",
+      "Asch, 1951: 50 în grup, 37 de controale, 12 încercări critice. 68% din estimările critice au rămas corecte. Media: 3,84 greșeli din 12, față de 0,08 la control. Un sfert nu a cedat deloc. O treime a mers cu grupul la jumătate din încercări sau mai mult. Monografia din 1956 are n = 123.",
     signature: "Adevărul spus pe hol, tăcere în sală. Sau o schimbare sinceră după ce toți au spus același lucru calm.",
     recognize: "Unanimitatea fără un dezacord înregistrat nu e dovadă. E un cost social neplătit.",
     design: "Protejează primul dezacord. Anonimitatea inițială scoate informația înainte ca norma să o mănânce.",
