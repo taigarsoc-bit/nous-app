@@ -137,7 +137,7 @@ export function Creier({ nodeId }: { initialQ?: string; initialText?: string; in
   const liveFindings = live.kind === "answer" || live.kind === "guard" ? live.findings : [];
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+    bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   }, [log]);
 
   const words = draft.trim().split(/\s+/).filter(Boolean).length;
@@ -261,6 +261,7 @@ export function Creier({ nodeId }: { initialQ?: string; initialText?: string; in
         {bubbles.map((turn, index) => (
           <div
             key={`${turn.role}-${index}`}
+            ref={index === bubbles.length - 1 ? bottomRef : undefined}
             className={`max-w-[88%] rounded-2xl px-4 py-3 ${
               turn.role === "user" ? "ml-auto bg-accent text-accent-fg" : "mr-auto bg-surface text-fg"
             }`}
@@ -268,7 +269,6 @@ export function Creier({ nodeId }: { initialQ?: string; initialText?: string; in
             <p className="whitespace-pre-wrap text-base leading-relaxed">{turn.text}</p>
           </div>
         ))}
-        <div ref={bottomRef} />
         {deepening && <p className="text-sm text-subtle">Gândesc.</p>}
         {(caught.length > 0 || liveFindings.length > 0) && (
           <details>
