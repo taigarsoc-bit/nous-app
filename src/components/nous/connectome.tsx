@@ -21,7 +21,7 @@ export function Connectome({ active }: { active?: NodeId }) {
           </a>
         ))}
       </div>
-      <div className="grid grid-cols-2 gap-2">
+      <div className="grid grid-cols-2 gap-2 md:hidden">
         {nodes.map((node) => (
           <a
             key={node.id}

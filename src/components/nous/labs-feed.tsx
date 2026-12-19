@@ -12,9 +12,9 @@ export function VariableLab() {
   return (
     <Panel>
       <p className="nous-read text-sm">
-        Tragi de un flux care dă un semnal rar, fără orar. Raportul variabil, la Skinner, nu te învață
-        când să te oprești: următoarea tragere poate fi cea bună. După a șaisprezecea, nu mai vine
-        nimic. Vezi cât de greu se simte oprirea.
+        Tragi de un semnal rar, fără orar. La Skinner, raportul variabil e măsurat pe porumbei și
+        șobolani, nu pe un flux de telefon. După a șaisprezecea tragere nu mai vine nimic. Oprirea
+        tot se simte devreme.
       </p>
       <p className="mt-4 font-display text-4xl tabular-nums">{last === "semnal" ? "Semnal" : n === 0 ? "—" : "Gol"}</p>
       <p className="mt-1 text-sm text-subtle tabular-nums">
