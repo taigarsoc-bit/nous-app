@@ -236,7 +236,8 @@ describe("creierul", () => {
     assert.match(prime.reply, /6,27/);
     assert.doesNotMatch(prime.reply, /ar fi încetinit/);
     const backfire = readTurn("ce e backfire");
-    assert.match(backfire.reply, /10.100|10100/);
+    assert.match(backfire.reply, /3.127|3127/);
+    assert.match(backfire.reply, /ignorată/);
     const iraq = readTurn("limita backfire");
     assert.match(iraq.reply, /Wood/);
     const nyhan = readTurn("ce e nyhan");

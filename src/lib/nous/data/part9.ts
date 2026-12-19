@@ -65,7 +65,7 @@ export const part9: Entry[] = [
     substrate:
       "Nu e amigdala care „închide cortexul”. Este motivația de a proteja o identitate, măsurată pe atitudini, nu pe un scaner.",
     evidence:
-      "Wood și Porter, Political Behavior, 2019, 41:135–163. Cinci experimente, peste 10.100 de subiecți, 52 de teme polarizate. Nicio corecție nu a produs backfire. Nyhan și Reifler, 2010, rămân cazul din care a plecat legenda, nu meta-rezultatul.",
+      "Wood și Porter, Political Behavior, 2019, 41:135–163. Cinci experimente, 10.257 de oameni, 52 de teme. Nicio corecție nu a produs backfire. Pe întrebarea originală despre armele din Irak, corecția a fost ignorată. Pe o întrebare mai simplă, liberalii au luat-o. Nyhan și Reifler, 2010, rămân cazul din care a plecat legenda.",
     signature: "Sfatul „nu corecta, că se înrăutățește”, dat fără N.",
     recognize: "Dacă după corecție media se mișcă spre fapt, nu ai backfire. Ai rezistență, poate, și totuși o mișcare.",
     design: "Corectează clar, o dată, cu sursa. Nu evita faptul de frica unei inversări pe care eșantionul mare nu o arată.",
@@ -84,8 +84,8 @@ export const part9: Entry[] = [
       },
       {
         cite: "Wood & Porter, Polit. Behav., 2019",
-        n: "peste 10.100 de oameni, 52 de teme, cinci experimente",
-        result: "Nicio corecție nu a dat backfire. În medie, oamenii s-au mișcat spre fapt, inclusiv împotriva taberei.",
+        n: "3.127, 2.801, 977 și 1.333; apoi 995 pe un panel și 1.024 pe Turk",
+        result: "52 de teme. Nicio corecție nu a dat backfire. Pe întrebarea lungă despre armele din Irak, corecția a fost ignorată. Pe una mai simplă, liberalii au luat-o. Autorii nu spun că inversarea e imposibilă.",
         status: "ține",
       },
     ],
