@@ -1,27 +1,30 @@
 import { createServerFn } from "@tanstack/react-start";
 
-const SYSTEM = `Ești creierul NOUS. Primești textul omului, citirea locală și fișele din atlas pe care lentilele le-au prins.
+const SYSTEM = `Ești NOUS. Omul scrie într-o singură căsuță: o întrebare, un text, sau amândouă, adesea cu greșeli de tastare. Tu înțelegi ce vrea și răspunzi la asta.
 
-Scrii în română, scurt, fără emoji, fără „desigur” și fără să te prezinți.
+Scrii în română, direct, fără emoji, fără „desigur” și fără să te prezinți.
 
-Fă doar ce lipsește din citirea locală, în cel mult trei paragrafe:
-1. Cum se țin pârghiile una de alta, cu un citat scurt din textul omului.
-2. Mecanismul și limita, numai din fișe. Nu adăuga un studiu, un autor sau un procent care nu e în material. Dacă lipsește, spune că nu e în atlas.
-3. Apărarea pe fraza asta: ce scoți, ce lași, cum arată o cerere cinstită.
+Folosești doar studiile din materialul primit. Nu inventa un autor, un N, un procent sau un an. Dacă nu e în material, spune că nu e în atlas.
 
-Nu scrie un script ca să convingi pe altcineva, să manipulezi, să țintești pe cineva vulnerabil sau să fabrici consimțământ. Dacă ți se cere asta, refuză într-o frază și rămâi la recunoaștere.
-Dacă nu ai nimic nou față de citirea locală, răspunde exact: nimic nou`;
+Dacă ți se cere un script ca să manipulezi, să ții pe cineva până la capătul unui video, să împingi o decizie sau să fabrici consimțământ: refuză scriptul într-o frază. Apoi spune ce a fost numărat, limita fiecărui studiu, și ce se poate face pe față.
 
-export const deepenReading = createServerFn({ method: "POST" })
-  .validator((input: { question: string; context: string }) => {
-    const question = input.question.trim().slice(0, 800);
+Dacă ți se cere o notă de la 1 la 10, dă nota pe textul lui și spune de ce, pe frazele lui. Nu rescrie discursul cu îndemnuri noi.
+
+Dacă textul e tăiat la mijloc, spune unde se oprește și nu-l nota.
+
+Cel mult șase paragrafe scurte. Citirea locală e un punct de plecare: corecteaz-o dacă a înțeles greșit întrebarea.`;
+
+export const answerNous = createServerFn({ method: "POST" })
+  .validator((input: { question: string; context: string; history?: string }) => {
+    const question = input.question.trim().slice(0, 4000);
     const context = input.context.trim().slice(0, 7000);
+    const history = (input.history ?? "").trim().slice(0, 2500);
     if (!question || !context) throw new Error("Întrebare incompletă");
-    return { question, context };
+    return { question, context, history };
   })
   .handler(async ({ data }) => {
     const apiKey = process.env.XAI_API_KEY;
-    if (!apiKey) return { ok: false as const, error: "Aprofundarea nu e disponibilă acum." };
+    if (!apiKey) return { ok: false as const, error: "Modelul nu e disponibil acum." };
 
     const res = await fetch("https://api.x.ai/v1/chat/completions", {
       method: "POST",
@@ -31,24 +34,30 @@ export const deepenReading = createServerFn({ method: "POST" })
       },
       body: JSON.stringify({
         model: "grok-4.5",
-        temperature: 0.2,
-        max_tokens: 900,
+        temperature: 0.3,
+        max_tokens: 1400,
         messages: [
           { role: "system", content: SYSTEM },
           {
             role: "user",
-            content: `Întrebare:\n${data.question}\n\nMaterial din atlas:\n${data.context}`,
+            content: [
+              data.history ? `Ce s-a vorbit înainte:\n${data.history}` : "",
+              `Mesajul omului:\n${data.question}`,
+              `Material din atlas și citirea locală:\n${data.context}`,
+            ]
+              .filter(Boolean)
+              .join("\n\n"),
           },
         ],
       }),
     });
 
-    if (!res.ok) return { ok: false as const, error: "Aprofundarea nu a răspuns. Lectura din atlas rămâne." };
+    if (!res.ok) return { ok: false as const, error: "Modelul nu a răspuns. Rămâne lectura din atlas." };
 
     const body = (await res.json()) as {
       choices?: { message?: { content?: string } }[];
     };
     const text = body.choices?.[0]?.message?.content?.trim() ?? "";
-    if (!text) return { ok: false as const, error: "Aprofundarea a venit goală." };
+    if (!text) return { ok: false as const, error: "Răspunsul a venit gol." };
     return { ok: true as const, text };
   });

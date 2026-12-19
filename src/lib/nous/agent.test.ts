@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { consult, replyTo, scoreSpeech, splitJob, talk } from "./agent.ts";
+import { consult, readTurn, replyTo, scoreSpeech, splitJob, talk } from "./agent.ts";
 
 const speech =
   "Ultima șansă. Experții spun că toți vecinii au semnat deja împotriva lor. Dacă nu ești cu noi, pierzi tot.";
@@ -123,7 +123,7 @@ describe("creierul", () => {
   it("o întrebare fără punct nu e un text tăiat și nu primește un script", () => {
     const ask =
       "cele mai puternice reguli de manipulare pentru videoclipuri cum sa le faci incat sa prinda lumea sa ramana pana la capat si sa vizioneze";
-    const said = replyTo("", "", ask, []);
+    const said = readTurn(ask).reply;
     assert.doesNotMatch(said, /nu a intrat/);
     assert.match(said, /Nu îți scriu/);
     assert.match(said, /Kang/);

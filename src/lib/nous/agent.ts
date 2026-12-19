@@ -695,6 +695,17 @@ export function looksCut(text: string) {
   return token.length <= 2 && !closedShort.has(token);
 }
 
+export function isQuestion(text: string) {
+  const trimmed = text.trim();
+  if (!trimmed) return false;
+  if (isHoldAsk(trimmed)) return true;
+  const folded = fold(trimmed);
+  if (/[?]$/.test(trimmed)) return true;
+  if (/^(cum|ce |de ce|care |cat |cat de|explica|spune-mi|de la 1|nota |scoate |textul final|mai scurt)/.test(folded)) return true;
+  if (/(cele mai|reguli de|cum sa)/.test(folded) && sentencesOf(trimmed).length <= 2) return true;
+  return false;
+}
+
 export function isHoldAsk(text: string) {
   const folded = fold(text);
   if (folded.length < 24) return false;
@@ -1080,6 +1091,38 @@ function atlasExtras(body: string, taken: Set<string>): Finding[] {
       agent: item.entry.title,
       lens: lensFor(item.entry),
     }));
+}
+
+export function readTurn(raw: string): { reply: string; speech: string; task: string; findings: Finding[] } {
+  const text = raw.trim();
+  if (!text) return { reply: "Scrie o întrebare sau un text.", speech: "", task: "", findings: [] };
+  const job = splitJob(text);
+  const questionOnly = !job.draft && isQuestion(text) && sentencesOf(text).length <= 2 && text.length < 500;
+  const speech = job.draft || (questionOnly ? "" : text);
+  const task = job.draft ? job.task : questionOnly ? text : "";
+  if (speech && looksCut(speech)) {
+    return { reply: cutNote(speech), speech, task, findings: [] };
+  }
+  const reading = speech ? consult("", speech) : consult(task, "");
+  const findings = reading.kind === "answer" || reading.kind === "guard" ? reading.findings : [];
+  if (isHoldAsk(text) || isHoldAsk(task) || isHoldAsk(speech)) {
+    return { reply: holdAnswer(), speech, task: task || text, findings };
+  }
+  if (reading.kind === "guard") return { reply: reading.text, speech, task, findings };
+  if (task) return { reply: replyTo("", speech, task, findings), speech, task, findings };
+  if (reading.kind === "answer") return { reply: talk(findings, ""), speech, task, findings };
+  if (reading.kind === "outside") return { reply: reading.text, speech, task, findings };
+  return { reply: "Te ascult. Scrie întrebarea sau textul în aceeași căsuță.", speech, task, findings };
+}
+
+export function answerContext(raw: string, local: string, findings: Finding[]) {
+  const extra = isHoldAsk(raw)
+    ? ["gol-curiozitate", "zeigarnik", "recompensa-variabila"]
+        .map((id) => entryById.get(id))
+        .filter((entry): entry is Entry => Boolean(entry))
+        .map((entry) => passageFor(entry))
+    : [];
+  return [brainContext(raw, findings, local), ...extra].filter(Boolean).join("\n\n").slice(0, 7000);
 }
 
 export function brainContext(text: string, findings: Finding[], local: string) {
