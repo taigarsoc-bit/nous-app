@@ -42,7 +42,7 @@ export const part1: Entry[] = [
     design: "Scrie regula acolo unde se ia acțiunea. Scoate din câmp răspunsul dominant. Somnul e bandă pentru prefrontal, nu un premiu moral.",
     refuse: "Nu cere unui om epuizat să se abțină prin caracter.",
     limits: "Teza tare a epuizării eului nu s-a replicat. Oboseala contează. Rezervorul unic e prea simplu.",
-    tags: ["prefrontal", "inhibitie", "stroop", "executiv", "vointa"],
+    tags: ["prefrontal", "inhibitie", "stroop", "executiv", "vointa", "macleod"],
     related: ["conflict-acc", "sisteme-duale", "obicei"],
   },
   {
@@ -64,7 +64,7 @@ export const part1: Entry[] = [
     design: "Fă eroarea vizibilă și ieftină devreme. Un debrief fără pedeapsă lasă semnalul să învețe.",
     refuse: "Nu folosi rușinea publică ca monitor artificial. Rușinea închide raportarea.",
     limits: "Spune conflict sau surpriză, nu centru al moralei.",
-    tags: ["cingulat", "acc", "conflict", "eroare", "stroop", "ern"],
+    tags: ["cingulat", "acc", "conflict", "eroare", "stroop", "ern", "macleod"],
     related: ["control-executiv", "disonanta", "conformitate"],
   },
   {

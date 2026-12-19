@@ -62,7 +62,7 @@ export const part14: Entry[] = [
     refuse: "Nu urca intenționat prima cerere ca să faci a doua să pară un cadou.",
     limits:
       "50% și 16,7% sunt experimentul 1, studenți pe alee, nu o lege a oricărui preț. Meta-analizele găsesc un efect real și mai mic decât posterul. Fără refuz, fără același solicitant, efectul nu e același.",
-    tags: ["cialdini", "concesie", "zoo", "refuz", "usa", "reciproc"],
+    tags: ["cialdini", "concesie", "zoo", "refuz", "usa", "reciproc", "door", "face"],
     related: ["reciprocitate", "usa-in-usa", "scarcitate"],
     protocols: [
       {

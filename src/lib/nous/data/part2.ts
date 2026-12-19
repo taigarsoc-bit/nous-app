@@ -130,7 +130,7 @@ export const part2: Entry[] = [
     design: "Dă cuiva sarcina, nu doar dreptul, să omoare ipoteza înainte de concluzie.",
     refuse: "Nu hrăni pe nimeni într-un singur sens și numi asta informare.",
     limits: "Perseverența e uneori corectă. Biasul începe când standardul se schimbă după direcție.",
-    tags: ["confirmare", "wason", "ipoteza", "polarizare"],
+    tags: ["confirmare", "wason", "ipoteza", "polarizare", "lord"],
     related: ["ratiune-identitara", "predictie", "gandire-grup"],
   },
   {
@@ -174,7 +174,7 @@ export const part2: Entry[] = [
     design: "Ține deciziile reversibile cât timp înveți. Reversibilitatea reduce nevoia de a te minți că ai ales perfect.",
     refuse: "Nu forța un compromis murdar mic ca să obligi omul să-și rescrie valorile în jurul lui.",
     limits: "Sub constrângere clară, am fost obligat ajunge ca explicație și disonanța scade.",
-    tags: ["disonanta", "festinger", "alegere", "justificare"],
+    tags: ["disonanta", "festinger", "brehm", "alegere", "justificare", "1956"],
     related: ["conflict-acc", "consistenta", "confirmare"],
   },
   {

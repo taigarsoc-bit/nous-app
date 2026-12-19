@@ -614,9 +614,17 @@ function stackLine(findings: Finding[]) {
 const statusLabel = { ține: "ține", mort: "nu s-a ținut", mic: "efect mic", contestat: "contestat" } as const;
 
 function studyLine(entry: Entry, hint = "") {
-  const named = hint
-    ? entry.protocols?.find((item) => fold(item.cite).split(/[^a-z0-9]+/).includes(hint))
-    : undefined;
+  const hints = fold(hint)
+    .split(/[^a-z0-9]+/)
+    .filter((token) => token.length >= 4 || /^\d{4}$/.test(token));
+  const year = hints.find((token) => /^\d{4}$/.test(token));
+  const pool = entry.protocols ?? [];
+  const exact = hints.length
+    ? pool.filter((item) => hints.every((token) => fold(item.cite).split(/[^a-z0-9]+/).includes(token)))
+    : [];
+  const loose = hints.length ? pool.filter((item) => hints.some((token) => fold(item.cite).split(/[^a-z0-9]+/).includes(token))) : [];
+  const matched = (year ? exact.filter((item) => fold(item.cite).includes(year)) : exact).concat(year ? [] : loose);
+  const named = matched.find((item) => hasCountedN(item.n)) ?? matched[0];
   const row = named ?? leadProtocol(entry.protocols);
   if (!row) return "Studiu: fișa nu are încă un protocol cu N. Nu completez eu cifra.";
   if (!hasCountedN(row.n)) return `Fără N de laborator: ${row.cite}. ${sampleNote(row.n)}. ${clip(row.result, 320)}`;
@@ -666,7 +674,7 @@ function findingFor(message: string, findings: Finding[]) {
   );
 }
 
-function explain(hit: Finding) {
+function explain(hit: Finding, hint = "") {
   const bare = fold(hit.quote);
   const quote =
     !hit.quote ||
@@ -675,7 +683,7 @@ function explain(hit: Finding) {
       ? ""
       : `„${clip(hit.quote, 160)}”`;
   const proof = firstLine(hit.entry.evidence);
-  const study = studyLine(hit.entry);
+  const study = studyLine(hit.entry, hint);
   const digits = proof.match(/\d[\d.,]*/g) ?? [];
   const repeats = digits.length > 0 && digits.every((digit) => study.includes(digit));
   return [
@@ -1157,6 +1165,14 @@ const conceptEntry: Record<string, string> = {
   "opt in": "arhitectura-alegerii",
   "opt-in": "arhitectura-alegerii",
   default: "arhitectura-alegerii",
+  "default effect": "arhitectura-alegerii",
+  "cale joasa": "protocol-ledoux",
+  "door in the face": "usa-in-fata",
+  "fake news": "stiri-false",
+  "filter bubble": "camera-ecou",
+  "66 de zile": "protocol-lally",
+  "brehm 1956": "disonanta",
+  amigdala: "deturnare-amigdala",
 };
 
 const commonShort = new Set(["dar", "din", "gol", "gri", "lot", "ora", "ore", "joc", "noi", "ton", "mit", "rol", "usa", "zoo", "pix", "fan"]);
@@ -1166,9 +1182,25 @@ function topicTokens(topic: string) {
   return topic.split(/[^a-z0-9]+/).filter((word) => word.length >= 4 || (word.length === 3 && !commonShort.has(word)));
 }
 
+function entryParts(entry: Entry) {
+  return fold([entry.id, entry.title, entry.kicker, entry.tags.join(" ")].join(" ")).split(/[^a-z0-9]+/);
+}
+
+function fullCover(topic: string) {
+  const tokens = topicTokens(topic);
+  if (tokens.length < 2) return undefined;
+  const hits = entries.filter((entry) => {
+    const parts = entryParts(entry);
+    return tokens.every((token) => parts.includes(token));
+  });
+  return hits.length === 1 ? hits[0] : undefined;
+}
+
 function resolveTopic(topic: string): Entry | undefined {
   const concept = conceptEntry[topic] ? entryById.get(conceptEntry[topic]) : undefined;
   if (concept) return concept;
+  const covered = fullCover(topic);
+  if (covered) return covered;
   const titled = entryNamed(`ce e ${topic}`) ?? titlePrefix(topic);
   if (titled) return titled;
   const tokens = topicTokens(topic);
@@ -1177,12 +1209,12 @@ function resolveTopic(topic: string): Entry | undefined {
     const parts = fold(entry.id).split("-");
     return tokens.some((token) => !weakIds.has(token) && parts.includes(token));
   });
-  if (idHits.length === 1) return idHits[0];
+  if (idHits.length === 1 && (tokens.length === 1 || tokens.every((token) => entryParts(idHits[0]!).includes(token)))) return idHits[0];
   const primary = idHits.filter((entry) => {
     const id = fold(entry.id);
     return tokens.some((token) => id === token || id === `protocol-${token}` || id.endsWith(`-${token}`));
   });
-  if (primary.length === 1) return primary[0];
+  if (primary.length === 1 && (tokens.length === 1 || tokens.every((token) => entryParts(primary[0]!).includes(token)))) return primary[0];
   const tagged = entries.filter((entry) =>
     tokens.some((token) => entry.tags.some((tag) => fold(tag).split(/[^a-z0-9]+/).includes(token))),
   );
@@ -1197,7 +1229,7 @@ function resolveTopic(topic: string): Entry | undefined {
 }
 
 function topicSiblings(topic: string): Entry[] {
-  if (conceptEntry[topic] || entryNamed(`ce e ${topic}`)) return [];
+  if (conceptEntry[topic] || fullCover(topic) || entryNamed(`ce e ${topic}`)) return [];
   const tokens = topicTokens(topic);
   if (tokens.length === 0) return [];
   const idHits = entries.filter((entry) =>
@@ -1264,6 +1296,14 @@ export function readTurn(raw: string, previous = ""): { reply: string; speech: s
       findings,
     };
   }
+  if (!namedEntry && topic === "creier") {
+    return {
+      reply: "Spune nodul sau studiul. Prefrontal, amigdală, hipocamp, sau un nume din atlas.",
+      speech: "",
+      task: text,
+      findings: [],
+    };
+  }
   if (namedEntry) {
     const hit: Finding = { entry: namedEntry, quote: namedEntry.title, agent: namedEntry.title, lens: lensFor(namedEntry) };
     if (/^limita\b/.test(fold(text))) {
@@ -1279,7 +1319,7 @@ export function readTurn(raw: string, previous = ""): { reply: string; speech: s
         findings: [hit],
       };
     }
-    return { reply: explain(hit), speech: "", task: text, findings: [hit] };
+    return { reply: explain(hit, topic), speech: "", task: text, findings: [hit] };
   }
   const job = splitJob(text);
   const questionOnly = !job.draft && isQuestion(text) && sentencesOf(text).length <= 2 && text.length < 500;
