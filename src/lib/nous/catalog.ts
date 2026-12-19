@@ -147,8 +147,8 @@ export const trails: Trail[] = [
   },
   {
     id: "complianta",
-    title: "Trei cereri, cu N",
-    blurb: "Da-ul mic, refuzul mare, frica cu interval.",
+    title: "Patru cereri, cu N",
+    blurb: "Da-ul mic, refuzul mare, frica cu interval, norma măsurată.",
     steps: [
       { kind: "entry", id: "usa-in-usa" },
       { kind: "entry", id: "usa-in-fata" },
