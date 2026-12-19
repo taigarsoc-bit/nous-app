@@ -36,7 +36,7 @@ export const part4: Entry[] = [
     substrate:
       "Planul e prefrontal. Tentația e striată. Un angajament bun nu cere striatului să fie virtuos. Îi ia indiciul din mână înainte.",
     evidence:
-      "Save More Tomorrow și dispozitivele de economisire cu cost de ieșire cresc economisirea față de simpla intenție. Oamenii cer deadline-uri când își cunosc amânarea.",
+      "Thaler și Benartzi, 2004, prima firmă: 315 eligibili. 162 din 207 cărora li s-a oferit planul au intrat. Rata a urcat de la 3,5% la 13,6% în patru măriri. 80% au rămas. Nu e un experiment randomizat.",
     signature: "Mulțumești azi pentru o constrângere pe care mâine o vei detesta o oră.",
     recognize: "Dacă planul depinde de voi fi puternic vineri seara, e o speranță despre un străin.",
     design: "Angajamentul să fie ales de om, cu cost pe măsura scopului lui și cu o ieșire pentru urgențe reale.",

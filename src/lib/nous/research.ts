@@ -64,9 +64,9 @@ export const researchById: Record<string, Protocol[]> = {
   ],
   "angajament-prealabil": [
     {
-      cite: "Thaler & Benartzi, Save More Tomorrow",
-      n: "implementări de teren, nu un singur laborator",
-      result: "Angajamentul luat la rece, cu creșterea legată de mărirea viitoare, a urcat economisirea față de intenția simplă. O frânghie ocolită nu a fost un angajament.",
+      cite: "Thaler & Benartzi, Journal of Political Economy, 2004",
+      n: "315 de angajați eligibili la prima firmă; 207 oferiți planul, 162 au intrat",
+      result: "79 din 286 au luat sfatul consultantului pe loc. 162 din 207 au intrat în plan. 80% au rămas până la a patra mărire. Rata a urcat de la 3,5% la 13,6%. Rămân doar cei încă angajați: 315, apoi 229. Nu e randomizat.",
       status: "ține",
     },
   ],
@@ -209,9 +209,9 @@ export const researchById: Record<string, Protocol[]> = {
   ],
   "influenta-continua": [
     {
-      cite: "Johnson & Seifert, 1994; sinteze Lewandowsky",
-      n: "nu e un experiment cu N citit aici. corecturi care lasă o gaură cauzală",
-      result: "Retragerea faptului nu șterge influența dacă nu pui o cauză alternativă. Repetiția corecturii ajută mai puțin decât o poveste de înlocuire.",
+      cite: "Johnson & Seifert, JEP:LMC, 1994",
+      n: "32 în experimentul 1A și 33 în 1B; apoi 61, 81 și 40",
+      result: "Corectura imediată a lăsat tot atâtea inferențe din informația retrasă ca și corectura întârziată. Efectul a ținut când faptul retras era cauza din poveste, nu când era doar pomenit. O cauză alternativă a redus efectul. O negație singură nu l-a șters.",
       status: "ține",
     },
   ],

@@ -235,6 +235,13 @@ describe("creierul", () => {
     const prime = readTurn("ce e priming");
     assert.match(prime.reply, /6,27/);
     assert.doesNotMatch(prime.reply, /ar fi încetinit/);
+    const kept = readTurn("ce e influența care rămâne după corectare");
+    assert.match(kept.reply, /32/);
+    assert.match(kept.reply, /imediat/);
+    assert.doesNotMatch(kept.reply, /Corectura imediată și alternativa cauzală reduc/);
+    const save = readTurn("ce e angajamentul prealabil");
+    assert.match(save.reply, /162/);
+    assert.match(save.reply, /13,6/);
     const scarce = readTurn("ce e raritate");
     assert.match(scarce.reply, /Scarcitatea/);
     assert.match(scarce.reply, /146/);

@@ -256,7 +256,7 @@ export const part5: Entry[] = [
     substrate:
       "Memoria episodică poate marca sursa ca falsă în timp ce inferența, deja consolidată, rămâne disponibilă. Cele două nu se actualizează împreună.",
     evidence:
-      "Johnson și Seifert, 1994, și literatura lui Lewandowsky. Corectura imediată și alternativa cauzală reduc efectul. Nu îl anulează mereu. Repetiția corecturii ajută mai puțin decât o poveste de înlocuire.",
+      "Johnson și Seifert, 1994: 32 și 33 de studenți în primele două experimente. Corectura pusă imediat după faptul fals a lăsat tot atâtea inferențe greșite ca și corectura de la final. O cauză alternativă a redus efectul. O negație singură nu l-a șters.",
     signature: "Știi că s-a dezmințit și tot povestești varianta veche, cu un se zice.",
     recognize: "Dacă corectura ta e doar o negație, povestea inițială a rămas singura cauză din cameră.",
     design: "Înlocuiește cauza, nu o șterge. Spune ce s-a întâmplat de fapt, în aceeași lungime în care a circulat falsul.",
