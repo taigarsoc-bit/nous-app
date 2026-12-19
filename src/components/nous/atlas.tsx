@@ -38,7 +38,14 @@ export function Atlas() {
       if (status !== "toate" && status !== "fara" && !entry.protocols?.some((item) => hasCountedN(item.n) && item.status === status)) return false;
       if (!needle) return true;
       const hay = fold(
-        [entry.title, entry.kicker, entry.summary, entry.tags.join(" "), entry.protocols?.map((item) => item.cite).join(" ")].join(" "),
+        [
+          entry.title,
+          entry.kicker,
+          entry.summary,
+          entry.evidence,
+          entry.tags.join(" "),
+          entry.protocols?.map((item) => `${item.cite} ${item.n} ${item.result}`).join(" "),
+        ].join(" "),
       );
       return hay.includes(needle);
     });

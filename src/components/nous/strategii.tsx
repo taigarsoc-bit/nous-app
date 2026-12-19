@@ -15,7 +15,17 @@ export function Strategii(_props: { go: (next: NousSearch) => void }) {
     return entries.filter((entry) => {
       if (entry.domain !== "strategie") return false;
       if (!needle) return true;
-      return fold([entry.title, entry.kicker, entry.summary, entry.signature, entry.tags.join(" ")].join(" ")).includes(needle);
+      return fold(
+        [
+          entry.title,
+          entry.kicker,
+          entry.summary,
+          entry.signature,
+          entry.evidence,
+          entry.tags.join(" "),
+          entry.protocols?.map((item) => `${item.cite} ${item.n} ${item.result}`).join(" "),
+        ].join(" "),
+      ).includes(needle);
     });
   }, [query]);
   return (

@@ -308,7 +308,7 @@ export const part7: Entry[] = [
     design: "Arată ambele rame înainte de vot. Siguranța și riscul, în câștig și în pierdere.",
     refuse: "Nu alege rama după rezultatul pe care îl vrei și nu spune că ai prezentat faptele.",
     limits: "Este o problemă ipotetică, pe studenți și pe public, în 1981. Direcția s-a replicat des. Procentele exacte nu sunt o lege.",
-    tags: ["incadrare", "asian", "asiatica", "72", "tversky", "kahneman", "rama"],
+    tags: ["incadrare", "asian", "asiatica", "problema asiatica", "72", "tversky", "kahneman", "rama"],
     related: ["incadrare", "prospect", "protocol-milgram"],
     protocols: [
       {
