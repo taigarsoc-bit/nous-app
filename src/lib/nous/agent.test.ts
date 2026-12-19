@@ -160,6 +160,9 @@ describe("creierul", () => {
     assert.match(history.reply, /Fără N de laborator/);
     assert.doesNotMatch(history.reply, /Studiu, ține/);
     assert.doesNotMatch(history.reply, /„ce e goebbels”/);
+    const loop = readTurn("ce e bucla deschisă");
+    assert.match(loop.reply, /0,99/);
+    assert.match(loop.reply, /nu s-a ținut/);
   });
 
   it("fiecare lentilă care prinde are un protocol", () => {

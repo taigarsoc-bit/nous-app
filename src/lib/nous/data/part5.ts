@@ -96,13 +96,13 @@ export const part5: Entry[] = [
     title: "Bucla deschisă",
     kicker: "Zeigarnik · neterminatul trage",
     summary:
-      "Creierul ține mai ușor sarcinile neîncheiate. Un badge, o conversație tăiată, un episod oprit la jumătate sunt bucle care cer să fie închise.",
+      "O sarcină tăiată cere să fie reluată. Că o ții minte mai bine decât pe una terminată nu s-a ținut la meta-analiză. Badge-ul folosește bucla, nu o lege de memorie.",
     mechanism:
-      "Bluma Zeigarnik, 1927: sarcinile întrerupte sunt reamintite mai bine decât cele terminate. Ovsiankina a arătat tendința de a relua, nu doar de a ține minte. O notificare necitită e o sarcină fără sfârșit. Tensiunea nu e morală. E o restanță de scop. Designul care taie intenționat la climax folosește aceeași restanță.",
+      "Zeigarnik a raportat în 1927 că sarcinile întrerupte se reamintesc mai bine. Meta-analiza nu a găsit acest avantaj de memorie. Ovsiankina a arătat tendința de a relua, și aceea s-a ținut. O notificare necitită e o sarcină fără sfârșit. Designul care taie intenționat la climax folosește restanța, nu o lege de memorie.",
     substrate:
       "Cingulatul anterior semnalează conflictul dintre scopul deschis și ceea ce faci acum. Memoria de lucru ține restanța până se închide sau decade.",
     evidence:
-      "Efectul clasic s-a replicat neregulat. Depinde de cât de important era scopul și de cât de curată a fost întreruperea. E o ipoteză bună pentru badge-uri, nu o lege care garantează că orice punct roșu te aduce înapoi.",
+      "Meta-analiza din 2025, pe 38 de publicații, a găsit raport 0,99: neterminatul nu s-a ținut minte mai bine. Zeigarnik, 1927, pe primii 32 de subiecți, găsise reamintire de circa 1,9 ori mai bună. Reluarea, nu memoria, e partea care s-a ținut.",
     signature: "Nu numeri notificările. Le simți ca pe o ușă întredeschisă.",
     recognize: "Dacă revii ca să stingi un număr, nu ca să faci ceva, bucla e a produsului, nu a ta.",
     design: "Închide buclele la ore alese. Zero nesfârșit pe ecranul de blocare. Un final vizibil bate o infinitate de puncte.",

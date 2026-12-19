@@ -205,7 +205,7 @@ export const audit: { claim: string; id: string; verdict: string }[] = [
   {
     claim: "Zeigarnik, notificarea necitită",
     id: "zeigarnik",
-    verdict: "Ipoteză bună, replicare neregulată. Badge-ul e o buclă deschisă, nu o garanție de revenire.",
+    verdict: "Memoria pentru neterminat nu s-a ținut la meta-analiză. Reluarea sarcinii, da. Badge-ul e o buclă, nu o lege.",
   },
   {
     claim: "Trauma bonding cu telefonul",

@@ -146,7 +146,7 @@ export const researchById: Record<string, Protocol[]> = {
   prospect: [
     {
       cite: "Tversky & Kahneman, Science, 1981",
-      n: "problema asiatică a bolii, aceeași aritmetică, două rame",
+      n: "152 de studenți în rama de câștig, 155 în rama de pierdere",
       result: "În rama de câștig, 72% au ales salvarea sigură a 200 din 600. În rama de pierdere, 78% au ales varianta riscantă echivalentă. Numerele sunt aceleași. Preferința se inversează.",
       status: "ține",
     },
@@ -185,10 +185,10 @@ export const researchById: Record<string, Protocol[]> = {
   ],
   zeigarnik: [
     {
-      cite: "Zeigarnik, 1927",
-      n: "sarcini întrerupte; replicări neregulate",
-      result: "Sarcinile neterminate au fost ținute minte mai bine când scopul conta. Badge-ul e o ipoteză bună, nu o garanție că punctul roșu te aduce înapoi.",
-      status: "contestat",
+      cite: "Zeigarnik, 1927; meta-analiză, Humanities and Social Sciences Communications, 2025",
+      n: "32 de subiecți în primul experiment; 38 de publicații în meta-analiză",
+      result: "În 1927, sarcinile întrerupte au fost reamintite de circa 1,9 ori mai bine. Meta-analiza pe 38 de publicații a găsit un raport de 0,99: neterminatul nu s-a ținut minte mai bine. Reluarea sarcinii întrerupte, efectul Ovsiankina, s-a ținut, circa 67%. Badge-ul nu e o lege de memorie.",
+      status: "mort",
     },
   ],
   "adevar-iluzoriu": [
@@ -226,7 +226,7 @@ export const researchById: Record<string, Protocol[]> = {
   incadrare: [
     {
       cite: "Tversky & Kahneman, Science, 1981",
-      n: "aceleași 600 de vieți, două propoziții",
+      n: "152 și 155 de studenți, două grupuri",
       result: "Rama de câștig: 72% aleg salvarea sigură. Rama de pierdere: 78% aleg riscul echivalent. Levin și colegii au separat rama de risc, de atribut și de scop.",
       status: "ține",
     },
@@ -273,9 +273,9 @@ export const researchById: Record<string, Protocol[]> = {
   ],
   reciprocitate: [
     {
-      cite: "Regan, 1971",
-      n: "o cola nesolicitată, apoi bilete de tombolă",
-      result: "Cadoul a dublat cumpărarea față de condiția fără cadou și a ținut și când oamenii nu-l plăceau pe vânzător. Un cadou vizibil ca truc slăbește efectul.",
+      cite: "Regan, Journal of Experimental Social Psychology, 1971",
+      n: "81 de studenți recrutați, 77 analizați",
+      result: "După o cola nesolicitată, oamenii au cumpărat în medie 1,73 bilete de tombolă, față de 0,92 fără cadou. Efectul a ținut și când confederatul fusese neplăcut. Eșantionul e mic și numai bărbați.",
       status: "ține",
     },
   ],
