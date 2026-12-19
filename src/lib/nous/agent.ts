@@ -683,6 +683,43 @@ export function endsClean(text: string) {
   return /[.!?…]["”»')\]]?\s*$/.test(text.trim());
 }
 
+const closedShort = new Set(["si", "de", "la", "cu", "pe", "nu", "e", "o", "un", "al", "ai", "au", "le", "se", "ca", "sa", "da", "ok", "ma", "te"]);
+
+export function looksCut(text: string) {
+  const trimmed = text.trim();
+  if (trimmed.length < 80 || endsClean(trimmed)) return false;
+  if (/[,:;–—(\-/]$/.test(trimmed)) return true;
+  const last = (trimmed.split(/\s+/).pop() ?? "").replace(/["”»')\]]+$/g, "");
+  if (/\d/.test(last) || /-$/.test(last)) return true;
+  const token = fold(last);
+  return token.length <= 2 && !closedShort.has(token);
+}
+
+export function isHoldAsk(text: string) {
+  const folded = fold(text);
+  if (folded.length < 24) return false;
+  const how = /cum (sa|as)|reguli|cele mai|ce faci|incat sa|ca sa /.test(folded);
+  const watch = /video|clip|vizione|raman|prind|captiv|scroll|feed|pana la capat|manipul/.test(folded);
+  const sentences = sentencesOf(text).length;
+  return how && watch && sentences <= 2 && !/\d{3,}/.test(text);
+}
+
+function holdAnswer() {
+  const gap = byId("gol-curiozitate");
+  const loop = byId("zeigarnik");
+  const reward = byId("recompensa-variabila");
+  const rows = [
+    gap ? `Golul de informație. ${firstLine(gap.summary)} ${studyLine(gap)} Limită: ${firstLine(gap.limits)}` : "",
+    loop ? `Bucla deschisă. ${firstLine(loop.summary)} ${studyLine(loop)} Limită: ${firstLine(loop.limits)}` : "",
+    reward ? `Recompensa fără orar. ${firstLine(reward.summary)} ${studyLine(reward)} Limită: ${firstLine(reward.limits)}` : "",
+  ].filter(Boolean);
+  return [
+    "Nu îți scriu cum să-i ții până la capăt. Asta ar fi un script. Sunt trei structuri numărate, și fiecare se oprește undeva.",
+    ...rows,
+    "Ce se poate face pe față: faptul în prima frază, o singură cerere, un final. Ce nu fac: o gaură pe care n-o umplu, o tăietură pusă doar ca să revină, un gol ascuns ca să mai tragă o dată.",
+  ].join("\n\n");
+}
+
 export function deepenReady(task: string, local: string) {
   const folded = fold(task);
   if (!folded || local.startsWith("Nu îți scriu")) return false;
@@ -948,9 +985,10 @@ export function replyTo(
   const material = (job.draft || text).trim();
   if (!asked) return "Spune-mi: de la 1 la 10, de ce, scoate pârghiile, sau textul final.";
   const folded = fold(asked);
+  if (isHoldAsk(material) || isHoldAsk(asked)) return holdAnswer();
   if (
     material.length > 80 &&
-    !endsClean(material) &&
+    looksCut(material) &&
     /(1\s*la\s*10|de la 1|cat de |video|vorbesc|textul final|nota)/.test(folded)
   ) {
     return cutNote(material);
@@ -1010,7 +1048,7 @@ function finalDraft(text: string, findings: Finding[]) {
   const speech = splitJob(text).draft || text;
   const body = contentOf(speech);
   if (!body) return "Nu am un text de rescris. Lipește-l în căsuța de text.";
-  if (!endsClean(body)) return cutNote(body);
+  if (looksCut(body)) return cutNote(body);
   const notes = findings
     .filter((item) => item.lens && fold(body).includes(fold(item.quote).slice(0, 24)))
     .slice(0, 3)

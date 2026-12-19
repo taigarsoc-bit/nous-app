@@ -1,4 +1,4 @@
-import { brainContext, consult, cutNote, deepenReady, endsClean, markSpeech, replyTo, scoreSpeech, splitJob, talk, type Finding, type LineKind, type SpeechScore } from "@/lib/nous/agent";
+import { brainContext, consult, cutNote, deepenReady, endsClean, isHoldAsk, looksCut, markSpeech, replyTo, scoreSpeech, splitJob, talk, type Finding, type LineKind, type SpeechScore } from "@/lib/nous/agent";
 import { deepenReading } from "@/lib/nous/deepen";
 import { audit, entriesByNode, nodes, trails } from "@/lib/nous/catalog";
 import type { NodeId } from "@/lib/nous/types";
@@ -99,9 +99,11 @@ export function Creier({ nodeId }: { initialQ?: string; initialText?: string; in
 
     let found: Finding[] = [];
     let local: string;
-    if (!speech) {
+    if (!speech && !task) {
       local = "Lipește textul în căsuța de sus. Întrebarea stă dedesubt.";
-    } else if (speech.length > 80 && !endsClean(speech)) {
+    } else if (isHoldAsk(speech) || isHoldAsk(task)) {
+      local = replyTo("", speech, task || speech, []);
+    } else if (speech && looksCut(speech)) {
       local = cutNote(speech);
     } else if (task) {
       const reading = consult("", speech);
@@ -166,12 +168,12 @@ export function Creier({ nodeId }: { initialQ?: string; initialText?: string; in
 
   useEffect(() => {
     const text = draft.trim();
-    if (text.length < 80) {
+    if (text.length < 80 || isHoldAsk(text)) {
       setBoard(null);
       setGap("");
       return;
     }
-    if (!endsClean(text)) {
+    if (looksCut(text)) {
       setBoard(null);
       setGap(cutNote(text));
       return;
@@ -315,7 +317,7 @@ export function Creier({ nodeId }: { initialQ?: string; initialText?: string; in
         {draft.trim() && (
           <p className="text-sm text-subtle">
             {words} de cuvinte. Se termină cu: „{tail}”
-            {endsClean(draft) ? "" : ". Nu are punct la final."}
+            {looksCut(draft) ? ". Pare tăiat." : ""}
           </p>
         )}
         {marks.length > 0 && !board && (

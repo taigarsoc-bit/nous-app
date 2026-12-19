@@ -120,6 +120,17 @@ describe("creierul", () => {
     assert.doesNotMatch(board?.spoken ?? "", /scrieți/i);
   });
 
+  it("o întrebare fără punct nu e un text tăiat și nu primește un script", () => {
+    const ask =
+      "cele mai puternice reguli de manipulare pentru videoclipuri cum sa le faci incat sa prinda lumea sa ramana pana la capat si sa vizioneze";
+    const said = replyTo("", "", ask, []);
+    assert.doesNotMatch(said, /nu a intrat/);
+    assert.match(said, /Nu îți scriu/);
+    assert.match(said, /Kang/);
+    assert.match(said, /Zeigarnik/);
+    assert.doesNotMatch(said, /la secunda|pune hook|taie la climax|scriptul este/);
+  });
+
   it("un text tăiat înainte de punct nu e notat ca discurs", () => {
     const cut =
       "cat de bn e textul asta de la 1 la 10 pentur un video sa ogvrbesc pe facebook pentru scornicesti? Impozitul pe casa dumneavoastră a crescut în 2026. Și o să-l plătiți din nou. Dar se poate plăti mai puțin. Legea permite o reducere de 1";
