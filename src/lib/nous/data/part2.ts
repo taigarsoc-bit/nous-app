@@ -32,7 +32,7 @@ export const part2: Entry[] = [
     summary:
       "Oamenii evaluează schimbări față de un punct de referință, nu valoarea finală. Pierderile dor mai tare decât bucură câștigurile egale. Probabilitățile mici sunt umflate.",
     mechanism:
-      "Curba e concavă pe câștiguri, deci preferi sigurul, și convexă pe pierderi, deci riști ca să eviți o pierdere sigură. În laborator, o pierdere doare cam de două ori cât un câștig egal. De aceea există și asigurări, și loterii.",
+      "Curba e concavă pe câștiguri, deci preferi sigurul, și convexă pe pierderi, deci riști ca să eviți o pierdere sigură. Pierderile cântăresc mai greu decât câștigurile egale. Nu există un coeficient universal 2. De aceea există și asigurări, și loterii.",
     substrate:
       "Nu există un centru al prospectului. Referința e psihologică și se mută prin încadrare, fără să schimbi matematica. Striatul și prefrontalul medial poartă evaluarea relativă.",
     evidence:

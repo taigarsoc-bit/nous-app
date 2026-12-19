@@ -296,7 +296,7 @@ export const part7: Entry[] = [
     title: "72% și 22%, aceeași matematică",
     kicker: "Tversky & Kahneman, Science, 1981",
     summary:
-      "600 de oameni, boală. „200 salvați sigur” a fost ales de 72% din 152. „400 mor sigur”, același lucru, a fost ales de 22% din 155. Restul au luat riscul.",
+      "Problema vorbește de 600 de vieți, nu de 600 de participanți. Din 152, 72% au ales „200 salvați sigur”. Din 155, 22% au ales „400 mor sigur”, același lucru. Restul au luat riscul.",
     mechanism:
       "Nu e loss aversion, deși așa se predă. Este curbura: concavă pe câștiguri, deci se preferă siguranța; convexă pe pierderi, deci se preferă riscul care poate șterge pierderea. Rama mută punctul de referință. Numerele nu se mută.",
     substrate:
@@ -308,7 +308,7 @@ export const part7: Entry[] = [
     design: "Arată ambele rame înainte de vot. Siguranța și riscul, în câștig și în pierdere.",
     refuse: "Nu alege rama după rezultatul pe care îl vrei și nu spune că ai prezentat faptele.",
     limits: "Este o problemă ipotetică, pe studenți și pe public, în 1981. Direcția s-a replicat des. Procentele exacte nu sunt o lege.",
-    tags: ["incadrare", "asian", "72", "tversky", "kahneman", "rama"],
+    tags: ["incadrare", "asian", "asiatica", "72", "tversky", "kahneman", "rama"],
     related: ["incadrare", "prospect", "protocol-milgram"],
     protocols: [
       {

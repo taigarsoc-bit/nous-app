@@ -9,7 +9,7 @@ import { useEffect, useState } from "react";
 export const labCatalog: { id: LabId; title: string; source: string; blurb: string }[] = [
   { id: "ancorare", title: "Ancorarea", source: "Tversky & Kahneman, 1974", blurb: "Un număr absurd, pus înainte, trage estimarea." },
   { id: "incadrare", title: "Încadrarea", source: "Tversky & Kahneman, 1981", blurb: "Aceeași matematică, două rame, două alegeri." },
-  { id: "pierdere", title: "Aversiunea la pierdere", source: "Kahneman & Tversky, 1979", blurb: "Un pariu cu valoare pozitivă, refuzat." },
+  { id: "pierdere", title: "Aversiunea la pierdere", source: "Kahneman, Knetsch & Thaler, 1990", blurb: "Cana s-a vândut la 5,75 și s-a cumpărat la 2,25." },
   { id: "conformitate", title: "Conformitatea", source: "Asch, 1951", blurb: "Linia e clară. Grupul spune altceva." },
   { id: "cascada", title: "Pragurile", source: "Granovetter, 1978", blurb: "Mulțimea nu are suflet. Are o distribuție." },
   { id: "ignoranta", title: "Ignoranța pluralistă", source: "Prentice & Miller", blurb: "Toți joacă o normă pe care nimeni nu o crede." },
@@ -260,8 +260,8 @@ function FrameLab() {
   return (
     <Panel>
       <p className="nous-read text-sm">
-        600 de oameni. Aceeași matematică, două rame. În câștig, siguranța pare înțeleaptă. În
-        pierdere, același număr împinge spre risc. Tversky și Kahneman, problema asiatică.
+        Problema vorbește de 600 de vieți. Aceeași matematică, două rame. În câștig, siguranța pare înțeleaptă. În
+        pierdere, același număr împinge spre risc. Tversky și Kahneman, 1981: 152 și 155 de oameni.
       </p>
       {!pick && gain && (
         <div className="mt-4 flex flex-col gap-2">
@@ -302,9 +302,9 @@ function LossLab() {
   return (
     <Panel>
       <p className="nous-read text-sm">
-        O aruncare de monedă. Ban: pierzi 100. Stemă: câștigi 150. Valoarea așteptată e +25. În
-        estimarea clasică, pierderea cântărește cam de două ori un câștig egal, deci 150 nu ajunge
-        la prag. Nu e un sondaj pe pariul ăsta.
+        O aruncare de monedă. Ban: pierzi 100. Stemă: câștigi 150. Valoarea așteptată e +25. Mulți
+        refuză pariul pentru că pierderea stă pe masă. Nu e un sondaj, și nu există un coeficient universal 2.
+        În 1990, mediana de vânzare a cănii a fost 5,75 dolari, mediana de cumpărare 2,25.
       </p>
       {take === null ? (
         <div className="mt-4 flex gap-2">
@@ -316,8 +316,8 @@ function LossLab() {
       ) : (
         <p className="nous-read mt-4 text-sm">
           {take
-            ? "L-ai luat. 150 contra 100 e peste valoarea așteptată și sub dublu."
-            : "L-ai refuzat. Sub pragul clasic, cam 2 la 1, refuzul e așteptat."}
+            ? "L-ai luat. 150 contra 100 e peste valoarea așteptată."
+            : "L-ai refuzat. Pierderea de 100 a cântărit mai mult decât câștigul de 150."}
           {" "}O singură aruncare nu îți măsoară coeficientul.
         </p>
       )}

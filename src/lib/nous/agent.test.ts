@@ -223,6 +223,12 @@ describe("creierul", () => {
     assert.match(echo.reply, /35%/);
     assert.match(echo.reply, /10,1/);
     assert.doesNotMatch(echo.reply, /15%/);
+    const prospect = readTurn("ce e teoria prospectului");
+    assert.doesNotMatch(prospect.reply, /de două ori/);
+    assert.match(prospect.reply, /72%/);
+    const asian = readTurn("ce e problema asiatica");
+    assert.match(asian.reply, /600 de vieți/);
+    assert.doesNotMatch(asian.reply, /600 de oameni/);
     const said = readTurn("ce zice tajfel");
     assert.doesNotMatch(said.reply, /„ce zice tajfel”/);
     const face = readTurn("ce e kuleshov");

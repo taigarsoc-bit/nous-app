@@ -1180,6 +1180,8 @@ const conceptEntry: Record<string, string> = {
   "66 de zile": "protocol-lally",
   "brehm 1956": "disonanta",
   amigdala: "deturnare-amigdala",
+  "problema asiatica": "protocol-asian",
+  "boala asiatica": "protocol-asian",
 };
 
 const commonShort = new Set(["dar", "din", "gol", "gri", "lot", "ora", "ore", "joc", "noi", "ton", "mit", "rol", "usa", "zoo", "pix", "fan"]);
