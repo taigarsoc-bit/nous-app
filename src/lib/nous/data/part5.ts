@@ -322,7 +322,7 @@ export const part5: Entry[] = [
     substrate:
       "Nucleul suprachiasmatic pentru ceas. HPA și noradrenalina pentru starea de veghe. Somnul cu unde lente consolidează. Tăierea lui subțiază a doua zi exact controlul de care ai nevoie ca să nu tai din nou somnul.",
     evidence:
-      "Recenzii recente găsesc efecte mici ale luminii albastre de ecran asupra melatoninei, și efecte mai clare ale folosirii târzii asupra duratei și ale stării de dinaintea somnului. Nu vinde ochelari galbeni ca soluție principală.",
+      "Chang și colegii, 2015, pe 12 adulți, au găsit că un cititor luminos, circa 4 ore seara, a suprimat melatonina și a întârziat adormirea față de cartea tipărită. Doza e de laborator. Nu dovedește că orice privire pe telefon face același lucru. Nu vinde ochelari galbeni ca soluție principală.",
     signature: "Promiți că asta e ultima și ora se mută de două ori.",
     recognize: "Dacă problema e ora, nu nuanța, filtrul de culoare e un ritual, nu o intervenție.",
     design: "Un încărcător în afara patului și o oră de oprire a feed-ului. Lumina de dimineață bate filtrul de noapte.",

@@ -1,5 +1,6 @@
 import { domainLabel, entries, getEntry } from "@/lib/nous/catalog";
 import { useNous } from "@/lib/nous/store";
+import { hasCountedN } from "@/lib/nous/protocol";
 import type { NousSearch } from "@/lib/nous/types";
 import { Btn, Kicker, Panel } from "@/components/nous/ui";
 import { useState } from "react";
@@ -86,7 +87,7 @@ export function Dossier({
             <Panel key={item.cite}>
               <div className="flex items-baseline justify-between gap-3">
                 <p className="font-mono text-xs text-subtle">{item.cite}</p>
-                <p className="shrink-0 font-mono text-xs text-accent">{statusLabel[item.status]}</p>
+                <p className="shrink-0 font-mono text-xs text-accent">{hasCountedN(item.n) ? statusLabel[item.status] : "Fără N"}</p>
               </div>
               <p className="mt-2 text-sm text-muted tabular-nums">{item.n}</p>
               <p className="nous-read mt-2 text-sm">{item.result}</p>

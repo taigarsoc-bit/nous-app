@@ -551,6 +551,420 @@ export const researchById: Record<string, Protocol[]> = {
       status: "mic",
     },
   ],
+  "control-executiv": [
+    {
+      cite: "Stroop, 1935, experimentul 2; MacLeod, Psychological Bulletin, 1991",
+      n: "100 în studiul lui Stroop; recenzia acoperă circa 400 de studii",
+      result:
+        "Numirea culorii cernelii a durat 110,3 secunde când cuvântul spunea altă culoare, față de 63,3 secunde pe pătrate colorate. Cuvântul se citește singur. Culoarea cere control.",
+      status: "ține",
+    },
+  ],
+  "conflict-acc": [
+    {
+      cite: "Stroop, 1935; MacLeod, 1991",
+      n: "100 de subiecți în proba clasică",
+      result:
+        "Conflictul dintre cuvânt și culoare încetinește răspunsul cu zeci de secunde pe o foaie întreagă. Cingulatul e legat de detectarea conflictului. Proba nu spune că o singură zonă decide.",
+      status: "ține",
+    },
+  ],
+  "memorie-context": [
+    {
+      cite: "Godden & Baddeley, 1975; Murre, Royal Society Open Science, 2021",
+      n: "18 scafandri în original; 16 în replicare",
+      result:
+        "În original, din 36 de cuvinte, reamintirea pe uscat după învățare pe uscat a fost 13,5, iar după schimbarea mediului 8,6. Replicarea nu a găsit același avantaj al contextului potrivit. Nu trata studiul cu scafandrii ca pe o lege.",
+      status: "contestat",
+    },
+  ],
+  "sine-narativ": [
+    {
+      cite: "Raichle et al., PNAS, 2001",
+      n: "două grupuri de câte 19 adulți, PET, ochii închiși",
+      result:
+        "În repaus, fracția de oxigen extrasă a fost aproape uniformă. Nu s-au văzut zone activate peste linie. Câteva zone vizuale au coborât sub linie. Creierul are un regim de bază, nu stă gol până vine o sarcină.",
+      status: "ține",
+    },
+  ],
+  obicei: [
+    {
+      cite: "Ouellette & Wood, Psychological Bulletin, 1998",
+      n: "64 de studii",
+      result:
+        "Comportamentul trecut a prezis comportamentul viitor cu r=0,59 când fapta era zilnică sau săptămânală, într-un context stabil. Când fapta era rară și contextul instabil, r=0,27. Intenția contează mai mult unde obiceiul nu s-a format.",
+      status: "ține",
+    },
+  ],
+  "cascada-informationala": [
+    {
+      cite: "Anderson & Holt, American Economic Review, 1997",
+      n: "72 de studenți, sesiuni de câte 6",
+      result:
+        "Când primele predicții publice au creat un dezechilibru, cascada a apărut în 41 din 56 de perioade. Oamenii au urmat șirul chiar când bila lor privată spunea altceva. Uneori șirul a mers pe urna greșită.",
+      status: "ține",
+    },
+  ],
+  "verificare-siguranta": [
+    {
+      cite: "Salkovskis, Clark, Hackmann, Wells & Gelder, 1999",
+      n: "18 pacienți cu panică și agorafobie, câte 9 pe grup",
+      result:
+        "Cine a lăsat comportamentele de siguranță în timpul expunerii a scăzut mai mult anxietatea și credința în catastrofă la testul de după. Eșantionul e mic. Direcția e clară: liniștirea ține frica.",
+      status: "mic",
+    },
+  ],
+  "camera-ecou": [
+    {
+      cite: "Bakshy, Messing & Adamic, Science, 2015",
+      n: "10,1 milioane de utilizatori Facebook din SUA",
+      result:
+        "Din știrile tari împărțite de prieteni, 24% tăiau tabăra la liberali și 35% la conservatori. Oamenii nu văd doar tabăra lor. Alegerea prietenilor și click-ul limitează cealaltă tabără mai mult decât o bulă ermetică.",
+      status: "ține",
+    },
+  ],
+  phubbing: [
+    {
+      cite: "Przybylski & Weinstein, 2013; replicare PLOS ONE, 2021",
+      n: "74 și 68 în original; 356 în replicare",
+      result:
+        "În 2013, telefonul prezent a coborât calitatea conversației dintre necunoscuți. Replicarea pe 356 de oameni nu a găsit efectul. Nu trata simpla prezență a telefonului ca pe o lege.",
+      status: "contestat",
+    },
+  ],
+  "tipare-intunecate": [
+    {
+      cite: "Mathur et al., CSCW, 2019",
+      n: "circa 11.000 de magazine online, circa 53.000 de pagini de produs",
+      result:
+        "1.818 tipare întunecate pe 1.254 de site-uri, circa 11%. E o limită de jos: crawlerul a citit doar textul de pe pagini de produs, coș și plată. Site-urile mai populare le foloseau mai des.",
+      status: "ține",
+    },
+  ],
+  interoceptie: [
+    {
+      cite: "Critchley, Wiens, Rotshtein, Öhman & Dolan, Nature Neuroscience, 2004",
+      n: "17 adulți la scanare",
+      result:
+        "La judecata ritmului inimii, acuratețea a mers de la 46% la 83%, media 62%. Activitatea din insula anterioară dreaptă a urmărit cât de bine simțea omul bătăile. Pe 13 dintre ei, scorul de anxietate s-a legat de această acuratețe, R=0,64. Eșantionul e mic.",
+      status: "mic",
+    },
+  ],
+  predictie: [
+    {
+      cite: "Näätänen, Paavilainen, Rinne & Alho, Clinical Neurophysiology, 2007",
+      n: "recenzie, nu un singur N",
+      result:
+        "Mismatch negativity apare la o schimbare pe care sistemul auditiv o poate deosebi, de obicei cu vârful la 150–250 ms, chiar când atenția e în altă parte. Creierul compară sunetul cu un model. Recenzia nu e un experiment cu un singur eșantion.",
+      status: "ține",
+    },
+  ],
+  "axa-stres": [
+    {
+      cite: "Gu, Ma, Zhao & Liu, Comprehensive Psychoneuroendocrinology, 2022",
+      n: "5.171 de participanți, 76 de substudii",
+      result:
+        "Testul de stres social Trier a urcat cortizolul salivar cu d=0,93. Bărbații au răspuns mai tare decât femeile. Un eșantion sub 40 de oameni a dat rezultate mai nestabile. Stresul acut de laborator nu e același lucru cu stresul de luni de zile.",
+      status: "ține",
+    },
+  ],
+  atasament: [
+    {
+      cite: "Madigan, Fearon & van IJzendoorn, Psychological Bulletin, 2023",
+      n: "285 de studii, 20.720 de diade",
+      result:
+        "Distribuția globală a Situației stranii: 51,6% sigur, 14,7% evitant, 10,2% rezistent, 23,5% dezorganizat. Atașamentul sigur e mai probabil unde stresul pe diadă e mai mic. Nu e un destin: clasificarea descrie o relație, nu un caracter pe viață.",
+      status: "ține",
+    },
+  ],
+  "gandire-grup": [
+    {
+      cite: "Park, Journal of Organizational Behavior, 2000",
+      n: "64 de grupuri de câte 4",
+      result:
+        "Din 23 de predicții ale modelului lui Janis, doar 2 s-au confirmat. Coeziunea singură nu a stricat decizia în mod constant. Liderul care vorbește primul și lipsa unui avocat al diavolului rămân piesele mai bine susținute, nu pachetul întreg.",
+      status: "contestat",
+    },
+  ],
+  praguri: [
+    {
+      cite: "Granovetter, 1978, model; Centola, Science, 2010, experiment",
+      n: "model formal; 1.528 de oameni în experimentul de rețea",
+      result:
+        "Granovetter a arătat pe hârtie că două grupuri cu aceeași medie de prag pot avea destine opuse. Centola a măsurat adoptarea: 53,8% în rețele grupate, 38,3% în rețele aleatorii. Pragul se vede în cine a început deja, nu în media declarată.",
+      status: "ține",
+    },
+  ],
+  contagiune: [
+    {
+      cite: "Kramer, Guillory & Hancock, PNAS, 2014",
+      n: "689.003 utilizatori Facebook, o săptămână",
+      result:
+        "Când postările pozitive au fost rarefiate, cuvintele pozitive din statusuri au scăzut cu 0,1 puncte procentuale, d=0,02. Direcția există. Pe un om, efectul e sub ce ai simți. PNAS a publicat apoi o notă de îngrijorare despre consimțământ.",
+      status: "mic",
+    },
+  ],
+  deindividualizare: [
+    {
+      cite: "Postmes & Spears, Psychological Bulletin, 1998",
+      n: "60 de studii, 4.714 participanți",
+      result:
+        "Manipulările de deindividualizare au mutat comportamentul antinormativ cu r=0,09. Efect mic. Anonimatul nu a produs o bestie. Oamenii au urmat mai degrabă norma situației. Teza clasică, pierderea sinelui, nu s-a ținut ca lege.",
+      status: "mic",
+    },
+  ],
+  "conditionare-clasica": [
+    {
+      cite: "Stothart, Mitchum & Yehnert, JEP:HPP, 2015",
+      n: "212 recrutați, 166 analizați",
+      result:
+        "Un apel sau un mesaj pe telefonul propriu, fără ca omul să răspundă, a crescut erorile de atenție față de grupul fără notificare. Creșterea a fost mai mare la apel, dz=0,72, decât la mesaj, dz=0,54. Semnalul propriu distrage. Nu dovedește că sunetul te robește.",
+      status: "ține",
+    },
+  ],
+  "modelul-fogg": [
+    {
+      cite: "Fogg, modelul comportamentului, 2009",
+      n: "cadru de design, nu un experiment unic",
+      result:
+        "Un comportament apare când motivația, capacitatea și promptul se întâlnesc. Cadrul a format multe produse. Nu are un N care să-l facă lege. Un prompt fără capacitate rămâne un prompt.",
+      status: "mic",
+    },
+  ],
+  "incertitudine-mesaj": [
+    {
+      cite: "Programe variabile și comportamente de siguranță, literaturi separate",
+      n: "nu e un experiment unic pe «mă iubește, nu mă iubește»",
+      result:
+        "Recompensa rară ține verificarea. Liniștirea repetată ține frica. Legătura din abuz, Dutton și Painter, e o descriere clinică, nu un N pe care să-l pui pe o notificare. Nu lipi cele trei într-o singură cifră.",
+      status: "mic",
+    },
+  ],
+  "somn-deplasare": [
+    {
+      cite: "Chang, Aeschbach, Duffy & Czeisler, PNAS, 2015",
+      n: "12 adulți, protocol încrucișat de 14 zile; melatonina pe 11",
+      result:
+        "Cititorul luminos, circa 4 ore seara, a suprimat melatonina cu 55% și a întârziat adormirea: 25,7 minute față de 15,8 la cartea tipărită. Debutul melatoninei a venit cu peste 1,5 ore mai târziu. E o doză de laborator, nu o privire de un minut.",
+      status: "mic",
+    },
+  ],
+  "dismorfie-filtru": [
+    {
+      cite: "Tulburarea dismorfică și filtrele sunt literaturi diferite",
+      n: "nu e un experiment unic care să arate că filtrul creează tulburarea",
+      result:
+        "Dismorfia corporală e rară față de nemulțumirea obișnuită de aspect. Filtrul poate hrăni comparația. Nu am un N verificat care să spună că filtrul, singur, produce tulburarea. Nu inventez procentul.",
+      status: "mic",
+    },
+  ],
+  "intermitenta-sociala": [
+    {
+      cite: "Atașament anxios și programe de recompensă variabilă",
+      n: "analogie, nu un experiment unic pe notificări",
+      result:
+        "Căldura care vine rar poate ține verificarea, cum ține un program variabil. Puntea dintre atașament și notificare e o analogie folositoare. Nu e o lege măsurată ca un singur procent.",
+      status: "mic",
+    },
+  ],
+  dezinhibitie: [
+    {
+      cite: "Suler, 2004, cadru; Postmes & Spears, 1998, meta-analiză",
+      n: "cadrul lui Suler e descriptiv; meta-analiza are 60 de studii",
+      result:
+        "Suler a descris de ce online unii spun ce n-ar spune în față. Nu e un experiment. Meta-analiza de deindividualizare a găsit un efect mic, r=0,09, mai aproape de norma locală decât de o minte ștearsă. Nu orice comentariu dur e dezinhibiție.",
+      status: "mic",
+    },
+  ],
+  parasocial: [
+    {
+      cite: "Horton & Wohl, 1956, eseul de pornire",
+      n: "eseu, nu un experiment cu N",
+      result:
+        "Relația parasocială e sentimentul de legătură cu cineva care nu te cunoaște. Literatura de după e largă și corelațională. Nu am aici un N verificat care să spună câtă singurătate produce. Nu inventez cifra.",
+      status: "mic",
+    },
+  ],
+  grandstanding: [
+    {
+      cite: "Grubbs, Warmke, Tosi, James & Campbell, PLOS ONE, 2019",
+      n: "șase studii; primul eșantion analizat, 361 de studenți",
+      result:
+        "Scala de grandstanding, prestigiu și dominanță, s-a legat de conflicte morale și politice raportate. În primul studiu, motivația a explicat încă 5,7% din variația conflictului, peste personalitate. E auto-raport, nu o filmare a certurilor.",
+      status: "ține",
+    },
+  ],
+  "dependenta-dezbatere": [
+    {
+      cite: "Critica inflației diagnostice, Billieux și Panova",
+      n: "nu e un experiment unic care să închidă dezbaterea",
+      result:
+        "Un obicei puternic de telefon nu e automat o dependență clinică. Studiile de abstinență scurtă au efecte mici și amestecate. Unele persoane chiar suferă. Nu pune diagnosticul pe toată lumea și nu-l șterge pentru toată lumea.",
+      status: "contestat",
+    },
+  ],
+  goodhart: [
+    {
+      cite: "Goodhart, principiu de sisteme",
+      n: "nu e un experiment cu N",
+      result:
+        "Când o cifră devine țintă, încetează să mai măsoare ce măsura. Se vede în școli, spitale și platforme. Nu are un singur studiu. Are destule cazuri ca să nu fie o vorbă goală, și tot nu e o lege de laborator.",
+      status: "ține",
+    },
+  ],
+  "aparare-feed": [
+    {
+      cite: "Fitz, Kushlev, Jagannathan, Lewis, Paliwal & Ariely, Computers in Human Behavior, 2019",
+      n: "237 de utilizatori de smartphone, experiment de teren",
+      result:
+        "Notificările strânse de trei ori pe zi au fost legate de atenție mai bună, stare mai bună și mai mult control față de notificările obișnuite. Oprirea totală a adus mai puțin din aceste câștiguri și mai multă teamă că pierzi ceva. Un singur studiu, nereplicat aici.",
+      status: "mic",
+    },
+  ],
+  unitate: [
+    {
+      cite: "Cialdini, Pre-Suasion, 2016",
+      n: "principiu adăugat, dovezi mai subțiri decât la reciprocitate",
+      result:
+        "Unitatea spune «de-al meu», nu doar «ca mine». Cialdini a adunat studii de identitate comună. Nu am un singur N de teren, verificat aici, care să stea lângă reciprocitate. Nu inventez procentul.",
+      status: "mic",
+    },
+  ],
+  presuasiune: [
+    {
+      cite: "Cialdini, Pre-Suasion, 2016",
+      n: "culegere de studii, nu un experiment unic",
+      result:
+        "Ce se întâmplă înainte de mesaj poate canaliza atenția. Unele efecte de amorsare din acei ani nu s-au ținut la replicare. Nu trata fiecare studiu din carte ca pe o lege.",
+      status: "contestat",
+    },
+  ],
+  bernays: [
+    {
+      cite: "Bernays, Propaganda, 1928",
+      n: "manual de meserie, nu un experiment",
+      result:
+        "Bernays a descris cum se fabrică un consimțământ: nu vinzi produsul, vinzi dorința. Cartea nu are N. Ce descrie se sprijină pe campanii, nu pe un laborator.",
+      status: "ține",
+    },
+  ],
+  "psihologia-multimilor": [
+    {
+      cite: "Le Bon, Psychologie des foules, 1895",
+      n: "anecdote și istorie, nu un experiment",
+      result:
+        "Le Bon a descris mulțimea ca pe un suflet unic. Istoria ulterioară a corectat o parte din exemple. Cartea rămâne o descriere de epocă. Mecanismul măsurat mai târziu e pragul și norma, nu un suflet colectiv.",
+      status: "contestat",
+    },
+  ],
+  "principii-cialdini": [
+    {
+      cite: "Cialdini, Influence, 1984; Pre-Suasion, 2016",
+      n: "șapte principii, nu un singur N",
+      result:
+        "Reciprocitatea și dovada socială au cele mai solide probe de teren din atlas. Angajamentul și raritatea țin în multe studii și cad în altele. Unitatea e cea mai nouă și cea mai subțire. Nu trata lista ca pe șapte legi egale.",
+      status: "ține",
+    },
+  ],
+  "energie-libera": [
+    {
+      cite: "Friston, principiul energiei libere",
+      n: "cadru matematic, nu un experiment cu N",
+      result:
+        "Cadrul unește percepția, acțiunea și atenția sub o singură optimizare: reducerea surprizei. Explică multe și e greu de falsificat. Nu e o dovadă că o campanie «minimizează energia liberă» a cuiva.",
+      status: "mic",
+    },
+  ],
+  "emotii-construite": [
+    {
+      cite: "Lindquist, Wager, Kober, Bliss-Moreau & Barrett, Behavioral and Brain Sciences, 2012",
+      n: "meta-analiză de neuroimagistică, nu un singur eșantion de laborator",
+      result:
+        "Nu s-a găsit o regiune care să se aprindă constant și doar pentru o emoție discretă, frică sau tristețe. Aceleași rețele apar la mai multe emoții. Dezbaterea cu teoriile de emoții de bază continuă. Nu e «emoțiile nu există».",
+      status: "contestat",
+    },
+  ],
+  "rationament-motivat": [
+    {
+      cite: "Kunda, Psychological Bulletin, 1990",
+      n: "recenzie, nu un singur N",
+      result:
+        "Oamenii ajung mai des la concluzia pe care o vor, dar sunt opriți de ce pot justifica. Recenzia adună studii. Nu dă un procent unic. Motivația înclină căutarea. Nu o face oarbă.",
+      status: "ține",
+    },
+  ],
+  goebbels: [
+    {
+      cite: "Arhivele Ministerului Propagandei; istorie, nu experiment",
+      n: "nu e un studiu cu N",
+      result:
+        "Repetiția, dușmanul comun și monopolul pe radio, presă și film sunt documentate istoric. Nu e un model de folosit. E un avertisment despre ce se întâmplă când nu există contra-voce.",
+      status: "ține",
+    },
+  ],
+  "ivy-lee": [
+    {
+      cite: "Practica lui Ivy Lee, comunicatul de presă",
+      n: "istorie de meserie, nu un experiment",
+      result:
+        "Comunicatul a mutat primul mesaj după un scandal. Nu a lăsat o teorie cu N. Forma a rămas: versiunea instituției iese înaintea anchetei.",
+      status: "ține",
+    },
+  ],
+  munzenberg: [
+    {
+      cite: "Istoria Cominternului, organizații de fațadă",
+      n: "nu e un studiu cu N",
+      result:
+        "Mai multe organizații, același mesaj, par consens. Documentat ca tehnică de influență prin intermediari. Nu are un procent de eficiență pe care să-l citez.",
+      status: "ține",
+    },
+  ],
+  "cambridge-analytica": [
+    {
+      cite: "Investigații de presă și audieri, 2018",
+      n: "nu e un experiment cu N pe vot",
+      result:
+        "Datele au fost luate printr-o aplicație și folosite pentru mesaje țintite. Efectul real pe vot e disputat. Ce e documentat e colectarea și țintirea. Ce nu e dovedit e că un profil a mutat alegeri.",
+      status: "contestat",
+    },
+  ],
+  lifton: [
+    {
+      cite: "Lifton, Thought Reform and the Psychology of Totalism, 1961",
+      n: "interviuri cu prizonieri, nu un experiment",
+      result:
+        "Cele opt criterii descriu controlul mediului, al informației și al mărturisirii. Sunt o hartă clinică. Nu au un N de laborator. Nu orice grup cu reguli e reformă a gândirii.",
+      status: "ține",
+    },
+  ],
+  schein: [
+    {
+      cite: "Schein, Coercive Persuasion, 1961",
+      n: "interviuri cu prizonieri repatriați, nu un experiment",
+      result:
+        "Schein a găsit că mulți au rezistat. Schimbarea, când a venit, a fost legată de presiune și de ușurarea de după cedare. Nu e o tehnică de aplicat. E o descriere a costului.",
+      status: "ține",
+    },
+  ],
+  ellul: [
+    {
+      cite: "Ellul, Propaganda, 1962",
+      n: "analiză teoretică, nu un experiment",
+      result:
+        "Ellul a argumentat că propaganda eficientă nu e doar minciună. E un mit în care faptele deja crezute capătă sens. Cartea nu are N. E o lentilă, nu o măsurătoare.",
+      status: "ține",
+    },
+  ],
+  hare: [
+    {
+      cite: "Hare, PCL-R; Babiak & Hare, Snakes in Suits, 2006",
+      n: "instrument clinic, nu un test de internet",
+      result:
+        "PCL-R se aplică de clinicieni, pe dosar și interviu. Nu e un chestionar de pus pe un coleg. Cartea despre organizații descrie farmec, folosire, apoi lipsă de remușcare. Nu dă un procent pe care să-l lipești de un om din feed.",
+      status: "ține",
+    },
+  ],
   prebunking: [
     {
       cite: "van der Linden și colegii, prebunking",

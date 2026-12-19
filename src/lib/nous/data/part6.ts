@@ -344,7 +344,7 @@ export const part6: Entry[] = [
     substrate:
       "Excluderea socială aprinde cingulatul dorsal și insula. Nu e nevoie de o ceartă. Ajunge secunda în care privirea nu se întoarce.",
     evidence:
-      "Experimente de conversație cu telefonul prezent găsesc o calitate percepută mai mică a interacțiunii, inclusiv la necunoscuți. Efectele din cupluri sunt corelaționale și în ambele sensuri: relațiile deja tensionate folosesc și mai mult telefonul.",
+      "Przybylski și Weinstein, 2013, au găsit conversații mai slabe când un telefon era pe masă. Replicarea din 2021, pe 356 de oameni, nu a găsit efectul. Efectele din cupluri rămân corelaționale și în ambele sensuri.",
     signature: "Vorbești și vezi că răspunsul lui așteaptă un ecran, nu sfârșitul frazei tale.",
     recognize: "Dacă nu poți lăsa aparatul într-o altă cameră pe durata unei cine, prezența e deja împărțită implicit.",
     design: "Un loc la masă fără telefoane, ca regulă a camerei, nu ca reproș de moment. Reproșul de moment declanșează reactanță.",

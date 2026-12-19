@@ -152,6 +152,14 @@ describe("creierul", () => {
     const namedStudy = readTurn("ce e biasul de confirmare");
     assert.match(namedStudy.reply, /Lord/);
     assert.match(namedStudy.reply, /48/);
+    assert.doesNotMatch(namedStudy.reply, /„[^”]*confirmare[^”]*”/i);
+    const stroop = readTurn("ce e controlul executiv");
+    assert.match(stroop.reply, /110,3/);
+    assert.match(stroop.reply, /Stroop/);
+    const history = readTurn("ce e goebbels");
+    assert.match(history.reply, /Fără N de laborator/);
+    assert.doesNotMatch(history.reply, /Studiu, ține/);
+    assert.doesNotMatch(history.reply, /„ce e goebbels”/);
   });
 
   it("fiecare lentilă care prinde are un protocol", () => {

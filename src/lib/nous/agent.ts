@@ -1,4 +1,5 @@
 import { entries, entryById } from "@/lib/nous/catalog";
+import { hasCountedN } from "@/lib/nous/protocol";
 import type { Entry } from "@/lib/nous/types";
 
 export type Finding = {
@@ -612,8 +613,11 @@ function stackLine(findings: Finding[]) {
 const statusLabel = { ține: "ține", mort: "nu s-a ținut", mic: "efect mic", contestat: "contestat" } as const;
 
 function studyLine(entry: Entry) {
-  const row = entry.protocols?.find((item) => item.status === "ține") ?? entry.protocols?.[0];
+  const counted = entry.protocols?.find((item) => hasCountedN(item.n) && item.status === "ține")
+    ?? entry.protocols?.find((item) => hasCountedN(item.n));
+  const row = counted ?? entry.protocols?.[0];
   if (!row) return "Studiu: fișa nu are încă un protocol cu N. Nu completez eu cifra.";
+  if (!hasCountedN(row.n)) return `Fără N de laborator: ${row.cite}. ${row.n}. ${clip(row.result, 320)}`;
   return `Studiu, ${statusLabel[row.status]}: ${row.cite}. ${row.n}. ${clip(row.result, 320)}`;
 }
 
@@ -661,9 +665,14 @@ function findingFor(message: string, findings: Finding[]) {
 }
 
 function explain(hit: Finding) {
+  const bare = fold(hit.quote);
+  const quote =
+    !hit.quote || bare === fold(hit.entry.title) || /^(ce e|ce este|explica|cine e)\b/.test(bare)
+      ? ""
+      : `„${clip(hit.quote, 160)}”`;
   return [
     hit.entry.title,
-    `„${clip(hit.quote, 160)}”`,
+    quote,
     voiceOf(hit.agent, hit.entry),
     studyLine(hit.entry),
     `Mecanism: ${firstLine(hit.entry.mechanism)}`,

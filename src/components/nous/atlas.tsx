@@ -1,5 +1,6 @@
 import { domainLabel, entries } from "@/lib/nous/catalog";
-import type { Domain, Protocol } from "@/lib/nous/types";
+import { hasCountedN } from "@/lib/nous/protocol";
+import type { Domain, Entry, Protocol } from "@/lib/nous/types";
 import { Kicker } from "@/components/nous/ui";
 import { useMemo, useState } from "react";
 
@@ -12,6 +13,14 @@ const statusLabel: Record<Protocol["status"], string> = {
 
 const filters: Array<Domain | "toate"> = ["toate", "protocol", "creier", "individ", "masa", "strategie"];
 const statuses: Array<Protocol["status"] | "toate" | "fara"> = ["toate", "ține", "mort", "mic", "contestat", "fara"];
+
+function shownProtocol(entry: Entry) {
+  return (
+    entry.protocols?.find((item) => hasCountedN(item.n) && item.status === "ține") ??
+    entry.protocols?.find((item) => hasCountedN(item.n)) ??
+    entry.protocols?.[0]
+  );
+}
 
 function fold(value: string) {
   return value
@@ -28,8 +37,9 @@ export function Atlas() {
     const needle = fold(query.trim());
     return entries.filter((entry) => {
       if (domain !== "toate" && entry.domain !== domain) return false;
-      if (status === "fara" && entry.protocols?.length) return false;
-      if (status !== "toate" && status !== "fara" && !entry.protocols?.some((item) => item.status === status)) return false;
+      const counted = entry.protocols?.some((item) => hasCountedN(item.n));
+      if (status === "fara" && counted) return false;
+      if (status !== "toate" && status !== "fara" && !entry.protocols?.some((item) => hasCountedN(item.n) && item.status === status)) return false;
       if (!needle) return true;
       const hay = fold(
         [entry.title, entry.kicker, entry.summary, entry.tags.join(" "), entry.protocols?.map((item) => item.cite).join(" ")].join(" "),
@@ -90,7 +100,8 @@ export function Atlas() {
       )}
       <div className="flex flex-col gap-2">
         {list.map((entry) => {
-          const protocol = entry.protocols?.find((item) => item.status === "ține") ?? entry.protocols?.[0];
+          const protocol = shownProtocol(entry);
+          const counted = protocol ? hasCountedN(protocol.n) : false;
           return (
             <a
               key={entry.id}
@@ -102,7 +113,7 @@ export function Atlas() {
                   {domainLabel[entry.domain]} · {entry.kicker}
                 </span>
                 <span className="shrink-0 font-mono text-xs text-accent">
-                  {protocol ? statusLabel[protocol.status] : "Fără N"}
+                  {protocol && counted ? statusLabel[protocol.status] : "Fără N"}
                 </span>
               </span>
               <span className="mt-1 block text-base text-fg">{entry.title}</span>
