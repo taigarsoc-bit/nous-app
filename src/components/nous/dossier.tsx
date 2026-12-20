@@ -1,6 +1,7 @@
 import { domainLabel, entries, getEntry } from "@/lib/nous/catalog";
 import { useNous } from "@/lib/nous/store";
-import { hasCountedN, sampleNote } from "@/lib/nous/protocol";
+import { hasCountedN, leadProtocol, sampleNote } from "@/lib/nous/protocol";
+import { startStudyClock } from "@/components/nous/chronometer";
 import type { NousSearch } from "@/lib/nous/types";
 import { Btn, Kicker, Panel } from "@/components/nous/ui";
 import { useEffect, useState } from "react";
@@ -54,6 +55,7 @@ export function Dossier({
   nod?: string;
 }) {
   const entry = getEntry(id);
+  const lead = entry ? leadProtocol(entry.protocols) : undefined;
   const saved = useNous((state) => state.saved);
   const notes = useNous((state) => state.notes);
   const toggleSaved = useNous((state) => state.toggleSaved);
@@ -105,6 +107,34 @@ export function Dossier({
         <p className="nous-read text-lg text-fg">{entry.summary}</p>
         <p className="border-l-2 border-accent pl-3 text-base text-muted">{entry.signature}</p>
       </header>
+      <Panel>
+        <Kicker>Ce poți ține</Kicker>
+        <p className="nous-read mt-2 text-sm text-fg">
+          {lead && hasCountedN(lead.n) ? `Cine: ${lead.n}` : "Cine: nu e un N citit pe fișa asta."}
+        </p>
+        <p className="nous-read mt-2 text-sm text-muted">
+          {lead ? `Ce s-a măsurat: ${lead.result}` : "Ce s-a măsurat: fișa nu are încă un protocol."}
+        </p>
+        <p className="nous-read mt-2 text-sm text-muted">Unde se oprește: {entry.limits}</p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          <Btn
+            variant="ghost"
+            onClick={() => {
+              startStudyClock();
+            }}
+          >
+            Pornește ora de studiu
+          </Btn>
+          {entry.related[0] && (
+            <a
+              href={`?view=atlas&c=${entry.id},${entry.related[0]}`}
+              className="inline-flex min-h-11 items-center text-sm text-accent"
+            >
+              Compară cu fișa legată
+            </a>
+          )}
+        </div>
+      </Panel>
       <div className="flex flex-col gap-2">
         {!storeReady ? (
           <p className="text-sm text-subtle">Se încarcă caietul.</p>

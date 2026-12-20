@@ -711,6 +711,18 @@ describe("creierul", () => {
     assert.match(reich.reply, /Sunt mai multe/);
     assert.match(reich.reply, /65% este o condiție/);
     assert.match(reich.reply, /Unitatea/);
+    const compared = readTurn("compară asch și milgram");
+    assert.match(compared.reply, /una lângă alta/);
+    assert.match(compared.reply, /50 experimental|50 în grup/);
+    assert.match(compared.reply, /Limită:/);
+    assert.doesNotMatch(compared.reply, /pârghii/);
+    assert.equal(compared.findings.length, 2);
+    const missingPair = readTurn("compară asch și freud");
+    assert.match(missingPair.reply, /Nu e în atlas: freud/);
+    const open = readTurn("ce nu stim");
+    assert.match(open.reply, /fără un N citit/);
+    assert.match(open.reply, /Ellul|Canetti|Goebbels/);
+    assert.doesNotMatch(open.reply, /Nu văd o împingere/);
   });
 
   it("fiecare lentilă care prinde are un protocol", () => {

@@ -166,7 +166,7 @@ export function Creier({ nodeId }: { initialQ?: string; initialText?: string; in
     } else if (hiddenAbove > 0) {
       pane.scrollTo({ top: Math.max(0, pane.scrollTop - hiddenAbove), behavior: "smooth" });
     }
-  }, [log, node]);
+  }, [log, node, caught]);
 
   const words = draft.trim().split(/\s+/).filter(Boolean).length;
   const tail = draft.trim().slice(-80);
@@ -292,7 +292,7 @@ export function Creier({ nodeId }: { initialQ?: string; initialText?: string; in
         {bubbles.map((turn, index) => (
           <div
             key={`${turn.role}-${index}`}
-            ref={index === bubbles.length - 1 ? bottomRef : undefined}
+            ref={index === bubbles.length - 1 && caught.length === 0 && liveFindings.length === 0 ? bottomRef : undefined}
             className={`max-w-[88%] rounded-2xl px-4 py-3 ${
               turn.role === "user" ? "ml-auto bg-accent text-accent-fg" : "mr-auto bg-surface text-fg"
             }`}
@@ -302,16 +302,22 @@ export function Creier({ nodeId }: { initialQ?: string; initialText?: string; in
         ))}
         {deepening && <p className="text-sm text-subtle">Gândesc.</p>}
         {(caught.length > 0 || liveFindings.length > 0) && (
-          <details>
-            <summary className="min-h-11 cursor-pointer text-sm text-subtle">Fișele prinse</summary>
-            <div className="mt-2 flex flex-col gap-1">
-              {(caught.length > 0 ? caught : liveFindings).map((item) => (
-                <a key={item.entry.id} href={`?view=creier&id=${item.entry.id}`} className="min-h-11 text-sm text-accent">
-                  {item.agent === item.entry.title ? item.entry.title : `${item.agent} · ${item.entry.title}`}
-                </a>
-              ))}
-            </div>
-          </details>
+          <div ref={bottomRef} className="flex flex-col gap-1">
+            <p className="text-sm text-subtle">Fișele din răspuns</p>
+            {(caught.length > 0 ? caught : liveFindings).map((item) => (
+              <a key={item.entry.id} href={`?view=creier&id=${item.entry.id}`} className="min-h-11 text-sm text-accent">
+                {item.agent === item.entry.title ? item.entry.title : `${item.agent} · ${item.entry.title}`}
+              </a>
+            ))}
+            {caught.length === 2 && (
+              <a
+                href={`?view=atlas&c=${caught[0]!.entry.id},${caught[1]!.entry.id}`}
+                className="min-h-11 text-sm text-accent"
+              >
+                Pune-le una lângă alta
+              </a>
+            )}
+          </div>
         )}
       </div>
 

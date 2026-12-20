@@ -35,6 +35,16 @@ function writeSaved(value: Saved) {
   }
 }
 
+export const CLOCK_EVENT = "nous-cronometru";
+
+export function startStudyClock() {
+  const saved = readSaved();
+  if (!saved.running) {
+    writeSaved({ ...saved, running: true, startedAt: Date.now() });
+  }
+  window.dispatchEvent(new Event(CLOCK_EVENT));
+}
+
 function format(ms: number) {
   const total = Math.max(0, Math.floor(ms / 100));
   const tenths = total % 10;
@@ -55,6 +65,14 @@ export function Chronometer() {
     setSaved(initial);
     setNow(Date.now());
     if (initial.running || initial.elapsed > 0) setOpen(true);
+    const sync = () => {
+      const next = readSaved();
+      setSaved(next);
+      setNow(Date.now());
+      if (next.running || next.elapsed > 0) setOpen(true);
+    };
+    window.addEventListener(CLOCK_EVENT, sync);
+    return () => window.removeEventListener(CLOCK_EVENT, sync);
   }, []);
 
   useEffect(() => {

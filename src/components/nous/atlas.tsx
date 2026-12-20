@@ -114,6 +114,10 @@ export function Atlas() {
       <header>
         <Kicker>Atlas · {entries.length} fișe</Kicker>
         <h1 className="mt-2 font-display text-2xl md:text-4xl">Tot ce ține agentul.</h1>
+        <p className="mt-2 font-mono text-xs text-subtle tabular-nums">
+          {entries.filter((entry) => entry.protocols?.some((item) => hasCountedN(item.n))).length} cu N citit ·{" "}
+          {entries.filter((entry) => !entry.protocols?.some((item) => hasCountedN(item.n))).length} fără N
+        </p>
       </header>
       <div className="relative">
         <input

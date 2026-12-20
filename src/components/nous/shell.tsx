@@ -9,6 +9,7 @@ import { Traseu } from "@/components/nous/traseu";
 import { useNous } from "@/lib/nous/store";
 import { views, type NousSearch, type ViewId } from "@/lib/nous/types";
 import { Chronometer } from "@/components/nous/chronometer";
+import { Compare } from "@/components/nous/compare";
 import { Jump } from "@/components/nous/ui";
 import { useEffect, useState } from "react";
 
@@ -69,6 +70,8 @@ export function Shell({ search }: { search: NousSearch }) {
           <Chronometer />
           {search.id ? (
             <Dossier id={search.id} go={go} back={search.view} trail={search.trail} lab={search.lab} nod={search.nod} />
+          ) : search.c ? (
+            <Compare ids={search.c.split(",").map((item) => item.trim()).filter(Boolean)} />
           ) : search.view === "atlas" ? (
             <Atlas />
           ) : search.view === "lab" ? (

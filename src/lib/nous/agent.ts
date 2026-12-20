@@ -1618,9 +1618,96 @@ function entryNamed(text: string): Entry | undefined {
   return best;
 }
 
+function findingOf(entry: Entry): Finding {
+  return { entry, quote: entry.title, agent: entry.title, lens: lensFor(entry) };
+}
+
+function openFiches() {
+  return entries.filter((entry) => {
+    const lead = leadProtocol(entry.protocols);
+    return !lead || !hasCountedN(lead.n);
+  });
+}
+
+function unknownAsk(text: string) {
+  const folded = fold(text).replace(/[?!.]+$/g, "").trim();
+  return /^(ce nu stim|ce ramane deschis|fisele fara n|arata fisele fara n|ce nu e numarat)$/.test(folded);
+}
+
+function compareAsk(text: string): [string, string] | undefined {
+  const folded = fold(text).replace(/[?!.]+$/g, "").trim();
+  const named =
+    folded.match(/^(?:compara|diferenta dintre|diferenta intre)\s+(.+?)\s+(?:si|cu|versus|vs)\s+(.+)$/) ??
+    folded.match(/^(.+?)\s+(?:versus|vs)\s+(.+)$/);
+  if (!named) return undefined;
+  const left = named[1]?.trim() ?? "";
+  const right = named[2]?.trim() ?? "";
+  if (!left || !right || left === right) return undefined;
+  return [left, right];
+}
+
+function sideOf(name: string) {
+  const topic = name.replace(/^(?:ce e|ce este|studiul|protocolul)\s+/, "").trim();
+  return resolveTopic(topic) ?? entryNamed(`ce e ${topic}`);
+}
+
+function compareReply(leftName: string, rightName: string) {
+  const left = sideOf(leftName);
+  const right = sideOf(rightName);
+  if (!left || !right) {
+    const missing = [!left ? leftName : "", !right ? rightName : ""].filter(Boolean).join(", ");
+    return {
+      reply: `Nu e în atlas: ${missing}. Compar doar două nume care au fișă.`,
+      speech: "",
+      task: "",
+      findings: [left, right].filter((entry): entry is Entry => Boolean(entry)).map(findingOf),
+    };
+  }
+  if (left.id === right.id) {
+    return {
+      reply: `${left.title}\n\nCele două nume deschid aceeași fișă. Nu e o comparație.`,
+      speech: "",
+      task: "",
+      findings: [findingOf(left)],
+    };
+  }
+  const block = (entry: Entry) =>
+    [entry.title, studyLine(entry), `Mecanism: ${brief(entry.mechanism)}`, `Limită: ${brief(entry.limits)}`].join("\n");
+  return {
+    reply: ["Două fișe, una lângă alta. Nu aleg un câștigător.", block(left), block(right)].join("\n\n"),
+    speech: "",
+    task: "",
+    findings: [findingOf(left), findingOf(right)],
+  };
+}
+
+function unknownReply() {
+  const open = openFiches();
+  if (open.length === 0) {
+    return {
+      reply: "Fiecare fișă are acum un protocol cu N citit. Limita rămâne pe fișă.",
+      speech: "",
+      task: "",
+      findings: [],
+    };
+  }
+  return {
+    reply: [
+      `${open.length} fișe fără un N citit. Nu completez eu cifra.`,
+      ...open.map((entry) => `${entry.title}\n${studyLine(entry)}\nLimită: ${brief(entry.limits)}`),
+    ].join("\n\n"),
+    speech: "",
+    task: "",
+    findings: open.map(findingOf),
+  };
+}
+
 export function readTurn(raw: string, previous = ""): { reply: string; speech: string; task: string; findings: Finding[] } {
   const text = raw.trim();
   if (!text) return { reply: "Scrie o întrebare sau un text.", speech: "", task: "", findings: [] };
+  if (unknownAsk(text)) return unknownReply();
+  const pair = compareAsk(text);
+  if (pair) return compareReply(pair[0], pair[1]);
   const askedTopic = askTopic(text);
   const topic = topicOpen(askedTopic)
     ? askedTopic
