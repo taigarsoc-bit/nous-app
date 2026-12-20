@@ -8,6 +8,7 @@ import { Strategii } from "@/components/nous/strategii";
 import { Traseu } from "@/components/nous/traseu";
 import { useNous } from "@/lib/nous/store";
 import { views, type NousSearch, type ViewId } from "@/lib/nous/types";
+import { Chronometer } from "@/components/nous/chronometer";
 import { Jump } from "@/components/nous/ui";
 import { useEffect, useState } from "react";
 
@@ -65,6 +66,7 @@ export function Shell({ search }: { search: NousSearch }) {
           </nav>
         </aside>
         <main className={chat ? "flex min-h-0 flex-col overflow-hidden" : "min-h-0 overflow-y-auto pb-4"}>
+          <Chronometer />
           {search.id ? (
             <Dossier id={search.id} go={go} back={search.view} trail={search.trail} lab={search.lab} nod={search.nod} />
           ) : search.view === "atlas" ? (

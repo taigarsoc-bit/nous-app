@@ -838,6 +838,13 @@ export const researchById: Record<string, Protocol[]> = {
   ],
   "psihologia-multimilor": [
     {
+      cite: "Reicher, European Journal of Social Psychology, 1984",
+      n: "20 de copii, vârsta medie 11 ani; circa 20 de conversații pe stradă; 6 interviuri înregistrate",
+      result:
+        "La revolta din St Pauls, Bristol, 2 aprilie 1980, articolul descrie limite de țintă și de loc: poliția alungată nu a fost urmărită dincolo de cartier. Autorul spune că datele nu sunt o dovadă absolută, ci sugestive, și că pot fi contestate pe reprezentativitate și acuratețe. Studiul acoperă perioada dinainte ca poliția să se retragă și dinainte de jafuri. Nu e un experiment.",
+      status: "mic",
+    },
+    {
       cite: "Le Bon, Psychologie des foules, 1895",
       n: "anecdote și istorie, nu un experiment",
       result:
@@ -864,6 +871,13 @@ export const researchById: Record<string, Protocol[]> = {
     },
   ],
   "emotii-construite": [
+    {
+      cite: "Kober, Barrett, Joseph, Bliss-Moreau, Lindquist & Wager, NeuroImage, 2008",
+      n: "162 de studii: 57 PET și 105 fMRI; 437 de contraste",
+      result:
+        "Activările constante au stat în subregiuni, nu într-un centru pentru fiecare emoție. Grupurile de regiuni care se aprind împreună au ieșit fără să fie definite după eticheta frică sau furie. Meta-analiza acoperă 1990–2005.",
+      status: "contestat",
+    },
     {
       cite: "Lindquist, Wager, Kober, Bliss-Moreau & Barrett, Behavioral and Brain Sciences, 2012",
       n: "meta-analiză de neuroimagistică, nu un singur eșantion de laborator",
@@ -910,6 +924,13 @@ export const researchById: Record<string, Protocol[]> = {
   ],
   "cambridge-analytica": [
     {
+      cite: "Kosinski, Stillwell & Graepel, PNAS, 2013",
+      n: "58.466 de voluntari din Statele Unite; în medie 170 de like-uri de om",
+      result:
+        "Din like-uri, modelul a despărțit bărbații homosexuali de cei heterosexuali în 88% din cazuri, afro-americanii de albii americani în 95%, democrații de republicani în 85%. Vârsta: r = 0,75. Deschiderea: r = 0,43. Studiul măsoară predicția din like-uri. Nu măsoară un efect pe vot.",
+      status: "ține",
+    },
+    {
       cite: "Investigații de presă și audieri, 2018",
       n: "nu e un experiment cu N pe vot",
       result:
@@ -946,11 +967,36 @@ export const researchById: Record<string, Protocol[]> = {
   ],
   hare: [
     {
+      cite: "Hare, PCL-R, ediția a 2-a, 2003, prin Hare & Neumann",
+      n: "5.408 bărbați deținuți, evaluare standard; 1.246 bărbați, pacienți psihiatrici judiciari; 1.218 femei deținute",
+      result:
+        "Media scorului total a fost 22,1 la bărbații deținuți, abatere 7,9. La pacienții psihiatrici, 21,5. La femeile deținute, 19,0. Normele sunt pe eșantioane adunate, nu pe un recensământ. PCL-R rămâne instrument clinic.",
+      status: "ține",
+    },
+    {
       cite: "Hare, PCL-R; Babiak & Hare, Snakes in Suits, 2006",
       n: "instrument clinic, nu un test de internet",
       result:
         "PCL-R se aplică de clinicieni, pe dosar și interviu. Nu e un chestionar de pus pe un coleg. Cartea despre organizații descrie farmec, folosire, apoi lipsă de remușcare. Nu dă un procent pe care să-l lipești de un om din feed.",
       status: "ține",
+    },
+  ],
+  "protocol-rpe": [
+    {
+      cite: "Pessiglione et al., Nature, 2006",
+      n: "39 de adulți scanați: 13 placebo, 13 haloperidol, 13 L-DOPA",
+      result:
+        "L-DOPA a câștigat 66,7 lire, eroare standard 1,00. Haloperidolul a câștigat 61,0, eroare standard 2,10, P < 0,05. Pierderile nu s-au despărțit la fel: 26,7 față de 28,9. Eșantionul e mic.",
+      status: "mic",
+    },
+  ],
+  "protocol-maslow": [
+    {
+      cite: "Tay & Diener, JPSP, 2011",
+      n: "60.865 de oameni, 123 de țări; media 494 pe țară",
+      result:
+        "Împlinirea nevoilor s-a legat de starea de bine în toate regiunile. Evaluarea vieții s-a legat cel mai tare de nevoile de bază. Nevoile de bază și de siguranță au fost cele mai ușor de împlinit la un nivel jos. Ordinea a avut o tendință, nu o scară rigidă: unii și-au împlinit nevoi psihologice înaintea celor de bază. Măsurile doar aproximează lista lui Maslow.",
+      status: "contestat",
     },
   ],
   prebunking: [

@@ -560,8 +560,15 @@ function StroopLab() {
   }, []);
   const [index, setIndex] = useState(-1);
   const [started, setStarted] = useState<number>(0);
+  const [now, setNow] = useState<number>(0);
   const [rows, setRows] = useState<{ ok: boolean; ms: number; congruent: boolean }[]>([]);
   const trial = trials[index];
+
+  useEffect(() => {
+    if (index < 0 || !trial) return;
+    const id = window.setInterval(() => setNow(performance.now()), 100);
+    return () => window.clearInterval(id);
+  }, [index, trial]);
 
   function answer(id: string) {
     if (!trial) return;
@@ -583,8 +590,10 @@ function StroopLab() {
         <Btn
           className="mt-4"
           onClick={() => {
+            const stamp = performance.now();
             setIndex(0);
-            setStarted(performance.now());
+            setStarted(stamp);
+            setNow(stamp);
           }}
         >
           Începe
@@ -618,6 +627,8 @@ function StroopLab() {
     <Panel>
       <p className="text-xs text-subtle tabular-nums">
         {index + 1}/{trials.length}
+        {" · "}
+        {Math.max(0, (now - started) / 1000).toFixed(1)} s
       </p>
       <p className={`mt-4 text-center font-display text-5xl ${trial.ink.cls}`}>{trial.word}</p>
       <div className="mt-6 grid grid-cols-2 gap-2">

@@ -14,6 +14,30 @@ export function Caiet({ ready }: { go: (next: NousSearch) => void; ready: boolea
   const [noted, setNoted] = useState(false);
   const [pending, setPending] = useState("");
   const [dropping, setDropping] = useState("");
+  const [query, setQuery] = useState("");
+  const needle = query
+    .trim()
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "");
+  const visibleSaved = saved.filter((id) => {
+    if (!needle) return true;
+    const entry = getEntry(id);
+    const hay = `${entry?.title ?? ""} ${entry?.kicker ?? ""} ${id}`
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/\p{M}/gu, "");
+    return hay.includes(needle);
+  });
+  const visibleNotes = notes.filter((note) => {
+    if (!needle) return true;
+    const entry = note.entryId ? getEntry(note.entryId) : undefined;
+    const hay = `${note.body} ${entry?.title ?? ""}`
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/\p{M}/gu, "");
+    return hay.includes(needle);
+  });
 
   return (
     <div className="mx-auto flex w-full min-w-0 max-w-3xl flex-col gap-4">
@@ -21,6 +45,13 @@ export function Caiet({ ready }: { go: (next: NousSearch) => void; ready: boolea
         <Kicker>Caiet · rămâne pe aparatul ăsta</Kicker>
         <h1 className="mt-2 font-display text-2xl md:text-4xl">Ce păstrezi.</h1>
       </header>
+      <input
+        value={query}
+        onChange={(event) => setQuery(event.target.value)}
+        placeholder="Caută în caiet"
+        aria-label="Caută în caiet"
+        className="min-h-11 w-full rounded-lg border border-line bg-surface px-4 text-base text-fg outline-none placeholder:text-subtle focus:border-accent"
+      />
       <Panel>
         <Kicker>Notă liberă</Kicker>
         <textarea
@@ -60,7 +91,8 @@ export function Caiet({ ready }: { go: (next: NousSearch) => void; ready: boolea
           </Panel>
         ) : (
           <div className="mt-2 flex flex-col gap-2">
-            {saved.map((id) => {
+            {visibleSaved.length === 0 && <p className="text-sm text-muted">Nicio fișă pentru „{query.trim()}”.</p>}
+            {visibleSaved.map((id) => {
               const entry = getEntry(id);
               if (!entry) {
                 return (
@@ -135,8 +167,10 @@ export function Caiet({ ready }: { go: (next: NousSearch) => void; ready: boolea
           <p className="text-sm text-subtle">Se încarcă notele.</p>
         ) : notes.length === 0 ? (
           <p className="text-sm text-muted">Nicio notă.</p>
+        ) : visibleNotes.length === 0 ? (
+          <p className="text-sm text-muted">Nicio notă pentru „{query.trim()}”.</p>
         ) : (
-          notes.map((note) => {
+          visibleNotes.map((note) => {
             const entry = note.entryId ? getEntry(note.entryId) : undefined;
             return (
               <Panel key={note.id}>

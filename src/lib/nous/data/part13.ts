@@ -168,7 +168,7 @@ export const part13: Entry[] = [
     substrate:
       "Diferențe în procesarea emoțională și în controlul impulsurilor. Nu e un circuit pe care îl activezi. E o distribuție de trăsături.",
     evidence:
-      "Snakes in Suits (2006, cu Paul Babiak). Bazat pe cercetare clinică și pe studii în organizații. PCL-R e instrument clinic, nu test de internet. Prevalența în populația generală e estimată la ~1%.",
+      "Snakes in Suits (2006, cu Paul Babiak). PCL-R e instrument clinic, nu test de internet. În normele ediției a 2-a, 5.408 bărbați deținuți au avut media 22,1, abatere 7,9. Nu lipesc un procent de populație pe care nu l-am citit aici.",
     signature: "Charm, apoi folosire, apoi nicio remușcare.",
     recognize: "Dacă cineva pare perfect la început și apoi folosește oamenii fără cost, e un semnal. Nu e diagnostic.",
     design: "Pentru a recunoaște: uită-te la comportament pe termen lung, nu la prima impresie. Pentru apărare: verifică faptele, nu charm-ul.",
