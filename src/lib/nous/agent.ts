@@ -468,7 +468,9 @@ const laws: Array<{ keys: string[]; id: string }> = [
   { keys: ["low ball", "low-ball", "minge joasa"], id: "minge-joasa" },
   { keys: ["tannenbaum", "apel la frica", "fear appeal"], id: "apel-frica" },
   { keys: ["paulhus", "triada intunecata", "dark triad", "machiavel"], id: "triada-intunecata" },
-  { keys: ["friestad", "persuasion knowledge"], id: "cunoastere-persuasiunii" },
+  { keys: ["friestad", "persuasion knowledge", "kirmani", "campbell kirmani"], id: "cunoastere-persuasiunii" },
+  { keys: ["ledoux", "whalen", "cale joasa", "low road"], id: "protocol-ledoux" },
+  { keys: ["arnsten", "qin", "stres prefrontal"], id: "protocol-arnsten" },
   { keys: ["polarizare de grup", "group polarization"], id: "polarizare-grup" },
   { keys: ["a treia persoana", "third person", "davison"], id: "a-treia-persoana" },
   { keys: ["consens fals", "false consensus"], id: "consens-fals" },
@@ -661,8 +663,11 @@ function studyLine(entry: Entry, hint = "") {
     : [];
   const loose = hints.length ? pool.filter((item) => hints.some((token) => fold(item.cite).split(/[^a-z0-9]+/).includes(token))) : [];
   const matched = (year ? exact.filter((item) => fold(item.cite).includes(year)) : exact).concat(year ? [] : loose);
-  const named = matched.find((item) => hasCountedN(item.n)) ?? matched[0];
-  const row = named ?? leadProtocol(entry.protocols);
+  const namedCounted = matched.find((item) => hasCountedN(item.n));
+  const lead = leadProtocol(entry.protocols);
+  const row = year
+    ? (namedCounted ?? matched[0] ?? lead)
+    : (namedCounted ?? (lead && hasCountedN(lead.n) ? lead : undefined) ?? matched[0] ?? lead);
   if (!row) return "Studiu: fișa nu are încă un protocol cu N. Nu completez eu cifra.";
   const line = (item: NonNullable<Entry["protocols"]>[number]) =>
     !hasCountedN(item.n)

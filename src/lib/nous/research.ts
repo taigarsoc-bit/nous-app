@@ -999,6 +999,33 @@ export const researchById: Record<string, Protocol[]> = {
       status: "contestat",
     },
   ],
+  "protocol-ledoux": [
+    {
+      cite: "Whalen, Rauch, Etcoff, McInerney, Lee & Jenike, J. Neurosci., 1998",
+      n: "10 bărbați dreptaci, 19–32 de ani, media 23,8; analiza principală pe 8 care au spus că nu au văzut expresia",
+      result:
+        "Fețe de 33 ms, mascate de fețe neutre de 167 ms. La cei 8, semnalul BOLD din amigdală a fost mai mare la fețele de frică mascate decât la cele vesele mascate: 467,56 față de 464,85, prag p < 6,6 × 10⁻⁴. Eșantionul e mic și numai de bărbați. Măsoară un răspuns al amigdalei fără raportarea expresiei, nu sentimentul de frică.",
+      status: "mic",
+    },
+  ],
+  "protocol-arnsten": [
+    {
+      cite: "Qin, Hermans, van Marle, Luo & Fernández, Biol. Psychiatry, 2009",
+      n: "27 de femei sănătoase",
+      result:
+        "Abstractul, citit aici, spune: sarcină N-back numerică, stres indus de film aversiv față de neutru, cu instrucțiune de auto-referință. Stresul indus a redus activitatea legată de memoria de lucru în cortexul prefrontal dorsolateral și a însoțit o dezactivare mai mică în rețeaua modului implicit. Autorii leagă efectul de catecolamine și cortizol ca explicație posibilă. Abstractul nu dă un procent de scădere a performanței.",
+      status: "mic",
+    },
+  ],
+  "cunoastere-persuasiunii": [
+    {
+      cite: "Campbell & Kirmani, J. Consumer Research, 2000, studiul 1",
+      n: "93 de studenți; scenariu de rol, nu o vânzare reală",
+      result:
+        "Când motivul de vânzare era mai puțin accesibil, ținta ocupată a văzut vânzătorul mai sincer decât observatorul: 5,15 față de 4,41, F(1, 89) = 4,41, p < 0,04. Când motivul era accesibil, 4,45 față de 4,77, diferență nesemnificativă. Interacțiunea: F(1, 89) = 4,71, p < 0,03. Scala e de la 1 la 7. Nu e un procent de imunitate.",
+      status: "mic",
+    },
+  ],
   prebunking: [
     {
       cite: "Roozenbeek & van der Linden, Palgrave Communications, 2019",
