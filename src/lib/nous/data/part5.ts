@@ -204,7 +204,7 @@ export const part5: Entry[] = [
     substrate:
       "DMN: prefrontal medial, precuneus, joncțiune temporo-parietală. Saliența te scoate din ea la primul punct roșu. Telefonul prezent, chiar cu fața în jos, ocupă o parte din banda de lucru.",
     evidence:
-      "Ward și colegii, 2017, au găsit că telefonul pe birou coboară memoria de lucru. Replicarea din 2022 nu a găsit efectul. Legătura plictiseală–creativitate e mică și instabilă. Nu vinde plictiseala ca pe un tonic garantat. Vinde-o ca pe o stare pe care merită să o poți tolera.",
+      "Ward și colegii, 2017, au găsit că telefonul pe birou coboară memoria de lucru. Replicarea din 2022 nu a găsit efectul. Hartmann, 2020, pe 302 oameni, n-a găsit efect general pe memoria de scurtă durată sau pe cea prospectivă. Böttger, 2023: 22 de studii, g = −0,14; doar memoria a rămas semnificativă. Legătura plictiseală–creativitate e mică și instabilă. Nu vinde plictiseala ca pe un tonic garantat. Vinde-o ca pe o stare pe care merită să o poți tolera.",
     signature: "Trei secunde de coadă și mâna a găsit deja sticla.",
     recognize: "Dacă golul de două minute produce neliniște corporală, toleranța s-a subțiat. Nu e dependență dovedită. E un reflex de umplere.",
     design: "Lasă pauze fără ecran în tranziții: drum, masă, adormire. Un singur loc fără telefon antrenează mai mult decât o regulă globală.",
@@ -222,7 +222,7 @@ export const part5: Entry[] = [
     summary:
       "Când sari dintr-o sarcină, o parte din ea rămâne aprinsă. Două lucruri făcute deodată sunt, de fapt, două lucruri făcute mai prost pe rând.",
     mechanism:
-      "Sophie Leroy: după o comutare, scopul vechi nu se stinge instant. Monsell: schimbarea de set are un cost măsurabil. Notificarea nu durează o secundă. Durează cât îi ia prefrontalului să reîncarce regula anterioară. Multitasking-ul media, Ophir, Nass și Wagner, a fost legat de o filtrare mai slabă. Replicările sunt amestecate. Direcția costului nu e.",
+      "Sophie Leroy: după o comutare, scopul vechi nu se stinge instant. Monsell: schimbarea de set are un cost măsurabil. Notificarea nu durează o secundă. Durează cât îi ia prefrontalului să reîncarce regula anterioară. Ophir, Nass și Wagner, 2009: din 262 de studenți, 19 multitaskeri grei și 22 ușori. La comutare, costul celor grei a fost cu 167 ms mai mare. Wiradhany și Nieuwenstein, 2017: din 14 teste, 5 au ieșit semnificative; meta-analiza pe 39 de mărimi a dat o legătură slabă, nesemnificativă după corecția pentru studii mici. Wiradhany, van Vugt și Nieuwenstein, 2019: 261 de oameni analizați, fără legătură între multitasking și distractibilitate. Replicările sunt amestecate.",
     substrate:
       "Prefrontalul ține un singur set dominant. Cingulatul plătește conflictul la fiecare salt. Nu există un modul de paralelism pentru două judecăți verbale.",
     evidence:

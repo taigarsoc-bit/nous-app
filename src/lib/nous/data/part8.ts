@@ -71,7 +71,7 @@ export const part8: Entry[] = [
       },
       {
         cite: "Calbi et al., Sci. Rep., 2019",
-        n: "EEG, N170 și LPP",
+        n: "24 recrutați, 11 femei și 13 bărbați; 19 în analiza EEG, 8 femei și 11 bărbați",
         status: "contestat",
         result:
           "Valență în frică: −0,93. Autorii spun că e așteptarea pusă de context, nu emoția citită de pe față.",
@@ -91,7 +91,7 @@ export const part8: Entry[] = [
     substrate:
       "Caudat la anticiparea răspunsului, la om, în Kang 2009. Mezencefal dopaminergic, la macac, pentru informația anunțată. Nu cita un cingulat al mâncărimii: nu e în protocolul ăsta.",
     evidence:
-      "Kang, Hsu, Krajbich, Loewenstein, McClure, Wang și Camerer, Psychological Science, 2009: 19 studenți scanați, 40 de întrebări. Curiozitatea a covariat cu caudatul stâng. Bromberg-Martin și Hikosaka, Neuron, 2009, e pe macac. Gruber, Gelman și Ranganath, Neuron, 2014: nu pun un n, nu l-am recitit acum în sursă.",
+      "Kang, Hsu, Krajbich, Loewenstein, McClure, Wang și Camerer, Psychological Science, 2009: 19 studenți scanați, 40 de întrebări. Curiozitatea a covariat cu caudatul stâng. Experimentul 2: 16 studenți, 11 bărbați și 5 femei; 12 s-au întors și au intrat în analiza de memorie, la 11–16 zile. Bromberg-Martin și Hikosaka, Neuron, 2009, e pe macac. Gruber, Gelman și Ranganath, Neuron, 2014: nu pun un n, nu l-am recitit acum în sursă.",
     signature: "Stai până afli și, după, nu poți spune la ce îți folosește.",
     recognize: "Dacă nu poți formula ce ai învăța și tot nu ieși, produsul e gaura, nu faptul.",
     design: "Faptul în titlu, când faptul e util. Suspansul rămâne pentru ficțiunea pe care omul a cerut-o.",
@@ -103,10 +103,10 @@ export const part8: Entry[] = [
     protocols: [
       {
         cite: "Kang et al., Psychol. Sci., 2009",
-        n: "19 studenți, 40 de întrebări de cultură generală",
+        n: "19 studenți scanați; experimentul 2: 16 studenți, 12 în analiza de memorie",
         status: "mic",
         result:
-          "Curiozitatea la citirea întrebării a covariat cu caudatul stâng. Oamenii au plătit jetoane sau timp ca să afle. Eșantionul e mic. „Doare” nu a fost măsurat.",
+          "Curiozitatea la citirea întrebării a covariat cu caudatul stâng. În experimentul 2, 12 s-au întors la 11–16 zile. Oamenii au plătit jetoane sau timp ca să afle. Eșantionul e mic. „Doare” nu a fost măsurat.",
       },
       {
         cite: "Bromberg-Martin & Hikosaka, Neuron, 2009, 63:119",
@@ -160,7 +160,7 @@ export const part8: Entry[] = [
     substrate:
       "Nu e un fMRI. Este o decizie de donație. Fața intră pe afect. Statistica cere comparație și pierde banda.",
     evidence:
-      "Organizational Behavior and Human Decision Processes, 2007, 102:143–153. În analiza raportată cu F(1,115): victima identificabilă a primit în medie 2,12 dolari, cea statistică 1,21, F = 6,75, p < 0,05, eta pătrat parțial 0,06. Intervenția care explica biasul a redus donațiile (1,31 contra 2,00), F = 4,15, p < 0,05. Interacțiunea F = 5,32. Efectul e mic ca varianță explicată și clar ca direcție.",
+      "Organizational Behavior and Human Decision Processes, 2007, 102:143–153. Au fost abordați 121 de oameni. În analiza raportată cu F(1,115): victima identificabilă a primit în medie 2,12 dolari, cea statistică 1,21, F = 6,75, p < 0,05, eta pătrat parțial 0,06. Intervenția care explica biasul a redus donațiile (1,31 contra 2,00), F = 4,15, p < 0,05. Interacțiunea F = 5,32. Fără lecție, fața a primit 2,83 dolari; cu lecție, 1,36. Efectul e mic ca varianță explicată și clar ca direcție.",
     signature: "După un caz vorbești ca și cum ai văzut clasa întreagă.",
     recognize: "Cere numitorul înainte să muți furia sau banii. Dacă numitorul îți scade mila și nu îți crește grija pentru număr, e exact rezultatul lor.",
     design: "Fața și frecvența, cu frecvența la fel de lizibilă. Nu o lecție care doar rușinează mila.",
@@ -172,7 +172,7 @@ export const part8: Entry[] = [
     protocols: [
       {
         cite: "Small, Loewenstein & Slovic, OBHDP, 2007, 102:143",
-        n: "F(1,115); medii 2,12 $ contra 1,21 $",
+        n: "121 de oameni abordați; analiza raportată cu F(1,115)",
         status: "ține",
         result:
           "Identificabilul primește mai mult. Eta pătrat parțial 0,06. Lecția despre bias a scăzut darea către față și nu a crescut-o către statistică.",
@@ -192,7 +192,7 @@ export const part8: Entry[] = [
     substrate:
       "Memoria sursei cade altfel decât familiaritatea mesajului. Nu e un circuit unic. Este o desprindere între două urme.",
     evidence:
-      "Psychological Bulletin, 2004, 130(1):143–172. 72 de seturi. Efectul nu e universal. Este condiționat, și condiția cea mai favorabilă e indiciul după mesaj, la oameni care au procesat.",
+      "Psychological Bulletin, 2004, 130(1):143–172. 24 de rapoarte, 72 de seturi, 2.480 de oameni în condițiile cu indiciu de reducere. Persuasiunea a urcat în medie cu d+ = 0,08, interval 0,03–0,13. Când indiciul a venit după mesaj și oamenii au procesat, media acelor condiții a fost 0,25. Efectul nu e universal.",
     signature: "Peste zile repeți scena și nu mai știi de ce nu trebuia crezută.",
     recognize: "Dacă ții lovitura și ai pierdut reducerea, reducerea a fost pusă separat, după.",
     design: "Limita în aceeași propoziție cu afirmația, nu în credits.",
@@ -204,10 +204,10 @@ export const part8: Entry[] = [
     protocols: [
       {
         cite: "Kumkale & Albarracín, Psychol. Bull., 2004, 130:143",
-        n: "24 de rapoarte, 72 de seturi de date",
+        n: "24 de rapoarte, 72 de seturi, 2.480 de oameni în condițiile cu indiciu de reducere",
         status: "ține",
         result:
-          "Persuasiunea urcă în timp când mesajul și indiciul au avut impact inițial, iar indiciul a venit după mesaj, la oameni care puteau să se gândească.",
+          "Pe toate seturile cu indiciu de reducere, persuasiunea a urcat cu d+ = 0,08, interval 0,03–0,13. Când indiciul a venit după mesaj și procesarea a fost înaltă, media a fost 0,25.",
       },
     ],
   },

@@ -285,7 +285,7 @@ export const part6: Entry[] = [
     substrate:
       "Conflictul dintre normă externă și agent este o temă prefrontală și de insulă: furie, nu doar dorință. Nu e un centru al rebeliunii.",
     evidence:
-      "Brehm și Cole, 1966: 60 de bărbați analizați. După un favor, 14 din 15 au întors ajutorul când miza era mică, și doar 2 din 15 când miza era mare. Cartea din 1966 nu e citită aici ca experiment cu N. Nu orice limită produce reactanță.",
+      "Brehm și Cole, 1966: 60 de bărbați analizați. După un favor, 14 din 15 au întors ajutorul când miza era mică, și doar 2 din 15 când miza era mare. Brehm, Stires, Sensenig și Shaban, 1966: în primul experiment, 62 de studenți, 15 scoși ca suspicioși, 47 analizați. Discul cotat al treilea a urcat cu 6,33 după ce a devenit indisponibil și cu 0,32 în control. Diferența dintre condiții nu a fost semnificativă, t = 1,38. În al doilea experiment, fără libertatea de a alege, nota a scăzut cu 5,40. Cartea din 1966 nu e citită aici ca experiment cu N.",
     signature: "După o interdicție, gândul la lucrul interzis e mai des decât înainte.",
     recognize: "Dacă motivația de acum este să nu ți se spună ție, ai părăsit scopul inițial.",
     design: "Oferă controlul: ore alese de om, nu un lacăt străin. Explică limita. Lasă o libertate vizibilă lângă restricție.",
@@ -532,7 +532,7 @@ export const part6: Entry[] = [
     substrate:
       "Nu e o pastilă. Este prefrontalul pus în mediu, nu în fiecare secundă. O regulă scrisă o dată bate o rezistență de o mie de ori.",
     evidence:
-      "Loturile de notificări reduc verificarea în studiile de intervenție. Frictiunea adăugată de utilizator, nu de predică, are aderență mai bună decât abstinența totală, care cade în reactanță. Prebunking-ul are efecte mici, reale, pe recunoașterea manipulării.",
+      "Fitz și colegii, 2019: 237 de oameni în India. Lotul de trei ori pe zi a coborât neatenția de la 2,52 la 2,08 și a urcat controlul asupra telefonului de la 3,79 la 4,65. Oprirea totală a urcat anxietatea de la 3,95 la 4,57. Frictiunea adăugată de utilizator, nu de predică, are aderență mai bună decât abstinența totală, care cade în reactanță. Prebunking-ul are efecte mici, reale, pe recunoașterea manipulării.",
     signature: "Telefonul nu mai sună pentru orice, și nu simți că ai pierdut lumea.",
     recognize: "Dacă apărarea ta e o promisiune de dimineață, nu un mediu schimbat, programul va câștiga până seara.",
     design: "Notificări doar de la oameni, în trei ferestre. Autoplay oprit. Un ecran de sfârșit. O frază de prebunking salvată: asta e un program variabil, nu o urgență.",

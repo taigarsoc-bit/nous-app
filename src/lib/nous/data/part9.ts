@@ -30,7 +30,7 @@ export const part9: Entry[] = [
     summary:
       "O sută de studii din trei reviste de psihologie au fost refăcute cu putere mai mare. 97% din originale erau semnificative. 36% din replicări au rămas semnificative. Efectul mediu a căzut de la r = 0,403 la r = 0,197.",
     mechanism:
-      "Nu e o conspirație a unei discipline. Este flexibilitatea dinainte de a bloca analiza, plus reviste care publică surpriza. Puterea originală prezice replicarea mai bine decât numele laboratorului. Dacă presupui că originalele n-au părtinire și combini originalele cu replicările, 51 din 75 de combinații, adică 68%, rămân semnificative. Nu e 68 din cele 100 de studii.",
+      "Nu e o conspirație a unei discipline. Este flexibilitatea dinainte de a bloca analiza, plus reviste care publică surpriza. Puterea originală prezice replicarea mai bine decât numele laboratorului. Rezumatul publicat spune 68% combinații semnificative, dacă originalele n-au părtinire. PDF-ul articolului tipărește 51 din 75. Textul de pe pagina Science tipărește 52 din 74, adică 70,3%. Nu e 68 din cele 100 de studii.",
     substrate:
       "Nu e un circuit. Este o proprietate a literaturii: efectul tipărit nu este efectul pe care îl vei găsi data viitoare.",
     evidence:
@@ -48,7 +48,7 @@ export const part9: Entry[] = [
         cite: "Open Science Collaboration, Science, 2015",
         n: "100 de studii, trei reviste",
         result:
-          "Semnificative: 97% originale, 36% replicări. r mediu 0,403 → 0,197. 47% din efectele originale în intervalul replicării. Combinate, 51 din 75, adică 68%, dacă originalele n-au părtinire.",
+          "Semnificative: 97% originale, 36% replicări. r mediu 0,403 → 0,197. 47% din efectele originale în intervalul replicării. Rezumatul publicat: 68%. PDF-ul articolului: 51 din 75. Textul de pe pagina Science: 52 din 74, 70,3%.",
         status: "ține",
       },
     ],
@@ -96,13 +96,13 @@ export const part9: Entry[] = [
     title: "150 de volți, oprit din etică, tot obediență",
     kicker: "Burger, American Psychologist, 2009",
     summary:
-      "Burger n-a mai urcat până la 450 V. S-a oprit la 150, punctul unde victima protestează prima oară. 70% dintre cei 70 de adulți ar fi continuat. La Milgram, în punctul echivalent, erau 82,5%. Diferența nu a fost semnificativă.",
+      "Burger n-a mai urcat până la 450 V. S-a oprit la 150, punctul unde victima protestează prima oară. În condiția de bază, 28 din 40 au continuat, adică 70%. În condiția cu un refuz model, 19 din 30, adică 63,3%. La Milgram, în punctul echivalent, erau 82,5%. Diferența față de Milgram nu a fost semnificativă.",
     mechanism:
       "150 V este, în datele lui Milgram, un prag de neîntoarcere: 79% dintre cei care treceau de protestul de acolo mergeau până la capătul generatorului. De aceea o oprire etică tot informează. Modelul care refuză în fața ta nu a redus clar obediența, contrar așteptării. Bărbații și femeile nu au diferit.",
     substrate:
       "Nu există centrul obedienței. Este o scară de pași, o autoritate în halat și o responsabilitate împinsă în sus. Burger a mai spus de trei ori că poți pleca și tot primești banii.",
     evidence:
-      "American Psychologist, 2009, 64(1):1–11. Replicare parțială a experimentului 5, oprită la 150 V. 70 de adulți. 70% continuați, față de 82,5% la Milgram după primul protest. Empatia și dorința de control au avut o urmă. Genul, nu.",
+      "American Psychologist, 2009, 64(1):1–11. Replicare parțială a experimentului 5, oprită la 150 V. 70 de adulți în total: 40 în condiția de bază, 30 în condiția cu refuz model. 28 din 40 au continuat, 70,0%. 19 din 30 au continuat, 63,3%. La Milgram, 33 din 40, 82,5%, după primul protest. Empatia și dorința de control au avut o urmă. Genul, nu.",
     signature: "„Azi nu s-ar mai întâmpla”, spus fără să deschizi articolul din 2009.",
     recognize: "Dacă procedura crește în pași mici și nimeni vizibil nu refuză, ești în camera lui Milgram, nu în caracterul cuiva.",
     design: "Dreptul de a opri, spus concret, și un refuz vizibil care chiar schimbă norma. Un model slab nu a ajuns.",
@@ -114,9 +114,9 @@ export const part9: Entry[] = [
     protocols: [
       {
         cite: "Burger, Am. Psychol., 2009, 64:1",
-        n: "70 de adulți, oprire la 150 V",
+        n: "70 de adulți: 40 în condiția de bază, 30 cu refuz model; oprire la 150 V",
         result:
-          "70% ar fi continuat după protest. La Milgram, 82,5% treceau de același punct. Diferența nu e semnificativă. Genul nu a contat.",
+          "28 din 40 au continuat după protest, 70,0%. Cu refuz model, 19 din 30, 63,3%. La Milgram, 82,5% treceau de același punct. Diferența nu e semnificativă. Genul nu a contat.",
         status: "ține",
       },
       {
@@ -288,7 +288,7 @@ export const part9: Entry[] = [
     summary:
       "Pe date de repaus, tratate ca și cum ar fi o sarcină, metodele parametrice pe cluster au dat rate de fals-pozitive de până la 70%, la un prag nominal de 5%. Inferența voxel cu voxel a fost conservatoare. Titlul din presă a sărit de la metodă la „tot fMRI-ul e fals”.",
     mechanism:
-      "Autocorelația spațială a zgomotului nu e gaussiană, cum presupune corecția clasică pe cluster. De aici inflația. Bug-ul vechi dintr-un pachet a fost o parte din poveste, nu toată. Autorii pachetelor au arătat că, la praguri obișnuite, multe teste stăteau la 20–40%, nu la 70%, și că 70% era vârful, nu media. Corecția ulterioară a coborât și extrapolarea: nu 40.000 de lucrări, ci ordinul a 3.500 care foloseau exact acea inferență.",
+      "Autocorelația spațială a zgomotului nu e gaussiană, cum presupune corecția clasică pe cluster. De aici inflația. Bug-ul vechi dintr-un pachet a fost o parte din poveste, nu toată. Autorii pachetelor au arătat că, la praguri obișnuite, multe teste stăteau la 20–40%, nu la 70%, și că 70% era vârful, nu media. Corecția din 2016 a scos cifra de 40.000 și a lăsat „un număr de studii”. Nichols a estimat apoi, pe blog, circa 3.500 de lucrări care foloseau pragul de cluster p = 0,01. Corecția însăși nu tipărește 3.500.",
     substrate:
       "499 de controale sănătoase în repaus, folosite ca ipoteză nulă. Circa 3 milioane de analize de grup. Nu e un creier care „nu funcționează”. Este o statistică spațială care dădea clustere prea ușor.",
     evidence:
@@ -313,7 +313,7 @@ export const part9: Entry[] = [
         cite: "Corecția și schimbul din PNAS, 2016–2017",
         n: "nu e un experiment cu N citit aici. extrapolare revizuită",
         result:
-          "Nu 40.000 de studii automat moarte. Ordinul citat după corecție este circa 3.500 pentru practica vizată. 70% e vârful, nu rata fiecărui articol.",
+          "Nu 40.000 de studii automat moarte. Corecția a scos acea cifră. Nichols a estimat apoi circa 3.500 de lucrări cu pragul de cluster p = 0,01. Corecția nu tipărește 3.500. 70% e vârful, nu rata fiecărui articol.",
         status: "contestat",
       },
     ],
@@ -361,7 +361,7 @@ export const part9: Entry[] = [
     substrate:
       "Decizie și control prefrontal, plus costul comparării. Nu e o leziune produsă de un meniu lung. Este, când apare, o sarcină fără criteriu.",
     evidence:
-      "Journal of Consumer Research, 2010, 37:409–425. d = 0,02, CI 95% [−0,09, 0,12]. Varianta între studii e reală. Asta înseamnă că un caz celebru, gemurile din magazin, nu stabilește legea. Nu citez aici procentele lui, pentru că metaanaliza este proba care le-a pus în context.",
+      "Journal of Consumer Research, 2010, 37:409–425. d = 0,02, CI 95% [−0,09, 0,12]. Varianta între studii e reală. Iyengar și Lepper, 2000: din 242 de clienți care au trecut pe lângă 24 de gemuri, 60% s-au oprit; din 260 care au trecut pe lângă 6 gemuri, 40% s-au oprit. Dintre cei opriți, au cumpărat 3% (4) la raftul lung și aproape 30% (31) la raftul scurt. Cazul e real. Metaanaliza spune că nu e legea.",
     signature: "„Mai puține opțiuni, mereu”, scris pe un produs care are oricum un singur plan.",
     recognize: "Dacă oamenii se opresc doar când opțiunile nu se pot compara, problema e criteriul, nu numărul.",
     design: "Ordonează și spune criteriul. Nu tăia raftul doar din credința că 24 e toxic și 6 e moral.",
@@ -376,6 +376,12 @@ export const part9: Entry[] = [
         n: "50 de experimente, 63 de condiții, 5.036 de oameni",
         result: "d mediu = 0,02, interval −0,09 până la 0,12. Efectul de supraîncărcare nu este legea.",
         status: "mic",
+      },
+      {
+        cite: "Iyengar & Lepper, JPSP, 2000, studiul 1",
+        n: "242 de clienți au trecut pe lângă 24 de gemuri, 260 pe lângă 6",
+        result: "S-au oprit 60% la raftul lung și 40% la cel scurt. Dintre cei opriți, au cumpărat 3% (4) și aproape 30% (31). Cazul din magazin e real. Media pe studii rămâne lângă zero.",
+        status: "contestat",
       },
     ],
   }),

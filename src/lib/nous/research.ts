@@ -91,6 +91,12 @@ export const researchById: Record<string, Protocol[]> = {
       result: "Norma descriptivă 44,1% prosoape refolosite față de 35,1% apelul de mediu. În al doilea experiment, norma din camera aceasta: 49,3%, față de 42,8% la celelalte trei norme descriptive luate împreună.",
       status: "ține",
     },
+    {
+      cite: "Cialdini et al., Social Influence, 2006",
+      n: "2.655 de vizitatori; analiza furtului pe 1.140 de bucăți marcate",
+      result: "Mesajul descriptiv negativ, mulți au luat lemn: 7,92% furate. Mesajul injonctiv negativ, te rog nu lua: 1,67%. Injonctivul pozitiv e tipărit 5,33% și, două fraze mai jos, 5,53%. Descriptivul pozitiv: 5,00%. Diferența 7,92 față de 5,00 nu a fost semnificativă, p = 0,166.",
+      status: "ține",
+    },
   ],
   "spirala-tacerii": [
     {
@@ -121,13 +127,13 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Milgram, J. Abnorm. Soc. Psychol., 1963",
       n: "40 în condiția devenită poster",
-      result: "26 din 40, 65%, au mers la 450 V. Cifra e a unei camere cu un experimentator, nu a oricărui halat. Pe 21 de condiții, Haslam și Loughnan, 2014: 323 din 740, adică 43,6%.",
+      result: "26 din 40, 65%, au mers la 450 V. Cifra e a unei camere cu un experimentator, nu a oricărui halat. Pe 21 de condiții, Haslam, Loughnan și Perry, 2014: 323 din 740, adică 43,6%.",
       status: "ține",
     },
   ],
   obedienta: [
     {
-      cite: "Milgram, 1963; agregat Haslam & Loughnan, 2014",
+      cite: "Milgram, 1963; agregat Haslam, Loughnan & Perry, 2014",
       n: "40 în poster; 740 pe 21 de condiții",
       result: "65% până la 450 V în camera clasică. Nimeni nu s-a oprit înainte de 300 V. Cinci s-au oprit la 300. 43,6% pe toate condițiile publicate în agregatul lor. Paisprezece seniori de la Yale au prezis o medie de 1,2%. 65% nu este omul. Este o cameră.",
       status: "ține",
@@ -184,8 +190,8 @@ export const researchById: Record<string, Protocol[]> = {
   "gol-curiozitate": [
     {
       cite: "Kang et al., Psychological Science, 2009",
-      n: "19 studenți, 40 de întrebări de cultură generală",
-      result: "Curiozitatea la citirea întrebării a covariat cu caudatul stâng. Eșantionul e mic. „Doare” nu a fost măsurat.",
+      n: "19 studenți scanați; experimentul 2: 16 studenți, 12 în analiza de memorie",
+      result: "Curiozitatea la citirea întrebării a covariat cu caudatul stâng. În experimentul 2, 12 s-au întors la 11–16 zile. Eșantionul e mic. „Doare” nu a fost măsurat.",
       status: "mic",
     },
   ],
@@ -300,7 +306,7 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Regan, Journal of Experimental Social Psychology, 1971",
       n: "81 de studenți recrutați, 77 analizați",
-      result: "După o cola nesolicitată, oamenii au cumpărat în medie 1,73 bilete de tombolă, față de 0,92 fără cadou. Efectul a ținut și când confederatul fusese neplăcut. Eșantionul e mic și numai bărbați.",
+      result: "După o cola nesolicitată, oamenii au cumpărat în medie 1,73 bilete de tombolă, față de 1,08 când cola o dăduse experimentatorul și 0,92 fără cadou. Efectul a ținut și când confederatul fusese neplăcut. Eșantionul e mic și numai bărbați.",
       status: "ține",
     },
   ],
@@ -318,6 +324,12 @@ export const researchById: Record<string, Protocol[]> = {
       n: "77 de studenți bărbați recrutați, 60 analizați, 15 pe celulă",
       result: "După o cola nesolicitată, 14 din 15 au ajutat la stivuit hârtii când nota conta puțin. Când nota conta mult, doar 2 din 15 au ajutat. Fără cola, 16 din 30 au ajutat. Nu e studiul cu jucăria interzisă. E un favor care ia libertatea de a nu datora.",
       status: "ține",
+    },
+    {
+      cite: "Brehm, Stires, Sensenig & Shaban, JESP, 1966",
+      n: "62 de studenți în primul experiment, 15 scoși, 47 analizați; al doilea, 72 la prima sesiune, 42 în analiză",
+      result: "Discul cotat al treilea a urcat cu 6,33 după eliminare și cu 0,32 în control. Diferența nu a fost semnificativă, t = 1,38. Fără libertatea de a alege, în al doilea experiment, nota a scăzut cu 5,40.",
+      status: "contestat",
     },
   ],
   "transport-narativ": [
@@ -350,6 +362,19 @@ export const researchById: Record<string, Protocol[]> = {
       n: "72 studenți contactați, 70 analizați. Doi au fost scoși pentru că nu au crezut criza. Tabelul pe mărimea grupului: 13, 26 și 13. Restul până la 70 sunt variații de trei persoane",
       result:
         "Când credeau că sunt singuri, 85% au anunțat criza înainte să se termine. Cu încă patru martori, 31%. Timpul mediu: 52 de secunde față de 166. E un laborator cu voci înregistrate, nu o stradă.",
+      status: "ține",
+    },
+    {
+      cite: "Fischer et al., Psychological Bulletin, 2011",
+      n: "53 de articole, 105 mărimi independente, peste 7.700 de oameni",
+      result:
+        "Efectul mediu a fost g = −0,35, model cu efecte fixe. A fost mai mic când situația era periculoasă, când agresorul era prezent și când costul intervenției era fizic.",
+      status: "ține",
+    },
+    {
+      cite: "Latané & Darley, JPSP, 1968, camera cu fum",
+      n: "24 de bărbați singuri, 10 cu doi confederați pasivi, 24 în opt grupuri de câte trei",
+      result: "Singuri, 75% au anunțat fumul. Cu confederații pasivi, 1 din 10. În grupurile de trei, 3 din 24 de oameni au anunțat, și 38% din grupuri au avut măcar un anunț.",
       status: "ține",
     },
   ],
@@ -419,9 +444,9 @@ export const researchById: Record<string, Protocol[]> = {
   plictiseala: [
     {
       cite: "Ward, Duke, Gneezy & Bos, 2017; Ruiz Pardo & Minda, 2022",
-      n: "520 în primul experiment Ward; replicarea a recrutat 453",
+      n: "520 în primul experiment Ward; replicarea a recrutat 453 și a analizat 383",
       result:
-        "În 2017, telefonul pe birou, stins, a coborât scorul la memoria de lucru față de telefonul din altă cameră. Replicarea preregistrată din 2022 nu a găsit efectul. Nu trata prezența telefonului ca pe o lege.",
+        "În 2017, telefonul pe birou, stins, a coborât scorul la memoria de lucru față de telefonul din altă cameră. Replicarea preregistrată din 2022 nu a găsit efectul. Hartmann și colegii, 2020: 302 oameni, fără efect general pe memoria de scurtă durată sau pe cea prospectivă. Böttger, Poschik și Zierer, 2023: 22 de studii, 43 de efecte, g = −0,14, interval −0,24 la −0,03. Doar memoria a rămas semnificativă, g = −0,23. Atenția, g = −0,07, și performanța generală, g = 0,10, nu. Nu trata prezența telefonului ca pe o lege.",
       status: "contestat",
     },
   ],
@@ -446,7 +471,7 @@ export const researchById: Record<string, Protocol[]> = {
   "marker-somatic": [
     {
       cite: "Bechara, Damasio, Damasio & Anderson, Cognition, 1994",
-      n: "7 pacienți cu leziune ventromedială, 44 de controale sănătoase",
+      n: "6 pacienți cu leziune ventromedială, 4 bărbați și 2 femei; 44 de controale sănătoase; 9 controale cu alte leziuni",
       result:
         "Controalele au tras mai mult din pachetele care câștigă pe termen lung. Pacienții au tras mai mult din pachetele cu câștig mare și pierdere și mai mare. E un eșantion mic, de leziune, nu o regulă pentru orice decizie.",
       status: "ține",
@@ -493,7 +518,7 @@ export const researchById: Record<string, Protocol[]> = {
       cite: "Finucane, Alhakami, Slovic & Johnson, 2000, studiul 1",
       n: "N=54",
       result:
-        "Pe 23 de activități, riscul și beneficiul judecate au mers invers: corelație −0,80 sub presiune de timp și −0,75 fără presiune. Ce e plăcut pare mai puțin riscant. Eșantionul e mic, de studenți.",
+        "Pe mediile celor 23 de activități, corelația dintre risc și beneficiu a fost −0,80 sub presiune de timp și −0,75 fără presiune. Autorii scriu că aceste corelații sunt trase de două extreme, țigările și energia solară; fără ele, −0,69 și −0,62. Media corelațiilor pe om a fost −0,45 și −0,33. Ce e plăcut pare mai puțin riscant. Eșantionul e mic, de studenți.",
       status: "ține",
     },
   ],
@@ -511,7 +536,7 @@ export const researchById: Record<string, Protocol[]> = {
       cite: "Johnson & Goldstein, Science, 2003",
       n: "161 în experimentul online; registre din țări europene",
       result:
-        "Cu acord implicit, 42% au acceptat să fie donatori. Cu refuz implicit, 82%. În țările cu consimțământ presupus, ratele au fost aproape de 100%. Un clic schimba alegerea. Implicitul a mutat-o oricum.",
+        "Opt-in, unde implicitul era să nu fii donator: 42%. Opt-out, unde implicitul era să fii donator: 82%. Neutru: 79%. Între țări, consimțământul explicit și cel presupus nu se suprapun, aproape 60 de puncte: Danemarca 4,25%, Austria 99,98%. Un clic schimba alegerea. Implicitul a mutat-o oricum.",
       status: "ține",
     },
   ],
@@ -670,7 +695,7 @@ export const researchById: Record<string, Protocol[]> = {
       cite: "Park, Journal of Organizational Behavior, 2000",
       n: "64 de grupuri de câte 4",
       result:
-        "Din 23 de predicții ale modelului lui Janis, doar 2 s-au confirmat. Coeziunea singură nu a stricat decizia în mod constant. Liderul care vorbește primul și lipsa unui avocat al diavolului rămân piesele mai bine susținute, nu pachetul întreg.",
+        "Direcția s-a potrivit în 10 din 23 de predicții. Cu semnificație, doar două: coeziunea a prezis simptomele de groupthink, iar inventarul incomplet al alternativelor a prezis calitatea planului. Leadershipul închis a mers în direcția opusă lui Janis. Grupuri ad hoc, 49 de minute, fără consecințe reale.",
       status: "contestat",
     },
   ],
@@ -695,7 +720,7 @@ export const researchById: Record<string, Protocol[]> = {
   deindividualizare: [
     {
       cite: "Postmes & Spears, Psychological Bulletin, 1998",
-      n: "60 de studii, 4.714 participanți",
+      n: "60 de studii; textul spune 4.714 participanți, tabelul 2 tipărește 4.715",
       result:
         "Manipulările de deindividualizare au mutat comportamentul antinormativ cu r=0,09. Efect mic. Anonimatul nu a produs o bestie. Oamenii au urmat mai degrabă norma situației. Teza clasică, pierderea sinelui, nu s-a ținut ca lege.",
       status: "mic",
@@ -706,7 +731,7 @@ export const researchById: Record<string, Protocol[]> = {
       cite: "Stothart, Mitchum & Yehnert, JEP:HPP, 2015",
       n: "212 recrutați, 166 analizați",
       result:
-        "Un apel sau un mesaj pe telefonul propriu, fără ca omul să răspundă, a crescut erorile de atenție față de grupul fără notificare. Creșterea a fost mai mare la apel, dz=0,72, decât la mesaj, dz=0,54. Semnalul propriu distrage. Nu dovedește că sunetul te robește.",
+        "Un apel sau un mesaj pe telefonul propriu, fără ca omul să răspundă, a crescut erorile de atenție față de grupul fără notificare. Creșterea a fost mai mare la apel, dz=0,72, decât la mesaj, dz=0,54. Autorii scriu că, la mesaj, linia de bază era mai joasă, iar diferența din al doilea bloc a dispărut, deci nu e clar dacă mesajul a distras. Semnalul propriu distrage. Nu dovedește că sunetul te robește.",
       status: "ține",
     },
   ],
@@ -733,7 +758,7 @@ export const researchById: Record<string, Protocol[]> = {
       cite: "Chang, Aeschbach, Duffy & Czeisler, PNAS, 2015",
       n: "12 adulți, protocol încrucișat de 14 zile; melatonina pe 11",
       result:
-        "Cititorul luminos, circa 4 ore seara, a suprimat melatonina cu 55% și a întârziat adormirea: 25,7 minute față de 15,8 la cartea tipărită. Debutul melatoninei a venit cu peste 1,5 ore mai târziu. E o doză de laborator, nu o privire de un minut.",
+        "Cititorul luminos, circa 4 ore seara, a suprimat melatonina cu 55,12% și a întârziat adormirea: 25,65 minute față de 15,75 la cartea tipărită. Debutul melatoninei a venit cu peste 1,5 ore mai târziu. E o doză de laborator, nu o privire de un minut.",
       status: "mic",
     },
   ],
@@ -803,9 +828,9 @@ export const researchById: Record<string, Protocol[]> = {
   "aparare-feed": [
     {
       cite: "Fitz, Kushlev, Jagannathan, Lewis, Paliwal & Ariely, Computers in Human Behavior, 2019",
-      n: "237 de utilizatori de smartphone, experiment de teren",
+      n: "237 analizați, India, MTurk, medie de vârstă 30,3, 19% femei; 108, adică 31%, n-au terminat",
       result:
-        "Notificările strânse de trei ori pe zi au fost legate de atenție mai bună, stare mai bună și mai mult control față de notificările obișnuite. Oprirea totală a adus mai puțin din aceste câștiguri și mai multă teamă că pierzi ceva. Un singur studiu, nereplicat aici.",
+        "Lotul de trei ori pe zi, față de control: întreruperi 2,32 față de 2,86, control asupra telefonului 4,65 față de 3,79, neatenție 2,08 față de 2,52, dispoziție 5,83 față de 5,42, stres 5,49 față de 6,82, productivitate percepută 3,97 față de 3,45. Lotul orar nu s-a despărțit de control, în afară de senzația de întrerupere. Fără notificări: anxietate 4,57 față de 3,95, teama de a pierde notificări 3,64 față de 2,85. Rezumatul tipărit spune productivitate mai mică la lot; tabelul 2 și textul rezultatelor spun productivitate percepută mai mare. Un singur studiu, două săptămâni.",
       status: "mic",
     },
   ],
@@ -976,7 +1001,7 @@ export const researchById: Record<string, Protocol[]> = {
   lifton: [
     {
       cite: "Lifton, Thought Reform and the Psychology of Totalism, 1961",
-      n: "25 de occidentali și 15 chinezi; în medie circa 15–20 de ore cu fiecare",
+      n: "25 de occidentali și 15 chinezi; în medie circa 15–20 de ore cu fiecare occidental",
       result:
         "Prefața mulțumește celor patruzeci de oameni, chinezi și occidentali. Sunt discuții, nu un experiment controlat. Cu unii a stat peste patruzeci de ore, cu unul sau doi o singură dată. Cele opt criterii sunt o hartă clinică. Nu orice grup cu reguli e reformă a gândirii.",
       status: "mic",
@@ -1072,7 +1097,7 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Roozenbeek & van der Linden, Palgrave Communications, 2019",
       n: "14.266 de perechi înainte-după, din 43.687 de răspunsuri",
-      result: "Încrederea în știrile false a coborât de la 2,61 la 2,06, d = 0,52. Știrile reale aproape nu s-au mișcat. Nu a existat grup de control randomizat. Eșantionul s-a oferit singur.",
+      result: "Încrederea în știrile false a coborât de la 2,61 la 2,06, d = −0,52. Știrile reale aproape nu s-au mișcat. Nu a existat grup de control randomizat. Eșantionul s-a oferit singur.",
       status: "ține",
     },
   ],

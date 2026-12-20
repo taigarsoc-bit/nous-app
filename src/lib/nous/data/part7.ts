@@ -164,7 +164,7 @@ export const part7: Entry[] = [
     summary:
       "689.003 de oameni. Feed-ul emoțional a fost subțiat fără să li se spună. Efectul pe cuvintele pe care le-au scris apoi a fost de ordinul unei miimi. Problema etică e mare. Efectul psihologic, pe persoană, nu e.",
     mechanism:
-      "Când postările pozitive scădeau, oamenii scriau un pic mai puțin pozitiv și un pic mai negativ. Invers pentru negativ. Autorii dau d până la 0,001. Procentul de cuvinte pozitive s-a mișcat în jurul unei zecimi de punct, de la circa 5,25 la 5,15 în citirile critice.",
+      "Când postările pozitive scădeau, cuvintele pozitive au scăzut cu B = −0,1%, d = 0,02, iar cele negative au urcat cu B = 0,04%. Când scădeau cele negative, cuvintele negative au scăzut cu B = −0,07%, d = 0,02. Autorii dau d până la 0,001.",
     substrate:
       "Măsura e un dicționar de cuvinte, nu o stare. Sarcasmul nu e în dicționar. Nu au măsurat amigdala nimănui.",
     evidence:
@@ -193,7 +193,7 @@ export const part7: Entry[] = [
     summary:
       "Linia era evidentă. În 1951, 68% din estimările critice au rămas corecte. Media a fost 3,84 greșeli din 12, față de 0,08 la control. Un sfert nu a cedat deloc.",
     mechanism:
-      "Raportul din 1951 are 50 în condiția experimentală și 37 în control, 12 încercări critice. Un sfert nu a cedat deloc. O treime a mers cu grupul la jumătate din încercări sau mai mult. Monografia din 1956 are 123 de studenți. Cifra „oamenii se conformează” ascunde că majoritatea răspunsurilor au rămas corecte.",
+      "Raportul din 1951 are 50 în condiția experimentală și 37 în control, 12 încercări critice. Un sfert nu a cedat deloc. O treime a mers cu grupul la jumătate din încercări sau mai mult. Monografia din 1956 are 123 de studenți: media a fost 4,41 greșeli din 12, adică 36,8% din estimările critice, față de 0,08 la control. Cifra „oamenii se conformează” ascunde că majoritatea răspunsurilor au rămas corecte.",
     substrate:
       "Nu e imagistică. Este o sarcină de discriminare vizuală cu unanimitate fabricată.",
     evidence:
@@ -214,8 +214,8 @@ export const part7: Entry[] = [
       },
       {
         cite: "Asch, Psychological Monographs, 1956",
-        n: "123",
-        result: "Aceeași logică, pe eșantionul mare: independența există, unanimitatea tot mușcă.",
+        n: "123 de studenți; controlul a totalizat 37",
+        result: "Media a fost 4,41 greșeli din 12, adică 36,8% din estimările critice. La control, media a fost 0,08. Unanimitatea mușcă. Majoritatea răspunsurilor au rămas corecte.",
         status: "ține",
       },
     ],
@@ -248,7 +248,7 @@ export const part7: Entry[] = [
         status: "ține",
       },
       {
-        cite: "Haslam & Loughnan, PLOS One, 2014",
+        cite: "Haslam, Loughnan & Perry, PLOS One, 2014",
         n: "740, 21 de condiții",
         result: "43,6% până la capăt. Rata se mișcă cu legitimitatea, distanța și presiunea de a se opri.",
         status: "ține",
@@ -267,7 +267,7 @@ export const part7: Entry[] = [
     substrate:
       "Nu e un creier de gardian. Este o cerere experimentală. Efectul cererii este el însuși un mecanism: oamenii produc ce cred că se așteaptă de la ei.",
     evidence:
-      "Le Texier, 2019, pe arhive. Zimbardo a contestat lectura. Pentru un protocol, lecția care rămâne este negativă: nu cita SPE ca dovadă că situația singură fabrică cruzimea.",
+      "Haney, Banks și Zimbardo, 1973: 75 de voluntari, 24 aleși, 22 au participat; analiza pe 10 prizonieri și 11 gardieni. Studiul a fost oprit după șase zile. Le Texier, 2019: arhiva și interviuri cu 15 participanți. Gardienii au primit indicații precise. Zimbardo a contestat lectura. Nu cita SPE ca dovadă că situația singură fabrică cruzimea.",
     signature: "„S-a văzut la Stanford” ca înlocuitor de protocol.",
     recognize: "Dacă gardienii au fost instruiți să fie duri, nu ai măsurat rolul. Ai măsurat regia.",
     design: "Un rol fără cerere ascunsă. Dacă vrei să știi ce face situația, nu-i șopti rezultatul.",
@@ -277,15 +277,15 @@ export const part7: Entry[] = [
     related: ["protocol-milgram", "deindividualizare", "obedienta"],
     protocols: [
       {
-        cite: "Zimbardo, 1971, relatarea de manual",
-        n: "24 de studenți, jumătate gardieni",
-        result: "Cruzime rapidă, studiu oprit. Predat decenii ca dovadă că rolul înghite persoana.",
+        cite: "Haney, Banks & Zimbardo, Int. J. Criminol. Penol., 1973",
+        n: "75 de voluntari, 24 aleși, 22 au participat; analiza pe 10 prizonieri și 11 gardieni",
+        result: "Studiul a fost oprit după șase zile, nu după cele două săptămâni planificate. Predat decenii ca dovadă că rolul înghite persoana.",
         status: "mort",
       },
       {
         cite: "Le Texier, American Psychologist, 2019",
-        n: "nu e un experiment cu N citit aici. arhivă",
-        result: "Indicații către gardieni, cerere experimentală, concluzii care nu erau lăsate să iasă din date.",
+        n: "arhiva SPE și interviuri cu 15 participanți",
+        result: "Gardienii au primit indicații precise despre tratamentul prizonierilor. Datele au fost strânse incomplet. Participanții aproape niciodată nu au fost complet cufundați în situație.",
         status: "contestat",
       },
     ],
@@ -327,7 +327,7 @@ export const part7: Entry[] = [
     summary:
       "În 1998, cine rezista la fursecuri abandona mai repede un puzzle: 8,35 minute față de 18,90. Meta-analiza din 2010 dădea d = 0,62. Proba preregistrată, pe 2.141 de oameni, a dat d = 0,04, intervalul trece prin zero.",
     mechanism:
-      "Modelul spunea că autocontrolul e un mușchi cu glicogen. Oboseala există. Rezervorul unic, golit de orice efort anterior și măsurat cu două sarcini la rând, nu s-a ținut. O altă combinație de sarcini, 12 laboratoare, N = 1.775, a găsit g = 0,12, mic dar peste zero. Deci nu e „totul e fals”. Este „efectul mare din manual nu e real”.",
+      "Modelul spunea că autocontrolul e un mușchi cu glicogen. Oboseala există. Rezervorul unic, golit de orice efort anterior și măsurat cu două sarcini la rând, nu s-a ținut. O altă combinație de sarcini, 12 laboratoare, N = 1.775, a găsit d = 0,10, interval 0,01–0,19 pe rata de erori, mic dar peste zero. Deci nu e „totul e fals”. Este „efectul mare din manual nu e real”.",
     substrate:
       "Baumeister, experimentul 1, N = 67. Hagger, 23 de laboratoare, protocol comun: tăiere de litere, apoi MSIT.",
     evidence:
@@ -355,7 +355,7 @@ export const part7: Entry[] = [
       {
         cite: "Dang și colab., 12 laboratoare",
         n: "1.775",
-        result: "g = 0,12, interval 0,02–0,21, pe alt cuplu de sarcini. Mic.",
+        result: "d = 0,10, interval 0,01–0,19 pe rata de erori; același d = 0,10 pe timpul de reacție. Pe alt cuplu de sarcini. Mic.",
         status: "mic",
       },
     ],
@@ -407,7 +407,7 @@ export const part7: Entry[] = [
     substrate:
       "EEG, zona motorie suplimentară, mișcare de deget. Raportul verbal al „intenției” este el însuși o sarcină, întârziată și reconstruită.",
     evidence:
-      "Libet și colegii, Brain, 1983: 5 oameni, cel puțin 6 ședințe. La mișcările fără plan, rampa a precedat relatarea intenției cu circa 350 ms în medie, minimum circa 150 ms. Nu e o fereastră în care altcineva îți trăiește viața.",
+      "Libet și colegii, Brain, 1983: 5 oameni, cel puțin 6 ședințe. La mișcările fără plan, rampa a precedat relatarea intenției cu circa 350 ms în medie, minimum circa 150 ms. Schurger, Sitt și Dehaene, 2012: 16 participanți. Doi fără rampă identificabilă au ieșit din analiza EEG. Pe sarcina clasică, n = 14. Urgența relatată a venit cu 152 ms înainte de mișcare. Nu e o fereastră în care altcineva îți trăiește viața.",
     signature: "„Liberul arbitru a murit în 1983”, pus lângă un algoritm de feed.",
     recognize: "Dacă sarcina nu are miză, nu exporta concluzia la o miză.",
     design: "Atacă meniul, nu metafizica. Omul poate fi autorul gestului și totuși să nu fi văzut raftul.",
@@ -423,9 +423,9 @@ export const part7: Entry[] = [
         status: "contestat",
       },
       {
-        cite: "Schurger et al., 2012",
-        n: "nu e un experiment cu N citit aici",
-        result: "Rampa poate fi zgomot care trece un prag. Nu e o decizie inconștientă citită în avans.",
+        cite: "Schurger, Sitt & Dehaene, PNAS, 2012",
+        n: "16 participanți; 14 în analiza EEG a sarcinii clasice; 13 pe sarcina cu întrerupere",
+        result: "Urgența relatată a venit cu 152 ms înainte de mișcare. Rampa poate fi zgomot care trece un prag. Nu e o decizie inconștientă citită în avans.",
         status: "ține",
       },
     ],
@@ -454,7 +454,7 @@ export const part7: Entry[] = [
       {
         cite: "Pashler, McDaniel, Rohrer, Bjork, 2008",
         n: "nu e un experiment cu N citit aici. review",
-        result: "Nu există dovadă adecvată pentru predarea după stilul de învățare declarat.",
+        result: "Nu există dovadă adecvată pentru predarea după stilul de învățare declarat. Review-ul citează Sternberg și colegii, 1999: 324 de elevi, 112 reținuți după un scor mult mai mare pe o aptitudine. Autorii review-ului numesc dovada aceea subțire.",
         status: "mort",
       },
       {
@@ -472,8 +472,8 @@ export const part7: Entry[] = [
       },
       {
         cite: "Nielsen et al., PLOS One, 2013",
-        n: "nu e un experiment cu N citit aici. conectivitate în repaus",
-        result: "Nu există oameni de emisferă stângă și dreaptă în date.",
+        n: "1011 scanări, vârsta 7–29, media 18,3; 587 bărbați și 424 femei",
+        result: "Lateralizarea e locală. Datele nu susțin un creier întreg de emisferă stângă sau dreaptă.",
         status: "mort",
       },
     ],
@@ -501,8 +501,8 @@ export const part7: Entry[] = [
     protocols: [
       {
         cite: "Bargh, Chen & Burrows, 1996",
-        n: "nu e un experiment cu N citit aici. studiu clasic, neorb",
-        result: "Cuvinte despre bătrânețe, mers mai lent. A devenit manual.",
+        n: "30 în experimentul 2a; alți 30 în replicarea 2b",
+        result: "La 2a, mersul a durat 8,28 s după cuvintele de bătrânețe și 7,30 s la neutru, t(28) = 2,86. La 2b, 8,20 față de 7,23, t(28) = 2,16. Lucrarea spune că experimentatorul era orb la condiție. Cronometrul l-a ținut un confederat. Doyen, cu senzori, nu a găsit diferența.",
         status: "mort",
       },
       {
@@ -583,7 +583,7 @@ export const part7: Entry[] = [
     substrate:
       "Nu e un circuit numit disonanță. Conflictul se vede în cingulat când oamenii sunt puși să susțină ce nu cred, în studiile ulterioare. Aici proba este comportamentală.",
     evidence:
-      "Festinger și Carlsmith, Journal of Abnormal and Social Psychology, 1959. 20 de oameni în fiecare condiție. Pe scala de la −5 la +5, sarcina a luat −0,45 fără minciună, +1,35 după un dolar și −0,05 după 20 de dolari.",
+      "Festinger și Carlsmith, Journal of Abnormal and Social Psychology, 1959. 71 de studenți, 11 scoși, 20 de oameni în fiecare condiție. Pe scala de la −5 la +5, sarcina a luat −0,45 fără minciună, +1,35 după un dolar și −0,05 după 20 de dolari.",
     signature: "Un angajament public mic, apoi entuziasm crescut pentru ce ai făcut.",
     recognize: "Dacă lauda crește după ce ieșirea s-a închis și plata a fost simbolică, s-a închis disonanța.",
     design: "Nu cere unui om să-și laude propria capcană pe gratis. Dacă vrei o părere, plătește-i independența, nu rolul.",
@@ -594,7 +594,7 @@ export const part7: Entry[] = [
     protocols: [
       {
         cite: "Festinger & Carlsmith, 1959",
-        n: "20 de oameni în fiecare condiție",
+        n: "71 de studenți, 11 scoși, 20 în fiecare condiție",
         result: "Plăcerea sarcinii: −0,45 în control, +1,35 după un dolar, −0,05 după 20 de dolari. Justificarea mare a protejat atitudinea.",
         status: "ține",
       },
@@ -606,25 +606,31 @@ export const part7: Entry[] = [
     title: "Cartea care ar putea ucide regula",
     kicker: "Wason, 1966 · regula 2-4-6, 1960",
     summary:
-      "Pe patru cărți, ca să testezi „dacă vocală pe o parte, atunci număr par pe cealaltă”, majoritatea întorc cartea care confirmă. Cartea care poate ucide regula rămâne cu fața în jos. În 2-4-6, oamenii caută triplete care se potrivesc, nu triplete care ar dărâma.",
+      "Pe patru cărți, ca să testezi „dacă vocală pe o parte, atunci număr par pe cealaltă”, cel mai des se întorc cărțile care confirmă. Cartea care poate ucide regula rămâne cu fața în jos. În 2-4-6, oamenii caută triplete care se potrivesc, nu triplete care ar dărâma.",
     mechanism:
-      "Testul selecției: A, B, 2, 3. Corect este A și 3. A confirmă sau infirmă. 3 infirmă dacă are vocală. 2 nu poate infirma. B nu poate infirma. Circa 10% aleg perechea care poate falsifica. Restul caută unde regula e vie.",
+      "Testul selecției: A, B, 2, 3. Corect este A și 3. A confirmă sau infirmă. 3 infirmă dacă are vocală. 2 nu poate infirma. B nu poate infirma. În cele patru experimente strânse în 1970, cele mai frecvente răspunsuri au fost A și 2, și doar A. Restul caută unde regula e vie.",
     substrate:
       "Este o sarcină de logică, nu o leziune. Când regula e concretă și deontică, „dacă bei, ai peste vârsta legală”, performanța urcă. Conținutul schimbă rata, nu doar „iraționalitatea”.",
     evidence:
-      "Wason, 1960, Quarterly Journal of Experimental Psychology: 29 de studenți, 17 bărbați și 12 femei. 6 au anunțat regula corectă din prima. 22 au greșit prima dată. Unul nu a anunțat nimic. Regula era orice trei numere crescătoare. Proba cu patru cărți, Wason 1966, nu are aici un N citit.",
+      "Wason, 1960, Quarterly Journal of Experimental Psychology: 29 de studenți, 17 bărbați și 12 femei. 6 au anunțat regula corectă din prima. 22 au greșit prima dată. Unul nu a anunțat nimic. Regula era orice trei numere crescătoare. Wason, 1968: 36 recrutați, 2 respinși, 34 analizați. La selecția inițială, 18 din 34 au ales P și Q, iar 1 din 34 a ales perechea corectă. Johnson-Laird și Wason, 1970: patru experimente, 128 de studenți. Tabelul tipărește 59, 42, 9, 5 și 13. Textul spune că cele mai frecvente răspunsuri sunt A și 4, și doar A. Răspunsul corect este A și 7. Din cele 13 de la „others”, 10 au inclus consoana sau au omis vocala, 3 au ales toate cele patru cărți.",
     signature: "O bibliografie formată doar din cazuri care se potrivesc.",
     recognize: "Scrie tripleta care, dacă iese, te face să arunci ipoteza. Dacă nu există, nu testezi.",
     design: "Dă-i cuiva, ca sarcină, cartea care ucide. Nu ca drept.",
     refuse: "Nu-i arăta omului doar cărțile care confirmă și spune că a verificat.",
-    limits: "10% nu e o constantă transculturală. Este ordinul de mărime al probei clasice, abstracte. Regulile sociale se descurcă mai bine.",
+    limits: "Rata de pe proba abstractă nu e o constantă. Regulile sociale se descurcă mai bine. Textul din 1970 spune care sunt cele mai frecvente răspunsuri și care e răspunsul corect. Nu dă, în fraza aceea, câți au ales răspunsul corect.",
     tags: ["wason", "falsificare", "2-4-6", "carti", "confirmare"],
     related: ["confirmare", "protocol-numeracy", "sisteme-duale"],
     protocols: [
       {
-        cite: "Wason, 1966, patru cărți",
-        n: "nu e un experiment cu N citit aici. proba clasică",
-        result: "Circa 10% aleg A și 3. Majoritatea alege A și 2, adică confirmarea.",
+        cite: "Wason, Quarterly Journal of Experimental Psychology, 1968",
+        n: "36 recrutați, 2 respinși, 34 analizați",
+        result: "La selecția inițială, 18 din 34 au ales P și Q. Unul din 34 a ales P și not-Q. În grupul experimental, nimeni nu a ales din prima perechea corectă.",
+        status: "ține",
+      },
+      {
+        cite: "Johnson-Laird & Wason, Cognitive Psychology, 1970",
+        n: "128 de studenți, patru experimente",
+        result: "Tabelul tipărește 59, 42, 9, 5 și 13. Textul: cele mai frecvente răspunsuri sunt A și 4, și doar A. Corect este A și 7. Fraza nu spune câți au ales răspunsul corect.",
         status: "ține",
       },
       {

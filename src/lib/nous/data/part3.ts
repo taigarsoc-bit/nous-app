@@ -14,7 +14,7 @@ export const part3: Entry[] = [
     substrate:
       "Dezacordul activează conflictul. La unii, conformitatea schimbă și relatările perceptive, nu doar vorba. Excluderea atinge cingulatul și insula. Prefrontalul poate susține răspunsul propriu, cu cost.",
     evidence:
-      "Asch, 1951: 50 în grup, 37 de controale, 12 încercări critice. 68% din estimările critice au rămas corecte. Media: 3,84 greșeli din 12, față de 0,08 la control. Un sfert nu a cedat deloc. O treime a mers cu grupul la jumătate din încercări sau mai mult. Monografia din 1956 are n = 123.",
+      "Asch, 1951: 50 în grup, 37 de controale, 12 încercări critice. 68% din estimările critice au rămas corecte. Media: 3,84 greșeli din 12, față de 0,08 la control. Un sfert nu a cedat deloc. O treime a mers cu grupul la jumătate din încercări sau mai mult. Monografia din 1956 are 123 de studenți: media 4,41 greșeli din 12, adică 36,8% din estimările critice, față de 0,08 la control.",
     signature: "Adevărul spus pe hol, tăcere în sală. Sau o schimbare sinceră după ce toți au spus același lucru calm.",
     recognize: "Unanimitatea fără un dezacord înregistrat nu e dovadă. E un cost social neplătit.",
     design: "Protejează primul dezacord. Anonimitatea inițială scoate informația înainte ca norma să o mănânce.",
@@ -36,7 +36,7 @@ export const part3: Entry[] = [
     substrate:
       "Nu există centrul obedienței. E control prefrontal pus pe o regulă externă, cu stres care crește pe măsură ce conflictul crește. Suferința nu dovedește rezistența. Dovedește conflictul pierdut.",
     evidence:
-      "Condiția devenită poster: 26 din 40, 65%, până la 450 V. Nimeni nu s-a oprit înainte de 300 V. Cinci s-au oprit la 300. Pe 21 de condiții, Haslam și Loughnan, 2014: 323 din 740, adică 43,6%. Paisprezece seniori de la Yale au prezis o medie de 1,2%, între 0 și 3%. 65% nu este omul. Este o cameră.",
+      "Condiția devenită poster: 26 din 40, 65%, până la 450 V. Nimeni nu s-a oprit înainte de 300 V. Cinci s-au oprit la 300. Pe 21 de condiții, Haslam, Loughnan și Perry, 2014: 323 din 740, adică 43,6%. Paisprezece seniori de la Yale au prezis o medie de 1,2%, între 0 și 3%. 65% nu este omul. Este o cameră.",
     signature: "Eu doar am urmat procedura. Disconfort vizibil și căutarea privirii autorității.",
     recognize: "Uită-te la pașii mici de la început, nu doar la ultima faptă. Dacă nimeni nu poate spune nu, ai o scară agentică.",
     design: "Nume pe decizie, dreptul explicit de a opri, un exemplu vizibil de refuz, contact cu cel afectat.",
@@ -80,7 +80,7 @@ export const part3: Entry[] = [
     substrate:
       "Același conflict ca la Asch, amplificat de ierarhie. Grupul nu devine un creier. Devine un loc în care semnalele de eroare nu mai urcă.",
     evidence:
-      "Janis a lucrat pe studii de caz, bogate și necontrolate. Experimentele confirmă piesele: liderul care vorbește primul, lipsa unui avocat al diavolului, izolarea. Pachetul întreg nu e o lege de laborator.",
+      "Janis a lucrat pe studii de caz, bogate și necontrolate. Park, 2000, pe 64 de grupuri: direcția s-a potrivit în 10 din 23 de predicții. Cu semnificație, doar coeziunea pe simptome și inventarul incomplet al alternativelor pe calitatea planului. Leadershipul închis a mers invers. Pachetul întreg nu e o lege de laborator.",
     signature: "Întâlniri scurte, umor despre cei care se îndoiesc, niciun proces-verbal al obiecțiilor.",
     recognize: "Dacă ultima persoană care a contrazis liderul nu mai e în cameră, nu ai consens. Ai selecție.",
     design: "Liderul vorbește ultimul. Cineva are rolul să atace planul. Obiecțiile se scriu înainte de discuție.",
@@ -102,7 +102,7 @@ export const part3: Entry[] = [
     substrate:
       "Nu e o regiune a indiferenței. E conflict între norma de a nu exagera și costul de a interveni. Oamenii nu sunt liniștiți cât timp nu ajută. Sunt prinși între pași.",
     evidence:
-      "Darley și Latané, 1968. Legenda cazului Genovese a fost mai simplă decât faptele. Meta-analiza lui Fischer: efectul există, iar pericolul clar și legătura dintre martori pot crește intervenția.",
+      "Darley și Latané, 1968: 72 de studenți contactați, 70 analizați. Singuri, 85% au anunțat criza înainte să se termine. Cu încă patru martori, 31%. Latané și Darley, 1968, camera cu fum: din 24 de bărbați singuri, 75% au anunțat fumul. Cu doi confederați pasivi, 1 din 10. În opt grupuri de câte trei, doar 3 din 24 de oameni au anunțat, și doar 38% din grupuri au avut măcar un anunț. Fischer și colegii, 2011: 53 de articole, 105 mărimi independente, peste 7.700 de oameni, g = −0,35. Efectul a fost mai mic când situația era periculoasă. Legenda cazului Genovese a fost mai simplă decât faptele.",
     signature: "O sală care aude și se uită lateral. Fiecare așteaptă definiția de la altcineva.",
     recognize: "Faptul că nimeni nu reacționează nu e informație curată. Poate fi oglinda ta.",
     design: "Arată o persoană, dă-i o sarcină, spune ce se întâmplă în cuvinte concrete. Tu, cheamă salvarea.",

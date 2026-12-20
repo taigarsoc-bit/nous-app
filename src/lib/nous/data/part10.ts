@@ -58,7 +58,7 @@ export const part10: Entry[] = [
     substrate:
       "Nu e un circuit unic. E o normă socială cu o alarmă de statut: datoria neplătită se simte ca o restanță.",
     evidence:
-      "Regan, 1971: 77 de studenți analizați. După o cola nesolicitată, media a fost 1,73 bilete, față de 0,92 fără cadou. Efectul a ținut și când oamenii nu-l plăceau pe vânzător. Cialdini a făcut din asta primul principiu. Mărimea variază. Un cadou vizibil ca truc slăbește efectul.",
+      "Regan, 1971: 81 de bărbați recrutați, 77 analizați. După o cola nesolicitată, media a fost 1,73 bilete, față de 1,08 când cola o dăduse experimentatorul și 0,92 fără cadou. Efectul a ținut și când oamenii nu-l plăceau pe vânzător. Cialdini a făcut din asta primul principiu. Mărimea variază. Un cadou vizibil ca truc slăbește efectul.",
     signature: "Primești ceva mic, apoi vine cererea. Refuzul se simte urât, nu calculat.",
     recognize: "Dacă darul a venit înaintea cererii și nu l-ai cerut, e reciprocitate, nu generozitate.",
     design: "Dă ceva care e chiar folositor și spune că nu obligă. O favoare cu nota de plată ascunsă nu e un dar.",

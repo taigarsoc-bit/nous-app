@@ -102,7 +102,7 @@ export const part13: Entry[] = [
     substrate:
       "Presiune socială plus izolare informațională. Nu e un circuit special. E conformitate și identitate, duse la extrem.",
     evidence:
-      "Thought Reform and the Psychology of Totalism (1961). Douăzeci și cinci de occidentali și cincisprezece chinezi. În medie circa 15–20 de ore cu fiecare. Prefața mulțumește celor patruzeci. Sunt discuții, nu un experiment controlat. Cele 8 criterii sunt folosite în literatura despre secte.",
+      "Thought Reform and the Psychology of Totalism (1961). Douăzeci și cinci de occidentali și cincisprezece chinezi. În medie circa 15–20 de ore cu fiecare occidental. Prefața mulțumește celor patruzeci. Sunt discuții, nu un experiment controlat. Cele 8 criterii sunt folosite în literatura despre secte.",
     signature: "Un grup care controlează ce auzi, ce spui și cine ești.",
     recognize: "Dacă un grup îți cere să rupi legăturile, să confesezi public și să folosești doar limbajul lor, e tiparul.",
     design: "Pentru a recunoaște: verifică dacă poți pleca și dacă poți auzi alte voci. Pentru a te apăra: păstrează o legătură în afara grupului.",

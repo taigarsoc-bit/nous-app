@@ -340,7 +340,7 @@ export const audit: { claim: string; id: string; verdict: string }[] = [
   {
     claim: "70% din studiile de creier sunt false",
     id: "protocol-fmri",
-    verdict: "Până la 70% fals-pozitive pe cluster, sub ipoteza nulă, nu 70% din lucrări. După corecție, extrapolarea a coborât spre circa 3.500 de analize de tipul acela.",
+    verdict: "Până la 70% fals-pozitive pe cluster, sub ipoteza nulă, nu 70% din lucrări. Corecția a scos cifra de 40.000. Nichols a estimat apoi circa 3.500 de lucrări cu pragul de cluster p = 0,01.",
   },
   {
     claim: "O lună fără Facebook îți repară mintea",

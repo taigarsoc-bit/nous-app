@@ -14,7 +14,7 @@ export const part2: Entry[] = [
     substrate:
       "Dorsomedial pentru scop, dorsolateral pentru obicei. Prefrontalul poate relua controlul doar înainte ca rutina să pornească.",
     evidence:
-      "La animale, antrenamentul lung face apăsarea levierului rezistentă la devalorizare. Wood și Neal: intenția prezice comportamentul nou, contextul îl prezice pe cel vechi.",
+      "La animale, antrenamentul lung face apăsarea levierului rezistentă la devalorizare. Ouellette și Wood, 1998: 64 de studii. La fapte zilnice sau săptămânale, în context stabil, comportamentul trecut a prezis viitorul cu beta 0,45, intenția cu 0,27. La fapte anuale, în context instabil, intenția a prezis cu 0,62, comportamentul trecut cu 0,12.",
     signature: "Te trezești la jumătatea gestului. Motivația a fost ocolită.",
     recognize: "Dacă schimbarea ține doar cât ești motivat, supraveghezi o rutină, nu ai schimbat un obicei.",
     design: "Leagă acțiunea nouă de un indiciu existent. Fă primul pas prea mic ca să ceară decizie. Ca să omori o rutină, schimbă contextul.",
@@ -22,6 +22,14 @@ export const part2: Entry[] = [
     limits: "Bucla indiciu-rutină-recompensă e utilă și incompletă. Nu orice repetiție devine obicei.",
     tags: ["obicei", "habit", "striatum", "indiciu", "rutina"],
     related: ["rpe", "intentii-implementare", "frictiune"],
+    protocols: [
+      {
+        cite: "Ouellette & Wood, Psychological Bulletin, 1998",
+        n: "64 de studii independente",
+        result: "În context stabil, comportamentul trecut beta 0,45, intenția 0,27. În context instabil, intenția 0,62, comportamentul trecut 0,12.",
+        status: "ține",
+      },
+    ],
   },
   {
     id: "prospect",
@@ -36,7 +44,7 @@ export const part2: Entry[] = [
     substrate:
       "Nu există un centru al prospectului. Referința e psihologică și se mută prin încadrare, fără să schimbi matematica. Striatul și prefrontalul medial poartă evaluarea relativă.",
     evidence:
-      "Problema asiatică a bolii, 1981: aceleași numere, rame diferite, preferințe inversate. Curba s-a replicat. Mărimea exactă variază cu miza.",
+      "Tversky și Kahneman, Science, 1981, problema bolii asiatice. Rama de vieți salvate, N = 152: 72% au ales salvarea sigură a 200. Rama de vieți pierdute, N = 155: 22% au ales moartea sigură a 400, 78% riscul. Aceleași numere, preferințe inversate.",
     signature: "Refuzi un schimb cu valoare așteptată pozitivă doar pentru că există o pierdere pe masă.",
     recognize: "Întreabă față de ce zero e măsurată disputa. Adesea zero-ul a fost mutat, nu faptele.",
     design: "Încadrează costul inacțiunii fără să minți cifrele. Spune ambele rame când decizia e a omului.",
@@ -58,7 +66,7 @@ export const part2: Entry[] = [
     substrate:
       "Prefrontalul face traducerea. Cuvintele emoționale modulează insula și amigdala înainte de calcul.",
     evidence:
-      "Tversky și Kahneman, 1981. Levin și colegii au separat rama de risc, rama de atribut și rama de scop. Efectele sunt mai tari când echivalența nu e vizibilă.",
+      "Tversky și Kahneman, Science, 1981. N = 152: 72% au ales programul sigur când rama era de vieți salvate. N = 155: 78% au ales riscul când rama era de vieți pierdute. Levin și colegii au separat rama de risc, rama de atribut și rama de scop. Efectele sunt mai tari când echivalența nu e vizibilă.",
     signature: "Două descrieri ale aceluiași obiect, alese diferit după verb.",
     recognize: "Rescrie propoziția cu semnul schimbat. Dacă preferința se răstoarnă, erai în ramă.",
     design: "Alege rama care face vizibil ce omul vrea să vadă la rece. Arată și cealaltă când miza e ireversibilă.",
@@ -80,7 +88,7 @@ export const part2: Entry[] = [
     substrate:
       "Pierderea potențială implică amigdala și insula. La unii pacienți cu leziuni amigdaliene, aversiunea de laborator scade. Nu e o singură pată.",
     evidence:
-      "Kahneman, Knetsch și Thaler, 1990, experimentul 5: 29 de cumpărători și 30 de vânzători. Mediana de vânzare a cănii a fost 5,75 dolari, mediana de cumpărare 2,25. S-au făcut 6 schimburi din 14,5 așteptate.",
+      "Kahneman, Knetsch și Thaler, 1990, experimentul 5: 59 de oameni, 29 de cumpărători și 30 de vânzători. Mediana de vânzare a cănii a fost 5,75 dolari, mediana de cumpărare 2,25. Mediile: 5,78 și 2,21. S-au făcut 6 schimburi din 14,5 așteptate.",
     signature: "Argumentele pentru statu-quo apar abia după ce proprietatea a fost simțită.",
     recognize: "Dacă singurul motiv să continui e că ai investit deja, e cost irecuperabil plus durerea de a închide contul.",
     design: "Lasă o ieșire ușoară. Ea reduce durerea anticipată și ajută decizia, nu doar vânzarea.",
@@ -102,7 +110,7 @@ export const part2: Entry[] = [
     substrate:
       "Ajustarea cere memorie de lucru. Sub încărcare, rămâi mai aproape de ancoră. Nu există un nucleu al ancorei.",
     evidence:
-      "Tversky și Kahneman, Science, 1974: medianele pentru procentul țărilor africane din ONU au fost 25 și 45, după ancorele 10 și 65. Textul demonstrației nu dă N. Klein și colab., Social Psychology, 2014: 36 de eșantioane, 6.344 de oameni în tot proiectul. Pe cele patru întrebări de ancorare, efectul ponderat a fost d = 2,42, 2,23, 1,79 și 1,17. Toate cele 36 de eșantioane au ieșit în direcția așteptată.",
+      "Tversky și Kahneman, Science, 1974: medianele pentru procentul țărilor africane din ONU au fost 25 și 45, după ancorele 10 și 65. Textul demonstrației nu dă N. La produsul 1×2×…×8, mediana a fost 512 în ordine crescătoare și 2.250 în ordine descrescătoare. Răspunsul corect e 40.320. Nici acolo textul nu dă N. Klein și colab., Social Psychology, 2014: 36 de eșantioane, 6.344 de oameni în tot proiectul. Pe cele patru întrebări de ancorare, efectul ponderat a fost d = 2,42, 2,23, 1,79 și 1,17. Toate cele 36 de eșantioane au ieșit în direcția așteptată.",
     signature: "Oferta de deschidere devine intervalul rezonabilului.",
     recognize: "Notează un interval propriu înainte să vezi cifra lor. Diferența e ancora.",
     design: "Orice număr pe care îl pui în lume va ancora. Alege-l pentru că e adevărat.",
@@ -157,7 +165,7 @@ export const part2: Entry[] = [
       },
       {
         cite: "Guess & Coppock, British Journal of Political Science, 2020",
-        n: "118 în condiția de dovezi amestecate: 50 susținători, 68 oponenți; 683 în studiul 3",
+        n: "118 în condiția de dovezi amestecate: 50 susținători, 68 oponenți; textul publicat spune 683 în studiul 3, iar tabelul 7 însumează 686",
         result:
           "Asimilarea părtinitoare s-a reprodus: susținătorii au găsit studiul pro mai bine făcut, diferență 3,24, și mai convingător, 4,10. Fără grup de control, polarizarea nu e demonstrată. Cu doze randomizate, oamenii s-au mutat în direcția dovezii.",
         status: "contestat",
@@ -177,7 +185,7 @@ export const part2: Entry[] = [
     substrate:
       "Hipocampul recuperează exemplare. Amigdala le face mai ușor de chemat data viitoare.",
     evidence:
-      "Tversky și Kahneman, 1973. Lichtenstein și colegii: morțile spectaculoase par mai frecvente decât cele banale, invers decât actele de deces.",
+      "Tversky și Kahneman, Cognitive Psychology, 1973, studiul 3: 152 de oameni. 105 au judecat prima poziție mai probabilă pentru majoritatea literelor K, L, N, R, V. 47 au judecat a treia. Mediana raportului estimat a fost 2:1 pentru fiecare literă, deși toate cinci sunt mai frecvente pe poziția a treia. Lichtenstein și colegii, 1978, experimentul 1: 51 de bărbați și 60 de femei, plus 77 de membre ale Ligii Alegătoarelor. Frecvențele mici au fost supraestimate, cele mari subestimate. Ebersole și colegii, Many Labs 3, 2016: pe 3.088 de oameni, 1.612 au favorizat primul loc, d = 0,09. Originalul fusese d = 0,82.",
     signature: "O anecdotă recentă bate un tabel. Cunosc pe cineva e trăit ca frecvență.",
     recognize: "Caută numitorul. De câte ori la mia de ocazii, nu în poveștile pe care le poți spune.",
     design: "Un risc real și invizibil are nevoie de imagine corectă și de cifră, împreună.",
@@ -222,7 +230,7 @@ export const part2: Entry[] = [
     substrate:
       "Conflictul seamănă cu semnalul din cingulat, urmat de o reevaluare care liniștește tensiunea. Harta pe creier e mai puțin solidă decât efectul comportamental.",
     evidence:
-      "Festinger și Carlsmith, 1959: 20 de oameni în fiecare condiție. Plăcerea sarcinii, de la −5 la +5, a fost −0,45 în control, +1,35 după un dolar și −0,05 după 20 de dolari. Brehm, 1956: 225 de studente înscrise. După o alegere grea, obiectul respins a scăzut cu 0,66. La cadou, nota nu s-a mișcat.",
+      "Festinger și Carlsmith, 1959: 71 de studenți, 11 scoși, 20 de oameni în fiecare condiție. Plăcerea sarcinii, de la −5 la +5, a fost −0,45 în control, +1,35 după un dolar și −0,05 după 20 de dolari. Brehm, 1956: 225 de studente înscrise. În celula de disonanță mare fără informație, N = 27, obiectul respins a scăzut cu 0,66. La cadou, N = 30, nota corectată a rămas 0,00; nota brută a coborât cu 0,40.",
     signature: "Entuziasmul pentru o decizie proastă crește exact după ce ieșirea s-a închis.",
     recognize: "Dacă lauda crește după ireversibilitate, s-a închis disonanța, nu s-a descoperit valoarea.",
     design: "Ține deciziile reversibile cât timp înveți. Reversibilitatea reduce nevoia de a te minți că ai ales perfect.",
@@ -244,7 +252,7 @@ export const part2: Entry[] = [
     substrate:
       "Reevaluarea recrutează prefrontalul, care modulează amigdala. Suprimarea e un efort de a nu arăta, cu cost autonom.",
     evidence:
-      "Aceeași imagine, instrucțiuni diferite, decenii de laborator Gross. Unde norma culturală cere față liniștită, suprimarea costă mai puțin social.",
+      "Gross, 1998: 127 de studenți au început, 7 au cerut oprirea filmului, 120 analizați, câte 40. Reevaluarea a scăzut dezgustul simțit față de vizionare, t(77) = 2,2. Suprimarea nu, t(78) = 0,8, și a urcat activarea simpatică. Unde norma culturală cere față liniștită, suprimarea costă mai puțin social.",
     signature: "Față calmă, corp treaz, iritare care iese în altă parte.",
     recognize: "Dacă singura unealtă e să nu se vadă, emoția decide pe dedesubt.",
     design: "Numeste emoția și scopul ei, apoi schimbă interpretarea sau situația.",
@@ -335,7 +343,7 @@ export const part2: Entry[] = [
     substrate:
       "Planul e prefrontal. Execuția legată de indiciu depinde mai puțin de memoria de lucru și mai mult de asocierea striată.",
     evidence:
-      "Meta-analizele lui Gollwitzer și Sheeran găsesc efecte medii și mari pe sănătate și învățare. Efectul cade când omul nu vrea scopul.",
+      "Gollwitzer și Sheeran, 2006: 94 de teste independente, 8.461 de participanți, d = 0,65, interval 0,60–0,70. Planul ajută un scop deja format. Nu creează scopul.",
     signature: "Nu m-am motivat. Am făcut-o când a venit momentul.",
     recognize: "Voi face mai mult nu are indiciu. Marți, la opt, o pagină are.",
     design: "Indiciu care chiar se întâmplă, răspuns sub două minute, obstacol scris dinainte.",
@@ -343,6 +351,14 @@ export const part2: Entry[] = [
     limits: "Nu înlocuiește resursele. Un plan perfect pe patru ore de somn rămâne o glumă.",
     tags: ["implementare", "gollwitzer", "plan", "scop", "obicei"],
     related: ["obicei", "control-executiv", "angajament-prealabil"],
+    protocols: [
+      {
+        cite: "Gollwitzer & Sheeran, Adv. Exp. Soc. Psychol., 2006",
+        n: "94 de teste, 8.461 de participanți",
+        result: "d = 0,65, interval 0,60–0,70, pe atingerea scopului. Efect mediu spre mare.",
+        status: "ține",
+      },
+    ],
   },
   {
     id: "atribuire",
@@ -357,7 +373,7 @@ export const part2: Entry[] = [
     substrate:
       "Mentalizarea folosește joncțiunea temporo-parietală și rețeaua implicită. Sub amenințare, simularea se scurtează și rămâne eticheta.",
     evidence:
-      "Jones și Harris, 1967: un eseu impus e tot atribuit parțial autorului. Efectul e real, mai modest decât legenda, și variază cultural.",
+      "Jones și Harris, 1967: un eseu impus e tot atribuit parțial autorului. Ross, Amabile și Steinmetz, 1977: 18 perechi de bărbați și 18 de femei. În condiția experimentală, concurentul s-a notat 41,3 și l-a notat pe cel care punea întrebările 66,8. Cel care întreba s-a notat 53,5 și l-a notat pe concurent 50,6. Efectul e real, mai modest decât legenda, și variază cultural.",
     signature: "O propoziție despre caracter unde încăpea una despre presiune.",
     recognize: "Întreabă în ce situație ar face și un om ca mine același lucru. A explica nu înseamnă a ierta.",
     design: "Schimbă indiciile, norma, oboseala, frica. Dacă fapta se schimbă, cauza era în câmp.",
@@ -366,6 +382,12 @@ export const part2: Entry[] = [
     tags: ["atribuire", "ross", "situatie", "caracter"],
     related: ["identitate-sociala", "sine-narativ", "spectator"],
     protocols: [
+      {
+        cite: "Ross, Amabile & Steinmetz, JPSP, 1977, experimentul 1",
+        n: "18 perechi de bărbați și 18 de femei; în condiția experimentală, 24 pe rol",
+        result: "După joc, concurentul s-a notat 41,3 și l-a notat pe cel care întreba 66,8. Cel care întreba s-a notat 53,5 și l-a notat pe concurent 50,6. În control, concurentul l-a notat pe cel care întreba 50,3.",
+        status: "ține",
+      },
       {
         cite: "Jones & Harris, JESP, 1967, experimentul 1",
         n: "51: 36 bărbați și 15 femei",
@@ -377,7 +399,7 @@ export const part2: Entry[] = [
         cite: "Klein et al., Many Labs 2, Advances in Methods and Practices in Psychological Science, 2018",
         n: "7.197",
         result:
-          "Eseul pro atribuit a fost citit ca atitudine 10,98, eseul contra 4,45, d = 1,82, interval 1,76–1,87. În eșantionul american al studiului țintă, d = 1,75. La japonezi, d = 0,53, p = 0,069.",
+          "Eseul pro atribuit a fost citit ca atitudine 10,98, eseul contra 4,45, d = 1,82, interval 1,76–1,87. Articolul publicat dă, pentru studiul țintă, d = 2,47 la americani (10,82 față de 3,30) și d = 0,74 la japonezi (9,27 față de 7,02), p = 0,069.",
         status: "ține",
       },
     ],

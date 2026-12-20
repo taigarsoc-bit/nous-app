@@ -153,7 +153,7 @@ export const batchMemory: Entry[] = [
     substrate:
       "Nu e un eșantion. Sunt 163 de teste duble, pe el, în 1879–80. Seriile aveau 13 silabe, de regulă opt serii pe test, iar 38 de teste de la 11–12 aveau șase serii.",
     evidence:
-      "Memory: A Contribution to Experimental Psychology, 1885/1913, capitolul despre retenție. 163 de teste duble. Intervale: circa o treime de oră, 1 oră, 9 ore, o zi, două zile, șase zile, 31 de zile. Tabelul rezumat: după 0,33 ore, economie 58,2%, uitat 41,8%, P.E.m = 1. După 1 oră: 44,2% și 55,8%. După 8,8 ore: 35,8% și 64,2%. După 24 de ore: 33,7% și 66,3%, P.E.m = 1,2. După 48 de ore: 27,8% și 72,2%. După 6 × 24 de ore: 25,4% și 74,6%. După 31 × 24 de ore: 21,1% și 78,9%, P.E.m = 0,8. Testele pe interval: 12 la 19 minute, 16 la 63 de minute, 12 la 525 de minute, 26 la o zi, 26 la două zile, 26 la șase zile, 45 la 31 de zile. Control: serii de 10 silabe, 18 minute, economie 56%. Șapte teste din 1883–84, serii de 12 silabe, 24 de ore, economie 33,4%.",
+      "Memory: A Contribution to Experimental Psychology, 1885/1913, capitolul despre retenție. 163 de teste duble. Intervale: circa o treime de oră, 1 oră, 9 ore, o zi, două zile, șase zile, 31 de zile. Tabelul rezumat: după 0,33 ore, economie 58,2%, uitat 41,8%, P.E.m = 1. După 1 oră: 44,2% și 55,8%. După 8,8 ore: 35,8% și 64,2%. După 24 de ore: 33,7% și 66,3%, P.E.m = 1,2. După 48 de ore: 27,8% și 72,2%. După 6 × 24 de ore: 25,4% și 74,6%. După 31 × 24 de ore: 21,1% și 78,9%, P.E.m = 0,8. Testele pe interval: 12 la 19 minute, 16 la 63 de minute, 12 la 525 de minute, 26 la o zi, 26 la două zile, 26 la șase zile, 45 la 31 de zile. Control: serii de 10 silabe, 18 minute, economie 56%. Șapte teste din 1883–84, câte nouă serii de 12 silabe, 24 de ore, economie 33,4%.",
     signature: "Curba desenată ca procent de oameni care uită. Raportul lui măsoară timp economisit, pe un singur om.",
     recognize: "Dacă cifra e „uităm 70%”, întreabă dacă e economia lui de reînvățare sau un procent de persoane.",
     design: "Pentru material nou, așteaptă o cădere rapidă în prima oră și o cădere lentă după o zi. Nu transforma 21,1% într-o normă de clasă.",
@@ -184,19 +184,19 @@ export const batchMemory: Entry[] = [
     title: "Din 180 de copii, 55 n-aveau nicio conservare",
     kicker: "Piaget & Inhelder, 1941",
     summary:
-      "Pe 180 de copii de patru până la zece ani, din Geneva, Lausanne și Neuchâtel, 55 n-aveau nicio noțiune de conservare. 67 admiteau materia, fără greutate și fără volum. 38 admiteau materia și greutatea, fără volum. O douăzecime admiteau materia, greutatea și volumul.",
+      "Pe 180 de copii de patru până la zece ani, din Geneva, Lausanne și Neuchâtel, 55 n-aveau nicio noțiune de conservare. 67 admiteau materia, fără greutate și fără volum. 38 admiteau materia și greutatea, fără volum. Circa douăzeci, „une vingtaine”, admiteau materia, greutatea și volumul.",
     mechanism:
       "Se dau două bile de lut, egale. Una e alungită, turtită sau tăiată. Copilul spune dacă materia, greutatea și volumul au rămas aceleași. Autorii văd o ordine: întâi materia, apoi greutatea, apoi volumul. Greutatea, scriu ei, apare în medie spre zece-unsprezece ani. Volumul, spre unsprezece-doisprezece.",
     substrate:
       "Nu e un scaner și nu e un test de memorie. Este un interviu clinic, cu justificarea copilului. Lutul deformat nu e o măsură de inteligență.",
     evidence:
-      "Le développement des quantités chez l’enfant, 1941, capitolul despre bila de lut. 180 de copii, 4–10 ani, trei orașe. 55 fără conservare. 67 cu materia, fără greutate și fără volum. 38 cu materia și greutatea, fără volum. O douăzecime cu toate trei. Articolul din 1939, Piaget și Szeminska, despre lichid turnat dintr-un pahar în altul, descrie trei stadii și exemple nominale. Textul citit aici nu dă un N pentru acel articol.",
+      "Le développement des quantités chez l’enfant, 1941, capitolul despre bila de lut. 180 de copii, 4–10 ani, trei orașe. 55 fără conservare. 67 cu materia, fără greutate și fără volum. 38 cu materia și greutatea, fără volum. Circa douăzeci, „une vingtaine”, cu toate trei. Articolul din 1939, Piaget și Szeminska, despre lichid turnat dintr-un pahar în altul, descrie trei stadii și exemple nominale. Textul citit aici nu dă un N pentru acel articol.",
     signature: "„S-a turtit, deci e mai puțină plastilină.” Copilul judecă după forma pe care o vede.",
     recognize: "Dacă egalitatea se rupe când forma se schimbă, întreabă ce cantitate judecă: materia, greutatea sau volumul.",
     design: "Cere justificarea, nu doar da sau nu. Identitatea („n-am luat nimic”) și reversibilitatea („dacă o fac iar bilă”) sunt argumentele pe care le notează autorii la stadiul de trecere.",
     refuse: "Nu clasa un copil după un singur pahar sau o singură bilă, și nu transforma interviul într-o notă.",
     limits:
-      "180 e un număr de copii examinați, fără test statistic în fragmentul citit. „O douăzecime” e formularea autorilor. Vârstele de 10–11 și 11–12 sunt medii spuse de ei. Articolul din 1939, în textul citit aici, nu raportează câți copii au fost văzuți.",
+      "180 e un număr de copii examinați, fără test statistic în fragmentul citit. „Une vingtaine”, circa douăzeci, e formularea autorilor. Vârstele de 10–11 și 11–12 sunt medii spuse de ei. Articolul din 1939, în textul citit aici, nu raportează câți copii au fost văzuți.",
     tags: ["piaget", "inhelder", "conservare", "lut", "1941", "cantitate"],
     related: ["confirmare", "dezvoltare-adolescent", "protocol-dunning"],
     protocols: [
@@ -204,7 +204,7 @@ export const batchMemory: Entry[] = [
         cite: "Piaget & Inhelder, 1941, bila de lut",
         n: "180 de copii, 4–10 ani, Geneva, Lausanne, Neuchâtel",
         result:
-          "55 fără conservare. 67 cu materia, fără greutate și volum. 38 cu materia și greutatea, fără volum. O douăzecime cu toate trei.",
+          "55 fără conservare. 67 cu materia, fără greutate și volum. 38 cu materia și greutatea, fără volum. Circa douăzeci cu toate trei.",
         status: "ține",
       },
       {

@@ -55,20 +55,26 @@ export const part14: Entry[] = [
     substrate:
       "Nu e striatul de recompensă. Este o regulă socială învățată: cine cedează, primește o cedare. Se rupe când concesia pare o tactică.",
     evidence:
-      "Journal of Personality and Social Psychology, 1975, 31:206–215. Experimentul 1, 72 de oameni pe aleile universității. Doi ani de voluntariat la centrul de detenție: nimeni nu a acceptat. Apoi două ore la zoo: 50% în condiția refuz-apoi-moderare, 16,7% când zoo era singura cerere.",
+      "Journal of Personality and Social Psychology, 1975, 31:206–215. Experimentul 1, 72 de oameni pe aleile universității, câte 24 pe condiție. Nimeni nu a acceptat cei doi ani de voluntariat. Apoi două ore la zoo: 50% după refuz, 25% când cererea mare fusese doar descrisă, 16,7% când zoo era singura cerere. O’Keefe și Hale, 1998: 88 de perechi de cereri, 7.780 de oameni, r mediu 0,097, interval 0,049–0,144.",
     signature: "A doua cerere pare rezonabilă doar pentru că prima a fost imposibilă.",
     recognize: "Dacă prețul „redus” vine imediat după un nu, compară-l cu prețul spus de la început, nu cu absurdul.",
     design: "O concesie reală se spune ca atare, cu ambele cereri vizibile, și fără să depindă de rușinea refuzului.",
     refuse: "Nu urca intenționat prima cerere ca să faci a doua să pară un cadou.",
     limits:
-      "50% și 16,7% sunt experimentul 1, studenți pe alee, nu o lege a oricărui preț. Meta-analizele găsesc un efect real și mai mic decât posterul. Fără refuz, fără același solicitant, efectul nu e același.",
+      "50%, 25% și 16,7% sunt experimentul 1, oameni pe alee, nu o lege a oricărui preț. Pe 88 de perechi, efectul mediu e r = 0,097. Fără refuz, fără același solicitant, efectul nu e același.",
     tags: ["cialdini", "concesie", "zoo", "refuz", "usa", "reciproc", "door", "face"],
     related: ["reciprocitate", "usa-in-usa", "scarcitate"],
     protocols: [
       {
         cite: "Cialdini, Vincent, Lewis, Catalan, Wheeler & Darby, JPSP, 1975, exp. 1",
-        n: "72 de oameni; nimeni nu a acceptat cererea de doi ani",
-        result: "Zoo după refuz: 50%. Zoo singură: 16,7%.",
+        n: "72 de oameni, câte 24 pe condiție; nimeni nu a acceptat cererea de doi ani",
+        result: "Zoo după refuz: 50%. Zoo după ce cererea mare fusese doar descrisă: 25%. Zoo singură: 16,7%.",
+        status: "ține",
+      },
+      {
+        cite: "O’Keefe & Hale, Annals of the International Communication Association, 1998",
+        n: "88 de perechi de cereri, 7.780 de participanți",
+        result: "Media ponderată cu efecte aleatoare a fost r = 0,097, interval de 95% între 0,049 și 0,144.",
         status: "ține",
       },
     ],
@@ -77,7 +83,7 @@ export const part14: Entry[] = [
     id: "minge-joasa",
     node: "pfc",
     title: "Mingea joasă",
-    kicker: "Cialdini, Cacioppo, Bassett & Miller, 1978",
+    kicker: "Cialdini, Bassett, Cacioppo & Miller, 1978",
     summary:
       "Da-ul se ia pe o ofertă bună. Costul adevărat apare după. Oamenii rămân mai des decât dacă li s-ar fi spus costul de la început.",
     mechanism:
@@ -85,7 +91,7 @@ export const part14: Entry[] = [
     substrate:
       "Consistență și cost de ieșire, nu o nouă dorință. Prefrontalul recalculează prost după ce actul public a fost făcut.",
     evidence:
-      "Cialdini, Cacioppo, Bassett și Miller, JPSP, 1978, experimentul 1: 63 de studenți. Au venit la 7 dimineața 53% (18 din 34) după mingea joasă și 24% (7 din 29) când ora fusese spusă de la început. Acordul verbal a fost 56% față de 31%.",
+      "Cialdini, Bassett, Cacioppo și Miller, JPSP, 1978, experimentul 1: 63 de studenți. Au venit la 7 dimineața 53% (18 din 34) după mingea joasă și 24% (7 din 29) când ora fusese spusă de la început. Acordul verbal a fost 56% față de 31%.",
     signature: "„Am zis deja da” ține loc de recalcul.",
     recognize: "Dacă detaliul care doare vine după acord, oprește-te și judecă oferta întreagă ca și cum ai auzi-o prima dată.",
     design: "Costul, ora, taxa și consecința stau în prima propoziție. Un da pe o ofertă incompletă nu e un contract curat.",
@@ -96,7 +102,7 @@ export const part14: Entry[] = [
     related: ["usa-in-usa", "consistenta", "frictiune"],
     protocols: [
       {
-        cite: "Cialdini, Cacioppo, Bassett & Miller, JPSP, 1978",
+        cite: "Cialdini, Bassett, Cacioppo & Miller, JPSP, 1978",
         n: "63 de studenți; 34 în mingea joasă, 29 în control",
         result: "Au venit la 7 dimineața 53% (18 din 34) după ce ora a fost spusă abia după acord, și 24% (7 din 29) când ora era cunoscută de la început. Acordul verbal: 56% față de 31%.",
         status: "ține",
@@ -239,7 +245,7 @@ export const part14: Entry[] = [
     substrate:
       "Este o comparație socială despre vulnerabilitate, nu o măsură de cât de mult te-a mișcat mesajul de fapt. Cei doi lucruri se despart.",
     evidence:
-      "Davison, Public Opinion Quarterly, 1983: primul sondaj, 33 de studenți. Influența estimată asupra newyorkezilor a avut media 3,4, asupra lor 2,26, pe o scală de la 0 la 7. 48% au văzut un efect mai mare asupra altora, 6% asupra lor. Autorul le-a numit încercări mici, informale.",
+      "Davison, Public Opinion Quarterly, 1983: primul sondaj, 33 de studenți la master, la un curs de comunicare. Influența estimată asupra newyorkezilor a avut media 3,4, asupra lor 2,26, pe o scală de la 0 la 7. 48% au văzut un efect mai mare asupra altora, 6% asupra lor. Autorul le-a numit încercări mici, informale.",
     signature: "„Pe mine nu mă prinde, dar lumea o să cadă.”",
     recognize: "Dacă sfatul tău pentru alții e mai dur decât regula pe care ți-o impui ție, ești în a treia persoană.",
     design: "Măsoară efectul pe tine și pe un grup numit, cu aceeași întrebare. Nu legifera din estimarea despre „oameni”.",
@@ -251,7 +257,7 @@ export const part14: Entry[] = [
     protocols: [
       {
         cite: "Davison, Public Opinion Quarterly, 1983",
-        n: "33 de studenți în primul sondaj; alte trei grupuri de circa 25",
+        n: "33 de studenți la master în primul sondaj; 25 de studenți la master în al doilea; 25 de adulți în al treilea; al patrulea grup fără N scris",
         result: "Media pentru efectul asupra altora a fost 3,4, pentru efectul asupra lor 2,26. 48% au văzut mai mult efect asupra altora, 6% asupra lor. Eșantioanele sunt mici și informale.",
         status: "mic",
       },

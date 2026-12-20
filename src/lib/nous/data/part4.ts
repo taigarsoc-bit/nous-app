@@ -80,7 +80,7 @@ export const part4: Entry[] = [
     substrate:
       "În incertitudine, comportamentul celor similari e un semnal ieftin. E conformitate informațională, nu un defect de caracter. Sub identitate amenințată, norma grupului propriu bate expertul.",
     evidence:
-      "Prosoapele de hotel, comparația cu vecinii la energie. Efectele se pot inversa dacă arăți, din greșeală, că nedoritul e popular.",
+      "Goldstein, Cialdini și Griskevicius, 2008: norma descriptivă a dus reutilizarea prosopului la 44,1%, față de 35,1% la apelul de mediu, pe 433 de ocazii. Cialdini și colegii, Social Influence, 2006: 2.655 de vizitatori în Petrified Forest. Din bucățile marcate, furtul a fost 7,92% la mesajul „mulți au luat lemn” și 1,67% la „te rog, nu lua”. Testul e pe 1.140 de bucăți. Injonctivul pozitiv e tipărit 5,33% într-un loc și 5,53% în altul. Descriptivul pozitiv: 5,00%. Diferența 7,92 față de 5,00 nu a fost semnificativă, p = 0,166. Efectul se poate inversa dacă arăți că nedoritul e popular.",
     signature: "Comportamentul se schimbă fără discurs, imediat ce omul află ce fac vecinii lui reali.",
     recognize: "Dacă un mesaj spune că un rău e epidemic, verifică dacă nu tocmai l-a făcut normal.",
     design: "Spune norma descriptivă doar când binele e deja majoritar sau în creștere. Altfel arată dezaprobarea și pe cei care deja fac binele.",
@@ -124,7 +124,7 @@ export const part4: Entry[] = [
     substrate:
       "Alarma de rată e saliență: amigdală, insulă, wanting striat. Sub presiune de timp se adaugă ancora și dovada socială.",
     evidence:
-      "Worchel, Lee și Adewole, 1975: 146 de studente, 134 analizate. Pe scala unde 1 e plăcerea maximă, prăjiturile rare din cerere au avut media 2,25, cele din accident 3,27, cele neschimbate 4,08. Interdicțiile și cronometrul sunt alte dosare.",
+      "Worchel, Lee și Adewole, 1975: 146 de studente, 12 scoase, 134 analizate. Pe scala unde 1 e plăcerea maximă, la participare mare, prăjiturile rare din cerere au avut media 2,25, cele din accident 3,27, cele neschimbate 4,08. La participare mică: 3,00, 3,75 și 4,40. Interdicțiile și cronometrul sunt alte dosare.",
     signature: "Grabă în corp înainte de calcul. După cumpărare, obiectul redevine banal.",
     recognize: "Dacă urgența a apărut odată cu cronometrul, întreabă dacă peste o săptămână lucrul mai există.",
     design: "Termenele reale se spun o dată, cinstit, împreună cu ce se întâmplă dacă omul așteaptă.",
