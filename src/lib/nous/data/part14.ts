@@ -215,7 +215,7 @@ export const part14: Entry[] = [
     refuse: "Nu compun o cameră care să împingă un grup mai departe într-o tabără.",
     limits:
       "Nu orice ședință polarizează. Un grup fără înclinație inițială nu are unde să alunece. Efectul nu este radicalizarea automată a internetului. Acolo se adaugă selecția publicului.",
-    tags: ["polarizare", "moscovici", "grup", "discutie", "isenberg"],
+    tags: ["polarizare", "moscovici", "zavalloni", "grup", "discutie", "isenberg"],
     related: ["identitate-sociala", "gandire-grup", "camera-ecou"],
     protocols: [
       {

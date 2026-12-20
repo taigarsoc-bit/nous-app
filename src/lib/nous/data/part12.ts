@@ -86,7 +86,7 @@ export const part12: Entry[] = [
     design: "Pentru o informație adevărată care trebuie să circule: fă-o specifică și surprinzătoare fără să o falsifici. Apoi arată sursa.",
     refuse: "Nu fabrica noutate sau frică ca să bați adevărul. Viteza nu e o licență.",
     limits: "Date de pe Twitter, 2006–2017. Nu e o lege a tuturor platformelor. «De 6 ori» e pentru a ajunge la 1.500 de oameni, nu pentru orice metrică.",
-    tags: ["vosoughi", "stiri false", "twitter", "cascada", "noutate"],
+    tags: ["vosoughi", "roy", "aral", "stiri false", "twitter", "cascada", "noutate"],
     related: ["negativitate", "cascada-informationala", "inoculare"],
   },
   {

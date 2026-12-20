@@ -130,7 +130,7 @@ export const part1: Entry[] = [
     design: "Pentru o teamă învățată, expunerea ca extincție e mai cinstită decât promisiunea că ștergi trecutul.",
     refuse: "Nu promite nimănui rescrierea unei amintiri la comandă.",
     limits: "Granița dintre reconsolidare și extincție e încă disputată.",
-    tags: ["reconsolidare", "memorie", "extinctie", "nader"],
+    tags: ["reconsolidare", "memorie", "extinctie", "nader", "schafe"],
     related: ["memorie-context", "memorie-falsa", "salienta"],
   },
   {
@@ -152,7 +152,7 @@ export const part1: Entry[] = [
     design: "Leagă o recompensă previzibilă de un efort real. Una întâmplătoare învață compulsiunea.",
     refuse: "Nu proiecta recompense variabile ca să ții oamenii agățați de un click gol.",
     limits: "Dopamina face și mișcare, și efort, și saliență. Nu e nici fericire, nici doar o formulă.",
-    tags: ["dopamina", "recompensa", "striatum", "rpe", "schultz"],
+    tags: ["dopamina", "recompensa", "striatum", "rpe", "schultz", "dayan", "montague"],
     related: ["wanting-liking", "obicei", "frictiune"],
   },
   {
@@ -174,7 +174,7 @@ export const part1: Entry[] = [
     design: "Taie indiciul, nu doar obiectul. Înlocuiește ritualul.",
     refuse: "Nu aprinde indicii de craving și apoi vinde calmantul.",
     limits: "Nu orice dorință intensă e dependență. Despărțirea e semnalul, nu intensitatea.",
-    tags: ["wanting", "liking", "berridge", "craving", "dependenta", "dopamina"],
+    tags: ["wanting", "liking", "berridge", "robinson", "craving", "dependenta", "dopamina"],
     related: ["rpe", "obicei", "salienta"],
   },
   {

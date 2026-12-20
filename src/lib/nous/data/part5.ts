@@ -130,7 +130,7 @@ export const part5: Entry[] = [
     design: "Arată când nu mai e nimic nou. Un gol cinstit stinge mai repede decât un gol care poate fi premiu.",
     refuse: "Nu ascunde golul ca să vinzi încă o tragere.",
     limits: "Nu e identic cu dependența de joc. Multe trageri sunt și sociale, și informative. Programul e o componentă, nu tot diagnosticul.",
-    tags: ["variabil", "slot", "extinctie", "like", "loot", "dopamina", "wanting"],
+    tags: ["variabil", "slot", "extinctie", "like", "loot", "dopamina", "wanting", "ferster"],
     related: ["conditionare-operanta", "rpe", "wanting-liking", "incertitudine-mesaj"],
   },
   {

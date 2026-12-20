@@ -238,7 +238,7 @@ export const part7: Entry[] = [
     design: "Legitimitatea se retrage când scopul e spus pe șleau și când cineva refuză vizibil.",
     refuse: "Nu urca pe o scară de 15 de volți, cu victima abstractă și cu lauda pentru cine nu întreabă.",
     limits: "Followership-ul angajat este o reinterpretare puternică, nu un consens care șterge rezultatul. 65% din acea cameră s-a întâmplat.",
-    tags: ["milgram", "65", "450", "haslam", "reicher", "obedienta"],
+    tags: ["milgram", "65", "450", "haslam", "loughnan", "reicher", "obedienta"],
     related: ["obedienta", "protocol-stanford", "autoritate"],
     protocols: [
       {
@@ -448,7 +448,7 @@ export const part7: Entry[] = [
     design: "Predă mecanismul care a rămas: specializare locală, nu personalitate de emisferă. Atenție și somn, nu Mozart.",
     refuse: "Nu clasifica oameni în stiluri, emisfere sau creiere reptiliene ca să le vinzi o metodă.",
     limits: "Un efect mort nu înseamnă că domeniul e gol. Înseamnă că forma aceea a murit. Unele versiuni slabe, subiective, ale posturii încă se discută. Hormonii, nu.",
-    tags: ["mit", "mozart", "stiluri", "triun", "emisfera", "putere", "10"],
+    tags: ["mit", "mozart", "stiluri", "triun", "emisfera", "putere", "10", "ranehill"],
     related: ["protocol-ego", "protocol-lally", "sisteme-duale"],
     protocols: [
       {
@@ -559,7 +559,7 @@ export const part7: Entry[] = [
     design: "Încetinește distribuirea la prima vedere. Pune sursa lângă propoziție, nu după ce fluența s-a instalat.",
     refuse: "Nu fabrica noutate ca să câștigi cursa pe care datele o descriu.",
     limits: "O platformă, o perioadă, un mod de a eticheta adevărul. Nu spune că orice lucru repetat e fals. Spune că falsul are un avantaj de viteză.",
-    tags: ["vosoughi", "fals", "70", "cascade", "noutate", "twitter"],
+    tags: ["vosoughi", "roy", "aral", "fals", "70", "cascade", "noutate", "twitter"],
     related: ["adevar-iluzoriu", "disponibilitate", "influenta-continua", "protocol-brady"],
     protocols: [
       {
@@ -652,7 +652,7 @@ export const part7: Entry[] = [
     design: "Fă recompensa previzibilă dacă vrei să stingi urmărirea. Surpriza este motorul, nu conținutul.",
     refuse: "Nu proiecta surpriză pe o recompensă care nu mai place, și nu numi asta fericire.",
     limits: "Dopamina face și alte lucruri: mișcare, saliență, învățare. A reduce totul la RPE este tot un manual. Este însă manualul bun, nu cel cu rezervorul de plăcere.",
-    tags: ["schultz", "berridge", "rpe", "wanting", "liking", "dopamina", "1997"],
+    tags: ["schultz", "dayan", "montague", "berridge", "rpe", "wanting", "liking", "dopamina", "1997"],
     related: ["rpe", "wanting-liking", "recompensa-variabila", "dependenta-dezbatere"],
     protocols: [
       {

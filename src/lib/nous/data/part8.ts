@@ -231,7 +231,7 @@ export const part8: Entry[] = [
     refuse: "Nu face din continuat drumul fără gest.",
     limits:
       "Nu cita un procent de sesiune. Nu există în dosarul ăsta. Mecanismul e o ipoteză legată de două literaturi, nu un efect de clip.",
-    tags: ["inca", "scufundat", "sunk", "arkes", "hiperbola", "sesiune"],
+    tags: ["inca", "scufundat", "sunk", "arkes", "blumer", "ainslie", "hiperbola", "sesiune"],
     related: ["aproape-ratat", "scroll-infinit", "protocol-libet"],
     protocols: [
       {

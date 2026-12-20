@@ -1194,6 +1194,60 @@ const conceptEntry: Record<string, string> = {
   jam: "protocol-optiuni",
   gemuri: "protocol-optiuni",
   gemurile: "protocol-optiuni",
+  prezuasiune: "presuasiune",
+  echo: "camera-ecou",
+  "echo chamber": "camera-ecou",
+  "opt out": "arhitectura-alegerii",
+  "opt-out": "arhitectura-alegerii",
+  donare: "arhitectura-alegerii",
+  "donarea de organe": "arhitectura-alegerii",
+  organe: "arhitectura-alegerii",
+  replication: "protocol-replicare",
+  "36%": "protocol-replicare",
+  "36 la suta": "protocol-replicare",
+  "65 la suta": "protocol-milgram",
+  "65%": "protocol-milgram",
+  towel: "protocol-prosop",
+  mug: "aversiune-pierdere",
+  inzestrare: "aversiune-pierdere",
+  inzestrarea: "aversiune-pierdere",
+  "efectul de inzestrare": "aversiune-pierdere",
+  prison: "protocol-stanford",
+  "loss aversion": "aversiune-pierdere",
+  "cognitive dissonance": "disonanta",
+  reactance: "reactanta",
+  conformity: "conformitate",
+  obedience: "obedienta",
+  inoculation: "inoculare",
+  amygdala: "deturnare-amigdala",
+  hippocampus: "memorie-context",
+  "prediction error": "rpe",
+  "variable reward": "recompensa-variabila",
+  negativity: "negativitate",
+  salience: "salienta",
+  availability: "disponibilitate",
+  commitment: "consistenta",
+  consistency: "consistenta",
+  authority: "autoritate",
+  unity: "unitate",
+  misinformation: "protocol-acuratete",
+  dezinformarea: "protocol-acuratete",
+  debunking: "influenta-continua",
+  bumerang: "protocol-backfire",
+  "efectul de bumerang": "protocol-backfire",
+  "four card": "protocol-wason",
+  "patru carti": "protocol-wason",
+  "bad news game": "prebunking",
+  sapte: "principii-cialdini",
+  "sapte scurtaturi": "principii-cialdini",
+  epuizare: "protocol-ego",
+  epuizarea: "protocol-ego",
+  pix: "protocol-zambet",
+  pixul: "protocol-zambet",
+  "21 de zile": "protocol-lally",
+  golul: "gol-curiozitate",
+  "gol de curiozitate": "gol-curiozitate",
+  "golul de curiozitate": "gol-curiozitate",
 };
 
 const commonShort = new Set(["dar", "din", "gol", "gri", "lot", "ora", "ore", "joc", "noi", "ton", "mit", "rol", "usa", "zoo", "pix", "fan"]);
@@ -1262,6 +1316,11 @@ function topicSiblings(topic: string): Entry[] {
   }
   if (topic === "dopamina") {
     return ["rpe", "wanting-liking", "protocol-rpe", "recompensa-variabila"]
+      .map((id) => entryById.get(id))
+      .filter((entry): entry is Entry => Boolean(entry));
+  }
+  if (topic === "sleep") {
+    return ["somn-deplasare", "protocol-somn-amigdala"]
       .map((id) => entryById.get(id))
       .filter((entry): entry is Entry => Boolean(entry));
   }

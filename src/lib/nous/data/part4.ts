@@ -130,7 +130,7 @@ export const part4: Entry[] = [
     design: "Termenele reale se spun o dată, cinstit, împreună cu ce se întâmplă dacă omul așteaptă.",
     refuse: "Nu inventa stocuri, nu reseta cronometre, nu simula cozi.",
     limits: "Unele lucruri chiar sunt rare. A trata orice termen ca înșelăciune te lasă fără acțiune când fereastra se închide.",
-    tags: ["scarcitate", "scaritate", "reactanta", "urgenta", "cialdini", "pierdere"],
+    tags: ["scarcitate", "scaritate", "reactanta", "urgenta", "cialdini", "pierdere", "worchel"],
     related: ["aversiune-pierdere", "wanting-liking", "inoculare"],
   },
   {

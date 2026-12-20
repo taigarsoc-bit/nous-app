@@ -130,7 +130,7 @@ export const part6: Entry[] = [
     design: "O doză de opus cu oțel, nu cu paie: cel mai bun argument al celeilalte părți, nu caricatura. Algoritmi care nu optimizează doar timpul petrecut în acord.",
     refuse: "Nu livra doar confirmarea și spune că utilizatorul a ales liber dintre lucruri deja triate.",
     limits: "Unele consensuri sunt corecte. A căuta opusul la nesfârșit e și el un viciu. Camera de ecou e o înclinație, nu o închisoare sigură.",
-    tags: ["ecou", "bula", "filtru", "confirmare", "pariser", "nyhan", "polarizare", "bakshy", "guess", "bubble"],
+    tags: ["ecou", "bula", "filtru", "confirmare", "pariser", "nyhan", "polarizare", "bakshy", "messing", "adamic", "guess", "bubble"],
     related: ["confirmare", "ratiune-identitara", "meniu-algoritmic", "adevar-iluzoriu"],
   },
   {
@@ -240,7 +240,7 @@ export const part6: Entry[] = [
     design: "Oferă controlul: ore alese de om, nu un lacăt străin. Explică limita. Lasă o libertate vizibilă lângă restricție.",
     refuse: "Nu interzice ca să creezi dorință. Nu folosi reactanța ca pe un condiment de marketing.",
     limits: "Copiii și unele dependențe au nevoie de limite care nu sunt negociate în clipa impulsului. Reactanța nu anulează regula. Spune cum să n-o transformi într-un magnet.",
-    tags: ["reactanta", "brehm", "interdictie", "libertate", "rebeliune", "blocare", "1966"],
+    tags: ["reactanta", "brehm", "cole", "interdictie", "libertate", "rebeliune", "blocare", "1966"],
     related: ["frictiune", "aparare-feed", "disonanta", "control-executiv"],
   },
   {

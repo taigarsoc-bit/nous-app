@@ -13,6 +13,7 @@ export function Caiet({ ready }: { go: (next: NousSearch) => void; ready: boolea
   const [body, setBody] = useState("");
   const [noted, setNoted] = useState(false);
   const [pending, setPending] = useState("");
+  const [dropping, setDropping] = useState("");
 
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-4">
@@ -58,23 +59,61 @@ export function Caiet({ ready }: { go: (next: NousSearch) => void; ready: boolea
               const entry = getEntry(id);
               if (!entry) {
                 return (
-                  <div key={id} className="flex items-center gap-2 rounded-lg border border-line px-3">
-                    <p className="flex min-h-11 flex-1 items-center text-sm text-muted">Fișa nu mai e în atlas.</p>
-                    <Btn variant="quiet" onClick={() => toggleSaved(id)}>
-                      Scoate
-                    </Btn>
+                  <div key={id} className="flex flex-col gap-2 rounded-lg border border-line px-3 py-2">
+                    <p className="flex min-h-11 items-center text-sm text-muted">Fișa nu mai e în atlas.</p>
+                    <div className="flex flex-wrap gap-2">
+                      {dropping === id ? (
+                        <>
+                          <Btn
+                            variant="quiet"
+                            onClick={() => {
+                              toggleSaved(id);
+                              setDropping("");
+                            }}
+                          >
+                            Da, scoate
+                          </Btn>
+                          <Btn variant="quiet" onClick={() => setDropping("")}>
+                            Păstrează
+                          </Btn>
+                        </>
+                      ) : (
+                        <Btn variant="quiet" onClick={() => setDropping(id)}>
+                          Scoate
+                        </Btn>
+                      )}
+                    </div>
                   </div>
                 );
               }
               return (
-                <div key={id} className="flex items-center gap-2 rounded-lg border border-line px-3">
-                  <a href={`?view=caiet&id=${id}`} className="flex min-h-11 flex-1 flex-col justify-center py-2 text-left">
+                <div key={id} className="flex flex-col gap-2 rounded-lg border border-line px-3 py-2">
+                  <a href={`?view=caiet&id=${id}`} className="flex min-h-11 flex-col justify-center text-left">
                     <span className="text-sm">{entry.title}</span>
                     <span className="text-xs text-subtle">{entry.kicker}</span>
                   </a>
-                  <Btn variant="quiet" onClick={() => toggleSaved(id)}>
-                    Scoate
-                  </Btn>
+                  <div className="flex flex-wrap gap-2">
+                    {dropping === id ? (
+                      <>
+                        <Btn
+                          variant="quiet"
+                          onClick={() => {
+                            toggleSaved(id);
+                            setDropping("");
+                          }}
+                        >
+                          Da, scoate
+                        </Btn>
+                        <Btn variant="quiet" onClick={() => setDropping("")}>
+                          Păstrează
+                        </Btn>
+                      </>
+                    ) : (
+                      <Btn variant="quiet" onClick={() => setDropping(id)}>
+                        Scoate
+                      </Btn>
+                    )}
+                  </div>
                 </div>
               );
             })}

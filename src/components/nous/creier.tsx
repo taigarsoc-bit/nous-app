@@ -151,6 +151,7 @@ export function Creier({ nodeId }: { initialQ?: string; initialText?: string; in
   const [board, setBoard] = useState<SpeechScore | null>(null);
   const [gap, setGap] = useState("");
   const [copied, setCopied] = useState(false);
+  const [wipe, setWipe] = useState(false);
 
   useEffect(() => {
     const text = draft.trim();
@@ -333,21 +334,43 @@ export function Creier({ nodeId }: { initialQ?: string; initialText?: string; in
           <button type="button" onClick={send} className="min-h-12 flex-1 rounded-sm bg-accent text-base font-medium text-accent-fg">
             Trimite
           </button>
-          <button
-            type="button"
-            onClick={() => {
-              logRef.current = [];
-              setLog([]);
-              setDraft("");
-              setWorking("");
-              setCaught([]);
-              saveLog([]);
-              saveText("");
-            }}
-            className="min-h-12 rounded-sm border border-line px-4 text-sm text-muted"
-          >
-            Șterge
-          </button>
+          {wipe ? (
+            <>
+              <button
+                type="button"
+                onClick={() => {
+                  logRef.current = [];
+                  setLog([]);
+                  setDraft("");
+                  setWorking("");
+                  setCaught([]);
+                  setBoard(null);
+                  setGap("");
+                  setWipe(false);
+                  saveLog([]);
+                  saveText("");
+                }}
+                className="min-h-12 rounded-sm border border-line px-4 text-sm text-muted"
+              >
+                Da, șterge
+              </button>
+              <button
+                type="button"
+                onClick={() => setWipe(false)}
+                className="min-h-12 rounded-sm border border-line px-4 text-sm text-muted"
+              >
+                Păstrează
+              </button>
+            </>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setWipe(true)}
+              className="min-h-12 rounded-sm border border-line px-4 text-sm text-muted"
+            >
+              Șterge
+            </button>
+          )}
         </div>
       </div>
 
