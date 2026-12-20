@@ -34,11 +34,25 @@ export const domainLabel: Record<Entry["domain"], string> = {
   protocol: "Protocol",
 };
 
+function protocolKey(cite: string, n: string) {
+  const tokens = cite
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean);
+  const year = tokens.find((token) => /^\d{4}$/.test(token)) ?? "";
+  return `${tokens[0] ?? ""}|${year}|${n.toLowerCase()}`;
+}
+
 function attachResearch(list: Entry[]): Entry[] {
   return list.map((entry) => {
     const extra = researchById[entry.id];
     if (!extra?.length) return entry;
-    return { ...entry, protocols: [...(entry.protocols ?? []), ...extra] };
+    const have = new Set((entry.protocols ?? []).map((item) => protocolKey(item.cite, item.n)));
+    const added = extra.filter((item) => !have.has(protocolKey(item.cite, item.n)));
+    if (!added.length) return entry;
+    return { ...entry, protocols: [...(entry.protocols ?? []), ...added] };
   });
 }
 

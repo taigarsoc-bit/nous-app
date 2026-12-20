@@ -215,7 +215,8 @@ export function MenuLab() {
     <Panel>
       <p className="nous-read text-sm">
         Alege liber ce vrei să vezi. Apoi ne uităm la ce nu ți s-a oferit. Click-ul e al tău.
-        Meniul nu e.
+        Meniul nu e. La Johnson și Goldstein, 2003, pe 161 de respondenți, acordul pentru donare a
+        fost 42% când trebuia bifat și 82% când trebuia debifat.
       </p>
       <div className="mt-3 flex flex-col gap-2">
         {shown.map((item) => (

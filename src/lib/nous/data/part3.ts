@@ -256,7 +256,7 @@ export const part3: Entry[] = [
     substrate:
       "E o eroare de mentalizare: modelul despre ceilalți e construit din fețe care joacă același joc. Frica de a fi deviant ține de saliență socială.",
     evidence:
-      "Prentice și Miller, pe campusuri: studenții supraestimează confortul celorlalți cu beția și beau ca să se alinieze la o medie inexistentă. Corectarea normei percepute bate predica.",
+      "Prentice și Miller, JPSP, 1993, studiul 1, N = 132: confortul propriu cu băutul a fost în medie 5,33, iar confortul atribuit studentului mediu 7,04. Corectarea normei percepute bate predica.",
     signature: "Aplauze în care fiecare aplaudă ca să nu se vadă că nu aplaudă.",
     recognize: "Acord unanim și entuziasm plat: întreabă în privat. Diferența e mărimea ignoranței.",
     design: "Arată distribuția reală, fără rușine. Protejează-l pe primul care vorbește.",

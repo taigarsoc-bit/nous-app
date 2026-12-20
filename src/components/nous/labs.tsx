@@ -12,18 +12,18 @@ export const labCatalog: { id: LabId; title: string; source: string; blurb: stri
   { id: "pierdere", title: "Aversiunea la pierdere", source: "Kahneman, Knetsch & Thaler, 1990", blurb: "Cana s-a vândut la 5,75 și s-a cumpărat la 2,25." },
   { id: "conformitate", title: "Conformitatea", source: "Asch, 1951", blurb: "68% din estimări au rămas corecte. Media: 3,84 greșeli din 12." },
   { id: "cascada", title: "Pragurile", source: "Granovetter, 1978", blurb: "Mulțimea nu are suflet. Are o distribuție." },
-  { id: "ignoranta", title: "Ignoranța pluralistă", source: "Prentice & Miller", blurb: "Toți joacă o normă pe care nimeni nu o crede." },
+  { id: "ignoranta", title: "Ignoranța pluralistă", source: "Prentice & Miller, 1993", blurb: "N=132. Confortul propriu 5,33. Cel atribuit studentului mediu, 7,04." },
   { id: "stroop", title: "Conflictul Stroop", source: "Stroop, 1935", blurb: "N=100. Culoarea incompatibilă: 110,3 secunde. Controlul: 63,3." },
   { id: "disonanta", title: "Disonanța", source: "Brehm, 1956", blurb: "După alegere, opțiunile se despart în minte." },
   { id: "variabila", title: "Recompensa fără orar", source: "Ferster & Skinner, 1957", blurb: "Tragi. Uneori vine. Golul nu te învață să te oprești." },
   { id: "zeigarnik", title: "Bucla deschisă", source: "Zeigarnik, 1927", blurb: "În 1927 se ținea. Meta-analiza pe 38 de publicații dă 0,99." },
-  { id: "negativitate", title: "Magnetul de alarmă", source: "Baumeister · Brady, 2017", blurb: "Din opt titluri, mâna alege acuza." },
-  { id: "meniu", title: "Meniul deja ales", source: "Thaler & Sunstein", blurb: "Click-ul e liber. Raftul nu e." },
+  { id: "negativitate", title: "Magnetul de alarmă", source: "Brady, 2017", blurb: "563.312 mesaje. Un cuvânt moral-emoțional: circa 19% în plus la retweet." },
+  { id: "meniu", title: "Meniul deja ales", source: "Johnson & Goldstein, 2003", blurb: "161 de respondenți. Opt-in 42%, opt-out 82%." },
   { id: "comparatie", title: "Coșul de maxime", source: "Festinger, 1954", blurb: "Te compari cu vârful altora, nu cu media lor. Orben, 2019: ecranul explică cel mult 0,4%." },
   { id: "indignare", title: "Înainte de sursă", source: "Saliență, nu comutator", blurb: "Indignarea pleacă înaintea numitorului." },
   { id: "kuleshov", title: "Tăietura", source: "Calbi, 2017", blurb: "Frica mută fața neutră. Bucuria, la 28 de oameni, nu." },
-  { id: "gol", title: "Gaura din titlu", source: "Loewenstein", blurb: "Nu știi numărul. De asta rămâi." },
-  { id: "inca-unul", title: "Încă unul", source: "Ainslie · cost scufundat", blurb: "Oprirea e un gest. Continuarea nu e." },
+  { id: "gol", title: "Gaura din titlu", source: "Kang, 2009", blurb: "19 studenți. Oamenii plătesc ca să afle. Durerea nu a fost măsurată." },
+  { id: "inca-unul", title: "Încă unul", source: "Arkes & Blumer, 1985", blurb: "La teatru, 4,11 bilete la preț întreg, 3,32 la reducere. Nu e un feed." },
 ];
 
 export function Labs({

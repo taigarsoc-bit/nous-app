@@ -12,7 +12,7 @@ export function hasCountedN(n: string) {
   );
 }
 
-function animalOnly(n: string, result: string) {
+export function animalOnly(n: string, result: string) {
   const sample = fold(n);
   const note = fold(result);
   if (/nu e un studiu pe oameni|nu un esantion de oameni/.test(`${sample} ${note}`)) return true;
@@ -29,11 +29,11 @@ export function sampleNote(n: string) {
 export function leadProtocol<T extends { n: string; result: string; status: string }>(protocols?: T[]) {
   if (!protocols?.length) return undefined;
   const human = protocols.filter((item) => hasCountedN(item.n) && !animalOnly(item.n, item.result));
-  return (
-    human.find((item) => item.status === "ține") ??
-    human[0] ??
-    protocols.find((item) => hasCountedN(item.n) && item.status === "ține") ??
-    protocols.find((item) => hasCountedN(item.n)) ??
-    protocols[0]
-  );
+  const counted = protocols.filter((item) => hasCountedN(item.n));
+  const pick = (list: typeof protocols) =>
+    list.find((item) => item.status === "ține") ??
+    list.find((item) => item.status === "mort") ??
+    list.find((item) => item.status === "mic") ??
+    list[0];
+  return pick(human) ?? pick(counted) ?? protocols[0];
 }

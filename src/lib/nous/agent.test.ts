@@ -226,6 +226,16 @@ describe("creierul", () => {
     assert.match(dualLimit.reply, /Nu există un comutator/);
     const sleepLimit = readTurn("ce e somn");
     assert.match(sleepLimit.reply, /Limită:/);
+    const milgramAsk = readTurn("ce e milgram");
+    assert.match(milgramAsk.reply, /43,6|323/);
+    const egoAsk = readTurn("ce e ego depletion");
+    assert.match(egoAsk.reply, /0,04/);
+    assert.match(egoAsk.reply, /2.141|2141/);
+    const shareAsk = readTurn("ce e pennycook");
+    assert.match(shareAsk.reply, /51/);
+    const yearOnly = readTurn("ce e wason 1960");
+    assert.match(yearOnly.reply, /6 din 29/);
+    assert.doesNotMatch(yearOnly.reply, /1966/);
     assert.doesNotMatch(wason.reply, /Lord/);
     const echo = readTurn("ce e camera de ecou");
     assert.match(echo.reply, /24%/);
@@ -282,9 +292,25 @@ describe("creierul", () => {
     const jam = readTurn("ce e gem");
     assert.match(jam.reply, /5.036|5036/);
     assert.match(jam.reply, /0,02/);
-    const missing = readTurn("ce e halo");
-    assert.match(missing.reply, /Nu e în atlas/);
-    assert.doesNotMatch(missing.reply, /Spune-mi fraza/);
+    const haloAsk = readTurn("ce e halo");
+    assert.match(haloAsk.reply, /118/);
+    assert.match(haloAsk.reply, /5,48/);
+    assert.doesNotMatch(haloAsk.reply, /Nu e în atlas/);
+    const marshmallowAsk = readTurn("ce e marshmallow");
+    assert.match(marshmallowAsk.reply, /8,59/);
+    assert.match(marshmallowAsk.reply, /12,12/);
+    assert.match(marshmallowAsk.reply, /552/);
+    const gapAsk = readTurn("ce e gol");
+    assert.match(gapAsk.reply, /Kang/);
+    const postureAsk = readTurn("ce e postura");
+    assert.match(postureAsk.reply, /200/);
+    assert.match(postureAsk.reply, /0,344/);
+    const backfireAsk = readTurn("ce e backfire");
+    assert.match(backfireAsk.reply, /10.257/);
+    const curiosityLines = readTurn("ce e curiozitatea se plătește, nu s-a măsurat ca durere")
+      .reply.split("\n")
+      .filter((line) => line.startsWith("Studiu") && line.includes("Kang"));
+    assert.equal(curiosityLines.length, 1);
     const newsGame = readTurn("ce e roozenbeek");
     assert.match(newsGame.reply, /2,61/);
     const echoAsk = readTurn("ce e echo chamber");

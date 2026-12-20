@@ -123,8 +123,9 @@ export function GapLab() {
   return (
     <Panel>
       <p className="nous-read text-sm">
-        Pe care îl deschizi? Loewenstein a descris golul de informație. Kang, 2009, a măsurat plata
-        pentru răspuns, nu o durere. Titlul fabrică gaura. Închiderea, chiar banală, se simte ca o recompensă.
+        Pe care îl deschizi? Loewenstein a descris golul de informație. Kang, 2009, pe 19 studenți, a
+        măsurat plata pentru răspuns, nu o durere. Titlul fabrică gaura. Închiderea, chiar banală, se
+        simte ca o recompensă.
       </p>
       {!pick && (
         <div className="mt-4 flex flex-col gap-2">

@@ -448,7 +448,7 @@ export const part7: Entry[] = [
     design: "Predă mecanismul care a rămas: specializare locală, nu personalitate de emisferă. Atenție și somn, nu Mozart.",
     refuse: "Nu clasifica oameni în stiluri, emisfere sau creiere reptiliene ca să le vinzi o metodă.",
     limits: "Un efect mort nu înseamnă că domeniul e gol. Înseamnă că forma aceea a murit. Unele versiuni slabe, subiective, ale posturii încă se discută. Hormonii, nu.",
-    tags: ["mit", "mozart", "stiluri", "triun", "emisfera", "putere", "10", "ranehill"],
+    tags: ["mit", "mozart", "stiluri", "triun", "emisfera", "putere", "postura", "cuddy", "10", "ranehill"],
     related: ["protocol-ego", "protocol-lally", "sisteme-duale"],
     protocols: [
       {
@@ -460,7 +460,8 @@ export const part7: Entry[] = [
       {
         cite: "Ranehill et al., Psychol. Sci., 2015",
         n: "200",
-        result: "Power pose: nici cortizol, nici testosteron.",
+        result:
+          "N = 200, 98 de femei și 102 bărbați. Poziția de putere a urcat sentimentul raportat de putere, diferență 0,245, d = 0,344. Cortizolul, testosteronul și riscul financiar nu s-au mișcat semnificativ.",
         status: "mort",
       },
       {

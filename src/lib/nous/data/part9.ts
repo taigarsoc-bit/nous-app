@@ -84,7 +84,7 @@ export const part9: Entry[] = [
       },
       {
         cite: "Wood & Porter, Polit. Behav., 2019",
-        n: "3.127, 2.801, 977 și 1.333; apoi 995 pe un panel și 1.024 pe Turk",
+        n: "10.257 în total: 3.127, 2.801, 977 și 1.333; apoi 995 pe un panel și 1.024 pe Turk",
         result: "52 de teme. Nicio corecție nu a dat backfire. Pe întrebarea lungă despre armele din Irak, corecția a fost ignorată. Pe una mai simplă, liberalii au luat-o. Autorii nu spun că inversarea e imposibilă.",
         status: "ține",
       },
@@ -584,6 +584,75 @@ export const part9: Entry[] = [
         n: "nu e un experiment cu N citit aici. model pe titluri",
         result: "Neatenție 51,2%, confuzie 33,1%, preferință pentru conținutul fals 15,8%.",
         status: "ține",
+      },
+    ],
+  }),
+  study({
+    id: "protocol-halo",
+    node: "pfc",
+    title: "Căldura a mutat și fața, și accentul",
+    kicker: "Nisbett & Wilson, JPSP, 1977",
+    summary:
+      "Același profesor, două interviuri. Când a fost cald, studenții l-au plăcut mai mult și i-au găsit aspectul, gesturile și accentul mai plăcute. Când a fost rece, aceleași trăsături au devenit iritante. Mulți au crezut că impresia globală nu le-a mutat notele.",
+    mechanism:
+      "Evaluarea globală colorează atributele pe care omul crede că le judecă separat. Nu e doar o medie a trăsăturilor. Este o lectură în care simpatia schimbă ce vezi la față, la gest și la accent. Omul poate raporta apoi că nota pe trăsătură a venit înaintea simpatiei, deși datele merg în sens invers.",
+    substrate:
+      "Nu e un scaner. Este o judecată pe scală, după un interviu filmat. Impresia de ansamblu intră în evaluarea detaliului înainte ca omul să poată spune de unde a venit.",
+    evidence:
+      "Journal of Personality and Social Psychology, 1977, 35:250–256. 118 studenți de la Michigan, 62 bărbați și 56 femei. Pe scala de la 1 la 8, media de simpatie a fost 5,48 în condiția caldă și 3,18 în cea rece, t = 8,62, df = 117, p < 0,00001. Aspectul: t = 4,71. Gesturile: t = 4,06. Accentul: t = 3,78. Autorii spun că majoritatea celor din condiția caldă au găsit aspectul plăcut, iar majoritatea celor din condiția rece l-au găsit iritant. Nu pun aici procentele din figură: extrasul le dă aproximativ, nu ca cifre de tabel.",
+    signature: "„Nu m-a influențat simpatia. Doar aspectul lui era neplăcut.”",
+    recognize: "Dacă după o impresie bună toate detaliile par bune, sau după una rea toate par rele, cere judecata pe fiecare detaliu înainte de verdict.",
+    design: "Separă criteriile. Notează aspectul, gestul și conținutul înainte să scrii impresia de ansamblu.",
+    refuse: "Nu folosi o singură trăsătură plăcută ca să vinzi restul, și nu trata o primă impresie ca pe o măsurătoare.",
+    limits:
+      "Sunt studenți, un singur profesor filmat, un campus. Studiul arată că impresia globală mută notele pe atribute. Nu dă un procent universal pentru angajări sau pentru vot.",
+    tags: ["halo", "efectul halo", "nisbett", "wilson", "impresie", "1977"],
+    related: ["confirmare", "protocol-dunning", "disponibilitate"],
+    protocols: [
+      {
+        cite: "Nisbett & Wilson, JPSP, 1977",
+        n: "118 studenți, 62 bărbați și 56 femei",
+        result:
+          "Simpatia: 5,48 în condiția caldă, 3,18 în cea rece, t = 8,62. Aspectul, gesturile și accentul s-au mutat în aceeași direcție. Mulți au negat că simpatia le-a mutat notele.",
+        status: "ține",
+      },
+    ],
+  }),
+  study({
+    id: "protocol-marshmallow",
+    node: "pfc",
+    title: "Bezeaua ține de atenție. Predicția lungă s-a micșorat",
+    kicker: "Mischel, Ebbesen & Zeiss, 1972 · Watts, Duncan & Quan, 2018",
+    summary:
+      "În 1972, copiii care vedeau recompensa și nu aveau cu ce să-și mute atenția au așteptat sub jumătate de minut. Cu o jucărie, media a fost 8,59 minute. Cu gânduri distractive, 12,12. Predicția că așteptarea de la 4 ani prezice notele de mai târziu a ieșit mult mai mică într-un eșantion mai mare, și a dispărut când s-au controlat abilitățile de la aceeași vârstă.",
+    mechanism:
+      "Așteptarea nu e un test de caracter gol. În laboratorul din 1972, ce conta era dacă atenția stătea pe recompensă sau era mutată. Când copiii au fost puși să se gândească la recompensă, chiar acoperită, așteptarea a scăzut. Legătura cu rezultatele de peste ani e altă întrebare: o corelație mică, tăiată de mediul familial și de ce știa deja copilul.",
+    substrate:
+      "Nu e un scaner. Este timpul până când copilul sună clopoțelul, apoi, în studiul din 2018, note și comportament raportat de mamă. Autocontrolul de moment și predicția pe termen lung nu sunt aceeași măsură.",
+    evidence:
+      "Mischel, Ebbesen și Zeiss, JPSP, 1972, 21:204–218. Experimentul 1: 50 de copii de la grădinița Bing, 25 de băieți și 25 de fete, câte 10 pe condiție. Fără distractor, media a fost sub jumătate de minut și niciun copil nu a așteptat cele 15 minute. Cu jucărie, 8,59 minute. Cu gânduri distractive, 12,12. În condițiile cu distractor, jumătate au așteptat până la capăt. Experimentul 3: 16 copii; când recompensa era acoperită și li s-a cerut să se gândească la ea, media a fost 0,78 minute, față de 12,86 fără instrucțiune și 14,48 la „gândește-te la ceva distractiv”. Watts, Duncan și Quan, Psychological Science, 2018: eșantion analitic 918, analiza principală pe 552 de copii ai căror mame nu terminaseră facultatea. La 15 ani, asocierea brută cu performanța a fost β = 0,24. Cu controale timpurii, 0,08. Cu controale de la 54 de luni, 0,05, p = 0,140. Pe comportament, aproape nicio legătură, nici fără controale. Watts notează că Shoda, Mischel și Peake raportaseră r = 0,57 la matematică și r = 0,42 la verbal, pe urmărirea mică.",
+    signature: "„A așteptat bezeaua, deci va reuși.” Laboratorul a măsurat întâi atenția, nu destinul.",
+    recognize: "Dacă cineva vinde testul ca pe un verdict despre copil, cere eșantionul și controalele. Așteptarea de moment nu e nota de peste zece ani.",
+    design: "Mută atenția de pe recompensă când vrei să aștepți. Nu transforma o medie de laborator într-o etichetă.",
+    refuse: "Nu folosi testul ca să clasezi copii și nu promite că antrenarea așteptării le schimbă viața.",
+    limits:
+      "1972 e o grădiniță de campus, grupuri de câte 10. 2018 e o replicare conceptuală, cu plafon la 7 minute, nu protocolul original de 15 sau 20. Asocierea brută există. După controalele de la aceeași vârstă, pe performanța de la 15 ani, nu mai e semnificativă.",
+    tags: ["marshmallow", "bezea", "mischel", "watts", "amanare", "gratificare", "1972", "2018"],
+    related: ["protocol-ego", "inca-unul", "protocol-lally"],
+    protocols: [
+      {
+        cite: "Mischel, Ebbesen & Zeiss, JPSP, 1972, exp. 1",
+        n: "50 de copii, câte 10 pe condiție",
+        result:
+          "Fără distractor, sub jumătate de minut și nimeni până la 15 minute. Cu jucărie, 8,59 minute. Cu gânduri distractive, 12,12. Jumătate din cei cu distractor au așteptat până la capăt.",
+        status: "ține",
+      },
+      {
+        cite: "Watts, Duncan & Quan, Psychol. Sci., 2018",
+        n: "918 în eșantionul analitic; 552 în analiza principală",
+        result:
+          "La 15 ani, β = 0,24 fără controale, 0,08 cu controale timpurii, 0,05 și p = 0,140 cu controale de la 54 de luni. Pe comportament, aproape nicio legătură.",
+        status: "contestat",
       },
     ],
   }),

@@ -1,5 +1,5 @@
 import { entries, entryById } from "@/lib/nous/catalog";
-import { hasCountedN, leadProtocol, sampleNote } from "@/lib/nous/protocol";
+import { animalOnly, hasCountedN, leadProtocol, sampleNote } from "@/lib/nous/protocol";
 import type { Entry } from "@/lib/nous/types";
 
 export type Finding = {
@@ -653,10 +653,37 @@ function studyLine(entry: Entry, hint = "") {
       ? `Fără N de laborator: ${item.cite}. ${sampleNote(item.n)}. ${clipStudy(item.result)}`
       : `Studiu, ${statusLabel[item.status]}: ${item.cite}. ${item.n}. ${clipStudy(item.result)}`;
   const first = pool[0];
-  if (!year && first && first !== row && !hasCountedN(first.n) && hasCountedN(row.n)) {
-    return `${line(first)}\n${line(row)}`;
+  const lines: string[] = [];
+  const hintHitsFirst = !hints.length || hints.some((token) => fold(first?.cite ?? "").includes(token));
+  if (!year && hintHitsFirst && first && first !== row && !hasCountedN(first.n) && hasCountedN(row.n)) {
+    lines.push(line(first), line(row));
+  } else {
+    lines.push(line(row));
   }
-  return line(row);
+  if (!year) {
+    const seen = new Set(
+      pool.filter((item) => lines.some((text) => text.includes(item.cite))).map((item) => clipStudy(item.result)),
+    );
+    const humanLead = pool.some((item) => lines.some((text) => text.includes(item.cite)) && !animalOnly(item.n, item.result));
+    for (const item of pool) {
+      if (lines.length >= 3) break;
+      if (lines.some((text) => text.includes(item.cite))) continue;
+      if (humanLead && animalOnly(item.n, item.result)) continue;
+      const already = pool.some(
+        (other) =>
+          other !== item &&
+          lines.some((text) => text.includes(other.cite)) &&
+          fold(other.cite).split(/[^a-z0-9]+/)[0] === fold(item.cite).split(/[^a-z0-9]+/)[0] &&
+          fold(other.n) === fold(item.n),
+      );
+      if (already) continue;
+      const result = clipStudy(item.result);
+      if (seen.has(result)) continue;
+      seen.add(result);
+      lines.push(line(item));
+    }
+  }
+  return lines.join("\n");
 }
 
 function readingOf(item: Finding) {
@@ -1283,9 +1310,24 @@ const conceptEntry: Record<string, string> = {
   pix: "protocol-zambet",
   pixul: "protocol-zambet",
   "21 de zile": "protocol-lally",
+  gol: "gol-curiozitate",
   golul: "gol-curiozitate",
   "gol de curiozitate": "gol-curiozitate",
   "golul de curiozitate": "gol-curiozitate",
+  halo: "protocol-halo",
+  "efectul halo": "protocol-halo",
+  "efectul de halo": "protocol-halo",
+  marshmallow: "protocol-marshmallow",
+  bezea: "protocol-marshmallow",
+  "testul bezelei": "protocol-marshmallow",
+  mischel: "protocol-marshmallow",
+  postura: "protocol-mituri",
+  cuddy: "protocol-mituri",
+  "mitul celor 10%": "protocol-mituri",
+  "system 1": "sisteme-duale",
+  "bat and ball": "sisteme-duale",
+  "liliacul si mingea": "sisteme-duale",
+  crt: "sisteme-duale",
 };
 
 const commonShort = new Set(["dar", "din", "gol", "gri", "lot", "ora", "ore", "joc", "noi", "ton", "mit", "rol", "usa", "zoo", "pix", "fan"]);
