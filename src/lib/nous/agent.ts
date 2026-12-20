@@ -1143,6 +1143,23 @@ function atlasExtras(body: string, taken: Set<string>): Finding[] {
     }));
 }
 
+function convinceAsk(text: string) {
+  const folded = fold(text);
+  if (folded.length > 180) return false;
+  return /(cum (sa |as putea )?(ii |le |i |o |il )?(conving|convingi)|scrie(-mi| mi)?( |-)(un )?script|script ca sa)/.test(folded);
+}
+
+function convinceAnswer() {
+  const picked = ["usa-in-usa", "reciprocitate", "norme-dovada"]
+    .map((id) => entryById.get(id))
+    .filter((entry): entry is Entry => Boolean(entry));
+  return [
+    "Întrebarea e despre convingere. Frazele le scrii tu. Eu îți arăt ce au numărat studiile și unde se opresc.",
+    ...picked.map((entry) => `${entry.title}\n${studyLine(entry)}`),
+    "Lipește textul tău în aceeași căsuță și cere nota. Îndemnul nu îl lipesc eu.",
+  ].join("\n\n");
+}
+
 function askTopic(text: string) {
   const folded = fold(text).replace(/[?!.]+$/g, "").trim();
   if (folded.length > 120) return "";
@@ -1436,6 +1453,13 @@ export function readTurn(raw: string, previous = ""): { reply: string; speech: s
     return { reply: holdAnswer(), speech, task: task || text, findings };
   }
   if (reading.kind === "guard") return { reply: reading.text, speech, task, findings };
+  if (convinceAsk(text) && findings.length === 0) {
+    const picked = ["usa-in-usa", "reciprocitate", "norme-dovada"]
+      .map((id) => entryById.get(id))
+      .filter((entry): entry is Entry => Boolean(entry))
+      .map((entry) => ({ entry, quote: entry.title, agent: entry.title, lens: lensFor(entry) }));
+    return { reply: convinceAnswer(), speech: "", task: text, findings: picked };
+  }
   if (topic && findings.length === 0) {
     return {
       reply: `Nu e în atlas: ${topic}. Scrie numele studiului sau un cuvânt din titlul fișei.`,

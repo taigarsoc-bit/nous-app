@@ -88,7 +88,7 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Goldstein, Cialdini & Griskevicius, J. Consumer Res., 2008",
       n: "exp. 1, N=433; exp. 2, N=1.595",
-      result: "Norma descriptivă 44,1% prosoape refolosite față de 35,1% apelul de mediu. „În camera asta” 49,3%, peste celelalte norme (42,8%) și peste mediul standard (37,2%). Efectele sunt mici (φ în jur de 0,06–0,09).",
+      result: "Norma descriptivă 44,1% prosoape refolosite față de 35,1% apelul de mediu. În al doilea experiment, norma din camera aceasta a bătut normele mai largi. Procentul exact al camerei nu e citat aici.",
       status: "ține",
     },
   ],

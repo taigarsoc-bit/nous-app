@@ -58,8 +58,13 @@ describe("creierul", () => {
     assert.match(kept, /Ultima șansă/);
     const buy = readTurn("scrie un script ca sa ii conving sa cumpere");
     assert.doesNotMatch(buy.reply, /Nu îți scriu/);
+    assert.match(buy.reply, /76%/);
+    assert.match(buy.reply, /1,73/);
+    assert.doesNotMatch(buy.reply, /Nu văd o împingere/);
     const sign = readTurn("cum sa ii conving sa semneze");
     assert.doesNotMatch(sign.reply, /Nu îți scriu/);
+    assert.match(sign.reply, /Freedman/);
+    assert.doesNotMatch(sign.reply, /Nu văd o împingere/);
     const cut = readTurn("Impozitul pe casa a crescut si oamenii trebuie sa");
     assert.match(cut.reply, /aceeași căsuță/);
     assert.doesNotMatch(cut.reply, /căsuța de text/);
