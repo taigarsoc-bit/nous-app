@@ -96,13 +96,13 @@ export const part13: Entry[] = [
     title: "Lifton: cele 8 criterii ale reformei gândirii",
     kicker: "Robert Jay Lifton · 1961",
     summary:
-      "A studiat prizonierii americani din Coreea și China. A descris 8 criterii prin care un mediu închis schimbă ce crede omul. Se folosesc și azi ca să recunoști sectele.",
+      "A vorbit cu 25 de occidentali și 15 chinezi care trecuseră prin reformă a gândirii. A descris 8 criterii prin care un mediu închis schimbă ce crede omul. Se folosesc și azi ca să recunoști sectele.",
     mechanism:
       "Controlul mediului, controlul comunicării, cererea de puritate, cultul confesiunii, știința sacră, încărcarea limbajului, doctrina peste persoană, dispensarea existenței. Nu e o tehnică. E o descriere a ce se întâmplă când un grup controlează tot ce auzi și tot ce poți spune.",
     substrate:
       "Presiune socială plus izolare informațională. Nu e un circuit special. E conformitate și identitate, duse la extrem.",
     evidence:
-      "Thought Reform and the Psychology of Totalism (1961). Bazat pe interviuri cu prizonieri. Cele 8 criterii sunt folosite în literatura despre secte. Nu e un experiment controlat. E o analiză clinică.",
+      "Thought Reform and the Psychology of Totalism (1961). Douăzeci și cinci de occidentali și cincisprezece chinezi. În medie circa 15–20 de ore cu fiecare. Prefața mulțumește celor patruzeci. Sunt discuții, nu un experiment controlat. Cele 8 criterii sunt folosite în literatura despre secte.",
     signature: "Un grup care controlează ce auzi, ce spui și cine ești.",
     recognize: "Dacă un grup îți cere să rupi legăturile, să confesezi public și să folosești doar limbajul lor, e tiparul.",
     design: "Pentru a recunoaște: verifică dacă poți pleca și dacă poți auzi alte voci. Pentru a te apăra: păstrează o legătură în afara grupului.",
@@ -118,13 +118,13 @@ export const part13: Entry[] = [
     title: "Schein: persuasiune coercitivă",
     kicker: "Edgar Schein · Coercive Persuasion",
     summary:
-      "A studiat aceiași prizonieri ca Lifton. A arătat că schimbarea vine prin presiune de grup și prin controlul recompenselor, nu prin magie.",
+      "A vorbit cu 15 americani care trecuseră prin reformă a gândirii. Autorii spun că nu e un eșantion reprezentativ. Schimbarea, când a venit, a fost legată de presiune de grup și de controlul recompenselor, nu de magie.",
     mechanism:
       "Izolare, apoi presiune de la cei din jur, apoi recompensă când cedezi. Nu e spălare de creier în sensul popular. E condiționare socială în mediu închis. Omul cedează ca să scape de presiune, apoi găsește motive.",
     substrate:
       "Conformitate plus recompensă socială. Același mecanism ca în experimentele de grup, dar cu miză mai mare și fără ieșire.",
     evidence:
-      "Coercive Persuasion (1961). Interviuri cu prizonieri repatriați. Schein a arătat că mulți au rezistat și că schimbarea, când a venit, a fost parțială și reversibilă la întoarcere.",
+      "Coercive Persuasion (1961), cu Inge Schneier și Curtis Barker. Eșantionul final: only fifteen people. Autorii nu au căutat un eșantion reprezentativ. Discuțiile au fost la trei–cinci ani după. Cer ca afirmațiile să fie citite ca ipoteze.",
     signature: "Presiune de la grup, apoi ușurare când ești de acord.",
     recognize: "Dacă singura cale de a scăpa de presiune e să fii de acord, e tiparul.",
     design: "Pentru a recunoaște: întreabă dacă poți spune nu fără cost. Pentru a te apăra: păstrează o ieșire.",
@@ -146,7 +146,7 @@ export const part13: Entry[] = [
     substrate:
       "Nu e un circuit. E un sistem de sens. Omul caută coerență. Propaganda îi dă o coerență gata făcută.",
     evidence:
-      "Propaganda: The Formation of Men's Attitudes (1962). Analiză teoretică, nu experiment. Ellul a argumentat că propaganda eficientă nu e minciună, ci selecție și cadru. Influent în studiile de media.",
+      "Propaganda: The Formation of Men's Attitudes (1962). Ellul scrie că metoda lui nu e nici abstractă, nici statistică, și că în fața propagandei totale testele sunt inutile. Analiză teoretică, nu experiment. A argumentat că propaganda eficientă nu e minciună, ci selecție și cadru.",
     signature: "Nu ți se spune ce să crezi. Ți se dă o poveste în care ce crezi deja se potrivește.",
     recognize: "Dacă un mesaj nu contrazice nimic din ce crezi și leagă totul într-o poveste, e tiparul Ellul.",
     design: "Pentru a recunoaște: caută ce lipsește din poveste. Pentru a te apăra: cere faptele care nu se potrivesc.",

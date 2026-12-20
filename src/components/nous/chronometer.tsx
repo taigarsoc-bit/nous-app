@@ -64,6 +64,8 @@ export function Chronometer() {
   }, [saved.running]);
 
   const elapsed = saved.running ? saved.elapsed + Math.max(0, now - saved.startedAt) : saved.elapsed;
+  const hour = 60 * 60 * 1000;
+  const hourLeft = Math.max(0, hour - elapsed);
 
   function commit(next: Saved) {
     setSaved(next);
@@ -93,7 +95,7 @@ export function Chronometer() {
 
   return (
     <div className="mb-3 rounded-xl border border-line bg-surface px-3 py-2">
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
         <button
           type="button"
           onClick={() => setOpen((value) => !value)}
@@ -105,16 +107,23 @@ export function Chronometer() {
         <p className="font-mono text-lg tabular-nums text-fg" aria-live="polite">
           {format(elapsed)}
         </p>
-        <button type="button" onClick={toggle} className="min-h-11 rounded-sm bg-accent px-3 text-sm text-accent-fg">
-          {saved.running ? "Pauză" : "Pornește"}
-        </button>
-        <button type="button" onClick={lap} className="min-h-11 rounded-sm border border-line px-3 text-sm text-fg">
-          Tur
-        </button>
-        <button type="button" onClick={reset} className="min-h-11 rounded-sm border border-line px-3 text-sm text-muted">
-          Zero
-        </button>
+        <div className="flex items-center gap-2">
+          <button type="button" onClick={toggle} className="min-h-11 rounded-sm bg-accent px-3 text-sm text-accent-fg">
+            {saved.running ? "Pauză" : "Pornește"}
+          </button>
+          <button type="button" onClick={lap} className="min-h-11 rounded-sm border border-line px-2 text-sm text-fg sm:px-3">
+            Tur
+          </button>
+          <button type="button" onClick={reset} className="min-h-11 rounded-sm border border-line px-2 text-sm text-muted sm:px-3">
+            Zero
+          </button>
+        </div>
       </div>
+      {elapsed > 0 && (
+        <p className="mt-1 font-mono text-xs tabular-nums text-muted">
+          {hourLeft > 0 ? `Până la o oră: ${format(hourLeft)}` : "Ora de studiu s-a încheiat."}
+        </p>
+      )}
       {open && saved.laps.length > 0 && (
         <ol className="mt-2 flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs tabular-nums text-muted">
           {saved.laps.map((item, index) => (

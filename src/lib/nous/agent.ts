@@ -483,7 +483,7 @@ const laws: Array<{ keys: string[]; id: string }> = [
   { keys: ["grit", "duckworth", "crede"], id: "protocol-grit" },
   { keys: ["harlow", "mama de panza", "surogat"], id: "protocol-harlow" },
   { keys: ["albert", "micul albert", "little albert", "watson", "rayner"], id: "protocol-albert" },
-  { keys: ["maslow", "piramida", "ierarhia nevoilor", "tay", "diener"], id: "protocol-maslow" },
+  { keys: ["maslow", "piramida", "ierarhia nevoilor", "tay", "diener", "hagerty"], id: "protocol-maslow" },
   { keys: ["testare", "testing effect", "roediger", "karpicke"], id: "protocol-testare" },
   { keys: ["spatiere", "spacing", "cepeda"], id: "protocol-spatiare" },
   { keys: ["generare", "generation effect", "slamecka"], id: "protocol-generare" },
@@ -1547,6 +1547,7 @@ function topicSiblings(topic: string): Entry[] {
       .filter((entry): entry is Entry => Boolean(entry));
   }
   if (conceptEntry[topic] || fullCover(topic) || entryNamed(`ce e ${topic}`)) return [];
+  if (laws.some((law) => law.keys.some((key) => fold(key) === topic))) return [];
   const tokens = topicTokens(topic);
   const idHits = entries.filter((entry) =>
     tokens.some((token) => !weakIds.has(token) && fold(entry.id).split("-").includes(token)),

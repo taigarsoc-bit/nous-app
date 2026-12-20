@@ -88,7 +88,7 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Goldstein, Cialdini & Griskevicius, J. Consumer Res., 2008",
       n: "exp. 1, N=433; exp. 2, N=1.595",
-      result: "Norma descriptivă 44,1% prosoape refolosite față de 35,1% apelul de mediu. În al doilea experiment, norma din camera aceasta a bătut normele mai largi. Procentul exact al camerei nu e citat aici.",
+      result: "Norma descriptivă 44,1% prosoape refolosite față de 35,1% apelul de mediu. În al doilea experiment, norma din camera aceasta: 49,3%, față de 42,8% la celelalte trei norme descriptive luate împreună.",
       status: "ține",
     },
   ],
@@ -835,6 +835,13 @@ export const researchById: Record<string, Protocol[]> = {
         "Bernays a descris cum se fabrică un consimțământ: nu vinzi produsul, vinzi dorința. Cartea nu are N. Ce descrie se sprijină pe campanii, nu pe un laborator.",
       status: "ține",
     },
+    {
+      cite: "Murphree, American Journalism, 2015; The Edward Bernays Reader",
+      n: "nu e un experiment cu N citit aici. relatări de presă, nu un eșantion",
+      result:
+        "La marșul din 1929, ziarele nu au numărat la fel: între șase și douăsprezece femei, cele mai multe spre numărul mic. New York Times, citat în The Edward Bernays Reader, a scris about a dozen. Bernays, în memorii, a vorbit de zece. Nu e o măsurătoare a efectului.",
+      status: "contestat",
+    },
   ],
   "psihologia-multimilor": [
     {
@@ -858,6 +865,13 @@ export const researchById: Record<string, Protocol[]> = {
       n: "șapte principii, nu un singur N",
       result:
         "Reciprocitatea și dovada socială au cele mai solide probe de teren din atlas. Angajamentul și raritatea țin în multe studii și cad în altele. Unitatea e cea mai nouă și cea mai subțire. Nu trata lista ca pe șapte legi egale.",
+      status: "ține",
+    },
+    {
+      cite: "Goldstein, Cialdini & Griskevicius, JCR, 2008, exp. 2",
+      n: "1.595 de ocazii, 53 de zile, un hotel",
+      result:
+        "Dovada socială, pe un prosop: norma din camera aceasta a dus la 49,3% reutilizare, față de 42,8% la celelalte trei norme descriptive luate împreună. χ²(1, N=1.318) = 4,18, p < 0,05, φ = 0,06. E un hotel și un comportament ieftin. Nu testează celelalte șase principii.",
       status: "ține",
     },
   ],
@@ -941,19 +955,19 @@ export const researchById: Record<string, Protocol[]> = {
   lifton: [
     {
       cite: "Lifton, Thought Reform and the Psychology of Totalism, 1961",
-      n: "interviuri cu prizonieri, nu un experiment",
+      n: "25 de occidentali și 15 chinezi; în medie circa 15–20 de ore cu fiecare",
       result:
-        "Cele opt criterii descriu controlul mediului, al informației și al mărturisirii. Sunt o hartă clinică. Nu au un N de laborator. Nu orice grup cu reguli e reformă a gândirii.",
-      status: "ține",
+        "Prefața mulțumește celor patruzeci de oameni, chinezi și occidentali. Sunt discuții, nu un experiment controlat. Cu unii a stat peste patruzeci de ore, cu unul sau doi o singură dată. Cele opt criterii sunt o hartă clinică. Nu orice grup cu reguli e reformă a gândirii.",
+      status: "mic",
     },
   ],
   schein: [
     {
-      cite: "Schein, Coercive Persuasion, 1961",
-      n: "interviuri cu prizonieri repatriați, nu un experiment",
+      cite: "Schein, Schneier & Barker, Coercive Persuasion, 1961",
+      n: "15 oameni; autorii nu au căutat un eșantion reprezentativ de repatriați civili",
       result:
-        "Schein a găsit că mulți au rezistat. Schimbarea, când a venit, a fost legată de presiune și de ușurarea de după cedare. Nu e o tehnică de aplicat. E o descriere a costului.",
-      status: "ține",
+        "Au căutat oameni care trecuseră prin forța deplină a reformei, și care cedaseră sau rezistaseră. Discuțiile au fost la trei–cinci ani după. Autorii cer ca afirmațiile să fie citite ca ipoteze, nu ca răspunsuri finale. Nu e o tehnică de aplicat.",
+      status: "mic",
     },
   ],
   ellul: [
@@ -961,7 +975,7 @@ export const researchById: Record<string, Protocol[]> = {
       cite: "Ellul, Propaganda, 1962",
       n: "analiză teoretică, nu un experiment",
       result:
-        "Ellul a argumentat că propaganda eficientă nu e doar minciună. E un mit în care faptele deja crezute capătă sens. Cartea nu are N. E o lentilă, nu o măsurătoare.",
+        "Ellul scrie că metoda lui nu e nici abstractă, nici statistică, și că în fața propagandei totale testele sunt inutile. Propaganda eficientă nu e doar minciună. E un mit în care faptele deja crezute capătă sens. Cartea nu are N.",
       status: "ține",
     },
   ],
@@ -996,6 +1010,13 @@ export const researchById: Record<string, Protocol[]> = {
       n: "60.865 de oameni, 123 de țări; media 494 pe țară",
       result:
         "Împlinirea nevoilor s-a legat de starea de bine în toate regiunile. Evaluarea vieții s-a legat cel mai tare de nevoile de bază. Nevoile de bază și de siguranță au fost cele mai ușor de împlinit la un nivel jos. Ordinea a avut o tendință, nu o scară rigidă: unii și-au împlinit nevoi psihologice înaintea celor de bază. Măsurile doar aproximează lista lui Maslow.",
+      status: "contestat",
+    },
+    {
+      cite: "Hagerty, Soc. Indic. Res., 1999",
+      n: "88 de țări, 1960–1994; 87% din populația lumii; 28% din date lipsă",
+      result:
+        "Ordinea celor 12 măsuri s-a legat de ordinea prezisă de Maslow: rho = 0,69, p < 0,02. Mecanismul de creștere a fost infirmat: doar 9 din 66 de corelații au fost semnificative, iar 7 dintre ele pozitive. Sunt indicatori naționali, nu împlinirea nevoilor la un om.",
       status: "contestat",
     },
   ],

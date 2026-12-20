@@ -496,13 +496,13 @@ export const part9: Entry[] = [
     title: "Prosopul din camera aceasta, nu planeta",
     kicker: "Goldstein, Cialdini & Griskevicius, 2008",
     summary:
-      "Apelul „majoritatea oaspeților refolosesc prosopul” a dus la 44,1% reutilizare, semnificativ peste apelul clasic la mediu. Norma și mai îngustă, „în camera aceasta”, a bătut normele largi. În al doilea experiment au fost 1.595 de ocazii, în 53 de zile.",
+      "Apelul „majoritatea oaspeților refolosesc prosopul” a dus la 44,1% reutilizare, semnificativ peste apelul clasic la mediu. Norma și mai îngustă, „în camera aceasta”, a dus la 49,3%. În al doilea experiment au fost 1.595 de ocazii, în 53 de zile.",
     mechanism:
       "Norma descriptivă spune ce fac alții. Cu cât grupul seamănă mai mult cu situația ta, cu atât informația pare mai despre tine. Goldstein o numește normă provincială. Nu e morală. Este similaritate de context. De aceea un mesaj despre omenire pierde în fața unuia despre camera în care stai.",
     substrate:
       "Nu e un centru al conformității. Este o inferență socială: oamenii ca mine, aici, au făcut asta. Identitatea locală bate identitatea abstractă.",
     evidence:
-      "Journal of Consumer Research, 2008, 35:472–482. Experimentul 1: norma descriptivă, 44,1% reutilizare a măcar unui prosop, peste mesajul de mediu. Relatările de presă ale autorilor pun diferența la circa 9 puncte față de mesajul standard. Experimentul 2: 1.595 de ocazii, 53 de zile. Normele descriptive, luate împreună, bat mesajul de mediu, iar norma provincială le bate pe cele mai largi. Nu inventez procentul exact al camerei: articolul îl are în tabel, iar propoziția care s-a replicat în rezumat este ordinea, nu o cifră rotundă de pe internet.",
+      "Journal of Consumer Research, 2008, 35:472–482. Experimentul 1: 1.058 de ocazii în 190 de camere, pe 80 de zile; analiza pe prima zi eligibilă. Norma descriptivă: 44,1%, față de 35,1% la apelul de mediu, χ²(1, N=433) = 3,72, p = 0,05, φ = 0,09. Experimentul 2: 1.595 de ocazii, 53 de zile. Normele descriptive împreună: 44,5%, față de 37,2% mesajul de mediu, χ²(1, N=1.595) = 4,94, p = 0,03. Norma din camera aceasta: 49,3%, față de 42,8% la celelalte trei norme descriptive, χ²(1, N=1.318) = 4,18, p < 0,05, φ = 0,06. Celelalte norme: cetățean 43,5%, gen 40,9%, oaspete 44,0%.",
     signature: "Un apel la salvarea planetei, și mirarea că nu bate un rând despre ce au făcut oaspeții din camera asta.",
     recognize: "Dacă mesajul descrie un grup din care omul nu se vede făcând parte, norma nu are unde să se agațe.",
     design: "Spune ce fac oamenii din același loc, când e adevărat. Nu inventa majoritatea. Minciuna de normă se întoarce când cineva numără.",
@@ -521,7 +521,8 @@ export const part9: Entry[] = [
       {
         cite: "Același articol, exp. 2",
         n: "1.595 de ocazii, 53 de zile",
-        result: "Norma provincială, camera aceasta, a bătut normele descriptive mai largi.",
+        result:
+          "Norma din camera aceasta: 49,3% au refolosit măcar un prosop, față de 42,8% la celelalte trei norme descriptive luate împreună. χ²(1, N=1.318) = 4,18, p < 0,05, φ = 0,06. Normele descriptive împreună: 44,5%, față de 37,2% mesajul de mediu.",
         status: "ține",
       },
     ],
