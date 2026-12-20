@@ -168,13 +168,28 @@ export const part4: Entry[] = [
     substrate:
       "Rețeaua implicită construiește scena și mintea personajului. Conflictul critic rămâne mai liniștit cât timp forma e poveste, nu dezbatere. De aceea un roman convinge unde un editorial cu aceleași teze enervează.",
     evidence:
-      "Green și Brock, JPSP, 2000. Experimentul 1, 97 de studenți: transportul mare a urcat estimarea violenței la 11,35, față de 10,26. Eticheta de ficțiune nu a stins efectul. Experimentele următoare au avut 69, 274 și 258 de oameni.",
+      "Green și Brock, JPSP, 2000. Experimentul 1, 97 de studenți: transportul mare a urcat estimarea violenței la 11,35, față de 10,26. Eticheta de ficțiune nu a stins efectul. Experimentele următoare au avut 69, 274 și 258 de oameni. van Laer, de Ruyter, Visconti și Wetzels, Journal of Consumer Research, 2014: meta-analiză pe 132 de mărimi de efect din 76 de articole. Transportul s-a legat de răspunsuri afective, ρ = 0,57, de gânduri narative, ρ = 0,20, de credințe, ρ = 0,26, de atitudini, ρ = 0,44, și de intenții, ρ = 0,31. Gândurile critice au scăzut, ρ = −0,20.",
     signature: "Omul repetă morala și nu poate repeta argumentul. Își amintește chipul, nu tabela.",
     recognize: "După o poveste care te-a mișcat: ce rată lipsește, cine nu a încăput în scenă, ce aș crede dacă arcul l-ar avea tabăra cealaltă.",
     design: "Spune că e o poveste, nu un eșantion. Pune numărul lângă chip. Un caz plus o rată e informare. Un caz în locul ratei e transport.",
     refuse: "Nu construi un personaj-țintă ca să lipești o clasă întreagă de o crimă sau o trădare.",
     limits: "Nu orice emoție narativă e manipulare. Linia se trece când povestea e construită să înlocuiască proba.",
-    tags: ["narativ", "transport", "poveste", "personaj", "propaganda", "green", "brock"],
+    tags: ["narativ", "transport", "poveste", "personaj", "propaganda", "green", "brock", "vanlaer"],
     related: ["sine-narativ", "disponibilitate", "inoculare"],
+    protocols: [
+      {
+        cite: "Green & Brock, JPSP, 2000, exp. 1",
+        n: "97 de studenți",
+        result: "Transportul mare a urcat estimarea violenței la 11,35, față de 10,26. Eticheta de ficțiune nu a stins efectul.",
+        status: "ține",
+      },
+      {
+        cite: "van Laer, de Ruyter, Visconti & Wetzels, JCR, 2014",
+        n: "132 de mărimi de efect din 76 de articole",
+        result:
+          "Transportul s-a legat de afect, ρ = 0,57, de atitudini, ρ = 0,44, și de intenții, ρ = 0,31. Gândurile critice: ρ = −0,20.",
+        status: "ține",
+      },
+    ],
   },
 ];

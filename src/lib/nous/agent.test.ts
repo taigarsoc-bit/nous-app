@@ -828,6 +828,35 @@ describe("creierul", () => {
     assert.match(goebbelsAsk.reply, /Nu e un studiu despre minister/);
   });
 
+  it("legile din manualul citit au fișă, cu cifra din sursă", () => {
+    const rest = readTurn("ce e restorff");
+    assert.match(rest.reply, /0,70/);
+    assert.match(rest.reply, /15/);
+    const peak = readTurn("ce e redelmeier");
+    assert.match(peak.reply, /0,64/);
+    assert.match(peak.reply, /154/);
+    const resume = readTurn("ce e ovsiankina");
+    assert.match(resume.reply, /67,00/);
+    assert.doesNotMatch(resume.reply, /Nu e în atlas/);
+    const prat = readTurn("ce e pratfall");
+    assert.match(prat.reply, /30,2/);
+    assert.match(prat.reply, /p < 0,18|0,18/);
+    const home = readTurn("ce e trilling");
+    assert.match(home.reply, /1,29/);
+    assert.match(home.reply, /1,80/);
+    const concrete = readTurn("ce e paivio");
+    assert.match(concrete.reply, /Fără N/);
+    const link = readTurn("ce e kleijn");
+    assert.match(link.reply, /794/);
+    assert.match(link.reply, /−0,207|-0,207/);
+    assert.match(link.reply, /marginal/);
+    const face = readTurn("ce e victima identificabila");
+    assert.match(face.reply, /Small/);
+    assert.match(face.reply, /121/);
+    const unknown = readTurn("ce e xyzzy");
+    assert.match(unknown.reply, /Nu e în atlas/);
+  });
+
   it("fiecare lentilă care prinde are un protocol", () => {
     const reading = consult("", speech);
     assert.equal(reading.kind, "answer");

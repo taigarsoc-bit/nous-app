@@ -126,7 +126,7 @@ export const part5: Entry[] = [
     design: "Închide buclele la ore alese. Zero nesfârșit pe ecranul de blocare. Un final vizibil bate o infinitate de puncte.",
     refuse: "Nu tăia o conversație sau un episod doar ca să lași o restanță care readuce omul.",
     limits: "Oamenii uită și bucle importante. Anxietatea și perfecționismul umflă efectul. Nu e universal.",
-    tags: ["zeigarnik", "bucla", "neterminat", "notificare", "badge", "ovsiankina"],
+    tags: ["zeigarnik", "bucla", "neterminat", "notificare", "badge"],
     related: ["conflict-acc", "modelul-fogg", "scroll-infinit", "incertitudine-mesaj"],
   },
   {

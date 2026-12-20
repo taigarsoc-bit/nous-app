@@ -167,7 +167,7 @@ export const part8: Entry[] = [
     refuse: "Nu folosi o suferință reală ca să vinzi un fenomen pe care numărul nu-l ține.",
     limits:
       "Donații de laborator și de teren, dolari puțini, nu o politică publică. Eta 0,06 înseamnă efect mic. Un caz poate fi, moral, suficient. Protocolul nu spune să ignori omul.",
-    tags: ["small", "victima", "donatie", "statistica", "fata", "2dolari"],
+    tags: ["small", "victima", "identificabila", "donatie", "statistica", "fata", "2dolari"],
     related: ["disponibilitate", "heuristica-afect", "amplificare-vizuala"],
     protocols: [
       {
