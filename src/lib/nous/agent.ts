@@ -223,6 +223,27 @@ function firstLine(value: string) {
   return line.length > 220 ? `${line.slice(0, 217)}…` : line;
 }
 
+function brief(value: string, max = 320) {
+  const sentences = value.split(/(?<=[.!?])\s+/).filter(Boolean);
+  let out = "";
+  for (const sentence of sentences) {
+    const next = out ? `${out} ${sentence}` : sentence;
+    if (out && next.length > max) break;
+    out = next;
+    if (out.length >= 160) break;
+  }
+  if (!out) out = value;
+  return out.length > max ? `${out.slice(0, max - 1)}…` : out;
+}
+
+function clipStudy(value: string, max = 420) {
+  if (value.length <= max) return value;
+  const cut = value.slice(0, max);
+  const stop = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("; "));
+  if (stop > 180) return cut.slice(0, stop + 1);
+  return `${cut.slice(0, max - 1)}…`;
+}
+
 function quoteFor(body: string, tokens: string[]) {
   const sentences = sentencesOf(body);
   let best = sentences[0] ?? body.slice(0, 180);
@@ -629,8 +650,8 @@ function studyLine(entry: Entry, hint = "") {
   if (!row) return "Studiu: fișa nu are încă un protocol cu N. Nu completez eu cifra.";
   const line = (item: NonNullable<Entry["protocols"]>[number]) =>
     !hasCountedN(item.n)
-      ? `Fără N de laborator: ${item.cite}. ${sampleNote(item.n)}. ${clip(item.result, 320)}`
-      : `Studiu, ${statusLabel[item.status]}: ${item.cite}. ${item.n}. ${clip(item.result, 320)}`;
+      ? `Fără N de laborator: ${item.cite}. ${sampleNote(item.n)}. ${clipStudy(item.result)}`
+      : `Studiu, ${statusLabel[item.status]}: ${item.cite}. ${item.n}. ${clipStudy(item.result)}`;
   const first = pool[0];
   if (!year && first && first !== row && !hasCountedN(first.n) && hasCountedN(row.n)) {
     return `${line(first)}\n${line(row)}`;
@@ -644,8 +665,8 @@ function readingOf(item: Finding) {
     `• „${quote}”`,
     `  ${voiceOf(item.agent, item.entry)}`,
     `  ${studyLine(item.entry)}`,
-    `  Recunoști: ${firstLine(item.entry.recognize)}`,
-    `  Nu exagera: ${firstLine(item.entry.limits)}`,
+    `  Recunoști: ${brief(item.entry.recognize)}`,
+    `  Nu exagera: ${brief(item.entry.limits)}`,
   ].join("\n");
 }
 
@@ -698,11 +719,11 @@ function explain(hit: Finding, hint = "") {
     quote,
     voiceOf(hit.agent, hit.entry),
     study,
-    `Mecanism: ${firstLine(hit.entry.mechanism)}`,
+    `Mecanism: ${brief(hit.entry.mechanism)}`,
     repeats ? "" : `Dovadă: ${proof}`,
-    `Limită: ${firstLine(hit.entry.limits)}`,
-    `Apărare: ${firstLine(hit.entry.design)}`,
-    `Refuz: ${firstLine(hit.entry.refuse)}`,
+    `Limită: ${brief(hit.entry.limits)}`,
+    `Apărare: ${brief(hit.entry.design)}`,
+    `Refuz: ${brief(hit.entry.refuse)}`,
   ]
     .filter(Boolean)
     .join("\n\n");
@@ -1402,7 +1423,10 @@ export function readTurn(raw: string, previous = ""): { reply: string; speech: s
   if (siblings.length > 1) {
     const findings = siblings.map((entry) => ({ entry, quote: entry.title, agent: entry.title, lens: lensFor(entry) }));
     return {
-      reply: ["Sunt mai multe fișe.", ...siblings.map((entry) => `${entry.title}\n${studyLine(entry, topic)}`)].join("\n\n"),
+      reply: [
+        "Sunt mai multe fișe.",
+        ...siblings.map((entry) => `${entry.title}\n${studyLine(entry, topic)}\nLimită: ${brief(entry.limits)}`),
+      ].join("\n\n"),
       speech: "",
       task: text,
       findings,

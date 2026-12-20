@@ -220,6 +220,12 @@ describe("creierul", () => {
     assert.match(wason.reply, /6 din 29/);
     assert.match(wason.reply, /Fără N/);
     assert.match(wason.reply, /1966/);
+    assert.match(wason.reply, /Corect este A și 3/);
+    assert.match(wason.reply, /Regulile sociale/);
+    const dualLimit = readTurn("ce e sistemul 1");
+    assert.match(dualLimit.reply, /Nu există un comutator/);
+    const sleepLimit = readTurn("ce e somn");
+    assert.match(sleepLimit.reply, /Limită:/);
     assert.doesNotMatch(wason.reply, /Lord/);
     const echo = readTurn("ce e camera de ecou");
     assert.match(echo.reply, /24%/);

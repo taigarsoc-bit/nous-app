@@ -70,7 +70,17 @@ export function Dossier({
         href={dossierBack(back, trail, lab, nod)}
         className="inline-flex min-h-11 items-center text-sm text-muted"
       >
-        {trail ? "Înapoi la traseu" : "Înapoi"}
+        {trail
+          ? "Înapoi la traseu"
+          : back === "atlas"
+            ? "Înapoi la atlas"
+            : back === "lab"
+              ? "Înapoi la probă"
+              : back === "strategii"
+                ? "Înapoi la strategii"
+                : back === "caiet"
+                  ? "Înapoi la caiet"
+                  : "Înapoi la creier"}
       </a>
       <header className="flex flex-col gap-2">
         <Kicker>

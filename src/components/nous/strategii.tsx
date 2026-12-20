@@ -64,6 +64,7 @@ export function Strategii(_props: { go: (next: NousSearch) => void }) {
                       : "Contestat"}
               {" · "}
               {leadProtocol(entry.protocols)!.cite}
+              {hasCountedN(leadProtocol(entry.protocols)!.n) ? ` · ${leadProtocol(entry.protocols)!.n}` : ""}
             </p>
           )}
           <dl className="mt-4 flex flex-col gap-3 text-sm">

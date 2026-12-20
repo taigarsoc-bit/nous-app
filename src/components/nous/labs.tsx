@@ -326,9 +326,9 @@ function LossLab() {
 }
 
 const lines = [
-  { id: "a", label: "A", width: "w-16" },
-  { id: "b", label: "B", width: "w-28" },
-  { id: "c", label: "C", width: "w-20" },
+  { id: "a", label: "A", width: "w-12" },
+  { id: "b", label: "B", width: "w-20" },
+  { id: "c", label: "C", width: "w-16" },
 ];
 
 function ConformLab() {
@@ -340,10 +340,10 @@ function ConformLab() {
         Linia de referință are lungimea lui B. Patru oameni înaintea ta spun, clar, A. În protocolul
         lui Asch, ei erau instruiți. Linia rămâne vizibilă.
       </p>
-      <div className="mt-4 flex items-end gap-6">
+      <div className="mt-4 flex flex-wrap items-end gap-3">
         <div>
           <p className="text-xs text-subtle">Referință</p>
-          <div className="mt-2 h-1 w-28 bg-fg" />
+          <div className="mt-2 h-1 w-20 bg-fg" />
         </div>
         {lines.map((line) => (
           <div key={line.id}>

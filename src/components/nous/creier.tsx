@@ -295,7 +295,7 @@ export function Creier({ nodeId }: { initialQ?: string; initialText?: string; in
           <span className="text-sm text-muted">Scrie aici</span>
           <textarea
             value={draft}
-            rows={8}
+            rows={4}
             onChange={(event) => {
               const value = event.target.value;
               setDraft(value);
@@ -308,7 +308,7 @@ export function Creier({ nodeId }: { initialQ?: string; initialText?: string; in
               }
             }}
             placeholder="O întrebare, un text, sau amândouă."
-            className="min-h-40 w-full rounded-2xl border border-line bg-surface px-4 py-3 text-base text-fg outline-none placeholder:text-subtle"
+            className="min-h-28 w-full rounded-2xl border border-line bg-surface px-4 py-3 text-base text-fg outline-none placeholder:text-subtle md:min-h-40"
           />
         </label>
         {draft.trim() && (
