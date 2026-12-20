@@ -42,10 +42,12 @@ export function Shell({ search }: { search: NousSearch }) {
     });
   };
 
+  const chat = !search.id && !search.trail && search.view === "creier";
+
   return (
-    <div className="min-h-screen pb-28 md:pb-8">
-      <div className="mx-auto grid w-full max-w-6xl gap-6 px-4 py-4 md:grid-cols-[180px_1fr] md:px-6">
-        <aside className="hidden md:block">
+    <div className="flex h-dvh flex-col overflow-hidden bg-bg">
+      <div className="mx-auto grid min-h-0 w-full max-w-6xl flex-1 gap-6 px-4 pt-4 pb-20 md:grid-cols-[180px_1fr] md:px-6 md:pb-4">
+        <aside className="hidden md:block md:min-h-0 md:overflow-y-auto">
           <p className="font-display text-2xl">NOUS</p>
           <p className="mt-1 text-xs text-accent">Agent activ</p>
           <nav className="mt-6 flex flex-col gap-1">
@@ -62,7 +64,7 @@ export function Shell({ search }: { search: NousSearch }) {
             ))}
           </nav>
         </aside>
-        <main>
+        <main className={chat ? "flex min-h-0 flex-col overflow-hidden" : "min-h-0 overflow-y-auto pb-4"}>
           {search.id ? (
             <Dossier id={search.id} go={go} back={search.view} trail={search.trail} lab={search.lab} nod={search.nod} />
           ) : search.view === "atlas" ? (

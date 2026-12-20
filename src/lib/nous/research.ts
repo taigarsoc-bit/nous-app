@@ -398,40 +398,6 @@ export const researchById: Record<string, Protocol[]> = {
       status: "ține",
     },
   ],
-  confirmare: [
-    {
-      cite: "Lord, Ross & Lepper, JPSP, 1979",
-      n: "151 chestionați, 48 în experiment: 24 pentru pedeapsa cu moartea, 24 contra",
-      result:
-        "Aceleași două studii au fost judecate mai convingătoare de tabăra pe care o confirmau. După dovezi amestecate, părerile s-au depărtat, nu s-au apropiat.",
-      status: "ține",
-    },
-  ],
-  disponibilitate: [
-    {
-      cite: "Tversky & Kahneman, Cognitive Psychology, 1973, studiul 3",
-      n: "N=152",
-      result:
-        "105 au judecat că litera stă mai des pe primul loc decât pe al treilea. În text, cele cinci litere testate stau cam de două ori mai des pe locul al treilea. Ce vine ușor în minte pare mai frecvent.",
-      status: "ține",
-    },
-    {
-      cite: "Lichtenstein, Slovic, Fischhoff, Layman & Combs, 1978",
-      n: "5 experimente, 660 de adulți",
-      result:
-        "Oamenii au supraestimat morțile rare și le-au subestimat pe cele frecvente. Cauzele vii în minte au părut mai dese. Instrucțiunea de a corecta biasul nu l-a scos.",
-      status: "ține",
-    },
-  ],
-  atribuire: [
-    {
-      cite: "Jones & Harris, JESP, 1967, experimentul 1",
-      n: "N=51",
-      result:
-        "Pe o scală de la 10 la 70, eseul pro-Castro scris la alegere a fost citit ca atitudine 59,62. Același sens, impus de profesor, a rămas la 44,10. Constrângerea a mutat cifra. Nu a șters-o.",
-      status: "ține",
-    },
-  ],
   "contagiune-complexa": [
     {
       cite: "Centola, Science, 2010",
@@ -528,15 +494,6 @@ export const researchById: Record<string, Protocol[]> = {
       n: "N=54",
       result:
         "Pe 23 de activități, riscul și beneficiul judecate au mers invers: corelație −0,80 sub presiune de timp și −0,75 fără presiune. Ce e plăcut pare mai puțin riscant. Eșantionul e mic, de studenți.",
-      status: "ține",
-    },
-  ],
-  "reglare-emotie": [
-    {
-      cite: "Gross, JPSP, 1998",
-      n: "N=120, câte 40 pe condiție",
-      result:
-        "Reevaluarea a scăzut dezgustul simțit. Suprimarea feței a scăzut expresia, dar nu dezgustul, și a urcat activarea simpatică. Fața liniștită nu e același lucru cu emoția stinsă.",
       status: "ține",
     },
   ],

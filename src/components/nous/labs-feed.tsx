@@ -12,9 +12,12 @@ export function VariableLab() {
   return (
     <Panel>
       <p className="nous-read text-sm">
-        Tragi de un semnal rar, fără orar. La Skinner, raportul variabil e măsurat pe porumbei și
-        șobolani, nu pe un flux de telefon. După a șaisprezecea tragere nu mai vine nimic. Oprirea
-        tot se simte devreme.
+        Tragi de un semnal rar, fără orar. Ferster și Skinner, 1957, nu au un N citit pe oameni:
+        programe de laborator, porumbei și șobolani. Studiul pe oameni din fișă e Flora și Pavlik,
+        1990: 52 de studenți. Între grupuri, întărirea continuă a ținut mai puțin la extincție. În
+        același om, pe raport variabil 3, toți cei 12 au răspuns mai mult, la extincție, pe butonul
+        întărit de fiecare dată. F(1, 34) = 9,62. Rezultatul e contestat. Nu e un flux de telefon.
+        După a șaisprezecea tragere nu mai vine nimic. Oprirea tot se simte devreme.
       </p>
       <p className="mt-4 font-display text-4xl tabular-nums">{last === "semnal" ? "Semnal" : n === 0 ? "—" : "Gol"}</p>
       <p className="mt-1 text-sm text-subtle tabular-nums">
@@ -47,7 +50,7 @@ export function VariableLab() {
       {n > 0 && (
         <p className="nous-read mt-3 text-sm">
           {extinct
-            ? "De șaisprezece încoace e gol. Oprirea e rațională abia acum, și tot se simte prematură. Asta e rezistența la extincție, nu lipsa de caracter."
+            ? "De șaisprezece încoace e gol. Oprirea e rațională abia acum, și tot se simte prematură. Asta e rezistența la extincție, nu lipsa de caracter. Ferster și Skinner nu au N pe oameni. Flora și Pavlik, 1990, pe 52 de studenți, au găsit efectul parțial între oameni și inversarea lui în același om. Fișa marchează rezultatul ca contestat."
             : last === "semnal"
               ? "Semnalul a venit fără program. Sistemul de wanting notează surpriza, nu sațietatea."
               : "Golul nu e un semn de oprire. Pe un program variabil, golul este cea mai mare parte a timpului."}
@@ -83,8 +86,9 @@ export function ZeigarnikLab() {
         <div className="flex flex-col gap-3">
           <p className="nous-read text-sm">
             Citește cele șase restanțe. Trei sunt închise, trei rămân deschise. Apoi le ascundem.
-            Zeigarnik, 1927, a găsit că neterminatul se ține mai bine. Meta-analiza din 2025, pe 38 de
-            publicații, a găsit un raport de 0,99. Proba îți arată protocolul, nu îți pune un diagnostic.
+            Zeigarnik, 1927, pe primii 32 de subiecți, a găsit reamintire de circa 1,9 ori mai bună
+            pentru neterminat. Meta-analiza din 2025, pe 38 de publicații, a găsit un raport de 0,99.
+            Proba îți arată protocolul, nu îți pune un diagnostic.
           </p>
           {loops.map((item) => (
             <p key={item.id} className="rounded-sm border border-line px-3 py-2 text-sm">
@@ -120,7 +124,8 @@ export function ZeigarnikLab() {
       {phase === "done" && (
         <p className="nous-read text-sm">
           Deschise ținute minte: {openHits} din 3. Închise: {closedHits} din 3. O rundă a ta nu e
-          studiul din 1927 și nu răstoarnă meta-analiza: raportul ponderat a fost 0,99. Un badge
+          studiul din 1927, pe 32 de subiecți, unde neterminatul s-a ținut de circa 1,9 ori mai bine,
+          și nu răstoarnă meta-analiza: pe 38 de publicații, raportul ponderat a fost 0,99. Un badge
           lasă restanța fără oră de închidere. Asta e o buclă, nu dovada că neterminatul se ține
           mai bine în memorie.
         </p>
@@ -162,7 +167,8 @@ export function NegativityLab() {
       <p className="nous-read text-sm">
         Alege trei titluri pe care le-ai deschide. Jumătate sunt amenințare fără cifră, jumătate sunt
         vești mici și verificabile. Negativitatea nu e o conspirație. Este faptul că alarma trage
-        privirea mai tare decât utilul.
+        privirea mai tare decât utilul. Brady și colab., 2017, pe 563.312 mesaje: un cuvânt
+        moral-emoțional a urcat retweet-ul cu circa 19%. Alegerea de titluri de aici nu e acel corpus.
       </p>
       <div className="mt-3 flex flex-col gap-2">
         {order.map((item) => (
@@ -186,8 +192,10 @@ export function NegativityLab() {
       {picked.length === 3 && (
         <p className="nous-read mt-2 text-sm">
           {threat >= 2
-            ? "Mâna a preferat acuza. Într-un clasament care măsoară oprirea degetului, titlurile astea urcă singure. Brady a măsurat același lucru pe limbajul moral-emoțional."
-            : "Ai ocolit alarma. E posibil, și e exact mușchiul pe care un feed de indignare nu îl antrenează. Efectul de grup tot înclină spre amenințare."}
+            ? "Mâna a preferat acuza. Într-un clasament care măsoară oprirea degetului, titlurile astea urcă singure."
+            : "Ai ocolit alarma. E posibil, și e exact mușchiul pe care un feed de indignare nu îl antrenează. Efectul de grup tot înclină spre amenințare."}{" "}
+          Brady, 2017, pe 563.312 mesaje, a măsurat retweet-ul, nu alegerea a trei titluri: circa 19%
+          în plus pentru fiecare cuvânt moral-emoțional.
         </p>
       )}
     </Panel>
@@ -249,7 +257,9 @@ export function MenuLab() {
           </ul>
           <p className="nous-read mt-3 text-sm">
             Senzația de descoperire e reală. Este incompletă. Ai ales din ce era pe raft. Ce lipsea
-            nu a putut fi ales, chiar dacă click-ul a fost al tău.
+            nu a putut fi ales, chiar dacă click-ul a fost al tău. Raftul ascuns nu are N propriu.
+            Johnson și Goldstein, 2003: 161 de respondenți, 42% când acordul trebuia bifat, 82% când
+            trebuia debifat.
           </p>
         </div>
       )}
@@ -273,9 +283,21 @@ export function CompareLab() {
     <Panel>
       {phase === "before" && (
         <div className="flex flex-col gap-3">
-          <p className="nous-read text-sm">Înainte de orice cadru: cum e ziua ta, de la 1 la 7, așa cum e în cameră.</p>
+          <p className="nous-read text-sm">
+            Înainte de orice cadru: cum e ziua ta, de la 1 la 7, așa cum e în cameră. Festinger, 1954,
+            nu dă N în textul citit. Orben și Przybylski, 2019: 355.358 de adolescenți,
+            asocierea ecranului cu starea a fost cel mult 0,4%. Coșul de vârfuri de aici nu e acel
+            studiu.
+          </p>
           <p className="tabular-nums">Ziua: {before}</p>
-          <input type="range" min={1} max={7} value={before} onChange={(event) => setBefore(Number(event.target.value))} />
+          <input
+            type="range"
+            min={1}
+            max={7}
+            value={before}
+            onChange={(event) => setBefore(Number(event.target.value))}
+            className="min-h-11 w-full"
+          />
           <Btn onClick={() => setPhase("reel")}>Arată vârfurile altora</Btn>
         </div>
       )}
@@ -295,16 +317,23 @@ export function CompareLab() {
         <div className="flex flex-col gap-3">
           <p className="text-sm">Aceeași zi, aceeași cameră. Cum o notezi acum?</p>
           <p className="tabular-nums">Ziua: {after}</p>
-          <input type="range" min={1} max={7} value={after} onChange={(event) => setAfter(Number(event.target.value))} />
+          <input
+            type="range"
+            min={1}
+            max={7}
+            value={after}
+            onChange={(event) => setAfter(Number(event.target.value))}
+            className="min-h-11 w-full"
+          />
           <Btn onClick={() => setPhase("done")}>Compară</Btn>
         </div>
       )}
       {phase === "done" && (
         <p className="nous-read text-sm">
-          Înainte {before}, după {after}, diferență {after - before}. Festinger: fără o măsură
-          obiectivă, te situezi prin alții. Feed-ul nu îți arată media lor. Îți arată un coș de
-          maxime. Orben și Przybylski, 2019: pe 355.358 de adolescenți, asocierea a fost cel mult
-          0,4% din variația bunăstării. O seară poate tot să se mute. Nu e un diagnostic. Este o
+          Înainte {before}, după {after}, diferență {after - before}. Festinger, 1954: fără o măsură
+          obiectivă, te situezi prin alții. Textul nu dă N. Feed-ul nu îți arată media lor. Îți arată
+          un coș de maxime. Orben și Przybylski, 2019: pe 355.358 de adolescenți, asocierea a fost cel
+          mult 0,4% din variația bunăstării. O seară poate tot să se mute. Nu e un diagnostic. Este o
           comparație cu un raft trucat.
         </p>
       )}
@@ -331,7 +360,10 @@ export function OutrageLab() {
     <Panel>
       <p className="nous-read text-sm">
         Indignarea cere viteză. Verificarea cere o sursă. Nu măsurăm o amigdală. Măsurăm cât de
-        repede pleacă degetul înainte de numitor.
+        repede pleacă degetul înainte de numitor. Proba asta nu are un N propriu. Costafreda și
+        colab., 2008: 385 de studii PET și fMRI. Stimulii emoționali au activat amigdala mai des
+        decât cei neutri. Adolphs, 1999: 9 persoane cu leziune bilaterală, afectate la frică, nu la
+        fețele fericite. Cazul S.M. rămâne un om, nu o populație.
       </p>
       <p className="mt-4 font-display text-2xl">{claim.text}</p>
       {!path && (
@@ -351,7 +383,10 @@ export function OutrageLab() {
           <p className="nous-read mt-3 text-sm">
             {path === "share"
               ? "Viteza s-a simțit ca datorie civică. Sursa nu era în propoziție. Hijack-ul popular spune că prefrontalul s-a stins. Mai exact: saliența a câștigat pentru că regula, cere sursa, nu era în drum."
-              : "Pauza a lăsat regula să intre. Nu ai dovedit că ești imun. Ai mutat decizia de pe indiciul moral pe propoziție. Asta e toată apărarea care încape într-un buton."}
+              : "Pauza a lăsat regula să intre. Nu ai dovedit că ești imun. Ai mutat decizia de pe indiciul moral pe propoziție. Asta e toată apărarea care încape într-un buton."}{" "}
+            Butonul nu are un studiu numărat. Costafreda, 2008, pe 385 de studii, și Adolphs, 1999,
+            pe 9 oameni, măsoară amigdala, nu viteza de distribuire. Cazul S.M. rămâne un om, nu o
+            populație.
           </p>
         </div>
       )}

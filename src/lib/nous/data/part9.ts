@@ -422,28 +422,35 @@ export const part9: Entry[] = [
     title: "Zece minute, nu șase ore",
     kicker: "Schiller, Monfils, Raio, LeDoux & Phelps, 2010",
     summary:
-      "O frică condiționată la un pătrat colorat a putut fi rescrisă dacă extincția începea la 10 minute după o singură reamintire. La 6 ore, sau fără reamintire, frica s-a întors a doua zi. Articolul spune că blocajul, pe memoria reactivată, a ținut cel puțin un an.",
+      "În 2010, extincția începută la 10 minute după o reamintire a blocat revenirea fricii la un pătrat colorat. La 6 ore, sau fără reamintire, frica s-a întors. Reanaliza din 2020 a numit rezultatul nesigur când excluderile nu mai sunt cele originale.",
     mechanism:
       "Reconsolidarea: recuperarea face urma labilă pentru o fereastră scurtă. Informația nouă, extincția, poate intra în urmă, nu doar peste ea. De aceea 10 minute și 6 ore nu sunt același tratament. Efectul a fost selectiv pentru stimulul reactivat, nu pentru un altul învățat în aceeași zi. Nu e ștergere garantată. Este o actualizare în fereastră.",
     substrate:
       "Conductanță a pielii, șoc la încheietură, doi stimuli vizuali. Amigdală implicată de literatura de condiționare, nu desenată aici ca o pată unică. Nature, 2010, 463:49–53.",
     evidence:
-      "Trei brațe: reamintire apoi extincție la 10 minute, reamintire apoi extincție la 6 ore, extincție fără reamintire. Doar fereastra de 10 minute a blocat revenirea fricii la re-test. Abstractul raportează persistență de cel puțin un an și selectivitate pentru memoria reactivată.",
+      "Experimentul 1 a analizat 65 de oameni, câte 20, 23 și 22 pe grup. Experimentul 2 a analizat 18. Extincția la 10 minute: t = 0,28. Fără reamintire: t = 2,69. La 6 ore: t = 2,66. Autorii au raportat persistență pe 19 din 65. Chalkia, Cortex, 2020, a reanalizat experimentul 1: 65, 74, 35 și 84, după criteriul de excludere. Pe eșantionul complet, diferența dintre grupuri a dispărut.",
     signature: "„Trauma se șterge dacă o redeschizi.” Fără fereastră, fără stimul precis, fără măsură.",
     recognize: "Dacă metoda nu separă 10 minute de 6 ore, nu e protocolul lui Schiller. E o poveste despre uitare.",
     design: "Pentru o frică de laborator, contează când vii cu informația nouă după reactivare. Nu promite asta ca tratament de traumă.",
     refuse: "Nu redeschide o amintire traumatică ca să o „rescrii” fără un cadru clinic. Laboratorul nu îți dă voie.",
     limits:
-      "Șoc pe piele, pătrate colorate, conductanță. Nu e PTSD. Traducerea clinică nu e închisă și nu citez aici o rată de vindecare pe care articolul nu o are. Un an este urmărirea raportată de autori pe paradigma lor, nu o garanție.",
+      "Șoc pe piele, pătrate colorate, conductanță. Nu e PTSD. Traducerea clinică nu e închisă. Un an este urmărirea raportată de autori, nu o garanție. Reanaliza din 2020 a găsit că diferența dintre grupuri depinde de criteriul de excludere.",
     tags: ["schiller", "reconsolidare", "phelps", "ledoux", "extinctie", "2010", "fereastra"],
     related: ["reconsolidare", "protocol-sm", "conditionare-clasica"],
     protocols: [
       {
         cite: "Schiller et al., Nature, 2010, 463:49",
-        n: "trei brațe: 10 min, 6 h, fără reamintire",
+        n: "experimentul 1: 65 analizați, câte 20, 23 și 22 pe grup; experimentul 2: 18",
         result:
-          "Doar extincția din interiorul ferestrei de 10 minute a blocat revenirea fricii. Efect selectiv pe stimulul reactivat. Autorii raportează persistență de cel puțin un an.",
-        status: "ține",
+          "Extincția la 10 minute după reamintire a blocat revenirea spontană a fricii, t = 0,28. Fără reamintire, t = 2,69. La 6 ore, t = 2,66. Autorii au raportat persistență de cel puțin un an pe 19 din 65.",
+        status: "contestat",
+      },
+      {
+        cite: "Chalkia, Van Oudenhove & Beckers, Cortex, 2020",
+        n: "reanaliză pe datele lui Schiller: 65, 74, 35 și 84 în experimentul 1, după criteriul de excludere",
+        result:
+          "Cu excluderile originale, tiparul din interiorul grupului a putut fi reprodus. Cu criterii principiale sau pe eșantionul complet, diferența de revenire între grupuri a dispărut. Autorii au numit rezultatele din 2010 nesigure.",
+        status: "contestat",
       },
     ],
   }),

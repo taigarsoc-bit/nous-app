@@ -13,6 +13,9 @@ import { part11 } from "@/lib/nous/data/part11";
 import { part12 } from "@/lib/nous/data/part12";
 import { part13 } from "@/lib/nous/data/part13";
 import { part14 } from "@/lib/nous/data/part14";
+import { batchMemory } from "@/lib/nous/data/batch-memory";
+import { batchMind } from "@/lib/nous/data/batch-mind";
+import { batchSocial } from "@/lib/nous/data/batch-social";
 import { researchById } from "@/lib/nous/research";
 
 export const nodes: { id: NodeId; label: string; role: string; x: number; y: number }[] = [
@@ -71,6 +74,9 @@ export const entries: Entry[] = attachResearch([
   ...part12,
   ...part13,
   ...part14,
+  ...batchSocial,
+  ...batchMind,
+  ...batchMemory,
 ]);
 
 export const entryById = new Map(entries.map((item) => [item.id, item]));

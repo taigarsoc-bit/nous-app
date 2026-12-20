@@ -88,6 +88,22 @@ export const part1: Entry[] = [
     limits: "Nu diagnostica pe nimeni dintr-o reacție. Frica socială și cea fizică nu sunt identice.",
     tags: ["amigdala", "frica", "amenintare", "conditionare", "salienta"],
     related: ["axa-stres", "memorie-context", "scarcitate"],
+    protocols: [
+      {
+        cite: "Costafreda, Brammer, David & Fu, Brain Research Reviews, 2008",
+        n: "385 de studii PET și fMRI",
+        result:
+          "Stimulii emoționali au avut o probabilitate mai mare de activare a amigdalei decât cei neutri. Frica și dezgustul au avut o probabilitate mai mare decât fericirea. Învățarea aversivă a urcat și ea probabilitatea.",
+        status: "ține",
+      },
+      {
+        cite: "Adolphs et al., Neuropsychologia, 1999",
+        n: "9 persoane cu leziune bilaterală de amigdală",
+        result:
+          "Grupul a fost afectat la recunoașterea fricii față de controale. Performanțele individuale au mers de la afectare severă la aproape normale. Niciun subiect nu a fost afectat la recunoașterea fețelor fericite.",
+        status: "mic",
+      },
+    ],
   },
   {
     id: "memorie-context",
@@ -132,6 +148,22 @@ export const part1: Entry[] = [
     limits: "Granița dintre reconsolidare și extincție e încă disputată.",
     tags: ["reconsolidare", "memorie", "extinctie", "nader", "schafe"],
     related: ["memorie-context", "memorie-falsa", "salienta"],
+    protocols: [
+      {
+        cite: "Schiller et al., Nature, 2010",
+        n: "experimentul 1: 65 analizați, câte 20, 23 și 22 pe grup; experimentul 2: 18",
+        result:
+          "Extincția la 10 minute după reamintire a blocat revenirea spontană a fricii, t = 0,28. Fără reamintire, t = 2,69. La 6 ore, t = 2,66. Autorii au raportat persistență de cel puțin un an pe 19 din 65.",
+        status: "contestat",
+      },
+      {
+        cite: "Chalkia, Van Oudenhove & Beckers, Cortex, 2020",
+        n: "reanaliză pe datele lui Schiller: 65, 74, 35 și 84 în experimentul 1, după criteriul de excludere",
+        result:
+          "Cu excluderile originale, tiparul din interiorul grupului a putut fi reprodus. Cu criterii principiale sau pe eșantionul complet, diferența de revenire între grupuri a dispărut. Autorii au numit rezultatele din 2010 nesigure.",
+        status: "contestat",
+      },
+    ],
   },
   {
     id: "rpe",
@@ -154,6 +186,15 @@ export const part1: Entry[] = [
     limits: "Dopamina face și mișcare, și efort, și saliență. Nu e nici fericire, nici doar o formulă.",
     tags: ["dopamina", "recompensa", "striatum", "rpe", "schultz", "dayan", "montague"],
     related: ["wanting-liking", "obicei", "frictiune"],
+    protocols: [
+      {
+        cite: "Pessiglione et al., Nature, 2006",
+        n: "39 de adulți scanați: 13 placebo, 13 haloperidol, 13 L-DOPA",
+        result:
+          "L-DOPA a câștigat 66,7 lire, eroare standard 1,00. Haloperidolul a câștigat 61,0, eroare standard 2,10, P < 0,05. Pierderile nu s-au despărțit la fel: 26,7 față de 28,9. Semnalul striatal de eroare de predicție a fost modulat de droguri pe câștiguri, nu pe pierderi.",
+        status: "mic",
+      },
+    ],
   },
   {
     id: "wanting-liking",
@@ -176,6 +217,15 @@ export const part1: Entry[] = [
     limits: "Nu orice dorință intensă e dependență. Despărțirea e semnalul, nu intensitatea.",
     tags: ["wanting", "liking", "berridge", "robinson", "craving", "dependenta", "dopamina"],
     related: ["rpe", "obicei", "salienta"],
+    protocols: [
+      {
+        cite: "Pool, Brosch, Delplanque & Sander, JEP: Animal Learning and Cognition, 2015",
+        n: "36 analizați, câte 18 pe grup; 41 recrutați, 5 excluși",
+        result:
+          "Sub stres, indiciul legat de mirosul de ciocolată a crescut strângerile față de grupul fără stres, t(34) = 2,32, p = 0,02, d = 0,77. Plăcerea mirosului nu s-a deosebit, t(34) = 0,19, p = 0,85.",
+        status: "mic",
+      },
+    ],
   },
   {
     id: "interoceptie",
@@ -242,6 +292,15 @@ export const part1: Entry[] = [
     limits: "Procesarea predictivă riscă să explice orice. E o lentilă, nu o dovadă.",
     tags: ["predictie", "friston", "clark", "perceptie", "atentie"],
     related: ["sisteme-duale", "confirmare", "rpe"],
+    protocols: [
+      {
+        cite: "Kok, Jehee & de Lange, Neuron, 2012",
+        n: "20 recrutați, 18 analizați",
+        result:
+          "Orientarea așteptată a scăzut răspunsul în V1, F(1,17) = 14,3, p = 0,002. Clasificarea orientării a fost totuși mai bună pentru stimulul așteptat, F(1,17) = 8,3, p = 0,010. Câștigul neural s-a legat de cel comportamental, r = 0,53, p = 0,023.",
+        status: "mic",
+      },
+    ],
   },
   {
     id: "axa-stres",

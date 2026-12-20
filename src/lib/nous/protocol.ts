@@ -15,7 +15,10 @@ export function hasCountedN(n: string) {
 export function animalOnly(n: string, result: string) {
   const sample = fold(n);
   const note = fold(result);
-  if (/nu e un studiu pe oameni|nu un esantion de oameni/.test(`${sample} ${note}`)) return true;
+  if (/nu e un studiu pe oameni/.test(`${sample} ${note}`)) return true;
+  if (/nu un esantion de oameni/.test(`${sample} ${note}`) && /(macac|sobolan|maimut|porumb|cain|modele animale)/.test(`${sample} ${note}`)) {
+    return true;
+  }
   if (!/(macac|sobolan|maimut|porumb|cain|modele animale)/.test(sample)) return false;
   return !/\bla om\b/.test(sample);
 }

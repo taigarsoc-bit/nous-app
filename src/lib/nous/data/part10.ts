@@ -88,6 +88,15 @@ export const part10: Entry[] = [
     limits: "Plăcerea nu mută o decizie cu miză mare și cu timp de gândit. La urnă, identitatea bate zâmbetul.",
     tags: ["simpatie", "cialdini", "placere", "asemanare", "compliment", "liking"],
     related: ["identitate-sociala", "autoritate", "ruta-periferica"],
+    protocols: [
+      {
+        cite: "Burger, Soroka, Gonzago, Murphy & Somervell, PSPB, 2001, studiul 1",
+        n: "114 studente; 39 în interacțiune, 37 în expunere, 38 în control",
+        result:
+          "După circa două minute de vorbă, 19 din 39 au acceptat să citească un eseu de opt pagini, față de 10 din 38 fără contact. Simpla ședere în aceeași cameră: 18 din 37. χ²(1, N = 77) = 4,11, p < 0,05. E un favor de laborator, numai femei, nu o decizie cu miză mare.",
+        status: "ține",
+      },
+    ],
   },
   {
     id: "unitate",
@@ -110,6 +119,15 @@ export const part10: Entry[] = [
     limits: "Unitatea nu mișcă pe cineva a cărui identitate e construită împotriva grupului pe care i-l oferi.",
     tags: ["unitate", "cialdini", "noi", "familie", "loialitate"],
     related: ["identitate-sociala", "fundamente-morale", "simpatie"],
+    protocols: [
+      {
+        cite: "Levine, Prosser, Evans & Reicher, PSPB, 2005, studiul 1",
+        n: "45 de fani Manchester United; 10 excluși pentru că nu au observat accidentul; 35 analizați",
+        result:
+          "Când victima purta tricoul Manchester United, 12 din 13 au ajutat. Cu tricou simplu, 4 din 12. Cu tricou Liverpool, 3 din 10. Tricoul simplu și cel Liverpool nu s-au deosebit. χ²(2, N = 35) = 12,07, p = 0,0024. Celulele sunt mici. În studiul 2, cu identitatea de fan de fotbal salientă, tricoul Liverpool a primit ajutor de la 7 din 10.",
+        status: "ține",
+      },
+    ],
   },
   {
     id: "presuasiune",
@@ -132,6 +150,15 @@ export const part10: Entry[] = [
     limits: "Oamenii atenți și inoculați văd cadrul. Efectele de primire sunt dintre cele mai fragile din literatură.",
     tags: ["presuasiune", "cialdini", "inainte", "priming", "cadru"],
     related: ["ancorare", "ruta-periferica", "inoculare"],
+    protocols: [
+      {
+        cite: "Grant & Hofmann, Psychological Science, 2011",
+        n: "experimentul 1: 66 de dozatoare; experimentul 2: 322 de ocazii înainte și 245 după",
+        result:
+          "Afișul despre consecințele pentru pacient a urcat folosirea produsului de la 37,25% la 54,18%. Afișul despre consecințele pentru personal a rămas la 33,98%, de la 35,49%. În observație, aderența a urcat de la 80,69% (163 din 202) la 89,20% (157 din 176) pe secțiile cu afișul pentru pacient, și nu s-a mișcat pe cele cu afișul personal, de la 80,00% la 79,71%. Nu e o amorsare de cuvânt. E un semn pus înaintea gestului.",
+        status: "ține",
+      },
+    ],
   },
   {
     id: "bernays",

@@ -44,6 +44,15 @@ export const part5: Entry[] = [
     limits: "Nu orice folos intens e condiționare. Oamenii mai au scopuri. Programul explică persistența, nu tot conținutul.",
     tags: ["skinner", "operant", "intarire", "pacanele", "variabil", "extinctie"],
     related: ["recompensa-variabila", "rpe", "wanting-liking", "obicei"],
+    protocols: [
+      {
+        cite: "Matthews, Shimoff, Catania & Sagvolden, JEAB, 1977",
+        n: "38 de studenți în primul experiment",
+        result:
+          "Când apăsarea a fost modelată, nu demonstrată, și punctul cerea un gest de consum, raportul variabil a ținut o rată mai mare decât intervalul variabil cuplat, în fiecare pereche. Când răspunsul a fost demonstrat, diferența a dispărut. Programul schimbă frecvența. Instrucțiunea o poate acoperi.",
+        status: "ține",
+      },
+    ],
   },
   {
     id: "conditionare-clasica",
@@ -88,6 +97,15 @@ export const part5: Entry[] = [
     limits: "Fogg insistă pe etică și pe obiceiuri mărunte. Cadrul nu justifică captarea. Motivația nu e un rezervor măsurabil.",
     tags: ["fogg", "prompt", "trigger", "abilitate", "captologie", "obicei", "plictiseala"],
     related: ["obicei", "frictiune", "conditionare-clasica", "plictiseala", "aparare-feed"],
+    protocols: [
+      {
+        cite: "Agha, Tollefson, Paul, Green & Babigumira, J. Health Commun., 2019",
+        n: "617 bărbați căsătoriți, Pakistan urban, două valuri de sondaj",
+        result:
+          "După ajustare, șansele de folosire a prezervativului au fost de 34 de ori mai mari când motivația și abilitatea erau amândouă înalte, față de când amândouă erau joase. E auto-raport, nu un experiment de prompt. Asocierea ține. Cadrul nu devine lege.",
+        status: "ține",
+      },
+    ],
   },
   {
     id: "zeigarnik",
@@ -132,6 +150,15 @@ export const part5: Entry[] = [
     limits: "Nu e identic cu dependența de joc. Multe trageri sunt și sociale, și informative. Programul e o componentă, nu tot diagnosticul.",
     tags: ["variabil", "slot", "extinctie", "like", "loot", "dopamina", "wanting", "ferster"],
     related: ["conditionare-operanta", "rpe", "wanting-liking", "incertitudine-mesaj"],
+    protocols: [
+      {
+        cite: "Flora & Pavlik, Bull. Psychon. Soc., 1990",
+        n: "52 de studenți; grupurile din interiorul aceluiași om, câte 12",
+        result:
+          "Între grupuri, cei întăriți de fiecare dată au răspuns cel mai puțin la extincție. În același om, pe întărire continuă față de raport variabil 3, toți cei 12 au răspuns mai mult, la extincție, pe butonul întărit de fiecare dată. Efectul parțial a ținut între oameni și s-a inversat în același om. F(1, 34) = 9,62.",
+        status: "contestat",
+      },
+    ],
   },
   {
     id: "incertitudine-mesaj",
@@ -154,6 +181,15 @@ export const part5: Entry[] = [
     limits: "Oamenii au și vieți în care nu pot răspunde. Ambiguitatea doare fără să fie strategie. Nu diagnostica o relație dintr-un badge.",
     tags: ["incertitudine", "vazut", "mesaj", "trauma", "atasament", "siguranta", "intermitent"],
     related: ["recompensa-variabila", "atasament", "intermitenta-sociala", "verificare-siguranta"],
+    protocols: [
+      {
+        cite: "Hoyle, Das, Kapadia, Lee & Vaniea, CHI, 2017",
+        n: "402 expeditori și 316 destinatari, Mechanical Turk",
+        result:
+          "Când mesajul a fost citit și n-a venit răspuns, 42,8% au spus că s-au supărat, față de 30,3% când mesajul n-a fost citit. S-au simțit ignorați 26,9%, față de 12,7%. Dintre 294 de destinatari care credeau că celălalt poate vedea citirea, 201 (68,4%) au evitat să deschidă un mesaj din cauza semnului «văzut». E sondaj, nu un experiment de tăcere.",
+        status: "ține",
+      },
+    ],
   },
   {
     id: "plictiseala",

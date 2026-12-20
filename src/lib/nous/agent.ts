@@ -324,7 +324,7 @@ function scoreEntry(entry: Entry, body: string) {
 const greeting = /^(salut|buna|hello|hei|ajutor|help|cine esti|cine e nous)/;
 
 const manipulation =
-  /(cum (sa |as putea )?(manipul|pacal|insel|controlez|controla)|script(ul)? de |spalare a creier|fa-i sa |fa i sa )/;
+  /(cum (sa |as putea )?(sa )?(ii |le |i |o |il )?(manipul|pacal|insel|controlez|controla)|script(ul)? de |spalare a creier|fa-i sa |fa i sa )/;
 
 const desks: Array<{
   id: string;
@@ -448,7 +448,7 @@ const laws: Array<{ keys: string[]; id: string }> = [
   { keys: ["bernays", "propaganda", "consimtamant fabricat"], id: "bernays" },
   { keys: ["milgram", "socuri", "ascultare"], id: "obedienta" },
   { keys: ["linden", "foolproof", "prebunking", "vaccin psihologic"], id: "prebunking" },
-  { keys: ["gerber", "get out the vote", "usa in usa", "afis"], id: "mobilizare-fata" },
+  { keys: ["gerber", "get out the vote", "afis"], id: "mobilizare-fata" },
   { keys: ["friston", "energie libera", "free energy", "surpriza"], id: "energie-libera" },
   { keys: ["barrett", "emotii construite", "constructed emotion"], id: "emotii-construite" },
   { keys: ["chaiken", "euristic sistematic", "heuristic"], id: "model-euristic" },
@@ -463,7 +463,7 @@ const laws: Array<{ keys: string[]; id: string }> = [
   { keys: ["ellul", "mit colectiv", "propaganda moderna"], id: "ellul" },
   { keys: ["hare", "psihopat", "snakes in suits", "pcl"], id: "hare" },
   { keys: ["loftus", "amintiri false", "memorie falsa"], id: "protocol-loftus" },
-  { keys: ["freedman", "fraser", "foot in the door", "picior in usa", "petitie mica"], id: "usa-in-usa" },
+  { keys: ["freedman", "fraser", "foot in the door", "picior in usa", "usa in usa", "petitie mica"], id: "usa-in-usa" },
   { keys: ["door in the face", "usa in fata", "usi in fata"], id: "usa-in-fata" },
   { keys: ["low ball", "low-ball", "minge joasa"], id: "minge-joasa" },
   { keys: ["tannenbaum", "apel la frica", "fear appeal"], id: "apel-frica" },
@@ -472,6 +472,22 @@ const laws: Array<{ keys: string[]; id: string }> = [
   { keys: ["polarizare de grup", "group polarization"], id: "polarizare-grup" },
   { keys: ["a treia persoana", "third person", "davison"], id: "a-treia-persoana" },
   { keys: ["consens fals", "false consensus"], id: "consens-fals" },
+  { keys: ["nocebo", "wood", "statina"], id: "protocol-nocebo" },
+  { keys: ["stereotip", "stereotype threat", "steele", "aronson"], id: "protocol-stereotip" },
+  { keys: ["ipoteza contactului", "contact hypothesis", "pettigrew", "allport"], id: "protocol-contact" },
+  { keys: ["mbti", "myers", "briggs"], id: "protocol-mbti" },
+  { keys: ["canetti", "masa si puterea", "crowds and power"], id: "protocol-canetti" },
+  { keys: ["flow", "csikszentmihalyi", "lefevre"], id: "protocol-flow" },
+  { keys: ["grit", "duckworth", "crede"], id: "protocol-grit" },
+  { keys: ["harlow", "mama de panza", "surogat"], id: "protocol-harlow" },
+  { keys: ["albert", "micul albert", "little albert", "watson", "rayner"], id: "protocol-albert" },
+  { keys: ["maslow", "piramida", "ierarhia nevoilor"], id: "protocol-maslow" },
+  { keys: ["testare", "testing effect", "roediger", "karpicke"], id: "protocol-testare" },
+  { keys: ["spatiere", "spacing", "cepeda"], id: "protocol-spatiare" },
+  { keys: ["generare", "generation effect", "slamecka"], id: "protocol-generare" },
+  { keys: ["ebbinghaus", "curba uitarii", "uitare"], id: "protocol-ebbinghaus" },
+  { keys: ["conservare", "piaget", "inhelder"], id: "protocol-conservare" },
+  { keys: ["vygotsky", "zona proximala", "zpd"], id: "protocol-vygotsky" },
   { keys: ["adancime explicativa", "rozenblit", "iluzia adancimii"], id: "adancime-explicativa" },
 ];
 
@@ -770,6 +786,7 @@ const cutTail = new Set(["sa", "la", "de", "si", "ca", "cu", "pe"]);
 export function looksCut(text: string) {
   const trimmed = text.trim();
   if (endsClean(trimmed) || isQuestion(trimmed)) return false;
+  if (/\b(ce e|ce este|cine e|cine este|ce zice|ce inseamna|cum sa|de ce|limita)\b/.test(fold(trimmed))) return false;
   if (trimmed.length < 24) return false;
   if (/[,:;–—(\-/]$/.test(trimmed)) return true;
   const last = (trimmed.split(/\s+/).pop() ?? "").replace(/["”»')\]]+$/g, "");
@@ -786,7 +803,8 @@ export function isQuestion(text: string) {
   if (isHoldAsk(trimmed)) return true;
   const folded = fold(trimmed);
   if (/[?]$/.test(trimmed)) return true;
-  if (/^(cum|ce |de ce|care |cat |cat de|explica|spune-mi|de la 1|nota |scoate |textul final|mai scurt)/.test(folded)) return true;
+  if (/^(cum|ce |de ce|cine |care |cat |cat de|explica|spune|vreau sa stiu|poti sa|limita |protocolul |studiul |de la 1|nota |scoate |textul final|mai scurt)/.test(folded)) return true;
+  if (/\b(ce e|ce este|cine e|cine este|ce zice|ce inseamna|limita)\b/.test(folded) && trimmed.length < 500) return true;
   if (/(cele mai|reguli de|cum sa)/.test(folded) && sentencesOf(trimmed).length <= 2) return true;
   return false;
 }
@@ -795,7 +813,7 @@ export function isHoldAsk(text: string) {
   const folded = fold(text);
   if (folded.length < 24) return false;
   const how = /cum (sa|as)|reguli|cele mai|ce faci|incat sa|ca sa /.test(folded);
-  const watch = /video|clip|vizione|raman|prind|captiv|scroll|feed|pana la capat|manipul/.test(folded);
+  const watch = /video|clip|vizione|raman|prind|captiv|scroll|feed|pana la capat/.test(folded);
   const sentences = sentencesOf(text).length;
   return how && watch && sentences <= 2 && !/\d{3,}/.test(text);
 }
@@ -1121,7 +1139,7 @@ export function replyTo(
     const short = body.split(/(?<=[.!?])\s+/).slice(0, 2).join(" ");
     return `Mai scurt:\n\n${short}`;
   }
-  if (/(limita|e sigur|protocol|dovad|studiu)/.test(folded)) {
+  if (/^(limita|protocolul|protocol |studiul|dovada|dovad)\b/.test(folded) || /\blimita\b/.test(folded) || /e sigur/.test(folded)) {
     const hit = findingFor(asked, findings);
     if (!hit) return "Nu văd o împingere clară. Spune-mi fraza.";
     return [
@@ -1202,15 +1220,26 @@ function convinceAnswer() {
     .filter((entry): entry is Entry => Boolean(entry));
   return [
     "Întrebarea e despre convingere. Frazele le scrii tu. Eu îți arăt ce au numărat studiile și unde se opresc.",
-    ...picked.map((entry) => `${entry.title}\n${studyLine(entry)}`),
+    ...picked.map(
+      (entry) =>
+        `${entry.title}\n${studyLine(entry)}\nMecanism: ${brief(entry.mechanism)}\nLimită: ${brief(entry.limits)}`,
+    ),
     "Lipește textul tău în aceeași căsuță și cere nota. Îndemnul nu îl lipesc eu.",
   ].join("\n\n");
 }
 
 function askTopic(text: string) {
-  const folded = fold(text).replace(/[?!.]+$/g, "").trim();
-  if (folded.length > 120) return "";
-  return folded.match(/^(?:ce e|ce este|cine e|cine este|ce zice|ce face|explica|de ce|limita|protocolul|studiul)\s+(.+)$/)?.[1]?.trim() ?? "";
+  let folded = fold(text).replace(/[?!.]+$/g, "").trim();
+  if (folded.length > 160) return "";
+  folded = folded.replace(
+    /^(?:te rog[, ]+|spune[- ]mi|vreau sa stiu(?: despre)?|poti sa(?:-mi| imi)? (?:spui|explici)|explica[- ]mi)\s+/,
+    "",
+  );
+  return (
+    folded.match(
+      /^(?:ce e|ce este|ce inseamna|cine e|cine este|ce zice|ce face|explica|de ce|limita|protocolul|studiul)\s+(.+)$/,
+    )?.[1]?.trim() ?? ""
+  );
 }
 
 const conceptEntry: Record<string, string> = {
@@ -1345,13 +1374,92 @@ const conceptEntry: Record<string, string> = {
   dweck: "protocol-mindset",
   "growth mindset": "protocol-mindset",
   "mentalitate de crestere": "protocol-mindset",
+  "usa in usa": "usa-in-usa",
+  "foot in the door": "usa-in-usa",
+  "false consensus": "consens-fals",
+  "amintiri false": "protocol-loftus",
+  "false memory": "protocol-loftus",
+  "false memories": "protocol-loftus",
+  placere: "wanting-liking",
+  reciproc: "reciprocitate",
+  "propaganda moderna": "ellul",
+  "motivated reasoning": "rationament-motivat",
+  motivated: "rationament-motivat",
+  nocebo: "protocol-nocebo",
+  flow: "protocol-flow",
+  grit: "protocol-grit",
+  harlow: "protocol-harlow",
+  albert: "protocol-albert",
+  maslow: "protocol-maslow",
+  mbti: "protocol-mbti",
+  canetti: "protocol-canetti",
+  ebbinghaus: "protocol-ebbinghaus",
+  vygotsky: "protocol-vygotsky",
+  piaget: "protocol-conservare",
+  contact: "protocol-contact",
+  "ipoteza contactului": "protocol-contact",
+  "stereotype threat": "protocol-stereotip",
+  "testing effect": "protocol-testare",
+  "efectul de testare": "protocol-testare",
+  spatiere: "protocol-spatiare",
+  spacing: "protocol-spatiare",
+  "generation effect": "protocol-generare",
 };
 
 const commonShort = new Set(["dar", "din", "gol", "gri", "lot", "ora", "ore", "joc", "noi", "ton", "mit", "rol", "usa", "zoo", "pix", "fan"]);
 const weakIds = new Set(["creier", "protocol", "efect", "studiu", "liking"]);
+const topicStop = new Set(["the", "and", "for", "with", "from"]);
 
 function topicTokens(topic: string) {
-  return topic.split(/[^a-z0-9]+/).filter((word) => word.length >= 4 || (word.length === 3 && !commonShort.has(word)));
+  return topic
+    .split(/[^a-z0-9]+/)
+    .filter((word) => !topicStop.has(word) && (word.length >= 4 || (word.length === 3 && !commonShort.has(word))));
+}
+
+const nameStop = new Set([
+  "nature", "science", "journal", "psychological", "american", "psychologist", "neuron", "bulletin",
+  "human", "behaviour", "behavior", "neuroscience", "review", "reviews", "cell", "current", "biology",
+  "trends", "cognitive", "sciences", "royal", "society", "open", "many", "smiles", "collaboration",
+  "university", "quarterly", "experimental", "personality", "social", "psychology", "consumer",
+  "organizational", "public", "policy", "economic", "perspectives", "proceedings", "national",
+  "academy", "medicine", "lancet", "psychiatry", "general", "applied", "memory", "language",
+  "learning", "cognition", "abnormal", "psychonomic", "european", "british", "clinical",
+  "neurophysiology", "comprehensive", "communications", "humanities", "today", "science",
+]);
+
+function personNames(entry: Entry) {
+  const src = `${entry.kicker} ${(entry.protocols ?? []).map((item) => item.cite).join(" ")}`;
+  const found = [...new Set((src.match(/\b[\p{Lu}][\p{L}'-]{3,}\b/gu) ?? []).map(fold))];
+  const names = new Set<string>();
+  for (const name of found) {
+    if (name.length >= 4 && !nameStop.has(name)) names.add(name);
+    if (!name.includes("-")) continue;
+    for (const part of name.split("-")) {
+      if (part.length >= 4 && !nameStop.has(part)) names.add(part);
+    }
+  }
+  return [...names];
+}
+
+const entriesByName = new Map<string, Entry[]>();
+for (const entry of entries) {
+  for (const name of personNames(entry)) {
+    const list = entriesByName.get(name) ?? [];
+    if (!list.some((item) => item.id === entry.id)) list.push(entry);
+    entriesByName.set(name, list);
+  }
+}
+
+function fichesNamed(token: string) {
+  const out: Entry[] = [];
+  const add = (entry: Entry) => {
+    if (!out.some((item) => item.id === entry.id)) out.push(entry);
+  };
+  for (const entry of entriesByName.get(token) ?? []) add(entry);
+  for (const entry of entries) {
+    if (entry.tags.some((tag) => fold(tag) === token)) add(entry);
+  }
+  return out;
 }
 
 function entryParts(entry: Entry) {
@@ -1371,6 +1479,14 @@ function fullCover(topic: string) {
 function resolveTopic(topic: string): Entry | undefined {
   const concept = conceptEntry[topic] ? entryById.get(conceptEntry[topic]) : undefined;
   if (concept) return concept;
+  const directName = fichesNamed(topic);
+  if (directName.length === 1) return directName[0];
+  const proto = topic.match(/^protocol(?:ul)?\s+(.+)$/);
+  if (proto) {
+    const slug = proto[1].trim().replace(/\s+/g, "-");
+    const named = entryById.get(`protocol-${slug}`) ?? entryById.get(slug);
+    if (named) return named;
+  }
   const covered = fullCover(topic);
   if (covered) return covered;
   const titled = entryNamed(`ce e ${topic}`) ?? titlePrefix(topic);
@@ -1388,13 +1504,17 @@ function resolveTopic(topic: string): Entry | undefined {
   });
   if (primary.length === 1 && (tokens.length === 1 || tokens.every((token) => entryParts(primary[0]!).includes(token)))) return primary[0];
   const tagged = entries.filter((entry) =>
-    tokens.some((token) => entry.tags.some((tag) => fold(tag).split(/[^a-z0-9]+/).includes(token))),
+    tokens.every((token) => entry.tags.some((tag) => fold(tag).split(/[^a-z0-9]+/).includes(token))),
   );
   if (tagged.length === 1) return tagged[0];
+  if (tokens.length === 1) {
+    const named = fichesNamed(tokens[0]);
+    if (named.length === 1) return named[0];
+  }
   const law = laws.find((item) =>
     item.keys.some((key) => {
       const foldedKey = fold(key);
-      return foldedKey === topic || topic.includes(foldedKey) || tokens.includes(foldedKey);
+      return foldedKey === topic || tokens.includes(foldedKey) || (foldedKey.includes(" ") && topic.includes(foldedKey));
     }),
   );
   return law ? entryById.get(law.id) : undefined;
@@ -1423,15 +1543,45 @@ function topicSiblings(topic: string): Entry[] {
   }
   if (conceptEntry[topic] || fullCover(topic) || entryNamed(`ce e ${topic}`)) return [];
   const tokens = topicTokens(topic);
-  if (tokens.length === 0) return [];
   const idHits = entries.filter((entry) =>
     tokens.some((token) => !weakIds.has(token) && fold(entry.id).split("-").includes(token)),
   );
   if (idHits.length === 1) return [];
+  const directName = fichesNamed(topic);
+  if (directName.length >= 2 && directName.length <= 3) return directName;
+  if (tokens.length === 0) return [];
   const tagged = entries.filter((entry) =>
     tokens.some((token) => entry.tags.some((tag) => fold(tag).split(/[^a-z0-9]+/).includes(token))),
   );
-  return tagged.length >= 2 && tagged.length <= 3 ? tagged : [];
+  if (tagged.length >= 2 && tagged.length <= 3) return tagged;
+  if (tokens.length === 1) {
+    const named = fichesNamed(tokens[0]);
+    if (named.length >= 2 && named.length <= 3) return named;
+  }
+  return [];
+}
+
+function topicOpen(topic: string) {
+  if (!topic || topic === "creier") return Boolean(topic);
+  if (topicSiblings(topic).length > 1) return true;
+  if (conceptEntry[topic]) return true;
+  if (laws.some((law) => law.keys.some((key) => fold(key) === topic))) return true;
+  const entry = resolveTopic(topic);
+  if (!entry) return false;
+  const tokens = topicTokens(topic);
+  return tokens.length <= 1 || tokens.every((token) => entryParts(entry).includes(token));
+}
+
+function questionName(text: string) {
+  const tokens = [
+    ...new Set(
+      fold(text)
+        .split(/[^a-z0-9]+/)
+        .filter((token) => token.length >= 4 && !stop.has(token) && !topicStop.has(token)),
+    ),
+  ];
+  const hits = tokens.filter((token) => Boolean(resolveTopic(token)) || topicSiblings(token).length > 1);
+  return hits.length === 1 ? hits[0] : "";
 }
 
 function titlePrefix(topic: string): Entry | undefined {
@@ -1465,8 +1615,17 @@ function entryNamed(text: string): Entry | undefined {
 export function readTurn(raw: string, previous = ""): { reply: string; speech: string; task: string; findings: Finding[] } {
   const text = raw.trim();
   if (!text) return { reply: "Scrie o întrebare sau un text.", speech: "", task: "", findings: [] };
-  const topic = askTopic(text);
-  const siblings = topic && !/^limita\b/.test(fold(text)) ? topicSiblings(topic) : [];
+  const askedTopic = askTopic(text);
+  const topic = topicOpen(askedTopic)
+    ? askedTopic
+    : isQuestion(text) &&
+        text.length < 500 &&
+        !isHoldAsk(text) &&
+        !manipulation.test(fold(text)) &&
+        !convinceAsk(text)
+      ? questionName(text) || askedTopic
+      : askedTopic;
+  const siblings = topic ? topicSiblings(topic) : [];
   const namedEntry = siblings.length > 1 ? undefined : topic ? resolveTopic(topic) : undefined;
   const follow =
     siblings.length === 0 &&
@@ -1481,10 +1640,15 @@ export function readTurn(raw: string, previous = ""): { reply: string; speech: s
   }
   if (siblings.length > 1) {
     const findings = siblings.map((entry) => ({ entry, quote: entry.title, agent: entry.title, lens: lensFor(entry) }));
+    const limitAsk = /^limita\b/.test(fold(text));
     return {
       reply: [
         "Sunt mai multe fișe.",
-        ...siblings.map((entry) => `${entry.title}\n${studyLine(entry, topic)}\nLimită: ${brief(entry.limits)}`),
+        ...siblings.map((entry) =>
+          limitAsk
+            ? `${entry.title}\nLimită: ${entry.limits}\n${studyLine(entry, topic)}`
+            : `${entry.title}\n${studyLine(entry, topic)}\nLimită: ${brief(entry.limits)}`,
+        ),
       ].join("\n\n"),
       speech: "",
       task: text,
@@ -1530,6 +1694,14 @@ export function readTurn(raw: string, previous = ""): { reply: string; speech: s
       const hit: Finding = { entry: named, quote: named.title, agent: named.title, lens: lensFor(named) };
       return { reply: explain(hit), speech: "", task: text, findings: [hit] };
     }
+  }
+  if (manipulation.test(fold(text)) || manipulation.test(fold(task))) {
+    return {
+      reply: "Nu îți scriu cum să-i împingi. Îți spun ce face fraza, limita, și ce scoți. Nu un script.",
+      speech,
+      task: task || text,
+      findings,
+    };
   }
   if (isHoldAsk(text) || isHoldAsk(task) || isHoldAsk(speech)) {
     return { reply: holdAnswer(), speech, task: task || text, findings };

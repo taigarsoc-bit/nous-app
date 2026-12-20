@@ -66,6 +66,15 @@ export const part6: Entry[] = [
     limits: "Joaca cu imaginea nu e boală. Termenul Snapchat dysmorphia e jurnalistic. Nu îl trata ca pe un cod medical.",
     tags: ["filtru", "snapchat", "dismorfie", "selfie", "higgins", "fata", "rușine"],
     related: ["comparatie-sociala", "sine-narativ", "dezvoltare-adolescent", "sociometru"],
+    protocols: [
+      {
+        cite: "McLean, Paxton, Wertheim & Masters, Int. J. Eat. Disord., 2015",
+        n: "101 fete din clasa a șaptea, vârstă medie 13,1, abatere standard 0,3",
+        result:
+          "Chestionar transversal. Fetele care își distribuiau regulat imagini cu ele au raportat mai multă supraevaluare a formei și a greutății, mai multă nemulțumire de corp, mai multă restricție alimentară și mai multă interiorizare a idealului slab. Printre cele care postau, editarea și investiția în poză, nu expunerea media, s-au legat de aceste griji. Nu arată că filtrul creează tulburarea dismorfică.",
+        status: "mic",
+      },
+    ],
   },
   {
     id: "fomo",
@@ -191,6 +200,15 @@ export const part6: Entry[] = [
     limits: "Oamenii ocupați nu sunt abuzatori. Raritatea poate fi și dor real. Mecanismul spune cum se amplifică preocuparea, nu cine e vinovat.",
     tags: ["intermitent", "trauma", "bonding", "raspuns", "caldura", "disparitie"],
     related: ["incertitudine-mesaj", "atasament", "recompensa-variabila", "conditionare-operanta"],
+    protocols: [
+      {
+        cite: "Gunaydin, Selcuk, Urganci & Yalcintas, SPPS, 2021",
+        n: "165 de cupluri înscrise; 151 de cupluri în eșantionul final",
+        result:
+          "Jurnal de 21 de zile la cupluri noi. Variabilitatea răspunsului partenerului, nu media, a prezis creșterea anxietății de atașament: g50 = 0,321, interval 95% [0,154, 0,488]. Media răspunsului a prezis scăderea evitării: g40 = −0,277. Legătura cu anxietatea a ținut până la 4,5 luni după jurnal. E un jurnal de cuplu, nu un experiment pe notificări.",
+        status: "mic",
+      },
+    ],
   },
   {
     id: "scroll-infinit",
@@ -213,6 +231,15 @@ export const part6: Entry[] = [
     limits: "Unii vor flux continuu și îl folosesc ca pe un radio. Implicitul e problema, nu existența opțiunii.",
     tags: ["scroll", "autoplay", "infinit", "oprire", "feed", "margine"],
     related: ["recompensa-variabila", "frictiune", "somn-deplasare", "modelul-fogg"],
+    protocols: [
+      {
+        cite: "Monge Roffarello & De Luca, CHI EA, 2026",
+        n: "20 de participanți, 10 femei și 10 bărbați, vârstă medie 24,4 ani",
+        result:
+          "Pe TikTok, paginarea a urcat senzația de control de la 4,56 la 4,75. Diferența nu a fost semnificativă, p = 0,222. Distorsiunea de timp a rămas 276,85 secunde, față de 270,70 la fluxul infinit cu autoplay. Înlocuirea autoplay-ului cu pornire la click a urcat controlul la 5,25, p < 0,001. Eșantionul e mic. Studiul nu arată că paginarea, singură, taie sesiunea.",
+        status: "mic",
+      },
+    ],
   },
   {
     id: "streak",
@@ -235,6 +262,15 @@ export const part6: Entry[] = [
     limits: "Unele serii ajută la început, ca un schelet. Devine captură când costul ruperii depășește valoarea zilei.",
     tags: ["streak", "serie", "flacara", "pierdere", "progres", "loialitate"],
     related: ["aversiune-pierdere", "goodhart", "angajament-prealabil", "disonanta"],
+    protocols: [
+      {
+        cite: "Nunes & Drèze, Journal of Consumer Research, 2006, studiul 1",
+        n: "300 de carduri de loialitate, câte 150 pe condiție, la o spălătorie auto",
+        result:
+          "Cardul cu 10 ștampile și 2 deja puse a fost răscumpărat de 34%, față de 19% pentru cardul cu 8 ștampile goale. χ²(1) = 8,1, p < 0,01. Între vizite, grupul cu progres înzestrat a avut în medie cu 2,9 zile mai puțin, F(1, 636) = 5,2, p < 0,05. E un card de spălătorie, nu o flacără de aplicație.",
+        status: "ține",
+      },
+    ],
   },
   {
     id: "reactanta",
@@ -301,6 +337,15 @@ export const part6: Entry[] = [
     limits: "Admirația și ucenicia față de un autor sunt vechi și pot fi sănătoase. Parasocialul e problemă când înlocuiește relațiile în care poți fi văzut și tu.",
     tags: ["parasocial", "influencer", "intimitate", "horton", "fan", "creator"],
     related: ["comparatie-sociala", "intermitenta-sociala", "sine-narativ", "transport-narativ"],
+    protocols: [
+      {
+        cite: "Rubin, Perse & Powell, Human Communication Research, 1985",
+        n: "329 de spectatori de știri locale",
+        result:
+          "Chestionarele au măsurat interacțiunea parasocială cu prezentatorul preferat. Singurătatea și această interacțiune nu s-au corelat. Singurătatea s-a legat de mai puțină comunicare interpersonală și, împreună cu interacțiunea parasocială, de mai multă sprijinire pe televizor. E un chestionar pe știri locale, nu o măsură de influencer. Ipoteza că singurătatea produce relația parasocială nu a ținut în acest eșantion.",
+        status: "mort",
+      },
+    ],
   },
   {
     id: "grandstanding",
@@ -411,6 +456,15 @@ export const part6: Entry[] = [
     limits: "Unele cazuri sunt severe și merită ajutor clinic. Prudența față de cuvânt nu e o negare a suferinței.",
     tags: ["dependenta", "detox", "dopamina", "joc", "compensare", "billieux", "ore"],
     related: ["wanting-liking", "recompensa-variabila", "obicei", "verificare-siguranta"],
+    protocols: [
+      {
+        cite: "Allcott, Braghieri, Eichmeyer & Gentzkow, American Economic Review, 2020",
+        n: "2.743 au primit o ofertă de preț; 1.661 în eșantionul de impact; 1.637 în eșantionul de impact la final",
+        result:
+          "Dezactivarea Facebook pentru patru săptămâni a eliberat circa 60 de minute pe zi. Cunoașterea știrilor a scăzut cu 0,19 abateri standard. Polarizarea a scăzut cu 0,16. Bunăstarea subiectivă a urcat cu 0,09. Efectul pe stare e mic. Nu e un diagnostic de dependență și nu închide dezbaterea.",
+        status: "mic",
+      },
+    ],
   },
   {
     id: "goodhart",
@@ -433,6 +487,15 @@ export const part6: Entry[] = [
     limits: "Fără măsură, te minți în cealaltă direcție. Goodhart nu spune să nu măsori. Spune să nu te închini măsurii.",
     tags: ["goodhart", "metrica", "like", "kpi", "proxy", "cifra", "follower"],
     related: ["sociometru", "streak", "consistenta", "arhitectura-alegerii"],
+    protocols: [
+      {
+        cite: "Reynaert & Sallee, working paper, 12 august 2019",
+        n: "panel de peste 250.000 de șoferi, pe doisprezece ani, în Țările de Jos",
+        result:
+          "După politica din 2007, mașinile din anul de model 2014 au avut un gol de performanță de peste 50% în medie între testul de laborator și consumul pe drum. Circa 65% din câștigul de economie măsurat în laborator, de la introducerea politicii, e fals. Autorii citesc creșterea golului ca pe legea lui Goodhart. E ratingul de emisii, nu like-ul.",
+        status: "ține",
+      },
+    ],
   },
   {
     id: "expunere-mera",

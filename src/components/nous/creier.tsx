@@ -61,6 +61,7 @@ export function Creier({ nodeId }: { initialQ?: string; initialText?: string; in
   const cluster = node ? entriesByNode(node) : [];
   const clusterRef = useRef<HTMLDivElement>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
+  const paneRef = useRef<HTMLDivElement>(null);
   const logRef = useRef<Turn[]>([]);
 
   const [log, setLog] = useState<Turn[]>([]);
@@ -68,6 +69,7 @@ export function Creier({ nodeId }: { initialQ?: string; initialText?: string; in
   const [working, setWorking] = useState("");
   const [deepening, setDeepening] = useState(false);
   const [caught, setCaught] = useState<Finding[]>([]);
+  const [nodesOpen, setNodesOpen] = useState(true);
 
   useEffect(() => {
     const savedLog = loadLog();
@@ -79,8 +81,18 @@ export function Creier({ nodeId }: { initialQ?: string; initialText?: string; in
   }, []);
 
   useEffect(() => {
-    if (node) clusterRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  }, [node]);
+    if (node) setNodesOpen(true);
+    else setNodesOpen(log.length === 0);
+  }, [node, log.length]);
+
+  useEffect(() => {
+    const pane = paneRef.current;
+    const target = clusterRef.current;
+    if (!node || !nodesOpen || !pane || !target) return;
+    const paneBox = pane.getBoundingClientRect();
+    const targetBox = target.getBoundingClientRect();
+    pane.scrollTo({ top: pane.scrollTop + (targetBox.top - paneBox.top), behavior: "smooth" });
+  }, [node, nodesOpen, log]);
 
   function send() {
     const raw = draft.trim();
@@ -141,8 +153,20 @@ export function Creier({ nodeId }: { initialQ?: string; initialText?: string; in
   const liveFindings = live.kind === "answer" || live.kind === "guard" ? live.findings : [];
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-  }, [log]);
+    if (node) return;
+    const pane = paneRef.current;
+    const target = bottomRef.current;
+    if (!pane || !target) return;
+    const paneBox = pane.getBoundingClientRect();
+    const targetBox = target.getBoundingClientRect();
+    const hiddenBelow = targetBox.bottom - paneBox.bottom;
+    const hiddenAbove = paneBox.top - targetBox.top;
+    if (hiddenBelow > 0) {
+      pane.scrollTo({ top: pane.scrollTop + hiddenBelow + 8, behavior: "smooth" });
+    } else if (hiddenAbove > 0) {
+      pane.scrollTo({ top: Math.max(0, pane.scrollTop - hiddenAbove), behavior: "smooth" });
+    }
+  }, [log, node]);
 
   const words = draft.trim().split(/\s+/).filter(Boolean).length;
   const tail = draft.trim().slice(-80);
@@ -187,12 +211,13 @@ export function Creier({ nodeId }: { initialQ?: string; initialText?: string; in
         ];
 
   return (
-    <div className="mx-auto flex max-w-3xl flex-col gap-6">
-      <header className="flex flex-col gap-1">
+    <div className="mx-auto flex h-full min-h-0 w-full max-w-3xl flex-1 flex-col">
+      <header className="flex shrink-0 flex-col gap-1 pb-3">
         <Kicker>Chat</Kicker>
         <h1 className="font-display text-2xl text-fg">NOUS</h1>
       </header>
 
+      <div ref={paneRef} className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto overscroll-contain pb-3">
       {missingNode && <p className="text-sm text-muted">Nodul nu există.</p>}
       {gap && <p className="text-sm text-signal">{gap}</p>}
       {board && (
@@ -290,7 +315,53 @@ export function Creier({ nodeId }: { initialQ?: string; initialText?: string; in
         )}
       </div>
 
-      <div className="sticky bottom-20 z-20 flex flex-col gap-2 bg-bg pb-2 md:bottom-0">
+      <details
+        open={nodesOpen}
+        onToggle={(event) => setNodesOpen(event.currentTarget.open)}
+      >
+        <summary className="min-h-11 cursor-pointer text-sm text-muted">Noduri, audit și trasee</summary>
+        <div className="mt-3 flex flex-col gap-4">
+          <Connectome active={node} />
+          {node && cluster.length > 0 && (
+            <div ref={clusterRef}>
+              <Panel>
+                <p className="mb-2 text-sm font-medium text-fg">{nodeMeta?.label ?? node}</p>
+                <div className="flex flex-col gap-1">
+                  {cluster.map((item) => (
+                    <a key={item.id} href={`?view=creier&nod=${node}&id=${item.id}`} className="min-h-11 text-sm text-accent">
+                      {item.title}
+                    </a>
+                  ))}
+                </div>
+              </Panel>
+            </div>
+          )}
+          <Panel>
+            <p className="mb-2 text-sm font-medium text-fg">Audit</p>
+            <div className="flex flex-col gap-2 text-sm text-muted">
+              {audit.map((row) => (
+                <a key={row.claim} href={`?view=creier&id=${row.id}`} className="min-h-11">
+                  <span className="text-fg">{row.claim}</span> — {row.verdict}
+                </a>
+              ))}
+            </div>
+          </Panel>
+          <Panel>
+            <p className="mb-2 text-sm font-medium text-fg">Trasee</p>
+            <div className="flex flex-col gap-2">
+              {trails.map((trail) => (
+                <a key={trail.id} href={`?view=creier&trail=${trail.id}`} className="min-h-11 text-sm text-accent">
+                  <span className="block text-fg">{trail.title}</span>
+                  <span className="text-muted">{trail.blurb}</span>
+                </a>
+              ))}
+            </div>
+          </Panel>
+        </div>
+      </details>
+      </div>
+
+      <div className="flex shrink-0 flex-col gap-2 border-t border-line bg-bg pt-3 pb-1">
         <label className="flex flex-col gap-1">
           <span className="text-sm text-muted">Scrie aici</span>
           <textarea
@@ -373,48 +444,6 @@ export function Creier({ nodeId }: { initialQ?: string; initialText?: string; in
           )}
         </div>
       </div>
-
-      <details {...(log.length > 0 ? {} : { open: true })}>
-        <summary className="min-h-11 cursor-pointer text-sm text-muted">Noduri, audit și trasee</summary>
-        <div className="mt-3 flex flex-col gap-4">
-          <Connectome active={node} />
-          {node && cluster.length > 0 && (
-            <div ref={clusterRef}>
-              <Panel>
-                <p className="mb-2 text-sm font-medium text-fg">{nodeMeta?.label ?? node}</p>
-                <div className="flex flex-col gap-1">
-                  {cluster.map((item) => (
-                    <a key={item.id} href={`?view=creier&nod=${node}&id=${item.id}`} className="min-h-11 text-sm text-accent">
-                      {item.title}
-                    </a>
-                  ))}
-                </div>
-              </Panel>
-            </div>
-          )}
-          <Panel>
-            <p className="mb-2 text-sm font-medium text-fg">Audit</p>
-            <div className="flex flex-col gap-2 text-sm text-muted">
-              {audit.map((row) => (
-                <a key={row.claim} href={`?view=creier&id=${row.id}`} className="min-h-11">
-                  <span className="text-fg">{row.claim}</span> — {row.verdict}
-                </a>
-              ))}
-            </div>
-          </Panel>
-          <Panel>
-            <p className="mb-2 text-sm font-medium text-fg">Trasee</p>
-            <div className="flex flex-col gap-2">
-              {trails.map((trail) => (
-                <a key={trail.id} href={`?view=creier&trail=${trail.id}`} className="min-h-11 text-sm text-accent">
-                  <span className="block text-fg">{trail.title}</span>
-                  <span className="text-muted">{trail.blurb}</span>
-                </a>
-              ))}
-            </div>
-          </Panel>
-        </div>
-      </details>
     </div>
   );
 }

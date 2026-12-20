@@ -110,5 +110,14 @@ export const part12: Entry[] = [
     limits: "Multe efecte pot fi recitite ca prioruri cognitive, nu ca motivație. Kunda argumentează că ambele există. Nu orice dezacord e motivat.",
     tags: ["kunda", "motivat", "justificare", "concluzie", "acuratete"],
     related: ["ratiune-identitara", "confirmare", "disonanta"],
+    protocols: [
+      {
+        cite: "Lord, Ross & Lepper, JPSP, 1979",
+        n: "151 au completat chestionarul; 48 recrutați, 24 pentru și 24 contra pedepsei cu moartea",
+        result:
+          "Aceleași studii inventate au fost judecate mai convingătoare când confirmau poziția inițială. Diferența de convingere a depins de atitudine: F(1, 44) = 32,07, p < 0,001. Susținătorii au notat studiul pro-descurajare cu 1,4 și pe cel contra cu −1,8. Oponenții: −2,1 și 0,1. E o temă, un campus, studii fictive.",
+        status: "ține",
+      },
+    ],
   },
 ];

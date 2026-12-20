@@ -147,6 +147,22 @@ export const part2: Entry[] = [
     limits: "Perseverența e uneori corectă. Biasul începe când standardul se schimbă după direcție.",
     tags: ["confirmare", "wason", "ipoteza", "polarizare", "lord"],
     related: ["ratiune-identitara", "predictie", "gandire-grup"],
+    protocols: [
+      {
+        cite: "Lord, Ross & Lepper, JPSP, 1979",
+        n: "151 chestionați, 48 în experiment, câte 24",
+        result:
+          "După dovezi amestecate, susținătorii au raportat că sunt mai în favoarea pedepsei cu moartea, t(23) = 5,07, p < 0,001. Oponenții au raportat că sunt mai puțin, t(23) = −3,34, p < 0,01. După detalii, schimbarea combinată a fost +1,5 și −1,7.",
+        status: "contestat",
+      },
+      {
+        cite: "Guess & Coppock, British Journal of Political Science, 2020",
+        n: "118 în condiția de dovezi amestecate: 50 susținători, 68 oponenți; 683 în studiul 3",
+        result:
+          "Asimilarea părtinitoare s-a reprodus: susținătorii au găsit studiul pro mai bine făcut, diferență 3,24, și mai convingător, 4,10. Fără grup de control, polarizarea nu e demonstrată. Cu doze randomizate, oamenii s-au mutat în direcția dovezii.",
+        status: "contestat",
+      },
+    ],
   },
   {
     id: "disponibilitate",
@@ -169,6 +185,29 @@ export const part2: Entry[] = [
     limits: "Euristica e bună când lumea, nu un filtru, a scris memoria.",
     tags: ["disponibilitate", "risc", "anecdota", "memorie", "frecventa"],
     related: ["ancorare", "memorie-context", "salienta"],
+    protocols: [
+      {
+        cite: "Tversky & Kahneman, Cognitive Psychology, 1973, studiul 3",
+        n: "152",
+        result:
+          "105 au judecat primul loc mai probabil pentru majoritatea literelor, 47 locul al treilea, p < 0,001. Mediana raportului estimat a fost 2:1 pentru fiecare literă, deși literele stau mai des pe locul al treilea.",
+        status: "ține",
+      },
+      {
+        cite: "Lichtenstein, Slovic, Fischhoff, Layman & Combs, JEP: Human Learning and Memory, 1978",
+        n: "experimentul 1: 51 de bărbați și 60 de femei, studenți, plus 77 de membre ale Ligii Alegătoarelor",
+        result:
+          "Oamenii au supraestimat frecvențele mici și le-au subestimat pe cele mari. Corelația dintre raportul judecat și cel real, pe scară log, a fost 0,69 la studenți și 0,75 la ligă.",
+        status: "ține",
+      },
+      {
+        cite: "Ebersole et al., Many Labs 3, JESP, 2016",
+        n: "3.088 pe judecata de poziție",
+        result:
+          "1.612 din 3.088 au favorizat primul loc, d = 0,09, interval 0,02–0,16. Originalul fusese d = 0,82. Pe litere, K și L au favorizat primul loc, N locul al treilea, R și V fără diferență.",
+        status: "mic",
+      },
+    ],
   },
   {
     id: "disonanta",
@@ -213,6 +252,22 @@ export const part2: Entry[] = [
     limits: "Furia la o nedreptate reală e informație. A o dizolva prea devreme poate fi complicitate.",
     tags: ["emotie", "gross", "reevaluare", "suprimare", "reglare"],
     related: ["interoceptie", "salienta", "control-executiv"],
+    protocols: [
+      {
+        cite: "Gross, JPSP, 1998",
+        n: "120 analizați, câte 40; 127 au început, 7 excluși",
+        result:
+          "Reevaluarea a scăzut dezgustul simțit față de simpla vizionare, t(77) = 2,2, p < 0,05. Suprimarea nu, t(78) = 0,8. Suprimarea a urcat activarea simpatică.",
+        status: "ține",
+      },
+      {
+        cite: "Webb, Miles & Sheeran, Psychological Bulletin, 2012",
+        n: "306 comparații experimentale",
+        result:
+          "Schimbarea cognitivă a avut d+ = 0,36. Desfășurarea atenției, d+ = 0,00. Modularea răspunsului, d+ = 0,16. Reevaluarea stimulului, d+ = 0,36. Luarea perspectivei, d+ = 0,45. Suprimarea expresiei, d+ = 0,32.",
+        status: "ține",
+      },
+    ],
   },
   {
     id: "atasament",
@@ -235,6 +290,15 @@ export const part2: Entry[] = [
     limits: "Etichetele populare sunt grosiere. Un stil nu scuză cruzimea și nu se pune dintr-o ceartă.",
     tags: ["atasament", "bowlby", "ainsworth", "relatie", "siguranta"],
     related: ["reglare-emotie", "salienta", "sine-narativ"],
+    protocols: [
+      {
+        cite: "Madigan, Fearon, van IJzendoorn et al., Psychological Bulletin, 2023",
+        n: "285 de studii, 20.720 de diade",
+        result:
+          "Distribuția globală a Situației stranii: 51,6% sigur, 14,7% evitant, 10,2% rezistent, 23,5% dezorganizat.",
+        status: "ține",
+      },
+    ],
   },
   {
     id: "memorie-falsa",
@@ -301,5 +365,21 @@ export const part2: Entry[] = [
     limits: "Situația nu anulează responsabilitatea. Uneori dispoziția chiar e stabilă.",
     tags: ["atribuire", "ross", "situatie", "caracter"],
     related: ["identitate-sociala", "sine-narativ", "spectator"],
+    protocols: [
+      {
+        cite: "Jones & Harris, JESP, 1967, experimentul 1",
+        n: "51: 36 bărbați și 15 femei",
+        result:
+          "Pe o scală de la 10 la 70, eseul pro scris la alegere a fost citit ca 59,62 (N=13). Același sens, fără alegere, a rămas la 44,10 (N=10). Eseul contra: 17,38 la alegere (N=13) și 22,87 fără alegere (N=15).",
+        status: "ține",
+      },
+      {
+        cite: "Klein et al., Many Labs 2, Advances in Methods and Practices in Psychological Science, 2018",
+        n: "7.197",
+        result:
+          "Eseul pro atribuit a fost citit ca atitudine 10,98, eseul contra 4,45, d = 1,82, interval 1,76–1,87. În eșantionul american al studiului țintă, d = 1,75. La japonezi, d = 0,53, p = 0,069.",
+        status: "ține",
+      },
+    ],
   },
 ];

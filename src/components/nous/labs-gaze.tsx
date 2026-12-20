@@ -1,18 +1,18 @@
 import { Btn, Panel } from "@/components/nous/ui";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const scenes = [
   {
-    context: "Cadrul de dinainte: un sicriu, oameni în negru.",
-    options: ["Durere", "Bucurie", "Foame"],
+    context: "Cadrul de dinainte: cineva fuge, urmărit.",
+    options: ["Frică", "Bucurie", "Neutru"],
   },
   {
     context: "Cadrul de dinainte: un copil care deschide un cadou.",
-    options: ["Durere", "Bucurie", "Foame"],
+    options: ["Frică", "Bucurie", "Neutru"],
   },
   {
-    context: "Cadrul de dinainte: o farfurie goală, pe o masă goală.",
-    options: ["Durere", "Bucurie", "Foame"],
+    context: "Cadrul de dinainte: un perete, o masă, nimic nu se întâmplă.",
+    options: ["Frică", "Bucurie", "Neutru"],
   },
 ];
 
@@ -31,11 +31,12 @@ export function KuleshovLab() {
     return (
       <Panel>
         <p className="nous-read text-sm">
-          Ai citit aceeași față neutră de trei ori, ca {picks.join(", ")}. Protocolul ăsta e legenda.
-          Barratt, 2016, cu 36 de oameni, a găsit că categoria tinde să urmeze contextul, dar privirea
-          pe față nu a arătat diferența așteptată. Calbi, 2017: frica mută scorul cu 1,29 puncte față
-          de neutru. Bucuria nu se deosebește (p = 0,17). EEG-ul din 2019 citește efectul ca o
-          așteptare pusă de context, nu ca o emoție nouă pe față.
+          Ai citit aceeași față neutră de trei ori, ca {picks.join(", ")}. Protocolul ăsta e o
+          demonstrație, nu filmul pierdut al lui Kuleshov. Barratt, 2016, cu 36 de oameni, a găsit că
+          categoria tinde să urmeze contextul, dar privirea pe față nu a arătat diferența așteptată.
+          Calbi, 2017, pe 28 de adulți: frica mută scorul cu 1,29 puncte față de neutru. Bucuria nu se
+          deosebește (p = 0,17). EEG-ul din 2019 citește efectul ca o așteptare pusă de context, nu ca
+          o emoție nouă pe față.
         </p>
       </Panel>
     );
@@ -43,7 +44,12 @@ export function KuleshovLab() {
 
   return (
     <Panel>
-      <p className="text-xs text-subtle tabular-nums">
+      <p className="nous-read text-sm">
+        Aceeași față neutră, alt cadru. Barratt, 2016: 36 de oameni. Calbi, 2017: 28 de adulți. Frica
+        a urcat scorul cu 1,29 puncte față de neutru. Bucuria nu se deosebește (p = 0,17). Trei cadre
+        aici nu sunt acel eșantion.
+      </p>
+      <p className="mt-3 text-xs text-subtle tabular-nums">
         {step + 1}/3 · fața din cadru este mereu aceeași, neutră
       </p>
       <p className="mt-3 font-display text-2xl">O față care nu face nimic.</p>
@@ -60,34 +66,45 @@ export function KuleshovLab() {
   );
 }
 
-const clips = [
-  "Un fapt mic, spus întreg. Poți ieși.",
-  "O întrebare deschisă. Răspunsul, în următorul.",
-  "Aproape. Mai lipsește o cifră.",
-  "Cifra, dar muzica spune că nu e gata.",
-  "Aceeași emoție, un ton mai tare.",
-  "Tonul cere încă unul ca să se justifice.",
+const shows = [
+  "Primul spectacol rămas din stagiune",
+  "Al doilea spectacol",
+  "Al treilea spectacol",
+  "Al patrulea spectacol",
+  "Al cincilea spectacol",
+  "Ultimul spectacol din prima jumătate",
 ];
 
 export function OneMoreLab() {
+  const [fullPrice, setFullPrice] = useState(true);
+  useEffect(() => {
+    setFullPrice(Math.random() < 0.5);
+  }, []);
   const [index, setIndex] = useState(0);
-  const [started] = useState(() => Date.now());
-  const [stopped, setStopped] = useState(false);
-  const done = stopped || index >= clips.length;
+  const [used, setUsed] = useState(0);
+  const done = index >= shows.length;
+
+  const study = (
+    <p className="nous-read text-sm">
+      Arkes și Blumer, 1985: la teatru, 60 de cumpărători, 54 analizați. În prima jumătate a
+      stagiunii, cine plătise prețul întreg a folosit 4,11 bilete, față de 3,32 la reducerea de 2
+      dolari și 3,29 la reducerea de 7. A doua jumătate nu a mai despărțit grupurile. Aici numeri
+      spectacolele rămase. Sesiunea de clipuri nu are un N citit.
+    </p>
+  );
 
   if (done) {
-    const seconds = Math.max(1, Math.round((Date.now() - started) / 1000));
-    const seen = stopped ? index : clips.length;
     return (
       <Panel>
-        <p className="tabular-nums">
-          {seen} unități · {seconds} s în probă
+        {study}
+        <p className="mt-3 tabular-nums">
+          Ai folosit {used} din {shows.length} bilete rămase. Ai plătit{" "}
+          {fullPrice ? "prețul întreg" : "cu reducere"}.
         </p>
         <p className="nous-read mt-3 text-sm">
-          {stopped
-            ? "Te-ai oprit. Într-un flux adevărat, oprirea nu e butonul mare. Continuarea e. Minutele deja date se simt ca o investiție. Nu se întorc dacă mai stai."
-            : "Ai mers până la capăt. Hiperbola face fiecare încă unul mic. Suma nu a fost aleasă niciodată. A fost amânată de șase ori."}{" "}
-          Tu cel de dinaintea probei nu simțea pulsul celui din probă. De asta planul de dimineață pierde în fața cadrului.
+          În 1985, prețul întreg a ținut oamenii la 4,11 spectacole, reducerea la 3,32. Banii deja
+          dați nu se întorc dacă rămâi acasă. O rundă a ta nu e cele 54 de bilete analizate. Un clip
+          în plus nu are N în dosar.
         </p>
       </Panel>
     );
@@ -95,25 +112,25 @@ export function OneMoreLab() {
 
   return (
     <Panel>
-      <p className="text-xs text-subtle tabular-nums">
-        {index + 1}/{clips.length}
+      {study}
+      <p className="mt-3 text-xs text-subtle tabular-nums">
+        {index + 1}/{shows.length} · {fullPrice ? "preț întreg" : "reducere"} · folosite {used}
       </p>
-      <p className="mt-3 font-display text-2xl">{clips[index]}</p>
+      <p className="mt-3 font-display text-2xl">{shows[index]}</p>
+      <p className="nous-read mt-2 text-sm">Biletul e deja plătit. Mergi, sau lași seara să treacă?</p>
       <div className="mt-4 flex flex-col gap-2">
         <Btn
           onClick={() => {
-            setStopped(true);
+            setUsed((value) => value + 1);
+            setIndex((value) => value + 1);
           }}
         >
-          Mă opresc aici
+          Merg la spectacol
         </Btn>
         <Btn variant="ghost" onClick={() => setIndex((value) => value + 1)}>
-          Încă unul
+          Rămân acasă
         </Btn>
       </div>
-      <p className="mt-3 text-sm text-muted">
-        În produse, butoanele sunt invers: încă unul nu cere nimic, oprirea cere un gest.
-      </p>
     </Panel>
   );
 }
@@ -123,9 +140,10 @@ export function GapLab() {
   return (
     <Panel>
       <p className="nous-read text-sm">
-        Pe care îl deschizi? Loewenstein a descris golul de informație. Kang, 2009, pe 19 studenți, a
-        măsurat plata pentru răspuns, nu o durere. Titlul fabrică gaura. Închiderea, chiar banală, se
-        simte ca o recompensă.
+        Pe care îl deschizi? Loewenstein a descris golul de informație. Kang, 2009: 19 studenți au fost
+        scanați. Plata pentru răspuns a fost măsurată separat, pe 10 oameni cu jetoane și 20 cu
+        așteptare. Durerea nu a fost măsurată. Titlul fabrică gaura. Închiderea, chiar banală, se
+        simte ca o recompensă. Alegerea de titlu de aici nu e nici scanarea, nici plata.
       </p>
       {!pick && (
         <div className="mt-4 flex flex-col gap-2">
@@ -143,6 +161,7 @@ export function GapLab() {
           ar exista, ar fi aici un proces-verbal public, numărul 14, deja pe site-ul primăriei. Gaura
           era produsul. Faptul era plicticos și complet. Dacă ai ales totuși gaura, ai simțit mâncărimea,
           nu valoarea. Dacă ai ales orarul, ai ocolit captura de data asta. O alegere a ta nu e un grup.
+          Kang, 2009: 19 studenți scanați. Plata a fost pe 10 cu jetoane și 20 cu așteptare. Durerea nu a fost măsurată.
         </p>
       )}
     </Panel>

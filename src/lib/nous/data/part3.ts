@@ -198,6 +198,15 @@ export const part3: Entry[] = [
     limits: "Nu orice tăcere e frică. Nu diagnistica o spirală doar pentru că nu ești aplaudat.",
     tags: ["spirala tacerii", "opinie", "izolare", "climat", "noelle", "neumann"],
     related: ["conformitate", "ignoranta-pluralista", "gandire-grup"],
+    protocols: [
+      {
+        cite: "Hayes, Journal of Communication, 2007",
+        n: "815 studenți; 406 în climat ostil",
+        result:
+          "Într-un scenariu scris de petrecere, evitarea exprimării a fost 2,15 în climat ostil și 2,04 în climat prietenos, pe o scară de la 1 la 5, η² = 0,01. Plecatul a urcat de la 1,66 la 1,91. Tăcerea nu s-a mișcat. Efectul climatului e mic. Nu e o discuție reală.",
+        status: "mic",
+      },
+    ],
   },
   {
     id: "ratiune-identitara",
@@ -242,6 +251,15 @@ export const part3: Entry[] = [
     limits: "Lista nu e închisă. Nu îți dă dreptate. Îți dă o ipoteză despre ce nu a fost auzit.",
     tags: ["haidt", "morala", "intuitie", "fundamente", "dezgust"],
     related: ["interoceptie", "identitate-sociala", "reglare-emotie"],
+    protocols: [
+      {
+        cite: "Haidt, Koller & Dias, JPSP, 1993",
+        n: "360: 180 de adulți și 180 de copii, în Recife, Porto Alegre și Philadelphia",
+        result:
+          "Pe povești ofensatoare, fără victimă, 19% dintre adulții cu statut înalt din Philadelphia au spus că fapta trebuie oprită sau pedepsită. În Recife, la statut jos, 63%. În grupurile care moralizau, universalizarea s-a potrivit mai bine cu «te-ar deranja să vezi asta?» (concordanță 70%) decât cu «e cineva rănit?» (56%). Studentul de elită nu e regula.",
+        status: "ține",
+      },
+    ],
   },
   {
     id: "ignoranta-pluralista",

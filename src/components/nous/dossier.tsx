@@ -3,7 +3,7 @@ import { useNous } from "@/lib/nous/store";
 import { hasCountedN, sampleNote } from "@/lib/nous/protocol";
 import type { NousSearch } from "@/lib/nous/types";
 import { Btn, Kicker, Panel } from "@/components/nous/ui";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 function dossierBack(back: NousSearch["view"], trail?: string, lab?: string, nod?: string) {
   const params = new URLSearchParams({ view: back });
@@ -11,6 +11,15 @@ function dossierBack(back: NousSearch["view"], trail?: string, lab?: string, nod
   if (back === "creier" && nod) params.set("nod", nod);
   if (trail) params.set("trail", trail);
   return `?${params.toString()}`;
+}
+
+function backLabel(back: NousSearch["view"], trail?: string) {
+  if (trail) return "Înapoi la traseu";
+  if (back === "atlas") return "Înapoi la atlas";
+  if (back === "lab") return "Înapoi la probă";
+  if (back === "strategii") return "Înapoi la strategii";
+  if (back === "caiet") return "Înapoi la caiet";
+  return "Înapoi la creier";
 }
 
 const statusLabel = {
@@ -46,16 +55,30 @@ export function Dossier({
 }) {
   const entry = getEntry(id);
   const saved = useNous((state) => state.saved);
+  const notes = useNous((state) => state.notes);
   const toggleSaved = useNous((state) => state.toggleSaved);
   const addNote = useNous((state) => state.addNote);
+  const removeNote = useNous((state) => state.removeNote);
   const [note, setNote] = useState("");
   const [noted, setNoted] = useState(false);
+  const [storeReady, setStoreReady] = useState(false);
+  const [dropping, setDropping] = useState(false);
+  const [pending, setPending] = useState("");
+
+  useEffect(() => {
+    const finish = () => setStoreReady(true);
+    const unsub = useNous.persist.onFinishHydration(finish);
+    if (useNous.persist.hasHydrated()) finish();
+    else void useNous.persist.rehydrate();
+    return unsub;
+  }, []);
+
   if (!entry) {
     return (
       <Panel>
         <p>Intrarea nu există în atlas.</p>
-        <a href="?view=atlas" className="mt-4 inline-flex min-h-11 items-center text-sm text-muted">
-          Înapoi la atlas
+        <a href={dossierBack(back, trail, lab, nod)} className="mt-4 inline-flex min-h-11 items-center text-sm text-muted">
+          {backLabel(back, trail)}
         </a>
       </Panel>
     );
@@ -63,24 +86,16 @@ export function Dossier({
   const related = entry.related
     .map((item) => entries.find((candidate) => candidate.id === item))
     .filter((item) => item !== undefined);
+  const kept = storeReady && saved.includes(entry.id);
+  const ownNotes = storeReady ? notes.filter((item) => item.entryId === entry.id) : [];
 
   return (
-    <article className="mx-auto flex max-w-3xl flex-col gap-4">
+    <article className="mx-auto flex w-full min-w-0 max-w-3xl flex-col gap-4">
       <a
         href={dossierBack(back, trail, lab, nod)}
         className="inline-flex min-h-11 items-center text-sm text-muted"
       >
-        {trail
-          ? "Înapoi la traseu"
-          : back === "atlas"
-            ? "Înapoi la atlas"
-            : back === "lab"
-              ? "Înapoi la probă"
-              : back === "strategii"
-                ? "Înapoi la strategii"
-                : back === "caiet"
-                  ? "Înapoi la caiet"
-                  : "Înapoi la creier"}
+        {backLabel(back, trail)}
       </a>
       <header className="flex flex-col gap-2">
         <Kicker>
@@ -90,10 +105,39 @@ export function Dossier({
         <p className="nous-read text-lg text-fg">{entry.summary}</p>
         <p className="border-l-2 border-accent pl-3 text-base text-muted">{entry.signature}</p>
       </header>
-      <div className="flex flex-wrap gap-2">
-        <Btn variant={saved.includes(entry.id) ? "solid" : "ghost"} onClick={() => toggleSaved(entry.id)}>
-          {saved.includes(entry.id) ? "Păstrat în caiet" : "Păstrează în caiet"}
-        </Btn>
+      <div className="flex flex-col gap-2">
+        {!storeReady ? (
+          <p className="text-sm text-subtle">Se încarcă caietul.</p>
+        ) : kept && dropping ? (
+          <Panel>
+            <p className="text-sm text-muted">Scoți fișa din caiet?</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <Btn
+                variant="ghost"
+                onClick={() => {
+                  toggleSaved(entry.id);
+                  setDropping(false);
+                }}
+              >
+                Da, scoate
+              </Btn>
+              <Btn variant="ghost" onClick={() => setDropping(false)}>
+                Păstrează
+              </Btn>
+            </div>
+          </Panel>
+        ) : (
+          <div className="flex flex-wrap items-center gap-3">
+            <Btn variant={kept ? "solid" : "ghost"} onClick={() => (kept ? setDropping(true) : toggleSaved(entry.id))}>
+              {kept ? "Păstrat în caiet" : "Păstrează în caiet"}
+            </Btn>
+            {kept && (
+              <a href="?view=caiet" className="inline-flex min-h-11 items-center text-sm text-muted">
+                Deschide caietul
+              </a>
+            )}
+          </div>
+        )}
       </div>
       {(!entry.protocols || entry.protocols.length === 0) && (
         <Panel>
@@ -107,9 +151,9 @@ export function Dossier({
         <div className="flex flex-col gap-2">
           <Kicker>Protocoale</Kicker>
           {entry.protocols.map((item) => (
-            <Panel key={item.cite}>
-              <div className="flex items-baseline justify-between gap-3">
-                <p className="font-mono text-xs text-subtle">{item.cite}</p>
+            <Panel key={`${item.cite}|${item.n}`}>
+              <div className="flex items-start justify-between gap-3">
+                <p className="min-w-0 font-mono text-xs text-subtle">{item.cite}</p>
                 <p className="shrink-0 font-mono text-xs text-accent">{hasCountedN(item.n) ? statusLabel[item.status] : "Fără N"}</p>
               </div>
               <p className="mt-2 text-sm text-muted tabular-nums">{sampleNote(item.n)}</p>
@@ -132,9 +176,10 @@ export function Dossier({
               <a
                 key={item.id}
                 href={`${dossierBack(back, trail, lab, nod)}&id=${item.id}`}
-                className="flex min-h-11 items-center rounded-sm border border-line px-3 text-left text-sm"
+                className="flex min-h-11 flex-col justify-center rounded-sm border border-line px-3 py-2 text-left hover:bg-elevated"
               >
-                {item.title}
+                <span className="text-sm text-fg">{item.title}</span>
+                <span className="text-xs text-subtle">{item.kicker}</span>
               </a>
             ))}
           </div>
@@ -150,7 +195,7 @@ export function Dossier({
           }}
           rows={3}
           placeholder="Ce vrei să ții minte din fișa asta"
-          className="mt-3 w-full resize-none rounded-sm border border-line bg-bg px-3 py-3 text-sm text-fg outline-none placeholder:text-subtle"
+          className="mt-3 w-full resize-none rounded-sm border border-line bg-bg px-3 py-3 text-sm text-fg outline-none placeholder:text-subtle focus:border-accent"
         />
         <Btn
           className="mt-3"
@@ -164,7 +209,51 @@ export function Dossier({
         >
           Salvează nota
         </Btn>
-        {noted && <p className="mt-2 text-sm text-muted">Nota e în caiet, pe aparatul ăsta.</p>}
+        {noted && (
+          <p className="mt-2 text-sm text-muted">
+            Nota e în caiet, pe aparatul ăsta.{" "}
+            <a href="?view=caiet" className="text-fg underline-offset-2 hover:underline">
+              Deschide caietul
+            </a>
+          </p>
+        )}
+        {!storeReady ? (
+          <p className="mt-3 text-sm text-subtle">Se încarcă notele.</p>
+        ) : ownNotes.length > 0 ? (
+          <div className="mt-4 flex flex-col gap-3">
+            {ownNotes.map((item) => (
+              <div key={item.id} className="rounded-sm border border-line px-3 py-3">
+                <p className="nous-read text-sm text-fg">{item.body}</p>
+                <p className="mt-2 font-mono text-xs text-subtle">
+                  {new Date(item.at).toLocaleString("ro-RO", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
+                </p>
+                {pending === item.id ? (
+                  <div className="mt-3 flex flex-col gap-2">
+                    <p className="text-sm text-muted">Ștergi nota?</p>
+                    <div className="flex flex-wrap gap-2">
+                      <Btn
+                        variant="ghost"
+                        onClick={() => {
+                          removeNote(item.id);
+                          setPending("");
+                        }}
+                      >
+                        Da, șterge
+                      </Btn>
+                      <Btn variant="ghost" onClick={() => setPending("")}>
+                        Păstrează
+                      </Btn>
+                    </div>
+                  </div>
+                ) : (
+                  <Btn className="mt-3 self-start" variant="ghost" onClick={() => setPending(item.id)}>
+                    Șterge
+                  </Btn>
+                )}
+              </div>
+            ))}
+          </div>
+        ) : null}
       </Panel>
     </article>
   );
