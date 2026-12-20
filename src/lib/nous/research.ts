@@ -917,6 +917,13 @@ export const researchById: Record<string, Protocol[]> = {
         "Repetiția, dușmanul comun și monopolul pe radio, presă și film sunt documentate istoric. Nu e un model de folosit. E un avertisment despre ce se întâmplă când nu există contra-voce.",
       status: "ține",
     },
+    {
+      cite: "Fazio, Brashier, Payne & Marsh, JEP: General, 2015, exp. 1",
+      n: "40 de studenți de la Duke",
+      result:
+        "Nu e un studiu despre minister. E ce s-a numărat mai târziu despre repetiție. Falsurile repetate au fost notate 3,53, cele noi 3,26, pe o scală de la 1 la 6, F(1, 39) = 13,06, p = 0,001. Contradicțiile unor lucruri știute: 2,93 față de 2,59. Cunoașterea nu a oprit efectul.",
+      status: "ține",
+    },
   ],
   "ivy-lee": [
     {

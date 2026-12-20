@@ -180,7 +180,7 @@ describe("creierul", () => {
     assert.match(stroop.reply, /Stroop/);
     const history = readTurn("ce e goebbels");
     assert.match(history.reply, /Fără N de laborator/);
-    assert.doesNotMatch(history.reply, /Studiu, ține/);
+    assert.match(history.reply, /Nu e un studiu despre minister/);
     assert.doesNotMatch(history.reply, /„ce e goebbels”/);
     const loop = readTurn("ce e bucla deschisă");
     assert.match(loop.reply, /0,99/);
@@ -723,6 +723,21 @@ describe("creierul", () => {
     assert.match(open.reply, /fără un N citit/);
     assert.match(open.reply, /Ellul|Canetti|Goebbels/);
     assert.doesNotMatch(open.reply, /Nu văd o împingere/);
+    const same = readTurn("compară maslow și hagerty");
+    assert.match(same.reply, /aceeași fișă/);
+    assert.match(same.reply, /0,69/);
+    assert.match(same.reply, /nu e un experiment|Fără N/);
+    assert.doesNotMatch(same.reply, /Nu e o comparație/);
+    const hour = readTurn("studiază asch o oră");
+    assert.match(hour.reply, /50 experimental|50 în grup/);
+    assert.match(hour.reply, /ora de studiu/i);
+    assert.match(hour.reply, /Limită:/);
+    assert.doesNotMatch(hour.reply, /pârghii/);
+    const goebbelsAsk = readTurn("ce e goebbels");
+    assert.match(goebbelsAsk.reply, /Fără N/);
+    assert.match(goebbelsAsk.reply, /40 de studenți/);
+    assert.match(goebbelsAsk.reply, /3,53/);
+    assert.match(goebbelsAsk.reply, /Nu e un studiu despre minister/);
   });
 
   it("fiecare lentilă care prinde are un protocol", () => {

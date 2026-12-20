@@ -1664,6 +1664,30 @@ function compareReply(leftName: string, rightName: string) {
     };
   }
   if (left.id === right.id) {
+    const protocols = left.protocols ?? [];
+    const pick = (name: string) =>
+      protocols.find((item) => fold(item.cite).includes(fold(name))) ??
+      protocols.find((item) => fold(name).split(/\s+/).some((token) => token.length >= 4 && fold(item.cite).includes(token)));
+    const first = pick(leftName);
+    const second = pick(rightName);
+    if (first && second && first !== second) {
+      const line = (item: NonNullable<Entry["protocols"]>[number]) =>
+        !hasCountedN(item.n)
+          ? `Fără N de laborator: ${item.cite}. ${sampleNote(item.n)}. ${item.result}`
+          : `Studiu, ${statusLabel[item.status]}: ${item.cite}. ${item.n}. ${item.result}`;
+      return {
+        reply: [
+          left.title,
+          "Cele două nume stau pe aceeași fișă. Le pun studiile una lângă alta. Nu aleg un câștigător.",
+          line(first),
+          line(second),
+          `Limită: ${brief(left.limits)}`,
+        ].join("\n\n"),
+        speech: "",
+        task: "",
+        findings: [findingOf(left)],
+      };
+    }
     return {
       reply: `${left.title}\n\nCele două nume deschid aceeași fișă. Nu e o comparație.`,
       speech: "",
@@ -1678,6 +1702,34 @@ function compareReply(leftName: string, rightName: string) {
     speech: "",
     task: "",
     findings: [findingOf(left), findingOf(right)],
+  };
+}
+
+function studyAsk(text: string) {
+  const folded = fold(text).replace(/[?!.]+$/g, "").trim();
+  return folded.match(/^studiaza\s+(.+?)(?:\s+o ora)?$/)?.[1]?.trim() ?? "";
+}
+
+function studyReply(name: string) {
+  const entry = sideOf(name);
+  if (!entry) {
+    return {
+      reply: `Nu e în atlas: ${name}. Scrie numele studiului sau un cuvânt din titlul fișei.`,
+      speech: "",
+      task: "",
+      findings: [],
+    };
+  }
+  return {
+    reply: [
+      entry.title,
+      studyLine(entry, name),
+      `Limită: ${brief(entry.limits)}`,
+      "Ora de studiu se pornește pe fișă, cu Pornește ora de studiu. Citește eșantionul, apoi limita.",
+    ].join("\n\n"),
+    speech: "",
+    task: "",
+    findings: [findingOf(entry)],
   };
 }
 
@@ -1708,6 +1760,8 @@ export function readTurn(raw: string, previous = ""): { reply: string; speech: s
   if (unknownAsk(text)) return unknownReply();
   const pair = compareAsk(text);
   if (pair) return compareReply(pair[0], pair[1]);
+  const study = studyAsk(text);
+  if (study) return studyReply(study);
   const askedTopic = askTopic(text);
   const topic = topicOpen(askedTopic)
     ? askedTopic
