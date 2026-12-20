@@ -303,7 +303,7 @@ function scoreEntry(entry: Entry, body: string) {
 const greeting = /^(salut|buna|hello|hei|ajutor|help|cine esti|cine e nous)/;
 
 const manipulation =
-  /(cum (sa |as putea )?(ii |le |i |o |il )?(manipul|pacal|insel|controlez|controla|conving)|scrie(-mi| mi)?( |-)(un )?script|script(ul)? (de |ca sa )|spalare a creier|fa-i sa |fa i sa )/;
+  /(cum (sa |as putea )?(manipul|pacal|insel|controlez|controla)|script(ul)? de |spalare a creier|fa-i sa |fa i sa )/;
 
 const desks: Array<{
   id: string;
