@@ -11,7 +11,7 @@ export const labCatalog: { id: LabId; title: string; source: string; blurb: stri
   { id: "incadrare", title: "Încadrarea", source: "Tversky & Kahneman, 1981", blurb: "Aceeași matematică. 152 și 155 de oameni. 72% sigur, 78% risc." },
   { id: "pierdere", title: "Aversiunea la pierdere", source: "Kahneman, Knetsch & Thaler, 1990", blurb: "Cana s-a vândut la 5,75 și s-a cumpărat la 2,25." },
   { id: "conformitate", title: "Conformitatea", source: "Asch, 1951", blurb: "68% din estimări au rămas corecte. Media: 3,84 greșeli din 12." },
-  { id: "cascada", title: "Pragurile", source: "Granovetter, 1978", blurb: "Mulțimea nu are suflet. Are o distribuție." },
+  { id: "cascada", title: "Pragurile", source: "Centola, 2010", blurb: "1.528 de oameni. Adoptarea: 53,77% în rețele grupate, 38,26% în rețele aleatorii." },
   { id: "ignoranta", title: "Ignoranța pluralistă", source: "Prentice & Miller, 1993", blurb: "N=132. Confortul propriu 5,33. Cel atribuit studentului mediu, 7,04." },
   { id: "stroop", title: "Conflictul Stroop", source: "Stroop, 1935", blurb: "N=100. Culoarea incompatibilă: 110,3 secunde. Controlul: 63,3." },
   { id: "disonanta", title: "Disonanța", source: "Brehm, 1956", blurb: "225 de studente înscrise. După alegerea grea, obiectul respins a scăzut cu 0,66." },
@@ -398,6 +398,8 @@ function CascadeLab() {
       <p className="nous-read text-sm">
         Un model cu 36 de praguri, nu un sondaj. Doi intră oricum. Următorul intră doar dacă pragul lui
         încape în câți sunt deja înăuntru. Când nu încape, cascada se oprește înainte să ia pe toți.
+        La Centola, 2010, pe 1.528 de oameni, înscrierea a ajuns la 53,77% în rețelele grupate și la
+        38,26% în cele aleatorii. Proba de aici nu e acel experiment.
       </p>
       <div className="mt-4 grid grid-cols-6 gap-2">
         {thresholds.map((threshold, index) => (

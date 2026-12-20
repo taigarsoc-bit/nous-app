@@ -723,7 +723,7 @@ export const part7: Entry[] = [
       {
         cite: "Centola, Science, 2010",
         n: "1.528 de participanți, șase perechi de rețele",
-        result: "Înscrierea la forum a ajuns în medie la 53,8% în rețelele grupate și la 38,3% în cele aleatorii. Difuzia în rețelele grupate a fost de peste patru ori mai rapidă.",
+        result: "Înscrierea la forum a ajuns în medie la 53,77% în rețelele grupate și la 38,26% în cele aleatorii. Difuzia în rețelele grupate a fost de peste patru ori mai rapidă.",
         status: "ține",
       },
     ],

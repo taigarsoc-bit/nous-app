@@ -437,7 +437,7 @@ export const researchById: Record<string, Protocol[]> = {
       cite: "Centola, Science, 2010",
       n: "1.528 de participanți, șase perechi de rețele",
       result:
-        "Înscrierea la un forum de sănătate a ajuns în medie la 53,8% în rețelele grupate și la 38,3% în cele aleatorii. Comportamentul a cerut mai multe surse. Nu s-a răspândit ca un zvon cu o singură atingere.",
+        "Înscrierea la un forum de sănătate a ajuns în medie la 53,77% în rețelele grupate și la 38,26% în cele aleatorii. Comportamentul a cerut mai multe surse. Nu s-a răspândit ca un zvon cu o singură atingere.",
       status: "ține",
     },
   ],
@@ -722,7 +722,7 @@ export const researchById: Record<string, Protocol[]> = {
       cite: "Granovetter, 1978, model; Centola, Science, 2010, experiment",
       n: "model formal; 1.528 de oameni în experimentul de rețea",
       result:
-        "Granovetter a arătat pe hârtie că două grupuri cu aceeași medie de prag pot avea destine opuse. Centola a măsurat adoptarea: 53,8% în rețele grupate, 38,3% în rețele aleatorii. Pragul se vede în cine a început deja, nu în media declarată.",
+        "Granovetter a arătat pe hârtie că două grupuri cu aceeași medie de prag pot avea destine opuse. Centola a măsurat adoptarea: 53,77% în rețele grupate, 38,26% în rețele aleatorii. Pragul se vede în cine a început deja, nu în media declarată.",
       status: "ține",
     },
   ],

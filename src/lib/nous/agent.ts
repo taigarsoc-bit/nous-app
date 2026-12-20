@@ -136,7 +136,7 @@ const synonyms: Record<string, string> = {
   oglinda: "mimica dimberg",
   noradrenalina: "orientare ne salienta",
   near: "aproape ratat striat",
-  flow: "flux fals scroll",
+  "scroll infinit": "flux fals scroll",
   replicare: "replicare nosek osc criza",
   backfire: "backfire nyhan wood porter",
   loftus: "loftus cioburi verb",
