@@ -1124,11 +1124,10 @@ export function replyTo(
   if (/(limita|e sigur|protocol|dovad|studiu)/.test(folded)) {
     const hit = findingFor(asked, findings);
     if (!hit) return "Nu văd o împingere clară. Spune-mi fraza.";
-    const protocol = leadProtocol(hit.entry.protocols);
     return [
       hit.entry.title,
       `Limită: ${hit.entry.limits}`,
-      protocol ? `Protocol: ${protocol.cite} — ${protocol.status}. ${protocol.result}` : `Dovadă: ${hit.entry.evidence}`,
+      studyLine(hit.entry),
     ].join("\n\n");
   }
   if (/(explica|ce inseamna|de ce|ce e |ce face|pe inteles|mecanism)/.test(folded)) {
@@ -1328,6 +1327,24 @@ const conceptEntry: Record<string, string> = {
   "bat and ball": "sisteme-duale",
   "liliacul si mingea": "sisteme-duale",
   crt: "sisteme-duale",
+  placebo: "protocol-placebo",
+  pygmalion: "protocol-pygmalion",
+  "efectul pygmalion": "protocol-pygmalion",
+  rosenthal: "protocol-pygmalion",
+  neajutorare: "protocol-neajutorare",
+  "neajutorarea invatata": "protocol-neajutorare",
+  "learned helplessness": "protocol-neajutorare",
+  seligman: "protocol-neajutorare",
+  bandura: "protocol-bandura",
+  bobo: "protocol-bandura",
+  sherif: "protocol-sherif",
+  aronson: "protocol-aronson",
+  ikea: "protocol-ikea",
+  "efectul ikea": "protocol-ikea",
+  schachter: "protocol-schachter",
+  dweck: "protocol-mindset",
+  "growth mindset": "protocol-mindset",
+  "mentalitate de crestere": "protocol-mindset",
 };
 
 const commonShort = new Set(["dar", "din", "gol", "gri", "lot", "ora", "ore", "joc", "noi", "ton", "mit", "rol", "usa", "zoo", "pix", "fan"]);
@@ -1485,12 +1502,11 @@ export function readTurn(raw: string, previous = ""): { reply: string; speech: s
   if (namedEntry) {
     const hit: Finding = { entry: namedEntry, quote: namedEntry.title, agent: namedEntry.title, lens: lensFor(namedEntry) };
     if (/^limita\b/.test(fold(text))) {
-      const protocol = leadProtocol(namedEntry.protocols);
       return {
         reply: [
           namedEntry.title,
           `Limită: ${namedEntry.limits}`,
-          protocol ? `Protocol: ${protocol.cite} — ${statusLabel[protocol.status]}. ${protocol.result}` : `Dovadă: ${namedEntry.evidence}`,
+          studyLine(namedEntry, topic),
         ].join("\n\n"),
         speech: "",
         task: text,

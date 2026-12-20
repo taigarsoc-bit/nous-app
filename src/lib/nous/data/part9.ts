@@ -656,4 +656,310 @@ export const part9: Entry[] = [
       },
     ],
   }),
+  study({
+    id: "protocol-placebo",
+    node: "ins",
+    title: "Placebo-ul nu vindecă, în general, boala",
+    kicker: "Hróbjartsson & Gøtzsche, Cochrane, 2010",
+    summary:
+      "Față de lipsa tratamentului, placebo-ul nu a adus beneficii clinice importante în general. Pe rezultatele raportate de pacient, mai ales durere și greață, apare un efect modest. Pe durere, efectul a mers de la mare la inexistent, chiar în probe mai bine făcute.",
+    mechanism:
+      "Așteptarea și ritualul pot muta ce spune omul că simte. Asta nu e același lucru cu vindecarea bolii. Când măsura e a observatorului, efectul scade. Când măsura e raportul pacientului, efectul e mai mare și mai greu de despărțit de felul în care omul răspunde la întrebare.",
+    substrate:
+      "Nu e un hormon citat aici. Este o comparație între placebo și fără tratament, pe 60 de probleme clinice. Durerea raportată nu e o leziune măsurată.",
+    evidence:
+      "Cochrane Database of Systematic Reviews, 2010, CD003974. Din 234 de probe, 202 aveau date, pe 60 de condiții. Riscul de bias a fost mic doar în 16 probe, adică 8%. Pe 44 de probe cu rezultat binar, 6.041 de pacienți, riscul relativ a fost 0,93, interval 0,88–0,99. Pe 158 de probe cu rezultat continuu, 10.525 de pacienți, diferența standardizată a fost −0,23, interval −0,28 până la −0,17. Raportat de pacient: −0,26. Raportat de observator: −0,13. Durere: −0,28. Greață: −0,25. Autorii nu au găsit efect semnificativ pe fumat, demență, depresie, obezitate, hipertensiune, insomnie și anxietate, cu intervale largi.",
+    signature: "„Placebo-ul vindecă orice”, spus fără grup fără tratament.",
+    recognize: "Dacă proba nu are un grup care nu primește nimic, nu poți despărți placebo-ul de cursul natural al bolii.",
+    design: "Compară cu lipsa tratamentului, nu doar cu un alt ritual. Separă ce spune pacientul de ce măsoară observatorul.",
+    refuse: "Nu vinde un placebo ca tratament pentru o boală, și nu spune că efectul e zero pe orice durere.",
+    limits:
+      "Meta-analiza amestecă 60 de condiții. Pe durere, rezultatul nu e stabil. Un efect pe raportul pacientului poate fi și o schimbare de răspuns, nu o schimbare a bolii.",
+    tags: ["placebo", "hrobjartsson", "gotzsche", "cochrane", "durere", "2010"],
+    related: ["protocol-mituri", "interoceptie", "reglare-emotie"],
+    protocols: [
+      {
+        cite: "Hróbjartsson & Gøtzsche, Cochrane, 2010, rezultate binare",
+        n: "44 de probe, 6.041 de pacienți",
+        result: "Risc relativ 0,93, interval 0,88–0,99. Autorii nu văd un efect clinic important în general.",
+        status: "mic",
+      },
+      {
+        cite: "Aceeași sinteză, rezultate continue",
+        n: "158 de probe, 10.525 de pacienți",
+        result: "Diferență standardizată −0,23. Raportat de pacient −0,26, de observator −0,13. Durere −0,28, cu variație mare.",
+        status: "mic",
+      },
+    ],
+  }),
+  study({
+    id: "protocol-pygmalion",
+    node: "dmn",
+    title: "Așteptarea profesorului nu a urcat IQ-ul peste tot",
+    kicker: "Rosenthal & Jacobson, 1968 · Raudenbush, 1984",
+    summary:
+      "În tabelul republicat din studiul de la Oak School, copiii numiți „bloomers” au câștigat în medie 12,22 puncte IQ, iar ceilalți 8,42. Diferența de 3,80 a stat în clasele 1 și 2. În clasa 4 avantajul a fost 3,4. În clasele 3, 5 și 6 a fost 0,0, 0,0 și −0,7. Sinteza pe 18 experimente a găsit un efect mediu mic, d = 0,11.",
+    mechanism:
+      "O etichetă dată profesorului poate schimba atenția, timpul și feedback-ul. Asta nu înseamnă că orice așteptare urcă inteligența. Când profesorul cunoștea deja clasa, efectul din sinteză a dispărut. Replicarea pe 12 clase întâi nu a găsit câștig relativ după două luni.",
+    substrate:
+      "Nu e un scaner. Este un test de IQ repetat, după o listă dată profesorului. Câștigul de puncte nu e o măsură a valorii copilului.",
+    evidence:
+      "Tabelul 7-1 din Rosenthal și Jacobson, 1968, republicat: 65 de copii experimentali, câștig mediu 12,22; 255 de copii de control, 8,42; avantaj 3,80, p < 0,02 unilateral. Clasa 1: 7 copii, +27,4, față de 48, +12,0, avantaj 15,4. Clasa 2: 12 copii, +16,5, față de 47, +7,0, avantaj 9,5. Clasa 4: avantaj 3,4. Clasele 3, 5 și 6: avantaj 0,0, 0,0 și −0,7. Raudenbush, Journal of Educational Psychology, 1984, 76:85–97: 18 experimente, efecte de la 0,55 la −0,13, medie 0,11. La cel mult două săptămâni de contact, media pe 10 studii a fost 0,23. Peste două săptămâni, media pe 8 studii a fost −0,06. Claiborn, Journal of Educational Psychology, 1969, 60:377–383: 12 clase întâi, retest după 2 luni, fără câștig relativ pentru copiii numiți bloomers.",
+    signature: "„Profesorul a crezut în ei, deci le-a crescut IQ-ul”, spus fără clasele unde diferența a fost zero.",
+    recognize: "Dacă efectul e vândut ca lege, cere clasa și cât îl cunoștea deja profesorul pe copil.",
+    design: "Așteptarea se vede în timp și în feedback, nu într-o etichetă lipită pe dosar. Nu promite puncte de IQ.",
+    refuse: "Nu clasifica elevi după o listă de „bloomers” și nu folosi studiul ca să spui că restul clasei a fost ținut pe loc.",
+    limits:
+      "Tabelul original e dintr-o singură școală. Clasa 1 experimentală are 7 copii. Sinteza din 1984 găsește un efect mic, care depinde de testul statistic. Nu e o rețetă de ridicat inteligența.",
+    tags: ["pygmalion", "rosenthal", "jacobson", "asteptare", "profesor", "iq", "raudenbush", "claiborn"],
+    related: ["protocol-halo", "confirmare", "protocol-dunning"],
+    protocols: [
+      {
+        cite: "Rosenthal & Jacobson, 1968, tabelul 7-1",
+        n: "65 experimentali și 255 de control",
+        result: "Câștig mediu 12,22 față de 8,42. Avantaj 3,80. Clasa 1: avantaj 15,4. Clasa 2: avantaj 9,5. Clasele 3, 5 și 6: 0,0, 0,0 și −0,7.",
+        status: "contestat",
+      },
+      {
+        cite: "Raudenbush, J. Educ. Psychol., 1984",
+        n: "18 experimente",
+        result: "Efect mediu d = 0,11. După mai mult de două săptămâni de contact, media pe 8 studii a fost −0,06.",
+        status: "mic",
+      },
+      {
+        cite: "Claiborn, J. Educ. Psychol., 1969",
+        n: "12 clase întâi",
+        result: "După 2 luni, fără câștig relativ pentru elevii numiți bloomers. Autorul a lăsat dovada echivocă.",
+        status: "mort",
+      },
+    ],
+  }),
+  study({
+    id: "protocol-neajutorare",
+    node: "hpa",
+    title: "Șocul de neoprit, la câine, nu o sentință despre om",
+    kicker: "Seligman & Maier, JEP, 1967",
+    summary:
+      "Câinii care puteau opri șocul au învățat apoi să sară în cutie. Cei care primiseră același șoc, fără să-l poată opri, au eșuat mai des. Șocul singur nu a fost diferența. Controlul a fost.",
+    mechanism:
+      "Când oprirea nu depinde de ce faci, răspunsul de scăpare slăbește. În experiment, câinii din grupul fără control au încetat să mai apese panoul și, a doua zi, mulți nu au mai sărit bariera. Asta e un protocol pe câini, cu șoc. Nu e o măsură a depresiei la om.",
+    substrate:
+      "Nu e un studiu pe oameni. Sunt câini în hamac și apoi într-o cutie cu barieră. Nu mut rezultatul pe un feed, pe un job sau pe un diagnostic.",
+    evidence:
+      "Journal of Experimental Psychology, 1967, 74:1–9. Experimentul 1: 30 de câini, 24 rămași după excluderi, câte 8 pe grup. Latența medie în cutie: 27,00 secunde la cei care putuseră opri șocul, 25,93 la controlul fără șoc, 48,22 la cei cu șoc de neoprit. Eșecuri medii de scăpare: 2,63, 2,25 și 7,25. Au eșuat la 9 sau mai multe din 10 încercări: 0%, 12,5% și 75%. Șase din cei 8 câini fără control au eșuat la 9 sau mai multe încercări.",
+    signature: "„Oricum nu contează ce fac”, spus după un protocol pe câini, ca și cum ar fi o lege clinică.",
+    recognize: "Dacă cineva nu mai încearcă după ce efortul a fost rupt de rezultat, întreabă ce control a avut. Nu pune diagnostic din experimentul cu câini.",
+    design: "Leagă din nou gestul de un rezultat vizibil. Nu vinde neajutorarea ca identitate.",
+    refuse: "Nu folosi șocul, neputința sau umilința ca să „antrenezi” pe cineva, și nu numi omul neajutorat după un eșec.",
+    limits:
+      "Sunt câini, șoc electric și o cutie de laborator. Experimentul arată că lipsa de control a stricat scăparea a doua zi. Nu dă un procent de oameni depresivi și nu se aplică direct la viața de zi cu zi.",
+    tags: ["neajutorare", "learned helplessness", "seligman", "maier", "control", "1967"],
+    related: ["protocol-ego", "axa-stres", "reactanta"],
+    protocols: [
+      {
+        cite: "Seligman & Maier, J. Exp. Psychol., 1967, exp. 1",
+        n: "24 de câini, câte 8 pe grup",
+        result:
+          "Latență 48,22 secunde după șocul de neoprit, față de 27,00 și 25,93. 6 din 8 câini fără control au eșuat la 9 sau mai multe din 10 încercări.",
+        status: "ține",
+      },
+    ],
+  }),
+  study({
+    id: "protocol-bandura",
+    node: "amy",
+    title: "Copilul a copiat lovitura pe care a văzut-o",
+    kicker: "Bandura, Ross & Ross, 1961",
+    summary:
+      "După ce au văzut un adult lovind păpușa Bobo, copiii au repetat loviturile și vorbele. Cei care văzuseră un adult liniștit, și cei din control, aproape că nu au făcut asta.",
+    mechanism:
+      "Imitația nu cere o recompensă dată copilului în timpul demonstrației. Modelul face un gest nou, iar copilul îl reproduce. Agresiunea fizică a fost imitată mai tare de băieți decât de fete. Nu e o dovadă că orice film produce un agresor.",
+    substrate:
+      "Nu e un scaner. Este observația unui copil, după un adult, într-o cameră cu jucării. Păpușa nu e un om.",
+    evidence:
+      "Journal of Abnormal and Social Psychology, 1961, 63:575–582. 72 de copii, 36 de băieți și 36 de fete, de la 37 la 69 de luni, media 52. Opt grupuri experimentale de câte 6 și un control de 24. În condiția agresivă, copiii au reprodus agresiunea fizică și verbală a modelului. În condiția neagresivă și în control, aproape deloc: circa 70% au avut scor zero. Cam o treime din condiția agresivă au repetat și vorbele neagresive ale modelului; nimeni din celelalte grupuri. Băieții au imitat mai multă agresiune fizică decât fetele, t = 2,50, p < 0,01. Fetele cu model neagresiv: medie 0,5 lovituri de ciocan spre alte obiecte, față de 18,0 la modelul agresiv și 13,1 la control.",
+    signature: "„A văzut, deci va face”, spus ca lege, fără camera și fără păpușa.",
+    recognize: "Dacă un copil repetă un gest distinct, întreabă cine l-a făcut în fața lui. Nu pune diagnostic dintr-o imitație.",
+    design: "Arată gestul pe care vrei să-l vezi. Nu presupune că interdicția verbală șterge ce a fost demonstrat.",
+    refuse: "Nu folosi studiul ca rețetă de a învăța un copil să lovească, și nu numi un copil violent după o oră de joacă.",
+    limits:
+      "Sunt copii de grădiniță, o singură ședință și o păpușă. Studiul arată imitația imediată a unor gesturi noi. Nu măsoară violența de mai târziu și nu se mută pe un film văzut acasă.",
+    tags: ["bandura", "bobo", "imitatie", "agresivitate", "model", "1961"],
+    related: ["protocol-halo", "contagiune", "protocol-priming"],
+    protocols: [
+      {
+        cite: "Bandura, Ross & Ross, J. Abnorm. Soc. Psychol., 1961",
+        n: "72 de copii, 36 de băieți și 36 de fete",
+        result:
+          "După modelul agresiv, copiii au imitat loviturile și vorbele. În condiția neagresivă și în control, circa 70% au avut scor zero. Băieții au imitat mai multă agresiune fizică decât fetele.",
+        status: "ține",
+      },
+    ],
+  }),
+  study({
+    id: "protocol-sherif",
+    node: "dmn",
+    title: "Când lumina nu se mișcă, grupul tot își face o normă",
+    kicker: "Sherif, 1935",
+    summary:
+      "Un punct de lumină fix, într-o cameră întunecată, pare că se mișcă. Singur, fiecare om își face o măsură a lui. În grup, măsurile se apropie. Norma făcută împreună rămâne și când omul e din nou singur.",
+    mechanism:
+      "Când stimulul e ambiguu, judecata altuia devine un reper. Nu e aceeași situație ca la Asch, unde linia corectă se vede. Aici nu există un răspuns pe care ochiul să-l poată verifica.",
+    substrate:
+      "Nu e un centru al conformismului. Este o estimare fără reper obiectiv, spusă cu voce tare lângă alții.",
+    evidence:
+      "A Study of Some Social Factors in Perception, 1935. În experimentul individual de rază au fost 19 subiecți. Medianele lor au mers de la 0,36 la 9,62 inci. În experimentele de grup au fost 40 de subiecți: 8 grupuri de câte 2 și 8 grupuri de câte 3. Cine începea singur avea mediane depărtate. În grup, medianele s-au apropiat. Cine începea în grup păstra norma și în sesiunea de după, făcută singur.",
+    signature: "„Toți văd la fel”, spus despre o lumină care nu se mișcă.",
+    recognize: "Dacă nimeni nu poate verifica cifra, prima estimare spusă tare trage restul.",
+    design: "Cere estimarea în scris, înainte de discuție, când răspunsul nu se poate vedea.",
+    refuse: "Nu fabrica un consens pe o întrebare fără reper și nu-l numi percepție comună.",
+    limits:
+      "Sunt bărbați, studenți, o cameră întunecată și o iluzie. Studiul arată formarea unei norme. Nu dă un procent de oameni care cedează, și nu e experimentul lui Asch.",
+    tags: ["sherif", "autocinetic", "norma", "1935", "perceptie"],
+    related: ["conformitate", "protocol-asch", "norme-dovada"],
+    protocols: [
+      {
+        cite: "Sherif, 1935, raza individuală și grupurile",
+        n: "19 singuri; 40 în grupuri de 2 și de 3",
+        result:
+          "Singuri, medianele au mers de la 0,36 la 9,62 inci. În grup, medianele s-au apropiat. Norma de grup a rămas și când omul a judecat apoi singur.",
+        status: "ține",
+      },
+    ],
+  }),
+  study({
+    id: "protocol-aronson",
+    node: "acc",
+    title: "Inițierea grea a făcut grupul plictisitor să pară mai bun",
+    kicker: "Aronson & Mills, 1959",
+    summary:
+      "Femeile care au citit un text jenant ca să intre în grup au notat discuția și membrii mai sus decât cele care nu citiseră nimic. Inițierea ușoară nu s-a despărțit de control.",
+    mechanism:
+      "Efortul făcut de bunăvoie cere o justificare. Dacă grupul e banal, nota urcă. Nu e o dovadă că orice ritual dureros creează loialitate.",
+    substrate:
+      "Conflictul dintre jenă și apartenență se repară prin reevaluarea grupului. Nu e o leziune.",
+    evidence:
+      "Journal of Abnormal and Social Psychology, 1959. 63 de studente, câte 21 pe condiție. Suma pe 17 scale: control 166,7, inițiere ușoară 171,1, inițiere severă 195,3. Sever față de control, t = 3,32, p < 0,01. Sever față de ușor, t = 2,33, p < 0,05. Ușor față de control, t = 0,49, nesemnificativ. Discuția fusese înregistrată și făcută anume plictisitoare.",
+    signature: "„Dacă a fost greu să intru, grupul merită”, spus după o discuție goală.",
+    recognize: "Dacă lauda crește după un ritual de intrare, întreabă ce a auzit omul, nu doar cât a plătit.",
+    design: "Nu pune un prag umilitor ca să legi oamenii de un grup.",
+    refuse: "Nu folosi jena sau durerea ca taxă de admitere și nu numi asta selecție.",
+    limits:
+      "Sunt 63 de studente, o discuție înregistrată și un text citit. Studiul nu arată că inițierea ușoară schimbă nota. Nu se mută pe orice organizație.",
+    tags: ["aronson", "mills", "initiere", "disonanta", "1959"],
+    related: ["disonanta", "consistenta", "protocol-ikea"],
+    protocols: [
+      {
+        cite: "Aronson & Mills, J. Abnorm. Soc. Psychol., 1959",
+        n: "63 de studente, câte 21 pe condiție",
+        result:
+          "Nota totală: 195,3 după inițierea severă, 171,1 după cea ușoară, 166,7 la control. Ușoara nu s-a despărțit de control.",
+        status: "ține",
+      },
+    ],
+  }),
+  study({
+    id: "protocol-ikea",
+    node: "str",
+    title: "Ce ai asamblat tu valorează mai mult, dacă l-ai terminat",
+    kicker: "Norton, Mochon & Ariely, 2012",
+    summary:
+      "Cine a montat cutia IKEA a licitat mai mult decât cine a primit-o gata. Dacă munca a fost desfăcută, sau cutia n-a fost terminată, plusul s-a micșorat.",
+    mechanism:
+      "Efortul dus până la capăt urcă prețul pe care omul îl pune pe obiect. Efortul neterminat nu face același lucru. Nu e același mecanism ca aversiunea la pierdere.",
+    substrate:
+      "Nu e un hormon citat aici. Este o licitație după asamblare. Prețul mic de laborator nu e prețul din magazin.",
+    evidence:
+      "Journal of Consumer Psychology, 2012. Experimentul 1A: 52 de participanți. Constructorii au licitat 0,78 dolari, ceilalți 0,48, t(50) = 2,12. Plăcerea: 3,81 față de 2,50. Experimentul 2: 118 studenți, seturi Lego. Cine a construit a licitat 0,84 pe setul propriu și 0,42 pe al partenerului. La setul gata făcut: 0,32 și 0,26. După construire și desfacere: 0,43 și 0,29. Experimentul 3: 39 de participanți. Cutia terminată: 1,46 dolari. Cutia oprită înainte de ultimii doi pași: 0,59, t(37) = 2,35.",
+    signature: "„Am muncit, deci valorează”, spus și când lucrul a rămas neterminat.",
+    recognize: "Dacă prețul urcă doar pentru că e al tău, separă munca de calitate.",
+    design: "Lasă omul să termine. Nu confunda efortul cu valoarea pentru altcineva.",
+    refuse: "Nu umfla prețul unui lucru doar pentru că clientul a asamblat o parte.",
+    limits:
+      "Sunt studenți, cutii ieftine și origami. Plusul de 63% e pe o medie de 0,78 față de 0,48. Nu e o lege a oricărui produs.",
+    tags: ["ikea", "norton", "ariely", "efort", "2012"],
+    related: ["aversiune-pierdere", "protocol-aronson", "disonanta"],
+    protocols: [
+      {
+        cite: "Norton, Mochon & Ariely, J. Consum. Psychol., 2012, exp. 1A",
+        n: "52",
+        result: "Constructorii au licitat 0,78 dolari, ceilalți 0,48. Plăcerea: 3,81 față de 2,50.",
+        status: "ține",
+      },
+      {
+        cite: "Același articol, exp. 2 și 3",
+        n: "118 la Lego; 39 la cutia neterminată",
+        result:
+          "La Lego, cine a construit a licitat 0,84 pe setul propriu și 0,42 pe al celuilalt. Cutia terminată: 1,46. Cutia neterminată: 0,59.",
+        status: "ține",
+      },
+    ],
+  }),
+  study({
+    id: "protocol-schachter",
+    node: "ins",
+    title: "Aceeași agitație, două nume, după explicația pe care o ai",
+    kicker: "Schachter & Singer, 1962",
+    summary:
+      "După o injecție cu adrenalină, oamenii care nu primiseră explicația au luat mai ușor starea celui de lângă ei. Cine știa ce urmează să simtă a fost mai puțin mutat de veselia sau de furia din cameră.",
+    mechanism:
+      "Agitația din corp nu vine cu o etichetă gata. Dacă nu ai o cauză, cauți una în situație. Dacă ți s-a spus că injecția face palpitații, aceeași agitație se leagă de injecție, nu de vecin.",
+    substrate:
+      "Adrenalina a urcat pulsul și palpitațiile față de placebo. Emoția raportată a depins de explicație și de comportamentul celuilalt din cameră.",
+    evidence:
+      "Psychological Review, 1962, 69:379–399. 185 de studenți, toți bărbați. Unul a refuzat injecția. În condițiile de euforie, după excluderi, câte 25 în grupurile cu adrenalină și 26 la placebo. Autoevaluarea: informat 0,98, ignorant 1,78, informat greșit 1,90, placebo 1,61. Informat față de informat greșit, p < 0,01. În condiția de furie, informat 1,91 pe 22 de oameni, ignorant 1,39 pe 23.",
+    signature: "„Inima bate, deci sunt furios pe el”, când cauza poate fi alta.",
+    recognize: "Dacă starea e mare și cauza e neclară, uită-te ce ți s-a spus și cine e lângă tine.",
+    design: "Dă explicația corporală înainte să ceri o judecată despre alt om.",
+    refuse: "Nu injecta pe nimeni și nu folosi agitația altuia ca să-i pui o emoție în gură.",
+    limits:
+      "Sunt bărbați, o injecție și un actor în cameră. Diferențele sunt pe scale de autoevaluare. Studiul nu spune că orice emoție e doar o etichetă.",
+    tags: ["schachter", "singer", "adrenalina", "emotie", "1962", "atribuire"],
+    related: ["reglare-emotie", "interoceptie", "emotii-construite"],
+    protocols: [
+      {
+        cite: "Schachter & Singer, Psychol. Rev., 1962, euforie",
+        n: "185 recrutați; în tabel, 25, 25, 25 și 26",
+        result:
+          "Autoevaluarea euforiei: 0,98 la cei informați, 1,78 la cei ignoranți, 1,90 la cei informați greșit, 1,61 la placebo.",
+        status: "ține",
+      },
+    ],
+  }),
+  study({
+    id: "protocol-mindset",
+    node: "pfc",
+    title: "Mentalitatea de creștere mișcă puțin nota, în medie",
+    kicker: "Sisk et al., Psychological Science, 2018",
+    summary:
+      "Legătura dintre mentalitatea de creștere și rezultatul școlar e mică. Intervențiile, în medie, au mutat nota tot puțin. Nu e zero peste tot. Nu e pârghia mare din prezentări.",
+    mechanism:
+      "Credința că inteligența se poate schimba poate muta efortul. Meta-analiza spune că, pe note, mutarea medie e mică. La adulți, legătura cu rezultatul a fost aproape absentă.",
+    substrate:
+      "Nu e un circuit citat aici. Sunt corelații și intervenții pe elevi și studenți, adunate din multe studii.",
+    evidence:
+      "Psychological Science, 2018, 29:549–571. Prima meta-analiză: 273 de mărimi de efect, 365.915 de oameni. Corelația medie dintre mentalitate și rezultat: 0,10, interval 0,08–0,13. La adulți: 0,02, interval −0,005 până la 0,05, nesemnificativ. A doua: 43 de mărimi, 57.155 de elevi. Intervenția față de control: d = 0,08, interval 0,02–0,14. Pe materiale citite, d = 0,20. Pe programe pe calculator, d = 0,03, nesemnificativ.",
+    signature: "„Schimbă mentalitatea și notele urcă”, spus fără mărimea medie.",
+    recognize: "Dacă ți se vinde o intervenție de mentalitate, cere efectul pe note, nu doar pe chestionar.",
+    design: "Predă ce se poate exersa. Nu promite o urcare mare de medie dintr-o ședință.",
+    refuse: "Nu eticheta un elev ca fix și nu vinde mentalitatea ca tratament pentru eșecul școlar.",
+    limits:
+      "Media ascunde studii foarte diferite. Un efect mic poate conta pentru unii elevi. Nu e o dovadă că mentalitatea nu există. E o dovadă că, pe note, media e mică.",
+    tags: ["mindset", "dweck", "mentalitate", "crestere", "sisk", "2018"],
+    related: ["protocol-pygmalion", "protocol-dunning", "obicei"],
+    protocols: [
+      {
+        cite: "Sisk et al., Psychol. Sci., 2018, corelația",
+        n: "273 de mărimi de efect, 365.915 de oameni",
+        result: "Corelația medie cu rezultatul școlar: 0,10. La adulți: 0,02, nesemnificativ.",
+        status: "mic",
+      },
+      {
+        cite: "Sisk et al., Psychol. Sci., 2018, intervențiile",
+        n: "43 de mărimi de efect, 57.155 de elevi",
+        result: "Intervenția față de control: d = 0,08. Pe materiale citite: 0,20. Pe calculator: 0,03, nesemnificativ.",
+        status: "mic",
+      },
+    ],
+  }),
 ];

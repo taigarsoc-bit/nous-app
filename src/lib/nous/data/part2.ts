@@ -102,7 +102,7 @@ export const part2: Entry[] = [
     substrate:
       "Ajustarea cere memorie de lucru. Sub încărcare, rămâi mai aproape de ancoră. Nu există un nucleu al ancorei.",
     evidence:
-      "Tversky și Kahneman, Science, 1974: medianele pentru procentul țărilor africane din ONU au fost 25 și 45, după ancorele 10 și 65. Textul demonstrației nu dă N. Efectul apare și la judecători, medici, negociatori.",
+      "Tversky și Kahneman, Science, 1974: medianele pentru procentul țărilor africane din ONU au fost 25 și 45, după ancorele 10 și 65. Textul demonstrației nu dă N. Klein și colab., Social Psychology, 2014: 36 de eșantioane, 6.344 de oameni în tot proiectul. Pe cele patru întrebări de ancorare, efectul ponderat a fost d = 2,42, 2,23, 1,79 și 1,17. Toate cele 36 de eșantioane au ieșit în direcția așteptată.",
     signature: "Oferta de deschidere devine intervalul rezonabilului.",
     recognize: "Notează un interval propriu înainte să vezi cifra lor. Diferența e ancora.",
     design: "Orice număr pe care îl pui în lume va ancora. Alege-l pentru că e adevărat.",
@@ -110,6 +110,21 @@ export const part2: Entry[] = [
     limits: "O singură încercare pe tine nu dovedește efectul. El se vede între grupuri.",
     tags: ["ancorare", "anchoring", "estimare", "negociere", "tversky"],
     related: ["sisteme-duale", "disponibilitate", "arhitectura-alegerii"],
+    protocols: [
+      {
+        cite: "Tversky & Kahneman, Science, 1974",
+        n: "nu e un experiment cu N citit aici. demonstrația din 1974 nu dă N",
+        result: "Medianele pentru procentul țărilor africane din ONU au fost 25 și 45, după ancorele 10 și 65.",
+        status: "ține",
+      },
+      {
+        cite: "Klein et al., Many Labs, Social Psychology, 2014",
+        n: "6.344 în tot proiectul; 5.609 pe întrebarea despre nașteri",
+        result:
+          "Efect ponderat pe cele patru întrebări: d = 2,42, 2,23, 1,79 și 1,17. Originalul, pe toate întrebările la un loc, fusese d = 0,93. Replicarea a dat ancora și a cerut estimarea, fără întrebarea mai mare sau mai mic.",
+        status: "ține",
+      },
+    ],
   },
   {
     id: "confirmare",

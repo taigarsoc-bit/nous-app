@@ -252,8 +252,15 @@ export const researchById: Record<string, Protocol[]> = {
   ancorare: [
     {
       cite: "Tversky & Kahneman, Science, 1974",
-      n: "nu e un experiment cu N în textul din 1974",
-      result: "Medianele pentru procentul țărilor africane din ONU au fost 25 și 45, după ancorele 10 și 65. Plata pentru acuratețe nu a șters efectul. Ancora arbitrară mută estimarea.",
+      n: "nu e un experiment cu N citit aici. demonstrația din 1974 nu dă N",
+      result: "Medianele pentru procentul țărilor africane din ONU au fost 25 și 45, după ancorele 10 și 65.",
+      status: "ține",
+    },
+    {
+      cite: "Klein et al., Many Labs, Social Psychology, 2014",
+      n: "6.344 în tot proiectul; 5.609 pe întrebarea despre nașteri",
+      result:
+        "Efect ponderat pe cele patru întrebări: d = 2,42, 2,23, 1,79 și 1,17. Originalul, pe toate întrebările la un loc, fusese d = 0,93. Replicarea a dat ancora și a cerut estimarea, fără întrebarea mai mare sau mai mic.",
       status: "ține",
     },
   ],

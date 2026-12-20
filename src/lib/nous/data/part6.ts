@@ -154,6 +154,21 @@ export const part6: Entry[] = [
     limits: "Orice mediu are un meniu. Fără unul nu există alegere, există haos. Problema nu e că există arhitectură. E că e ascunsă și optimizată împotriva interesului celui care alege.",
     tags: ["meniu", "algoritm", "arbitru", "liber", "implicit", "thaler", "libet"],
     related: ["arhitectura-alegerii", "camera-ecou", "frictiune", "ruta-periferica"],
+    protocols: [
+      {
+        cite: "Johnson & Goldstein, Science, 2003",
+        n: "161 de respondenți online",
+        result:
+          "Opt-in 42%, opt-out 82%, neutru 79%. Asta e opțiunea implicită, nu un procent de feed ascuns. Comparația între țări nu e un experiment.",
+        status: "ține",
+      },
+      {
+        cite: "Nu există un N doctoral pentru „feed-ul e o alegere deja făcută”",
+        n: "cadru, nu un experiment unic",
+        result: "Meniul e deja o selecție. Nu inventez un procent de opțiuni ascunse.",
+        status: "mic",
+      },
+    ],
   },
   {
     id: "intermitenta-sociala",
