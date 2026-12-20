@@ -36,7 +36,7 @@ export const part3: Entry[] = [
     substrate:
       "Nu există centrul obedienței. E control prefrontal pus pe o regulă externă, cu stres care crește pe măsură ce conflictul crește. Suferința nu dovedește rezistența. Dovedește conflictul pierdut.",
     evidence:
-      "Condiția devenită poster: 26 din 40, 65%, până la 450 V. Pe 21 de condiții, Haslam și Loughnan, 2014: 323 din 740, adică 43,6%. Predicția experților era în jur de 1%. 65% nu este omul. Este o cameră.",
+      "Condiția devenită poster: 26 din 40, 65%, până la 450 V. Nimeni nu s-a oprit înainte de 300 V. Cinci s-au oprit la 300. Pe 21 de condiții, Haslam și Loughnan, 2014: 323 din 740, adică 43,6%. Paisprezece seniori de la Yale au prezis o medie de 1,2%, între 0 și 3%. 65% nu este omul. Este o cameră.",
     signature: "Eu doar am urmat procedura. Disconfort vizibil și căutarea privirii autorității.",
     recognize: "Uită-te la pașii mici de la început, nu doar la ultima faptă. Dacă nimeni nu poate spune nu, ai o scară agentică.",
     design: "Nume pe decizie, dreptul explicit de a opri, un exemplu vizibil de refuz, contact cu cel afectat.",

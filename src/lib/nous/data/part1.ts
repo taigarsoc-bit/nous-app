@@ -118,7 +118,7 @@ export const part1: Entry[] = [
     substrate:
       "Hipocamp și cortex entorinal pentru indice. Cortexul păstrează treptat schemele. Somnul cu unde lente consolidează. Cortizolul cronic îngustează codarea.",
     evidence:
-      "H.M. a pierdut episoadele noi și a păstrat procedurile. Studiul cu scafandrii, Godden și Baddeley, 1975, a găsit reamintire mai bună în același mediu. Replicarea din 2021, pe 16 scafandri, nu a găsit același tipar.",
+      "H.M. a pierdut episoadele noi și a păstrat procedurile. Studiul cu scafandrii, Godden și Baddeley, 1975: 18 testați, analiza pe 16, reamintire mai bună în același mediu. Replicarea din 2021, pe 16 scafandri, nu a găsit același tipar.",
     signature: "Încredere fără acces la sursă: știi că s-a întâmplat, nu dacă ai văzut, auzit sau dedus.",
     recognize: "O amintire vividă nu e o probă. Vividitatea urmărește emoția și repetiția.",
     design: "Leagă o decizie de un loc, o oră, o propoziție. Indiciile externe bat intenția goală.",

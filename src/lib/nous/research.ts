@@ -10,7 +10,7 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Brady et al., PNAS, 2017",
       n: "563.312",
-      result: "Fiecare cuvânt moral-emoțional a urcat retweet-ul cu circa 19% (IRR 1,19), mai ales în interiorul taberei. Nu e un comutator care stinge prefrontalul.",
+      result: "Media pe trei teme: IRR 1,20, circa 20% în plus la retweet. Pe arme, studiul 1: IRR 1,19, circa 19%. Mai ales în interiorul taberei. Nu e un comutator care stinge prefrontalul.",
       status: "ține",
     },
   ],
@@ -26,7 +26,7 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Brady et al., PNAS, 2017",
       n: "563.312",
-      result: "IRR 1,19: circa 19% în plus la retweet pentru fiecare cuvânt moral-emoțional. Algoritmul nu trebuie să iubească ura. Măsoară oprirea.",
+      result: "Media pe trei teme: IRR 1,20, circa 20% în plus la retweet. Pe arme, studiul 1: IRR 1,19, circa 19%. Algoritmul nu trebuie să iubească ura. Măsoară oprirea.",
       status: "ține",
     },
   ],
@@ -129,7 +129,7 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Milgram, 1963; agregat Haslam & Loughnan, 2014",
       n: "40 în poster; 740 pe 21 de condiții",
-      result: "65% până la 450 V în camera clasică. 43,6% pe toate condițiile publicate în agregatul lor. Predicția experților era în jur de 1%. 65% nu este omul. Este o cameră.",
+      result: "65% până la 450 V în camera clasică. Nimeni nu s-a oprit înainte de 300 V. Cinci s-au oprit la 300. 43,6% pe toate condițiile publicate în agregatul lor. Paisprezece seniori de la Yale au prezis o medie de 1,2%. 65% nu este omul. Este o cameră.",
       status: "ține",
     },
   ],
@@ -209,7 +209,7 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Loftus & Palmer, 1974, exp. 2",
       n: "150 de studenți, câte 50; retest la o săptămână",
-      result: "Același film. Smashed 40,8 mph, contacted 31,8. Cioburi care nu erau în film: 16/50 după smashed, 7/50 după hit, 6/50 fără întrebare de viteză.",
+      result: "Un film, nu cele șapte din experimentul 1. Cioburi care nu erau în film: 16/50 după smashed, 7/50 după hit, 6/50 fără întrebare de viteză. Viteza reestimată: smashed 10,46 mph, hit 8,00.",
       status: "ține",
     },
   ],
@@ -260,7 +260,7 @@ export const researchById: Record<string, Protocol[]> = {
       cite: "Klein et al., Many Labs, Social Psychology, 2014",
       n: "6.344 în tot proiectul; 5.609 pe întrebarea despre nașteri",
       result:
-        "Efect ponderat pe cele patru întrebări: d = 2,42, 2,23, 1,79 și 1,17. Originalul, pe toate întrebările la un loc, fusese d = 0,93. Replicarea a dat ancora și a cerut estimarea, fără întrebarea mai mare sau mai mic.",
+        "Efect ponderat pe cele patru întrebări: d = 2,42, 2,23, 1,79 și 1,17. Originalul lui Jacowitz și Kahneman, 1995, pe toate întrebările la un loc, fusese d = 0,93. Replicarea a dat ancora și a cerut estimarea, fără întrebarea mai mare sau mai mic.",
       status: "ține",
     },
   ],
@@ -347,7 +347,7 @@ export const researchById: Record<string, Protocol[]> = {
   spectator: [
     {
       cite: "Darley & Latané, JPSP, 1968",
-      n: "72 studenți, 70 analizați; grupuri de 13, 26 și 13",
+      n: "72 studenți contactați, 70 analizați. Doi au fost scoși pentru că nu au crezut criza. Tabelul pe mărimea grupului: 13, 26 și 13. Restul până la 70 sunt variații de trei persoane",
       result:
         "Când credeau că sunt singuri, 85% au anunțat criza înainte să se termine. Cu încă patru martori, 31%. Timpul mediu: 52 de secunde față de 166. E un laborator cu voci înregistrate, nu o stradă.",
       status: "ține",
@@ -560,9 +560,9 @@ export const researchById: Record<string, Protocol[]> = {
   "memorie-context": [
     {
       cite: "Godden & Baddeley, 1975; Murre, Royal Society Open Science, 2021",
-      n: "18 scafandri în original; 16 în replicare",
+      n: "18 scafandri testați; 2 scoși și înlocuiți; analiza pe 16. Replicarea: 16 scafandri",
       result:
-        "În original, din 36 de cuvinte, reamintirea pe uscat după învățare pe uscat a fost 13,5, iar după schimbarea mediului 8,6. Replicarea nu a găsit același avantaj al contextului potrivit. Nu trata studiul cu scafandrii ca pe o lege.",
+        "În original, din 36 de cuvinte, reamintirea pe uscat după învățare pe uscat a fost 13,5, iar după schimbarea mediului 8,6. Analiza e pe cei 16 rămași. Replicarea nu a găsit același avantaj al contextului potrivit. Nu trata studiul cu scafandrii ca pe o lege.",
       status: "contestat",
     },
   ],
@@ -832,7 +832,7 @@ export const researchById: Record<string, Protocol[]> = {
       cite: "Bernays, Propaganda, 1928",
       n: "manual de meserie, nu un experiment",
       result:
-        "Bernays a descris cum se fabrică un consimțământ: nu vinzi produsul, vinzi dorința. Cartea nu are N. Ce descrie se sprijină pe campanii, nu pe un laborator.",
+        "Bernays scrie că dorințele sunt aburul care mișcă mașina socială. La pian, vânzarea veche spune „te rog, cumpără un pian”. Cea nouă face cumpărătorul să spună „te rog, vinde-mi un pian”. Cartea nu are N. Ce descrie se sprijină pe campanii, nu pe un laborator.",
       status: "ține",
     },
     {
@@ -877,10 +877,10 @@ export const researchById: Record<string, Protocol[]> = {
   ],
   "energie-libera": [
     {
-      cite: "Friston, principiul energiei libere",
+      cite: "Friston, Nature Reviews Neuroscience, 2010, 11:127–138",
       n: "cadru matematic, nu un experiment cu N",
       result:
-        "Cadrul unește percepția, acțiunea și atenția sub o singură optimizare: reducerea surprizei. Explică multe și e greu de falsificat. Nu e o dovadă că o campanie «minimizează energia liberă» a cuiva.",
+        "Recenzia din 2010 nu are participanți. Spune că sistemele adaptive minimizează energia liberă, o limită a surprizei, prin percepție sau prin acțiune. Explică multe și e greu de falsificat. Nu e o dovadă că o campanie «minimizează energia liberă» a cuiva.",
       status: "mic",
     },
   ],
@@ -933,6 +933,13 @@ export const researchById: Record<string, Protocol[]> = {
         "Comunicatul a mutat primul mesaj după un scandal. Nu a lăsat o teorie cu N. Forma a rămas: versiunea instituției iese înaintea anchetei.",
       status: "ține",
     },
+    {
+      cite: "Hallahan, Journal of Public Relations Research, 2002",
+      n: "istorie, nu un experiment. 19 buletine, nu un eșantion de laborator",
+      result:
+        "După Ludlow, 20 aprilie 1914, Lee a trimis 19 buletine către lideri de opinie. Prima serie: 15 titluri, iunie–august 1914, tiraj inițial 11.000. Broșura Facts a fost trimisă la circa 40.000 de oameni. Peste jumătate din cele 19 buletine au avut probleme care au ieșit la iveală. Hallahan nu găsește sprijin pentru teza că Lee a mințit intenționat. Găsește o ruptură între principiile declarate și practică.",
+      status: "ține",
+    },
   ],
   munzenberg: [
     {
@@ -940,6 +947,13 @@ export const researchById: Record<string, Protocol[]> = {
       n: "nu e un studiu cu N",
       result:
         "Mai multe organizații, același mesaj, par consens. Documentat ca tehnică de influență prin intermediari. Nu are un procent de eficiență pe care să-l citez.",
+      status: "ține",
+    },
+    {
+      cite: "Gruber, International Review of Social History, note la articolul despre Münzenberg",
+      n: "istorie, nu un experiment. tiraje, nu un procent de eficiență",
+      result:
+        "AIZ, înainte de 1933, a avut un tiraj de aproape o jumătate de milion. Până în 1935, Braunbuch a apărut în 600.000 de exemplare, în 23 de limbi; 15.000 au fost introduse în Germania. Gruber scrie că Koestler exagerează când spune milioane. Nu e o măsurătoare a efectului.",
       status: "ține",
     },
   ],
@@ -982,7 +996,7 @@ export const researchById: Record<string, Protocol[]> = {
       cite: "Ellul, Propaganda, 1962",
       n: "analiză teoretică, nu un experiment",
       result:
-        "Ellul scrie că metoda lui nu e nici abstractă, nici statistică, și că în fața propagandei totale testele sunt inutile. Propaganda eficientă nu e doar minciună. E un mit în care faptele deja crezute capătă sens. Cartea nu are N.",
+        "Ellul scrie că metoda lui nu e nici abstractă, nici statistică, și că în fața propagandei totale testele sunt inutile. Propaganda nu creează din nimic: se agață de o credință deja prezentă. Propaganda eficientă nu e doar minciună. E un mit în care faptele deja crezute capătă sens. Cartea nu are N.",
       status: "ține",
     },
   ],

@@ -111,7 +111,7 @@ export const part6: Entry[] = [
     substrate:
       "Detectarea de amenințare e ieftină și veche: amigdală, saliență, orientare a privirii. Veștile bune nu au același sistem de alarmă. De aceea echilibrul nu se face de la sine.",
     evidence:
-      "Brady și colab., PNAS, 2017, n = 563.312, IRR = 1,19: circa 19% în plus la retweet pentru fiecare cuvânt moral-emoțional, mai ales în interiorul taberei. Negativitatea în judecată și memorie e replicată. Nu rezultă că oamenii și-au pierdut calmul. Rezultă că meniul e înclinat.",
+      "Brady și colab., PNAS, 2017, n = 563.312: media pe trei teme, IRR 1,20, circa 20% în plus la retweet. Pe arme, studiul 1: IRR 1,19, circa 19%. Mai ales în interiorul taberei. Negativitatea în judecată și memorie e replicată. Nu rezultă că oamenii și-au pierdut calmul. Rezultă că meniul e înclinat.",
     signature: "Din douăzeci de titluri, mâna alege pe cel care acuză.",
     recognize: "Dacă după un feed poți numi trei dușmani și nici o cifră, negativitatea a ocupat banda.",
     design: "Separă urgența reală de tonul urgent. Un clasament care nu premiază timpul de indignare. Pentru tine: o regulă de deschidere — titlul fără verb de acuzare, întâi.",

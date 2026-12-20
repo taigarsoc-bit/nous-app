@@ -218,13 +218,27 @@ function sentencesOf(value: string) {
     .filter((item) => item.length > 12);
 }
 
+function proseSentences(value: string) {
+  const parts = value.split(/(?<=[.!?])\s+/).filter(Boolean);
+  const sentences: string[] = [];
+  for (const part of parts) {
+    const previous = sentences.at(-1);
+    if (previous && /(?:^|[\s.])[A-Z]$/.test(previous.replace(/[.!?]+$/, ""))) {
+      sentences[sentences.length - 1] = `${previous} ${part}`;
+    } else {
+      sentences.push(part);
+    }
+  }
+  return sentences;
+}
+
 function firstLine(value: string) {
-  const line = value.split(/(?<=[.!?])\s/)[0] ?? value;
+  const line = proseSentences(value)[0] ?? value;
   return line.length > 220 ? `${line.slice(0, 217)}…` : line;
 }
 
 function brief(value: string, max = 320) {
-  const sentences = value.split(/(?<=[.!?])\s+/).filter(Boolean);
+  const sentences = proseSentences(value);
   let out = "";
   for (const sentence of sentences) {
     const next = out ? `${out} ${sentence}` : sentence;

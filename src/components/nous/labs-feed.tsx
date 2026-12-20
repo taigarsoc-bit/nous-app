@@ -168,7 +168,7 @@ export function NegativityLab() {
         Alege trei titluri pe care le-ai deschide. Jumătate sunt amenințare fără cifră, jumătate sunt
         vești mici și verificabile. Negativitatea nu e o conspirație. Este faptul că alarma trage
         privirea mai tare decât utilul. Brady și colab., 2017, pe 563.312 mesaje: un cuvânt
-        moral-emoțional a urcat retweet-ul cu circa 19%. Alegerea de titluri de aici nu e acel corpus.
+        moral-emoțional a urcat retweet-ul cu circa 20% în medie, pe trei teme. Pe arme, studiul 1: circa 19%. Alegerea de titluri de aici nu e acel corpus.
       </p>
       <div className="mt-3 flex flex-col gap-2">
         {order.map((item) => (
@@ -194,8 +194,8 @@ export function NegativityLab() {
           {threat >= 2
             ? "Mâna a preferat acuza. Într-un clasament care măsoară oprirea degetului, titlurile astea urcă singure."
             : "Ai ocolit alarma. E posibil, și e exact mușchiul pe care un feed de indignare nu îl antrenează. Efectul de grup tot înclină spre amenințare."}{" "}
-          Brady, 2017, pe 563.312 mesaje, a măsurat retweet-ul, nu alegerea a trei titluri: circa 19%
-          în plus pentru fiecare cuvânt moral-emoțional.
+          Brady, 2017, pe 563.312 mesaje, a măsurat retweet-ul, nu alegerea a trei titluri: circa 20%
+          în medie, pe trei teme, pentru fiecare cuvânt moral-emoțional.
         </p>
       )}
     </Panel>

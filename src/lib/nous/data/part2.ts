@@ -121,7 +121,7 @@ export const part2: Entry[] = [
         cite: "Klein et al., Many Labs, Social Psychology, 2014",
         n: "6.344 în tot proiectul; 5.609 pe întrebarea despre nașteri",
         result:
-          "Efect ponderat pe cele patru întrebări: d = 2,42, 2,23, 1,79 și 1,17. Originalul, pe toate întrebările la un loc, fusese d = 0,93. Replicarea a dat ancora și a cerut estimarea, fără întrebarea mai mare sau mai mic.",
+          "Efect ponderat pe cele patru întrebări: d = 2,42, 2,23, 1,79 și 1,17. Originalul lui Jacowitz și Kahneman, 1995, pe toate întrebările la un loc, fusese d = 0,93. Replicarea a dat ancora și a cerut estimarea, fără întrebarea mai mare sau mai mic.",
         status: "ține",
       },
     ],

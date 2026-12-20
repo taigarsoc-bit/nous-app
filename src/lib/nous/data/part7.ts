@@ -110,7 +110,7 @@ export const part7: Entry[] = [
     substrate:
       "Nu e o măsurătoare de amigdală. Este difuzie de text. Legătura cu saliența e o inferență, nu un fMRI al celor 563 de mii.",
     evidence:
-      "IRR = 1,19, p < 0,001, interval 1,14–1,23 pe efectul principal. Abstractul rotunjește la 20% pentru fiecare cuvânt în plus.",
+      "Pe 563.312 mesaje, media pe trei teme este IRR 1,20, circa 20%. Studiul 1, arme, n = 102.328: IRR 1,19, p < 0,001, interval 1,14–1,23, circa 19%. Studiul 2, căsătorie, n = 47.373: IRR 1,17, circa 17%. Studiul 3, climă, n = 413.611: IRR 1,24, circa 24%.",
     signature: "O propoziție cu „trădare”, „copii” și „ascuns” călătorește fără o cifră.",
     recognize: "Numără cuvintele care judecă și dor. Dacă sunt și una, și alta, ai combustibilul măsurat, nu o conspirație necesară.",
     design: "Scoate adjectivul moral din titlu dacă vrei ca propoziția să fie judecată, nu transportată.",
@@ -122,7 +122,7 @@ export const part7: Entry[] = [
       {
         cite: "Brady et al., PNAS, 2017",
         n: "563.312 comunicări",
-        result: "IRR 1,19: un cuvânt moral-emoțional crește rata așteptată de retweet cu 19%. Mai puternic în interiorul rețelei ideologice.",
+        result: "Media pe trei teme: IRR 1,20, circa 20% în plus la retweet. Pe arme, studiul 1, n = 102.328: IRR 1,19, circa 19%. Pe căsătorie, n = 47.373: IRR 1,17. Pe climă, n = 413.611: IRR 1,24. Mai puternic în interiorul rețelei ideologice.",
         status: "ține",
       },
     ],
@@ -226,7 +226,7 @@ export const part7: Entry[] = [
     title: "65% este o condiție, nu omul",
     kicker: "Milgram, 1963 · Haslam, PLOS One, 2014",
     summary:
-      "În varianta devenită faimoasă, 26 din 40 au ajuns la 450 de volți. Pe 21 de condiții, obediința totală este 323 din 740, adică 43,6%. Psihiatrii întrebați înainte au prezis în jur de 1%.",
+      "În varianta devenită faimoasă, 26 din 40 au ajuns la 450 de volți. Nimeni nu s-a oprit înainte de 300 V. Cinci s-au oprit la 300. Pe 21 de condiții, obediința totală este 323 din 740, adică 43,6%. Paisprezece seniori de la Yale au prezis o medie de 1,2%.",
     mechanism:
       "Haslam și Reicher citesc arhiva ca followership angajat: oamenii continuă când se identifică cu proiectul științific, nu când sunt doar comandați. Condițiile în care experimentatorul e ilegitim, inconsecvent sau departe, și în care victima e aproape, scad rata. A spune „oamenii se supun orbește” alege condiția de 65% pentru că era nici prea mică, nici de 100%.",
     substrate:
@@ -244,7 +244,7 @@ export const part7: Entry[] = [
       {
         cite: "Milgram, 1963, condiția devenită poster",
         n: "40",
-        result: "26/40, 65%, până la 450 V. Toți au trecut de 300 V. Predicția experților era în jur de 1%.",
+        result: "26/40, 65%, până la 450 V. Nimeni nu s-a oprit înainte de 300 V. Cinci s-au oprit la 300 și au refuzat să meargă mai departe. Paisprezece seniori de la Yale, la psihologie, au prezis o medie de 1,2%, între 0 și 3%.",
         status: "ține",
       },
       {

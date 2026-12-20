@@ -171,7 +171,7 @@ export const part9: Entry[] = [
     title: "Verbul a scris viteza și a inventat cioburi",
     kicker: "Loftus & Palmer, 1974",
     summary:
-      "Același film. „Smashed” a dat 40,8 mph. „Contacted”, 31,8. O săptămână mai târziu, 16 din 50 au văzut cioburi care nu existau, dacă verbul fusese smashed. După hit, 7 din 50.",
+      "Șapte filme în primul experiment. „Smashed” a dat 40,8 mph. „Contacted”, 31,8. În al doilea, un singur film: o săptămână mai târziu, 16 din 50 au văzut cioburi care nu existau, dacă verbul fusese smashed. După hit, 7 din 50. Viteza reestimată: 10,46 mph față de 8,00.",
     mechanism:
       "Întrebarea de după eveniment intră în reconstrucție. Nu e doar o părtinire de răspuns pe loc: în al doilea experiment, oamenii au raportat un detaliu absent. Memoria episodică nu e banda. Este ultima versiune coerentă.",
     substrate:
@@ -196,7 +196,7 @@ export const part9: Entry[] = [
       {
         cite: "Loftus & Palmer, 1974, exp. 2",
         n: "150, câte 50; retest la o săptămână",
-        result: "Cioburi inexistente: 16/50 după smashed, 7/50 după hit, 6/50 fără întrebare de viteză.",
+        result: "Un film, nu cele șapte din experimentul 1. Cioburi inexistente: 16/50 după smashed, 7/50 după hit, 6/50 fără întrebare de viteză. Viteza reestimată: smashed 10,46 mph, hit 8,00.",
         status: "ține",
       },
     ],

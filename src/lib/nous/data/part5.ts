@@ -14,7 +14,7 @@ export const part5: Entry[] = [
     substrate:
       "Amigdală pentru saliență. Arnsten: stresul trece prefrontalul de pe modul de lucru pe reflex. Cingulatul anunță conflictul dacă mai e loc să-l auzi. Insula adaugă senzația de alarmă în corp.",
     evidence:
-      "Brady și colab., PNAS, 2017, n = 563.312: un cuvânt moral-emoțional urcă retweet-ul cu circa 19% (IRR 1,19). Feinstein, 2013: trei pacienți fără amigdală au panicat la 35% CO₂. Comutatorul total nu e.",
+      "Brady și colab., PNAS, 2017, n = 563.312: media pe trei teme, IRR 1,20, circa 20%. Pe arme, studiul 1: IRR 1,19, circa 19%. Feinstein, 2013: trei pacienți fără amigdală au panicat la 35% CO₂. Comutatorul total nu e.",
     signature: "Puls, sentință gata, argument căutat după. Verificarea sursei pare o trădare.",
     recognize: "Dacă nu poți enunța propoziția fără adjectivul moral, ești în saliență, nu în dosar.",
     design: "O singură întrebare înainte de distribuire: care e numitorul, care e sursa, ce ar spune oponenul onest. Frictiunea de zece secunde e suficientă ca să reintre regula.",

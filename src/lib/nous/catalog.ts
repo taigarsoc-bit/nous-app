@@ -325,7 +325,7 @@ export const audit: { claim: string; id: string; verdict: string }[] = [
   {
     claim: "Memoria e înregistrarea",
     id: "protocol-loftus",
-    verdict: "Același film. Smashed 40,8 mph, contacted 31,8. O săptămână mai târziu, 16 din 50 au văzut cioburi care nu existau.",
+    verdict: "Șapte filme. Smashed 40,8 mph, contacted 31,8. În al doilea experiment, un film: o săptămână mai târziu, 16 din 50 au văzut cioburi care nu existau.",
   },
   {
     claim: "Paradoxul alegerii",

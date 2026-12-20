@@ -17,7 +17,7 @@ export const labCatalog: { id: LabId; title: string; source: string; blurb: stri
   { id: "disonanta", title: "Disonanța", source: "Brehm, 1956", blurb: "225 de studente înscrise. După alegerea grea, obiectul respins a scăzut cu 0,66." },
   { id: "variabila", title: "Recompensa fără orar", source: "Ferster & Skinner, 1957", blurb: "Ferster și Skinner: fără N pe oameni. Flora și Pavlik, 1990: 52 de studenți, contestat." },
   { id: "zeigarnik", title: "Bucla deschisă", source: "Zeigarnik, 1927", blurb: "1927: 32 de subiecți, circa 1,9 ori. Meta-analiza pe 38 de publicații: 0,99." },
-  { id: "negativitate", title: "Magnetul de alarmă", source: "Brady, 2017", blurb: "563.312 mesaje. Un cuvânt moral-emoțional: circa 19% în plus la retweet." },
+  { id: "negativitate", title: "Magnetul de alarmă", source: "Brady, 2017", blurb: "563.312 mesaje. Media pe trei teme: IRR 1,20, circa 20% în plus la retweet. Pe arme, studiul 1: 19%." },
   { id: "meniu", title: "Meniul deja ales", source: "Johnson & Goldstein, 2003", blurb: "Raftul ascuns nu are N propriu. Implicitul, la 161 de respondenți: 42% și 82%." },
   { id: "comparatie", title: "Coșul de maxime", source: "Festinger, 1954", blurb: "Festinger, 1954, nu dă N. Orben, 2019: 355.358 de adolescenți, cel mult 0,4%." },
   { id: "indignare", title: "Înainte de sursă", source: "Saliență, nu comutator", blurb: "Proba nu are N propriu. Costafreda, 2008: 385 de studii. Adolphs, 1999: 9 oameni." },
