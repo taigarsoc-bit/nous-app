@@ -22,7 +22,7 @@ export const batchAdsTrust: Entry[] = [
     design:
       "Scrie prețul întreg de la prima afișare, cu livrarea lângă el: „100 de lei, livrarea 19, total 119”. Dacă livrarea depinde de comandă, spune cum se calculează. Dacă e mică, spune-o fără grijă: la licitațiile online, livrarea mică spusă din start a adus mai mult. Proba: totalul de la ultimul pas minus totalul anunțat la început trebuie să dea zero.",
     refuse:
-      "Nu ascunde niciun cost obligatoriu până la ultimul pas, oricât ar aduce. În România e omisiune înșelătoare (Legea 363/2007, articolul 7), cu amendă de la 20.000 la 100.000 de lei, iar clientul nu datorează un cost care nu i s-a spus înainte de comandă (OUG 34/2014, articolul 6).",
+      "Nu ascunde niciun cost obligatoriu până la ultimul pas, oricât ar aduce. În România e omisiune înșelătoare (Legea 363/2007, articolul 7), cu amendă de la 20.000 la 100.000 de lei, dublă dacă sunt afectați peste 100 de consumatori. Clientul nici nu datorează un cost care nu i s-a spus înainte de comandă (OUG 34/2014, articolul 6).",
     limits:
       "Testul mare e pe bilete, în SUA, cu o taxă procentuală. La un cinema german, unde costul se afla repede și renunțarea era ușoară, oamenii au pus mai des bilete în coș, dar n-au cumpărat mai mult. La cei care veneau des pe site, efectul e mai mic, nu zero. În anul de după, clienții nu au plecat mai des, dar între timp tot site-ul trecuse la taxe ascunse. Ce pierde firma în timp nu știm.",
     tags: ["livrare", "ramburs", "drip", "stubhub", "blake", "tadelis"],
@@ -211,7 +211,7 @@ export const batchAdsTrust: Entry[] = [
     design:
       "Pune termen doar când oferta chiar se închide și scrie data, ora și un motiv care nu ține de tine: „până pe 20 decembrie, ora 12, ca să ajungă înainte de Crăciun”. Fără motiv, renunță la cronometru și ajută omul să aleagă bine, de exemplu mărimea: într-un test, asta a vândut la fel de bine după retururi. Dacă ai destui vizitatori, probează cu și fără termen, pe oameni împărțiți la întâmplare, și numără comenzile rămase după retururi, nu clicurile.",
     refuse:
-      "Nu porni un cronometru care o ia de la capăt și nu scrie „doar azi” în fiecare zi. Termenul fals e pe lista neagră: Legea 363/2007, anexa 1, practici înșelătoare, punctul 7, cu amendă de la 20.000 la 100.000 de lei. Nu prelungi pe tăcute oferta la același preț.",
+      "Nu porni un cronometru care o ia de la capăt și nu scrie „doar azi” în fiecare zi. Termenul fals e pe lista neagră: Legea 363/2007, anexa 1, practici înșelătoare, punctul 7, cu amendă de la 20.000 la 100.000 de lei, dublă dacă sunt afectați peste 100 de consumatori. Nu prelungi pe tăcute oferta la același preț.",
     limits:
       "Sinteza despre online nu am putut-o citi întreagă, deci nu știm mărimea efectelor. Cea care găsește un efect bun măsoară aproape numai ce spun oamenii că ar face. Scrisorile erau despre împrumuturi. E contestat pentru că studiile nu spun același lucru.",
     tags: ["cronometru", "countdown", "expira", "hmurovic", "lamberton", "qubit"],
@@ -358,7 +358,7 @@ export const batchAdsTrust: Entry[] = [
     design:
       "Lasă recenzia la vedere, scrie scurt sub ea ce ai schimbat și repară cauza: o critică despre funcționare sau servire costă, una despre culoare aproape deloc. Cere păreri tuturor cumpărătorilor: cu multe recenzii în jur, una proastă a costat pe jumătate. Dacă arată o limită adevărată, pune limita în descriere. Numără câte păreri de 1–3 stele ai primit și câte se văd: trebuie să fie tot atâtea, în afară de cele dovedit false.",
     refuse:
-      "Nu ascunde și nu șterge recenziile proaste reale: legea cere acces la toate. Așa scrie în Legea 363/2007, articolul 7, alineatul 6, unde ți se cere să spui și dacă verifici că vin de la cumpărători. Lipsa lor e omisiune înșelătoare, cu amendă de la 20.000 la 100.000 de lei. Nu da bani sau reduceri ca omul să-și schimbe părerea.",
+      "Nu ascunde și nu șterge recenziile proaste reale: legea cere acces la toate. Așa scrie în Legea 363/2007, articolul 7, alineatul 6, unde ți se cere să spui și dacă verifici că vin de la cumpărători. Lipsa lor e omisiune înșelătoare, cu amendă de la 20.000 la 100.000 de lei, dublă dacă sunt afectați peste 100 de consumatori. Nu da bani sau reduceri ca omul să-și schimbe părerea.",
     limits:
       "Cifra mare vine de la un singur magazin, pe două luni, la cei care citesc recenziile; de aceea statutul e „mic”, deși efectul de acolo e mare. Nu e o tragere la sorți. Vana și Lambrecht, Marketing Science, 2021, găsesc și ei un efect puternic, dar pe aceleași date, deci nu e o repetare. La lucruri cumpărate pentru gust, efectul aproape dispare. Că nota umflată aduce retururi spun două echipe, dar mărimea nu am putut-o citi, iar despre numărul de recenzii nu cad de acord.",
     tags: ["recenzie", "recenzii", "retururi", "varga", "albuquerque", "sahoo"],
