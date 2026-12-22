@@ -2421,7 +2421,7 @@ const editsOf = (doc) => {
     P = openPartsF(doc.analysis);
   return P.length
     ? openEditsF(doc)
-        .concat(E.filter((e) => !P.some((p) => inOpenF(p, e))))
+        .concat(E.filter((e) => !P.some((p) => inOpenF(fx(doc), p, e))))
         .sort((x, y) => x.a - y.a)
     : E;
 };
@@ -2604,16 +2604,23 @@ const checkPromptF = (ctx, L) => {
     };
   /* cine spune textul nou */
   const by = (e) => F.by[(e.next ? e.a + 1 : Math.max(1, e.a)) - 1] || NARATOR;
-  return `Ești redactor de fapte la un film lung de YouTube. FILMUL: ${filmLine(ctx)}. Un editor a propus schimbările de mai jos. NU judeci stilul și nu propui altele. Pentru fiecare spui un singur lucru: dacă se schimbă un FAPT: cine, ce, cât, când, unde, de ce, cine o spune, sau dacă sună mai sigur decât înainte; la o tăietură, dacă rămâne în film o afirmație fără sursa sau rezerva ei; la o adăugire, dacă spune ceva ce nu reiese din film.
+  return `Ești redactor de fapte la un film lung de YouTube. FILMUL: ${filmLine(ctx)}. Un editor a propus schimbările de mai jos. NU judeci stilul și nu propui altele. Pentru fiecare spui un singur lucru: dacă se schimbă un FAPT: cine, ce, cât, când, unde, de ce, cine o spune, sau dacă sună mai sigur decât înainte; la o tăietură, dacă rămâne în film o afirmație fără sursa, rezerva sau limita ei („nu toate”) ori dacă pleacă o nereușită și restul pare mai bun decât a fost; la o adăugire sau la o schimbare din mijloc, dacă spune ceva ce nu reiese din film ori îi cere publicului să facă ceva ce autorul nu-i cere.
 Vorbele pe care textul filmului le pune între ghilimele, de orice fel, sunt citate: rămân cuvânt cu cuvânt, întregi și spuse de același om; dacă lipsește un cuvânt, e altul sau sunt puse la altcineva, scrii "altfel".${F.turns.length ? ` Numele din paranteze pătrate e cel care vorbește, până la următorul nume: dacă vorbele sau faptele unuia ajung la altul, scrii "altfel".` : ""}${
     L.some((e) => e.open)
       ? `
 La [deschidere nouă] și la [final nou], textul e scris din nou din scene aflate în alte părți ale filmului, puse la DIN FILM. Nu contează ce lipsește din vechi, nici că o scenă e mutată în față sau spusă la prezent. Un citat poate fi luat și pe jumătate, dacă ce rămâne e cuvânt cu cuvânt și înseamnă același lucru. Întrebările, îndemnurile și gândurile despre cel care se uită nu sunt fapte. Scrii "altfel" doar dacă textul spune ceva ce nu e nici la DIN FILM, nici la VECHI, dacă pune vorbele altcuiva, altă zi sau altă cifră, ori dacă un lucru nedovedit în film devine sigur.`
       : ""
+  }${
+    L.some((e) => e.after)
+      ? `
+La [reia scena din deschidere], omul a auzit deja, la începutul filmului, ce e la S-A AUZIT DEJA; de aceea textul nou nu mai spune o dată tot ce era la VECHI, iar asta e bine. Scrii "altfel" doar dacă NOU spune ceva fals sau dacă la VECHI era un fapt care nu e nici la S-A AUZIT DEJA, nici la NOU.`
+      : ""
   }
 ${L.map((e, i) => {
   const b = e.op === "adauga" ? e.a : e.b,
     a = e.op === "adauga" ? e.a + 1 : e.a;
+  if (e.after)
+    return `${i + 1}. [reia scena din deschidere] S-A AUZIT DEJA: ${cut(e.after.main.t.replace(/\s+/g, " "), 900)} | VECHI: ${cut(q(e.a, e.b), 900)} | NOU: ${e.t} | DUPĂ: ${cut(q(e.b + 1, e.b + 2), 260)}`;
   if (e.open)
     return `${i + 1}. [${e.a === 1 ? "deschidere nouă" : "final nou"}] VECHI: ${cut(q(e.a, e.b), 900)} | DIN FILM: ${madeOfF(
       F,
@@ -2797,13 +2804,22 @@ async function stepRewriteF(ctx, only, add) {
   const old = isObj(A.rewrite) && Array.isArray(A.rewrite.edits) ? A.rewrite : null;
   /* deschiderea și finalul sunt alese deja: ce era schimbat acolo înainte nu mai are loc */
   const parts = openPartsF(A);
-  let edits = old ? old.edits.filter((e) => isObj(e) && !parts.some((p) => inOpenF(p, e))) : [],
+  let edits = old ? old.edits.filter((e) => isObj(e) && !parts.some((p) => inOpenF(F, p, e))) : [],
     no = again && Array.isArray(old?.refused) ? old.refused.slice() : [];
   /* schimbările venite din analiza dinainte („o”) țin locul doar până vin cele noi */
   if (old && !gotF(A, "rewrite")) edits = edits.map((e) => ({ ...e, o: 1 }));
   const stay = again ? edits.filter((e) => !e.o) : [];
   const src = factBad(A),
-    guard = editGuard(F, A.map, null, src),
+    guard = editGuard(
+      F,
+      A.map,
+      null,
+      src,
+      parts
+        .filter((p) => !p.main.same)
+        .map((p) => p.main.t)
+        .join(". "),
+    ),
     bare = src.length ? editGuard(F, A.map) : null;
   const on = only && !add ? old?.on : BASE_F.filter((k) => gotF(A, k));
   const failed = [];
@@ -2879,7 +2895,7 @@ async function stepRewriteF(ctx, only, add) {
     if (good || edits.length) put();
     updF(ctx, "rewrite");
   }
-  const open = openChecksF(A);
+  const open = openChecksF(A, F);
   if (!good && !edits.length && !(again && !todo.length && old)) {
     A.rewrite = null;
     ctx.st("rewrite", "err", "textul nou n-a venit: " + last);

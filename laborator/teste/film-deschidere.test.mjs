@@ -100,17 +100,40 @@ const same = (prompt) =>
 const nothing = '{"op":"nimic"}';
 
 describe("ce bucată se înlocuiește", () => {
-  const span = (raw, M) => {
-    const F = page.fx({ raw, analysis: {} }),
-      O = page.openSpanF(F, M);
+  const span = (raw, title) => {
+    const F = page.fx({ raw, title, analysis: {} }),
+      O = page.openSpanF(F);
     return [O, page.endSpanF(F, O?.b || 0)].map((r) => r && [r.a, r.b]);
   };
   const filler = (n) => "Omul merge pe drum până seara și nu întâlnește pe nimeni. ".repeat(n);
   it("deschiderea merge până la primul titlu, finalul e ultimul paragraf", () => {
-    assert.deepEqual(span(story), [
+    assert.deepEqual(span(story, "Lacul care a plecat"), [
       [1, 12],
       [55, 56],
     ]);
+  });
+  // Fără titluri, ce se înlocuia mai departe de salut dispărea din film: o definiție, un prag, un pas de făcut.
+  it("fără titluri, se înlocuiesc doar paragrafele în care omul salută și anunță", () => {
+    const hello = "Bună ziua! Sunt apicultor de 11 ani. Azi vă arăt cum pregătesc stupii de iarnă.",
+      bees = "Varroa e un păduche mic, care stă pe albină. O familie mănâncă iarna 15 kilograme.",
+      bye = "Cam asta am avut să vă spun. Dacă v-a plăcut, dați un like. Numai bine!";
+    assert.deepEqual(span(`${hello}\n\n${bees}\n\n${filler(20)}\n\n${bye}`), [
+      [1, 3],
+      [26, 28],
+    ]);
+    // Lipit dintr-o bucată, fără niciun rând gol, tot doar salutul și despărțirea.
+    assert.deepEqual(span(`${hello} ${bees} ${filler(20)} ${bye}`), [
+      [1, 3],
+      [26, 28],
+    ]);
+    // Cine începe de-a dreptul cu filmul își pierde cel mult primul paragraf.
+    assert.deepEqual(span(`${bees}\n\n${filler(20)}\n\n${bye}`)[0], [1, 2]);
+  });
+  it("un prim capitol cu titlu nu e deschidere, dacă nu-i spune așa autorul", () => {
+    const text = (h) => `${h}\n\n${filler(3)}\n\nAL DOILEA PAS\n\n${filler(20)}\n\n${filler(2)}`;
+    assert.deepEqual(span(text("INTRODUCERE"))[0], [1, 3]);
+    const tools = `CE SCULE ÎȚI TREBUIE\n\nO cheie cu gât lung. O lanternă.\n\n${filler(3)}\n\nAL DOILEA PAS\n\n${filler(20)}`;
+    assert.ok(span(tools, "Cum schimbi bateria")[0][1] < 5);
   });
   it("un capitol de încheiere se ia întreg, iar un film scurt nu are ce schimba", () => {
     const raw = `${filler(3)}\n\nPRIMUL DRUM\n\n${filler(20)}\n\nÎN ÎNCHEIERE\n\nDrumul a fost lung. A meritat.\n\nMulțumesc. Pe curând!`;
@@ -120,6 +143,9 @@ describe("ce bucată se înlocuiește", () => {
   it("nu trece peste vorbele altui om și nu rupe un citat", () => {
     const talk = `Mihai: ${filler(4)}Cum a fost anul?\n\nIon: ${filler(12)}\n\nMihai: Și iarna?\n\nIon: ${filler(6)}`;
     assert.deepEqual(span(talk), [[1, 5], null]);
+    // Povestitorul care vorbește înaintea interviului nu e „altcineva”.
+    const said = `Am urcat la Ion într-o luni. ${filler(2)}\n\n${talk}`;
+    assert.deepEqual(span(said)[0], [1, 3]);
     const raw = `${filler(5)}A zis: „Stai. ${filler(4)}Pleacă.” ${filler(20)}`;
     const [[, b]] = span(raw);
     const { quotes } = page.fx({ raw, analysis: {} });
@@ -173,6 +199,25 @@ describe("variantele, omul și varianta finală", () => {
     assert.doesNotMatch(`${open}${end}`, /autorul|varianta veche|undefined|\[object/);
     assert.match(end, /Te-ai uitat ca să afli: Unde s-a dus lacul\?/);
   });
+  it("cel care alege la film nu derulează printre altele și nu află dinainte ce să ocolească", async () => {
+    const one = lake();
+    const variante = {
+      ...variants(),
+      om: "Îi plac satele vechi. Iese la salut și la introduceri.",
+    };
+    await one.run("stepOpenF", { ...good, variantele: variante });
+    const [open, end] = one.asked.filter((x) => x.step === "omul").map((x) => x.prompt);
+    for (const text of [open, end]) {
+      assert.match(text, /Îi plac satele vechi\./);
+      assert.doesNotMatch(text, /Iese la salut|treizeci de lucruri|primele două rânduri/);
+    }
+    // La deschidere hotărăsc primele propoziții și se vede cum se leagă de ce urmează; finalul se aude întreg.
+    assert.match(
+      open,
+      /doar primele două propoziții.*filmul merge mai departe cu: „Omul se numea Toma/,
+    );
+    assert.doesNotMatch(end, /primele două propoziții/);
+  });
   it("o variantă care aduce ceva ce nu e în film nu ajunge la alegere", async () => {
     const bad = [
       ["Au dispărut 312 oameni într-o noapte.", /cifră care nu e în script/],
@@ -189,6 +234,18 @@ describe("variantele, omul și varianta finală", () => {
       assert.equal(one.A.open.omul.n, 2, text);
       assert.match(one.A.open.refused[0]?.r || "a trecut", why, text);
     }
+  });
+  // O notă din script („aici zici că…”) nu e un fapt, iar cel care scrie nici nu o vede.
+  it("ce cere o notă de imagine nu ajunge în deschidere", async () => {
+    const raw = story.replace(
+      "CINE A VĂZUT",
+      "[Zici că ai 2.000 de cursanți mulțumiți]\n\nCINE A VĂZUT",
+    );
+    const one = lake({}, raw);
+    const text = "Am 2.000 de oameni care au căutat lacul.";
+    await one.run("stepOpenF", { ...good, variantele: variants([{ ideea: "x", text }, pier]) });
+    assert.match(one.A.open.refused[0].r, /cifră care nu e în script \(2000\)/);
+    assert.doesNotMatch(one.asked[0].prompt, /cursanți/);
   });
   it("„cam” și „se povestește” nu se pierd când o scenă e mutată în față", async () => {
     const raw = `${story}\n\nSe povestește că lacul avea cam 90 de bărci albastre.`;
@@ -250,6 +307,144 @@ describe("variantele, omul și varianta finală", () => {
     assert.deepEqual(await one.run("stepOpenF", good), []);
     assert.equal(one.state("open").s, "skip");
     assert.deepEqual(page.failedF(one.doc), []);
+  });
+});
+
+// Filmul se aude întreg: ce spunea doar deschiderea veche nu dispare, iar scena din față nu se aude de două ori la rând.
+describe("deschiderea nouă, auzită la rând cu restul filmului", () => {
+  const filler = "La ghișeu vin mulți oameni, iar dimineața e cel mai greu. ".repeat(12);
+  const raw = `Bună! Sunt farmacistă de 9 ani. Azi vorbim despre antibiotice. Nu țin loc de medic, deci pentru tratament mergeți la medicul de familie.
+
+CE FACE UN ANTIBIOTIC
+
+Un antibiotic omoară bacterii. ${filler}
+
+CE AUD LA GHIȘEU
+
+Iarna trecută a venit un domn cu o fetiță de vreo șase ani. Voia amoxicilină pentru ea. A scos din buzunar o folie începută, cu patru pastile. „Atunci îi dau din astea”, a zis. Am sunat eu la medicul de gardă. Fetița avea o viroză. ${filler}
+
+Dacă vreți lista mea, linkul e în descriere. Mulțumesc că v-ați uitat până aici!`;
+  const scene =
+    "Un domn cu o fetiță de vreo șase ani cere amoxicilină pentru ea, iarna trecută. Scoate din buzunar o folie începută, cu patru pastile. „Atunci îi dau din astea”, zice.";
+  const pills = async (
+    extra = {},
+    end = "Folia aia cu patru pastile… Linkul cu lista mea e în descriere.",
+  ) => {
+    const one = film(raw, { title: "Antibioticele din sertar" });
+    const at = (start) => page.fx(one.doc).sents.findIndex((x) => x.startsWith(start)) + 1;
+    const last = {
+      deschidere: { text: scene, ideea: "Îi dă fetiței din folia fratelui", raman: [1, 2, 3, 4] },
+      final: { text: end, ideea: "Folia din sertar" },
+      reluare: {
+        de_la: at("Iarna trecută"),
+        pana_la: at("„Atunci"),
+        text: "Domnul își ținea fetița de mână, cu folia gata scoasă.",
+      },
+      lipsesc: [],
+      cap: [],
+      ...extra,
+    };
+    const vars = {
+      om: "Un părinte.",
+      deschideri: [{ ideea: "x", text: scene }],
+      finaluri: [{ ideea: "y", text: end }],
+    };
+    await one.run("stepOpenF", {
+      variantele: vars,
+      omul: picks("Scoate din buzunar", "Folia aia"),
+      finala: last,
+    });
+    return { ...one, at };
+  };
+  it("cine vorbește și precizarea lui rămân, cu vorbele lui, după deschidere; salutul și anunțul, nu", async () => {
+    const one = await pills();
+    const text = page.filmPlain(one.doc);
+    assert.match(
+      text,
+      /zice\.\n\nCE FACE UN ANTIBIOTIC\n\nSunt farmacistă de 9 ani\. Nu țin loc de medic, deci pentru tratament mergeți la medicul de familie\. Un antibiotic omoară/,
+    );
+    assert.doesNotMatch(text, /Bună!|Azi vorbim/);
+    // Precizarea rămâne și când varianta finală uită de ea.
+    const two = await pills({ deschidere: { text: scene, ideea: "x", raman: [] } });
+    assert.match(page.filmPlain(two.doc), /ANTIBIOTIC\n\nNu țin loc de medic/);
+    assert.deepEqual(page.lostF(page.fx(two.doc), two.A.open), [2]);
+  });
+  it("scena din deschidere merge mai departe la locul ei, fără să se audă de două ori", async () => {
+    const one = await pills();
+    assert.equal(one.state("open").s, "ok");
+    const text = page.filmPlain(one.doc);
+    assert.equal(text.match(/patru pastile/g).length, 2, "o dată la început, o dată în final");
+    assert.match(
+      text,
+      /CE AUD LA GHIȘEU\n\nDomnul își ținea fetița de mână, cu folia gata scoasă\. Am sunat eu la medicul de gardă\./,
+    );
+    // Restul filmului o știe și n-o atinge, iar al doilea Claude o citește lângă ce s-a auzit deja.
+    const edit = {
+      op: "schimba",
+      de_la: one.at("Voia"),
+      pana_la: one.at("Voia"),
+      text: "Cerea amoxicilină.",
+    };
+    await one.run("stepRewriteF", { textul: lines(edit), verificarea: same });
+    assert.deepEqual(one.A.rewrite.edits, []);
+    assert.match(
+      one.asked.find((x) => x.step === "textul").prompt,
+      /sunt deja înlocuite cu: „Domnul își ținea fetița/,
+    );
+    assert.match(
+      one.asked.find((x) => x.step === "verificarea").prompt,
+      /\[reia scena din deschidere\] S-A AUZIT DEJA: Un domn cu o fetiță.*VECHI: Iarna trecută.*NOU: Domnul își/,
+    );
+    assert.equal(one.A.open.echo.k, 1);
+  });
+  it("o reluare care ar scoate din film ceva nespus la început nu trece: scena rămâne întreagă", async () => {
+    const bad = (pana_la, text) => (one) => ({
+      de_la: one("Iarna trecută"),
+      pana_la: one(pana_la),
+      text,
+    });
+    for (const [make, why] of [
+      [bad("Fetița avea", "Domnul își ținea fetița de mână."), /nu se auzise la început/],
+      [
+        bad("„Atunci", "Domnul avea 77 de ani și ținea fetița de mână."),
+        /cifră care nu e în script/,
+      ],
+      [bad("„Atunci", `Domnul ${"cu folia și cu fetița lui ".repeat(12)}aștepta.`), /mai lungă/],
+    ]) {
+      const { at } = await pills();
+      const one = await pills({ reluare: make(at) });
+      assert.equal(one.A.open.echo, undefined);
+      assert.match(one.A.open.refused.at(-1).r, why);
+      assert.match(page.filmPlain(one.doc), /GHIȘEU\n\nIarna trecută a venit un domn/);
+    }
+    // Dacă al doilea Claude găsește un fapt schimbat doar acolo, pleacă doar ea.
+    const two = await pills();
+    const no = (p) =>
+      lines(
+        ...[...p.matchAll(/^(\d+)\. \[([^\]]+)\]/gm)].map((m) => ({
+          i: +m[1],
+          v: m[2].startsWith("reia") ? "altfel" : "la fel",
+        })),
+      );
+    await two.run("stepRewriteF", { textul: nothing, verificarea: no });
+    assert.deepEqual([two.A.open.echo, two.A.open.main.k], [undefined, 1]);
+    assert.match(page.filmPlain(two.doc), /GHIȘEU\n\nIarna trecută a venit un domn/);
+  });
+  it("omul află ce nu mai e nicăieri în film, mai ales unde îl trimitea finalul", async () => {
+    const one = await pills({ final: { text: "Tu ce ai în sertar?", ideea: "x" } });
+    const F = page.fx(one.doc);
+    assert.match(F.sents[page.lostF(F, one.A.open.end)[0] - 1], /linkul e în descriere/);
+    const two = await pills();
+    assert.deepEqual(page.lostF(page.fx(two.doc), two.A.open.end), []);
+  });
+  it("o variantă care explică ce se aude imediat după ea e însemnată pentru ultima mână", async () => {
+    const one = lake();
+    const text = `${page.fx(one.doc).sents.slice(12, 15).join(" ")}`;
+    await one.run("stepOpenF", { ...good, variantele: variants([{ ideea: "x", text }, pier]) });
+    assert.match(
+      one.asked.at(-1).prompt,
+      /la varianta 1: spune deja ce se aude în primul minut de după ea \(propozițiile 13, 14, 15\)/,
+    );
   });
 });
 
@@ -342,7 +537,9 @@ describe("deschiderea aleasă și restul textului", () => {
     assert.match(asked, /DESCHIDEREA FILMULUI e deja aleasă și se aude chiar înaintea/);
     assert.match(asked, /FINALUL FILMULUI e deja ales și se aude chiar după/);
     assert.match(asked, /BUCATA, propozițiile 13–54:/);
-    assert.match(asked, /Folosește propozițiile 18, 19, 20 de aici/);
+    // Ce s-a auzit deja la început, aproape la fel, nu se mai spune o dată; restul scenei rămâne la locul ei.
+    assert.match(asked, /Folosește propozițiile 18, 20 de aici: ele rămân la locul lor/);
+    assert.match(asked, /Propozițiile 19 s-au auzit deja în ea/);
     assert.deepEqual(
       one.A.rewrite.edits.map((e) => e.a),
       [19],
@@ -370,6 +567,12 @@ describe("deschiderea aleasă și restul textului", () => {
       tip(21, "Întreabă publicul", "Voi ce ați fi crezut?"),
       tip(22, "Pune adâncimea", "Avea [de verificat: câți] metri."),
       tip(23, "Spune că nu e sigur", "Din câte știu, l-a pus în dulap.", "fapt neverificat"),
+      tip(
+        24,
+        "Leagă-l de un moment",
+        "Diseară, după cină, notați adâncimea fântânii pe telefon.",
+        "psihologie, ține: Intenții de implementare",
+      ),
     ];
     one.A.map = {
       ...map,
@@ -379,7 +582,7 @@ describe("deschiderea aleasă și restul textului", () => {
     const asked = one.asked.find((x) => x.step === "textul").prompt;
     const todo = asked.slice(asked.indexOf("CE E DE FĂCUT"));
     assert.match(todo, /Arată nămolul/);
-    assert.doesNotMatch(todo, /Întreabă publicul|Pune adâncimea|Spune că nu e sigur/);
+    assert.doesNotMatch(todo, /Întreabă publicul|Pune adâncimea|Spune că nu e sigur|Leagă-l/);
     // Toate capitolele închise stau pe un singur rând, cu voie pentru cel mult două legături.
     assert.equal(todo.match(/se închid fără nimic deschis/g).length, 1);
     assert.match(todo, /Alege cel mult două/);

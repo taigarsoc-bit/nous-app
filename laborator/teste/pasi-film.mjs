@@ -30,6 +30,7 @@ const names = [
   "openSpanF",
   "endSpanF",
   "openChecksF",
+  "lostF",
   "editsOf",
   "restF",
   "arsenalPrompt",

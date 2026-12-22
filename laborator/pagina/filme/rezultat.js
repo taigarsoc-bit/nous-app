@@ -196,6 +196,34 @@ function openPickF(p, e, first) {
     `a câștigat ${e ? "al tău" : "a ta"}, ${how}. ${e ? "L-am păstrat" : "Am păstrat-o"}${p.main.same ? " cum era" : " și am reparat doar ce l-a pierdut"}.${stop}${fell}`,
   );
 }
+/* ce se întâmplă în jurul textului nou: ce rămâne din vorbele lui, cum merge scena mai departe, ce nu mai e nicăieri în film */
+function openAroundF(doc, p) {
+  const F = fx(doc),
+    first = p.a === 1,
+    said = (L) => L.map((k) => `„${esc(F.sents[k - 1])}”`).join(" "),
+    keep = keepF(F, p),
+    lost = lostF(F, p),
+    echo = echoF(F, p),
+    [from, to] = [F.sp[p.a - 1][0], F.sp[p.b - 1][1]],
+    shots = F.hid.slice(from, to).includes(1);
+  return [
+    keep.length
+      ? `<b>${first ? "Imediat după ea" : "Chiar înaintea lui"} rămân vorbele tale:</b> ${said(keep)}`
+      : "",
+    echo
+      ? `<b>Scena asta revine la ${mmss(F.clock.at(echo.a))}.</b> Ca să nu se audă de două ori, acolo merge mai departe așa: „${esc(echo.t)}”`
+      : "",
+    lost.length
+      ? `<b>Nu mai spui nicăieri în film:</b> ${said(lost)} Dacă îți trebuie, ${lost.length === 1 ? "pune-o" : "pune-le"} la locul ${lost.length === 1 ? "ei" : "lor"}.`
+      : "",
+    shots
+      ? "Notele tale de imagine de aici au rămas în text. Potrivește-le cu vorbele noi înainte să filmezi."
+      : "",
+  ]
+    .filter(Boolean)
+    .map((t) => `<p class="small">${t}</p>`)
+    .join("");
+}
 function openPartHtml(doc, p, live, first) {
   const e = p.a !== 1,
     F = fx(doc),
@@ -206,7 +234,7 @@ function openPartHtml(doc, p, live, first) {
   return `<h4>${e ? "Finalul" : "Deschiderea"}</h4>${openTextF(m.t)}${m.idea ? `<p><b>Ideea:</b> ${dot(m.idea)}</p>` : ""}<p>${openPickF(p, e, first)}</p>${
     m.same
       ? ""
-      : `${ch.length ? `<p class="small"><b>Față de ${e ? "al tău" : "a ta"}:</b> ${ch.map(dot).join(" ")}</p>` : ""}${m.q ? `<p class="small"><b>De verificat:</b> ${dot(m.q)}</p>` : m.k || live ? "" : '<p class="small"><b>Nu l-a citit încă al doilea Claude, cel care caută fapte schimbate:</b> citește-l tu cu atenție.</p>'}${openRowF(doc, `${e ? 1 : 0}-main`, `E deja în textul îmbunătățit, în locul ${e ? "ultimelor" : "primelor"} ${n === 1 ? "propoziții" : `${n} ${de(n)}propoziții`} (${mmss(C.at(p.a))}–${mmss(C.end(p.b))}).`)}`
+      : `${ch.length ? `<p class="small"><b>Față de ${e ? "al tău" : "a ta"}:</b> ${ch.map(dot).join(" ")}</p>` : ""}${m.q ? `<p class="small"><b>De verificat:</b> ${dot(m.q)}</p>` : m.k || live ? "" : '<p class="small"><b>Nu l-a citit încă al doilea Claude, cel care caută fapte schimbate:</b> citește-l tu cu atenție.</p>'}${openRowF(doc, `${e ? 1 : 0}-main`, `E deja în textul îmbunătățit, în locul ${e ? "ultimelor" : "primelor"} ${n === 1 ? "propoziții" : `${n} ${de(n)}propoziții`} (${mmss(C.at(p.a))}–${mmss(C.end(p.b))}).`)}${openAroundF(doc, p)}`
   }`;
 }
 /* ce se întâmplă în capul omului: momentul, acum, cu cea nouă și legea, o singură dată fiecare */
@@ -1429,7 +1457,7 @@ async function rerunFilm(src, mode) {
       await Promise.all([
         late
           ? stepRewriteF(ctx, null, true)
-          : has("rewrite") || (R && openChecksF(A).length)
+          : has("rewrite") || (R && openChecksF(A, ctx.F).length)
             ? stepRewriteF(ctx, R ? left : null)
             : 0,
         has("pack") ? stepPackF(ctx) : 0,
