@@ -444,6 +444,11 @@
     ["Scoți pixul fără să golești rucsacul.", "Scoți ce ai nevoie dintr-o mișcare"],
     ["Încape un pulover și tot se închide.", "Încape și puloverul"],
   ];
+  /* cererile astea pomenesc și ele <material>, iar cine alege orb e întrebat la fel și în filtre */
+  const isWrote = (p) =>
+    /^Scrii în locul unui autor|^Faci varianta finală a textului cerut|; unde scrie „de completat”, autorul/.test(
+      p,
+    );
   const wroteAnswer = (p) => {
     const hits = [...p.matchAll(/^- \[([a-z0-9-]+)\]/gm)].map((m) => m[1]);
     if (p.startsWith("Scrii în locul unui autor")) {
@@ -465,7 +470,7 @@
           : null,
       };
     }
-    if (p.startsWith("Ești omul de mai jos")) {
+    if (isWrote(p) && p.startsWith("Ești omul de mai jos")) {
       if (down("omfail")) throw { code: "rate_limited", message: "limită" };
       const L = [...p.matchAll(/<varianta litera="([A-Z])">\n([^]*?)\n<\/varianta>/g)],
         by = (part) => L.find((x) => x[2].startsWith(part))?.[1],
@@ -582,7 +587,7 @@
       };
   };
   const answer = (p, o, ask) => {
-    const ad = p.includes("<material>") ? adAnswer(p, o) : undefined;
+    const ad = p.includes("<material>") && !isWrote(p) ? adAnswer(p, o) : undefined;
     if (ad !== undefined) return ad;
     /* un test poate pune el răspunsul: [ce scrie în cerere, ce răspunde Claude] */
     const said = (window.__SAY || []).find(([part]) => p.includes(part));
