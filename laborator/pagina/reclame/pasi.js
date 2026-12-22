@@ -408,7 +408,7 @@ const readTexts = (list) =>
 function readLook(v, ctx, stopped) {
   const { doc, A } = ctx,
     pics = ctx.pack?.blobs.length || 0,
-    ask = adAsk(doc.kind, pics),
+    ask = adAsk(ctx, pics),
     old = isObj(A.look) && A.look.pics === pics ? A.look : null,
     wants = adWantsTexts(doc, pics);
   const texts = wants ? (Array.isArray(v.texte) ? readTexts(v.texte) : old?.texts) : undefined,

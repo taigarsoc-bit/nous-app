@@ -113,9 +113,15 @@ const adFix = (r, kind) => {
 };
 /* o regulă picată, spusă ca problemă, nu cu numele ei bun */
 const adFail = (r, kind) => `${rMeta(r.id, kind).bad}: ${adDot(r.detail)} ${adFix(r, kind)}`.trim();
-/* regulile pe care le judecă Claude la acest fel de material; cele despre imagine, doar dacă are imagini */
-const adAsk = (kind, pics) =>
-  R_FOR(kind).filter((k) => R_META[k].by === "judecat" && (pics || !R_META[k].img));
+/* regulile pe care le judecă Claude la acest fel de material; cele despre imagine, doar dacă are imagini. Ce a lămurit deja
+   numărătoarea (nu apare „gratuit”, două titluri sunt la fel) nu se mai întreabă: fiecare întrebare lungește cererea. Ce
+   așteaptă doar o bifă de la om nu e lămurit. */
+const adAsk = (ctx, pics) => {
+  const sure = new Set((ctx.chk?.res || []).filter((r) => !r.asks).map((r) => r.id));
+  return R_FOR(ctx.doc.kind).filter(
+    (k) => R_META[k].by === "judecat" && (pics || !R_META[k].img) && !sure.has(k),
+  );
+};
 /* pe reclame, postări și la „altceva” se măsoară textul de pe imagine; la o pagină sau la „altceva” fără text lipit, textul
    se citește din capturi */
 const adWantsTexts = (doc, pics) => pics > 0 && (R_IMG.includes(doc.kind) || isAny(doc.kind));
@@ -124,7 +130,7 @@ const adWantsRead = (doc, pics) =>
 function lookPrompt(ctx) {
   const { doc } = ctx,
     pics = ctx.pack?.blobs.length || 0,
-    ask = adAsk(doc.kind, pics),
+    ask = adAsk(ctx, pics),
     absent = R_ABSENT.filter((k) => ask.includes(k));
   const parts = [],
     shape = [];
