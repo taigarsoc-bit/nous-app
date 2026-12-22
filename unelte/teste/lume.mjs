@@ -13,6 +13,12 @@ import { urcaAcum } from "../urca-acum.mjs";
 
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), "nous-doi-"));
 after(() => fs.rmSync(temp, { recursive: true, force: true }));
+// Setările Git ale calculatorului pe care se rulează (sfârșitul de rând de pe Windows, semnăturile) nu intră în probe.
+fs.writeFileSync(path.join(temp, "gitconfig"), "");
+Object.assign(process.env, {
+  GIT_CONFIG_GLOBAL: path.join(temp, "gitconfig"),
+  GIT_CONFIG_NOSYSTEM: "1",
+});
 let numar = 0;
 
 export function lume() {
@@ -29,6 +35,9 @@ export function lume() {
       ["commit.gpgsign", "false"],
     ])
       git(acasa, ["config", key, value]);
+    // Omul a răspuns deja că nu are nume de ascuns.
+    fs.mkdirSync(path.join(acasa, "invatat"), { recursive: true });
+    fs.writeFileSync(path.join(acasa, "invatat/.privat"), "# niciunul\n");
     return {
       dir: acasa,
       scrie(fisier, text) {
@@ -57,6 +66,7 @@ export function lume() {
         const cum = urcaAcum({
           dir: acasa,
           fisier: r.fisier,
+          cu: r.hotarari.map((item) => item.fisier),
           titlu,
           spune: (line) => spus.push(line),
         });

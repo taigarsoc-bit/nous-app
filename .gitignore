@@ -9,6 +9,10 @@ dist/
 public/laborator/
 laborator/gata/
 # Numele care nu au voie în repo; fiecare își ține lista doar la el.
-invatat/.privat
+invatat/.privat*
+invatat/.Privat*
+invatat/privat*
 # Texte, poze și capturi de lucru: rămân doar pe calculatorul tău.
-/lucru/
+lucru/
+# Copiile de lucru ale altor sesiuni, pe care Claude Code le ține aici.
+.claude/worktrees/

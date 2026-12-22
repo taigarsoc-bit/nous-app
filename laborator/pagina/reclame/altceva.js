@@ -5,41 +5,80 @@
 const A_DAY = /\b(?:maine|poimaine|diseara|luni|marti|miercuri|joi|vineri|sambata|duminica)\b/;
 /* se vinde ceva, nu doar se anunță */
 const A_SALE =
-  /\b(?:reducer[a-z]*|redus[aei]?|discount[a-z]*|ofert[a-z]*|promoti[a-z]*|black friday|solduri|lichidare)\b/;
+  /\b(?:reducer[a-z]*|redus[aei]?|discount[a-z]*|ofert[a-z]*(?! (?:de )?(?:munca|lucru|job|angajare|ajutor))|promoti[a-z]*|black friday|solduri|lichidare)\b/;
+/* se cere sau se dă ceva pe bani, ori omul e chemat să ia, să rezerve, să se înscrie, să doneze */
+const A_DEAL = new RegExp(
+  `${A_SALE.source}|\\d\\s*(?:de\\s+)?(?:lei|ron|euro)\\b|\\d\\s*€|\\b(?:pret(?:ul|uri|urile|ului|urilor)?|comanda(?:ti)?|cumpara(?:ti)?|rezerva(?:ti)?|inscrie te|inscrieti va|plateste|platiti|don(?:eaza|ati|ezi))\\b`,
+);
 /* programul de lucru: „deschis doar până la 14” nu grăbește pe nimeni */
 const A_HOURS =
   /\b(?:deschis[a-z]*|inchis[a-z]*|inchidem|deschidem|program(?:ul)?|orar(?:ul)?|lucram|servim)\b/;
 /* graba fără niciun termen */
 const A_PUSH =
-  "grabeste te|grabiti va|nu rata[a-z ]*|profita(?:ti)? acum|oferta limitata|timp limitat|perioada limitata|cat mai e timp|contra (?:timp|cronometru)|pana epuizam|inainte sa fie prea tarziu|doar acum|ultima sansa";
+  "grabeste te|grabiti va|nu rata[a-z ]*|profita(?:ti)? acum|oferta limitata|timp limitat|perioada limitata|cat mai e timp|contra (?:timp|cronometru)|pana epuizam|inainte sa fie prea tarziu|doar acum(?! (?:ai|am|are|avem|aveti|poti|puteti|stii|vezi|e|este|sunt))|ultima sansa";
+/* graba dintr-o vânzare prin telefon: „numai dacă spuneți da acum”, „pierdeți reducerea” */
+const A_NOW =
+  "(?:doar|numai) daca (?:va |te )?(?:spuneti|spui|semnati|semnezi|platiti|platesti|comandati|comanzi|cumparati|cumperi|rezervati|rezervi|hotarati|hotarasti|inscrieti|inscrii|confirmati|confirmi|acceptati|accepti)(?: [a-z]+){0,3} (?:acum|azi|astazi|pe loc)|(?:pierdeti|pierzi) (?:oferta|pretul|reducerea|sansa|ocazia)";
+const A_PUSHED = new RegExp(`^(?:${A_PUSH}|${A_NOW})$`);
+/* „mai sunt 20 de zile până la examen”, „cursul se termină vineri”, „ne vedem doar azi”: un calendar, cât timp nu se dă și nu
+   se cere nimic */
+const A_CALENDAR =
+  /^(?:(?:doar|numai|mai sunt|mai raman|au mai ramas|se termina|se incheie|se inchid|inscrieri(?:le)?|expira|pretul|preturile|ultima zi|ultimele zile|oferta de (?:munca|lucru|angajare))\b)/;
+/* se vinde, se cere ceva sau omul e zorit; altfel, zilele și numerele doar informează */
+const anyPress = (sents) => {
+  const all = sents.join("\n");
+  return A_DEAL.test(foldKeep(all)) || rFind(adFlat(all), A_PUSH).length > 0;
+};
 /* Cuvintele care grăbesc și dacă au un termen. Întoarce {hits, dated}: fără dated, graba e fără temei. */
 function anyHurry(sents, end) {
-  const S = sents.map((s) => ({ f: foldKeep(s), hits: rFind(adFlat(s), R_HURRY) })),
-    on = S.filter((x) => x.hits.length && !(A_HOURS.test(x.f) && !A_SALE.test(x.f))),
-    hits = [...new Set(on.flatMap((x) => x.hits))],
+  const calm = !anyPress(sents),
+    S = sents.map((s) => ({
+      f: foldKeep(s),
+      hits: rFind(adFlat(s), calm ? R_HURRY : `${R_HURRY}|${A_NOW}`),
+    })),
     all = S.map((x) => x.f).join("\n"),
     sale = A_SALE.test(all),
+    on = S.filter(
+      (x) =>
+        x.hits.length &&
+        !(A_HOURS.test(x.f) && !A_SALE.test(x.f)) &&
+        !(calm && x.hits.every((h) => A_CALENDAR.test(h))),
+    ),
+    hits = [...new Set(on.flatMap((x) => x.hits))],
     /* „azi” e un termen la un meniu; la o ofertă, cine citește mâine nu știe ce zi era */
     day = on.some((x) => A_DAY.test(x.f) || (!sale && /\b(?:azi|astazi)\b/.test(x.f))),
     dated = R_DATE.test(all) || !!String(end || "").trim() || day;
   return {
     hits,
     /* „e ultima șansă să salvăm parcul” nu e o ofertă: întreb, nu opresc */
-    dated:
-      dated ||
-      (!sale && hits.every((h) => h === "ultima sansa" || !new RegExp(`^(?:${A_PUSH})$`).test(h))),
+    dated: dated || (!sale && hits.every((h) => h === "ultima sansa" || !A_PUSHED.test(h))),
   };
 }
 /* lucruri puține: doar când numărul e al unor locuri sau bucăți */
 const A_FEW =
   /\b(?:locuri|loc|bucat[a-z]*|exemplar[a-z]*|bilet[a-z]*|produs[a-z]*|perech[a-z]*|porti[a-z]*|camer[a-z]*|mese|piese|cutii|sticle|kilograme|kg)\b/;
+/* „avem doar 3 bilete” spune că se termină; „ne trebuie doar 3 bilete” și „casa are doar 3 camere” spun un număr */
+const A_LEFT = /\b(?:mai|avem|ramas[aei]?|raman|liber[aei]?|disponibil[aei]?)\b/;
+const A_HOME = /\b(?:cas[ae]|apartament[a-z]*|garsonier[a-z]*|vil[ae]|locuint[a-z]*|etaj[a-z]*)\b/;
+/* h: cuvintele găsite, f: propoziția lor; press: vezi anyPress; home: e vorba de o casă. „Mai avem 3 porții, cine vrea?” între
+   colegi nu apasă pe nimeni. */
+function anyFew(h, f, press, home) {
+  const only = /\b(?:doar|numai)\b/.test(h);
+  if (/\d$/.test(h)) return A_FEW.test(f) ? press || only : press && only;
+  if (!/^(?:doar|numai) \d/.test(h)) return true;
+  return (press || A_LEFT.test(f)) && !(home && /camere/.test(h));
+}
 function anyStock(sents) {
-  const S = sents
-    .map((s) => ({ f: foldKeep(s), hits: rFind(adFlat(s), R_STOCK) }))
-    .filter((x) => x.hits.length && (x.hits.some((h) => !/\d$/.test(h)) || A_FEW.test(x.f)));
+  const press = anyPress(sents),
+    home = A_HOME.test(foldKeep(sents.join("\n"))),
+    S = sents
+      .map((s) => ({ f: foldKeep(s), hits: rFind(adFlat(s), R_STOCK) }))
+      .map((x) => ({ ...x, hits: x.hits.filter((h) => anyFew(h, x.f, press, home)) }))
+      .filter((x) => x.hits.length);
   return {
     hits: [...new Set(S.flatMap((x) => x.hits))],
-    counted: S.every((x) => /\d/.test(x.f)),
+    /* „ultimul loc” spune și el câte sunt: unul */
+    counted: S.every((x) => /\d/.test(x.f) || x.hits.every((h) => /^ultim(?:ul|a) /.test(h))),
   };
 }
 /* Un cabinet spune ce tratează, iar o strângere de fonduri, de ce boală e vorba. Un produs lăudat că vindecă rămâne oprit. */
@@ -62,8 +101,7 @@ const anyCut = (sents) =>
   sents.some((s) => {
     const f = foldKeep(s);
     return (
-      R_CUT.test(f) &&
-      /\d\s?%|\d\s*(?:lei|ron|euro|€)|\bpret|\bprodus|\bmagazin|\bcomenzi?\b/.test(f)
+      cutIn(s) && /\d\s?%|\d\s*(?:lei|ron|euro|€)|\bpret|\bprodus|\bmagazin|\bcomenzi?\b/.test(f)
     );
   });
 /* părerile altora; „lasă-ne o recenzie” doar cere una */

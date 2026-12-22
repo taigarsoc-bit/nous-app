@@ -46,7 +46,7 @@ const names = [
   "R_META",
 ];
 const P = fromPage(names);
-const { checkAd, gFit, gLen, gRead, gSame, readSet, rMeta, R_FOR, R_META } = P;
+const { checkAd, gFit, gLen, gRead, gSame, newInAd, readSet, rMeta, R_FOR, R_META } = P;
 
 const ANY = "altceva",
   GOOGLE = "reclama-google";
@@ -129,6 +129,24 @@ describe("altceva: un mesaj cinstit trece", () => {
       "Contractul se prelungește automat la 1 martie. Dacă vrei să te oprești, scrie-ne până pe 20 februarie. Costă 90 de lei pe lună.",
     ],
     ["mesaj", "Mama urmează un tratament pentru diabet, deci nu gătim cu zahăr."],
+    /* un calendar nu grăbește pe nimeni */
+    ["mesaj", "Cursul se termină vineri, la 16. Vă iau de la poartă."],
+    ["mesaj", "Mai sunt 2 ore până ajungem. Puneți masa la 7."],
+    ["mesaj", "Nu uita: mâine e ultima zi pentru declarația unică."],
+    ["mesaj", "Oferta de muncă e valabilă până la 1 mai."],
+    ["mesaj", "Ne vedem doar azi la 5, mâine plec."],
+    ["anunț la școală", "Înscrierile se închid pe 1 martie. Aduceți certificatul de naștere."],
+    /* un număr mic nu e o presiune */
+    [
+      "mesaj în grupul de la muncă",
+      "Mâine, la 8, mai sunt 2 locuri în mașina mea. Cine vine îmi scrie până diseară.",
+    ],
+    ["mesaj", "Mai avem 3 porții de ciorbă, cine vrea?"],
+    ["mesaj", "Ne trebuie doar 3 bilete, pentru sâmbătă."],
+    [
+      "anunț",
+      "Vând casă, 75.000 de euro. Are doar 3 camere, dar curtea e mare: 600 de metri pătrați.",
+    ],
   ];
   for (const [what, text] of plain)
     it(`${what}: „${text.slice(0, 46)}…”`, () =>
@@ -147,11 +165,9 @@ describe("altceva: un mesaj cinstit trece", () => {
       "MENIUL ZILEI\nCiorbă de burtă, 22 lei\nSarmale cu mămăligă, 34 lei\nDoar azi: plăcintă cu dovleac, 12 lei\nDeschis zilnic, 11–22.",
       "termen",
     );
-    asks(
-      "mesaj în grupul de la muncă",
-      "Mâine, la 8, mai sunt 2 locuri în mașina mea. Cine vine îmi scrie până diseară.",
-      "stoc",
-    );
+    asks("mesaj către clienți", "Mai avem doar 3 locuri la curs. Scrie-mi dacă vii.", "stoc");
+    asks("mesaj către clienți", "Ultimul loc la curs! Plătește azi, la casierie.", "stoc");
+    asks("anunț", "Doar 5 bilete rămase la teatru, pentru sâmbătă.", "stoc");
     asks(
       "invitație",
       "Intrarea e gratuită, dar locurile sunt limitate: 60. Rezervă la numărul de mai jos.",
@@ -172,6 +188,8 @@ describe("altceva: ce înșală sau apasă pe om e oprit", () => {
       /scrie până când, cu ziua, dacă termenul e adevărat\. Altfel, scoate graba/,
     );
     stops("r22", "invitație la un curs", "Nu rata! Înscrie-te ACUM la curs.");
+    stops("r22", "mesaj către clienți", "Mai ai 2 ore să comanzi cu reducere!");
+    stops("r22", "e-mail către clienți", "Grăbește-te! Mai sunt 3 zile. Înscrie-te acum.");
   });
   it("locuri puține, fără să spui câte", () => {
     assert.match(
@@ -217,7 +235,7 @@ describe("altceva: ce înșală sau apasă pe om e oprit", () => {
     const price = { now: "300", old: "500", min30: "350" };
     assert.match(
       stops("r20", "ofertă pentru un curs", "Cursul costă 300 de lei, redus de la 500.", { price }),
-      /poți tăia cel mult 350 lei, nu 500 lei/,
+      /poți tăia cel mult 350 de lei, nu 500 de lei/,
     );
   });
   it("părerile altora se confirmă, iar un preț ascuns și o frază de lege se îmbunătățesc", () => {
@@ -432,7 +450,7 @@ describe("reclama din căutarea Google: ce nu merge", () => {
       text: SET,
     });
     assert.ok(other.stop && !other.ok);
-    assert.match(other.detail, /scrii 119 lei, iar pagina, cum ai descris-o, are 149 lei/);
+    assert.match(other.detail, /scrii 119 lei, iar pagina, cum ai descris-o, are 149 de lei/);
     const cut = rule(GOOGLE, "r56", {
       ...BAG,
       page: "pagina rucsacului: -20%",
@@ -734,7 +752,7 @@ describe("altceva: propozițiile paginii se potrivesc și la un meniu", () => {
   });
   it("cine cere un nume primește nume noi; altfel, un nume nou e o invenție", () => {
     const names = (what) =>
-      P.newInAd({ kind: ANY, what, text: "Casa cu Pâine" }, "Vatra lui Tudor").names;
+      newInAd({ kind: ANY, what, text: "Casa cu Pâine" }, "Vatra lui Tudor").names;
     assert.deepEqual(names("nume pentru o brutărie"), []);
     assert.notDeepEqual(names("mesaj pentru vecini"), []);
   });

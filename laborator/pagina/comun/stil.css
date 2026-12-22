@@ -43,6 +43,13 @@ body {
     sans-serif;
   overflow-x: clip;
 }
+/* un link lung din textul omului se rupe pe rânduri, nu lățește pagina */
+main {
+  overflow-wrap: break-word;
+}
+.result {
+  overflow-wrap: anywhere;
+}
 .band {
   padding-block: clamp(20px, 3vw, 40px);
   padding-left: max(5vw, 16px, env(safe-area-inset-left, 0px));

@@ -1,7 +1,7 @@
 ---
 titlu: Consistența trece de la „ține” la „mic”, odată cu studiul ei
 tema: lege:consistenta
-hotarare: raman-amandoua
+hotarare: statut-schimbat
 data: 2026-12-22
 ---
 

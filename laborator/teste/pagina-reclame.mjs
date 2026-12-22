@@ -130,7 +130,7 @@ export function adCases({ check, open, idle, done, again, failed, analyse, clip 
 
     const gate = await tab.innerText("#sec-gate");
     assert.match(gate, /Nu o publica așa: \d lucruri de reparat întâi/);
-    assert.match(gate, /Poți tăia cel mult 149 lei, nu 199 lei/);
+    assert.match(gate, /Poți tăia cel mult 149 de lei, nu 199 de lei/);
     assert.match(gate, /„Doar azi”: scrie ziua și ora/);
 
     // O variantă cu clienți inventați nu se dă ca bună; una cu un efect nescris de autor întreabă dacă e adevărat.
@@ -147,6 +147,14 @@ export function adCases({ check, open, idle, done, again, failed, analyse, clip 
     const doc = await saved(tab);
     assert.equal(doc.images.length, 1);
     assert.equal(doc.analysis.partial, undefined);
+    await done(tab);
+  });
+  check("reclamă: un link lung nu lățește pagina pe telefon", async () => {
+    const tab = await open("?ms=5", true);
+    const link =
+      "https://magazin.example/rucsac?utm_source=facebook&utm_campaign=iarna2026_reclama_rucsac_oras";
+    await start(tab, { kind: "reclama-text", text: `${TEXT}\nDoar azi, pe ${link}` });
+    assert.match(await tab.textContent("#resultBox"), /utm_campaign=iarna2026/);
     await done(tab);
   });
   check("reclamă: o bifă pusă la rezultat schimbă verdictul, fără altă analiză", async () => {

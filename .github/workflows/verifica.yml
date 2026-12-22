@@ -23,4 +23,5 @@ jobs:
       # Ca să vadă ce e nou față de main și pe o ramură abia făcută.
       - run: git fetch --quiet --depth=50 origin +refs/heads/main:refs/remotes/origin/main
       # node_modules stă în repo, deci nu e nimic de instalat.
-      - run: npm run verifica -- --fata-de "${{ github.event.pull_request.base.sha || github.event.before }}"
+      # Unealta, nu scurtătura din package.json: aceea se poate schimba fără să se vadă.
+      - run: node unelte/verifica.mjs --fata-de "${{ github.event.pull_request.base.sha || github.event.before }}"

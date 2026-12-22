@@ -1,4 +1,5 @@
 {
+  "repo": "taigarsoc-bit/nous-app",
   "segmente": {
     "clipuri": {
       "nume": "Clipuri scurte",
@@ -7,6 +8,8 @@
       "dosare": [
         "invatat/clipuri/",
         "laborator/pagina/clipuri/",
+        "laborator/teste/paritate.test.mjs",
+        "laborator/teste/paritate.py",
         "laborator/verificare.py",
         "laborator/SARCINA-ZILNICA.md"
       ]
@@ -15,7 +18,17 @@
       "nume": "Filme lungi de YouTube",
       "om": 1,
       "unde": ["film"],
-      "dosare": ["invatat/filme/", "laborator/pagina/filme/"]
+      "dosare": [
+        "invatat/filme/",
+        "laborator/pagina/filme/",
+        "laborator/teste/film.test.mjs",
+        "laborator/teste/film-citire.test.mjs",
+        "laborator/teste/film-paza.test.mjs",
+        "laborator/teste/film-reluare.test.mjs",
+        "laborator/teste/film-surse.test.mjs",
+        "laborator/teste/film-de-proba.txt",
+        "laborator/teste/pasi-film.mjs"
+      ]
     },
     "reclame": {
       "nume": "Reclame, produse, pagini de magazin și orice alt material",
@@ -32,20 +45,38 @@
         "altceva",
         "pret-oferta"
       ],
-      "dosare": ["invatat/reclame/", "laborator/pagina/reclame/", "reclame/"]
+      "dosare": [
+        "invatat/reclame/",
+        "laborator/pagina/reclame/",
+        "laborator/teste/pagina-reclame.mjs",
+        "laborator/teste/reclame.test.mjs",
+        "laborator/teste/reclame-cifre.test.mjs",
+        "laborator/teste/reclame-pasi.test.mjs",
+        "laborator/teste/feluri.test.mjs",
+        "reclame/"
+      ]
     }
   },
   "deAmandoi": [
     "REGULI-COMUNE.md",
+    "AGENTS.md",
     "AGENTS.project.md",
     "CLAUDE.md",
     "INCEPE-AICI.md",
     "README.md",
     "invatat/segmente.json",
     "invatat/README.md",
+    "invatat/DA-I-ORICE.md",
+    "invatat/DIN-SESIUNI.md",
     "unelte/",
+    "laborator/construieste.mjs",
+    "laborator/teste/la-zi.test.mjs",
+    "laborator/teste/reguli.test.mjs",
+    "package.json",
+    "package-lock.json",
     ".github/",
     ".claude/",
+    ".claude-plugin/",
     ".gitattributes"
   ]
 }

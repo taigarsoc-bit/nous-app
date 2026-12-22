@@ -1,7 +1,7 @@
 ---
 titlu: Modelul lui Fogg trece de la „ține” la „mic”
 tema: lege:modelul-fogg
-hotarare: raman-amandoua
+hotarare: statut-schimbat
 data: 2026-12-22
 ---
 

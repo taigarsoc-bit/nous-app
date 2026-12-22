@@ -183,7 +183,7 @@ function adPiecePrice(price, text) {
     said = moneyIn(foldKeep(text)),
     wrote = (v) => moneyNum(v) != null && said.includes(moneyNum(v));
   if (wrote(P.old)) return P;
-  const cuts = wrote(P.min30) || R_CUT.test(foldKeep(text));
+  const cuts = wrote(P.min30) || cutIn(text);
   return { ...P, old: cuts ? P.min30 || P.old : "" };
 }
 function adScore(doc, piece) {

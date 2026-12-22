@@ -1,0 +1,11 @@
+{
+  "name": "nous",
+  "owner": { "name": "Nous" },
+  "plugins": [
+    {
+      "name": "nous",
+      "source": "./unelte/skill-nous",
+      "description": "Trece prin psihologie, cu dovezi, orice trebuie să prindă, să fie înțeles sau să convingă: clipuri, reclame, poze, pagini, oferte, mesaje."
+    }
+  ]
+}

@@ -4,7 +4,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, it } from "node:test";
 import { neurcate } from "../aminteste.mjs";
-import { exista, git, nesalvate, propuneri, ramuraDeAcum, setare } from "../git.mjs";
+import { exista, git, nesalvate, plec, ramuraDeAcum } from "../git.mjs";
+import { propuneri } from "../propuneri.mjs";
 import { lume } from "./lume.mjs";
 
 describe("propunerile", () => {
@@ -27,7 +28,7 @@ describe("propunerile", () => {
     assert.equal(inMain("REGULI-COMUNE.md").out, "Reguli.");
     assert.match(r.spus, /1 fișier e în main[\s\S]*REGULI-COMUNE\.md \(de amândoi\)/);
     const [ramura, ...altele] = asteapta();
-    assert.match(ramura, /^propunere\/reclame-\d{14}$/);
+    assert.match(ramura, /^propunere\/reclame-\d{14}-[0-9a-f]{4}$/);
     assert.deepEqual(altele, []);
     assert.equal(
       git(github, ["diff", "--name-only", "main", ramura]).out,
@@ -67,7 +68,7 @@ describe("propunerile", () => {
     assert.doesNotMatch(ana.incepe("clipuri"), /AȘTEAPTĂ/);
     assert.match(
       dan.incepe("reclame"),
-      /CE E NOU[\s\S]*Acceptat: Reguli mai clare\. {2}\[de amândoi\]/,
+      /CE E NOU[\s\S]*Acceptat: Reguli mai clare\. {2}\[de amândoi, comun\]/,
     );
     assert.equal(dan.citeste("REGULI-COMUNE.md"), "Alte reguli.\n");
   });
@@ -211,11 +212,11 @@ describe("propunerile", () => {
     assert.equal(ramuraDeAcum(dan.dir), "lucru/reclame");
     assert.equal(dan.citeste("REGULI-COMUNE.md"), "Alte reguli.\n");
     // Oprit de tot, fără să apuce să se întoarcă singur.
-    setare(dan.dir, "nous.ramura", "lucru/reclame");
+    plec(dan.dir);
     git(dan.dir, ["switch", "--quiet", "--detach", "origin/main"]);
     dan.incepe("reclame");
     assert.equal(ramuraDeAcum(dan.dir), "lucru/reclame");
-    assert.equal(setare(dan.dir, "nous.ramura"), "");
+    assert.ok(!fs.existsSync(path.join(dan.dir, ".git/nous.ramura")));
     assert.equal((await dan.termina()).cum, "in-main-si-propunere");
   });
 
