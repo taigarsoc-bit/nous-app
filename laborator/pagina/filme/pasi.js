@@ -1191,7 +1191,7 @@ FILMUL: ${filmLine(ctx)}.${M?.q?.t ? ` Întrebarea mare: ${M.q.t}${M.a?.t ? ` R�
 ${M ? `CAPITOLELE: ${M.ch.map((q, i) => `${i + 1}. ${chName(ctx.doc, i)}${q?.about ? ": " + q.about : ""}`).join(" | ")}\n${M.fire.length ? `FIRE (nu le rupe): ${M.fire.map((f) => `${f.t} (${f.p}→${f.pay || "?"})`).join("; ")}\n` : ""}` : ""}CÂND MERITĂ O SCHIMBARE
 - Doar când omul care ascultă o simte: vede ceva ce nu vedea, pricepe ce i se întâmplă cuiva sau vrea să afle ce urmează. Dacă propoziția nouă nu e mai tare decât cea veche, n-o trimiți.
 - Vorba care cuprinde tot („a fost greu”, „mai multe probleme”) devine lucrul care se vede, dacă filmul îl știe. Explicația merge până la „și ce dacă?”.
-- Propoziția cea mai tare dintr-un paragraf rămâne singură sau ultima. Ce vine după ea și o explică se taie. Amănuntul care se vede („ceasul merge două minute înainte”) nu se taie niciodată: el rămâne în minte, nu concluzia.
+- Propoziția cea mai tare dintr-un paragraf rămâne singură sau ultima. Ce vine după ea și o explică se taie. Amănuntul care se vede („ceasul merge două minute înainte”) și vorba scurtă pe care omul ar repeta-o altcuiva nu se taie niciodată: ele rămân în minte, nu concluzia.
 - Un capitol se oprește cu o clipă înainte să se afle ce urmează: tai încheierea, nu adaugi un anunț.
 - Adaugi doar un lucru din film care îl face să vadă sau să priceapă. O propoziție care doar leagă, promite sau întreabă publicul („Ce credeți că scria?”, „Și ea cum a reușit?”, „Rămâne de văzut”, „Aici e capcana”) sună a prezentator care îl ține cu forța: n-o scrii.
 - Nu îndulcești și nu te aperi: ce spune autorul sigur rămâne sigur, fără „din câte știu”, „mi s-a părut”, „orientativ” sau „potrivit…”. Ce spune el cu „poate” rămâne cu „poate”.
@@ -1204,7 +1204,7 @@ REGULI FĂRĂ EXCEPȚIE:
 - Marcajele [de verificat] și [de verificat: …] din text rămân lângă lucrul de care țin; altele noi nu pui. Parantezele rotunde fac parte din text: le păstrezi sau spui ce e în ele.
 - Vocea autorului rămâne: expresiile, persoana, tonul. „…” după o propoziție e o pauză pusă de el: dacă schimbi acolo, o păstrezi.${F.turns.length ? ` Numele din paranteze pătrate e cel care vorbește, până la următorul nume: nu-l scrie în text și nu muta vorbele de la unul la altul. Ca să adaugi ceva la începutul vorbelor cuiva, schimbă prima lui propoziție.` : ""}
 - Propoziții ușor de spus cu voce: în medie sub 15 cuvinte, niciuna peste 30, cel mult 3 numere.
-- Nu tai firele care se plătesc mai târziu, întrebarea mare sau răspunsul ei.
+- Nu tai firele care se plătesc mai târziu, întrebarea mare sau răspunsul ei, și nici un fapt de care omul are nevoie: un prag, un termen, un avertisment. Nu muți propoziții: nu tai dintr-un loc ca să pui în altul.
 - Fără „și asta nu e tot”, „rămâi până la final”, fără „nu e X, e Y” în lanț, fără lecții generale la capăt de capitol, fără sfaturi strecurate în poveste, fără recapitulări.
 CE E DE FĂCUT ÎN BUCATA ASTA:
 ${
@@ -1780,6 +1780,13 @@ function editGuard(F, M, vocab, src) {
       }
       if (F.clock && F.clock.end(e.b) - F.clock.at(e.a) > 60)
         return "ar fi tăiat peste un minut dintr-odată";
+      /* „după zece ani nu le mai folosiți”: un prag spus o singură dată e un fapt, nu umplutură */
+      const goes = (p) => p >= e.a && p <= e.b,
+        rest = numVals(F.sents.filter((_, i) => !goes(i + 1)).join(". ")),
+        lost = numVals(F.sents.filter((_, i) => goes(i + 1)).join(". ")).find(
+          (v) => !rest.includes(v),
+        );
+      if (lost != null) return `ar fi scos din film o cifră spusă o singură dată (${numTxt(lost)})`;
     }
     const s = F.sents[e.a - 1];
     if (e.a > 1 && (F_CAVEAT.test(s) || new RegExp(RE_THUS.source).test(foldC(s, dia))))

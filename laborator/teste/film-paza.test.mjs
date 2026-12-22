@@ -34,6 +34,15 @@ const script = (text, sources = []) => {
   };
 };
 // [vechi, nou]: fiecare pereche e pusă singură într-un text care nu ajută cu nimic
+// O mutare trimisă ca tăietură și adăugire poate pierde a doua jumătate; faptul nu are voie să dispară cu ea.
+it("o tăietură nu scoate din film o cifră spusă o singură dată", () => {
+  const tires = script(
+    `${"Oamenii vin la atelier toamna. ".repeat(6)}Anvelopa are patru cifre. După zece ani nu o mai folosiți. Patru cifre spun anul. Ține minte cifrele. Drumul e lung.`,
+  );
+  assert.match(tires.cut("După zece ani").why, /cifră spusă o singură dată \(10\)/);
+  assert.equal(tires.cut("Anvelopa are patru").why, null);
+  assert.equal(tires.cut("Ține minte cifrele").why, null);
+});
 const filler = "Satul doarme sub deal. Oamenii merg la câmp în fiecare dimineață. ".repeat(3);
 const alone = ([before, after]) => script(`${filler}${before} ${filler}`).change(before, after);
 const refused = (pairs, why) => {
