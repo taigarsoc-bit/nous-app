@@ -344,8 +344,8 @@ export function opensAnAd(folded: string) {
 }
 /** „Clienții intră și nu cumpără nimic” e tot o întrebare, chiar dacă nu are semnul la sfârșit. */
 const complains = (folded: string) =>
-  /\b(?:client\w*|furnizor\w*|oamenii|lumea|toti|abonatii|nimeni)\b/.test(folded) &&
-  /\b(?:nu|n-?au?|nimeni|nimic|niciun[a]?|nicio|zero|pleaca|scad|greu|degeaba|prea|in serios|alta firma)\b/.test(
+  /\b(?:client\w*|furnizor\w*|oamenii?|lumea|toti|abonatii|nimeni)\b/.test(folded) &&
+  /\b(?:nu|n-?au?|nimeni|nimic|niciun[a]?|nicio|zero|pleaca|uita|intarzie|scad|greu|degeaba|prea|in serios|alta firma)\b/.test(
     folded,
   );
 /** „Reclama a mers o săptămână și s-a oprit”: povestește ce s-a întâmplat cu reclama, cu testul, cu vânzările lui. */

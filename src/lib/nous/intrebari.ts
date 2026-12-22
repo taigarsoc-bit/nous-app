@@ -47,7 +47,7 @@ sms! whatsapp! mesajel! mesajul_de mesaj notificar! chat_pe! chat mesaj_automat!
 raspund raspuns raspunzi
 sun_ sunat apel telefonic la_telefon suna_un il_suna cand_ii_sun_! cand_sun_! unui_apel! apelului! mi_au_inchis!
 nume_ numele prenume brand! marca_! marcii!
-pret_! pretul! preturi! pretur! tarif! cost spus_cat_costa! zis_cat_costa! spun_cat_costa! suma_! lei_! leu_! euro! bani spus_cat_face! zis_cat_face! rata_e! zic_cat_costa! dati_pe_facebook! dau_bani_pe!
+pret_! pretul! preturi! pretur! tarif! cost_ costa costul costuri spus_cat_costa! zis_cat_costa! spun_cat_costa! suma_! lei_! leu_! euro! bani spus_cat_face! zis_cat_face! rata_e! zic_cat_costa! dati_pe_facebook! dau_bani_pe!
 scump mare_ mai_mare mai_scump! prea_scump! scumpesc! premium!
 ieftin mic_ mai_mic redus prea_ieftin!
 reducer! discount! promoti! ieftinir!
@@ -62,7 +62,7 @@ negoci! tocm! targui! contraofert! las_din de_unde_lasa!
 folosit uzat rulat! second! mana_a_doua! olx! telefon_folosit! laptop_folosit! masina_folosit!
 calitat para_ pare_ valoros valoare lux_ bogat prost slab
 card_! cardul! cardur! pos_! cash! numerar! contactless! terminal_de_plata! aparat_de_card!
-cadou breloc! surpriz bonus! adaos punga stick maruntis lucruri_mici magnet sticker abtibild
+cadou breloc! surpriz bonus! adaos felicitar carte_postala bilet_scris punga stick maruntis lucruri_mici magnet sticker abtibild
 proba_gratuita! perioada_de_proba! proba_ trial! incerce abonament sa_plateasca! cursul_meu! cursului_meu!
 gratis gratuit moca_ luna_gratuita! gratis_la! zile_gratis! saptamani_gratis!
 site! pagina_! pagini! paginii! pagina magazin! landing! taraba!
@@ -187,7 +187,8 @@ const Q_SIDES = `
 -5 scriu_un_ plang nu_stiu nu_pot_ e_frica ani_ am_luat profes mama_ iar_ simt_ nunta facult cont_ poate_ bunic ii_zic
 -5 ii_scriu reclame_la
 -6 cum_scriu_ am_primit m_am_ mereu_ scoal cv_ casa_ salari datori m_au_ licenta
--7 vecin`
+-7 vecin
+-12 arat_bine arat_mai_bine arat_prost arat_rau arat_obosit`
   .trim()
   .split("\n")
   .map((row) => {
@@ -340,7 +341,7 @@ const Q_LIFE =
   / (?:sot(?:ul|ia|iei|ului)|nevasta|barbatul meu|iubit(?:ul|a)|fata mea|fetita|fiica|fiul|baiatul|baietelul|copil(?:ul|ii|asul)?|mam(?:a|ei|ica)|tata|tatal|parinti(?:i|lor)|bunic(?:a|ul)|frate(?:le)?|sora|priete[a-z]*|sef(?:ul|a|ului)?|coleg[a-z]*|soacr[a-z]*|vecin[a-z]*|profesor[a-z]*|doctor[a-z]*|scoal[a-z]*|facultat[a-z]*|licenta|proiectul (?:de|la|pentru) (?:istorie|romana|geografie|biologie|scoala|facultate)|referat[a-z]*|eseu[a-z]*|compuner[a-z]*|poezi[a-z]*|diriginte|gradinit[a-z]*|examen[a-z]*|interviu[a-z]*|salari[a-z]*|medic(?:ul|ului)|dentist[a-z]*|nunta|botez[a-z]*|politi[ae]|chiri[ae][a-z]*|primari(?:a|ei)|buletin(?:ul)?|tinder|fost(?:ul|a|ei|ului)|ne certam|cearta|m am|ma simt|mi e|imi e|mi am cumparat|am emotii|am pierdut|am datorii|ma tem|ma sperie) /;
 /** Atunci numai un cuvânt de vânzător face din mesaj o întrebare despre vânzare: „mama mea vinde pe OLX”. */
 const Q_SELLER =
-  / (?:client|reclam(?!at)|magazin|produsul|produse|vand |vandut|vind[ea] |vanz|comenzi|recenz|newsletter|campani|olx|furnizor|abonati|postare|pret(?:ul|uri)|reducer|oferta|livrar|colet|titlul |site ul meu|pagina mea)/;
+  / (?:client|reclam(?!at)|magazin|produsul|produse|vand |(?:am|au|s a) vandut|vandut (?:mai|nimic|doar|numai)|vind[ea] |vanz|comenzi|recenz|newsletter|campani|olx|furnizor|abonati|postare|pret(?:ul|uri)|reducer|oferta|livrar|colet|titlul |site ul meu|pagina mea)/;
 /** Ajută pe oricine, nu doar pe cine vinde: la ele ajunge și o întrebare despre viața cuiva. */
 const Q_FOR_ANYONE = ["cerere-nerostita", "cerere-de-aproape", "presupunerea-defectului"];
 /** „Cum negociez salariul?” cere legile despre negociere și la cineva care nu vinde nimic; „mi-e frică de negocierea cu
@@ -361,12 +362,22 @@ const Q_BUYER =
 /** „El vrea 500, eu 700”, „300 pe lună sau 10 pe zi”: două sume puse una lângă alta. */
 const Q_TWO_SUMS = / #{2,} (?:.* )?(?:sau|ori|eu|el|ea) (?:.* )?#{2,} /;
 
+/** „Am o florărie”, „am un salon mic” sau „Vând lumânări. …”: spune singur că vinde. „Vând mașina” e despre lucrul lui. */
+const Q_OWN_SHOP =
+  / am (?:un|o) (?:mic[a]? |micut[a]? |nou[a]? )?(?:salon|atelier|magazin|restaurant|cabinet|studio|service|stand|butic|bar |chiosc|hotel|hostel|florari|frizeri|cofetari|patiseri|brutari|cafene|pensiun|firma |agenti|spalatori|vulcanizar|croitori|tipografi|stupin|plantati|tarab|afacere |pizzeri|teras|clinic|ferma )|^ (?:eu )?(?:vand|vindem) (?!(?:casa|masina|bicicleta|motocicleta|canapeaua|[a-z]+ul) )[a-z]+ /;
+
 /** Are o vorbă de meserie. */
 function qAboutTrade(all = "") {
   const said = all.replace(Q_NOT_TRADE, " ");
-  return Q_TWO_SUMS.test(said) || Q_WORDS.some(({ start, trade }) => trade && said.includes(start));
+  return (
+    [Q_TWO_SUMS, Q_OWN_SHOP].some((sign) => sign.test(said)) ||
+    Q_WORDS.some(({ start, trade }) => trade && said.includes(start))
+  );
 }
 const qBuys = (said = "") => Q_BUYER.test(said.replace(Q_NOT_TRADE, " "));
+/** Îi vorbește lui Nous: îl salută, îi mulțumește sau îi cere să spună altfel. „Explică-mi mai simplu” nu întreabă de reclame. */
+const Q_TO_NOUS =
+  /^ (?:(?:ok|super|gata|da|nu|bine|si|dar|te|rog|salut|salutare|buna|ziua|seara|multumesc|mersi|merci|iti|scuze|pentru|de|ajutor|raspuns|tot|am|n|inteles|inteleg|explic[ai]|imi|mi|spune|spui|zi|poti|sa|repeta|mai|pe|mult|multe|simplu|clar|scurt|frumos|altfel|inca|o|data|un|exemplu) )+$/;
 const qOwnLife = (said = "") => Q_LIFE.test(said) && !Q_SELLER.test(said.replace(Q_NOT_TRADE, " "));
 
 /** Cât trag cuvintele, la un loc, înspre vânzare. Într-un mesaj lung sunt mai multe, deci fiecare contează mai puțin. */
@@ -374,7 +385,8 @@ function qSide(said = "") {
   const pulls = Q_SIDES.map(
     ({ pull, starts }) => pull * starts.filter((start) => said.includes(start)).length,
   );
-  return pulls.reduce((sum, pull) => sum + pull, 0) / Math.sqrt(said.trim().split(" ").length);
+  const owner = Q_OWN_SHOP.test(said) ? 15 : 0;
+  return pulls.reduce((sum, pull) => sum + pull, owner) / Math.sqrt(said.trim().split(" ").length);
 }
 
 /** Cu ce seamănă o întrebare: legile, cea mai apropiată întâi, întrebările fără răspuns și cele despre viața cuiva. Spune și
@@ -384,13 +396,16 @@ function qWeigh(said = "") {
   const closest = (kind = "") => near.find(({ law = "" }) => law === kind)?.close ?? 0;
   const laws = near.filter(({ law = "" }) => law && law !== Q_HOME);
   const [best, home] = [laws[0]?.close ?? 0, closest(Q_HOME)];
-  const side = qSide(said) + 8 * best - 4 * home;
-  // Fără nicio vorbă de meserie, restul trebuie să tragă mai tare: „țintesc oameni care apasă sau oameni care cumpără?”.
-  const pulls = side >= (qAboutTrade(said) ? 3.5 : 4.8);
+  const trade = qAboutTrade(said);
+  // Fără nicio vorbă de meserie, trei cuvinte spun puțin, oricât ar semăna cu ceva: „cum activez amigdala?” nu e despre vânzare.
+  const thin = trade ? 1 : Math.min(1, Math.sqrt(said.trim().split(" ").length / 6));
+  const side = (qSide(said) + 15 * best) * thin - 8 * home;
   // „Îmi plac reclamele cu animale” spune „reclamă”, dar seamănă bine cu ce zice cineva care se uită la ele.
   const watches = home >= 0.4 && home > best * 1.5;
-  const sells = pulls && !watches && !qBuys(said) && !qOwnLife(said);
-  return { laws, unknown: closest(""), own: !sells };
+  const outside = watches || Q_TO_NOUS.test(said) || qBuys(said) || qOwnLife(said);
+  // Fără vorbe de meserie, restul trebuie să tragă mai tare: „țintesc oameni care apasă sau oameni care cumpără?”.
+  const own = outside || side < (trade ? 4.5 : 6);
+  return { laws, unknown: closest(""), own, unsure: own && !outside && side >= 3.5 };
 }
 
 /** Întreabă cineva care cumpără, nu cineva care vinde: „cum anulez un abonament?”. */
@@ -399,6 +414,8 @@ export const buyerSpeaks = (text = "") => Q_BUYER.test(qRead(text));
 export const ownLife = (text = "") => qOwnLife(qRead(text));
 /** Întreabă cineva care vinde, despre ce vinde. */
 export const sellerAsks = (text = "") => !qWeigh(qFixed(qRead(text))).own;
+/** Poate întreabă pentru ce vinde, dar nu se vede: „pun și o carte poștală în cutie?”. Nu ghicim; îl rugăm să spună ce vinde. */
+export const maybeSells = (text = "") => qWeigh(qFixed(qRead(text))).unsure;
 /** O lege bună numai pentru cine vinde; nu se deschide la o întrebare despre viața cuiva. */
 export const sellersOnly = (law = "") =>
   law in askedAbout && !Q_FOR_ANYONE.includes(law) && !Q_ABOUT_PEOPLE.includes(law);

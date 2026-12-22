@@ -1,5 +1,5 @@
 import { entries, entryById } from "@/lib/nous/catalog";
-import { buyerSpeaks, ownLife, sellerAsks, sellersOnly } from "@/lib/nous/intrebari";
+import { buyerSpeaks, maybeSells, ownLife, sellerAsks, sellersOnly } from "@/lib/nous/intrebari";
 import { helpNow, inDanger } from "@/lib/nous/pericol";
 import { animalOnly, hasCountedN, leadProtocol, sampleNote } from "@/lib/nous/protocol";
 import {
@@ -314,13 +314,16 @@ function sentencesOf(value: string) {
 const quoteOpen = (text: string) => text.split("„").length > text.split("”").length;
 
 function proseSentences(value: string) {
-  const parts = value.split(/(?<=[.!?])\s+/).filter(Boolean);
+  // O frază se poate încheia și cu un citat întreg: „Ajunge joi.” Apoi începe alta.
+  const parts = value.split(/(?<=[.!?])\s+|(?<=[.!?]”)\s+(?=[\p{Lu}„])/u).filter(Boolean);
   const sentences: string[] = [];
   for (const part of parts) {
     const previous = sentences.at(-1);
     if (
       previous &&
-      (quoteOpen(previous) || /(?:^|[\s.])[A-Z]$/.test(previous.replace(/[.!?]+$/, "")))
+      (quoteOpen(previous) ||
+        // „Legea 363/2007, art. 7” e o singură frază, nu două.
+        /(?:(?:^|[\s.])[A-Z]|\b(?:art|alin|lit|pct|nr))$/.test(previous.replace(/[.!?]+$/, "")))
     ) {
       sentences[sentences.length - 1] = `${previous} ${part}`;
     } else {
@@ -342,7 +345,8 @@ function brief(value: string, max = 320) {
     const next = out ? `${out} ${sentence}` : sentence;
     if (out && next.length > max) break;
     out = next;
-    if (out.length >= 160) break;
+    // După un exemplu citat vine des o vorbă care îl măsoară: „acolo efectul nu e dovedit”. O luăm și pe ea, dacă încape.
+    if (out.length >= 160 && !out.endsWith("”")) break;
   }
   if (!out) out = value;
   return out.length > max ? `${out.slice(0, max - 1)}…` : out;
@@ -778,9 +782,9 @@ function pickDeskEntry(desk: (typeof desks)[number], cue: string, body: string) 
   return best ?? candidates[0];
 }
 
-/* „Ultima dată când am fost fericit” și „i-am dat o a doua șansă” nu grăbesc pe nimeni. */
+/* „Ultima dată când am fost fericit”, „am ieșit ultimul la concurs” și „i-am dat o a doua șansă” nu grăbesc pe nimeni. */
 const notUrgent =
-  /\bultim[a-z]+ (?:data|oara|vreme|perioada|timp|an|\d* ?ani|luni|film[a-z]*|episod[a-z]*)\b|\b(?:a doua|vreo|nicio|ce|am|are|avea|exista) (?:alta |o )?sans[ae]\b/g;
+  /\bultim[a-z]+ (?:data|oara|vreme|perioada|timp|an|\d* ?ani|luni|film[a-z]*|episod[a-z]*)\b|\bultim[a-z]+ (?:la|din|pe) |\b(?:a doua|vreo|nicio|ce|am|are|avea|exista) (?:alta |o )?sans[ae]\b/g;
 
 function runDesk(desk: (typeof desks)[number], folded: string, body: string): AgentReport {
   const read = desk.id === "pierdere" ? folded.replace(notUrgent, " ") : folded;
@@ -2503,12 +2507,16 @@ const aboutClips =
   /\b(?:clip|video|film(?!at)|hook|vizualiz|youtube|tiktok|reels|shorts|scenari|documentar|subtitr|miniatur|naratiun|episod)/;
 const clipNote =
   "La asta nu am încă un răspuns cu dovezi, deci nu ghicesc.\n\nPune în căsuță scenariul sau textul clipului și ți-l citesc.";
+const sayWhatYouSell =
+  "Dacă întrebi pentru ceva ce vinzi, scrie întrebarea din nou și începe cu ce vinzi, de exemplu „Vând lumânări.”, ca să caut mai bine.";
 function humanReply(text: string) {
   const folded = fold(text);
   // „Pun povestea mea sau a altcuiva?” e o întrebare; o poveste cu „ce fac?” la sfârșit e cineva care vorbește.
   const asks = plainQuestion(folded) || /^[^.,;!?]+[?]\s*$/.test(folded);
   if (asks && aboutClips.test(folded) && !ownLife(text)) return clipNote;
-  return `${asks ? "La asta nu am găsit un răspuns cu dovezi." : "Te ascult."} ${whatICanDo}`;
+  const unsure = /[?]\s*$/.test(text) && maybeSells(text);
+  if (!asks && !unsure) return `Te ascult. ${whatICanDo}`;
+  return `La asta nu am găsit un răspuns cu dovezi. ${unsure ? `${sayWhatYouSell} ` : ""}${whatICanDo}`;
 }
 const filterNote =
   "Nicio lege nu spune cât o să vinzi. Pune textul sau poza în căsuță și o trec prin filtru.";

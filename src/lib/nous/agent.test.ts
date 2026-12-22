@@ -986,14 +986,18 @@ describe("creierul", () => {
       assert.equal(rushes(text), true, text);
   });
 
-  it("un răspuns nu se oprește la mijlocul unui citat", () => {
+  it("un răspuns nu se oprește la mijlocul unui citat, nici la „art.”", () => {
     const count = (text: string, sign: string) => text.split(sign).length - 1;
     for (const [law, asks] of Object.entries(askedAbout)) {
       const ask = asks.trim().split("\n")[0]!;
       const { reply } = readTurn(ask);
-      for (const line of reply.split("\n"))
+      for (const line of reply.split("\n")) {
+        assert.doesNotMatch(line, /\b(?:art|alin|lit|pct|nr)\.$/, law);
+        // „Uită-te întâi la ton.” singur nu ajută pe nimeni: sfatul merge până la exemplu.
+        if (line.startsWith("Cum o folosești: ")) assert.ok(line.length > 80, `${law}: ${line}`);
         if (!line.endsWith("…"))
           assert.equal(count(line, "„"), count(line, "”"), `${law}: ${line}`);
+      }
     }
   });
 });

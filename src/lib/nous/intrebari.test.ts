@@ -175,6 +175,25 @@ describe("de la întrebare la lege", () => {
       assert.ok(askedLaws(ask).includes(law), `${ask} [${askedLaws(ask)}]`);
   });
 
+  it("ce i se spune lui Nous nu e o întrebare despre vânzare", () => {
+    for (const text of lines(`
+      mulțumesc
+      multumesc mult
+      mersi frumos
+      explică-mi
+      explică-mi mai simplu
+      nu înțeleg, explică-mi mai clar
+      mai spune-mi un exemplu`))
+      assert.deepEqual(askedLaws(text), [], text);
+    // La fel de scurt, dar despre ce vinde.
+    for (const [ask, law] of [
+      ["Dau mostre gratuite?", "zero-lei"],
+      ["Explic mai simplu produsul?", "jargon"],
+      ["Sun clienții ca să le mulțumesc?", "apel-de-multumire"],
+    ] as const)
+      assert.ok(askedLaws(ask).includes(law), `${ask} [${askedLaws(ask)}]`);
+  });
+
   it("aude un vânzător și când povestește, fără să întrebe", () => {
     for (const [ask, law] of [
       ["le trimit oferta de pret si nu mai raspund", "cifra-indrazneata"],
@@ -187,6 +206,50 @@ describe("de la întrebare la lege", () => {
       ["am dat 200 de lei pe reclama si nu am vandut nimic", "clicuri-amagitoare"],
     ] as const)
       assert.ok(opened(ask).includes(law), `${ask} [${opened(ask)}]`);
+  });
+
+  it("cine spune că are un magazin sau ce vinde e vânzător", () => {
+    for (const [ask, law] of [
+      ["Am o florărie mică și iau doar cash. Pierd ceva?", "fara-bancnote"],
+      ["Am un salon și lumea uită de programări.", "reamintirile"],
+      ["Vând săpunuri, am 60 de feluri. Sunt prea multe?", "protocol-optiuni"],
+      ["frizerie. jumătate din oameni uită că au programare", "reamintirile"],
+    ] as const)
+      assert.ok(opened(ask).includes(law), `${ask} [${opened(ask)}]`);
+    // „Vând mașina” e despre lucrul lui, nu despre o marfă.
+    for (const text of ["vând mașina sau o las fratelui meu?", "vând casa bunicii și îmi pare rău"])
+      assert.deepEqual(opened(text).filter(sellersOnly), [], text);
+  });
+
+  it("când nu e limpede că omul vinde ceva, îl roagă să spună ce vinde, iar atunci găsește legea", () => {
+    const asksWhat =
+      /Dacă întrebi pentru ceva ce vinzi, scrie întrebarea din nou și începe cu ce vinzi/;
+    const ask = "mai pun și o carte poștală în cutie, sau strică?";
+    assert.match(readTurn(ask).reply, asksWhat);
+    assert.equal(opened(`Vând lumânări. ${ask}`)[0], "brelocul-din-pachet");
+    // Cine vorbește despre viața lui nu e luat la întrebări despre ce vinde.
+    for (const text of lines(`
+      cum mă împac cu șeful?
+      cum scap de frica de vorbit în public?
+      fata de la magazin mi-a zâmbit, ce înseamnă?
+      nimeni nu mi-a scris de ziua mea
+      cum trec peste o despărțire?`))
+      assert.doesNotMatch(readTurn(text).reply, asksWhat, text);
+  });
+
+  it("nici la întrebările de prin casă, care încep ca ale unui vânzător: „pun”, „fac”, „dau”", () => {
+    for (const text of lines(`
+      pun lămâie în ceai sau miere?
+      pun rufele la uscat în casă?
+      fac plăcinta cu mere sau cu brânză?
+      dau drumul la căldură în octombrie?
+      las geamul crăpat la mașină?
+      cer părerea mamei la rochie?
+      arăt bine în costumul ăsta?
+      trimit banii acasă în fiecare lună
+      merge brânza la congelator?
+      cât dau pe o bicicletă pentru copil?`))
+      assert.deepEqual(opened(text).filter(sellersOnly), [], text);
   });
 
   it("la clipuri deschide legea care știe ceva despre ele sau spune că nu știe", () => {
