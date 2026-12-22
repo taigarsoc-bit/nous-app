@@ -21,7 +21,7 @@ const P_SHIP =
 /* „3 lei pe zi”, „1,9 lei/zi”, „un leu pe zi”, „99 de bani pe zi” */
 const P_DAY =
   /(?<![\d.,a-z])(\d[\d.,]*|un|doi|trei|patru|cinci|zece)\s*(?:de\s+)?(lei|leu|ron|bani|euro|eur|€)\s*(?:\/|pe|in fiecare|la)\s*zi\b/g;
-const P_WORDS = { un: 1, doi: 2, trei: 3, patru: 4, cinci: 5, zece: 10 };
+const P_COUNTS = { un: 1, doi: 2, trei: 3, patru: 4, cinci: 5, zece: 10 };
 /* un preț ascuns după alt preț: „cât o cafea”; contează doar lângă o vorbă despre bani, altfel e o mărime sau un gust */
 const P_COFFEE =
   /\b(?:cat|decat|ca|pretul) (?:o|un|unei|unui) (?:cafea|cafele|cafeluta|covrig|ceai|paine|paini|suc|bilet de autobuz)\b/;
@@ -38,7 +38,7 @@ const P_SAVED =
   /\b(?:economis|economie|(?:pun|pune|puneti|pui|punem) deoparte|strang|doneaz|donati|consum|curent|energie|incalz|benzin|motorin|cheltui|penaliz|penalit|intarzi|amend)/;
 /* în lei, cât să se compare între ele */
 const pDayLei = ([, n, unit]) =>
-  (P_WORDS[n] ?? moneyNum(n) ?? 0) *
+  (P_COUNTS[n] ?? moneyNum(n) ?? 0) *
   (unit === "bani" ? 0.01 : /^(?:euro|eur|€)$/.test(unit) ? 5 : 1);
 
 function pDaily(T) {
