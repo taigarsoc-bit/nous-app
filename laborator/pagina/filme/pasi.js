@@ -138,6 +138,23 @@ const updF = (ctx, ...ids) => {
     if (f) upd(id, f(ctx.doc, true));
   }
 };
+/* Ce a lăsat un pas în analiză. La o reanaliză, rezultatele dinainte sunt copiate, ca un pas picat să nu lase loc gol; „gotF” spune dacă rezultatul e chiar din analiza asta. */
+const leftF = (A, k) => {
+  if (k === "judge")
+    return (Array.isArray(A.rules) ? A.rules : []).some((r) => isObj(r) && r.by === "judge");
+  if (k === "advice") return Array.isArray(A.advice) && A.advice.length > 0;
+  if (k === "psych" || k === "facts") return isObj(A[k]) && !!A[k].items?.length;
+  return isObj(A[k]);
+};
+const gotF = (A, k) => {
+  if (!leftF(A, k)) return false;
+  if (A.state?.[k]?.s === "ok") return true;
+  if (k === "judge") return A.rules.some((r) => isObj(r) && r.by === "judge" && !r.was);
+  const at = k === "advice" ? A.adviceAt : A[k].at;
+  return at && A.atISO ? at >= A.atISO : !A.rerunOf;
+};
+const CUT_F = "răspunsul s-a oprit la mijloc",
+  LIM_F = "ai atins limita de folosire a lui Claude";
 function stepRulesF(ctx) {
   const { A, F } = ctx;
   ctx.st("rules", "run");
@@ -190,6 +207,15 @@ const keepOf = (M) =>
         ].filter(Boolean)
       : [],
   );
+const MAP_MISS = {
+  intrebare: "întrebarea mare",
+  raspuns: "răspunsul ei",
+  miza: "ce-l privește pe cel care se uită",
+  capitole: "o parte din capitole",
+  fire: "detaliile puse și plătite",
+  ghiceste: "locurile unde omul ghicește",
+  taie: "bucățile de tăiat",
+};
 function readMap(r, F) {
   const n = F.n;
   const P = (v) => {
@@ -219,6 +245,14 @@ function readMap(r, F) {
     a: { p: P(r.raspuns?.p), t: T(r.raspuns?.text, 320) },
     miza: { p: P(r.miza?.p), t: T(r.miza?.text, 220) },
   };
+  /* la un răspuns tăiat, ce n-a apucat Claude să scrie nu înseamnă „nu e”; nici ultima listă, care poate fi doar începută */
+  if (r.__cut) {
+    const last = Object.keys(r).at(-1);
+    const miss = Object.keys(MAP_MISS).filter(
+      (k) => r[k] === undefined || (k === last && Array.isArray(r[k])),
+    );
+    if (miss.length) m.miss = miss;
+  }
   const rows = arr(r.capitole);
   if (F.auto) {
     const ps = rows
@@ -226,13 +260,19 @@ function readMap(r, F) {
       .filter((p) => p.from && p.to && p.to >= p.from)
       .sort((a, b) => a.from - b.from)
       .filter((p, i, a) => !i || p.from > a[i - 1].from);
+    if (m.miss?.includes("capitole") && ps.length && ps.at(-1).to < n)
+      ps.push({ from: ps.at(-1).to + 1, to: n, x: null });
     if (ps.length >= 2) {
       ps[0].from = 1;
       ps.forEach((p, i) => {
         p.to = i < ps.length - 1 ? ps[i + 1].from - 1 : n;
       });
-      m.parts = ps.map((p) => ({ from: p.from, to: p.to, name: T(p.x.nume, 80) || "Fără titlu" }));
-      m.ch = ps.map((p) => chap(p.x));
+      m.parts = ps.map((p) => ({
+        from: p.from,
+        to: p.to,
+        name: p.x ? T(p.x.nume, 80) || "Fără titlu" : "Restul filmului",
+      }));
+      m.ch = ps.map((p) => (p.x ? chap(p.x) : null));
     }
   }
   if (!m.ch)
@@ -299,6 +339,10 @@ function mapRules(m, F, nm) {
     );
   }
   const ch = m.ch.map((c, i) => ({ c, i })).filter((x) => x.c);
+  const some =
+    ch.length < F.parts.length
+      ? ` (din ${nrOf(ch.length, "singurul capitol citit", "capitole citite")})`
+      : "";
   const mid = ch.filter((x) => x.i < F.parts.length - 1),
     shut = mid.filter((x) => x.c.kind === "nimic");
   if (mid.length < 2) na("y14", "sunt prea puține capitole");
@@ -312,7 +356,7 @@ function mapRules(m, F, nm) {
               .slice(0, 4)
               .map((x) => `„${cut(nm(x.i), 50)}”`)
               .join(", ")}`
-          : "fiecare capitol duce mai departe",
+          : "fiecare capitol duce mai departe" + some,
       ),
     );
   const un = m.fire.filter((f) => !f.pay);
@@ -344,7 +388,7 @@ function mapRules(m, F, nm) {
               .slice(0, 4)
               .map((x) => `„${cut(nm(x.i), 50)}”`)
               .join(", ")}`
-          : "toate capitolele",
+          : "toate capitolele" + some,
       ),
     );
   const s = m.miza.p;
@@ -383,7 +427,18 @@ function mapRules(m, F, nm) {
           : `${m.guess.length === 1 ? "o întrebare cinstită" : m.guess.length + " întrebări cinstite"}`,
       ),
     );
-  return R;
+  /* despre ce lipsește dintr-o hartă tăiată nu se spune nici DA, nici NU */
+  const need = {
+    y12: ["intrebare"],
+    y13: ["intrebare", "raspuns"],
+    y14: ["capitole"],
+    y15: ["fire"],
+    y16: ["capitole"],
+    y17: ["miza"],
+    y18: ["taie"],
+    y19: ["ghiceste"],
+  };
+  return R.filter((r) => !need[r.id]?.some((k) => m.miss?.includes(k)));
 }
 async function stepMapF(ctx) {
   const { A, doc } = ctx;
@@ -408,9 +463,14 @@ async function stepMapF(ctx) {
       }),
     );
     if (!isObj(r)) throw { message: "răspuns gol" };
-    const m = readMap(r, ctx.F);
-    const got = m.ch.filter(Boolean).length;
-    if (!got) throw { message: "harta a venit fără capitole" };
+    let m = readMap(r, ctx.F);
+    const read = (x) => (Array.isArray(x?.ch) ? x.ch.filter(Boolean).length : 0);
+    if (!read(m)) throw { message: "harta a venit fără capitole" };
+    /* o hartă tăiată nu ia locul uneia mai întregi, dacă era una */
+    const was = isObj(A.map) ? A.map : null,
+      lack = m.miss,
+      worse = lack && was && read(was) >= read(m) && (was.miss || []).length <= lack.length;
+    if (worse) m = was;
     A.map = m;
     ctx.sync();
     if (ctx.pack && typeof r.vazut === "string" && r.vazut.trim()) {
@@ -422,11 +482,14 @@ async function stepMapF(ctx) {
       "map",
       mapRules(m, ctx.F, (i) => chName(doc, i)),
     );
-    const all = ctx.F.parts.length;
+    const all = ctx.F.parts.length,
+      got = read(m);
     ctx.st(
       "map",
-      got < all * 0.7 ? "err" : "ok",
-      `${got} din ${all} ${de(all)}capitole citite${m.q.p ? `; întrebarea mare e la ${mmss(ctx.F.clock.at(m.q.p))}` : "; fără o întrebare mare"}${r.__cut ? " (răspunsul a venit tăiat)" : ""}`,
+      lack || got < all * 0.7 ? "err" : "ok",
+      worse
+        ? `harta nouă e incompletă (${CUT_F}); a rămas cea dinainte, o poți relua`
+        : `${got} din ${all} ${de(all)}capitole citite${m.q.p ? `; întrebarea mare e la ${mmss(ctx.F.clock.at(m.q.p))}` : lack?.includes("intrebare") ? "" : "; fără o întrebare mare"}${lack ? `; harta e incompletă: ${CUT_F}, o poți relua` : ""}`,
     );
   } catch (err) {
     rlMark(ctx, err);
@@ -457,7 +520,8 @@ const fq = (k, F) => {
 };
 const judgePromptF = (
   ctx,
-) => `Ești un cititor atent de scripturi pentru filme lungi de YouTube, de orice fel. FILMUL: ${filmLine(ctx)}. Mai jos e scriptul, apoi ${F_JUDGE.length} verificări. La fiecare scrie verdictul: DA dacă filmul e bun la punctul ăsta, NU dacă nu e, NA dacă punctul nu se potrivește filmului. Verdictul NU e un răspuns la o întrebare: citește ce înseamnă DA și NU la fiecare. Scrie și propoziția care a decis (numărul ei; null dacă nu e una anume) și motivul, în cel mult 25 de cuvinte. Nu inventa nimic.
+  L = F_JUDGE,
+) => `Ești un cititor atent de scripturi pentru filme lungi de YouTube, de orice fel. FILMUL: ${filmLine(ctx)}. Mai jos e scriptul, apoi ${L.length === 1 ? "o verificare" : `${L.length} verificări`}. La fiecare scrie verdictul: DA dacă filmul e bun la punctul ăsta, NU dacă nu e, NA dacă punctul nu se potrivește filmului. Verdictul NU e un răspuns la o întrebare: citește ce înseamnă DA și NU la fiecare. Scrie și propoziția care a decis (numărul ei; null dacă nu e una anume) și motivul, în cel mult 25 de cuvinte. Nu inventa nimic.
 SCRIPTUL:
 ${filmBlock(ctx.F)}
 ${
@@ -468,8 +532,8 @@ ${
         .join(" | ")}\n`
     : ""
 }VERIFICĂRILE:
-${F_JUDGE.map((k) => `${k}. ${fq(k, ctx.F)}`).join("\n")}
-Răspunde DOAR cu JSON, cu toate cele ${F_JUDGE.length} chei, de la ${F_JUDGE[0]} la ${F_JUDGE.at(-1)}, fiecare de forma: "${F_JUDGE[0]}":{"r":"<DA, NU sau NA>","p":<numărul propoziției sau null>,"de_ce":"<motivul>"}`;
+${L.map((k) => `${k}. ${fq(k, ctx.F)}`).join("\n")}
+Răspunde DOAR cu JSON, cu ${L.length === 1 ? `cheia ${L[0]}` : `toate cele ${L.length} chei: ${L.join(", ")}`}, fiecare de forma: "${L[0]}":{"r":"<DA, NU sau NA>","p":<numărul propoziției sau null>,"de_ce":"<motivul>"}`;
 async function stepJudgeF(ctx) {
   const { A } = ctx;
   if (!S.sample) {
@@ -479,12 +543,15 @@ async function stepJudgeF(ctx) {
   if (rlStop(ctx, "judge")) return;
   ctx.st("judge", "run", "Claude citește filmul pentru celelalte reguli…");
   try {
-    const r = await askJSON(judgePromptF(ctx), { modelTier: "default" });
-    if (!isObj(r)) throw { message: "răspuns gol" };
     const old = new Map(
       (A.rules || []).filter((x) => isObj(x) && x.by === "judge").map((x) => [x.id, x]),
     );
-    for (const k of F_JUDGE) {
+    /* „was” = venită din analiza dinainte: ține locul, dar nu se socotește răspuns */
+    const miss = F_JUDGE.filter((k) => !old.has(k) || old.get(k).was),
+      ask = miss.length ? miss : F_JUDGE;
+    const r = await askJSON(judgePromptF(ctx, ask), { modelTier: "default" });
+    if (!isObj(r)) throw { message: "răspuns gol" };
+    for (const k of ask) {
       const x = isObj(r[k]) ? r[k] : null;
       const v = String(x?.r || "")
         .trim()
@@ -510,7 +577,7 @@ async function stepJudgeF(ctx) {
       );
     }
     putRules(A, "judge", [...old.values()]);
-    const n = old.size;
+    const n = [...old.values()].filter((x) => !x.was).length;
     ctx.st(
       "judge",
       n === F_JUDGE.length ? "ok" : "err",
@@ -519,7 +586,7 @@ async function stepJudgeF(ctx) {
             `${L.filter((x) => x.ok).length} din ${L.length} trecute${L.length < n ? `; ${n - L.length} nu se aplică` : ""}`)(
             [...old.values()].filter((x) => !x.na),
           )
-        : `au venit ${n} din ${F_JUDGE.length}; le poți relua`,
+        : `au venit ${n} din ${F_JUDGE.length}${old.size > n ? "; la restul a rămas ce era dinainte" : ""}; le poți relua`,
     );
   } catch (err) {
     rlMark(ctx, err);
@@ -583,21 +650,30 @@ const parseLines = (t) => {
 const urlKey = (u, q) => {
   try {
     const x = new URL(String(u));
+    /* semnele de urmărire („utm_source”) nu fac altă pagină */
+    const p = q
+      ? [...x.searchParams]
+          .filter(([k]) => !/^(utm_\w+|fbclid|gclid|srsltid)$/.test(k))
+          .map((p) => p.join("="))
+          .sort()
+      : [];
     return x.protocol === "https:"
-      ? x.hostname.replace(/^www\./, "") + x.pathname.replace(/\/+$/, "") + (q ? x.search : "")
+      ? x.hostname.replace(/^www\./, "") +
+          x.pathname.replace(/\/+$/, "") +
+          (p.length ? "?" + p.join("&") : "")
       : null;
   } catch {
     return null;
   }
 };
-/* linkul scris de Claude trebuie să fie dintre paginile găsite la căutare; întâi adresa întreagă, apoi doar calea, dacă o singură pagină o are */
+/* Linkul scris de Claude trebuie să fie dintre paginile găsite la căutare: adresa întreagă sau, dacă el a scris-o fără „?…”, doar calea, când o singură pagină o are. „?id=1” și „?id=2” sunt pagini diferite. */
 const foundUrl = (u, src) => {
   const a = urlKey(u, true),
     b = urlKey(u);
   if (!a) return null;
   const x = src.find((s) => urlKey(s.url, true) === a);
   if (x) return String(x.url);
-  const l = src.filter((s) => urlKey(s.url) === b);
+  const l = a === b ? src.filter((s) => urlKey(s.url) === b) : [];
   return l.length === 1 ? String(l[0].url) : null;
 };
 const numIn = (v) => {
@@ -605,6 +681,81 @@ const numIn = (v) => {
   const m = typeof v === "string" ? v.match(/\d+/) : null;
   return m ? +m[0] : null;
 };
+const factsOf = (A) =>
+  (isObj(A?.facts) && Array.isArray(A.facts.items) ? A.facts.items : []).filter(isObj);
+/* Ce spune o sursă se pune la socoteală doar dacă linkul ei e dintre paginile găsite la căutare. Altfel faptul rămâne de verificat („fara”), orice ar fi scris Claude despre el. */
+const factV = (x) => (x.v && x.v !== "negasit" && !urlKey(x.url) ? "fara" : x.v || "");
+/* lista nu e întreagă; la analizele mai vechi se vede doar din mesajul pasului */
+const factsCut = (A) =>
+  A.facts?.cut ||
+  (/de verificat \(răspunsul s-a oprit la mijloc\)/.test(A.state?.facts?.m || "") ? CUT_F : "");
+/* cele mai riscante se caută pe internet; ce are deja un răspuns nu se mai caută */
+const toSearch = (L) =>
+  L.filter((x) => x.risc !== "mic" && x.fel !== "nu se leagă")
+    .slice(0, 12)
+    .filter((x) => !x.v);
+const FACT_R = ["mare", "mediu", "mic"];
+const readFacts = (text, F) =>
+  parseLines(text)
+    .map((x) => {
+      const p = numIn(x.p);
+      if (typeof x.ce !== "string" || !x.ce.trim() || !(p >= 1 && p <= F.n)) return null;
+      const sp = foldA(x.spus);
+      return {
+        p: Math.round(p),
+        ce: cut(x.ce, 200),
+        fel: felOf(x.fel),
+        spus: sp.startsWith("atrib") ? "atribuit" : sp.startsWith("prud") ? "prudent" : "sigur",
+        risc: FACT_R.includes(foldA(x.risc)) ? foldA(x.risc) : "mediu",
+        cauta: cut(x.cauta || "", 160),
+        cum:
+          typeof x.cum === "string" && x.cum.trim() && x.cum.trim() !== "null"
+            ? cut(x.cum, 220)
+            : null,
+      };
+    })
+    .filter(Boolean);
+/* de ce nu e întreagă o listă de afirmații: răspuns tăiat, ultimul rând neterminat sau rânduri de necitit */
+const factsLost = (text, trunc) => {
+  if (trunc || /\{[^{}]*$/.test(text)) return CUT_F;
+  const n =
+    (text.match(/"ce"\s*:/g) || []).length -
+    parseLines(text).filter((x) => x.ce !== undefined).length;
+  return n > 0
+    ? `${nrOf(n, "un rând", "rânduri")} din răspuns nu s-${n === 1 ? "a" : "au"} putut citi`
+    : "";
+};
+const restFacts = (L) => `
+
+RĂSPUNSUL TĂU DINAINTE N-A AJUNS ÎNTREG. Ai scris deja afirmațiile de mai jos: nu le repeta, scrie doar ce mai lipsește, în aceeași formă. Dacă nu mai lipsește nimic, răspunde doar {"fel":"nimic"}.
+${L.map((x) => `- propoziția ${x.p}: ${x.ce}`).join("\n")}`;
+/* aceeași afirmație, poate spusă altfel: aceeași propoziție, aceleași cifre și mai mult de jumătate din cuvinte */
+const sameFact = (x, y) =>
+  x.p === y.p &&
+  String(numVals(x.ce)) === String(numVals(y.ce)) &&
+  (flatR(x.ce) === flatR(y.ce) || Math.min(overlapF(x.ce, y.ce), overlapF(y.ce, x.ce)) >= 0.6);
+/* regula despre faptele căutate se face doar din sursele cu link sigur */
+function webRule({ A, F }) {
+  const L = factsOf(A).filter((x) => x.v);
+  if (!L.length) return;
+  const bad = factBad(A),
+    yes = L.filter((x) => factV(x) === "confirmat").length;
+  putRules(A, "web", [
+    yRule(
+      "y28",
+      !bad.length,
+      bad.length
+        ? bad
+            .slice(0, 3)
+            .map((x) => `la ${mmss(F.clock.at(x.p))}: ${x.ss || x.ce}`)
+            .join("; ")
+        : yes
+          ? `${yes} din ${L.length} confirmate`
+          : "nu se aplică: la căutare n-a venit nicio sursă cu link sigur",
+      bad.length ? { at: bad.map((x) => x.p) } : yes ? null : { na: true },
+    ),
+  ]);
+}
 async function stepFactsF(ctx) {
   const { A, F } = ctx;
   if (!S.sample) {
@@ -612,16 +763,21 @@ async function stepFactsF(ctx) {
     return;
   }
   if (rlStop(ctx, "facts")) return;
-  const R = ["mare", "mediu", "mic"];
-  let text = "",
-    lost = "";
-  const old =
-      isObj(A.facts) && Array.isArray(A.facts.items) && A.facts.items.length ? A.facts : null,
-    only = !!(old && old.webErr && ctx.web && !ctx.all);
-  if (!only) ctx.st("facts", "run", "Claude caută afirmațiile care trebuie verificate…");
-  if (!only)
+  const had = gotF(A, "facts") && factsOf(A).length ? A.facts : null;
+  if (had && factsCut(A)) had.cut = factsCut(A);
+  /* o listă venită întreagă nu se mai cere; una oprită la mijloc se continuă de unde a rămas */
+  if (!had || had.cut) {
+    ctx.st(
+      "facts",
+      "run",
+      had
+        ? "Claude scrie restul afirmațiilor de verificat…"
+        : "Claude caută afirmațiile care trebuie verificate…",
+    );
+    let text = "",
+      lost = "";
     try {
-      const r = await S.sample(factsPromptF(ctx), {
+      const r = await S.sample(factsPromptF(ctx) + (had ? restFacts(factsOf(A)) : ""), {
         modelTier: "default",
         ...(S.noCache ? { cache: false } : {}),
         onText: ({ text }) =>
@@ -632,190 +788,148 @@ async function stepFactsF(ctx) {
           ),
       });
       text = r?.text || "";
-      if (r?.truncated) lost = "răspunsul a venit tăiat";
+      lost = factsLost(text, r?.truncated);
     } catch (err) {
       rlMark(ctx, err);
       text = err?.text || "";
       lost = errMsg(err);
     }
-  const items = only
-    ? old.items.filter(isObj).map(({ v, ss, src, url, ...x }) => x)
-    : parseLines(text)
-        .map((x) => {
-          const p = numIn(x.p);
-          if (typeof x.ce !== "string" || !x.ce.trim() || !(p >= 1 && p <= F.n)) return null;
-          const sp = foldA(x.spus);
-          return {
-            p: Math.round(p),
-            ce: cut(x.ce, 200),
-            fel: felOf(x.fel),
-            spus: sp.startsWith("atrib") ? "atribuit" : sp.startsWith("prud") ? "prudent" : "sigur",
-            risc: R.includes(foldA(x.risc)) ? foldA(x.risc) : "mediu",
-            cauta: cut(x.cauta || "", 160),
-            cum:
-              typeof x.cum === "string" && x.cum.trim() && x.cum.trim() !== "null"
-                ? cut(x.cum, 220)
-                : null,
-          };
-        })
-        .filter(Boolean)
-        .slice(0, 34);
-  {
+    const got = readFacts(text, F);
+    if (!got.length && !lost && !/"fel"\s*:\s*"nimic"/.test(text))
+      lost = "răspunsul lui Claude nu s-a putut citi";
+    const items = (had ? factsOf(A) : [])
+      .concat(had ? got.filter((x) => !had.items.some((y) => sameFact(x, y))) : got)
+      .slice(0, 34);
+    if (!items.length) {
+      if (lost)
+        ctx.st(
+          "facts",
+          "err",
+          `faptele n-au venit: ${lost}${factsOf(A).length ? "; au rămas cele dinainte" : ""}`,
+        );
+      else {
+        ctx.st("facts", "ok", "n-am găsit afirmații care să ceară verificare");
+        A.facts = { items: [], at: new Date().toISOString() };
+        putRules(A, "web", []);
+      }
+      updF(ctx, "score", "facts", "rules");
+      return;
+    }
     let big = 0;
     for (const x of items)
       if (x.fel === "nu se leagă") x.risc = "mare";
       else if (x.risc === "mare" && ++big > 12) x.risc = "mediu";
+    items.sort((a, b) => FACT_R.indexOf(a.risc) - FACT_R.indexOf(b.risc) || a.p - b.p);
+    A.facts = { ...had, items, at: new Date().toISOString() };
+    delete A.facts.cut;
+    if (lost) A.facts.cut = lost;
+    if (!had) putRules(A, "web", []);
   }
-  items.sort((a, b) => R.indexOf(a.risc) - R.indexOf(b.risc) || a.p - b.p);
-  if (!items.length) {
-    const none = !lost && /"fel"\s*:\s*"nimic"/.test(text);
-    if (none) {
-      ctx.st("facts", "ok", "n-am găsit afirmații care să ceară verificare");
-      A.facts = { items: [], at: new Date().toISOString() };
-      putRules(A, "web", []);
-    } else
-      ctx.st(
-        "facts",
-        "err",
-        "faptele n-au venit: " +
-          (lost || "răspunsul lui Claude nu s-a putut citi") +
-          (old ? "; au rămas cele dinainte" : ""),
-      );
-    updF(ctx, "score", "facts", "rules");
-    return;
-  }
-  A.facts = { items, at: new Date().toISOString() };
-  putRules(A, "web", []);
+  const items = factsOf(A),
+    pick = ctx.web ? toSearch(items) : [],
+    base = `${nrOf(items.length, "o afirmație", "afirmații")} de verificat${A.facts.cut ? `; lista e incompletă: ${A.facts.cut}, o poți relua` : ""}`;
+  /* „webErr” = mai sunt fapte de căutat */
+  let owe = "";
+  delete A.facts.webErr;
+  if (pick.length) A.facts.webErr = true;
   updF(ctx, "score", "facts");
-  const base = `${items.length === 1 ? "o afirmație" : `${items.length} ${de(items.length)}afirmații`} de verificat${lost ? " (răspunsul s-a oprit la mijloc)" : ""}`;
-  if (ctx.web && ctx.rl) {
-    A.facts.webErr = true;
-    ctx.st(
-      "facts",
-      "err",
-      base +
-        "; căutarea pe internet n-a pornit: ai atins limita de folosire a lui Claude; reia mai târziu",
-    );
-    return;
-  }
-  if (!ctx.web) {
-    ctx.st(
-      "facts",
-      "ok",
-      base +
-        (ctx.webAsked ? "; căutarea pe internet nu e disponibilă aici, deci le verifici tu" : ""),
-    );
-    return;
-  }
-  A.facts.webErr = true;
-  const pick = items.filter((x) => x.risc !== "mic" && x.fel !== "nu se leagă").slice(0, 12);
-  if (!pick.length) {
-    delete A.facts.webErr;
-    ctx.st("facts", "ok", base);
-    return;
-  }
-  ctx.st("facts", "run", `${base}; Claude caută pe internet ${pick.length} dintre ele…`);
-  try {
-    const r = await S.sample(
-      `Verifică pe internet afirmațiile de mai jos, dintr-un film documentar în limba română. Azi e ${aziRo()}. Caută fiecare; preferă surse întâi (arhive, instituții, documente, studii, presă serioasă), nu bloguri care se copiază între ele. Pentru fiecare scrie câte o linie JSON, fără alt text:
+  if (pick.length && ctx.rl)
+    owe =
+      "căutarea pe internet n-a pornit: ai atins limita de folosire a lui Claude; reia mai târziu";
+  else if (pick.length) {
+    ctx.st("facts", "run", `${base}; Claude caută pe internet ${pick.length} dintre ele…`);
+    try {
+      const r = await S.sample(
+        `Verifică pe internet afirmațiile de mai jos, dintr-un film documentar în limba română. Azi e ${aziRo()}. Caută fiecare; preferă surse întâi (arhive, instituții, documente, studii, presă serioasă), nu bloguri care se copiază între ele. Pentru fiecare scrie câte o linie JSON, fără alt text:
 {"i":1,"v":"confirmat","spune":"<ce spune sursa, cel mult 25 de cuvinte>","url":"https://…","sursa":"<numele sursei>"}
 - v: "confirmat" dacă o sursă bună spune la fel; "difera" dacă spune altă cifră, dată sau formulare (scrie care); "contrazis" dacă spune pe dos; "negasit" dacă n-ai găsit nimic bun.
-- url doar dintr-o pagină găsită ACUM prin căutare; altfel null. Nu scrie linkuri din memorie. Nu inventa surse.
+- url doar dintr-o pagină găsită ACUM prin căutare; altfel null. Nu scrie linkuri din memorie. Nu inventa surse. Un răspuns fără url nu se pune la socoteală.
 
 ${pick.map((x, i) => `${i + 1}. ${x.ce} (în film: „${cut(F.sents[x.p - 1], 240)}”)`).join("\n")}`,
-      {
-        modelTier: "default",
-        webSearch: true,
-        ...(S.noCache ? { cache: false } : {}),
-        onText: ({ text }) =>
-          setLive(
-            ctx,
-            "facts",
-            `Claude caută pe internet… (${(text.match(/"v"\s*:/g) || []).length} din ${pick.length})`,
-          ),
-      },
-    );
-    const src = (Array.isArray(r?.sources) ? r.sources : []).filter(
-      (x) => isObj(x) && urlKey(x.url),
-    );
-    const V = { confirmat: 1, difera: 1, contrazis: 1, negasit: 1 };
-    let k = 0;
-    for (const x of parseLines(r?.text)) {
-      const it = pick[(numIn(x.i) || 0) - 1];
-      const v = foldA(x.v).trim();
-      if (!it || !V[v]) continue;
-      k++;
-      it.v = v;
-      it.ss = cut(x.spune || "", 240);
-      it.src = cut(x.sursa || "", 80);
-      it.url = foundUrl(x.url, src);
+        {
+          modelTier: "default",
+          webSearch: true,
+          ...(S.noCache ? { cache: false } : {}),
+          onText: ({ text }) =>
+            setLive(
+              ctx,
+              "facts",
+              `Claude caută pe internet… (${(text.match(/"v"\s*:/g) || []).length} din ${pick.length})`,
+            ),
+        },
+      );
+      const src = (Array.isArray(r?.sources) ? r.sources : []).filter(
+        (x) => isObj(x) && urlKey(x.url),
+      );
+      for (const x of parseLines(r?.text)) {
+        const it = pick[(numIn(x.i) || 0) - 1],
+          v = foldA(x.v).trim();
+        if (!it || it.v || !["confirmat", "difera", "contrazis", "negasit"].includes(v)) continue;
+        it.v = v;
+        it.ss = cut(x.spune || "", 240);
+        it.src = cut(x.sursa || "", 80);
+        it.url = foundUrl(x.url, src);
+      }
+      const left = pick.filter((x) => !x.v).length;
+      if (left === pick.length) throw { message: "căutarea n-a întors nimic de citit" };
+      const pages = (A.facts.web?.sources || []).concat(
+        src.map((x) => ({ url: String(x.url), title: cut(x.title || x.url, 140) })),
+      );
+      A.facts.web = {
+        n: items.filter((x) => x.v).length,
+        sources: pages.filter((x, i) => pages.findIndex((y) => y.url === x.url) === i).slice(0, 30),
+      };
+      if (left)
+        owe = `la căutarea pe internet, ${left} din ${pick.length} n-${left === 1 ? "a" : "au"} primit răspuns${r?.truncated ? ` (${CUT_F})` : ""}; ${left === 1 ? "o" : "le"} poți relua`;
+      else delete A.facts.webErr;
+    } catch (err) {
+      rlMark(ctx, err);
+      owe = `căutarea pe internet n-a mers (${errMsg(err)}): le verifici tu sau o reiei`;
     }
-    if (!k) throw { message: "căutarea n-a întors nimic de citit" };
-    delete A.facts.webErr;
-    A.facts.web = {
-      n: k,
-      sources: src
-        .slice(0, 20)
-        .map((x) => ({ url: String(x.url), title: cut(x.title || x.url, 140) })),
-    };
-    const c = (v) => pick.filter((x) => x.v === v).length;
-    const bad = pick.filter((x) => x.v === "contrazis" || x.v === "difera");
-    putRules(A, "web", [
-      yRule(
-        "y28",
-        !bad.length,
-        bad.length
-          ? bad
-              .slice(0, 3)
-              .map((x) => `la ${mmss(F.clock.at(x.p))}: ${x.ss || x.ce}`)
-              .join("; ")
-          : `${c("confirmat")} din ${k} confirmate`,
-        bad.length ? { at: bad.map((x) => x.p) } : null,
-      ),
-    ]);
-    ctx.st(
-      "facts",
-      "ok",
-      `${base}; ${k} căutate pe internet: ${[
-        ["confirmat", "confirmate"],
-        ["difera", "cu diferențe"],
-        ["contrazis", "contrazise"],
-        ["negasit", "negăsite"],
-      ]
-        .map(([v, t]) => (c(v) ? `${c(v)} ${t}` : ""))
-        .filter(Boolean)
-        .join(", ")}`,
-    );
-  } catch (err) {
-    rlMark(ctx, err);
-    ctx.st(
-      "facts",
-      "err",
-      `${base}; căutarea pe internet n-a mers (${errMsg(err)}): le verifici tu sau o reiei`,
-    );
   }
+  webRule(ctx);
+  const did = items.filter((x) => x.v).length,
+    c = (v) => items.filter((x) => factV(x) === v).length;
+  ctx.st(
+    "facts",
+    A.facts.cut || owe ? "err" : "ok",
+    [
+      base,
+      did
+        ? `${did === 1 ? "una căutată" : `${did} căutate`} pe internet: ${[
+            ["confirmat", "confirmate"],
+            ["difera", "cu diferențe"],
+            ["contrazis", "contrazise"],
+            ["negasit", "negăsite"],
+            ["fara", "fără link sigur"],
+          ]
+            .map(([v, t]) => (c(v) ? `${c(v)} ${t}` : ""))
+            .filter(Boolean)
+            .join(", ")}`
+        : "",
+      owe,
+      ctx.webAsked && !ctx.web
+        ? "căutarea pe internet nu e disponibilă aici, deci le verifici tu"
+        : "",
+    ]
+      .filter(Boolean)
+      .join("; "),
+  );
   updF(ctx, "score", "facts", "rules");
 }
 /* sfaturile */
 const txtOf = (v) =>
   typeof v === "string" && v.trim() && !/^(null|nimic|gol|-|—)\.?$/i.test(v.trim()) ? v : null;
-const factOdd = (A) =>
-  (isObj(A.facts) && Array.isArray(A.facts.items) ? A.facts.items : []).filter(
-    (x) => x.fel === "nu se leagă",
-  );
-const factBad = (A) =>
-  (isObj(A.facts) && Array.isArray(A.facts.items) ? A.facts.items : []).filter(
-    (x) => x.v === "contrazis" || x.v === "difera",
-  );
+const factOdd = (A) => factsOf(A).filter((x) => x.fel === "nu se leagă");
+/* doar faptele la care o sursă cu link sigur spune altceva: după ele se poate corecta textul */
+const factBad = (A) => factsOf(A).filter((x) => ["contrazis", "difera"].includes(factV(x)));
 const factSoft = (A) =>
-  (isObj(A.facts) && Array.isArray(A.facts.items) ? A.facts.items : []).filter(
+  factsOf(A).filter(
     (x) =>
       x.spus === "sigur" &&
       x.risc === "mare" &&
       x.fel !== "nu se leagă" &&
-      x.v !== "confirmat" &&
-      x.v !== "contrazis" &&
-      x.v !== "difera",
+      !["confirmat", "contrazis", "difera"].includes(factV(x)),
   );
 const evOf = (id) => Y_META[id]?.ev || "practică";
 const ruleLine = (r) => `- ${r.name}${r.detail ? ` (${r.detail})` : ""} [${evOf(r.id)}]`;
@@ -951,12 +1065,19 @@ async function stepAdviceF(ctx) {
         };
       });
     if (!nv.length) throw { message: "n-a venit niciun sfat" };
-    A.advice = nv;
+    /* o listă tăiată se păstrează și se poate relua; dacă din analiza asta era una mai lungă, rămâne aceea */
+    const lack = !!adv?.__cut && nv.length < 8;
+    if (!lack || !gotF(A, "advice") || A.advice.length < nv.length) {
+      A.advice = nv;
+      A.adviceAt = new Date().toISOString();
+    }
+    delete A.adviceCut;
+    if (lack) A.adviceCut = 1;
     ctx.st(
       "advice",
-      "ok",
-      (nv.length === 1 ? "un sfat" : `${nv.length} sfaturi`) +
-        (adv?.__cut ? " (răspunsul a venit tăiat; au rămas doar acestea)" : ""),
+      lack ? "err" : "ok",
+      nrOf(A.advice.length, "un sfat", "sfaturi") +
+        (lack ? `; lista e incompletă: ${CUT_F}, o poți relua` : ""),
     );
   } catch (err) {
     rlMark(ctx, err);
@@ -1537,7 +1658,8 @@ const editsOf = (doc) =>
 function newFilmText(doc) {
   const F = fx(doc),
     E = editsOf(doc);
-  const T = spliceFilm(F, E, { mark: true, parts: true }).split(U2).slice(1);
+  const L = E.map((e) => (e.t && editSrc(doc, e).length ? { ...e, t: e.t + U7 } : e));
+  const T = spliceFilm(F, L, { mark: true, parts: true }).split(U2).slice(1);
   return F.parts.map((p, i) => {
     const t = (T[i] || "").trim();
     return {
@@ -1549,6 +1671,10 @@ function newFilmText(doc) {
               .replace(/\u0003/g, "</mark>")
               .replace(/\u0005/g, "<del>")
               .replace(/\u0006/g, "</del>")
+              .replace(
+                /\u0007/g,
+                ' <span class="tag semn" style="user-select:none">după o sursă</span>',
+              )
               .replace(/\[de verificat[^\]]*\]/gi, "<b>$&</b>")
               .replace(/\n/g, "<br>"),
           )
@@ -1575,6 +1701,62 @@ const filmPlain = (doc) => {
       : "";
   return h ? h + "\n\n" + t : t;
 };
+/* semnul după care ecranul pune eticheta „după o sursă”; eticheta nu se copiază odată cu textul */
+const U7 = "\u0007";
+/* schimbarea atinge propoziția p */
+const touches = (e, p) => (e.op === "adauga" ? p === e.a : p >= e.a && p <= e.b);
+/* La fiecare schimbare făcută după o sursă, ce spune sursa și linkul ei („s”). În analizele salvate de versiunea dinainte scrie doar „pusă după sursa…”: sursa se caută la fapte și poate să n-aibă link, iar al doilea Claude n-a văzut schimbarea, deși e trecută drept verificată. */
+const oldSrc = (e) => !Array.isArray(e.s) && /^pusă după sursa găsită pe internet/.test(e.q || "");
+const checkedE = (e) => !!e.k && !oldSrc(e);
+const srcKeep = (L) => L.map(({ p, ss, src, url }) => ({ p, ss, src, url }));
+const editSrc = (doc, e) => {
+  if (!oldSrc(e)) return Array.isArray(e.s) ? e.s : [];
+  const L = factsOf(doc.analysis).filter(
+    (x) => ["contrazis", "difera"].includes(x.v) && touches(e, x.p),
+  );
+  return L.length ? L : [{ p: e.a, ss: "", src: "", url: null }];
+};
+/* la o reluare, schimbările acelea își iau sursa cu ele înainte ca faptele să fie înlocuite și trec și ele pe la al doilea Claude */
+function takeSrc(A) {
+  for (const e of Array.isArray(A.rewrite?.edits) ? A.rewrite.edits : []) {
+    if (!isObj(e) || !oldSrc(e)) continue;
+    e.s = srcKeep(editSrc({ analysis: A }, e));
+    delete e.q;
+    delete e.k;
+  }
+}
+/* locurile unde o sursă cu link spune altceva, iar textul nou nu e corectat după ea */
+const srcLeft = (doc) => {
+  const E = editsOf(doc);
+  return factBad(doc.analysis || {}).filter(
+    (x) =>
+      !E.some(
+        (e) =>
+          touches(e, x.p) &&
+          (e.op === "taie" || editSrc(doc, e).some((s) => s.ss === x.ss && s.url === x.url)),
+      ),
+  );
+};
+/* ce trebuie știut când textul nou pleacă din pagină, la copiere sau spre formular */
+function copyWarn(doc, text) {
+  const E = editsOf(doc),
+    k = (text.match(/\[de verificat/gi) || []).length,
+    src = E.map((e) => editSrc(doc, e)).filter((L) => L.length),
+    s = src.length,
+    u = E.filter((e) => !checkedE(e)).length;
+  const w = [
+    k
+      ? `${k === 1 ? "un loc e marcat" : `${k} ${de(k)}locuri sunt marcate`} [de verificat]; completează-${k === 1 ? "l" : "le"} înainte să înregistrezi`
+      : "",
+    s
+      ? `${s === 1 ? "un loc e schimbat" : `${s} ${de(s)}locuri sunt schimbate`} după o sursă de pe internet; ${src.flat().every((x) => urlKey(x.url)) ? `deschide ${s === 1 ? "linkul ei" : "linkurile"}` : `verifică-${s === 1 ? "l" : "le"}`} înainte să înregistrezi`
+      : "",
+    u
+      ? `${u === 1 ? "o schimbare n-a fost verificată" : `${u} ${de(u)}schimbări n-au fost verificate`} de al doilea Claude`
+      : "",
+  ].filter(Boolean);
+  return w.length ? `Atenție: ${w.join(". În plus, ")}.` : "";
+}
 /* ce a venit nou ia locul celor vechi din aceeași bucată; restul rămâne */
 const mergeEdits = (old, got, c) =>
   old
@@ -1598,60 +1780,99 @@ Scrie câte o linie JSON pentru FIECARE, în ordine, fără alt text: {"i":1,"v"
 - v: "la fel" dacă faptele rămân, chiar dacă sunt spuse mai scurt, mai simplu sau mai prudent; "altfel" dacă textul nou spune alt fapt ori lasă o afirmație fără sursa sau rezerva ei; "nesigur" dacă nu poți hotărî din ce vezi. [de verificat: …] nu e un fapt nou.
 - de_ce: doar la "altfel" și "nesigur", ce anume s-a schimbat, cel mult 12 cuvinte.`;
 };
-/* întoarce schimbările bune; cele care schimbă un fapt pleacă la „respinse”, cele nesigure rămân însemnate */
+const noOf = (e, r) => ({
+  op: e.op,
+  a: e.a,
+  ...(e.b ? { b: e.b } : {}),
+  ...(e.t ? { t: cut(e.t, 400) } : {}),
+  r,
+});
+/* Sursele după care s-a făcut o schimbare: textul nou ia de acolo un cuvânt ori o cifră care nu erau la locul acela, sau fără ele ar fi fost respinsă. „bare” = paza fără surse. */
+const srcFor = (F, e, src, bare) => {
+  const L = e.op === "taie" ? [] : src.filter((x) => touches(e, x.p));
+  if (!L.length) return [];
+  const bits = (t) => [...rootsOf(t), ...numVals(t).map(String)],
+    old = new Set(bits(F.sents.slice(e.a - 1, e.op === "adauga" ? e.a : e.b).join(" "))),
+    now = bits(e.t).filter((k) => !old.has(k)),
+    from = L.filter((x) => bits(x.ss).some((k) => now.includes(k)));
+  return from.length ? from : now.includes("surs") || bare(e) ? L : [];
+};
+/* al doilea Claude trebuie să știe unde editorul avea voie să corecteze după o sursă; altfel ar respinge orice corectură sau n-ar vedea ce s-a mai schimbat pe lângă ea */
+const srcNote = (part, src) => {
+  const L = part
+    .map((e, i) => {
+      const s = (e.s || src.filter((x) => e.op !== "taie" && touches(e, x.p))).filter((x) =>
+        urlKey(x.url),
+      );
+      return s.length ? `${i + 1}. sursa spune: ${s.map((x) => `„${x.ss}”`).join("; ")}` : "";
+    })
+    .filter(Boolean);
+  return L.length
+    ? `
+
+EXCEPȚIE: la schimbările de mai jos s-a găsit pe internet o sursă, iar editorul avea voie să pună ce spune ea sau să scrie că sursele diferă. Acolo v e "la fel" dacă faptele rămân ca în textul vechi ori devin exact ce spune sursa; v e "altfel" dacă se mai schimbă și altceva sau dacă textul nou spune mai mult decât sursa.
+${L.join("\n")}`
+    : "";
+};
+/* Întoarce schimbările bune; cele care schimbă un fapt pleacă la „respinse”, cele nesigure rămân însemnate („q”). Ce n-a primit răspuns rămâne neverificat (fără „k”), iar „err” spune de ce. */
 async function verifyEdits(ctx, edits, no) {
-  const L = edits.filter((e) => !e.k);
-  if (!L.length) return { edits, no };
-  if (ctx.rl) return { edits, no, err: "ai atins limita de folosire a lui Claude" };
+  const L = edits.filter((e) => !e.k),
+    src = factBad(ctx.A);
   let err = "";
   const out = new Set();
   for (let i = 0; i < L.length; i += 60) {
+    if (ctx.rl) {
+      err = LIM_F;
+      break;
+    }
     const part = L.slice(i, i + 60);
     ctx.st(
       "rewrite",
       "run",
       `Claude verifică dacă schimbările păstrează faptele (${Math.min(i + 60, L.length)} din ${L.length})…`,
     );
-    let text = "";
+    let text = "",
+      why = "";
     try {
-      const r = await S.sample(checkPromptF(ctx, part), {
+      const r = await S.sample(checkPromptF(ctx, part) + srcNote(part, src), {
         modelTier: "default",
         ...(S.noCache ? { cache: false } : {}),
       });
       text = r?.text || "";
+      if (r?.truncated) why = CUT_F;
     } catch (x) {
       text = x?.text || "";
-      err = errMsg(x);
+      why = errMsg(x);
       rlMark(ctx, x);
     }
+    /* dacă la aceeași schimbare vin două răspunsuri, contează cel mai aspru */
+    const V = new Map();
     for (const x of parseLines(text)) {
       const e = part[(numIn(x.i) || 0) - 1],
-        v = foldA(x.v).trim();
-      if (!e || e.k) continue;
-      const w = cut(txtOf(x.de_ce) || "", 140);
-      if (v.startsWith("la fel")) e.k = 1;
-      else if (v.startsWith("altfel")) {
-        out.add(e);
-        no = no.concat([
-          {
-            op: e.op,
-            a: e.a,
-            ...(e.b ? { b: e.b } : {}),
-            ...(e.t ? { t: cut(e.t, 400) } : {}),
-            r: "schimba faptele" + (w ? ": " + w : ""),
-          },
-        ]);
-      } else if (v.startsWith("nesigur")) {
-        e.k = 1;
-        e.q = w || "nu e limpede dacă faptul rămâne la fel";
-      }
+        v = foldA(x.v).trim(),
+        g = ["la fel", "nesigur", "altfel"].findIndex((k) => v.startsWith(k));
+      if (e && g >= 0 && !(V.get(e)?.g >= g)) V.set(e, { g, w: cut(txtOf(x.de_ce) || "", 140) });
     }
-    if (ctx.rl) break;
+    for (const [e, { g, w }] of V) {
+      if (g === 2) {
+        out.add(e);
+        no = no.concat([noOf(e, "schimba faptele" + (w ? ": " + w : ""))]);
+        continue;
+      }
+      e.k = 1;
+      if (g === 1) e.q = w || "nu e limpede dacă faptul rămâne la fel";
+    }
+    if (V.size < part.length)
+      err =
+        why ||
+        (V.size
+          ? `a răspuns doar la ${V.size} din ${part.length}`
+          : "răspunsul lui nu s-a putut citi");
   }
   return { edits: edits.filter((e) => !out.has(e)), no, err };
 }
 /* o schimbare care strică o regulă numărată din text, care înainte trecea, nu rămâne */
-function dropSpoilers(doc, o, B) {
+function dropSpoilers(doc, o, B, stay = []) {
   const R = doc.analysis.rewrite,
     was = new Set(B.res.filter((r) => r.ok).map((r) => r.id)),
     out = [];
@@ -1662,20 +1883,21 @@ function dropSpoilers(doc, o, B) {
   const rank = { adauga: 0, schimba: 1, taie: 2 };
   while (bad.length && n < 24) {
     let hit = false;
-    for (const e of R.edits.slice().sort((a, b) => rank[a.op] - rank[b.op])) {
+    /* ce era acceptat de dinainte pleacă ultimul */
+    const pos = (e) => rank[e.op] + (stay.includes(e) ? 3 : 0);
+    for (const e of R.edits.slice().sort((a, b) => pos(a) - pos(b))) {
       if (++n > 24) break;
       const all = R.edits;
       R.edits = all.filter((x) => x !== e);
       const T2 = checkFilm(filmPlain(doc), o),
         b2 = badOf(T2);
       if (b2.length < bad.length) {
-        out.push({
-          op: e.op,
-          a: e.a,
-          ...(e.b ? { b: e.b } : {}),
-          ...(e.t ? { t: cut(e.t, 400) } : {}),
-          r: `strica o regulă care trecea („${Y_META[bad.find((x) => !b2.includes(x))].name}”)`,
-        });
+        out.push(
+          noOf(
+            e,
+            `strica o regulă care trecea („${Y_META[bad.find((x) => !b2.includes(x))].name}”)`,
+          ),
+        );
         T = T2;
         bad = b2;
         hit = true;
@@ -1687,19 +1909,38 @@ function dropSpoilers(doc, o, B) {
   }
   return { T, out };
 }
-async function stepRewriteF(ctx, only) {
+/* Pașii pe care se sprijină textul nou. Faptele nu sunt aici: ce găsesc ele mai târziu nu reface textul, ci se arată lângă el, cu linkul de deschis. */
+const BASE_F = ["map", "judge", "psych", "advice"];
+const clash = (x, y) =>
+  x.op === "adauga" || y.op === "adauga" ? x.op === y.op && x.a === y.a : x.a <= y.b && y.a <= x.b;
+/* la reluarea unei bucăți, ce e deja acceptat rămâne, iar Claude află de el, ca să nu-l scrie a doua oară */
+const doneNote = (L) =>
+  L.length
+    ? `
+
+SCHIMBĂRI DEJA ACCEPTATE ÎN BUCATA ASTA. Rămân așa: nu le atinge și nu spune același lucru a doua oară. Scrie doar ce mai lipsește; dacă nu mai lipsește nimic, răspunde {"op":"nimic"}.
+${L.map((e) => `- ${e.op === "adauga" ? `după ${e.a}, adăugat` : `${e.a}${e.b > e.a ? "–" + e.b : ""}, ${e.op === "taie" ? "tăiat" : "schimbat"}`}${e.t ? `: „${e.t}”` : ""}`).join("\n")}`
+    : "";
+/* „only” = doar bucățile astea ([] = doar a doua verificare); „add” = toate bucățile, dar numai cu ce mai lipsește. În amândouă, ce era acceptat în analiza asta rămâne. */
+async function stepRewriteF(ctx, only, add) {
   const { A, F, doc } = ctx;
   if (!S.sample) {
     ctx.st("rewrite", "skip", "Claude nu e disponibil aici");
     return;
   }
   if (rlStop(ctx, "rewrite")) return;
-  const C = chunksF(F);
+  const C = chunksF(F),
+    again = !!only || !!add;
   const old = isObj(A.rewrite) && Array.isArray(A.rewrite.edits) ? A.rewrite : null;
   let edits = old ? old.edits.filter(isObj) : [],
-    no = only && old && Array.isArray(old.refused) ? old.refused.slice() : [];
+    no = again && Array.isArray(old?.refused) ? old.refused.slice() : [];
+  /* schimbările venite din analiza dinainte („o”) țin locul doar până vin cele noi */
+  if (old && !gotF(A, "rewrite")) edits = edits.map((e) => ({ ...e, o: 1 }));
+  const stay = again ? edits.filter((e) => !e.o) : [];
   const src = factBad(A),
-    guard = editGuard(F, A.map, null, src);
+    guard = editGuard(F, A.map, null, src),
+    bare = src.length ? editGuard(F, A.map) : null;
+  const on = only && !add ? old?.on : BASE_F.filter((k) => gotF(A, k));
   const failed = [];
   let last = "",
     good = 0;
@@ -1708,13 +1949,32 @@ async function stepRewriteF(ctx, only) {
     A.rewrite = {
       edits: edits.slice().sort((x, y) => x.a - y.a),
       refused: no.slice(0, 30),
-      failed: [...new Set(failed)],
+      failed,
+      gaps: failed.map((i) => [C[i].from, C[i].to]),
       chunks: C.length,
+      ...(on ? { on } : {}),
       at: new Date().toISOString(),
     };
   };
+  /* harta venită între timp poate arăta că o tăietură scotea întrebarea mare sau răspunsul: aceea nu rămâne */
+  if (add)
+    for (const p of keepOf(A.map))
+      for (const e of edits.filter((e) => e.op === "taie" && touches(e, p))) {
+        edits = edits.filter((x) => x !== e);
+        no.push(noOf(e, "ar fi tăiat întrebarea mare, răspunsul sau un fir plătit mai târziu"));
+      }
   for (const i of todo) {
-    const c = C[i];
+    const c = C[i],
+      inC = (e) => e.a >= lo(c) && e.a <= c.to,
+      mine = edits.filter((e) => inC(e) && stay.includes(e));
+    const take = (text) => {
+      const g = readEdits(text, F, c, guard);
+      for (const e of g.got) {
+        const s = srcFor(F, e, src, bare);
+        if (s.length) e.s = srcKeep(s);
+      }
+      return { ...g, got: mine.concat(g.got.filter((e) => !mine.some((x) => clash(x, e)))) };
+    };
     ctx.st(
       "rewrite",
       "run",
@@ -1722,10 +1982,11 @@ async function stepRewriteF(ctx, only) {
     );
     if (ctx.rl) {
       failed.push(i);
+      last = last || LIM_F;
       continue;
     }
     try {
-      const r = await S.sample(rewritePromptF(ctx, c), {
+      const r = await S.sample(rewritePromptF(ctx, c) + doneNote(mine), {
         modelTier: "default",
         ...(S.noCache ? { cache: false } : {}),
         onText: ({ text }) =>
@@ -1735,15 +1996,16 @@ async function stepRewriteF(ctx, only) {
             `bucata ${i + 1} din ${C.length}: ${(text.match(/"op"\s*:/g) || []).length} schimbări`,
           ),
       });
-      if (r?.truncated) throw { message: "răspunsul a venit tăiat", text: r.text };
-      const g = readEdits(r?.text, F, c, guard);
+      if (r?.truncated) throw { message: CUT_F, text: r.text };
+      const g = take(r?.text);
       if (!g.any) throw { message: "n-a venit nicio schimbare citibilă" };
       edits = mergeEdits(edits, g.got, c);
       no = no.concat(g.no);
       good++;
     } catch (err) {
-      const g = readEdits(err?.text, F, c, guard);
-      if (g.got.length && !edits.some((e) => e.a >= lo(c) && e.a <= c.to))
+      /* ce a apucat să vină se păstrează, dar nu ia locul textului din analiza dinainte */
+      const g = take(err?.text);
+      if (g.got.length && !edits.some((e) => inC(e) && !mine.includes(e)))
         edits = mergeEdits(edits, g.got, c);
       failed.push(i);
       last = errMsg(err);
@@ -1759,29 +2021,21 @@ async function stepRewriteF(ctx, only) {
     return;
   }
 
-  for (const e of edits)
-    if (
-      !e.k &&
-      e.op !== "taie" &&
-      src.some((x) => (e.op === "adauga" ? x.p === e.a : x.p >= e.a && x.p <= e.b))
-    ) {
-      e.k = 1;
-      e.q =
-        "pusă după sursa găsită pe internet; deschide linkul de la „Faptele de verificat” înainte s-o păstrezi";
-    }
-  {
-    const v = await verifyEdits(ctx, edits, no);
-    edits = v.edits;
-    no = v.no;
-    put();
-    A.rewrite.unck = edits.filter((e) => !e.k).length;
-    if (v.err) A.rewrite.unckWhy = v.err;
-  }
+  /* și schimbările făcute după o sursă trec pe la al doilea Claude */
+  const v = await verifyEdits(ctx, edits, no);
+  edits = v.edits;
+  no = v.no;
+  put();
   const R = A.rewrite;
   const o = { title: doc.title, keyword: doc.keyword },
     B = checkFilm(doc.raw, o),
-    { T, out } = dropSpoilers(doc, o, B);
-  R.refused = no.concat(out).slice(0, 30);
+    { T, out } = dropSpoilers(doc, o, B, stay);
+  R.refused = no
+    .concat(out)
+    .filter((x, i, L) => i === L.findIndex((y) => y.a === x.a && y.t === x.t && y.r === x.r))
+    .slice(0, 30);
+  R.unck = R.edits.filter((e) => !e.k).length;
+  if (R.unck) R.unckWhy = v.err || "";
   const cnt = (L) => {
     const on = L.filter((r) => !r.na);
     return { pass: on.filter((r) => r.ok).length, total: on.length };
@@ -1797,9 +2051,9 @@ async function stepRewriteF(ctx, only) {
   const kept = old && old.edits.length ? "; acolo a rămas textul dinainte" : "";
   ctx.st(
     "rewrite",
-    R.failed.length || (R.unck && R.unckWhy) ? "err" : "ok",
-    good || !todo.length
-      ? `${editCount(R.edits)}${R.refused.length ? `; ${R.refused.length === 1 ? "o propunere respinsă" : `${R.refused.length} ${de(R.refused.length)}propuneri respinse`} de laborator` : ""}${R.unck ? `; ${R.unck === R.edits.length ? "schimbările n-au fost verificate" : `${R.unck} n-au fost verificate`}${R.unckWhy ? ` (${R.unckWhy}), le poți relua` : ""}` : ""}${R.failed.length ? `; ${R.failed.length === 1 ? "o bucată n-a venit" : R.failed.length + " bucăți n-au venit"}${last ? " (" + last + ")" : ""}${kept}, o poți relua` : ""}`
+    R.failed.length || R.unck ? "err" : "ok",
+    good || again || R.edits.some((e) => !e.o)
+      ? `${editCount(R.edits)}${R.refused.length ? `; ${R.refused.length === 1 ? "o propunere respinsă" : `${R.refused.length} ${de(R.refused.length)}propuneri respinse`} de laborator` : ""}${R.unck ? `; ${R.unck === R.edits.length ? "schimbările n-au fost verificate" : R.unck === 1 ? "una n-a fost verificată" : `${R.unck} n-au fost verificate`}${R.unckWhy ? ` (${R.unckWhy})` : ""}, le poți relua` : ""}${R.failed.length ? `; ${R.failed.length === 1 ? "o bucată n-a venit întreagă" : R.failed.length + " bucăți n-au venit întregi"}${last ? " (" + last + ")" : ""}${kept}, o poți relua` : ""}`
       : `textul nou n-a venit: ${last}${kept}`,
   );
   updF(ctx, "rewrite", "advice");
@@ -1882,6 +2136,11 @@ async function stepPackF(ctx) {
       })
       .filter((x) => x.img || x.t);
     if (!titles.length && !covers.length) throw { message: "n-a venit niciun titlu" };
+    /* un răspuns tăiat se păstrează și se poate relua, dar nu ia locul unuia mai întreg */
+    const lack = !!r.__cut,
+      was = isObj(A.pack) ? A.pack : null;
+    if (lack && was && was.titles.length + was.covers.length >= titles.length + covers.length)
+      throw { message: `${CUT_F}; au rămas cele dinainte` };
     const ct =
       isObj(r.coperta_ta) && ctx.cover
         ? {
@@ -1899,12 +2158,13 @@ async function stepPackF(ctx) {
         : null,
       cover: ct,
       desc: typeof r.descriere === "string" ? cut(r.descriere, 400) : "",
+      ...(lack ? { cut: 1 } : {}),
       at: new Date().toISOString(),
     };
     ctx.st(
       "pack",
-      "ok",
-      `${titles.length} titluri și ${covers.length} coperte${ct ? "; s-a uitat și la coperta ta" : noImg ? `; coperta ta n-a putut fi trimisă (${noImg})` : ""}`,
+      lack ? "err" : "ok",
+      `${nrOf(titles.length, "un titlu", "titluri")} și ${nrOf(covers.length, "o copertă", "coperte")}${ct ? "; s-a uitat și la coperta ta" : noImg ? `; coperta ta n-a putut fi trimisă (${noImg})` : ""}${lack ? `; lipsește restul: ${CUT_F}, îl poți relua` : ""}`,
     );
   } catch (err) {
     rlMark(ctx, err);
@@ -2003,12 +2263,18 @@ async function stepPanelF(ctx, only) {
   );
   let last = "";
   const B = [0, 1, 2, 3, 4],
-    todo = B.filter((b) => !only || only.includes(b));
+    todo = B.filter((b) => !only || only.includes(b)),
+    lack = new Set();
   ctx.st("panel", "run", `${all.size} din 100`);
   for (const b of todo) {
-    const pers = PERS.slice(b * 20, b * 20 + 20);
+    /* cine a răspuns deja nu mai e întrebat */
+    const pers = PERS.slice(b * 20, b * 20 + 20).filter((p) => !all.has(p.id));
     try {
       const r = await askJSON(panelPromptF(ctx, pers), { modelTier: "default" });
+      if (r?.__cut) {
+        lack.add(b);
+        last = CUT_F;
+      }
       for (const p of Array.isArray(r) ? r : Array.isArray(r?.p) ? r.p : [])
         if (isObj(p) && pers.some((q) => q.id === p.id)) {
           const c = p.click === true || p.click === "true" || p.click === "da";
@@ -2025,11 +2291,18 @@ async function stepPanelF(ctx, only) {
     ctx.st("panel", "run", `${all.size} din 100`);
   }
   const missing = B.filter(
-    (b) => PERS.slice(b * 20, b * 20 + 20).filter((p) => all.has(p.id)).length < 15,
+    (b) =>
+      PERS.slice(b * 20, b * 20 + 20).filter((p) => all.has(p.id)).length < (lack.has(b) ? 20 : 15),
   );
   if (all.size) {
     const list = [...all.values()];
-    A.panel = { ...panelFilm(list, D), pers: PERS_VERSION, personas: list, missing };
+    A.panel = {
+      ...panelFilm(list, D),
+      pers: PERS_VERSION,
+      personas: list,
+      missing,
+      at: new Date().toISOString(),
+    };
     ctx.st(
       "panel",
       missing.length ? "err" : "ok",
@@ -2055,6 +2328,19 @@ async function runFilm(ctx) {
   await keep();
   await stepPanelF(ctx);
 }
+/* Numele sub care se salvează un film. La un titlu foarte lung, capătul tăiat rămâne ca un număr scurt: altfel „…, partea 1” și „…, partea 2” din aceeași zi s-ar scrie unul peste altul. */
+function filmSlug(title, day) {
+  const t = String(title)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+  let k = 0;
+  for (const c of t) k = (k * 31 + c.charCodeAt(0)) >>> 0;
+  const name = t.length > 80 ? `${t.slice(0, 72)}-${k.toString(36)}` : t || "fara-titlu";
+  return `film-${name}-${day.replace(/-/g, "")}`;
+}
 /* copia salvată la jumătate: pașii nefăcuți sau neterminați rămân de reluat */
 const halfFilm = (doc) => {
   const d = JSON.parse(JSON.stringify(doc));
@@ -2078,7 +2364,10 @@ function failedF(doc) {
     s.psych?.s === "err"
   )
     o.push("psych");
-  for (const k of ["facts", "advice", "rewrite", "pack"]) if (s[k]?.s === "err") o.push(k);
+  /* la analizele mai vechi, o listă de fapte tăiată sau o verificare neterminată apar ca pași reușiți */
+  const late = { facts: factsCut(A), rewrite: editsOf(doc).some((e) => !checkedE(e)) };
+  for (const k of ["facts", "advice", "rewrite", "pack"])
+    if (s[k]?.s === "err" || late[k]) o.push(k);
   if (
     (isObj(A.panel) && Array.isArray(A.panel.missing) && A.panel.missing.length) ||
     s.panel?.s === "err"

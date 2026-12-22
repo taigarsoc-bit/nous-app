@@ -28,13 +28,21 @@ Primește scriptul cu titlurile capitolelor pe rânduri separate (merge și îna
    sunt puse și plătite, ce se poate tăia.
 3. Trece filmul prin aceleași legi din atlas.
 4. Scoate lista faptelor de verificat și cifrele din script care nu se leagă între ele. Unde e disponibilă căutarea pe
-   internet, le caută pe cele riscante și pune linkurile găsite.
+   internet, le caută pe cele riscante și pune linkurile găsite. O sursă se socotește doar dacă linkul ei e dintre paginile
+   găsite la căutare; altfel faptul rămâne de verificat. Doar o astfel de sursă poate pune în textul nou o cifră sau un nume
+   care nu erau în script, iar locul se vede deasupra textului, cu linkul de deschis înainte de înregistrare.
 5. Îmbunătățește textul prin schimbări, tăieturi și adăugiri. Ce nu atinge rămâne literă cu literă, cu tot cu notele de
    imagine și numele celor care vorbesc. O schimbare care aduce cifre, nume sau citate care nu erau în script, amestecă
    vorbele a doi oameni sau scoate întrebarea mare e respinsă de pagină.
 6. Propune trei titluri cu coperta lor, se uită la coperta ta la mărimea de pe telefon și pregătește capitolele pentru
    descriere.
 7. După publicare primește cifrele de la YouTube și arată unde cade linia de retenție și ce se aude acolo.
+8. Spune ce n-a ieșit. Un răspuns al lui Claude oprit la mijloc se păstrează, dar pagina scrie că e incomplet, iar
+   reluarea cere doar pașii neterminați; la fapte și la verificarea schimbărilor, doar restul lor. Sfaturile se refac numai
+   dacă fuseseră făcute fără hartă, fără regulile citite sau fără psihologie. Schimbările deja acceptate rămân.
+9. Nu pierde ce era. Înainte ca un film să fie scris peste, analiza lui, chiar oprită la jumătate, se păstrează cu scriptul
+   ei. Dacă o reanaliză se oprește pe drum, rezultatele dinainte țin locul celor care n-au venit și sunt însemnate, dar
+   numai dacă laboratorul împarte textul în propoziții la fel ca atunci: altfel o schimbare veche ar cădea în altă parte.
 
 ## Ce face la o reclamă, un produs, o poză sau o pagină
 

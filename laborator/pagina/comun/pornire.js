@@ -125,7 +125,7 @@ async function boot() {
     if (!S.running) {
       upd("lessons", secLessons());
       const sc = $("#sec-score");
-      const d = picked() || S.unsaved || latestAnalyzed();
+      const d = shownFilm() || picked() || S.unsaved || latestAnalyzed();
       if (sc && d) sc.innerHTML = secScore(d, false);
     }
   });
