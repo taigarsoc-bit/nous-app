@@ -11,6 +11,13 @@
   };
   const clone = (v) => JSON.parse(JSON.stringify(v)),
     subs = [];
+  /* ca în claude.ai: un update se unește cu ce era, și înăuntrul obiectelor; listele se înlocuiesc întregi */
+  const whole = (v) => !!v && typeof v === "object" && !Array.isArray(v);
+  const merge = (was, now) => {
+    for (const [k, v] of Object.entries(now))
+      was[k] = whole(v) && whole(was[k]) ? merge(was[k], v) : v;
+    return was;
+  };
   window.__CALLS = [];
   window.__PROMPTS = [];
   window.__TURNS = [];
@@ -64,7 +71,7 @@
       update: async (v) => {
         write(path, v);
         if (!DB[c]?.[i]) throw { code: "not_found", message: "nu există" };
-        Object.assign(DB[c][i], clone(v));
+        merge(DB[c][i], clone(v));
         window.__WRITES.push("update " + path);
         fire(c);
       },
@@ -789,17 +796,17 @@
     /* trei variante; a doua aduce dinadins o cifră pe care n-a scris-o nimeni */
     if (p.startsWith("Scrii clipuri scurte, verticale")) {
       const hit = (p.match(/^- \[([a-z0-9-]+)\]/m) || [])[1],
-        one = (ideea, cadru, proba, text) => ({
+        one = (ideea, cadru, proba, text, pe_ecran = []) => ({
           ideea,
           lovituri: [hit, "lovitura-inventata"],
           cadru,
           proba,
-          ...(p.includes('"inceput":"…"')
-            ? { inceput: text, pana_la: 4, sfarsit: "Uite locul. E închis.", de_la: 1000 }
-            : { text }),
+          text,
+          pe_ecran,
         });
       return {
         om: "Cineva care trece prin parc toamna și crede că vântul rupe frunzele.",
+        oameni: ["o mamă în parc", "un șofer", "un elev", "o vecină bănuitoare", "un bunic"],
         tare: "Un pădurar mi-a arătat asta.",
         autor: { cadru: "O frunză căzută pe pământ.", proba: null },
         variante: [
@@ -808,6 +815,7 @@
             "O mână trage ușor de o frunză galbenă.",
             "Locul de unde a căzut frunza, închis.",
             "Tragi de o frunză galbenă și îți rămâne în mână. Zici că e vântul. Pomul i-a dat drumul, ca să-și păstreze apa.",
+            ["Toamna, în parc", "Costă 700 de lei"],
           ),
           one(
             "Un pom dă jos mii de frunze.",
@@ -825,12 +833,18 @@
         scos: ["Nimic din ce ai spus nu s-a pierdut."],
       };
     }
-    /* omul care alege orb o ia mereu pe cea mai lungă, oricare i-ar fi litera */
+    /* cei cinci o iau mereu pe cea mai lungă, oricare i-ar fi litera; unul singur crede altfel */
     if (p.startsWith("Ești omul de mai jos, nu un specialist")) {
       const [best, ...rest] = [
-        ...p.matchAll(/<varianta litera="(\w)">\n([^]*?)\n<\/varianta>/g),
-      ].sort((a, b) => b[2].length - a[2].length);
+          ...p.matchAll(/<varianta litera="(\w)">\n([^]*?)\n<\/varianta>/g),
+        ].sort((a, b) => b[2].length - a[2].length),
+        order = [best, ...rest].map((x) => x[1]);
       return {
+        cinci: [1, 2, 3, 4, 5].map((om) => ({
+          om,
+          ordine: (om === 4 ? [...order].reverse() : order).join(""),
+          fiindca: `Și eu trag de frunze, zice al ${om}-lea.`,
+        })),
         castiga: best[1],
         cat: "clar",
         oprit: "mâna care trage de frunză",
@@ -838,34 +852,42 @@
         fura: rest.slice(0, 1).map((x) => ({ litera: x[1], rand: x[2].split("\n").at(-1) })),
         moale: "la mijloc spune prea repede",
         ai_spune: "Pomul le dă jos singur.",
-        nu_cred: [{ litera: rest.at(-1)[1], ce: "sună a lecție" }],
+        nu_cred: [{ litera: rest.at(-1)[1], ce: "sună a lecție", cati: 3 }],
       };
     }
-    if (p.startsWith("Faci varianta de filmat a unui clip"))
+    /* ultima mână: un singur loc schimbat, rândul cu apa, și unul care n-are voie să intre */
+    if (p.startsWith("Faci varianta de filmat a unui clip")) {
+      const n = +(/TEXTUL ALES[^]*?^(\d+)\. [^\n]*apa/m.exec(p) || [])[1],
+        hit = (p.match(/^- ([a-z0-9-]+): /m) || [])[1];
       return {
-        ideea: "Pomul își lasă frunzele ca să țină apa.",
-        script: [
-          { s: "Știi de ce cade frunza?", din: [1], schimbat: false, de_ce: "" },
-          { s: "Pomul își păstrează apa.", din: [2, 3], schimbat: true, de_ce: "mai scurt" },
+        locuri: [
+          { de_la: n, pana_la: n, nou: "Pomul își păstrează apa.", de_ce: "mai scurt" },
+          { de_la: 2, pana_la: 2, nou: "Pică 9.000 de frunze pe zi.", de_ce: "o cifră" },
         ],
+        ideea: "Pomul își lasă frunzele ca să țină apa.",
         vazut: [
-          { la: "început", ce: "O mână trage ușor de o frunză galbenă." },
-          { la: "mijloc", ce: "Locul de unde a căzut, de aproape." },
+          {
+            la: "început",
+            ce: "O mână trage ușor de o frunză galbenă.",
+            scris: ["Toamna, în parc"],
+          },
+          { la: "mijloc", ce: "Locul de unde a căzut, de aproape.", scris: [] },
           { la: "altundeva", ce: "Un cadru fără loc." },
         ],
-        lovituri: [(p.match(/^- ([a-z0-9-]+): /m) || [])[1]],
+        lovituri: [hit],
         schimbari: ["Am strâns explicația."],
         lipsesc: ["Cum îl cheamă pe pădurar?"],
         cap: [
           {
             moment: "opreste",
             acum: "Aude o întrebare de la școală.",
-            nou: "La „Știi de ce” se uită după frunza lui.",
-            lovitura: (p.match(/^- ([a-z0-9-]+): /m) || [])[1],
+            nou: "La „Tragi de o frunză” se uită după frunza lui.",
+            lovitura: hit,
           },
           { moment: "ramane", acum: null, nou: "Îi rămâne pomul care strânge apă.", lovitura: "x" },
         ],
       };
+    }
     if (p.includes("editor de scripturi pentru clipuri"))
       return {
         advice: [

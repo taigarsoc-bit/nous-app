@@ -1,4 +1,4 @@
-// Varianta nouă a unui clip: cele trei variante, omul care alege orb și varianta de filmat. Textele sunt inventate.
+// Varianta nouă a unui clip: cele trei variante, cei cinci care aleg orb și ultima mână. Textele sunt inventate.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { fromPage } from "../construieste.mjs";
@@ -6,17 +6,17 @@ import { fromPage } from "../construieste.mjs";
 const P = fromPage([
   "S",
   "ARSENAL",
-  "CLIP_WHOLE",
   "G_JUDGE",
   "LOVESTE",
-  "amesteca",
   "checkScript",
   "clipBrought",
-  "clipItems",
+  "clipChose",
+  "clipKept",
+  "clipLeftOut",
   "clipMax",
   "clipOmul",
-  "clipOwn",
   "clipShow",
+  "clipVote",
   "failedParts",
   "judgePrompt",
   "mkCtx",
@@ -58,12 +58,11 @@ const SCENE =
   "Pui mâna pe priză și e caldă. Zici că a mers mult. Nu e normal. Vin și în satele din jur.";
 const PROOF = "Uite cum joacă firul ăsta în priză. De aici vine căldura, apoi se topește izolația.";
 const DOUBT = "Știi dacă priza de la boiler e rece? Pune mâna pe ea cât merge și afli.";
+const LAST = "Aici se topește izolația.";
+/* ultima mână: în varianta aleasă (PROOF) se schimbă doar a doua propoziție */
 const NEW = {
+  locuri: [{ de_la: 2, pana_la: 2, nou: LAST, de_ce: "mai scurt" }],
   ideea: "Priza caldă nu e normală.",
-  script: [
-    { s: "Pui mâna pe priză și e caldă.", din: [2], schimbat: true, de_ce: "e casa lui" },
-    { s: "În timp, izolația se topește.", din: [4], schimbat: false, de_ce: "" },
-  ],
   vazut: [{ la: "Început", ce: "Mâna pe priză." }],
   lovituri: [hit],
   schimbari: ["Fără salut."],
@@ -73,13 +72,14 @@ const NEW = {
 const JUDGED = {
   ...Object.fromEntries(P.G_JUDGE.map((k) => [k, { r: "DA", p: 1, de_ce: "x" }])),
   plus: [
-    { ce: "pui mâna pe priză", de_ce: "n-a spus-o" },
+    { ce: "se topește izolația", de_ce: "n-a spus-o" },
     { ce: "un rând care nu e în text", de_ce: "x" },
   ],
 };
-/* ce cere pagina, pe rând; un răspuns care e o eroare se aruncă */
+/* ce cere pagina, pe rând, și cu ce model; un răspuns care e o eroare se aruncă */
 function run(ctx, answers, rest) {
-  const asked = [];
+  const asked = [],
+    tiers = (run.tiers = []);
   const step = (p) =>
     p.startsWith("Scrii clipuri scurte")
       ? "variante"
@@ -89,27 +89,45 @@ function run(ctx, answers, rest) {
           ? "final"
           : "judecata";
   P.S.sample = {
-    json: async (p) => {
+    json: async (p, o) => {
       const k = step(p);
       asked.push(k);
+      tiers.push(o.modelTier);
       const a = answers[k] ?? (k === "judecata" ? JUDGED : k === "final" ? NEW : undefined);
-      const v = typeof a === "function" ? a(p) : a;
+      const v = typeof a === "function" ? a(p, o) : a;
       if (!v || v.code) throw v || { code: "upstream_error" };
       return v;
     },
   };
   return P.stepRewrite(ctx, rest).then(() => asked);
 }
-/* omul alege varianta care are vorbele astea, oriunde ar fi pusă */
+const shown = (p) =>
+  [...p.matchAll(/<varianta litera="(\w)">\n([^]*?)\n<\/varianta>/g)].map(([, lit, t]) => ({
+    lit,
+    t,
+  }));
+/* patru din cinci pun prima varianta care are vorbele astea, oriunde ar fi; al cincilea o pune ultima */
 const picks =
   (words, more = {}) =>
   (p) => {
-    const all = [...p.matchAll(/<varianta litera="(\w)">\n([^]*?)\n<\/varianta>/g)],
-      lit = (part) => all.find((x) => x[2].includes(part))?.[1];
-    return { castiga: lit(words), cat: "clar", oprit: "mâna pe priză", ...more };
+    const L = shown(p),
+      best = L.find((x) => x.t.includes(words)).lit,
+      rest = L.map((x) => x.lit).filter((l) => l !== best);
+    return {
+      cinci: [1, 2, 3, 4, 5].map((om) => ({
+        om,
+        ordine: (om === 5 ? [...rest, best] : [best, ...rest]).join(""),
+        fiindca: `Zice al ${om}-lea.`,
+      })),
+      castiga: best,
+      cat: "clar",
+      oprit: "mâna pe priză",
+      ...(typeof more === "function" ? more(best, rest) : more),
+    };
   };
 const three = {
   om: "Cineva care are boiler.",
+  oameni: ["un tată", "o elevă", "un șofer", "o vecină bănuitoare", "un bunic"],
   tare: "Priza caldă nu e normală.",
   scos: ["salutul"],
 };
@@ -118,21 +136,25 @@ const VARIANTS = { ...three, variante: [variant(SCENE), variant(PROOF), variant(
 describe("întrebarea pentru cele trei variante", () => {
   it("spune cine alege, ce lovește, ce nu are voie și forma", () => {
     const p = P.variantsPrompt(clip());
-    assert.match(p, /^Scrii clipuri scurte[^\n]*nu știe care e a cui alege/);
+    assert.match(p, /^Scrii clipuri scurte[^\n]*cinci oameni[^\n]*nu știu care e a cui aleg/);
     assert.ok(p.includes(P.LOVESTE) && p.includes(`[${hit}]`));
     assert.match(p, /LINIILE PESTE CARE NU TRECI/);
     assert.match(p, /CELE TREI PORNESC DIN LOCURI DIFERITE/);
     assert.match(p, new RegExp(`cel mult ${P.clipMax(29)} de cuvinte`));
-    assert.match(p, /"text":"…"/);
-    assert.doesNotMatch(p, /"inceput"|undefined|\[object|NaN/);
+    assert.match(p, /"oameni":\["…"[^\n]*"text":"…","pe_ecran":\["…"\]/);
+    assert.match(p, /LA PROBE, OAMENII AU DAT MAI DEPARTE\n- la salut/);
+    assert.doesNotMatch(p, /undefined|\[object|NaN/);
   });
-  it("la un text lung cere doar începutul și sfârșitul", () => {
-    const ctx = clip(LONG);
-    assert.ok(ctx.chk.total > P.CLIP_WHOLE);
-    const p = P.variantsPrompt(ctx);
-    assert.match(p, /începutul \(3–5 propoziții\) și sfârșitul \(2–4 propoziții\)/);
-    assert.match(p, /"inceput":"…","pana_la":4,"sfarsit":"…","de_la":23/);
-    assert.doesNotMatch(p, /"text":"…"/);
+  /* Cu doar începutul și sfârșitul schimbate, textele lungi pierdeau toate voturile în fața unei rescrieri simple. */
+  it("și un text lung primește variante întregi", () => {
+    const ctx = clip(LONG),
+      p = P.variantsPrompt(ctx);
+    assert.match(p, /"text":"…"/);
+    assert.ok(
+      p.includes(`cel mult ${Math.round(ctx.chk.total * 1.15)} de cuvinte. Când ține de o`),
+    );
+    assert.doesNotMatch(p, /"inceput"|"sfarsit"/);
+    assert.equal(P.clipMax(600), 450);
   });
   it("sfaturile sunt idei, iar unul fără dovadă nici nu ajunge acolo", () => {
     const ctx = clip();
@@ -155,7 +177,8 @@ describe("întrebarea pentru cele trei variante", () => {
     assert.match(say("opinie"), /omul o primește dacă o vede trăită[^\n]*nu cu o morală/);
     assert.match(say("umor"), /poanta stă la sfârșit/);
     assert.match(say("stire"), /ce s-a schimbat, unde și până când/);
-    assert.doesNotMatch(say("educativ"), /concluzia|poanta stă|E o știre/);
+    assert.match(say("explicativ local"), /povestea unui loc[^\n]*Cel mult un an se aude/);
+    assert.doesNotMatch(say("educativ"), /concluzia|poanta stă|E o știre|povestea unui loc/);
     // Un exemplu întreg, potrivit felului: la o poveste, unul fără nimic de vândut.
     assert.match(say("poveste"), /CUM SUNĂ[^\n]*\n„Tata n-a zis/);
     for (const kind of ["poveste", "opinie"])
@@ -236,6 +259,37 @@ describe("ce aduce o variantă în plus", () => {
     const alone = "„M-a ajutat enorm și îi mulțumesc din suflet!”";
     assert.match(P.clipBrought(school, alone, false).join(), /clienți sau păreri/);
   });
+  it("„cel mai ușor” și „hai să fie trei” nu sunt laude și cifre noi", () => {
+    const two = clip("Pe raft sunt două borcane. Zacusca se face toamna.").doc;
+    for (const text of ["Pe raft sunt două. Hai să fie trei.", "Atunci e cel mai ușor s-o faci."])
+      assert.deepEqual(P.clipBrought(two, text), [], text);
+    for (const [text, why] of [
+      ["Pe raft sunt trei borcane.", /cifra 3/],
+      ["Hai să fie cinci.", /cifra 5/],
+      ["E cel mai bun preț din piață.", /laudă/],
+    ])
+      assert.match(P.clipBrought(two, text).join("; "), why, text);
+  });
+  it("graba, stocul, garanția și „gratis” le știe doar autorul", () => {
+    for (const [text, why] of [
+      ["Doar azi vin la tine.", /„Doar azi/],
+      ["Au mai rămas doar câteva locuri.", /locuri/],
+      ["Verificarea e gratuită.", /gratuit/],
+    ])
+      assert.match(P.clipBrought(doc, text).join("; "), why, text);
+    // Cât ține un lucru nu e grabă, iar ce e gratuit la autor rămâne gratuit.
+    assert.doesNotMatch(P.clipBrought(doc, "Stai doar 20 de minute lângă ea.").join(), /doar 20/i);
+    const free = clip("Verificarea e gratuită. Vin și sâmbăta.").doc;
+    assert.deepEqual(P.clipBrought(free, "Mă uit la priză gratis."), []);
+  });
+  it("ce stă scris pe ecran trece prin aceeași căutare", () => {
+    const v = P.readVariant(
+      variant(SCENE, { pe_ecran: ["„Priză caldă”", "300 de prize schimbate", " "] }),
+      clip(),
+    );
+    assert.deepEqual([v.scris, v.no], [["Priză caldă"], undefined]);
+    assert.match(P.clipShow(v), /\nSE CITEȘTE PE ECRAN: Priză caldă$/);
+  });
   it("la o glumă, replicile sunt ale personajelor", () => {
     const line = "Clientul: „E urgent, îmi trebuie până diseară, pe toate!”";
     assert.deepEqual(P.clipBrought(clip(TEXT, { kind: "umor" }).doc, line), []);
@@ -243,62 +297,99 @@ describe("ce aduce o variantă în plus", () => {
   });
 });
 
-describe("textul lung, lucrat pe margini", () => {
-  const ctx = clip(LONG);
-  const edges = (more) =>
-    P.readVariant(
-      { ...variant(""), inceput: "Uite fântâna. Apa ei e rece.", sfarsit: "Bea și tu.", ...more },
-      ctx,
-    );
-  it("marginile nu mănâncă mijlocul", () => {
-    assert.deepEqual([edges({ pana_la: 3, de_la: 22 }).upto, edges({ de_la: 22 }).from], [3, 22]);
-    const wide = edges({ pana_la: 20, de_la: 2 });
-    assert.deepEqual([wide.upto, wide.from], [12, 13]);
-    assert.equal(edges({ sfarsit: null }), null);
+describe("cum se adună alegerile celor cinci", () => {
+  const L = [..."ABCD"].map((lit, at) => ({ lit, at, t: "" }));
+  const five = (...orders) =>
+    orders.map((ordine, i) => ({ om: i + 1, ordine, fiindca: `x${i + 1}` }));
+  const vote = (cinci, more) => P.clipVote({ castiga: "A", cat: "putin", cinci, ...more }, L);
+  it("câștigă cea pusă cel mai sus de toți, nu litera scrisă la urmă", () => {
+    const v = vote(five("BACD", "BCAD", "BADC", "BDAC", "ABCD"), {
+      moale: "despre A",
+      ai_spune: "despre A",
+      nu_cred: [{ litera: "B", ce: "sună a reclamă", cati: 3 }],
+    });
+    assert.deepEqual([v.castiga, v.cat], ["B", "clar"]);
+    assert.deepEqual(v.vote, { first: 4, of: 5, zis: ["x1", "x2", "x3", "x4"] });
+    // Ce i-a pierdut era spus despre litera lor, deci nu mai e despre cea aleasă.
+    assert.deepEqual([v.moale, v.ai_spune, v.nu_cred.length], ["", "", 1]);
   });
-  it("până vine varianta de filmat, mijlocul rămâne al autorului, cu numerele lui", () => {
-    const items = P.clipItems(ctx, edges({ pana_la: 3, de_la: 23 }));
-    assert.deepEqual(
-      items.slice(0, 2).map((x) => x.schimbat),
-      [true, true],
-    );
-    assert.deepEqual(
-      items.slice(2, -1).map((x) => x.din[0]),
-      Array.from({ length: 19 }, (_, i) => i + 4),
-    );
-    assert.ok(items.slice(2, -1).every((x) => !x.schimbat && x.s === ctx.chk.sents[x.din[0] - 1]));
-    assert.equal(items.at(-1).s, "Bea și tu.");
+  it("a doua la toți bate una iubită de doi și lăsată la urmă de trei", () => {
+    const v = vote(five("BACD", "BACD", "CADB", "DACB", "CADB"), { castiga: "B" });
+    assert.deepEqual([v.castiga, v.vote.first], ["A", 0]);
   });
-  it("omul vede la toate, și la autor, tot doar marginile", () => {
-    const own = P.clipShow(P.clipOwn(ctx, null));
-    assert.match(
-      own,
-      /^SE VEDE ÎNTÂI: cineva vorbește la cameră\nSE AUDE ÎNTÂI: Propoziția 1 [^\n]*\nSE AUDE APOI: Propoziția 3 [^\n]*\nSE AUDE LA SFÂRȘIT: Propoziția 22 /,
+  it("cea pusă prima de trei din cinci câștigă, chiar dacă ceilalți doi o lasă la urmă", () => {
+    const v = vote(five("BACD", "BACD", "BACD", "ACDB", "ACDB"), { castiga: "A" });
+    assert.deepEqual([v.castiga, v.cat, v.vote.first], ["B", "putin", 3]);
+  });
+  it("la egalitate rămâne litera spusă de ei", () => {
+    const even = five("ABCD", "BACD", "ABDC", "BADC");
+    assert.deepEqual(
+      ["A", "B"].map((castiga) => [vote(even, { castiga }).castiga, vote(even, { castiga }).cat]),
+      [
+        ["A", "egal"],
+        ["B", "egal"],
+      ],
     );
-    assert.doesNotMatch(own, /Propoziția 10 /);
-    assert.match(P.clipOmul(ctx, "", []), /doar începutul și sfârșitul/);
+  });
+  it("o ordine cu o literă care nu există sau neterminată nu se numără", () => {
+    const v = vote(five("BXCD", "BA", "bacd", "B, A, C, D", "ABCD"));
+    assert.deepEqual([v.castiga, v.vote.of], ["B", 3]);
+    // Sub trei ordine întregi rămâne ce au spus.
+    const few = vote(five("BXCD", "BA", "", "BACD", "BACD"));
+    assert.deepEqual([few.castiga, few.vote], ["A", undefined]);
+    for (const cinci of [undefined, null, "BACD", [null, 7]])
+      assert.equal(vote(cinci).castiga, "A");
+  });
+  it("ce nu crede unul singur e gustul lui, iar o glumă nu se scoate", () => {
+    const { nu_cred } = vote(five("ABCD", "ABCD", "ABCD"), {
+      nu_cred: [
+        { litera: "A", ce: "sună a lecție", cati: 1 },
+        { litera: "A", ce: "poanta cu bunicul e căutată", cati: 4 },
+        { litera: "A", ce: "sună a reclamă", cati: 2 },
+        { litera: "A", ce: "fără număr" },
+      ],
+    });
+    assert.deepEqual(
+      nu_cred.map((x) => x.ce),
+      ["sună a reclamă", "fără număr"],
+    );
   });
 });
 
 describe("omul alege orb, apoi se face varianta de filmat", () => {
-  it("drumul întreg: trei variante, alegerea, varianta de filmat, a doua citire", async () => {
+  it("drumul întreg: trei variante, alegerea, ultima mână, a doua citire", async () => {
     const ctx = clip();
     const answers = {
       variante: VARIANTS,
-      omul: picks("Uite cum joacă firul", {
-        vreau: { litera: "A", ce: "am vrut să verific" },
+      omul: picks("Uite cum joacă firul", (best, rest) => ({
+        vreau: { litera: best, ce: "am vrut să verific" },
         moale: "la mijloc e ca o lecție",
         ai_spune: "se topește",
-      }),
+        fura: [{ litera: rest[0], rand: "SE AUDE ÎNTÂI: un rând care nu e acolo" }],
+      })),
     };
     assert.deepEqual(await run(ctx, answers), ["variante", "omul", "final", "judecata"]);
+    // Scrisul și alegerea le face modelul cel mai bun; ultima mână și a doua citire, cel obișnuit.
+    assert.deepEqual(run.tiers, ["complex", "complex", "default", "default"]);
     const R = ctx.A.rewrite;
     assert.equal(ctx.A.state.rewrite.s, "ok");
     assert.deepEqual([R.omul.win, R.omul.how, R.omul.n], ["nou", "clar", 4]);
+    assert.deepEqual(
+      [R.omul.first, R.omul.of, R.omul.zis[1], R.omul.want, R.omul.wantFrom, R.omul.steal],
+      [4, 5, "Zice al 2-lea.", "am vrut să verific", "", []],
+    );
     assert.equal(R.base.t, PROOF);
     assert.deepEqual(
       R.alts.map((x) => x.t),
       [SCENE, DOUBT],
+    );
+    // Textul ales rămâne cuvânt cu cuvânt, în afară de locul schimbat.
+    assert.deepEqual(
+      R.items.map((x) => [x.s, x.din, x.de_ce]),
+      [
+        ["Uite cum joacă firul ăsta în priză.", [], ""],
+        [LAST, [4], "mai scurt"],
+      ],
     );
     assert.deepEqual([R.idea, R.hits, R.miss.length], [NEW.ideea, [hit], 1]);
     assert.deepEqual(R.vazut, [{ la: "început", ce: "Mâna pe priză." }]);
@@ -306,9 +397,29 @@ describe("omul alege orb, apoi se face varianta de filmat", () => {
     assert.deepEqual([R.changes, R.changed], [["Fără salut."], ["Fără salut."]]);
     assert.equal(R.strong, "Priza caldă nu e normală.");
     // A doua citire: rămâne doar ce chiar e în textul nou.
-    assert.deepEqual(R.plus, [{ t: "pui mâna pe priză", w: "n-a spus-o" }]);
-    assert.equal(R.due, undefined);
+    assert.deepEqual(R.plus, [{ t: "se topește izolația", w: "n-a spus-o" }]);
+    assert.equal(R.due, "");
     assert.deepEqual(P.failedParts(ctx.doc).includes("rewrite"), false);
+  });
+  it("cei cinci sunt cei scriși odată cu variantele; fără ei, unii obișnuiți", async () => {
+    const ask = async (oameni) => {
+      let said = "";
+      await run(clip(), {
+        variante: { ...VARIANTS, oameni },
+        omul: (p) => ((said = p), picks("Pui mâna")(p)),
+      });
+      return said;
+    };
+    assert.match(
+      await ask(three.oameni),
+      /acești cinci[^\n]*\n1\. un tată\n2\. o elevă\n3\. un șofer\n4\. o vecină bănuitoare\n5\. un bunic\n/,
+    );
+    for (const few of [["unul"], null])
+      assert.match(
+        await ask(few),
+        /\n1\. Cineva care are boiler\.\n2\. cineva care nu caută[^\n]*\n3\.[^\n]*\n4\.[^\n]*\n5\. cineva în vârstă/,
+      );
+    assert.match(await ask(null), /cheia "cinci"[^\n]*"ordine":"ABCD"/);
   });
   it("cine alege nu află care e a autorului", async () => {
     const ctx = clip();
@@ -325,46 +436,63 @@ describe("omul alege orb, apoi se face varianta de filmat", () => {
       said,
       /SE VEDE ÎNTÂI: Un electrician lângă tablou\.\nSE AUDE ÎNTÂI: Bună, prieteni! Priza caldă nu e normală\.\nSE AUDE APOI: Un fir/,
     );
-    assert.match(said, /Ești cel căruia îi vorbește clipul: Cineva care are boiler\./);
   });
-  it("varianta de filmat pornește de la cea aleasă și știe ce a zis omul", async () => {
+  it("ultima mână primește textul ales, numerotat, și ce a zis fiecare", async () => {
     const ctx = clip();
     let said = "";
     await run(ctx, {
       variante: VARIANTS,
-      omul: picks("Pui mâna", {
-        nu_cred: [{ litera: "A", ce: "sună a reclamă" }],
+      omul: picks("Pui mâna", (best, rest) => ({
+        nu_cred: [
+          { litera: best, ce: "sună a reclamă", cati: 3 },
+          { litera: rest[0], ce: "sună a școală", cati: 2 },
+        ],
         moale: "finalul",
-      }),
+      })),
       final: (p) => ((said = p), NEW),
     });
-    assert.ok(said.includes(`SE AUDE: ${SCENE}`));
-    assert.match(said, /a câștigat cea aleasă \(clar\); l-a oprit: mâna pe priză/);
-    assert.match(said, /Începi cu ce l-a oprit[^\n]*mergi în ordinea celei alese/);
-    assert.match(said, /nu trece doar în imagine[^]*îl citești cap-coadă/);
-    assert.match(said, /locul moale al câștigătoarei: finalul/);
-    assert.match(said, /Rândul cel mai tare al autorului rămâne[^\n]*„Priza caldă nu e normală\.”/);
-    assert.match(said, /scenă la prezent spune și ea despre ce e/);
-    assert.match(said, /"vazut"[^]*"cap"/);
-    assert.doesNotMatch(said, /undefined|\[object|\[de verificat/);
-  });
-  it("proba arătată într-o variantă pierdută poate intra în cea de filmat", async () => {
-    const ctx = clip();
-    const bare = variant(DOUBT, { proba: null });
-    let said = "";
-    const answers = {
-      variante: { ...three, variante: [bare, variant(PROOF), variant(SCENE, { proba: "null" })] },
-      omul: picks("Știi dacă"),
-      final: (p) => ((said = p), NEW),
-    };
-    await run(ctx, answers);
     assert.match(
       said,
-      /CE SE ARATĂ ÎN CELELALTE[^\n]*\n- Un fir care joacă în șurub\. Se aude: Uite cum joacă[^\n]*\n\nCUM LUCREZI/,
+      /TEXTUL ALES[^\n]*\n1\. Pui mâna pe priză și e caldă\.\n2\. Zici că a mers mult\.\n3\. Nu e normal\.\n4\. Vin/,
     );
-    // Textul autorului care a câștigat nu se umple cu probele altora.
-    await run(clip(), { ...answers, omul: picks("Bună, prieteni") });
-    assert.doesNotMatch(said, /CE SE ARATĂ ÎN CELELALTE/);
+    assert.match(said, /Nu-l scrii din nou: schimbi cel mult 3 locuri[^\n]*cuvânt cu cuvânt/);
+    assert.match(said, /a câștigat textul ales \(clar\); l-a oprit: mâna pe priză/);
+    assert.match(said, /locul moale al câștigătoarei: finalul/);
+    // Ce nu cred despre textul ales se spune despre el, nu ca despre altă variantă.
+    assert.match(said, /nu crede sau îl enervează, la textul ales: sună a reclamă/);
+    assert.match(
+      said,
+      /nu crede sau îl enervează, la (?:varianta „|textul autorului)[^\n]*a școală/,
+    );
+    assert.match(said, /CE NU ATINGI\n- Primul rând[^]*O glumă, o imagine sau o vorbă/);
+    assert.match(said, /Faptul din rândul cel mai tare al autorului: „Priza caldă nu e normală\.”/);
+    assert.match(said, /"vazut"[^]*"cap"/);
+    assert.doesNotMatch(said, /undefined|\[object|\[de verificat|Aici "acum" e mereu null/);
+  });
+  it("proba arătată într-o variantă pierdută poate intra în cea aleasă, dacă n-are", async () => {
+    let said = "";
+    const answers = (words) => ({
+      variante: {
+        ...three,
+        variante: [
+          variant(DOUBT, { proba: null }),
+          variant(PROOF),
+          variant(SCENE, { proba: "null" }),
+        ],
+      },
+      omul: picks(words),
+      final: (p) => ((said = p), NEW),
+    });
+    await run(clip(), answers("Știi dacă"));
+    assert.match(
+      said,
+      /doar din vorbe: o arăți, ca aici: Un fir care joacă în șurub\.\nCE NU ATINGI/,
+    );
+    // Cea care are proba ei și textul autorului care a câștigat nu se umplu cu ale altora.
+    for (const words of ["Uite cum joacă", "Bună, prieteni"]) {
+      await run(clip(), answers(words));
+      assert.doesNotMatch(said, /ca aici:/, words);
+    }
   });
   it("când câștigă textul autorului, rămâne al lui", async () => {
     const ctx = clip();
@@ -372,11 +500,20 @@ describe("omul alege orb, apoi se face varianta de filmat", () => {
     await run(ctx, {
       variante: VARIANTS,
       omul: picks("Bună, prieteni"),
-      final: (p) => ((said = p), NEW),
+      final: (p) => (
+        (said = p),
+        { ...NEW, locuri: [{ de_la: 1, pana_la: 1, nou: "", de_ce: "fără salut" }] }
+      ),
     });
-    assert.match(said, /CEA ALEASĂ e chiar textul autorului[^\n]*Îl lași cum e/);
-    assert.deepEqual([ctx.A.rewrite.omul.win, ctx.A.rewrite.base], ["autor", null]);
-    assert.equal(ctx.A.rewrite.alts.length, 3);
+    assert.match(said, /E chiar textul autorului, deci rămâne al lui\. [^\n]*cel mult 5 locuri/);
+    assert.match(said, /Aici "acum" e mereu null/);
+    const R = ctx.A.rewrite;
+    assert.deepEqual([R.omul.win, R.base, R.alts.length], ["autor", null, 3]);
+    assert.deepEqual(
+      R.items.map((x) => x.s),
+      ctx.chk.sents.slice(1),
+    );
+    assert.ok(R.items.every((x) => !x.schimbat));
   });
   it("o variantă cu lucruri inventate nu ajunge la alegere", async () => {
     const ctx = clip();
@@ -397,7 +534,63 @@ describe("omul alege orb, apoi se face varianta de filmat", () => {
       "final",
       "judecata",
     ]);
-    assert.deepEqual([ctx.A.state.rewrite.s, ctx.A.rewrite.omul], ["ok", undefined]);
+    assert.deepEqual([ctx.A.state.rewrite.s, ctx.A.rewrite.omul], ["ok", null]);
+  });
+});
+
+/* Rescris întreg la sfârșit, textul ales pierdea în fața lui însuși; acum se schimbă doar câteva locuri. */
+describe("ultima mână schimbă puțin", () => {
+  const long = `${SCENE} Un fir joacă în șurub. De aici vine căldura. În timp, izolația se topește.`;
+  const last = async (locuri, words = "Pui mâna") => {
+    const ctx = clip();
+    await run(ctx, {
+      variante: { ...three, variante: [variant(long), variant(PROOF), variant(DOUBT)] },
+      omul: picks(words),
+      final: { ...NEW, locuri },
+    });
+    return ctx.A.rewrite.items.map((x) => x.s);
+  };
+  const S = P.checkScript(long).sents,
+    at = (de_la, pana_la, nou) => ({ de_la, pana_la, nou, de_ce: "" });
+  it("schimbă, taie și lasă restul la locul lui", async () => {
+    assert.deepEqual(await last([at(5, 6, "Firul joacă și se încinge."), at(2, 2, "")]), [
+      S[0],
+      S[2],
+      S[3],
+      "Firul joacă și se încinge.",
+      S[6],
+    ]);
+  });
+  it("nu atinge primul rând ales și nu scrie jumătate de text din nou", async () => {
+    for (const [why, bad] of [
+      ["primul rând", at(1, 1, "Bună, prieteni!")],
+      ["jumătate de text", at(2, 6, "Alt text.")],
+      ["o propoziție care nu există", at(8, 9, "Alt text.")],
+      ["de-a-ndoaselea", at(4, 3, "Alt text.")],
+      ["fără număr", at("x", null, "Alt text.")],
+      ["o cifră nouă", at(3, 3, "Am schimbat 300 de prize.")],
+    ])
+      assert.deepEqual(await last([bad]), S, why);
+    for (const none of [[], [null, 7], "x"]) assert.deepEqual(await last(none), S);
+  });
+  it("din două schimbări puse una peste alta rămâne prima, iar a patra nu mai intră", async () => {
+    const [a, b, c, d] = ["E fierbinte.", "Miroase.", "Sfârâie.", "Se strică."];
+    assert.deepEqual(await last([at(2, 3, a), at(3, 4, b)]), [S[0], a, ...S.slice(3)]);
+    assert.deepEqual(await last([at(2, 2, a), at(3, 3, b), at(4, 4, c), at(5, 5, d)]), [
+      S[0],
+      a,
+      b,
+      c,
+      ...S.slice(4),
+    ]);
+  });
+  it("la textul autorului se poate schimba și primul rând", async () => {
+    const own = P.checkScript(TEXT).sents;
+    assert.deepEqual(await last([at(1, 2, "Priza e caldă? Nu e normal.")], "Bună, prieteni"), [
+      "Priza e caldă?",
+      "Nu e normal.",
+      ...own.slice(2),
+    ]);
   });
 });
 
@@ -412,7 +605,7 @@ describe("ce lipsește se cere din nou, fără restul", () => {
     ]);
     const R = ctx.A.rewrite;
     assert.equal(R.items.map((x) => x.s).join(" "), SCENE);
-    assert.deepEqual([R.due, R.omul, R.cap], ["omul", undefined, []]);
+    assert.deepEqual([R.due, R.omul, R.cap], ["omul", null, []]);
     assert.match(ctx.A.state.rewrite.m, /mai lipsește alegerea și varianta de filmat/);
     assert.ok(P.failedParts(ctx.doc).includes("rewrite"));
     assert.deepEqual(await run(ctx, { omul: picks("Uite cum joacă") }, true), [
@@ -420,7 +613,7 @@ describe("ce lipsește se cere din nou, fără restul", () => {
       "final",
       "judecata",
     ]);
-    assert.deepEqual([ctx.A.state.rewrite.s, ctx.A.rewrite.due], ["ok", undefined]);
+    assert.deepEqual([ctx.A.state.rewrite.s, ctx.A.rewrite.due], ["ok", ""]);
     assert.equal(ctx.A.rewrite.base.t, PROOF);
     assert.deepEqual(
       ctx.A.rewrite.alts.map((x) => x.t),
@@ -433,7 +626,7 @@ describe("ce lipsește se cere din nou, fără restul", () => {
     assert.equal(ctx.A.rewrite.items.map((x) => x.s).join(" "), DOUBT);
     assert.equal(ctx.A.rewrite.due, "final");
     assert.deepEqual(await run(ctx, {}, true), ["final", "judecata"]);
-    assert.equal(ctx.A.rewrite.items[0].s, "Pui mâna pe priză și e caldă.");
+    assert.equal(ctx.A.rewrite.items[1].s, LAST);
   });
   it("dacă a câștigat textul autorului, rămâne el, neatins", async () => {
     const ctx = clip();
@@ -447,14 +640,58 @@ describe("ce lipsește se cere din nou, fără restul", () => {
     );
     assert.match(ctx.A.state.rewrite.m, /^a ieșit înainte textul tău/);
   });
-  it("la limită se oprește și păstrează ce are", async () => {
+  it("la limita modelului cel mai bun întreabă o dată pe cel obișnuit și merge mai departe", async () => {
+    const ctx = clip(),
+      limit = (v) => (p, o) => {
+        if (o.modelTier === "complex") throw { code: "rate_limited" };
+        return typeof v === "function" ? v(p) : v;
+      };
+    assert.deepEqual(
+      await run(ctx, { variante: limit(VARIANTS), omul: limit(picks("Știi dacă")) }),
+      ["variante", "variante", "omul", "omul", "final", "judecata"],
+    );
+    assert.deepEqual(run.tiers.slice(0, 4), ["complex", "default", "complex", "default"]);
+    assert.deepEqual([ctx.A.state.rewrite.s, ctx.rl], ["ok", undefined]);
+  });
+  it("la limita amândurora se oprește și păstrează ce are", async () => {
     const ctx = clip();
     assert.deepEqual(await run(ctx, { variante: VARIANTS, omul: { code: "rate_limited" } }), [
       "variante",
       "omul",
+      "omul",
     ]);
     assert.equal(ctx.A.rewrite.items.map((x) => x.s).join(" "), SCENE);
     assert.equal(ctx.rl, "rate_limited");
+  });
+  /* Baza de date unește ce e nou cu ce era: un câmp șters în pagină rămâne acolo cel vechi. */
+  it("după reluare, salvat peste ce era, nu mai rămâne nimic din prima încercare", async () => {
+    const plain = (v) => JSON.parse(JSON.stringify(v)),
+      whole = (v) => !!v && typeof v === "object" && !Array.isArray(v),
+      merge = (was, now) => {
+        const all = { ...was };
+        for (const [k, v] of Object.entries(now))
+          all[k] = whole(v) && whole(was[k]) ? merge(was[k], v) : v;
+        return all;
+      };
+    const ctx = clip();
+    let base = {};
+    const save = () => (base = merge(base, plain(ctx.doc)));
+    await run(ctx, {
+      variante: VARIANTS,
+      omul: picks("Uite cum joacă", (best) => ({ vreau: { litera: best, ce: "să verific" } })),
+      final: down,
+    });
+    save();
+    assert.ok(P.failedParts(base).includes("rewrite"));
+    await run(ctx, {}, true);
+    save();
+    assert.ok(!P.failedParts(base).includes("rewrite"));
+    assert.deepEqual(base.analysis.rewrite, plain(ctx.A.rewrite));
+    // Și la o analiză luată de la capăt, în care câștigă textul autorului.
+    await run(ctx, { variante: VARIANTS, omul: picks("Bună, prieteni"), judecata: down });
+    save();
+    assert.deepEqual(base.analysis.rewrite, plain(ctx.A.rewrite));
+    assert.deepEqual([base.analysis.rewrite.base, base.analysis.rewrite.plus], [null, null]);
   });
   it("un răspuns scris de două ori: contează ultimul, întreg", async () => {
     const said = (...answers) => ({
@@ -467,12 +704,12 @@ describe("ce lipsește se cere din nou, fără restul", () => {
       omul: picks("Știi dacă"),
       final: said(NEW),
     });
-    assert.deepEqual([ctx.A.state.rewrite.s, ctx.A.rewrite.due], ["ok", undefined]);
+    assert.deepEqual([ctx.A.state.rewrite.s, ctx.A.rewrite.due], ["ok", ""]);
     assert.deepEqual([ctx.A.rewrite.omul.n, ctx.A.rewrite.alts.length], [4, 2]);
   });
-  it("o variantă de filmat tăiată la mijloc nu trece drept întreagă", async () => {
+  it("o ultimă mână tăiată la mijloc nu trece drept întreagă", async () => {
     const ctx = clip(),
-      cut = JSON.stringify(NEW).replace(/,"schimbat":false.*$/, "");
+      cut = JSON.stringify(NEW).replace(/,"vazut".*$/, "");
     await run(ctx, {
       variante: VARIANTS,
       omul: picks("Știi dacă"),
@@ -480,6 +717,31 @@ describe("ce lipsește se cere din nou, fără restul", () => {
     });
     assert.equal(ctx.A.rewrite.due, "final");
     assert.equal(ctx.A.rewrite.items.map((x) => x.s).join(" "), DOUBT);
+  });
+  it("cinci voturi stricate nu opresc nimic, iar o literă care nu există se cere din nou", async () => {
+    const bad = (castiga) => ({
+      cinci: "B, A",
+      castiga,
+      cat: 7,
+      oprit: null,
+      fura: "x",
+      nu_cred: {},
+    });
+    let lit = "";
+    const ctx = clip();
+    await run(ctx, {
+      variante: VARIANTS,
+      omul: (p) => bad((lit = shown(p).find((x) => x.t.includes("Știi dacă")).lit)),
+    });
+    assert.ok(lit);
+    assert.deepEqual(
+      [ctx.A.rewrite.base.t, ctx.A.rewrite.omul.of, ctx.A.rewrite.omul.how, ctx.A.rewrite.due],
+      [DOUBT, 0, "puțin", ""],
+    );
+    const lost = clip();
+    await run(lost, { variante: VARIANTS, omul: bad("Z") });
+    assert.deepEqual([lost.A.rewrite.due, lost.A.rewrite.omul], ["omul", null]);
+    assert.match(lost.A.state.rewrite.m, /\(n-au ales nimic\)/);
   });
   it("fără variante nu se pierde ce era înainte", async () => {
     const ctx = clip();
@@ -490,31 +752,125 @@ describe("ce lipsește se cere din nou, fără restul", () => {
   });
 });
 
-describe("ce se citește din varianta de filmat", () => {
-  it("un rând dat drept neschimbat, dar care nu e la autor, tot schimbat se arată", () => {
-    const R = P.readFinal(
+describe("ce se citește din ultima mână", () => {
+  const base = {
+    t: SCENE,
+    idea: "x",
+    hits: [],
+    cadru: "O priză.",
+    proba: "Un fir.",
+    scris: ["Caldă"],
+  };
+  it("fără cadrele ei rămân cele ale variantei alese, cu ce scrie pe ecran", () => {
+    const R = P.readFinal({ locuri: [] }, clip(), { base });
+    assert.deepEqual([R.idea, R.items.length], ["x", 4]);
+    assert.deepEqual(R.vazut, [
+      { la: "început", ce: "O priză." },
+      { la: "mijloc", ce: "Un fir." },
+      { la: "sfârșit", ce: "Tu, la cameră. Pe ecran: „Caldă”" },
+    ]);
+  });
+  it("ce scrie pe ecran stă lângă cadrul lui, iar o cifră inventată nu se scrie", () => {
+    const { vazut } = P.readFinal(
       {
-        script: [
-          { s: "Altă propoziție.", schimbat: false },
-          { s: TEXT.split(". ")[1], schimbat: false },
+        locuri: [],
+        vazut: [
+          {
+            la: "SFÂRȘIT",
+            ce: "Tu, lângă tablou.",
+            scris: ["Vin și în satele din jur", "700 de lei"],
+          },
+          { la: "altundeva", ce: "Un cadru fără loc." },
+          { la: "mijloc", ce: " " },
         ],
       },
       clip(),
-      { base: { idea: "x", hits: [], cadru: "O priză.", proba: "Un fir." } },
+      { base },
     );
-    assert.deepEqual(
-      R.items.map((x) => x.schimbat),
-      [true, false],
-    );
-    assert.deepEqual([R.idea, R.vazut.map((x) => x.la)], ["x", ["început", "mijloc"]]);
+    assert.deepEqual(vazut, [
+      { la: "sfârșit", ce: "Tu, lângă tablou. Pe ecran: „Vin și în satele din jur”" },
+    ]);
   });
-  it("un răspuns fără text nu e o variantă", () => {
-    for (const v of [null, {}, { script: [] }, { script: [{ s: " " }] }])
-      assert.equal(P.readFinal(v, clip(), {}), null);
+  it("un răspuns fără schimbări și fără idee nu e o variantă", () => {
+    for (const v of [null, {}, { script: [] }, { locuri: "x", ideea: " " }])
+      assert.equal(P.readFinal(v, clip(), { base }), null);
   });
   it("a doua citire primește și textul autorului, ca să vadă ce e în plus", () => {
     const ctx = clip();
     assert.match(P.judgePrompt(ctx, ctx.chk.sents), /TEXTUL AUTORULUI:\n- Bună, prieteni!/);
     assert.doesNotMatch(P.judgePrompt(ctx), /TEXTUL AUTORULUI|"plus"/);
+  });
+});
+
+describe("ce află omul despre alegere", () => {
+  const said = (o, more = {}) =>
+    P.clipChose(
+      {
+        omul: { win: "nou", n: 4, of: 5, first: 4, stop: "mâna pe priză", zis: [], ...o },
+        ...more,
+      },
+      "Apoi am schimbat doar câteva locuri.",
+    );
+  it("câți au ales-o, cu numărul lor adevărat", () => {
+    assert.equal(
+      said({ zis: ["Și la mine e caldă.", "O încerc diseară", "x"] }),
+      "<p>Cinci oameni închipuiți de AI au citit patru variante, fără să știe care e a ta. Patru au ales-o pe asta. I-a oprit: „mâna pe priză”. Doi dintre ei au zis: „Și la mine e caldă” și „O încerc diseară”. Apoi am schimbat doar câteva locuri.</p>",
+    );
+    assert.match(said({ first: 5, win: "autor" }), /Toți au ales-o pe a ta\./);
+    assert.match(
+      said({ of: 3, first: 2, n: 3 }),
+      /^<p>Trei oameni[^.]*trei variante[^.]*\. Doi au ales-o/,
+    );
+    // Sub jumătate nu se laudă cu voturi: a ieșit prima fiindcă a stat bine la toți.
+    for (const first of [0, 1, 2])
+      assert.match(
+        said({ first }),
+        /Gusturile s-au împărțit, dar pe total asta a stat cel mai bine\./,
+      );
+  });
+  it("fără voturi numărate nu spune un număr", () => {
+    assert.match(said({ of: 0, first: 0 }), /^<p>Câțiva oameni[^.]*\. Au ales-o pe asta\. I-a/);
+    assert.equal(P.clipChose({ omul: null }, "x"), "");
+  });
+  it("dacă toate variantele aduceau ceva străin, spune de ce s-a lucrat pe textul lui", () => {
+    const R = {
+      omul: null,
+      base: null,
+      due: "",
+      out: ["cifra 300", "cifra 300; un nume nou: „Ion”"],
+    };
+    assert.equal(
+      P.clipChose(R, "A rămas cuvânt cu cuvânt."),
+      "<p>Variantele scrise de la zero spuneau lucruri care nu sunt la tine (cifra 300; un nume nou: „Ion”), deci n-au intrat. Am lucrat direct pe textul tău. A rămas cuvânt cu cuvânt.</p>",
+    );
+    assert.equal(P.clipChose({ ...R, base: {} }, "x"), "");
+  });
+  it("ce s-a umblat la textul lui, când el a rămas", () => {
+    const script = ["Unu.", "Doi.", "Trei."],
+      row = (n, schimbat = false) => ({ din: [n], schimbat });
+    for (const [it, want] of [
+      [[row(1), row(2), row(3)], /^A rămas cuvânt cu cuvânt\.$/],
+      [[row(2), row(3)], /^Am scos câteva rânduri; restul/],
+      [[row(1, true), row(2), row(3)], /^Am schimbat ce e marcat; restul/],
+      [[row(2, true), row(3)], /^Am schimbat ce e marcat și am scos câteva rânduri; restul/],
+    ])
+      assert.match(P.clipKept({ script }, it), want);
+  });
+  it("ce a rămas pe dinafară din textul autorului se vede, fără salut și cereri de like", () => {
+    const script = [
+      "Bună, prieteni, bine v-am găsit pe toți aici!",
+      "Priza caldă se vede după plasticul îngălbenit de lângă ștecher.",
+      "Verific și siguranțele din tabloul vechi de pe hol.",
+      "Dați like și distribuiți clipul la toți prietenii voștri!",
+      "Vin sâmbăta, între opt și două, în satele din jur.",
+    ];
+    assert.deepEqual(
+      P.clipLeftOut(
+        { script },
+        [{ s: "x", din: [2] }],
+        [{ la: "sfârșit", ce: "Tu. Pe ecran: „Sâmbăta, între opt și două, în satele din jur”" }],
+      ),
+      [script[2]],
+    );
   });
 });
