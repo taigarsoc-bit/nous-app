@@ -11,6 +11,10 @@ const CLIP_TIER = { variante: "complex", omul: "complex" };
 /* cu cel mult 15% mai lung; un text de câteva rânduri are nevoie de loc pentru scenă și pentru probă */
 const clipMax = (n) => Math.min(450, Math.max(Math.round(n * 1.15), n + 25));
 const clipSents = (t) => checkScript(t).sents;
+/* pus între ghilimele; cele dinăuntru devin « », ca să se vadă unde se închid */
+const clipSay = (t) => `„${t.replace(/[.\s]+$/, "").replace(/[„"]([^„”"]*)[”"]/g, "«$1»")}”`;
+/* o scenetă scrisă cu liniuțe: fiecare replică stă pe rândul ei */
+const CLIP_DASH = /^\s*[—–-]\s+/;
 const clipList = (v, k, size) =>
   (Array.isArray(v) ? v : [])
     .filter(txtOf)
@@ -83,7 +87,7 @@ const CLIP_KIND = {
   "explicativ judet": CLIP_PLACE,
   umor: "E o glumă: poanta stă la sfârșit și n-o trădează nici primul rând, nici primul cadru. Replicile rămân replici, scurte, una câte una; nu le povestești și nu le explici. La final nu ceri nimic.",
   stire:
-    "E o știre: ce s-a schimbat, unde și până când se aud în primele trei propoziții, apoi ce face omul. De unde știi spui o dată.",
+    "E o știre: ce s-a schimbat, unde și până când se aud în primele trei propoziții, apoi ce face omul. Dacă știrea e chiar un program sau o regulă nouă, se aude și ea, nu doar se citește: în ordinea în care se întâmplă, câte un lucru în fiecare propoziție. Ultimul rând o strânge în câteva vorbe de scris pe frigider („Dus, de la peronul doi. Întors, din autogară.”); aici e voie să repeți, iar o glumă ar strica. De unde știi spui o dată.",
   poveste:
     "E o poveste trăită: omul trage singur concluzia. Prima propoziție e deja în ea: nu un sfat, nu o întrebare de ghicit („câte crezi că…?”). Ce surprinde vine la locul lui, nu din prima. Ce a văzut, a făcut și a simțit cineva în ea rămâne cum scrie la autor: nu adaugi nimic din capul tău și nu explici de ce a făcut cineva un gest. Se termină cu o clipă, cu un lucru sau cu o vorbă din ea, nu cu o morală, cu un sfat sau cu „încearcă și tu”, chiar dacă autorul are așa ceva. Doar dacă autorul vinde ceva, ultimul rând e locul unde e găsit.",
   opinie:
@@ -94,7 +98,7 @@ const CLIP_KIND = {
 const CLIP_START = {
   educativ: `1. Din mijlocul întâmplării. Dacă autorul are una adevărată („am căutat șase ore un om”), pornești din clipa ei cea mai încordată și sfatul iese din ea; din mai multe, o iei pe cea în care cineva simte ceva. Dacă n-are, clipa e a celui care privește: la prezent, cu mâna pe lucrul despre care vorbești.
 2. Din probă: ții ceva în mână sau faci ceva în fața lui înainte să spui de ce. Explicația vine din ce vede.
-3. Din ce crede el greșit sau dintr-o întrebare despre el la care își dă seama că nu știe răspunsul. Nu-l iei la rost („iar ai uitat?”) și nu suni a sfătuitor („cum faci ca…?”).`,
+3. Din ce crede el greșit sau dintr-o întrebare despre el la care își dă seama că nu știe răspunsul. Dacă autorul vinde mai scump decât alții și spune și de ce, poți porni chiar din cele două prețuri: „La mine e 30. Dincolo e 20. Stai să-ți arăt de ce.” Nu-l iei la rost („iar ai uitat?”) și nu suni a sfătuitor („cum faci ca…?”).`,
   poveste: `1. Din mijlocul întâmplării: clipa ei cea mai încordată, la prezent.
 2. Din ce a rămas: un lucru, un semn sau un obicei pe care îl poți arăta azi. Povestea vine din el.
 3. De la primul lucru neobișnuit pe care l-ai văzut atunci, spus simplu, fără încălzire. Ce surprinde ții pentru locul lui.`,
@@ -405,7 +409,8 @@ const clipLook = (v) => ({
 /* ce scrie pe ecran; un rând care aduce ceva nou nu se pune */
 const clipSigns = (ctx, v) =>
   clipList(v, 6, 90)
-    .map((t) => t.replace(/^[„"]|[”"]$/g, ""))
+    /* cele din jurul întregului rând; „După somn” înseamnă după somn le păstrează pe ale lui */
+    .map((t) => t.replace(/^[„"]([^„”"]*)[”"]$/, "$1"))
     .filter((t) => !clipBrought(ctx.doc, t).length);
 /* o variantă, așa cum se păstrează; no = ce a adus în plus, deci nu intră la alegere */
 function readVariant(v, ctx) {
@@ -449,14 +454,17 @@ function clipItems(ctx, x) {
   const S = ctx.chk.sents,
     was = new Set(S.map((s) => adFlat(s).trim())),
     row = (s, din) => ({ s, din, schimbat: !was.has(adFlat(s).trim()), de_ce: "" });
-  return x ? clipSents(x.t).map((s) => row(s, clipFrom(s, S))) : S.map((s, i) => row(s, [i + 1]));
+  if (!x) return S.map((s, i) => row(s, [i + 1]));
+  /* împărțirea în propoziții ia liniuța primei replici drept semn de listă */
+  const dash = CLIP_DASH.test(x.t) ? "— " : "";
+  return clipSents(x.t).map((s, i) => row(i ? s : dash + s, clipFrom(s, S)));
 }
 const CLIP_AT = { inceput: "început", mijloc: "mijloc", sfarsit: "sfârșit" };
 /* un cadru, cu ce scrie pe el; toate într-un singur rând, ca să-l citească la fel și fișa scurtă */
 const clipFrame = (la, ce, scris = []) => ({
   la,
   ce: scris.length
-    ? `${ce.replace(/[.\s]+$/, "")}. Pe ecran: ${scris.map((t) => `„${t}”`).join(" · ")}`
+    ? `${ce.replace(/[.\s]+$/, "")}. Pe ecran: ${scris.map(clipSay).join(" · ")}`
     : ce,
 });
 const clipSeen = (ctx, v) =>
@@ -751,7 +759,7 @@ async function stepRewrite(ctx, rest = false) {
 /* Vorbele cuiva, între ghilimele dacă nu le au deja; o descriere care le are înăuntru curge mai departe din frază. Ce mai zice
    omul după ele („Exact așa fac și eu.”) nu mai e despre ce l-a oprit. */
 function clipQuote(t) {
-  if (!/[„”"]/.test(t)) return `„${t.replace(/[.\s]+$/, "")}”.`;
+  if (!/[„”"]/.test(t)) return `${clipSay(t)}.`;
   const s = /^[„"]/.test(t) ? t : lowFirst(t);
   let open = 0;
   for (const m of s.matchAll(/„|”[.!?]?(\s+\p{Lu})?/gu)) {
@@ -781,7 +789,7 @@ function clipChose(R, kept) {
         ? `${o.first === o.of ? "Toți" : hUp(CLIP_COUNT[o.first])} au ales-o pe ${it}.`
         : `Gusturile s-au împărțit, dar pe total ${it} a stat cel mai bine.`,
     said = (o.zis || []).filter(txtOf).slice(0, 2);
-  return `<p>${who} oameni închipuiți de AI au citit ${esc(CLIP_COUNT_F[o.n] || o.n)} variante, fără să știe care e a ta. ${pick}${o.stop ? ` I-a oprit: ${esc(clipQuote(o.stop))}` : ""}${said.length ? ` ${said.length > 1 ? "Doi dintre ei au zis" : "Unul a zis"}: ${said.map((t) => esc(`„${t.replace(/[.\s]+$/, "")}”`)).join(" și ")}.` : ""}${R.due ? "" : ` ${kept}`}</p>`;
+  return `<p>${who} oameni închipuiți de AI au citit ${esc(CLIP_COUNT_F[o.n] || o.n)} variante, fără să știe care e a ta. ${pick}${o.stop ? ` I-a oprit: ${esc(clipQuote(o.stop))}` : ""}${said.length ? ` ${said.length > 1 ? "Doi dintre ei au zis" : "Unul a zis"}: ${said.map((t) => esc(clipSay(t))).join(" și ")}.` : ""}${R.due ? "" : ` ${kept}`}</p>`;
 }
 /* ce s-a umblat la textul autorului, când el a rămas */
 function clipKept(doc, it) {
@@ -797,11 +805,14 @@ function clipKept(doc, it) {
 /* ce se întâmplă în capul lui, moment cu moment; legea vine din atlas, după lovitură */
 function clipCap(R) {
   const mine = R.omul?.win === "autor",
-    rows = (Array.isArray(R.cap) ? R.cap : []).filter((x) => isObj(x) && ARS_MOM[x.m]);
+    rows = (Array.isArray(R.cap) ? R.cap : []).filter((x) => isObj(x) && ARS_MOM[x.m]),
+    told = new Set();
   if (!rows.length) return "";
   return `<h4>Ce se întâmplă în capul lui</h4>${rows
     .map((x) => {
-      const e = hitLaw(x.hit);
+      /* aceeași lege, spusă a doua oară, nu mai lămurește nimic */
+      const law = hitLaw(x.hit),
+        e = law && !told.has(law.id) && told.add(law.id) ? law : null;
       return `<div class="adv"><b>${esc(hUp(ARS_MOM[x.m].toLowerCase()))}</b>${x.old && !mine ? `<div class="small">Cu textul tău: ${esc(lowFirst(x.old))}</div>` : ""}<div>${mine ? esc(hUp(x.now)) : `Cu varianta nouă: ${esc(lowFirst(x.now))}`}</div>${e ? `<div class="small">Legea „<a href="#lege-${esc(e.id)}">${esc(e.title)}</a>”, ${esc(hStWord(e.st))}</div>` : ""}</div>`;
     })
     .join("")}`;
@@ -813,7 +824,7 @@ function clipPlus(R, added, marked) {
   const plus = clipMore(R);
   return [
     plus.length
-      ? `<p class="small"><b>N-ai scris asta, deci confirmă tu:</b> ${plus.map((x) => esc(`„${x.t.replace(/[.\s]+$/, "")}”`)).join(" · ")}. ${marked ? "E marcat și în text. " : ""}Dacă la tine nu e așa, scoate.</p>`
+      ? `<p class="small"><b>N-ai scris asta, deci confirmă tu:</b> ${plus.map((x) => esc(clipSay(x.t))).join(" · ")}. ${marked ? "E marcat și în text. " : ""}Dacă la tine nu e așa, scoate.</p>`
       : "",
     added.size
       ? `<p class="small"><b>${added.size === 1 ? "O propoziție aduce" : `${added.size} ${de(added.size)}propoziții aduc`} ceva ce nu era în textul tău:</b> caută „De verificat” în lista „Propoziție cu propoziție”.</p>`
@@ -853,7 +864,7 @@ function clipOthers(R, text) {
   if (!L.length) return "";
   return `<details><summary>Celelalte variante (${L.length})</summary>${L.map(
     (x) =>
-      `<div class="adv"><b>${esc(x.idea || "Altă variantă")}</b>${x.was ? '<div class="small">Cea aleasă, cum era înainte de ultima mână.</div>' : ""}<p>${esc(x.t)}</p>${see(x) ? `<div class="small">${esc(see(x))}</div>` : ""}</div>`,
+      `<div class="adv"><b>${esc(x.idea || "Altă variantă")}</b>${x.was ? '<div class="small">Cea aleasă, cum era înainte de ultima mână.</div>' : ""}<p>${CLIP_DASH.test(x.t) ? esc(x.t).replace(/\s+(?=[—–-]\s)/g, "<br>") : esc(x.t)}</p>${see(x) ? `<div class="small">${esc(see(x))}</div>` : ""}</div>`,
   ).join(
     "",
   )}<p class="small">Una care spune altă idee poate fi alt clip. Astea n-au trecut prin a doua citire: dacă folosești una, vezi să fie totul adevărat la tine.</p>${R.out?.length ? `<p class="small">${R.out.length === 1 ? "O variantă n-a intrat" : `${R.out.length} variante n-au intrat`} la alegere: aducea${R.out.length === 1 ? "" : "u"} ${esc(clipWhy(R))}.</p>` : ""}</details>`;
@@ -892,7 +903,7 @@ function secRewrite(doc, live) {
         ? `<p>Ideea: <b>${esc(R.idea)}</b></p>`
         : ""
   }
- <div class="newscript">${it.map((x) => (mark(x) ? `<mark>${esc(x.s)}</mark>` : esc(x.s))).join(" ")}</div>
+ <div class="newscript">${it.map((x, i) => `${i ? (CLIP_DASH.test(x.s) ? "<br>" : " ") : ""}${mark(x) ? `<mark>${esc(x.s)}</mark>` : esc(x.s)}`).join("")}</div>
  <div class="row" style="margin:8px 0"><button class="ghost" data-copy-rewrite="${esc(doc.slug)}">Copiază textul nou</button>${S.canEdit ? `<button class="ghost" data-use-rewrite="${esc(doc.slug)}">Analizează textul nou</button>` : ""}<span class="small" data-copy-msg></span></div>
  ${clipPlus(R, added, it.some(mark) && !mine)}${R.due ? `<p>${R.due === "omul" ? "E prima dintre variantele noi; încă n-a ales nimeni între ele și textul tău." : R.base ? "E varianta aleasă; ultima mână n-a mai apucat s-o primească." : "A câștigat textul tău, deci rămâne cum e; ce era de reparat n-a mai apucat să fie reparat."} Din „Reia ce a picat” se cere doar ce lipsește.</p>` : ""}
  ${seen.length ? `<h4>Ce se vede</h4>${clipListHtml(seen.map((x) => `<b>${esc(hUp(x.la))}:</b> ${esc(x.ce)}`))}` : ""}

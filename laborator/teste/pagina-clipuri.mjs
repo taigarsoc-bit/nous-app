@@ -202,6 +202,56 @@ export function clipCases({ check, open, done, again, failed, analyse, clip }) {
     );
     await done(tab);
   });
+  check(
+    "clip scurt: replicile unei scenete stau pe rânduri, iar o lege se spune o dată",
+    async () => {
+      const tab = await open("?ms=5");
+      await tab.evaluate(() => {
+        window.__ANSWER = (p) => {
+          const hit = /^- (?:\[([a-z0-9-]+)\]|([a-z0-9-]+):) /m.exec(p)?.slice(1).find(Boolean),
+            one = (text) => ({
+              ideea: "Pomul nu știe glume.",
+              lovituri: [hit],
+              cadru: "Un pom.",
+              text,
+            });
+          if (p.startsWith("Scrii clipuri scurte"))
+            return {
+              variante: [
+                one(
+                  "— De ce cade frunza asta, bunicule? — I-a dat drumul pomul, ca să-și țină apa peste iarnă. — Și n-o doare? — Întreab-o tu, că e la picioarele tale.",
+                ),
+                one("— Pică frunza. — Las-o."),
+              ],
+            };
+          if (p.startsWith("Faci varianta de filmat"))
+            return {
+              locuri: [],
+              ideea: "Pomul nu știe glume.",
+              cap: ["opreste", "pricepe"].map((moment) => ({
+                moment,
+                nou: "Râde.",
+                lovitura: hit,
+              })),
+            };
+          return undefined;
+        };
+      });
+      await analyse(tab, "clip", "Frunza", clip);
+      assert.match(
+        await tab.innerText("#sec-rewrite .newscript"),
+        /^— De ce cade frunza asta, bunicule\?\n— I-a dat drumul[^\n]*\n— Și n-o doare\?\n— Întreab-o[^\n]*$/,
+      );
+      const seen = await texts(tab);
+      assert.equal(seen.match(/Cu varianta nouă: râde\./g).length, 2);
+      assert.equal(seen.match(/Legea „/g).length, 1);
+      assert.match(
+        await tab.evaluate(() => document.querySelector("#sec-rewrite").innerHTML),
+        /<p>— Pică frunza\.<br>— Las-o\.<\/p>/,
+      );
+      await done(tab);
+    },
+  );
   check("clip scurt: o analiză de dinainte de alegerea oarbă se arată cum era", async () => {
     const old = clipDoc();
     const tab = await open("?ms=5", true, { db: { clips: { [old.slug]: old } } });

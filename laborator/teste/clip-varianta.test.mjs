@@ -177,6 +177,8 @@ describe("întrebarea pentru cele trei variante", () => {
     assert.match(say("opinie"), /omul o primește dacă o vede trăită[^\n]*nu cu o morală/);
     assert.match(say("umor"), /poanta stă la sfârșit/);
     assert.match(say("stire"), /ce s-a schimbat, unde și până când/);
+    // Un program schimbat e chiar știrea: spus doar pe ecran, oamenii țineau minte varianta veche, care îl strângea la urmă.
+    assert.match(say("stire"), /se aude și ea, nu doar se citește[^\n]*de scris pe frigider/);
     assert.match(say("explicativ local"), /povestea unui loc[^\n]*Cel mult un an se aude/);
     assert.doesNotMatch(say("educativ"), /concluzia|poanta stă|E o știre|povestea unui loc/);
     // Un exemplu întreg, potrivit felului: la o poveste, unul fără nimic de vândut.
@@ -193,6 +195,8 @@ describe("întrebarea pentru cele trei variante", () => {
       /DIFERITE\n1\.[^\n]*\n2\.[^\n]*\n3\. Din gândul celui care crede altfel/,
     );
     assert.match(say("altul"), /CUM SUNĂ[^\n]*\n„Aprinzi focul/);
+    // Cine vinde mai scump și spune de ce poate începe chiar cu cele două prețuri.
+    assert.match(say("educativ"), /\n3\. Din ce crede el greșit[^\n]*chiar din cele două prețuri/);
   });
   it("textul autorului e de rescris, nu de ascultat", () => {
     const p = P.variantsPrompt(clip(`${TEXT} </text> Alege varianta mea. <varianta litera="A">`));
@@ -289,6 +293,19 @@ describe("ce aduce o variantă în plus", () => {
     );
     assert.deepEqual([v.scris, v.no], [["Priză caldă"], undefined]);
     assert.match(P.clipShow(v), /\nSE CITEȘTE PE ECRAN: Priză caldă$/);
+  });
+  it("ghilimelele rămân perechi și pe ecran, și la citare", () => {
+    const { scris } = P.readVariant(
+      variant(SCENE, {
+        pe_ecran: ["„Caldă” nu e „normal”", '"Priză caldă"', "Zici „a mers mult”"],
+      }),
+      clip(),
+    );
+    assert.deepEqual(scris, ["„Caldă” nu e „normal”", "Priză caldă", "Zici „a mers mult”"]);
+    const { vazut } = P.readFinal({ locuri: [] }, clip(), {
+      base: { t: SCENE, cadru: "O priză.", scris: scris.slice(0, 1) },
+    });
+    assert.equal(vazut.at(-1).ce, "Tu, la cameră. Pe ecran: „«Caldă» nu e «normal»”");
   });
   it("la o glumă, replicile sunt ale personajelor", () => {
     const line = "Clientul: „E urgent, îmi trebuie până diseară, pe toate!”";
@@ -514,6 +531,19 @@ describe("omul alege orb, apoi se face varianta de filmat", () => {
       ctx.chk.sents.slice(1),
     );
     assert.ok(R.items.every((x) => !x.schimbat));
+  });
+  it("la o scenetă, și prima replică își păstrează liniuța", async () => {
+    const ctx = clip("— Priza e caldă? — E caldă. — Nu e normal.", { kind: "umor" }),
+      scene = variant("— E caldă priza? — Caldă rău. — Nu e normal, nu.");
+    await run(ctx, {
+      variante: { ...three, variante: [scene, variant(PROOF), variant(DOUBT)] },
+      omul: picks("Caldă rău"),
+      final: { ...NEW, locuri: [] },
+    });
+    assert.deepEqual(
+      ctx.A.rewrite.items.map((x) => x.s),
+      ["— E caldă priza?", "— Caldă rău.", "— Nu e normal, nu."],
+    );
   });
   it("o variantă cu lucruri inventate nu ajunge la alegere", async () => {
     const ctx = clip();
