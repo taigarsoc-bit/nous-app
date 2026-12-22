@@ -355,11 +355,19 @@ const tellsHowItWent =
 const shopBoasts = /\b(?:nostru|noastra|nostri|noastre|(?:de )?la noi)\b/;
 /** Un mesaj scurt despre magazinul lui, fără semnul întrebării, fără preț și fără să-i vorbească cititorului. */
 function hintsAsk(folded: string) {
-  const said = unquoted(folded);
+  // În „clienții spun că e cel mai bun” vorbesc alții, nu el.
+  const said = unquoted(folded).replace(
+    /\b(clientii|clientele|oamenii|toti|multi) (?:spun|zic)\b/g,
+    "$1",
+  );
+  const listed =
+    /^(?:vand|de vanzare|inchiriez)\b/.test(said) &&
+    !/\b(?:nu|n-am|nimeni|nimic|vreau|as vrea|dar|cum|ce|cat)\b/.test(said);
   const hasPrice = priced.test(said) && !/\b(?:sau|ori)\b/.test(said) && !spentMoney.test(said);
   return (
     folded.length <= 200 &&
     !hasPrice &&
+    !listed &&
     !callsReader(said) &&
     !shopBoasts.test(said) &&
     ([saysI, ofMyShop, tellsHowItWent].some((sign) => sign.test(said)) || complains(said))

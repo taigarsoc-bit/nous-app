@@ -282,9 +282,19 @@ describe("întrebările despre reclame", () => {
       "Fac torturi la comandă în Iași. Sună-mă cu trei zile înainte.",
       "Caut familii care vor legume fără chimicale. Le aduc acasă, sâmbăta, 100 de lei coșul.",
       "Clienții noștri nu așteaptă niciodată mai mult de o zi.",
+      "Vând bicicletă aproape nouă. Prețul în privat.",
+      "Clienții spun că e cel mai bun.",
       "Cât plătești pe lună la curent? Cu panourile noastre, clienții plătesc în medie cu 40% mai puțin. Măsurat pe 120 de case.",
     ])
       assert.doesNotMatch(readTurn(text).reply, /Cum o folosești:/, text);
+  });
+
+  it("dar cine vinde și se plânge primește legea, nu e citit ca un anunț", () => {
+    for (const [text, id] of [
+      ["clienții zic că e prea scump", "scump-si-bun"],
+      ["vând lumânări și nu mai revine nimeni la coș", "cost-ascuns"],
+    ] as const)
+      assert.ok(opened(text).includes(id), `${text} [${opened(text)}]`);
   });
 
   it("cine se plânge de reclame, de un vânzător sau de o comandă nu vinde nimic", () => {
