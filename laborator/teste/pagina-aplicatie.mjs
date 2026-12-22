@@ -228,6 +228,13 @@ export function appCases({ check, open, browser, page, atlas, laws }) {
       await last(full),
       /Aplicația a ajuns la limita ei de întrebări; reia mai târziu\. Am răspuns doar din legi/,
     );
+    // Că n-a răspuns AI-ul se vede din prima, nu după tot răspunsul, iar de aici se poate încerca din nou.
+    const seen = await last(full);
+    assert.ok(seen.indexOf("doar din legi") < seen.indexOf("textul mediu a adus"));
+    full.limit = false;
+    await full.click("#hTalk [data-h-again]");
+    await quiet(full);
+    assert.doesNotMatch(await last(full), /doar din legi/);
     await done(full);
     // Limita vine la mijlocul unei analize: ce e gata rămâne, iar omul află de ce s-a oprit și că poate continua.
     const half = await openApp({ limit: 4 });

@@ -386,13 +386,16 @@
     },
   };
 
-  /* fără model, aplicația răspunde din legi, cu motorul din repo */
+  /* Fără model, aplicația răspunde din legi, cu motorul din repo. El pune fiecare idee pe rândul ei, iar pagina lipește
+     rândurile unui paragraf: fără un rând gol între ele, titlul legii ar curge în prima propoziție. */
   const local = (text) =>
     fetch(adresa("../api/local"), {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ text }),
-    }).then((r) => (r.ok ? r.json() : null));
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((x) => x && { ...x, text: String(x.text || "").replace(/\n+/g, "\n\n") });
 
   const unelte = {
     db: () => deschide().catch(faraMemorie),
