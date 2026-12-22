@@ -12,4 +12,15 @@ varianta finală cu un singur rând: ce a schimbat și ce face asta cu omul care
 Nu publică, nu trimite și nu programează nimic, nu inventează fapte și nu cheltuie credite fără să întrebe. Originalul rămâne lângă
 varianta nouă.
 
-**Ca să-l ai în toate sesiunile tale**, spune-i lui Claude: „Salvează plugin-ul Nous în contul meu.” Apeși o dată „da”.
+**Ca să-l ai în toate sesiunile tale**, spune-i lui Claude: „Vreau Nous în toate sesiunile mele.” Apeși o dată și rămâne în contul
+tău. Merge de la următoarea sesiune pornită.
+
+Pentru agent: pe calculatorul omului, unealta `SavePlugin` cu dosarul ăsta. Dintr-o sesiune din cloud, îl faci fișier și i-l trimiți,
+iar el apasă „Save plugin” pe cardul fișierului:
+
+```sh
+cd unelte/skill-nous && zip -qr /tmp/nous.plugin . -x "*.DS_Store"
+```
+
+Ce ține doar de omul tău (pagina lui, numele care nu au voie în repo) pui înainte, într-o copie, în `skills/nous/personal.md`. Fișierul
+ăla nu ajunge niciodată aici.
