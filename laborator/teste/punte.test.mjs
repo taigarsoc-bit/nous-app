@@ -8,6 +8,7 @@ import path from "node:path";
 import { after, before, beforeEach, describe, it } from "node:test";
 import vm from "node:vm";
 import { traduce } from "../../unelte/ts.mjs";
+import { pageSource, pentruAplicatie } from "../construieste.mjs";
 
 const root = path.resolve(import.meta.dirname, "../..");
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), "nous-punte-"));
@@ -15,6 +16,7 @@ const cerute = [];
 let raspunde;
 let model;
 let server;
+let motorul;
 
 const cadru = (delta, finish_reason = null) =>
   `data: ${JSON.stringify({ choices: [{ delta, finish_reason }] })}\n\n`;
@@ -36,8 +38,14 @@ before(async () => {
   });
   await new Promise((gata) => model.listen(0, "127.0.0.1", gata));
   process.env.NOUS_MODEL_URL = `http://127.0.0.1:${model.address().port}/`;
-  const [url] = traduce(["src/lib/nous/cere.server.ts"], root, temp);
+  fs.symlinkSync(path.join(root, "node_modules"), path.join(temp, "node_modules"), "junction");
+  const [url, ruta] = traduce(
+    ["src/lib/nous/cere.server.ts", "src/routes/api/local.ts"],
+    root,
+    temp,
+  );
   server = await import(url);
+  motorul = (await import(ruta)).Route.options.server.handlers.POST;
 });
 after(() => {
   model.close();
@@ -64,7 +72,13 @@ const cere = (body, headers = {}) =>
     }),
   );
 const om = (content) => ({ role: "user", content });
-const randuri = async (r) => (await r.text()).trim().split("\n").map(JSON.parse);
+// Rândurile răspunsului, fără primul: acela spune doar că modelul se gândește și pleacă înaintea oricărui text.
+const randuri = async (r) => {
+  const [intai, ...rest] = (await r.text()).trim().split("\n").map(JSON.parse);
+  assert.deepEqual(intai, { gandeste: true });
+  return rest;
+};
+const TAIAT = { error: { code: "unavailable", message: "AI-ul s-a oprit înainte să termine" } };
 
 describe("serverul care întreabă modelul", () => {
   it("spune dacă are un model, fără să arate cheia", async () => {
@@ -121,16 +135,48 @@ describe("serverul care întreabă modelul", () => {
       assert.equal((await cere(body)).status, status, JSON.stringify(body).slice(0, 80));
     assert.equal(cerute.length, 0);
   });
+  it("nici nu citește o cerere mai mare decât tot ce are voie", async () => {
+    let citita = false;
+    const cerere = new Request("http://nous.test/api/nous", {
+      method: "POST",
+      headers: { "sec-fetch-site": "same-origin", "content-length": "9000000" },
+      body: "{}",
+    });
+    cerere.json = async () => (citita = true);
+    assert.equal((await server.intreabaModelul(cerere)).status, 413);
+    assert.equal(citita, false);
+  });
   it("se oprește după prea multe întrebări de la același om, nu și la ceilalți", async () => {
     for (let i = 0; i < server.LIMITE.peOra; i++)
       await (await cere({ messages: [om("a")] })).text();
     const r = await cere({ messages: [om("a")] });
     assert.equal(r.status, 429);
-    assert.equal((await r.json()).error.code, "rate_limited");
+    const { error } = await r.json();
+    assert.equal(error.code, "rate_limited");
+    assert.match(error.message, /peste o oră/);
     assert.equal(
       (await cere({ messages: [om("a")] }, { "x-forwarded-for": "5.6.7.8" })).status,
       200,
     );
+  });
+  it("când s-a terminat ziua pentru toți, nu trimite omul să încerce peste o oră", async () => {
+    for (let i = 0; i < server.LIMITE.peZi; i++)
+      await (await cere({ messages: [om("a")] }, { "x-forwarded-for": `10.0.0.${i}` })).text();
+    const r = await cere({ messages: [om("a")] }, { "x-forwarded-for": "5.6.7.8" });
+    assert.equal(r.status, 429);
+    assert.match((await r.json()).error.message, /încearcă mâine/);
+    assert.equal(cerute.length, server.LIMITE.peZi);
+  });
+  it("nu numără întrebările la care modelul n-a răspuns; pe cele stricate le numără", async () => {
+    for (const status of [500, 429, 503]) {
+      raspunde = (r) => r.writeHead(status).end();
+      for (let i = 0; i < server.LIMITE.peOra; i++)
+        assert.notEqual((await cere({ messages: [om("a")] })).status, 200);
+    }
+    raspunde = (r) => r.writeHead(400).end();
+    for (let i = 0; i < server.LIMITE.peOra; i++)
+      assert.equal((await cere({ messages: [om("a")] })).status, 502);
+    assert.equal((await cere({ messages: [om("a")] })).status, 429);
   });
   it("spune când modelul nu răspunde, se oprește la mijloc sau e tăiat", async () => {
     raspunde = (r) => r.writeHead(500).end("rău");
@@ -138,14 +184,89 @@ describe("serverul care întreabă modelul", () => {
     raspunde = (r) => r.writeHead(429).end();
     assert.equal((await cere({ messages: [om("a")] })).status, 429);
     raspunde = (r) => r.end(cadru({ content: "Pe jum" }));
-    assert.deepEqual((await randuri(await cere({ messages: [om("a")] }))).at(-1), {
-      error: { code: "unavailable", message: "răspunsul s-a oprit la mijloc" },
-    });
+    assert.deepEqual((await randuri(await cere({ messages: [om("a")] }))).at(-1), TAIAT);
     raspunde = (r) => r.end(`${cadru({ content: "Lung" })}${cadru({}, "length")}data: [DONE]\n\n`);
     assert.deepEqual((await randuri(await cere({ messages: [om("a")] }))).at(-1), {
       gata: true,
       taiat: true,
     });
+  });
+  it("o legătură ruptă de model ajunge la pagină ca un rând întreg, nu ca o legătură tăiată", async () => {
+    // Altfel browserul, care n-a primit încă nimic, trimite singur aceeași cerere din nou, iar ea se plătește de câteva ori.
+    raspunde = (r) => {
+      r.write(cadru({ reasoning_content: "mă gândesc" }));
+      setTimeout(() => r.socket.destroy(), 20);
+    };
+    assert.deepEqual(await randuri(await cere({ messages: [om("a")] })), [TAIAT]);
+    raspunde = (r) => {
+      r.write(cadru({ content: "Jumătate" }));
+      setTimeout(() => r.socket.destroy(), 20);
+    };
+    assert.deepEqual(await randuri(await cere({ messages: [om("a")] })), [
+      { d: "Jumătate" },
+      TAIAT,
+    ]);
+  });
+  it("știe când un răspuns s-a terminat cu adevărat", async () => {
+    // xAI pune „end_turn” și pe bucăți care nu sunt ultima (docs.grok.com, 22 decembrie 2026).
+    raspunde = (r) => r.end(cadru({ content: "Jumătate" }, "end_turn"));
+    assert.deepEqual((await randuri(await cere({ messages: [om("a")] }))).at(-1), TAIAT);
+    raspunde = (r) => r.end(`${cadru({ content: "Tot." })}${cadru({}, "stop").trimEnd()}`);
+    assert.deepEqual((await randuri(await cere({ messages: [om("a")] }))).at(-1), {
+      gata: true,
+      taiat: false,
+    });
+  });
+  it("cine închide pagina oprește și cererea plătită", async () => {
+    for (const cand of ["înainte de răspuns", "cât scrie"]) {
+      const inchis = new Promise((gata) => {
+        raspunde = (r) => {
+          r.on("close", gata);
+          if (cand === "cât scrie") r.write(cadru({ content: "Încep" }));
+        };
+      });
+      const plec = new AbortController();
+      const cerere = new Request("http://nous.test/api/nous", {
+        method: "POST",
+        headers: { "sec-fetch-site": "same-origin" },
+        body: JSON.stringify({ messages: [om("a")] }),
+        signal: plec.signal,
+      });
+      const raspuns = server.intreabaModelul(cerere);
+      if (cand === "cât scrie") await (await raspuns).body.getReader().read();
+      else await new Promise((gata) => setTimeout(gata, 60));
+      plec.abort();
+      await inchis;
+    }
+    // Pe Vercel semnalul vine doar dacă e cerut la construire.
+    const config = fs.readFileSync(path.join(root, "vite.config.ts"), "utf8");
+    assert.match(config, /supportsCancellation: true/);
+  });
+  it("nicio eroare nu arată cheia sau ce a scris modelul de fapt", async () => {
+    const secret = '{"error":"cheie-de-proba, echipa 7"}';
+    for (const status of [400, 401, 403, 429, 500, 200]) {
+      raspunde = (r) => r.writeHead(status).end(status === 200 ? `data: ${secret}\n\n` : secret);
+      assert.doesNotMatch(
+        await (await cere({ messages: [om("a")] })).text(),
+        /cheie-de-proba|echipa/,
+      );
+    }
+  });
+  it("motorul fără AI răspunde doar paginii și doar din începutul textului", async () => {
+    const intreaba = (text, headers = { "sec-fetch-site": "same-origin" }) =>
+      motorul({
+        request: new Request("http://nous.test/api/local", {
+          method: "POST",
+          headers,
+          body: JSON.stringify({ text }),
+        }),
+      });
+    assert.equal((await intreaba("Bună", { "sec-fetch-site": "cross-site" })).status, 403);
+    assert.equal((await intreaba("")).status, 400);
+    assert.ok((await (await intreaba("Cât text pun pe o poză?")).json()).legi.length);
+    const start = performance.now();
+    await intreaba("„vreau” zice spune ".repeat(3000));
+    assert.ok(performance.now() - start < 4000);
   });
 });
 
@@ -158,6 +279,7 @@ describe("uneltele date paginii", () => {
       window,
       URL,
       TextDecoder,
+      AbortSignal,
       queueMicrotask,
       Blob,
       location: { href: "http://nous.test/laborator/index.html" },
@@ -193,6 +315,32 @@ describe("uneltele date paginii", () => {
     delete process.env.XAI_API_KEY;
     assert.equal(await pagina().claude.use("sample"), null);
     assert.equal(await pagina().claude.use("mcp"), null);
+  });
+  it("cine renunță cât își așteaptă rândul iese pe loc din el, iar locul lui nu se pierde", async () => {
+    const sample = await pagina().claude.use("sample");
+    const tinute = [];
+    raspunde = (x) => tinute.push(x);
+    const asteapta = async (cate) => {
+      while (tinute.length < cate) await new Promise((gata) => setTimeout(gata, 5));
+    };
+    const primele = [sample("unu"), sample("doi")];
+    await asteapta(2);
+    const renunt = new AbortController();
+    const [atrei, apatra] = [sample("trei", { signal: renunt.signal }), sample("patru")];
+    await new Promise((gata) => setTimeout(gata, 20));
+    renunt.abort();
+    await assert.rejects(atrei, { code: "cancelled" });
+    assert.equal(tinute.length, 2);
+    for (let i = 0; i < 3; i++) {
+      await asteapta(i + 1);
+      for (const bucata of bucati("Gata.")) tinute[i].write(bucata);
+      tinute[i].end();
+    }
+    for (const r of await Promise.all([...primele, apatra])) assert.equal(r.text, "Gata.");
+    assert.deepEqual(
+      cerute.map(({ messages }) => messages.at(-1).content),
+      ["unu", "doi", "patru"],
+    );
   });
   it("o poză primește o adresă din browser; fără model, răspunde motorul aplicației", async () => {
     const { claude } = pagina();
@@ -239,6 +387,8 @@ describe("uneltele date paginii", () => {
     await new Promise((gata) => setTimeout(gata));
     assert.equal(vazute[0].length, 0);
     assert.equal(vazute.at(-1).length, 1);
+    // Fiecare schimbare se anunță o singură dată: set, update, add, delete și starea de la început.
+    assert.equal(vazute.length, 5);
     stop();
     const cate = vazute.length;
     await rucsac.set({ iar: true });
@@ -246,5 +396,31 @@ describe("uneltele date paginii", () => {
     assert.equal(vazute.length, cate);
     for (const rau of ["ads", "ads//x", "ads/../x", ""])
       assert.throws(() => db.doc(rau), /drum greșit/);
+  });
+});
+
+describe("vorbele paginii din aplicație", () => {
+  // Fără comentarii: ele povestesc și despre claude.ai. „video/*” nu e un comentariu.
+  const vorbe = pentruAplicatie(pageSource()).replace(/(?<=\s)\/\*[^]*?\*\//g, "");
+  it("spun la fiecare formular cine citește ce trimite omul", () => {
+    const formulare = vorbe.match(/<p class="small cx" data-fmt="[^]*?<\/p>/g);
+    assert.equal(formulare.length, 3);
+    for (const text of formulare) assert.match(text, /Grok, de la xAI/);
+    assert.equal(vorbe.match(/intro:\s+"[^"]*Grok, de la xAI/g).length, 3);
+  });
+  it("nu promit ce nu se întâmplă acolo", () => {
+    assert.doesNotMatch(
+      vorbe,
+      /Claude|limitele tale|[Aa]i atins limita|limita de folosire|actualizarea? zilnic|în fiecare zi|În fiecare zi, verific|nu ești conectat/,
+    );
+    // Codul care recunoaște limita după vorbe o recunoaște și cu vorbele de aici, și cu ale serverului.
+    const [, semn] = /limit = steps\.some\(\(k\) => \/(.+?)\/\.test/.exec(vorbe);
+    for (const spus of [
+      "aplicația a ajuns la limita ei de întrebări",
+      ...fs
+        .readFileSync(path.join(root, "src/lib/nous/cere.server.ts"), "utf8")
+        .match(/(?:prea: |"rate_limited", )"[^"]+"/g),
+    ])
+      assert.match(spus, new RegExp(semn), spus);
   });
 });

@@ -254,7 +254,7 @@ ${hSafe(hEnds(text)) || "(fără text)"}
 </mesaj>
 ${size}${pics ? `Omul a pus și ${pics === 1 ? "o poză" : `${pics} poze`}; ${seen ? "o vezi pe prima" : "aici nu le poți vedea"}.\n` : ""}
 Răspunde DOAR cu JSON: {"fel":"…","nume":"…","ce":"…","cerere":"…","felul":"…","cauta":null,"pagina":null,"pas":null}
-- "fel": unul dintre numele de mai sus. Un material pus ca să fie verificat e material, chiar dacă omul întreabă lângă el „e bun?”. Dacă nu se înțelege ce e sau nu e nimic de citit, scrii „neclar”; nu ghicești.
+- "fel": unul dintre numele de mai sus. Un material pus ca să fie verificat e material, chiar dacă omul întreabă lângă el „e bun?”. Dacă nu se înțelege ce e sau nu e nimic de citit, scrii „neclar”; nu ghicești. Excepție, înaintea oricărui fel: dacă omul spune, cu orice cuvinte, că nu mai vrea să trăiască, că își face rău, că e lovit sau abuzat, ori că un om apropiat trece prin asta, "fel" e „pericol”. Un scenariu, o campanie sau un articol despre asta rămâne material.
 - "nume": 2–5 cuvinte după care îl găsește mai târziu, luate din mesaj sau din ce se vede în poză.
 - "ce": doar la reclame, produse, poze și pagini: ce se vinde și pentru cine, cel mult 15 cuvinte, numai din mesaj sau din poză; altfel null.
 - "cerere": cuvintele spuse către Nous, care nu fac parte din material („verifică asta”, „e prea lung?”), copiate literă cu literă; null dacă nu sunt.

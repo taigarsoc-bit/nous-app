@@ -175,6 +175,10 @@ export default defineConfig(({ command, isPreview }) => ({
             // manifest + head-tag middleware). Nitro v3 defaults serverDir to
             // false, so removing this silently unwires /?install=1 on deploys.
             serverDir: "./server",
+            // Closing the page mid-answer must also stop the paid request to
+            // the model (src/lib/nous/cere.server.ts passes `request.signal`
+            // on). On Vercel that signal only fires when a function opts in.
+            vercel: { functions: { supportsCancellation: true } },
           }),
         ]
       : []),
