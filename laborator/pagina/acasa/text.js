@@ -271,7 +271,13 @@ const hLawText = (e) => [
   [...(Array.isArray(e.tags) ? e.tags : []), e.summary].join(" "),
   [e.recognize, e.design, e.limits].join(" "),
 ];
-const hLaws = (ask, list, k = 6) => hMatch(ask, list, hLawText, k);
+/* Întâi legile la care duce întrebarea, așa cum e pusă (@src/lib/nous/intrebari.ts), apoi cele în care apar cuvintele ei. */
+const hLaws = (ask, list, k = 6) => {
+  const byWords = hMatch(ask, list, hLawText, k).map((law) => law.id);
+  return lawsFor(ask, byWords, k)
+    .map((id) => list.find((law) => law.id === id))
+    .filter(Boolean);
+};
 const hLessons = (ask, list, k = 6) =>
   hMatch(ask, list, (x) => [x.titlu, String(x.tema || "").replace(/-/g, " "), x.text || ""], k);
 /* Regulile din filtre: aici stau legea și ce cer platformele, pe care psihologia nu le are. Codul începe cu litera

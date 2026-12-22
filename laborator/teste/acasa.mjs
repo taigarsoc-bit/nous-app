@@ -41,6 +41,7 @@ const names = [
   "hUsed",
   "hWhen",
   "hWord",
+  "sellersOnly",
 ];
 export const atlas = await atlasFromApp();
 export const home = new Function(

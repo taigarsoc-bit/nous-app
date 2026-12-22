@@ -5,6 +5,8 @@
     "@unelte/cifre.mjs",
     "@unelte/simplu.mjs",
     "@unelte/cuvinte.mjs",
+    "@src/lib/nous/data/intrebari.ts",
+    "@src/lib/nous/intrebari.ts",
     "clipuri/text.js",
     "clipuri/rescriere.js",
     "clipuri/date.js",
