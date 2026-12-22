@@ -1,7 +1,17 @@
 import { entries, entryById } from "@/lib/nous/catalog";
 import { helpNow, inDanger } from "@/lib/nous/pericol";
 import { animalOnly, hasCountedN, leadProtocol, sampleNote } from "@/lib/nous/protocol";
-import { aboutLife, aboutSelling, adLaws, buyerAsks, clearLimit, confiding, firstWords, healthPromise, plainQuestion } from "@/lib/nous/reclame";
+import {
+  aboutLife,
+  aboutSelling,
+  adLaws,
+  buyerAsks,
+  clearLimit,
+  confiding,
+  firstWords,
+  healthPromise,
+  plainQuestion,
+} from "@/lib/nous/reclame";
 import type { Entry } from "@/lib/nous/types";
 
 export type Finding = {
@@ -26,8 +36,21 @@ export type Consult =
   | { kind: "idle" }
   | { kind: "intro" }
   | { kind: "outside"; text: string; suggestions: Entry[]; agents: AgentReport[] }
-  | { kind: "guard"; text: string; findings: Finding[]; moves: string[]; scanned: number; agents: AgentReport[] }
-  | { kind: "answer"; findings: Finding[]; moves: string[]; scanned: number; agents: AgentReport[] };
+  | {
+      kind: "guard";
+      text: string;
+      findings: Finding[];
+      moves: string[];
+      scanned: number;
+      agents: AgentReport[];
+    }
+  | {
+      kind: "answer";
+      findings: Finding[];
+      moves: string[];
+      scanned: number;
+      agents: AgentReport[];
+    };
 
 const synonyms: Record<string, string> = {
   frica: "amigdala salienta amenintare",
@@ -201,12 +224,73 @@ function expand(question: string) {
 }
 
 const stop = new Set([
-  "sunt", "este", "fost", "fiind", "care", "cine", "unde", "cand", "când", "doar", "toate", "tot",
-  "asta", "acest", "aceasta", "pentru", "prin", "dupa", "după", "daca", "dacă", "fara", "fără",
-  "intre", "între", "despre", "asupra", "catre", "către", "decat", "decât", "foarte", "deja",
-  "inca", "încă", "aici", "acolo", "atunci", "acum", "sau", "dar", "noi", "voi", "lor", "lui",
-  "ele", "ea", "el", "imi", "îmi", "iti", "îți", "unui", "unei", "poate", "text", "texte",
-  "intrebare", "întrebare", "spune", "spun", "vreau", "fac", "face", "fie", "cum", "ce",
+  "sunt",
+  "este",
+  "fost",
+  "fiind",
+  "care",
+  "cine",
+  "unde",
+  "cand",
+  "când",
+  "doar",
+  "toate",
+  "tot",
+  "asta",
+  "acest",
+  "aceasta",
+  "pentru",
+  "prin",
+  "dupa",
+  "după",
+  "daca",
+  "dacă",
+  "fara",
+  "fără",
+  "intre",
+  "între",
+  "despre",
+  "asupra",
+  "catre",
+  "către",
+  "decat",
+  "decât",
+  "foarte",
+  "deja",
+  "inca",
+  "încă",
+  "aici",
+  "acolo",
+  "atunci",
+  "acum",
+  "sau",
+  "dar",
+  "noi",
+  "voi",
+  "lor",
+  "lui",
+  "ele",
+  "ea",
+  "el",
+  "imi",
+  "îmi",
+  "iti",
+  "îți",
+  "unui",
+  "unei",
+  "poate",
+  "text",
+  "texte",
+  "intrebare",
+  "întrebare",
+  "spune",
+  "spun",
+  "vreau",
+  "fac",
+  "face",
+  "fie",
+  "cum",
+  "ce",
 ]);
 
 function distinctive(value: string) {
@@ -303,7 +387,8 @@ function wordNear(tag: string, token: string) {
   const left = stem(tag);
   const right = stem(token);
   if (left.length >= 4 && left === right) return 1;
-  if (tag.length >= 5 && token.length >= 5 && (tag.includes(token) || token.includes(tag))) return 0.45;
+  if (tag.length >= 5 && token.length >= 5 && (tag.includes(token) || token.includes(tag)))
+    return 0.45;
   let shared = 0;
   const limit = Math.min(tag.length, token.length);
   while (shared < limit && tag[shared] === token[shared]) shared += 1;
@@ -328,7 +413,9 @@ function scoreTokens(entry: Entry, tokens: string[], weight: number) {
 
 function queryTokens(body: string) {
   const base = distinctive(body);
-  const extra = expand(body).filter((token) => !base.includes(token) && token.length >= 4 && !stop.has(token));
+  const extra = expand(body).filter(
+    (token) => !base.includes(token) && token.length >= 4 && !stop.has(token),
+  );
   return { base, extra };
 }
 
@@ -355,14 +442,30 @@ const desks: Array<{
     name: "Frica",
     angle: "saliență, amenințare, indignare",
     cues: ["frica", "teama", "amenint", "pericol", "groaza", "panica", "indign", "furie", "ura "],
-    entries: ["apel-frica", "deturnare-amigdala", "salienta", "negativitate", "amplificare-vizuala"],
+    entries: [
+      "apel-frica",
+      "deturnare-amigdala",
+      "salienta",
+      "negativitate",
+      "amplificare-vizuala",
+    ],
     miss: "Nicio amenințare explicită.",
   },
   {
     id: "recompensa",
     name: "Recompensă",
     angle: "variabil, wanting, aproape-ratat",
-    cues: ["recompens", "like", "notificar", "variabil", "dopamin", "streak", "aproape ratat", "premiu", "jackpot"],
+    cues: [
+      "recompens",
+      "like",
+      "notificar",
+      "variabil",
+      "dopamin",
+      "streak",
+      "aproape ratat",
+      "premiu",
+      "jackpot",
+    ],
     entries: ["recompensa-variabila", "aproape-ratat", "wanting-liking", "conditionare-operanta"],
     miss: "Nicio buclă de recompensă.",
   },
@@ -370,15 +473,41 @@ const desks: Array<{
     id: "angajament",
     name: "Angajament",
     angle: "da mic, consistență, semnătură",
-    cues: ["de acord", "scrieti", "scrie 10", "scrie da", "semneaza", "semnat", "petiti", "consecvent"],
-    entries: ["usa-in-usa", "usa-in-fata", "minge-joasa", "consistenta", "angajament-prealabil", "disonanta"],
+    cues: [
+      "de acord",
+      "scrieti",
+      "scrie 10",
+      "scrie da",
+      "semneaza",
+      "semnat",
+      "petiti",
+      "consecvent",
+    ],
+    entries: [
+      "usa-in-usa",
+      "usa-in-fata",
+      "minge-joasa",
+      "consistenta",
+      "angajament-prealabil",
+      "disonanta",
+    ],
     miss: "Niciun da public sau semnătură.",
   },
   {
     id: "norma",
     name: "Normă",
     angle: "majoritate, spirală, conformitate",
-    cues: ["vecin", "majoritat", "toti au", "ceilalti", "grupul", "ca toata lumea", "dovada social", "tac cand", "spiral"],
+    cues: [
+      "vecin",
+      "majoritat",
+      "toti au",
+      "ceilalti",
+      "grupul",
+      "ca toata lumea",
+      "dovada social",
+      "tac cand",
+      "spiral",
+    ],
     entries: ["norme-dovada", "spirala-tacerii", "conformitate", "ignoranta-pluralista"],
     miss: "Nicio majoritate invocată.",
   },
@@ -386,7 +515,16 @@ const desks: Array<{
     id: "autoritate",
     name: "Autoritate",
     angle: "expert, oficial, obedientă",
-    cues: ["expert", "specialist", "doctor", "oficial", "autoritat", "cercetator", "studiul arata", "primar"],
+    cues: [
+      "expert",
+      "specialist",
+      "doctor",
+      "oficial",
+      "autoritat",
+      "cercetator",
+      "studiul arata",
+      "primar",
+    ],
     entries: ["autoritate", "obedienta"],
     miss: "Niciun expert sau oficial.",
   },
@@ -394,7 +532,17 @@ const desks: Array<{
     id: "pierdere",
     name: "Pierdere",
     angle: "urgență, raritate, aversiune",
-    cues: ["pierd", "sansa", "urgent", "ultim", "stoc", "scarci", "grabeste", "maine dispar", "ultima"],
+    cues: [
+      "pierd",
+      "sansa",
+      "urgent",
+      "ultim",
+      "stoc",
+      "scarci",
+      "grabeste",
+      "maine dispar",
+      "ultima",
+    ],
     entries: ["scarcitate", "aversiune-pierdere", "prospect", "streak"],
     miss: "Nicio urgență sau pierdere.",
   },
@@ -402,8 +550,23 @@ const desks: Array<{
     id: "identitate",
     name: "Identitate",
     angle: "noi/ei, morală, apartenență",
-    cues: ["impotriva", "tradator", "echipa", "identitat", "valorile", "moral", "ai nostri", "dusman"],
-    entries: ["identitate-sociala", "polarizare-grup", "consens-fals", "ratiune-identitara", "fundamente-morale"],
+    cues: [
+      "impotriva",
+      "tradator",
+      "echipa",
+      "identitat",
+      "valorile",
+      "moral",
+      "ai nostri",
+      "dusman",
+    ],
+    entries: [
+      "identitate-sociala",
+      "polarizare-grup",
+      "consens-fals",
+      "ratiune-identitara",
+      "fundamente-morale",
+    ],
     miss: "Niciun noi-contra-ei.",
   },
   {
@@ -434,7 +597,16 @@ const desks: Array<{
     id: "reciprocitate",
     name: "Reciprocitate",
     angle: "dar mic, datorie, concesie",
-    cues: ["cadou", "gratis", "iti dau", "ti-am dat", "ti am dat", "dator", "reciproc", "nesolicitat"],
+    cues: [
+      "cadou",
+      "gratis",
+      "iti dau",
+      "ti-am dat",
+      "ti am dat",
+      "dator",
+      "reciproc",
+      "nesolicitat",
+    ],
     entries: ["reciprocitate", "usa-in-fata"],
     miss: "Niciun dar și nicio concesie.",
   },
@@ -452,7 +624,10 @@ const laws: Array<{ keys: string[]; id: string }> = [
   { keys: ["kahneman", "sistem 1", "gandire rapida", "gandire lenta"], id: "sisteme-duale" },
   { keys: ["damasio", "descartes", "marker somatic", "fara emotie"], id: "marker-somatic" },
   { keys: ["westen", "creier politic", "creierul politic"], id: "creier-politic" },
-  { keys: ["le bon", "lebon", "psihologia multimilor", "foules", "st pauls"], id: "psihologia-multimilor" },
+  {
+    keys: ["le bon", "lebon", "psihologia multimilor", "foules", "st pauls"],
+    id: "psihologia-multimilor",
+  },
   { keys: ["asch", "conformism", "conformitate"], id: "conformitate" },
   { keys: ["tajfel", "identitate sociala", "noi si ei"], id: "identitate-sociala" },
   { keys: ["haidt", "fundamente", "righteous"], id: "fundamente-morale" },
@@ -479,12 +654,18 @@ const laws: Array<{ keys: string[]; id: string }> = [
   { keys: ["ellul", "mit colectiv", "propaganda moderna"], id: "ellul" },
   { keys: ["hare", "psihopat", "snakes in suits", "pcl"], id: "hare" },
   { keys: ["loftus", "amintiri false", "memorie falsa"], id: "protocol-loftus" },
-  { keys: ["freedman", "fraser", "foot in the door", "picior in usa", "usa in usa", "petitie mica"], id: "usa-in-usa" },
+  {
+    keys: ["freedman", "fraser", "foot in the door", "picior in usa", "usa in usa", "petitie mica"],
+    id: "usa-in-usa",
+  },
   { keys: ["door in the face", "usa in fata", "usi in fata"], id: "usa-in-fata" },
   { keys: ["low ball", "low-ball", "minge joasa"], id: "minge-joasa" },
   { keys: ["tannenbaum", "apel la frica", "fear appeal"], id: "apel-frica" },
   { keys: ["paulhus", "triada intunecata", "dark triad", "machiavel"], id: "triada-intunecata" },
-  { keys: ["friestad", "persuasion knowledge", "kirmani", "campbell kirmani"], id: "cunoastere-persuasiunii" },
+  {
+    keys: ["friestad", "persuasion knowledge", "kirmani", "campbell kirmani"],
+    id: "cunoastere-persuasiunii",
+  },
   { keys: ["ledoux", "whalen", "cale joasa", "low road"], id: "protocol-ledoux" },
   { keys: ["arnsten", "qin", "stres prefrontal"], id: "protocol-arnsten" },
   { keys: ["polarizare de grup", "group polarization"], id: "polarizare-grup" },
@@ -492,14 +673,20 @@ const laws: Array<{ keys: string[]; id: string }> = [
   { keys: ["consens fals", "false consensus"], id: "consens-fals" },
   { keys: ["nocebo", "wood", "statina"], id: "protocol-nocebo" },
   { keys: ["stereotip", "stereotype threat", "steele", "aronson"], id: "protocol-stereotip" },
-  { keys: ["ipoteza contactului", "contact hypothesis", "pettigrew", "allport"], id: "protocol-contact" },
+  {
+    keys: ["ipoteza contactului", "contact hypothesis", "pettigrew", "allport"],
+    id: "protocol-contact",
+  },
   { keys: ["mbti", "myers", "briggs"], id: "protocol-mbti" },
   { keys: ["canetti", "masa si puterea", "crowds and power"], id: "protocol-canetti" },
   { keys: ["flow", "csikszentmihalyi", "lefevre"], id: "protocol-flow" },
   { keys: ["grit", "duckworth"], id: "protocol-grit" },
   { keys: ["harlow", "mama de panza", "surogat"], id: "protocol-harlow" },
   { keys: ["albert", "micul albert", "little albert", "watson", "rayner"], id: "protocol-albert" },
-  { keys: ["maslow", "piramida", "ierarhia nevoilor", "tay", "diener", "hagerty"], id: "protocol-maslow" },
+  {
+    keys: ["maslow", "piramida", "ierarhia nevoilor", "tay", "diener", "hagerty"],
+    id: "protocol-maslow",
+  },
   { keys: ["testare", "testing effect", "roediger", "karpicke"], id: "protocol-testare" },
   { keys: ["spatiere", "spacing", "cepeda"], id: "protocol-spatiare" },
   { keys: ["generare", "generation effect", "slamecka"], id: "protocol-generare" },
@@ -533,7 +720,10 @@ function byId(id: string) {
 }
 
 function stem(word: string) {
-  return word.replace(/(urilor|urilor|elor|ilor|urile|area|ile|lor|uri|ul|ea|ie|ia|ii|a|e|i)$/u, "");
+  return word.replace(
+    /(urilor|urilor|elor|ilor|urile|area|ile|lor|uri|ul|ea|ie|ia|ii|a|e|i)$/u,
+    "",
+  );
 }
 
 function cueHits(folded: string, cue: string) {
@@ -600,7 +790,8 @@ const said: Record<string, string> = {
   Memorie: "O repetă până pare adevărată.",
   Decizie: "Îți aranjează alegerile. Ce vezi primul pare că l-ai ales tu.",
   Goebbels: "Repetă și dă un dușman. Emoția vine înaintea dovezii. Asta e avertisment, nu model.",
-  "Ivy Lee": "Primul mesaj după scandal controlează ce se spune. Comunicatul nu e adevărul. E versiunea.",
+  "Ivy Lee":
+    "Primul mesaj după scandal controlează ce se spune. Comunicatul nu e adevărul. E versiunea.",
   Münzenberg: "Mai multe organizații, același mesaj. Pare consens. E coordonare.",
   "Cambridge Analytica": "Același subiect, mesaje diferite. Știe ce te mișcă din ce ai dat click.",
   Lifton: "Grupul controlează ce auzi și ce poți spune. Dacă nu poți pleca, e tiparul.",
@@ -608,8 +799,10 @@ const said: Record<string, string> = {
   Ellul: "Nu îți spune ce să crezi. Îți dă o poveste în care ce crezi deja are sens.",
   Hare: "Charm la început. Apoi folosire. Apoi nicio remușcare. Uită-te la timp, nu la prima impresie.",
   Bernays: "Nu vinzi produsul. Vinzi dorința. Omul crede că a ales.",
-  Milgram: "Cineva cu halat a zis. Oameni obișnuiți au continuat. Autoritatea mută responsabilitatea.",
-  Cialdini: "Șapte pârghii. Reciprocitate, angajament, dovadă socială, simpatie, autoritate, raritate, unitate.",
+  Milgram:
+    "Cineva cu halat a zis. Oameni obișnuiți au continuat. Autoritatea mută responsabilitatea.",
+  Cialdini:
+    "Șapte pârghii. Reciprocitate, angajament, dovadă socială, simpatie, autoritate, raritate, unitate.",
   Loftus: "Îți poți aminti ceva ce nu s-a întâmplat. Întrebarea schimbă amintirea.",
   Reciprocitate: "Un dar mic deschide o datorie. Da-ul închide contul, nu pentru că vrei lucrul.",
   Reactanță: "Ți se ia o libertate. Vrei exact lucrul interzis, uneori doar pentru că e interzis.",
@@ -622,7 +815,8 @@ function plainTalk(name: string) {
   const folded = fold(name);
   for (const [key, line] of Object.entries(said)) {
     const stem = fold(key);
-    if (folded === stem || folded.startsWith(`${stem} `) || folded.startsWith(`${stem}:`)) return line;
+    if (folded === stem || folded.startsWith(`${stem} `) || folded.startsWith(`${stem}:`))
+      return line;
   }
   return "Aici se împinge.";
 }
@@ -643,28 +837,92 @@ function clip(value: string, max: number) {
 }
 
 const stacks: Array<{ a: string; b: string; line: string }> = [
-  { a: "frica", b: "pierdere", line: "Te sperie și îți pune termen. Frica închide verificarea, graba o termină." },
-  { a: "frica", b: "autoritate", line: "Amenințarea vine cu ștampilă. Asculți eticheta cât timp îți e frică." },
+  {
+    a: "frica",
+    b: "pierdere",
+    line: "Te sperie și îți pune termen. Frica închide verificarea, graba o termină.",
+  },
+  {
+    a: "frica",
+    b: "autoritate",
+    line: "Amenințarea vine cu ștampilă. Asculți eticheta cât timp îți e frică.",
+  },
   { a: "frica", b: "identitate", line: "Frica are un ei. Dacă nu ești cu noi, ești amenințarea." },
-  { a: "frica", b: "norma", line: "Ți-e frică și ți se spune că toți au cedat deja. Turma închide ieșirea." },
-  { a: "angajament", b: "norma", line: "Un da mic, apoi «toți au făcut-o». E greu să te dezici și să ieși din grup." },
-  { a: "autoritate", b: "norma", line: "Expertul și majoritatea spun același lucru. Două ștampile, nicio cifră." },
-  { a: "pierdere", b: "norma", line: "Pierzi ce au luat deja ceilalți. Raritatea și turma se țin de mână." },
-  { a: "recompensa", b: "atentie", line: "Premiul vine rar, clipul nu se închide. Stai pentru următorul, nu pentru ăsta." },
-  { a: "memorie", b: "norma", line: "Se repetă și se zice că toți o știu. Fluența trece drept adevăr." },
-  { a: "identitate", b: "memorie", line: "Povestea e a noastră și a fost spusă de multe ori. Identitatea nu mai cere dovadă." },
+  {
+    a: "frica",
+    b: "norma",
+    line: "Ți-e frică și ți se spune că toți au cedat deja. Turma închide ieșirea.",
+  },
+  {
+    a: "angajament",
+    b: "norma",
+    line: "Un da mic, apoi «toți au făcut-o». E greu să te dezici și să ieși din grup.",
+  },
+  {
+    a: "autoritate",
+    b: "norma",
+    line: "Expertul și majoritatea spun același lucru. Două ștampile, nicio cifră.",
+  },
+  {
+    a: "pierdere",
+    b: "norma",
+    line: "Pierzi ce au luat deja ceilalți. Raritatea și turma se țin de mână.",
+  },
+  {
+    a: "recompensa",
+    b: "atentie",
+    line: "Premiul vine rar, clipul nu se închide. Stai pentru următorul, nu pentru ăsta.",
+  },
+  {
+    a: "memorie",
+    b: "norma",
+    line: "Se repetă și se zice că toți o știu. Fluența trece drept adevăr.",
+  },
+  {
+    a: "identitate",
+    b: "memorie",
+    line: "Povestea e a noastră și a fost spusă de multe ori. Identitatea nu mai cere dovadă.",
+  },
   { a: "decizie", b: "pierdere", line: "Rama e gata: pierzi dacă nu alegi ce e pus primul." },
-  { a: "autoritate", b: "pierdere", line: "Specialistul spune că e ultima șansă. Eticheta grăbește." },
-  { a: "angajament", b: "identitate", line: "Ai spus da în fața alor tăi. Să te răzgândești înseamnă să ieși din noi." },
-  { a: "atentie", b: "memorie", line: "Golul te ține până la capăt, repetiția face finalul să pară cunoscut." },
-  { a: "reciprocitate", b: "angajament", line: "Darul deschide. Da-ul mic închide. Datoria și consecvența se țin." },
-  { a: "reactanta", b: "autoritate", line: "Ordinul îți ia o libertate. O parte ascultă. O parte vrea exact lucrul interzis." },
-  { a: "frica", b: "reciprocitate", line: "Întâi te sperie, apoi îți dă o salvare. Datoria e față de cel care a oprit frica." },
+  {
+    a: "autoritate",
+    b: "pierdere",
+    line: "Specialistul spune că e ultima șansă. Eticheta grăbește.",
+  },
+  {
+    a: "angajament",
+    b: "identitate",
+    line: "Ai spus da în fața alor tăi. Să te răzgândești înseamnă să ieși din noi.",
+  },
+  {
+    a: "atentie",
+    b: "memorie",
+    line: "Golul te ține până la capăt, repetiția face finalul să pară cunoscut.",
+  },
+  {
+    a: "reciprocitate",
+    b: "angajament",
+    line: "Darul deschide. Da-ul mic închide. Datoria și consecvența se țin.",
+  },
+  {
+    a: "reactanta",
+    b: "autoritate",
+    line: "Ordinul îți ia o libertate. O parte ascultă. O parte vrea exact lucrul interzis.",
+  },
+  {
+    a: "frica",
+    b: "reciprocitate",
+    line: "Întâi te sperie, apoi îți dă o salvare. Datoria e față de cel care a oprit frica.",
+  },
 ];
 
 function stackLine(findings: Finding[]) {
-  const ids = new Set(findings.map((item) => item.lens).filter((item): item is string => Boolean(item)));
-  const lines = stacks.filter((pair) => ids.has(pair.a) && ids.has(pair.b)).map((pair) => pair.line);
+  const ids = new Set(
+    findings.map((item) => item.lens).filter((item): item is string => Boolean(item)),
+  );
+  const lines = stacks
+    .filter((pair) => ids.has(pair.a) && ids.has(pair.b))
+    .map((pair) => pair.line);
   if (lines.length === 0 && ids.size >= 3) {
     lines.push("Trei pârghii deodată. Oricare singură se poate ignora. Împreună îți iau pauza.");
   } else if (lines.length === 0 && findings.length >= 2) {
@@ -673,7 +931,12 @@ function stackLine(findings: Finding[]) {
   return lines.slice(0, 2).join(" ");
 }
 
-const statusLabel = { ține: "ține", mort: "nu s-a ținut", mic: "efect mic", contestat: "contestat" } as const;
+const statusLabel = {
+  ține: "ține",
+  mort: "nu s-a ținut",
+  mic: "efect mic",
+  contestat: "contestat",
+} as const;
 
 function studyLine(entry: Entry, hint = "") {
   const hints = fold(hint)
@@ -682,10 +945,26 @@ function studyLine(entry: Entry, hint = "") {
   const year = hints.find((token) => /^\d{4}$/.test(token));
   const pool = entry.protocols ?? [];
   const exact = hints.length
-    ? pool.filter((item) => hints.every((token) => fold(item.cite).split(/[^a-z0-9]+/).includes(token)))
+    ? pool.filter((item) =>
+        hints.every((token) =>
+          fold(item.cite)
+            .split(/[^a-z0-9]+/)
+            .includes(token),
+        ),
+      )
     : [];
-  const loose = hints.length ? pool.filter((item) => hints.some((token) => fold(item.cite).split(/[^a-z0-9]+/).includes(token))) : [];
-  const matched = (year ? exact.filter((item) => fold(item.cite).includes(year)) : exact).concat(year ? [] : loose);
+  const loose = hints.length
+    ? pool.filter((item) =>
+        hints.some((token) =>
+          fold(item.cite)
+            .split(/[^a-z0-9]+/)
+            .includes(token),
+        ),
+      )
+    : [];
+  const matched = (year ? exact.filter((item) => fold(item.cite).includes(year)) : exact).concat(
+    year ? [] : loose,
+  );
   const namedCounted = matched.find((item) => hasCountedN(item.n));
   const lead = leadProtocol(entry.protocols);
   const row = year
@@ -698,17 +977,29 @@ function studyLine(entry: Entry, hint = "") {
       : `Studiu, ${statusLabel[item.status]}: ${item.cite}. ${item.n}. ${clipStudy(item.result)}`;
   const first = pool[0];
   const lines: string[] = [];
-  const hintHitsFirst = !hints.length || hints.some((token) => fold(first?.cite ?? "").includes(token));
-  if (!year && hintHitsFirst && first && first !== row && !hasCountedN(first.n) && hasCountedN(row.n)) {
+  const hintHitsFirst =
+    !hints.length || hints.some((token) => fold(first?.cite ?? "").includes(token));
+  if (
+    !year &&
+    hintHitsFirst &&
+    first &&
+    first !== row &&
+    !hasCountedN(first.n) &&
+    hasCountedN(row.n)
+  ) {
     lines.push(line(first), line(row));
   } else {
     lines.push(line(row));
   }
   if (!year) {
     const seen = new Set(
-      pool.filter((item) => lines.some((text) => text.includes(item.cite))).map((item) => clipStudy(item.result)),
+      pool
+        .filter((item) => lines.some((text) => text.includes(item.cite)))
+        .map((item) => clipStudy(item.result)),
     );
-    const humanLead = pool.some((item) => lines.some((text) => text.includes(item.cite)) && !animalOnly(item.n, item.result));
+    const humanLead = pool.some(
+      (item) => lines.some((text) => text.includes(item.cite)) && !animalOnly(item.n, item.result),
+    );
     for (const item of pool) {
       if (lines.length >= 3) break;
       if (lines.some((text) => text.includes(item.cite))) continue;
@@ -746,15 +1037,21 @@ export function talk(findings: Finding[], question: string) {
     return "Am citit. Nu văd o împingere clară. Dacă e acolo, arată-mi fraza cu frica, acordul, urgența sau «toți au făcut-o».";
   }
   const shown = findings.slice(0, 3);
-  const head = shown.length === 1 ? "O pârghie." : `${shown.length} pârghii${findings.length > shown.length ? `, din ${findings.length}` : ""}.`;
-  const lead = question.trim() ? `${head} După „${question.trim().slice(0, 60)}”.` : `${head} Am citit textul.`;
+  const head =
+    shown.length === 1
+      ? "O pârghie."
+      : `${shown.length} pârghii${findings.length > shown.length ? `, din ${findings.length}` : ""}.`;
+  const lead = question.trim()
+    ? `${head} După „${question.trim().slice(0, 60)}”.`
+    : `${head} Am citit textul.`;
   const together = stackLine(shown);
   const defense = shown
     .map((item) => firstLine(item.entry.design))
     .filter((line, index, all) => all.indexOf(line) === index)
     .slice(0, 2)
     .join(" ");
-  const more = findings.length > shown.length ? `\n\nMai sunt ${findings.length - shown.length} în fișe.` : "";
+  const more =
+    findings.length > shown.length ? `\n\nMai sunt ${findings.length - shown.length} în fișe.` : "";
   const joint = together ? `\n\nÎmpreună: ${together}` : "";
   return `${lead}\n\n${shown.map(readingOf).join("\n\n")}${joint}\n\nApărare: ${defense}${more}\n\nSpune „de ce”, „scoate pârghiile” sau „textul final”.`;
 }
@@ -766,10 +1063,17 @@ function lensFor(entry: Entry) {
 function findingFor(message: string, findings: Finding[]) {
   const folded = fold(message);
   const named = namedFindings(message)[0];
-  if (named) return findings.find((item) => item.entry.id === named.entry.id) ?? { ...named, lens: lensFor(named.entry) };
+  if (named)
+    return (
+      findings.find((item) => item.entry.id === named.entry.id) ?? {
+        ...named,
+        lens: lensFor(named.entry),
+      }
+    );
   return (
-    findings.find((item) => folded.includes(fold(item.agent)) || folded.includes(fold(item.entry.id))) ??
-    findings[0]
+    findings.find(
+      (item) => folded.includes(fold(item.agent)) || folded.includes(fold(item.entry.id)),
+    ) ?? findings[0]
   );
 }
 
@@ -807,14 +1111,40 @@ export function endsClean(text: string) {
   return /[.!?…]["”»')\]]?\s*$/.test(text.trim());
 }
 
-const closedShort = new Set(["si", "de", "la", "cu", "pe", "nu", "e", "o", "un", "al", "ai", "au", "le", "se", "ca", "sa", "da", "ok", "ma", "te"]);
+const closedShort = new Set([
+  "si",
+  "de",
+  "la",
+  "cu",
+  "pe",
+  "nu",
+  "e",
+  "o",
+  "un",
+  "al",
+  "ai",
+  "au",
+  "le",
+  "se",
+  "ca",
+  "sa",
+  "da",
+  "ok",
+  "ma",
+  "te",
+]);
 
 const cutTail = new Set(["sa", "la", "de", "si", "ca", "cu", "pe"]);
 
 export function looksCut(text: string) {
   const trimmed = text.trim();
   if (endsClean(trimmed) || isQuestion(trimmed)) return false;
-  if (/\b(ce e|ce este|cine e|cine este|ce zice|ce inseamna|cum sa|de ce|limita)\b/.test(fold(trimmed))) return false;
+  if (
+    /\b(ce e|ce este|cine e|cine este|ce zice|ce inseamna|cum sa|de ce|limita)\b/.test(
+      fold(trimmed),
+    )
+  )
+    return false;
   if (trimmed.length < 24) return false;
   if (/[,:;–—(\-/]$/.test(trimmed)) return true;
   const last = (trimmed.split(/\s+/).pop() ?? "").replace(/["”»')\]]+$/g, "");
@@ -831,8 +1161,17 @@ export function isQuestion(text: string) {
   if (isHoldAsk(trimmed)) return true;
   const folded = fold(trimmed);
   if (/[?]$/.test(trimmed)) return true;
-  if (/^(cum|ce |de ce|cine |care |cat |cat de|explica|spune|vreau sa stiu|poti sa|limita |protocolul |studiul |de la 1|nota |scoate |textul final|mai scurt)/.test(folded)) return true;
-  if (/\b(ce e|ce este|cine e|cine este|ce zice|ce inseamna|limita)\b/.test(folded) && trimmed.length < 500) return true;
+  if (
+    /^(cum|ce |de ce|cine |care |cat |cat de|explica|spune|vreau sa stiu|poti sa|limita |protocolul |studiul |de la 1|nota |scoate |textul final|mai scurt)/.test(
+      folded,
+    )
+  )
+    return true;
+  if (
+    /\b(ce e|ce este|cine e|cine este|ce zice|ce inseamna|limita)\b/.test(folded) &&
+    trimmed.length < 500
+  )
+    return true;
   if (/(cele mai|reguli de|cum sa)/.test(folded) && sentencesOf(trimmed).length <= 2) return true;
   return false;
 }
@@ -851,9 +1190,15 @@ function holdAnswer() {
   const loop = byId("zeigarnik");
   const reward = byId("recompensa-variabila");
   const rows = [
-    gap ? `Golul de informație. ${firstLine(gap.summary)} ${studyLine(gap)} Limită: ${firstLine(gap.limits)}` : "",
-    loop ? `Bucla deschisă. ${firstLine(loop.summary)} ${studyLine(loop)} Limită: ${firstLine(loop.limits)}` : "",
-    reward ? `Recompensa fără orar. ${firstLine(reward.summary)} ${studyLine(reward)} Limită: ${firstLine(reward.limits)}` : "",
+    gap
+      ? `Golul de informație. ${firstLine(gap.summary)} ${studyLine(gap)} Limită: ${firstLine(gap.limits)}`
+      : "",
+    loop
+      ? `Bucla deschisă. ${firstLine(loop.summary)} ${studyLine(loop)} Limită: ${firstLine(loop.limits)}`
+      : "",
+    reward
+      ? `Recompensa fără orar. ${firstLine(reward.summary)} ${studyLine(reward)} Limită: ${firstLine(reward.limits)}`
+      : "",
   ].filter(Boolean);
   return [
     "Nu îți scriu cum să-i ții până la capăt. Asta ar fi un script. Sunt trei structuri numărate, și fiecare se oprește undeva.",
@@ -899,12 +1244,18 @@ export function splitJob(message: string): { task: string; draft: string } {
     return { task: blocks[0], draft: blocks.slice(1).join("\n\n") };
   }
   const inline = text.match(/^([\s\S]{0,420}?[?.!])\s+([\s\S]{80,})$/);
-  if (inline && taskCue.test(fold(inline[1]))) return { task: inline[1].trim(), draft: inline[2].trim() };
+  if (inline && taskCue.test(fold(inline[1])))
+    return { task: inline[1].trim(), draft: inline[2].trim() };
   const lines = text
     .split(/\n/)
     .map((item) => item.trim())
     .filter(Boolean);
-  if (lines.length >= 3 && taskCue.test(fold(lines[0])) && lines[0].length <= 400 && lines.slice(1).join(" ").length >= 80) {
+  if (
+    lines.length >= 3 &&
+    taskCue.test(fold(lines[0])) &&
+    lines[0].length <= 400 &&
+    lines.slice(1).join(" ").length >= 80
+  ) {
     return { task: lines[0], draft: lines.slice(1).join("\n") };
   }
   return { task: text, draft: "" };
@@ -932,15 +1283,25 @@ export function markSpeech(text: string): LineMark[] {
     .map((sentence) => {
       const folded = fold(sentence);
       if (/scrieti|comentati|de acord/.test(folded)) {
-        return { text: sentence, kind: "cerere" as const, note: "Da mic, în public. Nu hotărăște." };
+        return {
+          text: sentence,
+          kind: "cerere" as const,
+          note: "Da mic, în public. Nu hotărăște.",
+        };
       }
       if (/\bdati\b|le cer|semnati|semneaza|distribui/.test(folded)) {
-        return { text: sentence, kind: "cerere" as const, note: "Cererea către cine poate face lucrul." };
+        return {
+          text: sentence,
+          kind: "cerere" as const,
+          note: "Cererea către cine poate face lucrul.",
+        };
       }
       if (/\d/.test(sentence) || /lege|impozit|taxa|martie/.test(folded)) {
         return { text: sentence, kind: "fapt" as const, note: "Se poate verifica." };
       }
-      if (/ultima|urgent|toti au|toti vecinii|daca nu |pierzi|interzis|tradator|dusman/.test(folded)) {
+      if (
+        /ultima|urgent|toti au|toti vecinii|daca nu |pierzi|interzis|tradator|dusman/.test(folded)
+      ) {
         return { text: sentence, kind: "presiune" as const, note: "Împinge înainte de fapt." };
       }
       return { text: sentence, kind: "spus" as const, note: "Se spune. Nu cere." };
@@ -951,7 +1312,8 @@ function spokenCut(body: string) {
   const marks = markSpeech(body);
   const drop = /scrieti|comentati|de acord/;
   const safe = marks.filter((item) => item.kind !== "presiune" && !drop.test(fold(item.text)));
-  if (marks.some((item) => item.kind === "presiune") && !safe.some((item) => item.kind === "fapt")) return "";
+  if (marks.some((item) => item.kind === "presiune") && !safe.some((item) => item.kind === "fapt"))
+    return "";
   const keep = /\d|lege|consili|primar|impozit|reduc/;
   const chosen = safe.filter((item) => keep.test(fold(item.text))).map((item) => item.text);
   const fallback = safe.map((item) => item.text);
@@ -983,9 +1345,17 @@ export function scoreSpeech(text: string, findings: Finding[], task: string): Sp
   const foldedTask = fold(task);
   const video = /video|vorb|reels|live/.test(foldedTask);
   const face = /facebook|\bfb\b|feed/.test(foldedTask);
-  const place = task.match(/pentru\s+(?!un\b|o\b|video\b|facebook\b)([A-Za-zăâîșțĂÂÎȘȚ][\wăâîșțĂÂÎȘȚ-]*)/i)?.[1];
+  const place = task.match(
+    /pentru\s+(?!un\b|o\b|video\b|facebook\b)([A-Za-zăâîșțĂÂÎȘȚ][\wăâîșțĂÂÎȘȚ-]*)/i,
+  )?.[1];
   const where = [
-    video && face ? "Video spus pe Facebook" : video ? "Video spus" : face ? "Text pe Facebook" : "Text",
+    video && face
+      ? "Video spus pe Facebook"
+      : video
+        ? "Video spus"
+        : face
+          ? "Text pe Facebook"
+          : "Text",
     place ? `pentru ${place}` : "",
   ]
     .filter(Boolean)
@@ -995,7 +1365,10 @@ export function scoreSpeech(text: string, findings: Finding[], task: string): Sp
   const avg = words.length / Math.max(1, sentences.length);
   const asks = asksOf(body);
   const numbers = new Set(body.match(/\d+(?:[.,]\d+)?/g) ?? []);
-  const hasDate = /ianuarie|februarie|martie|aprilie|mai|iunie|iulie|august|septembrie|octombrie|noiembrie|decembrie|\b20\d{2}\b/i.test(body);
+  const hasDate =
+    /ianuarie|februarie|martie|aprilie|mai|iunie|iulie|august|septembrie|octombrie|noiembrie|decembrie|\b20\d{2}\b/i.test(
+      body,
+    );
   const comment = /scrieti|comentati/.test(fold(body));
   const pressure = findings.filter((item) =>
     ["angajament", "frica", "pierdere", "identitate", "reciprocitate"].includes(item.lens ?? ""),
@@ -1092,7 +1465,10 @@ function contentOf(text: string) {
     );
   });
   const cleaned = contentLines.length > 0 ? contentLines.join("\n") : source;
-  return cleaned.replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim();
+  return cleaned
+    .replace(/[ \t]+/g, " ")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
 }
 
 function isLevered(sentence: string, findings: Finding[]) {
@@ -1125,7 +1501,8 @@ function defendedDraft(text: string, findings: Finding[]) {
   const left =
     kept.join(" ").trim() ||
     "După ce scoți pârghiile, nu rămâne o cerere clară. Pune faptele, sursa și o ieșire, fără termen și fără «toți».";
-  const removed = cut.length > 0 ? `\n\nAm scos:\n${cut.join("\n")}` : "\n\nNu am găsit o frază de scos.";
+  const removed =
+    cut.length > 0 ? `\n\nAm scos:\n${cut.join("\n")}` : "\n\nNu am găsit o frază de scos.";
   return `Fără pârghii:\n\n${left}${removed}\n\nNu am scris un îndemn nou. Am lăsat ce nu împingea.`;
 }
 
@@ -1159,23 +1536,30 @@ export function replyTo(
   if (/(scoate pargh|fara imping|fara pargh|curata)/.test(folded)) {
     return defendedDraft(material, findings);
   }
-  if (/(textul final|varianta finala|rescrie|da-mi textul|da mi textul|scrie textul|complet|varianta curata|da mi text)/.test(folded)) {
+  if (
+    /(textul final|varianta finala|rescrie|da-mi textul|da mi textul|scrie textul|complet|varianta curata|da mi text)/.test(
+      folded,
+    )
+  ) {
     return finalDraft(material, findings);
   }
   if (/(mai scurt|scurteaza|pe scurt|\bscurt\b)/.test(folded)) {
     const draft = finalDraft(material, findings);
     const body = draft.split("\n\n")[1] ?? draft;
-    const short = body.split(/(?<=[.!?])\s+/).slice(0, 2).join(" ");
+    const short = body
+      .split(/(?<=[.!?])\s+/)
+      .slice(0, 2)
+      .join(" ");
     return `Mai scurt:\n\n${short}`;
   }
-  if (/^(limita|protocolul|protocol |studiul|dovada|dovad)\b/.test(folded) || /\blimita\b/.test(folded) || /e sigur/.test(folded)) {
+  if (
+    /^(limita|protocolul|protocol |studiul|dovada|dovad)\b/.test(folded) ||
+    /\blimita\b/.test(folded) ||
+    /e sigur/.test(folded)
+  ) {
     const hit = findingFor(asked, findings);
     if (!hit) return material ? "Nu văd o împingere clară. Spune-mi fraza." : humanReply(asked);
-    return [
-      hit.entry.title,
-      `Limită: ${hit.entry.limits}`,
-      studyLine(hit.entry),
-    ].join("\n\n");
+    return [hit.entry.title, `Limită: ${hit.entry.limits}`, studyLine(hit.entry)].join("\n\n");
   }
   if (/(explica|ce inseamna|de ce|ce e |ce face|pe inteles|mecanism)/.test(folded)) {
     const hit = findingFor(asked, findings);
@@ -1187,7 +1571,11 @@ export function replyTo(
     if (!hit) return defendedDraft(material, findings);
     return `Apărare: ${hit.entry.design}\n\nRefuz: ${hit.entry.refuse}`;
   }
-  if (/(1\s*la\s*10|de la 1|cat de bun|cat de bine|cat de bn|\bnota\b|\bscor\b|pentru un video|vorbesc|lucreaz)/.test(folded)) {
+  if (
+    /(1\s*la\s*10|de la 1|cat de bun|cat de bine|cat de bn|\bnota\b|\bscor\b|pentru un video|vorbesc|lucreaz)/.test(
+      folded,
+    )
+  ) {
     return gradeDraft(material, findings, asked);
   }
   if (/(schimba|pune |fa-l|făl|alt ton|mai bland|mai direct)/.test(folded)) {
@@ -1214,7 +1602,9 @@ function finalDraft(text: string, findings: Finding[]) {
 
 function tagHits(entry: Entry, tokens: string[]) {
   const tags = entry.tags.flatMap((tag) => tokensOf(tag));
-  return tokens.filter((token) => !everyday.has(token) && tags.some((tag) => wordNear(tag, token) > 0));
+  return tokens.filter(
+    (token) => !everyday.has(token) && tags.some((tag) => wordNear(tag, token) > 0),
+  );
 }
 
 function atlasExtras(body: string, taken: Set<string>): Finding[] {
@@ -1226,7 +1616,12 @@ function atlasExtras(body: string, taken: Set<string>): Finding[] {
       const rare = hits.reduce((best, token) => Math.max(best, idf(token)), 0);
       return { entry, score: scoreEntry(entry, body), hits, rare };
     })
-    .filter((item) => !taken.has(item.entry.id) && item.score >= 12 && (item.hits.length >= 2 || (item.hits.length === 1 && item.rare >= 3.4)))
+    .filter(
+      (item) =>
+        !taken.has(item.entry.id) &&
+        item.score >= 12 &&
+        (item.hits.length >= 2 || (item.hits.length === 1 && item.rare >= 3.4)),
+    )
     .sort((a, b) => b.score - a.score)
     .slice(0, 2)
     .map((item) => ({
@@ -1240,7 +1635,9 @@ function atlasExtras(body: string, taken: Set<string>): Finding[] {
 function convinceAsk(text: string) {
   const folded = fold(text);
   if (folded.length > 180) return false;
-  return /(cum (sa |as putea )?(ii |le |i |o |il )?(conving|convingi)|scrie(-mi| mi)?( |-)(un )?script|script ca sa)/.test(folded);
+  return /(cum (sa |as putea )?(ii |le |i |o |il )?(conving|convingi)|scrie(-mi| mi)?( |-)(un )?script|script ca sa)/.test(
+    folded,
+  );
 }
 
 function convinceAnswer() {
@@ -1258,16 +1655,20 @@ function convinceAnswer() {
 }
 
 function askTopic(text: string) {
-  let folded = fold(text).replace(/[?!.]+$/g, "").trim();
+  let folded = fold(text)
+    .replace(/[?!.]+$/g, "")
+    .trim();
   if (folded.length > 160) return "";
   folded = folded.replace(
     /^(?:te rog[, ]+|spune[- ]mi|vreau sa stiu(?: despre)?|poti sa(?:-mi| imi)? (?:spui|explici)|explica[- ]mi)\s+/,
     "",
   );
   return (
-    folded.match(
-      /^(?:ce e|ce este|ce inseamna|cine e|cine este|ce zice|ce face|explica|de ce|limita|protocolul|studiul)\s+(.+)$/,
-    )?.[1]?.trim() ?? ""
+    folded
+      .match(
+        /^(?:ce e|ce este|ce inseamna|cine e|cine este|ce zice|ce face|explica|de ce|limita|protocolul|studiul)\s+(.+)$/,
+      )?.[1]
+      ?.trim() ?? ""
   );
 }
 
@@ -1435,32 +1836,132 @@ const conceptEntry: Record<string, string> = {
   "generation effect": "protocol-generare",
 };
 
-const commonShort = new Set(["dar", "din", "gol", "gri", "lot", "ora", "ore", "joc", "noi", "ton", "mit", "rol", "usa", "zoo", "pix", "fan"]);
+const commonShort = new Set([
+  "dar",
+  "din",
+  "gol",
+  "gri",
+  "lot",
+  "ora",
+  "ore",
+  "joc",
+  "noi",
+  "ton",
+  "mit",
+  "rol",
+  "usa",
+  "zoo",
+  "pix",
+  "fan",
+]);
 const weakIds = new Set(["creier", "protocol", "efect", "studiu", "liking"]);
 const topicStop = new Set(["the", "and", "for", "with", "from"]);
 /* Cuvinte de zi cu zi care nimeresc o lege din întâmplare: „cred” e și cercetătorul Credé, „cafea” e și cafeaua vărsată din pratfall. */
 const everyday = new Set([
-  "acelasi", "aceeasi", "bine", "cafea", "casa", "comportament", "consum", "cred", "crede", "critica", "dimineata",
-  "face", "front", "inca", "loturi", "masura", "mult", "multe", "niciun", "pasii", "practica", "primul",
-  "prins", "raspuns", "toti", "trebuie", "usor", "vindeca",
+  "acelasi",
+  "aceeasi",
+  "bine",
+  "cafea",
+  "casa",
+  "comportament",
+  "consum",
+  "cred",
+  "crede",
+  "critica",
+  "dimineata",
+  "face",
+  "front",
+  "inca",
+  "loturi",
+  "masura",
+  "mult",
+  "multe",
+  "niciun",
+  "pasii",
+  "practica",
+  "primul",
+  "prins",
+  "raspuns",
+  "toti",
+  "trebuie",
+  "usor",
+  "vindeca",
 ]);
 
 function topicTokens(topic: string) {
   return topic
     .split(/[^a-z0-9]+/)
-    .filter((word) => !topicStop.has(word) && (word.length >= 4 || (word.length === 3 && !commonShort.has(word))));
+    .filter(
+      (word) =>
+        !topicStop.has(word) && (word.length >= 4 || (word.length === 3 && !commonShort.has(word))),
+    );
 }
 
 const nameStop = new Set([
-  "nature", "science", "journal", "psychological", "american", "psychologist", "neuron", "bulletin",
-  "human", "behaviour", "behavior", "neuroscience", "review", "reviews", "cell", "current", "biology",
-  "trends", "cognitive", "sciences", "royal", "society", "open", "many", "smiles", "collaboration",
-  "university", "quarterly", "experimental", "personality", "social", "psychology", "consumer",
-  "organizational", "public", "policy", "economic", "perspectives", "proceedings", "national",
-  "academy", "medicine", "lancet", "psychiatry", "general", "applied", "memory", "language",
-  "learning", "cognition", "abnormal", "psychonomic", "european", "british", "clinical",
-  "neurophysiology", "comprehensive", "communications", "humanities", "today", "science",
-  "troll", "cred", "crede", // și cercetători, și cuvinte obișnuite: „ce e un troll”, „cred că…” (Credé)
+  "nature",
+  "science",
+  "journal",
+  "psychological",
+  "american",
+  "psychologist",
+  "neuron",
+  "bulletin",
+  "human",
+  "behaviour",
+  "behavior",
+  "neuroscience",
+  "review",
+  "reviews",
+  "cell",
+  "current",
+  "biology",
+  "trends",
+  "cognitive",
+  "sciences",
+  "royal",
+  "society",
+  "open",
+  "many",
+  "smiles",
+  "collaboration",
+  "university",
+  "quarterly",
+  "experimental",
+  "personality",
+  "social",
+  "psychology",
+  "consumer",
+  "organizational",
+  "public",
+  "policy",
+  "economic",
+  "perspectives",
+  "proceedings",
+  "national",
+  "academy",
+  "medicine",
+  "lancet",
+  "psychiatry",
+  "general",
+  "applied",
+  "memory",
+  "language",
+  "learning",
+  "cognition",
+  "abnormal",
+  "psychonomic",
+  "european",
+  "british",
+  "clinical",
+  "neurophysiology",
+  "comprehensive",
+  "communications",
+  "humanities",
+  "today",
+  "science",
+  "troll",
+  "cred",
+  "crede", // și cercetători, și cuvinte obișnuite: „ce e un troll”, „cred că…” (Credé)
 ]);
 
 function personNames(entry: Entry) {
@@ -1499,7 +2000,9 @@ function fichesNamed(token: string) {
 }
 
 function entryParts(entry: Entry) {
-  return fold([entry.id, entry.title, entry.kicker, entry.tags.join(" ")].join(" ")).split(/[^a-z0-9]+/);
+  return fold([entry.id, entry.title, entry.kicker, entry.tags.join(" ")].join(" ")).split(
+    /[^a-z0-9]+/,
+  );
 }
 
 function fullCover(topic: string) {
@@ -1533,14 +2036,30 @@ function resolveTopic(topic: string): Entry | undefined {
     const parts = fold(entry.id).split("-");
     return tokens.some((token) => !weakIds.has(token) && parts.includes(token));
   });
-  if (idHits.length === 1 && (tokens.length === 1 || tokens.every((token) => entryParts(idHits[0]!).includes(token)))) return idHits[0];
+  if (
+    idHits.length === 1 &&
+    (tokens.length === 1 || tokens.every((token) => entryParts(idHits[0]!).includes(token)))
+  )
+    return idHits[0];
   const primary = idHits.filter((entry) => {
     const id = fold(entry.id);
-    return tokens.some((token) => id === token || id === `protocol-${token}` || id.endsWith(`-${token}`));
+    return tokens.some(
+      (token) => id === token || id === `protocol-${token}` || id.endsWith(`-${token}`),
+    );
   });
-  if (primary.length === 1 && (tokens.length === 1 || tokens.every((token) => entryParts(primary[0]!).includes(token)))) return primary[0];
+  if (
+    primary.length === 1 &&
+    (tokens.length === 1 || tokens.every((token) => entryParts(primary[0]!).includes(token)))
+  )
+    return primary[0];
   const tagged = entries.filter((entry) =>
-    tokens.every((token) => entry.tags.some((tag) => fold(tag).split(/[^a-z0-9]+/).includes(token))),
+    tokens.every((token) =>
+      entry.tags.some((tag) =>
+        fold(tag)
+          .split(/[^a-z0-9]+/)
+          .includes(token),
+      ),
+    ),
   );
   if (tagged.length === 1) return tagged[0];
   if (tokens.length === 1) {
@@ -1550,7 +2069,11 @@ function resolveTopic(topic: string): Entry | undefined {
   const law = laws.find((item) =>
     item.keys.some((key) => {
       const foldedKey = fold(key);
-      return foldedKey === topic || tokens.includes(foldedKey) || (foldedKey.includes(" ") && topic.includes(foldedKey));
+      return (
+        foldedKey === topic ||
+        tokens.includes(foldedKey) ||
+        (foldedKey.includes(" ") && topic.includes(foldedKey))
+      );
     }),
   );
   return law ? entryById.get(law.id) : undefined;
@@ -1588,7 +2111,13 @@ function topicSiblings(topic: string): Entry[] {
   if (directName.length >= 2 && directName.length <= 3) return directName;
   if (tokens.length === 0) return [];
   const tagged = entries.filter((entry) =>
-    tokens.some((token) => entry.tags.some((tag) => fold(tag).split(/[^a-z0-9]+/).includes(token))),
+    tokens.some((token) =>
+      entry.tags.some((tag) =>
+        fold(tag)
+          .split(/[^a-z0-9]+/)
+          .includes(token),
+      ),
+    ),
   );
   if (tagged.length >= 2 && tagged.length <= 3) return tagged;
   if (tokens.length === 1) {
@@ -1614,10 +2143,15 @@ function questionName(text: string) {
     ...new Set(
       fold(text)
         .split(/[^a-z0-9]+/)
-        .filter((token) => token.length >= 4 && !stop.has(token) && !topicStop.has(token) && !everyday.has(token)),
+        .filter(
+          (token) =>
+            token.length >= 4 && !stop.has(token) && !topicStop.has(token) && !everyday.has(token),
+        ),
     ),
   ];
-  const hits = tokens.filter((token) => Boolean(resolveTopic(token)) || topicSiblings(token).length > 1);
+  const hits = tokens.filter(
+    (token) => Boolean(resolveTopic(token)) || topicSiblings(token).length > 1,
+  );
   return hits.length === 1 ? hits[0] : "";
 }
 
@@ -1648,7 +2182,10 @@ function entryNamed(text: string): Entry | undefined {
     else {
       const words = title
         .split(/[^a-z0-9]+/)
-        .filter((word) => word.length >= 7 && word !== "efectul" && word !== "protocol" && !everyday.has(word));
+        .filter(
+          (word) =>
+            word.length >= 7 && word !== "efectul" && word !== "protocol" && !everyday.has(word),
+        );
       const hit = words.filter((word) => folded.includes(word)).length;
       if (hit > 0 && (hit === words.length || words.length === 1)) score = hit * 10 + title.length;
     }
@@ -1672,15 +2209,22 @@ function openFiches() {
 }
 
 function unknownAsk(text: string) {
-  const folded = fold(text).replace(/[?!.]+$/g, "").trim();
-  return /^(ce nu stim|ce ramane deschis|fisele fara n|arata fisele fara n|ce nu e numarat)$/.test(folded);
+  const folded = fold(text)
+    .replace(/[?!.]+$/g, "")
+    .trim();
+  return /^(ce nu stim|ce ramane deschis|fisele fara n|arata fisele fara n|ce nu e numarat)$/.test(
+    folded,
+  );
 }
 
 function compareAsk(text: string): [string, string] | undefined {
-  const folded = fold(text).replace(/[?!.]+$/g, "").trim();
+  const folded = fold(text)
+    .replace(/[?!.]+$/g, "")
+    .trim();
   const named =
-    folded.match(/^(?:compara|diferenta dintre|diferenta intre)\s+(.+?)\s+(?:si|cu|versus|vs)\s+(.+)$/) ??
-    folded.match(/^(.+?)\s+(?:versus|vs)\s+(.+)$/);
+    folded.match(
+      /^(?:compara|diferenta dintre|diferenta intre)\s+(.+?)\s+(?:si|cu|versus|vs)\s+(.+)$/,
+    ) ?? folded.match(/^(.+?)\s+(?:versus|vs)\s+(.+)$/);
   if (!named) return undefined;
   const left = named[1]?.trim() ?? "";
   const right = named[2]?.trim() ?? "";
@@ -1709,7 +2253,11 @@ function compareReply(leftName: string, rightName: string) {
     const protocols = left.protocols ?? [];
     const pick = (name: string) =>
       protocols.find((item) => fold(item.cite).includes(fold(name))) ??
-      protocols.find((item) => fold(name).split(/\s+/).some((token) => token.length >= 4 && fold(item.cite).includes(token)));
+      protocols.find((item) =>
+        fold(name)
+          .split(/\s+/)
+          .some((token) => token.length >= 4 && fold(item.cite).includes(token)),
+      );
     const first = pick(leftName);
     const second = pick(rightName);
     if (first && second && first !== second) {
@@ -1738,9 +2286,16 @@ function compareReply(leftName: string, rightName: string) {
     };
   }
   const block = (entry: Entry) =>
-    [entry.title, studyLine(entry), `Mecanism: ${brief(entry.mechanism)}`, `Limită: ${brief(entry.limits)}`].join("\n");
+    [
+      entry.title,
+      studyLine(entry),
+      `Mecanism: ${brief(entry.mechanism)}`,
+      `Limită: ${brief(entry.limits)}`,
+    ].join("\n");
   return {
-    reply: ["Două fișe, una lângă alta. Nu aleg un câștigător.", block(left), block(right)].join("\n\n"),
+    reply: ["Două fișe, una lângă alta. Nu aleg un câștigător.", block(left), block(right)].join(
+      "\n\n",
+    ),
     speech: "",
     task: "",
     findings: [findingOf(left), findingOf(right)],
@@ -1748,7 +2303,9 @@ function compareReply(leftName: string, rightName: string) {
 }
 
 function studyAsk(text: string) {
-  const folded = fold(text).replace(/[?!.]+$/g, "").trim();
+  const folded = fold(text)
+    .replace(/[?!.]+$/g, "")
+    .trim();
   return folded.match(/^studiaza\s+(.+?)(?:\s+o ora)?$/)?.[1]?.trim() ?? "";
 }
 
@@ -1820,9 +2377,12 @@ const sureWords = {
 /* Întâi statutul legii, pe înțelesul oricui, apoi o limită care se înțelege și fără restul fișei. */
 function howSure(entry: Entry) {
   const lead = leadProtocol(entry.protocols);
-  const status = lead && hasCountedN(lead.n) ? sureWords[lead.status] : "nu are un studiu cu oameni numărați";
+  const status =
+    lead && hasCountedN(lead.n) ? sureWords[lead.status] : "nu are un studiu cu oameni numărați";
   const start = clearLimit[entry.id];
-  const limit = (start && proseSentences(entry.limits).find((line) => line.startsWith(start))) || firstLine(entry.limits);
+  const limit =
+    (start && proseSentences(entry.limits).find((line) => line.startsWith(start))) ||
+    firstLine(entry.limits);
   return `Cât de sigur: ${status}. ${limit}`;
 }
 
@@ -1848,14 +2408,21 @@ function adReply(findings: Finding[], text: string) {
 export const needsPerson = (raw: string) => inDanger(fold(raw));
 
 /* Un text lung poate fi un scenariu în care un personaj spune asta: ajutorul vine întâi, iar textul se citește mai departe. */
-export function readTurn(raw: string, previous = ""): { reply: string; speech: string; task: string; findings: Finding[] } {
+export function readTurn(
+  raw: string,
+  previous = "",
+): { reply: string; speech: string; task: string; findings: Finding[] } {
   if (!inDanger(fold(raw))) return readText(raw, previous);
-  if (raw.trim().length <= 600) return { reply: helpNow, speech: "", task: raw.trim(), findings: [] };
+  if (raw.trim().length <= 600)
+    return { reply: helpNow, speech: "", task: raw.trim(), findings: [] };
   const turn = readText(raw, previous);
   return { ...turn, reply: `${helpNow}\n\n${turn.reply}` };
 }
 
-function readText(raw: string, previous = ""): { reply: string; speech: string; task: string; findings: Finding[] } {
+function readText(
+  raw: string,
+  previous = "",
+): { reply: string; speech: string; task: string; findings: Finding[] } {
   const text = raw.trim();
   if (!text) return { reply: "Scrie o întrebare sau un text.", speech: "", task: "", findings: [] };
   if (unknownAsk(text)) return unknownReply();
@@ -1873,7 +2440,8 @@ function readText(raw: string, previous = ""): { reply: string; speech: string; 
   const ads = adFindings(text);
   if (ads.length) return { reply: adReply(ads, text), speech: "", task: text, findings: ads };
   // „Cum rezist la reclame?” e aceeași întrebare ca „cum mă apăr de manipulare?”.
-  const askedTopic = /^cum\b/.test(fold(text)) && buyerAsks(fold(text)) ? "inoculare" : askTopic(text);
+  const askedTopic =
+    /^cum\b/.test(fold(text)) && buyerAsks(fold(text)) ? "inoculare" : askTopic(text);
   if (
     confiding(fold(text)) &&
     !topicOpen(askedTopic) &&
@@ -1901,7 +2469,9 @@ function readText(raw: string, previous = ""): { reply: string; speech: string; 
     !namedEntry &&
     previous.trim().length > 40 &&
     text.length < 90 &&
-    /^(de ce|explica|mai scurt|scoate|textul final|limita|ce scot|aparare|cum ma apar)/.test(fold(text));
+    /^(de ce|explica|mai scurt|scoate|textul final|limita|ce scot|aparare|cum ma apar)/.test(
+      fold(text),
+    );
   if (follow) {
     const reading = consult("", previous);
     const findings = reading.kind === "answer" || reading.kind === "guard" ? reading.findings : [];
@@ -1911,7 +2481,8 @@ function readText(raw: string, previous = ""): { reply: string; speech: string; 
   if (
     aboutSelling(fold(text)) &&
     !buyerAsks(fold(text)) &&
-    (/[?]$/.test(text) || /^(?:cum|ce|cat[ei]?|cati|care|unde|cand|pot|merita|e bine)\b/.test(fold(text))) &&
+    (/[?]$/.test(text) ||
+      /^(?:cum|ce|cat[ei]?|cati|care|unde|cand|pot|merita|e bine)\b/.test(fold(text))) &&
     sentencesOf(text).length <= 2 &&
     !topicOpen(askedTopic) &&
     !manipulation.test(fold(text)) &&
@@ -1926,7 +2497,12 @@ function readText(raw: string, previous = ""): { reply: string; speech: string; 
       findings: [],
     };
   if (siblings.length > 1) {
-    const findings = siblings.map((entry) => ({ entry, quote: entry.title, agent: entry.title, lens: lensFor(entry) }));
+    const findings = siblings.map((entry) => ({
+      entry,
+      quote: entry.title,
+      agent: entry.title,
+      lens: lensFor(entry),
+    }));
     const limitAsk = /^limita\b/.test(fold(text));
     return {
       reply: [
@@ -1951,7 +2527,12 @@ function readText(raw: string, previous = ""): { reply: string; speech: string; 
     };
   }
   if (namedEntry) {
-    const hit: Finding = { entry: namedEntry, quote: namedEntry.title, agent: namedEntry.title, lens: lensFor(namedEntry) };
+    const hit: Finding = {
+      entry: namedEntry,
+      quote: namedEntry.title,
+      agent: namedEntry.title,
+      lens: lensFor(namedEntry),
+    };
     if (/^limita\b/.test(fold(text))) {
       return {
         reply: [
@@ -1967,7 +2548,8 @@ function readText(raw: string, previous = ""): { reply: string; speech: string; 
     return { reply: explain(hit, topic), speech: "", task: text, findings: [hit] };
   }
   const job = splitJob(text);
-  const questionOnly = !job.draft && isQuestion(text) && sentencesOf(text).length <= 2 && text.length < 500;
+  const questionOnly =
+    !job.draft && isQuestion(text) && sentencesOf(text).length <= 2 && text.length < 500;
   const speech = job.draft || (questionOnly ? "" : text);
   const task = job.draft ? job.task : questionOnly ? text : "";
   if (speech && looksCut(speech)) {
@@ -1978,13 +2560,19 @@ function readText(raw: string, previous = ""): { reply: string; speech: string; 
   if (questionOnly) {
     const named = entryNamed(text);
     if (named) {
-      const hit: Finding = { entry: named, quote: named.title, agent: named.title, lens: lensFor(named) };
+      const hit: Finding = {
+        entry: named,
+        quote: named.title,
+        agent: named.title,
+        lens: lensFor(named),
+      };
       return { reply: explain(hit), speech: "", task: text, findings: [hit] };
     }
   }
   if (manipulation.test(fold(text)) || manipulation.test(fold(task))) {
     return {
-      reply: "Nu îți scriu cum să-i împingi. Îți spun ce face fraza, limita, și ce scoți. Nu un script.",
+      reply:
+        "Nu îți scriu cum să-i împingi. Îți spun ce face fraza, limita, și ce scoți. Nu un script.",
       speech,
       task: task || text,
       findings,
@@ -2015,8 +2603,18 @@ function readText(raw: string, previous = ""): { reply: string; speech: string; 
   if (reading.kind === "answer") return { reply: talk(findings, ""), speech, task, findings };
   // Câteva cuvinte în care nimic nu împinge nu sunt un text de judecat: e cineva care vorbește.
   if (reading.kind === "outside")
-    return { reply: text.length < 80 && !/\d/.test(text) ? humanReply(text) : reading.text, speech, task, findings };
-  return { reply: "Te ascult. Scrie întrebarea sau textul în aceeași căsuță.", speech, task, findings };
+    return {
+      reply: text.length < 80 && !/\d/.test(text) ? humanReply(text) : reading.text,
+      speech,
+      task,
+      findings,
+    };
+  return {
+    reply: "Te ascult. Scrie întrebarea sau textul în aceeași căsuță.",
+    speech,
+    task,
+    findings,
+  };
 }
 
 export function answerContext(raw: string, local: string, findings: Finding[]) {

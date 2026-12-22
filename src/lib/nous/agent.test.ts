@@ -24,17 +24,27 @@ describe("creierul", () => {
   });
 
   it("prinde furia publică și dincolo de prima fișă a lentilei", () => {
-    const reading = consult("", "Furia din titlu oprește degetul. Indignarea se împarte mai departe.");
+    const reading = consult(
+      "",
+      "Furia din titlu oprește degetul. Indignarea se împarte mai departe.",
+    );
     assert.equal(reading.kind, "answer");
     if (reading.kind !== "answer") return;
     const fear = reading.agents.find((agent) => agent.id === "frica");
     assert.equal(fear?.hit, true);
     assert.notEqual(fear?.entry?.id, "salienta");
-    assert.ok(reading.findings.some((item) => item.entry.id === "grandstanding" || item.entry.id === "negativitate"));
+    assert.ok(
+      reading.findings.some(
+        (item) => item.entry.id === "grandstanding" || item.entry.id === "negativitate",
+      ),
+    );
   });
 
   it("recunoaște un nume din atlas și spune mecanismul", () => {
-    const reading = consult("", "Goebbels repeta același dușman pe toate canalele, fără contra-voce.");
+    const reading = consult(
+      "",
+      "Goebbels repeta același dușman pe toate canalele, fără contra-voce.",
+    );
     assert.equal(reading.kind, "answer");
     if (reading.kind !== "answer") return;
     assert.ok(reading.findings.some((item) => item.entry.id === "goebbels"));
@@ -80,7 +90,10 @@ describe("creierul", () => {
   });
 
   it("piciorul în ușă vine cu Freedman, nu cu o poveste", () => {
-    const reading = consult("", "Semnează întâi petiția mică pentru șoferi. După aceea acceptă panoul mare în grădină.");
+    const reading = consult(
+      "",
+      "Semnează întâi petiția mică pentru șoferi. După aceea acceptă panoul mare în grădină.",
+    );
     assert.equal(reading.kind, "answer");
     if (reading.kind !== "answer") return;
     assert.ok(reading.findings.some((item) => item.entry.id === "usa-in-usa"));
@@ -91,7 +104,10 @@ describe("creierul", () => {
   });
 
   it("apelul la frică citează meta-analiza, nu un comutator", () => {
-    const reading = consult("", "Dacă nu acționezi, pericolul te ajunge. Ți-e frică și nu ai nicio cale.");
+    const reading = consult(
+      "",
+      "Dacă nu acționezi, pericolul te ajunge. Ți-e frică și nu ai nicio cale.",
+    );
     assert.equal(reading.kind, "answer");
     if (reading.kind !== "answer") return;
     const said = talk(reading.findings, "");
@@ -167,7 +183,8 @@ describe("creierul", () => {
     const named = readTurn("ce e efectul spectatorului");
     assert.match(named.reply, /Darley/);
     assert.match(named.reply, /85/);
-    const speech = "Ultima șansă. Experții spun că toți vecinii au semnat deja împotriva lor. Dacă nu ești cu noi, pierzi tot.";
+    const speech =
+      "Ultima șansă. Experții spun că toți vecinii au semnat deja împotriva lor. Dacă nu ești cu noi, pierzi tot.";
     const follow = readTurn("de ce", speech);
     assert.match(follow.reply, /Mecanism:/);
     assert.equal(follow.speech, speech);
@@ -522,7 +539,8 @@ describe("creierul", () => {
     const bothBrehm = readTurn("ce e brehm");
     assert.match(bothBrehm.reply, /Reactanța/);
     assert.match(bothBrehm.reply, /0,66|225/);
-    const threat = "Ultima șansă. Experții spun că toți vecinii au semnat deja împotriva lor. Dacă nu ești cu noi, pierzi tot. Distribuie acum, înainte să șteargă.";
+    const threat =
+      "Ultima șansă. Experții spun că toți vecinii au semnat deja împotriva lor. Dacă nu ești cu noi, pierzi tot. Distribuie acum, înainte să șteargă.";
     const graded = readTurn(`notează de la 1 la 10 pentru un video. ${threat}`);
     assert.doesNotMatch(graded.reply, /Te ține în clip/);
     assert.match(graded.reply, /nu îți dau înapoi frazele de presiune/);
