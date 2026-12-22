@@ -115,7 +115,7 @@ pot fi lipite dintr-un chat sau dintr-un tabel: steluțele, numerele din față 
 Omul spune ce este, pentru cine și ce ar trebui să facă cel care îl primește. Se aplică doar regulile care țin la orice text sau
 imagine, spuse cu vorbe potrivite; prețurile stau închise până le deschide omul. O grabă falsă sau o părere inventată îl oprește
 și când nu se vinde nimic. Regulile despre preț, reamintiri și „pentru că meriți” vorbesc doar când se aude cel care vinde: între
-prieteni, colegi sau vecini tac.
+prieteni, colegi sau vecini tac, dacă autorul n-a scris că le vinde ceva („mesaj pentru vecini, vând gem”).
 
 Câteva greșeli sigure le vede pagina și fără Claude, la orice fel: vina spusă pe față („numai tu n-ai donat”), premiul pentru
 care omul plătește, câștigul garantat, promisiunea că vindecă, chiar dacă lângă ea scrie „medic”. Sumele mari promise pe lună

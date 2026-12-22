@@ -48,7 +48,7 @@ npm run filtru -- altceva lucru/mesaj.txt --ce "mesaj pe WhatsApp pentru vecini"
 
 La `altceva`, scrie în `--ce` și cui îi e făcut: „mesaj pentru clienți”, „mesaj pentru sora mea”, „ce spun la telefon când mă
 sună cineva”. După asta știe filtrul dacă se vinde ceva. Între prieteni, colegi sau vecini, regulile despre preț, reamintiri și
-„pentru că meriți” tac.
+„pentru că meriți” tac. Dacă le vinzi ceva, spune și asta: „mesaj pentru vecini, vând gem”.
 
 La imagini, citește întâi ce scrie pe ele și dă filtrului ce ai văzut, cu `--imagine lucru/citit.json`:
 
