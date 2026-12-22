@@ -347,6 +347,8 @@ export function homeCases({ check, open, done, film, laws }) {
       assert.match(await last(tab).innerText(), reply, text);
     }
     assert.deepEqual(await heads(tab), []);
+    // Răspunsul pentru care mulțumește omul nu se strânge.
+    assert.match(await tab.locator("#hTalk > details[open]").innerText(), /Nu pot deschide linkul/);
     // Un cuvânt costă doar întrebarea „ce e?”. Dacă omul spune că atât e, filtrul pornește.
     await tab.fill("#hText", "");
     await say(tab, "Rucsăcel");

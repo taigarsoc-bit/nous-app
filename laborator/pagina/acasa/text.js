@@ -364,7 +364,7 @@ const H_SAYS = [
   [/\bincreder/, "recenzii dovadă retur"],
   [/\b(?:incep|deschid|prim(?:a|ele) secund)/, "început primă curiozitate întrebare răspuns"],
   [/\b(?:tina|tin|tine|retin) minte\b/, "memorie amintire sfârșit"],
-  [/\b(?:mai sunt doar|ultimele|bucati|stoc)/, "stoc raritate puține"],
+  [/\b(?:mai sunt doar|bucati|stoc)/, "stoc raritate puține"],
 ];
 const hSays = (ask) => {
   const t = simplu(ask);

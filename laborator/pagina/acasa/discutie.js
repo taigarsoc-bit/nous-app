@@ -241,6 +241,8 @@ async function hSend(text, { imgs = [], video = null, fel = "", despre = "", num
       (!last.om && last.cate && imgs.length))
   )
     t.inloc = talk.mesaje.pop().n;
+  /* după un „mulțumesc”, răspunsul pentru care mulțumește rămâne deschis */
+  else if (last && !imgs.length && !video && hSmallTalk(text)) H.open.add(last.n);
   talk.mesaje.push(t);
   if (talk.mesaje.length > H_MAX) talk.mesaje.shift();
   talk.titlu ||= hTitle(hLinks(text).rest || text, 60) || (video ? video.name : "O poză");
