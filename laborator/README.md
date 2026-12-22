@@ -1,10 +1,32 @@
-# Laboratorul clipurilor
+# Pagina „Nous” (laboratorul)
 
 Pagina care verifică, înainte să publici, un clip scurt, un film lung de YouTube, un text vorbit, o reclamă, un produs sau
 o pagină de magazin, iar după publicare le pune lângă cifrele lor reale. A pornit din Nous și folosește atlasul lui:
 aceleași legi psihologice, cu aceleași studii și același statut (ține, efect mic, contestat, mort la replicare). Statutul
 nu e copiat, ci socotit cu regula din `src/lib/nous/protocol.ts`; studiile fără un număr de oameni citit au eticheta „fără
 N”, ca în aplicație.
+
+## Acasă: o căsuță și o discuție
+
+Pagina pornește acasă (`#acasa`), cu o singură căsuță în care omul pune orice: un text, o poză, un link, un video sau o
+întrebare. Tot ce urmează se întâmplă într-o discuție, sub ea.
+
+1. **Ce e.** Întâi semnele sigure, fără Claude: un fișier video, linkul unui clip, titluri de capitole, un script lung, „ține
+   minte”. Dacă nu ajung, o singură întrebare scurtă către Claude. Pagina scrie ce a înțeles; cu „Nu e asta” omul alege alt
+   fel, iar analiza pornită greșit se scoate.
+2. **Un material** trece prin filtrul care există deja. Formularul „Pas cu pas” e împrumutat: pagina îl completează, pornește
+   filtrul, apoi pune la loc ce scrisese omul în el. Se poate opri și continua.
+3. **Fișa** arată la fel pentru orice: ce oprește publicarea, ce nu e bine (cel mult trei), ce merge (cel mult două), varianta
+   îmbunătățită, cât de sigur e și ce mai poți întreba. O face `hCard()`, din documentul salvat de fiecare filtru; „Vezi tot”
+   deschide rezultatul întreg.
+4. **O întrebare** face două cereri: una alege din lista tuturor legilor și regulilor, cealaltă răspunde cu cele alese, puse
+   întregi. Doar legile date devin linkuri, iar când niciuna nu răspunde, pagina scrie asta. O variantă scrisă în chat e
+   căutată de cifre, nume și promisiuni pe care omul nu le-a scris.
+5. **„Ține minte”** arată întâi ce reține și cât de sigur e. După „da”, stă la „Ce a învățat” până o ia actualizarea zilnică.
+   Din pagină, nimic nu intră mai sus de „semn”.
+
+Unda de sub căsuță are câte o bară pentru fiecare lege, cu atât mai înaltă cu cât dovada e mai bună. Se aprind cele la care
+s-a sprijinit ultimul răspuns.
 
 ## Ce face la un clip scurt
 
@@ -82,13 +104,13 @@ Nicio unealtă nu ghicește vizualizările, iar laboratorul o spune peste tot.
 
 | Fișier               | Ce e                                                                                                    |
 | -------------------- | ------------------------------------------------------------------------------------------------------- |
-| `pagina/`            | pagina, pe bucăți: `comun/`, `clipuri/`, `filme/`, `reclame/`; ordinea lor e în `ordine.json`           |
+| `pagina/`            | pagina, pe bucăți: `acasa/`, `comun/`, `clipuri/`, `filme/`, `reclame/`; ordinea lor e în `ordine.json` |
 | `verificare.py`      | verificarea zilnică: pune cifrele reale lângă predicții și pregătește schimbările de ponderi            |
 | `SARCINA-ZILNICA.md` | instrucțiunile sesiunii programate care rulează `verificare.py`                                         |
 | `PUBLICARE.md`       | cum își face fiecare laboratorul lui în claude.ai și cum îl ține la zi                                  |
 | `construieste.mjs`   | leagă pagina la un loc, scoate atlasul din `src/lib/nous` și scrie `REGULI.md`                          |
 | `REGULI.md`          | toate regulile, cu dovada și sursa lor (făcut automat)                                                  |
-| `teste/`             | testele; `pagina.mjs` rulează pagina în browser cu un Claude de probă (reclamele: `pagina-reclame.mjs`) |
+| `teste/`             | testele; `pagina.mjs` rulează în browser cazurile din `pagina-*.mjs`, cu un Claude de probă             |
 | `gata/`              | fișierele de pus în claude.ai, făcute de `npm run laborator` (nu stau în Git)                           |
 
 Pagina din aplicație (`public/laborator/`) se face și ea singură la `npm run dev` și `npm run build` și nu stă în Git. Așa,
@@ -109,21 +131,37 @@ test găsește numele lipsă sau dublate și spune în ce bucată sunt.
 
 ## Unde merge
 
-- **Din aplicația Nous**, la `/laborator/index.html`: regulile numărate din text, cadrele din video, atlasul și, la reclame,
-  socoteala unui test cu două variante. Aici nu există Claude, nici bază de date, deci pagina ascunde tot ce are nevoie de
-  ele și spune că nimic nu se salvează.
+- **Din aplicația Nous**, la `/laborator/index.html`: căutarea în legi, regulile numărate din text, cadrele din video, atlasul
+  și, la reclame, socoteala unui test cu două variante. Aici nu există Claude, nici bază de date, deci pagina ascunde tot ce
+  are nevoie de ele și spune că nimic nu se salvează.
 - **Ca artefact în claude.ai**: totul. Pagina folosește acolo capabilitățile `db`, `sample` (cu imagini și căutare pe
   internet), `assets`, `user`, `ui` și, opțional, conectorul vidIQ. Se pun toate fișierele din `gata/`, cu numele lor;
   pașii sunt în `PUBLICARE.md`.
 
 Baza de date din artefact are colecțiile `clips`, `films`, `ads`, `analyses`, `weights`, `meta`, `calibration`, `reviews`,
-`proposals`, `loop`, `tests`, `changelog` și `selfchecks`. Un laborator gol își face singur ponderile de început.
+`proposals`, `loop`, `tests`, `changelog`, `selfchecks`, `discutii`, `treceri` și `sesiuni`. Un laborator gol își face singur
+ponderile de început.
+
+### Colecțiile de acasă
+
+- `discutii/<id>`: o discuție, `{ titlu, inceput, data, mesaje }`, cu cel mult 40 de mesaje. Un mesaj ține ce a scris omul, ce
+  a înțeles pagina și răspunsul; rezultatul unui filtru e doar numele documentului (`doc: "ads/…"`), iar pozele, doar numele
+  lor din `assets`.
+- `treceri/<id>`: ce a trecut prin filtre în altă sesiune Claude a omului. Pagina doar citește de aici, verifică fiecare câmp
+  și arată aceeași fișă. Forma: `{ data, fel, nume, de_unde, opreste, nu, merge, varianta, sigur }`. `data` e o dată ISO; `fel`
+  e unul dintre felurile paginii (`clip`, `film`, `postare`, `pagina-produs`…) sau un cuvânt; `opreste` și `nu` sunt liste de
+  `{ ce, de_ce, lege, cum }`, iar `merge`, de `{ ce, lege, cum }`; `lege` e id-ul sau titlul unei legi din atlas, ori o regulă
+  spusă cu vorbe; `varianta` și `sigur` sunt texte.
+- `sesiuni/<id>`: ce e de ținut minte, `{ pe_scurt, text, segment, cat_de_sigur, hotarare, data, de_unde }`. `segment`:
+  `clipuri`, `filme`, `reclame` sau `general`. `cat_de_sigur`: `ipoteza` sau `semn`. `hotarare`: `da` ori `nu`; lipsește când o
+  propune altă sesiune, iar atunci pagina îl întreabă pe om. După ce o învățătură a ajuns în `invatat/`, cine a dus-o pune
+  `preluat: true`, ca să nu mai apară la cele care așteaptă.
 
 ### Setările unui laborator
 
 Pagina e aceeași pentru oricine. Ce ține de un singur creator stă în baza lui, iar un laborator gol merge fără ele:
 
-- `meta/current.lab.series`: seriile de clipuri aduse din afară, `[{ source, name, note }]`; apar ca filtre la Istoric.
+- `meta/current.lab.series`: seriile de clipuri aduse din afară, `[{ source, name, note }]`; apar ca filtre la „Ce a trecut”.
 - `meta/current.lab.signature`: fraze repetate dinadins în fiecare clip. Oricum, o frază care apare în cel puțin trei
   clipuri vechi e socotită semnătură, nu copiere.
 - `meta/current.lab.checkFrom`: de la ce zi verifică `verificare.py` clipurile. Fără ea, verifică doar clipurile analizate

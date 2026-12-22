@@ -66,11 +66,11 @@ Regulile întregi sunt în [REGULI-COMUNE.md](REGULI-COMUNE.md). Pe scurt:
 
 Dacă primești un email de la GitHub care spune că verificarea a picat, scrie-i agentului: „Repară verificarea de pe GitHub.”
 
-## Vrei și pagina cu butoane?
+## Vrei și pagina în care pui orice?
 
-„Laboratorul clipurilor” face aceiași pași pe ecran, cu un singur buton: clip, film, reclamă, produs sau pagină. Dacă ai cont
-în claude.ai, cere-i agentului tău Claude: „Fă-mi laboratorul meu din repo-ul Nous”. Îl face după
-[laborator/PUBLICARE.md](laborator/PUBLICARE.md), cu baza ta de date, pe care o vezi doar tu.
+Pagina „Nous” face aceiași pași pe ecran. Are o singură căsuță: pui un text, o poză, un link sau o întrebare, iar ea își dă
+seama ce e, îl trece prin filtre și îți răspunde. Dacă ai cont în claude.ai, cere-i agentului tău Claude: „Fă-mi pagina mea din
+repo-ul Nous”. O face după [laborator/PUBLICARE.md](laborator/PUBLICARE.md), cu baza ta de date, pe care o vezi doar tu.
 
 ## Ce nu face
 
