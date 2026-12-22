@@ -278,7 +278,7 @@ Omul își face o părere despre cum arată pagina în mai puțin de o clipire. 
 
 **Se spune:** O față în reclamă vinde mereu mai bine.
 
-**De fapt:** Fața aduce aprecieri, nu neapărat cumpărători. Pe peste 250.000 de postări, pozele cu fața omului lângă produs au primit mai multe aprecieri, dar mai puține comentarii de cumpărare decât produsul singur sau ținut în mână.
+**De fapt:** Fața strânge aprecieri, nu neapărat cumpărători. Pe peste 250.000 de postări, pozele cu fața omului lângă produs au primit mai multe aprecieri, dar mai puține comentarii de cumpărare decât produsul singur sau ținut în mână.
 
 - [Hartmann, Heitmann, Schamp și Netzer, Journal of Marketing Research, 2021, 58(6):1159–1177](https://research.wu.ac.at/ws/files/17018501/00222437211037258.pdf). „Both brand selfies and packshots receive more purchase intentions relative to consumer selfies”
 - [Li și Xie, Journal of Marketing Research, 2020, 57(1):1–19 (rezumat)](https://openalex.org/W2984184072). „the presence of human face and image–text fit can induce higher user engagement on Twitter but not on Instagram”

@@ -73,7 +73,7 @@ Omul interesat are nevoie să știe ce urmează. Reclamele care au cerut ceva an
 
 **Cât de sigur:** ține · experiment. **Unde:** postare, reclamă cu imagine, reclamă video, poză de produs.
 
-Fața aduce aprecieri pentru om. Mâna cu produsul pare să-l ajute pe privitor să se vadă pe el folosindu-l.
+Fața strânge aprecieri pentru om. Mâna cu produsul pare să-l ajute pe privitor să se vadă pe el folosindu-l.
 
 - **Cum verifici** (se judecă, cu citat): Din cadre luate la fiecare secundă (sau din poză) caută: a) o mână sau un corp care folosește produsul așa cum se folosește; b) produsul e mai mare, mai central sau mai clar decât fața. Trece dacă ambele sunt adevărate în cel puțin un cadru-cheie; citează secunda. Pică dacă în tot clipul e doar o față cu produsul în plan secund sau doar produsul pe fundal gol. Ce schimbi: filmează 2–3 secunde din unghiul celui care îl folosește.
 - **Limite:** Studiul principal e pe imagini; autorii spun că la video mai e de cercetat. Față de poza simplă de produs, avantajul e mai mic, iar la bannere nu a fost sigur. Dacă vrei aprecieri, fața merge mai bine.

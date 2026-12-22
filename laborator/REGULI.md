@@ -302,7 +302,7 @@ legislatie.just.ro sau întreabă un avocat.
 - **Dovada:** studiu
 - **De ce contează:** Textul prea mic nu se citește, iar cel uriaș nu ajută mai mult decât cel mediu.
 - **Cum repari:** Taie din cuvinte, apoi mărește literele: cele mici la cel puțin 24 de pixeli, mesajul principal la cel puțin 38, pe o imagine lată de 1080.
-- **De unde:** Farace și colab., Journal of Marketing, 2026: aceeași reclamă pe Facebook, cu text mic, mediu și mare, a adus 0,15%, 0,33% și 0,26% clicuri (165.617 afișări, o singură reclamă, pe calculator). În postările obișnuite cu poze nemișcate, aceiași cercetători n-au văzut un efect constant. Legge și Bigelow, Journal of Vision, 2011: sub 1,4 mm litera mică se citește mult mai încet. Pragurile în procente din lățime sunt calculul nostru.
+- **De unde:** Farace și colab., Journal of Marketing, 2026: aceeași reclamă pe Facebook, cu text mic, mediu și mare, a adus 0,15%, 0,33% și 0,26% clicuri (165.617 afișări, pe calculator; o singură reclamă, cu o poză de schi, a unei firme inventate pentru test). La pozele liniștite, cum e un produs pe masă, aceiași cercetători n-au văzut un efect constant. Legge și Bigelow, Journal of Vision, 2011: sub 1,4 mm litera mică se citește mult mai încet. Pragurile în procente din lățime sunt calculul nostru.
 
 ### r4. Textul iese clar din fundal
 
@@ -329,7 +329,7 @@ legislatie.just.ro sau întreabă un avocat.
 - **Dovada:** studiu
 - **De ce contează:** Textul pus peste subiect face imaginea dezordonată, iar ce e sub butoanele aplicației nu se vede.
 - **Cum repari:** Mută textul pe o parte goală din imagine: cer, perete, masă. Dacă nu e loc, lasă imaginea fără text.
-- **De unde:** Farace și colab., Journal of Marketing, 2026: același text pus la margine a adus 0,74% clicuri, în mijloc 0,62% (diferență la limita întâmplării). Marginile acoperite de aplicație sunt din ghidul Meta pentru Stories și Reels, citit la 22 decembrie 2026.
+- **De unde:** Farace și colab., Journal of Marketing, 2026: pe o poză de surf, același text pus la margine a adus 0,74% clicuri, în mijloc 0,62% (diferență la limita întâmplării). Marginile acoperite de aplicație sunt din ghidul Meta pentru Stories și Reels, citit la 22 decembrie 2026.
 - **Întrebarea pusă lui Claude:** Textul pus pe imagine acoperă fața cuiva, partea importantă a produsului sau stă lipit de margini? La o imagine înaltă (9:16), zona liberă e fără 14% sus, 35% jos și 6% pe laturi. DA dacă textul e într-un loc liber; NA dacă imaginea nu are text pus peste ea.
 
 ### r7. Poza principală e curată: produsul întreg, fără text
@@ -367,7 +367,7 @@ legislatie.just.ro sau întreabă un avocat.
 - **La:** reclamă: text cu imagine; postare de produs; reclamă video: scenariul
 - **Cum se verifică:** citită de Claude
 - **Dovada:** studiu
-- **De ce contează:** Fața aduce aprecieri pentru om. Produsul în folosință îl ajută pe privitor să se vadă pe el folosindu-l.
+- **De ce contează:** La postările unor oameni obișnuiți, fața a strâns aprecieri, iar produsul în mână, întrebări de cumpărare. Privitorul se vede mai ușor pe el folosindu-l.
 - **Cum repari:** Arată produsul în folosință, în mâinile cuiva. Fața poate să lipsească.
 - **De unde:** Hartmann și colab., Journal of Marketing Research, 2021: pe 622 de reclame, produsul ținut în mână a adus cu circa 13% mai multe clicuri decât fața cuiva lângă produs; față de poza simplă a produsului, diferența n-a fost sigură.
 - **Întrebarea pusă lui Claude:** Se vede (sau, la un scenariu, se descrie) produsul folosit de cineva ori ținut în mână, mai important decât fața omului? NA la servicii care nu se pot arăta.
