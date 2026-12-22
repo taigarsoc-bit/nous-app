@@ -33,6 +33,8 @@ const CHEI = [
   "eyJ[\\w-]{10,}\\.eyJ[\\w-]{10,}\\.[\\w-]{5,}",
 ].join("|");
 
+// Numerele la care răspunde un om când cineva e în pericol: Nous le arată, deci au voie să fie scrise.
+const DE_AJUTOR = new Set(["0374456420", "0374461461", "0800500333", "0800801200"]);
 const LINK_DOCUMENT = "un link către un document al cuiva";
 // Fiecare: ce e, cum se recunoaște și, uneori, când pare dar nu e.
 const INTERZISE = [
@@ -76,6 +78,7 @@ const INTERZISE = [
     cum: /(?<!\d|\d[.,])(?:(?:\+|\b00)\s?40[\s.\-–/]{0,2}(?:\(0\)|\(?0?)\s?[237]\d|\(?0[237]\d)(?:[\s.\-–/()]{0,2}\d){7}(?!\d|[.,]\d)/g,
     nu: (gasit, inainte) =>
       /000000$/.test(cifre(gasit)) ||
+      DE_AJUTOR.has(cifre(gasit)) ||
       /(?:isbn(?:-1[03])?|awb|97[89])[\s:.-]*$/i.test(inainte) ||
       // o revistă, după numărul ei: 0278-7393.25
       /^\d{4}-\d{4}[.(]/.test(gasit),
