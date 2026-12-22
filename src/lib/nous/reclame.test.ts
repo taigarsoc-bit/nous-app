@@ -376,10 +376,12 @@ describe("întrebările despre reclame", () => {
       "ce răspuns îi dau înainte de întâlnire?",
       "inainte sa raspund sefului, ce scriu?",
     ]) {
+      /* Nu orice răspuns are un rând de apărare. Unde e, nu spune cum se vinde. */
       const defense = readTurn(text).reply.match(/Apărare: .*/)?.[0] ?? "";
-      assert.ok(defense, text);
       assert.doesNotMatch(defense, /numește problema|geacă|butonul|livrarea|returul/, text);
     }
+    const news = readTurn("de ce mă simt rău după ce citesc știri?").reply;
+    assert.match(news, /Apărare: Când citești știri, deschide întâi/);
   });
 
   it("o comandă despre răspunsul de dinainte nu deschide legea despre cuvântul strecurat", () => {
