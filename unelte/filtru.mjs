@@ -125,7 +125,7 @@ export function filtreaza(fel, text, o = {}, imagine = null) {
     const regula = (id) => page.rMeta(id, fel);
     // Un mesaj sau un discurs n-are nevoie de imagine: regulile ei apar doar când există una, cu --imagine.
     const faraImagine = fel === ALTCEVA && !imagine;
-    const numarate = new Set(check.res.map((rule) => rule.id));
+    const numarate = new Set(check.res.filter((rule) => !rule.asks).map((rule) => rule.id));
     const care = page
       .R_FOR(fel)
       .filter((id) => page.R_JUDGE.includes(id) && !(faraImagine && page.R_META[id].img))
@@ -212,7 +212,7 @@ const OBISNUIT = {
 export function arata(r, log = console.log) {
   const spune = SPUNE[r.fel] ?? OBISNUIT;
   const rand = (rule) =>
-    `  ${rule.id}. ${rule.name}: ${rule.detail}\n      cum repari: ${rule.fix ?? "—"}\n      de ce: ${rule.why}\n      dovada: ${rule.ev}. ${rule.src}${rule.link ? `\n      citit la ${rule.citit}: ${rule.link}` : ""}`;
+    `  ${rule.id}. ${rule.name}: ${rule.detail}\n      cum repari: ${rule.fix || "—"}\n      de ce: ${rule.why}\n      dovada: ${rule.ev}. ${rule.src}${rule.link ? `\n      citit la ${rule.citit}: ${rule.link}` : ""}`;
   log(`NUMĂRAT DIN TEXT: ${r.trec} din ${r.din} reguli trec`);
   if (r.randuri.length) {
     log("\nTITLURILE ȘI DESCRIERILE, CU SEMNELE NUMĂRATE:");
