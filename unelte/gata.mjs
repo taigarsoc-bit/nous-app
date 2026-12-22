@@ -152,6 +152,7 @@ export async function gata({
       );
       return "oprit";
     }
+    git(dir, ["config", "nous.urcat", git(dir, ["rev-parse", "HEAD"]).out]);
     const link = adresa(dir) && `${adresa(dir)}/compare/main...${ramura}?expand=1`;
     if (cerut.length) {
       spune(

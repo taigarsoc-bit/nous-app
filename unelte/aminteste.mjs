@@ -9,8 +9,11 @@ import { root } from "./invatat.mjs";
 const invatatura = (name) => /^invatat\/.+\/.+\.md$/.test(name);
 
 export function neurcate(dir) {
-  const ramura = `origin/${ramuraDeAcum(dir)}`;
-  const urcat = ["origin/main", ramura].filter((ref) => exista(dir, ref)).map((ref) => `^${ref}`);
+  // „nous.urcat” e ce a pus npm run gata pe ramura de pe GitHub; o copie cu o singură ramură nu știe altfel de ea.
+  const pusDeGata = git(dir, ["config", "--get", "nous.urcat"], { poatePica: true }).out;
+  const urcat = ["origin/main", `origin/${ramuraDeAcum(dir)}`, pusDeGata]
+    .filter((ref) => ref && exista(dir, ref))
+    .map((ref) => `^${ref}`);
   const salvate = git(
     dir,
     ["log", "--format=", "--name-only", "HEAD", ...urcat, "--", "invatat/"],
