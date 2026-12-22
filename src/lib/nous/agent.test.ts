@@ -547,7 +547,7 @@ describe("creierul", () => {
     assert.doesNotMatch(graded.reply, /De spus, din frazele tale/);
     const dollar = readTurn("ce e disonanța cognitivă");
     assert.match(dollar.reply, /1,35/);
-    assert.match(dollar.reply, /\-0,05|−0,05/);
+    assert.match(dollar.reply, /-0,05|−0,05/);
   });
 
   it("ține fișa existentă, studiul și limita, fără să inventeze un nume", () => {
@@ -882,5 +882,57 @@ describe("creierul", () => {
     for (const item of reading.findings) {
       assert.ok(item.entry.protocols && item.entry.protocols.length > 0, item.entry.id);
     }
+  });
+
+  it("un anunț scurt vorbește de un lucru, nu de oameni", () => {
+    for (const text of [
+      "Masă din stejar, 500 de lei",
+      "Telefon nou, 900 de lei",
+      "Vând masă din stejar masiv, 6 locuri, 500 de lei, ridicare din Cluj",
+      "Telefon nou, 900 de lei, garanție doi ani. Livrare în 24 de ore.",
+      "Pernă pentru somn, 60 de lei",
+      "Oglindă cu ramă aurie, 200 de lei",
+      "Filtru de cafea, 25 de lei",
+      "Cameră video Sony, 900 de lei",
+      "Apartament 2 camere, zona Tineretului, 95.000 de euro",
+      "Cremă de față cu vitamina C, 85 de lei",
+    ]) {
+      const { reply, findings } = readTurn(text);
+      assert.equal(findings.length, 0, text);
+      assert.match(reply, /^Am citit\. Nu văd o frază care să împingă/, text);
+    }
+    for (const text of ["Masă din stejar", "Telefon nou"])
+      assert.equal(readTurn(text).findings.length, 0, text);
+    // Graba se vede și într-un anunț, iar „telefon” și „masă” împreună chiar sunt legea despre telefonul la masă.
+    for (const [text, id] of [
+      ["Ultimele 3 bucăți! Masă din stejar, 500 de lei", "scarcitate"],
+      ["telefonul la masă", "phubbing"],
+    ] as const)
+      assert.ok(
+        readTurn(text).findings.some((item) => item.entry.id === id),
+        text,
+      );
+  });
+
+  it("un autor, o revistă sau un prenume care e și vorbă de toate zilele nu deschide o lege", () => {
+    for (const text of [
+      "am un business și nu merge, ce fac?",
+      "de ce devine tata așa nervos?",
+      "unde găsesc un atlas vechi?",
+      "am o cămară plină cu borcane",
+      "de ce nu mai merge mașina după service?",
+      "cum îmi educ copilul?",
+      "de ce nu mă mai sună Paul?",
+      "de ce minte David?",
+      "de ce s-a supărat Robert pe mine?",
+    ])
+      assert.equal(readTurn(text).findings.length, 0, text);
+    // Cercetătorii rămân de găsit după numele lor.
+    for (const [text, id] of [
+      ["ce zice Paul Slovic?", "heuristica-afect"],
+      ["ce e bounie?", "fara-bancnote"],
+      ["ce e fogg?", "modelul-fogg"],
+    ] as const)
+      assert.equal(readTurn(text).findings[0]?.entry.id, id, text);
   });
 });

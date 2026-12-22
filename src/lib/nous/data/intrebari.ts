@@ -426,7 +426,9 @@ export const askedAbout = {
     Să pun prețul la vedere în postare?
     Când îi spun omului cât costă transportul?
     Pun „preț în privat” la postare?
-    Aflu că oamenii pleacă la ultimul pas, când văd costul. Ce fac?`,
+    Aflu că oamenii pleacă la ultimul pas, când văd costul. Ce fac?
+    Clienții intră pe site și nu cumpără nimic. Ce îi sperie?
+    Clienții vin pe site, pun în coș și nu cumpără.`,
   "pret-taiat": `
     E bine să pun prețul vechi tăiat?
     Pot să pun „-50%” dacă am crescut prețul săptămâna trecută?
@@ -693,7 +695,8 @@ export const askedAbout = {
     Reclama trebuie să se înțeleagă din prima?
     Lumea intră pe pagină și pleacă imediat. De ce?
     Se înțelege din prima secundă ce vând?
-    De ce nu merge reclama mea?`,
+    De ce nu merge reclama mea?
+    Intră clienți pe site, se uită puțin și pleacă fără să cumpere.`,
   "produs-in-mana": `
     Cum fac poza produsului să vândă?
     Ce poză să pun la produs?
@@ -1287,7 +1290,8 @@ export const askedAbout = {
     Câte câmpuri las în formularul de comandă?
     Oamenii ajung la produs și nu apasă pe „cumpără”. Unde se împiedică?
     Cere prea multe date comanda de pe site?
-    Cum fac să se comande mai ușor de pe telefon?`,
+    Cum fac să se comande mai ușor de pe telefon?
+    Clienții intră în magazinul online, dar nu ajung la plată. Ce îi oprește?`,
   reciprocitate: `
     Dau ceva gratis înainte să cumpere clientul?
     Dacă îi fac clientului un cadou, cumpără apoi?

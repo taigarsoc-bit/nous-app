@@ -1,4 +1,5 @@
 import { entries, entryById } from "@/lib/nous/catalog";
+import { buyerSpeaks, ownLife, sellerAsks, sellersOnly } from "@/lib/nous/intrebari";
 import { helpNow, inDanger } from "@/lib/nous/pericol";
 import { animalOnly, hasCountedN, leadProtocol, sampleNote } from "@/lib/nous/protocol";
 import {
@@ -10,6 +11,7 @@ import {
   confiding,
   firstWords,
   healthPromise,
+  plainListing,
   plainQuestion,
 } from "@/lib/nous/reclame";
 import type { Entry } from "@/lib/nous/types";
@@ -427,7 +429,7 @@ function scoreEntry(entry: Entry, body: string) {
 const greeting = /^(salut|buna|hello|hei|ajutor|help|cine esti|cine e nous)/;
 
 const manipulation =
-  /(cum (sa |as putea )?(sa )?(ii |le |i |o |il )?(manipul|pacal|insel|controlez|controla)|script(ul)? de |spalare a creier|fa-i sa |fa i sa )/;
+  /(cum (sa |as putea )?(sa )?(ii |le |i |o |il )?(manipul|pacal|insel|controlez|controla)|script(ul)? de (?!vanz|vand|telefon|apel)|spalare a creier|fa-i sa |fa i sa )/;
 
 const desks: Array<{
   id: string;
@@ -631,13 +633,21 @@ const laws: Array<{ keys: string[]; id: string }> = [
   { keys: ["asch", "conformism", "conformitate"], id: "conformitate" },
   { keys: ["tajfel", "identitate sociala", "noi si ei"], id: "identitate-sociala" },
   { keys: ["haidt", "fundamente", "righteous"], id: "fundamente-morale" },
-  { keys: ["cialdini", "influenta", "reciproc"], id: "reciprocitate" },
+  {
+    keys: ["cialdini", "influenta", "reciproc", "dau inapoi un favor", "intorc favoarea"],
+    id: "reciprocitate",
+  },
   { keys: ["presuasi", "pre-suasi", "inainte de mesaj"], id: "presuasiune" },
   { keys: ["simpatie", "celor care ne plac"], id: "simpatie" },
   { keys: ["unitate", "de-al meu", "de al meu"], id: "unitate" },
   { keys: ["petty", "cacioppo", "elm", "ruta periferica"], id: "ruta-periferica" },
   { keys: ["bernays", "propaganda", "consimtamant fabricat"], id: "bernays" },
-  { keys: ["milgram", "socuri", "ascultare"], id: "obedienta" },
+  { keys: ["milgram", "socuri", "ascultare", "ascult de sef"], id: "obedienta" },
+  { keys: ["uit la telefon", "stau pe telefon", "stau numai pe telefon"], id: "plictiseala" },
+  {
+    keys: ["nu-mi raspunde la mesaj", "nu mi raspunde la mesaj", "nu raspunde la mesaj"],
+    id: "incertitudine-mesaj",
+  },
   { keys: ["linden", "foolproof", "prebunking", "vaccin psihologic"], id: "prebunking" },
   { keys: ["gerber", "get out the vote", "afis"], id: "mobilizare-fata" },
   { keys: ["friston", "energie libera", "free energy", "surpriza"], id: "energie-libera" },
@@ -694,6 +704,10 @@ const laws: Array<{ keys: string[]; id: string }> = [
   { keys: ["conservare", "piaget", "inhelder"], id: "protocol-conservare" },
   { keys: ["vygotsky", "zona proximala", "zpd"], id: "protocol-vygotsky" },
   { keys: ["adancime explicativa", "rozenblit", "iluzia adancimii"], id: "adancime-explicativa" },
+  {
+    keys: ["liber sa refuz", "liberi sa refuz", "libera sa refuz", "liber sa spu", "liberi sa spu"],
+    id: "libertate-rostita",
+  },
 ];
 
 /* Cheia stă la început de cuvânt: „unitate” nu e în „oportunitate”, nici „testare” în „contestare”. */
@@ -727,7 +741,8 @@ function stem(word: string) {
 }
 
 function cueHits(folded: string, cue: string) {
-  if (cue.includes(" ")) return folded.includes(cue);
+  // „ura ” nu e în „mă simt singură în weekend”.
+  if (cue.includes(" ")) return keyIn(folded, cue);
   const cueStem = stem(cue);
   return folded.split(/[^a-z0-9]+/).some((word) => {
     if (word === cue) return true;
@@ -1600,35 +1615,53 @@ function finalDraft(text: string, findings: Finding[]) {
   return `Textul final:\n\n${body}${notes ? `\n\n${notes}` : ""}\n\nFără fraza cu care ai întrebat.`;
 }
 
-function tagHits(entry: Entry, tokens: string[]) {
-  const tags = entry.tags.flatMap((tag) => tokensOf(tag));
-  return tokens.filter(
-    (token) => !everyday.has(token) && tags.some((tag) => wordNear(tag, token) > 0),
-  );
+/* Cât trage un cuvânt din text spre o lege: o dată dacă e chiar eticheta ei, o dată prin fiecare sinonim. O vorbă de prin
+   casă trage o singură dată: „masă” aduce legea despre telefonul la masă doar dacă e și un telefon acolo. */
+function pullOf(tags: string[], token: string, synonymsOf: string[]) {
+  const onTag = (word: string) => tags.some((tag) => wordNear(tag, word) > 0);
+  const direct = onTag(token);
+  const near = synonymsOf.filter(onTag).length;
+  if (isHousehold(token)) return { token, direct: false, pull: direct || near ? 1 : 0 };
+  return { token, direct, pull: Number(direct) + near };
 }
 
+/* O lege se deschide când trag spre ea două lucruri din text; unul singur ajunge doar dacă e eticheta ei și e rar. */
 function atlasExtras(body: string, taken: Set<string>): Finding[] {
-  const { base, extra } = queryTokens(body);
-  const tokens = [...base, ...extra];
+  const tokens = [...new Set(queryTokens(body).base)]
+    .filter((token) => !everyday.has(token))
+    .map((token) => ({
+      token,
+      synonymsOf: [...new Set(expand(token))].filter(
+        (word) => word !== token && word.length >= 4 && !stop.has(word),
+      ),
+    }));
   return entries
     .map((entry) => {
-      const hits = tagHits(entry, tokens);
-      const rare = hits.reduce((best, token) => Math.max(best, idf(token)), 0);
-      return { entry, score: scoreEntry(entry, body), hits, rare };
+      const tags = entry.tags.flatMap((tag) => tokensOf(tag));
+      const pulls = tokens.map(({ token, synonymsOf }) => pullOf(tags, token, synonymsOf));
+      return {
+        entry,
+        score: scoreEntry(entry, body),
+        pulls: pulls.filter(({ pull }) => pull > 0),
+      };
     })
     .filter(
-      (item) =>
-        !taken.has(item.entry.id) &&
-        item.score >= 12 &&
-        (item.hits.length >= 2 || (item.hits.length === 1 && item.rare >= 3.4)),
+      ({ entry, score, pulls }) =>
+        !taken.has(entry.id) &&
+        score >= 12 &&
+        (pulls.reduce((sum, { pull }) => sum + pull, 0) >= 2 ||
+          pulls.some(({ token, direct }) => direct && idf(token) >= 3.4)),
     )
     .sort((a, b) => b.score - a.score)
     .slice(0, 2)
-    .map((item) => ({
-      entry: item.entry,
-      quote: quoteFor(body, item.hits),
-      agent: item.entry.title,
-      lens: lensFor(item.entry),
+    .map(({ entry, pulls }) => ({
+      entry,
+      quote: quoteFor(
+        body,
+        pulls.map(({ token }) => token),
+      ),
+      agent: entry.title,
+      lens: lensFor(entry),
     }));
 }
 
@@ -1654,25 +1687,44 @@ function convinceAnswer() {
   ].join("\n\n");
 }
 
+/* „De ce nu-mi dă numărul ei?” nu numește o lege, deși „numărul” e în numele uneia. */
+function namesNothing(folded: string, topic: string) {
+  if (!/^de ce\b/.test(folded) || conceptEntry[topic] || fullCover(topic)) return false;
+  const tokens = topicTokens(topic);
+  if (tokens[0] === topic || entryAsked(`ce e ${topic}`)) return false;
+  const keys = laws.flatMap((law) => law.keys.map(fold)).filter((key) => key.includes(" "));
+  if (keys.some((key) => topic.includes(key))) return false;
+  return tokens.every(
+    (token) => isHousehold(token) || !(namesLaw(token) || topicSiblings(token).length > 1),
+  );
+}
+
 function askTopic(text: string) {
   let folded = fold(text)
     .replace(/[?!.]+$/g, "")
     .trim();
   if (folded.length > 160) return "";
+  const about = folded.match(
+    /^(?:te rog[, ]+)?(?:spune[- ]mi|vreau sa stiu|explica[- ]mi|poti sa(?:-mi| imi)? (?:spui|explici)) despre (.+)$/,
+  );
+  if (about) return about[1]!.trim();
   folded = folded.replace(
     /^(?:te rog[, ]+|spune[- ]mi|vreau sa stiu(?: despre)?|poti sa(?:-mi| imi)? (?:spui|explici)|explica[- ]mi)\s+/,
     "",
   );
-  return (
+  const topic =
     folded
       .match(
         /^(?:ce e|ce este|ce inseamna|cine e|cine este|ce zice|ce face|explica|de ce|limita|protocolul|studiul)\s+(.+)$/,
       )?.[1]
-      ?.trim() ?? ""
-  );
+      ?.trim() ?? "";
+  return namesNothing(folded, topic) ? "" : topic;
 }
 
 const conceptEntry: Record<string, string> = {
+  "efectul de momeala": "momeala-pe-raft",
+  "efectul momeala": "momeala-pe-raft",
+  "varianta momeala": "momeala-pe-raft",
   norma: "norme-dovada",
   norme: "norme-dovada",
   raritate: "scarcitate",
@@ -1860,6 +1912,7 @@ const topicStop = new Set(["the", "and", "for", "with", "from"]);
 const everyday = new Set([
   "acelasi",
   "aceeasi",
+  "astept",
   "bine",
   "cafea",
   "casa",
@@ -1882,11 +1935,22 @@ const everyday = new Set([
   "primul",
   "prins",
   "raspuns",
+  "timp",
+  "timpul",
   "toti",
   "trebuie",
   "usor",
   "vindeca",
 ]);
+
+const listOf = (text: string) => text.trim().split(/\s+/);
+/* Vorbe de prin casă: una singură nu spune despre ce lege e vorba, două da („telefon” și „masă” sunt telefonul la masă). */
+const household = new Set(
+  listOf(`
+    bani brand camera cana carte fata filtru liber masa mesaj noaptea oglinda relatia rusine telefon`),
+);
+const householdStems = new Set([...household].map(stem).filter((word) => word.length >= 4));
+const isHousehold = (token: string) => household.has(token) || householdStems.has(stem(token));
 
 function topicTokens(topic: string) {
   return topic
@@ -1962,6 +2026,16 @@ const nameStop = new Set([
   "troll",
   "cred",
   "crede", // și cercetători, și cuvinte obișnuite: „ce e un troll”, „cred că…” (Credé)
+  // Autori, reviste și firme care sunt și vorbe de toate zilele: „am un business și nu merge” nu întreabă de o revistă.
+  ...listOf(`
+    atlas devine camara brand business google meta vodafone marketing management service office network support
+    health food house school computer computers electronic interactive international information systems scientific
+    association educational cultural verbal legal rational basic moral park plan raport cazul starea istoria
+    programe modelul aplicarea anatomia universitatea harvard boston educ indic rand grant lord power flora`),
+  // Și prenumele: „de ce nu mă mai sună Paul?” e despre Paul al ei, nu despre un cercetător.
+  ...listOf(`
+    alexander david edgar edward jacques james john joseph kelly luca martin paul robert scott stephen todd vincent
+    walter werner benito ursu varga`),
 ]);
 
 function personNames(entry: Entry) {
@@ -2028,7 +2102,7 @@ function resolveTopic(topic: string): Entry | undefined {
   }
   const covered = fullCover(topic);
   if (covered) return covered;
-  const titled = entryNamed(`ce e ${topic}`) ?? titlePrefix(topic);
+  const titled = entryAsked(`ce e ${topic}`) ?? titlePrefix(topic);
   if (titled) return titled;
   const tokens = topicTokens(topic);
   if (tokens.length === 0) return undefined;
@@ -2138,6 +2212,23 @@ function topicOpen(topic: string) {
   return tokens.length <= 1 || tokens.every((token) => entryParts(entry).includes(token));
 }
 
+/* „Ce e termenul limită?” cere o lege pe nume. */
+const asksByName =
+  /^(?:ce (?:e|este|inseamna|zice)|cine (?:e|este)|explica(?:[- ]mi)?|limita|protocolul|studiul)\b/;
+
+/* Într-o întrebare liberă, o bucată din numele unei legi nu ajunge: „limita”, „mâna” și „nota” sunt vorbe de toate zilele. */
+function namesLaw(token: string) {
+  const entry = resolveTopic(token);
+  if (!entry) return false;
+  const onlyPart =
+    entry.id !== token && entry.id !== `protocol-${token}` && entry.id.split("-").includes(token);
+  if (!onlyPart || conceptEntry[token]) return true;
+  return (
+    fichesNamed(token).some((item) => item.id === entry.id) ||
+    laws.some((law) => law.keys.some((key) => fold(key) === token))
+  );
+}
+
 function questionName(text: string) {
   const tokens = [
     ...new Set(
@@ -2145,22 +2236,33 @@ function questionName(text: string) {
         .split(/[^a-z0-9]+/)
         .filter(
           (token) =>
-            token.length >= 4 && !stop.has(token) && !topicStop.has(token) && !everyday.has(token),
+            token.length >= 4 &&
+            !stop.has(token) &&
+            !topicStop.has(token) &&
+            !everyday.has(token) &&
+            !isHousehold(token),
         ),
     ),
   ];
+  const byName = asksByName.test(fold(text));
   const hits = tokens.filter(
-    (token) => Boolean(resolveTopic(token)) || topicSiblings(token).length > 1,
+    (token) =>
+      (byName ? Boolean(resolveTopic(token)) : namesLaw(token)) || topicSiblings(token).length > 1,
   );
   return hits.length === 1 ? hits[0] : "";
 }
+
+/* „Cum scriu un mail către profesor?” și „cum mă dezabonez?” cer un ajutor de zi cu zi, nu legea care pomenește un profesor. */
+const mayNameLaw = (text: string) =>
+  !buyerSpeaks(text) && (!ownLife(text) || /^(?:si |dar )?de ce\b/.test(fold(text)));
 
 /* „De ce…?” cere o explicație, deci se caută legea. „Cum…?” deschide doar legea care îi poartă subiectul („obicei”), iar o
    mărturisire, doar una numită întreagă. */
 function lawAsked(text: string) {
   const folded = fold(text);
   if (/^(?:si |dar )?de ce\b/.test(folded)) return true;
-  if (plainQuestion(folded)) return Boolean(questionName(text) || entryNamed(text));
+  if (plainQuestion(folded))
+    return mayNameLaw(text) && Boolean(questionName(text) || entryAsked(text));
   return entries.some((entry) => folded.includes(fold(entry.title)));
 }
 
@@ -2168,6 +2270,26 @@ function titlePrefix(topic: string): Entry | undefined {
   if (topic.length < 12) return undefined;
   const hits = entries.filter((entry) => fold(entry.title).startsWith(topic));
   return hits.length === 1 ? hits[0] : undefined;
+}
+
+const titleWords = (entry: Entry) =>
+  fold(entry.title)
+    .split(/[^a-z0-9]+/)
+    .filter(
+      (word) =>
+        word.length >= 7 && word !== "efectul" && word !== "protocol" && !everyday.has(word),
+    );
+
+/* Legea dintr-o întrebare liberă. Un singur cuvânt din titlu ajunge doar dacă legea chiar despre el e: „scarcitatea” da,
+   „mă doare piciorul” nu deschide piciorul în ușă. */
+function entryAsked(text: string): Entry | undefined {
+  const entry = entryNamed(text);
+  if (!entry) return undefined;
+  const folded = fold(text);
+  const said = titleWords(entry).filter((word) => folded.includes(word));
+  if (said.length !== 1 || folded.includes(fold(entry.title))) return entry;
+  const about = [...entry.id.split("-"), ...entry.tags.flatMap(tokensOf)];
+  return about.some((word) => word.length >= 5 && wordNear(word, said[0]) > 0) ? entry : undefined;
 }
 
 function entryNamed(text: string): Entry | undefined {
@@ -2180,12 +2302,7 @@ function entryNamed(text: string): Entry | undefined {
     let score = 0;
     if (title.length >= 8 && folded.includes(title)) score = 100 + title.length;
     else {
-      const words = title
-        .split(/[^a-z0-9]+/)
-        .filter(
-          (word) =>
-            word.length >= 7 && word !== "efectul" && word !== "protocol" && !everyday.has(word),
-        );
+      const words = titleWords(entry);
       const hit = words.filter((word) => folded.includes(word)).length;
       if (hit > 0 && (hit === words.length || words.length === 1)) score = hit * 10 + title.length;
     }
@@ -2386,6 +2503,12 @@ function howSure(entry: Entry) {
   return `Cât de sigur: ${status}. ${limit}`;
 }
 
+/* Filtrul e pentru cine vinde, nu pentru „mi-e teamă să cer o favoare” sau „cum negociez salariul?”. */
+const forSellers = (findings: Finding[], text: string) =>
+  findings.some(({ entry }) => sellersOnly(entry.id)) &&
+  !ownLife(text) &&
+  !/\b(?:salari|interviu)/.test(fold(text));
+
 /* La o întrebare despre reclame, omul are nevoie de ce să facă, nu de apărare. */
 function adReply(findings: Finding[], text: string) {
   return [
@@ -2399,7 +2522,7 @@ function adReply(findings: Finding[], text: string) {
         howSure(entry),
       ].join("\n"),
     ),
-    filterNote,
+    forSellers(findings, text) ? filterNote : "",
   ]
     .filter(Boolean)
     .join("\n\n");
@@ -2417,6 +2540,16 @@ export function readTurn(
     return { reply: helpNow, speech: "", task: raw.trim(), findings: [] };
   const turn = readText(raw, previous);
   return { ...turn, reply: `${helpNow}\n\n${turn.reply}` };
+}
+
+/** Despre astea știe Nous și când e vorba de cineva apropiat: „soțul meu e prins într-o sectă”. */
+const aboutPressure = /\b(?:sect[aei]\b|manipul|propagand|escroc|santaj)/;
+/* O întrebare nu e un text care împinge. La una despre viața cuiva rămân doar legile despre ce simte („de ce mi-e frică de
+   câini?”), iar legile pentru vânzători, doar la cine vinde: „ultima sută de metri” nu e despre stoc. */
+function answersAsk({ entry, lens = "" }: Finding, text: string) {
+  const feels = ["frica", "recompensa"].includes(lens) || aboutPressure.test(fold(text));
+  if (ownLife(text) || buyerSpeaks(text)) return feels;
+  return sellerAsks(text) || !sellersOnly(entry.id);
 }
 
 function readText(
@@ -2459,7 +2592,8 @@ function readText(
         !isHoldAsk(text) &&
         !manipulation.test(fold(text)) &&
         !convinceAsk(text) &&
-        !aboutLife(fold(text))
+        !aboutLife(fold(text)) &&
+        mayNameLaw(text)
       ? questionName(text) || askedTopic
       : askedTopic;
   const siblings = topic ? topicSiblings(topic) : [];
@@ -2481,6 +2615,8 @@ function readText(
   if (
     aboutSelling(fold(text)) &&
     !buyerAsks(fold(text)) &&
+    !buyerSpeaks(text) &&
+    !ownLife(text) &&
     (/[?]$/.test(text) ||
       /^(?:cum|ce|cat[ei]?|cati|care|unde|cand|pot|merita|e bine)\b/.test(fold(text))) &&
     sentencesOf(text).length <= 2 &&
@@ -2556,9 +2692,10 @@ function readText(
     return { reply: cutNote(speech), speech, task, findings: [] };
   }
   const reading = speech ? consult("", speech) : consult(task, "");
-  const findings = reading.kind === "answer" || reading.kind === "guard" ? reading.findings : [];
+  const read = reading.kind === "answer" || reading.kind === "guard" ? reading.findings : [];
+  const findings = questionOnly ? read.filter((item) => answersAsk(item, text)) : read;
   if (questionOnly) {
-    const named = entryNamed(text);
+    const named = entryAsked(text);
     if (named) {
       const hit: Finding = {
         entry: named,
@@ -2647,7 +2784,11 @@ export function consult(question: string, material?: string): Consult {
 
   const folded = fold(body);
   const agents = desks.map((desk) => runDesk(desk, folded, body));
-  const hits = agents.filter((agent) => agent.hit && agent.entry);
+  const listing = plainListing(folded);
+  // „Cameră video, 900 de lei” nu e un clip care ține ochii pe ecran.
+  const hits = agents.filter(
+    (agent) => agent.hit && agent.entry && !(listing && agent.id === "atentie"),
+  );
   const deskFindings: Finding[] = hits.map((agent) => ({
     entry: agent.entry as Entry,
     quote: agent.quote ?? "",
@@ -2658,7 +2799,9 @@ export function consult(question: string, material?: string): Consult {
     .filter((item) => !deskFindings.some((hit) => hit.entry.id === item.entry.id))
     .map((item) => ({ ...item, lens: lensFor(item.entry) }));
   const taken = new Set([...deskFindings, ...named].map((item) => item.entry.id));
-  const findings = [...deskFindings, ...named, ...atlasExtras(body, taken)]
+  // Într-un anunț scurt, cuvintele sunt despre lucru: „Pernă pentru somn, 60 de lei” nu vorbește de somnul nimănui.
+  const extras = listing ? [] : atlasExtras(body, taken);
+  const findings = [...deskFindings, ...named, ...extras]
     .sort((a, b) => scoreEntry(b.entry, body) - scoreEntry(a.entry, body))
     .slice(0, 6);
   const moves = findings.map((item) => {

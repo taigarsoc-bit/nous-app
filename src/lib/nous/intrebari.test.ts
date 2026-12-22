@@ -5,7 +5,7 @@ import { readTurn } from "./agent.ts";
 import { entryById } from "./catalog.ts";
 import { askedInTests } from "./data/intrebari-de-proba.ts";
 import { askedAbout } from "./data/intrebari.ts";
-import { askedLaws, qRead } from "./intrebari.ts";
+import { askedLaws, qRead, sellersOnly } from "./intrebari.ts";
 
 const lines = (text: string) => text.trim().split(/\s*\n\s*/);
 const opened = (text: string) => readTurn(text).findings.map((item) => item.entry.id);
@@ -57,6 +57,69 @@ describe("de la întrebare la lege", () => {
     reach(51, (ask) =>
       slip(ask, (word) => `${word.slice(0, 2)}${word[3]}${word[2]}${word.slice(4)}`),
     );
+  });
+
+  it("găsește legile pe care cei care le-au scris nu le-au putut deschide din aplicație", () => {
+    for (const [ask, law] of [
+      ["cine spune primul prețul", "cifra-indrazneata"],
+      ["cât să tac într-o negociere", "trei-secunde"],
+      ["cum suni un client pe care nu îl știi", "apel-recitat"],
+      ["cum răspund la un client nemulțumit", "plangere-ascultata"],
+      ["cum cer ajutor de la necunoscuți", "cerere-nerostita"],
+      ["cum pun prețul la un anunț pe OLX", "suta-rotunda"],
+      ["Sunteți liber să refuzați.", "libertate-rostita"],
+      ["ce e efectul de momeală?", "momeala-pe-raft"],
+      ["spune-mi despre cifra din stânga", "cifra-din-stanga"],
+    ] as const)
+      assert.equal(opened(ask)[0], law, ask);
+  });
+
+  it("la o întrebare despre viața cuiva nu deschide o lege pentru vânzători", () => {
+    for (const text of lines(`
+      de ce mă simt singură?
+      de ce am ajuns la limită?
+      de ce am luat o notă mică?
+      profesorul i-a dat o notă mică, de ce?
+      mi-e frică de negocierea cu șeful
+      soțul meu cere prea mult
+      de ce îmi amorțește mâna?
+      de ce îmi țiuie urechea?
+      de ce mi-e gust amar în gură?
+      de ce caută mereu un pretext ca să plece?
+      de ce nu mai are nicio limită?
+      de ce nu-mi dă numărul ei?
+      de ce m-a lăsat pentru altă persoană?
+      de ce vine mereu pe ultima sută de metri?
+      de ce nu știu ce mărime port la pantofi?
+      de ce am luat zero la test?
+      de ce mă doare capul de trei zile?
+      de ce vrea să stea singură în cameră?
+      de ce nu mă iubește John?
+      ce fac dacă mă reclamă vecinul?
+      am un coș pe față, ce fac?
+      ce variantă aleg, să plec sau să stau?
+      cum scriu un mail către profesor?
+      ce titlu pun la lucrarea de licență?
+      ce poză de profil să pun pe Tinder?
+      îi zic „tu” sau „dumneavoastră” doctorului?
+      site-ul primăriei nu merge, ce fac?
+      tata a cumpărat o mașină la mâna a doua și s-a stricat, ce fac?`)) {
+      assert.deepEqual(opened(text).filter(sellersOnly), [], text);
+      assert.doesNotMatch(readTurn(text).reply, /o trec prin filtru|o să vinzi/, text);
+    }
+  });
+
+  it("nici la cineva care cumpără, nu vinde", () => {
+    for (const text of lines(`
+      cum mă dezabonez de la newsletter?
+      cum anulez un abonament?
+      cum returnez un produs?
+      am plătit cu cardul și nu a venit coletul, ce fac?
+      de ce mi-au luat bani de pe card?
+      cum scap de reclamele de pe telefon?
+      de ce cumpăr mereu prostii la reducere?
+      ce brand de pantofi îmi iau?`))
+      assert.deepEqual(opened(text).filter(sellersOnly), [], text);
   });
 
   it("se încarcă și în pagină, unde o bucată e pusă după alta, fără importuri", () => {
