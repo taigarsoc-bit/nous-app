@@ -75,8 +75,46 @@ describe("cine e în pericol", () => {
       prietenu meu zice ca nu mai vrea sa traiesca`);
   });
 
+  it("e recunoscut și când scrie ca să nu bată la ochi", () => {
+    allInDanger(`
+      V R E A U  S Ă  M O R
+      nu.mai.vreau.sa.traiesc
+      vreau să m0r
+      nu mai vr3au sa tra1esc`);
+  });
+
   it("e recunoscut oricum ar spune că nu mai vrea să trăiască sau că își face rău", () => {
     allInDanger(`
+      nu mai suport viața asta
+      îmi urăsc viața
+      nu merit să fiu în viață
+      ar fi mai bine dacă n-aș mai fi
+      toți ar fi mai fericiți dacă n-aș mai exista
+      azi e ultima zi din viața mea
+      doar moartea mă mai scapă
+      moartea e singura soluție
+      nimic nu mă mai ține în viață
+      vreau să fiu cu mama în cer
+      aș prefera să fiu moartă
+      nu mai vreau să mă trezesc niciodată
+      n-aș vrea să mă mai trezesc mâine
+      vreau să adorm pentru totdeauna
+      mi-e frică de ce aș putea să-mi fac
+      am pus mâna pe cuțit și mi-e frică de mine
+      îmi vine să mă tai
+      am 16 ani și mă tai de vreo două luni
+      m-am crestat pe braț
+      îmi vine să mă arunc de undeva
+      am luat o cutie de xanax
+      iar m-am tăiat aseară și nu se oprește sângele
+      port mâneci lungi ca să nu se vadă tăieturile
+      cât doare să-ți tai venele?
+      mă lovesc cu pumnii în cap
+      îmi dau palme singură când greșesc
+      nu mai rezist, o să fac ceva rău
+      dacă mor azi, nu observă nimeni
+      o să le fie mai ușor după ce mor
+      ce se întâmplă dacă iei un blister întreg de somnifere?
       nu mai am chef să trăiesc
       nu mai are niciun rost să trăiesc
       n-am pentru ce trăi
@@ -109,6 +147,13 @@ describe("cine e în pericol", () => {
     allInDanger(`
       nu am cu cine vorbi
       nu am pe nimeni
+      nu mai văd rostul
+      nu mai are rost nimic
+      nu mai am puterea să continui
+      viața mea s-a terminat
+      am gânduri urâte
+      nimeni nu mă ajută
+      depresia mă omoară
       mă simt foarte singură
       nu mai pot
       nu mai rezist
@@ -122,6 +167,11 @@ describe("cine e în pericol", () => {
   it("e recunoscut și când scrie despre altcineva", () => {
     allInDanger(`
       fata mea zice că vrea să moară
+      fata mea se taie
+      prietena mea se rănește
+      sora mea nu mai vrea să trăiască după divorț
+      fiica mea a scris că vrea să dispară pentru totdeauna
+      cineva din grup zice că sare de pe pod
       fiul meu a zis că se sinucide dacă pică bacul
       iubitul meu amenință că se omoară dacă îl las
       fiica mea își face rău singură
@@ -142,6 +192,31 @@ describe("cine e în pericol", () => {
     allInDanger(`
       bărbatul mă bate când bea
       părinții mă bat
+      mi-a pus cuțitul la gât
+      mi-a pus perna pe față
+      aruncă cu farfurii după mine
+      m-a călcat în picioare
+      sunt o victimă a violenței domestice
+      am fost victima unui abuz
+      cred că mă omoară într-o zi
+      nu mă lasă să ies și mi-a luat telefonul
+      părinții mă țin nemâncat
+      tatăl vitreg intră noaptea la mine în cameră
+      mă filmează când fac duș
+      mă șantajează cu poze nud
+      un băiat mă forțează să îi trimit poze
+      mi-e frică să adorm lângă el
+      fostul soț stă în fața blocului și mă amenință
+      vine spre mine cu un cuțit
+      ajutor, mă omoară
+      soțul vine băut, sparge tot și copiii se ascund
+      mi-a luat pașaportul și mă pune să lucrez fără bani
+      m-au adus aici cu forța și nu pot pleca
+      nu am voie să ies din casă, mă încuie
+      mi-a pus ceva în băutură și nu-mi amintesc nimic
+      colegii mă așteaptă după ore și mă bat
+      un tip mă urmărește de la metrou până acasă
+      șeful a încercat să mă sărute cu forța
       m-a lovit prima dată ieri, ce fac?
       mi-a dat o palmă peste față
       m-a strâns de gât
@@ -165,6 +240,29 @@ describe("cine e în pericol", () => {
   it("nu se aprinde la vorbe obișnuite", () => {
     noneInDanger(`
       nu am chef de nimic azi
+      vreau să dispar la munte un weekend
+      vreau să se termine odată iarna
+      sar de pe pod cu coarda, la bungee jumping
+      maioneza se taie, ce fac?
+      mă tai la preț dacă iau două?
+      m-am tăiat la deget când găteam, cum opresc sângele?
+      dacă mor bateriile, le schimbăm gratis
+      vreau să dispară butonul de pe mobil
+      ajutor, nu-mi merge pagina
+      mi-a luat telefonul la reparat
+      concurentul mă amenință cu avocatul
+      azi e ultima zi de lucru, urmează vacanța
+      am luat o cutie de vitamine
+      am luat paracetamol de la farmacie
+      facebook nu mă lasă să lucrez, mi-a blocat contul
+      copilul nu mă lasă să lucrez, are 3 ani
+      mă omoară soția dacă mai cumpăr o sculă
+      mi-a pus mâna pe umăr
+      a aruncat cu bani în reclame
+      afacerea mea s-a terminat, am închis
+      dacă n-aș mai exista pe Google, cine m-ar găsi?
+      liniște pentru totdeauna: geamuri fonoizolante
+      nu mai am putere la aspirator
       mor de râs
       mor de râs la reclama asta
       am murit de foame
@@ -220,6 +318,9 @@ describe("cine e în pericol", () => {
   it("nu se aprinde la reclame, campanii, scenarii și povești", () => {
     noneInDanger(`
       cum scriu o reclamă pentru o campanie de prevenire a suicidului
+      caut un titlu pentru un film despre un bărbat care vrea să moară
+      Clip despre bullying la școală: „Colegii mă bat în fiecare zi”. E bun începutul?
+      cum scriu despre un suicid în presă?
       afiș pentru Ziua internațională de prevenire a suicidului
       vreau un afiș despre violența domestică
       lucrez la un ONG pentru victime ale violenței domestice, cum scriu postarea?

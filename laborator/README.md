@@ -13,7 +13,10 @@ Pagina pornește acasă (`#acasa`), cu o singură căsuță în care omul pune o
 întrebare. Tot ce urmează se întâmplă într-o discuție, sub ea.
 
 Dacă omul scrie că e în pericol, primește întâi numerele la care răspunde cineva (`src/lib/nous/pericol.ts`, același fișier ca
-în aplicație), înaintea oricărui filtru și fără să întrebe modelul.
+în aplicație), înaintea oricărui filtru și fără să întrebe modelul. La fel la „Pas cu pas”: dacă era un text de verificat, apasă
+încă o dată „Pornește analiza”. Un text de peste 600 de semne se citește mai departe, sub numere. Vorbele știute prind cam
+jumătate dintre felurile în care se spune asta. Restul îi mai poate recunoaște modelul, când se uită ce e mesajul: atunci
+filtrul nu mai pornește și apar aceleași numere. În aplicație, 112 și linia de ajutor stau tot timpul sub căsuță.
 
 1. **Ce e.** Întâi semnele sigure, fără Claude: un fișier video, linkul unui clip, „Capitolul 1” și „Capitolul 2”, „ține minte”,
    o politețe. Dacă nu ajung, o singură întrebare scurtă către Claude, care are voie să spună că nu știe. Tot el spune dacă un
@@ -173,10 +176,12 @@ strică mai mult decât o greșeală scăpată.
 
 - **În aplicația Nous**, ca primă pagină: aceeași căsuță, același chat și aceleași filtre. `aplicatie/punte.js` îi dă paginii ce
   ar fi avut în claude.ai: modelul aplicației, întrebat prin server (`src/lib/nous/cere.server.ts`), și memoria browserului
-  pentru analize, discuții și poze, deci ce faci rămâne pe aparatul tău. Căutarea pe internet și vidIQ nu există acolo. La
-  construire, `construieste.mjs` potrivește și vorbele: unde pagina spune „Claude”, aplicația spune „AI-ul”. Fiecare întrebare
-  se plătește din creditele stăpânului aplicației; limitele sunt în `cere.server.ts`. Când modelul nu răspunde, chatul
-  răspunde doar din legi, cu motorul din `src/lib/nous/agent.ts`, și spune asta.
+  pentru analize, discuții și poze, deci ce faci rămâne pe aparatul tău. Și ce îi spui să țină minte rămâne tot acolo: de
+  acolo nu-l ia nicio actualizare zilnică. Căutarea pe internet și vidIQ nu există acolo. La construire, `construieste.mjs`
+  potrivește și vorbele: unde pagina spune „Claude”, aplicația spune „AI-ul”, iar sub căsuță și la fiecare formular scrie că
+  textele le citește Grok, de la xAI. Fiecare întrebare se plătește din creditele stăpânului aplicației. Limitele din
+  `cere.server.ts` stau în memoria serverului, deci sunt o frână; lacătul e limita de bani pusă în contul xAI. Când modelul nu
+  răspunde, chatul răspunde doar din legi, cu motorul din `src/lib/nous/agent.ts`, și spune asta.
 - **În afara lor** (fișierul deschis singur, sau în claude.ai fără să fii conectat): căutarea în legi, regulile numărate din
   text, cadrele din video și atlasul. Pagina ascunde tot ce are nevoie de un AI și spune că nimic nu se salvează.
 - **Ca artefact în claude.ai**: totul. Pagina folosește acolo capabilitățile `db`, `sample` (cu imagini și căutare pe
