@@ -911,7 +911,7 @@ describe("întrebările puse lui Claude", () => {
       }),
       write = (d) => rewritePromptR({ ...context(d), seen: "Un rucsac pe o masă." });
     assert.match(write(doc), /nicio scenă, nicio întrebare, nicio glumă/);
-    assert.match(write(doc), /cel mult trei rânduri scurte sub titlu, numai fapte spuse de autor/);
+    assert.match(write(doc), /cel mult patru rânduri scurte sub titlu, numai fapte spuse de autor/);
     assert.doesNotMatch(write(doc), /o scenă din viața lui, la prezent/);
     // Un text pus pe imagine sau unul scris de autor se bate ca înainte, cu scene.
     doc.analysis.look.texts = [{ i: 1, t: "119 LEI" }];

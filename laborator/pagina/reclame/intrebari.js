@@ -396,11 +396,11 @@ const R_NEW = {
     `ce are omul de făcut, unde și până când, într-o singură propoziție, după CE VREA AUTORUL, cu pasul cel mai ușor; null dacă materialul nu cere nimic sau dacă e deja în text. ${R_STRAIGHT}`,
   ],
 };
-/* imaginea fără cuvinte: ce se vede nu se mai povestește */
+/* imaginea fără cuvinte: ce se vede nu se mai povestește, iar cine s-a oprit la ea vrea întâi să știe ce e și cât costă */
 const R_NEW_MUTE = [
-  "cel mult 10 cuvinte, cum i-ai răspunde cuiva care te întreabă ce e în poză: ce e, pe nume, din ce e și cine îl face („Fac căni din lut roșu, toate la roată”). Imaginea l-a oprit deja: aici nu mai e nicio scenă, nicio întrebare, nicio glumă și nicio vorbă întoarsă",
-  "cel mult trei rânduri scurte sub titlu, numai fapte spuse de autor, și niciunul care să repete titlul: ce n-a încăput în el, cât costă, cu tot ce se adaugă, și de unde se ia sau cum ajunge („40 de lei cana, o iei din atelier”). Niciun rând nu întreabă și nu vorbește despre cel care citește: toate sunt despre lucru",
-  R_ACT,
+  "cel mult 10 cuvinte, cum i-ai răspunde cuiva care te întreabă ce e în poză: ce e, pe nume, din ce e și cât costă („Căni din lut roșu, făcute de mine, 40 de lei”). Imaginea l-a oprit deja: aici nu mai e nicio scenă, nicio întrebare, nicio glumă și nicio vorbă întoarsă",
+  "cel mult patru rânduri scurte sub titlu, numai fapte spuse de autor, fiecare o propoziție care se înțelege singură, fără titlu și fără rândul de deasupra: cine îl face și de ce să-l crezi, ce are bun, cât iese cu totul și cum ajunge la om. Niciun rând nu întreabă și nu vorbește despre cel care citește: toate sunt despre lucru",
+  "un singur pas, cel mai ușor, cel mult 8 cuvinte, spus simplu, acolo unde vinde autorul: „Vrei una? Scrie-mi aici.” sau „O găsești în magazinul meu online.” Nu-i ceri adresa, ziua sau altceva despre el înainte să zică da",
 ];
 /* La o pagină, omul hotărăște după primul ecran: pe el se bat variantele. Restul se scrie o singură dată, la varianta finală. */
 const R_BELOW = {
@@ -422,6 +422,8 @@ const rPlace = (kind, pics) => [
           : ["text"]),
   ...(pics ? ["poza"] : []),
 ];
+/* Sub fiecare clipă pagina arată legea loviturii ei: una luată din altă grupă ar sta acolo fără nicio legătură. */
+const R_CAP = `${CAP_ASK} "lovitura" e din grupa clipei aceleia și e cea pe care chiar se sprijină rândul; null dacă niciuna nu se potrivește.`;
 /* La scris, un fapt care lipsește nu lasă o gaură în text: fraza merge și fără el, iar faptul se cere separat. */
 const R_HOLE =
   "Unde e nevoie de un fapt pe care nu-l ai, scrii [de completat: ce anume], iar autorul îl pune el.";
@@ -521,7 +523,7 @@ const rShape = (ctx) => {
 - "cerere": ${act}.
 - Lovești o dată, nu la fiecare rând. Dacă ${any ? "prima propoziție" : "titlul"} a arătat deja scena, rândul următor nu o spune încă o dată cu alte cuvinte: ori o duce mai departe cu ceva ce omul nu știa, ori trece la lucru. De acolo în jos spui faptele pe față, cum sunt: „sala are 8 locuri”, nu „la noi nu există rândul din spate”; „are o zgârietură pe capac”, nu „ți-o spun cinstit, să nu afli singur”.
 - Păstrezi „tu” sau „dumneavoastră”, cum a ales autorul, și felul lui de a vorbi, dar scrii ca pentru un singur om. Fără hashtaguri, bife și emoji: peste ele se trece cu ochii.
-- Datele de care are nevoie (când, unde, cât, ce mărime) stau împreună, în rânduri scurte, ca să le prindă dintr-o privire. Prețul îl spui ca la tejghea: „40 de lei, plus 15 livrarea”, nu „40 lei + 15 livrare = 55 lei”.
+- Datele de care are nevoie (când, unde, cât, ce mărime) stau împreună, în rânduri scurte, ca să le prindă dintr-o privire. Prețul îl spui ca la tejghea, cu tot cu total: „40 de lei, plus 15 livrarea, 55 cu totul”, nu „40 lei + 15 livrare = 55 lei”.
 - Pagina aruncă singură orice variantă cu o cifră, o oră, o vârstă, un nume, un client, o garanție sau o laudă care nu e în material. O socoteală din prețurile lui rămâne, dacă se văd lângă ea și numerele din care iese: „4 scaune, 1.200 de lei, adică 300 de lei scaunul”. Scena o iei din viața omului, fără cifre și nume noi, și nu pui în ea nimic despre ${any ? "autor" : "produs"} din ce nu scrie în material.
 - Din DOVEZILE AUTORULUI intră în text doar ce îl face pe om să creadă (anii de meserie, diploma, certificatul). „Măsurat de noi” sau „condițiile sunt pe site” nu ajută pe nimeni. Când textul vorbește de un pericol sau de un termen pus de altcineva, hârtia din care îl știi intră și ea, lângă el: spui că o ai, nu că o atașezi sau că e afișată, dacă autorul n-a scris asta.`;
 };
@@ -703,12 +705,12 @@ ${R.strong ? `- Rândul cel mai tare al autorului, „${adData(R.strong)}”, r�
 ${rShape(ctx)}${below ? `\n- "jos": ${below}. Fără meniu și subsol. Fiecare rând aduce ceva ce nu e pe primul ecran și îl ajută să hotărască; dacă în material nu mai e nimic, scrii mai puține rânduri, oricât de scurt iese. Un rând de care nu depinde nicio hotărâre („lista de prețuri e la recepție”) nu se scrie.` : ""}
 - "ideea": propoziția pe care omul ar spune-o altcuiva, cel mult 15 cuvinte. "lovituri": 1–3 nume din arsenal.
 - "schimbat": ${adOwn(ctx) ? "ce ai schimbat față de varianta autorului și ce face asta cu omul, cel mult 4 rânduri, câte 15 cuvinte. [] dacă n-ai schimbat nimic" : "[], fiindcă autorul n-avea niciun text"}.
-- "lipsesc": cel mult 3 fapte care nu sunt nicăieri în material, le știe doar autorul și ar face-o și mai tare, câte 8 cuvinte, spuse ca lucruri, nu ca întrebări. Le alegi după ce ar întreba omul înainte să facă pasul: ce intră în prețul „de la”, cât iese cu totul, unde e, când se poate. Dacă ceri bani de la oameni care îi datorează, primul e ce face cine nu poate plăti până atunci. [] dacă nu e niciunul.${
+- "lipsesc": cel mult 3 fapte care nu sunt nicăieri în material, le știe doar autorul și ar face-o și mai tare, câte 8 cuvinte, spuse ca lucruri, nu ca întrebări. Le alegi după ce ar întreba omul înainte să facă pasul: ce intră în preț (adusul, montajul, materialele), cât iese cu totul, unde e, când se poate. Dacă ceri bani de la oameni care îi datorează, primul e ce face cine nu poate plăti până atunci. [] dacă nu e niciunul.${
     pics
       ? `\n- "imagine": "pastreaza" (cel mult 3) și "schimba" (cel mult 4) = ce rămâne și ce schimbi la imagine, ca îndemnuri pe care le poți face cu telefonul. Imaginea lovește cu aceeași idee ca textul: întâi se vede de ce l-ar vrea, abia apoi prețul, scris mai mic; ${any ? "lucrul principal" : "produsul"} ține cam jumătate din cadru; dacă textul are o probă, proba se vede. "text_pe_imagine" = ce scrie mare pe ea, cel mult ${any ? 12 : 8} cuvinte: motivul, nu prețul; null dacă merge mai bine fără text.${ctx.pack || ctx.seen ? "" : ' Imagine nu ai: la "schimba" spui ce poză trebuie făcută, cu produsul adevărat.'}`
       : ""
   }
-${CAP_ASK}${adOwn(ctx) ? "" : ' Acum e doar imaginea, fără niciun cuvânt: la "acum" spui ce i se întâmplă când vede doar poza.'}
+${R_CAP}${adOwn(ctx) ? "" : ' Acum e doar imaginea, fără niciun cuvânt: la "acum" spui ce i se întâmplă când vede doar poza.'}
 
 Răspunde DOAR cu JSON: {"ideea":"…","lovituri":["…"],"titlu":"…","text":"…","cerere":"…"${below ? ',"jos":"…"' : ""},"schimbat":["…"],"lipsesc":["…"]${pics ? ',"imagine":{"pastreaza":["…"],"schimba":["…"],"text_pe_imagine":"…"}' : ""},"cap":[{"moment":"opreste","acum":"…","nou":"…","lovitura":"…"}]}`;
 }
@@ -752,7 +754,7 @@ CE SCRII, în ordinea asta
 - "testeaza": "ce" = ce merită încercat întâi, o singură diferență, cel mult 25 de cuvinte; "de_ce" = ce afli din asta. Fără promisiuni de vânzări.
 - "lipsesc": ce fapte ar trebui să-ți dea autorul ca să iasă titluri și mai tari, cel mult 5, câte 6 cuvinte: „câți ani de garanție”. [] dacă ai destule.
 - "scos": ce ai scos din materialul de acum și cu ce ai înlocuit, cel mult 5 rânduri scurte. [] dacă n-ai scos nimic.
-${CAP_ASK} Aici omul e pe pagina cu rezultate, după ce a căutat.
+${R_CAP} Aici omul e pe pagina cu rezultate, după ce a căutat.
 
 Răspunde DOAR cu JSON: {"om":"…","titluri":[{"t":"…","ideea":"…","lege":null}],"descrieri":[{"t":"…","ideea":"…","lege":"lege:…"}],"lovituri":["…"],"fixeaza":[{"rand":"t1","loc":"titlul 1","de_ce":"…"}],"testeaza":{"ce":"…","de_ce":"…"},"lipsesc":["…"],"scos":["…"],"cap":[{"moment":"opreste","acum":"…","nou":"…","lovitura":"…"}]}`;
 }
@@ -806,7 +808,7 @@ CE SCRII, în ordinea asta
 - "schimba": ce schimbi la ea ca să lovească, cel mult 5 rânduri, de la cel mai important, ca îndemnuri pe care le faci azi: „Pune-o pe o foaie albă, lângă fereastră.”
 - "poze": cele 2–4 poze care ar trebui să stea lângă produs, în ordine; prima e poza principală, curată, fără text. "ce" = ce arată, cel mult 8 cuvinte; "cum" = cum o faci cu telefonul, cel mult 25 de cuvinte; "de_ce" = ce întrebare a cumpărătorului lămurește.
 - "lovituri": 1–3 nume din arsenal, cele pe care se sprijină poza nouă.
-${CAP_ASK} Aici nu e niciun rând de citit: "acum" e poza de acum, iar "nou" e poza principală refăcută după sfaturile tale. Spui unde se duce ochiul întâi, unde ajunge apoi și ce pricepe fără să citească, nu de la al câtelea sfat vine.
+${R_CAP} Aici nu e niciun rând de citit: "acum" e poza de acum, iar "nou" e poza principală refăcută după sfaturile tale. Spui unde se duce ochiul întâi, unde ajunge apoi și ce pricepe fără să citească, nu de la al câtelea sfat vine.
 Răspunde DOAR cu JSON: {"om":"…","pastreaza":["…"],"schimba":["…"],"poze":[{"ce":"…","cum":"…","de_ce":"…"}],"lovituri":["…"],"cap":[{"moment":"opreste","acum":"…","nou":"…","lovitura":"…"}]}`;
 }
 /* al doilea Claude: caută ce spun variantele în plus față de autor; cuvintele le găsește pagina, înțelesul îl prinde el */
