@@ -100,6 +100,7 @@ ${piece("comun/dupa.html")}`;
 const READERS = [
   "@unelte/cifre.mjs",
   "comun/baza.js",
+  "comun/invatat.js",
   "clipuri/text.js",
   "filme/text.js",
   "filme/pasi.js",

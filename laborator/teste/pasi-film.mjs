@@ -31,7 +31,7 @@ const names = [
 export const page = new Function(`
   const document = { scripts: [], querySelector: () => null };
   const ATLAS = [], atlasById = new Map(), stOf = () => ["ține"], F_SEC = {}, filmLearn = () => ({ lines: [] });
-  ${["comun/baza.js", "clipuri/text.js", "comun/spectatori.js", "clipuri/pasi.js", "filme/text.js", "filme/pasi.js"].map(piece).join("\n")}
+  ${["comun/baza.js", "comun/invatat.js", "clipuri/text.js", "comun/spectatori.js", "clipuri/pasi.js", "filme/text.js", "filme/pasi.js"].map(piece).join("\n")}
   return { ${names.join(", ")} };`)();
 
 // Ce pas cere un text trimis lui Claude.
