@@ -726,6 +726,35 @@ describe("mesajul cu oferte: cine scrie, cui și cum se oprește", () => {
       [ANY, "e-mail către un client care n-a plătit", "Factura de 420 de lei nu apare plătită."],
       [ANY, "mesaj pe whatsapp pentru vecini", "Vand 10 borcane de gem, 15 lei bucata."],
       [ANY, "newsletter pentru părinți", "Vineri plantăm copaci. Aduceți mănuși."],
+  it("ieșirea e văzută cum o scriu oamenii, nu doar ca „dezabonare”", () => {
+    const end = (text) => rule("r68", [news[0], news[1], `${news[2]} ${text}`]);
+    for (const text of [
+      "Scrieți-mi un rând ca să nu vă mai caut.",
+      "Daca nu te mai intereseaza, zi-mi si te scot de pe lista.",
+      "Ca să nu mai primești mesaje de la noi, apasă aici.",
+      "Refuz: STOP la 1845.",
+      "Nu mai doriți aceste oferte? Apăsați aici.",
+      "Renunți oricând, dintr-un clic.",
+      "Vrei să oprim mailurile? Spune-ne.",
+    ])
+      assert.ok(end(text).ok && !end(text).na, text);
+    /* aceleași vorbe, dar despre altceva: omul tot nu află cum scapă de mesaje */
+    for (const text of [
+      "Renunță la griji, le ducem noi!",
+      "Dacă anulezi rezervarea, primești banii înapoi.",
+      "Nu vrei să ratezi ofertele? Vino azi.",
+      "Dacă nu comanzi până vineri, nu mai primești reducerea.",
+      "Îți scriem o dată pe lună, nu mai des.",
+      "STOP frigului din casă!",
+    ])
+      assert.equal(end(text).asks, "iesire", text);
+  });
+  it("un preț „în loc de” altul e o ofertă, chiar fără „reducere” sau „comandă”", () => {
+    const sms = (text) => rule("r68", [ANY, "sms pentru clienți", text]);
+    assert.equal(sms("Până vineri ghivecele mari sunt 45 de lei în loc de 60.").asks, "iesire");
+    assert.ok(sms("De luni deschidem la 10 în loc de 9. Prânzul e tot 28 de lei.").na);
+    assert.ok(sms("Am greșit: abonamentul e 45 de lei în loc de 54. Ne cerem scuze.").na);
+  });
     ])
       assert.ok(rule("r68", row).na, row[1]);
   });

@@ -132,15 +132,30 @@ const M_SENDS = /\bnewsletter|\bcampanie|\bofert|\bpromo/;
 /* despre o comandă sau o ofertă cerută chiar de om; cu o reducere lângă ea, e iar vânzare */
 const M_THEIRS =
   /\bofert[a-z]* (?:pe care|cerut|trimis|solicitat)|\bcomanda (?:ta|dvs|dumneavoastra|voastra|nr)|\b(?:factur|colet|expediat|programarea)/;
-const M_CUT = /\b(?:reducer|discount|promoti)|\d ?%/;
+const M_CUT =
+  /\b(?:reducer|discount|promoti)|\d ?%|\d ?(?:de )?(?:lei|ron|euro|€)[^.!?\n]{0,15} in loc de \d|\bin loc de \d[\d.,]* ?(?:de )?(?:lei|ron|euro|€)/;
 const mOffers = (T, what) =>
   !M_NOTICE.test(T.fold) &&
   (!M_THEIRS.test(T.fold) || M_CUT.test(T.fold)) &&
   (A_SALE.test(T.fold) ||
     M_SALE.test(T.fold) ||
-    (T.money.length > 0 && (M_SENDS.test(what) || M_CALLS.test(T.fold))));
-const M_EXIT =
-  /\b(?:dezabon|renunt|anulez|(?:te|va) (?:poti|puteti) opri|opresti (?:mesaj|aceste|e ?-?mail)|(?:scrie|raspunde|trimite)(?:ti)? (?:cu )?[„"]?(?:stop|nu)\b|scoate(?:ti)?[ -]?ma|nu (?:mai )?(?:vrei|vreti|doresti|doriti|vrei sa mai)[^.\n]{0,40}(?:mesaj|e ?-?mail|vest|primest|scri)|nu (?:iti|va) (?:mai )?scri)/;
+    (T.money.length > 0 && (M_SENDS.test(what) || M_CALLS.test(T.fold) || M_CUT.test(T.fold))));
+/* cum iese omul din listă, spus cum spun oamenii. „Renunță la griji” și „nu mai primești reducerea” nu sunt ieșiri: de aceea
+   lângă verb se cere vorba de mesaje, de listă sau de locul unde apasă. */
+const M_POST = "(?:mesaj|e ?-?mail|mail|sms|vest[ei]|noutat|newsletter|ofert)";
+const M_EXIT = new RegExp(
+  [
+    "\\b(?:dezabon|dezinscri|unsubscribe)",
+    "\\b(?:scrie|raspunde|trimite)(?:ti)?(?:[ -](?:mi|ne))? (?:un sms )?(?:cu )?(?:(?:textul|cuvantul|mesajul) )?[„\"']?(?:stop|nu)\\b",
+    "\\bstop(?: la|:)? \\d{3}",
+    "\\bscoate(?:ti)?[ -]?ma\\b",
+    "\\b(?:sco[at]|sterg|ies|retra[gs])[a-z]*\\b[^.\\n]{0,25}\\b(?:de pe|din) (?:aceasta )?(?:lista|grup|baza de date)",
+    `\\b(?:renunt|anul|opr)[a-z]*\\b[^.\\n]{0,25}(?:\\b${M_POST}|\\b(?:abon|inscrier|list[ae]\\b|oricand|cand (?:vrei|vreti|doresti|doriti)|aici|clic|link))`,
+    `\\bnu (?:mai )?(?:vre[iau]+|vreti|doresti|doriti|doresc)\\b(?![^.\\n]{0,20}\\b(?:rat|pier[dz]|scap))[^.\\n]{0,40}\\b(?:${M_POST}|primest|primit|scri|sun\\b|caut\\b)`,
+    "\\bnu[ -](?:te|va|iti|ti) mai (?:scri|trimit|caut\\b|cautam|sun\\b|sunam|deranj|contact)",
+    `\\bsa nu mai prim(?:esti|iti)\\b(?=\\s*[,.!:;]|[^.\\n]{0,30}\\b(?:${M_POST}|nimic))`,
+  ].join("|"),
+);
 function mExit(T) {
   const what = `${mWhat(T)} ${foldKeep(T.o.head)}`;
   if (!M_MANY.test(what) || M_ONE.test(what) || !mOffers(T, what)) return null;
