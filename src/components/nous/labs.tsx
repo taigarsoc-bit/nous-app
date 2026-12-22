@@ -64,11 +64,11 @@ export function Labs({
           href="laborator/index.html"
           className="block rounded-xl border border-accent bg-surface p-4 text-left"
         >
-          <span className="font-mono text-xs text-subtle">Pentru clipul sau filmul tău</span>
+          <span className="font-mono text-xs text-subtle">Pentru clipul, filmul sau reclama ta</span>
           <span className="mt-1 block font-display text-2xl">Laboratorul clipurilor</span>
           <span className="mt-1 block text-sm text-muted">
-            Lipești textul unui clip sau scriptul unui film lung și vezi ce reguli numărate din text pică și
-            de unde vine fiecare. Nu spune câte vizualizări iei.
+            Lipești textul unui clip, al unei reclame sau scriptul unui film lung și vezi ce reguli numărate din
+            text pică și de unde vine fiecare. Nu spune câte vizualizări iei și nici cât vinzi.
           </span>
         </a>
         <input
