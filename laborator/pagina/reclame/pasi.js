@@ -476,7 +476,8 @@ async function stepLookR(ctx) {
 
 /* ---------- 3. ce promiți ---------- */
 /* o propunere de text care aduce ceva nou nu se arată */
-const adClean = (doc, t) => (txtOf(t) && !newInAd(adSource(doc), t).any ? String(t).trim() : null);
+const adClean = (doc, t, src = adSource(doc)) =>
+  txtOf(t) && !newInAd(src, t).any ? String(t).trim() : null;
 function readClaim(x, ctx) {
   if (!isObj(x) || !txtOf(x.ce)) return null;
   const p = numIn(x.p),
@@ -626,15 +627,24 @@ const adWholePiece = (x) => [x.head, x.body, x.act].filter(Boolean).join("\n");
    se caută în ele doar cifre, nume și promisiuni. */
 const R_TOLD =
   /((?:[Mm]esajul|[Cc]uvântul|[Bb]utonul|(?:scrie|trimite|răspunde|spune|zi)(?:ți)?-(?:mi|ne)|(?:^|[.!?:\n\]] *)(?:Scrie|Trimite|Răspunde|Spune|Zi|Sună|Cere)(?:ți)?(?:-(?:mi|ne))?)[^„"«”\n.!?]{0,30})[„"«]([^”"»]*)[”"»]/gu;
+/* ce spune chiar cititorul, în scena lui: „strigați „jos!”, el sare iar”, „„Eu am făcut-o.” Asta spui acasă” */
+const R_YOU_SAY =
+    "(?<!\\p{L})(?:spui|spuneți|zici|ziceți|strigi|strigați|întrebi|întrebați|răspunzi|răspundeți|scrii|scrieți|trimiți|trimiteți)(?!\\p{L})",
+  R_YOURS = new RegExp(
+    `(${R_YOU_SAY}[^„"«”\\n.!?]{0,30})[„"«]([^”"»]*)[”"»]|[„"«]([^”"»]*)[”"»](?=[\\s,–-]*(?:(?:asta|așa|mesajul|ăsta|îi|le|îl)\\s+){0,3}${R_YOU_SAY})`,
+    "giu",
+  );
 const adUnquoted = (doc, x) => {
   const video = doc.kind === "reclama-video",
     bare = (t) => t.replace(/[„"«”»]/g, " "),
     body = video ? x.body.replace(/\[[^\]]*\]/g, bare) : x.body;
-  return adWholePiece({ ...x, body, act: video ? bare(x.act) : x.act }).replace(R_TOLD, "$1$2");
+  return adWholePiece({ ...x, body, act: video ? bare(x.act) : x.act })
+    .replace(R_TOLD, "$1$2")
+    .replace(R_YOURS, "$1$2$3");
 };
 /* o variantă: textul, ideea ei, loviturile pe care se sprijină, ce a adus în plus (atunci e respinsă) și cum stă la regulile
    numărate. La o pagină, primul ecran și ce vine sub el sunt despărțite de un rând gol. */
-function readPiece(x, ctx, onImage) {
+function readPiece(x, ctx, onImage, src = adSource(ctx.doc)) {
   if (!isObj(x) || !txtOf(x.text)) return null;
   const tidy = (t, gap) =>
       String(t)
@@ -645,18 +655,25 @@ function readPiece(x, ctx, onImage) {
     page = R_PAGES.includes(ctx.kind),
     head = cut(txtOf(x.titlu) || "", 160),
     body = adOnce(head, tidy(x.text, page ? "\n" : "\n\n")),
+    whole = (rows) => [body, rows.join("\n")].filter(Boolean).join("\n\n").slice(0, 6000),
     piece = {
       head,
-      body: [body, page && txtOf(x.jos) && tidy(x.jos, "\n")]
-        .filter(Boolean)
-        .join("\n\n")
-        .slice(0, 6000),
+      body,
       act: cut(txtOf(x.cerere) || "", 240),
       ...(onImage ? { onImage } : {}),
     };
   piece.idea = cut(txtOf(x.ideea) || head || body, 160);
   piece.hits = hitsOf(x.lovituri);
-  const no = adBrought(newInAd(adSource(ctx.doc), adUnquoted(ctx.doc, piece)));
+  const brought = (rows) =>
+    adBrought(newInAd(src, adUnquoted(ctx.doc, { ...piece, body: whole(rows) })));
+  let below = page && txtOf(x.jos) ? tidy(x.jos, "\n").split("\n") : [],
+    no = brought(below);
+  /* sub primul ecran, un rând care aduce ceva nou pleacă singur, nu ia cu el toată pagina */
+  if (no.length && below.length) {
+    below = below.filter((row) => !brought([row]).length);
+    no = brought(below);
+  }
+  piece.body = whole(below);
   if (no.length) piece.no = no;
   else piece.score = adScore(ctx.doc, piece);
   return piece;
@@ -729,25 +746,28 @@ function adAsWas(ctx, main) {
   return { ...piece, score: adScore(ctx.doc, piece) };
 }
 /* ce se schimbă la imagine și ce scrie pe ea; un text care aduce ceva nou nu se arată */
-function readImage(I, ctx) {
+function readImage(I, ctx, src) {
   const raw = txtOf(I.text_pe_imagine) ? cut(I.text_pe_imagine, 120) : null,
-    text = adClean(ctx.doc, raw);
+    text = adClean(ctx.doc, raw, src);
   return {
     keep: adList(I.pastreaza, 3),
     change: adList(I.schimba, 4),
     text,
-    ...(raw && !text ? { no: adBrought(newInAd(adSource(ctx.doc), raw)).join("; ") } : {}),
+    ...(raw && !text ? { no: adBrought(newInAd(src, raw)).join("; ") } : {}),
   };
 }
 /* Varianta finală, pusă în locul celei din care a pornit. Întoarce "" sau de ce a rămas cea aleasă. */
 function readFinal(v, ctx, R) {
-  const image = isObj(v.imagine) ? readImage(v.imagine, ctx) : null,
-    main = readPiece(v, ctx, image?.text);
+  const own = R.omul?.win === "autor",
+    mine = adSource(ctx.doc),
+    /* ce a trecut de verificare la cea aleasă („cere trei”, dintr-un total socotit acolo) nu e nou la cea făcută din ea */
+    src = own ? mine : { ...mine, text: [mine.text, adWholePiece(R.main)].join("\n") },
+    image = isObj(v.imagine) ? readImage(v.imagine, ctx, src) : null,
+    main = readPiece(v, ctx, image?.text, src);
   if (!main) return "n-a venit niciun text";
   if (main.no) return `aducea ${main.no.join("; ")}`;
   if (!main.hits.length) main.hits = R.main.hits || [];
-  const own = R.omul?.win === "autor",
-    same = own && adAsWas(ctx, main),
+  const same = own && adAsWas(ctx, main),
     cap = readCap(v.cap);
   Object.assign(R, {
     /* dacă a câștigat a autorului, cele noi rămân toate dedesubt */

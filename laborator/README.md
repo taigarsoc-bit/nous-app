@@ -99,13 +99,15 @@ sunt de la clienți adevărați”).
    - **trei variante** care pornesc din locuri diferite ale minții: o scenă din viața omului, o întrebare la care nu știe
      răspunsul, munca din spate, o probă pe care o face singur. Loviturile vin din `src/lib/nous/data/arsenal.json`, iar
      regulile scrisului, din `pagina/comun/arsenal.js`. Pagina respinge orice variantă care aduce cifre, clienți, grabă,
-     stoc, garanții sau promisiuni de sănătate pe care autorul nu le-a scris;
+     stoc, garanții sau promisiuni de sănătate pe care autorul nu le-a scris. O socoteală din numerele lui rămâne, dacă o
+     poate face și cititorul: „8 lecții, 480 de lei, adică 60 de lei lecția”;
    - **un om alege orb.** Un AI îl joacă pe cel pentru care e făcut materialul, primește varianta autorului și pe cele
      curate, amestecate, și spune care l-a oprit, ce merită furat și unde l-a pierdut câștigătoarea. Pagina spune că e
      închipuit. La o pagină se compară primul ecran; o imagine fără text se bate doar cu cele noi între ele;
-   - **varianta finală** pornește de la cea aleasă. Dacă a câștigat a autorului, rămâne ea: se repară doar ce e de reparat,
-     iar dacă modelul o rescrie degeaba, pagina o pune la loc exact cum era. Faptele pe care le-a întrebat omul și autorul
-     nu le-a spus nu intră în text, ci la „Și mai tare, dacă e adevărat”;
+   - **varianta finală** pornește de la cea aleasă și schimbă doar locul moale, ce n-a crezut omul și cel mult un rând mai
+     slab. Un adevăr neplăcut spus pe față rămâne: de la el e crezut restul. Dacă a câștigat a autorului, rămâne ea: se
+     repară doar ce e de reparat, iar dacă modelul o rescrie degeaba, pagina o pune la loc exact cum era. Faptele pe care
+     le-a întrebat omul și autorul nu le-a spus nu intră în text, ci la „Și mai tare, dacă e adevărat”;
    - **a doua citire:** alt Claude caută ce spun variantele în plus, iar omul hotărăște dacă e adevărat.
 6. Simulează 100 de cumpărători: sunt personaje inventate, n-au fost comparate niciodată cu oameni reali și nu intră în
    nicio hotărâre.

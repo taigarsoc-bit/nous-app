@@ -446,6 +446,14 @@ describe("cele trei variante", () => {
       no("reclama-text", "O colegă a zis: „nu mai plec fără el la birou”.").join(),
       /păreri de care n-ai scris/,
     );
+    // Ce spune chiar cititorul, în scena lui, nu e o părere, oricare ar fi întâi: vorba sau „spui”.
+    for (const text of [
+      "Dimineața strigi „unde mi-am pus iar laptopul ăla” din hol. 20 de litri.",
+      "„Stai puțin, că nu găsesc laptopul!” Spui asta din prag. 20 de litri.",
+      "„Laptopul stă în buzunarul lui.” Asta îi spui colegului. 20 de litri.",
+      "„Nu mai căuta geanta. O am eu.” Mesajul ăsta îl trimiți dimineața. 20 de litri.",
+    ])
+      assert.equal(no("reclama-text", text), undefined, text);
     assert.match(
       no("reclama-video", "[se vede: Peste 5.000 de clienți] 20 de litri.").join(),
       /5\.000/,
@@ -510,12 +518,26 @@ describe("alegerea oarbă și varianta finală", () => {
     const seen = prompt("final");
     assert.match(
       seen,
-      /CÂȘTIGĂTOAREA, „Mergi la birou cu mâinile libere\.”:\nPleci cu mâinile libere/,
+      /CÂȘTIGĂTOAREA \(ideea: Mergi la birou cu mâinile libere\.\)\n\[titlul\] Pleci cu mâinile libere\n\[textul\] /,
     );
     assert.match(seen, /a câștigat cea aleasă \(puțin\); l-a oprit: drumul la birou/);
     assert.match(seen, /locul moale al câștigătoarei: mărimea/);
+    assert.match(seen, /Rândul cel mai tare al autorului, „rucsac din poliester de 600D”, rămâne/);
     assert.match(seen, /câștigătoarea are 18 cuvinte, a ta are cel mult 20/);
     assert.doesNotMatch(seen, /undefined|\[object/);
+  });
+  it("ce a trecut la cea aleasă nu e nou la cea făcută din ea", async () => {
+    const total = "Două fac 238 de lei; trei, 357 de lei. Unul e 119 lei.",
+      [first, second, third] = three().variante,
+      trei = three({ variante: [first, { ...second, text: total }, third] });
+    // Aici totalul a dispărut, dar „ia trei” rămâne: vine din socoteala deja verificată.
+    const { R, state } = await rewrite({ trei, final: final({ text: "119 lei unul. Ia trei." }) });
+    assert.equal(state.s, "ok", state.m);
+    assert.equal(R.main.body, "119 lei unul. Ia trei.");
+    // O cifră care nu e nici la autor, nici la cea aleasă oprește varianta finală.
+    const bad = await rewrite({ trei, final: final({ text: "119 lei unul. Ia șapte." }) });
+    assert.match(bad.state.m, /varianta finală n-a mers: aducea cifra 7/);
+    assert.equal(bad.R.main.body, total);
   });
   it("dacă a câștigat a autorului, rămâne ea, iar cele noi stau dedesubt", async () => {
     const mine = pick("Doar azi, 119 lei");
@@ -619,6 +641,14 @@ describe("la o pagină se bat primele ecrane", () => {
     assert.doesNotMatch(prompt("trei"), /"jos"/);
     assert.match(R.main.body, /livrarea 19 lei\.\n\nHusa se scoate\.\nSe spală la mașină\.$/);
   });
+  it("sub primul ecran pleacă doar rândul care aduce ceva nou; pe el, varianta întreagă", async () => {
+    const jos = "Husa se scoate.\nÎl poartă 5.000 de clienți.\nScrie-ne „vreau rucsacul cel mare”.";
+    const { R } = await rewrite({ final: final({ jos }) }, { doc: page() });
+    assert.match(R.main.body, /\n\nHusa se scoate\.\nScrie-ne „vreau rucsacul cel mare”\.$/);
+    const up = final({ text: "Îl poartă 5.000 de clienți.", jos: "Husa se scoate." });
+    const { state } = await rewrite({ final: up }, { doc: page() });
+    assert.match(state.m, /varianta finală n-a mers: aducea cifra 5\.000/);
+  });
 });
 
 describe("un pas picat nu strică ce a venit înainte", () => {
@@ -701,6 +731,14 @@ describe("întrebările puse lui Claude", () => {
           items: [
             { ce: "ține 10 ani", risc: "mare", fel: "rezultat", have: null, say: "Ține mult." },
             { ce: "119 lei", risc: "mare", fel: "preț și ofertă", have: null },
+            { ce: "nu lasă urme pe umeri", risc: "mare", fel: "sănătate", have: null, say: null },
+            {
+              ce: "vindecă durerea de spate",
+              risc: "mare",
+              fel: "sănătate",
+              have: null,
+              say: null,
+            },
           ],
         },
       },
@@ -711,8 +749,10 @@ describe("întrebările puse lui Claude", () => {
       [must, may] = adTodo(ctx).split("SFATURI.");
     assert.ok(prompt.includes(LOVESTE) && prompt.includes(arsenalPrompt(["text"])));
     assert.match(must, /„ține 10 ani”\. Cinstit: Ține mult/);
-    // Prețul scris de autor e al lui: nu se scoate fiindcă n-are o hârtie lângă el.
-    assert.doesNotMatch(must, /„119 lei”/);
+    // Prețul scris de autor e al lui: nu se scoate fiindcă n-are o hârtie lângă el. La fel ce face produsul, dacă nu
+    // promite că vindecă.
+    assert.doesNotMatch(must, /„119 lei”|urme pe umeri/);
+    assert.match(must, /„vindecă durerea de spate”/);
     assert.match(may, /Spune unde vii\./);
     assert.doesNotMatch(may, /de completat|numărul|Scoate termenul|Taie 149/);
     assert.doesNotMatch(prompt, /scrii \[de completat/);

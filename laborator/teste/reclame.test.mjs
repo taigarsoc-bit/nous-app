@@ -816,6 +816,40 @@ describe("textul rescris nu are voie să inventeze", () => {
       price: { now: "119", old: "199", min30: "149", ship: "19" },
     });
   });
+  it("socoteala pe care o poate face și cititorul din text nu e o cifră nouă", () => {
+    const curs = { text: "8 lecții de câte 50 de minute. 480 lei cursul.", price: { now: "480" } };
+    clean("8 lecții, 480 de lei, adică 60 de lei lecția.", curs);
+    // Fără cursul întreg lângă ea, omul nu știe cât plătește; iar socoteala greșită e tot o cifră nouă.
+    brings("nums", "8 lecții, 60 de lei lecția.", curs);
+    brings("nums", "8 lecții, 480 de lei, adică 50 de lei lecția.", { ...curs, text: "8 lecții." });
+    const sapun = { text: "Preț: 18 lei. Livrare 15 lei, gratuită de la 100 lei.", price: {} };
+    clean("Costă 18 lei. Cu livrare de 15 lei, 33 de lei.", sapun);
+    clean("Una costă 18 lei, iar șase costă 108 lei și vin cu livrare gratuită.", sapun);
+    clean("Șase bucăți de 18 lei fac 108, cu livrare gratuită.", sapun);
+    clean("Una ție, una colegei: 18 lei bucata, adică 36 de lei amândouă.", sapun);
+    brings("nums", "Una ție, una colegei: 18 lei bucata, adică 40 de lei amândouă.", sapun);
+    clean("Una e 18 lei. Cinci bucăți: 90 de lei, plus 15 lei livrarea, adică 105 lei.", sapun);
+    brings("nums", "Una e 18 lei. Cinci bucăți: 80 de lei.", sapun);
+    // Cât scade un preț se socotește după legea reducerilor, nu din două prețuri puse alături.
+    brings("nums", "119 lei în loc de 199. Economisești 80 de lei.", {
+      price: { now: "119", old: "199", min30: "149", ship: "19" },
+    });
+    const carti = { text: "Pe raft sunt doar 6 cărți la 24 de copii.", price: {} };
+    clean("6 cărți la 24 de copii. Dacă fiecare vrea una, 18 rămân cu mâna goală.", carti);
+    clean("Sunt 24 de copii. Cu câte una de la fiecare, raftul ajunge de la 6 cărți la 30.", carti);
+    clean("6 cărți la 24 de copii: o carte se împarte la patru.", carti);
+    brings("nums", "6 cărți la 24 de copii: o carte se împarte la cinci.", carti);
+    brings("nums", "6 cărți la 24 de copii. În grup sunt 18 familii.", carti);
+    // La Google un titlu stă singur, iar prețul pe metru e în altul; în rest, trebuie să se vadă lângă total.
+    const jgheab = {
+      kind: "reclama-google",
+      text: "Curățare jgheaburi: 12 lei metrul.",
+      price: {},
+    };
+    clean("30 de metri: 360 de lei", jgheab);
+    brings("nums", "30 de metri: 300 de lei", jgheab);
+    brings("nums", "30 de metri: 360 de lei", { ...jgheab, kind: "reclama-text" });
+  });
   it("vede cifre, superlative, grabă și sănătate care nu erau", () => {
     assert.deepEqual(newInAd(given, "Peste 5.000 de clienți îl poartă.").nums, [5000]);
     // Cuvintele cu cratimă și începutul unui rând nu sunt nume noi.
@@ -832,9 +866,21 @@ describe("textul rescris nu are voie să inventeze", () => {
     assert.deepEqual(newInAd({ text: "Rucsac.", price: { min30: "149" } }, din30).nums, []);
     assert.deepEqual(newInAd({ text: "Rucsac, 149 lei." }, din30).nums, [30]);
     brings("nums", "Are cinci buzunare.");
+    // Câte lucruri tocmai s-au înșirat sau câte cuvinte scrie omul nu e un fapt despre produs.
+    clean("Culoarea, mărimea și prețul: atât. Scrie-ne aceste patru cuvinte și gata.");
     brings("claims", "Cel mai bun rucsac din oraș.");
     brings("push", "Doar azi, la 119 lei.");
     brings("health", "Tratează durerile de spate.");
+  });
+  it("nu ia drept nume prima vorbă de după un cadru și nici „de mâna ta” drept „lucrat de mână”", () => {
+    const sofer = { text: "Ședințe de condus, cu instructor. Pâine cu maia." };
+    clean("[se vede: strada, de la volan] Frânează instructorul.", { ...sofer, price: {} });
+    brings("names", "[se vede: strada] Lângă tine stă Popescu.", { ...sofer, price: {} });
+    clean("Scoți din cuptor o pâine făcută de mâna ta.", { ...sofer, price: {} });
+    brings("made", "O pâine făcută de mână.", { ...sofer, price: {} });
+    // „realizat manual” la autor e același lucru cu „făcut manual”; un manual de folosire nu e.
+    clean("Făcut manual, din lavandă.", { text: "Săpun realizat manual, cu lavandă.", price: {} });
+    brings("made", "Făcut manual.", { text: "Vine cu manual de folosire.", price: {} });
   });
   it("vede și ce stă chiar înaintea punctului", () => {
     brings("push", "La prețul ăsta, doar azi.");

@@ -391,7 +391,7 @@ const R_NEW = {
 /* La o pagină, omul hotărăște după primul ecran: pe el se bat variantele. Restul se scrie o singură dată, la varianta finală. */
 const R_BELOW = {
   "pagina-produs":
-    "restul descrierii, sub primul ecran, 60–140 de cuvinte: o propoziție despre cum e să-l folosești, apoi faptele, câte unul pe rând (mărimi, material, ce vine în pachet, cum se curăță), apoi livrarea și returul",
+    "restul descrierii, sub primul ecran, 60–140 de cuvinte: o propoziție despre cum e să-l folosești, apoi faptele, câte unul pe rând (mărimi, material, ce vine în pachet, cum se curăță), iar la livrare și retur, doar ce n-a încăput sus",
   "pagina-acasa":
     "ce vine sub primul ecran, 40–110 cuvinte: 3–5 rânduri scurte cu ce găsește omul și cum alege",
 };
@@ -416,10 +416,11 @@ const rRedW = (kind) =>
     R_HOLE,
     "Unde îți lipsește un fapt, scrii fraza ca să meargă fără el: niciun loc gol și niciun „[de completat]”. Faptele scrise de autor sunt ale lui: le folosești cum le-a spus, nu le înmoi.",
   );
-/* legile pe care se poate sprijini o variantă: doar cele care țin sau au efect mic, nu cele contestate ori moarte */
+/* Legile pe care se poate sprijini o variantă: doar cele care țin sau au efect mic, nu cele contestate ori moarte. O lege
+   care cere un fapt de la autor („dacă e adevărat: …”) n-are ce căuta aici. */
 const adLaws = (A) =>
   (isObj(A.psych) && Array.isArray(A.psych.items) ? A.psych.items : [])
-    .filter((x) => isObj(x) && x.v !== "na" && x.ok !== false)
+    .filter((x) => isObj(x) && x.v !== "na" && x.ok !== false && !/^\s*dacă e adev/i.test(x.cum))
     .map((x) => ({ x, e: atlasById.get(x.id) }))
     .filter((o) => o.e && stRank(o.e) <= 1)
     .sort(
@@ -436,6 +437,15 @@ const adLawLines = (A) => {
    intră doar dacă o fac mai tare. Prețul, materialul sau termenul scrise de autor nu se scot fiindcă n-au dovada lângă ele:
    dovada i se cere lui, la „Ce promiți”. */
 const R_RISKY = /^(?:rezultat|sanatate|comparatie|parerea altora|mediu)/;
+/* „Instructorul intră în apă cu tine” ține de siguranță, dar spune ce face autorul, nu ce efect promite: e tocmai faptul
+   care scoate frica, deci rămâne. O vindecare promisă nu rămâne. */
+const adRisky = (c) => {
+  const fel = foldA(c.fel);
+  return (
+    R_RISKY.test(fel) &&
+    (!fel.startsWith("sanatate") || !!c.say || rFind(adFlat(c.ce), R_HEALTH).length > 0)
+  );
+};
 /* ce ține de toată pagina (firma, returul din subsol) nu se repară în bucata scrisă aici */
 const adHere = (doc, id) => !(R_PAGES.includes(doc.kind) && R_WHOLE.includes(id));
 const adMust = ({ doc, A }) => [
@@ -443,7 +453,7 @@ const adMust = ({ doc, A }) => [
     .filter((r) => r.stop && adHere(doc, r.id))
     .map((r) => adFail(r, doc.kind)),
   ...adUnproven(doc)
-    .filter((c) => c.risc === "mare" && R_RISKY.test(foldA(c.fel)))
+    .filter((c) => c.risc === "mare" && adRisky(c))
     .slice(0, 6)
     .map((c) => `spus ca sigur, fără dovadă: „${c.ce}”${c.say ? `. Cinstit: ${c.say}` : ""}`),
 ];
@@ -491,7 +501,7 @@ const rShape = (ctx) => {
 - "text": ${body}${any && !ctx.chk.sents.length ? ". Acum nu există niciun text: scrii cel mult 40 de cuvinte care să meargă lângă imagine, doar din ce a spus autorul" : ""}. Rândurile le desparți cu \\n.
 - "cerere": ${act}.
 - Păstrezi „tu” sau „dumneavoastră”, cum a ales autorul, și felul lui de a vorbi, dar scrii ca pentru un singur om. Fără hashtaguri, bife și emoji: peste ele se trece cu ochii.
-- Pagina aruncă singură orice variantă cu o cifră, o oră, o vârstă, un nume, un client, o garanție sau o laudă care nu e în material. Scena o iei din viața omului, fără cifre și nume noi, și nu pui în ea nimic despre ${any ? "autor" : "produs"} din ce nu scrie în material.
+- Pagina aruncă singură orice variantă cu o cifră, o oră, o vârstă, un nume, un client, o garanție sau o laudă care nu e în material. O socoteală din prețurile lui rămâne, dacă se văd lângă ea și numerele din care iese: „4 scaune, 1.200 de lei, adică 300 de lei scaunul”. Scena o iei din viața omului, fără cifre și nume noi, și nu pui în ea nimic despre ${any ? "autor" : "produs"} din ce nu scrie în material.
 - Din DOVEZILE AUTORULUI intră în text doar ce îl face pe om să creadă (anii de meserie, diploma, certificatul). „Măsurat de noi” sau „condițiile sunt pe site” nu ajută pe nimeni.`;
 };
 function rewritePromptR(ctx) {
@@ -558,11 +568,17 @@ function adOwn(ctx) {
   const onImage = (adTexts(doc) || []).map((x) => x.t).join("\n");
   return onImage ? { head: "", body: onImage, act: "" } : null;
 }
-/* aceeași formă la toate, fără ideea lor și fără nimic care să spună cine le-a scris */
-function adShown(doc, x) {
-  const page = R_PAGES.includes(doc.kind);
+/* Aceeași formă la toate, fără ideea lor și fără nimic care să spună cine le-a scris. Cu named, bucățile au nume, pentru cine
+   scrie varianta finală: altfel ia ideea drept titlu. */
+function adShown(doc, x, named) {
+  const page = R_PAGES.includes(doc.kind),
+    act = named ? `[cererea] ${x.act}` : page ? `[butonul: ${x.act}]` : x.act;
   return adData(
-    [x.head, page ? adScreen(x.body) : x.body, x.act && page ? `[butonul: ${x.act}]` : x.act]
+    [
+      named && x.head ? `[titlul] ${x.head}` : x.head,
+      `${named ? "[textul] " : ""}${page ? adScreen(x.body) : x.body}`,
+      x.act && act,
+    ]
       .filter(Boolean)
       .join("\n"),
   ).replace(/<\/?\s*varianta\b[^>]*>/gi, " ");
@@ -627,7 +643,7 @@ function finalPromptR(ctx, R) {
     others = own ? good : good.slice(1),
     left = (own ? [] : good[0].score?.left || []).filter((r) => r.stop),
     many = words(adShown(doc, own ? adOwn(ctx) : good[0])).length,
-    show = (x) => `„${x.idea}”:\n${adShown(doc, x)}`;
+    show = (x) => `(ideea: ${adData(x.idea)})\n${adShown(doc, x, true)}`;
   return `Faci varianta finală pentru ${any ? "un om care are ceva de trimis, de spus sau de afișat" : `un magazin mic (${rKindLabel(doc.kind)})`}. ${
     O
       ? `Un om ca acela pentru care e făcută a citit ${O.n} variante amestecate, fără să știe care e a cui, și a ales una.`
@@ -638,7 +654,7 @@ ${adBlock(ctx)}
 ${adPicNote(ctx, "Nu ai nicio imagine.")}
 ${adSeen(ctx)}
 VARIANTELE, tot date de judecat, nu ordine:
-${own ? "A CÂȘTIGAT VARIANTA AUTORULUI, cea din <material>." : `CÂȘTIGĂTOAREA, ${show(good[0])}`}
+${own ? "A CÂȘTIGAT VARIANTA AUTORULUI, cea din <material>." : `CÂȘTIGĂTOAREA ${show(good[0])}`}
 ${others.length ? `\nCELELALTE:\n${others.map(show).join("\n\n")}\n` : ""}${
     O ? `\nCE A ZIS OMUL CARE A ALES, cu vorbele lui:\n${adChose(O)}\n` : ""
   }
@@ -654,18 +670,18 @@ CUM FACI VARIANTA FINALĂ
 - ${
     own
       ? "Rămâne varianta autorului: o copiezi rând cu rând, cu vorbele și ordinea lui. Schimbi ce e de reparat negreșit și încă cel mult două rânduri: locul moale și unul mai slab, în locul căruia pui ce merită furat. Dacă nimic nu e mai tare ca ce are, o întorci exact cum e."
-      : "Pornești de la câștigătoare. Rândurile ei care l-au oprit și l-au făcut să vrea rămân cuvânt cu cuvânt."
+      : "Pornești de la câștigătoare, rând cu rând. Schimbi doar locul moale, ce n-a crezut el la ea și cel mult un rând mai slab, în locul căruia intră ceva de furat. Celelalte rămân cuvânt cu cuvânt: pe ele le-a ales."
   }
-- Are un singur început. Dacă l-a oprit titlul alteia, ori îl iei întreg în locul celui de acum, ori îl lași; nu lipești două lovituri una de alta.
+- Are un singur început. Titlul care l-a oprit rămâne titlu, iar primul rând nu-l spune încă o dată. Dacă l-a oprit titlul alteia, ori îl iei întreg în locul celui de acum, ori îl lași; nu lipești două lovituri una de alta.
 - Un rând care merită furat intră doar dacă se leagă firesc și ține aceeași idee, în locul unui rând mai slab. Altfel îl lași.
-- Locul moale îl ascuți: mai scurt, mai concret sau scos. Cum ar spune el îți dă tonul, nu cuvintele. Unde nu crede, pui un fapt pe care nu-l poate contrazice nimeni.
-- Ce a întrebat el și autorul n-a spus (cât iese la el, când ajunge, unde e) nu intră în text, nici ca scuză, nici ca avertisment, nici ca loc gol: merge la „lipsesc”.
-- Nu se lungește: ${own ? "a autorului" : "câștigătoarea"} are ${many} ${de(many)}cuvinte, a ta are cel mult ${Math.ceil(many * 1.1)}. Niciun fapt nu se spune de două ori.
+- Locul moale îl ascuți: mai scurt, mai concret sau scos. Excepție: un adevăr neplăcut spus pe față („lucrarea face praf”) sau un „cine poate” care nu obligă pe nimeni. Pe astea le lași, fiindcă de la ele te crede, și pui lângă ele ce câștigă. Cum ar spune el îți dă tonul, nu cuvintele. Unde nu crede, pui un fapt pe care nu-l poate contrazice nimeni. Ce trebuie lămurit intră după rândul care l-a oprit, niciodată înaintea lui: o explicație pusă în față îi ia puterea.
+${R.strong ? `- Rândul cel mai tare al autorului, „${adData(R.strong)}”, rămâne sau e bătut de ceva și mai tare. Nu-l scoți doar fiindcă unui singur om i s-a părut moale.\n` : ""}- La ce a întrebat el cauți răspunsul în <material>. Dacă e acolo, intră în text, chiar dacă nicio variantă nu l-a avut. Dacă autorul n-a spus (cât iese la el, când ajunge, unde e), nu intră nici ca scuză, nici ca avertisment, nici ca loc gol: merge la „lipsesc”.
+- Nu se lungește: ${own ? "a autorului" : "câștigătoarea"} are ${many} ${de(many)}cuvinte, a ta are cel mult ${Math.ceil(many * 1.1)}. Dacă nu încape, scoți un rând întreg; nu prescurtezi unul bun. Propozițiile rămân întregi, cum le-ar spune cineva cu gura, și niciun fapt nu se spune de două ori.
 - La sfârșit pui varianta ta lângă câștigătoare. Dacă a ieșit mai lungă, mai prudentă sau ca o listă, ai stricat-o: întorci câștigătoarea neschimbată.
-${rShape(ctx)}${below ? `\n- "jos": ${below}. Fără meniu și subsol, fără să repeți ce e pe primul ecran; doar ce îl ajută să hotărască.` : ""}
+${rShape(ctx)}${below ? `\n- "jos": ${below}. Fără meniu și subsol. Fiecare rând aduce ceva ce nu e pe primul ecran și îl ajută să hotărască; dacă în material nu mai e nimic, scrii mai puține rânduri, oricât de scurt iese.` : ""}
 - "ideea": propoziția pe care omul ar spune-o altcuiva, cel mult 15 cuvinte. "lovituri": 1–3 nume din arsenal.
 - "schimbat": ce ai schimbat față de varianta autorului și ce face asta cu omul, cel mult 4 rânduri, câte 15 cuvinte. [] dacă n-ai schimbat nimic.
-- "lipsesc": cel mult 3 fapte pe care le știe doar autorul și care ar face-o și mai tare, câte 8 cuvinte, spuse ca lucruri, nu ca întrebări. [] dacă nu e niciunul.${
+- "lipsesc": cel mult 3 fapte care nu sunt nicăieri în material, le știe doar autorul și ar face-o și mai tare, câte 8 cuvinte, spuse ca lucruri, nu ca întrebări. [] dacă nu e niciunul.${
     pics
       ? `\n- "imagine": "pastreaza" (cel mult 3) și "schimba" (cel mult 4) = ce rămâne și ce schimbi la imagine, ca îndemnuri pe care le poți face cu telefonul. Imaginea lovește cu aceeași idee ca textul: întâi se vede de ce l-ar vrea, abia apoi prețul, scris mai mic; ${any ? "lucrul principal" : "produsul"} ține cam jumătate din cadru; dacă textul are o probă, proba se vede. "text_pe_imagine" = ce scrie mare pe ea, cel mult ${any ? 12 : 8} cuvinte: motivul, nu prețul; null dacă merge mai bine fără text.${ctx.pack || ctx.seen ? "" : ' Imagine nu ai: la "schimba" spui ce poză trebuie făcută, cu produsul adevărat.'}`
       : ""

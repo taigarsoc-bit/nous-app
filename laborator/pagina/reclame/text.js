@@ -2222,10 +2222,15 @@ const R_SURE =
   "banii inapoi|garanti[a-z]*|pe viata|retur (?:gratuit|simplu|usor)|livrare (?:rapida|in aceeasi zi)|ajunge (?:azi|maine)|livram (?:azi|maine|in \\d+)";
 /* felul în care e făcut: se cere dovadă, deci nu se ghicește */
 const R_MADE =
-  "bio|eco|organic(?:a|e|i)?|handmade|(?:lucrat|facut|cusut)(?:a|e)? (?:manual|de mana)|fabricat(?:a|e)? in|(?:produs|facut)(?:a|e)? in romania|original(?:a|e)?|autentic(?:a|e)?|testat(?:a|e)?|aprobat(?:a|e)?|brevetat(?:a|e)?|premiat(?:a|e)?|impermeabil(?:a|e)?|antibacterian(?:a|e)?|hipoalergenic(?:a|e)?";
+  "bio|eco|organic(?:a|e|i)?|handmade|(?:lucrat|facut|cusut)(?:a|e)? (?:manual|de mana(?! (?:ta|mea|lui|ei|noastra|voastra|dumneavoastra) ))|fabricat(?:a|e)? in|(?:produs|facut)(?:a|e)? in romania|original(?:a|e)?|autentic(?:a|e)?|testat(?:a|e)?|aprobat(?:a|e)?|brevetat(?:a|e)?|premiat(?:a|e)?|impermeabil(?:a|e)?|antibacterian(?:a|e)?|hipoalergenic(?:a|e)?";
+/* „realizat manual”, „făcut de mână” și „handmade” spun același lucru; „manual de folosire” e o carte */
+const R_HAND = / (?:handmade|manual(?! de )|de mana) /;
 const R_APPS = new Set("facebook instagram tiktok google youtube whatsapp messenger ai".split(" "));
 const R_FEAST_DAY =
   /(?<!\d)(?:8 martie|1 martie|1 decembrie|14 februarie|24 ianuarie|1 iunie)(?!\p{L})/giu;
+/* câte lucruri s-au înșirat deja în text sau câte cuvinte scrie omul: o numărătoare, nu un fapt */
+const R_COUNTED =
+  /(?<!\p{L})(?:dou[ăa]|trei|patru|cinci|[2-5])\s+(?:lucruri|cuvinte|vorbe|întrebări|rânduri)(?!\p{L})/giu;
 /* sărbătorile au literă mare, dar nu sunt un nume inventat */
 const R_FEAST = new Set(
   "mos craciun craciunul craciunului paste pastele pastelui pasti florii revelion revelionul dragobete martisor valentine halloween black friday anul nou mamei mamelor tatalui copilului".split(
@@ -2261,15 +2266,64 @@ function adMath(price) {
   }
   return out.map((v) => Math.round(v * 100) / 100);
 }
+/* Socoteala pe care o poate face și cititorul: „8 lecții, 480 de lei, adică 60 de lei lecția”, „6 bucăți, 108 lei”, „cu
+   livrare, 33 de lei”, „6 cărți la 24 de copii: 18 rămân fără”, „o carte se împarte la 4”. Numerele din care iese sunt ale
+   autorului (have, iar prices sunt banii lui) și sunt scrise și ele în textul nou; altfel e o cifră nouă. La Google (alone),
+   rândul stă singur, iar prețul e în alt titlu. Cât economisește omul socotește adMath, după regula reducerilor. */
+const R_BOTH = /(?<![a-z])(?:amandoua|amandoi|ambele|ambii|perech[a-z]*)(?![a-z])/;
+/* „6 bucăți de 18 lei fac 108”: totalul poate sta fără „lei” */
+const R_MAKES =
+  /(?<![a-z])(?:fac|face|inseamna|adica|total(?: de)?|iese|ies)\s+(\d[\d.,]*)|=\s*(\d[\d.,]*)/g;
+const R_WORKED = [
+  [/raman|ramane|lipsesc|lipseste|mai trebuie|fara|n-au|nu au|pleaca/, (a, b) => a - b],
+  [/ajung|ajunge|ajungem|devin|total|totul|impreuna/, (a, b) => a + b],
+  [/imparte|impart|cate|una la|unul la|(?:o|un) [a-z]+ (?:la|pentru)/, (a, b) => a / b],
+].map(([re, sum]) => [new RegExp(`(?<![a-z])(?:${re.source})(?![a-z])`), sum]);
+function adWorked(text, have, prices, alone) {
+  const flat = foldKeep(text),
+    vals = (t) => [...adDigits(t).map((x) => x.v), ...numVals(t)].filter((v) => v > 1),
+    all = [...new Set([...vals(text), ...(R_BOTH.test(flat) ? [2] : [])])],
+    mine = all.filter((v) => have.has(v)),
+    lei = alone ? [...prices] : mine.filter((v) => prices.includes(v)),
+    totals = [...flat.matchAll(R_MAKES)].map((m) => moneyNum(m[1] || m[2])),
+    paid = [...moneyIn(text), ...totals].filter((v) => v != null && !have.has(v)),
+    out = new Set(),
+    is = (a, b) => Math.round(a * 100) === Math.round(b * 100);
+  /* un total se poate sprijini pe altul: „cinci bucăți, 90 de lei; cu livrare, 105 lei” */
+  for (let more = true; more;) {
+    more = false;
+    for (const v of paid.filter((x) => !out.has(x))) {
+      /* numărul de bucăți poate fi nou, dacă totalul iese */
+      const n = all.find((x) => x % 1 === 0 && x !== v && lei.some((p) => is(p * x, v))),
+        made = lei.flatMap((p) => [
+          ...mine.map((x) => p / x),
+          ...lei.filter((q) => q !== p).map((q) => p + q),
+        ]);
+      if (!n && !made.some((x) => is(x, v))) continue;
+      if (n) out.add(n);
+      out.add(v);
+      lei.push(v);
+      more = true;
+    }
+  }
+  /* la oameni și lucruri, doar dacă propoziția spune ce fel de socoteală e: „rămân”, „ajunge la”, „se împarte la” */
+  for (const s of String(text).split(/[.!?](?!\d)|\n/))
+    for (const [re, sum] of R_WORKED)
+      if (re.test(foldKeep(s)))
+        for (const v of vals(s))
+          if (mine.some((a) => mine.some((b) => a !== b && sum(a, b) === v))) out.add(v);
+  return out;
+}
 /* nume proprii noi: litera mare din mijlocul propoziției, la un cuvânt care nu apare la autor și nici nu e unul obișnuit */
 function adNames(src, text) {
   const have = flatR(src),
     common = lowVocab();
-  /* un rând nou e un început de propoziție; „te-ai” e scris la autor „te ai”, după ce pleacă semnele */
+  /* un rând nou e un început de propoziție, la fel ce vine după „[se vede: …]”; „te-ai” e scris la autor „te ai”, după ce
+     pleacă semnele */
   return [
     ...new Set(
       String(text ?? "")
-        .split("\n")
+        .split(/[\n\]]/)
         .flatMap(capsOf)
         .filter((x) => {
           const f = flatR(x.c).trim(),
@@ -2364,7 +2418,7 @@ function newInAd(o, text) {
     o.page,
     ...(isObj(o.price) ? Object.values(o.price) : []),
   ].join("\n");
-  const bare = adBare(text).replace(R_FEAST_DAY, " "),
+  const bare = adBare(text).replace(R_FEAST_DAY, " ").replace(R_COUNTED, " "),
     old = adFlat(src),
     now = adFlat(bare);
   const alike = (list) => {
@@ -2380,6 +2434,13 @@ function newInAd(o, text) {
       ...alike(spansIn),
       ...alike(sizesIn),
     ]);
+  const paid = [
+    ...moneyIn(src),
+    ...Object.values(isObj(o.price) ? o.price : {})
+      .map(moneyNum)
+      .filter((v) => v != null),
+  ];
+  for (const v of adWorked(bare, have, paid, isSearch(o.kind))) have.add(v);
   const digits = adDigits(bare).filter((x) => x.v > 1 && !have.has(x.v)),
     spelled = numVals(bare.replace(/\d[\d.,]*/g, " ")).filter((v) => v > 2 && !have.has(v));
   /* aceleași cuvinte, la fel spuse */
@@ -2398,7 +2459,7 @@ function newInAd(o, text) {
     voices: [...kin(R_VOICE), ...adQuotes(src, bare)],
     free: freeShip ? [] : kin(R_FREE),
     sure: kin(R_SURE),
-    made: kin(R_MADE),
+    made: kin(R_MADE).filter((c) => !(R_HAND.test(` ${c} `) && R_HAND.test(old))),
     /* cuvintele căutate dau un nume (un oraș), nu un fapt; iar cine cere un nume nou îl vrea chiar nou */
     names:
       isAny(o.kind) && A_NAMING.test(foldKeep(o.what))
