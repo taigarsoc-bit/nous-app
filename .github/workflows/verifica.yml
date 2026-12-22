@@ -20,5 +20,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      # Ca să vadă ce e nou față de main și pe o ramură abia făcută.
+      - run: git fetch --quiet --depth=50 origin +refs/heads/main:refs/remotes/origin/main
       # node_modules stă în repo, deci nu e nimic de instalat.
       - run: npm run verifica -- --fata-de "${{ github.event.pull_request.base.sha || github.event.before }}"

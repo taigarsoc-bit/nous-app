@@ -40,7 +40,8 @@ function citiriVechi(azi = new Date().toISOString().slice(0, 10)) {
 }
 
 function deComparat(cerut) {
-  if (cerut) return /^0+$/.test(cerut) || !exista(root, cerut) ? null : cerut;
+  // La o ramură nouă, GitHub dă numai zerouri: atunci se compară tot cu main.
+  if (cerut && !/^0+$/.test(cerut) && exista(root, cerut)) return cerut;
   if (!exista(root, "origin/main")) return exista(root, "HEAD~1") ? "HEAD~1" : null;
   const comun = git(root, ["merge-base", "HEAD", "origin/main"], { poatePica: true }).out;
   if (!comun) return "origin/main";
