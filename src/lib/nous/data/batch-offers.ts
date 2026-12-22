@@ -20,7 +20,7 @@ export const batchOffers: Entry[] = [
     recognize:
       "Caută o variantă pe care n-ar alege-o nimeni: costă cât alta și dă mai puțin. Acoper-o cu mâna și întreabă-te dacă ai alege la fel.",
     design:
-      "Nu-ți face planul pe trucul ăsta. Pe pagina de prețuri și în oferta trimisă pe mesaj, pune doar variante pe care le-ai recomanda cuiva și scrie pentru cine e fiecare. Dă-le aceleași rânduri, în aceeași ordine, ca diferența să se vadă dintr-o privire. O probă gândită de noi: scoate două săptămâni varianta pe care n-o cumpără nimeni, pune-o înapoi alte două și numără ce se vinde din celelalte. O mișcare de un procent, ca la vin, nu se vede într-un magazin mic; dacă nu observi nimic, las-o scoasă.",
+      "Nu-ți face planul pe trucul ăsta. O variantă adevărată, mai mare, pusă deasupra celorlalte e altceva: vezi „Din trei variante, cea din mijloc e aleasă mai des”. Pe pagina de prețuri și în oferta trimisă pe mesaj, pune doar variante pe care le-ai recomanda cuiva și scrie pentru cine e fiecare. Dă-le aceleași rânduri, în aceeași ordine, ca diferența să se vadă dintr-o privire. O probă gândită de noi: scoate două săptămâni varianta pe care n-o cumpără nimeni, pune-o înapoi alte două și numără ce se vinde din celelalte. O mișcare de un procent, ca la vin, nu se vede într-un magazin mic; dacă nu observi nimic, las-o scoasă.",
     refuse:
       "Nu pune la vedere o variantă pe care refuzi apoi s-o arăți sau s-o vinzi, doar ca să împingi altceva. E pe lista neagră: Legea 363/2007, anexa 1, practici înșelătoare, punctul 6.",
     limits:
@@ -73,7 +73,7 @@ export const batchOffers: Entry[] = [
     refuse:
       "Nu pune sus o variantă pe care știi că nu o poți da la prețul scris, doar ca mijlocul să pară cuminte. Dacă taci despre asta, e pe lista neagră: Legea 363/2007, anexa 1, practici înșelătoare, punctul 5. Iar dacă cea mică îi ajunge omului, spune-i.",
     limits:
-      "Sinteza adună experimente, nu vânzări, iar rezumatul nu spune cât de mare e efectul mediu. La spital au donat doar 241 de oameni, deci cifrele stau pe puțini. Când răspunsul bun se putea calcula, mijlocul a fost ales mai rar, nu mai des (Crosetto și Gaudeul, 2024, am citit rezumatul). N-am găsit un test pe pagina unui magazin. Ales mai des nu înseamnă câștig mai mare: depinde cât îți rămâne din fiecare variantă.",
+      "Sinteza adună experimente, nu vânzări, iar rezumatul nu spune cât de mare e efectul mediu. La spital au donat doar 241 de oameni, deci cifrele stau pe puțini. Când răspunsul bun se putea calcula, mijlocul a fost ales mai rar, nu mai des (Crosetto și Gaudeul, 2024, am citit rezumatul). N-am găsit un test pe pagina unui magazin. O variantă mai proastă, pusă doar ca să scoată alta în față, e altceva, iar la cumpărături nu ajută sigur: vezi „Varianta-momeală ajută pe hârtie, la cumpărături e nesigură”. Ales mai des nu înseamnă câștig mai mare: depinde cât îți rămâne din fiecare variantă.",
     tags: ["neumann", "ekstrom", "simonson", "pinger"],
     related: ["momeala-pe-raft", "ancorare", "arhitectura-alegerii", "plusul-afisat"],
     protocols: [
@@ -450,26 +450,33 @@ export const batchOffers: Entry[] = [
     domain: "strategie",
     node: "str",
     title: "O reducere la coșul lăsat vinde azi și schimbă puțin luna de după",
-    kicker: "Zhang et al., Management Science, 2020 · Li et al., Journal of Marketing, 2021",
+    kicker: "Zhang et al., Management Science, 2020 · Gopalakrishnan & Park, 2021",
     summary:
-      "O reducere pentru produsele lăsate în coș le-a dublat vânzarea în ziua aceea, la peste 100 de milioane de clienți ai unei platforme din China. În luna de după, oamenii au plătit cu doar 0,02% mai puțin. Uneori ajunge o amintire fără reducere, dar contează când o trimiți: la două magazine, după o zi a adus cumpărători, iar în prima oră i-a pierdut. La un catalog, reducerile mari i-au ținut pe clienții noi, iar pe cei vechi i-au făcut să cumpere mai puțin.",
+      "O reducere pentru produsele lăsate în coș le-a dublat vânzarea în ziua aceea, la peste 100 de milioane de clienți ai unei platforme din China. În luna de după, oamenii au plătit cu doar 0,02% mai puțin. La un alt magazin, un SMS cu 3 dolari reducere a adus mai mulți cumpărători decât unul care doar amintea de coș. Trimisă a doua zi, poate ajunge însă și o amintire fără reducere. La un catalog, reducerile mari i-au ținut pe clienții noi, iar pe cei vechi i-au făcut să cumpere mai puțin.",
     mechanism:
-      "Cine tocmai a plecat ține minte produsul, iar un mesaj imediat probabil îl sâcâie. După o zi, amintirea îi e de folos. La reducere, omul poate învăța jocul: lași produsul în coș, vine o ofertă. Autorii spun ambele lucruri ca pe o bănuială. La clienții vechi, o parte din vânzările de azi sunt și cumpărături făcute doar mai devreme.",
+      "Reducerea dă un motiv să termini azi ce ai început. Dar omul poate învăța jocul: lași produsul în coș, vine o ofertă. Autorii o spun ca pe o bănuială. La clienții vechi, o parte din vânzările de azi sunt și cumpărături făcute doar mai devreme.",
     substrate:
       "Nu e o scanare a creierului. S-au numărat produse văzute, puse în coș și cumpărate, și prețul plătit.",
     evidence:
-      "Zhang și colab., Management Science, 2020, 66:2589–2609 (am citit rezumatul): peste 100 de milioane de clienți și 11.000 de magazine de pe platforma Alibaba, cu reducerea trasă la sorți. Vânzarea produselor cu reducere s-a dublat în ziua ofertei. În luna de după, cei care o primiseră au văzut mai multe produse, au cumpărat mai des, au pus în coș o parte mai mare din ce vedeau și au plătit mai puțin pe produs. Cât de mult spune un articol al universității UCLA, unde lucrează o autoare, după o variantă mai veche a lucrării: la o reducere obișnuită de 13%, luna de după a adus cu 0,53% mai multe produse văzute, cu 0,41% mai multe puse în coș din ce vedeau și un preț cu 0,02% mai mic. Li, Luo, Lu și Moriguchi, Journal of Marketing, 2021, 85:123–140, citit: amintiri fără nicio reducere, cu trimiterea trasă la sorți. La un magazin japonez de haine, pe e-mail, 33.234 de clienți. După o oră, 13,4% dintre cei cu mesaj au cumpărat în luna următoare, față de 16,7% dintre cei lăsați în pace (p < 0,01). După o zi, 8,3% față de 6,0% (p < 0,01); după trei zile, 4,8% față de 1,8%; între 3 și 9 ore, nimic sigur. Prin SMS, la un magazin chinez de produse pentru copii (23.914 clienți), la fel. Pe o aplicație de mesaje (7.314 clienți), tot așa, dar paguba din prima oră e la limită. Gopalakrishnan și Park, Marketing Science Institute, 2021, text de lucru, citit: 14.506 clienți care lăsaseră coșul de 4 până la 28 de zile. Cu o simplă amintire au cumpărat 1,21%, fără mesaj 1,41%, deci nimic sigur; cu o reducere 1,89%, cu una mai bună 3,09%. În cele două săptămâni de după, toți au cumpărat la fel de des. Anderson și Simester, Marketing Science, 2004, 23:4–20 (am citit rezumatul): trei teste mari pe teren, la un catalog cu produse de folosință îndelungată. Reducerile mai mari au crescut cumpărăturile de mai târziu ale clienților noi și le-au scăzut pe ale celor vechi.",
+      "Zhang și colab., Management Science, 2020, 66:2589–2609 (am citit rezumatul): peste 100 de milioane de clienți și 11.000 de magazine de pe platforma Alibaba, cu reducerea trasă la sorți. Vânzarea produselor cu reducere s-a dublat în ziua ofertei. În luna de după, cei care o primiseră au văzut mai multe produse, au cumpărat mai des, au pus în coș o parte mai mare din ce vedeau și au plătit mai puțin pe produs. Cât de mult spune un articol al universității UCLA, unde lucrează o autoare, după o variantă mai veche a lucrării: la o reducere obișnuită de 13%, luna de după a adus cu 0,53% mai multe produse văzute, cu 0,41% mai multe puse în coș din ce vedeau și un preț cu 0,02% mai mic. Gopalakrishnan și Park, Marketing Science Institute, 2021, raportul 21-133, text de lucru, citit: 14.506 clienți care lăsaseră coșul de 4 până la 28 de zile. Cu o simplă amintire au cumpărat 1,21%, fără mesaj 1,41%, deci nimic sigur. Cu 3 dolari reducere la o comandă de cel puțin 20, au cumpărat 1,89%; cu 6 dolari, 3,09%. În cele două săptămâni de după, toți au cumpărat la fel de des. Fără nicio reducere, amintirea a ajutat când a plecat după o zi și a stricat când a plecat în prima oră (Li și colab., Journal of Marketing, 2021, citit); cifrele sunt în legea „Reamintirea coșului trimisă în prima oră a pierdut cumpărători”. Anderson și Simester, Marketing Science, 2004, 23:4–20 (am citit rezumatul): trei teste mari pe teren, la un catalog cu produse de folosință îndelungată. Reducerile mai mari au crescut cumpărăturile de mai târziu ale clienților noi și le-au scăzut pe ale celor vechi.",
     signature: "„Îl las în coș. Sigur îmi trimit un cod.”",
     recognize:
-      "Uită-te la cât timp pleacă mesajul tău automat despre coș: în prima oră pare prea devreme. Apoi la cine se întoarce exact când vine codul. Dacă sunt mereu aceiași oameni, au învățat regula.",
+      "Uită-te la cine se întoarce exact când vine codul. Dacă sunt mereu aceiași oameni, au învățat regula.",
     design:
       "Trimite amintirea a doua zi, pe e-mail sau SMS, celor care au acceptat să le scrii, întâi fără reducere: produsul, prețul, cât costă livrarea, cum e returul. Codul păstrează-l pentru cine n-a mai cumpărat de la tine. Fă înainte socoteala: dacă o reducere de 13% dublează vânzarea, ziua aceea iese pe plus doar când îți rămân peste 26 de lei din 100. În reclama arătată celor care au văzut produsul încearcă la fel; acolo n-am găsit un test. Proba, gândită de noi: împarte coșurile la întâmplare, fără mesaj, cu amintire sau cu reducere, și compară banii rămași după două luni.",
     refuse:
       "Nu scrie „doar azi, doar pentru tine” la un cod pe care îl primește oricine, oricând. Termenul fals e pe lista neagră: Legea 363/2007, anexa 1, practici înșelătoare, punctul 7.",
     limits:
       "Testul uriaș e pe o platformă unde omul cumpără de la mii de vânzători; la un magazin mic nu știm cât se schimbă obiceiurile. Cifrele lunii de după vin dintr-o variantă mai veche a lucrării. Simpla amintire a ajutat la o singură echipă de cercetători, la două magazine; în alte două teste n-a adus nimic sigur (vezi și legea despre retur). Catalogul e de dinainte de 2004. N-am găsit un test din România.",
-    tags: ["alibaba", "simester", "cupon", "retargeting"],
-    related: ["retur-usor", "pret-taiat", "cel-mult-cateva-reduceri", "termen-limita"],
+    tags: ["alibaba", "simester", "cupon", "retargeting", "gopalakrishnan"],
+    related: [
+      "reamintire-grabita",
+      "cod-nefolosit",
+      "retur-usor",
+      "pret-taiat",
+      "cel-mult-cateva-reduceri",
+      "termen-limita",
+    ],
     protocols: [
       {
         cite: "Zhang et al., Management Science, 2020",
@@ -479,10 +486,10 @@ export const batchOffers: Entry[] = [
         status: "ține",
       },
       {
-        cite: "Li, Luo, Lu & Moriguchi, J. Marketing, 2021",
-        n: "64.462 de clienți ai unui magazin japonez și ai unuia chinez",
+        cite: "Gopalakrishnan & Park, Marketing Science Institute, 2021",
+        n: "14.506 clienți ai unui magazin online, cu coșul lăsat de 4 până la 28 de zile",
         result:
-          "Amintirea fără reducere, trimisă pe e-mail după o zi, a adus cumpărători: 8,3% față de 6,0% fără mesaj. Trimisă după o oră, a pierdut: 13,4% față de 16,7%.",
+          "La o comandă de cel puțin 20 de dolari, o reducere de 3 dolari a adus 1,89% cumpărători, una de 6 dolari 3,09%. Simpla amintire, 1,21%, față de 1,41% fără mesaj.",
         status: "mic",
       },
       {
