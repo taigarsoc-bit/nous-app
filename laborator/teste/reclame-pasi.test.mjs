@@ -554,6 +554,55 @@ describe("alegerea oarbă și varianta finală", () => {
     assert.match(bad.state.m, /varianta finală n-a mers: aducea cifra 7/);
     assert.equal(bad.R.main.body, total);
   });
+  it("o greșeală de limbă găsită la a doua citire se îndreaptă; o altă frază sau un fapt nou, nu", async () => {
+    const bad = "Nu trebuie să cărați nimeni laptopul în mână.",
+      text = `${bad} Rucsac de 20 de litri, 119 lei.`,
+      look = (gresit, plus = []) => ({
+        variante: [{ i: 1, plus, gresit }, ...[2, 3].map((i) => ({ i, plus: [] }))],
+      }),
+      run = async (gresit, plus) =>
+        (await rewrite({ final: final({ text }), citire: look(gresit, plus) })).R.main;
+    const good = "Nu trebuie să care nimeni laptopul în mână.";
+    const main = await run([{ rand: bad, corect: good }]);
+    assert.equal(main.body, text.replace(bad, good));
+    assert.ok(main.score.total > 0);
+    for (const [corect, why] of [
+      ["Nu trebuie să care nimeni laptopul de 14 inch în mână.", "o cifră nouă"],
+      ["Mâinile îți rămân libere pe drum.", "altă frază"],
+      ["", "nimic în loc"],
+      [bad, "la fel ca înainte"],
+    ])
+      assert.equal((await run([{ rand: bad, corect }])).body, text, why);
+    assert.equal((await run([{ rand: "Un rând care nu e în text.", corect: good }])).body, text);
+    const size = "Rucsac de 20 de litri, 119 lei.";
+    assert.equal((await run([{ rand: size, corect: "Rucsac de 119 lei." }])).body, text);
+    // Ce are omul de verificat trebuie să se găsească în text și după aceea.
+    const kept = await run([{ rand: bad, corect: good }], [{ ce: "să cărați nimeni", de_ce: "x" }]);
+    assert.equal(kept.body, text);
+    assert.equal(kept.plus.length, 1);
+    // Un răspuns fără lista asta merge ca înainte.
+    assert.equal((await run(undefined)).body, text);
+  });
+  it("dacă a câștigat varianta autorului, vorbele lui nu se corectează", async () => {
+    const said = "Rucsac din poliester de 600D, 20 de litri.",
+      row = {
+        i: 1,
+        plus: [],
+        gresit: [{ rand: said, corect: "Rucsac de poliester de 600D, 20 de litri." }],
+      };
+    const { R } = await rewrite({
+      omul: pick("Doar azi, 119 lei"),
+      final: final({
+        titlu: "Laptopul are locul lui",
+        text: `${said} 119 lei în loc de 149 lei. Comandă de pe site.`,
+      }),
+      citire: { variante: [row, ...[2, 3, 4].map((i) => ({ ...row, i }))] },
+    });
+    assert.equal(R.omul.win, "autor");
+    assert.ok(R.main.body.startsWith(said), R.main.body);
+    // Aceeași frază, la una scrisă de Claude, se îndreaptă.
+    assert.ok(R.alts.some((x) => x.body.startsWith("Rucsac de poliester de 600D, 20")));
+  });
   it("dacă a câștigat a autorului, rămâne ea, iar cele noi stau dedesubt", async () => {
     const mine = pick("Doar azi, 119 lei");
     const kept = final({
@@ -852,6 +901,22 @@ describe("întrebările puse lui Claude", () => {
       doc.analysis.rewrite.cap.map((x) => x.now),
       ["Ochiul cade pe rucsac.", "Vede cât e de mare.", "Numără două buzunare din trei."],
     );
+  });
+  it("la o imagine fără niciun cuvânt, scrisul spune fapte, nu încă o scenă", () => {
+    const doc = make({
+        kind: "postare",
+        head: "",
+        raw: "",
+        analysis: { look: { pics: 1, texts: [] } },
+      }),
+      write = (d) => rewritePromptR({ ...context(d), seen: "Un rucsac pe o masă." });
+    assert.match(write(doc), /nicio scenă, nicio întrebare, nicio glumă/);
+    assert.match(write(doc), /cel mult trei rânduri scurte sub titlu, numai fapte spuse de autor/);
+    assert.doesNotMatch(write(doc), /o scenă din viața lui, la prezent/);
+    // Un text pus pe imagine sau unul scris de autor se bate ca înainte, cu scene.
+    doc.analysis.look.texts = [{ i: 1, t: "119 LEI" }];
+    assert.match(write(doc), /o scenă din viața lui, la prezent/);
+    assert.match(write(make({ kind: "postare" })), /o scenă din viața lui, la prezent/);
   });
   it("fără imagine, nu întreabă de imagine", () => {
     const prompt = lookPrompt(context(make({ kind: "reclama-imagine" })));

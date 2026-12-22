@@ -42,7 +42,7 @@ const rLearnt = (doc) => invatatPrompt(...rPlaces(doc));
 /* un capăt de propoziție, ca listele trimise lui Claude să se citească */
 const adDot = (t) => {
   t = String(t ?? "").trim();
-  return !t || /[.!?…:]$/.test(t) ? t : t + ".";
+  return !t || /[.!?…:]”?$/.test(t) ? t : t + ".";
 };
 const adData = (t) =>
   String(t ?? "")
@@ -396,6 +396,12 @@ const R_NEW = {
     `ce are omul de făcut, unde și până când, într-o singură propoziție, după CE VREA AUTORUL, cu pasul cel mai ușor; null dacă materialul nu cere nimic sau dacă e deja în text. ${R_STRAIGHT}`,
   ],
 };
+/* imaginea fără cuvinte: ce se vede nu se mai povestește */
+const R_NEW_MUTE = [
+  "cel mult 10 cuvinte, cum i-ai răspunde cuiva care te întreabă ce e în poză: ce e, pe nume, din ce e și cine îl face („Fac căni din lut roșu, toate la roată”). Imaginea l-a oprit deja: aici nu mai e nicio scenă, nicio întrebare, nicio glumă și nicio vorbă întoarsă",
+  "cel mult trei rânduri scurte sub titlu, numai fapte spuse de autor, și niciunul care să repete titlul: ce n-a încăput în el, cât costă, cu tot ce se adaugă, și de unde se ia sau cum ajunge („40 de lei cana, o iei din atelier”)",
+  R_ACT,
+];
 /* La o pagină, omul hotărăște după primul ecran: pe el se bat variantele. Restul se scrie o singură dată, la varianta finală. */
 const R_BELOW = {
   "pagina-produs":
@@ -488,11 +494,16 @@ const rWriter = (doc) =>
   isAny(doc.kind)
     ? `Scrii pentru un om care are ceva de trimis, de spus sau de afișat. Ai materialul de acum`
     : `Scrii pentru un magazin mic. Ai materialul de acum (${rKindLabel(doc.kind)})`;
+/* O imagine fără niciun cuvânt l-a oprit deja pe om. Lângă ea, o scenă sau o glumă doar lungește: vrea să știe ce e, cine îl
+   face, cât costă și de unde îl ia. */
+const adMute = (ctx) => R_IMG.includes(ctx.doc.kind) && !!(ctx.pack || ctx.seen) && !adOwn(ctx);
 /* de unde poate porni o variantă, ca trei să fie chiar trei */
-const rStarts = (kind) =>
-  isAny(kind)
-    ? "ce are omul de câștigat, văzut ca o scenă din ziua lui; o întrebare la care se prinde că nu știe răspunsul; faptul cel mai tare, spus pe față; ce ai făcut deja pentru el; gluma care îl face să zâmbească"
-    : "o scenă din viața lui, la prezent; o întrebare la care se prinde că nu știe răspunsul; munca din spate, măsurată cu viața lui; o probă pe care o vede sau o face singur; ce pățește azi, fără produs";
+const rStarts = (ctx) =>
+  adMute(ctx)
+    ? "cine îl face și cum; din ce e făcut; câte face și de ce atâtea; de ce muncă îl scapă; cui i-l poate duce; ce primește de banii ăștia"
+    : isAny(ctx.doc.kind)
+      ? "ce are omul de câștigat, văzut ca o scenă din ziua lui; o întrebare la care se prinde că nu știe răspunsul; faptul cel mai tare, spus pe față; ce ai făcut deja pentru el; gluma care îl face să zâmbească"
+      : "o scenă din viața lui, la prezent; o întrebare la care se prinde că nu știe răspunsul; munca din spate, măsurată cu viața lui; o probă pe care o vede sau o face singur; ce pățește azi, fără produs";
 /* un text întreg care lovește, ca să se vadă și ritmul, nu doar câte un rând; e al altcuiva, ca să nu poată fi copiat */
 const rStrong = (kind) =>
   isAny(kind)
@@ -503,15 +514,16 @@ const rStrong = (kind) =>
 /* regulile care țin de felul materialului, aceleași la cele trei și la varianta finală */
 const rShape = (ctx) => {
   const { doc } = ctx,
-    [head, body, act] = R_NEW[doc.kind],
+    [head, body, act] = adMute(ctx) ? R_NEW_MUTE : R_NEW[doc.kind],
     any = isAny(doc.kind);
   return `- "titlu": ${head}. Se înțelege singur, fără rândul de sub el, și e spus întreg: nu „Vii cu plasele. Pe masă, pâine.”
-- "text": ${body}${any && !ctx.chk.sents.length ? ". Acum nu există niciun text: scrii cel mult 40 de cuvinte care să meargă lângă imagine, doar din ce a spus autorul" : ""}. Rândurile le desparți cu \\n.
+- "text": ${body}${any && !ctx.chk.sents.length ? ". Acum nu există niciun text: scrii cel mult 40 de cuvinte care să meargă lângă imagine, doar din ce a spus autorul" : ""}. Rândurile le desparți cu \\n; o propoziție nu se rupe în două rânduri.
 - "cerere": ${act}.
+- Lovești o dată, nu la fiecare rând. Dacă ${any ? "prima propoziție" : "titlul"} a arătat deja scena, rândul următor nu o spune încă o dată cu alte cuvinte: ori o duce mai departe cu ceva ce omul nu știa, ori trece la lucru. De acolo în jos spui faptele pe față, cum sunt: „sala are 8 locuri”, nu „la noi nu există rândul din spate”; „are o zgârietură pe capac”, nu „ți-o spun cinstit, să nu afli singur”.
 - Păstrezi „tu” sau „dumneavoastră”, cum a ales autorul, și felul lui de a vorbi, dar scrii ca pentru un singur om. Fără hashtaguri, bife și emoji: peste ele se trece cu ochii.
 - Datele de care are nevoie (când, unde, cât, ce mărime) stau împreună, în rânduri scurte, ca să le prindă dintr-o privire. Prețul îl spui ca la tejghea: „40 de lei, plus 15 livrarea”, nu „40 lei + 15 livrare = 55 lei”.
 - Pagina aruncă singură orice variantă cu o cifră, o oră, o vârstă, un nume, un client, o garanție sau o laudă care nu e în material. O socoteală din prețurile lui rămâne, dacă se văd lângă ea și numerele din care iese: „4 scaune, 1.200 de lei, adică 300 de lei scaunul”. Scena o iei din viața omului, fără cifre și nume noi, și nu pui în ea nimic despre ${any ? "autor" : "produs"} din ce nu scrie în material.
-- Din DOVEZILE AUTORULUI intră în text doar ce îl face pe om să creadă (anii de meserie, diploma, certificatul). „Măsurat de noi” sau „condițiile sunt pe site” nu ajută pe nimeni.`;
+- Din DOVEZILE AUTORULUI intră în text doar ce îl face pe om să creadă (anii de meserie, diploma, certificatul). „Măsurat de noi” sau „condițiile sunt pe site” nu ajută pe nimeni. Când textul vorbește de un pericol sau de un termen pus de altcineva, hârtia din care îl știi intră și ea, lângă el: spui că o ai, nu că o atașezi sau că e afișată, dacă autorul n-a scris asta.`;
 };
 function rewritePromptR(ctx) {
   const { doc, A } = ctx,
@@ -534,8 +546,8 @@ ${adLawLines(A)}${rLearnt(doc)}
 CE SCRII, în ordinea asta
 - "om": un om obișnuit dintre cei pentru care e făcut: cine e, ce vrea el deja și ce îl ține pe loc, cel mult 35 de cuvinte, ca despre cineva pe care îl cunoști, fără nume. Îl iei din viața lui, nu din material: ce dă sau ce cere autorul („primim și câini”, „lucrăm sâmbăta”, orele, prețul) nu apare aici, iar ce au doar unii dintre ei nu pui la el. Nu ce vrea autorul.
 - "tare": rândul cel mai tare din materialul de acum, copiat exact; null dacă nu e niciunul.
-- "idei": opt idei de unde ar putea porni, câte cel mult 12 cuvinte, fiecare din alt loc al minții: ${rStarts(doc.kind)}. Primele care îți vin le-ar scrie oricine; scrie-le și pe cele ciudate, dar adevărate.
-- "variante": exact trei, din trei dintre idei. Nu le iei pe cele mai sigure, ci pe cele la care omul de mai sus s-ar opri: se recunoaște în ele sau n-a mai auzit asta de la nimeni. Trei feluri de a spune aceeași frază sunt o singură variantă.${any ? " La un nume, fiecare variantă e alt nume." : ""} Scena e adevărată pentru cei mai mulți dintre oamenii pentru care e făcut; dacă prinde doar o parte dintre ei (cine are fotoliu, nu și cine are scaune), rândul următor îi cheamă și pe ceilalți, iar cererea îi cuprinde pe toți. Omul nu iese prost din ea și nu e luat la întrebări ca la examen: „Știți de ce ia note mici?” îl ceartă, „Întrebați cum a fost la școală și primiți un «bine»?” e seara lui. Râzi cu el, nu de el. La toate trei, ${any ? "titlul sau prima propoziție" : "titlul"} spune și ce e, pe nume, lângă lovitură („Retapițăm fotolii: …”, „«Ce-a zis?» Logopedie pentru copii”): cine derulează nu citește mai departe ca să afle.${ctx.chk.sents.length ? "" : " Acum nu e niciun text, iar lucrul se vede în imagine: cuvintele spun ce nu se vede (ce e, cine îl face, de ce merită banii), simplu, fără poezie."} La fiecare:
+- "idei": opt idei de unde ar putea porni, câte cel mult 12 cuvinte, fiecare din alt loc al minții: ${rStarts(ctx)}. Primele care îți vin le-ar scrie oricine; scrie-le și pe cele ciudate, dar adevărate.
+- "variante": exact trei, din trei dintre idei. Nu le iei pe cele mai sigure, ci pe cele la care omul de mai sus s-ar opri: se recunoaște în ele sau n-a mai auzit asta de la nimeni. Trei feluri de a spune aceeași frază sunt o singură variantă.${any ? " La un nume, fiecare variantă e alt nume." : ""} Scena e adevărată pentru cei mai mulți dintre oamenii pentru care e făcut; dacă prinde doar o parte dintre ei (cine are câine, nu și cine are pisică), rândul următor îi cheamă și pe ceilalți, iar cererea îi cuprinde pe toți. Omul nu iese prost din ea și nu e luat la întrebări ca la examen: „Știți de ce vi se usucă florile?” îl ceartă, „Plecați o săptămână și rugați vecina să vă ude florile?” e vara lui. Râzi cu el, nu de el. La toate trei, ${any ? "titlul sau prima propoziție" : "titlul"} spune și ce e, pe nume, lângă lovitură („Ascuțim cuțite: …”, „«Mai avem mult?» Jocuri de drum pentru copii”): cine derulează nu citește mai departe ca să afle. Numele cuprinde tot ce dă autorul: „Reparăm ceasuri”, nu „Reparăm pendule”, dacă repară și ceasuri de mână. La fiecare:
 - "ideea": propoziția pe care omul ar spune-o altcuiva după ce a citit, cel mult 15 cuvinte.
 - "lovituri": 1–3 nume din arsenal, cele pe care chiar se sprijină.
 ${rShape(ctx)}
@@ -681,17 +693,17 @@ CUM FACI VARIANTA FINALĂ
       ? "Rămâne varianta autorului: o copiezi rând cu rând, cu vorbele și ordinea lui. Schimbi ce e de reparat negreșit și încă cel mult două rânduri: locul moale și unul mai slab, în locul căruia pui ce merită furat. Dacă nimic nu e mai tare ca ce are, o întorci exact cum e."
       : "Pornești de la câștigătoare, rând cu rând. Schimbi doar locul moale, ce n-a crezut el la ea și cel mult un rând mai slab, în locul căruia intră ceva de furat. Celelalte rămân cuvânt cu cuvânt: pe ele le-a ales."
   }
-- Are un singur început. Titlul care l-a oprit rămâne titlu, iar primul rând nu-l spune încă o dată.${any ? "" : " Dacă din titlu nu se înțelege ce se vinde, îi pui și numele lângă lovitură."} Dacă l-a oprit titlul alteia, ori îl iei întreg în locul celui de acum, ori îl lași; nu lipești două lovituri una de alta.
+- Are un singur început. Titlul care l-a oprit rămâne titlu, iar primul rând nu-l spune încă o dată.${any ? "" : " Dacă din titlu nu se înțelege ce se vinde, îi pui și numele lângă lovitură; dacă vorbește doar de o parte din ce se vinde („pendule”, când repară orice ceas), o lărgești."} Dacă l-a oprit titlul alteia, ori îl iei întreg în locul celui de acum, ori îl lași; nu lipești două lovituri una de alta.
 - Un rând care merită furat intră doar dacă se leagă firesc și ține aceeași idee, în locul unui rând mai slab. Altfel îl lași.
 - Locul moale îl ascuți: mai scurt, mai concret sau scos. Excepție: un adevăr neplăcut spus pe față („lucrarea face praf”) sau un „cine poate” care nu obligă pe nimeni. Pe astea le lași, fiindcă de la ele te crede, și pui lângă ele ce câștigă. Cum ar spune el îți dă tonul, nu cuvintele. Unde nu crede, pui un fapt pe care nu-l poate contrazice nimeni; un fapt adevărat al autorului pe care el l-a luat drept laudă sau grabă („fac câte trei pe zi”) nu se scoate, ci se leagă de motivul lui. Ce trebuie lămurit intră după rândul care l-a oprit, niciodată înaintea lui: o explicație pusă în față îi ia puterea.
 ${R.strong ? `- Rândul cel mai tare al autorului, „${adData(R.strong)}”, rămâne sau e bătut de ceva și mai tare. Nu-l scoți doar fiindcă unui singur om i s-a părut moale.\n` : ""}- La ce a întrebat el cauți răspunsul în <material>. Dacă e acolo, intră în text, chiar dacă nicio variantă nu l-a avut. Dacă autorul n-a spus (cât iese la el, când ajunge, unde e), nu intră nici ca scuză, nici ca avertisment, nici ca loc gol: merge la „lipsesc”.
 - Nu se lungește: ${own ? "a autorului" : "câștigătoarea"} are ${many} ${de(many)}cuvinte, a ta are cel mult ${Math.ceil(many * 1.1)}. Peste poate intra doar un rând scurt, cu răspunsul din <material> la ce a întrebat el. Dacă nu încape, scoți un rând întreg; nu prescurtezi unul bun. Propozițiile rămân întregi, cum le-ar spune cineva cu gura, și niciun fapt nu se spune de două ori.
-- Citești fiecare rând singur: dacă nu se vede cine face ce sau trebuie citit de două ori, îl spui altfel.
+- Citești fiecare rând singur: dacă are o greșeală de limbă, nu se vede cine face ce sau trebuie citit de două ori, îl spui altfel.
 - La sfârșit pui varianta ta lângă câștigătoare. Dacă a ieșit mai lungă, mai prudentă sau ca o listă, ai stricat-o: întorci câștigătoarea neschimbată.
 ${rShape(ctx)}${below ? `\n- "jos": ${below}. Fără meniu și subsol. Fiecare rând aduce ceva ce nu e pe primul ecran și îl ajută să hotărască; dacă în material nu mai e nimic, scrii mai puține rânduri, oricât de scurt iese. Un rând de care nu depinde nicio hotărâre („lista de prețuri e la recepție”) nu se scrie.` : ""}
 - "ideea": propoziția pe care omul ar spune-o altcuiva, cel mult 15 cuvinte. "lovituri": 1–3 nume din arsenal.
 - "schimbat": ${adOwn(ctx) ? "ce ai schimbat față de varianta autorului și ce face asta cu omul, cel mult 4 rânduri, câte 15 cuvinte. [] dacă n-ai schimbat nimic" : "[], fiindcă autorul n-avea niciun text"}.
-- "lipsesc": cel mult 3 fapte care nu sunt nicăieri în material, le știe doar autorul și ar face-o și mai tare, câte 8 cuvinte, spuse ca lucruri, nu ca întrebări. [] dacă nu e niciunul.${
+- "lipsesc": cel mult 3 fapte care nu sunt nicăieri în material, le știe doar autorul și ar face-o și mai tare, câte 8 cuvinte, spuse ca lucruri, nu ca întrebări. Le alegi după ce ar întreba omul înainte să facă pasul: ce intră în prețul „de la”, cât iese cu totul, unde e, când se poate. Dacă ceri bani de la oameni care îi datorează, primul e ce face cine nu poate plăti până atunci. [] dacă nu e niciunul.${
     pics
       ? `\n- "imagine": "pastreaza" (cel mult 3) și "schimba" (cel mult 4) = ce rămâne și ce schimbi la imagine, ca îndemnuri pe care le poți face cu telefonul. Imaginea lovește cu aceeași idee ca textul: întâi se vede de ce l-ar vrea, abia apoi prețul, scris mai mic; ${any ? "lucrul principal" : "produsul"} ține cam jumătate din cadru; dacă textul are o probă, proba se vede. "text_pe_imagine" = ce scrie mare pe ea, cel mult ${any ? 12 : 8} cuvinte: motivul, nu prețul; null dacă merge mai bine fără text.${ctx.pack || ctx.seen ? "" : ' Imagine nu ai: la "schimba" spui ce poză trebuie făcută, cu produsul adevărat.'}`
       : ""
@@ -800,18 +812,23 @@ Răspunde DOAR cu JSON: {"om":"…","pastreaza":["…"],"schimba":["…"],"poze"
 /* al doilea Claude: caută ce spun variantele în plus față de autor; cuvintele le găsește pagina, înțelesul îl prinde el */
 function extraPrompt(ctx, pieces) {
   const any = isAny(ctx.kind);
-  return `Verifici fapte înainte de publicare. Altcineva a scris ${isSearch(ctx.kind) ? "titlurile și descrierile" : "variantele"} de mai jos pentru ${any ? "autorul materialului" : "un magazin mic"}. Nu judeci stilul și nu propui alt text. Cauți un singur lucru: ${any ? "spune vreo variantă despre oameni, preț, dată, loc, rezultate sau promisiuni" : "spune vreo variantă despre produs, preț, livrare, firmă sau clienți"} ceva ce NU scrie în material?
+  return `Verifici fapte înainte de publicare. Altcineva a scris ${isSearch(ctx.kind) ? "titlurile și descrierile" : "variantele"} de mai jos pentru ${any ? "autorul materialului" : "un magazin mic"}. Nu judeci stilul și nu propui alt text. Cauți ${isSearch(ctx.kind) ? "un singur lucru" : "întâi un lucru, cel mai important"}: ${any ? "spune vreo variantă despre oameni, preț, dată, loc, rezultate sau promisiuni" : "spune vreo variantă despre produs, preț, livrare, firmă sau clienți"} ceva ce NU scrie în material?${isSearch(ctx.kind) ? "" : " Apoi, separat, greșelile de limbă."}
 ${R_DATA}
 ${adBlock(ctx)}
 ${adSeen(ctx)}
 VARIANTELE:
 ${pieces.map((x, i) => `${i + 1}. ${[x.head, x.body, x.act].filter(Boolean).join(" / ").replace(/\n+/g, " / ")}`).join("\n")}
 
-Pentru fiecare variantă: {"i":1,"plus":[{"ce":"cuvintele exacte din variantă, cel mult 8","de_ce":"ce nu scrie în material, cel mult 12 cuvinte"}]}
+Pentru fiecare variantă: {"i":1,"plus":[{"ce":"cuvintele exacte din variantă, cel mult 8","de_ce":"ce nu scrie în material, cel mult 12 cuvinte"}]${isSearch(ctx.kind) ? "" : ',"gresit":[{"rand":"propoziția greșită, copiată exact","corect":"aceeași propoziție, cu cât mai puține cuvinte schimbate"}]'}}
 - E în plus: un material, o mărime, un efect, un termen, un preț, un client, o garanție sau o comparație de care autorul n-a scris; un fapt spus mai tare decât l-a spus el.
 - Nu e în plus: aceeași idee cu alte vorbe, ceva ce reiese sigur din material, ce știe oricine despre lucrul numit de autor (crengile de brad miros a brad), socoteala din cifrele date, o scenă din viața celui care citește, o întrebare pusă lui, un îndemn (când sună, ce scrie, ce alege), ce stă în [de completat: …].
 - Dacă varianta îl pune pe om să încerce ceva singur, treci proba o singură dată, la „plus”: autorul știe dacă iese.
-- "plus" e [] dacă varianta e curată. Nu umfla lista: treci doar ce ar putea păcăli ${any ? "pe cineva" : "un cumpărător"}.
+- "plus" e [] dacă varianta e curată. Nu umfla lista: treci doar ce ar putea păcăli ${any ? "pe cineva" : "un cumpărător"}.${
+    isSearch(ctx.kind)
+      ? ""
+      : `
+- "gresit": doar greșeli adevărate de limbă, pe care orice român le-ar auzi: acord greșit („planul și prețul scris”), cuvânt lipsă sau care nu există, propoziție pe care nimeni n-ar spune-o așa („nu trebuie să plecați nimeni”). Nu sunt greșeli: rândurile scurte fără verb, prețurile, vorbele puse în gura cuiva, un cuvânt mai simplu decât ai fi ales tu. [] dacă nu e niciuna.`
+  }
 Răspunde DOAR cu JSON: {"variante":[…]}, câte una pentru fiecare, de la 1 la ${pieces.length}.`;
 }
 

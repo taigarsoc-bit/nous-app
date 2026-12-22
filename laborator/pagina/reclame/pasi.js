@@ -815,6 +815,33 @@ function readFinal(v, ctx, R) {
   return "";
 }
 const adPieces = (R) => [R?.main, ...(R?.alts || [])].filter((x) => isObj(x) && !x.no);
+/* O greșeală de limbă îl face de râs pe autor, iar el copiază textul cu încredere. O găsește a doua citire; pagina pune rândul
+   drept singură, dar numai dacă rămâne rândul lui: aproape aceleași cuvinte, aceleași cifre și nimic nou. */
+function adRight(ctx, piece, rows) {
+  const mine = adSource(ctx.doc),
+    said = (t) => (txtOf(t) || "").replace(/ \/ /g, "\n"),
+    bag = (t) => flatR(t).trim().split(" "),
+    nums = (t) => (t.match(/\d+/g) || []).join(" ");
+  for (const y of (Array.isArray(rows) ? rows : []).filter(isObj).slice(0, 4)) {
+    const from = said(y.rand),
+      to = said(y.corect),
+      k = ["head", "body", "act"].find((x) => from && to && String(piece[x] || "").includes(from));
+    if (!k || from === to) continue;
+    const was = bag(from),
+      now = bag(to);
+    if (now.filter((w) => was.includes(w)).length * 2 < now.length || now.length > was.length + 3)
+      continue;
+    if (nums(from) !== nums(to)) continue;
+    const next = { ...piece, [k]: piece[k].replace(from, () => to) },
+      src = { ...mine, text: [mine.text, adWholePiece(piece)].join("\n") },
+      flat = flatR(adBare(adWholePiece(next)));
+    if (adBrought(newInAd(src, adUnquoted(ctx.doc, next))).length) continue;
+    /* ce are omul de verificat trebuie să se vadă în text și după aceea */
+    if (piece.plus.some((p) => !flat.includes(flatR(p.t)))) continue;
+    piece[k] = next[k];
+    piece.score = adScore(ctx.doc, piece);
+  }
+}
 /* A doua citire. Cifrele, clienții și laudele noi le prinde pagina; un material sau un efect inventat îl prinde doar
    cineva care înțelege textul. Ce găsește nu se respinge: poate fi adevărat, dar numai omul știe. */
 async function adSecondLook(ctx, R) {
@@ -834,6 +861,9 @@ async function adSecondLook(ctx, R) {
         .filter((y) => isObj(y) && txtOf(y.ce) && flat.includes(flatR(y.ce)))
         .slice(0, 6)
         .map((y) => ({ t: cut(y.ce, 120), w: cut(txtOf(y.de_ce) || "", 160) }));
+      /* la Google fiecare semn e numărat, iar dacă a câștigat a autorului, vorbele sunt ale lui */
+      if (!piece.set && !(piece === R.main && R.omul?.win === "autor"))
+        adRight(ctx, piece, x.gresit);
     }
     return list.every((x) => x.plus) ? "" : "răspunsul n-a ajuns pentru toate";
   } catch (err) {
