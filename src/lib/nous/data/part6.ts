@@ -122,7 +122,7 @@ export const part6: Entry[] = [
     substrate:
       "Nu e o scanare a creierului. S-au măsurat bătăile inimii și umezeala pielii la vederea unor știri, clicurile pe titluri și mesajele trimise mai departe.",
     evidence:
-      "Soroka, Fournier și Nir, PNAS, 2019, citit pe secțiuni: 1.156 de oameni din 17 țări s-au uitat la câte șapte știri BBC, cu senzori pe degete. În medie, corpul a reacționat mai tare la cele negative. Luate una câte una, diferența e sigură doar în 9 țări, iar oamenii diferă mult între ei. Robertson și colegii, Nature Human Behaviour, 2023, citit pe secțiuni: 22.743 de teste de pe site-ul Upworthy, din 2013–2015, în care aceeași știre primea titluri diferite; socoteala principală are 12.448 de teste. La un titlu de vreo 15 cuvinte, un cuvânt negativ în plus a adus cu 2,3% mai multe clicuri, adică de la 1,39 la 1,42 la suta de afișări, după calculul nostru; unul pozitiv, cu 1% mai puține. Pe emoții, la o abatere standard în plus: tristețea +0,7% șanse de clic, bucuria −0,9%, teama −0,7%, furia nimic sigur. Brady și colegii, PNAS, 2017, 563.312 mesaje de pe Twitter despre arme, căsătorie și climă: fiecare cuvânt care e și moral, și emoțional a mers cu circa 20% mai multe redistribuiri (IRR 1,20), mai ales în interiorul taberei. Nu rezultă că oamenii și-au pierdut calmul. Rezultă că meniul e înclinat.",
+      "Soroka, Fournier și Nir, PNAS, 2019, citit pe secțiuni: 1.156 de oameni din 17 țări s-au uitat la câte șapte știri BBC, cu senzori pe degete. În medie, corpul a reacționat mai tare la cele negative. Luate una câte una, diferența e sigură în 9 țări la umezeala pielii și doar în 5 la bătăile inimii, iar oamenii diferă mult între ei. Robertson și colegii, Nature Human Behaviour, 2023, citit pe secțiuni: 22.743 de teste de pe site-ul Upworthy, din 2013–2015, în care aceeași știre primea titluri diferite; socoteala principală are 12.448 de teste. La un titlu de vreo 15 cuvinte, un cuvânt negativ în plus a adus cu 2,3% mai multe clicuri, adică de la 1,39 la 1,42 la suta de afișări, după calculul nostru; unul pozitiv, cu 1% mai puține. Pe emoții, la o abatere standard în plus: tristețea +0,7% șanse de clic, bucuria −0,9%, teama −0,7%, furia nimic sigur. Brady și colegii, PNAS, 2017, 563.312 mesaje de pe Twitter despre arme, căsătorie și climă: fiecare cuvânt care e și moral, și emoțional a mers cu circa 20% mai multe redistribuiri (IRR 1,20), mai ales în interiorul taberei. Nu rezultă că oamenii și-au pierdut calmul. Rezultă că meniul e înclinat.",
     signature: "Din douăzeci de titluri, mâna alege pe cel care acuză.",
     recognize:
       "Dacă după ce ai derulat o vreme poți numi trei dușmani și nicio cifră, răul a ocupat tot locul.",
@@ -130,7 +130,7 @@ export const part6: Entry[] = [
       "Într-un titlu, numește problema adevărată pe care o rezolvi, nu o spaimă: „Trei greșeli care strică o geacă de ploaie la spălat”. Nu te aștepta la mult: câștigul e mic, iar frica a scăzut clicurile. Ca cititor, deschide întâi titlul fără verb de acuzare. Dacă faci tu clasamentul, nu-l lăsa să premieze timpul petrecut în indignare. Exemplul e al nostru.",
     refuse: "Nu scrie ca să doară doar ca să oprești degetul și nu inventa o primejdie.",
     limits:
-      "Titlurile vin de pe un singur site, în engleză, cunoscut pentru titluri-momeală, și sunt despre știri, nu despre produse. S-au numărat clicuri, nu cumpărături și nici încredere. Știrile despre primejdii există pentru că primejdiile există: legea nu spune să ignori răul, spune că senzația de cât de mult rău e nu e o măsură.",
+      "Testele cu titluri sunt de pe un singur site, în engleză, cunoscut pentru titluri-momeală, și sunt despre știri, nu despre produse. S-au numărat clicuri, nu cumpărături și nici încredere. Știrile despre primejdii există pentru că primejdiile există: legea nu spune să ignori răul, spune că senzația de cât de mult rău e nu e o măsură.",
     tags: [
       "negativ",
       "furie",
@@ -156,7 +156,7 @@ export const part6: Entry[] = [
         cite: "Soroka, Fournier & Nir, PNAS, 2019",
         n: "1.156 de oameni din 17 țări",
         result:
-          "Cu senzori pe degete, la câte șapte știri BBC: în medie, corpul a reacționat mai tare la știrile negative decât la cele pozitive. Pe țări, sigur doar în 9 din 17, iar oamenii diferă mult între ei.",
+          "Cu senzori pe degete, la câte șapte știri BBC: în medie, corpul a reacționat mai tare la știrile negative decât la cele pozitive. Pe țări, sigur doar în 9 din 17 la umezeala pielii și în 5 la bătăile inimii, iar oamenii diferă mult între ei.",
         status: "ține",
       },
       {

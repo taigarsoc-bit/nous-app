@@ -438,8 +438,9 @@ function LossLab() {
       <p className="nous-read text-sm">
         În 1990, Kahneman, Knetsch și Thaler au dat o cană unora și au lăsat pe alții să o cumpere.
         Experimentul 5: 29 de cumpărători și 30 de vânzători. Mediana de vânzare a fost 5,75 dolari,
-        mediana de cumpărare 2,25. S-au făcut 6 schimburi din 14,5 așteptate. Nu există un
-        coeficient universal 2. Aici primești un rol. O singură prețuire nu e eșantionul.
+        mediana de cumpărare 2,25. S-au făcut 6 schimburi din 14,5 așteptate. Adunate, alte studii
+        dau aproape 2 la 1 între pierdere și câștig, dar cifra diferă mult de la unul la altul. Aici
+        primești un rol. O singură prețuire nu e eșantionul.
       </p>
       {!role && <p className="mt-4 text-sm text-muted">Se trage rolul.</p>}
       {role && !done && (

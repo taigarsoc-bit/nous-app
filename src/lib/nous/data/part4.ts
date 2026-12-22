@@ -8,13 +8,13 @@ export const part4: Entry[] = [
     title: "Arhitectura alegerii",
     kicker: "Thaler și Sunstein · ghionturi (nudge)",
     summary:
-      "Nicio prezentare nu e cu totul neutră. Ordinea, varianta pusă din start și numărul de pași pot schimba ce aleg oamenii, fără să le interzică nimic. Cine face formularul face, în parte, și rezultatul. Varianta pusă din start poate muta mult. Un ghiont obișnuit mută puțin: în 126 de teste mari, în medie 1,4 oameni la sută.",
+      "Nicio prezentare nu e cu totul neutră. Ordinea, varianta pusă din start și numărul de pași pot schimba ce aleg oamenii, fără să le interzică nimic. Cine face formularul face, în parte, și rezultatul. Varianta pusă din start poate muta mulți oameni. Celelalte schimbări de felul ăsta, ca un mesaj mai simplu sau o amintire, mută puțini: în 126 de teste mari, în medie 1,4 din 100.",
     mechanism:
       "Varianta pusă din start câștigă, probabil, fiindcă pare o recomandare și fiindcă omul o simte deja a lui. În sinteza din 2019, efortul de a o schimba nu a explicat diferențele dintre studii. Un ghiont curat nu interzice și nu minte.",
     substrate:
       "Nu e o scanare a creierului. S-a măsurat ce au lăsat sau au bifat oamenii într-un test pe internet și câți donatori de organe aveau registrele din mai multe țări.",
     evidence:
-      "Johnson și Goldstein, Science, 2003, 161 de oameni întrebați pe internet dacă ar dona organe: 42% au fost de acord când trebuiau să se înscrie (opt-in), 82% când erau înscriși din start (opt-out), 79% când nu era pus nimic din start. Între țări, cele două feluri nu se suprapun, le despart aproape 60 de puncte: Danemarca are 4,25%, Austria 99,98%. Țările nu sunt un experiment. Jachimowicz și colegii, Behavioural Public Policy, 2019, 58 de studii, 73.675 de oameni: varianta pusă din start e aleasă mai des, d = 0,68, interval 0,53–0,83, cam 27 de puncte la alegerile cu da sau nu. Zece studii nu au găsit nimic sigur, iar două au găsit invers. Despre ghionturi în general, cifra depinde de cine numără. Mertens și colegii, PNAS, 2022, cu corectura din același an: 447 de rezultate din 212 publicații, d = 0,43. Maier și colegii, PNAS, 2022, au ținut cont de studiile rămase nepublicate: rămâne 0,04, cu interval de la 0,00 la 0,14. La schimbările de structură, unde intră și varianta pusă din start, rămâne 0,12, de la 0,00 la 0,43, adică nehotărât. DellaVigna și Linos, Econometrica, 2022 (am citit rezumatul): în reviste, un ghiont aducea 8,7 puncte; în 126 de teste ale unor unități guvernamentale din SUA, cu 23 de milioane de oameni, 1,4 puncte.",
+      "Johnson și Goldstein, Science, 2003, 161 de oameni întrebați pe internet dacă ar dona organe: 42% au fost de acord când trebuiau să se înscrie (opt-in), 82% când erau înscriși din start (opt-out), 79% când nu era pus nimic din start. Între țări, cele două feluri nu se suprapun, le despart aproape 60 de puncte: Danemarca are 4,25%, Austria 99,98%. Țările nu sunt un experiment. Jachimowicz și colegii, Behavioural Public Policy, 2019, 58 de studii, 73.675 de oameni: varianta pusă din start e aleasă mai des, d = 0,68, interval 0,53–0,83, cam 27 de puncte la alegerile cu da sau nu. Zece studii nu au găsit nimic sigur, iar două au găsit invers. Despre ghionturi în general, cifra depinde de cine numără. Mertens și colegii, PNAS, 2022, cu corectura din același an: 447 de rezultate din 212 publicații, d = 0,43. Maier și colegii, PNAS, 2022, au ținut cont de studiile rămase nepublicate: rămâne 0,04, cu interval de la 0,00 la 0,14. La schimbările de structură, unde intră și varianta pusă din start, rămâne 0,12, de la 0,00 la 0,43, adică nehotărât. DellaVigna și Linos, Econometrica, 2022 (am citit rezumatul și, pe secțiuni, o variantă de lucru): au lăsat deoparte variantele puse din start și au numărat restul, mai ales scrisori și mesaje. În reviste, un ghiont aducea 8,7 puncte; în 126 de teste cu 23 de milioane de oameni, făcute de două echipe care lucrează cu instituții publice din SUA, 1,4 puncte.",
     signature: "Oamenii spun că au ales, iar alegerea coincide cu căsuța deja bifată.",
     recognize: "Caută ce se întâmplă dacă nu faci nimic. Acolo stă alegerea făcută în locul tău.",
     design:
@@ -43,10 +43,24 @@ export const part4: Entry[] = [
     ],
     protocols: [
       {
-        cite: "DellaVigna & Linos, Econometrica, 2022",
-        n: "126 de teste cu 23 de milioane de oameni, două unități guvernamentale din SUA",
+        cite: "Johnson & Goldstein, Science, 2003",
+        n: "161 de respondenți online",
         result:
-          "Un ghiont a adus în medie 1,4 puncte. În reviste, media era 8,7. Cam 70% din diferență vine din faptul că se publică mai ales reușitele, adesea din teste mici.",
+          "Opt-in 42%, opt-out 82%, neutru 79%. Între țări, consimțământul explicit stă jos și cel prezumat sus, fără suprapunere, aproape 60 de puncte: Danemarca 4,25%, Austria 99,98%. Comparația între țări nu e un experiment.",
+        status: "ține",
+      },
+      {
+        cite: "Jachimowicz, Duncan, Weber & Johnson, Behavioural Public Policy, 2019",
+        n: "58 de studii, 73.675 de oameni",
+        result:
+          "Meta-analiză. Varianta pusă din start e aleasă mai des: d = 0,68, interval 0,53–0,83, cam 27 de puncte la alegerile cu da sau nu. Merge mai bine la cumpărături și, poate, mai slab la mediu. Efectul diferă mult: zece studii nu au găsit nimic sigur, iar două au găsit invers.",
+        status: "ține",
+      },
+      {
+        cite: "DellaVigna & Linos, Econometrica, 2022",
+        n: "126 de teste cu 23 de milioane de oameni, făcute pentru instituții publice din SUA",
+        result:
+          "Fără variantele puse din start, un ghiont a adus în medie 1,4 puncte. În reviste, media era 8,7. Cam 70% din diferență vine din faptul că se publică mai ales reușitele, adesea din teste mici.",
         status: "mic",
       },
       {

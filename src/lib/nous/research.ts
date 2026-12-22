@@ -24,15 +24,6 @@ export const researchById: Record<string, Protocol[]> = {
       status: "mic",
     },
   ],
-  negativitate: [
-    {
-      cite: "Brady et al., PNAS, 2017",
-      n: "563.312",
-      result:
-        "Media pe trei teme: IRR 1,20, circa 20% în plus la retweet. Pe arme, studiul 1: IRR 1,19, circa 19%. Algoritmul nu trebuie să iubească ura. Măsoară oprirea.",
-      status: "ține",
-    },
-  ],
   "recompensa-variabila": [
     {
       cite: "Ferster & Skinner, Schedules of Reinforcement, 1957",
@@ -192,15 +183,6 @@ export const researchById: Record<string, Protocol[]> = {
       status: "ține",
     },
   ],
-  "aversiune-pierdere": [
-    {
-      cite: "Kahneman, Knetsch & Thaler, J. Political Economy, 1990",
-      n: "experimentul 5: 29 de cumpărători și 30 de vânzători",
-      result:
-        "Mediana de vânzare a cănii a fost 5,75 dolari, mediana de cumpărare 2,25. Mediile: 5,78 și 2,21. S-au făcut 6 schimburi, nu cele 14,5 așteptate. Nu există lambda universal 2.",
-      status: "ține",
-    },
-  ],
   prospect: [
     {
       cite: "Tversky & Kahneman, Science, 1981",
@@ -344,22 +326,6 @@ export const researchById: Record<string, Protocol[]> = {
       result:
         "Meniul e deja o selecție. Libet nu dovedește că agentul nu există. Nu confund degetul cu raftul și nu inventez un procent de opțiuni ascunse.",
       status: "mic",
-    },
-  ],
-  "arhitectura-alegerii": [
-    {
-      cite: "Johnson & Goldstein, Science, 2003",
-      n: "161 de respondenți online",
-      result:
-        "Opt-in 42%, opt-out 82%, neutru 79%. Între țări, consimțământul explicit stă jos și cel prezumat sus, fără suprapunere, aproape 60 de puncte: Danemarca 4,25%, Austria 99,98%. Comparația între țări nu e un experiment.",
-      status: "ține",
-    },
-    {
-      cite: "Jachimowicz, Duncan, Weber & Johnson, Behavioural Public Policy, 2019",
-      n: "58 de studii, 73.675 de oameni",
-      result:
-        "Meta-analiză. Varianta pusă din start e aleasă mai des: d = 0,68, interval 0,53–0,83, cam 27 de puncte la alegerile cu da sau nu. Merge mai bine la cumpărături și, poate, mai slab la mediu. Efectul diferă mult: zece studii nu au găsit nimic sigur, iar două au găsit invers.",
-      status: "ține",
     },
   ],
   streak: [
@@ -568,15 +534,6 @@ export const researchById: Record<string, Protocol[]> = {
       result:
         "Când informația lovea propriul candidat, s-au aprins zone de emoție și de conflict, nu zonele de raționament rece. E imagistică pe 30 de oameni, în 2004, nu un recensământ.",
       status: "mic",
-    },
-  ],
-  "canvass-adanc": [
-    {
-      cite: "Broockman & Kalla, Science, 2016",
-      n: "56 de oameni la ușă, 501 alegători, Florida de Sud",
-      result:
-        "O conversație de circa 10 minute a urcat termometrul de sentiment față de persoanele trans cu circa 10 puncte. Efectul a ținut cel puțin 3 luni. Nu a contat dacă omul de la ușă era sau nu din grup.",
-      status: "ține",
     },
   ],
   "model-euristic": [
