@@ -21,7 +21,7 @@ const R_FORM = {
   head: ["Titlul mare, dacă are", "de ex. Laptopul are locul lui"],
   proof: [
     "Ce dovezi ai pentru ce promiți (opțional)",
-    "de ex. fișa materialului de la furnizor; am măsurat eu cât ține căldura",
+    "de ex. fișa materialului; am măsurat eu cât ține căldura",
   ],
   name: ["Cum îi spui, ca s-o găsești mai târziu", "de ex. Rucsac, reclama de iarnă"],
   posted: "E deja publicată",
@@ -39,12 +39,12 @@ const R_FORM_ANY = {
     "Ce este și pentru cine",
     "de ex. mesaj pe WhatsApp pentru vecinii din bloc; meniul de prânz pentru cei de la birouri",
   ],
-  head: ["Titlul sau subiectul, dacă are", "de ex. Sâmbătă curățăm curtea blocului"],
+  head: ["Titlul sau subiectul, dacă are", "de ex. Sâmbătă curățăm curtea"],
   proof: [
     "De unde știi ce spui ca sigur (opțional)",
     "de ex. factura lucrării; am numărat eu câți au venit",
   ],
-  name: [R_FORM.name[0], "de ex. Mesajul pentru vecini"],
+  name: ["Cum îi spui, ca să-l găsești mai târziu", "de ex. Mesajul pentru vecini"],
   posted: "L-am folosit deja",
   intro:
     "Spui ce este și pentru cine, lipești textul sau pui imaginea și apeși o singură dată. Afli dacă ceva îl păcălește sau îl apasă pe om, ce nu se înțelege, ce repari întâi și primești trei variante scrise doar din ce ai pus tu. Nu se trimite nimic nimănui. Textul și imaginile pleacă doar la Claude, din contul tău, și folosesc limitele tale: cam ",
@@ -64,21 +64,18 @@ const adPics = () => ($("#rImgBox").hidden ? 0 : S.adImgs.length);
 /* câte semne citesc cel mult: 4.000 de cuvinte și ceva loc; o imagine lipită din greșeală ca text are milioane */
 const R_LONG = 40000;
 
-/* ce bife au rost acum: cele cerute de ce scrie în text și cele care țin de orice material. Restul nu se arată, ca lista
-   să rămână scurtă; dacă o afirmație apare abia pe imagine, bifa se poate pune la rezultat */
-function adConfirms(o) {
-  const by = new Map(checkAd(o).res.map((r) => [r.id, r])),
-    on = (id) => by.has(id) && !by.get(id).na;
-  return {
-    pret: on("r20"),
-    termen: on("r22"),
-    stoc: on("r23"),
-    recenzii: on("r29"),
-    dovezi: !FARA() && o.kind !== "poza-produs",
-    oameni: on("r38"),
-    pagina: on("r39") || on("r56"),
-    eticheta: on("r34"),
-  };
+/* Ce bife au rost acum: cele pe care chiar le cere o regulă, cu cuvintele din text. „Locurile sunt limitate” n-are niciun
+   număr de confirmat, deci acolo nu e nimic de bifat: propoziția se schimbă. Restul nu se arată, ca lista să rămână scurtă;
+   dacă o afirmație apare abia pe imagine, bifa se poate pune la rezultat. */
+function adConfirms(o, res) {
+  const asked = new Map();
+  if (!FARA() && o.kind !== "poza-produs") asked.set("dovezi", []);
+  for (const r of res)
+    if (r.asks in R_CONFIRM) {
+      const [quoted] = /^(?:„[^”]*”(?:, )?)+/.exec(r.detail) || [];
+      asked.set(r.asks, [...(asked.get(r.asks) || []), ...(quoted ? [quoted] : [])]);
+    }
+  return asked;
 }
 const adField = (id) => $(id).value.trim();
 function adRead() {
@@ -178,24 +175,26 @@ function adSync() {
     for (const x of document.querySelectorAll("#rPlats input"))
       x.checked = x.value === (/^p(oza|agina)/.test(kind) ? "site" : "meta");
   const said = { ...o, text: o.raw.slice(0, R_LONG), confirm: {}, pics: adPics() },
-    by = new Map(checkAd(said).res.map((r) => [r.id, r])),
-    show = adConfirms(said),
-    from = { termen: "r22", stoc: "r23" };
+    res = checkAd(said).res,
+    cuts = res.some((r) => r.id === "r20" && !r.na),
+    show = adConfirms(said, res);
   for (const x of document.querySelectorAll("#rConfirm input")) {
-    const quoted = /^(?:„[^”]*”(?:, )?)+/.exec(by.get(from[x.value])?.detail || ""),
-      box = x.closest("label");
-    box.hidden = !show[x.value];
-    box.querySelector(".small").textContent = quoted ? `în text scrie ${quoted[0]}` : "";
+    const box = x.closest("label"),
+      quoted = show.get(x.value);
+    box.hidden = !quoted;
+    box.querySelector(".small").textContent = quoted?.length
+      ? `în text scrie ${quoted.join(", ")}`
+      : "";
   }
-  $("#rConfirmBox").hidden = !Object.values(show).some(Boolean);
+  $("#rConfirmBox").hidden = !show.size;
   $("#rPriceHint").innerHTML =
-    show.pret && !o.price.old
+    cuts && !o.price.old
       ? "<b>Ai scris de o reducere.</b> Pune prețurile aici, ca să se poată verifica dacă e adevărată."
       : "Completează ce apare în text sau pe imagine. Cu cifrele de aici se verifică dacă reducerea e adevărată.";
   /* la „altceva” prețurile rămân închise până le deschide omul; rândul de sus îi spune doar că ar fi de pus */
   $("#rPriceTag").textContent =
-    any && show.pret && !o.price.old ? "ai scris de o reducere: pune prețurile aici" : "";
-  if (show.pret && !o.price.old && !S.adPriceTouched && !any) $("#rPrice").open = true;
+    any && cuts && !o.price.old ? "ai scris de o reducere: pune prețurile aici" : "";
+  if (cuts && !o.price.old && !S.adPriceTouched && !any) $("#rPrice").open = true;
   if (!S.adImgs.length) adNote();
 }
 /* la o reclamă nepublicată ziua e azi, deci nu mai întreb de ea; setFmt cheamă funcția la orice schimbare */
@@ -303,7 +302,8 @@ $("#rImg").addEventListener("change", async (e) => {
 function adMissing(o, name) {
   const n = adPics(),
     lei = (v) => !v || moneyNum(v) != null;
-  if (!name) return ["Spune-i cumva, ca s-o găsești mai târziu.", "#nTitle"];
+  if (!name)
+    return [`Spune-i cumva, ca ${isAny(o.kind) ? "să-l" : "s-o"} găsești mai târziu.`, "#nTitle"];
   if (FARA() && o.kind === "poza-produs")
     return ["Poza o judecă Claude, deci merge doar în varianta din claude.ai.", "#rKind"];
   if (!FARA() && !o.what)
