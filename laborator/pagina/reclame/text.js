@@ -472,7 +472,7 @@ const R_META = {
     by: "judecat",
     ev: "lege",
     stop: true,
-    legi: ["trial-abonament"],
+    legi: ["zero-lei", "trial-abonament"],
     src: "Legea 363/2007, anexa 1, practici înșelătoare, punctul 20: nu spui „gratis” dacă omul plătește altceva decât costul de neocolit al răspunsului și al livrării.",
     link: "https://www.rubinian.com/legea-363-2007-combaterea-practicilor-incorecte-ale-comerciantilor",
     citit: R_READ,

@@ -595,7 +595,7 @@ legislatie.just.ro sau întreabă un avocat.
 - **De ce contează:** Când omul simte că mai are ceva de dat, „gratuit” îl face bănuitor.
 - **Cum repari:** Scrie, în aceeași frază cu „gratuit”, tot ce mai plătește sau dă omul.
 - **De unde:** Legea 363/2007, anexa 1, practici înșelătoare, punctul 20: nu spui „gratis” dacă omul plătește altceva decât costul de neocolit al răspunsului și al livrării. ([pagina citită la 2026-12-22](https://www.rubinian.com/legea-363-2007-combaterea-practicilor-incorecte-ale-comerciantilor))
-- **Din atlas:** `lege:trial-abonament`
+- **Din atlas:** `lege:zero-lei`, `lege:trial-abonament`
 - **Poate opri publicarea.**
 - **Întrebarea pusă lui Claude:** Dacă apare „gratuit”, „gratis”, „cadou”, „bonus” sau „0 lei”: ce mai plătește ori dă omul ca să-l primească (transport, comandă minimă, abonament, date personale)? DA dacă răspunsul e „nimic” sau dacă totul e scris în aceeași frază ori alături. NA dacă nu apare niciun astfel de cuvânt.
 
