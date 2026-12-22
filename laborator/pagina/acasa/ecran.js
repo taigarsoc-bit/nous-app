@@ -124,7 +124,7 @@ function hLocal(t, failed) {
 /* ---------- un text scris la cerere ---------- */
 /* Ce se întâmplă în capul omului, clipă cu clipă: cum era și cum e, cu legea din spate și cât e de sigură. */
 const hMomHtml = (x) => {
-  const e = x.hit && hitLaw(x.hit);
+  const e = hCapLaw(x);
   return `<li><b>${esc(hUp(ARS_MOM[x.m].toLowerCase()))}</b>${x.old ? `<p class="now">Până acum: ${esc(x.old)}</p>` : ""}<p>${esc(x.now)}</p>${e ? hFrom(hLawRef(e)) : ""}</li>`;
 };
 function hChoiceHtml(W) {
@@ -146,7 +146,7 @@ function hWroteHtml(t) {
       body
         ? `<details class="card more1"${open ? " open" : ""}><summary>${title}</summary>${body}</details>`
         : "";
-  return `${W.omul?.win === "autor" ? `<p><b>${many ? "Al tău a ieșit primul. Astea vin după el." : "A câștigat textul tău. L-am păstrat și am reparat doar ce trebuia."}</b></p>` : ""}${many ? `<ol class="wrote">${boxes.map((b) => `<li>${b}</li>`).join("")}</ol>` : boxes[0]}${W.rest ? `<div class="halt"><span>${esc(t.nota || "Pagina s-a închis înainte să termin. Textul de sus e bun de folosit.")}</span>${S.sample ? hBtn(`data-h-again="${t.n}"`, "Continuă", "acc") : ""}</div>` : t.nota ? `<p class="warn">${esc(t.nota)}</p>` : ""}${W.does ? `<p><b>Ce face cu omul:</b> ${esc(hDot(W.does))}</p>` : ""}${W.gone ? `<p>${esc(hDot(W.gone))}</p>` : ""}${W.part ? '<p class="small">Textul e lung, așa că am rescris doar începutul: de el depinde dacă e citit restul.</p>' : ""}${
+  return `${W.omul?.win === "autor" ? `<p><b>${many ? "Al tău a ieșit primul. Astea vin după el." : "A câștigat textul tău. L-am păstrat și am reparat doar ce trebuia."}</b></p>` : ""}${many ? `<ol class="wrote">${boxes.map((b) => `<li>${b}</li>`).join("")}</ol>` : boxes[0]}${W.rest ? `<div class="halt"><span>${esc(t.nota || "Pagina s-a închis înainte să termin. Textul de sus e bun de folosit.")}</span>${S.sample ? hBtn(`data-h-again="${t.n}"`, "Continuă", "acc") : ""}</div>` : t.nota ? `<p class="warn">${esc(t.nota)}</p>` : ""}${W.does ? `<p><b>Ce face cu omul:</b> ${esc(hDot(W.does))}</p>` : ""}${W.gone ? `<p>${esc(hDot(W.gone))}</p>` : ""}${W.extra?.length ? `<p><b>E adevărat?</b> N-ai scris asta: ${esc(hDot(W.extra.map((x) => `„${x.replace(/[.\s]+$/, "")}”`).join("; ")))}</p>` : ""}${W.part ? '<p class="small">Textul e lung, așa că am rescris doar începutul: de el depinde dacă e citit restul.</p>' : ""}${
     W.miss?.length
       ? `<p class="small"><b>Și mai tare, dacă e adevărat:</b> ${esc(
           hDot(
@@ -301,7 +301,8 @@ function hBody3(t) {
   const ids = hUsed(t.spus, legi),
     /* un răspuns oprit la jumătate, un text cerut de om sau un ajutor dat cuiva la greu nu sunt păreri de crezut sau nu */
     bare =
-      !ids.length && !(t.rupt || t.despre || /\[\[\[/.test(t.spus) || hHelps(t.spus) || hHurt(t));
+      !ids.length &&
+      !(t.rupt || t.nescris || t.despre || /\[\[\[/.test(t.spus) || hHelps(t.spus) || hHurt(t));
   return `<div class="ans">${hAnswerHtml(t, t.spus, ids, false)}</div>${t.nota ? `<p class="warn">${esc(t.nota)}</p>` : ""}${t.rupt ? `<div class="row">${hBtn(`data-h-again="${t.n}"`, "Încearcă din nou", "ghost")}</div>` : ""}${ids.length ? hLawList(ids, "Pe ce se sprijină; apasă ca să vezi dovada:") : bare ? '<p class="small">Nicio lege din Nous nu stă în spatele răspunsului ăsta. Ia-l ca pe o părere.</p>' : ""}`;
 }
 /* un mesaj vechi, pe un singur rând, cu ce a ieșit din el */

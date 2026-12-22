@@ -231,7 +231,7 @@ export function appCases({ check, open, browser, page, atlas, laws }) {
     await say(tab, "Scrie-mi o postare pentru un rucsac de oraș, 119 lei, livrarea 19 lei.");
     assert.match(await last(tab), /Unde stă laptopul tău când plouă\?[^]*Încape și un pulover/);
     assert.match(await last(tab), /Ce se întâmplă în capul lui[^]*Cealaltă idee/);
-    assert.equal(tab.asked, 4);
+    assert.equal(tab.asked, 5);
     await done(tab);
   });
   check("aplicația: fără model sau la limita lui, răspunde din legi și spune asta", async () => {

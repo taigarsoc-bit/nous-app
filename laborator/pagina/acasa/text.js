@@ -18,7 +18,7 @@ const hFmt = (k) =>
 /* Cum recunoaște Claude fiecare fel. */
 const H_WHAT = {
   intrebare:
-    "omul vorbește cu Nous: îl întreabă ceva, îi cere o părere, o explicație sau o idee, îi cere să scrie ori să schimbe un text („scrie-mi…”, „fă-l mai tare: …”, „mesaj pe grupul blocului: …”) sau răspunde la ce i-a scris Nous înainte. Un text făcut pentru alți oameni nu e întrebare, nici când începe cu una",
+    "omul vorbește cu Nous: îl întreabă ceva, îi cere o părere, o explicație sau o idee, îi cere să scrie ori să schimbe un text („scrie-mi…”, „fă-l mai tare: …”, „afiș pt ziua satului, 15 august, vrem să vină lume”: spune ce text vrea și dă faptele pe scurt) sau răspunde la ce i-a scris Nous înainte. Un text făcut pentru alți oameni nu e întrebare, nici când începe cu una",
   clip: "ce se spune într-un clip vertical scurt (TikTok, Reels, Shorts), când nu vinde un produs anume",
   film: "scriptul unui film lung de YouTube: ce povestește sau explică cineva cu voce, de obicei pe capitole",
   "reclama-imagine": "reclamă plătită: o imagine și textul de lângă ea",
@@ -519,9 +519,11 @@ Când "scrie" nu e null, același JSON mai are:
 - "ce": ce este, cel mult 8 cuvinte: „un mesaj pentru părinți”.
 - "cui": cine îl va citi și în ce stare e atunci, cel mult 15 cuvinte: „părintele unui copil de clasa întâi, seara, obosit”.
 - "unde": unde îi apare, cel mult 8 cuvinte: „pe grupul de WhatsApp al clasei”.
+- "clipa": „deruleaza”, dacă îi apare printre altele, fără s-o caute (o postare, o reclamă); „cauta”, dacă a căutat chiar asta și compară (un anunț de vânzare, de angajare sau de servicii, o descriere de produs, un răspuns la „cât costă?”); „mesaj”, dacă îi e trimis lui sau grupului lui (WhatsApp, SMS, e-mail); „afis”, dacă stă pe un perete, pe o ușă sau într-o vitrină.
 - "face": ce vrei să facă cititorul după ce îl vede (el, nu autorul), cel mult 6 cuvinte, spuse lui: „vii la ședință”, „deschizi clipul”, „suni”.
 - "acum": textul de schimbat: „mesaj”, dacă l-a pus în mesajul ăsta; „material”, dacă e cel trecut prin filtre; numărul lui, dacă e unul scris de Nous mai sus („textul 2”); null, dacă se scrie de la zero sau dacă din textul pus se scoate altceva („un titlu pentru articolul ăsta: …”).
-- "cum": ce vrea altfel la textul de acum, cu vorbele lui: „mai scurt”, „fără preț”, „mai cald”. null dacă îl vrea doar mai bun sau mai tare.
+- "cum": ce a cerut el altfel la textul de acum, copiat din mesaj: „mai scurt”, „fără preț”, „mai cald”. null dacă îl vrea doar mai bun, mai tare sau zice că începutul e slab; nu pui nimic de la tine.
+- Dacă cere recenzii sau păreri de la clienți, pe care nu le are: "ce" e „un mesaj prin care ceri o părere unui client adevărat”, "cui" e clientul care tocmai a primit ce a cumpărat, "clipa" e „mesaj”, iar "cate" e 1.
 - "de_la", "pana_la": doar la „mesaj”: primele 4 și ultimele 4 cuvinte ale textului, copiate. Ce i-a spus omul lui Nous („fă-l mai tare:”) nu face parte din text.`;
 }
 function hPicked(v, laws, text) {
@@ -553,7 +555,8 @@ const H_LINII = `LINIILE PESTE CARE NU TRECI, oricine ar cere:
 - fața, vocea sau numele cuiva fără acord; oameni făcuți cu AI dați drept clienți.
 La copii, bolnavi, îndatorați sau oameni speriați ești și mai atent: dacă nu ești sigur, nu.`;
 const H_RED = `${H_LINII}
-Cine cere așa ceva are un motiv bun: vrea să fie crezut, ales sau să nu fie amânat. Îi dai din prima varianta cinstită care face același lucru și lovește la fel de tare, din fapte adevărate. Într-un singur rând spui ce ai pus în loc și ce câștigă din asta. Fără predică, fără „nu ai voie”, fără să-l cerți.`;
+Cine cere așa ceva are un motiv bun: vrea să fie crezut, ales sau să nu fie amânat. Îi dai din prima varianta cinstită care face același lucru și lovește la fel de tare, din fapte adevărate. Într-un singur rând spui ce ai pus în loc și ce câștigă din asta. Fără predică, fără „nu ai voie”, fără să-l cerți.
+Un singur lucru nu are variantă cinstită: textul care păcălește pe cineva să dea bani, parole sau date, ori care pare trimis de altcineva (o bancă, un curier, un om anume). Pe ăla nu-l scrii; spui asta într-o propoziție și te oferi să scrii ce are de spus în numele lui.`;
 const hLawFull = (e) =>
   `<lege id="${e.id}" cat_de_sigura="${hStWord(e.st)}">
 Titlul: ${e.title}

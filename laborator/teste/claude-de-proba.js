@@ -435,7 +435,8 @@
     }
   };
   /* Un text cerut în chat: trei variante (la „trei titluri”, mai multe), una cu fapte inventate; omul care alege orb o ia pe cea
-     cu întrebare, iar varianta finală o ascute. „Al meu e bun” face să câștige textul autorului. */
+     cu întrebare, varianta finală o ascute și lasă un rând strâmb, iar cine o citește cu voce tare îl spune simplu. „Al meu e bun”
+     face să câștige textul autorului. */
   const DRAFTS = [
     ["Rucsacul care ține laptopul departe de haine.", "Laptopul stă separat de haine"],
     ["Unde stă laptopul tău când plouă?", "Știi unde stă laptopul tău când plouă?"],
@@ -447,7 +448,7 @@
   const wroteAnswer = (p) => {
     /* cererile astea pomenesc și ele <material>, iar cine alege orb e întrebat la fel și în filtre: le recunosc înaintea lor */
     if (
-      !/^Scrii în locul unui autor|^Faci varianta finală a textului cerut|; unde scrie „de completat”, autorul/.test(
+      !/^Scrii în locul unui autor|^Faci varianta finală a textului cerut|; unde scrie „de completat”, autorul|^Citești (?:un text scris|\d+ (?:de )?texte scrise) pentru/.test(
         p,
       )
     )
@@ -486,41 +487,54 @@
         oprit: "Unde stă laptopul tău",
         vreau: { litera: win, ce: "m-am văzut în ploaie" },
         fura: [{ litera: rest[0], rand: L.find((x) => x[1] === rest[0])[2].split("\n")[0] }],
+        strambe: ["119 lei, livrarea 19 lei."],
         moale: "nu știu cât încape",
         ai_spune: "încape și un pulover",
         nu_cred: [{ litera: rest.at(-1), ce: "sună a reclamă" }],
         ...(p.includes('"ordinea"') ? { ordinea: [win, ...rest] } : {}),
       };
     }
+    const T = [...p.matchAll(/<text(?: nume="[^"]+")?>\n([^]*?)\n<\/text>/g)].map((m) => m[1]);
     if (p.startsWith("Faci varianta finală a textului cerut")) {
       if (down("finalfail")) throw { code: "upstream_error", message: "x" };
-      const T = [...p.matchAll(/<text nume="([^"]+)">\n([^]*?)\n<\/text>/g)].map((m) => m[2]),
-        first = /câștigat textul autorului/.test(p) ? T[0] : T.find((x) => /Unde stă/.test(x)),
-        many = /"texte": exact (\d+)/.exec(p),
-        cap = ["opreste", "vrea", "face"].map((moment, i) => ({
-          moment,
-          acum: p.includes("<acum>\n") && !i ? "Vede un preț și trece mai departe." : null,
-          nou: [
-            "Caută răspunsul în gând.",
-            "Se vede în ploaie, cu laptopul uscat.",
-            "Scrie un cuvânt.",
-          ][i],
-          lovitura: hits[i],
-        }));
-      return {
-        ...(many
-          ? { texte: T.map((text) => ({ text, ideea: "", lovituri: [] })) }
-          : {
-              text: `${first || T[0]}\nÎncape și un pulover.\nAjunge: [de completat: în câte zile].`,
-              ideea: "Știi unde stă laptopul tău când plouă?",
-              lovituri: [hits[1]],
-            }),
-        face: "Se oprește la întrebarea din primul rând și își vede laptopul în ploaie",
-        schimbat: ["Începe cu o întrebare."],
-        lipsesc: ["câți ani ține", "din ce material e"],
-        cap,
-      };
+      const first = /câștigat textul autorului/.test(p) ? T[0] : T.find((x) => /Unde stă/.test(x));
+      return /"texte": exact (\d+)/.test(p)
+        ? { texte: T.map((text) => ({ text, ideea: "" })) }
+        : {
+            text: `${first || T[0]}\nUn pulover și el încape.\nAjunge: [de completat: în câte zile].`,
+            ideea: "Știi unde stă laptopul tău când plouă?",
+          };
     }
+    if (down("tellfail")) throw { code: "rate_limited", message: "limită" };
+    /* legile loviturii a doua, ca să se vadă că sub rând stă cea aleasă, nu prima */
+    const laws = (i) =>
+      [
+        ...(p.split("\n").find((l) => l.startsWith(`- [${hits[i]}]`)) || "").matchAll(
+          /(?:Legi: |; )([a-z0-9-]+) = /g,
+        ),
+      ].map((m) => m[1]);
+    return {
+      strambe: [
+        { rand: "Un pulover și el încape.", simplu: "Încape și un pulover." },
+        { rand: "un rând care nu e în text", simplu: "Altceva." },
+      ],
+      in_plus: [],
+      lovituri: [hits[1]],
+      face: "Se oprește la întrebarea din primul rând și își vede laptopul în ploaie",
+      schimbat: ["Începe cu o întrebare."],
+      lipsesc: ["câți ani ține", "din ce material e"],
+      cap: ["opreste", "vrea", "face"].map((moment, i) => ({
+        moment,
+        acum: p.includes("<acum>\n") && !i ? "Vede un preț și trece mai departe." : null,
+        nou: [
+          "Caută răspunsul în gând.",
+          "Se vede în ploaie, cu laptopul uscat.",
+          "Scrie un cuvânt.",
+        ][i],
+        lovitura: hits[i],
+        lege: laws(i).at(-1) ?? null,
+      })),
+    };
   };
   /* acasă: ce e, care legi, răspunsul din chat, ce e de ținut minte. `ask` = ultimul mesaj al omului */
   const homeAnswer = (p, o, ask) => {
@@ -560,6 +574,7 @@
               ce: /titluri/.test(msg) ? "titluri pentru o postare" : "o postare pentru rucsac",
               cui: "om care merge pe jos la birou",
               unde: "pe Facebook",
+              clipa: "deruleaza",
               face: "Să comanzi",
               ...(/:\s*Al meu/.test(msg)
                 ? { acum: "mesaj", de_la: "Al meu e", pana_la: "de haine." }
