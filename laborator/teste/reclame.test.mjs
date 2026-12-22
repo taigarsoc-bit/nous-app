@@ -44,7 +44,7 @@ const DA = {
 describe("regulile pentru reclame, ca listă", () => {
   it("fiecare are nume, dovadă, sursă și explicație, iar cele judecate au întrebare", () => {
     for (const [id, rule] of Object.entries(R_META)) {
-      for (const field of ["name", "ev", "src", "why"])
+      for (const field of ["name", "ev", "src", "why", "fix"])
         assert.ok(rule[field]?.length > 3, `${id}.${field}`);
       assert.match(rule.ev, /^(lege|regulă de platformă|studiu|practică|orientare)$/, id);
       assert.equal(!!rule.q, rule.by === "judecat", `${id}: întrebarea`);

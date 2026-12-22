@@ -120,7 +120,7 @@ export function rulesDoc() {
     Object.entries(meta)
       .map(
         ([id, rule]) =>
-          `### ${id}. ${rule.name}\n\n- **Dovada:** ${rule.ev}\n- **De ce contează:** ${rule.why}\n- **De unde:** ${rule.src}${rule.link ? ` ([pagina citită la ${rule.citit}](${rule.link}))` : ""}\n${rule.stop ? "- **Oprește publicarea** dacă pică.\n" : ""}${rule.q ? `- **Întrebarea pusă lui Claude:** ${rule.q}\n` : ""}`,
+          `### ${id}. ${rule.name}\n\n- **Dovada:** ${rule.ev}\n- **De ce contează:** ${rule.why}\n${rule.fix ? `- **Cum repari:** ${rule.fix}\n` : ""}- **De unde:** ${rule.src}${rule.link ? ` ([pagina citită la ${rule.citit}](${rule.link}))` : ""}\n${rule.stop ? "- **Oprește publicarea** dacă pică.\n" : ""}${rule.q ? `- **Întrebarea pusă lui Claude:** ${rule.q}\n` : ""}`,
       )
       .join("\n");
   const { G_META, Y_META, R_META, R_KINDS } = fromPage(["G_META", "Y_META", "R_META", "R_KINDS"]);

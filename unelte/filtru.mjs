@@ -148,7 +148,7 @@ export function filtreaza(fel, text, o = {}, imagine = null) {
 
 export function arata(r, log = console.log) {
   const rand = (rule) =>
-    `  ${rule.id}. ${rule.name}: ${rule.detail}\n      de ce: ${rule.why}\n      dovada: ${rule.ev}. ${rule.src}${rule.link ? `\n      citit la ${rule.citit}: ${rule.link}` : ""}`;
+    `  ${rule.id}. ${rule.name}: ${rule.detail}\n      cum repari: ${rule.fix ?? "—"}\n      de ce: ${rule.why}\n      dovada: ${rule.ev}. ${rule.src}${rule.link ? `\n      citit la ${rule.citit}: ${rule.link}` : ""}`;
   log(`NUMĂRAT DIN TEXT: ${r.trec} din ${r.din} reguli trec`);
   if (r.opresc.length) {
     log("\nNU PUBLICA AȘA. Legea sau platforma nu lasă:");
