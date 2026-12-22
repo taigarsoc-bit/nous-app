@@ -366,6 +366,11 @@ describe("deschiderea aleasă și restul textului", () => {
     );
     // aleasă, câștigătoarea dinaintea ultimei mâini, celelalte două; la final, ales și celălalt
     assert.equal(check.match(/^\d+\. \[(?:deschidere nouă|final nou)\]/gm).length, 6);
+    // Numele din text se găsește și în ce i se dă de comparat, chiar dacă cel care a scris a uitat să spună de unde e.
+    assert.match(
+      check,
+      /\[final nou\] VECHI: .*DIN FILM: .*Toma.*NOU: Tu ce ai fi scris în caietul lui Toma/,
+    );
     assert.deepEqual([one.A.open.main.k, one.A.open.end.main.k], [1, 1]);
     assert.deepEqual(page.openChecksF(one.A), []);
   });

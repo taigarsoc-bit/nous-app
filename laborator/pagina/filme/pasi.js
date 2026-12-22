@@ -2527,11 +2527,19 @@ const elsewhereF = (F, e) => {
     .map((x) => x.k)
     .sort((x, y) => x - y);
 };
-/* propozițiile din care e făcut un text scris din nou: cele spuse de cel care l-a scris și cele care îi seamănă cel mai mult */
+/* propozițiile din care e făcut un text scris din nou: cele spuse de cel care l-a scris, cele cu aceleași cifre și nume și cele care
+   îi seamănă cel mai mult */
 const madeOfF = (F, t, from) => {
   const n = t.replace(/\s+/g, " "),
     own = splitFilm(n).map(([a, b]) => rootsOf(n.slice(a, b))),
-    R = F.sents.map(rootsOf);
+    R = F.sents.map(rootsOf),
+    first = (f) => F.sents.flatMap((s, i) => (f(s) ? [i + 1] : [])).slice(0, 2),
+    sure = [
+      ...numVals(n).flatMap((v) => first((s) => numVals(s).includes(v))),
+      ...capsOf(n)
+        .filter((x) => !x.s)
+        .flatMap((x) => first((s) => s.includes(x.c))),
+    ];
   const near = own.flatMap((r) =>
     r.size
       ? R.map((x, i) => ({ p: i + 1, k: part(r, x) }))
@@ -2541,7 +2549,7 @@ const madeOfF = (F, t, from) => {
           .map((x) => x.p)
       : [],
   );
-  return [...new Set([...(Array.isArray(from) ? from : []), ...near])]
+  return [...new Set([...(Array.isArray(from) ? from : []), ...sure, ...near])]
     .filter((p) => p >= 1 && p <= F.n)
     .slice(0, 30)
     .sort((x, y) => x - y);
@@ -2891,16 +2899,16 @@ ${filmBlock(F, from, Math.min(F.n, from + 39))}
 ${M && M.a?.p ? `UNDE VINE RĂSPUNSUL (tot cu numerele propozițiilor):\n${filmBlock(F, Math.max(1, M.a.p - 3), Math.min(F.n, M.a.p + 3))}\n` : ""}
 CUM LOVESC TITLUL ȘI COPERTA, ÎMPREUNĂ
 - Dintr-o privire, un străin pricepe despre ce e și ce e în neregulă acolo. Dacă trebuie să se gândească, a trecut mai departe: limpede bate misterios.
-- Titlul spune necazul lui, o pățanie sau două lucruri adevărate care nu pot sta împreună („Farul era stins de trei ani. În noaptea aia a luminat.”), cu vorbe de toate zilele. Lasă deschisă o singură întrebare: de ce, cine sau cum s-a ajuns aici. Dacă povestește toată scena, omul nu mai are de ce să apese.
+- Titlul spune necazul lui, o pățanie sau două lucruri adevărate care nu pot sta împreună („Farul era stins de trei ani. În noaptea aia a luminat.”), cu vorbe de toate zilele. În el cineva face ceva („I-am dat…”, „Am oprit…”, „Zicea că…”): un loc descris sau două cifre de comparat nu opresc pe nimeni. Lasă deschisă o singură întrebare: de ce, cine sau cum s-a ajuns aici. Dacă povestește toată scena, omul nu mai are de ce să apese.
 - Arată că e pe pielea cuiva: „după un an”, „a treia oară”, „la 4 dimineața”, dacă scrie în film. Un singur amănunt din ăsta; al doilea îl încurcă.
 - Cel mult 70 de caractere; cel mai bine sub 55, cu ce contează la început: pe telefon restul se taie. Fără „tot ce trebuie să știi”, „părerea mea sinceră”, „o poveste incredibilă”, fără „?!” și fără majuscule peste tot.
 - Coperta e dovada: lucrul adevărat din film, unul singur, de aproape, cu urma, cifra sau golul care spune că s-a întâmplat. Se înțelege și la mărimea unui timbru.
-- Scrisul de pe copertă, 1–4 cuvinte, se înțelege fără să fi văzut filmul: vinovatul la care nu se gândea, răsturnarea sau o vorbă din film. Nu repetă titlul.
+- Scrisul de pe copertă, 1–4 cuvinte, e o propoziție mică în care se răstoarnă ceva („Ușa era deschisă”), nu o etichetă și nu un număr singur: vinovatul la care nu se gândea, ce nu se potrivește sau o vorbă din film. Se înțelege fără să fi văzut filmul și nu repetă titlul.
 - Subiectul se desparte de fundal prin lumină și contrast; scrisul are umbră sub el; colțul din dreapta jos rămâne liber (acolo stă durata).
 ${arsenalPrompt(["poza", "text"], ["opreste"])}
 LINIILE ROȘII: YouTube cere titluri exacte („be accurate”), iar un titlu mai mare decât filmul aduce clickuri și pierde oamenii. Promiți doar ce dă filmul. Nu inventezi fapte. Nu pui pe copertă oameni reali într-o scenă care n-a existat; alegi obiectul. Nu scrii în răspuns avertismente despre asta.
 
-Propune 3 titluri și 3 coperte, câte una pentru fiecare titlu. Pornesc din locuri diferite, ca la un test de pe YouTube să se vadă care prinde: 1. cel limpede, de căutat: necazul sau întrebarea lui, cu vorbele pe care le-ar scrie în căutare, și că aici află de ce; pe copertă, chiar lucrul lui, de aproape, așa cum îl știe; 2. două lucruri din film care nu pot sta împreună, în două propoziții scurte sau în una singură; 3. pățania cea mai tare sau cea mai caraghioasă, în câteva cuvinte. Citește-le cu voce tare: dacă sună strâmb sau a traducere, le spui mai simplu.
+Propune 3 titluri și 3 coperte, câte una pentru fiecare titlu. Pornesc din locuri diferite, ca la un test de pe YouTube să se vadă care prinde: 1. cel limpede, de căutat: necazul sau întrebarea lui, cu vorbele pe care le-ar scrie în căutare, și că aici află de ce, ori lucrul pe care îl are și el și la care nu s-a uitat niciodată; pe copertă, chiar lucrul lui, de aproape, așa cum îl știe; 2. două lucruri din film care nu pot sta împreună, în două propoziții scurte sau în una singură; 3. pățania cea mai tare sau cea mai caraghioasă: ce a făcut cineva, apoi lucrul la care nu se aștepta nimeni. Cine a pățit-o și o povestește chiar el în film, autorul sau invitatul, vorbește cu „am” și „mi-a”; altfel, „un domn”, „o femeie”. Citește-le cu voce tare: dacă sună strâmb sau a traducere, le spui mai simplu.
 La fiecare titlu, p = numărul propoziției unde filmul dă ce promite titlul (la o întrebare, unde vine răspunsul, nu unde e pusă); null dacă n-o vezi mai sus. „lovitura” = numele din arsenal pe care se sprijină. „de_ce” = ce i se întâmplă omului când îl vede, ca povestit unui prieten, cel mult 20 de cuvinte. Română simplă.
 Răspunde DOAR cu JSON: {"titluri":[{"t":"...","fel":"de căutat","p":12,"lovitura":"...","de_ce":"..."}],"coperti":[{"cu":1,"text":"0-4 cuvinte sau gol","imagine":"ce se vede, un singur lucru mare","cum":"culorile, lumina și cum se desparte subiectul de fundal, cel mult 20 de cuvinte","lovitura":"...","de_ce":"unde se duce ochiul întâi și ce vrea omul să afle"}],"titlul_tau":{"ok":true,"de_ce":"..."},"coperta_ta":${ctx.cover ? '{"ok":true,"scrie":"ce scrie pe ea","telefon":"ce se mai înțelege la 168×94 și dacă subiectul se desparte de fundal","de_ce":"..."}' : "null"},"descriere":"primele două rânduri ale descrierii de pe YouTube, cel mult 200 de caractere: încep cu ce e mai ciudat, nu cu „în acest film”"}`;
 }
