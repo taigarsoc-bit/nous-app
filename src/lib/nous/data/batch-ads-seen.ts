@@ -312,7 +312,15 @@ export const batchAdsSeen: Entry[] = [
       "Nu promite că o reclamă „activează” ceva în creier și nu pune cuvinte despre creier lângă produs ca să pară dovedit. Nu ascunde mesaje pe care omul să nu le observe: reclama subliminală e interzisă de Legea 148/2000, art. 6.",
     limits:
       "Sunt puțini oameni, din SUA, iar la studiul cu produse foarte tineri. Că amigdala n-a arătat nimic la 26 de oameni nu înseamnă că nu contează deloc: la reclamele TV a răspuns la cele care plăceau, doar că n-a arătat nimic sigur despre vânzări. Părerile au fost cerute după ce oamenii aleseseră deja, ceea ce le dă un avantaj. La reclamele TV, scanerul a îmbunătățit mult socoteala peste întrebări, spun autorii, dar pe numai 26 de reclame. Legea nu spune că oamenii cumpără la rece.",
-    tags: ["neuromarketing", "amigdala", "subconstient", "knutson", "venkatraman", "zaltman"],
+    tags: [
+      "neuromarketing",
+      "emotie",
+      "amigdala",
+      "subconstient",
+      "knutson",
+      "venkatraman",
+      "zaltman",
+    ],
     related: [
       "emotie-din-produs",
       "deturnare-amigdala",
