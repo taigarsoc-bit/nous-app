@@ -868,7 +868,7 @@ export const part9: Entry[] = [
         n: "12 clase întâi",
         result:
           "După 2 luni, fără câștig relativ pentru elevii numiți bloomers. Autorul a lăsat dovada echivocă.",
-        status: "mort",
+        status: "contestat",
       },
     ],
   }),

@@ -781,14 +781,14 @@ export const batchMessages: Entry[] = [
         n: "circa 500.000 de donatori noi, trei experimente",
         result:
           "Telefonul de mulțumire n-a schimbat nimic: au donat din nou 27,97% și 28,06%. Cei din meserie pariaseră pe +80%.",
-        status: "mort",
+        status: "ține",
       },
       {
         cite: "Adena, Huck & Neyse, Experimental Economics, 2025",
         n: "1.132 de donatori ai unei opere din Germania, trași la sorți",
         result:
           "Cartea poștală de mulțumire scrisă de mână n-a adus mai mult decât cea tipărită: au donat din nou 19,3% și 18,7%.",
-        status: "mort",
+        status: "mic",
       },
       {
         cite: "Kim, Choi & Kim, J. Interactive Marketing, 2022",

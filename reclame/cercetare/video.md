@@ -142,7 +142,7 @@ Sigla ținută mult pe ecran îi face pe oameni să plece. Iar bucuria de dinain
 Platformele o cer și pot scoate postarea. Omul are dreptul să știe când i se vinde ceva.
 
 - **Cum verifici** (confirmă omul): Întreabă: 1) clipul promovează marca ta? 2) cineva a primit bani, produs, reducere sau comision pentru el? La „da” pe 1: pe TikTok e pornit „Disclose commercial content”, varianta „Your brand”? La „da” pe 2: e pornit „Branded content” pe TikTok, „Paid partnership” pe Instagram și Facebook, „paid promotion” pe YouTube? Trece doar cu „da, e bifat”. În plus, din text: proprietarul, angajatul sau omul plătit nu e prezentat drept client obișnuit. Ce schimbi: bifează înainte de publicare și adaugă o propoziție clară.
-- **Limite:** Eticheta are un cost: o meta-analiză a găsit o părere mai slabă despre marcă, alta, doar pe influenceri, nu a găsit efect general. Costul acesta nu te scutește de obligație. Legea română de transpunere trebuie verificată separat.
+- **Limite:** Eticheta are un cost: o meta-analiză a găsit o părere mai slabă despre marcă, alta, doar pe influenceri, nu a găsit efect general. Costul acesta nu te scutește de obligație. În România, publicitatea ascunsă e pe lista neagră: Legea 363/2007, anexa 1, practici înșelătoare, punctele 11 și 22.
 - **Nu așa:** Să ascunzi plata sau să ceri unui om plătit să pară client întâmplător. Asta e publicitate ascunsă, nu „stil natural”.
 - **Legi din Nous:** `cunoastere-persuasiunii`, `parasocial`
 - **Surse:**

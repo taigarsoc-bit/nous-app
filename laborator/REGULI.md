@@ -647,7 +647,7 @@ legislatie.just.ro sau întreabă un avocat.
 - **Dovada:** lege
 - **De ce contează:** O promisiune de vindecare face rău unui om bolnav și îți închide contul de reclame.
 - **Cum repari:** Scoate promisiunea. Spune ce este produsul și ce conține.
-- **De unde:** Regulamentul (UE) 1169/2011, art. 7: un aliment nu se laudă că previne, tratează sau vindecă o boală. Regulamentul (CE) 1924/2006, art. 10 și 12, pentru suplimente. Legea 363/2007, anexa 1, practici înșelătoare, punctul 17, pentru orice produs. Meta și TikTok resping și ele astfel de reclame. ([pagina citită la 2026-12-22](https://publications.europa.eu/resource/celex/02006R1924-20141213))
+- **De unde:** Regulamentul (UE) 1169/2011, art. 7: un aliment sau un supliment nu se laudă că previne, tratează sau vindecă o boală. Regulamentul (CE) 1924/2006, art. 10: poți scrie că ajută sănătatea doar dacă folosul acela e pe lista aprobată de Uniunea Europeană. Legea 363/2007, anexa 1, practici înșelătoare, punctul 17, pentru orice produs. Meta și TikTok resping și ele astfel de reclame. ([pagina citită la 2026-12-22](https://publications.europa.eu/resource/celex/02006R1924-20141213))
 - **Poate opri publicarea.**
 - **Altfel la „altceva decât o reclamă”:**
   - **De ce contează:** O promisiune de vindecare face rău unui om bolnav, oricât de bine e spusă.
@@ -733,7 +733,7 @@ legislatie.just.ro sau întreabă un avocat.
 - **Dovada:** lege
 - **De ce contează:** Un magazin necunoscut pare mai sigur când vezi cine e și unde îl găsești.
 - **Cum repari:** Pune la vedere, și în subsolul paginii, numele firmei, codul ei, adresa, telefonul și emailul.
-- **De unde:** Ordinul ANPC 225/2023: numele firmei, codul unic, numărul din registru și adresa se văd de la primul contact. OUG 34/2014, art. 6 alin. (1) lit. c): telefonul și emailul se spun înainte de comandă. Fogg și colab., CHI, 2001 (1.410 oameni): adresa și telefonul sunt printre lucrurile care dau cea mai multă încredere. ([pagina citită la 2026-12-22](https://avp.ro/wp-content/uploads/2023/12/informare_11dec.pdf))
+- **De unde:** Ordinul ANPC 225/2023: numele firmei, codul unic, numărul din registru și adresa se văd de la primul contact. Legea 365/2002, art. 5: telefonul și emailul stau și ele la vedere, tot timpul, pe site. Fogg și colab., CHI, 2001 (1.410 oameni): adresa și telefonul sunt printre lucrurile care dau cea mai multă încredere. ([pagina citită la 2026-12-22](https://avp.ro/wp-content/uploads/2023/12/informare_11dec.pdf))
 - **Poate opri publicarea.**
 
 ### r36. Livrarea și returul, pe scurt, lângă preț

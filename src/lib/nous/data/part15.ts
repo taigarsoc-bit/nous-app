@@ -202,7 +202,7 @@ export const part15: Entry[] = [
     summary:
       "Durerea ținută minte după o procedură s-a legat de momentul cel mai rău și de ultimele minute, nu de cât a durat procedura. O sinteză cu 174 de rezultate, din experiențe de tot felul, spune la fel, dar adaugă ceva: media întregii experiențe contează cam cât vârful și finalul. Nu e o măsurătoare pe finalul unui clip.",
     mechanism:
-      "Explicația din 1996 e că judecata de după nu adună fiecare minut, ci se uită la vârf și la capăt. Sinteza o confirmă doar pe jumătate. Durata aproape nu intră în nota de după, dar media da, deci probabil și restul drumului lasă o urmă. Un final mai blând poate schimba amintirea fără să șteargă vârful.",
+      "Explicația din 1996 e că judecata de după nu adună fiecare minut, ci se uită la vârf și la capăt. Autorii sintezei din 2022 spun că regula ține bine. Dar media întregii experiențe s-a legat de notă cam la fel de tare, deci probabil și restul drumului lasă o urmă. Durata, aproape deloc. Un final mai blând poate schimba amintirea fără să șteargă vârful.",
     substrate:
       "Nu e o scanare. Pacienții au mutat un cursor pe o scală de la 0 la 10, o dată pe minut, apoi au notat procedura după.",
     evidence:

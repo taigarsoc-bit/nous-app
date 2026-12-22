@@ -417,7 +417,7 @@ export const batchSenses: Entry[] = [
     design:
       "La poza de reclamă și la coperta clipului, pune omul să se uite la produs sau la titlu, nu în afara cadrului. În clip, când arăți ceva important, privește întâi în cameră, apoi la lucru, apoi înapoi. Când explici sau garantezi ceva, vorbește cu ochii în cameră. Dacă fața n-are nicio treabă cu produsul, încearcă și varianta fără ea. Proba: aceeași poză, cu ochii spre produs, cu ochii în cameră și fără om, în aceleași zile. Partea cu clipul e prelungirea noastră; s-au încercat poze și bannere.",
     refuse:
-      "Nu da drept client un actor, un angajat sau un om făcut cu AI care se uită încântat la produs. Recomandarea falsă, pusă pe seama unui client, e pe lista neagră: Legea 363/2007, anexa 1, practici înșelătoare, punctul 27. Tot acolo, punctul 22: nici firma n-are voie să se dea drept client.",
+      "Nu da drept client un actor, un angajat sau un om făcut cu AI care se uită încântat la produs. Recomandarea falsă, pusă pe seama unui client, e pe lista neagră: Legea 363/2007, anexa 1, practici înșelătoare, punctul 27. Tot acolo, la punctul 22: firma n-are voie să se dea ea însăși drept client.",
     limits:
       "Cumpărături s-au numărat într-un singur test, cu o firmă nenumită. Acolo știm doar că modelul nu privea spre om, nu și că se uita la produs. În rest sunt studii mici, mai ales cu tineri, pe calculator. Diferența la dorința de cumpărare abia trece pragul și vine dintr-un singur banner, cu o singură femeie. Sinteza mare e despre viteza cu care se mută atenția în laborator, nu despre reclame, iar efectul e mic.",
     tags: ["eye-tracking", "mckay", "hutton", "sajjacholapunt", "palcu"],
