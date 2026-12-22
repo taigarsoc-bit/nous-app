@@ -516,6 +516,8 @@ describe("ce scrie lângă fiecare", () => {
     const unsure = rule("r60", [POST, "", "Apă bună, doar 90 de bani pe zi. Comandă filtrul azi."]);
     assert.ok(failed(unsure) && !unsure.stop);
     assert.match(unsure.detail, /pe lună sau pe an\. Dacă se plătește chiar cu ziua, spune asta$/);
+    const once = rule("r60", [POST, "", "Biletul la spectacol costă cât o cafea. Vino joi!"]);
+    assert.match(once.detail, /: scrie lângă el prețul întreg, în lei$/);
     /* de la 10 lei în sus, „doar” stă și lângă un tarif cinstit */
     assert.ok(
       rule("r60", [POST, "", "Stau cu bunica ta, doar 45 de lei pe zi. Am recomandări."]).na,

@@ -100,30 +100,39 @@ function pDays(S, sure) {
     sure ? pDayLei(m) <= 60 : pDayLei(m) <= 10 && (P_TINY.test(s) || !/\d/.test(m[1]));
   return S.flatMap((s) => [...s.matchAll(P_DAY)].filter((m) => counts(m, s)));
 }
-function pDaily(T) {
-  if (!pSells(T) || pTale(T) || P_BY_DAY.test(T.about) || A_FUND.test(T.about)) return null;
+/* Ce ține locul prețului întreg: suma pe zi sau „cât o cafea”. sure: se știe că nu se plătește cu ziua. */
+function pHidden(T) {
+  if (!pSells(T) || pTale(T) || A_FUND.test(T.about)) return null;
+  /* la o parcare, „8 lei pe zi, cât o cafea” e chiar prețul; un bilet care „costă cât o cafea”, fără nicio sumă, îl ascunde */
+  if (P_BY_DAY.test(T.about) && T.fold.search(P_DAY) >= 0) return null;
   const S = T.said.map(foldKeep).filter((s) => !P_SAVED.test(s)),
     cup = S.map((s) => P_COSTS.test(s) && P_COFFEE.exec(s)).find(Boolean),
     sure = !!cup || P_LASTS.test(T.about),
     days = pDays(S, sure);
   if (!days.length && !cup) return null;
   const most = Math.max(0, ...days.map(pDayLei)),
-    whole = (list) => list.some((v) => v > most * 3),
-    said = pSaid(T, (days[0] || cup)[0]);
-  if (
-    whole(pSums(S.join("\n").replace(P_DAY, " "))) ||
-    /\d\s*(?:\/|pe) ?(?:luna|an)\b/.test(T.fold)
-  )
+    rest = pSums(S.join("\n").replace(P_DAY, " "));
+  return { daily: days.length > 0, most, sure, rest, said: pSaid(T, (days[0] || cup)[0]) };
+}
+function pDaily(T) {
+  const H = pHidden(T);
+  if (!H) return null;
+  const whole = (list) => list.some((v) => v > H.most * 3),
+    page = whole(moneyIn(foldKeep(T.o.page)));
+  if (whole(H.rest) || /\d\s*(?:\/|pe) ?(?:luna|an)\b/.test(T.fold))
     return { ok: true, detail: "lângă suma pe zi scrie și prețul întreg" };
-  /* Oprește doar unde se știe că nu se plătește cu ziua. E un sfat când pagina la care duce spune prețul întreg, la „cât o
-     cafea”, unde nu e nicio cifră, și la o sumă mare, care poate fi chiar prețul unei zile. */
-  const page = whole(moneyIn(foldKeep(T.o.page))),
+  /* un bilet „cât o cafea” se plătește o dată */
+  const often = H.daily || P_LASTS.test(T.about) || /\bpe (?:zi|luna)\b/.test(T.fold),
+    full = often ? "cât plătește omul cu totul, pe lună sau pe an" : "prețul întreg, în lei",
     note = page && T.G ? "; titlul poate apărea fără restul" : "",
-    doubt = sure ? "" : ". Dacă se plătește chiar cu ziua, spune asta";
+    doubt = H.sure ? "" : ". Dacă se plătește chiar cu ziua, spune asta",
+    /* Oprește doar unde se știe că nu se plătește cu ziua. E un sfat când pagina la care duce spune prețul întreg, la „cât o
+       cafea”, unde nu e nicio cifră, și la o sumă mare, care poate fi chiar prețul unei zile. */
+    stops = H.sure && H.daily && H.most <= 20 && !page;
   return {
     ok: false,
-    detail: `${said}: scrie lângă el cât plătește omul cu totul, pe lună sau pe an${note || doubt}`,
-    ...(!sure || !days.length || most > 20 || page ? { x: { stop: false, doubt: !sure } } : {}),
+    detail: `${H.said}: scrie lângă el ${full}${note || doubt}`,
+    ...(stops ? {} : { x: { stop: false, doubt: !H.sure } }),
   };
 }
 
