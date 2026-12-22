@@ -167,7 +167,9 @@ const gotF = (A, k) => {
   return at && A.atISO ? at >= A.atISO : !A.rerunOf;
 };
 const CUT_F = "răspunsul s-a oprit la mijloc",
-  LIM_F = "ai atins limita de folosire a lui Claude";
+  /* de ce nu mai pleacă nimic la Claude: s-a atins limita sau a oprit omul */
+  limF = (ctx) =>
+    ctx.rl === "cancelled" ? "ai oprit-o tu" : "ai atins limita de folosire a lui Claude";
 function stepRulesF(ctx) {
   const { A, F } = ctx;
   ctx.st("rules", "run");
@@ -846,9 +848,7 @@ async function stepFactsF(ctx) {
   delete A.facts.webErr;
   if (pick.length) A.facts.webErr = true;
   updF(ctx, "score", "facts");
-  if (pick.length && ctx.rl)
-    owe =
-      "căutarea pe internet n-a pornit: ai atins limita de folosire a lui Claude; reia mai târziu";
+  if (pick.length && ctx.rl) owe = `căutarea pe internet n-a pornit: ${errMsg({ code: ctx.rl })}`;
   else if (pick.length) {
     ctx.st("facts", "run", `${base}; Claude caută pe internet ${pick.length} dintre ele…`);
     try {
@@ -2499,7 +2499,7 @@ async function verifyEdits(ctx, edits, no) {
   const out = new Set();
   for (let i = 0; i < L.length; i += 60) {
     if (ctx.rl) {
-      err = LIM_F;
+      err = limF(ctx);
       break;
     }
     const part = L.slice(i, i + 60);
@@ -2659,7 +2659,7 @@ async function stepRewriteF(ctx, only, add) {
     );
     if (ctx.rl) {
       failed.push(i);
-      last = last || LIM_F;
+      last = last || limF(ctx);
       continue;
     }
     try {
@@ -2963,7 +2963,7 @@ async function stepPanelF(ctx, only) {
     } catch (err) {
       last = errMsg(err);
       rlMark(ctx, err);
-      if (err?.code === "rate_limited") break;
+      if (ctx.rl) break;
     }
     ctx.st("panel", "run", `${all.size} din 100`);
   }

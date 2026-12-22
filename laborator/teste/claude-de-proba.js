@@ -4,11 +4,16 @@
   const Q = new URLSearchParams(location.search),
     MODE = Q.get("sm") || "ok",
     DB = (window.__DB = window.__DB || {});
+  /* ca în claude.ai: ce vine din bază nu se poate schimba pe loc */
+  const freeze = (v) => {
+    if (v && typeof v === "object") Object.values(v).forEach(freeze);
+    return Object.freeze(v);
+  };
   const clone = (v) => JSON.parse(JSON.stringify(v)),
-    subs = [],
-    wait = (ms) => new Promise((r) => setTimeout(r, ms));
+    subs = [];
   window.__CALLS = [];
   window.__PROMPTS = [];
+  window.__TURNS = [];
   window.__WRITES = [];
   window.__ASSETS = {};
   window.__resume = false;
@@ -17,17 +22,28 @@
   const one = (c, i) => ({
     id: i,
     exists: !!DB[c]?.[i],
-    data: () => (DB[c]?.[i] ? clone(DB[c][i]) : undefined),
+    data: () => (DB[c]?.[i] ? freeze(clone(DB[c][i])) : undefined),
     metadata: { fromCache: false },
   });
-  const all = (c) => ({
-    docs: Object.keys(DB[c] || {}).map((i) => one(c, i)),
-    metadata: { fromCache: false },
-  });
+  /* q = ordinea și câte se cer; un document fără câmpul după care se ordonează vine la urmă */
+  const all = (c, q = {}) => {
+    const by = (i) => DB[c][i][q.by],
+      ids = Object.keys(DB[c] || {});
+    if (q.by)
+      ids.sort((a, b) =>
+        by(a) == null || by(b) == null
+          ? (by(a) == null) - (by(b) == null)
+          : (by(a) < by(b) ? -1 : by(a) > by(b) ? 1 : 0) * (q.dir === "desc" ? -1 : 1),
+      );
+    return {
+      docs: ids.slice(0, q.n || ids.length).map((i) => one(c, i)),
+      metadata: { fromCache: false },
+    };
+  };
   const fire = (c) =>
     subs
       .filter((s) => s.c === c)
-      .forEach((s) => setTimeout(() => s.cb(s.i ? one(c, s.i) : all(c)), 5));
+      .forEach((s) => setTimeout(() => s.cb(s.i ? one(c, s.i) : all(c, s.q)), 5));
   const write = (path, v) => {
     if (window.__NOSAVE?.(path, v)) throw { code: "unavailable", message: "fără net" };
   };
@@ -52,6 +68,12 @@
         window.__WRITES.push("update " + path);
         fire(c);
       },
+      delete: async () => {
+        write(path);
+        if (DB[c]) delete DB[c][i];
+        window.__WRITES.push("delete " + path);
+        fire(c);
+      },
       onSnapshot: (cb) => {
         subs.push({ c, i, cb });
         setTimeout(() => cb(one(c, i)), 10);
@@ -59,13 +81,19 @@
       },
     };
   };
-  const collection = (c) => ({
-    onSnapshot: (cb) => {
-      subs.push({ c, cb });
-      setTimeout(() => cb(all(c)), 10);
+  const collection = (c, q = {}) => ({
+    orderBy: (by, dir) => collection(c, { ...q, by, dir }),
+    limit: (n) => collection(c, { ...q, n }),
+    onSnapshot: (cb, no) => {
+      if (window.__NOREAD?.includes(c)) {
+        setTimeout(() => no?.({ code: "permission_denied", message: "nu ai voie" }), 10);
+        return () => {};
+      }
+      subs.push({ c, q, cb });
+      setTimeout(() => cb(all(c, q)), 10);
       return () => {};
     },
-    get: async () => all(c),
+    get: async () => all(c, q),
     add: async (v) => {
       const i = "x" + Object.keys(DB[c] || {}).length;
       await doc(c + "/" + i).set(v);
@@ -406,12 +434,60 @@
       };
     }
   };
-  const answer = (p, o) => {
+  /* acasă: ce e, care legi, răspunsul din chat, ce e de ținut minte. `ask` = ultimul mesaj al omului */
+  const homeAnswer = (p, o, ask) => {
+    const msg = p.slice(p.lastIndexOf("<mesaj>") + 7, p.lastIndexOf("</mesaj>")).trim();
+    if (p.startsWith("Ești la intrarea în Nous")) {
+      const fel = /−40%|Comandă/.test(msg)
+        ? "reclama-text"
+        : /frunza/i.test(msg)
+          ? "clip"
+          : /\?$/.test(msg)
+            ? "intrebare"
+            : o.images
+              ? "poza-produs"
+              : "postare";
+      return {
+        fel,
+        nume: { clip: "Frunza toamna", intrebare: "Întrebarea" }[fel] || "Rucsac de oraș",
+        ce: /clip|intrebare/.test(fel) || !/rucsac/i.test(msg) ? null : "rucsac de oraș",
+        cerere: null,
+        felul: fel === "clip" ? "educativ" : null,
+      };
+    }
+    if (/^Nous are \d+ (?:de )?legi din psihologie/.test(p))
+      return {
+        legi: /coș|livrare|preț|scurt|zis/.test(msg)
+          ? ["cost-ascuns", "frictiune", "lege-inventata"]
+          : [],
+        reguli: /doar azi|am voie/i.test(msg) ? ["r22", "r999"] : [],
+        material: /ai zis|mai scurt/.test(msg),
+      };
+    if (p.startsWith("Ești Nous:")) {
+      const ids = [...p.matchAll(/^<lege id="([^"]+)"/gm)].map((m) => m[1]);
+      if (/^- \[regula:r22\]/m.test(p))
+        return "Doar dacă oferta chiar se termină azi [regula:r22] [regula:r1].\n\nCât de sigur: e în lege.";
+      if (!ids.length)
+        return "Nous nu are nicio lege despre asta. Ca practică, întreabă trei clienți.\n\nCât de sigur: e doar o părere.";
+      return `Pleacă mai ales când suma crește la final [lege:${ids[0]}]. Livrarea apare târziu, iar omul se simte păcălit.\n\n- Scrie livrarea lângă preț${ids[1] ? ` [lege:${ids[1]}]` : ""}.\n- Arată **totalul** înainte de adresă.\n${/scrie|scurt|variant/i.test(ask) ? "\n[[[Rucsac de oraș, 20 de litri.\nLivrarea: [de completat: câți lei].]]]\n" : ""}\nCât de sigur: studiile sunt făcute pe magazine mari; la tine merită încercat.`;
+    }
+    if (p.startsWith("Omul îi spune lui Nous"))
+      return {
+        pe_scurt: "Pozele cu produsul în mână aduc mai multe întrebări decât cele pe fundal alb.",
+        segment: "reclame",
+        sigur: "semn",
+        de_ce: "Ai comparat postări deja publicate.",
+        contra: null,
+      };
+  };
+  const answer = (p, o, ask) => {
     const ad = p.includes("<material>") ? adAnswer(p, o) : undefined;
     if (ad !== undefined) return ad;
     /* un test poate pune el răspunsul: [ce scrie în cerere, ce răspunde Claude] */
     const said = (window.__SAY || []).find(([part]) => p.includes(part));
     if (said) return said[1];
+    const home = homeAnswer(p, o, ask);
+    if (home !== undefined) return home;
     if (p.includes("Fă-i HARTA")) {
       if (MODE === "mapfail" && !window.__resume) throw { code: "upstream_error", message: "x" };
       const nums = numbered(p),
@@ -678,6 +754,8 @@
       };
     }
     // clipurile scurte
+    if (p.startsWith("Mai jos e descrierea unui clip vertical"))
+      return { sentences: ["Știi de ce cade frunza?", "Pomul se pregătește de iarnă."] };
     if (p.startsWith("Completezi fișa"))
       return {
         F1_face0: o.images ? 1 : null,
@@ -721,11 +799,26 @@
       };
     return {};
   };
-  const call = async (p, o = {}, json) => {
+  const call = async (input, o = {}, json) => {
+    /* o cerere e un text sau o listă de replici care începe și se termină cu omul */
+    const turns = Array.isArray(input) ? input : [{ role: "user", content: input }],
+      p = turns.map((t) => t.content).join("\n\n"),
+      stopped = { code: "cancelled", message: "oprit" },
+      pause = (ms) =>
+        new Promise((yes, no) => {
+          o.signal?.addEventListener("abort", () => no(stopped), { once: true });
+          setTimeout(yes, ms);
+        });
+    if (
+      [turns[0], turns.at(-1)].some((t) => t?.role !== "user") ||
+      turns.some((t) => typeof t.content !== "string" || !t.content.trim())
+    )
+      throw { code: "invalid_request", message: "lista de replici nu e bună" };
+    if (o.signal?.aborted) throw stopped;
     window.__LIVE++;
     window.__MAXLIVE = Math.max(window.__MAXLIVE, window.__LIVE);
-    await wait(+Q.get("ms") || 30);
     try {
+      await pause(+Q.get("ms") || 30);
       window.__CALLS.push({
         json,
         head: p.slice(0, 60),
@@ -734,11 +827,18 @@
         bytes: new Blob([p]).size,
       });
       window.__PROMPTS.push(p);
+      window.__TURNS.push(turns);
       if (window.__LIMIT) throw { code: "rate_limited", message: "limită" };
       if (o.images && MODE === "noimg") throw { code: "images_unavailable", message: "nu" };
-      const r = (await window.__ANSWER?.(p)) ?? answer(p, o);
+      const r = (await window.__ANSWER?.(p)) ?? answer(p, o, turns.at(-1).content);
       if (json) return r;
       const v = typeof r === "string" ? { text: r, truncated: false } : r;
+      /* răspunsul din chat vine pe bucăți, ca să se vadă cum se scrie */
+      if (o.onText && p.startsWith("Ești Nous:"))
+        for (const k of [0.3, 0.6]) {
+          o.onText({ text: v.text.slice(0, v.text.length * k), delta: "" });
+          await pause(+Q.get("ms") || 30);
+        }
       if (o.onText) o.onText({ text: v.text, delta: v.text });
       return v;
     } finally {
@@ -772,6 +872,18 @@
     user: { canEdit: async () => MODE !== "viewer" },
     sample: MODE === "nosample" ? null : sample,
     assets,
+    /* vidIQ descrie clipul din prima; fiecare apel costă credite, deci se numără */
+    mcp:
+      MODE === "vidiq"
+        ? {
+            callTool: async (server, tool, args) => {
+              (window.__MCP ??= []).push([server, tool, args]);
+              return {
+                payload: "Un om stă lângă un pom și arată o frunză căzută pe pământ. ".repeat(6),
+              };
+            },
+          }
+        : null,
   };
   window.claude = { use: async (n) => has[n] ?? null };
   const real = window.fetch.bind(window);

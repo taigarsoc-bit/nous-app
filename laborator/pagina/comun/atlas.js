@@ -27,12 +27,15 @@ atlasFrom("nous_atlas.json")
     ATLAS = a;
     ATLAS.forEach((e) => atlasById.set(e.id, e));
     renderAtlas();
+    renderLaw();
     if (!S.running) renderResultBox();
+    renderHome();
   })
   .catch(() => {
     $("#atlasOut").innerHTML =
-      '<div class="empty">Atlasul nu s-a încărcat. Reîncarcă pagina.</div>';
-  });
+      '<div class="empty">Legile nu s-au încărcat. Reîncarcă pagina.</div>';
+  })
+  .finally(() => S.atlasReady());
 function atlasIndex() {
   return ATLAS.filter(
     (e) =>
@@ -44,12 +47,16 @@ function atlasIndex() {
     .map((e) => `${e.id} | ${e.title} | ${e.kicker} | ${stOf(e)[0]}`)
     .join("\n");
 }
+const studiesHtml = (e) =>
+  (e.protocols || []).length
+    ? `<div class="scroll"><table class="stack"><thead><tr><th>Studiul</th><th>Câți</th><th>Ce a ieșit</th><th>Statut</th></tr></thead><tbody>${e.protocols.map((p) => `<tr><td>${esc(p.cite)}</td><td>${esc(p.n)}</td><td>${esc(p.result)}</td><td><span class="${stStudy(p)[1]}">${esc(stStudy(p)[0])}</span></td></tr>`).join("")}</tbody></table></div>`
+    : "";
 function entryHtml(e, open) {
   const [t, c] = stOf(e);
   return `<details class="card" ${open ? "open" : ""}><summary><span style="flex:1">${esc(e.title)} <span class="small">· ${esc(e.kicker)}</span></span><span class="${c}">${esc(t)}</span></summary>
 <p>${esc(e.summary)}</p><p class="small"><b>Mecanismul:</b> ${esc(e.mechanism)}</p><p class="small"><b>Dovada:</b> ${esc(e.evidence)}</p>
 <p class="small"><b>Cum o recunoști:</b> ${esc(e.recognize)}</p><p class="small"><b>Folosire cinstită:</b> ${esc(e.design)}</p><p class="small"><b>Ce refuzi:</b> ${esc(e.refuse)}</p><p class="small"><b>Limite:</b> ${esc(e.limits)}</p>
-${(e.protocols || []).length ? `<div class="scroll"><table class="stack"><thead><tr><th>Studiul</th><th>Câți</th><th>Ce a ieșit</th><th>Statut</th></tr></thead><tbody>${e.protocols.map((p) => `<tr><td>${esc(p.cite)}</td><td>${esc(p.n)}</td><td>${esc(p.result)}</td><td><span class="${stStudy(p)[1]}">${esc(stStudy(p)[0])}</span></td></tr>`).join("")}</tbody></table></div>` : ""}</details>`;
+${studiesHtml(e)}</details>`;
 }
 function renderAtlas() {
   if (!ATLAS.length) return;
@@ -60,11 +67,35 @@ function renderAtlas() {
       (!d || e.domain === d) &&
       (!q || foldA([e.title, e.kicker, e.summary, (e.tags || []).join(" ")].join(" ")).includes(q)),
   );
-  $("#aCount").textContent = `${L.length} din ${ATLAS.length} intrări`;
+  $("#aCount").textContent = `${L.length} din ${ATLAS.length} ${de(ATLAS.length)}legi`;
   $("#atlasOut").innerHTML =
     L.slice(0, 60)
       .map((e) => entryHtml(e, false))
       .join("") + (L.length > 60 ? '<p class="small">Arăt primele 60. Caută mai precis.</p>' : "");
+}
+/* O singură lege, deschisă dintr-un link din chat, din fișă sau din undă. Lista rămâne dedesubt, ascunsă. */
+function renderLaw() {
+  const one = $("#atlasOne"),
+    e = S.law ? atlasById.get(S.law) : null,
+    show = !!S.law && ATLAS.length > 0;
+  for (const id of ["#atlasHead", "#atlasFind", "#aCount", "#atlasOut"]) $(id).hidden = show;
+  one.innerHTML = show
+    ? `<p class="back"><a href="#acasa">Înapoi acasă</a><a href="#atlas">Toate legile</a></p>${e ? lawPage(e) : '<div class="empty">Legea asta nu mai e în Nous.</div>'}`
+    : "";
+}
+/* întâi ce spune și ce faci cu ea, apoi dovada, pentru cine vrea s-o verifice */
+function lawPage(e) {
+  const near = (Array.isArray(e.related) ? e.related : [])
+      .map((id) => atlasById.get(id))
+      .filter(Boolean)
+      .slice(0, 6),
+    part = (title, text) => (text ? `<h3>${title}</h3><p>${esc(text)}</p>` : "");
+  return `<article class="card law1"><h2>${esc(e.title)}</h2><p class="small">${esc(e.kicker)}</p><p><span class="${stOf(e)[1]}">${esc(hStWord(e.st))}</span></p><p class="say">${esc(e.summary)}</p>
+${part("Cum o folosești cinstit", e.design)}${part("Ce nu faci cu ea", e.refuse)}${part("Până unde ține", e.limits)}
+<div class="row cx"><button type="button" class="acc" data-h-ask="${esc(`Cum folosesc legea „${e.title}” la ce fac eu?`)}">Întreabă-mă despre ea</button></div>
+<details><summary>Dovada și studiile</summary><p>${esc(e.evidence)}</p>${studiesHtml(e)}</details>
+<details><summary>De ce merge și cum o recunoști</summary><p>${esc(e.mechanism)}</p><p>${esc(e.recognize)}</p></details></article>
+${near.length ? `<h3>Legi apropiate</h3><ul class="near">${near.map((x) => `<li><a href="#lege-${esc(x.id)}">${esc(x.title)}</a></li>`).join("")}</ul>` : ""}`;
 }
 $("#aQ").addEventListener("input", renderAtlas);
 $("#aD").addEventListener("change", renderAtlas);

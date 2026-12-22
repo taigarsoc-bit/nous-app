@@ -1275,7 +1275,7 @@ async function rerunFilm(src, mode) {
         if (!began())
           throw {
             back: true,
-            message: `Claude n-a răspuns la niciun pas (${ctx.rl ? "ai atins limita de folosire; încearcă mai târziu" : "legătura cu el nu merge acum"}), deci a rămas analiza dinainte.`,
+            message: `Claude n-a răspuns la niciun pas (${ctx.rl === "cancelled" ? "ai oprit-o tu" : ctx.rl ? "ai atins limita de folosire; încearcă mai târziu" : "legătura cu el nu merge acum"}), deci a rămas analiza dinainte.`,
           };
         for (const k of RUN_F) {
           const x = A.state[k];
@@ -1386,6 +1386,7 @@ document.addEventListener("click", async (e) => {
     S.flash = null;
     S.oldDoc = null;
     if (location.hash !== "#analiza") location.hash = "#analiza";
+    route();
     renderResultBox();
     toTop();
     return;

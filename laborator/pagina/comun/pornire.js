@@ -1,6 +1,16 @@
 /* ---------- capabilities ---------- */
 /* claude.ai pune pagina într-un document fără limbă, iar cititoarele de ecran trebuie s-o știe */
 document.documentElement.lang = "ro";
+/* „Oprește” taie și cererea deja plecată la Claude: filtrul în lucru primește semnalul lui S.halt la fiecare întrebare. */
+S.halt = null;
+function withHalt(sample) {
+  if (!sample) return null;
+  const add = (o) => (S.halt && !o?.signal ? { ...o, signal: S.halt.signal } : o);
+  return Object.assign((input, o) => sample(input, add(o)), {
+    json: (input, o) => sample.json(input, add(o)),
+    limits: () => sample.limits(),
+  });
+}
 async function boot() {
   renderPersonas();
   route();
@@ -17,7 +27,7 @@ async function boot() {
       (n) => window.claude?.use?.(n).catch(() => null) ?? Promise.resolve(null),
     ),
   );
-  Object.assign(S, { db, sample, assets, user });
+  Object.assign(S, { db, sample: withHalt(sample), assets, user });
   if (sample)
     sample
       .limits()
@@ -41,12 +51,13 @@ async function boot() {
     setFara();
     renderResultBox();
   }
+  hStart();
   if (!db) {
     clearTimeout(tm);
     showDb(
-      window.claude
-        ? "Baza de date nu e disponibilă în această vizualizare: istoricul, bucla și salvarea nu merg. Regulile din script merg oricum."
-        : "Aici, în afara claude.ai, merg regulile numărate din text și atlasul. Claude, cei 100 de spectatori, istoricul și salvarea merg doar în varianta din claude.ai.",
+      sample
+        ? "Baza de date nu e disponibilă aici: poți întreba și verifica orice, dar nimic nu se păstrează după ce închizi pagina."
+        : "Aici caut în legi și număr regulile din text. Răspunsurile lui Claude, pozele și salvarea merg pe claude.ai.",
     );
     $("#hist").innerHTML = '<div class="empty">Fără baza de date nu se vede istoricul.</div>';
     return;
@@ -79,14 +90,17 @@ async function boot() {
   sub("films", "films", () => {
     renderFilms();
     renderResultBox();
+    renderHome();
   });
   /* o bază mai veche poate să nu aibă încă locul pentru reclame: atunci spun asta doar la ele, nu peste tot */
   db.collection("ads").onSnapshot(
     (s) => {
       S.ads = s.docs.map((d) => ({ id: d.id, ...d.data() }));
       S.adsErr = null;
+      S.loaded.ads = true;
       renderAds();
       renderResultBox();
+      renderHome();
     },
     (e) => {
       S.adsErr = e?.message || e?.code || "baza nu răspunde";
@@ -198,16 +212,33 @@ function setFara() {
   route();
 }
 if (!window.claude) setTimeout(setFara, 0);
+const VIEWS = "acasa analiza istoric spectatori bucla atlas auto invatat mai-multe".split(" ");
+const VIEWS_FARA = ["acasa", "analiza", "atlas", "invatat"];
+/* părțile de la „Mai multe”: când ești în una, butonul ei e cel aprins */
+const VIEWS_MORE = ["analiza", "spectatori", "bucla", "auto"];
+const scrolled = {};
+let viewNow = "";
+/* #lege-… deschide o singură lege, la „Ce știe” */
 function route() {
-  const h0 = (location.hash || "#analiza").slice(1);
-  const h = FARA() && h0 !== "atlas" ? "analiza" : h0;
-  const v = ["analiza", "istoric", "spectatori", "bucla", "atlas", "auto"].includes(h)
-    ? h
-    : "analiza";
+  const h = location.hash.slice(1),
+    law = /^lege-([a-z0-9-]+)$/.exec(h)?.[1] || "",
+    want = law ? "atlas" : h,
+    v = (FARA() ? VIEWS_FARA : VIEWS).includes(want) ? want : "acasa",
+    key = law ? h : v;
+  if (key !== viewNow) scrolled[viewNow] = scrollY;
+  S.law = law;
   document.querySelectorAll("[data-view]").forEach((s) => (s.hidden = s.id !== "v-" + v));
+  const tab = VIEWS_MORE.includes(v) && !FARA() ? "mai-multe" : v;
   document.querySelectorAll("#tabs a").forEach((a) => {
     a.removeAttribute("aria-current");
-    if (a.getAttribute("href") === "#" + v) a.setAttribute("aria-current", "page");
+    if (a.getAttribute("href") === "#" + tab) a.setAttribute("aria-current", "page");
   });
+  renderLaw();
+  if (v === "istoric") hHistory();
+  if (key === viewNow) return;
+  /* înapoi acasă sau la o listă, ajungi unde rămăseseși; în rest, sus */
+  const back = ["acasa", "istoric", "atlas"].includes(key) ? scrolled[key] || 0 : 0;
+  if (viewNow) scrollTo({ top: back, behavior: "instant" });
+  viewNow = key;
 }
 addEventListener("hashchange", route);

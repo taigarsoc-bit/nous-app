@@ -27,6 +27,7 @@ rata credit dobanda dobanzi
 vedeta celebru influencer creator
 sunet muzica subtitrare
 buton cerere indemn
+cos checkout plata
 culoare culori rosu
 eco ecologic sustenabil biodegradabil
 pret cost tarif

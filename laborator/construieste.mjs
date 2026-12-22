@@ -73,15 +73,18 @@ export const atlasJson = (entries) =>
   `[\n${entries.map((entry) => JSON.stringify(entry)).join(",\n")}\n]\n`;
 
 // ---------- pagina, din bucăți ----------
-// Un nume cu @ în față e un fișier din afara paginii, folosit și de uneltele din repo; în pagină intră fără „export”.
-const piece = (name) =>
+// Un nume cu @ în față e un fișier din afara paginii, folosit și de uneltele din repo; în pagină intră fără „export” și
+// fără „import”: ce îi trebuie vine dintr-o bucată pusă înaintea lui în ordine.json.
+export const piece = (name) =>
   name.startsWith("@")
-    ? fs.readFileSync(at(name.slice(1)), "utf8").replace(/^export /gm, "")
+    ? fs.readFileSync(at(name.slice(1)), "utf8").replace(/^(?:export |import .*;\n)/gm, "")
     : fs.readFileSync(at("laborator/pagina", name), "utf8");
 // Bucățile de formular ale fiecărui segment stau în dosarul lui: <!-- bucata: reclame/formular.html -->
 const withPieces = (html) =>
   html.replace(/^[ \t]*<!-- bucata: (\S+) -->\n/gm, (_, name) => piece(name));
-export const pieces = () => JSON.parse(piece("ordine.json")).js;
+const order = () => JSON.parse(piece("ordine.json"));
+export const pieces = () => order().js;
+const pageStyle = () => order().css.map(piece).join("");
 export const pageScript = () =>
   pieces()
     .map((name) => `/* ===== ${name} ===== */\n${piece(name)}`)
@@ -89,7 +92,7 @@ export const pageScript = () =>
 
 export const pageSource = () =>
   `${piece("comun/cap.html")}<style>
-${piece("comun/stil.css")}</style>
+${pageStyle()}</style>
 ${withPieces(piece("comun/corp.html"))}<script>
 {
 ${pageScript()}}
@@ -99,9 +102,12 @@ ${piece("comun/dupa.html")}`;
 // Funcțiile și regulile din bucățile care doar citesc text, fără browser. Bucățile cu ecranul nu se pot încărca așa.
 const READERS = [
   "@unelte/cifre.mjs",
+  "@unelte/simplu.mjs",
+  "@unelte/cuvinte.mjs",
   "comun/baza.js",
   "comun/invatat.js",
   "clipuri/text.js",
+  "clipuri/pasi.js",
   "filme/text.js",
   "filme/pasi.js",
   "reclame/text.js",
@@ -110,6 +116,7 @@ const READERS = [
   "reclame/cifre.js",
   "reclame/intrebari.js",
   "reclame/pasi.js",
+  "acasa/text.js",
 ];
 export const fromPage = (names, files = READERS) =>
   new Function(`${files.map(piece).join("\n")}\nreturn {${names.join(",")}};`)();
@@ -199,7 +206,7 @@ ${table(R_META)}`;
 export function lessonsJson() {
   const date = citeste();
   const lines = deFolosit(date, null).map((nota) => {
-    const { titlu, tema, sens, la, cand, stare, dovada } = nota;
+    const { titlu, tema, sens, la, cand, stare, dovada, segment, data, text } = nota;
     return JSON.stringify({
       titlu,
       tema,
@@ -209,6 +216,10 @@ export function lessonsJson() {
       cand: cand || undefined,
       stare,
       dovada,
+      /* cui îi aparține și povestea ei pe scurt: pagina arată de la cine vine, iar chatul o poate citi */
+      segment,
+      data,
+      text: text ? text.slice(0, 500) : undefined,
     });
   });
   return `[\n${lines.join(",\n")}\n]\n`;

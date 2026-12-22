@@ -63,14 +63,40 @@ claude-header {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 10px max(5vw, 16px);
+  /* la fel de lat ca restul paginii */
+  padding: 10px max(5vw, 16px, (100% - 1240px) / 2);
   background: var(--sf);
   border-bottom: 1px solid var(--line);
   --claude-font-family: Geist, system-ui, sans-serif;
 }
-claude-header b {
-  font-weight: 600;
+claude-header h1 {
   flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.3;
+}
+/* aceleași bare ca în unda de sub căsuță */
+.mark {
+  flex: none;
+  width: 26px;
+  height: 20px;
+  stroke: var(--acc);
+  stroke-width: 3;
+  stroke-linecap: round;
+  overflow: visible;
+}
+.mark path {
+  transform: scaleY(0.86);
+  transform-origin: center;
+}
+.nav {
+  padding-block: 8px 0;
+}
+.main {
+  padding-top: 8px;
 }
 h1 {
   font-size: clamp(32px, 5vw, 48px);
@@ -94,29 +120,14 @@ p {
   margin: 0.4em 0;
   max-width: 72ch;
 }
-.lead {
-  font-size: 17px;
-  color: var(--ink2);
+a {
+  color: var(--accink);
+  text-underline-offset: 3px;
 }
 .small,
 .meta {
   font-size: 13px;
   color: var(--ink3);
-}
-.hero {
-  background: var(--sf);
-  border-bottom: 1px solid var(--line);
-}
-.grid2 {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
-  gap: 28px;
-  align-items: center;
-}
-@media (max-width: 820px) {
-  .grid2 {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 .chart {
   width: 100%;
@@ -141,6 +152,12 @@ p {
   min-height: 44px;
   display: flex;
   align-items: center;
+}
+.tabs a.nx {
+  display: none;
+}
+[data-fara] .tabs a.nx {
+  display: flex;
 }
 .tabs a[aria-current="page"] {
   background: var(--ink);
@@ -323,17 +340,26 @@ details#newBox > summary {
   font-size: 20px;
 }
 @media (max-width: 600px) {
+  /* cele cinci părți încap pe un rând de telefon, fără să dai la o parte */
+  .nav {
+    padding: 4px 6px 0;
+  }
+  .tabs {
+    gap: 0;
+    justify-content: space-between;
+    padding-block: 4px;
+  }
+  .tabs a {
+    padding: 0 5px;
+    font-size: 13px;
+    border-color: transparent;
+    background: none;
+  }
+  .tabs a[aria-current="page"] {
+    padding: 0 9px;
+  }
   .chart {
     height: 150px;
-  }
-  h1 {
-    font-size: 30px;
-  }
-  .hero .lead {
-    font-size: 15px;
-  }
-  #heroNote {
-    display: none;
   }
   .big3 b {
     font-size: 26px;
@@ -517,9 +543,6 @@ details[open] > summary::before {
 }
 [data-fara] .cx {
   display: none !important;
-}
-[data-fara] .grid2 {
-  grid-template-columns: minmax(0, 1fr);
 }
 .clip {
   display: grid;

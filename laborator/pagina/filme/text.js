@@ -1033,194 +1033,251 @@ const YT = "YouTube Help (support.google.com/youtube), citit pe 22 dec. 2026";
 const Y_META = {
   y1: {
     name: "Începe direct, cu subiectul",
+    bad: "Începe cu o introducere, nu cu subiectul",
     ev: "practică",
     src:
       "practica documentaristilor și a creatorilor. YouTube numără separat câți au rămas după primele 30 de secunde („Intro”, " +
       YT +
       ").",
     why: "Primele secunde sunt cele mai scumpe: un salut, o siglă sau „azi vă povestesc” îl lasă pe om să plece.",
+    fix: "Taie salutul și prezentarea. Intră direct în întâmplare sau în întrebare.",
   },
   y2: {
     name: "Deschiderea e scurtă (până la primul capitol, cel mult 75 de secunde)",
+    bad: "Deschiderea e prea lungă",
     ev: "practică",
     src: "practică; pragul de 75 de secunde e o regulă de mână.",
     why: "Deschiderea trebuie doar să pună întrebarea și să pornească filmul.",
+    fix: "Scurteaz-o la cel mult 75 de secunde: întrebarea, apoi primul capitol.",
   },
   y3: {
     name: "Are capitole, niciunul peste 4 minute",
+    bad: "Lipsesc capitolele sau unul e prea lung",
     ev: "regulă de platformă",
     src:
       YT +
       ", „Tips for video descriptions”: „Use video chapters to help viewers skip to important parts of longer videos.” La „Video Chapters”: primul la 00:00, cel puțin trei, fiecare de cel puțin 10 secunde. Pragul de 4 minute e o regulă de mână.",
     why: "Capitolele arată unde ești în poveste și te obligă să ai un motiv nou la fiecare câteva minute.",
+    fix: "Împarte filmul în cel puțin trei capitole, niciunul peste 4 minute.",
   },
   y4: {
     name: "Ușor de urmărit cu urechea (propoziții scurte, fără grămezi de cifre)",
+    bad: "E greu de urmărit cu urechea",
     ev: "doar orientativ",
     src: "Cowan, 2001: memoria de lucru ține cam 4 bucăți deodată. Media de 20 de cuvinte vine din ghidul Comisiei Europene „How to write clearly”. Reguli de mână, nu legi.",
     why: "Cine ascultă nu poate da înapoi să recitească; mai multe date și cifre la rând se pierd toate.",
+    fix: "Împarte propozițiile lungi în două și nu pune multe cifre la rând.",
   },
   y5: {
     name: "Fără ticuri verbale",
+    bad: "Aceeași legătură se aude de prea multe ori",
     ev: "practică",
     src: "practica editorilor; nemăsurat",
     why: "Aceeași legătură spusă de multe ori se aude ca un defect și face capitolele să semene între ele.",
+    fix: "Taie legăturile care se repetă. Cele mai multe nu lipsesc nimănui.",
   },
   y6: {
     name: "Fără suspans gol și fără „nu e X, e Y” în lanț",
+    bad: "Are suspans gol sau „nu e X, e Y” în lanț",
     ev: "practică",
     src: "practica editorilor; nemăsurat",
     why: "„Și asta nu e tot” promite fără să spună nimic, iar „nu e X, e Y” repetat sună a text făcut de o mașină.",
+    fix: "Spune direct ce urmează, în loc de „și asta nu e tot”.",
   },
   y7: {
     name: "Ritmul se schimbă (nu toate propozițiile sunt la fel)",
+    bad: "Propozițiile sunt toate la fel",
     ev: "practică",
     src: "practica editorilor; nemăsurat",
     why: "Un șir lung de propoziții de câteva cuvinte obosește la fel ca un șir de fraze lungi.",
+    fix: "Pune din când în când o propoziție scurtă lângă una mai lungă.",
   },
   y8: {
     name: "Fără semne de final înainte de capăt",
+    bad: "Sună a final înainte de capăt",
     ev: "practică",
     src: "practica creatorilor; nemăsurat",
     why: "O frază care sună a sfârșit îi spune omului că a primit tot.",
+    fix: "Scoate fraza care sună a încheiere sau mut-o la sfârșit.",
   },
   y9: {
     name: "Cererile de abonare stau la locul lor",
+    bad: "Cererea de abonare vine unde nu trebuie",
     ev: "practică",
     src:
       YT +
       ", „Spam Policy”: „It’s okay to ask viewers to like, comment, or subscribe”, dar nu în schimbul unor premii. Locul și numărul lor sunt practică.",
     why: "O cerere în primul minut întrerupe exact când omul se hotărăște dacă rămâne.",
+    fix: "Las-o o singură dată, după ce ai dat ceva bun, nu în primul minut.",
   },
   y10: {
     name: "Titlul se citește dintr-o privire",
+    bad: "Titlul nu se citește dintr-o privire",
     ev: "regulă de platformă",
     src:
       YT +
       ", „Thumbnail & title tips”: „Viewers may only see part of your title. So aim to keep it short and put the most important words near the beginning… Limit ALL CAPS and emoji.” Pragul de 70 de caractere e o regulă de mână.",
     why: "Pe telefon se vede doar începutul titlului.",
+    fix: "Scurtează-l sub 70 de caractere și pune întâi cuvântul important.",
   },
   y11: {
     name: "Cuvântul căutat e în titlu și în primul minut",
+    bad: "Cuvântul căutat lipsește din titlu sau din primul minut",
     ev: "regulă de platformă",
     src:
       YT +
       ", „Tips for video descriptions”: „Identify 1-2 main words that describe your video and feature them prominently in both your description and title.” Primul minut e practică.",
     why: "Cine a căutat vrea să vadă și să audă repede că a nimerit bine.",
+    fix: "Pune-l în titlu și spune-l în primul minut.",
   },
   y12: {
     name: "O întrebare mare, pusă în primul minut",
+    bad: "Nu are o întrebare mare la început",
     ev: "practică",
     src: "practica documentarelor. În atlasul Nous: că ții minte mai bine ce a rămas neterminat (Zeigarnik) n-a ținut la replicare; că omul reia ce i-a fost întrerupt (Ovsiankina) a ținut, dar la sarcini, nu la filme.",
     why: "O singură întrebare, la care omul vrea răspunsul, leagă toate capitolele între ele.",
+    fix: "Pune în primul minut o singură întrebare, la care răspunzi spre final.",
   },
   y13: {
     name: "Răspunsul întreg vine târziu (după 60% din film)",
+    bad: "Răspunsul întreg vine prea devreme",
     ev: "practică",
     src: "practică; pragul de 60% e o regulă de mână.",
     why: "După răspuns, omul nu mai are de ce să stea.",
+    fix: "Mută răspunsul în ultima parte a filmului și lasă până acolo doar indicii.",
   },
   y14: {
     name: "Capitolele se termină cu ceva deschis sau cu o urmare",
+    bad: "Prea multe capitole doar se închid",
     ev: "practică",
     src: "practică; se cere la trei sferturi dintre capitole, fără ultimul.",
     why: "Un capitol care doar se închide e un loc bun de plecat.",
+    fix: "Lasă la capătul fiecărui capitol o întrebare sau o urmare.",
   },
   y15: {
     name: "Ce pui la început e plătit mai târziu",
+    bad: "Ceva pus la început e uitat pe drum",
     ev: "practică",
     src: "practica scenariștilor; nemăsurat",
     why: "Un detaliu care se întoarce îl răsplătește pe cel care a fost atent; unul uitat pare o promisiune ruptă.",
+    fix: "Întoarce-te la el mai târziu sau scoate-l de la început.",
   },
   y16: {
     name: "În fiecare capitol: un om și ceva concret",
+    bad: "Unele capitole nu au un om sau un lucru anume",
     ev: "studiu",
     src: "Sadoski, Goetz și Rodriguez, 2000: pasajele concrete s-au înțeles, au interesat și s-au ținut minte mai bine. Small, Loewenstein și Slovic, 2007: oamenii au dat mai mulți bani pentru o fată anume decât pentru o statistică; la o refacere mare, din 2024, diferența n-a mai apărut, deci partea cu omul e nesigură. Se cere la trei sferturi dintre capitole.",
     why: "Un om, un obiect sau un citat se țin minte mai ușor decât o explicație generală.",
+    fix: "Pune în fiecare capitol un om, un obiect sau un citat anume.",
   },
   y17: {
     name: "Omul află repede ce-l privește pe el (primele 2 minute)",
+    bad: "Omul nu află la timp ce-l privește pe el",
     ev: "practică",
     src: "practică; pragul de 2 minute e o regulă de mână.",
     why: "„O să plătești și tu” îl aduce pe om în poveste; „o sumă uriașă” nu.",
+    fix: "Spune în primele 2 minute ce înseamnă povestea pentru cel care se uită.",
   },
   y18: {
     name: "Fără umplutură (cel mult 5% de tăiat)",
+    bad: "Are umplutură",
     ev: "practică",
     src:
       "practica editorilor. Sundararajan și Adesope, 2020: detaliile atrăgătoare, dar fără legătură, au scăzut ce s-a învățat. YouTube numește „dips” locurile unde oamenii sar sau pleacă (" +
       YT +
       ").",
     why: "Fiecare bucată care nu duce povestea mai departe e un motiv de plecare.",
+    fix: "Taie bucățile care nu duc povestea mai departe.",
   },
   y19: {
     name: "Întrebările de ghicit sunt cinstite",
+    bad: "O întrebare de ghicit nu e cinstită",
     ev: "practică",
     src: "practică",
     why: "Dacă răspunsul nu era printre variante, omul se simte păcălit.",
+    fix: "Pune răspunsul adevărat printre variante.",
   },
   y20: {
     name: "Primele 30 de secunde țin promisiunea titlului și a copertei",
+    bad: "Primele 30 de secunde nu țin promisiunea titlului",
     ev: "regulă de platformă",
     src:
       YT +
       ", „Measure key moments for audience retention”: rămân mai mulți la început când „the content in the first 30 seconds matched the viewer’s expectation of the video’s thumbnail and title”.",
     why: "Omul a apăsat pentru ce scria pe copertă; dacă nu-l găsește repede, pleacă.",
+    fix: "Arată în primele 30 de secunde lucrul din titlu și de pe copertă.",
   },
   y21: {
     name: "Titlul și începutul promit doar ce dă filmul",
+    bad: "Titlul sau începutul promit mai mult decât dă filmul",
     ev: "regulă de platformă",
     src:
       YT +
       ", „Thumbnail & title tips”: „Be accurate… If not, viewers may stop watching, which can impact discoverability.” „Spam Policy”: titlul care nu dă ce promite e oprit.",
     why: "Un titlu mai mare decât filmul aduce clickuri și pierde oamenii, iar YouTube se uită la amândouă.",
+    fix: "Promite doar ce chiar arăți în film.",
   },
   y22: {
     name: "Cuvinte pe înțelesul oricui",
+    bad: "Are un cuvânt pe care nu-l știe oricine",
     ev: "studiu",
     src: G_META.g5.src,
     why: G_META.g5.why,
+    fix: G_META.g5.fix,
   },
   y23: {
     name: "Sursele se aud",
+    bad: "Nu se aude de unde știi",
     ev: "practică",
     src: "practica documentariștilor",
     why: "„Povestește X” e cinstit și sună mai viu; un lucru spus ca sigur și greșit strică tot filmul.",
+    fix: "Spune sursa cu voce, chiar lângă faptul important.",
   },
   y24: {
     name: "Afirmațiile riscante au temei",
+    bad: "O afirmație riscantă e spusă ca sigură, fără temei",
     ev: "regulă de platformă",
     src:
       YT +
       ", „Misinformation policies”, „Medical misinformation policy” și „Spam Policy” (câștiguri rapide promise).",
     why: "YouTube poate scoate filmele care dezinformează despre sănătate sau alegeri ori promit câștiguri.",
+    fix: G_META.g11.fix,
+    stop: true,
   },
   y25: {
     name: "Pericolul vine cu o ieșire",
+    bad: "Sperie fără să spună ce poate face omul",
     ev: "studiu",
     src: G_META.g12.src,
     why: G_META.g12.why,
+    fix: G_META.g12.fix,
   },
   y26: {
     name: "Mitul corectat se încheie cu adevărul",
+    bad: "Mitul rămâne în minte mai tare decât adevărul",
     ev: "studiu",
     src: G_META.g13.src,
     why: G_META.g13.why,
+    fix: G_META.g13.fix,
   },
   y27: {
     name: "Finalul lasă un gând și duce la alt film",
+    bad: "Finalul nu lasă un gând și nu duce la alt film",
     ev: "practică",
     src:
       "practică. " +
       YT +
       ", „Add end screens to videos”: ecranul de final se pune pe ultimele 5–20 de secunde.",
     why: "Cine a ajuns la capăt e gata să mai vadă unul; dacă nu-i spui care, pleacă.",
+    fix: "Încheie cu un gând și spune ce film urmează.",
   },
   y28: {
     name: "Faptele căutate pe internet nu sunt contrazise",
+    bad: "Un fapt e contrazis de o sursă găsită pe internet",
     ev: "practică",
     src: "căutarea făcută de Claude la analiza asta; linkurile sunt la „Faptele de verificat”.",
     why: "O greșeală găsită de un comentator strică încrederea în tot filmul.",
+    fix: "Deschide linkul, corectează faptul sau scoate-l.",
   },
 };
 

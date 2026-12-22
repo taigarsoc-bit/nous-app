@@ -9,10 +9,8 @@ function drawTimeline() {
       (c) => c.day && c.kind !== "promo" && !(c.kind === "stire" && c.source !== "app") && !c.draft,
     )
     .sort((a, b) => (a.day || "").localeCompare(b.day || ""));
-  if (!list.length) {
-    svg.innerHTML = `<text x="${W / 2}" y="${H / 2}" text-anchor="middle" fill="var(--ink3)" font-size="14">Istoricul apare aici după încărcare</text>`;
-    return;
-  }
+  $("#graph").hidden = !list.length;
+  if (!list.length) return;
   const L = (c) => c.real?.d7 || c.real?.latest || c.real?.h48;
   const pl = 48,
     pr = 10,

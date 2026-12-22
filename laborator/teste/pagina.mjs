@@ -5,6 +5,7 @@ import fs from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { outputs } from "../construieste.mjs";
+import { homeCases } from "./pagina-acasa.mjs";
 import { adCases } from "./pagina-reclame.mjs";
 
 // Playwright poate fi instalat global, nu în proiect; de aceea îl caută ca un modul vechi.
@@ -53,7 +54,8 @@ async function main() {
           : route.fulfill({ contentType: "application/json", body: atlas });
       return route.fulfill({ status: 404, body: "" });
     });
-    await tab.goto(`http://laborator.test/${query}`);
+    // Pagina pornește acasă; cazurile vechi lucrează cu formularul „Pas cu pas”, deci merg direct la el.
+    await tab.goto(`http://laborator.test/${query}${query.includes("#") ? "" : "#analiza"}`);
     await tab.waitForTimeout(600);
     return tab;
   };
@@ -741,8 +743,10 @@ async function main() {
     assert.equal(await tab.getAttribute("nav a", "href"), "../?view=lab");
     // Se văd doar părțile care merg aici.
     assert.deepEqual(await tab.locator("#tabs a:visible").allInnerTexts(), [
-      "Analizează",
-      "Atlasul Nous",
+      "Acasă",
+      "Ce știe",
+      "Ce a învățat",
+      "Pas cu pas",
     ]);
     for (const id of ["#timeline", "#nDay", "#nLinks"]) assert.ok(!(await tab.isVisible(id)), id);
     for (const [kind, title, text] of [
@@ -759,12 +763,12 @@ async function main() {
       assert.ok(await fits(tab), `${kind}: pagina e mai lată decât ecranul`);
     }
     await tab.click("#tabs a[href='#atlas']");
-    assert.match(await tab.innerText("#aCount"), /din \d{3} intrări/);
+    assert.match(await tab.innerText("#aCount"), /din \d{3} de legi/);
     await done(tab);
   });
   check("la /laborator, fără bară la sfârșit, atlasul tot se încarcă", async () => {
     const tab = await open("laborator#atlas", false);
-    assert.match(await tab.innerText("#aCount"), /din \d{3} intrări/);
+    assert.match(await tab.innerText("#aCount"), /din \d{3} de legi/);
     await done(tab);
   });
   check("o ciornă primește singură data de azi; un clip postat, nu", async () => {
@@ -815,6 +819,7 @@ async function main() {
   });
 
   adCases({ check, open, idle, done, again, failed, analyse, clip });
+  homeCases({ check, open, done, film });
 
   // Trei pagini deodată, ca să nu dureze mult și nici să încarce mașina.
   const only = process.argv[2];
