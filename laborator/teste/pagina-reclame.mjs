@@ -845,7 +845,7 @@ export function adCases({ check, open, idle, done, again, failed, analyse, clip 
     for (const id of ["claims", "psych", "panel", "learn", "test", "nums"])
       assert.doesNotMatch(await tab.innerText(`#sec-${id}`), ADS, id);
     assert.match(await tab.innerText("#sec-panel"), /ar face ce vrei/);
-    assert.match(seen, /a ales, clar, varianta din care am făcut-o pe asta/);
+    assert.match(seen, /Am făcut-o din varianta pe care a ales-o clar un om închipuit de AI\./);
     // Ce n-a scris autorul nu trece: „40 de vecini”.
     assert.equal(await tab.locator("#sec-rewrite .piece").count(), 2);
     assert.match(await tab.textContent("#sec-rewrite"), /Respinsă: aducea cifra 40/);

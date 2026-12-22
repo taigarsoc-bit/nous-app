@@ -455,10 +455,20 @@ const adLawLines = (A) => {
 const R_RISKY = /^(?:rezultat|sanatate|comparatie|parerea altora|mediu)/;
 /* „Instructorul intră în apă cu tine” ține de siguranță, dar spune ce face autorul, nu ce efect promite: e tocmai faptul
    care scoate frica, deci rămâne. O vindecare promisă nu rămâne. */
+/* „recuperare date” e numele unui serviciu, nu un rezultat promis: scos din text, autorul ar pierde ce vinde */
+const adService = (c) => {
+  const said = adFlat(c.ce);
+  return (
+    /^ [a-z]+(?:are|ere|ire|aj|[ct]i[ei])(?: (?:de |si )?[a-z]+){0,3} $/.test(said) &&
+    !/garant|rapid|sigur|definitiv|complet|perfect|ieftin|profesion|calitat|orice/.test(said) &&
+    !rFind(said, R_HEALTH).length
+  );
+};
 const adRisky = (c) => {
   const fel = foldA(c.fel);
   return (
     R_RISKY.test(fel) &&
+    !adService(c) &&
     (!fel.startsWith("sanatate") || !!c.say || rFind(adFlat(c.ce), R_HEALTH).length > 0)
   );
 };
