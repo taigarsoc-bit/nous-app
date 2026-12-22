@@ -1,6 +1,8 @@
 /* ---------- analysis run ---------- */
 const stepTxt = { run: "lucrează…", ok: "gata", err: "n-a mers", skip: "sărit", wait: "așteaptă" };
+/* pașii se văd la rezultat, iar pagina de acasă îi spune într-un singur rând (S.onStep) */
 function setStep(id, st, txt) {
+  S.onStep?.(id, st, txt);
   const li = $("#st-" + id);
   if (!li) return;
   li.dataset.s = st;
@@ -26,6 +28,9 @@ const errMsg = (e) =>
     rate_limited: "ai atins limita de folosire a lui Claude; reia mai târziu",
     invalid_json: "răspunsul n-a avut forma cerută",
     not_granted: "n-ai permis paginii să-l folosească pe Claude",
+    sampling_disabled: "Claude nu e disponibil pentru contul tău acum",
+    session_expired: "ai fost deconectat de la claude.ai; reîncarcă pagina",
+    cancelled: "ai oprit-o tu",
     image_rejected: "Claude n-a primit imaginile",
     images_unavailable: "aici Claude nu poate primi imagini",
     prompt_too_large: "cererea a fost prea mare",
@@ -93,14 +98,14 @@ async function askJSON(prompt, opts) {
     throw err;
   }
 }
-/* o limită atinsă oprește restul cererilor din această rulare; pașii rămași se pot relua mai târziu */
+/* o limită atinsă sau „Oprește” taie restul cererilor din această rulare; pașii rămași se pot relua mai târziu */
 const rlStop = (ctx, k) => {
   if (!ctx.rl) return false;
-  ctx.st(k, "err", "n-a pornit: ai atins limita de folosire a lui Claude; reia mai târziu");
+  ctx.st(k, "err", `n-a pornit: ${errMsg({ code: ctx.rl })}`);
   return true;
 };
 const rlMark = (ctx, err) => {
-  if (err?.code === "rate_limited") ctx.rl = true;
+  if (err?.code === "rate_limited" || err?.code === "cancelled") ctx.rl = err.code;
 };
 
 /* ---------- cadrele: multe, puse în grile, ca să încapă în limita de imagini a lui Claude ---------- */
@@ -674,7 +679,7 @@ async function stepPsych(ctx, only) {
       parsePsy(err?.text, chunk).forEach((v, k) => items.set(k, v));
       lastErr = errMsg(err);
       rlMark(ctx, err);
-      if (err?.code === "rate_limited") break;
+      if (ctx.rl) break;
     }
     if (ctx.live)
       upd(
@@ -836,7 +841,7 @@ async function stepPanel(ctx, only) {
     } catch (err) {
       lastErr = errMsg(err);
       rlMark(ctx, err);
-      if (err?.code === "rate_limited") break;
+      if (ctx.rl) break;
     }
     ctx.st("panel", "run", `${all.size} din 100`);
   }
@@ -868,7 +873,7 @@ async function stepCalib(ctx) {
     return;
   }
   if (!latestCal() && S.sample && S.db && ctx.rl) {
-    ctx.st("calib", "err", "n-a pornit: ai atins limita de folosire a lui Claude; reia mai târziu");
+    rlStop(ctx, "calib");
     return;
   }
   if (!latestCal() && S.sample && S.db) {

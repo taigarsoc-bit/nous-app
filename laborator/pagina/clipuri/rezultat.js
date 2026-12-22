@@ -41,6 +41,7 @@ function renderResult(doc, live) {
   const on = document.activeElement?.id === "resCard";
   drawResult(doc, live);
   if (on) $("#resCard")?.focus({ preventScroll: true });
+  S.onResult?.(doc, live);
 }
 function drawResult(doc, live) {
   const box = $("#resultBox");
@@ -453,16 +454,14 @@ const mcpMsg = (e) =>
   e?.message ||
   e?.code ||
   "n-a mers";
-$("#fNew").addEventListener("submit", async (e) => {
+$("#fNew").addEventListener("submit", (e) => {
   e.preventDefault();
-  if (fmtNow() === "film") {
-    submitFilm();
-    return;
-  }
-  if (fmtNow() === "ad") {
-    submitAd();
-    return;
-  }
+  submitNow();
+});
+/* Pornește ce e în formular; se termină când rezultatul e gata sau când a spus ce lipsește (#goNote). Așa îl pornește și
+   căsuța de acasă. */
+const submitNow = () => ({ film: submitFilm, ad: submitAd })[fmtNow()]?.() ?? submitClip();
+async function submitClip() {
   if ((S.db && !S.canEdit) || S.running) return;
   S.pick = null;
   S.flash = null;
@@ -773,7 +772,7 @@ $("#fNew").addEventListener("submit", async (e) => {
       renderResultBox();
     } else renderResult(doc, false);
   }
-});
+}
 
 /* ---------- reluarea: ce a picat, sau o analiză veche refăcută cu versiunea nouă (fără să mai încarci clipul) ---------- */
 document.addEventListener("click", (e) => {

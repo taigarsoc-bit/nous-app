@@ -1,6 +1,16 @@
 /* ---------- capabilities ---------- */
 /* claude.ai pune pagina într-un document fără limbă, iar cititoarele de ecran trebuie s-o știe */
 document.documentElement.lang = "ro";
+/* „Oprește” taie și cererea deja plecată la Claude: filtrul în lucru primește semnalul lui S.halt la fiecare întrebare. */
+S.halt = null;
+function withHalt(sample) {
+  if (!sample) return null;
+  const add = (o) => (S.halt && !o?.signal ? { ...o, signal: S.halt.signal } : o);
+  return Object.assign((input, o) => sample(input, add(o)), {
+    json: (input, o) => sample.json(input, add(o)),
+    limits: () => sample.limits(),
+  });
+}
 async function boot() {
   renderPersonas();
   route();
@@ -17,7 +27,7 @@ async function boot() {
       (n) => window.claude?.use?.(n).catch(() => null) ?? Promise.resolve(null),
     ),
   );
-  Object.assign(S, { db, sample, assets, user });
+  Object.assign(S, { db, sample: withHalt(sample), assets, user });
   if (sample)
     sample
       .limits()
