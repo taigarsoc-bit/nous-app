@@ -435,6 +435,24 @@
     if (e) e.textContent = text;
   };
 
+  /* ----- „Trimite”, apăsat înainte să fi venit toată pagina ----- */
+  /* Pe semnal slab, căsuța se vede cu secunde bune înaintea scriptului. Lăsat în seama lui, browserul ar încărca pagina din
+     nou, iar textul omului ar dispărea fără o vorbă. Apăsarea se ține minte și pleacă atunci când pagina e gata. */
+  const formular = document.querySelector("#hForm");
+  let apasat = false;
+  const devreme = (e) => {
+    e.preventDefault();
+    apasat = true;
+    document.querySelector("#hNote").textContent =
+      "Pagina încă se încarcă. Trimit textul imediat ce e gata.";
+  };
+  formular?.addEventListener("submit", devreme);
+  if (formular)
+    document.addEventListener("DOMContentLoaded", () => {
+      formular.removeEventListener("submit", devreme);
+      if (apasat) formular.requestSubmit();
+    });
+
   /* ----- un link vechi al aplicației, cu întrebarea în adresă ----- */
   /* Textul ajunge în căsuță, dar îl trimite omul: altfel orice link lăsat undeva ar cheltui din creditele aplicației. */
   try {

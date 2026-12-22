@@ -467,6 +467,21 @@ export function appCases({ check, open, browser, page, atlas, laws }) {
       await done(alone);
     },
   );
+  check("aplicația: „Trimite” apăsat cât se încarcă pagina nu pierde textul", async () => {
+    // Apasă imediat ce a venit puntea, înaintea scriptului mare: așa e pe semnal slab.
+    const tab = await openApp({
+      init: `new MutationObserver((_, watch) => {
+        if (!document.querySelector("#om")) return;
+        watch.disconnect();
+        document.querySelector("#hText").value = ${JSON.stringify(ASK)};
+        document.querySelector("#hSend").click();
+      }).observe(document, { childList: true, subtree: true });`,
+    });
+    await quiet(tab);
+    assert.equal(await tab.locator("#hTalk > *").count(), 1);
+    assert.match(await last(tab), /Pleacă mai ales/);
+    await done(tab);
+  });
   check("aplicația: un link vechi pune întrebarea în căsuță și n-o trimite singur", async () => {
     const tab = await openApp({ query: `?view=creier&q=${encodeURIComponent(ASK)}&t=Un%20text` });
     assert.equal(await tab.inputValue("#hText"), `${ASK}\n\nUn text`);
