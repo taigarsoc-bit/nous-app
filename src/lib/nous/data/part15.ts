@@ -198,24 +198,24 @@ export const part15: Entry[] = [
     id: "varf-final",
     node: "hip",
     title: "Vârful și capătul durerii",
-    kicker: "Redelmeier & Kahneman, Pain, 1996",
+    kicker: "Redelmeier & Kahneman, Pain, 1996 · Alaybek et al., OBHDP, 2022",
     summary:
-      "Durerea ținută minte după o procedură s-a legat de momentul cel mai rău și de ultimele minute, nu de cât a durat procedura. Nu e o măsurătoare pe finalul unui clip.",
+      "Durerea ținută minte după o procedură s-a legat de momentul cel mai rău și de ultimele minute, nu de cât a durat procedura. O sinteză cu 174 de rezultate, din experiențe de tot felul, spune la fel, dar adaugă ceva: media întregii experiențe contează cam cât vârful și finalul. Nu e o măsurătoare pe finalul unui clip.",
     mechanism:
-      "Judecata de după nu adună fiecare minut. Se uită la vârf și la capăt. Durata, în aceste date, aproape nu a intrat în nota de după. Un final mai blând poate schimba amintirea fără să șteargă vârful.",
+      "Explicația din 1996 e că judecata de după nu adună fiecare minut, ci se uită la vârf și la capăt. Sinteza o confirmă doar pe jumătate. Durata aproape nu intră în nota de după, dar media da, deci probabil și restul drumului lasă o urmă. Un final mai blând poate schimba amintirea fără să șteargă vârful.",
     substrate:
       "Nu e o scanare. Pacienții au mutat un cursor pe o scală de la 0 la 10, o dată pe minut, apoi au notat procedura după.",
     evidence:
-      "Pain, 1996, 66:3–8. Colonoscopie, n = 154. Litotripsie, n = 133. Nota imediată de după, corelată cu vârful: 0,64 la colonoscopie și 0,63 la litotripsie. Cu durerea de la final: 0,43 și 0,56. Cu durata: 0,03 și 0,11, nesemnificativ. Durata a mers de la 4 la 67 de minute la colonoscopie și de la 18 la 51 la litotripsie. 38% dintre pacienții de colonoscopie și 22% dintre cei de litotripsie au dat cel puțin o dată nota 10. Modelul doar cu vârf și final a lăsat puțin de câștigat când s-au adăugat totalul, media, începutul și durata.",
+      "Pain, 1996, 66:3–8. Colonoscopie, n = 154. Litotripsie, n = 133. Nota imediată de după, corelată cu vârful: 0,64 la colonoscopie și 0,63 la litotripsie. Cu durerea de la final: 0,43 și 0,56. Cu durata: 0,03 și 0,11, nesemnificativ. Durata a mers de la 4 la 67 de minute la colonoscopie și de la 18 la 51 la litotripsie. 38% dintre pacienții de colonoscopie și 22% dintre cei de litotripsie au dat cel puțin o dată nota 10. Modelul doar cu vârf și final a lăsat puțin de câștigat când s-au adăugat totalul, media, începutul și durata. Alaybek și colab., Organizational Behavior and Human Decision Processes, 2022, 170:104149 (am citit rezumatul și tabelele puse de autori pe osf.io/74tph): 174 de rezultate adunate. Vârful și finalul împreună s-au legat puternic de nota de după, r = 0,58 [0,49; 0,66], cam la fel ca media întregii experiențe. Durata, aproape deloc. Lucrarea are o îndreptare din ianuarie 2024 (doi 10.1016/j.obhdp.2023.104278). Textul ei n-am reușit să-l deschidem, dar autorii au pus tabelele îndreptate în același loc: vârful și finalul împreună 0,53 [0,43; 0,63], media 0,60 [0,55; 0,65], durata 0,04, cu interval care trece prin zero.",
     signature: "După o oră grea, povestești momentul cel mai rău și cum s-a terminat, nu minutele.",
     recognize:
       "Dacă judeci o experiență doar după final, verifică vârful și durata înainte să spui că a fost ușoară.",
     design:
-      "Un final liniștit poate fi cinstit. Nu lungi o procedură dureroasă doar ca finalul să arate mai bine.",
+      "Fă bine tot drumul, nu doar vârful și finalul: media lui contează cam la fel. Repară întâi ce îl supără pe om cel mai tare, apoi ce îl supără cel mai des, și ai grijă cum se termină. Ordinea asta e a noastră, nu din studii. Un final liniștit poate fi cinstit. Nu lungi o procedură dureroasă doar ca finalul să arate mai bine.",
     refuse: "Nu construi un final plăcut ca să acoperi un vârf pe care omul l-a trăit.",
     limits:
-      "Sunt proceduri medicale, nu clipuri. Corelația nu e o rețetă de montaj. Durata a variat, și tot n-a prezis nota de după.",
-    tags: ["kahneman", "redelmeier", "varf", "durere", "amintire"],
+      "Studiul din 1996 e despre proceduri medicale, nu despre clipuri. Corelația nu e o rețetă de montaj. Durata a variat, și tot n-a prezis nota de după. În sinteză, media cuprinde și vârful, și finalul, iar rezultatele sunt legături, nu cauze: nu se poate spune care dintre ele lucrează. Diferă și mult de la un studiu la altul.",
+    tags: ["kahneman", "redelmeier", "alaybek", "varf", "durere", "amintire"],
     related: ["pozitie-seriala", "negativitate", "apel-frica", "capete-calde"],
     protocols: [
       {
@@ -223,6 +223,13 @@ export const part15: Entry[] = [
         n: "154 de colonoscopii și 133 de litotripsii",
         result:
           "Nota imediată cu vârful: r = 0,64 și 0,63. Cu finalul: 0,43 și 0,56. Cu durata: 0,03 și 0,11.",
+        status: "ține",
+      },
+      {
+        cite: "Alaybek et al., OBHDP, 2022",
+        n: "174 de rezultate adunate; la vârf și final împreună, 25 de grupuri cu 3.273 de oameni",
+        result:
+          "Vârful și finalul împreună, cu nota de după: r = 0,58, iar după îndreptarea autorilor, 0,53. Media întregii experiențe, cam la fel de tare: 0,60. Durata, aproape deloc: 0,04.",
         status: "ține",
       },
     ],
