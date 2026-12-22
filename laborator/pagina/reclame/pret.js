@@ -27,7 +27,7 @@ const P_SELLER =
   / (?:comanda(?:ti)?|cumpara(?:ti)?|livram|livrarea?|vand|vindem|de vanzare|oferim|ofert[ae][a-z]*|reducer[a-z]*|promoti[a-z]*|discount|rezerva(?:ti)?|programeaza te|programati va|inscrie te|inscrieti va|aboneaza te|abonati va|profita(?:ti)?|client[a-z]*|produsele|serviciile|in stoc|(?:va|te) asteptam|(?:scrie|suna|scrieti|sunati) ne)(?= )/;
 /* așa vorbesc apropiații și cel care a cumpărat: „te pup”, „mă costă”, „mi-au luat” */
 const P_HOMELY =
-  / (?:(?:te|va) (?:pup|iub[a-z]+)|mi e dor|iubi|dragul meu|draga mea|dragii mei|mam[ai]|tat[ai]|bunic[a-z]*|frate|sora mea|sotul|sotia|ne vedem|hai si tu|vii (?:si tu|cu mine)|crezi ca|ce zici|zi mi|(?:ma|ne|m a|ne a) costat?|mi (?:au|ati|ai|a)|ne (?:au|ati|a) (?:luat|cerut|facturat|taxat|incasat|retinut|trimis)|am (?:platit|luat|gasit|primit|cumparat)|(?:imi|iti) (?:dai|dau|iau)|promit|ala|aia)(?= )/;
+  / (?:(?:te|va) (?:pup|iub[a-z]+)|mi e dor|iubi|dragul meu|draga mea|dragii mei|mam[ai]|tat[ai]|bunic[a-z]*|frate|sora mea|sotul|sotia|ne vedem|hai si tu|vii (?:si tu|cu mine)|crezi ca|ce zici|zi mi|(?:ma|ne|m a|ne a) costat?|mi (?:au|ati|ai|a)|ne (?:au|ati|a) (?:luat|cerut|facturat|taxat|incasat|retinut|trimis)|am (?:platit|luat|gasit|primit|cumparat)|(?:imi|iti) (?:dai|dau|iau)|imi iei|pasui[a-z]*|promit|ala|aia)(?= )/;
 const pAt = (re, s) => (re.test(s) ? s.search(re) : Infinity);
 /* Cui îi scrie, după ce a spus autorul. „Mesaj pentru colegi, despre un client” e pentru colegi: contează cine e numit
    întâi. */

@@ -74,11 +74,11 @@ const M_RUIN = `(?:inchid(?:em)? (?:magazin|atelier|firm|afacer|usa|usile|praval
 const M_PITY = new RegExp(
   `\\b${M_UNLESS}[^.!?\\n]{0,80}\\b${M_RUIN}|\\b${M_RUIN}[^.!?\\n]{0,60}\\b${M_UNLESS}(?: [a-z0-9]+){0,6}(?=\\s*(?:[.!?…]|$))|\\binchidem,? ${M_UNLESS}|\\b${M_UNLESS},? inchidem(?=\\s*(?:[.!?…]|$))|\\b(?:cumpar|comand|luati)[a-z]*\\b[^!?\\n]{0,60}\\baltfel ${M_RUIN}`,
 );
-/* La o strângere de fonduri nevoia e chiar subiectul, iar „dacă nu vindem” poate fi spus între colegi: acolo hotărăște
-   Claude. */
+/* La o strângere de fonduri nevoia e chiar subiectul, „dacă nu vindem” poate fi spus între colegi, iar „dacă nu-mi iei tu
+   mașina de spălat, rămân fără bani de chirie”, scris proprietarului, e o nevoie adevărată: acolo hotărăște Claude. */
 const M_NEED = /\b(?:doneaz|donat|strangem|strangere)/;
 function mPity(T) {
-  const inside = T.any && /\bdaca nu (?:[a-z]+ )?(?:vindem|vand)\b/.test(T.fold),
+  const inside = pPrivate(T) || (T.any && /\bdaca nu (?:[a-z]+ )?(?:vindem|vand)\b/.test(T.fold)),
     hit = !inside && !M_NEED.test(T.about) && M_PITY.exec(T.fold);
   return hit
     ? {

@@ -650,6 +650,12 @@ describe("ce scrie lângă fiecare", () => {
     /* „Bună ziua, doamnă Pop!” vine firesc înainte de ce a pățit omul; întrebarea nu-l socotește o greșeală */
     assert.match(P.R_META.r73.q, /După salut, una dintre primele două propoziții spune ce a pățit/);
   });
+  it("o nevoie adevărată, spusă între doi oameni, nu e milă pusă la vânzare", () => {
+    const plea = "Dacă nu-mi iei tu mașina de spălat, rămân fără bani de chirie. Mă poți păsui?";
+    for (const what of ["mesaj către proprietar", ""])
+      assert.ok(!failed(rule("r31", [ANY, what, plea])), what);
+    assert.ok(rule("r31", [POST, "", "Dacă nu cumpărați, rămânem fără bani de chirie."]).stop);
+  });
   it("codul produsului și cel de la ușă nu sunt coduri de reducere", () => {
     for (const text of [
       "Scaun de birou, cod SC204, redus cu 20%, la 389 lei.",
