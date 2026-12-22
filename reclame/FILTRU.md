@@ -19,8 +19,8 @@ pagina „Laboratorul clipurilor”, cu butoane.
   nimic (o urare, un anunț). Prețul îl întrebi doar dacă apare unul.
 - **Ce știe doar omul:** prețul de acum, prețul tăiat, cel mai mic preț din ultimele 30 de zile dinaintea reducerii, costul
   livrării, dacă oferta chiar se termină, câte bucăți sunt, dacă recenziile sunt adevărate, ce dovezi are. La un mesaj cu
-  oferte trimis mai multora: dacă toți au spus „da” dinainte și cum se oprește cine nu mai vrea. Nu presupune „da”: ce nu e
-  confirmat nu trece.
+  oferte trimis mai multora: dacă toți au spus „da” dinainte (pe e-mail ajunge să fi cumpărat de la el ceva asemănător) și cum
+  se oprește cine nu mai vrea. Nu presupune „da”: ce nu e confirmat nu trece.
 - Dacă primești un link, deschide pagina și copiază textul de sus până jos, cu tot cu subsol. Dacă nu se deschide, spune și
   cere o captură.
 

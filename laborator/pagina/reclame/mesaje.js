@@ -145,13 +145,17 @@ function mExit(T) {
   const what = `${mWhat(T)} ${foldKeep(T.o.head)}`;
   if (!M_MANY.test(what) || M_ONE.test(what) || !mOffers(T, what)) return null;
   return M_EXIT.test(T.fold)
-    ? { ok: true, detail: "scrie cum se oprește; trimite-l doar celor care au spus „da” dinainte" }
+    ? {
+        ok: true,
+        detail:
+          "scrie cum se oprește; trimite-l doar cui a spus „da” sau, pe e-mail, clienților tăi",
+      }
     : T.o.confirm?.iesire
-      ? { ok: true, detail: "ai confirmat că au spus „da” și că ieșirea apare la final" }
+      ? { ok: true, detail: "ai confirmat că le poți scrie și că ieșirea apare la final" }
       : {
           ask: "iesire",
           detail:
-            "nu scrie cum se oprește omul din listă: confirmă în formular că programul de trimis adaugă singur ieșirea și că toți au spus „da” dinainte. Altfel, scrie la final cum renunță",
+            "nu scrie cum iese omul din listă: confirmă în formular că programul de trimis adaugă singur ieșirea și că le poți scrie. Altfel, scrie la final cum renunță",
         };
 }
 

@@ -750,7 +750,10 @@ Scrieți „vin” aici.`,
     await tab.click("#bGo");
     await idle(tab);
     const gate = tab.locator("#sec-gate");
-    assert.match(await gate.innerText(), /au spus „da” dinainte, iar la final apare cine scrie/);
+    assert.match(
+      await gate.innerText(),
+      /au spus „da” dinainte sau, pe e-mail, .*iar la final apare cine scrie/,
+    );
     await gate.locator("[data-ad-tick=iesire]").click();
     await tab.waitForFunction(() => !document.querySelector("#sec-gate [data-ad-tick=iesire]"));
     // Regula picată trimite la legea ei, cu titlul și cu cât de sigură e.

@@ -98,7 +98,7 @@ const R_CONFIRM = {
   eticheta:
     "Pun eticheta de reclamă a platformei și scriu unde am folosit AI pentru ceva ce pare real",
   iesire:
-    "Toți cei cărora le scriu au spus „da” dinainte, iar la final apare cine scrie și cum se oprește",
+    "Cei cărora le scriu au spus „da” dinainte sau, pe e-mail, au mai cumpărat de la mine ceva asemănător, iar la final apare cine scrie și cum se oprește",
 };
 /* aceleași confirmări, spuse pentru un material care nu e reclamă */
 const R_CONFIRM_ANY = {
