@@ -201,6 +201,8 @@ describe("variantele, omul și varianta finală", () => {
     assert.equal(open.match(/<varianta litera/g).length, 4);
     assert.equal(end.match(/<varianta litera/g).length, 3);
     assert.match(open, /Bărcile stăteau pe nămol/);
+    // Pe ecran, ce l-a prins stă sub varianta aleasă, deci vine din ea.
+    assert.match(open, /care te-a prins, din varianta pe care o alegi/);
     assert.doesNotMatch(`${open}${end}`, /autorul|varianta veche|undefined|\[object/);
     assert.match(end, /Te-ai uitat ca să afli: Unde s-a dus lacul\?/);
   });
@@ -666,6 +668,20 @@ Mulțumesc că v-ați uitat până aici! Ne vedem data viitoare.`;
     assert.match(one.asked[0].prompt, /FILMUL ÎNCEPE DIRECT CU BUCATA ASTA/);
     assert.doesNotMatch(one.asked.at(-1).prompt, /NOU: Ani de zile/);
     assert.equal(one.state("rewrite").s, "ok");
+  });
+  it("nu taie salutul dacă odată cu el ar pleca singurul loc unde se aude cuvântul căutat", async () => {
+    const one = film(raw.replace("temele de vacanță", "pedagogia Montessori"), {
+      title: "Pedagogia Montessori, fără teme",
+      keyword: "pedagogia Montessori",
+    });
+    await one.run("stepOpenF", {
+      variantele: { deschideri: [tight], finaluri: [{ ideea: "y", text: end }] },
+      omul: picks("Sunt învățătoare. Într-o", "Al tău ce ar face"),
+      finala: { deschidere: { text: tight.text }, final: { text: end } },
+      legătura: { raman: [], legatura: null, reluare: null },
+    });
+    const asked = one.asked.find((x) => x.step === "omul").prompt;
+    assert.equal(asked.match(/<varianta litera/g).length, 2);
   });
   it("un film care începe de-a dreptul nu are ce salut să taie", async () => {
     const one = film(raw.replace(/^.*\n\n/, ""), { title: "De ce nu mai dau teme" });
