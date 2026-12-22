@@ -22,6 +22,7 @@ const P = fromPage([
   "R_FOR",
   "R_KINDS",
   "R_META",
+  "RV",
 ]);
 const ANY = "altceva",
   GOOGLE = "reclama-google",
@@ -410,6 +411,10 @@ describe("regulile din legile noi", () => {
         assert.notEqual(atlas.get(law).st, "mort", `${id}: ${law}`);
       }
   });
+  it("o analiză salvată înainte de regulile astea spune că e făcută cu o versiune mai veche", () => {
+    /* ai adăugat o regulă? crește și RV, din pasi.js */
+    assert.deepEqual([P.RV, Object.keys(P.R_META).length], ["ad-2", 75]);
+  });
   /* și întrebările pentru om sunt un semnal: „confirmă că ai acordul lor”, la un mesaj între vecini, l-ar speria degeaba */
   const says = (row) =>
     run(row)
@@ -608,6 +613,14 @@ describe("ce scrie lângă fiecare", () => {
     ])
       assert.ok(rule("r64", [POST, "", text]).na, text);
     assert.ok(failed(rule("r64", [POST, "", "COD: VARA20 = -20% la rochii"])));
+  });
+  it("un preț scris cu punct nu trece drept oră sau dată", () => {
+    const answer = (text) => rule("r71", [ANY, "răspuns pentru o clientă", text]);
+    assert.ok(failed(answer("Lemnul costă 7.900 de lei. Vă contactăm cât mai repede.")));
+    assert.ok(answer("Vă contactăm cât mai repede, azi până la 17.30.").ok);
+    const code = (text) => rule("r64", [POST, "", text]);
+    assert.ok(failed(code("Cu codul VARA20 ai 20% reducere. Rochii de la 39.90 lei.")));
+    assert.ok(code("Cu codul VARA20 ai 20% reducere, pana pe 12.07. Rochii de la 39.90 lei.").ok);
   });
   it("„retur gratuit 30 de zile” nu e o probă care devine abonament", () => {
     const shop = "Haine pentru bebeluși. Retur gratuit 30 de zile. Plata cu cardul. Contul meu.";

@@ -1,5 +1,6 @@
 /* ---------- reclame, produse, poze, pagini și orice altceva: pașii ---------- */
-const RV = "ad-1";
+/* versiunea regulilor: crește când se adaugă reguli, ca o analiză salvată dinainte să spună că nu le-a avut */
+const RV = "ad-2";
 const STEPS_R = [
   ["rules", "Regulile numărate din text"],
   ["look", "Ce se vede și regulile citite de Claude"],

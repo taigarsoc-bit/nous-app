@@ -246,7 +246,7 @@ const M_LATER = new RegExp(
   `\\b${M_WILL}[^.!?\\n]{0,60}\\b${M_SOON}|\\b${M_SOON}[^.!?\\n]{0,30}\\b${M_WILL}`,
 );
 const M_WHEN =
-  /\b(?:azi|astazi|maine|diseara|in (?:cel mult |maxim(?:um)? )?(?:\d+|o|doua|trei|cateva) (?:de )?(?:minut|or[ae]|zi|zile)|pana la \d|ora \d|\d{1,2}[:.]\d{2})/;
+  /\b(?:azi|astazi|maine|diseara|in (?:cel mult |maxim(?:um)? )?(?:\d+|o|doua|trei|cateva) (?:de )?(?:minut|or[ae]|zi|zile)|pana la \d|ora \d|\d{1,2}[:.]\d{2}\b)/;
 /* Se promite ceva unui client. „O să te sun cât mai repede, sunt la medic” e între apropiați, iar acolo nu cer un termen. */
 const M_REPLY =
   /\b(?:raspuns|automat|client|abonat|cumparator|suport|pacient|cursant|reclamat|sesizar)/;
@@ -256,7 +256,7 @@ function mWho(T) {
   const hit = M_LATER.exec(T.fold);
   if (!hit || pPrivate(T)) return null;
   if (!M_REPLY.test(mWhat(T)) && !M_FORMAL.test(T.fold)) return null;
-  if (M_WHEN.test(T.fold) || A_DAY.test(T.fold) || R_DATE.test(T.fold))
+  if (M_WHEN.test(T.fold.replace(R_MONEY, " ")) || A_DAY.test(T.fold) || pDated(T))
     return { ok: true, detail: "spui și până când" };
   const soon = new RegExp(M_SOON).exec(hit[0])[0];
   return {

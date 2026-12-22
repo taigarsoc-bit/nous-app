@@ -61,6 +61,8 @@ const P_FRONT =
   /\bavans[a-z]*\b[^.!?\n\d]{0,30}\d[\d.,]*\s*(?:de\s+)?(?:lei|ron|euro|€)|\d[\d.,]*\s*(?:de\s+)?(?:lei|ron|euro|€)[^.!?\n\d]{0,12}\bavans[a-z]*/g;
 const pBare = (s) => [P_SHIP, G_ASIDE, P_FRONT].reduce((t, re) => t.replace(re, " "), s);
 const pSums = (s) => moneyIn(pBare(s));
+/* scrie o zi sau o oră? „39.90 lei” și „7.900 de lei” sunt bani, nu date */
+const pDated = (T) => R_DATE.test(T.fold.replace(R_MONEY, " "));
 
 /* ---------- prețul pe zi ---------- */
 /* „3 lei pe zi”, „1,9 lei/zi”, „un leu pe zi”, „99 de bani pe zi” */
@@ -343,7 +345,7 @@ function pCode(T) {
       .map((s) => near(foldKeep(s)) && P_CODE.exec(s))
       .find((m) => m && P_PROMO.test(m[0]));
   if (!code) return null;
-  return P_TERMS.test(T.fold) || R_DATE.test(T.fold) || String(T.o.price?.end || "").trim()
+  return P_TERMS.test(T.fold) || pDated(T) || String(T.o.price?.end || "").trim()
     ? { ok: true, detail: "scrie până când sau la ce merge codul" }
     : {
         ok: false,
