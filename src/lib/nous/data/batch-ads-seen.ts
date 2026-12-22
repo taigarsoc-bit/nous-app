@@ -73,7 +73,7 @@ export const batchAdsSeen: Entry[] = [
     refuse:
       "Nu scrie uriaș „−50%” și mărunt condiția. O informație importantă ascunsă sau scrisă neclar e omisiune înșelătoare: Legea 363/2007, art. 7.",
     limits:
-      "Arată unde se uită omul, nu ce cumpără. Cele mai multe rezultate vin din alegeri de produse; nu știm câte sunt cu reclame pe telefon. Ce îi place deja omului îi trage privirea cam la fel de tare. Două studii de după, pe reclame, n-au mai găsit că textul mai mare e privit mai mult. Într-o listă citită pe rând, mijlocul se ține minte cel mai greu; acolo lucrează poziția serială.",
+      "Arată unde se uită omul, nu ce cumpără. Cele mai multe rezultate vin din alegeri de produse; nu știm câte sunt cu reclame pe telefon. Ce îi place deja omului îi trage privirea cam la fel de tare. Peschel și Orquin amintesc două studii de mai târziu, pe reclame, care n-au mai găsit că textul mai mare e privit mai mult. Într-o listă citită pe rând, mijlocul se ține minte cel mai greu; acolo lucrează poziția serială.",
     tags: ["eye-tracking", "orquin", "stojic", "peschel", "pieters"],
     related: ["o-privire", "text-mediu", "restorff", "pozitie-seriala"],
     protocols: [
@@ -164,7 +164,7 @@ export const batchAdsSeen: Entry[] = [
     refuse:
       "Nu da un actor, un angajat sau un om făcut cu AI drept client. E interzis să te prezinți fals drept cumpărător: Legea 363/2007, anexa 1, practici înșelătoare, punctul 22.",
     limits:
-      "Comparația cu fața vine de la o singură echipă. Postările n-au fost trase la sorți, deci acolo e o legătură, nu o cauză. În teste, câștigul e de vreo jumătate de punct din șapte. S-au încercat mâncarea, băutura și electronicele; la frumusețe, spun autorii, fața poate fi necesară ca să se vadă folosul. O idee vecină, că ajută și toarta întoarsă spre mâna privitorului, n-a mai ieșit la 823 de oameni în Japonia.",
+      "Comparația cu fața vine de la o singură echipă. Postările n-au fost trase la sorți, deci acolo e o legătură, nu o cauză. În teste, câștigul e de vreo jumătate de punct din șapte. S-au încercat mâncarea, băutura și electronicele; la frumusețe, spun autorii, fața poate fi necesară ca să se vadă folosul. O idee vecină, că ajută și toarta întoarsă spre mâna privitorului, n-a mai ieșit la 823 de oameni în Japonia (Motoki și Iseki, 2022).",
     tags: ["selfie", "hartmann", "luangrath", "bharadwaj"],
     related: ["auto-referinta", "simpatie", "emotie-din-produs", "vizualizari-nu-vanzari"],
     protocols: [
@@ -213,7 +213,7 @@ export const batchAdsSeen: Entry[] = [
     refuse:
       "Nu umfla un pericol ca să miști omul. Legea 363/2007 interzice să spui neadevăruri despre cât riscă el sau familia lui dacă nu cumpără: anexa 1, practici înșelătoare, punctul 12.",
     limits:
-      "E o singură echipă, cu studenți din SUA, Turcia și Olanda, mărci inventate și intenții, nu cumpărături. O echipă din Belgia a fost mai blândă: la produse luate fără multă gândire a ajutat și o emoție fără legătură, la cele alese cu grijă aproape deloc, și n-a stricat nicăieri. Vânzările de pe TikTok sunt din China și au crescut mai ales la produse ieftine, luate din impuls. N-am găsit un test făcut de un magazin mic.",
+      "E o singură echipă, cu studenți din SUA, Turcia și Olanda, mărci inventate și intenții, nu cumpărături. O echipă din Belgia (Geuens și colab., 2010) a fost mai blândă: la produse luate fără multă gândire a ajutat și o emoție fără legătură, la cele alese cu grijă aproape deloc, și n-a stricat nicăieri. Vânzările de pe TikTok sunt din China și au crescut mai ales la produse ieftine, luate din impuls. N-am găsit un test făcut de un magazin mic.",
     tags: ["emotie", "akpinar", "berger", "teixeira"],
     related: ["produs-in-mana", "emotie-raspandire", "heuristica-afect", "vizualizari-nu-vanzari"],
     protocols: [
@@ -262,7 +262,7 @@ export const batchAdsSeen: Entry[] = [
     refuse:
       "Nu cumpăra vizualizări, aprecieri sau urmăritori. Aprecierile false sunt socotite recomandări false: Legea 363/2007, anexa 1, practici înșelătoare, punctul 27, și Directiva (UE) 2019/2161.",
     limits:
-      "Cine nu te-a văzut nu poate cumpăra, deci vizualizările contează ca ocazie. Ele n-au fost trase la sorți, iar convingerea e o intenție spusă într-un sondaj. Postările proprii ale mărcilor merg, în medie, împreună cu vânzări mai mari, și mai ales la mărcile cu puțini urmăritori (Liadeli și colab., 2023, rezumat). Într-un alt studiu, urmăritorii au făcut mai mult pentru firmă doar când ea a plătit ca postările să ajungă la ei.",
+      "Cine nu te-a văzut nu poate cumpăra, deci vizualizările contează ca ocazie. Ele n-au fost trase la sorți, iar convingerea e o intenție spusă într-un sondaj. Postările proprii ale mărcilor merg, în medie, împreună cu vânzări mai mari, și mai ales la mărcile cu puțini urmăritori (Liadeli și colab., 2023, rezumat). Un test pe teren (Mochon și colab., 2017, rezumat) a găsit totuși un folos al urmăritorilor, dar numai când firma a plătit ca postările să ajungă la ei.",
     tags: ["vizualizari", "aprecieri", "viral", "tucker", "mochon"],
     related: ["goodhart", "emotie-raspandire", "valoare-impartire", "cere-pasul"],
     protocols: [
@@ -409,7 +409,7 @@ export const batchAdsSeen: Entry[] = [
     refuse:
       "Nu striga „doar azi” dacă mâine e la fel: Legea 363/2007, anexa 1, practici înșelătoare, punctul 7. Nu îndemna direct copiii să cumpere: practici agresive, punctul 5. Nu cere aprecieri și distribuiri ca să umfli cifra: Meta le numește momeală și arată postarea mai puțin.",
     limits:
-      "E televiziune, în SUA, cu mărci mari, și mai ales minutele de după reclamă. Reclamele n-au fost trase la sorți. Testul altei echipe, pe adresa de site, n-a dat un răspuns sigur. La tonul de comandă, rezultatele se împart: pentru plăceri merge mai bine, dar pe clienții fideli îi poate supăra. N-am găsit un test la fel de mare pe clipuri de telefon.",
+      "E televiziune, în SUA, cu mărci mari, și mai ales minutele de după reclamă. Reclamele n-au fost trase la sorți. Testul altei echipe, pe adresa de site, n-a dat un răspuns sigur. La tonul de comandă, rezultatele se împart: pentru plăceri merge mai bine (Kronrod și colab., 2012), dar pe clienții fideli îi poate supăra (Zemack-Rugar și colab., 2017). N-am găsit un test la fel de mare pe clipuri de telefon.",
     tags: ["call-to-action", "liaukonyte", "teixeira", "wilbur", "fossen"],
     related: ["modelul-fogg", "frictiune", "reactanta", "vizualizari-nu-vanzari"],
     protocols: [
@@ -451,7 +451,7 @@ export const batchAdsSeen: Entry[] = [
     refuse:
       "Nu folosi omul ca decor. Legea 148/2000, art. 6, interzice reclama care atinge demnitatea omului și pe cea care discriminează după sex.",
     limits:
-      "S-au măsurat păreri după reclamă, nu cumpărături. Din rezumate nu reiese cum e la produsele legate de corp, ca parfumul sau lenjeria. O altă sinteză, din 2017, pune reclamele sexuale și cele amuzante în fruntea celor convingătoare; i-am citit doar rezumatul, care nu spune nimic despre ținerea de minte a mărcii.",
+      "S-au măsurat păreri după reclamă, nu cumpărături. Din rezumate nu reiese cum e la produsele legate de corp, ca parfumul sau lenjeria. O altă sinteză (Hornik și colab., 2017) pune reclamele sexuale și cele amuzante în fruntea celor convingătoare; i-am citit doar rezumatul, care nu spune nimic despre ținerea de minte a mărcii.",
     tags: ["momeala", "nuditate", "sexy", "erotic", "wirtz", "lull", "bushman"],
     related: ["salienta", "restorff", "gluma-si-produsul", "produs-in-mana"],
     protocols: [
