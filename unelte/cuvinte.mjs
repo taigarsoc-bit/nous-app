@@ -48,6 +48,8 @@ const VORBE = [
   [/\bdovada sociala\b/g, "popularitate"],
   [/\bapelul? la frica\b/g, "frica"],
   [/\bfara sunet\b/g, "sunet"],
+  // „Transport narativ” e despre povești, nu despre curier. În etichetele legii, cele două cuvinte stau invers.
+  [/\btransport[a-z]* narativ[a-z]*|\bnarativ transport\b/g, "poveste"],
 ];
 const FARA_ROST = new Set(
   "care pentru este sunt fie cum cand unde cat cata cati cate din dintr sau mai pot trebuie vreau despre daca asta ala ce de la in pe cu si nu un una unui unei unor o al ale ai alt alta alte sa se te ne va lui ei lor cel cea cei cele prea foarte doar chiar tot toate multe mult ceva orice fiecare anume anumit anumita anumite doi doua fara peste sub prin dupa pana merge bine bun buna rau fac face scriu scrie are avem".split(

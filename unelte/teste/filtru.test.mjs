@@ -1,6 +1,7 @@
 // Filtrul din linia de comandă, pe texte inventate.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { fromPage } from "../../laborator/construieste.mjs";
 import { raspunsuri, toate } from "../cauta.mjs";
 import { comune, radacini } from "../cuvinte.mjs";
 import { arata, argumente, FELURI, filtreaza } from "../filtru.mjs";
@@ -11,6 +12,12 @@ const BUNE = `Laptopul stă separat de haine.
 Rucsac de oraș, 20 de litri, cu buzunar căptușit pentru laptop de 15 inch. 149 lei, livrare prin curier 19 lei.
 Vezi culorile pe site.`;
 const ids = (list) => list.map((item) => item.id);
+const { askedInTests, sellersOnly } = fromPage(
+  ["askedInTests", "sellersOnly"],
+  ["intrebari-de-proba.ts", "intrebari.ts", "../intrebari.ts"].map(
+    (name) => `@src/lib/nous/data/${name}`,
+  ),
+);
 
 describe("filtrul pentru agenți", () => {
   it("spune întâi ce oprește publicarea, apoi ce pică, și întreabă ce nu poate ști", () => {
@@ -184,6 +191,46 @@ describe("căutarea în tot ce știe Nous", async () => {
     ])
       assert.ok(prime(intrebare).includes(id), `${intrebare}: ${prime(intrebare)}`);
     assert.deepEqual(prime("mărimea textului pe imagine"), prime("marimea textului pe imagine"));
+  });
+  const legi = (intrebare) =>
+    prime(intrebare)
+      .filter((id) => id.startsWith("lege:"))
+      .map((id) => id.replace("lege:", ""));
+  it("o întrebare nemaiauzită își găsește legea între primele cinci", () => {
+    const probe = askedInTests
+      .trim()
+      .split(/\s*\n\s*/)
+      .map((rand) => rand.split(" | "));
+    assert.equal(probe.length, 63);
+    const faraDiacritice = (text) => text.normalize("NFD").replace(/\p{M}/gu, "");
+    for (const scrie of [(text) => text, faraDiacritice, (text) => text.replace(/[?.!]+$/, "")]) {
+      const pierdute = probe.filter(([lege, text]) => !legi(scrie(text)).includes(lege));
+      assert.ok(pierdute.length <= 6, pierdute.map((rand) => rand.join(": ")).join("\n"));
+      for (const [, text] of probe) assert.ok(legi(scrie(text)).length <= 5, text);
+    }
+  });
+  it("„preț livrare” nu e despre povești, iar „transport narativ” e", () => {
+    for (const intrebare of ["pret livrare", "preț livrare", "transport gratuit"]) {
+      assert.ok(!legi(intrebare).includes("transport-narativ"), intrebare);
+      assert.ok(legi(intrebare).includes("cost-ascuns"), intrebare);
+    }
+    assert.ok(legi("transport narativ").includes("transport-narativ"));
+    assert.ok(!legi("transport narativ").includes("cost-ascuns"));
+  });
+  it("la viața cuiva și la cineva care cumpără nu arată legi pentru vânzători", () => {
+    for (const intrebare of [
+      "de ce mă simt singură?",
+      "de ce am ajuns la limită?",
+      "de ce am luat o notă mică?",
+      "mi-e frică de negocierea cu șeful",
+      "soțul meu cere prea mult",
+      "de ce îmi amorțește mâna?",
+      "de ce nu-mi dă numărul ei?",
+      "stau prea mult pe telefon",
+      "cum mă dezabonez de la newsletter?",
+      "cum returnez un produs?",
+    ])
+      assert.deepEqual(legi(intrebare).filter(sellersOnly), [], intrebare);
   });
   it("nu răspunde la întâmplare când nu știe nimic", () => {
     assert.deepEqual(prime("xilofon submarin"), []);
