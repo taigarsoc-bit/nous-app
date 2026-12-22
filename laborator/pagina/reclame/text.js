@@ -680,7 +680,7 @@ function checkAd(o, look) {
     if (!onImage.length)
       for (const k of ["r3", "r4", "r5"]) na(k, "imaginea nu are text pus peste ea");
     else {
-      const H = onImage.filter((x) => fnum(x.h) != null),
+      const H = onImage.filter((x) => fnum(x.h) > 0),
         small = H.filter((x) => fnum(x.h) < 2.2),
         mainT = H.filter((x) => x.main).sort((a, b) => fnum(b.h) - fnum(a.h))[0];
       if (!H.length) na("r3", "Claude n-a putut măsura literele");
