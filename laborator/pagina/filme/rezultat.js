@@ -187,7 +187,8 @@ function openPickF(p, e, first) {
       ? `Alegerea n-a venit, iar prima variantă schimba un fapt (${esc(p.fell)}): ${p.main.same ? `a rămas ${mine}` : "ai aici următoarea"}.`
       : "Ai aici prima variantă curată: alegerea n-a venit.";
   const how = OPEN_HOW[o.how] || "la mică diferență",
-    stop = o.stop ? ` L-a oprit: ${dot(o.stop)}` : "";
+    /* la un film, „l-a oprit” s-ar citi „l-a făcut să plece” */
+    stop = o.stop ? ` L-a prins: ${dot(o.stop)}` : "";
   if (o.win === "nou" && (p.main.same || p.back === "alta"))
     return pick(`${e ? "a luat altul" : "a luat alta"}, ${how}.${fell}`);
   if (o.win === "nou")
@@ -248,13 +249,14 @@ function openPartHtml(doc, p, live, first) {
   }`;
 }
 /* ce se întâmplă în capul omului: momentul, acum, cu cea nouă și legea, o singură dată fiecare */
+const F_MOM = { ...ARS_MOM, opreste: "ÎL PRINDE" };
 const capF = (L) =>
   hObjs(L)
-    .filter((c) => ARS_MOM[c.m] && c.now)
+    .filter((c) => F_MOM[c.m] && c.now)
     .map((c) => ({ ...c, law: hitLaw(c.hit)?.id }))
     .map(
       (c, i, all) =>
-        `<div class="adv"><b>${esc(hUp(ARS_MOM[c.m].toLowerCase()))}</b>${/\p{L}/u.test(c.old || "") ? `<div class="small">Acum: ${dot(c.old)}</div>` : ""}<div>${dot(c.now)}</div>${c.law && all.findIndex((x) => x.law === c.law) === i ? `<div class="small">Legea:${hitLawF(c.hit)}</div>` : ""}</div>`,
+        `<div class="adv"><b>${esc(hUp(F_MOM[c.m].toLowerCase()))}</b>${/\p{L}/u.test(c.old || "") ? `<div class="small">Acum: ${dot(c.old)}</div>` : ""}<div>${dot(c.now)}</div>${c.law && all.findIndex((x) => x.law === c.law) === i ? `<div class="small">Legea:${hitLawF(c.hit)}</div>` : ""}</div>`,
     )
     .join("");
 function secOpenF(doc, live) {

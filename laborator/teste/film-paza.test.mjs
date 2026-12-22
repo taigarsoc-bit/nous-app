@@ -177,6 +177,21 @@ describe("cine vorbește", () => {
     ];
     for (const result of bad) assert.match(result.why || "acceptată", /doi oameni|acolo vorbește/);
   });
+  it("într-un interviu nu pune vorbe noi în gura invitatului; din ale lui se poate doar tăia", () => {
+    const show = script(
+      "Ana: Ce greșesc oamenii când sună?\n\nRadu: Închid prea repede. Noi nu știm nici strada. Mașina e pe drum.\n\nAna: Și pe urmă?\n\nRadu: Pe urmă sună iar.",
+    );
+    assert.match(show.change("Noi nu știm", "Noi nu știm strada.").why, /în gura lui Radu/);
+    assert.match(show.add("Mașina e", "Mașina e pe drum, strada nu.").why, /în gura lui Radu/);
+    assert.equal(show.cut("Noi nu știm").why, null);
+    assert.equal(show.change("Și pe urmă", "Pe urmă ce fac?").why, null);
+    // Claude o știe dinainte.
+    const ask = rewritePromptF({ F: show.film, A: {}, doc: {} }, { from: 1, to: show.film.n });
+    assert.match(ask, /Schimbi și adaugi doar la Ana; vorbele celuilalt sunt ale lui/);
+    // Când nu e limpede cine întreabă, nu ghicește cine e gazda.
+    const play = script("Ana: Ai venit.\n\nRadu: Am venit.\n\nAna: Stai jos.\n\nRadu: Stau.");
+    assert.equal(play.change("Am venit", "Am venit, da.").why, null);
+  });
   it("numele rămâne la vorbele lui când prima propoziție e tăiată", () => {
     assert.match(talk.cut("Eu am văzut").text, /\n\nVecina: Era ora zece și a venit/);
     assert.match(talk.cut("Greu.").text, /\n\n\*\*Ion:\*\* Seceta a venit devreme\./);

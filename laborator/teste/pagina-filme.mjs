@@ -41,7 +41,7 @@ export function filmCases({ check, open, done, again, failed, analyse, film }) {
       const seen = await tab.innerText("#sec-open");
       assert.match(
         seen,
-        /^(?:[^\n]*\n+)?Deschiderea\s+La cinci dimineața, Toma pune piciorul[^]*Unde dispare un lac într-o singură noapte\?\s+Ideea: Un om calcă pe ponton și sub el nu mai e lac\.\s+Un om închipuit de AI, care nu știa care e a ta, a ales din 3 deschideri\. A luat-o pe asta, clar\. L-a oprit: vorba despre nămol\.\s+Față de a ta: Începe pe ponton, nu cu satul\.[^]*în locul primelor 12 propoziții \(0:00–[^]*Prima propoziție de după ea devine: „În satul acela, omul se numea Toma și păzea bărcile\.” Așa știe omul unde a ajuns\.\s+Scena asta revine la 0:\d\d\. Ca să nu se audă de două ori, acolo merge mai departe așa: „Așa a ajuns Toma pe pontonul acela\.”[^]*Finalul\s+Tu ce ai fi scris[^]*Din 3 finaluri, l-a luat pe ăsta, clar\.[^]*Ce se întâmplă în capul lui[^]*Îl oprește\s+Acum: Află de un sat și așteaptă\.\s+Calcă și el pe ponton, în gol\.\s+Legea: [^]*Îi rămâne în cap[^]*Și mai tare, dacă e adevărat\s+ce scria pe coperta caietului <b>exact<\/b>/,
+        /^(?:[^\n]*\n+)?Deschiderea\s+La cinci dimineața, Toma pune piciorul[^]*Unde dispare un lac într-o singură noapte\?\s+Ideea: Un om calcă pe ponton și sub el nu mai e lac\.\s+Un om închipuit de AI, care nu știa care e a ta, a ales din 3 deschideri\. A luat-o pe asta, clar\. L-a prins: vorba despre nămol\.\s+Față de a ta: Începe pe ponton, nu cu satul\.[^]*în locul primelor 12 propoziții \(0:00–[^]*Prima propoziție de după ea devine: „În satul acela, omul se numea Toma și păzea bărcile\.” Așa știe omul unde a ajuns\.\s+Scena asta revine la 0:\d\d\. Ca să nu se audă de două ori, acolo merge mai departe așa: „Așa a ajuns Toma pe pontonul acela\.”[^]*Finalul\s+Tu ce ai fi scris[^]*Din 3 finaluri, l-a luat pe ăsta, clar\.[^]*Ce se întâmplă în capul lui[^]*Îl prinde\s+Acum: Află de un sat și așteaptă\.\s+Calcă și el pe ponton, în gol\.\s+Legea: [^]*Îi rămâne în cap[^]*Și mai tare, dacă e adevărat\s+ce scria pe coperta caietului <b>exact<\/b>/,
       );
       assert.equal(seen.match(/închipuit de AI/g).length, 1);
       // Varianta cu 312 oameni n-a intrat la alegere, iar pagina spune de ce.
@@ -161,7 +161,8 @@ export function filmCases({ check, open, done, again, failed, analyse, film }) {
     const tab = await open("?ms=5");
     await tab.evaluate(() => {
       window.__ANSWER = (p) => {
-        if (!/^Ești omul de mai jos[^]*primele 45 de secunde ale filmului/.test(p)) return undefined;
+        if (!/^Ești omul de mai jos[^]*primele 45 de secunde ale filmului/.test(p))
+          return undefined;
         const [, castiga] = p.match(/<varianta litera="(\w)">\nOmul se numea Toma/);
         return { castiga, cat: "clar", oprit: "barca legată" };
       };
@@ -172,7 +173,7 @@ export function filmCases({ check, open, done, again, failed, analyse, film }) {
     const seen = await tab.innerText("#sec-open");
     assert.match(
       seen,
-      /Deschiderea\s+Omul se numea Toma și păzea bărcile\.[^]*Ideea: Fără salut: filmul începe cu vorbele tale\.[^]*A luat-o pe asta, clar\. L-a oprit: barca legată\.\s+Față de a ta: Salutul și anunțul au ieșit\.[^]*primele 3 propoziții au ieșit \(0:00–0:0\d\), iar filmul începe de aici\./,
+      /Deschiderea\s+Omul se numea Toma și păzea bărcile\.[^]*Ideea: Fără salut, direct cu vorbele tale\.[^]*A luat-o pe asta, clar\. L-a prins: barca legată\.\s+Față de a ta: Salutul și anunțul au ieșit\.[^]*primele 3 propoziții au ieșit \(0:00–0:0\d\), iar filmul începe de aici\./,
     );
     const plain = await copied(tab, tab.locator("[data-copy-film=text]"));
     assert.match(plain, /^CINE A VĂZUT ULTIMUL APA\?\s+Omul se numea Toma/);

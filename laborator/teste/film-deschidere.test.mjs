@@ -562,6 +562,38 @@ Dacă vreți lista mea, linkul e în descriere. Mulțumesc că v-ați uitat pân
       /^Mă întorc la domnul cu folia\. Am sunat eu la medicul de gardă\. Fetița avea o viroză\./,
     );
   });
+  it("un pas pentru cel care se uită nu pleacă de la locul lui, chiar dacă s-a auzit la început", async () => {
+    const step = (x) =>
+      raw
+        .replace("Iarna trecută a venit un domn cu o fetiță de vreo șase ani.", x)
+        .replace("Voia amoxicilină pentru ea.", "Puneți folia începută deoparte.");
+    const text = step("Căutați în sertar o folie începută, cu patru pastile.");
+    const from = at("Căutați în sertar", text);
+    const reluare = { de_la: from, pana_la: from + 2, text: "Mă întorc la folia începută." };
+    const one = await pills(join({ reluare }), undefined, text);
+    assert.equal(one.A.open.echo, undefined);
+    assert.match(page.filmPlain(one.doc), /GHIȘEU\n\nCăutați în sertar o folie începută/);
+  });
+  it("într-un interviu nu cere nicio legătură: invitatul răspunde cu vorbele lui", async () => {
+    const say = "Garda e de 12 ore, iar oamenii închid repede când sună. ".repeat(20);
+    const show = film(
+      `Ana: Bună și bine ați venit! Astăzi stăm de vorbă cu Radu, paramedic de 13 ani. Radu, bine ai venit!\n\nRadu: Mulțumesc. ${say}\n\nAna: Ai un caz pe care nu îl uiți?\n\nRadu: O fetiță de 9 ani număra la telefon. Când am intrat, încă număra.\n\nAna: Mulțumesc, Radu. Abonați-vă și pe curând!`,
+      { title: "De vorbă cu un paramedic" },
+    );
+    const text =
+      "O fetiță de 9 ani numără la telefon. „Când am intrat, încă număra.” Radu, bine ai venit!";
+    const steps = await show.run("stepOpenF", {
+      variantele: {
+        deschideri: [{ ideea: "x", text }],
+        finaluri: [{ ideea: "y", text: "Mulțumesc, Radu. Fetița încă număra." }],
+      },
+      omul: picks("O fetiță de 9 ani numără", "Mulțumesc, Radu. Fetița"),
+      finala: { deschidere: { text }, final: { text: "Mulțumesc, Radu. Fetița încă număra." } },
+    });
+    assert.deepEqual(steps, ["variantele", "omul", "omul", "finala"]);
+    assert.equal(show.state("open").s, "ok");
+    assert.deepEqual(page.againF(page.fx(show.doc), show.A.open), []);
+  });
   it("omul află ce nu mai e nicăieri în film, mai ales unde îl trimitea finalul", async () => {
     const one = await pills(join(), "Folia aia e și la tine în sertar?");
     const F = page.fx(one.doc);
@@ -768,6 +800,46 @@ describe("când se oprește pe drum", () => {
     ]);
     assert.equal(one.A.open.main.t, pier.text);
     assert.match(one.state("open").m, /ai atins limita/);
+  });
+  it("la limita atinsă chiar la legătură, restul rămâne gata, iar reluarea cere doar legătura", async () => {
+    const one = lake();
+    const limit = () => {
+      throw { code: "rate_limited", message: "limită" };
+    };
+    await one.run("stepOpenF", { ...good, legătura: limit });
+    assert.equal(one.asked.filter((x) => x.step === "legătura").length, 1);
+    assert.match(
+      one.state("open").m,
+      /lipsește legătura deschiderii cu restul filmului: ai atins limita/,
+    );
+    assert.match(one.A.open.main.t, /Unde dispare un lac/);
+    assert.deepEqual(await one.run("stepOpenF", good), ["legătura"]);
+    assert.equal(one.state("open").s, "ok");
+  });
+  it("o legătură tăiată la mijloc se cere din nou, iar una scrisă aiurea nu strică nimic", async () => {
+    const cut = lake();
+    const half = '{"raman":[],"legatura":"Pe atunci, omul se numea Toma","reluare":{"de_la":18,"te';
+    await cut.run("stepOpenF", { ...good, legătura: () => cutJson(half) });
+    assert.equal(cut.state("open").s, "err");
+    assert.match(cut.A.open.main.t, /Unde dispare un lac/);
+    assert.deepEqual(await cut.run("stepOpenF", good), ["legătura"]);
+    assert.equal(cut.state("open").s, "ok");
+    for (const answer of [
+      { raman: "doi", legatura: 7, reluare: [1, 2] },
+      { raman: [900, -1, null], legatura: { t: "x" }, reluare: { de_la: "x", text: {} } },
+      { reluare: { de_la: 54, pana_la: 900, text: "Toma." } },
+      { reluare: { de_la: 20, pana_la: 18, text: "Toma pe ponton." } },
+      {},
+    ]) {
+      const one = lake();
+      await one.run("stepOpenF", { ...good, legătura: answer });
+      assert.equal(one.state("open").s, "ok", JSON.stringify(answer));
+      assert.deepEqual(
+        [one.A.open.keep, one.A.open.link, one.A.open.echo],
+        [undefined, undefined, undefined],
+      );
+      assert.match(page.filmPlain(one.doc), /Unde dispare un lac[^]*Omul se numea Toma/);
+    }
   });
 });
 

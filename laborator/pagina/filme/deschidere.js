@@ -247,12 +247,18 @@ const linkF = (F, p) => {
    ce scoate s-a auzit deja în deschidere: pleacă și câte un amănunt mărunt de lângă ce s-a auzit („mergea bine”), dar nicio cifră,
    niciun nume, nicio vorbă a cuiva și nicio limită. */
 const metF = (F, k, t) => toldF(F, k, t, 0.6);
+/* „Nu trageți tare, că puteți crăpa chiuveta”, „îl iei la ore fixe”: un pas sau un sfat pentru cel care se uită. La locul lui îi
+   trebuie, chiar dacă l-a auzit și la început. */
+const F_TELL =
+  /(?<![a-z])(?:tu|iti|ti|te|voi|va)(?![a-z])|(?<![a-z])[a-z]{2,}(?:ati|eti|iti)(?![a-z])/;
 const echoF = (F, p) => {
   const e = p.a === 1 && isObj(p.echo) && isObj(p.main) && !p.main.same ? p.echo : null;
   if (!e || !(e.a > p.b && e.b >= e.a && e.b <= F.n) || typeof e.t !== "string") return null;
   const said = `${p.main.t} ${e.t}`,
     left = `${said}. ${F.sents.filter((_, i) => i + 1 > p.b && (i + 1 < e.a || i + 1 > e.b)).join(". ")}`,
     K = Array.from({ length: e.b - e.a + 1 }, (_, i) => e.a + i);
+  if (F.dialog || K.filter((k) => F_TELL.test(foldR(F.sents[k - 1]))).length > K.length / 3)
+    return null;
   return toldF(F, e.a, said, 0.4) &&
     metF(F, e.b, said) &&
     K.filter((k) => metF(F, k, said)).length >= K.length * 0.6 &&
@@ -295,12 +301,15 @@ const twiceF = (F, r, t, sec) =>
 /* Cât ține minte omul că a auzit deja scena: mai târziu, spusă din nou, e o amintire, nu o greșeală de montaj. */
 const F_FRESH = 300;
 /* ce se aude încă o dată, aproape la fel, după ce scena a fost legată; o singură propoziție nu supără pe nimeni, iar una care mai
-   aduce o cifră sau un nume e chiar urmarea */
+   aduce o cifră sau un nume e chiar urmarea; într-un interviu, gazda anunță povestea, iar invitatul o spune */
 const againF = (F, p) => {
-  if (p.a !== 1 || !isObj(p.main) || p.main.same || p.main.cut) return [];
+  if (p.a !== 1 || F.dialog || !isObj(p.main) || p.main.same || p.main.cut) return [];
   const echo = echoF(F, p),
     o = twiceF(F, p, p.main.t, F_FRESH).filter(
-      (k) => !(echo && k >= echo.a && k <= echo.b) && !hardF(F, k, p.main.t),
+      (k) =>
+        !(echo && k >= echo.a && k <= echo.b) &&
+        !hardF(F, k, p.main.t) &&
+        !F_TELL.test(foldR(F.sents[k - 1])),
     );
   return o.length > 1 ? o : [];
 };
@@ -315,7 +324,7 @@ const tillF = (F, r, t, want = r.max) => {
       gone = K.filter((k) => !toldF(F, k, t, 0.5));
     if (
       gone.length <= K.length / 2 &&
-      gone.filter((k) => hardF(F, k, left)).length < 2 &&
+      gone.filter((k) => hardF(F, k, left) || F_TELL.test(foldR(F.sents[k - 1]))).length < 2 &&
       !K.some(
         (k) => limitF(F, k, t) || (F_DEF.test(foldR(F.sents[k - 1])) && !toldF(F, k, t, 0.75)),
       )
@@ -334,7 +343,7 @@ const bareOpenF = (F, r) => {
   while (m < F.n && wordsInF(F, r.b + 1, m) < 40 && F.seg[m] === F.seg[m - 1]) m++;
   return {
     t: saidF(F, r.b + 1, m),
-    idea: "Fără salut: filmul începe cu vorbele tale",
+    idea: "Fără salut, direct cu vorbele tale",
     hits: [],
     from: Array.from({ length: m - r.b }, (_, i) => r.b + 1 + i),
     cut: 1,
@@ -539,7 +548,7 @@ ${openFilmF(ctx)}
 ${parts.map(piece).join("\n\n")}
 
 CUM FACI VARIANTA FINALĂ${both ? ", la fiecare din cele două" : ""}
-- Pornești de la câștigătoare. Ce l-a oprit și ce l-a făcut să vrea din ea rămâne cuvânt cu cuvânt, iar primele cuvinte rămân fapta: „când” și „cine” intră în a doua propoziție, nu în față. Un singur timp: tot la prezent sau tot la trecut. Dacă l-a oprit un rând din alta, îl iei doar dacă vorbește despre același lucru: cine aude o singură dată se încurcă la o primă propoziție despre altceva.
+- Pornești de la câștigătoare. Ce l-a oprit și ce l-a făcut să vrea din ea rămâne cuvânt cu cuvânt, iar primele cuvinte rămân fapta: „când” și „cine” se lipesc de ea în treacăt („mi-a pus pe masă, acum doi ani, o pâine arsă”), nu stau în față și nici singure. Un singur timp: tot la prezent sau tot la trecut. Dacă l-a oprit un rând din alta, îl iei doar dacă vorbește despre același lucru: cine aude o singură dată se încurcă la o primă propoziție despre altceva.
 - Rândul cel mai tare al autorului rămâne în text sau e bătut de ceva și mai tare.
 - Ce merită furat intră doar dacă intră firesc, în locul a ceva mai slab și din aceeași scenă. Nu lipești două variante una de alta: a doua scenă, al treilea nume și al treilea an rămân afară.
 - Locul moale îl ascuți: mai scurt, mai concret. Vorbele omului îți arată unde, nu sunt de copiat: vocea rămâne a autorului. Dacă nu poți decât să adaugi, îl tai. Deschiderea se termină în clipa cea mai încordată: ce vine după ea se taie sau, dacă trebuie știut, trece înaintea ei.
@@ -583,7 +592,7 @@ ${late.length ? `Precizarea „${saidList(F, late)}” se aude oricum, după pri
 CE DAI
 1. „raman”: numerele propozițiilor din ce spunea autorul fără de care ce urmează nu se înțelege: cine vorbește, de unde, de când. Se aud imediat după deschidere, cuvânt cu cuvânt. Cel mult două, de obicei una sau niciuna. Salutul, anunțul și cuprinsul nu rămân.
 2. „legatura”: prima propoziție care se aude după deschidere (prima din „raman” sau, dacă nu rămâne niciuna, propoziția ${O.b + 1}). Dacă omul s-ar pierde acolo, fiindcă sare în altă vreme, în alt loc sau la alt om, o scrii întreagă, cuvânt cu cuvânt, cu un cuvânt sau două în față care îl aduc acolo: „Azi sunt brutar de nouă ani…”, „Până atunci, cocea mama…”. Nu anunți și nu promiți nimic („vă spun imediat”, „dar să începem cu începutul”): sună a momeală. null dacă se leagă singură.
-3. „reluare”: dacă scena din deschidere se mai spune o dată în ce urmează, omul crede că s-a stricat filmul. Dai propozițiile care o spun din nou („de_la”–„pana_la”, la rând, în același capitol) și ce se aude în locul lor: una sau două propoziții scurte, în vocea autorului, care îl aduc înapoi la omul sau la lucrul din deschidere și lasă povestea să meargă mai departe. Cel mai firesc se prinde de propoziția dinainte („La fel și bărbatul cu pâinea arsă.”, „Așa am ajuns în dimineața cu cuptorul rece.”); „mă întorc la…” doar dacă altfel nu se leagă. Nu spui din nou fapta și nu aduni ce a rămas pe dinafară: un amănunt mărunt („mergea bine”) poate pleca. O cifră, un nume, o vorbă sau o limită care nu s-a auzit rămâne: propoziția ei nu intră în bucata scoasă. Nimic care nu e în film. Citești cu voce tare propoziția dinainte, textul tău și propoziția de după: se leagă? null dacă scena nu mai vine.
+3. „reluare”: dacă scena din deschidere se mai spune o dată în ce urmează, omul crede că s-a stricat filmul. Dai propozițiile care o spun din nou („de_la”–„pana_la”, la rând, în același capitol) și ce se aude în locul lor: una sau două propoziții scurte, în vocea autorului, care îl aduc înapoi la omul sau la lucrul din deschidere și lasă povestea să meargă mai departe. Ultima propoziție a scenei, dacă ea e lovitura („Dar e pâinea mea.”), o lași în film: o vorbă scurtă auzită a doua oară, la locul ei, e ecou, nu repetare. Pașii și sfaturile pentru cel care se uită nu le scoți. Textul tău se prinde cel mai firesc de propoziția dinainte („La fel și bărbatul cu pâinea arsă.”, „Așa am ajuns în dimineața cu cuptorul rece.”); „mă întorc la…” doar dacă altfel nu se leagă. Nu spui din nou fapta și nu aduni ce a rămas pe dinafară: un amănunt mărunt („mergea bine”) poate pleca. O cifră, un nume, o vorbă sau o limită care nu s-a auzit rămâne: propoziția ei nu intră în bucata scoasă. Nimic care nu e în film. Citești cu voce tare propoziția dinainte, textul tău și propoziția de după: se leagă? null dacă scena nu mai vine.
 
 Răspunde DOAR cu JSON; în texte, vorbele oamenilor stau între „ și ”, niciodată între ghilimele drepte:
 {"raman":[],"legatura":"..." sau null,"reluare":{"de_la":<numărul>,"pana_la":<numărul>,"text":"..."} sau null}`;
@@ -800,7 +809,8 @@ const openNeedF = (T) => {
     seamF(T) ? "legătura deschiderii cu restul filmului" : "",
   ].filter(Boolean);
 };
-/* deschiderea e gata și e alta decât a autorului, dar încă nu s-a uitat nimeni cum se leagă de film */
+/* Deschiderea e gata și e alta decât a autorului, dar încă nu s-a uitat nimeni cum se leagă de film. Într-un interviu nu e nimic de
+   legat: după gazdă răspunde invitatul, cu vorbele lui. */
 const seamF = (T) => T.spans[0] && T.fin[0] && !T.fin[0].own && !T.seam;
 
 /* ---------- pasul ---------- */
@@ -991,6 +1001,7 @@ async function stepOpenF(ctx) {
   }
   /* cum se aude deschiderea lângă restul filmului; dacă locul unde scena revine n-a ieșit bine, încă o încercare */
   let miss = "";
+  if (F.dialog) T.seam = 1;
   for (let go = 0; go < 2 && seamF(T) && !ctx.rl; go++) {
     ctx.st("open", "run", "Claude leagă deschiderea de restul filmului…");
     try {

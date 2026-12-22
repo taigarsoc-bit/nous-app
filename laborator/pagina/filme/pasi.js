@@ -1208,7 +1208,7 @@ REGULI FĂRĂ EXCEPȚIE:
 - Faptele rămân la fel: nu schimbi cifre, nume, date sau unități, nu rotunjești, nu socotești cifre noi, nu scoți un „nu”, un „poate”, un „cam” sau sursa („povestește X”, „susțin procurorii”, „arată un studiu”) și nu adaugi surse noi.
 - Ce e între ghilimele, de orice fel, rămâne cuvânt cu cuvânt și întreg, chiar dacă citatul ține mai multe propoziții: nu tai din el, nu pui nimic în el, nu-l spui altfel. Un citat se taie doar întreg, cu tot cu propoziția care îl anunță.${quoted.length ? ` În bucata asta sunt citate de mai multe propoziții: ${quoted.join(", ")}.` : ""}
 - Marcajele [de verificat] și [de verificat: …] din text rămân lângă lucrul de care țin; altele noi nu pui. Parantezele rotunde fac parte din text: le păstrezi sau spui ce e în ele.
-- Vocea autorului rămâne: expresiile, persoana, tonul. „…” după o propoziție e o pauză pusă de el: dacă schimbi acolo, o păstrezi.${F.turns.length ? ` Numele din paranteze pătrate e cel care vorbește, până la următorul nume: nu-l scrie în text și nu muta vorbele de la unul la altul. Ca să adaugi ceva la începutul vorbelor cuiva, schimbă prima lui propoziție.` : ""}
+- Vocea autorului rămâne: expresiile, persoana, tonul. „…” după o propoziție e o pauză pusă de el: dacă schimbi acolo, o păstrezi.${F.turns.length ? ` Numele din paranteze pătrate e cel care vorbește, până la următorul nume: nu-l scrie în text și nu muta vorbele de la unul la altul.${F.dialog && hostF(F) ? ` Schimbi și adaugi doar la ${hostF(F)}; vorbele celuilalt sunt ale lui, deci din ele poți doar tăia o propoziție întreagă.` : ""} Ca să adaugi ceva la începutul vorbelor cuiva, schimbă prima lui propoziție.` : ""}
 - Propoziții ușor de spus cu voce: în medie sub 15 cuvinte, niciuna peste 30, cel mult 3 numere.
 - Nu tai firele care se plătesc mai târziu, întrebarea mare sau răspunsul ei, și nici un fapt de care omul are nevoie: un prag, un termen, un avertisment, o limită („nu toate”, „la cei mari e altfel”), o nereușită. Nu muți propoziții: nu tai dintr-un loc ca să pui în altul.
 - Fără „și asta nu e tot”, „rămâi până la final”, fără „nu e X, e Y” în lanț, fără lecții generale la capăt de capitol, fără sfaturi strecurate în poveste, fără recapitulări.
@@ -1665,6 +1665,11 @@ const tagOf = (F, p) => {
       !NOTE_LABELS.has(k),
   };
 };
+/* cine altcineva decât gazda sau povestitorul vorbește în propozițiile a–b; null dacă nu e interviu sau nu e limpede cine e gazda */
+const guestF = (F, a, b) => {
+  const host = F.dialog && hostF(F);
+  return (host && F.by.slice(a - 1, b || a).find((w) => w && w !== host)) || null;
+};
 /* O schimbare intră în text doar dacă nu aduce cifre, nume, surse sau citate noi, nu schimbă un nume, o cifră sau o unitate cu alta, nu atinge un citat, nu răstoarnă un „nu”, nu scoate sursa, rezerva sau un marcaj [de verificat], nu mută vorbele de la un om la altul și nu taie ce ține filmul.
    said = deschiderea și finalul alese: ce s-a spus acolo nu se pierde din film.
    Ce nu poate prinde codul (un fapt spus altfel) prinde verificarea făcută de Claude, după. */
@@ -2118,7 +2123,10 @@ function editGuard(F, M, vocab, src, said = "") {
       sourceNew(n, fix) ||
       quotesBad(e, fix);
     if (bad) return bad;
-    if (add) return null;
+    /* Într-un interviu, vorbele invitatului sunt ale lui: o propoziție de-a lui se poate tăia, nu și rescrie. */
+    const guest = guestF(F, add ? (e.next ? e.a + 1 : Math.max(1, e.a)) : e.a, add ? 0 : e.b),
+      own = guest ? `punea vorbe noi în gura lui ${guest}` : null;
+    if (add) return own;
     /* o întrebare („cine ar fi putut…?”) nu înmoaie nimic */
     const firm = foldC(n.replace(/[^.!?…]*\?/g, " "), dia);
     if (!fix && F_MAYBE.test(firm) && !F_MAYBE.test(foldC(old, dia)) && !srcOf(old, dia).length)
@@ -2160,7 +2168,7 @@ function editGuard(F, M, vocab, src, said = "") {
         if (e.a === e.b ? !(k >= 0.34 || q) : !(k >= 0.4 || (q && k >= 0.2)))
           return "ar fi scos întrebarea mare, răspunsul sau un fir plătit mai târziu";
       }
-    return null;
+    return own;
   };
 }
 const lo = (c) => (c.from === 1 ? 0 : c.from);
@@ -2610,7 +2618,7 @@ const checkPromptF = (ctx, L) => {
     };
   /* cine spune textul nou */
   const by = (e) => F.by[(e.next ? e.a + 1 : Math.max(1, e.a)) - 1] || NARATOR;
-  return `Ești redactor de fapte la un film lung de YouTube. FILMUL: ${filmLine(ctx)}. Un editor a propus schimbările de mai jos. NU judeci stilul și nu propui altele. Pentru fiecare spui un singur lucru: dacă se schimbă un FAPT: cine, ce, cât, când, unde, de ce, cine o spune, sau dacă sună mai sigur decât înainte; la o tăietură, dacă rămâne în film o afirmație fără sursa, rezerva sau limita ei („nu toate”) ori dacă pleacă o nereușită și restul pare mai bun decât a fost; la o adăugire sau la o schimbare din mijloc, dacă spune ceva ce nu reiese din film ori îi cere publicului să facă ceva ce autorul nu-i cere.
+  return `Ești redactor de fapte la un film lung de YouTube. FILMUL: ${filmLine(ctx)}. Un editor a propus schimbările de mai jos. NU judeci stilul și nu propui altele. Pentru fiecare spui un singur lucru: dacă se schimbă un FAPT: cine, ce, cât, când, unde, de ce, cine o spune, sau dacă sună mai sigur decât înainte; la o tăietură, dacă rămâne în film o afirmație fără sursa, rezerva sau limita ei („nu toate”) ori dacă pleacă o nereușită și restul pare mai bun decât a fost, ori un pas sau un avertisment de care omul are nevoie și care nu se mai aude în altă parte; la o adăugire sau la o schimbare din mijloc, dacă spune ceva ce nu reiese din film ori îi cere publicului să facă ceva ce autorul nu-i cere.
 Vorbele pe care textul filmului le pune între ghilimele, de orice fel, sunt citate: rămân cuvânt cu cuvânt, întregi și spuse de același om; dacă lipsește un cuvânt, e altul sau sunt puse la altcineva, scrii "altfel".${F.turns.length ? ` Numele din paranteze pătrate e cel care vorbește, până la următorul nume: dacă vorbele sau faptele unuia ajung la altul, scrii "altfel".` : ""}${
     L.some((e) => e.open)
       ? `
