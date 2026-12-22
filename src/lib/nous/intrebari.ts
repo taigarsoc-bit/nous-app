@@ -220,14 +220,14 @@ const Q_STEMS = Q_WORDS.filter(({ start, trade }) => trade && /^ [a-z]{6,}$/.tes
 const Q_ORDINARY = new RegExp(
   `^(?:${`
   afacer apreci(?!e[ri]) autor avers avertiz advers batoa butoa(?!ne) bucat[ae]$ bucatele$ bucatar cadrul caldur cantar carier
-  carour carbur carul$ cautat cautai catar certific chestiona chip cip clint$ clipe comanch comand[eo]r$ comanz comenta(?!r)
+  carour carbur carul$ cautat cautai catar certific chestiona chip cip clint clipe comanch comand[eo]r$ comanz comenta(?!r)
   comet compani concure[az] conuri coruri cosuri cuier decrip delicioas departe deschi descif descui desigur despart desprin
-  detect experien formul furnizar incas indign insin librar livra(?!r) magazi[ae]$ maici marchi marci marii$ marir montag
+  detect documenta(?!r) experien formul furnizar incas indign insin librar livra(?!r) magazi[ae]$ maici marchi marci marii$ marir montag
   montan montat monta$ montam$ montau montal notificat numarar obligat ofer osului paga parchet perturb poetul portar posta(?!r)
-  postat postas postei$ poster postur presul$ pretoria pretui pretut preot premiu probe produc profitat$ profitabil programat promit promova
+  postat postas postei$ poster postur povestil presul$ pretoria pretui pretut preot premiu probe produc profitat$ profitabil programat promit promova
   promove promovez promovi propu proteze? prototip raiduri recens recent reduce$ reduce[am] reduci$ reduceti$ reglam retrag
   rezerv rezolv(?!am) satului scanar scriit scriet secund securi sefului sexului setar sonda$ sotului specific[ai]$ specializ
-  sponsori[i]?$ stript suspens sutur taran tarat targul targuri termeni$ tint(?:i$|in|uit) tarabo variat vanator verific(?!am)
+  sponsori[i]?$ stript subtir suspens sutur taran tarat targul targuri termeni$ tint(?:i$|in|uit) tarabo variat vanator verific(?!am)
   versiune$ vindec vinde[at] vindeti`
     .trim()
     .split(/\s+/)

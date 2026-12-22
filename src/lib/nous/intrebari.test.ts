@@ -165,7 +165,8 @@ describe("de la întrebare la lege", () => {
       cine răspunde de securitatea blocului?
       ce parchet aleg?
       am verificat la medic și sunt bine
-      cum reduc stresul?`))
+      cum reduc stresul?
+      am părul subțire, ce fac?`))
       assert.deepEqual(askedLaws(text), [], text);
     // O greșeală adevărată se repară în continuare.
     for (const [ask, law] of [
