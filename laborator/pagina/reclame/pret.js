@@ -259,9 +259,9 @@ const P_OPINIONS =
   /\brecenzi|\bpareri|★|\bstele\b|\b(?:il|o|le|va) recomand\b|\brecomand (?:cu|din|produs|magazin|tuturor)/;
 /* ce e între ghilimele a spus altcineva */
 const pQuoted = (T) => adFlat((T.full.match(/[„“"«][^„“”"«»]{3,400}[”“"»]/g) || []).join(" . "));
-/* laude care țin locul unei sume lipsă */
+/* laude care țin locul unei sume lipsă; „prețuri speciale pentru firme” spune cui i se dau, deci nu e o laudă */
 const P_VAGUE =
-  "pret(?:ul|uri|urile)? (?:(?:e|este|sunt|foarte|extrem de|super) )*(?:bun|bune|mic|mici|accesibile?|avantajos|avantajoase|atractive?|competitive?|rezonabile?|excelente?|pentru (?:orice|toate) buzunar[a-z]*)(?! de la \\d)";
+  "super pret(?:ul|uri|urile)?|pret(?:ul|uri|urile)? (?:foarte )?speciale?(?! (?:pentru|la) (?:firm|compan|cantit|comenzi|grup|membr|abonat|pension|stude|elev|copii|profesor|revanz))|pret(?:ul|uri|urile)? (?:(?:e|este|sunt|foarte|extrem de|super) )*(?:bun|bune|mic|mici|accesibile?|avantajos|avantajoase|atractive?|competitive?|rezonabile?|excelente?|pentru (?:orice|toate) buzunar[a-z]*)(?! de la \\d)";
 /* „am luat casa la un preț bun” e o poveste: la „altceva”, contează doar când chiar se vinde */
 const P_SELLING =
   /\b(?:ofert[aei]|vand|vindem|de vanzare|vanzar[a-z]*|comanda(?:ti)?|cumpara(?:ti)?|rezerva(?:ti)?|inscrie|produsele|serviciile|clienti[a-z]*|cliente[a-z]*)\b/;
@@ -340,7 +340,7 @@ function pPeople(T) {
 /* ---------- codul de reducere ---------- */
 /* „codul VARA20”, „voucher de 50 de lei”; nu codul poștal, codul QR, codul firmei sau căsuța „ai un cod?” de pe o pagină */
 const P_CODE =
-  /\b(?:[Cc]od|COD)(?:ul|UL)?(?:\s+(?:de reducere|promo[a-zț]*))?\s*:?\s*[„"'“]?(?!(?:QR|CUI|CIF|IBAN|CAEN|EAN|PIN|PUK|OTP|SMS|AWB|RAL|SWIFT|BIC|CNP|CVV|CVC|ISBN|SKU|HEX)\b|RO\d)(?=[A-Z\d-]*[A-Z])[A-Z\d][A-Z\d-]{2,}|\b(?:[Cc]upon|[Vv]oucher)(?:ul|ului)? de (?:reducere|\d+ ?(?:%|de lei|lei))/;
+  /\b(?:[Cc]od|COD)(?:ul|UL)?(?:\s+(?:(?:de\s+)?(?:reducere|discount|voucher|cupon)|promo[a-zț]*|(?:DE\s+)?(?:REDUCERE|DISCOUNT)|PROMO[A-ZȚ]*))?\s*:?\s*[„"'“]?(?!(?:QR|CUI|CIF|IBAN|CAEN|EAN|PIN|PUK|OTP|SMS|AWB|RAL|SWIFT|BIC|CNP|CVV|CVC|ISBN|SKU|HEX)\b|RO\d)(?=[A-Z\d-]*[A-Z])[A-Z\d][A-Z\d-]{2,}|\b(?:[Cc]upon|[Vv]oucher)(?:ul|ului)? de (?:reducere|\d+ ?(?:%|de lei|lei))/;
 /* „Scaun de birou, cod SC204, redus cu 20%”: fără „codul”, „promo” sau un cuvânt întreg în el, ca VARA20, e codul produsului */
 const P_PROMO = /codul|promo|reducere|cupon|voucher|[„"'“]|\b[A-Z]{3,}\d{0,2}$/i;
 /* „Folosește codul A52B la ușă”: deschide o poartă, nu o ofertă */

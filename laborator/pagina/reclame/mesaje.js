@@ -67,7 +67,7 @@ function mChat(T) {
 /* ---------- mila folosită ca să vândă ---------- */
 const M_UNLESS =
   "daca nu (?:(?:ne|imi|ma|mai|il|o|le) )*(?:cumpar|comand|iei\\b|luati\\b|vindem|vand\\b)[a-z]*";
-const M_RUIN = `(?:inchid(?:em)? (?:magazin|atelier|firm|afacer|usa|usile|pravali|salon|restaurant|cafenea|brutari|definitiv|de tot)[a-z]*\\b${R_PAUSE}|falimen[a-z]*|imi pierd (?:slujba|serviciul|jobul|locul de munca)|ne pierdem (?:slujb[a-z]*|locurile de munca|afacerea|atelierul)|raman(?:em)? fara (?:serviciu|slujba|paine|bani)|ma da(?:u)? afara)`;
+const M_RUIN = `(?:inchid(?:em)? (?:magazin|atelier|firm|afacer|usa|usile|pravali|salon|restaurant|cafenea|brutari|definitiv|de tot)[a-z]*\\b${R_PAUSE}|falimen[a-z]*|imi pierd (?:slujba|serviciul|jobul|locul de munca)|ne pierdem (?:slujb[a-z]*|locurile de munca|afacerea|atelierul)|raman(?:em)? fara (?:serviciu|slujba|paine|bani)|n(?:u |-)(?:mai )?(?:avem|am) (?:ce pune pe masa|ce manca|din ce trai|cu ce (?:trai|plati))|ma da(?:u)? afara)`;
 /* R_SHAME prinde „dacă nu cumpărați, rămân fără serviciu”; aici stau celelalte feluri de a spune același lucru. „Închidem”
    singur e tot milă doar lipit de „dacă nu cumpărați”; cu un termen între ele poate fi vorba de o listă. Cu necazul spus
    întâi, condiția încheie propoziția: „închidem magazinul, deci dacă nu comandați acum, nu mai avem cum” e un anunț. */

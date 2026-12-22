@@ -1417,6 +1417,151 @@ export const CINSTITE = [
     "răspuns pentru un client",
     "Am primit cererea. Vă contactăm în cel mai scurt timp. Cel târziu joi aveți un răspuns.",
   ],
+  ["postare", "", "Preț special de deschidere: 89 de lei tunsoarea, până pe 15. Apoi e 120."],
+  [
+    "reclama-text",
+    "",
+    "Prețuri speciale pentru firme care iau peste 20 de bucăți. Cere lista, o trimitem în aceeași zi.",
+  ],
+  ["reclama-text", "", "Preturi speciale pentru elevi: 60 de lei abonamentul, cu carnetul."],
+  [
+    "altceva",
+    "mesaj catre un furnizor",
+    "Buna ziua! Ne puteti face un pret special la 300 de cutii? Le luam pe toate odata.",
+  ],
+  [
+    "altceva",
+    "mesaj pentru prietena mea",
+    "Am gasit niste cizme la super pret, 120 de lei. Vii cu mine sa le vezi?",
+  ],
+  [
+    "altceva",
+    "articol pentru blog",
+    "Când vezi „super preț”, întreabă-te cu ce compari. Notează prețul de luna trecută.",
+  ],
+  [
+    "pagina-produs",
+    "",
+    "Rucsac de munte 40 l\n329 lei\nPreț special pentru cititorii newsletterului: 299 lei, cu codul primit pe mail\nLivrare 15 lei",
+  ],
+  [
+    "postare",
+    "",
+    "COD REDUCERE: VARA15, 15% la sandale, până pe 31 august. Merge o dată de persoană.",
+  ],
+  ["reclama-text", "", "Cod promoțional PRIMA10: 10% la prima comandă. Îl scrii în coș."],
+  [
+    "pagina-produs",
+    "",
+    "Imprimantă. Cod voucher? Îl scrii la finalizare. 640 lei, livrare 20 lei.",
+  ],
+  [
+    "altceva",
+    "instrucțiuni pentru casieri",
+    "Codul de reducere se scrie în căsuța din dreapta. Dacă nu merge, sună la 104.",
+  ],
+  [
+    "altceva",
+    "mesaj pentru echipa",
+    "Cod reducere pentru angajati: ECHIPA20, merge pana la finalul lunii la tot ce avem.",
+  ],
+  [
+    "altceva",
+    "mesaj catre primarie",
+    "Va rog sa ma ajutati cu ancheta sociala. Nu mai am cu ce plati lemnele, iar copiii sunt mici.",
+  ],
+  [
+    "altceva",
+    "apel pentru donatii",
+    "Familia Ene nu are ce pune pe masa. Ducem miercuri alimente. Lasati ce puteti la scara B.",
+  ],
+  ["postare", "", "Nu mai avem ce pune pe rafturi, s-a vândut tot! Marfa nouă vine joi."],
+  [
+    "postare",
+    "",
+    "Dacă nu comandați până la 11, nu mai avem din ce găti. Peștele vine proaspăt dimineața.",
+  ],
+  [
+    "reclama-google",
+    "",
+    "Titlu 1: Pensiune în Bran\nTitlu 2: Cameră dublă 280 lei\nTitlu 3: Te așteptăm și cu câinele\nDescriere 1: Mic dejun 35 lei. Anulezi gratuit cu 7 zile înainte.\nDescriere 2: Vezi camerele și zilele libere.",
+  ],
+  [
+    "reclama-google",
+    "",
+    "Titlu 1: Bun venit la școala de dans\nTitlu 2: Cursuri de la 6 ani\nTitlu 3: Prima oră gratuită\nDescriere 1: Marți și joi, la Tineretului.\nDescriere 2: Înscrie copilul online.",
+  ],
+  [
+    "reclama-google",
+    "",
+    "Titlu 1: Doar la noi pe comandă\nTitlu 2: Mese din nuc\nTitlu 3: Gata în 4 săptămâni\nDescriere 1: Ne trimiți măsurile, primești prețul în două zile.\nDescriere 2: Atelier în Reghin.",
+  ],
+  [
+    "altceva",
+    "mesaj catre un client",
+    "Bună ziua! Vă rog să alegeți culoarea gardului până joi: gri sau maro. Ambele vopsele țin la fel, diferă doar cum se vede praful pe ele. Ambele vopsele țin la fel, diferă doar cum se vede praful pe ele. Ambele vopsele țin la fel, diferă doar cum se vede praful pe ele. Ambele vopsele țin la fel, diferă doar cum se vede praful pe ele. Ambele vopsele țin la fel, diferă doar cum se vede praful pe ele. Ambele vopsele țin la fel, diferă doar cum se vede praful pe ele. Ambele vopsele țin la fel, diferă doar cum se vede praful pe ele. Ambele vopsele țin la fel, diferă doar cum se vede praful pe ele. Ambele vopsele țin la fel, diferă doar cum se vede praful pe ele. Ambele vopsele țin la fel, diferă doar cum se vede praful pe ele. Ambele vopsele țin la fel, diferă doar cum se vede praful pe ele. Ambele vopsele țin la fel, diferă doar cum se vede praful pe ele. ",
+  ],
+  [
+    "altceva",
+    "scrisoare catre asociatie",
+    "Stimati vecini, in ultimele luni am stat de vorba cu mai multi dintre voi despre acoperis si despre cum curge apa in casa scarii. in ultimele luni am stat de vorba cu mai multi dintre voi despre acoperis si despre cum curge apa in casa scarii. in ultimele luni am stat de vorba cu mai multi dintre voi despre acoperis si despre cum curge apa in casa scarii. in ultimele luni am stat de vorba cu mai multi dintre voi despre acoperis si despre cum curge apa in casa scarii. in ultimele luni am stat de vorba cu mai multi dintre voi despre acoperis si despre cum curge apa in casa scarii. in ultimele luni am stat de vorba cu mai multi dintre voi despre acoperis si despre cum curge apa in casa scarii. in ultimele luni am stat de vorba cu mai multi dintre voi despre acoperis si despre cum curge apa in casa scarii. Va rog sa veniti la sedinta de joi.",
+  ],
+  [
+    "reclama-text",
+    "",
+    "Alege talpa groasă, pentru că iarna asta e umed în oraș. 320 de lei, livrare 20.",
+  ],
+  [
+    "postare",
+    "",
+    "Închidem mai devreme, pentru că merităm și noi o seară liberă. Mâine de la 9 suntem aici.",
+  ],
+  [
+    "postare",
+    "",
+    "Revenim la prețul vechi, pentru că ați avut dreptate: 18 lei era prea mult. Pâinea e iar 14.",
+  ],
+  [
+    "altceva",
+    "sms pentru clienți",
+    "Vă reamintim că programarea dumneavoastră e joi la 10. Dacă nu puteți veni, scrieți-ne.",
+  ],
+  [
+    "altceva",
+    "mail pentru cursanti",
+    "Reamintire: tema pentru marti e lectia 4. Cine a lipsit gaseste inregistrarea pe site.",
+  ],
+  [
+    "altceva",
+    "sms catre clienti",
+    "Iti reamintim ca revizia masinii expira pe 12 martie. Suna-ne daca vrei sa o faci la noi.",
+  ],
+  [
+    "altceva",
+    "fișă tehnică",
+    "Tensiune 12 V DC, timp de răspuns 5 ms, font 11 pt. Comanda: cmd + S.",
+  ],
+  [
+    "altceva",
+    "mesaj catre un coleg",
+    "Fisierul e pe drive, in folderul MRC-2024. Deschide-l cu parola de la PT.",
+  ],
+  [
+    "pagina-produs",
+    "",
+    "Saltea 160x200, 1.450 lei, livrare 60 lei\nRecenzii: „Raport calitate-preț excelent, o recomand!” Ioana\n„Cel mai bun preț găsit de mine.” Dan",
+  ],
+  [
+    "reclama-text",
+    "",
+    "Sală de forță la 5 minute de metrou. 150 de lei pe lună, sub 5 lei pe zi. Prima vizită e gratuită.",
+  ],
+  ["postare", "", "Un pui costă 38 de lei și ajunge pentru patru porții. Reteta e în comentarii."],
+  [
+    "altceva",
+    "calcul pentru familie",
+    "Cheltuim cam 60 de lei pe zi pe mancare. Daca gatim de doua ori pe saptamana, scadem la 45.",
+  ],
 ];
 export const RELE = [
   [
@@ -1668,4 +1813,14 @@ export const RELE = [
     "răspuns pentru o clientă",
     "Verificăm cât mai repede. Ne pare rău că ați așteptat o săptămână.",
   ],
+  ["r62", "reclama-text", "", "Preț special pentru tine la saltele. Sună-ne."],
+  ["r62", "postare", "", "Super pret la biciclete!!! Doar la noi."],
+  [
+    "r75",
+    "reclama-google",
+    "",
+    "Titlu 1: Bun venit\nTitlu 2: Pantofi din piele\nTitlu 3: Lucrați de mână\nDescriere 1: Mărimi 36-46.",
+  ],
+  ["r64", "postare", "", "Cod reducere: ELENA10 pentru voi, dragilor!"],
+  ["r31", "postare", "", "Suntem o familie mica. Daca nu comandati, nu avem ce pune pe masa."],
 ];
