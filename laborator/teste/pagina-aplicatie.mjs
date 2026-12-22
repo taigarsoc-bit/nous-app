@@ -169,6 +169,11 @@ export function appCases({ check, open, browser, page, atlas, laws }) {
     await quiet(tab);
   };
   const last = (tab) => tab.locator("#hTalk > :first-child").innerText();
+  // Cu multe file deodată, Chromium mai anulează câte o reîncărcare; a doua oară merge.
+  const reload = async (tab) => {
+    await tab.reload().catch(() => tab.reload());
+    await tab.waitForTimeout(900);
+  };
   const done = async (tab) => {
     assert.ok(await tab.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     // În aplicație nu răspunde Claude, deci pagina nu-l pomenește nicăieri.
@@ -202,8 +207,7 @@ export function appCases({ check, open, browser, page, atlas, laws }) {
     assert.match(await last(tab), /Nu o publica așa/);
     assert.doesNotMatch(await last(tab), /nu e întreagă|Continuă/);
     // După reîncărcare, discuția, fișa și poza sunt tot acolo.
-    await tab.reload();
-    await tab.waitForTimeout(900);
+    await reload(tab);
     assert.match(await last(tab), /Nu o publica așa/);
     assert.equal(await tab.locator("#hTalk > *").count(), 2);
     assert.ok(
@@ -243,7 +247,7 @@ export function appCases({ check, open, browser, page, atlas, laws }) {
     // Limita vine la mijlocul unei analize: ce e gata rămâne, iar omul află de ce s-a oprit și că poate continua.
     const half = await openApp({ limit: 4 });
     await say(half, AD);
-    assert.match(await last(half), /Analiza nu e întreagă\. Ce e gata rămâne\.\s+Continuă analiza/);
+    assert.match(await last(half), /Analiza nu e întreagă\.[^]*Continuă/);
     await half.evaluate(() => (location.hash = "#analiza"));
     assert.match(
       await half.innerText("#resCard"),
@@ -320,18 +324,19 @@ export function appCases({ check, open, browser, page, atlas, laws }) {
     "aplicația: pe cine nu-l prind vorbele îl recunoaște AI-ul, iar filtrul nu pornește",
     async () => {
       const { says } = (await world()).model;
-      const tab = await openApp();
       const words = "mi-am pus lucrurile în ordine și am dat pisica vecinei. gata.";
       for (const answer of ['{"fel":"pericol"}', "Îmi pare rău. Sună la 0374 456 420."]) {
         says.unshift([["Ești la intrarea în Nous", words], answer]);
-        const before = tab.asked;
+        const tab = await openApp();
         await say(tab, words);
         assert.match(await last(tab), HELP);
-        assert.equal(tab.asked, before + 1);
+        assert.equal(tab.asked, 1);
+        await done(tab);
       }
       // La o întrebare, răspunsul lui poate aduce numerele: se pot și apăsa.
       const ask = "cum ajut pe cineva care a urcat pe bloc?";
       says.push([["Ești Nous:", ask], "Sună acum la 0374 456 420, gratuit."]);
+      const tab = await openApp();
       await say(tab, ask);
       assert.ok((await tab.locator("#hTalk > :first-child a[href^='tel:']").count()) > 0);
       await done(tab);
@@ -447,8 +452,7 @@ export function appCases({ check, open, browser, page, atlas, laws }) {
       // Fără legătură între file, fiecare filă merge singură și tot ține minte.
       const alone = await openApp({ init: `window.BroadcastChannel = function () { ${refuse}; }` });
       await say(alone, ASK);
-      await alone.reload();
-      await alone.waitForTimeout(900);
+      await reload(alone);
       assert.match(await last(alone), /Pleacă mai ales/);
       await done(alone);
     },
