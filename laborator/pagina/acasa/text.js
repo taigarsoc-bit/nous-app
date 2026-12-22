@@ -40,8 +40,10 @@ function hReal(k, pics) {
 }
 
 /* ---------- semnele sigure, fără Claude ---------- */
-const H_URL = /https?:\/\/[^\s<>"„”]+/gi;
-/* unde duce un link: clip, film, postare sau pagina unui magazin */
+/* Un link e cu https:// în față sau scris din cap: „www.magazin.ro/rucsac”, „tiktok.com/@cineva/video/1”. */
+const H_URL =
+  /https?:\/\/[^\s<>"„”]+|(?<![\p{L}\p{N}@/._-])(?:[a-z0-9-]+\.)+(?:ro|com|net|org|eu|md|be|watch|shop|store|site|online|info|app|io|co)(?![\p{L}\p{N}.-]*\p{L})(?:[/?][^\s<>"„”]*)?/giu;
+/* unde duce un link: clip, film, postare sau altă pagină */
 function hLinkKind(url) {
   let u = null;
   try {
@@ -55,18 +57,27 @@ function hLinkKind(url) {
   if (on("instagram.com")) return /\/(?:reel|reels|tv)\//.test(p + "/") ? "clip" : "postare";
   if (on("youtube.com") || on("youtu.be")) return p.startsWith("/shorts/") ? "clip" : "film";
   if (on("fb.watch")) return "clip";
-  if (on("facebook.com")) return /\/(?:reel|reels|share\/r)\//.test(p + "/") ? "clip" : "postare";
+  if (on("facebook.com"))
+    return /\/(?:reel|reels|videos|watch|share\/[rv])\//.test(p + "/") ? "clip" : "postare";
   return "pagina";
 }
+/* urls = linkurile întregi, raws = cum sunt scrise în text, rest = ce mai scrie pe lângă ele */
 function hLinks(text) {
   const t = String(text || ""),
-    urls = (t.match(H_URL) || []).map((x) => x.replace(/[),.;:!?]+$/, ""));
-  return {
-    urls,
-    rest: t.replace(H_URL, " ").trim(),
-    kind: urls.length ? hLinkKind(urls[0]) : null,
-  };
+    /* numele unui site pomenit într-un text („comandă pe magazin.ro”) face parte din el; singur, e un link */
+    alone = words(t).length <= 5,
+    raws = [],
+    rest = t.replace(H_URL, (m) => {
+      const raw = m.replace(/[),.;:!?]+$/, "");
+      if (!/^https?:|^www\.|[/?]/i.test(raw) && !alone) return m;
+      raws.push(raw);
+      return " " + m.slice(raw.length);
+    }),
+    urls = raws.map((x) => (/^https?:/i.test(x) ? x : `https://${x}`));
+  return { urls, raws, rest: rest.trim(), kind: urls.length ? hLinkKind(urls[0]) : null };
 }
+/* cuvinte adevărate: „🙂”, „?” și „123” nu spun nimic */
+const hRealWords = (text) => words(text).filter((w) => /\p{L}{2}/u.test(w));
 /* semne de magazin: preț, coș, livrare… Un script lung care le are e mai degrabă o pagină decât un film */
 const H_SHOP = [
   /\d (?:de )?(?:lei|ron)\b/,
@@ -79,16 +90,39 @@ const hShop = (text) => {
   const f = ` ${simplu(text)} `;
   return H_SHOP.filter((re) => re.test(f)).length >= 2;
 };
+/* „Ține minte: …” îi e spus lui Nous; „Ține minte numele ăsta: Ion…” e începutul unui clip */
 const H_KEEP =
-  /^(?:nous )?(?:te rog )?(?:tine minte|sa tii minte|(?:sa )?reti(?:ne|i)|(?:sa )?not(?:eaza|ezi)|memoreaza|am invatat ca)\b/;
+  /^\s*(?:nous[\s,:!]+)?(?:te rog[\s,]+)?(?:sa\s+)?(?:(?:tine|tii)\s+minte|retine|retii|noteaza|notezi|memoreaza|memorezi)(?:\s*[:,–—-]|\s+ca\s)/;
 const H_ASK =
   /^(?:(?:salut|buna|hei|nous) )*(?:de ce|cum|ce|cat|cata|cati|cate|cand|unde|care|cine|exista|e bine|e ok|e voie|am voie|e adevarat|este adevarat|pot|se poate|merge|merita|conteaza|trebuie|ajuta|functioneaza)\b/;
 const H_TELL =
   /^(?:(?:salut|buna|hei|nous) )*(?:spune mi|explica mi|zi mi|arata mi|da mi|scrie mi|ajuta ma)\b/;
 const H_BACK =
   /^(?:si |dar |acum |ok |bine )*(?:fa (?:l|o|le|i|mi)|mai (?:scurt|lung|simplu|bland|cald|tare|serios|vesel)|scurteaz|lungeste|rescrie|schimba|scoate|adauga|inca (?:un|o|una|unul|doi|doua|trei|cateva)|alt(?:a|ul|e)?\b|de ce|ce inseamna|care (?:lege|e)|esti sigur|pe ce te bazezi|da mi|scrie mi)/;
-/* Ce se vede din prima. `cere` = ce lipsește ca să poată fi judecat: vorbele din clip sau textul paginii. */
-function hSigns(text, { video = null, pics = 0, card = false } = {}) {
+/* o vorbă dintre doi oameni: nu e nimic de verificat și nu merită nicio cerere */
+const H_HELLO =
+    /^(?:salut|buna|buna (?:ziua|seara|dimineata)|hei|hey|hello|noroc|servus|ceau|ciao)(?: nous)?$/,
+  H_THANKS = /^(?:iti |va )?(?:multumesc|mersi|merci|ms|multam)(?: (?:mult|frumos|tare|nous|de))*$/,
+  H_FINE = /^(?:ok|okay|bine|super|perfect|am inteles|inteles|gata|aha|tare|misto)(?: nous)?$/;
+const hSmallTalk = (text) => {
+  const f = simplu(text);
+  return H_HELLO.test(f)
+    ? "Salut! Pune aici ce vrei să verific sau întreabă-mă ceva."
+    : H_THANKS.test(f)
+      ? "Cu drag. Când mai ai ceva, pune-l aici."
+      : H_FINE.test(f)
+        ? "Bine. Când mai ai ceva, pune-l aici."
+        : "";
+};
+/* „verifică reclama asta”, fără nicio reclamă: tot mesajul e făcut doar din vorbe de felul ăsta */
+const H_BARE =
+  /^(?:(?:te rog|hai|vreau|as vrea|poti|imi poti|mi poti|sa) )*(?:mi )?(?:verific\w*|analiz\w*|corect\w*|imbunatat\w*|judeca|repara|repari|uita te|vezi)(?: (?:te rog|si|mi|o|un|la|pe|putin|daca|e|bun|buna|ok|merge|asta|aici|ce|am|scris|facut|meu|mea|mele|mei|reclama|text|textul|clip|clipul|poza|pozele|pagina|postarea|scriptul|film|filmul|link|linkul|oferta|anuntul|site|siteul|site ul|magazinul))*$/;
+/* un răspuns la ce tocmai a scris Nous: „da”, „a doua”, „și la livrare?” */
+const H_REPLY =
+  /^(?:da|nu|sigur|exact|corect|poate|prima|a doua|a treia|amandoua|ambele|si|dar|atunci|adica)\b/;
+/* Ce se vede din prima. `cere` = ce lipsește ca să poată fi judecat: vorbele din clip, textul paginii sau chiar materialul.
+   card = s-a trecut ceva prin filtre în discuția asta; said = ultimul răspuns al lui Nous */
+function hSigns(text, { video = null, pics = 0, card = false, said = "" } = {}) {
   const t = String(text || "").trim(),
     flat = simplu(t),
     L = hLinks(t),
@@ -101,19 +135,34 @@ function hSigns(text, { video = null, pics = 0, card = false } = {}) {
       semn: "video",
       ...(n < 4 || (asks && n < 20) ? { cere: "vorbe" } : {}),
     };
-  if (H_KEEP.test(flat)) return { fel: "de-tinut-minte", semn: "vorbe" };
+  if (H_KEEP.test(foldA(t)) && n <= 60 && !/\?/.test(t))
+    return { fel: "de-tinut-minte", semn: "vorbe" };
   if (L.urls.length) {
     const seen = L.kind === "clip" || L.kind === "film";
-    if (n < 12 && (seen || !pics))
+    /* pe lângă linkul unei pagini, câteva cuvinte pot fi deja textul de verificat; ce pagină e nu se vede din link */
+    if (seen ? n < 12 : n < 5 && !pics)
       return {
-        fel: seen || L.kind === "postare" ? L.kind : "pagina-produs",
+        fel: L.kind === "pagina" ? "" : L.kind,
         semn: "link",
         cere: seen ? "vorbe" : "pagina",
       };
     if (seen && !hShop(L.rest)) return { fel: L.kind, semn: "link" };
   }
-  if (!pics && card && n <= 16 && one && H_BACK.test(flat))
-    return { fel: "intrebare", semn: "urmare" };
+  if (!pics && one) {
+    /* „ok” după o întrebare a lui Nous e un răspuns, nu o politețe */
+    const asked = /\?["”)\s]*$/.test(said.split(/\n\s*c[âa]t de sigur/i)[0]);
+    if (hSmallTalk(t) && !(asked && H_FINE.test(flat)))
+      return { fel: "intrebare", semn: "vorba", spune: hSmallTalk(t) };
+    if (
+      (card && n <= 16 && H_BACK.test(flat)) ||
+      (said && n <= 6 && H_REPLY.test(flat)) ||
+      (asked && n <= 8 && !hShop(t))
+    )
+      return { fel: "intrebare", semn: "urmare" };
+    if (!card && H_BARE.test(flat)) return { fel: "", semn: "cerere", cere: "material" };
+    if (!hRealWords(L.rest).length && !L.urls.length && t)
+      return { fel: "", semn: "nimic", cere: "vorba" };
+  }
   if (!pics && asks) return { fel: "intrebare", semn: "intrebare" };
   if (n >= 150 && !hShop(L.rest)) {
     const heads = L.rest.match(
@@ -128,15 +177,38 @@ function hSigns(text, { video = null, pics = 0, card = false } = {}) {
   }
   return null;
 }
-/* fără Claude, un text se recunoaște doar după vorbele lui; dacă nu e limpede, alege omul */
-const hGuess = (text, pics) =>
-  hShop(text)
-    ? pics
-      ? "reclama-imagine"
-      : "reclama-text"
-    : /\?\s*$/.test(text)
-      ? "intrebare"
-      : null;
+/* Fără Claude, un text se recunoaște doar după vorbele lui. Aici un fel greșit nu costă nimic, deci pagina încearcă; doar
+   când sunt prea puține cuvinte alege omul. */
+const H_HOW =
+  /^(?:(?:salut|buna|hei|nous) )*(?:cum|ce|de ce|care|cat|cand|unde) (?:sa|e|este|fac|pot|pun|scriu|aleg|arat|incep|cresc|vand|raspund|zici|parere|inseamna|poza|pret|titlu|text|lege|de)\b/;
+function hGuess(text, pics) {
+  const t = String(text || "").trim(),
+    flat = simplu(t),
+    n = words(t).length,
+    one = !/\n/.test(t),
+    alone = t.split(/[.!?…]+(?:\s|$)/).filter((x) => x.trim()).length < 2,
+    sells = H_SHOP.some((re) => re.test(` ${flat} `)) || /\d\s?%/.test(t);
+  if (
+    one &&
+    n <= 30 &&
+    ((/\?\s*$/.test(t) && (alone || H_ASK.test(flat))) ||
+      H_HOW.test(flat) ||
+      (alone && n <= 10 && H_ASK.test(flat)))
+  )
+    return "intrebare";
+  if (sells) return pics ? "reclama-imagine" : "reclama-text";
+  return n >= 12 ? "clip" : null;
+}
+/* Un filtru întreg pornit pe un cuvânt costă cât unul pornit pe o pagină. Înainte să pornească: e ceva de judecat aici?
+   null = da; altfel, ce lipsește. said = ce i-a cerut omul lui Nous pe lângă material */
+const H_LEAST = { clip: 8, film: 60 };
+function hThin(text, fel, { pics = 0, video = null, said = "" } = {}) {
+  if (pics && hFmt(fel) === "ad") return null;
+  const L = hLinks(text),
+    own = said && simplu(L.rest) === simplu(said) ? [] : hRealWords(hStrip(L.rest, said));
+  if (!own.length) return L.urls.length ? "link" : "material";
+  return own.length < (H_LEAST[fel] || 3) && !(video && own.length > 3) ? "scurt" : null;
+}
 
 /* ---------- ce e, întrebat o singură dată ---------- */
 const H_DATA =
@@ -162,7 +234,7 @@ ${hSafe(hEnds(text)) || "(fără text)"}
 </mesaj>
 ${pics ? `Omul a pus și ${pics === 1 ? "o poză" : `${pics} poze`}; ${seen ? "o vezi pe prima" : "aici nu le poți vedea"}.\n` : ""}
 Răspunde DOAR cu JSON: {"fel":"…","nume":"…","ce":"…","cerere":"…","felul":"…"}
-- "fel": unul dintre numele de mai sus. Un material pus ca să fie verificat e material, chiar dacă omul întreabă lângă el „e bun?”.
+- "fel": unul dintre numele de mai sus. Un material pus ca să fie verificat e material, chiar dacă omul întreabă lângă el „e bun?”. Dacă nu se înțelege ce e sau nu e nimic de citit, scrii „neclar”; nu ghicești.
 - "nume": 2–5 cuvinte după care îl găsește mai târziu, luate din mesaj sau din ce se vede în poză.
 - "ce": doar la reclame, produse, poze și pagini: ce se vinde și pentru cine, cel mult 15 cuvinte, numai din mesaj sau din poză; altfel null.
 - "cerere": cuvintele spuse către Nous, care nu fac parte din material („verifică asta”, „e prea lung?”), copiate literă cu literă; null dacă nu sunt.
@@ -231,8 +303,8 @@ function hFree(name, taken) {
 }
 
 /* ---------- legile, învățăturile și regulile care se potrivesc după cuvinte ---------- */
-/* Fiecare lucru dă trei texte: titlul, care cântărește cel mai mult, povestea pe scurt și restul. Un cuvânt rar cântărește
-   mai mult decât unul des. */
+/* Fiecare lucru dă patru texte: titlul, care cântărește cel mai mult, cuvintele lui cheie, povestea pe scurt și restul. Un
+   cuvânt rar cântărește mai mult decât unul des. */
 const H_BAGS = new WeakMap();
 const hBag = (x, of) => {
   if (!H_BAGS.has(x)) H_BAGS.set(x, of(x).map(radacini));
@@ -246,7 +318,7 @@ function hMatch(ask, list, of, k) {
   const hit = list.map((x) => {
     const bag = hBag(x, of);
     return want.map((w) =>
-      bag.reduce((sum, b, i) => sum + (b.some((y) => potrivesc(w, y)) ? [5, 4, 2][i] : 0), 0),
+      bag.reduce((sum, b, i) => sum + (b.some((y) => potrivesc(w, y)) ? [5, 4, 3, 1][i] : 0), 0),
     );
   });
   const rare = want.map((_, i) =>
@@ -267,9 +339,10 @@ function hMatch(ask, list, of, k) {
     .map((o) => o.x);
 }
 const hLawText = (e) => [
-  `${e.title} ${e.kicker}`,
-  [...(Array.isArray(e.tags) ? e.tags : []), e.summary].join(" "),
-  [e.recognize, e.design, e.limits].join(" "),
+  e.title,
+  (Array.isArray(e.tags) ? e.tags : []).join(" "),
+  e.summary,
+  [e.kicker, e.recognize, e.design, e.limits].join(" "),
 ];
 const hLaws = (ask, list, k = 6) => hMatch(ask, list, hLawText, k);
 const hLessons = (ask, list, k = 6) =>
@@ -399,19 +472,21 @@ function hAnswerPrompt({
   rules = [],
   material = "",
   pics = 0,
+  azi = "",
 }) {
-  return `Ești Nous: știi psihologie cu dovezi și o folosești cinstit. Vorbești cu unul dintre cei doi oameni care lucrează cu tine; fac clipuri, filme lungi și reclame pentru magazine mici și nu sunt tehnici. Răspunzi la ultimul lor mesaj.
+  return `Ești Nous: știi psihologie cu dovezi și o folosești cinstit. Vorbești cu unul dintre cei doi oameni care lucrează cu tine; fac clipuri, filme lungi și reclame pentru magazine mici și nu sunt tehnici. Răspunzi la ultimul lor mesaj.${azi ? ` Azi e ${azi}.` : ""}
 
 CUM RĂSPUNZI
 - Prima propoziție e răspunsul. Apoi de ce, apoi ce face omul acum. Cel mult 120 de cuvinte, fără să numeri textele pe care ți le cere.
-- Română simplă, cu diacritice, propoziții scurte, ca la o cafea. Fără cuvinte tehnice sau englezești, fără laude, fără introduceri și fără încheieri de politețe. Fără titluri. O listă scurtă, cu liniuțe, doar dacă ajută.
-- Te sprijini doar pe ce scrie mai jos. Când folosești o lege, pui imediat după idee codul ei, exact așa: [lege:id]; la o regulă din filtre, [regula:cod]. Pagina le face linkuri. Nu scrii alte coduri și nu pomenești legi care nu sunt în listă.
+- Română simplă, cu diacritice, propoziții scurte, ca la o cafea. Fără cuvinte tehnice sau englezești, fără laude, fără introduceri și fără încheieri de politețe. Fără titluri și fără tabele. O listă scurtă, cu liniuțe, doar dacă ajută.
+- Te sprijini doar pe ce scrie mai jos. Când folosești o lege, pui imediat după idee codul ei, exact așa: [lege:id]; la o regulă din filtre, [regula:cod]; dacă sunt două, fiecare cu parantezele ei. Pagina pune în locul lor un număr care deschide legea, deci propoziția trebuie să se înțeleagă și fără cod; numele legii nu-l mai scrii. Nu scrii alte coduri și nu pomenești legi care nu sunt în listă.
 - Spui cât ține fiecare, cu vorbele de lângă numele ei. Pe una la care studiile se bat cap în cap sau care n-a ținut nu te sprijini: o pomenești doar ca avertisment.
 - Dacă nicio lege de mai jos nu răspunde la întrebare, spui limpede: „Nous nu are nicio lege despre asta.” Ce adaugi după aceea e practică sau părere și îi spui pe nume.
 - Nu inventezi cifre, studii, autori, clienți sau rezultate. Cifrele le iei doar de mai jos sau din ce a scris omul. Nu promiți și nu ghicești vânzări sau vizualizări.
 - Dacă omul pornește de la ceva greșit (90% din decizii sunt emoție, amigdala hotărăște, există un buton de cumpărare în creier), îi spui prietenos, din prima, că nu e așa și ce se știe de fapt. Nu-i dai dreptate ca să-i placă.
 - Când cere un text (o variantă, un titlu, o postare), îl scrii între [[[ și ]]], gata de copiat, fiecare text în perechea lui. Îl faci doar din faptele date de om. Unde lipsește un fapt, scrii [de completat: ce anume]. Înăuntru nu pui coduri de legi.
 - La final, pe un rând separat, scrii „Cât de sigur: ” și o singură propoziție cinstită.
+- Dacă mesajul nu cere nimic (o politețe, o glumă, o părere despre răspuns), răspunzi într-o propoziție, fără legi și fără „Cât de sigur”.
 
 ${H_RED}
 
@@ -431,20 +506,47 @@ ${
     : ""
 }${lessons.length ? `\nCE AM ÎNVĂȚAT LA NOI („regulă” are dovadă; „semn” e doar de încercat, și spui asta):\n${lessons.map((x) => `- [${x.stare === "regula" ? "regulă" : "semn"}] ${invLine(x)}`).join("\n")}\n` : ""}${material ? `\nULTIMUL MATERIAL TRECUT PRIN FILTRE; la el se referă omul:\n<material>\n${hSafe(material)}\n</material>\n` : ""}${pics ? `\nOmul a pus la mesajul ăsta ${pics === 1 ? "o poză" : `${pics} poze`}: uită-te la ${pics === 1 ? "ea" : "ele"} și spune doar ce se vede.\n` : ""}`;
 }
-/* codurile de legi și de reguli din răspuns, doar dintre cele date */
-const H_CODE = /\s*\[(?:lege|regula):\s*([a-z0-9-]*)\s*\]/g;
-const hUsed = (text, given) =>
-  [...new Set([...String(text || "").matchAll(H_CODE)].map((m) => m[1]))].filter((id) =>
-    given.includes(id),
-  );
-/* Răspunsul, desfăcut în bucăți: paragrafe, liste, texte de copiat și rândul „Cât de sigur”. Cât se scrie, un semn început
-   și neterminat la capăt nu se arată. */
-function hParts(raw, live = false) {
-  let s = String(raw ?? "").replace(/\r\n?/g, "\n");
-  if (live) s = s.replace(/(?<!\[)\[{1,2}(?!\[)[^\][\n]{0,60}$/, "");
+/* Codurile de legi și de reguli din răspuns, oricum le-ar scrie Claude: [lege:id], [lege:a, regula:b], (lege:a), lege:a sau
+   [id]. put primește cele cunoscute, dintre cele date la întrebarea asta; una inventată dispare, nu rămâne scrisă. */
+const H_CODE =
+  /\s*(?:\[\s*((?:lege|regula)\s*:[^\][\n]{0,200})\]|\(\s*((?:lege|regula)\s*:[^()\n]{0,200})\)|\[([a-z0-9-]{2,60}(?:\s*[,;]\s*[a-z0-9-]{2,60}){0,7})\]|(?<![\p{L}\p{N}:])((?:lege|regula):[a-z0-9-]+))/giu;
+function hCodes(text, given, put) {
+  const name = (g) => simplu(atlasById.get(g)?.title || hRule(g)?.name),
+    find = (x) => {
+      const id = x.replace(/^\s*(?:lege|regula)\s*:/i, "").trim();
+      return given.includes(id) ? id : given.find((g) => simplu(id) && name(g) === simplu(id));
+    };
+  return String(text ?? "").replace(H_CODE, (m, a, b, c, d) => {
+    const said = a ?? b ?? c ?? d,
+      one = find(said),
+      ids = one
+        ? [one]
+        : said
+            .split(/[,;]|\s(?:și|si)\s/)
+            .map(find)
+            .filter(Boolean);
+    /* un cuvânt între paranteze drepte care nu e cod rămâne cum e */
+    return ids.length || c == null ? put([...new Set(ids)]) : m;
+  });
+}
+function hUsed(text, given) {
+  const out = [];
+  hCodes(text, given, (ids) => (out.push(...ids), ""));
+  return [...new Set(out)];
+}
+/* Răspunsul, desfăcut în bucăți: paragrafe, liste, texte de copiat și rândul „Cât de sigur”. Un semn început și neterminat la
+   capăt, cât se scrie sau când răspunsul s-a oprit, nu se arată. Un tabel devine listă; restul semnelor de aranjat dispar. */
+function hParts(raw) {
+  const s = String(raw ?? "")
+    .replace(/\r\n?/g, "\n")
+    .replace(/```[a-z]*\n([\s\S]*?)```/g, "[[[$1]]]")
+    .replace(/(?:(?<!\[)\[{1,2}(?!\[)[^\][\n]{0,60}|\((?:lege|regula):[^)\n]{0,60})$/, "");
   const out = [];
   let sure = "";
   const prose = (t) => {
+    t = t
+      .replace(/\[([^\][\n]{1,120})\]\((?:https?:|#|\/)[^)\s]*\)/g, "$1")
+      .replace(/`+([^`\n]+)`+/g, "$1");
     for (const block of t.split(/\n\s*\n/)) {
       let list = null,
         lines = [];
@@ -452,10 +554,20 @@ function hParts(raw, live = false) {
         if (lines.length) out.push({ p: lines.join(" ") });
         lines = [];
       };
-      for (const line of block.split("\n").map((l) => l.trim())) {
-        if (!line) continue;
+      for (const l of block.split("\n")) {
+        const line = l.trim().replace(/^>\s*/, ""),
+          cells = /^\|.*\|$/.test(line) ? line.split("|").map((x) => x.trim()) : null;
+        if (!line || /^[-*_]{3,}$/.test(line)) continue;
+        /* rândul de sub capul de tabel: capul nu se mai arată */
+        if (cells && /^[\s:|-]+$/.test(line)) {
+          list?.ul.pop();
+          continue;
+        }
         const say = /^[*_]{0,2}c[âa]t de sigur[^:]{0,20}:[*_]{0,2}\s*(.*)$/iu.exec(line),
-          item = /^(?:[-–•*]|\d{1,2}[.)])\s+(.+)$/.exec(line);
+          row = cells?.filter(Boolean),
+          item = row?.length
+            ? [0, row.length > 1 ? `${row[0]}: ${row.slice(1).join("; ")}` : row[0]]
+            : /^(?:[-–•*]|\d{1,2}[.)])\s+(.+)$/.exec(line);
         if (say) {
           sure = say[1].trim();
           continue;
@@ -475,12 +587,16 @@ function hParts(raw, live = false) {
   let at = 0;
   for (const m of s.matchAll(/\[\[\[([\s\S]*?)(?:\]\]\]|$)/g)) {
     prose(s.slice(at, m.index));
-    const v = m[1].replace(/\]{1,2}$/, "").trim();
+    /* un cod scăpat într-un text de copiat ar pleca cu el */
+    const v = m[1]
+      .replace(/\]{1,2}$/, "")
+      .replace(/\s*[[(](?:lege|regula):[^\])\n]*[\])]/gi, "")
+      .trim();
     if (v) out.push({ v });
     at = m.index + m[0].length;
   }
   prose(s.slice(at));
-  return { parts: out, sure };
+  return { parts: out.filter((x) => !x.ul || x.ul.length), sure };
 }
 /* conversația de dinainte, pe scurt, pentru cine alege legile sau felul */
 const hBefore = (L, k = 4) =>

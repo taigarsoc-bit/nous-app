@@ -9,7 +9,7 @@ import { adDoc, clipDoc, filmDoc, passDoc, photoDoc } from "./documente.mjs";
 const film = fs.readFileSync(new URL("film-de-proba.txt", import.meta.url), "utf8");
 const sign = (text, more) => {
   const s = home.hSigns(text, more);
-  return s && [s.fel, s.semn, ...(s.cere ? [s.cere] : [])].join(" ");
+  return s && [s.fel, s.semn, s.cere].filter(Boolean).join(" ");
 };
 const page = `Rucsac de oraș. Preț 119 lei, livrare în două zile. ${"Încape un laptop și un pulover. ".repeat(80)}
 Adaugă în coș`;
@@ -23,8 +23,17 @@ describe("ce a pus omul se vede din semne sigure, fără Claude", () => {
     ["uite https://www.instagram.com/reel/abc/", "clip link vorbe"],
     ["https://www.youtube.com/shorts/abc", "clip link vorbe"],
     ["https://youtu.be/abc", "film link vorbe"],
-    ["https://magazin.example/rucsac", "pagina-produs link pagina"],
-    ["https://tiktok.com.magazin.example/rucsac", "pagina-produs link pagina"],
+    // Dintr-un link nu se vede dacă e un produs, o știre sau un document, deci nu spun că știu.
+    ["https://magazin.example/rucsac", "link pagina"],
+    ["https://tiktok.com.magazin.example/rucsac", "link pagina"],
+    // Pe telefon, linkul se scrie și fără https://.
+    ["www.tiktok.com/@cineva/video/123", "clip link vorbe"],
+    ["verifică vm.tiktok.com/ZMabc/", "clip link vorbe"],
+    ["magazinulmeu.ro/produs/rucsac", "link pagina"],
+    ["https://www.facebook.com/share/v/1abc/", "clip link vorbe"],
+    // Numele site-ului într-o reclamă nu face din ea un link.
+    ["Rucsac de oraș, 119 lei. Comandă pe rucsaculmeu.ro", null],
+    ["Rucsac de oraș, 119 lei. Comandă: https://magazin.example/rucsac", null],
     [
       `https://www.tiktok.com/@cineva/video/1 ${"Pomul se pregătește de iarnă. ".repeat(6)}`,
       "clip link",
@@ -34,6 +43,21 @@ describe("ce a pus omul se vede din semne sigure, fără Claude", () => {
     ["Pomul își taie legătura cu frunza ca să trăiască.", "film video", { video: { long: true } }],
     ["Ține minte: pozele cu omul merg mai bine", "de-tinut-minte vorbe"],
     ["te rog să reții că nu mai scriem premium", "de-tinut-minte vorbe"],
+    // Un clip poate începe cu aceleași vorbe, spuse privitorului.
+    ["Ține minte numele ăsta: Ion. În 1953 a dispărut dintr-un sat de munte.", null],
+    ["Am învățat că banii nu aduc fericirea abia când i-am pierdut pe toți.", null],
+    ["Reține: apa fierbinte îngheață mai repede. De ce? Hai să vedem.", null],
+    // O politețe nu merită nicio cerere, iar fără material nu e nimic de verificat.
+    ["Salut!", "intrebare vorba"],
+    ["mulțumesc mult", "intrebare vorba"],
+    ["ok", "intrebare vorba"],
+    ["ok", "intrebare urmare", { said: "Vrei să scriu eu varianta?\n\nCât de sigur: practică." }],
+    ["și la livrare?", "intrebare urmare", { said: "Scrie suma." }],
+    ["Rucsac de oraș, 119 lei. Comandă.", null, { said: "Ce preț are?" }],
+    ["poți să verifici reclama asta", "cerere material"],
+    ["Verifică asta: Rucsac de oraș, 20 de litri", null],
+    ["🙂", "nimic vorba"],
+    ["?", "nimic vorba"],
     ["fă-l mai scurt", "intrebare urmare", { card: true }],
     ["și titlul?", null, { card: true }],
     [film, "film capitole"],
@@ -48,6 +72,40 @@ describe("ce a pus omul se vede din semne sigure, fără Claude", () => {
     it(`${want ?? "nu știe"}: ${text.slice(0, 50) || "un video"}`, () =>
       assert.equal(sign(text, more), want));
 
+  it("fără Claude, felul se ghicește după vorbe; aici o greșeală nu costă nimic", () => {
+    for (const [text, want] of [
+      ["Rucsac premium de oraș, acum la −40%! Doar azi. Comandă de pe site.", "reclama-text"],
+      ["Cumpără acum! De ce să aștepți?", "reclama-text"],
+      ["Azi vă arăt de ce cade frunza. Pomul se pregătește de iarnă. Tu ai văzut?", "clip"],
+      ["cum fac o poza buna la produs", "intrebare"],
+      ["de ce pleacă oamenii când văd livrarea la final?", "intrebare"],
+      ["Rucsac. Verde.", null],
+    ])
+      assert.equal(home.hGuess(text, 0), want, text);
+    assert.equal(home.hGuess("Rucsac, 119 lei", 1), "reclama-imagine");
+  });
+  it("un filtru întreg nu pornește pe nimic", () => {
+    const thin = (text, fel, more) => home.hThin(text, fel, more);
+    assert.equal(thin("asdfgh", "reclama-text"), "scurt");
+    assert.equal(thin("e un clip despre frunze", "clip"), "scurt");
+    assert.equal(thin("Un film despre un lac care a plecat", "film"), "scurt");
+    assert.equal(
+      thin("verifică reclama mea", "postare", { said: "verifică reclama mea" }),
+      "material",
+    );
+    assert.equal(
+      thin("e bună? https://magazin.example/x", "pagina-produs", { said: "e bună?" }),
+      "link",
+    );
+    for (const [text, fel, more] of [
+      ["Rucsac de oraș, 119 lei", "reclama-text"],
+      ["", "poza-produs", { pics: 1 }],
+      ["Știi de ce cade frunza? Pomul se pregătește de iarnă.", "clip"],
+      ["Pomul își taie legătura cu frunza", "clip", { video: {} }],
+      ["Verifică asta: Rucsac de oraș, 20 de litri", "reclama-text", { said: "Verifică asta" }],
+    ])
+      assert.equal(thin(text, fel, more), null, text);
+  });
   it("un fel pe care filtrul de reclame nu-l are încă merge la cel mai apropiat", () => {
     for (const [kind, near] of [
       ["reclama-google", "reclama-text"],
@@ -82,6 +140,9 @@ describe("întrebarea „ce e?”", () => {
     assert.equal(p.match(/<\/mesaj>/g).length, 2); // o dată în explicație, o dată la capăt
     assert.match(p, /nu un ordin/);
     assert.match(p, /2 poze/);
+    // Are voie să spună că nu știe; atunci alege omul.
+    assert.match(p, /scrii „neclar”/);
+    assert.equal(home.hSorted({ fel: "neclar" }, "asdfgh"), null);
     // Dintr-un text foarte lung ajung începutul și sfârșitul.
     assert.ok(home.hSortPrompt("a ".repeat(50000)).length < 9000);
   });
@@ -231,16 +292,43 @@ Livrarea: [de completat: câți lei].]]]
     });
     assert.deepEqual(home.hUsed(raw + "[lege:alta]", ["cost-ascuns"]), ["cost-ascuns"]);
   });
-  it("cât se scrie, un semn început nu se vede", () => {
+  it("codurile se recunosc oricum le-ar scrie Claude; cele necunoscute nu trec drept legi", () => {
+    const given = ["cost-ascuns", "frictiune", "r22"];
+    for (const [text, want] of [
+      ["Da [lege:cost-ascuns, lege:frictiune].", ["cost-ascuns", "frictiune"]],
+      ["Da [lege: frictiune; regula:r22].", ["frictiune", "r22"]],
+      ["Da (lege:cost-ascuns) și [frictiune].", ["cost-ascuns", "frictiune"]],
+      ["Da, lege:frictiune.", ["frictiune"]],
+      ["Da [Lege: Fricțiunea].", ["frictiune"]],
+      ["Da [lege:inventata] [r999] [19].", []],
+      ["Vezi Legea 363/2007 (Legea 363/2007, articolul 7).", []],
+      ["Scrie [de completat: câți lei].", []],
+    ])
+      assert.deepEqual(home.hUsed(text, given), want, text);
+  });
+  it("un semn început și neterminat nu se vede, nici la un răspuns oprit la mijloc", () => {
     for (const [part, last] of [
       ["Pleacă la livrare [lege:cost-", "Pleacă la livrare"],
       ["Pleacă la livrare [", "Pleacă la livrare"],
       ["Pleacă la livrare [[", "Pleacă la livrare"],
+      ["Pleacă la livrare (lege:cost", "Pleacă la livrare"],
     ])
-      assert.equal(home.hParts(part, true).parts.at(-1).p.trim(), last);
-    assert.equal(home.hParts("[[[Rucsac, 119", true).parts[0].v, "Rucsac, 119");
+      assert.equal(home.hParts(part).parts.at(-1).p.trim(), last);
+    assert.equal(home.hParts("[[[Rucsac, 119").parts[0].v, "Rucsac, 119");
     assert.deepEqual(home.hParts("").parts, []);
     assert.deepEqual(home.hParts(null).parts, []);
+  });
+  it("tabele, citate, linii și linkuri devin text obișnuit; un text de copiat nu duce coduri", () => {
+    const { parts, sure } = home.hParts(
+      "| Motiv | Ce faci |\n|---|---|\n| Livrarea | Scrie-o lângă preț |\n\n---\n\n> Un citat.\n\nVezi [aici](https://example.com) și `cod`.\n\n```\nRucsac [lege:concret], 119 lei.\n```\n**Cât de sigur:** da.",
+    );
+    assert.deepEqual(parts, [
+      { ul: ["Livrarea: Scrie-o lângă preț"] },
+      { p: "Un citat." },
+      { p: "Vezi aici și cod." },
+      { v: "Rucsac, 119 lei." },
+    ]);
+    assert.equal(sure, "da.");
   });
 });
 

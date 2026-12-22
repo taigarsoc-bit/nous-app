@@ -135,7 +135,14 @@ function hGo() {
   /* pe telefon, tastatura ar acoperi răspunsul */
   if (matchMedia("(pointer: coarse)").matches) box.blur();
   hToTop();
-  hSend(text, { imgs, video });
+  /* dacă se strică ceva chiar la trimitere, ce a scris omul nu se pierde */
+  hSend(text, { imgs, video }).catch((err) => {
+    console.error(err);
+    if (!box.value.trim()) box.value = text;
+    if (!hIn.imgs.length && !hIn.video) Object.assign(hIn, { imgs, video });
+    hThumbs();
+    hNote("Nu s-a trimis. Textul e tot aici: mai apasă o dată pe „Trimite”.");
+  });
 }
 /* Enter trimite o întrebare, ca în orice chat. La un text de verificat face rând nou: altfel primul rând ar porni singur o
    analiză întreagă. Ctrl și Enter trimit orice. */
@@ -239,6 +246,30 @@ const H_DO = {
     hThumbs();
     hAgain(t);
   },
+  /* numărul de lângă o idee deschide legea sau regula ei, chiar sub răspuns */
+  hSee(at, b, e) {
+    const i = at.indexOf(":"),
+      row = document.querySelector(
+        `#hT${+at.slice(0, i)} .laws [data-ref="${CSS.escape(at.slice(i + 1))}"]`,
+      );
+    /* cine vrea legea în altă filă o deschide ca pe orice link */
+    if (!row || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    row.open = true;
+    row.querySelector("summary").focus({ preventScroll: true });
+    /* titlul rămâne la vedere, oricât de lungă ar fi legea */
+    row.scrollIntoView({ block: "start", behavior: hCalm() ? "auto" : "smooth" });
+  },
+  /* un text scurt e, uneori, chiar tot textul */
+  hTot(n) {
+    const t = hTurnOf(n),
+      box = $("#hText");
+    if (!t) return;
+    t.tot = true;
+    if (box.value.trim() === t.om) box.value = "";
+    hFit();
+    hAgain(t);
+  },
   hKeep(n, b) {
     const t = hTurnOf(n);
     b.disabled = true;
@@ -271,8 +302,31 @@ const H_SEL = Object.keys(H_DO)
 document.addEventListener("click", (e) => {
   const b = e.target.closest(H_SEL),
     k = b && Object.keys(H_DO).find((x) => b.dataset[x] != null);
-  if (k) H_DO[k](b.dataset[k], b);
+  if (k) H_DO[k](b.dataset[k], b, e);
 });
+/* înaintea butoanelor care există deja: */
+document.addEventListener(
+  "click",
+  (e) => {
+    /* „Vezi tot” la un rezultat care n-a ajuns în bază îl aduce înapoi, cu tot cu „încearcă să salvezi din nou” */
+    const tick = e.target.closest?.("#v-acasa [data-ad-tick], #histPassed [data-ad-tick]"),
+      slug = tick?.dataset.slug || e.target.closest?.("[data-open]")?.dataset.open,
+      kept = slug && !S.running && [...H.docs.values()].find((d) => d.slug === slug);
+    if (kept && !hListIn(kept)) S.unsaved = kept;
+    /* o bifă pusă cât lucrează un filtru s-ar pierde */
+    if (tick && S.running) {
+      e.preventDefault();
+      tick.closest("label").querySelector("[data-wait]")?.remove();
+      tick
+        .closest("label")
+        .insertAdjacentHTML(
+          "beforeend",
+          '<span class="small" data-wait>După ce termin ce e în lucru.</span>',
+        );
+    }
+  },
+  true,
+);
 /* fișele din listă și mesajele vechi se fac abia când sunt deschise */
 document.addEventListener(
   "toggle",

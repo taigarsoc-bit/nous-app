@@ -59,9 +59,17 @@
   border: 1px solid var(--line);
   border-radius: 10px;
 }
+/* scosul unei poze nu se bate cu „Trimite” */
 .askbox .thumbs button {
   padding-inline: 10px;
   font-size: 14px;
+  font-weight: 500;
+  background: none;
+  border-color: transparent;
+  color: var(--ink2);
+}
+.askbox .thumbs button:hover {
+  background: var(--sf2);
 }
 .askrow {
   display: flex;
@@ -242,6 +250,13 @@
   font-size: 13px;
   font-weight: 400;
 }
+/* la o întrebare, rândul cu ora ține și ce am înțeles */
+.you > .got {
+  margin-top: -8px;
+  padding-top: 0;
+  font-size: 13px;
+  color: var(--ink3);
+}
 .said {
   border: 0;
   padding: 0;
@@ -308,6 +323,28 @@ button.lnk {
 }
 .ans ul {
   padding-left: 1.2em;
+}
+.ans .row {
+  margin: 10px 0 16px;
+}
+/* Numărul de lângă o idee: a câta lege sau regulă din lista de sub răspuns. E scris în rând, ca să nu treacă singur pe
+   rândul următor; marginea lui face loc degetului. */
+.ref {
+  display: inline;
+  min-height: 0;
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--sf2);
+  color: var(--accink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+}
+a.ref:hover,
+button.ref:hover {
+  border-color: var(--accink);
 }
 .work {
   display: flex;
@@ -380,9 +417,35 @@ button.lnk {
   margin-top: 16px;
 }
 .laws .card {
-  margin: 6px 0;
-  padding: 2px 12px;
+  margin: 8px 0;
+  padding: 0 14px;
   background: var(--sf2);
+}
+.laws .card > summary {
+  gap: 10px;
+  padding: 10px 0;
+  min-height: 48px;
+}
+.laws .card > summary::before {
+  margin-right: 4px;
+}
+.laws .card > summary .ref {
+  flex: none;
+  background: var(--sf);
+}
+.laws .card {
+  scroll-margin-top: 16px;
+}
+.laws .card[open] {
+  padding-bottom: 10px;
+}
+.nm2 {
+  flex: 1;
+  line-height: 1.4;
+}
+.nm2 .small {
+  display: block;
+  font-weight: 400;
 }
 #hBar {
   display: flex;
@@ -682,6 +745,10 @@ button.lnk {
   }
   .turn {
     padding: 12px 14px 14px;
+  }
+  .newtext {
+    padding: 12px 14px;
+    font-size: 16px;
   }
   .turn.old > summary > .small {
     display: none;
