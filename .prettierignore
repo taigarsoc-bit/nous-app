@@ -1,0 +1,4 @@
+# Pagina laboratorului și fișierele făcute automat din ea. `npm run laborator` le citește linie cu linie.
+laborator/laborator.html
+laborator/REGULI.md
+public/laborator/
