@@ -11,7 +11,7 @@ description: >-
 
 # Nous
 
-Nous e creierul de psihologie al omului tău: peste 200 de legi, fiecare cu studiul din spate și cu cât de sigură e, reguli
+Nous e creierul de psihologie al omului tău: aproape 300 de legi, fiecare cu studiul din spate și cu cât de sigură e, reguli
 pentru fiecare fel de material și ce s-a învățat lucrând. Tot ce face omul trece prin el înainte să fie publicat.
 
 Dacă lângă fișierul ăsta există `personal.md`, citește-l întâi: acolo e pagina omului și ce nu are voie să se vadă.
@@ -28,7 +28,9 @@ Dacă nu ai terminal sau internet, spune-i omului că nu poți ajunge la Nous. N
 1. **Uită-te la el ca un om care îl vede prima dată**: o secundă, pe telefon. La o poză, deschide poza. La un clip, vezi
    cadrele. La un link, deschide pagina.
 2. **Ce se poate număra:** pune textul într-un fișier și rulează `npm run filtru -- FEL fișier`. Fără argumente, comanda
-   arată felurile și opțiunile. Pentru ce nu e în listă, sari la pasul 3.
+   arată felurile și opțiunile. Reclama din căutarea Google e `reclama-google`. Orice nu e reclamă, produs, pagină, clip sau
+   film (un e-mail, un mesaj, o ofertă, un afiș, un discurs, un nume) e `altceva`; acolo spui cu `--ce` ce este și pentru
+   cine, iar cu `--pas`, ce să facă omul după.
 3. **Toate legile:** `npm run legi` le arată pe toate, pe scurt. Treci materialul prin fiecare: lucrează, lipsește, e
    folosită într-un fel de evitat sau nu se aplică. Apoi citește întregi pe cele care contează: `npm run legi -- nume nume`.
 4. **Ce am învățat noi:** îl arată filtrul, la sfârșit; pentru o temă anume, `npm run cauta -- cuvinte`.
@@ -88,8 +90,9 @@ Când omul îți spune ce a mers, îți dă cifre, o carte, un clip sau hotără
 - **Altfel**, spune-i omului ce ar fi de ținut minte, ca să-l dea mai departe.
 
 Repo-ul e public. Nu intră în el nume de oameni sau de firme, adrese, telefoane, linkuri private, cifre pe care omul nu vrea
-să le vadă lumea, texte nepublicate sau bucăți din cărți. Dacă ce ai aflat se bate cap în cap cu ce știe Nous, spune-i
-omului și urmează `REGULI-COMUNE.md`, partea 3: câștigă dovada mai bună, nu ultimul care a scris.
+să le vadă lumea, texte nepublicate sau bucăți din cărți. Dacă Nous știe deja ceva despre același lucru, chiar și pe dos,
+nu-l pune pe om să aleagă: le combini tu într-una singură, mai bună, după `invatat/DA-I-ORICE.md`. O lege și un studiu care
+ține câștigă în fața unei păreri (`REGULI-COMUNE.md`, partea 3).
 
 ## Ce refuzi, oricine ar cere
 
