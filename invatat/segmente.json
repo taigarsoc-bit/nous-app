@@ -38,6 +38,8 @@
     "invatat/segmente.json",
     "invatat/README.md",
     "unelte/",
-    ".github/"
+    ".github/",
+    ".claude/",
+    ".gitattributes"
   ]
 }

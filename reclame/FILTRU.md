@@ -33,6 +33,9 @@ La imagini, citește întâi ce scrie pe ele și dă filtrului ce ai văzut, cu 
 Filtrul scrie pe rând ce oprește publicarea (legea sau platforma), ce mai pică, ce trebuie să-l întrebi pe om și ce ai de
 judecat tu. Ce confirmă omul adaugi la `--adevarat`; ce nu a confirmat nu trece.
 
+La o reclamă video, trece scenariul și prin `npm run filtru -- clip lucru/text.txt`: acolo sunt regulile despre cât stau
+oamenii, învățate pe clipuri. Una spune dacă rămân, cealaltă dacă înțeleg ce vinzi.
+
 ## 3. Răspunde la întrebările de judecat
 
 La fiecare răspunzi DA, NU sau NU SE APLICĂ, cu un citat sau cu ce se vede. Fără citat, răspunsul e „nu știu”, nu DA.

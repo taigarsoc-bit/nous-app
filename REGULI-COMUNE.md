@@ -34,7 +34,9 @@ Lista exactă e în `invatat/segmente.json`; `npm run gata` o citește. Ce e al 
 e al celuilalt rămâne pe ramură, iar tu primești linkul pe care i-l trimiți.
 
 - O lege stă doar în atlas, o regulă de filtru doar în filtru, o învățătură doar în `invatat/`. Nu o copia în al doilea
-  loc: trimite la ea după nume, de exemplu `lege:ancorare` sau `clip:g3`.
+  loc: trimite la ea după nume, de exemplu `lege:ancorare` sau `clip:g3`. Cauți ce există cu `npm run cauta -- cuvinte`.
+- O lege nouă se scrie după [src/lib/nous/data/README.md](src/lib/nous/data/README.md), într-un fișier al segmentului tău, ca
+  să nu vă ciocniți pe același rând.
 - Nu se șterge nimic. O învățătură care nu mai e bună trece la `retras`, cu motiv. O lege care își schimbă statutul are o
   hotărâre în `invatat/decizii`.
 
