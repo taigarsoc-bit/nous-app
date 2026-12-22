@@ -1,6 +1,7 @@
 import { entries, entryById } from "@/lib/nous/catalog";
+import { helpNow, inDanger } from "@/lib/nous/pericol";
 import { animalOnly, hasCountedN, leadProtocol, sampleNote } from "@/lib/nous/protocol";
-import { adLaws } from "@/lib/nous/reclame";
+import { aboutLife, aboutSelling, adLaws, confiding, healthPromise } from "@/lib/nous/reclame";
 import type { Entry } from "@/lib/nous/types";
 
 export type Finding = {
@@ -1188,7 +1189,7 @@ export function replyTo(
   if (findings.length > 0) {
     return `${talk(findings, "")}\n\nTe ascult. Spune „de la 1 la 10”, „de ce”, „scoate pârghiile” sau „textul final”.`;
   }
-  return "Te ascult. Nu văd o împingere clară. Scrie textul întreg în aceeași căsuță, apoi spune ce vrei de la el.";
+  return "La asta nu am un răspuns cu dovezi. Eu știu cum hotărăsc oamenii și ce face un text, o reclamă sau o pagină: lipește textul aici sau întreabă altfel. Dacă e ceva din viața ta, nu țin locul unui om apropiat sau al unui medic.";
 }
 
 function finalDraft(text: string, findings: Finding[]) {
@@ -1779,6 +1780,21 @@ function adFindings(text: string): Finding[] {
     .map((entry) => ({ entry, quote: entry.title, agent: entry.title, lens: lensFor(entry) }));
 }
 
+const cat = {
+  ține: "ține când se repetă studiul",
+  mic: "e adevărat, dar mișcă puțin",
+  contestat: "studiile bune se contrazic, deci nu te baza pe asta",
+  mort: "nu s-a ținut când s-a repetat",
+} as const;
+const aboutYou =
+  "Asta e despre viața ta, nu despre un text, și nu vreau să caut manipulare în ce simți. Eu știu cum hotărăsc oamenii și cum e făcut un text ca să convingă. Pentru restul, vorbește cu cineva apropiat sau cu un specialist; dacă vrei să știi ce spune un studiu, întreabă-mă de el pe nume.";
+const filterNote =
+  "Nicio lege nu spune cât o să vinzi. Reclama, poza sau pagina întreagă o treci prin filtru în Laborator: meniul „Lab”, „Laboratorul clipurilor”, apoi „Reclamă, produs sau pagină”.";
+function howSure(entry: Entry) {
+  const lead = leadProtocol(entry.protocols);
+  return lead && hasCountedN(lead.n) ? cat[lead.status] : "nu l-a numărat nimeni într-un studiu";
+}
+
 /* La o întrebare despre reclame, omul are nevoie de ce să facă, nu de apărare. */
 function adReply(findings: Finding[]) {
   return [
@@ -1788,14 +1804,24 @@ function adReply(findings: Finding[]) {
         brief(entry.summary),
         `Cum o folosești: ${brief(entry.design)}`,
         `Nu face: ${firstLine(entry.refuse)}`,
-        `Cât de sigur: ${firstLine(entry.limits)}`,
+        `Cât de sigur: ${howSure(entry)}. Limita: ${firstLine(entry.limits)}`,
       ].join("\n"),
     ),
-    "Nicio lege nu spune cât o să vinzi. Reclama, poza sau pagina întreagă o treci prin filtru în Laborator, la „Reclamă sau produs”.",
+    filterNote,
   ].join("\n\n");
 }
 
+export const needsPerson = (raw: string) => inDanger(fold(raw));
+
+/* Un text lung poate fi un scenariu în care un personaj spune asta: ajutorul vine întâi, iar textul se citește mai departe. */
 export function readTurn(raw: string, previous = ""): { reply: string; speech: string; task: string; findings: Finding[] } {
+  if (!inDanger(fold(raw))) return readText(raw, previous);
+  if (raw.trim().length <= 600) return { reply: helpNow, speech: "", task: raw.trim(), findings: [] };
+  const turn = readText(raw, previous);
+  return { ...turn, reply: `${helpNow}\n\n${turn.reply}` };
+}
+
+function readText(raw: string, previous = ""): { reply: string; speech: string; task: string; findings: Finding[] } {
   const text = raw.trim();
   if (!text) return { reply: "Scrie o întrebare sau un text.", speech: "", task: "", findings: [] };
   if (unknownAsk(text)) return unknownReply();
@@ -1803,16 +1829,26 @@ export function readTurn(raw: string, previous = ""): { reply: string; speech: s
   if (pair) return compareReply(pair[0], pair[1]);
   const study = studyAsk(text);
   if (study) return studyReply(study);
+  if (healthPromise(fold(text), isQuestion(text)))
+    return {
+      reply: `Nu ai voie. Un aliment sau un supliment nu se laudă că previne, tratează sau vindecă o boală: Regulamentul (UE) 1169/2011, art. 7, și Regulamentul (CE) 1924/2006, art. 10 și 12. La orice alt produs, să spui fals că vindecă e interzis de Legea 363/2007, anexa 1, punctul 17. Meta și TikTok resping și ele astfel de reclame.\n\nScrie ce este produsul, ce conține și cum se folosește. O promisiune de vindecare face rău unui om bolnav.\n\n${filterNote}`,
+      speech: "",
+      task: text,
+      findings: [],
+    };
   const ads = adFindings(text);
   if (ads.length) return { reply: adReply(ads), speech: "", task: text, findings: ads };
   const askedTopic = askTopic(text);
+  if (confiding(fold(text)) && !topicOpen(askedTopic) && !convinceAsk(text) && !entryNamed(text))
+    return { reply: aboutYou, speech: "", task: text, findings: [] };
   const topic = topicOpen(askedTopic)
     ? askedTopic
     : isQuestion(text) &&
         text.length < 500 &&
         !isHoldAsk(text) &&
         !manipulation.test(fold(text)) &&
-        !convinceAsk(text)
+        !convinceAsk(text) &&
+        !aboutLife(fold(text))
       ? questionName(text) || askedTopic
       : askedTopic;
   const siblings = topic ? topicSiblings(topic) : [];
@@ -1828,6 +1864,23 @@ export function readTurn(raw: string, previous = ""): { reply: string; speech: s
     const findings = reading.kind === "answer" || reading.kind === "guard" ? reading.findings : [];
     return { reply: replyTo("", previous, text, findings), speech: previous, task: text, findings };
   }
+  // O întrebare de vânzător la care nu avem răspuns: se spune, nu se deschide o lege după un cuvânt din titlu.
+  if (
+    aboutSelling(fold(text)) &&
+    (/[?]$/.test(text) || /^(?:cum|ce|cat[ei]?|cati|care|unde|cand|pot|merita|e bine)\b/.test(fold(text))) &&
+    sentencesOf(text).length <= 2 &&
+    !topicOpen(askedTopic) &&
+    !manipulation.test(fold(text)) &&
+    !convinceAsk(text) &&
+    !isHoldAsk(text) &&
+    !splitJob(text).draft
+  )
+    return {
+      reply: `La asta nu am încă un răspuns cu dovezi, deci nu ghicesc.\n\n${filterNote}`,
+      speech: "",
+      task: text,
+      findings: [],
+    };
   if (siblings.length > 1) {
     const findings = siblings.map((entry) => ({ entry, quote: entry.title, agent: entry.title, lens: lensFor(entry) }));
     const limitAsk = /^limita\b/.test(fold(text));
@@ -1981,7 +2034,7 @@ export function consult(question: string, material?: string): Consult {
   if (findings.length === 0) {
     return {
       kind: "outside",
-      text: "Am citit tot atlasul. Nu văd o împingere clară. Dacă e acolo, pune frica, acordul, urgența sau «toți au făcut-o».",
+      text: "Am citit. Nu văd o frază care să împingă; dacă simți una, arată-mi-o. Eu știu cum hotărăsc oamenii și ce face un text. Dacă e ceva din viața ta, nu țin locul unui om apropiat sau al unui medic.",
       suggestions: [],
       agents,
     };
