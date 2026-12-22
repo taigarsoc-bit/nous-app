@@ -100,7 +100,7 @@ describe("creierul", () => {
 
   it("notează textul întreg pentru un video, nu doar primele rânduri", () => {
     const clip =
-      "cat de bn e textul asta de la 1 la 10 pentur un video sa ogvrbesc pe facebook pentru scornicesti? Impozitul pe casa dumneavoastră a crescut în 2026. Și o să-l plătiți din nou. Dar se poate plăti mai puțin. Legea permite o reducere de 10% pentru cine plătește tot impozitul pe an până pe 31 martie. La casă, la teren și la mașină. Dar reducerea nu vine singură: o votează consiliul local. Acum, până la sfârșitul lunii. Primarul a anunțat că taxele nu cresc în 2027. E un lucru bun și îl spun deschis. Acum le cer primăriei și consiliului local încă un pas: dați reducerea de 10%, cea maximă pe care o permite legea. Pentru un bunic cu un impozit de 600 de lei, înseamnă 60 de lei rămași în buzunar. Nu e o favoare. Sunt banii oamenilor. Dacă sunteți de acord, scrieți «10%». Vă spun eu ce se hotărăște.";
+      "cat de bn e textul asta de la 1 la 10 pentur un video sa ogvrbesc pe facebook pentru frunzeni? Impozitul pe casa dumneavoastră a crescut în 2026. Și o să-l plătiți din nou. Dar se poate plăti mai puțin. Legea permite o reducere de 10% pentru cine plătește tot impozitul pe an până pe 31 martie. La casă, la teren și la mașină. Dar reducerea nu vine singură: o votează consiliul local. Acum, până la sfârșitul lunii. Primarul a anunțat că taxele nu cresc în 2027. E un lucru bun și îl spun deschis. Acum le cer primăriei și consiliului local încă un pas: dați reducerea de 10%, cea maximă pe care o permite legea. Pentru un bunic cu un impozit de 600 de lei, înseamnă 60 de lei rămași în buzunar. Nu e o favoare. Sunt banii oamenilor. Dacă sunteți de acord, scrieți «10%». Vă spun eu ce se hotărăște.";
     const job = splitJob(clip);
     assert.match(job.task, /1 la 10/);
     assert.match(job.task, /facebook/i);
@@ -112,7 +112,7 @@ describe("creierul", () => {
     const said = replyTo("", "", clip, reading.findings);
     assert.match(said, /[0-9] din 10/);
     assert.match(said, /Facebook/);
-    assert.match(said, /scornicesti/i);
+    assert.match(said, /frunzeni/i);
     assert.match(said, /De spus/);
     assert.match(said, /600/);
     assert.match(said, /Pe fraze/);
@@ -155,7 +155,7 @@ describe("creierul", () => {
 
   it("un text tăiat înainte de punct nu e notat ca discurs", () => {
     const cut =
-      "cat de bn e textul asta de la 1 la 10 pentur un video sa ogvrbesc pe facebook pentru scornicesti? Impozitul pe casa dumneavoastră a crescut în 2026. Și o să-l plătiți din nou. Dar se poate plăti mai puțin. Legea permite o reducere de 1";
+      "cat de bn e textul asta de la 1 la 10 pentur un video sa ogvrbesc pe facebook pentru frunzeni? Impozitul pe casa dumneavoastră a crescut în 2026. Și o să-l plătiți din nou. Dar se poate plăti mai puțin. Legea permite o reducere de 1";
     const said = replyTo("", "", cut, []);
     assert.match(said, /nu a intrat/);
     assert.match(said, /reducere de 1/);

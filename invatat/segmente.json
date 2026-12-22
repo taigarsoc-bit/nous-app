@@ -1,0 +1,43 @@
+{
+  "segmente": {
+    "clipuri": {
+      "nume": "Clipuri scurte",
+      "unde": ["clip"],
+      "dosare": [
+        "invatat/clipuri/",
+        "laborator/pagina/clipuri/",
+        "laborator/verificare.py",
+        "laborator/SARCINA-ZILNICA.md"
+      ]
+    },
+    "filme": {
+      "nume": "Filme lungi de YouTube",
+      "unde": ["film"],
+      "dosare": ["invatat/filme/", "laborator/pagina/filme/"]
+    },
+    "reclame": {
+      "nume": "Reclame, produse, poze și pagini de magazin",
+      "unde": [
+        "reclama-text",
+        "reclama-imagine",
+        "reclama-video",
+        "postare",
+        "poza-produs",
+        "pagina-produs",
+        "pagina-acasa",
+        "pret-oferta"
+      ],
+      "dosare": ["invatat/reclame/", "laborator/pagina/reclame/", "reclame/"]
+    }
+  },
+  "deAmandoi": [
+    "REGULI-COMUNE.md",
+    "AGENTS.project.md",
+    "CLAUDE.md",
+    "INCEPE-AICI.md",
+    "invatat/segmente.json",
+    "invatat/README.md",
+    "unelte/",
+    ".github/"
+  ]
+}

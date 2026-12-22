@@ -1,0 +1,381 @@
+// Citește învățăturile (invatat/**/*.md), spune cât de sus poate urca fiecare după dovada ei și găsește
+// contrazicerile. Nu scrie nimic. Formatul e explicat în invatat/README.md.
+import fs from "node:fs";
+import path from "node:path";
+import { douaProportii, impreuna } from "./cifre.mjs";
+
+export const root = path.resolve(import.meta.dirname, "..");
+
+export const VALORI = {
+  sens: ["ajuta", "strica", "nu-conteaza"],
+  la: ["oprire", "tinere", "clic", "comanda", "incredere", "distribuire", "amintire", "intelegere"],
+  stare: ["ipoteza", "semn", "regula", "retras"],
+  dovada: ["test-propriu", "masuratori", "studiu", "lege", "platforma", "carte", "practica"],
+  statut: ["tine", "mic", "contestat", "mort"],
+  hotarare: ["raman-amandoua", "castiga-prima", "castiga-a-doua", "se-testeaza"],
+};
+const TREAPTA = { ipoteza: 0, semn: 1, regula: 2 };
+const ZI = 86400000;
+
+export const lista = (text) =>
+  String(text ?? "")
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean);
+export const simplu = (text) =>
+  String(text ?? "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+export const slug = (text) => simplu(text).replace(/ /g, "-").slice(0, 60).replace(/-$/, "");
+const eZi = (text) =>
+  /^\d{4}-\d{2}-\d{2}$/.test(text ?? "") && !Number.isNaN(Date.parse(`${text}T00:00:00Z`));
+const zileDeLa = (zi, azi) => Math.round((Date.parse(azi) - Date.parse(zi)) / ZI);
+
+// Un fișier: câmpuri între două rânduri cu ---, apoi textul liber.
+export function parse(text) {
+  const match = /^---\n([\s\S]*?)\n---\n?([\s\S]*)$/.exec(text.replace(/\r\n/g, "\n"));
+  if (!match)
+    return { gresit: "fișierul trebuie să înceapă cu câmpurile puse între două rânduri cu ---" };
+  const campuri = {};
+  for (const line of match[1].split("\n")) {
+    if (!line.trim()) continue;
+    const field = /^([a-z][a-z-]*):(?:\s+(.*))?$/.exec(line);
+    if (!field) return { gresit: `rândul „${line}” nu are forma „camp: valoare”` };
+    if (field[1] in campuri) return { gresit: `câmpul „${field[1]}” apare de două ori` };
+    campuri[field[1]] = (field[2] ?? "").trim();
+  }
+  return { ...campuri, text: match[2].trim() };
+}
+
+function dinDosar(base, folder) {
+  const dir = path.join(base, "invatat", folder);
+  if (!fs.existsSync(dir)) return [];
+  return fs
+    .readdirSync(dir)
+    .filter((name) => name.endsWith(".md") && name !== "README.md")
+    .sort()
+    .map((name) => ({
+      id: name.slice(0, -3),
+      fisier: `invatat/${folder}/${name}`,
+      segment: folder,
+      ...parse(fs.readFileSync(path.join(dir, name), "utf8")),
+    }));
+}
+
+export function citeste(base = root) {
+  const config = JSON.parse(fs.readFileSync(path.join(base, "invatat/segmente.json"), "utf8"));
+  const segmente = config.segmente;
+  return {
+    config,
+    segmente,
+    invataturi: ["general", ...Object.keys(segmente)].flatMap((name) => dinDosar(base, name)),
+    decizii: dinDosar(base, "decizii"),
+  };
+}
+
+const toateLocurile = (segmente) => Object.values(segmente).flatMap((item) => item.unde);
+const locuri = (nota, segmente) => {
+  const scrise = lista(nota.unde);
+  if (scrise.length) return scrise;
+  return segmente[nota.segment]?.unde ?? toateLocurile(segmente);
+};
+
+// „A 36 din 1.200 | B 55 din 1.180” → [{ nume: "A", facut: 36, vazut: 1200 }, …]
+export function rezultat(text) {
+  return [
+    ...String(text ?? "").matchAll(/(?:^|\|)\s*([A-Z])\s+([\d.]+)\s+din\s+([\d.]+)\s*(?=\||$)/g),
+  ].map(([, nume, facut, vazut]) => ({
+    nume,
+    facut: Number(facut.replace(/\./g, "")),
+    vazut: Number(vazut.replace(/\./g, "")),
+  }));
+}
+
+// Cât de sus poate sta o învățătură, după dovada ei, și de ce. `toate` = celelalte învățături, pentru testele repetate.
+export function plafon(nota, toate = []) {
+  const { dovada } = nota;
+  if (dovada === "lege" || dovada === "platforma")
+    return { max: "regula", de: "e regula scrisă a cuiva: legea sau platforma" };
+  if (dovada === "studiu") {
+    if (nota.statut === "tine") return { max: "regula", de: "studiul ține la replicare" };
+    if (nota.statut === "mort")
+      return nota.sens === "nu-conteaza"
+        ? { max: "regula", de: "studiul a căzut: am învățat că nu contează" }
+        : { max: "ipoteza", de: "studiul a căzut la replicare" };
+    return nota.statut === "mic"
+      ? { max: "semn", de: "efectul din studiu e mic" }
+      : { max: "ipoteza", de: "studiul e contestat" };
+  }
+  if (dovada === "carte")
+    return {
+      max: "semn",
+      de: "o carte povestește studii; ca să devină regulă, caută studiul din spate",
+    };
+  if (dovada === "practica") return { max: "semn", de: "e practică, nu a măsurat-o nimeni" };
+  if (dovada === "masuratori")
+    return { max: "semn", de: "e o comparație, nu un test: altceva putea face diferența" };
+  if (dovada === "test-propriu") return plafonTest(nota, toate);
+  return { max: "ipoteza", de: "nu are dovadă" };
+}
+
+// Pragurile unui test propriu. „Regulă” cere o diferență pe care întâmplarea o dă cel mult o dată la 100 de teste și cel
+// puțin 30 de oameni care au făcut lucrul numărat la fiecare variantă; altfel e doar „semn”.
+export const PRAG = { regula: 0.01, semn: 0.2, minim: 30, nuConteaza: 0.15 };
+
+function plafonTest(nota, toate) {
+  const variante = rezultat(nota.rezultat);
+  if (variante.length !== 2 || variante.some((item) => !item.vazut || item.facut > item.vazut))
+    return {
+      max: "ipoteza",
+      de: "testul nu are cifrele celor două variante („A 36 din 1200 | B 55 din 1180”)",
+    };
+  const [a, b] = variante;
+  const test = douaProportii(a, b);
+  const repetate = lista(nota.repeta)
+    .map((id) => toate.find((other) => other.id === id))
+    .filter((other) => other && other.tema === nota.tema && other.la === nota.la)
+    .map((other) => rezultat(other.rezultat))
+    .filter((pair) => pair.length === 2)
+    .map(([x, y]) => douaProportii(x, y));
+  const total = repetate.length ? impreuna([test, ...repetate]) : test;
+  // Cine se uită la multe diferențe găsește una „mare” și din întâmplare: pragul se împarte la câte s-au comparat.
+  const p = Math.min(1, total.p * Math.max(1, Number(nota.comparatii) || 1));
+  const cifre = { ...test, p, minim: Math.min(a.facut, b.facut) };
+  const arata = total.z > 0 ? "ajuta" : "strica";
+  if (nota.sens === "nu-conteaza")
+    return test.interval &&
+      test.interval[0] > -PRAG.nuConteaza &&
+      test.interval[1] < PRAG.nuConteaza
+      ? { max: "regula", de: "testul e destul de mare ca să arate că diferența e sub 15%", cifre }
+      : {
+          max: "ipoteza",
+          de: "testul e prea mic ca să spună că nu contează: doar nu se știe",
+          cifre,
+        };
+  if (nota.sens !== arata && total.z !== 0)
+    return {
+      max: null,
+      de: `cifrele arată pe dos: A merge mai ${arata === "ajuta" ? "bine" : "slab"} decât B`,
+      cifre,
+    };
+  if (p <= PRAG.regula && cifre.minim >= PRAG.minim)
+    return { max: "regula", de: "diferența e greu de pus pe seama întâmplării", cifre };
+  if (p <= PRAG.semn) return { max: "semn", de: "diferența poate fi și întâmplare", cifre };
+  return { max: "ipoteza", de: "cu cifrele astea nu se vede nicio diferență", cifre };
+}
+
+const activa = (nota) => !nota.gresit && (nota.stare === "semn" || nota.stare === "regula");
+const leaga = (decizie, a, b) => {
+  const intre = lista(decizie.intre);
+  return !decizie.gresit && intre.includes(a) && intre.includes(b);
+};
+
+// Două învățături se contrazic când spun lucruri diferite despre aceeași temă, în același loc, pentru același scop
+// și fără o condiție care să le despartă.
+export function contraziceri({ invataturi, decizii, segmente }) {
+  const active = invataturi.filter(activa);
+  const found = [];
+  active.forEach((a, i) => {
+    for (const b of active.slice(i + 1)) {
+      if (a.tema !== b.tema || a.la !== b.la || a.sens === b.sens) continue;
+      if (a.cand && b.cand && simplu(a.cand) !== simplu(b.cand)) continue;
+      const comune = locuri(a, segmente).filter((loc) => locuri(b, segmente).includes(loc));
+      if (!comune.length) continue;
+      if (lista(a.inlocuieste).includes(b.id) || lista(b.inlocuieste).includes(a.id)) continue;
+      const decizie = decizii.find((item) => leaga(item, a.id, b.id));
+      if (decizie) continue;
+      const diferite = TREAPTA[a.stare] !== TREAPTA[b.stare];
+      const tare = TREAPTA[a.stare] >= TREAPTA[b.stare] ? a : b;
+      found.push({ a, b, comune, castiga: diferite ? tare : null });
+    }
+  });
+  return found;
+}
+
+// Teme scrise altfel, dar care par același lucru: „pret-cu-livrare” și „livrare-in-pret”.
+const cuvinte = (tema) =>
+  new Set(
+    simplu(tema)
+      .split(" ")
+      .filter((word) => word.length > 3)
+      .map((word) => word.slice(0, 5)),
+  );
+export function temeApropiate(tema, teme) {
+  const mine = cuvinte(tema);
+  if (!mine.size || tema.includes(":")) return [];
+  return teme.filter((other) => {
+    if (other === tema || other.includes(":")) return false;
+    const his = cuvinte(other);
+    const comune = [...mine].filter((word) => his.has(word)).length;
+    return comune / new Set([...mine, ...his]).size >= 0.5;
+  });
+}
+
+const CAMPURI = [
+  "titlu",
+  "tema",
+  "sens",
+  "la",
+  "unde",
+  "cand",
+  "stare",
+  "dovada",
+  "statut",
+  "sursa",
+  "pagina",
+  "citit",
+  "variante",
+  "rezultat",
+  "comparatii",
+  "repeta",
+  "data",
+  "de-la",
+  "inlocuieste",
+  "motiv",
+];
+const CAMPURI_DECIZIE = ["titlu", "tema", "intre", "hotarare", "data", "de-la"];
+const PROPRII = ["id", "fisier", "segment", "text", "gresit"];
+
+// Verifică totul. `cunoscute` = ce legi și ce reguli există: { "lege:ancorare": true, "clip:g3": true, … }.
+// Întoarce { greseli, atentii }: cu greșeli nu se urcă nimic; atențiile sunt de citit.
+export function verifica(
+  date,
+  { cunoscute = null, azi = new Date().toISOString().slice(0, 10) } = {},
+) {
+  const { invataturi, decizii, segmente } = date;
+  const greseli = [];
+  const atentii = [];
+  const rau = (nota, text) => greseli.push(`${nota.fisier}: ${text}`);
+  const teme = [...new Set(invataturi.map((nota) => nota.tema).filter(Boolean))];
+  const ids = new Map();
+  for (const nota of [...invataturi, ...decizii]) {
+    if (ids.has(nota.id)) rau(nota, `are același nume ca ${ids.get(nota.id)}`);
+    ids.set(nota.id, nota.fisier);
+  }
+  const existaTema = (tema) =>
+    !cunoscute || !/^(lege|clip|film|reclama):/.test(tema) || tema in cunoscute;
+
+  for (const nota of invataturi) {
+    if (nota.gresit) {
+      rau(nota, nota.gresit);
+      continue;
+    }
+    for (const camp of Object.keys(nota))
+      if (!CAMPURI.includes(camp) && !PROPRII.includes(camp))
+        rau(nota, `nu cunosc câmpul „${camp}”`);
+    for (const camp of ["titlu", "tema", "sens", "la", "stare", "dovada", "data"])
+      if (!nota[camp]) rau(nota, `lipsește „${camp}”`);
+    for (const camp of ["sens", "la", "stare", "dovada", "statut"])
+      if (nota[camp] && !VALORI[camp].includes(nota[camp]))
+        rau(nota, `„${camp}: ${nota[camp]}” nu se poate; alege din: ${VALORI[camp].join(", ")}`);
+    if (nota.data && (!eZi(nota.data) || nota.data > azi))
+      rau(nota, `data „${nota.data}” trebuie scrisă AAAA-LL-ZZ și nu poate fi din viitor`);
+    if (nota.titlu?.length > 160)
+      rau(nota, "titlul e prea lung: o singură propoziție, cel mult 160 de semne");
+    if (nota.text.length > 3000)
+      rau(
+        nota,
+        "textul are peste 3.000 de semne: scrie ideea cu vorbele tale, nu bucăți din cărți",
+      );
+    if (nota.tema && !/^((lege|clip|film|reclama):[\w-]+|[a-z0-9]+(-[a-z0-9]+)*)$/.test(nota.tema))
+      rau(nota, `tema „${nota.tema}” se scrie cu litere mici, fără diacritice, cu liniuțe`);
+    if (nota.tema && !existaTema(nota.tema)) rau(nota, `nu există ${nota.tema}`);
+    const locuriBune = [...toateLocurile(segmente)];
+    for (const loc of lista(nota.unde))
+      if (!locuriBune.includes(loc))
+        rau(nota, `„unde: ${loc}” nu se poate; alege din: ${locuriBune.join(", ")}`);
+    for (const camp of ["inlocuieste", "repeta"])
+      for (const alta of lista(nota[camp]))
+        if (!ids.has(alta)) rau(nota, `„${camp}: ${alta}” nu există`);
+    if (["studiu", "lege", "platforma", "carte"].includes(nota.dovada) && !nota.sursa)
+      rau(nota, `la dovada „${nota.dovada}” trebuie „sursa”`);
+    if (nota.dovada === "studiu" && !nota.statut)
+      rau(nota, `la un studiu trebuie „statut”: ${VALORI.statut.join(", ")}`);
+    if (nota.dovada === "carte" && !nota.pagina) rau(nota, "la o carte trebuie „pagina”");
+    if (["lege", "platforma"].includes(nota.dovada)) {
+      if (!/^https:\/\//.test(nota.sursa ?? ""))
+        rau(nota, "la o lege sau o regulă de platformă, sursa e un link https");
+      if (!eZi(nota.citit))
+        rau(nota, "scrie în „citit” ziua în care ai deschis pagina (AAAA-LL-ZZ)");
+      else if (zileDeLa(nota.citit, azi) > 180)
+        atentii.push(
+          `${nota.fisier}: citită acum ${zileDeLa(nota.citit, azi)} de zile; regulile se schimbă, deschide din nou pagina`,
+        );
+    }
+    if (nota.stare === "retras" && !nota.motiv)
+      rau(nota, "o învățătură retrasă spune în „motiv” de ce");
+    if (nota.stare in TREAPTA && VALORI.dovada.includes(nota.dovada)) {
+      const { max, de } = plafon(nota, invataturi);
+      if (max === null) rau(nota, de);
+      else if (TREAPTA[nota.stare] > TREAPTA[max])
+        rau(nota, `nu poate fi „${nota.stare}”, cel mult „${max}”: ${de}`);
+    }
+    if (nota.stare === "ipoteza" && zileDeLa(nota.data, azi) > 90)
+      atentii.push(
+        `${nota.fisier}: e ipoteză de ${zileDeLa(nota.data, azi)} de zile; testeaz-o sau retrage-o`,
+      );
+    const apropiate = temeApropiate(nota.tema ?? "", teme).filter((other) => other > nota.tema);
+    if (apropiate.length)
+      atentii.push(
+        `temele „${nota.tema}” și „${apropiate.join("”, „")}” par același lucru; folosiți un singur nume`,
+      );
+  }
+
+  for (const decizie of decizii) {
+    if (decizie.gresit) {
+      rau(decizie, decizie.gresit);
+      continue;
+    }
+    for (const camp of Object.keys(decizie))
+      if (!CAMPURI_DECIZIE.includes(camp) && !PROPRII.includes(camp))
+        rau(decizie, `nu cunosc câmpul „${camp}”`);
+    for (const camp of ["titlu", "tema", "hotarare", "data"])
+      if (!decizie[camp]) rau(decizie, `lipsește „${camp}”`);
+    if (decizie.hotarare && !VALORI.hotarare.includes(decizie.hotarare))
+      rau(
+        decizie,
+        `„hotarare: ${decizie.hotarare}” nu se poate; alege din: ${VALORI.hotarare.join(", ")}`,
+      );
+    if (decizie.data && (!eZi(decizie.data) || decizie.data > azi))
+      rau(decizie, `data „${decizie.data}” nu e bună`);
+    if (!decizie.text) rau(decizie, "spune în text de ce");
+    for (const id of lista(decizie.intre))
+      if (!ids.has(id) && !/^(lege|clip|film|reclama):/.test(id))
+        rau(decizie, `„intre: ${id}” nu există`);
+    if (["castiga-prima", "castiga-a-doua"].includes(decizie.hotarare)) {
+      const [prima, aDoua] = lista(decizie.intre);
+      const pierde = invataturi.find(
+        (nota) => nota.id === (decizie.hotarare === "castiga-prima" ? aDoua : prima),
+      );
+      if (pierde && activa(pierde))
+        rau(
+          decizie,
+          `a pierdut ${pierde.fisier}, dar e încă „${pierde.stare}”: trece-o la „retras”, cu motiv`,
+        );
+    }
+  }
+
+  for (const { a, b, comune, castiga } of contraziceri(date)) {
+    const ce = `„${a.titlu}” (${a.fisier}) și „${b.titlu}” (${b.fisier})`;
+    if (castiga)
+      atentii.push(
+        `${ce} spun lucruri diferite despre ${a.tema}; câștigă regula: ${castiga.fisier}`,
+      );
+    else
+      greseli.push(
+        `SE BAT CAP ÎN CAP, la ${comune.join(", ")}: ${ce}. Scrie condiția care le desparte („cand”), înlocuiește una sau pune o decizie în invatat/decizii/.`,
+      );
+  }
+  return { greseli, atentii: [...new Set(atentii)] };
+}
+
+// Ce trebuie să știe un agent înainte să lucreze: regulile întâi, apoi semnele.
+export function deFolosit({ invataturi, segmente }, segment) {
+  const locul = segment ? (segmente[segment]?.unde ?? []) : toateLocurile(segmente);
+  return invataturi
+    .filter((nota) => activa(nota) && locuri(nota, segmente).some((loc) => locul.includes(loc)))
+    .sort((a, b) => TREAPTA[b.stare] - TREAPTA[a.stare] || b.data.localeCompare(a.data));
+}

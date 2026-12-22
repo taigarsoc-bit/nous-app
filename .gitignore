@@ -8,3 +8,5 @@ dist/
 # Făcute singure la `npm run dev`, `npm run build` și `npm run laborator`.
 public/laborator/
 laborator/gata/
+# Numele care nu au voie în repo; fiecare își ține lista doar la el.
+invatat/.privat

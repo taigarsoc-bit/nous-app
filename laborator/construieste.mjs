@@ -54,7 +54,8 @@ function forLab(entry, { hasCountedN, leadProtocol }) {
   };
 }
 
-export async function atlasFromApp() {
+// `base` = unde sunt fișierele aplicației; altceva decât repo-ul doar când se compară cu o versiune mai veche.
+export async function atlasFromApp(base = root) {
   const bundle = await rolldown({
     input: ENTRY,
     plugins: [
@@ -64,7 +65,7 @@ export async function atlasFromApp() {
         load: (id) => (id === ENTRY ? SOURCE : null),
       },
     ],
-    resolve: { alias: { "@": at("src") } },
+    resolve: { alias: { "@": path.join(base, "src") } },
     platform: "node",
     logLevel: "silent",
   });
