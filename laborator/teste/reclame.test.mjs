@@ -187,7 +187,11 @@ describe("nu strigă degeaba", () => {
     assert.equal(grabit.r23.asks, "stoc");
     for (const limita of ["Oferta expiră", "Oferta ține până", "Preț valabil până"])
       assert.equal(text(`${limita} pe 28 decembrie, ora 23.`).r22.asks, "termen", limita);
-    assert.ok(text("Reduceri de până la 30% la rucsacuri.").r22.na);
+    for (const alta of [
+      "Reduceri de până la 30% la rucsacuri.",
+      "Ofertă nouă. Vezi până în ce zi ține.",
+    ])
+      assert.ok(text(alta).r22.na, alta);
     for (const rule of Object.values(redus)) assert.ok(!rule.asks || !rule.stop);
   });
 });
@@ -634,6 +638,17 @@ describe("textul rescris nu are voie să inventeze", () => {
   });
   it("vede cifre, superlative, grabă și sănătate care nu erau", () => {
     assert.deepEqual(newInAd(given, "Peste 5.000 de clienți îl poartă.").nums, [5000]);
+    // Cuvintele cu cratimă și începutul unui rând nu sunt nume noi.
+    const intreaba = { text: "Te-ai săturat să cauți laptopul?" };
+    assert.deepEqual(
+      newInAd(intreaba, "Laptopul are locul lui\nTe-ai săturat să-l cauți?").names,
+      [],
+    );
+    assert.deepEqual(newInAd(intreaba, "Rucsacul de la Popescu.").names, ["Popescu"]);
+    // „Ultimele 30 de zile” e din lege, dar doar dacă omul a dat prețul acela.
+    const din30 = "149 lei: cel mai mic preț din ultimele 30 de zile.";
+    assert.deepEqual(newInAd({ text: "Rucsac.", price: { min30: "149" } }, din30).nums, []);
+    assert.deepEqual(newInAd({ text: "Rucsac, 149 lei." }, din30).nums, [30]);
     brings("nums", "Are cinci buzunare.");
     brings("claims", "Cel mai bun rucsac din oraș.");
     brings("push", "Doar azi, la 119 lei.");

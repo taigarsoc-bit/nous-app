@@ -690,7 +690,7 @@ const R_DEAL =
   "(?:oferta|oferte|ofertele|reducerea|reducerile|promotia|promotiile|campania|codul|cuponul|voucherul|pretul)(?: [a-z0-9%]+){0,4}";
 const R_WHEN =
   "(?:azi|astazi|maine|curand|in curand|luni|marti|miercuri|joi|vineri|sambata|duminica|la miezul|pe \\d+|in \\d+|\\d+)";
-const R_HURRY = `(?:doar|numai) (?:azi|astazi|maine)|doar acum(?! (?:ai|am|are|avem|aveti|poti|puteti|stii|vezi|e|este|sunt))|(?:doar|numai) (?:in )?(?:weekend(?:ul)?|saptamana asta|aceasta saptamana|luna asta)|doar in (?:weekend(?:ul)?|aceasta saptamana|saptamana asta|perioada)|(?:doar|numai) (?:pentru )?(?:\\d+ )(?:de )?(?:ore|zile|minute)|(?:doar|numai) pana (?:la|in|pe|duminica|luni|marti|miercuri|joi|vineri|sambata|maine)|oferta (?:de|pentru) o zi|ultima zi(?! de (?:scoala|munca|vacanta|concediu|gradinita))|ultimele zile(?! de (?:vara|iarna|toamna|primavara|vacanta|concediu))|ultimele ore|ultima sansa|${R_DEAL} expira|${R_DEAL} pana (?:pe|in|la (?!\\d+ ?%)|maine|luni|marti|miercuri|joi|vineri|sambata|duminica)|valabil(?:a)? pana (?:pe|in|la)|expira ${R_WHEN}|${R_DEAL} se (?:termina|incheie)|se (?:termina|incheie) ${R_WHEN}|nu mai prinzi (?:oferta|pretul|reducerea)|grabeste te|grabiti va|nu rata (?:oferta|ocazia|sansa|reducerea|reducerile|promotia|pretul)|nu rata(?= $)|profita acum|oferta limitata|timp limitat|perioada limitata|inainte sa fie prea tarziu|cat mai e timp|valabil(?:a)? doar (?:${R_WHEN}|pana|pentru \\d+|in weekend|in perioada)|pana epuizam|contra (?:timp|cronometru)`;
+const R_HURRY = `(?:doar|numai) (?:azi|astazi|maine)|doar acum(?! (?:ai|am|are|avem|aveti|poti|puteti|stii|vezi|e|este|sunt))|(?:doar|numai) (?:in )?(?:weekend(?:ul)?|saptamana asta|aceasta saptamana|luna asta)|doar in (?:weekend(?:ul)?|aceasta saptamana|saptamana asta|perioada)|(?:doar|numai) (?:pentru )?(?:\\d+ )(?:de )?(?:ore|zile|minute)|(?:doar|numai) pana (?:la|in|pe|duminica|luni|marti|miercuri|joi|vineri|sambata|maine)|oferta (?:de|pentru) o zi|ultima zi(?! de (?:scoala|munca|vacanta|concediu|gradinita))|ultimele zile(?! de (?:vara|iarna|toamna|primavara|vacanta|concediu))|ultimele ore|ultima sansa|${R_DEAL} expira|(?:${R_DEAL}|valabil(?:a)?) pana (?:(?:pe|in|la)(?! (?:ce|cand|\\d+ ?%))|maine|luni|marti|miercuri|joi|vineri|sambata|duminica)|expira ${R_WHEN}|${R_DEAL} se (?:termina|incheie)|se (?:termina|incheie) ${R_WHEN}|nu mai prinzi (?:oferta|pretul|reducerea)|grabeste te|grabiti va|nu rata (?:oferta|ocazia|sansa|reducerea|reducerile|promotia|pretul)|nu rata(?= $)|profita acum|oferta limitata|timp limitat|perioada limitata|inainte sa fie prea tarziu|cat mai e timp|valabil(?:a)? doar (?:${R_WHEN}|pana|pentru \\d+|in weekend|in perioada)|pana epuizam|contra (?:timp|cronometru)`;
 /* „în limita stocului disponibil” e formula obișnuită din orice ofertă, nu o presiune */
 const R_STOCK =
   "ultimele (?:\\d+ )?(?:bucati|produse|perechi|locuri|piese)|ultima (?:bucata|pereche)|stoc(?:ul)? (?:e |este )?(?:limitat|redus|mic)|stoc aproape epuizat|mai (?:sunt|avem|ai|raman|au ramas)(?: doar| numai)? \\d+(?!\\d| (?:de )?(?:zile|ore|minute|saptamani|luni|ani))|au ramas(?: doar| numai)? \\d+|(?:doar|numai|mai sunt|mai avem|au ramas)(?: doar| numai)? cateva bucati|editie limitata|serie limitata|putine bucati|(?:stocul|stocurile|marimile|bucatile) se epuizeaza|se epuizeaza stocul";
@@ -1452,6 +1452,8 @@ function adMath(price) {
     base = old != null && min30 != null ? Math.min(old, min30) : old,
     out = [];
   if (now != null && ship != null) out.push(now + ship);
+  /* „cel mai mic preț din ultimele 30 de zile” */
+  if (min30 != null) out.push(30);
   if (now != null && base > now) {
     const pc = (1 - now / base) * 100;
     out.push(base - now, Math.floor(pc), Math.round(pc), Math.round(pc * 10) / 10);
@@ -1462,11 +1464,14 @@ function adMath(price) {
 function adNames(src, text) {
   const have = flatR(src),
     common = lowVocab();
+  /* un rând nou e un început de propoziție; „te-ai” e scris la autor „te ai”, după ce pleacă semnele */
   return [
     ...new Set(
-      capsOf(text)
+      String(text ?? "")
+        .split("\n")
+        .flatMap(capsOf)
         .filter((x) => {
-          const f = foldR(x.c),
+          const f = flatR(x.c).trim(),
             root = f.slice(0, Math.max(3, f.length - 2));
           return (
             !x.s &&

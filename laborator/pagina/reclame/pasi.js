@@ -437,7 +437,8 @@ function readClaim(x, ctx) {
   const p = numIn(x.p),
     risc = foldA(x.risc).trim();
   return {
-    ce: cut(x.ce, 200),
+    /* pagina pune singură ghilimelele */
+    ce: cut(String(x.ce).replace(/^[„"«\s]+|[”"»\s]+$/g, ""), 200),
     p: p >= 1 && p <= ctx.chk.sents.length ? p : null,
     fel: cut(txtOf(x.fel) || "altceva", 40),
     need: cut(txtOf(x.dovada_ceruta) || "o dovadă scrisă", 160),
