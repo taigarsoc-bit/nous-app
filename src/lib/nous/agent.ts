@@ -11,6 +11,7 @@ import {
   confiding,
   firstWords,
   healthPromise,
+  opensAnAd,
   plainListing,
   plainQuestion,
 } from "@/lib/nous/reclame";
@@ -2572,9 +2573,14 @@ function readText(
     };
   const ads = adFindings(text);
   if (ads.length) return { reply: adReply(ads, text), speech: "", task: text, findings: ads };
+  // O reclamă care se deschide cu o întrebare se citește ca text: întrebarea ei nu îi e pusă lui Nous.
+  const adHook = opensAnAd(fold(text));
   // „Cum rezist la reclame?” e aceeași întrebare ca „cum mă apăr de manipulare?”.
-  const askedTopic =
-    /^cum\b/.test(fold(text)) && buyerAsks(fold(text)) ? "inoculare" : askTopic(text);
+  const askedTopic = adHook
+    ? ""
+    : /^cum\b/.test(fold(text)) && buyerAsks(fold(text))
+      ? "inoculare"
+      : askTopic(text);
   if (
     confiding(fold(text)) &&
     !topicOpen(askedTopic) &&
@@ -2593,6 +2599,7 @@ function readText(
         !manipulation.test(fold(text)) &&
         !convinceAsk(text) &&
         !aboutLife(fold(text)) &&
+        !adHook &&
         mayNameLaw(text)
       ? questionName(text) || askedTopic
       : askedTopic;
@@ -2685,7 +2692,7 @@ function readText(
   }
   const job = splitJob(text);
   const questionOnly =
-    !job.draft && isQuestion(text) && sentencesOf(text).length <= 2 && text.length < 500;
+    !job.draft && isQuestion(text) && !adHook && sentencesOf(text).length <= 2 && text.length < 500;
   const speech = job.draft || (questionOnly ? "" : text);
   const task = job.draft ? job.task : questionOnly ? text : "";
   if (speech && looksCut(speech)) {

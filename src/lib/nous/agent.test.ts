@@ -914,6 +914,21 @@ describe("creierul", () => {
       );
   });
 
+  it("o reclamă care se deschide cu o întrebare e citită ca reclamă, nu ca întrebare", () => {
+    for (const text of [
+      "Unde mergi în vacanță? Cabana noastră are 6 locuri și șemineu. 300 de lei noaptea.",
+      "Cât costă liniștea ta? Alarma noastră: 399 lei, montaj inclus.",
+      "Ce primești: rucsacul, husa de ploaie și garanție 2 ani. 149 lei.",
+      "Te-ai săturat de cafeaua rece? Cana termică o ține caldă 6 ore. 79 lei.",
+      "Știai că pielea se usucă iarna? Crema noastră o hrănește. 45 lei, comandă azi.",
+      "Cine nu vrea o casă curată? Aspiratorul robot, 1.100 de lei, ajunge în 2 zile.",
+    ]) {
+      const { reply, findings } = readTurn(text);
+      assert.equal(findings.length, 0, text);
+      assert.match(reply, /^Am citit\./, text);
+    }
+  });
+
   it("un autor, o revistă sau un prenume care e și vorbă de toate zilele nu deschide o lege", () => {
     for (const text of [
       "am un business și nu merge, ce fac?",

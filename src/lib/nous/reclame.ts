@@ -314,25 +314,39 @@ const opener =
 const asksWithoutSign = new RegExp(
   `(?:^|[.!?;:] +|\\n)(?:(?:si|dar|deci|ok|salut|buna|oare) )*${opener}\\b|, (?:si |dar )?${opener}\\b[^,.!]{0,50}$`,
 );
-/** Vorbește despre magazinul lui: „pun insigne lângă butonul de plată”, „scriu eu sau noi”. O reclamă rar spune „eu”. */
+/** Vorbește el, despre el: „pun insigne lângă butonul de plată”. O reclamă rar spune „eu”. */
+const saysI =
+  /(?:^|[ ,.;:„"(])(?:eu|mi|mi-[a-z]+|imi|ma|am|n-am|meu|mea|mei|mele|vreau|pun|scriu|dau|trimit|fac|vand|cer|las|spun|zic|raspund|arat|trec|tac|sun|bag|iau|inchei|inchid|incep|sting|compar|propun|merg|ascult|intreb|rad|stau|schimb|cred|stiu|aleg|adaug|ofer|verific|modific|par|[a-z]{3,}(?:esc|ez))(?=$|[ ,.;:”"!)])/;
+/** Alte semne că e magazinul lui: „mail scurt sau lung”, „clientul zice că e scump”, „chiar ajută”. */
 const ofMyShop =
-  /(?:^|[ ,.;:„"(])(?:eu|mi|mi-[a-z]+|imi|ma|am|n-am|meu|mea|mei|mele|vreau|pun|scriu|dau|trimit|fac|vand|cer|las|spun|zic|raspund|arat|trec|tac|sun|bag|iau|inchei|inchid|incep|sting|compar|propun|merg|ascult|intreb|rad|stau|schimb|cred|stiu|aleg|adaug|ofer|verific|modific|par|[a-z]{3,}(?:esc|ez))(?=$|[ ,.;:”"!)])|\b(?:sau|ori|client(?:ul|a|ului|ei)|chiar (?:aduc|merg|ajut|function|conteaz|vind)[a-z]*)\b/;
+  /\b(?:sau|ori|client(?:ul|a|ului|ei)|chiar (?:aduc|merg|ajut|function|conteaz|vind)[a-z]*)\b/;
+const priced = /\d ?(?:de )?(?:lei|ron|euro)\b/;
+/** Ce pune între ghilimele nu se socotește: în „scriu „comandă acum””, cu cititorul vorbește reclama, nu el. */
+const unquoted = (folded: string) => folded.replace(/[„"«][^”"»]*[”"»]/g, " ");
+/** O reclamă care se deschide cu o întrebare: „Unde mergi în vacanță? Cabana noastră are 6 locuri. 300 de lei noaptea.” */
+export function opensAnAd(folded: string) {
+  const said = unquoted(folded);
+  const asksLast = /[?]\s*$/.test(folded) || !/[?.!:]\s+\S/.test(said);
+  if (asksLast || saysI.test(said) || /\b(?:sau|ori)\b/.test(said)) return false;
+  return (
+    priced.test(said) ||
+    /[?]\s+.*\b(?:nostru|noastra|nostri|noastre|la noi|comanda|vino)\b/.test(said)
+  );
+}
 /** „Clienții intră și nu cumpără nimic” e tot o întrebare, chiar dacă nu are semnul la sfârșit. */
 const complains = (folded: string) =>
   /\b(?:client\w*|oamenii|lumea|toti|abonatii|nimeni)\b/.test(folded) &&
   /\b(?:nu|n-?au?|nimeni|nimic|niciun[a]?|nicio|zero|pleaca|scad|greu|degeaba|in serios|alta firma)\b/.test(
     folded,
   );
-/** Un mesaj scurt despre magazinul lui, fără semnul întrebării, fără preț și fără să-i vorbească cititorului. Ce pune între
-    ghilimele nu se socotește: în „scriu „comandă acum””, cu cititorul vorbește reclama, nu el. */
+/** Un mesaj scurt despre magazinul lui, fără semnul întrebării, fără preț și fără să-i vorbească cititorului. */
 function hintsAsk(folded: string) {
-  const said = folded.replace(/[„"«][^”"»]*[”"»]/g, " ");
-  const priced = /\d ?(?:de )?(?:lei|ron|euro)\b/.test(said) && !/\b(?:sau|ori)\b/.test(said);
+  const said = unquoted(folded);
   return (
     folded.length <= 200 &&
-    !priced &&
+    !(priced.test(said) && !/\b(?:sau|ori)\b/.test(said)) &&
     !toReader.test(said) &&
-    (ofMyShop.test(said) || complains(said))
+    (saysI.test(said) || ofMyShop.test(said) || complains(said))
   );
 }
 /** „Mi-e frică de reacția clienților când le spun prețul” cere un sfat, ca o întrebare. */
@@ -356,7 +370,8 @@ export function adLaws(folded: string, question: boolean): string[] {
   if (judgeMine.test(folded)) return forJudging;
   if (folded.length > 400 || aboutTheText.test(folded) || buyerSpeaks(folded)) return [];
   const first = brainMyth.test(folded) ? forMyth : [];
-  const asks = question || (folded.length <= 200 && asksWithoutSign.test(folded));
+  const asks =
+    !opensAnAd(folded) && (question || (folded.length <= 200 && asksWithoutSign.test(folded)));
   const asked = byQuestion(folded, asks);
   if (aboutLife(folded)) return [...new Set([...first, ...asked])];
   const sells = selling.test(folded);
