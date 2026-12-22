@@ -986,6 +986,23 @@ describe("creierul", () => {
       assert.equal(rushes(text), true, text);
   });
 
+  it("„explică mai simplu” e despre textul dinainte, nu despre titlurile simple", () => {
+    const before =
+      "Ultima șansă! Toți vecinii tăi au semnat deja. Dacă nu semnezi azi, pierzi totul.";
+    const laws = (text: string, previous = "") =>
+      readTurn(text, previous).findings.map((item) => item.entry.id);
+    for (const text of ["explică mai simplu", "explică-mi mai simplu, te rog", "explică-mi"]) {
+      assert.deepEqual(laws(text, before), laws("de ce?", before), text);
+      assert.deepEqual(laws(text), [], text);
+    }
+    assert.equal(laws("explică-mi ancorarea")[0], "ancorare");
+  });
+
+  it("un cuvânt din titlul unei legi pentru vânzători n-o deschide la o temă de școală", () => {
+    assert.deepEqual(readTurn("cum scriu o recenzie la o carte pentru școală?").findings, []);
+    assert.ok(readTurn("vreau să știu despre recenzii").findings.length > 0);
+  });
+
   it("un răspuns nu se oprește la mijlocul unui citat, nici la „art.”", () => {
     const count = (text: string, sign: string) => text.split(sign).length - 1;
     for (const [law, asks] of Object.entries(askedAbout)) {

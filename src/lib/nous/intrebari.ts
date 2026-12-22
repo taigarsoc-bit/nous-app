@@ -412,6 +412,8 @@ function qWeigh(said = "") {
 export const buyerSpeaks = (text = "") => Q_BUYER.test(qRead(text));
 /** Întreabă cineva despre viața lui sau despre ai lui. */
 export const ownLife = (text = "") => qOwnLife(qRead(text));
+/** Îi cere lui Nous să spună altfel sau îi mulțumește. */
+export const talksToNous = (text = "") => Q_TO_NOUS.test(qRead(text));
 /** Întreabă cineva care vinde, despre ce vinde. */
 export const sellerAsks = (text = "") => !qWeigh(qFixed(qRead(text))).own;
 /** Poate întreabă pentru ce vinde, dar nu se vede: „pun și o carte poștală în cutie?”. Nu ghicim; îl rugăm să spună ce vinde. */

@@ -1,5 +1,12 @@
 import { entries, entryById } from "@/lib/nous/catalog";
-import { buyerSpeaks, maybeSells, ownLife, sellerAsks, sellersOnly } from "@/lib/nous/intrebari";
+import {
+  buyerSpeaks,
+  maybeSells,
+  ownLife,
+  sellerAsks,
+  sellersOnly,
+  talksToNous,
+} from "@/lib/nous/intrebari";
 import { helpNow, inDanger } from "@/lib/nous/pericol";
 import { animalOnly, hasCountedN, leadProtocol, sampleNote } from "@/lib/nous/protocol";
 import {
@@ -2270,7 +2277,12 @@ function questionName(text: string) {
     (token) =>
       (byName ? Boolean(resolveTopic(token)) : namesLaw(token)) || topicSiblings(token).length > 1,
   );
-  return hits.length === 1 ? hits[0] : "";
+  const [name = "", ...others] = hits;
+  if (!name || others.length) return "";
+  // „Cum scriu o recenzie la o carte pentru școală?” are un cuvânt din titlu, dar nu e a cuiva care vinde.
+  const named = [resolveTopic(name), ...topicSiblings(name)].filter((entry) => entry !== undefined);
+  const forShops = named.every((entry) => sellersOnly(entry.id));
+  return byName || !forShops || sellerAsks(text) ? name : "";
 }
 
 /* „Cum scriu un mail către profesor?” și „cum mă dezabonez?” cer un ajutor de zi cu zi, nu legea care pomenește un profesor. */
@@ -2621,14 +2633,17 @@ function readText(
   if (ads.length) return { reply: adReply(ads, text), speech: "", task: text, findings: ads };
   // O reclamă care se deschide cu o întrebare se citește ca text: întrebarea ei nu îi e pusă lui Nous.
   const adHook = opensAnAd(fold(text));
+  // Iar „explică mai simplu” e despre răspunsul dinainte, nu despre titlurile simple.
+  const noTopic = adHook || talksToNous(text);
   // „Cum rezist la reclame?” e aceeași întrebare ca „cum mă apăr de manipulare?”.
-  const askedTopic = adHook
+  const askedTopic = noTopic
     ? ""
     : /^cum\b/.test(fold(text)) && buyerAsks(fold(text))
       ? "inoculare"
       : askTopic(text);
+  const textBefore = previous.trim().length > 40;
   if (
-    confiding(fold(text)) &&
+    (confiding(fold(text)) || (talksToNous(text) && !textBefore)) &&
     !topicOpen(askedTopic) &&
     !manipulation.test(fold(text)) &&
     !convinceAsk(text) &&
@@ -2645,7 +2660,7 @@ function readText(
         !manipulation.test(fold(text)) &&
         !convinceAsk(text) &&
         !aboutLife(fold(text)) &&
-        !adHook &&
+        !noTopic &&
         mayNameLaw(text)
       ? questionName(text) || askedTopic
       : askedTopic;
@@ -2654,7 +2669,7 @@ function readText(
   const follow =
     siblings.length === 0 &&
     !namedEntry &&
-    previous.trim().length > 40 &&
+    textBefore &&
     text.length < 90 &&
     /^(de ce|explica|mai scurt|scoate|textul final|limita|ce scot|aparare|cum ma apar)/.test(
       fold(text),
