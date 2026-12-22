@@ -1,31 +1,34 @@
 import type { Entry } from "@/lib/nous/types";
 
 // Culoare, muzică, voce, privire și formă.
+// „SungJin J. & Dubois”: primul autor e SungJin Jung. Cu numele întreg la cite, „ce e jung” ar deschide legea despre
+// încetinitor, iar agent.test.ts cere „Nu e în atlas”. Numele întreg stă în evidence.
 export const batchSenses: Entry[] = [
   {
     id: "paleta-de-culori",
     domain: "strategie",
     node: "amy",
     title:
-      "Culorile au cam același înțeles în multe țări, dar schimbarea lor n-a mișcat încasările",
-    kicker: "Jonauskaite et al., Psychological Science, 2020 · Jonauskaite & Mohr, 2025",
+      "Culorile au cam același înțeles în multe țări, dar la vânzare contează în medie foarte puțin",
+    kicker:
+      "Jonauskaite et al., Psychological Science, 2020 · Liu, Wang & Huang, Acta Psychologica Sinica, 2026",
     summary:
-      "Oamenii din zeci de țări leagă culorile de emoții cam la fel: galbenul de bucurie, negrul de tristețe. Nu s-a arătat însă că simt emoția aceea când văd un buton sau o reclamă. Iar în 81 de teste pe site-uri de vânzări, schimbarea culorilor a lăsat încasările, în medie, la fel. Alege culori care se văd și arată produsul cum e, apoi treci la altceva.",
+      "Oamenii din zeci de țări leagă culorile de emoții cam la fel: galbenul de bucurie, negrul de tristețe. Nimeni n-a arătat însă limpede că emoția se și simte când vezi un buton sau o reclamă. În 81 de teste pe site-uri de vânzări, alte culori n-au mișcat, în medie, încasările. Albastrul e primit foarte puțin mai bine decât roșul. Alege ce se vede bine, apoi treci la ofertă.",
     mechanism:
-      "Culoarea e probabil un semn pe care îl învățăm cu toții: îl folosim ca să vorbim despre stări, de aceea ne înțelegem. Când vrei să cumperi, te uiți însă la produs, la preț și la încredere, iar un semn atât de vag nu are ce să schimbe. Partea despre cumpărat e presupunerea noastră; testele au numărat banii, nu gândurile.",
+      "Culoarea e probabil un semn pe care îl învățăm cu toții: îl folosim ca să vorbim despre stări, de aceea ne înțelegem. Când vrei să cumperi, te uiți însă la produs, la preț și la încredere, iar un semn atât de vag nu prea are ce să schimbe. Partea despre cumpărat e presupunerea noastră; testele au numărat banii, nu gândurile.",
     substrate:
-      "Nu e un scaner. În studiul cu 30 de țări, oamenii au spus ce emoții se potrivesc cu nume de culori. În testele de pe site-uri s-au numărat încasările pe vizitator.",
+      "Nu e un scaner. În studiul cu 30 de țări, oamenii au spus ce emoții se potrivesc cu nume de culori. În testele de pe site-uri s-au numărat încasările pe vizitator. Sinteza despre roșu și albastru adună și păreri, și fapte, de pildă apăsări pe reclame.",
     evidence:
-      "Jonauskaite și colab., Psychological Science, 2020, 31:1245–1260 (am citit rezumatul): 4.598 de oameni din 30 de țări, vorbitori a 22 de limbi, au legat 12 nume de culori de 20 de emoții. Răspunsurile seamănă mult de la o țară la alta (r = 0,88), și mai mult între vecini sau limbi apropiate. Jonauskaite și Mohr, Psychonomic Bulletin & Review, 2025, 32:1457–1486, citit pe secțiuni: 132 de articole, 42.266 de oameni din 64 de țări. Galbenul și portocaliul merg cu emoții plăcute și vii; albastrul, verdele și albul, cu unele plăcute și liniștite; griul și negrul, cu unele neplăcute; roșul, cu unele puternice, și bune, și rele. Autoarele scriu că rămâne de văzut dacă legătura ajunge să fie și simțită, în situații anume. Browne și Swarbrick Jones, Qubit, 2017, citit: din peste 6.700 de teste pe site-uri de cumpărături și călătorii, 81 au schimbat culori. Venitul pe vizitator: 0,0% în medie (de la −0,5% la +0,6%). Qubit vindea astfel de teste; metoda a fost verificată de PwC. Ce face culoarea destul de sigur: pozele color de peisaje s-au recunoscut cu 5–10% mai bine decât cele alb-negru, dar nu și când culorile erau false (Wichmann, Sharpe și Gegenfurtner, JEP: LMC, 2002, am citit rezumatul).",
+      "Jonauskaite și colab., Psychological Science, 2020, 31:1245–1260, citit pe secțiuni: 4.598 de oameni din 30 de țări, vorbitori a 22 de limbi, au legat 12 nume de culori de 20 de emoții. Fiecare țară seamănă mult cu media tuturor (r = 0,88; de la 0,68 în Egipt la 0,94 în Spania). Jonauskaite și Mohr, Psychonomic Bulletin & Review, 2025, 32:1457–1486, citit pe secțiuni: 132 de articole, 42.266 de oameni. Galbenul și portocaliul merg cu emoții plăcute și vii; albastrul, verdele și albul, cu unele plăcute și liniștite; griul și negrul, cu unele neplăcute; roșul, cu unele puternice, și bune, și rele. Puținele studii care au căutat emoția simțită nu lămuresc lucrurile, scriu autoarele. Liu, Wang și Huang, Acta Psychologica Sinica, 2026, 58:2121–2138 (am citit rezumatul): 51 de articole despre reclame, ambalaje, magazine și sigle. Albastrul e primit puțin mai bine decât roșul: r = 0,11 la păreri, 0,08 la fapte. Browne și Swarbrick Jones, Qubit, 2017, citit: dintre cele circa 2.600 de teste împărțite pe feluri, de pe site-uri de cumpărături și călătorii, 81 au schimbat culori. Venitul pe vizitator: 0,0% în medie (de la −0,5% la +0,6%). Qubit vindea astfel de teste; metoda a fost verificată de PwC. La o firmă uriașă contează și o nuanță: la Bing, trei culori de text au adus peste 10 milioane de dolari pe an, rezultat verificat pe 32 de milioane de oameni, iar alt fundal la reclame a tăiat 12% din încasări (Kohavi și colab., KDD, 2014, citit pe secțiuni).",
     signature: "„Fă butonul roșu. Roșul vinde.”",
     recognize:
       "Cineva alege culorile după un tabel: albastru pentru încredere, verde pentru liniște. Întreabă-l ce s-a numărat acolo: ce spun oamenii despre un cuvânt sau ce au cumpărat.",
     design:
-      "Pe pagina produsului, butonul să iasă din fundal, oricare i-ar fi culoarea. Proba noastră: fă o captură, treci-o în alb-negru și vezi dacă butonul și produsul se mai despart de fundal. Dacă nu, schimbă fundalul. În reclamă și în clip, arată produsul în culorile lui firești, la lumina zilei, fără filtre care le schimbă. De înțelesul culorii ține cont doar ca să nu se bată cu mesajul. Apoi alege un aspect și rămâi la el, cum recomandă și autorii testelor, iar timpul pune-l în ofertă.",
+      "Pe pagina produsului, butonul să iasă din fundal, oricare i-ar fi culoarea. Proba noastră: fă o captură, treci-o în alb-negru și vezi dacă butonul și produsul se mai despart de fundal. Dacă nu, schimbă fundalul. În reclamă și în clip, arată produsul în culorile lui firești, la lumina zilei, fără filtre care le schimbă. Dacă eziți între roșu și albastru pentru fundal, începe cu albastrul; avantajul e mic. Apoi alege un aspect și rămâi la el, cum recomandă și autorii testelor, iar timpul pune-l în ofertă.",
     refuse:
       "Nu face produsul să pară altfel colorat decât e. O imagine care induce în eroare despre caracteristicile lui e acțiune înșelătoare: Legea 363/2007, articolul 6.",
     limits:
-      "Zero în medie nu înseamnă că nicio culoare n-a contat vreodată: un buton pe care nu-l vezi e o greșeală și merită reparat. Testele vin de la o firmă care le vindea, iar raportul nu spune ce culori s-au încercat. Întrebările au fost despre nume de culori, nu despre reclame; n-am putut verifica dacă România era printre cele 30 de țări. N-am căutat cum schimbă culoarea părerea despre o marcă.",
+      "Zero în medie nu înseamnă că nicio culoare n-a contat vreodată: un buton pe care nu-l vezi e o greșeală și merită reparat. Testele vin de la o firmă care le vindea, iar raportul nu spune ce culori s-au încercat. Un câștig ca la Bing iese cam la una din 500 de încercări, spun autorii. Sinteza despre roșu și albastru am citit-o doar în rezumat; ea a verificat doar cu o metodă slabă dacă lipsesc studii nereușite. România n-a fost printre cele 30 de țări; Serbia și Ucraina, da.",
     tags: ["paleta", "cromatica", "jonauskaite", "mohr"],
     related: [
       "cincizeci-de-milisecunde",
@@ -40,6 +43,13 @@ export const batchSenses: Entry[] = [
         result:
           "Legăturile dintre culori și emoții seamănă mult de la o țară la alta: 0,88, unde 1 înseamnă la fel. S-au judecat nume de culori, nu reclame.",
         status: "ține",
+      },
+      {
+        cite: "Liu, Wang & Huang, Acta Psychologica Sinica, 2026",
+        n: "51 de articole, 156 de rezultate",
+        result:
+          "Albastrul e primit foarte puțin mai bine decât roșul: 0,11 la păreri și 0,08 la fapte, unde 0 înseamnă nicio legătură. Am citit rezumatul.",
+        status: "mic",
       },
       {
         cite: "Browne & Swarbrick Jones, Qubit, 2017, testele cu schimbări de aspect",
@@ -63,7 +73,7 @@ export const batchSenses: Entry[] = [
     substrate:
       "Nu e un studiu pe oameni. E o căutare prin surse: cine spune cifra, la ce trimite și ce scrie acolo.",
     evidence:
-      "„Circa 62–90% din evaluare se bazează doar pe culori” stă scris ca un fapt în rezumatul unui articol de sinteză: Singh, Management Decision, 2006, 44:783–789 (am citit rezumatul). Colorcom, o firmă de consultanță în culori, dă aceeași cifră pe seama unui „Institute for Color Research”, fără lucrare. Tot pe pagina ei, „84,7%” e altceva: atâția oameni întrebați de un târg de culoare din Seul au spus că, la cumpărare, culoarea cântărește peste jumătate. E o părere, nu o măsurătoare. Cei 80%: Hagen, insights4print, 2019, actualizat în 2026, citit. A cerut lucrările cercetătoarei căreia i se pun în seamă, iar cifra nu era în niciuna. Cea mai veche urmă pe care a găsit-o e un pliant de reclamă Xerox. O firmă care repeta cifra i-a scris că ar veni de la Carlton Wagner, directorul unui institut pentru cercetarea culorii, dar că încă nu găsise studiul. Într-un raport al lui Wagner din 1988, procentul era altul: 60. Cele 60.000 de ori: Levine, CogDogBlog, 2022, citit. Urma trece printr-o broșură 3M despre prezentări, fără dovadă, și se oprește la un material publicitar din Business Week, 1982. Un cercetător de la Minnesota, invocat uneori drept sursă, a răspuns că studiul lui n-avea legătură cu viteza vederii (citat la PolicyViz). Nici tabelul cu „atât la sută ținem minte din ce citim, atât din ce facem” nu stă mai bine: e criticat din 1971 încoace (Subramony și colab., Educational Technology, 2014, am citit rezumatul). Ce s-a măsurat: pozele color s-au recunoscut cu 5–10% mai bine decât cele alb-negru (Wichmann și colab., 2002, am citit rezumatul).",
+      "„Circa 62–90% din evaluare se bazează doar pe culori” stă scris ca un fapt în rezumatul unui articol de sinteză: Singh, Management Decision, 2006, 44:783–789 (am citit rezumatul). Colorcom, o firmă de consultanță în culori, dă aceeași cifră pe seama unui „Institute for Color Research”, fără lucrare. Tot pe pagina ei, „84,7%” e altceva: atâția oameni întrebați de un târg de culoare din Seul au spus că, la cumpărare, culoarea cântărește peste jumătate. E o părere, nu o măsurătoare. Cei 80%: Hagen, insights4print, 2019, actualizat în 2026, citit. A cerut lucrările cercetătoarei căreia i se pun în seamă, iar cifra nu era în niciuna. Cea mai veche urmă pe care a găsit-o e un pliant de reclamă Xerox. O firmă care repeta cifra i-a scris că ar veni de la Carlton Wagner, directorul unui institut pentru cercetarea culorii, dar că încă nu găsise studiul. O cititoare care păstrase un raport al lui Wagner din 1988 a găsit acolo altă cifră: 60% din decizia de cumpărare. Cele 60.000 de ori: Levine, CogDogBlog, 2022, citit. Urma trece printr-o broșură 3M despre prezentări, fără dovadă, și se oprește la un material publicitar din Business Week, 1982. Un cercetător de la Minnesota, invocat uneori drept sursă, a răspuns că studiul lui n-avea legătură cu viteza vederii (citat la PolicyViz). Nici tabelul cu „atât la sută ținem minte din ce citim, atât din ce facem” nu stă mai bine: e criticat cel puțin din 1971 (Subramony și colab., Educational Technology, 2014, am citit rezumatul). Ce s-a măsurat: pozele color s-au recunoscut cu 5–10% mai bine decât cele alb-negru (Wichmann și colab., 2002, am citit rezumatul).",
     signature: "„E dovedit științific: 90% e culoarea.”",
     recognize:
       "O cifră mare despre culori, poze sau creier, cu „studiile arată” în loc de un nume. Întreabă cine a măsurat, pe câți oameni și unde se citește.",
@@ -113,7 +123,7 @@ export const batchSenses: Entry[] = [
     substrate:
       "Nu e un scaner. Oamenii au văzut poza cuiva, cu roșu sau cu altă culoare pe haină ori pe fundal, și au dat o notă. Nu s-au numărat apăsări, mesaje sau cumpărături.",
     evidence:
-      "Lehmann, Elliot și Calin-Jageman, Evolutionary Psychology, 2018, 16(4), citit pe secțiuni. Bărbați care notează femei: d = 0,26 [0,12; 0,40], 45 de comparații, 2.961 de oameni; fără un studiu cu efect neobișnuit de mare, 0,19 [0,09; 0,29]. Femei care notează bărbați: d = 0,13 [0,01; 0,25], 36 de comparații, 2.739 de oameni, cu semne că lipsesc studii nereușite. În studiile cu planul scris dinainte: 0,10 la bărbați și −0,10 la femei. Cu anii, efectele găsite au scăzut. Autorii n-au căzut de acord ce înseamnă asta. Doi scriu că efectul adevărat e foarte mic, poate inexistent. Elliot, care propusese ideea, vede la bărbați un efect mic, dar sigur, și cere studii mai grijulii cu redarea culorii. Wagge și colab., Collabra: Psychology, 2019, 5:5 (am citit rezumatul): nouă refaceri făcute de studenți, cu planul depus dinainte, 640 de oameni; o parte par să fie și în sinteză. Cât de atrăgător pare un bărbat într-o poză cu chenar roșu: diferență de −0,07 puncte [−0,31; 0,16].",
+      "Lehmann, Elliot și Calin-Jageman, Evolutionary Psychology, 2018, 16(4), citit pe secțiuni. Bărbați care notează femei: d = 0,26 [0,12; 0,40], 45 de comparații, 2.961 de oameni; fără un studiu cu efect neobișnuit de mare, 0,19 [0,09; 0,29]. Femei care notează bărbați: d = 0,13 [0,01; 0,25], 36 de comparații, 2.739 de oameni, cu semne că lipsesc studii nereușite. În studiile cu planul scris dinainte: 0,10 la bărbați (numai trei, deci nesigur) și −0,10 la femei (opt). Ospătărițele îmbrăcate în roșu n-au părut mai atrăgătoare (−0,16 [−0,33; 0,01]). Cu anii, efectele găsite au scăzut. Autorii n-au căzut de acord ce înseamnă asta. Doi scriu că efectul adevărat e foarte mic, poate inexistent. Elliot, care propusese ideea, vede la bărbați un efect mic, dar sigur, și cere studii mai grijulii cu redarea culorii. Wagge și colab., Collabra: Psychology, 2019, 5:5 (am citit rezumatul): nouă refaceri făcute de studenți, cu planul depus dinainte, 640 de oameni; o parte par să fie și în sinteză. Cât de atrăgător pare un bărbat într-o poză cu chenar roșu: diferență de −0,07 puncte [−0,31; 0,16].",
     signature: "„Pune-ți ceva roșu, roșul atrage.”",
     recognize:
       "Un sfat despre roșu care se oprește la „e știință”. Sau o copertă de clip unde fundalul, haina și săgeata sunt toate roșii.",
@@ -155,16 +165,16 @@ export const batchSenses: Entry[] = [
     substrate:
       "Nu e un scaner. Oamenii au văzut imagini de produse și de sigle și au dat note: cât de mare pare, cât le place, dacă l-ar cumpăra. Nu s-au numărat vânzări.",
     evidence:
-      "Motoki și Iseki, Frontiers in Communication, 2022, 7:1048896, citit pe secțiuni: zece experimente cunoscute despre simțuri, refăcute cu planul scris dinainte, pe internet, cu 823 de japonezi. Au ieșit două, despre sunetul numelor, cu efecte cam pe jumătate. Din cele șapte despre imagini, niciunul; originalele avuseseră între 37 și 194 de oameni. Produsul întors spre mâna dominantă (Elder și Krishna, 2012): dorința de cumpărare 3,39 față de 3,36, p = 0,79. Culoarea tare (Hagtvedt și Brasel, 2017): mărimea ghicită 15,46 față de 15,42, p = 0,76, deși oamenii au spus că le atrage mai mult atenția, 5,30 față de 4,75. Sigla rotundă sau colțuroasă: confort 5,33 și 5,34. N-au ieșit nici mâncarea sănătoasă pusă în stânga, nici vechiul în stânga și noul în dreapta, nici sigla care pare în mișcare, nici mai multe bucăți desenate pe pachet. Greutatea: Many Labs 3 (Ebersole și colab., 2016; am citit fișa FORRT), 2.285 de oameni: importanța, 6,16 cu suportul greu și 6,14 cu cel ușor, d = 0,03 [−0,06; 0,11]. Altă refacere, din 2015, dăduse rezultate amestecate. Rabelo și colab., PLOS ONE, 2015, citit pe secțiuni: trei încercări în Brazilia, cu 56, 96 și 100 de oameni, nimic, plus semne că studiile nereușite n-au fost publicate.",
+      "Motoki și Iseki, Frontiers in Communication, 2022, 7:1048896, citit pe secțiuni: zece experimente cunoscute despre simțuri, refăcute cu planul scris dinainte, pe internet, cu 823 de japonezi. Au ieșit două, despre sunetul numelor, cu efecte cam pe jumătate: un nume cu i sau e sună mai mic și mai iute, unul cu o sau u, mai greu și mai închis. Din cele șapte despre imagini, niciunul; originalele avuseseră între 37 și 194 de oameni. Produsul întors spre mâna dominantă (Elder și Krishna, 2012): dorința de cumpărare 3,39 față de 3,36, p = 0,79. Culoarea tare (Hagtvedt și Brasel, 2017): mărimea ghicită 15,46 față de 15,42, p = 0,76, deși oamenii au spus că le atrage mai mult atenția, 5,30 față de 4,75. Sigla rotundă sau colțuroasă: confort 5,33 și 5,34. N-au ieșit nici mâncarea sănătoasă pusă în stânga, nici vechiul în stânga și noul în dreapta, nici sigla care pare în mișcare, nici mai multe bucăți desenate pe pachet. Greutatea: Many Labs 3 (Ebersole și colab., 2016; am citit fișa FORRT), 2.285 de oameni: importanța, 6,16 cu suportul greu și 6,14 cu cel ușor, d = 0,03 [−0,06; 0,11]. Altă refacere, din 2015, dăduse rezultate amestecate. Rabelo și colab., PLOS ONE, 2015, citit pe secțiuni: trei încercări în Brazilia, cu 56, 96 și 100 de oameni, nimic, plus semne că studiile nereușite n-au fost publicate.",
     signature: "„Întoarce cana cu toarta spre dreapta și vinzi mai mult.”",
     recognize:
-      "Un sfat foarte precis, cum e „toarta la dreapta” sau „sigla rotundă”, cu un singur studiu în spate. Întreabă dacă l-a mai refăcut cineva.",
+      "Un sfat foarte precis, cum e „întoarce cana cu toarta la dreapta” sau „fă sigla rotundă”, cu un singur studiu în spate. Întreabă dacă l-a mai refăcut cineva.",
     design:
-      "Nu-ți muta pozele după trucuri de felul ăsta. În reclamă, întoarce produsul așa cum se vede mai bine ce e, iar în clip arată-l folosit. Dacă vrei totuși să încerci unul, fă-l ieftin: aceeași reclamă, două poze, aceleași zile, și notează și rezultatul zero. Culoarea tare păstreaz-o pentru locul unde vrei privirea; partea asta a ieșit și la refacere. Nu plăti un dosar sau o carte de vizită mai grea ca să pari mai important. Sfaturile sunt ale noastre; din studii vine doar că trucurile n-au mai ieșit.",
+      "Nu-ți aranja pozele după trucuri de felul ăsta. În reclamă, întoarce produsul așa cum se vede mai bine ce e, iar în clip arată-l folosit. Vrei totuși să încerci unul? Fă-l ieftin: aceeași reclamă, două poze, aceleași zile, și notează și rezultatul zero. Culoarea tare păstreaz-o pentru locul unde vrei privirea: partea asta a ieșit și la refacere. La un nume nou de produs, i și e merg pentru ceva mic sau iute, o și u pentru ceva greu. Nu plăti o carte de vizită mai grea ca să pari important. Sfaturile sunt ale noastre; din studii vine doar ce a ieșit și ce nu.",
     refuse:
       "Nu vinde unui client „psihologia siglei” ca pe un fapt dovedit. Și nu folosi o poză care face produsul să pară mai mare decât e: Legea 363/2007, articolul 6.",
     limits:
-      "Pentru trucurile din imagini e o singură refacere, pe alt public și în alte condiții decât originalele; autorii spun și ei că n-au făcut copii exacte. Un truc poate ține în altă parte. La mâncare, alte experimente au găsit că ambalajul mai greu face produsul mai dorit (Kampfer și colab., PLOS ONE, 2017, am citit rezumatul). Nu înseamnă că forma sau culoarea nu contează deloc, ci că nu te poți baza pe un singur studiu mic.",
+      "Pentru trucurile din imagini e o singură refacere, pe alt public și în alte condiții; autorii spun și ei că n-au făcut copii exacte. Un truc poate ține în altă parte: o carte mai grea a părut mai importantă când omul se gândea deja la importanță (Hauser și Schwarz, 2021, am citit rezumatul), iar un ambalaj mai greu a făcut mâncarea mai dorită (Kampfer și colab., PLOS ONE, 2017, am citit rezumatul). Forma și culoarea pot conta; doar că nu te poți baza pe un singur studiu mic.",
     tags: ["motoki", "iseki", "hagtvedt", "jostmann", "rabelo"],
     related: ["protocol-replicare", "produs-in-mana", "paleta-de-culori", "muchii-curbe"],
     protocols: [
@@ -196,44 +206,45 @@ export const batchSenses: Entry[] = [
     domain: "strategie",
     node: "pfc",
     title: "Un font greu de citit nu te face să gândești mai bine și nici să ții minte mai mult",
-    kicker: "Meyer et al., J. Experimental Psychology: General, 2015 · Taylor et al., Memory, 2020",
+    kicker:
+      "Meyer et al., J. Experimental Psychology: General, 2015 · Xie, Zhou & Liu, Educational Psychology Review, 2018",
     summary:
-      "Ideea că literele greu de citit îl fac pe om mai atent a căzut: pus la un loc cu 16 încercări de a-l repeta, studiul celebru n-a mai arătat niciun efect. Nici fontul Sans Forgetica, făcut anume ca să ții minte, n-a ajutat, iar uneori a încurcat. Ce rămâne sigur e că oamenii răspund puțin mai încet. Dacă vrei atenție, cere-o în cuvinte.",
+      "Ideea că literele greu de citit îl fac pe om mai atent a căzut: a pornit de la 40 de oameni și n-a mai ieșit la alți peste 7.000. Nici de ținut minte n-a ajutat, în 25 de lucrări adunate, iar fontul Sans Forgetica, făcut anume pentru asta, uneori a încurcat. Omul doar citește mai încet. Vrei să rămână un rând? Marchează-l. Vrei atenție? Cere-o.",
     mechanism:
       "Părea logic: dacă e greu de citit, încetinești și te gândești mai bine. Probabil însă efortul se duce pe descifrat literele, nu pe înțeles. E o presupunere; ce s-a văzut e că răspunsurile nu s-au îmbunătățit.",
     substrate:
       "Nu e un scaner. S-au numărat răspunsurile corecte la probleme cu capcană, timpul de răspuns și ce au ținut minte oamenii.",
     evidence:
-      "Meyer, Frederick și colab., Journal of Experimental Psychology: General, 2015, 144:e16–e30 (am citit rezumatul): experimentul celebru plus 16 încercări de a-l repeta. Niciun efect asupra problemelor rezolvate, oricât de pricepuți erau oamenii și oriunde s-a dat testul. Fontul greu a lungit doar puțin timpul de răspuns. Sirota, Theodoropoulou și Juanchich, Thinking & Reasoning, 2020, 27:142–159 (am citit rezumatul): 310 oameni, niciun ajutor; sinteza adusă la zi, 18 studii, g = −0,01 [−0,05; 0,03]. În schimb, rugămintea de a citi atent și de a te gândi bine a crescut mult răspunsurile corecte la problemele din cuvinte (311 oameni). Taylor și colab., Memory, 2020, 28:850–857 (am citit rezumatul): patru experimente cu Sans Forgetica față de Arial. A părut mai greu de citit, dar s-a ținut minte la fel sau mai prost.",
+      "Meyer, Frederick și colab., Journal of Experimental Psychology: General, 2015, 144:e16–e30 (am citit rezumatul): experimentul celebru, făcut cu 40 de oameni, plus 16 încercări de a-l repeta, cu 7.327. Niciun efect asupra problemelor rezolvate, oricât de pricepuți erau oamenii și oriunde s-a dat testul. Fontul greu a lungit doar puțin timpul de răspuns. Sirota, Theodoropoulou și Juanchich, Thinking & Reasoning, 2020, 27:142–159 (am citit rezumatul și o variantă mai veche a lucrării, de unde știm și câți oameni au fost): sinteza adusă la zi, 18 studii, g = −0,01 [−0,05; 0,03]. În schimb, rugămintea de a citi atent și de a te gândi bine a crescut mult răspunsurile corecte la problemele din cuvinte (311 oameni). La memorie: Xie, Zhou și Liu, Educational Psychology Review, 2018, 30:745–771 (am citit rezumatul), 25 de lucrări, 3.135 de oameni: d = −0,01 la ținut minte. O verificare a găsit greșeli în sinteză, fără s-o răstoarne; un studiu din ea văzuse totuși un câștig după două săptămâni (Weissgerber și colab., 2021, citit pe secțiuni). Taylor și colab., Memory, 2020, 28:850–857, citit pe secțiuni: patru experimente, 882 de oameni. Din perechile de cuvinte văzute o clipă s-au ținut minte 40% cu Sans Forgetica și 51% cu Arial; la texte întregi, la fel de bine. Geller și colab., Memory, 2020, 28:957–967 (am citit rezumatul): Sans Forgetica n-a ajutat, dar propozițiile marcate cu galben s-au ținut minte mai bine.",
     signature: "„L-am scris cu un font ciudat, ca să fie atenți.”",
     recognize:
       "Un titlu cu litere tremurate, foarte subțiri sau încâlcite și explicația „așa iese în evidență”. Dă-l cuiva să-l citească la un braț distanță.",
     design:
-      "Folosește un font simplu în reclamă, la subtitrarea clipului și pe pagina produsului. Vrei ca omul să se gândească la ceva? Spune-i: „Uită-te la mărimi înainte să comanzi.” O rugăminte simplă a mers în experiment, fontul nu. Vrei să țină minte un cuvânt? Fă-l mai mare sau dă-i altă culoare, dar lasă literele ușor de citit. La coperta unui clip, proba noastră: micșoreaz-o la 120 de pixeli lățime; ce nu se mai citește, se rescrie.",
+      "Folosește un font simplu în reclamă, la subtitrarea clipului și pe pagina produsului. Vrei să rămână în minte un rând sau un preț? Marchează-l cu altă culoare, dar lasă literele ușor de citit: marcajul galben a mers în experiment, fontul ciudat nu. Vrei ca omul să se gândească la ceva? Spune-i: „Uită-te la mărimi înainte să comanzi.” O rugăminte simplă a mers și ea, la problemele din experiment. La coperta unui clip, proba noastră: micșoreaz-o la 120 de pixeli lățime; ce nu se mai citește, se rescrie.",
     refuse:
       "Nu scrie condițiile cu litere greu de citit pe motiv că „așa se citesc cu atenție”. O informație esențială dată neclar e omisiune înșelătoare: Legea 363/2007, articolul 7.",
     limits:
-      "Sunt probleme de logică și texte de ținut minte, nu reclame. S-au încercat litere greu de descifrat, nu litere cu personalitate: un font diferit, dar clar, e altă poveste. Toate trei le-am citit doar în rezumat.",
+      "Sunt probleme de logică și texte de ținut minte, nu reclame. S-au încercat litere greu de descifrat, nu litere cu personalitate: un font diferit, dar clar, e altă poveste. Cele mai multe lucrări le-am citit doar în rezumat.",
     tags: ["sans-forgetica", "font", "sirota", "tipografie", "disfluenta"],
     related: ["fluenta-adevar", "text-mediu", "restorff", "jargon"],
     protocols: [
       {
         cite: "Meyer et al., JEP: General, 2015",
-        n: "17 studii: cel celebru și 16 refaceri",
+        n: "7.327 de oameni în 16 refaceri; 40 în studiul celebru",
         result:
           "Fontul greu de citit n-a ajutat la rezolvat probleme în nicio condiție. A lungit puțin timpul de răspuns.",
         status: "mort",
       },
       {
-        cite: "Sirota, Theodoropoulou & Juanchich, Thinking & Reasoning, 2020",
-        n: "310 oameni, plus o sinteză de 18 studii",
+        cite: "Xie, Zhou & Liu, Educational Psychology Review, 2018",
+        n: "25 de lucrări, 3.135 de oameni",
         result:
-          "Efectul e cât se poate de aproape de zero: −0,01, interval de la −0,05 la 0,03. Rugămintea de a te gândi bine a ajutat mult.",
+          "Textele greu de citit nu s-au ținut minte mai bine: −0,01, adică zero. Oamenii au stat doar mai mult pe ele. Am citit rezumatul.",
         status: "mort",
       },
       {
         cite: "Taylor, Sanson, Burnell, Wade & Garry, Memory, 2020",
-        n: "nu e un experiment cu N citit aici. Patru experimente; rezumatul nu spune câți oameni",
+        n: "882 de oameni, patru experimente",
         result:
           "Textul scris cu Sans Forgetica s-a ținut minte la fel ca în Arial, uneori mai prost.",
         status: "mort",
@@ -244,21 +255,21 @@ export const batchSenses: Entry[] = [
     id: "muchii-curbe",
     domain: "strategie",
     node: "str",
-    title: "Formele curbe plac puțin mai mult decât cele colțuroase, mai ales la o privire scurtă",
+    title: "Formele curbe plac ceva mai mult decât cele colțuroase, dar nu la orice lucru",
     kicker: "Chuquichambi et al., Annals of the New York Academy of Sciences, 2022",
     summary:
-      "Oamenii preferă puțin formele curbe celor colțuroase, arată 61 de studii puse la un loc. Preferința e mai tare la o privire scurtă și se vede la obiecte; la sigle nu e sigură, iar la încăperi n-a apărut. N-au avut-o nici specialiștii în design. Și nu înseamnă clicuri: butoanele rotunjite n-au adus sigur nimic în plus la șapte milioane de oameni.",
+      "Oamenii preferă puțin formele curbe celor colțuroase, arată 61 de studii puse la un loc. Preferința e mai tare când forma se vede doar câteva secunde. La sigle nu e sigură, la încăperi n-a apărut, iar la mese și scaune nu s-a mai găsit. N-au avut-o nici specialiștii în design. Și nu înseamnă clicuri: butoanele rotunjite n-au adus sigur nimic în plus la șapte milioane de oameni.",
     mechanism:
       "S-a bănuit că muchiile ascuțite amintesc puțin de pericol, iar curbele liniștesc, dar nu e lămurit. Că preferința slăbește când ai timp se potrivește cu o primă impresie peste care vin apoi gustul și rostul lucrului. Asta e citirea noastră.",
     substrate:
       "Nu e un scaner. Oamenii au văzut forme simple, obiecte, sigle și încăperi, unele curbe, altele colțuroase, și au dat note sau au ales. Nu s-au numărat vânzări.",
     evidence:
-      "Chuquichambi și colab., Annals of the New York Academy of Sciences, 2022, 1518:151–165, citit pe secțiuni: 61 de studii, 309 rezultate, 11.023 de oameni; preferința pentru curbe g = 0,39 [0,25; 0,52]. La forme fără înțeles 0,56, la obiecte 0,42, la sigle și litere 0,30, nesigur (p = 0,09), la încăperi și clădiri −0,04, adică deloc. Văzute cel mult șapte secunde: 0,75; cu timp cât vrei: 0,32. La specialiștii în arhitectură, design și artă: −0,03, față de 0,41 la ceilalți. N-au găsit semne că lipsesc studii nereușite. Despre butoane: Kohavi și colab., Econ Journal Watch, 2026, citit, colțuri rotunjite față de drepte, trei teste pe peste 7,1 milioane de oameni: +0,21% apăsări, p = 0,08. Povestea lor întreagă e în legea despre câștigul uriaș dintr-un test mic. Nici sigla rotundă care promitea confort n-a ieșit la refacere (Motoki și Iseki, 2022).",
+      "Chuquichambi și colab., Annals of the New York Academy of Sciences, 2022, 1518:151–165, citit pe secțiuni: 61 de studii, 309 rezultate, 11.023 de oameni; preferința pentru curbe g = 0,39 [0,25; 0,52]. La forme fără înțeles 0,56, la obiecte 0,42, la sigle și litere 0,30, nesigur (p = 0,09), la încăperi și clădiri −0,04, adică deloc. Văzute cel mult șapte secunde: 0,75; cu timp cât vrei: 0,32. Cu pragul pus la o secundă, diferența n-a mai fost sigură (0,59 față de 0,37). La specialiștii în arhitectură, design și artă: −0,03, față de 0,41 la ceilalți. N-au găsit semne că lipsesc studii nereușite. Chuquichambi și alți autori, i-Perception, 2025, citit pe secțiuni: la poze cu mese și scaune, 40 și 50 de oameni, nicio preferință clară, nici la o privire de 84 de milisecunde. Despre butoane: Kohavi și colab., Econ Journal Watch, 2026, citit, colțuri rotunjite față de drepte, trei teste pe peste 7,1 milioane de oameni: +0,21% apăsări, p = 0,08. Povestea lor întreagă e în legea despre câștigul uriaș dintr-un test mic. Nici sigla rotundă care promitea confort n-a ieșit la refacere (Motoki și Iseki, 2022).",
     signature: "„Nu știu de ce, dar asta rotundă îmi place mai mult.”",
     recognize:
       "Designerului îi e totuna sau ține la varianta colțuroasă, iar oamenii o aleg pe cea rotundă. Sau cineva promite că niște colțuri rotunjite cresc vânzările: întreabă-l pe câți oameni s-a numărat.",
     design:
-      "Când două variante ale unui obiect sunt la fel de clare, începe cu cea cu linii curbe: un ambalaj, un recipient, un produs desenat de tine. Folosește-le unde omul se uită o clipă, la coperta unui clip sau într-o reclamă care trece repede. Nu întreba doar designerul: arată amândouă variantele la zece cumpărători, câte o secundă. Nu-ți schimba sigla și nu-ți rotunji butoanele pentru asta. Mutarea la reclame și proba cu zece oameni sunt ale noastre; în studii s-au dat note.",
+      "Când două variante ale unui obiect sunt la fel de clare, începe cu cea cu linii curbe: un ambalaj, un recipient, un produs desenat de tine. Folosește-le unde omul se uită câteva secunde, la coperta unui clip sau într-o reclamă care trece repede. Nu întreba doar designerul: arată amândouă variantele la zece cumpărători, câte o secundă. Nu-ți schimba sigla și nu-ți rotunji butoanele pentru asta. Mutarea la reclame și proba cu zece oameni sunt ale noastre; studiile au întrebat doar ce place mai mult.",
     refuse:
       "Nu vinde unui client o refacere cu promisiunea că formele rotunde aduc clicuri sau vânzări.",
     limits:
@@ -286,24 +297,24 @@ export const batchSenses: Entry[] = [
     domain: "strategie",
     node: "acc",
     title: "Reclama care se mișcă lângă text enervează mai mult și îl poate face pe om să plece",
-    kicker: "Goldstein et al., Journal of Marketing Research, 2014",
+    kicker: "Goldstein et al., Journal of Marketing Research, 2014 · Bruce, GfK MIR, 2017",
     summary:
-      "Aceleași 72 de reclame au enervat mai mult când se mișcau decât când stăteau pe loc. Cele mai enervante, toate mișcătoare, au atras mai mult atenția, dar oamenii plătiți să lucreze lângă ele s-au oprit mai repede. Socotit în bani, paguba a trecut de ce se plătea de obicei pentru astfel de reclame. Mișcarea cumpără o privire și o plătește din răbdarea omului.",
+      "Aceleași 72 de reclame au enervat mai mult când se mișcau decât când stăteau pe loc. Lângă cele mai enervante, toate mișcătoare, oamenii plătiți să lucreze s-au oprit mai repede, iar paguba a trecut de ce se plătea de obicei pentru astfel de reclame. Mișcarea aduce și clicuri, deci contează al cui e site-ul: pe al tău, plătești din răbdarea omului.",
     mechanism:
       "Ochiul se întoarce singur spre ce se mișcă. Când ai altceva de făcut, întoarcerea asta repetată devine probabil sâcâitoare. Autorii n-au găsit că oamenii ar citi altfel, deci se poate să plece fiindcă îi supără site-ul, nu fiindcă nu pot citi.",
     substrate:
       "Nu e un scaner. S-au numărat paginile lucrate până la renunțare, mișcările mouse-ului, răspunsurile corecte și notele de enervare.",
     evidence:
-      "Goldstein și colab., Journal of Marketing Research, 2014, 51:742–752, citit pe secțiuni. Întâi, 141 de oameni au notat 72 de reclame, fiecare mișcătoare sau oprită pe ultimul cadru: enervare 3,6 față de 2,4 din 5. Apoi 1.223 de oameni plătiți au sortat e-mailuri lângă cele mai enervante reclame (toate mișcătoare), lângă cele mai cuminți (toate fixe) sau fără reclame. Cu cele enervante au făcut mai puține pagini decât fără; față de cele cuminți, diferența e la limită. Au și nimerit cu 2–3 puncte mai prost. Ca să rămână la fel de mult, ar fi trebuit plătiți în plus cu 1,53 dolari la mia de pagini față de cei fără reclame și cu 1,15 față de cei cu reclame cuminți; asemenea reclame aduceau de obicei cel mult 0,50. La urmă, 2.840 de oameni au citit un articol. Pe reclama enervantă au stat cu mouse-ul cu 70% mai mult, iar la întrebarea grea au răspuns corect 64,9%, față de 67,8% cu reclama cuminte și 71,1% fără. Palcu, Sudkamp și Florack, Frontiers in Psychology, 2017, citit pe secțiuni: la un banner cu un parfum și o față, dorința de cumpărare a fost 2,14 din 7 când fața se mișca și 3,34 când stătea, diferență la limită. Burke și colab., ACM TOCHI, 2005 (am citit rezumatul): bannerele, mișcătoare sau nu, încetinesc căutarea pe pagină, deși oamenii se uită rar drept la ele; cele mișcătoare s-au ținut minte mai prost. Simola și colab., JEP: Applied, 2011 (am citit rezumatul): reclamele care se mișcă sau apar brusc lângă text atrag ochii și tulbură cititul.",
+      "Goldstein și colab., Journal of Marketing Research, 2014, 51:742–752, citit pe secțiuni. Întâi, 141 de oameni au notat 72 de reclame, fiecare mișcătoare sau oprită pe ultimul cadru: enervare 3,6 față de 2,4 din 5. Apoi 1.223 de oameni plătiți au sortat e-mailuri lângă cele mai enervante reclame (toate mișcătoare), lângă cele mai cuminți (toate fixe) sau fără reclame. Cu cele enervante au făcut mai puține pagini decât fără; față de cele cuminți, diferența e la limită. Ca să rămână la fel de mult, ar fi trebuit plătiți în plus cu 1,53 dolari la mia de pagini față de cei fără reclame și cu 1,15 față de cei cu reclame cuminți; asemenea reclame aduceau de obicei cel mult 0,50. La urmă, 2.840 de oameni au citit un articol: lângă reclama enervantă au răspuns corect la întrebarea grea 64,9%, lângă cea cuminte 67,8%, fără reclame 71,1%. Burke și colab., ACM TOCHI, 2005, manuscrisul citit pe secțiuni, 12 și 24 de oameni: bannerele, mișcătoare sau fixe, au încetinit doar căutarea unui titlu exact, cu 0,13–0,15 secunde; cele mișcătoare s-au ținut minte mai prost. La alții, cele mișcătoare s-au ținut minte mai bine (Yoo, Kim și Stout, 2004, am citit rezumatul). Simola și colab., JEP: Applied, 2011 (am citit rezumatul): reclamele care se mișcă sau apar brusc lângă text atrag ochii și tulbură cititul. Pentru cel care plătește reclama, socoteala poate fi alta. La un mare magazin din SUA, în 154 de zile, reclamele animate au fost, după modelul autorului, de 10–17 ori mai bune la clicuri decât cele fixe (Bruce, GfK Marketing Intelligence Review, 2017, citit). Nu s-a tras la sorți, iar cele animate spuneau și mai multe.",
     signature: "„Unde se închide chestia asta care clipește?”",
     recognize:
       "Deschide pagina ta și numără ce se mișcă singur: bannere care se rotesc, etichete care pulsează, ferestre care sar. Apoi încearcă să citești descrierea până la capăt.",
     design:
-      "Pe pagina produsului, lasă să se miște un singur lucru, și doar când apasă omul: clipul cu produsul folosit. Scoate bannerul care se rotește singur și eticheta care pulsează lângă preț. La o reclamă pusă pe site-ul altuia, o mișcare scurtă la început, apoi stai pe loc, cu produsul și numele la vedere. În clip, nu anima textul cât timp omul trebuie să-l citească. Sunt sfaturile noastre; studiul a comparat reclame întregi. Proba: jumătate dintre vizitatori văd pagina cu tot ce clipește, jumătate fără, în aceleași zile, și numeri câți pun ceva în coș.",
+      "Pe pagina produsului, lasă să se miște un singur lucru, și doar când apasă omul: clipul cu produsul folosit. Scoate bannerul care se rotește singur și eticheta care pulsează lângă preț. La o reclamă pusă pe site-ul altuia, o mișcare scurtă la început, apoi rămâi pe loc, cu produsul și numele la vedere: așa se terminau și reclamele animate care au strâns clicuri. În clip, nu anima textul cât timp trebuie citit. Proba: jumătate dintre vizitatori văd pagina cu tot ce clipește, jumătate fără, în aceleași zile, și numeri câți pun ceva în coș. Sfaturile sunt ale noastre; studiul a comparat reclame întregi.",
     refuse:
       "Nu face o reclamă care arată ca o fereastră de eroare sau ca un mesaj al telefonului, ca să fie apăsată din greșeală. Intenția de a vinde trebuie să se vadă: Legea 363/2007, articolul 7.",
     limits:
-      "Reclamele enervante nu erau doar mișcătoare, ci și mai urâte sau mai dubioase, deci nu toată paguba vine din mișcare. Doar enervarea s-a măsurat pe aceeași reclamă, cu și fără mișcare. Oamenii lucrau plătiți, pe calculator, acum peste zece ani; nu cumpărau și nu dădeau cu degetul pe telefon. Legea e despre ce se mișcă lângă un text, nu despre clipul pe care l-ai ales tu.",
+      "Reclamele enervante nu erau doar mișcătoare, ci și mai urâte sau mai dubioase, deci nu toată paguba vine din mișcare. Doar enervarea s-a măsurat pe aceeași reclamă, cu și fără mișcare. Cât câștigă cel care plătește reclama nu e lămurit: s-au numărat clicuri, nu vânzări. Oamenii lucrau plătiți, pe calculator, acum peste zece ani; nu cumpărau și nu dădeau cu degetul pe telefon. Legea e despre ce se mișcă lângă un text, nu despre clipul pe care l-ai ales tu.",
     tags: ["banner", "pop-up", "gif", "simola"],
     related: [
       "manechinul-priveste",
@@ -320,17 +331,17 @@ export const batchSenses: Entry[] = [
         status: "mic",
       },
       {
-        cite: "Palcu, Sudkamp & Florack, Frontiers in Psychology, 2017",
-        n: "137 de oameni, un singur banner",
+        cite: "Burke, Hornof, Nilsen & Gorman, ACM TOCHI, 2005",
+        n: "12 și 24 de oameni, două experimente",
         result:
-          "Dorința de cumpărare, din 7: 2,14 când fața din banner se mișca, 3,34 când stătea pe loc. Diferența e la limită.",
+          "Bannerele, mișcătoare sau nu, au încetinit cu 0,13–0,15 secunde căutarea unui titlu exact, nu și alte căutări. Cele mișcătoare s-au ținut minte mai prost decât cele fixe.",
         status: "mic",
       },
       {
-        cite: "Burke, Hornof, Nilsen & Gorman, ACM TOCHI, 2005",
-        n: "nu e un experiment cu N citit aici. Două experimente; rezumatul nu spune câți oameni",
+        cite: "Bruce, GfK MIR, 2017",
+        n: "nu e un experiment cu N citit aici. Date de la un mare magazin din SUA, 154 de zile",
         result:
-          "Bannerele, mișcătoare sau nu, au încetinit căutarea pe pagină. Cele mișcătoare s-au ținut minte mai prost decât cele fixe.",
+          "Reclamele animate au strâns mult mai multe clicuri decât cele fixe. La reclamele cu preț arătate celor care mai fuseseră pe site, aproape la fel.",
         status: "mic",
       },
     ],
@@ -339,26 +350,26 @@ export const batchSenses: Entry[] = [
     id: "vitrina-aerisita",
     domain: "strategie",
     node: "ins",
-    title: "Spațiul gol din jur ridică produsul, dar pare să slăbească mesajul scris",
+    title: "Cu mult loc gol în jur, produsul pare mai scump, iar uneori pare rămas de la alții",
     kicker:
-      "Sevilla & Townsend, Journal of Marketing Research, 2016 · Kwan, Dai & Wyer, J. Consumer Research, 2017",
+      "Sevilla & Townsend, Journal of Marketing Research, 2016 · Liu, Guo et al., J. Business Research, 2026",
     summary:
-      "Un vânzător de bijuterii a întins același număr de obiecte pe un loc de două ori mai mare, iar cumpărătorii s-au dublat. La vorbe a ieșit pe dos: același îndemn a convins mai puțini studenți pe o foaie cu mult alb decât pe una plină. Golul din jur pare să spună despre un lucru că e prețios, iar despre o părere că e spusă cu jumătate de gură.",
+      "Un vânzător de bijuterii a întins același număr de obiecte pe un loc de două ori mai mare, iar cumpărătorii s-au dublat. La pâine a ieșit pe dos: de pe raftul cu goluri au luat 7 oameni din 100, de pe cel cu bucățile lipite, 20. Golul arată a scump, dar și a raft din care alții au ales deja. Și un îndemn scurt, pierdut pe o pagină goală, pare să convingă mai puțin.",
     mechanism:
-      "Într-un magazin, locul liber aduce probabil a lux. La un text, omul judecă probabil și cât de hotărât e cel care vorbește, iar puține cuvinte pierdute pe o pagină goală par o părere slabă. Când credeau că un calculator așezase mesajul la întâmplare, golul n-a mai contat, ceea ce se potrivește cu explicația.",
+      "Într-un magazin locul costă, așa că locul liber aduce a scump. Pe internet nu costă nimic, dar omul judecă la fel, cred autorii unui studiu. La lucruri obișnuite, golul arată și a resturi: ce era mai bun s-a luat. La un text, omul judecă probabil și cât de hotărât e cel care vorbește, iar puține cuvinte pe o pagină mare par spuse cu jumătate de gură.",
     substrate:
-      "Nu e un scaner. S-au numărat cumpărători și încasări la un vânzător, hârtii luate de pe o masă și aprecieri la imagini cu text. Restul sunt note date de oameni.",
+      "Nu e un scaner. S-au numărat cumpărători și încasări la un vânzător de bijuterii, cumpărători de pâine, hârtii luate de pe o masă și aprecieri la imagini cu text. Restul sunt note date de oameni.",
     evidence:
-      "Sevilla și Townsend, Journal of Marketing Research, 2016, 53:665–681 (am citit rezumatul și comunicatul Universității din Miami): experimente în laborator și pe teren, cu același număr de produse și alt spațiu între ele. La vânzătorul de bijuterii, cu loc de două ori mai mare: de două ori mai mulți cumpărători și încasări cu 50% mai mari pe om. Produsele au părut mai frumoase, iar magazinul mai de soi; până și gustul a părut mai bun. Comunicatul spune că efectul apare probabil și pe ecran. Kwan, Dai și Wyer, Journal of Consumer Research, 2017, 44:448–464 (am citit rezumatul și prezentarea școlii de afaceri UNSW): șapte studii. La 115 imagini cu citate de pe o pagină de Facebook, cu cât era mai mult gol în jurul textului, cu atât au plăcut mai puțin. Dintre 126 de studenți din Hong Kong, 59,6% au luat o hârtie când îndemnul „Ia-mă!” umplea o foaie A5 și 37,7% când stătea pe una A4, cu mult alb. Când mesajul era împotriva părerii omului, golul a ajutat, fiindcă a stârnit mai puține contraargumente; cu mintea ocupată însă, oamenii s-au lăsat convinși mai greu și atunci.",
+      "Sevilla și Townsend, Journal of Marketing Research, 2016, 53:665–681 (am citit rezumatul și comunicatul Universității din Miami): la un vânzător de bijuterii, același număr de obiecte pe un loc de două ori mai mare a adus de două ori mai mulți cumpărători și încasări cu 50% mai mari pe om. Produsele au părut mai frumoase, iar magazinul mai de soi. Huang și colab., Information Systems Research, 2019, 30:963–979 (am citit rezumatul): cinci experimente cu magazine online. Cu mai mult loc între produse, magazinul a părut mai scump; cine căuta calitate l-a apreciat mai mult, cine căuta preț, mai puțin. Liu, Guo și colab., Journal of Business Research, 2026, 212:116232, citit pe secțiuni: într-un magazin de cartier, 204 oameni care au luat pâine, în patru zile. De pe raftul cu goluri au luat 7 din 101, de pe cel cu bucățile lipite, 21 din 103. La poze cu biscuiți (215 oameni) și cu tricouri (184), dorința de cumpărare a fost cu 0,6–1,1 puncte din 7 mai mică atunci când între bucăți erau goluri, chiar și egale: păreau resturi. La o marcă bine văzută sau la lucruri toate la fel, diferența n-a mai apărut. Kwan, Dai și Wyer, Journal of Consumer Research, 2017, 44:448–464 (am citit rezumatul și prezentarea școlii de afaceri UNSW): dintre 126 de studenți din Hong Kong, 59,6% au luat o hârtie când îndemnul „Ia-mă!” umplea o foaie A5 și 37,7% când stătea pe una A4, cu mult alb. Când mesajul era împotriva părerii omului, golul a ajutat. Trei studenți din San Diego au refăcut în 2024 unul dintre studii, cu 86 de oameni (citit): citatele cu mult gol au plăcut tot ceva mai puțin, 4,15 față de 4,49 din 7, dar diferența n-a fost sigură.",
     signature: "„Ce frumos stă singur acolo. Cât o fi?”",
     recognize:
-      "Acoperă cu palmele vecinii produsului din poză: dacă pare dintr-odată mai de soi, îi lipsea locul. La un text scurt în mijlocul unei pagini goale, întreabă cât de sigur pare cel care l-a scris.",
+      "Acoperă cu palmele vecinii produsului din poză: dacă pare dintr-odată mai de soi, îi lipsea locul. Uită-te apoi la un raft cu goluri și spune repede: aerisit sau golit?",
     design:
-      "În poza produsului și în lista de produse, lasă loc în jurul fiecăruia: mai puține pe rând și nicio etichetă lipită de ele. La o copertă de clip sau o postare cu o singură propoziție, fă invers: mărește textul până umple locul. Când spui ceva cu care omul nu e de acord, golul ajută doar dacă are timp să citească. Proba, gândită de noi: două săptămâni, aceeași pagină cu trei și cu patru produse pe rând, fiecare arătată la jumătate dintre vizitatori; numeri comenzile, nu părerile.",
+      "Vinzi ceva scump sau de cadou? Lasă loc între produse, în vitrină și în lista de pe site: mai puține pe rând, nicio etichetă lipită de ele. Vinzi la preț mic? Ține-le aproape. Pe raft sau la tarabă, strânge marfa rămasă, să nu se vadă golurile. La o postare sau o copertă de clip cu o singură propoziție, mărește textul până umple locul. Proba, gândită de noi: două săptămâni, aceeași pagină cu trei și cu patru produse pe rând, fiecare arătată la jumătate dintre vizitatori; numeri comenzile, nu părerile.",
     refuse:
-      "Nu folosi golul ca să pari scump când produsul e de duzină și nu lăsa să se creadă că e mai mare decât e: scrie mărimea lângă poză.",
+      "Nu folosi golul ca să pari scump când produsul e de duzină. Produsele așezate rar par și mai mari (Zhang și colab., 2021, am citit rezumatul), așa că scrie mărimea lângă poză.",
     limits:
-      "Cifra cu bijuteriile vine dintr-un comunicat, de la un singur vânzător, și nu spune câți clienți au fost. Fiecare parte stă pe câte o echipă și n-am găsit o repetare. Pe un magazin online n-am găsit un test cu vânzări numărate. Unde se termină „aerisit” și începe „gol” nu știe nimeni sigur.",
+      "Fiecare efect stă pe câte o echipă. Cifra cu bijuteriile vine dintr-un comunicat și nu spune câți clienți au fost; la pâine au fost patru zile și un singur magazin. În magazinele online s-au cerut păreri; vânzări numărate n-am găsit. E vorba de locul dintre produse, nu de cât de mare e produsul în poza principală: acolo unele platforme cer să umple cadrul. Unde se termină „aerisit” și începe „golit” nu știe nimeni sigur.",
     tags: ["minimalism", "townsend", "kwan", "whitespace"],
     related: ["marime-si-centru", "text-mediu", "scump-si-bun", "incarcare-cognitiva"],
     protocols: [
@@ -370,10 +381,17 @@ export const batchSenses: Entry[] = [
         status: "mic",
       },
       {
+        cite: "Liu, Guo et al., J. Business Research, 2026",
+        n: "204 cumpărători de pâine, apoi 1.163 de oameni în patru experimente",
+        result:
+          "De pe raftul cu goluri au luat pâine 7 din 101 oameni, de pe cel strâns, 21 din 103. Golurile păreau resturi. La o marcă bine văzută, nicio diferență.",
+        status: "mic",
+      },
+      {
         cite: "Kwan, Dai & Wyer, J. Consumer Research, 2017",
         n: "126 de studenți; 115 imagini de pe Facebook",
         result:
-          "Același îndemn a convins 59,6% pe o foaie plină și 37,7% pe una cu mult alb. Citatele cu mult gol în jur au plăcut mai puțin.",
+          "Același îndemn a convins 59,6% pe o foaie plină și 37,7% pe una cu mult alb. O refacere cu 86 de oameni a mers în aceeași direcție, dar nesigur.",
         status: "mic",
       },
     ],
@@ -382,45 +400,46 @@ export const batchSenses: Entry[] = [
     id: "manechinul-priveste",
     domain: "strategie",
     node: "amy",
-    title: "Ochii care se uită la produs duc privirea spre el; că aduc și vânzări nu e dovedit",
-    kicker: "McKay et al., Psychological Bulletin, 2021 · Palcu, Sudkamp & Florack, 2017",
+    title: "Ochii care se uită la produs duc privirea spre el; despre vânzări avem un singur test",
+    kicker:
+      "McKay et al., Psychological Bulletin, 2021 · To & Patrick, Journal of Consumer Research, 2021",
     summary:
-      "Când cineva dintr-o poză se uită undeva, ne uităm și noi acolo: s-a văzut în peste 400 de rezultate puse la un loc. În reclame, omul care privește produsul trimite ochii spre el, iar cel care privește în cameră îi ține pe fața lui. Dorința de a cumpăra a crescut puțin, într-un singur studiu mic. Acolo, reclama fără nicio față a ieșit cel puțin la fel de bine.",
+      "Când cineva dintr-o poză se uită undeva, atenția noastră se duce puțin și ea acolo: așa arată 423 de rezultate puse la un loc. În reclame, omul care privește produsul trimite ochii spre el; cel care privește în cameră îi ține pe fața lui. Într-un test pe Facebook, reclama în care modelul nu privea spre om a adus mai multe clicuri și cumpărături. Dacă o față ajută sau nu, studiile se contrazic.",
     mechanism:
-      "Privirea altuia arată de obicei ceva important, iar noi o urmăm repede, aproape fără să vrem. Așa ajunge ochiul la produs. De aici până la cumpărat mai e drum, și probabil contează mai mult ce găsește omul acolo.",
+      "Privirea altuia arată de obicei ceva important, iar noi o urmăm repede, aproape fără să vrem. Așa ajunge ochiul la produs. De aici până la cumpărat mai e drum, și probabil contează mai mult ce găsește omul acolo. La o reclamă care vrea să emoționeze, ochii întorși îl lasă pe om să intre în poveste; la una care explică, ochii în cameră îl fac pe vorbitor mai credibil, spun autoarele unui studiu.",
     substrate:
-      "Nu e un scaner. S-a măsurat cu un aparat unde se opresc ochii și cât de repede răspunde omul la ce apare pe ecran. Dorința de cumpărare e un răspuns la o întrebare.",
+      "Nu e un scaner. S-a măsurat cu un aparat unde se opresc ochii și cât de repede răspunde omul la ce apare pe ecran. Pe Facebook s-au numărat clicuri și cumpărături. Restul sunt răspunsuri la întrebări.",
     evidence:
-      "McKay și colab., Psychological Bulletin, 2021, 147:1269–1289 (am citit rezumatul): 423 de rezultate; oamenii răspund mai repede la ce apare în locul spre care se uită o față, în toate condițiile încercate. Hutton și Nolte, Applied Cognitive Psychology, 2011, 25:887–892 (am citit rezumatul): când modelul privea produsul, cititorii s-au uitat mai mult la produs, la siglă și la restul reclamei. Sajjacholapunt și Ball, Frontiers in Psychology, 2014, 5:166, citit pe secțiuni: 72 de studenți, bannere cu mărci inventate. Cu privirea spre text și produs, marca și cuvintele s-au ținut minte mai bine: 64% fragmente de cuvinte completate corect, față de 48% cu privirea în cameră și 42% fără față. Palcu, Sudkamp și Florack, Frontiers in Psychology, 2017, 8:881, citit pe secțiuni: 137 de oameni, un parfum inventat. Șansa ca ochiul să ajungă pe produs a fost de patru ori mai mare, dar nu și timpul petrecut pe el. Dorința de cumpărare, din 7: 2,79 cu privirea spre produs, 2,09 cu privirea în altă parte, 3,50 fără nicio față. To și Patrick, Journal of Consumer Research, 2021, 48:123–146 (am citit rezumatul): privirea întoarsă ajută reclamele emoționale, cea în cameră pe cele care explică.",
+      "McKay și colab., Psychological Bulletin, 2021, 147:1269–1289, citit pe secțiuni: 423 de rezultate, 4.239 de oameni. Răspundem puțin mai repede la ce apare în locul spre care se uită o față (0,26 [0,22; 0,29]), în toate condițiile încercate; n-au găsit semne că lipsesc studii nereușite. Efectul e mai mare când fața te privește întâi pe tine. Hutton și Nolte, Applied Cognitive Psychology, 2011, 25:887–892 (am citit rezumatul): când modelul privea produsul, cititorii s-au uitat mai mult la produs și la siglă. Adil, Lacoste-Badie și Droulers, Journal of Advertising Research, 2018, 58:443–455 (am citit rezumatul): o față în reclamă și privirea spre produs au ajutat atenția, ținutul de minte, părerea despre marcă și dorința de cumpărare. Sajjacholapunt și Ball, Frontiers in Psychology, 2014, 5:166, citit pe secțiuni: 72 de studenți, bannere cu mărci inventate. Au completat corect 64% din cuvintele cu litere lipsă după privirea spre text și produs, 48% după privirea în cameră, 42% fără față. To și Patrick, Journal of Consumer Research, 2021, 48:123–146 (am citit rezumatul și două prezentări ale lucrării): pe Facebook, cu o firmă adevărată, aceeași reclamă a adus clar mai multe clicuri și cumpărături când modelul nu privea spre om; cifrele nu le-am găsit. La reclamele care informează a mers mai bine privirea în cameră. Palcu, Sudkamp și Florack, Frontiers in Psychology, 2017, 8:881, citit pe secțiuni: un parfum inventat, 78 de oameni care s-au uitat la banner. Dorința de cumpărare, din 7: 2,79 cu privirea spre produs, 2,09 cu privirea în altă parte, 3,50 fără nicio față; cât a plăcut parfumul și cât ar da pe el nu s-au schimbat. La 77 de oameni, privirea a mișcat și alegerea dintre două produse (D'Ambrogio și colab., 2022, am citit rezumatul).",
     signature: "„M-am uitat unde se uita ea.”",
     recognize:
       "Uită-te la o reclamă cu un om și observă unde ți se duc ochii după fața lui. Dacă se întorc la ochii lui, produsul a pierdut o privire.",
     design:
-      "La poza de reclamă și la coperta clipului, pune omul să se uite la produs sau la titlu, nu în afara cadrului. În clip, când arăți ceva important, uită-te și tu la el o clipă, apoi înapoi la cameră. Când explici sau garantezi ceva, vorbește cu ochii în cameră. Dacă fața n-are nicio treabă, scoate-o și lasă produsul singur. Proba: aceeași poză, cu ochii spre produs, cu ochii în cameră și fără om, în aceleași zile. Partea cu clipul e prelungirea noastră; s-au încercat poze și bannere.",
+      "La poza de reclamă și la coperta clipului, pune omul să se uite la produs sau la titlu, nu în afara cadrului. În clip, când arăți ceva important, privește întâi în cameră, apoi la lucru, apoi înapoi. Când explici sau garantezi ceva, vorbește cu ochii în cameră. Dacă fața n-are nicio treabă cu produsul, încearcă și varianta fără ea. Proba: aceeași poză, cu ochii spre produs, cu ochii în cameră și fără om, în aceleași zile. Partea cu clipul e prelungirea noastră; s-au încercat poze și bannere.",
     refuse:
       "Nu da drept client un actor, un angajat sau un om făcut cu AI care se uită încântat la produs. Prezentarea falsă drept consumator e pe lista neagră: Legea 363/2007, anexa 1, practici înșelătoare, punctul 22.",
     limits:
-      "N-am găsit pe nimeni care să fi numărat vânzări. În reclame sunt studii mici, mai ales cu tineri, pe calculator. Diferența la dorința de cumpărare abia trece pragul și vine dintr-un singur banner, cu o singură femeie. Sinteza mare e despre viteza cu care se mută atenția în laborator, nu despre reclame.",
+      "Cumpărături s-au numărat într-un singur test, cu o firmă nenumită. Acolo știm doar că modelul nu privea spre om, nu și că se uita la produs. În rest sunt studii mici, mai ales cu tineri, pe calculator. Diferența la dorința de cumpărare abia trece pragul și vine dintr-un singur banner, cu o singură femeie. Sinteza mare e despre viteza cu care se mută atenția în laborator, nu despre reclame, iar efectul e mic.",
     tags: ["eye-tracking", "mckay", "hutton", "sajjacholapunt", "palcu"],
     related: ["produs-in-mana", "marime-si-centru", "o-privire", "afisul-vegheaza"],
     protocols: [
       {
         cite: "McKay et al., Psychological Bulletin, 2021",
-        n: "423 de rezultate din experimente",
+        n: "4.239 de oameni, 423 de rezultate",
         result:
-          "Oamenii răspund mai repede la ce apare acolo unde se uită o față. A ieșit în toate condițiile încercate.",
+          "Oamenii răspund puțin mai repede la ce apare acolo unde se uită o față: 0,26. A ieșit în toate condițiile încercate.",
         status: "ține",
       },
       {
-        cite: "Sajjacholapunt & Ball, Frontiers in Psychology, 2014",
-        n: "72 de studenți",
+        cite: "To & Patrick, J. Consumer Research, 2021",
+        n: "nu e un experiment cu N citit aici. Cinci experimente, unul pe Facebook; rezumatul nu spune câți oameni",
         result:
-          "Fața care privea spre text și produs a crescut atenția la ele și ținerea de minte. Fața cu ochii în cameră a ținut privirea pe ea.",
+          "Pe Facebook, reclama în care modelul nu privea spre om a adus mai multe clicuri și cumpărături. La reclamele care informează a mers mai bine privirea în cameră.",
         status: "mic",
       },
       {
         cite: "Palcu, Sudkamp & Florack, Frontiers in Psychology, 2017",
-        n: "137 de oameni, un singur banner",
+        n: "137 de oameni, din care 78 s-au uitat la banner",
         result:
           "Dorința de cumpărare, din 7: 2,79 cu privirea spre produs, 2,09 cu privirea în altă parte. Fără nicio față, 3,50.",
         status: "mic",
@@ -431,25 +450,26 @@ export const batchSenses: Entry[] = [
     id: "afisul-vegheaza",
     domain: "strategie",
     node: "dmn",
-    title: "Un afiș cu ochi nu ne face mai darnici; la gunoi și furt, studiile se bat cap în cap",
-    kicker: "Northover et al., Evolution and Human Behavior, 2017 · Dear, Dutton & Fox, 2019",
+    title: "Ochii desenați pe un afiș schimbă puțin sau deloc ce fac oamenii",
+    kicker:
+      "Northover et al., Evolution and Human Behavior, 2017 · Wang et al., Current Psychology, 2023",
     summary:
-      "O poză cu ochi care te privesc nu-i face pe oameni să dea nici mai mult, nici mai des, arată două sinteze cu mii de participanți. La purtări urâte, ca gunoiul aruncat, altă sinteză a găsit cu o treime mai puține. Dar rezultatele diferă mult, iar un test mare, despre mizeria câinilor, n-a văzut niciun folos. Pentru o strângere de fonduri, ochii nu sunt un plan.",
+      "O poză cu ochi care te privesc schimbă puțin sau deloc purtarea oamenilor. La bani dați n-a ieșit nimic sigur nici în sinteze, nici în 38 de supermarketuri suedeze. O sinteză despre tot felul de purtări a găsit un efect foarte mic. Alta, despre gunoi aruncat și necinste, a găsit purtări urâte mai rare cu vreo treime, dar studiile diferă mult. Pentru o strângere de fonduri, ochii nu sunt un plan.",
     mechanism:
       "Ideea era că ochii, chiar desenați, ne fac să ne simțim văzuți și să ne purtăm mai frumos. Într-un experiment cu ochi pe ecran, oamenii nici nu s-au simțit mai priviți. Poate că frica de a fi prins cântărește mai mult decât dorința de a părea bun; e doar o presupunere.",
     substrate:
       "Nu e un scaner. S-au numărat bani dați, oameni care au dat ceva, gunoaie aruncate, biciclete furate și minciuni spuse în jocuri de laborator.",
     evidence:
-      "Northover și colab., Evolution and Human Behavior, 2017, 38:144–153 (am citit rezumatul, prezentarea autoarei la SPSP și pe cea a Societății Britanice de Psihologie): suma dată, 26 de experimente, 2.732 de oameni; câți dau ceva, 27 de experimente, 19.512 oameni. Nicio diferență sigură; efectele, 0,03 și 0,13. Rotella și colab., PLOS ONE, 2021, citit pe secțiuni: 355 de studenți din Canada, plan scris dinainte, zece dolari de împărțit. N-au dat mai mult nici cu ochi pe ecran, nici când alegerea era făcută în văzul altora. Dear, Dutton și Fox, Evolution and Human Behavior, 2019, 40:269–280, citit pe secțiuni: 15 experimente, 2.035 de oameni, mai ales despre gunoi aruncat și necinste. Purtări urâte cu 35% mai rare (raportul șanselor 0,65), dar rezultatele diferă mult. Când intră și testul mare despre mizeria câinilor, una dintre socoteli dă numai 12%. La furtul de biciclete, afișul avea și textul „Hoți de biciclete, suntem cu ochii pe voi”, plus sigla poliției, deci nu se știe ce a lucrat.",
+      "Northover și colab., Evolution and Human Behavior, 2017, 38:144–153 (am citit prezentarea autoarei și pe cea a Societății Britanice de Psihologie): suma dată, 26 de experimente, 2.732 de oameni; câți dau ceva, 27 de experimente, 19.512 oameni. Nicio diferență sigură; efectele, 0,03 și 0,13. Ekström, Experimental Economics, 2012, 15:530–546 (am citit rezumatul): ochi lipiți pe aparatele unde se aduc sticle și doze, în 38 de supermarketuri suedeze; 16.775 de alegeri între a păstra banii și a-i dona. În general, nimic; doar în zilele cu puțină lume s-a donat cu 30% mai mult. Otsubo, Masuda și Yamaguchi, 2023 (am citit rezumatul): 1.408 japonezi, plan scris dinainte, dorința de a dona sânge nu s-a schimbat. Rotella și colab., PLOS ONE, 2021, citit pe secțiuni: 355 de studenți din Canada, plan scris dinainte, zece dolari de împărțit; n-au dat mai mult nici cu ochi pe ecran, nici când alegerea era făcută în văzul altora. Wang și colab., Current Psychology, 2023, 43:1084–1101 (am citit rezumatul): 91 de articole, 216 rezultate, purtări de tot felul; efect sigur, dar foarte mic (g = 0,117 la cât fac oamenii; raportul șanselor, vreo 1,26 la câți fac). Dear, Dutton și Fox, Evolution and Human Behavior, 2019, 40:269–280, citit pe secțiuni: 15 experimente, 2.035 de oameni, mai ales despre gunoi aruncat și necinste. Raportul șanselor pentru o purtare urâtă, 0,65 [0,55; 0,77], adică un risc cu 35% mai mic, spun autorii; rezultatele diferă însă mult. Când intră și testul mare despre mizeria câinilor, una dintre socoteli dă numai 12%. La furtul de biciclete, afișul avea și textul „Hoți de biciclete, suntem cu ochii pe voi”, plus sigla poliției, deci nu se știe ce a lucrat.",
     signature: "„Parcă se uită cineva la mine. Și?”",
     recognize:
       "O cutie de donații, un formular sau o ușă cu o pereche de ochi lipită deasupra și vorba „psihologia spune că merge”.",
     design:
-      "Dacă strângi donații, pe un afiș sau într-o postare, nu te baza pe ochi: spune concret ce se face cu banii și cui ajung. Dacă ai o problemă cu gunoiul sau cu lucrurile luate din magazin, un afiș cu ochi și un îndemn clar costă puțin și poate ajuta. Numără o lună înainte și o lună după, într-un loc cu afiș și în altul fără. Lângă coșul de pe site sau lângă un formular n-am găsit niciun motiv să pui ochi. Sfaturile și proba sunt ale noastre.",
+      "Dacă strângi donații, la casă, pe un afiș sau într-o postare, nu te baza pe ochi: spune concret ce se face cu banii și cui ajung. Dacă ai o problemă cu gunoiul sau cu lucrurile luate din magazin, un afiș cu ochi și un îndemn clar costă puțin și poate ajuta. Numără o lună înainte și o lună după, într-un loc cu afiș și în altul fără. Lângă coșul de pe site sau lângă un formular n-am găsit niciun motiv să pui ochi. Sfaturile și proba sunt ale noastre.",
     refuse:
       "Nu scrie „zonă supravegheată video” când nu e nicio cameră și nu speria oamenii că sunt urmăriți.",
     limits:
-      "Sinteza despre purtări urâte are puține studii și amestecă lucruri foarte diferite, de la gunoi la minciuni în laborator. Multe afișe aveau și text. Cea despre donații n-a verificat dacă ochii ajută în condiții anume. N-am găsit un test pe internet, la un magazin.",
+      "Sinteza despre purtări urâte are puține studii și amestecă lucruri foarte diferite, de la gunoi la minciuni în laborator. Multe afișe aveau și text. Pe cea nouă am citit-o doar în rezumat. Niciuna nu lămurește când anume ajută ochii. N-am găsit un test pe internet, la un magazin.",
     tags: ["northover", "rotella", "eyespots"],
     related: ["norme-dovada", "protocol-replicare", "manechinul-priveste"],
     protocols: [
@@ -457,20 +477,20 @@ export const batchSenses: Entry[] = [
         cite: "Northover, Pedersen, Cohen & Andrews, Evolution and Human Behavior, 2017",
         n: "2.732 de oameni la suma dată, 19.512 la câți dau ceva",
         result: "Pozele cu ochi n-au crescut sigur nici suma dată, nici numărul celor care dau.",
-        status: "mort",
+        status: "contestat",
       },
       {
-        cite: "Rotella, Sparks, Mishra & Barclay, PLOS ONE, 2021",
-        n: "355 de studenți din Canada",
+        cite: "Wang, Wang, Chen, Huo & Liu, Current Psychology, 2023",
+        n: "91 de articole, 216 rezultate",
         result:
-          "Cu ochi pe ecran n-au dat mai mulți bani și nici nu s-au simțit mai priviți. Planul era scris dinainte.",
-        status: "mort",
+          "Pozele cu ochi schimbă purtarea foarte puțin: 0,117, unde 0,2 e deja un efect mic. Am citit rezumatul.",
+        status: "contestat",
       },
       {
         cite: "Dear, Dutton & Fox, Evolution and Human Behavior, 2019",
         n: "15 experimente, 2.035 de oameni",
         result:
-          "Purtări urâte cu 35% mai rare, mai ales gunoi aruncat. Studiile diferă mult, iar unul mare n-a găsit niciun folos.",
+          "Riscul unei purtări urâte, mai ales gunoi aruncat, a fost cu 35% mai mic. Studiile diferă mult, iar unul mare n-a găsit niciun folos.",
         status: "contestat",
       },
     ],
@@ -526,13 +546,13 @@ export const batchSenses: Entry[] = [
     kicker:
       "Vasilev, Kirkby & Angele, Perspectives on Psychological Science, 2018 · Djavaherpour et al., CHI, 2026",
     summary:
-      "Cine citește cu muzică pe fundal înțelege puțin mai prost, iar cu versuri, ceva mai prost: așa arată 65 de studii puse la un loc. La clipurile cu cifre și explicații, muzica n-a ajutat sigur. Într-un test cu 477 de oameni n-a schimbat nici părerea, nici interesul, nici ce au ținut minte. Un test mai mic, cu câțiva autori comuni, a găsit totuși un mic câștig la convins.",
+      "Versurile de pe fundal îl încurcă puțin pe cel care citește: așa arată zeci de studii puse la un loc și un test mai nou, al altei echipe. Muzica fără cuvinte nu pare să strice. La clipurile cu cifre și explicații, muzica n-a ajutat sigur: într-un test cu 477 de oameni n-a schimbat nici părerea, nici interesul, nici ce au ținut minte; într-unul mai mic a convins puțin mai mult.",
     mechanism:
       "Mintea prinde cuvintele chiar și când nu vrea. Versurile și textul de pe ecran cer probabil aceeași treabă și se calcă între ele; muzica fără cuvinte încurcă mai puțin. La convins, poate contează mai mult ce spune clipul decât ce cântă sub el.",
     substrate:
       "Nu e un scaner. S-au numărat răspunsuri corecte despre un text citit. La clipuri s-au dat note și s-au pus întrebări despre ce s-a văzut.",
     evidence:
-      "Vasilev, Kirkby și Angele, Perspectives on Psychological Science, 2018, 13:567–597, citit pe secțiuni: 65 de studii. Înțelegerea textului scade puțin cu muzică (g = −0,19 [−0,34; −0,05]) și mai mult cu muzică cu versuri (−0,35) sau cu oameni care vorbesc pe limba ta (−0,34). Muzica fără versuri, scriu ei, nu pare să strice înțelegerea. Djavaherpour și colab., CHI, 2026, citit pe secțiuni: plan scris dinainte, 477 de oameni, șase clipuri cunoscute cu grafice, cu muzica lor sau fără. Diferențele la părere, interes și ținut minte au fost aproape de zero. Gomasta și colab., arXiv 2601.17893, citit pe secțiuni: 257 de oameni, un clip fără voce. Muzica lui obișnuită a mișcat părerea puțin mai mult decât liniștea (cu 0,02 până la 0,14 pe o scară de la −1 la 1, p = 0,013); cea compusă special, nu sigur, iar interesul n-a crescut. Cât de tare: Torcoli și colab., Journal of the Audio Engineering Society, 2019, 67:1003–1011 (am citit rezumatul), 22 de oameni care aud bine. Recomandă vocea cu cel puțin 10 LU peste muzică și 15 peste zgomotul locului; ascultătorii obișnuiți voiau cu 4 mai mult decât specialiștii.",
+      "Vasilev, Kirkby și Angele, Perspectives on Psychological Science, 2018, 13:567–597, citit pe secțiuni: 65 de studii, 36 dintre ele cu muzică. Înțelegerea textului scade cu muzică cu versuri (g = −0,35), cât cu vorbărie pe limba ta (−0,34), și mai puțin cu muzică în general (−0,19 [−0,34; −0,05]). Muzica fără versuri, scriu ei, nu pare să strice. Souza și Barbosa, Journal of Cognition, 2023, 6:24, citit pe secțiuni: 123 de studenți portughezi au înțeles propozițiile puțin mai prost cu versuri decât cu muzică fără cuvinte (93% față de 95%). Despre muzică în general, sintezele se contrazic: una despre învățat, cu 47 de studii, găsește un mic câștig, 0,31 (de la Mora Velasco și colab., Psychology of Music, 2023, am citit rezumatul). La clipuri: Djavaherpour și colab., CHI, 2026, citit pe secțiuni: plan scris dinainte, 477 de oameni, șase clipuri cunoscute cu grafice, trei cu voce și trei fără, cu muzica lor sau cu ea scoasă. Diferențele la părere, interes și ținut minte au fost aproape de zero. Gomasta și colab., arXiv 2601.17893, citit pe secțiuni: 257 de oameni, un clip fără voce. Muzica lui obișnuită a mișcat părerea puțin mai mult decât liniștea (cu 0,02 până la 0,14 pe o scară de la −1 la 1, p = 0,013); cea compusă special, nu sigur. Cât de tare: Torcoli și colab., Journal of the Audio Engineering Society, 2019, 67:1003–1011 (am citit rezumatul), 22 de oameni care aud bine. Recomandă vocea cu cel puțin 10 LU peste muzică și 15 peste zgomotul locului. Alți 60 de oameni, tineri și în vârstă, au spus că înțeleg mai bine vocea cu 12 decibeli peste fundal decât cu 7 (Ricketts și colab., 2026, am citit rezumatul).",
     signature: "„Dă muzica mai încet, nu înțeleg ce scrie.”",
     recognize:
       "Pornește clipul și citește textul de pe ecran cu muzica pornită. Dacă trebuie să-l iei de la capăt, îl calcă versurile sau tăria.",
@@ -547,9 +567,9 @@ export const batchSenses: Entry[] = [
     protocols: [
       {
         cite: "Vasilev, Kirkby & Angele, Perspectives on Psychological Science, 2018",
-        n: "65 de studii",
+        n: "65 de studii, 36 cu muzică",
         result:
-          "Muzica pe fundal scade puțin înțelegerea textului: −0,19. Cu versuri, −0,35, cât vorbăria din jur.",
+          "Cu versuri pe fundal, înțelegerea textului scade puțin: −0,35, cât cu vorbărie în jur. Cu muzică în general, −0,19.",
         status: "ține",
       },
       {
@@ -577,28 +597,28 @@ export const batchSenses: Entry[] = [
     kicker:
       "Ahlbom et al., Journal of Marketing Research, 2023 · Krywuczky, Verlegh & Kocaman, EMAC, 2025",
     summary:
-      "La un lanț de supermarketuri din Stockholm, coșurile au fost cu peste 10% mai mari când se auzea muzică plăcută, dar numai de luni până joi. Sfatul celebru „pune muzică lentă și vinzi mai mult” stătea pe câteva magazine; încercat în 140, n-a mișcat vânzările totale. Nici muzica franțuzească n-a mai vândut vin franțuzesc când testul a fost refăcut.",
+      "La un supermarket din Stockholm, coșurile au fost cu peste 10% mai mari când se auzea muzică plăcută, dar numai de luni până joi. Sfatul celebru „pune muzică lentă și vinzi mai mult” stătea pe câteva magazine; încercat în 140, n-a mișcat vânzările totale. Mai mult decât ritmul pare să conteze ca muzica să placă. Nici muzica franțuzească n-a mai vândut vin franțuzesc la refacere.",
     mechanism:
       "În zilele de lucru, omul vine cu mintea obosită, iar muzica îi ridică probabil puțin dispoziția. În weekend e deja mai relaxat, deci ea nu mai adaugă mare lucru. Așa cred autorii, iar un experiment al lor merge în direcția asta.",
     substrate:
       "Nu e un scaner. S-au numărat bonuri, încasări și sticle de vin cumpărate. Restul sunt răspunsuri la întrebări.",
     evidence:
-      "Ahlbom și colab., Journal of Marketing Research, 2023, 60:987–1007 (am citit rezumatul și comunicatul Universității din Bath): o sinteză, două studii pe teren și două experimente; circa 150.000 de cumpărături. Cu muzică plăcută, față de liniște, peste 10% în plus de luni până joi și nimic în weekend. Melodiile cunoscute, cu voce, și cele de fundal, fără voce, au mers la fel. Roschk, Loureiro și Breitsohl, Journal of Retailing, 2017, 93:228–240, citit pe secțiuni: 66 de studii; muzica se leagă slab de ce spun oamenii că vor face (r = 0,13), ceva mai mult de mulțumire (0,23). Ritmul lent avea de partea lui un supermarket (Milliman, Journal of Marketing, 1982, am citit rezumatul) și trei magazine mari. Krywuczky, Verlegh și Kocaman, conferința EMAC, 2025, citit: 140 de magazine de cosmetice din Olanda, șase săptămâni, muzică lentă sau rapidă, împărțite la sorți. Vânzările totale n-au diferit (p = 0,67); au crescut puțin, cu muzică lentă, doar cele către clienții cu card. Vinul: North, Hargreaves și McKendrick, Journal of Applied Psychology, 1999 (am citit rezumatul), două săptămâni într-un supermarket: cu muzică franțuzească s-a vândut mai mult vinul franțuzesc, cu muzică germană, invers. Hume, Dodd și Grigg, Perceptual and Motor Skills, 2003 (am citit rezumatul): refăcut cu 435 de vizitatori, niciun efect sigur. Cine alege: la opt magazine de haine din Stockholm, vânzările au scăzut cu 6% când angajații puteau schimba muzica, din aplicația unei firme care vinde muzică pentru magazine (Daunfeldt și colab., 2020, citit pe secțiuni).",
+      "Ahlbom și colab., Journal of Marketing Research, 2023, 60:987–1007 (am citit rezumatul, comunicatul Universității din Bath și un articol din Supermarket News): circa 150.000 de cumpărături. Cu muzică plăcută, față de liniște, peste 10% în plus de luni până joi și nimic în weekend; cu voce sau fără, la fel. Trompeta și colab., Journal of Business Research, 2022 (am citit rezumatul): 56 de studii din restaurante, hoteluri și locuri asemănătoare; cât place muzica a contat mult mai mult decât ritmul sau tăria. În magazine, o sinteză cu 66 de studii găsește o legătură slabă cu ce spun oamenii că vor face (r = 0,13; Roschk și colab., 2017, citit pe secțiuni). Ritmul lent avea de partea lui un supermarket (Milliman, 1982, am citit rezumatul) și trei magazine mari. Krywuczky, Verlegh și Kocaman, EMAC, 2025, citit: 140 de magazine de cosmetice din Olanda, șase săptămâni, muzică lentă sau rapidă, împărțite la sorți. Vânzările totale n-au diferit (p = 0,67). Într-un restaurant din Tel Aviv, 282 de mese: cu muzică lentă oamenii au stat 80 de minute, cu 40% mai mult decât cu una rapidă, dar nota de plată a fost la fel (Malcman și colab., Behavioral Sciences, 2024, citit pe secțiuni). Vinul: muzica franțuzească a vândut vin franțuzesc, cea germană, vin german (North și colab., 1999, am citit rezumatul); refăcut cu 435 de vizitatori, nimic sigur (Hume, Dodd și Grigg, 2003, am citit rezumatul). La 16 restaurante din Stockholm, muzica potrivită cu firma a adus încasări cu 9,1% mai mari decât una nepotrivită (Daunfeldt și colab., 2017, am citit rezumatul). La opt magazine de haine, trase la sorți, vânzările au fost cu 6% mai mici, la limită, unde angajații puteau sări piese, schimba tăria și alege între două liste (Daunfeldt și colab., 2021, varianta de lucru citită pe secțiuni).",
     signature: "„Pune ceva lent, să stea mai mult la raft.”",
     recognize:
       "Cineva îți vinde o listă de melodii cu un procent în dreptul ei. Întreabă în câte magazine, câte săptămâni și față de ce: liniște sau altă muzică.",
     design:
-      "Dacă ai un magazin, un salon sau o cafenea, pune o muzică plăcută în zilele de lucru și nu te teme de liniște sâmbăta. Nu plăti pentru liste „lente, care vând”. Fă o singură listă și lasă-i pe angajați s-o schimbe rar. La un stand sau la o vânzare în direct, muzica e pentru chef; un câștig nu e dovedit. Pentru un magazin online n-am găsit un test bun: clipul de pe pagină să pornească cu sunet doar la apăsare. Proba, a noastră: zile cu și zile fără, trase la sorți, timp de patru săptămâni.",
+      "Dacă ai un magazin, un salon sau o cafenea, pune în zilele de lucru o muzică ce le place clienților tăi și se potrivește cu locul. Nu te teme de liniște sâmbăta și nu plăti pentru liste „lente, care vând”. Alege tu tăria și două-trei liste, iar angajații doar dintre ele: unde au putut sări piese și da mai tare toată ziua, vânzările au părut să scadă. E coadă la mese? Într-un restaurant, muzica mai iute le-a eliberat mai repede, iar nota a rămas la fel. Pe site, clipul să pornească cu sunet doar la apăsare. Proba, a noastră: zile cu și zile fără, trase la sorți, timp de patru săptămâni.",
     refuse:
       "Nu-i promite unui comerciant procente din „muzica lentă” știind că la 140 de magazine n-au mai apărut.",
     limits:
-      "Cifra de „peste 10%” vine dintr-un comunicat, fără interval, și e despre un lanț suedez. Lucrarea cu 140 de magazine e de la o conferință; n-avea magazine fără muzică, deci spune doar că ritmul n-a contat. Testele cu vin au peste 20 de ani. Cum e la prețuri mari sau pe internet nu știm.",
+      "Cifra de „peste 10%” vine din comunicat, fără interval. Supermarket News scrie că vizitele veneau de la un singur supermarket, la care unul dintre autori e coproprietar. Lucrarea cu 140 de magazine e de la o conferință; n-avea magazine fără muzică, deci spune doar că ritmul n-a contat. Cele două teste din restaurante și magazine de haine s-au făcut împreună cu firma care le vindea muzica. Testele cu vin au peste 20 de ani. Cum e la prețuri mari sau pe internet nu știm.",
     tags: ["muzak", "ahlbom", "milliman", "krywuczky", "roschk"],
     related: ["versuri-sub-text", "coloana-sonora", "protocol-replicare", "experimente-nereusite"],
     protocols: [
       {
         cite: "Ahlbom, Roggeveen, Grewal & Nordfält, J. Marketing Research, 2023",
-        n: "circa 150.000 de cumpărături la un lanț din Stockholm",
+        n: "circa 150.000 de cumpărături la un supermarket din Stockholm",
         result:
           "Cu muzică plăcută, cheltuieli cu peste 10% mai mari de luni până joi. În weekend, nicio diferență. Cifra e din comunicat.",
         status: "mic",
@@ -624,33 +644,34 @@ export const batchSenses: Entry[] = [
     domain: "strategie",
     node: "pfc",
     title:
-      "Explicația ceva mai grăbită se înțelege aproape la fel; la viteză dublă, adesea mai prost",
-    kicker: "Tharumalingam, Roberts, Fawcett & Risko, Educational Psychology Review, 2025",
+      "O explicație ascultată ceva mai repede se înțelege aproape la fel; la viteză dublă, adesea mai prost",
+    kicker:
+      "Tharumalingam, Roberts, Fawcett & Risko, Educational Psychology Review, 2025 · Herbst et al., J. Consumer Research, 2012",
     summary:
-      "Lecțiile filmate, ascultate de o dată și jumătate mai repede, s-au înțeles aproape la fel de bine, arată 24 de studii puse la un loc. De la viteza dublă în sus s-a pierdut vizibil mai mult. Pragul nu e bătut în cuie: o echipă nu vede pagubă nici la dublu, alta vede și sub el. Într-un clip poți vorbi deci ceva mai repede, dar nu oricât.",
+      "Lecțiile filmate, ascultate de o dată și jumătate mai repede, s-au înțeles aproape la fel de bine, arată 24 de studii puse la un loc; de la viteza dublă în sus s-a pierdut mai mult. Cine vorbește ceva mai repede pare și mai sigur pe el, până la un punct. Dar condițiile citite în galop la sfârșitul reclamei au scăzut dorința de a cumpăra de la o marcă necunoscută. Grăbește povestea, nu condițiile.",
     mechanism:
-      "Vorbim probabil mai încet decât putem asculta, deci rămâne o rezervă. Când vorba o depășește, mintea n-are când să lege o idee de următoarea. Studiile au măsurat rezultatul la test, nu explicația.",
+      "Vorbim probabil mai încet decât putem asculta, deci rămâne o rezervă. Când vorba o depășește, mintea n-are când să lege o idee de următoarea. La condițiile turuite, omul bănuiește probabil că i se ascunde ceva; la o marcă în care are deja încredere, nu. Studiile au măsurat rezultatul, nu explicația.",
     substrate:
-      "Nu e un scaner. S-au numărat răspunsuri corecte la teste date după o lecție filmată.",
+      "Nu e un scaner. S-au numărat răspunsuri corecte la teste date după o lecție filmată. La reclame, oamenii au spus cât de dispuși ar fi să cumpere.",
     evidence:
-      "Tharumalingam, Roberts, Fawcett și Risko, Educational Psychology Review, 2025, 37:35 (n-am putut deschide lucrarea; am citit prezentarea unui profesor, Marcus Pearce, în The Conversation, reluată de ScienceAlert): 24 de studii cu lecții la viteză normală și mărită de 1,25, 1,5, 2 și 2,5 ori. Până la 1,5, pierderea e foarte mică: cam 2 puncte la o medie de 75 din 100. La 2,5, cam 17 puncte. Huang, Du și Yang, Frontiers in Psychology, 2025, 16:1427609, citit pe secțiuni: 12 lucrări, viteze de la 1,1 la 2,5, aproape numai studenți. Ce ții minte scade (g = −0,41 [−0,58; −0,24], 37 de comparații) și efortul crește (0,59 [0,17; 1,01]); la plăcere, diferența nu e sigură (−0,24 [−0,85; 0,37]). La 1,5, studiile lor mici merg de la nicio pierdere până la una mare. Sunt semne că lipsesc studii nereușite, deci cifrele pot fi umflate. Pe de altă parte, Murphy și colab., Applied Cognitive Psychology, 2022, 36:69–82 (am citit rezumatul): pierderi foarte mici până la viteza dublă. Chen și colab., Educational Psychology Review, 2024, 36:79 (am citit rezumatul), patru experimente din același laborator: nicio pierdere nici la 2,5; imaginea de lângă voce ajută mai ales la viteză mare. Tot de acolo, Memory, 2023, 31:802–817 (am citit rezumatul): la viteză mărită, tinerii au pierdut puțin, iar mintea le-a fugit mai rar; oamenii în vârstă au înțeles mai prost.",
+      "Tharumalingam, Roberts, Fawcett și Risko, Educational Psychology Review, 2025, 37:35 (am citit rezumatul și prezentarea unui profesor, Marcus Pearce, reluată de ScienceAlert): 24 de studii, 110 rezultate, lecții la viteze de la 1,25 la 2,5. Până la 1,5, pierderea e mică și adesea nesigură: cam 2 puncte la o medie de 75 din 100. La 2,5, cam 17 puncte. Huang, Du și Yang, Frontiers in Psychology, 2025, 16:1427609, citit pe secțiuni: 12 lucrări, aproape numai studenți. Ce ții minte scade (g = −0,41 [−0,58; −0,24], 37 de comparații), efortul crește, iar la plăcere diferența nu e sigură. Sunt semne că lipsesc studii nereușite, deci cifrele pot fi umflate. Pe de altă parte, Murphy și colab., Applied Cognitive Psychology, 2022, 36:69–82 (am citit rezumatul): pierderi foarte mici până la viteza dublă. Chen și colab., Educational Psychology Review, 2024, 36:79, citit pe secțiuni, același laborator, 840 de studenți: nicio pierdere sigură, dar la 2,5 răspunsurile corecte au coborât de la 46% la 40%, la limită; imaginea de lângă voce a ajutat. Oamenii în vârstă au înțeles mai prost la viteză mărită (Memory, 2023, 31:802–817, am citit rezumatul). La convins: în șase studii cu 3.958 de oameni, cine vorbea mai repede părea mai sigur pe el și era ascultat mai atent, dar de la un punct câștigul s-a oprit sau s-a întors (Guyer și colab., Journal of Nonverbal Behavior, 2024, am citit rezumatul). Condițiile din reclame: Herbst, Finkel, Allan și Fitzsimons, Journal of Consumer Research, 2012, 38:909–919, citit pe secțiuni. Spuse în 4 secunde în loc de 7, au scăzut dorința de a cumpăra de la mărci fără încredere: 1,74 față de 2,97 din 7 (73 de studenți), apoi 1,35 față de 2,34 (158). La mărcile de încredere, nimic sigur.",
     signature: "„Dă-l mai repede, înțeleg.”",
     recognize:
       "Pune clipul tău la viteza 1,5 din aplicație. Dacă nu se mai înțelege, vorbeai deja repede sau spuneai prea multe deodată.",
     design:
-      "Taie întâi pauzele, bâlbele și introducerea; abia apoi, dacă mai trebuie, grăbește vocea cu 10–25%. Nu trece de o dată și jumătate față de vorba ta obișnuită. Ideea grea, prețul și pasul de făcut spune-le la viteza normală, cu o clipă de liniște după. La un film lung sau la o prezentare, pune pe ecran imaginea despre care vorbești. Pentru oameni în vârstă, lasă ritmul firesc. Cei 10–25% și clipa de liniște sunt alegerea noastră; pragul de o dată și jumătate e din studii.",
+      "Taie întâi pauzele, bâlbele și introducerea; abia apoi, dacă mai trebuie, grăbește vocea cu 10–25%. Nu trece de o dată și jumătate față de vorba ta obișnuită. Prețul, condițiile și pasul de făcut spune-le la viteza normală, cu o clipă de liniște după; dacă nu încap, scurtează restul reclamei. La un film lung sau la o prezentare, pune pe ecran imaginea despre care vorbești. Pentru oameni în vârstă, lasă ritmul firesc. Cei 10–25% și clipa de liniște sunt alegerea noastră; restul vine din studii.",
     refuse:
-      "Nu citi condițiile ofertei în galop la sfârșitul reclamei. O informație esențială dată neclar e omisiune înșelătoare: Legea 363/2007, articolul 7.",
+      "Nu turui condițiile ofertei la sfârșitul reclamei ca să treacă neauzite. O informație esențială dată neclar e omisiune înșelătoare: Legea 363/2007, articolul 7.",
     limits:
-      "Sunt lecții urmate de un test, mai ales cu studenți, nu reclame privite cu un ochi. Viteza a fost mărită din program, nu vorbind omul mai repede. Cine pornește deja repede are mai puțină rezervă. Că se înțelege nu înseamnă că și place la fel; la asta datele sunt nesigure. Sinteza mare n-am citit-o direct.",
-    tags: ["tharumalingam", "risko", "playback", "voiceover"],
-    related: ["incarcare-cognitiva", "versuri-sub-text", "apel-recitat", "jargon"],
+      "Sunt lecții urmate de un test, mai ales cu studenți, nu reclame privite cu un ochi. Viteza a fost mărită din program, nu vorbind omul mai repede. Cine pornește deja repede are mai puțină rezervă. La condiții s-au încercat reclame doar auzite, tot cu studenți, de o singură echipă; oamenii au spus ce ar cumpăra, n-au cumpărat. Sinteza mare n-am citit-o întreagă.",
+    tags: ["tharumalingam", "risko", "playback", "voiceover", "herbst"],
+    related: ["incarcare-cognitiva", "versuri-sub-text", "cost-ascuns", "jargon"],
     protocols: [
       {
         cite: "Tharumalingam et al., Educational Psychology Review, 2025",
-        n: "24 de studii despre lecții filmate",
+        n: "24 de studii despre lecții filmate, 110 rezultate",
         result:
-          "Până la viteza 1,5, pierdere foarte mică. De la 2 în sus, medie spre mare. Citit dintr-o prezentare, nu din lucrare.",
+          "Până la viteza 1,5, pierdere mică și adesea nesigură. De la 2 în sus, mai mare. Am citit rezumatul și o prezentare a lucrării.",
         status: "mic",
       },
       {
@@ -661,10 +682,11 @@ export const batchSenses: Entry[] = [
         status: "mic",
       },
       {
-        cite: "Chen et al., Educational Psychology Review, 2024",
-        n: "nu e un experiment cu N citit aici. Patru experimente; rezumatul nu spune câți oameni",
-        result: "Nicio pierdere nici la viteza 2,5. Autorii tot nu recomandă să treci de 2.",
-        status: "contestat",
+        cite: "Herbst, Finkel, Allan & Fitzsimons, J. Consumer Research, 2012",
+        n: "73 și 158 de studenți, două experimente",
+        result:
+          "Condițiile turuite la sfârșitul reclamei au scăzut dorința de a cumpăra de la o marcă fără încredere: 1,74 față de 2,97 din 7. La mărcile de încredere, nimic sigur.",
+        status: "mic",
       },
     ],
   },
@@ -675,13 +697,13 @@ export const batchSenses: Entry[] = [
     title: "În reluare încetinită, fapta pare mai intenționată",
     kicker: "Caruso, Burns & Converse, PNAS, 2016",
     summary:
-      "Cine vede o faptă filmată cu încetinitorul crede mai des că a fost cu intenție. Omul din imagine pare că a avut mai mult timp să se hotărască. La filmarea reală a unui jaf, „a tras ca să omoare” au spus 86 din 100 la încetinitor și 77 la viteza normală. Dacă vezi ambele viteze, diferența scade, dar nu dispare. La arbitrii de fotbal, studiile nu spun același lucru.",
+      "Cine vede o faptă filmată cu încetinitorul crede mai des că a fost cu intenție. Omul din imagine pare că a avut mai mult timp să se hotărască. La filmarea reală a unui jaf, „a tras ca să omoare” au spus 86 din 100 la încetinitor și 77 la viteza normală. Dacă vezi ambele viteze, din diferență rămâne puțin. La arbitrii de fotbal, studiile nu spun același lucru.",
     mechanism:
       "Filmul întins lasă impresia că omul a avut mai mult timp de gândit. Oamenii au simțit asta chiar și când ceasul din colț arăta secundele adevărate. Datele autorilor se potrivesc cu explicația: cu cât părea mai mult timp, cu atât fapta părea mai voită.",
     substrate:
       "Nu e un scaner. Oamenii s-au închipuit jurați, au văzut un clip și au răspuns dacă fapta a fost voită. La arbitri s-au strâns deciziile lor despre faze filmate.",
     evidence:
-      "Caruso, Burns și Converse, PNAS, 2016, 113:9250–9255, citit: opt experimente, 4.347 de oameni. Studiul 1, 489 de oameni, cinci secunde dintr-un jaf real, încetinite de 2,25 ori: „a vrut să omoare”, 86,2% față de 77,3% (p = 0,01). Studiul 4, 905 oameni: omor premeditat, 70,7% la viteza normală, 71,9% după ambele viteze, 76,5% doar la încetinitor. Au găsit la fel și alții. Hüttner, Sperl și Schroeger, Perception, 2022, 52:77–96, citit pe secțiuni: 102 oameni, faulturi la baschet; nici când scria de câte ori e încetinit, efectul n-a dispărut. Schütz, Betsch și Plessner, Psychology of Sport and Exercise, 2026 (am citit rezumatul): patru experimente, 380 de oameni; cu cât mai încet, cu atât mai intenționat. La arbitri e altfel. Spitz și colab., Cognitive Research, 2018 (am citit rezumatul): 88 de arbitri de elită au dat pedepse mai aspre la încetinitor. Mather și Breivik, Royal Society Open Science, 2020, 7:192026, citit pe secțiuni: 80 de arbitri englezi, 60 de faze; „intenționat”, 53,8% la încetinitor și 56,3% la viteza normală, diferență nesigură.",
+      "Caruso, Burns și Converse, PNAS, 2016, 113:9250–9255, citit: opt experimente, 4.347 de oameni. Studiul 1, 489 de oameni, cinci secunde dintr-un jaf real, încetinite de 2,25 ori: „a vrut să omoare”, 86,2% față de 77,3% (p = 0,01). Studiul 4, 905 oameni: omor premeditat, 70,7% la viteza normală, 71,9% după ambele viteze, 76,5% doar la încetinitor; singure, diferențele acestea nu sunt sigure. Adunate patru experimente, cine vede ambele viteze rămâne cu o părtinire mică, la limită. Au găsit la fel și alții. Hüttner, Sperl și Schroeger, Perception, 2022, 52:77–96, citit pe secțiuni: 102 oameni, faulturi la baschet; nici când scria de câte ori e încetinit, efectul n-a dispărut. Schütz, Betsch și Plessner, Psychology of Sport and Exercise, 2026 (am citit rezumatul): patru experimente, 380 de oameni; cu cât mai încet, cu atât mai intenționat, limpede în trei dintre ele. La arbitri e altfel. Spitz și colab., Cognitive Research, 2018 (am citit rezumatul): 88 de arbitri de elită au dat pedepse mai aspre la încetinitor. Mather și Breivik, Royal Society Open Science, 2020, 7:192026, citit pe secțiuni: 80 de arbitri englezi, 60 de faze; „intenționat”, 53,8% la încetinitor și 56,3% la viteza normală, diferență nesigură. La ei, încetinitorul a făcut faulturile ușoare să pară mai ușoare și pe cele grave, mai grave.",
     signature: "„A avut timp să se oprească. Uită-te la reluare!”",
     recognize:
       "Mișcarea plutește, iar sunetul lipsește sau e gros. Cere filmarea la viteza reală și numără secundele cu voce tare: câte a avut omul de fapt?",
@@ -723,7 +745,7 @@ export const batchSenses: Entry[] = [
     node: "str",
     title:
       "Încetinit, produsul pare mai de lux, dar omul care se bucură de el poate părea prefăcut",
-    kicker: "Dubois & coautor, Journal of Marketing Research, 2023 · Yin, Jia & Zheng, 2021",
+    kicker: "SungJin J. & Dubois, Journal of Marketing Research, 2023 · Yin, Jia & Zheng, 2021",
     summary:
       "Același clip cu un produs, filmat încetinit, l-a făcut să pară mai de lux decât la viteza normală, în 12 experimente cu peste 27.000 de oameni. Au crescut și prețul acceptat, și apăsările pe reclamă. Cu oameni în cadru a ieșit și pe dos: gestul de a gusta sau de a se bucura a părut făcut pentru reclamă, iar produsul a atras mai puțin. Încetinește lucrul, nu bucuria.",
     mechanism:
@@ -731,21 +753,21 @@ export const batchSenses: Entry[] = [
     substrate:
       "Nu e un scaner. S-au cerut note, prețul maxim și alegeri, iar pe teren s-au numărat apăsări, vizionări și aprecieri. Din rezumate nu reiese că s-ar fi numărat vânzări.",
     evidence:
-      "Jung și Dubois, „When and How Slow Motion Makes Products More Luxurious”, Journal of Marketing Research, 2023, 60:1177–1196 (am citit rezumatul): 12 experimente, 27.227 de oameni din SUA, Marea Britanie și Franța, cinci cu planul scris dinainte. Ciocolata, șamponul, apa minerală și vinul filmate încetinit au părut mai de lux; au crescut prețul acceptat, dorința de cumpărare și apăsările pe reclamă, mai ales la cine căuta lux. Când imaginea era neclară sau se bloca, efectul slăbea. Stuppy, Landwehr și McGraw, Journal of Marketing Research, 2023, 61:185–203 (am citit rezumatul): o bază mare de clipuri scurte și șase experimente. Clipurile încetinite au strâns mai multe vizionări și aprecieri, iar marca a plăcut mai mult, mai ales la lucruri plăcute și mișcări greu de prins cu ochiul. Unde lumea voia energie, clipul grăbit a mers mai bine. Yin, Jia și Zheng, Journal of Marketing Research, 2021, 58:1007–1024 (am citit rezumatul): șapte studii, unul cu reclame pe Facebook. Cu oameni care folosesc și savurează produsul, încetinitorul a scăzut atracția, fiindcă purtarea lor a părut voită și făcută din interes; cu personaje care nu sunt oameni, a ajutat.",
+      "Jung și Dubois, „When and How Slow Motion Makes Products More Luxurious”, Journal of Marketing Research, 2023, 60:1177–1196 (am citit rezumatul): 12 experimente, 27.227 de oameni din SUA, Marea Britanie și Franța, cinci cu planul scris dinainte. Ciocolata, șamponul, apa minerală și vinul filmate încetinit au părut mai de lux; au crescut prețul acceptat, dorința de cumpărare și apăsările pe reclamă, mai ales la cine căuta lux. Când imaginea era neclară sau se bloca, efectul slăbea. Stuppy, Landwehr și McGraw, Journal of Marketing Research, 2023, 61:185–203 (am citit rezumatul și anexa cu probe în plus): clipurile scurte încetinite au plăcut puțin mai mult (d = 0,16), și marca odată cu ele, mai ales la lucruri plăcute și mișcări greu de prins cu ochiul. Dintre 514 clipuri găsite pe internet, cele încetinite aveau mai multe aprecieri; acolo nu s-a tras la sorți. La 507 oameni, un clip încetinit a plăcut mai mult printre clipuri normale decât printre altele încetinite (4,91 față de 4,71 din 7). Unde lumea voia energie, clipul grăbit a mers mai bine. La fel la locuri: natura, încetinit, orașul, grăbit, într-un test cu 33.080 de redări (Huang și colab., Journal of Hospitality & Tourism Research, 2026, am citit rezumatul). Yin, Jia și Zheng, Journal of Marketing Research, 2021, 58:1007–1024 (am citit rezumatul): șapte studii, unul cu reclame pe Facebook. Cu oameni care folosesc și savurează produsul, încetinitorul a scăzut atracția, fiindcă purtarea lor a părut voită și făcută din interes; cu personaje care nu sunt oameni, a ajutat. Viteza schimbă și mărimea: un produs care se mișcă repede pe ecran a părut mai mic, mai puțin când mărimea era scrisă (Jia, Kim și Ge, Journal of Marketing, 2020, am citit rezumatul, șase studii).",
     signature: "„Uite cum curge. Vreau și eu.”",
     recognize:
       "Uită-te ce e încetinit: lucrul sau omul? Dacă cineva mușcă și închide ochii cu încetinitorul, întreabă-te dacă l-ai crede la viteza normală.",
     design:
-      "Filmează încetinit, de aproape, o singură mișcare a produsului: spuma, cusătura care se întinde, uleiul care curge. O secundă sau două ajung. Restul clipului lasă-l la viteza vieții, mai ales când un om gustă, probează sau vorbește. Dacă produsul e despre viteză și distracție, grăbește filmarea. În reclamă și pe pagina produsului, la fel: materialul încetinit, nu modelul care zâmbește. Proba: același clip, cu și fără încetinire, în aceleași zile; numeri comenzile, nu aprecierile. Durata și proba sunt ale noastre.",
+      "În reclamă și pe pagina produsului, filmează încetinit, de aproape, o singură mișcare a lucrului: spuma, cusătura care se întinde, uleiul care curge. O secundă sau două ajung. Restul clipului lasă-l la viteza vieții: încetinirea place mai mult pe lângă filmări normale, iar un om care gustă sau probează pare mai credibil așa. Potrivește ritmul: ciocolata sau un loc în natură, încetinit; un oraș sau ceva distractiv, grăbit. Dacă mărimea contează, scrie-o. Proba: același clip, cu și fără încetinire, în aceleași zile; numeri comenzile, nu aprecierile. Durata și proba sunt ale noastre.",
     refuse:
       "Nu ascunde cu încetinitorul cum merge de fapt produsul: dacă tremură sau curge greu, arată-l și la viteza reală. Prezentarea care induce în eroare e acțiune înșelătoare: Legea 363/2007, articolul 6.",
     limits:
-      "Am citit doar rezumatele; ele nu spun cât de mare e câștigul. Partea despre lux vine de la o singură echipă, pe lucruri de mâncat, de băut și de spălat. La haine, unelte sau servicii nu știm. Regula „lucrul da, omul nu” e citirea noastră din trei studii care au filmat lucruri diferite, nu un rezultat testat.",
+      "Am citit rezumatele și o singură anexă; câștigul măsurat acolo e mic. Partea despre lux vine de la o singură echipă, pe lucruri de mâncat, de băut și de spălat; la haine și unelte nu știm. Regula „lucrul da, omul nu” e citirea noastră din trei studii care au filmat lucruri diferite, nu un rezultat testat.",
     tags: ["slow-motion", "dubois", "stuppy", "landwehr"],
     related: ["reluarea-incetinita", "produs-in-mana", "scump-si-bun", "emotie-din-produs"],
     protocols: [
       {
-        cite: "Dubois & coautor, J. Marketing Research, 2023, produsul filmat încetinit",
+        cite: "SungJin J. & Dubois, J. Marketing Research, 2023, produsul filmat încetinit",
         n: "27.227 de oameni, 12 experimente",
         result:
           "Produsul filmat încetinit a părut mai de lux. Au crescut prețul acceptat, dorința de cumpărare și apăsările pe reclamă.",
@@ -753,9 +775,9 @@ export const batchSenses: Entry[] = [
       },
       {
         cite: "Stuppy, Landwehr & McGraw, J. Marketing Research, 2023",
-        n: "nu e un experiment cu N citit aici. O bază mare de clipuri și șase experimente; rezumatul nu spune câți oameni",
+        n: "507, 301 și 601 oameni în probele din anexă; 514 clipuri găsite pe internet",
         result:
-          "Clipurile scurte încetinite au plăcut mai mult și au strâns mai multe vizionări, mai ales la mișcări plăcute și complicate.",
+          "Clipurile scurte încetinite au plăcut puțin mai mult (0,16), mai ales la mișcări complicate și pe lângă clipuri normale. La ceva util, la fel ca la ceva distractiv.",
         status: "mic",
       },
       {
@@ -780,16 +802,16 @@ export const batchSenses: Entry[] = [
     substrate:
       "Nu e un scaner. S-au numărat pe Facebook redările duse până la capăt și reacțiile. În laborator, oamenii au dat note.",
     evidence:
-      "Mulier, Slabbinck și Vermeir, Journal of Interactive Marketing, 2021, 55:1–15 (am citit rezumatul și varianta scurtă a autorilor). Pe teren: 2.377 de oameni cu Facebook pe telefon au primit la întâmplare o reclamă inventată, verticală (1.266) sau orizontală (1.111). Dusă până la capăt: 61,90% față de 49,01% (p < 0,001). Văzută cel puțin trei secunde: 68,19% față de 58,69%. Aprecieri, apăsări, comentarii și distribuiri la un loc: 68,54% față de 58,97%. În laborator, 110 tineri și o reclamă Nike: efort 1,75 față de 2,47 din 7, ușor de urmărit 5,66 față de 4,99. În al doilea test, 109 oameni între 18 și 65 de ani, în medie de 23: diferențele n-au mai fost sigure; celor foarte tineri le era mai ușor pe verticală, celor mai în vârstă nu.",
+      "Mulier, Slabbinck și Vermeir, Journal of Interactive Marketing, 2021, 55:1–15 (am citit rezumatul și varianta scurtă a autorilor). Pe teren: 2.377 de oameni cu Facebook pe telefon au primit la întâmplare o reclamă inventată, verticală (1.266) sau orizontală (1.111). Dusă până la capăt: 61,90% față de 49,01% (p < 0,001), procente socotite, după calculul nostru, din afișări, nu din oameni. Văzută cel puțin trei secunde: 68,19% față de 58,69%. Aprecieri, apăsări, comentarii și distribuiri la un loc: 68,54% față de 58,97%. În laborator, 110 tineri și o reclamă Nike: efort 1,75 față de 2,47 din 7, ușor de urmărit 5,66 față de 4,99. În al doilea test, 109 oameni între 18 și 65 de ani, în medie de 23: diferențele n-au mai fost sigure; celor foarte tineri le era mai ușor pe verticală, celor mai în vârstă chiar mai greu. Clipuri tăiate: o lucrare de master de la Rotterdam (Molijn, 2021, citită pe secțiuni) a arătat aceeași știre la 102 oameni, în trei forme. Când decupajul se muta după ce conta în cadru, clipul vertical a fost mai ușor de urmărit decât cel lat (3,56 față de 2,88 din 5). Cu un decupaj fix, diferența n-a fost sigură. Cât de mulțumiți au fost nu s-a schimbat sigur.",
     signature: "„Nu întorc eu telefonul pentru o reclamă.”",
     recognize:
       "Deschide clipul pe telefon, ținut normal. Dacă vezi două benzi negre și o fâșie la mijloc, îi ceri omului un gest în plus.",
     design:
-      "Pentru Reels, TikTok, Shorts și reclame pe telefon, filmează pe verticală de la început, cu produsul spre mijloc, nu tăia mai târziu dintr-un clip lat. Pentru un film lung, privit și pe calculator sau pe televizor, rămâi pe lat. Un clip vechi, lat, îl poți salva: mărește partea cu produsul până umple ecranul și pune textul în locul rămas. Proba: aceleași secunde, două forme, aceleași zile; numeri comenzile, nu doar redările. Împărțirea pe locuri e a noastră, nu din studiu.",
+      "Pentru Reels, TikTok, Shorts și reclame pe telefon, filmează pe verticală de la început, cu produsul spre mijloc, nu tăia mai târziu dintr-un clip lat. Pentru un film lung, privit și pe calculator sau pe televizor, rămâi pe lat. Un clip vechi, lat, îl poți salva: mărește-l până umple ecranul și mută decupajul după ce contează în fiecare cadru. Proba: aceleași secunde, două forme, aceleași zile; numeri comenzile, nu doar redările. Împărțirea pe locuri e a noastră, nu din studiu.",
     refuse:
       "Când tai un clip lat pe verticală, nu lăsa afară condiția scrisă pe margine. O informație esențială ascunsă e omisiune înșelătoare: Legea 363/2007, articolul 7.",
     limits:
-      "Un singur test pe teren, pe Facebook, cu o reclamă inventată, acum câțiva ani; între timp lumea s-a obișnuit și mai mult cu verticala. S-au numărat redări și reacții, nu comenzi. Platforma alege cui arată fiecare variantă, deci grupurile pot să nu fie la fel. Cei mai în vârstă au fost puțini în test, iar la ei avantajul n-a apărut.",
+      "Un singur test pe teren, pe Facebook, cu o reclamă inventată, acum câțiva ani; între timp lumea s-a obișnuit și mai mult cu verticala. S-au numărat redări și reacții, nu comenzi. Platforma alege cui arată fiecare variantă, deci grupurile pot să nu fie la fel. Cei mai în vârstă au fost puțini în test, iar lor verticala le-a venit mai greu.",
     tags: ["mulier", "slabbinck", "reels"],
     related: ["sortare-algoritmica", "vizualizari-nu-vanzari", "text-mediu"],
     protocols: [
@@ -800,6 +822,13 @@ export const batchSenses: Entry[] = [
           "Reclama verticală a fost dusă până la capăt în 61,9% din cazuri, cea orizontală în 49%. Reacții: 68,5% față de 59%.",
         status: "mic",
       },
+      {
+        cite: "Molijn, lucrare de master, 2021",
+        n: "102 oameni, aceeași știre în trei forme",
+        result:
+          "Tăiat pe verticală cu decupajul mutat după ce conta, clipul a fost mai ușor de urmărit: 3,56 față de 2,88 din 5. Cu decupaj fix, nesigur.",
+        status: "mic",
+      },
     ],
   },
   {
@@ -808,24 +837,25 @@ export const batchSenses: Entry[] = [
     node: "hip",
     title:
       "Pozele se țin minte mai bine decât cuvintele, mai ales când cuvintele arată toate la fel",
-    kicker: "Ensor, Surprenant & Neath, Memory & Cognition, 2019 · Baadte & Meinhardt-Injac, 2019",
+    kicker:
+      "Ensor, Surprenant & Neath, Memory & Cognition, 2019 · Hartnett et al., Australasian Marketing J., 2016",
     summary:
-      "Ținem minte mai bine pozele decât cuvintele, iar asta s-a văzut de multe ori, la copii, la adulți și la oameni în vârstă. Avantajul nu pare să vină dintr-o putere specială a imaginii. Când cuvintele au fost scrise fiecare altfel, iar pozele au fost alb-negru și asemănătoare, el a dispărut. Contează deci mult cât de diferit arată un lucru de cele din jur.",
+      "Ținem minte mai bine pozele decât cuvintele, iar asta s-a văzut de multe ori, la copii, la adulți și la oameni în vârstă. Dar când fiecare cuvânt a fost scris altfel, cu altă literă, mărime și culoare, s-a ținut minte la fel de bine ca un desen alb-negru. Contează deci cât de diferit arată un lucru de cele din jur. În reclame, marca s-a ținut minte cel mai bine când numele stătea lângă siglă.",
     mechanism:
       "Două poze seamănă rar între ele, două cuvinte negre pe alb seamănă mereu. Probabil ce arată diferit se regăsește mai ușor în minte. Explicația veche, că poza se păstrează și ca imagine, și ca vorbă, se potrivește mai prost cu testele acestea, spun autorii.",
     substrate:
       "Nu e un scaner. Oamenii au văzut șiruri de poze și de cuvinte, apoi au spus pe care le mai văzuseră sau le-au reamintit.",
     evidence:
-      "Standing, Quarterly Journal of Experimental Psychology, 1973, 25:207–222 (am citit rezumatul): patru experimente; pozele se recunosc și se reamintesc mai bine decât cuvintele. Baadte și Meinhardt-Injac, British Journal of Developmental Psychology, 2019, 37:382–395 (am citit rezumatul): 59 de copii de 11–13 ani și 40 de tineri; perechile de poze s-au ținut minte mai bine decât cele de cuvinte, cam la fel la ambele vârste. Adams, Sherman și Williams, Behavior Research Methods, 2024, 56:3861–3872, citit pe secțiuni, numesc avantajul foarte robust, de la copii la vârstnici. Cât de bine: după 2.500 de obiecte văzute în cinci ore și jumătate, oamenii le recunoșteau în 92% din cazuri lângă unul de alt fel (Brady și colab., PNAS, 2008, am citit rezumatul). De unde vine: Ensor, Surprenant și Neath, Memory & Cognition, 2019, 47:182–193 (am citit rezumatul), patru experimente în care cuvintele au primit fonturi, mărimi și culori diferite, iar într-unul pozele au fost alb-negru și așezate la fel. Între pozele alb-negru și cuvintele scrise fiecare altfel n-a mai fost nicio diferență. Higdon și colab., Quarterly Journal of Experimental Psychology, 2024, 78:180–191 (am citit rezumatul), aceeași echipă: la fel și la perechi, și la reamintit din memorie.",
+      "Standing, Quarterly Journal of Experimental Psychology, 1973, 25:207–222 (am citit rezumatul): pozele se recunosc și se reamintesc mai bine decât cuvintele. Baadte și Meinhardt-Injac, British Journal of Developmental Psychology, 2019, 37:382–395 (am citit rezumatul): 59 de copii de 11–13 ani și 40 de tineri; perechile de poze s-au ținut minte mai bine decât cele de cuvinte, cam la fel la ambele vârste. Adams, Sherman și Williams, Behavior Research Methods, 2024, 56:3861–3872, citit pe secțiuni, numesc avantajul foarte robust, de la copii la vârstnici. De unde vine: Ensor, Surprenant și Neath, Memory & Cognition, 2019, 47:182–193, citit pe secțiuni: patru experimente, câte 30 de oameni. Cuvintele scrise fiecare altfel s-au recunoscut la fel de bine ca desenele alb-negru în două experimente și mai bine în celelalte două; desenele color au rămas sigur înainte într-unul singur. Aceeași echipă a găsit la fel la perechi și la reamintit din memorie (Higdon și colab., 2024, am citit rezumatul). La reclame: Hartnett, Romaniuk și Kennedy, Australasian Marketing Journal, 2016, 24:20–28, citit pe secțiuni: 1.224 de femei au răsfoit o revistă pe internet, iar 989 și-au amintit măcar o reclamă din cele încercate. Marca o știau 65% când reclama avea și numele, și sigla sau mascota; 56% numai cu numele; 56% numai cu imaginea; 27% numai cu sloganul. De plăcut, au plăcut la fel. Erau mărci mari, iar procentele sunt doar de la femeile care le știau semnul. La sigle mai puțin știute e mai rău. La 230 și 217 oameni, siglele unor echipe s-au recunoscut mai bine decât numele, dar cine văzuse doar sigla a știut mult mai prost cum le cheamă (d = −1,17; Roberts, Fernandes și MacLeod, Journal of Applied Research in Memory and Cognition, 2023, citit pe secțiuni).",
     signature: "„Nu mai știu cum îi zice, dar știu cum arăta.”",
     recognize:
       "Închide reclama și întreabă pe cineva după o oră ce era în ea. Dacă povestește poza și nu știe numele, numele era scris ca toate celelalte cuvinte.",
     design:
-      "Ce vrei să rămână în minte arată-l: produsul folosit, nu numele lui pe un fundal gol. Dacă trebuie ținut minte un cuvânt, marca sau prețul, fă-l să arate altfel decât restul: altă mărime, altă culoare, dar ușor de citit. În clip, pune pe ecran un obiect sau un loc nou la fiecare idee, nu aceeași față pe același fundal. Într-o listă de produse, alege o poză care nu seamănă cu ale vecinilor. Proba, a noastră: după o oră, întreabă cinci oameni ce țin minte și ce se vindea.",
+      "Ce vrei să rămână în minte arată-l: produsul folosit, nu numele lui pe un fundal gol. Numele mărcii pune-l în siglă sau lângă ea, pe fiecare poză și în clip: cine nu te știe ține minte desenul, nu cum te cheamă, iar reclama nu place mai puțin din cauza numelui. Dacă trebuie ținut minte un cuvânt sau un preț, fă-l să arate altfel decât restul: altă mărime, altă culoare, dar ușor de citit. În clip, pune pe ecran un obiect sau un loc nou la fiecare idee, nu aceeași față pe același fundal. Proba, a noastră: după o oră, întreabă cinci oameni ce țin minte și ce se vindea.",
     refuse:
       "Nu pune o poză puternică fără legătură cu produsul doar ca să fie ținută minte, și nu arăta ceva ce omul nu primește.",
     limits:
-      "Sunt liste de obiecte și de cuvinte, în laborator, nu reclame văzute în fugă. A ține minte poza nu înseamnă a ține minte marca: la reclamele cu momeală sexuală, reclama s-a ținut minte, marca nu. Testele cu cuvinte scrise diferit vin toate de la aceeași echipă, iar rezumatele nu spun câți oameni au fost. Procentele de felul „ținem minte atât din ce vedem” nu vin de aici.",
+      "Sunt liste de obiecte, desene și cuvinte, văzute în laborator sau acasă pe ecran, nu reclame văzute în fugă. A ține minte poza nu înseamnă a ține minte marca: la reclamele cu momeală sexuală, reclama s-a ținut minte, marca nu. Testele cu cuvinte scrise diferit vin toate de la aceeași echipă, iar la reclame s-a întrebat imediat după, despre mărci mari. Procentele de felul „ținem minte atât din ce vedem” nu vin de aici.",
     tags: ["ensor", "higdon", "baadte", "picture-superiority"],
     related: ["restorff", "concret", "momeala-sexuala", "procente-din-neant"],
     protocols: [
@@ -838,9 +868,16 @@ export const batchSenses: Entry[] = [
       },
       {
         cite: "Ensor, Surprenant & Neath, Memory & Cognition, 2019",
-        n: "nu e un experiment cu N citit aici. Patru experimente; rezumatul nu spune câți oameni",
+        n: "120 de oameni, patru experimente",
         result:
-          "Cu fiecare cuvânt scris altfel, avantajul pozelor scade sau dispare. Contează cât de diferit arată fiecare.",
+          "Cuvintele scrise fiecare altfel s-au recunoscut la fel de bine ca desenele alb-negru, iar în două experimente mai bine.",
+        status: "mic",
+      },
+      {
+        cite: "Hartnett et al., Australasian Marketing J., 2016",
+        n: "989 de femei care și-au amintit o reclamă, din 1.224",
+        result:
+          "Marca o știau 65% când reclama avea și numele, și sigla sau mascota, 56% numai cu numele, 27% numai cu sloganul. Reclamele au plăcut la fel.",
         status: "mic",
       },
     ],
