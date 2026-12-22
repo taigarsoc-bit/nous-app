@@ -104,6 +104,9 @@ const READERS = [
   "filme/text.js",
   "filme/pasi.js",
   "reclame/text.js",
+  "reclame/cifre.js",
+  "reclame/intrebari.js",
+  "reclame/pasi.js",
 ];
 export const fromPage = (names, files = READERS) =>
   new Function(`${files.map(piece).join("\n")}\nreturn {${names.join(",")}};`)();
@@ -116,22 +119,47 @@ const document_ = (body) => `${HEAD}\n${body}\n</body></html>\n`;
 const BACK = `<nav style="padding:4px max(5vw,16px);background:light-dark(#fff,#1e2023);font:500 15px/1.5 system-ui,sans-serif"><a href="../?view=lab" style="display:inline-flex;align-items:center;min-height:44px;color:inherit">Înapoi în Nous</a></nav>`;
 
 export function rulesDoc() {
+  const { G_META, Y_META, R_META, R_KINDS } = fromPage(["G_META", "Y_META", "R_META", "R_KINDS"]);
+  const feluri = new Map(R_KINDS);
+  const CUM = {
+    numarat: "numărată de calculator",
+    judecat: "citită de Claude",
+    om: "confirmată de om",
+  };
+  const rand = (nume, text) => (text ? [`- **${nume}:** ${text}`] : []);
   const table = (meta) =>
     Object.entries(meta)
-      .map(
-        ([id, rule]) =>
-          `### ${id}. ${rule.name}\n\n- **Dovada:** ${rule.ev}\n- **De ce contează:** ${rule.why}\n${rule.fix ? `- **Cum repari:** ${rule.fix}\n` : ""}- **De unde:** ${rule.src}${rule.link ? ` ([pagina citită la ${rule.citit}](${rule.link}))` : ""}\n${rule.stop ? "- **Poate opri publicarea.**\n" : ""}${rule.q ? `- **Întrebarea pusă lui Claude:** ${rule.q}\n` : ""}`,
+      .map(([id, rule]) =>
+        [
+          `### ${id}. ${rule.name}\n`,
+          ...rand(
+            "La",
+            rule.la &&
+              (rule.la.length === feluri.size
+                ? "orice material"
+                : rule.la.map((fel) => feluri.get(fel)).join("; ")),
+          ),
+          ...rand("Cum se verifică", CUM[rule.by]),
+          ...rand("Dovada", rule.ev),
+          ...rand("De ce contează", rule.why),
+          ...rand("Cum repari", rule.fix),
+          ...rand(
+            "De unde",
+            rule.link ? `${rule.src} ([pagina citită la ${rule.citit}](${rule.link}))` : rule.src,
+          ),
+          ...(rule.stop ? ["- **Poate opri publicarea.**"] : []),
+          ...rand("Întrebarea pusă lui Claude", rule.q),
+          "",
+        ].join("\n"),
       )
       .join("\n");
-  const { G_META, Y_META, R_META, R_KINDS } = fromPage(["G_META", "Y_META", "R_META", "R_KINDS"]);
-  const feluri = R_KINDS.map(([, label]) => label).join("; ");
   return `# Regulile laboratorului
 
 Fișier făcut automat din regulile paginii (\`npm run laborator\`). Nu-l schimba de mână.
 
 Eticheta spune de unde vine regula: o lege, regula unei platforme, un studiu, practica sau doar o orientare.
-Niciuna nu spune câte vizualizări iei. La „poate opri publicarea”, filtrul zice dacă e cazul: o încălcare sigură oprește,
-o lipsă care se repară doar pică.
+Niciuna nu spune câte vizualizări iei sau cât vinzi. La „poate opri publicarea”, filtrul zice dacă e cazul: o încălcare
+sigură oprește, o lipsă care se repară doar pică. Ce n-a putut fi verificat nu se socotește nici trecut, nici picat.
 
 ## Clipuri scurte
 
@@ -140,8 +168,6 @@ ${table(G_META)}
 
 ${table(Y_META)}
 ## Reclame, produse, poze și pagini de magazin
-
-Pentru: ${feluri}. Fiecare regulă se aplică doar unde i se potrivește.
 
 Regulile din lege și cele ale platformelor sunt o listă de verificare, nu sfat de avocat. Legile românești au fost citite în
 copii neoficiale la zi, fiindcă portalul oficial nu s-a deschis; la o amendă sau la un caz neclar, verifică pe

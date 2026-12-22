@@ -191,7 +191,8 @@ function renderHist() {
   histOptions();
   const f = $("#hFilter").value;
   renderFilms();
-  if (f === "film") {
+  renderAds();
+  if (f === "film" || f === "ad") {
     $("#hist").innerHTML = "";
     return;
   }

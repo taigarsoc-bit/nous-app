@@ -1,0 +1,64 @@
+<div data-fmt="ad" hidden>
+  <div class="cx" id="rImgBox">
+    <div class="row pick">
+      <input
+        type="file"
+        id="rImg"
+        accept="image/jpeg,image/png,image/webp"
+        multiple
+        aria-describedby="rImgNote"
+      /><label for="rImg">Adaugă imagini</label
+      ><span class="small" id="rImgNote" role="status"></span>
+    </div>
+    <div class="thumbs" id="rThumbs"></div>
+  </div>
+  <details id="rPrice">
+    <summary>Prețul și oferta, dacă apar</summary>
+    <p class="small" id="rPriceHint">
+      Completează ce apare în text sau pe imagine. Cu cifrele de aici se verifică dacă reducerea e
+      adevărată.
+    </p>
+    <div class="f2 prices">
+      <div>
+        <label for="rNow">Prețul de acum (lei)</label
+        ><input id="rNow" inputmode="decimal" autocomplete="off" placeholder="de ex. 119" />
+      </div>
+      <div>
+        <label for="rOld">Prețul tăiat (lei)</label
+        ><input id="rOld" inputmode="decimal" autocomplete="off" placeholder="de ex. 149" />
+      </div>
+      <div class="wide">
+        <label for="rMin">Cel mai mic preț din ultimele 30 de zile dinaintea reducerii (lei)</label
+        ><input id="rMin" inputmode="decimal" autocomplete="off" placeholder="de ex. 149" />
+      </div>
+      <div>
+        <label for="rShip">Livrarea (lei; 0 = gratuită)</label
+        ><input id="rShip" inputmode="decimal" autocomplete="off" placeholder="de ex. 19" />
+      </div>
+      <div>
+        <label for="rEnd">Oferta ține până</label
+        ><input id="rEnd" autocomplete="off" placeholder="28 dec., ora 23" />
+      </div>
+    </div>
+  </details>
+  <fieldset class="checks" id="rConfirmBox">
+    <legend>Bifează doar ce e adevărat</legend>
+    <div id="rConfirm"></div>
+  </fieldset>
+  <div class="cx" id="rProofBox">
+    <label for="rProof">Ce dovezi ai pentru ce promiți (opțional)</label
+    ><textarea
+      id="rProof"
+      rows="2"
+      class="low"
+      placeholder="de ex. fișa materialului de la furnizor; am măsurat eu cât ține căldura"
+    ></textarea>
+  </div>
+  <div class="cx" id="rBaseBox">
+    <label for="rBase">Din 100 de oameni care o văd, câți fac ce vrei tu? (dacă știi)</label
+    ><input id="rBase" inputmode="decimal" autocomplete="off" placeholder="de ex. 2" /><span
+      class="small"
+      >Din el se socotește câți oameni îți trebuie ca să testezi două variante.</span
+    >
+  </div>
+</div>

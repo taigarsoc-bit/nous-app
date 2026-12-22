@@ -9,6 +9,23 @@ const R_KINDS = [
   ["pagina-acasa", "pagina de acasă a magazinului"],
 ];
 const rKindLabel = (k) => (R_KINDS.find((x) => x[0] === k) || ["", "reclamă"])[1];
+const isAd = (d) => isObj(d) && d.format === "ad";
+/* cum îi spunem materialului în propoziții: „Nu o publica așa” merge la toate */
+const rThe = (k) =>
+  k === "postare"
+    ? "postarea"
+    : k === "poza-produs"
+      ? "poza"
+      : /^pagina/.test(k)
+        ? "pagina"
+        : "reclama";
+const R_PLATS = [
+  ["meta", "Facebook și Instagram"],
+  ["tiktok", "TikTok"],
+  ["google", "Google"],
+  ["youtube", "YouTube"],
+  ["site", "site-ul meu"],
+];
 const R_ADS = ["reclama-imagine", "reclama-text", "reclama-video", "postare"];
 const R_PAGES = ["pagina-produs", "pagina-acasa"];
 const R_IMG = ["reclama-imagine", "postare"];
@@ -30,13 +47,17 @@ const R_CONFIRM = {
     "Pun eticheta de reclamă a platformei și scriu unde am folosit AI pentru ceva ce pare real",
 };
 
-/* la: la ce fel de material se aplică; by: numarat (din text și din cifrele scrise), judecat (de Claude, cu citat),
+/* bad: numele lucrului când pică (la ce e de reparat, „Fapte, nu laude” s-ar citi pe dos); fix: ce face omul, cu vorbe
+   simple. La o regulă numărată care oprește publicarea, detaliul spune deja ce faci, cu cifrele și cuvintele din text,
+   deci fix nu se mai repetă acolo.
+   la: la ce fel de material se aplică; by: numarat (din text și din cifrele scrise), judecat (de Claude, cu citat),
    om (confirmă omul); stop: nu se publică așa; link și citit: pagina deschisă pentru o lege sau o regulă de platformă și
    ziua în care a fost citită. Legile și regulile platformelor se schimbă: după șase luni se citesc din nou. */
 const R_READ = "2026-12-22";
 const R_META = {
   r1: {
     name: "Se vede din prima ce vinzi",
+    bad: "Nu se vede din prima ce vinzi",
     la: R_ALL,
     by: "judecat",
     ev: "studiu",
@@ -47,6 +68,7 @@ const R_META = {
   },
   r2: {
     name: "Un singur lucru mare în imagine",
+    bad: "Sunt prea multe lucruri în imagine",
     la: [...R_IMG, "poza-produs"],
     by: "judecat",
     img: true,
@@ -58,6 +80,7 @@ const R_META = {
   },
   r3: {
     name: "Textul din imagine se citește pe telefon",
+    bad: "Textul din imagine e prea mic",
     la: R_IMG,
     by: "numarat",
     img: true,
@@ -68,6 +91,7 @@ const R_META = {
   },
   r4: {
     name: "Textul iese clar din fundal",
+    bad: "Textul se pierde în fundal",
     la: R_IMG,
     by: "numarat",
     img: true,
@@ -78,6 +102,7 @@ const R_META = {
   },
   r5: {
     name: "Pe imagine, o singură idee, în puține cuvinte",
+    bad: "Sunt prea multe cuvinte pe imagine",
     la: R_IMG,
     by: "numarat",
     img: true,
@@ -88,6 +113,7 @@ const R_META = {
   },
   r6: {
     name: "Textul nu acoperă produsul, fața sau zona butoanelor",
+    bad: "Textul stă peste produs, peste o față sau sub butoane",
     la: R_IMG,
     by: "judecat",
     img: true,
@@ -99,6 +125,7 @@ const R_META = {
   },
   r7: {
     name: "Poza principală e curată: produsul întreg, fără text",
+    bad: "Poza principală nu e curată",
     la: ["poza-produs"],
     by: "judecat",
     img: true,
@@ -112,6 +139,7 @@ const R_META = {
   },
   r8: {
     name: "Se vede produsul adevărat, clar",
+    bad: "Produsul nu se vede clar",
     la: [...R_IMG, "poza-produs", "pagina-produs"],
     by: "judecat",
     img: true,
@@ -123,6 +151,7 @@ const R_META = {
   },
   r9: {
     name: "Se înțelege cât de mare e produsul",
+    bad: "Nu se înțelege cât de mare e produsul",
     la: ["poza-produs", "pagina-produs"],
     by: "judecat",
     ev: "practică",
@@ -133,6 +162,7 @@ const R_META = {
   },
   r10: {
     name: "Produsul e arătat folosit",
+    bad: "Produsul nu e arătat folosit",
     la: [...R_IMG, "reclama-video"],
     by: "judecat",
     ev: "studiu",
@@ -143,6 +173,7 @@ const R_META = {
   },
   r11: {
     name: "Spune ce câștigă omul, concret",
+    bad: "Nu spune ce câștigă omul",
     la: R_WORDS,
     by: "judecat",
     ev: "studiu",
@@ -153,6 +184,7 @@ const R_META = {
   },
   r12: {
     name: "Fapte, nu laude",
+    bad: "Sunt prea multe laude",
     la: R_WORDS,
     by: "numarat",
     ev: "studiu",
@@ -162,6 +194,7 @@ const R_META = {
   },
   r13: {
     name: "O singură cerere, clară",
+    bad: "Cererea lipsește sau sunt mai multe",
     la: R_ADS,
     by: "numarat",
     ev: "studiu",
@@ -171,6 +204,7 @@ const R_META = {
   },
   r14: {
     name: "Ușor de citit",
+    bad: "E greu de citit",
     la: R_WORDS,
     by: "numarat",
     ev: "practică",
@@ -180,6 +214,7 @@ const R_META = {
   },
   r15: {
     name: "Emoția vine din produs",
+    bad: "Emoția nu vine din produs",
     la: R_WORDS,
     by: "judecat",
     ev: "studiu",
@@ -190,6 +225,7 @@ const R_META = {
   },
   r16: {
     name: "Produsul și folosul apar în prima jumătate",
+    bad: "Produsul și folosul apar prea târziu",
     la: ["reclama-video"],
     by: "judecat",
     ev: "studiu",
@@ -200,6 +236,7 @@ const R_META = {
   },
   r17: {
     name: "Primul ecran spune ce vinzi, pentru cine și are un singur buton principal",
+    bad: "Primul ecran nu lămurește ce vinzi și ce urmează",
     la: R_PAGES,
     by: "judecat",
     ev: "practică",
@@ -210,6 +247,7 @@ const R_META = {
   },
   r18: {
     name: "Descrierea are fapte, nu doar vorbe",
+    bad: "Descrierea are prea puține fapte",
     la: ["pagina-produs"],
     by: "numarat",
     ev: "studiu",
@@ -219,6 +257,7 @@ const R_META = {
   },
   r19: {
     name: "Prețul întreg, de la început",
+    bad: "Prețul nu e spus întreg",
     la: R_WORDS,
     by: "numarat",
     ev: "lege",
@@ -231,6 +270,7 @@ const R_META = {
   },
   r20: {
     name: "Prețul tăiat e adevărat",
+    bad: "Prețul tăiat nu se poate susține",
     la: R_WORDS,
     by: "numarat",
     ev: "lege",
@@ -243,6 +283,7 @@ const R_META = {
   },
   r21: {
     name: "Reducerea se înțelege și socoteala iese",
+    bad: "Reducerea nu iese la socoteală",
     la: R_WORDS,
     by: "numarat",
     ev: "practică",
@@ -252,6 +293,7 @@ const R_META = {
   },
   r22: {
     name: "Graba e adevărată",
+    bad: "Grăbești omul fără temei",
     la: R_WORDS,
     by: "numarat",
     ev: "lege",
@@ -264,6 +306,7 @@ const R_META = {
   },
   r23: {
     name: "Stocul mic e adevărat",
+    bad: "Stocul mic nu e confirmat",
     la: R_WORDS,
     by: "numarat",
     ev: "lege",
@@ -276,6 +319,7 @@ const R_META = {
   },
   r24: {
     name: "„Gratuit” fără ascunzișuri",
+    bad: "„Gratuit” ascunde o condiție",
     la: R_WORDS,
     by: "judecat",
     ev: "lege",
@@ -289,6 +333,7 @@ const R_META = {
   },
   r25: {
     name: "Rata stă lângă suma întreagă",
+    bad: "Rata apare fără suma întreagă",
     la: R_WORDS,
     by: "numarat",
     ev: "lege",
@@ -301,6 +346,7 @@ const R_META = {
   },
   r26: {
     name: "Abonamentul spune cât, cât de des și cum se oprește",
+    bad: "Abonamentul nu spune tot",
     la: R_WORDS,
     by: "numarat",
     ev: "lege",
@@ -313,6 +359,7 @@ const R_META = {
   },
   r27: {
     name: "Fiecare promisiune are dovadă",
+    bad: "Promiți fără dovadă",
     la: R_WORDS,
     by: "judecat",
     ev: "lege",
@@ -326,6 +373,7 @@ const R_META = {
   },
   r28: {
     name: "Fără promisiuni de sănătate nepermise",
+    bad: "O promisiune de sănătate care nu e voie",
     la: R_WORDS,
     by: "numarat",
     ev: "lege",
@@ -338,6 +386,7 @@ const R_META = {
   },
   r29: {
     name: "Recenziile sunt adevărate și spui cum le verifici",
+    bad: "Recenziile nu sunt confirmate",
     la: R_WORDS,
     by: "numarat",
     ev: "lege",
@@ -350,6 +399,7 @@ const R_META = {
   },
   r30: {
     name: "Frica vine cu o ieșire",
+    bad: "Frica nu are o ieșire",
     la: R_WORDS,
     by: "judecat",
     ev: "studiu",
@@ -360,6 +410,7 @@ const R_META = {
   },
   r31: {
     name: "Fără milă, vină sau rușine",
+    bad: "Cere cumpărătura din milă, vină sau rușine",
     la: R_WORDS,
     by: "judecat",
     ev: "lege",
@@ -373,6 +424,7 @@ const R_META = {
   },
   r32: {
     name: "Nu îi spui omului ceva despre el",
+    bad: "Îi spui omului ceva despre el",
     la: R_ADS,
     by: "numarat",
     ev: "regulă de platformă",
@@ -385,6 +437,7 @@ const R_META = {
   },
   r33: {
     name: "Fără butoane false și fără „înainte și după” la corp",
+    bad: "Are un buton fals sau un „înainte și după” la corp",
     la: R_ADS,
     by: "judecat",
     ev: "regulă de platformă",
@@ -398,6 +451,7 @@ const R_META = {
   },
   r34: {
     name: "Eticheta de reclamă și de AI",
+    bad: "Lipsește eticheta de reclamă sau de AI",
     la: [...R_ADS, "poza-produs"],
     by: "om",
     ev: "lege",
@@ -409,6 +463,7 @@ const R_META = {
   },
   r35: {
     name: "Se vede cine vinde",
+    bad: "Nu se vede cine vinde",
     la: R_PAGES,
     by: "numarat",
     ev: "lege",
@@ -421,6 +476,7 @@ const R_META = {
   },
   r36: {
     name: "Livrarea și returul, pe scurt, lângă preț",
+    bad: "Livrarea sau returul nu sunt scrise",
     la: ["pagina-produs"],
     by: "numarat",
     ev: "lege",
@@ -433,6 +489,7 @@ const R_META = {
   },
   r37: {
     name: "Drepturile din lege nu sunt cadouri",
+    bad: "Un drept din lege e dat drept cadou",
     la: R_WORDS,
     by: "judecat",
     ev: "lege",
@@ -446,6 +503,7 @@ const R_META = {
   },
   r38: {
     name: "Ai acord pentru oameni, muzică și poze străine",
+    bad: "Nu e confirmat acordul pentru oameni, muzică sau poze",
     la: R_ALL.filter((k) => k !== "reclama-text"),
     by: "om",
     ev: "lege",
@@ -457,6 +515,7 @@ const R_META = {
   },
   r39: {
     name: "Reclama și pagina spun același lucru",
+    bad: "Nu e confirmat că pagina arată același lucru",
     la: R_ADS,
     by: "om",
     ev: "regulă de platformă",
@@ -468,6 +527,7 @@ const R_META = {
   },
   r40: {
     name: "„Eco” doar cu un fapt dovedit",
+    bad: "Lauda despre mediu nu are un fapt lângă ea",
     la: R_WORDS,
     by: "numarat",
     ev: "lege",
@@ -480,6 +540,7 @@ const R_META = {
   },
   r41: {
     name: "Produsul are voie pe platformă",
+    bad: "Produsul poate fi interzis pe platformă",
     la: R_ADS,
     by: "judecat",
     ev: "regulă de platformă",
@@ -493,6 +554,7 @@ const R_META = {
   },
   r42: {
     name: "Scris normal, fără strigăte",
+    bad: "Textul strigă",
     la: [...R_ADS, "pagina-produs"],
     by: "numarat",
     ev: "regulă de platformă",
@@ -504,6 +566,7 @@ const R_META = {
   },
   r43: {
     name: "Pagina are ce cere legea în România",
+    bad: "Paginii îi lipsește ceva cerut de lege",
     la: R_PAGES,
     by: "numarat",
     ev: "lege",
@@ -515,6 +578,7 @@ const R_META = {
   },
   r44: {
     name: "Se înțelege și fără sunet",
+    bad: "Fără sunet nu se înțelege",
     la: ["reclama-video"],
     by: "judecat",
     ev: "studiu",
@@ -525,6 +589,7 @@ const R_META = {
   },
   r45: {
     name: "Fără like sau comentariu la schimb",
+    bad: "Cere like sau comentariu la schimb",
     la: R_ADS,
     by: "numarat",
     ev: "regulă de platformă",
@@ -537,6 +602,7 @@ const R_META = {
   },
   r46: {
     name: "Nota stă lângă numărul de recenzii",
+    bad: "Nota nu spune din câte recenzii vine",
     la: R_WORDS,
     by: "numarat",
     ev: "studiu",
@@ -567,8 +633,8 @@ const moneyNum = (s) => {
     .replace(/[^\d.,]/g, "")
     .replace(/[.,]$/, "");
   if (!t) return null;
-  /* „1.299,90” și „1299.90”: ultimul semn urmat de exact două cifre desparte banii */
-  const m = /^(.*)[.,](\d{2})$/.exec(t);
+  /* „1.299,90”, „1299.90” și „119,9”: ultimul semn urmat de una sau două cifre desparte banii */
+  const m = /^(.*)[.,](\d{1,2})$/.exec(t);
   const v = m ? Number(m[1].replace(/[.,]/g, "") + "." + m[2]) : Number(t.replace(/[.,]/g, ""));
   return Number.isFinite(v) ? v : null;
 };
@@ -579,6 +645,25 @@ const percentIn = (t) =>
   [...String(t || "").matchAll(/(\d{1,3}(?:[.,]\d+)?)\s*(?:%|la suta)/gi)]
     .map((m) => Number(m[1].replace(",", ".")))
     .filter((v) => v > 0 && v <= 100);
+/* Reducerea, recunoscută după felul în care se scrie. „În loc de zahăr” sau „reducerea zgomotului” nu sunt reduceri. */
+const R_CUT = new RegExp(
+  [
+    "in loc de\\s+\\d",
+    "pret(?:ul|uri|urile)? (?:vechi|redus|reduse|special|speciale|promotional|promotionale)",
+    "redus(?:a|e)? (?:de la|cu|la)\\s+\\d",
+    "\\breducer(?:e|ea|i|ile|ii)\\b(?! (?:activa )?(?:a |al |de )?(?:zgomot|consum|risc|stres|obose|vibrat|pierder|frecar|emisi|greut|durer|ridur|inflam))",
+    "\\b(?:discount|scont|promotie|promotii|promotia|black friday|lichidare|soldare|solduri|sale)\\b",
+    "(?<!\\d\\s?)-\\s?\\d{1,2}\\s?%",
+    "\\d{1,2}\\s?% (?:reducere|mai ieftin|discount|off)",
+  ].join("|"),
+);
+/* doar procentele reducerii: „100% bumbac” nu e una */
+const cutPercents = (t) =>
+  [
+    ...t.matchAll(
+      /(?<!\d\s?)-\s?(\d{1,2}(?:[.,]\d+)?)\s?%|\b(\d{1,2}(?:[.,]\d+)?)\s?% (?:reducere|mai ieftin|discount|off|economie)|\b(?:reducer[a-z]*|discount|scont|redus[ae]?|economisesti|economie|mai ieftin[ae]?)\b[^.\n%]{0,20}?\b(\d{1,2}(?:[.,]\d+)?)\s?%/g,
+    ),
+  ].map((m) => Number((m[1] || m[2] || m[3]).replace(",", ".")));
 const R_MONTHS =
   "ian(?:uarie)?|feb(?:ruarie)?|mart(?:ie)?|apr(?:ilie)?|mai|iun(?:ie)?|iul(?:ie)?|aug(?:ust)?|sept?(?:embrie)?|oct(?:ombrie)?|noi?(?:embrie)?|dec(?:embrie)?";
 const R_DATE = new RegExp(
@@ -592,42 +677,74 @@ const lei = (v) =>
 const R_PRAISE =
   "premium|superior(?:a|i)?|exceptional(?:a|i|e)?|excelent(?:a|i|e)?|incredibil(?:a|i|e)?|uimitor(?:oare|i)?|minunat(?:a|i|e)?|magic(?:a|i|e)?|superb(?:a|i|e)?|senzational(?:a|i|e)?|revolutionar(?:a|i|e)?|fabulos(?:oasa|i)?|spectaculos(?:oasa|i)?|de vis|de top|de lux|de neratat|de exceptie|inegalabil(?:a|i|e)?|extraordinar(?:a|i|e)?|fantastic(?:a|i|e)?|perfect(?:a|i|e)?|ideal(?:a|i|e)?|de inalta calitate|de cea mai buna calitate|calitate superioara|must have|wow";
 const R_PROOF =
-  "cel mai [a-z]+|cea mai [a-z]+|cei mai [a-z]+|cele mai [a-z]+|nr\\.? ?1|numarul 1|numarul unu|lider(?:ul|ii)?|singurul din|unicul|garantat(?:a|e)?|100 ?%|testat(?:a|e)? (?:clinic|dermatologic|in laborator)|dovedit(?:a|e)?|recomandat(?:a|e)? de (?:medici|specialisti|experti|doctori)|certificat(?:a|e)?|ecologic(?:a|e)?|sustenabil(?:a|e)?|prietenos cu mediul|biodegradabil(?:a|e)?|natural(?:a|e)? 100";
+  "cel mai (?!des |mult |putin |tarziu |devreme |mic pret)[a-z]+|cea mai [a-z]+|cei mai [a-z]+|cele mai [a-z]+|nr\\.? ?1|numarul 1|numarul unu|lider(?:ul|ii)?|singurul din|unicul|garantat(?:a|e)?|100 ?%|testat(?:a|e)? (?:clinic|dermatologic|in laborator)|dovedit(?:a|e)?|recomandat(?:a|e)? de (?:medici|specialisti|experti|doctori)|certificat(?:a|e)?|ecologic(?:a|e)?|sustenabil(?:a|e)?|prietenos cu mediul|biodegradabil(?:a|e)?|natural(?:a|e)? 100";
 const R_HEALTH =
-  "vindec[a-z]*|trateaz[a-z]* (?:[a-z]+ ){0,3}(?:bol|durer|infect|racel|grip|alerg|acnee|eczem|psoriaz|diabet|cancer|reumat|artr|migren|insomn|anxiet|depres|tensiun|gastrit|reflux|hemoroiz|varic|celulit|ridur|cader|ficat|inim|stomac|spate|genunch|obosea|stres|orice)[a-z]*|tratament (?:pentru|impotriva) (?!par|piele|lemn|suprafete)|elimina (?:toxinele|grasimea|celulita|durerea|depresia|anxietatea)|detoxific[a-z]*|slabesti|slabeste|slabit (?:rapid|usor)|topeste grasimea|arde grasimea|fara efecte adverse|fara efecte secundare|anti ?cancer|inlocuieste (?:medicamentele|tratamentul)|leac(?:ul)?|miraculos(?:oasa)?|intinereste|opreste caderea parului|creste imunitatea|intareste imunitatea|scade (?:tensiunea|glicemia|colesterolul)|regleaza (?:tensiunea|glicemia|hormonii)";
+  "vindec[a-z]*|trateaz[a-z]* (?:[a-z]+ ){0,3}(?:bol|durer|infect|racel|grip|alerg|acnee|eczem|psoriaz|diabet|cancer|reumat|artr|migren|insomn|anxiet|depres|tensiun|gastrit|reflux|hemoroiz|varic|celulit|ridur|ciuperc|micoz|arsur|sforait|constipat|colit|prostat|menopauz|tuse|sinuzit|cader|ficat|inim|stomac|spate|genunch|obosea|stres|orice)[a-z]*|tratament (?:pentru|impotriva) (?!par|piele|lemn|metal|suprafete|parchet|textile)|elimina (?:toxinele|grasimea|celulita|durerea|depresia|anxietatea)|detoxific[a-z]*|slabesti|(?<!nu )(?<!se )slabeste|slabit (?:rapid|usor)|topeste grasimea|arde grasimea|fara efecte adverse|fara efecte secundare|anti ?cancer|inlocuieste (?:medicamentele|tratamentul)|leac(?:ul)?|miraculos(?:oasa)?|intinereste|opreste caderea parului|creste imunitatea|intareste imunitatea|scade (?:tensiunea|glicemia|colesterolul)|regleaza (?:tensiunea|glicemia|hormonii)";
 /* laude despre mediu; „durabil” și „verde” singure înseamnă de obicei altceva (rezistent, culoarea) */
 const R_ECO =
   "eco|ecologic(?:a|e|i)?|sustenabil(?:a|e|i)?|prieten(?:os|oasa|oase|osi) cu (?:mediul|natura|planeta)|bun(?:a|e|i)? pentru (?:mediu|natura|planeta)|protejeaza (?:mediul|natura|planeta)|salve(?:zi|aza) planeta|durabil(?:a|e|i)? pentru mediu|(?:produs|ambalaj|energie|alegere|optiune) verde|biodegradabil(?:a|e|i)?|compostabil(?:a|e|i)?|zero waste|zero deseuri|fara plastic";
 const R_CO2 =
   "neutr(?:u|a|e|i) (?:din punct de vedere (?:climatic|al emisiilor)|climatic|co2|in carbon)|carbon neutr(?:u|al|a)|zero emisii|fara emisii|emisii zero|compensam emisiile|emisii compensate";
-const R_HURRY =
-  "doar azi|doar astazi|numai azi|numai astazi|doar acum|doar maine|doar in weekend|ultima zi|ultimele zile|ultimele ore|ultima sansa|expira(?! la \\d+ (?:de )?(?:zile|luni|ani))|se termina|se incheie|nu mai prinzi|grabeste te|grabiti va|nu rata|profita acum|oferta limitata|timp limitat|perioada limitata|inainte sa fie prea tarziu|cat mai e timp|valabil doar|valabila doar|pana epuizam|contratimp";
+/* lucrul care se termină: oferta, nu cureaua și nici laptele */
+const R_DEAL =
+  "(?:oferta|oferte|ofertele|reducerea|reducerile|promotia|promotiile|campania|codul|cuponul|voucherul|pretul)(?: [a-z0-9%]+){0,4}";
+const R_WHEN =
+  "(?:azi|astazi|maine|curand|in curand|luni|marti|miercuri|joi|vineri|sambata|duminica|la miezul|pe \\d+|in \\d+|\\d+)";
+const R_HURRY = `(?:doar|numai) (?:azi|astazi|maine)|doar acum(?! (?:ai|am|are|avem|aveti|poti|puteti|stii|vezi|e|este|sunt))|(?:doar|numai) (?:in )?(?:weekend(?:ul)?|saptamana asta|aceasta saptamana|luna asta)|doar in (?:weekend(?:ul)?|aceasta saptamana|saptamana asta|perioada)|(?:doar|numai) (?:pentru )?(?:\\d+ )(?:de )?(?:ore|zile|minute)|(?:doar|numai) pana (?:la|in|pe|duminica|luni|marti|miercuri|joi|vineri|sambata|maine)|oferta (?:de|pentru) o zi|ultima zi(?! de (?:scoala|munca|vacanta|concediu|gradinita))|ultimele zile(?! de (?:vara|iarna|toamna|primavara|vacanta|concediu))|ultimele ore|ultima sansa|${R_DEAL} expira|expira ${R_WHEN}|${R_DEAL} se (?:termina|incheie)|se (?:termina|incheie) ${R_WHEN}|nu mai prinzi (?:oferta|pretul|reducerea)|grabeste te|grabiti va|nu rata (?:oferta|ocazia|sansa|reducerea|reducerile|promotia|pretul)|nu rata(?= $)|profita acum|oferta limitata|timp limitat|perioada limitata|inainte sa fie prea tarziu|cat mai e timp|valabil(?:a)? doar (?:${R_WHEN}|pana|pentru \\d+|in weekend|in perioada)|pana epuizam|contra (?:timp|cronometru)`;
+/* „în limita stocului disponibil” e formula obișnuită din orice ofertă, nu o presiune */
 const R_STOCK =
-  "ultimele (?:\\d+ )?(?:bucati|produse|perechi|locuri|piese)|ultima (?:bucata|pereche)|stoc(?:ul)? (?:e |este )?(?:limitat|redus|mic)|stoc aproape epuizat|in limita stocului|mai (?:sunt|avem|ai|raman|au ramas)(?: doar| numai)? \\d+|au ramas(?: doar| numai)? \\d+|cateva bucati|editie limitata|serie limitata|putine bucati|se epuizeaza";
+  "ultimele (?:\\d+ )?(?:bucati|produse|perechi|locuri|piese)|ultima (?:bucata|pereche)|stoc(?:ul)? (?:e |este )?(?:limitat|redus|mic)|stoc aproape epuizat|mai (?:sunt|avem|ai|raman|au ramas)(?: doar| numai)? \\d+(?!\\d| (?:de )?(?:zile|ore|minute|saptamani|luni|ani))|au ramas(?: doar| numai)? \\d+|(?:doar|numai|mai sunt|mai avem|au ramas)(?: doar| numai)? cateva bucati|editie limitata|serie limitata|putine bucati|(?:stocul|stocurile|marimile|bucatile) se epuizeaza|se epuizeaza stocul";
 const R_PERSON =
-  "(?:gras[a-z]*|supraponderal[a-z]*|obez[a-z]*|burta|celulita|vergeturi|riduri|ridat[a-z]*|acnee|cosuri|chel[a-z]*|cheli[a-z]*|diabet[a-z]*|cancer|depresi[a-z]*|anxietate|anxios[a-z]*|datorii|dator[a-z]*|faliment|sarac[a-z]*|singur[a-z]*|divortat[a-z]*|batran[a-z]*|bolnav[a-z]*|impotent[a-z]*|hemoroizi|insarcinat[a-z]*|somer[a-z]*|alcoolic[a-z]*|dependent[a-z]*|handicap[a-z]*)";
+  "(?:gras|grasa|grasi|grase|grasut[a-z]*|supraponderal[a-z]*|obez[a-z]*|burta|celulita|vergeturi|riduri|ridat[a-z]*|acnee[a-z]*|cosuri(?! (?:de|pentru|cu) )|chel|cheli|chelie|diabet[a-z]*|cancer[a-z]*|depresi[a-z]*|anxietate[a-z]*|anxios[a-z]*|datorii[a-z]*|dator|datoare|faliment[a-z]*|sarac[a-z]*|singur|singura(?! care)|divortat[a-z]*|batran[a-z]*|bolnav[a-z]*|impotent[a-z]*|hemoroizi[a-z]*|insarcinat[a-z]*|somer[a-z]*|alcoolic[a-z]*|dependent[a-z]*|handicap[a-z]*)(?![a-z])";
 /* întrebări despre durerile sau bolile celui care citește: „te doare spatele?”, „ai dureri de genunchi?” */
 const R_PAIN =
   "te (?:mai |tot )?(?:doare|dor|chinuie|ustura)(?! (?:sa|cand|ca|daca|inima cand)\\b) [a-z]+|(?:ai|aveti|suferi de|suferiti de|scapi de|scapa de|te lupti cu)\\s+(?:mereu |des |deseori |frecvent |inca |si tu )?(?:dureri|migrene|insomni[a-z]*|alergi[a-z]*|reflux|varice|astm|hipertensiune|tensiune mare|reumatism|artroza|artrita|hernie|constipatie|balonare|psoriazis|eczem[a-z]*|colesterol|glicemie)";
 const R_ASK = {
   cumpără:
-    "vino (?:la|in|pe la)|treci pe la|te asteptam (?:la|in)|comanda(?:ti)?(?: acum| azi| si tu| de pe| pe| la| online| aici)?|cumpara(?:ti)?|adauga in cos|ia(?: |-)?(?:ti|l|o|le)|pune in cos|da comanda",
+    "comanda(?:ti)?(?: acum| azi| si tu| de pe| pe| la| online| aici)?|cumpara(?:ti)?|adauga in cos|ia(?: |-)?(?:ti|l|o|le)|pune(?: l| o| le)? in cos|da comanda",
   "intră pe site":
-    "intra(?:ti)? (?:acum )?(?:aici|pe (?!orice|toat|mana|usa|geam|raft|pat|cap)[a-z0-9]+|in (?:magazin|aplicati|site|pagin|shop)[a-z]*)|vezi (?:ofert|produs|pagin|detali|aici|colecti|culoril|marimil|modelel|pretul|preturil|toate|cum )[a-z]*|(?:vezi|alege|gasesti) (?:[a-z]+ ){0,3}pe site|click(?: aici| pe)?|da click|acceseaza|afla mai mult|descopera (?:colectia|oferta|produsul)|link(?:ul)? in bio",
+    "intra(?:ti)? (?:acum )?(?:aici|pe (?!orice|toat|mana|usa|geam|raft|pat|cap)[a-z0-9]+|in (?:magazin|aplicati|site|pagin|shop)[a-z]*)|vezi (?:ofert|produs|pagin|detali|aici|colecti|culoril|marimil|modelel|pretul|preturil|toate|cum )[a-z]*|(?:vezi|vedeti|alege|alegeti|gasesti)(?: [a-z0-9]+){0,4} pe (?:site|pagina noastra)|click(?: aici| pe)?|da click|acceseaza|afla mai multe?|descopera (?:colectia|oferta|produsul)|link(?:ul)? in bio",
   "scrie sau sună":
-    "suna(?:ti)?(?: ne| acum| la)|scrie ne|scrieti ne|trimite (?:mesaj|ne)|lasa (?:ne )?(?:un )?mesaj|programeaza(?:ti)?(?: te| va| o [a-z]+)?|rezerva(?:ti)?|inscrie te|inscrieti va|cere (?:o )?oferta",
+    "suna(?:ti)?(?: ne| acum| la)|scrie ne|scrieti ne|trimite (?:mesaj|ne)|lasa (?:ne )?(?:un )?mesaj|programeaza(?:ti)?(?: te| va| o [a-z]+)?|rezerva(?:ti)?|cere (?:o )?oferta",
+  "vino în magazin": "vino|veniti (?:la|in|sa)|treci pe la",
+  "înscrie-te sau descarcă": "inscrie te|inscrieti va|descarca(?:ti)?",
   urmărește: "urmareste ne|da follow|follow|aboneaza te|abonati va",
   "distribuie sau comentează":
-    "distribui[a-z]*|da share|share|comenteaza|lasa un comentariu|scrie in comentarii|da like|like si|eticheteaza|da mai departe",
+    "distribui[a-z]*|da share|share|comenteaza|lasa (?:ne )?un comentariu|scrie(?: [a-z0-9]+){0,4} in comentarii|da like|like si|eticheteaza|da mai departe",
 };
+/* unde se cumpără: „intră pe site și comandă” e o singură cerere, cu locul ei */
+const R_WHERE = ["intră pe site", "scrie sau sună", "vino în magazin"];
+/* spune unde, fără să ceară: ajunge când nu e nicio cerere pe față */
+const R_HINT = "te asteptam|va asteptam|ne gasesti|(?:il|o|le) gasesti|comenzi (?:la|pe|prin)";
 const foldKeep = (s) =>
   String(s || "")
     .toLowerCase()
     .normalize("NFD")
-    .replace(/\p{M}/gu, "");
+    .replace(/\p{M}/gu, "")
+    /* „−40%” și „–40%” scrise cu minusul adevărat sau cu linie de dialog */
+    .replace(/[\u2010-\u2015\u2212]/g, "-");
 const rFind = (flat, list) => [
   ...new Set([...flat.matchAll(new RegExp(` (${list})(?= )`, "g"))].map((m) => m[1].trim())),
 ];
+/* textul turtit: litere mici, fără diacritice și fără semne; punctul rămâne doar în numere, ca „certificat.” să se vadă */
+const adFlat = (t) =>
+  ` ${foldKeep(t)
+    .replace(/[^a-z0-9%.]+/g, " ")
+    .replace(/\.(?!\d)/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()} `;
+
+/* cuvintele găsite în textul turtit, arătate cum le-a scris omul, cu diacritice */
+function adSaid(text, hit) {
+  const t = String(text ?? ""),
+    W = [...t.matchAll(/[\p{L}\p{M}\p{N}%]+(?:\.(?=\p{N})[\p{L}\p{M}\p{N}%]+)*/gu)],
+    F = W.map((m) => foldKeep(m[0])),
+    H = hit.split(/[^a-z0-9%.]+/).filter(Boolean),
+    i = H.length ? F.findIndex((_, k) => H.every((h, j) => F[k + j] === h)) : -1;
+  if (i < 0) return hit;
+  const end = W[i + H.length - 1];
+  return t.slice(W[i].index, end.index + end[0].length).replace(/\s+/g, " ");
+}
 
 /* ---------- contrastul dintre două culori (WCAG) ---------- */
 const lumOf = (hex) => {
@@ -645,17 +762,23 @@ const contrastOf = (a, b) => {
   return x == null || y == null ? null : (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
 };
 
+/* La fiecare punct, splitLine se uită înapoi prin tot rândul. O pagină lipită fără rânduri ar bloca telefonul, deci pe cele
+   uriașe le tai întâi, la un capăt de propoziție. */
+const adRows = (l) =>
+  l.length < 2000 ? [l] : l.match(/[^]{1,1500}(?:[.!?…]\s+|$)|[^]{1,1500}/g).map((x) => x.trim());
 /* propozițiile unui text de reclamă sau de pagină: rândurile și semnele de final */
 const adSents = (t) =>
   String(t || "")
     .replace(/\r\n?/g, "\n")
     .split("\n")
-    .flatMap((l) => (l.trim() ? splitLine(l.trim()) : []))
+    .flatMap((l) => (l.trim() ? adRows(l.trim()).flatMap(splitLine) : []))
     .map((s) => s.trim())
     .filter((s) => /[\p{L}\p{N}]/u.test(s));
 
 /* o: {kind, what, head, text, price:{now,old,min30,ship,end}, confirm:{…}, proof, platforms:[…]}
-   look: ce a citit Claude din imagine: [{t, h, fg, bg, main}] (h = înălțimea literei mici, în % din lățimea imaginii) */
+   look: ce a citit Claude din imagini: [{i, t, h, fg, bg, main}] (i = a câta imagine; h = înălțimea literei mici, în %
+   din lățimea imaginii). Două feluri de reguli nu sunt nici trecute, nici picate: un: true, când nu s-a putut verifica, și
+   asks: căsuța, când răspunsul îl știe doar omul și n-a confirmat încă. */
 function checkAd(o, look) {
   const kind = o.kind,
     applies = R_FOR(kind),
@@ -670,11 +793,7 @@ function checkAd(o, look) {
   const S = adSents(own),
     W = S.map((s) => words(s).length),
     total = W.reduce((a, b) => a + b, 0);
-  const flat = ` ${foldKeep(full)
-    .replace(/[^a-z0-9%.]+/g, " ")
-    .replace(/\.(?!\d)/g, " ")
-    .replace(/\s+/g, " ")
-    .trim()} `;
+  const flat = adFlat(full);
   const fold = foldKeep(full);
   const res = [];
   const rule = (id, ok, detail, x) => {
@@ -683,7 +802,8 @@ function checkAd(o, look) {
   const na = (id, why) => rule(id, true, "nu se aplică: " + why, { na: true });
   /* ce știe doar omul: nici trecut, nici picat, până nu bifează (key = căsuța din R_CONFIRM) */
   const ask = (id, key, detail) => rule(id, false, detail, { asks: key, stop: false });
-  const q = (list) => list.map((x) => `„${x}”`).join(", ");
+  const unread = (id, why) => rule(id, false, why, { un: true, stop: false });
+  const q = (list) => list.map((x) => `„${adSaid(full, x)}”`).join(", ");
   const money = moneyIn(fold),
     pcts = percentIn(fold);
 
@@ -692,10 +812,23 @@ function checkAd(o, look) {
     if (!onImage.length)
       for (const k of ["r3", "r4", "r5"]) na(k, "imaginea nu are text pus peste ea");
     else {
+      const pics = [...new Set(onImage.map((x) => x.i || 1))],
+        inPic = (list, i) => list.filter((x) => (x.i || 1) === i),
+        which = (i) => (pics.length > 1 ? `imaginea ${i}: ` : "");
       const H = onImage.filter((x) => fnum(x.h) > 0),
         small = H.filter((x) => fnum(x.h) < 2.2),
-        mainT = H.filter((x) => x.main).sort((a, b) => fnum(b.h) - fnum(a.h))[0];
-      if (!H.length) na("r3", "Claude n-a putut măsura literele");
+        /* fiecare imagine are mesajul ei principal; îl judec pe cel mai mic dintre ele */
+        mainT = pics
+          .map(
+            (i) =>
+              inPic(
+                H.filter((x) => x.main),
+                i,
+              ).sort((a, b) => fnum(b.h) - fnum(a.h))[0],
+          )
+          .filter(Boolean)
+          .sort((a, b) => fnum(a.h) - fnum(b.h))[0];
+      if (!H.length) unread("r3", "Claude n-a putut măsura literele");
       else
         rule(
           "r3",
@@ -716,7 +849,7 @@ function checkAd(o, look) {
         .map((x) => ({ t: x.t, c: contrastOf(x.fg, x.bg), need: fnum(x.h) >= 6 ? 3 : 4.5 }))
         .filter((x) => x.c != null);
       const weak = K.filter((x) => x.c < x.need);
-      if (!K.length) na("r4", "Claude n-a putut citi culorile");
+      if (!K.length) unread("r4", "Claude n-a putut citi culorile");
       else
         rule(
           "r4",
@@ -729,11 +862,20 @@ function checkAd(o, look) {
             : `cel mai slab contrast: ${n2(Math.min(...K.map((x) => x.c)))} la 1`,
           { approx: true },
         );
-      const w = words(onImage.map((x) => x.t).join(" ")).length;
+      const [w, at] = pics
+        .map((i) => [
+          words(
+            inPic(onImage, i)
+              .map((x) => x.t)
+              .join(" "),
+          ).length,
+          i,
+        ])
+        .sort((a, b) => b[0] - a[0])[0];
       rule(
         "r5",
         w <= 12,
-        `${w} ${de(w)}cuvinte pe imagine${w > 12 ? "; păstrează ideea principală și mută restul în text" : ""}`,
+        `${which(at)}${w === 1 ? "un cuvânt" : `${w} ${de(w)}cuvinte`} pe imagine${w > 12 ? "; păstrează ideea principală și mută restul în text" : ""}`,
       );
     }
   }
@@ -748,17 +890,22 @@ function checkAd(o, look) {
       ? `${praise.length} ${praise.length === 1 ? "laudă" : "laude"}: ${q([...new Set(praise)].slice(0, 6))}`
       : "nicio laudă goală",
   );
-  const asks = Object.entries(R_ASK)
-    .map(([k, list]) => [k, rFind(flat, list)])
-    .filter(([, f]) => f.length);
+  const found = Object.entries(R_ASK)
+      .map(([k, list]) => [k, rFind(flat, list)])
+      .filter(([, f]) => f.length),
+    place = found.find(([k]) => R_WHERE.includes(k)),
+    asks = place ? found.filter(([k]) => k !== "cumpără") : found,
+    hint = rFind(flat, R_HINT);
   rule(
     "r13",
-    asks.length === 1,
-    asks.length
-      ? asks.length === 1
-        ? `ceri un singur lucru: ${asks[0][0]}`
-        : `ceri ${asks.length} lucruri diferite: ${asks.map(([k, f]) => `${k} (${q(f.slice(0, 1))})`).join(", ")}`
-      : "nu ceri nimic: spune ce face omul acum și unde",
+    asks.length === 1 || (!asks.length && hint.length > 0),
+    asks.length > 1
+      ? `ceri ${asks.length} lucruri diferite: ${asks.map(([k, f]) => `${k} (${q(f.slice(0, 1))})`).join(", ")}`
+      : asks.length
+        ? `ceri un singur lucru: ${asks.length < found.length ? `cumpără (${asks[0][0]})` : asks[0][0]}`
+        : hint.length
+          ? `spui unde: ${q(hint.slice(0, 1))}`
+          : "nu ceri nimic: spune ce face omul acum și unde",
   );
   if (total < 8) na("r14", "textul e prea scurt");
   else {
@@ -796,10 +943,12 @@ function checkAd(o, look) {
     "pret(?:ul)? (?:in|pe|prin) (?:privat|pv|mesaj|dm|inbox)|detalii (?:si pret(?:ul)? )?in (?:privat|dm|mesaj|inbox)|pret(?:ul)? la cerere|cere pretul|scrie ne pentru pret",
   );
   const shipTalk =
-    /(livr(?:are|am|ez|eaza|at)|transport|curier|ridic(?:are|i|ati)|easybox|locker)/.test(fold);
-  /* la servicii, cursuri, cazare și mâncare la fața locului nu e nimic de livrat */
+    /(livr(?:are|ari|am|ez|eaza|at)|transport|curier|ridic(?:are|i|ati)|colet|easybox|locker)/.test(
+      fold,
+    );
+  /* la servicii, cursuri, cazare și la ce se ia din magazin nu e nimic de livrat */
   const service =
-    /(curs(?:ul|uri)?\b|sedint|programar|programeaza|consultat|consultant|servici|service|repar|schimbam|cazare|camera|camere|pe noapte|bilet|inchiri|manoper|abonament|antrenament|spectacol|atelier de|rezerv)/.test(
+    /(curs(?:ul|uri)?\b|sedint|programar|programeaza|consultat|consultant|servici|service|repar|schimbam|cazare|camera|camere|pe noapte|bilet|inchiri|manoper|abonament|antrenament|spectacol|atelier de|rezerv|salon|in magazin|la magazin|te asteptam|ne gasesti)/.test(
       foldKeep([o.what, full].join(" ")),
     );
   const shipFree =
@@ -816,7 +965,7 @@ function checkAd(o, look) {
       "r19",
       has && ship,
       !has
-        ? "nu găsesc niciun preț în lei"
+        ? "nu găsesc niciun preț în lei: scrie-l întreg, cu taxe"
         : ship
           ? "prețul și livrarea sunt scrise"
           : "scrie cât costă livrarea, lângă preț",
@@ -826,14 +975,14 @@ function checkAd(o, look) {
     rule("r19", true, `prețul e scris${shipTalk ? ", iar livrarea e pomenită" : ""}`);
   /* într-o reclamă scurtă livrarea poate sta pe pagină: e un sfat, nu o oprire */
   else
-    rule("r19", false, "ai scris prețul; dacă trimiți produsul, spune și cât costă livrarea", {
-      stop: false,
-    });
-
-  const cutTalk =
-    /(in loc de \d|pret(?:ul)? vechi|redus de la|\breducer(?:e|i|ile)\b(?! (?:a|de) (?:zgomot|risc|stres|obosea|consum|vibrat|greutat))|\breducerea (?:pretului|de pret|de \d)|promotie|-\s?\d{1,2}\s?%|\d{1,2}\s?% (?:reducere|mai ieftin)|black friday|lichidare|soldare|solduri)/.test(
-      fold,
+    rule(
+      "r19",
+      false,
+      "ai scris prețul; spune și cât costă livrarea. Dacă nu trimiți nimic, scrie unde se ia produsul",
+      { stop: false },
     );
+
+  const cutTalk = R_CUT.test(fold);
   if (price.old == null) {
     const N = "(\\d[\\d.,]*)\\s*(?:de\\s+)?(?:lei|ron)?",
       m =
@@ -853,7 +1002,7 @@ function checkAd(o, look) {
       rule(
         "r20",
         false,
-        "spui că e reducere; scrie în formular prețul tăiat și cel mai mic preț din ultimele 30 de zile dinaintea ei",
+        "spui că e reducere; scrie în formular prețul tăiat și cel mai mic preț din ultimele 30 de zile dinaintea ei. Dacă nu-l știi, scoate reducerea",
         { stop: false },
       );
     else if (price.min30 == null && !C.pret)
@@ -872,7 +1021,7 @@ function checkAd(o, look) {
       rule(
         "r20",
         false,
-        `prețul de acum (${lei(price.now)}) nu e mai mic decât cel tăiat (${lei(price.old)})`,
+        `prețul de acum (${lei(price.now)}) nu e mai mic decât cel tăiat (${lei(price.old)}): scoate prețul tăiat`,
       );
     else
       rule(
@@ -883,12 +1032,15 @@ function checkAd(o, look) {
     const base =
       price.min30 != null && price.old != null ? Math.min(price.min30, price.old) : price.old;
     const real = base && price.now != null ? (1 - price.now / base) * 100 : null;
-    const said = pcts.length ? Math.max(...pcts) : null;
+    const cuts = cutPercents(fold),
+      said = cuts.length ? Math.max(...cuts) : null;
     if (said != null && real != null && said > real + 0.5)
       rule(
         "r21",
         false,
-        `scrii −${n2(said)}%, dar reducerea adevărată e ${n2(Math.round(real * 10) / 10)}%`,
+        real >= 1
+          ? `scrii −${n2(said)}%, dar reducerea adevărată e ${n2(Math.round(real * 10) / 10)}%: scrie cel mult −${Math.floor(real)}%`
+          : `scrii −${n2(said)}%, dar prețul nu e mai mic decât cel dinainte: scoate procentul`,
         { stop: true },
       );
     else if (/pana la\s*-?\s*\d{1,2}\s?%/.test(fold))
@@ -914,9 +1066,18 @@ function checkAd(o, look) {
   else {
     const dated = R_DATE.test(fold) || String(P.end || "").trim(),
       said = q(hurry.slice(0, 3));
-    if (!dated) rule("r22", false, `${said}: scrie data și ora la care se termină`);
+    if (!dated)
+      rule(
+        "r22",
+        false,
+        `${said}: scrie ziua și ora la care se termină, dacă chiar se termină atunci. Altfel, scoate graba`,
+      );
     else if (!C.termen)
-      ask("r22", "termen", `${said}: confirmă în formular că oferta chiar se termină atunci`);
+      ask(
+        "r22",
+        "termen",
+        `${said}: confirmă în formular că oferta chiar se termină atunci. Altfel, scoate graba`,
+      );
     else rule("r22", true, `${said}: are dată și ai confirmat că e adevărat`);
   }
   const stock = rFind(flat, R_STOCK);
@@ -925,9 +1086,14 @@ function checkAd(o, look) {
     const counted =
         stock.some((s) => /\d/.test(s)) || /(serie|editie) (?:limitata )?(?:de|la) \d+/.test(fold),
       said = q(stock.slice(0, 3));
-    if (!counted) rule("r23", false, `${said}: scrie câte bucăți sunt`);
+    if (!counted)
+      rule("r23", false, `${said}: scrie câte bucăți sunt cu adevărat. Altfel, scoate propoziția`);
     else if (!C.stoc)
-      ask("r23", "stoc", `${said}: confirmă în formular că numărul e cel din stocul de azi`);
+      ask(
+        "r23",
+        "stoc",
+        `${said}: confirmă în formular că numărul e cel din stocul de azi. Altfel, scoate-l`,
+      );
     else rule("r23", true, `${said}: ai scris numărul și l-ai confirmat`);
   }
   const monthly = /(\d[\d.,]*)\s*(?:de\s+)?(?:lei|ron)\s*(?:\/|pe)\s*luna/.test(fold),
@@ -950,7 +1116,7 @@ function checkAd(o, look) {
         sum ? "" : "suma întreagă",
         cost ? "" : "dobânda sau costul creditului",
       ].filter(Boolean).length
-        ? `lipsește: ${[n ? "" : "numărul de rate", sum ? "" : "suma întreagă", cost ? "" : "dobânda sau costul creditului"].filter(Boolean).join(", ")}`
+        ? `scrie lângă rată: ${[n ? "" : "numărul de rate", sum ? "" : "suma întreagă", cost ? "" : "dobânda sau costul creditului"].filter(Boolean).join(", ")}`
         : "rata, numărul de rate, suma și costul sunt scrise",
     );
   }
@@ -975,7 +1141,7 @@ function checkAd(o, look) {
       ]
         .filter(Boolean)
         .join(", ")
-        ? `lipsește: ${[money.length ? "" : "cât costă", often ? "" : "cât de des se plătește", stopT ? "" : "cum se oprește"].filter(Boolean).join(", ")}`
+        ? `scrie lângă preț: ${[money.length ? "" : "cât costă", often ? "" : "cât de des se plătește", stopT ? "" : "cum se oprește"].filter(Boolean).join(", ")}`
         : "suma, ritmul și oprirea sunt scrise",
     );
   }
@@ -995,9 +1161,15 @@ function checkAd(o, look) {
   );
   /* stelele unui hotel nu sunt o notă de la clienți */
   const starless = fold.replace(/(?:hotel|pensiun|vila|cabana|cazare)[a-z ]{0,20}\d\s*stele/g, "");
-  const revs =
-    /(recenzi|clienti multumiti|cumparatori multumiti|\d(?:[.,]\d)?\s*(?:\/|din)\s*5\b|\d\s*(?:de\s+)?stele|★|⭐)/.test(
+  /* o notă: „4,8 din 5”, „★ 4,8”, „nota 4,9”, „5 stele”, „★★★★★”; „2 din 5 culori” și o stea pusă ca punct, nu */
+  const grade =
+    /(?<![\d.,/])(?:[1-5][.,]\d{1,2}|5)\s*(?:(?:\/|din)\s*5\b|(?:de\s+)?stele)|[★⭐]\s*(?:[★⭐]|[1-5][.,]\d)|\bnota (?:medie )?(?:de )?[1-5][.,]\d/.test(
       starless,
+    );
+  const revs =
+    grade ||
+    /recenzi|clienti (?:multumiti|fericiti)|cumparatori multumiti|clientii (?:nostri )?(?:spun|ne spun|scriu)/.test(
+      fold,
     );
   if (!revs) na("r29", "nu apar recenzii");
   else {
@@ -1013,18 +1185,17 @@ function checkAd(o, look) {
         "scrie pe pagină dacă și cum verifici că recenziile vin de la cumpărători",
       );
     else if (!C.recenzii)
-      ask("r29", "recenzii", "confirmă în formular că recenziile sunt de la clienți adevărați");
+      ask(
+        "r29",
+        "recenzii",
+        "confirmă în formular că recenziile sunt de la clienți adevărați. Altfel, scoate-le",
+      );
     else rule("r29", true, "ai confirmat că sunt adevărate");
   }
-  /* o notă: „4,8 din 5”, „★ 4,8”, „nota 4,9”, „5 stele” */
-  const grade =
-      /(?<![\d.,/])[1-5](?:[.,]\d{1,2})?\s*(?:\/\s*5\b|din 5\b(?! (?:clienti|oameni|cumparatori|medici|femei|barbati|bucati|produse))|(?:de )?stele)|[★⭐]\s*[1-5](?:[.,]\d)?|\bnota (?:medie )?(?:de )?[1-5][.,]\d/.test(
-        starless,
-      ),
-    votes =
-      /\d[\d.]*\s*(?:de\s+)?(?:recenzi|parer|evaluar|review|voturi|note\b|clienti|cumparatori|comenzi)/.test(
-        fold,
-      );
+  const votes =
+    /\d[\d.]*\s*(?:de\s+)?(?:recenzi|parer|evaluar|review|voturi|note\b|clienti|cumparatori|comenzi)/.test(
+      fold,
+    );
   if (!grade) na("r46", "nu apare nicio notă");
   else
     rule(
@@ -1146,7 +1317,7 @@ function checkAd(o, look) {
       /\b(?:S\.?R\.?L|S\.A|SA|P\.?F\.?A|[IÎ]\.\s?[IF])\b/.test(full) ||
       /\bcui\b|\bro ?\d{5,}|\bj ?\d{2}\/\d+/.test(fold),
     phone = /(?:\+?4?0)\s?[237]\d{1,2}[\s.-]?\d{3}[\s.-]?\d{3}/.test(full),
-    mail = /[\w.+-]+@[\w-]+\.[a-z]{2,}/i.test(full),
+    mail = /(?<![\w.+-])[\w.+-]{1,64}@[\w-]{1,63}\.[a-z]{2,}/i.test(full),
     addr =
       /\b(str\.|strada|bd\.|bulevardul|calea [a-z]+|sos\.|soseaua|comuna|satul|jud\.|judetul)\b|\bnr\.? ?\d+/.test(
         fold,
@@ -1170,7 +1341,7 @@ function checkAd(o, look) {
       "r35",
       !missing.length,
       missing.length
-        ? `în textul lipit lipsește: ${missing.join(", ")}`
+        ? `în textul lipit lipsește: ${missing.join(", ")}. Pune-le pe pagină`
         : "firma, adresa, telefonul și emailul sunt scrise",
     );
   if (applies.includes("r36")) {
@@ -1189,7 +1360,9 @@ function checkAd(o, look) {
     rule(
       "r36",
       !gap.length,
-      gap.length ? `lipsește: ${gap.join(", ")}` : "livrarea și returul sunt scrise, cu zile",
+      gap.length
+        ? `scrie lângă preț: ${gap.join(", ")}`
+        : "livrarea și returul sunt scrise, cu zile",
     );
   }
 
@@ -1239,16 +1412,79 @@ function checkAd(o, look) {
     praise,
     money,
     pcts,
-    claims: rFind(flat, R_PROOF),
+    claims: rFind(flat, R_PROOF).map((x) => adSaid(full, x)),
     text: full,
   };
 }
 
-/* cifrele care n-au voie să apară în varianta nouă dacă nu erau nicăieri în ce a dat autorul */
-const adNumbers = (t) =>
-  new Set(
-    [...String(t || "").matchAll(/\d[\d.,]*/g)].map((m) => moneyNum(m[0])).filter((v) => v != null),
-  );
+/* ---------- ce n-are voie să apară într-o variantă nouă dacă nu era nicăieri în ce a dat autorul ---------- */
+/* clienți, recenzii și păreri de care autorul n-a pomenit */
+const R_VOICE =
+  "client(?:ii|i|ele|ela) (?:nostri|noastre|multumiti|multumite|fericiti|fericite|spun|ne spun|il recomanda|o recomanda|ne recomanda)|cumparatori (?:multumiti|fericiti)|(?:zeci|sute|mii|milioane) de (?:clienti|cliente|oameni|romani|familii|femei|barbati|mame|parinti|cumparatori|comenzi)|spune un client|spune o clienta|recomandat(?:a|e)? de|preferat(?:a|ul)? (?:de|al)|ales(?:ul)? de|iubit(?:a|ul)? de|recenzi[a-z]*|testimonial[a-z]*|bestseller(?:ul)?|best seller(?:ul)?";
+/* lucruri date pe gratis */
+const R_FREE =
+  "gratuit(?:a|e|i)?|gratis|bonus(?:ul)?|fara cost(?:uri)?|0 lei|zero lei|primesti (?:[a-z0-9]+ ){0,4}cadou|facem cadou|plus (?:un )?cadou";
+/* promisiuni despre bani, garanție și livrare */
+const R_SURE =
+  "banii inapoi|garanti[a-z]*|pe viata|retur (?:gratuit|simplu|usor)|livrare (?:rapida|in aceeasi zi)|ajunge (?:azi|maine)|livram (?:azi|maine|in)";
+/* felul în care e făcut: se cere dovadă, deci nu se ghicește */
+const R_MADE =
+  "bio|eco|organic(?:a|e|i)?|handmade|(?:lucrat|facut|cusut)(?:a|e)? (?:manual|de mana)|fabricat(?:a|e)? in|(?:produs|facut)(?:a|e)? in romania|original(?:a|e)?|autentic(?:a|e)?|testat(?:a|e)?|aprobat(?:a|e)?|brevetat(?:a|e)?|premiat(?:a|e)?|impermeabil(?:a|e)?|antibacterian(?:a|e)?|hipoalergenic(?:a|e)?";
+const R_APPS = new Set("facebook instagram tiktok google youtube whatsapp messenger ai".split(" "));
+/* un loc lăsat gol pentru autor nu e o promisiune; o notă de imagine dintr-un scenariu, da */
+const R_GAP = /\[\s*de (?:completat|verificat)[^\]]*\]/gi;
+/* „Garanția: [de completat: câte luni]” întreabă, nu promite: numele din fața locului gol pleacă odată cu el. „Banii
+   înapoi în [de completat: câte zile] zile” promite, deci rămâne la verificat. */
+const R_ASKED =
+  /(?:^|(?<=[.!?\n]))[^\S\n]*(?:[\p{L}-]+(?: [\p{L}-]+){0,3}: ?|[\p{L}-]+ )(?=\[\s*de (?:completat|verificat))/gimu;
+const adBare = (t) =>
+  String(t ?? "")
+    .replace(R_ASKED, " ")
+    .replace(R_GAP, " ");
+const adDigits = (t) =>
+  [...String(t || "").matchAll(/\d[\d.,]*/g)]
+    .map((m) => ({ raw: m[0].replace(/[.,]$/, ""), v: moneyNum(m[0]) }))
+    .filter((x) => x.v != null);
+/* socoteala făcută din prețurile autorului nu e o cifră inventată: economia, procentul, totalul cu livrare */
+function adMath(price) {
+  const P = isObj(price) ? price : {},
+    [now, old, min30, ship] = ["now", "old", "min30", "ship"].map((k) => moneyNum(P[k])),
+    base = old != null && min30 != null ? Math.min(old, min30) : old,
+    out = [];
+  if (now != null && ship != null) out.push(now + ship);
+  if (now != null && base > now) {
+    const pc = (1 - now / base) * 100;
+    out.push(base - now, Math.floor(pc), Math.round(pc), Math.round(pc * 10) / 10);
+  }
+  return out.map((v) => Math.round(v * 100) / 100);
+}
+/* nume proprii noi: litera mare din mijlocul propoziției, la un cuvânt care nu apare la autor și nici nu e unul obișnuit */
+function adNames(src, text) {
+  const have = flatR(src),
+    common = lowVocab();
+  return [
+    ...new Set(
+      capsOf(text)
+        .filter((x) => {
+          const f = foldR(x.c),
+            root = f.slice(0, Math.max(3, f.length - 2));
+          return (
+            !x.s &&
+            x.c.length > 2 &&
+            !R_APPS.has(f) &&
+            !have.includes(" " + root) &&
+            !common?.has(f.slice(0, 5))
+          );
+        })
+        .map((x) => x.c),
+    ),
+  ];
+}
+/* vorbe puse între ghilimele, ca spuse de cineva; numele scurt al unui buton nu se socotește */
+const adQuotes = (src, text) =>
+  [...String(text ?? "").matchAll(/[„«"]([^”“»"]{12,})[”“»"]/g)]
+    .map((m) => m[1].trim())
+    .filter((q) => words(q).length >= 5 && !flatR(src).includes(flatR(q)));
 function newInAd(o, text) {
   const src = [
     o.what,
@@ -1257,24 +1493,53 @@ function newInAd(o, text) {
     o.proof,
     ...(isObj(o.price) ? Object.values(o.price) : []),
   ].join("\n");
-  const have = adNumbers(src);
-  const nums = [...adNumbers(text)].filter((v) => !have.has(v) && v > 1);
-  const flat = (t) =>
-    ` ${foldKeep(t)
-      .replace(/[^a-z0-9%.]+/g, " ")
-      .replace(/\s+/g, " ")
-      .trim()} `;
-  const old = flat(src);
-  const claims = rFind(flat(text), R_PROOF).filter((c) => !old.includes(` ${c} `));
-  const push = [R_HURRY, R_STOCK]
-    .flatMap((list) => rFind(flat(text), list))
-    .filter((c) => !old.includes(` ${c} `));
-  const health = rFind(flat(text), R_HEALTH);
-  return {
-    nums,
-    claims,
-    push,
-    health,
-    any: nums.length + claims.length + push.length + health.length > 0,
+  const bare = adBare(text),
+    old = adFlat(src),
+    now = adFlat(bare);
+  const have = new Set([...adDigits(src).map((x) => x.v), ...numVals(src), ...adMath(o.price)]);
+  const digits = adDigits(bare).filter((x) => x.v > 1 && !have.has(x.v)),
+    spelled = numVals(bare.replace(/\d[\d.,]*/g, " ")).filter((v) => v > 2 && !have.has(v));
+  /* aceleași cuvinte, la fel spuse */
+  const same = (list) => rFind(now, list).filter((c) => !old.includes(` ${c} `));
+  /* la un singur cuvânt ajunge aceeași familie: „garanția” e în regulă dacă autorul a scris „garanție” */
+  const kin = (list) =>
+    rFind(now, list).filter((c) => !old.includes(c.includes(" ") ? ` ${c} ` : ` ${c.slice(0, 7)}`));
+  const freeShip = isObj(o.price) && moneyNum(o.price.ship) === 0;
+  const out = {
+    nums: [...new Set([...digits.map((x) => x.v), ...spelled])],
+    raw: [...new Set([...digits.map((x) => x.raw), ...spelled.map(String)])],
+    claims: same(R_PROOF),
+    push: [R_HURRY, R_STOCK].flatMap(same),
+    health: rFind(now, R_HEALTH),
+    voices: [...kin(R_VOICE), ...adQuotes(src, bare)],
+    free: freeShip ? [] : kin(R_FREE),
+    sure: kin(R_SURE),
+    made: kin(R_MADE),
+    names: adNames(src, bare),
   };
+  for (const k of ["claims", "push", "health", "voices", "free", "sure", "made"])
+    out[k] = out[k].map((x) => adSaid(bare, x));
+  out.any = Object.values(out).some((list) => list.length > 0);
+  return out;
+}
+/* de ce s-a respins o variantă, pe înțelesul omului */
+function adBrought(x) {
+  const q = (list) =>
+    list
+      .slice(0, 3)
+      .map((t) => `„${cut(t, 60)}”`)
+      .join(", ");
+  return [
+    [x.raw, (l) => `${l.length === 1 ? "cifra" : "cifrele"} ${l.slice(0, 4).join(", ")}`],
+    [x.push, (l) => `graba sau stocul ${q(l)}`],
+    [x.voices, (l) => `clienți sau păreri de care n-ai scris: ${q(l)}`],
+    [x.health, (l) => `o promisiune de sănătate: ${q(l)}`],
+    [x.claims, (l) => `o laudă fără dovadă: ${q(l)}`],
+    [x.free, (l) => `ceva dat pe gratis: ${q(l)}`],
+    [x.sure, (l) => `o promisiune despre bani, garanție sau livrare: ${q(l)}`],
+    [x.made, (l) => `o însușire de care n-ai scris: ${q(l)}`],
+    [x.names, (l) => `un nume nou: ${q(l)}`],
+  ]
+    .filter(([l]) => l.length)
+    .map(([l, say]) => say(l));
 }

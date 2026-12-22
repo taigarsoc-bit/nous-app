@@ -5,6 +5,7 @@ import fs from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { outputs } from "../construieste.mjs";
+import { adCases } from "./pagina-reclame.mjs";
 
 // Playwright poate fi instalat global, nu în proiect; de aceea îl caută ca un modul vechi.
 const { chromium } = createRequire(import.meta.url)("playwright");
@@ -27,8 +28,13 @@ async function main() {
     .catch(() =>
       chromium.launch({ executablePath: process.env.CHROMIUM || "/opt/pw-browsers/chromium" }),
     );
-  const open = async (query = "", withClaude = true) => {
-    const tab = await browser.newPage({ viewport: { width: 360, height: 800 } });
+  // db: ce găsește pagina deja salvat, ca atunci când o deschizi din nou.
+  const open = async (query = "", withClaude = true, { db = null, dark = false } = {}) => {
+    const tab = await browser.newPage({
+      viewport: { width: 360, height: 800 },
+      colorScheme: dark ? "dark" : "light",
+    });
+    if (db) await tab.addInitScript((data) => (window.__DB = data), db);
     tab.errors = [];
     tab.on("pageerror", (error) => tab.errors.push(error.message));
     await tab.route("**/*", (route) => {
@@ -244,11 +250,14 @@ async function main() {
       "analizate aici",
       "Seria mea",
       "filme lungi",
+      "reclame și produse",
     ]);
     await analyse(tab, "clip", "Frunza", clip);
     assert.match(await tab.innerText("#sec-rules"), /Textul să fie scurt · verificat automat/);
     await done(tab);
   });
+
+  adCases({ check, open, idle, done, again, failed, analyse, clip });
 
   // Trei pagini deodată, ca să nu dureze mult și nici să încarce mașina.
   const only = process.argv[2];

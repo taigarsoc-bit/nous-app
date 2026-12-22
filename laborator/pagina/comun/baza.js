@@ -24,6 +24,7 @@ const median = (a) => {
 };
 const S = {
   films: [],
+  ads: [],
   pick: null,
   db: null,
   sample: null,

@@ -1,9 +1,10 @@
 # Laboratorul clipurilor
 
-Pagina care verifică un clip scurt, un film lung de YouTube sau un text vorbit înainte să-l publici și îl compară, după
-publicare, cu cifrele lui reale. A pornit din Nous și folosește atlasul lui: aceleași legi psihologice, cu aceleași
-studii și același statut (ține, efect mic, contestat, mort la replicare). Statutul nu e copiat, ci socotit cu regula din
-`src/lib/nous/protocol.ts`; studiile fără un număr de oameni citit au eticheta „fără N”, ca în aplicație.
+Pagina care verifică, înainte să publici, un clip scurt, un film lung de YouTube, un text vorbit, o reclamă, un produs sau
+o pagină de magazin, iar după publicare le pune lângă cifrele lor reale. A pornit din Nous și folosește atlasul lui:
+aceleași legi psihologice, cu aceleași studii și același statut (ține, efect mic, contestat, mort la replicare). Statutul
+nu e copiat, ci socotit cu regula din `src/lib/nous/protocol.ts`; studiile fără un număr de oameni citit au eticheta „fără
+N”, ca în aplicație.
 
 ## Ce face la un clip scurt
 
@@ -35,6 +36,30 @@ Primește scriptul cu titlurile capitolelor pe rânduri separate (merge și îna
    descriere.
 7. După publicare primește cifrele de la YouTube și arată unde cade linia de retenție și ce se aude acolo.
 
+## Ce face la o reclamă, un produs, o poză sau o pagină
+
+Primește textul, cel mult patru imagini, prețurile, dovezile și câteva bife pe care doar omul le poate pune („recenziile
+sunt de la clienți adevărați”).
+
+1. Numără regulile care ies din text și din prețuri: de exemplu dacă reducerea scrisă iese la socoteală față de cel mai mic
+   preț din ultimele 30 de zile.
+2. Claude se uită la imagine, citește textul de pe ea și răspunde la restul regulilor. Un răspuns fără un citat care chiar
+   e în material nu se socotește: regula rămâne „neverificată”.
+3. Dacă pică o regulă de lege sau de platformă, scrie întâi „Nu o publica așa”, cu ce e de reparat.
+4. Trece materialul prin legile din atlas și scoate lista promisiunilor, cu dovada de care are nevoie fiecare.
+5. Dă sfaturi în ordinea dovezii și scrie o variantă nouă și încă două. Pagina respinge orice variantă care aduce cifre,
+   clienți, grabă, stoc, garanții sau promisiuni de sănătate pe care autorul nu le-a scris. Un al doilea Claude caută ce
+   spun variantele în plus, iar omul hotărăște dacă e adevărat.
+6. Simulează 100 de cumpărători: sunt personaje inventate, n-au fost comparate niciodată cu oameni reali și nu intră în
+   nicio hotărâre.
+7. Socotește câți oameni trebuie să vadă două variante ca să se vadă o diferență. După ce rulează, din cifre iese un verdict
+   cu pragurile din `unelte/invatat.mjs` și textul învățăturii pentru `invatat/reclame`.
+
+O analiză face 12 cereri către Claude, iar la poza unui produs 7, fiindcă acolo nu e text de rescris și nu se simulează
+cumpărători. Reclamele nu intră în statisticile clipurilor sau ale filmelor.
+
+## Ce e la fel peste tot
+
 Analiza se salvează pe parcurs: dacă pagina se închide, se continuă de unde a rămas. O reanalizare care nu merge până la
 capăt nu șterge ce era, iar analizele mai vechi se pot deschide din pagină.
 
@@ -45,16 +70,16 @@ Nicio unealtă nu ghicește vizualizările, iar laboratorul o spune peste tot.
 
 ## Ce e în dosar
 
-| Fișier               | Ce e                                                                                                  |
-| -------------------- | ----------------------------------------------------------------------------------------------------- |
-| `pagina/`            | pagina, pe bucăți: `comun/` (ce folosesc toate), `clipuri/`, `filme/`; ordinea lor e în `ordine.json` |
-| `verificare.py`      | verificarea zilnică: pune cifrele reale lângă predicții și pregătește schimbările de ponderi          |
-| `SARCINA-ZILNICA.md` | instrucțiunile sesiunii programate care rulează `verificare.py`                                       |
-| `PUBLICARE.md`       | cum își face fiecare laboratorul lui în claude.ai și cum îl ține la zi                                |
-| `construieste.mjs`   | leagă pagina la un loc, scoate atlasul din `src/lib/nous` și scrie `REGULI.md`                        |
-| `REGULI.md`          | toate regulile, cu dovada și sursa lor (făcut automat)                                                |
-| `teste/`             | testele; `pagina.mjs` rulează pagina în browser cu un Claude de probă                                 |
-| `gata/`              | fișierele de pus în claude.ai, făcute de `npm run laborator` (nu stau în Git)                         |
+| Fișier               | Ce e                                                                                                    |
+| -------------------- | ------------------------------------------------------------------------------------------------------- |
+| `pagina/`            | pagina, pe bucăți: `comun/`, `clipuri/`, `filme/`, `reclame/`; ordinea lor e în `ordine.json`           |
+| `verificare.py`      | verificarea zilnică: pune cifrele reale lângă predicții și pregătește schimbările de ponderi            |
+| `SARCINA-ZILNICA.md` | instrucțiunile sesiunii programate care rulează `verificare.py`                                         |
+| `PUBLICARE.md`       | cum își face fiecare laboratorul lui în claude.ai și cum îl ține la zi                                  |
+| `construieste.mjs`   | leagă pagina la un loc, scoate atlasul din `src/lib/nous` și scrie `REGULI.md`                          |
+| `REGULI.md`          | toate regulile, cu dovada și sursa lor (făcut automat)                                                  |
+| `teste/`             | testele; `pagina.mjs` rulează pagina în browser cu un Claude de probă (reclamele: `pagina-reclame.mjs`) |
+| `gata/`              | fișierele de pus în claude.ai, făcute de `npm run laborator` (nu stau în Git)                           |
 
 Pagina din aplicație (`public/laborator/`) se face și ea singură la `npm run dev` și `npm run build` și nu stă în Git. Așa,
 doi oameni care schimbă pagina în același timp nu se ciocnesc în fișiere făcute automat.
@@ -66,6 +91,7 @@ npm run laborator                 # leagă pagina, atlasul și lista de reguli
 npm run laborator -- --check      # doar spune dacă lista de reguli nu mai e la zi
 npm run test:laborator            # testele fără browser
 node laborator/teste/pagina.mjs   # pagina în browser, cap-coadă (are nevoie de Playwright și Chromium)
+node laborator/teste/pagina.mjs "reclamă"   # doar cazurile cu numele ăsta
 ```
 
 Bucățile paginii se lipesc într-un singur script, deci se văd una pe alta: un nume nu poate fi folosit de două ori. Un
@@ -73,12 +99,14 @@ test găsește numele lipsă sau dublate și spune în ce bucată sunt.
 
 ## Unde merge
 
-- **Din aplicația Nous**, la `/laborator/index.html`: regulile numărate din text, cadrele din video și atlasul. Aici nu
-  există Claude, nici bază de date, deci pagina ascunde tot ce are nevoie de ele și spune că nimic nu se salvează.
+- **Din aplicația Nous**, la `/laborator/index.html`: regulile numărate din text, cadrele din video, atlasul și, la reclame,
+  socoteala unui test cu două variante. Aici nu există Claude, nici bază de date, deci pagina ascunde tot ce are nevoie de
+  ele și spune că nimic nu se salvează.
 - **Ca artefact în claude.ai**: totul. Pagina folosește acolo capabilitățile `db`, `sample` (cu imagini și căutare pe
-  internet), `assets`, `user`, `ui` și, opțional, conectorul vidIQ. Se pun toate fișierele din `gata/`, cu numele lor; pașii sunt în `PUBLICARE.md`.
+  internet), `assets`, `user`, `ui` și, opțional, conectorul vidIQ. Se pun toate fișierele din `gata/`, cu numele lor;
+  pașii sunt în `PUBLICARE.md`.
 
-Baza de date din artefact are colecțiile `clips`, `films`, `analyses`, `weights`, `meta`, `calibration`, `reviews`,
+Baza de date din artefact are colecțiile `clips`, `films`, `ads`, `analyses`, `weights`, `meta`, `calibration`, `reviews`,
 `proposals`, `loop`, `tests`, `changelog` și `selfchecks`. Un laborator gol își face singur ponderile de început.
 
 ### Setările unui laborator

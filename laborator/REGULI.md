@@ -3,8 +3,8 @@
 Fișier făcut automat din regulile paginii (`npm run laborator`). Nu-l schimba de mână.
 
 Eticheta spune de unde vine regula: o lege, regula unei platforme, un studiu, practica sau doar o orientare.
-Niciuna nu spune câte vizualizări iei. La „poate opri publicarea”, filtrul zice dacă e cazul: o încălcare sigură oprește,
-o lipsă care se repară doar pică.
+Niciuna nu spune câte vizualizări iei sau cât vinzi. La „poate opri publicarea”, filtrul zice dacă e cazul: o încălcare
+sigură oprește, o lipsă care se repară doar pică. Ce n-a putut fi verificat nu se socotește nici trecut, nici picat.
 
 ## Clipuri scurte
 
@@ -271,14 +271,14 @@ o lipsă care se repară doar pică.
 
 ## Reclame, produse, poze și pagini de magazin
 
-Pentru: reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs; poza unui produs; pagina unui produs; pagina de acasă a magazinului. Fiecare regulă se aplică doar unde i se potrivește.
-
 Regulile din lege și cele ale platformelor sunt o listă de verificare, nu sfat de avocat. Legile românești au fost citite în
 copii neoficiale la zi, fiindcă portalul oficial nu s-a deschis; la o amendă sau la un caz neclar, verifică pe
 legislatie.just.ro sau întreabă un avocat.
 
 ### r1. Se vede din prima ce vinzi
 
+- **La:** orice material
+- **Cum se verifică:** citită de Claude
 - **Dovada:** studiu
 - **De ce contează:** Cele mai multe reclame primesc o singură privire. Dacă omul nu înțelege ce e, trece mai departe.
 - **Cum repari:** Arată produsul mare sau scrie în primele cuvinte ce este: „rucsac de oraș, 20 de litri”.
@@ -287,6 +287,8 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r2. Un singur lucru mare în imagine
 
+- **La:** reclamă: text cu imagine; postare de produs; poza unui produs
+- **Cum se verifică:** citită de Claude
 - **Dovada:** studiu
 - **De ce contează:** Fiecare lucru în plus ia din atenția celui important.
 - **Cum repari:** Scoate întâi etichetele, al doilea text și decorul. Lasă produsul cel mai mare, spre mijloc.
@@ -295,6 +297,8 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r3. Textul din imagine se citește pe telefon
 
+- **La:** reclamă: text cu imagine; postare de produs
+- **Cum se verifică:** numărată de calculator
 - **Dovada:** studiu
 - **De ce contează:** Textul prea mic nu se citește, iar cel uriaș nu ajută mai mult decât cel mediu.
 - **Cum repari:** Taie din cuvinte, apoi mărește literele: cele mici la cel puțin 24 de pixeli, mesajul principal la cel puțin 38, pe o imagine lată de 1080.
@@ -302,6 +306,8 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r4. Textul iese clar din fundal
 
+- **La:** reclamă: text cu imagine; postare de produs
+- **Cum se verifică:** numărată de calculator
 - **Dovada:** studiu
 - **De ce contează:** La citit contează cât de luminos e textul față de fundal, nu ce culoare are.
 - **Cum repari:** Pune sub text o bandă plină: închisă sub litere deschise, deschisă sub litere închise.
@@ -309,6 +315,8 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r5. Pe imagine, o singură idee, în puține cuvinte
 
+- **La:** reclamă: text cu imagine; postare de produs
+- **Cum se verifică:** numărată de calculator
 - **Dovada:** orientare
 - **De ce contează:** Ce nu se citește dintr-o privire pe imagine merge mai bine în textul postării.
 - **Cum repari:** Lasă pe imagine o singură idee. Restul merge în textul de lângă ea.
@@ -316,6 +324,8 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r6. Textul nu acoperă produsul, fața sau zona butoanelor
 
+- **La:** reclamă: text cu imagine; postare de produs
+- **Cum se verifică:** citită de Claude
 - **Dovada:** studiu
 - **De ce contează:** Textul pus peste subiect face imaginea dezordonată, iar ce e sub butoanele aplicației nu se vede.
 - **Cum repari:** Mută textul pe o parte goală din imagine: cer, perete, masă. Dacă nu e loc, lasă imaginea fără text.
@@ -324,6 +334,8 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r7. Poza principală e curată: produsul întreg, fără text
 
+- **La:** poza unui produs
+- **Cum se verifică:** citită de Claude
 - **Dovada:** regulă de platformă
 - **De ce contează:** O poză curată merge oriunde, și în căutările Google. Oferta se scrie în preț și în titlu.
 - **Cum repari:** Scoate textul, prețul, sigla și chenarul de pe poză. Arată produsul întreg, mare, pe fundal simplu.
@@ -332,6 +344,8 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r8. Se vede produsul adevărat, clar
 
+- **La:** reclamă: text cu imagine; postare de produs; poza unui produs; pagina unui produs
+- **Cum se verifică:** citită de Claude
 - **Dovada:** studiu
 - **De ce contează:** Pe ecran, poza ține locul produsului. Pozele de decor sunt sărite cu privirea.
 - **Cum repari:** Fă din nou poza, ziua, lângă fereastră, cu produsul pe care îl trimiți.
@@ -340,6 +354,8 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r9. Se înțelege cât de mare e produsul
 
+- **La:** poza unui produs; pagina unui produs
+- **Cum se verifică:** citită de Claude
 - **Dovada:** practică
 - **De ce contează:** Omul nu poate lua produsul în mână, deci ghicește mărimea și greșește.
 - **Cum repari:** Arată produsul în mână sau lângă un obiect cunoscut și scrie mărimile în centimetri.
@@ -348,6 +364,8 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r10. Produsul e arătat folosit
 
+- **La:** reclamă: text cu imagine; postare de produs; reclamă video: scenariul
+- **Cum se verifică:** citită de Claude
 - **Dovada:** studiu
 - **De ce contează:** Fața aduce aprecieri pentru om. Produsul în folosință îl ajută pe privitor să se vadă pe el folosindu-l.
 - **Cum repari:** Arată produsul în folosință, în mâinile cuiva. Fața poate să lipsească.
@@ -356,6 +374,8 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r11. Spune ce câștigă omul, concret
 
+- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs; pagina unui produs; pagina de acasă a magazinului
+- **Cum se verifică:** citită de Claude
 - **Dovada:** studiu
 - **De ce contează:** Oamenii dau mai departe ce îi emoționează și cumpără când înțeleg la ce le folosește.
 - **Cum repari:** Scrie o propoziție de felul „face asta, ca tu să poți asta”, cu ceva ce omul poate verifica.
@@ -364,6 +384,8 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r12. Fapte, nu laude
 
+- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs; pagina unui produs; pagina de acasă a magazinului
+- **Cum se verifică:** numărată de calculator
 - **Dovada:** studiu
 - **De ce contează:** O laudă o poate scrie oricine. Un fapt se poate verifica.
 - **Cum repari:** Șterge laudele și pune în locul lor un fapt: materialul, mărimea, cât ține.
@@ -371,6 +393,8 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r13. O singură cerere, clară
 
+- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs
+- **Cum se verifică:** numărată de calculator
 - **Dovada:** studiu
 - **De ce contează:** Omul interesat are nevoie să știe ce face acum. Două cereri se încurcă între ele.
 - **Cum repari:** Păstrează o singură cerere, cea mai aproape de cumpărare, și spune unde: „Comandă de pe site”.
@@ -378,6 +402,8 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r14. Ușor de citit
 
+- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs; pagina unui produs; pagina de acasă a magazinului
+- **Cum se verifică:** numărată de calculator
 - **Dovada:** practică
 - **De ce contează:** Pe telefon, o propoziție lungă se pierde. Una scurtă se înțelege din prima.
 - **Cum repari:** Împarte propozițiile lungi: o idee, o propoziție.
@@ -385,6 +411,8 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r15. Emoția vine din produs
 
+- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs; pagina unui produs; pagina de acasă a magazinului
+- **Cum se verifică:** citită de Claude
 - **Dovada:** studiu
 - **De ce contează:** Dacă scoți produsul și povestea emoționează la fel, emoția nu lucrează pentru tine.
 - **Cum repari:** Leagă emoția de ce face produsul tău, nu de o poveste în care ar merge orice produs.
@@ -393,6 +421,8 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r16. Produsul și folosul apar în prima jumătate
 
+- **La:** reclamă video: scenariul
+- **Cum se verifică:** citită de Claude
 - **Dovada:** studiu
 - **De ce contează:** Ce vine la final e văzut de cei mai puțini.
 - **Cum repari:** Mută produsul și folosul la început și taie introducerea.
@@ -401,6 +431,8 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r17. Primul ecran spune ce vinzi, pentru cine și are un singur buton principal
 
+- **La:** pagina unui produs; pagina de acasă a magazinului
+- **Cum se verifică:** citită de Claude
 - **Dovada:** practică
 - **De ce contează:** Cine nu înțelege unde a ajuns pleacă.
 - **Cum repari:** Scrie sus ce vinzi și pentru cine. Lasă un singur buton colorat, cu ce urmează scris pe el.
@@ -409,6 +441,8 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r18. Descrierea are fapte, nu doar vorbe
 
+- **La:** pagina unui produs
+- **Cum se verifică:** numărată de calculator
 - **Dovada:** studiu
 - **De ce contează:** Când lipsește un răspuns, omul pleacă să-l caute în altă parte.
 - **Cum repari:** Scrie cel puțin 50 de cuvinte cu fapte: mărimi, material, la ce folosește, ce primește omul, cum se curăță, garanția.
@@ -416,6 +450,8 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r19. Prețul întreg, de la început
 
+- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs; pagina unui produs; pagina de acasă a magazinului
+- **Cum se verifică:** numărată de calculator
 - **Dovada:** lege
 - **De ce contează:** Cine vede totul din prima compară corect. Costul aflat la final e o păcăleală, chiar dacă aduce bani.
 - **Cum repari:** Scrie prețul întreg, cu taxe, și lângă el cât costă livrarea. Fără „preț în privat”.
@@ -424,6 +460,8 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r20. Prețul tăiat e adevărat
 
+- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs; pagina unui produs; pagina de acasă a magazinului
+- **Cum se verifică:** numărată de calculator
 - **Dovada:** lege
 - **De ce contează:** Oamenii plătesc mai mult când cifra tăiată e mai mare. De aceea o cifră umflată îi înșală de-a dreptul.
 - **Cum repari:** Taie doar cel mai mic preț cerut în ultimele 30 de zile dinaintea reducerii. Dacă nu-l știi, scoate prețul tăiat.
@@ -432,6 +470,8 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r21. Reducerea se înțelege și socoteala iese
 
+- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs; pagina unui produs; pagina de acasă a magazinului
+- **Cum se verifică:** numărată de calculator
 - **Dovada:** practică
 - **De ce contează:** Cine vede „−50%” și află apoi o condiție se simte păcălit.
 - **Cum repari:** Scrie prețul final și suma economisită lângă procent și refă socoteala.
@@ -439,6 +479,8 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r22. Graba e adevărată
 
+- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs; pagina unui produs; pagina de acasă a magazinului
+- **Cum se verifică:** numărată de calculator
 - **Dovada:** lege
 - **De ce contează:** Graba falsă îi ia omului timpul de gândire, iar câștigul e mic sau zero.
 - **Cum repari:** Scrie ziua și ora la care se termină oferta, dacă chiar se termină atunci. Altfel, scoate graba.
@@ -447,6 +489,8 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r23. Stocul mic e adevărat
 
+- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs; pagina unui produs; pagina de acasă a magazinului
+- **Cum se verifică:** numărată de calculator
 - **Dovada:** lege
 - **De ce contează:** „Ultimele bucăți” la tot magazinul nu mai crede nimeni.
 - **Cum repari:** Scrie câte bucăți sunt cu adevărat în stoc. Altfel, scoate propoziția.
@@ -455,6 +499,8 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r24. „Gratuit” fără ascunzișuri
 
+- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs; pagina unui produs; pagina de acasă a magazinului
+- **Cum se verifică:** citită de Claude
 - **Dovada:** lege
 - **De ce contează:** Când omul simte că mai are ceva de dat, „gratuit” îl face bănuitor.
 - **Cum repari:** Scrie, în aceeași frază cu „gratuit”, tot ce mai plătește sau dă omul.
@@ -464,6 +510,8 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r25. Rata stă lângă suma întreagă
 
+- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs; pagina unui produs; pagina de acasă a magazinului
+- **Cum se verifică:** numărată de calculator
 - **Dovada:** lege
 - **De ce contează:** „49 de lei pe lună” sună mic până afli de câte luni.
 - **Cum repari:** Scrie lângă rată câte rate sunt, suma întreagă și cât costă creditul.
@@ -472,6 +520,8 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r26. Abonamentul spune cât, cât de des și cum se oprește
 
+- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs; pagina unui produs; pagina de acasă a magazinului
+- **Cum se verifică:** numărată de calculator
 - **Dovada:** lege
 - **De ce contează:** Banii luați din uitare nu sunt un acord.
 - **Cum repari:** Scrie lângă preț cât se plătește, cât de des și cum se oprește.
@@ -480,6 +530,8 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r27. Fiecare promisiune are dovadă
 
+- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs; pagina unui produs; pagina de acasă a magazinului
+- **Cum se verifică:** citită de Claude
 - **Dovada:** lege
 - **De ce contează:** „Cel mai bun”, „nr. 1”, „garantat” sau „testat” fără hârtie se întorc împotriva ta.
 - **Cum repari:** Scoate afirmația sau spune doar ce poți dovedi: un fapt măsurat, în loc de „cel mai bun”.
@@ -489,6 +541,8 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r28. Fără promisiuni de sănătate nepermise
 
+- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs; pagina unui produs; pagina de acasă a magazinului
+- **Cum se verifică:** numărată de calculator
 - **Dovada:** lege
 - **De ce contează:** O promisiune de vindecare face rău unui om bolnav și îți închide contul de reclame.
 - **Cum repari:** Scoate promisiunea. Spune ce este produsul și ce conține.
@@ -497,6 +551,8 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r29. Recenziile sunt adevărate și spui cum le verifici
 
+- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs; pagina unui produs; pagina de acasă a magazinului
+- **Cum se verifică:** numărată de calculator
 - **Dovada:** lege
 - **De ce contează:** Recenziile slabe, lăsate la vedere, fac credibile pe cele bune.
 - **Cum repari:** Folosește doar recenzii de la clienți adevărați. Pe pagină, scrie și cum verifici că sunt ale lor.
@@ -505,6 +561,8 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r30. Frica vine cu o ieșire
 
+- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs; pagina unui produs; pagina de acasă a magazinului
+- **Cum se verifică:** citită de Claude
 - **Dovada:** studiu
 - **De ce contează:** Frica fără ieșire doar apasă, iar cea umflată e interzisă.
 - **Cum repari:** Spune pericolul la mărimea lui adevărată și un pas pe care omul îl poate face azi. Altfel, scoate-l.
@@ -513,6 +571,8 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r31. Fără milă, vină sau rușine
 
+- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs; pagina unui produs; pagina de acasă a magazinului
+- **Cum se verifică:** citită de Claude
 - **Dovada:** lege
 - **De ce contează:** Vina apăsată pe față se întoarce împotriva celui care o folosește.
 - **Cum repari:** Scoate mila, vina sau rușinea. Spune ce câștigă omul, nu ce pățești tu.
@@ -522,6 +582,8 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r32. Nu îi spui omului ceva despre el
 
+- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs
+- **Cum se verifică:** numărată de calculator
 - **Dovada:** regulă de platformă
 - **De ce contează:** „Ai datorii?” sau „Te doare spatele?” îi spune omului că știi ceva despre el. Îl sperie și poate duce la respingerea reclamei.
 - **Cum repari:** Vorbește despre produs, nu despre necazul celui care citește.
@@ -530,6 +592,8 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r33. Fără butoane false și fără „înainte și după” la corp
 
+- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs
+- **Cum se verifică:** citită de Claude
 - **Dovada:** regulă de platformă
 - **De ce contează:** Platforma respinge reclama sau o arată mai puțin.
 - **Cum repari:** Scoate butoanele și semnele de redare desenate. La corp, arată produsul și cum se folosește, nu un „înainte și după”.
@@ -539,6 +603,8 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r34. Eticheta de reclamă și de AI
 
+- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs; poza unui produs
+- **Cum se verifică:** confirmată de om
 - **Dovada:** lege
 - **De ce contează:** Omul are dreptul să știe când i se vinde ceva și când o imagine nu e reală.
 - **Cum repari:** La publicare, pornește eticheta de reclamă a platformei și scrie „făcut cu AI” unde imaginea pare reală, dar nu e.
@@ -546,6 +612,8 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r35. Se vede cine vinde
 
+- **La:** pagina unui produs; pagina de acasă a magazinului
+- **Cum se verifică:** numărată de calculator
 - **Dovada:** lege
 - **De ce contează:** Un magazin necunoscut pare mai sigur când vezi cine e și unde îl găsești.
 - **Cum repari:** Pune la vedere, și în subsolul paginii, numele firmei, codul ei, adresa, telefonul și emailul.
@@ -554,6 +622,8 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r36. Livrarea și returul, pe scurt, lângă preț
 
+- **La:** pagina unui produs
+- **Cum se verifică:** numărată de calculator
 - **Dovada:** lege
 - **De ce contează:** Omul nu poate atinge produsul și se teme că rămâne cu el.
 - **Cum repari:** Scrie lângă preț în câte zile ajunge comanda, în câte zile se poate returna și cine plătește returul.
@@ -562,6 +632,8 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r37. Drepturile din lege nu sunt cadouri
 
+- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs; pagina unui produs; pagina de acasă a magazinului
+- **Cum se verifică:** citită de Claude
 - **Dovada:** lege
 - **De ce contează:** Te poți lăuda doar cu ce dai în plus: 60 de zile de retur, retur plătit de tine, 5 ani garanție.
 - **Cum repari:** Spune-le simplu, ca informație: „Garanția legală e de 2 ani. Poți returna în 14 zile.” Laudă-te doar cu ce dai în plus.
@@ -571,6 +643,8 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r38. Ai acord pentru oameni, muzică și poze străine
 
+- **La:** reclamă: text cu imagine; reclamă video: scenariul; postare de produs; poza unui produs; pagina unui produs; pagina de acasă a magazinului
+- **Cum se verifică:** confirmată de om
 - **Dovada:** lege
 - **De ce contează:** Un like, o etichetare sau o comandă nu sunt un acord.
 - **Cum repari:** Cere acordul în scris, cu cuvântul „reclamă” în el. Ia muzica din biblioteca pentru firme a aplicației.
@@ -578,6 +652,8 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r39. Reclama și pagina spun același lucru
 
+- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs
+- **Cum se verifică:** confirmată de om
 - **Dovada:** regulă de platformă
 - **De ce contează:** Omul care găsește altceva decât i s-a promis pleacă și se plânge.
 - **Cum repari:** Deschide pagina de pe telefon și compară: produsul, prețul, reducerea, stocul.
@@ -585,6 +661,8 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r40. „Eco” doar cu un fapt dovedit
 
+- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs; pagina unui produs; pagina de acasă a magazinului
+- **Cum se verifică:** numărată de calculator
 - **Dovada:** lege
 - **De ce contează:** „Cutia e din carton 100% reciclat” spune ceva. „Prietenos cu mediul” nu spune nimic.
 - **Cum repari:** Pune un fapt în locul laudei: care parte, cât la sută, cine a certificat.
@@ -593,6 +671,8 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r41. Produsul are voie pe platformă
 
+- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs
+- **Cum se verifică:** citită de Claude
 - **Dovada:** regulă de platformă
 - **De ce contează:** O categorie interzisă îți poate închide contul, orice ai scrie în text.
 - **Cum repari:** Caută întâi categoria ta în regulile platformei. La suplimente, slăbire și alcool, arată reclama numai celor peste 18 ani.
@@ -602,6 +682,8 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r42. Scris normal, fără strigăte
 
+- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs; pagina unui produs
+- **Cum se verifică:** numărată de calculator
 - **Dovada:** regulă de platformă
 - **De ce contează:** „REDUCERI!!!” arată a spam. „Reduceri de 20% până duminică” spune ceva.
 - **Cum repari:** Scrie ca într-o propoziție obișnuită, cu literă mare doar la început și un singur semn la final.
@@ -609,6 +691,8 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r43. Pagina are ce cere legea în România
 
+- **La:** pagina unui produs; pagina de acasă a magazinului
+- **Cum se verifică:** numărată de calculator
 - **Dovada:** lege
 - **De ce contează:** Sunt lucruri mici, dar lipsa lor aduce amenzi și scade încrederea.
 - **Cum repari:** Pune-le în subsol și pe pagina produsului. Pictograma SAL o iei de la ANPC, iar notificarea despre garanție, de pe portalul Europa ta.
@@ -616,6 +700,8 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r44. Se înțelege și fără sunet
 
+- **La:** reclamă video: scenariul
+- **Cum se verifică:** citită de Claude
 - **Dovada:** studiu
 - **De ce contează:** Mulți se uită fără sunet. Dacă folosul e doar rostit, ei nu-l află.
 - **Cum repari:** Scrie în scenariu ce apare pe ecran: produsul, folosul și ce să facă omul.
@@ -624,6 +710,8 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r45. Fără like sau comentariu la schimb
 
+- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs
+- **Cum se verifică:** numărată de calculator
 - **Dovada:** regulă de platformă
 - **De ce contează:** Strângi reacții de la cine vrea premiul, nu de la cine vrea produsul.
 - **Cum repari:** Scrie prețul și linkul direct în postare. Dacă vrei comentarii, pune o întrebare la care omul chiar are ce răspunde.
@@ -632,6 +720,8 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r46. Nota stă lângă numărul de recenzii
 
+- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs; pagina unui produs; pagina de acasă a magazinului
+- **Cum se verifică:** numărată de calculator
 - **Dovada:** studiu
 - **De ce contează:** O notă singură ascunde câți oameni au votat. Poate fi din trei păreri.
 - **Cum repari:** Scrie-le împreună: „4,8 din 5, din 212 recenzii”. Dacă sunt puține, spune câte.

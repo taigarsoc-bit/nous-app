@@ -514,17 +514,19 @@ function retryBarF(doc) {
 function switchHtml(doc) {
   if (doc.old) return "";
   const u = S.unsaved && isObj(S.unsaved.analysis) ? S.unsaved : null;
-  const c =
-      u && !isFilm(u)
-        ? u
-        : S.clips.filter((c) => c.source === "app" && isObj(c.analysis)).sort(byAt)[0],
-    f = u && isFilm(u) ? u : (S.films || []).filter((c) => isObj(c.analysis)).sort(byAt)[0];
-  if (!c || !f) return "";
+  const app = S.clips.filter((c) => c.source === "app"),
+    last = (L, mine) => (u && mine(u) ? u : L.filter((c) => isObj(c.analysis)).sort(byAt)[0]);
+  const L = [
+    [last(app, (d) => !isFilm(d) && !isAd(d)), "ultimul clip"],
+    [last(S.films || [], isFilm), "ultimul film"],
+    [last(S.ads, isAd), "ultima reclamă"],
+  ].filter((x) => x[0]);
+  if (L.length < 2) return "";
   const b = (d, l) =>
     d.slug === doc.slug
       ? `<b>${l}</b>`
       : `<button class="ghost" data-open="${esc(d.slug)}">${l}</button>`;
-  return `<div class="row small" style="margin-bottom:8px">Arată: ${b(c, "ultimul clip")} ${b(f, "ultimul film")}</div>`;
+  return `<div class="row small" style="margin-bottom:8px">Arată: ${L.map((x) => b(...x)).join(" ")}</div>`;
 }
 /* o salvare picată se spune sus, nu doar în lista de pași */
 const saveNote = (A, doc) => {
@@ -621,8 +623,11 @@ function filmCurves() {
   });
 }
 /* ---------- filmul lung: formularul, rularea, salvarea, istoricul ---------- */
-const fmtNow = () =>
-  document.querySelector("input[name=fmt]:checked")?.value === "film" ? "film" : "clip";
+const FMTS = ["clip", "film", "ad"];
+const fmtNow = () => {
+  const v = document.querySelector("input[name=fmt]:checked")?.value;
+  return FMTS.includes(v) ? v : "clip";
+};
 const webRow = () => {
   const r = $("#webRow");
   if (r) r.hidden = !(fmtNow() === "film" && S.imgLim?.webSearch);
@@ -632,20 +637,24 @@ function dayFill() {
   if (!S.dayTouched) $("#nDay").value = $("#nPosted").checked ? "" : today();
 }
 function setFmt(v, keep) {
-  const r = document.querySelector(`input[name=fmt][value=${v === "film" ? "film" : "clip"}]`);
+  const r = document.querySelector(`input[name=fmt][value=${FMTS.includes(v) ? v : "clip"}]`);
   if (r && !r.checked) r.checked = true;
   document.querySelectorAll("#newBox [data-fmt]").forEach((e) => {
-    e.hidden = e.dataset.fmt !== v;
+    e.hidden = !e.dataset.fmt.split(" ").includes(v);
   });
   const vq = v === "clip" && !!(S.mcp && S.canEdit);
   $("#vqRow").hidden = !vq;
   $("#vqNote").hidden = !vq;
   if (!S.postedTouched) $("#nPosted").checked = v === "clip";
   dayFill();
-  $("#nTitle").placeholder = v === "film" ? "de ex. De ce a dispărut lacul" : "de ex. Frunza";
+  adDayBox();
+  $("#nTitle").placeholder =
+    { film: "de ex. De ce a dispărut lacul", ad: "de ex. Rucsac, reclama de iarnă" }[v] ||
+    "de ex. Frunza";
   $("#nLinks").placeholder =
     v === "film" ? "https://www.youtube.com/watch?v=…" : "https://www.tiktok.com/@…/video/…";
   webRow();
+  if (v === "ad") adForm();
   if (keep)
     try {
       localStorage.setItem("lab-fmt", v);
@@ -1378,9 +1387,8 @@ document.addEventListener(
     d.dataset.ready = "1";
     const box = d.querySelector("[data-old-list]"),
       slug = d.dataset.old;
-    const now = (
-      (S.films || []).find((c) => c.slug === slug) || S.clips.find((c) => c.slug === slug)
-    )?.analysis?.atISO;
+    const now = [...(S.films || []), ...S.ads, ...S.clips].find((c) => c.slug === slug)?.analysis
+      ?.atISO;
     try {
       const c = S.db.collection("analyses");
       const s = await (c.where ? c.where("slug", "==", slug) : c).get();
@@ -1410,10 +1418,11 @@ document.addEventListener("click", (e) => {
   if (b.dataset.oldOpen != null) {
     const x = S.oldList?.L?.[+b.dataset.oldOpen],
       slug = S.oldList?.slug,
-      c = (S.films || []).find((c) => c.slug === slug) || S.clips.find((c) => c.slug === slug);
+      c = [...(S.films || []), ...S.ads, ...S.clips].find((c) => c.slug === slug);
     if (!x || !c) return;
     S.oldDoc = {
       ...c,
+      ...(isObj(x.input) ? x.input : {}),
       ...(x.raw ? { raw: x.raw } : {}),
       ...(x.sheet !== undefined ? { sheet: x.sheet } : {}),
       ...(x.script ? { script: x.script } : {}),

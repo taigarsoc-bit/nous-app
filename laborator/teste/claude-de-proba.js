@@ -32,6 +32,8 @@
     return {
       get: async () => one(c, i),
       set: async (v) => {
+        if (MODE === "nosave" && c === "ads" && !window.__resume)
+          throw { code: "unavailable", message: "baza de date nu răspunde" };
         if (new Blob([JSON.stringify(v)]).size > 262144)
           throw { code: "too_large", message: "document prea mare" };
         (DB[c] ??= {})[i] = clone(v);
@@ -79,7 +81,240 @@
     return o;
   };
   const numbered = (p) => [...p.matchAll(/^(\d+)\. (.*)$/gm)].map((m) => [+m[1], m[2]]);
+  /* reclame, produse, poze și pagini: orice întrebare despre ele aduce materialul între <material> și </material> */
+  const down = (mode) => MODE === mode && !window.__resume;
+  const adAnswer = (p, o) => {
+    const S = numbered(p.slice(p.lastIndexOf("<material>"), p.lastIndexOf("</material>"))),
+      quote = S.length ? S.at(-1)[1].split(" ").slice(0, 8).join(" ") : "";
+    if (p.startsWith("Verifici materialele")) {
+      if (down("lookfail")) throw { code: "upstream_error", message: "x" };
+      const ids = [...p.matchAll(/^(r\d+)\. /gm)].map((m) => m[1]);
+      const verdict = (id, i) =>
+        id === "r27"
+          ? { r: "NU", citat: quote, de_ce: "Nu ai scris ce dovadă ai. Scoate laudele." }
+          : id === "r31" || id === "r33"
+            ? { r: "DA", citat: "nimic", de_ce: "Nu apare așa ceva." }
+            : id === "r30"
+              ? { r: "NA", citat: "", de_ce: "Nu vorbește de niciun pericol." }
+              : id === "r11"
+                ? { r: "DA", citat: "vorbe care nu sunt nicăieri în text", de_ce: "Sună bine." }
+                : o.images && i % 2
+                  ? {
+                      r: "DA",
+                      citat: "În imagine: rucsacul, mare, în mijloc",
+                      de_ce: "Se vede clar.",
+                    }
+                  : { r: "DA", citat: quote, de_ce: "Scrie limpede." };
+      const r = {
+        ...(o.images
+          ? { vad: "Un rucsac gri pe un birou, lângă un laptop.", oameni: MODE === "people" }
+          : {}),
+        ...(p.includes('"texte":[…]')
+          ? {
+              texte: [
+                {
+                  i: 1,
+                  t: "Laptopul are locul lui",
+                  rand: "Laptopul are",
+                  lat: 60,
+                  fg: "#ffffff",
+                  bg: "#1a3c5e",
+                  main: true,
+                },
+                {
+                  i: 1,
+                  t: "ofertă valabilă doar online",
+                  rand: "ofertă valabilă doar online",
+                  lat: 30,
+                  fg: "#999",
+                  bg: "#aaaaaa",
+                },
+              ],
+            }
+          : {}),
+        ...(p.includes('"citit":"…"')
+          ? { citit: "Rucsac de oraș, 20 de litri.\nCostă 119 lei, livrarea 19 lei." }
+          : {}),
+        reguli: Object.fromEntries(ids.map((id, i) => [id, verdict(id, i)])),
+      };
+      const text = JSON.stringify(r);
+      if (down("lookcut")) throw { code: "invalid_json", text: text.slice(0, text.length * 0.7) };
+      if (MODE === "prose") throw { code: "invalid_json", text: `Sigur, iată:\n${text}\nSpor!` };
+      return r;
+    }
+    if (p.startsWith("Citești materialul")) {
+      if (down("claimsfail")) throw { code: "invalid_json", message: "x", text: "nu e json" };
+      return {
+        afirmatii: [
+          {
+            ce: "ține 10 ani",
+            p: 1,
+            fel: "rezultat",
+            dovada_ceruta: "un test de uzură",
+            risc: "mare",
+            are_dovada: null,
+            cum_o_spui: "Garantat 10 ani.",
+          },
+          {
+            ce: "poliester de 600D <b>gros</b>",
+            p: 2,
+            fel: "din ce e făcut",
+            dovada_ceruta: "fișa materialului",
+            risc: "mediu",
+            are_dovada: "fișa de la furnizor",
+            cum_o_spui: null,
+          },
+          {
+            ce: "se vede gri",
+            p: null,
+            fel: "ce arată imaginea",
+            dovada_ceruta: "poza reală",
+            risc: "mic",
+            are_dovada: null,
+            cum_o_spui: null,
+          },
+          {
+            ce: "încape un laptop",
+            p: 1,
+            fel: "rezultat",
+            dovada_ceruta: "mărimea buzunarului",
+            risc: "mediu",
+            are_dovada: null,
+            cum_o_spui: "Are un buzunar pentru laptop.",
+          },
+        ],
+      };
+    }
+    if (p.startsWith("Ajuți un magazin mic să-și repare")) {
+      if (down("advfail")) throw { code: "invalid_json", message: "x", text: "nimic" };
+      const law = [...p.matchAll(/^- \[(r\d+)\]/gm)].map((m) => m[1]);
+      return {
+        advice: [
+          {
+            dupa: "practica",
+            what: "Lasă un rând liber",
+            sentence: null,
+            original: null,
+            rewrite: null,
+            why: "Se citește mai ușor.",
+          },
+          {
+            dupa: "p1",
+            what: "Scoate „ține 10 ani”",
+            sentence: 1,
+            original: "x",
+            rewrite: "Ține 25 de ani.",
+            why: "N-ai dovada.",
+          },
+          {
+            dupa: "studiu-inventat",
+            what: "Pune roșu",
+            sentence: null,
+            original: null,
+            rewrite: null,
+            why: "Vinde.",
+          },
+          ...(law.length
+            ? [
+                {
+                  dupa: law[0],
+                  what: "Repară întâi legea",
+                  sentence: 1,
+                  original: S[0]?.[1] || null,
+                  rewrite: "Rucsac de oraș, 119 lei.",
+                  why: "Omul se simte păcălit.",
+                },
+              ]
+            : []),
+        ],
+      };
+    }
+    if (p.startsWith("Ajuți un magazin mic să-și refacă poza")) {
+      if (down("adrewfail")) throw { code: "upstream_error", message: "x" };
+      return {
+        pastreaza: ["Fundalul simplu."],
+        schimba: ["Pune rucsacul mai aproape.", "Scoate eticheta de pe poză."],
+        poze: [
+          {
+            ce: "rucsacul întreg, din față",
+            cum: "Pe o foaie albă, lângă fereastră.",
+            de_ce: "Arată ce primește omul.",
+          },
+          {
+            ce: "rucsacul în spatele cuiva",
+            cum: "De la doi metri, la nivelul umărului.",
+            de_ce: "Arată cât e de mare.",
+          },
+        ],
+      };
+    }
+    if (p.startsWith("Scrii pentru un magazin mic")) {
+      if (down("adrewfail")) throw { code: "upstream_error", message: "x" };
+      const bad = MODE === "badmain" && !window.__resume;
+      const r = {
+        titlu: "Laptopul are locul lui",
+        text: `Rucsac de oraș, 20 de litri. Laptopul stă separat de haine.\nFermoarul nu lasă apa să intre.\n119 lei, livrarea costă 19 lei. Garanția: [de completat: câte luni].${bad ? " Peste 5.000 de clienți îl au." : ""}`,
+        cerere: "Comandă de pe site.",
+        scos: ["„doar azi”: n-ai confirmat că oferta se termină"],
+        imagine: {
+          pastreaza: ["Biroul luminos."],
+          schimba: ["Mută textul pe perete."],
+          text_pe_imagine: "Laptopul are locul lui",
+        },
+        variante: [
+          {
+            unghi: "clipa în care îl folosești",
+            titlu: "Pleci la birou cu mâinile libere",
+            text: "Rucsac de oraș, 20 de litri. 119 lei, livrarea 19 lei.",
+            cerere: "Comandă de pe site.",
+            de_ce: "Pentru cine merge pe jos.",
+            lege: (p.match(/\[(lege:[a-z0-9-]+)\]/) || [])[1] || null,
+          },
+          {
+            unghi: "faptul care îl dovedește",
+            titlu: "Îl poartă deja mulți",
+            text: "Peste 5.000 de clienți mulțumiți îl poartă zilnic.",
+            cerere: "Comandă de pe site.",
+            de_ce: "x",
+            lege: "lege:nu-exista",
+          },
+        ],
+      };
+      return r;
+    }
+    if (p.startsWith("Verifici fapte înainte")) {
+      if (down("extrafail")) throw { code: "upstream_error", message: "x" };
+      const n = (p.slice(p.indexOf("VARIANTELE:")).match(/^\d+\. /gm) || []).length;
+      return {
+        variante: Array.from({ length: n }, (_, i) => ({
+          i: i + 1,
+          plus: i
+            ? []
+            : [
+                { ce: "nu lasă apa să intre", de_ce: "n-ai scris că ține la apă" },
+                { ce: "vorbe care nu sunt acolo", de_ce: "x" },
+              ],
+        })),
+      };
+    }
+    if (p.includes("simulator de public")) {
+      if (down("adpanelfail") && p.includes("p51:"))
+        throw { code: "invalid_json", message: "x", text: "nu e json" };
+      const why = ["altcuiva", "neclar", "incredere", "motiv inventat"];
+      return {
+        p: [...p.matchAll(/^(p\d+):/gm)].map((m, i) => ({
+          id: m[1],
+          stop: i % 3 === 0,
+          click: i % 12 === 0,
+          m: why[i % 4],
+          why: i % 3 ? "nu caut rucsac" : "încape laptopul",
+        })),
+      };
+    }
+  };
   const answer = (p, o) => {
+    const ad = p.includes("<material>") ? adAnswer(p, o) : undefined;
+    if (ad !== undefined) return ad;
     if (p.includes("Fă-i HARTA")) {
       if (MODE === "mapfail" && !window.__resume) throw { code: "upstream_error", message: "x" };
       const nums = numbered(p),
@@ -419,7 +654,13 @@
     maxPromptBytes: 262144,
     ...(MODE === "noimg2"
       ? {}
-      : { images: { maxCount: 4, maxInputBytes: 5e6, mediaTypes: ["image/jpeg"] } }),
+      : {
+          images: {
+            maxCount: MODE === "oneimg" ? 1 : 4,
+            maxInputBytes: MODE === "smallimg" ? 900 : 5e6,
+            mediaTypes: ["image/jpeg"],
+          },
+        }),
     ...(MODE === "noweb" ? {} : { webSearch: true }),
   });
   const assets = {
