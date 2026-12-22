@@ -505,7 +505,7 @@ const rShape = (ctx) => {
   const { doc } = ctx,
     [head, body, act] = R_NEW[doc.kind],
     any = isAny(doc.kind);
-  return `- "titlu": ${head}.
+  return `- "titlu": ${head}. Se înțelege singur, fără rândul de sub el, și e spus întreg: nu „Vii cu plasele. Pe masă, pâine.”
 - "text": ${body}${any && !ctx.chk.sents.length ? ". Acum nu există niciun text: scrii cel mult 40 de cuvinte care să meargă lângă imagine, doar din ce a spus autorul" : ""}. Rândurile le desparți cu \\n.
 - "cerere": ${act}.
 - Păstrezi „tu” sau „dumneavoastră”, cum a ales autorul, și felul lui de a vorbi, dar scrii ca pentru un singur om. Fără hashtaguri, bife și emoji: peste ele se trece cu ochii.
@@ -535,12 +535,12 @@ CE SCRII, în ordinea asta
 - "om": un om obișnuit dintre cei pentru care e făcut: cine e, ce vrea el deja și ce îl ține pe loc, cel mult 35 de cuvinte, ca despre cineva pe care îl cunoști, fără nume. Îl iei din viața lui, nu din material: ce dă sau ce cere autorul („primim și câini”, „lucrăm sâmbăta”, orele, prețul) nu apare aici, iar ce au doar unii dintre ei nu pui la el. Nu ce vrea autorul.
 - "tare": rândul cel mai tare din materialul de acum, copiat exact; null dacă nu e niciunul.
 - "idei": opt idei de unde ar putea porni, câte cel mult 12 cuvinte, fiecare din alt loc al minții: ${rStarts(doc.kind)}. Primele care îți vin le-ar scrie oricine; scrie-le și pe cele ciudate, dar adevărate.
-- "variante": exact trei, din trei dintre idei. Nu le iei pe cele mai sigure, ci pe cele la care omul de mai sus s-ar opri: se recunoaște în ele sau n-a mai auzit asta de la nimeni. Trei feluri de a spune aceeași frază sunt o singură variantă.${any ? " La un nume, fiecare variantă e alt nume." : ""} Scena e adevărată pentru cei mai mulți dintre oamenii pentru care e făcut; dacă prinde doar o parte dintre ei, rândul următor îi cheamă și pe ceilalți. Omul nu iese prost din ea și nu e luat la întrebări ca la examen: „Știți de ce ia note mici?” îl ceartă, „Întrebați cum a fost la școală și primiți un «bine»?” e seara lui. Râzi cu el, nu de el. La cel puțin două, lucrul e numit chiar în titlu sau în prima propoziție: cine derulează nu citește mai departe ca să afle ce e. La fiecare:
+- "variante": exact trei, din trei dintre idei. Nu le iei pe cele mai sigure, ci pe cele la care omul de mai sus s-ar opri: se recunoaște în ele sau n-a mai auzit asta de la nimeni. Trei feluri de a spune aceeași frază sunt o singură variantă.${any ? " La un nume, fiecare variantă e alt nume." : ""} Scena e adevărată pentru cei mai mulți dintre oamenii pentru care e făcut; dacă prinde doar o parte dintre ei (cine are fotoliu, nu și cine are scaune), rândul următor îi cheamă și pe ceilalți, iar cererea îi cuprinde pe toți. Omul nu iese prost din ea și nu e luat la întrebări ca la examen: „Știți de ce ia note mici?” îl ceartă, „Întrebați cum a fost la școală și primiți un «bine»?” e seara lui. Râzi cu el, nu de el. La toate trei, lucrul are numele lui în titlu sau în prima propoziție: cine derulează nu citește mai departe ca să afle ce e.${ctx.chk.sents.length ? "" : " Acum nu e niciun text, iar lucrul se vede în imagine: cuvintele spun ce nu se vede (ce e, cine îl face, de ce merită banii), simplu, fără poezie."} La fiecare:
 - "ideea": propoziția pe care omul ar spune-o altcuiva după ce a citit, cel mult 15 cuvinte.
 - "lovituri": 1–3 nume din arsenal, cele pe care chiar se sprijină.
 ${rShape(ctx)}
 - "scos": ce ai scos din materialul de acum și cu ce ai înlocuit, cel mult 5 rânduri scurte. [] dacă n-ai scos nimic.
-Înainte să răspunzi, citește fiecare variantă ca omul ăla, obosit, seara, pe telefon. Dacă trece mai departe, o scrii din nou. Apoi o citești cu voce tare: un rând pe care nu l-ar spune nimeni cu gura îl spui altfel.
+Înainte să răspunzi, citește fiecare variantă ca omul ăla, obosit, seara, pe telefon. Dacă trece mai departe, o scrii din nou. Apoi o citești cu voce tare, rând cu rând: unul pe care nu l-ar spune nimeni cu gura sau din care nu se vede cine face ce îl spui altfel.
 
 Răspunde DOAR cu JSON: {"om":"…","tare":"…","idei":["…"],"variante":[{"ideea":"…","lovituri":["…"],"titlu":"…","text":"…","cerere":"…"},{…},{…}],"scos":["…"]}`;
 }
@@ -686,6 +686,7 @@ CUM FACI VARIANTA FINALĂ
 - Locul moale îl ascuți: mai scurt, mai concret sau scos. Excepție: un adevăr neplăcut spus pe față („lucrarea face praf”) sau un „cine poate” care nu obligă pe nimeni. Pe astea le lași, fiindcă de la ele te crede, și pui lângă ele ce câștigă. Cum ar spune el îți dă tonul, nu cuvintele. Unde nu crede, pui un fapt pe care nu-l poate contrazice nimeni; un fapt adevărat al autorului pe care el l-a luat drept laudă sau grabă („fac câte trei pe zi”) nu se scoate, ci se leagă de motivul lui. Ce trebuie lămurit intră după rândul care l-a oprit, niciodată înaintea lui: o explicație pusă în față îi ia puterea.
 ${R.strong ? `- Rândul cel mai tare al autorului, „${adData(R.strong)}”, rămâne sau e bătut de ceva și mai tare. Nu-l scoți doar fiindcă unui singur om i s-a părut moale.\n` : ""}- La ce a întrebat el cauți răspunsul în <material>. Dacă e acolo, intră în text, chiar dacă nicio variantă nu l-a avut. Dacă autorul n-a spus (cât iese la el, când ajunge, unde e), nu intră nici ca scuză, nici ca avertisment, nici ca loc gol: merge la „lipsesc”.
 - Nu se lungește: ${own ? "a autorului" : "câștigătoarea"} are ${many} ${de(many)}cuvinte, a ta are cel mult ${Math.ceil(many * 1.1)}. Peste poate intra doar un rând scurt, cu răspunsul din <material> la ce a întrebat el. Dacă nu încape, scoți un rând întreg; nu prescurtezi unul bun. Propozițiile rămân întregi, cum le-ar spune cineva cu gura, și niciun fapt nu se spune de două ori.
+- Citești fiecare rând singur: dacă nu se vede cine face ce sau trebuie citit de două ori, îl spui altfel.
 - La sfârșit pui varianta ta lângă câștigătoare. Dacă a ieșit mai lungă, mai prudentă sau ca o listă, ai stricat-o: întorci câștigătoarea neschimbată.
 ${rShape(ctx)}${below ? `\n- "jos": ${below}. Fără meniu și subsol. Fiecare rând aduce ceva ce nu e pe primul ecran și îl ajută să hotărască; dacă în material nu mai e nimic, scrii mai puține rânduri, oricât de scurt iese. Un rând de care nu depinde nicio hotărâre („lista de prețuri e la recepție”) nu se scrie.` : ""}
 - "ideea": propoziția pe care omul ar spune-o altcuiva, cel mult 15 cuvinte. "lovituri": 1–3 nume din arsenal.
