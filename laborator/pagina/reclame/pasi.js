@@ -747,11 +747,13 @@ function adStayed(own, piece) {
     said = adSents(adWholePiece(own));
   return size(said.filter((t) => now.includes(flatR(t)))) / (size(said) || 1);
 }
-/* A câștigat varianta autorului: dacă modelul a rescris-o, iar nimic nu cerea asta, se întoarce exact cum era. */
+/* A câștigat varianta autorului: dacă modelul a rescris-o, iar nimic nu cerea asta, se întoarce exact cum era. La o pagină
+   se bătuse doar primul ecran; înapoi vine toată. */
 function adAsWas(ctx, main) {
   const own = adOwn(ctx);
   if (adMust(ctx).length || adStayed(own, main) >= 0.6) return null;
-  const piece = { ...own, idea: main.idea, hits: main.hits };
+  const body = adOnce(own.head, adText(ctx.doc).trim()) || own.body,
+    piece = { ...own, body, idea: main.idea, hits: main.hits };
   return { ...piece, score: adScore(ctx.doc, piece) };
 }
 /* ce se schimbă la imagine și ce scrie pe ea; un text care aduce ceva nou nu se arată */
@@ -889,13 +891,15 @@ async function stepPick(ctx, R) {
   ctx.st("rewrite", "run", "un om închipuit de AI alege, fără să știe care e a ta…");
   const L = amesteca(list).map(({ lit, x }) => ({ lit, at: x.at, t: adShown(doc, x.x) })),
     r = await askAd(ctx, "rewrite", pickPromptR(ctx, R, L), "omul închipuit alege…"),
-    o = readOmul(r.v, L);
+    /* „Varianta B” e tot litera B */
+    won = String(r.v.castiga ?? "").replace(/^\W*varianta\s+/i, ""),
+    o = readOmul({ ...r.v, castiga: won }, L);
   if (!o) throw { code: "invalid_json" };
   R.omul = savedPick(o, good, L.length);
   if (o.win) {
-    const won = good[o.win - 1];
-    R.alts = [R.main, ...R.alts].filter((x) => x !== won);
-    R.main = won;
+    const best = good[o.win - 1];
+    R.alts = [R.main, ...R.alts].filter((x) => x !== best);
+    R.main = best;
   }
   R.due = "final";
 }

@@ -644,6 +644,11 @@ describe("la o pagină se bat primele ecrane", () => {
     assert.doesNotMatch(prompt("trei"), /"jos"/);
     assert.match(R.main.body, /livrarea 19 lei\.\n\nHusa se scoate\.\nSe spală la mașină\.$/);
   });
+  it("dacă a câștigat pagina autorului și rămâne cum era, rămâne toată, nu doar primul ecran", async () => {
+    const { R } = await rewrite({ omul: pick("Rândul 1 are") }, { doc: page() });
+    assert.equal(R.omul.win, "autor");
+    assert.deepEqual([R.main.head, R.main.body], ["Rucsac de oraș", rows.join("\n")]);
+  });
   it("sub primul ecran pleacă doar rândul care aduce ceva nou; pe el, varianta întreagă", async () => {
     const jos = "Husa se scoate.\nÎl poartă 5.000 de clienți.\nScrie-ne „vreau rucsacul cel mare”.";
     const { R } = await rewrite({ final: final({ jos }) }, { doc: page() });
@@ -715,6 +720,15 @@ describe("un pas picat nu strică ce a venit înainte", () => {
     assert.doesNotMatch(own.state.m, /limit/);
     const odd = await rewrite({ omul: { castiga: "Z" } });
     assert.match(odd.state.m, /alegerea n-a mers: răspunsul n-a avut forma cerută/);
+    // „Varianta B” e tot o literă bună; altfel s-ar pierde o alegere făcută.
+    const worded = await rewrite({
+      omul: (prompt) => {
+        const v = pick("mâinile libere")(prompt);
+        return { ...v, castiga: `Varianta ${v.castiga}.` };
+      },
+    });
+    assert.deepEqual([worded.state.s, worded.R.omul.win], ["ok", "nou"]);
+    assert.equal(worded.R.main.idea, "Mergi la birou cu mâinile libere.");
   });
   it("dacă nu trece niciuna, se cer altele de la început", async () => {
     const [, , bad] = three().variante;

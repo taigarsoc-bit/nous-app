@@ -100,8 +100,10 @@ sunt de la clienți adevărați”).
 4. Trece materialul prin legile din atlas și scoate lista promisiunilor, cu dovada de care are nevoie fiecare.
 5. Dă sfaturi în ordinea dovezii și scrie varianta nouă, în patru pași:
    - **trei variante** care pornesc din locuri diferite ale minții: o scenă din viața omului, o întrebare la care nu știe
-     răspunsul, munca din spate, o probă pe care o face singur. Loviturile vin din `src/lib/nous/data/arsenal.json`, iar
-     regulile scrisului, din `pagina/comun/arsenal.js`. Pagina respinge orice variantă care aduce cifre, clienți, grabă,
+     răspunsul, munca din spate, o probă pe care o face singur. Scena e adevărată pentru cei mai mulți dintre oamenii pentru
+     care e făcut materialul și nu-i ceartă; la un anunț pe care omul îl caută singur (o mașină, o chirie) nu e scenă, ci
+     faptul pe care ceilalți îl ascund. Loviturile vin din `src/lib/nous/data/arsenal.json`, iar regulile scrisului, din
+     `pagina/comun/arsenal.js`. Pagina respinge orice variantă care aduce cifre, clienți, grabă,
      stoc, garanții sau promisiuni de sănătate pe care autorul nu le-a scris. O socoteală din numerele lui rămâne, dacă o
      poate face și cititorul: „8 lecții, 480 de lei, adică 60 de lei lecția”;
    - **un om alege orb.** Un AI îl joacă pe cel pentru care e făcut materialul, primește varianta autorului și pe cele
@@ -140,8 +142,9 @@ Câteva greșeli sigure le vede pagina și fără Claude, la orice fel: vina spu
 care omul plătește, câștigul garantat, promisiunea că vindecă, chiar dacă lângă ea scrie „medic”. Sumele mari promise pe lună
 nu se opresc, se întreabă omul dacă are dovada. Pagina caută doar vorbele pe care le știe: când tace, nu înseamnă că e bine.
 
-O analiză face 14 cereri către Claude. La reclama Google sunt 12, plus una dacă lipsesc rânduri după numărătoare, iar la poza
-unui produs sunt 7, fiindcă acolo nu e text de rescris și nu se simulează cumpărători. Reclamele nu intră în statisticile
+O analiză face 14 cereri către Claude, plus una dacă varianta finală aducea ceva ce n-a scris autorul și a trebuit cerută din
+nou. La reclama Google sunt 12, plus una dacă lipsesc rânduri după numărătoare, iar la poza unui produs sunt 7, fiindcă acolo
+nu e text de rescris și nu se simulează cumpărători. Reclamele nu intră în statisticile
 clipurilor sau ale filmelor.
 
 ## Ce e la fel peste tot
