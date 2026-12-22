@@ -774,12 +774,12 @@ async function main() {
       assert.ok(await fits(tab), `${kind}: pagina e mai lată decât ecranul`);
     }
     await tab.click("#tabs a[href='#atlas']");
-    assert.match(await tab.innerText("#aCount"), /din \d{3} de legi/);
+    assert.match(await tab.innerText("#aCount"), /din \d{3} (?:de )?legi/);
     await done(tab);
   });
   check("la /laborator, fără bară la sfârșit, atlasul tot se încarcă", async () => {
     const tab = await open("laborator#atlas", false);
-    assert.match(await tab.innerText("#aCount"), /din \d{3} de legi/);
+    assert.match(await tab.innerText("#aCount"), /din \d{3} (?:de )?legi/);
     await done(tab);
   });
   check("o ciornă primește singură data de azi; un clip postat, nu", async () => {
