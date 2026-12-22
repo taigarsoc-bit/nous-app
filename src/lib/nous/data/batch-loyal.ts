@@ -113,7 +113,7 @@ export const batchLoyal: Entry[] = [
     title: "Livrarea întârziată costă mai mult decât aduce una venită mai devreme",
     kicker: "Harter, Stich & Spann, JSR, 2024 · Ravula, JMA, 2023",
     summary:
-      "Când mâncarea comandată a venit mai târziu decât se promisese, oamenii au comandat din nou mai greu; când a venit mai devreme, ceva mai repede, dar câștigul a fost mai mic decât paguba. Pe o platformă de cumpărături, comenzile întârziate au primit nota 3,5 din 5, cele la timp 4,2, iar cele venite cu 11 zile mai devreme doar 4,4. Un termen prea optimist vinde azi și aduce mai puține reveniri.",
+      "Când mâncarea comandată a întârziat față de ora promisă, oamenii au comandat din nou mai greu; când a venit mai devreme, ceva mai repede, dar câștigul a fost mai mic decât paguba. Pe o platformă de cumpărături, comenzile întârziate au primit nota 3,5 din 5, cele la timp 4,2, iar cele venite în medie cu 11 zile mai devreme doar 4,4. Un termen prea optimist vinde azi și aduce mai puține reveniri.",
     mechanism:
       "Ziua promisă devine reperul omului. Ce vine după ea se simte ca o pierdere, iar pierderile cântăresc de obicei mai mult decât câștigurile la fel de mari. În experimente, cine făcuse mai mult decât promisese nici n-a fost văzut ca muncind mai mult. E o explicație probabilă.",
     substrate:
@@ -136,7 +136,7 @@ export const batchLoyal: Entry[] = [
         cite: "Ravula, JMA, 2023",
         n: "942 de comenzi de pe o platformă online: câte 314 întârziate, la timp și venite mai devreme",
         result:
-          "Nota medie: 3,45 cu vreo două zile întârziere, 4,16 la timp, 4,41 cu 11 zile mai devreme. O legătură, nu un experiment.",
+          "Nota medie: 3,45 cu vreo două zile întârziere, 4,16 la timp, 4,41 în medie cu 11 zile mai devreme. O legătură, nu un experiment.",
         status: "mic",
       },
       {
@@ -388,13 +388,13 @@ export const batchLoyal: Entry[] = [
     kicker:
       "Schmitt, Skiera & Van den Bulte, Journal of Marketing, 2011 · Wolters & Gedenk, Journal of Marketing Behavior, 2019",
     summary:
-      "La o bancă din Germania, după aproape trei ani mai erau clienți 82 din 100 dintre cei veniți la recomandarea cuiva și 79 din 100 dintre ceilalți. La o firmă de telecomunicații au plecat tot mai rar, dar acolo au adus mai puțini bani, nu mai mulți ca la bancă. Când cel care i-a adus pleacă și el, avantajul se întoarce pe dos: pleacă mai ușor decât ceilalți.",
+      "La o bancă din Germania, după aproape trei ani mai erau clienți 82 din 100 dintre cei veniți la recomandarea cuiva și 79 din 100 dintre ceilalți. Și la o firmă de telecomunicații au plecat mai rar, dar acolo au adus mai puțini bani, nu mai mulți ca la bancă. Când cel care i-a adus pleacă și el, avantajul se întoarce pe dos: pleacă mai ușor decât ceilalți.",
     mechanism:
       "Prietenul știe și firma, și omul, deci îl trimite când se potrivesc. Apoi rămâne o legătură: pleci mai greu din locul unde e și el. Datele băncii se potrivesc cu amândouă, dar sunt legături, nu un experiment.",
     substrate:
       "Nu e o scanare a creierului. S-au numărat zile de client, plecări și câștigul firmei de la fiecare om.",
     evidence:
-      "Schmitt, Skiera și Van den Bulte, Journal of Marketing, 2011, 75:46–59, citit pe secțiuni: 5.181 de clienți veniți prin recomandare și 4.633 veniți altfel, în 2006, urmăriți până la 33 de luni. Cine recomanda primea un tichet de 25 de euro. Ținând cont de vârstă, sex și luna venirii, cei recomandați au plecat cu 18% mai rar; la sfârșit mai erau clienți 82,0%, față de 79,2%. În medie aduceau cu un sfert mai mult pe zi, dar avantajul s-a topit în vreo 29 de luni. Pe șase ani, un client recomandat valora cu 16% mai mult. Van den Bulte și colab., Journal of Marketing Research, 2018, 55:132–146, citit pe secțiuni: 1.799 de perechi de la aceeași bancă. Cât timp prietenul era client, cei aduși plecau cu vreo 40% mai rar decât clienții obișnuiți; după ce pleca el, de aproape patru ori mai des. Wolters și Gedenk, Journal of Marketing Behavior, 2019, 3:335–353 (am citit rezumatul): la o firmă de telecomunicații, tot mai puține plecări, dar câștig mai mic pe client.",
+      "Schmitt, Skiera și Van den Bulte, Journal of Marketing, 2011, 75:46–59, citit pe secțiuni: 5.181 de clienți veniți prin recomandare și 4.633 veniți altfel, în 2006, urmăriți până la 33 de luni. Cine recomanda primea un tichet de 25 de euro. Ținând cont de vârstă, sex și luna venirii, cei recomandați au plecat cu 18% mai rar; la sfârșit mai erau clienți 82,0%, față de 79,2%. În medie aduceau cu un sfert mai mult pe zi, dar avantajul s-a topit în vreo 29 de luni. Pe șase ani, un client recomandat valora cu 16% mai mult. Van den Bulte și colab., Journal of Marketing Research, 2018, 55:132–146, citit pe secțiuni: 1.799 de perechi de la aceeași bancă. Cât timp prietenul era client, cei aduși plecau cu vreo 40% mai rar decât clienții obișnuiți; după ce pleca el, de aproape patru ori mai des. Wolters și Gedenk, Journal of Marketing Behavior, 2019, 3:335–353 (am citit rezumatul): la o firmă de telecomunicații, de asemenea mai puține plecări, dar câștig mai mic pe client.",
     signature: "„Aici m-a trimis Andrei și tot aici vine și el.”",
     recognize:
       "Întreabă-ți clienții cei mai vechi cum au ajuns la tine. Numără de câte ori auzi un nume de om în loc de „pe internet”.",
