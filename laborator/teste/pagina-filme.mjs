@@ -157,6 +157,29 @@ export function filmCases({ check, open, done, again, failed, analyse, film }) {
       await done(tab);
     },
   );
+  check("film lung: când câștigă filmul fără salut, începe cu vorbele autorului", async () => {
+    const tab = await open("?ms=5");
+    await tab.evaluate(() => {
+      window.__ANSWER = (p) => {
+        if (!/^Ești omul de mai jos[^]*primele 45 de secunde ale filmului/.test(p)) return undefined;
+        const [, castiga] = p.match(/<varianta litera="(\w)">\nOmul se numea Toma/);
+        return { castiga, cat: "clar", oprit: "barca legată" };
+      };
+    });
+    const hello =
+      "Bună ziua și bun venit pe canal! Azi vorbim despre un lac care a plecat. Sper să vă placă.";
+    await analyse(tab, "film", NAME, film.replace(/^[^]*?(?=CINE A VĂZUT)/, `${hello}\n\n`));
+    const seen = await tab.innerText("#sec-open");
+    assert.match(
+      seen,
+      /Deschiderea\s+Omul se numea Toma și păzea bărcile\.[^]*Ideea: Fără salut: filmul începe cu vorbele tale\.[^]*A luat-o pe asta, clar\. L-a oprit: barca legată\.\s+Față de a ta: Salutul și anunțul au ieșit\.[^]*primele 3 propoziții au ieșit \(0:00–0:0\d\), iar filmul începe de aici\./,
+    );
+    const plain = await copied(tab, tab.locator("[data-copy-film=text]"));
+    assert.match(plain, /^CINE A VĂZUT ULTIMUL APA\?\s+Omul se numea Toma/);
+    assert.ok(!plain.includes("Bună ziua"));
+    assert.deepEqual(await failed(tab, "films"), []);
+    await done(tab);
+  });
   check("film lung: o analiză veche, fără deschidere, arată ca înainte", async () => {
     const doc = filmDoc(),
       tab = await open("?ms=5", true, { db: { films: { [doc.slug]: doc } } });

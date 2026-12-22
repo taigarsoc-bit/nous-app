@@ -653,7 +653,7 @@
       if (down("omfail")) throw { code: "upstream_error", message: "x" };
       const V = [...p.matchAll(/<varianta litera="(\w)">\n([\s\S]*?)\n<\/varianta>/g)],
         by = (part) => (V.find((v) => v[2].includes(part)) || V[0])[1],
-        win = by(MODE === "omulmeu" ? "s-a trezit fără lac. Bărcile" : "Pontonul"),
+        win = by(MODE === "omulmeu" ? "s-a trezit fără lac. Bărcile" : "Toma pune piciorul"),
         [a, b] = /ultimele cuvinte/.test(p)
           ? [by("Caietul lui Toma"), by("găleata")]
           : [win, by("fără lac, într-o")];

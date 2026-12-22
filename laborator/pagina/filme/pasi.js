@@ -2614,12 +2614,16 @@ const checkPromptF = (ctx, L) => {
 Vorbele pe care textul filmului le pune între ghilimele, de orice fel, sunt citate: rămân cuvânt cu cuvânt, întregi și spuse de același om; dacă lipsește un cuvânt, e altul sau sunt puse la altcineva, scrii "altfel".${F.turns.length ? ` Numele din paranteze pătrate e cel care vorbește, până la următorul nume: dacă vorbele sau faptele unuia ajung la altul, scrii "altfel".` : ""}${
     L.some((e) => e.open)
       ? `
-La [deschidere nouă] și la [final nou], textul e scris din nou din scene aflate în alte părți ale filmului, puse la DIN FILM. Nu contează ce lipsește din vechi, nici că o scenă e mutată în față sau spusă la prezent. Un citat poate fi luat și pe jumătate, dacă ce rămâne e cuvânt cu cuvânt și înseamnă același lucru. Întrebările, îndemnurile și gândurile despre cel care se uită nu sunt fapte. Scrii "altfel" doar dacă textul spune ceva ce nu e nici la DIN FILM, nici la VECHI, dacă pune vorbele altcuiva, altă zi sau altă cifră, ori dacă un lucru nedovedit în film devine sigur.`
+La [deschidere nouă] și la [final nou], textul e scris din nou din scene aflate în alte părți ale filmului, puse la DIN FILM. Nu contează ce lipsește din vechi, nici că o scenă e mutată în față sau spusă la prezent. Un citat poate fi luat și pe jumătate, dacă ce rămâne e cuvânt cu cuvânt și înseamnă același lucru. Întrebările, îndemnurile și gândurile despre cel care se uită nu sunt fapte. Scrii "altfel" doar dacă textul spune ceva ce nu e nici la DIN FILM, nici la VECHI, dacă pune vorbele altcuiva, altă zi sau altă cifră, ori dacă un lucru nedovedit în film devine sigur.${
+          L.some((e) => e.from0)
+            ? ` Dacă scrie că ține și locul scenei de la început, contează și ce lipsește: dacă pleacă o cifră, o condiție sau o explicație de care atârnă restul filmului, scrii "nesigur" și care anume.`
+            : ""
+        }`
       : ""
   }${
     L.some((e) => e.after)
       ? `
-La [reia scena din deschidere], omul a auzit deja, la începutul filmului, ce e la S-A AUZIT DEJA; de aceea textul nou nu mai spune o dată tot ce era la VECHI, iar asta e bine. Scrii "altfel" doar dacă NOU spune ceva fals sau dacă la VECHI era un fapt care nu e nici la S-A AUZIT DEJA, nici la NOU.${
+La [reia scena din deschidere], omul a auzit deja, la începutul filmului, ce e la S-A AUZIT DEJA; de aceea textul nou nu mai spune o dată tot ce era la VECHI, iar asta e bine. Un amănunt mărunt care se pierde („de anul trecut”, „mergea bine”) nu contează. Scrii "altfel" doar dacă NOU spune ceva fals. Dacă la VECHI era o cifră, o condiție, un pas sau o limită care nu e nici la S-A AUZIT DEJA, nici la NOU, scrii "nesigur" și care anume.${
           L.some((e) => e.join)
             ? ` La [leagă filmul de deschidere] s-au pus doar câteva cuvinte în fața propoziției autorului: scrii "altfel" doar dacă ele greșesc vremea, locul sau omul.`
             : ""
@@ -2632,7 +2636,7 @@ ${L.map((e, i) => {
   if (e.after)
     return `${i + 1}. [${e.join ? "leagă filmul de deschidere" : "reia scena din deschidere"}] S-A AUZIT DEJA: ${cut(e.after.main.t.replace(/\s+/g, " "), 900)} | VECHI: ${cut(q(e.a, e.b), 900)} | NOU: ${e.t} | DUPĂ: ${cut(q(e.b + 1, e.b + 2), 260)}`;
   if (e.open)
-    return `${i + 1}. [${e.a === 1 ? "deschidere nouă" : "final nou"}] VECHI: ${cut(q(e.a, e.b), 900)} | DIN FILM: ${madeOfF(
+    return `${i + 1}. [${e.a === 1 ? "deschidere nouă" : "final nou"}]${e.from0 ? ` Ține și locul scenei de la început (propozițiile ${e.from0}–${e.b}).` : ""} VECHI: ${cut(q(e.a, e.b), 900)} | DIN FILM: ${madeOfF(
       F,
       e.t,
       e.from,
@@ -2917,7 +2921,7 @@ async function stepRewriteF(ctx, only, add) {
   const v = await verifyEdits(ctx, edits.concat(open), no);
   edits = v.edits.filter((e) => !e.open);
   no = v.no;
-  settleOpenF(A);
+  settleOpenF(A, F);
   put();
   const R = A.rewrite;
   const o = { title: doc.title, keyword: doc.keyword },

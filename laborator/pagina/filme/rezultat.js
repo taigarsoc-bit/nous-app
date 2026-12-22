@@ -218,7 +218,7 @@ function openAroundF(doc, p) {
       ? `<b>Precizarea ta se aude la ${mmss(F.clock.end(at))}</b>, ca să nu taie scena: ${said(late)}`
       : "",
     echo
-      ? `<b>Scena asta revine la ${mmss(F.clock.at(echo.a))}.</b> Ca să nu se audă de două ori, acolo merge mai departe așa: „${esc(echo.t)}”`
+      ? `<b>Scena asta revine la ${mmss(F.clock.at(echo.a))}.</b> Ca să nu se audă de două ori, acolo merge mai departe așa: „${esc(echo.t)}”${echo.q ? ` <b>De verificat:</b> ${dot(echo.q)}` : ""}`
       : "",
     twice.length
       ? `<b>Ce se aude aici se mai spune o dată la ${mmss(F.clock.at(twice[0]))}.</b> Acolo scurtează tu, altfel pare că s-a stricat filmul.`
@@ -244,7 +244,7 @@ function openPartHtml(doc, p, live, first) {
   return `<h4>${e ? "Finalul" : "Deschiderea"}</h4>${openTextF(m.t)}${m.idea ? `<p><b>Ideea:</b> ${dot(m.idea)}</p>` : ""}<p>${openPickF(p, e, first)}</p>${
     m.same
       ? ""
-      : `${ch.length ? `<p class="small"><b>Față de ${e ? "al tău" : "a ta"}:</b> ${ch.map(dot).join(" ")}</p>` : ""}${m.q ? `<p class="small"><b>De verificat:</b> ${dot(m.q)}</p>` : m.k || live ? "" : '<p class="small"><b>Nu l-a citit încă al doilea Claude, cel care caută fapte schimbate:</b> citește-l tu cu atenție.</p>'}${openRowF(doc, `${e ? 1 : 0}-main`, `E deja în textul îmbunătățit, în locul ${e ? "ultimelor" : "primelor"} ${n === 1 ? "propoziții" : `${n} ${de(n)}propoziții`} (${mmss(C.at(p.a))}–${mmss(C.end(p.b))}).`)}${openAroundF(doc, p)}`
+      : `${ch.length ? `<p class="small"><b>Față de ${e ? "al tău" : "a ta"}:</b> ${ch.map(dot).join(" ")}</p>` : ""}${m.q ? `<p class="small"><b>De verificat:</b> ${dot(m.q)}</p>` : m.k || live ? "" : '<p class="small"><b>Nu l-a citit încă al doilea Claude, cel care caută fapte schimbate:</b> citește-l tu cu atenție.</p>'}${openRowF(doc, `${e ? 1 : 0}-main`, m.cut ? `În textul îmbunătățit ${n === 1 ? "prima propoziție a ieșit" : `primele ${n} ${de(n)}propoziții au ieșit`} (${mmss(C.at(p.a))}–${mmss(C.end(p.b))}), iar filmul începe de aici.` : `E deja în textul îmbunătățit, în locul ${e ? "ultimelor" : "primelor"} ${n === 1 ? "propoziții" : `${n} ${de(n)}propoziții`} (${mmss(C.at(p.a))}–${mmss(C.end(p.b))}).`)}${openAroundF(doc, p)}`
   }`;
 }
 /* ce se întâmplă în capul omului: momentul, acum, cu cea nouă și legea, o singură dată fiecare */

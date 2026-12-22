@@ -81,6 +81,9 @@ Primește scriptul cu titlurile capitolelor pe rânduri separate (merge și îna
    rândul scris pe măsura ei. Dacă alege textul autorului, acela rămâne.
    - Se înlocuiește doar ce nu e încă film: tot ce e până la primul titlu sau, fără titluri, paragrafele în care autorul
      salută, se prezintă și anunță. Precizările lui („nu țin loc de medic”) rămân, după primul paragraf.
+   - La alegere intră și filmul lui fără salut, cu vorbele lui: în probe a câștigat des, iar atunci nu se mai scrie nimic.
+     O variantă care spune chiar scena de la început îi ține locul, ca scena să se audă o singură dată, strânsă; codul nu o
+     lasă să înlocuiască o explicație, o limită sau mai mult de un amănunt cu cifră.
    - Filmul se aude întreg, deci o cerere aparte leagă deschiderea de rest: ce propoziție a autorului rămâne imediat după ea,
      un cuvânt de legătură („Azi sunt apicultor…”) și cum merge mai departe, la locul ei, scena adusă în față, ca să nu se
      audă de două ori. Codul nu lasă reluarea să scoată o cifră, un nume, o vorbă a cuiva sau o limită. Ce nu mai e spus
