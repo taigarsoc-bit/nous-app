@@ -113,7 +113,7 @@ const clipCraft = (ctx) => {
     own = CLIP_KIND[ctx.chk.dialog ? "umor" : ctx.kind];
   return `UN CLIP SE AUDE ȘI SE VEDE
 - Vorbești cu un singur om, cu „tu”, ca unui prieten care stă în fața ta, chiar dacă autorul spune „voi”; la „dumneavoastră” rămâi doar dacă așa le spune el. Aude o singură dată și nu poate da înapoi: propoziții scurte, dar întregi, legate una de alta, cum vorbește un om. Una de două-trei cuvinte apasă o dată sau de două ori în tot clipul; mai des, sună a telegramă. Spune-l cu voce tare în cap: unde te împiedici, schimbi.
-- Prima propoziție are cel mult 15 cuvinte și din ea un străin pricepe despre ce e. O scenă la prezent spune și ea despre ce e: „apeși frâna și pedala se duce în podea” e despre frâne. Nu pune în locul ei un rezumat. Până la a treia propoziție, lucrul are și nume: „lichidul de frână”, nu „lichidul ăsta”. Cine aude o singură dată nu stă să ghicească.${kw ? `\n- „${kw}” e ce scrie omul în căutare: îl spui o dată, în primele 15 cuvinte, dacă acolo cade firesc. Dacă sună pus cu forța, îl lași pentru scrisul de pe ecran.` : ""}
+- Prima propoziție are cel mult 15 cuvinte și din ea un străin pricepe despre ce e. La clip poate fi despre el, despre ce ai pățit tu sau despre lucrul din mână, fiindcă se și vede. O scenă la prezent spune și ea despre ce e: „apeși frâna și pedala se duce în podea” e despre frâne. Nu pune în locul ei un rezumat. Până la a treia propoziție, lucrul are și nume: „lichidul de frână”, nu „lichidul ăsta”. Cine aude o singură dată nu stă să ghicească.${kw ? `\n- „${kw}” e ce scrie omul în căutare: îl spui o dată, în primele 15 cuvinte, dacă acolo cade firesc. Dacă sună pus cu forța, îl lași pentru scrisul de pe ecran.` : ""}
 - Dacă îl ține pe loc un gând („mai merge o iarnă”), i-l spui tu, cu vorbele lui, apoi i-l întorci.
 - Explicația merge din pas în pas până la ce pățește el: ce se strică, de ce, ce urmează. Dacă autorul s-a oprit la jumătate, o duci tu până la capăt, cu ce știe oricine din meserie; pagina îi arată ce ai pus în plus, ca să confirme. Un singur „poate” în tot clipul, unde chiar e nevoie.
 - Proba se vede: un obiect, un gest, două lucruri puse alături, din ce are autorul la îndemână, filmate cu telefonul. Cât o arăți, vorbele arată cu degetul („Uite.”, „Aici.”, „Ascultă.”), nu descriu.
@@ -165,18 +165,29 @@ Răspunde DOAR cu JSON: {"om":"…","tare":"…","autor":{"cadru":"…","proba":
   }
 - "scos": ce ai scos din textul autorului și cu ce ai înlocuit, cel mult 5 rânduri scurte; [] dacă nimic.`;
 }
-/* cum îi ajunge omului o variantă: ce vede și ce aude, scris la fel la toate */
-const clipShow = (x) =>
-  clipSafe(
-    `SE VEDE: ${x.cadru || "cineva vorbește la cameră"}${x.proba ? `; pe parcurs: ${x.proba}` : ""}\n${x.t ? `SE AUDE: ${x.t}` : `SE AUDE LA ÎNCEPUT: ${x.a}\nSE AUDE LA SFÂRȘIT: ${x.z}`}`,
+/* Cum îi ajunge omului o variantă, scrisă la fel la toate: pe primele două rânduri stă ce prinde înainte să dea mai departe. */
+function clipShow(x) {
+  const all = clipSents(x.t || x.a);
+  return clipSafe(
+    [
+      ["SE VEDE ÎNTÂI", x.cadru || "cineva vorbește la cameră"],
+      ["SE AUDE ÎNTÂI", all.slice(0, 2).join(" ")],
+      ["SE VEDE APOI", x.proba],
+      ["SE AUDE APOI", all.slice(2).join(" ")],
+      ["SE AUDE LA SFÂRȘIT", x.z],
+    ]
+      .filter(([, t]) => t)
+      .map(([k, t]) => `${k}: ${t}`)
+      .join("\n"),
   );
+}
 const clipOmul = (ctx, om, variante) =>
   omulPrompt({
     cine: om
       ? `Ești cel căruia îi vorbește clipul: ${om}`
       : "Ești un om obișnuit, cu telefonul în mână.",
     scena:
-      "E seară și derulezi printre clipuri de la oameni pe care nu-i urmărești. Pe fiecare îl auzi o singură dată, nu poți da înapoi și treci mai departe de cum te plictisește.",
+      "E seară și derulezi printre clipuri de la oameni pe care nu-i urmărești. Pe fiecare îl auzi o singură dată, nu poți da înapoi și treci mai departe de cum te plictisește. Ți se cere întâi să rămâi până la capăt, apoi, dacă îți spune ce să faci, să faci.",
     vrea: "rămâi până la capăt sau să faci ceva după",
     ce: `un clip scurt, cu ce se vede și ce se aude în el${clipLong(ctx) ? "; la fiecare ai doar începutul și sfârșitul" : ""}`,
     variante,
@@ -237,7 +248,7 @@ ${clipPicked(ctx, R)}
 
 ${R.omul ? `CE A ZIS CEL CARE A ALES:\n${clipSafe(clipSaid(R.omul))}\n` : ""}${clipProofs(R)}
 CUM LUCREZI
-- Ce l-a oprit și ce l-a făcut să vrea rămân cuvânt cu cuvânt.
+- Începi cu ce l-a oprit, cuvânt cu cuvânt: dacă e din cea aleasă, primele ei rânduri rămân primele; dacă e dintr-o altă variantă, cu acela începi. De acolo mergi în ordinea celei alese, unde fiecare rând îl cheamă pe următorul. Rămâne cuvânt cu cuvânt și ce l-a făcut să vrea.
 - Niciun rând bun nu se pierde: dacă scoți unul din cea aleasă, în locul lui vine ceva mai tare. Mai scurt nu înseamnă mai bun.${R.strong ? `\n- Rândul cel mai tare al autorului rămâne, măcar cu faptul din el: „${clipSafe(R.strong)}” Dacă omul nu-l crede, îi pui alături motivul; nu îl scoți.` : ""}
 - Ce merită furat intră doar dacă se leagă firesc, în locul unui rând mai slab, nu pe lângă el.
 - Locul moale îl ascuți: mai scurt, mai concret sau cu proba arătată. Cum ar spune el îți dă tonul, nu cuvintele.

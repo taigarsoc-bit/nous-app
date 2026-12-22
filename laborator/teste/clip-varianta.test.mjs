@@ -268,12 +268,12 @@ describe("textul lung, lucrat pe margini", () => {
     assert.equal(items.at(-1).s, "Bea și tu.");
   });
   it("omul vede la toate, și la autor, tot doar marginile", () => {
-    const own = P.clipOwn(ctx, null);
+    const own = P.clipShow(P.clipOwn(ctx, null));
     assert.match(
-      P.clipShow(own),
-      /^SE VEDE: cineva vorbește la cameră\nSE AUDE LA ÎNCEPUT: Propoziția 1 /,
+      own,
+      /^SE VEDE ÎNTÂI: cineva vorbește la cameră\nSE AUDE ÎNTÂI: Propoziția 1 [^\n]*\nSE AUDE APOI: Propoziția 3 [^\n]*\nSE AUDE LA SFÂRȘIT: Propoziția 22 /,
     );
-    assert.doesNotMatch(P.clipShow(own), /Propoziția 10 /);
+    assert.doesNotMatch(own, /Propoziția 10 /);
     assert.match(P.clipOmul(ctx, "", []), /doar începutul și sfârșitul/);
   });
 });
@@ -316,9 +316,13 @@ describe("omul alege orb, apoi se face varianta de filmat", () => {
       omul: (p) => ((said = p), picks("Pui mâna")(p)),
     });
     assert.doesNotMatch(said, /autor|textul de acum|undefined/);
-    assert.equal(said.match(/^SE VEDE: /gm).length, 4);
+    assert.equal(said.match(/^SE VEDE ÎNTÂI: /gm).length, 4);
     // Și textul autorului are imaginile lui, ca să nu piardă doar fiindcă la el n-ar fi nimic de văzut.
-    assert.match(said, /SE VEDE: Un electrician lângă tablou\.\nSE AUDE: Bună, prieteni!/);
+    // Pe primele două rânduri stă ce prinde înainte să dea mai departe: primul cadru și primele două propoziții.
+    assert.match(
+      said,
+      /SE VEDE ÎNTÂI: Un electrician lângă tablou\.\nSE AUDE ÎNTÂI: Bună, prieteni! Priza caldă nu e normală\.\nSE AUDE APOI: Un fir/,
+    );
     assert.match(said, /Ești cel căruia îi vorbește clipul: Cineva care are boiler\./);
   });
   it("varianta de filmat pornește de la cea aleasă și știe ce a zis omul", async () => {
@@ -334,6 +338,7 @@ describe("omul alege orb, apoi se face varianta de filmat", () => {
     });
     assert.ok(said.includes(`SE AUDE: ${SCENE}`));
     assert.match(said, /a câștigat cea aleasă \(clar\); l-a oprit: mâna pe priză/);
+    assert.match(said, /Începi cu ce l-a oprit[^\n]*mergi în ordinea celei alese/);
     assert.match(said, /locul moale al câștigătoarei: finalul/);
     assert.match(said, /Rândul cel mai tare al autorului rămâne[^\n]*„Priza caldă nu e normală\.”/);
     assert.match(said, /scenă la prezent spune și ea despre ce e/);

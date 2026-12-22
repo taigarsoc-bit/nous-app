@@ -120,7 +120,7 @@ export function clipCases({ check, open, done, again, failed, analyse, clip }) {
       );
       assert.match(
         man,
-        /SE AUDE LA ÎNCEPUT: Toamna a 1-a[^\n]*\nSE AUDE LA SFÂRȘIT: Toamna a 22-a/,
+        /SE AUDE ÎNTÂI: Toamna a 1-a[^\n]*\n[^]*?SE AUDE APOI: Toamna a 3-a[^\n]*\nSE AUDE LA SFÂRȘIT: Toamna a 22-a/,
       );
       assert.doesNotMatch(man, /a 12-a frunză/);
       const { items } = await saved(tab);

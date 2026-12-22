@@ -52,11 +52,13 @@ s-a sprijinit ultimul răspuns.
 3. Trece textul prin toate legile din atlasul Nous, una câte una, și spune care lucrează, care lipsește și care e folosită
    într-un fel de evitat.
 4. Dă sfaturi în ordinea dovezii, apoi face varianta nouă, din trei cereri. Întâi trei variante care pornesc din locuri
-   diferite: mijlocul întâmplării, o probă arătată la cameră, ce crede omul greșit. Apoi un om închipuit de AI alege între ele
-   și textul autorului, fără să știe care e a cui; toate patru au imagini la fel de bune, ca să se bată textele. La urmă,
-   varianta de filmat, făcută din cea aleasă, cu ce a mai prins de la celelalte, cu ce se vede la început, la mijloc și la
-   sfârșit și cu ce se întâmplă în capul omului, moment cu moment. Dacă e ales textul autorului, rămâne al lui și se schimbă
-   doar ce era de reparat.
+   diferite: mijlocul întâmplării, o probă arătată la cameră, ce crede omul greșit; la o poveste, clipa cea mai încordată,
+   ce a rămas de atunci, primul lucru neobișnuit. Apoi un om închipuit de AI alege între ele și textul autorului, fără să
+   știe care e a cui; toate patru au imagini la fel de bune, ca să se bată textele, iar la fiecare vede întâi primul cadru
+   și primele două propoziții. La urmă, varianta de filmat, făcută din cea aleasă, cu ce a mai prins de la celelalte, cu ce
+   se vede la început, la mijloc și la sfârșit și cu ce se întâmplă în capul omului, moment cu moment. Dacă e ales textul
+   autorului, rămâne al lui și se schimbă doar ce era de reparat.
+   - Din mai multe sfaturi înșirate, unul se spune până la capăt, iar celelalte rămân scrise pe ecran.
    - La un text de peste 220 de cuvinte se bat doar începuturile și sfârșiturile; mijlocul îl strânge varianta de filmat.
    - O variantă care aduce cifre, nume, clienți, păreri sau laude nu intră la alegere. Ce spune varianta nouă și n-a scris
      autorul (o explicație dusă până la capăt, un pas în plus) se vede sub ea, ca s-o confirme el.
