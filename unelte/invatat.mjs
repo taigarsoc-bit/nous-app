@@ -32,7 +32,7 @@ export const simplu = (text) =>
 export const slug = (text) => simplu(text).replace(/ /g, "-").slice(0, 60).replace(/-$/, "");
 const eZi = (text) =>
   /^\d{4}-\d{2}-\d{2}$/.test(text ?? "") && !Number.isNaN(Date.parse(`${text}T00:00:00Z`));
-const zileDeLa = (zi, azi) => Math.round((Date.parse(azi) - Date.parse(zi)) / ZI);
+export const zileDeLa = (zi, azi) => Math.round((Date.parse(azi) - Date.parse(zi)) / ZI);
 
 // Un fișier: câmpuri între două rânduri cu ---, apoi textul liber.
 export function parse(text) {

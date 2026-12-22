@@ -16,7 +16,6 @@ const page = fromPage([
   "checkScript",
   "checkFilm",
   "checkAd",
-  "parseFilm",
   "judgeQ",
   "fq",
   "G_META",
@@ -69,8 +68,8 @@ export function filtreaza(fel, text, o = {}, imagine = null) {
     res = check.res;
     intrebari = page.G_JUDGE.map((id) => [id, page.G_META[id], page.judgeQ(id, check.n)]);
   } else if (fel === "film") {
-    const film = page.parseFilm(text);
-    res = page.checkFilm(text, { title: o.titlu, keyword: o.cuvant }).res;
+    const film = page.checkFilm(text, { title: o.titlu, keyword: o.cuvant });
+    res = film.res;
     intrebari = page.F_JUDGE.map((id) => [id, page.Y_META[id], page.fq(id, film)]);
   } else {
     const confirmat = (o.adevarat ?? "")
@@ -110,7 +109,13 @@ export function filtreaza(fel, text, o = {}, imagine = null) {
           "Citește textele puse pe imagine și dă-le filtrului cu --imagine: o listă JSON de { t: textul, h: înălțimea literei mici în % din lățimea imaginii, fg și bg: culoarea literei și a fundalului, main: true la mesajul principal }.",
         ]);
   }
-  const conteaza = res.filter((rule) => !rule.na);
+  // Aceleași explicații ca în pagină, dar aici nu există formular.
+  const numarate = res
+    .filter((rule) => !rule.na)
+    .map((rule) => ({ ...rule, detail: rule.detail.replaceAll(" în formular", "") }));
+  // Ce știe doar omul și n-a spus încă nu e nici trecut, nici picat.
+  const deIntrebat = numarate.filter((rule) => rule.asks && !rule.ok);
+  const conteaza = numarate.filter((rule) => !deIntrebat.includes(rule));
   return {
     fel,
     trec: conteaza.filter((rule) => rule.ok).length,
@@ -118,6 +123,10 @@ export function filtreaza(fel, text, o = {}, imagine = null) {
     opresc: conteaza.filter((rule) => !rule.ok && rule.stop),
     pica: conteaza.filter((rule) => !rule.ok && !rule.stop),
     trecute: conteaza.filter((rule) => rule.ok),
+    deIntrebat: deIntrebat.map((rule) => ({
+      ...rule,
+      detail: `întreabă omul dacă e adevărat: „${page.R_CONFIRM[rule.asks]}”. Dacă da, adaugă --adevarat ${rule.asks}`,
+    })),
     intrebari: intrebari.map(([id, meta, q]) => ({
       id,
       nume: meta.name,
@@ -133,7 +142,7 @@ export function filtreaza(fel, text, o = {}, imagine = null) {
 
 export function arata(r, log = console.log) {
   const rand = (rule) =>
-    `  ${rule.id}. ${rule.name}: ${rule.detail}\n      de ce: ${rule.why}\n      dovada: ${rule.ev}. ${rule.src}`;
+    `  ${rule.id}. ${rule.name}: ${rule.detail}\n      de ce: ${rule.why}\n      dovada: ${rule.ev}. ${rule.src}${rule.link ? `\n      citit la ${rule.citit}: ${rule.link}` : ""}`;
   log(`NUMĂRAT DIN TEXT: ${r.trec} din ${r.din} reguli trec`);
   if (r.opresc.length) {
     log("\nNU PUBLICA AȘA. Legea sau platforma nu lasă:");
@@ -142,6 +151,10 @@ export function arata(r, log = console.log) {
   if (r.pica.length) {
     log("\nPICĂ:");
     r.pica.forEach((rule) => log(rand(rule)));
+  }
+  if (r.deIntrebat.length) {
+    log("\nDE ÎNTREBAT OMUL:");
+    r.deIntrebat.forEach((rule) => log(rand(rule)));
   }
   log(
     "\nDE JUDECAT DE TINE, AGENTULE. Răspunde la fiecare cu DA, NU sau NU SE APLICĂ și cu un citat:",

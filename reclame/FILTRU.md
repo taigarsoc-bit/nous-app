@@ -30,10 +30,12 @@ La imagini, citește întâi ce scrie pe ele și dă filtrului ce ai văzut, cu 
 
 `h` e înălțimea literei mici (x) în procente din lățimea imaginii. Sunt estimările tale, deci spune-o.
 
+Filtrul scrie pe rând ce oprește publicarea (legea sau platforma), ce mai pică, ce trebuie să-l întrebi pe om și ce ai de
+judecat tu. Ce confirmă omul adaugi la `--adevarat`; ce nu a confirmat nu trece.
+
 ## 3. Răspunde la întrebările de judecat
 
-Filtrul ți le scrie. La fiecare răspunzi DA, NU sau NU SE APLICĂ, cu un citat sau cu ce se vede. Fără citat, răspunsul e
-„nu știu”, nu DA.
+La fiecare răspunzi DA, NU sau NU SE APLICĂ, cu un citat sau cu ce se vede. Fără citat, răspunsul e „nu știu”, nu DA.
 
 ## 4. Trece-l prin legile din Nous
 

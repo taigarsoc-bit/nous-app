@@ -37,6 +37,7 @@ const DA = {
   recenzii: true,
   dovezi: true,
   oameni: true,
+  pagina: true,
   eticheta: true,
 };
 
@@ -53,6 +54,14 @@ describe("regulile pentru reclame, ca listă", () => {
       );
     }
     assert.ok(R_JUDGE.length > 10);
+  });
+  it("legile și regulile platformelor au linkul deschis și ziua în care au fost citite", () => {
+    for (const [id, rule] of Object.entries(R_META)) {
+      const scrisa = /^(lege|regulă de platformă)$/.test(rule.ev);
+      assert.equal(/^https:\/\//.test(rule.link ?? ""), scrisa, `${id}: linkul`);
+      assert.equal(/^\d{4}-\d{2}-\d{2}$/.test(rule.citit ?? ""), scrisa, `${id}: ziua`);
+      if (rule.stop) assert.ok(scrisa, `${id} oprește publicarea fără o lege sau o platformă`);
+    }
   });
   it("fiecare fel de material are destule reguli, și niciuna care nu i se potrivește", () => {
     for (const [kind] of R_KINDS) assert.ok(R_FOR(kind).length >= 6, kind);
@@ -188,6 +197,37 @@ describe("vorbele", () => {
   });
 });
 
+describe("ce s-a schimbat în lege și pe platforme", () => {
+  it("„eco” trece doar cu un fapt lângă el", () => {
+    fails("r40", "Rucsac ecologic, prietenos cu mediul.");
+    fails("r40", "Livrare neutră climatic, compensăm emisiile.");
+    passes("r40", "Ambalaj biodegradabil, certificat FSC.");
+    passes("r40", "Rucsac sustenabil: pânza e 100% din sticle reciclate.");
+    skips("r40", "Rucsac verde, durabil, pentru munte.");
+    skips("r40", "Economisești timp dimineața.");
+  });
+  it("majusculele și semnele puse ca să strige", () => {
+    fails("r42", "REDUCERI MARI la rucsacuri. Comandă de pe site.");
+    fails("r42", "Avem rucsacuri noi!!!");
+    fails("r42", "0fertă nouă la rucsacuri");
+    passes("r42", "Rucsacul LUMO are 20 de litri. Scrie la info@example.com. Cod VARA20.");
+    passes("r42", "Rucsac CASA VERDE, 20 de litri.", { what: "rucsacuri CASA VERDE" });
+  });
+  it("ce știe doar omul se confirmă, nu se presupune", () => {
+    for (const [id, key] of [
+      ["r34", "eticheta"],
+      ["r38", "oameni"],
+      ["r39", "pagina"],
+    ]) {
+      fails(id, "Rucsac de oraș.");
+      assert.equal(text("Rucsac de oraș.")[id].asks, key);
+      passes(id, "Rucsac de oraș.", { confirm: DA });
+      assert.ok(R_CONFIRM[key]);
+    }
+    assert.equal(text("Rucsac.", { kind: "reclama-text" }).r38, undefined);
+  });
+});
+
 describe("textul de pe imagine, după ce l-a citit Claude", () => {
   const look = (items) => run({ kind: "reclama-imagine", text: "Rucsac." }, items);
   it("mărimea, contrastul și câte cuvinte sunt", () => {
@@ -241,6 +281,20 @@ Exemplu Magazin S.R.L., CUI RO12345678, Strada Lalelelor nr. 4. Telefon 0212 345
     for (const id of ["r18", "r19", "r35", "r36"]) assert.ok(!rules[id].ok, id);
     assert.match(rules.r36.detail, /livrarea, returul/);
     assert.match(rules.r35.detail, /telefonul, emailul/);
+  });
+});
+
+describe("ce cere legea pe o pagină", () => {
+  const subsol =
+    "Retrageți-vă din contract aici. Garanția legală e de 2 ani. SAL. Protecția consumatorilor: anpc.ro. Producător: Atelier Exemplu, Strada Morii 3, atelier@example.com.";
+  it("vede ce lipsește, ce e vechi și spune că pictogramele nu se citesc din text", () => {
+    passes("r43", subsol, { kind: "pagina-produs" });
+    const gol = text("Rucsac de oraș.", { kind: "pagina-produs" }).r43;
+    assert.match(gol.detail, /anpc\.ro.*pictograma SAL.*producătorul.*verifică pe pagină/);
+    assert.ok(!gol.stop, "textul lipit poate fi incomplet, deci nu oprește publicarea");
+    assert.doesNotMatch(text("Bun venit.", { kind: "pagina-acasa" }).r43.detail, /producător/);
+    const vechi = text(`${subsol} https://ec.europa.eu/consumers/odr`, { kind: "pagina-acasa" });
+    assert.match(vechi.r43.detail, /scoate linkul/);
   });
 });
 

@@ -8,7 +8,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { fromPage } from "../laborator/construieste.mjs";
 import { exista, FARA_PROGRAME, git, nesalvate } from "./git.mjs";
-import { citeste, root, verifica as verificaInvataturile } from "./invatat.mjs";
+import { citeste, root, verifica as verificaInvataturile, zileDeLa } from "./invatat.mjs";
 import { legileDeAcum, legileDin, verificaLegile } from "./legi.mjs";
 import { cautaPrivat, cuvintePrivate } from "./privat.mjs";
 
@@ -24,6 +24,19 @@ export function cunoscute(legi) {
   return Object.fromEntries(
     Object.entries(toate).flatMap(([fel, ids]) => ids.map((id) => [`${fel}:${id}`, true])),
   );
+}
+
+// Legile și regulile platformelor se schimbă; după șase luni se deschid din nou.
+function citiriVechi(azi = new Date().toISOString().slice(0, 10)) {
+  const { R_META } = fromPage(["R_META"]);
+  const vechi = Object.entries(R_META).filter(
+    ([, rule]) => rule.citit && zileDeLa(rule.citit, azi) > 180,
+  );
+  return vechi.length
+    ? [
+        `regulile ${vechi.map(([id]) => id).join(", ")} din filtrul de reclame au fost citite acum peste șase luni: deschide din nou linkurile și schimbă ziua din „citit”`,
+      ]
+    : [];
 }
 
 function deComparat(cerut) {
@@ -141,7 +154,13 @@ export async function verificaTot({ scurt = false, fataDe = null } = {}) {
         ]),
       ])),
     );
-  return { parti, atentii, fataDe: base, invataturi: date.invataturi.length, legi: legi.length };
+  return {
+    parti,
+    atentii: [...atentii, ...citiriVechi()],
+    fataDe: base,
+    invataturi: date.invataturi.length,
+    legi: legi.length,
+  };
 }
 
 export function spune({ parti, atentii, invataturi, legi }, log = console.log) {

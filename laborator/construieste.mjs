@@ -120,23 +120,33 @@ export function rulesDoc() {
     Object.entries(meta)
       .map(
         ([id, rule]) =>
-          `### ${id}. ${rule.name}\n\n- **Dovada:** ${rule.ev}\n- **De ce contează:** ${rule.why}\n- **De unde:** ${rule.src}\n${rule.q ? `- **Întrebarea pusă lui Claude:** ${rule.q}\n` : ""}`,
+          `### ${id}. ${rule.name}\n\n- **Dovada:** ${rule.ev}\n- **De ce contează:** ${rule.why}\n- **De unde:** ${rule.src}${rule.link ? ` ([pagina citită la ${rule.citit}](${rule.link}))` : ""}\n${rule.stop ? "- **Oprește publicarea** dacă pică.\n" : ""}${rule.q ? `- **Întrebarea pusă lui Claude:** ${rule.q}\n` : ""}`,
       )
       .join("\n");
-  const { G_META: clip, Y_META: film } = fromPage(["G_META", "Y_META"]);
+  const { G_META, Y_META, R_META, R_KINDS } = fromPage(["G_META", "Y_META", "R_META", "R_KINDS"]);
+  const feluri = R_KINDS.map(([, label]) => label).join("; ");
   return `# Regulile laboratorului
 
 Fișier făcut automat din regulile paginii (\`npm run laborator\`). Nu-l schimba de mână.
 
-Eticheta spune de unde vine regula: ghidul unei platforme, un studiu, practica creatorilor sau doar o orientare.
+Eticheta spune de unde vine regula: o lege, regula unei platforme, un studiu, practica sau doar o orientare.
 Niciuna nu spune câte vizualizări iei.
 
 ## Clipuri scurte
 
-${table(clip)}
+${table(G_META)}
 ## Filme lungi de YouTube
 
-${table(film)}`;
+${table(Y_META)}
+## Reclame, produse, poze și pagini de magazin
+
+Pentru: ${feluri}. Fiecare regulă se aplică doar unde i se potrivește.
+
+Regulile din lege și cele ale platformelor sunt o listă de verificare, nu sfat de avocat. Legile românești au fost citite în
+copii neoficiale la zi, fiindcă portalul oficial nu s-a deschis; la o amendă sau la un caz neclar, verifică pe
+legislatie.just.ro sau întreabă un avocat.
+
+${table(R_META)}`;
 }
 
 // Ce au învățat amândoi, pe scurt, ca filtrul din pagină să țină cont: o învățătură pe rând.
