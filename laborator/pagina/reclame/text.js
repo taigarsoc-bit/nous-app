@@ -1164,6 +1164,17 @@ const R_META = {
     why: "Cine nu știe care i se potrivește amână.",
     q: "Omul are de ales între mai multe variante sau pachete. Scrie la fiecare pentru cine e ori ce are în plus față de cealaltă, cu aceleași rânduri la toate? NU dacă omul nu poate spune care i se potrivește sau dacă una costă cât alta și dă mai puțin; citeaz-o. NA dacă e o singură variantă.",
   },
+  r75: {
+    name: "Fiecare titlu spune ceva despre ce vinzi",
+    bad: "Ai titluri goale, care merg la orice",
+    la: R_SEARCH,
+    by: "numarat",
+    ev: "practică",
+    legi: ["titluri-vagi", "cernerea-clicurilor"],
+    src: "Aubin Le Quéré și Matias, Scientific Reports, 2025 (8.977 de teste pe un site de articole): titlurile prea vagi au strâns mai puține clicuri. Schlangenotto și Kundisch, ECIS, 2016 (citit rezumatul): la reclame din căutări, îndemnul n-a îmbunătățit neapărat reclama. Pragul, cel mult două titluri doar cu îndemn, e al nostru.",
+    fix: "Păstrează un singur îndemn. În locul celorlalte pune câte un fapt: mărimea, prețul, ziua în care ajunge.",
+    why: "Google arată cel mult trei titluri odată. Unul care merge la orice ocupă locul unuia care spune ce vinzi.",
+  },
 };
 const R_JUDGE = Object.keys(R_META).filter((k) => R_META[k].by === "judecat");
 const R_FOR = (kind) => Object.keys(R_META).filter((k) => R_META[k].la.includes(kind));

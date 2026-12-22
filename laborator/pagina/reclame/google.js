@@ -109,10 +109,18 @@ const gRoots = (t) =>
       .filter((w) => w && !G_STOP.has(w))
       .map((w) => w.slice(0, 5)),
   );
+/* „Transport gratis” și „Livrare gratuită” sunt o singură idee; la fel „cumpără” și „comandă” */
+const gIdea = (t) =>
+  gRoots(
+    flatR(t)
+      .replace(/\btransport(?:ul)?\b/g, "livrare")
+      .replace(/\bgratis\b/g, "gratuit")
+      .replace(/\bcumpara\b/g, "comanda"),
+  );
 /* aproape aceleași cuvinte sau unul singur în plus; înțelesul îl judecă Claude */
 function gSame(a, b) {
-  const x = gRoots(a),
-    y = gRoots(b),
+  const x = gIdea(a),
+    y = gIdea(b),
     both = [...x].filter((w) => y.has(w)).length;
   if (!both) return flatR(a) === flatR(b);
   return (
@@ -223,6 +231,27 @@ const G_FACT =
 /* „cere o ofertă” întreabă de preț, nu îl spune */
 const G_OFFER =
   /\b(?:gratuit[aei]?|gratis|reducer[a-z]*|redus[aei]?|promoti[a-z]*|discount|inclus[aei]?|(?<!\b(?:cere|cereti|solicita|solicitati|primesti) (?:o )?)ofert[aei])\b/;
+
+/* Titluri care merg la orice reclamă. Un îndemn și atât: „Comandă acum”, „Vezi oferta”; unul e bun, mai multe ocupă locul. */
+const G_PUSH =
+  /^(?:comanda|comandati|cumpara|cumparati|vezi|vedeti|profita|profitati|intra|intrati|alege|incearca|afla|rezerva|suna|scrie|contacteaza|descopera|viziteaza|programeaza)(?: (?:o|l|le|ne|te|va))?(?: (?:acum|azi|astazi|aici|online|rapid|usor|simplu|pe|site|site ul|nostru|oferta|ofertele|noastre|noastra|produsele|colectia|gama|mai|mult|multe|detalii|detaliile|si|tu|chiar|de))*$/;
+/* o vorbă mare, fără nimic despre ce se vinde: „Descoperă diferența”, „Calitate și pasiune” */
+const G_HOLLOW =
+  /^(?:(?:descopera|simte|vezi|gusta|traieste) (?:diferenta|experienta|magia|calitatea)|calitate (?:si|cu) (?:pasiune|incredere|traditie|profesionalism|seriozitate)|calitate (?:superioara|garantata|premium)|(?:alegerea|solutia) (?:ta|potrivita|perfecta|ideala|inteligenta|corecta)|alege inteligent|totul pentru tine|pentru tine si familia ta|asteptarea a luat sfarsit|(?:servicii|produse) de (?:calitate|top)|profesionalism si [a-z]+|increderea ta conteaza)$/;
+function gEmpty(heads) {
+  const has = (re) => heads.filter((x) => re.test(flatR(x.t).trim())),
+    say = (list) => list.map((x) => `„${x.t}”`).join(", "),
+    hollow = has(G_HOLLOW),
+    push = has(G_PUSH).filter((x) => !hollow.includes(x));
+  return [
+    hollow.length
+      ? `${say(hollow)} ${hollow.length === 1 ? "se potrivește" : "se potrivesc"} la orice: spune ce vinzi sau un fapt`
+      : "",
+    push.length > 2 ? `${say(push)} sunt doar îndemnuri: păstrează unul` : "",
+  ]
+    .filter(Boolean)
+    .join("; ");
+}
 
 /* prețurile a ce se vinde, fără cât costă livrarea: aceea poate fi la fel și când prețul s-a schimbat */
 const G_SHIP =
@@ -357,6 +386,8 @@ function gCheck(G, o, { rule, na, ask, unread, money, fold, price, C }) {
   /* un fapt cu cifră se vede și fără Claude; dacă nu e niciunul, îl caută el printre cele fără cifră */
   const fact = heads.find((_, i) => G_FACT.test(H[i]));
   if (fact) rule("r51", true, `îl spune ${gAt(fact)}: „${fact.t}”`);
+  const empty = gEmpty(heads);
+  rule("r75", !empty, empty || "niciun titlu nu merge la orice reclamă");
   /* începe ca o continuare: „și livrare gratuită” */
   const tail = G.all.filter((x) => G_TAIL.test(foldKeep(x.t)));
   if (tail.length)

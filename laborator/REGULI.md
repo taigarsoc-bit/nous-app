@@ -1140,3 +1140,13 @@ legislatie.just.ro sau întreabă un avocat.
 - **De unde:** Neumann, Böckenholt și Sinha, Journal of Consumer Psychology, 2016 (142 de rezultate adunate): din trei variante, cea din mijloc e aleasă mai des; ce scrii lângă ele nu s-a testat. O variantă pusă doar ca momeală n-a mișcat sigur alegerea pe un site adevărat (Rafaï și colab., 2022, 146.851 de căutări).
 - **Din atlas:** `lege:pachetul-mediu`, `lege:momeala-pe-raft`
 - **Întrebarea pusă lui Claude:** Omul are de ales între mai multe variante sau pachete. Scrie la fiecare pentru cine e ori ce are în plus față de cealaltă, cu aceleași rânduri la toate? NU dacă omul nu poate spune care i se potrivește sau dacă una costă cât alta și dă mai puțin; citeaz-o. NA dacă e o singură variantă.
+
+### r75. Fiecare titlu spune ceva despre ce vinzi
+
+- **La:** reclamă în căutarea Google
+- **Cum se verifică:** numărată de calculator
+- **Dovada:** practică
+- **De ce contează:** Google arată cel mult trei titluri odată. Unul care merge la orice ocupă locul unuia care spune ce vinzi.
+- **Cum repari:** Păstrează un singur îndemn. În locul celorlalte pune câte un fapt: mărimea, prețul, ziua în care ajunge.
+- **De unde:** Aubin Le Quéré și Matias, Scientific Reports, 2025 (8.977 de teste pe un site de articole): titlurile prea vagi au strâns mai puține clicuri. Schlangenotto și Kundisch, ECIS, 2016 (citit rezumatul): la reclame din căutări, îndemnul n-a îmbunătățit neapărat reclama. Pragul, cel mult două titluri doar cu îndemn, e al nostru.
+- **Din atlas:** `lege:titluri-vagi`, `lege:cernerea-clicurilor`
