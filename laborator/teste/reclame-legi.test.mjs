@@ -332,6 +332,22 @@ const CASES = {
         "Dacă nu strângem 8.000 de lei până în mai, adăpostul se închide. Donează cât poți.",
       ],
       [POST, "", "Dacă nu comanzi până la 14, coletul pleacă a doua zi."],
+      /* un program de sărbători nu cere milă, oricum ar fi legate propozițiile */
+      [
+        POST,
+        "",
+        "Dacă nu comandați până marți, închidem atelierul pentru sărbători și reluăm pe 8.",
+      ],
+      [
+        POST,
+        "",
+        "Inchidem magazinul pe 30, deci daca nu comandati acum, nu mai avem cum sa trimitem.",
+      ],
+      [
+        ANY,
+        "mesaj către clienți",
+        "Închidem atelierul în august, așa că dacă nu comandați până pe 25, coasem în septembrie.",
+      ],
       [ANY, "mesaj pentru prieteni", "Dacă nu luați azi biletele, ne pierdem locurile la tren."],
       [ANY, "prezentare pentru colegi", "Daca nu vindem 300 de bucati, intram in faliment."],
     ],

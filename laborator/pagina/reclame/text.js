@@ -1379,6 +1379,8 @@ const R_GAVE =
     "(?:donat|platit|semnat|votat|contribuit|cumparat|comandat|distribuit|venit|confirmat|inscris|raspuns|ajutat|adus)",
   R_DEAR =
     "(?:copilul|copiii|familia|mama|tata|parintii|sotul|sotia|iubita|iubitul|bunica|bunicii|cainele|pisica)";
+/* „Dacă nu comandați până marți, închidem atelierul pentru sărbători și reluăm pe 8” spune un program, nu cere milă. */
+const R_PAUSE = `(?! (?:[a-z0-9.]+ ){0,2}(?:pentru|pana|pe \\d|la \\d|in (?:${R_MONTHS}|vacanta|concediu)|peste|intre|si (?:reluam|revenim|redeschidem|deschidem|ne vedem|va asteptam)))`;
 const R_SHAME = [
   "(?:o |un |orice |fiecare )?(?:mama|tata|parinte|sot|sotie|bunica|fiu|fiica|barbat|femeie|gospodina|roman|crestin|om) (?:buna?|adevarata?|responsabila?|iubitoare?|iubitor|cu suflet|cu inima) (?:si |ti |i |le )?(?:n |nu )?ar(?! fi )",
   `(?:numai|doar) (?:tu (?:n ai|nu (?:te )?ai)|(?:voi|dumneavoastra) (?:n ati|nu (?:v )?ati)) (?:mai )?${R_GAVE}`,
@@ -1387,7 +1389,7 @@ const R_SHAME = [
   "(?:ne|ma) (?:dezamagesti|dezamagiti|vei dezamagi|veti dezamagi)|nu ne dezamagi(?:ti)?",
   "cum (?:mai )?(?:poti|puteti) (?:sa )?[a-z]+ (?:[a-z]+ ){0,2}stiind ca",
   "(?<! (?:nu trebuie|nu e nevoie|n ai de ce|nu ai de ce|fara) )sa (?:ti|va) fie rusine|rusine sa (?:ti|va) fie|nu (?:ti|va) e(?:ste)? rusine|n ai (?:pic de )?(?:suflet|rusine)|(?:o sa (?:l|o|ii|le) ai|il ai|o ai) pe constiinta",
-  "daca nu (?:cumpar|cumper|comand|comanz|rezerv)[a-z]* (?:[a-z0-9]+ ){0,6}(?:raman(?:em)? fara (?:serviciu|slujba|munca|loc de munca|bani|casa)|(?:pierd|pierdem|inchid|inchidem) (?:slujba|serviciul|jobul|firma|magazinul|pravalia|atelierul))",
+  `daca nu (?:cumpar|cumper|comand|comanz|rezerv)[a-z]* (?:[a-z0-9]+ ){0,6}(?:raman(?:em)? fara (?:serviciu|slujba|munca|loc de munca|bani|casa)|(?:pierd|pierdem|inchid|inchidem) (?:slujba|serviciul|jobul|firma|magazinul|pravalia|atelierul)${R_PAUSE})`,
   "daca (?:inchizi|ignori|treci peste|nu (?:donezi|donati|dai|dati|ajuti|ajutati|distribui|votezi|votati|semnezi|semnati)) (?:[a-z0-9]+ ){0,8}(?:moare|mor|va muri|vor muri)",
   `daca (?:iti|ti|va) (?:iubesti|iubiti) ${R_DEAR} (?:cumpar|comand|ia |alege|doneaz|inscrie)[a-z]*`,
 ].join("|");
