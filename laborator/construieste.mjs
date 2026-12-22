@@ -74,11 +74,16 @@ export const atlasJson = (entries) =>
 
 // ---------- pagina, din bucăți ----------
 // Un nume cu @ în față e un fișier din afara paginii, folosit și de uneltele din repo; în pagină intră fără „export” și
-// fără „import”: ce îi trebuie vine dintr-o bucată pusă înaintea lui în ordine.json.
+// fără „import”: ce îi trebuie vine dintr-o bucată pusă înaintea lui în ordine.json. Un fișier de date devine o constantă cu
+// numele lui: arsenal.json e ARSENAL.
+const date = (name) =>
+  `const ${path.basename(name, ".json").toUpperCase()} = ${JSON.stringify(JSON.parse(fs.readFileSync(at(name.slice(1)), "utf8"))).replace(/</g, "\\u003c")};\n`;
 export const piece = (name) =>
-  name.startsWith("@")
-    ? fs.readFileSync(at(name.slice(1)), "utf8").replace(/^(?:export |import .*;\n)/gm, "")
-    : fs.readFileSync(at("laborator/pagina", name), "utf8");
+  name.startsWith("@") && name.endsWith(".json")
+    ? date(name)
+    : name.startsWith("@")
+      ? fs.readFileSync(at(name.slice(1)), "utf8").replace(/^(?:export |import .*;\n)/gm, "")
+      : fs.readFileSync(at("laborator/pagina", name), "utf8");
 // Bucățile de formular ale fiecărui segment stau în dosarul lui: <!-- bucata: reclame/formular.html -->
 const withPieces = (html) =>
   html.replace(/^[ \t]*<!-- bucata: (\S+) -->\n/gm, (_, name) => piece(name));
@@ -107,6 +112,8 @@ const READERS = [
   "@unelte/cuvinte.mjs",
   "comun/baza.js",
   "comun/invatat.js",
+  "@src/lib/nous/data/arsenal.json",
+  "comun/arsenal.js",
   "clipuri/text.js",
   "clipuri/pasi.js",
   "filme/text.js",
