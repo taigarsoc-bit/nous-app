@@ -140,21 +140,21 @@ export const batchSocial: Entry[] = [
     id: "protocol-mbti",
     node: "pfc",
     title: "Tipul MBTI se poate schimba în cinci săptămâni",
-    kicker: "Pittenger, 1993, critică, nu un test de carieră",
+    kicker: "Pittenger, 1993, o critică · McCrae & Costa, Journal of Personality, 1989",
     summary:
-      "MBTI pune omul într-unul din 16 tipuri și spune că tipul rămâne. Pittenger relatează că, la un retest scurt, chiar de 5 săptămâni, până la 50% dintre oameni primesc alt tip. O analiză pe 1.291 de studenți a găsit șase factori, nu patru, și 83% din diferențe neexplicate de test.",
+      "MBTI pune omul într-unul din 16 tipuri și spune că tipul rămâne. Pittenger relatează că, la un retest scurt, chiar de 5 săptămâni, până la 50% dintre oameni primesc alt tip. Alt studiu, pe 468 de oameni, n-a găsit tipuri separate, ci patru însușiri pe care le avem mai mult sau mai puțin. Despre cât de bine măsoară testul, studiile se contrazic.",
     mechanism:
       "Scorul e tăiat la un prag. Doi oameni apropiați pot primi litere diferite. Dacă tipul sare la retest, eticheta nu e o trăsătură stabilă. Legătura cu meseria, în cifrele relatate de Pittenger, seamănă cu distribuția pe sexe, nu cu o potrivire specială de tip.",
     substrate:
       "Nu e un circuit. Este un chestionar cu patru perechi de litere. Litera nu e o măsură a valorii omului la un post.",
     evidence:
-      "Pittenger, Journal of Career Planning and Employment, 1993. Retest la circa 5 săptămâni: până la 50% clasificați în alt tip, după Howes și Carskadon, 1979, cum îi citează Pittenger. Pe scala EI, fidelitate 0,82 și abatere 25, eroarea standard relatată e circa 10,6. Sipps, Alexander și Friedt, 1985, prin Pittenger: 1.291 de studenți, șase factori, 83% din diferențe neacoperite de MBTI. ESTJ în învățământ: 12%, ca în populația generală. Tipurile din nursing corelează 0,91 cu femeile în general și 0,21 cu bărbații. Tipurile din management corelează 0,92 cu bărbații. Pittenger notează că Institutul de Cercetare al Armatei a recomandat să nu se folosească instrumentul la consilierea de carieră.",
+      "Pittenger, Journal of Career Planning and Employment, 1993. Retest la circa 5 săptămâni: până la 50% clasificați în alt tip, după Howes și Carskadon, 1979, cum îi citează Pittenger. Pe scala EI, fidelitate 0,82 și abatere 25, eroarea standard relatată e circa 10,6. Sipps, Alexander și Friedt, Educational and Psychological Measurement, 1985 (am citit rezumatul): la 1.291 de oameni, întrebările s-au strâns în șase grupe, iar patru semănau cu scalele testului. Sprijinul pentru întrebări a ieșit slab; după Pittenger, 83% din diferențe au rămas neexplicate de MBTI. McCrae și Costa, Journal of Personality, 1989 (am citit rezumatul): la 267 de bărbați și 201 femei n-au găsit tipuri separate, ci patru însușiri destul de independente. Alții apără testul: Thompson și Borrello, Educational and Psychological Measurement, 1986, pe 359 de studenți, i-au regăsit structura, iar Carlson, Journal of Personality Assessment, 1985, a strâns vreo 24 de studii, în general favorabile (am citit rezumatele). ESTJ în învățământ: 12%, ca în populația generală. Tipurile din nursing corelează 0,91 cu femeile în general și 0,21 cu bărbații. Tipurile din management corelează 0,92 cu bărbații. Pittenger notează că Institutul de Cercetare al Armatei a recomandat să nu se folosească instrumentul la consilierea de carieră.",
     signature: "„Sunt INTJ, deci nu pot face munca asta.” Litera a venit dintr-un test care, la retest, poate da altă literă.",
     recognize: "Dacă o decizie de angajare stă pe patru litere, cere fidelitatea la retest și dovada că tipul prezice reușita.",
     design: "Folosește probe de lucru, nu o etichetă de tip. Nu trata litera ca pe un destin.",
     refuse: "Nu angaja, nu respinge și nu consilia pe cineva după un tip MBTI.",
     limits:
-      "Pittenger e o critică, nu un experiment nou. Cifra de 50% e un maxim relatat, nu un N citit aici din articolul de retest. Nu am deschis manualul MBTI. Critica lovește folosirea tipului ca verdict, nu orice descriere vagă de preferință.",
+      "Pittenger e o critică, nu un experiment nou. Cifra de 50% e un maxim relatat, nu un N citit aici din articolul de retest. Nu am deschis manualul MBTI. Unele studii regăsesc cele patru scale, altele mai puțin. Critica lovește folosirea tipului ca verdict, nu orice descriere vagă de preferință.",
     tags: ["mbti", "myers", "briggs", "pittenger", "tip", "personalitate", "1993"],
     related: ["protocol-halo", "confirmare", "protocol-dunning"],
     protocols: [
@@ -163,13 +163,21 @@ export const batchSocial: Entry[] = [
         n: "nu e un experiment cu N citit aici. recenzie, nu un studiu nou",
         result:
           "La retest de circa 5 săptămâni, până la 50% primesc alt tip. Fidelitate 0,82 pe EI, eroare standard circa 10,6. Consilierea de carieră pe MBTI e respinsă de autor.",
-        status: "mort",
+        status: "contestat",
       },
       {
-        cite: "Sipps, Alexander & Friedt, 1985, prin Pittenger",
-        n: "1.291 de studenți, cum relatează Pittenger",
-        result: "Șase factori, nu patru. 83% din diferențe neacoperite de MBTI. Structura nu susține teoria celor 16 tipuri.",
-        status: "mort",
+        cite: "McCrae & Costa, Journal of Personality, 1989",
+        n: "267 de bărbați și 201 femei",
+        result:
+          "Niciun sprijin pentru tipuri separate. Testul măsoară patru însușiri destul de independente. Am citit rezumatul.",
+        status: "contestat",
+      },
+      {
+        cite: "Sipps, Alexander & Friedt, Educational and Psychological Measurement, 1985",
+        n: "1.291 de oameni",
+        result:
+          "Întrebările s-au strâns în șase grupe; patru semănau cu scalele testului. Sprijin slab pentru întrebări. Am citit rezumatul.",
+        status: "contestat",
       },
     ],
   }),

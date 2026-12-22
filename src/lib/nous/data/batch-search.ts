@@ -22,7 +22,7 @@ export const batchSearch: Entry[] = [
     design:
       "La o reclamă Google ai până la 15 titluri, fiecare de cel mult 30 de caractere. În câteva dintre ele pune exact ce scrie omul: „Rucsac laptop 15 inch” are 21. În celelalte spune altceva: prețul, livrarea, dovada. Google le amestecă singur, deci fiecare trebuie să se înțeleagă și fără celelalte. Căutările care cer lucruri diferite au nevoie de titluri diferite. Pagina la care duce reclama să înceapă cu aceleași vorbe. Când răspunzi la un e-mail, pune în subiect vorbele din întrebarea omului. Câte titluri de fiecare fel, pagina și e-mailul sunt practica noastră, nu rezultatul studiilor.",
     refuse:
-      "Nu pune în titlu un produs pe care nu îl ai, ca să prinzi căutarea. A anunța un produs la un preț și a refuza apoi să-l vinzi, ca să împingi altul, e practică înșelătoare: Legea 363/2007, anexa 1, punctul 6. Nu lăsa să se creadă că produsul tău e al altui producător: punctul 13.",
+      "Nu pune în titlu un produs pe care nu îl ai, ca să prinzi căutarea. A anunța un produs la un preț și a refuza apoi să-l vinzi, ca să împingi altul, e pe lista neagră: Legea 363/2007, anexa 1, practici înșelătoare, punctul 6. Nu lăsa să se creadă că produsul tău e al altui producător: punctul 13 din aceeași listă.",
     limits:
       "Sunt clicuri, nu comenzi, iar câștigul e mic. Cuvintele din titlu n-au fost trase la sorți în niciunul dintre studii. Datele Google sunt din 2009 și sunt rezultate obișnuite, nu reclame; pe atunci vorbele căutate apăreau și îngroșate, iar asta putea să tragă ochiul. La reclame, dovada vine de la o singură firmă, din 2007. Dacă toate reclamele din listă repetă căutarea, nu știm ce te mai scoate în față.",
     tags: ["adwords", "keyword", "serp", "headline", "yue", "clarke", "rutz", "trusov", "pirolli"],
@@ -176,7 +176,7 @@ export const batchSearch: Entry[] = [
     design:
       "Scrie titluri pentru două treburi și socotește-le separat. Unele cheamă: o cifră sau părerea unui specialist, amândouă adevărate. Altele aleg: de ce ajută, pentru cine e, cât costă. „Pereți dubli: ține cald 6 ore” are 29 de caractere și spune și cât, și de ce. În contul Google compară costul pe comandă, nu rata de clic. Într-un mesaj de ofertă fă la fel și pune lângă promisiune motivul: „nu intră apa, cusăturile sunt lipite”. Nu te baza pe „Comandă acum” ca să vândă singur. Prețul folosit ca sită e ideea noastră; n-am găsit un studiu care s-o probeze la căutări, doar un test pe o pagină Microsoft (vezi „Cine dă clic nu e neapărat cel care cumpără”).",
     refuse:
-      "Nu pune o cifră sau un specialist pe care nu îi ai doar fiindcă aduc clicuri. Că produsul e agreat sau aprobat de cineva, când nu e adevărat, stă pe lista neagră: Legea 363/2007, anexa 1, punctul 4.",
+      "Nu pune o cifră sau un specialist pe care nu îi ai doar fiindcă aduc clicuri. Că produsul e aprobat de o instituție sau de o organizație, când nu e adevărat, stă pe lista neagră: Legea 363/2007, anexa 1, practici înșelătoare, punctul 4. Cifra sau specialistul inventat pot fi acțiune înșelătoare: articolul 6.",
     limits:
       "Dovada e subțire. Studiul lui Haans și cele două ale echipei germane le-am citit doar în rezumat: nu știm ce produse erau, câte reclame și cât de mare e diferența. N-am găsit pe nimeni care să le fi repetat, iar autorii primului îl numesc ei înșiși o primă explorare. La reclamele TV, un îndemn clar a mers cu mai multe vizite și vânzări, deci îndemnul nu e de aruncat; vezi „Când ceri un pas clar, unii îl fac pe loc”.",
     tags: ["ctr", "conversie", "adwords", "haans", "raassens", "schlangenotto", "kundisch", "rutz"],
@@ -230,7 +230,7 @@ export const batchSearch: Entry[] = [
     design:
       "Nu cere locul întâi, cere costul pe comandă. Din 2019, Google nici nu mai arată pe ce loc ieși în medie, ci cât de des apari deasupra rezultatelor. Trage la sorți jumătate din cuvintele-cheie, adică din căutările pe care plătești, scade la ele cât ești dispus să plătești pe clic și lasă așa câteva săptămâni. Compară banii dați pe o comandă, cu măcar 30 de comenzi de fiecare parte; pragul e regula casei. Dacă firma ta e puțin cunoscută, locul de sus merită mai mult, mai ales la căutări generale, ca „rucsac laptop”. Mai jos în listă, titlul duce tot greul: fă-l limpede. La un loc promovat plătit pe un site de anunțuri sau într-un newsletter, fă aceeași socoteală: o săptămână cu, una fără. Partea asta e prelungirea noastră.",
     refuse:
-      "Nu vinde cuiva „locul 1” ca pe o garanție de vânzări. Nu plăti pentru un loc mai sus într-o listă de rezultate care nu spune că e plătit: Legea 363/2007, anexa 1, punctul 24.",
+      "Nu vinde cuiva „locul 1” ca pe o garanție de vânzări. Nu plăti pentru un loc mai sus într-o listă de rezultate care nu spune că e plătit. Legea îi cere celui care arată rezultatele să scrie limpede care sunt plătite: Legea 363/2007, anexa 1, practici înșelătoare, punctul 24.",
     limits:
       "Cele mai multe date sunt de acum peste zece ani, când reclamele stăteau și în dreapta paginii. Sunt mai ales magazine mari, din SUA și Germania; la hoteluri, lista nu era de reclame. Dacă rata de cumpărare se schimbă cu locul nu e lămurit. Testul german are prea puține comenzi ca să fie sigur. Locul de sus aduce totuși cei mai mulți oameni, deci nu e inutil.",
     tags: [
@@ -349,7 +349,7 @@ export const batchSearch: Entry[] = [
     design:
       "Nu te feri de etichetă și folosește restul reclamei ca să spui ce nu spune lista obișnuită: că ai deschis de curând, că livrezi azi, că ai atelier în oraș. La un loc promovat pe un site de anunțuri sau într-un ghid, cere să fie marcat și pune lângă el o dovadă: nota, garanția, adresa. Dacă ești puțin cunoscut, câștigul pare mai mare. Dacă plătești un influencer, cere-i să scrie „Publicitate” de la început. Exemplele sunt ale noastre, nu din studii.",
     refuse:
-      "Nu plăti un loc într-o listă de rezultate care nu spune că e plătit (Legea 363/2007, anexa 1, punctul 24) și nu publica un articol plătit fără să scrie asta (punctul 11). Nu face reclama să arate ca un rezultat obișnuit.",
+      "Nu plăti un loc într-o listă de rezultate care nu spune că e plătit: cine arată rezultatele trebuie să scrie limpede care sunt plătite (Legea 363/2007, anexa 1, practici înșelătoare, punctul 24). Nu publica un articol plătit fără să scrie că e reclamă (punctul 11 din aceeași listă). Nu face reclama să arate ca un rezultat obișnuit.",
     limits:
       "E contestat: doar două teste au schimbat chiar eticheta și au ieșit pe dos. La restaurante, câștigul stă pe puține apeluri, într-o singură aplicație, iar un apel nu e o comandă. Celălalt test e mic, vechi de peste zece ani și abia sigur. Pe motorul de căutare s-a măsurat cât îl folosesc oamenii, nu cât cumpără. Pe Google, eticheta o pune Google; tu nu o poți schimba. Cum lucrează eticheta la postările plătite vezi la „Cunoașterea persuasiunii”.",
     tags: ["sponsorizat", "zomato", "sahni", "nair", "edelman", "gilchrist", "disclosure"],
@@ -643,7 +643,7 @@ export const batchSearch: Entry[] = [
     design:
       "Dacă magazinul e nou, pune lângă plată un singur semn adevărat, pe care oamenii îl știu, legat de pagina care îl confirmă. În reclama Google spune același lucru în vorbe, numai dacă e așa: „Magazin verificat de…”. Alături arată ce ține de tine: firma, adresa, telefonul, returul. Când ai deja clienți și recenzii, nu mai aduna insigne. Pictograma SAL, despre plângeri rezolvate fără tribunal, nu intră la socoteală: ANPC o cere pe prima pagină, deci rămâne. La prima discuție cu un client nou, un singur om pe care îl știe și el poate face aceeași treabă. Reclama și discuția sunt prelungirea noastră.",
     refuse:
-      "Nu pune o siglă pe care n-ai primit-o. Certificatul sau marca de calitate afișate fără drept sunt pe lista neagră: Legea 363/2007, anexa 1, punctul 2. Nu desena tu un „100% sigur”.",
+      "Nu pune o siglă pe care n-ai primit-o. Certificatul sau marca de calitate afișate fără drept sunt pe lista neagră: Legea 363/2007, anexa 1, practici înșelătoare, punctul 2. Nu desena tu un „100% sigur”.",
     limits:
       "Cifrele bune vin de la firma care vinde sigiliul și din 2007, când cumpăratul pe internet era mai nou. N-am găsit un test independent pe un magazin adevărat și nici unul cu un sigiliu din România. Câte insigne sunt prea multe s-a văzut din comparații între magazine, nu dintr-o tragere la sorți.",
     tags: ["sigiliu", "insigna", "trustmark", "ozpolat", "jank", "edelman", "truste"],

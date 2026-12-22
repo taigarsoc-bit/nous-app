@@ -88,24 +88,24 @@ export const batchSenses: Entry[] = [
     protocols: [
       {
         cite: "Hagen, insights4print, 2019",
-        n: "cele două lucrări invocate, din 1990 și 2000",
+        n: "nu e un experiment cu N citit aici. Cele două lucrări invocate, din 1990 și 2000",
         result:
           "„Culoarea crește recunoașterea mărcii cu 80%” nu e în niciuna. Erau despre culoarea din texte și grafice. Urma cea mai veche e un pliant de reclamă.",
-        status: "mort",
+        status: "contestat",
       },
       {
         cite: "Singh, Management Decision, 2006",
         n: "nu e un experiment cu N citit aici. Articol de sinteză; am citit rezumatul",
         result:
           "„Circa 62–90% din evaluare se bazează doar pe culori” stă scris ca un fapt. O firmă dă aceeași cifră pe seama unui institut, fără lucrare.",
-        status: "mort",
+        status: "contestat",
       },
       {
         cite: "Levine, CogDogBlog, 2022",
         n: "nu e un experiment cu N citit aici. Zece ani de căutat sursa unei cifre",
         result:
           "„De 60.000 de ori mai repede decât textul” duce la o broșură și la un material publicitar din 1982, nu la o măsurătoare.",
-        status: "mort",
+        status: "contestat",
       },
     ],
   },
@@ -417,7 +417,7 @@ export const batchSenses: Entry[] = [
     design:
       "La poza de reclamă și la coperta clipului, pune omul să se uite la produs sau la titlu, nu în afara cadrului. În clip, când arăți ceva important, privește întâi în cameră, apoi la lucru, apoi înapoi. Când explici sau garantezi ceva, vorbește cu ochii în cameră. Dacă fața n-are nicio treabă cu produsul, încearcă și varianta fără ea. Proba: aceeași poză, cu ochii spre produs, cu ochii în cameră și fără om, în aceleași zile. Partea cu clipul e prelungirea noastră; s-au încercat poze și bannere.",
     refuse:
-      "Nu da drept client un actor, un angajat sau un om făcut cu AI care se uită încântat la produs. Prezentarea falsă drept consumator e pe lista neagră: Legea 363/2007, anexa 1, practici înșelătoare, punctul 22.",
+      "Nu da drept client un actor, un angajat sau un om făcut cu AI care se uită încântat la produs. Recomandarea falsă, pusă pe seama unui client, e pe lista neagră: Legea 363/2007, anexa 1, practici înșelătoare, punctul 27. Tot acolo, la punctul 22: firma n-are voie să se dea ea însăși drept client.",
     limits:
       "Cumpărături s-au numărat într-un singur test, cu o firmă nenumită. Acolo știm doar că modelul nu privea spre om, nu și că se uita la produs. În rest sunt studii mici, mai ales cu tineri, pe calculator. Diferența la dorința de cumpărare abia trece pragul și vine dintr-un singur banner, cu o singură femeie. Sinteza mare e despre viteza cu care se mută atenția în laborator, nu despre reclame, iar efectul e mic.",
     tags: ["eye-tracking", "mckay", "hutton", "sajjacholapunt", "palcu"],

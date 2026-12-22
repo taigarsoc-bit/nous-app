@@ -168,7 +168,7 @@ export const part14: Entry[] = [
     design:
       "O avertizare cinstită spune pericolul real, cui i se aplică, ce se poate face și cât de bine merge acel gest. Lasă-i omului loc să verifice. Dacă nu ai un gest care ajută, lasă frica deoparte.",
     refuse:
-      "Nu fabric un pericol și nu îți scriu un apel care să sperie ca să cumpere sau să voteze. Pericolul umflat pentru om sau pentru familia lui, ca să cumpere, e interzis (Legea 363/2007, anexa 1). La alimente și suplimente nu ai voie nici să sugerezi că sănătatea suferă fără produs (Regulamentul 1924/2006, articolul 12).",
+      "Nu fabric un pericol și nu îți scriu un apel care să sperie ca să cumpere sau să voteze. E interzis să umfli pericolul pentru siguranța omului sau a familiei lui, ca să cumpere (Legea 363/2007, anexa 1, practici înșelătoare, punctul 12). La alimente și suplimente nu ai voie nici să sugerezi că sănătatea suferă fără produs (Regulamentul 1924/2006, articolul 12).",
     limits:
       "Efectul mediu e mic, iar rezultatele diferă mult între ele: o campanie anume poate eșua. Cele mai multe studii sunt mesaje despre sănătate, nu reclame. Fără o ieșire, nu e sigur că frica schimbă ce face omul. Meta-analiza nu spune că frica e nevinovată. Cine vorbește și cât e crezut nu s-a măsurat aici. Google respinge reclamele care sperie cu boala, moartea sau falimentul ca să grăbească omul.",
     tags: ["frica", "apel", "tannenbaum", "eficacitate", "witte", "amenintare"],
@@ -251,7 +251,7 @@ export const part14: Entry[] = [
     design:
       "Spune pe față că vrei să convingi. Un mesaj care rezistă și așa are și fapte. La o postare plătită scrie „reclamă” la vedere, de la început.",
     refuse:
-      "Nu îți arăt cum să ascunzi tehnica ca să nu fie recunoscută. Reclama plătită și nemarcată e interzisă (Legea 363/2007, anexa 1).",
+      "Nu îți arăt cum să ascunzi tehnica ca să nu fie recunoscută. Reclama plătită și nemarcată e interzisă (Legea 363/2007, anexa 1, practici înșelătoare, punctul 11).",
     limits:
       "Cadrul nu e un vaccin. Oamenii pot vedea tactica și tot să spună da, din datorie, frică sau identitate. A ști nu e a putea ieși. Cifrele sunt pe eticheta de reclamă, nu pe orice tehnică, și spun cât de mult cred oamenii reclama, nu câți o văd.",
     tags: ["friestad", "wright", "tactic", "recunoastere", "agent", "tinta"],

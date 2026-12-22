@@ -298,7 +298,7 @@ export const part7: Entry[] = [
     substrate:
       "Nu e un creier de gardian. Este o cerere experimentală. Efectul cererii este el însuși un mecanism: oamenii produc ce cred că se așteaptă de la ei.",
     evidence:
-      "Haney, Banks și Zimbardo, 1973: 75 de voluntari, 24 aleși, 22 au participat; analiza pe 10 prizonieri și 11 gardieni. Studiul a fost oprit după șase zile. Le Texier, 2019: arhiva și interviuri cu 15 participanți. Gardienii au primit indicații precise. Zimbardo a contestat lectura. Nu cita SPE ca dovadă că situația singură fabrică cruzimea.",
+      "Haney, Banks și Zimbardo, 1973: 75 de voluntari, 24 aleși, 22 au participat; analiza pe 10 prizonieri și 11 gardieni. Studiul a fost oprit după șase zile. Le Texier, 2019: arhiva și interviuri cu 15 participanți. Gardienii au primit indicații precise. Zimbardo a contestat lectura. Două experimente asemănătoare n-au mai văzut rolul schimbând singur oamenii; niciunul nu e o copie exactă. Lovibond și colab., Australian Psychologist, 1979 (am citit rezumatul și ce scrie Le Texier): 60 de bărbați, trei feluri de închisoare; ostilitatea a apărut la cea cu reguli dure, nu și la celelalte două. Reicher și Haslam, British Journal of Social Psychology, 2006 (am citit rezumatul și o pagină a autorilor): opt zile, fără indicații pentru gardieni; ei nu s-au regăsit în rol, iar prizonierii i-au biruit. Nu cita SPE ca dovadă că situația singură fabrică cruzimea.",
     signature: "„S-a văzut la Stanford” ca înlocuitor de protocol.",
     recognize:
       "Dacă gardienii au fost instruiți să fie duri, nu ai măsurat rolul. Ai măsurat regia.",

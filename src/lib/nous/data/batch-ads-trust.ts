@@ -495,7 +495,7 @@ export const batchAdsTrust: Entry[] = [
     design:
       "Caută pe cineva care folosește deja produsul și arată-l folosindu-l, cu un lucru precis din viața lui. Dacă ai bani puțini, împarte-i la mai mulți oameni cu urmăritori puțini și dă fiecăruia un cod al lui, ca să numeri ce aduce fiecare leu. Un sigiliu sau un premiu adevărat pune-l înaintea unei vedete. Scrie „Publicitate” de la început.",
     refuse:
-      "Nu pune pe cineva să spună că folosește produsul dacă nu îl folosește. Banii, produsul primit sau comisionul se spun de la început: recomandarea plătită dată drept părere de client e pe lista neagră (Legea 363/2007, anexa 1, practici înșelătoare, punctele 11 și 22).",
+      "Nu pune pe cineva să spună că folosește produsul dacă nu îl folosește. Banii, produsul primit sau comisionul se spun de la început: recomandarea plătită dată drept părere de client e pe lista neagră (Legea 363/2007, anexa 1, practici înșelătoare, punctele 11, 22 și 27).",
     limits:
       "Sinteza se oprește în 2016 și măsoară mai ales păreri, nu vânzări. Comparația dintre mici și mari vine de la o singură firmă. O sinteză mai nouă spune că cei mari ridică mai mult intenția de cumpărare, iar la sportivi s-au văzut și vânzări mai mari. Deci faima nu e inutilă, doar nu ajunge singură.",
     tags: ["vedeta", "influencer", "celebritate", "knoll", "beichert"],
