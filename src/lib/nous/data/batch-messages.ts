@@ -464,7 +464,7 @@ export const batchMessages: Entry[] = [
     title: "„Verific eu” i-a mulțumit pe clienți mai mult decât „verificăm noi”",
     kicker: "Packard, Moore & McFerran, JMR, 2018 · Labrecque et al., 2020",
     summary:
-      "Oamenii care au citit răspunsul unui angajat scris cu „eu” au fost mai mulțumiți și au spus că ar cumpăra mai degrabă decât cei care au citit același răspuns cu „noi”. Firmele fac invers: toate cele 40 de magazine online încercate au răspuns cu „noi” și doar 45% măcar cu un „eu”. Cuvintele „tu” și „dumneavoastră” puse în plus n-au ajutat. La postările mărcilor mari a ieșit pe dos: cele cu „noi” au strâns mai multe comentarii, cele cu „eu”, mai puține.",
+      "Oamenii puși în locul unui client au fost mai mulțumiți de un răspuns scris cu „eu” decât de același răspuns cu „noi” și au spus că ar cumpăra mai degrabă. Firmele fac invers: toate cele 40 de magazine online încercate au răspuns cu „noi” și doar 45% măcar cu un „eu”. Cuvintele „tu” și „dumneavoastră” puse în plus n-au ajutat; când îi dădeau treabă clientului, par chiar să fi stricat puțin. La postările mărcilor mari a ieșit pe dos: cele cu „noi” au strâns mai multe comentarii, cele cu „eu”, mai puține.",
     mechanism:
       "„Eu” arată că există un om care se ocupă. „Noi” sună a firmă în care nu răspunde nimeni anume. În experimente, oamenii au simțit că angajatul care zice „eu” îi înțelege și lucrează pentru ei, iar asta a mers împreună cu mulțumirea. Explicația e sprijinită de date, dar vine mai ales de la o singură echipă.",
     substrate:
@@ -535,7 +535,7 @@ export const batchMessages: Entry[] = [
       "„Tu” pentru mâncare, haine, jocuri, ieșiri; „dumneavoastră” unde omul plătește pentru pricepere sau are de ce să se teamă: medic, avocat, credit, mașină, reparații. Dacă nu te știe încă nimeni, începe mai degrabă cu „dumneavoastră”. Alege o formă și păstreaz-o în reclamă, pe pagină și în e-mail; dacă ți-a scăpat una, puțini observă. Nu le ocoli pe amândouă: reclamele care nu i se adresau omului în niciun fel au plăcut mai puțin. În mesajele private, vorbește cum ți-a scris omul. Împărțirea pe domenii și celelalte sfaturi sunt ale noastre, pornite de la studii.",
     refuse: "Nu-l tutui pe un om în vârstă sau speriat ca să pari de-al casei și să-l grăbești.",
     limits:
-      "Studiile sunt din Olanda, Germania și Belgia, unele cu studenți, cu reclame inventate sau cu un vânzător jucat de un actor. Nimeni n-a cumpărat nimic. În filmele din Germania, vânzătorul era tânăr, iar clienta mai în vârstă cu douăzeci de ani, ceea ce poate trage spre „dumneavoastră”. Granița diferă de la o țară la alta, deci pentru România e doar o idee de probat. Toate sunt despre reclame și vânzători. În răspunsurile către clienți, un „you” în plus n-a ajutat, dar „verific eu” a mulțumit mai mult decât „verificăm noi”.",
+      "Studiile sunt din Olanda, Germania și Belgia, unele cu studenți, cu reclame inventate sau cu un vânzător jucat de un actor. Nimeni n-a cumpărat nimic. În filmele din Germania, vânzătorul era tânăr, iar clienta mai în vârstă cu douăzeci de ani, ceea ce poate trage spre „dumneavoastră”. Granița diferă de la o țară la alta, deci pentru România e doar o idee de probat. Toate sunt despre reclame și vânzători. În răspunsurile către clienți, un „tu” pus în plus n-a ajutat, dar „verific eu” a mulțumit mai mult decât „verificăm noi”.",
     tags: ["tutuire", "pronume", "leung", "puntoni", "kretzenbacher", "gretry"],
     related: ["eu-nu-noi", "simpatie", "autoritate"],
     protocols: [

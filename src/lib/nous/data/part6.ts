@@ -127,7 +127,7 @@ export const part6: Entry[] = [
     recognize:
       "Dacă după ce ai derulat o vreme poți numi trei dușmani și nicio cifră, răul a ocupat tot locul.",
     design:
-      "Într-un titlu, numește problema adevărată pe care o rezolvi, nu o spaimă: „Trei greșeli care strică o geacă de ploaie la spălat”. Nu te aștepta la mult: câștigul e mic, iar frica a scăzut clicurile. Ca cititor, deschide întâi titlul fără verb de acuzare. Dacă faci tu clasamentul, nu-l lăsa să premieze timpul petrecut în indignare. Exemplul e al nostru.",
+      "Ca cititor, deschide întâi titlul care nu acuză pe nimeni. Nu judeca lumea după ce vezi derulând pe telefon: răul e pus în față fiindcă atrage, nu fiindcă e peste tot. Când scrii tu un titlu, numește problema adevărată pe care o rezolvi, nu o spaimă: „Trei greșeli care strică o geacă de ploaie la spălat”; exemplul e al nostru. Nu te aștepta la mult: câștigul e mic, iar frica a scăzut clicurile. Dacă faci tu clasamentul, nu-l lăsa să premieze timpul petrecut în indignare.",
     refuse: "Nu scrie ca să doară doar ca să oprești degetul și nu inventa o primejdie.",
     limits:
       "Testele cu titluri sunt de pe un singur site, în engleză, cunoscut pentru titluri-momeală, și sunt despre știri, nu despre produse. S-au numărat clicuri, nu cumpărături și nici încredere. Știrile despre primejdii există pentru că primejdiile există: legea nu spune să ignori răul, spune că senzația de cât de mult rău e nu e o măsură.",

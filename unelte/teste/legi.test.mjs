@@ -92,3 +92,22 @@ describe("ce s-a îndreptat după sursă", () => {
       for (const { cite } of item.protocols) assert.doesNotMatch(cite, /Wertenbroch/, item.id);
   });
 });
+
+describe("legile se găsesc după cuvintele omului", () => {
+  const { hLaws } = fromPage(["hLaws"]);
+  const gasite = (intrebare) => hLaws(intrebare, legi).map((item) => item.id);
+  // Pentru căutare, „părere” e totuna cu „recenzie”, iar „cerere” cu „buton”: puse într-un titlu, aduc legea la altă întrebare.
+  it("un titlu nou nu ia locul legii care răspunde", () => {
+    assert.equal(gasite("câte recenzii îmi trebuie?")[0], "primele-recenzii");
+    assert.equal(gasite("ce scriu pe buton?").includes("presuasiune"), false);
+    assert.equal(gasite("unde pun butonul?").includes("presuasiune"), false);
+  });
+  it("întrebările despre răspunsul dat unui client ajung la „eu” și „noi”", () => {
+    for (const text of [
+      "Cum răspund ca să simtă clientul că mă ocup de el?",
+      "cum răspund unui client nervos?",
+      "ce îi scriu clientului când întârzie coletul?",
+    ])
+      assert.ok(gasite(text).includes("eu-nu-noi"), text);
+  });
+});

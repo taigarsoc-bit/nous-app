@@ -366,6 +366,37 @@ describe("întrebările despre reclame", () => {
       assert.equal(opened(text)[0], id, text);
   });
 
+  it("la un mesaj din viața omului, apărarea nu e un sfat de vânzare", () => {
+    for (const text of [
+      "testul a ieșit negativ",
+      "rezultatul e negativ, ce înseamnă?",
+      "e o știre rea",
+      "de ce mă simt rău după ce citesc știri?",
+      "de ce mă sperie știrile?",
+      "ce răspuns îi dau înainte de întâlnire?",
+      "inainte sa raspund sefului, ce scriu?",
+    ]) {
+      const defense = readTurn(text).reply.match(/Apărare: .*/)?.[0] ?? "";
+      assert.ok(defense, text);
+      assert.doesNotMatch(defense, /numește problema|geacă|butonul|livrarea|returul/, text);
+    }
+  });
+
+  it("o comandă despre răspunsul de dinainte nu deschide legea despre cuvântul strecurat", () => {
+    for (const text of [
+      "schimbă răspunsul de dinainte",
+      "vezi mesajul de dinainte și schimbă-l",
+      "vreau sa vad mesajele de dinainte",
+    ])
+      assert.equal(opened(text).includes("presuasiune"), false, text);
+    assert.equal(opened("ce e presuasiunea")[0], "presuasiune");
+  });
+
+  it("studiile adăugate la o lege nu le scot din răspuns pe cele mai tari de dinainte", () => {
+    assert.match(readTurn("funcționează nudge-ul?").reply, /Jachimowicz[\s\S]*DellaVigna/);
+    assert.match(readTurn("ce e modelul fogg").reply, /Liaukonyte/);
+  });
+
   it("o lege nu se aprinde la un cuvânt care doar îi cuprinde numele", () => {
     for (const [text, id] of [
       ["O oportunitate rară pentru firme mici.", "unitate"],

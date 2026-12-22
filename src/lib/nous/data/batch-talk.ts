@@ -314,7 +314,7 @@ export const batchTalk: Entry[] = [
     refuse:
       "Nu mima ascultatul și nu folosi ce ți-a spus omul la necaz ca să-l apeși unde îl doare.",
     limits:
-      "E o discuție politică între necunoscuți, nu o vânzare; un experiment pe vânzări n-am găsit. Povestea era aceeași pentru toți: dacă asculți ca să alegi ce spui, câștigul poate fi altul, dar asta nu s-a măsurat. Un ajutor mic din ascultat nu se poate exclude. Autorii studiului cu întrebări spun că prea multe ar putea obosi omul. La o rugăminte mică, simpatia ajută: vezi „Spunem da celor care ne plac”. În studiul mai vechi de la ușă, ascultatul și povestea veneau împreună; aici au fost despărțite (vezi „Zece minute și o poveste adevărată pot muta puțin o părere”).",
+      "E o discuție politică între necunoscuți, nu o vânzare; un experiment pe vânzări n-am găsit. Povestea era aceeași pentru toți: dacă asculți ca să alegi ce spui, câștigul poate fi altul, dar asta nu s-a măsurat. Un ajutor mic din ascultat nu se poate exclude. Autorii studiului cu întrebări spun că prea multe ar putea obosi omul. La o rugăminte mică, simpatia ajută: vezi „Spunem da celor care ne plac”. În studiul mai vechi de la ușă, ascultatul și povestea veneau împreună; aici au fost despărțite (vezi „Zece minute și o poveste adevărată pot mișca puțin o convingere”).",
     tags: ["santoro", "broockman", "kalla", "huang", "kluger", "gong"],
     related: ["canvass-adanc", "simpatie", "transport-narativ", "presupunerea-defectului"],
     protocols: [

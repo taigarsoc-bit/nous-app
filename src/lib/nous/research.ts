@@ -827,6 +827,13 @@ export const researchById: Record<string, Protocol[]> = {
         "Comparație între cele două minute de dinainte și cele de după difuzare (am citit rezumatul). Reclamele care cereau o acțiune au crescut vizitele pe site și vânzările. Cele cu informație sau emoție au scăzut vizitele, dar au crescut cumpărăturile. Măsoară semnalul, nu modelul întreg.",
       status: "mic",
     },
+    {
+      cite: "Grant & Hofmann, Psychological Science, 2011",
+      n: "experimentul 1: 66 de dozatoare; experimentul 2: 322 de ocazii înainte și 245 după",
+      result:
+        "Afișul despre consecințele pentru pacient a urcat folosirea produsului de la 37,25% la 54,18%. Afișul despre consecințele pentru personal a rămas la 33,98%, de la 35,49%. În observație, aderența a urcat de la 80,69% (163 din 202) la 89,20% (157 din 176) pe secțiile cu afișul pentru pacient, și nu s-a mișcat pe cele cu afișul personal, de la 80,00% la 79,71%. Un singur spital, nerepetat din câte știm.",
+      status: "mic",
+    },
   ],
   "incertitudine-mesaj": [
     {

@@ -156,10 +156,10 @@ export const part10: Entry[] = [
     id: "presuasiune",
     domain: "strategie",
     node: "pfc",
-    title: "Ce vezi înaintea mesajului îți poate schimba răspunsul",
+    title: "Un cuvânt strecurat în treacăt n-a mai avut efect la alți cercetători",
     kicker: "Cialdini · pre-suasiune",
     summary:
-      "Se spune că momentul dinaintea unei cereri o pregătește: un cuvânt, o imagine sau o întrebare văzută chiar înainte ți-ar schimba răspunsul. Studiile se bat cap în cap. Adunate, arată un efect, dar când alte echipe le-au refăcut, fără autorii lor, în medie n-a ieșit nimic. Nu te baza pe pregătiri ascunse. Mai bine pune un mesaj clar, pe față, chiar lângă gestul pe care îl ceri; într-un spital, asta a mers.",
+      "Se spune că omul poate fi pregătit pe nesimțite: un cuvânt, o imagine sau o întrebare strecurată chiar înaintea rugăminții i-ar schimba răspunsul. Studiile se bat cap în cap. Adunate, arată un efect, dar când alte echipe le-au refăcut, fără autorii lor, în medie n-a ieșit nimic. Nu te baza pe pregătiri ascunse. Mai bine pune un mesaj clar, pe față, chiar lângă gestul pe care îl aștepți; într-un spital, asta a mers.",
     mechanism:
       "Ideea e că ce ai în minte în clipa aceea devine criteriul după care judeci ce urmează. Cercetătorii îi spun amorsare (în engleză, priming). E explicația unui efect care, la refacere, de cele mai multe ori n-a mai apărut.",
     substrate:
@@ -170,7 +170,7 @@ export const part10: Entry[] = [
     recognize:
       "O întrebare sau o imagine care pare fără legătură, pusă chiar înaintea cererii: „Vă considerați un om curajos?”. Întreabă-te la ce te pregătește.",
     design:
-      "Nu-ți face planul pe un cuvânt strecurat înainte. Spune contextul pe față și pune-l acolo unde se face gestul: cât costă livrarea și cum e returul, chiar lângă butonul de comandă. O întrebare cinstită înaintea unei cereri cinstite e în regulă, dacă îl ajută pe om să aleagă: „Pentru ce drumuri îl vreți?”. Partea cu butonul e prelungirea noastră; testul a fost cu un afiș lângă un dozator.",
+      "Spune contextul pe față, nu-l strecura înainte. O întrebare cinstită înaintea unei cereri cinstite e în regulă, dacă îl ajută pe om să aleagă: „Pentru ce drumuri îl vreți?”. Pe o pagină de vânzare, pune ce contează acolo unde se face gestul: cât costă livrarea și cum e returul, chiar lângă butonul de comandă. Partea cu butonul e prelungirea noastră; testul a fost cu un afiș lângă un dozator.",
     refuse:
       "Nu planta un cadru ca omul să creadă că a ales singur. Pregătirea ascunsă e manipulare, chiar dacă fraza finală e adevărată.",
     limits:
@@ -277,10 +277,10 @@ export const part10: Entry[] = [
     id: "canvass-adanc",
     domain: "strategie",
     node: "dmn",
-    title: "Zece minute și o poveste adevărată pot muta puțin o părere",
+    title: "Zece minute și o poveste adevărată pot mișca puțin o convingere",
     kicker: "Broockman & Kalla, Science, 2016 · Santoro et al., PNAS, 2025",
     summary:
-      "O discuție de vreo zece minute, în care oamenii își spun întâmplări adevărate, a schimbat puțin părerea despre un grup, iar schimbarea s-a văzut și după trei-patru luni. Multă vreme s-a crezut că meritul e al ascultatului. În 2025, aceiași cercetători, cu doi colegi, au despărțit cele două: povestea a mișcat părerea, ascultatul n-a adăugat nimic sigur. Nici argumentele singure n-au ajutat.",
+      "O discuție de vreo zece minute, în care oamenii își spun întâmplări adevărate, a schimbat puțin ce credeau despre un grup, iar schimbarea s-a văzut și după trei-patru luni. Multă vreme s-a crezut că meritul e al ascultatului. În 2025, aceiași cercetători, cu doi colegi, au despărțit cele două: povestea i-a mișcat pe oameni, ascultatul n-a adăugat nimic sigur. Nici argumentele singure n-au ajutat.",
     mechanism:
       "Probabil povestea unui om anume le spune oamenilor ceva concret, ce nu știau. Simpatia nu pare cheia: în experimentul din 2025, ei și-au schimbat părerea și după cineva care nu-i asculta și pe care îl plăceau mai puțin.",
     substrate:
