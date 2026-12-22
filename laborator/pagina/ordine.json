@@ -1,7 +1,10 @@
 {
+  "css": ["comun/stil.css"],
   "js": [
     "comun/baza.js",
     "@unelte/cifre.mjs",
+    "@unelte/simplu.mjs",
+    "@unelte/cuvinte.mjs",
     "clipuri/text.js",
     "clipuri/rescriere.js",
     "clipuri/date.js",
@@ -22,6 +25,8 @@
     "reclame/pasi.js",
     "reclame/rezultat.js",
     "reclame/formular.js",
+    "acasa/text.js",
+    "acasa/card.js",
     "comun/final.js"
   ]
 }
