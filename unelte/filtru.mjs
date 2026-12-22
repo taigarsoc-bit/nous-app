@@ -150,6 +150,8 @@ export function filtreaza(fel, text, o = {}, imagine = null) {
     .map((rule) => ({
       ...rule,
       ev: page.adEv(rule, fel),
+      // Gol înseamnă că detaliul spune deja ce e de făcut.
+      fix: rule.fix || undefined,
       detail: rule.detail.replaceAll(" în formular", ""),
     }));
   // Ce știe doar omul și n-a spus încă sau ce n-a putut fi citit nu e nici trecut, nici picat.

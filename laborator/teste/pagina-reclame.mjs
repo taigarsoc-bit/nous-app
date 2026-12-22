@@ -736,13 +736,19 @@ Scrieți „vin” aici.`,
   });
   check("altceva: un mesaj cu oferte cere bifa despre listă și arată legea din atlas", async () => {
     const tab = await open("?ms=5");
-    await start(tab, {
+    await fill(tab, {
       ...NOTE,
       name: "Noutăți",
       what: "newsletter pentru clientele atelierului",
       then: "să comande de pe site",
       text: "Bună! Avem bluze noi, de la 59 de lei, mrc că ești cu noi.\nComandă de pe site.",
     });
+    // Bifa apare chiar din formular, de cum se vede că e un mesaj cu oferte trimis mai multora.
+    await tab.waitForFunction(
+      () => !document.querySelector("#rConfirm input[value=iesire]").closest("label").hidden,
+    );
+    await tab.click("#bGo");
+    await idle(tab);
     const gate = tab.locator("#sec-gate");
     assert.match(await gate.innerText(), /au spus „da” dinainte, iar la final apare cine scrie/);
     await gate.locator("[data-ad-tick=iesire]").click();

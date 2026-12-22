@@ -64,18 +64,23 @@ const adPics = () => ($("#rImgBox").hidden ? 0 : S.adImgs.length);
 /* câte semne citesc cel mult: 4.000 de cuvinte și ceva loc; o imagine lipită din greșeală ca text are milioane */
 const R_LONG = 40000;
 
-/* Ce bife au rost acum: cele pe care chiar le cere o regulă, cu cuvintele din text. „Locurile sunt limitate” n-are niciun
-   număr de confirmat, deci acolo nu e nimic de bifat: propoziția se schimbă. Restul nu se arată, ca lista să rămână scurtă;
-   dacă o afirmație apare abia pe imagine, bifa se poate pune la rezultat. */
-function adConfirms(o, res) {
-  const asked = new Map();
-  if (!FARA() && o.kind !== "poza-produs") asked.set("dovezi", []);
-  for (const r of res)
-    if (r.asks in R_CONFIRM) {
-      const [quoted] = /^(?:„[^”]*”(?:, )?)+/.exec(r.detail) || [];
-      asked.set(r.asks, [...(asked.get(r.asks) || []), ...(quoted ? [quoted] : [])]);
-    }
-  return asked;
+/* ce bife au rost acum: cele pe care chiar le cere o regulă. „Locurile sunt limitate” n-are niciun număr de confirmat, deci
+   acolo nu e nimic de bifat: propoziția se schimbă. Restul nu se arată, ca lista să rămână scurtă; dacă o afirmație apare
+   abia pe imagine, bifa se poate pune la rezultat */
+function adConfirms(o) {
+  const by = new Map(checkAd(o).res.map((r) => [r.id, r])),
+    on = (id) => !!by.get(id)?.asks;
+  return {
+    pret: on("r20"),
+    termen: on("r22"),
+    stoc: on("r23"),
+    recenzii: on("r29"),
+    dovezi: (!FARA() && o.kind !== "poza-produs") || on("r27") || on("r28"),
+    oameni: on("r38"),
+    pagina: on("r39") || on("r56"),
+    eticheta: on("r34"),
+    iesire: on("r68"),
+  };
 }
 const adField = (id) => $(id).value.trim();
 function adRead() {
@@ -177,16 +182,18 @@ function adSync() {
   const said = { ...o, text: o.raw.slice(0, R_LONG), confirm: {}, pics: adPics() },
     res = checkAd(said).res,
     cuts = res.some((r) => r.id === "r20" && !r.na),
-    show = adConfirms(said, res);
+    show = adConfirms(said);
   for (const x of document.querySelectorAll("#rConfirm input")) {
     const box = x.closest("label"),
-      quoted = show.get(x.value);
-    box.hidden = !quoted;
-    box.querySelector(".small").textContent = quoted?.length
+      quoted = res
+        .filter((r) => r.asks === x.value)
+        .flatMap((r) => /^(?:„[^”]*”(?:, )?)+/.exec(r.detail)?.[0] || []);
+    box.hidden = !show[x.value];
+    box.querySelector(".small").textContent = quoted.length
       ? `în text scrie ${quoted.join(", ")}`
       : "";
   }
-  $("#rConfirmBox").hidden = !show.size;
+  $("#rConfirmBox").hidden = !Object.values(show).some(Boolean);
   $("#rPriceHint").innerHTML =
     cuts && !o.price.old
       ? "<b>Ai scris de o reducere.</b> Pune prețurile aici, ca să se poată verifica dacă e adevărată."
