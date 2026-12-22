@@ -76,7 +76,7 @@ function adBlock(ctx) {
     .map(([k, v]) => `${k}: ${adData(v)}`);
   const said = (yes) =>
     rTicks(doc.kind)
-      .filter((k) => !!C[k] === yes && (k !== "oameni" || !isAny(doc.kind) || doc.pics))
+      .filter((k) => !!C[k] === yes && adFits(ctx, k))
       .map((k) => `„${rConfirm(k, doc.kind)}”`)
       .join("; ");
   const onImage = (Array.isArray(L.texts) ? L.texts : []).map((x) => `„${adData(x.t)}”`);
@@ -100,7 +100,7 @@ const adPicNote = (
 
 /* ---------- 1. ce se vede și regulile citite ---------- */
 /* la aceste reguli DA înseamnă „nu apare așa ceva”, deci nu există ce cita */
-const R_ABSENT = ["r27", "r31", "r33", "r37", "r49", "r54"];
+const R_ABSENT = ["r27", "r31", "r33", "r37", "r49", "r54", "r72"];
 /* un procent umflat nu e o stângăcie, ci o reducere falsă: atunci r21 ține de lege, ca r20 */
 const adLaw = (r, kind) => rMeta(r.id === "r21" && r.stop ? "r20" : r.id, kind);
 /* Legea consumatorului lucrează doar când se vinde ceva; la „altceva” se poate să nu se vândă nimic. */
@@ -122,6 +122,11 @@ const adAsk = (ctx, pics) => {
     (k) => R_META[k].by === "judecat" && (pics || !R_META[k].img) && !sure.has(k),
   );
 };
+/* la „altceva”, o confirmare despre oamenii din poză sau despre lista de e-mail are rost doar când materialul are așa ceva */
+const adFits = (ctx, k) =>
+  k === "oameni"
+    ? !isAny(ctx.doc.kind) || !!ctx.doc.pics
+    : k !== "iesire" || (ctx.chk?.res || []).some((r) => r.id === "r68" && !r.na);
 /* pe reclame, postări și la „altceva” se măsoară textul de pe imagine; la o pagină sau la „altceva” fără text lipit, textul
    se citește din capturi */
 const adWantsTexts = (doc, pics) => pics > 0 && (R_IMG.includes(doc.kind) || isAny(doc.kind));

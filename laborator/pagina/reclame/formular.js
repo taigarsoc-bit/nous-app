@@ -78,6 +78,7 @@ function adConfirms(o) {
     oameni: on("r38"),
     pagina: on("r39") || on("r56"),
     eticheta: on("r34"),
+    iesire: on("r68"),
   };
 }
 const adField = (id) => $(id).value.trim();

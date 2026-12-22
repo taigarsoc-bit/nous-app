@@ -153,13 +153,21 @@ const R_TICK = {
   oameni: ["r38"],
   pagina: ["r39", "r56"],
   eticheta: ["r34"],
+  iesire: ["r68"],
 };
 const rTicks = (kind) => {
   const on = R_FOR(kind);
   return Object.keys(R_CONFIRM).filter((k) => R_TICK[k].some((id) => on.includes(id)));
 };
 /* ce confirmare ar face regula să treacă; null dacă bifa singură nu ajunge */
-const R_NEED = { r20: "pret", r22: "termen", r23: "stoc", r27: "dovezi", r29: "recenzii" };
+const R_NEED = {
+  r20: "pret",
+  r22: "termen",
+  r23: "stoc",
+  r27: "dovezi",
+  r29: "recenzii",
+  r68: "iesire",
+};
 function adTick(doc, id) {
   const k = R_NEED[id];
   if (!k || doc.confirm?.[k]) return null;

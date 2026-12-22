@@ -1036,3 +1036,107 @@ legislatie.just.ro sau întreabă un avocat.
 - **Cum repari:** Scrie până când merge codul, la ce și de la ce sumă. Dacă merge oricând, la orice, spune și asta.
 - **De unde:** Legea 365/2002, art. 6 alin. (2) lit. c): la reduceri, premii și cadouri, condițiile trebuie să fie ușor de găsit și spuse limpede. ([pagina citită la 2026-12-22](https://legeaz.net/legea-365-2002-comertului-electronic/articolul-6-furnizarea-serviciilor-societatii-informationale))
 - **Din atlas:** `lege:cod-nefolosit`
+
+### r65. După „pentru că” vine un motiv adevărat
+
+- **La:** orice material, în afară de: poza unui produs
+- **Cum se verifică:** numărată de calculator
+- **Dovada:** practică
+- **De ce contează:** „Pentru că meriți” s-ar potrivi oriunde, deci nu spune nimic.
+- **Cum repari:** Pune motivul adevărat: „Cerem avans 30%, pentru că tăiem lemnul pe măsura ta.” Dacă n-ai unul, taie vorba.
+- **De unde:** Langer, Blank și Chanowitz, 1978 (120 de oameni la un copiator): motivul gol a mers doar la o rugăminte mică. Folkes, 1985, a repetat testul de două ori și n-a găsit nicio diferență sigură. Pe texte de vânzare n-am găsit un test.
+- **Din atlas:** `lege:pretext-gol`
+
+### r66. Cuvinte întregi, nu prescurtări de chat
+
+- **La:** orice material, în afară de: poza unui produs
+- **Cum se verifică:** numărată de calculator
+- **Dovada:** studiu
+- **De ce contează:** O prescurtare pare să spună că omul nu merita efortul.
+- **Cum repari:** Scrie cuvintele întregi, mai ales în primul mesaj și când ceri ceva.
+- **De unde:** Fang, Zhang și Maglio, Journal of Experimental Psychology: General, 2025 (opt studii, 5.306 oameni; citit rezumatul): cine scrie prescurtat pare mai puțin sincer și primește mai rar răspuns. Au fost discuții între oameni, nu între o firmă și un client.
+- **Din atlas:** `lege:prescurtari`
+
+### r67. Reamintești doar ce a început omul
+
+- **La:** altceva decât o reclamă
+- **Cum se verifică:** numărată de calculator
+- **Dovada:** lege
+- **De ce contează:** Cine deschide crezând că a uitat ceva și găsește o ofertă nu te mai crede data viitoare.
+- **Cum repari:** Spune din primul rând ce ai de oferit. „Reamintire” păstrezi pentru o programare, o plată sau un colet.
+- **De unde:** Legea 365/2002, art. 6 alin. (2) lit. a): un mesaj comercial trebuie să se vadă limpede că e comercial. O reamintire adevărată ajută puțin: un SMS despre un vaccin a adus cam doi oameni în plus la sută (Milkman și colab., PNAS, 2022, 689.693 de oameni). ([pagina citită la 2026-12-22](https://legeaz.net/legea-365-2002-comertului-electronic/articolul-6-furnizarea-serviciilor-societatii-informationale))
+- **Din atlas:** `lege:reamintirile`, `lege:reamintire-grabita`
+
+### r68. Mesajul cu oferte spune cine scrie și cum se oprește
+
+- **La:** altceva decât o reclamă
+- **Cum se verifică:** numărată de calculator
+- **Dovada:** lege
+- **De ce contează:** Cine nu găsește ieșirea se supără, iar pentru oferte trimise fără acord legea dă amenzi mari.
+- **Cum repari:** Pune la final cine scrie și cum se oprește: „Nu mai vrei mesaje? Răspunde STOP.”
+- **De unde:** Legea 506/2004, art. 12: oferte prin e-mail, SMS sau alt mesaj trimiți doar cui a spus „da” dinainte; unui client îi poți scrie pe e-mail despre lucruri asemănătoare cu ce a luat. În e-mail nu ascunzi cine ești și dai o adresă la care omul cere să te oprești. ([pagina citită la 2026-12-22](https://www.rubinian.com/legea-506-2004-prelucrarea-datelor-personale-protectia-vietii-private-comunicatii-electronice))
+- **Din atlas:** `lege:newsletter-rar`
+
+### r69. Mesajul care cere ceva e scurt
+
+- **La:** altceva decât o reclamă
+- **Cum se verifică:** numărată de calculator
+- **Dovada:** practică
+- **De ce contează:** Omul ocupat se uită o clipă. Dacă nu vede repede ce vrei, amână.
+- **Cum repari:** Pune cererea în primul rând, cu termenul ei. Apoi taie tot ce nu-l ajută pe om să răspundă.
+- **De unde:** Rogers și Lasky-Fink, Boston Globe, 2020: același e-mail, trimis la 7.002 oameni, a adus 4,8% răspunsuri cu 49 de cuvinte și 2,7% cu 127. E povestit de autori, nu publicat într-o revistă de știință. Pragul de 120 de cuvinte e al nostru.
+- **Din atlas:** `lege:taie-randuri`
+
+### r70. La telefon spui din prima cine ești și că vinzi ceva
+
+- **La:** altceva decât o reclamă
+- **Cum se verifică:** numărată de calculator
+- **Dovada:** lege
+- **De ce contează:** Omul care află la mijloc că i se vinde ceva se simte păcălit și închide.
+- **Cum repari:** Începe cu numele tău și al firmei, apoi „vă sun cu o ofertă”. Spune-le cu vorbele tale, nu le citi.
+- **De unde:** OUG 34/2014, art. 8 alin. (5) și (6): cine sună ca să vândă spune la începutul discuției cine este și că apelul e comercial, iar omul e legat abia după ce semnează oferta sau își trimite acordul în scris. Legea 506/2004, art. 12: pentru oferte la telefon îți trebuie acordul lui dinainte. ([pagina citită la 2026-12-22](https://www.rubinian.com/oug-34-2014-drepturile-consumatorilor-contracte-cu-profesionistii))
+- **Din atlas:** `lege:apel-recitat`
+- **Poate opri publicarea.**
+
+### r71. Răspunsul spune cine se ocupă și până când
+
+- **La:** altceva decât o reclamă
+- **Cum se verifică:** numărată de calculator
+- **Dovada:** practică
+- **De ce contează:** Omul care nu știe când revii întreabă din nou sau pleacă.
+- **Cum repari:** Scrie la persoana întâi, cu o oră sau cu o zi: „Verific la depozit și vă scriu până la 15.” Dacă răspunde un program, spune că e automat și când vine un om.
+- **De unde:** Packard, Moore și McFerran, Journal of Marketing Research, 2018 (1.277 de clienți adevărați): cine a citit un răspuns scris cu „eu” a fost mai mulțumit decât cine l-a citit cu „noi”. Despre termenul spus de la început n-am găsit un test.
+- **Din atlas:** `lege:eu-nu-noi`, `lege:viteza-raspunsului`
+
+### r72. Cuvinte pe înțelesul oricui
+
+- **La:** orice material, în afară de: poza unui produs
+- **Cum se verifică:** citită de Claude
+- **Dovada:** studiu
+- **De ce contează:** Cine dă de un cuvânt pe care nu-l știe își zice că nu e pentru el.
+- **Cum repari:** Spune ce înseamnă pentru om: „nu se vede prin el”, nu „180 g/m²”. Măsura exactă o pui mai jos, la detalii.
+- **De unde:** Bullock, Colón Amill, Shulman și Dixon, Public Understanding of Science, 2019 (650 de oameni): textele pline de termeni s-au citit mai greu și au fost primite mai rece. Shulman, Markowitz și Rogers, Science Advances, 2024 (30.035 de teste cu titluri de știri): cele simple au strâns doar puțin mai multe clicuri. Nu s-au măsurat vânzări.
+- **Din atlas:** `lege:jargon`, `lege:titlu-simplu`
+- **Întrebarea pusă lui Claude:** Caută cuvinte pe care omul căruia îi e făcut materialul nu le-ar folosi la o cafea: termeni de specialitate, prescurtări, cuvinte englezești, vorbe știute doar de cel care scrie. NU dacă de unul dintre ele depinde să înțeleagă ce i se spune și nu e lămurit pe loc; citează-l. Un cod, un material sau o măsură puse ca detaliu sunt în regulă. DA dacă toate se înțeleg.
+
+### r73. Răspunsul la o plângere începe cu ce a pățit omul
+
+- **La:** altceva decât o reclamă
+- **Cum se verifică:** citită de Claude
+- **Dovada:** studiu
+- **De ce contează:** O scuză de-a gata îi arată omului că nu l-a citit nimeni.
+- **Cum repari:** Începe cu ce i s-a întâmplat lui: „Vaza a ajuns spartă și ați rămas fără cadou.” Dacă e foarte supărat și are dreptate, spune-i întâi asta. Apoi scrie ce faci și până când.
+- **De unde:** Herhausen și colab., Journal of Marketing, 2023 (6.314 plângeri adevărate): oamenii furioși au mulțumit mai des când răspunsul le recunoștea supărarea. Tran și colab., Journal of the Academy of Marketing Science, 2026 (1.198 de oameni): cei care citesc de pe margine ar cumpăra mai degrabă când se vede că firma a înțeles ce s-a întâmplat. S-au măsurat mulțumiri și intenții, nu vânzări.
+- **Din atlas:** `lege:plangere-ascultata`, `lege:replica-publica`
+- **Întrebarea pusă lui Claude:** Materialul răspunde cuiva nemulțumit. Primele două propoziții spun ce a pățit chiar omul acela, iar apoi ce se face pentru el? NU dacă începe cu scuze de-a gata, cu laude despre firmă sau cu vina altcuiva, dacă are ironie ori dacă ar merge sub orice plângere. NA dacă nu răspunde unei plângeri.
+
+### r74. Omul vede ce variantă i se potrivește
+
+- **La:** orice material, în afară de: reclamă în căutarea Google; reclamă video: scenariul; poza unui produs
+- **Cum se verifică:** citită de Claude
+- **Dovada:** practică
+- **De ce contează:** Cine nu știe care i se potrivește amână.
+- **Cum repari:** Dă-le tuturor aceleași rânduri și scrie la fiecare pentru cine e: „mică, pentru două persoane”. Pe cea pe care n-ai recomanda-o nimănui, scoate-o.
+- **De unde:** Neumann, Böckenholt și Sinha, Journal of Consumer Psychology, 2016 (142 de rezultate adunate): din trei variante, cea din mijloc e aleasă mai des; ce scrii lângă ele nu s-a testat. O variantă pusă doar ca momeală n-a mișcat sigur alegerea pe un site adevărat (Rafaï și colab., 2022, 146.851 de căutări).
+- **Din atlas:** `lege:pachetul-mediu`, `lege:momeala-pe-raft`
+- **Întrebarea pusă lui Claude:** Omul are de ales între mai multe variante sau pachete. Scrie la fiecare pentru cine e ori ce are în plus față de cealaltă, cu aceleași rânduri la toate? NU dacă omul nu poate spune care i se potrivește sau dacă una costă cât alta și dă mai puțin; citeaz-o. NA dacă e o singură variantă.
