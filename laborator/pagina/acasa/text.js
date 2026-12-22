@@ -281,9 +281,11 @@ const hRuleSets = () => [
   ["La clipuri", G_META],
   ["La filme lungi", Y_META],
 ];
+/* un cod venit de la Claude sau dintr-un document nu are voie să nimerească altceva decât o regulă din tabel */
+const hOwn = (set, id) => (Object.hasOwn(set, id) ? set[id] : null);
 const hRule = (id) =>
   hRuleSets()
-    .map(([, set]) => (Object.hasOwn(set, id) ? set[id] : null))
+    .map(([, set]) => hOwn(set, id))
     .find(Boolean) || null;
 let H_RULES = null;
 const hRules = (ask, k = 4) => {
@@ -306,7 +308,7 @@ const H_ST = {
 const hStWord = (st) => H_ST[st] || "fără un studiu numărat";
 const hEvWord = (ev) => {
   const t = foldA(ev);
-  if (/^lege/.test(t)) return "e în lege";
+  if (/^lege/.test(t)) return /vinzi/.test(t) ? "e în lege, dacă vinzi ceva" : "e în lege";
   if (/platform/.test(t)) return "o cere platforma";
   if (/^studiu/.test(t)) return "vine din studii";
   if (/orient/.test(t)) return "doar o orientare";

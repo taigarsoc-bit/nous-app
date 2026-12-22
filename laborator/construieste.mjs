@@ -75,7 +75,7 @@ export const atlasJson = (entries) =>
 // ---------- pagina, din bucăți ----------
 // Un nume cu @ în față e un fișier din afara paginii, folosit și de uneltele din repo; în pagină intră fără „export” și
 // fără „import”: ce îi trebuie vine dintr-o bucată pusă înaintea lui în ordine.json.
-const piece = (name) =>
+export const piece = (name) =>
   name.startsWith("@")
     ? fs.readFileSync(at(name.slice(1)), "utf8").replace(/^(?:export |import .*;\n)/gm, "")
     : fs.readFileSync(at("laborator/pagina", name), "utf8");

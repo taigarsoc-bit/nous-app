@@ -81,6 +81,19 @@ const hEvRef = (ev, name = "") => {
   };
 };
 const hRuleRef = (m, ev) => hEvRef(ev || m.ev, m.name);
+/* Regula din tabel, spusă cum se potrivește felului de material: unele au alt nume și altă reparație la un mesaj decât la o
+   reclamă. Legea consumatorului lucrează doar când se vinde ceva. */
+const hAdMeta = (id, kind) => {
+  const m = hOwn(R_META, id);
+  return m && { ...m, ...(m.fel?.[kind] || {}) };
+};
+const hAdRef = (doc, r) => {
+  const ev = adLaw(r, doc.kind).ev;
+  return hRuleRef(
+    hAdMeta(r.id, doc.kind),
+    doc.kind === "altceva" && ev === "lege" ? "lege, dacă vinzi ceva" : ev,
+  );
+};
 /* Eticheta scrisă de Claude la clipuri și filme numește legea cu vorbe. O cred doar dacă legea există: statutul vine din
    atlas, nu din răspunsul lui. */
 let H_TITLES = null;
@@ -120,23 +133,23 @@ const hItem = (x) => ({
 });
 
 /* ---------- reclame, produse, poze, pagini ---------- */
+const hAdStops = (doc) => adStops(doc).filter((r) => hOwn(R_META, r.id));
 function hStopsAd(doc) {
   const fixes = adFixes(doc);
-  return adStops(doc).map((r) => {
-    const m = R_META[r.id],
-      fix = fixes.get(r.id);
+  return hAdStops(doc).map((r) => {
+    const fix = fixes.get(r.id);
     return hItem({
-      ce: m.bad,
+      ce: hAdMeta(r.id, doc.kind).bad,
       de_ce: hUp(adDot(r.detail)),
-      lege: hRuleRef(m, adLaw(r).ev),
-      cum: fix?.rewrite || adFix(r) || fix?.what,
+      lege: hAdRef(doc, r),
+      cum: fix?.rewrite || adFix(r, doc.kind) || fix?.what,
     });
   });
 }
 function hBadAd(doc) {
   const A = hA(doc),
     rules = adRulesOf(doc),
-    stops = adStops(doc).map((r) => r.id),
+    stops = hAdStops(doc).map((r) => r.id),
     ok = new Set(rules.filter((r) => r.ok).map((r) => r.id)),
     said = new Set(adFixes(doc).values()),
     owed = adUnproven(doc).slice(0, 8),
@@ -144,19 +157,19 @@ function hBadAd(doc) {
     out = [];
   for (const a of hObjs(A.advice)) {
     const on = String(a.on || ""),
-      m = R_META[on];
+      m = hAdMeta(on, doc.kind);
     if (said.has(a) || ok.has(on) || done.has(on)) continue;
     let from = hEvRef(a.evidence),
       ce = a.what;
     if (m) {
       ce = m.bad;
-      from = hRuleRef(m, adLaw(rules.find((r) => r.id === on) || { id: on }).ev);
+      from = hAdRef(doc, rules.find((r) => r.id === on) || { id: on });
     } else if (/^p\d+$/.test(on)) {
       /* promisiunile sunt numerotate cum erau la analiză; dacă omul a bifat că are dovada, nu mai e nimic de reparat */
       const c = owed[+on.slice(1) - 1];
       if (!c) continue;
       ce = `Promiți fără dovadă: „${cut(c.ce, 90)}”`;
-      from = hRuleRef(R_META.r27);
+      from = hAdRef(doc, { id: "r27" });
     } else if (on.startsWith("lege:") && atlasById.has(on.slice(5)))
       from = hLawRef(atlasById.get(on.slice(5)));
     if (on) done.add(on);
@@ -170,17 +183,16 @@ function hBadAd(doc) {
       }),
     );
   }
-  const heavy = (r) =>
-    ["lege", "studii", "practica"].indexOf(hRuleRef(R_META[r.id], adLaw(r).ev).f);
+  const heavy = (r) => ["lege", "studii", "practica"].indexOf(hAdRef(doc, r).f);
   for (const r of adFailed(A)
-    .filter((r) => R_META[r.id] && !done.has(r.id))
+    .filter((r) => hOwn(R_META, r.id) && !done.has(r.id))
     .sort((a, b) => heavy(a) - heavy(b)))
     out.push(
       hItem({
-        ce: R_META[r.id].bad,
+        ce: hAdMeta(r.id, doc.kind).bad,
         de_ce: hUp(adDot(r.detail)),
-        lege: hRuleRef(R_META[r.id], adLaw(r).ev),
-        cum: R_META[r.id].fix,
+        lege: hAdRef(doc, r),
+        cum: hAdMeta(r.id, doc.kind).fix,
       }),
     );
   return out;
@@ -200,7 +212,10 @@ function hNewAd(doc) {
       .map((y) => y.t)
       .filter(Boolean)
       .slice(0, 3),
-    left = hObjs(x.score?.left).filter((r) => r.stop && R_META[r.id]);
+    left = hObjs(x.score?.left)
+      .filter((r) => r.stop)
+      .map((r) => hAdMeta(r.id, doc.kind)?.bad.toLowerCase())
+      .filter(Boolean);
   return {
     t,
     copie: t,
@@ -216,10 +231,8 @@ function hNewAd(doc) {
           : [],
       ),
     atentie: [
-      left.length
-        ? `Nici pe asta n-o publica încă: ${left.map((r) => R_META[r.id].bad.toLowerCase()).join("; ")}.`
-        : "",
-      todo ? `Are ${todo} înainte s-o publici.` : "",
+      left.length ? `Nici pe asta n-o folosi încă: ${left.join("; ")}.` : "",
+      todo ? `Are ${todo} înainte s-o folosești.` : "",
       plus.length
         ? `N-ai scris nicăieri: ${plus.map((t) => `„${t}”`).join(", ")}. Dacă nu e adevărat, scoate.`
         : "",
@@ -229,7 +242,7 @@ function hNewAd(doc) {
 }
 
 /* ---------- clipuri și filme ---------- */
-const hMeta = (doc, r) => (isFilm(doc) ? Y_META : G_META)[r.id];
+const hMeta = (doc, r) => hOwn(isFilm(doc) ? Y_META : G_META, r.id);
 const hFailed = (doc) => hObjs(hA(doc).rules).filter((r) => !r.ok && !r.na);
 /* o analiză mai veche poate avea reguli care nu mai sunt în tabel: atunci vorbește documentul */
 const hRuleItem = (doc, r) => {
@@ -382,7 +395,7 @@ function hGood(doc, used) {
   /* fără psihologie, măcar regulile trecute care au un studiu sau o platformă în spate */
   return hObjs(A.rules)
     .filter((r) => r.ok && !r.na && !r.un)
-    .map((r) => (isAd(doc) ? R_META[r.id] : hMeta(doc, r)))
+    .map((r) => (isAd(doc) ? hAdMeta(r.id, doc.kind) : hMeta(doc, r)))
     .filter((m) => m && /^studiu|platform/.test(foldA(m.ev)))
     .slice(0, 2)
     .map((m) => ({ ce: m.name, lege: hEvRef(m.ev), cum: "Păstrează așa." }));
@@ -420,7 +433,11 @@ function hSureLine(doc, c, half) {
     say,
     half ? "Analiza nu e întreagă, deci pot lipsi lucruri." : "",
     open.length ? `${hUp(open.join(", iar "))}.` : "",
-    isAd(doc) ? "Cât vinzi nu poate spune nimeni." : "Câte vizualizări iei nu poate spune nimeni.",
+    doc.kind === "altceva" && isAd(doc)
+      ? "Ce vor face oamenii nu poate spune nimeni."
+      : isAd(doc)
+        ? "Cât vinzi nu poate spune nimeni."
+        : "Câte vizualizări iei nu poate spune nimeni.",
   ]
     .filter(Boolean)
     .join(" ");
@@ -448,7 +465,9 @@ function hChips(c, fel) {
         ? "Dă-mi încă trei începuturi"
         : page
           ? "Ce pun pe primul ecran?"
-          : "Dă-mi încă trei titluri",
+          : fel === "altceva"
+            ? "Cum o scriu pentru cineva grăbit?"
+            : "Dă-mi încă trei titluri",
   ];
 }
 
@@ -469,7 +488,7 @@ const H_WORD = {
 function hWord(raw) {
   const doc = hTidy(raw),
     A = hA(doc);
-  if ((isAd(doc) ? adStops(doc) : hStopsTalk(doc)).length) return "stop";
+  if ((isAd(doc) ? hAdStops(doc) : hStopsTalk(doc)).length) return "stop";
   if ((isAd(doc) ? hBadAd(doc) : hBadTalk(doc)).length) return "repara";
   return A.partial || !Array.isArray(A.rules) ? "jumatate" : "bine";
 }
@@ -590,7 +609,7 @@ function hCardHtml(c, { chips = true } = {}) {
     ref = esc(c.ref),
     slug = c.ref.split("/")[1];
   return `<div class="fisa" data-stare="${esc(c.stare)}">
-${c.opreste.length ? `<section class="stopbox"><h3 class="k stop">Nu o publica așa</h3><ul>${c.opreste.slice(0, 4).map(hRow).join("")}</ul>${more > 0 ? `<p class="small">Încă ${more} la „Vezi tot”.</p>` : ""}</section>` : ""}
+${c.opreste.length ? `<section class="stopbox"><h3 class="k stop">${c.fel === "altceva" ? "Nu-l folosi așa" : "Nu o publica așa"}</h3><ul>${c.opreste.slice(0, 4).map(hRow).join("")}</ul>${more > 0 ? `<p class="small">Încă ${more} la „Vezi tot”.</p>` : ""}</section>` : ""}
 ${c.nu.length ? `<section><h3 class="k bad">Aici nu e bine</h3><ol>${c.nu.map(hRow).join("")}</ol></section>` : ""}
 ${!c.opreste.length && !c.nu.length ? `<section><h3 class="k good">${c.half ? "Nimic de reparat până aici" : "Nimic de reparat"}</h3></section>` : ""}
 ${c.merge.length ? `<section><h3 class="k good">Asta merge</h3><ul>${c.merge.map(hGoodRow).join("")}</ul></section>` : ""}

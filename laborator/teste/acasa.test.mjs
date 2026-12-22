@@ -289,6 +289,19 @@ describe("fișa, aceeași pentru orice a trecut prin filtre", () => {
     assert.match(c.sigur, /Cât vinzi nu poate spune nimeni/);
     assert.equal(c.intrebari.length, 3);
   });
+  it("la orice altceva decât o reclamă, vorbele se potrivesc materialului", () => {
+    const own = home.R_META.r22.fel;
+    home.R_META.r22.fel = { altceva: { bad: "Termenul nu e adevărat" } };
+    const doc = { ...adDoc(), kind: "altceva" },
+      c = home.hCard(doc);
+    assert.equal(c.opreste[1].ce, "Termenul nu e adevărat");
+    assert.equal(c.opreste[1].lege.w, "e în lege, dacă vinzi ceva");
+    assert.match(home.hCardHtml(c), /Nu-l folosi așa/);
+    assert.match(c.sigur, /Ce vor face oamenii nu poate spune nimeni/);
+    assert.match(home.hCard(adDoc()).opreste[1].ce, /Grăbești omul/);
+    if (own) home.R_META.r22.fel = own;
+    else delete home.R_META.r22.fel;
+  });
   it("o poză: pașii de refăcut, în loc de text", () => {
     const c = home.hCard(photoDoc()),
       h = html(photoDoc());
@@ -378,6 +391,7 @@ describe("fișa, aceeași pentru orice a trecut prin filtre", () => {
   });
   it("orice câmp stricat dintr-un document nu dărâmă fișa și nu devine HTML", () => {
     const junk = [
+      "constructor",
       null,
       undefined,
       7,
