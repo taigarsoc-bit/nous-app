@@ -161,11 +161,14 @@ describe("uneltele date paginii", () => {
       queueMicrotask,
       Blob,
       location: { href: "http://nous.test/laborator/index.html" },
+      document: { querySelector: () => null },
       fetch: async (url, o = {}) => {
         const cerere = new Request(url, {
           ...o,
           headers: { ...o.headers, "sec-fetch-site": "same-origin" },
         });
+        if (url.endsWith("/api/local"))
+          return Response.json({ text: `din legi: ${(await cerere.json()).text}`, legi: [] });
         return o.method === "POST" ? server.intreabaModelul(cerere) : server.stareaModelului();
       },
     });
@@ -190,6 +193,19 @@ describe("uneltele date paginii", () => {
     delete process.env.XAI_API_KEY;
     assert.equal(await pagina().claude.use("sample"), null);
     assert.equal(await pagina().claude.use("mcp"), null);
+  });
+  it("o poză primește o adresă din browser; fără model, răspunde motorul aplicației", async () => {
+    const { claude } = pagina();
+    const { upload } = await claude.use("assets");
+    const { id, url, sizeBytes } = await upload(new Blob(["poza"], { type: "image/png" }));
+    assert.match(url, /^blob:/);
+    assert.equal(claude.poza(id), url);
+    assert.equal(claude.poza("alta"), undefined);
+    assert.equal(sizeBytes, 4);
+    assert.equal(
+      (await claude.local("Cât text pun pe o poză?")).text,
+      "din legi: Cât text pun pe o poză?",
+    );
   });
   it("baza de date din browser se poartă ca aceea din claude.ai", async () => {
     const db = await pagina().claude.use("db");

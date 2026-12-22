@@ -257,7 +257,7 @@ function secFrames(doc, live) {
   if (S.liveDoc === doc && S.liveFrames?.length)
     return `<div class="strip">${S.liveFrames.map((f) => `<figure><img src="${f.url}" alt=""><figcaption>${esc(f.label)}</figcaption></figure>`).join("")}</div>`;
   if (doc.contactSheet)
-    return `<img src="/_blob/${esc(doc.contactSheet)}" alt="Cadrele clipului" style="max-width:100%;border-radius:8px">`;
+    return `<img src="${esc(pozaLa(doc.contactSheet))}" alt="Cadrele clipului" style="max-width:100%;border-radius:8px">`;
   return '<p class="small">' + (live ? "se scot cadrele…" : "Fără cadre salvate.") + "</p>";
 }
 
@@ -997,9 +997,9 @@ function secSeen(doc, live) {
     imgs = V.ids
       .filter((i) => typeof i === "string")
       .slice(0, sent)
-      .map((i) => im("/_blob/" + esc(i)))
+      .map((i) => im(esc(pozaLa(i))))
       .join("");
-  else if (sent && doc.contactSheet) imgs = im("/_blob/" + esc(doc.contactSheet));
+  else if (sent && doc.contactSheet) imgs = im(esc(pozaLa(doc.contactSheet)));
   return `${isObj(f) ? `<p class="small">${esc(f.m || "")}</p>` : ""}${seen ? `<p><b>Ce a văzut Claude în cadre:</b> ${esc(seen)}</p>` : `<p class="small">${live ? "Claude se uită la cadre la pasul fișei…" : "Claude n-a descris imaginile (fără cadre sau fără răspuns)."}</p>`}
  ${imgs ? `<details><summary>Imaginile primite de Claude</summary>${imgs}</details>` : ""}${typeof A.walkthrough === "string" && A.walkthrough ? `<details><summary>Descrierea vidIQ (cadru cu cadru)</summary><div class="stream">${esc(cut(A.walkthrough, 8000))}</div></details>` : ""}
  <p class="small">Claude vede cadre, nu filmul: fără sunet și fără mișcare între cadre. Pentru o vizionare adevărată, cu sunet, pune linkul postării și bifează vidIQ.</p>`;

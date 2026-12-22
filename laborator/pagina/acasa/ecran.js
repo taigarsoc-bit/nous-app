@@ -64,7 +64,7 @@ function hLocal(t, failed) {
 function hPicsHtml(t) {
   const mem = H.files.get(t.n),
     src = (mem?.imgs || []).map((x) => (x.url ||= URL.createObjectURL(x.blob))),
-    L = src.length ? src : (t.poze || []).map((id) => "/_blob/" + encodeURIComponent(id));
+    L = src.length ? src : (t.poze || []).map(pozaLa);
   return L.length
     ? `<div class="mini">${L.map((u, i) => `<img src="${esc(u)}" alt="Poza ${i + 1} pusă de tine">`).join("")}</div>`
     : t.cate
@@ -122,7 +122,20 @@ function hMaterial(t) {
 }
 /* un mesaj oprit la mijloc are totuși ceva de arătat: un răspuns început sau o analiză salvată pe jumătate */
 const hKeptWork = (t) => t.spus || (t.doc && (hDocOf(t.doc) || !S.loaded[t.doc.split("/")[0]]));
-function hBody2(t) {
+/* numerele la care răspunde un om; pe telefon se apasă pe ele */
+function hHelpHtml(t) {
+  const lines = helpNow
+    .split("\n\n")
+    .map(
+      (p) =>
+        `<p>${esc(p).replace(/\b(?:112|0\d{3} \d{3} \d{3})\b/g, (nr) => `<a href="tel:${nr.replace(/ /g, "")}">${nr}</a>`)}</p>`,
+    )
+    .join("");
+  return `<div class="help">${lines}</div>${t.fel ? "" : `<p class="small">Era un text de verificat? ${hBtn(`data-h-not="${t.n}" aria-expanded="${H.asks.has(t.n)}"`, "Alege ce e", "lnk")}</p>${H.asks.has(t.n) ? hKindChips(t) : ""}`}`;
+}
+const hBody2 = (t) =>
+  t.ajutor ? `${hHelpHtml(t)}${t.fel || H.live.has(t.n) ? hBody3(t) : ""}` : hBody3(t);
+function hBody3(t) {
   const L = H.live.get(t.n);
   if (L)
     return `<div class="ans" aria-busy="true">${L.text ? hAnswerHtml(t, L.text, L.ids || [], true) : ""}</div>${hProgressHtml(t)}`;
@@ -205,7 +218,8 @@ function hWork(t, body) {
     !work ||
     !bar !== !L.total ||
     !stop !== !!L.stopped ||
-    (stop && stop.textContent !== hStopWord(L))
+    (stop && stop.textContent !== hStopWord(L)) ||
+    (t.ajutor && !body.querySelector(".help"))
   )
     return hPut(body, hBody2(t));
   H_PUT.delete(body);

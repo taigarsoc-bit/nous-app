@@ -285,7 +285,7 @@ const adImgs = (doc) => {
   }
   return (Array.isArray(doc.images) ? doc.images : [])
     .filter((x) => typeof x === "string")
-    .map((id) => "/_blob/" + encodeURIComponent(id));
+    .map(pozaLa);
 };
 /* ce a măsurat Claude pe imagine, spus cu pragurile din reguli */
 function adMeasures(doc) {
@@ -703,6 +703,6 @@ function renderAds() {
         img = (Array.isArray(d.images) ? d.images : []).find((x) => typeof x === "string"),
         stop = adStops(d).length,
         last = adTests(d).at(-1);
-      return `<article class="card clip"><div><div class="d">${esc(adDay(d.day) || "zi necunoscută")}</div>${img ? `<img src="/_blob/${encodeURIComponent(img)}" alt="" style="width:96px;border-radius:6px;margin-top:6px">` : ""}</div><div><h3 style="margin-top:0">${esc(d.name || d.slug)}${d.draft ? ' <span class="tag">ciornă</span>' : ""}</h3><p class="small">${esc(upFirst(adWhat(d)))}</p>${fnum(A.rulesTotal) ? `<div class="nums"><span>reguli <b>${esc(A.rulesPass)}/${esc(A.rulesTotal)}</b></span>${stop ? `<span class="tag bad">${adN(stop, ...rTalk(d.kind).stop)}</span>` : ""}</div>` : ""}${last ? `<p class="small"><b>Ultimul test:</b> ${esc(abSay(last).cap)}.</p>` : ""}<div class="row" style="margin-top:8px"><button class="ghost" data-open="${esc(d.slug)}">Deschide analiza</button></div></div></article>`;
+      return `<article class="card clip"><div><div class="d">${esc(adDay(d.day) || "zi necunoscută")}</div>${img ? `<img src="${esc(pozaLa(img))}" alt="" style="width:96px;border-radius:6px;margin-top:6px">` : ""}</div><div><h3 style="margin-top:0">${esc(d.name || d.slug)}${d.draft ? ' <span class="tag">ciornă</span>' : ""}</h3><p class="small">${esc(upFirst(adWhat(d)))}</p>${fnum(A.rulesTotal) ? `<div class="nums"><span>reguli <b>${esc(A.rulesPass)}/${esc(A.rulesTotal)}</b></span>${stop ? `<span class="tag bad">${adN(stop, ...rTalk(d.kind).stop)}</span>` : ""}</div>` : ""}${last ? `<p class="small"><b>Ultimul test:</b> ${esc(abSay(last).cap)}.</p>` : ""}<div class="row" style="margin-top:8px"><button class="ghost" data-open="${esc(d.slug)}">Deschide analiza</button></div></div></article>`;
     }).join("");
 }

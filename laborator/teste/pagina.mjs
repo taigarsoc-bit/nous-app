@@ -6,6 +6,7 @@ import { createRequire } from "node:module";
 import path from "node:path";
 import { outputs } from "../construieste.mjs";
 import { homeCases } from "./pagina-acasa.mjs";
+import { appCases } from "./pagina-aplicatie.mjs";
 import { adCases } from "./pagina-reclame.mjs";
 
 // Playwright poate fi instalat global, nu în proiect; de aceea îl caută ca un modul vechi.
@@ -738,9 +739,8 @@ async function main() {
       await done(tab);
     },
   );
-  check("deschisă din Nous, fără Claude și fără bază de date", async () => {
-    const tab = await open("laborator/index.html", false);
-    assert.equal(await tab.getAttribute("nav a", "href"), "../?view=lab");
+  check("în afara claude.ai, fără Claude și fără bază de date", async () => {
+    const tab = await open("", false);
     // Se văd doar părțile care merg aici.
     assert.deepEqual(await tab.locator("#tabs a:visible").allInnerTexts(), [
       "Acasă",
@@ -819,11 +819,17 @@ async function main() {
   });
 
   adCases({ check, open, idle, done, again, failed, analyse, clip });
-  homeCases({ check, open, done, film });
+  const laws = JSON.parse(atlas).length;
+  homeCases({ check, open, done, film, laws });
+  const closeApp = appCases({ check, open, browser, page: inNous, atlas, laws });
 
-  // Trei pagini deodată, ca să nu dureze mult și nici să încarce mașina.
-  const only = process.argv[2];
-  const queue = cases.filter((one) => !only || one.name.includes(only));
+  // Trei pagini deodată, ca să nu dureze mult și nici să încarce mașina. Cazurile se pot alege după nume sau pe părți:
+  //   node laborator/teste/pagina.mjs "reclamă"      node laborator/teste/pagina.mjs 1/4
+  const only = process.argv[2] ?? "";
+  const [, part, parts] = /^(\d+)\/(\d+)$/.exec(only) ?? [];
+  const queue = cases.filter((one, i) =>
+    parts ? i % parts === part - 1 : one.name.includes(only),
+  );
   let bad = 0;
   await Promise.all(
     [0, 1, 2].map(async () => {
@@ -839,6 +845,7 @@ async function main() {
     }),
   );
   if (bad) process.exitCode = 1;
+  await closeApp();
   await browser.close();
 }
 

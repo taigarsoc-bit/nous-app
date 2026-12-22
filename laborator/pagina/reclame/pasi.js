@@ -1093,7 +1093,7 @@ async function adPackFromDoc(doc) {
   if (!ids.length) return null;
   const blobs = await Promise.all(
     ids.map(async (id) => {
-      const r = await fetch("/_blob/" + encodeURIComponent(id));
+      const r = await fetch(pozaLa(id));
       if (!r.ok) throw new Error("imaginea salvată nu s-a mai găsit");
       return r.blob();
     }),

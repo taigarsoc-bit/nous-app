@@ -27,6 +27,7 @@
     "reclame/pasi.js",
     "reclame/rezultat.js",
     "reclame/formular.js",
+    "@src/lib/nous/pericol.ts",
     "acasa/text.js",
     "acasa/card.js",
     "acasa/unda.js",

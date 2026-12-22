@@ -90,10 +90,11 @@ export const pageScript = () =>
     .map((name) => `/* ===== ${name} ===== */\n${piece(name)}`)
     .join("\n");
 
-export const pageSource = () =>
+// `inainte` = ce primește pagina înaintea scriptului ei; doar varianta din aplicație are ceva aici.
+export const pageSource = (inainte = "") =>
   `${piece("comun/cap.html")}<style>
 ${pageStyle()}</style>
-${withPieces(piece("comun/corp.html"))}<script>
+${withPieces(piece("comun/corp.html"))}${inainte}<script>
 {
 ${pageScript()}}
 </script>
@@ -116,6 +117,7 @@ const READERS = [
   "reclame/cifre.js",
   "reclame/intrebari.js",
   "reclame/pasi.js",
+  "@src/lib/nous/pericol.ts",
   "acasa/text.js",
 ];
 export const fromPage = (names, files = READERS) =>
@@ -126,7 +128,38 @@ export const fromPage = (names, files = READERS) =>
 const HEAD =
   '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>';
 const document_ = (body) => `${HEAD}\n${body}\n</body></html>\n`;
-const BACK = `<nav style="padding:4px max(5vw,16px);background:light-dark(#fff,#1e2023);font:500 15px/1.5 system-ui,sans-serif"><a href="../?view=lab" style="display:inline-flex;align-items:center;min-height:44px;color:inherit">Înapoi în Nous</a></nav>`;
+
+// ---------- aceeași pagină, în aplicația Nous ----------
+// Acolo răspunde modelul aplicației, nu Claude, iar întrebările se plătesc din creditele ei. Puntea îi dă paginii uneltele pe
+// care le-ar fi avut în claude.ai; aici se potrivesc doar vorbele, ca omul să știe cine îi răspunde și unde îi pleacă textul.
+const VORBE = [
+  [
+    /Pașii cu Claude folosesc limitele tale din claude\.ai/g,
+    "Pașii cu AI consumă din creditele aplicației",
+  ],
+  [
+    /Folosește (?:din )?limitele tale (?:din claude\.ai|Claude)/g,
+    "Consumă din creditele aplicației",
+  ],
+  [
+    /la Claude, din contul tău, și folose(?:sc|ște) limitele tale/g,
+    "la AI-ul aplicației (Grok, de la xAI) și consumă din creditele ei",
+  ],
+  [/(?:în varianta din|pe) claude\.ai/g, "când răspunde"],
+  [/să-l folosească pe Claude/g, "să folosească AI-ul"],
+  [/(al doilea|alt) Claude/g, "$1 AI"],
+  [/lui Claude/g, "AI-ului"],
+  [/(de|la|după|[Ff]ără) Claude/g, "$1 AI"],
+  [/Claude/g, "AI-ul"],
+];
+export const pentruAplicatie = (html) =>
+  VORBE.reduce((text, [ce, cu]) => text.replace(ce, cu), html);
+const inAplicatie = () =>
+  pentruAplicatie(
+    pageSource(
+      `<script>\n${fs.readFileSync(at("laborator/aplicatie/punte.js"), "utf8")}</script>\n`,
+    ),
+  );
 
 export function rulesDoc() {
   const { G_META, Y_META, R_META, R_KINDS } = fromPage(["G_META", "Y_META", "R_META", "R_KINDS"]);
@@ -233,7 +266,7 @@ export async function outputs() {
   const atlas = atlasJson(await atlasFromApp());
   const lessons = lessonsJson();
   return {
-    "public/laborator/index.html": document_(`${BACK}\n${page}`),
+    "public/laborator/index.html": document_(inAplicatie()),
     "public/laborator/nous_atlas.json": atlas,
     "public/laborator/invatat.json": lessons,
     "laborator/gata/index.html": document_(page),

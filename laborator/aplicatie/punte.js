@@ -1,10 +1,12 @@
 /* ---------- puntea din aplicația Nous ---------- */
-/* În claude.ai, pagina primește un AI, o bază de date și locul ei. Aici nu există claude.ai, așa că puntea îi dă aceleași
-   unelte: modelul aplicației, prin server, și memoria browserului. Intră doar în varianta din aplicație (public/laborator),
-   înaintea paginii; în claude.ai nu ajunge. Formele sunt cele descrise acolo, cât folosește pagina din ele. */
+/* În claude.ai, pagina primește un AI, o bază de date și un loc pentru poze. Aici nu există claude.ai, așa că puntea îi dă
+   aceleași unelte: modelul aplicației, prin server, și memoria browserului. Intră doar în varianta din aplicație
+   (public/laborator), înaintea paginii; în claude.ai nu ajunge. Formele sunt cele descrise acolo, cât folosește pagina din
+   ele. */
 (() => {
   if (window.claude) return;
-  const API = new URL("../api/nous", location.href).href;
+  const adresa = (cale) => new URL(cale, location.href).href;
+  const API = adresa("../api/nous");
   const rau = (code, message, text) => ({ code, message, ...(text ? { text } : {}) });
 
   /* ----- întrebările către model ----- */
@@ -273,25 +275,73 @@
       r.onsuccess = () => gata(r.result);
       r.onerror = () => nu(r.error);
     });
+  let deschisa;
+  const memoria = () =>
+    (deschisa ??= (async () => {
+      const cerere = indexedDB.open("nous", 1);
+      cerere.onupgradeneeded = () => {
+        for (const nume of ["documente", "poze"]) cerere.result.createObjectStore(nume);
+      };
+      const idb = await cere(cerere),
+        raft = (nume, mod) => idb.transaction(nume, mod).objectStore(nume);
+      return {
+        async tot(nume) {
+          const r = raft(nume, "readonly"),
+            [chei, valori] = await Promise.all([cere(r.getAllKeys()), cere(r.getAll())]);
+          return chei.map((k, i) => [k, valori[i]]);
+        },
+        pune: (nume, k, v) =>
+          cere(
+            v === undefined ? raft(nume, "readwrite").delete(k) : raft(nume, "readwrite").put(v, k),
+          ),
+      };
+    })());
   async function deschide() {
-    const cerere = indexedDB.open("nous", 1);
-    cerere.onupgradeneeded = () => cerere.result.createObjectStore("documente");
-    const idb = await cere(cerere),
-      raft = (mod) => idb.transaction("documente", mod).objectStore("documente"),
-      citit = raft("readonly"),
-      [chei, valori] = await Promise.all([cere(citit.getAllKeys()), cere(citit.getAll())]),
-      doc = new Map(chei.map((k, i) => [k, inghet(valori[i])])),
-      file = "BroadcastChannel" in window ? new BroadcastChannel("nous") : null,
+    const m = await memoria(),
+      doc = new Map((await m.tot("documente")).map(([k, v]) => [k, inghet(v)])),
       { db, deAfara } = baza(doc, async (p, v) => {
-        await cere(v === undefined ? raft("readwrite").delete(p) : raft("readwrite").put(v, p));
-        file?.postMessage([p, v]);
+        await m.pune("documente", p, v);
+        file?.postMessage({ doc: [p, v] });
       });
-    if (file) file.onmessage = ({ data: [p, v] }) => deAfara(p, v);
+    /* pozele se citesc înaintea documentelor care le pomenesc */
+    for (const [id, blob] of await m.tot("poze")) pozele.set(id, URL.createObjectURL(blob));
+    if (file)
+      file.onmessage = ({ data }) => {
+        if (data.poza) pozele.set(data.poza[0], URL.createObjectURL(data.poza[1]));
+        else deAfara(...data.doc);
+      };
     return db;
   }
 
+  /* ----- pozele: stau tot în browser, iar pagina primește o adresă făcută pe loc ----- */
+  const pozele = new Map();
+  /* aceeași pagină, deschisă în două file */
+  const file = "BroadcastChannel" in window ? new BroadcastChannel("nous") : null;
+  const assets = {
+    async upload(blob) {
+      const id = `p${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+      /* fără memorie pe disc, ca la navigarea privată, poza rămâne cât e pagina deschisă, ca tot restul */
+      const m = await memoria().catch(() => null);
+      await m?.pune("poze", id, blob).catch(() => {
+        throw rau("quota_exceeded", "browserul n-a putut păstra poza");
+      });
+      pozele.set(id, URL.createObjectURL(blob));
+      file?.postMessage({ poza: [id, blob] });
+      return { id, url: pozele.get(id), sizeBytes: blob.size, contentType: blob.type };
+    },
+  };
+
+  /* fără model, aplicația răspunde din legi, cu motorul din repo */
+  const local = (text) =>
+    fetch(adresa("../api/local"), {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ text }),
+    }).then((r) => (r.ok ? r.json() : null));
+
   const unelte = {
     db: () => deschide().catch(() => baza(new Map(), async () => {}).db),
+    assets: () => assets,
     sample: () =>
       fetch(API, { headers: { accept: "application/json" } })
         .then((r) => (r.ok ? r.json() : null))
@@ -299,8 +349,33 @@
   };
   const luate = {};
   window.claude = {
-    /* pagina spune cinstit unde se află: aici AI-ul e al aplicației, iar ce faci rămâne în browserul ăsta */
-    loc: "aplicatie",
     use: (nume) => (luate[nume] ??= Promise.resolve(unelte[nume]?.() ?? null).catch(() => null)),
+    poza: (id) => pozele.get(id),
+    local,
   };
+
+  /* ----- celelalte ecrane ale aplicației, la „Mai multe” ----- */
+  const ECRANE = [
+    [
+      "creier",
+      "Harta creierului",
+      "Unde stă fiecare lege, ce se crede greșit și câteva trasee de citit.",
+    ],
+    ["lab", "Probe pe tine", "Experimente scurte, ca să simți cum lucrează o lege."],
+    [
+      "strategii",
+      "Strategii",
+      "Cum se mișcă o alegere: cum o recunoști, cum o folosești cinstit, unde te oprești.",
+    ],
+    ["caiet", "Caietul", "Notele și legile pe care le-ai păstrat pe aparatul ăsta."],
+  ];
+  document
+    .querySelector("#v-mai-multe .more")
+    ?.insertAdjacentHTML(
+      "beforeend",
+      ECRANE.map(
+        ([view, nume, ce]) =>
+          `<a href="../?view=${view}" target="_top"><b>${nume}</b><span>${ce}</span></a>`,
+      ).join(""),
+    );
 })();

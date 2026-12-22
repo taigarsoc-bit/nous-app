@@ -12,7 +12,7 @@ const CLIP =
   "Știi de ce cade frunza? Pomul se pregătește de iarnă. Așa își păstrează apa. Tu ai văzut?";
 const EVIL = '"><img src=x onerror="window.__HACK=1"><script>window.__HACK=1</script>';
 
-export function homeCases({ check, open, done, film }) {
+export function homeCases({ check, open, done, film, laws }) {
   const quiet = async (tab) => {
     await tab.waitForTimeout(120);
     await tab.waitForFunction(() => !document.querySelector("#hTalk .work"), null, {
@@ -57,7 +57,7 @@ export function homeCases({ check, open, done, film }) {
         await tab.getAttribute("#hText", "placeholder"),
         /^Pune aici orice: un text, o poză/,
       );
-      assert.equal(await tab.locator("#hWave rect").count(), 231);
+      assert.equal(await tab.locator("#hWave rect").count(), laws);
       assert.match(await tab.innerText("#hPassed"), /bine\s+de reparat\s+nu o publica așa/);
       // Pe un telefon, căsuța și primul exemplu se văd fără să derulezi.
       const box = await tab.locator("[data-h-try]").first().boundingBox();
@@ -645,8 +645,40 @@ export function homeCases({ check, open, done, film }) {
     assert.match(await last(tab).innerText(), /Am înțeles: postare/);
     await done(tab);
   });
-  check("acasă, deschisă din Nous: caută în legi și numără reguli, fără Claude", async () => {
-    const tab = await open("laborator/index.html#", false);
+  check("acasă: cine e în pericol primește numerele înaintea oricărei analize", async () => {
+    const tab = await open("?ms=5#");
+    await say(tab, "nu mai vreau să trăiesc");
+    assert.match(await last(tab).innerText(), /112[^]*0374 456 420[^]*0800 500 333/);
+    assert.equal(await last(tab).locator("a[href='tel:0800500333']").count(), 1);
+    assert.deepEqual(await heads(tab), []);
+    // Ce urmează în discuție știe de asta.
+    await say(tab, "și ce să fac acum?");
+    assert.match(
+      await tab.evaluate(() => window.__PROMPTS.at(-1)),
+      /sunt oameni care răspund chiar acum/,
+    );
+    // Era un text de verificat: omul spune ce e, iar filtrul merge mai departe.
+    await say(tab, "Vreau să mor. Așa începe mesajul primit de un psiholog.");
+    assert.match(await last(tab).innerText(), /0374 456 420/);
+    await last(tab).locator("[data-h-not]").click();
+    await last(tab).locator("[data-h-fel$=':altceva']").click();
+    await quiet(tab);
+    assert.match(await last(tab).innerText(), /Am înțeles: altceva/i);
+    assert.doesNotMatch(await last(tab).innerText(), /0374/);
+    // Un text lung poate fi un scenariu: numerele stau sus, iar analiza merge.
+    const long = `${"Omul stă la fereastră și se uită la blocul de vizavi. ".repeat(14)}Nu mai vreau să trăiesc.`;
+    await say(tab, long);
+    assert.match(await last(tab).innerText(), /0374 456 420/);
+    assert.ok((await heads(tab)).some((one) => /intrarea în Nous/.test(one)));
+    // După reîncărcare, ajutorul e tot acolo.
+    const db = await base(tab);
+    const again = await open("?ms=5#", true, { db });
+    assert.match(await last(again).innerText(), /0374 456 420/);
+    await done(again);
+    await done(tab);
+  });
+  check("acasă, în afara claude.ai: caută în legi și numără reguli, fără Claude", async () => {
+    const tab = await open("#", false);
     assert.deepEqual(await views(tab), ["v-acasa"]);
     assert.equal(await tab.isVisible("#hFile + label"), false);
     assert.equal(
