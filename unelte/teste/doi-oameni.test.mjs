@@ -256,6 +256,14 @@ describe("doi oameni pe același repo", () => {
     assert.deepEqual(neurcate(dan.dir), [nota.fisier]);
     assert.equal((await dan.termina()).cum, "in-main");
     assert.deepEqual(neurcate(dan.dir), []);
+    // Urcată de mână pe altă ramură, dintr-o copie care știe doar de main: tot pe GitHub e.
+    dan.invata("reclame", { titlu: "Poza de sus ajută", sens: "ajuta" });
+    git(dan.dir, ["add", "--all"]);
+    git(dan.dir, ["commit", "--quiet", "--message", "Încă una."]);
+    assert.equal(neurcate(dan.dir).length, 1);
+    git(dan.dir, ["push", "--quiet", "origin", "HEAD:refs/heads/lucru/reclame"]);
+    git(dan.dir, ["update-ref", "-d", "refs/remotes/origin/lucru/reclame"]);
+    assert.deepEqual(neurcate(dan.dir), []);
     // Când o parte așteaptă un „da”, învățătura a ajuns deja în main.
     dan.invata("reclame", { titlu: "Poza de aproape ajută", sens: "ajuta" });
     dan.scrie("REGULI-COMUNE.md", "Alte reguli.\n");

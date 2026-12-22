@@ -7,16 +7,33 @@ import { exista, git, nesalvate, ramuraDeAcum, setare } from "./git.mjs";
 import { eInvatatura, root } from "./invatat.mjs";
 
 export function neurcate(dir) {
-  // „nous.urcat” e ce a pus npm run gata pe altă ramură decât main; o copie cu o singură ramură nu știe altfel de ea.
-  const urcat = ["origin/main", `origin/${ramuraDeAcum(dir)}`, setare(dir, "nous.urcat")]
-    .filter((ref) => ref && exista(dir, ref))
-    .map((ref) => `^${ref}`);
-  const salvate = git(
-    dir,
-    ["log", "--format=", "--name-only", "HEAD", ...urcat, "--", "invatat/"],
-    { poatePica: true },
-  ).out.split("\n");
-  return [...new Set([...nesalvate(dir), ...(urcat.length ? salvate : [])])].filter(eInvatatura);
+  const ramura = ramuraDeAcum(dir);
+  const salvate = (...urcate) =>
+    git(
+      dir,
+      [
+        "log",
+        "--format=",
+        "--name-only",
+        "HEAD",
+        ...urcate.filter((ref) => ref && exista(dir, ref)).map((ref) => `^${ref}`),
+        "--",
+        "invatat/",
+      ],
+      { poatePica: true },
+    )
+      .out.split("\n")
+      .filter(eInvatatura);
+  // „nous.urcat” e ce a pus npm run gata pe altă ramură decât main.
+  const urcate = ["origin/main", `origin/${ramura}`, setare(dir, "nous.urcat")];
+  let ramase = exista(dir, "origin/main") ? salvate(...urcate) : [];
+  // O copie cu o singură ramură nu știe ce s-a urcat pe celelalte; înainte să se plângă, întreabă GitHub.
+  if (ramase.length && ramura) {
+    const pornit = git(dir, ["ls-remote", "origin", `refs/heads/${ramura}`], { poatePica: true });
+    const sha = pornit.out.split("\t")[0];
+    if (sha) ramase = salvate(...urcate, sha);
+  }
+  return [...new Set([...nesalvate(dir).filter(eInvatatura), ...ramase])];
 }
 
 // Ce răspunde Claude Code: nimic sau „mai ai ceva de făcut”. Pentru aceleași fișiere, o singură dată.
