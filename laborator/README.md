@@ -80,9 +80,9 @@ Primește scriptul cu titlurile capitolelor pe rânduri separate (merge și îna
    imagine și numele celor care vorbesc. Pagina respinge o schimbare care aduce cifre, nume, surse sau citate care nu
    erau în script, atinge un citat, scoate un „nu”, o sursă, un „poate” sau un marcaj [de verificat], pune un „poate” care
    nu era ori un loc gol de completat, taie o cifră spusă o singură dată, amestecă vorbele a doi oameni sau scoate întrebarea
-   mare. Aceleași lucruri nu au voie
-   nici în deschidere și în final. Toate cele respinse se văd în pagină, cu motivul. Un al doilea Claude compară fiecare text
-   nou cu cel vechi: dacă deschiderea aleasă schimba un fapt, îi ia locul cea dinaintea ultimei mâini sau textul autorului.
+   mare. Aceleași lucruri nu au voie nici în deschidere și în final. Toate cele respinse se văd în pagină, cu motivul. Un al
+   doilea Claude compară fiecare text nou cu cel vechi: dacă deschiderea aleasă schimba un fapt, îi ia locul cea dinaintea
+   ultimei mâini, apoi altă variantă curată, iar dacă nu e niciuna, textul autorului.
 7. Propune trei titluri cu coperta lor, se uită la coperta ta la mărimea de pe telefon și pregătește capitolele pentru
    descriere.
 8. După publicare primește cifrele de la YouTube și arată unde cade linia de retenție și ce se aude acolo.

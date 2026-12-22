@@ -1206,7 +1206,7 @@ REGULI FĂRĂ EXCEPȚIE:
 - Propoziții ușor de spus cu voce: în medie sub 15 cuvinte, niciuna peste 30, cel mult 3 numere.
 - Nu tai firele care se plătesc mai târziu, întrebarea mare sau răspunsul ei, și nici un fapt de care omul are nevoie: un prag, un termen, un avertisment. Nu muți propoziții: nu tai dintr-un loc ca să pui în altul.
 - Fără „și asta nu e tot”, „rămâi până la final”, fără „nu e X, e Y” în lanț, fără lecții generale la capăt de capitol, fără sfaturi strecurate în poveste, fără recapitulări.
-CE E DE FĂCUT ÎN BUCATA ASTA:
+CE E DE FĂCUT ÎN BUCATA ASTA (sari peste ce ar suna, spus cu voce, a reclamă, a recapitulare sau a sfat lipit în poveste: autorul le vede separat):
 ${
   L.slice(0, 20)
     .map((x) => "- " + x)
