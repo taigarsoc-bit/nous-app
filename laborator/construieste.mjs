@@ -127,7 +127,8 @@ export const fromPage = (names, files = READERS) =>
 // Artifact; așa, fișierul din gata/ merge urcat cu oricare unealtă, iar claude.ai nu-l îmbracă a doua oară.
 const HEAD =
   '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>';
-const document_ = (body) => `${HEAD}\n${body}\n</body></html>\n`;
+const document_ = (body, inCap = "") =>
+  `${HEAD.replace("</head>", `${inCap}</head>`)}\n${body}\n</body></html>\n`;
 
 // ---------- aceeași pagină, în aplicația Nous ----------
 // Acolo răspunde modelul aplicației, nu Claude, iar întrebările se plătesc din creditele ei. Puntea îi dă paginii uneltele pe
@@ -154,11 +155,17 @@ const VORBE = [
 ];
 export const pentruAplicatie = (html) =>
   VORBE.reduce((text, [ce, cu]) => text.replace(ce, cu), html);
+// Aplicația e întunecată toată (src/styles.css); pagina îi ia fundalul, ca trecerea de la un ecran la altul să nu clipească.
+const CULORI =
+  "<style>html:root{color-scheme:dark;--bg:#090a0c;--sf:#121418;--sf2:#1a1d22;--line:#2c3036;--ink:#eceae4}</style>";
 const inAplicatie = () =>
-  pentruAplicatie(
-    pageSource(
-      `<script>\n${fs.readFileSync(at("laborator/aplicatie/punte.js"), "utf8")}</script>\n`,
+  document_(
+    pentruAplicatie(
+      pageSource(
+        `<script>\n${fs.readFileSync(at("laborator/aplicatie/punte.js"), "utf8")}</script>\n`,
+      ),
     ),
+    CULORI,
   );
 
 export function rulesDoc() {
@@ -266,7 +273,7 @@ export async function outputs() {
   const atlas = atlasJson(await atlasFromApp());
   const lessons = lessonsJson();
   return {
-    "public/laborator/index.html": document_(inAplicatie()),
+    "public/laborator/index.html": inAplicatie(),
     "public/laborator/nous_atlas.json": atlas,
     "public/laborator/invatat.json": lessons,
     "laborator/gata/index.html": document_(page),

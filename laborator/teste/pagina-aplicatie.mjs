@@ -33,11 +33,9 @@ async function inventModel(creier) {
           const sample = await window.claude.use("sample");
           const images = Array.from({ length: pics }, () => new Blob(["poza"]));
           const r = await sample.json(turns, pics ? { images } : {});
-          return typeof r === "string"
-            ? r
-            : typeof r?.text === "string"
-              ? r.text
-              : JSON.stringify(r);
+          /* un răspuns întreg are doar text și truncated; „text” poate fi și un câmp al JSON-ului cerut */
+          const whole = r && Object.keys(r).every((k) => ["text", "truncated"].includes(k));
+          return typeof r === "string" ? r : whole ? r.text : JSON.stringify(r);
         },
         [turns, Array.isArray(messages.at(-1).content) ? images : 0],
       );
@@ -164,6 +162,7 @@ export function appCases({ check, open, browser, page, atlas, laws }) {
     await tab.setInputFiles("#hFile", await picture(tab));
     await say(tab, AD);
     assert.match(await last(tab), /Nu o publica așa/);
+    assert.doesNotMatch(await last(tab), /nu e întreagă|Continuă/);
     // După reîncărcare, discuția, fișa și poza sunt tot acolo.
     await tab.reload();
     await tab.waitForTimeout(900);
