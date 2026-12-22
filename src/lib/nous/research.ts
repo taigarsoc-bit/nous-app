@@ -312,10 +312,10 @@ export const researchById: Record<string, Protocol[]> = {
   ],
   simpatie: [
     {
-      cite: "Literatura de atractivitate și asemănare",
-      n: "efecte replicate, fără un procent unic cinstit",
-      result: "Spunem da mai des celor care ne plac, ne seamănă sau ne complimentează. Dincolo de un punct, complimentul se citește ca lingușeală și se întoarce.",
-      status: "ține",
+      cite: "Grant, Fabrigar & Lim, Basic and Applied Social Psychology, 2010",
+      n: "două studii; rezumatul citit nu spune câți oameni",
+      result: "În ambele studii, un compliment a crescut acordul față de grupul fără compliment. Cel care îl făcea a părut și mai plăcut, dar nu de aceea au spus oamenii da.",
+      status: "mic",
     },
   ],
   reactanta: [
@@ -417,7 +417,7 @@ export const researchById: Record<string, Protocol[]> = {
   "sisteme-duale": [
     {
       cite: "Frederick, Journal of Economic Perspectives, 2005",
-      n: "3.428 de răspunsuri, 35 de studii, mai ales studenți",
+      n: "3.428 de oameni, 35 de studii, mai ales studenți",
       result:
         "Media a fost 1,24 din 3. 33% au avut scor 0, 17% scor 3. MIT 2,18, Toledo 0,57. „10 cenți” e răspunsul rapid greșit. Testul măsoară oprirea, nu un al doilea creier.",
       status: "ține",

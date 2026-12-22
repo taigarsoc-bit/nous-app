@@ -74,18 +74,18 @@ export const part10: Entry[] = [
     title: "Spunem da celor care ne plac",
     kicker: "Cialdini · simpatia",
     summary:
-      "Cererea trece mai ușor de la cineva plăcut: asemănător, atrăgător, care ne face complimente sau cu care am râs.",
+      "Cererea trece mai ușor când vine de la cineva cu care am stat puțin de vorbă, care seamănă cu noi sau ne face un compliment.",
     mechanism:
-      "Simpatia e o scurtătură. Dacă îmi place omul, presupun că și cererea e în regulă. Asemănarea și cooperarea cresc plăcerea. Competiția o scade.",
+      "Probabil simpatia e o scurtătură: dacă îmi place omul, presupun că și cererea e în regulă. La complimente s-a văzut altceva: ele au mers, dar nu pentru că omul devenise mai plăcut.",
     substrate:
-      "Evaluare socială rapidă: față, voce, apartenență. Nu e un modul separat. E același circuit care decide dacă cineva e de-al nostru.",
+      "S-a numărat cine a acceptat o cerere, iar în studiile despre vânzare, aprecieri, comentarii, clicuri și cumpărări. Nu e o scanare a creierului.",
     evidence:
-      "Efectele de atractivitate și de asemănare sunt dintre cele mai replicate în persuasiune. Complimentul funcționează chiar și când e vizibil, până la un punct. Dincolo, devine lingușeală și se întoarce. La vânzarea pe ecran, două studii arată altceva. Hartmann și colegii, Journal of Marketing Research, 2021, peste 250.000 de postări: pozele cu fața omului lângă produs au strâns mai multe aprecieri, cele cu produsul ținut în mână, mai multe comentarii de cumpărare. Pe 622 de reclame la electronice mici, poza cu mâna a mers cu circa 13% mai multe clicuri decât cea cu fața. Într-un experiment cu 750 de oameni și un burger, dorința de cumpărare a fost 4,81 din 7 la poza cu fața, 5,21 la poza cu mâna și 4,65 la produsul singur. Bharadwaj și colegii, Journal of Marketing, 2022 (am citit rezumatul), 99.451 de prezentări în direct: orice emoție arătată de vânzător, și bucuria, s-a legat de vânzări mai mici.",
+      "După câteva minute de vorbă, oamenii au acceptat mai des un favor (Burger și colegii, Personality and Social Psychology Bulletin, 2001). Altă echipă a văzut, în mai multe studii de teren, că o cerere trece mai ușor după o discuție decât după ce vorbește doar unul (Doliński și colegii, aceeași revistă, 2001). Oamenii au acceptat mai des și când credeau că au aceeași zi de naștere sau același prenume cu cel care cere (Burger și colegii, aceeași revistă, 2004); ceva asemănător au găsit și Martin și Guéguen (Social Behavior and Personality, 2013). Complimentele au crescut și ele acordul, dar nu prin simpatie (Grant, Fabrigar și Lim, Basic and Applied Social Psychology, 2010). La ultimele patru am citit rezumatul. La vânzarea pe ecran, două studii arată altceva. Hartmann și colegii, Journal of Marketing Research, 2021, peste 250.000 de postări: pozele cu fața omului lângă produs au strâns mai multe aprecieri, cele cu produsul ținut în mână, mai multe comentarii de cumpărare. Pe 622 de reclame la electronice mici, poza cu mâna a mers cu circa 13% mai multe clicuri decât cea cu fața. Într-un experiment cu 750 de oameni și un burger, dorința de cumpărare a fost 4,81 din 7 la poza cu fața, 5,21 la poza cu mâna și 4,65 la produsul singur. Bharadwaj și colegii, Journal of Marketing, 2022 (am citit rezumatul), 99.451 de prezentări în direct: orice emoție arătată de vânzător, și bucuria, s-a legat de vânzări mai mici.",
     signature: "Da-ul vine înaintea argumentului, și vine cu un zâmbet.",
     recognize: "Dacă ți-a plăcut omul și abia apoi ai auzit cererea, ai luat-o pe ruta simpatiei.",
-    design: "Fii clar și respectuos. Nu cumpăra plăcerea. O cerere cinstită nu are nevoie de un compliment ca să treacă.",
+    design: "Fii clar și respectuos. Nu cumpăra plăcerea: o cerere cinstită nu are nevoie de un compliment ca să treacă. La o poză de vânzare, încearcă produsul ținut în mână, nu doar fața omului lângă el.",
     refuse: "Nu fabrica asemănare și nu flata ca să deschizi o ușă. Simpatia mimată e o mască.",
-    limits: "Plăcerea nu mută o decizie cu miză mare și cu timp de gândit. La urnă, identitatea bate zâmbetul. Nu muta legea la poze și clipuri de vânzare: acolo fața omului a strâns aprecieri, iar produsul ținut în mână a adus mai multă dorință de cumpărare.",
+    limits: "Studiile sunt pe favoruri mici. La o decizie cu miză mare, gândită pe îndelete, plăcerea contează probabil mai puțin. Nu muta legea la poze și clipuri de vânzare: acolo fața omului a strâns aprecieri, iar produsul ținut în mână a adus mai multă dorință de cumpărare.",
     tags: ["simpatie", "cialdini", "placere", "asemanare", "compliment", "liking"],
     related: ["identitate-sociala", "autoritate", "ruta-periferica"],
     protocols: [

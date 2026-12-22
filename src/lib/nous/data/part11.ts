@@ -30,9 +30,9 @@ export const part11: Entry[] = [
     title: "Șapte scurtături spre „da”",
     kicker: "Cialdini · Influența",
     summary:
-      "Reciprocitate, angajament, dovadă socială, simpatie, autoritate, raritate, unitate. Nu sunt legi. Sunt scurtături pe care creierul le folosește când e grăbit sau nesigur. Fiecare are condiții și fiecare poate fi refuzat.",
+      "Când suntem grăbiți sau nesiguri, șapte scurtături ne pot face să spunem da: darul care cere un răspuns, promisiunea făcută, ce fac alții, simpatia, autoritatea, raritatea și faptul că suntem din același grup. Nu sunt legi. Fiecare are condiții și fiecare poate fi refuzată.",
     mechanism:
-      "Cialdini a observat vânzători, oameni care strâng donații și reclame, apoi a legat observațiile de experimente. Reciprocitatea creează o datorie mică. Angajamentul public închide ușa înapoi. Dovada socială umple golul de informație. Simpatia coboară garda. Autoritatea reduce incertitudinea. Raritatea ridică valoarea percepută. Unitatea face cererea să pară din interiorul grupului.",
+      "Cialdini a observat vânzători, oameni care strâng donații și reclame, apoi a legat observațiile de experimente. Reciprocitatea creează o datorie mică. Angajamentul public închide ușa înapoi. Dovada socială umple golul de informație. Simpatia coboară garda. Autoritatea micșorează îndoiala. Raritatea face lucrul să pară mai valoros. Unitatea face cererea să pară din interiorul grupului.",
     substrate:
       "Niciun circuit unic. Reciprocitatea și datoria ating rețele de datorie socială. Dovada socială folosește norma și incertitudinea. Autoritatea recrutează evaluarea de status. Raritatea atinge aversiunea la pierdere. Unitatea se sprijină pe identitate (Tajfel).",
     evidence:
