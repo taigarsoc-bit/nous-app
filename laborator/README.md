@@ -69,6 +69,9 @@ s-a sprijinit ultimul răspuns.
    - O variantă care aduce cifre, nume, clienți, păreri, laude, grabă, stoc, garanții sau „gratis” nu intră la alegere, iar
      o schimbare sau un rând de pe ecran cu așa ceva nu se pune. Ce spune varianta nouă și n-a scris autorul (o explicație
      dusă până la capăt, un pas în plus) se vede imediat sub ea și e marcat în text, ca s-o confirme el.
+   - Ultima mână nu atinge primele două rânduri ale variantei alese: după ele au ales cei cinci.
+   - Dacă ceva nu se leagă chiar în textul autorului (o zi care nu se potrivește cu data, două rânduri care se bat cap în cap),
+     i se spune sub text, la „De lămurit înainte să filmezi”.
    - Dacă alegerea sau ultima mână nu vine, rămâne ce a venit, iar „Reia ce a picat” cere doar ce lipsește.
    - De ce așa, din probele oarbe cu un model adevărat (oameni închipuiți, nu spectatori): rescris întreg la sfârșit, textul
      ales pierdea în fața lui însuși, de 21 de ori la 14; un singur om alegea aproape la întâmplare, iar cinci au nimerit de

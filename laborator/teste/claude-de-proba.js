@@ -831,6 +831,7 @@
           ),
         ],
         scos: ["Nimic din ce ai spus nu s-a pierdut."],
+        nelamurit: ["Spui „se pregătește de iarnă”, dar clipul e din ianuarie."],
       };
     }
     /* cei cinci o iau mereu pe cea mai lungă, oricare i-ar fi litera; unul singur crede altfel */

@@ -29,7 +29,7 @@ export function clipCases({ check, open, done, again, failed, analyse, clip }) {
       const seen = await tab.innerText("#sec-rewrite");
       assert.match(
         seen,
-        /^Ideea: Pomul își lasă frunzele[^]*Tragi de o frunză galbenă și îți rămâne în mână\. Zici că e vântul\. Pomul își păstrează apa\.\n[^]*N-ai scris asta, deci confirmă tu: „Pomul își păstrează apa”\. E marcat și în text\.[^]*Ce se vede\s+Început:[^\n]*Pe ecran: „Toamna, în parc”\n[^]*Cinci oameni închipuiți de AI au citit trei variante, fără să știe care e a ta\. Patru au ales-o pe asta\. I-a oprit: „mâna care trage de frunză”\. Doi dintre ei au zis: [^\n]*Apoi am schimbat doar câteva locuri\.[^]*Ce se întâmplă în capul lui[^]*Îl oprește[^]*Cu textul tău: aude o întrebare[^]*Îi rămâne în cap[^]*Și mai tare, dacă e adevărat[^]*Cum îl cheamă pe pădurar\?/,
+        /^Ideea: Pomul își lasă frunzele[^]*Tragi de o frunză galbenă și îți rămâne în mână\. Zici că e vântul\. Pomul își păstrează apa\.\n[^]*N-ai scris asta, deci confirmă tu: „Pomul își păstrează apa”\. E marcat și în text\.[^]*De lămurit înainte să filmezi\s+Spui „se pregătește de iarnă”[^]*Ce se vede\s+Început:[^\n]*Pe ecran: „Toamna, în parc”\n[^]*Cinci oameni închipuiți de AI au citit trei variante, fără să știe care e a ta\. Patru au ales-o pe asta\. I-a oprit: „mâna care trage de frunză”\. Doi dintre ei au zis: [^\n]*Apoi am schimbat doar câteva locuri\.[^]*Ce se întâmplă în capul lui[^]*Îl oprește[^]*Cu textul tău: aude o întrebare[^]*Îi rămâne în cap[^]*Și mai tare, dacă e adevărat[^]*Cum îl cheamă pe pădurar\?/,
       );
       assert.doesNotMatch(seen, /Un cadru fără loc|nu o publica/i);
       // O cifră inventată nu trece nici pe ecran, nici la ultima mână.
@@ -228,7 +228,7 @@ export function clipCases({ check, open, done, again, failed, analyse, clip }) {
             return {
               locuri: [],
               ideea: "Pomul nu știe glume.",
-              cap: ["opreste", "pricepe"].map((moment) => ({
+              cap: ["opreste", "ramane", "ramane"].map((moment) => ({
                 moment,
                 nou: "Râde.",
                 lovitura: hit,
@@ -243,7 +243,8 @@ export function clipCases({ check, open, done, again, failed, analyse, clip }) {
         /^— De ce cade frunza asta, bunicule\?\n— I-a dat drumul[^\n]*\n— Și n-o doare\?\n— Întreab-o[^\n]*$/,
       );
       const seen = await texts(tab);
-      assert.equal(seen.match(/Cu varianta nouă: râde\./g).length, 2);
+      assert.equal(seen.match(/Cu varianta nouă: râde\./g).length, 3);
+      assert.equal(seen.match(/Îi rămâne în cap/g).length, 1);
       assert.equal(seen.match(/Legea „/g).length, 1);
       assert.match(
         await tab.evaluate(() => document.querySelector("#sec-rewrite").innerHTML),
