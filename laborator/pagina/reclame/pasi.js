@@ -864,9 +864,10 @@ async function stepFinal(ctx, R) {
   const r = await callImg(ctx, (imgs) =>
       askAd(ctx, "rewrite", finalPromptR(ctx, R), "Claude scrie varianta finală…", imgs),
     ),
-    no = readFinal(r.v, ctx, R);
+    /* "cap" vine ultimul: dacă a ajuns acolo, restul e întreg */
+    no =
+      r.cut && !readCap(r.v.cap).length ? "răspunsul s-a oprit la mijloc" : readFinal(r.v, ctx, R);
   if (no) throw { message: no };
-  if (r.cut) throw { message: "răspunsul s-a oprit la mijloc" };
   delete R.due;
 }
 /* Varianta nouă, pe rând: cele trei, alegerea, varianta finală, a doua citire. only spune de unde se reia: „omul”, „final” sau
@@ -957,7 +958,7 @@ async function stepRewriteR(ctx, only) {
   ctx.st(
     "rewrite",
     why.length ? "err" : "ok",
-    `${all.length === 1 ? "o variantă" : `${all.length} variante`}${out ? `, ${out === 1 ? "una respinsă" : `${out} respinse`}` : ""}${doubt ? `, ${doubt === 1 ? "una cu lucruri" : `${doubt} cu lucruri`} de verificat de tine` : ""}${why.length ? `; ${why.join("; ")}; poți cere din nou doar ce lipsește` : ""}`,
+    `${all.length === 1 ? "o variantă" : `${all.length} variante`}${out ? `, ${out === 1 ? "una respinsă" : `${out} respinse`}` : ""}${doubt ? `, ${doubt === 1 ? "una cu lucruri" : `${doubt} cu lucruri`} de verificat de tine` : ""}${why.length ? `; ${why.join("; ")}; ${rewriteFrom(R) ? "poți cere din nou doar ce lipsește" : "poți cere altele"}` : ""}`,
   );
   updR(ctx, "rewrite", "image");
 }

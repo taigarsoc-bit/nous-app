@@ -253,8 +253,8 @@ function adCapHtml(R, title, now = "Acum") {
     })
     .join("")}`;
 }
-/* Ce oprea varianta autorului și nu mai e în cea nouă. Se spune doar ce se poate vedea din text: o regulă numărată care acum
-   trece sau cuvintele citate care au dispărut. */
+/* Ce oprea varianta autorului și nu mai e în cea nouă. Se spune doar ce se poate vedea: o regulă numărată care acum trece sau,
+   la una citită de Claude, cuvintele citate care au dispărut. */
 function adMended(doc, R) {
   const x = R.main,
     now = flatR(adWholePiece(x)),
@@ -263,7 +263,10 @@ function adMended(doc, R) {
       const q = [...adQuoted(r.detail).matchAll(/„([^”]*)”/g)].map((m) => flatR(m[1]));
       return q.length > 0 && q.every((t) => !now.includes(t));
     },
-    done = adStops(doc).filter((r) => adHere(doc, r.id) && !left.has(r.id) && gone(r));
+    counted = (r) => r.num || R_META[r.id].by === "numarat",
+    done = adStops(doc).filter(
+      (r) => adHere(doc, r.id) && !left.has(r.id) && (counted(r) || gone(r)),
+    );
   return done.length
     ? `<p class="small">Am reparat deja în ea ${rTalk(doc.kind).halted}: ${esc(done.map((r) => rMeta(r.id, doc.kind).bad.toLowerCase()).join("; "))}.</p>`
     : "";
