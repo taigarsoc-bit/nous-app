@@ -57,8 +57,22 @@ const doneTag = (doc, a) => {
       ? '<span class="tag">nu e în textul nou</span>'
       : "";
 };
+/* ce spune o sursă, cu linkul ei; fără link nu te poți lua după ea, iar „bare” spune ce e de făcut */
+const srcHtml = (L, bare = "pune înapoi varianta ta sau caut-o tu") =>
+  L.map((x) =>
+    !x.ss && !x.src && !urlKey(x.url)
+      ? `<b>Sursa nu mai e printre fapte: ${bare}.</b>`
+      : `Sursa: ${x.ss ? `„${esc(x.ss)}” ` : ""}${urlKey(x.url) ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.src || "deschide linkul")}</a>` : `<b>${esc(x.src || "fără nume")}, fără link sigur: ${bare}.</b>`}`,
+  ).join(" ");
+/* un sfat despre o propoziție la care o sursă spune altceva o arată chiar aici: și de aici se poate copia o cifră */
+const adviceSrc = (doc, a) => {
+  const L = factsOf(doc.analysis).filter(
+    (x) => x.p === a.sentence && ["contrazis", "difera"].includes(x.v),
+  );
+  return L.length ? `<div class="small">${srcHtml(L, "nu te lua după ea")}</div>` : "";
+};
 const adviceF = (doc) => (a) =>
-  `<div class="adv"><div class="row"><b>${esc(a.rank)}. ${esc(a.what)}</b><span class="tag ${evCls(a.evidence)}">${esc(a.evidence)}</span>${doneTag(doc, a)}</div>${a.sentence ? `<div class="small">${esc(whenF(doc, a.sentence))}, „${esc(cut(chName(doc, partOf(fx(doc), a.sentence)), 60))}”</div>` : ""}${a.original ? `<div class="o">${esc(a.original)}</div>` : ""}${a.rewrite ? `<div class="r">${esc(a.rewrite)}</div>` : ""}<div class="small">${esc(a.why)}</div></div>`;
+  `<div class="adv"><div class="row"><b>${esc(a.rank)}. ${esc(a.what)}</b><span class="tag ${evCls(a.evidence)}">${esc(a.evidence)}</span>${doneTag(doc, a)}</div>${a.sentence ? `<div class="small">${esc(whenF(doc, a.sentence))}, „${esc(cut(chName(doc, partOf(fx(doc), a.sentence)), 60))}”</div>` : ""}${a.original ? `<div class="o">${esc(a.original)}</div>` : ""}${a.rewrite ? `<div class="r">${esc(a.rewrite)}</div>` : ""}<div class="small">${esc(a.why)}</div>${adviceSrc(doc, a)}</div>`;
 function secAdviceF(doc, live) {
   const A = doc.analysis,
     L = Array.isArray(A?.advice) ? A.advice.filter(isObj) : null;
@@ -127,12 +141,6 @@ function secMapF(doc, live) {
  <details><summary>Toate capitolele, unul câte unul (${F.parts.length})</summary>${F.parts.map((p, i) => chap(i)).join("")}</details>
  ${(M.fire || []).length ? `<details><summary>Detalii puse și plătite (${M.fire.length})</summary>${M.fire.map((f) => `<div class="adv small"><b>${esc(f.t)}</b>: pus la ${mmss(C.at(f.p))}, ${f.pay ? `plătit la ${mmss(C.at(f.pay))}` : '<span class="tag semn">uitat</span>'}</div>`).join("")}</details>` : ""}`;
 }
-/* ce spune o sursă, cu linkul ei; fără link (la analizele mai vechi) nu te poți lua după ea */
-const srcHtml = (L) =>
-  L.map(
-    (x) =>
-      `Sursa: „${esc(x.ss)}” ${urlKey(x.url) ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.src || "deschide linkul")}</a>` : `<b>${esc(x.src || "fără nume")}, fără link sigur: pune înapoi varianta ta sau caut-o tu.</b>`}`,
-  ).join(" ");
 /* deasupra textului nou, fără nimic de deschis: ce e pus după o sursă și ce a rămas altfel decât spune o sursă */
 function srcBox(doc) {
   const F = fx(doc),
@@ -157,15 +165,15 @@ function secRewriteF(doc, live) {
   const T = newFilmText(doc),
     F = fx(doc);
   const E = editsOf(doc),
-    un = E.filter((e) => !e.k).length,
-    doubt = E.filter((e) => e.k && e.q && !SRC_Q.test(e.q)).length;
+    un = E.filter((e) => !checkedE(e)).length,
+    doubt = E.filter((e) => checkedE(e) && e.q).length;
   const lab = { schimba: "schimbat", taie: "tăiat", adauga: "adăugat" };
   return `<p class="small">Claude a trimis doar schimbările; tot ce n-a atins e textul tău, literă cu literă. Laboratorul respinge ce aduce cifre, nume sau citate noi, dacă nu vin dintr-o sursă cu link, iar un al doilea Claude caută schimbări de fapte. Pot scăpa, deci citește ce e însemnat înainte să înregistrezi. Nu e un „10 din 10” garantat: nicio unealtă nu ghicește vizualizările.</p>
  <p><b>${esc(editCount(E).replace(/^./, (c) => c.toUpperCase()))}.</b>${R.after ? ` ${esc(fmt(R.wordsBefore))} → ${esc(fmt(R.words))} de cuvinte, cam ${mmss(R.secsBefore)} → ${mmss(R.secs)}. Regulile numărate din text: ${esc(R.before.pass)} din ${esc(R.before.total)} înainte, ${esc(R.after.pass)} din ${esc(R.after.total)} acum${Array.isArray(R.left) && R.left.length ? ` (pică: ${esc(R.left.map((id, i) => (Y_META[id]?.name || id) + (R.leftD?.[i] ? `: ${R.leftD[i]}` : "")).join("; "))})` : ""}.` : ""}${doubt ? ` <b>La ${doubt === 1 ? "o schimbare" : `${doubt} ${de(doubt)}schimbări`}, al doilea Claude nu e sigur că faptul rămâne la fel:</b> caută „De verificat” în lista „Toate schimbările”.` : ""}</p>
  ${un && !live ? halfNote(doc, live, `${un === E.length ? (un === 1 ? "Schimbarea n-a fost verificată" : "Schimbările n-au fost verificate") : un === 1 ? "O schimbare n-a fost verificată" : `${un} ${de(un)}schimbări n-au fost verificate`} de al doilea Claude${R.unckWhy ? ` (${esc(R.unckWhy)})` : ""}: citește-${un === 1 ? "o" : "le"} cu atenție. ${un === E.length ? "" : `În lista „Toate schimbările” ${un === 1 ? "e însemnată" : "sunt însemnate"} „neverificată”.`}`) : ""}${Array.isArray(R.failed) && R.failed.length ? halfNote(doc, live, "O parte din film n-a primit răspuns întreg: acolo textul a rămas cum era sau îi lipsesc schimbări.") : ""}${srcBox(doc)}
  <div class="row" style="margin:8px 0"><button class="ghost" data-copy-film="text" data-slug="${esc(doc.slug)}">Copiază tot textul nou</button>${S.canEdit || !S.db ? `<button class="ghost" data-use-film="${esc(doc.slug)}">Analizează textul nou</button>` : ""}<span class="small" data-copy-msg></span></div>
  ${T.map((p, i) => `<details${i === 0 ? " open" : ""}><summary><span style="flex:1">${i + 1}. ${esc(chName(doc, i))}</span>${p.n ? `<span class="tag semn">${p.n === 1 ? "o schimbare" : p.n + " schimbări"}</span>` : ""}</summary><div class="newscript">${p.paras.map((x) => `<p style="max-width:none">${x}</p>`).join("") || '<p class="small">Capitolul a fost tăiat cu totul.</p>'}</div></details>`).join("")}
- ${E.length ? `<details><summary>Toate schimbările, cu motivul (${E.length}${un && !live ? `; ${un} ${un === 1 ? "neverificată" : "neverificate"}` : ""})</summary>${E.map((e) => `<div class="adv"><div class="small">${esc(lab[e.op] || e.op)} · ${esc(whenF(doc, Math.max(1, e.a)))}${e.k || live ? "" : ' <span class="tag semn">neverificată</span> al doilea Claude n-a apucat să vadă dacă faptele rămân la fel'}</div>${e.op !== "adauga" ? `<div class="o">${esc(cut(F.sents.slice(e.a - 1, e.b).join(" "), 600))}</div>` : ""}${e.t ? `<div class="r">${esc(e.t)}</div>` : ""}${e.w ? `<div class="small">${esc(e.w)}</div>` : ""}${srcOf(doc, e).length ? `<div class="small"><b>Pusă după o sursă${srcOf(doc, e).every((x) => urlKey(x.url)) ? "; deschide linkul înainte să înregistrezi" : ""}.</b> ${srcHtml(srcOf(doc, e))}</div>` : ""}${e.q && !(srcOf(doc, e).length && SRC_Q.test(e.q)) ? `<div class="small"><b>De verificat:</b> ${esc(e.q)}</div>` : ""}</div>`).join("")}</details>` : ""}${refusedBox(doc, R)}`;
+ ${E.length ? `<details><summary>Toate schimbările, cu motivul (${E.length}${un && !live ? `; ${un} ${un === 1 ? "neverificată" : "neverificate"}` : ""})</summary>${E.map((e) => `<div class="adv"><div class="small">${esc(lab[e.op] || e.op)} · ${esc(whenF(doc, Math.max(1, e.a)))}${checkedE(e) || live ? "" : ' <span class="tag semn">neverificată</span> al doilea Claude n-a apucat să vadă dacă faptele rămân la fel'}</div>${e.op !== "adauga" ? `<div class="o">${esc(cut(F.sents.slice(e.a - 1, e.b).join(" "), 600))}</div>` : ""}${e.t ? `<div class="r">${esc(e.t)}</div>` : ""}${e.w ? `<div class="small">${esc(e.w)}</div>` : ""}${srcOf(doc, e).length ? `<div class="small"><b>Pusă după o sursă${srcOf(doc, e).every((x) => urlKey(x.url)) ? "; deschide linkul înainte să înregistrezi" : ""}.</b> ${srcHtml(srcOf(doc, e))}</div>` : ""}${e.q && !oldSrc(e) ? `<div class="small"><b>De verificat:</b> ${esc(e.q)}</div>` : ""}</div>`).join("")}</details>` : ""}${refusedBox(doc, R)}`;
 }
 const refusedBox = (doc, R) => {
   const L = (Array.isArray(R.refused) ? R.refused : []).filter(isObj),
@@ -559,7 +567,7 @@ const againWhat = (doc) => {
         ? factsCut(A)
           ? "restul faptelor de verificat"
           : "căutarea faptelor pe internet"
-        : k === "rewrite" && !A.rewrite?.failed?.length && editsOf(doc).some((e) => !e.k)
+        : k === "rewrite" && !A.rewrite?.failed?.length && editsOf(doc).some((e) => !checkedE(e))
           ? "verificarea schimbărilor"
           : STEP_NAME_F[k],
     )
@@ -578,12 +586,14 @@ function switchHtml(doc) {
         ? u
         : S.clips.filter((c) => c.source === "app" && isObj(c.analysis)).sort(byAt)[0],
     f = u && isFilm(u) ? u : (S.films || []).filter((c) => isObj(c.analysis)).sort(byAt)[0];
-  if (!c || !f) return "";
   const b = (d, l) =>
-    d.slug === doc.slug
-      ? `<b>${l}</b>`
-      : `<button class="ghost" data-open="${esc(d.slug)}">${l}</button>`;
-  return `<div class="row small" style="margin-bottom:8px">Arată: ${b(c, "ultimul clip")} ${b(f, "ultimul film")}</div>`;
+      d.slug === doc.slug
+        ? `<b>${l}</b>`
+        : `<button class="ghost" data-open="${esc(d.slug)}">${l}</button>`,
+    row = (t) => `<div class="row small" style="margin-bottom:8px">${t}</div>`;
+  if (c && f) return row(`Arată: ${b(c, "ultimul clip")} ${b(f, "ultimul film")}`);
+  /* un film care nu s-a salvat nu e în listă: fără drumul ăsta, odată deschis altul, nu s-ar mai putea ajunge la el */
+  return u && isFilm(u) && u.slug !== doc.slug ? row(b(u, "Înapoi la filmul nesalvat")) : "";
 }
 /* o salvare picată se spune sus, nu doar în lista de pași */
 const saveNote = (A, doc) => {
@@ -619,11 +629,27 @@ function renderFilmResult(doc, live) {
   S.shown = { doc, el: $("#resCard") };
   filmCurves();
 }
+/* La o reanaliză oprită pe drum, ce era dinainte ține locul la ce n-a venit. Se spune la fiecare, ca să nu treacă drept rezultat nou. */
+function wasNote(doc, id) {
+  const A = doc.analysis || {},
+    E = id === "rewrite" ? editsOf(doc) : [],
+    o = E.filter((e) => e.o).length;
+  const what =
+    id === "rules" && (A.rules || []).some((r) => isObj(r) && r.was)
+      ? "O parte din reguli au răspunsul din analiza dinainte"
+      : o && o < E.length
+        ? "O parte din schimbări sunt din analiza dinainte"
+        : o || (RUN_F.includes(id) && leftF(A, id) && !gotF(A, id))
+          ? "Ce vezi aici e din analiza dinainte"
+          : "";
+  return what ? halfNote(doc, false, `${what}: la cea nouă, pasul n-a mers până la capăt.`) : "";
+}
 function drawFilmResult(doc, live) {
   const box = $("#resultBox");
   const A = isObj(doc.analysis) ? doc.analysis : {},
     F = fx(doc);
-  const h = (t, id, x) => `<h3>${t}</h3><div id="sec-${id}">${F_SEC[id](doc, live)}</div>`;
+  const h = (t, id) =>
+    `<h3>${t}</h3>${live ? "" : wasNote(doc, id)}<div id="sec-${id}">${F_SEC[id](doc, live)}</div>`;
   if (FARA() && !live) {
     box.innerHTML = `<article class="card result" id="resCard" tabindex="-1"><h2 style="margin:0">${esc(doc.title || doc.name)}</h2><p class="small">${F.clock.real ? "" : "cam "}${mmss(F.clock.total)} · ${fmt(F.total)} ${de(F.total)}cuvinte · ${F.parts.length === 1 ? "fără capitole" : `${F.parts.length} ${de(F.parts.length)}${F.auto ? "părți, împărțite de laborator" : "capitole"}`}</p>${openNote(F)}
  <div id="sec-score">${secScoreF(doc, live)}</div>${h("Regulile numărate din text", "rules")}${h("De pus pe YouTube", "yt")}${S.coverUrl ? h("Coperta", "pack") : ""}${S.liveDoc === doc && S.liveFrames?.length ? `<h3>Cadrele din film</h3><div id="sec-frames">${secFrames(doc, live)}</div>` : ""}${FARA_NOTE}</article>`;
@@ -844,6 +870,8 @@ const notSaved = (err, rest) =>
   `nu s-a salvat: ${whyF(err)}. Rezultatul întreg rămâne doar pe ecran, până reîncarci pagina sau pornești altă analiză.${rest ? " " + rest : ""}`;
 const HALF_OK =
     "Ce era gata înainte de ultimul pas e salvat: după reîncărcare îl găsești aici și poți continua.",
+  PART_OK =
+    "E salvată doar partea de la început: după reîncărcare o găsești aici și poți continua de acolo.",
   OLD_OK = "În laborator a rămas analiza dinainte.";
 const newA = (x) => ({
   at: new Date().toLocaleString("ro-RO"),
@@ -1018,7 +1046,7 @@ async function submitFilm() {
     }
     let kept = "",
       ready = false,
-      half = false;
+      half = "";
     const old = async () => {
       const ex = await S.db.doc("films/" + slug).get();
       if (ex.exists) {
@@ -1053,9 +1081,10 @@ async function submitFilm() {
       ctx.keep = async () => {
         try {
           await S.db.doc("films/" + slug).set(halfFilm(doc));
-          half = true;
+          half = HALF_OK;
           midSave(ctx);
         } catch (err) {
+          if (half) half = PART_OK;
           midSave(ctx, err);
         }
       };
@@ -1080,7 +1109,7 @@ async function submitFilm() {
       setStep("save", "ok", A.state.save.m);
     } catch (err) {
       const was = (S.films || []).some((c) => c.slug === slug);
-      ctx.st("save", "err", notSaved(err, half ? HALF_OK : was ? OLD_OK : ""));
+      ctx.st("save", "err", notSaved(err, half || (was ? OLD_OK : "")));
     }
   } catch (err) {
     ctx.st("save", "err", "analiza s-a oprit: " + (err?.message || err?.code || ""));
@@ -1128,6 +1157,7 @@ async function rerunFilm(src, mode) {
     ? newA(old ? { rerunOf: old.atISO || "?", ...carryF(old) } : {})
     : { ...old, state: isObj(old.state) ? old.state : {} };
   if (all && isObj(old?.state?.frames)) A.state.frames = old.state.frames;
+  takeSrc(A);
   doc.analysis = A;
   S.liveDoc = doc;
   S.liveFrames = [];
@@ -1138,7 +1168,7 @@ async function rerunFilm(src, mode) {
   toTop();
   let ok = false,
     back = false,
-    half = false,
+    half = "",
     kept = false,
     ctx = mkCtxF(doc, {});
   try {
@@ -1178,9 +1208,10 @@ async function rerunFilm(src, mode) {
         await S.db
           .doc("films/" + doc.slug)
           .update({ analysis: h.analysis, ...(h.seen ? { seen: h.seen } : {}) });
-        half = true;
+        half = HALF_OK;
         midSave(ctx);
       } catch (err) {
+        if (half) half = PART_OK;
         midSave(ctx, err);
       }
     };
@@ -1270,7 +1301,7 @@ async function rerunFilm(src, mode) {
     if (err?.back) {
       back = true;
       S.flash = { slug: doc.slug, m: err.message };
-    } else ctx.st("save", "err", notSaved(err, half ? HALF_OK : OLD_OK));
+    } else ctx.st("save", "err", notSaved(err, half || OLD_OK));
   } finally {
     S.running = false;
     S.noCache = false;

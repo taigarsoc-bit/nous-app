@@ -1,5 +1,5 @@
 // window.claude de probă: o bază de date în memorie și răspunsuri inventate, ca pagina să poată fi testată fără Claude.
-// Un test poate pune un răspuns al lui cu window.__ANSWER(cerere) și poate face o scriere să pice cu window.__FAIL(cale, date).
+// Un test poate pune un răspuns al lui cu window.__ANSWER(cerere) și poate face o scriere să pice cu window.__NOSAVE(cale, date).
 {
   const Q = new URLSearchParams(location.search),
     MODE = Q.get("sm") || "ok",
@@ -29,7 +29,7 @@
       .filter((s) => s.c === c)
       .forEach((s) => setTimeout(() => s.cb(s.i ? one(c, s.i) : all(c)), 5));
   const write = (path, v) => {
-    if (window.__FAIL?.(path, v)) throw { code: "unavailable", message: "fără net" };
+    if (window.__NOSAVE?.(path, v)) throw { code: "unavailable", message: "fără net" };
   };
   const doc = (path) => {
     const [c, i] = path.split("/");

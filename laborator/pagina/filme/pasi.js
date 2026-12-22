@@ -1656,21 +1656,36 @@ const editsOf = (doc) =>
   Array.isArray(doc.analysis?.rewrite?.edits) ? doc.analysis.rewrite.edits.filter(isObj) : [];
 /* schimbarea atinge propoziția p */
 const touches = (e, p) => (e.op === "adauga" ? p === e.a : p >= e.a && p <= e.b);
-/* La fiecare schimbare făcută după o sursă, ce spune sursa și linkul ei („s”). La analizele mai vechi se caută la fapte, iar sursa poate să n-aibă link. */
-const SRC_Q = /^pusă după sursa/;
-const srcOf = (doc, e) =>
-  Array.isArray(e.s)
-    ? e.s
-    : SRC_Q.test(e.q || "")
-      ? factsOf(doc.analysis).filter(
-          (x) => ["contrazis", "difera"].includes(x.v) && touches(e, x.p),
-        )
-      : [];
+/* La fiecare schimbare făcută după o sursă, ce spune sursa și linkul ei („s”). În analizele salvate de versiunea dinainte scrie doar „pusă după sursa…”: sursa se caută la fapte și poate să n-aibă link, iar al doilea Claude n-a văzut schimbarea, deși e trecută drept verificată. */
+const oldSrc = (e) => !Array.isArray(e.s) && /^pusă după sursa găsită pe internet/.test(e.q || "");
+const checkedE = (e) => !!e.k && !oldSrc(e);
+const srcKeep = (L) => L.map(({ p, ss, src, url }) => ({ p, ss, src, url }));
+const srcOf = (doc, e) => {
+  if (!oldSrc(e)) return Array.isArray(e.s) ? e.s : [];
+  const L = factsOf(doc.analysis).filter(
+    (x) => ["contrazis", "difera"].includes(x.v) && touches(e, x.p),
+  );
+  return L.length ? L : [{ p: e.a, ss: "", src: "", url: null }];
+};
+/* la o reluare, schimbările acelea își iau sursa cu ele înainte ca faptele să fie înlocuite și trec și ele pe la al doilea Claude */
+function takeSrc(A) {
+  for (const e of Array.isArray(A.rewrite?.edits) ? A.rewrite.edits : []) {
+    if (!isObj(e) || !oldSrc(e)) continue;
+    e.s = srcKeep(srcOf({ analysis: A }, e));
+    delete e.q;
+    delete e.k;
+  }
+}
 /* locurile unde o sursă cu link spune altceva, iar textul nou nu e corectat după ea */
 const srcLeft = (doc) => {
   const E = editsOf(doc);
   return factBad(doc.analysis || {}).filter(
-    (x) => !E.some((e) => touches(e, x.p) && (e.op === "taie" || srcOf(doc, e).length)),
+    (x) =>
+      !E.some(
+        (e) =>
+          touches(e, x.p) &&
+          (e.op === "taie" || srcOf(doc, e).some((s) => s.ss === x.ss && s.url === x.url)),
+      ),
   );
 };
 /* pentru ecran: pe capitole, cu schimbările însemnate; cele făcute după o sursă au și o etichetă, care nu se copiază odată cu textul */
@@ -1727,7 +1742,7 @@ function copyWarn(doc, text) {
     k = (text.match(/\[de verificat/gi) || []).length,
     src = E.map((e) => srcOf(doc, e)).filter((L) => L.length),
     s = src.length,
-    u = E.filter((e) => !e.k).length;
+    u = E.filter((e) => !checkedE(e)).length;
   const w = [
     k
       ? `${k === 1 ? "un loc e marcat" : `${k} ${de(k)}locuri sunt marcate`} [de verificat]; completează-${k === 1 ? "l" : "le"} înainte să înregistrezi`
@@ -1785,7 +1800,9 @@ const srcFor = (F, e, src, bare) => {
 const srcNote = (part, src) => {
   const L = part
     .map((e, i) => {
-      const s = e.s || src.filter((x) => e.op !== "taie" && touches(e, x.p));
+      const s = (e.s || src.filter((x) => e.op !== "taie" && touches(e, x.p))).filter((x) =>
+        urlKey(x.url),
+      );
       return s.length ? `${i + 1}. sursa spune: ${s.map((x) => `„${x.ss}”`).join("; ")}` : "";
     })
     .filter(Boolean);
@@ -1953,7 +1970,7 @@ async function stepRewriteF(ctx, only, add) {
       const g = readEdits(text, F, c, guard);
       for (const e of g.got) {
         const s = srcFor(F, e, src, bare);
-        if (s.length) e.s = s.map(({ p, ss, src, url }) => ({ p, ss, src, url }));
+        if (s.length) e.s = srcKeep(s);
       }
       return { ...g, got: mine.concat(g.got.filter((e) => !mine.some((x) => clash(x, e)))) };
     };
@@ -2347,7 +2364,7 @@ function failedF(doc) {
   )
     o.push("psych");
   /* la analizele mai vechi, o listă de fapte tăiată sau o verificare neterminată apar ca pași reușiți */
-  const late = { facts: factsCut(A), rewrite: editsOf(doc).some((e) => !e.k) };
+  const late = { facts: factsCut(A), rewrite: editsOf(doc).some((e) => !checkedE(e)) };
   for (const k of ["facts", "advice", "rewrite", "pack"])
     if (s[k]?.s === "err" || late[k]) o.push(k);
   if (

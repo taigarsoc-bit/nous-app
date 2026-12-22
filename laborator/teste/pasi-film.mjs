@@ -21,6 +21,7 @@ const names = [
   "foundUrl",
   "srcOf",
   "srcLeft",
+  "takeSrc",
   "copyWarn",
   "newFilmText",
   "filmPlain",

@@ -175,34 +175,58 @@ describe("sursele găsite pe internet", () => {
     const plain = await rewritten(good, change(5, 5, "Nimeni n-a plătit."));
     assert.equal(page.copyWarn(plain.doc, plain.plain), "");
   });
-  it("la analizele salvate mai demult, o schimbare după o sursă fără link se vede ca atare", () => {
-    const doc = {
-      title: "Satul de munte",
-      raw: text,
-      analysis: {
-        state: {},
-        facts: {
-          items: [{ p: 2, ce: "case", v: "difera", ss: said[0], src: "Un blog", url: null }],
-        },
-        rewrite: {
-          edits: [
-            {
-              op: "schimba",
-              a: 2,
-              b: 2,
-              t: "În 1987, satul avea 512 case.",
-              k: 1,
-              q: "pusă după sursa găsită pe internet; deschide linkul de la „Faptele de verificat” înainte s-o păstrezi",
-            },
-          ],
-        },
-      },
+  /** O analiză salvată de versiunea dinainte: sursa e doar la fapte, iar schimbarea trece drept verificată. */
+  const earlier = (url) => {
+    const one = film(text);
+    const at = new Date().toISOString();
+    one.A.facts = {
+      items: [{ p: 2, ce: "case", v: "difera", ss: said[0], src: "Un blog", url }],
+      at,
     };
-    assert.deepEqual(page.factBad(doc.analysis), []);
-    assert.equal(page.srcOf(doc, doc.analysis.rewrite.edits[0])[0].src, "Un blog");
+    one.A.rewrite = {
+      edits: [
+        {
+          op: "schimba",
+          a: 2,
+          b: 2,
+          t: "În 1987, satul avea 512 case.",
+          k: 1,
+          q: "pusă după sursa găsită pe internet; deschide linkul de la „Faptele de verificat” înainte s-o păstrezi",
+        },
+      ],
+      at,
+    };
+    return one;
+  };
+  it("la analizele salvate mai demult, o schimbare după o sursă fără link se vede ca atare", () => {
+    const { doc, A } = earlier(null);
+    assert.deepEqual(page.factBad(A), []);
+    assert.equal(page.srcOf(doc, A.rewrite.edits[0])[0].src, "Un blog");
     assert.match(
       page.copyWarn(doc, ""),
-      /un loc e schimbat după o sursă de pe internet; verifică-l/,
+      /un loc e schimbat după o sursă de pe internet; verifică-l.*o schimbare n-a fost verificată/,
     );
+    assert.deepEqual(page.failedF(doc), ["rewrite"]);
+    // Nici când faptul de unde venea nu mai e în listă.
+    A.facts.items = [];
+    assert.match(page.copyWarn(doc, ""), /un loc e schimbat după o sursă de pe internet/);
+  });
+  it("la reluare, schimbarea aceea își ține sursa și trece pe la al doilea Claude", async () => {
+    for (const url of [null, found[0].url]) {
+      const { doc, A, asked, run } = earlier(url);
+      page.takeSrc(A);
+      A.facts = { items: [], at: A.facts.at }; // faptele de la o reanaliză pot să n-o mai pomenească
+      assert.equal(page.srcOf(doc, A.rewrite.edits[0])[0].ss, said[0]);
+      const steps = await run(
+        "stepRewriteF",
+        { verificarea: verdict(url ? "la fel" : "altfel", url ? null : "alt număr") },
+        [],
+      );
+      assert.deepEqual(steps, ["verificarea"]);
+      // Doar o sursă cu link îi dă voie cifrei să se schimbe.
+      assert.equal(asked[0].prompt.includes("EXCEPȚIE"), !!url);
+      assert.equal(page.filmPlain(doc) === text, !url);
+      assert.deepEqual(page.failedF(doc), []);
+    }
   });
 });

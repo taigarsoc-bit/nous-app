@@ -39,8 +39,12 @@ Primește scriptul cu titlurile capitolelor pe rânduri separate (merge și îna
 
 Analiza se salvează pe parcurs: dacă pagina se închide, se continuă de unde a rămas. Un răspuns al lui Claude oprit la
 mijloc se păstrează, iar pagina spune că e incomplet. Reluarea cere doar pașii neterminați, iar la fapte și la verificarea
-schimbărilor doar restul lor; ce era gata și ce era acceptat în textul nou rămâne. Înainte ca un film să fie scris peste,
-analiza dinainte, chiar oprită la jumătate, se păstrează împreună cu scriptul ei și se poate deschide din pagină.
+schimbărilor doar restul lor. Sfaturile se refac numai dacă fuseseră făcute fără hartă, fără regulile citite sau fără
+psihologie, iar schimbările deja acceptate în textul nou rămân.
+
+La o reanaliză oprită pe drum, rezultatele dinainte țin locul celor care n-au venit, iar pagina scrie la fiecare că e din
+analiza dinainte. Înainte ca un film să fie scris peste, analiza lui, chiar oprită la jumătate, se păstrează împreună cu
+scriptul ei și se poate deschide din pagină.
 
 Filmele stau separat de clipuri și nu intră în statisticile lor. Regulile pentru filme sunt, cele mai multe, practică:
 care contează se vede abia din cifrele filmelor publicate (de la 6 în sus).

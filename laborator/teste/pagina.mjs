@@ -234,16 +234,23 @@ async function main() {
                       pana_la: 2,
                       text: "În 1987, satul avea 512 case.",
                     })
-                  : undefined;
+                  : prompt.includes("Spune ce să îmbunătățească autorul")
+                    ? {
+                        advice: [{ what: "Repară cifra", evidence: "fapt contrazis", sentence: 2 }],
+                      }
+                    : undefined;
         }, url);
         await analyse(tab, "film", "Satul de munte", village);
-        const visible = await tab.innerText("#sec-rewrite");
+        const visible = await tab.innerText("#sec-rewrite"),
+          advice = await tab.innerText("#sec-advice");
         await tab.click("[data-copy-film=text]");
         await tab.waitForTimeout(50);
         const copied = await tab.innerText("#sec-rewrite [data-copy-msg]");
         if (linked) {
           assert.match(visible, /Un loc din textul nou e schimbat după o sursă de pe internet/);
           assert.equal(await tab.getAttribute("#sec-rewrite a:visible", "href"), url);
+          assert.equal(await tab.getAttribute("#sec-advice a", "href"), url);
+          assert.match(advice, /Sursa: „Erau 512 case.” Arhiva$/);
           assert.match(copied, /un loc e schimbat după o sursă de pe internet; deschide linkul/);
           assert.match(await newText(tab), /satul avea 512 case/);
           assert.match(
@@ -252,12 +259,71 @@ async function main() {
           );
         } else {
           assert.doesNotMatch(`${visible}${copied}`, /după o sursă de pe internet/);
+          assert.match(advice, /Arhiva, fără link sigur: nu te lua după ea/);
           assert.match(await tab.innerText("#sec-facts"), /de verificat[\s\S]*Nu te lua după asta/);
           assert.equal(await tab.locator("#sec-facts .tag.bad").count(), 0);
           assert.equal(await newText(tab), village);
         }
         await done(tab);
       }
+    },
+  );
+  check(
+    "o schimbare după o sursă, salvată de versiunea dinainte, rămâne la vedere până e verificată",
+    async () => {
+      const first = await open("?ms=5");
+      await analyse(first, "film", "Satul de munte", village);
+      const db = await saved(first);
+      await first.close();
+      // Așa salva versiunea dinainte: sursa doar la fapte, iar schimbarea trecută drept verificată.
+      const { analysis } = Object.values(db.films)[0];
+      analysis.facts.items = [
+        { p: 2, ce: "300 de case", v: "difera", ss: "Erau 512 case.", src: "Un blog", url: null },
+      ];
+      analysis.rewrite.edits = [
+        {
+          op: "schimba",
+          a: 2,
+          b: 2,
+          t: "În 1987, satul avea 512 case.",
+          k: 1,
+          q: "pusă după sursa găsită pe internet; deschide linkul de la „Faptele de verificat” înainte s-o păstrezi",
+        },
+      ];
+      const tab = await open("?ms=5", true, db);
+      const inSight = async () => {
+        assert.match(
+          await tab.innerText("#sec-rewrite"),
+          /Schimbarea n-a fost verificată[\s\S]*după o sursă de pe internet[\s\S]*Un blog, fără link sigur/,
+        );
+        await tab.click("[data-copy-film=text]");
+        await tab.waitForTimeout(50);
+        assert.match(
+          await tab.innerText("#sec-rewrite [data-copy-msg]"),
+          /după o sursă de pe internet; verifică-l înainte/,
+        );
+      };
+      await inSight();
+      // Reanaliza găsește alte fapte, dar se oprește la textul nou: rămâne cel vechi, cu semnele lui.
+      await tab.evaluate(() => {
+        window.__ANSWER = (prompt) => {
+          if (prompt.startsWith("Ești documentarist"))
+            return { text: '{"fel":"nimic"}', truncated: false };
+          if (prompt.includes("ÎMBUNĂTĂȚEȘTI bucata"))
+            throw { code: "rate_limited", message: "limită" };
+        };
+      });
+      await again(tab, "all");
+      await inSight();
+      await tab.evaluate(() => {
+        window.__ANSWER = (prompt) =>
+          prompt.includes("ÎMBUNĂTĂȚEȘTI bucata")
+            ? { text: '{"op":"nimic"}', truncated: false }
+            : undefined;
+      });
+      await again(tab, "failed");
+      assert.equal(await newText(tab), village);
+      await done(tab);
     },
   );
   check(
@@ -323,7 +389,7 @@ async function main() {
     assert.match(await step(), /analiza nouă e salvată$/);
     assert.match(await older(tab), /Nu există o analiză mai veche/);
     // Dacă analiza bună nu se poate păstra, cea nouă nu pornește.
-    await tab.evaluate(() => (window.__FAIL = (path) => path.startsWith("analyses/")));
+    await tab.evaluate(() => (window.__NOSAVE = (path) => path.startsWith("analyses/")));
     await asked(tab);
     await again(tab, "all");
     assert.match(
@@ -333,7 +399,7 @@ async function main() {
     assert.deepEqual(await asked(tab), []);
     // O salvare picată la capăt spune ce e doar pe ecran și ce s-a salvat totuși.
     await tab.evaluate(() => {
-      window.__FAIL = (path, data) => path.startsWith("films/") && !data.analysis?.partial;
+      window.__NOSAVE = (path, data) => path.startsWith("films/") && !data.analysis?.partial;
     });
     await again(tab, "all");
     assert.match(
@@ -343,6 +409,60 @@ async function main() {
     const now = await saved(tab);
     assert.equal(Object.values(now.films)[0].analysis.partial, true);
     assert.equal(Object.keys(now.analyses).length, 1);
+    // Dacă netul cade după prima salvare, nu spune că e salvat tot ce era gata.
+    await tab.evaluate(() => {
+      let writes = 0;
+      window.__NOSAVE = (path) => path.startsWith("films/") && writes++ > 0;
+    });
+    await analyse(tab, "film", "Satul de munte", village);
+    assert.match(
+      await tab.innerText("#resCard [role=alert]"),
+      /rămâne doar pe ecran.*E salvată doar partea de la început/,
+    );
+    await done(tab);
+  });
+  check("după o reanaliză oprită pe drum se vede ce a rămas din cea dinainte", async () => {
+    const tab = await open("?ms=5");
+    const left = () =>
+      tab.evaluate(() =>
+        [...document.querySelectorAll("#resCard h3")]
+          .filter((title) => /din analiza dinainte/.test(title.nextElementSibling.textContent))
+          .map((title) => title.nextElementSibling.nextElementSibling.id),
+      );
+    await analyse(tab, "film", "Lacul care a plecat", film);
+    assert.deepEqual(await left(), []);
+    await tab.evaluate(() => {
+      window.__ANSWER = (prompt) => {
+        if (prompt.includes("cititor atent de scripturi"))
+          throw { code: "upstream_error", message: "x" };
+        if (prompt.includes("Spune ce să îmbunătățească autorul"))
+          throw { code: "rate_limited", message: "limită" };
+      };
+    });
+    await again(tab, "all");
+    assert.deepEqual(await left(), [
+      "sec-advice",
+      "sec-rewrite",
+      "sec-pack",
+      "sec-panel",
+      "sec-rules",
+    ]);
+    await tab.evaluate(() => (window.__ANSWER = null));
+    await again(tab, "failed");
+    assert.deepEqual(await left(), []);
+    assert.deepEqual(await failed(tab, "films"), []);
+    await done(tab);
+  });
+  check("un film nesalvat se poate regăsi după ce deschizi altul", async () => {
+    const tab = await open("?ms=5");
+    await analyse(tab, "film", "Satul de munte", village);
+    await tab.evaluate(() => (window.__NOSAVE = (path) => path.startsWith("films/")));
+    await analyse(tab, "film", "Lacul care a plecat", film);
+    assert.match(await tab.innerText("#resCard [role=alert]"), /rămâne doar pe ecran/);
+    await tab.evaluate(() => document.querySelector("[data-open*=satul]").click());
+    assert.equal(await tab.innerText("#resCard h2"), "Satul de munte");
+    await tab.click("text=Înapoi la filmul nesalvat");
+    assert.match(await newText(tab), /Barca pleacă noaptea/);
     await done(tab);
   });
   check("o listă de fapte oprită la mijloc se vede și se reia singură", async () => {
