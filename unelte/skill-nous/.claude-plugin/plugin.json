@@ -1,5 +1,7 @@
 {
   "name": "nous",
   "version": "2.0.0",
-  "description": "Face să aibă impact orice lucru pe care îl vor vedea oameni: clipuri, reclame, poze, pagini, oferte, mesaje. Îl trece prin legi de psihologie cu dovezi, îl schimbă singur și dă varianta gata."
+  "description": "Face să aibă impact orice lucru pe care îl vor vedea oameni: clipuri, reclame, poze, pagini, oferte, mesaje. Îl trece prin legi de psihologie cu dovezi, îl schimbă singur și dă varianta gata.",
+  "author": { "name": "Nous" },
+  "network": { "hosts": ["github.com"] }
 }
