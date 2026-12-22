@@ -162,7 +162,7 @@ export function adCases({ check, open, idle, done, again, failed, analyse, clip 
       /Îl oprește\s+Cu a ta: Vede „premium”[^]*Vrea\s+Vede unde stă laptopul[^]*Face pasul/,
     );
     assert.match(seen, /Și mai tare, dacă e adevărat\s+ce mărime de laptop încape/i);
-    assert.match(seen, /Am reparat deja în ea ce te-ar fi oprit s-o publici pe a ta/);
+    assert.match(seen, /Ce era de reparat neapărat la a ta nu mai e aici: /);
     // Legea vine din arsenal, cu legătura spre ea; o lovitură inventată de model n-are lege.
     assert.ok((await tab.locator('#sec-rewrite .adv a[href^="#lege-"]').count()) > 0);
     assert.doesNotMatch(seen, /inventata/);
@@ -495,20 +495,26 @@ export function adCases({ check, open, idle, done, again, failed, analyse, clip 
     await again(tab, "failed");
     assert.deepEqual(await failed(tab, "ads"), []);
     assert.equal((await saved(tab)).analysis.partial, undefined);
-    // Regulile citite înainte de închidere nu se mai cer o dată.
-    assert.equal(await calls(tab), 13);
+    // Regulile citite înainte de închidere nu se mai cer o dată. Câte legi au apucat să vină depinde de calculator.
+    const prompts = await tab.evaluate(() => window.__PROMPTS);
+    assert.ok(!prompts.some((x) => x.startsWith("Verifici materialele unui magazin mic")));
+    assert.ok(prompts.length <= 13, `${prompts.length} cereri`);
     await done(tab);
   });
   check("reclamă: o pagină închisă în timpul alegerii păstrează cele trei variante", async () => {
     const first = await open("?ms=150");
     await fill(first);
     await first.click("#bGo");
-    await first.waitForFunction(
-      () => Object.values(window.__DB.ads || {})[0]?.analysis.rewrite?.due === "omul",
-      null,
-      { timeout: 60000 },
-    );
-    const db = await first.evaluate(() => JSON.parse(JSON.stringify(window.__DB)));
+    // Copia se ia chiar în clipa aceea: pe un calculator încărcat, alegerea ar putea veni până la următoarea întrebare.
+    const db = await (
+      await first.waitForFunction(
+        () =>
+          Object.values(window.__DB.ads || {})[0]?.analysis.rewrite?.due === "omul" &&
+          JSON.parse(JSON.stringify(window.__DB)),
+        null,
+        { timeout: 60000 },
+      )
+    ).jsonValue();
     await first.close();
     const tab = await open("?ms=5", true, { db });
     await again(tab, "failed");

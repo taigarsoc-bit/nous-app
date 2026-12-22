@@ -31,7 +31,6 @@ const R_TALK = {
   no: "Nu o publica așa",
   nor: "Mai ai de reparat în ea, înainte s-o publici:",
   yours: "Varianta ta de acum",
-  halted: "ce te-ar fi oprit s-o publici pe a ta",
   free: "nimic nu o oprește",
   before: "înainte să publici",
   used: "publicată",
@@ -50,7 +49,6 @@ const R_TALK_ANY = {
   no: "Nu-l folosi așa",
   nor: "Mai ai de reparat în ea, înainte s-o folosești:",
   yours: "Varianta ta de acum",
-  halted: "ce te-ar fi oprit s-o folosești pe a ta",
   free: "nimic nu-l oprește",
   before: "înainte să-l folosești",
   used: "folosit",
@@ -1358,26 +1356,32 @@ const R_PAIN =
   "te (?:mai |tot )?(?:doare|dor|chinuie|ustura)(?! (?:sa|cand|ca|daca|inima cand)\\b) [a-z]+|(?:ai|aveti|suferi de|suferiti de|scapi de|scapa de|te lupti cu)\\s+(?:mereu |des |deseori |frecvent |inca |si tu )?(?:dureri|migrene|insomni[a-z]*|alergi[a-z]*|reflux|varice|astm|hipertensiune|tensiune mare|reumatism|artroza|artrita|hernie|constipatie|balonare|psoriazis|eczem[a-z]*|colesterol|glicemie)";
 const R_ASK = {
   cumpără:
-    "comanda(?:ti)?(?: acum| azi| si tu| de pe| pe| la| online| aici)?|cumpara(?:ti)?|adauga in cos|ia(?: |-)?(?:ti|l|o|le)|pune(?: l| o| le)? in cos|da comanda",
+    "comanda(?:ti)?(?: acum| azi| si tu| de pe| pe| la| online| aici)?|cumpara(?:ti)?|adauga(?:ti)? in cos|ia(?: |-)?(?:ti|l|o|le)|pune(?:ti)?(?: l| o| le)? in cos|da(?:ti)? comanda",
   "intră pe site":
-    "intra(?:ti)? (?:acum )?(?:aici|pe (?!orice|toat|mana|usa|geam|raft|pat|cap)[a-z0-9]+|in (?:magazin|aplicati|site|pagin|shop)[a-z]*)|vezi (?:ofert|produs|pagin|detali|aici|colecti|culoril|marimil|modelel|pretul|preturil|toate|cum )[a-z]*|(?:vezi|vedeti|alege|alegeti|gasesti)(?: [a-z0-9]+){0,4} pe (?:site|pagina noastra)|click(?: aici| pe)?|da click|acceseaza|afla mai multe?|descopera (?:colectia|oferta|produsul)|link(?:ul)? in bio",
+    "intra(?:ti)? (?:acum )?(?:aici|pe (?!orice|toat|mana|usa|geam|raft|pat|cap)[a-z0-9]+|in (?:magazin|aplicati|site|pagin|shop)[a-z]*)|(?:vezi|vedeti) (?:ofert|produs|pagin|detali|aici|colecti|culoril|marimil|modelel|pretul|preturil|toate)[a-z]*|(?:vezi|vedeti|alege|alegeti|gasesti|gasiti)(?: [a-z0-9]+){0,4} pe (?:site|pagina noastra)|click(?: aici| pe)?|da(?:ti)? click|acceseaza|accesati|afla(?:ti)? mai multe?|descoper(?:a|iti) (?:colectia|oferta|produsul)|link(?:ul)? in bio",
   "scrie sau sună":
-    "suna(?:ti)?(?: ne| acum| la)|scrie ne|scrieti ne|trimite (?:mesaj|ne)|lasa (?:ne )?(?:un )?mesaj|programeaza(?:ti)?(?: te| va| o [a-z]+)?|rezerva(?:ti)?|cere (?:o )?oferta",
-  "vino în magazin": "vino|veniti (?:la|in|sa)|treci pe la|hai(?:deti)? la",
-  "înscrie-te sau descarcă": "inscrie te|inscrieti va|descarca(?:ti)?|instaleaza(?:ti)?",
+    "suna(?:ti)?(?: ne| acum| la)|scrie(?:ti)? ne|trimite(?:ti)? (?:mesaj|ne)|lasa(?:ti)? (?:ne |mi )?(?:un )?mesaj|contact(?:eaza|ati) ne|programeaza(?: te| ti| o [a-z]+)?|programati (?:va|o [a-z]+)|rezerva(?:ti)?|cere(?:ti)? (?:o )?oferta",
+  /* „spune-ne câți veniți” nu cheamă pe nimeni, întreabă */
+  "vino în magazin":
+    "vino|(?<! (?:cati|cate|cand|daca|unde|cum|sa) )veniti (?:la|in|sa)|trec(?:i|eti) pe la|hai(?:deti)? la",
+  "înscrie-te sau descarcă":
+    "inscrie te|inscrieti va|descarca(?:ti)?|instaleaza|instalati (?:acum|aplicatia)",
   "donează, semnează sau votează":
-    "doneaza(?:ti)?|redirectioneaza(?:ti)?|sustine(?:ti)? (?:ne|cauza|proiectul|campania)|semneaza(?:ti)?(?: petitia)?|voteaza(?:ti)?(?: ne)?",
-  urmărește: "urmareste ne|da follow|follow|aboneaza te|abonati va",
+    "doneaza|donati (?:acum|aici|si|pentru|la|prin|o|un|orice|cat|\\d[\\d.]*)|redirection(?:eaza|ati)|sustine(?:ti)? (?:ne|cauza|proiectul|campania)|semn(?:eaza|ati)(?: petitia)?|vot(?:eaza|ati)(?: ne)?",
+  urmărește: "urm(?:areste|ariti) ne|da(?:ti)? follow|follow|aboneaza te|abonati va",
   "distribuie sau comentează":
-    "distribui[a-z]*|da share|share|comenteaza|lasa (?:ne )?un comentariu|scrie(?: [a-z0-9]+){0,4} in comentarii|da like|like si|eticheteaza|da mai departe",
+    "distribui[a-z]*|da(?:ti)? share|share|coment(?:eaza|ati)|lasa(?:ti)? (?:ne )?un comentariu|scrie(?:ti)?(?: [a-z0-9]+){0,4} in comentarii|da(?:ti)? like|like si|etichet(?:eaza|ati)|da(?:ti)? mai departe",
 };
 /* contează doar când nu e altă cerere: „comandă-l și încearcă-l 30 de zile” cere tot un singur lucru */
 const R_SOFT = {
-  încearcă: "incearca(?:ti)?(?! sa )(?: l| o| le)?(?: gratis| gratuit)?",
-  "uită-te": "vizioneaza(?:ti)?|uita te (?:la|pe)(?! (?:ce|cum|cat) )",
-  /* așa cheamă cine lucrează singur: „scrie-mi”, „sună-mă până la 18”; „sună bine” nu cheamă pe nimeni */
+  încearcă: "incearca(?! sa )(?: l| o| le)?(?: gratis| gratuit)?|incercati(?! sa )",
+  /* „stai lângă el și vezi cum se lucrează” spune ce primește omul, deci nu se pune lângă altă cerere */
+  "uită-te":
+    "vizioneaza|vizionati|uita(?:ti)? (?:te|va) (?:la|pe)(?! (?:ce|cum|cat) )|(?:vezi|vedeti) cum [a-z]+",
+  /* așa cheamă cine lucrează singur: „scrie-mi”, „sună-mă până la 18”; „sună bine” nu cheamă pe nimeni, iar „firma trimite
+     coletul” spune ce face ea */
   "scrie-mi sau sună-mă":
-    "suna(?:ti)? (?:ma|si|pentru|pana|azi|oricand)|scrie(?:ti)? mi|spune(?:ti)? ne|sa (?:imi|mi|ne) (?:scrie|scrii|scrieti|suna|suni|sunati)",
+    "suna(?:ti)? (?:ma|si|pentru|pana|azi|oricand)|(?:scrie|trimite)(?:ti)? mi|trimite(?:ti)? (?:un |o )?(?:mesaj|sms|mail|email|poza|poze)[a-z]*|contact(?:eaza|ati) ma|(?:intreaba|intrebati) (?:ma|ne)|spune(?:ti)? ne|spune(?:ti)? mi (?:ce|cand|cum|cat|cata|cati|cate|unde|daca|care)|da(?:ti)? (?:mi |ne )?un (?:telefon|semn|mesaj)|sa (?:imi|mi|ne) (?:scrie|scrii|scrieti|suna|suni|sunati)",
 };
 /* Vina, rușinea și mila, spuse pe față: „o mamă bună ar lua”, „numai tu n-ai plătit”, „dacă nu cumpărați, rămân fără
    serviciu”. Aici stau doar vorbele despre care nu poate fi îndoială; restul îl judecă Claude. */
@@ -1440,7 +1444,7 @@ const gainSure = (t) => {
 const R_WHERE = ["intră pe site", "scrie sau sună", "vino în magazin"];
 /* spune unde, fără să ceară: ajunge când nu e nicio cerere pe față */
 const R_HINT =
-  "te asteptam|va asteptam|ne gasesti|(?:il|o|le) gasesti|(?:il|o|le|ii) iei (?:din|de la)|se ridica (?:din|de la)|bilete(?:le)? (?:de pe|pe|online|la intrare)|la intrare|comenzi (?:la|pe|prin)";
+  "te asteptam|va asteptam|ne gasesti|(?:il|o|le) gasesti|(?:il|o|le|ii) iei (?:din|de la)|se ridica (?:din|de la)|bilete(?:le)? (?:de pe|pe|online|la intrare)|la intrare|comenzi (?:la|pe|prin)|(?:comenzi|detalii|relatii|informatii|programari|rezervari|inscrieri)(?: si [a-z]+)? (?:la|pe|prin|in) (?:telefon|privat|mesaj|mesaje|pm|whatsapp|mail|email|site)|(?:(?:tel|telefon|mobil|whatsapp) )?0[237]\\d{2} ?\\d{3} ?\\d{3}";
 const foldKeep = (s) =>
   String(s || "")
     .toLowerCase()

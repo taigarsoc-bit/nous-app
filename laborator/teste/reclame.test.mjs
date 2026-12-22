@@ -403,6 +403,57 @@ describe("vorbele", () => {
     fails("r13", "Comandă acum, dă follow și scrie în comentarii ce culoare vrei.");
     fails("r13", "Rucsac de 20 de litri, 149 lei.");
   });
+  it("o cerere spusă politicos, cu „-mi” sau ca un număr de telefon e tot o cerere", () => {
+    for (const one of [
+      "Trimiteți-ne în privat o poză cu scaunul.",
+      "Trimite-mi un mesaj aici și vorbim când o iei.",
+      "Faceți o poză scaunului și trimiteți-ne-o în privat.",
+      "Trimiteți poza fotoliului în privat și întrebați cât costă.",
+      "Trimite un mesaj cu satul tău.",
+      "Lasă-mi un mesaj aici cu ce s-a stricat.",
+      "Lăsați-ne un mesaj cu numărul dumneavoastră.",
+      "Dați-ne un telefon până la 18.",
+      "Întrebați-ne orice despre fotoliu.",
+      "Spune-mi ce culoare vrei.",
+      "Contactați-ne la 0700 000 000.",
+      "Programați-vă din aplicație.",
+      "Cereți o ofertă de preț.",
+      "Accesați site-ul nostru.",
+      "Aflați mai multe pe pagina noastră.",
+      "Vedeți oferta completă aici.",
+      "Descoperiți colecția de toamnă.",
+      "Adăugați în coș.",
+      "Treceți pe la atelier sâmbătă.",
+      "Donați o masă pentru copiii din oraș.",
+      "Încercați-l gratis 14 zile.",
+      "Tel. 0700 000 000.",
+      "Relații la telefon.",
+      "Detalii în privat.",
+    ])
+      passes("r13", one);
+    for (const none of [
+      "Firma trimite coletul în două zile.",
+      "Vă trimitem coletul în două zile.",
+      "Dacă trimiteți coletul înapoi în 14 zile, primiți banii.",
+      "Clienții ne trimit poze cu fotoliile lor.",
+      "Când veniți la noi, primiți o cafea.",
+      "Banii donați ajung la spital.",
+      "Fotolii instalați gratuit, 450 lei.",
+    ])
+      fails("r13", none);
+  });
+  it("„vezi cum se lucrează” și „câți veniți” nu sunt a doua cerere, iar „urmăriți-ne” este", () => {
+    for (const one of [
+      "La cabinet stai lângă el și vezi cum se lucrează. Trimite-ne un mesaj privat.",
+      "Scrieți-ne în privat ziua și câți veniți, să socotim camerele.",
+      "Vezi cum funcționează.",
+      "Comandați de pe site. Pentru întrebări, trimiteți-ne un mesaj.",
+      "Comandă pe site. Ai întrebări? Trimite-mi un mesaj.",
+    ])
+      passes("r13", one);
+    for (const two of ["Comandați acum și urmăriți-ne.", "Trimiteți-ne un mesaj și dați share."])
+      fails("r13", two);
+  });
   it("cumpărarea și locul ei sunt o singură cerere; un „urmărește-ne” pe lângă ea, nu", () => {
     for (const one of [
       "Intră pe site și comandă.",

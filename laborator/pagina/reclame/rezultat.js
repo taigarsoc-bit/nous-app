@@ -271,7 +271,7 @@ function adMended(doc, R) {
       (r) => adHere(doc, r.id) && !left.has(r.id) && (counted(r) || gone(r)),
     );
   return done.length
-    ? `<p class="small">Am reparat deja în ea ${rTalk(doc.kind).halted}: ${esc(done.map((r) => rMeta(r.id, doc.kind).bad.toLowerCase()).join("; "))}.</p>`
+    ? `<p class="small">Ce era de reparat neapărat la a ta nu mai e aici: ${esc(done.map((r) => rMeta(r.id, doc.kind).bad.toLowerCase()).join("; "))}.</p>`
     : "";
 }
 /* ---------- setul pentru Google ---------- */
