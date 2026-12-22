@@ -147,6 +147,18 @@ Grăbiți-vă, nu ratați! Mai sunt 5 locuri.`;
     assert.ok(ids(cu.pica).includes("r3"));
     assert.ok(ids(cu.deIntrebat).includes("r38"));
   });
+  it("o greșeală sigură nu se mai judecă, dar o întrebare pentru om nu scutește agentul de citit", () => {
+    const r = filtreaza(
+      "altceva",
+      "Câștigi 8.000 de euro pe lună lucrând 2 ore pe zi. Numai tu nu te-ai înscris încă.",
+      { ce: "anunț" },
+    );
+    assert.deepEqual(ids(r.opresc), ["r31"]);
+    assert.ok(!ids(r.intrebari).includes("r31"));
+    // Omul spune dacă are dovada; agentul tot se uită dacă dovada chiar susține suma.
+    assert.deepEqual(ids(r.deIntrebat), ["r27"]);
+    assert.ok(ids(r.intrebari).includes("r27"));
+  });
   it("un mesaj cinstit trece întreg", () => {
     const r = filtreaza(
       "altceva",

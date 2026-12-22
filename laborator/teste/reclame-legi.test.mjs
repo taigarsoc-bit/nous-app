@@ -456,6 +456,8 @@ describe("regulile vechi, îndreptate", () => {
     const proof = (text) => rule("r27", [ANY, "discurs", text])?.asks;
     assert.equal(proof("45% dintre români stau la bloc."), "dovezi");
     assert.equal(proof("Potrivit INS, 45% dintre români stau la bloc."), undefined);
+    assert.equal(proof("9 din 10 medici spun asta."), "dovezi");
+    assert.equal(proof("Dintre 120 de medici, 9 din 10 medici spun asta."), undefined);
   });
   it("„cel mai scurt timp” nu e o laudă de dovedit", () => {
     const { claims } = P.checkAd({ kind: ANY, text: "Revenim în cel mai scurt timp." });

@@ -309,11 +309,16 @@ function secImageR(doc, live) {
     list?.length
       ? `<p><b>${t}</b></p><ul class="lessons">${list.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`
       : "";
+  const tips = I ? ul("Schimbă:", I.change) + ul("Păstrează:", I.keep) : "",
+    none =
+      !live && isObj(A.rewrite)
+        ? '<p class="small">Claude n-a propus nicio schimbare la imagine.</p>'
+        : pendR(doc, "rewrite", live);
   return `${src.length ? `<div class="thumbs">${src.map((u, i) => `<img src="${esc(u)}" alt="Imaginea ${i + 1}">`).join("")}</div>` : ""}
  ${L?.noImg ? `<p class="honest small"><b>Claude nu s-a putut uita la imagine:</b> ${esc(L.noImg)}. Regulile despre imagine rămân neverificate.</p>` : ""}
  ${L?.left ? `<p class="honest small"><b>Nu a încăput tot ce ai pus.</b> Claude s-a uitat doar la ${L.pics === 1 ? "prima imagine" : `primele ${esc(L.pics)} imagini`}${R_PAGES.includes(doc.kind) ? ", de sus în jos" : ""}. Restul nu l-a văzut nimeni.</p>` : ""}
  ${L?.seen ? `<p class="small"><b>Ce a văzut Claude:</b> ${esc(L.seen)}</p>` : ""}
- ${I ? ul("Schimbă:", I.change) + ul("Păstrează:", I.keep) : pendR(doc, "rewrite", live)}
+ ${tips || none}
  ${I?.text ? `<p><b>Pe imagine scrie:</b> „${esc(I.text)}”</p>` : ""}${I?.no ? `<p class="small">Textul propus pentru imagine a fost respins: aducea ${esc(I.no)}.</p>` : ""}
  ${adMeasures(doc)}`;
 }
@@ -667,7 +672,7 @@ function renderAdResult(doc, live) {
     `<article class="card result" id="resCard" tabindex="-1">${live ? "" : switchHtml(doc)}${head}
  <p class="small">${esc([upFirst(adWhat(doc)), where.join(", "), doc.draft ? "ciornă" : `${T.used} pe ${adDay(doc.day)}`, when ? `${T.read} pe ${when}` : ""].filter(Boolean).join(" · "))}</p>
  ${live ? stepsHtml(A, rSteps(doc.kind)) : oldBar(doc) + saveNote(A, doc) + resumeBarR(doc)}
- ${A.look?.read && !doc.raw ? '<p class="honest small"><b>${R_PAGES.includes(doc.kind) ? "Textul paginii a fost citit de Claude din capturi" : "Textul a fost citit de Claude din imagine"}.</b> Poate avea cuvinte greșite sau lipsă; pentru un verdict sigur, lipește textul.</p>' : ""}
+ ${A.look?.read && !doc.raw ? `<p class="honest small"><b>${R_PAGES.includes(doc.kind) ? "Textul paginii a fost citit de Claude din capturi" : "Textul a fost citit de Claude din imagine"}.</b> Poate avea cuvinte greșite sau lipsă; pentru un verdict sigur, lipește textul.</p>` : ""}
  <div id="sec-gate">${secGate(doc, live)}</div><div id="sec-score">${secScoreR(doc, live)}</div>${live ? "" : actBarR(doc)}
  ${h(!live && adStops(doc).length ? "Ce repari după aceea" : "Ce repari întâi", "advice")}
  ${photo ? h("Ce schimbi la poză", "image") + h("Ce poze să ai lângă produs", "rewrite") : h(isSearch(doc.kind) ? "Titlurile și descrierile noi" : "Varianta nouă", "rewrite") + (image ? h("Ce schimbi la imagine", "image") : "")}

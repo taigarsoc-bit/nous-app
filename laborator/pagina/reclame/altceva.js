@@ -32,6 +32,9 @@ const A_ONCE = "nu se (?:mai )?repeta(?: niciodata)?";
 const A_THREAT = [
   "cont(?:ul|urile)? (?:[a-z]+ ){0,3}(?:(?:va fi|vor fi|o sa fie|urmeaza sa fie) (?:blocat|sters|suspendat|inchis|dezactivat)[a-z]*|se (?:blocheaza|sterge|inchide) (?:azi|maine|in \\d+ (?:de )?(?:ore|minute)))",
   "daca nu (?:[a-z0-9]+ ){0,4}(?:raspun|confirm|plat|trimit|trimiteti|distribui|dai|dati|suna|comanz|comand|semn|accept|actualiz|verific|ridic)[a-z]* (?:[a-z0-9]+ ){0,6}in (?:urmatoarele |cel mult )?\\d+ (?:de )?(?:minute|ore|min)",
+  /* „trimiteți banii în 30 de minute, altfel…”; „scoate tava în 40 de minute, altfel se arde” e o rețetă */
+  "(?:trimit|trimiteti|plat|achit|transfer|raspun|confirm|semn)[a-z]* (?:[a-z0-9.]+ ){0,8}in (?:urmatoarele |cel mult )?\\d+ (?:de )?(?:minute|ore|min) altfel",
+  "altfel (?:il |o |ii |le )?(?:dau|dam|vand|vindem|pierzi|pierdeti|sterg|stergem|blochez|blocam|anulez|anulam) (?:[a-z0-9]+ ){0,5}in (?:urmatoarele |cel mult )?\\d+ (?:de )?(?:minute|ore|min)",
 ].join("|");
 /* „oferta e valabilă 30 de zile”: orice ofertă scrisă spune atât; sub o săptămână, grăbește */
 const A_VALID = /valabil[a-z]* (?:inca )?(?:[7-9]|\d{2,}) (?:de )?zile$/;

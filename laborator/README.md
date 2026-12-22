@@ -92,12 +92,18 @@ sunt de la clienți adevărați”).
 Regulile verifică și dacă titlurile spun lucruri diferite, dacă au cuvintele căutate și dacă pagina deschisă are același
 preț. Varianta nouă e un set: până la 15 titluri și 4 descrieri, fiecare cu ideea sau legea ei, plus ce merită fixat și ce se
 testează întâi. Pagina numără setul din nou, scurtează doar la un capăt de propoziție și aruncă ce e prea lung, inventat,
-repetat sau strigat, cu motivul. Dacă rămân goluri, mai cere o dată doar rândurile lipsă.
+repetat sau strigat, cu motivul. Un rând cu o condiție („la comenzi peste 200 de lei”) nu se scurtează, iar rândurile autorului
+care n-ar trece de regulile de cinste nu se întorc în set. Dacă rămân goluri, mai cere o dată doar rândurile lipsă. Titlurile
+pot fi lipite dintr-un chat sau dintr-un tabel: steluțele, numerele din față și numărătoarea din coadă nu se socotesc.
 
 **„Altceva”** e orice nu e reclamă, produs sau pagină: un e-mail, un mesaj, o ofertă, un meniu, un afiș, un discurs, un nume.
 Omul spune ce este, pentru cine și ce ar trebui să facă cel care îl primește. Se aplică doar regulile care țin la orice text sau
 imagine, spuse cu vorbe potrivite; prețurile stau închise până le deschide omul. O grabă falsă sau o părere inventată îl oprește
 și când nu se vinde nimic.
+
+Câteva greșeli sigure le vede pagina și fără Claude, la orice fel: vina spusă pe față („numai tu n-ai donat”), premiul pentru
+care omul plătește, câștigul garantat, promisiunea că vindecă, chiar dacă lângă ea scrie „medic”. Sumele mari promise pe lună
+nu se opresc, se întreabă omul dacă are dovada. Pagina caută doar vorbele pe care le știe: când tace, nu înseamnă că e bine.
 
 O analiză face 12 cereri către Claude: la reclama Google poate fi una în plus, iar la poza unui produs sunt 7, fiindcă acolo
 nu e text de rescris și nu se simulează cumpărători. Reclamele nu intră în statisticile clipurilor sau ale filmelor.
