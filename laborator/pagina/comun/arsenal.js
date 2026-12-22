@@ -10,10 +10,11 @@ const ARS_MOM = {
   ramane: "ÎI RĂMÂNE ÎN CAP",
 };
 const arsById = new Map(ARSENAL.map((x) => [x.id, x]));
-/* unde: text, clip, poza, pagina, discutie */
-const arsFor = (...unde) => ARSENAL.filter((x) => x.unde.some((u) => unde.includes(u)));
-const arsenalPrompt = (...unde) => {
-  const L = arsFor(...unde);
+/* unde: din text, clip, poza, pagina, discutie; momente: toate, dacă nu se cer doar unele */
+const arsFor = (unde, momente = Object.keys(ARS_MOM)) =>
+  ARSENAL.filter((x) => momente.includes(x.moment) && x.unde.some((u) => unde.includes(u)));
+const arsenalPrompt = (unde, momente) => {
+  const L = arsFor(unde, momente);
   return `ARSENALUL: pentru fiecare moment din capul omului, ce îl mișcă. Exemplele îți arată forța, nu sunt de copiat; faptele din ele nu sunt ale autorului.
 ${Object.entries(ARS_MOM)
   .map(([m, nume]) => {
