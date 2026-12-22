@@ -8,13 +8,13 @@ export const part4: Entry[] = [
     title: "Arhitectura alegerii",
     kicker: "Thaler și Sunstein · ghionturi (nudge)",
     summary:
-      "Nicio prezentare nu e cu totul neutră. Ordinea, varianta pusă din start și numărul de pași pot schimba ce aleg oamenii, fără să le interzică nimic. Cine face formularul face, în parte, și rezultatul.",
+      "Nicio prezentare nu e cu totul neutră. Ordinea, varianta pusă din start și numărul de pași pot schimba ce aleg oamenii, fără să le interzică nimic. Cine face formularul face, în parte, și rezultatul. Varianta pusă din start poate muta mult. Un ghiont obișnuit mută puțin: în 126 de teste mari, în medie 1,4 oameni la sută.",
     mechanism:
       "Varianta pusă din start câștigă, probabil, fiindcă pare o recomandare și fiindcă omul o simte deja a lui. În sinteza din 2019, efortul de a o schimba nu a explicat diferențele dintre studii. Un ghiont curat nu interzice și nu minte.",
     substrate:
       "Nu e o scanare a creierului. S-a măsurat ce au lăsat sau au bifat oamenii într-un test pe internet și câți donatori de organe aveau registrele din mai multe țări.",
     evidence:
-      "Johnson și Goldstein, Science, 2003, 161 de oameni întrebați pe internet dacă ar dona organe: 42% au fost de acord când trebuiau să se înscrie (opt-in), 82% când erau înscriși din start (opt-out), 79% când nu era pus nimic din start. Între țări, cele două feluri nu se suprapun, le despart aproape 60 de puncte: Danemarca are 4,25%, Austria 99,98%. Țările nu sunt un experiment. Jachimowicz și colegii, Behavioural Public Policy, 2019, 58 de studii, 73.675 de oameni: varianta pusă din start e aleasă mai des, d = 0,68, interval 0,53–0,83, cam 27 de puncte la alegerile cu da sau nu. Zece studii nu au găsit nimic sigur, iar două au găsit invers. Despre ghionturi în general, sintezele se contrazic: după corecția pentru studiile nepublicate, Maier și colegii, PNAS, 2022, nu mai găsesc dovada unui efect mediu.",
+      "Johnson și Goldstein, Science, 2003, 161 de oameni întrebați pe internet dacă ar dona organe: 42% au fost de acord când trebuiau să se înscrie (opt-in), 82% când erau înscriși din start (opt-out), 79% când nu era pus nimic din start. Între țări, cele două feluri nu se suprapun, le despart aproape 60 de puncte: Danemarca are 4,25%, Austria 99,98%. Țările nu sunt un experiment. Jachimowicz și colegii, Behavioural Public Policy, 2019, 58 de studii, 73.675 de oameni: varianta pusă din start e aleasă mai des, d = 0,68, interval 0,53–0,83, cam 27 de puncte la alegerile cu da sau nu. Zece studii nu au găsit nimic sigur, iar două au găsit invers. Despre ghionturi în general, cifra depinde de cine numără. Mertens și colegii, PNAS, 2022, cu corectura din același an: 447 de rezultate din 212 publicații, d = 0,43. Maier și colegii, PNAS, 2022, au ținut cont de studiile rămase nepublicate: rămâne 0,04, cu interval de la 0,00 la 0,14. La schimbările de structură, unde intră și varianta pusă din start, rămâne 0,12, de la 0,00 la 0,43, adică nehotărât. DellaVigna și Linos, Econometrica, 2022 (am citit rezumatul): în reviste, un ghiont aducea 8,7 puncte; în 126 de teste ale unor unități guvernamentale din SUA, cu 23 de milioane de oameni, 1,4 puncte.",
     signature: "Oamenii spun că au ales, iar alegerea coincide cu căsuța deja bifată.",
     recognize: "Caută ce se întâmplă dacă nu faci nimic. Acolo stă alegerea făcută în locul tău.",
     design:
@@ -22,7 +22,7 @@ export const part4: Entry[] = [
     refuse:
       "Nu ascunde costuri în varianta pusă din start și nu îngreuna ieșirea: atunci ghiontul devine capcană. O căsuță bifată dinainte nu ține loc de acord, nici la o plată în plus (OUG 34/2014, articolul 22), nici la datele omului (GDPR).",
     limits:
-      "Varianta pusă din start nu face bun un lucru prost, doar face să fie ales mai des. Efectul diferă mult de la un loc la altul, deci încearcă la tine. La bani și la date, căsuța rămâne goală.",
+      "Varianta pusă din start nu face bun un lucru prost, doar face să fie ales mai des. Efectul diferă mult de la un loc la altul, deci încearcă la tine. Despre ghionturi în general, media e contestată: în reviste pare serioasă, iar corectată pentru studiile nepublicate poate fi și zero. La bani și la date, căsuța rămâne goală.",
     tags: [
       "nudge",
       "thaler",
@@ -33,7 +33,30 @@ export const part4: Entry[] = [
       "johnson",
       "goldstein",
     ],
-    related: ["frictiune", "incadrare", "control-executiv"],
+    related: [
+      "frictiune",
+      "incadrare",
+      "control-executiv",
+      "pachetul-mediu",
+      "protocol-optiuni",
+      "blestemul-castigatorului",
+    ],
+    protocols: [
+      {
+        cite: "DellaVigna & Linos, Econometrica, 2022",
+        n: "126 de teste cu 23 de milioane de oameni, două unități guvernamentale din SUA",
+        result:
+          "Un ghiont a adus în medie 1,4 puncte. În reviste, media era 8,7. Cam 70% din diferență vine din faptul că se publică mai ales reușitele, adesea din teste mici.",
+        status: "mic",
+      },
+      {
+        cite: "Maier et al., PNAS, 2022",
+        n: "447 de rezultate din 212 publicații, socotite din nou",
+        result:
+          "Fără corectură, d = 0,43. Ținând cont de studiile nepublicate, 0,04, interval 0,00–0,14. La schimbările de structură, unde intră și varianta pusă din start, 0,12, de la 0,00 la 0,43: nehotărât.",
+        status: "contestat",
+      },
+    ],
   },
   {
     id: "angajament-prealabil",
@@ -44,9 +67,10 @@ export const part4: Entry[] = [
     summary:
       "La rece știi ce vei vrea la cald și că nu vei putea. Angajamentul mută decizia în momentul rece și închide calea celui care vei fi, de comun acord cu el.",
     mechanism:
-      "Recompensa apropiată e supra-ponderată, discounting hiperbolic. În loc să speri că viitorul tău eu va fi înțelept, îi schimbi acum costurile: un termen, o sumă pusă în joc, o opțiune închisă.",
+      "Recompensa apropiată cântărește prea mult față de cea de mai târziu. În loc să speri că viitorul tău eu va fi înțelept, îi schimbi acum costurile: o sumă pusă în joc, o opțiune închisă, o mărire promisă dinainte.",
     substrate:
       "Planul e prefrontal. Tentația e striată. Un angajament bun nu cere striatului să fie virtuos. Îi ia indiciul din mână înainte.",
+    // Ariely și Wertenbroch, 2002, despre termene impuse, nu se adaugă aici ca sursă: refacerea din 2026 nu l-a regăsit.
     evidence:
       "Thaler și Benartzi, 2004, prima firmă: 315 eligibili. 162 din 207 cărora li s-a oferit planul au intrat. Rata a urcat de la 3,5% la 13,6% în patru măriri. 80% au rămas. Nu e un experiment randomizat.",
     signature: "Mulțumești azi pentru o constrângere pe care mâine o vei detesta o oră.",
@@ -56,7 +80,8 @@ export const part4: Entry[] = [
       "Angajamentul să fie ales de om, cu cost pe măsura scopului lui și cu o ieșire pentru urgențe reale.",
     refuse:
       "Nu lega pe cineva de un angajament neînțeles la rece și nu folosi rușinea ca frânghie. Ulise a cerut singur să fie legat.",
-    limits: "Angajamentele prea dure sunt tăiate. O frânghie ocolită nu a fost un angajament.",
+    limits:
+      "Angajamentele prea dure sunt tăiate. O frânghie ocolită nu a fost un angajament. La planul de economisit oamenii s-au înscris singuri, deci o parte din creștere poate ține de ei. Pe termenele puse dinainte nu te baza: refăcut de altă echipă, experimentul cunoscut cu termene n-a mai ieșit, iar schimbarea termenelor aproape n-a contat (Hyndman și Bisin, Psychological Science, 2026; am citit rezumatul).",
     tags: ["angajament", "precommitment", "ulise", "amanare", "benartzi"],
     related: ["intentii-implementare", "obicei", "aversiune-pierdere"],
   },

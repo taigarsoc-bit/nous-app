@@ -44,7 +44,7 @@ export const part2: Entry[] = [
     summary:
       "Oamenii evaluează schimbări față de un punct de referință, nu valoarea finală. Pierderile dor mai tare decât bucură câștigurile egale. Probabilitățile mici sunt umflate.",
     mechanism:
-      "Curba e concavă pe câștiguri, deci preferi sigurul, și convexă pe pierderi, deci riști ca să eviți o pierdere sigură. Pierderile cântăresc mai greu decât câștigurile egale. Nu există un coeficient universal 2. De aceea există și asigurări, și loterii.",
+      "Curba e concavă pe câștiguri, deci preferi sigurul, și convexă pe pierderi, deci riști ca să eviți o pierdere sigură. Pierderile cântăresc mai greu decât câștigurile egale. De câte ori mai greu diferă de la un studiu la altul: vezi „Aversiunea la pierdere”. De aceea există și asigurări, și loterii.",
     substrate:
       "Nu există un centru al prospectului. Referința e psihologică și se mută prin încadrare, fără să schimbi matematica. Striatul și prefrontalul medial poartă evaluarea relativă.",
     evidence:
@@ -91,23 +91,53 @@ export const part2: Entry[] = [
     title: "Aversiunea la pierdere",
     kicker: "Să pierzi cântărește mai mult decât să câștigi",
     summary:
-      "A renunța la ceva ce ai cântărește mai greu decât a nu obține același lucru. De aceea și o schimbare bună poate părea o amenințare.",
+      "A renunța la ceva ce ai cântărește mai greu decât a nu obține același lucru. De aceea și o schimbare bună poate părea o amenințare. De câte ori mai greu nu se știe sigur: o sinteză mare spune că de aproape două ori, alta, mai mică, de 1,3 ori. Asta nu înseamnă că un mesaj despre ce pierzi convinge mai bine: comparat cu unul despre ce câștigi, n-a ieșit mai convingător.",
     mechanism:
       "Probabil un lucru devine repede „al meu”. În experimentul cu căni, câteva minute de posesie au ajuns ca oamenii să ceară mult mai mult decât ar fi dat alții pe aceeași cană.",
     substrate:
       "S-au măsurat prețuri, nu creiere: cu cât ar vinde oamenii cana primită și cât ar da pe ea cei care nu o au. Separat, la doi oameni cu amigdala distrusă, ferirea de pierdere la pariuri a scăzut mult (De Martino, Camerer și Adolphs, PNAS, 2010; am citit rezumatul).",
     evidence:
-      "Kahneman, Knetsch și Thaler, 1990, experimentul 5: 59 de oameni, 29 de cumpărători și 30 de vânzători. Mediana de vânzare a cănii a fost 5,75 dolari, mediana de cumpărare 2,25. Mediile: 5,78 și 2,21. S-au făcut 6 schimburi din 14,5 așteptate.",
+      "Kahneman, Knetsch și Thaler, 1990, experimentul 5: 59 de oameni, 29 de cumpărători și 30 de vânzători. Mediana de vânzare a cănii a fost 5,75 dolari, mediana de cumpărare 2,25. Mediile: 5,78 și 2,21. S-au făcut 6 schimburi din 14,5 așteptate. De câte ori cântărește o pierdere cât un câștig la fel de mare: Brown și colegii, Journal of Economic Literature, 2024, citit pe secțiuni în varianta autorilor, au adunat 607 estimări din 150 de articole. Media e 1,96, cu interval de la 1,82 la 2,10, dar jumătate dintre estimări sunt sub 1,69. Walasek și colegii, Journal of Economic Psychology, 2024 (am citit rezumatul), doar pe alegeri între pariuri și cu date puține și slabe, cum spun ei: 1,31, de la 1,10 la 1,53. La sume mici poate lipsi: în cinci studii cu 2.001 oameni, la sume mici nu s-a văzut, la 40 de dolari abia s-a văzut, iar la 100 a fost mai clară (Zeif și Yechiam, Judgment and Decision Making, 2022; am citit rezumatul). În mesaje n-a ajutat: O’Keefe și Jensen, Communication Yearbook, 2006, citit pe secțiuni, 165 de comparații cu 50.780 de oameni. Mesajele despre ce pierzi n-au convins mai bine decât cele despre ce câștigi, r = 0,016 în favoarea câștigului, diferență nesigură. La sfaturi despre prevenirea bolilor, cele despre câștig au mers chiar mai bine.",
     signature: "Găsești motive să păstrezi lucrul abia după ce l-ai ținut în mână.",
     recognize:
       "Dacă singurul motiv să continui e că ai băgat deja bani sau timp, întreabă-te ce ai alege dacă ai începe azi.",
     design:
-      "Lasă o ieșire ușoară, cu retur simplu și spus din timp. Cine știe că poate da înapoi se teme, probabil, mai puțin să încerce.",
+      "Spune ce câștigă omul sau ce pierde, după care e mai adevărat și mai ușor de înțeles. Dacă vrei să știi care merge la tine, le probezi pe amândouă în aceleași zile. Lasă o ieșire ușoară, cu retur simplu și spus din timp. Cine știe că poate da înapoi se teme, probabil, mai puțin să încerce.",
     refuse: "Nu spune „e deja al tău” despre ceva ce omul nu are, ca să-l doară renunțarea.",
     limits:
-      "Uneori refuzul de risc e precauție, nu o greșeală de judecată. Ruina reală nu e o cană. Abonamentele plătite degeaba au și altă explicație: uitarea și efortul de a opri. Vezi „Fricțiunea”.",
+      "Experimentul cu căni e mic, cu obiecte de câțiva dolari. Mărimea diferă mult de la un studiu la altul, iar la sume mici ferirea de pierdere poate lipsi. Uneori refuzul de risc e precauție, nu o greșeală de judecată: ruina reală nu e o cană. Abonamentele plătite degeaba au și altă explicație: uitarea și efortul de a opri. Vezi „Fricțiunea”.",
     tags: ["pierdere", "endowment", "dotare", "status quo", "thaler", "cana"],
-    related: ["prospect", "angajament-prealabil", "scarcitate", "frictiune"],
+    related: [
+      "prospect",
+      "angajament-prealabil",
+      "scarcitate",
+      "frictiune",
+      "incadrare",
+      "pus-deoparte",
+    ],
+    protocols: [
+      {
+        cite: "Kahneman, Knetsch & Thaler, J. Political Economy, 1990",
+        n: "experimentul 5: 29 de cumpărători și 30 de vânzători",
+        result:
+          "Mediana de vânzare a cănii a fost 5,75 dolari, mediana de cumpărare 2,25. Mediile: 5,78 și 2,21. S-au făcut 6 schimburi, nu cele 14,5 așteptate.",
+        status: "ține",
+      },
+      {
+        cite: "Brown, Imai, Vieider & Camerer, JEL, 2024",
+        n: "607 estimări din 150 de articole",
+        result:
+          "În medie, pierderea cântărește de 1,96 ori cât un câștig la fel de mare, interval 1,82–2,10. Jumătate dintre estimări sunt sub 1,69. O sinteză mai mică, doar pe pariuri, dă 1,31.",
+        status: "ține",
+      },
+      {
+        cite: "O’Keefe & Jensen, Communication Yearbook, 2006",
+        n: "165 de comparații, 50.780 de oameni",
+        result:
+          "Mesajul despre ce pierzi n-a convins mai bine decât cel despre ce câștigi: r = 0,016 în favoarea câștigului, diferență nesigură. Nicio grupă de studii n-a dat câștig mesajelor despre pierdere.",
+        status: "mort",
+      },
+    ],
   },
   {
     id: "ancorare",
