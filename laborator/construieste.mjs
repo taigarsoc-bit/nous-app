@@ -11,6 +11,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { rolldown } from "rolldown";
+import { citeste, deFolosit, locuri } from "../unelte/invatat.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const at = (...parts) => path.join(root, ...parts);
@@ -87,7 +88,14 @@ export const atlasJson = (entries) =>
   `[\n${entries.map((entry) => JSON.stringify(entry)).join(",\n")}\n]\n`;
 
 // ---------- pagina, din bucăți ----------
-const piece = (name) => fs.readFileSync(at("laborator/pagina", name), "utf8");
+// Un nume cu @ în față e un fișier din afara paginii, folosit și de uneltele din repo; în pagină intră fără „export”.
+const piece = (name) =>
+  name.startsWith("@")
+    ? fs.readFileSync(at(name.slice(1)), "utf8").replace(/^export /gm, "")
+    : fs.readFileSync(at("laborator/pagina", name), "utf8");
+// Bucățile de formular ale fiecărui segment stau în dosarul lui: <!-- bucata: reclame/formular.html -->
+const withPieces = (html) =>
+  html.replace(/^[ \t]*<!-- bucata: (\S+) -->\n/gm, (_, name) => piece(name));
 export const pieces = () => JSON.parse(piece("ordine.json")).js;
 export const pageScript = () =>
   pieces()
@@ -97,7 +105,7 @@ export const pageScript = () =>
 export const pageSource = () =>
   `${piece("comun/cap.html")}<style>
 ${piece("comun/stil.css")}</style>
-${piece("comun/corp.html")}<script>
+${withPieces(piece("comun/corp.html"))}<script>
 {
 ${pageScript()}}
 </script>
@@ -140,17 +148,39 @@ ${table(clip)}
 ${table(film)}`;
 }
 
+// Ce au învățat amândoi, pe scurt, ca filtrul din pagină să țină cont: o învățătură pe rând.
+export function lessonsJson() {
+  const date = citeste();
+  const lines = deFolosit(date, null).map((nota) => {
+    const { titlu, tema, sens, la, cand, stare, dovada } = nota;
+    return JSON.stringify({
+      titlu,
+      tema,
+      sens,
+      la,
+      unde: locuri(nota, date.segmente),
+      cand: cand || undefined,
+      stare,
+      dovada,
+    });
+  });
+  return `[\n${lines.join(",\n")}\n]\n`;
+}
+
 // Ce stă în Git trebuie să fie la zi; restul doar se reface.
 export const TRACKED = ["laborator/REGULI.md"];
 
 export async function outputs() {
   const page = pageSource();
   const atlas = atlasJson(await atlasFromApp());
+  const lessons = lessonsJson();
   return {
     "public/laborator/index.html": standalone(page),
     "public/laborator/nous_atlas.json": atlas,
+    "public/laborator/invatat.json": lessons,
     "laborator/gata/index.html": page,
     "laborator/gata/nous_atlas.json": atlas,
+    "laborator/gata/invatat.json": lessons,
     "laborator/gata/verificare.py": fs.readFileSync(at("laborator/verificare.py"), "utf8"),
     "laborator/REGULI.md": rulesDoc(),
   };

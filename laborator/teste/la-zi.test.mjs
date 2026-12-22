@@ -43,7 +43,12 @@ describe("pagina și fișierele făcute din ea", () => {
       .readdirSync(dir, { recursive: true })
       .map((name) => name.split(path.sep).join("/"))
       .filter((name) => name.endsWith(".js"));
-    assert.deepEqual([...pieces()].sort(), files.sort());
+    assert.deepEqual(
+      pieces()
+        .filter((name) => !name.startsWith("@"))
+        .sort(),
+      files.sort(),
+    );
   });
   it("bucățile paginii nu se calcă: niciun nume lipsă, dublat sau rescris", () => {
     const messages = new Linter().verify(`{\n${pageScript()}}`, {

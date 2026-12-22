@@ -36,7 +36,7 @@ ${
 }
 PSIHOLOGIA, legi care s-ar potrivi dar lipsesc (statutul studiilor):
 ${miss.map((o) => `- ${o.e.title} [${stOf(o.e)[0]}]: ${o.x.cum}`).join("\n") || "- niciuna găsită"}
-${bad.length ? `PSIHOLOGIA, folosite într-un fel de evitat:\n${bad.map((o) => `- ${o.e.title}: ${o.x.cum}`).join("\n")}\n` : ""}SFATURILE:
+${bad.length ? `PSIHOLOGIA, folosite într-un fel de evitat:\n${bad.map((o) => `- ${o.e.title}: ${o.x.cum}`).join("\n")}\n` : ""}${invatatPrompt("clip")}SFATURILE:
 ${
   (A.advice || [])
     .filter(isObj)

@@ -237,13 +237,18 @@ function secLessons() {
   const L = Array.isArray(S.meta.lessons)
     ? S.meta.lessons.filter((x) => typeof x === "string")
     : [];
-  if (!L.length)
+  const inv = invatatHtml("clip");
+  if (!L.length && !inv)
     return '<p class="small">Încă nimic de spus. Laboratorul învață după ce vin cifrele reale ale clipurilor analizate aici (la 48 de ore și la 7 zile după postare); verificarea rulează singură, în fiecare zi.</p>';
-  return `<ul class="lessons">${L.slice(0, 5)
-    .map((t) => `<li>${esc(t)}</li>`)
-    .join(
-      "",
-    )}</ul><p class="small"><a href="#auto">Tot ce a învățat și ce a schimbat singur</a></p>`;
+  return `${
+    L.length
+      ? `<ul class="lessons">${L.slice(0, 5)
+          .map((t) => `<li>${esc(t)}</li>`)
+          .join(
+            "",
+          )}</ul><p class="small"><a href="#auto">Tot ce a învățat și ce a schimbat singur</a></p>`
+      : ""
+  }${inv}`;
 }
 function secFrames(doc, live) {
   if (S.liveDoc === doc && S.liveFrames?.length)

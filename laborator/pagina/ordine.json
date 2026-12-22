@@ -1,10 +1,12 @@
 {
   "js": [
     "comun/baza.js",
+    "@unelte/cifre.mjs",
     "clipuri/text.js",
     "clipuri/rescriere.js",
     "clipuri/date.js",
     "comun/atlas.js",
+    "comun/invatat.js",
     "comun/spectatori.js",
     "comun/pornire.js",
     "clipuri/istoric.js",

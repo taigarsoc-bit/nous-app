@@ -149,28 +149,24 @@ async function bootIfEmpty() {
         },
       ]),
     );
-    await S.db
-      .doc("weights/w1")
-      .set({
-        title: "Ponderile de început",
-        label: "Ponderile de început",
-        date: today,
-        basedOn: "laborator pornit fără date",
-        panelTrusted: false,
-        panelNote: "Panelul nu e calibrat încă.",
-        items,
-      });
+    await S.db.doc("weights/w1").set({
+      title: "Ponderile de început",
+      label: "Ponderile de început",
+      date: today,
+      basedOn: "laborator pornit fără date",
+      panelTrusted: false,
+      panelNote: "Panelul nu e calibrat încă.",
+      items,
+    });
     if (S.metaSnap.exists) await S.db.doc("meta/current").update({ weights: "w1" });
     else await S.db.doc("meta/current").set({ weights: "w1", autoApply: false });
-    await S.db
-      .doc("changelog/c" + today.replace(/-/g, "") + "-w1")
-      .set({
-        at: today,
-        by: "pornire",
-        label: "W1",
-        evidence: "nicio dată încă",
-        what: "Ponderile de pornire, create de laborator: niciun filtru nu intră în scor până nu au dovadă din clipurile cu cifre.",
-      });
+    await S.db.doc("changelog/c" + today.replace(/-/g, "") + "-w1").set({
+      at: today,
+      by: "pornire",
+      label: "W1",
+      evidence: "nicio dată încă",
+      what: "Ponderile de pornire, create de laborator: niciun filtru nu intră în scor până nu au dovadă din clipurile cu cifre.",
+    });
   } catch (err) {
     S.booting = false;
   }

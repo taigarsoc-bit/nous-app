@@ -479,17 +479,15 @@ async function writeVersion(w, items, rules, panelTrusted, title, log) {
     by: log.by,
   });
   await S.db.doc("weights/" + nid).set(body);
-  await S.db
-    .doc("changelog/c" + today().replace(/-/g, "") + "-" + nid)
-    .set({
-      at: today(),
-      label: nid.toUpperCase(),
-      version: nid,
-      before: w.id,
-      auto: false,
-      n_clips: filterStats()._n,
-      ...log,
-    });
+  await S.db.doc("changelog/c" + today().replace(/-/g, "") + "-" + nid).set({
+    at: today(),
+    label: nid.toUpperCase(),
+    version: nid,
+    before: w.id,
+    auto: false,
+    n_clips: filterStats()._n,
+    ...log,
+  });
   await S.db.doc("meta/current").update({ weights: nid });
   return nid;
 }

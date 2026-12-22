@@ -77,7 +77,8 @@ export function citeste(base = root) {
 }
 
 const toateLocurile = (segmente) => Object.values(segmente).flatMap((item) => item.unde);
-const locuri = (nota, segmente) => {
+// Unde e valabilă o învățătură: ce scrie în „unde”, iar dacă nu scrie nimic, tot segmentul ei.
+export const locuri = (nota, segmente) => {
   const scrise = lista(nota.unde);
   if (scrise.length) return scrise;
   return segmente[nota.segment]?.unde ?? toateLocurile(segmente);
@@ -373,6 +374,7 @@ export function verifica(
 }
 
 // Ce trebuie să știe un agent înainte să lucreze: regulile întâi, apoi semnele.
+// Fără segment, le dă pe toate.
 export function deFolosit({ invataturi, segmente }, segment) {
   const locul = segment ? (segmente[segment]?.unde ?? []) : toateLocurile(segmente);
   return invataturi

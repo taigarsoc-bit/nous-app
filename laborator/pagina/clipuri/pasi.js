@@ -485,7 +485,7 @@ PSIHOLOGIA, legi care s-ar potrivi dar lipsesc (statutul studiilor din atlas):
 ${miss.map((o) => `- ${o.e.title} [${stT(o.e)}]: ${o.x.cum}`).join("\n") || "- niciuna găsită"}
 ${bad.length ? `PSIHOLOGIA, legi folosite într-un fel pe care atlasul îl refuză:\n${bad.map((o) => `- ${o.e.title}: ${o.x.cum}`).join("\n")}\n` : ""}SEMNE DIN CLIPURILE AUTORULUI (${A.evid?.n || 0} clipuri cu cifre la 7 zile, din care ${sameKindRows(ctx.kind)} de același fel cu acesta):
 ${(ctx.evLines || []).join("\n") || "- niciunul"}
-${Array.isArray(S.meta.lessons) && S.meta.lessons.length ? `CE A ÎNVĂȚAT LABORATORUL DIN CIFRELE AUTORULUI:\n${S.meta.lessons.map((l) => "- " + l).join("\n")}\n` : ""}${loop.length ? `CE A HOTĂRÂT AUTORUL SĂ ÎNCERCE LA ACEST FEL DE CLIP: ${loop.join(" | ")}\n` : ""}Notă: nicio unealtă nu ghicește bine vizualizările; nicio lege luată singură nu garantează nimic.
+${Array.isArray(S.meta.lessons) && S.meta.lessons.length ? `CE A ÎNVĂȚAT LABORATORUL DIN CIFRELE AUTORULUI:\n${S.meta.lessons.map((l) => "- " + l).join("\n")}\n` : ""}${loop.length ? `CE A HOTĂRÂT AUTORUL SĂ ÎNCERCE LA ACEST FEL DE CLIP: ${loop.join(" | ")}\n` : ""}${invatatPrompt("clip")}Notă: nicio unealtă nu ghicește bine vizualizările; nicio lege luată singură nu garantează nimic.
 Răspunde DOAR cu JSON: {"advice":[{"rank":1,"what":"ce e de schimbat, scurt","evidence":"eticheta dovezii (regulă de platformă / studiu care ține: <titlul legii> / semn din clipurile tale, n clipuri / practică, fără dovadă)","sentence":3,"second":null,"original":"propoziția de acum sau null","rewrite":"propoziția rescrisă sau null","why":"de ce, o propoziție"}]}`;
 }
 
