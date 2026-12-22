@@ -1026,7 +1026,7 @@ legislatie.just.ro sau întreabă un avocat.
 - **Dovada:** studiu
 - **De ce contează:** Din puțini oameni iese ușor un procent mare, din noroc.
 - **Cum repari:** Scrie lângă procent numărul: „din 212 cliente, 187 au comandat din nou”. Dacă au fost puțini, spune-o.
-- **De unde:** Kohavi și colab., Econ Journal Watch, 2026 (peste 7 milioane de oameni): un buton de pe un site, care la primul test, cu 919 vizite, adusese +55% clicuri, refăcut la scară mare a adus vreo 0,2%, poate zero. La „9 din 10 cliente” mutarea e a noastră.
+- **De unde:** Kohavi și colab., Econ Journal Watch, 2026 (peste 7 milioane de oameni): un buton de pe un site, care la primul test, cu 919 vizite, adusese +55% clicuri, refăcut la scară mare a adus vreo 0,2%, poate zero. Că la „9 din 10 cliente” e la fel e părerea noastră.
 - **Din atlas:** `lege:blestemul-castigatorului`
 
 ### r64. Codul de reducere are condițiile lângă el
@@ -1149,6 +1149,6 @@ legislatie.just.ro sau întreabă un avocat.
 - **Cum se verifică:** numărată de calculator
 - **Dovada:** practică
 - **De ce contează:** Google arată cel mult trei titluri odată. Unul care merge la orice ocupă locul unuia care spune ce vinzi.
-- **Cum repari:** Păstrează un singur îndemn. În locul celorlalte pune câte un fapt: mărimea, prețul, ziua în care ajunge.
+- **Cum repari:** În locul fiecăruia pune un fapt: mărimea, prețul, ziua în care ajunge. Un singur îndemn ajunge.
 - **De unde:** Aubin Le Quéré și Matias, Scientific Reports, 2025 (8.977 de teste pe un site de articole): titlurile prea vagi au strâns mai puține clicuri. Schlangenotto și Kundisch, ECIS, 2016 (citit rezumatul): la reclame din căutări, îndemnul n-a îmbunătățit neapărat reclama. Pragul, cel mult două titluri doar cu îndemn, e al nostru.
 - **Din atlas:** `lege:titluri-vagi`, `lege:cernerea-clicurilor`

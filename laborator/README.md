@@ -76,8 +76,8 @@ sunt de la clienți adevărați”).
 
 1. Numără regulile care ies din text și din prețuri: de exemplu dacă reducerea scrisă iese la socoteală față de cel mai mic
    preț din ultimele 30 de zile.
-2. Claude se uită la imagine, citește textul de pe ea și răspunde la restul regulilor. Un răspuns fără un citat care chiar
-   e în material nu se socotește: regula rămâne „neverificată”.
+2. Claude se uită la imagine, citește textul de pe ea și răspunde la restul regulilor. Ce s-a lămurit din numărătoare nu i se
+   mai cere. Un răspuns fără un citat care chiar e în material nu se socotește: regula rămâne „neverificată”.
 3. Dacă pică o regulă de lege sau de platformă, scrie întâi „Nu o publica așa”, cu ce e de reparat.
 4. Trece materialul prin legile din atlas și scoate lista promisiunilor, cu dovada de care are nevoie fiecare.
 5. Dă sfaturi în ordinea dovezii și scrie o variantă nouă și încă două. Pagina respinge orice variantă care aduce cifre,
@@ -140,6 +140,10 @@ node laborator/teste/pagina.mjs "reclamă"   # doar cazurile cu numele ăsta
 
 Bucățile paginii se lipesc într-un singur script, deci se văd una pe alta: un nume nu poate fi folosit de două ori. Un
 test găsește numele lipsă sau dublate și spune în ce bucată sunt.
+
+O regulă nouă spune din ce lege din atlas vine (`legi`) și are texte care trec și texte care pică. Textele cinstite care i-ar
+semăna intră în `teste/texte-cinstite.mjs`, pe care nicio regulă numărată din legi nu are voie să le certe: o alarmă falsă
+strică mai mult decât o greșeală scăpată.
 
 ## Unde merge
 

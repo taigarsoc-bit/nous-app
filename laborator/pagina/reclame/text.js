@@ -1031,7 +1031,7 @@ const R_META = {
     by: "numarat",
     ev: "studiu",
     legi: ["blestemul-castigatorului"],
-    src: "Kohavi și colab., Econ Journal Watch, 2026 (peste 7 milioane de oameni): un buton de pe un site, care la primul test, cu 919 vizite, adusese +55% clicuri, refăcut la scară mare a adus vreo 0,2%, poate zero. La „9 din 10 cliente” mutarea e a noastră.",
+    src: "Kohavi și colab., Econ Journal Watch, 2026 (peste 7 milioane de oameni): un buton de pe un site, care la primul test, cu 919 vizite, adusese +55% clicuri, refăcut la scară mare a adus vreo 0,2%, poate zero. Că la „9 din 10 cliente” e la fel e părerea noastră.",
     fix: "Scrie lângă procent numărul: „din 212 cliente, 187 au comandat din nou”. Dacă au fost puțini, spune-o.",
     why: "Din puțini oameni iese ușor un procent mare, din noroc.",
   },
@@ -1176,7 +1176,7 @@ const R_META = {
     ev: "practică",
     legi: ["titluri-vagi", "cernerea-clicurilor"],
     src: "Aubin Le Quéré și Matias, Scientific Reports, 2025 (8.977 de teste pe un site de articole): titlurile prea vagi au strâns mai puține clicuri. Schlangenotto și Kundisch, ECIS, 2016 (citit rezumatul): la reclame din căutări, îndemnul n-a îmbunătățit neapărat reclama. Pragul, cel mult două titluri doar cu îndemn, e al nostru.",
-    fix: "Păstrează un singur îndemn. În locul celorlalte pune câte un fapt: mărimea, prețul, ziua în care ajunge.",
+    fix: "În locul fiecăruia pune un fapt: mărimea, prețul, ziua în care ajunge. Un singur îndemn ajunge.",
     why: "Google arată cel mult trei titluri odată. Unul care merge la orice ocupă locul unuia care spune ce vinzi.",
   },
 };

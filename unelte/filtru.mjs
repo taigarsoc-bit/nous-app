@@ -213,7 +213,7 @@ const OBISNUIT = {
 export function arata(r, log = console.log) {
   const spune = SPUNE[r.fel] ?? OBISNUIT;
   const rand = (rule) =>
-    `  ${rule.id}. ${rule.name}: ${rule.detail}\n      cum repari: ${rule.fix ?? "—"}\n      de ce: ${rule.why}\n      dovada: ${rule.ev}. ${rule.src}${rule.link ? `\n      citit la ${rule.citit}: ${rule.link}` : ""}${rule.legi ? `\n      în atlas: npm run legi -- ${rule.legi.join(" ")}` : ""}`;
+    `  ${rule.id}. ${rule.name}: ${rule.detail}${rule.fix ? `\n      cum repari: ${rule.fix}` : ""}\n      de ce: ${rule.why}\n      dovada: ${rule.ev}. ${rule.src}${rule.link ? `\n      citit la ${rule.citit}: ${rule.link}` : ""}${rule.legi ? `\n      în atlas: npm run legi -- ${rule.legi.join(" ")}` : ""}`;
   log(`NUMĂRAT DIN TEXT: ${r.trec} din ${r.din} reguli trec`);
   if (r.randuri.length) {
     log("\nTITLURILE ȘI DESCRIERILE, CU SEMNELE NUMĂRATE:");
