@@ -125,7 +125,8 @@ export function filtreaza(fel, text, o = {}, imagine = null) {
     const regula = (id) => page.rMeta(id, fel);
     // Un mesaj sau un discurs n-are nevoie de imagine: regulile ei apar doar când există una, cu --imagine.
     const faraImagine = fel === ALTCEVA && !imagine;
-    const numarate = new Set(check.res.map((rule) => rule.id));
+    // Ce așteaptă doar un „da” de la om nu e lămurit: îl judeci și tu.
+    const numarate = new Set(check.res.filter((rule) => !rule.asks).map((rule) => rule.id));
     const care = page
       .R_FOR(fel)
       .filter((id) => page.R_JUDGE.includes(id) && !(faraImagine && page.R_META[id].img))

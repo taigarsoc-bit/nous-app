@@ -74,9 +74,16 @@ function adBlock(ctx) {
   ]
     .filter(([, v]) => String(v ?? "").trim())
     .map(([k, v]) => `${k}: ${adData(v)}`);
+  /* La „altceva”, ce n-a confirmat autorul se spune doar dacă e vorba de așa ceva în text: la un discurs, „n-a confirmat
+     prețul tăiat” l-ar pune pe Claude să caute un preț. */
+  const asked = (k) =>
+    !isAny(doc.kind) ||
+    (doc.pics && k !== "iesire") ||
+    k === "dovezi" ||
+    ctx.chk.res.some((r) => R_TICK[k].includes(r.id) && !r.na);
   const said = (yes) =>
     rTicks(doc.kind)
-      .filter((k) => !!C[k] === yes && adFits(ctx, k))
+      .filter((k) => !!C[k] === yes && (yes || asked(k)))
       .map((k) => `„${rConfirm(k, doc.kind)}”`)
       .join("; ");
   const onImage = (Array.isArray(L.texts) ? L.texts : []).map((x) => `„${adData(x.t)}”`);
@@ -122,11 +129,6 @@ const adAsk = (ctx, pics) => {
     (k) => R_META[k].by === "judecat" && (pics || !R_META[k].img) && !sure.has(k),
   );
 };
-/* la „altceva”, o confirmare despre oamenii din poză sau despre lista de e-mail are rost doar când materialul are așa ceva */
-const adFits = (ctx, k) =>
-  k === "oameni"
-    ? !isAny(ctx.doc.kind) || !!ctx.doc.pics
-    : k !== "iesire" || (ctx.chk?.res || []).some((r) => r.id === "r68" && !r.na);
 /* pe reclame, postări și la „altceva” se măsoară textul de pe imagine; la o pagină sau la „altceva” fără text lipit, textul
    se citește din capturi */
 const adWantsTexts = (doc, pics) => pics > 0 && (R_IMG.includes(doc.kind) || isAny(doc.kind));

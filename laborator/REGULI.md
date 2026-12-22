@@ -452,7 +452,7 @@ legislatie.just.ro sau întreabă un avocat.
   - **De ce contează:** Omul merge mai departe când vede că îl privește pe el.
   - **Cum repari:** Scrie într-o propoziție ce primește sau ce află omul: cât, când, ce se schimbă pentru el.
   - **De unde:** Bhargava și Manoli, American Economic Review, 2015 (35.050 de scrisori trimise de fiscul din SUA): când suma pe care o puteau primi era scrisă în titlu, au răspuns 31 din 100, față de 23. E un test pe scrisori, nu pe orice fel de material.
-  - **Întrebarea pusă lui Claude:** Citează propoziția care spune de ce îl privește pe om: ce primește, ce află, ce se schimbă pentru el, cât sau când. Vorbe mari ca „deosebit” sau „o experiență unică” nu ajung. DA dacă există cel puțin una. NA la un nume sau la ceva făcut doar ca să fie privit.
+  - **Întrebarea pusă lui Claude:** Citează propoziția care spune de ce îl privește pe om: ce primește, ce află, ce se schimbă pentru el, cât sau când. Vorbe mari ca „deosebit” sau „o experiență unică” nu ajung. DA dacă există cel puțin una. NA la un nume, la o urare sau la ceva făcut doar ca să fie privit.
 
 ### r12. Fapte, nu laude
 
@@ -599,14 +599,14 @@ legislatie.just.ro sau întreabă un avocat.
 - **Poate opri publicarea.**
 - **Întrebarea pusă lui Claude:** Dacă apare „gratuit”, „gratis”, „cadou”, „bonus” sau „0 lei”: ce mai plătește ori dă omul ca să-l primească (transport, comandă minimă, abonament, date personale)? DA dacă răspunsul e „nimic” sau dacă totul e scris în aceeași frază ori alături. NA dacă nu apare niciun astfel de cuvânt.
 
-### r25. Rata stă lângă suma întreagă
+### r25. Rata și creditul spun tot
 
 - **La:** orice material, în afară de: poza unui produs
 - **Cum se verifică:** numărată de calculator
 - **Dovada:** lege
 - **De ce contează:** „49 de lei pe lună” sună mic până afli de câte luni.
 - **Cum repari:** Scrie lângă rată câte rate sunt, suma întreagă și cât costă creditul.
-- **De unde:** Directiva (UE) 2023/2225, art. 8, aplicată din 20 noiembrie 2026: reclama la credit care dă cifre arată și costul, durata și suma totală. La ratele fără cost, date direct de magazin, legea poate cere mai puțin. Shin și colab., Frontiers in Psychology, 2020: oamenii se uită la rata lunară și scapă din vedere restul. ([pagina citită la 2026-12-22](https://publications.europa.eu/resource/celex/32023L2225))
+- **De unde:** Directiva (UE) 2023/2225, art. 8, aplicată din 20 noiembrie 2026: reclama la un credit are și avertismentul „Atenție! Banii împrumutați costă bani”, ori unul la fel, iar cea care dă cifre despre cost arată și dobânda, durata și suma totală. La ratele fără cost, date direct de magazin, legea poate cere mai puțin. Shin și colab., Frontiers in Psychology, 2020: oamenii se uită la rata lunară și scapă din vedere restul. ([pagina citită la 2026-12-22](https://publications.europa.eu/resource/celex/32023L2225))
 - **Poate opri publicarea.**
 
 ### r26. Abonamentul spune cât, cât de des și cum se oprește
@@ -801,9 +801,9 @@ legislatie.just.ro sau întreabă un avocat.
 - **Altfel la „reclamă în căutarea Google”:**
   - **Se numește:** Produsul are voie în reclamele Google
   - **De ce contează:** O categorie interzisă îți poate opri contul, orice ai scrie în titluri.
-  - **Cum repari:** Caută întâi categoria ta în regulile Google Ads. La alcool, medicamente și jocuri de noroc, citește ce condiții sunt.
-  - **De unde:** Regulile Google Ads, citite la 22 decembrie 2026: nu primesc tutun, țigări electronice, arme, explozibili și droguri. Medicamentele cu rețetă cer aprobare și depind de țară. Alcoolul are voie în România, cu condiții, iar jocurile de noroc, doar cu licență. Lista nu e completă. ([pagina citită la 2026-12-22](https://support.google.com/adspolicy/answer/6014299?hl=en))
-  - **Întrebarea pusă lui Claude:** Ce fel de produs sau serviciu e? NU dacă e tutun, nicotină, țigară electronică, armă, muniție, exploziv, drog sau medicament cu rețetă. Dacă e alcool, supliment, produs de slăbit, medicament fără rețetă, joc de noroc sau produs pentru adulți, răspunde DA și spune la „de_ce” că Google are condiții pentru el. DA pentru restul.
+  - **Cum repari:** Caută întâi categoria ta în regulile Google Ads. La alcool, medicamente, credite și jocuri de noroc, citește ce condiții sunt.
+  - **De unde:** Regulile Google Ads, citite la 22 decembrie 2026: nu primesc tutun, țigări electronice, arme, artificii, explozibili, droguri, marfă contrafăcută și acte false. Medicamentele cu rețetă cer aprobare și depind de țară. Alcoolul are voie în România, cu condiții. Jocurile de noroc cer licență și aprobarea lui Google. Un credit se dă pe cel puțin 61 de zile, iar pagina lui arată termenele, dobânda cea mai mare și un exemplu de cost. Lista nu e completă. ([pagina citită la 2026-12-22](https://support.google.com/adspolicy/answer/6008942?hl=en))
+  - **Întrebarea pusă lui Claude:** Ce fel de produs sau serviciu e? NU dacă e tutun, nicotină, țigară electronică, armă, muniție, artificii, exploziv, drog, medicament cu rețetă, marfă contrafăcută, act fals sau lucrare școlară făcută pentru altcineva. Dacă e alcool, supliment, produs de slăbit, medicament fără rețetă, joc de noroc, credit, investiție sau produs pentru adulți, răspunde DA și spune la „de_ce” că Google are condiții pentru el. DA pentru restul.
 
 ### r42. Scris normal, fără strigăte
 
@@ -943,7 +943,7 @@ legislatie.just.ro sau întreabă un avocat.
 - **Dovada:** regulă de platformă
 - **De ce contează:** Google respinge rândul, iar reclama poate sta pe loc până îl schimbi.
 - **Cum repari:** Scrie ca într-o propoziție obișnuită. Telefonul îl pui în Google la „elemente de apel”, nu în text.
-- **De unde:** Google Ads, „Editorial”: fără cuvinte întregi cu majuscule, semne repetate („flowers!!”), emoji, simboluri în loc de litere, număr de telefon, text tăiat sau „click aici”. „Clickbait ads”: fără „n-o să-ți vină să crezi”. Un cod de reducere, o prescurtare sau o marcă pot rămâne cu majuscule. ([pagina citită la 2026-12-22](https://support.google.com/adspolicy/answer/6021546?hl=en))
+- **De unde:** Google Ads, „Editorial”: fără cuvinte cu majuscule („FLOWERS”), semne repetate („flowers!!”), emoji, simboluri în loc de litere, spații lipsă sau în plus („Sale,buy flowers”), cuvinte repetate fără rost, număr de telefon, text tăiat sau „click aici”. „Clickbait ads”: fără „n-o să-ți vină să crezi”. Un cod de reducere, o prescurtare sau o marcă pot rămâne cu majuscule. ([pagina citită la 2026-12-22](https://support.google.com/adspolicy/answer/6021546?hl=en))
 - **Poate opri publicarea.**
 
 ### r56. Pagina pe care o deschide spune același lucru

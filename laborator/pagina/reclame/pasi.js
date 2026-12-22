@@ -71,9 +71,14 @@ function adUnread(id, doc) {
   }
   return "Claude n-a răspuns încă la ea";
 }
+const adBacked = (kind) =>
+  `ai confirmat că ai dovada pentru tot ce ${isAny(kind) ? "spui ca sigur" : "promiți"}; ține-o la îndemână`;
 /* verdictul lui Claude, cu dovada lui, spus ca la regulile numărate */
 function adJudged(id, doc, claims) {
   const v = doc.analysis?.look?.verdicts?.[id];
+  /* bifa omului ajunge și până răspunde Claude */
+  if (!isObj(v) && id === "r27" && doc.confirm?.dovezi)
+    return { ok: true, detail: adBacked(doc.kind) };
   if (!isObj(v)) {
     const found =
       id === "r27" && claims.length
@@ -88,10 +93,7 @@ function adJudged(id, doc, claims) {
   if (v.r !== "DA" && v.r !== "NU")
     return { ok: false, un: true, detail: v.w || "nu se poate ști din ce ai pus" };
   if (id === "r27" && v.r === "NU" && doc.confirm?.dovezi)
-    return {
-      ok: true,
-      detail: `ai confirmat că ai dovada pentru tot ce ${isAny(doc.kind) ? "spui ca sigur" : "promiți"}; ține-o la îndemână`,
-    };
+    return { ok: true, detail: adBacked(doc.kind) };
   const from = v.q ? (v.pic ? `în imagine, ${v.q}` : `„${v.q}”`) : "";
   return { ok: v.r === "DA", detail: [from, v.w].filter(Boolean).join(": ") };
 }
@@ -102,18 +104,19 @@ function adRules(doc) {
   const C = checkAd(adInput(doc), adTexts(doc)),
     counted = new Map(C.res.map((r) => [r.id, r]));
   return R_FOR(doc.kind).map((id) => {
-    /* la câteva reguli judecate, pagina prinde singură greșelile sigure (două titluri scrise la fel): acelea nu mai așteaptă
-       părerea lui Claude */
-    const sure = R_META[id].by === "judecat" && counted.get(id);
+    /* La câteva reguli judecate, pagina prinde singură greșelile sigure (două titluri scrise la fel, „numai tu n-ai plătit”):
+       acelea nu mai așteaptă părerea lui Claude. O întrebare pentru om („arăți de unde știi?”) lasă în față ce a găsit rău
+       Claude. */
+    const judged = R_META[id].by === "judecat" && adJudged(id, doc, C.claims),
+      seen = judged && counted.get(id),
+      sure = seen && !(seen.asks && !judged.ok && !judged.un) && seen;
     /* un mesaj sau un discurs n-are nevoie de imagine: fără ea, regulile ei nu se aplică */
     const bare = isAny(doc.kind) && R_META[id].img && !doc.pics;
     const r = sure
       ? { ...sure, num: true }
       : bare
         ? { ok: true, na: true, detail: "nu se aplică: n-ai pus nicio imagine" }
-        : R_META[id].by === "judecat"
-          ? adJudged(id, doc, C.claims)
-          : counted.get(id) || { ok: false, un: true, detail: adUnread(id, doc) };
+        : judged || counted.get(id) || { ok: false, un: true, detail: adUnread(id, doc) };
     /* fără subsolul paginii nu e nimic de confirmat: pur și simplu nu s-a putut verifica */
     const asks = !r.ok && r.asks in R_CONFIRM ? r.asks : null,
       un = r.un || (!r.ok && r.asks && !asks);

@@ -67,7 +67,8 @@ const M_UNLESS =
   "daca nu (?:(?:ne|imi|ma|mai|il|o|le) )*(?:cumpar|comand|iei\\b|luati\\b|vindem|vand\\b)[a-z]*";
 const M_RUIN =
   "(?:inchid(?:em)? (?:magazin|atelier|firm|afacer|usa|usile|pravali|salon|restaurant|cafenea|brutari|definitiv|de tot)|falimen|imi pierd (?:slujba|serviciul|jobul|locul de munca)|ne pierdem (?:slujb|locurile de munca|afacerea|atelierul)|raman(?:em)? fara (?:serviciu|slujba|paine|bani)|ma da(?:u)? afara)";
-/* „închidem” singur e tot milă doar lipit de „dacă nu cumpărați”; cu un termen între ele poate fi vorba de o listă */
+/* R_SHAME prinde „dacă nu cumpărați, rămân fără serviciu”; aici stau celelalte feluri de a spune același lucru. „Închidem”
+   singur e tot milă doar lipit de „dacă nu cumpărați”; cu un termen între ele poate fi vorba de o listă. */
 const M_PITY = new RegExp(
   `\\b${M_UNLESS}[^.!?\\n]{0,80}\\b${M_RUIN}|\\b${M_RUIN}[^.!?\\n]{0,60}\\b${M_UNLESS}|\\binchidem,? ${M_UNLESS}|\\b${M_UNLESS},? inchidem(?=\\s*(?:[.!?…]|$))|\\b(?:cumpar|comand|luati)[a-z]*\\b[^!?\\n]{0,60}\\baltfel ${M_RUIN}`,
 );
@@ -108,11 +109,27 @@ const M_MANY =
   /\bnewsletter|\babonat|\bcampanie (?:sms|de e ?-?mail)|\b(?:e ?-?mail|mail|sms|mesaj|whatsapp|notificar)[a-z]*\b[^.\n]{0,50}\b(?:client(?:i|ii|ilor|ele|elor|e)\b|cumparator|lista\b|contacte)/;
 const M_ONE =
   /\b(?:une?i client[ae]?|unui client|un client|o clienta|clientului|clientei|raspuns)\b/;
+/* „De luni crește prețul la pâine” anunță, nu vinde. Un preț singur ajunge doar lângă o chemare: „vezi pe site”, „comandă”. */
+const M_NOTICE =
+  /\bpret[a-z]*\b[^.!?\n]{0,30}\b(?:creste|cresc|se schimba|se modifica)\b|\b(?:creste|crestem|cresc|scumpim|scumpesc|schimbam|modificam)\b[^.!?\n]{0,30}\bpret/;
+const M_CALLS =
+  /\b(?:comand|comenzi|cumpar|rezerv|programeaz|inscrie|profit|vezi|intra(?:ti)?\b|vino|veniti|suna|site|magazin|stoc|disponibil|colecti|noutat)/;
+const M_SENDS = /\bnewsletter|\bcampanie|\bofert|\bpromo/;
+/* despre o comandă sau o ofertă cerută chiar de om; cu o reducere lângă ea, e iar vânzare */
+const M_THEIRS =
+  /\bofert[a-z]* (?:pe care|cerut|trimis|solicitat)|\bcomanda (?:ta|dvs|dumneavoastra|voastra|nr)|\b(?:factur|colet|expediat|programarea)/;
+const M_CUT = /\b(?:reducer|discount|promoti)|\d ?%/;
+const mOffers = (T, what) =>
+  !M_NOTICE.test(T.fold) &&
+  (!M_THEIRS.test(T.fold) || M_CUT.test(T.fold)) &&
+  (A_SALE.test(T.fold) ||
+    M_SALE.test(T.fold) ||
+    (T.money.length > 0 && (M_SENDS.test(what) || M_CALLS.test(T.fold))));
 const M_EXIT =
   /\b(?:dezabon|renunt|anulez|(?:te|va) (?:poti|puteti) opri|opresti (?:mesaj|aceste|e ?-?mail)|(?:scrie|raspunde|trimite)(?:ti)? (?:cu )?[„"]?(?:stop|nu)\b|scoate(?:ti)?[ -]?ma|nu (?:mai )?(?:vrei|vreti|doresti|doriti|vrei sa mai)[^.\n]{0,40}(?:mesaj|e ?-?mail|vest|primest|scri)|nu (?:iti|va) (?:mai )?scri)/;
 function mExit(T) {
   const what = `${mWhat(T)} ${foldKeep(T.o.head)}`;
-  if (!M_MANY.test(what) || M_ONE.test(what) || !mSells(T)) return null;
+  if (!M_MANY.test(what) || M_ONE.test(what) || !mOffers(T, what)) return null;
   return M_EXIT.test(T.fold)
     ? { ok: true, detail: "scrie cum se oprește; trimite-l doar celor care au spus „da” dinainte" }
     : T.o.confirm?.iesire
@@ -261,9 +278,10 @@ const N_RULES = [
   ["r73", mUpset, "nu răspunde unei plângeri"],
   ["r74", mTiers, "nu sunt mai multe variante de ales"],
 ];
-function checkMore(T, applies, { rule, na, ask }) {
+/* ce a găsit deja checkAd (un premiu plătit la r24, o vină spusă pe față la r31) rămâne așa cum e */
+function checkMore(T, applies, { rule, na, ask, has }) {
   for (const [id, find, none] of N_RULES) {
-    const v = applies.includes(id) ? find(T) : undefined;
+    const v = applies.includes(id) && !has(id) ? find(T) : undefined;
     if (v === null) na(id, none);
     else if (v?.ask) ask(id, v.ask, v.detail);
     else if (v) rule(id, v.ok, v.detail, v.x);

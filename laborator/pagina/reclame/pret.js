@@ -219,9 +219,10 @@ const P_RENEWS =
   /\b(?:abonament|aplicati[aei]|platforma|program(?:ul)? de|software|cont(?:ul)?\b|acces(?:ul)?\b|sala\b|curs(?:ul|uri)?\b|gazduire|hosting)/;
 const P_AFTER =
   /\b(?:apoi|dupa (?:aceea|care|proba|cele|primele)|fara card|nu (?:platesti|platiti|te costa|va costa|trebuie sa platesti)|se opreste singur|nu se prelungeste|ramane gratuit)/;
-/* „transport gratuit peste 150 de lei”: pragul de la care nu se mai plătește livrarea */
+/* „transport gratuit peste 150 de lei”: pragul de la care nu se mai plătește livrarea. Între cele două stau doar vorbe de
+   legătură: „redusă de la 1.099 lei, livrare gratuită” e un preț tăiat, nu un prag. */
 const P_OVER =
-  /\b(?:gratuit|gratis)[a-z]*[^.!?\n]{0,30}?\b(?:peste|de la|minim(?:um)?) (\d[\d.,]*)|\b(?:peste|de la|minim(?:um)?) (\d[\d.,]*) (?:de )?(?:lei|ron)[^.!?\n]{0,30}\b(?:gratuit|gratis)/;
+  /\b(?:gratuit|gratis)[a-z]*[\s,:(–-]+(?:(?:la|pentru|doar|numai|in|tara|orice|toate|comanda|comenzi|comenzile|cumparaturi|cumparaturile|care|mai|de|o|suma|valoarea) ){0,6}?(?:peste|de la|minim(?:um)?|cel putin|mari de|trec de) (\d[\d.,]*)|\b(?:peste|minim(?:um)?|cel putin|(?:comenzi|comenzile|comanda|cumparaturi|cumparaturile) (?:mai mari )?de(?: la)?) (\d[\d.,]*) (?:de )?(?:lei|ron)[^.!?\n]{0,30}\b(?:gratuit|gratis)/;
 const P_FREE_SHIP =
   /\b(?:livrare|livram|transport)[a-z ]{0,14}(?:gratuit|gratis)|\b(?:gratuit|gratis)[a-z ]{0,10}(?:livrare|transport)/;
 

@@ -28,50 +28,78 @@ const gLen = (t) =>
   );
 
 /* ---------- ce e titlu și ce e descriere ---------- */
-/* „Titluri:”, „Descriere 2: …”, „Headline 1: …”; un singur T sau D cere și numărul, ca „T-shirt” să rămână un cuvânt */
+/* „Titluri:”, „Titluri scurte (max. 30 de caractere):”, „Descriere 2: …”, „Headline 1: …”; un singur T sau D cere și
+   numărul, ca „T-shirt” să rămână un cuvânt */
 const G_LABEL =
-  /^(titlu(?:l|ri|rile)?|headlines?|[ht](?=\s?\d)|descrier(?:e|ea|i|ile)|descriptions?|d(?=\s?\d))\s*\d{0,2}\s*(?:\(\s*\d{1,2}(?:\s*(?:\/|din)\s*\d{1,2})?\s*\)\s*)?(?:[:.)–—-]\s*(.*))?$/i;
+  /^(titlu(?:l|ri|rile)?|headlines?|[ht](?=\s?\d)|descrier(?:e|ea|i|ile)|descriptions?|d(?=\s?\d))(?:\s+(?:scurt|lung|principal)\p{L}*)?\s*\d{0,2}\s*(?:\([^()]{0,40}\)\s*)?(?:[:.)–—-]\s*(.*))?$/iu;
+/* „Titluri pentru campania de iarnă:” */
+const G_HEADING =
+  /^(titluri|titlurile|headlines|descrieri|descrierile|descriptions)\s[^:]{1,40}:$/i;
 /* adresa paginii are locul ei în formular; aici nu e nici titlu, nici descriere */
 const G_SKIP =
   /^(?:(?:url|link|cale|path|pagin|adres)[\p{L} ]{0,24}:|(?:https?:\/\/|www\.)\S+$|[\w-]+(?:\.[\w-]+)*\.(?:ro|com|eu|net|org|shop|store|md)(?:\/\S*)?$)/iu;
+/* cât are un rând, numărat de altă unealtă: „27/30”, „14” într-o coloană din Excel, „max. 30 de caractere”, „Semne” */
+const G_TALLY =
+  /^(?:(?:max(?:im|\.)?\s*)?\d{1,3}(?:\s?\/\s?\d{2})?\s*(?:(?:de )?(?:semne|caractere|characters|chars?))?:?|(?:nr\.?|num[aă]r(?: de)?)?\s*(?:semne|caractere|characters|length|lungime))$/i;
+/* același lucru, la capătul rândului: „(27/30)”, „(27 de caractere)”, „– 27 caractere” */
+const G_TALLIED =
+  /\s*(?:[([]\s*\d{1,2}\s?(?:\/\s?(?:30|90)|\s?(?:de )?(?:semne|caractere|characters|chars?))\s*[)\]]|[–—|-]\s*\d{1,2}\s*(?:de )?(?:semne|caractere|characters|chars?))\s*$/i;
 /* Un rând fără etichetă, după lungime: titlul e scurt. Între 31 și 45 de semne e un titlu prea lung, dacă nu se termină ca o
    propoziție: așa omul vede cât are de tăiat. */
 const gGuess = (t) => {
   const n = gLen(t);
   return n > 45 || (n > G_MAX.t && /[.!?…]["”»]?$/.test(t)) ? "d" : "t";
 };
-const gClean = (t) =>
-  t
+function gClean(t) {
+  const s = t
+    /* semne care nu se văd, dar s-ar număra; aldinele și titlurile din răspunsul unui chat: „**Titluri:**”, „### Titluri” */
+    .replace(/[\u00ad\u200b-\u200d\u2060\ufeff]/g, "")
+    .replace(/\*\*|__|`/g, "")
+    .replace(/^\s*(?:#{1,6}\s+|\|\s*)|\s*\|\s*$/g, "")
     .replace(/^\s*(?:[•▪●·]\s*|[-–—*]\s+|\d{1,2}[.)]\s+)/, "")
-    /* numărul de semne pus de alte unelte: un rând „27/30” sau, la capăt, „(27/30)”, „(27 de caractere)” */
-    .replace(/^\s*\d{1,2}\s?\/\s?(?:30|90)\s*$|\s*[([]\d{1,2}\s?\/\s?(?:30|90)[)\]]\s*$/, "")
-    .replace(/\s*\(\d{1,2} (?:de )?(?:semne|caractere)\)\s*$/, "")
-    .replace(/^\s*[„"«“]([^„"«“”»]*)["”»“]\s*$/, "$1")
+    .replace(G_TALLIED, "")
+    .replace(/^\s*[„"«“]([^„"«“”»]*)["”»“][,;]?\s*$/, "$1")
     .replace(/\s+/g, " ")
     .trim();
+  /* „Rucsac de oraș (14)”: cifra din paranteză e numărul de semne doar dacă iese la socoteală */
+  const m = /^(.+\S)\s*[([](\d{1,2})[)\]]$/.exec(s);
+  return m && Math.abs(gLen(m[1]) - m[2]) < 3 ? m[1] : s;
+}
 /* Textul lipit, câte unul pe rând (merg și despărțite cu „ | ”, cum le arată Google). Întoarce titlurile și descrierile, în
    ordine: {k: "t" sau "d", t: textul, n: câte semne, i: al câtelea din felul lui}. */
 function gRead(text) {
-  const rows = String(text ?? "")
-      .split(/\r\n?|\n|\t+| \| /)
+  const kindOf = (m) => (/^[th]/i.test(m[1]) ? "t" : "d"),
+    rows = String(text ?? "")
+      .split(/\r\n?|\n/)
       .slice(0, 300)
-      .map((x) => gClean(x.slice(0, 1000)))
-      .filter(Boolean),
-    kindOf = (m) => (/^[th]/i.test(m[1]) ? "t" : "d"),
-    labels = rows.map((x) => G_LABEL.exec(x)),
-    /* „Descrieri:” e scris undeva; altfel, un rând lung de sub „Titluri:” e tot o descriere */
-    split = labels.some((m) => m && kindOf(m) === "d"),
+      .flatMap((line, i) =>
+        line.split(/\t| \| /).map((x, col) => {
+          const t = gClean(x.slice(0, 1000));
+          return { i, col, t, m: G_LABEL.exec(t) || G_HEADING.exec(t) };
+        }),
+      )
+      .filter((x) => x.t)
+      .slice(0, 300),
+    bare = (m) => !!m && (!m[2] || G_TALLY.test(m[2]));
+  /* un tabel cu „Titlu 1 | Titlu 2 | Descriere 1” sus: fiecare coloană are felul ei */
+  const top = rows.filter((x) => x.i === rows[0].i),
+    cols = top.length > 1 && top.every((x) => bare(x.m)) && new Map(top.map((x) => [x.col, x.m]));
+  /* „Descrieri:” e scris undeva; altfel, un rând lung de sub „Titluri:” e tot o descriere */
+  const split = rows.some((x) => x.m && kindOf(x.m) === "d"),
     out = { t: [], d: [] };
   let mode = null;
-  rows.forEach((row, i) => {
-    const m = labels[i];
-    if (m && !m[2]) return void (mode = kindOf(m));
-    if (!m && G_SKIP.test(row)) return;
+  for (const { t: row, m, col } of rows) {
+    if (bare(m)) {
+      if (!cols) mode = kindOf(m);
+      continue;
+    }
+    if (!m && (G_SKIP.test(row) || G_TALLY.test(row))) continue;
     const t = m ? gClean(m[2]) : row;
-    if (!/[\p{L}\p{N}]/u.test(t)) return;
-    const k = m ? kindOf(m) : mode && (split || gGuess(t) === mode) ? mode : gGuess(t);
+    if (!/[\p{L}\p{N}]/u.test(t)) continue;
+    const at = cols && cols.get(col) ? kindOf(cols.get(col)) : mode,
+      k = m ? kindOf(m) : at && (split || gGuess(t) === at) ? at : gGuess(t);
     out[k].push({ k, t, n: gLen(t), i: out[k].length + 1 });
-  });
+  }
   return { ...out, all: [...out.t, ...out.d] };
 }
 const gText = (set) =>
@@ -104,10 +132,12 @@ const gRoots = (t) =>
   new Set(
     flatR(t)
       .trim()
+      .replace(/(\d) ?x ?(?=\d)/g, "$1x")
       .replace(/(\d) ?(?:de )?([a-z]+)(?= |$)/g, (all, n, u) => (G_UNIT[u] ? n + G_UNIT[u] : all))
       .split(" ")
       .filter((w) => w && !G_STOP.has(w))
-      .map((w) => w.slice(0, 5)),
+      /* „160x200” și „160x210” sunt două mărimi, deci cifrele rămân întregi */
+      .map((w) => (/\d/.test(w) ? w : w.slice(0, 5))),
   );
 /* „Transport gratis” și „Livrare gratuită” sunt o singură idee; la fel „cumpără” și „comandă” */
 const gIdea = (t) =>
@@ -117,15 +147,17 @@ const gIdea = (t) =>
       .replace(/\bgratis\b/g, "gratuit")
       .replace(/\bcumpara\b/g, "comanda"),
   );
-/* aproape aceleași cuvinte sau unul singur în plus; înțelesul îl judecă Claude */
+/* Aproape aceleași cuvinte sau unul singur în plus; înțelesul îl judecă Claude. O cifră în plus (prețul, mărimea) e o idee
+   nouă: „Consultație oftalmolog” și „Consultație oftalmolog, 150 lei”. */
 function gSame(a, b) {
   const x = gIdea(a),
     y = gIdea(b),
-    both = [...x].filter((w) => y.has(w)).length;
+    both = [...x].filter((w) => y.has(w)).length,
+    more = [...x, ...y].filter((w) => !x.has(w) || !y.has(w));
   if (!both) return flatR(a) === flatR(b);
   return (
-    both / (x.size + y.size - both) >= 0.75 ||
-    (both > 1 && both === Math.min(x.size, y.size) && Math.abs(x.size - y.size) < 2)
+    both / (both + more.length) >= 0.75 ||
+    (both > 1 && more.length < 2 && !more.some((w) => /\d/.test(w)))
   );
 }
 const gTwins = (list) =>
@@ -135,13 +167,27 @@ const gTwins = (list) =>
       .filter((b) => gSame(a.t, b.t))
       .map((b) => [a, b]),
   );
-/* un cuvânt pus de două ori în același titlu, de obicei ca să prindă mai multe căutări */
+/* cuvinte de legătură: „fără acte, fără girant” nu prinde nicio căutare în plus */
+const G_LINK = new Set(
+  "fara fiecare orice toti cand unde cum care cine cate cati cata intre peste dupa inainte langa despre pana nici avem".split(
+    " ",
+  ),
+);
+/* un cuvânt pus de două ori în același titlu, de obicei ca să prindă mai multe căutări; „din casă în casă” e o vorbă */
 const gTwice = (t) => {
-  const W = flatR(t)
-    .trim()
-    .split(" ")
-    .filter((w) => /^[a-z]{4,}$/.test(w) && !G_STOP.has(w));
-  return W.find((w, i) => W.some((v, j) => j > i && v.slice(0, 5) === w.slice(0, 5))) || "";
+  const W = flatR(t).trim().split(" ");
+  return (
+    W.find(
+      (w, i) =>
+        /^[a-z]{4,}$/.test(w) &&
+        !G_STOP.has(w) &&
+        !G_LINK.has(w) &&
+        W.some(
+          (v, j) =>
+            j > i && v.slice(0, 5) === w.slice(0, 5) && !(j === i + 2 && G_STOP.has(W[i + 1])),
+        ),
+    ) || ""
+  );
 };
 
 /* ---------- cuvintele căutate ---------- */
@@ -161,76 +207,148 @@ const gSearch = (t) =>
         .filter((x) => gRoots(x).size),
     ),
   ].slice(0, 40);
+/* „lângă mine”, „preț” sau „cel mai bun” spun ce vrea omul, nu ce scrii tu: într-un titlu ar suna ciudat sau ar lăuda fără
+   dovadă, deci nu le cer */
+const G_WISH =
+  /(?<![a-z])(?:langa mine|aproape de mine|in apropiere|in zona mea|cel mai bun[a-z]*|cea mai buna|cele mai bune|cei mai buni|ieftin[ae]?|pret(?:ul|uri)?|cost(?:uri)?|cat costa|pareri|recenzii|forum|olx|emag)(?![a-z])/g;
+/* „nuntă” și „nunți”, „curs” și „cursuri”: același cuvânt, altă formă */
+const gKin = (a, b) =>
+  a === b ||
+  (Math.min(a.length, b.length) > 3 &&
+    !/\d/.test(a + b) &&
+    (a.startsWith(b) || b.startsWith(a) || a.slice(0, 4) === b.slice(0, 4)));
 const gHas = (line, phrase) => {
-  const have = gRoots(line);
-  return [...gRoots(phrase)].every((w) => have.has(w));
+  const have = [...gRoots(line)],
+    core = [...gRoots(foldKeep(phrase).replace(G_WISH, " "))];
+  return (core.length ? core : [...gRoots(phrase)]).every((w) => have.some((v) => gKin(v, w)));
 };
 
 /* ---------- ce nu primește Google într-un rând ---------- */
+/* emoji și simboluri; apoi „->”, „>>” și „*flori*”. „Hotel de 5*” și o steluță la capăt, pentru condiții, au voie. */
 const G_SIGNS =
-  /[\u00b7\u2022\u2190-\u21ff\u25a0-\u27bf\u2b00-\u2bff]|(?![©®™])\p{Extended_Pictographic}/gu;
-/* un „40” fără plus e telefon doar lipit de celelalte cifre; „mărimi 40 38 36 34” nu e */
+  /[\u00b7\u2022\u2190-\u21ff\u25a0-\u27bf\u2b00-\u2bff]|(?![©®™])\p{Extended_Pictographic}|[-=]+>|<[-=]+|>{2,}|<{2,}|~{2,}|\*\p{L}[^*]*\*/gu;
+/* un telefon, oricum ar fi despărțit: cu puncte, cu bară, câte două cifre, cu prefixul în paranteză; sau unul scurt, cu steluță.
+   Un „40” fără plus e telefon doar lipit de celelalte cifre: „mărimi 40 38 36 34” nu e. */
 const G_PHONE =
-  /(?<![\d.,])(?:\+\s?40|0040|0|40(?=[2378]\d{8}(?!\d)))[\s.-]?[2378]\d{1,2}(?:[\s.-]?\d{2,3}){2,3}(?!\d)/;
+  /(?<![\d.,])\(?(?:(?:\+|00)[\s.-]?40|0|40(?=[2378]\d{8}(?!\d)))[\s./()-]{0,2}[2378](?:[\s./()-]{0,2}\d){8,9}(?!\d)|(?<![\p{L}\d])\*\d{4}(?!\d)/u;
+const G_SPAN = /^\d{2}\.\d{2}\s?[-–]\s?\d{2}\.\d{2}/;
+/* „Sale,buy flowers” e exemplul lui Google de spațiu lipsă; adresele de site n-au spații, iar „S,M,L” e o listă */
+const G_TIGHT =
+  /\p{L}{2,}[,;:!?](?:\p{L}{2,}|\d)|[.!?],\p{L}|\p{Ll}{2,}\.\p{Lu}\p{Ll}|\p{L} [,;:!?]|\p{L} \.(?=\s|$)/u;
+const G_SITE =
+  /(?:https?:\/\/|www\.)\S+|[\w-]+\.(?:ro|com|eu|net|org|shop|store|md)(?![\p{L}\d])/giu;
+/* în textul turtit; „parchet cu click” nu cheamă pe nimeni să apese */
 const G_CLICK =
-  /\b(?:clic|click|apasa(?:ti)?) (?:aici|pe (?:reclama|anunt|link))[a-z]*|\bclick here\b/;
+  / (?:(?:da(?:ti)?|dai) (?:un )?(?:clic|click)|(?:clic|click) (?:aici|acum|here)|apasa(?:ti)? (?:aici|pe (?:reclama|anunt|link|buton)[a-z]*))(?= )|^ (?:clic|click) (?:pentru|pe|si|ca)(?= )/;
 const G_BAIT =
-  /\b(?:nu|n)[ -]o sa (?:i?ti )?(?:vina sa )?crezi\b|\bsecretul (?:pe care|ascuns|nespus)\b|\bafla secretul\b|\bce nu (?:i?ti spun[a-z]*|vor sa (?:stii|afli))\b|\bsocant[a-z]*|\bscandal[a-z]*/;
-/* se termină înainte de capăt: „…”, o virgulă, „și”, „pentru” */
+  / (?:(?:nu|n) (?:o sa |vei |veti )(?:(?:iti|ti|va) (?:vina|vine) sa )?(?:crezi|crede|credeti)|nu (?:iti|ti|va) vine sa (?:crezi|credeti)|(?:afla|descopera|dezvaluim) secret[a-z]*|secretul (?:pe care|ascuns|nespus)|ce nu (?:(?:iti|ti|va) spun[a-z]*|vor sa (?:stii|afli))|vezi ce s a intamplat|(?:medicii|doctorii) (?:il|o|le) urasc|socant[a-z]*|scandal[a-z]*)(?= )/;
+/* se termină înainte de capăt: „…”, o virgulă, „și”, „pentru”; „C++” și „18+” sunt întregi */
 const G_CUT =
-  /(?:…|\.\.\.|[,;:&-]|(?<!\d)\+)$| (?:si|sau|iar|dar|cu|de|la|pe|in|din|pentru|fara|prin|spre|catre|ca|sa|un|al|ale|despre|dupa|peste)$/;
+  /(?:…|\.\.\.|[,;:&-]|\s\+)$| (?:si|sau|iar|dar|cu|de|la|pe|in|din|pentru|fara|prin|spre|catre|ca|sa|un|al|ale|despre|dupa|peste)$/;
 /* începe ca o continuare a altui rând */
 const G_TAIL =
   /^(?:si|iar|dar|insa|sau|plus|deci|de aceea|asa ca|pentru ca|fiindca|acesta|aceasta|acestea|acestia)\b/;
-/* hard: Google respinge rândul; soft: mai bine altfel. known: numele scrise dinadins cu majuscule. */
+/* Google dă „FLOWERS” ca exemplu nepermis: ajunge un singur cuvânt obișnuit cu majuscule. Aici stau cele pe care le strigă de
+   obicei o reclamă; la altele pagina întreabă, fiindcă pot fi mărci. */
+const G_LOUD =
+  /^(?:acum|azi|astazi|maine|doar|numai|nou|noua|noi|super|mega|top|bun|buna|bune|buni|tare|mare|mari|mic|mici|gratis|sale|sold|solduri|stoc|suna|sunati|vino|veniti|alege|vezi|unic|firma|firme|fara|pentru|toate|orice|rate|bani|credit|credite|curs|cursuri|casa|case|haine|flori|usi|vin|vinuri|bere|miere|cafea|ceai|tort|torturi|taxi|copii|bilete|piese|pantofi|rochii|geci|mobila|saltea|saltele|covoare|perdele|rucsac|rucsacuri|telefoane|laptopuri|masini|anvelope|camere|cazare|terenuri|garsoniera|lectii|tabara|excursii|vacanta|salon|coafor|frizerie|masaj|pizza|nunta|nunti|botez|clinica|cabinet|medic|dentist|avocat|avocati|notar|contabil|electrician|caini|pisici|parfumuri|bijuterii|transport|non ?stop|(?:ieftin|gratuit|ofert|reducer|promoti|discount|lichidar|limitat|ultimel|cumpar|comand|rezerv|programeaz|grabeste|grabiti|profit|castig|livrar|livram|rapid|urgent|garant|calitat|profesion|premium|preturi|servici|magazin|online|original|exclusiv|special|bonus|cadou|atenti|important|deschis|inchir|vanzar|vindem|repar|montaj|montam|instala|curatenie|spalat|mutari|meditati|restaurant|catering|apartament|acoperis|fotograf|veterinar|stomatolog)[a-z]*|pret|pretul|inclus|inclusa)$/;
+const G_CAPS = /(?<![\p{L}\p{N}])\p{Lu}{2,}(?:[\s-]+\p{Lu}{2,})*(?![\p{L}\p{N}])/gu;
+/* felul greșelii și cum se spune; q: cuvintele găsite, many: sunt mai multe */
+const G_WRONG = {
+  caps: (q) => `cuvinte cu majuscule: ${q}`,
+  marks: (q) => `semne repetate: ${q}`,
+  odd: (q) => `litere stricate: ${q}`,
+  signs: (q) => `emoji sau simboluri: ${q}`,
+  space: (q) => `spațiu lipsă sau în plus: ${q}`,
+  phone: (q) => `telefon în text: ${q}`,
+  click: (q, many) =>
+    `${q} se ${many ? "potrivesc" : "potrivește"} la orice reclamă; spune ce găsește omul`,
+  bait: (q, many) => `${q} ${many ? "sunt momeli" : "e o momeală"}; spune direct despre ce e vorba`,
+  cut: (q) => `text tăiat: ${q}`,
+  name: (q, many) =>
+    many
+      ? `${q} sunt cu majuscule: dacă nu sunt mărci sau prescurtări, scrie-le normal`
+      : `${q} e cu majuscule: dacă nu e o marcă sau o prescurtare, scrie-l normal`,
+  bang: (q) =>
+    `„!” în titlu: ${q}; la textele scurte de sub reclamă, Google îl dă ca exemplu de semn pus doar ca să atragă atenția. Scoate-l`,
+  twice: (q, many) =>
+    `${q} ${many ? "au un cuvânt" : "are același cuvânt"} de două ori; Google nu primește repetări fără rost`,
+};
+/* aceeași greșeală din mai multe rânduri se spune o singură dată, cu toate cuvintele ei */
+const gSay = (list) =>
+  Object.keys(G_WRONG).flatMap((k) => {
+    /* același telefon, scris o dată cu spații și o dată fără, e un singur telefon */
+    const bare = (hit) => (k === "phone" ? hit.replace(/[^\d*]/g, "") : hit),
+      all = list.filter((x) => x[0] === k).map((x) => x[1]),
+      hits = all.filter((hit, i) => all.findIndex((y) => bare(y) === bare(hit)) === i);
+    return hits.length
+      ? [
+          G_WRONG[k](
+            hits
+              .slice(0, 4)
+              .map((x) => `„${x}”`)
+              .join(", "),
+            hits.length > 1,
+          ),
+        ]
+      : [];
+  });
+/* hard: Google respinge rândul; soft: mai bine altfel. Fiecare e [felul greșelii, cuvintele]. known: ce scrie autorul cu
+   majuscule și în afara titlurilor, deci dinadins. */
 function gOdd(t, k, known = new Set()) {
   const f = foldKeep(t),
-    q = (list) =>
-      [...new Set(list)]
-        .slice(0, 4)
-        .map((x) => `„${x}”`)
-        .join(", "),
-    { caps, marks, odd } = rShout(t, known),
-    signs = t.match(G_SIGNS) || [],
-    phone = G_PHONE.exec(t),
+    flat = adFlat(t),
+    { marks, odd } = rShout(t, known),
+    line = cut(t, 60),
     hard = [],
     soft = [];
-  if (marks.length) hard.push(`semne repetate: ${q(marks)}`);
-  if (odd.length || /(?:^|\s)(?:\p{L} ){3,}\p{L}(?=\s|$)|\p{Ll}\p{Lu}\p{Ll}\p{Lu}/u.test(t))
-    hard.push(`litere stricate: ${q(odd.length ? odd : [cut(t, 40)])}`);
-  if (signs.length) hard.push(`emoji sau simboluri: ${q(signs)}`);
-  if (phone) hard.push(`telefon în text: ${q([phone[0].trim()])}`);
-  const click = G_CLICK.exec(f),
-    bait = G_BAIT.exec(f);
-  if (click)
-    hard.push(`${q([adSaid(t, click[0])])} se potrivește la orice reclamă; spune ce găsește omul`);
-  if (bait) hard.push(`${q([adSaid(t, bait[0])])} e o momeală; spune direct despre ce e vorba`);
-  if (G_CUT.test(f)) hard.push(`text tăiat: ${q([cut(t, 60)])}`);
-  if (caps.length > 1) hard.push(`cuvinte cu majuscule: ${q(caps)}`);
-  else if (caps.length)
-    soft.push(`${q(caps)} e cu majuscule: dacă nu e o marcă sau o prescurtare, scrie-l normal`);
-  if (k === "t" && /(?<!!)!(?!!)/.test(t))
-    soft.push(
-      `„!” în titlu: ${q([cut(t, 40)])}; la rândurile scurte, Google îl dă ca exemplu de semn pus doar ca să atragă atenția. Scoate-l`,
-    );
-  if (/\p{L},\p{L}/u.test(t)) soft.push(`lipsește spațiul după virgulă: ${q([cut(t, 40)])}`);
+  for (const run of t.match(G_CAPS) || []) {
+    const left = run.split(/[\s-]+/).filter((w) => !known.has(foldKeep(w))),
+      plain = left.filter((w) => w.length > 3);
+    if (left.some((w) => G_LOUD.test(foldKeep(w))) || plain.length > 2) hard.push(["caps", run]);
+    else for (const w of plain) soft.push(["name", w]);
+  }
+  for (const x of marks) hard.push(["marks", x]);
+  for (const x of odd) hard.push(["odd", x]);
+  if (!odd.length && /(?:^|\s)(?:\p{L} ){3,}\p{L}(?=\s|$)|\p{Ll}\p{Lu}\p{Ll}\p{Lu}/u.test(t))
+    hard.push(["odd", line]);
+  for (const x of t.match(G_SIGNS) || []) hard.push(["signs", x]);
+  if (G_TIGHT.test(t.replace(G_SITE, " "))) hard.push(["space", line]);
+  const phone = G_PHONE.exec(t);
+  if (phone && !G_SPAN.test(phone[0])) hard.push(["phone", phone[0].trim()]);
+  for (const [what, list] of [
+    ["click", G_CLICK],
+    ["bait", G_BAIT],
+  ]) {
+    const m = list.exec(flat);
+    if (m) hard.push([what, adSaid(t, m[0].trim())]);
+  }
+  if (G_CUT.test(f)) hard.push(["cut", line]);
+  if (k === "t" && !marks.length && t.includes("!")) soft.push(["bang", line]);
+  if (k === "t" && gTwice(t)) soft.push(["twice", line]);
   return { hard, soft };
 }
-/* mărcile și prescurtările pe care autorul le scrie el însuși cu majuscule, în afara titlurilor */
+/* Mărcile și prescurtările pe care autorul le scrie el însuși cu majuscule, în afara titlurilor. Cine scrie tot rândul cu
+   majuscule nu alege nimic dinadins. */
 const gKnown = (o) =>
   new Set(
-    (`${o.what || ""} ${o.page || ""} ${o.search || ""}`.match(/\p{Lu}{4,}/gu) || []).map(foldKeep),
+    [o.what, o.page, o.search]
+      .map((x) => String(x || ""))
+      .filter((x) => /\p{Ll}{3}/u.test(x))
+      .flatMap((x) => x.match(/\p{Lu}{2,}/gu) || [])
+      .map(foldKeep),
   );
 
-/* pasul următor, spus într-un titlu */
+/* Pasul următor, spus într-un titlu. Cele din al doilea rând pot fi și o descriere („copilul învață”, „cursul începe luni”),
+   deci se cer la începutul titlului. */
 const G_DO =
-  /\b(?:comanda(?:ti)?|cumpara(?:ti)?|vezi|vedeti|alege(?:ti)?|cere(?:ti)?|suna(?:ti)?|scrie(?:ti)?|rezerva(?:ti)?|programeaza(?:ti)?|inscrie(?:ti)?|descarca(?:ti)?|calculeaza(?:ti)?|compara(?:ti)?|probeaza(?:ti)?|testeaza(?:ti)?|incearca(?:ti)?|afla(?:ti)?|intra(?:ti)?|vino|veniti|gaseste|gasiti|solicita(?:ti)?|cauta(?:ti)?|trimite(?:ti)?|completeaza(?:ti)?|descopera|adauga|verifica|configureaza|planifica|aplica|doneaza|inchiriaza|ia)\b/;
+  /\b(?:comanda(?:ti)?|cumpara(?:ti)?|vezi|vedeti|alege(?:ti)?|cere(?:ti)?|suna(?:ti)?|scrie(?:ti)?|rezerva(?:ti)?|programeaza|programati|inscrie(?:ti)?|descarca(?:ti)?|calculeaza|calculati|compara(?:ti)?|probeaza|probati|testeaza|testati|incearca|incercati|afla(?:ti)?|intra(?:ti)?|vino|veniti|gaseste|gasiti|solicita(?:ti)?|cauta(?:ti)?|trimite(?:ti)?|completeaza|completati|descopera|adauga|verifica|configureaza|planifica|aplica|doneaza|inchiriaza|contacteaza|contactati|intreaba|intrebati|discuta|vorbeste|viziteaza|vizitati|evalueaza|obtine(?:ti)?|plaseaza|stabileste|personalizeaza|proiecteaza|rasfoieste|aboneaza|apeleaza|masoara|hai|haideti)\b|^(?:ia|fa|faceti|invata|primeste|primiti|vinde|treci|treceti|incepe(?! (?:luni|marti|miercuri|joi|vineri|sambata|duminica|pe|la|in|din)\b))\b/;
 /* un fapt pe care omul îl poate verifica: o cifră cu măsura ei sau un program */
 const G_FACT =
-  /\d\s*(?:de\s+)?(?:mm|cm|m|km|mp|kg|g|grame|ml|l|litri|w|v|kw|mah|gb|tb|inch|ore|zile|ani|luni|minute|lectii|sedinte|persoane|oameni|locuri|camere|culori|marimi|porturi|buzunare|bucati|recenzii)\b|\b(?:program|deschis)[a-z ]*:? *(?:pana la )?\d|\b\d{1,2} ?[–-] ?\d{1,2}\b/;
-/* „cere o ofertă” întreabă de preț, nu îl spune */
+  /\d\s*(?:de\s+)?(?:mm|cm|m|km|mp|kg|g|grame|ml|l|litri|w|v|kw|mah|gb|tb|inch|h|ore|min|zile|ani|luni|minute|lectii|sedinte|persoane|oameni|locuri|camere|culori|marimi|modele|porturi|buzunare|bucati|recenzii)\b|\b(?:program|deschis)[a-z ]*:? *(?:pana la )?\d|\b\d{1,2} ?[–-] ?\d{1,2}\b/;
+/* „cere o ofertă”, „sună pentru ofertă” și „ofertă personalizată” întreabă de preț, nu îl spun; „ofertă la saltele” e una */
 const G_OFFER =
-  /\b(?:gratuit[aei]?|gratis|reducer[a-z]*|redus[aei]?|promoti[a-z]*|discount|inclus[aei]?|(?<!\b(?:cere|cereti|solicita|solicitati|primesti) (?:o )?)ofert[aei])\b/;
+  /\b(?:gratuit[aei]?|gratis|reducer[a-z]*|redus[aei]?|promoti[a-z]*|discount|inclus[aei]?|ofert[ae] (?:la|zilei|saptamanii|lunii|anului|special[ae]|limitata|valabila|pana|de (?:iarna|vara|primavara|toamna|sezon|craciun|paste|lansare|black friday)|\d)|(?:la|super) oferta)\b|^oferte\b/;
 
 /* Titluri care merg la orice reclamă. Un îndemn și atât: „Comandă acum”, „Vezi oferta”; unul e bun, mai multe ocupă locul. */
 const G_PUSH =
@@ -253,10 +371,19 @@ function gEmpty(heads) {
     .join("; ");
 }
 
-/* prețurile a ce se vinde, fără cât costă livrarea: aceea poate fi la fel și când prețul s-a schimbat */
-const G_SHIP =
-  /(?:livrare[a-z]*|transport[a-z]*|curier[a-z]*)[a-z :]{0,20}\d[\d.,]*\s*(?:de\s+)?(?:lei|ron)|\d[\d.,]*\s*(?:de\s+)?(?:lei|ron)\s*(?:pentru\s+)?(?:livrare|transport|curier)[a-z]*/g;
-const gPrices = (fold) => [...new Set(moneyIn(fold.replace(G_SHIP, " ")))];
+/* Prețurile a ce se vinde. Pe lângă ele mai sunt sume: cât costă livrarea, de la cât e gratuită, cât economisești, avansul.
+   Acelea pot fi la fel și când prețul s-a schimbat sau pot lipsi de pe pagină. */
+const G_ASIDE =
+  /(?:livrare[a-z]*|transport[a-z]*|curier[a-z]*)[a-z :]{0,40}\d[\d.,]*\s*(?:de\s+)?(?:lei|ron)|\d[\d.,]*\s*(?:de\s+)?(?:lei|ron)\s*(?:pentru\s+)?(?:livrare|transport|curier|reducere|economie|avans|bonus)[a-z]*|\b(?:peste|minim(?:um)?|cel putin|economisesti|economie|reducere[a]?|mai ieftin cu|avans(?:ul)?|voucher(?:ul)?|card cadou|cupon(?:ul)?)\s+(?:e\s+)?(?:de\s+)?\d[\d.,]*\s*(?:de\s+)?(?:lei|ron)/g;
+/* rând cu rând: „4.500 de lei” și, dedesubt, „Avans de 500 de lei” sunt două titluri */
+const gPrices = (fold) => [
+  ...new Set(fold.split("\n").flatMap((row) => moneyIn(row.replace(G_ASIDE, " ")))),
+];
+/* „150 de lei pe lună” și „1.800 de lei pe an” e același preț */
+const gPaid = (a, b) => a === b || a * 12 === b || b * 12 === a;
+/* un produs care se trimite, nu un serviciu: atunci se cere și cât costă livrarea */
+const G_GOODS =
+  /\b(?:in stoc|stoc(?:ul)?|comand[a-z]* online|magazin(?:ul)? online|in cos|retur[a-z]*|colet[a-z]*|bucat(?:a|i|ile)|marim[a-z]*|culor[a-z]*|culoarea|produs[a-z]*|livr[a-z]*)\b/;
 /* Regulile numărate ale unei reclame Google. G: ce a întors gRead; tools: felul în care checkAd scrie un verdict. */
 function gCheck(G, o, { rule, na, ask, unread, money, fold, price, C }) {
   const heads = G.t,
@@ -319,16 +446,15 @@ function gCheck(G, o, { rule, na, ask, unread, money, fold, price, C }) {
         : have,
     );
   /* același lucru cu aproape aceleași cuvinte; restul îl judecă Claude, deci aici spun doar ce e sigur */
-  const twins = [...gTwins(G.t), ...gTwins(G.d)],
-    twice = heads.filter((x) => gTwice(x.t));
-  if (twins.length || twice.length)
+  const twins = [...gTwins(G.t), ...gTwins(G.d)];
+  if (twins.length)
     rule(
       "r49",
       false,
-      [
-        ...twins.slice(0, 3).map(([a, b]) => `${gAt(a)} și ${gAt(b)}: „${a.t}”, „${b.t}”`),
-        ...twice.slice(0, 2).map((x) => `„${x.t}” are de două ori „${adSaid(x.t, gTwice(x.t))}”`),
-      ].join("; "),
+      twins
+        .slice(0, 3)
+        .map(([a, b]) => `${gAt(a)} și ${gAt(b)}: „${a.t}”, „${b.t}”`)
+        .join("; "),
     );
   /* cuvintele căutate */
   const W = gSearch(o.search),
@@ -407,7 +533,7 @@ function gCheck(G, o, { rule, na, ask, unread, money, fold, price, C }) {
     hard.push(...y.hard);
     soft.push(...y.soft);
   }
-  const say = [...new Set([...hard, ...soft])];
+  const say = [...gSay(hard), ...gSay(soft)];
   rule(
     "r55",
     !say.length,
@@ -422,7 +548,7 @@ function gCheck(G, o, { rule, na, ask, unread, money, fold, price, C }) {
     theirs = gPrices(there),
     cuts = [fold, there].map((x) => Math.max(0, ...cutPercents(x))),
     sums = (list) => list.slice(0, 4).map(lei).join(", ");
-  if (ours.length && theirs.length && !ours.some((v) => theirs.includes(v)))
+  if (ours.length && theirs.length && !ours.some((v) => theirs.some((w) => gPaid(v, w))))
     rule(
       "r56",
       false,
@@ -446,8 +572,12 @@ function gCheck(G, o, { rule, na, ask, unread, money, fold, price, C }) {
 }
 
 /* ---------- setul nou: 15 titluri și 4 descrieri, numărate din nou aici ---------- */
+/* o condiție sau un cost: fără ele, „Livrare gratuită, la comenzi peste 200 de lei” ar promite livrare gratuită oricui */
+const G_CONDITION =
+  /\b(?:peste|minim(?:um)?|doar|numai|la comenzi|la comanda|pana|daca|cu conditia|in limita|cel putin|cel mult|fara|exceptie|exclus|livr[a-z]*|transport[a-z]*|tax[ae]|rate|dobanda|pe luna|abonament[a-z]*|cu cardul|cu cod(?:ul)?)\b|\d\s*(?:%|(?:de )?(?:lei|ron|euro))/;
 /* Un rând prea lung se scurtează doar la un capăt de idee: o descriere fără ultima propoziție, un titlu fără ce vine după
-   ultima virgulă. Tăiat la mijloc, Google l-ar respinge ca text neterminat. null: nu se poate scurta. */
+   ultima virgulă. Tăiat la mijloc, Google l-ar respinge ca text neterminat; fără condiția lui, ar minți. null: nu se poate
+   scurta. */
 function gFit(text, k) {
   const max = G_MAX[k],
     whole = gClean(String(text ?? "").replace(/\\n|\n/g, " ")),
@@ -456,25 +586,30 @@ function gFit(text, k) {
   const parts = k === "d" ? splitLine(t) : t.split(/, /),
     glue = k === "d" ? " " : ", ";
   while (parts.length > 1) {
-    parts.pop();
+    if (G_CONDITION.test(foldKeep(parts.pop()))) return null;
     const s = parts.join(glue);
     if (gLen(s) <= max) return words(s).length > 1 ? { t: s, cut: true } : null;
   }
   return null;
 }
+/* Regulile de cinste pe care le poate călca și un singur rând: reducerea, graba, stocul, rata, sănătatea, recenziile, vina,
+   mediul, prețul spus doar pe zi. Întoarce ce nu e în regulă la el, chiar dacă rândul a fost scris de autor. O reducere fără prețul de dinainte nu
+   se poate verifica, deci nu intră în setul nou. */
+const G_FAIR = ["r20", "r21", "r22", "r23", "r24", "r25", "r27", "r28", "r29", "r31", "r40", "r60"];
+const gUnfair = (doc, t, k) =>
+  checkAd({
+    ...adInput(doc),
+    text: `${k === "t" ? "Titluri" : "Descrieri"}:\n${t}`,
+    price: adPiecePrice(doc.price, t),
+  }).res.filter((r) => G_FAIR.includes(r.id) && !r.ok && (r.stop || r.asks || r.id === "r20"));
 /* un rând al autorului care se poate folosi așa cum e, ca să completeze setul */
-const gOwn = (x, known) => {
-  const flat = adFlat(x.t);
-  return (
-    x.n <= G_MAX[x.k] &&
-    !gOdd(x.t, x.k, known).hard.length &&
-    !G_TAIL.test(foldKeep(x.t)) &&
-    adBare(x.t).trim() === x.t &&
-    ![R_PROOF, R_PRAISE, R_HURRY, R_STOCK, R_CROWD, R_HEALTH, R_ECO].some(
-      (list) => rFind(flat, list).length,
-    )
-  );
-};
+const gOwn = (x, doc, known) =>
+  x.n <= G_MAX[x.k] &&
+  !gOdd(x.t, x.k, known).hard.length &&
+  !G_TAIL.test(foldKeep(x.t)) &&
+  adBare(x.t).trim() === x.t &&
+  ![R_PROOF, R_PRAISE].some((list) => rFind(adFlat(x.t), list).length) &&
+  !gUnfair(doc, x.t, x.k).length;
 /* Pune în set rândurile bune din ce a scris Claude. Ce e prea lung, inventat, repetat sau scris cum nu primește Google cade
    la refused, cu motivul lui. Întoarce unde a ajuns fiecare rând: „t3” → ["t", 2]. */
 function gAdd(set, refused, v, ctx) {
@@ -492,9 +627,12 @@ function gAdd(set, refused, v, ctx) {
       no = [
         ...(fit ? [] : [`are ${gSigns(gLen(t))}, iar la Google încap ${G_MAX[k]}`]),
         ...adBrought(newInAd(src, t)).map((y) => `aduce ${y}`),
-        ...gOdd(t, k, known).hard,
+        ...gSay(gOdd(t, k, known).hard),
         ...(twin ? [`spune același lucru ca „${twin.t}”`] : []),
       ];
+    /* ce repetă din textul autorului, dar nu e cinstit sau n-a fost confirmat */
+    if (!no.length)
+      no.push(...gUnfair(doc, t, k).map((r) => rMeta(r.id, doc.kind).bad.toLowerCase()));
     if (no.length) return void refused.push({ k, t: cut(t, 200), no });
     const law = String((isObj(x) && x.lege) || "")
       .replace(/^\[?lege:|\]$/g, "")
@@ -519,7 +657,11 @@ function gAdd(set, refused, v, ctx) {
 function gFill(set, doc) {
   const known = gKnown(doc);
   for (const x of gRead(adText(doc)).all)
-    if (set[x.k].length < G_FULL[x.k] && gOwn(x, known) && !set[x.k].some((y) => gSame(y.t, x.t)))
+    if (
+      set[x.k].length < G_FULL[x.k] &&
+      gOwn(x, doc, known) &&
+      !set[x.k].some((y) => gSame(y.t, x.t))
+    )
       set[x.k].push({ t: x.t, n: x.n, own: true });
 }
 /* câte mai lipsesc până la setul întreg */
