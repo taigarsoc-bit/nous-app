@@ -9,7 +9,11 @@ export const INTERZISE = [
   // example.com e adresa rezervată pentru exemple; restul pot fi ale cuiva.
   [/[\w.+-]+@(?!example\.(?:com|org|net)\b)[\w-]+\.[a-z]{2,}/i, "o adresă de email"],
   [/claude\.ai\/(?!code\b)[a-z]+\/[\w-]{8,}/i, "un link privat din claude.ai"],
-  [/\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/i, "un id lung"],
+  // În adresa unui document public un id lung e normal; în rest duce la contul sau la sesiunea cuiva.
+  [
+    /(?<!https?:\/\/[^\s)"'<>]*)\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/i,
+    "un id lung",
+  ],
   [
     /\bsk-[\w-]{16,}|\bgh[pousr]_\w{20,}|\bgithub_pat_\w{20,}|\bxai-\w{20,}|\bAKIA[A-Z0-9]{12,}|\bAIza[\w-]{30,}|\bxox[abps]-[\w-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY/,
     "o cheie",

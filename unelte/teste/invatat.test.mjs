@@ -218,6 +218,7 @@ describe("restul", () => {
       "sk-ant-api03-nu-e-o-cheie",
       "sună la 0722 123 456",
       "/home/ion/clipuri",
+      "sesiunea 5398281b-0a1b-4c2d-8e3f-0123456789ab",
     ])
       assert.equal(cautaPrivat(rau).length, 1, rau);
     for (const bun of [
@@ -226,6 +227,7 @@ describe("restul", () => {
       "vezi https://claude.ai/code/session_1",
       "prețul de 0,79 lei",
       "doi oameni din 07 martie 2026",
+      "[ghidul](https://exemplu.ro/document/5398281b-0a1b-4c2d-8e3f-0123456789ab)",
     ])
       assert.deepEqual(cautaPrivat(bun), [], bun);
     assert.equal(cautaPrivat("Reclama pentru Casa Verde e gata", ["casa verde"]).length, 1);
