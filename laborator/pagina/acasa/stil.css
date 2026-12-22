@@ -324,6 +324,12 @@ button.lnk {
 .ans ul {
   padding-left: 1.2em;
 }
+.ans h4 {
+  margin: 18px 0 4px;
+}
+.ans h4:first-child {
+  margin-top: 4px;
+}
 .ans .row {
   margin: 10px 0 16px;
 }
@@ -364,6 +370,23 @@ button.ref:hover {
   border: 2px solid var(--acc);
   border-top-color: transparent;
   animation: sp 1s linear infinite;
+}
+/* numerele la care răspunde un om: se văd primele și se apasă ușor cu degetul */
+.help {
+  border: 2px solid var(--acc);
+  border-radius: 12px;
+  padding: 14px 16px 6px;
+  margin: 8px 0 12px;
+}
+.help p {
+  font-size: 17px;
+  margin: 0 0 10px;
+}
+.help a {
+  display: inline-block;
+  padding-block: 6px;
+  font-weight: 700;
+  white-space: nowrap;
 }
 .warn {
   background: var(--warnbg);

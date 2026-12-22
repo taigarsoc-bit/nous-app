@@ -40,7 +40,8 @@ Forma e în `../types.ts` (`Entry`); un exemplu bine scris e primul din `batch-s
 - `mort`: s-a repetat și n-a mai ieșit
 
 Când nu ești sigur, alegi treapta mai joasă. Același studiu are același text la `cite` și același statut peste tot. Dacă
-schimbi statutul unei legi, scrii de ce în `invatat/decizii/`; altfel verificarea oprește.
+schimbi statutul unei legi, scrii de ce în `invatat/decizii/`, cu `tema: lege:NUME` și `hotarare: statut-schimbat`; altfel
+verificarea oprește.
 
 ## După
 

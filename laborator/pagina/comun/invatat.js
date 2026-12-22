@@ -1,19 +1,26 @@
 /* ---------- ce am învățat împreună: învățăturile din repo (invatat/), aceleași pentru toți ---------- */
 let INVATAT = [];
-const INV_SENS = { ajuta: "ajută", strica: "strică", "nu-conteaza": "nu contează" };
+const INV_SENS = {
+  ajuta: "ajută",
+  strica: "strică",
+  "nu-conteaza": "nu contează",
+  depinde: "depinde",
+};
 const INV_LA = {
   oprire: "oprirea din derulat",
   tinere: "cât stau oamenii",
   vizualizari: "la câți ajunge",
   clic: "clicuri",
   comanda: "comenzi",
+  raspuns: "răspunsuri",
   incredere: "încredere",
   distribuire: "distribuiri",
   amintire: "ce țin minte",
   intelegere: "cât se înțelege",
+  "nu-se-stie": "ce anume, nu se știe încă",
 };
 const invLine = (x) =>
-  `${x.titlu} (${INV_SENS[x.sens] || x.sens} la ${INV_LA[x.la] || x.la}${x.cand ? `; doar când: ${x.cand}` : ""})`;
+  `${x.titlu} (${INV_SENS[x.sens] || x.sens} la ${INV_LA[x.la] || x.la}${x.cand ? (x.sens === "depinde" ? `: ${x.cand}` : `; doar când: ${x.cand}`) : ""})`;
 const invatatLa = (...unde) =>
   INVATAT.filter((x) => (Array.isArray(x.unde) ? x.unde : []).some((u) => unde.includes(u)));
 

@@ -1,10 +1,11 @@
 /* ---------- reclama, după ce rulează: câți oameni trebuie, ce spun cifrele, învățătura. Doar socoteală, fără Claude ---------- */
 /* Pragurile sunt cele din unelte/invatat.mjs; un test le ține la fel, ca pagina și repo-ul să spună același lucru. */
-const R_PRAG = { regula: 0.01, semn: 0.2, minim: 30, nuConteaza: 0.15 };
+const R_PRAG = { regula: 0.01, semn: 0.2, minim: 30, putine: 20, nuConteaza: 0.15 };
 /* ce se poate număra, întâi ce îi folosește unui magazin; [au făcut, fac] */
 const R_DID = {
   comanda: ["au comandat", "comandă"],
   clic: ["au apăsat", "apasă"],
+  raspuns: ["au răspuns", "răspund"],
   oprire: ["s-au oprit", "se opresc"],
   tinere: ["au rămas", "rămân"],
   distribuire: ["au dat mai departe", "dau mai departe"],
@@ -12,6 +13,8 @@ const R_DID = {
   intelegere: ["au înțeles", "înțeleg"],
   amintire: ["au ținut minte", "țin minte"],
 };
+/* ce se numără de obicei la felul ăsta de material; omul poate alege altceva */
+const rCount = (kind) => (isAny(kind) ? "raspuns" : isSearch(kind) ? "clic" : "comanda");
 const R_GROW = [0.2, 0.3, 0.5, 1];
 /* câți trebuie să vadă fiecare variantă ca să prinzi creșterea; null când ar trece de 100 din 100 */
 const adNeed = (base, grow) => (base > 0 && base * (1 + grow) < 1 ? catiTrebuie(base, grow) : null);
@@ -52,7 +55,7 @@ function abVerdict(t) {
         ? "regula"
         : small
           ? "nu-conteaza"
-          : D.p <= R_PRAG.semn
+          : D.p <= R_PRAG.semn && t.a.f + t.b.f >= R_PRAG.putine
             ? "semn"
             : "nimic";
   /* două variante arătate în zile diferite sunt o comparație, nu un test: cel mult semn */
@@ -106,7 +109,14 @@ function abSay(t, v = abVerdict(t)) {
       line,
       more: `${v.p <= R_PRAG.regula ? `Diferența e mare, dar la una dintre variante ${did} doar ${fmt(v.few)}: sub ${R_PRAG.minim} nu ne bazăm pe ea.` : `Din întâmplare, o diferență ca asta apare ${abTimes(v.p)}.`} Repetă testul înainte să hotărăști.${apart}`,
     };
-  const need = adNeed((t.a.f + t.b.f) / (t.a.v + t.b.v), 0.5);
+  const need = adNeed((t.a.f + t.b.f) / (t.a.v + t.b.v), 0.5),
+    all = t.a.f + t.b.f;
+  if (all < R_PRAG.putine)
+    return {
+      cap: "Prea puține cifre ca să se vadă ceva",
+      line,
+      more: `Cu totul, ${did} ${fmt(all)}. Sub ${R_PRAG.putine}, orice diferență poate fi întâmplare. Lasă testul să meargă mai mult sau numără ceva ce se întâmplă mai des.`,
+    };
   return {
     cap: "Nu se vede nicio diferență",
     line,
@@ -153,7 +163,10 @@ function abLesson(t, kind, { cifre = false, azi = new Date().toISOString().slice
     ["dovada", t.same ? "test-propriu" : "masuratori"],
     ["variante", `A = ${one(t.a.n, 160)} | B = ${one(t.b.n, 160)}`],
     ...(cifre
-      ? [["rezultat", `A ${t.a.f} din ${t.a.v} | B ${t.b.f} din ${t.b.v}`]]
+      ? [
+          ["rezultat", `A ${t.a.f} din ${t.a.v} | B ${t.b.f} din ${t.b.v}`],
+          ["cifre", "publice"],
+        ]
       : t.same
         ? [["rezultat", "privat"]]
         : []),

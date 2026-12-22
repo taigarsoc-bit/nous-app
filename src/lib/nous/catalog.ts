@@ -19,6 +19,14 @@ import { batchMind } from "@/lib/nous/data/batch-mind";
 import { batchSocial } from "@/lib/nous/data/batch-social";
 import { batchAdsSeen } from "@/lib/nous/data/batch-ads-seen";
 import { batchAdsTrust } from "@/lib/nous/data/batch-ads-trust";
+import { batchAdsMeasure } from "@/lib/nous/data/batch-ads-measure";
+import { batchOffers } from "@/lib/nous/data/batch-offers";
+import { batchSearch } from "@/lib/nous/data/batch-search";
+import { batchMessages } from "@/lib/nous/data/batch-messages";
+import { batchTalk } from "@/lib/nous/data/batch-talk";
+import { batchLoyal } from "@/lib/nous/data/batch-loyal";
+import { batchStory } from "@/lib/nous/data/batch-story";
+import { batchSenses } from "@/lib/nous/data/batch-senses";
 import { researchById } from "@/lib/nous/research";
 
 export const nodes: { id: NodeId; label: string; role: string; x: number; y: number }[] = [
@@ -82,6 +90,14 @@ export const entries: Entry[] = attachResearch([
   ...batchMind,
   ...batchAdsSeen,
   ...batchAdsTrust,
+  ...batchAdsMeasure,
+  ...batchOffers,
+  ...batchSearch,
+  ...batchMessages,
+  ...batchTalk,
+  ...batchLoyal,
+  ...batchStory,
+  ...batchSenses,
   ...batchMemory,
 ]);
 

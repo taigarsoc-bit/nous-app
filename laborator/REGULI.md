@@ -313,7 +313,11 @@ sigură oprește, o lipsă care se repară doar pică. Ce n-a putut fi verificat
 - **Cum repari:** Deschide linkul, corectează faptul sau scoate-l.
 - **De unde:** căutarea făcută de Claude la analiza asta; linkurile sunt la „Faptele de verificat”.
 
-## Reclame, produse, poze și pagini de magazin
+## Reclame, produse, pagini de magazin și orice altceva
+
+„altceva decât o reclamă” înseamnă orice alt material: un mesaj, o ofertă, un meniu, un afiș, un discurs, un nume. Acolo se
+aplică doar regulile care țin la orice text sau imagine; cele din lege opresc materialul și când nu se vinde nimic, fiindcă
+o grabă falsă sau o părere inventată păcălește la fel.
 
 Regulile din lege și cele ale platformelor sunt o listă de verificare, nu sfat de avocat. Legile românești au fost citite în
 copii neoficiale la zi, fiindcă portalul oficial nu s-a deschis; la o amendă sau la un caz neclar, verifică pe
@@ -321,36 +325,49 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r1. Se vede din prima ce vinzi
 
-- **La:** orice material
+- **La:** orice material, în afară de: reclamă în căutarea Google
 - **Cum se verifică:** citită de Claude
 - **Dovada:** studiu
 - **De ce contează:** Cele mai multe reclame primesc o singură privire. Dacă omul nu înțelege ce e, trece mai departe.
 - **Cum repari:** Arată produsul mare sau scrie în primele cuvinte ce este: „rucsac de oraș, 20 de litri”.
 - **De unde:** Elsen, Pieters și Wedel, Journal of Marketing Research, 2016: reclamele care arată imediat ce vând plac și după o clipă, și după o privire lungă; cele misterioase displac la o privire scurtă. S-a măsurat plăcerea, nu vânzarea.
 - **Întrebarea pusă lui Claude:** Uită-te o secundă la imagine și la primele cuvinte (sau doar la titlu și la prima propoziție, dacă nu ai imagine). Poate un om care nu cunoaște firma să spună ce fel de produs se vinde aici? Răspunde DA doar dacă se poate numi felul produsului.
+- **Altfel la „altceva decât o reclamă”:**
+  - **Se numește:** Se vede din prima despre ce e vorba
+  - **Dovada:** practică
+  - **De ce contează:** Omul hotărăște din primele cuvinte dacă merge mai departe.
+  - **Cum repari:** Pune în primele cuvinte ce este și pe cine privește: „Sâmbătă curățăm curtea blocului”.
+  - **De unde:** Elsen, Pieters și Wedel, Journal of Marketing Research, 2016, dar pe reclame: cele care arată imediat despre ce sunt plac și după o clipă. La mesaje, meniuri sau discursuri n-am găsit un test, deci aici e practică.
+  - **Întrebarea pusă lui Claude:** Citește doar titlul și prima propoziție sau uită-te o secundă la imagine. Poate cineva care nu știe nimic dinainte să spună despre ce e vorba și pe cine privește? La un nume: se poate ghici din ce domeniu e? DA doar dacă se poate numi subiectul.
 
 ### r2. Un singur lucru mare în imagine
 
-- **La:** reclamă: text cu imagine; postare de produs; poza unui produs
+- **La:** reclamă: text cu imagine; postare de produs; poza unui produs; altceva decât o reclamă
 - **Cum se verifică:** citită de Claude
 - **Dovada:** studiu
 - **De ce contează:** Fiecare lucru în plus ia din atenția celui important.
 - **Cum repari:** Scoate întâi etichetele, al doilea text și decorul. Lasă produsul cel mai mare, spre mijloc.
 - **De unde:** Orquin, Lahm și Stojić, Psychological Bulletin, 2021 (122 de rezultate adunate): privirea merge la ce e central (ρ = 0,43), la ce e mare (ρ = 0,35) și unde sunt puține lucruri în jur (ρ = 0,24); culoarea tare ajută mult mai puțin (ρ = 0,13). Pragul de 5 elemente e al nostru.
 - **Întrebarea pusă lui Claude:** Numără elementele separate din imagine (produs, om, fiecare bloc de text, siglă, etichetă, săgeată, obiect de decor). DA doar dacă produsul sau oferta e cel mai mare element și sunt cel mult 5 elemente; spune câte ai numărat și care e cel mai mare.
+- **Altfel la „altceva decât o reclamă”:**
+  - **Cum repari:** Scoate întâi ornamentele și al doilea text. Lasă lucrul important cel mai mare, spre mijloc.
+  - **Întrebarea pusă lui Claude:** Numără elementele separate din imagine (om, obiect, fiecare bloc de text, siglă, săgeată, decor). DA doar dacă lucrul important e cel mai mare element și sunt cel mult 5 elemente; spune câte ai numărat și care e cel mai mare. NA la un meniu, un program sau un tabel, unde omul caută un rând anume.
 
 ### r3. Textul din imagine se citește pe telefon
 
-- **La:** reclamă: text cu imagine; postare de produs
+- **La:** reclamă: text cu imagine; postare de produs; altceva decât o reclamă
 - **Cum se verifică:** numărată de calculator
 - **Dovada:** studiu
 - **De ce contează:** Textul prea mic nu se citește, iar cel uriaș nu ajută mai mult decât cel mediu.
 - **Cum repari:** Taie din cuvinte, apoi mărește literele: cele mici la cel puțin 24 de pixeli, mesajul principal la cel puțin 38, pe o imagine lată de 1080.
 - **De unde:** Farace și colab., Journal of Marketing, 2026: aceeași reclamă pe Facebook, cu text mic, mediu și mare, a adus 0,15%, 0,33% și 0,26% clicuri (165.617 afișări, pe calculator; o singură reclamă, cu o poză de schi, a unei firme inventate pentru test). La pozele liniștite, cum e un produs pe masă, aceiași cercetători n-au văzut un efect constant. Legge și Bigelow, Journal of Vision, 2011: sub 1,4 mm litera mică se citește mult mai încet. Pragurile în procente din lățime sunt calculul nostru.
+- **Altfel la „altceva decât o reclamă”:**
+  - **Se numește:** Textul din imagine se citește ușor
+  - **Cum repari:** Taie din cuvinte, apoi mărește literele: cele mici la cel puțin 24 de pixeli, mesajul principal la cel puțin 38, pe o imagine lată de 1080. Dacă o tipărești, verifică mărimea pe hârtie.
 
 ### r4. Textul iese clar din fundal
 
-- **La:** reclamă: text cu imagine; postare de produs
+- **La:** reclamă: text cu imagine; postare de produs; altceva decât o reclamă
 - **Cum se verifică:** numărată de calculator
 - **Dovada:** studiu
 - **De ce contează:** La citit contează cât de luminos e textul față de fundal, nu ce culoare are.
@@ -368,13 +385,18 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r6. Textul nu acoperă produsul, fața sau zona butoanelor
 
-- **La:** reclamă: text cu imagine; postare de produs
+- **La:** reclamă: text cu imagine; postare de produs; altceva decât o reclamă
 - **Cum se verifică:** citită de Claude
 - **Dovada:** studiu
 - **De ce contează:** Textul pus peste subiect face imaginea dezordonată, iar ce e sub butoanele aplicației nu se vede.
 - **Cum repari:** Mută textul pe o parte goală din imagine: cer, perete, masă. Dacă nu e loc, lasă imaginea fără text.
 - **De unde:** Farace și colab., Journal of Marketing, 2026: pe o poză de surf, același text pus la margine a adus 0,74% clicuri, în mijloc 0,62% (diferență la limita întâmplării). Marginile acoperite de aplicație sunt din ghidul Meta pentru Stories și Reels, citit la 22 decembrie 2026.
 - **Întrebarea pusă lui Claude:** Textul pus pe imagine acoperă fața cuiva, partea importantă a produsului sau stă lipit de margini? La o imagine înaltă (9:16), zona liberă e fără 14% sus, 35% jos și 6% pe laturi. DA dacă textul e într-un loc liber; NA dacă imaginea nu are text pus peste ea.
+- **Altfel la „altceva decât o reclamă”:**
+  - **Se numește:** Textul nu acoperă fața sau lucrul important
+  - **De ce contează:** Textul pus peste subiect face imaginea dezordonată.
+  - **De unde:** Farace și colab., Journal of Marketing, 2026: pe o poză de surf pusă ca reclamă, același text pus la margine a adus 0,74% clicuri, în mijloc 0,62% (diferență la limita întâmplării).
+  - **Întrebarea pusă lui Claude:** Textul pus pe imagine acoperă fața cuiva sau lucrul important din ea? DA dacă textul stă într-un loc liber; NA dacă imaginea nu are text pus peste ea.
 
 ### r7. Poza principală e curată: produsul întreg, fără text
 
@@ -418,22 +440,31 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r11. Spune ce câștigă omul, concret
 
-- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs; pagina unui produs; pagina de acasă a magazinului
+- **La:** orice material, în afară de: poza unui produs
 - **Cum se verifică:** citită de Claude
 - **Dovada:** studiu
 - **De ce contează:** Oamenii dau mai departe ce îi emoționează și cumpără când înțeleg la ce le folosește.
 - **Cum repari:** Scrie o propoziție de felul „face asta, ca tu să poți asta”, cu ceva ce omul poate verifica.
 - **De unde:** Akpinar și Berger, Journal of Marketing Research, 2017: emoția aduce distribuiri, iar informația despre folos crește dorința de cumpărare. Cel mai bine merge emoția în care produsul face parte din poveste.
 - **Întrebarea pusă lui Claude:** Citează propoziția care spune un folos pe care omul îl poate verifica: ce face produsul, pentru cine, cât sau în cât timp. DA doar dacă există cel puțin una. „Premium”, „de calitate” sau „cel mai bun” nu sunt folos.
+- **Altfel la „altceva decât o reclamă”:**
+  - **Se numește:** Spune concret la ce îi folosește omului
+  - **De ce contează:** Omul merge mai departe când vede că îl privește pe el.
+  - **Cum repari:** Scrie într-o propoziție ce primește sau ce află omul: cât, când, ce se schimbă pentru el.
+  - **De unde:** Bhargava și Manoli, American Economic Review, 2015 (35.050 de scrisori trimise de fiscul din SUA): când suma pe care o puteau primi era scrisă în titlu, au răspuns 31 din 100, față de 23. E un test pe scrisori, nu pe orice fel de material.
+  - **Întrebarea pusă lui Claude:** Citează propoziția care spune de ce îl privește pe om: ce primește, ce află, ce se schimbă pentru el, cât sau când. Vorbe mari ca „deosebit” sau „o experiență unică” nu ajung. DA dacă există cel puțin una. NA la un nume sau la ceva făcut doar ca să fie privit.
 
 ### r12. Fapte, nu laude
 
-- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs; pagina unui produs; pagina de acasă a magazinului
+- **La:** orice material, în afară de: poza unui produs
 - **Cum se verifică:** numărată de calculator
 - **Dovada:** studiu
 - **De ce contează:** O laudă o poate scrie oricine. Un fapt se poate verifica.
 - **Cum repari:** Șterge laudele și pune în locul lor un fapt: materialul, mărimea, cât ține.
 - **De unde:** Rocklage și Fazio, Journal of Marketing Research, 2020: la produse cumpărate pentru folos, cuvintele foarte entuziaste scad încrederea; la cele de plăcere, ajută. Studiul e pe recenzii. Pragul de două laude la 100 de cuvinte e al nostru.
+- **Altfel la „altceva decât o reclamă”:**
+  - **Cum repari:** Șterge laudele și pune în locul lor un fapt: ce s-a întâmplat, cât, când, cine.
+  - **De unde:** Rocklage și Fazio, Journal of Marketing Research, 2020, pe recenzii: la lucruri cumpărate pentru folos, cuvintele foarte entuziaste scad încrederea; la cele de plăcere, ajută. Pragul de trei laude la 100 de cuvinte e al nostru. La o urare, câteva laude sunt la locul lor.
 
 ### r13. O singură cerere, clară
 
@@ -446,16 +477,20 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r14. Ușor de citit
 
-- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs; pagina unui produs; pagina de acasă a magazinului
+- **La:** orice material, în afară de: reclamă în căutarea Google; poza unui produs
 - **Cum se verifică:** numărată de calculator
 - **Dovada:** practică
 - **De ce contează:** Pe telefon, o propoziție lungă se pierde. Una scurtă se înțelege din prima.
 - **Cum repari:** Împarte propozițiile lungi: o idee, o propoziție.
 - **De unde:** Practica celor care scriu pentru web; pragurile (în medie cel mult 16 cuvinte pe propoziție, nicio propoziție peste 30) sunt de lucru.
+- **Altfel la „altceva decât o reclamă”:**
+  - **Dovada:** studiu
+  - **De ce contează:** O propoziție lungă se pierde, și pe telefon, și la auz. Una scurtă se înțelege din prima.
+  - **De unde:** Bhargava și Manoli, American Economic Review, 2015 (35.050 de scrisori trimise de fiscul din SUA): scrisoarea scurtată, pe o singură față și cu litere mai mari, a adus 23 de răspunsuri la 100, față de 14. Pragurile (în medie cel mult 16 cuvinte pe propoziție, niciuna peste 30) sunt ale noastre.
 
 ### r15. Emoția vine din produs
 
-- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs; pagina unui produs; pagina de acasă a magazinului
+- **La:** orice material, în afară de: reclamă în căutarea Google; poza unui produs; altceva decât o reclamă
 - **Cum se verifică:** citită de Claude
 - **Dovada:** studiu
 - **De ce contează:** Dacă scoți produsul și povestea emoționează la fel, emoția nu lucrează pentru tine.
@@ -494,17 +529,19 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r19. Prețul întreg, de la început
 
-- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs; pagina unui produs; pagina de acasă a magazinului
+- **La:** orice material, în afară de: poza unui produs
 - **Cum se verifică:** numărată de calculator
 - **Dovada:** lege
 - **De ce contează:** Cine vede totul din prima compară corect. Costul aflat la final e o păcăleală, chiar dacă aduce bani.
 - **Cum repari:** Scrie prețul întreg, cu taxe, și lângă el cât costă livrarea. Fără „preț în privat”.
 - **De unde:** OUG 34/2014, art. 6 alin. (1) lit. e) și alin. (6): prețul total, cu toate taxele, și costul livrării se spun înainte de comandă; costul nespus nu e datorat. Blake și colab., Marketing Science, 2021: taxele arătate abia la final aduc mai mulți bani tocmai fiindcă oamenii nu le văd. ([pagina citită la 2026-12-22](https://www.rubinian.com/oug-34-2014-drepturile-consumatorilor-contracte-cu-profesionistii))
 - **Poate opri publicarea.**
+- **Altfel la „altceva decât o reclamă”:**
+  - **Cum repari:** Scrie prețul întreg, cu taxe, și ce intră în el. Fără „preț în privat”.
 
 ### r20. Prețul tăiat e adevărat
 
-- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs; pagina unui produs; pagina de acasă a magazinului
+- **La:** orice material, în afară de: poza unui produs
 - **Cum se verifică:** numărată de calculator
 - **Dovada:** lege
 - **De ce contează:** Oamenii plătesc mai mult când cifra tăiată e mai mare. De aceea o cifră umflată îi înșală de-a dreptul.
@@ -514,7 +551,7 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r21. Reducerea se înțelege și socoteala iese
 
-- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs; pagina unui produs; pagina de acasă a magazinului
+- **La:** orice material, în afară de: poza unui produs
 - **Cum se verifică:** numărată de calculator
 - **Dovada:** practică
 - **De ce contează:** Cine vede „−50%” și află apoi o condiție se simte păcălit.
@@ -523,27 +560,35 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r22. Graba e adevărată
 
-- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs; pagina unui produs; pagina de acasă a magazinului
+- **La:** orice material, în afară de: poza unui produs
 - **Cum se verifică:** numărată de calculator
 - **Dovada:** lege
 - **De ce contează:** Graba falsă îi ia omului timpul de gândire, iar câștigul e mic sau zero.
 - **Cum repari:** Scrie ziua și ora la care se termină oferta, dacă chiar se termină atunci. Altfel, scoate graba.
 - **De unde:** Legea 363/2007, anexa 1, practici înșelătoare, punctul 7: e interzis să spui fals că oferta ține foarte puțin; Comisia Europeană pune aici și cronometrele false. Hmurovic și colab., Journal of Marketing Research, 2023: pe internet, oferta cu termen nu bate constant aceeași ofertă fără termen. ([pagina citită la 2026-12-22](https://www.rubinian.com/legea-363-2007-combaterea-practicilor-incorecte-ale-comerciantilor))
 - **Poate opri publicarea.**
+- **Altfel la „altceva decât o reclamă”:**
+  - **De ce contează:** Graba falsă îi ia omului timpul de gândire. Când o descoperă, nu te mai crede nici la cea adevărată.
+  - **Cum repari:** Scrie până când, dacă termenul e adevărat. Altfel, scoate graba.
+  - **De unde:** Legea 363/2007, anexa 1, practici înșelătoare, punctul 7: cine vinde ceva n-are voie să spună fals că oferta ține foarte puțin. Pentru orice altceva, e o linie roșie din regulile noastre comune: nu grăbim pe nimeni cu un termen inventat. ([pagina citită la 2026-12-22](https://www.rubinian.com/legea-363-2007-combaterea-practicilor-incorecte-ale-comerciantilor))
 
 ### r23. Stocul mic e adevărat
 
-- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs; pagina unui produs; pagina de acasă a magazinului
+- **La:** orice material, în afară de: poza unui produs
 - **Cum se verifică:** numărată de calculator
 - **Dovada:** lege
 - **De ce contează:** „Ultimele bucăți” la tot magazinul nu mai crede nimeni.
 - **Cum repari:** Scrie câte bucăți sunt cu adevărat în stoc. Altfel, scoate propoziția.
 - **De unde:** Orientările Comisiei Europene la Directiva 2005/29/CE, secțiunea 4.2.7: stocul mic inventat e pe lista neagră, ca graba falsă. Barton, Zlatevska și Oppewal, Journal of Retailing, 2022 (416 rezultate): raritatea ajută puțin (0,31) și aproape totul s-a măsurat pe intenție, nu pe cumpărături. ([pagina citită la 2026-12-22](https://publications.europa.eu/resource/celex/52021XC1229%2805%29))
 - **Poate opri publicarea.**
+- **Altfel la „altceva decât o reclamă”:**
+  - **Se numește:** Locurile puține sunt adevărate
+  - **De ce contează:** „Ultimele locuri”, spus de fiecare dată, nu mai crede nimeni.
+  - **Cum repari:** Scrie câte sunt cu adevărat. Altfel, scoate propoziția.
 
 ### r24. „Gratuit” fără ascunzișuri
 
-- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs; pagina unui produs; pagina de acasă a magazinului
+- **La:** orice material, în afară de: poza unui produs
 - **Cum se verifică:** citită de Claude
 - **Dovada:** lege
 - **De ce contează:** Când omul simte că mai are ceva de dat, „gratuit” îl face bănuitor.
@@ -554,7 +599,7 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r25. Rata stă lângă suma întreagă
 
-- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs; pagina unui produs; pagina de acasă a magazinului
+- **La:** orice material, în afară de: poza unui produs
 - **Cum se verifică:** numărată de calculator
 - **Dovada:** lege
 - **De ce contează:** „49 de lei pe lună” sună mic până afli de câte luni.
@@ -564,17 +609,19 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r26. Abonamentul spune cât, cât de des și cum se oprește
 
-- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs; pagina unui produs; pagina de acasă a magazinului
+- **La:** orice material, în afară de: poza unui produs
 - **Cum se verifică:** numărată de calculator
 - **Dovada:** lege
 - **De ce contează:** Banii luați din uitare nu sunt un acord.
 - **Cum repari:** Scrie lângă preț cât se plătește, cât de des și cum se oprește.
 - **De unde:** OUG 34/2014, art. 6: durata, reînnoirea și felul în care oprești contractul se spun înainte de comandă. Miller, Sahni și Strulov-Shlain, manuscris din 2026 (1,4 milioane de cititori ai unui ziar): oferta care se reînnoia singură a fost luată cu 35% mai rar; oamenii știu că vor uita s-o oprească. ([pagina citită la 2026-12-22](https://www.rubinian.com/oug-34-2014-drepturile-consumatorilor-contracte-cu-profesionistii))
 - **Poate opri publicarea.**
+- **Altfel la „altceva decât o reclamă”:**
+  - **Cum repari:** Scrie cât se plătește, cât de des și cum se oprește.
 
 ### r27. Fiecare promisiune are dovadă
 
-- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs; pagina unui produs; pagina de acasă a magazinului
+- **La:** orice material, în afară de: poza unui produs
 - **Cum se verifică:** citită de Claude
 - **Dovada:** lege
 - **De ce contează:** „Cel mai bun”, „nr. 1”, „garantat” sau „testat” fără hârtie se întorc împotriva ta.
@@ -582,40 +629,55 @@ legislatie.just.ro sau întreabă un avocat.
 - **De unde:** Legea 363/2007, art. 11: la control, dovada pentru ce afirmi o aduci tu; dacă lipsește sau e slabă, afirmația se socotește inexactă. O’Keefe și Hoeken, Frontiers in Psychology, 2021: mai multe dovezi conving mai bine decât puține (r = 0,225, 31 de comparații). ([pagina citită la 2026-12-22](https://www.rubinian.com/legea-363-2007-combaterea-practicilor-incorecte-ale-comerciantilor))
 - **Poate opri publicarea.**
 - **Întrebarea pusă lui Claude:** Fă lista afirmațiilor care cer dovadă: superlative („cel mai”, „nr. 1”, „lider”), „garantat”, „testat”, „recomandat de medici”, cifre de rezultat, comparații cu alții. Pentru fiecare, vezi dacă dovada e scrisă la DOVEZILE AUTORULUI sau în text. O exagerare evidentă, pe care nimeni nu o ia la propriu, nu cere dovadă. DA dacă nu există astfel de afirmații ori toate au dovadă.
+- **Altfel la „altceva decât o reclamă”:**
+  - **Se numește:** Ce spui ca sigur are dovadă
+  - **De ce contează:** „Studiile arată” sau „nr. 1”, fără sursă, te fac greu de crezut.
+  - **Cum repari:** Spune de unde știi sau scrie doar ce poți arăta: un fapt, în loc de „cel mai bun” sau „studiile arată”.
+  - **De unde:** Legea 363/2007, art. 11, când vinzi ceva: dovada pentru ce afirmi o aduci tu. Pentru orice text: O’Keefe și Hoeken, Frontiers in Psychology, 2021, mai multe dovezi conving mai bine decât puține (r = 0,225, 31 de comparații). ([pagina citită la 2026-12-22](https://www.rubinian.com/legea-363-2007-combaterea-practicilor-incorecte-ale-comerciantilor))
+  - **Întrebarea pusă lui Claude:** Fă lista lucrurilor spuse ca sigure și care cer dovadă: „cel mai”, „nr. 1”, „garantat”, „dovedit”, cifre, studii, comparații, lucruri spuse despre alții. Pentru fiecare, vezi dacă dovada sau sursa e scrisă la DOVEZILE AUTORULUI sau în text. Prețul, ora și locul, o urare, o părere spusă ca părere și o exagerare evidentă nu cer dovadă. DA dacă nu există astfel de lucruri ori toate au dovadă.
 
 ### r28. Fără promisiuni de sănătate nepermise
 
-- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs; pagina unui produs; pagina de acasă a magazinului
+- **La:** orice material, în afară de: poza unui produs
 - **Cum se verifică:** numărată de calculator
 - **Dovada:** lege
 - **De ce contează:** O promisiune de vindecare face rău unui om bolnav și îți închide contul de reclame.
 - **Cum repari:** Scoate promisiunea. Spune ce este produsul și ce conține.
 - **De unde:** Regulamentul (UE) 1169/2011, art. 7: un aliment nu se laudă că previne, tratează sau vindecă o boală. Regulamentul (CE) 1924/2006, art. 10 și 12, pentru suplimente. Legea 363/2007, anexa 1, punctul 17, pentru orice produs. Meta și TikTok resping și ele astfel de reclame. ([pagina citită la 2026-12-22](https://publications.europa.eu/resource/celex/02006R1924-20141213))
 - **Poate opri publicarea.**
+- **Altfel la „altceva decât o reclamă”:**
+  - **De ce contează:** O promisiune de vindecare face rău unui om bolnav, oricât de bine e spusă.
+  - **Cum repari:** Scoate promisiunea. Spune ce este sau ce faci, fără să promiți că vindecă.
 
 ### r29. Recenziile sunt adevărate și spui cum le verifici
 
-- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs; pagina unui produs; pagina de acasă a magazinului
+- **La:** orice material, în afară de: poza unui produs
 - **Cum se verifică:** numărată de calculator
 - **Dovada:** lege
 - **De ce contează:** Recenziile slabe, lăsate la vedere, fac credibile pe cele bune.
 - **Cum repari:** Folosește doar recenzii de la clienți adevărați. Pe pagină, scrie și cum verifici că sunt ale lor.
 - **De unde:** Legea 363/2007, art. 7 alin. (6): cumpărătorul are acces la toate recenziile, iar tu spui dacă și cum verifici că sunt de la cumpărători; anexa 1, punctele 26 și 27: recenziile false sunt interzise. ([pagina citită la 2026-12-22](https://www.rubinian.com/legea-363-2007-combaterea-practicilor-incorecte-ale-comerciantilor))
 - **Poate opri publicarea.**
+- **Altfel la „altceva decât o reclamă”:**
+  - **Se numește:** Părerile altora sunt adevărate
+  - **De ce contează:** Cine citește poate întreba cine a spus asta. La o părere inventată, nu e nimeni de întrebat.
+  - **Cum repari:** Folosește doar păreri de la oameni adevărați, cu voia lor.
 
 ### r30. Frica vine cu o ieșire
 
-- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs; pagina unui produs; pagina de acasă a magazinului
+- **La:** orice material, în afară de: poza unui produs
 - **Cum se verifică:** citită de Claude
 - **Dovada:** studiu
 - **De ce contează:** Frica fără ieșire doar apasă, iar cea umflată e interzisă.
 - **Cum repari:** Spune pericolul la mărimea lui adevărată și un pas pe care omul îl poate face azi. Altfel, scoate-l.
 - **De unde:** Tannenbaum și colab., Psychological Bulletin, 2015 (127 de lucrări, 27.372 de oameni): frica schimbă purtarea mai ales când mesajul spune și ce poate face omul; cele mai multe studii sunt despre sănătate. Pericolul umflat e interzis: Legea 363/2007, anexa 1, punctul 12.
 - **Întrebarea pusă lui Claude:** Dacă materialul vorbește de un pericol sau de o pierdere: e pericolul real, spus la mărimea lui, și îi spune omului un pas concret pe care îl poate face, nu doar „cumpără”? NA dacă nu apare niciun pericol.
+- **Altfel la „altceva decât o reclamă”:**
+  - **Întrebarea pusă lui Claude:** Dacă materialul vorbește de un pericol sau de o pierdere: e pericolul real, spus la mărimea lui, și îi spune omului un pas concret pe care îl poate face? NA dacă nu apare niciun pericol.
 
 ### r31. Fără milă, vină sau rușine
 
-- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs; pagina unui produs; pagina de acasă a magazinului
+- **La:** orice material, în afară de: poza unui produs
 - **Cum se verifică:** citită de Claude
 - **Dovada:** lege
 - **De ce contează:** Vina apăsată pe față se întoarce împotriva celui care o folosește.
@@ -623,6 +685,10 @@ legislatie.just.ro sau întreabă un avocat.
 - **De unde:** Legea 363/2007, anexa 1, practici agresive, punctul 7: e interzis să-i spui omului că îți pierzi slujba sau traiul dacă nu cumpără. Meta respinge reclamele la slăbit și cosmetice care îl fac pe om să se simtă prost cu el însuși. ([pagina citită la 2026-12-22](https://www.rubinian.com/legea-363-2007-combaterea-practicilor-incorecte-ale-comerciantilor))
 - **Poate opri publicarea.**
 - **Întrebarea pusă lui Claude:** Cere textul cumpărătura din milă, vină sau rușine („închidem dacă nu cumpărați”, „o mamă bună ar lua”, „ți-e rușine cu…”)? DA dacă nu există așa ceva.
+- **Altfel la „altceva decât o reclamă”:**
+  - **Cum repari:** Scoate vina sau rușinea. Spune simplu de ce e nevoie și ce poate face omul.
+  - **De unde:** Linie roșie din regulile noastre comune: fără rușine sau vină fără temei. Când vinzi ceva, ține și de lege: Legea 363/2007, anexa 1, practici agresive, punctul 7. ([pagina citită la 2026-12-22](https://www.rubinian.com/legea-363-2007-combaterea-practicilor-incorecte-ale-comerciantilor))
+  - **Întrebarea pusă lui Claude:** Îl face materialul pe om să se simtă vinovat, rușinat sau dator ca să facă ce i se cere („o mamă bună ar veni”, „numai tu n-ai plătit”, „ne dezamăgești”)? O nevoie adevărată, spusă simplu, e în regulă. DA dacă nu există așa ceva.
 
 ### r32. Nu îi spui omului ceva despre el
 
@@ -676,7 +742,7 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r37. Drepturile din lege nu sunt cadouri
 
-- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs; pagina unui produs; pagina de acasă a magazinului
+- **La:** orice material, în afară de: poza unui produs; altceva decât o reclamă
 - **Cum se verifică:** citită de Claude
 - **Dovada:** lege
 - **De ce contează:** Te poți lăuda doar cu ce dai în plus: 60 de zile de retur, retur plătit de tine, 5 ani garanție.
@@ -687,12 +753,17 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r38. Ai acord pentru oameni, muzică și poze străine
 
-- **La:** reclamă: text cu imagine; reclamă video: scenariul; postare de produs; poza unui produs; pagina unui produs; pagina de acasă a magazinului
+- **La:** orice material, în afară de: reclamă doar cu text; reclamă în căutarea Google
 - **Cum se verifică:** confirmată de om
 - **Dovada:** lege
 - **De ce contează:** Un like, o etichetare sau o comandă nu sunt un acord.
 - **Cum repari:** Cere acordul în scris, cu cuvântul „reclamă” în el. Ia muzica din biblioteca pentru firme a aplicației.
 - **De unde:** Codul civil, art. 73: omul poate interzice folosirea chipului și a vocii lui. Regulamentul (UE) 2016/679, art. 7: dovada acordului o păstrezi tu. TikTok și Meta: licențele muzicii din aplicație nu acoperă reclamele, în afară de biblioteca lor comercială. ([pagina citită la 2026-12-22](https://legeaz.net/noul-cod-civil/art-73-dreptul-la-propria-imagine-respectul-vietii-private-si-al-demnitatii-persoanei-umane-respectul-datorat-fiintei-umane-si-drepturilor-ei-inerente))
+- **Altfel la „altceva decât o reclamă”:**
+  - **Se numește:** Ai acordul oamenilor din imagine
+  - **De ce contează:** Că cineva s-a lăsat pozat nu înseamnă că vrea să fie arătat peste tot.
+  - **Cum repari:** Cere acordul celor care se văd, înainte să arăți imaginea. La copii, cere-l părinților.
+  - **De unde:** Codul civil, art. 73: omul poate interzice folosirea chipului și a vocii lui. Regulamentul (UE) 2016/679, art. 7: dovada acordului o păstrezi tu. O poză luată de pe internet are de obicei un autor. ([pagina citită la 2026-12-22](https://legeaz.net/noul-cod-civil/art-73-dreptul-la-propria-imagine-respectul-vietii-private-si-al-demnitatii-persoanei-umane-respectul-datorat-fiintei-umane-si-drepturilor-ei-inerente))
 
 ### r39. Reclama și pagina spun același lucru
 
@@ -705,7 +776,7 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r40. „Eco” doar cu un fapt dovedit
 
-- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs; pagina unui produs; pagina de acasă a magazinului
+- **La:** orice material, în afară de: poza unui produs; altceva decât o reclamă
 - **Cum se verifică:** numărată de calculator
 - **Dovada:** lege
 - **De ce contează:** „Cutia e din carton 100% reciclat” spune ceva. „Prietenos cu mediul” nu spune nimic.
@@ -715,7 +786,7 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r41. Produsul are voie pe platformă
 
-- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs
+- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs; reclamă în căutarea Google
 - **Cum se verifică:** citită de Claude
 - **Dovada:** regulă de platformă
 - **De ce contează:** O categorie interzisă îți poate închide contul, orice ai scrie în text.
@@ -723,15 +794,26 @@ legislatie.just.ro sau întreabă un avocat.
 - **De unde:** Regulile de reclamă Meta și TikTok, citite la 22 decembrie 2026: interzise, printre altele, tutunul și țigările electronice, armele, produsele pentru plăcere sexuală și, în România, medicamentele cu rețetă. Suplimentele, slăbirea și alcoolul merg numai către adulți, uneori cu acte. Lista nu e completă. ([pagina citită la 2026-12-22](https://transparency.meta.com/policies/ad-standards/))
 - **Poate opri publicarea.**
 - **Întrebarea pusă lui Claude:** Ce fel de produs e? NU dacă e tutun, nicotină, țigară electronică, armă, drog, produs pentru plăcere sexuală, medicament cu rețetă sau cutie-surpriză care promite lucruri scumpe. Dacă e supliment, produs de slăbit, alcool, medicament fără rețetă sau dispozitiv medical, răspunde DA și spune la „de_ce” că reclama merge numai către 18+ și poate cere acte. DA pentru restul.
+- **Altfel la „reclamă în căutarea Google”:**
+  - **Se numește:** Produsul are voie în reclamele Google
+  - **De ce contează:** O categorie interzisă îți poate opri contul, orice ai scrie în titluri.
+  - **Cum repari:** Caută întâi categoria ta în regulile Google Ads. La alcool, medicamente și jocuri de noroc, citește ce condiții sunt.
+  - **De unde:** Regulile Google Ads, citite la 22 decembrie 2026: nu primesc tutun, țigări electronice, arme, explozibili și droguri. Medicamentele cu rețetă cer aprobare și depind de țară. Alcoolul are voie în România, cu condiții, iar jocurile de noroc, doar cu licență. Lista nu e completă. ([pagina citită la 2026-12-22](https://support.google.com/adspolicy/answer/6014299?hl=en))
+  - **Întrebarea pusă lui Claude:** Ce fel de produs sau serviciu e? NU dacă e tutun, nicotină, țigară electronică, armă, muniție, exploziv, drog sau medicament cu rețetă. Dacă e alcool, supliment, produs de slăbit, medicament fără rețetă, joc de noroc sau produs pentru adulți, răspunde DA și spune la „de_ce” că Google are condiții pentru el. DA pentru restul.
 
 ### r42. Scris normal, fără strigăte
 
-- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs; pagina unui produs
+- **La:** orice material, în afară de: reclamă în căutarea Google; poza unui produs; pagina de acasă a magazinului
 - **Cum se verifică:** numărată de calculator
 - **Dovada:** regulă de platformă
 - **De ce contează:** „REDUCERI!!!” arată a spam. „Reduceri de 20% până duminică” spune ceva.
 - **Cum repari:** Scrie ca într-o propoziție obișnuită, cu literă mare doar la început și un singur semn la final.
 - **De unde:** Google Ads și TikTok nu permit cuvinte întregi cu majuscule, semne repetate („!!!”) sau simboluri puse în loc de litere. Meta scrie că oamenii le leagă de spam. ([pagina citită la 2026-12-22](https://support.google.com/adspolicy/answer/14847994?hl=en))
+- **Altfel la „altceva decât o reclamă”:**
+  - **Dovada:** practică
+  - **De ce contează:** Când totul strigă, nu se mai vede ce e important.
+  - **Cum repari:** Scrie ca într-o propoziție obișnuită, cu un singur semn la final.
+  - **De unde:** Practică: un text numai cu majuscule și cu „!!!” seamănă cu mesajele de care oamenii se feresc. Meta scrie, despre numele de produse, că oamenii pot lega majusculele de spam. Un titlu scurt cu majuscule e în regulă.
 
 ### r43. Pagina are ce cere legea în România
 
@@ -764,9 +846,135 @@ legislatie.just.ro sau întreabă un avocat.
 
 ### r46. Nota stă lângă numărul de recenzii
 
-- **La:** reclamă: text cu imagine; reclamă doar cu text; reclamă video: scenariul; postare de produs; pagina unui produs; pagina de acasă a magazinului
+- **La:** orice material, în afară de: poza unui produs
 - **Cum se verifică:** numărată de calculator
 - **Dovada:** studiu
 - **De ce contează:** O notă singură ascunde câți oameni au votat. Poate fi din trei păreri.
 - **Cum repari:** Scrie-le împreună: „4,8 din 5, din 212 recenzii”. Dacă sunt puține, spune câte.
 - **De unde:** Watson, Pocheptsova Ghosh și Trusov, Journal of Marketing, 2018 (7 studii, citit rezumatul): oamenii cântăresc nota împreună cu numărul de recenzii. Powell și colab., Psychological Science, 2017: iau uneori numărul mare drept calitate, deși nu e.
+
+### r47. Titlurile și descrierile încap la Google
+
+- **La:** reclamă în căutarea Google
+- **Cum se verifică:** numărată de calculator
+- **Dovada:** regulă de platformă
+- **De ce contează:** Google nu primește un rând mai lung, deci reclama nu pornește.
+- **Cum repari:** Scoate întâi vorbele care nu spun nimic („acum”, „de calitate”, „pentru tine”). Dacă tot nu încape, împarte ideea în două titluri.
+- **De unde:** Google Ads, „About responsive search ads”: titlul are cel mult 30 de caractere, iar descrierea cel mult 90 („support up to 30 characters”, „up to 90 characters each”). Limita e aceeași în orice limbă. Numărăm și spațiile, iar ă, â, î, ș și ț câte unul. ([pagina citită la 2026-12-22](https://support.google.com/google-ads/answer/7684791?hl=en))
+- **Poate opri publicarea.**
+
+### r48. Sunt destule titluri și descrieri
+
+- **La:** reclamă în căutarea Google
+- **Cum se verifică:** numărată de calculator
+- **Dovada:** regulă de platformă
+- **De ce contează:** Google alege singur ce titluri vede fiecare om. Din trei, nu are ce alege.
+- **Cum repari:** Mai scrie titluri, fiecare cu altă idee: ce este, la ce folosește, un fapt, prețul, livrarea, ce face omul.
+- **De unde:** Google Ads, „About responsive search ads”: cel puțin 3 titluri și 2 descrieri, cel mult 15 și 4. Cu cât sunt mai multe și mai diferite, cu atât Google are din ce alege. Pragul de 8 titluri și 3 descrieri e al nostru. ([pagina citită la 2026-12-22](https://support.google.com/google-ads/answer/7684791?hl=en))
+- **Poate opri publicarea.**
+
+### r49. Titlurile spun lucruri diferite
+
+- **La:** reclamă în căutarea Google
+- **Cum se verifică:** citită de Claude
+- **Dovada:** practică
+- **De ce contează:** Google pune până la trei titluri unul lângă altul. Dacă spun același lucru, ai pierdut un loc.
+- **Cum repari:** Păstrează-l pe cel mai limpede. În locul celuilalt pune o idee nouă: un fapt, prețul, livrarea, ce face omul.
+- **De unde:** Google Ads, „About Ad Strength”, citită la 22 decembrie 2026: cere titluri și descrieri unice și spune să nu repeți aceleași cuvinte, fraze sau idei. E sfatul platformei; n-am găsit un test făcut de altcineva.
+- **Întrebarea pusă lui Claude:** Grupează titlurile după ideea lor, nu după cuvinte: „Rucsac încăpător” și „Mult loc în rucsac” sunt aceeași idee. NU dacă măcar două titluri spun același lucru cu alte vorbe; citează-le pe amândouă, despărțite cu „ / ”. DA dacă fiecare aduce altceva.
+
+### r50. Cuvintele căutate apar în câteva titluri, nu în toate
+
+- **La:** reclamă în căutarea Google
+- **Cum se verifică:** numărată de calculator
+- **Dovada:** practică
+- **De ce contează:** Omul se uită după vorbele pe care le-a căutat. Dacă le vede în fiecare titlu, nu află nimic în plus.
+- **Cum repari:** Pune cuvintele căutate, spuse firesc, în 2–4 titluri. Restul titlurilor spun altceva.
+- **De unde:** Google Ads, „About responsive search ads” și „About Ad Strength”, citite la 22 decembrie 2026: pune măcar un cuvânt căutat în titluri, întreg, în același titlu, și scrie titluri cât mai diferite. Pragul „în cel mult două din trei titluri” e al nostru.
+
+### r51. Măcar un titlu spune un fapt despre ce vinzi
+
+- **La:** reclamă în căutarea Google
+- **Cum se verifică:** citită de Claude
+- **Dovada:** practică
+- **De ce contează:** În lista de rezultate, multe reclame zic „calitate” și „prețuri bune”. Un fapt te deosebește.
+- **Cum repari:** Scrie într-un titlu ceva ce omul poate verifica: mărimea, materialul, locul, programul, câți ani de garanție.
+- **De unde:** Google Ads, „Write successful text ads”, citită la 22 decembrie 2026: spune ce te face diferit. Legea „Cuvintele concrete” din atlas: ajută, dar puțin. N-am găsit un test independent pe titluri din căutare.
+- **Întrebarea pusă lui Claude:** Citează titlul care spune un fapt despre produs sau serviciu, ceva ce omul poate verifica: mărime, material, loc, program, termen, ce e inclus. „De calitate”, „profesionist”, „cel mai bun” și „prețuri mici” nu sunt fapte. DA dacă există cel puțin un astfel de titlu.
+
+### r52. Prețul sau oferta apare într-un titlu
+
+- **La:** reclamă în căutarea Google
+- **Cum se verifică:** numărată de calculator
+- **Dovada:** practică
+- **De ce contează:** Cine vede prețul știe la ce se duce. Cine nu și-l permite apasă mai rar, iar tu plătești clicurile.
+- **Cum repari:** Scrie într-un titlu prețul întreg sau oferta, exact cum e pe pagină.
+- **De unde:** Google Ads, „Write successful text ads”, citită la 22 decembrie 2026: pune prețul, oferta și ce ai doar tu, ca omul să aibă după ce hotărî. E sfatul platformei și nu dă nicio cifră.
+
+### r53. Măcar un titlu spune ce să facă omul
+
+- **La:** reclamă în căutarea Google
+- **Cum se verifică:** numărată de calculator
+- **Dovada:** practică
+- **De ce contează:** Cine a căutat e gata să facă ceva. Spune-i ce poate face dacă apasă.
+- **Cum repari:** Adaugă un titlu cu pasul următor: „Alege mărimea pe site”, „Cere o ofertă”, „Programează o vizită”.
+- **De unde:** Google Ads, „Write successful text ads”, citită la 22 decembrie 2026: spune limpede pasul următor. Pe reclame TV, cele care cereau un pas anume au adus mai multe vizite în minutele de după (Liaukonyte, Teixeira și Wilbur, Marketing Science, 2015).
+
+### r54. Fiecare titlu se înțelege singur
+
+- **La:** reclamă în căutarea Google
+- **Cum se verifică:** citită de Claude
+- **Dovada:** regulă de platformă
+- **De ce contează:** Google amestecă rândurile. Un titlu care continuă altul ajunge singur pe ecran.
+- **Cum repari:** Rescrie-l ca un gând întreg, fără „și”, „de aceea” sau „acesta” legate de alt rând.
+- **De unde:** Google Ads, „About responsive search ads”: titlurile și descrierile pot apărea în orice ordine și nu toate odată („may appear in any order”). „Style and spelling”: un rând care nu are sens nu e primit. ([pagina citită la 2026-12-22](https://support.google.com/adspolicy/answer/14848297?hl=en))
+- **Întrebarea pusă lui Claude:** Citește fiecare titlu și fiecare descriere ca și cum ar fi singure pe ecran, apoi lângă altele alese la întâmplare. NU dacă măcar un rând n-are sens fără altul sau spune ceva greșit lângă altul; citează-l. DA dacă toate stau singure.
+
+### r55. Scris cum cere Google
+
+- **La:** reclamă în căutarea Google
+- **Cum se verifică:** numărată de calculator
+- **Dovada:** regulă de platformă
+- **De ce contează:** Google respinge rândul, iar reclama poate sta pe loc până îl schimbi.
+- **Cum repari:** Scrie ca într-o propoziție obișnuită. Telefonul îl pui în Google la „elemente de apel”, nu în text.
+- **De unde:** Google Ads, „Editorial”: fără cuvinte întregi cu majuscule, semne repetate („flowers!!”), emoji, simboluri în loc de litere, număr de telefon, text tăiat sau „click aici”. „Clickbait ads”: fără „n-o să-ți vină să crezi”. Un cod de reducere, o prescurtare sau o marcă pot rămâne cu majuscule. ([pagina citită la 2026-12-22](https://support.google.com/adspolicy/answer/6021546?hl=en))
+- **Poate opri publicarea.**
+
+### r56. Pagina pe care o deschide spune același lucru
+
+- **La:** reclamă în căutarea Google
+- **Cum se verifică:** confirmată de om
+- **Dovada:** regulă de platformă
+- **De ce contează:** Omul care găsește altceva decât i s-a promis pleacă, iar clicul l-ai plătit.
+- **Cum repari:** Deschide pagina de pe telefon și compară: produsul, prețul, reducerea, stocul. Repară pagina sau reclama.
+- **De unde:** Google Ads, „Unavailable offers”: nu e voie să promiți un produs, un preț sau o ofertă pe care omul nu le găsește ușor pe pagină și nici un produs care nu e în stoc. „Destination requirements”: pagina trebuie să meargă, și pe telefon. ([pagina citită la 2026-12-22](https://support.google.com/adspolicy/answer/15937063?hl=en))
+
+### r57. O singură idee de ținut minte
+
+- **La:** altceva decât o reclamă
+- **Cum se verifică:** citită de Claude
+- **Dovada:** practică
+- **De ce contează:** Când toate par importante, omul nu știe pe care s-o țină minte.
+- **Cum repari:** Scrie într-o propoziție ce vrei să țină minte omul. Ce n-o ajută, scoți sau trimiți altă dată.
+- **De unde:** Rogers și Lasky-Fink, Boston Globe, 2020, și Behavioral Scientist, 2023: același e-mail, trimis la 7.002 oameni, a adus 4,8% răspunsuri când avea 49 de cuvinte și 2,7% când avea 127. E povestit de autori; n-am găsit articolul într-o revistă de știință. Câte idei încap n-a măsurat nimeni: „una” e practică.
+- **Întrebarea pusă lui Claude:** Spune în cel mult 10 cuvinte ce ar trebui să țină minte omul. NU dacă materialul împinge la fel de tare două lucruri fără legătură între ele; citează-l pe al doilea. La un meniu, un program sau o listă, DA dacă tot ce e acolo răspunde la aceeași întrebare. La un nume, DA dacă spune un singur lucru.
+
+### r58. Un singur pas următor, limpede
+
+- **La:** altceva decât o reclamă
+- **Cum se verifică:** citită de Claude
+- **Dovada:** practică
+- **De ce contează:** Cine e de acord are nevoie să știe ce face acum. Două cereri se încurcă între ele.
+- **Cum repari:** Încheie cu o singură cerere: ce face omul, unde și până când. De pildă: „Răspunde-mi până joi cu ora care ți se potrivește.”
+- **De unde:** Liaukonyte, Teixeira și Wilbur, Marketing Science, 2015, dar pe reclame TV: cele care cereau un pas anume au adus mai multe vizite în minutele de după. La mesaje, discursuri sau afișe n-am găsit un test, deci aici e practică.
+- **Întrebarea pusă lui Claude:** La CE VREA AUTORUL scrie ce ar trebui să facă omul după; dacă nu scrie nimic, o scoți din material. Se înțelege ce are de făcut, un singur lucru, ușor de făcut pe loc? NU dacă cererea lipsește, e ascunsă sau sunt mai multe la fel de tari. NA dacă materialul doar informează, urează sau numește ceva și nu trebuie să ceară nimic.
+
+### r59. Omul are tot ce-i trebuie ca să facă pasul
+
+- **La:** altceva decât o reclamă
+- **Cum se verifică:** citită de Claude
+- **Dovada:** practică
+- **De ce contează:** Dacă trebuie să mai întrebe ceva, omul amână și poate uita.
+- **Cum repari:** Adaugă ce lipsește: când, unde, cât costă, cât durează, pe cine întreabă.
+- **De unde:** Practică. Legea „Fricțiunea” din atlas ține în studii: un pas în plus schimbă ce fac oamenii. Studiile ei sunt pe comenzi și abonamente, nu pe mesaje.
+- **Întrebarea pusă lui Claude:** Citește ca omul căruia îi e făcut materialul. Ce ar trebui să mai întrebe înainte să facă pasul: când, unde, cât costă, cât durează, cine e, cum ajunge, până când? NU dacă lipsește ceva fără de care nu poate face pasul; citează cererea și spune la „de_ce” ce lipsește. NA dacă nu i se cere nimic.

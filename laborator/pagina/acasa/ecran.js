@@ -23,6 +23,15 @@ const hInline = (text, t, ids, live) =>
   hCodes(hGaps(text), ids, (L) =>
     L.map((id) => `\u00a0${hRefHtml(t, id, ids.indexOf(id) + 1, live)}`).join(""),
   ).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+/* Numerele la care răspunde un om, scrise de pagină sau de Claude: pe telefon se apasă pe ele. */
+const H_TEL = helpNow.match(/\b(?:112|0\d{3} \d{3} \d{3})\b/g);
+const hCall = (html) =>
+  html.replace(
+    new RegExp(`(?<!\\d)(?:${H_TEL.join("|")})(?!\\d)`, "g"),
+    (nr) => `<a href="tel:${nr.replace(/ /g, "")}">${nr}</a>`,
+  );
+/* un răspuns care dă numerele astea e pentru cineva la greu; 112 singur poate fi orice */
+const hHelps = (text) => H_TEL.some((nr) => nr.length > 3 && String(text).includes(nr));
 /* o variantă scrisă în chat nu are voie să aducă pe ascuns fapte noi: calculatorul caută cifre, nume, clienți, promisiuni */
 function hBrings(t, text) {
   const own = [
@@ -45,8 +54,26 @@ function hAnswerHtml(t, text, given, live) {
       return `<div class="newtext">${hGaps(x.v)}</div>${more.length ? `<p class="warn">Verifică înainte s-o folosești: aduce ${esc(more.slice(0, 3).join("; "))}.</p>` : ""}${live ? "" : `<div class="row">${hBtn(`data-h-vcopy="${t.n}:${k}"`, "Copiază")}${hBtn(`data-h-vrun="${t.n}:${k}"`, "Trece-o prin filtre", "ghost")}<span class="small" data-copy-msg role="status"></span></div>`}`;
     })
     .join("");
-  return `${body}${sure ? `<p class="sure"><b>Cât de sigur:</b> ${say(sure)}</p>` : ""}`;
+  const html = `${body}${sure ? `<p class="sure"><b>Cât de sigur:</b> ${say(sure)}</p>` : ""}`;
+  return hHelps(text) ? hCall(html) : html;
 }
+/* Răspunsul motorului din aplicație vine pe rânduri: numele legii, ce spune, cum o folosești, ce nu faci, cât e de sigură.
+   Rândurile rămân rânduri; lipite, ar fi un singur bloc de text. */
+const hEngineHtml = (text) =>
+  String(text)
+    .split(/\n\s*\n/)
+    .map((block) => {
+      const L = block
+        .split("\n")
+        .map((l) => l.trim())
+        .filter(Boolean);
+      return L.map((l, i) =>
+        !i && L.length > 1 && !/[.!?:;…”]$/.test(l)
+          ? `<h4>${esc(l)}</h4>`
+          : `<p>${esc(l).replace(/^\p{Lu}[^:.!?]{2,24}:(?=\s)/u, "<b>$&</b>")}</p>`,
+      ).join("");
+    })
+    .join("");
 /* un rând din „pe ce se sprijină”: numărul din răspuns, numele și cât de sigur e; se deschide pe loc */
 const hSupport = (id, k, name, word, body) =>
   `<details class="card" data-ref="${esc(id)}"><summary>${k ? `<span class="ref">${k}</span>` : ""}<span class="nm2">${esc(name)}<span class="small">${esc(word)}</span></span></summary>${body}</details>`;
@@ -87,14 +114,14 @@ function hLocal(t, failed) {
   const ids = Array.isArray(t.legi) ? t.legi : [];
   if (!ATLAS.length) return "<p>Se încarcă legile…</p>";
   if (failed) return hLawList(ids, "Până atunci, legile care se potrivesc cu vorbele tale:", false);
-  return `${ids.length ? "<p>Fără Claude nu pot să-ți răspund, dar legile astea vorbesc despre ce ai întrebat. Apasă pe una ca s-o citești.</p>" : "<p>N-am găsit nicio lege cu vorbele astea. Încearcă un cuvânt mai obișnuit: preț, poză, titlu, recenzii, grabă, emoție.</p>"}${hLawList(ids, "", false)}<p class="small">Răspunsul pe înțelesul tău, pozele și filtrele întregi merg pe claude.ai.</p>`;
+  return `${ids.length ? "<p>Fără Claude nu pot să-ți răspund, dar legile astea vorbesc despre ce ai întrebat. Apasă pe una ca s-o citești.</p>" : "<p>N-am găsit nicio lege cu vorbele astea. Încearcă un cuvânt mai obișnuit: preț, poză, titlu, recenzii, grabă, emoție.</p>"}${hLawList(ids, "", false)}<p class="small">Claude răspunde pe înțelesul tău, judecă pozele și trece materialul prin toate filtrele: merge pe claude.ai.</p>`;
 }
 
 /* ---------- un mesaj ---------- */
 function hPicsHtml(t) {
   const mem = H.files.get(t.n),
     src = (mem?.imgs || []).map((x) => (x.url ||= URL.createObjectURL(x.blob))),
-    L = src.length ? src : (t.poze || []).map((id) => "/_blob/" + encodeURIComponent(id));
+    L = src.length ? src : (t.poze || []).map(pozaLa);
   return L.length
     ? `<div class="mini">${L.map((u, i) => `<img src="${esc(u)}" alt="Poza ${i + 1} pusă de tine">`).join("")}</div>`
     : t.cate
@@ -163,7 +190,17 @@ function hMaterial(t) {
 }
 /* un mesaj oprit la mijloc are totuși ceva de arătat: un răspuns început sau o analiză salvată pe jumătate */
 const hKeptWork = (t) => t.spus || (t.doc && (hDocOf(t.doc) || !S.loaded[t.doc.split("/")[0]]));
-function hBody2(t) {
+/* numerele la care răspunde un om; pe telefon se apasă pe ele */
+function hHelpHtml(t) {
+  const lines = helpNow
+    .split("\n\n")
+    .map((p) => `<p>${hCall(esc(p))}</p>`)
+    .join("");
+  return `<div class="help">${lines}</div>${t.fel ? "" : `<p class="small">Era un text de verificat? ${hBtn(`data-h-not="${t.n}" aria-expanded="${H.asks.has(t.n)}"`, "Alege ce e", "lnk")}</p>${H.asks.has(t.n) ? hKindChips(t) : ""}`}`;
+}
+const hBody2 = (t) =>
+  t.ajutor ? `${hHelpHtml(t)}${t.fel || H.live.has(t.n) ? hBody3(t) : ""}` : hBody3(t);
+function hBody3(t) {
   const L = H.live.get(t.n);
   if (L)
     return `<div class="ans" aria-busy="true">${L.text ? hAnswerHtml(t, L.text, L.ids || [], true) : ""}</div>${hProgressHtml(t)}`;
@@ -175,9 +212,13 @@ function hBody2(t) {
   if (t.minte) return `${hKeepHtml(t)}${t.nota ? `<p class="warn">${esc(t.nota)}</p>` : ""}`;
   if (t.doc) return hMaterial(t);
   if (t.local) return hLocal(t, false);
-  const ids = hUsed(t.spus, Array.isArray(t.legi) ? t.legi : []),
-    /* un răspuns oprit la jumătate sau un text cerut de om nu sunt păreri de crezut sau nu */
-    bare = !ids.length && !t.rupt && !t.despre && !/\[\[\[/.test(t.spus);
+  const legi = Array.isArray(t.legi) ? t.legi : [];
+  if (t.motor)
+    return `<p class="warn">${esc(t.nota)}</p><div class="ans">${hEngineHtml(t.spus)}</div>${hLawList(legi, "Legile din răspuns; apasă ca să vezi dovada:", false)}`;
+  const ids = hUsed(t.spus, legi),
+    /* un răspuns oprit la jumătate, un text cerut de om sau un ajutor dat cuiva la greu nu sunt păreri de crezut sau nu */
+    bare =
+      !ids.length && !(t.rupt || t.despre || /\[\[\[/.test(t.spus) || hHelps(t.spus) || hHurt(t));
   return `<div class="ans">${hAnswerHtml(t, t.spus, ids, false)}</div>${t.nota ? `<p class="warn">${esc(t.nota)}</p>` : ""}${t.rupt ? `<div class="row">${hBtn(`data-h-again="${t.n}"`, "Încearcă din nou", "ghost")}</div>` : ""}${ids.length ? hLawList(ids, "Pe ce se sprijină; apasă ca să vezi dovada:") : bare ? '<p class="small">Nicio lege din Nous nu stă în spatele răspunsului ăsta. Ia-l ca pe o părere.</p>' : ""}`;
 }
 /* un mesaj vechi, pe un singur rând, cu ce a ieșit din el */
@@ -249,7 +290,8 @@ function hWork(t, body) {
     !work ||
     !bar !== !L.total ||
     !stop !== !!L.stopped ||
-    (stop && stop.textContent !== hStopWord(L))
+    (stop && stop.textContent !== hStopWord(L)) ||
+    (t.ajutor && !body.querySelector(".help"))
   )
     return hPut(body, hBody2(t));
   H_PUT.delete(body);
@@ -296,7 +338,7 @@ function hWaveTurn(t) {
   hWaveLaws(
     ids,
     laws
-      ? t.local
+      ? t.local || t.motor
         ? `${hUp(hCount(laws, "o lege se potrivește", "legi se potrivesc"))}, din ${n}.`
         : `Răspunsul se sprijină pe ${hCount(laws, "o lege", "legi")} din ${n}.`
       : "",

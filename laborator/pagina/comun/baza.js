@@ -4,6 +4,8 @@ const esc = (v) =>
     /[&<>"']/g,
     (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
   );
+/* Unde stă o poză salvată. În claude.ai are adresa ei; în aplicația Nous stă în browser și îi știe locul puntea. */
+const pozaLa = (id) => window.claude?.poza?.(id) || "/_blob/" + encodeURIComponent(id);
 const fmt = (n) => (n == null || isNaN(n) ? "—" : Math.round(n).toLocaleString("ro-RO"));
 const pct = (x) => (x == null || isNaN(x) ? "—" : Math.round(x * 100) + "%");
 const today = () => {

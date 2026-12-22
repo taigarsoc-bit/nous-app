@@ -1,7 +1,8 @@
 # Pagina „Nous” (laboratorul)
 
-Pagina care verifică, înainte să publici, un clip scurt, un film lung de YouTube, un text vorbit, o reclamă, un produs sau
-o pagină de magazin, iar după publicare le pune lângă cifrele lor reale. A pornit din Nous și folosește atlasul lui:
+Pagina care verifică, înainte să publici, un clip scurt, un film lung de YouTube, un text vorbit, o reclamă, un produs, o
+pagină de magazin sau orice alt material făcut pentru oameni (un mesaj, un meniu, un discurs), iar după publicare le pune lângă
+cifrele lor reale. A pornit din Nous și folosește atlasul lui:
 aceleași legi psihologice, cu aceleași studii și același statut (ține, efect mic, contestat, mort la replicare). Statutul
 nu e copiat, ci socotit cu regula din `src/lib/nous/protocol.ts`; studiile fără un număr de oameni citit au eticheta „fără
 N”, ca în aplicație.
@@ -10,6 +11,9 @@ N”, ca în aplicație.
 
 Pagina pornește acasă (`#acasa`), cu o singură căsuță în care omul pune orice: un text, o poză, un link, un video sau o
 întrebare. Tot ce urmează se întâmplă într-o discuție, sub ea.
+
+Dacă omul scrie că e în pericol, primește întâi numerele la care răspunde cineva (`src/lib/nous/pericol.ts`, același fișier ca
+în aplicație), înaintea oricărui filtru și fără să întrebe modelul.
 
 1. **Ce e.** Întâi semnele sigure, fără Claude: un fișier video, linkul unui clip, titluri de capitole, un script lung, „ține
    minte”. Dacă nu ajung, o singură întrebare scurtă către Claude. Pagina scrie ce a înțeles; cu „Nu e asta” omul alege alt
@@ -68,7 +72,7 @@ Primește scriptul cu titlurile capitolelor pe rânduri separate (merge și îna
    ei. Dacă o reanaliză se oprește pe drum, rezultatele dinainte țin locul celor care n-au venit și sunt însemnate, dar
    numai dacă laboratorul împarte textul în propoziții la fel ca atunci: altfel o schimbare veche ar cădea în altă parte.
 
-## Ce face la o reclamă, un produs, o poză sau o pagină
+## Ce face la o reclamă, un produs, o pagină sau orice altceva
 
 Primește textul, cel mult patru imagini, prețurile, dovezile și câteva bife pe care doar omul le poate pune („recenziile
 sunt de la clienți adevărați”).
@@ -87,8 +91,19 @@ sunt de la clienți adevărați”).
 7. Socotește câți oameni trebuie să vadă două variante ca să se vadă o diferență. După ce rulează, din cifre iese un verdict
    cu pragurile din `unelte/invatat.mjs` și textul învățăturii pentru `invatat/reclame`.
 
-O analiză face 12 cereri către Claude, iar la poza unui produs 7, fiindcă acolo nu e text de rescris și nu se simulează
-cumpărători. Reclamele nu intră în statisticile clipurilor sau ale filmelor.
+**La reclama din căutarea Google** se numără fiecare titlu și fiecare descriere, semn cu semn, și se spune cât e de scos.
+Regulile verifică și dacă titlurile spun lucruri diferite, dacă au cuvintele căutate și dacă pagina deschisă are același
+preț. Varianta nouă e un set: până la 15 titluri și 4 descrieri, fiecare cu ideea sau legea ei, plus ce merită fixat și ce se
+testează întâi. Pagina numără setul din nou, scurtează doar la un capăt de propoziție și aruncă ce e prea lung, inventat,
+repetat sau strigat, cu motivul. Dacă rămân goluri, mai cere o dată doar rândurile lipsă.
+
+**„Altceva”** e orice nu e reclamă, produs sau pagină: un e-mail, un mesaj, o ofertă, un meniu, un afiș, un discurs, un nume.
+Omul spune ce este, pentru cine și ce ar trebui să facă cel care îl primește. Se aplică doar regulile care țin la orice text sau
+imagine, spuse cu vorbe potrivite; prețurile stau închise până le deschide omul. O grabă falsă sau o părere inventată îl oprește
+și când nu se vinde nimic.
+
+O analiză face 12 cereri către Claude: la reclama Google poate fi una în plus, iar la poza unui produs sunt 7, fiindcă acolo
+nu e text de rescris și nu se simulează cumpărători. Reclamele nu intră în statisticile clipurilor sau ale filmelor.
 
 ## Ce e la fel peste tot
 
@@ -108,6 +123,7 @@ Nicio unealtă nu ghicește vizualizările, iar laboratorul o spune peste tot.
 | `verificare.py`      | verificarea zilnică: pune cifrele reale lângă predicții și pregătește schimbările de ponderi            |
 | `SARCINA-ZILNICA.md` | instrucțiunile sesiunii programate care rulează `verificare.py`                                         |
 | `PUBLICARE.md`       | cum își face fiecare laboratorul lui în claude.ai și cum îl ține la zi                                  |
+| `aplicatie/punte.js` | ce primește pagina în aplicația Nous în locul uneltelor din claude.ai                                   |
 | `construieste.mjs`   | leagă pagina la un loc, scoate atlasul din `src/lib/nous` și scrie `REGULI.md`                          |
 | `REGULI.md`          | toate regulile, cu dovada și sursa lor (făcut automat)                                                  |
 | `teste/`             | testele; `pagina.mjs` rulează în browser cazurile din `pagina-*.mjs`, cu un Claude de probă             |
@@ -124,6 +140,7 @@ npm run laborator -- --check      # doar spune dacă lista de reguli nu mai e la
 npm run test:laborator            # testele fără browser
 node laborator/teste/pagina.mjs   # pagina în browser, cap-coadă (are nevoie de Playwright și Chromium)
 node laborator/teste/pagina.mjs "reclamă"   # doar cazurile cu numele ăsta
+node laborator/teste/pagina.mjs 1/6         # doar o șesime din ele, ca să le poți rula pe părți
 ```
 
 Bucățile paginii se lipesc într-un singur script, deci se văd una pe alta: un nume nu poate fi folosit de două ori. Un
@@ -131,9 +148,14 @@ test găsește numele lipsă sau dublate și spune în ce bucată sunt.
 
 ## Unde merge
 
-- **Din aplicația Nous**, la `/laborator/index.html`: căutarea în legi, regulile numărate din text, cadrele din video, atlasul
-  și, la reclame, socoteala unui test cu două variante. Aici nu există Claude, nici bază de date, deci pagina ascunde tot ce
-  are nevoie de ele și spune că nimic nu se salvează.
+- **În aplicația Nous**, ca primă pagină: aceeași căsuță, același chat și aceleași filtre. `aplicatie/punte.js` îi dă paginii ce
+  ar fi avut în claude.ai: modelul aplicației, întrebat prin server (`src/lib/nous/cere.server.ts`), și memoria browserului
+  pentru analize, discuții și poze, deci ce faci rămâne pe aparatul tău. Căutarea pe internet și vidIQ nu există acolo. La
+  construire, `construieste.mjs` potrivește și vorbele: unde pagina spune „Claude”, aplicația spune „AI-ul”. Fiecare întrebare
+  se plătește din creditele stăpânului aplicației; limitele sunt în `cere.server.ts`. Când modelul nu răspunde, chatul
+  răspunde doar din legi, cu motorul din `src/lib/nous/agent.ts`, și spune asta.
+- **În afara lor** (fișierul deschis singur, sau în claude.ai fără să fii conectat): căutarea în legi, regulile numărate din
+  text, cadrele din video și atlasul. Pagina ascunde tot ce are nevoie de un AI și spune că nimic nu se salvează.
 - **Ca artefact în claude.ai**: totul. Pagina folosește acolo capabilitățile `db`, `sample` (cu imagini și căutare pe
   internet), `assets`, `user`, `ui` și, opțional, conectorul vidIQ. Se pun toate fișierele din `gata/`, cu numele lor;
   pașii sunt în `PUBLICARE.md`.

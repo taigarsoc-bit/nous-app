@@ -7,23 +7,25 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { fromPage } from "../laborator/construieste.mjs";
-import { exista, FARA_PROGRAME, git, nesalvate } from "./git.mjs";
+import { adaugate, exista, FARA_PROGRAME, git, nesalvate } from "./git.mjs";
 import { citeste, root, verifica as verificaInvataturile, zileDeLa } from "./invatat.mjs";
 import { legileDeAcum, legileDin, verificaLegile } from "./legi.mjs";
-import { cautaPrivat, cuvintePrivate } from "./privat.mjs";
+import { ascunsIn, cautaPrivat, FARA_LISTA, inText, listaPrivata } from "./privat.mjs";
 import { cate } from "./simplu.mjs";
 
 // Regulile despre care se poate scrie o învățătură: legile din atlas și regulile din laborator.
+// Legile despre trucuri care nu se folosesc: despre ele nu se poate scrie că „ajută”.
+const TRUCURI = ["cost-ascuns", "minge-joasa", "munzenberg", "schein"];
 export function cunoscute(legi) {
   const { G_META, Y_META, R_META } = fromPage(["G_META", "Y_META", "R_META"]);
   const toate = {
-    lege: legi.map((lege) => lege.id),
-    clip: Object.keys(G_META),
-    film: Object.keys(Y_META),
-    reclama: Object.keys(R_META),
+    lege: legi.map(({ id }) => [id, TRUCURI.includes(id) ? "interzis" : true]),
+    clip: Object.keys(G_META).map((id) => [id, true]),
+    film: Object.keys(Y_META).map((id) => [id, true]),
+    reclama: Object.entries(R_META).map(([id, { stop }]) => [id, stop ? "obligatoriu" : true]),
   };
   return Object.fromEntries(
-    Object.entries(toate).flatMap(([fel, ids]) => ids.map((id) => [`${fel}:${id}`, true])),
+    Object.entries(toate).flatMap(([fel, ids]) => ids.map(([id, cum]) => [`${fel}:${id}`, cum])),
   );
 }
 
@@ -52,54 +54,114 @@ function deComparat(cerut) {
     : comun;
 }
 
-const FARA_TEXT =
-  /\.(png|jpe?g|webp|gif|ico|avif|heic|psd|woff2?|ttf|mp[34]|mov|webm|wav|pdf|zip|docx|xlsx|pptx|lock)$|package-lock\.json$/i;
 const MARE = 5e6;
-// Repo-ul are aici exemple de chei și căi, ca să le poată căuta.
-const CU_EXEMPLE = /^unelte\/(privat\.mjs|teste\/)|^\.grok\/|^AGENTS\.md$/;
+// Tabele, documente și arhive: nimeni nu poate verifica de aici ce scrie în ele.
+const DOCUMENT =
+  /\.(xlsx?|xlsm|ods|numbers|csv|docx?|odt|pages|pptx?|key|pdf|zip|rar|7z|eml|msg)$/i;
+const POZA = /\.(png|jpe?g|webp|gif|avif|heic|psd|mp[34]|mov|webm|wav|m4a)$/i;
+const NECITIT = /\.(ico|woff2?|ttf|lock)$|package-lock\.json$/i;
 
-const necunoscute = () =>
-  git(root, ["ls-files", "--others", "--exclude-standard", ...FARA_PROGRAME])
-    .out.split("\n")
-    .filter(Boolean);
-const marime = (name) => fs.statSync(path.join(root, name), { throwIfNoEntry: false })?.size ?? 0;
+// Fișierele noi. Un nume care se termină în „/” e un alt repo pus în ăsta: nu se poate citi și nu se urcă.
+const necunoscute = (dir) =>
+  git(dir, ["ls-files", "--others", "--exclude-standard", "-z", ...FARA_PROGRAME])
+    .out.split("\0")
+    .filter((name) => name && !name.endsWith("/"));
+const marime = (dir, name) =>
+  fs.statSync(path.join(dir, name), { throwIfNoEntry: false })?.size ?? 0;
 
-// Repo-ul se descarcă întreg de fiecare: filmele și pozele mari îl îngreunează pentru totdeauna.
-function preaMari(fataDe) {
-  const schimbate = fataDe
-    ? git(root, ["diff", "--name-only", "--diff-filter=AM", fataDe, ...FARA_PROGRAME]).out
-    : "";
-  return [...new Set([...schimbate.split("\n").filter(Boolean), ...necunoscute()])]
-    .filter((name) => marime(name) >= MARE)
-    .map(
-      (name) => `${name} are ${Math.round(marime(name) / 1e6)} MB: micșoreaz-o sau pune un link`,
-    );
+// Fișierele noi sau schimbate față de versiunea de comparat, plus cele încă nesalvate.
+function schimbate(dir, fataDe, fel = "ACMRT") {
+  const nume = fataDe
+    ? git(dir, [
+        "diff",
+        "--name-only",
+        "-z",
+        "--no-renames",
+        `--diff-filter=${fel}`,
+        fataDe,
+        ...FARA_PROGRAME,
+      ]).out.split("\0")
+    : [];
+  return [...new Set([...nume.filter(Boolean), ...necunoscute(dir)])];
 }
 
-// Rândurile adăugate față de versiunea de comparat, pe fișiere, plus fișierele noi încă nesalvate.
-function randuriNoi(fataDe) {
-  const noi = new Map();
-  if (fataDe) {
-    let fisier = null;
-    const { out } = git(root, [
-      "diff",
-      "--unified=0",
-      "--no-color",
-      "--no-ext-diff",
-      fataDe,
-      ...FARA_PROGRAME,
-    ]);
-    for (const line of out.split("\n")) {
-      if (line.startsWith("+++ "))
-        fisier = line === "+++ /dev/null" ? null : line.slice(6).trimEnd();
-      else if (line.startsWith("+") && fisier)
-        noi.set(fisier, [...(noi.get(fisier) ?? []), line.slice(1)]);
+// Repo-ul se descarcă întreg de fiecare: filmele și pozele mari îl îngreunează pentru totdeauna.
+const preaMari = (dir, fataDe) =>
+  schimbate(dir, fataDe)
+    .filter((name) => marime(dir, name) >= MARE)
+    .map(
+      (name) =>
+        `${name} are ${Math.round(marime(dir, name) / 1e6)} MB: micșoreaz-o sau pune un link`,
+    );
+
+// Ce s-a scris nou în fiecare fișier: rândurile adăugate, iar la cele noi, tot. `text` e null dacă nu se poate citi de aici.
+function scriseNou(dir, fataDe) {
+  const randuri = new Map(
+    fataDe
+      ? adaugate(
+          git(dir, [
+            "diff",
+            "--unified=0",
+            "--no-color",
+            "--no-ext-diff",
+            "--no-renames",
+            fataDe,
+            ...FARA_PROGRAME,
+          ]).out,
+        )
+      : [],
+  );
+  const noi = new Set(schimbate(dir, fataDe, "A"));
+  return schimbate(dir, fataDe).map((name) => {
+    const file = path.join(dir, name);
+    const greu = NECITIT.test(name) || DOCUMENT.test(name) || POZA.test(name);
+    return {
+      name,
+      nou: noi.has(name),
+      // Un fișier pe care Git îl crede binar (UTF-16, de pe Windows) se citește întreg.
+      text: greu
+        ? null
+        : (randuri.get(name)?.join("\n") ??
+          (marime(dir, name) < MARE && fs.existsSync(file) ? inText(fs.readFileSync(file)) : "")),
+    };
+  });
+}
+
+// O unire salvată la jumătate lasă în text ambele variante, cu semnele lui Git între ele.
+export const semneDeConflict = (dir, fataDe) =>
+  scriseNou(dir, fataDe)
+    .filter(({ text }) => text && /^(?:<{7}|>{7}) /m.test(text))
+    .map(
+      ({ name }) =>
+        `${name}: au rămas semnele unui conflict (<<<<<<< și >>>>>>>). Alege varianta bună și șterge semnele`,
+    );
+
+// Date private în rândurile adăugate, în numele fișierelor și în fișierele noi, inclusiv cele scrise pe Windows. Ce nu se
+// poate citi de aici se spune, nu se dă drept bun.
+export function dateAscunse(dir, fataDe, private_) {
+  const gasite = [];
+  const necitite = [];
+  for (const { name, nou, text } of scriseNou(dir, fataDe)) {
+    if (NECITIT.test(name)) continue;
+    for (const ce of cautaPrivat(nou ? name : "", private_))
+      gasite.push(`numele fișierului ${name} are ${ce}`);
+    if (DOCUMENT.test(name)) {
+      if (nou)
+        gasite.push(
+          `${name}: nu pot citi ce scrie într-un astfel de fișier, deci nu-l urc. Mută-l în lucru/ și scrie ideile într-un text`,
+        );
+      continue;
     }
+    if (POZA.test(name)) {
+      if (nou && /^(reclame|invatat)\//.test(name))
+        gasite.push(`${name}: pozele și filmele de lucru stau în lucru/, nu pe GitHub`);
+      else if (nou) necitite.push(name);
+      continue;
+    }
+    if (text === null) necitite.push(name);
+    else for (const ce of ascunsIn(name, text, private_)) gasite.push(`${name} are ${ce}`);
   }
-  for (const line of necunoscute())
-    if (!FARA_TEXT.test(line) && marime(line) < MARE)
-      noi.set(line, [fs.readFileSync(path.join(root, line), "utf8")]);
-  return [...noi].filter(([name]) => !FARA_TEXT.test(name) && !CU_EXEMPLE.test(name));
+  return { gasite, necitite };
 }
 
 function ruleaza(command, args) {
@@ -148,19 +210,25 @@ export async function verificaTot({ scurt = false, fataDe = null } = {}) {
     };
   const { greseli, atentii } = verificaInvataturile(date, { cunoscute: stiute });
   const inainte = base ? await legileDin(base) : null;
-  const private_ = cuvintePrivate();
-  if (!private_ && !process.env.CI)
+  const lista = listaPrivata();
+  const faraLista = !lista.are && !process.env.CI;
+  const { gasite, necitite } = dateAscunse(root, base, lista.cuvinte);
+  if (necitite.length)
     atentii.push(
-      "lipsește invatat/.privat, deci nu pot căuta numele care nu au voie în repo; întreabă-l pe om care sunt",
+      `nu pot citi ce scrie în ${necitite.slice(0, 6).join(", ")}: uită-te tu să nu fie nume, telefoane sau cifre private`,
     );
-  const ascunse = randuriNoi(base).flatMap(([name, lines]) =>
-    cautaPrivat(lines.join("\n"), private_).map((ce) => `${name} are ${ce}`),
-  );
+  if (lista.preaScurte.length)
+    atentii.push(
+      `în lista ta privată, „${lista.preaScurte.join("”, „")}” e un prenume ca al multor autori, deci nu-l caut singur: scrie numele întreg`,
+    );
+  if (lista.necitite.length)
+    atentii.push(`în lista ta privată n-am înțeles: ${lista.necitite.slice(0, 5).join(", ")}`);
   const parti = [
     ["Învățăturile și hotărârile", greseli],
     ["Legile din Nous", verificaLegile(legi, date.decizii, inainte)],
-    ["Nimic privat", ascunse],
-    ["Nimic prea mare", preaMari(base)],
+    ["Nimic privat", gasite, faraLista ? FARA_LISTA : ""],
+    ["Nimic prea mare", preaMari(root, base)],
+    ["Nicio unire la jumătate", semneDeConflict(root, base)],
   ];
   if (!scurt)
     parti.push(
@@ -187,9 +255,10 @@ export async function verificaTot({ scurt = false, fataDe = null } = {}) {
 }
 
 export function spune({ parti, atentii, invataturi, legi }, log = console.log) {
-  for (const [nume, rele] of parti) {
-    log(`${rele.length ? "DE REPARAT" : "bine      "}  ${nume}`);
-    for (const line of rele) log(`              - ${line}`);
+  for (const [nume, rele, neverificat] of parti) {
+    log(`${rele.length ? "DE REPARAT " : neverificat ? "NEVERIFICAT" : "bine       "} ${nume}`);
+    for (const line of [...rele, ...(neverificat ? [neverificat] : [])])
+      log(`              - ${line}`);
   }
   if (atentii.length) {
     log("\nDe citit (nu opresc nimic):");

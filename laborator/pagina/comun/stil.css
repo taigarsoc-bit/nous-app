@@ -43,6 +43,13 @@ body {
     sans-serif;
   overflow-x: clip;
 }
+/* un link lung din textul omului se rupe pe rânduri, nu lățește pagina */
+main {
+  overflow-wrap: break-word;
+}
+.result {
+  overflow-wrap: anywhere;
+}
 .band {
   padding-block: clamp(20px, 3vw, 40px);
   padding-left: max(5vw, 16px, env(safe-area-inset-left, 0px));
@@ -639,7 +646,8 @@ details[open] > summary::before {
   line-height: 1.65;
   font-size: 17px;
 }
-.newscript mark {
+.newscript mark,
+.glist mark {
   background: var(--warnbg);
   color: inherit;
   border-radius: 3px;
@@ -931,6 +939,44 @@ details[open] > summary::before {
 /* „Copiază” și „Verifică varianta” încap pe un rând și pe un telefon de 360 */
 .piece button {
   padding-inline: 12px;
+}
+/* titlurile și descrierile pentru Google: textul, câte semne are, ce e de scos și de ce e bun */
+.glist {
+  margin: 0 0 14px;
+  padding-left: 1.8em;
+  max-width: 640px;
+}
+.glist li {
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+.glist li::marker {
+  color: var(--ink2);
+  font-size: 14px;
+}
+.gr {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 12px;
+  align-items: baseline;
+}
+.gn {
+  color: var(--ink2);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.gx,
+.gi {
+  grid-column: 1 / -1;
+}
+.gx,
+.over .gn {
+  color: var(--bad);
+  font-weight: 600;
+}
+#rPriceTag {
+  display: block;
+  font-weight: 400;
 }
 .newscript.ad {
   margin: 8px 0;

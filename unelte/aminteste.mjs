@@ -3,7 +3,7 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import { pathToFileURL } from "node:url";
-import { exista, git, nesalvate, ramuraDeAcum, setare } from "./git.mjs";
+import { exista, git, nesalvate, ramuraDeAcum, setare, urcatDeAici } from "./git.mjs";
 import { eInvatatura, root } from "./invatat.mjs";
 
 export function neurcate(dir) {
@@ -24,8 +24,8 @@ export function neurcate(dir) {
     )
       .out.split("\n")
       .filter(eInvatatura);
-  // „nous.urcat” e ce a pus npm run gata pe altă ramură decât main.
-  const urcate = ["origin/main", `origin/${ramura}`, setare(dir, "nous.urcat")];
+  // Ultimul e ce a pus npm run gata pe GitHub, pe altă ramură decât main.
+  const urcate = ["origin/main", `origin/${ramura}`, urcatDeAici(dir)];
   let ramase = exista(dir, "origin/main") ? salvate(...urcate) : [];
   // O copie cu o singură ramură nu știe ce s-a urcat pe celelalte; înainte să se plângă, întreabă GitHub.
   if (ramase.length && ramura) {

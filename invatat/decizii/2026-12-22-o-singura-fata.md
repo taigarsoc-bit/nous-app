@@ -1,7 +1,7 @@
 ---
 titlu: Fața cu nume trece de la „ține” la „contestat”
 tema: lege:o-singura-fata
-hotarare: raman-amandoua
+hotarare: statut-schimbat
 data: 2026-12-22
 ---
 

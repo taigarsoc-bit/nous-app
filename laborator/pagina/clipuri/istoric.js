@@ -219,7 +219,7 @@ function renderHist() {
       const sc = A
         ? `<div class="nums"><span>reguli <b>${esc(A.rulesPass)}/${esc(A.rulesTotal)}</b>${A.version === "general-1" && A.state?.judge?.s !== "ok" ? " (parțial)" : ""}</span><span>semne din date <b>${A.evid ? esc(A.evid.hit) + "/" + esc(A.evid.of) : "—"}</b></span><span>panel simulat 2/10/30 s <b>${A.panel ? pct(A.panel.r2) + " / " + pct(A.panel.r10) + " / " + pct(A.panel.r30) : "—"}</b></span></div>`
         : "";
-      return `<article class="card clip"><div><div class="d">${esc(c.day || "zi necunoscută")}</div>${c.thumb ? `<img src="/_blob/${esc(c.thumb)}" alt="" style="width:96px;border-radius:6px;margin-top:6px">` : ""}<div class="small">${esc(src)}</div></div><div>
+      return `<article class="card clip"><div><div class="d">${esc(c.day || "zi necunoscută")}</div>${c.thumb ? `<img src="${esc(pozaLa(c.thumb))}" alt="" style="width:96px;border-radius:6px;margin-top:6px">` : ""}<div class="small">${esc(src)}</div></div><div>
   <h3 style="margin-top:0">${esc(c.name || c.slug)}${c.draft ? ' <span class="tag">ciornă</span>' : ""}</h3><p class="small">${esc(c.title || c.s1 || "")}</p>${linksHtml(c)}
   ${numsHtml(c.real?.h48, "48 h")}${numsHtml(d7(c), "7 zile+")}${!c.real?.h48 && !d7(c) && c.real?.latest ? numsHtml(c.real.latest, "ultima citire") : ""}${c.real?.note ? `<p class="small">${esc(c.real.note)}</p>` : ""}${sc}
   <p class="small"><b>Ce s-a schimbat față de clipul dinainte${p ? " (" + esc(p.slug) + ")" : ""}:</b> ${ch.length ? esc(ch.join("; ")) : p ? "nimic din ce notează fișa" : "e primul de felul lui"}</p>

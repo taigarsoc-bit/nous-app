@@ -77,7 +77,7 @@ function hSave(t) {
 }
 /* o discuție citită din bază: doar ce are forma așteptată */
 const H_STARE = ["gata", "lucreaza", "cere", "gresit", "oprit"];
-const H_FLAGS = "scurtat alege local vq scurt tot vorba rupt refuzat".split(" ");
+const H_FLAGS = "scurtat alege local vq scurt tot vorba rupt refuzat motor ajutor".split(" ");
 function hReadTalk(d) {
   if (!isObj(d) || typeof d.id !== "string" || !Array.isArray(d.mesaje)) return null;
   const str = (v, n) => (typeof v === "string" ? v.slice(0, n) : ""),
@@ -104,6 +104,9 @@ function hReadTalk(d) {
         ...(typeof m.nota === "string" ? { nota: str(m.nota, 400) } : {}),
         ...(typeof m.ce === "string" ? { ce: str(m.ce, 200) } : {}),
         ...(typeof m.sub === "string" ? { sub: str(m.sub, 40) } : {}),
+        ...Object.fromEntries(
+          H_ASIDE.filter((k) => typeof m[k] === "string").map((k) => [k, str(m[k], 300)]),
+        ),
         ...(typeof m.cerere === "string" ? { cerere: str(m.cerere, 300) } : {}),
         ...(Number.isInteger(m.inloc) ? { inloc: m.inloc } : {}),
         ...(m.cate > 0 ? { cate: Math.min(Math.round(m.cate), R_PICS) } : {}),
@@ -260,7 +263,7 @@ async function hHandle(t) {
       t.stare = "cere";
       t.spus = `${lost} din nou ${t.om ? "lângă text" : "în căsuță"} și trimite încă o dată.`;
       hGiveBack(t);
-    } else {
+    } else if (hHas(t.fel) || !hInDanger(t)) {
       /* locul la coadă se ia înainte să înceapă mesajul următor: altfel unul recunoscut pe loc ar trece în față */
       let work = null;
       await hInTurn("fel", t, "Mă uit ce e…", async () => {
@@ -298,6 +301,26 @@ async function hWorkOn(t) {
   /* tot = omul a spus că atât e, sau a ales el ce e */
   return lipsa && !(lipsa === "scurt" && t.tot) ? hNeeds(t, lipsa) : hFilter(t);
 }
+/* Cine e în pericol primește întâi numerele la care răspunde un om, înaintea oricărui filtru și fără să treacă pe la Claude.
+   Un text lung poate fi un scenariu în care un personaj spune asta: numerele stau sus, iar textul se citește mai departe.
+   Întoarce true dacă mesajul se oprește aici. */
+function hInDanger(t) {
+  if (!inDanger(foldA(t.om))) return false;
+  t.ajutor = true;
+  if (t.om.length > 600) return false;
+  t.stare = "gata";
+  return true;
+}
+const hHurt = (t) =>
+  hPrev(t)
+    .slice(-3)
+    .some((m) => m.ajutor);
+/* Când nu poate răspunde Claude, cine tocmai a spus că e în pericol vede din nou numerele, nu legi despre altceva. */
+function hHelpAgain(t) {
+  if (!hPrev(t).at(-1)?.ajutor) return false;
+  Object.assign(t, { fel: "", ajutor: true, stare: "gata" });
+  return true;
+}
 const hOops = (err) =>
   ({
     refused: "Claude n-a vrut să răspundă la asta. Întreabă altfel.",
@@ -334,6 +357,7 @@ async function hInTurn(row, t, wait, run, busy = () => false) {
 function hOutcome(t) {
   if (t.stare === "gresit" || t.stare === "oprit") return t.nota || "Nu s-a terminat.";
   if (t.stare === "cere") return t.spus || "";
+  if (t.ajutor && !t.fel) return "Ai mai jos numere de telefon la care răspunde un om chiar acum.";
   const d = t.doc && hDocOf(t.doc);
   return d ? `Gata: ${H_WORD[hWord(d)]}.` : "Răspunsul e gata.";
 }
@@ -349,7 +373,12 @@ function hSaidBefore(t, k = 3) {
       const c = m.doc && hCardOf(m.doc);
       return [
         { rol: "om", t: m.om || `(o poză${m.nume ? `: ${m.nume}` : ""})` },
-        { rol: "nous", t: m.spus || (c ? hCardText(c) : m.minte ? "am notat" : "") },
+        {
+          rol: "nous",
+          t: [m.ajutor ? helpNow : "", m.spus || (c ? hCardText(c) : m.minte ? "am notat" : "")]
+            .filter(Boolean)
+            .join("\n\n"),
+        },
       ].filter((x) => x.t);
     });
 }
@@ -362,6 +391,7 @@ async function hKnow(t) {
       pics,
       card: before.some((m) => m.doc),
       said: (before.at(-1)?.fel === "intrebare" && before.at(-1).spus) || "",
+      greu: hHurt(t),
     });
   if (sign) {
     t.fel = hReal(sign.fel, pics) || "";
@@ -394,6 +424,7 @@ async function hKnow(t) {
   }
   if (!v) return hWhich(t, `Nu-mi dau seama ce e${why ? ` (${why})` : ""}.`);
   Object.assign(t, { fel: v.fel, nume: t.nume || v.nume, ce: v.ce, sub: v.sub });
+  for (const k of H_ASIDE) if (v[k]) t[k] = v[k];
   if (v.cerere) t.cerere = v.cerere;
 }
 function hWhich(t, why) {
@@ -405,6 +436,7 @@ function hWhich(t, why) {
 const H_SHORT = {
   clip: "Asta e tot ce se spune în clip? Pune textul întreg, ca să am ce judeca.",
   film: "E puțin pentru un film. Pune scriptul întreg, cu titlurile capitolelor.",
+  altceva: "E foarte scurt. Dacă e un nume sau un titlu, atât ajunge; altfel, pune textul întreg.",
 };
 function hNeeds(t, what) {
   const { video } = H.files.get(t.n) || {},
@@ -450,6 +482,23 @@ function hCardSource(ref) {
     txt: `${src ? `TEXTUL OMULUI:\n${hEnds(src, 9000, 1500)}\n\n` : ""}CE AI SPUS DESPRE EL:\n${hCardText(c)}`,
   };
 }
+/* Fără Claude, aplicația Nous are motorul ei: răspunde doar din legi, cu vorbele lor. În claude.ai nu există, iar omul vede
+   legile care se potrivesc. */
+async function hEngine(t, near, why) {
+  const r = await Promise.resolve(window.claude?.local?.(t.om)).catch(() => null);
+  if (typeof r?.text !== "string" || !r.text.trim()) return false;
+  const law = (id) => atlasById.has(id),
+    own = (Array.isArray(r.legi) ? r.legi : []).filter(law);
+  /* motorul n-a găsit nimic, dar legile alese altfel vorbesc despre asta: mai bine ele decât „nu am găsit” */
+  if (!own.length && near.some(law) && /^La asta nu am găsit/.test(r.text)) return false;
+  t.spus = r.text.slice(0, 12000);
+  t.legi = own.slice(0, 8);
+  t.nota = why;
+  /* aici legile nu au numere în text: stau toate sub răspuns */
+  t.motor = true;
+  t.stare = "gata";
+  return true;
+}
 const hTop = (L) =>
   L.map((e) => e.title)
     .slice(0, 3)
@@ -460,6 +509,8 @@ async function hChat(t) {
   const near = (k = 6) =>
     hPicked({ legi: hLaws(t.om, ATLAS, k).map((e) => e.id) }, ATLAS, t.om).legi;
   if (!S.sample) {
+    if (hHelpAgain(t)) return;
+    if (await hEngine(t, near(4), "Acum răspund doar din legi, fără Claude.")) return;
     t.legi = near(4);
     t.stare = "gata";
     t.local = true;
@@ -488,8 +539,15 @@ async function hChat(t) {
     );
   } catch (err) {
     if (H_STOP.includes(err?.code)) {
-      t.legi = near(4);
-      t.local = t.legi.length > 0;
+      if (err.code !== "cancelled" && hHelpAgain(t)) return;
+      const own = near(4);
+      if (
+        err.code !== "cancelled" &&
+        (await hEngine(t, own, `${hOops(err)} Am răspuns doar din legi.`))
+      )
+        return;
+      t.legi = own;
+      t.local = own.length > 0;
       throw err;
     }
     pick = hPicked({ legi: near(), reguli: hRules(t.om) }, ATLAS, t.om);
@@ -503,7 +561,9 @@ async function hChat(t) {
     t,
     laws.length
       ? `Citesc ${hCount(laws.length, "o lege", "legi")}: ${hTop(laws)}${laws.length > 3 ? "…" : ""}`
-      : "Nicio lege nu se potrivește; văd ce pot spune cinstit…",
+      : hHurt(t)
+        ? "Scriu…"
+        : "Nicio lege nu se potrivește; văd ce pot spune cinstit…",
   );
   if (about) t.despre = about.ref;
   const turns = [
@@ -548,7 +608,14 @@ async function hChat(t) {
   } catch (err) {
     /* ce a apucat să scrie rămâne, însemnat ca neterminat */
     const got = err?.code === "refused" ? "" : err?.text || H.live.get(t.n)?.text || "";
-    if (!got.trim()) throw err;
+    if (!got.trim()) {
+      if (err?.code !== "cancelled" && hHelpAgain(t)) return;
+      const own = err?.code === "cancelled" ? null : `${hOops(err)} Am răspuns doar din legi.`;
+      if (own && (await hEngine(t, given, own))) return;
+      /* legile alese pentru întrebarea asta rămân de citit */
+      if (own && err?.code !== "refused") Object.assign(t, { legi: pick.legi, local: true });
+      throw err;
+    }
     Object.assign(t, {
       spus: got.slice(0, 12000),
       rupt: true,
@@ -644,6 +711,9 @@ async function hFill(t, text, { imgs, video, links }) {
         name: t.nume,
         kind: t.fel,
         what: t.ce || t.nume,
+        search: t.cauta,
+        page: t.pagina,
+        then: t.pas,
         raw: text,
         price: {},
         confirm: {},
@@ -863,6 +933,8 @@ async function hRekind(t, fel) {
     if (!S.running) renderResultBox();
   }
   if (full) t.om = full;
+  /* omul a spus că e un text de verificat, nu ceva ce trăiește */
+  if (hFmt(fel)) delete t.ajutor;
   for (const k of [
     "spus",
     "legi",
@@ -880,6 +952,7 @@ async function hRekind(t, fel) {
     "vorba",
     "rupt",
     "refuzat",
+    "motor",
   ])
     delete t[k];
   Object.assign(t, { fel, stare: "lucreaza", tot: true });
@@ -889,7 +962,7 @@ async function hRekind(t, fel) {
 }
 async function hAgain(t) {
   if (H.live.has(t.n)) return;
-  for (const k of ["spus", "legi", "nota", "alege", "local", "scurt", "rupt", "refuzat"])
+  for (const k of ["spus", "legi", "nota", "alege", "local", "scurt", "rupt", "refuzat", "motor"])
     delete t[k];
   t.stare = "lucreaza";
   H.live.set(t.n, { txt: "Mai încerc o dată…" });
@@ -902,7 +975,7 @@ async function hBring(t) {
   try {
     const imgs = await Promise.all(
       t.poze.map(async (id) => {
-        const r = await fetch("/_blob/" + encodeURIComponent(id));
+        const r = await fetch(pozaLa(id));
         if (!r.ok) throw new Error("poza");
         return { blob: await r.blob() };
       }),

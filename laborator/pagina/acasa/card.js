@@ -703,7 +703,7 @@ function hConfirmHtml(c, slug) {
         ? x.da
           ? tick.replace("<input ", "<input checked ")
           : tick
-        : `<p>${esc(R_CONFIRM[x.k])}${x.da ? "." : "?"}</p>`
+        : `<p>${esc(rConfirm(x.k, c.fel))}${x.da ? "." : "?"}</p>`
     }`;
   };
   return c.confirma.some((x) => !x.da)
@@ -740,7 +740,7 @@ function hCardText(c) {
     ].map(([title, da, end]) => {
       const L = (c.confirma || []).filter((x) => !!x.da === da);
       return L.length
-        ? `${title}:\n${L.map((x) => `- ${x.scris ? `${x.scris}. ` : ""}${R_CONFIRM[x.k]}${end}`).join("\n")}`
+        ? `${title}:\n${L.map((x) => `- ${x.scris ? `${x.scris}. ` : ""}${rConfirm(x.k, c.fel)}${end}`).join("\n")}`
         : "";
     }),
     c.nu.length ? `NU E BINE:\n${c.nu.map(row).join("\n")}` : "",

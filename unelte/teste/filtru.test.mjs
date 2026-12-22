@@ -59,6 +59,91 @@ describe("filtrul pentru agenți", () => {
   });
 });
 
+describe("filtrul la o reclamă din căutarea Google", () => {
+  const TITLURI = `Titluri:
+Rucsac laptop de oraș
+Rucsac de oraș pentru laptop de 15 inch
+Alege culoarea pe site
+
+Descrieri:
+Rucsac de oraș de 20 de litri, cu loc separat pentru laptop. Comandă de pe site.
+Costă 119 lei, livrarea 19 lei.`;
+  const DESPRE = {
+    vand: "rucsac de oraș, 20 de litri",
+    cauta: "rucsac laptop, rucsac de oraș",
+    pagina: "pagina rucsacului: 119 lei, livrare 19 lei",
+  };
+  const spus = (r) => {
+    const lines = [];
+    arata(r, (line) => lines.push(line));
+    return lines.join("\n");
+  };
+  it("arată semnele fiecărui rând și cât e de scos", () => {
+    const r = filtreaza("reclama-google", TITLURI, DESPRE);
+    assert.deepEqual(ids(r.opresc), ["r47"]);
+    assert.deepEqual(ids(r.deIntrebat), ["r56"]);
+    const text = spus(r);
+    assert.match(text, /titlul 2, 39 din 30 \(scoate 9\): Rucsac de oraș pentru laptop/);
+    assert.match(text, /descrierea 1, 80 din 90: /);
+    assert.match(text, /NU O PUBLICA AȘA\. Legea sau Google nu lasă:/);
+    assert.match(text, /setul întreg: 15 titluri și 4 descrieri/);
+    assert.match(text, /același produs sau serviciu/);
+  });
+  it("cuvintele căutate și pagina contează, iar imaginea nu se cere", () => {
+    const r = filtreaza("reclama-google", TITLURI, {
+      ...DESPRE,
+      pagina: "149 lei, livrare 19 lei",
+    });
+    assert.ok(ids(r.opresc).includes("r56"));
+    assert.ok(ids(r.trecute).includes("r50"));
+    const fara = filtreaza("reclama-google", TITLURI, { vand: "rucsac" });
+    assert.ok(ids(fara.necitite).includes("r50"));
+    assert.ok(!ids(r.intrebari).some((id) => ["r2", "r3", "r4"].includes(id)));
+  });
+});
+
+describe("filtrul la orice altceva", () => {
+  const MESAJ = `Dragi vecini, sâmbătă la 10 facem curățenie în curte.
+Grăbiți-vă, nu ratați! Mai sunt 5 locuri.`;
+  const DESPRE = { ce: "mesaj pe WhatsApp pentru vecini", pas: "să vină sâmbătă la 10" };
+  it("nu vorbește de publicat, de reclame sau de cumpărători", () => {
+    const r = filtreaza("altceva", MESAJ, DESPRE);
+    assert.deepEqual(ids(r.opresc), ["r22"]);
+    assert.deepEqual(ids(r.deIntrebat), ["r23"]);
+    const lines = [];
+    arata(r, (line) => lines.push(line));
+    const text = lines.join("\n");
+    assert.match(text, /NU-L FOLOSI AȘA\. Îl păcălește sau îl apasă pe om/);
+    assert.match(text, /Numărul de locuri sau de bucăți scris e cel adevărat/);
+    assert.match(text, /dovada: lege, dacă vinzi ceva\./);
+    // Sursele spun unde s-a măsurat; restul se potrivește la un mesaj.
+    const ours = text
+      .split("\n")
+      .filter((line) => !/^ +(?:dovada:|citit la)/.test(line))
+      .join("\n")
+      .replace(/Pașii: reclame.*$/, "");
+    assert.doesNotMatch(ours, /reclam|cumpărăt|magazin|publica/i);
+  });
+  it("întreabă de imagine doar dacă există una", () => {
+    const fara = filtreaza("altceva", MESAJ, DESPRE);
+    assert.ok(!ids(fara.intrebari).some((id) => ["r2", "r3", "r4", "r6"].includes(id)));
+    const cu = filtreaza("altceva", MESAJ, DESPRE, [
+      { t: "Curățenie", h: 1, fg: "#000000", bg: "#ffffff", main: true },
+    ]);
+    assert.ok(ids(cu.intrebari).includes("r2"));
+    assert.ok(ids(cu.pica).includes("r3"));
+    assert.ok(ids(cu.deIntrebat).includes("r38"));
+  });
+  it("un mesaj cinstit trece întreg", () => {
+    const r = filtreaza(
+      "altceva",
+      "Sâmbătă la 10 facem curățenie în curte. Scrie „vin” aici.",
+      DESPRE,
+    );
+    assert.deepEqual([...ids(r.opresc), ...ids(r.pica), ...ids(r.deIntrebat)], []);
+  });
+});
+
 describe("cuvintele", () => {
   it("se recunosc după rădăcină și după sens", () => {
     const seamana = (a, b) => comune(radacini(a), radacini(b)).length > 0;

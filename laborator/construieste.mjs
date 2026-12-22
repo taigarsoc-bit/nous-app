@@ -90,10 +90,11 @@ export const pageScript = () =>
     .map((name) => `/* ===== ${name} ===== */\n${piece(name)}`)
     .join("\n");
 
-export const pageSource = () =>
+// `inainte` = ce primește pagina înaintea scriptului ei; doar varianta din aplicație are ceva aici.
+export const pageSource = (inainte = "") =>
   `${piece("comun/cap.html")}<style>
 ${pageStyle()}</style>
-${withPieces(piece("comun/corp.html"))}<script>
+${withPieces(piece("comun/corp.html"))}${inainte}<script>
 {
 ${pageScript()}}
 </script>
@@ -111,9 +112,12 @@ const READERS = [
   "filme/text.js",
   "filme/pasi.js",
   "reclame/text.js",
+  "reclame/google.js",
+  "reclame/altceva.js",
   "reclame/cifre.js",
   "reclame/intrebari.js",
   "reclame/pasi.js",
+  "@src/lib/nous/pericol.ts",
   "acasa/text.js",
 ];
 export const fromPage = (names, files = READERS) =>
@@ -123,8 +127,46 @@ export const fromPage = (names, files = READERS) =>
 // Artifact; așa, fișierul din gata/ merge urcat cu oricare unealtă, iar claude.ai nu-l îmbracă a doua oară.
 const HEAD =
   '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>';
-const document_ = (body) => `${HEAD}\n${body}\n</body></html>\n`;
-const BACK = `<nav style="padding:4px max(5vw,16px);background:light-dark(#fff,#1e2023);font:500 15px/1.5 system-ui,sans-serif"><a href="../?view=lab" style="display:inline-flex;align-items:center;min-height:44px;color:inherit">Înapoi în Nous</a></nav>`;
+const document_ = (body, inCap = "") =>
+  `${HEAD.replace("</head>", `${inCap}</head>`)}\n${body}\n</body></html>\n`;
+
+// ---------- aceeași pagină, în aplicația Nous ----------
+// Acolo răspunde modelul aplicației, nu Claude, iar întrebările se plătesc din creditele ei. Puntea îi dă paginii uneltele pe
+// care le-ar fi avut în claude.ai; aici se potrivesc doar vorbele, ca omul să știe cine îi răspunde și unde îi pleacă textul.
+const VORBE = [
+  [
+    /Pașii cu Claude folosesc limitele tale din claude\.ai/g,
+    "Pașii cu AI consumă din creditele aplicației",
+  ],
+  [
+    /Folosește (?:din )?limitele tale (?:din claude\.ai|Claude)/g,
+    "Consumă din creditele aplicației",
+  ],
+  [
+    /la Claude, din contul tău, și folose(?:sc|ște) limitele tale/g,
+    "la AI-ul aplicației (Grok, de la xAI) și consumă din creditele ei",
+  ],
+  [/(?:în varianta din|pe) claude\.ai/g, "când răspunde"],
+  [/să-l folosească pe Claude/g, "să folosească AI-ul"],
+  [/(al doilea|alt) Claude/g, "$1 AI"],
+  [/lui Claude/g, "AI-ului"],
+  [/(de|la|după|[Ff]ără) Claude/g, "$1 AI"],
+  [/Claude/g, "AI-ul"],
+];
+export const pentruAplicatie = (html) =>
+  VORBE.reduce((text, [ce, cu]) => text.replace(ce, cu), html);
+// Aplicația e întunecată toată (src/styles.css); pagina îi ia fundalul, ca trecerea de la un ecran la altul să nu clipească.
+const CULORI =
+  "<style>html:root{color-scheme:dark;--bg:#090a0c;--sf:#121418;--sf2:#1a1d22;--line:#2c3036;--ink:#eceae4}</style>";
+const inAplicatie = () =>
+  document_(
+    pentruAplicatie(
+      pageSource(
+        `<script>\n${fs.readFileSync(at("laborator/aplicatie/punte.js"), "utf8")}</script>\n`,
+      ),
+    ),
+    CULORI,
+  );
 
 export function rulesDoc() {
   const { G_META, Y_META, R_META, R_KINDS } = fromPage(["G_META", "Y_META", "R_META", "R_KINDS"]);
@@ -134,29 +176,41 @@ export function rulesDoc() {
     judecat: "citită de Claude",
     om: "confirmată de om",
   };
-  const rand = (nume, text) => (text ? [`- **${nume}:** ${text}`] : []);
+  const rand = (nume, text, tab = "") => (text ? [`${tab}- **${nume}:** ${text}`] : []);
+  // O regulă care lipsește de la cel mult trei feluri se spune prin ele, nu prin lista celor unde se aplică.
+  const unde = (la) => {
+    const lipsa = [...feluri.keys()].filter((fel) => !la.includes(fel));
+    const nume = (list) => list.map((fel) => feluri.get(fel)).join("; ");
+    if (!lipsa.length) return "orice material";
+    return lipsa.length < 4 ? `orice material, în afară de: ${nume(lipsa)}` : nume(la);
+  };
+  const deUnde = (rule) =>
+    rule.link ? `${rule.src} ([pagina citită la ${rule.citit}](${rule.link}))` : rule.src;
+  // Aceeași regulă, spusă altfel la un fel de material: se scriu doar lucrurile care diferă.
+  const altfel = (rule) =>
+    Object.entries(rule.fel ?? {}).flatMap(([fel, own]) => [
+      `- **Altfel la „${feluri.get(fel)}”:**`,
+      ...rand("Se numește", own.name, "  "),
+      ...rand("Dovada", own.ev, "  "),
+      ...rand("De ce contează", own.why, "  "),
+      ...rand("Cum repari", own.fix, "  "),
+      ...rand("De unde", own.src && deUnde({ ...rule, ...own }), "  "),
+      ...rand("Întrebarea pusă lui Claude", own.q, "  "),
+    ]);
   const table = (meta) =>
     Object.entries(meta)
       .map(([id, rule]) =>
         [
           `### ${id}. ${rule.name}\n`,
-          ...rand(
-            "La",
-            rule.la &&
-              (rule.la.length === feluri.size
-                ? "orice material"
-                : rule.la.map((fel) => feluri.get(fel)).join("; ")),
-          ),
+          ...rand("La", rule.la && unde(rule.la)),
           ...rand("Cum se verifică", CUM[rule.by]),
           ...rand("Dovada", rule.ev),
           ...rand("De ce contează", rule.why),
           ...rand("Cum repari", rule.fix),
-          ...rand(
-            "De unde",
-            rule.link ? `${rule.src} ([pagina citită la ${rule.citit}](${rule.link}))` : rule.src,
-          ),
+          ...rand("De unde", deUnde(rule)),
           ...(rule.stop ? ["- **Poate opri publicarea.**"] : []),
           ...rand("Întrebarea pusă lui Claude", rule.q),
+          ...altfel(rule),
           "",
         ].join("\n"),
       )
@@ -175,7 +229,11 @@ ${table(G_META)}
 ## Filme lungi de YouTube
 
 ${table(Y_META)}
-## Reclame, produse, poze și pagini de magazin
+## Reclame, produse, pagini de magazin și orice altceva
+
+„${R_KINDS.at(-1)[1]}” înseamnă orice alt material: un mesaj, o ofertă, un meniu, un afiș, un discurs, un nume. Acolo se
+aplică doar regulile care țin la orice text sau imagine; cele din lege opresc materialul și când nu se vinde nimic, fiindcă
+o grabă falsă sau o părere inventată păcălește la fel.
 
 Regulile din lege și cele ale platformelor sunt o listă de verificare, nu sfat de avocat. Legile românești au fost citite în
 copii neoficiale la zi, fiindcă portalul oficial nu s-a deschis; la o amendă sau la un caz neclar, verifică pe
@@ -215,7 +273,7 @@ export async function outputs() {
   const atlas = atlasJson(await atlasFromApp());
   const lessons = lessonsJson();
   return {
-    "public/laborator/index.html": document_(`${BACK}\n${page}`),
+    "public/laborator/index.html": inAplicatie(),
     "public/laborator/nous_atlas.json": atlas,
     "public/laborator/invatat.json": lessons,
     "laborator/gata/index.html": document_(page),

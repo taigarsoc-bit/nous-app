@@ -45,8 +45,8 @@ const check = (t, options) => {
 describe("pragurile", () => {
   it("sunt cele din repo, iar lista lucrurilor numărate la fel", () => {
     assert.deepEqual(R_PRAG, PRAG);
-    // vizualizările nu se numără „câți din câți”, deci nu au loc într-un test cu două variante
-    const la = VALORI.la.filter((one) => one !== "vizualizari");
+    // vizualizările nu se numără „câți din câți”, deci nu au loc într-un test cu două variante; nici ce nu se știe încă
+    const la = VALORI.la.filter((one) => !["vizualizari", "nu-se-stie"].includes(one));
     assert.deepEqual(Object.keys(R_DID).sort(), la.sort());
   });
   it("verdictul din pagină e exact cât lasă repo-ul, pe sute de teste inventate", () => {
@@ -78,8 +78,11 @@ describe("ce spun cifrele", () => {
     assert.equal(abSay(run(10000, 420, 10000, 300)).cap, "Varianta A e mai bună");
     assert.equal(abSay(run(10000, 300, 10000, 420)).cap, "Varianta B e mai bună");
     assert.match(abSay(run(1200, 55, 1180, 38)).cap, /^Pare mai bună varianta A, dar poate fi/);
-    assert.equal(abSay(run(300, 6, 300, 6)).cap, "Nu se vede nicio diferență");
-    assert.match(abSay(run(300, 6, 300, 6)).more, /Nu înseamnă că sunt la fel/);
+    assert.equal(abSay(run(600, 12, 600, 12)).cap, "Nu se vede nicio diferență");
+    assert.match(abSay(run(600, 12, 600, 12)).more, /Nu înseamnă că sunt la fel/);
+    // 3 față de 0 pare mult; sub 20 cu totul nu spune nimic.
+    assert.equal(abSay(run(2000, 3, 2000, 0)).cap, "Prea puține cifre ca să se vadă ceva");
+    assert.equal(abVerdict(run(2000, 3, 2000, 0)).stare, "ipoteza");
     assert.equal(abSay(run(400000, 20000, 400000, 20050)).cap, "Nu contează pe care o alegi");
   });
   it("sub 30 de oameni nu ajunge, oricât de mare ar fi diferența", () => {
@@ -88,7 +91,12 @@ describe("ce spun cifrele", () => {
     assert.match(abSay(few).more, /sub 30 nu ne bazăm/);
   });
   it("fără jargon", () => {
-    for (const t of [run(10000, 420, 10000, 300), run(1200, 55, 1180, 38), run(300, 6, 300, 6)])
+    for (const t of [
+      run(10000, 420, 10000, 300),
+      run(1200, 55, 1180, 38),
+      run(300, 6, 300, 6),
+      run(600, 12, 600, 12),
+    ])
       assert.doesNotMatch(
         Object.values(abSay(t)).join(" "),
         /semnificativ|statistic|valoare p|CTR/i,

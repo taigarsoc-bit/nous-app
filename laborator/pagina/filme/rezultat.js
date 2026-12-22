@@ -200,12 +200,7 @@ const coverSize = (doc) => {
 function secPackF(doc, live) {
   const P = isObj(doc.analysis?.pack) ? doc.analysis.pack : null;
   const T = titleCheck(doc.title);
-  const src =
-    S.coverUrl && S.liveDoc === doc
-      ? S.coverUrl
-      : doc.cover
-        ? "/_blob/" + encodeURIComponent(doc.cover)
-        : null;
+  const src = S.coverUrl && S.liveDoc === doc ? S.coverUrl : doc.cover ? pozaLa(doc.cover) : null;
   const mine = `<p><b>Titlul tău:</b> ${esc(doc.title)} <span class="small">(${esc(T.detail)})</span>${P?.mine ? `<br><span class="small">${P.mine.ok ? "E bun" : "De schimbat"}: ${dot(P.mine.w)}</span>` : ""}</p>${src ? `<div class="row" style="align-items:flex-end;gap:16px"><figure class="cov"><img src="${esc(src)}" alt="Coperta ta" style="width:min(320px,100%)"><figcaption class="small">coperta ta</figcaption></figure><figure class="cov"><img src="${esc(src)}" alt="Coperta ta, cât se vede pe telefon" style="width:168px;height:94px;object-fit:cover"><figcaption class="small">cât se vede pe telefon</figcaption></figure><figure class="cov"><img src="${esc(src)}" alt="Coperta ta, fără culori" style="width:168px;height:94px;object-fit:cover;filter:grayscale(1)"><figcaption class="small">fără culori: se mai desparte de fundal?</figcaption></figure></div>${coverSize(doc)}${P?.cover ? `<p class="small"><b>${P.cover.ok ? "E bună" : "De schimbat"}:</b> ${dot(P.cover.w)}${P.cover.phone ? ` Pe telefon: ${dot(P.cover.phone)}` : ""}</p>` : ""}` : ""}`;
   if (!P) return mine + pendF(doc, "pack", live);
   return `${mine}<h4>${P.titles.length > 2 ? "Trei variante" : P.titles.length === 2 ? "Două variante" : "O variantă"}, titlu și copertă împreună</h4>${P.cut ? halfNote(doc, live, `Lipsește o parte: ${CUT_F}.`) : ""}${P.titles
@@ -588,10 +583,11 @@ function switchHtml(doc) {
   const u = S.unsaved && isObj(S.unsaved.analysis) ? S.unsaved : null;
   const app = S.clips.filter((c) => c.source === "app"),
     last = (L, mine) => (u && mine(u) ? u : L.filter((c) => isObj(c.analysis)).sort(byAt)[0]);
+  const ad = last(S.ads, isAd);
   const L = [
     [last(app, (d) => !isFilm(d) && !isAd(d)), "ultimul clip"],
     [last(S.films || [], isFilm), "ultimul film"],
-    [last(S.ads, isAd), "ultima reclamă"],
+    [ad, ad && isAny(ad.kind) ? "ultimul material" : "ultima reclamă"],
   ].filter((x) => x[0]);
   if (L.length < 2) return "";
   const b = (d, l) =>
@@ -1226,7 +1222,7 @@ async function rerunFilm(src, mode) {
     let cover = null;
     if (doc.cover && lim?.images)
       try {
-        const r = await fetch("/_blob/" + encodeURIComponent(doc.cover));
+        const r = await fetch(pozaLa(doc.cover));
         if (r.ok) cover = coverFor(await coverPack(await r.blob()), lim);
       } catch {}
     const want = doc.web !== false;
@@ -1556,7 +1552,7 @@ function renderFilms() {
         ["la 0:30", R.r30, "%"],
         ["privit în medie", R.pct, "%"],
       ].filter((x) => fnum(x[1]) != null);
-      return `<article class="card clip"><div><div class="d">${esc(d.day || "zi necunoscută")}</div>${d.cover || d.contactSheet ? `<img src="/_blob/${esc(d.cover || d.contactSheet)}" alt="" style="width:96px;border-radius:6px;margin-top:6px">` : ""}<div class="small">film lung</div></div><div><h3 style="margin-top:0">${esc(d.title || d.name || d.slug)}${d.draft ? ' <span class="tag">ciornă</span>' : ""}</h3><p class="small">${esc(fKindLabel(d.kind))} · ${esc(fmt(fnum(d.words)))} de cuvinte</p>${linksHtml(d)}${nums.length ? `<div class="nums">${nums.map(([l, v, u]) => `<span>${l} <b>${u ? n2(fnum(v)) : fmt(fnum(v))}${u}</b></span>`).join("")}</div>` : '<p class="small">Fără cifre de la YouTube încă.</p>'}${fnum(A.rulesTotal) ? `<div class="nums"><span>reguli <b>${esc(A.rulesPass)}/${esc(A.rulesTotal)}</b></span></div>` : ""}<div class="row" style="margin-top:8px"><button class="ghost" data-open="${esc(d.slug)}">Deschide analiza</button></div></div></article>`;
+      return `<article class="card clip"><div><div class="d">${esc(d.day || "zi necunoscută")}</div>${d.cover || d.contactSheet ? `<img src="${esc(pozaLa(d.cover || d.contactSheet))}" alt="" style="width:96px;border-radius:6px;margin-top:6px">` : ""}<div class="small">film lung</div></div><div><h3 style="margin-top:0">${esc(d.title || d.name || d.slug)}${d.draft ? ' <span class="tag">ciornă</span>' : ""}</h3><p class="small">${esc(fKindLabel(d.kind))} · ${esc(fmt(fnum(d.words)))} de cuvinte</p>${linksHtml(d)}${nums.length ? `<div class="nums">${nums.map(([l, v, u]) => `<span>${l} <b>${u ? n2(fnum(v)) : fmt(fnum(v))}${u}</b></span>`).join("")}</div>` : '<p class="small">Fără cifre de la YouTube încă.</p>'}${fnum(A.rulesTotal) ? `<div class="nums"><span>reguli <b>${esc(A.rulesPass)}/${esc(A.rulesTotal)}</b></span></div>` : ""}<div class="row" style="margin-top:8px"><button class="ghost" data-open="${esc(d.slug)}">Deschide analiza</button></div></div></article>`;
     }).join("");
 }
 /* analizele mai vechi ale aceluiași film sau clip: se citesc la cerere și se văd pe prima pagină, fără să se schimbe nimic */

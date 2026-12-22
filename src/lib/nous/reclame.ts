@@ -3,7 +3,75 @@
 
 /** Fără un cuvânt despre vânzare, o întrebare rămâne a celorlalte lentile: „m-am săturat”, „fata mea nu mă ascultă”. */
 const selling =
-  /\b(?:reclam|anunt(?:ul|uri)|campani|produs|magazin|vand|vind|vanz|cumpar|cumper|clienti|comenzi|pret|\d+ (?:de )?lei|reducer|oferta|recenzi|livrar|retur(?!n)|(?:din|in) cos\b|cosul de|influencer|pagina de (?:start|inceput|produs|vanzare))/;
+  /\b(?:reclam|anunt(?:ul|uri)|campani|produs|magazin|vand|vind|vanz|cumpar|cumper|client|comenzi|pret|\d+ (?:de )?lei|reducer|oferta|recenzi|livrar|retur(?!n)|(?:din|in) cos\b|cosul de|influencer|pagina de (?:start|inceput|produs|vanzare))/;
+
+/** Un cuvânt de vânzător: omul are ceva de vândut, nu doar bani dați sau ceva cumpărat. */
+const seller =
+  /\b(?:reclam|anunt(?:ul|uri)|campani|postare|client|comenzi|produsul|produse(?:le)?\b|magazin(?:ul)? (?:meu|nostru|online|sotiei|sotului)|vand\b|sa (?:il |o |le )?vand|recenzi|livrar|transport gratuit|reducer|oferta|pagina de (?:start|inceput|produs|vanzare)|influencer)/;
+/** Un cuvânt despre omul care scrie sau despre ai lui: „soțul”, „fata mea”, „mi-e frică”, „m-am săturat”. */
+const personal =
+  /\b(?:sot(?:ul|ia|iei|ului)|nevasta|barbatul meu|iubit(?:ul|a)|fata mea|fiica|fiul|baiatul|copil(?:ul|ii|asul)?|mama|tata|tatal|parintii|bunic(?:a|ul)|frate(?:le)?|sora|prieten(?:a|ul))\b|\b(?:m-am|ma simt|mi-e|mi-am cumparat|am emotii|am pierdut|am datorii)\b/;
+
+/** Întreabă cineva care primește reclame, nu cineva care le face: „cum rezist la reclame?”. */
+export const buyerAsks = (folded: string) =>
+  /\b(?:rezist|ma (?:apar|feresc|las pacalit|pacalesc|enerveaz|obosesc|deranj)[a-z]*|ma ?mai conving)\b.{0,30}(?:reclam|oferte|reducer|magazin|vanzator)/.test(
+    folded,
+  );
+
+/** Întreabă cineva care vinde: „reclamă”, „clienți”, „produsul”, nu doar „cumpăr” sau „lei”. */
+export const aboutSelling = (folded: string) => folded.length <= 400 && seller.test(folded);
+/** Vorbește la persoana întâi: „mi-e frică”, „am datorii”, „nu dorm bine”, „lucrez 12 ore”, „cum scap de frica de…”. */
+const iSay =
+  /\b(?:mi|imi|ma|m|mie|mine|am|vreau|as|alor|meu|mea|mei|mele)\b|(?:^|[,;:] ?|\b(?:si|dar|ca|daca|iar) )(?:nu )?(?:(?:il|ii|i|o|le) )?(?:mai )?(?:sunt|stau|beau|dorm|adorm|cred|simt|stiu|pot|plang|suport|vad|fac|joc|cer|incerc|astept|sufar|tremur|merg|ies|plec|dau|las|tin|port|iau|[a-z]{2,}(?:esc|ez))\b(?! (?:oameni|lume|copii|tineri|barbat|feme|client))|\b(?:cum|ce) (?:sa )?(?:(?:ii|il|i|o|le) )?(?:fac|ajung|ajut|spun|zic|vorbesc|raspund|procedez|scap|trec|renunt|slabesc|depasesc)\b(?! (?:oameni|lume|copii|tineri|barbat|feme|client|cei|cele))|\b(?:cu|la) noi\b/;
+/** Îi cere ceva lui Nous: „vreau să știu despre Wason”, „spune-mi de Milgram”. */
+const asksNous =
+  /^(?:te rog,? )?(?:(?:as )?(?:vreau|vrea) sa (?:stiu|aflu|inteleg|citesc|vad)|ma intereseaza|(?:spune|zi|explica|arata|fa|scrie|da|citeste|judeca|recomanda|povesteste)(?:[- ]?mi| imi)?)\b/;
+/** Vorbește cu cititorul sau îl grăbește: un text de citit, nu o mărturisire. */
+const toReader =
+  /\b(?:tu|tau|ta|tai|tale|iti|ti|te|voua|vostru|voastra|dumneavoastra)\b|\bultim[aeu]|\bsansa|\bgrat(?:is|uit)|garantat|\bsecret|\btruc|\bmetoda|\bdoar \d|\btoti (?:au|vecinii)|\b(?:acum|azi) ori niciodata|\bclick|\b(?:comanda|semneaza|profita|aboneaza|distribuie|urmareste|grabeste|descopera|incearca|inscrie|rezerva)\b|\b(?:cumpara|suna|intra|scrie|trimite) (?:acum|azi|aici)|\bslabit|schimbat viata/;
+/** Vorbește despre un text de-al lui („cât de bun e textul meu?”) sau întreabă de manipulare, adică de ce știe Nous. */
+const ownText =
+  /\b(?:text(?:ul)?|fraz[ae]|titlu(?:l|ri)?|clip(?:ul|uri)?|video(?:ul|uri)?|postare(?:a)?|scenariu(?:l)?|script(?:ul)?|discurs(?:ul)?|pagina|site(?:-?ul)?|nota|parghi[a-z]*|manipul[a-z]*|sect[aei]+)\b|^cum ma apar\b/;
+const smallTalk =
+  /^(?:mersi|merci|multumesc|multam|noapte buna|buna (?:ziua|seara|dimineata)|salut|pa|la revedere)\b.{0,24}$/;
+/** Cineva vorbește despre viața lui: cel puțin jumătate din propoziții sunt despre el sau despre ai lui. */
+export function confiding(folded: string) {
+  if (smallTalk.test(folded)) return true;
+  if (folded.length > 400 || [toReader, seller, ownText, asksNous].some((no) => no.test(folded)))
+    return false;
+  const said = folded.split(/[.!?]+\s+|\n+/).filter((line) => /[a-z]/.test(line));
+  const own = said.filter((line) => iSay.test(line) || personal.test(line));
+  return own.length * 2 >= said.length;
+}
+/** O întrebare curată („cum scap de frica de vorbit în public?”), nu o poveste cu o întrebare la sfârșit. */
+export const plainQuestion = (folded: string) =>
+  /^(?:si |dar )?(?:cum|de ce|cat[ei]?|cati|cand|unde|cine|care|pot|ar trebui|merita)\b|^(?:si |dar )?(?:ce|sa|e (?:normal|bine|ok))\b.*[?]\s*$/.test(
+    folded,
+  );
+
+/** Vorbește despre viața lui, nu despre ce vinde. */
+export const aboutLife = (folded: string) => personal.test(folded) && !seller.test(folded);
+
+/** „Vindecă” vorbește mereu de o boală (afară de suflet); „tratează” și „previne” doar lângă una: și fraudele se previn. */
+const heals =
+  /\bvindec(?!.{0,16}\b(?:suflet|dorul|inim))|\b(?:trateaz|trata\b|previn|scapa de|opreste) ?.{0,30}\b(?:boal|boli|durer|acne|cosuri|rid|pete|grip|racea|tuse|viru|infect|inflam|cancer|tumor|diabet|tensiun|colester|inim|ficat|rinichi|stomac|gastrit|ulcer|artr|reumat|spate|migren|alergi|astm|eczem|psoriaz|ciuperc|matreat|celulit|varic|insomni|depresi|anxiet|stres|autis|adhd|alzheimer|sterilit|impotent|cader)/;
+/** „Pot să îi spun mamei că se vindecă?”, „mă vindec”: vorbește de un om, nu de ce promite un produs. */
+const ofSomeone = (folded: string) =>
+  /\bma vindec\b|\bm-am vindecat\b/.test(folded) ||
+  (/\b(?:i|ii|le)[ -]?(?:spun|zic|scriu)\b/.test(folded) &&
+    !seller.test(folded) &&
+    !/\b(?:produs|crem|ceai|supliment|sirop|ulei|plant|miere|remedi|unguent|gel\b|spray|capsul|tinctur|aparat|bratar)/.test(
+      folded,
+    ));
+/** „Pot să scriu că vindecă acneea?”: aici răspunde legea, nu un studiu. */
+export const healthPromise = (folded: string, question: boolean) =>
+  question &&
+  folded.length <= 400 &&
+  heals.test(folded) &&
+  !ofSomeone(folded) &&
+  /\b(?:pot|am voie|e voie|e bine|e ok|e legal|sa)\b.{0,30}\b(?:scri|spun|zic|pun|promit)/.test(
+    folded,
+  );
 
 /** Procente despre emoție și „butonul” din creier: se aud des la cursuri și nu le-a măsurat nimeni. */
 const brainMyth =
@@ -28,13 +96,47 @@ const asks: Array<{ when: RegExp; laws: string[]; oriunde?: true }> = [
     when: /(?:vizualiz|aprecier|like|distribui|urmaritor).{0,60}(?:vand|vind|vanz|cump|comenz)|(?:vand|vind|vanz|comenz).{0,60}(?:vizualiz|aprecier|like|distribui|urmaritor)/,
     laws: ["vizualizari-nu-vanzari", "cere-pasul"],
   },
-  { when: /\bfata\b|chipul|selfie/, laws: ["produs-in-mana"] },
+  {
+    when: /(?:pun|arat|apar|poz|reclam).{0,30}\bfata\b|\bfata\b.{0,30}(?:pe|in) (?:poz|imagin|reclam|clip)|chipul|selfie/,
+    laws: ["produs-in-mana"],
+  },
+  {
+    when: /\bpoz(?:a|e|ei|ele)\b.{0,40}(?:cu|fara) (?:un )?(?:om|oameni|persoan|model)\b/,
+    laws: ["produs-in-mana", "marime-si-centru", "o-privire"],
+    oriunde: true,
+  },
+  {
+    when: /cat(?:e)? (?:de mult )?(?:text|cuvinte)|(?:mult|putin) text|text.{0,20}\b(?:pe|in) (?:poz|imagin)/,
+    laws: ["text-mediu", "marime-si-centru"],
+    oriunde: true,
+  },
+  { when: /descrier/, laws: ["concret", "mai-multe-dovezi", "minus-recunoscut"] },
   {
     when: /\bpoz(?:a|e|ei|ele)\b|imagin|fotografi/,
     laws: ["produs-in-mana", "marime-si-centru", "o-privire"],
   },
   { when: /de cate ori|aceeasi reclama|repet|satur|obos/, laws: ["saturatia-reclamei"] },
-  { when: /pret.{0,30}(?:taiat|vechi|barat)|(?:taiat|barat).{0,20}pret/, laws: ["pret-taiat"] },
+  {
+    when: /pret.{0,30}(?:taiat|vechi|barat|cresc|marit|urcat|umflat|ridicat)|(?:taiat|barat|cresc|marit|urcat|umflat|ridicat).{0,20}pret/,
+    laws: ["pret-taiat"],
+  },
+  {
+    when: /[-–−] ?\d{1,2} ?%|\d{1,2} ?% (?:reducere|din pret|mai ieftin)/,
+    laws: ["pret-taiat"],
+    oriunde: true,
+  },
+  {
+    when: /cat sa (?:coste|cer).{0,12}(?:livrar|transport)|cost.{0,12}(?:livrar|transport)/,
+    laws: ["cost-ascuns"],
+  },
+  {
+    when: /ce pret (?:sa )?(?:ii |le )?(?:pun|cer|fac)\b|cat sa (?:cer|coste)\b(?!.{0,12}(?:livrar|transport))/,
+    laws: ["cifra-din-stanga", "ancorare", "cost-ascuns"],
+  },
+  {
+    when: /(?:arat|pun|scriu|spun).{0,12}pret(?:ul)?.{0,20}(?:in|pe) (?:reclam|poz|postare|anunt)|pret(?:ul)? la vedere/,
+    laws: ["cost-ascuns", "cifra-din-stanga"],
+  },
   {
     when: /\b\d*9(?:[.,]99?)? (?:de )?lei|pret.{0,40}(?:rotund|mai mic|terminat|cu 9)/,
     laws: ["cifra-din-stanga", "ancorare"],
@@ -44,16 +146,35 @@ const asks: Array<{ when: RegExp; laws: string[]; oriunde?: true }> = [
     laws: ["cost-ascuns"],
   },
   {
+    when: /abandon[a-z]* .{0,24}\bcos(?:ul|uri|urile)?\b|\bcos(?:ul|uri|urile)?\b.{0,16}abandon/,
+    laws: ["cost-ascuns", "frictiune"],
+    oriunde: true,
+  },
+  {
     when: /\bcos(?:ul)?\b|abandon|nu (?:finalizeaz|termin)/,
     laws: ["cost-ascuns", "frictiune"],
   },
   { when: /retur(?!n)|banii inapoi/, laws: ["retur-usor"] },
+  {
+    when: /(?:transport|livrare)[a-z]* gratuit/,
+    laws: ["zero-lei", "cost-ascuns"],
+    oriunde: true,
+  },
   { when: /gratis|gratuit|zero lei|\b0 lei/, laws: ["zero-lei"] },
   { when: /reducer|discount|promoti/, laws: ["pret-taiat", "cel-mult-cateva-reduceri"] },
   {
     when: /cronometr|numaratoare invers|\bceas\b.{0,30}(?:pagin|ofert|site)|(?:oferta|reducere).{0,30}expir|timp limitat/,
     laws: ["termen-limita", "scarcitate"],
     oriunde: true,
+  },
+  {
+    when: /\b(?:scriu|scris|pun|pus|zic|anunt)\b.{0,6}\b(?:doar|numai) azi|\b(?:doar|numai) azi.{0,60}(?:toata (?:luna|saptamana)|o tin|prelung)/,
+    laws: ["termen-limita", "scarcitate"],
+    oriunde: true,
+  },
+  {
+    when: /(?:doar|numai) azi|ultima zi|oferta.{0,40}(?:o tin|prelung)/,
+    laws: ["termen-limita", "scarcitate"],
   },
   {
     when: /\bstoc(?:ul)?\b|\b(?:doar|ultimele) (?:\d+ )?(?:de )?bucati/,
@@ -64,7 +185,21 @@ const asks: Array<{ when: RegExp; laws: string[]; oriunde?: true }> = [
     when: /(?:recenzi|parer|review).{0,60}(?:proast|\brea\b|rele|negativ|slab|sterg|ascun)|(?:proast|\brea\b|rele|negativ|sterg|ascun).{0,60}(?:recenzi|parer|review)/,
     laws: ["recenzia-rea", "nota-si-numarul"],
   },
+  {
+    when: /\b(?:o|1|una|doua|2) st(?:ea|ele)\b|nota mica/,
+    laws: ["recenzia-rea", "nota-si-numarul"],
+  },
+  { when: /client[a-z]* (?:nervos|nemultumit|suparat)/, laws: ["concret"] },
   { when: /recenzi|review|testimonial/, laws: ["primele-recenzii", "nota-si-numarul"] },
+  {
+    when: /(?:intra|vin|vizit|click|clic|se uita).{0,30}\b(?:site|pagin|link|profil).{0,40}(?:nu|fara|nimeni).{0,20}(?:cump|comand)/,
+    laws: ["cost-ascuns", "frictiune", "o-privire"],
+    oriunde: true,
+  },
+  {
+    when: /(?:intra|vin|vizit|click|clic|se uita).{0,50}(?:nu|fara|nimeni).{0,20}(?:cump|comand)/,
+    laws: ["cost-ascuns", "frictiune", "o-privire"],
+  },
   { when: /cele mai (?:cerut|vandut|cumparat|popular)|best ?seller/, laws: ["cele-mai-cerute"] },
   { when: /influencer|vedet|celebr|ambasador/, laws: ["faima-singura", "parasocial"] },
   { when: /glum|umor|amuzant|haios/, laws: ["gluma-si-produsul"] },
@@ -90,6 +225,46 @@ const asks: Array<{ when: RegExp; laws: string[]; oriunde?: true }> = [
   },
 ];
 
+/** Când legea răspunde cu da sau nu, răspunsul stă în prima propoziție; ce scrie aici e luat din legile de sub el. */
+const plainAnswers: Array<{ when: RegExp; says: string }> = [
+  {
+    when: /(?:doar|numai) azi.{0,60}(?:toata (?:luna|saptamana)|o tin|prelung|si maine|in fiecare zi)/,
+    says: "Nu. „Doar azi” la o ofertă care ține și mâine e un termen fals, iar legea îl interzice.",
+  },
+  {
+    when: /(?:%|reducer).{0,60}(?:cresc|marit|urcat|umflat|ridicat)|(?:cresc|marit|urcat|umflat|ridicat).{0,60}(?:%|reducer)/,
+    says: "Nu. Reducerea se socotește de la cel mai mic preț al tău din ultimele 30 de zile dinaintea ei, nu de la prețul urcat de curând.",
+  },
+  {
+    when: /(?:scriu|pun|fac|inventez) .{0,12}(?:singura?|eu|false).{0,24}recenzi|inventez .{0,12}recenzi/,
+    says: "Nu. O recenzie pe care ți-o scrii tu e o recenzie falsă, iar legea o interzice.",
+  },
+  {
+    when: /ce pret (?:sa )?(?:ii |le )?(?:pun|cer|fac)\b/,
+    says: "Cât să ceri nu spune nicio lege. Cele de mai jos spun doar cum scrii prețul.",
+  },
+];
+export const firstWords = (folded: string) =>
+  plainAnswers.find(({ when }) => when.test(folded))?.says ?? "";
+
+/**
+ * Începutul limitei care se înțelege singură. Se pune doar la legile unde prima vorbește de ceva ce răspunsul nu
+ * pomenește: „Zece e o medie din experimente…”, „Cifra mare vine de la…”.
+ */
+export const clearLimit: Record<string, string> = {
+  ancorare: "La bani, efectul",
+  "cel-mult-cateva-reduceri": "Nu am găsit testul",
+  "cele-mai-cerute": "Lista a mutat comenzile",
+  "cifra-din-stanga": "Niciun test citit",
+  concret: "Studiul cu clienți",
+  "cost-ascuns": "Ce pierde firma",
+  "fara-buton-de-cumparare": "Legea nu spune",
+  "o-privire": "S-a măsurat cât place",
+  "protocol-optiuni": "Strică mai des",
+  "recenzia-rea": "La lucruri cumpărate",
+  "saturatia-reclamei": "Niciunul dintre studiile",
+};
+
 const forJudging = ["o-privire", "mai-multe-dovezi", "cere-pasul"];
 const forMyth = ["fara-buton-de-cumparare", "emotie-din-produs"];
 
@@ -103,11 +278,19 @@ export function adLaws(folded: string, question: boolean): string[] {
   if (judgeMine.test(folded)) return forJudging;
   if (folded.length > 400) return [];
   const first = brainMyth.test(folded) ? forMyth : [];
+  if (aboutLife(folded)) return first;
   const sells = selling.test(folded);
-  const rest = question
-    ? asks
-        .filter((ask) => (sells || ask.oriunde) && ask.when.test(folded))
-        .flatMap((ask) => ask.laws)
-    : [];
+  // „Clienții intră și nu cumpără nimic” e tot o întrebare, chiar dacă nu are semnul la sfârșit.
+  const complains =
+    folded.length <= 160 &&
+    /(?:intra|vin|vizit|click|clic|se uita|like|vizualiz|aprecier).{0,60}\b(?:nu|zero|fara|nimeni)\b.{0,20}(?:cump|comand|comenz|vand|vanz)/.test(
+      folded,
+    );
+  const rest =
+    question || complains
+      ? asks
+          .filter((ask) => (sells || ask.oriunde) && ask.when.test(folded))
+          .flatMap((ask) => ask.laws)
+      : [];
   return [...new Set([...first, ...rest])].slice(0, 3);
 }

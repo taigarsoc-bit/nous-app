@@ -1,7 +1,7 @@
 ---
 titlu: Prosopul din camera aceasta trece de la „ține” la „contestat”
 tema: lege:protocol-prosop
-hotarare: raman-amandoua
+hotarare: statut-schimbat
 data: 2026-12-22
 ---
 

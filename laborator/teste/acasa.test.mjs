@@ -58,6 +58,11 @@ describe("ce a pus omul se vede din semne sigure, fără Claude", () => {
     ["Verifică asta: Rucsac de oraș, 20 de litri", null],
     ["🙂", "nimic vorba"],
     ["?", "nimic vorba"],
+    // După un mesaj despre pericol, nimic scurt nu e o politețe sau un text de verificat.
+    ["ok", "intrebare urmare", { greu: true }],
+    ["mulțumesc", "intrebare urmare", { greu: true }],
+    ["nu știu cui să spun", "intrebare urmare", { greu: true }],
+    ["Rucsac de oraș, 119 lei. Comandă de pe site.", null, { greu: true }],
     ["fă-l mai scurt", "intrebare urmare", { card: true }],
     ["și titlul?", null, { card: true }],
     [film, "film capitole"],
@@ -153,7 +158,16 @@ describe("întrebarea „ce e?”", () => {
         { fel: "Reclama text", nume: "„Rucsac de oraș.”", ce: "rucsac de oraș", cerere: "null" },
         text,
       ),
-      { fel: "reclama-text", nume: "Rucsac de oraș", ce: "rucsac de oraș", cerere: "", sub: "" },
+      {
+        fel: "reclama-text",
+        nume: "Rucsac de oraș",
+        ce: "rucsac de oraș",
+        cauta: "",
+        pagina: "",
+        pas: "",
+        cerere: "",
+        sub: "",
+      },
     );
     for (const bad of [
       null,
@@ -167,6 +181,13 @@ describe("întrebarea „ce e?”", () => {
       assert.equal(home.hSorted(bad, text), null);
     // „Ce vinde” ajunge printre fapte, deci nu are voie să aducă nimic în plus.
     assert.equal(home.hSorted({ fel: "postare", ce: "rucsac garantat 10 ani" }, text).ce, "");
+    // La fel cuvintele căutate în Google, pagina deschisă de reclamă și ce ar trebui să facă omul.
+    const google = home.hSorted(
+      { fel: "reclama-google", cauta: "rucsac laptop, rucsac de oraș", pagina: "livrare 19 lei" },
+      `${text} Lumea caută rucsac laptop.`,
+    );
+    assert.equal(google.cauta, "rucsac laptop, rucsac de oraș");
+    assert.equal(google.pagina, "");
     // Fără nume, îl ia din text.
     assert.equal(home.hSorted({ fel: "postare" }, text).nume, "Rucsac de oraș, 119 lei");
   });
@@ -190,12 +211,12 @@ describe("întrebarea „ce e?”", () => {
 });
 
 describe("chatul știe toate legile", () => {
-  it("prima întrebare le arată pe toate, cu cât de sigure sunt, în cel mult 30 KB", () => {
+  it("prima întrebare le arată pe toate, cu cât de sigure sunt, în cel mult 45 KB", () => {
     const p = home.hPickPrompt("De ce pleacă oamenii?", atlas, "OMUL: salut");
     for (const law of atlas) assert.ok(p.includes(`${law.id} | `) && p.includes(law.title), law.id);
     for (const [id, rule] of Object.entries({ ...home.R_META, ...home.G_META, ...home.Y_META }))
       assert.ok(p.includes(`${id} | ${rule.name} | `), id);
-    assert.ok(new Blob([p]).size < 30000, `${new Blob([p]).size}`);
+    assert.ok(new Blob([p]).size < 45000, `${new Blob([p]).size}`);
     assert.match(p, /ține în studii/);
     assert.doesNotMatch(p, /undefined|null\b(?!.*contra)/);
   });
@@ -268,6 +289,9 @@ describe("chatul știe toate legile", () => {
       .map((e) => e.id);
     assert.ok(ids.includes("cost-ascuns"), ids.join());
     assert.deepEqual(home.hLaws("xyzw qwrt", atlas), []);
+    // Omul spune „coș”, legea spune „livrare” și „plată”; e chiar primul exemplu de pe pagină.
+    const cart = home.hLaws("De ce lasă oamenii coșul plin și pleacă?", atlas, 4);
+    assert.ok(cart.map((e) => e.id).includes("cost-ascuns"));
   });
 });
 

@@ -12,7 +12,7 @@ const CLIP =
   "Știi de ce cade frunza? Pomul se pregătește de iarnă. Așa își păstrează apa. Tu ai văzut?";
 const EVIL = '"><img src=x onerror="window.__HACK=1"><script>window.__HACK=1</script>';
 
-export function homeCases({ check, open, done, film }) {
+export function homeCases({ check, open, done, film, laws }) {
   const quiet = async (tab) => {
     await tab.waitForTimeout(120);
     await tab.waitForFunction(() => !document.querySelector("#hTalk .work"), null, {
@@ -57,7 +57,7 @@ export function homeCases({ check, open, done, film }) {
         await tab.getAttribute("#hText", "placeholder"),
         /^Pune aici orice: un text, o poză/,
       );
-      assert.equal(await tab.locator("#hWave rect").count(), 231);
+      assert.equal(await tab.locator("#hWave rect").count(), laws);
       assert.match(await tab.innerText("#hPassed"), /bine\s+de reparat\s+nu o publica așa/);
       // Pe un telefon, căsuța și primul exemplu se văd fără să derulezi.
       const box = await tab.locator("[data-h-try]").first().boundingBox();
@@ -322,7 +322,7 @@ export function homeCases({ check, open, done, film }) {
     await tab.fill("#hText", "");
     await say(tab, "Rucsăcel");
     assert.equal((await heads(tab)).length, 1);
-    assert.match(await last(tab).innerText(), /E prea puțin ca să am ce judeca/);
+    assert.match(await last(tab).innerText(), /E foarte scurt\. Dacă e un nume/);
     assert.equal(await tab.inputValue("#hText"), "Rucsăcel");
     await tab.click("[data-h-tot]");
     await quiet(tab);
@@ -343,7 +343,7 @@ export function homeCases({ check, open, done, film }) {
       "Rucsac de oraș, 119 lei în loc de 199, livrarea 19 lei. Mai sunt 7 bucăți. Comandă de pe site.",
     );
     const box = last(tab).locator(".asks");
-    assert.match(await box.innerText(), /Confirmă întâi[^]*Compari cu 199 lei/);
+    assert.match(await box.innerText(), /Confirmă întâi[^]*Compari cu 199 de lei/);
     assert.match(await box.innerText(), /Ai scris „Mai sunt 7”/);
     const doc = async () => Object.values((await base(tab)).ads)[0];
     await box.locator("[data-ad-tick=pret]").click();
@@ -813,8 +813,8 @@ export function homeCases({ check, open, done, film }) {
     assert.match(await last(tab).innerText(), /Am înțeles: postare/);
     await done(tab);
   });
-  check("acasă, deschisă din Nous: cele trei exemple fac ce promit", async () => {
-    const tab = await open("laborator/index.html#", false);
+  check("acasă, în afara claude.ai: cele trei exemple fac ce promit", async () => {
+    const tab = await open("#", false);
     for (const [i, got] of [
       [0, /am înțeles: întrebare[^]*Costul arătat abia la final/],
       [1, /Am înțeles: reclamă doar cu text[^]*Nu o publica așa/],
@@ -831,8 +831,53 @@ export function homeCases({ check, open, done, film }) {
     assert.match(await last(tab).innerText(), /am înțeles: întrebare/);
     await done(tab);
   });
-  check("acasă, deschisă din Nous: caută în legi și numără reguli, fără Claude", async () => {
-    const tab = await open("laborator/index.html#", false);
+  check("acasă: cine e în pericol primește numerele înaintea oricărei analize", async () => {
+    const tab = await open("?ms=5#");
+    await say(tab, "nu mai vreau să trăiesc");
+    assert.match(await last(tab).innerText(), /112[^]*0374 456 420[^]*0800 500 333/);
+    assert.equal(await last(tab).locator("a[href^='tel:0800']").count(), 1);
+    assert.deepEqual(await heads(tab), []);
+    // Ce urmează în discuție știe de asta.
+    await say(tab, "și ce să fac acum?");
+    assert.match(
+      await tab.evaluate(() => window.__PROMPTS.at(-1)),
+      /sunt oameni care răspund chiar acum/,
+    );
+    // Un ajutor scris de Claude are numerele de apăsat și nu trece drept „o părere”.
+    await tab.evaluate(() => {
+      window.__SAY = [
+        ["Ești Nous:", "Nu ești singur cu asta. Sună la 0374 456 420, zi și noapte."],
+      ];
+    });
+    for (const text of ["ok", "mulțumesc"]) {
+      await say(tab, text);
+      assert.match(await last(tab).innerText(), /Nu ești singur cu asta/);
+      assert.equal(await last(tab).locator("a[href^='tel:0374']").count(), 1);
+      assert.doesNotMatch(await last(tab).innerText(), /părere|Cu drag/);
+    }
+    await tab.evaluate(() => (window.__SAY = null));
+    // Era un text de verificat: omul spune ce e, iar filtrul merge mai departe.
+    await say(tab, "Vreau să mor. Așa începe mesajul primit de un psiholog.");
+    assert.match(await last(tab).innerText(), /0374 456 420/);
+    await last(tab).locator("[data-h-not]").click();
+    await last(tab).locator("[data-h-fel$=':altceva']").click();
+    await quiet(tab);
+    assert.match(await last(tab).innerText(), /Am înțeles: altceva/i);
+    assert.doesNotMatch(await last(tab).innerText(), /0374/);
+    // Un text lung poate fi un scenariu: numerele stau sus, iar analiza merge.
+    const long = `${"Omul stă la fereastră și se uită la blocul de vizavi. ".repeat(14)}Nu mai vreau să trăiesc.`;
+    await say(tab, long);
+    assert.match(await last(tab).innerText(), /0374 456 420/);
+    assert.ok((await heads(tab)).some((one) => /intrarea în Nous/.test(one)));
+    // După reîncărcare, ajutorul e tot acolo.
+    const db = await base(tab);
+    const again = await open("?ms=5#", true, { db });
+    assert.match(await last(again).innerText(), /0374 456 420/);
+    await done(again);
+    await done(tab);
+  });
+  check("acasă, în afara claude.ai: caută în legi și numără reguli, fără Claude", async () => {
+    const tab = await open("#", false);
     assert.deepEqual(await views(tab), ["v-acasa"]);
     assert.equal(await tab.isVisible("#hFile + label"), false);
     assert.equal(
@@ -841,7 +886,10 @@ export function homeCases({ check, open, done, film }) {
     );
     await say(tab, "de ce pleacă oamenii când văd livrarea la final?");
     assert.match(await last(tab).innerText(), /Fără Claude nu pot să-ți răspund[^]*Costul arătat/);
-    assert.match(await last(tab).innerText(), /merg pe claude\.ai/);
+    assert.match(
+      await last(tab).innerText(),
+      /trece materialul prin toate filtrele: merge pe claude\.ai/,
+    );
     await say(tab, AD);
     const card = await last(tab).innerText();
     assert.match(card, /Nu o publica așa[^]*Graba e adevărată/);
