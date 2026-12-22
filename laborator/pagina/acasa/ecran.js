@@ -123,9 +123,10 @@ function hLocal(t, failed) {
 
 /* ---------- un text scris la cerere ---------- */
 /* Ce se întâmplă în capul omului, clipă cu clipă: cum era și cum e, cu legea din spate și cât e de sigură. */
-const hMomHtml = (x) => {
+const hMomHtml = (x, i, all) => {
   const e = hCapLaw(x);
-  return `<li><b>${esc(hUp(ARS_MOM[x.m].toLowerCase()))}</b>${x.old ? `<p class="now">Până acum: ${esc(x.old)}</p>` : ""}<p>${esc(x.now)}</p>${e ? hFrom(hLawRef(e)) : ""}</li>`;
+  /* două rânduri despre aceeași clipă stau sub un singur nume */
+  return `<li>${all[i - 1]?.m === x.m ? "" : `<b>${esc(hUp(ARS_MOM[x.m].toLowerCase()))}</b>`}${x.old ? `<p class="now">Până acum: ${esc(x.old)}</p>` : ""}<p>${esc(x.now)}</p>${e ? hFrom(hLawRef(e)) : ""}</li>`;
 };
 function hChoiceHtml(W) {
   const o = W.omul;

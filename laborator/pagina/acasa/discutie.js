@@ -450,6 +450,13 @@ async function hKnow(t) {
       );
     if (simplu(said?.fel) === "pericol") return hHelp(t);
     v = hSorted(said, t.om, pics);
+    /* sub un text scris aici, „fac și prăjituri, 90 de lei” îl completează pe el; ce e de ținut minte se cere cu vorbele astea */
+    if (
+      v?.fel === "de-tinut-minte" &&
+      words(t.om).length <= 16 &&
+      (before.at(-1)?.scris || /\[\[\[/.test(before.at(-1)?.spus || ""))
+    )
+      v = { fel: "intrebare" };
   } catch (err) {
     if (H_STOP.includes(err?.code)) throw err;
     if (hHelps(err?.text)) return hHelp(t);

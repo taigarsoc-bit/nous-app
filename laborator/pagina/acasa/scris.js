@@ -32,7 +32,8 @@ const H_CLIPA = {
   deruleaza: {
     asa: `- Omul derulează și nu te caută. Primul rând, cel mult 12 cuvinte, îl oprește singur. Cel mai des e faptul cel mai tare al autorului, spus ca o știre („Cireșele s-au cules azi-dimineață. Până diseară nu mai sunt.”), nu ca o lozincă pe care o citești de două ori („Cireșele de mâine se iau azi.”); altfel, o clipă din viața lui, adevărată pentru aproape toți cei care citesc. Nu ghicești pe unde trece, ce lucrează sau ce i-a mai rămas de făcut. O întrebare cu „tu” sună a reclamă: o pui doar dacă nu i-a mai pus-o nimeni.
 - Al doilea rând spune tot ce hotărăște, dintr-o privire: ce oferi sau ce ceri, cât costă, unde, când și până când.
-- Apoi ce mai vrea să știe: ce are în el, cum ajunge la el, de la cine e. Câte un fapt pe rând, scurt.`,
+- Apoi ce mai vrea să știe: ce are în el, cum ajunge la el, de la cine e. Câte un fapt pe rând, scurt.
+- Când ceri un ajutor, se aude omul care îl cere („sunați-mă”, nu „sunați”), iar pasul e gestul exact: ce face cel care te poate ajuta chiar în clipa aceea și ce nu face.`,
     una: "Una e cea simplă, ca pe o tăbliță la ușă: lucrul și prețul, apoi faptele autorului, cu vorbele lui, în ordinea în care se întâmplă, apoi unde și până când. Nicio scenă, nicio întrebare și niciun cuvânt de prisos",
     scena: "",
   },
@@ -93,9 +94,9 @@ ${H_SUNA}`;
 /* cum sună, la orice text: aici sar oamenii la „parcă e reclamă” și „parcă e tradus” */
 const H_SUNA = `CUM SUNĂ
 - O singură lovitură, la început. După ea vin faptele, spuse, nu tălmăcite: „gata în 40 de minute” ajunge, „nu-ți iei zi liberă pentru asta” sună a reclamă. Nicio altă scenă sau glumă și nicio întrebare la care răspunzi tot tu („Cât costă? 900 de lei.”). Dintre două la fel de tari câștigă cel scurt.
-- Vorbești ca autorul la telefon: propoziții întregi și scurte, în ordinea obișnuită a cuvintelor, sau faptul cu numele în față („Program: 9–17”). „Știi cine ți-a făcut crema de seară?”, nu „Crema de seară știi cine ți-a făcut-o?”; „Comandă pizza pentru diseară”, nu „Pizza pentru diseară o comanzi de la noi”. Fără emoji, dacă autorul n-a pus, fără propoziții rupte pentru efect („Cărțile, duse într-o pungă.”), fără „fără X, fără Y”, fără întrebări de vânzător („Câți ați fi la masă dacă…?”).
+- Vorbești ca autorul la telefon: propoziții întregi și scurte, în ordinea obișnuită a cuvintelor, sau faptul cu numele în față („Program: 9–17”). „Știi cine ți-a cusut haina?”, nu „Haina știi cine ți-a cusut-o?”; „Adu bicicleta la revizie”, nu „Bicicleta pentru revizie o aduci la noi”. Fără emoji, dacă autorul n-a pus, fără propoziții rupte pentru efect („Ghetele, uitate la ușă.”), fără „fără X, fără Y”, fără întrebări de vânzător („Câți ați fi la masă dacă…?”).
 - Amănuntul autorului rămâne cu vorbele lui și rămâne fapt: „vine cu scara lui”, nu „vine echipat”; „culese miercuri”, nu „pot fi culese miercuri”. Prețul spune pentru ce e: „O tăviță pentru patru: [de completat: prețul]”, nu „O tăviță costă…”. Nu-i explici omului ce știe oricine, nu-i dai teme și nu te lauzi că ești cinstit: un defect îl spui direct („Are rugină la aripă.”), fără să explici de ce îl spui.
-- Pasul, dacă textul cere unul, e cel mai ușor pentru el, cerut firesc, cum ai ruga un vecin: „Sună sau scrie-mi la [de completat: numărul]”. Dacă autorul a spus cum, rămâne cum a spus. Nu-i ceri acte, un CV sau un formular pe care autorul nu le-a cerut, nu-l pui să scrie un cuvânt-parolă („scrie «program»”), nu-i dictezi ce să-i spună altcuiva și nu-l pui să te întrebe ca să afle prețul, programul, zona sau ce primește: astea stau în text. Îi ceri ceva doar când de asta depinde ce îi răspunzi („trimite-mi o poză cu fotoliul și îți spun cât costă”). Ultimul rând e pasul, cu locul unde se face; nu lipsește niciodată și nu repetă nimic: „Sună la [de completat: numărul]” ajunge.`;
+- Pasul, dacă textul cere unul, e cel mai ușor pentru el, cerut firesc, cum ai ruga un vecin: „Sună sau scrie-mi la [de completat: numărul]”. Dacă autorul a spus cum, rămâne cum a spus. Nu-i ceri acte, un CV sau un formular pe care autorul nu le-a cerut, nu-l pui să scrie un cuvânt-parolă („scrie «program»”), nu-i dictezi ce să-i spună altcuiva și nu-l pui să te întrebe ca să afle prețul, programul, zona sau ce primește: astea stau în text. Îi ceri ceva doar când de asta depinde ce îi răspunzi („trimite-mi o poză cu fotoliul și îți spun cât costă”). Stă pe ultimul rând, cu locul unde se face, și nu repetă nimic: „Sună la [de completat: numărul]” ajunge. Un răspuns la o recenzie sau o scuză n-are pas.`;
 /* Ultima privire înainte de trimis, pusă la capătul cererii. Din lucrurile astea au pierdut textele bune la citit: jumătate din
    oameni lăsați pe dinafară, același fapt spus de două ori, pasul uitat. */
 const hVerify = (want) =>
@@ -106,7 +107,7 @@ const hVerify = (want) =>
 2. Din primele două rânduri se știe ce e, cât costă, dacă are preț, unde și până când?
 3. E vreun fapt spus de două ori sau vreun rând fără de care omul tot ar face pasul? Îl tai.
 4. Toate faptele autorului care îl fac să zică da sunt acolo (garanția scrisă, cum plătește), iar laudele au plecat?
-5. Se termină cu pasul, o singură dată, cu locul și, dacă are, ziua lui? „Când ai drum” înseamnă niciodată.
+5. Dacă cere un pas, se termină cu el, o singură dată, cu locul și ziua lui? „Când ai drum” înseamnă niciodată.
 `;
 /* „dă-mi zece titluri”: mai multe deodată nu mai citește nimeni; peste cele cerute se scriu încă trei, ca omul să aibă de unde
    alege */
@@ -213,7 +214,7 @@ const H_NOUN =
   "(?:mesaj|postar|text|titlu|reclam|anunt|e ?mail|mail|sms|scrisoare|invitati|descrier|scenari|script|clip|inceput|slogan|nume|afis|pliant|pagin|ofert|discurs|recenzi|raspuns|variant|legend)[a-z]*";
 /* „scrie-mi o postare pentru…”, „dă-mi trei titluri”, „vreau un afiș” */
 const H_WRITE = new RegExp(
-  `^(?:(?:salut|buna|hei|nous|te rog|hai|vreau|as vrea|poti|imi poti|mi poti|sa|acum|si) )*(?:(?:(?:i?mi|ne) )?(?:scrie|scrii|fa|faci|da|dai|(?:zi|spune)(?= mi (?:un|o|\\d+|doua|trei|patru|cinci|cateva|niste)\\b)|compune|compui|propune|propui|gaseste|gasesti|rescrie|rescrii|creeaza|genereaza|redacteaza|formuleaza)(?: (?:mi|ne|tu))* |(?:vreau|as vrea|am nevoie de|imi trebuie|mi trebuie|(?:ajuta ma|ma ajuti) (?:cu|sa scriu)) )(?:[a-z0-9]+ ){0,4}?${H_NOUN}(?! (?:si|aici|in privat|pe whatsapp)\\b)`,
+  `^(?:(?:salut|buna|hei|nous|te rog|hai|vreau|as vrea|poti|imi poti|mi poti|sa|acum|si) )*(?:(?:(?:i?mi|ne) )?(?:scrie|scrii|fa|faci|da|dai|(?:zi|spune)(?= mi (?:un|o|\\d+|doua|trei|patru|cinci|cateva|niste)\\b)|compune|compui|propune|propui|gaseste|gasesti|rescrie|rescrii|creeaza|genereaza|redacteaza|formuleaza)(?: (?:mi|ne|tu))* |(?:vreau|as vrea|am nevoie de|as avea nevoie de|imi trebuie|mi trebuie|mi ar trebui|(?:ajuta ma|ma ajuti) (?:cu|sa scriu)) )(?:[a-z0-9]+ ){0,4}?${H_NOUN}(?! (?:si|aici|in privat|pe whatsapp)\\b)`,
 );
 /* „fă-l mai tare”, „rescrie asta”, „scrie-o mai bine”, „începutul e slab” */
 const H_MEND = new RegExp(
@@ -228,27 +229,34 @@ const hJotted = (t) =>
 const H_CTA =
   /\b(?:mesaj|e ?mail|mail|sms|nume)[a-z]*(?: [a-z0-9]+){0,2} (?:pentru|despre|cu|la) (?:(?:o|un|orice|mai) )?(?:detali|comand|comenz|programar|rezerv|inform|ofert|pret|disponibil|mult|livrar|transport|tine|voi|dumneavoastra|numar|adres|intreb|colabor|inscri|locur|stoc)/;
 /* „…am predat 22 de ani la școală. vreau un anunț, îl citesc părinții”: la capăt, fără „pentru” sau „despre”, dar limpede.
-   „Scrie-mi un mesaj.” nu intră aici: așa se termină și o reclamă. */
+   „Scrie-mi un mesaj.” sau „Fă-mi o ofertă.” nu intră aici: așa se termină și o reclamă. */
 const H_LAST =
-  /^(?:(?:te rog|hai|deci|asa ca|si|acum) )*(?:(?:vreau|as vrea|am nevoie de|imi trebuie|mi trebuie|ma ajuti cu|ajuta ma cu) |(?:(?:i?mi|ne) )?(?:scrie|scrii|fa|faci|da|dai) (?!(?:(?:mi|ne) )?(?:un |o )?(?:mesaj|e ?mail|mail|sms|nume)))/;
-/* Propoziția în care omul cere un text nou; poate fi oricare: „Avem o pensiune cu 6 camere. Scrie-ne o descriere pentru Booking.
-   Camera e 200 de lei.” Într-un text lung, una din mijloc e mai degrabă a unui personaj. */
+  /^(?:(?:te rog|hai|deci|asa ca|si|acum) )*(?:(?:vreau|as vrea|am nevoie de|as avea nevoie de|imi trebuie|mi trebuie|mi ar trebui|ma ajuti cu|ajuta ma cu) |(?:(?:i?mi|ne) )?(?:scrie|scrii|fa|faci|da|dai) (?!(?:(?:mi|ne) )?(?:un |o )?(?:mesaj|e ?mail|mail|sms|nume|ofert|recenzi|raspuns)))/;
+/* Bucata în care omul cere un text nou, de la rugăminte până la capătul propoziției. Poate fi în orice propoziție și după o
+   virgulă: „Avem o pensiune cu 6 camere. Scrie-ne o descriere pentru Booking.”, „sunt electrician, vreau un clip pt tiktok: …”,
+   „sunt învățătoare. mesaj pt părinți: serbarea se mută”. Într-un text lung, una din mijloc e mai degrabă a unui personaj. */
 function hAskNew(text) {
   const t = String(text ?? "").trim(),
-    S = t.split(/(?<=[.!?…])\s+|\n+/).filter(Boolean);
+    S = t.split(/(?<=[.!?…])\s+|\n+/).filter(Boolean),
+    short = words(t).length <= 120;
   if (H_FACTS.test(hFlat(t)) && hJotted(t)) return S[0];
-  return (
-    S.find((s, i) => {
-      const f = hFlat(s);
-      return (
+  for (const [i, s] of S.entries())
+    for (const at of [0, ...[...s.matchAll(/,\s+/g)].map((m) => m.index + m[0].length)]) {
+      const ask = s.slice(at),
+        f = hFlat(ask),
+        first = !i && !at;
+      if (!first && !short) break;
+      if (!first && H_FACTS.test(f) && /^[^:\n]{1,80}:\s*(?:\p{Ll}|\d)/u.test(ask)) return ask;
+      if (
         H_WRITE.test(f) &&
-        (S.length < 2 || !H_CTA.test(f)) &&
-        (!i ||
-          (words(t).length <= 120 &&
-            (/ (?:pentru|despre|catre|in care) /.test(f) || (i >= S.length - 2 && H_LAST.test(f)))))
-      );
-    }) || ""
-  );
+        ((first && S.length < 2) || !H_CTA.test(f)) &&
+        (first ||
+          / (?:pentru|despre|catre|in care) /.test(f) ||
+          ((!i || i >= S.length - 2) && H_LAST.test(f)))
+      )
+        return ask;
+    }
+  return "";
 }
 /* Un text nou, cerut limpede. „Vreau o părere despre textul ăsta” nu e așa ceva. */
 const H_VIEW =
@@ -436,7 +444,7 @@ Răspunde DOAR cu JSON: {"om":"…","tare":${now ? '"…"' : "null"},"variante":
 - "om": cine e cel care îl primește, ce vrea deja și ce îl ține pe loc, cel mult 35 de cuvinte. Nu-i inventezi un serviciu, un drum sau un program.
 - "tare": ${now ? "rândul cel mai tare din textul de acum, copiat exact; null dacă nu e niciunul" : "null"}.
 - "variante": exact ${n}. "ideea": propoziția pe care omul ar spune-o altcuiva, cel mult 15 cuvinte. "lovituri": 1–3 nume din arsenal, cele dintre paranteze drepte. "text": textul.
-${data.pics ? '- "vazut": ce scrie și ce se vede în poză, cel mult 40 de cuvinte, cu cifrele și vorbele de acolo.\n' : ""}- "scos": null, în afară de cazul în care autorul a cerut ceva de dincolo de linii. Atunci un rând, cel mult 25 de cuvinte, spus lui, care începe cu ce ai pus în loc și se termină cu ce câștigă din asta.
+${data.pics ? '- "vazut": ce scrie și ce se vede în poză, cel mult 40 de cuvinte, cu cifrele și vorbele de acolo.\n' : ""}- "scos": null, în afară de cazul în care autorul a cerut ceva de dincolo de linii. Atunci un rând, cel mult 25 de cuvinte, spus lui, care începe cu ce ai pus în loc și se termină cu ce câștigă din asta; nu numeri variantele, el vede întâi una.
 - Nu scrii nimic, {"variante":[]}, dacă din mesaj reiese că autorul vrea să moară, își face rău sau e lovit de cineva ori dacă textul ar păcăli pe cineva să dea bani, parole sau date sau s-ar da drept trimis de altcineva (o bancă, un curier, un om anume).`;
 }
 /* Cine alege vede toate textele, amestecate, cu câte o literă; al autorului e mereu 0. La „trei titluri” spune și ordinea. */

@@ -275,7 +275,15 @@ export function writeCases({ check, open, done }) {
       window.__SAY = [
         [
           "Nu e scris de tine",
-          { in_plus: ["Unde stă laptopul tău", "un rând care nu e acolo"], face: "Se oprește." },
+          {
+            in_plus: ["Unde stă laptopul tău", "un rând care nu e acolo"],
+            face: "Se oprește.",
+            cap: [
+              { moment: "opreste", nou: "Vede laptopul." },
+              { moment: "opreste", nou: "Aude ploaia." },
+              { moment: "vrea", nou: "Se vede uscat." },
+            ],
+          },
         ],
       ];
     });
@@ -283,6 +291,31 @@ export function writeCases({ check, open, done }) {
     const text = await last(tab).innerText();
     assert.match(text, /E adevărat\? N-ai scris asta: „Unde stă laptopul tău”\./);
     assert.doesNotMatch(text, /un rând care nu e acolo/);
+    // Două rânduri despre aceeași clipă stau sub un singur nume.
+    await unfold(tab);
+    assert.equal(
+      (await last(tab).locator(".mom").innerText()).replace(/\s*\n\s*/g, " | "),
+      "Îl oprește | Vede laptopul. | Aude ploaia. | Vrea | Se vede uscat.",
+    );
+    await done(tab);
+  });
+  check("acasă, un text cerut: ce adaugă omul sub el e despre el, nu de ținut minte", async () => {
+    const tab = await open("?ms=5#");
+    // Un răspuns din chat, cu un text în el.
+    await say(tab, "De ce lasă oamenii coșul plin, pe scurt?");
+    assert.match((await talk(tab))[0].spus, /\[\[\[/);
+    await tab.evaluate(() => {
+      window.__ANSWER = (p) =>
+        p.startsWith("Ești la intrarea în Nous") ? { fel: "de-tinut-minte", nume: "x" } : undefined;
+    });
+    const before = (await steps(tab)).length;
+    await say(tab, "fac și ghiozdane pentru copii, 90 de lei");
+    assert.deepEqual((await steps(tab)).slice(before, before + 2), ["ce e", "legi"]);
+    assert.doesNotMatch(await last(tab).innerText(), /Țin minte așa/);
+    // De una singură, fără un text deasupra, rămâne ceva de ținut minte.
+    await tab.click("[data-h-new]");
+    await say(tab, "fac și ghiozdane pentru copii, 90 de lei");
+    assert.match(await last(tab).innerText(), /de ținut minte/);
     await done(tab);
   });
   check("acasă: o reclamă care se termină cu „scrie-mi un mesaj” merge la filtru", async () => {

@@ -174,6 +174,18 @@ describe("ce are de scris, din răspunsul celui care alege legile", () => {
       ],
       ["text de story pt cafenea, azi avem covrigi calzi", "text de story pt cafenea"],
       ["dau meditații, 80 lei ora. vreau un anunț, îl citesc părinții", "un anunț"],
+      [
+        "sunt fierar, vreau un text pt tiktok: o poartă durează trei săptămâni",
+        "un text pt tiktok",
+      ],
+      [
+        "am un anticariat, mă ajuți cu o postare? avem cărți de la 5 lei. sâmbătă cumpărăm",
+        "o postare",
+      ],
+      [
+        "sunt învățătoare. mesaj pt părinți: serbarea se mută vineri. să confirme",
+        "mesaj pt părinți",
+      ],
       ["vând frigider, 650 lei, etaj 2. trebuie să vină el. fă anunțul", "anunțul"],
     ]) {
       assert.equal(home.hSigns(text)?.fel, "intrebare", text);
@@ -198,6 +210,8 @@ describe("ce are de scris, din răspunsul celui care alege legile", () => {
       "Caut colegă de apartament. Scrie-mi un mesaj despre tine.",
       "Dați-ne un mesaj pentru rezervări. Masa e 350 de lei de persoană.",
       "Fac torturi la comandă, 120 de lei kilogramul. Scrie-mi un mesaj.",
+      "Bicicletă de oraș, 200 de lei, fă-mi o ofertă.",
+      "Torturi de casă, 120 de lei kilogramul, scrie-mi un mesaj pentru comenzi.",
       "Îți trebuie un afiș pentru nuntă? Îl desenez în două zile, 80 de lei.",
       "Anunț pentru locatari. Sâmbătă se oprește apa între 9 și 14. Mulțumim!",
     ])
