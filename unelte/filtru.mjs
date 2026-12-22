@@ -116,9 +116,12 @@ export function filtreaza(fel, text, o = {}, imagine = null) {
   const numarate = res
     .filter((rule) => !rule.na)
     .map((rule) => ({ ...rule, detail: rule.detail.replaceAll(" în formular", "") }));
-  // Ce știe doar omul și n-a spus încă nu e nici trecut, nici picat.
+  // Ce știe doar omul și n-a spus încă sau ce n-a putut fi citit nu e nici trecut, nici picat.
   const deIntrebat = numarate.filter((rule) => rule.asks && !rule.ok);
-  const conteaza = numarate.filter((rule) => !deIntrebat.includes(rule));
+  const necitite = numarate.filter((rule) => rule.un && !rule.ok);
+  const conteaza = numarate.filter(
+    (rule) => !deIntrebat.includes(rule) && !necitite.includes(rule),
+  );
   return {
     fel,
     trec: conteaza.filter((rule) => rule.ok).length,
@@ -132,6 +135,7 @@ export function filtreaza(fel, text, o = {}, imagine = null) {
         ? `întreabă omul dacă e adevărat: „${page.R_CONFIRM[rule.asks]}”. Dacă da, adaugă --adevarat ${rule.asks}`
         : rule.detail,
     })),
+    necitite,
     afirmatii,
     intrebari: intrebari.map(([id, meta, q]) => ({
       id,
@@ -161,6 +165,10 @@ export function arata(r, log = console.log) {
   if (r.deIntrebat.length) {
     log("\nDE ÎNTREBAT OMUL:");
     r.deIntrebat.forEach((rule) => log(rand(rule)));
+  }
+  if (r.necitite.length) {
+    log("\nNU S-A PUTUT VERIFICA:");
+    r.necitite.forEach((rule) => log(`  ${rule.id}. ${rule.name}: ${rule.detail}`));
   }
   if (r.afirmatii.length)
     log(`\nVORBE CARE CER DOVADĂ: ${r.afirmatii.map((item) => `„${item}”`).join(", ")}`);

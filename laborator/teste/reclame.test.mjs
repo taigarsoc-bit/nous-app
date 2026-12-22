@@ -185,7 +185,9 @@ describe("nu strigă degeaba", () => {
     assert.match(redus.r21.detail, /economie de 50 lei/);
     const grabit = text("Doar până pe 28 decembrie. Mai sunt 7 bucăți. Comandă de pe site.");
     assert.equal(grabit.r23.asks, "stoc");
-    assert.equal(text("Oferta expiră pe 28 decembrie, ora 23.").r22.asks, "termen");
+    for (const limita of ["Oferta expiră", "Oferta ține până", "Preț valabil până"])
+      assert.equal(text(`${limita} pe 28 decembrie, ora 23.`).r22.asks, "termen", limita);
+    assert.ok(text("Reduceri de până la 30% la rucsacuri.").r22.na);
     for (const rule of Object.values(redus)) assert.ok(!rule.asks || !rule.stop);
   });
 });

@@ -50,6 +50,12 @@ describe("filtrul pentru agenți", () => {
     ]);
     assert.ok(ids(cu.pica).includes("r3"));
     assert.ok(!ids(cu.intrebari).includes("r3"));
+    const nemasurata = filtreaza("reclama-imagine", BUNE, {}, [{ t: "Laptopul stă separat" }]);
+    assert.deepEqual(ids(nemasurata.necitite), ["r3", "r4"]);
+    assert.equal(
+      nemasurata.trec + nemasurata.opresc.length + nemasurata.pica.length,
+      nemasurata.din,
+    );
   });
 });
 

@@ -162,6 +162,7 @@ function adPiece(doc, x, i) {
     slug = `data-slug="${esc(doc.slug)}"`;
   const left = (x.score?.left || []).filter((r) => R_META[r.id]),
     stops = left.filter((r) => r.stop),
+    asks = (x.score?.asks || []).filter((k) => R_CONFIRM[k]),
     said = (list) => esc(list.map((r) => R_META[r.id].bad).join("; "));
   const notes = [
     x.score && before
@@ -174,6 +175,7 @@ function adPiece(doc, x, i) {
   return `<div class="piece"><div class="row"><b>${esc(i ? upFirst(x.angle || "Altă variantă") : "Varianta îmbunătățită")}</b>${todo ? `<span class="tag semn">${esc(todo)}</span>` : ""}</div>${x.why ? `<p class="small">${esc(x.why)}</p>` : ""}${adPieceText(doc, x)}
  ${plus.length ? `<div class="gate ask"><b>N-ai scris nicăieri asta. E adevărat?</b><ul>${plus.map((y) => `<li>„${esc(y.t)}”${y.w ? `: ${esc(y.w)}` : ""}</li>`).join("")}</ul><div class="small">Dacă nu e, șterge propoziția din text.</div></div>` : ""}
  ${stops.length ? `<div class="gate bad"><b>Nici pe asta n-o publica așa.</b><ul>${stops.map((r) => `<li>${said([r])}: ${esc(adDot(r.detail))}</li>`).join("")}</ul></div>` : ""}
+ ${asks.length ? `<div class="gate ask"><b>Repetă ceva ce n-ai confirmat încă.</b><ul>${asks.map((k) => `<li>${esc(R_CONFIRM[k])}?</li>`).join("")}</ul><div class="small">Dacă e adevărat, bifează mai sus. Altfel, scoate din text.</div></div>` : ""}
  <div class="row"><button class="ghost" data-ad-copy="${i}" ${slug}>Copiază</button>${adMine(doc) ? `<button class="ghost" data-ad-use="${i}" ${slug}>Verifică varianta</button>` : ""}<span class="small" data-copy-msg role="status"></span></div>
  ${notes.map((t) => `<p class="small">${t}</p>`).join("")}</div>`;
 }

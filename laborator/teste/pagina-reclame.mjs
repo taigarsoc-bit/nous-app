@@ -135,11 +135,13 @@ export function adCases({ check, open, idle, done, again, failed, analyse, clip 
       await start(tab, { text: `${TEXT}\nPeste 5.000 de clienți mulțumiți.` });
       // Autorul chiar a scris asta, deci varianta n-a inventat nimic; dar nici confirmat nu e.
       assert.equal(await tab.locator("#sec-rewrite .piece").count(), 3);
-      const warning = tab.locator("#sec-rewrite .piece .gate.bad");
+      const warning = tab.locator("#sec-rewrite .piece .gate.ask", { hasText: "n-ai confirmat" });
       assert.equal(await warning.count(), 1);
-      assert.match(await warning.innerText(), /n-o publica așa[^]*Recenziile nu sunt confirmate/);
+      assert.match(await warning.innerText(), /Recenziile sunt scrise de clienți adevărați/);
       await tab.locator("#sec-gate [data-ad-tick=recenzii]").click();
-      await tab.waitForFunction(() => !document.querySelector("#sec-rewrite .gate.bad"));
+      await tab.waitForFunction(
+        () => !document.querySelector("#sec-rewrite").innerText.includes("n-ai confirmat"),
+      );
       await done(tab);
     },
   );
@@ -150,7 +152,9 @@ export function adCases({ check, open, idle, done, again, failed, analyse, clip 
     await costs(tab);
     const gate = await tab.innerText("#sec-gate");
     assert.match(gate, /Livrarea sau returul nu sunt scrise/);
-    assert.match(gate, /Nu se vede cine vinde/);
+    // Subsolul nu s-a lipit, deci despre firmă nu se poate spune nimic: nici bine, nici rău.
+    assert.doesNotMatch(gate, /cine vinde/);
+    assert.match(await tab.textContent("#sec-rules"), /nu văd subsolul paginii/i);
     await tab.click("#sec-rewrite [data-ad-use='0']");
     await tab.waitForFunction(() => document.querySelector("#goNote").textContent);
     assert.equal(await tab.inputValue("#nTitle"), "Pagina rucsacului (nou)");
@@ -406,13 +410,13 @@ export function adCases({ check, open, idle, done, again, failed, analyse, clip 
     assert.match(said, /Varianta A e mai bună/);
     assert.match(said, /96 din 2\.400/);
     assert.doesNotMatch(said, /semnificativ/);
-    assert.equal((await lesson()).stare, "regula");
-    // Fără cifre, nimeni nu le poate verifica, deci învățătura coboară la semn.
-    await tab.evaluate(() => (document.querySelector("details.lesson").open = true));
-    await tab.check("[data-ab-hide]");
+    // Repo-ul poate fi citit de oricine: cifrele intră doar dacă le ceri. Fără ele, învățătura rămâne semn.
     const quiet = await lesson();
     assert.equal(quiet.stare, "semn");
-    assert.equal(quiet.rezultat, undefined);
+    assert.equal(quiet.rezultat, "privat");
+    await tab.evaluate(() => (document.querySelector("details.lesson").open = true));
+    await tab.check("[data-ab-show]");
+    assert.equal((await lesson()).stare, "regula");
     await tab.click("[data-ab-edit]");
     await put({ af: "60" });
     assert.match(await tab.innerText("#sec-nums"), /Nu se vede nicio diferență/);

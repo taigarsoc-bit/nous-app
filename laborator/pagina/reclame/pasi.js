@@ -156,15 +156,18 @@ function adScore(doc, piece) {
       price: adPiecePrice(doc.price, `${piece.head}\n${text}`),
     };
   }
-  const on = checkAd(o).res.filter(
-    (r) => adCounts(r) && R_META[r.id].by !== "om" && !(page && R_WHOLE.includes(r.id)),
-  );
+  const all = checkAd(o).res.filter(
+      (r) => R_META[r.id].by !== "om" && !(page && R_WHOLE.includes(r.id)),
+    ),
+    on = all.filter(adCounts);
   return {
     pass: on.filter((r) => r.ok).length,
     total: on.length,
     left: on
       .filter((r) => !r.ok)
       .map((r) => ({ id: r.id, detail: cut(r.detail, 200), ...(r.stop ? { stop: true } : {}) })),
+    /* ce repetă din text, dar omul n-a confirmat încă */
+    asks: all.filter((r) => !r.ok && r.asks in R_CONFIRM).map((r) => r.asks),
   };
 }
 /* o bifă pusă la rezultat schimbă și variantele: poate repetau același lucru neconfirmat */
