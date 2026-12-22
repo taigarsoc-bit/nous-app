@@ -1,7 +1,7 @@
 // Pagina și scriptul zilnic (verificare.py) fac aceleași calcule, în două limbaje. Aici se verifică, pe clipuri
 // inventate, că dau exact același rezultat. Dacă schimbi una, schimbi și pe cealaltă.
 import assert from "node:assert/strict";
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import path from "node:path";
 import { describe, it } from "node:test";
 import { fromPage } from "../construieste.mjs";
@@ -92,9 +92,14 @@ const cases = [
   lab(6, 45, { fresh: true }),
 ];
 
+// Pe un calculator fără Python, comparația o face verificarea de pe GitHub.
+const PYTHON = ["python3", "python"].find((name) =>
+  /^Python 3/.test(spawnSync(name, ["--version"], { encoding: "utf8" }).stdout ?? ""),
+);
+
 function python(input) {
   return new Promise((resolve, reject) => {
-    const child = spawn("python3", ["-I", at("paritate.py"), at("../verificare.py")]);
+    const child = spawn(PYTHON, ["-I", at("paritate.py"), at("../verificare.py")]);
     let out = "";
     let err = "";
     child.stdout.on("data", (chunk) => (out += chunk));
@@ -134,7 +139,8 @@ function same(a, b, where) {
 }
 
 describe("pagina și verificare.py dau aceleași cifre", () => {
-  it("pe șase laboratoare inventate, de la gol la 45 de clipuri", async () => {
+  const options = { skip: PYTHON ? false : "nu există Python pe calculatorul ăsta" };
+  it("pe șase laboratoare inventate, de la gol la 45 de clipuri", options, async () => {
     // Python e mai încet la permutări: câte un proces pentru fiecare laborator, deodată.
     const fromPython = (await Promise.all(cases.map((one) => python([one])))).flat();
     cases.forEach((one, i) => same(page(one), fromPython[i], `laboratorul ${i + 1}`));

@@ -227,7 +227,7 @@ Potrivit pentru cei care merg la birou cu laptop de 15 inch.
 Pachetul conține rucsacul și husa de ploaie.
 Se spală cu mâna, la 30 de grade. Garanție 24 de luni.
 Retur în 14 zile, transportul îl plătești tu, banii vin în cel mult 14 zile.
-Exemplu Magazin S.R.L., CUI RO12345678, Strada Lalelelor nr. 4. Telefon 0212 345 678, email contact@exemplu.ro`;
+Exemplu Magazin S.R.L., CUI RO12345678, Strada Lalelelor nr. 4. Telefon 0212 345 678, email contact@example.com`;
   it("o pagină de produs întreagă trece", () => {
     const rules = run({ kind: "pagina-produs", text: page, confirm: DA });
     for (const id of ["r18", "r19", "r35", "r36"])

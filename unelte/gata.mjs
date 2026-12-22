@@ -8,6 +8,7 @@ import {
   adresa,
   alCui,
   exista,
+  FARA_PROGRAME,
   fisiereFataDeMain,
   git,
   nesalvate,
@@ -17,6 +18,13 @@ import { citeste, root } from "./invatat.mjs";
 import { cautaPrivat, cuvintePrivate } from "./privat.mjs";
 
 const SECRETE = /(^|\/)(\.env(\..*)?|\.privat|.*\.(pem|key|p12))$/;
+
+// Fișiere noi puse unde repo-ul nu are nimic: aproape mereu texte sau poze de lucru, care nu au voie să ajungă la vedere
+// din greșeală.
+function faraLoc(dir, fisiere) {
+  const cunoscute = new Set(git(dir, ["ls-tree", "--name-only", "origin/main"]).out.split("\n"));
+  return fisiere.filter((name) => !cunoscute.has(name.split("/")[0]));
+}
 
 // Ce are voie să ajungă direct în main: segmentul meu și ce e comun. Restul cere OK-ul celuilalt.
 export function deCerut(fisiere, segment, config) {
@@ -55,6 +63,13 @@ export async function gata({
       spune(`Nu salvez: ${secrete.join(", ")} nu are ce căuta în repo.`);
       return "oprit";
     }
+    const straine = faraLoc(dir, murdare);
+    if (straine.length) {
+      spune(
+        `Nu știu unde vine ${straine.slice(0, 6).join(", ")}. Dacă e de lucru (un text, o poză, o captură), mută-l în lucru/: acolo rămâne doar la tine. Dacă trebuie să ajungă pe GitHub, pune-l în dosarul segmentului tău.`,
+      );
+      return "oprit";
+    }
     if (!mesaj.trim()) {
       spune('Spune ce ai făcut: npm run gata -- "ce ai făcut"');
       return "oprit";
@@ -62,6 +77,12 @@ export async function gata({
     const ascuns = cautaPrivat(mesaj, cuvintePrivate(dir));
     if (ascuns.length) {
       spune(`Mesajul conține ${ascuns.join("; ")}. Scrie-l fără.`);
+      return "oprit";
+    }
+    if (!git(dir, ["var", "GIT_AUTHOR_IDENT"], { poatePica: true }).ok) {
+      spune(
+        'Git nu știe cine salvează. O singură dată: git config user.name "numele tău" și git config user.email "adresa ta". Adresa se vede în istoricul public; GitHub îți dă una ascunsă la Settings, Emails.',
+      );
       return "oprit";
     }
     if (proba) spune(`Aș salva ${murdare.length} fișiere: ${murdare.slice(0, 8).join(", ")}`);
@@ -72,7 +93,9 @@ export async function gata({
           : `lucru/${segment}`;
         git(dir, ["switch", "--quiet", "--create", ramura]);
       }
-      git(dir, ["add", "--all"]);
+      git(dir, ["add", "--all", ...FARA_PROGRAME]);
+      if (!murdare.includes("package.json"))
+        git(dir, ["reset", "--quiet", "--", "package-lock.json"], { poatePica: true });
       git(dir, ["commit", "--quiet", "--message", mesaj]);
       spune(`Salvat: ${murdare.length} fișiere.`);
     }
@@ -96,6 +119,12 @@ export async function gata({
         .out.split("\n")
         .filter(Boolean);
       git(dir, ["merge", "--abort"], { poatePica: true });
+      if (/would be overwritten/.test(unit.err)) {
+        spune(
+          "Un „npm install” a schimbat programele aplicației, iar pe GitHub sunt altele. Rulează git checkout -- node_modules .vercel package-lock.json, apoi din nou npm run gata. Munca ta e salvată pe ramură.",
+        );
+        return "oprit";
+      }
       spune(
         `Celălalt a schimbat aceleași locuri: ${fisiere.join(", ") || unit.err}. Munca ta e salvată pe ramură. Rezolvă după REGULI-COMUNE.md, partea „Când Git spune conflict”, apoi rulează din nou npm run gata.`,
       );

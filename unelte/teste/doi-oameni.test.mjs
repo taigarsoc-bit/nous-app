@@ -4,6 +4,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { after, describe, it } from "node:test";
+import { aminteste, neurcate } from "../aminteste.mjs";
 import { gata } from "../gata.mjs";
 import { exista, git, nesalvate, ramuraDeAcum } from "../git.mjs";
 import { inceput } from "../inceput.mjs";
@@ -80,7 +81,10 @@ function lume() {
   primul.scrie("REGULI-COMUNE.md", "Reguli.\n");
   primul.scrie("src/comun.txt", "unu\ndoi\ntrei\n");
   primul.scrie("laborator/pagina/clipuri/text.js", "// clipuri\n");
-  primul.scrie(".gitignore", "invatat/.privat\n");
+  primul.scrie(".gitignore", "invatat/.privat\n/lucru/\n");
+  primul.scrie("node_modules/legat/index.js", "// pentru Linux\n");
+  primul.scrie("package.json", "{}\n");
+  primul.scrie("package-lock.json", "{}\n");
   git(primul.dir, ["add", "--all"]);
   git(primul.dir, ["commit", "--quiet", "--message", "Început."]);
   git(primul.dir, ["push", "--quiet", "origin", "HEAD:refs/heads/main"]);
@@ -253,5 +257,67 @@ describe("doi oameni pe același repo", () => {
     dan.scrie("src/dan.txt", "neterminat\n");
     assert.match(dan.incepe("reclame"), /1 fișiere schimbate și nesalvate/);
     assert.equal(dan.citeste("src/dan.txt"), "neterminat\n");
+  });
+
+  it("un „npm install” făcut pe alt calculator nu ajunge în repo și nu oprește pe nimeni", async () => {
+    const { om, inMain } = lume();
+    const dan = om("dan");
+    dan.scrie("node_modules/legat/index.js", "// pentru Mac\n");
+    dan.scrie("node_modules/altul/index.js", "// nou\n");
+    dan.scrie("package-lock.json", '{ "peer": true }\n');
+    assert.match(dan.incepe("reclame"), /Lucrezi pe ramura „lucru\/reclame”/);
+    dan.scrie("invatat/reclame/nota.txt", "ceva\n");
+    assert.equal((await dan.termina()).cum, "in-main");
+    assert.equal(inMain("node_modules/legat/index.js").out, "// pentru Linux");
+    assert.equal(inMain("package-lock.json").out, "{}");
+    assert.ok(!inMain("node_modules/altul/index.js").ok);
+    // Când chiar adaugă un program, lista lor urcă împreună cu package.json.
+    dan.scrie("package.json", '{ "dependencies": {} }\n');
+    assert.equal((await dan.termina()).cum, "in-main");
+    assert.equal(inMain("package-lock.json").out, '{ "peer": true }');
+  });
+
+  it("textele de lucru nu ajung la vedere din greșeală", async () => {
+    const { om, github, inMain } = lume();
+    const dan = om("dan");
+    dan.incepe("reclame");
+    dan.scrie("lucru/reclama.txt", "Ofertă nepublicată.\n");
+    dan.scrie("ofertă nouă.txt", "Altă ofertă nepublicată.\n");
+    dan.scrie("src/dan.txt", "ceva\n");
+    const r = await dan.termina();
+    assert.equal(r.cum, "oprit");
+    assert.match(r.spus, /unde vine ofertă nouă\.txt[\s\S]*lucru\//);
+    assert.ok(!exista(github, "lucru/reclame"));
+    fs.renameSync(path.join(dan.dir, "ofertă nouă.txt"), path.join(dan.dir, "lucru/oferta.txt"));
+    assert.equal((await dan.termina()).cum, "in-main");
+    assert.equal(git(dan.dir, ["ls-files", "lucru"]).out, "");
+    assert.ok(inMain("src/dan.txt").ok);
+  });
+
+  it("numele cu diacritice și spații se văd întregi", async () => {
+    const { om, inMain } = lume();
+    const dan = om("dan");
+    dan.incepe("reclame");
+    dan.scrie("invatat/reclame/poză bună.txt", "ceva\n");
+    assert.deepEqual(nesalvate(dan.dir), ["invatat/reclame/poză bună.txt"]);
+    assert.equal((await dan.termina()).cum, "in-main");
+    assert.ok(inMain("invatat/reclame/poză bună.txt").ok);
+  });
+
+  it("îi amintește agentului o singură dată să urce ce a învățat", async () => {
+    const { om } = lume();
+    const dan = om("dan");
+    dan.incepe("reclame");
+    assert.equal(aminteste(dan.dir), null);
+    const nota = dan.invata("reclame", { titlu: "Poza cu mâna ajută", sens: "ajuta" });
+    assert.deepEqual(neurcate(dan.dir), [nota.fisier]);
+    assert.equal(aminteste(dan.dir, { stop_hook_active: true }), null);
+    assert.equal(aminteste(dan.dir).decision, "block");
+    assert.equal(aminteste(dan.dir), null, "a doua oară tace");
+    git(dan.dir, ["add", "--all"]);
+    git(dan.dir, ["commit", "--quiet", "--message", "Salvat, dar neurcat."]);
+    assert.deepEqual(neurcate(dan.dir), [nota.fisier]);
+    assert.equal((await dan.termina()).cum, "in-main");
+    assert.deepEqual(neurcate(dan.dir), []);
   });
 });

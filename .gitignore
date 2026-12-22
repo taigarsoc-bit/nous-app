@@ -10,3 +10,5 @@ public/laborator/
 laborator/gata/
 # Numele care nu au voie în repo; fiecare își ține lista doar la el.
 invatat/.privat
+# Texte, poze și capturi de lucru: rămân doar pe calculatorul tău.
+/lucru/

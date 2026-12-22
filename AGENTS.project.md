@@ -6,8 +6,9 @@ Doi oameni lucrează la același Nous, fiecare cu agenții lui. Tu ești agentul
 1. **Află segmentul omului tău**: `clipuri`, `filme` sau `reclame`. Dacă nu reiese din ce cere, întreabă-l o dată.
 2. **Început:** `npm run inceput -- SEGMENT`. Citește ce a apărut nou, regulile învățate și ce e de hotărât. Dacă scrie că
    ai muncă nesalvată sau un conflict, rezolvă întâi asta.
-3. **Lucrează.** Când ți se cere părerea despre o reclamă, un clip, o poză sau o pagină, treci-o prin filtru: vezi
-   `INCEPE-AICI.md`. Răspunde pe înțelesul omului, fără jargon, și spune la fiecare lucru cât de sigur e.
+3. **Lucrează.** Când ți se cere părerea despre o reclamă, un produs, o poză, o pagină, un clip sau un film, treci-o prin
+   filtru: `npm run filtru`, cu pașii din `reclame/FILTRU.md`. Textele și pozele primite le pui în `lucru/`, care nu ajunge
+   pe GitHub. Răspunde pe înțelesul omului, fără jargon, și spune la fiecare lucru cât de sigur e.
 4. **Când afli ceva** (de la om, dintr-o carte, dintr-un clip, din cifre), scrie-l imediat: `npm run invata -- SEGMENT …`.
    Câmpurile sunt în `invatat/README.md`. Dacă unealta refuză, are un motiv; schimbă starea sau adu dovada, nu ocoli
    verificarea.

@@ -6,7 +6,8 @@ import path from "node:path";
 import { root, simplu } from "./invatat.mjs";
 
 export const INTERZISE = [
-  [/[\w.+-]+@[\w-]+\.[a-z]{2,}/i, "o adresă de email"],
+  // example.com e adresa rezervată pentru exemple; restul pot fi ale cuiva.
+  [/[\w.+-]+@(?!example\.(?:com|org|net)\b)[\w-]+\.[a-z]{2,}/i, "o adresă de email"],
   [/claude\.ai\/(?!code\b)[a-z]+\/[\w-]{8,}/i, "un link privat din claude.ai"],
   [/\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/i, "un id lung"],
   [

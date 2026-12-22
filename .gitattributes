@@ -1,0 +1,7 @@
+# Același sfârșit de rând pe orice calculator. Altfel, pe Windows, verificările ar vedea schimbări care nu există.
+/*.md text eol=lf
+/invatat/** text=auto eol=lf
+/laborator/** text=auto eol=lf
+/reclame/** text=auto eol=lf
+/unelte/** text=auto eol=lf
+/src/lib/nous/** text=auto eol=lf

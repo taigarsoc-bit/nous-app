@@ -50,6 +50,7 @@ Nicio unealtă nu ghicește vizualizările, iar laboratorul o spune peste tot.
 | `pagina/`            | pagina, pe bucăți: `comun/` (ce folosesc toate), `clipuri/`, `filme/`; ordinea lor e în `ordine.json` |
 | `verificare.py`      | verificarea zilnică: pune cifrele reale lângă predicții și pregătește schimbările de ponderi          |
 | `SARCINA-ZILNICA.md` | instrucțiunile sesiunii programate care rulează `verificare.py`                                       |
+| `PUBLICARE.md`       | cum își face fiecare laboratorul lui în claude.ai și cum îl ține la zi                                |
 | `construieste.mjs`   | leagă pagina la un loc, scoate atlasul din `src/lib/nous` și scrie `REGULI.md`                        |
 | `REGULI.md`          | toate regulile, cu dovada și sursa lor (făcut automat)                                                |
 | `teste/`             | testele; `pagina.mjs` rulează pagina în browser cu un Claude de probă                                 |
@@ -75,7 +76,7 @@ test găsește numele lipsă sau dublate și spune în ce bucată sunt.
 - **Din aplicația Nous**, la `/laborator/index.html`: regulile numărate din text, cadrele din video și atlasul. Aici nu
   există Claude, nici bază de date, deci pagina ascunde tot ce are nevoie de ele și spune că nimic nu se salvează.
 - **Ca artefact în claude.ai**: totul. Pagina folosește acolo capabilitățile `db`, `sample` (cu imagini și căutare pe
-  internet), `assets`, `user`, `ui` și, opțional, conectorul vidIQ. Se pun toate fișierele din `gata/`, cu numele lor.
+  internet), `assets`, `user`, `ui` și, opțional, conectorul vidIQ. Se pun toate fișierele din `gata/`, cu numele lor; pașii sunt în `PUBLICARE.md`.
 
 Baza de date din artefact are colecțiile `clips`, `films`, `analyses`, `weights`, `meta`, `calibration`, `reviews`,
 `proposals`, `loop`, `tests`, `changelog` și `selfchecks`. Un laborator gol își face singur ponderile de început.

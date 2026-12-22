@@ -6,6 +6,7 @@ import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 import { Linter } from "eslint";
 import globals from "globals";
+import { cautaPrivat } from "../../unelte/privat.mjs";
 import {
   atlasFromApp,
   outputs,
@@ -90,33 +91,14 @@ describe("pagina și fișierele făcute din ea", () => {
   });
   it("nu conține date personale, chei sau linkuri private", () => {
     // Repo-ul e public: niciun fișier al laboratorului nu are voie să ducă la un om, la un cont sau la un laborator anume.
-    const forbidden = [
-      [/[\w.+-]+@[\w-]+\.[a-z]{2,}/i, "o adresă de email"],
-      [/claude\.ai\/(?!code\b)[a-z]+\/[\w-]{8,}/i, "un link privat din claude.ai"],
-      [/\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/i, "un id lung"],
-      [
-        /\bsk-[\w-]{16,}|\bgh[pousr]_\w{20,}|\bgithub_pat_\w{20,}|\bAKIA[A-Z0-9]{12,}|\bAIza[\w-]{30,}|\bxox[abps]-[\w-]{10,}/,
-        "o cheie",
-      ],
-      [/(^|[\s"'`(])\/(home|Users|tmp|root)\/[\w.-]+/m, "o cale de pe calculatorul cuiva"],
-      [
-        /\+?40\s?7\d{2}[\s.-]?\d{3}[\s.-]?\d{3}\b|\b07\d{2}[\s.-]?\d{3}[\s.-]?\d{3}\b/,
-        "un număr de telefon",
-      ],
-    ];
-    const files = ["laborator"].flatMap((dir) =>
-      fs
-        .readdirSync(path.join(root, dir), { recursive: true, withFileTypes: true })
-        .filter((entry) => entry.isFile() && !entry.name.endsWith(".pyc"))
-        .map((entry) => path.relative(root, path.join(entry.parentPath, entry.name))),
-    );
+    const files = fs
+      .readdirSync(path.join(root, "laborator"), { recursive: true, withFileTypes: true })
+      .filter((entry) => entry.isFile() && !entry.name.endsWith(".pyc"))
+      .map((entry) => path.relative(root, path.join(entry.parentPath, entry.name)));
     assert.ok(files.length > 10);
-    for (const name of files) {
-      const text = read(name);
-      for (const [pattern, what] of forbidden) {
-        const hit = text.match(pattern);
-        assert.ok(!hit, `${name} conține ${what}: ${hit?.[0]}`);
-      }
-    }
+    assert.deepEqual(
+      files.flatMap((name) => cautaPrivat(read(name)).map((what) => `${name} conține ${what}`)),
+      [],
+    );
   });
 });

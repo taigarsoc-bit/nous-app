@@ -103,7 +103,8 @@ Cu copii, bolnavi, îndatorați sau oameni speriați suntem și mai atenți: aco
 
 ## 6. Ce nu intră niciodată în repo
 
-Chei și parole, adrese de email, telefoane, numele clienților, linkuri private, scripturi nepublicate, cărți întregi.
+Chei și parole, adrese de email, telefoane, numele clienților, linkuri private, scripturi și reclame nepublicate, cărți
+întregi, filme. Ce ai de lucru (texte, poze, capturi) pui în dosarul `lucru/`: rămâne doar pe calculatorul tău.
 Numele voastre și ale firmei stau în `invatat/.privat`, un fișier care rămâne doar pe calculatorul tău; verificarea îl
 citește și oprește urcarea dacă scapă vreunul. Cât timp repo-ul e public, cifrele firmei se scriu doar dacă nu te deranjează
 să le vadă oricine; fără ele, o învățătură rămâne `semn`.

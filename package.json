@@ -20,6 +20,7 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "inceput": "node unelte/inceput.mjs",
+    "filtru": "node unelte/filtru.mjs",
     "invata": "node unelte/invata.mjs",
     "verifica": "node unelte/verifica.mjs",
     "gata": "node unelte/gata.mjs",

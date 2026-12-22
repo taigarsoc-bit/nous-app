@@ -9,9 +9,9 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
-import { rolldown } from "rolldown";
+import { fileURLToPath } from "node:url";
 import { citeste, deFolosit, locuri } from "../unelte/invatat.mjs";
+import { traduce } from "../unelte/ts.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const at = (...parts) => path.join(root, ...parts);
@@ -37,10 +37,6 @@ const FIELDS = [
 // Statutul se socotește cu regula aplicației (src/lib/nous/protocol.ts), nu cu o copie a ei:
 //   st     statutul legii, după studiul care o reprezintă, dacă are un număr de oameni citit;
 //   faraN  studiile fără un astfel de număr; aplicația scrie la ele „Fără N”.
-const ENTRY = "atlas-pentru-laborator";
-const SOURCE = `export { entries } from "@/lib/nous/catalog";
-export { hasCountedN, leadProtocol } from "@/lib/nous/protocol";`;
-
 function forLab(entry, { hasCountedN, leadProtocol }) {
   const lead = leadProtocol(entry.protocols);
   const fields = FIELDS.filter((key) => entry[key] !== undefined).map((key) => [key, entry[key]]);
@@ -57,27 +53,16 @@ function forLab(entry, { hasCountedN, leadProtocol }) {
 
 // `base` = unde sunt fișierele aplicației; altceva decât repo-ul doar când se compară cu o versiune mai veche.
 export async function atlasFromApp(base = root) {
-  const bundle = await rolldown({
-    input: ENTRY,
-    plugins: [
-      {
-        name: ENTRY,
-        resolveId: (id) => (id === ENTRY ? id : null),
-        load: (id) => (id === ENTRY ? SOURCE : null),
-      },
-    ],
-    resolve: { alias: { "@": path.join(base, "src") } },
-    platform: "node",
-    logLevel: "silent",
-  });
-  const { output } = await bundle.generate({ format: "esm" });
-  await bundle.close();
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "nous-atlas-"));
   try {
-    const file = path.join(dir, "catalog.mjs");
-    fs.writeFileSync(file, output[0].code);
-    const app = await import(pathToFileURL(file).href);
-    return app.entries.map((entry) => forLab(entry, app));
+    const [catalog, protocol] = traduce(
+      ["src/lib/nous/catalog.ts", "src/lib/nous/protocol.ts"],
+      base,
+      dir,
+    );
+    const { entries } = await import(catalog);
+    const rules = await import(protocol);
+    return entries.map((entry) => forLab(entry, rules));
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
@@ -123,13 +108,12 @@ const READERS = [
 export const fromPage = (names, files = READERS) =>
   new Function(`${files.map(piece).join("\n")}\nreturn {${names.join(",")}};`)();
 
-export const standalone = (page) =>
-  `<!doctype html>
-<html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
-<nav style="padding:4px max(5vw,16px);background:light-dark(#fff,#1e2023);font:500 15px/1.5 system-ui,sans-serif"><a href="../?view=lab" style="display:inline-flex;align-items:center;min-height:44px;color:inherit">Înapoi în Nous</a></nav>
-${page}
-</body></html>
-`;
+// Pagina întreagă, gata de deschis. Începutul e literă cu literă cel pus de claude.ai la o pagină urcată cu unealta
+// Artifact; așa, fișierul din gata/ merge urcat cu oricare unealtă, iar claude.ai nu-l îmbracă a doua oară.
+const HEAD =
+  '<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>';
+const document_ = (body) => `${HEAD}\n${body}\n</body></html>\n`;
+const BACK = `<nav style="padding:4px max(5vw,16px);background:light-dark(#fff,#1e2023);font:500 15px/1.5 system-ui,sans-serif"><a href="../?view=lab" style="display:inline-flex;align-items:center;min-height:44px;color:inherit">Înapoi în Nous</a></nav>`;
 
 export function rulesDoc() {
   const table = (meta) =>
@@ -182,10 +166,10 @@ export async function outputs() {
   const atlas = atlasJson(await atlasFromApp());
   const lessons = lessonsJson();
   return {
-    "public/laborator/index.html": standalone(page),
+    "public/laborator/index.html": document_(`${BACK}\n${page}`),
     "public/laborator/nous_atlas.json": atlas,
     "public/laborator/invatat.json": lessons,
-    "laborator/gata/index.html": page,
+    "laborator/gata/index.html": document_(page),
     "laborator/gata/nous_atlas.json": atlas,
     "laborator/gata/invatat.json": lessons,
     "laborator/gata/verificare.py": fs.readFileSync(at("laborator/verificare.py"), "utf8"),

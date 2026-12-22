@@ -7,19 +7,23 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { fromPage } from "../laborator/construieste.mjs";
-import { exista, git } from "./git.mjs";
+import { exista, FARA_PROGRAME, git, nesalvate } from "./git.mjs";
 import { citeste, root, verifica as verificaInvataturile } from "./invatat.mjs";
 import { legileDeAcum, legileDin, verificaLegile } from "./legi.mjs";
 import { cautaPrivat, cuvintePrivate } from "./privat.mjs";
 
 // Regulile despre care se poate scrie o învățătură: legile din atlas și regulile din laborator.
 export function cunoscute(legi) {
-  const reguli = fromPage(["G_META", "Y_META"]);
-  return Object.fromEntries([
-    ...legi.map((lege) => [`lege:${lege.id}`, true]),
-    ...Object.keys(reguli.G_META).map((id) => [`clip:${id}`, true]),
-    ...Object.keys(reguli.Y_META).map((id) => [`film:${id}`, true]),
-  ]);
+  const { G_META, Y_META, R_META } = fromPage(["G_META", "Y_META", "R_META"]);
+  const toate = {
+    lege: legi.map((lege) => lege.id),
+    clip: Object.keys(G_META),
+    film: Object.keys(Y_META),
+    reclama: Object.keys(R_META),
+  };
+  return Object.fromEntries(
+    Object.entries(toate).flatMap(([fel, ids]) => ids.map((id) => [`${fel}:${id}`, true])),
+  );
 }
 
 function deComparat(cerut) {
@@ -27,16 +31,35 @@ function deComparat(cerut) {
   if (!exista(root, "origin/main")) return exista(root, "HEAD~1") ? "HEAD~1" : null;
   const comun = git(root, ["merge-base", "HEAD", "origin/main"], { poatePica: true }).out;
   if (!comun) return "origin/main";
-  const curat = !git(root, ["status", "--porcelain"]).out;
+  const curat = !nesalvate(root).length;
   return curat && comun === git(root, ["rev-parse", "HEAD"]).out && exista(root, "HEAD~1")
     ? "HEAD~1"
     : comun;
 }
 
 const FARA_TEXT =
-  /\.(png|jpe?g|webp|gif|ico|woff2?|ttf|mp[34]|webm|pdf|zip|lock)$|^node_modules\/|^\.vercel\/|package-lock\.json$/;
+  /\.(png|jpe?g|webp|gif|ico|avif|heic|psd|woff2?|ttf|mp[34]|mov|webm|wav|pdf|zip|docx|xlsx|pptx|lock)$|package-lock\.json$/i;
+const MARE = 5e6;
 // Repo-ul are aici exemple de chei și căi, ca să le poată căuta.
 const CU_EXEMPLE = /^unelte\/(privat\.mjs|teste\/)|^\.grok\/|^AGENTS\.md$/;
+
+const necunoscute = () =>
+  git(root, ["ls-files", "--others", "--exclude-standard", ...FARA_PROGRAME])
+    .out.split("\n")
+    .filter(Boolean);
+const marime = (name) => fs.statSync(path.join(root, name), { throwIfNoEntry: false })?.size ?? 0;
+
+// Repo-ul se descarcă întreg de fiecare: filmele și pozele mari îl îngreunează pentru totdeauna.
+function preaMari(fataDe) {
+  const schimbate = fataDe
+    ? git(root, ["diff", "--name-only", "--diff-filter=AM", fataDe, ...FARA_PROGRAME]).out
+    : "";
+  return [...new Set([...schimbate.split("\n").filter(Boolean), ...necunoscute()])]
+    .filter((name) => marime(name) >= MARE)
+    .map(
+      (name) => `${name} are ${Math.round(marime(name) / 1e6)} MB: micșoreaz-o sau pune un link`,
+    );
+}
 
 // Rândurile adăugate față de versiunea de comparat, pe fișiere, plus fișierele noi încă nesalvate.
 function randuriNoi(fataDe) {
@@ -49,17 +72,17 @@ function randuriNoi(fataDe) {
       "--no-color",
       "--no-ext-diff",
       fataDe,
-      "--",
-      ".",
+      ...FARA_PROGRAME,
     ]);
     for (const line of out.split("\n")) {
-      if (line.startsWith("+++ ")) fisier = line === "+++ /dev/null" ? null : line.slice(6);
+      if (line.startsWith("+++ "))
+        fisier = line === "+++ /dev/null" ? null : line.slice(6).trimEnd();
       else if (line.startsWith("+") && fisier)
         noi.set(fisier, [...(noi.get(fisier) ?? []), line.slice(1)]);
     }
   }
-  for (const line of git(root, ["ls-files", "--others", "--exclude-standard"]).out.split("\n"))
-    if (line && !FARA_TEXT.test(line))
+  for (const line of necunoscute())
+    if (!FARA_TEXT.test(line) && marime(line) < MARE)
       noi.set(line, [fs.readFileSync(path.join(root, line), "utf8")]);
   return [...noi].filter(([name]) => !FARA_TEXT.test(name) && !CU_EXEMPLE.test(name));
 }
@@ -101,6 +124,7 @@ export async function verificaTot({ scurt = false, fataDe = null } = {}) {
     ["Învățăturile și hotărârile", greseli],
     ["Legile din Nous", verificaLegile(legi, date.decizii, inainte)],
     ["Nimic privat", ascunse],
+    ["Nimic prea mare", preaMari(base)],
   ];
   if (!scurt)
     parti.push(
