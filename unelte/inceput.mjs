@@ -44,6 +44,7 @@ import {
 import { identitate } from "./istoric.mjs";
 import { CUM_LISTA, cuvintePrivate } from "./privat.mjs";
 import { lasate, propuneri, refuzate } from "./propuneri.mjs";
+import { vorbaLasata } from "./salut.mjs";
 import { cate } from "./simplu.mjs";
 
 const LA = {
@@ -302,6 +303,14 @@ function deschide(dir, cerut, spune) {
     return false;
   }
   setare(dir, "nous.segment", segment);
+  const vorba = vorbaLasata(
+    dir,
+    date.invataturi.some((nota) => nota.segment === segment),
+  );
+  if (vorba)
+    spune(
+      `CELĂLALT I-A LĂSAT O VORBĂ, doar pentru prima dată. Începe primul tău mesaj cu ea, cuvânt cu cuvânt, apoi spune-i ce poate cere:\n\n${vorba}\n`,
+    );
   // Înainte de orice unire: fără un nume, Git nu poate salva, iar cu cel adevărat l-ar arăta tuturor.
   const cine = identitate(dir, date.segmente[segment].om, cuvintePrivate(dir) ?? []);
   const legat = pregateste(dir, segment, spune);
