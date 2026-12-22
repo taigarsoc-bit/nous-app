@@ -690,7 +690,10 @@ const R_DEAL =
   "(?:oferta|oferte|ofertele|reducerea|reducerile|promotia|promotiile|campania|codul|cuponul|voucherul|pretul)(?: [a-z0-9%]+){0,4}";
 const R_WHEN =
   "(?:azi|astazi|maine|curand|in curand|luni|marti|miercuri|joi|vineri|sambata|duminica|la miezul|pe \\d+|in \\d+|\\d+)";
-const R_HURRY = `(?:doar|numai) (?:azi|astazi|maine)|doar acum(?! (?:ai|am|are|avem|aveti|poti|puteti|stii|vezi|e|este|sunt))|(?:doar|numai) (?:in )?(?:weekend(?:ul)?|saptamana asta|aceasta saptamana|luna asta)|doar in (?:weekend(?:ul)?|aceasta saptamana|saptamana asta|perioada)|(?:doar|numai) (?:pentru )?(?:\\d+ )(?:de )?(?:ore|zile|minute)|(?:doar|numai) pana (?:la|in|pe|duminica|luni|marti|miercuri|joi|vineri|sambata|maine)|oferta (?:de|pentru) o zi|ultima zi(?! de (?:scoala|munca|vacanta|concediu|gradinita))|ultimele zile(?! de (?:vara|iarna|toamna|primavara|vacanta|concediu))|ultimele ore|ultima sansa|${R_DEAL} expira|(?:${R_DEAL}|valabil(?:a)?) pana (?:(?:pe|in|la)(?! (?:ce|cand|\\d+ ?%))|maine|luni|marti|miercuri|joi|vineri|sambata|duminica)|expira ${R_WHEN}|${R_DEAL} se (?:termina|incheie)|se (?:termina|incheie) ${R_WHEN}|nu mai prinzi (?:oferta|pretul|reducerea)|grabeste te|grabiti va|nu rata (?:oferta|ocazia|sansa|reducerea|reducerile|promotia|pretul)|nu rata(?= $)|profita acum|oferta limitata|timp limitat|perioada limitata|inainte sa fie prea tarziu|cat mai e timp|valabil(?:a)? doar (?:${R_WHEN}|pana|pentru \\d+|in weekend|in perioada)|pana epuizam|contra (?:timp|cronometru)`;
+const R_HURRY = `(?:doar|numai) (?:azi|astazi|maine)|doar acum(?! (?:ai|am|are|avem|aveti|poti|puteti|stii|vezi|e|este|sunt))|(?:doar|numai) (?:in )?(?:weekend(?:ul)?|saptamana asta|aceasta saptamana|luna asta)|doar in (?:weekend(?:ul)?|aceasta saptamana|saptamana asta|perioada)|(?<! in )(?:doar|numai) (?:pentru )?\\d+ (?:de )?(?:ore|zile|minute)|(?:doar|numai) pana (?:la|in|pe|duminica|luni|marti|miercuri|joi|vineri|sambata|maine)|oferta (?:de|pentru) o zi|ultima zi(?! de (?:scoala|munca|vacanta|concediu|gradinita))|ultimele zile(?! de (?:vara|iarna|toamna|primavara|vacanta|concediu))|ultimele ore|ultima sansa|${R_DEAL} expira|(?:${R_DEAL}|valabil(?:a)?) pana (?:(?:pe|in|la)(?! (?:ce|cand|\\d+ ?%))|maine|luni|marti|miercuri|joi|vineri|sambata|duminica)|expira ${R_WHEN}|${R_DEAL} se (?:termina|incheie)|se (?:termina|incheie) ${R_WHEN}|nu mai prinzi (?:oferta|pretul|reducerea)|grabeste te|grabiti va|nu rata (?:oferta|ocazia|sansa|reducerea|reducerile|promotia|pretul)|nu rata(?= $)|profita acum|oferta limitata|timp limitat|perioada limitata|inainte sa fie prea tarziu|cat mai e timp|valabil(?:a)? doar (?:${R_WHEN}|pana|pentru \\d+|in weekend|in perioada)|pana epuizam|contra (?:timp|cronometru)`;
+/* mulțimea care se uită „chiar acum”: aproape mereu un număr scos de un program */
+const R_CROWD =
+  "\\d+ (?:de )?(?:persoane|oameni|clienti|vizitatori|utilizatori|cumparatori) (?:se uita|privesc|vad|urmaresc|au in cos|au adaugat)(?: (?:chiar )?acum)?";
 /* „în limita stocului disponibil” e formula obișnuită din orice ofertă, nu o presiune */
 const R_STOCK =
   "ultimele (?:\\d+ )?(?:bucati|produse|perechi|locuri|piese)|ultima (?:bucata|pereche)|stoc(?:ul)? (?:e |este )?(?:limitat|redus|mic)|stoc aproape epuizat|mai (?:sunt|avem|ai|raman|au ramas)(?: doar| numai)? \\d+(?!\\d| (?:de )?(?:zile|ore|minute|saptamani|luni|ani))|au ramas(?: doar| numai)? \\d+|(?:doar|numai|mai sunt|mai avem|au ramas)(?: doar| numai)? cateva bucati|editie limitata|serie limitata|putine bucati|(?:stocul|stocurile|marimile|bucatile) se epuizeaza|se epuizeaza stocul";
@@ -1061,8 +1064,15 @@ function checkAd(o, look) {
       );
   }
 
-  const hurry = rFind(flat, R_HURRY);
-  if (!hurry.length) na("r22", "nu grăbești pe nimeni");
+  const hurry = rFind(flat, R_HURRY),
+    crowd = rFind(flat, R_CROWD);
+  if (crowd.length)
+    rule(
+      "r22",
+      false,
+      `${q(crowd.slice(0, 2))}: scoate-l, dacă nu sunt oameni adevărați, numărați chiar acum`,
+    );
+  else if (!hurry.length) na("r22", "nu grăbești pe nimeni");
   else {
     const dated = R_DATE.test(fold) || String(P.end || "").trim(),
       said = q(hurry.slice(0, 3));
@@ -1426,7 +1436,7 @@ const R_FREE =
   "gratuit(?:a|e|i)?|gratis|bonus(?:ul)?|fara cost(?:uri)?|0 lei|zero lei|primesti (?:[a-z0-9]+ ){0,4}cadou|facem cadou|plus (?:un )?cadou";
 /* promisiuni despre bani, garanție și livrare */
 const R_SURE =
-  "banii inapoi|garanti[a-z]*|pe viata|retur (?:gratuit|simplu|usor)|livrare (?:rapida|in aceeasi zi)|ajunge (?:azi|maine)|livram (?:azi|maine|in)";
+  "banii inapoi|garanti[a-z]*|pe viata|retur (?:gratuit|simplu|usor)|livrare (?:rapida|in aceeasi zi)|ajunge (?:azi|maine)|livram (?:azi|maine|in \\d+)";
 /* felul în care e făcut: se cere dovadă, deci nu se ghicește */
 const R_MADE =
   "bio|eco|organic(?:a|e|i)?|handmade|(?:lucrat|facut|cusut)(?:a|e)? (?:manual|de mana)|fabricat(?:a|e)? in|(?:produs|facut)(?:a|e)? in romania|original(?:a|e)?|autentic(?:a|e)?|testat(?:a|e)?|aprobat(?:a|e)?|brevetat(?:a|e)?|premiat(?:a|e)?|impermeabil(?:a|e)?|antibacterian(?:a|e)?|hipoalergenic(?:a|e)?";

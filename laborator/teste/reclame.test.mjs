@@ -422,6 +422,7 @@ describe("„Nu o publica așa” se spune doar când e cazul", () => {
       "Ai drum lung? Scaunul se lasă pe spate.",
       "Ești la prima cafetieră? Are un singur buton.",
       "Lampa se stinge singură după 15 minute.",
+      "Se usucă în doar 3 ore.",
       "Produs în serie mică, la Sibiu.",
       "Rama se prinde în 4 puncte.",
       "Uleiul hrănește pielea genții.",
@@ -479,6 +480,8 @@ describe("„Nu o publica așa” se spune doar când e cazul", () => {
       "Pierzi 7 kilograme în 10 zile.",
       "Doar până duminică!",
       "Ultimele 5 perechi.",
+      "17 persoane se uită acum la acest produs.",
+      "Doar 24 de ore: preț mic.",
       "Stoc limitat.",
       "Te simți gras?",
       "Scapă de burtă în două săptămâni.",
@@ -645,6 +648,8 @@ describe("textul rescris nu are voie să inventeze", () => {
       [],
     );
     assert.deepEqual(newInAd(intreaba, "Rucsacul de la Popescu.").names, ["Popescu"]);
+    assert.deepEqual(newInAd(intreaba, "Livrăm în toată țara.").sure, []);
+    assert.deepEqual(newInAd(intreaba, "Livrăm în 24 de ore.").sure, ["Livrăm în 24"]);
     // „Ultimele 30 de zile” e din lege, dar doar dacă omul a dat prețul acela.
     const din30 = "149 lei: cel mai mic preț din ultimele 30 de zile.";
     assert.deepEqual(newInAd({ text: "Rucsac.", price: { min30: "149" } }, din30).nums, []);
