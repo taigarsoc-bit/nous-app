@@ -18,10 +18,17 @@ function hRefHtml(t, id, k, live) {
     ? `<a href="#lege-${esc(id)}" ${go}>${k}</a>`
     : `<button type="button" ${go}>${k}</button>`;
 }
-/* ce scrie Claude: întâi esc(), apoi doar semnele știute */
-const hInline = (text, t, ids, live) =>
+const hHow = (id) => {
+  const e = atlasById.get(id);
+  return e ? hStWord(e.st) : hEvWord(hRule(id)?.ev);
+};
+/* ce scrie Claude: întâi esc(), apoi doar semnele știute; sure = lângă număr scrie și cât de sigură e legea */
+const hInline = (text, t, ids, live, sure = false) =>
   hCodes(hGaps(text), ids, (L) =>
-    L.map((id) => `\u00a0${hRefHtml(t, id, ids.indexOf(id) + 1, live)}`).join(""),
+    L.map(
+      (id) =>
+        `\u00a0${hRefHtml(t, id, ids.indexOf(id) + 1, live)}${sure ? ` <span class="small">${esc(hHow(id))}</span>` : ""}`,
+    ).join(""),
   ).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
 /* Numerele la care răspunde un om, scrise de pagină sau de Claude: pe telefon se apasă pe ele. */
 const H_TEL = helpNow.match(/\b(?:112|0\d{3} \d{3} \d{3})\b/g);
@@ -43,7 +50,7 @@ function hBrings(t, text) {
 function hAnswerHtml(t, text, given, live) {
   const { parts, sure } = hParts(text),
     ids = hUsed(text, given),
-    say = (x) => hInline(x, t, ids, live);
+    say = (x) => hInline(x, t, ids, live, t.cap);
   let k = -1;
   const body = parts
     .map((x) => {

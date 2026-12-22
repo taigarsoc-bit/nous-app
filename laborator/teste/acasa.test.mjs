@@ -75,6 +75,11 @@ describe("ce a pus omul se vede din semne sigure, fără Claude", () => {
       "film capitole",
     ],
     ["Omul a plecat dimineața și nu s-a mai întors. ".repeat(170), "film lung"],
+    // O întrebare despre capul omului nu e materialul pe care îl citează; un clip poate începe cu una.
+    ["Ce se întâmplă în capul omului când citește: Reducere 40%, doar azi!", "intrebare intrebare"],
+    ["Cum reacționează creierul când vede poza asta?", "intrebare intrebare", { pics: 1 }],
+    ["ce simte omul aici?", "intrebare intrebare", { pics: 1 }],
+    ["Ce se întâmplă în creierul tău când dormi? Mușchii se relaxează. Apoi vin visele.", null],
     // Ce nu e limpede merge la Claude.
     ["fă-l mai scurt", null],
     ["Rucsac de oraș, 119 lei. Comandă de pe site.", null],
@@ -253,7 +258,7 @@ describe("chatul știe toate legile", () => {
     const [a, b] = atlas;
     assert.deepEqual(
       home.hPicked({ legi: [a.id, `[lege:${b.id}]`, "inventata", null, a.id] }, atlas, "text"),
-      { legi: [a.id, b.id], reguli: [], material: false },
+      { legi: [a.id, b.id], reguli: [], material: false, cap: false },
     );
     assert.deepEqual(
       home.hPicked({ reguli: ["r22", "[regula:g1]", "r999", "constructor", 7] }, atlas, "text")
@@ -302,6 +307,20 @@ describe("chatul știe toate legile", () => {
     // Cine cere ceva de dincolo de linii primește din prima varianta cinstită, nu o predică.
     assert.match(p, /Îi dai din prima varianta cinstită/);
     assert.match(p, /Fără predică/);
+  });
+  it("ce se întâmplă în capul omului se răspunde pe clipe, în ordine, doar când o cere", () => {
+    const p = home.hAnswerPrompt({ total: 231, cap: true }),
+      at = ["Ochiul", "Ce înțelege", "Ce simte", "De ce rămâne sau pleacă", "Ce schimbi"].map((x) =>
+        p.indexOf(`- **${x}:**`),
+      );
+    assert.ok(at[0] > 0);
+    assert.deepEqual(
+      at,
+      [...at].sort((a, b) => a - b),
+    );
+    assert.match(p, /Fără părți din creier/);
+    assert.doesNotMatch(home.hAnswerPrompt({ total: 231 }), /\*\*Ochiul/);
+    assert.equal(home.hPicked({ cap: true }, atlas, "text").cap, true);
   });
   it("regulile de lege și cele învățate se găsesc după vorbele omului", () => {
     assert.equal(home.hRules("cum scriu prețul cu livrare?")[0], "r19");

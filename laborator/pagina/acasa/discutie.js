@@ -90,7 +90,7 @@ const H_ALSO = {
 };
 /* o discuție citită din bază: doar ce are forma așteptată */
 const H_STARE = ["gata", "lucreaza", "cere", "gresit", "oprit"];
-const H_FLAGS = "scurtat alege local vq scurt tot vorba rupt refuzat motor ajutor".split(" ");
+const H_FLAGS = "scurtat alege local vq scurt tot vorba rupt refuzat motor ajutor cap".split(" ");
 function hReadTalk(d) {
   if (!isObj(d) || typeof d.id !== "string" || !Array.isArray(d.mesaje)) return null;
   const str = (v, n) => (typeof v === "string" ? v.slice(0, n) : ""),
@@ -595,6 +595,7 @@ async function hChat(t) {
         : "Nicio lege nu se potrivește; văd ce pot spune cinstit…",
   );
   if (about) t.despre = about.ref;
+  if (pick.cap) t.cap = true;
   const turns = [
     {
       role: "user",
@@ -605,6 +606,7 @@ async function hChat(t) {
         rules: pick.reguli,
         material: about?.txt || "",
         pics: pics.length,
+        cap: pick.cap,
         azi: new Date().toLocaleDateString("ro-RO", {
           weekday: "long",
           day: "numeric",
@@ -996,6 +998,7 @@ async function hRekind(t, fel) {
     "refuzat",
     "motor",
     "si",
+    "cap",
   ])
     delete t[k];
   Object.assign(t, { fel, stare: "lucreaza", tot: true });
@@ -1005,8 +1008,7 @@ async function hRekind(t, fel) {
 }
 async function hAgain(t) {
   if (H.live.has(t.n)) return;
-  for (const k of ["spus", "legi", "nota", "alege", "local", "scurt", "rupt", "refuzat", "motor"])
-    delete t[k];
+  for (const k of "spus legi nota alege local scurt rupt refuzat motor cap".split(" ")) delete t[k];
   t.stare = "lucreaza";
   H.live.set(t.n, { txt: "Mai încerc o dată…" });
   hDraw();

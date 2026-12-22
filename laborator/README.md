@@ -34,7 +34,9 @@ Dacă omul scrie că e în pericol, primește întâi numerele la care răspunde
 5. **O întrebare** face două cereri: una alege din lista tuturor legilor și regulilor, cealaltă răspunde cu cele alese, puse
    întregi. Legea din spatele unei idei e un număr mic, care o deschide pe loc; numele și cât ține stau sub răspuns. Când
    niciuna nu răspunde, pagina scrie asta. O variantă scrisă în chat e căutată de cifre, nume și promisiuni pe care omul nu
-   le-a scris. Întrebările trimise una după alta primesc răspuns pe rând, ca fiecare să știe ce s-a spus înainte.
+   le-a scris. Întrebările trimise una după alta primesc răspuns pe rând, ca fiecare să știe ce s-a spus înainte. La „ce se
+   întâmplă în capul lui când vede asta?”, cu un text sau cu o poză, răspunsul merge pe clipe, în ordine: unde se duce ochiul,
+   ce înțelege, ce simte, de ce rămâne sau pleacă, ce schimbi; lângă numărul fiecărei legi scrie și cât e de sigură.
 6. **„Ține minte”** arată întâi ce reține și cât de sigur e. După „da”, stă la „Ce a învățat” până o ia actualizarea zilnică.
    Din pagină, nimic nu intră mai sus de „semn”.
 
@@ -191,7 +193,7 @@ ponderile de început.
   Semnele unui mesaj, puse doar când sunt adevărate: `scurtat` (aici e doar începutul textului), `alege` (omul alege ce e),
   `scurt` (e prea puțin) și `tot` (omul a zis că atât e), `vq` (se poate citi cu vidIQ), `vorba` (o politețe), `ajutor` (are
   numerele la care răspunde un om), `rupt` și `refuzat` (răspuns tăiat sau respins), `local` și `motor` (răspuns din legi, fără
-  model). `si` e celălalt filtru prin care mai poate trece un clip care vinde, iar `pereche`, mesajul din care a pornit al doilea.
+  model), `cap` (răspunsul merge pe clipe). `si` e celălalt filtru prin care mai poate trece un clip care vinde, iar `pereche`, mesajul din care a pornit al doilea.
 - `treceri/<id>`: ce a trecut prin filtre în altă sesiune Claude a omului. Pagina doar citește de aici, verifică fiecare câmp
   și arată aceeași fișă. Forma: `{ data, fel, nume, de_unde, opreste, nu, merge, varianta, sigur }`. `data` e o dată ISO; `fel`
   e unul dintre felurile paginii (`clip`, `film`, `postare`, `pagina-produs`…) sau un cuvânt; `opreste` și `nu` sunt liste de
