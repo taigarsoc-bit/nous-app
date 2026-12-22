@@ -434,7 +434,7 @@ export const batchSearch: Entry[] = [
     related: ["retargeting-dinamic", "retur-usor", "termen-limita", "reactanta"],
     protocols: [
       {
-        cite: "Li, Luo, Lu & Moriguchi, Journal of Marketing, 2021",
+        cite: "Li, Luo, Lu & Moriguchi, J. Marketing, 2021",
         n: "peste 40.500 și 23.900 de clienți, la două magazine, în trei experimente",
         result:
           "Mesajul trimis la o oră a scăzut cumpărarea (13,4% față de 16,7% fără mesaj). Trimis la 24 de ore, a crescut-o (8,3% față de 6,0%).",
