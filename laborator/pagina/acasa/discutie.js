@@ -444,7 +444,8 @@ async function hChat(t) {
     },
     ...hSaidBefore(t, 6).map((m) => ({
       role: m.rol === "om" ? "user" : "assistant",
-      content: hSafe(cut2(m.t, 1800)),
+      /* o cerere cu un mesaj gol ar fi respinsă cu totul */
+      content: hSafe(cut2(m.t, 1800)).trim() || "(fără text)",
     })),
     { role: "user", content: t.om || "Uită-te la poza asta și spune-mi ce e bine și ce nu." },
   ];
