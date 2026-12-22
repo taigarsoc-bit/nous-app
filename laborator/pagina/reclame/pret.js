@@ -72,18 +72,18 @@ const P_COUNTS = { un: 1, doi: 2, trei: 3, patru: 4, cinci: 5, zece: 10 };
 /* Un preț ascuns după alt preț: „cât o cafea”, „atât dai pe un covrig”. Contează doar lângă o vorbă despre bani, altfel e o
    mărime sau un gust. */
 const P_COFFEE =
-  /\b(?:(?:cat|decat|ca|pretul) (?:o|un|unei|unui)|(?:atat|cat) (?:dai|dati|platesti|platiti) pe (?:o|un)) (?:cafea|cafele|cafeluta|covrig|ceai|paine|paini|suc|bilet de autobuz)\b/;
+  /\b(?:(?:cat|decat|ca|pretul) (?:o|un|unei|unui)|(?:atat|cat) (?:dai|dati|platesti|platiti) pe (?:o|un)) (?:cafea|cafele|cafeluta|covrig|gogoas[ae]|gogosi|placint[ae]|merdene[a-z]*|croissant|inghetat[ae]|sandvi[sc]i?|ceai|paine|paini|suc|bere|sticla de apa|bilet de (?:autobuz|metrou|tramvai))\b/;
 const P_COSTS =
   /\b(?:costa|pret(?:ul)?|platesti|platiti|dai|dati|ieftin[aei]?|pe zi|pe luna)\b|\/ ?zi\b/;
 /* vorba care o face să pară mică: fără ea, „15 lei/zi” poate fi un tarif cinstit, pentru ceva ce se plătește cu ziua */
 const P_TINY =
-  /\b(?:doar|numai|abia|nici macar|sub|mai putin (?:de|decat)|mai ieftin decat|echivalentul)\b/;
+  /\b(?:doar|numai|abia|nici (?:macar|(?=\d|un\b|doi\b|trei\b|patru\b|cinci\b))|sub|mai putin (?:de|decat)|mai ieftin decat|echivalentul)\b/;
 /* se plătește luni la rând, deci suma pe zi ascunde sigur totalul */
 const P_LASTS =
-  /\b(?:abonament|aboneaz|aplicati[aei]\b|platforma\b(?! auto)|program(?:ul)? de (?!lucru|vizit|functionar|masa)|software|cont(?:ul)? (?:premium|pro)\b|acces(?:ul)? (?:gratuit )?(?:\d+ (?:de )?zile )?(?:gratuit )?(?:nelimitat|la (?:toate|platforma|curs|lecti|continut|filme|carti))|sala\b|curs(?:ul|uri|urile)?\b|gazduire|hosting|leasing)/;
+  /\b(?:abonament|aboneaz|aplicati[aei]\b|platforma\b(?! auto)|program(?:ul)? de (?!lucru|vizit|functionar|masa)|software|cont(?:ul)? (?:premium|pro)\b|acces(?:ul)? (?:gratuit )?(?:\d+ (?:de )?zile )?(?:gratuit )?(?:nelimitat|la (?:toate|platforma|curs|lecti|continut|filme|carti))|sala\b|curs(?:ul|uri|urile)?\b|gazduire|hosting|leasing|televiziun|(?<!\bcu )internet|telefonie|asigurar)/;
 /* se vinde sau se plătește chiar cu ziua, deci suma pe zi e prețul întreg */
 const P_BY_DAY =
-  /\b(?:inchiri|chiri[ea]|folosinta|cazar|camping|camer[ae]\b|hotel|pensiun|noapte|nopti|parc(?:ar|hez|heaz)|garaj|depozit|bagaj|rent a car|remorc|trotinet|biciclet|barc[ai]\b|caiac|rulot|cort(?:ul|uri)?\b|schel[ae]|scule|sezlong|umbrel|schi\b|skipass|partie|intrar|bilet|joaca|piscin|strand|muzeu|cowork|birou in|tabar|gradinit|cresa|after ?school|meniu|pranz|cantin|gatit|mancare|masa calda|catering|bon[ae]\b|babysitter|ingrijitor|ingrijire (?:batran|copi|bunic|la domiciliu)|(?:cat|cand) (?:esti|sunteti) (?:plecat|in |la )|cand pleci|plimb|salari|castig[a-z]* (?:intre |pana la |de )?\d|diurn|angaj|zilier|muncitor|loc de munca|(?:plata|se plateste) (?:la|pe|cu) zi|cu ziua|platim)/;
+  /\b(?:inchiri|chiri[ea]|folosinta|cazar|camping|camer[ae]\b|hotel|pensiun|noapte|nopti|parc(?:ar|hez|heaz)|garaj|depozit|bagaj|rent a car|remorc|trotinet|biciclet|barc[ai]\b|caiac|rulot|cort(?:ul|uri)?\b|schel[ae]|scule|sezlong|umbrel|schi\b|skipass|partie|intrar|bilet|joaca|piscin|strand|muzeu|cowork|birou in|tabar|gradinit|cresa|after ?school|meniu|pranz|cantin|gatit|mancare|masa calda|catering|bon[ae]\b|babysitter|ingrijitor|ingrijire (?:batran|copi|bunic|la domiciliu)|(?:cat|cand) (?:esti|sunteti) (?:plecat|in |la )|cand pleci|plimb|salari|castig[a-z]* (?:intre |pana la |de )?\d|diurn|angaj|zilier|muncitor|loc de munca|(?:plata|se plateste) (?:la|pe|cu) zi|cu ziua|platim|masa de lucru|platesti (?:doar )?(?:cand vii|zilele)|asigurar[a-z]* (?:medicala )?(?:de|pentru) (?:calator|vacant|strainat|concedi))/;
 /* bani puși deoparte, donați, cheltuiți pe altceva sau ceruți ca penalizare, nu prețul a ce se vinde: „cafeaua de la colț te
    costă 8 lei pe zi” vorbește de cafea, nu de espressor */
 const P_SAVED =
@@ -184,6 +184,7 @@ const P_PARTS = [
   "(?:demolar|demontar|dezafect|moloz)",
   "procesar",
   "(?:ambalar|impachetar)",
+  "(?:pies[ae]\\b|piesele|kit)",
   "tax[ae]\\b",
   "proiect",
 ].map(
@@ -211,19 +212,25 @@ const pPriced = (S) =>
         .map((m) => `${i}:${m.index + m[0].search(/\d/)}`),
     ),
   ).size;
+/* „montaj centrală 450, montaj aer condiționat 500” sunt două lucrări din care se alege, nu bucățile uneia */
+const pKinds = (S) => P_PARTS.filter((re) => S.some((s) => re.test(s))).length;
+/* „300 de lei, plus transport 40 de lei, plus decor 60 de lei”: aici autorul însuși adună */
+const P_PLUS = new RegExp(`${P_SUM}(?:\\s*,?\\s*(?:plus\\b|\\+)[^.!?\\n\\d]{0,30}${P_SUM})+`);
 function pParts(T) {
   /* doar o ofertă scrisă cuiva are un total; într-un anunț, sumele pot fi la alegere */
   if (!T.any || !P_OFFER.test(foldKeep([T.o.what, T.o.head].join(" ")))) return null;
   const S = T.said.map((s) => foldKeep(s).replace(P_FRONT, " ")).filter((s) => moneyIn(s).length),
     sums = S.flatMap(moneyIn),
-    parts = pPriced(S);
-  if (parts < 2 || P_EITHER.test(T.fold) || S.some((s) => P_RATE.test(s))) return null;
+    parts = pPriced(S),
+    added = Math.max(0, ...S.map((s) => moneyIn(P_PLUS.exec(s)?.[0] || "").length));
+  if ((parts < 2 || pKinds(S) < 2) && !added) return null;
+  if (P_EITHER.test(T.fold) || S.some((s) => P_RATE.test(s))) return null;
   const all = sums.reduce((a, b) => a + b, 0);
   /* „1.050 de lei: masa 900, montajul 150”: cea mai mare e chiar suma celorlalte */
   if (P_TOTAL.test(T.fold) || Math.abs(all - 2 * Math.max(...sums)) < 1)
     return { ok: true, detail: "totalul e scris lângă bucăți" };
   /* socotesc eu doar când fiecare sumă e o bucată din lucrare */
-  const plain = sums.length === parts && !P_ODD.test(T.fold);
+  const plain = (sums.length === parts || sums.length === added) && !P_ODD.test(T.fold);
   return {
     ok: false,
     detail: `sunt ${sums.length} sume de adunat: scrie întâi totalul${plain ? `. La un loc fac ${lei(Math.round(all * 100) / 100)}` : ""}`,
@@ -282,11 +289,12 @@ const P_FOLK =
   "(?:clienti|cliente|cumparator|cumparatoare|femei|barbati|oameni|romani|mame|mamici|parinti|copii|elevi|studenti|cursanti|absolventi|utilizator|cititor|abonati|pacienti|medici|dentisti|stomatologi|dermatologi|specialisti|experti|persoane|participanti|respondenti|voluntar|angajati|posesori|proprietari|soferi)[a-z]*";
 const P_GAIN =
   "(?:clicuri|vanzari|comenzi|clienti|vizite|vizitatori|cereri|programari|vizualizari|abonati|rezervari|inscrieri|incasari)[a-z]*";
-/* „92% dintre cliente”, „9 din 10 mame”, „+40% vânzări”, „vânzările au crescut cu 40%” */
+/* „92% dintre cliente”, „9 din 10 mame”, „trei din patru părinți”, „+40% vânzări”, „vânzările au crescut cu 40%” */
 const P_SHARE = new RegExp(
   [
     `\\d{1,3}(?:[.,]\\d+)?\\s?(?:%|la suta) din(?:tre)? (?:(?:cei|cele) (?:care\\b|intrebat[ie]\\b)|${P_FOLK})`,
     `\\b(?:\\d|10|99) din (?:3|4|5|10|100) (?:de )?${P_FOLK}`,
+    `\\b(?:unul|una|doi|doua|trei|patru|cinci|sase|sapte|opt|noua) din (?:trei|patru|cinci|zece) ${P_FOLK}`,
     `(?:\\+ ?|\\bcu )\\d{1,3}\\s?% (?:mai mult[ei]? )?${P_GAIN}`,
     `\\b${P_GAIN}(?: [a-z]+){0,2} (?:au crescut|a crescut|cresc|s au dublat)(?: [a-z]+){0,2} cu \\d{1,3}\\s?%`,
     `\\b(?:creste|crestem|am crescut|a crescut|au crescut)(?: [a-z]+){0,2} ${P_GAIN}(?: [a-z]+){0,3} cu \\d{1,3}\\s?%`,
@@ -296,7 +304,7 @@ const P_SHARE = new RegExp(
 /* Câți au fost: „212 cliente”, „din 1.200 de comenzi”, „de la 40 la 56”; sau cine a numărat: „un sondaj INS din 2025”, nu
    „studiile arată”. Un 5, un 10 sau un 100 e de obicei cel din „9 din 10”, deci nu spune câți au fost. */
 const P_COUNTED = new RegExp(
-  `(?<![\\d.,%])(?!(?:[345]|10|100)\\b)\\d[\\d.]*\\+? (?:de )?(?:${P_FOLK}|${P_GAIN}|recenzii|pareri|raspunsuri|afisari|teste|cazuri)\\b|\\bde la \\d[\\d.]* la \\d|\\bn ?= ?\\d|\\b(?:ins|eurostat|oms|unicef|anpc)\\b|\\b(?:sondaj|barometr|recensamant|cercetar|studiu)[a-z]*[^.!?\\n]{0,60}\\b(?:19|20)\\d\\d\\b`,
+  `(?<![\\d.,%])(?!(?:[345]|10|100)\\b)\\d[\\d.]*\\+? (?:de )?(?:${P_FOLK}|${P_GAIN}|recenzii|pareri|raspunsuri|afisari|teste|cazuri)\\b|\\bde la \\d[\\d.]* la \\d|\\bn ?= ?\\d|\\b(?:insp?|insse|eurostat|oms|unicef|anpc)\\b|\\bdin (?:grupa|clasa|seria|echipa) (?:mea|noastra|de)\\b|\\b(?:sondaj|barometr|recensamant|cercetar|studiu|raport(?! calitate))[a-z]*[^.!?\\n]{0,60}\\b(?:19|20)\\d\\d\\b`,
 );
 
 /* „au venit 9 din 10 părinți” numără chiar oamenii aceia, nu laudă nimic */
@@ -304,7 +312,7 @@ const P_CAME =
   /\b(?:au|am) (?:mai |deja )?(?:venit|intrebat|cerut|votat|raspuns|platit|semnat|confirmat|trimis|adus|lipsit|participat|fost prezent)/;
 /* La fel „3 din 5 proprietari sunt de acord”, într-un mesaj către administrator: la „altceva”, numărătoarea scurtă contează
    doar când se vinde ceva. Un procent se cere explicat și într-o prezentare, nu și între colegi. */
-const P_SHORT_COUNT = /^\d+ din \d+ /;
+const P_SHORT_COUNT = /^(?:\d+|[a-z]+) din (?:\d+|trei|patru|cinci|zece) /;
 function pPeople(T) {
   if (pPrivate(T)) return null;
   const sells = pSells(T),
@@ -347,11 +355,16 @@ const P_TERMS =
 const P_CUTS =
   /\d ?%|\b(?:reduc|discount|promo|economis|mai ieftin|scapi de|gratuit|gratis|cadou|voucher|cupon)/;
 const P_USES = /\b(?:folos|introdu|aplic|pune|scrie)/;
+/* „Cod: MAMA15.”, singur în propoziția lui, are reducerea în cea de alături; „Cod: SC204.” e tot al produsului */
+const P_ALONE =
+  /^\W*(?:cod|COD)(?:ul|UL)?\s*:?\s*[„"'“]?(?=[A-Z]*[AEIOU])[A-Z]{4,}\d{0,2}[”"'“]?\W*$/i;
 function pCode(T) {
   const sale = P_CUTS.test(T.fold),
     near = (f) => (P_CUTS.test(f) || (sale && P_USES.test(f))) && !P_DOOR.test(f),
+    beside = (i) =>
+      P_ALONE.test(T.said[i]) && [i - 1, i + 1].some((j) => P_CUTS.test(foldKeep(T.said[j] || ""))),
     code = T.said
-      .map((s) => near(foldKeep(s)) && P_CODE.exec(s))
+      .map((s, i) => (near(foldKeep(s)) || beside(i)) && P_CODE.exec(s))
       .find((m) => m && P_PROMO.test(m[0]));
   if (!code) return null;
   return P_TERMS.test(T.fold) || pDated(T) || String(T.o.price?.end || "").trim()
@@ -401,7 +414,8 @@ function pFree(T) {
   const ship = T.G ? pFreeShip(T) : "";
   if (ship) return { ok: false, detail: ship };
   const trial = !pPrivate(T) && P_TRIAL.exec(T.fold);
-  if (trial && P_LASTS.test(T.about) && !T.money.length && !P_AFTER.test(T.fold))
+  const lasts = P_LASTS.test(T.about) || P_PAYS.test(T.fold);
+  if (trial && lasts && !T.money.length && !P_AFTER.test(T.fold))
     return {
       ok: false,
       detail: `${pSaid(T, trial[0])}: scrie când se termină, cât costă apoi și cum se oprește`,

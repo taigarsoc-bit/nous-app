@@ -459,7 +459,7 @@ describe("regulile din legile noi", () => {
     ])
       assert.deepEqual(says([ANY, "", text]), [], text);
   });
-  it(`${RELE.length} de texte rele, scrise fără să ne uităm la tipare: le prinde regula lor`, () => {
+  it(`${RELE.length} de texte rele, cum scriu oamenii: le prinde regula lor`, () => {
     for (const [id, ...row] of RELE)
       assert.ok(failed(rule(id, row)), `${id}: ${row[2].slice(0, 90)}`);
   });
@@ -755,12 +755,6 @@ describe("mesajul cu oferte: cine scrie, cui și cum se oprește", () => {
       assert.ok(r.ok && !r.na, end);
     }
   });
-  it("un răspuns dat unui singur om sau un mesaj între vecini nu e o listă", () => {
-    for (const row of [
-      [ANY, "răspuns pentru o clientă care a întrebat de preț", "Rochia verde e 189 lei."],
-      [ANY, "e-mail către un client care n-a plătit", "Factura de 420 de lei nu apare plătită."],
-      [ANY, "mesaj pe whatsapp pentru vecini", "Vand 10 borcane de gem, 15 lei bucata."],
-      [ANY, "newsletter pentru părinți", "Vineri plantăm copaci. Aduceți mănuși."],
   it("ieșirea e văzută cum o scriu oamenii, nu doar ca „dezabonare”", () => {
     const end = (text) => rule("r68", [news[0], news[1], `${news[2]} ${text}`]);
     for (const text of [
@@ -790,6 +784,12 @@ describe("mesajul cu oferte: cine scrie, cui și cum se oprește", () => {
     assert.ok(sms("De luni deschidem la 10 în loc de 9. Prânzul e tot 28 de lei.").na);
     assert.ok(sms("Am greșit: abonamentul e 45 de lei în loc de 54. Ne cerem scuze.").na);
   });
+  it("un răspuns dat unui singur om sau un mesaj între vecini nu e o listă", () => {
+    for (const row of [
+      [ANY, "răspuns pentru o clientă care a întrebat de preț", "Rochia verde e 189 lei."],
+      [ANY, "e-mail către un client care n-a plătit", "Factura de 420 de lei nu apare plătită."],
+      [ANY, "mesaj pe whatsapp pentru vecini", "Vand 10 borcane de gem, 15 lei bucata."],
+      [ANY, "newsletter pentru părinți", "Vineri plantăm copaci. Aduceți mănuși."],
     ])
       assert.ok(rule("r68", row).na, row[1]);
   });
