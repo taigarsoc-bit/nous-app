@@ -388,7 +388,7 @@
         pe_scurt: "Pozele cu produsul în mână aduc mai multe întrebări decât cele pe fundal alb.",
         segment: "reclame",
         sigur: "semn",
-        de_ce: "A comparat postări deja publicate.",
+        de_ce: "Ai comparat postări deja publicate.",
         contra: null,
       };
   };

@@ -289,6 +289,17 @@ describe("fișa, aceeași pentru orice a trecut prin filtre", () => {
     assert.match(c.sigur, /Cât vinzi nu poate spune nimeni/);
     assert.equal(c.intrebari.length, 3);
   });
+  it("ce se completează în formular se spune cu drumul de pe fișă", () => {
+    const doc = adDoc();
+    doc.price = { now: "119" };
+    Object.assign(doc.analysis.rules[3], {
+      stop: false,
+      detail:
+        "spui că e reducere; scrie în formular prețul tăiat și cel mai mic preț din ultimele 30 de zile dinaintea ei. Dacă nu-l știi, scoate reducerea",
+    });
+    const row = home.hCard(doc).nu.find((x) => /Prețul tăiat/.test(x.ce));
+    assert.match(row.de_ce, /^Spui că e reducere; scrie la „Vezi tot” prețul tăiat/);
+  });
   it("la orice altceva decât o reclamă, vorbele se potrivesc materialului", () => {
     const own = home.R_META.r22.fel;
     home.R_META.r22.fel = { altceva: { bad: "Termenul nu e adevărat" } };

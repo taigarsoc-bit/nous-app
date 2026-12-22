@@ -133,6 +133,8 @@ const hItem = (x) => ({
 });
 
 /* ---------- reclame, produse, poze, pagini ---------- */
+/* ce spune regula numărată din text; de pe fișă, la formular se ajunge prin „Vezi tot” */
+const hAdSays = (r) => hUp(adDot(r.detail)).replace("în formular", "la „Vezi tot”");
 const hAdStops = (doc) => adStops(doc).filter((r) => hOwn(R_META, r.id));
 function hStopsAd(doc) {
   const fixes = adFixes(doc);
@@ -140,7 +142,7 @@ function hStopsAd(doc) {
     const fix = fixes.get(r.id);
     return hItem({
       ce: hAdMeta(r.id, doc.kind).bad,
-      de_ce: hUp(adDot(r.detail)),
+      de_ce: hAdSays(r),
       lege: hAdRef(doc, r),
       cum: fix?.rewrite || adFix(r, doc.kind) || fix?.what,
     });
@@ -190,7 +192,7 @@ function hBadAd(doc) {
     out.push(
       hItem({
         ce: hAdMeta(r.id, doc.kind).bad,
-        de_ce: hUp(adDot(r.detail)),
+        de_ce: hAdSays(r),
         lege: hAdRef(doc, r),
         cum: hAdMeta(r.id, doc.kind).fix,
       }),

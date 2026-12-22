@@ -15,7 +15,7 @@ export const adDoc = () => ({
   what: "rucsac de oraș, pentru cine merge la birou cu laptopul",
   head: "",
   raw: "Rucsac premium de oraș, acum la −40%!\nDoar azi.\nȚine laptopul separat de haine.\nComandă de pe site.",
-  price: { now: "119", old: "", min30: "", ship: "19", end: "" },
+  price: { now: "119", old: "199", min30: "150", ship: "19", end: "" },
   confirm: {},
   proof: "",
   base: "",
@@ -36,7 +36,8 @@ export const adDoc = () => ({
       {
         id: "r20",
         ok: false,
-        detail: "scrii −40%, dar nu apare prețul de dinainte",
+        detail:
+          "poți tăia cel mult 150 lei, nu 199 lei: atât a fost cel mai mic preț din ultimele 30 de zile",
         stop: true,
       },
       {

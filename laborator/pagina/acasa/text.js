@@ -512,7 +512,7 @@ Răspunde DOAR cu JSON: {"pe_scurt":"…","segment":"reclame","sigur":"ipoteza",
 - "pe_scurt": o propoziție, cel mult 30 de cuvinte, cu faptele și cifrele lui, fără nume de firme sau de oameni.
 - "segment": „clipuri”, „filme”, „reclame” (și produse, poze, pagini) sau „general”.
 - "sigur": „semn” dacă a văzut de mai multe ori că merge sau a comparat lucruri deja publicate; „ipoteza” dacă e o părere, o idee, ceva citit sau văzut o singură dată.
-- "de_ce": de ce doar atât, cel mult 15 cuvinte.
+- "de_ce": de ce doar atât, cel mult 15 cuvinte, spuse lui: „ai comparat două postări deja publicate”.
 - "contra": id-ul legii de mai sus care spune pe dos; null dacă niciuna.`;
 }
 /* Fără Claude, sau dacă aduce o cifră care nu era, rămân vorbele omului. Din pagină, nimic nu intră mai sus de „semn”:
