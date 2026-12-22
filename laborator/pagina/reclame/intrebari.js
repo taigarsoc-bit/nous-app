@@ -371,7 +371,7 @@ const R_NEW = {
   ],
   altceva: [
     "titlul, subiectul sau primul rând, cel mult 10 cuvinte; null dacă felul ăsta de material nu are așa ceva",
-    "tot textul, în forma potrivită pentru ce este (mesaj, ofertă, meniu, afiș, discurs, scenariu de telefon, anunț, nume) și pentru cum ajunge la om: citit pe telefon, auzit, văzut pe perete. Nu mai lung decât cel de acum, în afară de cazul în care lipsea ceva de care omul are nevoie. Dacă autorul cere un nume, aici scrii numele",
+    "tot textul, în forma potrivită pentru ce este (mesaj, ofertă, meniu, afiș, discurs, scenariu de telefon, anunț, nume) și pentru cum ajunge la om: citit pe telefon, auzit, văzut pe perete. Nu mai lung decât cel de acum, în afară de cazul în care lipsea ceva de care omul are nevoie. Dacă acum e doar o listă de fapte, scrii din ele materialul întreg. Dacă autorul cere un nume, aici scrii numele",
     "ce are omul de făcut, unde și până când, într-o singură propoziție, după CE VREA AUTORUL; null dacă materialul nu cere nimic",
   ],
 };

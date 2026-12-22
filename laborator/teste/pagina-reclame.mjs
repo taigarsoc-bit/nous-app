@@ -640,6 +640,11 @@ export function adCases({ check, open, idle, done, again, failed, analyse, clip 
     await fill(tab, NOTE);
     for (const id of ["#rPlats", "#rBase", "#rSearch", "#rPage"])
       assert.ok(!(await tab.isVisible(id)), id);
+    // Cine n-are încă un text află că ajung faptele; nota pleacă odată ce scrie ceva.
+    await tab.waitForFunction(() => document.querySelector("#rTextNote").hidden);
+    await tab.fill("#nScript", "");
+    await tab.waitForFunction(() => /Scrie pe scurt faptele/.test(document.body.innerText));
+    await tab.fill("#nScript", NOTE.text);
     // Ziua se întreabă cu vorbele potrivite, iar la un clip întrebarea rămâne cea dinainte.
     const day = () => tab.textContent("label[for=nDay]");
     await tab.check("#nPosted");

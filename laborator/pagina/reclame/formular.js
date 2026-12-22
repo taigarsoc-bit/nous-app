@@ -162,8 +162,13 @@ function adSync() {
   $("#rThenBox").hidden = !any;
   $("#rSearchBox").hidden = !search;
   $("#rPageBox").hidden = !search;
-  $("#rTextNote").hidden = !search;
-  $("#rTextNote").textContent = search ? gTyped(o.raw) : "";
+  const note = search
+    ? gTyped(o.raw)
+    : any && !o.raw && !FARA()
+      ? "N-ai încă un text? Scrie pe scurt faptele: ce, când, unde, cât costă. Varianta nouă iese din ele."
+      : "";
+  $("#rTextNote").hidden = !note;
+  $("#rTextNote").textContent = note;
   $("#rHeadBox").hidden = photo || search;
   $("#rPrice").hidden = photo;
   $("#rProofBox").hidden = photo;

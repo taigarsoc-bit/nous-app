@@ -908,7 +908,7 @@ legislatie.just.ro sau întreabă un avocat.
 
 - **La:** altceva decât o reclamă
 - **Cum se verifică:** citită de Claude
-- **Dovada:** studiu
+- **Dovada:** practică
 - **De ce contează:** Când toate par importante, omul nu știe pe care s-o țină minte.
 - **Cum repari:** Scrie într-o propoziție ce vrei să țină minte omul. Ce n-o ajută, scoți sau trimiți altă dată.
 - **De unde:** Rogers și Lasky-Fink, Boston Globe, 2020, și Behavioral Scientist, 2023: același e-mail, trimis la 7.002 oameni, a adus 4,8% răspunsuri când avea 49 de cuvinte și 2,7% când avea 127. E povestit de autori; n-am găsit articolul într-o revistă de știință. Câte idei încap n-a măsurat nimeni: „una” e practică.

@@ -944,7 +944,7 @@ const R_META = {
     bad: "Sunt prea multe idei deodată",
     la: R_ANY,
     by: "judecat",
-    ev: "studiu",
+    ev: "practică",
     src: "Rogers și Lasky-Fink, Boston Globe, 2020, și Behavioral Scientist, 2023: același e-mail, trimis la 7.002 oameni, a adus 4,8% răspunsuri când avea 49 de cuvinte și 2,7% când avea 127. E povestit de autori; n-am găsit articolul într-o revistă de știință. Câte idei încap n-a măsurat nimeni: „una” e practică.",
     fix: "Scrie într-o propoziție ce vrei să țină minte omul. Ce n-o ajută, scoți sau trimiți altă dată.",
     why: "Când toate par importante, omul nu știe pe care s-o țină minte.",
