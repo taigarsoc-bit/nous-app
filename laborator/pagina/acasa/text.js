@@ -164,7 +164,7 @@ ${pics ? `Omul a pus și ${pics === 1 ? "o poză" : `${pics} poze`}; ${seen ? "o
 Răspunde DOAR cu JSON: {"fel":"…","nume":"…","ce":"…","cerere":"…","felul":"…"}
 - "fel": unul dintre numele de mai sus. Un material pus ca să fie verificat e material, chiar dacă omul întreabă lângă el „e bun?”.
 - "nume": 2–5 cuvinte după care îl găsește mai târziu, luate din mesaj sau din ce se vede în poză.
-- "ce": doar la reclame, produse, poze și pagini: ce se vinde și pentru cine, cel mult 15 cuvinte, numai din mesaj sau din poză; altfel null.
+- "ce": la reclame, produse, poze și pagini, ce se vinde și pentru cine; la altceva, ce este și pentru cine („mesaj pentru clienți”, „scenariu de vânzare la telefon”). Cel mult 15 cuvinte, numai din mesaj sau din poză; altfel null.
 - "cerere": cuvintele spuse către Nous, care nu fac parte din material („verifică asta”, „e prea lung?”), copiate literă cu literă; null dacă nu sunt.
 - "felul": la clip unul dintre: ${KINDS.map((x) => x[0]).join(", ")}; la film unul dintre: ${F_KINDS.map((x) => x[0]).join(", ")}; altfel null.`;
 }

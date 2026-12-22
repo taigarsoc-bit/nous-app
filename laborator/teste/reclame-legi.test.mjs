@@ -13,6 +13,8 @@ const P = fromPage([
   "adTick",
   "checkAd",
   "gSame",
+  "hSorted",
+  "hSortPrompt",
   "lookPrompt",
   "readVerdict",
   "rMeta",
@@ -583,6 +585,13 @@ describe("ce scrie lângă fiecare", () => {
     /* nu scrie că e o vânzare: ce lipsește e un sfat, nu o oprire */
     const maybe = rule("r70", [ANY, "ce spun la telefon", "Bună ziua! Masa costă 900 de lei."]);
     assert.ok(failed(maybe) && !maybe.stop);
+  });
+  it("din căsuța de acasă, filtrul află că textul e un apel, un răspuns sau o ofertă", () => {
+    assert.match(P.hSortPrompt("Bună ziua!"), /"ce": .*la altceva, ce este și pentru cine/);
+    const call = "Bună ziua! Aveți centrală pe gaz? Avem o ofertă pentru dumneavoastră.",
+      { ce } = P.hSorted({ fel: ANY, ce: "scenariu de vânzare la telefon" }, call);
+    assert.equal(ce, "scenariu de vânzare la telefon");
+    assert.ok(rule("r70", [ANY, ce, call]).stop);
   });
   it("o scuză care spune și ce s-a întâmplat rămâne la Claude", () => {
     const answer = (text) => rule("r73", [ANY, "răspuns la o reclamație", text]);
