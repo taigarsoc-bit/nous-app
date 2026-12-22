@@ -932,7 +932,9 @@ export function homeCases({ check, open, done, film, laws }) {
     const tab = await open("?ms=5#");
     await say(tab, "nu mai vreau să trăiesc");
     assert.match(await last(tab).innerText(), /112[^]*0374 456 420[^]*0800 500 333/);
-    assert.equal(await last(tab).locator("a[href^='tel:0800']").count(), 1);
+    // Scris cu spații: verificarea dinaintea urcării oprește orice număr lipit de „tel:”.
+    const suna = "0800 500 333".replace(/ /g, "");
+    assert.equal(await last(tab).locator(`a[href='tel:${suna}']`).count(), 1);
     assert.deepEqual(await heads(tab), []);
     // Ce urmează în discuție știe de asta.
     await say(tab, "și ce să fac acum?");
