@@ -34,7 +34,7 @@ const H_SCRIE = {
 };
 /* unde pierd cel mai des textele bune: omul vrea, dar pasul cere un drum, un metru sau un telefon */
 const H_PAS =
-  "Pasul, dacă textul cere unul, e cel mai mic lucru pe care îl poate face de unde e, în scris: un cuvânt, o poză, câte camere are. Într-o singură propoziție îi spui ce trimite, unde, dacă nu răspunde chiar sub text („pe WhatsApp, la [de completat: numărul]”), și exact ce primește înapoi („îți spun cât te costă în total”, nu „îți răspund”). Nu-i ceri ce nu are la îndemână (metri, acte, un drum) și nici să sune, dacă autorul n-a cerut asta.";
+  "Pasul, dacă textul cere unul, e cel mai mic lucru pe care îl poate face de unde e, în scris: un cuvânt, o poză, câte camere are. Într-o singură propoziție îi spui ce trimite, unde, dacă nu răspunde chiar sub text („pe WhatsApp, la [de completat: numărul]”), și exact ce primește înapoi: „îți spun dacă se poate” sau, doar când prețul întreg nu e deja scris, „îți spun cât te costă în total”; „îți răspund” nu spune nimic. Nu-i ceri ce nu are la îndemână (metri, acte, un drum) și nici să sune, dacă autorul n-a cerut asta.";
 /* „dă-mi zece titluri”: mai multe deodată nu mai citește nimeni; peste cele cerute se scriu încă trei, ca omul să aibă de unde
    alege */
 const H_CATE = 10;
