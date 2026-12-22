@@ -90,6 +90,51 @@ const A_PRODUCT =
 const A_BACKED =
   /\b(?:recomanda|aproba|testa|verifica|creat|folosi)[a-z]* (?:si [a-z]+ )?de (?:catre )?(?:[a-z]+ )?(?:medic|doctor|dentist|stomatolog|dermatolog|psiholog|veterinar|clinic|spital)[a-z]*/g;
 const anyCare = (fold) => A_CARE.test(fold.replace(A_BACKED, " ")) && !A_PRODUCT.test(fold);
+/* vorbe despre sănătate care nu promit nimic: o urare sau un proverb. Se caută în textul turtit. */
+const A_SAYING =
+  / (?:(?:doresc|dorim|urez|uram) (?:[a-z]+ ){0,3}(?:vindecare|insanatosire)|(?:grabnica )?vindecare grabnica|grabnica vindecare|timpul (?:[a-z]+ ){0,2}(?:alina|vindeca)[a-z]*(?: (?:durerea|durerile))?|(?:rasul|somnul|cititul|muzica) (?:e|este) (?:[a-z]+ ){0,3}leac)(?= )/g;
+const anyIll = (flat) => rFind(flat.replace(A_SAYING, " "), R_HEALTH);
+/* O promisiune de sănătate se face despre ceva ce dai altora: „am slăbit 10 kg” și „echipa întinerește” nu promit nimănui
+   nimic. */
+const A_GIVEN =
+  /\b(?:incearca|incercati|vand|vindem|de vanzare|metoda|terapi[a-z]*|masaj[a-z]*|bioenerg[a-z]*|(?:cursul|programul|cartea|aplicatia|serviciul|remediul|reteta|sedintele) (?:nostru|noastra|noastre|meu|mea|mele))\b/;
+const anyGiven = (fold) =>
+  [A_DEAL, A_PRODUCT, A_GIVEN].some((x) => x.test(fold)) || fold.search(A_BACKED) >= 0;
+const A_SICK = `(?:${R_ILL.replace("durer|", "")})`;
+/* o durere din trup, nu una din suflet */
+const A_ACHE =
+  /durer[a-z]* (?:de|din|la) (?:spate|cap|gat|genunch|masel|dint|burt|stomac|umar|umer|articulat|oase|picio|man|maini|sold|ceaf|piept|muschi)/;
+/* fără nimic de vândut, „usturoiul vindecă orice boală” tot face rău cuiva bolnav */
+const A_CURE = new RegExp(
+  `\\bvindec[aio]?\\b[^.!?\\n]*\\b${A_SICK}|\\b(?:trateaza|scapi|scapa)\\b[^.!?\\n]*\\b(?:durer|${A_SICK})[^.!?\\n]*\\bin \\d|\\binlocuieste (?:medicamentele|tratamentul)|\\banti ?cancer`,
+);
+/* „previne gripa” sau „scapi de migrene” se dovedește, nu se oprește */
+const A_AVOID = new RegExp(`\\b${A_SICK}`);
+/* „previne”, „reduce”, „calmează”: poate fi adevărat, deci se dovedește */
+const A_MILD = /^(?:previn|preveni|combat|calm|amelior|alin|reduc|scad)/;
+/* Ce fel de promisiune e: „marfa” (un produs), „serviciu” (altceva de vânzare), „boala” (nu se vinde nimic, dar cineva bolnav
+   poate crede), „dovada” (se întreabă omul) sau nimic. slim: kilograme pierdute într-un termen. */
+function anyHeal(fold, hits, slim) {
+  if (!hits.length && !slim) return "";
+  if (/\binlocuieste (?:medicamentele|tratamentul)/.test(fold)) return "boala";
+  if (A_PRODUCT.test(fold)) return "marfa";
+  const cure = A_CURE.test(fold);
+  if (anyGiven(fold))
+    return cure || slim || !hits.every((h) => A_MILD.test(h)) ? "serviciu" : "dovada";
+  if (cure) return "boala";
+  return hits.some(
+    (h) =>
+      (A_AVOID.test(h) && !/^vindec(?:at|ar)/.test(h)) || (/durer/.test(h) && A_ACHE.test(fold)),
+  ) ||
+    (slim && /\b(?:slabesti|slabiti|pierzi|pierdeti|scapi|scapati|dai jos)\b/.test(fold))
+    ? "dovada"
+    : "";
+}
+const A_HEAL = {
+  serviciu:
+    "când vinzi ceva, legea îți interzice să promiți asta, dacă nu e adevărat și dovedit. Scrie ce faci și ce primește omul",
+  boala: "nu promite nimănui că se vindecă; spune-i să meargă la medic",
+};
 /* o rată adevărată; „4.500 de lei pe lună” e un salariu sau o chirie, „rata șomajului” e o cifră */
 const A_RATE =
   /\bin \d{1,2} (?:de )?rate\b|\b\d{1,2} (?:de )?rate\b|\brate (?:fara|egale|lunare|fixe)\b|\brata (?:lunara|de \d)|\bplatesti in \d|\bavans(?:ul)? de \d|\bcredit (?:fara|cu dobanda|de nevoi|ipotecar)\b/;

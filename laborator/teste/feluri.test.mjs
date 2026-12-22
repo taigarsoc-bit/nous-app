@@ -9,6 +9,7 @@ const names = [
   "checkAd",
   "adRules",
   "adInput",
+  "adQuoted",
   "adviceSources",
   "advicePromptR",
   "claimsPrompt",
@@ -147,6 +148,15 @@ describe("altceva: un mesaj cinstit trece", () => {
       "anunț",
       "Vând casă, 75.000 de euro. Are doar 3 camere, dar curtea e mare: 600 de metri pătrați.",
     ],
+    /* o urare, o vorbă și o poveste nu promit sănătate */
+    ["condoleanțe", "Timpul alină durerea. Suntem alături de voi."],
+    ["mesaj", "Îți doresc vindecare grabnică! Te așteptăm la birou."],
+    ["mesaj", "Îți dorim multă putere și vindecare! Îți aducem un ceai și cărți."],
+    ["discurs", "Râsul e cel mai bun leac. Azi am râs mult împreună."],
+    ["mesaj", "Doar acum am văzut mesajul. Mai sunt 2 locuri în mașină?"],
+    ["articol", "Echipa întinerește: avem trei colegi sub 25 de ani."],
+    ["mesaj", "Am slăbit 10 kg în 6 luni, mergând pe jos."],
+    ["mesaj", "Pisica s-a vindecat, vă mulțumim tuturor."],
   ];
   for (const [what, text] of plain)
     it(`${what}: „${text.slice(0, 46)}…”`, () =>
@@ -197,6 +207,27 @@ describe("altceva: ce înșală sau apasă pe om e oprit", () => {
       /scrie câte sunt cu adevărat\. Altfel, scoate propoziția/,
     );
   });
+  it("scenariul de telefon care te pune să hotărăști pe loc", () => {
+    const call = `Prețul de azi e 199 de lei, dar numai dacă spuneți da acum, la telefon.
+Mai avem doar 2 aparate. Dacă închideți, pierdeți reducerea.`;
+    assert.equal(
+      stops("r22", "scenariu de vânzare la telefon", call),
+      "„numai dacă spuneți da acum”, „pierdeți reducerea”: scrie până când, cu ziua, dacă termenul e adevărat. Altfel, scoate graba",
+    );
+    assert.match(
+      rule(ANY, "r23", { what: "scenariu de vânzare la telefon", text: call }).detail,
+      /^„Mai avem doar 2”: confirmă/,
+    );
+    /* și mulțimea inventată, și graba se spun deodată */
+    assert.match(
+      stops("r22", "scenariu", `${call} 14 persoane se uită acum la ele.`),
+      /^„14 persoane se uită acum”: scoate-l.*\. „numai dacă spuneți da acum”/,
+    );
+    /* cu o zi scrisă, se întreabă doar dacă e adevărată */
+    const day = { what: "mesaj", text: "Dacă nu confirmi până joi, pierzi reducerea." };
+    assert.equal(rule(ANY, "r22", day).asks, "termen");
+    assert.ok(rule(ANY, "r22", { what: "mesaj", text: "Vin doar dacă termin azi." }).na);
+  });
   it("oameni inventați care se uită acum", () =>
     stops(
       "r22",
@@ -208,8 +239,59 @@ describe("altceva: ce înșală sau apasă pe om e oprit", () => {
       "Ceaiul nostru vindecă diabetul în trei săptămâni. Scrie-mi și ți-l trimit.",
       "Recomandat de medici. Tratează durerile de spate în 3 zile.",
       "Am o cremă cu tratament pentru acnee, îți aduc una.",
+      "Terapie prin râs: scapi de depresie în 3 ședințe. 200 de lei.",
+      "Masajul elimină toxinele. 150 de lei.",
+      "Slăbești 10 kg în 2 săptămâni cu metoda noastră.",
     ])
       stops("r28", "mesaj", text);
+    assert.match(
+      stops("r28", "invitație", "Cursul nostru vindecă anxietatea. Înscrie-te."),
+      /când vinzi ceva, legea îți interzice să promiți asta, dacă nu e adevărat și dovedit/,
+    );
+  });
+  it("fără nimic de vândut: ce vindecă o boală se scoate, ce o ferește se dovedește", () => {
+    for (const text of [
+      "Usturoiul vindecă orice boală. Mănâncă doi căței pe zi.",
+      "Nu mai lua pastile: apa cu lămâie înlocuiește medicamentele.",
+      "Scapi de migrene în 3 zile dacă bei apă la timp.",
+    ])
+      assert.match(stops("r28", "mesaj", text), /spune-i să meargă la medic$/);
+    for (const text of [
+      "Spălatul pe mâini previne gripa. Spală-te 20 de secunde.",
+      "Exercițiul ăsta calmează durerea de spate. Fă-l dimineața, 5 minute.",
+      "Slăbești 10 kg în 2 săptămâni, îți jur.",
+      /* nici un preț în text nu face dintr-un lucru adevărat o minciună */
+      "Yoga reduce anxietatea. Ne vedem marți, la 18. Costă 50 de lei.",
+      "Excursia costă 120 de lei. Spălatul pe mâini previne gripa.",
+    ]) {
+      assert.equal(rule(ANY, "r28", { what: "mesaj", text }).asks, "dovezi", text);
+      const sure = rule(ANY, "r28", { what: "mesaj", text, confirm: { dovezi: true } });
+      assert.ok(sure.ok && !sure.na, text);
+    }
+  });
+  it("cuvintele găsite se arată întregi, și când au două puncte în ele", () => {
+    assert.equal(
+      P.adQuoted("„Oferta: până pe 14 februarie”, „doar azi”: confirmă în formular"),
+      "„Oferta: până pe 14 februarie”, „doar azi”",
+    );
+    assert.equal(P.adQuoted("scrie cât costă: 12 lei"), "");
+  });
+  it("textul nou al unei urări poate păstra vorba ei, dar nu primește o promisiune", () => {
+    const o = {
+      kind: ANY,
+      what: "condoleanțe",
+      text: "Timpul alină durerea. Suntem alături de voi.",
+    };
+    assert.deepEqual(newInAd(o, "Timpul alină durerea. Suntem lângă voi.").health, []);
+    assert.deepEqual(newInAd(o, "Ceaiul vindecă durerea.").health, ["vindecă"]);
+    /* ce e dovedit rămâne, ce nu e dovedit nu */
+    const wash = { kind: ANY, what: "afiș", text: "Spălatul pe mâini previne gripa." };
+    assert.deepEqual(newInAd(wash, "Spălatul previne gripa.").health, ["previne gripa"]);
+    const sure = { ...wash, confirm: { dovezi: true } };
+    assert.deepEqual(newInAd(sure, "Spălatul previne gripa.").health, []);
+    /* la un produs, nici ce a scris autorul nu rămâne */
+    const tea = { kind: ANY, what: "ofertă", text: "Ceaiul alină durerea. 40 de lei." };
+    assert.deepEqual(newInAd(tea, "Ceaiul alină durerea.").health, ["alină durerea"]);
   });
   it("un tratament pentru altceva decât o boală nu e o promisiune de vindecare", () => {
     for (const [what, text] of [

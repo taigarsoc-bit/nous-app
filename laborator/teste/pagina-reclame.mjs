@@ -714,6 +714,26 @@ export function adCases({ check, open, idle, done, again, failed, analyse, clip 
     assert.deepEqual(verifica({ invataturi: [nota], decizii: [], segmente }).greseli, [], text);
     await done(tab);
   });
+  check("altceva: aceeași bifă se cere o singură dată", async () => {
+    const tab = await open("?ms=5");
+    await start(tab, {
+      ...NOTE,
+      text: `Sâmbătă la 10 facem curățenie în curte. Mai sunt doar 5 locuri.
+Spălatul pe mâini previne gripa.
+Scrieți „vin” aici.`,
+    });
+    const gate = tab.locator("#sec-gate"),
+      proof = gate.locator("[data-ad-tick=dovezi]");
+    assert.match(await gate.innerText(), /Ai scris „Mai sunt doar 5”\./);
+    // O cer și dovada promisiunilor, și regula despre sănătate; o singură bifă le rezolvă pe amândouă.
+    assert.equal(await proof.count(), 1);
+    await proof.click();
+    await tab.waitForFunction(() => !document.querySelector("#sec-gate [data-ad-tick=dovezi]"));
+    const left = await gate.innerText();
+    assert.match(left, /Un lucru îl știi doar tu/);
+    assert.doesNotMatch(left, /previne gripa|Am dovada/);
+    await done(tab);
+  });
   check("altceva: un afiș se citește din imagine", async () => {
     const tab = await open("?ms=5&sm=people");
     await start(tab, { ...NOTE, name: "Afiș", text: "", image: await picture(tab, 1080, 1350) });

@@ -68,13 +68,19 @@ function adStopBox(doc, live) {
 }
 /* Ce știe doar omul. Nu e o greșeală cât timp n-a răspuns, dar fără răspuns nu se publică. */
 function secAsks(doc, live) {
-  const L = live ? [] : adRulesOf(doc).filter((r) => r.asks);
+  /* aceeași bifă nu se cere de două ori: nici în lista roșie și aici, nici la două reguli */
+  const seen = new Set(
+      adStops(doc)
+        .map((r) => adTick(doc, r.id))
+        .filter(Boolean),
+    ),
+    L = live ? [] : adRulesOf(doc).filter((r) => r.asks && !seen.has(r.asks) && !!seen.add(r.asks));
   if (!L.length) return "";
   const why = (r) =>
     r.asks === "oameni" && doc.analysis?.look?.people
       ? "Se vede un om în imagine. Un om făcut cu AI nu se dă drept client."
-      : r.detail.startsWith("„")
-        ? `Ai scris ${r.detail.split(":")[0]}.`
+      : adQuoted(r.detail)
+        ? `Ai scris ${adQuoted(r.detail)}.`
         : "";
   const row = (r) =>
     `${why(r) ? `<div class="small">${esc(why(r))}</div>` : ""}${adTickHtml(doc, r.asks, live) || `<div>${esc(rConfirm(r.asks, doc.kind))}.</div>`}`;

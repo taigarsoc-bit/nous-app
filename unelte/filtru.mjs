@@ -34,6 +34,7 @@ const page = fromPage([
   "R_CONFIRM",
   "G_MAX",
   "adEv",
+  "adQuoted",
   "rConfirm",
   "rMeta",
 ]);
@@ -163,12 +164,15 @@ export function filtreaza(fel, text, o = {}, imagine = null) {
     opresc: conteaza.filter((rule) => !rule.ok && rule.stop),
     pica: conteaza.filter((rule) => !rule.ok && !rule.stop),
     trecute: conteaza.filter((rule) => rule.ok),
-    deIntrebat: deIntrebat.map((rule) => ({
-      ...rule,
-      detail: page.R_CONFIRM[rule.asks]
-        ? `întreabă omul dacă e adevărat: „${page.rConfirm(rule.asks, fel)}”. Dacă da, adaugă --adevarat ${rule.asks}`
-        : rule.detail,
-    })),
+    deIntrebat: deIntrebat.map((rule) => {
+      const gasit = page.adQuoted(rule.detail);
+      return {
+        ...rule,
+        detail: page.R_CONFIRM[rule.asks]
+          ? `${gasit ? `${gasit}. Întreabă` : "întreabă"} omul dacă e adevărat: „${page.rConfirm(rule.asks, fel)}”. Dacă da, adaugă --adevarat ${rule.asks}`
+          : rule.detail,
+      };
+    }),
     necitite,
     afirmatii,
     randuri,

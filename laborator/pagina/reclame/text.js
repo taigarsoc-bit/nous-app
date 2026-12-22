@@ -543,6 +543,7 @@ const R_META = {
     why: "O promisiune de vindecare face rău unui om bolnav și îți închide contul de reclame.",
     fel: {
       altceva: {
+        fix: "Scoate promisiunea. Spune ce este sau ce faci, fără să promiți că vindecă.",
         why: "O promisiune de vindecare face rău unui om bolnav, oricât de bine e spusă.",
       },
     },
@@ -1191,6 +1192,9 @@ function adSaid(text, hit) {
   return t.slice(W[i].index, end.index + end[0].length).replace(/\s+/g, " ");
 }
 
+/* cuvintele găsite cu care începe un verdict, întregi: între ghilimele pot fi și două puncte */
+const adQuoted = (detail) => (/^„[^”]*”(?:, „[^”]*”)*(?=: )/.exec(String(detail ?? "")) || [""])[0];
+
 /* ---------- contrastul dintre două culori (WCAG) ---------- */
 const lumOf = (hex) => {
   const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || "").trim());
@@ -1603,7 +1607,7 @@ function checkAd(o, look) {
     rule(
       "r22",
       false,
-      `${q(crowd.slice(0, 2))}: scoate-l, dacă nu sunt oameni adevărați, numărați chiar acum`,
+      `${q(crowd.slice(0, 2))}: scoate-l, dacă nu sunt oameni adevărați, numărați chiar acum${hurry.length && !dated ? `. ${noEnd}` : ""}`,
     );
   else if (!hurry.length) na("r22", "nu grăbești pe nimeni");
   else if (!dated) rule("r22", false, noEnd);
@@ -1707,7 +1711,7 @@ function checkAd(o, look) {
   }
 
   /* cinstea */
-  const health = rFind(flat, R_HEALTH).filter(
+  const health = (any ? anyIll(flat) : rFind(flat, R_HEALTH)).filter(
     (x) =>
       !(/grasim/.test(x) && R_GREASE.test(about)) &&
       !(/ (?:boli|ciuperc)/.test(x) && R_PLANT.test(about)),
@@ -1716,14 +1720,28 @@ function checkAd(o, look) {
     /(\d+)\s*(?:de\s+)?(?:kg|kilograme)[^.\n]{0,30}\b(?:in|intr-o|pe)\b[^.\n]{0,12}(?:zi|zile|saptaman|luna|luni)/.test(
       fold,
     ) && /(slab|pierz|dai jos|scap)/.test(fold);
+  const heals = q([...health, ...(kilos ? ["kilograme într-un termen"] : [])].slice(0, 4)),
+    heal = any ? anyHeal(fold, health, kilos) : "";
   if ((health.length || kilos) && anyCare(about))
     na("r28", "e vorba de îngrijire medicală, nu de un produs care vindecă");
+  else if (any && !heal)
+    rule(
+      "r28",
+      true,
+      health.length || kilos
+        ? "nu promiți nimănui nimic despre sănătate"
+        : "n-am găsit nicio promisiune de vindecare",
+    );
+  else if (heal === "dovada" && C.dovezi) rule("r28", true, `${heals}: ai confirmat că ai dovada`);
+  else if (heal === "dovada")
+    ask("r28", "dovezi", `${heals}: confirmă în formular că ai dovada. Altfel, scoate propoziția`);
+  else if (A_HEAL[heal]) rule("r28", false, `${heals}: ${A_HEAL[heal]}`);
   else
     rule(
       "r28",
       !health.length && !kilos,
       health.length || kilos
-        ? `${q([...health, ...(kilos ? ["kilograme într-un termen"] : [])].slice(0, 4))}: nu e voie la mâncare, suplimente și cosmetice, iar la orice alt produs e interzis dacă nu e adevărat și dovedit; scrie ce este produsul și din ce e făcut`
+        ? `${heals}: nu e voie la mâncare, suplimente și cosmetice, iar la orice alt produs e interzis dacă nu e adevărat și dovedit; scrie ce este produsul și din ce e făcut`
         : "n-am găsit nicio promisiune de vindecare",
     );
   /* stelele unui hotel nu sunt o notă de la clienți */
@@ -2103,6 +2121,13 @@ const spansIn = (t) =>
     v: Number(n) || 1,
     k: (/^(an|lun)/.test(u) ? "luni" : "ore") + (Number(n) || 1) * R_SPAN[u],
   }));
+/* cuvinte despre sănătate care pot rămâne în text: nu laudă nimic de vândut sau omul are dovada lor */
+function rHarmless(o) {
+  const f = foldKeep([o.what, o.head, o.text].join(" "));
+  if (anyCare(f)) return true;
+  const heal = isAny(o.kind) ? anyHeal(f, anyIll(adFlat(f))) : "marfa";
+  return !heal || (heal === "dovada" && !!o.confirm?.dovezi);
+}
 function newInAd(o, text) {
   const src = [
     o.what,
@@ -2138,10 +2163,8 @@ function newInAd(o, text) {
     raw: [...new Set([...digits.map((x) => x.raw), ...spelled.map(String)])],
     claims: same(R_PROOF),
     push: [R_HURRY, R_STOCK].flatMap(same),
-    /* la un cabinet, ce tratează el poate rămâne în text; la un produs, nici ce a scris autorul */
-    health: anyCare(foldKeep([o.what, o.head, o.text].join(" ")))
-      ? same(R_HEALTH)
-      : rFind(now, R_HEALTH),
+    /* ce tratează un cabinet sau „vindecare grabnică” dintr-o urare pot rămâne în text; la un produs, nici ce a scris autorul */
+    health: rHarmless(o) ? same(R_HEALTH) : rFind(now, R_HEALTH),
     voices: [...kin(R_VOICE), ...adQuotes(src, bare)],
     free: freeShip ? [] : kin(R_FREE),
     sure: kin(R_SURE),

@@ -603,6 +603,7 @@ legislatie.just.ro sau întreabă un avocat.
 - **Poate opri publicarea.**
 - **Altfel la „altceva decât o reclamă”:**
   - **De ce contează:** O promisiune de vindecare face rău unui om bolnav, oricât de bine e spusă.
+  - **Cum repari:** Scoate promisiunea. Spune ce este sau ce faci, fără să promiți că vindecă.
 
 ### r29. Recenziile sunt adevărate și spui cum le verifici
 
