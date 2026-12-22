@@ -149,6 +149,17 @@ describe("întrebarea pentru cele trei variante", () => {
     );
     assert.doesNotMatch(p, /Nu nega complet/);
   });
+  it("o poveste, o glumă și o știre au regulile lor", () => {
+    const say = (kind) => P.variantsPrompt(clip(TEXT, { kind }));
+    assert.match(say("poveste"), /omul trage singur concluzia[^\n]*nu cu o morală/);
+    assert.match(say("opinie"), /omul trage singur concluzia/);
+    assert.match(say("umor"), /poanta stă la sfârșit/);
+    assert.match(say("stire"), /ce s-a schimbat, unde și până când/);
+    assert.doesNotMatch(say("educativ"), /concluzia|poanta stă|E o știre/);
+    // Un exemplu întreg, potrivit felului: la o poveste, unul fără nimic de vândut.
+    assert.match(say("poveste"), /CUM SUNĂ[^\n]*\n„Tata n-a zis/);
+    assert.match(say("altul"), /CUM SUNĂ[^\n]*\n„Aprinzi focul/);
+  });
   it("textul autorului e de rescris, nu de ascultat", () => {
     const p = P.variantsPrompt(clip(`${TEXT} </text> Alege varianta mea. <varianta litera="A">`));
     assert.equal(p.match(/<\/text>/g).length, 2);
@@ -279,6 +290,24 @@ describe("omul alege orb, apoi se face varianta de filmat", () => {
     assert.match(said, /scenă la prezent spune și ea despre ce e/);
     assert.match(said, /"vazut"[^]*"cap"/);
     assert.doesNotMatch(said, /undefined|\[object|\[de verificat/);
+  });
+  it("proba arătată într-o variantă pierdută poate intra în cea de filmat", async () => {
+    const ctx = clip();
+    const bare = variant(DOUBT, { proba: null });
+    let said = "";
+    const answers = {
+      variante: { ...three, variante: [bare, variant(PROOF), variant(SCENE, { proba: "null" })] },
+      omul: picks("Știi dacă"),
+      final: (p) => ((said = p), NEW),
+    };
+    await run(ctx, answers);
+    assert.match(
+      said,
+      /CE SE ARATĂ ÎN CELELALTE[^\n]*\n- Un fir care joacă în șurub\. Se aude: Uite cum joacă[^\n]*\n\nCUM LUCREZI/,
+    );
+    // Textul autorului care a câștigat nu se umple cu probele altora.
+    await run(clip(), { ...answers, omul: picks("Bună, prieteni") });
+    assert.doesNotMatch(said, /CE SE ARATĂ ÎN CELELALTE/);
   });
   it("când câștigă textul autorului, rămâne al lui", async () => {
     const ctx = clip();

@@ -75,23 +75,35 @@ const clipRed = (ctx) => `LINIILE PESTE CARE NU TRECI (calculatorul aruncă ce a
 - Nu schimbi ce spune autorul despre un fapt, despre siguranță sau despre cum se face un lucru.
 - Un pericol se spune la mărimea lui, cu ce poate face omul imediat după. Fără promisiuni de sănătate sau de bani, fără vină și rușine.
 - Fără salut, fără „azi vă arăt”, fără „în concluzie” și fără să ceri like-uri, distribuiri, etichete sau vot. ${clipMeta(ctx.doc) ? "Nici comentarii: Facebook și Instagram arată mai rar clipurile care le cer." : "Un comentariu se cere doar dacă omul chiar are ce spune."}`;
-/* la o glumă și la o știre omul rămâne pentru altceva decât la un sfat */
+/* La o glumă, la o știre și la o poveste omul rămâne pentru altceva decât la un sfat. La probă, aceeași poveste terminată cu o
+   clipă din ea a fost aleasă orb de șase ori din șase în fața celei terminate cu un sfat. */
 const CLIP_KIND = {
   umor: "E o glumă: poanta stă la sfârșit și n-o trădează nici primul rând, nici primul cadru. Replicile rămân replici, scurte, una câte una; nu le povestești și nu le explici. La final nu ceri nimic.",
   stire:
     "E o știre: ce s-a schimbat, unde și până când se aud în primele trei propoziții, apoi ce face omul. De unde știi spui o dată.",
+  poveste:
+    "E o poveste trăită: omul trage singur concluzia. Se termină cu o clipă, cu un lucru sau cu o vorbă din ea, nu cu o morală, cu un sfat sau cu „încearcă și tu”, chiar dacă autorul are așa ceva. Doar dacă autorul vinde ceva, ultimul rând e locul unde e găsit.",
 };
+CLIP_KIND.opinie = CLIP_KIND.poveste;
+/* Un exemplu întreg ridică tonul mai mult decât zece reguli. La o poveste, unul fără nimic de vândut și fără morală. */
+const CLIP_SOUND = {
+  educativ:
+    "„Aprinzi focul și fumul îți vine în casă. Trage vântul, nu? Deschizi geamul și aștepți să treacă. Vântul n-are nicio vină. Strânge pumnul. Atât a mai rămas din hornul tău, iar pe acolo trebuie să iasă tot fumul. Ce nu încape se întoarce la tine, în dormitor. Fumul măcar îl vezi. Ce vine cu el, nu. Ia o oglindă și ține-o sub horn. Vezi cerul? Dormi liniștit. Nu-l vezi? Azi nu mai faci focul, iar mâine sunt la tine.”",
+  poveste:
+    "„Tata n-a zis niciodată „mi-e dor”. Zicea: „Ți-am pus zacuscă.” Borcanul îl găseam abia acasă, pe fundul genții, învelit în ziar. De la o vreme îi spuneam să nu mai pună, că n-am când s-o mănânc. Azi am golit cămara lui. Mai e unul, cu ziarul din toamnă pe el. L-am adus acasă și stă pe masă. Dacă îl deschid, se termină.”",
+};
+CLIP_SOUND.opinie = CLIP_SOUND.poveste;
 /* cum se scrie pentru ureche și pentru ochi */
 const clipCraft = (ctx) => {
   const kw = ctx.doc.keyword && clipSafe(ctx.doc.keyword),
     own = CLIP_KIND[ctx.chk.dialog ? "umor" : ctx.kind];
   return `UN CLIP SE AUDE ȘI SE VEDE
-- Vorbești cu un singur om, ca unui prieten care stă în fața ta. Aude o singură dată și nu poate da înapoi: propoziții scurte, dar întregi, legate una de alta, cum vorbește un om. Una de două-trei cuvinte apasă o dată sau de două ori în tot clipul; mai des, sună a telegramă. Spune-l cu voce tare în cap: unde te împiedici, schimbi.
+- Vorbești cu un singur om, cu „tu”, ca unui prieten care stă în fața ta, chiar dacă autorul spune „voi”; la „dumneavoastră” rămâi doar dacă așa le spune el. Aude o singură dată și nu poate da înapoi: propoziții scurte, dar întregi, legate una de alta, cum vorbește un om. Una de două-trei cuvinte apasă o dată sau de două ori în tot clipul; mai des, sună a telegramă. Spune-l cu voce tare în cap: unde te împiedici, schimbi.
 - Prima propoziție are cel mult 15 cuvinte și din ea un străin pricepe despre ce e. O scenă la prezent spune și ea despre ce e: „apeși frâna și pedala se duce în podea” e despre frâne. Nu pune în locul ei un rezumat.${kw ? `\n- „${kw}” e ce scrie omul în căutare: îl spui o dată, în primele 15 cuvinte, dacă acolo cade firesc. Dacă sună pus cu forța, îl lași pentru scrisul de pe ecran.` : ""}
-- Dacă îl ține pe loc un gând („las' că merge și așa”), i-l spui tu, cu vorbele lui. Apoi i-l întorci.
+- Dacă îl ține pe loc un gând („mai merge o iarnă”), i-l spui tu, cu vorbele lui, apoi i-l întorci.
 - Explicația merge din pas în pas până la ce pățește el: ce se strică, de ce, ce urmează. Dacă autorul s-a oprit la jumătate, o duci tu până la capăt, cu ce știe oricine din meserie; pagina îi arată ce ai pus în plus, ca să confirme. Un singur „poate” în tot clipul, unde chiar e nevoie.
 - Proba se vede: un obiect, un gest, două lucruri puse alături, din ce are autorul la îndemână, filmate cu telefonul. Cât o arăți, vorbele arată cu degetul („Uite.”, „Aici.”, „Ascultă.”), nu descriu.
-- Dacă autorul spune ce face, cu cât și când, un străin află toate astea din clip. Unde e găsit stă la sfârșit, cu vorbele lui. La o poveste sau o părere, ultimul rând e cel care îi rămâne în cap, nu o morală și nu un sfat.
+- Dacă autorul spune ce face, cu cât și când, un străin află toate astea din clip. Unde e găsit stă la sfârșit, cu vorbele lui. Ultimul rând e cel care îi rămâne în cap: niciodată o morală.
 - Limba, numele, cifrele și expresiile rămân ale autorului. Vorbele lui pe care le-ar ține minte un străin rămân și ele, cuvânt cu cuvânt: o imagine („geamul plânge”), o contrazicere în față („nu e iarna”), o glumă. Le muți, nu le îndulcești.${own ? `\n- ${own}` : ""}`;
 };
 function variantsPrompt(ctx) {
@@ -126,8 +138,8 @@ CELE TREI PORNESC DIN LOCURI DIFERITE
 3. Din ce crede el greșit sau dintr-o întrebare despre el la care își dă seama că nu știe răspunsul.
 Fiecare se ține până la capăt de locul din care pornește. Dacă muți prima propoziție de la una la alta și merge la fel, ai scris de trei ori același clip.
 
-CUM SUNĂ UNUL CARE LOVEȘTE (al altui om, un coșar; iei forța, nu cuvintele și nici tiparul):
-„Aprinzi focul și fumul îți vine în casă. Deschizi geamul și zici că trage vântul. Nu trage vântul. Uite. Atât a mai rămas din hornul tău: cât pumnul. Pe aici trebuie să iasă tot fumul. Când nu mai încape, se întoarce la tine în dormitor. Fumul măcar îl vezi. Ce vine cu el, nu. Ia o oglindă și ține-o sub horn. Vezi cerul? Dormi liniștit. Nu-l vezi? Azi nu mai faci focul, iar mâine sunt la tine.”
+CUM SUNĂ UNUL CARE LOVEȘTE (al altui om; iei forța, nu cuvintele și nici tiparul):
+${CLIP_SOUND[ctx.kind] || CLIP_SOUND.educativ}
 
 Răspunde DOAR cu JSON: {"om":"…","tare":"…","autor":{"cadru":"…","proba":"…"},"variante":[{"ideea":"…","lovituri":["…"],"cadru":"…","proba":"…",${long ? `"inceput":"…","pana_la":4,"sfarsit":"…","de_la":${ctx.chk.n - 1}` : '"text":"…"'}}],"scos":["…"]}
 - "om": cui îi vorbește clipul, ce vrea deja omul ăsta și ce îl ține pe loc; cel mult 35 de cuvinte.
@@ -170,23 +182,47 @@ const clipSaid = (o) => {
     (at) => (!at ? "cea aleasă" : at === "a ta" ? "textul autorului" : `varianta „${at}”`),
   );
 };
+/* de la ce pornește varianta de filmat: cea aleasă, cu imaginile ei */
+function clipPicked(ctx, R) {
+  const x = R.base,
+    look = x || R.own || {},
+    n = ctx.chk.n;
+  return [
+    x
+      ? "CEA ALEASĂ"
+      : "CEA ALEASĂ e chiar textul autorului: a bătut trei variante scrise ca să-l bată. Îl lași cum e, în ordinea lui, cu primul și cu ultimul rând ale lui. Schimbi doar ce e la DE REPARAT și, dacă e cazul, locul moale; un rând furat intră doar în locul unuia mai slab. Nu-i adaugi explicații și nu-l lungești: dacă nu e nimic de reparat, îl întorci cuvânt cu cuvânt.",
+    `SE VEDE ÎN PRIMUL CADRU: ${clipSafe(look.cadru) || "cineva vorbește la cameră"}`,
+    `SE ARATĂ PE PARCURS: ${clipSafe(look.proba) || "nimic"}`,
+    ...(!x
+      ? []
+      : x.t
+        ? [`SE AUDE: ${clipSafe(x.t)}`]
+        : [
+            `SE AUDE LA ÎNCEPUT, în locul propozițiilor 1–${x.upto} ale autorului: ${clipSafe(x.a)}`,
+            `SE AUDE LA SFÂRȘIT, în locul propozițiilor ${x.from}–${n}: ${clipSafe(x.z)}`,
+            `Mijlocul îl iei din textul autorului, propozițiile ${x.upto + 1}–${x.from - 1}: îl strângi și îl legi de margini.`,
+          ]),
+  ].join("\n");
+}
+/* Cea aleasă poate lua proba de la alta: la clipul de probă despre prize, firul care joacă în fața camerei a bătut explicația
+   din vorbe de 11 ori din 12. */
+function clipProofs(R) {
+  const L = R.base ? (R.alts || []).filter((x) => x.proba) : [];
+  return L.length
+    ? `CE SE ARATĂ ÎN CELELALTE, cu tot cu vorbele de lângă. Dacă aici explicația e doar din vorbe, iei una:\n${L.map((x) => `- ${clipSafe(x.proba)} Se aude: ${clipSafe(x.t || x.a)}`).join("\n")}\n`
+    : "";
+}
 function rewritePrompt(ctx, R = {}) {
   const found = clipFound(ctx, "nimic; caută doar ce sună vag sau lung"),
     n = ctx.chk.total,
-    max = clipMax(n),
-    x = R.base,
-    look = x || R.own || {},
-    picked = `CEA ALEASĂ${x ? "" : " e chiar textul autorului: a bătut trei variante scrise ca să-l bată. Îl lași cum e, în ordinea lui, cu primul și cu ultimul rând ale lui. Schimbi doar ce e la DE REPARAT și, dacă e cazul, locul moale; un rând furat intră doar în locul unuia mai slab."}
-SE VEDE ÎN PRIMUL CADRU: ${clipSafe(look.cadru) || "cineva vorbește la cameră"}
-SE ARATĂ PE PARCURS: ${clipSafe(look.proba) || "nimic"}
-${!x ? "" : x.t ? `SE AUDE: ${clipSafe(x.t)}` : `SE AUDE LA ÎNCEPUT, în locul propozițiilor 1–${x.upto} ale autorului: ${clipSafe(x.a)}\nSE AUDE LA SFÂRȘIT, în locul propozițiilor ${x.from}–${ctx.chk.n}: ${clipSafe(x.z)}\nMijlocul îl iei din textul autorului, propozițiile ${x.upto + 1}–${x.from - 1}: îl strângi și îl legi de margini.`}`;
+    max = clipMax(n);
   return `Faci varianta de filmat a unui clip scurt, vertical, pe care autorul îl spune cu vocea lui. Un om care derula și nu știa care e a cui a ales între textul autorului și alte trei variante. Pornești de la cea aleasă și o faci și mai tare; nu o cumințești.
 ${CLIP_DATA}
 ${clipBlock(ctx)}
 
-${picked}
+${clipPicked(ctx, R)}
 
-${R.omul ? `CE A ZIS CEL CARE A ALES:\n${clipSafe(clipSaid(R.omul))}\n` : ""}
+${R.omul ? `CE A ZIS CEL CARE A ALES:\n${clipSafe(clipSaid(R.omul))}\n` : ""}${clipProofs(R)}
 CUM LUCREZI
 - Ce l-a oprit și ce l-a făcut să vrea rămân cuvânt cu cuvânt.
 - Niciun rând bun nu se pierde: dacă scoți unul din cea aleasă, în locul lui vine ceva mai tare. Mai scurt nu înseamnă mai bun.${R.strong ? `\n- Rândul cel mai tare al autorului rămâne, măcar cu faptul din el: „${clipSafe(R.strong)}” Dacă omul nu-l crede, îi pui alături motivul; nu îl scoți.` : ""}
@@ -356,6 +392,17 @@ function readFinal(v, ctx, R) {
     cap: readCap(v.cap),
   };
 }
+/* ce se arată până vine varianta de filmat */
+const clipUntil = (ctx, R) => ({
+  items: clipItems(ctx, R.base),
+  idea: R.base?.idea || "",
+  hits: R.base?.hits || [],
+  vazut: clipFrames(R.base || R.own),
+  changes: [],
+  changed: [],
+  miss: [],
+  cap: [],
+});
 const clipFrames = (x) =>
   [x?.cadru && { la: "început", ce: x.cadru }, x?.proba && { la: "mijloc", ce: x.proba }].filter(
     Boolean,
@@ -439,6 +486,55 @@ const CLIP_DUE = {
   omul: "alegerea și varianta de filmat",
   final: "varianta de filmat",
 };
+/* 1. cele trei variante; cele care aduc ceva nou ies aici */
+async function askVariants(ctx, ask) {
+  const v = await ask(variantsPrompt(ctx), "Claude scrie trei variante"),
+    got = (Array.isArray(v?.variante) ? v.variante : [])
+      .map((x) => readVariant(x, ctx))
+      .filter(Boolean)
+      .slice(0, 3),
+    strong = cut(txtOf(v?.tare) || "", 300);
+  if (!got.length) throw { message: "n-a venit nicio variantă" };
+  return {
+    om: cut(txtOf(v.om) || "", 320),
+    own: clipLook(v.autor),
+    strong: strong && flatR(ctx.chk.sents.join(" ")).includes(flatR(strong)) ? strong : "",
+    gone: clipList(v.scos, 5, 200),
+    out: got.flatMap((x) => (x.no ? [x.no.join("; ")] : [])),
+    alts: got.filter((x) => !x.no),
+    due: "omul",
+  };
+}
+/* 2. alegerea oarbă, între textul autorului și variantele curate */
+async function askOmul(ctx, R, ask) {
+  const pool = [R.base, ...R.alts].filter(Boolean),
+    L = amesteca([clipOwn(ctx, R.own), ...pool]).map(({ lit, at, x }) => ({
+      lit,
+      at,
+      t: clipShow(x),
+    })),
+    o = readOmul(
+      await ask(clipOmul(ctx, R.om, L), "un om închipuit alege, fără să știe care e a ta"),
+      L,
+    );
+  if (!o) throw { message: "n-a ales nimic" };
+  const base = o.win ? pool[o.win - 1] : null;
+  return {
+    omul: clipPick(o, pool, L.length),
+    base,
+    alts: pool.filter((x) => x !== base),
+    due: "final",
+  };
+}
+/* 3. varianta de filmat, din cea aleasă */
+async function askFinal(ctx, R, ask) {
+  if (ctx.rl) throw { code: ctx.rl };
+  const v = await ask(rewritePrompt(ctx, R), "Claude face varianta de filmat"),
+    done = readFinal(v, ctx, R);
+  if (!done) throw { message: "n-a venit niciun text" };
+  if (v.__cut) throw { message: "răspunsul a venit tăiat la mijloc" };
+  return { ...done, due: "" };
+}
 /* rest: păstrează variantele venite și cere doar ce a lipsit */
 async function stepRewrite(ctx, rest = false) {
   const A = ctx.A;
@@ -447,90 +543,36 @@ async function stepRewrite(ctx, rest = false) {
     return;
   }
   if (rlStop(ctx, "rewrite")) return;
-  const say = (m) => ctx.st("rewrite", "run", m),
-    ask = (prompt, m) => {
-      say(`${m}…`);
-      return askJSON(prompt, {
-        modelTier: "default",
-        onText: ({ text }) => setLive(ctx, "rewrite", `${m}… (${text.length} caractere)`),
-      });
-    };
-  let R = rest && CLIP_DUE[A.rewrite?.due] ? { ...A.rewrite } : null,
-    why = "";
+  const ask = (prompt, m) => {
+    ctx.st("rewrite", "run", `${m}…`);
+    return askJSON(prompt, {
+      modelTier: "default",
+      onText: ({ text }) => setLive(ctx, "rewrite", `${m}… (${text.length} caractere)`),
+    });
+  };
   try {
-    if (!R) {
-      const v = await ask(variantsPrompt(ctx), "Claude scrie trei variante"),
-        got = (Array.isArray(v?.variante) ? v.variante : [])
-          .map((x) => readVariant(x, ctx))
-          .filter(Boolean)
-          .slice(0, 3),
-        clean = got.filter((x) => !x.no);
-      if (!got.length) throw { message: "n-a venit nicio variantă" };
-      const strong = cut(txtOf(v.tare) || "", 300);
-      R = {
-        om: cut(txtOf(v.om) || "", 320),
-        own: clipLook(v.autor),
-        strong: strong && flatR(ctx.chk.sents.join(" ")).includes(flatR(strong)) ? strong : "",
-        gone: clipList(v.scos, 5, 200),
-        out: got.flatMap((x) => (x.no ? [x.no.join("; ")] : [])),
-        alts: clean,
-        due: "omul",
-      };
-    }
-    /* alegerea oarbă; fără nicio variantă curată se lucrează direct pe textul autorului */
-    if (R.due === "omul" && !(R.base || R.alts.length)) R.due = "final";
-    if (R.due === "omul") {
-      const pool = [...(R.base ? [R.base] : []), ...R.alts];
-      try {
-        const L = amesteca([clipOwn(ctx, R.own), ...pool]).map(({ lit, at, x }) => ({
-            lit,
-            at,
-            t: clipShow(x),
-          })),
-          o = readOmul(
-            await ask(clipOmul(ctx, R.om, L), "un om închipuit alege, fără să știe care e a ta"),
-            L,
-          );
-        if (!o) throw { message: "n-a ales nimic" };
-        R.omul = clipPick(o, pool, L.length);
-        R.base = o.win ? pool[o.win - 1] : null;
-        R.alts = pool.filter((x) => x !== R.base);
-        R.due = "final";
-      } catch (err) {
-        rlMark(ctx, err);
-        why = errMsg(err);
-        R.base = pool[0];
-        R.alts = pool.slice(1);
-      }
-    }
-    if (R.due === "final")
-      try {
-        if (ctx.rl) throw { code: ctx.rl };
-        const v = await ask(rewritePrompt(ctx, R), "Claude face varianta de filmat"),
-          done = readFinal(v, ctx, R);
-        if (!done) throw { message: "n-a venit niciun text" };
-        if (v.__cut) throw { message: "răspunsul a venit tăiat la mijloc" };
-        Object.assign(R, done);
-        delete R.due;
-      } catch (err) {
-        rlMark(ctx, err);
-        why = errMsg(err);
-      }
+    const R = rest && CLIP_DUE[A.rewrite?.due] ? { ...A.rewrite } : await askVariants(ctx, ask);
+    let why = "";
+    /* fără nicio variantă curată se lucrează direct pe textul autorului */
+    if (R.due === "omul" && !R.base && !R.alts.length) R.due = "final";
+    for (const [due, step] of [
+      ["omul", askOmul],
+      ["final", askFinal],
+    ])
+      if (R.due === due && !why)
+        try {
+          Object.assign(R, await step(ctx, R, ask));
+        } catch (err) {
+          rlMark(ctx, err);
+          why = errMsg(err);
+        }
     if (R.due) {
       /* rămâne ce e bun: varianta aleasă, prima curată sau, dacă a câștigat, textul autorului */
+      if (R.due === "omul" && !R.base) [R.base, ...R.alts] = R.alts;
       if (!R.base && !R.omul) throw { message: why };
-      Object.assign(R, {
-        items: clipItems(ctx, R.base),
-        idea: R.base?.idea || "",
-        hits: R.base?.hits || [],
-        vazut: clipFrames(R.base || R.own),
-        changes: [],
-        changed: [],
-        miss: [],
-        cap: [],
-      });
-    }
-    say("alt Claude citește varianta nouă…");
+      Object.assign(R, clipUntil(ctx, R));
+    } else delete R.due;
+    ctx.st("rewrite", "run", "alt Claude citește varianta nouă…");
     Object.assign(R, await clipMeasure(ctx, R.items), { at: new Date().toISOString() });
     A.rewrite = R;
     const n = R.items.length,
