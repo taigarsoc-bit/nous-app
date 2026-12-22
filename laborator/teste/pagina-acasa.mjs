@@ -1091,25 +1091,42 @@ export function homeCases({ check, open, done, film, laws }) {
     assert.equal(Object.values((await base(again)).ads)[0].images.length, 1);
     await done(again);
   });
-  check("acasă: un document stricat încurcă doar părțile vechi, nu și căsuța", async () => {
-    // E ultima analiză, deci „Pas cu pas” se împiedică de ea la fiecare veste din bază.
-    const bad = {
-      slug: "vechi",
-      format: "film",
-      title: "Vechi",
-      analysis: { atISO: "2027-01-01T00:00:00Z", rules: {} },
-    };
+  check("acasă: un document stricat nu oprește nici căsuța, nici istoricul", async () => {
+    // Ultima analiză e cea stricată, deci pagina se lovește de ea la fiecare veste din bază.
+    const at = "2027-01-01T00:00:00Z";
     const tab = await open("?ms=5#", true, {
-      db: { clips: { bun: clipDoc() }, films: { vechi: bad } },
+      db: {
+        clips: {
+          bun: clipDoc(),
+          vechi: {
+            slug: "vechi",
+            name: "Clip vechi",
+            source: "app",
+            analysis: { rules: "nu e o listă", advice: { a: 1 }, rewrite: { items: [{ s: "a" }] } },
+          },
+        },
+        films: {
+          film: {
+            slug: "film",
+            format: "film",
+            title: "Film vechi",
+            analysis: { atISO: at, rules: {} },
+          },
+        },
+      },
     });
     assert.match(
       await tab.innerText("#hPassed"),
-      /neterminat\s+Vechi[^]*de reparat\s+Frunza toamna/,
+      /neterminat\s+Film vechi[^]*de reparat\s+Frunza toamna/,
     );
     await say(tab, ASK);
     assert.match(await last(tab).innerText(), /Pleacă mai ales/);
-    // Greșeala rămâne a părților vechi; pagina deschisă în fiecare zi merge.
-    assert.ok(tab.errors.splice(0).length);
+    await tab.click("#tabs a[href='#istoric']");
+    assert.match(await tab.innerText("#v-istoric"), /Pe larg[^]*Film vechi[^]*Clip vechi/);
+    const row = tab.locator("#histPassed [data-h-pass]", { hasText: "Clip vechi" });
+    await row.locator("summary").click();
+    await row.locator("[data-open]").click();
+    assert.match(await tab.innerText("#resCard"), /Clip vechi/);
     await done(tab);
   });
   check("acasă: aceeași discuție deschisă pe două ecrane nu pierde niciun mesaj", async () => {
