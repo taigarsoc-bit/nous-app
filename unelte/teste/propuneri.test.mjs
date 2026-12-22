@@ -98,6 +98,22 @@ describe("propunerile", () => {
     assert.deepEqual(asteapta(), []);
   });
 
+  it("dacă o propunere nu trece verificarea, spune cum o repari și cum renunți", async () => {
+    const { om, asteapta } = lume();
+    const [ana, dan] = [om("ana"), om("dan")];
+    ana.incepe("clipuri");
+    dan.incepe("reclame");
+    dan.scrie("REGULI-COMUNE.md", "Alte reguli.\n");
+    await dan.termina("Reguli mai clare.");
+    const r = await ana.termina("", { accept: asteapta()[0], verifica: async () => false });
+    assert.equal(r.cum, "pica");
+    const [, inapoi] = /git (reset --keep [0-9a-f]{12})/.exec(r.spus);
+    git(ana.dir, inapoi.split(" "));
+    assert.equal(ana.citeste("REGULI-COMUNE.md"), "Reguli.\n");
+    assert.equal((await ana.termina("")).cum, "nimic");
+    assert.equal(asteapta().length, 1);
+  });
+
   it("o propunere retrasă dispare de la celălalt, dar nu se pierde", async () => {
     const { om, asteapta } = lume();
     const [ana, dan] = [om("ana"), om("dan")];

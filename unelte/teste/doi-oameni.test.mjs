@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, it } from "node:test";
 import { aminteste, neurcate } from "../aminteste.mjs";
-import { exista, git, nesalvate, ramuraDeAcum } from "../git.mjs";
+import { exista, git, nesalvate, ramuraDeAcum, setare } from "../git.mjs";
 import { citeste } from "../invatat.mjs";
 import { lume } from "./lume.mjs";
 
@@ -212,6 +212,23 @@ describe("doi oameni pe același repo", () => {
     assert.equal((await dan.termina()).cum, "in-main");
     assert.equal(git(dan.dir, ["ls-files", "lucru"]).out, "");
     assert.ok(inMain("src/dan.txt").ok);
+  });
+
+  it("munca făcută direct pe main sau între ramuri ajunge pe o ramură a ei", async () => {
+    const { om, inMain } = lume();
+    const dan = om("dan");
+    setare(dan.dir, "nous.segment", "reclame");
+    dan.scrie("src/unu.txt", "pe main\n");
+    git(dan.dir, ["add", "src/unu.txt"]);
+    git(dan.dir, ["commit", "--quiet", "--message", "Făcut de mână, pe main."]);
+    assert.equal((await dan.termina("")).cum, "in-main");
+    assert.equal(ramuraDeAcum(dan.dir), "lucru/reclame");
+    git(dan.dir, ["switch", "--quiet", "--detach"]);
+    dan.scrie("src/doi.txt", "între ramuri\n");
+    dan.scrie("REGULI-COMUNE.md", "Alte reguli.\n");
+    assert.equal((await dan.termina()).cum, "in-main-si-propunere");
+    assert.match(ramuraDeAcum(dan.dir), /^lucru\/reclame-\d{14}$/);
+    assert.ok(inMain("src/unu.txt").ok && inMain("src/doi.txt").ok);
   });
 
   it("numele cu diacritice și spații se văd întregi", async () => {

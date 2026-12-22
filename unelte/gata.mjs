@@ -50,8 +50,15 @@ export const deCerut = (nume, segment, config) =>
       ([, cui]) => cui === "amandoi" || (config.segmente[cui] && !acelasiOm(cui, segment, config)),
     );
 
+// Munca stă mereu pe o ramură a ei, nu pe main și nici între ramuri.
+function peRamura({ dir, segment }) {
+  if (!["main", ""].includes(ramuraDeAcum(dir))) return;
+  const lucru = `lucru/${segment}`;
+  git(dir, ["switch", "--quiet", "--create", exista(dir, lucru) ? `${lucru}-${moment()}` : lucru]);
+}
+
 // Pasul 1: ce e nesalvat devine un commit pe ramura de lucru. Întoarce false dacă trebuie oprit totul.
-function salvarea({ dir, segment, config, mesaj, spune }, proba) {
+function salvarea({ dir, config, mesaj, spune }, proba) {
   const murdare = nesalvate(dir);
   if (!murdare.length) return true;
   const secrete = murdare.filter((name) => SECRETE.test(name));
@@ -81,15 +88,6 @@ function salvarea({ dir, segment, config, mesaj, spune }, proba) {
       'Git nu știe cine salvează. O singură dată: git config user.name "numele tău" și git config user.email "adresa ta". Adresa se vede în istoricul public; GitHub îți dă una ascunsă la Settings, Emails.',
     );
     return false;
-  }
-  if (["main", ""].includes(ramuraDeAcum(dir))) {
-    const lucru = `lucru/${segment}`;
-    git(dir, [
-      "switch",
-      "--quiet",
-      "--create",
-      exista(dir, lucru) ? `${lucru}-${moment()}` : lucru,
-    ]);
   }
   salveaza(dir, murdare, mesaj);
   spune(`Salvat: ${fisiere(murdare.length)}.`);
@@ -145,7 +143,7 @@ function mesajul(dir, mesaj) {
   const vechi = git(dir, ["log", "--no-merges", "--format=%s", "origin/main..HEAD"])
     .out.split("\n")
     .filter(Boolean);
-  const titlu = mesaj.trim() || vechi[0];
+  const titlu = mesaj.trim() || vechi[0] || "Lucru.";
   const restul = vechi.filter((line) => line !== titlu).slice(0, 20);
   return restul.length ? `${titlu}\n\n${restul.map((line) => `- ${line}`).join("\n")}` : titlu;
 }
@@ -241,10 +239,12 @@ export async function gata({
   }
   const sesiune = { dir, segment, config, mesaj, verifica, refa, spune };
   if (retrag) return retragerea(sesiune, retrag);
+  if (!proba) peRamura(sesiune);
   if (!salvarea(sesiune, proba)) return "oprit";
   if (proba) return arataCeArUrca(sesiune);
 
   let acceptata = null;
+  const inainte = git(dir, ["rev-parse", "HEAD"]).out;
   if (accept) {
     acceptata = deAcceptat(sesiune, accept);
     if (!acceptata) return "oprit";
@@ -278,7 +278,9 @@ export async function gata({
       return "oprit";
     }
     if (!(await verifica())) {
-      spune("Nu urc nimic până nu se leagă totul. Munca ta e salvată pe ramură.");
+      spune(
+        `Nu urc nimic până nu se leagă totul. Munca ta e salvată pe ramură.${acceptata ? ` Repară și rulează din nou aceeași comandă; dacă renunți la propunere: git reset --keep ${inainte.slice(0, 12)}` : ""}`,
+      );
       return "pica";
     }
     const cerut = deCerut(
