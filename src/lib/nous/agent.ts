@@ -1868,7 +1868,7 @@ function readText(raw: string, previous = ""): { reply: string; speech: string; 
   if (study) return studyReply(study);
   if (healthPromise(fold(text), isQuestion(text)))
     return {
-      reply: `Nu ai voie. Un aliment sau un supliment nu se laudă că previne, tratează sau vindecă o boală: Regulamentul (UE) 1169/2011, art. 7, și Regulamentul (CE) 1924/2006, art. 10 și 12. La orice alt produs, să spui fals că vindecă e interzis de Legea 363/2007, anexa 1, punctul 17. Meta și TikTok resping și ele astfel de reclame.\n\nScrie ce este produsul, ce conține și cum se folosește. O promisiune de vindecare face rău unui om bolnav.\n\n${filterNote}`,
+      reply: `Nu ai voie. Un aliment sau un supliment nu se laudă că previne, tratează sau vindecă o boală: Regulamentul (UE) 1169/2011, art. 7, și Regulamentul (CE) 1924/2006, art. 10 și 12. La orice alt produs, să spui fals că vindecă e interzis de Legea 363/2007, anexa 1, practici înșelătoare, punctul 17. Meta și TikTok resping și ele astfel de reclame.\n\nScrie ce este produsul, ce conține și cum se folosește. O promisiune de vindecare face rău unui om bolnav.\n\n${filterNote}`,
       speech: "",
       task: text,
       findings: [],

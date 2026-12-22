@@ -316,6 +316,6 @@ NESIGUR. Janakiraman și Compeau & Grewal nu dau mărimea efectului în rezumat.
 
 CITATE. Citatele din câmpul «says» au fost comparate cu textul sursei, cu un script. Excepție: citatul din cauza C-330/23 l-am înlocuit la final cu cuvintele din dispozitivul hotărârii, citit direct, după ce am văzut că prima variantă era din orientările Comisiei citate de Curte.
 
-LEGE. Am citit doar textele UE, în română, de la Oficiul pentru Publicații: Directivele 98/6, 2005/29, 2011/83, 2023/2225 și cauza C-330/23. Versiunile consolidate au scop informativ. Transpunerea în legea română e verificată doar la rate și credite (OUG 50/2010 și OUG 52/2016, copii neoficiale); la rest, mai ales la butonul de retragere (din 19 iunie 2026), o face cercetătorul juridic.
+LEGE. Am citit doar textele UE, în română, de la Oficiul pentru Publicații: Directivele 98/6, 2005/29, 2011/83, 2023/2225 și cauza C-330/23. Versiunile consolidate au scop informativ. Dintre legile românești, aici am citit doar ce ține de rate și credite (OUG 50/2010 și OUG 52/2016, copii neoficiale); restul, cu tot cu butonul de retragere cerut din 19 iunie 2026, e în [lege.md](lege.md).
 
 BANI. Aproape toate sumele sunt în dolari sau euro; niciun test citit nu e în lei.
