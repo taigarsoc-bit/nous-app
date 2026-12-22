@@ -1,5 +1,5 @@
 {
-  "css": ["comun/stil.css"],
+  "css": ["comun/stil.css", "acasa/stil.css"],
   "js": [
     "comun/baza.js",
     "@unelte/cifre.mjs",
@@ -27,6 +27,12 @@
     "reclame/formular.js",
     "acasa/text.js",
     "acasa/card.js",
+    "acasa/unda.js",
+    "acasa/minte.js",
+    "acasa/discutie.js",
+    "acasa/ecran.js",
+    "acasa/trecute.js",
+    "acasa/pagina.js",
     "comun/final.js"
   ]
 }

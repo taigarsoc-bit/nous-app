@@ -1,0 +1,80 @@
+/* ---------- ce a trecut prin Nous: tot, dintr-o privire ---------- */
+/* Clipurile, filmele și reclamele analizate aici, plus ce a trecut prin filtre în alte sesiuni ale omului (`treceri`). */
+S.passed = [];
+const hWords = new WeakMap();
+/* cuvântul unui document se socotește o singură dată; o bifă sau o analiză nouă aduc alt document */
+function hWordOf(d) {
+  if (!hWords.has(d)) hWords.set(d, hWord(d));
+  return hWords.get(d);
+}
+/* rândurile, cele mai noi întâi; which = ce colecții intră */
+function hRows(which) {
+  const own = ["clips", "films", "ads"]
+      .filter((c) => !which || which === c)
+      .flatMap((c) =>
+        hObjs(S[c])
+          .filter((d) => isObj(d.analysis))
+          .map((d) => ({
+            ref: `${c}/${d.slug}`,
+            nume: d.title && c === "films" ? d.title : d.name || d.slug,
+            felul: c === "ads" ? rKindLabel(d.kind) : c === "films" ? "film lung" : "clip",
+            data: String(d.analysis.atISO || d.day || ""),
+            d,
+          })),
+      ),
+    others =
+      !which || which === "treceri"
+        ? S.passed
+            .map(hPass)
+            .filter(Boolean)
+            .map((c) => ({ ...c, stare: c.stare }))
+        : [];
+  return own.concat(others).sort((a, b) => b.data.localeCompare(a.data));
+}
+function hRowHtml(r) {
+  const k = r.stare || hWordOf(r.d),
+    open = H.openPass.has(r.ref);
+  return `<details class="pass" data-h-pass="${esc(r.ref)}"${open ? " open" : ""}><summary><span class="w ${k}">${H_WORD[k]}</span><span class="nm">${esc(cut(r.nume, 90))}</span><span class="small">${esc([r.felul, hWhen(r.data)].filter(Boolean).join(" · "))}</span></summary>${open ? hPassIn(r.ref) : ""}</details>`;
+}
+function hPassIn(ref) {
+  const c = hCardOf(ref);
+  return `<div class="in2">${c ? hCardHtml(c) : "<p>Fișa nu se poate citi.</p>"}</div>`;
+}
+H.openPass = new Set();
+H.more = 20;
+function hPassed() {
+  const box = $("#hPassed");
+  if (!box) return;
+  const L = hRows(),
+    html = L.length
+      ? L.slice(0, 6).map(hRowHtml).join("")
+      : `<p class="small">Încă nimic. Tot ce treci prin filtre apare aici, cu un cuvânt în față:</p><p class="words"><span class="w bine">bine</span> <span class="w repara">de reparat</span> <span class="w stop">nu o publica așa</span></p>`;
+  hPut(box, html);
+  $("#hPassedAll").hidden = L.length <= 6;
+  if (!$("#v-istoric").hidden) hHistory();
+}
+/* aceeași listă, întreagă, la „Ce a trecut” */
+function hHistory() {
+  const box = $("#histPassed"),
+    f = $("#hFilter").value;
+  if (!box) return;
+  hPassOption();
+  const L = hRows({ all: "", film: "films", ad: "ads", treceri: "treceri" }[f] ?? "clips"),
+    show = L.slice(0, H.more);
+  box.innerHTML = show.length
+    ? `<div class="card passlist">${show.map(hRowHtml).join("")}</div>${L.length > show.length ? hBtn("data-h-more", `Arată încă ${Math.min(20, L.length - show.length)}`, "ghost") : ""}`
+    : f === "treceri"
+      ? '<div class="empty">Nimic din alte sesiuni încă.</div>'
+      : "";
+}
+/* alegerea „din alte sesiuni” apare abia când e ceva acolo */
+function hPassOption() {
+  const h = $("#hFilter"),
+    had = h.querySelector("option[value=treceri]");
+  if (S.passed.length && !had) {
+    const o = document.createElement("option");
+    o.value = "treceri";
+    o.textContent = "din alte sesiuni";
+    h.append(o);
+  } else if (!S.passed.length && had) had.remove();
+}

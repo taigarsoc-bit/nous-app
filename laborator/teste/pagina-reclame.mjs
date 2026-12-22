@@ -13,7 +13,7 @@ Calitate superioară pentru tine.
 Adaugă în coș`;
 
 // O imagine desenată pe loc, ca repo-ul să nu care poze.
-const picture = async (tab, w = 1080, h = 1080) => {
+export const picture = async (tab, w = 1080, h = 1080) => {
   const data = await tab.evaluate(
     ([width, height]) => {
       const canvas = Object.assign(document.createElement("canvas"), { width, height });
@@ -29,7 +29,7 @@ const picture = async (tab, w = 1080, h = 1080) => {
   return { name: "reclama.png", mimeType: "image/png", buffer: Buffer.from(data, "base64") };
 };
 // Contrastul dintre scris și fundalul de sub el, cum îl vede browserul.
-const contrast = (selector) => {
+export const contrast = (selector) => {
   const rgb = (color) =>
     color
       .match(/[\d.]+/g)

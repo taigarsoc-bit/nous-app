@@ -1,25 +1,17 @@
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 
-<claude-header><b>Laboratorul clipurilor</b></claude-header>
+<claude-header><h1><svg class="mark" viewBox="0 0 26 20" aria-hidden="true"><path d="M2 7v6M7.5 3v14M13 0v20M18.5 5v10M24 8v4"/></svg>Nous</h1></claude-header>
 
-<section class="band hero"><div class="in grid2">
-<div>
-<h1>Laboratorul clipurilor</h1>
-<p class="lead nx">Lipești textul și vezi pe loc ce reguli trec, ce reguli pică și de unde vine fiecare. Nimic nu se trimite și nimic nu se salvează.</p>
-<p class="lead cx">Fiecare clip, film, reclamă sau pagină de magazin trece prin reguli, prin psihologie și printr-un panel simulat, apoi e pus lângă cifrele reale. Scorurile rămân separate, fiecare cu câte clipuri îl susțin.</p>
-<p class="small cx" id="heroNote">Graficul: vizualizări din „Pentru tine” pe fiecare clip, în ordinea postării (scară logaritmică; ultima citire, deci clipurile pot avea vârste diferite). Cercurile goale așteaptă cifre.</p>
-</div>
-<svg class="chart cx" id="timeline" role="img" aria-label="Evoluția clipurilor: vizualizări din Pentru tine pe fiecare clip"></svg>
-</div></section>
-
-<nav class="band" style="padding-block:0"><div class="in tabs scroll" id="tabs">
-<a href="#analiza">Analizează</a><a href="#istoric" class="cx">Istoric</a><a href="#spectatori" class="cx">100 de spectatori</a><a href="#bucla" class="cx">Bucla</a><a href="#atlas">Atlasul Nous</a><a href="#auto" class="cx">Auto-îmbunătățire</a>
+<nav class="band nav" aria-label="Părțile paginii"><div class="in tabs scroll" id="tabs">
+<a href="#acasa">Acasă</a><a href="#istoric" class="cx">Ce a trecut</a><a href="#atlas">Ce știe</a><a href="#invatat">Ce a învățat</a><a href="#mai-multe" class="cx">Mai multe</a><a href="#analiza" class="nx">Pas cu pas</a>
 </div></nav>
 
-<main class="band" style="padding-top:8px"><div class="in">
+<main class="band main"><div class="in">
 <div id="dbState" class="honest" hidden></div>
 
-<section id="v-analiza" data-view>
+<!-- bucata: acasa/acasa.html -->
+<section id="v-analiza" data-view hidden>
+<p class="back"><a href="#acasa">Înapoi acasă</a></p>
 <div id="resultBox"></div>
 <details id="newBox" class="card" open>
 <summary>Analizează ceva nou</summary>
@@ -56,15 +48,18 @@
 </section>
 
 <section id="v-istoric" data-view hidden>
-<h2>Istoric</h2>
-<p>Toate clipurile, cu fișa, scorul, cifrele reale, ce s-a schimbat față de clipul dinainte și dacă schimbarea a ajutat. Un singur clip nu dovedește nimic: comparația cu clipul dinainte e un semn. Filmele, reclamele și produsele au lista lor.</p>
+<h2>Ce a trecut prin Nous</h2>
+<p>Tot ce a fost pus la filtru, cu ce a ieșit. La clipuri vezi și fișa, cifrele reale și ce s-a schimbat față de clipul dinainte. Un singur clip nu dovedește nimic: comparația cu cel dinainte e un semn.</p>
+<figure class="card graph" id="graph" hidden><svg class="chart" id="timeline" role="img" aria-label="Evoluția clipurilor: vizualizări din Pentru tine pe fiecare clip"></svg><figcaption class="small">Vizualizări din „Pentru tine” pe fiecare clip, în ordinea postării. Fiecare linie a graficului înseamnă de zece ori mai mult decât cea de sub ea, iar clipurile pot avea vârste diferite. Cercurile goale așteaptă cifre.</figcaption></figure>
 <div class="row"><label for="hFilter" style="margin:0">Arată</label><select id="hFilter" style="width:auto"><option value="all">toate</option><option value="app">analizate aici</option><option value="film">filme lungi</option><option value="ad">reclame și produse</option></select></div>
+<div id="histPassed"></div>
 <div id="histAds"></div>
 <div id="histFilms"></div>
 <div id="hist"><div class="empty">Se încarcă istoricul…</div></div>
 </section>
 
 <section id="v-spectatori" data-view hidden>
+<p class="back"><a href="#mai-multe">Mai multe</a></p>
 <h2>Testul pe 100 de spectatori</h2>
 <div class="honest"><b>Aceștia nu sunt oameni reali.</b> Sunt 100 de personaje inventate, un public larg din România, Republica Moldova și diaspora (vârste, locuri, felul în care derulează, ce le place), jucate de Claude. Răspunsul lor e o simulare, nu o măsurătoare. Înainte să conteze, panelul trebuie să ghicească ordinea clipurilor tale vechi la care se știu cifrele reale.</div>
 <h3>Calibrarea pe clipurile vechi</h3>
@@ -76,6 +71,7 @@
 </section>
 
 <section id="v-bucla" data-view hidden>
+<p class="back"><a href="#mai-multe">Mai multe</a></p>
 <h2>Bucla de îmbunătățire</h2>
 <p>Punctele din bucla ta și ce a aplicat fiecare clip. O singură schimbare nouă de probă pe clip, ca să știm ce a făcut efectul.</p>
 <div id="loopOut"><div class="empty">Se încarcă…</div></div>
@@ -84,14 +80,17 @@
 </section>
 
 <section id="v-atlas" data-view hidden>
-<h2>Atlasul Nous</h2>
-<p>Atlasul de psihologie făcut în Nous: legi și studii, fiecare cu mecanismul, dovada, cum se folosește cinstit și ce refuzi. <span class="cx">Laboratorul îl folosește la fiecare clip: arată ce lege lucrează în fiecare propoziție și cât de solidă e.</span> Statutul vine din studiile din atlas (ține, efect mic, contestat, mort), nu din cifrele clipurilor tale.</p>
-<div class="f2"><div><label for="aQ">Caută</label><input id="aQ" type="search" placeholder="de ex. curiozitate, frică, poveste"></div><div><label for="aD">Zona</label><select id="aD"><option value="">toate</option><option value="individ">mintea omului</option><option value="creier">creierul</option><option value="masa">mulțimea</option><option value="strategie">strategii</option><option value="protocol">studii (protocoale)</option></select></div></div>
+<div id="atlasHead"><h2>Ce știe Nous</h2>
+<p>Legi din psihologie, fiecare cu studiile ei, cum se folosește cinstit și ce refuzi. Eticheta spune cât ține: „ține” înseamnă că s-a confirmat și când alții au refăcut studiul. Vine din studii, nu din cifrele tale.</p></div>
+<div id="atlasOne"></div>
+<div class="f2" id="atlasFind"><div><label for="aQ">Caută</label><input id="aQ" type="search" placeholder="de ex. curiozitate, frică, poveste"></div><div><label for="aD">Zona</label><select id="aD"><option value="">toate</option><option value="individ">mintea omului</option><option value="creier">creierul</option><option value="masa">mulțimea</option><option value="strategie">strategii</option><option value="protocol">studii (protocoale)</option></select></div></div>
 <p class="small" id="aCount"></p>
 <div id="atlasOut"><div class="empty">Se încarcă atlasul…</div></div>
 </section>
 
+<!-- bucata: acasa/invatat.html -->
 <section id="v-auto" data-view hidden>
+<p class="back"><a href="#mai-multe">Mai multe</a></p>
 <h2>Auto-îmbunătățire</h2>
 <p>După ce vin cifrele reale ale unui clip (la 48 h și la 7 zile), aplicația pune lângă ele scorul și sfaturile pe care le-a dat. Ponderile și regulile se schimbă doar cu dovadă: fiecare schimbare are o etichetă și o dată, iar nimic din istorie nu se șterge.</p>
 <div id="autoSelf"></div>
