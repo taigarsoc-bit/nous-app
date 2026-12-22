@@ -33,6 +33,7 @@ De acum, la fiecare sesiune nouă ajunge: „Începem. Sunt pe reclame.”
 
 - „Trece reclama asta prin filtru”, apoi lipești textul, pui poza sau linkul.
 - „Uite pagina produsului. Ce oprește omul să cumpere?”
+- „Ce știm despre mărimea textului pe o reclamă? Dar despre emoție?”
 - „Fă-mi trei variante cinstite pentru reclama asta și spune-mi pe care o testăm întâi.”
 - „Am rulat două variante. A: 41 de comenzi din 2.100 de oameni. B: 25 din 2.080. Ce am învățat?”
 - „Am citit asta într-o carte, la pagina 84. Pune ideea în Nous.”

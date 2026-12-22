@@ -44,6 +44,9 @@ atlasul („refuse”). Caută întâi după ce fac: `ancorare`, `scarcitate`, `
 `fluenta-adevar`, `restorff`, `incarcare-cognitiva`, `concret`, `auto-referinta`. Spune care lucrează, care lipsește și care e folosită
 într-un fel de evitat, cu statutul ei. O lege „contestată” sau „moartă” nu e un motiv.
 
+Când omul întreabă „de ce?”, `npm run cauta -- cuvinte` găsește regula, legea și cercetarea din spate
+([cercetare/](cercetare/README.md)), cu mituri cu tot.
+
 ## 5. Răspunde-i omului
 
 Pe scurt, în ordinea asta, fără jargon:

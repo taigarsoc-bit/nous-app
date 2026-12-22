@@ -12,7 +12,8 @@ arată dovada. Regulile întregi sunt în [REGULI-COMUNE.md](../REGULI-COMUNE.md
 
 ## Cum scrii una
 
-Cel mai simplu, cu unealta. Ea arată ce știm deja despre aceeași temă și refuză ce nu se leagă:
+Caută întâi dacă nu știm deja: `npm run cauta -- pret livrare` se uită în legi, în reguli, în ce s-a învățat și în
+cercetare. Apoi scrie, cel mai simplu, cu unealta. Ea arată ce știm deja despre aceeași temă și refuză ce nu se leagă:
 
 ```sh
 npm run invata -- reclame \
