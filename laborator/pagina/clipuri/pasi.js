@@ -655,7 +655,7 @@ async function stepPsych(ctx, only) {
     ctx.st("psych", "run", `Claude trece prin legi: partea ${i + 1} din ${parts.length}…`);
     try {
       const r = await callImg(ctx, (imgs) =>
-        S.sample((ctx.film ? psyPromptF : psyPrompt)(chunk, ctx), {
+        S.sample((ctx.ad ? psyPromptR : ctx.film ? psyPromptF : psyPrompt)(chunk, ctx), {
           images: imgs,
           modelTier: "default",
           ...(S.noCache ? { cache: false } : {}),

@@ -6,7 +6,7 @@
 <div>
 <h1>Laboratorul clipurilor</h1>
 <p class="lead nx">Lipești textul și vezi pe loc ce reguli trec, ce reguli pică și de unde vine fiecare. Nimic nu se trimite și nimic nu se salvează.</p>
-<p class="lead cx">Fiecare clip sau film trece prin reguli, prin psihologie și printr-un panel simulat, apoi e pus lângă cifrele lui reale. Scorurile rămân separate, fiecare cu câte clipuri îl susțin.</p>
+<p class="lead cx">Fiecare clip, film, reclamă sau pagină de magazin trece prin reguli, prin psihologie și printr-un panel simulat, apoi e pus lângă cifrele reale. Scorurile rămân separate, fiecare cu câte clipuri îl susțin.</p>
 <p class="small cx" id="heroNote">Graficul: vizualizări din „Pentru tine” pe fiecare clip, în ordinea postării (scară logaritmică; ultima citire, deci clipurile pot avea vârste diferite). Cercurile goale așteaptă cifre.</p>
 </div>
 <svg class="chart cx" id="timeline" role="img" aria-label="Evoluția clipurilor: vizualizări din Pentru tine pe fiecare clip"></svg>
@@ -22,30 +22,34 @@
 <section id="v-analiza" data-view>
 <div id="resultBox"></div>
 <details id="newBox" class="card" open>
-<summary>Analizează un clip sau un film nou</summary>
+<summary>Analizează ceva nou</summary>
 <form id="fNew">
-<fieldset class="seg"><legend>Ce analizezi?</legend><label><input type="radio" name="fmt" id="fmtClip" value="clip" checked><span>Clip scurt, vertical</span></label><label><input type="radio" name="fmt" id="fmtFilm" value="film"><span>Film lung de YouTube</span></label></fieldset>
-<p class="small nx">Aici se numără regulile din text; dacă pui și fișierul video, se scot și cadrele lui. Restul (psihologia lege cu lege, sfaturile, textul rescris, spectatorii simulați și istoricul) are nevoie de Claude și merge doar în varianta din claude.ai.</p>
+<fieldset class="seg"><legend>Ce analizezi?</legend><label><input type="radio" name="fmt" id="fmtClip" value="clip" checked><span>Clip scurt, vertical</span></label><label><input type="radio" name="fmt" id="fmtFilm" value="film"><span>Film lung de YouTube</span></label><label><input type="radio" name="fmt" id="fmtAd" value="ad"><span>Reclamă, produs sau pagină</span></label></fieldset>
+<p class="small nx" data-fmt="clip film">Aici se numără regulile din text; dacă pui și fișierul video, se scot și cadrele lui. Restul (psihologia lege cu lege, sfaturile, textul rescris, spectatorii simulați și istoricul) are nevoie de Claude și merge doar în varianta din claude.ai.</p>
 <p class="small cx" data-fmt="clip">Merge pentru orice fel de clip vertical scurt. Încarci clipul și lipești scriptul (poți lipi textul cum e; îl împart singur în propoziții), sau pui linkul postării, apoi apeși o singură dată. Rulează tot, pe rând: cadrele din video (unul la 2–2,5 secunde, din tot clipul), regulile generale, fișa psihologică, psihologia lege cu lege (toate legile din atlasul Nous), filtrele din datele tale, sfaturile, textul îmbunătățit (rescris întreg, cu schimbările marcate), cei 100 de spectatori simulați și, prima dată, verificarea panelului pe clipurile tale vechi. Merge și doar cu textul pe care îl spui, fără video. Rezultatul apare sus, scurt; detaliile stau strânse. Cadrele se scot aici, în browser; la Claude pleacă doar câteva imagini, cu cadrele puse în grile. Pașii cu Claude folosesc limitele tale din claude.ai: cam 13 cereri pe clip, iar prima dată încă vreo 10, pentru verificarea panelului.</p>
 <p class="small cx" data-fmt="film" hidden>Merge pentru documentare, explicative, povești, vloguri sau interviuri, de la câteva minute în sus. Lipești scriptul cum e, cu titlurile capitolelor pe rânduri separate, și apeși o singură dată. Rulează tot, pe rând: regulile numărate din text, harta filmului (întrebarea care îl ține, ce rămâne deschis după fiecare capitol, ce detalii sunt puse și plătite), regulile citite de Claude, psihologia lege cu lege, faptele de verificat, sfaturile, textul îmbunătățit, titlul și coperta și cei 100 de spectatori simulați. Merge și înainte să filmezi. Folosește limitele tale din claude.ai: cam 20 de cereri la un film de 20 de minute, deci durează mai mult decât la un clip. Lasă pagina deschisă; dacă se închide, găsești filmul salvat și continui de unde a rămas.</p>
+<p class="small nx" data-fmt="ad" hidden>Aici se numără doar regulile care ies din text și din prețuri: cele de lege, de platformă și de scris clar. Imaginea, psihologia, ce promiți, varianta nouă și cumpărătorii simulați au nevoie de Claude și merg doar în varianta din claude.ai.</p>
+<p class="small cx" data-fmt="ad" hidden>Spui ce vinzi, lipești textul, pui imaginea și apeși o singură dată. Afli dacă ceva te oprește s-o publici, ce repari întâi și primești trei variante scrise doar din ce ai pus tu. Nu se publică nimic nicăieri. Textul și imaginile pleacă la Claude, din contul tău, și folosesc limitele tale: cam <b id="rCalls">12 cereri</b>. Lasă pagina deschisă; dacă se închide, continui de unde a rămas.</p>
 <div class="f2">
-<div><label for="nTitle"><span data-fmt="clip">Numele clipului</span><span data-fmt="film" hidden>Titlul filmului, cum vrei să apară pe YouTube</span></label><input id="nTitle" required placeholder="de ex. Frunza"></div>
-<div class="cx"><label for="nDay">Data postării (sau de azi, la o ciornă)</label><input id="nDay" type="date" required><label class="row" style="font-weight:500;margin-top:8px"><input type="checkbox" id="nPosted" checked style="width:24px;height:24px"> <span data-fmt="clip">E deja postat (atunci laboratorul îi așteaptă cifrele reale)</span><span data-fmt="film" hidden>E deja publicat</span></label></div>
+<div><label for="nTitle"><span data-fmt="clip">Numele clipului</span><span data-fmt="film" hidden>Titlul filmului, cum vrei să apară pe YouTube</span><span data-fmt="ad" hidden>Cum îi spui, ca s-o găsești mai târziu</span></label><input id="nTitle" required placeholder="de ex. Frunza"></div>
+<div class="cx"><label for="nDay">Data postării (sau de azi, la o ciornă)</label><input id="nDay" type="date" required><label class="row" style="font-weight:500;margin-top:8px"><input type="checkbox" id="nPosted" checked style="width:24px;height:24px"> <span data-fmt="clip">E deja postat (atunci laboratorul îi așteaptă cifrele reale)</span><span data-fmt="film" hidden>E deja publicat</span><span data-fmt="ad" hidden>E deja publicată</span></label></div>
 <div data-fmt="clip"><label for="nKind">Felul</label><select id="nKind"><option value="poveste">poveste (ce i s-a întâmplat cuiva)</option><option value="explicativ local">explicativ despre un loc anume</option><option value="explicativ judet">explicativ despre o zonă întreagă</option><option value="educativ">educativ, sfaturi, cum se face</option><option value="umor">umor, scenetă</option><option value="stire">știre, actualitate</option><option value="opinie">părere, comentariu, text vorbit</option><option value="altul">altul</option></select></div>
 <div data-fmt="film" hidden><label for="nFKind">Felul</label><select id="nFKind"><option value="documentar">documentar, istorie, investigație</option><option value="explicativ">explicativ, educativ, cum se face</option><option value="poveste">poveste adevărată, caz</option><option value="vlog">vlog, călătorie, experiență proprie</option><option value="opinie">părere, eseu, comentariu</option><option value="recenzie">recenzie, comparație, top</option><option value="interviu">interviu, podcast</option><option value="altul">altul</option></select></div>
-<div><label for="nKeyword">Cuvântul pe care l-ar căuta cineva (opțional)</label><input id="nKeyword" placeholder="de ex. impozit PFA"></div>
+<div data-fmt="clip film"><label for="nKeyword">Cuvântul pe care l-ar căuta cineva (opțional)</label><input id="nKeyword" placeholder="de ex. impozit PFA"></div>
 <fieldset class="plats" data-fmt="clip"><legend>Unde îl pui</legend><label><input type="checkbox" name="plat" value="tiktok" checked> TikTok</label><label><input type="checkbox" name="plat" value="instagram" checked> Instagram</label><label><input type="checkbox" name="plat" value="facebook" checked> Facebook</label><label><input type="checkbox" name="plat" value="youtube" checked> YouTube</label></fieldset>
-<div><label for="nVideo"><span data-fmt="clip">Clipul (video, opțional dacă pui linkul)</span><span data-fmt="film" hidden>Filmul gata (video, opțional)</span></label><input id="nVideo" type="file" accept="video/*"></div>
+<div data-fmt="clip film"><label for="nVideo"><span data-fmt="clip">Clipul (video, opțional dacă pui linkul)</span><span data-fmt="film" hidden>Filmul gata (video, opțional)</span></label><input id="nVideo" type="file" accept="video/*"></div>
 <div data-fmt="film" hidden><label for="nCover">Coperta (imagine, opțional)</label><input id="nCover" type="file" accept="image/jpeg,image/png,image/webp"></div>
 <div data-fmt="film" hidden><label for="nDur">Cât ține, dacă e gata (minute:secunde)</label><input id="nDur" placeholder="de ex. 22:30" autocomplete="off"></div>
 </div>
-<div class="cx"><label for="nLinks"><span data-fmt="clip">Linkul postării, dacă e deja postat (TikTok, Instagram, YouTube, Facebook; câte unul pe rând)</span><span data-fmt="film" hidden>Linkul de pe YouTube, dacă e publicat</span></label>
+<div class="cx" data-fmt="clip film"><label for="nLinks"><span data-fmt="clip">Linkul postării, dacă e deja postat (TikTok, Instagram, YouTube, Facebook; câte unul pe rând)</span><span data-fmt="film" hidden>Linkul de pe YouTube, dacă e publicat</span></label>
 <textarea id="nLinks" rows="2" style="min-height:0" placeholder="https://www.tiktok.com/@…/video/…"></textarea></div>
 <label class="row" id="vqRow" hidden style="margin-top:8px;font-weight:600"><input type="checkbox" id="nVidiq" style="width:24px;height:24px"> Citește clipul din link cu vidIQ (10 credite din contul tău vidIQ, la fiecare analiză)</label>
 <p class="small" id="vqNote" hidden>vidIQ se uită la clip și scrie ce se vede și ce se spune, cadru cu cadru. Dacă nu lipești scriptul, Claude îl scoate din descrierea asta, iar tu trebuie să-l verifici. Merge doar pentru TikTok, Instagram și YouTube.</p>
 <label class="row" id="webRow" hidden style="margin-top:12px;flex-wrap:nowrap"><input type="checkbox" id="nWeb" checked style="width:24px;height:24px;flex:none"><span>Caută pe internet faptele cele mai riscante din film (mai lent)</span></label>
-<label for="nScript"><span data-fmt="clip">Scriptul sau textul pe care îl spui (îl poți lipi cum e; nu e nevoie de video)</span><span data-fmt="film" hidden>Scriptul filmului, cu titlurile capitolelor pe rânduri separate</span></label>
+<!-- bucata: reclame/formular.html -->
+<label for="nScript"><span data-fmt="ad" id="rTextLab" hidden>Textul</span><span data-fmt="clip">Scriptul sau textul pe care îl spui (îl poți lipi cum e; nu e nevoie de video)</span><span data-fmt="film" hidden>Scriptul filmului, cu titlurile capitolelor pe rânduri separate</span></label>
 <textarea id="nScript"></textarea>
+<!-- bucata: reclame/formular-jos.html -->
 <div class="row" style="margin-top:12px"><button class="acc" id="bGo" type="submit">Pornește analiza</button><span class="small" id="goNote"></span></div>
 </form>
 </details>
@@ -53,8 +57,9 @@
 
 <section id="v-istoric" data-view hidden>
 <h2>Istoric</h2>
-<p>Toate clipurile, cu fișa, scorul, cifrele reale, ce s-a schimbat față de clipul dinainte și dacă schimbarea a ajutat. Un singur clip nu dovedește nimic: comparația cu clipul dinainte e un semn.</p>
-<div class="row"><label for="hFilter" style="margin:0">Arată</label><select id="hFilter" style="width:auto"><option value="all">toate</option><option value="app">analizate aici</option><option value="film">filme lungi</option></select></div>
+<p>Toate clipurile, cu fișa, scorul, cifrele reale, ce s-a schimbat față de clipul dinainte și dacă schimbarea a ajutat. Un singur clip nu dovedește nimic: comparația cu clipul dinainte e un semn. Filmele, reclamele și produsele au lista lor.</p>
+<div class="row"><label for="hFilter" style="margin:0">Arată</label><select id="hFilter" style="width:auto"><option value="all">toate</option><option value="app">analizate aici</option><option value="film">filme lungi</option><option value="ad">reclame și produse</option></select></div>
+<div id="histAds"></div>
 <div id="histFilms"></div>
 <div id="hist"><div class="empty">Se încarcă istoricul…</div></div>
 </section>

@@ -120,6 +120,8 @@ const READERS = [
   "filme/pasi.js",
   "reclame/text.js",
   "reclame/cifre.js",
+  "reclame/intrebari.js",
+  "reclame/pasi.js",
 ];
 export const fromPage = (names, files = READERS) =>
   new Function(`${files.map(piece).join("\n")}\nreturn {${names.join(",")}};`)();
@@ -140,7 +142,30 @@ export function rulesDoc() {
           `### ${id}. ${rule.name}\n\n- **Dovada:** ${rule.ev}\n- **De ce contează:** ${rule.why}\n- **De unde:** ${rule.src}\n${rule.q ? `- **Întrebarea pusă lui Claude:** ${rule.q}\n` : ""}`,
       )
       .join("\n");
-  const { G_META: clip, Y_META: film } = fromPage(["G_META", "Y_META"]);
+  const {
+    G_META: clip,
+    Y_META: film,
+    R_META: ads,
+    R_KINDS: kinds,
+  } = fromPage(["G_META", "Y_META", "R_META", "R_KINDS"]);
+  // La reclame, o regulă ține de felul materialului, are o reparație și poate opri publicarea.
+  const label = new Map(kinds);
+  const by = { numarat: "numărată de pagină", judecat: "citită de Claude", om: "confirmată de om" };
+  const adTable = Object.entries(ads)
+    .map(([id, rule]) =>
+      [
+        `### ${id}. ${rule.name}\n`,
+        `- **La:** ${rule.la.length === kinds.length ? "orice material" : rule.la.map((kind) => label.get(kind)).join("; ")}`,
+        `- **Cum se verifică:** ${by[rule.by]}${rule.stop ? "; **dacă pică, nu se publică așa**" : ""}`,
+        `- **Dovada:** ${rule.ev}`,
+        `- **Ce faci dacă pică:** ${rule.fix}`,
+        `- **De ce contează:** ${rule.why}`,
+        `- **De unde:** ${rule.src}`,
+        ...(rule.q ? [`- **Întrebarea pusă lui Claude:** ${rule.q}`] : []),
+        "",
+      ].join("\n"),
+    )
+    .join("\n");
   return `# Regulile laboratorului
 
 Fișier făcut automat din regulile paginii (\`npm run laborator\`). Nu-l schimba de mână.
@@ -153,7 +178,13 @@ Niciuna nu spune câte vizualizări iei.
 ${table(clip)}
 ## Filme lungi de YouTube
 
-${table(film)}`;
+${table(film)}
+## Reclame, produse, poze și pagini
+
+Se verifică înainte de publicare. O regulă de lege e aici ca listă de verificat, nu ca sfat juridic, iar niciuna nu spune
+cât vinzi. Ce n-a putut fi verificat nu se socotește nici trecut, nici picat.
+
+${adTable}`;
 }
 
 // Ce au învățat amândoi, pe scurt, ca filtrul din pagină să țină cont: o învățătură pe rând.

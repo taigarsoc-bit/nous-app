@@ -78,6 +78,19 @@ async function boot() {
     renderFilms();
     renderResultBox();
   });
+  /* o bază mai veche poate să nu aibă încă locul pentru reclame: atunci spun asta doar la ele, nu peste tot */
+  db.collection("ads").onSnapshot(
+    (s) => {
+      S.ads = s.docs.map((d) => ({ id: d.id, ...d.data() }));
+      S.adsErr = null;
+      renderAds();
+      renderResultBox();
+    },
+    (e) => {
+      S.adsErr = e?.message || e?.code || "baza nu răspunde";
+      renderAds();
+    },
+  );
   sub("loop", "loop", renderLoop);
   sub("tests", "tests", renderLoop);
   sub("changelog", "changelog", renderAuto);
@@ -179,6 +192,7 @@ const FARA = () => document.documentElement.dataset.fara != null;
 function setFara() {
   document.documentElement.dataset.fara = "1";
   $("#nDay").required = false;
+  if (fmtNow() === "ad") adForm();
   route();
 }
 if (!window.claude) setTimeout(setFara, 0);

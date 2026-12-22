@@ -757,3 +757,230 @@ details[open] > summary::before {
   width: 22px;
   height: 22px;
 }
+/* reclame, produse, poze și pagini */
+.low {
+  min-height: 0;
+}
+.tag.law {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: transparent;
+}
+.gate {
+  border-left: 5px solid var(--line);
+  background: var(--sf2);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 12px 0;
+}
+.gate.bad {
+  border-color: var(--bad);
+  background: var(--badbg);
+}
+.gate.ask {
+  border-color: var(--warn);
+  background: var(--warnbg);
+}
+.gate.good {
+  border-color: var(--ok);
+  background: var(--okbg);
+}
+.result .gate h3 {
+  border: 0;
+  padding: 0;
+  margin: 0 0 8px;
+  color: var(--bad);
+}
+.gate ol,
+.shots {
+  margin: 0;
+  padding-left: 1.3em;
+}
+.gate ul {
+  margin: 4px 0;
+  padding-left: 1.2em;
+}
+.gate li,
+.shots li {
+  margin: 0 0 14px;
+}
+.gate li:last-child,
+.shots li:last-child {
+  margin-bottom: 0;
+}
+.gate .small {
+  color: var(--ink2);
+}
+.tick {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-weight: 400;
+  margin: 8px 0;
+  min-height: 44px;
+  cursor: pointer;
+}
+.tick input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+}
+.tick .small {
+  display: block;
+}
+.checks {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 4px 12px 8px;
+  margin: 14px 0 0;
+}
+.checks legend {
+  font-weight: 500;
+  padding: 0 4px;
+}
+.prices {
+  align-items: end;
+}
+@media (max-width: 600px) {
+  .prices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .prices .wide {
+    grid-column: 1 / -1;
+  }
+}
+.pick {
+  position: relative;
+  margin-top: 14px;
+}
+.pick input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  opacity: 0;
+}
+.pick label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  margin: 0;
+  padding: 0 16px;
+  border: 1px solid var(--ink);
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pick input:focus-visible + label {
+  outline: 3px solid var(--acc);
+  outline-offset: 2px;
+}
+.thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 10px 0;
+}
+.thumbs:empty {
+  display: none;
+}
+.thumbs figure {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+}
+.thumbs img {
+  width: 104px;
+  height: 130px;
+  object-fit: contain;
+  background: var(--sf2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.piece {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 12px 0;
+}
+/* „Copiază” și „Verifică varianta” încap pe un rând și pe un telefon de 360 */
+.piece button {
+  padding-inline: 12px;
+}
+.newscript.ad {
+  margin: 8px 0;
+  font-size: 16px;
+}
+.newscript.ad p {
+  margin: 0 0 8px;
+  max-width: none;
+}
+.newscript.ad p:last-child {
+  margin-bottom: 0;
+}
+.newscript .ph {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.pbtn {
+  display: inline-block;
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-weight: 600;
+}
+.folds {
+  margin-top: 26px;
+}
+.fold {
+  padding: 4px 0;
+}
+.fold h4 {
+  margin: 16px 0 6px;
+}
+.chk details {
+  border: 0;
+  padding: 0;
+}
+.chk details p {
+  margin: 0 0 6px;
+}
+.fold > summary {
+  min-height: 48px;
+  font-size: 18px;
+}
+/* cifra din dreapta trece sub titlu când nu încape lângă el */
+.fold > summary .ft {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0 14px;
+}
+.fold > summary .ft > * {
+  min-width: auto;
+}
+.fold > summary .small {
+  font-weight: 500;
+}
+.fold > div {
+  padding-bottom: 14px;
+}
+.ab fieldset {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 2px 12px 12px;
+  margin: 12px 0 0;
+}
+.ab legend {
+  font-weight: 600;
+  padding: 0 4px;
+}
+.lesson {
+  margin-bottom: 14px;
+}

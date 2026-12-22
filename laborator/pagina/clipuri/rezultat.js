@@ -12,20 +12,20 @@ function latestAnalyzed() {
   return (
     S.clips
       .filter((c) => c.source === "app" && isObj(c.analysis))
-      .concat((S.films || []).filter((c) => isObj(c.analysis)))
+      .concat([...(S.films || []), ...S.ads].filter((c) => isObj(c.analysis)))
       .sort(byAt)[0] || null
   );
 }
 const picked = () =>
   S.pick
     ? (S.unsaved?.slug === S.pick ? S.unsaved : null) ||
-      (S.films || []).find((c) => c.slug === S.pick && isObj(c.analysis)) ||
+      [...(S.films || []), ...S.ads].find((c) => c.slug === S.pick && isObj(c.analysis)) ||
       S.clips.find((c) => c.slug === S.pick && isObj(c.analysis)) ||
       null
     : null;
 function renderResultBox() {
   if (S.running) return;
-  if (S.ffDirty && document.querySelector("#resultBox form.ff")) return;
+  if (S.ffDirty && document.querySelector("#resultBox form.ff, #resultBox form.abf")) return;
   if (S.oldDoc) {
     if (!document.querySelector("#resultBox [data-old-close]")) renderResult(S.oldDoc, false);
     return;
@@ -46,6 +46,7 @@ function drawResult(doc, live) {
   const box = $("#resultBox");
   if (!box) return;
   if (doc && isFilm(doc)) return renderFilmResult(doc, live);
+  if (doc ? isAd(doc) : fmtNow() === "ad") return renderAdResult(doc, live);
   if (!doc) {
     box.innerHTML = FARA()
       ? `<div class="card"><h2 style="margin-top:0">Aici apare rezultatul</h2><p class="small">După ce apeși „Pornește analiza”, vezi aici ce reguli numărate din text trec și ce reguli pică, fiecare cu explicația și sursa ei.</p></div>`
@@ -91,6 +92,7 @@ const pend = (A, k, live) => {
 };
 function secScore(doc, live) {
   if (isFilm(doc)) return secScoreF(doc, live);
+  if (isAd(doc)) return secScoreR(doc, live);
   const A = isObj(doc.analysis) ? doc.analysis : {};
   return fnum(A.rulesTotal) ? metersHtml(A, doc) : pend(A, "rules", live);
 }
@@ -457,6 +459,10 @@ $("#fNew").addEventListener("submit", async (e) => {
     submitFilm();
     return;
   }
+  if (fmtNow() === "ad") {
+    submitAd();
+    return;
+  }
   if ((S.db && !S.canEdit) || S.running) return;
   S.pick = null;
   S.flash = null;
@@ -774,9 +780,13 @@ document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-rerun]");
   if (!b || S.running || !S.canEdit || !S.db || !S.sample) return;
   const c =
-    (S.films || []).find((x) => x.slug === b.dataset.slug) ||
+    [...(S.films || []), ...S.ads].find((x) => x.slug === b.dataset.slug) ||
     S.clips.find((x) => x.slug === b.dataset.slug);
-  if (c) (isFilm(c) ? rerunFilm : rerun)(c, b.dataset.rerun === "all" ? "all" : "failed");
+  if (c)
+    (isAd(c) ? rerunAd : isFilm(c) ? rerunFilm : rerun)(
+      c,
+      b.dataset.rerun === "all" ? "all" : "failed",
+    );
 });
 async function rerun(src, mode) {
   S.running = true;
@@ -998,6 +1008,7 @@ function secSeen(doc, live) {
 
 /* ---------- psihologia, pe prima pagină ---------- */
 function secPsych(doc, live) {
+  if (isAd(doc)) return secPsychR(doc, live);
   const A = isObj(doc.analysis) ? doc.analysis : {};
   const P = isObj(A.psych) ? A.psych : null;
   if (!P) {

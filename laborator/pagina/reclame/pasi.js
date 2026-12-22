@@ -1,0 +1,977 @@
+/* ---------- reclame, produse, poze și pagini: pașii ---------- */
+const RV = "ad-1";
+const STEPS_R = [
+  ["rules", "Regulile numărate din text"],
+  ["look", "Ce se vede și regulile citite de Claude"],
+  ["psych", "Psihologia, lege cu lege"],
+  ["claims", "Ce promiți și ce trebuie dovedit"],
+  ["advice", "Ce repari întâi"],
+  ["rewrite", "Varianta nouă"],
+  ["panel", "100 de cumpărători simulați"],
+  ["save", "Salvarea"],
+];
+const STEP_NAME_R = Object.fromEntries(STEPS_R);
+const RUN_R = ["look", "psych", "claims", "advice", "rewrite", "panel"];
+const R_GROUP = 25;
+const R_PICS = 4;
+const isPhoto = (doc) => doc.kind === "poza-produs";
+/* Câte cereri face o analiză. Nota din formular ia cifra de aici, iar un test o compară cu cererile făcute de-adevăratelea.
+   Poza unui produs nu are text de rescris și de verificat, nici cumpărători simulați. */
+const adCalls = (kind) =>
+  1 + PSY_PARTS + 1 + 1 + 1 + (kind === "poza-produs" ? 0 : 1 + PERS.length / R_GROUP);
+
+/* ---------- materialul, cum îl citesc regulile ---------- */
+const adText = (doc) => String(doc.raw || doc.analysis?.look?.read || "");
+const adInput = (doc) => ({
+  kind: doc.kind,
+  what: doc.what,
+  head: doc.head,
+  text: adText(doc),
+  price: doc.price,
+  confirm: doc.confirm,
+  proof: doc.proof,
+  platforms: doc.platforms,
+});
+const adTexts = (doc) => {
+  const T = doc.analysis?.look?.texts;
+  return Array.isArray(T) ? T.filter(isObj) : undefined;
+};
+/* tot ce a spus autorul, inclusiv pe imagine: după asta se judecă ce e nou într-o variantă */
+const adSource = (doc) => ({
+  ...adInput(doc),
+  text: [adText(doc), ...(adTexts(doc) || []).map((x) => x.t)].join("\n"),
+});
+
+/* ---------- regulile ---------- */
+/* de ce n-a fost verificată o regulă */
+function adUnread(id, doc) {
+  const L = isObj(doc.analysis?.look) ? doc.analysis.look : null;
+  if (!S.sample && !L) return "o verifică Claude, în varianta din claude.ai";
+  if (R_META[id].img) {
+    if (!doc.pics) return "n-ai pus nicio imagine";
+    if (L && !L.pics) return `Claude nu s-a putut uita la imagine${L.noImg ? `: ${L.noImg}` : ""}`;
+  }
+  return "Claude n-a răspuns încă la ea";
+}
+/* verdictul lui Claude, cu dovada lui, spus ca la regulile numărate */
+function adJudged(id, doc, claims) {
+  const v = doc.analysis?.look?.verdicts?.[id];
+  if (!isObj(v)) {
+    const found =
+      id === "r27" && claims.length
+        ? `; în text apar ${claims
+            .slice(0, 3)
+            .map((c) => `„${c}”`)
+            .join(", ")}, deci pregătește dovada`
+        : "";
+    return { ok: false, un: true, detail: adUnread(id, doc) + found };
+  }
+  if (v.r === "NA") return { ok: true, na: true, detail: `nu se aplică${v.w ? `: ${v.w}` : ""}` };
+  if (v.r !== "DA" && v.r !== "NU")
+    return { ok: false, un: true, detail: v.w || "nu se poate ști din ce ai pus" };
+  if (id === "r27" && v.r === "NU" && doc.confirm?.dovezi)
+    return {
+      ok: true,
+      detail: "ai confirmat că ai dovada pentru tot ce promiți; ține-o la îndemână",
+    };
+  const from = v.q ? (v.pic ? `în imagine, ${v.q}` : `„${v.q}”`) : "";
+  return { ok: v.r === "DA", detail: [from, v.w].filter(Boolean).join(": ") };
+}
+/* Toate regulile pentru felul ăsta de material, în ordine: numărate, citite de Claude, confirmate de om.
+   Ce nu s-a verificat are un: true și nu intră la socoteală, nici ca trecut, nici ca picat. */
+function adRules(doc) {
+  const C = checkAd(adInput(doc), adTexts(doc)),
+    counted = new Map(C.res.map((r) => [r.id, r]));
+  return R_FOR(doc.kind).map((id) => {
+    const r =
+      R_META[id].by === "judecat"
+        ? adJudged(id, doc, C.claims)
+        : counted.get(id) || { ok: false, un: true, detail: adUnread(id, doc) };
+    return {
+      id,
+      ok: r.ok,
+      detail: cut(r.detail, 420),
+      ...(r.na ? { na: true } : {}),
+      ...(r.un ? { un: true } : {}),
+      ...(r.approx ? { approx: true } : {}),
+      ...(R_META[id].stop || r.stop ? { stop: true } : {}),
+    };
+  });
+}
+function putRulesR(doc) {
+  const A = doc.analysis;
+  A.rules = adRules(doc);
+  const on = A.rules.filter((r) => !r.na && !r.un);
+  A.rulesPass = on.filter((r) => r.ok).length;
+  A.rulesTotal = on.length;
+}
+/* ce confirmare ar face regula să treacă; null dacă bifa singură nu ajunge */
+const R_NEED = {
+  r20: "pret",
+  r22: "termen",
+  r23: "stoc",
+  r27: "dovezi",
+  r29: "recenzii",
+  r34: "eticheta",
+};
+function adTick(doc, id) {
+  const k = R_NEED[id];
+  if (!k || doc.confirm?.[k]) return null;
+  const next = adRules({ ...doc, confirm: { ...doc.confirm, [k]: true } }).find((r) => r.id === id);
+  return next?.ok && !next.un ? k : null;
+}
+const R_RISK = ["mare", "mediu", "mic"];
+/* promisiunile la care îi lipsește dovada; ce se vede pe loc (risc mic) nu cere hârtii */
+const adUnproven = (doc) => {
+  const L = doc.analysis?.claims?.items;
+  return (Array.isArray(L) && !doc.confirm?.dovezi ? L : [])
+    .filter((c) => isObj(c) && !c.have && c.risc !== "mic")
+    .sort((a, b) => R_RISK.indexOf(a.risc) - R_RISK.indexOf(b.risc));
+};
+/* Regulile numărate din text, la materialul de acum sau la o variantă nouă. La o pagină, varianta e doar o bucată din
+   ea, deci ce ține de toată pagina (prețul, firma, returul) nu se socotește la niciuna. */
+const R_WHOLE = ["r19", "r35", "r36"];
+/* Prețul tăiat dintr-o variantă e cel scris în ea, nu cel din formular: poate tocmai pe el l-a reparat. */
+function adPiecePrice(price, text) {
+  const P = isObj(price) ? price : {},
+    said = moneyIn(foldKeep(text)),
+    wrote = (v) => moneyNum(v) != null && said.includes(moneyNum(v));
+  if (wrote(P.old)) return P;
+  const cuts = wrote(P.min30) || R_CUT.test(foldKeep(text));
+  return { ...P, old: cuts ? P.min30 || P.old : "" };
+}
+function adScore(doc, piece) {
+  const page = R_PAGES.includes(doc.kind);
+  let o = adSource(doc);
+  if (piece) {
+    const text = [piece.body, piece.act, piece.onImage].filter(Boolean).join("\n");
+    o = {
+      ...adInput(doc),
+      head: piece.head,
+      text,
+      price: adPiecePrice(doc.price, `${piece.head}\n${text}`),
+    };
+  }
+  const on = checkAd(o).res.filter(
+    (r) => !r.na && !r.un && r.id !== "r34" && !(page && R_WHOLE.includes(r.id)),
+  );
+  return {
+    pass: on.filter((r) => r.ok).length,
+    total: on.length,
+    left: on
+      .filter((r) => !r.ok)
+      .map((r) => ({ id: r.id, detail: cut(r.detail, 200), ...(r.stop ? { stop: true } : {}) })),
+  };
+}
+/* o bifă pusă la rezultat schimbă și variantele: poate repetau același lucru neconfirmat */
+function adRescore(doc) {
+  const R = doc.analysis?.rewrite;
+  if (!isObj(R) || R.photo) return;
+  R.before = adScore(doc);
+  for (const x of adPieces(R)) x.score = adScore(doc, x);
+}
+
+/* ---------- răspunsurile lui Claude ---------- */
+/* Obiectul JSON dintr-un răspuns cu vorbe în jur. Dacă răspunsul s-a oprit la mijloc, păstrez ce s-a închis întreg,
+   închid parantezele rămase și spun că e tăiat. */
+function adMend(text) {
+  const s = String(text || ""),
+    a = s.indexOf("{"),
+    open = [];
+  if (a < 0) return null;
+  const read = (t) => {
+    try {
+      return JSON.parse(t);
+    } catch {
+      return null;
+    }
+  };
+  let quoted = false,
+    last = null;
+  for (let i = a; i < s.length; i++) {
+    const c = s[i];
+    if (quoted) {
+      if (c === "\\") i++;
+      else if (c === '"') quoted = false;
+    } else if (c === '"') quoted = true;
+    else if (c === "{") open.push("}");
+    else if (c === "[") open.push("]");
+    else if (c === "}" || c === "]") {
+      open.pop();
+      if (!open.length) {
+        const v = read(s.slice(a, i + 1));
+        return v ? { v, cut: false } : null;
+      }
+      last = { end: i + 1, close: open.slice().reverse().join("") };
+    }
+  }
+  const v = last && read(s.slice(a, last.end) + last.close);
+  return v ? { v, cut: true } : null;
+}
+async function askAd(ctx, k, prompt, say, images) {
+  try {
+    const v = await S.sample.json(prompt, {
+      modelTier: "default",
+      ...(images ? { images } : {}),
+      ...(S.noCache ? { cache: false } : {}),
+      onText: ({ text }) => setLive(ctx, k, `${say} (${text.length} caractere)`),
+    });
+    if (!v || typeof v !== "object") throw { code: "empty_completion" };
+    return { v, cut: false };
+  } catch (err) {
+    const got = err?.code === "invalid_json" ? adMend(err.text) : null;
+    if (!got) throw err;
+    return got;
+  }
+}
+/* pasul nu pornește dacă nu există Claude, dacă s-a atins limita sau dacă poza de judecat nu poate ajunge la Claude */
+function adHold(ctx, k) {
+  if (!S.sample) {
+    ctx.st(k, "skip", "Claude nu e disponibil aici");
+    return true;
+  }
+  if (isPhoto(ctx.doc) && !ctx.pack) {
+    ctx.st(
+      k,
+      "err",
+      `n-a pornit: ${ctx.imgDropped || "poza nu e salvată"}, iar fără poză nu e ce judeca`,
+    );
+    return true;
+  }
+  return rlStop(ctx, k);
+}
+const updR = (ctx, ...ids) => {
+  if (ctx.live) for (const id of ids) if (R_SEC[id]) upd(id, R_SEC[id](ctx.doc, true));
+};
+function mkCtxR(doc, o = {}) {
+  const A = doc.analysis;
+  const ctx = {
+    ad: true,
+    doc,
+    A,
+    kind: doc.kind,
+    dur: null,
+    pack: o.pack || null,
+    imgDropped: o.noImg || "",
+    walk: "",
+    live: true,
+    evLines: [],
+  };
+  ctx.st = (k, s, m) => {
+    A.state[k] = { s, m: m || stepTxt[s] };
+    if (ctx.live) setStep(k, s, A.state[k].m);
+  };
+  ctx.sync = () => {
+    ctx.chk = checkAd(adInput(doc), adTexts(doc));
+    ctx.seen = A.look?.seen || null;
+  };
+  ctx.sync();
+  return ctx;
+}
+
+/* ---------- 1. regulile numărate ---------- */
+function stepRulesR(ctx) {
+  const { A, doc } = ctx;
+  ctx.st("rules", "run");
+  putRulesR(doc);
+  ctx.st("rules", "ok", `${A.rulesPass} din ${A.rulesTotal} trecute, din cele care se pot număra`);
+  updR(ctx, "gate", "score", "rules");
+}
+
+/* ---------- 2. ce se vede și regulile citite ---------- */
+/* citatul chiar e în material? Fără semne și diacritice; „…” poate lipi două bucăți, iar un cuvânt schimbat se iartă */
+function adFound(q, src) {
+  const f = flatR(src),
+    bits = String(q || "")
+      .split(/…|\.\.\.|\[[^\]]*\]|\s\/\s|\n/)
+      .map((x) => flatR(x).trim())
+      .filter(Boolean);
+  if (bits.join("").length < 3) return false;
+  return bits.every((b) => {
+    if (f.includes(` ${b} `)) return true;
+    const w = b.split(" "),
+      three = w.slice(2).map((_, i) => ` ${w.slice(i, i + 3).join(" ")} `);
+    return three.length > 1 && three.filter((g) => f.includes(g)).length / three.length >= 0.6;
+  });
+}
+/* Un DA sau un NU fără dovadă nu se socotește: rămâne „?”. */
+function readVerdict(id, x, src, pics) {
+  if (!isObj(x)) return null;
+  const r = String(x.r ?? "")
+      .trim()
+      .toUpperCase(),
+    w = cut(txtOf(x.de_ce) || "", 220),
+    said = String(x.citat ?? "")
+      .normalize("NFC")
+      .trim(),
+    q = cut(said.replace(/^[„"«]|[”"»]$/g, ""), 200);
+  if (r === "NA" || r === "?") return { r, w };
+  if (r !== "DA" && r !== "NU") return null;
+  if (r === "DA" && R_ABSENT.includes(id) && /^[„"«]?nimic/i.test(said)) return { r, w };
+  if (txtOf(q) && adFound(q, src)) return { r, q, w };
+  const pic = /^\W*(?:in|pe) (?:imagine|poza|fotografie|captura)[a-z]*\W*|^\W*imaginea \d\W*/.exec(
+    foldR(q),
+  );
+  if (pics && pic && q.length - pic[0].length > 4)
+    return { r, q: q.slice(pic[0].length).trim(), w, pic: true };
+  return {
+    r: "?",
+    w: txtOf(q)
+      ? "Claude a citat ceva ce nu scrie în material, deci nu-i iau verdictul în seamă"
+      : "Claude n-a arătat de unde știe, deci nu-i iau verdictul în seamă",
+  };
+}
+const adPct = (v) =>
+  fnum(
+    String(v ?? "")
+      .replace("%", "")
+      .trim(),
+  );
+const adHex = (v) => {
+  const t = String(v ?? "").trim(),
+    m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(t);
+  if (!m) return null;
+  return "#" + (m[1].length === 3 ? [...m[1]].map((c) => c + c).join("") : m[1]).toLowerCase();
+};
+/* Înălțimea literei mici, în % din lățimea imaginii, din cât ține un rând: măsurat pe 8 fonturi obișnuite, litera mică
+   are cam 1,1 din lățimea medie a unui semn, iar majuscula 1,2, cu o abatere de vreo 20%. Claude vede bine cât ține un
+   rând și prost cât de înaltă e o literă, de aceea înmulțirea o face pagina. */
+function adLetter(x) {
+  const row = [...String(x.rand || x.t || "").trim()],
+    wide = adPct(x.lat);
+  if (row.length > 1 && wide > 0 && wide <= 100) {
+    const caps = row.join("") === row.join("").toUpperCase();
+    return Math.round((wide / row.length) * (caps ? 1.2 : 1.1) * 10) / 10;
+  }
+  return adPct(x.h);
+}
+const readTexts = (list) =>
+  list
+    .filter((x) => isObj(x) && /[\p{L}\p{N}]/u.test(String(x.t || "")))
+    .slice(0, 24)
+    .map((x) => ({
+      i: Math.max(1, numIn(x.i) || 1),
+      t: cut(x.t, 200),
+      h: adLetter(x),
+      fg: adHex(x.fg),
+      bg: adHex(x.bg),
+      ...(x.main === true ? { main: true } : {}),
+    }));
+/* ce a răspuns Claude, pus peste ce era: la reluare rămân verdictele venite prima dată */
+function readLook(v, ctx, stopped) {
+  const { doc, A } = ctx,
+    pics = ctx.pack?.blobs.length || 0,
+    ask = adAsk(doc.kind, pics),
+    old = isObj(A.look) && A.look.pics === pics ? A.look : null,
+    wants = adWantsTexts(doc, pics);
+  const texts = wants ? (Array.isArray(v.texte) ? readTexts(v.texte) : old?.texts) : undefined,
+    read = adWantsRead(doc, pics)
+      ? typeof v.citit === "string"
+        ? v.citit.trim().slice(0, 30000)
+        : old?.read || ""
+      : "";
+  const src = [doc.head, doc.raw, read, ...(texts || []).map((x) => x.t)].join("\n"),
+    verdicts = { ...(old?.verdicts || {}) };
+  for (const id of ask) {
+    const x = readVerdict(id, v.reguli?.[id], src, pics);
+    if (x) verdicts[id] = x;
+  }
+  A.look = {
+    pics,
+    seen: pics ? cut(txtOf(v.vad) || old?.seen || "", 420) : null,
+    ...(pics ? { people: v.oameni === true } : {}),
+    ...(ctx.pack?.left ? { left: true } : {}),
+    ...(texts ? { texts } : {}),
+    ...(read ? { read } : {}),
+    ...(ctx.imgDropped ? { noImg: ctx.imgDropped } : {}),
+    verdicts,
+    at: new Date().toISOString(),
+  };
+  return {
+    asked: ask.length,
+    got: ask.filter((id) => verdicts[id]).length,
+    blind: ask.filter((id) => verdicts[id]?.r === "?").length,
+    whole: !stopped && (!wants || !!texts) && (!adWantsRead(doc, pics) || !!read),
+  };
+}
+async function stepLookR(ctx) {
+  if (adHold(ctx, "look")) return;
+  ctx.st(
+    "look",
+    "run",
+    ctx.pack ? "Claude se uită la imagine și citește textul…" : "Claude citește textul…",
+  );
+  try {
+    const r = await callImg(ctx, (imgs) =>
+      askAd(ctx, "look", lookPrompt(ctx), "Claude scrie ce a găsit…", imgs),
+    );
+    const n = readLook(r.v, ctx, r.cut);
+    if (!n.got) throw { message: "n-a venit niciun verdict" };
+    ctx.sync();
+    putRulesR(ctx.doc);
+    const all = n.got === n.asked && n.whole;
+    ctx.st(
+      "look",
+      all ? "ok" : "err",
+      `${n.got} din ${n.asked} ${de(n.asked)}reguli citite${n.blind ? `; la ${n.blind === 1 ? "una n-a putut arăta de unde știe, deci rămâne neverificată" : `${n.blind} n-a putut arăta de unde știe, deci rămân neverificate`}` : ""}${ctx.imgDropped ? `; fără imagini (${ctx.imgDropped})` : ""}${all ? "" : r.cut ? "; răspunsul s-a oprit la mijloc, îl poți relua" : "; restul se poate relua"}`,
+    );
+  } catch (err) {
+    rlMark(ctx, err);
+    ctx.st("look", "err", "Claude n-a citit materialul: " + errMsg(err));
+  }
+  updR(ctx, "gate", "score", "rules", "image");
+}
+
+/* ---------- 3. ce promiți ---------- */
+/* o propunere de text care aduce ceva nou nu se arată */
+const adClean = (doc, t) => (txtOf(t) && !newInAd(adSource(doc), t).any ? String(t).trim() : null);
+function readClaim(x, ctx) {
+  if (!isObj(x) || !txtOf(x.ce)) return null;
+  const p = numIn(x.p),
+    risc = foldA(x.risc).trim();
+  return {
+    ce: cut(x.ce, 200),
+    p: p >= 1 && p <= ctx.chk.sents.length ? p : null,
+    fel: cut(txtOf(x.fel) || "altceva", 40),
+    need: cut(txtOf(x.dovada_ceruta) || "o dovadă scrisă", 160),
+    risc: R_RISK.includes(risc) ? risc : "mediu",
+    have: txtOf(x.are_dovada) ? cut(x.are_dovada, 160) : null,
+    say: cut(adClean(ctx.doc, x.cum_o_spui) || "", 240) || null,
+  };
+}
+async function stepClaims(ctx) {
+  const { A, doc } = ctx;
+  if (adHold(ctx, "claims")) return;
+  ctx.st("claims", "run", "Claude caută ce promiți…");
+  try {
+    const r = await callImg(ctx, (imgs) =>
+      askAd(ctx, "claims", claimsPrompt(ctx), "Claude scrie ce promiți…", imgs),
+    );
+    const list = Array.isArray(r.v) ? r.v : r.v.afirmatii;
+    if (!Array.isArray(list)) throw { code: "invalid_json" };
+    const items = list
+      .map((x) => readClaim(x, ctx))
+      .filter(Boolean)
+      .slice(0, 14)
+      .sort((a, b) => R_RISK.indexOf(a.risc) - R_RISK.indexOf(b.risc));
+    if (list.length && !items.length) throw { code: "invalid_json" };
+    A.claims = { items, at: new Date().toISOString() };
+    const open = adUnproven(doc).length;
+    ctx.st(
+      "claims",
+      r.cut ? "err" : "ok",
+      (items.length
+        ? `${items.length === 1 ? "o promisiune" : `${items.length} ${de(items.length)}promisiuni`}, ${open === 0 ? "toate cu dovadă sau ușor de văzut" : open === 1 ? "una fără dovadă" : `${open} fără dovadă`}`
+        : "nicio promisiune care să ceară dovadă") +
+        (r.cut ? "; răspunsul s-a oprit la mijloc, îl poți relua" : ""),
+    );
+  } catch (err) {
+    rlMark(ctx, err);
+    ctx.st("claims", "err", "lista de promisiuni n-a venit: " + errMsg(err));
+  }
+  updR(ctx, "claims");
+}
+
+/* ---------- 4. ce repari întâi ---------- */
+/* eticheta dovezii și locul în ordine, după numele lucrului pe care se sprijină sfatul */
+function adEvidence(id, src) {
+  const x = src.get(id);
+  if (x?.fel === "regula") {
+    const ev = adLaw(x.r).ev;
+    if (/^(lege|regulă)/.test(ev)) return [ev, 0];
+    return ev === "studiu" ? ["studiu", 2] : [`${ev}, fără dovadă`, 3];
+  }
+  if (x?.fel === "promisiune") return ["promisiune fără dovadă", 1];
+  if (x?.fel === "lege") {
+    const st = stOf(x.e)[0];
+    return [`psihologie, ${st}: ${x.e.title}`, x.bad ? 1 : st === "ține" ? 2 : 3];
+  }
+  return id === "invatat" ? ["învățat la noi", 3] : ["practică, fără dovadă", 3];
+}
+/* aceeași formă ca sfaturile de la clipuri, plus on = numele lucrului pe care se sprijină */
+function readAdvice(list, src, ctx) {
+  const n = ctx.chk.sents.length;
+  return list
+    .filter((a) => isObj(a) && txtOf(a.what))
+    .map((a, i) => {
+      const on = String(a.dupa || "").replace(/[[\]\s]/g, ""),
+        [evidence, at] = adEvidence(on, src),
+        p = numIn(a.sentence),
+        now = p >= 1 && p <= n ? p : null;
+      return {
+        i,
+        at,
+        on: src.has(on) ? on : null,
+        what: cut(a.what, 220),
+        evidence: cut(evidence, 160),
+        sentence: now,
+        second: null,
+        original: now && txtOf(a.original) ? cut(a.original, 400) : null,
+        rewrite: cut(adClean(ctx.doc, a.rewrite) || "", 500) || null,
+        why: cut(txtOf(a.why) || "", 300),
+      };
+    })
+    .sort((a, b) => a.at - b.at || a.i - b.i)
+    .slice(0, 7)
+    .map(({ i: _i, at: _at, ...a }, k) => ({ rank: k + 1, ...a }));
+}
+async function stepAdviceR(ctx) {
+  if (adHold(ctx, "advice")) return;
+  ctx.st("advice", "run", "Claude alege ce repari întâi…");
+  try {
+    const src = adviceSources(ctx);
+    const r = await callImg(ctx, (imgs) =>
+      askAd(ctx, "advice", advicePromptR(ctx, src), "Claude scrie sfaturile…", imgs),
+    );
+    const list = Array.isArray(r.v) ? r.v : r.v.advice;
+    if (!Array.isArray(list)) throw { code: "invalid_json" };
+    const out = readAdvice(list, src, ctx);
+    if (!out.length && (list.length || r.cut)) throw { message: "n-a venit niciun sfat" };
+    ctx.A.advice = out;
+    ctx.st(
+      "advice",
+      r.cut ? "err" : "ok",
+      (out.length
+        ? out.length === 1
+          ? "un sfat"
+          : `${out.length} sfaturi`
+        : "Claude n-a găsit nimic de reparat") +
+        (r.cut ? "; răspunsul s-a oprit la mijloc, îl poți relua" : ""),
+    );
+  } catch (err) {
+    rlMark(ctx, err);
+    ctx.st("advice", "err", "sfaturile n-au venit: " + errMsg(err));
+  }
+  /* sfatul care repară ceva din „Nu o publica așa” se arată chiar acolo */
+  updR(ctx, "gate", "advice");
+}
+
+/* ---------- 5. varianta nouă ---------- */
+const adList = (v, k, size = 220) =>
+  (Array.isArray(v) ? v : [])
+    .filter(txtOf)
+    .slice(0, k)
+    .map((x) => cut(x, size));
+const adWholePiece = (x) => [x.head, x.body, x.act].filter(Boolean).join("\n");
+/* o variantă: textul, ce a adus în plus (atunci e respinsă) și cum stă la regulile numărate */
+function readPiece(x, ctx, onImage) {
+  if (!isObj(x) || !txtOf(x.text)) return null;
+  const law = String(x.lege || "")
+      .replace(/^\[?lege:/, "")
+      .replace(/\]$/, "")
+      .trim(),
+    piece = {
+      head: cut(txtOf(x.titlu) || "", 160),
+      body: String(x.text)
+        .replace(/\r\n?|\\n/g, "\n")
+        .replace(/[ \t]+/g, " ")
+        .replace(/\n{3,}/g, "\n\n")
+        .trim()
+        .slice(0, 6000),
+      act: cut(txtOf(x.cerere) || "", 160),
+      ...(txtOf(x.unghi) ? { angle: cut(x.unghi, 80) } : {}),
+      ...(txtOf(x.de_ce) ? { why: cut(x.de_ce, 240) } : {}),
+      ...(adLaws(ctx.A).some((o) => o.e.id === law) ? { law } : {}),
+      ...(onImage ? { onImage } : {}),
+    };
+  const no = adBrought(newInAd(adSource(ctx.doc), adWholePiece(piece)));
+  if (no.length) piece.no = no;
+  else piece.score = adScore(ctx.doc, piece);
+  return piece;
+}
+function readRewrite(v, ctx) {
+  const I = isObj(v.imagine) ? v.imagine : null,
+    raw = I && txtOf(I.text_pe_imagine) ? cut(I.text_pe_imagine, 120) : null,
+    onImage = adClean(ctx.doc, raw);
+  const main = readPiece(v, ctx, onImage),
+    alts = (Array.isArray(v.variante) ? v.variante : [])
+      .slice(0, 2)
+      .map((x) => readPiece(x, ctx, null))
+      .filter(Boolean);
+  if (!main && !alts.length) return null;
+  return {
+    main,
+    alts,
+    gone: adList(v.scos, 5),
+    before: adScore(ctx.doc),
+    ...(I
+      ? {
+          image: {
+            keep: adList(I.pastreaza, 3),
+            change: adList(I.schimba, 4),
+            text: onImage,
+            ...(raw && !onImage
+              ? { no: adBrought(newInAd(adSource(ctx.doc), raw)).join("; ") }
+              : {}),
+          },
+        }
+      : {}),
+    at: new Date().toISOString(),
+  };
+}
+const adPieces = (R) => [R?.main, ...(R?.alts || [])].filter((x) => isObj(x) && !x.no);
+/* A doua citire. Cifrele, clienții și laudele noi le prinde pagina; un material sau un efect inventat îl prinde doar
+   cineva care înțelege textul. Ce găsește nu se respinge: poate fi adevărat, dar numai omul știe. */
+async function adSecondLook(ctx, R) {
+  const list = adPieces(R);
+  if (!list.length) return "";
+  if (ctx.rl) return "ai atins limita de folosire a lui Claude";
+  ctx.st("rewrite", "run", "alt Claude caută ce spun variantele în plus față de tine…");
+  try {
+    const r = await askAd(ctx, "rewrite", extraPrompt(ctx, list), "Claude verifică variantele…");
+    const rows = Array.isArray(r.v) ? r.v : r.v.variante;
+    for (const x of Array.isArray(rows) ? rows : []) {
+      const piece = isObj(x) ? list[(numIn(x.i) || 0) - 1] : null;
+      if (!piece) continue;
+      const flat = flatR(adBare(adWholePiece(piece)));
+      piece.plus = (Array.isArray(x.plus) ? x.plus : [])
+        .filter((y) => isObj(y) && txtOf(y.ce) && flat.includes(flatR(y.ce)))
+        .slice(0, 6)
+        .map((y) => ({ t: cut(y.ce, 120), w: cut(txtOf(y.de_ce) || "", 160) }));
+    }
+    return list.every((x) => x.plus) ? "" : "răspunsul n-a ajuns pentru toate";
+  } catch (err) {
+    rlMark(ctx, err);
+    return errMsg(err);
+  }
+}
+async function stepPhoto(ctx) {
+  const { A } = ctx;
+  ctx.st("rewrite", "run", "Claude scrie cum refaci poza…");
+  try {
+    const r = await callImg(ctx, (imgs) =>
+      askAd(ctx, "rewrite", photoPrompt(ctx), "Claude scrie cum refaci poza…", imgs),
+    );
+    const shots = (Array.isArray(r.v.poze) ? r.v.poze : [])
+      .filter((x) => isObj(x) && txtOf(x.ce))
+      .slice(0, 4)
+      .map((x) => ({
+        what: cut(x.ce, 120),
+        how: cut(txtOf(x.cum) || "", 260),
+        why: cut(txtOf(x.de_ce) || "", 200),
+      }));
+    const change = adList(r.v.schimba, 5);
+    if (!shots.length && !change.length) throw { message: "n-a venit nimic de folosit" };
+    A.rewrite = {
+      photo: true,
+      image: { keep: adList(r.v.pastreaza, 3), change, text: null },
+      shots,
+      at: new Date().toISOString(),
+    };
+    ctx.st(
+      "rewrite",
+      r.cut ? "err" : "ok",
+      `${change.length === 1 ? "o schimbare" : `${change.length} schimbări`} la poză și ${shots.length === 1 ? "o poză" : `${shots.length} poze`} de făcut${r.cut ? "; răspunsul s-a oprit la mijloc, îl poți relua" : ""}`,
+    );
+  } catch (err) {
+    rlMark(ctx, err);
+    ctx.st("rewrite", "err", "sfaturile pentru poză n-au venit: " + errMsg(err));
+  }
+  updR(ctx, "image", "rewrite");
+}
+/* only = "check": variantele sunt bune, a lipsit doar a doua citire */
+async function stepRewriteR(ctx, only) {
+  const { A } = ctx;
+  if (adHold(ctx, "rewrite")) return;
+  if (isPhoto(ctx.doc)) return stepPhoto(ctx);
+  let stopped = false;
+  if (only !== "check" || !isObj(A.rewrite))
+    try {
+      ctx.st("rewrite", "run", "Claude scrie varianta nouă și încă două…");
+      const r = await callImg(ctx, (imgs) =>
+        askAd(ctx, "rewrite", rewritePromptR(ctx), "Claude scrie variantele…", imgs),
+      );
+      const R = readRewrite(r.v, ctx);
+      if (!R) throw { message: "n-a venit niciun text" };
+      stopped = r.cut;
+      A.rewrite = R;
+      updR(ctx, "rewrite", "image");
+    } catch (err) {
+      rlMark(ctx, err);
+      ctx.st("rewrite", "err", "varianta nouă n-a venit: " + errMsg(err));
+      updR(ctx, "rewrite", "image");
+      return;
+    }
+  const R = A.rewrite,
+    unread = await adSecondLook(ctx, R);
+  if (unread) R.unread = unread;
+  else delete R.unread;
+  const all = [R.main, ...R.alts].filter(Boolean),
+    out = all.filter((x) => x.no).length,
+    doubt = all.filter((x) => x.plus?.length).length;
+  const why = [
+    stopped ? "răspunsul s-a oprit la mijloc" : "",
+    !R.main || R.main.no
+      ? `varianta principală ${R.main ? `a fost respinsă: aducea ${R.main.no.join("; ")}` : "n-a venit"}`
+      : "",
+    !stopped && R.alts.length < 2 ? "au venit mai puține variante" : "",
+    unread ? `a doua citire n-a mers (${unread})` : "",
+  ].filter(Boolean);
+  ctx.st(
+    "rewrite",
+    why.length ? "err" : "ok",
+    `${all.length === 1 ? "o variantă" : `${all.length} variante`}${out ? `, ${out === 1 ? "una respinsă" : `${out} respinse`}` : ""}${doubt ? `, ${doubt === 1 ? "una cu lucruri" : `${doubt} cu lucruri`} de verificat de tine` : ""}${why.length ? `; ${why.join("; ")}; o poți cere din nou` : ""}`,
+  );
+  updR(ctx, "rewrite", "image");
+}
+
+/* ---------- 6. cei 100 de cumpărători simulați ---------- */
+const adYes = (v) => v === true || /^(true|da)$/i.test(String(v ?? "").trim());
+function adCrowd(list) {
+  const why = {};
+  for (const p of list) if (!p.c) why[p.m] = (why[p.m] || 0) + 1;
+  return {
+    n: list.length,
+    stop: list.filter((p) => p.s).length,
+    click: list.filter((p) => p.c).length,
+    why,
+  };
+}
+async function stepPanelR(ctx, only) {
+  const { A } = ctx;
+  if (adHold(ctx, "panel")) return;
+  const groups = Array.from({ length: Math.ceil(PERS.length / R_GROUP) }, (_, i) =>
+    PERS.slice(i * R_GROUP, (i + 1) * R_GROUP),
+  );
+  const prev = only && isObj(A.panel) && A.panel.pers === PERS_VERSION ? A.panel.personas : null,
+    all = new Map((Array.isArray(prev) ? prev : []).filter(isObj).map((p) => [p.id, p]));
+  let last = "";
+  ctx.st("panel", "run", `${all.size} din ${PERS.length}`);
+  for (const i of groups.map((_, k) => k).filter((k) => !only || only.includes(k))) {
+    try {
+      const { v } = await askAd(
+        ctx,
+        "panel",
+        panelPromptR(ctx, groups[i]),
+        `${all.size} din ${PERS.length}; Claude joacă următorii ${R_GROUP}…`,
+      );
+      for (const p of Array.isArray(v) ? v : Array.isArray(v.p) ? v.p : []) {
+        if (!isObj(p) || !groups[i].some((q) => q.id === p.id)) continue;
+        const s = adYes(p.stop),
+          c = s && adYes(p.click);
+        all.set(p.id, {
+          id: p.id,
+          s,
+          c,
+          ...(c ? {} : { m: R_WHYNOT[p.m] ? p.m : "altul" }),
+          w: cut(txtOf(p.why) || "", 90),
+        });
+      }
+    } catch (err) {
+      last = errMsg(err);
+      rlMark(ctx, err);
+      if (ctx.rl) break;
+    }
+    ctx.st("panel", "run", `${all.size} din ${PERS.length}`);
+  }
+  const missing = groups
+    .map((_, i) => i)
+    .filter((i) => groups[i].filter((p) => all.has(p.id)).length < R_GROUP * 0.8);
+  if (all.size) {
+    const list = [...all.values()];
+    A.panel = { ...adCrowd(list), pers: PERS_VERSION, personas: list, missing };
+    ctx.st(
+      "panel",
+      missing.length ? "err" : "ok",
+      `${list.length} din ${PERS.length} ${de(PERS.length)}personaje inventate: ${A.panel.stop} s-ar opri, ${A.panel.click} ar apăsa${missing.length ? `; restul n-au răspuns${last ? ` (${last})` : ""}, îi poți relua` : ""}`,
+    );
+  } else ctx.st("panel", "err", "cumpărătorii simulați n-au răspuns" + (last ? ": " + last : ""));
+  updR(ctx, "panel");
+}
+
+/* ---------- rularea, salvarea pe parcurs, ce a picat ---------- */
+/* după fiecare grup se salvează ce e gata, ca o pagină închisă să nu piardă munca */
+async function runAd(ctx) {
+  const keep = () => (ctx.keep ? ctx.keep() : null);
+  if (isPhoto(ctx.doc)) ctx.st("panel", "skip", "la o poză de produs nu simulăm cumpărători");
+  stepRulesR(ctx);
+  await keep();
+  await stepLookR(ctx);
+  await keep();
+  await Promise.all([adHold(ctx, "psych") ? 0 : stepPsych(ctx), stepClaims(ctx)]);
+  await keep();
+  await stepAdviceR(ctx);
+  await keep();
+  await stepRewriteR(ctx);
+  await keep();
+  if (!isPhoto(ctx.doc)) await stepPanelR(ctx);
+}
+/* doar ce a picat și ce depinde de el */
+async function resumeAd(ctx) {
+  const { A, doc } = ctx,
+    f = failedR(doc),
+    has = (k) => f.includes(k),
+    back = (k) => has(k) && A.state[k]?.s === "ok",
+    keep = () => (ctx.keep ? ctx.keep() : null);
+  putRulesR(doc);
+  if (has("look")) await stepLookR(ctx);
+  await keep();
+  await Promise.all([
+    has("psych") && !adHold(ctx, "psych")
+      ? stepPsych(ctx, A.psych?.failed?.length ? A.psych.failed : null)
+      : 0,
+    has("claims") ? stepClaims(ctx) : 0,
+  ]);
+  await keep();
+  const adv = has("advice") || ["look", "psych", "claims"].some(back);
+  if (adv) await stepAdviceR(ctx);
+  await keep();
+  /* dacă variantele au venit bine și a lipsit doar a doua citire, se cere numai ea */
+  const R = A.rewrite,
+    whole = R?.unread && R.main && !R.main.no && R.alts?.length === 2;
+  if (adv && A.state.advice?.s === "ok") await stepRewriteR(ctx);
+  else if (has("rewrite")) await stepRewriteR(ctx, whole ? "check" : null);
+  await keep();
+  if (has("panel")) await stepPanelR(ctx, A.panel?.missing?.length ? A.panel.missing : null);
+}
+function failedR(doc) {
+  const A = isObj(doc.analysis) ? doc.analysis : {},
+    s = isObj(A.state) ? A.state : {};
+  return RUN_R.filter(
+    (k) =>
+      s[k]?.s === "err" ||
+      (k === "psych" && A.psych?.failed?.length > 0) ||
+      (k === "panel" && A.panel?.missing?.length > 0),
+  );
+}
+/* copia salvată la jumătate: pașii nefăcuți rămân de reluat */
+const halfAd = (doc) => {
+  const d = JSON.parse(JSON.stringify(doc));
+  d.analysis.partial = true;
+  for (const k of RUN_R) {
+    const x = d.analysis.state[k];
+    if (!x || x.s === "run")
+      d.analysis.state[k] = { s: "err", m: "analiza s-a oprit înainte de pasul ăsta" };
+  }
+  delete d.analysis.state.save;
+  fitAd(d);
+  return d;
+};
+/* documentul are cel mult 256 KB: scurtez întâi explicațiile, nu textul */
+function fitAd(doc) {
+  const A = doc.analysis,
+    size = () => new Blob([JSON.stringify(doc)]).size,
+    each = (list, f) => (Array.isArray(list) ? list : []).forEach(f);
+  for (const trim of [
+    () => each(A.panel?.personas, (p) => (p.w = cut(p.w, 30))),
+    () => each(A.psych?.items, (x) => (x.cum = cut(x.cum, 60))),
+    () => A.panel && (A.panel.personas = []),
+  ]) {
+    if (size() < 240000) return true;
+    trim();
+  }
+  return size() < 250000;
+}
+
+/* ---------- imaginile, pregătite pentru Claude ---------- */
+/* O captură foarte înaltă micșorată toată n-ar mai avea litere de citit: o tai în ecrane, de sus în jos, câte încap. */
+function adSlices(w, h, room) {
+  if (h <= w * 2.6) return [[0, h]];
+  const tall = w * 2,
+    n = Math.max(1, Math.min(room, Math.ceil(h / tall)));
+  return Array.from({ length: n }, (_, i) => [i * tall, Math.min(h, (i + 1) * tall)]);
+}
+async function adShrink(bm, top, bottom, maxB) {
+  const w = bm.width,
+    h = bottom - top;
+  for (const [side, q] of [
+    [1568, 0.9],
+    [1568, 0.75],
+    [1100, 0.75],
+    [760, 0.7],
+  ]) {
+    const k = Math.min(1, side / Math.max(w, h)),
+      cv = document.createElement("canvas");
+    cv.width = Math.max(1, Math.round(w * k));
+    cv.height = Math.max(1, Math.round(h * k));
+    const cx = cv.getContext("2d");
+    /* un PNG cu fundal transparent ar ieși negru */
+    cx.fillStyle = "#fff";
+    cx.fillRect(0, 0, cv.width, cv.height);
+    cx.drawImage(bm, 0, top, w, h, 0, 0, cv.width, cv.height);
+    const b = await new Promise((r) => cv.toBlob(r, "image/jpeg", q));
+    if (b && b.size <= maxB) return b;
+  }
+  return null;
+}
+/* întoarce {blobs, frames, note} sau aruncă o eroare spusă omului */
+async function adPack(files, lim) {
+  const maxN = Math.min(R_PICS, Math.max(1, Math.floor(fnum(lim?.images?.maxCount) || R_PICS))),
+    maxB = fnum(lim?.images?.maxInputBytes) || 4e6,
+    blobs = [],
+    say = [];
+  let left = false;
+  for (const [i, f] of files.entries()) {
+    if (blobs.length >= maxN) {
+      left = true;
+      break;
+    }
+    let bm;
+    try {
+      bm = await createImageBitmap(f);
+    } catch {
+      throw new Error(
+        `Imaginea ${i + 1} nu se poate citi. Salveaz-o ca JPG sau PNG și pune-o din nou.`,
+      );
+    }
+    const room = maxN - blobs.length - Math.min(files.length - i - 1, maxN - blobs.length - 1),
+      cuts = adSlices(bm.width, bm.height, room),
+      from = blobs.length + 1;
+    for (const [a, b] of cuts) {
+      const x = await adShrink(bm, a, b, maxB);
+      if (!x) throw new Error(`Imaginea ${i + 1} e prea mare. Micșoreaz-o și pune-o din nou.`);
+      blobs.push(x);
+    }
+    const shape =
+      bm.width > bm.height * 1.2 ? "lată" : bm.height > bm.width * 1.2 ? "înaltă" : "pătrată";
+    if (cuts.length > 1) {
+      say.push(
+        `imaginile ${from}–${blobs.length}, aceeași captură lungă, tăiată în ecrane, de sus în jos`,
+      );
+      if (cuts.at(-1)[1] < bm.height) left = true;
+    } else say.push(`imaginea ${from}, ${shape} (${bm.width}×${bm.height})`);
+    bm.close?.();
+  }
+  return {
+    blobs,
+    frames: blobs.length,
+    left,
+    note: `Ai ${blobs.length === 1 ? say[0].replace("imaginea 1", "o imagine") : `${blobs.length} imagini, în ordinea în care le-a pus autorul: ${say.join("; ")}`}.${left ? " Autorul a pus mai mult decât încape aici, deci nu spui că ceva lipsește doar fiindcă nu se vede." : ""}`,
+  };
+}
+/* câte dintre imagini încap acum: limitele pot fi altele decât la prima analiză */
+function adFit(pack, lim) {
+  if (!pack || !lim?.images) return null;
+  const n = Math.max(1, Math.floor(fnum(lim.images.maxCount) || 1)),
+    max = fnum(lim.images.maxInputBytes) || 4e6,
+    blobs = pack.blobs.filter((b) => b.size <= max).slice(0, n);
+  if (blobs.length === pack.blobs.length) return pack;
+  return blobs.length
+    ? {
+        ...pack,
+        blobs,
+        frames: blobs.length,
+        left: true,
+        note: `${pack.note} Aici primești doar ${blobs.length === 1 ? "prima" : `primele ${blobs.length}`}.`,
+      }
+    : null;
+}
+/* imaginile salvate la analiza de atunci */
+async function adPackFromDoc(doc) {
+  if (S.packs?.[doc.slug]) return S.packs[doc.slug];
+  const ids = (Array.isArray(doc.images) ? doc.images : []).filter((x) => typeof x === "string");
+  if (!ids.length) return null;
+  const blobs = await Promise.all(
+    ids.map(async (id) => {
+      const r = await fetch("/_blob/" + encodeURIComponent(id));
+      if (!r.ok) throw new Error("imaginea salvată nu s-a mai găsit");
+      return r.blob();
+    }),
+  );
+  return {
+    blobs,
+    frames: blobs.length,
+    left: !!doc.analysis?.look?.left,
+    note: String(doc.imgNote || ""),
+  };
+}
