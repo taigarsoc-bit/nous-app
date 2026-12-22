@@ -12,6 +12,35 @@ const CLIP =
   "Știi de ce cade frunza? Pomul se pregătește de iarnă. Așa își păstrează apa. Tu ai văzut?";
 const EVIL = '"><img src=x onerror="window.__HACK=1"><script>window.__HACK=1</script>';
 
+// Un video de câteva clipe, făcut chiar în pagină.
+const recording = async (tab) => {
+  const data = await tab.evaluate(async () => {
+    const canvas = Object.assign(document.createElement("canvas"), { width: 180, height: 320 }),
+      pen = canvas.getContext("2d"),
+      film = new MediaRecorder(canvas.captureStream(10), { mimeType: "video/webm" }),
+      parts = [];
+    let k = 0;
+    const draw = setInterval(() => {
+      pen.fillStyle = `hsl(${(k++ * 40) % 360} 70% 50%)`;
+      pen.fillRect(0, 0, 180, 320);
+    }, 80);
+    film.ondataavailable = (e) => parts.push(e.data);
+    film.start();
+    await new Promise((ready) => setTimeout(ready, 2500));
+    const whole = new Promise((ready) => (film.onstop = ready));
+    film.stop();
+    await whole;
+    clearInterval(draw);
+    const reader = new FileReader();
+    await new Promise((ready) => {
+      reader.onload = ready;
+      reader.readAsDataURL(new Blob(parts));
+    });
+    return reader.result.split(",")[1];
+  });
+  return { name: "IMG_1.webm", mimeType: "video/webm", buffer: Buffer.from(data, "base64") };
+};
+
 export function homeCases({ check, open, done, film, laws }) {
   const quiet = async (tab) => {
     await tab.waitForTimeout(120);
@@ -593,6 +622,55 @@ export function homeCases({ check, open, done, film, laws }) {
     // Pagina unui magazin nu se poate deschide: cere textul ei.
     await say(tab, "https://magazin.example/rucsac");
     assert.match(await last(tab).innerText(), /Copiază aici textul paginii/);
+    await done(tab);
+  });
+  check("acasă: un video se judecă după imagini și după ce se spune în el", async () => {
+    const tab = await open("?ms=5#");
+    const clip = await recording(tab);
+    const put = async (file) => {
+      await tab.setInputFiles("#hFile", file);
+      await tab.waitForSelector("#hThumbs video");
+      await tab.waitForFunction(
+        () => !/Se deschide/.test(document.querySelector("#hNote").innerText),
+      );
+    };
+    await put(clip);
+    await say(tab, "");
+    assert.match(await last(tab).innerText(), /nu pot auzi clipul/);
+    // Videoul așteaptă în căsuță; „e doar muzică” nu e ce se spune în el.
+    assert.equal(await tab.locator("#hThumbs video").count(), 1);
+    await say(tab, "nu se vorbește, e doar muzică");
+    assert.match(await last(tab).innerText(), /Un clip fără vorbe nu-l pot judeca încă/);
+    assert.deepEqual(await heads(tab), []);
+    await put(clip);
+    await say(tab, CLIP);
+    assert.match(await last(tab).innerText(), /Am înțeles: clip scurt/);
+    const doc = Object.values((await base(tab)).clips)[0];
+    assert.equal(doc.analysis.state.frames.s, "ok");
+    assert.ok(doc.contactSheet);
+    // Un clip care vinde trece întâi prin legea reclamelor; la imagini se uită doar dacă apasă omul, iar fișele rămân două.
+    await put(clip);
+    await say(tab, AD);
+    assert.match(await last(tab).innerText(), /Am înțeles: reclamă filmată/);
+    assert.match(await last(tab).innerText(), /Nu o publica așa[^]*La imagini nu m-am uitat/);
+    await last(tab).locator("[data-h-also]").click();
+    await quiet(tab);
+    assert.match(
+      await last(tab).innerText(),
+      /Am înțeles: clip scurt[^]*Fișa pentru legea reclamelor, tot aici, spune: nu o publica așa/,
+    );
+    const db = await base(tab);
+    assert.deepEqual([Object.keys(db.ads).length, Object.keys(db.clips).length], [1, 2]);
+    assert.equal(await tab.locator("[data-h-also]").count(), 0);
+    // Un video pe care browserul nu-l poate deschide: o spune când îl pui și o spune fișa.
+    await put({
+      name: "IMG_2.MOV",
+      mimeType: "video/quicktime",
+      buffer: Buffer.from("nu e video"),
+    });
+    assert.match(await tab.innerText("#hNote"), /nu se poate deschide aici/);
+    await say(tab, `${CLIP} Încă o dată.`);
+    assert.match(await last(tab).innerText(), /am judecat doar textul/);
     await done(tab);
   });
   check("acasă: ce e de ținut minte se arată întâi, apoi așteaptă la „Ce a învățat”", async () => {

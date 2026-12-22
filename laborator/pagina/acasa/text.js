@@ -9,6 +9,9 @@ const hKinds = () => [
 ];
 const hHas = (k) => hKinds().some((x) => x[0] === k);
 const hLabel = (k) => (hKinds().find((x) => x[0] === k) || ["", "material"])[1];
+/* cum se spune felul într-o propoziție, unde numele din formular ar suna ciudat */
+const hSaidKind = (k) =>
+  ({ "reclama-video": "reclamă filmată", "reclama-imagine": "reclamă cu imagine" })[k] || hLabel(k);
 /* formularul care știe felul ăsta: clip, film sau ad; null la o întrebare și la ceva de ținut minte */
 const hFmt = (k) =>
   k === "clip" || k === "film" ? k : R_KINDS.some((x) => x[0] === k) ? "ad" : null;
@@ -115,6 +118,11 @@ const H_BARE =
 /* un răspuns la ce tocmai a scris Nous: „da”, „a doua”, „și la livrare?” */
 const H_REPLY =
   /^(?:da|nu|sigur|exact|corect|poate|prima|a doua|a treia|amandoua|ambele|si|dar|atunci|adica)\b/;
+/* „nu se vorbește, e doar muzică” spune ce e în clip, nu ce se aude în el; într-o singură propoziție, ca „Nu se aude nimic.
+   Apoi, un foșnet.” să rămână text de clip */
+const H_MUTE =
+  /\b(?:nu (?:se )?(?:vorbe|spune|zice|aude)\w*|nimeni nu (?:vorbe|spune|zice)\w*|fara (?:vorbe|voce|sunet|cuvinte|text)|(?:doar|numai) (?:muzica|melodie|sunet)|n are (?:voce|vorbe|sunet|text)|nicio vorba|niciun cuvant|(?:e|clip) mut)\b/;
+const hMute = (t) => words(t).length <= 14 && !/[.!?…]\s+\S/.test(t) && H_MUTE.test(simplu(t));
 /* Ce se vede din prima. `cere` = ce lipsește ca să poată fi judecat: vorbele din clip, textul paginii sau chiar materialul.
    card = s-a trecut ceva prin filtre în discuția asta; said = ultimul răspuns al lui Nous; greu = omul tocmai a spus că e în
    pericol */
@@ -127,9 +135,10 @@ function hSigns(text, { video = null, pics = 0, card = false, said = "", greu = 
     asks = one && n <= 30 && ((/\?\s*$/.test(t) && H_ASK.test(flat)) || H_TELL.test(flat));
   if (video)
     return {
-      fel: video.long ? "film" : "clip",
+      /* dacă vinde ceva, întâi vine legea reclamelor; un clip obișnuit nu trece prin ea */
+      fel: video.long ? "film" : hShop(L.rest) ? "reclama-video" : "clip",
       semn: "video",
-      ...(n < 4 || (asks && n < 20) ? { cere: "vorbe" } : {}),
+      ...(hMute(L.rest) ? { cere: "mut" } : n < 4 || (asks && n < 20) ? { cere: "vorbe" } : {}),
     };
   if (H_KEEP.test(foldA(t)) && n <= 60 && !/\?/.test(t))
     return { fel: "de-tinut-minte", semn: "vorbe" };
@@ -257,11 +266,18 @@ function hLower(t, text) {
 }
 /* numele pus de pagină când nu are altul: primele cuvinte ale textului */
 const hNameFrom = (text, fel) => {
-  const w = words(
-    hLinks(text)
-      .rest.split("\n")
-      .find((l) => words(l).length) || "",
-  ).slice(0, 5);
+  const all = words(
+      hLinks(text)
+        .rest.split("\n")
+        .find((l) => words(l).length) || "",
+    ),
+    w = all.slice(0, 5),
+    ends = (x) => /[.,:;!?…–]$/.test(x);
+  /* „Rucsac de oraș, acum la −40%!” se cheamă „Rucsac de oraș”, nu „Rucsac de oraș, acum la” */
+  if (all.length > 5 && !ends(w[4])) {
+    const at = w.findLastIndex(ends);
+    if (at > 0) w.length = at + 1;
+  }
   return hTitle(w.join(" ")) || hUp(hLabel(fel).split(/[:,]/)[0]);
 };
 const hUp = (t) => String(t ?? "").replace(/^\p{Ll}/u, (c) => c.toUpperCase());

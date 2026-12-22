@@ -161,7 +161,7 @@ function hGot(t) {
   if (!hHas(t.fel) || t.alege || t.vorba) return "";
   const said = hAsk1(t)
     ? ""
-    : `<div class="got"><span>Am înțeles: <b>${esc(hLabel(t.fel))}</b>${t.nume && hFmt(t.fel) ? `, „${esc(t.nume)}”` : ""}</span>${hBlocked() && hFmt(t.fel) ? "" : hNotBtn(t)}</div>`;
+    : `<div class="got"><span>Am înțeles: <b>${esc(hSaidKind(t.fel))}</b>${t.nume && hFmt(t.fel) ? `, „${esc(t.nume)}”` : ""}</span>${hBlocked() && hFmt(t.fel) ? "" : hNotBtn(t)}</div>`;
   return `${said}${H.asks.has(t.n) ? hKindChips(t) : ""}`;
 }
 const hStopWord = (L) => (L.wait ? "Renunță" : "Oprește");
@@ -175,7 +175,25 @@ function hProgressHtml(t) {
 function hHalted(t, doc) {
   const saved = (Array.isArray(S[hCol(doc)]) ? S[hCol(doc)] : []).some((d) => d.slug === doc.slug);
   if (!saved || !S.sample || !S.db || !S.canEdit || S.unsaved === doc) return "";
-  return `<div class="halt"><p><b>${hA(doc).partial ? "Analiza s-a oprit la jumătate." : "Analiza nu e întreagă."}</b> Ce e gata rămâne.</p>${hBtn(`data-rerun="failed" data-slug="${esc(doc.slug)}"${S.running ? " disabled" : ""}`, "Continuă analiza", "acc")}</div>`;
+  return `<div class="halt"><b>${hA(doc).partial ? "Analiza s-a oprit la jumătate." : "Analiza nu e întreagă."}</b>${hBtn(`data-rerun="failed" data-slug="${esc(doc.slug)}" aria-label="Continuă analiza"${S.running ? " disabled" : ""}`, "Continuă", "acc")}</div>`;
+}
+/* Al doilea filtru pornește doar la o apăsare, iar rezultatul lui vine ca mesaj nou: niciunul nu se pierde. */
+function hAlsoHtml(t) {
+  const say = H_ALSO[t.si];
+  if (!say) return "";
+  const other = H.talk.mesaje.findLast(
+    (m) => m !== t && m.fel === t.si && m.om.slice(0, 120) === t.om.slice(0, 120),
+  );
+  if (other) {
+    /* cine vede doar fișa asta află și ce spune cealaltă */
+    const c = other.doc && hCardOf(other.doc);
+    return c
+      ? `<p class="small">${say[2]} <span class="w ${c.stare}">${H_WORD[c.stare]}</span></p>`
+      : "";
+  }
+  /* videoul stă doar în pagină: după reîncărcare nu mai e la ce să mă uit */
+  const can = t.si !== "clip" || H.files.get(t.n)?.video;
+  return `<div class="also"><p>${say[0]}</p>${can && S.sample && !hBlocked() ? hBtn(`data-h-also="${t.n}"`, say[1]) : ""}</div>`;
 }
 function hMaterial(t) {
   const c = hCardOf(t.doc),
@@ -186,7 +204,10 @@ function hMaterial(t) {
   /* o întrebare pusă de om lângă material devine primul lucru de întrebat */
   const own =
     t.cerere && /\?\s*$/.test(t.cerere) && words(t.cerere).length > 2 ? cut(t.cerere, 90) : "";
-  return `${c.half ? hHalted(t, d) : ""}${t.nota ? `<p class="warn">${esc(t.nota)}</p>` : ""}${hCardHtml(own ? { ...c, intrebari: [own, ...c.intrebari].slice(0, 3) } : c, { chips: !!S.sample })}`;
+  /* verdictul vine primul; doar legea reclamelor neverificată stă înaintea lui, ca „nimic de reparat” să nu păcălească */
+  const also = hAlsoHtml(t),
+    first = t.si === "reclama-video";
+  return `${c.half ? hHalted(t, d) : ""}${t.nota ? `<p class="warn">${esc(t.nota)}</p>` : ""}${first ? also : ""}${hCardHtml(own ? { ...c, intrebari: [own, ...c.intrebari].slice(0, 3) } : c, { chips: !!S.sample })}${first ? "" : also}`;
 }
 /* un mesaj oprit la mijloc are totuși ceva de arătat: un răspuns început sau o analiză salvată pe jumătate */
 const hKeptWork = (t) => t.spus || (t.doc && (hDocOf(t.doc) || !S.loaded[t.doc.split("/")[0]]));
@@ -214,7 +235,7 @@ function hBody3(t) {
   if (t.local) return hLocal(t, false);
   const legi = Array.isArray(t.legi) ? t.legi : [];
   if (t.motor)
-    return `<p class="warn">${esc(t.nota)}</p><div class="ans">${hEngineHtml(t.spus)}</div>${hLawList(legi, "Legile din răspuns; apasă ca să vezi dovada:", false)}`;
+    return `<p class="warn">${esc(t.nota)}</p>${S.sample ? `<div class="row">${hBtn(`data-h-again="${t.n}"`, "Încearcă din nou", "ghost")}</div>` : ""}<div class="ans">${hEngineHtml(t.spus)}</div>${hLawList(legi, "Legile din răspuns; apasă ca să vezi dovada:", false)}`;
   const ids = hUsed(t.spus, legi),
     /* un răspuns oprit la jumătate, un text cerut de om sau un ajutor dat cuiva la greu nu sunt păreri de crezut sau nu */
     bare =

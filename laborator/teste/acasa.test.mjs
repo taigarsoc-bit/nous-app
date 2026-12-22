@@ -41,6 +41,10 @@ describe("ce a pus omul se vede din semne sigure, fără Claude", () => {
     ["", "clip video vorbe", { video: { long: false } }],
     ["Pomul își taie legătura cu frunza ca să trăiască.", "clip video", { video: { long: false } }],
     ["Pomul își taie legătura cu frunza ca să trăiască.", "film video", { video: { long: true } }],
+    // Un clip care vinde are de trecut legea reclamelor; „e doar muzică” nu e ce se spune în el.
+    ["Rucsac de oraș, 119 lei. Comandă de pe site.", "reclama-video video", { video: {} }],
+    ["nu se vorbește, e doar muzică", "clip video mut", { video: {} }],
+    ["Nu se aude nimic. Apoi, din pădure, un foșnet.", "clip video", { video: {} }],
     ["Ține minte: pozele cu omul merg mai bine", "de-tinut-minte vorbe"],
     ["te rog să reții că nu mai scriem premium", "de-tinut-minte vorbe"],
     // Un clip poate începe cu aceleași vorbe, spuse privitorului.
@@ -88,6 +92,15 @@ describe("ce a pus omul se vede din semne sigure, fără Claude", () => {
     ])
       assert.equal(home.hGuess(text, 0), want, text);
     assert.equal(home.hGuess("Rucsac, 119 lei", 1), "reclama-imagine");
+  });
+  it("numele luat din text nu se oprește la jumătatea unei idei", () => {
+    for (const [text, want] of [
+      ["Rucsac de oraș, acum la −40%! Doar azi.", "Rucsac de oraș"],
+      ["Rucsac de oraș, 119 lei. Comandă de pe site.", "Rucsac de oraș, 119 lei"],
+      ["Știi de ce cade frunza? Pomul se pregătește.", "Știi de ce cade frunza?"],
+      ["Pomul se pregătește de iarnă încă din august", "Pomul se pregătește de iarnă"],
+    ])
+      assert.equal(home.hNameFrom(text, "postare"), want);
   });
   it("un filtru întreg nu pornește pe nimic", () => {
     const thin = (text, fel, more) => home.hThin(text, fel, more);

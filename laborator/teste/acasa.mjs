@@ -30,6 +30,7 @@ const names = [
   "hPass",
   "hPicked",
   "hPickPrompt",
+  "hNameFrom",
   "hReal",
   "hRules",
   "hSigns",

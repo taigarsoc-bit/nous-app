@@ -388,6 +388,19 @@ button.ref:hover {
   font-weight: 700;
   white-space: nowrap;
 }
+/* celălalt filtru, la un clip care vinde */
+.also {
+  background: var(--sf2);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin: 8px 0 14px;
+}
+.also p {
+  margin: 0 0 8px;
+}
+.also p:last-child {
+  margin: 0;
+}
 .warn {
   background: var(--warnbg);
   border-radius: 8px;
@@ -764,7 +777,8 @@ button.ref:hover {
     min-height: 48px;
   }
   /* pe telefon, după primul mesaj, locul e al răspunsului */
-  .has-talk .hi {
+  .has-talk .hi,
+  .has-talk .wave.plain figcaption {
     display: none;
   }
   .wave {

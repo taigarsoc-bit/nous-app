@@ -60,7 +60,7 @@ const hHint = () =>
     : H.talk?.mesaje.length && hPhone()
       ? "Pune altceva sau întreabă…"
       : "Pune aici orice: un text, o poză, un link, un clip, o ofertă, o idee. Sau întreabă ceva.";
-/* cât ține videoul; 0 dacă browserul nu-l poate deschide */
+/* cât ține videoul; bad = browserul nu-l poate deschide */
 const hVideo = (file) =>
   new Promise((done) => {
     const url = URL.createObjectURL(file),
@@ -69,12 +69,12 @@ const hVideo = (file) =>
         clearTimeout(late);
         v.onloadedmetadata = v.onerror = null;
         v.removeAttribute("src");
-        done({ file, url, name: file.name || "video", long: dur >= H_LONG });
+        done({ file, url, name: file.name || "video", long: dur >= H_LONG, bad: dur < 0 });
       },
       late = setTimeout(() => end(0), 6000);
     v.preload = "metadata";
     v.onloadedmetadata = () => end(isFinite(v.duration) ? v.duration : 0);
-    v.onerror = () => end(0);
+    v.onerror = () => end(-1);
     v.src = url;
   });
 /* pozele le judecă doar Claude; cât timp nu se știe dacă e aici, căsuța le primește */
@@ -87,6 +87,10 @@ async function hTake(files) {
       if (hIn.video) URL.revokeObjectURL(hIn.video.url);
       hNote("Se deschide videoul…");
       hIn.video = await hVideo(f);
+      if (hIn.video.bad)
+        no.add(
+          "Videoul ăsta nu se poate deschide aici: îl poți trimite, dar judec doar ce scrii lângă el. De pe iPhone, salvează-l întâi ca MP4.",
+        );
       continue;
     }
     const ok =
@@ -234,6 +238,18 @@ const H_DO = {
     if (!v) return;
     hToTop();
     hSend(v, { fel: same ? c.fel : "", nume: c ? hTitle(c.nume, 60) : "" });
+  },
+  /* același material, și prin celălalt filtru */
+  hAlso(n) {
+    const t = hTurnOf(n),
+      video = t && H.files.get(t.n)?.video;
+    if (!t?.si) return;
+    hToTop();
+    hSend(hWhole(t), {
+      fel: t.si,
+      nume: t.nume,
+      video: video ? { ...video, url: URL.createObjectURL(video.file) } : null,
+    });
   },
   hVq(n) {
     const t = hTurnOf(n),

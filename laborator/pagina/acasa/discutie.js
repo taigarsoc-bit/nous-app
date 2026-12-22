@@ -75,6 +75,19 @@ function hSave(t) {
   })();
   return hSaving;
 }
+/* celălalt filtru prin care merită să treacă un clip care vinde */
+const H_ALSO = {
+  clip: [
+    "Pare o reclamă filmată, așa că am verificat ce se spune. La imagini nu m-am uitat.",
+    "Uită-te și la imagini",
+    "Fișa pentru imagini, tot aici, spune:",
+  ],
+  "reclama-video": [
+    "Textul pare să vândă ceva. La un clip nu verific legea reclamelor: prețul, graba, dovezile.",
+    "Verifică și ca reclamă",
+    "Fișa pentru legea reclamelor, tot aici, spune:",
+  ],
+};
 /* o discuție citită din bază: doar ce are forma așteptată */
 const H_STARE = ["gata", "lucreaza", "cere", "gresit", "oprit"];
 const H_FLAGS = "scurtat alege local vq scurt tot vorba rupt refuzat motor ajutor".split(" ");
@@ -104,6 +117,7 @@ function hReadTalk(d) {
         ...(typeof m.nota === "string" ? { nota: str(m.nota, 400) } : {}),
         ...(typeof m.ce === "string" ? { ce: str(m.ce, 200) } : {}),
         ...(typeof m.sub === "string" ? { sub: str(m.sub, 40) } : {}),
+        ...(H_ALSO[m.si] ? { si: m.si } : {}),
         ...Object.fromEntries(
           H_ASIDE.filter((k) => typeof m[k] === "string").map((k) => [k, str(m[k], 300)]),
         ),
@@ -449,6 +463,7 @@ function hNeeds(t, what) {
       : "Nu pot deschide linkul, deci nu știu ce se spune acolo. Pune în căsuță, lângă link, și textul, apoi trimite din nou.",
     pagina: `Nu pot deschide linkuri. Copiază aici textul paginii, de sus până jos${hBlind ? "" : ", sau pune capturi de pe telefon"}.`,
     material: `Am înțeles ce vrei, dar nu văd materialul. Pune aici textul întreg${hBlind ? "" : " sau o poză cu el"}, apoi trimite.`,
+    mut: "Un clip fără vorbe nu-l pot judeca încă. Fă 2–4 capturi din el și pune-le aici ca poze, cu un rând despre ce arăți: la ele mă uit.",
     vorba: `N-am înțeles. Pune un text${hBlind ? "" : ", o poză"} sau o întrebare.`,
     scurt: H_SHORT[t.fel] || "E prea puțin ca să am ce judeca. Pune textul întreg.",
   }[what === "link" ? (seen ? "vorbe" : "pagina") : what];
@@ -457,7 +472,7 @@ function hNeeds(t, what) {
     t.fel ||= "clip";
     if (t.fel === "clip") t.vq = true;
   }
-  if (what !== "vorba") hGiveBack(t);
+  if (!["vorba", "mut"].includes(what)) hGiveBack(t);
 }
 
 /* ---------- chatul ---------- */
@@ -817,8 +832,16 @@ async function hRun(t) {
   t.doc = `${hCol(doc)}/${doc.slug}`;
   if (!had.has(doc.slug)) H.made.set(t.n, t.doc);
   if (S.unsaved === doc || !S.db) hKeepDoc(doc);
-  const unseen = hUnseen(fmt, imgs.length);
-  if (unseen) t.nota = unseen;
+  const unseen = [
+    hUnseen(fmt, imgs.length),
+    video && doc.analysis.state?.frames?.s === "err"
+      ? "Videoul nu s-a putut deschide aici, deci am judecat doar textul. De pe iPhone, salvează-l întâi ca MP4."
+      : "",
+  ].filter(Boolean);
+  if (unseen.length) t.nota = unseen.join(" ");
+  /* un clip care vinde are două fețe: legea reclamelor și ce se vede în el; fiecare filtru știe una */
+  if (fmt === "ad" && video) t.si = "clip";
+  if (fmt === "clip" && hShop(text)) t.si = "reclama-video";
   if (Array.isArray(doc.images) && doc.images.length) t.poze = doc.images.slice(0, R_PICS);
   t.stare = "gata";
   if (S.unsaved === doc && S.db)
@@ -909,6 +932,11 @@ function hStop(t) {
   L.ctl.abort();
   hLive(t, "Opresc…", { stopped: true });
 }
+/* textul întreg al unui mesaj din care s-a păstrat doar începutul */
+const hWhole = (t) => {
+  const d = t.scurtat && t.doc && hDocOf(t.doc);
+  return H.files.get(t.n)?.text || (d && hSource0(d)) || t.om;
+};
 /* „Nu e asta”: ce s-a pornit greșit se oprește și se scoate, apoi mesajul merge la filtrul ales de om */
 async function hRekind(t, fel) {
   if (H.live.has(t.n)) {
@@ -917,8 +945,7 @@ async function hRekind(t, fel) {
   }
   H.live.set(t.n, { txt: "O iau de la capăt…" });
   hDraw();
-  const d = t.doc && hDocOf(t.doc),
-    full = H.files.get(t.n)?.text || (t.scurtat && d && hSource0(d)),
+  const full = hWhole(t),
     wrong = H.made.get(t.n);
   if (wrong && t.doc === wrong) {
     H.made.delete(t.n);
@@ -932,7 +959,7 @@ async function hRekind(t, fel) {
     } catch {}
     if (!S.running) renderResultBox();
   }
-  if (full) t.om = full;
+  t.om = full;
   /* omul a spus că e un text de verificat, nu ceva ce trăiește */
   if (hFmt(fel)) delete t.ajutor;
   for (const k of [
@@ -953,6 +980,7 @@ async function hRekind(t, fel) {
     "rupt",
     "refuzat",
     "motor",
+    "si",
   ])
     delete t[k];
   Object.assign(t, { fel, stare: "lucreaza", tot: true });
