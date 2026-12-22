@@ -1,5 +1,5 @@
 /* ---------- filmul lung: pașii cu Claude ---------- */
-const FV = "film-1";
+const FV = "film-2";
 const STEPS_F = [
   ["frames", "Cadrele din film"],
   ["rules", "Regulile numărate din text"],
@@ -37,11 +37,15 @@ function fx(doc) {
     doc.keyword || "",
     doc.dur || "",
     mp ? mp.map((p) => p.from).join(",") : "",
+    doc.analysis?.version || "",
   ].join("|");
   const h = FX.get(doc);
   if (h && h.key === key) return h.F;
   const F = checkFilm(doc.raw || "", { title: doc.title, keyword: doc.keyword, dur: doc.dur });
-  if (F.auto && mp && mp.length >= 2)
+  /* o analiză făcută când laboratorul împărțea altfel textul în propoziții: schimbările ei ar cădea în alte locuri, deci nu se mai pun */
+  const v = isObj(doc.analysis) ? doc.analysis.version : null;
+  F.stale = !!v && v !== FV && (fnum(doc.sentences) !== F.n || fnum(doc.words) !== F.total);
+  if (F.auto && mp && mp.length >= 2 && !F.stale)
     F.parts = mp.map((p) => ({
       h: null,
       name: String(p.name || "Fără titlu"),
@@ -56,6 +60,17 @@ const chName = (doc, i) => {
   const c = doc.analysis?.map?.ch?.[i];
   return isObj(c) && c.name ? c.name : fx(doc).parts[i]?.name || "Fără titlu";
 };
+/* cine vorbește la propoziția k, scris doar unde se schimbă sau la prima din bucata trimisă; după replica unui om, povestitorul se numește și el */
+const NARATOR = "povestitorul";
+const whoTag = (F, k, first) => {
+  const w = F.by[k - 1],
+    before = k > 1 ? F.by[k - 2] : null;
+  return F.who[k - 1] || (first && w)
+    ? `[${w}] `
+    : !w && (before || (first && F.turns.length && !F.dialog))
+      ? `[${NARATOR}] `
+      : "";
+};
 const filmBlock = (F, a = 1, b = F.n) => {
   const C = F.clock,
     o = [];
@@ -63,9 +78,7 @@ const filmBlock = (F, a = 1, b = F.n) => {
     if (p.to < a || p.from > b) return;
     o.push(`== Capitolul ${i + 1}: ${p.name} (${mmss(C.at(p.from))}–${mmss(C.end(p.to))}) ==`);
     for (let k = Math.max(a, p.from); k <= Math.min(b, p.to); k++)
-      o.push(
-        `${k}. ${F.who[k - 1] ? `[${F.who[k - 1]}] ` : ""}${F.sents[k - 1]}${F.pause[k - 1] ? " …" : ""}`,
-      );
+      o.push(`${k}. ${whoTag(F, k, k === a)}${F.sents[k - 1]}${F.pause[k - 1] ? " …" : ""}`);
   });
   return o.join("\n");
 };
@@ -78,7 +91,7 @@ const minuteBlock = (F) => {
       m = q;
       o.push(`[minutul ${q}]`);
     }
-    o.push(`${k}. ${F.who[k - 1] ? `[${F.who[k - 1]}] ` : ""}${F.sents[k - 1]}`);
+    o.push(`${k}. ${whoTag(F, k, k === 1)}${F.sents[k - 1]}`);
   }
   return o.join("\n");
 };
@@ -1036,11 +1049,16 @@ function rewritePromptF(ctx, c) {
     .filter((o) => o.x.p == null || inR(o.x.p))
     .slice(0, 6)
     .map((o) => `${o.e.title} [${stOf(o.e)[0]}]: ${o.x.cum}`);
+  const quoted = F.quotes
+    .filter((q) => q.to > q.from && q.to >= c.from && q.from <= c.to)
+    .map((q) => `${q.from}–${q.to}`);
   return `Ești editor de filme lungi de YouTube. ÎMBUNĂTĂȚEȘTI bucata de mai jos dintr-un script, fără să-i schimbi faptele sau vocea. Nu o rescrii pe toată: întorci DOAR schimbările. Ce nu pomenești rămâne exact cum e.
 REGULI FĂRĂ EXCEPȚIE:
 - Nu adaugi fapte, nume, cifre sau citate care nu sunt în script. Dacă o îmbunătățire cere un fapt pe care nu-l ai, scrii [de verificat: ce anume].
-- Faptele rămân la fel: nu schimbi cifre, nume, date sau unități, nu rotunjești, nu socotești cifre noi, nu scoți un „nu”, un „poate” sau sursa („povestește X”, „arată documentele”).
-- Citatele rămân cuvânt cu cuvânt; poți păstra doar o bucată întreagă din ele. Vocea autorului rămâne: expresiile, persoana, tonul. „…” după o propoziție e o pauză pusă de el: dacă schimbi acolo, o păstrezi.${F.dialog ? " E un dialog: numele din paranteze pătrate e cel care vorbește; nu-l scrie în text și nu muta vorbele de la unul la altul." : ""}
+- Faptele rămân la fel: nu schimbi cifre, nume, date sau unități, nu rotunjești, nu socotești cifre noi, nu scoți un „nu”, un „poate”, un „cam” sau sursa („povestește X”, „susțin procurorii”, „arată un studiu”) și nu adaugi surse noi.
+- Ce e între ghilimele, de orice fel, rămâne cuvânt cu cuvânt și întreg, chiar dacă citatul ține mai multe propoziții: nu tai din el, nu pui nimic în el, nu-l spui altfel. Un citat se taie doar întreg, cu tot cu propoziția care îl anunță.${quoted.length ? ` În bucata asta sunt citate de mai multe propoziții: ${quoted.join(", ")}.` : ""}
+- Marcajele [de verificat] și [de verificat: …] din text rămân lângă lucrul de care țin. Parantezele rotunde fac parte din text: le păstrezi sau spui ce e în ele.
+- Vocea autorului rămâne: expresiile, persoana, tonul. „…” după o propoziție e o pauză pusă de el: dacă schimbi acolo, o păstrezi.${F.turns.length ? ` Numele din paranteze pătrate e cel care vorbește, până la următorul nume: nu-l scrie în text și nu muta vorbele de la unul la altul. Ca să adaugi ceva la începutul vorbelor cuiva, schimbă prima lui propoziție.` : ""}
 - Propoziții ușor de spus cu voce: în medie sub 15 cuvinte, niciuna peste 30, cel mult 3 numere.
 - Nu tai firele care se plătesc mai târziu, întrebarea mare sau răspunsul ei.
 - Fără „și asta nu e tot”, „rămâi până la final”, fără „nu e X, e Y” în lanț, fără lecții generale la capăt de capitol, fără recapitulări.
@@ -1064,7 +1082,7 @@ Dacă bucata e bună așa cum e, răspunde {"op":"nimic"}.`;
 const stripTodo = (s) => String(s).replace(/\[[^\]]*\]/g, " ");
 /* cuvintele obișnuite, culese din atlas și din textele paginii, scrise cu literă mică: după ele știu că „Nimeni” la început de propoziție nu e un nume */
 const F_WORD =
-  "oare hai lasă las uite iată toamna iarna vara primăvara zice zic fiindcă vreo vreun măcar poate cumva parcă probabil sigur desigur evident stai așteaptă ghici întreabă răspunsul regele regina guvernul armata orașul țara satul oamenii bărbatul femeia copilul copiii soldații trenul mașina banii preotul medicul poliția presa ziarul martorii vecinii șeful directorul ministrul generalul războiul pacea banca hârtia documentul povestea ianuarie februarie martie aprilie mai iunie iulie august septembrie octombrie noiembrie decembrie luni marți miercuri joi vineri sâmbătă duminică";
+  "oare hai lasă las uite iată toamna iarna vara primăvara zice zic fiindcă vreo vreun măcar poate cumva parcă probabil sigur desigur evident stai așteaptă ghici întreabă răspunsul regele regina guvernul armata orașul țara satul oamenii bărbatul femeia copilul copiii soldații trenul mașina banii preotul medicul poliția presa ziarul martorii vecinii șeful directorul ministrul generalul războiul pacea banca hârtia documentul povestea ianuarie februarie martie aprilie mai iunie iulie august septembrie octombrie noiembrie decembrie luni marți miercuri joi vineri sâmbătă duminică brusc treptat frig bunica ploaia nisipul zăpada gheața focul vântul pădurea muntele dealul marea oceanul crucea mormântul cimitirul asistenta bolnavul dragostea evadarea vaporul corabia portul pilotul avionul zborul aeroportul gara șina tunelul minerul cărbunele petrolul aurul argintul diamantul comoara savantul elevul telegrama cântecul vioara pianul tobele dansul balul nunta mirele mireasa botezul înmormântarea pâinea vinul berea mierea albinele lupul ursul vulpea cerbul calul vaca oaia porcul găina pisica șarpele broasca balena rechinul sângele nasul cămașa rochia pălăria mănușile umbrela geanta cheia cuțitul pistolul glonțul bomba castelul turnul zidul căruța trăsura bicicleta motocicleta tramvaiul ambulanța pompierii hoțul criminalul amprenta mătușa unchiul nepotul sora tatăl fiul fiica soțul soția văduva orfanul hangiul negustorul cămătarul bancherul cutremurul incendiul holera ciuma otrava leacul vraja vrăjitoarea fantoma balaurul zmeul basmul răzbunarea visul coșmarul miezul pescar dimineața amiaza prânzul seara noaptea zorii ziua săptămâna anul clipa secunda minutul ora luna veacul secolul trecutul viitorul începutul sfârșitul ceața bruma grindina furtuna viscolul fulgerul tunetul soarele stelele cerul norii frigul căldura arșița umbra lumina întunericul curcubeul apa râul fluviul valurile lacul balta mlaștina nămolul malul izvorul fântâna cascada barajul digul insula copacul pomul frunzele iarba floarea florile câmpul ogorul grădina via vârful valea prăpastia peștera stânca piatra pietrele pământul țărâna praful flacăra fumul cenușa scânteia omul băiatul băieții fata fetele bătrânul tânărul tinerii mama tata părinții fratele frații surorile nepoata prietenul dușmanul stăpânul sluga străinul oaspetele musafirul mulțimea lumea nimeni cineva învățătorul profesorul elevii studentul doctorul jandarmul judecătorul avocatul procurorul hoții victima gardianul paznicul portarul căpitanul comandantul marinarul șoferul mecanicul inginerul arhitectul zidarul tâmplarul fierarul morarul brutarul croitorul cizmarul ciobanul vânătorul muncitorul bucătarul chelnerul actorul actrița regizorul cântărețul pictorul poetul scriitorul ziaristul reporterul geologul istoricul cercetătorul exploratorul patronul angajatul clientul turistul călătorul pasagerul împăratul prințul domnitorul președintele sătenii strada ulița drumul poteca podul piața târgul școala biserica mănăstirea clopotul spitalul tribunalul închisoarea cazarma cetatea zidurile casa casele camera podeaua tavanul acoperișul pivnița beciul curtea poarta gardul ușa ușile fereastra ferestrele scara scările hotelul hanul crâșma moara fabrica uzina mina atelierul depozitul magazinul birou sala scena masa scaunul patul dulapul sertarul cutia lada sacul valiza coșul găleata oala paharul sticla farfuria lingura furculița toporul ciocanul sapa lopata sfoara funia lanțul cârligul plasa undița barca bărcile vâsla nava vagonul camionul autobuzul elicopterul felinarul lampa lumânarea lanterna becul telefonul radioul televizorul ecranul bateria aparatul motorul roata ceasul cheile lacătul harta busola cartea cărțile caietul pagina foaia scrisoarea plicul fotografia tabloul oglinda haina hainele pantofii cizmele inelul coroana sabia pușca tunul steagul laptele brânza sarea zahărul țuica cafeaua ceaiul carnea supa mămăliga mărul merele strugurii ceapa usturoiul grâul porumbul fânul caii boii oile capra câinele câinii găinile cocoșul rațele gâștele lupii iepurele pasărea corbul cioara barza vulturul stupul stupii furnicile păianjenul musca țânțarii peștii capul ochii privirea urechea gura buzele dinții limba părul gâtul umerii brațul mâna mâinile degetul pieptul inima pielea oasele spatele piciorul pasul pașii trupul creierul mintea sufletul viața moartea iubirea ura frica spaima curajul rușinea vina mila dorul speranța credința bucuria tristețea durerea foamea setea somnul gândul vocea vocile șoapta strigătul râsul plânsul tăcerea liniștea zgomotul sunetul muzica jocul munca datoria împrumutul prețul averea sărăcia seceta inundația epidemia boala lupta bătălia victoria înfrângerea revoluția răscoala trădarea pedeapsa procesul ancheta dovada dovezile urma urmele crima accidentul prăbușirea legenda adevărul minciuna secretul misterul ideea problema soluția greșeala motivul cauza rezultatul planul regula legea ordinul numele cuvântul cuvintele vorba vorbele zvonul vestea veștile primul ultimul unul una amândoi alții altele câțiva câteva puțini restul jumătate niciunul deodată dintr odată încet repede târziu devreme curând ieri mâine azi astăzi acum aici acolo sus jos afară înăuntru departe aproape undeva cândva altfel altundeva mereu niciodată uneori adesea deseori rareori ulterior apoi timp totuși așadar deci firește ciudat straniu curios interesant bineînțeles imaginează gândește privește ascultă uită deschide pune mergi vino pleacă ține spune scrie citește numără caută găsește încearcă alege verifică amintește crede venise plecase murise fusese părea trebuia voia știa putea rămăsese căzuse dispăruse stătea mergea venea vedea auzea simțea eram erați aveam vreți făcuse luase pusese treci cazi dorm dormea plec zici uitase trăia plouă ploua ninge ningea bătea plutea plutește urcase râdea râdem fugea fuge fugi zbura zboară tăcea murea miroase rupea sparge spargea gătește gătea coace tăiase fierbinte udă roșie oriunde încotro totodată alaltăieri poimâine diseară aseară deunăzi odinioară dânsa dumneata dumneavoastră culmea leul clădirea blocul pârâul plaja groapa șanțul livada fluturele";
 const vocabOf = (A) => {
   const V = new Set();
   const eat = (v) => {
@@ -1089,83 +1107,450 @@ const overlapF = (a, b) => {
     y = rootsOf(b);
   return x.size ? [...x].filter((k) => y.has(k)).length / x.size : 0;
 };
-/* O schimbare intră în text doar dacă nu aduce cifre, nume sau citate noi, nu schimbă un nume, o cifră sau o unitate cu alta, nu răstoarnă un „nu”, nu scoate sursa ori rezerva și nu taie ce ține filmul.
-   Ce nu poate prinde codul (un fapt spus altfel) prinde verificarea făcută de Claude, după. */
-const F_UNIT = new Set(
-  "leu lei euro dolar dolari tona tone kilogram kilograme kile gram grame metru metri centimetri kilometru kilometri litri secunda secunde minut minute ora ore zi zile saptamana saptamani luna luni an ani deceniu decenii secol secole procente grade cutii saci lazi vagoane camioane barili".split(
-    " ",
-  ),
-);
 const F_GENERIC = new Set(
   "uniunea uniunii republica republicii banca bancii guvernul guvernului parlamentul parlamentului ministerul ministerului universitatea universitatii academia academiei armata armatei consiliul consiliului comisia comisiei biserica bisericii regatul regatului imperiul imperiului statele statelor unite nationala nationale europa europei romania romaniei bucuresti bucurestiului".split(
     " ",
   ),
 );
-const F_HEDGE =
-  /(?<![\p{L}])(poveste[sș]t\p{L}*|povestit\p{L}*|spune|spun|spus\p{L}*|zice|zis|scrie|scris|cred|crede|poate|probabil|se pare|potrivit|document\p{L}*|istoric\p{L}*|jurnal\p{L}*|stenogram\p{L}*|martor\p{L}*|mărturi\p{L}*|nu exclude|ar fi|cică|cam|aproape|vreo|legend\p{L}*|zvon\p{L}*)(?![\p{L}])/iu;
-const F_CAVEAT =
-  /(?<![\p{L}])(document\p{L}*|istoric\p{L}*|stenogram\p{L}*|potrivit|poveste[sș]t\p{L}*|poveste|nu exclude|probabil|se pare|legend\p{L}*|zvon\p{L}*|nu (?:mai )?(?:e|este) (?:sigur|dovedit)|dovad\p{L}*|oficial|confirmat|sursa|sursă)(?![\p{L}])/iu;
-const negOf = (t) =>
-  /(?<![a-z])(nu|n|nici|niciun|nicio|nimeni|nimic|niciodata|fara)(?![a-z])/.test(foldR(t));
-const unitsOf = (t) =>
-  new Set(
-    foldR(t)
-      .split(/[^a-z]+/)
-      .filter((w) => F_UNIT.has(w)),
-  );
 const capsOf = (t) => {
   const o = [];
   let start = true;
   for (const w of String(t).split(/\s+/)) {
     const c = w.replace(/^[^\p{L}\d]+|[^\p{L}\d]+$/gu, "");
     if (!c) {
-      if (/[„«"(:–—-]$/.test(w)) start = true;
+      if (/[„“«"(:–—-]$/.test(w)) start = true;
       continue;
     }
-    const s = start || /^[„«"(]/.test(w);
+    const s = start || /^(?:[„“«"(]|,,)/.test(w);
     start = /[.!?…:][”“»"')\]]*$/.test(w);
     if (/^\p{Lu}[\p{L}'’-]+$/u.test(c)) o.push({ c, s, all: /^\p{Lu}{2,}$/u.test(c) });
   }
   return o;
 };
-function editGuard(F, M, vocab, src) {
-  const S0 = [
-    F.title || "",
-    ...F.parts.map((p) => p.h || ""),
-    ...(F.turns || []).map((t) => t.name),
-    ...(F.notes || []),
-    ...F.sents,
-  ].join(" ");
-  const bits = (t) =>
-    foldR(t)
-      .split(/[^a-z0-9]+/)
-      .filter(Boolean);
-  /* „Londrei” și „Londra” sunt același nume; „Marinescu” și „marinar” nu */
-  const bag = (t) => {
-    const by = new Map();
-    for (const r of new Set(bits(t))) {
-      const k = r.slice(0, 3);
-      by.set(k, (by.get(k) || []).concat([r]));
-    }
-    return (c) => {
-      const r = bits(c).join("");
-      return (by.get(r.slice(0, 3)) || []).some((x) => {
-        if (x === r) return true;
-        let k = 0;
-        while (k < x.length && x[k] === r[k]) k++;
-        const m = Math.max(x.length, r.length);
-        return k >= 3 && (k >= m - (m >= 9 ? 3 : 2) || (k >= 7 && m - k <= 4));
-      });
-    };
+/* ---------- garda: ce nu are voie să facă o schimbare. Cuvintele se compară fără diacritice; „că” e scris @, ca „arată că” (o sursă) să nu fie luat drept „arată ca o farfurie” ---------- */
+const foldC = (t, dia = true) =>
+  foldR(
+    norm(String(t)).replace(dia ? /(?<!\p{L})că(?!\p{L})/gu : /(?<!\p{L})c[aă](?!\p{L})/gu, "@"),
+  );
+const reW = (s) => new RegExp(`(?<![a-z@])(?:${s})(?![a-z])`);
+/* cine a spus-o: „martorii spun că”, „a zis: …”, „… , susțin procurorii”, „conform poliției”, „după unii”, „un studiu” */
+const F_SAY =
+  "spun(?:e|ea|eau|and)?|spus(?:a|e|ese)?|zic(?:e|ea|eau)?|zis(?:a|e|ese)?|sustin(?:e|ea|eau|ut)?|afirm(?:a|au|at)?|declar(?:a|au|at)?|povest(?:este|esc|ea|eau|it|ise)|scri(?:e|u|a|au|s|sese)|cred(?:e|ea|eau)?|crezut|anunt(?:a|au|at)?|raport(?:eaza|a|au|at)|relat(?:eaza|a|au|at)|not(?:eaza|at)|consider(?:a|au|at)?|estim(?:eaza|a|au|at)|banui(?:e|esc|este|a|au|t)|presupun(?:e|ea|eau)?|presupus|pretind(?:e|ea|eau)?|pretins|marturis(?:este|esc|ea|it)|amint(?:este|esc|ea|eau|it)|jur(?:a|au|at)|acuz(?:a|au|at)|recunoaste|recunosc|recunoscut|confirm(?:a|au|at)|neag[a]?|neg(?:au|at)|zvon(?:este|ea|it)|se vorb(?:este|ea)|s-a vorbit|avertiz(?:eaza|a|au|at)|explic(?:a|au|at)|preciz(?:eaza|a|au|at)|transmi(?:t|te|s)|recomand(?:a|au|at)?|dezvalui(?:e|t)|constat(?:a|au|at)?|stabilit|insist(?:a|au|at)|asigur(?:a|au|at)|argument(?:eaza|a|au|at)|admi(?:t|te|s)|prezi(?:c|ce|s)";
+const F_SHOW =
+  "arat(?:a|au|at)?|indic(?:a|au|at)?|suger(?:eaza|au|at)|dovedes(?:te|c)|dovedit|demonstr(?:eaza|at)|reiese|rezulta|calcul(?:eaza|at)";
+const F_FROM =
+  "conform|potrivit|dupa (?:unii|altii|unele|spus|marturi|document|ziar|presa|istoric|cercetator|specialist|expert|estimar|calcul|socoteal|parere|versiun|vorbele|legend|traditi|procuror|politi|anchet|martor|raport|date|statistic|arhiv|batran|localnic|autorit)[a-z]*|in (?:opinia|viziunea|parerea)|din (?:spus[a-z]*|marturi[a-z]*|surse|auzite|punctul [a-z ]{0,25}de vedere)|daca (?:e|este|ar fi) sa[ -]?(?:l |il |o |i |ii )?cre[zd][a-z]*";
+const F_PROOF =
+  "stud(?:iu|iul|iului|ii|iile|iilor)|cercetar[a-z]*|cercetator[a-z]*|document(?:e|ul|ele|elor|ului)?|stenogram[a-z]*|arhiv[a-z]*|recensam[a-z]*|sondaj[a-z]*|statistic[a-z]*|marturi[a-z]*|martor[a-z]*|jurnal[a-z]*|istoric(?:ii|ul|ilor|ului)|un istoric|surs(?:a|ei|e|ele|elor)|raport(?:ul|ului|e|ele|elor)?(?! cu)|anchet[a-z]*|ziar(?:ul|e|ele|elor)?|pres(?:a|ei)";
+const RE_CLAIM = new RegExp(
+    `(?<![a-z@])(?:${F_SAY}|${F_SHOW}|gasit)(?![a-z])(?:[ ,-]+[a-z0-9'’]+){0,10}?[ -]*(?:@|:|[„“"«]|,,)`,
+    "g",
+  ),
+  RE_ASIDE = new RegExp(
+    `(?:[,–—(]| - )\\s*(?:(?:dupa|asa|cum|ne|i|le|mi|il|o|a|au|am|se|isi)[ -]+)*(?!povestea(?![a-z]))(?:${F_SAY})(?![a-z])[^,.;:–—)]*`,
+    "g",
+  ),
+  RE_THUS = new RegExp(
+    `^\\W*(?:cel putin |macar |doar )?(?:asa|asta|aceasta|atat|cum|dupa cum|ce)[ -]+(?:(?:ne|mi|i|le|a|au|am|s|se|o)[ -]+)*(?!povestea(?![a-z]))(?:${F_SAY})(?![a-z])[^,.;:–—)]*`,
+    "g",
+  ),
+  RE_FROM = new RegExp(`(?<![a-z@])(?:${F_FROM})(?![a-z])[^,.;:–—)]{0,60}`, "g"),
+  /* „martorii au văzut”, „un studiu a găsit”, „în documente, podul…”, „…, arată un studiu”; „martorii au fugit” și „a găsit un document” nu sunt surse */
+  F_SEE = `${F_SAY}|${F_SHOW}|gasit|numarat?|vazut?|auzit|descoperit|observat|apare|apar|pomenes[ct][a-z]*`,
+  F_CUT = "(?:^|[.!?…,;:–—(])\\s*(?:(?:asa|cum|dupa|ne|o|a|au)[ -]+)*",
+  RE_PROOF = new RegExp(
+    `${F_CUT}(?:in|din|(?:d?intr)[- ](?:un|o)) (?:[a-z]+ )?(?:${F_PROOF})(?![a-z])|(?<![a-z@])(?:in|din) (?:[a-z]+ )?(?:${F_PROOF})(?= (?:[a-z@]+ )?(?:@|scri|spun|spus|apar|rei|rezult|stim|afl))|(?<![a-z@])(?:${F_PROOF})(?![a-z])(?=[^.!?…]*(?<![a-z])(?:${F_SEE})(?![a-z]))|${F_CUT}(?:${F_SAY}|${F_SHOW}) (?:[a-z]+ ){0,2}(?:${F_PROOF})(?![a-z])`,
+    "g",
+  ),
+  /* „mașina au văzut-o doi martori”: sursa e acolo, doar după verb */
+  RE_SEEN = new RegExp(
+    `(?<![a-z])(?:${F_SEE})(?![a-z])[^.!?…]*(?<![a-z])(?:${F_PROOF})(?![a-z])`,
+    "g",
+  ),
+  RE_SAID = new RegExp(`(?<![a-z@])(?!povestea(?![a-z]))(?:${F_SAY})(?![a-z])`, "g");
+/* studiile și cei care le fac sunt aceeași sursă: „un studiu a găsit” → „cercetătorii au găsit” */
+const srcKey = (w) => {
+  const r = rootOf(w);
+  return r && (/^(?:stud|cerc|sava)$/.test(r) ? "stud" : r);
+};
+const RE_SAYW = new RegExp(
+  `^(?:${F_SAY}|${F_SHOW}|vorb[a-z]*|conform|potrivit|dupa|opinia|viziunea|parerea|sfarsit|putin|macar|doar|apoi|atunci|ieri|azi|mereu|chiar)$`,
+);
+/* orice alt „cineva … că …” dinaintea unei afirmații e tot o sursă sau o părere: „am citit că”, „toți știau că”, „bănuiala mea e că”. Nu și vorbele care nu schimbă cât de sigur e: „pentru că”, „e clar că”, „am văzut că”, „adevărul e că” */
+const RE_PLAIN =
+    /(?:^|\s)(?:pentru|fiindca|doar|numai|ales|macar|toate|asa|atat|dupa|nu|si|iar|dar|ci|sau|ori|de|decat|chiar|mai|tot|insa|deci|apoi|sigur|clar|evident|normal|bine|pacat|noroc|ciudat|uite|iata|desigur|bineinteles|fireste|fapt|faptul|dovada|semn|semnul|semnalul|motiv|motivul|vazut|vad|vada|vede|vedea|vedem|vezi|observ[a-z]*|afl[a-z]*|inteleg[a-z]*|inteles|intelege|seama|descoper[a-z]*|stiu|stiam|stii|stiai|stiti|stim|inseamna|insemna|intampl[a-z]*|fac|face|facut|facea|uit[a-z]*|pariu)\s*$|^\W*(?:(?:si|dar|iar|deci|acum|atunci|nu|mai|asta|aici|ce)\s+)*(?:(?:e|este|era|fi|va fi|a fost|ar fi)(?: [a-z]+){0,2}|tine minte|gandeste-te|imagineaza-ti|inchipuie-ti|aminteste-ti)\s*$|(?:^| )(?:e|este|era|a fost|sunt)\s*$/,
+  RE_OPINION =
+    /(?<![a-z])(?:parer|banuial|vorba|zvon|impresi|credint|sperant|senzati|presupuner|versiun|teori|ipotez|opini|concluzi|teama|temer|teza|acuzati|promisiun)/;
+/* sursele dintr-un text: k = numele sau vorbele care spun cine e (gol la „se spune că”, „ei spun că”); w = ce se afirmă, la un „… că …” de orice fel */
+function srcOf(t, dia, any) {
+  const f = foldC(t, dia),
+    o = [];
+  const add = (a, b, from, w) => {
+    /* cine: vorbele din aceeași bucată de propoziție, înainte și după verb */
+    const s = from ? a : f.slice(0, a).search(/[^.,;:!?–—()„“”"«»@]*$/);
+    if (o.some((x) => a < x.b && b > x.s)) return;
+    const k = f.slice(s, b).split(/[^a-z0-9]+/);
+    o.push({
+      s,
+      b,
+      w,
+      k: new Set(
+        k
+          .filter((x) => !RE_SAYW.test(x))
+          .map(srcKey)
+          .filter(Boolean),
+      ),
+    });
   };
-  const has = bag(S0),
-    nums = new Set(numVals(S0)),
+  for (const m of f.matchAll(RE_FROM)) add(m.index, m.index + m[0].length, true);
+  for (const m of f.matchAll(RE_CLAIM)) add(m.index, m.index + m[0].length);
+  for (const m of f.matchAll(RE_THUS)) add(m.index, m.index + m[0].length, true);
+  for (const m of f.matchAll(RE_ASIDE)) add(m.index, m.index + m[0].length, true);
+  for (const m of f.matchAll(RE_PROOF)) add(m.index, m.index + m[0].length, true);
+  if (dia)
+    for (const m of f.matchAll(/[^.,;:!?…–—()„“”"«»@]+(?=@)/g))
+      if ((!RE_PLAIN.test(m[0]) || RE_OPINION.test(m[0])) && !F_MAYBE.test(m[0] + "@")) {
+        const b = m.index + m[0].length;
+        if (/[a-z]/.test(m[0]))
+          add(m.index, b, true, rootsOf(f.slice(b + 1).match(/^[^.!?…;:]*/)[0]));
+      }
+  /* any: și „A zis da.”, fără un lucru spus după el; ajunge ca sursa să nu fie pierdută */
+  if (any)
+    for (const r of [RE_SEEN, RE_SAID])
+      for (const m of f.matchAll(r)) add(m.index, m.index + m[0].length);
+  return o;
+}
+/* rezerva: „poate”, „se pare”, „ar fi”, „din câte se știe” */
+const F_MAYBE = reW(
+  "(?<!nu |nu mai |nu se )poate|probabil|posibil|parca|pesemne|teoretic|in teorie|se pare|pare-se|pare (?:@|sa)|parea|pareau|a parut|aparent|eventual|ar (?:fi|putea|avea|exista)|s[- ]ar (?:fi|putea)|o fi|or fi|cica|chipurile|presupus[a-z]*|asa[- ]zis[a-z]*|din cate|dupa cat|nu se (?:stie|cunoaste)|nu (?:mai )?(?:e|este|era) (?:sigur|limpede|clar|dovedit|confirmat)|neconfirmat[a-z]*|nedovedit[a-z]*|nu exclud[a-z]*|zvon[a-z]*|legend[a-z]*|(?:ne)?oficial",
+);
+/* o propoziție care spune de unde se știe sau cât de sigur e ce s-a spus înainte: nu se taie singură */
+const F_CAVEAT =
+  /(?<![\p{L}])(document\p{L}*|istoric\p{L}*|stenogram\p{L}*|potrivit|conform|poveste[sș]t\p{L}*|poveste|nu exclude|probabil|se pare|legend\p{L}*|zvon\p{L}*|nu (?:mai )?(?:e|este) (?:sigur|dovedit|confirmat)|nu se știe|din câte|dovad\p{L}*|oficial|neconfirmat\p{L}*|confirmat|sursa|sursă)(?![\p{L}])/iu;
+/* câte lucruri neagă un text: „nimeni nu știa nimic” e o singură negare, „nici ploaie, nici vânt” sunt două; „nu doar” și „nu … decât” nu neagă. fara = false: fără „fără” */
+function negsOf(t, fara = true) {
+  let k = 0;
+  for (const s of foldR(t).split(/[.!?…]+/)) {
+    let after = false;
+    for (const c of s.split(
+      /[,;:–—()„“”"«»]|(?<![a-z])(?:si|iar|dar|insa|ci|desi|fiindca|caci|sau|ori)(?![a-z])/,
+    )) {
+      const nu = (
+          c.match(
+            /(?<![a-z])(?:nu|n)(?![a-z])(?![\s-]*(?:doar|numai|cumva|i asa|e asa)(?![a-z]))(?![^@]*(?<![a-z])decat(?![a-z]))/g,
+          ) || []
+        ).length,
+        far = (c.match(/(?<![a-z])fara(?![a-z])/g) || []).length,
+        bare =
+          /(?<![a-z])(?:nici(?! macar)|niciun|nicio|nimeni|nimic|niciodata|nicaieri)(?![a-z])/.test(
+            c,
+          );
+      k += nu + (fara ? far : 0);
+      if (nu) after = true;
+      else if (bare && !far && (after || !/(?<![a-z])(?:nu|n)(?![a-z])/.test(s))) k++;
+    }
+  }
+  return k;
+}
+/* unitățile, fiecare cu toate felurile ei de scriere */
+const F_UNITS = new Map(
+  "lei=leu lei ron|euro=euro €|dolari=dolar dolari $|tone=tona tone t|kilograme=kilogram kilograme kile kil kg|grame=gram grame g|kilometri=kilometru kilometri km|metri=metru metri m|centimetri=centimetru centimetri cm|milimetri=milimetru milimetri mm|hectare=hectar hectare ha|ari=ari|pogoane=pogon pogoane|litri=litru litri l|secunde=secunda secunde s sec|minute=minut minute min|ore=ora ore h|zile=zi zile|săptămâni=saptamana saptamani|luni=luna luni|ani=an ani|decenii=deceniu decenii|secole=secol secole veac veacuri|la sută=procent procente|grade=grad grade °c|inci=inci inch|cutii=cutie cutii|saci=sac saci|lăzi=lada lazi|vagoane=vagon vagoane|camioane=camion camioane|barili=baril barili"
+    .split("|")
+    .flatMap((x) => {
+      const [k, v] = x.split("=");
+      return v.split(" ").map((w) => [w, k]);
+    }),
+);
+const unitsOf = (t) =>
+  new Set(
+    foldR(t)
+      .split(/[^a-z]+/)
+      .filter((w) => w.length > 1 && w !== "ari" && w !== "ha" && w !== "sec" && w !== "min")
+      .map((w) => F_UNITS.get(w))
+      .filter(Boolean),
+  );
+/* numerele din text, fiecare cu unitatea lui și cu „cam”, „peste”, „cel mult” sau „minus” din față: ab = ~, >, < sau - */
+const F_ABOUT = [
+  [
+    "~",
+    /(?:^|[^a-z])(?:cam|vreo|vreun|aproape|circa|aproximativ|in jur|undeva la)(?: de| la)?\s*$/,
+  ],
+  [">", /(?:^|[^a-z])(?:peste|cel putin|minim(?:um)?|mai mult de)\s*$/],
+  ["<", /(?:^|[^a-z])(?:sub|cel mult|maxim(?:um)?|mai putin de)\s*$/],
+  ["-", /(?:^|[^a-z])minus\s*$|(?:^|\s)[-−]$/],
+];
+function qtyOf(t) {
+  const f = foldR(numText(t)),
+    o = [];
+  let at = 0;
+  for (const s of numbersIn(numText(t))) {
+    const re = foldR(s)
+      .split(" ")
+      .map((w) => w.replace(/[^a-z0-9]/g, (c) => `\\s*\\${c}\\s*`))
+      .join("\\s*");
+    const m = new RegExp(`(?<![a-z0-9])${re}(?![${/[a-z]$/.test(s) ? "a-z" : ""}0-9])`).exec(
+      f.slice(at),
+    );
+    if (!m) continue;
+    const a = at + m.index,
+      b = a + m[0].length,
+      next = f.slice(b).match(/^\s*\(?(?:de\s+)?([a-z€$°]+)/);
+    const u = /%|la suta/.test(m[0]) ? "la sută" : F_UNITS.get(next?.[1]) || null,
+      ab = F_ABOUT.find(([, r]) => r.test(f.slice(Math.max(0, a - 24), a)))?.[0] || null,
+      p = o.at(-1);
+    /* „de la 5 la 9%”, „între 200 și 300 de lei”: unitatea e a amândurora */
+    if (p && !p.u && u && /^\s*(?:si|sau|ori|la|pana la|-|–|,)\s*$/.test(f.slice(p.b, a)))
+      for (const x of o) if (x.b === p.b) x.u = u;
+    /* „peste 10 ani” înseamnă și „mai târziu” */
+    const time = /^(?:secunde|minute|ore|zile|săptămâni|luni|ani|decenii|secole)$/.test(u || "");
+    for (const v of numVals(s))
+      o.push({ v, u, ab: ab === ">" && time ? null : ab, n: rootOf(next?.[1] || ""), a, b });
+    at = b;
+  }
+  return o;
+}
+/* „de la 5% la 9%”, „scor 3-1”: perechile de numere, ca să nu fie întoarse */
+const rangesOf = (t) => {
+  const f = foldR(numText(t)),
+    q = qtyOf(t),
+    linked = (x, y) => x.a === y.a || /^.{0,16}?(?:^|\s)(?:pana )?la\s*$/.test(f.slice(x.b, y.a));
+  return q
+    .slice(1)
+    .map((x, i) => [q[i], x])
+    .filter(([x, y]) => x.v !== y.v && linked(x, y))
+    .map(([x, y]) => [x.v, y.v]);
+};
+/* ce nu are voie să fie schimbat cu altceva de același fel: luna, ziua, „sute” cu „mii”, „a treia” cu „prima”, „dublu” cu „triplu”. Al treilea e „da” dacă nici de la zero nu se poate aduce */
+const LUNI =
+  "ianuarie februarie martie aprilie mai iunie iulie august septembrie octombrie noiembrie decembrie".split(
+    " ",
+  );
+const wordSet = (re) => (t) => new Set([...foldR(t).matchAll(re)].map((m) => m[1]));
+const F_SWAP = [
+  [
+    "luna",
+    (t) =>
+      new Set([
+        ...[...String(t).matchAll(F_DATE)]
+          .map((m) => LUNI[(dateOf(m) || [])[1] - 1])
+          .filter(Boolean),
+        ...[
+          ...foldR(t).matchAll(
+            /(?<![a-z])(ianuarie|februarie|martie|aprilie|iunie|iulie|august|septembrie|octombrie|noiembrie|decembrie|(?<=(?:\d|luna|intai) )mai|mai(?= (?:1\d|20)\d\d))(?![a-z])/g,
+          ),
+        ].map((m) => m[1]),
+      ]),
+    true,
+  ],
+  ["ziua", wordSet(/(?<![a-z])(marti|miercuri|joi|vineri|sambata|duminica)(?![a-z])/g), true],
+  [
+    "mărimea",
+    (t) => {
+      let f = foldR(numText(t));
+      for (const q of qtyOf(t).reverse()) f = f.slice(0, q.a) + "#" + f.slice(q.b);
+      return new Set(
+        [
+          ...f.matchAll(
+            /(?<![a-z#]|# |# de )(jumatate|un sfert|o treime|(?:zeci|sute|mii|milioane|miliarde)(?: de (?:mii|milioane|miliarde))?)(?![a-z])/g,
+          ),
+        ].map((m) => m[1]),
+      );
+    },
+    false,
+  ],
+  [
+    "al câtelea",
+    (t) =>
+      new Set(
+        [
+          ...foldR(t).matchAll(
+            /(?<![a-z])(?:(?:al|a) (doi|dou|trei|patr|cinc|sas|sapt|opt|nou|zec)[a-z]*(?<=ea|doua|a)|(prim|ultim)(?:a|ul|ii|ele))(?![a-z])/g,
+          ),
+        ].map((m) => (m[2] || m[1]).replace("dou", "doi")),
+      ),
+    false,
+  ],
+  ["de câte ori", wordSet(/(?<![a-z])(dubl|tripl|injumatat)[a-z]*/g), false],
+];
+/* același cuvânt cu altă terminație: „pescar” și „pescarii”, „barca” și „bărcii” */
+const F_ENDS = new Set(
+  " a e i u o ul ului ui lui le l ule ii ei ai ea ele elor ile ilor lor uri urile urilor ie iei iul iului".split(
+    " ",
+  ),
+);
+const rests = (a, b) => {
+  let k = 0;
+  while (k < a.length && a[k] === b[k]) k++;
+  return [k, a.slice(k), b.slice(k)];
+};
+const short2 = (k, x, y) => k === 2 && [x, y].sort().join() === "a,ei";
+const sameWord = (a, b) => {
+  const [k, x, y] = rests(a, b),
+    min = Math.min(a.length, b.length) > 4 ? 4 : 3;
+  return a === b || short2(k, x, y) || (k >= min && F_ENDS.has(x) && F_ENDS.has(y));
+};
+/* același nume: Mihai/Mihaiului, Londra/Londrei, Iași/Iașului, Dunăre/Dunărea; dar nu Dan/Dana, Petru/Petre sau Carol/„care” */
+const F_CASE = {
+  "": "l le lui ul ule ului ui i ii lor ilor iului",
+  a: "ei ii i ai o",
+  ea: "ii",
+  e: "ei ii i ui",
+  i: "ului ii ilor lor",
+};
+const sameName = (a, b) => {
+  if (a === b) return true;
+  const [k, x, y] = rests(a, b),
+    pair = (p, q) => (F_CASE[p] || "").split(" ").includes(q);
+  if (k < 3) return short2(k, x, y);
+  /* la numele lungi, de instituții: „Națională” și „Naționale” */
+  if (k >= 6 && /^(?:a|e|ele|elor)$/.test(x) && /^(?:a|e|ele|elor)$/.test(y)) return true;
+  if (!x || !y) return x + y === "a" ? (x ? b : a).endsWith("e") : pair("", x + y);
+  return pair(x, y) || pair(y, x);
+};
+/* un prenume știut, în orice caz: „Maria”, „Mariei”, „Radului”; „Râul” (apa) nu e „Raul” */
+const caseOf = (r) => [
+  r,
+  r.replace(/(?:ului|ule?)$/, ""),
+  r.replace(/(?:lui|le)$/, ""),
+  r.replace(/ei$|(?<=[cg])(?:ii|ai)$/, "a"),
+];
+const isFirst = (w) => {
+  const v = norm(w),
+    r = foldR(w);
+  return caseOf(r).some((x) => {
+    const n = F_NAMES.get(x)?.slice(0, -1);
+    return n && (v === r || v.startsWith(n));
+  });
+};
+/* locuri și mărci care seamănă cu o vorbă de rând din atlas („Parisul”, „Google”) */
+const F_PLACE = new Set(
+  "Africa America Anglia Asia Australia Austria Belgia Brazilia Bulgaria Canada China Danemarca Egipt Elveția Europa Finlanda Franța Germania Grecia India Irlanda Israel Italia Japonia Mexic Moldova Norvegia Olanda Polonia Portugalia Rusia Serbia Slovacia Spania Suedia Turcia Ucraina Ungaria Muntenia Oltenia Dobrogea Ardeal Transilvania Bucovina Banat Maramureș București Cluj Iași Timișoara Constanța Craiova Brașov Galați Ploiești Oradea Brăila Arad Pitești Sibiu Bacău Suceava Tulcea Paris Londra Berlin Madrid Moscova Viena Roma Atena Tokyo Dunăre Google Facebook Youtube Instagram Tiktok Amazon Apple Samsung Microsoft Netflix Tesla Dacia"
+    .split(" ")
+    .map(foldR),
+);
+/* bucățile cu literă mare dintr-un nume („Ana-Maria” are două, „ONU-ului” una): r = fără diacritice, f = e un nume știut */
+const partsOf = (c) =>
+  c
+    .split(/['’-]/)
+    .filter((p) => /^\p{Lu}{2,}$/u.test(p) || (p.length > 2 && /^\p{Lu}/u.test(p)))
+    .map((p) => ({ r: foldR(p), f: isFirst(p) || caseOf(foldR(p)).some((x) => F_PLACE.has(x)) }));
+/* propozițiile rupte în bucăți cu un singur gând: ce rădăcini au și dacă neagă ceva */
+const clausesOf = (t) =>
+  foldR(t)
+    .split(
+      /[.!?…,;:–—()„“”"«»]+|(?<![a-z])(?:si|iar|dar|insa|ci|desi|fiindca|caci|pentru ca)(?![a-z])/,
+    )
+    .filter((c) => /[a-z0-9]/.test(c))
+    .map((c) => ({ r: rootsOf(c), neg: negsOf(c) > 0 }));
+const part = (r, s) => (r.size ? [...r].filter((x) => s.has(x)).length / r.size : 1);
+/* marcajele puse de autor: „[de verificat]”, „[de verificat: anul]” */
+const todosOf = (t) => [...String(t).matchAll(/\[de verificat[^\]]*\]/gi)];
+/* Marcajele și parantezele scurte ale autorului („la Cernăuți (azi Ucraina)”) rămân și în textul nou. Dacă au fost uitate la rescriere, se pun la loc lângă cuvântul de care țineau, când el mai e acolo o singură dată */
+function keepMarks(old, t) {
+  const left = todosOf(t).map((m) => flatR(m[0]));
+  const said = (p) => {
+    const f = flatR(t),
+      R = rootsOf(t),
+      W = flatR(p)
+        .trim()
+        .split(" ")
+        .filter((w) => /\d/.test(w) || rootOf(w));
+    return W.length
+      ? W.every((w) => f.includes(` ${w} `) || R.has(rootOf(w)))
+      : f.includes(flatR(p));
+  };
+  for (const m of old.matchAll(/\[de verificat[^\]]*\]|\(([^()]*)\)/gi)) {
+    if (m[1] == null) {
+      const i = left.indexOf(flatR(m[0]));
+      if (i >= 0) {
+        left.splice(i, 1);
+        continue;
+      }
+    } else if (words(m[1]).length > 4 || said(m[1])) continue;
+    const w = old
+      .slice(0, m.index)
+      .replace(/\[[^\]]*\]|\([^()]*\)/g, " ")
+      .trim()
+      .split(/\s+/)
+      .at(-1);
+    if (!/\d/.test(w) && !rootOf(w)) continue;
+    const T = [...t.matchAll(/\S+/g)],
+      same = T.filter((x) => flatR(x[0]) === flatR(w)),
+      at = same.length ? same : T.filter((x) => rootOf(w) && rootOf(x[0]) === rootOf(w));
+    if (at.length !== 1) continue;
+    /* înaintea virgulei sau a punctului, dacă nici în textul vechi nu stătea după ele */
+    const end = /[.,;:!?…]\W*$/,
+      e = at[0].index + (end.test(w) ? at[0][0] : at[0][0].replace(end, "")).length;
+    t = `${t.slice(0, e)} ${m[0]}${t.slice(e)}`;
+  }
+  return t;
+}
+/* eticheta de la începutul unui rând: „Baterie: …”; man = ar putea fi un om, chiar dacă nu l-am recunoscut: „Glasul din pod: Eu am văzut.” */
+const tagOf = (F, p) => {
+  if (p > 1 && F.seg[p - 2] === F.seg[p - 1]) return null;
+  const m = F.sents[p - 1].match(
+    /^[*_]{0,3}(\p{Lu}[\p{L}\d.'’ -]{1,28}?)[*_]{0,3}\s*(?:\([^)]{1,60}\))?\s*:[*_]{0,3}\s+(\S)/u,
+  );
+  if (!m) return null;
+  const k = keyR(m[1]);
+  if (CONTENT_LABELS.has(k) || F_LABEL.test(m[1]) || F_STEP.test(m[1]) || F_SAYS_END.test(k))
+    return null;
+  const after = F.sents[p - 1].slice(m[0].length - 1);
+  return {
+    t: m[1],
+    man:
+      (F.turns.length > 0 ||
+        F_ROLE.test(k) ||
+        /^["„“«]?(?:Eu|Noi|Am|Mi-|M-|N-am)(?!\p{L})/u.test(after)) &&
+      /[\p{Lu}„“«"]/u.test(m[2]) &&
+      !F_THING.test(k) &&
+      !NOTE_LABELS.has(k),
+  };
+};
+/* O schimbare intră în text doar dacă nu aduce cifre, nume, surse sau citate noi, nu schimbă un nume, o cifră sau o unitate cu alta, nu atinge un citat, nu răstoarnă un „nu”, nu scoate sursa, rezerva sau un marcaj [de verificat], nu mută vorbele de la un om la altul și nu taie ce ține filmul.
+   Ce nu poate prinde codul (un fapt spus altfel) prinde verificarea făcută de Claude, după. */
+function editGuard(F, M, vocab, src) {
+  const texts = [
+      F.title || "",
+      ...F.parts.map((p) => p.h || ""),
+      ...(F.turns || []).map((t) => t.name),
+      ...(F.notes || []),
+      ...F.sents,
+    ].filter(Boolean),
+    S0 = texts.join(". "),
+    dia = /[ăâîșț]/i.test(S0);
+  const nums = new Set(numVals(S0)),
     flat = flatR(S0),
+    roots = rootsOf(S0),
     keep = keepOf(M),
-    LV0 = vocab || lowVocab(),
-    LV = LV0 ? new Set([...LV0, ...vocabOf(S0)]) : null,
-    starts = new Set((F.turns || []).map((t) => t.from));
+    LV = vocab || lowVocab();
+  /* cuvintele de rând și numele din script. La început de propoziție orice cuvânt are literă mare: e nume doar dacă nu-l știu ca vorbă de rând */
+  const W0 = new Set(),
+    N0 = new Set(),
+    lower = (t) =>
+      [...String(t).matchAll(/(?<![\p{L}\d])\p{Ll}[\p{L}]*/gu)].map((m) => foldR(m[0]));
+  for (const t of texts) for (const w of lower(t)) W0.add(w);
+  const like = (set, r, f) => set.has(r) || [...set].some((x) => x[0] === r[0] && f(x, r)),
+    common = ({ r, f }) =>
+      G3_STOP.has(r) ||
+      W0.has(r) ||
+      (!f &&
+        (like(W0, r, sameWord) ||
+          /(?:eam|[aiu]sem)$/.test(r) ||
+          (!!LV &&
+            LV.has(r.slice(0, 5)) &&
+            !/(?:escu|eanu|banu|(?<!p)aru|toru|oiu|ovici)$/.test(r))));
+  for (const t of texts) for (const x of capsOf(t)) for (const p of partsOf(x.c)) N0.add(p.r);
+  /* numele dintr-un text și vorbele lui, pentru comparat vechiul cu noul */
+  const lexOf = (t) => {
+    const N = new Set(),
+      W = new Set(lower(t));
+    for (const x of capsOf(t))
+      for (const p of partsOf(x.c)) ((!x.s && !x.all) || !common(p) ? N : W).add(p.r);
+    return ({ r, f }) => like(N, r, sameName) || (f ? W.has(r) : like(W, r, sameWord));
+  };
   /* o prescurtare ca „ONU” e în regulă dacă în script apare numele întreg */
+  const all = new Set(capsOf(S0).map((x) => foldR(x.c)[0]));
   const initials = (t) => {
     const pr = new Set(),
       l = new Set();
@@ -1184,144 +1569,340 @@ function editGuard(F, M, vocab, src) {
     return (c) =>
       pr.has(foldR(c).slice(0, 2)) && [...foldR(c)].every((k) => l.has(k) || all.has(k));
   };
-  const all = new Set(capsOf(S0).map((x) => foldR(x.c)[0])),
-    short = initials(S0);
+  const short = initials(S0);
+  /* o vorbă de rând ajunsă la început de propoziție */
+  const okCommon = (x) => !x.all && x.s && partsOf(x.c).every(common);
   const okName = (x, known) => {
-    const c = x.c;
-    if (x.all) return known(c) || short(c);
-    return c
-      .split(/['’-]/)
-      .every(
-        (p) =>
-          p.length < 3 ||
-          known(p) ||
-          G3_STOP.has(foldR(p)) ||
-          F_GENERIC.has(foldR(p)) ||
-          (LV ? LV.has(foldR(p).slice(0, 5)) && (x.s || /^\p{Ll}/u.test(p)) : x.s),
-      );
+    if (x.all) return known({ r: foldR(x.c) }) || short(x.c);
+    return partsOf(x.c).every(
+      (p) => known(p) || F_GENERIC.has(p.r) || (x.s && (common(p) || (!LV && !p.f))),
+    );
   };
-  const quotes = (t, k) =>
-    [...String(t).matchAll(/[„«"]([^”“»"]{6,})[”“»"]/g)]
-      .map((m) => flatR(m[1]))
-      .filter((q) => words(q).length >= k);
+  const inScript = ({ r, f }) => like(N0, r, sameName) || (!f && like(W0, r, sameWord));
   const near = (a, b, k) => F.sents.slice(Math.max(0, a - 1 - k), Math.min(F.n, b + k)).join(" ");
-  return (e) => {
-    const old = e.op === "adauga" ? "" : F.sents.slice(e.a - 1, e.b).join(" ");
-    const fix = (src || [])
-        .filter((x) => (e.op === "adauga" ? x.p === e.a : x.p >= e.a && x.p <= e.b))
-        .map((x) => x.ss || "")
-        .join(" "),
+  /* citatele din script și bucățile din ele care cad în propozițiile a–b; pre, post = citatul începe înainte sau se termină după */
+  const Q = (F.quotes || []).map((q) => ({ ...q, f: flatR(heardF(F, q.a, q.b)) }));
+  const spoken = flatR(F.sents.filter((s, i) => F.by?.[i]).join(" "));
+  const oldQuotes = (a, b) => {
+    const [s, z] = [F.sp[a - 1][0], F.sp[b - 1][1]];
+    return Q.filter((q) => q.from <= b && q.to >= a).map((q) => ({
+      k: F.raw.slice(q.a).match(/^(?:,,|''|.)/)[0],
+      f: flatR(heardF(F, Math.max(q.a, s), Math.min(q.b, z))),
+      pre: q.a < s,
+      post: q.b > z,
+    }));
+  };
+  const newQuotes = (t, from) => {
+    const { spans, open } = quoteSpans(t, from),
+      L = open ? spans.filter((x) => x[0] !== open.a).concat([[open.a, t.length]]) : spans;
+    return L.map(([a, b]) => ({
+      a,
+      f: flatR(t.slice(a, b)),
+      pre: !!from && a === 0,
+      post: !!open && a === open.a,
+    }));
+  };
+  const nW = (f) => f.trim().split(" ").length;
+  const alone = (p) => p <= F.n && !/[\p{L}\p{N}]/u.test(F.bare?.[p - 1] ?? "x"),
+    colon = (p) => p >= 1 && /:["”“»'’)\]*_]*$/.test(F.sents[p - 1]),
+    together = (p) => p >= 1 && p < F.n && !F.parts.some((x) => x.h && x.from === p + 1);
+  const cutBad = (e) => {
+    for (let p = e.a; p <= e.b; p++)
+      if (keep.has(p)) return "ar fi tăiat întrebarea mare, răspunsul sau un fir plătit mai târziu";
+    if (Q.some((q) => q.from <= e.b && q.to >= e.a && (q.from < e.a || q.to > e.b)))
+      return "ar fi tăiat o bucată dintr-un citat";
+    if (together(e.a - 1) && colon(e.a - 1)) return "ar fi tăiat ce anunța propoziția dinainte";
+    if (together(e.b) && colon(e.b)) return "ar fi tăiat propoziția care anunță ce urmează";
+    if (e.b < F.n && F.seg[e.b] === F.seg[e.b - 1] && alone(e.b + 1) && !alone(e.b))
+      return "ar fi lăsat un citat fără cel care îl spune";
+    for (let p = e.a; p <= e.b; p++) {
+      const t = tagOf(F, p);
+      if (t && e.b < F.n && F.seg[e.b] === F.seg[p - 1])
+        return `ar fi tăiat eticheta „${t.t}:”, iar restul rândului ar fi rămas fără ea`;
+    }
+    const listed = (M?.cuts || []).some((c) => c.a <= e.a && c.b >= e.b);
+    if (!listed) {
+      for (const p of F.parts) {
+        const n = Math.min(p.to, e.b) - Math.max(p.from, e.a) + 1;
+        if (n >= 4 && n >= (p.to - p.from + 1) * 0.7) return "ar fi tăiat aproape tot capitolul";
+      }
+      if (F.clock && F.clock.end(e.b) - F.clock.at(e.a) > 60)
+        return "ar fi tăiat peste un minut dintr-odată";
+    }
+    const s = F.sents[e.a - 1];
+    if (e.a > 1 && (F_CAVEAT.test(s) || new RegExp(RE_THUS.source).test(foldC(s, dia))))
+      return "ar fi tăiat sursa sau rezerva la ce s-a spus înainte";
+    return null;
+  };
+  /* cifrele, unitățile, datele */
+  const numbersBad = (e, old, n, fix) => {
+    const both = (t) => t.replace(/(?<!\p{L})(?:cei doi|cele două)(?!\p{L})/giu, " "),
+      left = numVals(both(old)),
+      oldN = left.slice(),
+      newN = numVals(both(n)),
       fixN = new Set(numVals(fix)),
-      inFix = bag(fix);
-    if (e.op === "taie") {
-      for (let p = e.a; p <= e.b; p++)
-        if (keep.has(p))
-          return "ar fi tăiat întrebarea mare, răspunsul sau un fir plătit mai târziu";
-      const listed = (M?.cuts || []).some((c) => c.a <= e.a && c.b >= e.b);
-      if (!listed) {
-        for (const p of F.parts) {
-          const n = Math.min(p.to, e.b) - Math.max(p.from, e.a) + 1;
-          if (n >= 4 && n >= (p.to - p.from + 1) * 0.7) return "ar fi tăiat aproape tot capitolul";
-        }
-        if (F.clock && F.clock.end(e.b) - F.clock.at(e.a) > 60)
-          return "ar fi tăiat peste un minut dintr-odată";
-      }
-      if (e.a > 1 && F_CAVEAT.test(F.sents[e.a - 1]))
-        return "ar fi tăiat sursa sau rezerva la ce s-a spus înainte";
-      return null;
+      plus = [];
+    for (const v of newN) {
+      const i = left.indexOf(v);
+      if (i >= 0) left.splice(i, 1);
+      else plus.push(v);
     }
-    const n = stripTodo(e.t),
-      oldN = numVals(old),
-      newN = numVals(n);
-    {
-      const left = oldN.slice(),
-        plus = [];
-      for (const v of newN) {
-        const i = left.indexOf(v);
-        if (i >= 0) left.splice(i, 1);
-        else plus.push(v);
-      }
-      const round = /(?<![\p{L}])(peste|aproape|cam|vreo|circa|în jur de)(?![\p{L}])/iu.test(n);
-      for (const v of plus.filter((v) => v > 2)) {
-        if (fixN.has(v)) continue;
-        if (round && oldN.some((x) => x && Math.abs(x - v) / x <= 0.07)) continue;
-        if (!nums.has(v)) return `aducea o cifră care nu e în script (${numTxt(v)})`;
-        if (left.length) return `punea altă cifră în loc (${numTxt(left[0])} → ${numTxt(v)})`;
-        if (e.op === "schimba" && oldN.includes(v))
-          return `repeta o cifră în locul alteia (${numTxt(v)})`;
-      }
+    const round =
+      /(?<![\p{L}])(peste|aproape|cam|vreo|circa|aproximativ|în jur de)(?![\p{L}])/iu.test(n);
+    for (const v of plus) {
+      if (fixN.has(v)) continue;
+      if (round && oldN.some((x) => x && Math.abs(x - v) / x <= 0.07)) continue;
+      if (!nums.has(v)) return `aducea o cifră care nu e în script (${numTxt(v)})`;
+      if (left.length) return `punea altă cifră în loc (${numTxt(left[0])} → ${numTxt(v)})`;
+      if (e.op === "schimba" && oldN.includes(v))
+        return `repeta o cifră în locul alteia (${numTxt(v)})`;
     }
-    const oldC = e.op === "schimba" ? capsOf(old).filter((x) => !okCommon(x)) : [],
-      newC = capsOf(n),
-      inOld = bag(old),
-      inNew = bag(n),
-      local = bag(
-        e.op === "schimba" ? near(e.a, e.b, 6) + " " + (F.parts[partOf(F, e.a)]?.h || "") : S0,
-      );
-    for (const x of newC)
-      if (!okName(x, has) && !inFix(x.c)) return `aducea un nume care nu e în script (${x.c})`;
-    if (e.op === "schimba") {
-      const lost = oldC.find((x) => !inNew(x.c));
-      for (const x of newC) {
-        if (inOld(x.c) || inFix(x.c) || okCommon(x) || (x.all && initials(old)(x.c))) continue;
-        if (lost) return `punea alt nume în loc (${lost.c} → ${x.c})`;
-        if (!okName(x, local)) return `aducea un nume din altă parte a filmului (${x.c})`;
-      }
-      const uo = unitsOf(old + " " + fix),
-        un = unitsOf(n);
-      const ul = [...uo].find((u) => !un.has(u)),
-        up = [...un].find((u) => !uo.has(u));
-      if (ul && up && oldN.length + newN.length > 0 && ul.slice(0, 3) !== up.slice(0, 3))
-        return `schimba unitatea (${ul} → ${up})`;
+    for (const [name, of, any] of F_SWAP) {
+      const o = of(old + ". " + fix),
+        x = of(n),
+        up = [...x].find((w) => !o.has(w)),
+        ul = [...o].find((w) => !x.has(w));
+      if (up && ul) return `schimba ${name} (${ul} → ${up})`;
+      if (up && any && !of(S0).has(up)) return `aducea ceva ce nu e în script (${up})`;
       if (
-        ul &&
-        up &&
-        /^(luni|ani|zile|ore|saptamani)$/.test(ul) &&
-        /^(luni|ani|zile|ore|saptamani)$/.test(up)
+        ul === "jumatate" &&
+        /(?<!\p{L})(?:tot|toți|toată|toate|întreg\p{L}*)(?!\p{L})/iu.test(n) &&
+        !/(?<!\p{L})(?:tot|toți|toată|toate|întreg\p{L}*)(?!\p{L})/iu.test(old)
       )
-        return `schimba unitatea (${ul} → ${up})`;
-      if (e.a === e.b && !fix && negOf(old) !== negOf(n))
-        return negOf(old) ? "scotea un „nu”" : "punea un „nu” care nu era";
-      if (!fix && F_HEDGE.test(old) && !F_HEDGE.test(n)) return "scotea sursa sau un „poate”";
+        return "schimba mărimea (jumătate → tot)";
     }
-    for (const q of quotes(e.t, 2))
-      if (!flat.includes(q.trim()) && !flatR(fix).includes(q.trim()))
-        return "punea între ghilimele vorbe care nu sunt în script";
-    if (e.op === "schimba") {
-      const f = flatR(e.t),
-        nq = quotes(e.t, 2);
-      for (const q of quotes(old, 3)) {
-        if (f.includes(q.trim())) continue;
-        const part = nq.filter((x) => q.includes(x.trim()));
-        if (!part.length || part.reduce((a, x) => a + words(x).length, 0) < words(q).length * 0.4)
-          return "schimba un citat";
-      }
-      for (let p = e.a + 1; p <= e.b; p++) {
-        if (starts.has(p)) return "amesteca vorbele a doi oameni";
-        if (F.parts.some((x) => x.h && x.from === p)) return "trecea peste un titlu de capitol";
-      }
-      for (let p = e.a; p < e.b; p++)
-        if (F.pause[p - 1] && !/…|\.\.\./.test(e.t)) return "scotea o pauză pusă de autor („…”)";
-      for (let p = e.a; p <= e.b; p++)
-        if (keep.has(p)) {
-          const o = F.sents[p - 1],
-            k = overlapF(o, e.t),
-            q = /\?/.test(o) && /\?/.test(e.t);
-          if (e.a === e.b ? !(k >= 0.34 || q) : !(k >= 0.4 || (q && k >= 0.2)))
-            return "ar fi scos întrebarea mare, răspunsul sau un fir plătit mai târziu";
-        }
+    if (e.op !== "schimba") return null;
+    const qo = qtyOf(old),
+      qn = qtyOf(n),
+      uo = unitsOf(old + " " + fix),
+      un = unitsOf(n);
+    /* „trei bărci” → „o barcă”: la singular se schimbă vocalele, deci se compară consoanele */
+    const bone = (w) => w[0] + w.slice(1, 5).replace(/[aeiou]/g, "");
+    for (const q of qo.filter((q) => q.v > 1 && left.includes(q.v) && q.n))
+      for (const m of foldR(n).matchAll(/(?<![a-z])(?:un|o|unui|unei)\s+(?:singura?\s+)?([a-z]+)/g))
+        if (bone(m[1]) === bone(q.n) || (q.n === "oame" && /^om/.test(m[1])))
+          return `punea altă cifră în loc (${numTxt(q.v)} → 1)`;
+    /* „de la 5% la 9%” → „de la 9% la 5%” */
+    const back = rangesOf(n);
+    for (const [x, y] of rangesOf(old))
+      if (back.some(([p, q]) => p === y && q === x) && !back.some(([p, q]) => p === x && q === y))
+        return `întorcea cifrele (${numTxt(x)} și ${numTxt(y)})`;
+    /* „200 de metri lungime” → „200 de metri înălțime” */
+    if (qo.length) {
+      const size = wordSet(/(?<![a-z])(lung|lat|inalt|adanc|gros|diametr|suprafat)[a-z]*/g),
+        [was, is] = [size(old), size(n)],
+        no = [...was].find((w) => !is.has(w)),
+        yes = [...is].find((w) => !was.has(w));
+      if (no && yes) return "schimba ce s-a măsurat (lungime, lățime, înălțime)";
+    }
+    for (const q of qn) {
+      const same = qo.filter((x) => x.v === q.v);
+      if (!same.length || fixN.has(q.v)) continue;
+      /* „2 camioane și 7 soldați” → „7 camioane și 2 soldați” */
+      if (
+        q.n &&
+        !q.u &&
+        same.every((x) => x.n !== q.n) &&
+        qo.some((x) => x.v !== q.v && x.n === q.n)
+      )
+        return `punea cifra ${numTxt(q.v)} la alt lucru`;
+      const u = same.every((x) => x.u) && same[0].u;
+      if (q.u && u && !same.some((x) => x.u === q.u)) return `schimba unitatea (${u} → ${q.u})`;
+      if (!q.u && u && (u === "la sută" || !un.has(u)))
+        return `scotea unitatea de lângă ${numTxt(q.v)} (${u})`;
+      if (q.u && !u && !unitsOf(S0).has(q.u) && !qtyOf(S0).some((x) => x.u === q.u))
+        return `aducea o unitate care nu e în script (${q.u})`;
+      const ab = same.every((x) => x.ab) && same[0].ab;
+      if (q.ab === "-" ? !same.some((x) => x.ab === "-") : ab === "-")
+        return `schimba semnul de lângă ${numTxt(q.v)} (minus)`;
+      if (ab && !qn.some((x) => x.v === q.v && x.ab === ab))
+        return `scotea sau schimba „cam”, „peste” ori „cel mult” de lângă ${numTxt(q.v)}`;
+    }
+    const ul = [...uo].find((u) => !un.has(u)),
+      up = [...un].find((u) => !uo.has(u)),
+      time = /^(luni|ani|zile|ore|săptămâni)$/;
+    if (ul && up && (oldN.length + newN.length > 0 || (time.test(ul) && time.test(up))))
+      return `schimba unitatea (${ul} → ${up})`;
+    return null;
+  };
+  const namesBad = (e, old, n, fix) => {
+    const inFix = lexOf(fix),
+      newC = capsOf(n),
+      has = (f, x) => (x.all ? f({ r: foldR(x.c) }) : partsOf(x.c).every(f));
+    for (const x of newC)
+      if (!okName(x, inScript) && !(fix && has(inFix, x)))
+        return `aducea un nume care nu e în script (${x.c})`;
+    if (e.op !== "schimba") return null;
+    const oldC = capsOf(old).filter((x) => !okCommon(x)),
+      inOld = lexOf(old),
+      inNew = lexOf(n),
+      local = lexOf(near(e.a, e.b, 6) + ". " + (F.parts[partOf(F, e.a)]?.h || "")),
+      by = lexOf(F.by?.[e.a - 1] || ""),
+      lost = oldC.find((x) => !has(inNew, x));
+    for (const x of newC) {
+      if (has(inOld, x) || (fix && has(inFix, x)) || okCommon(x) || has(by, x)) continue;
+      if (x.all && initials(old)(x.c)) continue;
+      if (lost) return `punea alt nume în loc (${lost.c} → ${x.c})`;
+      if (!okName(x, local)) return `aducea un nume din altă parte a filmului (${x.c})`;
     }
     return null;
-    function okCommon(x) {
+  };
+  /* „nu”, sursa și rezerva. Propozițiile corectate după o sursă găsită (free = restul) au voie să le schimbe */
+  const meaningBad = (e, old, n, fix, free) => {
+    const no = negsOf(old),
+      nn = negsOf(n),
+      R = rootsOf(n);
+    if (nn > no + negsOf(fix)) return "punea un „nu” care nu era";
+    const C = clausesOf(old).filter((c) => c.r.size);
+    /* un „nu” poate pleca doar cu tot ce spunea el */
+    const nf = negsOf(free.join(" "));
+    if (nn < nf) {
+      const gone = clausesOf(free.join(" ")).filter(
+        (c) => c.neg && c.r.size && part(c.r, R) < 0.34,
+      ).length;
+      if (nn < nf - gone || (!nn && e.a === e.b && negsOf(old, false))) return "scotea un „nu”";
+    }
+    if (no && nn) {
+      const D = clausesOf(n);
+      for (const c of C.filter((c) => c.r.size > 1)) {
+        /* „Luni, satul s-a trezit fără lac” → „Satul s-a trezit fără lac luni”: ziua doar a intrat în propoziția cu „fără” */
+        const same = D.filter((d) => part(c.r, d.r) >= 0.75 && (c.neg || part(d.r, c.r) >= 0.5));
+        if (same.length && same.every((d) => d.neg !== c.neg))
+          return "muta un „nu” de la un lucru la altul";
+      }
+    }
+    const says = srcOf(n, dia, true),
+      maybe = F_MAYBE.test(foldC(n, dia)),
+      anon = says.some((x) => !x.w && !x.k.size);
+    for (const s of free) {
+      const own = rootsOf(s);
+      if (e.a !== e.b && part(own, R) < 0.2) continue;
+      for (const m of srcOf(s, dia)) {
+        const who = [...m.k];
+        if (
+          m.w
+            ? part(m.w, R) >= 0.5 && !maybe && !anon && !who.some((r) => R.has(r) && !m.w.has(r))
+            : who.length
+              ? !(
+                  says.length &&
+                  (anon || who.some((r) => R.has(r) || says.some((x) => x.k.has(r))))
+                )
+              : !says.length && !maybe
+        )
+          return "scotea sursa sau un „poate”";
+      }
+      if (F_MAYBE.test(foldC(s, dia)) && !maybe && !anon) return "scotea sursa sau un „poate”";
+    }
+    return null;
+  };
+  /* o sursă nouă: „un studiu arată”, „potrivit poliției”, când scriptul nu pomenește așa ceva */
+  const sourceNew = (n, fix) => {
+    const f = foldC(n, dia),
+      R = rootsOf(fix);
+    for (const m of [...f.matchAll(RE_PROOF), ...f.matchAll(RE_FROM)]) {
+      const k = m[0]
+        .split(/[^a-z0-9]+/)
+        .filter((w) => !RE_SAYW.test(w))
+        .map(srcKey)
+        .filter(Boolean);
+      if (
+        k.length &&
+        !k.some(
+          (r) => roots.has(r) || R.has(r) || (r === "stud" && /studiu|studii|cercet/i.test(S0)),
+        )
+      )
+        return `aducea o sursă care nu e în script (${m[0].trim().split(/\s+/).slice(0, 3).join(" ")})`;
+    }
+    return null;
+  };
+  const quotesBad = (e, fix) => {
+    const old = e.op === "schimba" ? oldQuotes(e.a, e.b) : [],
+      now = newQuotes(e.t, old[0]?.pre ? old[0].k : undefined),
+      f = flatR(e.t);
+    for (const q of old) {
+      const i = now.findIndex((x) => x.f === q.f && x.pre === q.pre && x.post === q.post);
+      if (i >= 0) now.splice(i, 1);
+      else if (q.pre || q.post || (nW(q.f) >= 3 && !f.includes(q.f))) return "schimba un citat";
+    }
+    for (const x of now) {
+      if (x.post) return "lăsa un citat neînchis";
+      if (nW(x.f) < 2 || Q.some((q) => q.f.includes(x.f)) || flatR(fix).includes(x.f)) continue;
+      if (spoken.includes(x.f)) continue;
+      /* o poreclă sau un titlu de cel mult trei vorbe poate primi ghilimele, dacă nu pare spus de cineva */
+      if (nW(x.f) <= 3 && flat.includes(x.f) && !/:\s*$/.test(e.t.slice(0, x.a))) continue;
       return (
-        !x.all &&
-        x.s &&
-        !!LV &&
-        x.c
-          .split(/['’-]/)
-          .every((p) => p.length < 3 || G3_STOP.has(foldR(p)) || LV.has(foldR(p).slice(0, 5)))
+        "punea între ghilimele vorbe care nu sunt în script" +
+        (flat.includes(x.f) ? " ca citat" : "")
       );
     }
+    return null;
+  };
+  return (e) => {
+    if (e.op === "taie") return cutBad(e);
+    const add = e.op === "adauga",
+      old = add ? "" : F.sents.slice(e.a - 1, e.b).join(" "),
+      mine = (src || []).filter((x) => (add ? x.p === e.a : x.p >= e.a && x.p <= e.b)),
+      fix = mine.map((x) => x.ss || "").join(" "),
+      n = stripTodo(e.t);
+    if (add) {
+      const at = e.next || e.a <= 0 ? F.sp[Math.max(0, e.a)][0] : F.sp[e.a - 1][1];
+      if (Q.some((q) => q.a < at && q.b > at)) return "punea vorbe în mijlocul unui citat";
+      if (!e.next && together(e.a) && colon(e.a))
+        return "se punea între o propoziție și ce anunță ea";
+    }
+    const bad =
+      numbersBad(e, old, n, fix) ||
+      namesBad(e, old, n, fix) ||
+      (!add &&
+        meaningBad(
+          e,
+          old,
+          n,
+          fix,
+          F.sents.slice(e.a - 1, e.b).filter((s, i) => !mine.some((x) => x.p === e.a + i)),
+        )) ||
+      sourceNew(n, fix) ||
+      quotesBad(e, fix);
+    if (bad) return bad;
+    if (add) return null;
+    /* un marcaj pleacă doar când o sursă cu link spune ce lipsea, iar textul nou folosește cifra sau numele din ea */
+    if (todosOf(e.t).length < todosOf(old).length) {
+      const inFix = lexOf(fix),
+        N = new Set(numVals(fix)),
+        sure = new Set(
+          capsOf(`${n}. ${fix}`)
+            .filter((x) => !x.s)
+            .flatMap((x) => partsOf(x.c).map((p) => p.r)),
+        );
+      if (
+        !mine.some((x) => urlKey(x.url)) ||
+        !(
+          numVals(n).some((v) => N.has(v)) ||
+          capsOf(n).some((x) => partsOf(x.c).some((p) => (p.f || sure.has(p.r)) && inFix(p)))
+        )
+      )
+        return "scotea un marcaj [de verificat]";
+    }
+    for (let p = e.a; p <= e.b; p++) {
+      if (p > e.a) {
+        if ((F.turns || []).some((t) => t.from === p) || F.by?.[p - 1] !== F.by?.[p - 2])
+          return "amesteca vorbele a doi oameni";
+        if (F.parts.some((x) => x.h && x.from === p)) return "trecea peste un titlu de capitol";
+      }
+      const t = tagOf(F, p);
+      if (t?.man && !(part(rootsOf(t.t), rootsOf(e.t)) > 0)) return `scotea „${t.t}:”`;
+    }
+    for (let p = e.a; p < e.b; p++)
+      if (F.pause[p - 1] && !/…|\.\.\./.test(e.t)) return "scotea o pauză pusă de autor („…”)";
+    for (let p = e.a; p <= e.b; p++)
+      if (keep.has(p)) {
+        const o = F.sents[p - 1],
+          k = overlapF(o, e.t),
+          q = /\?/.test(o) && /\?/.test(e.t);
+        if (e.a === e.b ? !(k >= 0.34 || q) : !(k >= 0.4 || (q && k >= 0.2)))
+          return "ar fi scos întrebarea mare, răspunsul sau un fir plătit mai târziu";
+      }
+    return null;
   };
 }
 const lo = (c) => (c.from === 1 ? 0 : c.from);
@@ -1331,13 +1912,38 @@ function readEdits(text, F, c, guard) {
   const used = new Set(),
     plus = new Set();
   let any = false;
-  const who = [...new Set((F.turns || []).map((t) => t.name))];
-  const clean = (t) => {
-    let s = String(t).replace(/\s+/g, " ").trim();
-    for (const w of who)
-      for (const b of [`[${w}]`, `${w}:`]) if (s.startsWith(b)) s = s.slice(b.length).trim();
-    return s;
+  /* „[Mihai] …” sau „Mihai: …” la începutul textului spune cine ar trebui să vorbească; numele nu intră în text */
+  const names = new Map((F.turns || []).map((t) => [keyR(t.name), t.name]));
+  const label = (s) => {
+    const m = s.match(
+      /^[*_]{0,3}(?:\[([^\]]{1,40})\]\s*:?|([^:.!?„“”"[\]*_]{1,40}?)\s*:)[*_]{0,3}\s*(?=\S)/,
+    );
+    if (!m) return null;
+    const n = (m[1] || m[2]).trim(),
+      k = keyR(n);
+    const known = names.get(k) || (k === NARATOR ? NARATOR : null);
+    if (known) return { n: known, len: m[0].length };
+    /* un om de care scriptul nu știe; „[CADRU: …]”, „[de verificat]” și „Pe scurt: …” rămân text */
+    return names.size && (F_ROLE.test(k) || isFirst(k.split(" ")[0])) && !F_STAGE.test(k)
+      ? { n, len: m[0].length }
+      : null;
   };
+  const clean = (t) => {
+    let s = String(t).replace(/\s+/g, " ").trim(),
+      by = null;
+    for (let l = label(s); l && (!by || keyR(l.n) === keyR(by)); l = label(s)) {
+      by = l.n;
+      s = s.slice(l.len).trim();
+    }
+    /* un alt nume mai încolo în text: vorbele a doi oameni */
+    const two =
+      names.size > 0 &&
+      [...s.matchAll(/[.!?…]["”“»]?\s+(?=\p{Lu})|\s(?=\[)/gu)].some((m) =>
+        label(s.slice(m.index + m[0].length)),
+      );
+    return { t: s, by, two };
+  };
+  const speaker = (p) => F.by?.[p - 1] || NARATOR;
   for (const x of parseLines(text)) {
     const op = foldA(x.op).trim();
     if (op === "nimic") {
@@ -1348,7 +1954,7 @@ function readEdits(text, F, c, guard) {
     any = true;
     const why = cut(txtOf(x.de_ce) || "", 160);
     let e = null;
-    const t = typeof x.text === "string" ? clean(x.text) : "";
+    const { t, by, two } = clean(typeof x.text === "string" ? x.text : "");
     if (op !== "taie") {
       if (!t) continue;
       if (t.length > 2000) {
@@ -1365,6 +1971,8 @@ function readEdits(text, F, c, guard) {
       if (plus.has(a + "|" + flatR(t))) continue;
       plus.add(a + "|" + flatR(t));
       e = { op, a: Math.round(a), t, w: why };
+      /* „[Mihai] …” pus după răspunsul lui Ion: intră la începutul replicii lui Mihai, dacă ea urmează */
+      if (by && by !== speaker(Math.max(1, e.a)) && e.a < F.n && F.who[e.a] === by) e.next = true;
     } else {
       let a = numIn(x.de_la),
         b = numIn(x.pana_la) ?? a;
@@ -1384,7 +1992,23 @@ function readEdits(text, F, c, guard) {
     }
     if (!e) continue;
     if (e.op === "schimba" && F.pause[e.b - 1]) e.t = e.t.replace(/\s*(…|\.\.\.)\s*$/, "") || e.t;
-    const bad = guard(e);
+    if (e.op === "schimba") {
+      const was = F.sents.slice(e.a - 1, e.b).join(" ");
+      e.t = keepMarks(was, e.t);
+      if (flatR(e.t) === flatR(was)) continue;
+      /* când citatul continuă în propoziția următoare, ghilimelele puse la capăt l-ar rupe; la fel cele puse la început, când el vine de dinainte */
+      if (F.quotes?.some((q) => q.from <= e.b && q.to > e.b))
+        e.t = e.t.replace(/\s*(?:["”“»]|'')\s*$/, "");
+      if (F.quotes?.some((q) => q.from < e.a && q.to >= e.a))
+        e.t = e.t.replace(/^\s*(?:["„“«]|,,|'')\s*/, "");
+    }
+    const here = speaker(Math.max(1, e.a));
+    const bad =
+      e.op !== "taie" && by && by !== here && !e.next
+        ? `era scrisă pentru „${by}”, dar acolo vorbește ${here === NARATOR ? here : `„${here}”`}`
+        : e.op !== "taie" && two
+          ? "amesteca vorbele a doi oameni"
+          : guard(e);
     if (bad) {
       no.push({
         op: e.op,
@@ -1427,7 +2051,7 @@ function spliceFilm(F, edits, o = {}) {
   const notesIn = (a, b) => {
     const l = [];
     for (let i = a; i < b; i++)
-      if (F.hid[i] === 1 && (R[i] === "[" || R[i] === "{")) {
+      if (F.hid[i] === 1 && /[[{(]/.test(R[i])) {
         let j = i;
         while (j < b && F.hid[j] === 1) j++;
         l.push(R.slice(i, j).trim());
@@ -1437,7 +2061,7 @@ function spliceFilm(F, edits, o = {}) {
   };
   for (const e of E) {
     if (e.op === "adauga") {
-      if (e.a <= 0) put(F.sp[0][0], W(e.t) + " ");
+      if (e.a <= 0 || (e.next && e.a < F.n)) put(F.sp[Math.max(0, e.a)][0], W(e.t) + " ");
       else put(F.sp[e.a - 1][1], " " + W(e.t));
       continue;
     }
@@ -1467,9 +2091,14 @@ function spliceFilm(F, edits, o = {}) {
       .join(" ");
     if (t) put(F.sp[e.a - 1][0], t);
   }
+  /* numele, titlul sau semnul de listă pleacă doar când nu mai rămâne nimic sub el, nici măcar ceva adăugat */
+  const added = new Set(
+    E.filter((e) => e.op === "adauga").map((e) => (e.next ? e.a + 1 : Math.max(1, e.a))),
+  );
+  const gone1 = (p) => out0.has(p) && !added.has(p);
   const allOut = (a, b) => {
     if (b < a) return false;
-    for (let p = a; p <= b; p++) if (!out0.has(p)) return false;
+    for (let p = a; p <= b; p++) if (!gone1(p)) return false;
     return true;
   };
   for (const t of F.turns) if (allOut(t.from, t.to)) kill(t.a, t.b);
@@ -1481,7 +2110,7 @@ function spliceFilm(F, edits, o = {}) {
       const [s, z] = F.sp[p - 1];
       if (z > r.a && s < r.b) {
         any = true;
-        if (!out0.has(p)) all = false;
+        if (!gone1(p)) all = false;
       }
     }
     if (any && all) kill(m.a, m.b);
@@ -1532,7 +2161,9 @@ const editCount = (E) => {
   );
 };
 const editsOf = (doc) =>
-  Array.isArray(doc.analysis?.rewrite?.edits) ? doc.analysis.rewrite.edits.filter(isObj) : [];
+  Array.isArray(doc.analysis?.rewrite?.edits) && !fx(doc).stale
+    ? doc.analysis.rewrite.edits.filter(isObj)
+    : [];
 /* pentru ecran: pe capitole, cu schimbările însemnate */
 function newFilmText(doc) {
   const F = fx(doc),
@@ -1556,12 +2187,20 @@ function newFilmText(doc) {
     };
   });
 }
+/* „Nota: ce scria în caiet” și „Toma: cine era?” ar fi luate, la următoarea analiză, drept notă de imagine sau replică */
+const safeHead = (t) =>
+  t.replace(/^([^:]{1,30}):\s*/, (m, l) => {
+    const k = keyR(l);
+    return NOTE_LABELS.has(k) || VOICE_LABELS.has(k) || F_ROLE.test(k) || isFirst(k.split(" ")[0])
+      ? `${l} – `
+      : m;
+  });
 /* de copiat: textul întreg. Unde autorul n-avea titluri de capitol, le pune laboratorul, scrise cu majuscule */
 const filmPlain = (doc) => {
   const F = fx(doc),
     names = F.auto
       ? F.parts.map((p, i) =>
-          chName(doc, i)
+          safeHead(chName(doc, i))
             .toUpperCase()
             .replace(/[.!…,;:]+$/, ""),
         )
@@ -1586,12 +2225,27 @@ const mergeEdits = (old, got, c) =>
     .concat(got);
 const checkPromptF = (ctx, L) => {
   const F = ctx.F,
-    q = (a, b) => F.sents.slice(Math.max(0, a - 1), Math.max(0, b)).join(" ");
+    q = (a, b) => {
+      const o = [];
+      for (let k = Math.max(1, a); k <= Math.min(F.n, b); k++)
+        o.push(whoTag(F, k, k === Math.max(1, a)) + F.sents[k - 1]);
+      return o.join(" ");
+    };
+  /* cine spune textul nou */
+  const by = (e) => F.by[(e.next ? e.a + 1 : Math.max(1, e.a)) - 1] || NARATOR;
   return `Ești redactor de fapte la un film lung de YouTube. FILMUL: ${filmLine(ctx)}. Un editor a propus schimbările de mai jos. NU judeci stilul și nu propui altele. Pentru fiecare spui un singur lucru: dacă se schimbă un FAPT: cine, ce, cât, când, unde, de ce, cine o spune, sau dacă sună mai sigur decât înainte; la o tăietură, dacă rămâne în film o afirmație fără sursa sau rezerva ei; la o adăugire, dacă spune ceva ce nu reiese din film.
+Vorbele pe care textul filmului le pune între ghilimele, de orice fel, sunt citate: rămân cuvânt cu cuvânt, întregi și spuse de același om; dacă lipsește un cuvânt, e altul sau sunt puse la altcineva, scrii "altfel".${F.turns.length ? ` Numele din paranteze pătrate e cel care vorbește, până la următorul nume: dacă vorbele sau faptele unuia ajung la altul, scrii "altfel".` : ""}
 ${L.map((e, i) => {
   const b = e.op === "adauga" ? e.a : e.b,
     a = e.op === "adauga" ? e.a + 1 : e.a;
-  return `${i + 1}. [${e.op === "adauga" ? "adaugă" : e.op === "taie" ? "taie" : "schimbă"}] ÎNAINTE: „${cut(q(a - 2, a - 1), 260)}”${e.op === "adauga" ? "" : ` VECHI: „${cut(q(e.a, e.b), 900)}”`}${e.t ? ` NOU: „${e.t}”` : ""} DUPĂ: „${cut(q(b + 1, b + 2), 260)}”`;
+  return `${i + 1}. [${e.op === "adauga" ? "adaugă" : e.op === "taie" ? "taie" : "schimbă"}] ${[
+    `ÎNAINTE: ${cut(q(a - 2, a - 1), 260) || "(începutul filmului)"}`,
+    e.op === "adauga" ? "" : `VECHI: ${cut(q(e.a, e.b), 900)}`,
+    e.t ? `NOU${F.turns.length ? ` (spune ${by(e)})` : ""}: ${e.t}` : "",
+    `DUPĂ: ${cut(q(b + 1, b + 2), 260) || "(sfârșitul filmului)"}`,
+  ]
+    .filter(Boolean)
+    .join(" | ")}`;
 }).join("\n")}
 
 Scrie câte o linie JSON pentru FIECARE, în ordine, fără alt text: {"i":1,"v":"la fel","de_ce":null}
@@ -2069,6 +2723,8 @@ const halfFilm = (doc) => {
   return d;
 };
 function failedF(doc) {
+  /* o analiză făcută cu altă împărțire a textului nu se poate continua, doar reface */
+  if (fx(doc).stale) return [];
   const A = isObj(doc.analysis) ? doc.analysis : {},
     s = isObj(A.state) ? A.state : {},
     o = [];

@@ -118,6 +118,7 @@ function secRewriteF(doc, live) {
   const A = isObj(doc.analysis) ? doc.analysis : {},
     R = isObj(A.rewrite) ? A.rewrite : null;
   if (!R || !Array.isArray(R.edits)) return pendF(doc, "rewrite", live);
+  if (fx(doc).stale) return staleNote;
   const T = newFilmText(doc),
     F = fx(doc);
   const E = editsOf(doc);
@@ -547,11 +548,31 @@ const oldBox = (doc, live) =>
   live || doc.old || !S.db
     ? ""
     : `<details data-old="${esc(doc.slug)}"><summary>Analize mai vechi</summary><div data-old-list class="small">Se caută…</div></details>`;
-/* o paranteză pătrată uitată deschisă */
+/* cum a citit laboratorul textul: ce n-a socotit rostit, o paranteză pătrată uitată deschisă, o analiză făcută cu o citire mai veche */
+const staleNote = `<p class="honest small"><b>Analiza asta e făcută cu o variantă mai veche a laboratorului, care împărțea altfel textul în propoziții.</b> Ca să nu ajungă în locuri greșite, schimbările din ea nu mai sunt puse în text, iar minutele de la hartă, sfaturi și fapte pot fi decalate. Analizează din nou filmul ca să ai textul îmbunătățit la zi.</p>`;
+const skipNote = (F) => {
+  const n = F.skip?.length || 0,
+    k = F.loud?.length || 0,
+    ul = (l) =>
+      `<ul class="lessons">${l
+        .slice(0, 80)
+        .map((t) => `<li>${esc(cut(t, 200))}</li>`)
+        .join("")}</ul>`;
+  return (
+    (n
+      ? `<details class="small" data-skip><summary>${n === 1 ? "Un rând sau o paranteză e luată drept notă de imagine sau de scenă și nu se socotește rostită" : `${n} ${de(n)}rânduri sau paranteze sunt luate drept note de imagine sau de scenă și nu se socotesc rostite`}</summary>${ul(F.skip)}<p>Rămân în text, dar nu intră la minute, la reguli și la ce citește Claude ca vorbă. Dacă ceva de aici se spune cu voce, scoate-i parantezele sau eticheta din față („Ecran:”, „Video:”) și analizează din nou.</p></details>`
+      : "") +
+    (k
+      ? `<details class="small" data-loud><summary>${k === 1 ? "Un rând începe ca o notă de imagine, dar se socotește rostit" : `${k} ${de(k)}rânduri încep ca o notă de imagine, dar se socotesc rostite`}</summary>${ul(F.loud)}<p>Au propoziții de spus, deci intră la minute și la reguli. Dacă ceva de aici e doar pentru imagine, pune-l între paranteze pătrate și analizează din nou.</p></details>`
+      : "")
+  );
+};
 const openNote = (F) =>
-  F.open?.length
+  (F.stale ? staleNote : "") +
+  (F.open?.length
     ? `<p class="honest small"><b>${F.open.length === 1 ? "O paranteză pătrată nu e închisă" : F.open.length + " paranteze pătrate nu sunt închise"}:</b> „${esc(F.open[0])}”. Am luat ca notă de imagine doar rândul acela, deci ce urmează se socotește rostit. Dacă nota ține mai mult, pune „]” la capătul ei.</p>`
-    : "";
+    : "") +
+  skipNote(F);
 function renderFilmResult(doc, live) {
   const box = $("#resultBox");
   const A = isObj(doc.analysis) ? doc.analysis : {},
@@ -1014,7 +1035,7 @@ async function rerunFilm(src, mode) {
   const doc = JSON.parse(JSON.stringify(src));
   delete doc.id;
   const old = isObj(src.analysis) ? JSON.parse(JSON.stringify(src.analysis)) : null;
-  const all = mode === "all" || !old;
+  const all = mode === "all" || !old || fx(src).stale;
   const A = all
     ? newA({
         rerunOf: old?.atISO || null,
@@ -1419,6 +1440,8 @@ document.addEventListener("click", (e) => {
       ...(x.script ? { script: x.script } : {}),
       analysis: x.analysis,
       old: true,
+      /* arhivele de până acum nu spun câte propoziții avea textul: nu se poate ști dacă numerele din ele mai sunt bune */
+      ...(isFilm(c) && !isObj(x.input) ? { sentences: null, words: null } : {}),
     };
     S.pick = slug;
   } else S.oldDoc = null;

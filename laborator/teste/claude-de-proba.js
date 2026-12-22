@@ -80,6 +80,9 @@
   };
   const numbered = (p) => [...p.matchAll(/^(\d+)\. (.*)$/gm)].map((m) => [+m[1], m[2]]);
   const answer = (p, o) => {
+    /* un test poate pune el răspunsul: [ce scrie în cerere, ce răspunde Claude] */
+    const said = (window.__SAY || []).find(([part]) => p.includes(part));
+    if (said) return said[1];
     if (p.includes("Fă-i HARTA")) {
       if (MODE === "mapfail" && !window.__resume) throw { code: "upstream_error", message: "x" };
       const nums = numbered(p),

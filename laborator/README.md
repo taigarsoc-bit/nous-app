@@ -22,15 +22,17 @@ studii și același statut (ține, efect mic, contestat, mort la replicare). Sta
 Primește scriptul cu titlurile capitolelor pe rânduri separate (merge și înainte de filmare) și, dacă le ai, filmul gata
 și coperta.
 
-1. Împarte filmul în capitole, socotește minutele și verifică regulile numărate din text.
+1. Împarte filmul în capitole, socotește minutele și verifică regulile numărate din text. Arată separat ce a luat drept
+   notă de imagine sau de scenă și nu a socotit rostit, ca o greșeală de citire să se vadă.
 2. Face harta filmului: întrebarea care îl ține, unde vine răspunsul, ce rămâne deschis după fiecare capitol, ce detalii
    sunt puse și plătite, ce se poate tăia.
 3. Trece filmul prin aceleași legi din atlas.
 4. Scoate lista faptelor de verificat și cifrele din script care nu se leagă între ele. Unde e disponibilă căutarea pe
    internet, le caută pe cele riscante și pune linkurile găsite.
 5. Îmbunătățește textul prin schimbări, tăieturi și adăugiri. Ce nu atinge rămâne literă cu literă, cu tot cu notele de
-   imagine și numele celor care vorbesc. O schimbare care aduce cifre, nume sau citate care nu erau în script, amestecă
-   vorbele a doi oameni sau scoate întrebarea mare e respinsă de pagină.
+   imagine și numele celor care vorbesc. Pagina respinge o schimbare care aduce cifre, nume, surse sau citate care nu
+   erau în script, atinge un citat, scoate un „nu”, o sursă, un „poate” sau un marcaj [de verificat], amestecă vorbele a
+   doi oameni sau scoate întrebarea mare. Toate cele respinse se văd în pagină, cu motivul.
 6. Propune trei titluri cu coperta lor, se uită la coperta ta la mărimea de pe telefon și pregătește capitolele pentru
    descriere.
 7. După publicare primește cifrele de la YouTube și arată unde cade linia de retenție și ce se aude acolo.
