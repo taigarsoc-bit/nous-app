@@ -176,7 +176,7 @@ const adUnproven = (doc) => {
 };
 /* Regulile numărate din text, la materialul de acum sau la o variantă nouă. La o pagină, varianta e doar o bucată din
    ea, deci ce ține de toată pagina (prețul, firma, returul) nu se socotește la niciuna. */
-const R_WHOLE = ["r19", "r35", "r36", "r43"];
+const R_WHOLE = ["r19", "r35", "r36", "r43", "r60", "r61", "r62", "r64"];
 /* Prețul tăiat dintr-o variantă e cel scris în ea, nu cel din formular: poate tocmai pe el l-a reparat. */
 function adPiecePrice(price, text) {
   const P = isObj(price) ? price : {},

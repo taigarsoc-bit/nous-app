@@ -113,6 +113,8 @@ const READERS = [
   "reclame/text.js",
   "reclame/google.js",
   "reclame/altceva.js",
+  "reclame/pret.js",
+  "reclame/mesaje.js",
   "reclame/cifre.js",
   "reclame/intrebari.js",
   "reclame/pasi.js",

@@ -981,6 +981,67 @@ const R_META = {
     why: "Dacă trebuie să mai întrebe ceva, omul amână și poate uita.",
     q: "Citește ca omul căruia îi e făcut materialul. Ce ar trebui să mai întrebe înainte să facă pasul: când, unde, cât costă, cât durează, cine e, cum ajunge, până când? NU dacă lipsește ceva fără de care nu poate face pasul; citează cererea și spune la „de_ce” ce lipsește. NA dacă nu i se cere nimic.",
   },
+  /* de aici în jos: regulile scoase din legile despre oferte, măsurat, căutare, mesaje și discuții */
+  r60: {
+    name: "Prețul pe zi stă lângă prețul întreg",
+    bad: "Prețul pe zi ascunde cât plătește omul",
+    la: R_WORDS,
+    by: "numarat",
+    ev: "lege",
+    stop: true,
+    legi: ["lei-pe-zi"],
+    src: "Legea 363/2007, art. 7 alin. (4) lit. c): prețul cu toate taxele e o informație esențială; cine o ascunde sau o spune neclar îl înșală pe om. Hershfield, Shu și Benartzi, Marketing Science, 2020 (8.931 de oameni, într-o aplicație de economisit): „5 dolari pe zi” au acceptat 29,9%, aceeași sumă spusă pe lună, 7,1%.",
+    link: "https://www.rubinian.com/legea-363-2007-combaterea-practicilor-incorecte-ale-comerciantilor",
+    citit: R_READ,
+    fix: "Scrie întâi cât plătește omul cu totul, apoi suma pe zi: „365 de lei pe an, adică 1 leu pe zi”.",
+    why: "Suma pe zi pare mică tocmai fiindcă nu se vede cât se adună.",
+  },
+  r61: {
+    name: "Totalul e scris, nu lăsat la adunat",
+    bad: "Omul trebuie să adune singur prețul",
+    la: rNot(R_WORDS, "reclama-google"),
+    by: "numarat",
+    ev: "practică",
+    legi: ["taxe-desprinse", "plusul-afisat"],
+    src: "Morwitz, Greenleaf și Johnson, Journal of Marketing Research, 1998: cu prețul împărțit în două, oamenii și-au amintit un total mai mic. Köcher și colab., Marketing Letters, 2024 (138.026 de vizitatori ai unui magazin de haine): când lângă setul mare scria doar diferența, l-au luat ceva mai mulți. Fără total se poate vinde mai mult; tocmai de aceea îl scrii.",
+    fix: "Scrie întâi totalul, apoi bucățile: „1.050 de lei: masa 900, montajul 150”. La varianta mai mare, scrie totalul și, lângă el, diferența.",
+    why: "Cine adună singur greșește ușor și află suma adevărată abia la plată.",
+  },
+  r62: {
+    name: "Prețul e arătat, nu lăudat",
+    bad: "Lauzi prețul în loc să-l arăți",
+    la: R_WORDS,
+    by: "numarat",
+    ev: "practică",
+    legi: ["cifra-indrazneata", "scump-si-bun"],
+    src: "Maaravi, Ganzach și Pazy, Journal of Personality and Social Psychology, 2011 (508 oameni, patru experimente de negociere): vorba „e un preț corect”, pusă lângă sumă, i-a făcut pe cumpărători să ofere mai puțin. Pe texte de vânzare n-am găsit un test.",
+    fix: "Scrie suma și ce intră în ea: „149 de lei, cu husă și livrare”. Lauda o scoți.",
+    why: "Oricine vinde spune că are preț bun. Suma și ce primești pentru ea se pot verifica.",
+  },
+  r63: {
+    name: "Procentul spune din câți oameni vine",
+    bad: "Procentul nu spune din câți oameni vine",
+    la: R_WORDS,
+    by: "numarat",
+    ev: "studiu",
+    legi: ["blestemul-castigatorului"],
+    src: "Kohavi și colab., Econ Journal Watch, 2026 (peste 7 milioane de oameni): un buton de pe un site, care la primul test, cu 919 vizite, adusese +55% clicuri, refăcut la scară mare a adus vreo 0,2%, poate zero. La „9 din 10 cliente” mutarea e a noastră.",
+    fix: "Scrie lângă procent numărul: „din 212 cliente, 187 au comandat din nou”. Dacă au fost puțini, spune-o.",
+    why: "Din puțini oameni iese ușor un procent mare, din noroc.",
+  },
+  r64: {
+    name: "Codul de reducere are condițiile lângă el",
+    bad: "Codul de reducere n-are nicio condiție scrisă",
+    la: rNot(R_WORDS, "reclama-google"),
+    by: "numarat",
+    ev: "lege",
+    legi: ["cod-nefolosit"],
+    src: "Legea 365/2002, art. 6 alin. (2) lit. c): la reduceri, premii și cadouri, condițiile trebuie să fie ușor de găsit și spuse limpede.",
+    link: "https://legeaz.net/legea-365-2002-comertului-electronic/articolul-6-furnizarea-serviciilor-societatii-informationale",
+    citit: R_READ,
+    fix: "Scrie până când merge codul, la ce și de la ce sumă. Dacă merge oricând, la orice, spune și asta.",
+    why: "Cine află abia la plată că nu merge pleacă supărat.",
+  },
 };
 const R_JUDGE = Object.keys(R_META).filter((k) => R_META[k].by === "judecat");
 const R_FOR = (kind) => Object.keys(R_META).filter((k) => R_META[k].la.includes(kind));
@@ -1437,6 +1498,7 @@ function checkAd(o, look) {
   }
 
   /* prețul */
+  const said = [...S, ...onImage.map((x) => String(x.t))];
   const hidden = rFind(
     flat,
     "pret(?:ul)? (?:in|pe|prin) (?:privat|pv|mesaj|dm|inbox)|detalii (?:si pret(?:ul)? )?in (?:privat|dm|mesaj|inbox)|pret(?:ul)? la cerere|cere pretul|scrie ne pentru pret",
@@ -1460,6 +1522,22 @@ function checkAd(o, look) {
     /(?:livr[a-z]*|transport[a-z]*|curier[a-z]*|easybox|locker)[^.\n]{0,40}?(?:\n[^.\n\d]{0,12})?\d[\d.,]*\s*(?:de\s+)?(?:lei|ron|€|euro|eur)(?![a-z])|\+\s*\d[\d.,]*\s*(?:lei|ron)\s*(?:pentru |la )?(?:livr|transport|curier)|\d[\d.,]*\s*(?:de\s+)?(?:lei|ron) (?:pentru|la) (?:livr|transport|curier)/.test(
       fold,
     );
+  /* ce citesc regulile din pret.js și mesaje.js; seen: se știe tot textul, și cel de pe imagini, deci ce nu apare chiar
+     nu e în material */
+  const T = {
+    o,
+    any,
+    G,
+    said,
+    own,
+    full,
+    fold,
+    about,
+    money,
+    price,
+    total,
+    seen: Array.isArray(look) || (!o.pics && !R_IMG.includes(kind)),
+  };
   if (hidden.length)
     rule(
       "r19",
@@ -1467,6 +1545,8 @@ function checkAd(o, look) {
       `${q(hidden)}: prețul se scrie, nu se cere în privat`,
       any ? { stop: false } : {},
     );
+  /* un preț spus doar pe zi nu e „scris”: despre el vorbește r60 */
+  else if (pDaily(T)?.ok === false) na("r19", "prețul e spus doar pe zi");
   else if (any && money.length) rule("r19", true, "prețul e scris");
   else if (kind === "pagina-produs") {
     const has = money.length > 0,
@@ -1501,7 +1581,6 @@ function checkAd(o, look) {
       { stop: false },
     );
 
-  const said = [...S, ...onImage.map((x) => String(x.t))];
   const cutTalk = any ? anyCut(said) : cutIn(full);
   if (price.old == null) {
     const N = "(\\d[\\d.,]*)\\s*(?:de\\s+)?(?:lei|ron)?",
@@ -1910,6 +1989,7 @@ function checkAd(o, look) {
     else ask(id, key, no);
   }
   if (G) gCheck(G, o, { rule, na, ask, unread, money, fold, price, C });
+  checkMore(T, applies, { rule, na, ask });
 
   /* pagina */
   /* „CUI RO123” e codul firmei, „nu știi cui să dai” nu; „nr. 1 în cadouri” nu e o adresă, „Bobâlna nr. 57” e */

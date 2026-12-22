@@ -985,3 +985,54 @@ legislatie.just.ro sau întreabă un avocat.
 - **Cum repari:** Adaugă ce lipsește: când, unde, cât costă, cât durează, pe cine întreabă.
 - **De unde:** Practică. Legea „Fricțiunea” din atlas ține în studii: un pas în plus schimbă ce fac oamenii. Studiile ei sunt pe comenzi și abonamente, nu pe mesaje.
 - **Întrebarea pusă lui Claude:** Citește ca omul căruia îi e făcut materialul. Ce ar trebui să mai întrebe înainte să facă pasul: când, unde, cât costă, cât durează, cine e, cum ajunge, până când? NU dacă lipsește ceva fără de care nu poate face pasul; citează cererea și spune la „de_ce” ce lipsește. NA dacă nu i se cere nimic.
+
+### r60. Prețul pe zi stă lângă prețul întreg
+
+- **La:** orice material, în afară de: poza unui produs
+- **Cum se verifică:** numărată de calculator
+- **Dovada:** lege
+- **De ce contează:** Suma pe zi pare mică tocmai fiindcă nu se vede cât se adună.
+- **Cum repari:** Scrie întâi cât plătește omul cu totul, apoi suma pe zi: „365 de lei pe an, adică 1 leu pe zi”.
+- **De unde:** Legea 363/2007, art. 7 alin. (4) lit. c): prețul cu toate taxele e o informație esențială; cine o ascunde sau o spune neclar îl înșală pe om. Hershfield, Shu și Benartzi, Marketing Science, 2020 (8.931 de oameni, într-o aplicație de economisit): „5 dolari pe zi” au acceptat 29,9%, aceeași sumă spusă pe lună, 7,1%. ([pagina citită la 2026-12-22](https://www.rubinian.com/legea-363-2007-combaterea-practicilor-incorecte-ale-comerciantilor))
+- **Din atlas:** `lege:lei-pe-zi`
+- **Poate opri publicarea.**
+
+### r61. Totalul e scris, nu lăsat la adunat
+
+- **La:** orice material, în afară de: reclamă în căutarea Google; poza unui produs
+- **Cum se verifică:** numărată de calculator
+- **Dovada:** practică
+- **De ce contează:** Cine adună singur greșește ușor și află suma adevărată abia la plată.
+- **Cum repari:** Scrie întâi totalul, apoi bucățile: „1.050 de lei: masa 900, montajul 150”. La varianta mai mare, scrie totalul și, lângă el, diferența.
+- **De unde:** Morwitz, Greenleaf și Johnson, Journal of Marketing Research, 1998: cu prețul împărțit în două, oamenii și-au amintit un total mai mic. Köcher și colab., Marketing Letters, 2024 (138.026 de vizitatori ai unui magazin de haine): când lângă setul mare scria doar diferența, l-au luat ceva mai mulți. Fără total se poate vinde mai mult; tocmai de aceea îl scrii.
+- **Din atlas:** `lege:taxe-desprinse`, `lege:plusul-afisat`
+
+### r62. Prețul e arătat, nu lăudat
+
+- **La:** orice material, în afară de: poza unui produs
+- **Cum se verifică:** numărată de calculator
+- **Dovada:** practică
+- **De ce contează:** Oricine vinde spune că are preț bun. Suma și ce primești pentru ea se pot verifica.
+- **Cum repari:** Scrie suma și ce intră în ea: „149 de lei, cu husă și livrare”. Lauda o scoți.
+- **De unde:** Maaravi, Ganzach și Pazy, Journal of Personality and Social Psychology, 2011 (508 oameni, patru experimente de negociere): vorba „e un preț corect”, pusă lângă sumă, i-a făcut pe cumpărători să ofere mai puțin. Pe texte de vânzare n-am găsit un test.
+- **Din atlas:** `lege:cifra-indrazneata`, `lege:scump-si-bun`
+
+### r63. Procentul spune din câți oameni vine
+
+- **La:** orice material, în afară de: poza unui produs
+- **Cum se verifică:** numărată de calculator
+- **Dovada:** studiu
+- **De ce contează:** Din puțini oameni iese ușor un procent mare, din noroc.
+- **Cum repari:** Scrie lângă procent numărul: „din 212 cliente, 187 au comandat din nou”. Dacă au fost puțini, spune-o.
+- **De unde:** Kohavi și colab., Econ Journal Watch, 2026 (peste 7 milioane de oameni): un buton de pe un site, care la primul test, cu 919 vizite, adusese +55% clicuri, refăcut la scară mare a adus vreo 0,2%, poate zero. La „9 din 10 cliente” mutarea e a noastră.
+- **Din atlas:** `lege:blestemul-castigatorului`
+
+### r64. Codul de reducere are condițiile lângă el
+
+- **La:** orice material, în afară de: reclamă în căutarea Google; poza unui produs
+- **Cum se verifică:** numărată de calculator
+- **Dovada:** lege
+- **De ce contează:** Cine află abia la plată că nu merge pleacă supărat.
+- **Cum repari:** Scrie până când merge codul, la ce și de la ce sumă. Dacă merge oricând, la orice, spune și asta.
+- **De unde:** Legea 365/2002, art. 6 alin. (2) lit. c): la reduceri, premii și cadouri, condițiile trebuie să fie ușor de găsit și spuse limpede. ([pagina citită la 2026-12-22](https://legeaz.net/legea-365-2002-comertului-electronic/articolul-6-furnizarea-serviciilor-societatii-informationale))
+- **Din atlas:** `lege:cod-nefolosit`
