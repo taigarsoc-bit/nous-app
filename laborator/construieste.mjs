@@ -112,7 +112,14 @@ ${pageScript()}}
 ${piece("comun/dupa.html")}`;
 
 // Funcțiile și regulile din bucățile care doar citesc text, fără browser. Bucățile cu ecranul nu se pot încărca așa.
-const READERS = ["comun/baza.js", "clipuri/text.js", "filme/text.js", "filme/pasi.js"];
+const READERS = [
+  "@unelte/cifre.mjs",
+  "comun/baza.js",
+  "clipuri/text.js",
+  "filme/text.js",
+  "filme/pasi.js",
+  "reclame/text.js",
+];
 export const fromPage = (names, files = READERS) =>
   new Function(`${files.map(piece).join("\n")}\nreturn {${names.join(",")}};`)();
 

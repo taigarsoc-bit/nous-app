@@ -1,0 +1,259 @@
+// Regulile numărate pentru reclame, produse și pagini. Toate textele sunt inventate.
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import { fromPage } from "../construieste.mjs";
+
+const { checkAd, R_META, R_KINDS, R_JUDGE, R_FOR, R_CONFIRM, contrastOf, moneyNum, newInAd } =
+  fromPage([
+    "checkAd",
+    "R_META",
+    "R_KINDS",
+    "R_JUDGE",
+    "R_FOR",
+    "R_CONFIRM",
+    "contrastOf",
+    "moneyNum",
+    "newInAd",
+  ]);
+const run = (o, look) =>
+  Object.fromEntries(checkAd({ kind: "postare", ...o }, look).res.map((rule) => [rule.id, rule]));
+const text = (value, more = {}) => run({ text: value, ...more });
+const passes = (id, value, more) => {
+  const rule = text(value, more)[id];
+  assert.ok(rule.ok && !rule.na, `${id} trebuia să treacă la „${value}”: ${rule.detail}`);
+};
+const fails = (id, value, more) => {
+  const rule = text(value, more)[id];
+  assert.ok(!rule.ok, `${id} trebuia să pice la „${value}”: ${rule.detail}`);
+};
+const skips = (id, value, more) => {
+  const rule = text(value, more)[id];
+  assert.ok(rule.na, `${id} nu trebuia să se aplice la „${value}”: ${rule.detail}`);
+};
+const DA = {
+  pret: true,
+  termen: true,
+  stoc: true,
+  recenzii: true,
+  dovezi: true,
+  oameni: true,
+  eticheta: true,
+};
+
+describe("regulile pentru reclame, ca listă", () => {
+  it("fiecare are nume, dovadă, sursă și explicație, iar cele judecate au întrebare", () => {
+    for (const [id, rule] of Object.entries(R_META)) {
+      for (const field of ["name", "ev", "src", "why"])
+        assert.ok(rule[field]?.length > 3, `${id}.${field}`);
+      assert.match(rule.ev, /^(lege|regulă de platformă|studiu|practică|orientare)$/, id);
+      assert.equal(!!rule.q, rule.by === "judecat", `${id}: întrebarea`);
+      assert.ok(
+        rule.la.every((kind) => R_KINDS.some(([name]) => name === kind)),
+        id,
+      );
+    }
+    assert.ok(R_JUDGE.length > 10);
+  });
+  it("fiecare fel de material are destule reguli, și niciuna care nu i se potrivește", () => {
+    for (const [kind] of R_KINDS) assert.ok(R_FOR(kind).length >= 6, kind);
+    assert.ok(!R_FOR("poza-produs").includes("r13"));
+    assert.ok(!R_FOR("reclama-text").includes("r3"));
+    assert.deepEqual(run({ kind: "poza-produs", confirm: DA }).r34?.ok, true);
+    assert.ok(Object.values(R_CONFIRM).every((line) => line.length > 20));
+  });
+});
+
+describe("prețul și oferta", () => {
+  it("prețul nu se cere în privat", () => {
+    fails("r19", "Rucsac de oraș, 20 de litri. Preț în privat.");
+    fails("r19", "Detalii și preț în mesaj.");
+    passes("r19", "Rucsac de oraș, 20 de litri. 149 de lei, livrare 19 lei.");
+    fails("r19", "Rucsac de oraș, 20 de litri. 149 lei.");
+    skips("r19", "Rucsac de oraș, 20 de litri, cu buzunar pentru laptop.");
+  });
+  it("prețul tăiat nu poate fi mai mare decât cel mai mic din ultimele 30 de zile", () => {
+    const cutPrice = (price, confirm) => ({ price, confirm });
+    fails("r20", "Reducere la rucsacuri.");
+    fails(
+      "r20",
+      "Acum 119 lei în loc de 199 lei.",
+      cutPrice({ now: "119", old: "199", min30: "149" }),
+    );
+    passes(
+      "r20",
+      "Acum 119 lei în loc de 149 lei.",
+      cutPrice({ now: "119", old: "149", min30: "149" }),
+    );
+    fails("r20", "Acum 119 lei în loc de 149 lei.", cutPrice({ now: "119", old: "149" }));
+    passes(
+      "r20",
+      "Acum 119 lei în loc de 149 lei.",
+      cutPrice({ now: "119", old: "149" }, { pret: true }),
+    );
+    skips("r20", "Rucsac de oraș, 149 lei.");
+  });
+  it("procentul scris se verifică", () => {
+    const price = { now: "119", old: "149", min30: "149" };
+    fails("r21", "−40% la rucsac. Acum 119 lei în loc de 149 lei.", { price });
+    passes("r21", "−20% la rucsac. Acum 119 lei în loc de 149 lei.", { price });
+    fails("r21", "Reduceri de până la 70% la tot magazinul.", { price });
+    fails("r21", "Reducere 30% la rucsacuri.");
+  });
+  it("graba și stocul cer dată, număr și confirmare", () => {
+    fails("r22", "Doar azi, 119 lei!");
+    fails("r22", "Oferta se termină duminică, 28 decembrie, ora 23.");
+    passes("r22", "Oferta se termină duminică, 28 decembrie, ora 23.", { confirm: DA });
+    skips("r22", "Rucsac de oraș, 149 lei.");
+    fails("r23", "Ultimele bucăți!", { confirm: DA });
+    fails("r23", "Mai sunt 7 bucăți.");
+    passes("r23", "Mai sunt 7 bucăți.", { confirm: DA });
+    skips("r23", "Rucsac de oraș, în trei culori.");
+  });
+  it("rata și abonamentul spun tot", () => {
+    fails("r25", "Telefonul e al tău cu doar 49 lei/lună.");
+    passes("r25", "49 lei/lună, 24 de rate, dobândă 0. În total 1.176 lei.");
+    skips("r25", "Rucsac de oraș, 149 lei.");
+    fails("r26", "Abonament la cafea, 59 lei.");
+    passes("r26", "Abonament la cafea, 59 lei pe lună. Îl oprești oricând din cont.");
+    skips("r26", "Cafea boabe, 59 lei.");
+  });
+  it("citește sumele scrise în feluri diferite", () => {
+    assert.equal(moneyNum("1.299,90"), 1299.9);
+    assert.equal(moneyNum("1299.90"), 1299.9);
+    assert.equal(moneyNum("1.299"), 1299);
+    assert.equal(moneyNum("49"), 49);
+    assert.equal(moneyNum(""), null);
+  });
+});
+
+describe("vorbele", () => {
+  it("laudele goale se numără, faptele nu", () => {
+    fails("r12", "Un rucsac premium, incredibil, de vis și absolut superb.");
+    passes(
+      "r12",
+      "Un rucsac din poliester de 600D, 20 de litri, cu buzunar pentru laptop de 15 inch.",
+    );
+  });
+  it("o singură cerere", () => {
+    passes("r13", "Rucsac de 20 de litri, 149 lei. Comandă de pe site.");
+    fails("r13", "Comandă acum, dă follow și scrie în comentarii ce culoare vrei.");
+    fails("r13", "Rucsac de 20 de litri, 149 lei.");
+  });
+  it("propozițiile lungi pică", () => {
+    fails(
+      "r14",
+      "Acest rucsac a fost gândit pentru oamenii care merg în fiecare zi la birou și au nevoie de un loc pentru laptop, pentru haine de schimb, pentru mâncare și pentru toate lucrurile mici care altfel se pierd prin geantă atunci când te grăbești.",
+    );
+    passes("r14", "Laptopul are locul lui. Hainele de sală, pe al lor. Nu se mai amestecă nimic.");
+  });
+  it("sănătate: ce nu e voie la suplimente și cosmetice", () => {
+    for (const bad of [
+      "Ceaiul care vindecă gastrita.",
+      "Tratează durerile de genunchi.",
+      "Slăbești 7 kg în 10 zile.",
+      "Elimină toxinele din corp.",
+      "Fără efecte secundare.",
+    ])
+      fails("r28", bad);
+    for (const good of [
+      "Ceai de mentă, 20 de plicuri.",
+      "Cremă de mâini cu glicerină, 75 ml.",
+      "Tratament pentru lemn, exterior.",
+    ])
+      passes("r28", good);
+  });
+  it("nu presupune nimic despre om", () => {
+    for (const bad of [
+      "Ești gras? Avem soluția.",
+      "Ai datorii?",
+      "Te lupți cu acneea?",
+      "Suferi de diabet?",
+    ])
+      fails("r32", bad);
+    for (const good of [
+      "Ai o cameră mică? Masa se pliază.",
+      "Cremă pentru pielea uscată.",
+      "Ai drum lung de făcut?",
+    ])
+      passes("r32", good);
+  });
+  it("recenziile cer confirmare, iar pe pagină și felul în care se verifică", () => {
+    fails("r29", "4,8 din 5 stele, după 312 recenzii.");
+    passes("r29", "4,8 din 5 stele, după 312 recenzii.", { confirm: DA });
+    fails("r29", "4,8 din 5 stele, după 312 recenzii.", { kind: "pagina-produs", confirm: DA });
+    passes("r29", "4,8 din 5 stele, după 312 recenzii. Doar clienții care au cumpărat pot scrie.", {
+      kind: "pagina-produs",
+      confirm: DA,
+    });
+  });
+});
+
+describe("textul de pe imagine, după ce l-a citit Claude", () => {
+  const look = (items) => run({ kind: "reclama-imagine", text: "Rucsac." }, items);
+  it("mărimea, contrastul și câte cuvinte sunt", () => {
+    const good = look([
+      { t: "Laptopul are locul lui", h: 4.5, fg: "#111111", bg: "#ffffff", main: true },
+    ]);
+    for (const id of ["r3", "r4", "r5"])
+      assert.ok(good[id].ok && !good[id].na, `${id}: ${good[id].detail}`);
+    const bad = look([
+      { t: "Laptopul are locul lui", h: 2.8, fg: "#ffffff", bg: "#ffcc00", main: true },
+      {
+        t: "ofertă valabilă la comenzi de peste 300 de lei, doar online",
+        h: 1.2,
+        fg: "#999999",
+        bg: "#aaaaaa",
+      },
+    ]);
+    for (const id of ["r3", "r4", "r5"]) assert.ok(!bad[id].ok, `${id}: ${bad[id].detail}`);
+    assert.match(bad.r3.detail, /1,2%/);
+  });
+  it("fără text pe imagine nu se aplică; necitit înseamnă necunoscut, nu trecut", () => {
+    assert.ok(look([]).r3.na);
+    assert.equal(run({ kind: "reclama-imagine", text: "Rucsac." }).r3, undefined);
+  });
+  it("contrastul e cel din standardul WCAG", () => {
+    assert.equal(Math.round(contrastOf("#000000", "#ffffff")), 21);
+    assert.ok(Math.abs(contrastOf("#777777", "#ffffff") - 4.48) < 0.01);
+    assert.equal(contrastOf("roșu", "#ffffff"), null);
+  });
+});
+
+describe("paginile", () => {
+  const page = `Rucsac de oraș, 20 de litri
+149 lei. Livrare prin curier 19 lei, ajunge în 2-3 zile.
+Din poliester de 600D, impermeabil. Măsoară 45 x 30 x 15 cm și cântărește 700 g.
+Potrivit pentru cei care merg la birou cu laptop de 15 inch.
+Pachetul conține rucsacul și husa de ploaie.
+Se spală cu mâna, la 30 de grade. Garanție 24 de luni.
+Retur în 14 zile, transportul îl plătești tu, banii vin în cel mult 14 zile.
+Exemplu Magazin S.R.L., CUI RO12345678, Strada Lalelelor nr. 4. Telefon 0212 345 678, email contact@exemplu.ro`;
+  it("o pagină de produs întreagă trece", () => {
+    const rules = run({ kind: "pagina-produs", text: page, confirm: DA });
+    for (const id of ["r18", "r19", "r35", "r36"])
+      assert.ok(rules[id].ok, `${id}: ${rules[id].detail}`);
+  });
+  it("fără livrare, retur, fapte și firmă, pică și spune ce lipsește", () => {
+    const rules = run({
+      kind: "pagina-produs",
+      text: "Rucsac premium de cea mai bună calitate. 149 lei.",
+    });
+    for (const id of ["r18", "r19", "r35", "r36"]) assert.ok(!rules[id].ok, id);
+    assert.match(rules.r36.detail, /livrarea, returul/);
+    assert.match(rules.r35.detail, /telefonul, emailul/);
+  });
+});
+
+describe("textul rescris nu are voie să inventeze", () => {
+  const given = { what: "Rucsac de oraș, 20 de litri", text: "Rucsac de 149 lei. Livrare 19 lei." };
+  it("vede cifre, superlative, grabă și sănătate care nu erau", () => {
+    assert.equal(
+      newInAd(given, "Rucsac de 20 de litri, la 149 lei, cu livrare de 19 lei.").any,
+      false,
+    );
+    assert.deepEqual(newInAd(given, "Peste 5.000 de clienți îl poartă.").nums, [5000]);
+    assert.ok(newInAd(given, "Cel mai bun rucsac din oraș.").claims.length);
+    assert.ok(newInAd(given, "Doar azi, la 149 lei.").push.length);
+    assert.ok(newInAd(given, "Tratează durerile de spate.").health.length);
+  });
+});
