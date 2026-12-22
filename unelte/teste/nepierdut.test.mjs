@@ -125,7 +125,7 @@ describe("nimic nu se pierde", () => {
 
 describe("nimic nu scapă la vedere", () => {
   it("un commit făcut de mână nu trece de pază", async () => {
-    const { dan, inMain } = doi();
+    const { dan, inMain, github } = doi();
     dan.scrie("src/.env.production", "PAROLA=adevarata\n");
     salveazaDeMana(dan, "Text nou.");
     assert.match((await dan.termina()).spus, /Nu urc: src\/\.env\.production nu are ce căuta/);
@@ -138,6 +138,11 @@ describe("nimic nu scapă la vedere", () => {
     fs.renameSync(path.join(dan.dir, "clienti/lista.txt"), path.join(dan.dir, "lucru/lista.txt"));
     assert.equal((await dan.termina("Doar ce e bun.")).cum, "in-main");
     assert.ok(inMain("src/bun.txt").ok && !inMain("clienti/lista.txt").ok);
+    assert.doesNotMatch(
+      git(github, ["log", "--all", "--name-only", "--format="]).out,
+      /env\.production|lista\.txt/,
+      "nici în istorie nu rămâne nimic",
+    );
   });
 
   it("un fișier mare scos înainte de urcare nu rămâne în istoria de pe GitHub", async () => {
