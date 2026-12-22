@@ -2517,6 +2517,9 @@ const whatICanDo =
 /* Cui întreabă de un clip sau de un film îi spunem ce poate face Nous cu el, nu că nu e medic. */
 const aboutClips =
   /\b(?:clip|video|film(?!at)|hook|vizualiz|youtube|tiktok|reels|shorts|scenari|documentar|subtitr|miniatur|naratiun|episod)/;
+/** „Am un canal de YouTube și nu crește, ce fac?”: face clipuri, nu doar se uită la ele. */
+const makesClips =
+  /\b(?:canal(?:ul)?|clip(?:ul|urile)?|film(?:ul|ele)?|video(?:ul|urile)?) (?:meu|mele|de (?:youtube|tiktok))\b|\b(?:filmez|montez|fac (?:clipuri|filme|video|un clip|un film))\b/;
 const clipNote =
   "La asta nu am încă un răspuns cu dovezi, deci nu ghicesc.\n\nPune în căsuță scenariul sau textul clipului și ți-l citesc.";
 const sayWhatYouSell =
@@ -2525,8 +2528,10 @@ function humanReply(text: string) {
   const folded = fold(text);
   // „Pun povestea mea sau a altcuiva?” e o întrebare; o poveste cu „ce fac?” la sfârșit e cineva care vorbește.
   const asks = plainQuestion(folded) || /^[^.,;!?]+[?]\s*$/.test(folded);
-  if (asks && aboutClips.test(folded) && !ownLife(text)) return clipNote;
-  const unsure = /[?]\s*$/.test(text) && maybeSells(text);
+  const ends = /[?]\s*$/.test(text);
+  const forClips = (asks && aboutClips.test(folded)) || (ends && makesClips.test(folded));
+  if (forClips && !ownLife(text)) return clipNote;
+  const unsure = ends && maybeSells(text);
   if (!asks && !unsure) return `Te ascult. ${whatICanDo}`;
   return `La asta nu am găsit un răspuns cu dovezi. ${unsure ? `${sayWhatYouSell} ` : ""}${whatICanDo}`;
 }

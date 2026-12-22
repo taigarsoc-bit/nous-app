@@ -265,6 +265,7 @@ describe("de la întrebare la lege", () => {
       "cât să țină un clip?",
       "pun subtitrări la clip?",
       "cum închei un film?",
+      "am un canal de YouTube și nu crește, ce fac?",
     ]) {
       // Când vine o lege chiar despre asta, răspunde ea. Una despre titluri sau despre prețuri, niciodată.
       assert.deepEqual(opened(ask).filter(sellersOnly), [], ask);
@@ -272,6 +273,13 @@ describe("de la întrebare la lege", () => {
       if (!findings.length)
         assert.match(reply, /^La asta nu am încă un răspuns cu dovezi, deci nu ghicesc\./, ask);
     }
+  });
+
+  it("cine doar se uită la clipuri nu e trimis să-și lipească scenariul", () => {
+    for (const text of lines(`
+      mă uit la clipuri până noaptea târziu, ce fac?
+      copilul stă pe YouTube toată ziua, ce fac?`))
+      assert.match(readTurn(text).reply, /^Te ascult\./, text);
   });
 
   it("nici la cineva care cumpără, nu vinde", () => {
