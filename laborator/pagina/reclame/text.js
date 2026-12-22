@@ -2450,6 +2450,9 @@ const R_VOICE =
 /* lucruri date pe gratis */
 const R_FREE =
   "gratuit(?:a|e|i)?|gratis|bonus(?:ul)?|fara cost(?:uri)?|0 lei|zero lei|primesti (?:[a-z0-9]+ ){0,4}cadou|facem cadou|plus (?:un )?cadou";
+/* „fără bani”, „gratuit” și „gratis” spun același lucru: dacă autorul l-a scris într-un fel, varianta îl poate spune altfel */
+const R_NOPAY =
+  "gratuit(?:a|e|i)?|gratis|fara (?:bani|plata|cost(?:uri)?)|(?:0|zero) lei|nu (?:costa|platesti|platiti) nimic";
 /* promisiuni despre bani, garanție și livrare */
 const R_SURE =
   "banii inapoi|garanti[a-z]*|pe viata|retur (?:gratuit|simplu|usor)|livrare (?:rapida|in aceeasi zi)|ajunge (?:azi|maine)|livram (?:azi|maine|in \\d+)";
@@ -2737,7 +2740,8 @@ function newInAd(o, text) {
   /* la un singur cuvânt ajunge aceeași familie: „garanția” e în regulă dacă autorul a scris „garanție” */
   const kin = (list) =>
     rFind(now, list).filter((c) => !old.includes(c.includes(" ") ? ` ${c} ` : ` ${c.slice(0, 7)}`));
-  const freeShip = isObj(o.price) && moneyNum(o.price.ship) === 0;
+  const freeShip = isObj(o.price) && moneyNum(o.price.ship) === 0,
+    given = rFind(old, R_NOPAY).length > 0;
   const out = {
     nums: [...new Set([...digits.map((x) => x.v), ...spelled])],
     raw: [...new Set([...digits.map((x) => x.raw), ...spelled.map(String)])],
@@ -2746,7 +2750,7 @@ function newInAd(o, text) {
     /* ce tratează un cabinet sau „vindecare grabnică” dintr-o urare pot rămâne în text; la un produs, nici ce a scris autorul */
     health: rHarmless(o) ? same(R_HEALTH) : rFind(now, R_HEALTH),
     voices: [...kin(R_VOICE), ...adQuotes(src, bare)],
-    free: freeShip ? [] : kin(R_FREE),
+    free: freeShip ? [] : kin(R_FREE).filter((c) => !(given && rFind(` ${c} `, R_NOPAY).length)),
     sure: kin(R_SURE),
     made: kin(R_MADE).filter((c) => !(R_HAND.test(` ${c} `) && R_HAND.test(old))),
     /* cuvintele căutate dau un nume (un oraș), nu un fapt; iar cine cere un nume nou îl vrea chiar nou */

@@ -326,7 +326,7 @@ function gMissing(R) {
   return `<p class="small"><b>Google primește până la 15 titluri și 4 descrieri.</b> ${more ? `Mai ies câteva dacă adaugi: ${more}.` : "Din ce ai scris n-au ieșit mai multe fără să inventăm ceva."}</p>`;
 }
 function secRewriteG(doc, R) {
-  return `<p class="small">Scrise de Claude, doar din ce ai pus tu, și numărate din nou de pagină. Citește-le pe toate ${rTalk(doc.kind).before}: tu știi ce e adevărat.${R.cap ? " Google alege singur pe care le arată, deci fiecare trebuie să lovească singur." : ""}</p>${R.unread ? `<p class="honest small"><b>A doua citire n-a mers (${esc(R.unread)}).</b> Nimeni n-a căutat dacă rândurile spun ceva în plus față de tine, deci citește-le cu atenție.</p>` : ""}
+  return `<p class="small">Scrise de Claude, doar din ce ai pus tu, și numărate din nou de pagină. Citește-le pe toate ${rTalk(doc.kind).before}: tu știi ce e adevărat.${R.cap ? " Google alege singur pe care le arată, deci fiecare trebuie să prindă și fără celelalte." : ""}</p>${R.unread ? `<p class="honest small"><b>A doua citire n-a mers (${esc(R.unread)}).</b> Nimeni n-a căutat dacă rândurile spun ceva în plus față de tine, deci citește-le cu atenție.</p>` : ""}
  ${adPiece(doc, R.main, 0)}
  ${gMissing(R)}
  ${adCapHtml(R, "Ce se întâmplă în capul lui")}

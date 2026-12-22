@@ -904,6 +904,11 @@ describe("textul rescris nu are voie să inventeze", () => {
       "Dă-i-l celui mai grăbit coleg. Sau celui mai mic: cel mai mofturos coleg îl vrea pe gri.",
     );
     brings("claims", "Cel mai cerut rucsac, cel mai bun meseriaș.");
+    // „Fără bani” și „gratuit” spun același lucru; un cadou în plus, nu.
+    const proba = { text: "Prima dată primiți două porții de probă, fără bani.", price: {} };
+    clean("Prima dată primiți două porții de probă, gratuit.", proba);
+    brings("free", "Primiți două porții de probă și un desert cadou, plus un cadou.", proba);
+    brings("free", "Livrare gratuită la orice comandă.", { text: "Rucsac, 119 lei.", price: {} });
     brings("push", "Doar azi, la 119 lei.");
     brings("health", "Tratează durerile de spate.");
   });
