@@ -176,13 +176,35 @@ function hDates(own, text, la) {
     .map((x) => `${x.getDate()} ${H_LUNA[x.getMonth()]}`)
     .filter((x) => said.includes(` ${x} `));
 }
+/* „138 de lei cu tot cu livrare”, din 119 și 19, sau „de la 300 de lei”, din 150 pe oră și două ore: socotit, nu inventat */
+function hTotals(own, text) {
+  const lei = (t) =>
+      [...String(t).matchAll(/(\d[\d.,]*)\s*(?:de\s+)?(?:lei|ron)(?!\p{L})/giu)]
+        .map((m) => moneyNum(m[1]))
+        .filter((x) => x > 0),
+    P = [...new Set(lei(own))].slice(0, 8),
+    N = numVals(own).filter((n) => Number.isInteger(n) && n > 1 && n <= 24);
+  return lei(text).filter((x) =>
+    P.some((p) => P.some((q) => q !== p && p + q === x) || N.some((n) => p * n === x)),
+  );
+}
 /* Ce aduce un text în plus față de ce a scris omul: cifre, nume, clienți, promisiuni. Numerele unei liste de răspunsuri și ce
    se vede într-o poză nu sunt fapte. la = când a fost scris mesajul */
 function hBrought(own, text, la) {
   const t = String(text ?? "").replace(/\[\s*(?:se vede|[îi]n poz[ăa])[^\]]*\]/gi, " "),
     rows = [...t.matchAll(/^[^\S\n]*(\d)[^\S\n]*[.)=:–-]/gm)].map((m) => m[1]);
   return adBrought(
-    newInAd({ text: [own, ...(rows.length > 1 ? rows : []), ...hDates(own, t, la)].join("\n") }, t),
+    newInAd(
+      {
+        text: [
+          own,
+          ...(rows.length > 1 ? rows : []),
+          ...hDates(own, t, la),
+          ...hTotals(own, t).map((x) => `${x} lei`),
+        ].join("\n"),
+      },
+      t,
+    ),
   );
 }
 /* Cererea autorului și tot ce știe Nous despre ea, la fel pentru cine scrie și pentru cine face varianta finală.
@@ -265,11 +287,14 @@ function hChosen(v, L) {
     }
   );
 }
+/* ce stă între ghilimele într-o vorbă despre text */
+const hQuotes = (said) =>
+  [...String(said).matchAll(/[„"«]([^”"»]{3,})/g)].map((m) => simplu(m[1])).filter(Boolean);
 /* „Ce te-a oprit” poate fi și dintr-un text care a pierdut, uneori chiar ce l-a supărat. Pe ecran ajunge doar dacă e din cel
    ales: vorbele dintre ghilimele sau, fără ele, jumătate din cuvinte. */
 function hStopOf(said, text) {
   const t = ` ${simplu(text)} `,
-    quoted = [...said.matchAll(/[„"«]([^”"»]{3,})/g)].map((m) => simplu(m[1])),
+    quoted = hQuotes(said),
     W = simplu(said)
       .split(" ")
       .filter((w) => w.length > 3);
@@ -357,21 +382,28 @@ function hDrafts(v, { want, now = "", own = "", la } = {}) {
     list: all.slice(0, clean ? Math.max(clean, want.cate) : all.length).map((o) => o.x),
   };
 }
-/* Varianta finală. Una care aduce fapte noi sau s-a lungit nu trece: rămâne textul de la care a pornit. */
+/* Varianta finală. Una care aduce fapte noi sau s-a lungit nu trece: rămâne textul de la care a pornit. Atunci și explicațiile
+   pot fi despre cea care n-a trecut, deci rămân doar cele care citează ceva ce se vede. */
 function hFinals(v, { want, base, own = "", la }) {
-  const L = want.cate > 1 ? (Array.isArray(v?.texte) ? v.texte : []) : [v],
-    more = (x) => hBrought(own, x.t, la).length;
-  return {
-    texts: base.map((b, i) => {
-      const x = hPiece(L[i]);
+  const L = (want.cate > 1 ? (Array.isArray(v?.texte) ? v.texte : []) : [v]).map(hPiece),
+    more = (x) => hBrought(own, x.t, la).length,
+    texts = base.map((b, i) => {
+      const x = L[i];
       return x && more(x) <= more(b) && words(x.t).length <= words(b.t).length * 1.4 + 12
         ? { t: x.t, idea: x.idea || b.idea, hits: x.hits.length ? x.hits : b.hits }
         : b;
     }),
-    does: cut(txtOf(v?.face) || "", 260),
-    changed: hLines(v?.schimbat, 4),
+    out = !!L[0] && texts[0] === base[0] && simplu(L[0].t) !== simplu(base[0].t),
+    seen = simplu(texts[0]?.t),
+    fits = (said) => !out || hQuotes(said).some((q) => seen.includes(q)),
+    cap = readCap(v?.cap).filter((x) => fits(x.now)),
+    does = cut(txtOf(v?.face) || "", 260);
+  return {
+    texts,
+    does: fits(does) ? does : cap[0]?.now || "",
+    changed: out ? [] : hLines(v?.schimbat, 4),
     miss: hLines(v?.lipsesc, 3, 90),
-    cap: readCap(v?.cap),
+    cap,
   };
 }
 /* ---------- textul scris, cum se ține minte în mesaj ---------- */

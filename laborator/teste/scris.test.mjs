@@ -203,6 +203,12 @@ describe("ce rămâne din răspunsuri", () => {
       "1. Rucsac de oraș",
     ].slice(0, 3))
       assert.ok(home.hBrought(own, text).length, text);
+    // Un total socotit din prețurile lui nu e inventat; altă sumă, da.
+    const move = "150 de lei pe oră, minimum două ore, drumul 40 de lei";
+    for (const text of ["De la 300 de lei.", "O oră și drumul: 190 de lei."])
+      assert.deepEqual(home.hBrought(move, text), [], text);
+    assert.deepEqual(home.hBrought(own, "138 de lei cu tot cu livrare"), []);
+    assert.ok(home.hBrought(move, "De la 250 de lei.").length);
     const la = "2026-10-12T09:00:00";
     assert.deepEqual(home.hBrought("ședință joi la 18", "Joi, 15 octombrie, la 18.", la), []);
     assert.ok(home.hBrought("ședință la 18", "Joi, 15 octombrie, la 18.", la).length);
@@ -384,6 +390,27 @@ describe("ce rămâne din răspunsuri", () => {
     );
     for (const junk of [null, [], "text", { texte: "x" }])
       assert.deepEqual(home.hFinals(junk, { want: want(), base, own }).texts, base);
+    // Dacă varianta finală n-a trecut, rămân doar explicațiile care citează ce se vede.
+    const about = {
+      face: "Răsuflă ușurat că ține zece ani.",
+      schimbat: ["Spune cât ține."],
+      cap: [
+        { moment: "opreste", nou: "Caută răspunsul la „stă laptopul tău”." },
+        { moment: "crede", nou: "La „ține 10 ani” nu se mai teme." },
+        { moment: "face", nou: "Scrie un cuvânt." },
+      ],
+    };
+    const turned = read({ ...draft("Unde stă laptopul tău când plouă? Ține 10 ani."), ...about });
+    assert.equal(turned.texts[0], base[0]);
+    assert.deepEqual(
+      turned.cap.map((x) => x.m),
+      ["opreste"],
+    );
+    assert.equal(turned.does, turned.cap[0].now);
+    assert.deepEqual(turned.changed, []);
+    const passed = read({ ...draft("Unde stă laptopul tău acum?"), ...about });
+    assert.equal(passed.cap.length, 3);
+    assert.equal(passed.does, about.face);
     // Fără un text al omului, n-are cu ce să fie comparat.
     const none = home.hWroteDone(start(), F);
     assert.equal(none.rest, undefined);
