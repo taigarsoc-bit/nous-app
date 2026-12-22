@@ -76,14 +76,23 @@ Primește scriptul cu titlurile capitolelor pe rânduri separate (merge și îna
 5. Scrie din nou, întregi, doar deschiderea și finalul, fiindcă acolo se hotărăște filmul: câte trei variante din locuri
    diferite ale minții, făcute doar din faptele, scenele și vorbele care sunt deja în film. O scenă din mijloc poate sta în
    față, dacă spune de unde vine. Un om închipuit de AI, care nu știe care e a autorului, le citește amestecate, alege și
-   spune ce l-a oprit, ce a găsit moale și ce nu crede; după el se face varianta finală. Dacă alege textul autorului, acela
-   rămâne. Pasul face patru cereri și poate fi reluat de unde s-a oprit. Într-un interviu se scriu din nou doar vorbele celui
-   care întreabă, iar un film sub 200 de cuvinte rămâne cum e.
+   spune ce l-a oprit, ce a găsit moale și ce nu crede; după el se face varianta finală. El știe doar titlul filmului și ce se
+   aude lângă locul acela: descrierea făcută de cel care a scris variantele nu ajunge la el, fiindcă în probe îl făcea să ia
+   rândul scris pe măsura ei. Dacă alege textul autorului, acela rămâne.
+   - Se înlocuiește doar ce nu e încă film: tot ce e până la primul titlu sau, fără titluri, paragrafele în care autorul
+     salută, se prezintă și anunță. Precizările lui („nu țin loc de medic”) rămân, după primul paragraf.
+   - Filmul se aude întreg, deci o cerere aparte leagă deschiderea de rest: ce propoziție a autorului rămâne imediat după ea,
+     un cuvânt de legătură („Azi sunt apicultor…”) și cum merge mai departe, la locul ei, scena adusă în față, ca să nu se
+     audă de două ori. Codul nu lasă reluarea să scoată o cifră, un nume, o vorbă a cuiva sau o limită. Ce nu mai e spus
+     nicăieri în film scrie sub deschidere.
+   - Pasul face cinci cereri, rar șase, și poate fi reluat de unde s-a oprit. Într-un interviu se scriu din nou doar vorbele
+     celui care întreabă, iar un film sub 200 de cuvinte rămâne cum e.
 6. Îmbunătățește restul prin schimbări, tăieturi și adăugiri. Ce nu atinge rămâne literă cu literă, cu tot cu notele de
    imagine și numele celor care vorbesc. Pagina respinge o schimbare care aduce cifre, nume, surse sau citate care nu
    erau în script, atinge un citat, scoate un „nu”, o sursă, un „poate” sau un marcaj [de verificat], pune un „poate” care
-   nu era ori un loc gol de completat, taie o cifră spusă o singură dată, amestecă vorbele a doi oameni sau scoate întrebarea
-   mare. Aceleași lucruri nu au voie nici în deschidere și în final. Toate cele respinse se văd în pagină, cu motivul. Un al
+   nu era ori un loc gol de completat, taie o cifră spusă o singură dată sau o limită pusă de autor („nu toate, dar sunt”),
+   amestecă vorbele a doi oameni sau scoate întrebarea mare. Aceleași lucruri nu au voie nici în deschidere și în final, iar un
+   zvon rămâne zvon. Toate cele respinse se văd în pagină, cu motivul. Un al
    doilea Claude compară fiecare text nou cu cel vechi: dacă deschiderea aleasă schimba un fapt, îi ia locul cea dinaintea
    ultimei mâini, apoi altă variantă curată, iar dacă nu e niciuna, textul autorului.
 7. Propune trei titluri cu coperta lor, se uită la coperta ta la mărimea de pe telefon și pregătește capitolele pentru

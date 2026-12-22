@@ -41,7 +41,7 @@ export function filmCases({ check, open, done, again, failed, analyse, film }) {
       const seen = await tab.innerText("#sec-open");
       assert.match(
         seen,
-        /^(?:[^\n]*\n+)?Deschiderea\s+La cinci dimineața, Toma pune piciorul[^]*Unde dispare un lac într-o singură noapte\?\s+Ideea: Un om calcă pe ponton și sub el nu mai e lac\.\s+Un om închipuit de AI, care nu știa care e a ta, a ales din 3 deschideri\. A luat-o pe asta, clar\. L-a oprit: vorba despre nămol\.\s+Față de a ta: Începe pe ponton, nu cu satul\.[^]*în locul primelor 12 propoziții \(0:00–[^]*Finalul\s+Tu ce ai fi scris[^]*Din 3 finaluri, l-a luat pe ăsta, clar\.[^]*Ce se întâmplă în capul lui[^]*Îl oprește\s+Acum: Află de un sat și așteaptă\.\s+Calcă și el pe ponton, în gol\.\s+Legea: [^]*Îi rămâne în cap[^]*Și mai tare, dacă e adevărat\s+ce scria pe coperta caietului <b>exact<\/b>/,
+        /^(?:[^\n]*\n+)?Deschiderea\s+La cinci dimineața, Toma pune piciorul[^]*Unde dispare un lac într-o singură noapte\?\s+Ideea: Un om calcă pe ponton și sub el nu mai e lac\.\s+Un om închipuit de AI, care nu știa care e a ta, a ales din 3 deschideri\. A luat-o pe asta, clar\. L-a oprit: vorba despre nămol\.\s+Față de a ta: Începe pe ponton, nu cu satul\.[^]*în locul primelor 12 propoziții \(0:00–[^]*Prima propoziție de după ea devine: „În satul acela, omul se numea Toma și păzea bărcile\.” Așa știe omul unde a ajuns\.\s+Scena asta revine la 0:\d\d\. Ca să nu se audă de două ori, acolo merge mai departe așa: „Așa a ajuns Toma pe pontonul acela\.”[^]*Finalul\s+Tu ce ai fi scris[^]*Din 3 finaluri, l-a luat pe ăsta, clar\.[^]*Ce se întâmplă în capul lui[^]*Îl oprește\s+Acum: Află de un sat și așteaptă\.\s+Calcă și el pe ponton, în gol\.\s+Legea: [^]*Îi rămâne în cap[^]*Și mai tare, dacă e adevărat\s+ce scria pe coperta caietului <b>exact<\/b>/,
       );
       assert.equal(seen.match(/închipuit de AI/g).length, 1);
       // Varianta cu 312 oameni n-a intrat la alegere, iar pagina spune de ce.
@@ -62,6 +62,12 @@ export function filmCases({ check, open, done, again, failed, analyse, film }) {
       assert.match(plain, /^LACUL CARE A PLECAT\s+La cinci dimineața, Toma pune piciorul/);
       assert.match(plain, /biserica pe roți\.$/);
       assert.ok(!plain.includes(OLD));
+      // Scena de pe ponton se aude o singură dată: la locul ei, povestea merge mai departe.
+      assert.equal(plain.match(/[Ss]ub el (?:e|era) numai nămol/g).length, 1);
+      assert.match(
+        plain,
+        /În satul acela, omul se numea Toma[^]*Făceau un zgomot pe care nu-l mai auzise\. Așa a ajuns Toma pe pontonul acela\.\s+Toma a scris/,
+      );
       await done(tab);
     },
   );
@@ -69,8 +75,8 @@ export function filmCases({ check, open, done, again, failed, analyse, film }) {
     const tab = await run("?ms=5");
     const kinds = await asked(tab);
     assert.equal(
-      kinds.filter((x) => /^(?:Scrii deschiderea|Ești omul|Duci la)$/.test(x)).length,
-      4,
+      kinds.filter((x) => /^(?:Scrii deschiderea|Ești omul|Duci la|Un film)$/.test(x)).length,
+      5,
     );
     // Filmul de probă are o singură bucată; unul de douăzeci de minute are patru, plus o verificare mai lungă.
     const [, note] = /cam (\d+) (?:de )?cereri la un film/.exec(
@@ -91,7 +97,7 @@ export function filmCases({ check, open, done, again, failed, analyse, film }) {
     await done(tab);
   });
   check(
-    "film lung: reluarea alegerii cere doar alegerea, varianta finală și verificarea",
+    "film lung: reluarea alegerii cere doar alegerea, ce vine după ea și verificarea",
     async () => {
       const tab = await run("?ms=5&sm=omfail");
       assert.deepEqual(await failed(tab, "films"), ["open"]);
@@ -111,6 +117,7 @@ export function filmCases({ check, open, done, again, failed, analyse, film }) {
         "Ești omul",
         "Ești omul",
         "Ești redactor",
+        "Un film",
       ]);
       assert.deepEqual(await failed(tab, "films"), []);
       assert.match(await tab.innerText("#sec-open"), /A luat-o pe asta, clar\./);

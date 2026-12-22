@@ -1723,5 +1723,5 @@ const LOVESTE_F = `CUM LOVEȘTE UN FILM (asta contează cel mai mult; restul reg
 - O singură întrebare, cea la care răspunde filmul, pusă când îl mănâncă deja s-o afle. Uneori nici nu trebuie pusă: se aude singură. Răspunsul nu-l dai.
 - Ce-l privește pe el are nume: cuptorul lui, drumul lui, copilul lui; nu „noi toți”.
 - Propozițiile sunt de spus cu voce: una mai lungă, apoi una scurtă. Cea mai scurtă stă unde doare. Omul le aude o singură dată: la fiecare „ea”, „a mea”, „acolo” știe pe loc despre cine și ce vorbești.
-- Finalul nu explică și nu rezumă. Lasă un lucru pe care omul îl vede și mâine: un obiect, un loc, o vorbă din film. Dacă filmul s-a terminat deja frumos cu o propoziție înainte, câteva cuvinte ajung.
+- Finalul nu rezumă filmul. Lasă un lucru pe care omul îl vede și mâine (un obiect, un loc, o vorbă din film) și, dacă a venit să învețe ceva, ce face cu lucrul acela. Dacă filmul s-a terminat deja frumos cu o propoziție înainte, câteva cuvinte ajung.
 - Vorbești ca autorul, cu vorbele lui: fără adjective mari, fără „nu e X, e Y”, fără „nu o să-ți vină să crezi”, fără morală.`;

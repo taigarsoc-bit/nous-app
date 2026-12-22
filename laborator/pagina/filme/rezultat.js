@@ -200,18 +200,28 @@ function openPickF(p, e, first) {
 function openAroundF(doc, p) {
   const F = fx(doc),
     first = p.a === 1,
-    said = (L) => L.map((k) => `„${esc(F.sents[k - 1])}”`).join(" "),
-    keep = keepF(F, p),
+    link = linkF(F, p),
+    said = (L) => L.map((k) => `„${esc(link?.p === k ? link.t : F.sents[k - 1])}”`).join(" "),
+    { near, late, at } = sideF(F, p),
     lost = lostF(F, p),
     echo = echoF(F, p),
+    twice = againF(F, p),
     [from, to] = [F.sp[p.a - 1][0], F.sp[p.b - 1][1]],
     shots = F.hid.slice(from, to).includes(1);
   return [
-    keep.length
-      ? `<b>${first ? "Imediat după ea" : "Chiar înaintea lui"} rămân vorbele tale:</b> ${said(keep)}`
+    near.length
+      ? `<b>${first ? "Imediat după ea" : "Chiar înaintea lui"} ${near.length === 1 ? "rămâne propoziția ta" : "rămân propozițiile tale"}:</b> ${said(near)}`
+      : link
+        ? `<b>Prima propoziție de după ea devine:</b> ${said([link.p])} Așa știe omul unde a ajuns.`
+        : "",
+    late.length
+      ? `<b>Precizarea ta se aude la ${mmss(F.clock.end(at))}</b>, ca să nu taie scena: ${said(late)}`
       : "",
     echo
       ? `<b>Scena asta revine la ${mmss(F.clock.at(echo.a))}.</b> Ca să nu se audă de două ori, acolo merge mai departe așa: „${esc(echo.t)}”`
+      : "",
+    twice.length
+      ? `<b>Ce se aude aici se mai spune o dată la ${mmss(F.clock.at(twice[0]))}.</b> Acolo scurtează tu, altfel pare că s-a stricat filmul.`
       : "",
     lost.length
       ? `<b>Nu mai spui nicăieri în film:</b> ${said(lost)} Dacă îți trebuie, ${lost.length === 1 ? "pune-o" : "pune-le"} la locul ${lost.length === 1 ? "ei" : "lor"}.`

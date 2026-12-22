@@ -603,7 +603,8 @@
       };
     }
     /* Deschiderea și finalul filmului de probă: câte trei variante, dintre care una inventează o cifră; omul o alege pe cea cu
-       pontonul și pe cea cu caietul, oricare le-ar fi litera; varianta finală le duce la capăt. */
+       pontonul și pe cea cu caietul, oricare le-ar fi litera; varianta finală le duce la capăt, iar scena de pe ponton merge mai
+       departe la locul ei. */
     if (/^Scrii (?:deschiderea|finalul)[^.]* unui film lung de YouTube/.test(p)) {
       if (down("openfail")) throw { code: "upstream_error", message: "x" };
       const hit = (p.match(/^- \[([a-z0-9-]+)\]/m) || [])[1];
@@ -695,6 +696,14 @@
           },
           { moment: "ramane", acum: null, nou: "Se gândește ce ar fi scris el.", lovitura: "x" },
         ],
+      };
+    }
+    if (p.startsWith("Un film de YouTube a primit o deschidere nouă")) {
+      if (down("seamfail")) throw { code: "upstream_error", message: "x" };
+      return {
+        raman: [],
+        legatura: "În satul acela, omul se numea Toma și păzea bărcile.",
+        reluare: { de_la: 18, pana_la: 20, text: "Așa a ajuns Toma pe pontonul acela." },
       };
     }
     if (p.includes("ÎMBUNĂTĂȚEȘTI bucata")) {

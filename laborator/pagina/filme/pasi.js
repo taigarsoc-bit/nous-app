@@ -2076,10 +2076,16 @@ function editGuard(F, M, vocab, src, said = "") {
       }
     }
     for (const d of clausesOf(n).filter((d) => d.r.size > 2)) {
-      const same = film
-        .flatMap((x) => x.c)
-        .filter((c) => part(c.r, d.r) >= 0.8 && part(d.r, c.r) >= 0.75);
-      if (same.length && same.every((c) => c.neg !== d.neg)) return "întorcea un „nu” pe dos";
+      const all = film.flatMap((x) => x.c),
+        near = (c, x, y) => part(c.r, d.r) >= x && part(d.r, c.r) >= y,
+        same = all.filter((c) => near(c, 0.8, 0.75));
+      /* „La PFA banii sunt ai tăi, la SRL banii firmei nu sunt”: filmul spune și una, și alta, deci hotărăște al doilea Claude */
+      if (
+        same.length &&
+        same.every((c) => c.neg !== d.neg) &&
+        !all.some((c) => c.neg === d.neg && near(c, 0.6, 0.6))
+      )
+        return "întorcea un „nu” pe dos";
     }
     return null;
   };
@@ -2422,7 +2428,7 @@ const editsOf = (doc) => {
   return P.length
     ? openEditsF(doc)
         .concat(E.filter((e) => !P.some((p) => inOpenF(fx(doc), p, e))))
-        .sort((x, y) => x.a - y.a)
+        .sort((x, y) => x.a - y.a || !!x.last - !!y.last)
     : E;
 };
 /* pentru ecran: pe capitole, cu schimbările însemnate */
@@ -2613,14 +2619,18 @@ La [deschidere nouă] și la [final nou], textul e scris din nou din scene aflat
   }${
     L.some((e) => e.after)
       ? `
-La [reia scena din deschidere], omul a auzit deja, la începutul filmului, ce e la S-A AUZIT DEJA; de aceea textul nou nu mai spune o dată tot ce era la VECHI, iar asta e bine. Scrii "altfel" doar dacă NOU spune ceva fals sau dacă la VECHI era un fapt care nu e nici la S-A AUZIT DEJA, nici la NOU.`
+La [reia scena din deschidere], omul a auzit deja, la începutul filmului, ce e la S-A AUZIT DEJA; de aceea textul nou nu mai spune o dată tot ce era la VECHI, iar asta e bine. Scrii "altfel" doar dacă NOU spune ceva fals sau dacă la VECHI era un fapt care nu e nici la S-A AUZIT DEJA, nici la NOU.${
+          L.some((e) => e.join)
+            ? ` La [leagă filmul de deschidere] s-au pus doar câteva cuvinte în fața propoziției autorului: scrii "altfel" doar dacă ele greșesc vremea, locul sau omul.`
+            : ""
+        }`
       : ""
   }
 ${L.map((e, i) => {
   const b = e.op === "adauga" ? e.a : e.b,
     a = e.op === "adauga" ? e.a + 1 : e.a;
   if (e.after)
-    return `${i + 1}. [reia scena din deschidere] S-A AUZIT DEJA: ${cut(e.after.main.t.replace(/\s+/g, " "), 900)} | VECHI: ${cut(q(e.a, e.b), 900)} | NOU: ${e.t} | DUPĂ: ${cut(q(e.b + 1, e.b + 2), 260)}`;
+    return `${i + 1}. [${e.join ? "leagă filmul de deschidere" : "reia scena din deschidere"}] S-A AUZIT DEJA: ${cut(e.after.main.t.replace(/\s+/g, " "), 900)} | VECHI: ${cut(q(e.a, e.b), 900)} | NOU: ${e.t} | DUPĂ: ${cut(q(e.b + 1, e.b + 2), 260)}`;
   if (e.open)
     return `${i + 1}. [${e.a === 1 ? "deschidere nouă" : "final nou"}] VECHI: ${cut(q(e.a, e.b), 900)} | DIN FILM: ${madeOfF(
       F,

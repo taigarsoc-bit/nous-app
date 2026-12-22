@@ -160,6 +160,7 @@ async function main() {
     "openfail",
     "omfail",
     "lastfail",
+    "seamfail",
     "rewfail",
     "checkfail",
     "packfail",
