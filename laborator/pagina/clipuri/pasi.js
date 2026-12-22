@@ -504,12 +504,18 @@ const STEPS = [
   ["psych", "Psihologia, lege cu lege"],
   ["evid", "Filtrele din datele tale"],
   ["advice", "Sfaturile"],
-  ["rewrite", "Textul îmbunătățit"],
+  ["rewrite", "Varianta nouă"],
   ["panel", "100 de spectatori simulați"],
   ["save", "Salvarea"],
   ["calib", "Verificarea panelului"],
 ];
 const STEP_NAME = Object.fromEntries(STEPS);
+/* ce se cere din nou, spus pe nume: la varianta nouă poate lipsi doar o parte */
+const clipStep = (doc, k) =>
+  (k === "rewrite" && CLIP_DUE[doc.analysis?.rewrite?.due]) || STEP_NAME[k];
+/* Câte cereri face o analiză; un test o compară cu cele făcute de-adevăratelea. Fișa și regulile citite, legile, sfaturile,
+   apoi la varianta nouă trei variante, alegerea, varianta de filmat și a doua citire, iar la urmă spectatorii. */
+const clipCalls = () => 2 + PSY_PARTS + 1 + 4 + PERS.length / 20;
 const setLive = (ctx, k, m) => {
   if (ctx.live) setStep(k, "run", m);
 };

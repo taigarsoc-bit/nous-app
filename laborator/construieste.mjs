@@ -115,6 +115,7 @@ const READERS = [
   "@src/lib/nous/data/arsenal.json",
   "comun/arsenal.js",
   "clipuri/text.js",
+  "clipuri/rescriere.js",
   "clipuri/pasi.js",
   "filme/text.js",
   "filme/pasi.js",

@@ -51,7 +51,7 @@ function drawResult(doc, live) {
   if (!doc) {
     box.innerHTML = FARA()
       ? `<div class="card"><h2 style="margin-top:0">Aici apare rezultatul</h2><p class="small">După ce apeși „Pornește analiza”, vezi aici ce reguli numărate din text trec și ce reguli pică, fiecare cu explicația și sursa ei.</p></div>`
-      : `<div class="card"><h2 style="margin-top:0">Aici apare rezultatul</h2><p class="small">După ce apeși „Pornește analiza”, vezi aici, pe rând: scorul pe părți, ce să schimbi întâi, psihologia lege cu lege (toate legile din atlas), ce a văzut în cadrele clipului, ce fac cei 100 de spectatori simulați, regulile generale și ce a învățat laboratorul. Detaliile stau strânse dedesubt.</p></div>`;
+      : `<div class="card"><h2 style="margin-top:0">Aici apare rezultatul</h2><p class="small">După ce apeși „Pornește analiza”, vezi aici, pe rând: scorul pe părți, varianta nouă, ce să schimbi întâi, psihologia lege cu lege (toate legile din atlas), ce a văzut în cadrele clipului, ce fac cei 100 de spectatori simulați, regulile generale și ce a învățat laboratorul. Detaliile stau strânse dedesubt.</p></div>`;
     return;
   }
   const A = isObj(doc.analysis) ? doc.analysis : {};
@@ -64,8 +64,8 @@ function drawResult(doc, live) {
  ${linksHtml(doc)}${doc.scriptFrom === "vidIQ" ? '<p class="honest small"><b>Scriptul a fost scos de Claude din descrierea vidIQ, nu lipit de tine.</b> Poate avea cuvinte greșite sau lipsă; verifică-l înainte să te iei după reguli.</p>' : ""}
  ${live ? stepsHtml(A) : oldBar(doc) + saveNote(A, doc) + retryBar(doc)}
  <div id="sec-score">${secScore(doc, live)}</div>
+ <h3>Varianta nouă</h3><div id="sec-rewrite">${secRewrite(doc, live)}</div>
  <h3>Ce să schimbi întâi</h3><div id="sec-advice">${secAdvice(doc, live)}</div>
- <h3>Textul îmbunătățit</h3><div id="sec-rewrite">${secRewrite(doc, live)}</div>
  <h3>Psihologia, lege cu lege (atlasul Nous)</h3><div id="sec-psych">${secPsych(doc, live)}</div>
  <h3>Ce a văzut în clip</h3><div id="sec-seen">${secSeen(doc, live)}</div>
  <h3>Cei 100 de spectatori <span class="tag sim">simulați, nu oameni reali</span></h3><div id="sec-panel">${secPanel(doc, live)}</div>
@@ -905,7 +905,8 @@ async function rerun(src, mode) {
       else ctx.evLines = evidenceFor(doc.sheet || null, doc.kind, chk.total).lines;
       const advRan = f.includes("advice") || sheetBack || psyBack;
       if (advRan) await stepAdvice(ctx);
-      if (f.includes("rewrite") || (advRan && A.state.advice?.s === "ok")) await stepRewrite(ctx);
+      if (f.includes("rewrite") || (advRan && A.state.advice?.s === "ok"))
+        await stepRewrite(ctx, !advRan);
       if (f.includes("panel"))
         await stepPanel(
           ctx,
@@ -978,6 +979,58 @@ async function rerun(src, mode) {
     renderResult(doc, false);
   }
 }
+
+/* ---------- butoanele textului nou ---------- */
+document.addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-copy-rewrite],[data-use-rewrite]");
+  if (!b) return;
+  const slug = b.dataset.copyRewrite || b.dataset.useRewrite;
+  const d =
+    (S.oldDoc?.slug === slug ? S.oldDoc : null) ||
+    (S.liveDoc?.slug === slug ? S.liveDoc : null) ||
+    (S.unsaved?.slug === slug ? S.unsaved : null) ||
+    S.clips.find((c) => c.slug === slug);
+  const it = d?.analysis?.rewrite?.items;
+  if (!Array.isArray(it)) return;
+  const text = it
+    .filter(isObj)
+    .map((x) => x.s)
+    .join("\n");
+  if (b.dataset.copyRewrite) {
+    const m = b.parentElement.querySelector("[data-copy-msg]");
+    try {
+      await navigator.clipboard.writeText(text);
+      if (m) m.textContent = "Copiat.";
+    } catch {
+      if (m)
+        m.textContent =
+          "Nu pot copia direct aici; deschide „Textul nou, simplu” de mai jos și copiază-l de acolo.";
+    }
+    return;
+  }
+  if (S.running) return;
+  setFmt("clip");
+  const nb = $("#newBox");
+  nb.open = true;
+  S.newBoxTouched = true;
+  $("#nScript").value = text;
+  $("#nTitle").value = (d.name || "") + " (nou)";
+  $("#nKind").value = KINDS.some((k) => k[0] === d.kind) ? d.kind : "altul";
+  if ($("#nKeyword")) $("#nKeyword").value = d.keyword || "";
+  if (Array.isArray(d.platforms))
+    document.querySelectorAll("input[name=plat]").forEach((x) => {
+      x.checked = d.platforms.includes(x.value);
+    });
+  $("#nVideo").value = "";
+  if ($("#nPosted")) $("#nPosted").checked = false;
+  $("#nDay").value = today();
+  $("#goNote").textContent =
+    "Textul nou e pus în formular, ca ciornă. Apasă „Pornește analiza” ca să-l verifici.";
+  nb.scrollIntoView({
+    behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth",
+    block: "start",
+  });
+});
 
 /* ---------- ce s-a văzut în clip ---------- */
 function secSeen(doc, live) {
@@ -1062,6 +1115,6 @@ function retryBar(doc) {
   const f = failedParts(doc);
   const old = isOldAnalysis(doc);
   if (!f.length && !old) return "";
-  return `<div class="honest small"><div class="row">${old ? `<button class="acc" data-rerun="all" data-slug="${esc(doc.slug)}">Analizează din nou cu regulile generale și psihologia</button>` : `<button class="ghost" data-rerun="failed" data-slug="${esc(doc.slug)}">Reia ce a picat: ${esc(f.map((x) => STEP_NAME[x]).join(", "))}</button>`}</div>
- <p style="margin:6px 0 0">${old ? "Analiza asta e făcută cu versiunea veche: regulile de dinainte și fără psihologia lege cu lege. Reanalizarea folosește scriptul și cadrele salvate, deci nu trebuie să încarci clipul din nou; analiza veche rămâne în istoric. Folosește din limitele tale Claude, cam 13 cereri" + (latestCal() ? "." : ", iar prima dată cu panelul nou încă vreo 10, pentru verificarea lui pe clipurile vechi.") : `Claude n-a răspuns la tot. Reluarea folosește același script${(isObj(doc.vision) && Array.isArray(doc.vision.ids) && doc.vision.ids.length) || doc.contactSheet ? (S.imgLim && !S.imgLim.images ? ", fără imagini (aici Claude nu poate primi imagini)" : " și imaginile salvate, cât încap aici") : ", fără imagini (n-au fost salvate)"} și cere din nou doar ce lipsește, plus pașii care depind de el.`}</p></div>`;
+  return `<div class="honest small"><div class="row">${old ? `<button class="acc" data-rerun="all" data-slug="${esc(doc.slug)}">Analizează din nou cu regulile generale și psihologia</button>` : `<button class="ghost" data-rerun="failed" data-slug="${esc(doc.slug)}">Reia ce a picat: ${esc(f.map((x) => clipStep(doc, x)).join(", "))}</button>`}</div>
+ <p style="margin:6px 0 0">${old ? "Analiza asta e făcută cu versiunea veche: regulile de dinainte și fără psihologia lege cu lege. Reanalizarea folosește scriptul și cadrele salvate, deci nu trebuie să încarci clipul din nou; analiza veche rămâne în istoric. Folosește din limitele tale Claude, cam " + clipCalls() + " cereri" + (latestCal() ? "." : ", iar prima dată cu panelul nou încă vreo 10, pentru verificarea lui pe clipurile vechi.") : `Claude n-a răspuns la tot. Reluarea folosește același script${(isObj(doc.vision) && Array.isArray(doc.vision.ids) && doc.vision.ids.length) || doc.contactSheet ? (S.imgLim && !S.imgLim.images ? ", fără imagini (aici Claude nu poate primi imagini)" : " și imaginile salvate, cât încap aici") : ", fără imagini (n-au fost salvate)"} și cere din nou doar ce lipsește, plus pașii care depind de el.`}</p></div>`;
 }

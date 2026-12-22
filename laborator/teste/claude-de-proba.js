@@ -770,19 +770,101 @@
         why: {},
       };
     if (p.startsWith("Ești un cititor atent de scripturi pentru clipuri"))
-      return Object.fromEntries(
-        ["g2", "g5", "g6", "g7", "g8", "g11", "g12", "g13"].map((k, i) => [
-          k,
-          { r: i ? "DA" : "NU", p: 1, de_ce: "motiv de probă" },
-        ]),
-      );
-    if (p.includes("Rescrie textul de mai jos"))
       return {
+        ...Object.fromEntries(
+          ["g2", "g5", "g6", "g7", "g8", "g11", "g12", "g13"].map((k, i) => [
+            k,
+            { r: i || p.includes("TEXTUL AUTORULUI") ? "DA" : "NU", p: 1, de_ce: "motiv de probă" },
+          ]),
+        ),
+        ...(p.includes("TEXTUL AUTORULUI")
+          ? {
+              plus: [
+                { ce: "Pomul își păstrează apa", de_ce: "n-ai spus că pomul face asta" },
+                { ce: "vorbe care nu sunt acolo", de_ce: "x" },
+              ],
+            }
+          : {}),
+      };
+    /* trei variante; a doua aduce dinadins o cifră pe care n-a scris-o nimeni */
+    if (p.startsWith("Scrii clipuri scurte, verticale")) {
+      const hit = (p.match(/^- \[([a-z0-9-]+)\]/m) || [])[1],
+        one = (ideea, cadru, proba, text) => ({
+          ideea,
+          lovituri: [hit, "lovitura-inventata"],
+          cadru,
+          proba,
+          ...(p.includes('"inceput":"…"')
+            ? { inceput: text, pana_la: 4, sfarsit: "Uite locul. E închis.", de_la: 1000 }
+            : { text }),
+        });
+      return {
+        om: "Cineva care trece prin parc toamna și crede că vântul rupe frunzele.",
+        tare: "Un pădurar mi-a arătat asta.",
+        autor: { cadru: "O frunză căzută pe pământ.", proba: null },
+        variante: [
+          one(
+            "Pomul își dă singur frunzele jos, ca să țină apa.",
+            "O mână trage ușor de o frunză galbenă.",
+            "Locul de unde a căzut frunza, închis.",
+            "Tragi de o frunză galbenă și îți rămâne în mână. Zici că e vântul. Pomul i-a dat drumul, ca să-și păstreze apa.",
+          ),
+          one(
+            "Un pom dă jos mii de frunze.",
+            "Un pom gol.",
+            null,
+            "Pomul ăsta a scăpat de 4.000 de frunze.",
+          ),
+          one(
+            "Frunza cade fiindcă pomul se pregătește de iarnă.",
+            "O frunză galbenă, aproape de cameră.",
+            null,
+            "Știi cine rupe frunza asta? Pomul. Așa își păstrează apa pentru iarnă, iar tu treci pe lângă el.",
+          ),
+        ],
+        scos: ["Nimic din ce ai spus nu s-a pierdut."],
+      };
+    }
+    /* omul care alege orb o ia mereu pe cea mai lungă, oricare i-ar fi litera */
+    if (p.startsWith("Ești omul de mai jos, nu un specialist")) {
+      const [best, ...rest] = [
+        ...p.matchAll(/<varianta litera="(\w)">\n([^]*?)\n<\/varianta>/g),
+      ].sort((a, b) => b[2].length - a[2].length);
+      return {
+        castiga: best[1],
+        cat: "clar",
+        oprit: "mâna care trage de frunză",
+        vreau: { litera: best[1], ce: "am vrut să văd cine are dreptate" },
+        fura: rest.slice(0, 1).map((x) => ({ litera: x[1], rand: x[2].split("\n").at(-1) })),
+        moale: "la mijloc spune prea repede",
+        ai_spune: "Pomul le dă jos singur.",
+        nu_cred: [{ litera: rest.at(-1)[1], ce: "sună a lecție" }],
+      };
+    }
+    if (p.startsWith("Faci varianta de filmat a unui clip"))
+      return {
+        ideea: "Pomul își lasă frunzele ca să țină apa.",
         script: [
           { s: "Știi de ce cade frunza?", din: [1], schimbat: false, de_ce: "" },
           { s: "Pomul își păstrează apa.", din: [2, 3], schimbat: true, de_ce: "mai scurt" },
         ],
+        vazut: [
+          { la: "început", ce: "O mână trage ușor de o frunză galbenă." },
+          { la: "mijloc", ce: "Locul de unde a căzut, de aproape." },
+          { la: "altundeva", ce: "Un cadru fără loc." },
+        ],
+        lovituri: [(p.match(/^- ([a-z0-9-]+): /m) || [])[1]],
         schimbari: ["Am strâns explicația."],
+        lipsesc: ["Cum îl cheamă pe pădurar?"],
+        cap: [
+          {
+            moment: "opreste",
+            acum: "Aude o întrebare de la școală.",
+            nou: "La „Știi de ce” se uită după frunza lui.",
+            lovitura: (p.match(/^- ([a-z0-9-]+): /m) || [])[1],
+          },
+          { moment: "ramane", acum: null, nou: "Îi rămâne pomul care strânge apă.", lovitura: "x" },
+        ],
       };
     if (p.includes("editor de scripturi pentru clipuri"))
       return {
