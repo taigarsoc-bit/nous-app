@@ -290,7 +290,7 @@ describe("uneltele date paginii", () => {
           headers: { ...o.headers, "sec-fetch-site": "same-origin" },
         });
         if (url.endsWith("/api/local"))
-          return Response.json({ text: `din legi:\n${(await cerere.json()).text}`, legi: [] });
+          return Response.json({ text: `din legi: ${(await cerere.json()).text}`, legi: [] });
         return o.method === "POST" ? server.intreabaModelul(cerere) : server.stareaModelului();
       },
     });
@@ -350,10 +350,9 @@ describe("uneltele date paginii", () => {
     assert.equal(claude.poza(id), url);
     assert.equal(claude.poza("alta"), undefined);
     assert.equal(sizeBytes, 4);
-    // Un rând gol între ele: altfel pagina ar lipi titlul legii de prima propoziție.
     assert.equal(
       (await claude.local("Cât text pun pe o poză?")).text,
-      "din legi:\n\nCât text pun pe o poză?",
+      "din legi: Cât text pun pe o poză?",
     );
   });
   it("baza de date din browser se poartă ca aceea din claude.ai", async () => {

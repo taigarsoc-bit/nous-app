@@ -146,17 +146,8 @@ function hBody3(t) {
   if (t.minte) return `${hKeepHtml(t)}${t.nota ? `<p class="warn">${esc(t.nota)}</p>` : ""}`;
   if (t.doc) return hMaterial(t);
   if (t.local) return hLocal(t, false);
-  const ids = Array.isArray(t.legi) ? t.legi : [],
-    note = t.nota
-      ? `<p class="warn">${esc(t.nota)}</p>${S.sample ? `<div class="row" style="margin-bottom:12px">${hBtn(`data-h-again="${t.n}"`, "Încearcă din nou")}</div>` : ""}`
-      : "",
-    /* un răspuns dat doar din legi o spune înainte: pe telefon, sfârșitul lui e câteva ecrane mai jos */
-    first = /doar din legi/.test(t.nota || ""),
-    /* motorul n-a găsit un răspuns, iar legile sunt alese de pagină după cuvinte: nu pe ele se sprijină ce scrie sus */
-    title = /^La asta nu am/.test(t.spus || "")
-      ? "Legile care se potrivesc cu vorbele tale:"
-      : "Pe ce se sprijină; apasă ca să vezi dovada:";
-  return `${first ? note : ""}<div class="ans">${hAnswerHtml(t, t.spus, ids, false)}</div>${first ? "" : note}${ids.length ? hLawList(ids, title) : '<p class="small">Nicio lege din Nous nu stă în spatele răspunsului ăsta. Ia-l ca pe o părere.</p>'}`;
+  const ids = Array.isArray(t.legi) ? t.legi : [];
+  return `<div class="ans">${hAnswerHtml(t, t.spus, ids, false)}</div>${t.nota ? `<p class="warn">${esc(t.nota)}</p>` : ""}${ids.length ? hLawList(ids, "Pe ce se sprijină; apasă ca să vezi dovada:") : '<p class="small">Nicio lege din Nous nu stă în spatele răspunsului ăsta. Ia-l ca pe o părere.</p>'}`;
 }
 /* un mesaj vechi, pe un singur rând, cu ce a ieșit din el */
 function hShort(t) {
