@@ -368,6 +368,14 @@ Livrarea: [de completat: câți lei].]]]
     ])
       assert.equal(home.hParts(part).parts.at(-1).p.trim(), last);
     assert.equal(home.hParts("[[[Rucsac, 119").parts[0].v, "Rucsac, 119");
+    // Un gol de completat chiar la capătul textului își păstrează paranteza, iar textul nu ia una în plus.
+    for (const [text, want] of [
+      ["[[[Sunați la [de completat: telefon]]]]", "Sunați la [de completat: telefon]"],
+      ["[[[Sunați la [de completat: telefon]\n]]]", "Sunați la [de completat: telefon]"],
+      ["[[[Sunați la 0700.]]]]", "Sunați la 0700."],
+      ["[[[[se vede: un rucsac] Unde stă?]]]", "[se vede: un rucsac] Unde stă?"],
+    ])
+      assert.deepEqual(home.hParts(text).parts, [{ v: want }], text);
     assert.deepEqual(home.hParts("").parts, []);
     assert.deepEqual(home.hParts(null).parts, []);
   });

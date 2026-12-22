@@ -650,11 +650,15 @@ function hParts(raw) {
     }
   };
   let at = 0;
-  for (const m of s.matchAll(/\[\[\[([\s\S]*?)(?:\]\]\]|$)/g)) {
+  /* „[de completat: telefonul]]]]”: prima paranteză închide golul, celelalte trei, textul */
+  for (const m of s.matchAll(/\[\[\[([\s\S]*?)(?:\]\]\](?!\])|$)/g)) {
     prose(s.slice(at, m.index));
+    const open = (m[1].match(/\[/g) || []).length;
     /* un cod scăpat într-un text de copiat ar pleca cu el */
     const v = m[1]
-      .replace(/\]{1,2}$/, "")
+      .replace(/\]+$/, (end) =>
+        end.slice(0, Math.max(0, open - (m[1].match(/\]/g).length - end.length))),
+      )
       .replace(/\s*[[(](?:lege|regula):[^\])\n]*[\])]/gi, "")
       .trim();
     if (v) out.push({ v });
