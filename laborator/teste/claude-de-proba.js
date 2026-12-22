@@ -1,4 +1,5 @@
 // window.claude de probă: o bază de date în memorie și răspunsuri inventate, ca pagina să poată fi testată fără Claude.
+// Un test poate pune un răspuns al lui cu window.__ANSWER(cerere) și poate face o scriere să pice cu window.__FAIL(cale, date).
 {
   const Q = new URLSearchParams(location.search),
     MODE = Q.get("sm") || "ok",
@@ -27,11 +28,15 @@
     subs
       .filter((s) => s.c === c)
       .forEach((s) => setTimeout(() => s.cb(s.i ? one(c, s.i) : all(c)), 5));
+  const write = (path, v) => {
+    if (window.__FAIL?.(path, v)) throw { code: "unavailable", message: "fără net" };
+  };
   const doc = (path) => {
     const [c, i] = path.split("/");
     return {
       get: async () => one(c, i),
       set: async (v) => {
+        write(path, v);
         if (new Blob([JSON.stringify(v)]).size > 262144)
           throw { code: "too_large", message: "document prea mare" };
         (DB[c] ??= {})[i] = clone(v);
@@ -39,6 +44,7 @@
         fire(c);
       },
       update: async (v) => {
+        write(path, v);
         if (!DB[c]?.[i]) throw { code: "not_found", message: "nu există" };
         Object.assign(DB[c][i], clone(v));
         window.__WRITES.push("update " + path);
@@ -404,7 +410,7 @@
       window.__PROMPTS.push(p);
       if (window.__LIMIT) throw { code: "rate_limited", message: "limită" };
       if (o.images && MODE === "noimg") throw { code: "images_unavailable", message: "nu" };
-      const r = answer(p, o);
+      const r = (await window.__ANSWER?.(p)) ?? answer(p, o);
       if (json) return r;
       const v = typeof r === "string" ? { text: r, truncated: false } : r;
       if (o.onText) o.onText({ text: v.text, delta: v.text });
