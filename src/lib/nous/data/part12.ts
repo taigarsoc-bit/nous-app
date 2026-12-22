@@ -15,11 +15,16 @@ export const part12: Entry[] = [
       "Codare predictivă pe ierarhii. Erorile de predicție urcă. Predicțiile coboară. Dopamina poate fi citită ca precizie sau ca surpriză, nu doar ca recompensă. Friston, Nature Reviews Neuroscience, 2010, 11:127–138.",
     evidence:
       "Principiul unifică percepția, acțiunea, învățarea și atenția sub o singură optimizare. Nu e un experiment cu n. E un cadru matematic. Explică de ce creierul e o mașină de predicție. Nu spune că fiecare neuron «calculează energia liberă».",
-    signature: "Omul se mișcă ca să confirme ce se aștepta. Sau schimbă povestea ca să nu simtă surpriza.",
-    recognize: "Dacă evită informația care ar strica modelul, minimizează surpriza, nu caută adevărul.",
-    design: "Dă o predicție explicită înainte de fapt. Apoi arată eroarea. Modelul se actualizează doar când eroarea e văzută.",
-    refuse: "Nu folosi surpriza ca să ții pe cineva în alertă permanentă. Un sistem care nu poate reduce surpriza se uzează.",
-    limits: "E o teorie unificatoare, nu o măsurătoare. Multe predicții sunt greu de falsificat. Nu înlocuiește datele de la nivelul circuitelor.",
+    signature:
+      "Omul se mișcă ca să confirme ce se aștepta. Sau schimbă povestea ca să nu simtă surpriza.",
+    recognize:
+      "Dacă evită informația care ar strica modelul, minimizează surpriza, nu caută adevărul.",
+    design:
+      "Dă o predicție explicită înainte de fapt. Apoi arată eroarea. Modelul se actualizează doar când eroarea e văzută.",
+    refuse:
+      "Nu folosi surpriza ca să ții pe cineva în alertă permanentă. Un sistem care nu poate reduce surpriza se uzează.",
+    limits:
+      "E o teorie unificatoare, nu o măsurătoare. Multe predicții sunt greu de falsificat. Nu înlocuiește datele de la nivelul circuitelor.",
     tags: ["friston", "energie libera", "predictie", "surpriza", "bayes"],
     related: ["predictie", "salienta", "rpe"],
   },
@@ -38,10 +43,14 @@ export const part12: Entry[] = [
     evidence:
       "Oamenii folosesc aceleași cuvinte și simt lucruri diferite. Pacienți cu leziuni semantice nu sortează fețele pe emoții discrete, ci pe plăcut/neplăcut. Nu e «emoțiile nu există». E «nu sunt module înnăscute».",
     signature: "Aceeași inimă care bate tare e numită diferit după ce se întâmplă în jur.",
-    recognize: "Dacă mesajul îți spune ce emoție «ar trebui» să simți înainte să simți, îți dă conceptul, nu senzația.",
-    design: "Dă context, nu etichetă. Lasă omul să numească. Un concept impus e o predicție forțată.",
-    refuse: "Nu pretinde că o față sau un corp «arată» o emoție universală. Variabilitatea e regula.",
-    limits: "Nu neagă că unele răspunsuri sunt rapide și vechi. Spune că eticheta și experiența sunt construite. Dezbaterea cu teoriile de emoții de bază continuă.",
+    recognize:
+      "Dacă mesajul îți spune ce emoție «ar trebui» să simți înainte să simți, îți dă conceptul, nu senzația.",
+    design:
+      "Dă context, nu etichetă. Lasă omul să numească. Un concept impus e o predicție forțată.",
+    refuse:
+      "Nu pretinde că o față sau un corp «arată» o emoție universală. Variabilitatea e regula.",
+    limits:
+      "Nu neagă că unele răspunsuri sunt rapide și vechi. Spune că eticheta și experiența sunt construite. Dezbaterea cu teoriile de emoții de bază continuă.",
     tags: ["barrett", "emotie", "construita", "interoceptie", "concept"],
     related: ["interoceptie", "salienta", "reglare-emotie"],
   },
@@ -60,12 +69,16 @@ export const part12: Entry[] = [
     evidence:
       "Chaiken, JPSP, 1980, 39:752–766. Experimentul 1: 207 au început, 183 au rămas după eliminări. Implicare înaltă: mai multe argumente schimbă opinia, plăcerea vorbitorului nu. Implicare joasă: plăcerea schimbă, numărul de argumente nu. Experimentul 2: 80. După circa 10 zile, schimbarea pe implicare înaltă a rămas.",
     signature: "Da-ul vine de la «pare expert» sau de la «e lung», nu de la propoziție.",
-    recognize: "Dacă poți spune de ce ești de acord fără să repeți un argument, ai mers pe euristic.",
-    design: "Pentru o decizie grea, ridică implicarea: o întrebare care cere răspunsul tău. Pentru una ușoară, un indiciu clar e suficient.",
-    refuse: "Nu umfla lungimea sau statutul ca să înlocuiești argumentul. Euristica mincinoasă e o scurtătură falsă.",
-    limits: "Nu e identic cu ELM. Chaiken permite ambele moduri simultan. Efectele depind de pragul de încredere al omului.",
+    recognize:
+      "Dacă poți spune de ce ești de acord fără să repeți un argument, ai mers pe euristic.",
+    design:
+      "Pentru o decizie grea, ridică implicarea: o întrebare care cere răspunsul tău. Pentru una ușoară, un indiciu clar e suficient.",
+    refuse:
+      "Nu umfla lungimea sau statutul ca să înlocuiești argumentul. Euristica mincinoasă e o scurtătură falsă.",
+    limits:
+      "Nu e identic cu ELM. Chaiken permite ambele moduri simultan. Efectele depind de pragul de încredere al omului.",
     tags: ["chaiken", "euristic", "sistematic", "implicare", "sursa"],
-    related: ["ruta-periferica", "autoritate", "norme-dovada"],
+    related: ["ruta-periferica", "autoritate", "norme-dovada", "pretext-gol"],
   },
   {
     id: "stiri-false",
@@ -81,11 +94,15 @@ export const part12: Entry[] = [
       "Nu e un circuit special. E saliență plus recompensă socială pentru a fi primul care spune ceva nou.",
     evidence:
       "Science, 2018, 359:1146–1151. Circa 126.000 de cascade, 3 milioane de oameni, peste 4,5 milioane de tweet-uri. Clasificare de șase organizații de fact-checking, acord 95–98%. Falsul e cu 70% mai probabil să fie redistribuit. Adevărul a ajuns la 1.500 de oameni de circa 6 ori mai încet. Efectul e mai mare pe politică. Boții accelerează ambele la fel.",
-    signature: "Știrea care te face să simți ceva tare ajunge mai departe decât cea care doar informează.",
-    recognize: "Dacă o știre se răspândește mult mai repede decât altele pe aceeași temă, întreabă de noutate și de emoție, nu doar de adevăr.",
-    design: "Pentru o informație adevărată care trebuie să circule: fă-o specifică și surprinzătoare fără să o falsifici. Apoi arată sursa.",
+    signature:
+      "Știrea care te face să simți ceva tare ajunge mai departe decât cea care doar informează.",
+    recognize:
+      "Dacă o știre se răspândește mult mai repede decât altele pe aceeași temă, întreabă de noutate și de emoție, nu doar de adevăr.",
+    design:
+      "Pentru o informație adevărată care trebuie să circule: fă-o specifică și surprinzătoare fără să o falsifici. Apoi arată sursa.",
     refuse: "Nu fabrica noutate sau frică ca să bați adevărul. Viteza nu e o licență.",
-    limits: "Date de pe Twitter, 2006–2017. Nu e o lege a tuturor platformelor. «De 6 ori» e pentru a ajunge la 1.500 de oameni, nu pentru orice metrică.",
+    limits:
+      "Date de pe Twitter, 2006–2017. Nu e o lege a tuturor platformelor. «De 6 ori» e pentru a ajunge la 1.500 de oameni, nu pentru orice metrică.",
     tags: ["vosoughi", "roy", "aral", "stiri false", "twitter", "cascada", "noutate"],
     related: ["negativitate", "cascada-informationala", "inoculare"],
   },
@@ -103,11 +120,13 @@ export const part12: Entry[] = [
       "Acces la memorie și evaluare de argumente, ambele părtinitoare de scop. Nu un circuit separat de «minciună».",
     evidence:
       "Kunda, Psychological Bulletin, 1990, 108:480–498. Recenzie largă. Oamenii ajung mai des la concluzia dorită, dar sunt constrânși de capacitatea de a construi o justificare care arată rezonabilă. Distinge motivația de acuratețe de cea direcțională.",
-    signature: "Argumentele apar după concluzie. Și par bune, pentru că au fost alese ca să pară bune.",
+    signature:
+      "Argumentele apar după concluzie. Și par bune, pentru că au fost alese ca să pară bune.",
     recognize: "Dacă schimbi standardul de dovadă după ce afli concluzia, e raționament motivat.",
     design: "Pune standardul înainte de date. Sau cere justificarea înainte de vot.",
     refuse: "Nu oferi doar justificările care duc unde vrei tu. Asta e selecție, nu argument.",
-    limits: "Multe efecte pot fi recitite ca prioruri cognitive, nu ca motivație. Kunda argumentează că ambele există. Nu orice dezacord e motivat.",
+    limits:
+      "Multe efecte pot fi recitite ca prioruri cognitive, nu ca motivație. Kunda argumentează că ambele există. Nu orice dezacord e motivat.",
     tags: ["kunda", "motivat", "justificare", "concluzie", "acuratete"],
     related: ["ratiune-identitara", "confirmare", "disonanta"],
     protocols: [

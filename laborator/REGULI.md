@@ -556,7 +556,7 @@ legislatie.just.ro sau întreabă un avocat.
 - **Dovada:** practică
 - **De ce contează:** Cine vede „−50%” și află apoi o condiție se simte păcălit.
 - **Cum repari:** Scrie prețul final și suma economisită lângă procent și refă socoteala.
-- **De unde:** Practică și aritmetică: prețul final și suma economisită stau lângă procent. Alegerea între procent și sumă contează puțin (Yi și colab., Journal of Consumer Research, 2025).
+- **De unde:** Practică și aritmetică: prețul final și suma economisită stau lângă procent. Dacă atrage mai mult procentul sau suma nu e hotărât: legea „La prețuri peste 100, reducerea scrisă ca sumă pare mai mare decât procentul” din atlas e contestată. Tot acolo: într-un singur restaurant încercat, s-a vândut mai mult când scria cât economisești.
 
 ### r22. Graba e adevărată
 

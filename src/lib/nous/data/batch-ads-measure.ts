@@ -26,7 +26,14 @@ export const batchAdsMeasure: Entry[] = [
     limits:
       "Unu din cinci e o estimare, de pe o singură platformă, și privește clicuri, nu vânzări. Testele sunt din 2014; cele din 2016–2018 de pe aceeași platformă semănau, spun autorii. Nimeni n-a refăcut testele unul câte unul; partea de noroc s-a socotit din forma rezultatelor. Firmele uriașe, cu uneltele lor, nu sunt în date. Cine făcuse multe teste avea mai puține victorii false, dar nu se știe de ce: poate învățase, poate avea mai mulți vizitatori, poate rămân la teste tocmai cei cărora le merge. La un magazin mic, cu puțini vizitatori, partea de noroc poate fi mai mare: așa iese din aceeași formulă, nu dintr-un studiu.",
     tags: ["berman", "bulte", "kohavi", "optimizely"],
-    related: ["blestemul-castigatorului", "pandirea-cifrei", "protocol-replicare", "confirmare"],
+    related: [
+      "blestemul-castigatorului",
+      "pandirea-cifrei",
+      "protocol-replicare",
+      "confirmare",
+      "experimente-nereusite",
+      "fluctuatii-saptamanale",
+    ],
     protocols: [
       {
         cite: "Berman & Van den Bulte, Management Science, 2022",
@@ -170,13 +177,21 @@ export const batchAdsMeasure: Entry[] = [
     recognize:
       "Raportul se laudă cu clicuri ieftine și tace despre comenzi. Sau ce te face să apeși n-are legătură cu produsul: un concurs, o poză ciudată, o întrebare fără răspuns.",
     design:
-      "Când pornești o campanie, cere-i platformei cumpărături, nu clicuri sau trafic. Pentru asta, site-ul trebuie să-i spună, cu acordul vizitatorului, când s-a făcut o comandă. Alege reclama după câte comenzi aduc aceiași bani, nu după cât costă un clic. Dacă ai prea puține comenzi, ia pasul cel mai apropiat de ele: adăugarea în coș, vizita pe pagina produsului, întrebarea de preț venită pe mesaj. Dar nu-l socoti comandă: 10% mai mulți vizitatori înseamnă cam 5–7% mai mulți cumpărători. Scrie prețul în reclamă și din primul răspuns la mesaje, ca să vină la tine cine își permite produsul; sfatul e al nostru, iar în spatele lui stă un singur test. Dacă ai și magazin, întreabă la casă de unde a aflat omul de tine.",
+      "Când pornești o campanie, cere-i platformei cumpărături, nu clicuri sau trafic. Pentru asta, site-ul trebuie să-i spună, cu acordul vizitatorului, când s-a făcut o comandă. Alege reclama după câte comenzi aduc aceiași bani, nu după cât costă un clic. Dacă ai prea puține comenzi, ia pasul cel mai apropiat de ele: adăugarea în coș, vizita pe pagina produsului, întrebarea de preț venită pe mesaj. Dar nu-l socoti comandă: 10% mai mulți vizitatori înseamnă cam 5–7% mai mulți cumpărători, iar la un magazin german câștigul văzut în coș s-a topit mult până la plată (legea despre „+19 euro”). Scrie prețul în reclamă și din primul răspuns la mesaje, ca să vină la tine cine își permite produsul; sfatul e al nostru, iar în spatele lui stă un singur test. Dacă ai și magazin, întreabă la casă de unde a aflat omul de tine.",
     refuse:
       "Nu strânge clicuri cu o momeală fără legătură cu produsul și nu i le arăta unui client drept vânzări.",
     limits:
       "Cine vinde doar pe internet poate avea mai multă încredere în clic. Partea cu 78% vine de la clienți vechi ai unui singur lanț din SUA, cu reclame de pe Yahoo!, din 2007; pe internet, cine n-a apăsat n-a cumpărat mai mult. Și acolo clicul conta: cei 7 din 100 care apăsaseră au adus 22% din plus. Clicul care se termină cu o comandă e un semn bun: în 998 de experimente pe platformele Meta, socoteala de după clic a așezat campaniile aproape în ordinea adevărată, deși era umflată (Gordon și colab., 2026). Testul cu 70.000 de firme e făcut împreună cu Meta, care vinde reclamele. Despre prețul arătat am găsit un singur test, la Microsoft.",
     tags: ["reiley", "wernerfelt", "dalessandro", "perlich"],
-    related: ["vizualizari-nu-vanzari", "incrementalitate", "goodhart", "cere-pasul"],
+    related: [
+      "vizualizari-nu-vanzari",
+      "incrementalitate",
+      "cernerea-clicurilor",
+      "plusul-afisat",
+      "sortare-algoritmica",
+      "cere-pasul",
+      "goodhart",
+    ],
     protocols: [
       {
         cite: "Wernerfelt, Tuchman, Shapiro & Moakler, Marketing Science, 2025",
@@ -208,32 +223,31 @@ export const batchAdsMeasure: Entry[] = [
     title: "Platforma își trece în cont și oameni care cumpărau oricum",
     kicker: "Blake, Nosko & Tadelis, Econometrica, 2015 · Gordon et al., 2026",
     summary:
-      "eBay a oprit reclamele care apăreau când cineva căuta chiar „eBay”, iar 99,5% dintre vizite au venit oricum, pe linkul gratuit. Au făcut la fel și opt mărci mici, care vând doar pe internet: la niciuna nu s-a văzut o schimbare sigură a vânzărilor. Contul de reclame îi trece însă și pe oamenii ăștia la reușite. Cât e umflată cifra depinde de loc: pe platformele Meta, la magazinele online, cam cu o cincime. Iar la un site american despre mașini, fără reclama pe numele lui s-au pierdut peste jumătate dintre vizitele care veneau din ea, deci acolo chiar conta.",
+      "eBay a oprit reclamele care apăreau când cineva căuta chiar „eBay”, iar 99,5% dintre vizite au venit oricum, pe linkul gratuit. Contul de reclame îi trece însă și pe oamenii ăștia la reușite. Cât e umflată cifra depinde de loc: pe platformele Meta, la magazinele online, cam cu o cincime; la turism, de două ori. Ca să afli cât aduce reclama cu adevărat, o oprești pentru unii, trași la sorți, și compari.",
     mechanism:
       "Reclama ajunge des la oameni care erau deja pe drum: îți caută numele, te știu, au produsul în coș. Pe ei îi urmărește și reclama care se tot întoarce după ce ai intrat pe un site (retargeting). Platforma vede clicul, apoi comanda, și le leagă. N-are cum să vadă ce ar fi făcut omul fără reclamă. De aceea cifra e probabil cel mai umflată acolo unde omul te căuta deja.",
     substrate:
       "Nu e un scaner. S-au numărat clicuri, vizite, adăugări în coș și vânzări, cu reclama pornită pentru unii și oprită pentru alții.",
     evidence:
-      "Blake, Nosko și Tadelis, Econometrica, 2015, 83(1):155–174, citit pe secțiuni, în varianta autorilor din 2014 (toți trei lucrau și la eBay). În martie 2012, eBay a oprit pe MSN și Yahoo! reclamele la căutările cu numele ei și le-a lăsat pe Google, pentru comparație: s-au pierdut 0,5% dintre vizite. Reclamele la celelalte căutări, oprite 60 de zile în cam 30% din SUA, aduceau doar 0,66% la vânzări, cu un interval de la −0,42% la +1,74%; ajutau la clienții noi și la cei care cumpărau rar. Socotit în felul obișnuit, fără experiment, câștigul la banii băgați ieșea de peste 4.100%; măsurat prin experiment, −63% (interval de la −124% la −3%). Beknazarova și colab., Journal of Business Research, 2026, 218:116485 (am citit rezumatul și pe cel al tezei din 2023; are o corectură din decembrie 2026, pe care n-am putut-o deschide): nouă experimente la opt mărci mici, care vând doar pe internet; au oprit reclamele la căutările cu numele lor și la niciuna nu s-a văzut o schimbare sigură a vânzărilor. Coviello, Gneezy și Goette, CESifo Working Paper 6684, 2017, citit pe secțiuni: Edmunds, un site american despre mașini, a oprit pe Yahoo și Bing reclamele la numele lui, în 105 zone din 210, vreo trei săptămâni; peste jumătate dintre vizitele aduse de reclamă s-au pierdut. Simonov, Nosko și Rao, Marketing Science, 2018, 37(2):200–215 (am citit rezumatul): mii de mărci pe Bing. Fără concurenți în jur, reclama la numele tău aduce 1–4% clicuri în plus; dacă ei licitează pe numele tău și tu nu, îți iau 18–42% dintre clicuri. Gordon, Moakler și Zettelmeyer, arXiv 2304.06828, varianta din aprilie 2026, citit pe secțiuni (un autor lucrează la Meta): 998 de experimente, cu 2.226 de rezultate numărate, de la pagini văzute la cumpărături. Ce se trecea în contul reclamei, în șapte zile după ultimul clic, era în medie de 1,33 ori mai mult decât adusese ea cu adevărat: de 1,2 ori la magazinele online, de 1,5 la restul comerțului, de 2 la turism. Ordinea campaniilor, de la cea mai bună la cea mai slabă, ieșea aproape la fel, dar la 12–20% dintre ele hotărârea ar fi fost alta. Gordon și colab., Marketing Science, 2019, 38(2):193–225, citit pe secțiuni: 15 experimente pe Facebook; la jumătate dintre ele, calculele făcute fără tragere la sorți greșeau efectul asupra cumpărăturilor de trei ori.",
+      "Blake, Nosko și Tadelis, Econometrica, 2015, 83(1):155–174, citit pe secțiuni, în varianta autorilor din 2014 (toți trei lucrau și la eBay). În martie 2012, eBay a oprit pe MSN și Yahoo! reclamele la căutările cu numele ei și le-a lăsat pe Google, pentru comparație: s-au pierdut 0,5% dintre vizite. Reclamele la celelalte căutări, oprite 60 de zile în cam 30% din SUA, aduceau doar 0,66% la vânzări, cu un interval de la −0,42% la +1,74%; ajutau la clienții noi și la cei care cumpărau rar. Socotit în felul obișnuit, fără experiment, câștigul la banii băgați ieșea de peste 4.100%; măsurat prin experiment, −63% (interval de la −124% la −3%). La alte firme, reclama pe propriul nume a adus uneori mult, alteori nimic sigur: depinde dacă stă un concurent deasupra. Cifrele sunt în legea „Reclama pe numele tău aduce puțin, dacă nu stă altul deasupra ta”. Gordon, Moakler și Zettelmeyer, arXiv 2304.06828, varianta din aprilie 2026, citit pe secțiuni (un autor lucrează la Meta): 998 de experimente, cu 2.226 de rezultate numărate, de la pagini văzute la cumpărături. Ce se trecea în contul reclamei, în șapte zile după ultimul clic, era în medie de 1,33 ori mai mult decât adusese ea cu adevărat: de 1,2 ori la magazinele online, de 1,5 la restul comerțului, de 2 la turism. Ordinea campaniilor, de la cea mai bună la cea mai slabă, ieșea aproape la fel, dar la 12–20% dintre ele hotărârea ar fi fost alta. Gordon și colab., Marketing Science, 2019, 38(2):193–225, citit pe secțiuni: 15 experimente pe Facebook; la jumătate dintre ele, calculele făcute fără tragere la sorți greșeau efectul asupra cumpărăturilor de trei ori.",
     signature: "„Platforma zice că ne-a adus 20 de comenzi.”",
     recognize:
       "Cineva scrie „reclama a adus” și nu are niciun loc și nicio perioadă fără reclamă. Adună comenzile pe care și le trec în cont toate platformele: dacă ies mai multe decât ai vândut, aceeași comandă e numărată de mai multe ori.",
     design:
-      "Scrie „platforma îi atribuie 20 de comenzi”, nu „a adus 20”, și pune alături totalul comenzilor din magazin. La reclama Google pe numele tău, caută-te întâi dintr-o fereastră privată: dacă apari primul și gratis, iar deasupra nu e niciun concurent, plătești probabil pentru oameni care veneau oricum. Ca să afli, trage la sorți opt săptămâni, patru cu ea și patru fără, și compară totalul comenzilor (numărul e al nostru). Dacă un concurent licitează pe numele tău, păstreaz-o. La celelalte reclame, fă ca eBay: trage la sorți câteva județe, oprește acolo reclama patru săptămâni și compară totalul lor cu al altora la fel de mari. La 200 de comenzi de fiecare parte vezi sigur doar un plus de la vreo 30% în sus (calculul nostru), deci un magazin mic află numai dacă efectul e mare. La e-mail, alege la întâmplare o parte din listă și nu-i scrie (la o listă mică, chiar jumătate), apoi compară cât cumpără unii și alții.",
+      "Scrie „platforma îi atribuie 20 de comenzi”, nu „a adus 20”, și pune alături totalul comenzilor din magazin. La reclama Google pe numele tău, vezi întâi dacă stă vreun concurent deasupra ta; ce faci apoi și cum o încerci opt săptămâni e în legea „Reclama pe numele tău aduce puțin, dacă nu stă altul deasupra ta”. La celelalte reclame, fă ca eBay: trage la sorți câteva județe, oprește acolo reclama patru săptămâni și compară totalul lor cu al altora la fel de mari. La 200 de comenzi de fiecare parte vezi sigur doar un plus de la vreo 30% în sus (calculul nostru), deci un magazin mic află numai dacă efectul e mare. La e-mail, alege la întâmplare o parte din listă și nu-i scrie (la o listă mică, chiar jumătate), apoi compară cât cumpără unii și alții.",
     refuse:
       "Nu prezenta cifra platformei drept profit adus de reclamă unui client, unui partener sau unui investitor.",
     limits:
-      "Cât din cifră e umflat depinde mult de firmă: aproape tot la căutarea „eBay”, sub jumătate la Edmunds, puțin la magazinele online de pe Meta. eBay e cunoscută de toată lumea, iar la mărcile mici comenzile sunt puține, deci „nicio schimbare sigură” nu înseamnă zero. Un magazin nou poate pierde comenzi dacă își oprește toată reclama: la 7.209 restaurante din SUA care au primit gratis trei luni de reclamă pe o platformă de recenzii, semnele de interes au crescut cu 7–19%, mai mult la cele independente (Dai, Kim și Luca, Marketing Science, 2023, rezumat). La Edmunds s-au numărat vizite, nu vânzări. S-a măsurat mai ales efectul pe termen scurt. Uneori cifra platformei e chiar prea mică, fiindcă nu vede cumpărăturile din magazin ale celor care n-au apăsat.",
-    tags: [
-      "incremental",
-      "nosko",
-      "simonov",
-      "zettelmeyer",
-      "coviello",
-      "beknazarova",
-      "retargeting",
+      "Cât din cifră e umflat depinde mult de firmă: aproape tot la căutarea „eBay”, puțin la magazinele online de pe Meta. eBay e cunoscută de toată lumea; la o marcă mică poate fi altfel. Un magazin nou poate pierde comenzi dacă își oprește toată reclama: la 7.209 restaurante din SUA care au primit gratis trei luni de reclamă pe o platformă de recenzii, semnele de interes au crescut cu 7–19%, mai mult la cele independente (Dai, Kim și Luca, Marketing Science, 2023, rezumat). S-a măsurat mai ales efectul pe termen scurt. Uneori cifra platformei e chiar prea mică, fiindcă nu vede cumpărăturile din magazin ale celor care n-au apăsat.",
+    tags: ["incremental", "nosko", "zettelmeyer", "retargeting"],
+    related: [
+      "brand-licitat",
+      "clicuri-amagitoare",
+      "fluctuatii-saptamanale",
+      "goodhart",
+      "vizualizari-nu-vanzari",
+      "cod-nefolosit",
     ],
-    related: ["clicuri-amagitoare", "fluctuatii-saptamanale", "goodhart", "vizualizari-nu-vanzari"],
     protocols: [
       {
         cite: "Blake, Nosko & Tadelis, Econometrica, 2015",
@@ -247,13 +261,6 @@ export const batchAdsMeasure: Entry[] = [
         n: "998 de experimente cu reclame pe platformele Meta, 2.226 de rezultate numărate",
         result:
           "Ce trece platforma în contul reclamei, după ultimul clic, e în medie de 1,33 ori mai mult decât a adus ea cu adevărat; la magazinele online, de 1,2 ori. Ordinea campaniilor iese însă aproape la fel.",
-        status: "mic",
-      },
-      {
-        cite: "Beknazarova et al., JBR, 2026",
-        n: "nouă experimente la opt mărci mici, care vând doar pe internet",
-        result:
-          "Au oprit reclamele la căutările cu numele lor și la niciuna nu s-a văzut o schimbare sigură a vânzărilor. Am citit doar rezumatul.",
         status: "mic",
       },
     ],
@@ -282,7 +289,12 @@ export const batchAdsMeasure: Entry[] = [
     limits:
       "Procentele vin mai ales de la firme mari, cu pagini deja lucrate, și fiecare a numărat altfel. Între cele 252 de magazine erau și unele mici, dar n-am găsit cum le-a mers separat. Un magazin nou, cu o greșeală mare în pagină, poate câștiga mult mai mult din repararea ei; asta e o presupunere. Qubit vindea teste. La sala de sport au mers aproape jumătate dintre programe, deci cât de des reușești depinde și de idee, și de oameni. Nici părerile nu sunt mereu degeaba: în alt experiment, media multor specialiști a nimerit bine ce a ieșit (DellaVigna și Pope, 2018, rezumat). Un test pierdut poate însemna și că au fost prea puțini oameni ca să se vadă ceva.",
     tags: ["kohavi", "berman", "azevedo"],
-    related: ["castigatori-intamplatori", "blestemul-castigatorului", "confirmare"],
+    related: [
+      "castigatori-intamplatori",
+      "blestemul-castigatorului",
+      "confirmare",
+      "ghicitul-titlurilor",
+    ],
     protocols: [
       {
         cite: "Berman & Van den Bulte, Management Science, 2022",
