@@ -903,7 +903,7 @@ export const researchById: Record<string, Protocol[]> = {
       cite: "Goldstein, Cialdini & Griskevicius, JCR, 2008, exp. 2",
       n: "1.595 de ocazii, 53 de zile, un hotel",
       result:
-        "Dovada socială, pe un prosop: norma din camera aceasta a dus la 49,3% reutilizare, față de 42,8% la celelalte trei norme descriptive luate împreună. χ²(1, N=1.318) = 4,18, p < 0,05, φ = 0,06. În două hoteluri germane, 724 și 204 ocazii, mesajele despre ce fac alții nu au mai mers mai bine decât mesajul de mediu (Bohner și Schlüter, 2014). Nu testează celelalte șase principii.",
+        "Dovada socială, pe un prosop: norma din camera aceasta a dus la 49,3% reutilizare, față de 42,8% la celelalte trei norme descriptive luate împreună. χ²(1, N=1.318) = 4,18, p < 0,05, φ = 0,06. În două hoteluri germane, 724 și 204 ocazii, mesajele despre ce fac alții nu au mers mai bine decât cel de mediu (Bohner și Schlüter, 2014). Sintezele nu se înțeleg. Nu testează celelalte șase principii.",
       status: "contestat",
     },
     {
