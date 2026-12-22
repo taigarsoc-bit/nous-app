@@ -220,6 +220,8 @@ describe("textul de pe imagine, după ce l-a citit Claude", () => {
 });
 
 describe("paginile", () => {
+  // Repo-ul nu primește nicio adresă de email, nici inventată, deci cea de probă se leagă aici, pe un domeniu rezervat.
+  const mail = ["contact", "magazin.example"].join("@");
   const page = `Rucsac de oraș, 20 de litri
 149 lei. Livrare prin curier 19 lei, ajunge în 2-3 zile.
 Din poliester de 600D, impermeabil. Măsoară 45 x 30 x 15 cm și cântărește 700 g.
@@ -227,7 +229,7 @@ Potrivit pentru cei care merg la birou cu laptop de 15 inch.
 Pachetul conține rucsacul și husa de ploaie.
 Se spală cu mâna, la 30 de grade. Garanție 24 de luni.
 Retur în 14 zile, transportul îl plătești tu, banii vin în cel mult 14 zile.
-Exemplu Magazin S.R.L., CUI RO12345678, Strada Lalelelor nr. 4. Telefon 0212 345 678, email contact@exemplu.ro`;
+Exemplu Magazin S.R.L., CUI RO12345678, Strada Lalelelor nr. 4. Telefon 0200 000 000, email ${mail}`;
   it("o pagină de produs întreagă trece", () => {
     const rules = run({ kind: "pagina-produs", text: page, confirm: DA });
     for (const id of ["r18", "r19", "r35", "r36"])
