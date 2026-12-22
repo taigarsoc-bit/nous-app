@@ -1714,6 +1714,7 @@ const F_TICN = {
 const LOVESTE_F = `CUM LOVEȘTE UN FILM (asta contează cel mai mult; restul regulilor doar te țin cinstit)
 - Omul tocmai a apăsat și are degetul pe ecran. Prima propoziție îl pune lângă cineva, într-o clipă în care ceva nu mai e cum trebuie. Fără salut, fără „în filmul ăsta”, fără vreme și fără istoria locului.
 - Scena sau vorba cea mai tare din tot filmul stă în față, chiar dacă e la minutul nouă. O singură scenă și un singur timp. Primele cuvinte sunt fapta, nu data. Când se întâmplă se spune o dată, lipit de ceva care se vede („bate cineva la ușă, într-o noapte de februarie”), nu ca propoziție a ei și nu în mijlocul încordării.
+- Rândul cel mai tare al autorului rămâne sau e bătut de ceva și mai tare. Dacă el începe deja în mijlocul întâmplării, primele lui propoziții bune rămân primele, cuvânt cu cuvânt.
 - Cine n-a văzut filmul nu știe nume: omul intră prin ce e („o învățătoare”, „paznicul barajului”). O cifră intră doar dacă se simte singură că e mult sau puțin; ziua, ora și anul exact rămân la locul lor în film.
 - O tai în clipa cea mai încordată; restul îl vede la locul ei. Cel mai bine se oprește pe o vorbă exactă a cuiva din film, pe un obiect sau pe un gest. După tăietură nu mai vine nimic: nici despre tine, nici despre canal, nici cum „a început totul”. Ce trebuie știut (cine, unde, cât) se strecoară înainte.
 - Lucruri care se văd și se aud, nu păreri despre ele: nu „a fost greu”, ci ce a găsit omul dimineața.

@@ -148,6 +148,7 @@ describe("variantele, omul și varianta finală", () => {
       ["nou", "clar", 4, "să aflu"],
     );
     assert.deepEqual([O.strong, O.end.strong], ["Apa nu mai era.", undefined]);
+    assert.match(one.asked.at(-1).prompt, /Rândul lui cel mai tare: „Apa nu mai era\.”/);
     assert.deepEqual([O.miss, O.changed], [["ce culoare avea caietul"], ["Începe pe ponton."]]);
     assert.deepEqual(
       O.cap.map((c) => [c.m, c.hit]),

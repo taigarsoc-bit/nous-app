@@ -164,7 +164,7 @@ ${
   O
     ? `
 TREI DESCHIDERI, din locuri diferite ale minții, nu aceeași scenă spusă altfel. ${OPEN_F[0].max} cuvinte e plafonul, nu ținta: cu cât intră mai repede în film, cu atât mai bine.
-1. o clipă din film, cea mai încordată, spusă la prezent, ca și cum ai sta lângă omul acela;
+1. o clipă din film, cea mai încordată, spusă la prezent, ca și cum ai sta lângă omul acela; dacă autorul începe deja așa, aici stă începutul lui, neschimbat, fără ce vine după și îl răcește;
 2. viața celui care se uită: ce are și el, în casă, în drum sau în minte, din povestea asta;
 3. lucrul care nu se potrivește: un obiect, o vorbă sau un gest din film la care zici „stai, cum adică?”.
 `
@@ -205,7 +205,7 @@ function openFinalPrompt(ctx, T, parts) {
         V = T.vars[i],
         fix = V.map((v, k) => (v.fix ? `- la varianta ${k + 1}: ${v.fix}` : "")).filter(Boolean);
       return `${i ? "FINALUL" : "DESCHIDEREA"}
-[varianta autorului, propozițiile ${r.a}–${r.b}] ${saidF(F, r.a, r.b)}
+[varianta autorului, propozițiile ${r.a}–${r.b}] ${saidF(F, r.a, r.b)}${T.strong[i] ? `\nRândul lui cel mai tare: „${T.strong[i]}”` : ""}
 ${V.map((v, k) => `[varianta ${k + 1}: ${v.idea}] ${v.t}`).join("\n")}
 ${i ? "Chiar înaintea lui" : "După ea"} se aude: „${nearF(F, r, i)}”${talkF(F, r, i)}
 CE A ZIS OMUL:
@@ -219,8 +219,9 @@ ${parts.map(piece).join("\n\n")}
 
 CUM FACI VARIANTA FINALĂ${both ? ", la fiecare din cele două" : ""}
 - Pornești de la câștigătoare. Ce l-a oprit și ce l-a făcut să vrea din ea rămâne cuvânt cu cuvânt. Dacă l-a oprit un rând din alta, îl iei doar dacă vorbește despre același lucru: cine aude o singură dată se încurcă la o primă propoziție despre altceva.
+- Rândul cel mai tare al autorului rămâne în text sau e bătut de ceva și mai tare.
 - Ce merită furat intră doar dacă intră firesc, în locul a ceva mai slab și din aceeași scenă. Nu lipești două variante una de alta: a doua scenă, al treilea nume și al treilea an rămân afară.
-- Locul moale îl ascuți: mai scurt, mai concret, cum ar spune-o el. Dacă nu poți decât să adaugi, îl tai. Deschiderea se termină în clipa cea mai încordată: ce vine după ea se taie sau, dacă trebuie știut, trece înaintea ei.
+- Locul moale îl ascuți: mai scurt, mai concret. Vorbele omului îți arată unde, nu sunt de copiat: vocea rămâne a autorului. Dacă nu poți decât să adaugi, îl tai. Deschiderea se termină în clipa cea mai încordată: ce vine după ea se taie sau, dacă trebuie știut, trece înaintea ei.
 - Unde nu crede o vorbă umflată, pui în loc faptul din script pe care nu-l poate contrazice nimeni sau o scoți. Un amănunt adevărat, care se vede, rămâne, chiar dacă lui i s-a părut de film.
 - Ce a întrebat și filmul nu spune merge la „lipsesc”, nu în text.
 - Dacă iese mai lungă, mai prudentă sau ca o listă, întorci câștigătoarea neschimbată.
