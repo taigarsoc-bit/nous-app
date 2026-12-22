@@ -1,0 +1,16 @@
+---
+titlu: Cele șapte scurtături trec de la „ține” la „mic”
+tema: lege:principii-cialdini
+hotarare: raman-amandoua
+data: 2026-12-22
+---
+
+Singurul studiu cu oameni numărați din fișă era cel cu prosopul, iar el nu s-a repetat curat: în două hoteluri germane,
+mesajele despre ce fac alții nu au mers mai bine decât mesajul obișnuit (Bohner și Schlüter, 2014), iar adunarea tuturor
+studiilor lasă dovada neclară (Carlsson și colegii, 2016). Studiul trece la „contestat”. Comparate direct, pe 3.777 de
+oameni, scurtăturile nu sunt egale: „alții au acceptat” a urcat acordul de la 14,8% la 22,1%, iar graba cu cronometru nu l-a
+urcat deloc (Luguri și Strahilevitz, 2021). De aceea legea e „mic”, nu „ține”.
+
+Surse: [Bohner și Schlüter](https://doi.org/10.1371/journal.pone.0104086),
+[Carlsson și colegii](https://lnu.diva-portal.org/smash/get/diva2:1179025/FULLTEXT01),
+[Luguri și Strahilevitz](https://doi.org/10.1093/jla/laaa006).

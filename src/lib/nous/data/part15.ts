@@ -25,7 +25,7 @@ export const part15: Entry[] = [
     design: "Leagă faptul de omul care ascultă, fără să inventezi că faptul e despre el.",
     refuse: "Nu lipi „tu” pe o cifră ca să pară că cifra e a omului, dacă nu e.",
     limits:
-      "Sunt adjective de personalitate, nu știri și nu clipuri. Experimentul 1 are 32 de oameni, al doilea 27. Reamintirea mai bună nu spune că omul a crezut adjectivul.",
+      "Sunt adjective de personalitate, nu știri și nu clipuri. Experimentul 1 are 32 de oameni, al doilea 27. Reamintirea mai bună nu spune că omul a crezut adjectivul. În reclame, „tu” stă lângă o acțiune sau un folos, nu lângă o însușire: Meta respinge reclama care pare să știe boala, vârsta, datoriile, religia sau numele omului.",
     tags: ["rogers", "auto-referinta", "sine", "reamintire", "kuiper", "kirker"],
     related: ["sine-narativ", "transport-narativ", "protocol-testare"],
     protocols: [
@@ -50,19 +50,19 @@ export const part15: Entry[] = [
     title: "Concretul",
     kicker: "Paivio, Walsh & Bons, 1994",
     summary:
-      "Cuvintele concrete se reamintesc, în general, mai bine decât cele abstracte. Articolul din 1994 spune că, pe perechi de substantive, concretețea și legătura dintre cuvinte au avut efecte separate la reamintirea cu indiciu. Corpul articolului nu s-a putut deschide aici, deci nu pun un N.",
+      "Cuvintele concrete se reamintesc, în general, mai bine decât cele abstracte. Articolul din 1994 spune că, pe perechi de substantive, concretețea și legătura dintre cuvinte au avut efecte separate la reamintirea cu indiciu. Corpul articolului nu s-a putut deschide aici, deci nu pun un N. Mai târziu, clienții cărora li s-a vorbit concret au fost mai mulțumiți și au cumpărat mai mult.",
     mechanism:
-      "Teoria dublei codări: un cuvânt concret poate lăsa și o urmă verbală, și o imagine. Un cuvânt abstract rămâne mai ales verbal. De aceea „vadul” se ține mai ușor decât „procedura”. Saltul de la liste de cuvinte la un clip nu e măsurat în textul citit.",
+      "Teoria dublei codări: un cuvânt concret poate lăsa și o urmă verbală, și o imagine. Un cuvânt abstract rămâne mai ales verbal. De aceea „vadul” se ține mai ușor decât „procedura”. Saltul de la liste de cuvinte la un clip nu e măsurat în textul citit. La clienți, vorba concretă pare să arate că cineva îi ascultă.",
     substrate:
       "Nu e o scanare citită aici. Este o ipoteză de codare, nu un loc din creier măsurat în acest text.",
     evidence:
-      "Paivio, Walsh și Bons, Journal of Experimental Psychology: Learning, Memory, and Cognition, 1994, 20:1196–1204. Am citit abstractul. Două experimente pe perechi de substantive, reamintire liberă, reamintire cu indiciu și integrare. La reamintirea cu indiciu și la integrare, concretețea și relația au fost independente în ambele studii. La reamintirea liberă, efectele au fost independente în experimentul 1 și interactive pe subiecți, nu pe itemi, în experimentul 2. Abstractul nu dă N și nu dă mediile de reamintire.",
+      "Paivio, Walsh și Bons, Journal of Experimental Psychology: Learning, Memory, and Cognition, 1994, 20:1196–1204. Am citit abstractul. Două experimente pe perechi de substantive, reamintire liberă, reamintire cu indiciu și integrare. La reamintirea cu indiciu și la integrare, concretețea și relația au fost independente în ambele studii. La reamintirea liberă, efectele au fost independente în experimentul 1 și interactive pe subiecți, nu pe itemi, în experimentul 2. Abstractul nu dă N și nu dă mediile de reamintire. Packard și Berger, Journal of Consumer Research, 2021 (am citit rezumatul și comunicatul universității York): cinci studii, între care peste 1.000 de discuții reale cu clienții a două firme. În firme e o legătură: o vorbire mai concretă cu o abatere standard a mers cu +9% mulțumire și cu cel puțin +13% cheltuială. Cauza a fost încercată în experimente.",
     signature: "După o explicație, rămâne obiectul pe care îl poți vedea și cade cuvântul general.",
     recognize: "Dacă poți desena ce s-a spus, fraza era concretă. Dacă rămâne doar eticheta, era abstractă.",
-    design: "Pune lucrul care se vede înaintea categoriei. Categoria poate veni după.",
+    design: "Pune lucrul care se vede înaintea categoriei. Categoria poate veni după. „Tricoul gri”, nu „produsul”.",
     refuse: "Nu înlocui un fapt abstract adevărat cu o imagine inventată doar ca să se țină minte.",
     limits:
-      "Am citit abstractul, nu tabelele. Fără N citit, nu spun cât de mare e avantajul. Listele de cuvinte nu sunt un clip.",
+      "Din articolul din 1994 am citit abstractul, nu tabelele. Fără N citit, nu spun cât de mare e avantajul la memorie. Listele de cuvinte nu sunt un clip. Studiul cu clienți e al unei singure echipe și măsoară cum vorbește un angajat, nu un text de reclamă.",
     tags: ["paivio", "concret", "abstract", "imagine", "dubla-codare"],
     related: ["protocol-fluenta", "auto-referinta", "transport-narativ"],
     protocols: [
@@ -71,6 +71,13 @@ export const part15: Entry[] = [
         n: "nu e un experiment cu N citit aici. Abstractul nu dă N",
         result:
           "Abstractul spune că, la reamintirea cu indiciu și la integrare, concretețea și relația au fost independente. Nu tipărește N și nu tipărește mediile.",
+        status: "mic",
+      },
+      {
+        cite: "Packard & Berger, Journal of Consumer Research, 2021",
+        n: "5 studii; peste 1.000 de discuții reale cu clienții a două firme",
+        result:
+          "Când angajații au vorbit mai concret, clienții au fost mai mulțumiți și au cumpărat mai mult: +9% mulțumire și cel puțin +13% cheltuială la o abatere standard. Autorii spun că vorba concretă arată că ești ascultat. Am citit rezumatul și comunicatul universității.",
         status: "mic",
       },
     ],
@@ -87,13 +94,13 @@ export const part15: Entry[] = [
     substrate:
       "Nu e o măsurătoare de hipocamp. Este reamintire liberă după o pauză de zece minute.",
     evidence:
-      "Hunt, Psychonomic Bulletin & Review, 1995, 2:105–112. Hunt scrie că studiul din 1933 a avut 15 subiecți, liste de 10 elemente, prezentare 1,5 secunde, apoi 10 minute de citit un text. Reamintirea medie a izolatului: 0,70 pe lista de izolare, 0,40 pe lista de control. Replica lui Hunt: 40 de studenți, câte 20 pe condiție, izolatul doar pe poziția a doua. Silaba izolată 0,70, cifra izolată 0,80. Pe listele fără izolare: silaba 0,40, cifra 0,30. Hunt notează că von Restorff nu spune de câte ori izolatul a stat pe poziția a doua sau a treia.",
+      "Hunt, Psychonomic Bulletin & Review, 1995, 2:105–112. Hunt scrie că studiul din 1933 a avut 15 subiecți, liste de 10 elemente, prezentare 1,5 secunde, apoi 10 minute de citit un text. Reamintirea medie a izolatului: 0,70 pe lista de izolare, 0,40 pe lista de control. Replica lui Hunt: 40 de studenți, câte 20 pe condiție, izolatul doar pe poziția a doua. Silaba izolată 0,70, cifra izolată 0,80. Pe listele fără izolare: silaba 0,40, cifra 0,30. Hunt notează că von Restorff nu spune de câte ori izolatul a stat pe poziția a doua sau a treia. Ce se vede întâi e altă întrebare: în 122 de rezultate adunate despre privire, locul din mijloc, ρ = 0,43, și mărimea, ρ = 0,35, au contat mai mult decât contrastul și culoarea, ρ = 0,13 (Orquin, Lahm și Stojić, Psychological Bulletin, 2021; am citit rezumatul). Și ce se vinde e alta: în magazine online, 81 de teste cu alte culori au dat în medie 0,0% venit pe vizitator, iar 197 de teste cu butoane, −0,2% (Browne și Swarbrick Jones, Qubit, 2017, firmă care vindea astfel de teste).",
     signature: "Dintr-un șir de lucruri la fel, rămâne cel care nu semăna.",
     recognize: "Dacă ții minte doar elementul care a rupt șirul, izolarea a lucrat, nu neapărat importanța lui.",
-    design: "Un singur element diferit, dacă diferența e adevărată. Un șir în care totul strigă nu mai izolează nimic.",
+    design: "Un singur element diferit, dacă diferența e adevărată. Un șir în care totul strigă nu mai izolează nimic. Fă diferența prin conținut sau imagine, nu prin majuscule, „!!!” sau litere stricate: Google și TikTok le resping în reclame.",
     refuse: "Nu face un fapt fals să iasă în evidență doar ca să fie ținut minte.",
     limits:
-      "15 și 40 de oameni, liste de silabe și cifre, nu imagini de clip. Nu am citit articolul german din 1933. Cifrele sunt cele tipărite de Hunt.",
+      "15 și 40 de oameni, liste de silabe și cifre, nu imagini de clip. Legea spune ce rămâne în minte, nu ce se vede întâi și nici ce se cumpără: în magazine online, un buton schimbat sau recolorat nu a adus, în medie, venit în plus. Nu am citit articolul german din 1933. Cifrele sunt cele tipărite de Hunt.",
     tags: ["restorff", "izolare", "distinct", "hunt", "memorie"],
     related: ["pozitie-seriala", "amplificare-vizuala", "concret"],
     protocols: [
@@ -123,13 +130,13 @@ export const part15: Entry[] = [
     substrate:
       "Nu e o scanare. Este timp, erori de calcul și erori de reproducere a diagramei.",
     evidence:
-      "Sweller, Cognitive Science, 1988, 12:257–285. 24 de elevi de 15–16 ani dintr-o clasă din Sydney, câte 12 pe condiție, șase probleme de trigonometrie. Timpul total de rezolvare nu a diferit, F(1,22) = 0,17. Erorile de calcul nu au diferit, F(1,22) = 0. La reproducere, grupul cu țintă nespecifică a făcut mai puține erori de poziție a unghiului, U(12,12) = 29, de valoare a laturii, U = 27, de poziție a laturii, U = 41, și de soluție, U = 17,5. Mediile de eroare la soluție: 3,4 la ținta convențională, 1,5 la ținta nespecifică. Etichetele de segment și valoarea unghiului nu s-au despărțit semnificativ, U = 55 și U = 63.",
+      "Sweller, Cognitive Science, 1988, 12:257–285. 24 de elevi de 15–16 ani dintr-o clasă din Sydney, câte 12 pe condiție, șase probleme de trigonometrie. Timpul total de rezolvare nu a diferit, F(1,22) = 0,17. Erorile de calcul nu au diferit, F(1,22) = 0. La reproducere, grupul cu țintă nespecifică a făcut mai puține erori de poziție a unghiului, U(12,12) = 29, de valoare a laturii, U = 27, de poziție a laturii, U = 41, și de soluție, U = 17,5. Mediile de eroare la soluție: 3,4 la ținta convențională, 1,5 la ținta nespecifică. Etichetele de segment și valoarea unghiului nu s-au despărțit semnificativ, U = 55 și U = 63. La imagini sunt alte studii, din care am citit doar rezumatele. Pieters, Wedel și Batra, Journal of Marketing, 2010, 249 de reclame: detaliile dese au luat din atenția la marcă, compoziția lucrată a ajutat. Orquin, Lahm și Stojić, 2021: mai puține lucruri în jur s-au legat de mai multă privire, ρ = 0,24. Overgoor și colegii, 2022, 147.963 de imagini de pe Instagram: au plăcut mai mult cele cu varietate medie de culoare și lumină.",
     signature: "Ai rezolvat și nu mai poți desena problema pe care tocmai ai rezolvat-o.",
     recognize: "Dacă după un ecran plin nu poți spune structura, încărcarea a mâncat urma, chiar dacă răspunsul a ieșit.",
     design: "O idee pe cadru. Nu cere omului să țină ținta, metoda și cifra în același moment.",
     refuse: "Nu umple cadrul ca să pară dens, dacă densitatea șterge ce trebuia ținut.",
     limits:
-      "24 de elevi, trigonometrie, o clasă. Timpul de rezolvare nu a confirmat încărcarea. Diferența a apărut la reproducere. Nu e un studiu pe clipuri.",
+      "24 de elevi, trigonometrie, o clasă. Timpul de rezolvare nu a confirmat încărcarea. Diferența a apărut la reproducere. Nu e un studiu pe clipuri. La reclame, puțin nu înseamnă gol: au stricat detaliile îngrămădite, nu compoziția lucrată, iar pe Instagram imaginile prea sărace în culoare și lumină au plăcut mai puțin.",
     tags: ["sweller", "incarcare", "schema", "trigonometrie", "memorie"],
     related: ["control-executiv", "concret", "protocol-fluenta"],
     protocols: [
@@ -138,6 +145,13 @@ export const part15: Entry[] = [
         n: "24 de elevi, câte 12 pe condiție",
         result:
           "Timpul de rezolvare nu a diferit, F(1,22) = 0,17. Erorile de reproducere a soluției: 3,4 față de 1,5. U(12,12) = 17,5.",
+        status: "mic",
+      },
+      {
+        cite: "Pieters, Wedel & Batra, Journal of Marketing, 2010",
+        n: "249 de reclame, testate cu urmărirea privirii",
+        result:
+          "Detaliile dese au scăzut atenția la marcă și plăcerea față de reclamă. Compoziția lucrată a crescut atenția la imagine și la reclama întreagă, înțelegerea și plăcerea. Am citit rezumatul, care nu dă numărul de oameni.",
         status: "mic",
       },
     ],
@@ -185,13 +199,13 @@ export const part15: Entry[] = [
     substrate:
       "Nu e o scanare. Studenții au scris cuvintele reamintite, în orice ordine, timp de un minut și jumătate după fiecare listă.",
     evidence:
-      "Journal of Experimental Psychology, 1962, 64:482–488. 103 studenți. Șase grupe, fiecare cu altă lungime și alt ritm: 10-2, 20-1, 15-2, 30-1, 20-2, 40-1. Textul spune că fiecare grupă a avut între 15 și 19 oameni. Fiecare om a auzit 80 de liste. Curba are primat pe primele trei-patru cuvinte și recență la capăt. Articolul nu tipărește un singur procent de reamintire pentru toate condițiile.",
+      "Journal of Experimental Psychology, 1962, 64:482–488. 103 studenți. Șase grupe, fiecare cu altă lungime și alt ritm: 10-2, 20-1, 15-2, 30-1, 20-2, 40-1. Textul spune că fiecare grupă a avut între 15 și 19 oameni. Fiecare om a auzit 80 de liste. Curba are primat pe primele trei-patru cuvinte și recență la capăt. Articolul nu tipărește un singur procent de reamintire pentru toate condițiile. La o imagine contează altceva: în 122 de rezultate adunate despre privire, așezarea în mijloc a fost trăsătura vizuală cu cea mai mare greutate, ρ = 0,43 (Orquin, Lahm și Stojić, Psychological Bulletin, 2021; am citit rezumatul).",
     signature: "Dintr-o listă lungă, rămân primul lucru și ultimul, iar mijlocul se subțiază.",
-    recognize: "Dacă ții minte deschiderea și încheierea și nu mijlocul, poziția a lucrat, nu doar interesul.",
+    recognize: "Dacă ții minte deschiderea și încheierea și nu mijlocul, poziția a lucrat, nu doar interesul. Doar la ce se citește sau se aude pe rând, nu la o poză.",
     design: "Pune în mijloc doar ce poate fi pierdut. Ce trebuie ținut nu sta doar la mijloc.",
     refuse: "Nu ascunde un fapt în mijlocul listei ca să nu fie reținut.",
     limits:
-      "103 studenți, cuvinte comune, reamintire liberă. Nu e un clip și nu e o poveste. Nu transform curba într-un procent unic.",
+      "103 studenți, cuvinte comune, reamintire liberă. Nu e un clip și nu e o poveste. Nu e nici o poză: într-o imagine, locul din mijloc primește cea mai multă privire, deci acolo pui ce contează. Nu transform curba într-un procent unic.",
     tags: ["murdock", "primat", "recenta", "serial"],
     related: ["varf-final", "restorff", "protocol-ebbinghaus"],
     protocols: [
@@ -247,13 +261,13 @@ export const part15: Entry[] = [
     substrate:
       "Nu e o scanare. 48 de studenți au ascultat o bandă și au notat atracția pe opt întrebări, de la −7 la +7.",
     evidence:
-      "Psychonomic Science, 1966, 4:227–228. 48 de studenți bărbați din anul doi, Universitatea Minnesota. Patru benzi: competent cu și fără cafea vărsată, mediu cu și fără aceeași cafea. Competentul a răspuns corect la 92% din 50 de întrebări, mediocrul la 30%. Nota de inteligență: 5,73 față de 0,83, t = 6,89. Atracția medie: competent cu greșeală 30,2, competent fără 20,8, mediu fără 17,8, mediu cu greșeală −2,5. Efectul abilității F = 14,90, df = 1/40. Interacțiunea F = 10,33, df = 1/40, p < 0,01. Competent cu greșeală față de competent fără: t = 1,45, p < 0,18, nesemnificativ. Mediu fără față de mediu cu greșeală: t = 3,15, p < 0,01. Textul recrutează 48 și raportează df = 1/40. Nu explică diferența.",
+      "Psychonomic Science, 1966, 4:227–228. 48 de studenți bărbați din anul doi, Universitatea Minnesota. Patru benzi: competent cu și fără cafea vărsată, mediu cu și fără aceeași cafea. Competentul a răspuns corect la 92% din 50 de întrebări, mediocrul la 30%. Nota de inteligență: 5,73 față de 0,83, t = 6,89. Atracția medie: competent cu greșeală 30,2, competent fără 20,8, mediu fără 17,8, mediu cu greșeală −2,5. Efectul abilității F = 14,90, df = 1/40. Interacțiunea F = 10,33, df = 1/40, p < 0,01. Competent cu greșeală față de competent fără: t = 1,45, p < 0,18, nesemnificativ. Mediu fără față de mediu cu greșeală: t = 3,15, p < 0,01. Textul recrutează 48 și raportează df = 1/40. Nu explică diferența. La reclame nu greșește un om, ci mesajul recunoaște un minus. O’Keefe, 1999 (am citit rezumatul): reclama care spune un minus, fără să-l combată, pare mai de încredere, dar nu convinge mai mult. Pe 107 comparații de mesaje de tot felul, 20.111 oameni, diferența de convingere e r = −0,002, interval −0,035 la 0,030 (O’Keefe și Hoeken, Frontiers in Psychology, 2021).",
     signature: "Îl placi mai mult după o stângăcie, dar numai dacă îl credeai deja foarte bun.",
     recognize: "Dacă o greșeală mică îl face mai simpatic pe un om deja competent, e pratfall. Dacă îl face mai slab pe un om mediocru, e aceeași greșeală, alt efect.",
     design: "O corectură recunoscută poate fi spusă. Nu juca o stângăcie ca să cumperi simpatie.",
     refuse: "Nu inventa o greșeală ca să pari mai uman.",
     limits:
-      "48 de bărbați, o bandă, o cafea. Creșterea la omul competent nu a fost semnificativă singură. Nu se mută pe orice prezentator.",
+      "48 de bărbați, o bandă, o cafea. Creșterea la omul competent nu a fost semnificativă singură. Nu se mută pe orice prezentator și nici pe produse: în reclame, un minus recunoscut crește încrederea, dar nu s-a dovedit că vinde mai mult.",
     tags: ["pratfall", "aronson", "willerman", "floyd", "gresala", "cafea"],
     related: ["protocol-aronson", "simpatie", "parasocial"],
     protocols: [
@@ -278,10 +292,10 @@ export const part15: Entry[] = [
     substrate:
       "Nu e o scanare. Studenții au apăsat adevărat sau fals după o propoziție de forma „Osorno e în Chile”.",
     evidence:
-      "Consciousness and Cognition, 1999, 8:338–342. 235 de studenți au participat. Au fost scoși 6, trei sub medie și trei peste, și au rămas 229. Din 16 propoziții ușor vizibile, media acceptată a fost 8,36, peste întâmplare, t(228) = 2,43, p < 0,01, unilateral. Din 16 propoziții mediu vizibile, media a fost 8,09, la nivelul întâmplării, t(228) = 0,65. Diferența: t(228) = 1,65, p < 0,05, unilateral. Controlul de lizibilitate a avut 8 oameni.",
+      "Consciousness and Cognition, 1999, 8:338–342. 235 de studenți au participat. Au fost scoși 6, trei sub medie și trei peste, și au rămas 229. Din 16 propoziții ușor vizibile, media acceptată a fost 8,36, peste întâmplare, t(228) = 2,43, p < 0,01, unilateral. Din 16 propoziții mediu vizibile, media a fost 8,09, la nivelul întâmplării, t(228) = 0,65. Diferența: t(228) = 1,65, p < 0,05, unilateral. Controlul de lizibilitate a avut 8 oameni. Pragurile de citit vin din altă parte: contrastul de 4,5 la 1 e din standardul W3C de accesibilitate, litera de 1,4 mm la 40 cm e din Legge și Bigelow, Journal of Vision, 2011. Buchner și Baumgartner, Ergonomics, 2007 (am citit rezumatul): la text roșu pe verde, diferența de culoare nu a ținut locul diferenței de lumină.",
     signature: "O frază clară ți se pare mai adevărată decât aceeași frază ștearsă, fără să fi verificat.",
     recognize: "Dacă încrederea urcă pentru că textul e curat, e fluență, nu o sursă.",
-    design: "Fă textul lizibil pentru că omul trebuie să-l poată citi. Nu confunda lizibilitatea cu dovada.",
+    design: "Fă textul lizibil pentru că omul trebuie să-l poată citi: contrast de cel puțin 4,5 la 1 față de fundal și literele mici înalte de cel puțin 1,4 mm pe telefon. Contează diferența de lumină, nu cea de culoare. Nu confunda lizibilitatea cu dovada.",
     refuse: "Nu face o minciună ușor de citit ca să pară mai adevărată.",
     limits:
       "Diferența e 8,36 față de 8,09 din 16. Testul diferenței e unilateral. 229 de studenți, propoziții despre orașe, nu titluri de clip.",
@@ -309,13 +323,13 @@ export const part15: Entry[] = [
     substrate:
       "Nu e o scanare. Codori au notat cât de mult un articol evocă furie, anxietate, uimire sau tristețe. Lista celor mai trimise a fost citită la fiecare 15 minute.",
     evidence:
-      "Journal of Marketing Research, 2012, 49:192–205. 6.956 de articole de pe pagina principală, 30 august–30 noiembrie 2008. 20% au ajuns pe lista celor mai trimise. O creștere de o abatere standard a schimbat probabilitatea ajustată de a intra pe listă: furie +34%, uimire +30%, utilitate practică +30%, interes +25%, anxietate +21%, emoționalitate +18%, surpriză +14%, pozitivitate +13%, timp în capul paginii +20%, tristețe −16%. Studiul 2a: 49 de participanți. Studiul 2b: 45.",
+      "Journal of Marketing Research, 2012, 49:192–205. 6.956 de articole de pe pagina principală, 30 august–30 noiembrie 2008. 20% au ajuns pe lista celor mai trimise. O creștere de o abatere standard a schimbat probabilitatea ajustată de a intra pe listă: furie +34%, uimire +30%, utilitate practică +30%, interes +25%, anxietate +21%, emoționalitate +18%, surpriză +14%, pozitivitate +13%, timp în capul paginii +20%, tristețe −16%. Studiul 2a: 49 de participanți. Studiul 2b: 45. Pe reclame video, Tellis și colegii, Journal of Marketing, 2019 (am citit rezumatul): amuzamentul, entuziasmul, inspirația și căldura au mers cu mai multe distribuiri, informația cu mai puține, în afară de cumpărăturile riscante. Și trimis nu înseamnă cumpărat. În 86 de studii despre postările firmelor, emoția a ajutat aprecierile, iar foloasele produsului vânzările (Liadeli și colegii, Journal of Marketing, 2023; am citit rezumatul). La 131 de studenți, reclama emoționantă fără legătură cu produsul a fost mai dorită la trimis decât cea informativă, dar dorința de cumpărare a fost 2,53 din 7, față de 3,37 (Akpinar și Berger, Journal of Marketing Research, 2017).",
     signature: "Un text care ridică furia sau uimirea pleacă mai departe decât unul care doar întristează.",
     recognize: "Dacă un articol e trimis pentru că arde, nu pentru că e verificat, activarea a făcut drumul.",
     design: "Un moment trist poate exista. Studiul nu spune să-l pui ca să fie trimis, pentru că tristețea a coborât trimiterea.",
     refuse: "Nu fabrica furie ca să urci o listă de trimiteri.",
     limits:
-      "O publicație, trei luni din 2008, lista celor mai trimise, nu un clip. Experimentele au 49 și 45 de oameni. Procentele sunt pe o abatere standard, nu pe un cuvânt.",
+      "O publicație, trei luni din 2008, lista celor mai trimise, nu un clip. Experimentele au 49 și 45 de oameni. Procentele sunt pe o abatere standard, nu pe un cuvânt. La reclame video, cu trimiterea au mers emoțiile plăcute: amuzament, entuziasm, inspirație, căldură. Și trimis nu înseamnă cumpărat.",
     tags: ["berger", "milkman", "furie", "uimire", "tristete", "viral"],
     related: ["protocol-brady", "negativitate", "tabara-cealalta"],
     protocols: [
@@ -435,13 +449,13 @@ export const part15: Entry[] = [
     substrate:
       "Expresie facială automată și eye-tracking. Nu e o scanare de dopamină.",
     evidence:
-      "Journal of Marketing Research, 2012, 49:144–159. 58 de studenți și angajați plătiți au participat, vârsta medie 22 de ani, interval 18–49, 53% bărbați. Analiza tipărită e pe 50 de privitori și 28 de reclame, 14 emoționale și 14 neutre, circa 145.000 de cadre. Textul citit nu spune de ce analiza e pe 50, nu pe 58. Măsurile de emoție au explicat 72% din variația relativă a opririlor, iar schimbările de bucurie 58%. Nivelul surprizei a fost cel mai mare predictor al concentrării atenției, cu 29% din cele 14 variabile.",
+      "Journal of Marketing Research, 2012, 49:144–159. 58 de studenți și angajați plătiți au participat, vârsta medie 22 de ani, interval 18–49, 53% bărbați. Analiza tipărită e pe 50 de privitori și 28 de reclame, 14 emoționale și 14 neutre, circa 145.000 de cadre. Textul citit nu spune de ce analiza e pe 50, nu pe 58. Măsurile de emoție au explicat 72% din variația relativă a opririlor, iar schimbările de bucurie 58%. Nivelul surprizei a fost cel mai mare predictor al concentrării atenției, cu 29% din cele 14 variabile. Despre cumpărat vorbește studiul următor al aceluiași prim autor: Teixeira, Picard și el Kaliouby, Marketing Science, 2014. Zâmbetele de după apariția mărcii s-au legat de o intenție de cumpărare mai mare, cele de dinainte de una puțin mai mică. Peste un punct, mai multă distracție a mers cu mai puțină intenție.",
     signature: "Rămâi cât timp bucuria urcă. Un nivel constant de surpriză ține ochii, nu neapărat degetul.",
     recognize: "Dacă pleci când emoția stă pe loc, viteza a contat, nu doar cât de tare a fost.",
-    design: "O bucurie care urcă din fapt e altceva decât o tresărire pusă ca să nu plece omul.",
+    design: "O bucurie care urcă din fapt e altceva decât o tresărire pusă ca să nu plece omul. Dacă vinzi ceva, arată produsul înainte de momentul amuzant, nu după.",
     refuse: "Nu urc emoția pe minut doar ca omul să nu oprească.",
     limits:
-      "Reclame, un laborator, 50 de privitori în analiză. Nu e un clip de știre. Diferența dintre 58 și 50 nu e explicată în textul citit.",
+      "A ține privirea nu înseamnă a vinde: intenția de cumpărare a mers cu bucuria de după apariția mărcii, nu cu cea de dinainte, și a scăzut la prea multă distracție. Reclame, un laborator, 50 de privitori în analiză. Nu e un clip de știre. Diferența dintre 58 și 50 nu e explicată în textul citit.",
     tags: ["teixeira", "bucurie", "surpriza", "zap", "reclama"],
     related: ["rpe", "emotie-raspandire", "plictiseala"],
     protocols: [
@@ -450,6 +464,13 @@ export const part15: Entry[] = [
         n: "58 de participanți; analiza pe 50 de privitori",
         result:
           "Emoțiile au explicat 72% din variația relativă a opririlor, schimbările de bucurie 58%. Nivelul surprizei: 29% la concentrarea atenției.",
+        status: "mic",
+      },
+      {
+        cite: "Teixeira, Picard & el Kaliouby, Marketing Science, 2014",
+        n: "82 de reclame, 178 de oameni, acasă sau la serviciu",
+        result:
+          "Intenția de cumpărare a urcat odată cu distracția până la un punct, apoi a coborât. Distracția de după apariția mărcii s-a legat de mai multă intenție, cea de dinainte de puțin mai puțină. Marca apărută abia în ultima treime a mers cu cea mai mică intenție. Băuturi și dulciuri; s-a măsurat intenția, nu cumpărarea.",
         status: "mic",
       },
     ],

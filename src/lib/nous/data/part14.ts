@@ -25,7 +25,7 @@ export const part14: Entry[] = [
     design: "Un pas mic e cinstit când pasul mare e același scop, spus de la început, și omul poate refuza fără cost social.",
     refuse: "Nu lega un da public mărunt de o cerere mare pe care nu ai fi spus-o prima. Nu numi asta consecvență când e o scară.",
     limits:
-      "76% este celula cea mai bine potrivită, 25 de gospodării, nu media tuturor condițiilor. Celelalte celule cu două contacte stau în jur de 47%. Efectul slăbește când tehnica e vizibilă.",
+      "76% este celula cea mai bine potrivită, 25 de gospodării, nu media tuturor condițiilor. Celelalte celule cu două contacte stau în jur de 47%. Efectul slăbește când tehnica e vizibilă. Pe Facebook, „scrie DA în comentarii” trece drept momeală, iar postarea ajunge la mai puțini oameni.",
     tags: ["freedman", "fraser", "petitie", "panou", "angajament", "compliant", "foot", "semn"],
     related: ["consistenta", "usa-in-fata", "minge-joasa", "disonanta"],
     protocols: [
@@ -91,13 +91,13 @@ export const part14: Entry[] = [
     substrate:
       "Consistență și cost de ieșire, nu o nouă dorință. Prefrontalul recalculează prost după ce actul public a fost făcut.",
     evidence:
-      "Cialdini, Bassett, Cacioppo și Miller, JPSP, 1978, experimentul 1: 63 de studenți. Au venit la 7 dimineața 53% (18 din 34) după mingea joasă și 24% (7 din 29) când ora fusese spusă de la început. Acordul verbal a fost 56% față de 31%.",
+      "Cialdini, Bassett, Cacioppo și Miller, JPSP, 1978, experimentul 1: 63 de studenți. Au venit la 7 dimineața 53% (18 din 34) după mingea joasă și 24% (7 din 29) când ora fusese spusă de la început. Acordul verbal a fost 56% față de 31%. Pe teren, ceva asemănător: Blake și colegii, Marketing Science, 2021, câteva milioane de vizitatori ai unui site de bilete. Când taxa de circa 15% apărea abia la plată, oamenii au cumpărat cu 14,1% mai des decât când o vedeau de la început.",
     signature: "„Am zis deja da” ține loc de recalcul.",
     recognize: "Dacă detaliul care doare vine după acord, oprește-te și judecă oferta întreagă ca și cum ai auzi-o prima dată.",
     design: "Costul, ora, taxa și consecința stau în prima propoziție. Un da pe o ofertă incompletă nu e un contract curat.",
-    refuse: "Nu ascunde costul până după da.",
+    refuse: "Nu ascunde costul până după da. La vânzarea online, costurile în plus nespuse dinainte nu le datorează cumpărătorul (OUG 34/2014, articolul 6).",
     limits:
-      "Efectul ține în laboratorul de complianță. Nu spune cât de des se întâmplă la un abonament sau la o mașină. Acolo se amestecă și fricțiunea de ieșire, care e alt mecanism.",
+      "Efectul ține în laboratorul de complianță. Nu spune cât de des se întâmplă la un abonament sau la o mașină. Acolo se amestecă și fricțiunea de ieșire, care e alt mecanism. Pe un site de bilete, taxa arătată abia la plată a crescut cumpărările, dar acolo omul nu spusese încă da: îi era mai greu să compare prețurile.",
     tags: ["lowball", "cialdini", "angajament", "ora", "dimineata"],
     related: ["usa-in-usa", "consistenta", "frictiune"],
     protocols: [
@@ -105,6 +105,12 @@ export const part14: Entry[] = [
         cite: "Cialdini, Bassett, Cacioppo & Miller, JPSP, 1978",
         n: "63 de studenți; 34 în mingea joasă, 29 în control",
         result: "Au venit la 7 dimineața 53% (18 din 34) după ce ora a fost spusă abia după acord, și 24% (7 din 29) când ora era cunoscută de la început. Acordul verbal: 56% față de 31%.",
+        status: "ține",
+      },
+      {
+        cite: "Blake, Moshary, Sweeney & Tadelis, Marketing Science, 2021",
+        n: "câteva milioane de vizitatori, împărțiți la întâmplare în două, 10 zile din august 2015",
+        result: "Site de bilete din Statele Unite. Cine a văzut taxa abia la plată a cumpărat cu 14,1% mai des și a cheltuit cu aproape 21% mai mult decât cine a văzut-o de la început. La pasul de plată au renunțat mai mulți. Nu e același lucru cu un da dat înainte de cost.",
         status: "ține",
       },
     ],
@@ -115,19 +121,19 @@ export const part14: Entry[] = [
     title: "Apelul la frică",
     kicker: "Tannenbaum et al., Psychological Bulletin, 2015",
     summary:
-      "Frica mută atitudinea, intenția și comportamentul în direcția mesajului, cu un efect mediu mic. Nu s-a găsit, în meta-analiză, o condiție în care să se întoarcă pe dos. Eficacitatea îl mărește. Nu e o licență să inventezi un pericol.",
+      "Frica mută atitudinea, intenția și comportamentul în direcția mesajului, cu un efect mediu mic. Nu s-a găsit, în meta-analiză, o condiție în care să se întoarcă pe dos. Un gest care chiar ajută, spus în mesaj, mărește efectul. Fără el, frica mișcă puțin sau nesigur. Nu e o licență să inventezi un pericol.",
     mechanism:
-      "Mesajul ridică amenințarea. Dacă lângă ea stă o cale pe care omul crede că o poate face, acțiunea are unde să se ducă. Dacă nu stă, oamenii evită uneori mesajul, dar meta-analiza nu a găsit inversarea temută: fără enunț de eficacitate, efectul e mai mic, nu negativ.",
+      "Mesajul ridică amenințarea. Dacă lângă ea stă o cale pe care omul crede că o poate face, acțiunea are unde să se ducă. Dacă nu stă, oamenii evită uneori mesajul, dar meta-analiza nu a găsit inversarea temută: fără enunț de eficacitate, efectul mediu e mai mic, nu negativ. Pe fapte, nu doar pe intenții, întrebarea rămâne deschisă.",
     substrate:
       "Saliență și stres îngustează banda. Nu sting judecata. Eficacitatea e o cogniție despre „pot face asta”, nu un hormon separat.",
     evidence:
-      "Psychological Bulletin, 2015. 127 de lucrări, 248 de eșantioane, N=27.372. d mediu 0,29, interval 0,22–0,35. Eterogenitate mare, I²=85. Cu enunț de eficacitate, intervalul stă la 0,31–0,55. Fără, la 0,13–0,29. Ipoteza tare, că frica fără eficacitate produce backfire, nu s-a ținut.",
+      "Psychological Bulletin, 2015. 127 de lucrări, 248 de eșantioane, N=27.372. d mediu 0,29, interval 0,22–0,35. Eterogenitate mare, I²=85. Cu enunț de eficacitate, intervalul stă la 0,31–0,55. Fără, la 0,13–0,29. Doar pe comportament, fără enunț: d = 0,14, interval −0,05 la 0,33, deci poate fi și zero. Ipoteza tare, că frica fără eficacitate produce backfire, nu s-a ținut. 202 din 245 de eșantioane sunt mesaje despre sănătate. Peters, Ruiter și Kok, Health Psychology Review, 2013, pe șase studii care au numărat fapte: pericolul a ajutat doar când soluția era puternică, d = 0,31; cu soluție slabă, d = −0,31, p = 0,061, adică nesigur. Bigsby și Albarracín, Journal of Communication, 2022 (am citit rezumatul), 19.736 de oameni: a ajutat mesajul care spune că gestul funcționează; să-i spui omului doar că e în stare nu a schimbat efectul.",
     signature: "Pericolul e mare, calea lipsește, iar cererea e să crezi, nu să faci un gest.",
     recognize: "Dacă nu poți spune ce faci mâine, concret, mesajul ți-a luat pulsul și nu ți-a dat o unealtă.",
-    design: "O avertizare cinstită spune pericolul real, cui i se aplică, ce se poate face și cât de bine merge acel gest. Lasă verificarea.",
-    refuse: "Nu fabric un pericol și nu îți scriu un apel care să sperie ca să cumpere sau să voteze.",
+    design: "O avertizare cinstită spune pericolul real, cui i se aplică, ce se poate face și cât de bine merge acel gest. Lasă verificarea. Dacă nu ai un gest care ajută, lasă frica deoparte.",
+    refuse: "Nu fabric un pericol și nu îți scriu un apel care să sperie ca să cumpere sau să voteze. Pericolul umflat ca omul să cumpere e interzis (Legea 363/2007, anexa 1). La alimente și suplimente nu ai voie nici să sugerezi că sănătatea suferă fără produs (Regulamentul 1924/2006, articolul 12).",
     limits:
-      "d=0,29 este mic. I²=85 înseamnă că o campanie anume poate eșua. Meta-analiza nu spune că frica e inocentă. Spune că, în medie, nu se întoarce împotriva mesajului. Identitatea și încrederea sunt alte variabile.",
+      "d=0,29 este mic. I²=85 înseamnă că o campanie anume poate eșua. Cele mai multe studii sunt mesaje despre sănătate, nu reclame. Fără o ieșire, nu e sigur că frica schimbă ce face omul. Meta-analiza nu spune că frica e inocentă. Identitatea și încrederea sunt alte variabile. Google respinge reclamele care sperie cu boala, moartea sau falimentul ca să grăbească omul.",
     tags: ["frica", "apel", "tannenbaum", "eficacitate", "witte", "amenintare"],
     related: ["deturnare-amigdala", "salienta", "scarcitate", "protocol-backfire"],
     protocols: [
@@ -136,6 +142,12 @@ export const part14: Entry[] = [
         n: "127 de lucrări, 248 de eșantioane, N=27.372",
         result: "d=0,29 [0,22–0,35]. Cu eficacitate, interval 0,31–0,55. Fără, 0,13–0,29. Nicio condiție identificată de backfire. I²=85.",
         status: "ține",
+      },
+      {
+        cite: "Peters, Ruiter & Kok, Health Psychology Review, 2013",
+        n: "6 studii care au numărat ce au făcut oamenii; 459 de oameni, adunați din tabelul lor",
+        result: "Pericolul a mișcat faptele doar când soluția era puternică, d = 0,31, p = 0,036. Cu soluție slabă, semnul a fost invers, dar nesigur, d = −0,31, p = 0,061. Autorii cer ca frica să fie folosită doar după o probă care arată că oamenii chiar cred că pot face gestul și că el ajută.",
+        status: "contestat",
       },
     ],
   }),
@@ -183,13 +195,13 @@ export const part14: Entry[] = [
     substrate:
       "Este cunoaștere, nu un reflex. Se învață. Copiii o au mai subțire. Un expert într-o meserie o are mai groasă pe meseria lui, nu pe toate.",
     evidence:
-      "Journal of Consumer Research, 1994. Friestad și Wright au dat cadrul, nu un procent de imunitate. Cercetarea de după arată că marcarea unei tehnici îi reduce prinderea, fără să o anuleze.",
+      "Journal of Consumer Research, 1994. Friestad și Wright au dat cadrul, nu un procent de imunitate. Cercetarea de după arată că marcarea unei tehnici îi reduce prinderea, fără să o anuleze. Cel mai bine măsurată e eticheta de reclamă: la conținut plătit de orice fel, oamenii recunosc mai des reclama, o cred mai puțin și au o părere puțin mai slabă despre marcă (Eisend și colegii, 2020). Doar la influenceri, două sinteze din 2025 nu găsesc o scădere a părerii sau a intenției de cumpărare (Pan și colegii; Liu și Zhao, la care am citit rezumatul).",
     signature: "În clipa în care vezi tehnica, argumentul pare mai slab, chiar dacă faptele au rămas.",
     recognize: "Întreabă: ce tactică e aici, cine câștigă dacă spun da, și ce aș fi răspuns înainte să o văd.",
     design: "Spune tactica. Un mesaj care supraviețuiește după ce ai numit-o avea și fapte.",
-    refuse: "Nu îți arăt cum să ascunzi tehnica ca să nu fie recunoscută.",
+    refuse: "Nu îți arăt cum să ascunzi tehnica ca să nu fie recunoscută. Reclama plătită și nemarcată e interzisă (Legea 363/2007, anexa 1).",
     limits:
-      "Cadrul nu e un vaccin. Oamenii pot vedea tactica și tot să spună da, din datorie, frică sau identitate. A ști nu e a putea ieși.",
+      "Cadrul nu e un vaccin. Oamenii pot vedea tactica și tot să spună da, din datorie, frică sau identitate. A ști nu e a putea ieși. Cifrele sunt pe eticheta de reclamă, nu pe orice tehnică, și spun cât de mult cred oamenii reclama, nu câți o văd.",
     tags: ["friestad", "wright", "tactic", "recunoastere", "agent", "tinta"],
     related: ["reactanta", "inoculare", "ruta-periferica"],
     protocols: [
@@ -198,6 +210,18 @@ export const part14: Entry[] = [
         n: "cadru teoretic, nu un singur N",
         result: "Ținta ține o teorie despre tactici și motive. Când tentativa e vizibilă, judecata se mută de pe mesaj pe tehnică. Fără un procent de imunitate.",
         status: "ține",
+      },
+      {
+        cite: "Eisend, van Reijmersdal, Boerman & Tarrahi, Journal of Advertising, 2020",
+        n: "61 de lucrări; părerea despre marcă, măsurată pe 5.550 de oameni",
+        result: "Eticheta de conținut plătit a crescut recunoașterea reclamei, r = 0,255, și a scăzut puțin credibilitatea, r = −0,132, și părerea despre marcă, r = −0,108. Intenția de cumpărare nu s-a schimbat sigur. Rezultatele diferă mult de la un studiu la altul.",
+        status: "mic",
+      },
+      {
+        cite: "Liu & Zhao, Marketing Letters, 2025",
+        n: "37 de studii, 12.721 de oameni",
+        result: "Doar influenceri. Eticheta a crescut recunoașterea reclamei și ținerea de minte a mărcii și a scăzut credibilitatea. Asupra părerii și a intenției de cumpărare nu s-a găsit un efect general. Am citit rezumatul.",
+        status: "mic",
       },
     ],
   }),

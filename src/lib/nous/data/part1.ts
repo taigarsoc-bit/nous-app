@@ -14,12 +14,12 @@ export const part1: Entry[] = [
     substrate:
       "Automatismele stau pe circuite cortico-striate și pe evaluări învățate. Regula și inhibiția unui răspuns dominant recrutează prefrontalul dorsolateral și cingulatul anterior.",
     evidence:
-      "Frederick, 2005: 3.428 de răspunsuri în 35 de studii, mai ales studenți. Media la testul de reflecție a fost 1,24 din 3. 33% au avut scor 0. 17% au avut scor 3. La MIT media a fost 2,18, la Toledo 0,57. Evans și Stanovich au separat tipuri de procese, nu două creiere.",
+      "Frederick, 2005: 3.428 de răspunsuri în 35 de studii, mai ales studenți. Media la testul de reflecție a fost 1,24 din 3. 33% au avut scor 0. 17% au avut scor 3. La MIT media a fost 2,18, la Toledo 0,57. Evans și Stanovich au separat tipuri de procese, nu două creiere. DeWall și colegii, Emotion Review, 2016 (am citit rezumatul): emoția simțită pe loc a prezis ce fac sau ce judecă oamenii în 22% din testele adunate; cea așteptată, în 87%, dar pe puține teste. Cifra de «95%» circula ca regulă aproximativă despre gândirea neconștientă (Lakoff și Johnson, 1999). În 2003, Zaltman a spus-o despre cumpărături, fără să arate socoteala.",
     signature: "Răspuns imediat, încredere mare, justificare construită după.",
     recognize: "Când concluzia a venit înaintea argumentului, Sistemul 2 face doar relații publice.",
     design: "Mută deciziile grele într-un moment lent: pauză, regulă scrisă, a doua privire de la cineva care nu a văzut prima impresie.",
     refuse: "Nu trata oamenii ca pe niște iraționali de exploatat. Capcana etică e un mediu care se hrănește doar din viteză, fără o ieșire lentă.",
-    limits: "Metafora nu e anatomie. Nu există un comutator. «95% din decizii sunt emoționale» nu e din Kahneman și nu e măsurat. Multe erori vin din cunoaștere lipsă, nu din lene.",
+    limits: "Metafora nu e anatomie. Nu există un comutator. «95% din decizii sunt emoționale» nu e din Kahneman și nu e măsurat: cifra vorbea despre gândirea neconștientă, iar neconștient nu înseamnă emoțional. Multe erori vin din cunoaștere lipsă, nu din lene.",
     tags: ["sistem 1", "sistem 2", "kahneman", "decizie", "intuitie", "control", "frederick", "crt", "reflectie"],
     related: ["control-executiv", "conflict-acc", "prospect"],
   },
@@ -83,11 +83,11 @@ export const part1: Entry[] = [
       "Leziunile reduc recunoașterea fricii în fețe și condiționarea aversivă. Cazul S.M. e cel mai studiat. Meta-analizele arată răspuns și la saliență pozitivă.",
     signature: "Atenția se lipește. Corpul se pregătește înaintea poveștii. Memoria rămâne vie și îngustă.",
     recognize: "Un mesaj care ridică pulsul înainte de cifră capturează saliența. Întreabă ce ai omis cât timp te uitai la amenințare.",
-    design: "Frica mișcă doar împreună cu o acțiune clară și fezabilă. Fără eficacitate produce evitare.",
+    design: "Lângă un pericol real pune un gest care chiar ajută și pe care omul îl poate face. Fără el, frica mișcă puțin sau nesigur.",
     refuse: "Nu ridica frica ca să vinzi o scăpare falsă.",
     limits: "Nu diagnostica pe nimeni dintr-o reacție. Frica socială și cea fizică nu sunt identice.",
     tags: ["amigdala", "frica", "amenintare", "conditionare", "salienta"],
-    related: ["axa-stres", "memorie-context", "scarcitate"],
+    related: ["axa-stres", "memorie-context", "scarcitate", "apel-frica"],
     protocols: [
       {
         cite: "Costafreda, Brammer, David & Fu, Brain Research Reviews, 2008",

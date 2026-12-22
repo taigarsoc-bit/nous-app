@@ -5,21 +5,21 @@ export const part10: Entry[] = [
     id: "marker-somatic",
     domain: "creier",
     node: "pfc",
-    title: "Fără emoție, decizia se blochează",
+    title: "Fără semnalul de valoare, alegi mai prost",
     kicker: "Damasio · markerul somatic",
     summary:
-      "Logica singură nu alege. Oamenii cu prefrontalul ventromedial lovit au inteligența intactă și tot nu pot hotărî: le lipsește semnalul din corp care marchează o variantă ca bună sau rea.",
+      "Oamenii cu prefrontalul ventromedial lovit au inteligența intactă, dar într-un joc cu cărți aleg mai des pachetele care pierd pe termen lung. Hotărăsc, doar că prost. Damasio crede că le lipsește un semnal din corp care marchează o variantă ca bună sau rea. Explicația asta e contestată.",
     mechanism:
-      "Un marker somatic e o senzație învățată, legată de un rezultat viitor. Înainte să calculezi, corpul înclină balanța. Fără el, variantele rămân egale pe hârtie și omul se învârte.",
+      "În ipoteza lui Damasio, un marker somatic e o senzație învățată, legată de un rezultat viitor: corpul înclină balanța înainte să calculezi. Poate fi și invers: întâi afli ce e bun, apoi reacționează corpul. Altă explicație e că pacienților le e greu să-și schimbe alegerea când jocul se întoarce.",
     substrate:
       "Prefrontal ventromedial, amigdală, semnale viscerale. În proba de la Iowa, pielea celor sănătoși reacționează înainte de cărțile proaste. La pacienți, reacția anticipată lipsește.",
     evidence:
-      "Bechara, Damasio, Damasio și Anderson, Cognition, 1994. Pacienții cu leziune ventromedială continuă pachetele care dau câștig mare și pierdere și mai mare. Controalele trec pe pachetele sigure. Ipoteza e contestată în detalii: Maia și McClelland, 2004, arată că unii știu regula și tot aleg prost. Nu e «emoția e totul». E «fără un semnal de valoare, calculul nu pornește».",
-    signature: "Știe argumentele și tot amână. Sau alege varianta care arată bine acum și doare mai târziu.",
-    recognize: "Dacă omul poate recita pro și contra și tot nu se mișcă, nu-i lipsește logica. Îi lipsește o miză simțită.",
+      "Bechara, Damasio, Damasio și Anderson, Cognition, 1994. Pacienții cu leziune ventromedială continuă pachetele care dau câștig mare și pierdere și mai mare. Controalele trec pe pachetele sigure. Ce înseamnă asta e în discuție. Maia și McClelland, PNAS, 2004, câte 20 de studenți pe condiție: cine alege bine poate spune, aproape mereu, ce pachete sunt bune. Fellows și Farah, Cerebral Cortex, 2005 (am citit rezumatul): greșeala pacienților pare să vină mai ales din greutatea de a-și schimba alegerea. Dunn, Dalgleish și Lawrence, 2006: ipoteza are nevoie de dovezi noi ca să rămână în picioare. Simonovic și colegii, 2019 (am citit rezumatul), 20 de studii: reacția pielii se leagă puțin de alegere, r = 0,22, iar studiile nepublicate pot umfla cifra.",
+    signature: "Știe argumentele și tot alege varianta care arată bine acum și doare mai târziu.",
+    recognize: "Dacă omul poate recita pro și contra și tot ia câștigul de acum, poate nu-i lipsește logica, ci o miză simțită.",
     design: "Fă costul viitor simțit acum: o sumă, o față, o consecință concretă. Nu un tabel.",
     refuse: "Nu fabrica o emoție ca să înlocuiești o alegere. Un marker mincinos e o capcană, nu un ajutor.",
-    limits: "Nu orice leziune frontală face asta. Nu orice indecizie e neurologie. Proba de la Iowa nu e viața.",
+    limits: "Sunt șase pacienți și un joc cu cărți, nu viața. Semnalul din corp e o ipoteză contestată: oamenii sănătoși știau și conștient ce pachete sunt bune. Legea nu spune că fără emoție nu poți hotărî și nu dă niciun procent de «decizii emoționale». Nu orice leziune frontală face asta și nu orice indecizie e neurologie.",
     tags: ["damasio", "somatic", "emotie", "decizie", "ventromedial", "iowa"],
     related: ["sisteme-duale", "heuristica-afect", "prospect"],
   },
@@ -80,12 +80,12 @@ export const part10: Entry[] = [
     substrate:
       "Evaluare socială rapidă: față, voce, apartenență. Nu e un modul separat. E același circuit care decide dacă cineva e de-al nostru.",
     evidence:
-      "Efectele de atractivitate și de asemănare sunt dintre cele mai replicate în persuasiune. Complimentul funcționează chiar și când e vizibil, până la un punct. Dincolo, devine lingușeală și se întoarce.",
+      "Efectele de atractivitate și de asemănare sunt dintre cele mai replicate în persuasiune. Complimentul funcționează chiar și când e vizibil, până la un punct. Dincolo, devine lingușeală și se întoarce. La vânzarea pe ecran e altfel. Hartmann și colegii, Journal of Marketing Research, 2021, peste 250.000 de postări: pozele cu fața omului lângă produs au strâns mai multe aprecieri, cele cu produsul ținut în mână, mai multe comentarii de cumpărare. În experimentul lor cu 750 de oameni, dorința de cumpărare a fost 4,81 din 7 la poza cu fața și 5,21 la poza cu mâna. Bharadwaj și colegii, Journal of Marketing, 2022 (am citit rezumatul), 99.451 de prezentări în direct: orice emoție arătată de vânzător, și bucuria, s-a legat de vânzări mai mici.",
     signature: "Da-ul vine înaintea argumentului, și vine cu un zâmbet.",
     recognize: "Dacă ți-a plăcut omul și abia apoi ai auzit cererea, ai luat-o pe ruta simpatiei.",
     design: "Fii clar și respectuos. Nu cumpăra plăcerea. O cerere cinstită nu are nevoie de un compliment ca să treacă.",
     refuse: "Nu fabrica asemănare și nu flata ca să deschizi o ușă. Simpatia mimată e o mască.",
-    limits: "Plăcerea nu mută o decizie cu miză mare și cu timp de gândit. La urnă, identitatea bate zâmbetul.",
+    limits: "Plăcerea nu mută o decizie cu miză mare și cu timp de gândit. La urnă, identitatea bate zâmbetul. Nu muta legea la poze și clipuri de vânzare: acolo fața omului a strâns aprecieri, iar produsul ținut în mână a adus mai multă dorință de cumpărare.",
     tags: ["simpatie", "cialdini", "placere", "asemanare", "compliment", "liking"],
     related: ["identitate-sociala", "autoritate", "ruta-periferica"],
     protocols: [
