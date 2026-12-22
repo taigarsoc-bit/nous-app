@@ -125,6 +125,7 @@ export function filtreaza(fel, text, o = {}, imagine = null) {
     const regula = (id) => page.rMeta(id, fel);
     // Un mesaj sau un discurs n-are nevoie de imagine: regulile ei apar doar când există una, cu --imagine.
     const faraImagine = fel === ALTCEVA && !imagine;
+    // Ce așteaptă doar un „da” de la om nu e lămurit: îl judeci și tu.
     const numarate = new Set(check.res.filter((rule) => !rule.asks).map((rule) => rule.id));
     const care = page
       .R_FOR(fel)
@@ -149,6 +150,8 @@ export function filtreaza(fel, text, o = {}, imagine = null) {
     .map((rule) => ({
       ...rule,
       ev: page.adEv(rule, fel),
+      // Gol înseamnă că detaliul spune deja ce e de făcut.
+      fix: rule.fix || undefined,
       detail: rule.detail.replaceAll(" în formular", ""),
     }));
   // Ce știe doar omul și n-a spus încă sau ce n-a putut fi citit nu e nici trecut, nici picat.
@@ -212,7 +215,7 @@ const OBISNUIT = {
 export function arata(r, log = console.log) {
   const spune = SPUNE[r.fel] ?? OBISNUIT;
   const rand = (rule) =>
-    `  ${rule.id}. ${rule.name}: ${rule.detail}\n      cum repari: ${rule.fix || "—"}\n      de ce: ${rule.why}\n      dovada: ${rule.ev}. ${rule.src}${rule.link ? `\n      citit la ${rule.citit}: ${rule.link}` : ""}`;
+    `  ${rule.id}. ${rule.name}: ${rule.detail}\n      cum repari: ${rule.fix ?? "—"}\n      de ce: ${rule.why}\n      dovada: ${rule.ev}. ${rule.src}${rule.link ? `\n      citit la ${rule.citit}: ${rule.link}` : ""}`;
   log(`NUMĂRAT DIN TEXT: ${r.trec} din ${r.din} reguli trec`);
   if (r.randuri.length) {
     log("\nTITLURILE ȘI DESCRIERILE, CU SEMNELE NUMĂRATE:");
