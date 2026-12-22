@@ -33,6 +33,8 @@ export function lume() {
       ["user.name", nume],
       ["user.email", `${nume}@exemplu`],
       ["commit.gpgsign", "false"],
+      // În probe nu se întreabă GitHub-ul adevărat cine lucrează pe calculatorul ăsta.
+      ["nous.cont", nume],
     ])
       git(acasa, ["config", key, value]);
     // Omul a răspuns deja că nu are nume de ascuns.

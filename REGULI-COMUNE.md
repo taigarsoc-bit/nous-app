@@ -9,11 +9,12 @@ valabil `AGENTS.md`.
 
 | Când           | Comanda                         | Ce face                                                                 |
 | -------------- | ------------------------------- | ----------------------------------------------------------------------- |
-| la început     | `npm run inceput -- SEGMENT`    | aduce ce a lucrat celălalt, arată ce s-a învățat și ce așteaptă un „da” |
+| la început     | `npm run inceput`               | aduce ce a lucrat celălalt, arată ce s-a învățat și ce așteaptă un „da” |
 | când afli ceva | `npm run invata -- SEGMENT …`   | scrie învățătura, dacă dovada ține, și o urcă pe loc pe GitHub          |
 | la sfârșit     | `npm run gata -- "ce ai făcut"` | verifică tot restul, aduce noutățile și urcă pe GitHub                  |
 
-`SEGMENT` e `clipuri`, `filme` sau `reclame`. La `npm run invata` poate fi și `general`: ce e valabil peste tot.
+`SEGMENT` e `clipuri`, `filme` sau `reclame`; la `npm run invata` poate fi și `general`: ce e valabil peste tot. La început, unealta
+știe singură pe ce lucrează omul; pentru altul, `npm run inceput -- SEGMENT`.
 
 - Ce nu e pe GitHub nu există pentru celălalt. Nicio sesiune nu se termină cu ceva învățat doar în conversație sau doar pe
   calculatorul tău.

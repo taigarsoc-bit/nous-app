@@ -1,6 +1,7 @@
 # Dă-i orice: cărți, clipuri, articole, cursuri, cifre
 
-Omul îți dă ceva și spune „învață din asta”. Pașii sunt aceiași pentru amândoi, orice ar fi.
+Pentru agent. Omul îți dă ceva și spune „învață din asta”, „adaugă asta” sau „fă research pe asta”. Pașii sunt aceiași pentru
+amândoi oamenii, orice ar fi.
 
 ## Pentru orice îți dă
 
@@ -33,6 +34,30 @@ Cel mult zece idei dintr-o carte, cele mai folositoare. O listă lungă de idei 
 | o părere de care e sigur              | cauți; dacă Nous știe că e greșită, i-o spui, cu dovada, și n-o scrii                                                                  | `practica`, `ipoteza`                       |
 
 Cifrele se scriu doar după ce omul a spus că pot fi văzute de oricine. Altfel, `--rezultat privat`.
+
+## „Adaugă asta”
+
+O regulă de-a lui, o preferință, ceva ce a văzut lucrând, o idee venită pe loc. Nu-l lua la întrebări: caută dacă Nous o știe
+deja, scrie-o cu `npm run invata` și spune-i în ce stare a intrat și de ce („am pus-o ca idee de încercat, fiindcă ai
+văzut-o o singură dată”). Întreabă un singur lucru, doar dacă schimbă ceva: de câte ori a văzut asta și unde.
+
+## „Fă research pe asta”
+
+Îți dă o întrebare sau o temă, nu un material. „Cum aleg oamenii culoarea?”, „ce zic studiile despre reduceri?”
+
+1. **Ce știm deja:** `npm run cauta -- cuvinte`, apoi legile întregi, cu `npm run legi -- nume`. Spune-i întâi asta, în două
+   rânduri. Uneori ajunge.
+2. **Caută pe internet**, în ordinea asta: o sinteză nouă a mai multor studii; studiul original; o repetare făcută de alții. La o
+   lege sau o regulă de platformă, pagina oficială. Caută și ce zice pe dos („failed to replicate”, „retracted”, „publication
+   bias”): dacă cauți doar ce confirmă, găsești doar ce confirmă.
+3. **Deschide-le și citește-le.** Notezi câți oameni, ce s-a măsurat, cât de mare e diferența, cine a repetat și ce a găsit. Un
+   studiu pe care nu l-ai putut deschide nu e o dovadă; spui că nu l-ai putut deschide.
+4. **Pune pe altcineva să te contrazică.** Dacă poți porni alt agent, dă-i textul tău și linkurile și cere-i să caute greșeli,
+   fără să-i spui ce crezi tu.
+5. **Scrie ce ține.** Ce e valabil la oricine și are studii devine lege, după
+   [src/lib/nous/data/README.md](../src/lib/nous/data/README.md). O regulă de platformă sau o cifră despre reclame merge în
+   [reclame/cercetare/](../reclame/cercetare/README.md). O idee fără dovadă tare rămâne de încercat: `npm run invata`.
+6. **Spune-i omului**: răspunsul într-o frază, cât de sigur e, ce faceți mâine cu el și ce n-ai găsit. Apoi `npm run gata`.
 
 ## Ce nu înveți
 

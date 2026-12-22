@@ -263,6 +263,7 @@ export function urca(dir, sha, ramura) {
 }
 // Ce înseamnă ce a zis Git când n-a mers.
 export function raspunsul(err) {
+  if (/git proxy|authorized repository set/i.test(err)) return "nelegat";
   if (/push protection|cannot contain secrets/i.test(err)) return "cheie";
   if (/GH001|file size limit|exceeds .*limit/i.test(err)) return "mare";
   if (/protected|GH006|GH013|rule violation|hook declined|pre-receive/i.test(err)) return "pazit";
@@ -287,9 +288,11 @@ export const DE_CE_NU = {
   "fara-net":
     "Nu ajung la GitHub: poate nu e internet sau GitHub nu răspunde acum. Încearcă din nou mai târziu.",
   neconectat:
-    "Agentul tău nu e conectat la contul tău de GitHub, deci poate citi, dar nu poate urca. Conectează-l o singură dată: în aplicația agentului, la setări, GitHub; sau, în terminal, gh auth login. Apoi rulează din nou aceeași comandă.",
+    "Agentul nu e conectat la contul de GitHub al omului, deci poate citi, dar nu poate urca. Rulează npm run inceput: îți spune cum îl conectezi.",
+  nelegat:
+    "Repo-ul nu e legat de sesiunea asta cu drept de scriere. Rulează npm run inceput: îți spune cum îl legi.",
   interzis:
-    "GitHub nu te lasă să scrii în repo. Dacă nu ai primit invitația, roagă-l pe cel care îl ține să te invite. Dacă ai primit-o, accept-o din email sau de pe pagina repo-ului, cu același cont cu care e conectat agentul. Apoi rulează din nou.",
+    "GitHub nu-l lasă încă pe omul tău să scrie în repo. Rulează npm run inceput: îți spune ce mesaj are de trimis, o singură dată.",
   cheie:
     "GitHub a oprit urcarea: vede o cheie sau o parolă în ce urci. Nu a ajuns nimic acolo. Scoate-o din fișier, apoi rulează din nou aceeași comandă. Dacă era adevărată și a mai fost văzută de cineva, schimb-o din contul de unde e.",
   mare: "GitHub nu primește un fișier atât de mare. Mută-l în lucru/ sau pune un link în locul lui, apoi rulează din nou.",

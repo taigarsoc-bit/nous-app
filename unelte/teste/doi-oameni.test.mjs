@@ -168,7 +168,7 @@ describe("doi oameni pe același repo", () => {
     const { om, inMain } = lume();
     const dan = om("dan");
     fs.rmSync(path.join(dan.dir, "invatat/.privat"));
-    assert.match(dan.incepe("reclame"), /FĂ ASTA ACUM[\s\S]*invatat\/\.privat/);
+    assert.match(dan.incepe("reclame"), /ÎNTREABĂ-L UN SINGUR LUCRU[\s\S]*invatat\/\.privat/);
     const nota = dan.invata("reclame", { titlu: "Prețul ajută", tema: "pret", sens: "ajuta" });
     assert.equal(dan.urca(nota).cum, "mai-tarziu");
     const r = await dan.termina();

@@ -1,9 +1,11 @@
 // Începutul fiecărei sesiuni: aduce ce a lucrat celălalt, te pune pe ramura ta și îți spune ce s-a învățat și ce așteaptă
-// un „da”.
+// un „da”. Segmentul îl știe de data trecută sau după contul de GitHub; dacă nu, îl cere.
+//   npm run inceput
 //   npm run inceput -- reclame      (sau clipuri, filme)
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { accesul, contul, segmentulLui } from "./acces.mjs";
 import {
   acelasiOm,
   aduceMain,
@@ -256,7 +258,7 @@ function inLucru(dir, spune) {
 function primaData(dir, spune) {
   if (!cuvintePrivate(dir))
     spune(
-      `\nFĂ ASTA ACUM, altfel nu se urcă nimic\n  - Ca niciun nume să nu ajungă la vedere, ${CUM_LISTA}. Fișierul rămâne doar pe calculatorul ăsta. Într-o sesiune din cloud, unde fiecare copie e nouă, numele pot sta în variabila NOUS_PRIVAT din setările mediului, despărțite prin punct și virgulă.`,
+      `\nÎNTREABĂ-L UN SINGUR LUCRU, altfel nu se urcă nimic\n  - „Ce nume să nu apară niciodată la vedere: al tău, al firmei, ale clienților?” Răspunsul îl scrii tu: ${CUM_LISTA}. Fișierul rămâne doar pe calculatorul ăsta. Într-o sesiune din cloud, unde fiecare copie e nouă, numele pot sta în variabila NOUS_PRIVAT din setările mediului, despărțite prin punct și virgulă.`,
     );
 }
 
@@ -272,12 +274,13 @@ export function inceput({ dir = root, segment, spune = console.log }) {
     descuie();
   }
 }
-function deschide(dir, segment, spune) {
+function deschide(dir, cerut, spune) {
   const date = citeste(dir);
   const nume = Object.keys(date.segmente);
+  const segment = cerut ?? (setare(dir, "nous.segment") || segmentulLui(date.config, contul(dir)));
   if (!nume.includes(segment)) {
     spune(
-      `Spune pe ce lucrezi: ${nume.map((name) => `npm run inceput -- ${name}`).join("  sau  ")}`,
+      `Nu știu pe ce lucrează omul tău. Întreabă-l o dată: „Clipuri și filme sau reclame și produse?”, apoi: ${nume.map((name) => `npm run inceput -- ${name}`).join("  sau  ")}`,
     );
     return false;
   }
@@ -303,8 +306,9 @@ function deschide(dir, segment, spune) {
   inLucru(dir, spune);
   if (cine) spune(`\n${cine}`);
   primaData(dir, spune);
+  if (legat && !strain) accesul(dir, acum.config, spune);
   spune(
-    `\nSEGMENTUL TĂU: ${acum.segmente[segment].nume}. Regulile: REGULI-COMUNE.md. Ce afli scrii cu npm run invata; la sfârșit, npm run gata -- "ce ai făcut".`,
+    `\nSEGMENTUL OMULUI TĂU: ${acum.segmente[segment].nume}. Regulile: REGULI-COMUNE.md. Ce afli scrii cu npm run invata; la sfârșit, npm run gata -- "ce ai făcut".`,
   );
   return true;
 }
@@ -331,9 +335,9 @@ async function ceStie(segment) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const segment = process.argv[2];
   try {
-    if (inceput({ segment })) console.log(`\n${await ceStie(segment)}`);
+    if (inceput({ segment: process.argv[2] }))
+      console.log(`\n${await ceStie(setare(root, "nous.segment"))}`);
     else process.exitCode = 1;
   } catch (error) {
     console.log(`M-am oprit la mijloc: ${error.message}\nNimic din ce ai lucrat nu s-a pierdut.`);

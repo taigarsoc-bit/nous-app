@@ -4,7 +4,8 @@ Lucrezi în mai multe sesiuni: una face clipuri, alta reclame, alta pagina magaz
 celelalte nu știu. Sunt două căi prin care ajunge la Nous, fără ca tu să faci ceva:
 
 - **Skill-ul Nous**, pus o dată în contul tău de Claude. Sesiunea care află ceva știe cel mai bine ce a aflat și lasă
-  singură vorbă în pagina ta. Cum îl pui: partea „Skill-ul” din [INCEPE-AICI.md](../INCEPE-AICI.md).
+  singură vorbă în pagina ta. Omul spune „vreau Nous în toate sesiunile mele”, iar agentul
+  salvează în contul lui plugin-ul din `unelte/skill-nous`.
 - **Un cititor**, un agent care trece din când în când prin ce au lăsat sesiunile tale și aduce aici ce e de învățat. Fiecare
   om are cititorul lui, pe contul lui. Pe ale celuilalt nu le vede; de la el afli prin `npm run inceput`.
 
