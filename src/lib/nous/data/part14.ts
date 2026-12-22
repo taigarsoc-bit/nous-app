@@ -67,7 +67,7 @@ export const part14: Entry[] = [
     substrate:
       "Nu e striatul de recompensă. Este o regulă socială învățată: cine cedează, primește o cedare. Se rupe când concesia pare o tactică.",
     evidence:
-      "Journal of Personality and Social Psychology, 1975, 31:206–215. Experimentul 1, 72 de oameni pe aleile universității, câte 24 pe condiție. Nimeni nu a acceptat cei doi ani de voluntariat. Apoi două ore la zoo: 50% după refuz, 25% când cererea mare fusese doar descrisă, 16,7% când zoo era singura cerere. O’Keefe și Hale, 1998: 88 de perechi de cereri, 7.780 de oameni, r mediu 0,097, interval 0,049–0,144.",
+      "Journal of Personality and Social Psychology, 1975, 31:206–215. Experimentul 1, 72 de oameni pe aleile universității, câte 24 pe condiție. Nimeni nu a acceptat cei doi ani de voluntariat. Apoi două ore la zoo: 50% după refuz, 25% când cererea mare fusese doar descrisă, 16,7% când zoo era singura cerere. O’Keefe și Hale, 1998: 88 de perechi de cereri, 7.780 de oameni, r mediu 0,097, interval 0,049–0,144. Refăcut la Köln de altă echipă, cu planul scris dinainte, pe 391 de oameni opriți pe aleile universității: 51,3% au acceptat drumul la zoo după ce refuzaseră cererea mare, 37,9% când era singura cerere și 29,6% după o altă cerere la fel de mică (Genschow și colegii, JPSP, 2021, citit în varianta autorilor). Al treilea experiment din 1975, cel repetat, dăduse 54,1%, 33,3% și 33,3%.",
     signature: "A doua cerere pare rezonabilă doar pentru că prima a fost imposibilă.",
     recognize:
       "Dacă prețul „redus” vine imediat după un nu, compară-l cu prețul spus de la început, nu cu absurdul.",
@@ -75,9 +75,15 @@ export const part14: Entry[] = [
       "O concesie reală se spune ca atare, cu ambele cereri vizibile, și fără să depindă de rușinea refuzului.",
     refuse: "Nu urca intenționat prima cerere ca să faci a doua să pară un cadou.",
     limits:
-      "50%, 25% și 16,7% sunt experimentul 1, oameni pe alee, nu o lege a oricărui preț. Pe 88 de perechi, efectul mediu e r = 0,097. Fără refuz, fără același solicitant, efectul nu e același.",
+      "50%, 25% și 16,7% sunt experimentul 1, oameni pe alee, nu o lege a oricărui preț. Pe 88 de perechi, efectul mediu e r = 0,097. Fără refuz, fără același solicitant, efectul nu e același. În experimentele de aici se cerea un favor pentru o cauză, nu o cumpărătură.",
     tags: ["cialdini", "concesie", "zoo", "refuz", "usa", "reciproc", "door", "face"],
-    related: ["reciprocitate", "usa-in-usa", "scarcitate"],
+    related: [
+      "reciprocitate",
+      "usa-in-usa",
+      "scarcitate",
+      "cifra-indrazneata",
+      "jumatatea-drumului",
+    ],
     protocols: [
       {
         cite: "Cialdini, Vincent, Lewis, Catalan, Wheeler & Darby, JPSP, 1975, exp. 1",
@@ -91,6 +97,13 @@ export const part14: Entry[] = [
         n: "88 de perechi de cereri, 7.780 de participanți",
         result:
           "Media ponderată cu efecte aleatoare a fost r = 0,097, interval de 95% între 0,049 și 0,144.",
+        status: "ține",
+      },
+      {
+        cite: "Genschow et al., JPSP, 2021",
+        n: "391 de oameni, la Köln, cu planul scris dinainte",
+        result:
+          "Zoo după refuz: 51,3%. Zoo singură: 37,9%. Zoo după o cerere la fel de mică: 29,6%. Aproape ca în 1975, pe alt continent.",
         status: "ține",
       },
     ],

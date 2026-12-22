@@ -270,26 +270,64 @@ export const part10: Entry[] = [
     id: "canvass-adanc",
     domain: "strategie",
     node: "dmn",
-    title: "Zece minute în care asculți",
-    kicker: "Broockman și Kalla · deep canvassing",
+    title: "Zece minute și o poveste adevărată pot muta puțin o părere",
+    kicker: "Broockman & Kalla, Science, 2016 · Santoro et al., PNAS, 2025",
     summary:
-      "O conversație de circa 10 minute, în care asculți povestea omului în loc să îi ții un discurs, i-a mutat opinia pentru luni. Discursul nu. Ascultatul, da.",
+      "O discuție de vreo zece minute, în care oamenii își spun întâmplări adevărate, a schimbat puțin părerea despre un grup, iar schimbarea s-a văzut și după trei-patru luni. Multă vreme s-a crezut că meritul e al ascultatului. În 2025, aceiași cercetători, cu doi colegi, au despărțit cele două: povestea a mișcat părerea, ascultatul n-a adăugat nimic sigur. Nici argumentele singure n-au ajutat.",
     mechanism:
-      "Omul își spune o poveste despre el și o leagă de celălalt. Nu i se dă o concluzie. Și-o construiește, ca să rămână consecvent cu ce a spus despre sine.",
+      "Probabil povestea unui om anume le spune oamenilor ceva concret, ce nu știau. Simpatia nu pare cheia: în experimentul din 2025, ei și-au schimbat părerea și după cineva care nu-i asculta și pe care îl plăceau mai puțin.",
     substrate:
-      "Consistență plus perspectivă. Nu e hipnoză. E o autobiografie scurtă, ghidată, în care celălalt încape.",
+      "Nu e o scanare a creierului. Oamenii au răspuns la întrebări despre un grup și despre o măsură politică, imediat după discuție și peste câteva săptămâni sau luni.",
     evidence:
-      "Broockman și Kalla, Science, 2016, 352:220. 56 de oameni la ușă, 501 alegători în Florida de Sud, conversații de circa 10 minute despre prejudecata față de persoanele trans. Efectul a ținut cel puțin 3 luni și a fost de ordinul a 10 puncte pe un termometru de sentiment, la circa unul din zece. Nu a contat dacă persoana de la ușă era sau nu din grup. Studiul anterior, LaCour și Green 2014, a fost retras. Ăsta e cel care a rămas.",
-    signature:
-      "Nu un discurs. O întrebare: «ți s-a întâmplat și ție să fii judecat?». Apoi tăcere.",
-    recognize: "Dacă ți se cere povestea înaintea concluziei, e canvass adânc, nu un sondaj.",
+      "Broockman și Kalla, Science, 2016, 352:220–224, citit: 56 de oameni la ușă, 501 alegători din sudul Floridei, discuții de circa 10 minute despre persoanele trans. Sentimentul față de ele a urcat cu circa 10 puncte pe un termometru de sentiment, iar efectul s-a văzut și după 3 luni. N-a contat dacă omul de la ușă era sau nu din grup. Povestea și ascultatul veneau împreună. Kalla și Broockman, American Political Science Review, 2020 (am citit rezumatul), trei experimente cu 6.869 de alegători: discuțiile doar cu argumente n-au schimbat nimic; cele în care oamenii își spuneau și întâmplări au schimbat părerile măcar patru luni, dar puțin, d = 0,08, 0,08 și 0,04. Santoro, Broockman, Kalla și Porat, PNAS, 2025, citit: 1.485 de americani, tot vreo 10 minute, pe video. Susțineau măsura discutată 33,6% după o discuție despre altceva, 34,5% după ce fuseseră doar ascultați, 45,9% după poveste și 48,8% după poveste și ascultat. Ultimele două nu diferă sigur, iar după cinci săptămâni diferența era zero. Un studiu mai vechi pe aceeași temă, LaCour și Green, 2014, a fost retras și nu se folosește.",
+    signature: "„Mi-a povestit ce a pățit fratele lui. De atunci mă gândesc altfel.”",
+    recognize:
+      "Cineva îți spune o întâmplare cu un om anume înaintea oricărui argument. Dacă te-a mișcat, întreabă-te ce fapt ai aflat din ea.",
     design:
-      "Ascultă cu adevărat. Zece minute. Fără foaie de vorbe. Omul pleacă cu povestea lui, nu cu a ta.",
+      "Când vrei să schimbi o părere, spune o întâmplare adevărată, scurtă, despre un om anume, cu acordul lui. Ascultă și tu: afli ce îl încurcă pe celălalt, iar discuția rămâne plăcută. Dar nu te aștepta ca ascultatul singur să convingă. La vânzări n-am găsit un test; ce știm e în legea „Dacă îl asculți, omul te place mai mult, dar nu pare să se lase convins mai ușor”.",
     refuse:
-      "Nu mima ascultatul ca să îl duci unde voiai. O ureche falsă e tot un discurs, mai urât.",
+      "Nu inventa povestea și n-o spune pe a altuia fără voia lui. Nu mima ascultatul: o ureche falsă e tot un discurs, mai urât.",
     limits:
-      "Un studiu, o temă, un loc. Nu mută orice opinie. Nu înlocuiește o faptă. Efectul nu e universal și nu e etern.",
-    tags: ["kalla", "broockman", "canvass", "asculta", "perspectiva", "science", "votul"],
-    related: ["consistenta", "identitate-sociala", "mobilizare-fata"],
+      "Efectul e mic și s-a măsurat pe teme politice, în SUA, de echipe cu autori comuni. Nu mută orice părere și nu ține loc de fapte. Discuțiile din 2025 au fost pe video, cu oameni care voiseră să vorbească cu un necunoscut; față în față, ascultatul poate conta altfel.",
+    tags: [
+      "kalla",
+      "broockman",
+      "canvass",
+      "asculta",
+      "perspectiva",
+      "science",
+      "votul",
+      "santoro",
+    ],
+    related: [
+      "urechea-si-argumentul",
+      "transport-narativ",
+      "mobilizare-fata",
+      "identitate-sociala",
+      "consistenta",
+    ],
+    protocols: [
+      {
+        cite: "Broockman & Kalla, Science, 2016",
+        n: "56 de oameni la ușă, 501 alegători, Florida de Sud",
+        result:
+          "O discuție de circa 10 minute a urcat sentimentul față de persoanele trans cu circa 10 puncte, iar efectul s-a văzut și după 3 luni. Nu a contat dacă omul de la ușă era sau nu din grup. Povestea și ascultatul veneau împreună.",
+        status: "ține",
+      },
+      {
+        cite: "Kalla & Broockman, APSR, 2020",
+        n: "6.869 de alegători și 230 de oameni la ușă, trei experimente",
+        result:
+          "Argumentele singure n-au schimbat nimic. Cu întâmplări spuse de ambele părți, părerile s-au schimbat puțin (d = 0,08, 0,08 și 0,04), iar în primul experiment măcar patru luni.",
+        status: "mic",
+      },
+      {
+        cite: "Santoro, Broockman, Kalla & Porat, PNAS, 2025",
+        n: "1.485 de oameni din SUA, discuții video de circa 10 minute",
+        result:
+          "Doar ascultați: 34,5% susțineau măsura, față de 33,6% după o discuție despre altceva. După poveste: 45,9%. Cu ascultat pe deasupra: 48,8%, diferență nesigură, zero după cinci săptămâni.",
+        status: "ține",
+      },
+    ],
   },
 ];

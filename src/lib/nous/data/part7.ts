@@ -502,7 +502,7 @@ export const part7: Entry[] = [
     substrate:
       "Nielsen și colegii, PLOS One, 2013: conexiunile nu se împart în oameni „de stânga” și „de dreapta”. MacLean: modelul reptilian nu este anatomia folosită azi. Pashler, McDaniel, Rohrer și Bjork, 2008: nu există dovadă adecvată că predarea pe stilul declarat îmbunătățește învățarea.",
     evidence:
-      "Ranehill și colegii, Psychological Science, 2015, N = 200: poziția de putere nu a schimbat cortizolul sau testosteronul. Wagenmakers și 17 laboratoare, 2016: pixul în dinți nu a replicat feedback-ul facial al lui Strack.",
+      "Ranehill și colegii, Psychological Science, 2015, N = 200: poziția de putere nu a schimbat cortizolul sau testosteronul. Wagenmakers și 17 laboratoare, 2016: pixul în dinți nu a replicat feedback-ul facial al lui Strack. Cesario, Johnson și Eisthen, 2020 (am citit rezumatul): că peste un creier vechi, de reptilă, s-ar fi așezat unul nou, care gândește, e o idee pe care cei ce studiază evoluția creierului au părăsit-o demult, deși se mai predă la psihologie.",
     signature: "O listă de „fapte despre creier” fără un singur N.",
     recognize: "Dacă propoziția încape pe o cană, cere protocolul înainte să o crezi.",
     design:
@@ -522,8 +522,10 @@ export const part7: Entry[] = [
       "cuddy",
       "10",
       "ranehill",
+      "reptilian",
+      "cesario",
     ],
-    related: ["protocol-ego", "protocol-lally", "sisteme-duale"],
+    related: ["protocol-ego", "protocol-lally", "sisteme-duale", "fara-buton-de-cumparare"],
     protocols: [
       {
         cite: "Pashler, McDaniel, Rohrer, Bjork, 2008",
@@ -550,6 +552,13 @@ export const part7: Entry[] = [
         n: "1011 scanări, vârsta 7–29, media 18,3; 587 bărbați și 424 femei",
         result:
           "Lateralizarea e locală. Datele nu susțin un creier întreg de emisferă stângă sau dreaptă.",
+        status: "mort",
+      },
+      {
+        cite: "Cesario, Johnson & Eisthen, Current Directions in Psychological Science, 2020",
+        n: "nu e un experiment cu N citit aici. trecere în revistă a studiilor despre evoluția creierului",
+        result:
+          "Creierul nostru nu e unul de reptilă cu unul nou pus deasupra. Ideea e încă în manuale, dar cei care studiază evoluția creierului au respins-o demult.",
         status: "mort",
       },
     ],
