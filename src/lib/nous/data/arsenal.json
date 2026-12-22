@@ -1,0 +1,79 @@
+[
+  {
+    "id": "scena-fara-poate",
+    "moment": "opreste",
+    "miscare": "Începi cu clipa în care i se întâmplă lui, la prezent, fără „poate”. Nuanța vine în fraza a doua.",
+    "in_cap": "Se vede pe el în scenă înainte să cântărească dacă îl privește.",
+    "moale": "O anvelopă uzată poate crește distanța de frânare pe ploaie.",
+    "tare": "Plouă, cel din față frânează, tu frânezi și mașina merge mai departe. Așa se poartă o anvelopă tocită.",
+    "legi": ["concret"],
+    "unde": ["text", "clip"],
+    "grija": "Doar dacă chiar se întâmplă."
+  },
+  {
+    "id": "intrebarea-la-care-nu-stie",
+    "moment": "opreste",
+    "miscare": "Îi pui o întrebare despre viața lui, la care își dă seama că nu știe răspunsul.",
+    "in_cap": "Caută răspunsul în cap și, fiindcă nu-l are, rămâne să-l afle.",
+    "moale": "Verificați periodic centrala termică.",
+    "tare": "Tu știi când ți s-a verificat centrala ultima dată?",
+    "legi": ["bucla-curiozitatii"],
+    "unde": ["text", "clip", "poza"],
+    "grija": "Răspunsul vine în același material."
+  },
+  {
+    "id": "pana-la-capat",
+    "moment": "pricepe",
+    "miscare": "Duci explicația până la ce i se întâmplă lui: după fiecare frază întrebi „și ce dacă?”.",
+    "in_cap": "Pricepe de ce contează abia când vede urmarea.",
+    "moale": "Izolația veche pierde căldură.",
+    "tare": "Prin geamul ăsta iese căldura. Centrala merge toată noaptea, iar tu tot cu șosete dormi.",
+    "legi": ["concret"],
+    "unde": ["text", "clip", "pagina"],
+    "grija": ""
+  },
+  {
+    "id": "motivul-inaintea-pretului",
+    "moment": "vrea",
+    "miscare": "Pui înaintea prețului munca sau folosul care îl face firesc.",
+    "in_cap": "Prețul e judecat după ce tocmai a aflat, nu în gol.",
+    "moale": "Masă din nuc, 4.200 de lei.",
+    "tare": "Blatul s-a uscat doi ani înainte să-l atingă cineva. La masa asta o să mănânce și nepoții tăi. 4.200 de lei.",
+    "legi": ["ancorare"],
+    "unde": ["text", "poza", "pagina"],
+    "grija": "Doar munca adevărată."
+  },
+  {
+    "id": "locul-din-viata-lui",
+    "moment": "ramane",
+    "miscare": "Legi mesajul de un loc, un drum sau o oră pe care le știe el pe nume.",
+    "in_cap": "Când ajunge acolo, își aduce aminte.",
+    "moale": "Verificați-vă bateria înainte de iarnă.",
+    "tare": "Vino s-o testăm acum, nu la minus zece, la șase dimineața, în parcarea de la bloc.",
+    "legi": ["concret"],
+    "unde": ["text", "clip"],
+    "grija": ""
+  },
+  {
+    "id": "pasul-de-un-cuvant",
+    "moment": "face",
+    "miscare": "Ceri un răspuns de un cuvânt sau o apăsare, iar tu faci restul.",
+    "in_cap": "Un pas mic îl face pe loc; unul care cere gândire îl amână.",
+    "moale": "Contactați-ne pentru o programare.",
+    "tare": "Scrie-mi doar „sâmbătă” și îți trimit orele libere.",
+    "legi": ["frictiune"],
+    "unde": ["text", "pagina", "discutie"],
+    "grija": ""
+  },
+  {
+    "id": "nu-poate-fi-contrazis",
+    "moment": "crede",
+    "miscare": "Spui lucrul exact cât e de adevărat, ca să nu poată fi prins cu el.",
+    "in_cap": "Un cuvânt prea tare, dovedit fals, îl face să nu mai creadă nici restul.",
+    "moale": "Site-ul vostru nu merge pe telefon.",
+    "tare": "Pe telefon, meniul vostru se citește doar dacă mărești cu două degete.",
+    "legi": ["concret"],
+    "unde": ["text", "discutie"],
+    "grija": ""
+  }
+]

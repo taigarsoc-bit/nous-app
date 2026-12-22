@@ -1,5 +1,6 @@
 #!/bin/sh
 # Aduce Nous la zi și rulează o comandă din el, din orice dosar:
+#   sh nous.sh arsenal                   loviturile, pe momente din capul omului
 #   sh nous.sh legi                      toate legile, pe scurt
 #   sh nous.sh legi ID ID                legile întregi
 #   sh nous.sh cauta CUVINTE             reguli, legi și cercetare
@@ -46,9 +47,9 @@ ce="${1:-unde}"
 [ $# -gt 0 ] && shift
 case "$ce" in
   legi) unealta="arata-legi" ;;
-  cauta | filtru) unealta="$ce" ;;
+  arsenal | cauta | filtru) unealta="$ce" ;;
   unde) printf '%s\n' "$dir"; exit 0 ;;
-  *) spune "Nu cunosc „$ce”. Am: legi, cauta, filtru, unde."; exit 1 ;;
+  *) spune "Nu cunosc „$ce”. Am: arsenal, legi, cauta, filtru, unde."; exit 1 ;;
 esac
 cd "$dir"
 # Căile date de om sunt din dosarul în care era, nu din copia lui Nous.

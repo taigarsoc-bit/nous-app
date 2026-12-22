@@ -22,9 +22,9 @@ Dacă lângă fișierul ăsta există `personal.md`, citește-l întâi: acolo e
 
 ## 1. Cine face treaba
 
-Cine a făcut lucrul nu-l mai vede limpede. De aceea, după ce ai o variantă, pornește agentul `nous:nous` și dă-i: lucrul (calea
-fișierului sau textul întreg), cine îl va vedea și unde, ce să facă omul după, faptele adevărate pe care le știi și ce unelte
-are voie să folosească. El îl schimbă și ți-l dă înapoi gata.
+Cine a făcut lucrul nu-l mai vede limpede. De aceea fă întâi varianta ta cea mai bună, bogată, ca și cum ar fi ultima, apoi
+pornește agentul `nous:nous` și dă-i: lucrul (calea fișierului sau textul întreg), cine îl va vedea și unde, ce să facă omul
+după, faptele adevărate pe care le știi și ce unelte are voie să folosească. El îl face să lovească și ți-l dă înapoi gata.
 
 Dacă nu poți porni agenți, sau tu ești agentul, urmezi tu pașii de mai jos.
 
@@ -34,6 +34,7 @@ Lângă fișierul ăsta e `nous.sh`. Aduce singur Nous la zi, într-un dosar de 
 dosar:
 
 ```sh
+sh CALEA/nous.sh arsenal                 # loviturile, pe momente din capul omului: „moale → tare”, cu legea din spate
 sh CALEA/nous.sh legi                    # toate legile, pe scurt; `legi ID ID` le arată întregi
 sh CALEA/nous.sh cauta poza produs       # reguli, legi și cercetare despre ceva
 sh CALEA/nous.sh filtru postare text.txt # ce se poate număra; fără argumente arată felurile și opțiunile
@@ -46,27 +47,27 @@ Fără terminal sau fără internet nu ajungi la Nous: spune-i omului asta. Nu i
 
 ## 3. Schimbă-l, până lovește
 
-1. **Privește-l ca un om care îl vede prima dată**, o secundă, pe telefon. La o poză, deschide poza. La un clip, vezi cadrele. La
-   un link, deschide pagina. Scrie pentru tine, în trei rânduri: ce am înțeles, ce am simțit, ce aș face.
-2. **Rulează filtrul** pe text. Ce nu e voie nu e un verdict pentru om, e o listă pentru tine: repari în varianta nouă.
-3. **Treci-l prin toate legile** (`legi`): lucrează, lipsește, e folosită greșit sau nu se aplică. Apoi alegi **cel mult trei**,
-   cele care schimbă cel mai mult aici și au dovada cea mai bună, și le citești întregi. O lege contestată sau căzută nu e un
-   motiv.
-4. **Schimbă lucrul**, pe o copie; originalul rămâne lângă ea.
-   - **Text:** primul rând spune ce e sau ce câștigă omul, în cuvintele lui. Cel mai tare fapt adevărat stă singur în propoziția
-     lui. O singură idee, o singură cerere la sfârșit. Tai tot ce nu ajută. Păstrezi felul de a vorbi al omului.
-   - **Poză, copertă, afiș:** lucrul important ajunge mare, spre mijloc, cam jumătate din cadru. Decupezi, luminezi, scoți din
-     cadru ce fură privirea. Textul de pe ea are cel mult șapte cuvinte și se citește pe telefon: litera mică are 4–5% din
-     lățimea pozei. Verifici deschizând poza la mărimea de pe telefon. Decuparea și lumina le faci cu ce ai pe calculator; ca să
-     refaci poza cu un generator plătit, întrebi o dată, cu prețul.
-   - **Clip, film:** primul cadru și prima propoziție sunt cele mai tari. Tai începutul mort, saluturile, repetările. Muți mai
-     în față întrebarea sau momentul pe care lumea l-ar povesti. Lucrezi în scriptul, tăieturile și textele de pe ecran din care
-     se face clipul, apoi îl refaci.
-   - **Pagină, site:** schimbi direct în fișierele ei: primul ecran, butonul, prețul întreg, dovada, ordinea.
-   - **Mesaj, ofertă, discurs:** începi cu omul, nu cu tine. Un singur lucru de făcut, ușor de făcut acum.
-5. **Pune vechiul lângă noul, pe orb**: le numești A și B la întâmplare și răspunzi ca omul din pasul 1. Noul rămâne doar dacă e
-   clar mai tare. Altfel încerci altă pârghie, de cel mult trei ori. Dacă tot vechiul câștigă, îl lași pe el și spui asta.
-6. **Rulează filtrul încă o dată** pe varianta nouă.
+1. **Privește-l ca omul care îl vede prima dată**, o secundă, pe telefon. La o poză, deschide poza. La un clip, vezi cadrele. La un
+   link, deschide pagina. Scrie pentru tine: ce vrea omul deja, ce îl ține pe loc, ce am înțeles, unde l-am pierdut.
+2. **Păstrează ce e deja tare**, apoi citește `arsenal`, întreg, și alege loviturile pentru locul în care se rupe. Când vrei
+   dovada sau o altă pârghie, cauți în `legi`. O lege contestată sau căzută nu e un motiv.
+3. **Fă trei variante care pornesc din locuri diferite ale minții**, pe o copie; originalul rămâne lângă ea.
+   - **Text:** prima frază e o scenă, un fapt sau o întrebare din viața lui, la prezent, fără „poate”; nuanța vine în a doua.
+     Explicația merge până la „și ce dacă?”. Motivul stă înaintea prețului. La sfârșit, o singură cerere, cea mai ușoară.
+     Păstrezi felul de a vorbi al omului și căldura adevărată.
+   - **Poză, copertă, afiș:** lucrul important ajunge mare, spre mijloc, cam jumătate din cadru, cu ceva din lumea lui în jur.
+     Scoți din cadru ce fură privirea, luminezi. Pe ea scrie întâi de ce l-ar vrea, apoi, mai mic, cât costă; cel mult șapte
+     cuvinte, iar litera mică are 4–5% din lățimea pozei. Verifici deschizând poza la mărimea de pe telefon. Decuparea și lumina
+     le faci cu ce ai pe calculator; ca să refaci poza cu un generator plătit, întrebi o dată, cu prețul.
+   - **Clip, film:** primul cadru și prima propoziție sunt cele mai tari, iar ce se vede arată chiar ce se spune. Tai începutul
+     mort, saluturile, repetările. Ultima frază e cea pe care ar repeta-o altcuiva. Lucrezi în scriptul, tăieturile și textele de
+     pe ecran din care se face clipul, apoi îl refaci.
+   - **Pagină, site:** în primul ecran stau prețul lui, dovada, ce se întâmplă dacă nu-i place și butonul. Schimbi direct în
+     fișierele ei.
+   - **Mesaj, ofertă, discurs:** începi cu el, nu cu tine. Răspunsul e de un cuvânt. Ultimul rând nu e ușa de ieșire.
+4. **Lasă omul să aleagă orb** între varianta primită și cele trei: agentul `nous:omul`, fără să-i spui care e care. Pornești de la
+   câștigătoare, îi adaugi ce merită furat de la celelalte și ascuți locul moale.
+5. **Rulează filtrul** pe varianta finală. Ce nu e voie nu e un verdict pentru om, e o listă pentru tine: repari, la fel de tare.
 
 Doar din ce e adevărat. Dacă lipsește un fapt, varianta se scrie așa încât să meargă fără el; nu lași goluri de completat în
 varianta gata de folosit. La clipuri și filme există și reguli numărate din multe clipuri: `filtru clip`, `filtru film`.

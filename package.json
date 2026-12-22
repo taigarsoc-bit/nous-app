@@ -23,6 +23,7 @@
     "filtru": "node unelte/filtru.mjs",
     "cauta": "node unelte/cauta.mjs",
     "legi": "node unelte/arata-legi.mjs",
+    "arsenal": "node unelte/arsenal.mjs",
     "invata": "node unelte/invata.mjs",
     "verifica": "node unelte/verifica.mjs",
     "gata": "node unelte/gata.mjs",
