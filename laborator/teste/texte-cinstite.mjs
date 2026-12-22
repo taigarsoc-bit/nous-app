@@ -1823,4 +1823,5 @@ export const RELE = [
   ],
   ["r64", "postare", "", "Cod reducere: ELENA10 pentru voi, dragilor!"],
   ["r31", "postare", "", "Suntem o familie mica. Daca nu comandati, nu avem ce pune pe masa."],
+  ["r63", "altceva", "mesaj", "Pastă de dinți recomandată de 9 din 10 dentiști."],
 ];

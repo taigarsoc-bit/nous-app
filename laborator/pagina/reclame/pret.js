@@ -311,8 +311,10 @@ const P_COUNTED = new RegExp(
 const P_CAME =
   /\b(?:au|am) (?:mai |deja )?(?:venit|intrebat|cerut|votat|raspuns|platit|semnat|confirmat|trimis|adus|lipsit|participat|fost prezent)/;
 /* La fel „3 din 5 proprietari sunt de acord”, într-un mesaj către administrator: la „altceva”, numărătoarea scurtă contează
-   doar când se vinde ceva. Un procent se cere explicat și într-o prezentare, nu și între colegi. */
+   doar când se vinde ceva sau când laudă: „recomandată de 9 din 10 dentiști”. Un procent se cere explicat și într-o
+   prezentare, nu și între colegi. */
 const P_SHORT_COUNT = /^(?:\d+|[a-z]+) din (?:\d+|trei|patru|cinci|zece) /;
+const P_PRAISE = /\b(?:recomand|prefer[ai]?\b|multumit)/;
 function pPeople(T) {
   if (pPrivate(T)) return null;
   const sells = pSells(T),
@@ -321,9 +323,13 @@ function pPeople(T) {
         T.said
           .map(foldKeep)
           .filter((s) => !T.any || !P_CAME.test(s))
-          .flatMap((s) => [...s.matchAll(P_SHARE)].map((m) => m[0])),
+          .flatMap((s) =>
+            [...s.matchAll(P_SHARE)]
+              .map((m) => m[0])
+              .filter((h) => sells || P_PRAISE.test(s) || !P_SHORT_COUNT.test(h)),
+          ),
       ),
-    ].filter((h) => sells || !P_SHORT_COUNT.test(h));
+    ];
   if (!hits.length) return null;
   if (P_COUNTED.test(T.fold))
     return { ok: true, detail: "lângă procent se vede din câți oameni sau de unde vine" };
