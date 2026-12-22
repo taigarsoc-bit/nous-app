@@ -647,6 +647,8 @@ describe("ce scrie lângă fiecare", () => {
       undefined,
     );
     assert.ok(failed(answer("Ne cerem scuze pentru neplăceri și vă mulțumim pentru înțelegere!")));
+    /* „Bună ziua, doamnă Pop!” vine firesc înainte de ce a pățit omul; întrebarea nu-l socotește o greșeală */
+    assert.match(P.R_META.r73.q, /După salut, una dintre primele două propoziții spune ce a pățit/);
   });
   it("codul produsului și cel de la ușă nu sunt coduri de reducere", () => {
     for (const text of [

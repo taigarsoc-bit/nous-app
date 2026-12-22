@@ -1130,7 +1130,7 @@ legislatie.just.ro sau întreabă un avocat.
 - **Cum repari:** Începe cu ce i s-a întâmplat lui: „Vaza a ajuns spartă și ați rămas fără cadou.” Dacă e foarte supărat și are dreptate, spune-i întâi asta. Apoi scrie ce faci și până când.
 - **De unde:** Herhausen și colab., Journal of Marketing, 2023 (6.314 plângeri adevărate): oamenii furioși au mulțumit mai des când răspunsul le recunoștea supărarea. Tran și colab., Journal of the Academy of Marketing Science, 2026 (1.198 de oameni): cei care citesc de pe margine ar cumpăra mai degrabă când se vede că firma a înțeles ce s-a întâmplat. S-au măsurat mulțumiri și intenții, nu vânzări.
 - **Din atlas:** `lege:plangere-ascultata`, `lege:replica-publica`
-- **Întrebarea pusă lui Claude:** Materialul răspunde cuiva nemulțumit. Primele două propoziții spun ce a pățit chiar omul acela, iar apoi ce se face pentru el? NU dacă începe cu scuze de-a gata, cu laude despre firmă sau cu vina altcuiva, dacă are ironie ori dacă ar merge sub orice plângere. NA dacă nu răspunde unei plângeri.
+- **Întrebarea pusă lui Claude:** Materialul răspunde cuiva nemulțumit. După salut, una dintre primele două propoziții spune ce a pățit chiar omul acela, iar apoi se vede ce se face pentru el? NU dacă începe cu scuze de-a gata, cu laude despre firmă sau cu vina altcuiva, dacă are ironie ori dacă ar merge sub orice plângere. NA dacă nu răspunde unei plângeri.
 
 ### r74. Omul vede ce variantă i se potrivește
 
