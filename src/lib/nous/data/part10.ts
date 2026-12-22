@@ -75,7 +75,7 @@ export const part10: Entry[] = [
       "Dă ceva care e chiar folositor și spune că nu obligă. O favoare cu nota de plată ascunsă nu e un dar.",
     refuse: "Nu trimite cadouri ca să cumperi un da. Datoria fabricată nu e consimțământ.",
     limits:
-      "Nu orice cafea cumpără un vot. Oamenii care văd tehnica o resping. În unele culturi refuzul unui dar e politicos.",
+      "Nu orice cafea cumpără un vot și nu orice gest se întoarce: un telefon de mulțumire dat donatorilor n-a adus donații în plus (vezi „Telefonul de mulțumire n-a adus donații în plus”). Oamenii care văd tehnica o resping. În unele culturi refuzul unui dar e politicos.",
     tags: ["reciprocitate", "cialdini", "dar", "datorie", "regan"],
     related: ["norme-dovada", "consistenta", "autoritate", "apel-de-multumire"],
   },
@@ -99,7 +99,7 @@ export const part10: Entry[] = [
       "Fii clar și respectuos. Nu cumpăra plăcerea: o cerere cinstită nu are nevoie de un compliment ca să treacă. La o poză de vânzare, încearcă produsul ținut în mână, nu doar fața omului lângă el.",
     refuse: "Nu fabrica asemănare și nu flata ca să deschizi o ușă. Simpatia mimată e o mască.",
     limits:
-      "Studiile sunt pe favoruri mici. La o decizie cu miză mare, gândită pe îndelete, plăcerea contează probabil mai puțin. Nu muta legea la poze și clipuri de vânzare: acolo fața omului a strâns aprecieri, iar produsul ținut în mână a adus mai multă dorință de cumpărare.",
+      "Studiile sunt pe favoruri mici, nu pe păreri: oamenii ascultați cu răbdare l-au plăcut mai mult pe cel din fața lor, dar nu s-au lăsat convinși mai ușor (vezi „Dacă îl asculți, omul te place mai mult, dar nu pare să se lase convins mai ușor”). La o decizie cu miză mare, gândită pe îndelete, plăcerea contează probabil mai puțin. Nu muta legea la poze și clipuri de vânzare: acolo fața omului a strâns aprecieri, iar produsul ținut în mână a adus mai multă dorință de cumpărare.",
     tags: ["simpatie", "cialdini", "placere", "asemanare", "compliment", "liking"],
     related: [
       "identitate-sociala",

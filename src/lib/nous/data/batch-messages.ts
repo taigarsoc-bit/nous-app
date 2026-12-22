@@ -245,7 +245,7 @@ export const batchMessages: Entry[] = [
     recognize:
       "Numără cuvintele până la cerere. Dacă omul trebuie să dea cu degetul ca s-o găsească, e prea jos. Numără și cererile: la trei deodată nu știi la care aștepți răspuns.",
     design:
-      "Scrie mesajul, apoi taie tot ce nu-l ajută pe om să răspundă. Pornește de la sub 50 de cuvinte și o singură cerere, pusă sus: „Ana, a mers crema? Răspunde cu o notă de la 1 la 10.” Pe WhatsApp, împarte textul în două mesaje scurte, ca în testul cu SMS-uri. La o postare lungă, taie 10–20% din semne și îndreaptă greșelile. Într-o reclamă care cere ceva, la fel: un pas, spus în primul rând. Pragul de 50, cererea unică și reclama sunt ideile noastre; studiile au testat lungimea, nu numărul de cereri.",
+      "Scrie mesajul, apoi taie tot ce nu-l ajută pe om să răspundă. Taie propoziții, nu litere: cuvintele prescurtate par mai puțin sincere. Pornește de la sub 50 de cuvinte și o singură cerere, pusă sus: „Ana, a mers crema? Răspunde cu o notă de la 1 la 10.” Pe WhatsApp, împarte textul în două mesaje scurte, ca în testul cu SMS-uri. La o postare lungă, taie 10–20% din semne și îndreaptă greșelile. Într-o reclamă care cere ceva, la fel: un pas, spus în primul rând. Pragul de 50, cererea unică și reclama sunt ideile noastre; studiile au testat lungimea, nu numărul de cereri.",
     refuse:
       "Nu scurta tăind tocmai ce îl costă pe om: prețul întreg, cât ține abonamentul, condiția. Informația importantă ascunsă sau spusă neclar e omisiune înșelătoare: Legea 363/2007, art. 7.",
     limits:
@@ -479,7 +479,7 @@ export const batchMessages: Entry[] = [
     refuse:
       "Nu semna cu un nume inventat și nu scrie „mă ocup eu” dacă nu se ocupă nimeni. Un răspuns automat spune că e automat.",
     limits:
-      "Răspunsuri în engleză, e-mailuri vechi de peste douăzeci de ani, aproape toate studiile de la aceiași autori. În experimente, oamenii își închipuiau că sunt clienți. În e-mailurile și apelurile adevărate, la titluri și la postări s-au văzut doar legături: poate că angajații buni spun „eu” și rezolvă și mai bine.",
+      "Răspunsuri în engleză, e-mailuri vechi de peste douăzeci de ani, aproape toate studiile de la aceiași autori. În experimente, oamenii își închipuiau că sunt clienți. În e-mailurile și apelurile adevărate, la titluri și la postări s-au văzut doar legături: poate că angajații buni spun „eu” și rezolvă și mai bine. E vorba de răspunsuri; cum i te adresezi omului într-o reclamă e în legea despre „tu” și „dumneavoastră”.",
     tags: ["pronume", "packard", "mcferran", "gligoric", "pezzuti", "labrecque", "yin"],
     related: [
       "capete-calde",
@@ -535,7 +535,7 @@ export const batchMessages: Entry[] = [
       "„Tu” pentru mâncare, haine, jocuri, ieșiri; „dumneavoastră” unde omul plătește pentru pricepere sau are de ce să se teamă: medic, avocat, credit, mașină, reparații. Dacă nu te știe încă nimeni, începe mai degrabă cu „dumneavoastră”. Alege o formă și păstreaz-o în reclamă, pe pagină și în e-mail; dacă ți-a scăpat una, puțini observă. Nu le ocoli pe amândouă: reclamele care nu i se adresau omului în niciun fel au plăcut mai puțin. În mesajele private, vorbește cum ți-a scris omul. Împărțirea pe domenii și celelalte sfaturi sunt ale noastre, pornite de la studii.",
     refuse: "Nu-l tutui pe un om în vârstă sau speriat ca să pari de-al casei și să-l grăbești.",
     limits:
-      "Studiile sunt din Olanda, Germania și Belgia, unele cu studenți, cu reclame inventate sau cu un vânzător jucat de un actor. Nimeni n-a cumpărat nimic. În filmele din Germania, vânzătorul era tânăr, iar clienta mai în vârstă cu douăzeci de ani, ceea ce poate trage spre „dumneavoastră”. Granița diferă de la o țară la alta, deci pentru România e doar o idee de probat.",
+      "Studiile sunt din Olanda, Germania și Belgia, unele cu studenți, cu reclame inventate sau cu un vânzător jucat de un actor. Nimeni n-a cumpărat nimic. În filmele din Germania, vânzătorul era tânăr, iar clienta mai în vârstă cu douăzeci de ani, ceea ce poate trage spre „dumneavoastră”. Granița diferă de la o țară la alta, deci pentru România e doar o idee de probat. Toate sunt despre reclame și vânzători. În răspunsurile către clienți, un „you” în plus n-a ajutat, dar „verific eu” a mulțumit mai mult decât „verificăm noi”.",
     tags: ["tutuire", "pronume", "leung", "puntoni", "kretzenbacher", "gretry"],
     related: ["eu-nu-noi", "simpatie", "autoritate"],
     protocols: [
@@ -580,7 +580,7 @@ export const batchMessages: Entry[] = [
     recognize:
       "Caută în răspunsurile tale către clienți „mrc”, „pt”, „ms”, „cf”, „nmk” sau un „ok” singur.",
     design:
-      "Scrie cuvintele întregi la primul mesaj și ori de câte ori ceri ceva: „Mulțumesc pentru comandă! Pleacă azi”, nu „mrc, plc azi”. La fel în comentarii și în e-mailuri. Dacă răspunzi de zece ori pe zi la aceeași întrebare, ține câteva răspunsuri gata scrise, întregi, și schimbă numele și amănuntul. Prescurtările care sunt nume, ca TVA, rămân. Că merge la fel între magazin și client e presupunerea noastră.",
+      "Scrie cuvintele întregi la primul mesaj și ori de câte ori ceri ceva: „Mulțumesc pentru comandă! Pleacă azi”, nu „mrc, plc azi”. La fel în comentarii și în e-mailuri. Dacă răspunzi de zece ori pe zi la aceeași întrebare, ține câteva răspunsuri gata scrise, întregi, și schimbă numele și amănuntul. Prescurtările care sunt nume, ca TVA, rămân. Mesajul scurt ajută, dar din mai puține propoziții, nu din cuvinte ciuntite. Că merge la fel între magazin și client e presupunerea noastră.",
     refuse:
       "Nu te preface atent cu un text gata făcut care nu răspunde la întrebare. Dacă nu ai citit, nu scrie că ai citit.",
     limits:
@@ -772,7 +772,7 @@ export const batchMessages: Entry[] = [
     refuse:
       "Nu ascunde o vânzare într-un telefon de mulțumire și nu da drept scris de mâna ta un bilet făcut de o mașină.",
     limits:
-      "Telefonul s-a încercat la donatori din SUA, la câteva luni distanță, nu la cumpărători și nu a doua zi. La magazine am găsit doar două teste publicate; pe cel din Coreea nu l-am citit întreg, iar la magazinul de ceai zilele s-au schimbat pe rând, fără tragere la sorți. Un test povestit la un seminar, cu 2.000 de cumpărători (Universitatea Chineză din Hong Kong, 2021), spune și el că scrisoarea de mână ajută, dar că fotocopia nu; în Coreea, fotocopia a mers la fel ca originalul.",
+      "Telefonul s-a încercat la donatori din SUA, la câteva luni distanță, nu la cumpărători și nu a doua zi. Un lucru dăruit e altceva decât o mulțumire: vezi „Datoria unui dar mic”. La magazine am găsit doar două teste publicate; pe cel din Coreea nu l-am citit întreg, iar la magazinul de ceai zilele s-au schimbat pe rând, fără tragere la sorți. Un test povestit la un seminar, cu 2.000 de cumpărători (Universitatea Chineză din Hong Kong, 2021), spune și el că scrisoarea de mână ajută, dar că fotocopia nu; în Coreea, fotocopia a mers la fel ca originalul.",
     tags: ["donatii", "donatori", "samek", "longfield", "adena"],
     related: ["reciprocitate", "simpatie", "principii-cialdini"],
     protocols: [

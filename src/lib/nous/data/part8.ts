@@ -102,7 +102,7 @@ export const part8: Entry[] = [
     refuse:
       "Nu promite un răspuns pe care nu îl dai. Google respinge reclamele care ascund informația ca să obțină clicul, iar Facebook arată mai rar linkurile de acest fel.",
     limits:
-      "În reclame, ghicitoarea nu strică mereu: pierde la privirea scurtă și câștigă la cea lungă. Niciun studiu de aici nu e pe un titlu de rețea. „Doare” nu a fost măsurat cu o scală de durere.",
+      "În reclame, ghicitoarea nu strică mereu: pierde la privirea scurtă și câștigă la cea lungă. Niciun studiu de aici nu e pe un titlu de rețea. La titluri de articole, misterul a ajutat doar până la un punct: vezi „Titlul cu mister ajută doar până la un punct”. „Doare” nu a fost măsurat cu o scală de durere.",
     tags: ["kang", "curiozitate", "caudat", "loewenstein", "informatie", "macac"],
     related: ["zeigarnik", "rpe", "aproape-ratat", "titluri-vagi"],
     protocols: [

@@ -27,7 +27,7 @@ export const part15: Entry[] = [
     design: "Leagă faptul de omul care ascultă, fără să inventezi că faptul e despre el.",
     refuse: "Nu lipi „tu” pe o cifră ca să pară că cifra e a omului, dacă nu e.",
     limits:
-      "Sunt mai ales adjective despre firea omului, nu știri, reclame sau clipuri. Că îți amintești un cuvânt nu înseamnă că l-ai crezut. În reclame, „tu” stă lângă o acțiune sau un folos, nu lângă o însușire: Meta respinge reclama care pare să știe boala, vârsta, datoriile, religia sau numele omului.",
+      "Sunt mai ales adjective despre firea omului, nu știri, reclame sau clipuri. Că îți amintești un cuvânt nu înseamnă că l-ai crezut. Nici numele omului pus în mesaj n-a ajutat sigur: vezi „Prenumele în e-mail: un studiu a găsit câștig, altul nimic, altul pierdere”. În reclame, „tu” stă lângă o acțiune sau un folos, nu lângă o însușire: Meta respinge reclama care pare să știe boala, vârsta, datoriile, religia sau numele omului.",
     tags: ["rogers", "auto-referinta", "sine", "reamintire", "kuiper", "kirker"],
     related: [
       "sine-narativ",

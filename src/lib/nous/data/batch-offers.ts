@@ -327,7 +327,7 @@ export const batchOffers: Entry[] = [
     refuse:
       "Nu ascunde că un lucru din pachet e uzat sau mai slab, doar ca să nu strice impresia. O informație esențială tăinuită e omisiune înșelătoare: Legea 363/2007, articolul 7. Și nu umple un pachet cu ce nu se vinde, ca să pară mare.",
     limits:
-      "La târg au fost cam 35 de oameni pe grup și sume de câțiva dolari. Restul sunt păreri, iar unii n-au găsit nicio scădere. Nici câștigul setului mare, văzut alături, n-a ieșit la fiecare refacere. N-am găsit un test într-un magazin online. E vorba de lucruri dintr-un pachet, nu de argumente: acolo mai multe ajută puțin, vezi legea „Mai multe dovezi”. Nici dacă un cadou vinde mai bine decât o reducere de aceeași valoare nu știm: o echipă spune că produsul dat gratis pare apoi mai ieftin (Raghubir, 2004), alta că nu (Palmeira și Srivastava, 2013); am citit rezumatele.",
+      "La târg au fost cam 35 de oameni pe grup și sume de câțiva dolari. Restul sunt păreri, iar unii n-au găsit nicio scădere. Nici câștigul setului mare, văzut alături, n-a ieșit la fiecare refacere. N-am găsit un test într-un magazin online. E vorba de lucruri dintr-un pachet, nu de argumente: acolo mai multe ajută puțin, vezi „Mai multe dovezi ajută puțin, dar aproape mereu”. Nici dacă un cadou vinde mai bine decât o reducere de aceeași valoare nu știm: o echipă spune că produsul dat gratis pare apoi mai ieftin (Raghubir, 2004), alta că nu (Palmeira și Srivastava, 2013); am citit rezumatele.",
     tags: ["weaver", "hsee", "bundle", "brough", "raghubir"],
     related: ["mai-multe-dovezi", "zero-lei", "plusul-afisat"],
     protocols: [

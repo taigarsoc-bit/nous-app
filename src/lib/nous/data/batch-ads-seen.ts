@@ -450,7 +450,7 @@ export const batchAdsSeen: Entry[] = [
     refuse:
       "Nu striga „doar azi” dacă mâine e la fel: Legea 363/2007, anexa 1, practici înșelătoare, punctul 7. Nu îndemna direct copiii să cumpere: practici agresive, punctul 5. Nu cere aprecieri și distribuiri ca să umfli cifra: Meta le numește momeală și arată postarea mai puțin.",
     limits:
-      "E televiziune, în SUA, cu mărci mari, și mai ales minutele de după reclamă. Reclamele n-au fost trase la sorți. Testul altei echipe, pe adresa de site, n-a dat un răspuns sigur. La tonul de comandă, rezultatele se împart: adesea supără, la plăceri merge mai bine (Kronrod și colab., 2012), iar pe clienții fideli îi supără mai tare (Zemack-Rugar și colab., 2017). N-am găsit un test la fel de mare pe clipuri de telefon.",
+      "E televiziune, în SUA, cu mărci mari, și mai ales minutele de după reclamă. Reclamele n-au fost trase la sorți. Testul altei echipe, pe adresa de site, n-a dat un răspuns sigur. La tonul de comandă, rezultatele se împart: adesea supără, la plăceri merge mai bine (Kronrod și colab., 2012), iar pe clienții fideli îi supără mai tare (Zemack-Rugar și colab., 2017). N-am găsit un test la fel de mare pe clipuri de telefon. La reclamele din căutări, îndemnul n-a ajutat mereu: vezi „Vorbele care aduc clicuri nu aduc mereu și comenzi”.",
     tags: ["call-to-action", "liaukonyte", "teixeira", "wilbur", "fossen"],
     related: [
       "modelul-fogg",

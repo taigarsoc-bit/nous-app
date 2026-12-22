@@ -174,7 +174,7 @@ export const batchSearch: Entry[] = [
     recognize:
       "Reclama are multe clicuri și puține comenzi. Citește-o ca unul care nu are nevoie de produs. Te-ar face să intri? Atunci plătești și pentru el.",
     design:
-      "Scrie titluri pentru două treburi și socotește-le separat. Unele cheamă: o cifră sau părerea unui specialist, amândouă adevărate. Altele aleg: de ce ajută, pentru cine e, cât costă. „Pereți dubli: ține cald 6 ore” are 29 de caractere și spune și cât, și de ce. În contul Google compară costul pe comandă, nu rata de clic. Într-un mesaj de ofertă fă la fel și pune lângă promisiune motivul: „nu intră apa, cusăturile sunt lipite”. Nu te baza pe „Comandă acum” ca să vândă singur. Prețul folosit ca sită e ideea noastră; n-am găsit un studiu care s-o probeze la căutări.",
+      "Scrie titluri pentru două treburi și socotește-le separat. Unele cheamă: o cifră sau părerea unui specialist, amândouă adevărate. Altele aleg: de ce ajută, pentru cine e, cât costă. „Pereți dubli: ține cald 6 ore” are 29 de caractere și spune și cât, și de ce. În contul Google compară costul pe comandă, nu rata de clic. Într-un mesaj de ofertă fă la fel și pune lângă promisiune motivul: „nu intră apa, cusăturile sunt lipite”. Nu te baza pe „Comandă acum” ca să vândă singur. Prețul folosit ca sită e ideea noastră; n-am găsit un studiu care s-o probeze la căutări, doar un test pe o pagină Microsoft (vezi „Cine dă clic nu e neapărat cel care cumpără”).",
     refuse:
       "Nu pune o cifră sau un specialist pe care nu îi ai doar fiindcă aduc clicuri. Că produsul e agreat sau aprobat de cineva, când nu e adevărat, stă pe lista neagră: Legea 363/2007, anexa 1, punctul 4.",
     limits:

@@ -179,7 +179,7 @@ export const batchAdsTrust: Entry[] = [
     refuse:
       "Nu numi „gratuit” un lucru pentru care omul plătește altceva decât livrarea. E pe lista neagră: Legea 363/2007, anexa 1, practici înșelătoare, punctul 20. Nu lăsa proba gratuită să devină singură abonament fără prețul și data scrise la vedere.",
     limits:
-      "Testele celebre sunt pe bomboane de câțiva cenți, într-un campus. La lucruri scumpe nu știm cât ține. E contestat pentru că studiile nu spun același lucru: uneori zero aduce mai mulți oameni, uneori nu schimbă nimic sigur, uneori strică. Datele despre cursuri sunt o legătură, nu o tragere la sorți.",
+      "Testele celebre sunt pe bomboane de câțiva cenți, într-un campus. La lucruri scumpe nu știm cât ține. Un cadou slab pus lângă un lucru bun poate chiar strica: vezi „Un adaos slab poate face tot pachetul să pară mai ieftin”. E contestat pentru că studiile nu spun același lucru: uneori zero aduce mai mulți oameni, uneori nu schimbă nimic sigur, uneori strică. Datele despre cursuri sunt o legătură, nu o tragere la sorți.",
     tags: ["gratis", "gratuit", "bonus", "shampanier"],
     related: [
       "heuristica-afect",
