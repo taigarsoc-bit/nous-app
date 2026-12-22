@@ -252,7 +252,7 @@ const G_WRONG = {
   odd: (q) => `litere stricate: ${q}`,
   signs: (q) => `emoji sau simboluri: ${q}`,
   space: (q) => `spațiu lipsă sau în plus: ${q}`,
-  phone: (q) => `telefon în text: ${q}`,
+  phone: (q) => `telefon în text: ${q}, iar locul lui în Google e la „elemente de apel”`,
   click: (q, many) =>
     `${q} se ${many ? "potrivesc" : "potrivește"} la orice reclamă; spune ce găsește omul`,
   bait: (q, many) => `${q} ${many ? "sunt momeli" : "e o momeală"}; spune direct despre ce e vorba`,

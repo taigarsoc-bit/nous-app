@@ -482,8 +482,8 @@ const R_META = {
     by: "numarat",
     ev: "lege",
     stop: true,
-    src: "Directiva (UE) 2023/2225, art. 8, aplicată din 20 noiembrie 2026: reclama la un credit are și avertismentul „Atenție! Banii împrumutați costă bani”, ori unul la fel, iar cea care dă cifre despre cost arată și dobânda, durata și suma totală. La ratele fără cost, date direct de magazin, legea poate cere mai puțin. Shin și colab., Frontiers in Psychology, 2020: oamenii se uită la rata lunară și scapă din vedere restul.",
-    link: "https://publications.europa.eu/resource/celex/32023L2225",
+    src: "OUG 50/2010, art. 8 și 9, iar la creditele pentru case OUG 52/2016, art. 7: orice reclamă la un credit arată, printr-un exemplu, dobânda, DAE, suma, durata și totalul de plată. Un credit fără dobândă și fără niciun cost e scutit. Directiva (UE) 2023/2225 mai cere și propoziția „Atenție! Banii împrumutați costă bani”; la 22 decembrie 2026 n-am găsit-o într-o lege românească. Shin și colab., Frontiers in Psychology, 2020: oamenii se uită la rata lunară și scapă din vedere restul.",
+    link: "https://legeaz.net/oug-50-2010-actualizata-ordonanta-creditelor/art-9-informatii-standard-care-trebuie-incluse-in-publicitate-informatii-si-practici-preliminare-incheierii-contractului-de-credit",
     citit: R_READ,
     fix: "Scrie lângă rată câte rate sunt, suma întreagă și cât costă creditul.",
     why: "„49 de lei pe lună” sună mic până afli de câte luni.",
@@ -501,6 +501,9 @@ const R_META = {
     fix: "Scrie lângă preț cât se plătește, cât de des și cum se oprește.",
     why: "Banii luați din uitare nu sunt un acord.",
     fel: {
+      "reclama-google": {
+        fix: "Scrie cât se plătește, cât de des și cum se oprește.",
+      },
       altceva: {
         fix: "Scrie cât se plătește, cât de des și cum se oprește.",
       },
@@ -848,7 +851,7 @@ const R_META = {
     src: "Google Ads, „About responsive search ads”: cel puțin 3 titluri și 2 descrieri, cel mult 15 și 4. Cu cât sunt mai multe și mai diferite, cu atât Google are din ce alege. Pragul de 8 titluri și 3 descrieri e al nostru.",
     link: "https://support.google.com/google-ads/answer/7684791?hl=en",
     citit: R_READ,
-    fix: "Mai scrie titluri, fiecare cu altă idee: ce este, la ce folosește, un fapt, prețul, livrarea, ce face omul.",
+    fix: "Fiecare rând nou spune altceva: ce este, la ce folosește, un fapt, prețul, livrarea, ce face omul.",
     why: "Google alege singur ce titluri vede fiecare om. Din trei, nu are ce alege.",
   },
   r49: {
@@ -926,7 +929,7 @@ const R_META = {
     src: "Google Ads, „Editorial”: fără cuvinte cu majuscule („FLOWERS”), semne repetate („flowers!!”), emoji, simboluri în loc de litere, spații lipsă sau în plus („Sale,buy flowers”), cuvinte repetate fără rost, număr de telefon, text tăiat sau „click aici”. „Clickbait ads”: fără „n-o să-ți vină să crezi”. Un cod de reducere, o prescurtare sau o marcă pot rămâne cu majuscule.",
     link: "https://support.google.com/adspolicy/answer/6021546?hl=en",
     citit: R_READ,
-    fix: "Scrie ca într-o propoziție obișnuită. Telefonul îl pui în Google la „elemente de apel”, nu în text.",
+    fix: "Scrie rândul ca pe o propoziție obișnuită, fără repetări și fără semne puse ca să atragă atenția.",
     why: "Google respinge rândul, iar reclama poate sta pe loc până îl schimbi.",
   },
   r56: {
@@ -1718,34 +1721,37 @@ function checkAd(o, look) {
       /\b(?:e|este|ramane) (?:al|a) (?:tau|ta)\b|\b(?:il|o|le) (?:iei|duci) acasa|(?<!\b(?:din|pe|cu|prin|la) )\b(?:telefon|televizor|laptop|tableta|frigider|aragaz|masina|motocicleta|trotineta|bicicleta|canapea|mobil[ae]\b|saltea|aspirator|centrala|boiler)/.test(
         about,
       ),
+    /* legea cere exemplul întreg la orice reclamă la un credit, și când nu scrie nicio cifră */
     lent =
       /(?<!\bcard(?:ul|uri)? de )\bcredit(?:ul)?\b|\bcredite (?:ipotecare|de nevoi|rapide|online|auto|bancare)\b|\bdobanda\b|\brate (?:fara|egale|lunare|fixe)\b|(?<!nu )\brata (?:lunara|fixa|ta|la (?:credit|banca))\b/.test(
         fold,
       ),
-    /* legea cere cifrele întregi doar când scrie o cifră despre cât costă creditul */
-    costed =
-      /\bdae\b|\d ?%[^.\n]{0,20}\bdobanda\b|\bdobanda\b[^.\n]{0,24}\d|\brate(?: [a-z]+){1,3} \d/.test(
-        fold,
-      ),
+    offered = any && lent && A_LEND.test(fold),
     rate = any
-      ? A_RATE.test(fold) || (costed && A_LEND.test(fold))
-      : /* „rată de promovare 95%” nu se plătește: lângă o rată de plătit stă o sumă */
+      ? A_RATE.test(fold) ||
+        (offered && /\bdae\b|\d ?%[^.\n]{0,20}\bdobanda\b|\bdobanda\b[^.\n]{0,24}\d/.test(fold))
+      : lent ||
+        /* „rată de promovare 95%” nu se plătește: lângă o rată de plătit stă o sumă */
         /\b\d{1,2} (?:de )?rate\b|(?<!nu )\brata\b[^.\n]{0,30}?\d[\d.,]* ?(?:de )?(?:lei|ron|euro|eur\b|€)|\d (?:de )?(?:lei|ron|euro|eur|€)[^.\n\d]{0,12}\brata\b|platesti in \d|\bavans(?:ul)?\b[^.\n]{0,40}\b(?:rat[ae]|pe luna)\b/.test(
           fold,
         ) ||
-        (lent && (costed || monthly)) ||
         (monthly && !service && (goods || (!renews && /\b\d{1,2} (?:de )?luni\b/.test(fold))));
   /* „3 rate fără dobândă” nu ascunde niciun cost; o sumă pe lună, da, până nu scrie câte sunt și cât fac toate */
-  const costless =
-    /\b(?:rate|plat[a-z]*|credit)\b[^.\n]{0,24}\bfara (?:nicio )?dobanda|\b(?:0 ?%|zero) dobanda|\bdobanda (?:0|zero)\b/.test(
-      fold,
-    ) &&
-    !monthly &&
-    !A_PARTS.test(fold) &&
-    !/\brat[ae](?: lunar[ae])? (?:de |de la |e |a cate )?\d/.test(fold);
-  const warned = /\bcosta bani\b/.test(fold),
-    warn = "„Atenție! Banii împrumutați costă bani”";
-  if (!rate && (any || !lent)) na("r25", "nu apar rate");
+  const free =
+      /\bfara (?:nicio )?dobanda|\b(?:0 ?%|zero) dobanda|\bdobanda (?:de )?(?:0|zero)\b/.test(fold),
+    costless =
+      free &&
+      !monthly &&
+      !A_PARTS.test(fold) &&
+      !/\brat[ae](?: lunar[ae])? (?:de |de la |e |a cate )?\d/.test(fold);
+  if (!rate && offered)
+    rule(
+      "r25",
+      false,
+      "dacă e o reclamă la un credit, legea cere exemplul întreg: dobânda și DAE, pe cât timp și cât plătește omul în total",
+      { stop: false, fix: "" },
+    );
+  else if (!rate) na("r25", "nu apar rate");
   else if (costless)
     rule(
       "r25",
@@ -1753,35 +1759,47 @@ function checkAd(o, look) {
       money.length
         ? "ratele n-au dobândă, iar prețul întreg e scris"
         : "scrie lângă rate și prețul întreg",
-      { stop: false },
-    );
-  else if (!rate)
-    rule(
-      "r25",
-      warned,
-      warned
-        ? "avertismentul despre banii împrumutați e scris"
-        : `la credite și la rate, directiva europeană cere în text și propoziția ${warn}, ori una la fel`,
-      { stop: false },
+      { stop: false, fix: "" },
     );
   else {
     /* „300 de lei, în 3 rate de câte 100” între vecini: socoteala iese, deci nu se ascunde nicio dobândă */
     const even = any && A_PARTS.exec(fold),
       fair = !!even && money.some((v) => Math.abs(v - even[1] * moneyNum(even[2])) < 1);
-    const n = /\b(\d{1,2})\s*(?:de\s+)?(?:rate|luni|plati)/.test(fold),
+    /* „pe 25 de ani” e durata unui credit; „2 ani garanție” nu */
+    const n =
+        /\b\d{1,3}\s*(?:de\s+)?(?:rate|luni|plati)/.test(fold) ||
+        (/\bcredit/.test(fold) &&
+          /(?<!garantie (?:de )?)\b\d{1,2} (?:de )?ani\b(?! (?:de )?(?:garantie|experienta))/.test(
+            fold,
+          )),
       sum =
         /(total|in total|pret(?:ul)? (?:intreg|total)|suma totala)/.test(fold) || money.length > 1,
-      cost = fair || /(dobanda|dae|comision|cost(?:ul)? credit)/.test(fold);
+      /* la un credit cu dobândă, dobânda singură nu spune tot: DAE are și comisioanele */
+      paid = lent && !free,
+      cost =
+        fair ||
+        (paid ? /\bdae\b/.test(fold) : /(dobanda|dae|comision|cost(?:ul)? credit)/.test(fold));
     const lack = [
-      n ? "" : "numărul de rate",
-      sum ? "" : "suma întreagă",
-      cost ? "" : "dobânda sau costul creditului",
-    ].filter(Boolean);
+        n ? "" : "numărul de rate",
+        sum ? "" : "suma întreagă",
+        cost
+          ? ""
+          : paid
+            ? `${/\bdobanda\b/.test(fold) ? "" : "dobânda și "}DAE (cât costă creditul pe an, cu tot cu comisioane)`
+            : "dobânda sau costul creditului",
+      ].filter(Boolean),
+      near = /\brat[ae]\b/.test(fold)
+        ? "rată"
+        : /\bcredit/.test(fold)
+          ? "credit"
+          : monthly
+            ? "suma pe lună"
+            : "dobândă";
     rule(
       "r25",
       !lack.length,
       lack.length
-        ? `scrie lângă ${/\brat[ae]\b/.test(fold) ? "rată" : monthly ? "suma pe lună" : lent ? "dobândă" : "rată"}: ${lack.join(", ")}${lent && !warned && (!any || A_LEND.test(fold)) ? `. Mai adaugă ${warn}` : ""}`
+        ? `scrie ${G ? "într-o descriere" : `lângă ${near}`}: ${lack.join(", ")}`
         : "rata, numărul de rate, suma și costul sunt scrise",
     );
   }

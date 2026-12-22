@@ -7,6 +7,7 @@ import { fromPage } from "../construieste.mjs";
 
 const names = [
   "checkAd",
+  "adFix",
   "adRules",
   "adInput",
   "adQuoted",
@@ -1231,7 +1232,7 @@ describe("Google: ce e scris strâmb se vede fără Claude", () => {
       `+4 ${a} ${b}${c}`,
       `*${"85"}${"85"}`,
     ])
-      assert.match(g55(`Sună: ${phone}`).detail, /telefon în text/, phone);
+      assert.match(g55(`Sună: ${phone}`).detail, /telefon în text.*„elemente de apel”/, phone);
     for (const title of [
       "Mărimi: 36, 37, 38, 39, 40",
       "Între 10 și 24 decembrie",
@@ -1284,21 +1285,31 @@ describe("Google: ce se vinde, cât costă și ce scrie pe pagină", () => {
       assert.ok(same(text, page).ok, `${text}: ${same(text, page).detail}`);
     assert.ok(!same("Rucsac la 99 lei", "rucsac 119 lei").ok);
   });
-  it("ratele fără dobândă trec; un avans nu e un credit; la un credit se cer cifrele", () => {
+  it("ratele fără dobândă trec; un avans nu e un credit; un credit arată exemplul întreg", () => {
     const sofa = "Canapea extensibilă\nCanapeaua costă 2.400 de lei.\n";
     assert.equal(at("r25", `${sofa}3 rate fără dobândă`), "bine");
     assert.equal(at("r25", "Plată în 3 rate fără dobândă"), "sfat");
     assert.equal(at("r25", "Fotograf: 4.500 de lei\nAvans de 500 de lei"), "nu");
     assert.equal(at("r25", "Rată de 99 lei pe lună"), "oprește");
-    // Fără cifre despre cost, directiva cere o singură propoziție, nu numărul de rate.
-    const loan = "Credit ipotecar în Cluj\nComparăm 8 bănci";
-    assert.match(rule(GOOGLE, "r25", { text: loan }).detail, /Banii împrumutați costă bani/);
-    assert.equal(at("r25", loan), "sfat");
-    assert.equal(at("r25", `${loan}\nAtenție! Banii împrumutați costă bani.`), "bine");
-    // Cuvântul singur nu e o sumă de plătit.
-    assert.equal(at("r25", "Afli ce rată ai putea avea\nCredit ipotecar în Cluj"), "sfat");
+    // Un cuvânt care seamănă nu e o sumă de plătit.
     assert.equal(at("r25", "Meditații BAC\nRată de promovare 95%"), "nu");
-    // La fel la o ofertă scrisă și la un mesaj între prieteni.
+    // OUG 50/2010, art. 8: „orice formă de publicitate” la un credit, deci și fără nicio cifră.
+    const loan = "Credit de nevoi personale\nBanii ajung în două zile";
+    assert.equal(at("r25", loan), "oprește");
+    assert.match(rule(GOOGLE, "r25", { text: loan }).detail, /într-o descriere: .*dobânda și DAE/);
+    const whole = (cost) =>
+      at("r25", `${loan}\nExemplu: 10.000 lei, 36 de rate de 330 lei, ${cost}, total 11.880 lei.`);
+    assert.equal(whole("dobândă 11%"), "oprește");
+    assert.equal(whole("dobândă 11%, DAE 12,1%"), "bine");
+    // „Pe 25 de ani” e durata creditului, iar „2 ani garanție” nu.
+    const cost = "Credit auto\nDobândă 6,5%, DAE 7,1%, total 506.000 lei";
+    assert.equal(at("r25", `${cost}, pe 25 de ani`), "bine");
+    assert.match(
+      rule(GOOGLE, "r25", { text: `${cost}, 2 ani garanție` }).detail,
+      /numărul de rate/,
+    );
+  });
+  it("creditul într-un mesaj: o ofertă oprește, o poveste nu", () => {
     const any = (text) => says(ANY, "r25", text);
     assert.equal(any("Total: 3.600 de lei. Plata: avans de 1.000 de lei, restul la final."), "nu");
     assert.equal(
@@ -1308,6 +1319,8 @@ describe("Google: ce se vinde, cât costă și ce scrie pe pagină", () => {
     assert.equal(any("Rata la casă e de 1.900 de lei pe lună, nu mergem la mare."), "nu");
     assert.equal(any("Refinanțează-ți creditul: dobândă de 6,9% pe an."), "oprește");
     assert.equal(any("Frigider nou, rată de la 99 de lei."), "oprește");
+    // Fără cifre nu se știe dacă e o reclamă; atunci spune ce cere legea, fără să oprească.
+    assert.equal(any("Credit doar cu buletinul! Aplică acum pe site."), "sfat");
   });
   it("la un abonament, felul în care oprești poate sta pe pagină, nu în 30 de semne", () => {
     const gym = "Abonament 150 lei pe lună\nSală de sport în Militari";
@@ -1523,6 +1536,15 @@ describe("ce numără pagina și ce spune Claude, puse cap la cap", () => {
     const r = r27(make(EARN, { confirm: { dovezi: true } }));
     assert.ok(r.ok);
     assert.match(r.detail, /ai confirmat că ai dovada/);
+  });
+  it("reparația vine cu ce s-a găsit, nu cu restul regulii", () => {
+    const of = (id, text) =>
+      P.adRules(make(text, { kind: GOOGLE, platforms: ["google"] })).find((r) => r.id === id);
+    // La ratele fără dobândă lipsește doar prețul întreg, iar constatarea o spune deja.
+    assert.equal(P.adFix(of("r25", "Plată în 3 rate fără dobândă"), GOOGLE), "");
+    // Când lipsește doar o descriere, sfatul nu vorbește de titluri; telefonul își primește locul lângă el.
+    assert.doesNotMatch(P.adFix(of("r48", "Rucsac"), GOOGLE), /titlu/);
+    assert.doesNotMatch(R_META.r55.fix, /[Tt]elefon/);
   });
   it("lui Claude nu i se spune că un discurs n-are prețul confirmat", () => {
     const ask = (text) => {

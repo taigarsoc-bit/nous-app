@@ -124,6 +124,7 @@ function adRules(doc) {
       id,
       ok: r.ok,
       detail: cut(r.detail, 420),
+      ...(r.fix !== undefined && r.fix !== rMeta(id, doc.kind).fix ? { fix: r.fix } : {}),
       ...(r.na ? { na: true } : {}),
       ...(un ? { un: true } : {}),
       ...(asks ? { asks } : {}),
