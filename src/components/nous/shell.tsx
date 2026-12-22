@@ -1,7 +1,7 @@
 import { useNavigate } from "@tanstack/react-router";
 import { Atlas } from "@/components/nous/atlas";
 import { Caiet } from "@/components/nous/caiet";
-import { Creier } from "@/components/nous/creier";
+import { Harta } from "@/components/nous/harta";
 import { Dossier } from "@/components/nous/dossier";
 import { Labs } from "@/components/nous/labs";
 import { Strategii } from "@/components/nous/strategii";
@@ -14,7 +14,7 @@ import { Jump } from "@/components/nous/ui";
 import { useEffect, useState } from "react";
 
 const labels: Record<ViewId, string> = {
-  creier: "Creier",
+  creier: "Harta",
   atlas: "Atlas",
   lab: "Lab",
   strategii: "Strategie",
@@ -44,15 +44,15 @@ export function Shell({ search }: { search: NousSearch }) {
     });
   };
 
-  const chat = !search.id && !search.trail && search.view === "creier";
-
   return (
     <div className="flex h-dvh flex-col overflow-hidden bg-bg">
       <div className="mx-auto grid min-h-0 w-full max-w-6xl flex-1 gap-6 px-4 pt-4 pb-20 md:grid-cols-[180px_1fr] md:px-6 md:pb-4">
         <aside className="hidden md:block md:min-h-0 md:overflow-y-auto">
-          <p className="font-display text-2xl">NOUS</p>
-          <p className="mt-1 text-xs text-accent">Agent activ</p>
+          <p className="font-display text-2xl">Nous</p>
           <nav className="mt-6 flex flex-col gap-1">
+            <a href="./" className="flex min-h-11 items-center rounded-sm px-2 text-sm text-accent">
+              Prima pagină
+            </a>
             {views.map((view) => (
               <a
                 key={view}
@@ -66,7 +66,7 @@ export function Shell({ search }: { search: NousSearch }) {
             ))}
           </nav>
         </aside>
-        <main className={chat ? "flex min-h-0 flex-col overflow-hidden" : "min-h-0 overflow-y-auto pb-4"}>
+        <main className="min-h-0 overflow-y-auto pb-4">
           <Chronometer />
           {search.id ? (
             <Dossier id={search.id} go={go} back={search.view} trail={search.trail} lab={search.lab} nod={search.nod} />
@@ -83,11 +83,14 @@ export function Shell({ search }: { search: NousSearch }) {
           ) : search.trail ? (
             <Traseu id={search.trail} />
           ) : (
-            <Creier initialQ={search.q} initialText={search.t} initialMessage={search.m} nodeId={search.nod} />
+            <Harta nodeId={search.nod} />
           )}
         </main>
       </div>
-      <nav className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-line bg-bg pb-[env(safe-area-inset-bottom)] md:hidden">
+      <nav className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-6 border-t border-line bg-bg pb-[env(safe-area-inset-bottom)] md:hidden">
+        <a href="./" className="flex min-h-14 items-center justify-center text-xs text-accent">
+          Nous
+        </a>
         {views.map((view) => (
           <Jump
             key={view}
