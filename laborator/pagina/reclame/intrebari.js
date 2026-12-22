@@ -357,7 +357,7 @@ Dacă nu e nimic de reparat, {"advice":[]}. Nu inventa sfaturi ca să ajungi la 
 /* „Scrie-mi, îți dau numărul și mă suni” sunt trei pași; numărul lipsă se cere autorului, la „lipsesc”. */
 const R_STRAIGHT =
   "Dacă autorul vrea să fie sunat sau vizitat și n-a scris numărul ori adresa, ceri pasul simplu („Sună-mă și vino s-o vezi”), fără să-l pui pe om să le ceară el";
-const R_ACT = `un singur pas, cel mai ușor, cel mult 12 cuvinte: ce face omul acum ca să ajungă la autor (vine, sună, scrie, comandă) și unde. Îl ceri firesc, cum ai ruga un vecin, nu ca pe o parolă. ${R_STRAIGHT}`;
+const R_ACT = `un singur pas, cel mai ușor, cel mult 12 cuvinte: ce face omul acum ca să ajungă la autor (vine, sună, scrie, comandă) și unde. Îl ceri firesc, cum ai ruga un vecin, nu ca pe o parolă, și nu-l pui să întrebe ceva ce textul a spus deja. ${R_STRAIGHT}`;
 const R_PAID = "prețul și livrarea, dacă le ai, vin după ce a văzut de ce l-ar vrea";
 const R_NEW = {
   "reclama-imagine": [
@@ -372,7 +372,7 @@ const R_NEW = {
   ],
   "reclama-video": [
     "ce scrie pe ecran în primele 3 secunde, cel mult 7 cuvinte",
-    "scenariul, câte un rând pentru fiecare cadru, de forma „[se vede: …] ce se spune”. Prima vorbă spusă e lovitura, proba se vede în cadru, iar produsul apare în prima jumătate; cel mult 75 de cuvinte rostite sau cât are scenariul de acum, dacă e mai lung",
+    "scenariul, 3–6 cadre, câte un rând pentru fiecare, de forma „[se vede: …] ce se spune”; ce se înșiră (piese, pași) încape într-un singur cadru. Prima vorbă spusă e lovitura, proba se vede în cadru, iar produsul și prețul, dacă îl ai, apar în prima jumătate, prețul măcar scris pe ecran: cine îl vrea nu așteaptă finalul ca să afle cât e; cel mult 55 de cuvinte rostite sau cât are scenariul de acum, dacă e mai lung",
     "ce se spune și ce scrie pe ecran la final: un singur pas, cel mai ușor",
   ],
   postare: [
@@ -399,7 +399,7 @@ const R_NEW = {
 /* imaginea fără cuvinte: ce se vede nu se mai povestește */
 const R_NEW_MUTE = [
   "cel mult 10 cuvinte, cum i-ai răspunde cuiva care te întreabă ce e în poză: ce e, pe nume, din ce e și cine îl face („Fac căni din lut roșu, toate la roată”). Imaginea l-a oprit deja: aici nu mai e nicio scenă, nicio întrebare, nicio glumă și nicio vorbă întoarsă",
-  "cel mult trei rânduri scurte sub titlu, numai fapte spuse de autor, și niciunul care să repete titlul: ce n-a încăput în el, cât costă, cu tot ce se adaugă, și de unde se ia sau cum ajunge („40 de lei cana, o iei din atelier”)",
+  "cel mult trei rânduri scurte sub titlu, numai fapte spuse de autor, și niciunul care să repete titlul: ce n-a încăput în el, cât costă, cu tot ce se adaugă, și de unde se ia sau cum ajunge („40 de lei cana, o iei din atelier”). Niciun rând nu întreabă și nu vorbește despre cel care citește: toate sunt despre lucru",
   R_ACT,
 ];
 /* La o pagină, omul hotărăște după primul ecran: pe el se bat variantele. Restul se scrie o singură dată, la varianta finală. */

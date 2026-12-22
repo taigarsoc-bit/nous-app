@@ -102,7 +102,7 @@ sunt de la clienți adevărați”).
    - **trei variante** care pornesc din locuri diferite ale minții: o scenă din viața omului, o întrebare la care nu știe
      răspunsul, munca din spate, o probă pe care o face singur. Scena e adevărată pentru cei mai mulți dintre oamenii pentru
      care e făcut materialul și nu-i ceartă; la un anunț pe care omul îl caută singur (o mașină, o chirie) nu e scenă, ci
-     faptul pe care ceilalți îl ascund. Loviturile vin din `src/lib/nous/data/arsenal.json`, iar regulile scrisului, din
+     faptul pe care ceilalți îl ascund, iar lângă o imagine fără niciun cuvânt sunt doar fapte: imaginea l-a oprit deja. Loviturile vin din `src/lib/nous/data/arsenal.json`, iar regulile scrisului, din
      `pagina/comun/arsenal.js`. Pagina respinge orice variantă care aduce cifre, clienți, grabă,
      stoc, garanții sau promisiuni de sănătate pe care autorul nu le-a scris. O socoteală din numerele lui rămâne, dacă o
      poate face și cititorul: „8 lecții, 480 de lei, adică 60 de lei lecția”;
@@ -113,7 +113,8 @@ sunt de la clienți adevărați”).
      slab. Un adevăr neplăcut spus pe față rămâne: de la el e crezut restul. Dacă a câștigat a autorului, rămâne ea: se
      repară doar ce e de reparat, iar dacă modelul o rescrie degeaba, pagina o pune la loc exact cum era. Faptele pe care
      le-a întrebat omul și autorul nu le-a spus nu intră în text, ci la „Și mai tare, dacă e adevărat”;
-   - **a doua citire:** alt Claude caută ce spun variantele în plus, iar omul hotărăște dacă e adevărat.
+   - **a doua citire:** alt Claude caută ce spun variantele în plus, iar omul hotărăște dacă e adevărat. Tot el arată
+     greșelile de limbă; pagina îndreaptă rândul singură, dar numai dacă rămân aceleași cifre și aproape aceleași cuvinte.
 6. Simulează 100 de cumpărători: sunt personaje inventate, n-au fost comparate niciodată cu oameni reali și nu intră în
    nicio hotărâre.
 7. Socotește câți oameni trebuie să vadă două variante ca să se vadă o diferență. După ce rulează, din cifre iese un verdict

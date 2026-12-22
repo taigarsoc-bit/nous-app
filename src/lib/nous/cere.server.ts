@@ -9,8 +9,8 @@ type Mesaj = { role: "user" | "assistant"; content: string };
 type Cerere = { messages: Mesaj[]; images: string[]; tier: Treapta };
 type Cod = "invalid_request" | "prompt_too_large" | "rate_limited" | "unavailable" | "not_granted";
 
-// O reclamă trecută prin tot filtrul înseamnă vreo 13 întrebări și 45.000 de tokeni trimiși; o întrebare din chat, două. La
-// prețul citit pe docs.grok.com la 22 decembrie 2026 (2 dolari milionul trimis, 6 cel primit), o reclamă costă cam 30 de cenți.
+// O reclamă trecută prin tot filtrul înseamnă vreo 14 întrebări și 70.000 de tokeni trimiși; o întrebare din chat, două. La
+// prețul citit pe docs.grok.com la 22 decembrie 2026 (2 dolari milionul trimis, 6 cel primit), o reclamă costă cam 35 de cenți.
 export const LIMITE = {
   text: 120_000,
   poze: 4,

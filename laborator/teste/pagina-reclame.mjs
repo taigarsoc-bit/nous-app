@@ -164,7 +164,10 @@ export function adCases({ check, open, idle, done, again, failed, analyse, clip 
     assert.match(seen, /Și mai tare, dacă e adevărat\s+ce mărime de laptop încape/i);
     assert.match(seen, /Ce era de reparat neapărat la a ta nu mai e aici: /);
     // Legea vine din arsenal, cu legătura spre ea; o lovitură inventată de model n-are lege.
-    assert.ok((await tab.locator('#sec-rewrite .adv a[href^="#lege-"]').count()) > 0);
+    // Legea stă doar sub clipa în care lucrează lovitura ei: ambele lovituri din proba asta opresc, niciuna nu face să vrea.
+    const moment = (name) => tab.locator("#sec-rewrite .adv", { hasText: name });
+    assert.equal(await moment("Se vede pe drum").locator('a[href^="#lege-"]').count(), 1);
+    assert.equal(await moment("Vede unde stă laptopul").locator('a[href^="#lege-"]').count(), 0);
     assert.doesNotMatch(seen, /inventata/);
 
     // O variantă cu clienți inventați nu se dă ca bună; una cu un efect nescris de autor întreabă dacă e adevărat.

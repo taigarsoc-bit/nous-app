@@ -242,6 +242,9 @@ function adChoice(doc, R, live) {
       : `Am făcut-o din varianta pe care a ales-o${how} un om închipuit de AI. ${blind}${stop}`
   }</p>`;
 }
+/* Legea se arată doar dacă lovitura numită lucrează chiar în clipa aceea: altfel, sub „vede că prețul a stat pe loc” ar sta
+   una despre lucrul făcut de mână, iar omul n-ar pricepe ce caută acolo. */
+const adMomLaw = (x) => (arsById.get(x.hit)?.moment === x.m ? hitLaw(x.hit) : null);
 /* cine e omul, apoi moment cu moment: ce pățește cu varianta de acum, ce pățește cu cea nouă și legea din spate, cu cât de
    sigură e */
 function adCapHtml(R, title, now = "Acum") {
@@ -249,7 +252,7 @@ function adCapHtml(R, title, now = "Acum") {
   if (!rows.length) return "";
   return `<h4>${title}</h4>${txtOf(R.om) ? `<p class="small">${esc(adDot(R.om))}</p>` : ""}${rows
     .map((x, i) => {
-      const e = hitLaw(x.hit),
+      const e = adMomLaw(x),
         /* două schimbări în aceeași clipă stau sub același nume */
         same = rows[i - 1]?.m === x.m;
       return `<div class="adv">${same ? "" : `<b>${esc(upFirst(ARS_MOM[x.m].toLowerCase()))}</b>`}${x.old ? `<div class="small">${now}: ${esc(x.old)}</div>` : ""}<div>${x.old ? "Cu cea nouă: " : ""}${esc(x.now)}</div>${e ? `<div class="small">Legea: <a href="#lege-${esc(e.id)}">${esc(e.title)}</a> <span class="${stOf(e)[1]}">${esc(stOf(e)[0])}</span></div>` : ""}</div>`;

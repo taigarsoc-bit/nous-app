@@ -812,6 +812,26 @@ describe("mesajul cu oferte: cine scrie, cui și cum se oprește", () => {
     assert.ok(sms("De luni deschidem la 10 în loc de 9. Prânzul e tot 28 de lei.").na);
     assert.ok(sms("Am greșit: abonamentul e 45 de lei în loc de 54. Ne cerem scuze.").na);
   });
+  it("o scumpire anunțată clienților nu e o ofertă, oricum ar fi spusă", () => {
+    const told = (text) => rule("r68", [ANY, "mesaj către clienții mei vechi", text]);
+    for (const text of [
+      "Sunt nevoită să măresc prețul de la 35 lei/oră la 42 lei/oră. Scrieți-mi dacă doriți în continuare.",
+      "Prețul n-a mai crescut din 2023. De la 1 februarie, 42 de lei pe oră în loc de 35. Rămânem?",
+      "Din martie, abonamentul se majorează la 90 de lei. Vă aștept în sală.",
+      "Din martie, abonamentul urcă de la 80 la 90 de lei. Comandați ca până acum.",
+      "De la 1 mai scumpesc tunsul: 60 de lei în loc de 50. Programați-vă ca până acum.",
+    ])
+      assert.ok(told(text).na, text);
+    /* o reducere spusă la fel rămâne o ofertă */
+    for (const text of [
+      "De la 1 mai, tunsul e 50 de lei în loc de 60. Programați-vă.",
+      "Prețul scade de la 42 la 35 de lei. Comandați acum.",
+      "Bluze noi, de la 59 la 120 de lei. Comandați de pe site.",
+      "Pantofi noi, mărimi de la 36 la 44, 189 de lei. Comandați de pe site.",
+      "Programul se schimbă de la 10 la 18. Rochiile sunt 89 de lei, comandați.",
+    ])
+      assert.equal(told(text).asks, "iesire", text);
+  });
   it("un răspuns dat unui singur om sau un mesaj între vecini nu e o listă", () => {
     for (const row of [
       [ANY, "răspuns pentru o clientă care a întrebat de preț", "Rochia verde e 189 lei."],

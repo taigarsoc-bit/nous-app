@@ -125,7 +125,21 @@ const M_ONE =
 /* „De luni crește prețul la pâine” anunță, iar „am greșit prețul, e 420” se îndreaptă: niciunul nu vinde. Un preț singur ajunge
    doar lângă o chemare: „vezi pe site”, „comandă”. */
 const M_NOTICE =
-  /\b(?:am gresit|greseala|(?:imi cer|ne cerem) scuze)|\bpret[a-z]*\b[^.!?\n]{0,30}\b(?:creste|cresc|se schimba|se modifica)\b|\b(?:creste|crestem|cresc|scumpim|scumpesc|schimbam|modificam)\b[^.!?\n]{0,30}\bpret/;
+  /\b(?:am gresit|greseala|(?:imi cer|ne cerem) scuze)|\bscump(?:im|esc|it|este)\b|\bpret[a-z]*\b[^.!?\n]{0,30}\b(?:cre(?:ste|sc|scut)|se (?:schimba|modifica|mareste|majoreaza))\b|\b(?:cre(?:ste|stem|sc)|mar(?:esc|im|it)|major(?:ez|am|at)|schimbam|modificam)\b[^.!?\n]{0,30}\bpret/;
+/* „42 de lei în loc de 35” și „cresc de la 35 la 42” spun o scumpire; invers e o reducere, iar „bluze de la 59 la 120” sunt
+   doar prețurile. */
+const mDearer = (T) => {
+  const f = T.fold.replace(/(\d)[.](?=\d{3})/g, "$1"),
+    up = (re, now, was) => [...f.matchAll(re)].some((m) => +m[now] > +m[was]);
+  return (
+    up(/(\d+)[^.!?\n]{0,25} in loc de (\d+)/g, 1, 2) ||
+    up(
+      /\b(?:cre(?:ste|sc|stem)|mar(?:esc|im|it|este)|urc[a-z]*|major[a-z]*|ajust[a-z]*|schimb[a-z]*|modific[a-z]*|actualiz[a-z]*)\b[^.!?\n]{0,60}\bde la (\d+)[^.!?\n]{0,15} la (\d+) ?(?:de )?(?:lei|ron|euro|€)/g,
+      2,
+      1,
+    )
+  );
+};
 const M_CALLS =
   /\b(?:comand|comenzi|cumpar|rezerv|programeaz|inscrie|profit|vezi|intra(?:ti)?\b|vino|veniti|suna|site|magazin|stoc|disponibil|colecti|noutat)/;
 const M_SENDS = /\bnewsletter|\bcampanie|\bofert|\bpromo/;
@@ -136,6 +150,7 @@ const M_CUT =
   /\b(?:reducer|discount|promoti)|\d ?%|\d ?(?:de )?(?:lei|ron|euro|€)[^.!?\n]{0,15} in loc de \d|\bin loc de \d[\d.,]* ?(?:de )?(?:lei|ron|euro|€)/;
 const mOffers = (T, what) =>
   !M_NOTICE.test(T.fold) &&
+  !mDearer(T) &&
   (!M_THEIRS.test(T.fold) || M_CUT.test(T.fold)) &&
   (A_SALE.test(T.fold) ||
     M_SALE.test(T.fold) ||
