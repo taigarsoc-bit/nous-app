@@ -152,12 +152,21 @@ describe("întrebarea pentru cele trei variante", () => {
   it("o poveste, o glumă și o știre au regulile lor", () => {
     const say = (kind) => P.variantsPrompt(clip(TEXT, { kind }));
     assert.match(say("poveste"), /omul trage singur concluzia[^\n]*nu cu o morală/);
-    assert.match(say("opinie"), /omul trage singur concluzia/);
+    assert.match(say("opinie"), /omul o primește dacă o vede trăită[^\n]*nu cu o morală/);
     assert.match(say("umor"), /poanta stă la sfârșit/);
     assert.match(say("stire"), /ce s-a schimbat, unde și până când/);
     assert.doesNotMatch(say("educativ"), /concluzia|poanta stă|E o știre/);
     // Un exemplu întreg, potrivit felului: la o poveste, unul fără nimic de vândut.
     assert.match(say("poveste"), /CUM SUNĂ[^\n]*\n„Tata n-a zis/);
+    // O poveste nu pornește dintr-o întrebare de ghicit; o părere pornește și din gândul celui care crede altfel.
+    assert.match(
+      say("poveste"),
+      /DIFERITE\n1\.[^\n]*\n2\. Din ce a rămas[^\n]*\n3\. De la primul lucru/,
+    );
+    assert.match(
+      say("opinie"),
+      /DIFERITE\n1\.[^\n]*\n2\.[^\n]*\n3\. Din gândul celui care crede altfel/,
+    );
     assert.match(say("altul"), /CUM SUNĂ[^\n]*\n„Aprinzi focul/);
   });
   it("textul autorului e de rescris, nu de ascultat", () => {
@@ -189,6 +198,46 @@ describe("ce aduce o variantă în plus", () => {
       assert.deepEqual(P.clipBrought(doc, text), [], text);
     // O cifră pusă în gândul lui tot nouă e.
     assert.match(P.clipBrought(doc, "Îți zici: „Costă 700 de lei, las așa.”").join(), /700/);
+  });
+  it("nu aruncă o variantă bună pentru o vorbă care era deja la autor", () => {
+    const story = clip(
+      "Fetița făcea cu mâna în ceață. I-am zis că mama ei nu o mai vede. Apa se împărțea la fel, și casei celui mai sărac din sat.",
+      { kind: "poveste" },
+    ).doc;
+    for (const text of [
+      "I-am zis: „Mama ta nu te mai vede de aici.”",
+      "Îi zic: „Mama ta nu te mai vede de aici.”",
+      "Și popa, și cel mai sărac din sat luau la fel.",
+      "Câinele flămând slăbește repede în ger.",
+    ])
+      assert.deepEqual(P.clipBrought(story, text), [], text);
+    for (const [text, why] of [
+      ["Ea mi-a zis: „Tu ești cel mai bun șofer din lume.”", /clienți sau păreri[^;]*; o laudă/],
+      ["E cel mai frumos sat din țară.", /laudă[^;]*cel mai frumos/],
+      ["Bei un ceai și slăbești până la vară.", /promisiune de sănătate: „slăbești”/],
+    ])
+      assert.match(P.clipBrought(story, text).join("; "), why, text);
+  });
+  it("o replică făcută din vorbele autorului e a lui; una inventată, nu", () => {
+    const school = clip("Unii părinți îmi spun că dau prea puține teme pentru acasă.").doc;
+    for (const text of [
+      "„Dați prea puține teme pentru acasă, doamnă”, îmi spun unii părinți.",
+      "„Mai puține teme pe seară? Hai, lasă, nu se poate.” Te cred.",
+    ])
+      assert.deepEqual(P.clipBrought(school, text), [], text);
+    for (const text of [
+      "„M-a ajutat enorm și îi mulțumesc din suflet!” zice o mamă.",
+      "O mamă s-a oprit la poartă. „M-a ajutat enorm și îi mulțumesc din suflet!”",
+    ])
+      assert.match(P.clipBrought(school, text).join(), /clienți sau păreri/, text);
+    // În pagină se caută propoziție cu propoziție: doar prima poate fi gândul cu care începe clipul.
+    const alone = "„M-a ajutat enorm și îi mulțumesc din suflet!”";
+    assert.match(P.clipBrought(school, alone, false).join(), /clienți sau păreri/);
+  });
+  it("la o glumă, replicile sunt ale personajelor", () => {
+    const line = "Clientul: „E urgent, îmi trebuie până diseară, pe toate!”";
+    assert.deepEqual(P.clipBrought(clip(TEXT, { kind: "umor" }).doc, line), []);
+    assert.match(P.clipBrought(doc, line).join(), /clienți sau păreri/);
   });
 });
 
@@ -398,6 +447,31 @@ describe("ce lipsește se cere din nou, fără restul", () => {
     ]);
     assert.equal(ctx.A.rewrite.items.map((x) => x.s).join(" "), SCENE);
     assert.equal(ctx.rl, "rate_limited");
+  });
+  it("un răspuns scris de două ori: contează ultimul, întreg", async () => {
+    const said = (...answers) => ({
+      code: "invalid_json",
+      text: `Iată:\n${answers.map((x) => JSON.stringify(x)).join("\n\n")}\nGata.`,
+    });
+    const ctx = clip();
+    await run(ctx, {
+      variante: said({ ...three, variante: [variant(SCENE)] }, VARIANTS),
+      omul: picks("Știi dacă"),
+      final: said(NEW),
+    });
+    assert.deepEqual([ctx.A.state.rewrite.s, ctx.A.rewrite.due], ["ok", undefined]);
+    assert.deepEqual([ctx.A.rewrite.omul.n, ctx.A.rewrite.alts.length], [4, 2]);
+  });
+  it("o variantă de filmat tăiată la mijloc nu trece drept întreagă", async () => {
+    const ctx = clip(),
+      cut = JSON.stringify(NEW).replace(/,"schimbat":false.*$/, "");
+    await run(ctx, {
+      variante: VARIANTS,
+      omul: picks("Știi dacă"),
+      final: { code: "invalid_json", text: cut },
+    });
+    assert.equal(ctx.A.rewrite.due, "final");
+    assert.equal(ctx.A.rewrite.items.map((x) => x.s).join(" "), DOUBT);
   });
   it("fără variante nu se pierde ce era înainte", async () => {
     const ctx = clip();

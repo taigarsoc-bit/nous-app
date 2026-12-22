@@ -90,7 +90,7 @@ export function clipCases({ check, open, done, again, failed, analyse, clip }) {
     const seen = await tab.innerText("#sec-rewrite");
     assert.match(
       seen,
-      /L-a ales pe al tău, la mică diferență\. L-am păstrat[^]*L-a oprit: „pădurarul”/,
+      /L-a ales pe al tău, la mică diferență\. L-am păstrat și am schimbat doar rândurile marcate\. L-a oprit: „pădurarul”/,
     );
     // Un singur rând schimbat din două: aici semnul arată unde.
     assert.equal(await tab.locator("#sec-rewrite .newscript mark").count(), 1);

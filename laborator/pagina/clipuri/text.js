@@ -1286,7 +1286,7 @@ ${
 ${G_JUDGE.map((k) => `${k}: ${judgeQ(k, ctx.chk.n)}`).join("\n")}
 ${
   was
-    ? `plus: Scriptul e rescris după textul autorului, de mai jos. Ce spune ca fapt și nu reiese din textul lui: un efect, o cauză, un material, o promisiune, un pas de făcut? Nu socoti alt fel de a spune același lucru, ce face, simte sau gândește cel care privește, întrebările și ce doar se arată la cameră. Pentru fiecare, copiază cuvintele exacte din script, cel mult 12, și spune în cel mult 12 cuvinte ce nu scrie la autor. Cel mult cinci; [] dacă nu e nimic.
+    ? `plus: Scriptul e rescris după textul autorului, de mai jos. Ce spune ca fapt și nu reiese din textul lui: un efect, o cauză, un material, o promisiune, un pas de făcut, o cifră pusă pe alt lucru? Nu socoti alt fel de a spune același lucru, ce face, simte sau gândește cel care privește, întrebările și ce doar se arată la cameră. Pentru fiecare, copiază cuvintele exacte din script, cel mult 12, și spune în cel mult 12 cuvinte ce nu scrie la autor. Cel mult cinci; [] dacă nu e nimic.
 TEXTUL AUTORULUI:
 ${was.map((s) => `- ${s}`).join("\n")}
 `
