@@ -88,19 +88,19 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Goldstein, Cialdini & Griskevicius, J. Consumer Res., 2008",
       n: "exp. 1, N=433; exp. 2, N=1.595",
-      result: "Norma descriptivă 44,1% prosoape refolosite față de 35,1% apelul de mediu. În al doilea experiment, norma din camera aceasta: 49,3%, față de 42,8% la celelalte trei norme descriptive luate împreună. Repetările din alte hoteluri nu au ieșit clar.",
+      result: "Când au citit că majoritatea oaspeților refolosesc prosopul: 44,1%, față de 35,1% la apelul pentru mediu. În al doilea experiment, mesajul despre camera aceasta: 49,3%, față de 42,8% la celelalte trei mesaje despre ce fac alții. Repetările din alte hoteluri nu au ieșit clar.",
       status: "contestat",
     },
     {
       cite: "Cai, Chen & Fang, American Economic Review, 2009",
-      n: "13.302 note de plată, nouă localuri din Beijing",
-      result: "Test cu tragere la sorți pe mese. Lista celor mai cerute cinci feluri, făcută după comenzile din săptămâna dinainte, le-a crescut comenzile cu 13–20%. Aceleași feluri numite doar ca exemple nu s-au cerut sigur mai mult. Am citit rezumatul și fișa datelor.",
+      n: "13.302 note de plată din două săptămâni, nouă localuri din Beijing",
+      result: "Test cu tragere la sorți pe mese. În cinci localuri, lista celor mai cerute cinci feluri, făcută după comenzile din săptămâna dinainte, le-a crescut comenzile cu 13–20%. În celelalte patru, cinci feluri arătate doar ca exemple din meniu nu s-au cerut sigur mai mult. Am citit rezumatul și fișa datelor.",
       status: "ține",
     },
     {
       cite: "Cialdini et al., Social Influence, 2006",
       n: "2.655 de vizitatori; analiza furtului pe 1.140 de bucăți marcate",
-      result: "Mesajul descriptiv negativ, mulți au luat lemn: 7,92% furate. Mesajul injonctiv negativ, te rog nu lua: 1,67%. Injonctivul pozitiv e tipărit 5,33% și, două fraze mai jos, 5,53%. Descriptivul pozitiv: 5,00%. Diferența 7,92 față de 5,00 nu a fost semnificativă, p = 0,166.",
+      result: "La mesajul „mulți au luat lemn” s-au furat 7,92% din bucățile marcate, la „te rog, nu lua”, 1,67%. La mesajul că cei mai mulți au lăsat lemnul, 5,00%, dar diferența față de 7,92 nu e sigură, p = 0,166. La „te rog, lasă lemnul”, articolul scrie o dată 5,33% și o dată 5,53%.",
       status: "ține",
     },
   ],
@@ -139,7 +139,7 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Knoll & Matthes, J. Academy of Marketing Science, 2017",
       n: "46 de studii, 10.357 de oameni",
-      result: "Vedetele nu au schimbat în medie răspunsul la reclamă: d = 0,04, interval de la −0,09 la 0,17. Față de nicio recomandare, părerea despre produs a urcat puțin, d = 0,24, iar intenția de cumpărare deloc, d = 0,01. Un sigiliu de calitate sau un premiu a ieșit mai bine, d = −0,44. Față de un expert, nu s-a văzut ca vedeta să fie mai slabă.",
+      result: "Vedetele nu au schimbat în medie răspunsul la reclamă: d = 0,04, interval de la −0,09 la 0,17. Față de nicio recomandare, părerea despre produs a urcat puțin, d = 0,24, iar intenția de cumpărare deloc, d = 0,01. Un sigiliu de calitate sau un premiu a ieșit mai bine, d = −0,44. Între vedetă și expert nu s-a văzut o diferență sigură.",
       status: "mic",
     },
   ],
@@ -161,7 +161,7 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Barton, Zlatevska & Oppewal, Journal of Retailing, 2022",
       n: "416 rezultate din 131 de studii; 193 despre intenția de cumpărare",
-      result: "Raritatea crește intenția de cumpărare: efect 0,31, interval 0,25–0,37. Producția limitată, 0,39, timpul limitat, 0,34, și cererea mare, 0,28, nu s-au despărțit sigur. Ladeira și colegii, 2023, pe 335 de rezultate, găsesc 0,28 în medie, dar pun cererea mare în față. Numai 24 din cele 416 rezultate sunt pe purtări reale.",
+      result: "Raritatea crește intenția de cumpărare: efect 0,31, interval 0,25–0,37. Numai 24 din cele 416 rezultate sunt pe purtări reale. Producția limitată, 0,39, timpul limitat, 0,34, și cererea mare, 0,28, nu s-au despărțit sigur. Ladeira și colegii, 2023, pe 335 de rezultate, găsesc 0,28 în medie, dar pun cererea mare în față.",
       status: "ține",
     },
     {
@@ -315,6 +315,13 @@ export const researchById: Record<string, Protocol[]> = {
       result: "Opt-in 42%, opt-out 82%, neutru 79%. Între țări, consimțământul explicit stă jos și cel prezumat sus, fără suprapunere, aproape 60 de puncte: Danemarca 4,25%, Austria 99,98%. Comparația între țări nu e un experiment.",
       status: "ține",
     },
+    {
+      cite: "Jachimowicz, Duncan, Weber & Johnson, Behavioural Public Policy, 2019",
+      n: "58 de studii, 73.675 de oameni",
+      result:
+        "Meta-analiză. Varianta pusă din start e aleasă mai des: d = 0,68, interval 0,53–0,83, cam 27 de puncte la alegerile cu da sau nu. Merge mai bine la cumpărături și, poate, mai slab la mediu. Efectul diferă mult: zece studii nu au găsit nimic sigur, iar două au găsit invers.",
+      status: "ține",
+    },
   ],
   streak: [
     {
@@ -360,14 +367,6 @@ export const researchById: Record<string, Protocol[]> = {
       n: "62 de studenți în primul experiment, 15 scoși, 47 analizați; al doilea, 72 la prima sesiune, 42 în analiză",
       result: "Discul cotat al treilea a urcat cu 6,33 după eliminare și cu 0,32 în control. Diferența nu a fost semnificativă, t = 1,38. Fără libertatea de a alege, în al doilea experiment, nota a scăzut cu 5,40.",
       status: "contestat",
-    },
-  ],
-  "transport-narativ": [
-    {
-      cite: "Green & Brock, JPSP, 2000",
-      n: "97 în experimentul 1; apoi 69, 274 și 258",
-      result: "Cine a fost mai transportat a văzut violența mai probabilă: 11,35 față de 10,26. Eticheta „ficțiune” nu a stins efectul. În experimentul 2, cei transportați au găsit mai puține note false în poveste.",
-      status: "ține",
     },
   ],
   "ruta-periferica": [
@@ -555,7 +554,7 @@ export const researchById: Record<string, Protocol[]> = {
       cite: "Efendić et al., Social Psychological and Personality Science, 2022",
       n: "1.552 de oameni, 776 din SUA și 776 din Marea Britanie",
       result:
-        "Repetare anunțată dinainte a studiului 2 din Finucane, pe energie nucleară, gaz și conservanți. Când citeai că riscul e mare, beneficiul părea mai mic, și invers: r = −0,87 și −0,84 între schimbări, față de −0,74 în original. Când beneficiul era spus mic, riscul nu s-a mișcat. Studiul nu spune dacă sentimentul e cauza.",
+        "Repetare anunțată dinainte a studiului 2 din Finucane, pe energie nucleară, gaz și conservanți. Când citeai că riscul e mare, folosul părea mai mic, și invers: r = −0,87 și −0,84 pe cele 12 comparații, nu pe om. În original, −0,74. Când folosul era spus mic, riscul nu s-a mișcat. Studiul nu spune dacă sentimentul e cauza.",
       status: "ține",
     },
   ],
@@ -573,21 +572,21 @@ export const researchById: Record<string, Protocol[]> = {
       cite: "Johnson & Goldstein, Science, 2003",
       n: "161 în experimentul online; registre din țări europene",
       result:
-        "Opt-in, unde implicitul era să nu fii donator: 42%. Opt-out, unde implicitul era să fii donator: 82%. Neutru: 79%. Între țări, consimțământul explicit și cel presupus nu se suprapun, aproape 60 de puncte: Danemarca 4,25%, Austria 99,98%. Un clic schimba alegerea. Implicitul a mutat-o oricum. Măsoară căsuța deja bifată, nu numărul de pași.",
+        "Măsoară căsuța deja bifată, nu numărul de pași. Opt-in, adică trebuie să te înscrii: 42%. Opt-out, adică ești înscris din start: 82%. Nimic pus din start: 79%. Un clic ajungea ca să schimbi. Între țări, cele două feluri nu se suprapun, le despart aproape 60 de puncte: Danemarca 4,25%, Austria 99,98%.",
       status: "ține",
     },
     {
       cite: "Einav, Klopack & Mahoney, American Economic Review, 2025",
       n: "870.358 de abonamente la zece servicii din SUA",
       result:
-        "Când cardul se schimbă, plata trebuie confirmată din nou, iar în luna aceea renunțările cresc brusc la toate cele zece servicii. După modelele autorilor, uitarea sau efortul de a opri cam dublează, în medie, încasările vânzătorului. Datele nu pot despărți uitarea de efort.",
+        "Când cardul se schimbă, plata trebuie de obicei confirmată din nou. În cele două luni din jurul schimbării au plecat, pe lună, de patru ori mai mulți abonați decât în rest, la toate serviciile. După modelele autorilor, uitarea sau efortul de a opri cam dublează, în medie, încasările vânzătorului. Datele nu pot despărți uitarea de efort.",
       status: "ține",
     },
     {
       cite: "Huang, Mojumder, Sun, Lv & Golden, Information Systems Research, 2021",
       n: "75.914 vizitatori noi ai unui magazin online din SUA, 17 zile",
       result:
-        "Test cu tragere la sorți. O cerere de cont la intrare, ușor de sărit, a făcut 12,75% dintre vizitatori să plece pe loc. Au cumpărat la fel de mulți: 13,07% față de 13,05%. Conturile făcute au crescut cu 58%. Autorii cred că pasul i-a cernut pe cei care oricum nu cumpărau.",
+        "Test cu tragere la sorți. O cerere de cont la intrare, ușor de sărit, a făcut 12,75% dintre vizitatori să plece pe loc, față de circa 0,5% fără ea. Au cumpărat la fel de mulți: 13,07% față de 13,05%. Conturile făcute au crescut cu 58%, iar în 47 de zile au cumpărat ceva mai mulți. Autorii cred că pasul i-a cernut pe cei care oricum nu cumpărau.",
       status: "ține",
     },
   ],
@@ -713,9 +712,9 @@ export const researchById: Record<string, Protocol[]> = {
     },
     {
       cite: "Luguri & Strahilevitz, Journal of Legal Analysis, 2021, exp. 1",
-      n: "1.963 de oameni din SUA",
+      n: "1.963 de oameni din SUA, 1.762 în calcul",
       result:
-        "Au acceptat un serviciu îndoielnic 11,3% la o întrebare simplă, 25,8% cu tipare blânde și 41,9% cu tipare agresive. Cele agresive i-au supărat pe oameni, cele blânde nu. Și alte echipe au văzut că tiparele cresc acceptarea (Utz și colegii, 2019; Zac și colegii, 2025; am citit rezumatele).",
+        "Au acceptat un serviciu îndoielnic 11,3% la o întrebare simplă, 25,8% cu tipare blânde și 41,9% cu tipare agresive. Cu cei plecați pe drum socotiți la refuz: 25% și 37%. Cele agresive i-au supărat pe oameni, cele blânde nu. Și alte echipe au văzut că tiparele cresc acceptarea (Utz și colegii, 2019; Zac și colegii, 2025; am citit rezumatele).",
       status: "ține",
     },
   ],
@@ -805,7 +804,7 @@ export const researchById: Record<string, Protocol[]> = {
       cite: "Fogg, modelul comportamentului, 2009",
       n: "cadru de design, nu un experiment unic",
       result:
-        "Un comportament apare când motivația, capacitatea și promptul se întâlnesc. Cadrul a format multe produse. Nu are un N care să-l facă lege. Un prompt fără capacitate rămâne un prompt.",
+        "Un comportament apare când motivația, ușurința și semnalul (în engleză, prompt) se întâlnesc. Multe produse au fost gândite așa. Nu are un N care să-l facă lege.",
       status: "mic",
     },
     {
@@ -866,8 +865,15 @@ export const researchById: Record<string, Protocol[]> = {
       cite: "Horton & Wohl, 1956, eseul de pornire",
       n: "eseu, nu un experiment cu N",
       result:
-        "Relația parasocială e sentimentul de legătură cu cineva care nu te cunoaște. Literatura de după e largă și corelațională. Nu am aici un N verificat care să spună câtă singurătate produce. Nu inventez cifra.",
+        "Relația parasocială e sentimentul de legătură cu cineva care nu te cunoaște. Eseul descrie, nu măsoară.",
       status: "mic",
+    },
+    {
+      cite: "Tukachinsky, Walter & Saucier, Journal of Communication, 2020",
+      n: "120 de studii din patru decenii",
+      result:
+        "Meta-analiză (am citit rezumatul). Cine se simte apropiat de un om de pe ecran e mai prins de poveste și mai ușor de convins. Legătura cu lipsa de prieteni nu a ieșit sigură. Sunt legături, nu cauze.",
+      status: "ține",
     },
   ],
   grandstanding: [

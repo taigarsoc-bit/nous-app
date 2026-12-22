@@ -355,19 +355,19 @@ export const part9: Entry[] = [
     title: "Prea multe opțiuni, efect mediu zero",
     kicker: "Scheibehenne, Greifeneder & Todd, 2010",
     summary:
-      "Paradoxul alegerii spune că un raft mai lung te blochează și te lasă mai nemulțumit. Pe 63 de condiții din 50 de experimente, N = 5.036, efectul mediu este d = 0,02. Intervalul de 95% trece prin zero: de la −0,09 la 0,12.",
+      "Se spune că un raft prea lung te blochează. Pe zeci de experimente la un loc, efectul mediu a ieșit aproape zero. Raftul lung strică uneori, mai ales când alegerea e grea sau omul vrea să termine repede.",
     mechanism:
-      "Uneori mai multe opțiuni obosesc, mai ales fără o ordine și sub presiunea timpului. Alteori ajută, pentru că găsești ceva potrivit. Media literaturii nu susține o lege. Varianta de pe scenă a păstrat studiile spectaculoase și a pierdut restul. Meta-analiza din 2010 nu a găsit o condiție suficientă care să pornească efectul de fiecare dată. Cea din 2015 a găsit patru care îl aduc mai des.",
+      "Probabil mai multe variante te obosesc când nu știi după ce să alegi. Alteori ajută, pentru că găsești ceva potrivit. Sinteza din 2010 nu a găsit o condiție care să aducă efectul de fiecare dată. Cea din 2015 a găsit patru care îl aduc mai des.",
     substrate:
-      "Decizie și control prefrontal, plus costul comparării. Nu e o leziune produsă de un meniu lung. Este, când apare, o sarcină fără criteriu.",
+      "Nu e o scanare a creierului. S-a măsurat dacă oamenii au cumpărat, ce au ales și cât de mulțumiți au fost.",
     evidence:
-      "Journal of Consumer Research, 2010, 37:409–425. d = 0,02, CI 95% [−0,09, 0,12]. Varianta între studii e reală. Iyengar și Lepper, 2000: din 242 de clienți care au trecut pe lângă 24 de gemuri, 60% s-au oprit; din 260 care au trecut pe lângă 6 gemuri, 40% s-au oprit. Dintre cei opriți, au cumpărat 3% (4) la raftul lung și aproape 30% (31) la raftul scurt. Cazul e real. Metaanaliza spune că nu e legea. Chernev, Böckenholt și Goodman, Journal of Consumer Psychology, 2015, 99 de observații, 7.202 oameni (am citit rezumatul): efectul apare la alegeri grele, opțiuni complicate, preferințe neclare și când omul vrea să termine repede. Long și colegii, Manufacturing & Service Operations Management, 2025, 1,6 milioane de clienți Alibaba: au cumpărat 3,08% cu un produs recomandat, 5,13% cu două, 4,53% cu trei, 4,29% cu patru. Pe un site de călătorii, lista mai scurtă i-a ajutat pe unii și pe alții nu (Aparicio și colegii, 2025, rezumat citit).",
+      "Scheibehenne, Greifeneder și Todd, Journal of Consumer Research, 2010, 50 de experimente, 63 de condiții, 5.036 de oameni: d = 0,02, interval −0,09 până la 0,12. Studiile diferă mult între ele. Iyengar și Lepper, 2000: din 242 de clienți care au trecut pe lângă 24 de gemuri, 60% s-au oprit; din 260 care au trecut pe lângă 6 gemuri, 40% s-au oprit. Dintre cei opriți, au cumpărat 3% (4) la raftul lung și aproape 30% (31) la raftul scurt. Cazul e real, dar nu e regula. Chernev, Böckenholt și Goodman, Journal of Consumer Psychology, 2015, 99 de observații, 7.202 oameni (am citit rezumatul): efectul apare la alegeri grele, opțiuni complicate, preferințe neclare și când omul vrea să termine repede. Long și colegii, Manufacturing & Service Operations Management, 2025, 1,6 milioane de clienți Alibaba care întrebaseră deja de un produs. Mesajul arăta produsul singur sau cu unul, două ori trei asemănătoare: au cumpărat 3,08%, 5,13%, 4,53% și 4,29%. Pe un site de călătorii, lista mai scurtă i-a ajutat pe unii și pe alții nu (Aparicio și colegii, 2025, rezumat citit).",
     signature: "„Mai puține opțiuni, mereu”, scris pe un produs care are oricum un singur plan.",
-    recognize: "Dacă oamenii se opresc doar când opțiunile nu se pot compara, problema e criteriul, nu numărul.",
-    design: "Ordonează și spune criteriul. Nu tăia raftul doar din credința că 24 e toxic și 6 e moral. Într-un mesaj cu recomandări, pornește de la două produse și compară cu trei.",
-    refuse: "Nu numi o alegere deja făcută de tine „protecție contra paradoxului”, când media literaturii e zero.",
+    recognize: "Dacă oamenii se blochează fiindcă nu pot compara, le lipsește un criteriu. Un raft mai scurt nu rezolvă asta.",
+    design: "Ordonează și spune după ce să aleagă omul. Nu tăia raftul doar de teamă că e prea lung. Într-un mesaj cu recomandări, pornește de la două produse și compară cu trei.",
+    refuse: "Nu ascunde variantele mai ieftine sub cuvânt că „prea multe opțiuni încurcă”.",
     limits:
-      "Zero mediu nu înseamnă că niciun raft nu obosește. Înseamnă că nu ai dreptul să invoci pretextul ca pe o constantă. Raftul lung strică mai des când alegerea e grea, opțiunile sunt complicate, omul nu știe ce vrea sau vrea să termine repede.",
+      "Media zero nu înseamnă că niciun raft nu obosește. Strică mai des când alegerea e grea, opțiunile sunt complicate, omul nu știe ce vrea sau vrea să termine repede. Testul Alibaba e pe oameni care întrebaseră deja de un produs, nu pe oricine.",
     tags: ["scheibehenne", "alegere", "paradox", "optiuni", "meta", "2010", "iyengar"],
     related: ["arhitectura-alegerii", "meniu-algoritmic", "protocol-replicare"],
     protocols: [
@@ -394,7 +394,7 @@ export const part9: Entry[] = [
         cite: "Long et al., Manufacturing & Service Operations Management, 2025",
         n: "1,6 milioane de clienți ai magazinelor Alibaba",
         result:
-          "Test cu tragere la sorți, pe mesaje cu produse recomandate. Au cumpărat ceva din listă 3,08% cu un produs, 5,13% cu două, 4,53% cu trei și 4,29% cu patru. Până la 64% din scădere vine de la oameni care nu au mai deschis niciun produs.",
+          "Test cu tragere la sorți, pe mesaje trimise celor care întrebaseră de un produs. Mesajul arăta produsul singur sau cu unul, două ori trei asemănătoare. Au cumpărat ceva din listă 3,08%, 5,13%, 4,53% și 4,29%. Până la 64% din scădere vine de la oameni care nu au mai deschis niciun produs.",
         status: "mic",
       },
     ],
@@ -513,22 +513,22 @@ export const part9: Entry[] = [
   study({
     id: "protocol-prosop",
     node: "acc",
-    title: "Prosopul din camera aceasta, nu planeta",
+    title: "Prosopul refolosit: „așa fac ceilalți” nu merge mereu",
     kicker: "Goldstein, Cialdini & Griskevicius, 2008",
     summary:
-      "Apelul „majoritatea oaspeților refolosesc prosopul” a dus la 44,1% reutilizare, semnificativ peste apelul clasic la mediu. Norma și mai îngustă, „în camera aceasta”, a dus la 49,3%. În al doilea experiment au fost 1.595 de ocazii, în 53 de zile. Repetările din alte hoteluri nu au ieșit clar.",
+      "Într-un hotel american, mesajul că majoritatea oaspeților refolosesc prosopul a mers mai bine decât apelul pentru mediu, iar „în camera aceasta” și mai bine. În alte hoteluri nu a ieșit la fel.",
     mechanism:
-      "Norma descriptivă spune ce fac alții. Cu cât grupul seamănă mai mult cu situația ta, cu atât informația pare mai despre tine. Goldstein o numește normă provincială. Nu e morală. Este similaritate de context. De aceea, la ei, un mesaj despre omenire a pierdut în fața unuia despre camera în care stai.",
+      "Ce fac oamenii din locul în care ești și tu pare, probabil, mai mult despre tine decât ce face toată lumea. Așa explică Goldstein și colegii rezultatul lor. În alte hoteluri, ideea nu s-a confirmat clar.",
     substrate:
-      "Nu e un centru al conformității. Este o inferență socială: oamenii ca mine, aici, au făcut asta. Identitatea locală poate bate identitatea abstractă.",
+      "Nu e o scanare a creierului. S-a numărat câți oaspeți au refolosit măcar un prosop.",
     evidence:
       "Journal of Consumer Research, 2008, 35:472–482. Experimentul 1: 1.058 de ocazii în 190 de camere, pe 80 de zile; analiza pe prima zi eligibilă. Norma descriptivă: 44,1%, față de 35,1% la apelul de mediu, χ²(1, N=433) = 3,72, p = 0,05, φ = 0,09. Experimentul 2: 1.595 de ocazii, 53 de zile. Normele descriptive împreună: 44,5%, față de 37,2% mesajul de mediu, χ²(1, N=1.595) = 4,94, p = 0,03. Norma din camera aceasta: 49,3%, față de 42,8% la celelalte trei norme descriptive, χ²(1, N=1.318) = 4,18, p < 0,05, φ = 0,06. Celelalte norme: cetățean 43,5%, gen 40,9%, oaspete 44,0%. Bohner și Schlüter, PLOS ONE, 2014, două hoteluri din Germania, N = 724 și N = 204: norma nu a bătut mesajul de mediu, iar în primul hotel „camera aceasta” a ieșit sub „oaspeții hotelului”, 78,0% față de 85,6%, p = 0,017. Scheibehenne și colegii, Psychological Science, 2016: niciuna dintre cele cinci repetări nu e clară singură, dar toate cele șapte experimente la un loc dau circa 6 puncte în plus pentru normă. Carlsson și colegii, 2017, contestă calculul și socotesc dovada neclară.",
-    signature: "Un apel la salvarea planetei, și mirarea că nu bate un rând despre ce au făcut oaspeții din camera asta.",
-    recognize: "Dacă mesajul descrie un grup din care omul nu se vede făcând parte, norma nu are unde să se agațe.",
-    design: "Spune ce fac oamenii din același loc, când e adevărat. Nu inventa majoritatea. Minciuna de normă se întoarce când cineva numără.",
-    refuse: "Nu fabrica un „majoritatea face” ca să împingi un act. Protocolul cere o normă reală, nu un afiș.",
+    signature: "Un afiș cu „toți fac așa”, pus fără ca cineva să fi numărat.",
+    recognize: "Dacă mesajul descrie un grup din care omul nu simte că face parte, nu are de ce să-l miște.",
+    design: "Spune ce fac oamenii din același loc doar când e adevărat și numărat. Un mesaj simplu despre mediu merge și el: în două hoteluri din Germania a mers cel puțin la fel de bine.",
+    refuse: "Nu inventa „majoritatea face așa”. Dacă nu ai numărat, nu scrie.",
     limits:
-      "În alte hoteluri nu a ieșit la fel, mai ales partea cu „camera aceasta”. Dacă efectul există, e mic. Este un comportament ieftin, un prosop: nu exporta 9 puncte la vaccinare, vot sau o identitate amenințată.",
+      "În alte hoteluri nu a ieșit la fel, mai ales partea cu „camera aceasta”. Dacă efectul există, e mic. E vorba de un prosop, un gest care nu costă nimic: nu muta cifra la vot, la vaccin sau la vânzări.",
     tags: ["goldstein", "cialdini", "prosop", "norma", "provincial", "hotel", "2008"],
     related: ["norme-dovada", "conformitate", "identitate-sociala"],
     protocols: [
