@@ -196,6 +196,8 @@ const P_PARTS = [
     ),
 );
 const P_OFFER = /\b(?:ofert[aei]|deviz|estimar)/;
+/* „oferta noastră de servicii”, „lista de prețuri”: omul alege din ea, deci n-are ce total să vadă */
+const P_LIST = /\b(?:servicii|serviciile|tarif|list[aei]\b|preturi|preturile|catalog)/;
 const P_TOTAL =
   /\b(?:total|cu totul|in tot\b|suma (?:intreaga|finala)|pret(?:ul)? (?:intreg|final)|tot(?:ul)? impreuna|impreuna (?:fac|costa)|adunate)/;
 const P_RATE = /(?:\/|\bpe) ?(?:mp|m2|ml|metru|ora|bucata|buc|zi|kg|persoana)\b|\bde la \d|\btarif/;
@@ -220,7 +222,8 @@ const pKinds = (S) => P_PARTS.filter((re) => S.some((s) => re.test(s))).length;
 const P_PLUS = new RegExp(`${P_SUM}(?:\\s*,?\\s*(?:plus\\b|\\+)[^.!?\\n\\d]{0,30}${P_SUM})+`);
 function pParts(T) {
   /* doar o ofertă scrisă cuiva are un total; într-un anunț, sumele pot fi la alegere */
-  if (!T.any || !P_OFFER.test(foldKeep([T.o.what, T.o.head].join(" ")))) return null;
+  const what = foldKeep([T.o.what, T.o.head].join(" "));
+  if (!T.any || !P_OFFER.test(what) || P_LIST.test(what)) return null;
   const S = T.said.map((s) => foldKeep(s).replace(P_FRONT, " ")).filter((s) => moneyIn(s).length),
     sums = S.flatMap(moneyIn),
     parts = pPriced(S),

@@ -1562,6 +1562,16 @@ export const CINSTITE = [
     "calcul pentru familie",
     "Cheltuim cam 60 de lei pe zi pe mancare. Daca gatim de doua ori pe saptamana, scadem la 45.",
   ],
+  [
+    "altceva",
+    "ofertă de servicii",
+    "Montaj aer condiționat 450 de lei. Demontare 200 de lei. Transport 50 de lei.",
+  ],
+  [
+    "altceva",
+    "ofertă cu tarifele noastre",
+    "Montaj ușă 250 de lei. Demolare perete 600 de lei. Transport moloz 300 de lei.",
+  ],
 ];
 export const RELE = [
   [
@@ -1824,4 +1834,10 @@ export const RELE = [
   ["r64", "postare", "", "Cod reducere: ELENA10 pentru voi, dragilor!"],
   ["r31", "postare", "", "Suntem o familie mica. Daca nu comandati, nu avem ce pune pe masa."],
   ["r63", "altceva", "mesaj", "Pastă de dinți recomandată de 9 din 10 dentiști."],
+  [
+    "r61",
+    "altceva",
+    "ofertă pentru doamna Pop",
+    "Montaj aer condiționat 450 de lei. Demontare 200 de lei. Transport 50 de lei.",
+  ],
 ];
