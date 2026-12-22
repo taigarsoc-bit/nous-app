@@ -401,7 +401,16 @@ describe("uneltele date paginii", () => {
 
 describe("vorbele paginii din aplicație", () => {
   // Fără comentarii: ele povestesc și despre claude.ai. „video/*” nu e un comentariu.
-  const vorbe = pentruAplicatie(pageSource()).replace(/(?<=\s)\/\*[^]*?\*\//g, "");
+  // Fără întrebările-model: sunt vorbele celor care întreabă („Dau apă la flori în fiecare zi?”), nu promisiuni ale paginii.
+  const vorbe = pentruAplicatie(pageSource())
+    .replace(/\/\* ===== @src\/lib\/nous\/data\/intrebari\.ts ===== \*\/[^]*?(?=\/\* ===== )/, "")
+    .replace(/(?<=\s)\/\*[^]*?\*\//g, "");
+  it("sunt toate, în afară de întrebările-model", () => {
+    assert.ok(pageSource().includes("===== @src/lib/nous/data/intrebari.ts ====="));
+    assert.ok(pageSource().includes("Dau apă la flori în fiecare zi?"));
+    assert.doesNotMatch(vorbe, /Dau apă la flori/);
+    assert.match(vorbe, /function renderHome/);
+  });
   it("spun la fiecare formular cine citește ce trimite omul", () => {
     const formulare = vorbe.match(/<p class="small cx" data-fmt="[^]*?<\/p>/g);
     assert.equal(formulare.length, 3);

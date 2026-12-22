@@ -7,6 +7,8 @@
     "@unelte/cuvinte.mjs",
     "@src/lib/nous/data/arsenal.json",
     "comun/arsenal.js",
+    "@src/lib/nous/data/intrebari.ts",
+    "@src/lib/nous/intrebari.ts",
     "clipuri/text.js",
     "clipuri/rescriere.js",
     "clipuri/date.js",
