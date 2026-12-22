@@ -76,6 +76,16 @@ export function revino(dir) {
   if (ramuraDeAcum(dir)) git(dir, ["config", "--unset", "nous.ramura"], { poatePica: true });
 }
 
+// Învățăturile urcate de aici, pe loc: la noutăți nu apar ca venite de la celălalt. Cu un commit, îl adaugă la listă.
+export function aleMele(dir, commit) {
+  if (commit) git(dir, ["config", "--add", "nous.alemele", commit]);
+  return new Set(
+    git(dir, ["config", "--get-all", "nous.alemele"], { poatePica: true })
+      .out.split("\n")
+      .filter(Boolean),
+  );
+}
+
 export const aduceMain = (dir) =>
   git(dir, ["fetch", "--quiet", "origin", "+refs/heads/main:refs/remotes/origin/main"], {
     poatePica: true,

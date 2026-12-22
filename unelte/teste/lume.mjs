@@ -8,7 +8,8 @@ import { gata } from "../gata.mjs";
 import { git } from "../git.mjs";
 import { inceput } from "../inceput.mjs";
 import { invata } from "../invata.mjs";
-import { citeste, root, verifica } from "../invatat.mjs";
+import { citeste, parse, root, verifica } from "../invatat.mjs";
+import { urcaAcum } from "../urca-acum.mjs";
 
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), "nous-doi-"));
 after(() => fs.rmSync(temp, { recursive: true, force: true }));
@@ -49,6 +50,17 @@ export function lume() {
         );
         assert.deepEqual(r.greseli, []);
         return r;
+      },
+      urca(r) {
+        const spus = [];
+        const titlu = parse(r.continut).titlu;
+        const cum = urcaAcum({
+          dir: acasa,
+          fisier: r.fisier,
+          titlu,
+          spune: (line) => spus.push(line),
+        });
+        return { cum, spus: spus.join("\n") };
       },
       async termina(mesaj = "Lucru.", altele = {}) {
         const spus = [];

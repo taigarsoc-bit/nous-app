@@ -26,7 +26,9 @@ npm run invata -- reclame \
   --text "Le-am arătat în aceleași zile, câte una la doi vizitatori. Repetăm pe alt produs."
 ```
 
-- `--proba` arată fișierul, dar nu îl scrie.
+Ce s-a scris pleacă pe loc pe GitHub, singur, fără restul lucrului tău.
+
+- `--proba` arată fișierul, dar nu îl scrie. `--local` îl scrie, dar îl urcă abia la `npm run gata`.
 - `--cifre-publice` spune că omul e de acord ca cifrele testului să fie văzute de oricine. Dacă nu e, scrii
   `--rezultat privat`, iar învățătura rămâne cel mult `semn`.
 

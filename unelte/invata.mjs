@@ -1,8 +1,9 @@
 // Scrie o învățătură nouă, dacă trece verificarea. Exemplu:
 //   npm run invata -- reclame --tema pret-cu-livrare --titlu "Prețul cu livrarea inclusă aduce mai multe comenzi" \
 //     --sens ajuta --la comanda --unde pagina-produs --stare semn --dovada practica --text "Ce am făcut și ce urmează."
-// Câmpurile și valorile lor: invatat/README.md. Cu --proba arată fișierul, dar nu îl scrie. Cu --cifre-publice spui că
-// omul e de acord ca cifrele testului să fie văzute de oricine.
+// Câmpurile și valorile lor: invatat/README.md. Ce s-a scris urcă imediat pe GitHub. Cu --proba arată fișierul, dar nu îl
+// scrie. Cu --local rămâne la tine până la npm run gata. Cu --cifre-publice spui că omul e de acord ca cifrele testului să
+// fie văzute de oricine.
 import { randomBytes } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -45,7 +46,7 @@ const ORDINE = [
 ];
 
 // Steagurile, fără valoare după ele.
-const STEAGURI = { "--proba": "proba", "--cifre-publice": "cifrePublice" };
+const STEAGURI = { "--proba": "proba", "--local": "local", "--cifre-publice": "cifrePublice" };
 
 export function dinArgumente(args) {
   const campuri = {};
@@ -134,7 +135,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
         .map(([name, values]) => `--${name}: ${values.join(", ")}`)
         .join(
           "\n",
-        )}\n--proba: arată fișierul, dar nu îl scrie\n--cifre-publice: omul e de acord ca cifrele testului să se vadă\n\nToate câmpurile, cu exemple: invatat/README.md`,
+        )}\n--proba: arată fișierul, dar nu îl scrie\n--local: nu urcă acum, ci la npm run gata\n--cifre-publice: omul e de acord ca cifrele testului să se vadă\n\nToate câmpurile, cu exemple: invatat/README.md`,
     );
     process.exit(1);
   }
@@ -147,7 +148,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     console.log(error.message);
     process.exit(1);
   }
-  const r = invata(cerute, { cunoscute: cunoscute(await legileDeAcum()) });
+  const stiute = cunoscute(await legileDeAcum());
+  const r = invata(cerute, { cunoscute: stiute });
   const arata = (titlu, note) => {
     if (!note.length) return;
     console.log(titlu);
@@ -172,6 +174,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       for (const item of stim) console.log(`  - [${item.cat}] ${item.titlu} (${item.id})`);
     }
     console.log(r.scris ? `Scris: ${r.fisier}` : `\n${r.continut}`);
-    if (r.scris) console.log('Urcă pe GitHub la sfârșit, cu: npm run gata -- "ce ai făcut"');
+    if (r.scris && cerute.local)
+      console.log('Rămâne la tine până la npm run gata -- "ce ai făcut"');
+    else if (r.scris) {
+      const { urcaAcum } = await import("./urca-acum.mjs");
+      urcaAcum({ fisier: r.fisier, titlu: cerute.titlu, cunoscute: stiute });
+    }
   }
 }

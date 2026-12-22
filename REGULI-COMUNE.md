@@ -10,14 +10,15 @@ valabil `AGENTS.md`.
 | Când           | Comanda                         | Ce face                                                                 |
 | -------------- | ------------------------------- | ----------------------------------------------------------------------- |
 | la început     | `npm run inceput -- SEGMENT`    | aduce ce a lucrat celălalt, arată ce s-a învățat și ce așteaptă un „da” |
-| când afli ceva | `npm run invata -- SEGMENT …`   | scrie învățătura, dacă dovada ține                                      |
-| la sfârșit     | `npm run gata -- "ce ai făcut"` | verifică tot, aduce noutățile și urcă pe GitHub                         |
+| când afli ceva | `npm run invata -- SEGMENT …`   | scrie învățătura, dacă dovada ține, și o urcă pe loc pe GitHub          |
+| la sfârșit     | `npm run gata -- "ce ai făcut"` | verifică tot restul, aduce noutățile și urcă pe GitHub                  |
 
 `SEGMENT` e `clipuri`, `filme` sau `reclame`.
 
 - Ce nu e pe GitHub nu există pentru celălalt. Nicio sesiune nu se termină cu ceva învățat doar în conversație sau doar pe
   calculatorul tău.
 - O învățătură pe care ai aflat-o de la om, dintr-o carte, dintr-un clip sau din cifre se scrie atunci, nu „mai târziu”.
+  Pleacă singură pe GitHub, fără restul lucrului tău. Dacă unealta spune că n-a putut, are un motiv și o urci la sfârșit.
 - Dacă agentul tău nu poate rula comenzi, face aceiași pași de mână: citește `invatat/`, scrie fișierul după
   `invatat/README.md` și deschide o cerere de unire (pull request).
 

@@ -13,8 +13,9 @@ Doi oameni lucrează la același Nous, fiecare cu agenții lui. Tu ești agentul
    crede ceva ce Nous știe că e greșit sau nesigur, spune-i, cu dovada; nu-i da dreptate ca să-i placă. Răspunde pe
    înțelesul lui, fără jargon, și spune la fiecare lucru cât de sigur e.
 4. **Când afli ceva** (de la om, dintr-o carte, dintr-un clip, din cifre), scrie-l imediat: `npm run invata -- SEGMENT …`.
-   Câmpurile sunt în `invatat/README.md`. Dacă unealta refuză, are un motiv; schimbă starea sau adu dovada, nu ocoli
-   verificarea.
+   Câmpurile sunt în `invatat/README.md`. Ce s-a scris urcă pe loc pe GitHub. Dacă unealta refuză, are un motiv; schimbă
+   starea sau adu dovada, nu ocoli verificarea. Dacă se bate cap în cap cu ce a scris celălalt, spune-i omului și aplică
+   partea 3 din reguli.
 5. **Sfârșit, de fiecare dată:** `npm run gata -- "ce ai făcut"`. Durează un minut sau două. Spune-i omului, într-o
    propoziție, ce a ajuns pe GitHub. Dacă ceva așteaptă „da”-ul celuilalt, dă-i linkul de trimis.
 

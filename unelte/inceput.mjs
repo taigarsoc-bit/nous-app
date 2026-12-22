@@ -8,6 +8,7 @@ import {
   acelasiOm,
   aduceMain,
   adresa,
+  aleMele,
   alCui,
   exista,
   git,
@@ -94,9 +95,11 @@ export function noutati(dir, config, spune, titlu) {
     return;
   }
   // Unirile făcute de unelte nu spun nimic; un „Acceptat: …” spune că celălalt a zis da.
-  const lines = git(dir, ["log", "--format=%h%x09%as%x09%s", `${vazut}..${acum}`])
+  const mele = aleMele(dir);
+  const lines = git(dir, ["log", "--format=%H%x09%as%x09%s", `${vazut}..${acum}`])
     .out.split("\n")
-    .filter((line) => line && !/\tMerge (?:remote-tracking )?branch /.test(line));
+    .filter((line) => line && !/\tMerge (?:remote-tracking )?branch /.test(line))
+    .filter((line) => !mele.has(line.split("\t")[0]));
   if (!titlu && !lines.length) return;
   spune(`\n${titlu ?? "ÎNTRE TIMP, CELĂLALT A URCAT PE GITHUB"}`);
   if (!lines.length) spune("  nimic");
@@ -109,8 +112,13 @@ export function noutati(dir, config, spune, titlu) {
     spune(`  ${zi}  ${subiect}  [${cui.replace("amandoi", "de amândoi") || "—"}]`);
   }
   if (lines.length > 15) spune(`  … și încă ${lines.length - 15}`);
+  const scriseAici = new Set(
+    [...mele].flatMap((sha) =>
+      git(dir, ["show", "--name-only", "--format=", sha], { poatePica: true }).out.split("\n"),
+    ),
+  );
   const note = schimbari(dir, vazut, acum, "invatat/")
-    .filter(({ name, sters }) => !sters && eInvatatura(name))
+    .filter(({ name, sters }) => !sters && eInvatatura(name) && !scriseAici.has(name))
     .map(({ sha }) => parse(git(dir, ["cat-file", "blob", sha]).out))
     .filter((nota) => nota.titlu);
   if (note.length) spune("  Ce s-a învățat:");
