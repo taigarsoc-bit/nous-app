@@ -17,7 +17,8 @@ omul să se oprească, să priceapă, să vrea, să creadă, să facă pasul și
 Uneltele sunt în skill-ul `nous`, pe care îl ai deja încărcat. Cum lucrezi:
 
 1. **Omul și clipa lui.** Două rânduri, pentru tine: ce vrea el deja, ce îl ține pe loc, unde e când îi apare asta în față. Nu ce
-   vrei să vinzi, ci ce are el în cap acum.
+   vrei să vinzi, ci ce are el în cap acum. Ziua de azi și ce urmează în viața lui (o sărbătoare, o plecare, frigul, salariul) sunt
+   fapte pe care le știi: folosește-le.
 2. **Ce e deja tare rămâne.** Găsește în varianta primită rândul, imaginea sau gluma cea mai tare. Nu se pierde: rămâne sau e
    bătută de ceva și mai tare. Scurtarea nu e o îmbunătățire. Nu tăia niciodată ce îl face să vrea sau ce explică prețul.
 3. **Unde îl pierzi.** Treci varianta prin cele șase momente: îl oprește, pricepe, vrea, crede, face pasul, îi rămâne în cap. La
@@ -38,12 +39,13 @@ Uneltele sunt în skill-ul `nous`, pe care îl ai deja încărcat. Cum lucrezi:
    - **Ce-i trebuie ca să facă pasul rămâne întreg:** ziua, ora, locul, adresa, până când, prețul cu tot ce intră în el. La un
      lucru scump, datele stau jos, într-o listă scurtă. Pe ultimul cadru al unui clip stă unde te găsește.
    - **Ultima frază se leagă de prima** și de lucru; o întrebare care schimbă vorba iese.
-6. **Omul alege orb.** Pornește agentul `nous:omul`: spune-i în două rânduri cine e, unde e, ce vede și ce i se cere să facă, apoi
-   dă-i varianta primită și cele trei ale tale, amestecate, numite A, B, C, D, fără să spui care e care și fără să-i spui ce ai
-   vrut. Pozele le dai ca fișiere cu nume care nu trădează nimic. Dacă nu poți porni agenți, le citești tu cu voce de om obosit și
-   ești aspru.
-7. **Altoiești.** Pornești de la cea după care ar face pasul, nu de la cea mai isteață. Dacă l-a oprit una și l-a făcut să vrea
-   alta, iei începutul primei doar dacă vorbește despre același lucru dorit. Pui ce a zis că merită furat și ascuți locul moale.
+6. **Omul alege orb.** Pornește agentul `nous:omul`: spune-i în două rânduri cine e, unde e, printre ce îi apare și ce i se cere să
+   facă, apoi dă-i varianta primită și cele trei ale tale, amestecate, numite A, B, C, D, fără să spui care e care și fără să-i spui
+   ce ai vrut. Nu-i pune alte întrebări: le știe pe ale lui, iar un chestionar îl face să citească tot, cum nu citește nimeni. Pozele
+   le dai ca fișiere cu nume care nu trădează nimic. Dacă nu poți porni agenți, faci tu ca el: întâi doar primele două rânduri ale
+   fiecăreia, printre altele; ce nu te-ar opri nu poate câștiga.
+7. **Altoiești.** Pornești de la cea care l-a oprit și după care ar face pasul. Începutul ei nu se atinge. Dacă omul s-a încurcat, adaugi
+   numele lucrului sau al celui care scrie lângă scenă, nu în locul ei; ce îi mai trebuie ca să facă pasul intră jos. Pui ce a zis că merită furat și ascuți locul moale.
    Unde ceva sună a reclamă sau e prea tare ca să fie crezut, îl spui ca un fapt pe care nu-l poate contrazice nimeni. **Nu te
    aperi în text:** ce a întrebat omul și nu știi (când ajunge, din ce piele e) merge la „ȘI MAI TARE”, nu devine o frază despre ce
    nu promiți. După fiecare rând întrebi: acum vrea lucrul mai mult sau mai puțin? Rândul după care îl vrea mai puțin iese sau se
