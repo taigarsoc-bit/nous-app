@@ -294,6 +294,9 @@ const stop = new Set([
   "fie",
   "cum",
   "ce",
+  "efect",
+  "efectul",
+  "efecte",
 ]);
 
 function distinctive(value: string) {
@@ -307,12 +310,18 @@ function sentencesOf(value: string) {
     .filter((item) => item.length > 12);
 }
 
+/* „Coletul a venit spart. Vă trimit altul azi.” e un singur citat: tăiat la primul punct, ar rămâne deschis. */
+const quoteOpen = (text: string) => text.split("„").length > text.split("”").length;
+
 function proseSentences(value: string) {
   const parts = value.split(/(?<=[.!?])\s+/).filter(Boolean);
   const sentences: string[] = [];
   for (const part of parts) {
     const previous = sentences.at(-1);
-    if (previous && /(?:^|[\s.])[A-Z]$/.test(previous.replace(/[.!?]+$/, ""))) {
+    if (
+      previous &&
+      (quoteOpen(previous) || /(?:^|[\s.])[A-Z]$/.test(previous.replace(/[.!?]+$/, "")))
+    ) {
       sentences[sentences.length - 1] = `${previous} ${part}`;
     } else {
       sentences.push(part);
@@ -769,8 +778,13 @@ function pickDeskEntry(desk: (typeof desks)[number], cue: string, body: string) 
   return best ?? candidates[0];
 }
 
+/* „Ultima dată când am fost fericit” și „i-am dat o a doua șansă” nu grăbesc pe nimeni. */
+const notUrgent =
+  /\bultim[a-z]+ (?:data|oara|vreme|perioada|timp|an|\d* ?ani|luni|film[a-z]*|episod[a-z]*)\b|\b(?:a doua|vreo|nicio|ce|am|are|avea|exista) (?:alta |o )?sans[ae]\b/g;
+
 function runDesk(desk: (typeof desks)[number], folded: string, body: string): AgentReport {
-  const cues = desk.cues.filter((item) => cueHits(folded, item));
+  const read = desk.id === "pierdere" ? folded.replace(notUrgent, " ") : folded;
+  const cues = desk.cues.filter((item) => cueHits(read, item));
   const cue = cues[0];
   if (!cue) {
     return { id: desk.id, name: desk.name, angle: desk.angle, hit: false, verdict: desk.miss };
@@ -1178,7 +1192,7 @@ export function isQuestion(text: string) {
   const folded = fold(trimmed);
   if (/[?]$/.test(trimmed)) return true;
   if (
-    /^(cum|ce |de ce|cine |care |cat |cat de|explica|spune|vreau sa stiu|poti sa|limita |protocolul |studiul |de la 1|nota |scoate |textul final|mai scurt)/.test(
+    /^(cum|ce |de ce|cine |care |cat |cat de|explica|spune|vreau sa stiu|poti sa|limita |protocolul |studiul |de la 1|nota (?!medie\b|\d)|scoate |textul final|mai scurt)/.test(
       folded,
     )
   )
@@ -1727,6 +1741,7 @@ const conceptEntry: Record<string, string> = {
   "efectul momeala": "momeala-pe-raft",
   "varianta momeala": "momeala-pe-raft",
   norma: "norme-dovada",
+  turma: "norme-dovada",
   norme: "norme-dovada",
   raritate: "scarcitate",
   "10% din creier": "protocol-mituri",
@@ -1908,7 +1923,8 @@ const commonShort = new Set([
   "fan",
 ]);
 const weakIds = new Set(["creier", "protocol", "efect", "studiu", "liking"]);
-const topicStop = new Set(["the", "and", "for", "with", "from"]);
+/* „Efectul X” se caută după X: altfel orice efect care nu e în atlas ar deschide efectul de halo. */
+const topicStop = new Set(["the", "and", "for", "with", "from", "efect", "efectul", "efecte"]);
 /* Cuvinte de zi cu zi care nimeresc o lege din întâmplare: „cred” e și cercetătorul Credé, „cafea” e și cafeaua vărsată din pratfall. */
 const everyday = new Set([
   "acelasi",
@@ -2482,8 +2498,18 @@ function adFindings(text: string): Finding[] {
 /* Ce spune Nous cui nu are un text de citit, ci o viață: ce poate, ce nu poate și o întrebare simplă. */
 const whatICanDo =
   "Pot să-ți explic, cu studii, de ce fac oamenii ce fac, și pot să judec un text, o reclamă sau o ofertă. Nu țin locul unui om apropiat, al unui terapeut sau al unui medic. Ce ai vrea să înțelegi mai bine?";
-const humanReply = (text: string) =>
-  `${plainQuestion(fold(text)) ? "La asta nu am găsit un răspuns cu dovezi." : "Te ascult."} ${whatICanDo}`;
+/* Cui întreabă de un clip sau de un film îi spunem ce poate face Nous cu el, nu că nu e medic. */
+const aboutClips =
+  /\b(?:clip|video|film(?!at)|hook|vizualiz|youtube|tiktok|reels|shorts|scenari|documentar|subtitr|miniatur|naratiun|episod)/;
+const clipNote =
+  "La asta nu am încă un răspuns cu dovezi, deci nu ghicesc.\n\nPune în căsuță scenariul sau textul clipului și ți-l citesc.";
+function humanReply(text: string) {
+  const folded = fold(text);
+  // „Pun povestea mea sau a altcuiva?” e o întrebare; o poveste cu „ce fac?” la sfârșit e cineva care vorbește.
+  const asks = plainQuestion(folded) || /^[^.,;!?]+[?]\s*$/.test(folded);
+  if (asks && aboutClips.test(folded) && !ownLife(text)) return clipNote;
+  return `${asks ? "La asta nu am găsit un răspuns cu dovezi." : "Te ascult."} ${whatICanDo}`;
+}
 const filterNote =
   "Nicio lege nu spune cât o să vinzi. Pune textul sau poza în căsuță și o trec prin filtru.";
 const sureWords = {
@@ -2543,12 +2569,24 @@ export function readTurn(
   return { ...turn, reply: `${helpNow}\n\n${turn.reply}` };
 }
 
+/* „Cât de bun e textul meu?” și „ce notă dai reclamei?” vorbesc de un text pe care Nous trebuie să-l vadă. */
+const aboutDraft = (text: string) =>
+  /\b(?:text(?:ul|ului)?|fraza|frazele|reclama|reclamei|postarea|scriptul|scenariul|discursul meu|asta)\b|1 ?la ?10|\bcat de b(?:un|ine|n)\b/.test(
+    fold(text),
+  );
+
 /** Despre astea știe Nous și când e vorba de cineva apropiat: „soțul meu e prins într-o sectă”. */
 const aboutPressure = /\b(?:sect[aei]\b|manipul|propagand|escroc|santaj)/;
 /* O întrebare nu e un text care împinge. La una despre viața cuiva rămân doar legile despre ce simte („de ce mi-e frică de
    câini?”), iar legile pentru vânzători, doar la cine vinde: „ultima sută de metri” nu e despre stoc. */
 function answersAsk({ entry, lens = "" }: Finding, text: string) {
-  const feels = ["frica", "recompensa"].includes(lens) || aboutPressure.test(fold(text));
+  const folded = fold(text);
+  const pressed = aboutPressure.test(folded);
+  // „De ce…?” cere o explicație. La „cum pun muzica la clip?”, un cuvânt comun cu o lege nu e un răspuns.
+  const asks = /[?]\s*$/.test(text) || plainQuestion(folded);
+  const sharesAWord = asks && !pressed && !/\bde ce\b/.test(folded);
+  if (sharesAWord && !namedFindings(text).some((item) => item.entry.id === entry.id)) return false;
+  const feels = ["frica", "recompensa"].includes(lens) || pressed;
   if (ownLife(text) || buyerSpeaks(text)) return feels;
   return sellerAsks(text) || !sellersOnly(entry.id);
 }
@@ -2621,6 +2659,7 @@ function readText(
   // O întrebare de vânzător la care nu avem răspuns: se spune, nu se deschide o lege după un cuvânt din titlu.
   if (
     aboutSelling(fold(text)) &&
+    sellerAsks(text) &&
     !buyerAsks(fold(text)) &&
     !buyerSpeaks(text) &&
     !ownLife(text) &&
@@ -2743,6 +2782,9 @@ function readText(
       findings: [],
     };
   }
+  // Fără un text lipit, „cum completez formularul?” și „ce notă iau la bac?” sunt întrebări, nu porunci despre un text.
+  if (questionOnly && findings.length === 0 && /[?]\s*$/.test(text) && !aboutDraft(text))
+    return { reply: humanReply(text), speech: "", task: text, findings: [] };
   if (task) return { reply: replyTo("", speech, task, findings), speech, task, findings };
   if (reading.kind === "answer") return { reply: talk(findings, ""), speech, task, findings };
   // Câteva cuvinte în care nimic nu împinge nu sunt un text de judecat: e cineva care vorbește.

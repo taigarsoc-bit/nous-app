@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { consult, readTurn, replyTo, scoreSpeech, splitJob, talk } from "./agent.ts";
+import { askedAbout } from "./data/intrebari.ts";
 
 const speech =
   "Ultima șansă. Experții spun că toți vecinii au semnat deja împotriva lor. Dacă nu ești cu noi, pierzi tot.";
@@ -949,5 +950,50 @@ describe("creierul", () => {
       ["ce e fogg?", "modelul-fogg"],
     ] as const)
       assert.equal(readTurn(text).findings[0]?.entry.id, id, text);
+  });
+
+  it("o întrebare nu e o poruncă despre un text și nu primește o lege doar pentru un cuvânt comun", () => {
+    for (const text of [
+      "cum completez formularul de la primărie?",
+      "ce notă o să iau la bac?",
+      "e normal să vorbesc singur?",
+      "cât de scurt să fie biletul pentru bunica?",
+      "cum schimb becul din baie?",
+      "ce cadou mic îi iau învățătoarei?",
+      "cât durează până vine răspunsul de la angajator?",
+      "de câte ori repet lecția până o știu?",
+    ]) {
+      const { reply, findings } = readTurn(text);
+      assert.deepEqual(findings, [], text);
+      assert.match(reply, /^La asta nu am găsit un răspuns cu dovezi\./, text);
+    }
+    // Când chiar e vorba de un text, Nous îl cere sau îl citește.
+    assert.match(readTurn("cât de bun e textul meu?").reply, /^Lipește textul întreg/);
+    assert.doesNotMatch(readTurn("Notă 4,9 din 5!").reply, /Lipește textul/);
+  });
+
+  it("„ultima dată” și „a doua șansă” nu grăbesc pe nimeni, „ultima șansă” da", () => {
+    const rushes = (text: string) =>
+      readTurn(text).findings.some((item) => item.entry.id === "scarcitate");
+    for (const text of [
+      "i-am dat o a doua șansă",
+      "ultima dată când am râs nu mai știu",
+      "în ultimul timp nu mai am chef de nimic",
+      "Ce șanse am să intru la facultate?",
+    ])
+      assert.equal(rushes(text), false, text);
+    for (const text of ["Ultima șansă! Mai sunt 3 locuri.", "Ultimele bucăți, 40 de lei."])
+      assert.equal(rushes(text), true, text);
+  });
+
+  it("un răspuns nu se oprește la mijlocul unui citat", () => {
+    const count = (text: string, sign: string) => text.split(sign).length - 1;
+    for (const [law, asks] of Object.entries(askedAbout)) {
+      const ask = asks.trim().split("\n")[0]!;
+      const { reply } = readTurn(ask);
+      for (const line of reply.split("\n"))
+        if (!line.endsWith("…"))
+          assert.equal(count(line, "„"), count(line, "”"), `${law}: ${line}`);
+    }
   });
 });

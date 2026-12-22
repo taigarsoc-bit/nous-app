@@ -141,6 +141,21 @@ describe("de la întrebare la lege", () => {
     }
   });
 
+  it("nici când viața cuiva are vorbe de magazin: card, comandă, programare, reclamă", () => {
+    for (const text of everyday) {
+      assert.deepEqual(opened(text).filter(sellersOnly), [], text);
+      assert.doesNotMatch(readTurn(text).reply, /o trec prin filtru|o să vinzi/, text);
+    }
+    // Aceleași vorbe, la cineva care vinde, deschid legea.
+    for (const [ask, law] of [
+      ["primesc și plata cu cardul la tarabă?", "fara-bancnote"],
+      ["clientele uită de programare, le dau mesaj?", "reamintirile"],
+      ["îi scriu clientei că i-am rezervat rochia?", "pus-deoparte"],
+      ["cum negociez salariul?", "cifra-indrazneata"],
+    ] as const)
+      assert.ok(opened(ask).includes(law), `${ask} [${opened(ask)}]`);
+  });
+
   it("nu repară un cuvânt care e deja bun: șeful nu e setul, preotul nu e prețul", () => {
     for (const text of lines(`
       cum mă împac cu șeful?
@@ -158,6 +173,39 @@ describe("de la întrebare la lege", () => {
       ["cat las din perțul cerut cand se tocmeste", "jumatatea-drumului"],
     ] as const)
       assert.ok(askedLaws(ask).includes(law), `${ask} [${askedLaws(ask)}]`);
+  });
+
+  it("aude un vânzător și când povestește, fără să întrebe", () => {
+    for (const [ask, law] of [
+      ["le trimit oferta de pret si nu mai raspund", "cifra-indrazneata"],
+      ["lumea pune in cos si nu termina comanda", "cost-ascuns"],
+      ["ii sun si imi inchid telefonul", "apel-recitat"],
+      ["oamenii iau proba gratuita si pleaca", "trial-abonament"],
+      ["apar abia pe locul 6 in google", "treapta-licitata"],
+      ["toata lumea zice ca sunt prea scump", "scump-si-bun"],
+      ["testul merge de doua zile si una e deja in fata", "pandirea-cifrei"],
+      ["am dat 200 de lei pe reclama si nu am vandut nimic", "clicuri-amagitoare"],
+    ] as const)
+      assert.ok(opened(ask).includes(law), `${ask} [${opened(ask)}]`);
+  });
+
+  it("la clipuri deschide legea care știe ceva despre ele sau spune că nu știe", () => {
+    for (const [ask, law] of [
+      ["ce fac ca să ajung viral?", "emotie-raspandire"],
+      ["ce face lumea să dea mai departe un clip?", "emotie-raspandire"],
+      ["cum fac un început de clip care stârnește curiozitatea?", "gol-curiozitate"],
+    ] as const)
+      assert.equal(opened(ask)[0], law, `${ask} [${opened(ask)}]`);
+    for (const ask of [
+      "ce muzică merge la clipul meu?",
+      "cât să țină un clip?",
+      "pun subtitrări la clip?",
+      "cum închei un film?",
+    ]) {
+      const { reply, findings } = readTurn(ask);
+      assert.deepEqual(findings, [], ask);
+      assert.match(reply, /^La asta nu am încă un răspuns cu dovezi, deci nu ghicesc\./, ask);
+    }
   });
 
   it("nici la cineva care cumpără, nu vinde", () => {

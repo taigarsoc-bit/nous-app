@@ -276,6 +276,30 @@ describe("întrebările despre reclame", () => {
       );
   });
 
+  it("o reclamă la persoana întâi sau despre clienți se citește ca o reclamă", () => {
+    for (const text of [
+      "Vând miere de la stupina mea. Borcanul de un kilogram e 40 de lei.",
+      "Fac torturi la comandă în Iași. Sună-mă cu trei zile înainte.",
+      "Caut familii care vor legume fără chimicale. Le aduc acasă, sâmbăta, 100 de lei coșul.",
+      "Clienții noștri nu așteaptă niciodată mai mult de o zi.",
+      "Cât plătești pe lună la curent? Cu panourile noastre, clienții plătesc în medie cu 40% mai puțin. Măsurat pe 120 de case.",
+    ])
+      assert.doesNotMatch(readTurn(text).reply, /Cum o folosești:/, text);
+  });
+
+  it("cine se plânge de reclame, de un vânzător sau de o comandă nu vinde nimic", () => {
+    for (const text of [
+      "m-am săturat de reclame la televizor",
+      "nu mai vreau să primesc reclame",
+      "m-a reclamat vecina la poliție",
+      "copiii mei vor să fie influenceri",
+    ]) {
+      const { reply, findings } = readTurn(text);
+      assert.deepEqual(findings, [], text);
+      assert.match(reply, /^Te ascult\./, text);
+    }
+  });
+
   it("un mesaj despre viața cuiva primește un om de ascultat, nu sfaturi de vânzare", () => {
     for (const text of `
       m-am certat cu soția și nu mai vorbim de trei zile
