@@ -208,7 +208,7 @@ function mLength(T) {
 /* ---------- apelul în care se vinde ceva ---------- */
 /* „ce spun la telefon”, „scenariu de apel”; nu telefonul pe care îl vinzi și nici apelul către donatori */
 const M_CALL =
-  /\b(?:scenariu|script|text|discutie|convorbire|spun|zic|spune|zice|vanzar[ei]|vand|vinde|vindem|sun|suna|sunam)\b[^.\n]{0,40}\b(?:la|prin) telefon\b|\b(?:scenariu|script)[a-z]* (?:de|pentru) (?:telefon|apel)|\b(?:vanzar[ei]|discuti[ei]|convorbir[ei]|scenariu|script|apel[a-z]*) telefonic|\bapel(?:ul|uri|urile)? (?:de vanz|comercial|rece|catre client)|\btelevanz|\bcall ?center|\bcold ?call/;
+  /\b(?:scenariu|script|text|discutie|convorbire|spun|zic|spune|zice|vanzar[ei]|vand|vinde|vindem|sun|suna|sunam)\b[^.\n]{0,40}\b(?:la|prin) telefon\b|\b(?:scenariu|script)[a-z]* (?:(?:de|pentru) )?(?:telefon|apel)|\b(?:vanzar[ei]|discuti[ei]|convorbir[ei]|scenariu|script|apel[a-z]*) telefonic|\bapel(?:ul|uri|urile)? (?:(?:de )?vanz|comercial|rece|catre client)|\btelevanz|\bcall ?center|\bcold ?call|\bcand (?:(?:il|ii|o|le) )?(?:sun|sunam) [^.\n]{0,20}\b(?:client|cumparator|abonat|firme\b)/;
 /* recepția, livrarea și interviurile nu vând nimic */
 const M_NOT_SALE =
   /\b(?:programar|recepti|confirmar|livrar|curier|interviu|angajar|urgent|comand|rezervar)/;
@@ -216,6 +216,9 @@ const M_NOT_SALE =
 const M_INBOUND =
   /\b(?:ma|ne|te|va|il|o) suna\b|\b(?:a|au|m-a|ne-a) sunat\b|\b(?:cand|daca) (?:suna|intreaba)\b|\bsuna (?:un|o|cineva|client)|\braspund|\bintreaba de pret|\b(?:robot|mesageri|casut)/;
 const M_PICKED = /\b(?:ai|ati) sunat\b|\bcu ce (?:va|te) (?:pot|putem) ajuta/;
+/* „dulapul e gata, mai aveți de plată 400 de lei”: suni pentru ceva deja cumpărat, nu ca să vinzi */
+const M_DONE =
+  /\b(?:e|este|sunt) gata\b|\bde plat(?:a|it)\b|\bintarzi|\bmai tarziu\b|\ba(?:u)? (?:ajuns|sosit)\b|\b(?:il|o|ii|le) puteti (?:lua|ridica)\b/;
 /* apelul e sigur unul de vânzare; altfel, ce lipsește e doar un sfat */
 const M_PITCH = /\b(?:vanz|vand|vind|ofert|promo|televanz|clienti noi|rece\b|cold)/;
 const M_WHO =
@@ -224,15 +227,18 @@ const M_WHO =
 const M_CARD =
   /(?<![\p{L}\p{N}] )(?<![\p{L}\p{N}])(?!(?:Bun[aă]|Salut|Alo|Nea[tț]a|Servus|Hei|Doamn[aăe]|Domnu?l?e?|Dragă?|Stimat[aăe]?)[\s,!])\p{Lu}\p{Ll}+(?: \p{Lu}\p{Ll}+)?\s*[,–-]\s*\p{Lu}[\p{L}&]+/u;
 const M_WHY =
-  /\b(?:ofert|propu[ns]|vand|vindem|vanz|prezent|promo|reducer|produs|servici|abonament|colabor|comand|pret|catalog|colecti|noutat|revizi|comercial|demonstrat|contract)/;
+  /\b(?:ofert|propu[ns]|vand|vindem|vanz|prezent|(?:va|iti) prezint|promo|reducer|produs|servici|abonament|colabor|comand|pret|catalog|colecti|noutat|revizi|comercial|demonstrat|contract)/;
 /* un pretext în locul scopului adevărat */
 const M_COVER =
   /\b(?:sondaj|chestionar|studiu|premi|castigat|selectat|tragere|cadou|(?:scurta|cateva) intreb)/;
 function mCall(T) {
   const what = mWhat(T);
   if (!M_CALL.test(what) || (M_NOT_SALE.test(what) && !/\bvanz/.test(what))) return null;
-  if (M_INBOUND.test(what) || M_PICKED.test(T.fold)) return null;
-  if (!mSells(T) && !/\b(?:vanz|vand|ofert|promo|propun)/.test(`${what} ${T.fold}`)) return null;
+  if (pPrivate(T) || M_INBOUND.test(what) || M_PICKED.test(T.fold)) return null;
+  const sale = M_PITCH.test(what) || A_SALE.test(T.fold);
+  if (!sale && (M_THEIRS.test(T.fold) || M_DONE.test(T.fold))) return null;
+  if (!mSells(T) && !/\b(?:vanz|vand|vind|ofert|promo|propun)/.test(`${what} ${T.fold}`))
+    return null;
   const open = words(T.o.text).slice(0, M_START).join(" "),
     start = foldKeep(open),
     who = M_WHO.test(start) || M_CARD.test(open),
@@ -264,18 +270,40 @@ const M_SOON =
 const M_LATER = new RegExp(
   `\\b${M_WILL}[^.!?\\n]{0,60}\\b${M_SOON}|\\b${M_SOON}[^.!?\\n]{0,30}\\b${M_WILL}`,
 );
-const M_WHEN =
-  /\b(?:azi|astazi|maine|diseara|in (?:cel mult |maxim(?:um)? )?(?:\d+|o|doua|trei|cateva) (?:de )?(?:minut|or[ae]|zi|zile)|pana la \d|ora \d|\d{1,2}[:.]\d{2}\b)/;
+/* „azi până seara”, „în 48h”, „2-3 zile lucrătoare”, „pe 14”, „după Paște”: orice arată că cineva s-a gândit la un termen */
+const M_WHEN = new RegExp(
+  `\\b(?:${[
+    "azi|astazi|maine|diseara",
+    "(?:\\d+ ?(?:[-–] ?\\d+ ?)?|in (?:cel mult |maxim(?:um)? |vreo )?(?:o|doua|trei|patru|cinci|cateva)(?: ?[-–] ?[a-z]+)? )(?:de )?(?:minut[a-z]*|or[ae]|h|zi|zile|saptaman[a-z]*)\\b",
+    "pana (?:la (?:\\d|pranz|amiaza)|seara|dimineata)",
+    "(?:sfarsitul|finalul|cursul) (?:zilei|saptamanii|lunii)",
+    "(?:saptamana|luna) (?:asta|aceasta|viitoare)",
+    "(?:intre|pe|pe la|dupa|ora|orele|in jur de|in jurul orei) \\d{1,2}\\b",
+    "dupa (?:pasti|paste|craciun|revelion|anul nou|sarbatori)",
+    "\\d{1,2}[:.]\\d{2}\\b",
+  ].join("|")})`,
+);
 /* Se promite ceva unui client. „O să te sun cât mai repede, sunt la medic” e între apropiați, iar acolo nu cer un termen. */
 const M_REPLY =
   /\b(?:raspuns|automat|client|abonat|cumparator|suport|pacient|cursant|reclamat|sesizar)/;
 const M_FORMAL =
   /\b(?:dumneavoastra|dvs|solicitar|cererea|sesizar|reclamati|echipa|colegi[a-z]*|client[a-z]*|(?:iti|va) multumim|multumim (?:pentru|ca)|va vom)\b/;
+/* „Am primit azi mesajul” spune când a ajuns, nu când răspunzi: ce s-a întâmplat deja iese din text înainte să caut termenul */
+const M_BEFORE =
+  "\\b(?:am (?:primit|citit|vazut|inregistrat)|ati (?:scris|trimis|sunat|comandat|platit|cerut|cumparat|reclamat|asteptat))\\b";
+const M_PAST = new RegExp(`${M_BEFORE}[^,;:]*?(?=\\s(?:si|iar|dar|deci)\\b|[,;:]|$)`);
+const mAhead = (T) =>
+  T.said
+    .map(foldKeep)
+    .map((s) => (M_LATER.test(s) ? s.replace(M_PAST, " ") : M_PAST.test(s) ? "" : s))
+    .join("\n")
+    .replace(R_MONEY, " ");
 function mWho(T) {
   const hit = M_LATER.exec(T.fold);
   if (!hit || pPrivate(T)) return null;
   if (!M_REPLY.test(mWhat(T)) && !M_FORMAL.test(T.fold)) return null;
-  if (M_WHEN.test(T.fold.replace(R_MONEY, " ")) || A_DAY.test(T.fold) || pDated(T))
+  const ahead = mAhead(T);
+  if ([M_WHEN, A_DAY, R_DATE].some((re) => re.test(ahead)))
     return { ok: true, detail: "spui și până când" };
   const soon = new RegExp(M_SOON).exec(hit[0])[0];
   return {

@@ -656,6 +656,35 @@ describe("ce scrie lângă fiecare", () => {
       assert.ok(!failed(rule("r31", [ANY, what, plea])), what);
     assert.ok(rule("r31", [POST, "", "Dacă nu cumpărați, rămânem fără bani de chirie."]).stop);
   });
+  it("suni pentru ceva deja cumpărat, acasă sau la bancă: nu e un apel în care vinzi", () => {
+    const call = (what, text) => rule("r70", [ANY, what, text]);
+    for (const [what, text] of [
+      [
+        "ce spun la telefon unui client",
+        "Bună ziua! Dulapul e gata, mai aveți 400 de lei de plată.",
+      ],
+      ["ce ii spun mamei la telefon", "Buna, mama! Aduc si vinul ala de 30 de lei."],
+      ["discuție la telefon cu banca", "Bună ziua! Mi s-au luat 50 de lei comision. De ce?"],
+    ])
+      assert.ok(call(what, text).na, what);
+    const cold = "ce spun când sun un client nou";
+    assert.ok(failed(call(cold, "Bună ziua! Aveți un minut? Vindem uși, 900 de lei bucata.")));
+    assert.ok(call(cold, "Bună ziua, mă numesc Radu, de la Uși Bune. Vindem uși.").ok);
+  });
+  it("ziua în care a venit mesajul nu e termenul la care răspunzi", () => {
+    const answer = (text) => rule("r71", [ANY, "răspuns pentru un client", text]);
+    for (const text of [
+      "Am primit azi mesajul dumneavoastră. Vă contactăm în cel mai scurt timp.",
+      "Am primit marți cererea și revenim cât mai repede.",
+    ])
+      assert.ok(failed(answer(text)), text);
+    for (const text of [
+      "Am primit azi mesajul și vă răspundem cât mai repede, până mâine.",
+      "Revenim cât mai repede, în 48h.",
+      "Vă răspundem cât mai curând, după Paște.",
+    ])
+      assert.ok(answer(text).ok && !answer(text).na, text);
+  });
   it("codul produsului și cel de la ușă nu sunt coduri de reducere", () => {
     for (const text of [
       "Scaun de birou, cod SC204, redus cu 20%, la 389 lei.",
