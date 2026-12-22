@@ -16,17 +16,21 @@ export const part2: Entry[] = [
     evidence:
       "La animale, antrenamentul lung face apăsarea levierului rezistentă la devalorizare. Ouellette și Wood, 1998: 64 de studii. La fapte zilnice sau săptămânale, în context stabil, comportamentul trecut a prezis viitorul cu beta 0,45, intenția cu 0,27. La fapte anuale, în context instabil, intenția a prezis cu 0,62, comportamentul trecut cu 0,12.",
     signature: "Te trezești la jumătatea gestului. Motivația a fost ocolită.",
-    recognize: "Dacă schimbarea ține doar cât ești motivat, supraveghezi o rutină, nu ai schimbat un obicei.",
-    design: "Leagă acțiunea nouă de un indiciu existent. Fă primul pas prea mic ca să ceară decizie. Ca să omori o rutină, schimbă contextul.",
+    recognize:
+      "Dacă schimbarea ține doar cât ești motivat, supraveghezi o rutină, nu ai schimbat un obicei.",
+    design:
+      "Leagă acțiunea nouă de un indiciu existent. Fă primul pas prea mic ca să ceară decizie. Ca să omori o rutină, schimbă contextul.",
     refuse: "Nu vinde voință oamenilor care trăiesc în același cuib de indicii.",
-    limits: "Bucla indiciu-rutină-recompensă e utilă și incompletă. Nu orice repetiție devine obicei.",
+    limits:
+      "Bucla indiciu-rutină-recompensă e utilă și incompletă. Nu orice repetiție devine obicei.",
     tags: ["obicei", "habit", "striatum", "indiciu", "rutina"],
     related: ["rpe", "intentii-implementare", "frictiune"],
     protocols: [
       {
         cite: "Ouellette & Wood, Psychological Bulletin, 1998",
         n: "64 de studii independente",
-        result: "În context stabil, comportamentul trecut beta 0,45, intenția 0,27. În context instabil, intenția 0,62, comportamentul trecut 0,12.",
+        result:
+          "În context stabil, comportamentul trecut beta 0,45, intenția 0,27. În context instabil, intenția 0,62, comportamentul trecut 0,12.",
         status: "ține",
       },
     ],
@@ -45,9 +49,12 @@ export const part2: Entry[] = [
       "Nu există un centru al prospectului. Referința e psihologică și se mută prin încadrare, fără să schimbi matematica. Striatul și prefrontalul medial poartă evaluarea relativă.",
     evidence:
       "Tversky și Kahneman, Science, 1981, problema bolii asiatice. Rama de vieți salvate, N = 152: 72% au ales salvarea sigură a 200. Rama de vieți pierdute, N = 155: 22% au ales moartea sigură a 400, 78% riscul. Aceleași numere, preferințe inversate.",
-    signature: "Refuzi un schimb cu valoare așteptată pozitivă doar pentru că există o pierdere pe masă.",
-    recognize: "Întreabă față de ce zero e măsurată disputa. Adesea zero-ul a fost mutat, nu faptele.",
-    design: "Încadrează costul inacțiunii fără să minți cifrele. Spune ambele rame când decizia e a omului.",
+    signature:
+      "Refuzi un schimb cu valoare așteptată pozitivă doar pentru că există o pierdere pe masă.",
+    recognize:
+      "Întreabă față de ce zero e măsurată disputa. Adesea zero-ul a fost mutat, nu faptele.",
+    design:
+      "Încadrează costul inacțiunii fără să minți cifrele. Spune ambele rame când decizia e a omului.",
     refuse: "Nu ascunde rama de pierdere ca să împingi un risc pe care nu ți l-ai asuma.",
     limits: "Teoria descrie laboratorul mai bine decât viața, unde există țeluri și identitate.",
     tags: ["prospect", "kahneman", "tversky", "pierdere", "risc", "referinta"],
@@ -69,8 +76,10 @@ export const part2: Entry[] = [
       "Tversky și Kahneman, Science, 1981. N = 152: 72% au ales programul sigur când rama era de vieți salvate. N = 155: 78% au ales riscul când rama era de vieți pierdute. Levin și colegii au separat rama de risc, rama de atribut și rama de scop. Efectele sunt mai tari când echivalența nu e vizibilă.",
     signature: "Două descrieri ale aceluiași obiect, alese diferit după verb.",
     recognize: "Rescrie propoziția cu semnul schimbat. Dacă preferința se răstoarnă, erai în ramă.",
-    design: "Alege rama care face vizibil ce omul vrea să vadă la rece. Arată și cealaltă când miza e ireversibilă.",
-    refuse: "Nu forța un da printr-o ramă de pierdere pe care întrebarea echivalentă nu l-ar primi.",
+    design:
+      "Alege rama care face vizibil ce omul vrea să vadă la rece. Arată și cealaltă când miza e ireversibilă.",
+    refuse:
+      "Nu forța un da printr-o ramă de pierdere pe care întrebarea echivalentă nu l-ar primi.",
     limits: "Cine vede ambele rame deodată e mai puțin captiv. Nu e o sentință asupra prostiei.",
     tags: ["incadrare", "framing", "prospect", "limbaj"],
     related: ["prospect", "sisteme-duale", "arhitectura-alegerii"],
@@ -90,10 +99,13 @@ export const part2: Entry[] = [
     evidence:
       "Kahneman, Knetsch și Thaler, 1990, experimentul 5: 59 de oameni, 29 de cumpărători și 30 de vânzători. Mediana de vânzare a cănii a fost 5,75 dolari, mediana de cumpărare 2,25. Mediile: 5,78 și 2,21. S-au făcut 6 schimburi din 14,5 așteptate.",
     signature: "Găsești motive să păstrezi lucrul abia după ce l-ai ținut în mână.",
-    recognize: "Dacă singurul motiv să continui e că ai băgat deja bani sau timp, întreabă-te ce ai alege dacă ai începe azi.",
-    design: "Lasă o ieșire ușoară, cu retur simplu și spus din timp. Cine știe că poate da înapoi se teme, probabil, mai puțin să încerce.",
+    recognize:
+      "Dacă singurul motiv să continui e că ai băgat deja bani sau timp, întreabă-te ce ai alege dacă ai începe azi.",
+    design:
+      "Lasă o ieșire ușoară, cu retur simplu și spus din timp. Cine știe că poate da înapoi se teme, probabil, mai puțin să încerce.",
     refuse: "Nu spune „e deja al tău” despre ceva ce omul nu are, ca să-l doară renunțarea.",
-    limits: "Uneori refuzul de risc e precauție, nu o greșeală de judecată. Ruina reală nu e o cană. Abonamentele plătite degeaba au și altă explicație: uitarea și efortul de a opri. Vezi „Fricțiunea”.",
+    limits:
+      "Uneori refuzul de risc e precauție, nu o greșeală de judecată. Ruina reală nu e o cană. Abonamentele plătite degeaba au și altă explicație: uitarea și efortul de a opri. Vezi „Fricțiunea”.",
     tags: ["pierdere", "endowment", "dotare", "status quo", "thaler", "cana"],
     related: ["prospect", "angajament-prealabil", "scarcitate", "frictiune"],
   },
@@ -112,17 +124,22 @@ export const part2: Entry[] = [
     evidence:
       "Tversky și Kahneman, Science, 1974: medianele pentru procentul țărilor africane din ONU au fost 25 și 45, după ancorele 10 și 65. Textul demonstrației nu dă N. La produsul 1×2×…×8, mediana a fost 512 în ordine crescătoare și 2.250 în ordine descrescătoare. Răspunsul corect e 40.320. Nici acolo textul nu dă N. Klein și colab., Social Psychology, 2014: 36 de eșantioane, 6.344 de oameni în tot proiectul. Pe cele patru întrebări de ancorare, efectul ponderat a fost d = 2,42, 2,23, 1,79 și 1,17. Toate cele 36 de eșantioane au ieșit în direcția așteptată. La bani, efectul e mai mic: pe 53 de studii despre cât ai plăti sau cu cât ai vinde, legătura e r = 0,27, interval 0,19–0,34 (Li, Maniadis și Sedikides, Journal of Behavioral and Experimental Economics, 2021).",
     signature: "Prima sumă spusă pare, de acolo înainte, cea normală.",
-    recognize: "Scrie-ți singur un interval înainte să vezi cifra lor. Dacă apoi îl muți spre ea, te-a tras după ea.",
-    design: "Primul număr pe care îl arăți poate trage estimarea spre el, așa că pune unul adevărat. La un preț tăiat, legea cere ca prețul vechi să fie, de regulă, cel mai mic preț al tău din ultimele 30 de zile dinaintea reducerii (HG 947/2000, articolul 4¹).",
-    refuse: "Nu inventa prețuri vechi sau statistici de deschidere ca să muți estimarea. Un preț vechi umflat e și ilegal (HG 947/2000).",
-    limits: "Cifrele mari vin din întrebări de cultură generală, nu din cumpărături. La bani, efectul e mai mic și diferă mult de la un studiu la altul. O singură încercare pe tine nu dovedește efectul: el se vede între grupuri.",
+    recognize:
+      "Scrie-ți singur un interval înainte să vezi cifra lor. Dacă apoi îl muți spre ea, te-a tras după ea.",
+    design:
+      "Primul număr pe care îl arăți poate trage estimarea spre el, așa că pune unul adevărat. La un preț tăiat, legea cere ca prețul vechi să fie, de regulă, cel mai mic preț al tău din ultimele 30 de zile dinaintea reducerii (HG 947/2000, articolul 4¹).",
+    refuse:
+      "Nu inventa prețuri vechi sau statistici de deschidere ca să muți estimarea. Un preț vechi umflat e și ilegal (HG 947/2000).",
+    limits:
+      "Cifrele mari vin din întrebări de cultură generală, nu din cumpărături. La bani, efectul e mai mic și diferă mult de la un studiu la altul. O singură încercare pe tine nu dovedește efectul: el se vede între grupuri.",
     tags: ["ancorare", "anchoring", "estimare", "negociere", "tversky"],
     related: ["sisteme-duale", "disponibilitate", "arhitectura-alegerii", "pret-taiat"],
     protocols: [
       {
         cite: "Tversky & Kahneman, Science, 1974",
         n: "nu e un experiment cu N citit aici. demonstrația din 1974 nu dă N",
-        result: "Medianele pentru procentul țărilor africane din ONU au fost 25 și 45, după ancorele 10 și 65.",
+        result:
+          "Medianele pentru procentul țărilor africane din ONU au fost 25 și 45, după ancorele 10 și 65.",
         status: "ține",
       },
       {
@@ -155,11 +172,14 @@ export const part2: Entry[] = [
       "Conflictul dintre fapt și convingere aprinde cingulatul. Respingerea faptului stinge conflictul mai ieftin decât actualizarea modelului.",
     evidence:
       "Wason: oamenii confirmă regula, nu o falsifică. Lord, Ross și Lepper, 1979: aceleași studii polarizează părerile deja formate.",
-    signature: "Bibliografie într-o singură direcție și surpriză că există oameni informați de cealaltă parte.",
-    recognize: "Scrie ce observație ți-ar schimba părerea. Dacă nu există, ai o identitate, nu o ipoteză.",
+    signature:
+      "Bibliografie într-o singură direcție și surpriză că există oameni informați de cealaltă parte.",
+    recognize:
+      "Scrie ce observație ți-ar schimba părerea. Dacă nu există, ai o identitate, nu o ipoteză.",
     design: "Dă cuiva sarcina, nu doar dreptul, să omoare ipoteza înainte de concluzie.",
     refuse: "Nu hrăni pe nimeni într-un singur sens și numi asta informare.",
-    limits: "Perseverența e uneori corectă. Biasul începe când standardul se schimbă după direcție.",
+    limits:
+      "Perseverența e uneori corectă. Biasul începe când standardul se schimbă după direcție.",
     tags: ["confirmare", "wason", "ipoteza", "polarizare", "lord"],
     related: ["ratiune-identitara", "predictie", "gandire-grup"],
     protocols: [
@@ -194,7 +214,8 @@ export const part2: Entry[] = [
     evidence:
       "Tversky și Kahneman, Cognitive Psychology, 1973, studiul 3: 152 de oameni. 105 au judecat prima poziție mai probabilă pentru majoritatea literelor K, L, N, R, V. 47 au judecat a treia. Mediana raportului estimat a fost 2:1 pentru fiecare literă, deși toate cinci sunt mai frecvente pe poziția a treia. Lichtenstein și colegii, 1978, experimentul 1: 51 de bărbați și 60 de femei, plus 77 de membre ale Ligii Alegătoarelor. Frecvențele mici au fost supraestimate, cele mari subestimate. Ebersole și colegii, Many Labs 3, 2016: pe 3.088 de oameni, 1.612 au favorizat primul loc, d = 0,09. Originalul fusese d = 0,82.",
     signature: "O anecdotă recentă bate un tabel. Cunosc pe cineva e trăit ca frecvență.",
-    recognize: "Caută numitorul. De câte ori la mia de ocazii, nu în poveștile pe care le poți spune.",
+    recognize:
+      "Caută numitorul. De câte ori la mia de ocazii, nu în poveștile pe care le poți spune.",
     design: "Un risc real și invizibil are nevoie de imagine corectă și de cifră, împreună.",
     refuse: "Nu selecta ororile cele mai disponibile ca să umfli un risc mic.",
     limits: "Euristica e bună când lumea, nu un filtru, a scris memoria.",
@@ -239,9 +260,12 @@ export const part2: Entry[] = [
     evidence:
       "Festinger și Carlsmith, 1959: 71 de studenți, 11 scoși, 20 de oameni în fiecare condiție. Plăcerea sarcinii, de la −5 la +5, a fost −0,45 în control, +1,35 după un dolar și −0,05 după 20 de dolari. Brehm, 1956: 225 de studente înscrise. În celula de disonanță mare fără informație, N = 27, obiectul respins a scăzut cu 0,66. La cadou, N = 30, nota corectată a rămas 0,00; nota brută a coborât cu 0,40.",
     signature: "Entuziasmul pentru o decizie proastă crește exact după ce ieșirea s-a închis.",
-    recognize: "Dacă lauda crește după ireversibilitate, s-a închis disonanța, nu s-a descoperit valoarea.",
-    design: "Ține deciziile reversibile cât timp înveți. Reversibilitatea reduce nevoia de a te minți că ai ales perfect.",
-    refuse: "Nu forța un compromis murdar mic ca să obligi omul să-și rescrie valorile în jurul lui.",
+    recognize:
+      "Dacă lauda crește după ireversibilitate, s-a închis disonanța, nu s-a descoperit valoarea.",
+    design:
+      "Ține deciziile reversibile cât timp înveți. Reversibilitatea reduce nevoia de a te minți că ai ales perfect.",
+    refuse:
+      "Nu forța un compromis murdar mic ca să obligi omul să-și rescrie valorile în jurul lui.",
     limits: "Sub constrângere clară, am fost obligat ajunge ca explicație și disonanța scade.",
     tags: ["disonanta", "festinger", "brehm", "alegere", "justificare", "1956"],
     related: ["conflict-acc", "consistenta", "confirmare"],
@@ -264,7 +288,8 @@ export const part2: Entry[] = [
     recognize: "Dacă singura unealtă e să nu se vadă, emoția decide pe dedesubt.",
     design: "Numeste emoția și scopul ei, apoi schimbă interpretarea sau situația.",
     refuse: "Nu cere suprimarea ca profesionalism. Pierzi informația și păstrezi alarma.",
-    limits: "Furia la o nedreptate reală e informație. A o dizolva prea devreme poate fi complicitate.",
+    limits:
+      "Furia la o nedreptate reală e informație. A o dizolva prea devreme poate fi complicitate.",
     tags: ["emotie", "gross", "reevaluare", "suprimare", "reglare"],
     related: ["interoceptie", "salienta", "control-executiv"],
     protocols: [
@@ -299,10 +324,12 @@ export const part2: Entry[] = [
     evidence:
       "Situația stranie. Hazan și Shaver la adulți. Longitudinalele arată continuitate fără destin: o relație sigură ulterioară poate actualiza așteptarea.",
     signature: "Sub stres, unii dispar, alții urmăresc, alții cer și se potolesc.",
-    recognize: "Retragerea nu e lipsă de iubire, iar intensitatea nu e dovada ei. Sunt strategii de proximitate.",
+    recognize:
+      "Retragerea nu e lipsă de iubire, iar intensitatea nu e dovada ei. Sunt strategii de proximitate.",
     design: "Siguranța vine din răspunsuri repetate și previzibile, nu din discursuri.",
     refuse: "Nu folosi frica de abandon ca instrument.",
-    limits: "Etichetele populare sunt grosiere. Un stil nu scuză cruzimea și nu se pune dintr-o ceartă.",
+    limits:
+      "Etichetele populare sunt grosiere. Un stil nu scuză cruzimea și nu se pune dintr-o ceartă.",
     tags: ["atasament", "bowlby", "ainsworth", "relatie", "siguranta"],
     related: ["reglare-emotie", "salienta", "sine-narativ"],
     protocols: [
@@ -329,9 +356,11 @@ export const part2: Entry[] = [
       "Hipocampul leagă, nu ștampilează adevărul. Monitorizarea sursei e prefrontală și cedează când atenția e ocupată.",
     evidence:
       "Loftus: presupozițiile schimbă relatările. Implantarea unui eveniment reușește la o minoritate, prin sugestie repetată. Destul cât să conteze.",
-    signature: "Detalii senzoriale adăugate pe parcurs și certitudine care crește după repovestire.",
+    signature:
+      "Detalii senzoriale adăugate pe parcurs și certitudine care crește după repovestire.",
     recognize: "Întreabă de sursă înainte de detalii. Ce ai aflat mai târziu.",
-    design: "Consemnează înainte de discuția comună. Discuția aliniază amintirile și fabrică convergență.",
+    design:
+      "Consemnează înainte de discuția comună. Discuția aliniază amintirile și fabrică convergență.",
     refuse: "Nu sugera un vinovat și apoi cere căutarea până îl găsește.",
     limits: "Memoria reconstructivă nu face relatările inutile. Face procedura parte din probă.",
     tags: ["memorie falsa", "loftus", "sugestie", "martor"],
@@ -382,7 +411,8 @@ export const part2: Entry[] = [
     evidence:
       "Jones și Harris, 1967: un eseu impus e tot atribuit parțial autorului. Ross, Amabile și Steinmetz, 1977: 18 perechi de bărbați și 18 de femei. În condiția experimentală, concurentul s-a notat 41,3 și l-a notat pe cel care punea întrebările 66,8. Cel care întreba s-a notat 53,5 și l-a notat pe concurent 50,6. Efectul e real, mai modest decât legenda, și variază cultural.",
     signature: "O propoziție despre caracter unde încăpea una despre presiune.",
-    recognize: "Întreabă în ce situație ar face și un om ca mine același lucru. A explica nu înseamnă a ierta.",
+    recognize:
+      "Întreabă în ce situație ar face și un om ca mine același lucru. A explica nu înseamnă a ierta.",
     design: "Schimbă indiciile, norma, oboseala, frica. Dacă fapta se schimbă, cauza era în câmp.",
     refuse: "Nu lipi un viciu de o categorie ca să nu-i mai vezi condițiile.",
     limits: "Situația nu anulează responsabilitatea. Uneori dispoziția chiar e stabilă.",
@@ -392,7 +422,8 @@ export const part2: Entry[] = [
       {
         cite: "Ross, Amabile & Steinmetz, JPSP, 1977, experimentul 1",
         n: "18 perechi de bărbați și 18 de femei; în condiția experimentală, 24 pe rol",
-        result: "După joc, concurentul s-a notat 41,3 și l-a notat pe cel care întreba 66,8. Cel care întreba s-a notat 53,5 și l-a notat pe concurent 50,6. În control, concurentul l-a notat pe cel care întreba 50,3.",
+        result:
+          "După joc, concurentul s-a notat 41,3 și l-a notat pe cel care întreba 66,8. Cel care întreba s-a notat 53,5 și l-a notat pe concurent 50,6. În control, concurentul l-a notat pe cel care întreba 50,3.",
         status: "ține",
       },
       {

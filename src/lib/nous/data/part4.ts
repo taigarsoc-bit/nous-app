@@ -17,10 +17,22 @@ export const part4: Entry[] = [
       "Johnson și Goldstein, Science, 2003, 161 de oameni întrebați pe internet dacă ar dona organe: 42% au fost de acord când trebuiau să se înscrie (opt-in), 82% când erau înscriși din start (opt-out), 79% când nu era pus nimic din start. Între țări, cele două feluri nu se suprapun, le despart aproape 60 de puncte: Danemarca are 4,25%, Austria 99,98%. Țările nu sunt un experiment. Jachimowicz și colegii, Behavioural Public Policy, 2019, 58 de studii, 73.675 de oameni: varianta pusă din start e aleasă mai des, d = 0,68, interval 0,53–0,83, cam 27 de puncte la alegerile cu da sau nu. Zece studii nu au găsit nimic sigur, iar două au găsit invers. Despre ghionturi în general, sintezele se contrazic: după corecția pentru studiile nepublicate, Maier și colegii, PNAS, 2022, nu mai găsesc dovada unui efect mediu.",
     signature: "Oamenii spun că au ales, iar alegerea coincide cu căsuța deja bifată.",
     recognize: "Caută ce se întâmplă dacă nu faci nimic. Acolo stă alegerea făcută în locul tău.",
-    design: "Pune din start varianta pe care cei mai mulți ar alege-o după ce li se explică, dar numai unde nu costă bani și nu cere un acord: ordinea din listă, mărimea recomandată. Lasă ieșirea ușoară și spune că ai pus ceva din start. Dacă ghiontul nu mai merge când îl spui, era o manipulare.",
-    refuse: "Nu ascunde costuri în varianta pusă din start și nu îngreuna ieșirea: atunci ghiontul devine capcană. O căsuță bifată dinainte nu ține loc de acord, nici la o plată în plus (OUG 34/2014, articolul 22), nici la datele omului (GDPR).",
-    limits: "Varianta pusă din start nu face bun un lucru prost, doar face să fie ales mai des. Efectul diferă mult de la un loc la altul, deci încearcă la tine. La bani și la date, căsuța rămâne goală.",
-    tags: ["nudge", "thaler", "implicit", "arhitectura", "alegere", "sunstein", "johnson", "goldstein"],
+    design:
+      "Pune din start varianta pe care cei mai mulți ar alege-o după ce li se explică, dar numai unde nu costă bani și nu cere un acord: ordinea din listă, mărimea recomandată. Lasă ieșirea ușoară și spune că ai pus ceva din start. Dacă ghiontul nu mai merge când îl spui, era o manipulare.",
+    refuse:
+      "Nu ascunde costuri în varianta pusă din start și nu îngreuna ieșirea: atunci ghiontul devine capcană. O căsuță bifată dinainte nu ține loc de acord, nici la o plată în plus (OUG 34/2014, articolul 22), nici la datele omului (GDPR).",
+    limits:
+      "Varianta pusă din start nu face bun un lucru prost, doar face să fie ales mai des. Efectul diferă mult de la un loc la altul, deci încearcă la tine. La bani și la date, căsuța rămâne goală.",
+    tags: [
+      "nudge",
+      "thaler",
+      "implicit",
+      "arhitectura",
+      "alegere",
+      "sunstein",
+      "johnson",
+      "goldstein",
+    ],
     related: ["frictiune", "incadrare", "control-executiv"],
   },
   {
@@ -38,9 +50,12 @@ export const part4: Entry[] = [
     evidence:
       "Thaler și Benartzi, 2004, prima firmă: 315 eligibili. 162 din 207 cărora li s-a oferit planul au intrat. Rata a urcat de la 3,5% la 13,6% în patru măriri. 80% au rămas. Nu e un experiment randomizat.",
     signature: "Mulțumești azi pentru o constrângere pe care mâine o vei detesta o oră.",
-    recognize: "Dacă planul depinde de voi fi puternic vineri seara, e o speranță despre un străin.",
-    design: "Angajamentul să fie ales de om, cu cost pe măsura scopului lui și cu o ieșire pentru urgențe reale.",
-    refuse: "Nu lega pe cineva de un angajament neînțeles la rece și nu folosi rușinea ca frânghie. Ulise a cerut singur să fie legat.",
+    recognize:
+      "Dacă planul depinde de voi fi puternic vineri seara, e o speranță despre un străin.",
+    design:
+      "Angajamentul să fie ales de om, cu cost pe măsura scopului lui și cu o ieșire pentru urgențe reale.",
+    refuse:
+      "Nu lega pe cineva de un angajament neînțeles la rece și nu folosi rușinea ca frânghie. Ulise a cerut singur să fie legat.",
     limits: "Angajamentele prea dure sunt tăiate. O frânghie ocolită nu a fost un angajament.",
     tags: ["angajament", "precommitment", "ulise", "amanare", "benartzi"],
     related: ["intentii-implementare", "obicei", "aversiune-pierdere"],
@@ -59,11 +74,16 @@ export const part4: Entry[] = [
       "Nu e o scanare a creierului. S-au măsurat fapte: abonamente oprite, cumpărături, plecări din magazin și căsuțe lăsate bifate.",
     evidence:
       "Einav, Klopack și Mahoney, American Economic Review, 2025: când cardul se schimbă, plata trebuie de obicei confirmată din nou, iar atunci pleacă, pe lună, de patru ori mai mulți abonați decât în rest. Unal și Park, Management Science, 2023 (am citit rezumatul și comunicatul universității): 977 de clienți care au trecut singuri la cumpărarea dintr-o apăsare au cheltuit în medie cu 28,5% mai mult; nu au fost trași la sorți. Huang și colegii, Information Systems Research, 2021, 75.914 vizitatori: o cerere de cont la intrare a gonit pe loc 12,75% dintre ei, față de circa 0,5% fără ea. Au cumpărat la fel de mulți, iar în 47 de zile ceva mai mulți. Oamenii își știu uitarea: Miller, Sahni și Strulov-Shlain, manuscris din ianuarie 2026, 1,4 milioane de cititori ai unui ziar european. Oferta care se reînnoia singură a fost luată cu 35% mai rar decât cea care se oprea singură și a strâns în 20 de luni cu 23% mai puțini abonați, deși la început a adus mai mulți bani.",
-    signature: "Aceiași oameni, aceleași păreri, fapte diferite în două locuri care diferă doar prin numărul de pași.",
-    recognize: "Numără pașii. Dacă ce vrei e la doisprezece pași și ce regreți e la unul, nu te baza pe voință.",
-    design: "Scoate pașii care nu folosesc omului: la comandă, la retur, la anulare. Pune un pas în plus unde omul regretă des. La abonament, lasă proba să se oprească singură sau anunță plata dinainte.",
-    refuse: "Nu pune piedici la renunțare, la refuz sau la ajutor ca să-ți crească cifrele. La retragerea online dintr-o comandă, legea cere doi pași: declarația și „confirmați retragerea” (OUG 34/2014, articolul 11¹). Orice pas peste ei e o piedică.",
-    limits: "Nu orice pas în plus pierde cumpărători: unii dintre cei care pleacă la el nu ar fi cumpărat oricum. Un drum scurt nu te face să vrei un lucru pe care nu îl vrei. Cifrele vin de la câteva firme din alte țări, la tine pot ieși altfel.",
+    signature:
+      "Aceiași oameni, aceleași păreri, fapte diferite în două locuri care diferă doar prin numărul de pași.",
+    recognize:
+      "Numără pașii. Dacă ce vrei e la doisprezece pași și ce regreți e la unul, nu te baza pe voință.",
+    design:
+      "Scoate pașii care nu folosesc omului: la comandă, la retur, la anulare. Pune un pas în plus unde omul regretă des. La abonament, lasă proba să se oprească singură sau anunță plata dinainte.",
+    refuse:
+      "Nu pune piedici la renunțare, la refuz sau la ajutor ca să-ți crească cifrele. La retragerea online dintr-o comandă, legea cere doi pași: declarația și „confirmați retragerea” (OUG 34/2014, articolul 11¹). Orice pas peste ei e o piedică.",
+    limits:
+      "Nu orice pas în plus pierde cumpărători: unii dintre cei care pleacă la el nu ar fi cumpărat oricum. Un drum scurt nu te face să vrei un lucru pe care nu îl vrei. Cifrele vin de la câteva firme din alte țări, la tine pot ieși altfel.",
     tags: ["frictiune", "efort", "design", "impuls"],
     related: ["obicei", "wanting-liking", "arhitectura-alegerii"],
   },
@@ -81,11 +101,16 @@ export const part4: Entry[] = [
       "Nu e o scanare a creierului. S-au măsurat fapte: ce au comandat oamenii, ce prosoape au refolosit, ce bucăți de lemn au luat și ce melodii au descărcat.",
     evidence:
       "Cai, Chen și Fang, American Economic Review, 2009 (am citit rezumatul și fișa datelor): într-un lanț de restaurante din Beijing, lista adevărată a celor mai cerute cinci feluri le-a crescut comenzile cu 13–20%. Goldstein, Cialdini și Griskevicius, 2008: când au citit că majoritatea oaspeților refolosesc prosopul, au făcut-o 44,1%, față de 35,1% la apelul pentru mediu, pe 433 de ocazii. Repetările din alte hoteluri nu au ieșit clar. Cialdini și colegii, Social Influence, 2006: 2.655 de vizitatori într-un parc american, 1.140 de bucăți de lemn marcate. S-au furat 7,92% la mesajul „mulți au luat lemn” și 1,67% la „te rog, nu lua”. La mesajul că cei mai mulți au lăsat lemnul s-au furat 5,00%, dar diferența față de 7,92 nu e sigură, p = 0,166. Popularitatea falsă strică întregul: când un clasament de melodii a fost răsturnat pe ascuns, multe piese slabe au urcat, dar în total s-au descărcat 2.197 și 2.160, față de 2.898 cu clasamentul adevărat (Salganik și Watts, Social Psychology Quarterly, 2008).",
-    signature: "Omul alege altceva după ce vede ce au ales ceilalți, fără să poată spune alt motiv.",
-    recognize: "Dacă un mesaj spune că un rău e peste tot, întreabă-te dacă nu tocmai l-a făcut să pară normal.",
-    design: "Arată ce fac ceilalți doar când e adevărat și numărat: de pildă, cele mai cerute cinci produse din comenzile de săptămâna trecută. În reclame, spune cifra, nu „numărul 1”: TikTok nu acceptă termeni absoluți. Dacă mulți fac răul, nu spune cât de mulți sunt, spune ce rogi.",
-    refuse: "Nu inventa o majoritate, un clasament sau recenzii: recenziile false sunt pe lista neagră din Legea 363/2007 (anexa 1). Arată toate recenziile, nu doar pe cele bune, și spune dacă și cum le verifici (articolul 7 din aceeași lege).",
-    limits: "La lucruri deja cunoscute, mulțimea pare să cântărească mai puțin: la filme știute, un loc umflat în clasament s-a corectat repede (Godinho de Matos și colegii, Management Science, 2016; am citit rezumatul). Creșterea de la restaurante vine dintr-un singur lanț. Nu miști așa un om care se simte străin de grupul pe care i-l arăți.",
+    signature:
+      "Omul alege altceva după ce vede ce au ales ceilalți, fără să poată spune alt motiv.",
+    recognize:
+      "Dacă un mesaj spune că un rău e peste tot, întreabă-te dacă nu tocmai l-a făcut să pară normal.",
+    design:
+      "Arată ce fac ceilalți doar când e adevărat și numărat: de pildă, cele mai cerute cinci produse din comenzile de săptămâna trecută. În reclame, spune cifra, nu „numărul 1”: TikTok nu acceptă termeni absoluți. Dacă mulți fac răul, nu spune cât de mulți sunt, spune ce rogi.",
+    refuse:
+      "Nu inventa o majoritate, un clasament sau recenzii: recenziile false sunt pe lista neagră din Legea 363/2007 (anexa 1). Arată toate recenziile, nu doar pe cele bune, și spune dacă și cum le verifici (articolul 7 din aceeași lege).",
+    limits:
+      "La lucruri deja cunoscute, mulțimea pare să cântărească mai puțin: la filme știute, un loc umflat în clasament s-a corectat repede (Godinho de Matos și colegii, Management Science, 2016; am citit rezumatul). Creșterea de la restaurante vine dintr-un singur lanț. Nu miști așa un om care se simte străin de grupul pe care i-l arăți.",
     tags: ["norma", "cialdini", "dovada sociala", "descriptiv"],
     related: ["conformitate", "ignoranta-pluralista", "contagiune-complexa", "cele-mai-cerute"],
   },
@@ -104,10 +129,14 @@ export const part4: Entry[] = [
     evidence:
       "La convingere, o trecere în revistă a cinci decenii de studii spune că o sursă credibilă convinge de obicei mai bine, dar nu în orice condiții (Pornpitakpan, Journal of Applied Social Psychology, 2004; am citit rezumatul). Pe 145 de studenți, când lucrul nu îi privea direct, a contat mai ales expertul, nu argumentul (Petty, Cacioppo și Goldman, JPSP, 1981). La ascultare, Haslam, Loughnan și Perry, PLOS ONE, 2014, au strâns 21 de variante ale experimentului Milgram, 740 de oameni: 43,6% au ascultat până la capăt. Prestigiul locului nu a schimbat asta, iar autorii cred că rolul lui, și al titlului, a fost poate supraestimat. Faima nu e pricepere: Knoll și Matthes, Journal of the Academy of Marketing Science, 2017, pe 46 de studii și 10.357 de oameni, nu găsesc un efect mediu al vedetelor, d = 0,04, interval de la −0,09 la 0,17. La părerea despre produs, vedeta a ieșit mai slab decât un sigiliu de calitate sau un premiu, d = −0,44, interval de la −0,81 la −0,07. Între vedetă și expert nu s-a văzut o diferență sigură.",
     signature: "„A zis un profesor”, și nimeni nu mai întreabă dacă vorbește în meseria lui.",
-    recognize: "Pune trei întrebări: se pricepe la asta, câștigă ceva din asta, pot verifica și fără el?",
-    design: "Dacă te pricepi, arată un lucru pe care omul îl poate verifica și spune până unde știi. Un sigiliu sau un premiu adevărat a ajutat mai mult decât o vedetă. Vedeta ajută mai mult când se potrivește cu produsul.",
-    refuse: "Nu pune un actor în halat. Nu arăta sigilii sau aprobări pe care nu le ai: sunt pe lista neagră din Legea 363/2007 (anexa 1). La alimente și suplimente, un efect asupra sănătății nu se susține cu recomandarea unui singur doctor, nici dacă e adevărată (Regulamentul 1924/2006, articolul 12).",
-    limits: "Milgram a măsurat ascultarea în laborator, nu cât convinge un halat alb într-o reclamă. La vedete s-au măsurat păreri și intenții, nu cumpărături. Nici să respingi din prima orice expert nu înseamnă că ai verificat.",
+    recognize:
+      "Pune trei întrebări: se pricepe la asta, câștigă ceva din asta, pot verifica și fără el?",
+    design:
+      "Dacă te pricepi, arată un lucru pe care omul îl poate verifica și spune până unde știi. Un sigiliu sau un premiu adevărat a ajutat mai mult decât o vedetă. Vedeta ajută mai mult când se potrivește cu produsul.",
+    refuse:
+      "Nu pune un actor în halat. Nu arăta sigilii sau aprobări pe care nu le ai: sunt pe lista neagră din Legea 363/2007 (anexa 1). La alimente și suplimente, un efect asupra sănătății nu se susține cu recomandarea unui singur doctor, nici dacă e adevărată (Regulamentul 1924/2006, articolul 12).",
+    limits:
+      "Milgram a măsurat ascultarea în laborator, nu cât convinge un halat alb într-o reclamă. La vedete s-au măsurat păreri și intenții, nu cumpărături. Nici să respingi din prima orice expert nu înseamnă că ai verificat.",
     tags: ["autoritate", "expert", "milgram", "cialdini", "deferenta"],
     related: ["obedienta", "ruta-periferica", "inoculare", "gandire-grup", "faima-singura"],
   },
@@ -126,10 +155,14 @@ export const part4: Entry[] = [
     evidence:
       "Worchel, Lee și Adewole, 1975: 146 de studente, 12 scoase, 134 analizate. Pe scala unde 1 e plăcerea maximă, la participare mare, prăjiturile rare din cerere au avut media 2,25, cele din accident 3,27, cele neschimbate 4,08. La participare mică: 3,00, 3,75 și 4,40. Barton, Zlatevska și Oppewal, Journal of Retailing, 2022, 131 de studii: raritatea crește intenția de cumpărare, efect 0,31, interval 0,25–0,37. Din 416 rezultate, doar 24 măsoară ce au făcut oamenii cu adevărat. Calvo, Cui și Wagner, Manufacturing & Service Operations Management, 2023 (am citit rezumatul): într-un magazin online, stocul adevărat, arătat la ultimele cinci bucăți, a crescut vânzările pe oră cu 13,6% și rata de retur cu 17,0%. Bertrand și colegii, Quarterly Journal of Economics, 2010 (am citit varianta de lucru), 53.194 de oferte de credit trimise prin poștă în Africa de Sud: două săptămâni în plus de termen au adus cam trei puncte peste o medie de 8,5%, poate și pentru că unii deschid plicul târziu.",
     signature: "Te grăbești înainte să socotești. După cumpărare, lucrul pare iar obișnuit.",
-    recognize: "Dacă urgența a apărut odată cu cronometrul, întreabă dacă peste o săptămână lucrul mai există.",
-    design: "Spune termenul adevărat o singură dată, cu ce se întâmplă dacă omul așteaptă. Spune dacă limita e de timp sau de bucăți, cât ține și câte sunt; TikTok o cere la vânzările-fulger. Încearcă și un mesaj care ajută la ales, cum e „verifică mărimea”: după retururi, mesajele de felul ăsta au vândut cât presiunea (Ghose și colegii, Journal of Marketing Research, 2024; am citit rezumatul).",
-    refuse: "Nu inventa stocuri, nu reseta cronometre, nu simula cozi. Termenul-limită mincinos e pe lista neagră din Legea 363/2007 (anexa 1, punctul 7).",
-    limits: "Graba vinde ceva în plus, dar aduce și retururi: numără câștigul după ele. Online, oferta cu termen nu a bătut constant aceeași ofertă fără termen (Hmurovic și colegii, Journal of Marketing Research, 2023; am citit rezumatul). Cele mai multe studii măsoară ce spun oamenii că ar cumpăra. Unele lucruri chiar sunt rare: nu orice termen e o păcăleală.",
+    recognize:
+      "Dacă urgența a apărut odată cu cronometrul, întreabă dacă peste o săptămână lucrul mai există.",
+    design:
+      "Spune termenul adevărat o singură dată, cu ce se întâmplă dacă omul așteaptă. Spune dacă limita e de timp sau de bucăți, cât ține și câte sunt; TikTok o cere la vânzările-fulger. Încearcă și un mesaj care ajută la ales, cum e „verifică mărimea”: după retururi, mesajele de felul ăsta au vândut cât presiunea (Ghose și colegii, Journal of Marketing Research, 2024; am citit rezumatul).",
+    refuse:
+      "Nu inventa stocuri, nu reseta cronometre, nu simula cozi. Termenul-limită mincinos e pe lista neagră din Legea 363/2007 (anexa 1, punctul 7).",
+    limits:
+      "Graba vinde ceva în plus, dar aduce și retururi: numără câștigul după ele. Online, oferta cu termen nu a bătut constant aceeași ofertă fără termen (Hmurovic și colegii, Journal of Marketing Research, 2023; am citit rezumatul). Cele mai multe studii măsoară ce spun oamenii că ar cumpăra. Unele lucruri chiar sunt rare: nu orice termen e o păcăleală.",
     tags: ["scarcitate", "scaritate", "reactanta", "urgenta", "cialdini", "pierdere", "worchel"],
     related: ["aversiune-pierdere", "wanting-liking", "inoculare", "termen-limita"],
   },
@@ -147,11 +180,14 @@ export const part4: Entry[] = [
       "Conflictul dintre un nou refuz și un vechi da se simte în cingulat. Rezolvarea ieftină e al doilea da. Sinele narativ ține continuitatea.",
     evidence:
       "Freedman și Fraser, 1966: o petiție mică crește acceptarea unui panou mare în grădină. Efectul slăbește când tehnica e vizibilă sau când a doua cerere sare în alt domeniu.",
-    signature: "Un șir de da-uri din ce în ce mai scumpe, fiecare justificat prin cel dinainte, fără o decizie proaspătă.",
+    signature:
+      "Un șir de da-uri din ce în ce mai scumpe, fiecare justificat prin cel dinainte, fără o decizie proaspătă.",
     recognize: "Înainte de al doilea angajament: dacă aș auzi cererea asta prima, aș spune da?",
-    design: "Angajamentele publice mici sunt legitime când sunt chiar scopul, alese liber, și pasul următor e același scop.",
+    design:
+      "Angajamentele publice mici sunt legitime când sunt chiar scopul, alese liber, și pasul următor e același scop.",
     refuse: "Nu cere un da inofensiv ca să deschizi o identitate pe care apoi o taxezi.",
-    limits: "Oamenii pot spune am fost de acord cu atunci, nu cu asta. Capcana începe când refuzul e făcut rușinos.",
+    limits:
+      "Oamenii pot spune am fost de acord cu atunci, nu cu asta. Capcana începe când refuzul e făcut rușinos.",
     tags: ["consistenta", "cialdini", "angajament", "disonanta", "foot in the door"],
     related: ["disonanta", "angajament-prealabil", "sine-narativ"],
   },
@@ -169,18 +205,33 @@ export const part4: Entry[] = [
       "Nu e o scanare a creierului. S-au măsurat răspunsuri la chestionare: cât de prins a fost omul și ce crede după. Într-un studiu s-a numărat și câți și-au lăsat adresa de e-mail.",
     evidence:
       "Green și Brock, JPSP, 2000. Experimentul 1, 97 de studenți: transportul mare a urcat estimarea violenței la 11,35, față de 10,26. Eticheta de ficțiune nu a stins efectul. Experimentele următoare au avut 69, 274 și 258 de oameni. van Laer, de Ruyter, Visconti și Wetzels, Journal of Consumer Research, 2014: meta-analiză pe 132 de mărimi de efect din 76 de articole. Transportul s-a legat de răspunsuri afective, ρ = 0,57, de gânduri narative, ρ = 0,20, de credințe, ρ = 0,26, de atitudini, ρ = 0,44, și de intenții, ρ = 0,31. Gândurile critice au scăzut, ρ = −0,20. Freling și colegii, Organizational Behavior and Human Decision Processes, 2020, 61 de articole (am citit rezumatul): cazul povestit câștigă la teme grave, de sănătate sau personale; la celelalte câștigă cifra.",
-    signature: "Omul repetă morala, dar nu poate repeta argumentul. Își amintește chipul, nu cifra.",
-    recognize: "După o poveste care te-a mișcat, întreabă: ce cifră lipsește, cine nu apare în ea, ce aș crede dacă ar spune-o tabăra cealaltă?",
-    design: "Spune că e o poveste, nu un studiu, și pune cifra lângă ea. Dacă ai un fapt tare, spune-l și simplu, pe lângă poveste.",
-    refuse: "Nu construi un personaj ca să lipești o vină pe un grup întreg. Nu ascunde un produs slab într-o poveste frumoasă.",
-    limits: "Povestea nu bate mereu cifra: câștigă la teme grave sau personale, iar un fapt tare poate convinge mai puțin îmbrăcat în poveste decât spus simplu. S-au măsurat mai ales păreri și intenții, nu vânzări. Nu orice emoție e manipulare: linia se trece când povestea ține loc de dovadă.",
-    tags: ["narativ", "transport", "poveste", "personaj", "propaganda", "green", "brock", "vanlaer"],
+    signature:
+      "Omul repetă morala, dar nu poate repeta argumentul. Își amintește chipul, nu cifra.",
+    recognize:
+      "După o poveste care te-a mișcat, întreabă: ce cifră lipsește, cine nu apare în ea, ce aș crede dacă ar spune-o tabăra cealaltă?",
+    design:
+      "Spune că e o poveste, nu un studiu, și pune cifra lângă ea. Dacă ai un fapt tare, spune-l și simplu, pe lângă poveste.",
+    refuse:
+      "Nu construi un personaj ca să lipești o vină pe un grup întreg. Nu ascunde un produs slab într-o poveste frumoasă.",
+    limits:
+      "Povestea nu bate mereu cifra: câștigă la teme grave sau personale, iar un fapt tare poate convinge mai puțin îmbrăcat în poveste decât spus simplu. S-au măsurat mai ales păreri și intenții, nu vânzări. Nu orice emoție e manipulare: linia se trece când povestea ține loc de dovadă.",
+    tags: [
+      "narativ",
+      "transport",
+      "poveste",
+      "personaj",
+      "propaganda",
+      "green",
+      "brock",
+      "vanlaer",
+    ],
     related: ["sine-narativ", "disponibilitate", "inoculare"],
     protocols: [
       {
         cite: "Green & Brock, JPSP, 2000",
         n: "97 de studenți în experimentul 1; apoi 69, 274 și 258",
-        result: "Cine a fost mai prins de poveste a văzut violența mai probabilă: 11,35 față de 10,26. Eticheta „ficțiune” nu a stins efectul. În experimentul 2, cei prinși au găsit mai puține note false în poveste.",
+        result:
+          "Cine a fost mai prins de poveste a văzut violența mai probabilă: 11,35 față de 10,26. Eticheta „ficțiune” nu a stins efectul. În experimentul 2, cei prinși au găsit mai puține note false în poveste.",
         status: "ține",
       },
       {
