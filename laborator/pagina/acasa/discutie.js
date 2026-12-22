@@ -283,9 +283,18 @@ async function hHandle(t) {
 function hInDanger(t) {
   if (!inDanger(foldA(t.om))) return false;
   t.ajutor = true;
+  /* numerele sunt pe ecran înainte să plece ceva la Claude */
+  hDrawTurn(t);
   if (t.om.length > 600) return false;
   t.stare = "gata";
   return true;
+}
+/* Vorbele știute nu prind toți oamenii în pericol. Îi mai recunoaște Claude, când se uită ce e mesajul: scrie „pericol” sau
+   dă chiar el numerele, în loc de ce i s-a cerut. */
+const hHelpIn = (text) => /0374 ?456 ?420|0800 ?500 ?333/.test(String(text || ""));
+function hHelp(t) {
+  t.ajutor = true;
+  t.stare = "gata";
 }
 const hOops = (err) =>
   err?.code === "refused"
@@ -339,17 +348,16 @@ async function hKnow(t) {
   let v = null,
     why = "";
   try {
-    const send = await hSmall(imgs.slice(0, 1));
-    v = hSorted(
-      await S.sample.json(
+    const send = await hSmall(imgs.slice(0, 1)),
+      said = await S.sample.json(
         hSortPrompt(t.om, { pics, seen: send.length, before: hBefore(hSaidBefore(t)) }),
         { modelTier: "quick", signal: hStopper(t), ...(send.length ? { images: send } : {}) },
-      ),
-      t.om,
-      pics,
-    );
+      );
+    if (simplu(said?.fel) === "pericol") return hHelp(t);
+    v = hSorted(said, t.om, pics);
   } catch (err) {
     if (H_STOP.includes(err?.code)) throw err;
+    if (hHelpIn(err?.text)) return hHelp(t);
     why = errMsg(err);
   }
   if (!v) return hWhich(t, `N-am reușit să-mi dau seama ce e${why ? ` (${why})` : ""}.`);
@@ -517,6 +525,7 @@ async function hChat(t) {
         : `Răspunsul s-a întrerupt: ${errMsg(err)}.`;
   }
   t.legi = hUsed(t.spus, given);
+  if (hHelpIn(t.spus)) t.ajutor = true;
   t.stare = "gata";
   if (H.talk?.mesaje.at(-1) === t) hWaveTurn(t);
 }

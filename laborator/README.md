@@ -13,7 +13,10 @@ Pagina pornește acasă (`#acasa`), cu o singură căsuță în care omul pune o
 întrebare. Tot ce urmează se întâmplă într-o discuție, sub ea.
 
 Dacă omul scrie că e în pericol, primește întâi numerele la care răspunde cineva (`src/lib/nous/pericol.ts`, același fișier ca
-în aplicație), înaintea oricărui filtru și fără să întrebe modelul.
+în aplicație), înaintea oricărui filtru și fără să întrebe modelul. La fel la „Pas cu pas”: dacă era un text de verificat, apasă
+încă o dată „Pornește analiza”. Un text de peste 600 de semne se citește mai departe, sub numere. Vorbele știute prind cam
+jumătate dintre felurile în care se spune asta. Restul îi mai poate recunoaște modelul, când se uită ce e mesajul: atunci
+filtrul nu mai pornește și apar aceleași numere. În aplicație, 112 și linia de ajutor stau tot timpul sub căsuță.
 
 1. **Ce e.** Întâi semnele sigure, fără Claude: un fișier video, linkul unui clip, titluri de capitole, un script lung, „ține
    minte”. Dacă nu ajung, o singură întrebare scurtă către Claude. Pagina scrie ce a înțeles; cu „Nu e asta” omul alege alt
