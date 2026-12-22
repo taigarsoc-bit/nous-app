@@ -2501,12 +2501,15 @@ function adMath(price) {
    livrare, 33 de lei”, „6 cărți la 24 de copii: 18 rămân fără”, „o carte se împarte la 4”. Numerele din care iese sunt ale
    autorului (have, iar prices sunt banii lui) și sunt scrise și ele în textul nou; altfel e o cifră nouă. La Google (alone),
    rândul stă singur, iar prețul e în alt titlu. Cât economisește omul socotește adMath, după regula reducerilor. */
-const R_BOTH = /(?<![a-z])(?:amandoua|amandoi|ambele|ambii|perech[a-z]*)(?![a-z])/;
+const R_BOTH = /(?<![a-z])(?:amandoua|amandoi|ambele|ambii|perech[a-z]*|sus si jos)(?![a-z])/;
 /* „6 bucăți de 18 lei fac 108”: totalul poate sta fără „lei” */
 const R_MAKES =
   /(?<![a-z])(?:fac|face|inseamna|adica|total(?: de)?|iese|ies)\s+(\d[\d.,]*)|=\s*(\d[\d.,]*)/g;
 const R_WORKED = [
-  [/raman|ramane|lipsesc|lipseste|mai trebuie|fara|n-au|nu au|pleaca/, (a, b) => a - b],
+  [
+    /raman|ramane|restul|diferenta|de atunci|lipsesc|lipseste|mai trebuie|fara|n-au|nu au|pleaca/,
+    (a, b) => a - b,
+  ],
   [/ajung|ajunge|ajungem|devin|total|totul|impreuna/, (a, b) => a + b],
   [/imparte|impart|cate|una la|unul la|(?:o|un) [a-z]+ (?:la|pentru)/, (a, b) => a / b],
 ].map(([re, sum]) => [new RegExp(`(?<![a-z])(?:${re.source})(?![a-z])`), sum]);
@@ -2514,12 +2517,21 @@ function adWorked(text, have, prices, alone) {
   const flat = foldKeep(text),
     vals = (t) => [...adDigits(t).map((x) => x.v), ...numVals(t)].filter((v) => v > 1),
     all = [...new Set([...vals(text), ...(R_BOTH.test(flat) ? [2] : [])])],
+    rows = String(text).split(/[.!?](?!\d)|\n/),
     mine = all.filter((v) => have.has(v)),
     lei = alone ? [...prices] : mine.filter((v) => prices.includes(v)),
-    totals = [...flat.matchAll(R_MAKES)].map((m) => moneyNum(m[1] || m[2])),
-    paid = [...moneyIn(text), ...totals].filter((v) => v != null && !have.has(v)),
-    out = new Set(),
-    is = (a, b) => Math.round(a * 100) === Math.round(b * 100);
+    is = (a, b) => Math.round(a * 100) === Math.round(b * 100),
+    /* la fel, „2.400 lei sus sau jos, 4.800 ambele” */
+    totals = [
+      ...[...flat.matchAll(R_MAKES)].map((m) => moneyNum(m[1] || m[2])),
+      ...rows
+        .filter((s) => R_BOTH.test(foldKeep(s)))
+        .flatMap(vals)
+        .filter((v) => lei.some((p) => is(2 * p, v))),
+    ],
+    money = moneyIn(text),
+    paid = [...money, ...totals].filter((v) => v != null && !have.has(v)),
+    out = new Set();
   /* un total se poate sprijini pe altul: „cinci bucăți, 90 de lei; cu livrare, 105 lei” */
   for (let more = true; more;) {
     more = false;
@@ -2538,11 +2550,14 @@ function adWorked(text, have, prices, alone) {
     }
   }
   /* la oameni și lucruri, doar dacă propoziția spune ce fel de socoteală e: „rămân”, „ajunge la”, „se împarte la” */
-  for (const s of String(text).split(/[.!?](?!\d)|\n/))
+  const worked = (v, sum) => mine.some((a) => mine.some((b) => a !== b && sum(a, b) === v));
+  for (const s of rows)
     for (const [re, sum] of R_WORKED)
-      if (re.test(foldKeep(s)))
-        for (const v of vals(s))
-          if (mine.some((a) => mine.some((b) => a !== b && sum(a, b) === v))) out.add(v);
+      if (re.test(foldKeep(s))) for (const v of vals(s)) if (worked(v, sum)) out.add(v);
+  /* „schimbată la 180.000, iar acum are 212.000: a mers 32.000 cu ea”: la numere mari, diferența nu iese din întâmplare. La
+     bani, ce spui că economisește omul are legea lui. */
+  for (const v of all)
+    if (v >= 1000 && !money.includes(v) && worked(v, (a, b) => a - b)) out.add(v);
   return out;
 }
 /* nume proprii noi: litera mare din mijlocul propoziției, la un cuvânt care nu apare la autor și nici nu e unul obișnuit */

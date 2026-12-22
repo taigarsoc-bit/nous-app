@@ -840,6 +840,24 @@ describe("textul rescris nu are voie să inventeze", () => {
     clean("6 cărți la 24 de copii: o carte se împarte la patru.", carti);
     brings("nums", "6 cărți la 24 de copii: o carte se împarte la cinci.", carti);
     brings("nums", "6 cărți la 24 de copii. În grup sunt 18 familii.", carti);
+    // Al doilea preț stă des fără „lei”, iar o diferență mare se vede din cele două numere de lângă ea.
+    const aparat = {
+      text: "Aparat de la 2.400 lei pe arcadă. Vizita: 150 lei.",
+      price: { now: "150" },
+    };
+    clean("Aparat de la 2.400 lei sus sau jos, 4.800 ambele. Plată și lunară.", aparat);
+    brings("nums", "Aparat de la 2.400 lei sus sau jos, 5.800 ambele.", aparat);
+    brings("nums", "Aparat pentru ambele arcade: 4.800.", aparat);
+    const break_ = { text: "212.000 km. Distribuția, schimbată la 180.000.", price: {} };
+    clean("La 180.000 am schimbat distribuția. Acum are 212.000: a mers 32.000 cu ea.", break_);
+    brings("nums", "La 180.000 am schimbat distribuția. Acum are 212.000: a mers 20.000.", break_);
+    brings("nums", "Are 212.000 km. Distribuția are doar 32.000.", break_);
+    const ora = { text: "90 de minute, din care 20 de test.", price: {} };
+    clean("90 de minute: 20 de test, iar restul de 70, lucrat împreună.", ora);
+    brings("nums", "90 de minute: 20 de test. Vin 70 de elevi.", ora);
+    // Din două prețuri mari puse alături nu iese o economie.
+    const doua = { text: "Unul costă 1.990 lei, celălalt 3.190 lei.", price: {} };
+    brings("nums", "Unul: 1.990 lei. Celălalt: 3.190 lei. Economisești 1.200 lei.", doua);
     // La Google un titlu stă singur, iar prețul pe metru e în altul; în rest, trebuie să se vadă lângă total.
     const jgheab = {
       kind: "reclama-google",
