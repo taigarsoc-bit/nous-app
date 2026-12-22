@@ -181,8 +181,8 @@ describe("nu strigă degeaba", () => {
   it("ce nu poate ști se întreabă, nu se socotește greșit", () => {
     const redus = text("Cizme la 199 lei în loc de 249 lei, livrare 20 lei. Comandă de pe site.");
     assert.equal(redus.r20.asks, "pret");
-    assert.match(redus.r20.detail, /249 lei/);
-    assert.match(redus.r21.detail, /economie de 50 lei/);
+    assert.match(redus.r20.detail, /249 de lei/);
+    assert.match(redus.r21.detail, /economie de 50 de lei/);
     const grabit = text("Doar până pe 28 decembrie. Mai sunt 7 bucăți. Comandă de pe site.");
     assert.equal(grabit.r23.asks, "stoc");
     for (const limita of ["Oferta expiră", "Oferta ține până", "Preț valabil până"])
@@ -196,7 +196,167 @@ describe("nu strigă degeaba", () => {
   });
 });
 
+describe("greșeli găsite pe texte adevărate", () => {
+  const page = (value, more) => run({ kind: "pagina-produs", text: value, ...more });
+  it("sănătatea: boala și trupul, la orice formă a cuvântului; vasele nu sunt trup", () => {
+    for (const bad of [
+      "Ceaiul previne gripa.",
+      "Previne răceala.",
+      "Reduce colesterolul.",
+      "Capsulele topesc grăsimea.",
+      "Calmează durerile de spate.",
+      "Reduce tensiunea.",
+      "Combate insomnia.",
+      "Curăță ficatul.",
+      "Te scapă de migrene.",
+    ])
+      assert.ok(text(bad).r28.stop && !text(bad).r28.ok, bad);
+    for (const good of [
+      "Transformator care reduce tensiunea de la 220 la 12 volți.",
+      "Detergentul topește grăsimea de pe aragaz.",
+      "Covorul previne alunecarea.",
+      "Căștile reduc zgomotul din birou.",
+      "Filtrul reduce praful și alergenii din aer.",
+      "Crema reduce aspectul ridurilor.",
+    ])
+      passes("r28", good);
+  });
+  it("graba: și cea spusă altfel, dar nu programul, vârsta sau numărul de oameni", () => {
+    for (const bad of [
+      "Prețul crește de mâine.",
+      "De mâine revine la preț întreg.",
+      "Mai ai 3 ore să prinzi reducerea.",
+      "Oferta dispare la miezul nopții.",
+      "Înscrierile se închid mâine.",
+      "Ofertă valabilă 24 de ore.",
+      "Acum ori niciodată.",
+      "Ultima zi de reduceri!",
+    ])
+      assert.ok(text(bad).r22.stop && !text(bad).r22.ok, bad);
+    for (const good of [
+      "Deschis doar în weekend, între 10 și 18.",
+      "Lucrăm numai azi până la 14.",
+      "Prețul pentru copii până la 12 ani e 50 lei.",
+      "Oferte pentru grupuri de până la 20 de persoane.",
+      "În ultima zi de festival, concertul e gratuit.",
+      "Cursul începe pe 5 februarie și se încheie pe 12 martie.",
+      "Prețul crește cu mărimea ramei.",
+      "Mai sunt 3 zile până la Crăciun.",
+    ])
+      skips("r22", good);
+  });
+  it("stocul: locuri și cantități, dar nu culori sau pași", () => {
+    for (const bad of ["Locuri limitate!", "Cantitate limitată.", "Mai sunt puține locuri."])
+      fails("r23", bad, { confirm: DA });
+    for (const one of ["Au mai rămas 3 locuri.", "Doar 2 camere rămase.", "Locuri limitate: 12."])
+      passes("r23", one, { confirm: DA });
+    for (const good of ["Mai avem 2 culori: verde și bej.", "Mai ai 2 pași până la rezervare."])
+      skips("r23", good);
+  });
+  it("prețul pe lună e o rată doar la un lucru care rămâne al tău", () => {
+    for (const good of [
+      "Program de facturare, 29 lei pe lună, renunți oricând.",
+      "Grădiniță, 1.900 lei pe lună, masă inclusă.",
+      "Hosting pentru site, 15 lei pe lună.",
+      "Chirie 1.200 lei pe lună, apartament cu 2 camere.",
+    ])
+      skips("r25", good);
+    fails("r25", "24 de rate de 49 lei pe lună.");
+    fails("r25", "Frigiderul, la 89 lei pe lună.");
+    skips("r26", "Grădiniță, 1.900 lei pe lună, masă inclusă.");
+    // Cum se oprește un program e un sfat, nu o oprire; la un abonament numit așa, oprește.
+    const program = text("Hosting pentru site, 15 lei pe lună.").r26;
+    assert.ok(!program.ok && !program.stop);
+    assert.ok(text("Abonament la cafea, 59 lei pe lună.").r26.stop);
+  });
+  it("reducerea: nu „pe șolduri”, nu „secretele sale”, nu „reducerea timpului de gătit”", () => {
+    for (const good of [
+      "Rochie lejeră pe șolduri. 189 lei, livrare 19 lei.",
+      "Rochie lejera pe solduri, 189 lei, livrare 19 lei.",
+      "Rețetele bunicii și secretele sale, 45 lei, livrare 15 lei.",
+      "Oală sub presiune: reducerea timpului de gătit la jumătate.",
+    ])
+      skips("r20", good);
+    for (const bad of [
+      "SALE la rochii!",
+      "Solduri de iarnă, până la 50%.",
+      "Reducerea săptămânii: rucsacul.",
+      "Reducerea prețurilor la tot magazinul.",
+    ])
+      assert.ok(!text(bad).r20.na, bad);
+  });
+  it("pagina de produs: prețul livrării și ziua în care ajunge sunt două lucruri", () => {
+    const fara = "Covor\n1.290 lei\nLivrare în 3 zile. Retur în 14 zile.";
+    assert.match(page(fara).r19.detail, /cât costă livrarea/);
+    assert.ok(page(fara).r36.ok);
+    const cana = page("Cană\n49 lei\nLivrare 15 lei. Retur în 14 zile.");
+    assert.ok(cana.r19.ok);
+    assert.match(cana.r36.detail, /în câte zile ajunge/);
+    const bun =
+      "Covor\n1.290 lei\nPrimești covorul și un suport.\nLivrare 30 lei, ajunge în 3 zile. Retur în 14 zile.";
+    for (const id of ["r19", "r36"]) assert.ok(page(bun)[id].ok, id);
+    assert.ok(page("Lampă\n199 lei + 19 lei livrare\nAjunge mâine. Retur în 14 zile.").r19.ok);
+  });
+  it("două prețuri lipite pe pagină sunt un preț tăiat, deci se întreabă de cele 30 de zile", () => {
+    const geaca = page("Geacă\n199,00 lei 149,00 lei\nAdaugă în coș");
+    assert.equal(geaca.r20.asks, "pret");
+    assert.match(geaca.r21.detail, /economie de 50 de lei/);
+    assert.ok(page("Geacă\n149 lei 19 lei livrare").r20.na);
+    assert.ok(page("Geacă\n149 lei\nLivrare 19 lei").r20.na);
+  });
+  it("cine vinde: firmă și adresă adevărate, scrise și pe scurt", () => {
+    const home = (value) => run({ kind: "pagina-acasa", text: value }).r35;
+    const cine = (adresa) =>
+      `Lumânări din ceară.\nAlbina SRL, CUI RO12345678, ${adresa}, tel. 0722 000 000, contact@example.com`;
+    for (const adresa of [
+      "str. Lungă 5, Bistrița",
+      "Aleea Florilor 2",
+      "Piața Unirii 3",
+      "bd. Eroilor 10",
+      "satul Vale, comuna Deal",
+      "Bobâlna nr. 57",
+    ])
+      assert.ok(home(cine(adresa)).ok, adresa);
+    const lipsa = home(
+      "Suntem nr. 1 în cadouri. Nu știi cui să dai un cadou?\nContact: 0722 000 000, comenzi@example.com",
+    );
+    assert.match(lipsa.detail, /numele firmei și codul ei, adresa/);
+    for (const vorba of ["Ești sătul de saltele tari?", "E o problemă comună."])
+      assert.match(home(`${vorba}\nAlbina SRL, contact@example.com`).detail, /adresa/, vorba);
+  });
+  it("donația, proba și ridicarea personală sunt și ele o cerere sau un loc", () => {
+    for (const one of [
+      "Donează o masă pentru copiii din oraș. O masă costă 20 lei.",
+      "Încearcă-l gratis 14 zile.",
+      "Semnează petiția.",
+      "Comandă-l de pe site și încearcă-l 30 de zile.",
+      "O iei din strada Lungă 5, între 8 și 18.",
+    ])
+      passes("r13", one);
+    passes("r19", "Donează o masă pentru copiii din oraș. O masă costă 20 lei.");
+    passes("r19", "Bicicletă folosită 2 ani, 450 lei. Se ridică din centru.");
+  });
+  it("sumele se scriu ca în vorbire: „1 leu”, „19 lei”, „149 de lei”", () => {
+    const said = (now, old) =>
+      text(`Geacă, ${now} lei în loc de ${old} lei.`, { price: { now, old, min30: old } }).r21
+        .detail;
+    assert.match(said("49", "50"), /economie de 1 leu,/);
+    assert.match(said("131", "150"), /economie de 19 lei,/);
+    assert.match(said("100", "249"), /economie de 149 de lei,/);
+    assert.match(said("100", "219,90"), /economie de 119,90 lei,/);
+  });
+});
+
 describe("momeala de reacții", () => {
+  it("un cuvânt scris la comentarii în schimbul prețului e tot momeală", () => {
+    assert.ok(text("Lustră din sticlă. Comentează PREȚ și îți scriu.").r45.stop);
+    for (const slab of ["Lasă un comentariu cu DA.", "Scrie DA dacă vrei și tu."]) {
+      fails("r45", slab);
+      assert.ok(!text(slab).r45.stop, slab);
+    }
+    for (const bun of ["Scrie-ne dacă ai întrebări.", "Comentează ce culoare îți place."])
+      assert.ok(text(bun).r45.ok, bun);
+  });
   it("premiul sau prețul pentru o reacție oprește; o întrebare adevărată trece", () => {
     fails("r45", "Dă like, distribuie și etichetează 3 prieteni ca să câștigi un rucsac!");
     assert.ok(text("Distribuie și câștigi un rucsac.").r45.stop);
@@ -669,6 +829,15 @@ describe("textul rescris nu are voie să inventeze", () => {
     brings("voices", "„Nu mai plec nicăieri fără rucsacul ăsta.”");
     brings("names", "Ana din Cluj îl poartă la birou.");
     clean("Apasă pe „Adaugă în coș”.");
+  });
+  it("întrebarea cititorului, sărbătoarea și aceeași durată spusă altfel nu sunt inventate", () => {
+    clean("„Unde pun laptopul când plec la birou?” În buzunarul lui.");
+    clean("Cadoul de Crăciun pentru drumul la birou.");
+    clean("Garanție 2 ani.");
+    clean("Garanție 24 de luni.", { text: "Rucsac. Garanție 2 ani." });
+    clean("Ajunge în 48 de ore.", { text: "Rucsac. Ajunge în 2 zile." });
+    brings("nums", "Garanție 36 de luni.");
+    brings("nums", "Garanție 5 ani.");
   });
   it("vede lucruri date pe gratis, garanții și însușiri inventate", () => {
     brings("free", "Livrare gratuită.");
