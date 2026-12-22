@@ -121,6 +121,8 @@ const READERS = [
   "reclame/text.js",
   "reclame/google.js",
   "reclame/altceva.js",
+  "reclame/pret.js",
+  "reclame/mesaje.js",
   "reclame/cifre.js",
   "reclame/intrebari.js",
   "reclame/pasi.js",
@@ -191,6 +193,8 @@ export function rulesDoc() {
     if (!lipsa.length) return "orice material";
     return lipsa.length < 4 ? `orice material, în afară de: ${nume(lipsa)}` : nume(la);
   };
+  // Legile din atlas se numesc doar; ce spun și cât țin stă la ele: npm run legi -- nume.
+  const legile = (rule) => rule.legi?.map((id) => `\`lege:${id}\``).join(", ");
   const deUnde = (rule) =>
     rule.link ? `${rule.src} ([pagina citită la ${rule.citit}](${rule.link}))` : rule.src;
   // Aceeași regulă, spusă altfel la un fel de material: se scriu doar lucrurile care diferă.
@@ -202,6 +206,7 @@ export function rulesDoc() {
       ...rand("De ce contează", own.why, "  "),
       ...rand("Cum repari", own.fix, "  "),
       ...rand("De unde", own.src && deUnde({ ...rule, ...own }), "  "),
+      ...rand("Din atlas", legile(own), "  "),
       ...rand("Întrebarea pusă lui Claude", own.q, "  "),
     ]);
   const table = (meta) =>
@@ -215,6 +220,7 @@ export function rulesDoc() {
           ...rand("De ce contează", rule.why),
           ...rand("Cum repari", rule.fix),
           ...rand("De unde", deUnde(rule)),
+          ...rand("Din atlas", legile(rule)),
           ...(rule.stop ? ["- **Poate opri publicarea.**"] : []),
           ...rand("Întrebarea pusă lui Claude", rule.q),
           ...altfel(rule),

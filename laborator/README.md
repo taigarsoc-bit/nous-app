@@ -91,8 +91,8 @@ sunt de la clienți adevărați”).
 
 1. Numără regulile care ies din text și din prețuri: de exemplu dacă reducerea scrisă iese la socoteală față de cel mai mic
    preț din ultimele 30 de zile.
-2. Claude se uită la imagine, citește textul de pe ea și răspunde la restul regulilor. Un răspuns fără un citat care chiar
-   e în material nu se socotește: regula rămâne „neverificată”.
+2. Claude se uită la imagine, citește textul de pe ea și răspunde la restul regulilor. Ce s-a lămurit din numărătoare nu i se
+   mai cere. Un răspuns fără un citat care chiar e în material nu se socotește: regula rămâne „neverificată”.
 3. Dacă pică o regulă de lege sau de platformă, scrie întâi „Nu o publica așa”, cu ce e de reparat.
 4. Trece materialul prin legile din atlas și scoate lista promisiunilor, cu dovada de care are nevoie fiecare.
 5. Dă sfaturi în ordinea dovezii și scrie o variantă nouă și încă două. Pagina respinge orice variantă care aduce cifre,
@@ -114,7 +114,8 @@ pot fi lipite dintr-un chat sau dintr-un tabel: steluțele, numerele din față 
 **„Altceva”** e orice nu e reclamă, produs sau pagină: un e-mail, un mesaj, o ofertă, un meniu, un afiș, un discurs, un nume.
 Omul spune ce este, pentru cine și ce ar trebui să facă cel care îl primește. Se aplică doar regulile care țin la orice text sau
 imagine, spuse cu vorbe potrivite; prețurile stau închise până le deschide omul. O grabă falsă sau o părere inventată îl oprește
-și când nu se vinde nimic.
+și când nu se vinde nimic. Regulile despre preț, reamintiri și „pentru că meriți” vorbesc doar când se aude cel care vinde: între
+prieteni, colegi sau vecini tac, dacă autorul n-a scris că le vinde ceva („mesaj pentru vecini, vând gem”).
 
 Câteva greșeli sigure le vede pagina și fără Claude, la orice fel: vina spusă pe față („numai tu n-ai donat”), premiul pentru
 care omul plătește, câștigul garantat, promisiunea că vindecă, chiar dacă lângă ea scrie „medic”. Sumele mari promise pe lună
@@ -163,6 +164,10 @@ node laborator/teste/pagina.mjs 1/6         # doar o șesime din ele, ca să le 
 
 Bucățile paginii se lipesc într-un singur script, deci se văd una pe alta: un nume nu poate fi folosit de două ori. Un
 test găsește numele lipsă sau dublate și spune în ce bucată sunt.
+
+O regulă nouă spune din ce lege din atlas vine (`legi`) și are texte care trec și texte care pică. Textele cinstite care i-ar
+semăna intră în `teste/texte-cinstite.mjs`, pe care nicio regulă numărată din legi nu are voie să le certe: o alarmă falsă
+strică mai mult decât o greșeală scăpată.
 
 ## Unde merge
 

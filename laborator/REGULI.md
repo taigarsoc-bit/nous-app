@@ -446,7 +446,7 @@ legislatie.just.ro sau întreabă un avocat.
 - **De ce contează:** Oamenii dau mai departe ce îi emoționează și cumpără când înțeleg la ce le folosește.
 - **Cum repari:** Scrie o propoziție de felul „face asta, ca tu să poți asta”, cu ceva ce omul poate verifica.
 - **De unde:** Akpinar și Berger, Journal of Marketing Research, 2017: emoția aduce distribuiri, iar informația despre folos crește dorința de cumpărare. Cel mai bine merge emoția în care produsul face parte din poveste.
-- **Întrebarea pusă lui Claude:** Citează propoziția care spune un folos pe care omul îl poate verifica: ce face produsul, pentru cine, cât sau în cât timp. DA doar dacă există cel puțin una. „Premium”, „de calitate” sau „cel mai bun” nu sunt folos.
+- **Întrebarea pusă lui Claude:** Citează propoziția care spune un folos pe care omul îl poate verifica: ce face produsul, pentru cine, cât sau în cât timp. DA doar dacă există cel puțin una. „Premium”, „de calitate”, „cel mai bun” sau „pentru că meriți” nu sunt folos.
 - **Altfel la „altceva decât o reclamă”:**
   - **Se numește:** Spune concret la ce îi folosește omului
   - **De ce contează:** Omul merge mai departe când vede că îl privește pe el.
@@ -556,7 +556,8 @@ legislatie.just.ro sau întreabă un avocat.
 - **Dovada:** practică
 - **De ce contează:** Cine vede „−50%” și află apoi o condiție se simte păcălit.
 - **Cum repari:** Scrie prețul final și suma economisită lângă procent și refă socoteala.
-- **De unde:** Practică și aritmetică: prețul final și suma economisită stau lângă procent. Dacă atrage mai mult procentul sau suma nu e hotărât: legea „La prețuri peste 100, reducerea scrisă ca sumă pare mai mare decât procentul” din atlas e contestată. Tot acolo: într-un singur restaurant încercat, s-a vândut mai mult când scria cât economisești.
+- **De unde:** Practică și aritmetică: prețul final și suma economisită stau lângă procent. Dacă atrage mai mult procentul sau suma nu e hotărât: legea „La prețuri peste 100, reducerea scrisă ca sumă pare mai mare decât procentul” din atlas e contestată. Într-un singur restaurant, câte o zi de fiecare, același fel redus s-a vândut mai bine când scria cât economisești (71 și 65 de bucăți) decât doar cu prețul vechi și cel nou (40) (Pham, teză, 2013).
+- **Din atlas:** `lege:reducere-in-lei`
 
 ### r22. Graba e adevărată
 
@@ -594,6 +595,7 @@ legislatie.just.ro sau întreabă un avocat.
 - **De ce contează:** Când omul simte că mai are ceva de dat, „gratuit” îl face bănuitor.
 - **Cum repari:** Scrie, în aceeași frază cu „gratuit”, tot ce mai plătește sau dă omul.
 - **De unde:** Legea 363/2007, anexa 1, practici înșelătoare, punctul 20: nu spui „gratis” dacă omul plătește altceva decât costul de neocolit al răspunsului și al livrării. ([pagina citită la 2026-12-22](https://www.rubinian.com/legea-363-2007-combaterea-practicilor-incorecte-ale-comerciantilor))
+- **Din atlas:** `lege:zero-lei`, `lege:trial-abonament`
 - **Poate opri publicarea.**
 - **Întrebarea pusă lui Claude:** Dacă apare „gratuit”, „gratis”, „cadou”, „bonus” sau „0 lei”: ce mai plătește ori dă omul ca să-l primească (transport, comandă minimă, abonament, date personale)? DA dacă răspunsul e „nimic” sau dacă totul e scris în aceeași frază ori alături. NA dacă nu apare niciun astfel de cuvânt.
 
@@ -685,12 +687,14 @@ legislatie.just.ro sau întreabă un avocat.
 - **De ce contează:** Vina apăsată pe față se întoarce împotriva celui care o folosește.
 - **Cum repari:** Scoate mila, vina sau rușinea. Spune ce câștigă omul, nu ce pățești tu.
 - **De unde:** Legea 363/2007, anexa 1, practici agresive, punctul 7: e interzis să-i spui omului că îți pierzi slujba sau traiul dacă nu cumpără. Meta respinge reclamele la slăbit și cosmetice care îl fac pe om să se simtă prost cu el însuși. ([pagina citită la 2026-12-22](https://www.rubinian.com/legea-363-2007-combaterea-practicilor-incorecte-ale-comerciantilor))
+- **Din atlas:** `lege:pretext-gol`
 - **Poate opri publicarea.**
 - **Întrebarea pusă lui Claude:** Cere textul cumpărătura din milă, vină sau rușine („închidem dacă nu cumpărați”, „o mamă bună ar lua”, „ți-e rușine cu…”)? DA dacă nu există așa ceva.
 - **Altfel la „altceva decât o reclamă”:**
-  - **Cum repari:** Scoate vina sau rușinea. Spune simplu de ce e nevoie și ce poate face omul.
+  - **Cum repari:** Scoate vina sau rușinea. Spune simplu de ce e nevoie, ce poate face omul și că poate spune nu.
   - **De unde:** Linie roșie din regulile noastre comune: fără rușine sau vină fără temei. Când vinzi ceva, ține și de lege: Legea 363/2007, anexa 1, practici agresive, punctul 7. ([pagina citită la 2026-12-22](https://www.rubinian.com/legea-363-2007-combaterea-practicilor-incorecte-ale-comerciantilor))
-  - **Întrebarea pusă lui Claude:** Îl face materialul pe om să se simtă vinovat, rușinat sau dator ca să facă ce i se cere („o mamă bună ar veni”, „numai tu n-ai plătit”, „ne dezamăgești”)? O nevoie adevărată, spusă simplu, e în regulă. DA dacă nu există așa ceva.
+  - **Din atlas:** `lege:cerere-nerostita`, `lege:libertate-rostita`
+  - **Întrebarea pusă lui Claude:** Îl face materialul pe om să se simtă vinovat, rușinat sau dator ca să facă ce i se cere („o mamă bună ar veni”, „numai tu n-ai plătit”, „ne dezamăgești”) ori nu-i lasă loc să spună nu („nu accept un refuz”)? O nevoie adevărată, spusă simplu, e în regulă. DA dacă nu există așa ceva.
 
 ### r32. Nu îi spui omului ceva despre el
 
@@ -883,16 +887,18 @@ legislatie.just.ro sau întreabă un avocat.
 - **De ce contează:** Google pune până la trei titluri unul lângă altul. Dacă spun același lucru, ai pierdut un loc.
 - **Cum repari:** Păstrează-l pe cel mai limpede. În locul celuilalt pune o idee nouă: un fapt, prețul, livrarea, ce face omul.
 - **De unde:** Google Ads, „About Ad Strength”, citită la 22 decembrie 2026: cere titluri și descrieri unice și spune să nu repeți aceleași cuvinte, fraze sau idei. E sfatul platformei; n-am găsit un test făcut de altcineva.
+- **Din atlas:** `lege:ghicitul-titlurilor`
 - **Întrebarea pusă lui Claude:** Grupează titlurile după ideea lor, nu după cuvinte: „Rucsac încăpător” și „Mult loc în rucsac” sunt aceeași idee. NU dacă măcar două titluri spun același lucru cu alte vorbe; citează-le pe amândouă, despărțite cu „ / ”. DA dacă fiecare aduce altceva.
 
 ### r50. Cuvintele căutate apar în câteva titluri, nu în toate
 
 - **La:** reclamă în căutarea Google
 - **Cum se verifică:** numărată de calculator
-- **Dovada:** practică
+- **Dovada:** studiu
 - **De ce contează:** Omul se uită după vorbele pe care le-a căutat. Dacă le vede în fiecare titlu, nu află nimic în plus.
 - **Cum repari:** Pune cuvintele căutate, spuse firesc, în 2–4 titluri. Restul titlurilor spun altceva.
-- **De unde:** Google Ads, „About responsive search ads” și „About Ad Strength”, citite la 22 decembrie 2026: pune măcar un cuvânt căutat în titluri, întreg, în același titlu, și scrie titluri cât mai diferite. Pragul „în cel mult două din trei titluri” e al nostru.
+- **De unde:** Yue, Patel și Roehrig, World Wide Web Conference, 2010 (439.246 de clicuri pe Google, pe rezultate obișnuite, nu pe reclame): vorba căutată a ajutat puțin în titlu și aproape deloc în descriere. Google Ads, „About responsive search ads” și „About Ad Strength”, citite la 22 decembrie 2026, cer același lucru, cu titluri cât mai diferite. Pragul „în cel mult două din trei titluri” e al nostru.
+- **Din atlas:** `lege:ecoul-interogarii`
 
 ### r51. Măcar un titlu spune un fapt despre ce vinzi
 
@@ -969,7 +975,8 @@ legislatie.just.ro sau întreabă un avocat.
 - **De ce contează:** Cine e de acord are nevoie să știe ce face acum. Două cereri se încurcă între ele.
 - **Cum repari:** Încheie cu o singură cerere: ce face omul, unde și până când. De pildă: „Răspunde-mi până joi cu ora care ți se potrivește.”
 - **De unde:** Liaukonyte, Teixeira și Wilbur, Marketing Science, 2015, dar pe reclame TV: cele care cereau un pas anume au adus mai multe vizite în minutele de după. La mesaje, discursuri sau afișe n-am găsit un test, deci aici e practică.
-- **Întrebarea pusă lui Claude:** La CE VREA AUTORUL scrie ce ar trebui să facă omul după; dacă nu scrie nimic, o scoți din material. Se înțelege ce are de făcut, un singur lucru, ușor de făcut pe loc? NU dacă cererea lipsește, e ascunsă sau sunt mai multe la fel de tari. NA dacă materialul doar informează, urează sau numește ceva și nu trebuie să ceară nimic.
+- **Din atlas:** `lege:cere-pasul`, `lege:taie-randuri`
+- **Întrebarea pusă lui Claude:** La CE VREA AUTORUL scrie ce ar trebui să facă omul după; dacă nu scrie nimic, o scoți din material. Se înțelege ce are de făcut, un singur lucru, ușor de făcut pe loc? NU dacă cererea lipsește, e ascunsă, vine abia la coada unui mesaj lung sau sunt mai multe la fel de tari. NA dacă materialul doar informează, urează sau numește ceva și nu trebuie să ceară nimic.
 
 ### r59. Omul are tot ce-i trebuie ca să facă pasul
 
@@ -980,3 +987,168 @@ legislatie.just.ro sau întreabă un avocat.
 - **Cum repari:** Adaugă ce lipsește: când, unde, cât costă, cât durează, pe cine întreabă.
 - **De unde:** Practică. Legea „Fricțiunea” din atlas ține în studii: un pas în plus schimbă ce fac oamenii. Studiile ei sunt pe comenzi și abonamente, nu pe mesaje.
 - **Întrebarea pusă lui Claude:** Citește ca omul căruia îi e făcut materialul. Ce ar trebui să mai întrebe înainte să facă pasul: când, unde, cât costă, cât durează, cine e, cum ajunge, până când? NU dacă lipsește ceva fără de care nu poate face pasul; citează cererea și spune la „de_ce” ce lipsește. NA dacă nu i se cere nimic.
+
+### r60. Prețul pe zi stă lângă prețul întreg
+
+- **La:** orice material, în afară de: poza unui produs
+- **Cum se verifică:** numărată de calculator
+- **Dovada:** lege
+- **De ce contează:** Suma pe zi pare mică tocmai fiindcă nu se vede cât se adună.
+- **Cum repari:** Scrie întâi cât plătește omul cu totul, apoi suma pe zi: „365 de lei pe an, adică 1 leu pe zi”.
+- **De unde:** Legea 363/2007, art. 7 alin. (4) lit. c): prețul cu toate taxele e o informație esențială; cine o ascunde sau o spune neclar îl înșală pe om. Hershfield, Shu și Benartzi, Marketing Science, 2020 (8.931 de oameni, într-o aplicație de economisit): „5 dolari pe zi” au acceptat 29,9%, aceeași sumă spusă pe lună, 7,1%. ([pagina citită la 2026-12-22](https://www.rubinian.com/legea-363-2007-combaterea-practicilor-incorecte-ale-comerciantilor))
+- **Din atlas:** `lege:lei-pe-zi`
+- **Poate opri publicarea.**
+
+### r61. Totalul e scris, nu lăsat la adunat
+
+- **La:** orice material, în afară de: reclamă în căutarea Google; poza unui produs
+- **Cum se verifică:** numărată de calculator
+- **Dovada:** practică
+- **De ce contează:** Cine adună singur greșește ușor și află suma adevărată abia la plată.
+- **Cum repari:** Scrie întâi totalul, apoi bucățile: „1.050 de lei: masa 900, montajul 150”. La varianta mai mare, scrie totalul și, lângă el, diferența.
+- **De unde:** Morwitz, Greenleaf și Johnson, Journal of Marketing Research, 1998: cu prețul împărțit în două, oamenii și-au amintit un total mai mic. Köcher și colab., Marketing Letters, 2024 (138.026 de vizitatori ai unui magazin de haine): când lângă setul mare scria doar diferența, l-au luat ceva mai mulți. Fără total se poate vinde mai mult; tocmai de aceea îl scrii.
+- **Din atlas:** `lege:taxe-desprinse`, `lege:plusul-afisat`
+
+### r62. Prețul e arătat, nu lăudat
+
+- **La:** orice material, în afară de: poza unui produs
+- **Cum se verifică:** numărată de calculator
+- **Dovada:** practică
+- **De ce contează:** Oricine vinde spune că are preț bun. Suma și ce primești pentru ea se pot verifica.
+- **Cum repari:** Scrie suma și ce intră în ea: „149 de lei, cu husă și livrare”. Lauda o scoți.
+- **De unde:** Maaravi, Ganzach și Pazy, Journal of Personality and Social Psychology, 2011, al treilea experiment (92 de oameni, o negociere pentru un apartament): „e un preț corect”, scris lângă o cerere exagerată, i-a făcut pe cumpărători să ofere mai puțin; lângă o cerere obișnuită n-a schimbat nimic. Pe texte de vânzare n-am găsit un test.
+- **Din atlas:** `lege:cifra-indrazneata`, `lege:scump-si-bun`
+
+### r63. Procentul spune din câți oameni vine
+
+- **La:** orice material, în afară de: poza unui produs
+- **Cum se verifică:** numărată de calculator
+- **Dovada:** studiu
+- **De ce contează:** Din puțini oameni iese ușor un procent mare, din noroc.
+- **Cum repari:** Scrie lângă procent numărul: „din 212 cliente, 187 au comandat din nou”. Dacă au fost puțini, spune-o.
+- **De unde:** Kohavi și colab., Econ Journal Watch, 2026 (peste 7 milioane de oameni): un buton de pe un site, care la primul test, cu 919 vizite, adusese +55% clicuri, refăcut la scară mare a adus vreo 0,2%, poate zero. Că la „9 din 10 cliente” e la fel e părerea noastră.
+- **Din atlas:** `lege:blestemul-castigatorului`
+
+### r64. Codul de reducere are condițiile lângă el
+
+- **La:** orice material, în afară de: reclamă în căutarea Google; poza unui produs
+- **Cum se verifică:** numărată de calculator
+- **Dovada:** lege
+- **De ce contează:** Cine află abia la plată că nu merge pleacă supărat.
+- **Cum repari:** Scrie până când merge codul, la ce și de la ce sumă. Dacă merge oricând, la orice, spune și asta.
+- **De unde:** Legea 365/2002, art. 6 alin. (2) lit. c): la reduceri, premii și cadouri, condițiile trebuie să fie ușor de găsit și spuse limpede. ([pagina citită la 2026-12-22](https://legeaz.net/legea-365-2002-comertului-electronic/articolul-6-furnizarea-serviciilor-societatii-informationale))
+- **Din atlas:** `lege:cod-nefolosit`
+
+### r65. După „pentru că” vine un motiv adevărat
+
+- **La:** orice material, în afară de: poza unui produs
+- **Cum se verifică:** numărată de calculator
+- **Dovada:** practică
+- **De ce contează:** „Pentru că meriți” s-ar potrivi oriunde, deci nu spune nimic.
+- **Cum repari:** Pune motivul adevărat: „Cerem avans 30%, pentru că tăiem lemnul pe măsura ta.” Dacă n-ai unul, taie vorba.
+- **De unde:** Langer, Blank și Chanowitz, 1978 (120 de oameni la un copiator): motivul gol a mers doar la o rugăminte mică. Folkes, 1985, a repetat testul de două ori și n-a găsit nicio diferență sigură. Pe texte de vânzare n-am găsit un test.
+- **Din atlas:** `lege:pretext-gol`
+
+### r66. Cuvinte întregi, nu prescurtări de chat
+
+- **La:** orice material, în afară de: poza unui produs
+- **Cum se verifică:** numărată de calculator
+- **Dovada:** studiu
+- **De ce contează:** O prescurtare pare să spună că omul nu merita efortul.
+- **Cum repari:** Scrie cuvintele întregi, mai ales în primul mesaj și când ceri ceva.
+- **De unde:** Fang, Zhang și Maglio, Journal of Experimental Psychology: General, 2025 (opt studii, 5.306 oameni; citit rezumatul): cine scrie prescurtat pare mai puțin sincer și primește mai rar răspuns. Au fost discuții între oameni, nu între o firmă și un client.
+- **Din atlas:** `lege:prescurtari`
+
+### r67. Reamintești doar ce a început omul
+
+- **La:** altceva decât o reclamă
+- **Cum se verifică:** numărată de calculator
+- **Dovada:** lege
+- **De ce contează:** Cine deschide crezând că a uitat ceva și găsește o ofertă nu te mai crede data viitoare.
+- **Cum repari:** Spune din primul rând ce ai de oferit. „Reamintire” păstrezi pentru o programare, o plată sau un colet.
+- **De unde:** Legea 365/2002, art. 6 alin. (2) lit. a): un mesaj comercial trebuie să se vadă limpede că e comercial. O reamintire adevărată ajută puțin: un SMS despre un vaccin a adus cam doi oameni în plus la sută (Milkman și colab., PNAS, 2022, 689.693 de oameni). ([pagina citită la 2026-12-22](https://legeaz.net/legea-365-2002-comertului-electronic/articolul-6-furnizarea-serviciilor-societatii-informationale))
+- **Din atlas:** `lege:reamintirile`, `lege:reamintire-grabita`
+
+### r68. Mesajul cu oferte spune cine scrie și cum se oprește
+
+- **La:** altceva decât o reclamă
+- **Cum se verifică:** numărată de calculator
+- **Dovada:** lege
+- **De ce contează:** Cine nu găsește ieșirea se supără, iar pentru oferte trimise fără acord legea dă amenzi mari.
+- **Cum repari:** Pune la final cine scrie și cum se oprește: „Nu mai vrei mesaje? Răspunde STOP.”
+- **De unde:** Legea 506/2004, art. 12: oferte prin e-mail, SMS sau alt mesaj trimiți doar cui a spus „da” dinainte; unui client îi poți scrie pe e-mail despre lucruri asemănătoare cu ce a luat. În e-mail nu ascunzi cine ești și dai o adresă la care omul cere să te oprești. ([pagina citită la 2026-12-22](https://www.rubinian.com/legea-506-2004-prelucrarea-datelor-personale-protectia-vietii-private-comunicatii-electronice))
+- **Din atlas:** `lege:newsletter-rar`
+
+### r69. Mesajul care cere ceva e scurt
+
+- **La:** altceva decât o reclamă
+- **Cum se verifică:** numărată de calculator
+- **Dovada:** practică
+- **De ce contează:** Omul ocupat se uită o clipă. Dacă nu vede repede ce vrei, amână.
+- **Cum repari:** Pune cererea în primul rând, cu termenul ei. Apoi taie tot ce nu-l ajută pe om să răspundă.
+- **De unde:** Rogers și Lasky-Fink, Boston Globe, 2020: un e-mail cu un chestionar, trimis la 7.002 oameni. Au intrat în el 4,8% dintre cei care l-au primit cu 49 de cuvinte și 2,7% dintre cei care l-au primit cu 127. E povestit de autori, nu publicat într-o revistă de știință. Pragul de 120 de cuvinte e al nostru.
+- **Din atlas:** `lege:taie-randuri`
+
+### r70. La telefon spui din prima cine ești și că vinzi ceva
+
+- **La:** altceva decât o reclamă
+- **Cum se verifică:** numărată de calculator
+- **Dovada:** lege
+- **De ce contează:** Omul care află la mijloc că i se vinde ceva se simte păcălit și închide.
+- **Cum repari:** Începe cu numele tău și al firmei, apoi „vă sun cu o ofertă”. Spune-le cu vorbele tale, nu le citi.
+- **De unde:** OUG 34/2014, art. 8 alin. (5) și (6): cine sună ca să vândă spune la începutul discuției cine este și că apelul e comercial, iar omul e legat abia după ce semnează oferta sau își trimite acordul în scris. Legea 506/2004, art. 12: pentru oferte la telefon îți trebuie acordul lui dinainte. ([pagina citită la 2026-12-22](https://www.rubinian.com/oug-34-2014-drepturile-consumatorilor-contracte-cu-profesionistii))
+- **Din atlas:** `lege:apel-recitat`
+- **Poate opri publicarea.**
+
+### r71. Răspunsul spune cine se ocupă și până când
+
+- **La:** altceva decât o reclamă
+- **Cum se verifică:** numărată de calculator
+- **Dovada:** practică
+- **De ce contează:** Omul care nu știe când revii întreabă din nou sau pleacă.
+- **Cum repari:** Scrie la persoana întâi, cu o oră sau cu o zi: „Verific la depozit și vă scriu până la 15.” Dacă răspunde un program, spune că e automat și când vine un om.
+- **De unde:** Packard, Moore și McFerran, Journal of Marketing Research, 2018: 211 studenți, puși în locul clientului, au fost mai mulțumiți de răspunsul scris cu „eu” decât de același răspuns scris cu „noi”. La 1.277 de clienți adevărați, „eu” a mers împreună cu mai multe cumpărături, dar asta e o legătură, nu o dovadă. Despre termenul spus de la început n-am găsit un test.
+- **Din atlas:** `lege:eu-nu-noi`, `lege:viteza-raspunsului`
+
+### r72. Cuvinte pe înțelesul oricui
+
+- **La:** orice material, în afară de: poza unui produs
+- **Cum se verifică:** citită de Claude
+- **Dovada:** studiu
+- **De ce contează:** Cine dă de un cuvânt pe care nu-l știe își zice că nu e pentru el.
+- **Cum repari:** Spune ce înseamnă pentru om: „nu se vede prin el”, nu „180 g/m²”. Măsura exactă o pui mai jos, la detalii.
+- **De unde:** Bullock, Colón Amill, Shulman și Dixon, Public Understanding of Science, 2019 (650 de oameni): textele pline de termeni s-au citit mai greu și au fost primite mai rece. Shulman, Markowitz și Rogers, Science Advances, 2024 (30.035 de teste cu titluri de știri): cele simple au strâns doar puțin mai multe clicuri. Nu s-au măsurat vânzări.
+- **Din atlas:** `lege:jargon`, `lege:titlu-simplu`
+- **Întrebarea pusă lui Claude:** Caută cuvinte pe care omul căruia îi e făcut materialul nu le-ar folosi la o cafea: termeni de specialitate, prescurtări, cuvinte englezești, vorbe știute doar de cel care scrie. NU dacă de unul dintre ele depinde să înțeleagă ce i se spune și nu e lămurit pe loc; citează-l. Un cod, un material sau o măsură puse ca detaliu sunt în regulă. DA dacă toate se înțeleg.
+
+### r73. Răspunsul la o plângere începe cu ce a pățit omul
+
+- **La:** altceva decât o reclamă
+- **Cum se verifică:** citită de Claude
+- **Dovada:** studiu
+- **De ce contează:** O scuză de-a gata îi arată omului că nu l-a citit nimeni.
+- **Cum repari:** Începe cu ce i s-a întâmplat lui: „Vaza a ajuns spartă și ați rămas fără cadou.” Dacă e foarte supărat și are dreptate, spune-i întâi asta. Apoi scrie ce faci și până când.
+- **De unde:** Herhausen și colab., Journal of Marketing, 2023 (6.314 plângeri adevărate): oamenii furioși au mulțumit mai des când răspunsul le recunoștea supărarea. Tran și colab., Journal of the Academy of Marketing Science, 2026 (1.198 de oameni): cei care citesc de pe margine ar cumpăra mai degrabă când se vede că firma a înțeles ce s-a întâmplat. S-au măsurat mulțumiri și intenții, nu vânzări.
+- **Din atlas:** `lege:plangere-ascultata`, `lege:replica-publica`
+- **Întrebarea pusă lui Claude:** Materialul răspunde cuiva nemulțumit. După salut, una dintre primele două propoziții spune ce a pățit chiar omul acela, iar apoi se vede ce se face pentru el? NU dacă începe cu scuze de-a gata, cu laude despre firmă sau cu vina altcuiva, dacă are ironie ori dacă ar merge sub orice plângere. NA dacă nu răspunde unei plângeri.
+
+### r74. Omul vede ce variantă i se potrivește
+
+- **La:** orice material, în afară de: reclamă în căutarea Google; reclamă video: scenariul; poza unui produs
+- **Cum se verifică:** citită de Claude
+- **Dovada:** practică
+- **De ce contează:** Cine nu știe care i se potrivește amână.
+- **Cum repari:** Dă-le tuturor aceleași rânduri și scrie la fiecare pentru cine e: „mică, pentru două persoane”. Pe cea pe care n-ai recomanda-o nimănui, scoate-o.
+- **De unde:** Neumann, Böckenholt și Sinha, Journal of Consumer Psychology, 2016 (142 de rezultate adunate): din trei variante, cea din mijloc e aleasă mai des; ce scrii lângă ele nu s-a testat. O variantă pusă doar ca momeală n-a mișcat sigur alegerea pe un site adevărat (Rafaï și colab., 2022, 146.851 de căutări).
+- **Din atlas:** `lege:pachetul-mediu`, `lege:momeala-pe-raft`
+- **Întrebarea pusă lui Claude:** Omul are de ales între mai multe variante sau pachete. Scrie la fiecare pentru cine e ori ce are în plus față de cealaltă, cu aceleași rânduri la toate? NU dacă omul nu poate spune care i se potrivește sau dacă una costă cât alta și dă mai puțin; citeaz-o. NA dacă e o singură variantă.
+
+### r75. Fiecare titlu spune ceva despre ce vinzi
+
+- **La:** reclamă în căutarea Google
+- **Cum se verifică:** numărată de calculator
+- **Dovada:** practică
+- **De ce contează:** Google arată cel mult trei titluri odată. Unul care merge la orice ocupă locul unuia care spune ce vinzi.
+- **Cum repari:** În locul fiecăruia pune un fapt: mărimea, prețul, ziua în care ajunge. Un singur îndemn ajunge.
+- **De unde:** Aubin Le Quéré și Matias, Scientific Reports, 2025 (8.977 de teste pe un site de articole): cel mai bine au mers titlurile de la mijloc, nici prea vagi, nici cu tot răspunsul în ele. Schlangenotto și Kundisch, ECIS, 2016 (citit rezumatul): la reclame din căutări, îndemnul n-a îmbunătățit neapărat reclama. Pragul, cel mult două titluri doar cu îndemn, e al nostru.
+- **Din atlas:** `lege:titluri-vagi`, `lege:cernerea-clicurilor`

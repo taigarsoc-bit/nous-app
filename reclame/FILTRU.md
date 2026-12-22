@@ -18,8 +18,9 @@ pagina Nous, cu butoane.
 - **La `altceva`:** ce este, pentru cine și ce ar trebui să facă omul după ce îl citește, îl vede sau îl aude. Poate să nu ceară
   nimic (o urare, un anunț). Prețul îl întrebi doar dacă apare unul.
 - **Ce știe doar omul:** prețul de acum, prețul tăiat, cel mai mic preț din ultimele 30 de zile dinaintea reducerii, costul
-  livrării, dacă oferta chiar se termină, câte bucăți sunt, dacă recenziile sunt adevărate, ce dovezi are. Nu presupune
-  „da”: ce nu e confirmat nu trece.
+  livrării, dacă oferta chiar se termină, câte bucăți sunt, dacă recenziile sunt adevărate, ce dovezi are. La un mesaj cu
+  oferte trimis mai multora: dacă toți au spus „da” dinainte (pe e-mail ajunge să fi cumpărat de la el ceva asemănător) și cum
+  se oprește cine nu mai vrea. Nu presupune „da”: ce nu e confirmat nu trece.
 - Dacă primești un link, deschide pagina și copiază textul de sus până jos, cu tot cu subsol. Dacă nu se deschide, spune și
   cere o captură.
 
@@ -36,13 +37,18 @@ npm run filtru -- postare lucru/text.txt --vand "rucsac de oraș, 20 de litri, p
 ```
 
 La o reclamă din căutarea Google, câte un titlu sau o descriere pe rând; „Titluri:” și „Descrieri:” deasupra lor ajută, dar nu
-sunt obligatorii. Se pot lipi și cu steluțe, numere sau „(24/30)” la coadă, cum vin dintr-un chat. La `altceva`, spui ce este și ce ar trebui să facă omul după:
+sunt obligatorii. Se pot lipi și cu steluțe, numere sau „(24/30)” la coadă, cum vin dintr-un chat. La `altceva`, spui ce este și
+ce ar trebui să facă omul după:
 
 ```sh
 npm run filtru -- reclama-google lucru/titluri.txt --vand "rucsac de oraș, 20 de litri" \
   --cauta "rucsac laptop, rucsac de oraș" --pagina "pagina rucsacului: 119 lei, livrare 19 lei, în stoc"
 npm run filtru -- altceva lucru/mesaj.txt --ce "mesaj pe WhatsApp pentru vecini" --pas "să vină sâmbătă la 10"
 ```
+
+La `altceva`, scrie în `--ce` și cui îi e făcut: „mesaj pentru clienți”, „mesaj pentru sora mea”, „ce spun la telefon când mă
+sună cineva”. După asta știe filtrul dacă se vinde ceva. Între prieteni, colegi sau vecini, regulile despre preț, reamintiri și
+„pentru că meriți” tac. Dacă le vinzi ceva, spune și asta: „mesaj pentru vecini, vând gem”.
 
 La imagini, citește întâi ce scrie pe ele și dă filtrului ce ai văzut, cu `--imagine lucru/citit.json`:
 
@@ -83,16 +89,18 @@ La fiecare răspunzi DA, NU sau NU SE APLICĂ, cu un citat sau cu ce se vede. F�
 fiecare, fără să sari: lucrează, lipsește, e folosită într-un fel de evitat sau nu se aplică. Apoi citește-le întregi pe cele
 care contează: `npm run legi -- text-mediu ancorare`. Ca să nu scapi ceva, uite cele care răspund la ce ai în față:
 
-| Ce te întrebi           | Legile                                                                                                                                                                        |
-| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Se vede și se înțelege? | `o-privire`, `marime-si-centru`, `text-mediu`, `restorff`, `incarcare-cognitiva`, `fluenta-adevar`                                                                            |
-| Trezește dorința?       | `produs-in-mana`, `emotie-din-produs`, `concret`, `auto-referinta`, `gluma-si-produsul`, `momeala-sexuala`, `fara-buton-de-cumparare`                                         |
-| E bun prețul?           | `ancorare`, `cifra-din-stanga`, `pret-taiat`, `cel-mult-cateva-reduceri`, `zero-lei`, `cost-ascuns`, `aversiune-pierdere`                                                     |
-| E adevărată graba?      | `scarcitate`, `termen-limita`                                                                                                                                                 |
-| De ce te-ar crede?      | `mai-multe-dovezi`, `minus-recunoscut`, `primele-recenzii`, `nota-si-numarul`, `recenzia-rea`, `cele-mai-cerute`, `norme-dovada`, `faima-singura`, `autoritate`, `apel-frica` |
-| Știe ce are de făcut?   | `cere-pasul`, `frictiune`, `retur-usor`, `arhitectura-alegerii`, `tipare-intunecate`                                                                                          |
-| E un mesaj, un discurs? | `auto-referinta`, `pozitie-seriala`, `varf-final`, `transport-narativ`, `intentii-implementare`, `reactanta`, `reciprocitate`, `cere-pasul`, `frictiune`                      |
-| Cum știi că merge?      | `vizualizari-nu-vanzari`, `saturatia-reclamei`                                                                                                                                |
+| Ce te întrebi                    | Legile                                                                                                                                                                                                                                                                  |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Se vede și se înțelege?          | `o-privire`, `marime-si-centru`, `text-mediu`, `restorff`, `incarcare-cognitiva`, `fluenta-adevar`, `jargon`, `titlu-simplu`                                                                                                                                            |
+| Trezește dorința?                | `produs-in-mana`, `emotie-din-produs`, `concret`, `auto-referinta`, `gluma-si-produsul`, `momeala-sexuala`, `fara-buton-de-cumparare`                                                                                                                                   |
+| E bun prețul?                    | `ancorare`, `cifra-din-stanga`, `pret-taiat`, `cel-mult-cateva-reduceri`, `zero-lei`, `cost-ascuns`, `aversiune-pierdere`, `lei-pe-zi`, `taxe-desprinse`, `plusul-afisat`, `reducere-in-lei`, `cifra-indrazneata`, `cod-nefolosit`, `trial-abonament`, `pachetul-mediu` |
+| E adevărată graba?               | `scarcitate`, `termen-limita`                                                                                                                                                                                                                                           |
+| De ce te-ar crede?               | `mai-multe-dovezi`, `minus-recunoscut`, `primele-recenzii`, `nota-si-numarul`, `recenzia-rea`, `cele-mai-cerute`, `norme-dovada`, `faima-singura`, `autoritate`, `apel-frica`, `blestemul-castigatorului`, `pretext-gol`                                                |
+| Știe ce are de făcut?            | `cere-pasul`, `frictiune`, `retur-usor`, `arhitectura-alegerii`, `tipare-intunecate`                                                                                                                                                                                    |
+| E un mesaj, un discurs?          | `auto-referinta`, `pozitie-seriala`, `varf-final`, `transport-narativ`, `intentii-implementare`, `reactanta`, `reciprocitate`, `cere-pasul`, `frictiune`, `taie-randuri`, `prescurtari`, `libertate-rostita`, `cerere-nerostita`, `reamintirile`, `newsletter-rar`      |
+| E un răspuns sau un apel?        | `plangere-ascultata`, `replica-publica`, `eu-nu-noi`, `viteza-raspunsului`, `apel-recitat`                                                                                                                                                                              |
+| E o reclamă din căutarea Google? | `ecoul-interogarii`, `ghicitul-titlurilor`, `titluri-vagi`, `cernerea-clicurilor`                                                                                                                                                                                       |
+| Cum știi că merge?               | `vizualizari-nu-vanzari`, `saturatia-reclamei`                                                                                                                                                                                                                          |
 
 Spune care lucrează, care lipsește și care e folosită într-un fel de evitat, cu statutul ei. O lege „contestată” sau
 „moartă” nu e un motiv.

@@ -256,7 +256,7 @@ ${size}${pics ? `Omul a pus și ${pics === 1 ? "o poză" : `${pics} poze`}; ${se
 Răspunde DOAR cu JSON: {"fel":"…","nume":"…","ce":"…","cerere":"…","felul":"…","cauta":null,"pagina":null,"pas":null}
 - "fel": unul dintre numele de mai sus. Un material pus ca să fie verificat e material, chiar dacă omul întreabă lângă el „e bun?”. Dacă nu se înțelege ce e sau nu e nimic de citit, scrii „neclar”; nu ghicești.
 - "nume": 2–5 cuvinte după care îl găsește mai târziu, luate din mesaj sau din ce se vede în poză.
-- "ce": doar la reclame, produse, poze și pagini: ce se vinde și pentru cine, cel mult 15 cuvinte, numai din mesaj sau din poză; altfel null.
+- "ce": la reclame, produse, poze și pagini, ce se vinde și pentru cine; la altceva, ce este și pentru cine („mesaj pentru clienți”, „scenariu de vânzare la telefon”). Cel mult 15 cuvinte, numai din mesaj sau din poză; altfel null.
 - "cerere": cuvintele spuse către Nous, care nu fac parte din material („verifică asta”, „e prea lung?”), copiate literă cu literă; null dacă nu sunt.
 - "felul": la clip unul dintre: ${KINDS.map((x) => x[0]).join(", ")}; la film unul dintre: ${F_KINDS.map((x) => x[0]).join(", ")}; altfel null.
 - "cauta": doar la reclama-google, ce cuvinte scrie omul că sunt căutate în Google, despărțite prin virgulă; "pagina": tot acolo, ce scrie că e pe pagina deschisă de reclamă. Null dacă nu spune.
@@ -455,12 +455,14 @@ const hEvWord = (ev) => {
 const H_MYTH =
   /\b(?:9\d|100) (?:la suta )?(?:din )?.{0,40}(?:emoti|inconstient|subconstient)|(?:emoti|inconstient|subconstient).{0,60}\b(?:9\d|100)\b|amigdal|buton.{0,20}creier|creier.{0,30}(?:cumpar|reptil)|neuromarketing/;
 const H_MYTH_LAWS = ["fara-buton-de-cumparare", "emotie-din-produs"];
-const hLawLine = (e) => `${e.id} | ${hStWord(e.st)} | ${e.title}`;
+/* Lista pleacă la fiecare întrebare și are sute de rânduri: siguranța e un singur cuvânt, lămurit o dată deasupra ei. */
+const H_HOLDS = { ține: "ține", mic: "puțin", contestat: "disputat", mort: "căzut" };
+const hLawLine = (e) => `${e.id} | ${H_HOLDS[e.st] || "?"} | ${e.title}`;
 function hPickPrompt(text, laws, before = "") {
   return `Nous are ${laws.length} ${de(laws.length)}legi din psihologie și câteva zeci de reguli de publicare. Alege-le pe cele de care e nevoie ca să se răspundă cu dovezi la ultimul mesaj. Nu răspunzi la mesaj, doar alegi.
 ${H_DATA}
 
-LEGILE (id | cât de sigură e | titlu):
+LEGILE (id | cât de sigură e | titlu). „ține” = ține în studii, „puțin” = ajută puțin, „disputat” = studiile se bat cap în cap, „căzut” = n-a ținut când a fost refăcută, „?” = fără un studiu numărat:
 ${laws.map(hLawLine).join("\n")}
 
 REGULILE (cod | regula | de unde vine):
@@ -468,7 +470,7 @@ ${hRuleSets()
   .map(
     ([where, set]) =>
       `${where}:\n${Object.entries(set)
-        .map(([id, m]) => `${id} | ${m.name} | ${hEvWord(m.ev)}`)
+        .map(([id, m]) => `${id} | ${m.name} | ${m.ev.replace("regulă de ", "")}`)
         .join("\n")}`,
   )
   .join("\n")}
