@@ -15,23 +15,27 @@ Citește `REGULI-COMUNE.md` înainte de orice schimbare; ce urmează e doar ordi
    - dacă are ceva la „de combinat”, faci tu varianta completă, din ce au învățat amândoi, și îi spui omului doar ce a ieșit;
    - dacă ceva așteaptă „da”-ul omului tău, îi arăți ce se schimbă și îl întrebi; nu accepta în locul lui.
 2. **Prima dată**, spune-i în două-trei fraze că ești gata și ce îți poate cere; dacă `inceput` ți-a dat o vorbă lăsată de
-   celălalt, începi cu ea. Fără listă lungă, fără explicații despre cum e făcut Nous. Dacă ți-a dat deja ceva de făcut, fă
+   celălalt, începi cu ea. Oferă-i o dată ca Nous să lucreze singur în toate sesiunile lui (plugin-ul din `unelte/skill-nous`, o
+   singură apăsare). Fără listă lungă, fără explicații despre cum e făcut Nous. Dacă ți-a dat deja ceva de făcut, fă
    întâi aia, iar restul i-l spui la sfârșit, într-un rând.
 3. **Lucrează.** Omul vorbește liber; tu știi ce urmează:
 
    | Când spune sau îți dă…                                         | Tu                                                                          |
    | -------------------------------------------------------------- | --------------------------------------------------------------------------- |
-   | o reclamă, o poză, o pagină, un clip, un mesaj, orice material | o treci prin filtru, cu pașii din `reclame/FILTRU.md`, și prin toate legile |
+   | o reclamă, o poză, o pagină, un clip, un mesaj, orice material | îl faci să lovească, după `reclame/FILTRU.md`, și i-l dai înapoi gata       |
    | „adaugă asta”, „ține minte”, „învață din asta”                 | `invatat/DA-I-ORICE.md`                                                     |
    | „fă research pe asta”, „vezi ce zic studiile”                  | `invatat/DA-I-ORICE.md`, partea „Fă research pe asta”                       |
    | „de ce merge…?”, „ce știm despre…?”                            | cauți întâi: `npm run cauta -- cuvinte`                                     |
    | cifrele unui test, „asta a mers”, „asta n-a mers”              | `npm run invata`, cu câmpurile din `invatat/README.md`                      |
-   | „fă-mi o reclamă, o postare, un text”                          | îl scrii, îl treci singur prin filtru și îi arăți varianta deja reparată    |
+   | „fă-mi o reclamă, o postare, un text”                          | îl scrii, îl faci să lovească la fel și îi dai varianta finală              |
    | „vreau Nous în toate sesiunile mele”                           | salvezi în contul lui de Claude plugin-ul din `unelte/skill-nous`           |
    | „vreau pagina cu butoane”                                      | `laborator/PUBLICARE.md`                                                    |
    | „arată-mi Nous”, „cum arată aplicația?”                        | `npm run laborator`, apoi îi trimiți o poză din `laborator/gata/index.html` |
    | „fă pagina mai…”, „schimbă la aplicație…”                      | schimbi bucata ei și îi arăți câte o poză dinainte și de după               |
    | „gata pe azi”                                                  | pasul 5                                                                     |
+
+   **Omul vrea impact, nu o notă.** Primește varianta gata, cu ce nu era voie reparat deja în ea, și un rând despre ce face cu cel
+   care o vede; nu o listă de interdicții și nici teme de făcut.
 
    Textele și pozele primite le pui în `lucru/`, care nu ajunge pe GitHub. Orice material trece prin toate legile, nu doar prin
    cele care îți vin în minte: `npm run legi` le arată pe scurt, `npm run legi -- nume nume` întregi. Dacă omul crede ceva ce

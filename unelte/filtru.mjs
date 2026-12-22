@@ -195,25 +195,22 @@ export function filtreaza(fel, text, o = {}, imagine = null) {
   };
 }
 
-// Ce oprește materialul și ce primește omul la sfârșit, spuse după felul lui.
-const SPUNE = {
-  [ALTCEVA]: {
-    opreste:
-      "NU-L FOLOSI AȘA. Îl păcălește sau îl apasă pe om; dacă se vinde ceva, nici legea nu lasă:",
-    apoi: "întâi ce îl păcălește sau îl apasă pe cel care citește, apoi trei lucruri de reparat, apoi textul rescris",
-  },
-  [GOOGLE]: {
-    opreste: "NU O PUBLICA AȘA. Legea sau Google nu lasă:",
-    apoi: "întâi ce oprește publicarea, apoi trei lucruri de reparat, apoi setul întreg: 15 titluri și 4 descrieri. Trece și setul tău prin filtru: numără din nou fiecare rând",
-  },
+// Ce are agentul de reparat în varianta lui și de ce, spus după felul materialului. Omul nu primește o listă de interdicții:
+// primește varianta care lovește, cu toate astea deja reparate.
+const DE_CE = {
+  [ALTCEVA]: "l-ar păcăli sau l-ar apăsa pe om; dacă se vinde ceva, nici legea nu lasă",
+  [GOOGLE]: "legea sau Google nu lasă",
 };
-const OBISNUIT = {
-  opreste: "NU PUBLICA AȘA. Legea sau platforma nu lasă:",
-  apoi: "întâi ce oprește publicarea, apoi trei lucruri de reparat, apoi textul rescris",
-};
+const OBISNUIT = "legea sau platforma nu lasă";
+const LOVESTE = `CUM ÎL FACI SĂ LOVEASCĂ
+  1. npm run arsenal: pentru fiecare moment din capul omului, ce îl mișcă, cu exemplul „moale → tare” și legea din spate.
+  2. Trei variante, fiecare cu altă idee și din alt loc al minții, cu tot ce e mai sus deja reparat.
+  3. Un agent nou, în locul omului căruia i se adresează, alege orb între ele și cea veche: unelte/skill-nous/agents/omul.md.
+  4. Din câștigătoare faci varianta finală, cu ce merită furat de la celelalte, apoi o treci iar prin filtru.
+  Omului îi dai varianta gata și un rând despre ce face cu cel care o vede. Ce ai scos îi spui liniștit, într-un rând, nu ca pe
+  o interdicție. Legile întregi: npm run legi -- nume nume. Pașii: reclame/FILTRU.md.`;
 
 export function arata(r, log = console.log) {
-  const spune = SPUNE[r.fel] ?? OBISNUIT;
   const rand = (rule) =>
     `  ${rule.id}. ${rule.name}: ${rule.detail}${rule.fix ? `\n      cum repari: ${rule.fix}` : ""}\n      de ce: ${rule.why}\n      dovada: ${rule.ev}. ${rule.src}${rule.link ? `\n      citit la ${rule.citit}: ${rule.link}` : ""}${rule.legi ? `\n      în atlas: npm run legi -- ${rule.legi.join(" ")}` : ""}`;
   log(`NUMĂRAT DIN TEXT: ${r.trec} din ${r.din} reguli trec`);
@@ -225,11 +222,11 @@ export function arata(r, log = console.log) {
       );
   }
   if (r.opresc.length) {
-    log(`\n${spune.opreste}`);
+    log(`\nREPARI ÎN VARIANTA TA, ÎNAINTE DE ORICE (${DE_CE[r.fel] ?? OBISNUIT}):`);
     r.opresc.forEach((rule) => log(rand(rule)));
   }
   if (r.pica.length) {
-    log("\nPICĂ:");
+    log("\nREPARI ȘI ASTA:");
     r.pica.forEach((rule) => log(rand(rule)));
   }
   if (r.deIntrebat.length) {
@@ -251,9 +248,11 @@ export function arata(r, log = console.log) {
   if (!r.invatat.length) log("  nimic încă la segmentul ăsta");
   for (const item of r.invatat)
     log(`  [${item.stare === "regula" ? "regulă" : "semn"}] ${item.text}`);
-  log(
-    `\nApoi: treci materialul prin toate legile (npm run legi le arată pe scurt, npm run legi -- nume nume, întregi) și spune-i omului ${spune.apoi}. Pașii: reclame/FILTRU.md.`,
-  );
+  if (r.fel === GOOGLE)
+    log(
+      "\nLA GOOGLE, varianta finală e setul întreg: 15 titluri și 4 descrieri. Trece și setul tău prin filtru: numără din nou fiecare rând.",
+    );
+  log(`\n${LOVESTE}`);
 }
 
 // npm pornește uneltele din dosarul repo-ului, dar omul scrie numele fișierului față de dosarul în care se află.
