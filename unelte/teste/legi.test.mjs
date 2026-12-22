@@ -93,6 +93,27 @@ describe("ce s-a îndreptat după sursă", () => {
   });
 });
 
+describe("cuvintele spun ce trebuie", () => {
+  it("mesajul care îți aduce aminte e o reamintire, nu o amintire", () => {
+    for (const id of [
+      "arhitectura-alegerii",
+      "cod-pentru-cos",
+      "reamintire-grabita",
+      "reamintirile",
+    ])
+      assert.doesNotMatch(totul(lege(id)), /(?<!re)amintire/i, id);
+  });
+  it("cuvântul englezesc pentru „tu” nu rămâne în nicio lege", () => {
+    for (const item of legi) assert.doesNotMatch(totul(item), /„you”/i, item.id);
+  });
+  it("la discuția de la ușă scrie ce s-a măsurat: ce credeau oamenii, nu cât i-a emoționat", () => {
+    assert.match(lege("canvass-adanc").summary, /povestea a schimbat ce credeau/);
+  });
+  it("sfatul despre știri începe cu cel care le citește", () => {
+    assert.match(lege("negativitate").design, /^Când citești știri, deschide întâi/);
+  });
+});
+
 describe("legile se găsesc după cuvintele omului", () => {
   const { hLaws } = fromPage(["hLaws"]);
   const gasite = (intrebare) => hLaws(intrebare, legi).map((item) => item.id);

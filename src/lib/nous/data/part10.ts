@@ -280,7 +280,7 @@ export const part10: Entry[] = [
     title: "Zece minute și o poveste adevărată pot mișca puțin o convingere",
     kicker: "Broockman & Kalla, Science, 2016 · Santoro et al., PNAS, 2025",
     summary:
-      "O discuție de vreo zece minute, în care oamenii își spun întâmplări adevărate, a schimbat puțin ce credeau despre un grup, iar schimbarea s-a văzut și după trei-patru luni. Multă vreme s-a crezut că meritul e al ascultatului. În 2025, aceiași cercetători, cu doi colegi, au despărțit cele două: povestea i-a mișcat pe oameni, ascultatul n-a adăugat nimic sigur. Nici argumentele singure n-au ajutat.",
+      "O discuție de vreo zece minute, în care oamenii își spun întâmplări adevărate, a schimbat puțin ce credeau despre un grup, iar schimbarea s-a văzut și după trei-patru luni. Multă vreme s-a crezut că meritul e al ascultatului. În 2025, aceiași cercetători, cu doi colegi, au despărțit cele două: povestea a schimbat ce credeau, ascultatul n-a adăugat nimic sigur. Nici argumentele singure n-au ajutat.",
     mechanism:
       "Probabil povestea unui om anume le spune oamenilor ceva concret, ce nu știau. Simpatia nu pare cheia: în experimentul din 2025, ei și-au schimbat părerea și după cineva care nu-i asculta și pe care îl plăceau mai puțin.",
     substrate:

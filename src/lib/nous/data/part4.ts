@@ -8,7 +8,7 @@ export const part4: Entry[] = [
     title: "Arhitectura alegerii",
     kicker: "Thaler și Sunstein · ghionturi (nudge)",
     summary:
-      "Nicio prezentare nu e cu totul neutră. Ordinea, varianta pusă din start și numărul de pași pot schimba ce aleg oamenii, fără să le interzică nimic. Cine face formularul face, în parte, și rezultatul. Varianta pusă din start poate muta mulți oameni. Celelalte schimbări de felul ăsta, ca un mesaj mai simplu sau o amintire, mută puțini: în 126 de teste mari, în medie 1,4 din 100.",
+      "Nicio prezentare nu e cu totul neutră. Ordinea, varianta pusă din start și numărul de pași pot schimba ce aleg oamenii, fără să le interzică nimic. Cine face formularul face, în parte, și rezultatul. Varianta pusă din start poate muta mulți oameni. Celelalte schimbări de felul ăsta, ca un mesaj mai simplu sau o reamintire, mută puțini: în 126 de teste mari, în medie 1,4 din 100.",
     mechanism:
       "Varianta pusă din start câștigă, probabil, fiindcă pare o recomandare și fiindcă omul o simte deja a lui. În sinteza din 2019, efortul de a o schimba nu a explicat diferențele dintre studii. Un ghiont curat nu interzice și nu minte.",
     substrate:

@@ -427,7 +427,7 @@ export const batchSearch: Entry[] = [
     title: "Reamintirea coșului trimisă în prima oră a pierdut cumpărători",
     kicker: "Li, Luo, Lu & Moriguchi, Journal of Marketing, 2021 · Gopalakrishnan & Park, 2021",
     summary:
-      "Clienții cărora li s-a amintit de coș în prima oră după ce au plecat au cumpărat mai rar decât cei lăsați în pace. Cei cărora li s-a scris după o zi sau după trei au cumpărat mai des decât cei cărora nu li s-a scris. Așa a ieșit la un magazin de modă din Japonia, iar la unul cu lucruri pentru bebeluși din China, la fel pentru prima oră și pentru a doua zi. La un alt magazin, o simplă amintire trimisă după patru zile sau mai târziu n-a mai adus nimic sigur.",
+      "Clienții cărora li s-a amintit de coș în prima oră după ce au plecat au cumpărat mai rar decât cei lăsați în pace. Cei cărora li s-a scris după o zi sau după trei au cumpărat mai des decât cei cărora nu li s-a scris. Așa a ieșit la un magazin de modă din Japonia, iar la unul cu lucruri pentru bebeluși din China, la fel pentru prima oră și pentru a doua zi. La un alt magazin, o simplă reamintire trimisă după patru zile sau mai târziu n-a mai adus nimic sigur.",
     mechanism:
       "În prima oră mulți se întorc singuri. Mesajul venit atunci nu le amintește nimic și pare probabil că îi împinge, așa că unii renunță. După o zi, coșul începe să se uite, iar mesajul devine de folos. Așa cred autorii; supărarea n-au măsurat-o.",
     substrate:
@@ -438,7 +438,7 @@ export const batchSearch: Entry[] = [
     recognize:
       "Pune ceva în coș la tine în magazin, pleacă și uită-te la ceas. Dacă mesajul vine în prima oră, vine prea repede.",
     design:
-      "Trimite reamintirea a doua zi. Nu o lăsa nici pe săptămâna viitoare: după patru zile, o simplă amintire n-a mai adus nimic sigur. Scoate din listă pe cine a cumpărat între timp. Scrie ce a rămas în coș și răspunsul la ce îl putea opri: livrarea, returul, mărimea. Lasă de fiecare dată un grup mic, tras la sorți, fără niciun mesaj. Fără el te păcălești: mesajele rapide par cele mai bune, fiindcă prind oameni care cumpărau oricum. Dacă vrei și un al doilea mesaj, pune-l la trei zile; în studiu fiecare a primit unul singur, deci două la rând sunt ideea noastră. Cu un client care ți-a spuns „mă mai gândesc” fă la fel și lasă-i o zi. Și asta, și ce scrii în mesaj sunt ale noastre.",
+      "Trimite reamintirea a doua zi. Nu o lăsa nici pe săptămâna viitoare: după patru zile, o simplă reamintire n-a mai adus nimic sigur. Scoate din listă pe cine a cumpărat între timp. Scrie ce a rămas în coș și răspunsul la ce îl putea opri: livrarea, returul, mărimea. Lasă de fiecare dată un grup mic, tras la sorți, fără niciun mesaj. Fără el te păcălești: mesajele rapide par cele mai bune, fiindcă prind oameni care cumpărau oricum. Dacă vrei și un al doilea mesaj, pune-l la trei zile; în studiu fiecare a primit unul singur, deci două la rând sunt ideea noastră. Cu un client care ți-a spuns „mă mai gândesc” fă la fel și lasă-i o zi. Și asta, și ce scrii în mesaj sunt ale noastre.",
     refuse:
       "Nu trimite e-mail sau SMS cu ofertă cui nu ți-a dat voie dinainte. Doar clientului care a cumpărat deja îi poți scrie pe e-mail despre produse asemănătoare, dacă îi lași ușor ieșirea: Legea 506/2004, articolul 12. Nu trimite mesaj după mesaj până cedează: solicitarea insistentă și nedorită e practică agresivă, Legea 363/2007, anexa 1, practici agresive, punctul 3.",
     limits:
@@ -465,7 +465,7 @@ export const batchSearch: Entry[] = [
         cite: "Gopalakrishnan & Park, Marketing Science Institute, 2021",
         n: "14.506 clienți ai unui magazin online, cu coșul lăsat de 4 până la 28 de zile",
         result:
-          "O simplă amintire prin SMS n-a adus nimic sigur: au cumpărat 1,21%, față de 1,41% fără mesaj. Cu o reducere au cumpărat mai mulți: 1,89% și 3,09%.",
+          "O simplă reamintire prin SMS n-a adus nimic sigur: au cumpărat 1,21%, față de 1,41% fără mesaj. Cu o reducere au cumpărat mai mulți: 1,89% și 3,09%.",
         status: "mic",
       },
     ],
