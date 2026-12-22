@@ -24,6 +24,7 @@ import {
   OCUPAT,
   ramuraDeAcum,
   raspunsul,
+  renunta,
   revino,
   schimbari,
   setare,
@@ -94,7 +95,7 @@ export function pregateste(dir, segment, spune) {
   const unit = git(dir, ["merge", "--no-edit", "--quiet", "origin/main"], { poatePica: true });
   if (!unit.ok) {
     const fisiere = git(dir, ["diff", "--name-only", "--diff-filter=U"]).out;
-    git(dir, ["merge", "--abort"], { poatePica: true });
+    renunta(dir);
     spune(
       fisiere
         ? `Ramura „${ramuraDeAcum(dir)}” și main au schimbat aceleași locuri: ${fisiere.split("\n").join(", ")}. Rezolvă după REGULI-COMUNE.md, partea „Când Git spune conflict”.`

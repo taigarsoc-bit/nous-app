@@ -29,6 +29,7 @@ import {
   plec,
   ramuraDeAcum,
   raspunsul,
+  renunta,
   revino,
   salveaza,
   schimbari,
@@ -153,7 +154,7 @@ async function uneste({ dir, refa, spune }, ref, { mesaj, laConflict }) {
         () => false,
       ));
     if (!refacute) {
-      git(dir, ["merge", "--abort"], { poatePica: true });
+      renunta(dir);
       spune(nume.length ? laConflict(nume.join(", ")) : deCeNuSUnit(unit.err));
       return nume.length ? "conflict" : "oprit";
     }
@@ -192,6 +193,11 @@ async function parteaMea(sesiune, aleMele, peste) {
       git(dir, ["commit", "--quiet", "--amend", "--no-edit"]);
     }
     return await verificat(sesiune);
+  } catch (error) {
+    // Un commit făcut de mână chiar acum, între ramuri, ar rămâne al nimănui.
+    if (error instanceof Mutat && !ramuraDeAcum(dir))
+      git(dir, ["branch", `lucru/${sesiune.segment}-${moment()}`, "HEAD"], { poatePica: true });
+    throw error;
   } finally {
     const liste = listeSchimbate(dir);
     if (liste.length) git(dir, ["checkout", "--quiet", "--", ...liste], { poatePica: true });

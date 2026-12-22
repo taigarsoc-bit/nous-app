@@ -12,10 +12,6 @@ const salveazaDeMana = (om, mesaj) => {
   git(om.dir, ["add", "--all"]);
   git(om.dir, ["commit", "--quiet", "--message", mesaj]);
 };
-const acumDouaMinute = (file) => {
-  const cand = new Date(Date.now() - 120_000);
-  fs.utimesSync(file, cand, cand);
-};
 const doi = () => {
   const l = lume();
   const [ana, dan] = [l.om("ana"), l.om("dan")];
@@ -344,11 +340,50 @@ describe("nimic nu rămâne blocat", () => {
     assert.ok(inMain("src/ana.txt").ok && inMain("src/dan.txt").ok);
   });
 
+  it("o unire notată de Git, dar nefăcută,, nu șterge ce a urcat celălalt", async () => {
+    const { ana, dan, inMain } = doi();
+    dan.scrie("src/dan.txt", "salvat, neurcat\n");
+    salveazaDeMana(dan, "Salvat.");
+    ana.scrie("src/ana.txt", "de la Ana\n");
+    ana.scrie("src/comun.txt", "unu\ndoi\ntrei\nmunca Anei\n");
+    assert.equal((await ana.termina()).cum, "in-main");
+    aduceMain(dan.dir);
+    // Git a apucat să noteze că unește, dar n-a unit nimic.
+    fs.writeFileSync(
+      path.join(dan.dir, ".git/MERGE_HEAD"),
+      `${git(dan.dir, ["rev-parse", "origin/main"]).out}\n`,
+    );
+    fs.writeFileSync(path.join(dan.dir, ".git/MERGE_MSG"), "Unire.\n");
+    dan.scrie("src/altul.txt", "încă ceva\n");
+    assert.equal((await dan.termina("Lucru.")).cum, "in-main");
+    assert.equal(inMain("src/ana.txt").out, "de la Ana");
+    assert.match(inMain("src/comun.txt").out, /munca Anei/);
+    assert.ok(inMain("src/dan.txt").ok && inMain("src/altul.txt").ok);
+  });
+
+  it("un commit făcut de mână cât se verifică partea ta nu rămâne al nimănui", async () => {
+    const { dan } = doi();
+    dan.scrie("REGULI-COMUNE.md", "Alte reguli.\n");
+    dan.scrie("src/dan.txt", "ceva\n");
+    let verificari = 0;
+    const r = await dan.termina("Lucru.", {
+      verifica: async () => {
+        if (++verificari === 2) {
+          dan.scrie("src/grabit.txt", "salvat chiar acum\n");
+          salveazaDeMana(dan, "Grăbit.");
+        }
+        return true;
+      },
+    });
+    assert.equal(r.cum, "oprit");
+    assert.equal(ramuraDeAcum(dan.dir), "lucru/reclame");
+    assert.match(dan.incepe("reclame"), /ALTE RAMURI[^]*„Grăbit\.”/);
+  });
+
   it("un lacăt lăsat de o comandă Git tăiată brusc se spune, cu numele lui", async () => {
     const { dan } = doi();
     const file = path.join(dan.dir, ".git/index.lock");
     fs.writeFileSync(file, "");
-    acumDouaMinute(file);
     dan.scrie("src/dan.txt", "ceva\n");
     assert.match((await dan.termina()).spus, /șterge fișierul \.git\/index\.lock/);
     assert.match(dan.incepe("reclame"), /șterge fișierul \.git\/index\.lock/);

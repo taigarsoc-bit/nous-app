@@ -79,13 +79,27 @@ export function lacat(dir) {
   return null;
 }
 
+// Renunță la o unire care n-a mers. Dacă nici asta nu se poate (un lacăt rămas de la ceva tăiat brusc), măcar Git uită de ea:
+// altfel ar încheia-o mai târziu fără munca celuilalt, ca și cum ar fi fost ștearsă.
+export const renunta = (dir) =>
+  git(dir, ["merge", "--abort"], { poatePica: true }).ok ||
+  git(dir, ["merge", "--quit"], { poatePica: true }).ok;
+
+// Lacătul lui Git: dacă e al unei comenzi care chiar rulează, dispare în câteva clipe.
+function incuiatDeGit(dir) {
+  const file = inGit(dir, "index.lock");
+  for (let i = 0; i < 6 && fs.existsSync(file); i++)
+    Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 500);
+  return fs.existsSync(file) ? path.relative(dir, file) : null;
+}
+
 // Ceva oprit la jumătate, de care uneltele nu trec: o unire, un rebase sau un lacăt lăsat de o comandă Git tăiată brusc.
 // Dacă omul a ales deja tot, unirea se încheie aici. Întoarce ce e de făcut sau null.
 export function laJumatate(dir, comanda) {
   const are = (name) => fs.existsSync(inGit(dir, name));
-  const incuiat = fs.statSync(inGit(dir, "index.lock"), { throwIfNoEntry: false });
-  if (incuiat && Date.now() - incuiat.mtimeMs > 60_000)
-    return `O comandă Git s-a oprit brusc și a lăsat un lacăt; până nu dispare, nu se poate salva nimic. Dacă nu rulează altceva în dosarul ăsta, șterge fișierul ${path.relative(dir, inGit(dir, "index.lock"))}, apoi rulează din nou ${comanda}.`;
+  const incuiat = incuiatDeGit(dir);
+  if (incuiat)
+    return `O comandă Git s-a oprit brusc și a lăsat un lacăt; până nu dispare, nu se poate salva nimic. Dacă nu rulează altceva în dosarul ăsta, șterge fișierul ${incuiat}, apoi rulează din nou ${comanda}.`;
   if (are("rebase-merge") || are("rebase-apply"))
     return `A rămas un „git rebase” neterminat. Alege în fișierele cu conflict, apoi git add FIȘIER și git rebase --continue; sau întoarce-te unde erai cu git rebase --abort. Apoi rulează din nou ${comanda}.`;
   const fel = [
@@ -97,7 +111,10 @@ export function laJumatate(dir, comanda) {
   const nealese = lista(git(dir, ["diff", "--name-only", "-z", "--diff-filter=U"]).out);
   if (nealese.length)
     return `A rămas o unire neterminată (git ${fel}), iar aici nu s-a ales încă: ${nealese.join(", ")}. Deschide-le, alege după REGULI-COMUNE.md, partea „Când Git spune conflict”, apoi: git add ${nealese.map((name) => (/[^\w./-]/.test(name) ? `"${name}"` : name)).join(" ")} && git commit --no-edit, și din nou ${comanda}. Dacă renunți la unire: git ${fel} --abort.`;
-  git(dir, ["commit", "--quiet", "--no-edit"]);
+  // Nimic pregătit înseamnă că unirea nu s-a făcut de fapt. Încheiată așa, ar șterge ce a adus celălalt; se ia de la capăt.
+  if (fel === "merge" && git(dir, ["diff", "--cached", "--quiet"], { poatePica: true }).ok)
+    renunta(dir);
+  else git(dir, ["commit", "--quiet", "--no-edit"]);
   return null;
 }
 
