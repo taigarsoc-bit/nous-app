@@ -471,7 +471,7 @@
           : {
               ideea: "Laptopul are locul lui, iar tu ai mâinile libere.",
               titlu: "Laptopul are locul lui",
-              text: "Pleci la birou cu mâinile libere.\nRucsac de oraș, 20 de litri. Laptopul stă separat de haine.\nFermoarul nu lasă apa să intre.\n119 lei, livrarea costă 19 lei.",
+              text: "Pleci la birou cu mâinile libere.\nRucsac de oraș, 20 de litri. Laptopul stă separat de haine.\nFermoarul nu lasă apa să intre.\n119 lei, livrarea costă 19 lei. Garanția: [de completat: câte luni].",
               cerere: "Comandă de pe site.",
             }),
         lovituri: hits(p),

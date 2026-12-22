@@ -26,7 +26,7 @@ const R_FORM = {
   name: ["Cum îi spui, ca s-o găsești mai târziu", "de ex. Rucsac, reclama de iarnă"],
   posted: "E deja publicată",
   intro:
-    "Spui ce vinzi, lipești textul, pui imaginea și apeși o singură dată. Afli dacă ceva te oprește s-o publici, ce repari întâi și primești trei variante scrise doar din ce ai pus tu. Nu se publică nimic nicăieri. Textul și imaginile pleacă la Claude, din contul tău, și folosesc limitele tale: cam ",
+    "Spui ce vinzi, lipești textul, pui imaginea și apeși o singură dată. Afli dacă ceva te oprește s-o publici, ce repari întâi și primești varianta nouă, cu încă două, scrise doar din ce ai pus tu. Înainte să ți-o dea, o alege pe nevăzute un om închipuit de AI, între ele și a ta. Nu se publică nimic nicăieri. Textul și imaginile pleacă la Claude, din contul tău, și folosesc limitele tale: cam ",
 };
 const R_FORM_G = {
   ...R_FORM,
@@ -47,7 +47,7 @@ const R_FORM_ANY = {
   name: ["Cum îi spui, ca să-l găsești mai târziu", "de ex. Mesajul pentru vecini"],
   posted: "L-am folosit deja",
   intro:
-    "Spui ce este și pentru cine, lipești textul sau pui imaginea și apeși o singură dată. Afli dacă ceva îl păcălește sau îl apasă pe om, ce nu se înțelege, ce repari întâi și primești trei variante scrise doar din ce ai pus tu. Nu se trimite nimic nimănui. Textul și imaginile pleacă doar la Claude, din contul tău, și folosesc limitele tale: cam ",
+    "Spui ce este și pentru cine, lipești textul sau pui imaginea și apeși o singură dată. Afli dacă ceva îl păcălește sau îl apasă pe om, ce nu se înțelege, ce repari întâi și primești varianta nouă, cu încă două, scrise doar din ce ai pus tu. Înainte să ți-o dea, o alege pe nevăzute un om închipuit de AI, între ele și a ta. Nu se trimite nimic nimănui. Textul și imaginile pleacă doar la Claude, din contul tău, și folosesc limitele tale: cam ",
 };
 const rForm = (k) => (isAny(k) ? R_FORM_ANY : isSearch(k) ? R_FORM_G : R_FORM);
 const R_PICTURE = {

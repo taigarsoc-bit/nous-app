@@ -95,15 +95,29 @@ sunt de la clienți adevărați”).
    e în material nu se socotește: regula rămâne „neverificată”.
 3. Dacă pică o regulă de lege sau de platformă, scrie întâi „Nu o publica așa”, cu ce e de reparat.
 4. Trece materialul prin legile din atlas și scoate lista promisiunilor, cu dovada de care are nevoie fiecare.
-5. Dă sfaturi în ordinea dovezii și scrie o variantă nouă și încă două. Pagina respinge orice variantă care aduce cifre,
-   clienți, grabă, stoc, garanții sau promisiuni de sănătate pe care autorul nu le-a scris. Un al doilea Claude caută ce
-   spun variantele în plus, iar omul hotărăște dacă e adevărat.
+5. Dă sfaturi în ordinea dovezii și scrie varianta nouă, în patru pași:
+   - **trei variante** care pornesc din locuri diferite ale minții: o scenă din viața omului, o întrebare la care nu știe
+     răspunsul, munca din spate, o probă pe care o face singur. Loviturile vin din `src/lib/nous/data/arsenal.json`, iar
+     regulile scrisului, din `pagina/comun/arsenal.js`. Pagina respinge orice variantă care aduce cifre, clienți, grabă,
+     stoc, garanții sau promisiuni de sănătate pe care autorul nu le-a scris;
+   - **un om alege orb.** Un AI îl joacă pe cel pentru care e făcut materialul, primește varianta autorului și pe cele
+     curate, amestecate, și spune care l-a oprit, ce merită furat și unde l-a pierdut câștigătoarea. Pagina spune că e
+     închipuit. La o pagină se compară primul ecran; o imagine fără text se bate doar cu cele noi între ele;
+   - **varianta finală** pornește de la cea aleasă. Dacă a câștigat a autorului, rămâne ea: se repară doar ce e de reparat,
+     iar dacă modelul o rescrie degeaba, pagina o pune la loc exact cum era. Faptele pe care le-a întrebat omul și autorul
+     nu le-a spus nu intră în text, ci la „Și mai tare, dacă e adevărat”;
+   - **a doua citire:** alt Claude caută ce spun variantele în plus, iar omul hotărăște dacă e adevărat.
 6. Simulează 100 de cumpărători: sunt personaje inventate, n-au fost comparate niciodată cu oameni reali și nu intră în
    nicio hotărâre.
 7. Socotește câți oameni trebuie să vadă două variante ca să se vadă o diferență. După ce rulează, din cifre iese un verdict
    cu pragurile din `unelte/invatat.mjs` și textul învățăturii pentru `invatat/reclame`.
 
-**La reclama din căutarea Google** se numără fiecare titlu și fiecare descriere, semn cu semn, și se spune cât e de scos.
+Rezultatul începe cu varianta nouă: ideea ei, cum s-a ales și ce se întâmplă în capul omului, moment cu moment, la varianta
+de acum și la cea nouă, cu legea din spate și cât de sigură e. Ce era de reparat la varianta autorului vine după. Dacă pică
+alegerea sau varianta finală, rămâne ce e bun și se cere din nou doar ce lipsește.
+
+**La reclama din căutarea Google** nu alege nimeni orb, fiindcă Google alege singur ce arată; fiecare rând trebuie să
+lovească singur. Se numără fiecare titlu și fiecare descriere, semn cu semn, și se spune cât e de scos.
 Regulile verifică și dacă titlurile spun lucruri diferite, dacă au cuvintele căutate și dacă pagina deschisă are același
 preț. Varianta nouă e un set: până la 15 titluri și 4 descrieri, fiecare cu ideea sau legea ei, plus ce merită fixat și ce se
 testează întâi. Pagina numără setul din nou, scurtează doar la un capăt de propoziție și aruncă ce e prea lung, inventat,
@@ -120,8 +134,9 @@ Câteva greșeli sigure le vede pagina și fără Claude, la orice fel: vina spu
 care omul plătește, câștigul garantat, promisiunea că vindecă, chiar dacă lângă ea scrie „medic”. Sumele mari promise pe lună
 nu se opresc, se întreabă omul dacă are dovada. Pagina caută doar vorbele pe care le știe: când tace, nu înseamnă că e bine.
 
-O analiză face 12 cereri către Claude: la reclama Google poate fi una în plus, iar la poza unui produs sunt 7, fiindcă acolo
-nu e text de rescris și nu se simulează cumpărători. Reclamele nu intră în statisticile clipurilor sau ale filmelor.
+O analiză face 14 cereri către Claude. La reclama Google sunt 12, plus una dacă lipsesc rânduri după numărătoare, iar la poza
+unui produs sunt 7, fiindcă acolo nu e text de rescris și nu se simulează cumpărători. Reclamele nu intră în statisticile
+clipurilor sau ale filmelor.
 
 ## Ce e la fel peste tot
 
