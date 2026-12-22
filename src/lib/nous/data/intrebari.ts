@@ -1,0 +1,1295 @@
+// Întrebări-model: cum întreabă oamenii, cu vorbele lor, despre fiecare lege.
+//
+// O întrebare nouă ajunge la legea cu ale cărei întrebări seamănă cel mai mult; cum se socotește asemănarea scrie în
+// ../intrebari.ts. Le citesc aplicația, `npm run cauta` și chatul din pagină, deci fișierul n-are importuri și nici tipuri.
+//
+// Când o întrebare firească nu-și găsește legea, scrie-o aici, sub legea ei, așa cum a pus-o omul. La o lege nouă pui de la
+// început șase-opt, cât mai diferite între ele: una lungă, una scurtă, una cu alte cuvinte decât cele din lege. Întrebările
+// din teste nu se pun aici: ele arată dacă înțelege și ce n-a mai văzut.
+export const askedAbout = {
+  /* Întrebări de meserie la care nicio lege de aici nu răspunde încă: mai bine o spunem decât să ghicim. Când apare legea
+     potrivită, întrebarea se mută sub ea. */
+  "": `
+    Câți bani să bag în reclame pe Facebook?
+    Ce buget pun pe zi la reclame?
+    Cât costă o reclamă pe Google?
+    Cât costă reclama la televizor?
+    Cum fac cont de reclame?
+    De ce mi-a respins Facebook reclama?
+    Mi s-a blocat contul de Instagram. Ce fac?
+    Cum pun pixelul pe site?
+    Cui arăt reclama, ce vârstă și ce interese aleg?
+    Cum fac reclamă pentru o campanie socială?
+    Ce să fac să revină clienții?
+    Să fac program de fidelitate?
+    Cum găsesc clienți noi?
+    Câți clienți noi vin pe lună la un magazin?
+    Ce ofertă să fac de Black Friday?
+    Cum vând mai mult de Crăciun?
+    Cum îmi cresc vânzările?
+    Cum îmi aleg numele magazinului?
+    Ce nume pun la firmă?
+    Îmi trebuie un logo. Cine îl face?
+    Ce scriu în bio pe Instagram?
+    Cum cresc numărul de urmăritori?
+    Ce postez săptămâna asta?
+    Câte postări pe săptămână să fac?
+    Cum fac un video pentru produs?
+    Cum filmez și cum montez clipul?
+    În ce program editez pozele și clipurile?
+    Ce telefon sau ce cameră îmi trebuie ca să fac poze la produse?
+    Ce melodie pun pe clip?
+    Mi-a copiat altcineva pozele și textele. Ce fac?
+    Ce produse să vând?
+    Ce se vinde bine acum?
+    Ce vinde concurența?
+    Unde vând, pe eMAG, pe Amazon sau pe site-ul meu?
+    Cum îmi fac magazin online?
+    Shopify sau WooCommerce pentru magazinul online?
+    Unde țin site-ul și cum cumpăr un domeniu?
+    Cum traduc magazinul în altă limbă?
+    Cum import marfă din China?
+    Unde găsesc furnizori buni?
+    Cât adaos pun la marfă și ce profit rămâne?
+    Cât câștigă cineva cu un magazin online?
+    De unde fac rost de bani ca să pornesc afacerea?
+    Ce taxe plătește o firmă?
+    Îmi fac PFA sau SRL?
+    Cum fac o factură?
+    Cum țin contabilitatea și stocul?
+    Ce scriu în termenii și condițiile magazinului?
+    Ce fac dacă îmi dă amendă ANPC?
+    Cum îmi înregistrez marca?
+    Ce trec în contractul cu un colaborator?
+    Cât cere un influencer pentru o postare?
+    Angajez pe cineva la magazin?
+    Ce firmă de curierat aleg?
+    Cum trimit un colet în altă țară?
+    S-a pierdut un colet. Ce fac?
+    În ce împachetez produsele ca să nu se spargă?
+    Cum aranjez marfa în vitrină și pe rafturi?
+    Ce muzică dau în magazin?
+    Fac fluturași și cărți de vizită?
+    Merită un banner pe stradă sau reclamă la radio?
+    Cum vând la piață sau la un târg?
+    Pot să scriu că firma mea tratează clienții cu respect?`,
+
+  /* ---------- cifrele unei reclame ---------- */
+  "castigatori-intamplatori": `
+    Am testat două reclame și una a ieșit câștigătoare. Pot să mă bazez pe rezultat?
+    Testul zice că varianta B e mai bună, 95% sigur. Cât de sigur e de fapt?
+    De câte ori trebuie să repet un test ca să fiu sigur?
+    Cum știu că reclama care a câștigat testul n-a avut doar noroc?
+    A ieșit mai bună varianta A. E sigur sau e întâmplare?
+    Un singur test ajunge ca să aleg reclama?
+    Trebuie să refac testul ca să am încredere în el?
+    Din două poze testate, una a luat mai multe comenzi. Gata, am găsit rețeta?
+    Cum fac diferența între o reclamă bună și una care a avut baftă?
+    Am un câștigător la test. Îl mai verific o dată?
+    Testul a arătat că titlul nou e mai bun. Pot să zic că s-a dovedit?
+    Cât de des se înșală un test?
+    O variantă a ieșit prima de două ori la rând. Acum o pot crede?
+    A câștigat reclama roșie. Mai fac o dată testul sau merg pe mâna ei?
+    Pot să zic că am învățat ceva dintr-un singur test?
+    Una dintre cele două reclame a bătut-o pe cealaltă la test. Cât de mult mă încred în asta?
+    Aplicația de teste îmi arată 95% pentru varianta nouă. Înseamnă că sigur e mai bună?
+    Cât de des refac un test până îl cred?`,
+  "blestemul-castigatorului": `
+    Mi-a ieșit +60% la o reclamă. Pot să-mi fac planul de bani pe cifra asta?
+    Butonul cu colțuri rotunjite chiar aduce mai multe clicuri?
+    Am avut +200% la test. E real?
+    Varianta nouă a ieșit cu 80% mai bună din 12 comenzi. Mă bazez pe asta?
+    Când am repetat testul, diferența a fost mult mai mică. E normal?
+    Am citit că butoanele rotunde aduc cu 55% mai multe clicuri. E adevărat?
+    Un prieten zice că și-a dublat vânzările schimbând un buton. E posibil?
+    Am scos 120% în plus cu alt titlu. Cât pun în plan?
+    Rezultatul bun de la primul test nu s-a mai repetat. De ce?
+    Cifra din primul test e prea frumoasă. O cred?
+    Cu noua poză am avut dublu de comenzi. O să țină?
+    Cu noul buton am avut cu 70% mai multe comenzi, dar din 20 de clienți. Îmi fac planuri?
+    De ce nu mai iese la fel de bine cum a ieșit prima dată la test?
+    Reclama nouă a adus cu 60 la sută mai mult. Pot conta pe creșterea asta și luna viitoare?
+    Chiar contează dacă butonul e rotunjit?
+    A doua oară când am testat, plusul s-a făcut mic. De ce?`,
+  "pandirea-cifrei": `
+    După câte zile opresc testul dintre două reclame?
+    O reclamă e în față după trei zile. O opresc pe cealaltă?
+    E rău să mă uit zilnic la rezultatele testului?
+    Cât timp las să ruleze testul între două reclame?
+    Când pot să opresc un test A/B?
+    Varianta B conduce după două zile. Închid testul?
+    Verific testul în fiecare seară. Stric ceva?
+    Cât las două reclame să concureze înainte să aleg?
+    Mă uit în fiecare zi în contul de reclame și schimb ceva. Greșesc?
+    După 2 zile una dintre reclame are mai multe vânzări. O păstrez doar pe ea?
+    La câte comenzi mă opresc și aleg reclama?
+    Dacă o reclamă pierde din prima zi, o opresc?
+    Câte zile trebuie să aștept rezultatul unui test?
+    Cât aștept până declar câștigătoare o reclamă?
+    De luni merge mai bine una din reclame, o închid pe cealaltă azi?
+    Când închei un test cu două reclame?
+    Prima reclamă conduce după weekend. O sting pe a doua?
+    Intru de câteva ori pe zi să văd cum merge testul. E greșit?`,
+  "clicuri-amagitoare": `
+    Am multe clicuri, dar nu cumpără nimeni. De ce?
+    Aleg reclama cu clicurile cele mai ieftine?
+    E bine să scriu prețul în reclamă, dacă scad clicurile?
+    Reclama are clicuri ieftine și zero vânzări. De ce?
+    Ce contează mai mult, clicurile sau comenzile?
+    Optimizez campania pentru clicuri sau pentru cumpărături?
+    Reclama cu cele mai multe clickuri e cea mai bună?
+    Lumea apasă pe reclamă, dar nu ia nimic.
+    Am cost pe click mic. E bine?
+    Ce cifră urmăresc la o reclamă?
+    Ce scop aleg la campania de pe Facebook, trafic sau cumpărături?
+    Am trafic mult pe site și vânzări puține.
+    La o reclamă mă uit la clicuri sau la bani?
+    Vine lume multă din reclamă și nu vând nimic. Ce e greșit?
+    Clienții intră pe site din reclamă, dar pleacă fără să cumpere.
+    Reclama asta are mult mai multe clicuri decât cealaltă. O aleg pe ea?
+    Intră lume multă din reclamă și nu comandă. Unde e problema?
+    Merg pe reclama la care clicul costă cel mai puțin?
+    Dacă trec prețul în reclamă, dau mai puțini click. E rău?`,
+  incrementalitate: `
+    Facebook zice că reclama mi-a adus 20 de comenzi. E adevărat?
+    Merită să plătesc reclamă Google pe numele magazinului meu?
+    Cum aflu dacă reclama aduce clienți noi sau pe cei care cumpărau oricum?
+    Comenzile din Facebook Ads sunt reale sau veneau oricum?
+    Cum știu dacă reclama chiar aduce vânzări în plus?
+    Google zice că mi-a adus 50 de vânzări. Pot să cred?
+    Dacă opresc reclama, pierd vânzări sau vin oricum oamenii?
+    Ar fi cumpărat și fără reclamă?
+    Raportul de la Meta arată mai multe comenzi decât am avut eu. De ce?
+    Cum aflu ce vânzări vin de la reclamă și ce vine singur?
+    Reclama își trece la socoteală și clienți care veneau singuri?
+    Merită reclama, dacă vindeam și înainte?
+    Ce se întâmplă cu vânzările dacă fac o pauză la reclame?
+    Dacă nu mai dau reclamă o lună, vând mai puțin?
+    Cum îmi dau seama dacă reclamele chiar îmi aduc bani sau clienții veneau și fără ele?
+    Tiktok ads se laudă cu 30 de vânzări, e pe bune?
+    Dacă fac pauză la reclame, o să vând mai puțin?
+    Meta îmi arată 20 de vânzări din reclamă. Le cred?`,
+  "experimente-nereusite": `
+    Câte idei de reclamă trebuie să încerc până găsesc una bună?
+    Cu cât pot să cresc vânzările dacă îmi schimb pagina?
+    De ce nu merge nicio idee de reclamă pe care o încerc?
+    Câte teste ies bine de obicei?
+    Credeam că pagina nouă o să vândă mai mult și n-a vândut. De ce?
+    Câte variante de reclamă să fac?
+    Am făcut cinci reclame și niciuna nu merge.
+    Cât de des dă lovitura o idee nouă de reclamă?
+    La ce creștere mă aștept dacă refac reclama?
+    De ce pică cele mai multe idei de reclamă?
+    Merită să testez o reclamă de care nu sunt sigur?
+    Reclama în care am crezut cel mai mult a fost un eșec. De ce?
+    Am zece idei de clipuri pentru produs. Câte o să meargă?
+    De ce au picat toate variantele pe care le-am încercat?
+    Din câte idei iese o reclamă bună?
+    Am mizat pe o reclamă și a fost un eșec. Cum așa?
+    Dacă modific pagina, cât mai mult vând?`,
+  "sortare-algoritmica": `
+    Am testat două reclame pe Facebook și a câștigat cea cu familia. Înseamnă că oamenii o preferă?
+    Pot folosi pe site textul care a câștigat în testul de pe Facebook?
+    Testul A/B de pe Facebook îmi spune ce preferă clienții?
+    Facebook arată cele două reclame la aceiași oameni?
+    Reclama câștigătoare pe Facebook merge și în e-mail?
+    Dacă pe TikTok a câștigat clipul A, îl folosesc și pe Instagram?
+    Facebook împarte corect oamenii când testez două reclame?
+    A câștigat reclama cu copilul. Înseamnă că așa vor clienții?
+    Reclama cu femeia merge mai bine pe Facebook. O folosesc peste tot?
+    Cui arată Facebook reclama mea?
+    Ce a mers la reclama de pe Instagram merge și în magazin?
+    Pe Instagram a mers mai bine reclama cu băiatul. O pun și pe pagina produsului?
+    Când compar două reclame pe facebook, le văd aceiași oameni?
+    Textul bun de pe Facebook e bun și pe site?`,
+  "fluctuatii-saptamanale": `
+    Am schimbat poza produsului și săptămâna asta am vândut mai mult. Poza a făcut diferența?
+    Cum aflu dacă schimbarea de pe pagină a ajutat?
+    Luna asta am vândut mai puțin decât luna trecută. E de vină reclama nouă?
+    Am schimbat titlul paginii și au crescut vânzările. De la titlu e?
+    Vânzările au scăzut săptămâna asta. Ce am greșit?
+    Cum compar vânzările dinainte și după ce am schimbat prețul?
+    De când am pus poze noi vând mai bine. De la ele e?
+    Ieri am avut 10 comenzi și azi una. Ce s-a întâmplat?
+    Am schimbat descrierea și au venit mai multe comenzi. De la ea e?
+    În decembrie am vândut dublu. E de la site-ul nou?
+    De unde știu că nu era oricum o lună bună la vânzări?
+    Vânzările sar în sus și în jos. Ce înseamnă?
+    Am schimbat prețul marți și de atunci vând mai mult. E de la preț?
+    Săptămâna trecută am avut 40 de comenzi, acum 25, ce am stricat?
+    De când am altă poză la produs am mai multe comenzi. Poza e cauza?
+    Vânzările sunt mai mici ca luna trecută. Reclama e problema?`,
+  "vizualizari-nu-vanzari": `
+    De ce au clipurile multe vizualizări și nu vând?
+    Am multe like-uri și zero vânzări.
+    Am 3.000 de like-uri la reclamă și zero comenzi. E bună?
+    Un clip viral aduce și clienți?
+    Dacă am mulți urmăritori, vând mai mult?
+    Lumea distribuie postarea, dar nu comandă nimeni.
+    Contează aprecierile la o reclamă?
+    Fac clipuri virale sau clipuri care vând?`,
+  "saturatia-reclamei": `
+    De câte ori să arăt aceeași reclamă?
+    Se satură lumea de reclama mea?
+    Rulez aceeași reclamă de două luni. O schimb?
+    Oamenii văd reclama de prea multe ori?
+    Reclama mergea bine și acum nu mai merge. S-a obosit?
+    Cât de des repet aceeași reclamă?
+    De câte ori trebuie să vadă omul reclama?
+    După cât timp schimb reclama?`,
+
+  /* ---------- prețul și oferta ---------- */
+  "momeala-pe-raft": `
+    Să pun o variantă mai proastă lângă cea scumpă, ca să o vând pe cea scumpă?
+    Pun o a treia variantă doar ca să pară bună cealaltă?
+    Funcționează efectul de momeală la prețuri?
+    Merită să adaug un pachet pe care să nu-l cumpere nimeni?
+    Să bag un pachet inutil de scump, ca să pară în regulă celălalt?
+    Trucul cu trei prețuri chiar păcălește oamenii?
+    Pun o opțiune proastă intenționat?
+    Dacă pun lângă el unul scump și prost, se vinde mai bine cel bun?
+    Pun o variantă falsă în lista de prețuri?
+    Dacă arăt și o variantă mai slabă, pare mai bună cea pe care o vând?
+    Dacă adaug o variantă pe care n-ar lua-o nimeni, se vinde mai bine cea scumpă?
+    Merge șmecheria cu un pachet pus doar ca să arate bine celălalt?
+    Pun lângă produsul scump unul mai slab, ca să iasă bine primul?
+    Mai ține figura cu varianta pusă de momeală?`,
+  "pachetul-mediu": `
+    De ce iau clienții mereu pachetul mediu?
+    Câte variante de preț să am pe pagină?
+    Pachetul pe care vreau să-l vând îl pun la mijloc?
+    Fac trei pachete sau două?
+    Oamenii aleg de obicei varianta din mijloc?
+    Lumea ia pachetul ieftin. Cum îi mut pe cel din mijloc?
+    Mic, mediu, mare: merge la prețuri?
+    Câte abonamente diferite să ofer?
+    Câte opțiuni de preț arăt?
+    Pun și o variantă foarte scumpă deasupra celorlalte două?
+    Unde pun oferta pe care vreau să o aleagă lumea?
+    Am două pachete. Îl fac și pe al treilea?
+    Unde așez oferta pe care vreau s-o ia cei mai mulți?
+    Câte variante de pachet ofer și care stă în mijloc?
+    De ce aleg oamenii pachetul de mijloc?`,
+  "plusul-afisat": `
+    Scriu „+20 de lei” sau prețul întreg la pachetul mare?
+    Cum conving clientul să ia setul mai mare?
+    Arăt diferența de preț dintre pachete sau totalul?
+    Cum vând pachetul mare în loc de cel mic?
+    Cum îi fac să aleagă pachetul scump?
+    Cum conving oamenii să ia 3 bucăți în loc de una?
+    Scriu cât costă în plus pachetul complet?
+    Cum îi fac pe clienți să cheltuie mai mult?
+    Cât scriu în plus la varianta mare?
+    Vreau să vând seturi, nu bucăți. Cum le arăt?
+    Clienții iau mereu varianta mică. Cum îi fac s-o ia pe cea mare?
+    La pachetul mare arăt doar cât e în plus?
+    Cum îl fac pe client să treacă la pachetul mai mare?
+    La pachetul mare trec diferența sau suma întreagă?`,
+  "lei-pe-zi": `
+    E bine să scriu „doar 2 lei pe zi” în reclamă?
+    Pot să spun „cât o cafea pe zi” la un abonament sau la o rată?
+    Scriu prețul pe zi sau pe lună la abonament?
+    E în regulă să zic că e cât o cafea pe zi?
+    1 leu pe zi sună mai bine decât 365 pe an?
+    Împart prețul la zile ca să pară mic?
+    Zic 300 pe lună sau 10 pe zi?
+    „Mai puțin de un leu pe zi” sună bine?
+    Cum fac un preț mare să pară mic?
+    Rata zilnică sau lunară în reclamă?
+    Pot să zic „3 lei pe zi” în loc de „90 pe lună”?
+    Spun că produsul costă 2 lei pe zi?
+    Compar rata cu prețul unei cafele?`,
+  "taxe-desprinse": `
+    Scriu montajul și transportul separat sau totul într-un singur preț?
+    Pun transportul inclus în preț sau separat?
+    Arăt prețul pe bucăți, cu montaj și livrare, sau totalul?
+    Defalc prețul în ofertă?
+    Scriu 900 + 150 montaj sau 1.050 cu tot?
+    Detaliez prețul pe componente?
+    Livrarea o bag în preț?
+    Trec manopera separat de materiale?
+    Pun TVA-ul și transportul în preț?
+    Scriu pe ofertă fiecare cost în parte?
+    Clientul vrea să știe din ce e făcut prețul, îi desfac suma?
+    Pun montajul și livrarea pe rânduri diferite sau dau un singur total?`,
+  "scump-si-bun": `
+    Dacă pun un preț mai mare, o să pară produsul mai bun?
+    Dacă e prea ieftin, o să creadă lumea că e prost?
+    Un preț mare face produsul să pară de calitate?
+    Cum justific un preț mai mare decât la alții?
+    Dacă scad prețul, o să creadă că e o prostie?
+    Cum explic că sunt mai scump ca ceilalți?
+    Produsul ieftin pare de proastă calitate?
+    Clientul zice că e prea scump. Ce îi spun?
+    Cât de scump trebuie să fiu ca să par serios?
+    Un produs de lux trebuie să fie scump?
+    Mi se pare că lumea nu are încredere fiindcă sunt prea ieftin. Ridic prețul?
+    Se vinde mai bine dacă pare de lux?
+    Dacă scumpesc produsul, o să creadă lumea că e mai bun?
+    Pare mai ieftin și mai prost dacă îl pun la reducere?
+    Mi-e frică să cresc prețurile, ca să nu-mi plece clienții.`,
+  "fara-bancnote": `
+    Cumpără lumea mai mult dacă primesc plata cu cardul?
+    Să iau POS la magazin?
+    Merită să accept plata cu cardul?
+    Clienții cheltuie mai mult cu cardul decât cu cash?
+    Pierd clienți dacă nu am card?
+    Plata cu telefonul ajută vânzările?
+    Iau doar cash. E o problemă?
+    Numerar sau card la livrare?
+    Primesc doar plata online?
+    Merită comisionul pentru plata cu cardul?
+    Oamenii dau mai ușor banii când plătesc cu cardul?
+    Vând mai mult dacă pot plăti cu cardul?`,
+  "brelocul-din-pachet": `
+    Să adaug un cadou mic în pachet ca să pară mai valoros?
+    Ce pun în titlul pachetului și ce las ca surpriză?
+    Pun și un breloc gratis lângă produs?
+    Cadoul mic din colet scade valoarea pachetului?
+    Ce trec în titlul setului?
+    Ofer și o pungă de pânză cadou la set?
+    Bonusurile mici ajută pachetul?
+    Să mai bag ceva mic în cutie, ca să pară mai mult?
+    Umplu pachetul cu lucruri mici?
+    Ce arăt în poza setului?
+    Dacă trec și mărunțișurile în ofertă, pare mai bogată?
+    Bag și un mic cadou în pachet. Pare mai valoros?
+    Ce scriu în numele pachetului și ce țin surpriză?`,
+  "reducere-in-lei": `
+    Scriu reducerea în procente sau în lei?
+    E adevărată regula lui 100?
+    -20% sau -100 de lei, ce scriu?
+    Reducerea o trec în procente ori ca sumă?
+    Cum arăt reducerea la un produs de 800 de lei?
+    Scriu „economisești 50 de lei” sau 10%?
+    Ce sună mai bine, 30% sau 90 de lei reducere?
+    Cum scriu reducerea pe poză?
+    Cum scriu o reducere ca să pară mare?
+    Minus 50 de lei sau minus 10 la sută?
+    La un produs de 1.200 de lei scriu -15% sau -180 de lei?
+    Reducerea o arăt ca procent?
+    Trec reducerea ca procent sau ca sumă?`,
+  "trial-abonament": `
+    Câte zile de probă gratuită să dau la aplicație sau la curs?
+    Cât să țină perioada de probă?
+    7 zile gratis sau 30?
+    Dau o lună gratis la abonament?
+    Cât timp las omul să încerce gratis aplicația?
+    Prima lună gratuită, merge?
+    Perioadă de test gratuit pentru curs, câte zile?
+    Proba gratuită aduce clienți care plătesc?
+    Lumea ia proba gratuită și nu plătește apoi.
+    Dau acces gratuit o săptămână?
+    Dau două săptămâni gratis la program sau o lună?
+    Cât de lungă fac proba gratuită la cursul meu?`,
+  "cod-pentru-cos": `
+    Cui dau reducerea mare, clienților noi sau celor vechi?
+    Dau voucher celor cu coșul abandonat?
+    Reducere pentru clienți noi sau pentru cei fideli?
+    Să trimit cupon cui n-a terminat comanda?
+    Le dau 10% celor care n-au terminat comanda?
+    Ce reducere dau unui client nou?
+    Îi conving cu o reducere să termine comanda?
+    Să dau reducere la prima comandă?
+    Clienții vechi primesc și ei reducere?
+    Merită să dau reducere cuiva care era gata să cumpere?
+    Clientul a umplut coșul și a plecat. Îi dau o reducere?
+    Merită să le ofer un cupon clienților vechi?
+    Le trimit o reducere celor care și-au uitat produsele în coș?
+    Cine merită reducerea, clientul nou sau cel vechi?`,
+  "suta-rotunda": `
+    Vând ceva la mâna a doua: pun 500 de lei sau 485?
+    Pun 500 sau 485 de lei la un anunț negociabil?
+    Vreau să vând repede ceva folosit. Cum pun prețul?
+    Cum pun prețul la un anunț pe OLX?
+    1.000 de lei fix sau 980 negociabil?
+    Vând mașina. Pun preț rotund?
+    Vând bicicleta, 800 sau 789?
+    Ce sumă pun la un telefon vechi, ca să plece repede?
+    Pun la vânzare un aparat folosit. Cât cer?
+    Scriu prețul „negociabil” sau fix?
+    La un apartament pun preț exact sau rotund?
+    Vând canapeaua pe OLX. 700 sau 685 de lei?
+    Dau mașina, pun 4.500 sau 4.480 euro?
+    La ceva second hand cer 500 sau 485?
+    Știu că o să se tocmească. Ce sumă scriu în anunț?
+    Anunțul e negociabil. 500 sau 485?
+    Cum stabilesc prețul la un lucru folosit de care vreau să scap repede?`,
+  "cost-ascuns": `
+    Să ascund taxa de livrare până la final?
+    De ce intră lumea pe site și nu cumpără nimeni?
+    Vin oameni pe site, dar nu comandă nimeni. De ce?
+    De ce abandonează lumea coșul?
+    De ce pleacă oamenii din coș?
+    Cât să coste livrarea?
+    E bine să arăt prețul în reclamă?
+    Să pun prețul la vedere în postare?
+    Când îi spun omului cât costă transportul?
+    Pun „preț în privat” la postare?
+    Aflu că oamenii pleacă la ultimul pas, când văd costul. Ce fac?`,
+  "pret-taiat": `
+    E bine să pun prețul vechi tăiat?
+    Pot să pun „-50%” dacă am crescut prețul săptămâna trecută?
+    Am mărit prețul și acum pun reducere. E în regulă?
+    Pot să scriu „reducere” dacă am mărit prețul înainte?
+    Cum arăt prețul vechi și prețul nou?
+    De la ce preț socotesc reducerea?
+    Cât de mare să fie reducerea ca să meargă?
+    Arăt cât costa produsul înainte?`,
+  "cel-mult-cateva-reduceri": `
+    La câte produse să pun reducere?
+    Dacă pun tot magazinul la reducere, mai are efect?
+    E rău să am reduceri tot timpul?
+    Pun eticheta de promoție pe toate produsele?
+    Câte produse țin la promoție?
+    Reducerile prea dese strică magazinul?`,
+  "cifra-din-stanga": `
+    99 de lei sau 100 de lei?
+    Să scriu 99 lei sau 100 lei?
+    Ce preț să pun la o cană făcută de mână?
+    Prețurile care se termină în 9 chiar ajută?
+    Cum scriu prețul ca să pară mai mic?
+    Pun 49,99 sau 50?
+    299 sau 300 de lei?
+    Contează dacă prețul are 9 la coadă?`,
+  "zero-lei": `
+    Merită să dau transport gratuit?
+    Transport gratuit de la 200 de lei, e bine?
+    Să dau un produs gratis la comandă?
+    Transport gratuit sau reducere?
+    Vine lumea dacă dau ceva gratis?
+    Scriu „gratuit” în reclamă?
+    Pun livrare gratuită?
+    Dau mostre gratis?`,
+  "termen-limita": `
+    Să pun un ceas cu numărătoare inversă pe pagină?
+    Am pus oferta doar azi, dar o țin toată luna. E în regulă?
+    Ultima zi de ofertă, dar o prelungesc. E bine?
+    Scriu „doar azi” în fiecare zi. E bine?
+    Ajută un cronometru lângă ofertă?
+    Cât timp să țină oferta?
+    Pun termen la ofertă?
+    Merge „doar până duminică” la o reducere?`,
+  scarcitate: `
+    Ce fac cu stocul nevândut?
+    Mai sunt doar 3 bucăți. Funcționează dacă scriu asta?
+    Scriu „stoc limitat”?
+    Pot să zic „ultimele bucăți” dacă mai am multe?
+    Arăt câte bucăți au mai rămas?
+    Merge „mai sunt 2 în stoc”?
+    Fac o serie limitată?`,
+  "retur-usor": `
+    Să ofer retur gratuit?
+    Retur gratuit ajută vânzările?
+    Dacă dau banii înapoi ușor, o să profite lumea?
+    Câte zile de retur să dau?
+    Scriu despre retur lângă buton?`,
+  "protocol-optiuni": `
+    Câte produse să pun pe pagină?
+    Prea multe variante încurcă omul?
+    Câte culori să am la același produs?
+    Reduc numărul de produse din magazin?
+    Câte modele de produs arăt?
+    Se pierde omul în prea multe produse?`,
+
+  /* ---------- căutările, titlurile și pagina ---------- */
+  "ecoul-interogarii": `
+    Ce scriu în titlul reclamei de pe Google?
+    Ce cuvinte pun în titlul anunțului Google?
+    Cum scriu titlurile la Google Ads?
+    Repet cuvintele căutate în titlu?
+    Cum fac titluri care să apară când caută lumea rucsac?
+    Titlurile de Google trebuie să aibă cuvântul-cheie?
+    Ce scriu în anunțul din căutări?
+    Cum fac să se potrivească reclama cu ce caută omul?
+    Pun numele produsului în titlul reclamei de pe Google?
+    Fac anunț pe Google pentru „pantofi de alergare”. Pun fix cuvintele astea în titlu?
+    Ce trec în titluri ca să mi se potrivească anunțul cu ce scrie omul în google?
+    Ce titlu dau reclamei din Google?
+    Titlul să aibă fix vorbele căutate de om?`,
+  "titluri-vagi": `
+    Merge un titlu misterios, care te face curios?
+    Titlu clickbait sau titlu clar?
+    Las ceva nespus în titlu, ca să intre lumea?
+    Să fac titlul cu suspans?
+    Să nu spun tot în titlu?
+    Titlu de genul „nu o să crezi ce a urmat”?
+    Un titlu care lasă omul în ceață e bun?
+    Un titlu care nu spune tot aduce mai multe clicuri?
+    Cât ascund în titlu?
+    Las titlul puțin neclar ca să dea lumea click?
+    Pun întrebare sau afirmație în titlu?
+    E bun un titlu care stârnește curiozitatea?
+    Merge titlul sub formă de întrebare?`,
+  "ghicitul-titlurilor": `
+    Cum aflu care titlu e cel mai bun?
+    Câte titluri diferite scriu pentru o reclamă Google?
+    Un program mi-a dat nota 92 la titlu. Mă iau după ea?
+    Cum aleg între două titluri?
+    Care titlu o să meargă mai bine? Pot să știu dinainte?
+    Câte titluri să probez?
+    Pun ChatGPT să-mi aleagă titlul?
+    Am cinci titluri. Pe care îl pun?
+    Îmi dau seama singur ce titlu merge?
+    Cum testez titlurile?
+    Cât lucrez la un singur titlu?
+    Am scris trei titluri și nu știu pe care să-l pun. Cum hotărăsc?
+    Un AI îmi dă note la titluri, mă iau după el?
+    Cum îmi dau seama care titlu câștigă?
+    Un site mi-a notat titlul cu 92 din 100. Îl cred?`,
+  "cernerea-clicurilor": `
+    Am multe clicuri pe Google și aproape nicio comandă. Ce schimb în text?
+    Scriu „Comandă acum” în reclamă?
+    Am clicuri din Google Ads, dar nu comandă nimeni.
+    Scriu „comandă acum” în anunț?
+    Cum fac să dea click doar cine chiar cumpără?
+    Cum opresc clicurile de la oameni care nu cumpără?
+    Ce text pun la Google ca să vină doar cine vrea să cumpere?
+    „Cumpără acum” ajută în anunț?
+    Vreau cumpărători, nu gură-cască, la reclama pe Google.
+    Ce scriu în anunț ca să cumpere, nu doar să intre?
+    Pun prețul în anunțul de pe Google, ca să nu mai apese cine n-are bani?
+    Cum țin curioșii departe de reclama mea?
+    Pe google intră mulți din anunț, dar nu cumpără. Schimb textul?
+    Scriu prețul în anunțul google ca să nu intre curioșii?
+    Pe Google plătesc multe clicuri și vând foarte puțin. Ce rescriu?`,
+  "treapta-licitata": `
+    Merită să plătesc ca să fiu primul pe Google?
+    Suntem pe locul trei în căutări. Pierdem mult?
+    Trebuie să fiu pe primul loc în Google?
+    Cât contează poziția reclamei în căutări?
+    Plătesc mai mult pe clic ca să urc mai sus?
+    Apar pe locul 5 la Google. Plătesc mai mult?
+    Cât de sus trebuie să apară anunțul meu pe Google?
+    Locul întâi la căutări aduce mai multe vânzări?
+    Cât dau pe un clic ca să apar sus?
+    Reclama mea apare jos în Google. E grav?
+    Reclama mea e a doua sau a treia în listă. Contează?
+    Apar al patrulea la căutare. Să ridic suma pe clic?
+    Cât câștig dacă sunt primul în rezultatele plătite?
+    Contează să ies primul în Google?`,
+  "brand-licitat": `
+    Are rost să plătesc reclamă pe numele firmei mele?
+    Un concurent apare deasupra mea când mă caută lumea pe nume. Ce fac?
+    Să fac reclamă Google pe numele meu?
+    Concurența licitează pe numele firmei mele. Ce fac?
+    Când mă caută cineva pe Google apare altă firmă prima. Ce fac?
+    Apar gratis când scrie cineva numele magazinului pe Google. Mai plătesc?
+    Altă firmă folosește numele meu în Google Ads.
+    Licitez pe propriul brand?
+    Dau bani ca să apar când îmi scriu oamenii numele în Google?
+    Altul cumpără reclamă pe numele magazinului meu.
+    Mă găsesc oamenii oricum când îmi scriu numele. Mai dau bani pe reclama asta?
+    Un competitor își face reclamă pe marca mea, trebuie să fac și eu?
+    Dau bani pe Google ca să apar la numele magazinului meu?
+    Când îmi caută cineva firma, apare un concurent primul. Cum reacționez?`,
+  "mentiunea-sponsorizat": `
+    Fuge lumea când vede că scrie „Sponsorizat”?
+    Se vede că e reclamă. Mai dă cineva click?
+    Trebuie să scriu că postarea e plătită?
+    Lumea evită rezultatele sponsorizate?
+    Scriu „publicitate” la postarea cu influencerul?
+    Pierd clicuri dacă se vede eticheta de reclamă?
+    Un site vrea bani ca să mă pună pe primul loc în top. E în regulă?
+    Ascund faptul că e reclamă?
+    Omul fuge dacă știe că am plătit locul din listă?
+    Dacă scrie „reclamă” deasupra, mai apasă cineva?
+    Influencerul trebuie să spună că l-am plătit?
+    Îi alungă pe oameni cuvântul „Sponsorizat”?
+    Mi-au oferit un loc în top fără să spună că am plătit. E bine să zic da?`,
+  "retargeting-dinamic": `
+    Ce reclamă le arăt celor care au fost pe site și n-au cumpărat?
+    Cum fac remarketing la cei care au vizitat site-ul?
+    Le arăt același produs din nou sau altele?
+    Ce reclamă arăt cui a intrat pe site și a plecat?
+    Cum îi readuc pe cei care s-au uitat la un produs?
+    Reclamă cu exact rucsacul pe care l-a văzut?
+    Urmăresc cu reclame pe cine a intrat pe site?
+    Îi arăt din nou papucii la care s-a uitat?
+    Cât timp îl urmăresc cu reclame pe un vizitator?
+    Ce le arăt celor care s-au uitat la pantofi și au ieșit de pe site?
+    Îi mai urmăresc cu reclama la produsul pe care l-au văzut?
+    Au intrat pe site și au plecat fără să ia nimic. Ce reclamă le dau?
+    Le arăt fix produsul văzut sau mai multe produse?`,
+  "reamintire-grabita": `
+    Când trimit mesajul pentru coșul abandonat?
+    Clientul a zis că se mai gândește. Când îi scriu din nou?
+    La cât timp trimit mail după ce au lăsat coșul?
+    După câte ore le scriu celor care n-au finalizat comanda?
+    Când revin la un client care a zis că se gândește?
+    Cât de repede scriu după ce a plecat din coș?
+    Trimit mesajul de coș imediat sau a doua zi?
+    Clientul zice că se gândește. Cât aștept?
+    Îi scriu imediat celui care a lăsat coșul?
+    Peste câte zile îl întreb pe client dacă s-a hotărât?
+    După cât timp îi dau mesaj celui care n-a terminat comanda?
+    La cât timp scriu cuiva care a abandonat coșul?
+    Clientul „se mai gândește”. Când revin la el?`,
+  "personalizare-vizibila": `
+    Pot să scriu în reclamă orașul și vârsta omului?
+    E ciudat dacă reclama spune vârsta omului?
+    Cât de personalizată să fie reclama?
+    Oamenii se sperie când reclama știe prea multe despre ei?
+    Să le zic în reclamă că știu că sunt din Cluj?
+    Reclama prea țintită deranjează?
+    Cum folosesc datele clienților fără să îi sperii?
+    Îi spun omului pe nume în reclamă?
+    Reclama arată exact ce a căutat omul. Nu e prea mult?
+    Scriu în reclamă „pentru mămicile din Iași”?
+    Se supără lumea dacă reclama pare că știe ce au căutat?
+    Am voie să scriu în reclamă vârsta și orașul celui care o vede?
+    De ce li se pare oamenilor că îi urmăresc reclamele?`,
+  "cincizeci-de-milisecunde": `
+    Îmi refac site-ul. O să vând mai mult dacă arată mai frumos?
+    Ce culoare pun la butonul de cumpărare?
+    Un site mai frumos vinde mai mult?
+    Merită să plătesc un designer pentru site?
+    Contează culoarea butonului?
+    Cât de repede își face omul o părere despre pagină?
+    Îmi trebuie un site arătos ca să vând?
+    Schimb tema magazinului online. Ajută?
+    Buton verde sau roșu?
+    Contează cum arată magazinul online?
+    Refac aspectul paginii?
+    Site-ul meu e cam urât. Pierd vânzări din cauza asta?
+    Îmi fac site nou, mai frumos. Cresc vânzările?
+    Butonul de comandă ce culoare să aibă?`,
+  "latenta-paginii": `
+    Site-ul se încarcă greu. Cât pierd din asta?
+    Ce fac mai rapid întâi, pagina produsului sau pagina de plată?
+    Pagina mea se mișcă greu. Pierd clienți?
+    Cât de repede trebuie să se încarce magazinul?
+    Site lent. Ce repar prima dată?
+    Pozele mari încetinesc pagina. Contează?
+    Clienții pleacă pentru că durează mult să se deschidă site-ul.
+    În câte secunde trebuie să se deschidă pagina?
+    Magazinul online merge greu pe telefon.
+    Cât așteaptă omul până se deschide pagina?
+    Pagina mea se deschide în 6 secunde. E rău?
+    Pe telefon magazinul merge greu, pierd comenzi?
+    Magazinul se deschide încet. Câți clienți pierd?`,
+  "insigne-sigilii": `
+    Pun insigne de încredere lângă butonul de plată?
+    Ce siglă de încredere pun pe site?
+    Cum par de încredere dacă sunt la început?
+    Ajută un sigiliu de magazin verificat?
+    Cum arăt că nu sunt țepar?
+    Pun siglele Visa și Mastercard pe site?
+    Mă ajută o insignă de magazin de încredere?
+    Oamenii nu au încredere să plătească pe site-ul meu.
+    Ce îl face pe un client nou să aibă încredere în magazin?
+    Ce arăt lângă plată ca să nu se teamă omul că ia țeapă?
+    Ce pun lângă buton ca să nu se teamă omul să plătească?
+    Sunt magazin nou, ajută o insignă „cumpărături sigure”?
+    Pun niște sigilii lângă plată?
+    Nu mă cunoaște nimeni, abia am deschis magazinul. Cum câștig încrederea oamenilor?`,
+  "o-privire": `
+    De ce vinde o reclamă?
+    De ce cumpără oamenii?
+    Cum fac o reclamă care vinde?
+    Cum fac pagina de start a magazinului?
+    De ce nu vinde reclama mea?
+    E bună reclama asta?
+    Reclama trebuie să se înțeleagă din prima?
+    Lumea intră pe pagină și pleacă imediat. De ce?
+    Se înțelege din prima secundă ce vând?
+    De ce nu merge reclama mea?`,
+  "produs-in-mana": `
+    Cum fac poza produsului să vândă?
+    Ce poză să pun la produs?
+    Ce poză merge mai bine, cu om sau fără om?
+    Să pun fața mea în reclamă?
+    Poza cu un om merge mai bine?
+    Pun fața mea în reclamă sau produsul?
+    Pun un selfie cu produsul?
+    Arăt produsul în mână?
+    Pun un om în poza de la reclamă?`,
+  "marime-si-centru": `
+    Unde se uită omul prima dată pe o poză?
+    Unde pun textul pe imagine?
+    Cât de mare să fie produsul în poză?
+    Pun produsul la mijloc sau într-o parte?
+    Ce se vede primul în poza produsului?
+    Cum fac produsul să iasă în față pe imagine?`,
+  "text-mediu": `
+    De ce o anumită mărime de text funcționează mai bine?
+    Cât text să pun pe imagine?
+    Câte cuvinte să pun pe poză la reclamă?
+    Cât de mare să fie scrisul pe poză?
+    Ce mărime să aibă textul pe reclamă?
+    Textul de pe poză e prea mic?
+    Pun mult sau puțin text pe poza de la reclamă?`,
+  "emotie-din-produs": `
+    Emoția vinde?
+    Cum pun emoție într-o reclamă?
+    Ce sentiment să trezească reclama mea?
+    Fac o reclamă care te face să plângi?
+    Merge o reclamă tristă?`,
+  "fara-buton-de-cumparare": `
+    95% din decizii sunt emoție?
+    90% din acțiunile umane sunt din emoție?
+    Cum activez amigdala ca să cumpere instant?
+    Există un buton în creier care te face să cumperi?
+    Neuromarketingul chiar funcționează?`,
+  "cere-pasul": `
+    Ce zic la final în reclamă?
+    Pun un buton la sfârșitul reclamei?
+    Le spun oamenilor ce să facă după clip?
+    Cer un singur lucru la final?
+    Ce îi cer omului la sfârșitul clipului?
+    Scriu „intră pe site” sau „scrie-mi” la finalul reclamei?`,
+  "momeala-sexuala": `
+    Să pun o femeie dezbrăcată în reclamă?
+    Vinde o reclamă sexy?`,
+  "gluma-si-produsul": `
+    Să fac o glumă în reclamă?
+    Reclama mea cu glume nu vinde. De ce?
+    Merge umorul în reclame?
+    O reclamă amuzantă vinde mai bine?`,
+  "mai-multe-dovezi": `
+    Ce scriu în reclamă ca să mă creadă lumea?
+    Cum fac o reclamă care să convingă fără să mint?
+    Câte argumente să pun pe pagina produsului?
+    Ce dovezi pun lângă produs?
+    Câte motive dau ca să cumpere cineva produsul?`,
+  "minus-recunoscut": `
+    Spun și ce nu e bun la produs?
+    E bine să recunosc un defect al produsului?
+    Dacă scriu un minus al produsului, pierd clienți?
+    Recunosc că livrarea durează mult?`,
+  concret: `
+    Cum scriu descrierea produsului?
+    Ce scriu la descriere la produs?
+    Scriu „calitate superioară” sau ce face produsul?
+    Ce cuvinte folosesc ca să vadă omul produsul?`,
+  "faima-singura": `
+    Să plătesc un influencer?
+    Merită o vedetă în reclamă?
+    Aleg un influencer mare sau unul mic?
+    Cum aleg influencerul potrivit?`,
+  "cele-mai-cerute": `
+    Pun o listă cu cele mai vândute produse?
+    Ajută eticheta „cel mai cumpărat”?
+    Arăt ce au cumpărat alții?
+    Arăt topul vânzărilor din magazin?`,
+
+  /* ---------- recenziile ---------- */
+  "primele-recenzii": `
+    Câte recenzii îmi trebuie?
+    Ce fac dacă nu am nicio recenzie?
+    Pot să îmi scriu singur câteva recenzii la început?
+    Ajută recenziile la un produs nou?`,
+  "nota-si-numarul": `
+    Ce contează mai mult, nota sau numărul de recenzii?
+    Am 4,3 stele. E bine?
+    O notă de 5 din 5 pare falsă?
+    E mai bine 4,7 din 200 de recenzii sau 5 din 3?`,
+  "recenzia-rea": `
+    Am o recenzie proastă. O șterg?
+    Un client mi-a dat o stea. Ce îi răspund?
+    Clientul mi-a lăsat o recenzie rea. Ce îi răspund?
+    Cum răspund la o recenzie de o stea?
+    Cât mă costă o recenzie negativă?
+    Ascund recenziile negative?`,
+  "replica-publica": `
+    Să răspund la recenziile proaste?
+    Să răspund și la recenziile bune?
+    Răspund la toate recenziile?
+    Ce scriu sub o recenzie negativă?
+    Ajută dacă răspund la recenzii pe Google?
+    Mulțumesc sub fiecare recenzie?
+    Las recenzia proastă fără răspuns?
+    Mi-au dat 2 stele pe Google. Le scriu ceva?
+    Trebuie să răspund la fiecare recenzie de pe Google?
+    Ce răspund la o recenzie de o stea fără text?
+    Are rost să răspund când primesc o recenzie rea?`,
+
+  /* ---------- mesajele către oameni ---------- */
+  "newsletter-rar": `
+    Cât de des să trimit e-mailuri cu oferte?
+    De ce se dezabonează lumea de la newsletter?
+    E bine să trimit ofertă în fiecare zi?
+    Câte mailuri pe săptămână să trimit?
+    Trimit prea multe e-mailuri?
+    Mi se dezabonează clienții. De ce?
+    Îi bat la cap pe abonați dacă scriu săptămânal?
+    Câte oferte trimit pe lună pe mail?
+    Abonații pleacă după fiecare mail.
+    Scriu prea des abonaților?
+    La câte zile trimit oferta pe mail?
+    Câte e-mailuri pe lună sunt prea multe?
+    Mi-au plecat 50 de abonați după ultima ofertă, scriu prea des?
+    La ce interval trimit mailuri cu promoții?
+    Lumea iese din lista de mail. De ce?`,
+  reamintirile: `
+    De câte ori să-i reamintesc clientului de programare?
+    Cum fac să nu mai lipsească clienții de la programări?
+    Să le trimit clienților SMS înainte de programare?
+    Clienții uită de programare. Ce fac?
+    Câte mesaje de reamintire trimit?
+    Oamenii își fac programare și nu vin.
+    Le dau clienților un mesaj cu o zi înainte de programare?
+    Al doilea mesaj de reamintire enervează?
+    Cum le amintesc clienților de rezervare?
+    Trimit SMS de reamintire?
+    Le scriu celor care au lăsat ceva în coș?
+    Îi trimit clientei un SMS înainte de programarea la coafor?
+    Mai trimit un mesaj dacă nu a răspuns la primul?
+    Le scriu celor cu produse rămase în coș?
+    Câte mesaje îi dau clientului înainte de programare?
+    Mulți nu vin la programare. Cum repar?`,
+  "pus-deoparte": `
+    Ajută „rezervat pentru tine” într-un SMS?
+    Merge mesajul „te așteaptă în coș”?
+    Scriu că produsul e rezervat pentru el?
+    Ajută să zic că i-am păstrat mărimea?
+    „Comanda ta te așteaptă” e un mesaj bun?
+    Să le zic că le-am oprit produsul până vineri?
+    Merge „am păstrat unul pentru tine”?
+    Scriu „ți-am păstrat locul”?
+    Îi spun clientului că i-am ținut produsul?
+    Îi scriu „ți-am oprit mărimea 38”?
+    Ajută să zic „te așteaptă la magazin”?
+    Îi spun clientului că i-am pus produsul la o parte?
+    Merge un SMS cu „e rezervat pentru tine”?`,
+  "prenume-lipit": `
+    Să pun numele clientului în subiectul e-mailului?
+    De ce nu-mi deschide nimeni e-mailurile?
+    Să-i spun pe nume în newsletter?
+    Pun prenumele în mail?
+    Nu deschide lumea mailurile mele. De ce?
+    „Bună, Ana” în mail ajută?
+    Mailurile mele nu sunt deschise.
+    Folosesc numele omului în mailul trimis la toți?
+    Încep mailul cu „Dragă Maria”?
+    Ce pun în subiect ca să deschidă mailul?
+    Doar 8 din 100 îmi deschid newsletterul, ce fac?
+    Trec prenumele clientului în titlul mailului?
+    Nu se uită nimeni la mailurile mele. Ce fac?`,
+  "taie-randuri": `
+    Cât de lung să fie un e-mail ca să primesc răspuns?
+    De ce nu-mi răspund clienții la chestionar?
+    Cât de lung să fie mesajul către client?
+    Mail scurt sau lung?
+    Cum fac să completeze lumea chestionarul?
+    Mesajul meu are 10 rânduri. E prea mult?
+    Nimeni nu completează formularul.
+    Câte întrebări pun în sondaj?
+    Ce scriu într-un e-mail de vânzare?
+    Cum scriu un mail către clienți?
+    Oamenii nu citesc mesajele lungi.
+    Cât scriu într-un SMS?
+    Scriu un mesaj lung cu toate detaliile sau unul scurt?
+    Câte rânduri să aibă un mail prin care cer ceva?
+    Am trimis un chestionar și n-a răspuns aproape nimeni. De ce?`,
+  "titlu-simplu": `
+    Cum scriu un titlu pe care să apese lumea?
+    Titlul trebuie să fie scurt?
+    Ce titlu prinde mai bine?
+    Titlu scurt sau lung?
+    Scriu titlul cu cuvinte simple?
+    Cum fac un titlu bun?
+    Titlul trebuie să sune inteligent?
+    Ce titlu dau clipului?
+    Ce titlu pun la reclamă?
+    Cum îi zic articolului sau clipului?
+    Titlul meu sună prea complicat.
+    Cum trebuie să fie titlul ca să dea lumea click?
+    Folosesc cuvinte mari sau simple în titlu?
+    E mai bun un titlu scurt?`,
+  jargon: `
+    Pot să folosesc termeni tehnici în descrierea produsului?
+    Cum explic un produs tehnic pe înțelesul tuturor?
+    Scriu specificații tehnice sau pe înțelesul omului?
+    Clienții nu înțeleg termenii din descriere. Ce fac?
+    Cum vorbesc simplu despre un produs complicat?
+    Scriu 180 g/m² sau că nu se vede prin el?
+    Clienții mă întreabă ce înseamnă cuvintele de pe pagina produsului.
+    Folosesc cuvinte de specialitate în ofertă?
+    Omul nu pricepe ce vând. Cum îi spun simplu?
+    Cum spun simplu ce face aparatul?
+    Cum spun pe înțelesul tuturor ce înseamnă un cuvânt tehnic de pe cutie?
+    Cum le explic oamenilor ce e aia „membrană Gore-Tex”?
+    Scriu cuvintele tehnice pe pagina produsului?
+    Cum fac să priceapă oricine un produs complicat?`,
+  "ora-trimiterii": `
+    La ce oră e cel mai bine să trimit newsletterul?
+    În ce zi să postez ca să vadă mai mulți?
+    E bine să pun semnul exclamării în subiect?
+    Când e cel mai bine să postez?
+    Mai bine trimit mailul dimineața sau seara?
+    Ce zi e bună pentru newsletter?
+    Postez marți sau duminică?
+    E prea devreme la 7 dimineața pentru un newsletter?
+    La ce oră sunt oamenii pe Instagram?
+    La ce oră să postez?
+    Vineri seara e un moment bun pentru ofertă?
+    În ce zile citesc oamenii mailul?
+    Pun „!” în titlul mailului?
+    Când pun clipul ca să-l vadă mai multă lume?
+    Trimit oferta luni dimineața sau vineri?
+    Newsletterul pleacă mai bine dimineața sau la prânz?
+    Care e ziua bună pentru o postare?`,
+  "viteza-raspunsului": `
+    Cât de repede trebuie să răspund la mesajele clienților?
+    Merită un răspuns automat pe WhatsApp?
+    Dacă răspund după o zi, pierd clientul?
+    În cât timp să răspund la un mesaj de la un client?
+    Pun mesaj automat când nu pot răspunde clienților?
+    Pierd vânzări dacă răspund abia seara?
+    Clientul a scris acum 3 ore. Mai răspund?
+    Cât de urgent e să răspund la comentarii?
+    Să pun chat pe site?
+    Răspund și duminica la mesajele clienților?
+    Clienții așteaptă mult până le răspund. Îi pierd?
+    Mi-a scris un client noaptea. Mai contează dacă îi răspund dimineața?
+    Îmi pun robot care să răspundă la mesaje?
+    Las WhatsApp-ul să răspundă singur?`,
+  "eu-nu-noi": `
+    Scriu „eu” sau „noi” când răspund clienților?
+    Cum răspund ca să simtă clientul că mă ocup de el?
+    Lucrez singur. Vorbesc despre firmă ca despre o echipă?
+    Răspund în numele firmei sau în numele meu?
+    Semnez mesajele către clienți cu numele meu?
+    Sunt singur în firmă. Scriu la plural?
+    Le zic clienților „verificăm” sau „verific”?
+    Mesajele mele par scrise de o firmă mare și rece. Ce schimb?
+    Vorbesc ca firmă sau ca om?
+    Semnez mesajul ca echipă sau cu numele meu?
+    Vreau să par o firmă mai mare. Scriu „noi”?
+    Cum fac clientul să simtă că vorbește cu un om, nu cu o firmă?
+    Răspund clienților ca Andrei sau ca firmă?
+    E mai bine „mă ocup” sau „ne ocupăm”?
+    Cum îi arăt clientului că mă interesează problema lui?
+    Răspund clienților la singular sau la plural?
+    Sunt singur, dar scriu „echipa noastră”. E în regulă?`,
+  "tu-ori-dvs": `
+    Le zic clienților „tu” sau „dumneavoastră”?
+    Tutuiesc clienții?
+    Vorbesc cu „tu” sau cu „dvs” în reclamă?
+    E nepoliticos să le spun clienților „tu”?
+    Cum mă adresez clienților?
+    Zic „vă” sau „te” în reclamă?
+    La clienții mai în vârstă folosesc „dumneavoastră”?
+    Vorbesc oficial sau prietenos cu clienții?
+    Scriu „cumpără” sau „cumpărați” pe buton?
+    Scriu „comandă” sau „comandați” în reclamă?
+    Pot să-i zic „tu” unui client pe care nu-l cunosc?
+    Clienților le vorbesc la persoana a doua sau cu „dumneavoastră”?`,
+  prescurtari: `
+    Pot să scriu prescurtat în mesajele către clienți?
+    E în regulă „mrc” în loc de „mulțumesc” la un client?
+    Se supără clienții dacă folosesc prescurtări?
+    Scriu „ms” la clienți?
+    Îi deranjează pe clienți dacă nu scriu cuvintele întregi?
+    Scriu clienților ca pe chat, cu prescurtări?
+    Clienta scrie prescurtat. Răspund la fel?
+    Ajunge un „ok” ca răspuns la un client?
+    Merge să scriu „ms, pa” unei cliente?
+    E urât să scriu prescurtat când răspund la comenzi?
+    Se supără cineva dacă scriu „pt” și „mrc”?`,
+  "gluma-fara-voce": `
+    Pot să glumesc în răspunsurile către clienți?
+    De ce s-a supărat clientul pe un mesaj scris în glumă?
+    Clientul n-a înțeles gluma din mesaj. De ce?
+    E bine să fiu ironic în comentarii?
+    Pot să fac o glumă într-un mail către client?
+    Clientul a luat gluma în serios.
+    Să răspund cu o ironie la un comentariu prost?
+    Se înțelege gluma în scris?
+    Cum glumesc în scris fără să supăr clientul?
+    Un client a crezut că râd de el în mesaj.
+    Am glumit cu un client pe chat și s-a supărat. De ce?
+    Răspund ironic unui hater?
+    Fac glume când le scriu clienților?`,
+  "plangere-ascultata": `
+    Ce scriu când un client se plânge public pe Facebook?
+    Un client urlă la mine pe mesaj. Ce îi zic?
+    Ce răspund la o reclamație pe Facebook?
+    Cum vorbesc cu un client supărat?
+    Coletul a ajuns spart și clientul țipă. Ce scriu?
+    Cum împac un client?
+    Ce fac când cineva mă face praf în comentarii?
+    Cum răspund unui client nervos?
+    Cum răspund la un client nemulțumit?
+    Îmi cer scuze de la un client supărat?
+    Cum răspund la comentarii urâte?
+    O clientă face scandal în comentarii. Ce îi răspund?
+    Clientul e nervos că a întârziat coletul, cum îl calmez?
+    Mi se plânge un client sub o postare. Ce îi scriu?
+    Clientul e foarte furios. Cum îl potolesc?`,
+  "apel-de-multumire": `
+    Să-mi sun clienții ca să le mulțumesc?
+    Merită să pun un bilet scris de mână în colet?
+    Să sun oamenii după comandă, să le zic mersi?
+    Pun un bilețel de mulțumire în pachet?
+    Ajută să le mulțumesc clienților?
+    Aduce vânzări dacă le mulțumesc clienților?
+    Scriu de mână câteva cuvinte în fiecare colet?
+    Dau un telefon după livrare ca să le zic mulțumesc?
+    Cum le mulțumesc celor care au cumpărat?
+    Merită timpul să scriu felicitări clienților?
+    Îi sun pe cei care au comandat ca să le spun mulțumesc?
+    Bag în colet o felicitare scrisă de mine?
+    Pun în pachet un bilet scris cu pixul?`,
+  "cuvant-cu-gust": `
+    Ce cuvinte să folosească influencerul în postare?
+    Cum descriu o prăjitură în postare?
+    Ce cuvinte fac poftă?
+    Ce să spună influencerul despre crema mea?
+    Cum fac să pară delicios în text?
+    Cum descriu textura unei creme?
+    Îi dau influencerului textul gata scris?
+    Cum fac omul să simtă produsul din text?
+    Scriu „moale”, „cald”, „crocant” în descriere?
+    Cum scriu despre brânza mea ca să le lase gura apă?
+    Ce cuvinte să zică fata care îmi promovează crema?
+    Ce vorbe îi dau influencerului pentru postare?
+    Cum scriu despre mâncare ca să le fie poftă?`,
+  "emoji-si-hashtag": `
+    Să pun întrebări la finalul postărilor?
+    Câte hashtaguri și emoji să pun?
+    Folosesc emoji în reclamă?
+    Câte hashtaguri pun la o postare?
+    Pun o întrebare la sfârșitul postării, ca să comenteze lumea?
+    Pun inimioare și fețe zâmbitoare în postare?
+    Hashtaguri multe sau puține?
+    Cum primesc mai multe comentarii la postări?
+    Nu comentează nimeni la postările mele.
+    E copilăros să pun emoji la o firmă?
+    Termin postarea cu „voi ce părere aveți?”
+    Închei postările cu o întrebare?
+    Câte emoji și diezuri merg la o postare?`,
+  "cod-nefolosit": `
+    Nimeni nu folosește codul de reducere din e-mail. Îl opresc?
+    Doar 5 oameni au folosit cuponul. A fost degeaba?
+    Cum măsor dacă oferta pe mail a mers?
+    Codul de reducere din newsletter n-a fost folosit. Ce înseamnă?
+    Oferta de pe mail a adus ceva dacă nu au folosit codul?
+    Puțini au folosit reducerea din mail. O mai trimit?
+    Cum știu cât a vândut newsletterul?
+    Câți trebuie să folosească voucherul ca să fi mers oferta?
+    Cum văd dacă SMS-ul cu oferta a vândut?
+    Am trimis o reducere pe mail și codul l-au folosit doar trei. A mers prost?
+    De unde știu dacă mailul cu oferta a adus vânzări?
+    Nu l-a folosit nimeni, scot codul de reducere din mail?
+    De unde știu dacă mailul cu promoția a adus bani?`,
+
+  /* ---------- vorbitul cu omul ---------- */
+  "cifra-indrazneata": `
+    Cât să cer la început când negociez cu un client?
+    E mai bine să spun eu primul prețul sau să aștept oferta lui?
+    De ce nu mai răspund oamenii după ce le trimit oferta de preț?
+    Cine spune primul prețul?
+    Cer mai mult la început, ca să am de unde lăsa?
+    Am trimis prețul și clientul a dispărut. De ce?
+    Încep de la un preț mare ca să am loc de negociere?
+    Îl las pe el să zică o sumă?
+    Le dau prețul și nu mai zic nimic. Ce greșesc?
+    Cum negociez prețul cu un client?
+    Cum cer mai mulți bani pe o colaborare?
+    Cu ce preț încep negocierea?
+    Am cerut prea mult și clientul a plecat?
+    Să cer un preț mare la început și să las din el?
+    I-am zis prețul și n-a mai răspuns, am cerut prea mult?
+    Ce sumă cer prima dată la o negociere?
+    Zic eu prețul primul sau îl las pe el?
+    Mi-e greu să spun prețul cu voce tare. Cu ce încep?`,
+  "jumatatea-drumului": `
+    Ce contraofertă are cele mai mari șanse să fie acceptată?
+    Furnizorul cere 1.000, eu vreau 900. Cu ce cifră încep?
+    Ne întâlnim la mijloc cu prețul?
+    Ce preț propun dacă el zice 800 și eu 1.000?
+    Cum fac o contraofertă?
+    Împărțim diferența la preț?
+    El vrea 500, eu 700. Unde ajungem?
+    Cât să las din preț când se tocmește?
+    Clientul vrea să las din preț. Cât îi las?
+    Accept oferta de la mijloc?
+    El zice 300, eu 400. Propun 350?
+    Cum fac o contraofertă pe care s-o accepte?
+    Furnizorul zice 1.000. Eu pot da 900. Ce spun prima dată?`,
+  "trei-secunde": `
+    După ce spun prețul, tac și aștept?
+    Tac după ce zic prețul?
+    Cât să aștept într-o negociere până răspund?
+    Ajută tăcerea la negociere?
+    Fac pauză după ce zic suma?
+    Răspund pe loc la oferta lui sau mă gândesc?
+    Mă grăbesc să umplu liniștea când negociez.
+    Cât să tac într-o negociere?
+    Ce fac după ce aud o ofertă proastă?
+    E ciudat dacă tac la telefon când negociez?
+    Mi-e teamă de ce zice clientul când aude prețul.
+    Am zis suma. Tac sau continui să vorbesc?
+    Am spus cât costă. Acum tac?
+    Cum reacționează clientul când îi spun prețul și ce fac după?`,
+  "cerere-de-aproape": `
+    Cer o colaborare pe mesaj sau îl sun?
+    Cum cer recenzii ca să chiar le primesc?
+    Mai bine cer ajutor la telefon sau pe e-mail?
+    Cum cer o recenzie unui client?
+    Propun colaborarea pe mail sau față în față?
+    Mă duc la el sau îi scriu când am o rugăminte?
+    Cum obțin o recenzie de la un client mulțumit?
+    Vreau să colaborez cu un magazin. Îi sun sau le dau mail?
+    Îi cer favoarea în persoană sau pe WhatsApp?
+    Cum conving un magazin să lucreze cu mine?
+    Cum îi rog pe clienți să scrie o recenzie?
+    Vreau o recenzie de la cineva mulțumit. Îi scriu sau o cer la livrare?
+    Cum propun o colaborare unui magazin, pe mail sau mă duc acolo?
+    Propun colaborarea în scris sau la telefon?`,
+  "cerere-nerostita": `
+    Mi-e teamă să cer o favoare. Dacă zice nu?
+    Câți oameni trebuie să rog până îmi spune cineva da?
+    Mi-e rușine să cer ajutor de la necunoscuți. Ce fac?
+    Cum rog pe cineva să mă ajute cu un filmuleț?
+    La câte persoane să scriu ca să accepte una?
+    Mi-e jenă să rog clienții să-mi trimită o poză.
+    Cum cer o poză cu produsul de la clienți?
+    Câți influenceri trebuie să întreb până acceptă unul?
+    Cum cer o favoare unui prieten?
+    Nu îndrăznesc să cer recenzii de la clienți.
+    Cum cer cuiva să mă lase să filmez la el?
+    Mă jenez să cer clienților o poză cu produsul. O să mă refuze?
+    Câți oameni întreb ca să accepte unul să filmez la el?
+    Pe câți oameni întreb până acceptă unul?`,
+  "presupunerea-defectului": `
+    Ce întreb când cumpăr o mașină sau un telefon la mâna a doua?
+    Cum aflu de la un furnizor dacă întârzie comenzile?
+    Cum aflu ce defecte are o mașină second hand?
+    Ce întreb vânzătorul înainte să cumpăr un laptop folosit?
+    Cum îl fac pe furnizor să-mi spună problemele?
+    Cumpăr un telefon de pe OLX. Ce îl întreb pe vânzător?
+    Cum verific dacă mașina rulată a fost lovită?
+    Cum aflu ce nu-mi spune furnizorul?
+    Cum scot adevărul de la un vânzător?
+    Ce verific la o bicicletă la mâna a doua?
+    Vreau să iau un telefon folosit. Ce îl întreb pe om ca să nu mă păcălească?
+    Cumpăr un telefon folosit. Ce întrebări pun?
+    Furnizorul livrează la timp? Cum aflu?`,
+  "urechea-si-argumentul": `
+    Clientul a fost încântat de discuție, dar n-a cumpărat. De ce?
+    Ajunge să ascult clientul ca să vând?
+    Ascult clientul sau îi explic produsul?
+    Clientul a stat de vorbă cu mine o oră și n-a luat nimic. De ce?
+    Vorbesc prea mult când vând?
+    Pun întrebări clientului sau îi prezint produsul?
+    Toți zic că le place, dar nu cumpără.
+    Clientul vorbește mult cu mine și pleacă fără să ia nimic.
+    Clienții stau de vorbă, dar nu iau nimic.
+    Cât ascult și cât vorbesc la o vânzare?
+    Vorbesc eu mai mult sau îl las pe client să vorbească?
+    A vorbit frumos cu mine o jumătate de oră și n-a luat nimic. De ce?
+    Dacă doar îl ascult pe client, cumpără?`,
+  "libertate-rostita": `
+    Merge să-i spun clientului că e liber să refuze?
+    Ajută să scriu „fără nicio obligație” în ofertă?
+    Îi zic clientului că nu e obligat să cumpere?
+    Scriu „fără obligații” în reclamă?
+    Merge „ești liber să spui nu”?
+    Să-i zic clientului că nu-i nicio problemă dacă refuză?
+    „Fără presiune” ajută la vânzare?
+    Îl las pe client să decidă singur?
+    Îi spun clientului că se poate răzgândi?
+    Insist sau îl las în pace pe client?
+    Îi spun omului că poate să zică nu?
+    Îi zic omului că nu e nicio obligație?
+    E bine să scriu „fără obligații” la ofertă?`,
+  "pretext-gol": `
+    E adevărat că oamenii fac ce le ceri dacă spui „pentru că”?
+    Cum explic de ce cer avans?
+    Trebuie să dau un motiv când cer ceva?
+    Funcționează cuvintele „pentru că” în reclame?
+    Cum le spun clienților că cer bani în avans?
+    Dau un motiv când cer numărul de telefon?
+    „Pentru că meriți” e bun în reclamă?
+    Cum cer un avans fără să se supere clientul?
+    Ce motiv dau când măresc prețul?
+    Spun de ce am nevoie de adresa clientului?
+    Cum îi spun omului de ce vreau bani înainte să încep lucrarea?
+    Trebuie să spun de ce cer banii înainte?
+    Chiar merge dacă pui un „pentru că” în reclamă?
+    Cum îi spun clientului de ce vreau bani înainte?`,
+  "capete-calde": `
+    Cum încep și cum închei o discuție cu un client nemulțumit?
+    Zâmbesc larg în poza de profil a firmei?
+    Cum vorbesc la telefon cu clienții ca să fie mulțumiți?
+    Zâmbesc în poza de profil?
+    Cum termin o conversație cu un client?
+    Cum răspund la telefon când sună un client?
+    Ce zic la sfârșitul apelului cu un client?
+    Poză serioasă sau zâmbitoare pe pagina firmei?
+    Ce poză de profil pun la magazin?
+    Cum salut un client la telefon?
+    Cum par mai prietenos în poza de profil?
+    Cu ce propoziție închei un răspuns către client?
+    Râd sau stau serios în poza de pe pagina firmei?
+    În poza de profil a magazinului zâmbesc sau nu?`,
+  "apel-recitat": `
+    Îmi scriu un scenariu pentru apelurile de vânzare?
+    De ce îmi închid oamenii telefonul din primele secunde?
+    Am voie să sun clienții cu oferte?
+    Ce zic când sun un client pe care nu-l cunosc?
+    Citesc de pe foaie la telefon?
+    Cum vând la telefon?
+    Sun clienți noi la rece. Ce le spun?
+    Învăț pe de rost ce zic la telefon?
+    Mi-e greu să vând la telefon, nu mă lasă să vorbesc.
+    Cum sun un client care nu mă știe?
+    Ce fac ca să nu par robot la telefon cu clienții?
+    Ce spun în primele zece secunde când sun un client nou?
+    Îmi pregătesc un text pentru când sun clienții?
+    Oamenii îmi închid imediat când îi sun. De ce?
+    E voie să sun oameni ca să le vând ceva?`,
+
+  /* ---------- legi mai vechi, la care se ajunge și din întrebări despre reclame ---------- */
+  ancorare: `
+    Arăt întâi produsul cel mai scump?
+    De ce cred primul preț pe care îl văd?
+    Pun un preț mare lângă al meu, ca să pară mic?
+    Cu ce preț încep lista de produse?`,
+  "norme-dovada": `
+    Scriu câți clienți am?
+    Merge „peste 1.000 de oameni au cumpărat”?
+    Arăt că și alții cumpără produsul?
+    Pun numărul de clienți pe site?`,
+  autoritate: `
+    Pun un medic în reclamă?
+    Scriu „recomandat de specialiști” la produs?
+    Ajută un specialist în reclamă?
+    Produsul e testat în laborator. Scriu asta?`,
+  "apel-frica": `
+    Merge frica în reclame?
+    Sperii omul ca să cumpere?
+    Arăt în reclamă ce pățește dacă nu cumpără?
+    O reclamă care sperie vinde mai bine?`,
+  "transport-narativ": `
+    Spun o poveste în reclamă?
+    Merge povestea unui client în clipul meu?
+    Poveste sau argumente în reclamă?
+    Cum spun povestea magazinului meu?`,
+  "aversiune-pierdere": `
+    Scriu în reclamă ce pierde omul sau ce câștigă?
+    „Nu pierde” sau „câștigă” în reclamă?
+    Pun accent pe ce ratează dacă nu cumpără?`,
+  "expunere-mera": `
+    Dacă mă vede lumea des, mă place mai mult?
+    Postez des ca să țină minte magazinul?
+    Oamenii aleg marca pe care au mai văzut-o?`,
+  restorff: `
+    Cum ies în evidență între celelalte reclame?
+    Fac produsul să arate altfel decât restul?
+    Pun o culoare diferită la oferta pe care o vreau aleasă?`,
+  frictiune: `
+    Câți pași să aibă comanda pe site?
+    Îl pun pe om să își facă cont ca să cumpere?
+    Câte câmpuri las în formularul de comandă?
+    Oamenii ajung la produs și nu apasă pe „cumpără”. Unde se împiedică?
+    Cere prea multe date comanda de pe site?
+    Cum fac să se comande mai ușor de pe telefon?`,
+  reciprocitate: `
+    Dau ceva gratis înainte să cumpere clientul?
+    Dacă îi fac clientului un cadou, cumpără apoi?
+    Ofer un ghid gratuit în schimbul adresei de mail?`,
+};
