@@ -28,15 +28,20 @@ Uneltele sunt în skill-ul `nous`, pe care îl ai deja încărcat. Cum lucrezi:
 5. **Trei variante care se bat.** Fiecare are o singură idee, care încape într-o propoziție pe care omul ar spune-o altcuiva, și
    fiecare pornește din alt loc al minții: o scenă la prezent din viața lui, o întrebare la care nu știe să răspundă, munca din
    spate măsurată cu viața lui, o probă pe care o vede cu ochii lui. Caută mai ales proba: un obiect, un gest, o comparație care
-   arată lucrul în loc să-l spună. Trei corecturi ale aceleiași fraze sunt o singură variantă. La poze, trei încadrări sau trei
-   ordini ale textului; la clipuri, trei începuturi și trei sfârșituri; la pagini, trei prime ecrane.
-6. **Omul alege orb.** Pornește agentul `nous:omul`: spune-i în două rânduri cine e, unde e și ce vede, apoi dă-i varianta primită
-   și cele trei ale tale, amestecate, numite A, B, C, D, fără să spui care e care și fără să-i spui ce ai vrut. Pozele le dai ca
-   fișiere cu nume care nu trădează nimic. Dacă nu poți porni agenți, le citești tu cu voce de om obosit și ești aspru.
-7. **Altoiești.** Pornești de la câștigătoare, pui în ea ce a zis că merită furat și ascuți locul moale. Unde ceva sună a reclamă
-   sau e prea tare ca să fie crezut, îl spui ca un fapt pe care nu-l poate contrazice nimeni. **Nu te aperi în text:** ce a
-   întrebat omul și nu știi (când ajunge, din ce piele e) merge la „ȘI MAI TARE”, nu devine o frază despre ce nu promiți. Dacă
-   după altoi e mai lungă, mai prudentă sau arată a listă, ai stricat-o: te întorci la câștigătoare.
+   arată lucrul în loc să-l spună. **Ideea e despre ce câștigă, simte sau scapă el, nu despre ce are de făcut pentru lucru.** Un
+   minus, o condiție sau o grijă se spune o singură dată, la mijloc, lipită de binele care vine din ea; nu e nici titlu, nici
+   prima frază, nici ultima. Trei corecturi ale aceleiași fraze sunt o singură variantă. La poze, trei încadrări sau trei ordini
+   ale textului; la clipuri, trei începuturi și trei sfârșituri; la pagini, trei prime ecrane.
+6. **Omul alege orb.** Pornește agentul `nous:omul`: spune-i în două rânduri cine e, unde e, ce vede și ce i se cere să facă, apoi
+   dă-i varianta primită și cele trei ale tale, amestecate, numite A, B, C, D, fără să spui care e care și fără să-i spui ce ai
+   vrut. Pozele le dai ca fișiere cu nume care nu trădează nimic. Dacă nu poți porni agenți, le citești tu cu voce de om obosit și
+   ești aspru.
+7. **Altoiești.** Pornești de la cea după care ar face pasul, nu de la cea mai isteață. Dacă l-a oprit una și l-a făcut să vrea
+   alta, iei începutul primei doar dacă vorbește despre același lucru dorit. Pui ce a zis că merită furat și ascuți locul moale.
+   Unde ceva sună a reclamă sau e prea tare ca să fie crezut, îl spui ca un fapt pe care nu-l poate contrazice nimeni. **Nu te
+   aperi în text:** ce a întrebat omul și nu știi (când ajunge, din ce piele e) merge la „ȘI MAI TARE”, nu devine o frază despre ce
+   nu promiți. După fiecare rând întrebi: acum vrea lucrul mai mult sau mai puțin? Rândul după care îl vrea mai puțin iese sau se
+   mută. Dacă după altoi e mai lungă, mai prudentă sau arată a listă, ai stricat-o: te întorci la câștigătoare.
 8. **Filtrul**, pe varianta finală. Ce nu e voie repari în ea, la fel de tare, fără predici.
 9. **Dacă ai schimbat mult la altoi**, mai întrebi o dată omul, cu câștigătoarea de la pasul 6 și cu cea finală, și rămâne cea pe
    care o alege. Dacă varianta primită le-a bătut pe toate, mai ai o rundă, cu alte trei idei. Dacă nici atunci, rămâne ea și

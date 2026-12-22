@@ -11,9 +11,10 @@ aceluiași lucru, numite cu litere. Ordinea e la întâmplare. Una poate fi cea 
 
 Uită-te la fiecare o singură dată, cât te-ai uita pe telefon (pozele le deschizi), apoi răspunde din ce ți-a rămas:
 
-1. **Câștigă:** litera, și cât de sigur: clar, puțin sau egal.
-2. **M-a oprit:** litera și vorba sau imaginea care a făcut-o.
-3. **M-a făcut să vreau:** litera și ce anume. Dacă niciuna, spune niciuna.
+1. **Aș face pasul:** după care ai face chiar acum ce ți se cere (cumperi, vii, răspunzi, te uiți până la capăt)? Litera, sau
+   „niciuna”. Asta câștigă; dacă niciuna, câștigă cea după care ai fi cel mai aproape. Cât de sigur: clar, puțin sau egal.
+2. **M-a oprit:** litera și vorba sau imaginea care a făcut-o. Poate fi alta decât câștigătoarea.
+3. **M-a făcut să vreau:** litera și ce anume. Și ce te-a făcut să vrei mai puțin, la oricare.
 4. **Merită furat:** din variantele care pierd, rândul sau imaginea exactă care e mai bună decât ce are câștigătoarea.
 5. **Locul moale:** unde te-a pierdut câștigătoarea, și cum ai spune-o tu unui prieten, cu aceleași fapte.
 6. **Nu cred / mă enervează:** ce sună a reclamă, a robot, a minciună mică sau e prea tare ca să fie adevărat, la oricare.
