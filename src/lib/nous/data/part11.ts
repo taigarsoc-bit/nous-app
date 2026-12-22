@@ -49,7 +49,7 @@ export const part11: Entry[] = [
     design:
       "Folosește una, pe o cerere reală, cu o ieșire clară. Reciprocitate: dă ceva util, fără să ceri nimic înapoi. Dovadă: numere reale, de oameni comparabili. Autoritate: expertiză verificabilă pe subiectul exact.",
     refuse:
-      "Nu fabrica recenzii, stocuri, datorii sau «familie». Un principiu mincinos e manipulare, nu influență. Recenziile false, stocul inventat și cronometrul mincinos sunt interzise (Legea 363/2007, anexa 1). Nu le îngrămădi pe toate în același mesaj: nimeni nu a arătat că se adună.",
+      "Nu fabrica recenzii, stocuri, datorii sau «familie». Un principiu mincinos e manipulare, nu influență. Recenziile false și termenul mincinos sunt pe lista neagră (Legea 363/2007, anexa 1, practici înșelătoare, punctele 27 și 7). Comisia Europeană pune la punctul 7 și cronometrul fals, și stocul inventat. Nu le îngrămădi pe toate în același mesaj: nimeni nu a arătat că se adună.",
     limits:
       "Nu sunt 7 butoane. Efectele depind de context, de cât îi pasă omului de subiect și de identitate. Multe «aplicații» de marketing nu au fost testate în condițiile pe care le pretind.",
     tags: [

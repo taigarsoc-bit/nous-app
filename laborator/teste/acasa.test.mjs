@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { describe, it } from "node:test";
+import { fromPage } from "../construieste.mjs";
 import { atlas, home } from "./acasa.mjs";
 import { adDoc, clipDoc, filmDoc, passDoc, photoDoc } from "./documente.mjs";
 
@@ -321,6 +322,41 @@ describe("chatul știe toate legile", () => {
     // Omul spune „coș”, legea spune „livrare” și „plată”; e chiar primul exemplu de pe pagină.
     const cart = home.hLaws("De ce lasă oamenii coșul plin și pleacă?", atlas, 4);
     assert.ok(cart.map((e) => e.id).includes("cost-ascuns"));
+  });
+  it("fără Claude, o întrebare nemaiauzită își găsește legea, la fel ca în aplicație", () => {
+    const { askedInTests } = fromPage(
+      ["askedInTests"],
+      ["@src/lib/nous/data/intrebari-de-proba.ts"],
+    );
+    const lost = askedInTests
+      .trim()
+      .split(/\s*\n\s*/)
+      .map((line) => line.split(" | "))
+      .filter(([law, ask]) => !home.hLaws(ask, atlas).some((e) => e.id === law));
+    assert.ok(lost.length <= 6, lost.map((q) => q.join(": ")).join("\n"));
+  });
+  it("fără Claude, cui vorbește despre viața lui nu i se arată legi pentru vânzători", () => {
+    for (const ask of [
+      "de ce mă simt singură?",
+      "de ce am ajuns la limită?",
+      "de ce am luat o notă mică?",
+      "mi-e frică de negocierea cu șeful",
+      "soțul meu cere prea mult",
+      "sunt trist",
+      "mulțumesc",
+      "mi-a înghițit bancomatul cardul",
+      "am o programare la oculist la cinci",
+      "am văzut o reclamă la o cremă, să o iau?",
+      "cum îi spun șefului că plec?",
+    ])
+      assert.deepEqual(
+        home
+          .hLaws(ask, atlas)
+          .map((e) => e.id)
+          .filter(home.sellersOnly),
+        [],
+        ask,
+      );
   });
 });
 

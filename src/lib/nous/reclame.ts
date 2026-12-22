@@ -1,5 +1,6 @@
 // Întrebările despre reclame, produse și magazine, cu legile care răspund la ele. Stau separat de agent.ts, ca să poată fi
 // completate fără să fie atins restul. Textul vine aici cu litere mici și fără diacritice.
+import { askedLaws, buyerSpeaks, ownLife, sellerAsks } from "@/lib/nous/intrebari";
 
 /** Fără un cuvânt despre vânzare, o întrebare rămâne a celorlalte lentile: „m-am săturat”, „fata mea nu mă ascultă”. */
 const selling =
@@ -10,7 +11,7 @@ const seller =
   /\b(?:reclam|anunt(?:ul|uri)|campani|postare|client|comenzi|produsul|produse(?:le)?\b|magazin(?:ul)? (?:meu|nostru|online|sotiei|sotului)|vand\b|sa (?:il |o |le )?vand|recenzi|livrar|transport gratuit|reducer|oferta|pagina de (?:start|inceput|produs|vanzare)|influencer)/;
 /** Un cuvânt despre omul care scrie sau despre ai lui: „soțul”, „fata mea”, „mi-e frică”, „m-am săturat”. */
 const personal =
-  /\b(?:sot(?:ul|ia|iei|ului)|nevasta|barbatul meu|iubit(?:ul|a)|fata mea|fiica|fiul|baiatul|copil(?:ul|ii|asul)?|mama|tata|tatal|parintii|bunic(?:a|ul)|frate(?:le)?|sora|prieten(?:a|ul))\b|\b(?:m-am|ma simt|mi-e|mi-am cumparat|am emotii|am pierdut|am datorii)\b/;
+  /\b(?:sot(?:ul|ia|iei|ului)|nevasta|barbatul meu|iubit(?:ul|a)|fata mea|fetita|fiica|fiul|baiatul|baietelul|copil(?:ul|ii|asul)?|mama|tata|tatal|parintii|bunic(?:a|ul)|frate(?:le)?|sora|prieten(?:a|ul))\b|\b(?:m-am|ma simt|mi-e|mi-am cumparat|am emotii|am pierdut|am datorii)\b/;
 
 /** Întreabă cineva care primește reclame, nu cineva care le face: „cum rezist la reclame?”. */
 export const buyerAsks = (folded: string) =>
@@ -28,7 +29,11 @@ const asksNous =
   /^(?:te rog,? )?(?:(?:as )?(?:vreau|vrea) sa (?:stiu|aflu|inteleg|citesc|vad)|ma intereseaza|(?:spune|zi|explica|arata|fa|scrie|da|citeste|judeca|recomanda|povesteste)(?:[- ]?mi| imi)?)\b/;
 /** Vorbește cu cititorul sau îl grăbește: un text de citit, nu o mărturisire. */
 const toReader =
-  /\b(?:tu|tau|ta|tai|tale|iti|ti|te|voua|vostru|voastra|dumneavoastra)\b|\bultim[aeu]|\bsansa|\bgrat(?:is|uit)|garantat|\bsecret|\btruc|\bmetoda|\bdoar \d|\btoti (?:au|vecinii)|\b(?:acum|azi) ori niciodata|\bclick|\b(?:comanda|semneaza|profita|aboneaza|distribuie|urmareste|grabeste|descopera|incearca|inscrie|rezerva)\b|\b(?:cumpara|suna|intra|scrie|trimite) (?:acum|azi|aici)|\bslabit|schimbat viata/;
+  /\b(?:tu|tau|ta|tai|tale|iti|ti|te|voua|vostru|voastra|dumneavoastra)\b|\bultim[aeu]|\bsansa|\bgrat(?:is|uit)|garantat|\bsecret|\btruc|\bmetoda|\bdoar \d|\btoti (?:au|vecinii)|\b(?:acum|azi) ori niciodata|\bclick|\b(?:comanda|semneaza|profita|aboneaza|distribuie|urmareste|grabeste|descopera|incearca|inscrie|rezerva)\b|\b(?:cumpara|suna|intra|scrie|trimite) (?:acum|azi|aici)|\b(?:suna|scrie|cauta|contacteaza|intreaba|lasa|trimite)-(?:ma|mi|ne)\b|\bslabit|schimbat viata/;
+/** „Nicio comandă” și „proba gratuită” sunt despre ce i se întâmplă lui, nu o chemare: „Comandă azi, gratuit!”. */
+const notToReader =
+  /\b(?:(?:nicio|niciun[a]?|o|prima|ultima|fiecare|alta|cate|cate o|din|la|pe|cu|fara|pentru|termin[a-z]*|finaliz[a-z]*|inchei[a-z]*|dus|facut|anulat[a-z]*) comanda|(?:prob[ae]i?|perioad[ae]i?|luna|versiune[a-z]*|saptaman[a-z]*) gratuit[a-z]*)\b/g;
+const callsReader = (folded: string) => toReader.test(folded.replace(notToReader, " "));
 /** Vorbește despre un text de-al lui („cât de bun e textul meu?”) sau întreabă de manipulare, adică de ce știe Nous. */
 const ownText =
   /\b(?:text(?:ul)?|fraz[ae]|titlu(?:l|ri)?|clip(?:ul|uri)?|video(?:ul|uri)?|postare(?:a)?|scenariu(?:l)?|script(?:ul)?|discurs(?:ul)?|pagina|site(?:-?ul)?|nota|parghi[a-z]*|manipul[a-z]*|sect[aei]+)\b|^cum ma apar\b/;
@@ -37,8 +42,10 @@ const smallTalk =
 /** Cineva vorbește despre viața lui: cel puțin jumătate din propoziții sunt despre el sau despre ai lui. */
 export function confiding(folded: string) {
   if (smallTalk.test(folded)) return true;
-  if (folded.length > 400 || [toReader, seller, ownText, asksNous].some((no) => no.test(folded)))
+  if (folded.length > 400 || callsReader(folded) || ownText.test(folded) || asksNous.test(folded))
     return false;
+  // „M-am săturat de reclame” are un cuvânt de vânzător, dar nu e al unuia. „Vând miere, 40 de lei” e un anunț.
+  if (seller.test(folded) && (sellerAsks(folded) || plainListing(folded))) return false;
   const said = folded.split(/[.!?]+\s+|\n+/).filter((line) => /[a-z]/.test(line));
   const own = said.filter((line) => iSay.test(line) || personal.test(line));
   return own.length * 2 >= said.length;
@@ -48,6 +55,13 @@ export const plainQuestion = (folded: string) =>
   /^(?:si |dar )?(?:cum|de ce|cat[ei]?|cati|cand|unde|cine|care|pot|ar trebui|merita)\b|^(?:si |dar )?(?:ce|sa|e (?:normal|bine|ok))\b.*[?]\s*$/.test(
     folded,
   );
+
+/** Un anunț scurt: ce e de vânzare și cât costă, fără să-i ceară cititorului ceva. */
+export const plainListing = (folded: string) =>
+  folded.length <= 200 &&
+  /\d ?(?:de )?(?:lei|ron|euro|eur)\b|^(?:vand|de vanzare|inchiriez)\b/.test(folded) &&
+  !/[?]/.test(folded) &&
+  !callsReader(folded);
 
 /** Vorbește despre viața lui, nu despre ce vinde. */
 export const aboutLife = (folded: string) => personal.test(folded) && !seller.test(folded);
@@ -82,7 +96,7 @@ const judgeMine =
   /\b(?:e|este|cum e|cum ti se pare|ce zici de|ce parere ai (?:de|despre)) (?:[a-z]+ ){0,2}(?:reclama|anuntul|postarea|poza produsului|pagina)\b.{0,20}[:„"\n]/;
 
 /** `oriunde`: întrebarea e destul de clară și fără un cuvânt despre vânzare. */
-const asks: Array<{ when: RegExp; laws: string[]; oriunde?: true }> = [
+const byWords: Array<{ when: RegExp; laws: string[]; oriunde?: true }> = [
   {
     when: /amigdal|buton.{0,20}creier|creier.{0,30}cump|cump.{0,30}(?:instant|pe loc|fara sa (?:se )?gand)/,
     laws: ["fara-buton-de-cumparare", "emotie-din-produs"],
@@ -240,8 +254,24 @@ const plainAnswers: Array<{ when: RegExp; says: string }> = [
     says: "Nu. O recenzie pe care ți-o scrii tu e o recenzie falsă, iar legea o interzice.",
   },
   {
-    when: /ce pret (?:sa )?(?:ii |le )?(?:pun|cer|fac)\b/,
+    when: /^(?!.*(?:negoci|tocm|contraofert|olx|mana a doua|second|folosit|vech)).*ce pret (?:sa )?(?:ii |le )?(?:pun|cer|fac)\b/,
     says: "Cât să ceri nu spune nicio lege. Cele de mai jos spun doar cum scrii prețul.",
+  },
+  {
+    when: /^(?!.*(?:multum|mersi)).*(?:\b(?:am voie|e voie|e legal|pot)\b.{0,16}\bsun\b.{0,40}(?:client|ofert|oameni|lume)|\bsun\b.{0,40}(?:cu ofert|la rece))/,
+    says: "Numai pe cine ți-a dat dinainte acordul: așa cere Legea 506/2004, articolul 12.",
+  },
+  {
+    when: /(?:clasament|\btop\b|lista|\bloc\b).{0,60}(?:fara sa (?:scri|spun|zic|se vad)|nu (?:scri|spun|zic)).{0,40}(?:platit|reclama)|ascund.{0,24}(?:reclama|platit|sponsoriz)/,
+    says: "Nu. Ce e plătit trebuie să spună că e plătit: așa cere Legea 363/2007, anexa 1.",
+  },
+  {
+    when: /trebuie.{0,20}(?:scri|spun|zic).{0,30}(?:platit|reclama|publicitate|sponsoriz)/,
+    says: "Da. Ce e plătit trebuie să spună că e plătit: așa cere Legea 363/2007, anexa 1.",
+  },
+  {
+    when: /(?:ultimele|stoc(?:ul)? limitat|doar \d+ bucati).{0,40}(?:(?:dar|daca|desi) (?:mai )?am|am (?:multe|destule|plin))/,
+    says: "Nu. „Ultimele bucăți” se scrie doar când chiar sunt ultimele.",
   },
 ];
 export const firstWords = (folded: string) =>
@@ -259,7 +289,9 @@ export const clearLimit: Record<string, string> = {
   concret: "Studiul cu clienți",
   "cost-ascuns": "Ce pierde firma",
   "fara-buton-de-cumparare": "Legea nu spune",
+  "momeala-pe-raft": "În testele cu trageri la sorți",
   "o-privire": "S-a măsurat cât place",
+  "ora-trimiterii": "O ofertă primită acasă",
   "protocol-optiuni": "Strică mai des",
   "recenzia-rea": "La lucruri cumpărate",
   "saturatia-reclamei": "Niciunul dintre studiile",
@@ -270,27 +302,109 @@ const forMyth = ["fara-buton-de-cumparare", "emotie-din-produs"];
 
 /** Toate legile la care se poate ajunge de aici. */
 export const adLawIds = [
-  ...new Set([...forJudging, ...forMyth, ...asks.flatMap((ask) => ask.laws)]),
+  ...new Set([...forJudging, ...forMyth, ...byWords.flatMap((ask) => ask.laws)]),
 ];
+
+/** Porunci despre textul de dinainte: „scoate pârghiile din reclamă”, „mai scurt, reclama e prea lungă”. Nu cer o lege. */
+const aboutTheText =
+  /^(?:te rog,? )?(?:scoate|taie|scurteaza|rescrie|noteaza|pe scurt|textul final|varianta finala|limita|studiul|protocolul|de la 1|nota (?:de|textul|reclama|asta)|mai (?:scurt|lung|simplu|clar)(?!.*\b(?:sau|ori)\b))\b/;
+/** Întrebarea din coada unei reclame lipite îi e pusă cititorului: „Vrei și tu?”, „Te-ai săturat de praf?”. */
+const asksReader =
+  /(?:^|[.!?]\s+)(?:si )?(?:vrei|iti (?:doresti|place|trebuie)|te-ai|ti-ai|stiai|esti|cauti|ce mai astepti|n-ai|ai (?:incercat|obosit))\b[^.!?]*[?]/;
+/** „Ce e scarcitatea?” cere legea pe nume, nu un sfat. „Ce e mai bine, 99 sau 100?” cere un sfat. */
+const defines =
+  /^(?:ce (?:e|este|inseamna)|cine (?:e|este)|explica(?:[- ]?mi)?|defineste)\b(?! (?:mai |bine|rau|ok\b|de facut|in regula|daca|ca |cand|cum|de ce))(?:\s+\S+){1,4}$/;
+const opener =
+  "(?:cum|de (?:ce|cate|unde|cand)|din cate|cu (?:cat|ce|cine)|cat[aei]?|cati|cand|unde|ce|care|cui|cine|(?:la|in|dupa|pe) (?:ce|cat[aei]?|cati|care)|pot|am voie|e (?:voie|bine|ok|rau|normal|mai bun|mai bine|adevarata?|posibil|de vina|in regula|gresit|o problema|ciudat|bun|sigur|pe bune)|merita|merge (?:sa|un|o|daca|titlul|trucul)|are rost|trebuie|ajuta (?:daca|sa|la)|ajunge (?:sa|daca)|conteaza|functioneaza|inseamna|chiar|daca (?:pun|scriu|zic|spun|dau|fac|impart|tin|ii|le|il|se|imi)|mai (?:pot|merge|conteaza|dau|fac|apasa)|sa (?:pun|scriu|fac|dau|las|trimit|raspund|ofer|platesc|folosesc|cer|adaug|arat|spun|zic|sun|iau|ii|le|il|o|mi|imi|ridic|bag))";
+/** Pe telefon se uită semnul întrebării: „merită să plătesc un influencer”, „site-ul se încarcă greu. cât pierd din asta”. */
+const asksWithoutSign = new RegExp(
+  `(?:^|[.!?;:] +|\\n)(?:(?:si|dar|deci|ok|salut|buna|oare) )*${opener}\\b|, (?:si |dar )?${opener}\\b[^,.!]{0,50}$`,
+);
+/** Vorbește el, despre el: „pun insigne lângă butonul de plată”. O reclamă rar spune „eu”. În „clienții plătesc”, verbul e al
+    lor, nu al lui. */
+const saysI =
+  /(?:^|[ ,.;:„"(])(?:eu|mi|mi-[a-z]+|imi|ma|(?:n|i|l|le|v|m|mi)-am|am|meu|mea|mei|mele|vreau|pun|scriu|dau|trimit|fac|vand|cer|las|spun|zic|raspund|arat|apar|trec|tac|sun|bag|iau|inchei|inchid|incep|sting|compar|propun|merg|ascult|intreb|rad|stau|schimb|cred|stiu|aleg|adaug|ofer|verific|modific|par|(?<![a-z]{3,}(?:ii|le) )[a-z]{3,}(?:esc|ez))(?=$|[ ,.;:”"!)])/;
+/** Alte semne că e magazinul lui: „mail scurt sau lung”, „clientul zice că e scump”, „chiar ajută”. */
+const ofMyShop =
+  /\b(?:sau|ori|client(?:ul|a|ului|ei)|chiar (?:aduc|merg|ajut|function|conteaz|vind)[a-z]*)\b/;
+const priced = /\d ?(?:de )?(?:lei|ron|euro)\b/;
+/** Banii pe care i-a dat el, nu un preț de reclamă: „am dat 300 de lei pe reclamă”. */
+const spentMoney = /\bam (?:dat|cheltuit|bagat|platit|investit|pus)\b/;
+/** Ce pune între ghilimele nu se socotește: în „scriu „comandă acum””, cu cititorul vorbește reclama, nu el. */
+const unquoted = (folded: string) => folded.replace(/[„"«][^”"»]*[”"»]/g, " ");
+/** O reclamă care se deschide cu o întrebare: „Unde mergi în vacanță? Cabana noastră are 6 locuri. 300 de lei noaptea.” */
+export function opensAnAd(folded: string) {
+  const said = unquoted(folded);
+  const asksLast = /[?]\s*$/.test(folded) || !/[?.!:]\s+\S/.test(said);
+  if (asksLast || saysI.test(said) || /\b(?:sau|ori)\b/.test(said)) return false;
+  return (
+    priced.test(said) ||
+    /[?]\s+.*\b(?:nostru|noastra|nostri|noastre|la noi|comanda|vino)\b/.test(said)
+  );
+}
+/** „Clienții intră și nu cumpără nimic” e tot o întrebare, chiar dacă nu are semnul la sfârșit. */
+const complains = (folded: string) =>
+  /\b(?:client\w*|furnizor\w*|oamenii?|lumea|toti|abonatii|nimeni)\b/.test(folded) &&
+  /\b(?:nu|n-?au?|nimeni|nimic|niciun[a]?|nicio|zero|pleaca|uita|intarzie|scad|greu|degeaba|prea|in serios|alta firma)\b/.test(
+    folded,
+  );
+/** „Reclama a mers o săptămână și s-a oprit”: povestește ce s-a întâmplat cu reclama, cu testul, cu vânzările lui. */
+const tellsHowItWent =
+  /\b(?:reclam[ae]|testul|postarea|clipul|vanzarile|comenzile|site-?ul meu|magazinul meu)\b.{0,60}\b(?:a mers|merge|mergea|s-au? oprit|au? scazut|scad|a picat|e deja|nu mai)\b/;
+/** „Clienții noștri nu așteaptă mai mult de o zi” o spune o reclamă, nu cineva care cere un sfat. */
+const shopBoasts = /\b(?:nostru|noastra|nostri|noastre|(?:de )?la noi)\b/;
+/** Un mesaj scurt despre magazinul lui, fără semnul întrebării, fără preț și fără să-i vorbească cititorului. */
+function hintsAsk(folded: string) {
+  // În „clienții spun că e cel mai bun” vorbesc alții, nu el.
+  const said = unquoted(folded).replace(
+    /\b(clientii|clientele|oamenii|toti|multi) (?:spun|zic)\b/g,
+    "$1",
+  );
+  const listed =
+    /^(?:vand|de vanzare|inchiriez)\b/.test(said) &&
+    !/\b(?:nu|n-am|nimeni|nimic|vreau|as vrea|dar|cum|ce|cat)\b/.test(said);
+  const hasPrice = priced.test(said) && !/\b(?:sau|ori)\b/.test(said) && !spentMoney.test(said);
+  return (
+    folded.length <= 200 &&
+    !hasPrice &&
+    !listed &&
+    !callsReader(said) &&
+    !shopBoasts.test(said) &&
+    ([saysI, ofMyShop, tellsHowItWent].some((sign) => sign.test(said)) || complains(said))
+  );
+}
+/** „Mi-e frică de reacția clienților când le spun prețul” cere un sfat, ca o întrebare. */
+const fear = /\b(?:mi-?e|imi e|ma tem|mi-?ar fi) ?(?:frica|teama|rusine|jena)?\b/;
+const worries = (folded: string) =>
+  folded.length <= 160 && fear.test(folded) && seller.test(folded);
+/** Ce stă între ghilimele și e lung e textul lipit, nu întrebarea. */
+const withoutPasted = (folded: string) => folded.replace(/[„"«][^„”"»]{60,}[”"»]/g, " ");
+
+/** Legile ale căror întrebări-model seamănă cu ce a întrebat omul; fără semnul întrebării cerem o asemănare mai mare. */
+function byQuestion(folded: string, question: boolean) {
+  if (buyerAsks(folded) || defines.test(folded) || asksReader.test(folded)) return [];
+  if (question) return askedLaws(withoutPasted(folded));
+  // Cuvântul „frică” e al lui, nu al reclamei: fără el nu mai seamănă cu o întrebare despre reclame care sperie.
+  if (worries(folded)) return askedLaws(folded.replace(fear, " "));
+  return hintsAsk(folded) ? askedLaws(folded, 3, 0.15) : [];
+}
 
 /** Legile care răspund, cele mai potrivite întâi; niciuna, dacă omul nu întreabă despre vânzare. */
 export function adLaws(folded: string, question: boolean): string[] {
   if (judgeMine.test(folded)) return forJudging;
-  if (folded.length > 400) return [];
+  if (folded.length > 400 || aboutTheText.test(folded) || buyerSpeaks(folded)) return [];
   const first = brainMyth.test(folded) ? forMyth : [];
-  if (aboutLife(folded)) return first;
-  const sells = selling.test(folded);
-  // „Clienții intră și nu cumpără nimic” e tot o întrebare, chiar dacă nu are semnul la sfârșit.
-  const complains =
-    folded.length <= 160 &&
-    /(?:intra|vin|vizit|click|clic|se uita|like|vizualiz|aprecier).{0,60}\b(?:nu|zero|fara|nimeni)\b.{0,20}(?:cump|comand|comenz|vand|vanz)/.test(
-      folded,
-    );
+  const asks =
+    !opensAnAd(folded) && (question || (folded.length <= 200 && asksWithoutSign.test(folded)));
+  const asked = byQuestion(folded, asks);
+  // La școală se întreabă și „câte cuvinte să aibă eseul?”, iar cine cumpără zice și el „magazin” și „preț”.
+  if (aboutLife(folded) || ownLife(folded)) return [...new Set([...first, ...asked])];
+  const sells = selling.test(folded) && sellerAsks(folded);
   const rest =
-    question || complains
-      ? asks
+    asks || asked.length
+      ? byWords
           .filter((ask) => (sells || ask.oriunde) && ask.when.test(folded))
           .flatMap((ask) => ask.laws)
       : [];
-  return [...new Set([...first, ...rest])].slice(0, 3);
+  return [...new Set([...first, ...asked, ...rest])].slice(0, 3);
 }

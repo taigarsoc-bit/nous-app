@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { consult, readTurn, replyTo, scoreSpeech, splitJob, talk } from "./agent.ts";
+import { askedAbout } from "./data/intrebari.ts";
 
 const speech =
   "Ultima șansă. Experții spun că toți vecinii au semnat deja împotriva lor. Dacă nu ești cu noi, pierzi tot.";
@@ -24,17 +25,27 @@ describe("creierul", () => {
   });
 
   it("prinde furia publică și dincolo de prima fișă a lentilei", () => {
-    const reading = consult("", "Furia din titlu oprește degetul. Indignarea se împarte mai departe.");
+    const reading = consult(
+      "",
+      "Furia din titlu oprește degetul. Indignarea se împarte mai departe.",
+    );
     assert.equal(reading.kind, "answer");
     if (reading.kind !== "answer") return;
     const fear = reading.agents.find((agent) => agent.id === "frica");
     assert.equal(fear?.hit, true);
     assert.notEqual(fear?.entry?.id, "salienta");
-    assert.ok(reading.findings.some((item) => item.entry.id === "grandstanding" || item.entry.id === "negativitate"));
+    assert.ok(
+      reading.findings.some(
+        (item) => item.entry.id === "grandstanding" || item.entry.id === "negativitate",
+      ),
+    );
   });
 
   it("recunoaște un nume din atlas și spune mecanismul", () => {
-    const reading = consult("", "Goebbels repeta același dușman pe toate canalele, fără contra-voce.");
+    const reading = consult(
+      "",
+      "Goebbels repeta același dușman pe toate canalele, fără contra-voce.",
+    );
     assert.equal(reading.kind, "answer");
     if (reading.kind !== "answer") return;
     assert.ok(reading.findings.some((item) => item.entry.id === "goebbels"));
@@ -80,7 +91,10 @@ describe("creierul", () => {
   });
 
   it("piciorul în ușă vine cu Freedman, nu cu o poveste", () => {
-    const reading = consult("", "Semnează întâi petiția mică pentru șoferi. După aceea acceptă panoul mare în grădină.");
+    const reading = consult(
+      "",
+      "Semnează întâi petiția mică pentru șoferi. După aceea acceptă panoul mare în grădină.",
+    );
     assert.equal(reading.kind, "answer");
     if (reading.kind !== "answer") return;
     assert.ok(reading.findings.some((item) => item.entry.id === "usa-in-usa"));
@@ -91,7 +105,10 @@ describe("creierul", () => {
   });
 
   it("apelul la frică citează meta-analiza, nu un comutator", () => {
-    const reading = consult("", "Dacă nu acționezi, pericolul te ajunge. Ți-e frică și nu ai nicio cale.");
+    const reading = consult(
+      "",
+      "Dacă nu acționezi, pericolul te ajunge. Ți-e frică și nu ai nicio cale.",
+    );
     assert.equal(reading.kind, "answer");
     if (reading.kind !== "answer") return;
     const said = talk(reading.findings, "");
@@ -167,7 +184,8 @@ describe("creierul", () => {
     const named = readTurn("ce e efectul spectatorului");
     assert.match(named.reply, /Darley/);
     assert.match(named.reply, /85/);
-    const speech = "Ultima șansă. Experții spun că toți vecinii au semnat deja împotriva lor. Dacă nu ești cu noi, pierzi tot.";
+    const speech =
+      "Ultima șansă. Experții spun că toți vecinii au semnat deja împotriva lor. Dacă nu ești cu noi, pierzi tot.";
     const follow = readTurn("de ce", speech);
     assert.match(follow.reply, /Mecanism:/);
     assert.equal(follow.speech, speech);
@@ -522,7 +540,8 @@ describe("creierul", () => {
     const bothBrehm = readTurn("ce e brehm");
     assert.match(bothBrehm.reply, /Reactanța/);
     assert.match(bothBrehm.reply, /0,66|225/);
-    const threat = "Ultima șansă. Experții spun că toți vecinii au semnat deja împotriva lor. Dacă nu ești cu noi, pierzi tot. Distribuie acum, înainte să șteargă.";
+    const threat =
+      "Ultima șansă. Experții spun că toți vecinii au semnat deja împotriva lor. Dacă nu ești cu noi, pierzi tot. Distribuie acum, înainte să șteargă.";
     const graded = readTurn(`notează de la 1 la 10 pentru un video. ${threat}`);
     assert.doesNotMatch(graded.reply, /Te ține în clip/);
     assert.match(graded.reply, /nu îți dau înapoi frazele de presiune/);
@@ -863,6 +882,148 @@ describe("creierul", () => {
     if (reading.kind !== "answer") return;
     for (const item of reading.findings) {
       assert.ok(item.entry.protocols && item.entry.protocols.length > 0, item.entry.id);
+    }
+  });
+
+  it("un anunț scurt vorbește de un lucru, nu de oameni", () => {
+    for (const text of [
+      "Masă din stejar, 500 de lei",
+      "Telefon nou, 900 de lei",
+      "Vând masă din stejar masiv, 6 locuri, 500 de lei, ridicare din Cluj",
+      "Telefon nou, 900 de lei, garanție doi ani. Livrare în 24 de ore.",
+      "Pernă pentru somn, 60 de lei",
+      "Oglindă cu ramă aurie, 200 de lei",
+      "Filtru de cafea, 25 de lei",
+      "Cameră video Sony, 900 de lei",
+      "Apartament 2 camere, zona Tineretului, 95.000 de euro",
+      "Cremă de față cu vitamina C, 85 de lei",
+    ]) {
+      const { reply, findings } = readTurn(text);
+      assert.equal(findings.length, 0, text);
+      assert.match(reply, /^Am citit\. Nu văd o frază care să împingă/, text);
+    }
+    for (const text of ["Masă din stejar", "Telefon nou"])
+      assert.equal(readTurn(text).findings.length, 0, text);
+    // Graba se vede și într-un anunț, iar „telefon” și „masă” împreună chiar sunt legea despre telefonul la masă.
+    for (const [text, id] of [
+      ["Ultimele 3 bucăți! Masă din stejar, 500 de lei", "scarcitate"],
+      ["telefonul la masă", "phubbing"],
+    ] as const)
+      assert.ok(
+        readTurn(text).findings.some((item) => item.entry.id === id),
+        text,
+      );
+  });
+
+  it("o reclamă care se deschide cu o întrebare e citită ca reclamă, nu ca întrebare", () => {
+    for (const text of [
+      "Unde mergi în vacanță? Cabana noastră are 6 locuri și șemineu. 300 de lei noaptea.",
+      "Cât costă liniștea ta? Alarma noastră: 399 lei, montaj inclus.",
+      "Ce primești: rucsacul, husa de ploaie și garanție 2 ani. 149 lei.",
+      "Te-ai săturat de cafeaua rece? Cana termică o ține caldă 6 ore. 79 lei.",
+      "Știai că pielea se usucă iarna? Crema noastră o hrănește. 45 lei, comandă azi.",
+      "Cine nu vrea o casă curată? Aspiratorul robot, 1.100 de lei, ajunge în 2 zile.",
+    ]) {
+      const { reply, findings } = readTurn(text);
+      assert.equal(findings.length, 0, text);
+      assert.match(reply, /^Am citit\./, text);
+    }
+  });
+
+  it("un autor, o revistă sau un prenume care e și vorbă de toate zilele nu deschide o lege", () => {
+    for (const text of [
+      "am un business și nu merge, ce fac?",
+      "de ce devine tata așa nervos?",
+      "unde găsesc un atlas vechi?",
+      "am o cămară plină cu borcane",
+      "de ce nu mai merge mașina după service?",
+      "cum îmi educ copilul?",
+      "de ce nu mă mai sună Paul?",
+      "de ce minte David?",
+      "de ce s-a supărat Robert pe mine?",
+    ])
+      assert.equal(readTurn(text).findings.length, 0, text);
+    // Cercetătorii rămân de găsit după numele lor.
+    for (const [text, id] of [
+      ["ce zice Paul Slovic?", "heuristica-afect"],
+      ["ce e bounie?", "fara-bancnote"],
+      ["ce e fogg?", "modelul-fogg"],
+    ] as const)
+      assert.equal(readTurn(text).findings[0]?.entry.id, id, text);
+  });
+
+  it("o întrebare nu e o poruncă despre un text și nu primește o lege doar pentru un cuvânt comun", () => {
+    for (const text of [
+      "cum completez formularul de la primărie?",
+      "ce notă o să iau la bac?",
+      "e normal să vorbesc singur?",
+      "cât de scurt să fie biletul pentru bunica?",
+      "cum schimb becul din baie?",
+      "ce cadou mic îi iau învățătoarei?",
+      "cât durează până vine răspunsul de la angajator?",
+      "de câte ori repet lecția până o știu?",
+    ]) {
+      const { reply, findings } = readTurn(text);
+      assert.deepEqual(findings, [], text);
+      assert.match(reply, /^La asta nu am găsit un răspuns cu dovezi\./, text);
+    }
+    // Când chiar e vorba de un text, Nous îl cere sau îl citește.
+    assert.match(readTurn("cât de bun e textul meu?").reply, /^Lipește textul întreg/);
+    assert.doesNotMatch(readTurn("Notă 4,9 din 5!").reply, /Lipește textul/);
+  });
+
+  it("„ultima dată” și „a doua șansă” nu grăbesc pe nimeni, „ultima șansă” da", () => {
+    const rushes = (text: string) =>
+      readTurn(text).findings.some((item) => item.entry.id === "scarcitate");
+    for (const text of [
+      "i-am dat o a doua șansă",
+      "ultima dată când am râs nu mai știu",
+      "în ultimul timp nu mai am chef de nimic",
+      "Ce șanse am să intru la facultate?",
+    ])
+      assert.equal(rushes(text), false, text);
+    for (const text of ["Ultima șansă! Mai sunt 3 locuri.", "Ultimele bucăți, 40 de lei."])
+      assert.equal(rushes(text), true, text);
+  });
+
+  it("arată și fraza din lege care răspunde chiar la ce a întrebat omul", () => {
+    for (const [ask, answer] of [
+      ["ce culoare să aibă butonul de cumpărare?", /culorile, butoanele .* n-au mișcat încasările/],
+      ["E ciudat dacă în reclamă scriu orașul și vârsta omului?", /clicurile au scăzut când/],
+    ] as const)
+      assert.match(readTurn(ask).reply, answer, ask);
+    assert.doesNotMatch(readTurn("cum fac site-ul mai frumos?").reply, /n-au mișcat încasările/);
+  });
+
+  it("„explică mai simplu” e despre textul dinainte, nu despre titlurile simple", () => {
+    const before =
+      "Ultima șansă! Toți vecinii tăi au semnat deja. Dacă nu semnezi azi, pierzi totul.";
+    const laws = (text: string, previous = "") =>
+      readTurn(text, previous).findings.map((item) => item.entry.id);
+    for (const text of ["explică mai simplu", "explică-mi mai simplu, te rog", "explică-mi"]) {
+      assert.deepEqual(laws(text, before), laws("de ce?", before), text);
+      assert.deepEqual(laws(text), [], text);
+    }
+    assert.equal(laws("explică-mi ancorarea")[0], "ancorare");
+  });
+
+  it("un cuvânt din titlul unei legi pentru vânzători n-o deschide la o temă de școală", () => {
+    assert.deepEqual(readTurn("cum scriu o recenzie la o carte pentru școală?").findings, []);
+    assert.ok(readTurn("vreau să știu despre recenzii").findings.length > 0);
+  });
+
+  it("un răspuns nu se oprește la mijlocul unui citat, nici la „art.”", () => {
+    const count = (text: string, sign: string) => text.split(sign).length - 1;
+    for (const [law, asks] of Object.entries(askedAbout)) {
+      const ask = asks.trim().split("\n")[0]!;
+      const { reply } = readTurn(ask);
+      for (const line of reply.split("\n")) {
+        assert.doesNotMatch(line, /\b(?:art|alin|lit|pct|nr)\.$/, law);
+        // „Uită-te întâi la ton.” singur nu ajută pe nimeni: sfatul merge până la exemplu.
+        if (line.startsWith("Cum o folosești: ")) assert.ok(line.length > 80, `${law}: ${line}`);
+        if (!line.endsWith("…"))
+          assert.equal(count(line, "„"), count(line, "”"), `${law}: ${line}`);
+      }
     }
   });
 });

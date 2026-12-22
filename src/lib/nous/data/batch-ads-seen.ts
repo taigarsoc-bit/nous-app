@@ -175,7 +175,7 @@ export const batchAdsSeen: Entry[] = [
     design:
       "Fă o poză ca din ochii celui care folosește produsul: se vede mâna, iar mâna îl atinge. Păstrează fața când produsul stă chiar pe ea, ca ochelarii sau cremele, ori când vrei aprecieri, știind că ele nu sunt vânzări. Ca să știi cum e la tine, pune ambele poze în aceleași zile și numără întrebările de preț și comenzile, nu aprecierile.",
     refuse:
-      "Nu da un actor, un angajat sau un om făcut cu AI drept client. E interzis să te prezinți fals drept cumpărător și să pui recomandări false: Legea 363/2007, anexa 1, practici înșelătoare, punctele 22 și 27.",
+      "Nu da un actor, un angajat sau un om făcut cu AI drept client. Firma n-are voie să se dea drept client (punctul 22) și nici să pună ori să comande recomandări false, ca venite de la clienți (punctul 27): Legea 363/2007, anexa 1, practici înșelătoare.",
     limits:
       "Comparația cu fața vine de la o singură echipă și de pe poze, nu de pe clipuri. Postările erau ale unor oameni obișnuiți, nu ale magazinelor, și n-au fost trase la sorți, deci acolo e o legătură, nu o cauză. În test, fața n-a crescut dorința de a aprecia poza, iar câștigul mâinii e de vreo jumătate de punct din șapte. S-au încercat mâncarea, băutura și electronicele; la frumusețe, spun autorii, fața poate fi necesară ca să se vadă folosul. O idee vecină, că ajută și produsul întors spre mâna cu care îl iei, n-a mai ieșit la 823 de oameni din Japonia (Motoki și Iseki, 2022).",
     tags: ["selfie", "hartmann", "luangrath", "bharadwaj"],
@@ -224,7 +224,7 @@ export const batchAdsSeen: Entry[] = [
     design:
       "Pune emoția în clipa în care produsul schimbă ceva: o ușurare, o mirare, o grijă care trece. Atunci produsul să fie în cadru. În studiu, filmul cu străzi pline de spumă a mers pentru un săpun. Filmul cu oameni aruncați de un tobogan uriaș într-un lac n-a mers pentru săpun, dar a mers pentru costume de baie. Arată produsul înainte de clipa frumoasă, nu doar la final.",
     refuse:
-      "Nu umfla un pericol ca să miști omul. Legea 363/2007 interzice să spui neadevăruri despre cât riscă el sau familia lui dacă nu cumpără: anexa 1, practici înșelătoare, punctul 12. Legea 148/2000, art. 6, interzice reclama care exploatează frica (am citit o copie neoficială, din 2008).",
+      "Nu umfla un pericol ca să miști omul. Legea 363/2007 interzice să spui neadevăruri despre pericolul pentru siguranța lui sau a familiei lui dacă nu cumpără: anexa 1, practici înșelătoare, punctul 12. Legea 148/2000, art. 6, interzice reclama care exploatează frica (am citit o copie neoficială, din 2008).",
     limits:
       "E o singură echipă, cu studenți din SUA, Turcia și Olanda, mărci inventate și intenții, nu cumpărături. O echipă din Belgia (Geuens și colab., 2010, vreo 390 de oameni) a găsit ceva mai blând: la produse luate fără multă gândire a ajutat și o emoție fără legătură, la cele alese cu grijă aproape deloc, și n-a stricat nicăieri. Vânzările de pe TikTok sunt din China și au crescut mai ales la produse ieftine, luate din impuls. N-am găsit un test făcut de un magazin mic.",
     tags: ["emotie", "akpinar", "berger", "teixeira"],

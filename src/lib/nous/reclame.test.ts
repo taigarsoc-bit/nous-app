@@ -92,8 +92,8 @@ describe("întrebările despre reclame", () => {
     for (const text of [
       "câți bani să bag în reclame pe Facebook?",
       "ce să fac să revină clienții?",
-      "ce titlu pun la reclamă?",
-      "cum scriu un mail către clienți?",
+      "cum găsesc clienți noi?",
+      "ce firmă de curierat aleg pentru comenzi?",
       "ce ofertă să fac de Black Friday?",
     ]) {
       const turn = readTurn(text);
@@ -164,16 +164,30 @@ describe("întrebările despre reclame", () => {
       "pot să scriu „reducere” dacă am mărit prețul înainte?": /^Nu\. Reducerea/,
       "pot să îmi scriu singur câteva recenzii la început?": /^Nu\. O recenzie/,
       "ce preț să pun la o cană handmade?": /^Cât să ceri nu spune nicio lege\./,
+      "am voie să sun clienții cu oferte?": /^Numai pe cine ți-a dat dinainte acordul/,
+      "mi se propune un loc într-un clasament, fără să scrie că e plătit. Accept?":
+        /^Nu\. Ce e plătit/,
+      "trebuie să scriu că postarea e plătită?": /^Da\. Ce e plătit/,
+      "pot să zic „ultimele bucăți” dacă mai am multe?": /^Nu\. „Ultimele bucăți”/,
     };
     for (const [text, start] of Object.entries(starts))
       assert.match(readTurn(text).reply, start, text);
     assert.doesNotMatch(readTurn("e bine să pun prețul vechi tăiat?").reply, /^Nu\./);
+    // Să suni ca să mulțumești nu e o ofertă, iar despre cât să ceri când se negociază legile chiar spun ceva.
+    assert.doesNotMatch(readTurn("să-mi sun clienții ca să le mulțumesc?").reply, /acordul/);
+    assert.doesNotMatch(
+      readTurn("ce preț să cer când știu că omul negociază?").reply,
+      /nicio lege\./,
+    );
   });
 
   it("deschid legea potrivită și la alte întrebări de magazin", () => {
     const asked: Record<string, string> = {
       "cât să coste livrarea?": "cost-ascuns",
-      "cum răspund unui client nervos?": "concret",
+      // Întâi legea despre plângeri, venită între timp, apoi cea despre cuvinte concrete.
+      "cum răspund unui client nervos?": "plangere-ascultata",
+      "ce titlu pun la reclamă?": "titlu-simplu",
+      "cum scriu un mail către clienți?": "taie-randuri",
       "cum răspund la o recenzie de o stea?": "recenzia-rea",
       "clientul mi-a lăsat o recenzie rea, ce îi răspund?": "recenzia-rea",
       "transport gratuit de la 200 de lei, e bine?": "zero-lei",
@@ -202,7 +216,9 @@ describe("întrebările despre reclame", () => {
       "cât de mare să fie reducerea ca să meargă?": "pret-taiat,cel-mult-cateva-reduceri",
       "ce fac dacă nu am nicio recenzie?": "primele-recenzii,nota-si-numarul",
       "pot să îmi scriu singur câteva recenzii la început?": "primele-recenzii,nota-si-numarul",
-      "ce culoare să aibă butonul de cumpărare?": "marime-si-centru,cere-pasul",
+      // Prima e venită între timp: a măsurat chiar culoarea butonului.
+      "ce culoare să aibă butonul de cumpărare?":
+        "cincizeci-de-milisecunde,marime-si-centru,cere-pasul",
       "am 3.000 de like-uri la reclamă și zero comenzi, e bună?":
         "vizualizari-nu-vanzari,cere-pasul",
       "cum fac o reclamă care vinde?": "o-privire,emotie-din-produs,mai-multe-dovezi",
@@ -259,6 +275,40 @@ describe("întrebările despre reclame", () => {
         entryById.get(id)?.limits.includes(start),
         `limita legii ${id} s-a schimbat: alege altă propoziție în clearLimit`,
       );
+  });
+
+  it("o reclamă la persoana întâi sau despre clienți se citește ca o reclamă", () => {
+    for (const text of [
+      "Vând miere de la stupina mea. Borcanul de un kilogram e 40 de lei.",
+      "Fac torturi la comandă în Iași. Sună-mă cu trei zile înainte.",
+      "Caut familii care vor legume fără chimicale. Le aduc acasă, sâmbăta, 100 de lei coșul.",
+      "Clienții noștri nu așteaptă niciodată mai mult de o zi.",
+      "Vând bicicletă aproape nouă. Prețul în privat.",
+      "Clienții spun că e cel mai bun.",
+      "Cât plătești pe lună la curent? Cu panourile noastre, clienții plătesc în medie cu 40% mai puțin. Măsurat pe 120 de case.",
+    ])
+      assert.doesNotMatch(readTurn(text).reply, /Cum o folosești:/, text);
+  });
+
+  it("dar cine vinde și se plânge primește legea, nu e citit ca un anunț", () => {
+    for (const [text, id] of [
+      ["clienții zic că e prea scump", "scump-si-bun"],
+      ["vând lumânări și nu mai revine nimeni la coș", "cost-ascuns"],
+    ] as const)
+      assert.ok(opened(text).includes(id), `${text} [${opened(text)}]`);
+  });
+
+  it("cine se plânge de reclame, de un vânzător sau de o comandă nu vinde nimic", () => {
+    for (const text of [
+      "m-am săturat de reclame la televizor",
+      "nu mai vreau să primesc reclame",
+      "m-a reclamat vecina la poliție",
+      "copiii mei vor să fie influenceri",
+    ]) {
+      const { reply, findings } = readTurn(text);
+      assert.deepEqual(findings, [], text);
+      assert.match(reply, /^Te ascult\./, text);
+    }
   });
 
   it("un mesaj despre viața cuiva primește un om de ascultat, nu sfaturi de vânzare", () => {

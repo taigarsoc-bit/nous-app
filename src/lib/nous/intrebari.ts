@@ -1,0 +1,455 @@
+// De la o întrebare, cu vorbele omului, la legile care îi răspund.
+//
+// Un singur loc pentru aplicație, pentru `npm run cauta` și pentru chatul din pagină, ca aceeași întrebare să ducă peste tot
+// la aceleași legi. De aceea fișierul n-are tipuri scrise și se poate încărca oriunde, ca pericol.ts; în pagină intră după
+// data/intrebari.ts, de unde ia întrebările-model.
+//
+// Nu caută o frază anume. Desface întrebarea în idei („opresc” și „închid” sunt aceeași idee) și în bucăți de câte patru
+// litere, apoi vede cu întrebările cărei legi seamănă mai mult. Bucățile iartă greșelile de tastare și formele cuvântului,
+// ideile iartă cuvintele schimbate. Ce apare la multe legi („cum fac”) cântărește puțin.
+//
+// Apoi se uită cine vorbește. Cele mai multe legi de aici sunt sfaturi pentru cine vinde, iar cineva care vorbește despre
+// viața lui sau care cumpără nu are nevoie de ele, chiar dacă spune și el „card”, „comandă” sau „programare”.
+import { askedAbout, askedInLife } from "@/lib/nous/data/intrebari";
+
+/** Un început de cuvânt din tabelele de mai jos: o liniuță de jos ține loc de spațiu, iar semnul ! nu face parte din el. */
+const qStart = (word = "") => ` ${word.replace("!", "").replace(/_/g, " ")}`;
+
+/**
+ * Vorbe care aici înseamnă același lucru; fiecare rând e o idee. Sunt începuturi de cuvinte, fără diacritice: „reclam”
+ * prinde și „reclamelor”. Semnul ! spune că vorba e de meserie: fără niciuna dintre ele, restul întrebării trebuie să arate
+ * limpede că vorbește un vânzător. Se pot adăuga oricând altele.
+ */
+const Q_IDEAS = `
+reclam! anunt! campani! advert! banner! ads_! promoveaz!
+test! experiment! varianta_a_! varianta_b_! ab_! compar concur_ concureze probez! probat probate varianta_cu! varianta_de! versiunea!
+castigat castigator! castiga_ invins batut in_fata conduce mai_bun mai_bine reusit
+noroc intampl coincident baft sansa
+sigur incred cred_ creada real_ adevarat dovedit baza_ bazez conteaza
+repet refac din_nou inca_o_data a_doua_oara al_doilea
+opresc opri inchid inchei termin sting renunt pastrez pauza_la
+zilnic fiecare_zi fiecare_seara de_des dese_ saptaman
+cat_timp cate_zile cat_las cat_astept dureaza tina_ tine_ pana_cand cate_ore astept
+cand_ ora_ ore_ dimineata seara weekend luni_ marti miercuri joi_ vineri sambata duminica devreme tarziu ziua
+repede rapid imediat pe_loc secunde minute urgent viteza curand
+incarc lent_ incet greoi se_misca se_deschid incetin
+clic! click! clik! ctr! apas
+buton! butoan!
+cumpar cumpere! nu_cumpara! cumpara_nimeni! cumpara_lumea! cumpara_oamenii! n_a_luat_nimic! n_au_luat_nimic! nu_ia_nimic! cumper comand! comenz! vand! vandut! vinde_! vinzi! vindem! vanz! incasar!
+nimeni nimic zero_ niciun nicio_
+esec esuat n_a_mers nu_a_mers mizat pariat degeaba n_a_vandut nu_a_vandut n_au_vandut
+client! cumparator! oameni lume abonat! omul omului!
+facebook meta_ instagram tiktok platform
+google! adwords! cautari! cautarile! rezultatele rezultatele_plat! cautar caut_ cauta_ seo_!
+titl! headline! hook!
+mail! newsletter! niusleter! buletin
+sms! whatsapp! mesajel! mesajul_de mesaj notificar! chat_pe! chat mesaj_automat! raspuns_automat!
+raspund raspuns raspunzi
+sun_ sunat apel telefonic la_telefon suna_un il_suna cand_ii_sun_! cand_sun_! unui_apel! apelului! mi_au_inchis!
+nume_ numele prenume brand! marca_! marcii!
+pret_! pretul! preturi! pretur! tarif! cost_ costa costul costuri spus_cat_costa! zis_cat_costa! spun_cat_costa! suma_! lei_! leu_! euro! bani spus_cat_face! zis_cat_face! rata_e! zic_cat_costa! dati_pe_facebook! dau_bani_pe!
+scump mare_ mai_mare mai_scump! prea_scump! scumpesc! premium!
+ieftin mic_ mai_mic redus prea_ieftin!
+reducer! discount! promoti! ieftinir!
+oferta! oferte!
+procent! %
+cod_de! codul! coduri! cupon! voucher!
+cosul_! cosuri_aband! cos_! abandon finalizat terminat
+pachet! variant variante_de! varianta_b_! varianta_a_! set_ setul! setului! seturi! abonament! optiun
+mijloc mediu_ medie_ jumatat centru trei_preturi!
+separat inclus includ impreuna total bucati! componente defalc! desfac cu_tot intr_un_singur
+negoci! tocm! targui! contraofert! las_din de_unde_lasa!
+folosit uzat rulat! second! mana_a_doua! olx! telefon_folosit! laptop_folosit! masina_folosit!
+calitat para_ pare_ valoros valoare lux_ bogat prost slab
+card_! cardul! cardur! pos_! cash! numerar! contactless! terminal_de_plata! aparat_de_card!
+cadou breloc! surpriz bonus! adaos felicitar carte_postala bilet_scris punga stick maruntis lucruri_mici magnet sticker abtibild
+proba_gratuita! perioada_de_proba! proba_ trial! incerce abonament sa_plateasca! cursul_meu! cursului_meu!
+gratis gratuit moca_ luna_gratuita! gratis_la! zile_gratis! saptamani_gratis!
+site! pagina_! pagini! paginii! pagina magazin! landing! taraba!
+frumo aratos urat arata_mai arata_bine design! aspect modern tema_ invechit innoi vechi_
+culoar culori verde rosu
+incredere par_de_incredere! serios teapa tepar! escroc! se_tem
+insign! sigil! sigla! sigle! logo! badge! certificat
+sponsoriz! publicitate! platit promovat! eticheta
+primul prima_ locul pozitia sus_ topul top_ in_top! clasament! a_doua_in a_treia al_treilea in_lista
+concuren! alta_firma! altcineva alt_magazin!
+vizit intrat au_fost_pe uitat retarget! remarket! vazut readuc rasfoit iesit ii_arat! le_arat! le_mai_arat!
+gandest gandesc gandit
+varst oras personaliz urmarit stie_ stiu_ca datele targetat! tintit!
+dezabon! pleaca plecat
+programari! programare! rezervar! au_ora! ora_la_mine!
+reamint! amintesc reminder! uita_
+rezervat! deoparte! pastrat oprit_ marimea! asteapta oprit_pentru! un_loc_la!
+lung scurt randuri! mesaj_lung! mesaj_scurt! mesajele_lungi! detalii propozit
+cuvint cuvant
+chestionar! sondaj! formular!
+tehnic! termenii! termeni_te! specificat! jargon! complicat inteles specialitate! inteleg
+simpl clar usor
+exclam!
+automat robot robot_care! chatbot!
+eu_ mine_ meu_ singur verific_
+noi_ echipa echipa_noastra! ne_ocupam! firma! firme! afacere! plural! rezolvam! verificam!
+tu_ tutui te_ tutuiesc!
+dumneavoastra dvs va_ politicos adresez alegeti comandati! cumparati! sunati incercati profitati!
+prescurt! abrevi! mrc! ms_ nmk pt_ cf_
+glum umor! ironi! sarcas amuzant haios hater! misto_ banc_ bancuri
+supar furios nervos enerv nemultumit plang urla tipa injur reclamati! impac foc_si_para om_nemultumit! oameni_nemultumiti!
+recenz! review! stele! o_stea! #_stea_! nota_ parere_ pareri_
+multum mersi bilet
+pofta! gust mancare prajitur miros delicios! gura_apa! textura! crema foame
+influencer! creator vedet
+emoji! emoticon! hashtag! inimioare
+intreb
+comentar! comente!
+postar! postez! de_postat!
+folosesc foloseste folosit_co folosit_re
+schimb modific refac inlocui
+cresc crescut creste scad scazut dublat mai_mult mai_putin
+luna_trecuta ieri_ azi_ de_cand dinainte
+mister curio suspans! clickbait! nespus secret ceata
+care_ aleg
+cate_ cati_
+cer_ cerem rog_ sa_rog! rog_pe_cineva! rugaminte! favoare! colabor! ajutor
+fata_in_fata personal in_persoana
+necunoscut! cate_persoane! pana_accept!
+teama frica rusine jena_
+defect! problem ascund lovita stricat minus
+furnizor! vanzator!
+ascult vorb discut discuti conversat
+liber liber_sa! obligati! obligat_sa_cumper! poate_refuza! refuz decid presiune sa_cumperi!
+motiv un_motiv_cand! explic explic_omului! explic_oamenilor! pentru_ca spui_pentru_ca! avans! banii_inainte! cer_bani! bani_inainte!
+zamb serioas de_profil!
+scenari! script! foaie! citesc pe_de_rost!
+tac_ taci_ tacere liniste pauza
+oricum fara_reclam veneau
+poza poze imagin foto selfie poza_produs! in_poza! pe_poza! pe_imagine! pe_o_poza!
+scrisul litere marime_ cat_de_mare marime_de_text!
+descri!
+argument dovez conving creada
+vizualiz! like_! like_uri! aprecier! distribui viral! urmaritor! urmaritori!
+satur obosit aceeasi_reclam de_cate_ori de_prea_multe
+taiat pret_vechi pretul_vechi
+ceas cronometr! numaratoare! expira termen_limita doar_azi scriu_doar_azi! ultima_zi prelung
+stoc! bucati ultimele limitat
+retur_! returul! banii_inapoi!
+livrar! transport! curier! montaj! manoper! colet!
+emoti sentiment
+sexy sexi dezbrac
+creier amigdal neuromarket! inconstient
+cele_mai_vandut! cele_mai_cumpar! cel_mai_cumpar! cumparat_altii!
+idee idei produs! clip_! clipul! clipuri! video! filmez_! filmulet!
+film_ filmul_ filmului_ documentar! episod! miniatur! subtitr! povestitor! naratiun! youtube shorts! reels! montez_!
+cafea_pe_zi! pe_zi_sau! pe_luna_sau! regula_lui! +! g_m_! in_cutie! la_set! gura_apa! inchid_oamenii! sunt_oamenii_pe!`
+  .trim()
+  .split("\n")
+  .map((row) => row.split(" ").map((word) => ({ start: qStart(word), trade: word.endsWith("!") })));
+const Q_WORDS = Q_IDEAS.flat();
+
+/**
+ * Cine vorbește: cineva care vinde sau cineva despre viața lui? „Card”, „programare” și „ofertă” spun amândoi, dar restul
+ * cuvintelor îi deosebesc: „clienții”, „pun”, „scriu” la unul, „mama”, „nu mai pot”, „am primit” la celălalt. Numărul de la
+ * începutul rândului spune cât trage un cuvânt: cu plus înspre vânzare, cu minus înspre viața lui.
+ *
+ * Cât trage un cuvânt s-a socotit din întrebări ca cele model și din vreo 4.000 de întrebări puse de oameni pe un site
+ * românesc de întrebări și răspunsuri; acelea sunt ale lor și nu stau în repo. Vorbele de meserie prea rare ca să fie
+ * socotite („deviz”, „clasament”, „miniatură”) au primit de mână între 4 și 6. Când cineva vorbește despre viața lui și
+ * primește un sfat de vânzare, întâi scrii întrebarea la askedInLife; aici umbli doar dacă se repetă.
+ */
+const Q_SIDES = `
+15 client
+12 reclam ofert titl
+11 furniz
+10 vanz vand_ pretul arat_ recenz gratis_
+9 comenz scriu_ pret_ omul_ omului_ clic o_stea_ #_stea_
+8 newsletter test_ zic_ firma_ varianta postar google_ negoc pagin influenc cosul suma_ comenzi_
+7 vandut lumea_ oameni ca_sa_ sa_zic firmei_ reducer produs postez_ pun_ buton ##% mail comentar in_poza_ livr verific
+7 ofer_ clip_ clipul clipuri vizualiz viral hook contraofert dau_un_
+6 magazin variante pachet castig plata_ mai_mult_ bine_ cuvint gratuit ads_ cand_am_ bag_ explic raspund_ colabor
+6 propun_ pe_site_ n_a_ inchid_ formular hashtag proba_ influencerul favoare magazinul_ clasament
+6 campani advert banner ctr adwords seo_ headline incasar cautari tarif discount promoti cupon seturi defalc deviz targui
+6 rulat numerar breloc landing taraba sigla sigle publicitate remarket retarget targetat tintit programari termenii jargon
+6 exclam chatbot plural tutuiesc profitati mrc hater suspans obligati cronometr numaratoare montaj manoper neuromarket
+5 prea_scump prea_ieftin mai_scump ##_sau_## ###_sau_### ####_sau_####
+5 vinde nimeni_ sms_ cer_ mesaj trimit_ una_ aflu_ unul_ site_ul_meu tin_ para_ cumpere_ insign brand concuren echip
+5 gluma_ descriu second folosit_ pozele_ in_colet
+4 un_client_ preturi testul_ la_test_ zice_ spun_ produsul_ merge_ pachetul cos_ deschi termin el_ iau_ pot_sa_
+4 nu_cumpar contea la_inceput_ care_imi_ ieftin cu_cardul cat_de_ trei_ e_prea_ descri pleac anunt rezult
+4 pierd_ pe_zi_ zi_ function text_ textul_ mic_ abonat setul_ cumpara_ comanda_ lent_ marca_ reamint randuri ironi tac_
+4 la_telefon libe le_ testat_ premium_ abonamente_ video_ filmez_ documentar episod miniatur subtitr naratiun scenari
+4 tiktok_ youtube reels shorts
+3 o_reclam incep fac_ scump cu_# saptaman nicio_ doua_ primul_ sun_ cu_un_ mijloc ora_ zic_ca difer emoji reducere_
+3 facebook_ set_ sponsor rezervat_ intrebari_ simplu pe_poza_ in_cos_ la_curs_
+-3 sa_cumpar oras persoan mei_ dat_ m_a_ daca_am azi_ gasesc parint fata_ atunci cred_ca cum_sa sa_o_ aici_ niste_
+-3 doresc viata_ plec_ faci_ buletin pot_ tata_ am_o_ poti_ barbat medic primar sefului carte_ haine_ dorm_ restaurant
+-3 ii_trimit copiilor tinder_ ii_raspund_
+-4 am_cumparat place_ am_un_ nevoie numai_ munca fata_mea copil observ sotul fostul luat_ la_scoala am_vazut unii_
+-4 invat sa_imi nu_mai_ cum_pot relati mananc as_ ar_ dar_ interviu chirie baiat eseu lucrarea recoman
+-5 scriu_un_ plang nu_stiu nu_pot_ e_frica ani_ am_luat profes mama_ iar_ simt_ nunta facult cont_ poate_ bunic ii_zic
+-5 ii_scriu reclame_la
+-6 cum_scriu_ am_primit m_am_ mereu_ scoal cv_ casa_ salari datori m_au_ licenta
+-7 vecin
+-12 arat_bine arat_mai_bine arat_prost arat_rau arat_obosit`
+  .trim()
+  .split("\n")
+  .map((row) => {
+    const [pull = "", ...words] = row.split(" ");
+    return { pull: Number(pull), starts: words.map(qStart) };
+  });
+
+/** Textul fără litere mari, diacritice și semne. Un număr devine „##”: contează că e unul, nu cât e. */
+export const qRead = (text = "") =>
+  ` ${text
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .replace(/(\d)[.,](?=\d{3}\b)/g, "$1")
+    .replace(/\be[ -]?mail/g, "mail")
+    .replace(/\btransport[a-z]* narativ[a-z]*/g, "poveste") // despre povești, nu despre curier
+    .replace(/\ba ?\/ ?b\b/g, "ab")
+    .replace(/[„"«] ?!+ ?[”"»]/g, " exclamare ")
+    .replace(/[^a-z0-9%+]+/g, " ")
+    .trim()
+    .replace(/\d+/g, (number) => "#".repeat(Math.min(number.length, 4)))} `;
+
+/** Spre vorbele astea se repară o greșeală de tastare: cele de meserie, destul de lungi ca să nu fie confundate. */
+const Q_STEMS = Q_WORDS.filter(({ start, trade }) => trade && /^ [a-z]{6,}$/.test(start))
+  .map(({ start }) => start.trim())
+  .sort((a, b) => b.length - a.length);
+/** Cuvinte obișnuite, la o literă de una dintre ele: rămân ce sunt. „Șeful” nu e „setul”, „preotul” nu e „prețul”, iar
+    „mărirea” de salariu nu e „mărimea”. Au fost căutate printre cele 50.000 de cuvinte mai dese din subtitrări de filme. */
+const Q_ORDINARY = new RegExp(
+  `^(?:${`
+  afacer apreci(?!e[ri]) autor avers avertiz advers batoa butoa(?!ne) bucat[ae]$ bucatele$ bucatar cadrul caldur cantar carier
+  carour carbur carul$ cautat cautai catar certific chestiona chip cip clint clipe comanch comand[eo]r$ comanz comenta(?!r)
+  comet compani concure[az] conuri coruri cosuri cuier decrip delicioas departe deschi descif descui desigur despart desprin
+  detect documenta(?!r) experien formul furnizar incas indign insin librar livra(?!r) magazi[ae]$ maici marchi marci marii$ marir montag
+  montan montat monta$ montam$ montau montal notificat numarar obligat ofer osului paga parchet perturb poetul portar posta(?!r)
+  postat postas postei$ poster postur povestil presul$ pretoria pretui pretut preot premiu probe produc profitat$ profitabil programat promit promova
+  promove promovez promovi propu proteze? prototip raiduri recens recent reduce$ reduce[am] reduci$ reduceti$ reglam retrag
+  rezerv rezolv(?!am) satului scanar scriit scriet secund securi sefului sexului setar sonda$ sotului specific[ai]$ specializ
+  sponsori[i]?$ stript subtir suspens sutur taran tarat targul targuri termeni$ tint(?:i$|in|uit) tarabo variat vanator verific(?!am)
+  versiune$ vindec vinde[at] vindeti`
+    .trim()
+    .split(/\s+/)
+    .join("|")})`,
+);
+/** O literă lipsă, în plus, schimbată sau două inversate. */
+function qOneSlip(typed = "", word = "") {
+  let same = 0;
+  while (same < typed.length && typed[same] === word[same]) same += 1;
+  const [a, b] = [typed.slice(same), word.slice(same)];
+  return (
+    a.slice(1) === b.slice(1) ||
+    a.slice(1) === b ||
+    a === b.slice(1) ||
+    (a[0] === b[1] && a[1] === b[0] && a.slice(2) === b.slice(2))
+  );
+}
+function qFixWord(word = "") {
+  const known = Q_ORDINARY.test(word) || Q_WORDS.some(({ start }) => ` ${word} `.startsWith(start));
+  if (known || !/^[a-z]{5,}$/.test(word)) return word;
+  for (const stem of Q_STEMS) {
+    if (stem[0] !== word[0]) continue;
+    const end = [0, -1, 1]
+      .map((more) => stem.length + more)
+      .find((n) => n <= word.length && word.length - n < 6 && qOneSlip(word.slice(0, n), stem));
+    if (end) return stem + word.slice(end);
+  }
+  return word;
+}
+const qFixed = (said = "") => ` ${said.trim().split(" ").map(qFixWord).join(" ")} `;
+
+/** Din ce e făcută o întrebare: ideile, câte două idei care apar împreună și bucățile de patru litere. */
+function qParts(said = "") {
+  const parts = new Map();
+  const ideas = Q_IDEAS.flatMap((words, i) =>
+    words.some(({ start }) => said.includes(start)) ? [i] : [],
+  );
+  ideas.forEach((idea, i) => {
+    parts.set(`${idea}`, 2);
+    for (const other of ideas.slice(i + 1)) parts.set(`${idea}+${other}`, 1.5);
+  });
+  for (let i = 0; i + 4 <= said.length; i += 1) parts.set(said.slice(i, i + 4), 1);
+  return parts;
+}
+
+const qSize = (worths = [0]) =>
+  Math.sqrt(worths.reduce((sum, worth) => sum + worth * worth, 0)) || 1;
+
+/** Întrebările despre viața cuiva stau la învățat lângă legi, sub cheia asta. */
+const Q_HOME = "acasă";
+
+/** Învață întrebările-model și întoarce cât seamănă o întrebare cu ale fiecărei legi: 0 deloc, 1 la fel. */
+export function qLearn(models = askedAbout, home = askedInLife) {
+  const asked = Object.entries({ ...models, [Q_HOME]: home }).flatMap(([law, lines]) =>
+    lines
+      .trim()
+      .split(/\s*\n\s*/)
+      .map((line) => ({ law, said: qRead(line), parts: qParts(qRead(line)) })),
+  );
+  // Întrebările fără lege și cele despre viața cuiva n-au nimic în comun între ele, deci fiecare rămâne singură.
+  const alone = (law = "") => !law || law === Q_HOME;
+  const shop = asked.filter(({ law }) => law !== Q_HOME);
+  const seen = new Map();
+  for (const { parts } of shop)
+    for (const part of parts.keys()) seen.set(part, (seen.get(part) ?? 0) + 1);
+  // Ce apare rar spune mult; ce apare peste tot, puțin. O întrebare lungă nu cântărește mai mult decât una scurtă.
+  const weigh = (parts = new Map()) => {
+    const heavy = [...parts].map(([part, worth]) => ({
+      part,
+      worth: worth * Math.log((1 + shop.length) / (1 + (seen.get(part) ?? 0))),
+    }));
+    const size = qSize(heavy.map(({ worth }) => worth));
+    return heavy.map(({ part, worth }) => ({ part, worth: worth / size }));
+  };
+  // Portretul unei legi e media întrebărilor ei.
+  const portraits = new Map();
+  for (const { law, said, parts } of asked) {
+    const name = alone(law) ? said : law;
+    const { portrait } = portraits.get(name) ?? { portrait: new Map() };
+    for (const { part, worth } of weigh(parts))
+      portrait.set(part, (portrait.get(part) ?? 0) + worth);
+    portraits.set(name, { law, portrait });
+  }
+  for (const { portrait } of portraits.values()) {
+    const size = qSize([...portrait.values()]);
+    for (const [part, worth] of portrait) portrait.set(part, worth / size);
+  }
+  const same = new Map(asked.map(({ law, said }) => [said, law]));
+  return (said = "") => {
+    const parts = weigh(qParts(said));
+    return [...portraits.values()]
+      .map(({ law, portrait }) => ({
+        law,
+        close:
+          !alone(law) && same.get(said) === law
+            ? 1
+            : parts.reduce((sum, { part, worth }) => sum + worth * (portrait.get(part) ?? 0), 0),
+      }))
+      .sort((a, b) => b.close - a.close);
+  };
+}
+/** Se învață o singură dată, la prima întrebare: durează cât o clipită, dar nu la fiecare pornire. */
+const qLearned = new Map();
+const qRank = (said = "") => {
+  if (!qLearned.has("legi")) qLearned.set("legi", qLearn());
+  return qLearned.get("legi")(said);
+};
+
+/** Vorbește despre el, despre ai lui, despre școală, despre un doctor sau despre ce simte. */
+const Q_LIFE =
+  / (?:sot(?:ul|ia|iei|ului)|nevasta|barbatul meu|iubit(?:ul|a)|fata mea|fetita|fiica|fiul|baiatul|baietelul|copil(?:ul|ii|asul)?|mam(?:a|ei|ica)|tata|tatal|parinti(?:i|lor)|bunic(?:a|ul)|frate(?:le)?|sora|priete[a-z]*|sef(?:ul|a|ului)?|coleg[a-z]*|soacr[a-z]*|vecin[a-z]*|profesor[a-z]*|doctor[a-z]*|scoal[a-z]*|facultat[a-z]*|licenta|proiectul (?:de|la|pentru) (?:istorie|romana|geografie|biologie|scoala|facultate)|referat[a-z]*|eseu[a-z]*|compuner[a-z]*|poezi[a-z]*|diriginte|gradinit[a-z]*|examen[a-z]*|interviu[a-z]*|salari[a-z]*|medic(?:ul|ului)|dentist[a-z]*|nunta|botez[a-z]*|politi[ae]|chiri[ae][a-z]*|primari(?:a|ei)|buletin(?:ul)?|tinder|fost(?:ul|a|ei|ului)|ne certam|cearta|m am|ma simt|mi e|imi e|mi am cumparat|am emotii|am pierdut|am datorii|ma tem|ma sperie) /;
+/** Atunci numai un cuvânt de vânzător face din mesaj o întrebare despre vânzare: „mama mea vinde pe OLX”. */
+const Q_SELLER =
+  / (?:client|reclam(?!at)|magazin|produsul|produse|vand |(?:am|au|s a) vandut|vandut (?:mai|nimic|doar|numai)|vind[ea] |vanz|comenzi|recenz|newsletter|campani|olx|furnizor|abonati|postare|pret(?:ul|uri)|reducer|oferta|livrar|colet|titlul |site ul meu|pagina mea)/;
+/** Ajută pe oricine, nu doar pe cine vinde: la ele ajunge și o întrebare despre viața cuiva. */
+const Q_FOR_ANYONE = ["cerere-nerostita", "cerere-de-aproape", "presupunerea-defectului"];
+/** „Cum negociez salariul?” cere legile despre negociere și la cineva care nu vinde nimic; „mi-e frică de negocierea cu
+    șeful” nu cere asta. */
+const Q_BARGAINING = ["cifra-indrazneata", "jumatatea-drumului", "trei-secunde"];
+const Q_BARGAINS = /^ (?:si |dar )?(?:cum|cat|ce|cu (?:cat|ce)) .*(?:negoci|tocm|targui)/;
+/** Legi despre oameni, care au aici și întrebări despre reclame. Celelalte legi de aici sunt numai pentru cine vinde. */
+const Q_ABOUT_PEOPLE =
+  "ancorare norme-dovada autoritate apel-frica transport-narativ aversiune-pierdere expunere-mera restorff frictiune reciprocitate emotie-raspandire gol-curiozitate".split(
+    " ",
+  );
+/** Sună a meserie și nu e: testul de la școală sau de la medic, coșul de pe față, vecinul care te reclamă. */
+const Q_NOT_TRADE =
+  / (?:(?:picat|luat|trecut|dau|dat|am un|pentru|invat|invatat|maine|are|avem) (?:[a-z#]+ ){0,2}test[a-z]*|test[a-z]* (?:de (?:sarcina|inteligenta|limba|personalitate)|la (?:mate|romana|scoala|istorie|engleza)|psihologic|auto|covid|maine)|cos(?:uri|ul|urile)? pe (?:fata|nas|frunte|barbie|spate|piele)|de la (?:magazin|firma|site)|(?:ma|ne) (?:mai )?reclama|(?:m|ne) a reclamat)(?= )/g;
+/** Întreabă din partea cealaltă: primește reclama, a cumpărat, vrea banii înapoi. */
+const Q_BUYER =
+  / (?:(?:cum|sa|vreau sa|pot sa) (?:ma |imi )?(?:dezabonez|anulez|returnez)|scap de (?:reclam|mail|mesaj|sms|apel)|vad (?:numai |doar |atatea |mereu )?reclame|primesc (?:atatea|prea multe|numai|zilnic)|am (?:platit|comandat|cumparat) (?:(?!reclam|promov|campani).)*nu (?:mi )?(?:a venit|a ajuns|merge)|(?:de ce|sa nu mai|opresc din) cumpar |(?:ce|care) (?:[a-z]+ ){1,4}(?:sa )?(?:imi|mi) (?:iau|cumpar) |mi au luat bani|mi a luat bani|mi s au luat|am luat teapa|(?:e|este) (?:de incredere|sigura?|seri[a-z]+|teapa) (?:site ul|magazinul|firma|pagina) (?!me[au] |nostru |noastra )|(?:e|este) (?:site ul|magazinul|firma|pagina) (?!me[au] |nostru |noastra )(?:[a-z#]+ ){0,4}(?:de incredere|sigura? |seri[a-z]+|teapa)) ?/;
+/** „El vrea 500, eu 700”, „300 pe lună sau 10 pe zi”: două sume puse una lângă alta. */
+const Q_TWO_SUMS = / #{2,} (?:.* )?(?:sau|ori|eu|el|ea) (?:.* )?#{2,} /;
+
+/** „Am o florărie”, „am un salon mic” sau „Vând lumânări. …”: spune singur că vinde. „Vând mașina” e despre lucrul lui. */
+const Q_OWN_SHOP =
+  / am (?:un|o) (?:mic[a]? |micut[a]? |nou[a]? )?(?:salon|atelier|magazin|restaurant|cabinet|studio|service|stand|butic|bar |chiosc|hotel|hostel|florari|frizeri|cofetari|patiseri|brutari|cafene|pensiun|firma |agenti|spalatori|vulcanizar|croitori|tipografi|stupin|plantati|tarab|afacere |pizzeri|teras|clinic|ferma )|^ (?:eu )?(?:vand|vindem) (?!(?:casa|masina|bicicleta|motocicleta|canapeaua|[a-z]+ul) )[a-z]+ /;
+
+/** Are o vorbă de meserie. */
+function qAboutTrade(all = "") {
+  const said = all.replace(Q_NOT_TRADE, " ");
+  return (
+    [Q_TWO_SUMS, Q_OWN_SHOP].some((sign) => sign.test(said)) ||
+    Q_WORDS.some(({ start, trade }) => trade && said.includes(start))
+  );
+}
+const qBuys = (said = "") => Q_BUYER.test(said.replace(Q_NOT_TRADE, " "));
+/** Îi vorbește lui Nous: îl salută, îi mulțumește sau îi cere să spună altfel. „Explică-mi mai simplu” nu întreabă de reclame. */
+const Q_TO_NOUS =
+  /^ (?:(?:ok|super|gata|da|nu|bine|si|dar|te|rog|salut|salutare|buna|ziua|seara|multumesc|mersi|merci|iti|scuze|pentru|de|ajutor|raspuns|tot|am|n|inteles|inteleg|explic[ai]|imi|mi|spune|spui|zi|poti|sa|repeta|mai|pe|mult|multe|simplu|clar|scurt|frumos|altfel|inca|o|data|un|exemplu) )+$/;
+const qOwnLife = (said = "") => Q_LIFE.test(said) && !Q_SELLER.test(said.replace(Q_NOT_TRADE, " "));
+
+/** Cât trag cuvintele, la un loc, înspre vânzare. Într-un mesaj lung sunt mai multe, deci fiecare contează mai puțin. */
+function qSide(said = "") {
+  const pulls = Q_SIDES.map(
+    ({ pull, starts }) => pull * starts.filter((start) => said.includes(start)).length,
+  );
+  const owner = Q_OWN_SHOP.test(said) ? 15 : 0;
+  return pulls.reduce((sum, pull) => sum + pull, owner) / Math.sqrt(said.trim().split(" ").length);
+}
+
+/** Cu ce seamănă o întrebare: legile, cea mai apropiată întâi, întrebările fără răspuns și cele despre viața cuiva. Spune și
+    dacă omul vorbește de viața lui (`own`): cuvintele trag într-acolo mai mult decât seamănă el cu un vânzător. */
+function qWeigh(said = "") {
+  const near = qRank(said);
+  const closest = (kind = "") => near.find(({ law = "" }) => law === kind)?.close ?? 0;
+  const laws = near.filter(({ law = "" }) => law && law !== Q_HOME);
+  const [best, home] = [laws[0]?.close ?? 0, closest(Q_HOME)];
+  const trade = qAboutTrade(said);
+  // Fără nicio vorbă de meserie, trei cuvinte spun puțin, oricât ar semăna cu ceva: „cum activez amigdala?” nu e despre vânzare.
+  const thin = trade ? 1 : Math.min(1, Math.sqrt(said.trim().split(" ").length / 6));
+  const side = (qSide(said) + 15 * best) * thin - 8 * home;
+  // „Îmi plac reclamele cu animale” spune „reclamă”, dar seamănă bine cu ce zice cineva care se uită la ele.
+  const watches = home >= 0.4 && home > best * 1.5;
+  const outside = watches || Q_TO_NOUS.test(said) || qBuys(said) || qOwnLife(said);
+  // Fără vorbe de meserie, restul trebuie să tragă mai tare: „țintesc oameni care apasă sau oameni care cumpără?”.
+  const own = outside || side < (trade ? 4.5 : 6);
+  return { laws, unknown: closest(""), own, unsure: own && !outside && side >= 3.5 };
+}
+
+/** Întreabă cineva care cumpără, nu cineva care vinde: „cum anulez un abonament?”. */
+export const buyerSpeaks = (text = "") => Q_BUYER.test(qRead(text));
+/** Întreabă cineva despre viața lui sau despre ai lui. */
+export const ownLife = (text = "") => qOwnLife(qRead(text));
+/** Îi cere lui Nous să spună altfel sau îi mulțumește. */
+export const talksToNous = (text = "") => Q_TO_NOUS.test(qRead(text));
+/** Întreabă cineva care vinde, despre ce vinde. */
+export const sellerAsks = (text = "") => !qWeigh(qFixed(qRead(text))).own;
+/** Poate întreabă pentru ce vinde, dar nu se vede: „pun și o carte poștală în cutie?”. Nu ghicim; îl rugăm să spună ce vinde. */
+export const maybeSells = (text = "") => qWeigh(qFixed(qRead(text))).unsure;
+/** O lege bună numai pentru cine vinde; nu se deschide la o întrebare despre viața cuiva. */
+export const sellersOnly = (law = "") =>
+  law in askedAbout && !Q_FOR_ANYONE.includes(law) && !Q_ABOUT_PEOPLE.includes(law);
+
+/** Legile care răspund, cea mai apropiată întâi; niciuna, dacă întrebarea nu e despre vânzare sau nu seamănă cu nimic.
+    `least`: cât de mult trebuie să semene, măcar. */
+export function askedLaws(text = "", most = 3, least = 0.1) {
+  const said = qFixed(qRead(text));
+  if (said.length > 400) return [];
+  const { laws, unknown, own } = qWeigh(said);
+  const { law: first = "", close: best = 0 } = laws[0] ?? {};
+  const bargains = Q_BARGAINS.test(said);
+  const forAnyone = (law = "") =>
+    Q_FOR_ANYONE.includes(law) || (bargains && Q_BARGAINING.includes(law));
+  // Cui vorbește despre viața lui îi rămân doar legile bune pentru oricine, dacă una dintre ele e chiar cea mai apropiată.
+  // Cui vinde nu-i răspundem când seamănă mai mult cu o întrebare la care știm că nu avem răspuns.
+  if (own ? !forAnyone(first) : unknown > best * 1.4) return [];
+  const enough = Math.max(own && !bargains ? 0.24 : least, best * 0.5);
+  return laws
+    .filter(({ law = "", close = 0 }) => close >= enough && (!own || forAnyone(law)))
+    .slice(0, most)
+    .map(({ law = "" }) => law);
+}
+
+/** Cineva întreabă sau povestește ceva; „preț livrare” sunt doar cuvinte de căutat. */
+const Q_SAYS =
+  /^ (?:si |dar )?(?:cum|de ce|ce|cat|cata|cate|cati|cand|unde|care|cine|pot|merita|trebuie|e bine|e ok|sa) |^ (?:salut|buna|multumesc|mersi|merci)(?: [a-z]+)? $| (?:eu|mie?|imi|ma?|mine|am|sunt|vreau|nu|meu|mea|mei|mele|ne|a fost|azi|ieri|stau|dorm|cred|simt|stiu|pot|plang|vad|fac|joc|cer|astept|merg|plec|dau|las|tin|iau|[a-z]{3,}(?:esc|ez)) /;
+/** Legile pentru o căutare: întâi cele la care duce întrebarea, așa cum e pusă, apoi cele în care apar cuvintele ei
+    (`found`). La cineva care nu vorbește de vânzare, cele numai pentru vânzători nu apar. */
+export function lawsFor(text = "", found = [""], most = 5) {
+  const says = /[?]\s*$/.test(text) || Q_SAYS.test(qRead(text));
+  const outside = ownLife(text) || (says && !sellerAsks(text));
+  const kept = found.filter((law) => law && !(outside && sellersOnly(law)));
+  return [...new Set([...askedLaws(text), ...kept])].slice(0, most);
+}

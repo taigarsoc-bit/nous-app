@@ -110,6 +110,8 @@ const READERS = [
   "@unelte/cifre.mjs",
   "@unelte/simplu.mjs",
   "@unelte/cuvinte.mjs",
+  "@src/lib/nous/data/intrebari.ts",
+  "@src/lib/nous/intrebari.ts",
   "comun/baza.js",
   "comun/invatat.js",
   "@src/lib/nous/data/arsenal.json",

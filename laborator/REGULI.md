@@ -647,7 +647,7 @@ legislatie.just.ro sau întreabă un avocat.
 - **Dovada:** lege
 - **De ce contează:** O promisiune de vindecare face rău unui om bolnav și îți închide contul de reclame.
 - **Cum repari:** Scoate promisiunea. Spune ce este produsul și ce conține.
-- **De unde:** Regulamentul (UE) 1169/2011, art. 7: un aliment nu se laudă că previne, tratează sau vindecă o boală. Regulamentul (CE) 1924/2006, art. 10 și 12, pentru suplimente. Legea 363/2007, anexa 1, punctul 17, pentru orice produs. Meta și TikTok resping și ele astfel de reclame. ([pagina citită la 2026-12-22](https://publications.europa.eu/resource/celex/02006R1924-20141213))
+- **De unde:** Regulamentul (UE) 1169/2011, art. 7: un aliment sau un supliment nu se laudă că previne, tratează sau vindecă o boală. Regulamentul (CE) 1924/2006, art. 10: poți scrie că ajută sănătatea doar dacă folosul acela e pe lista aprobată de Uniunea Europeană. Legea 363/2007, anexa 1, practici înșelătoare, punctul 17, pentru orice produs. Meta și TikTok resping și ele astfel de reclame. ([pagina citită la 2026-12-22](https://publications.europa.eu/resource/celex/02006R1924-20141213))
 - **Poate opri publicarea.**
 - **Altfel la „altceva decât o reclamă”:**
   - **De ce contează:** O promisiune de vindecare face rău unui om bolnav, oricât de bine e spusă.
@@ -660,7 +660,7 @@ legislatie.just.ro sau întreabă un avocat.
 - **Dovada:** lege
 - **De ce contează:** Recenziile slabe, lăsate la vedere, fac credibile pe cele bune.
 - **Cum repari:** Folosește doar recenzii de la clienți adevărați. Pe pagină, scrie și cum verifici că sunt ale lor.
-- **De unde:** Legea 363/2007, art. 7 alin. (6): cumpărătorul are acces la toate recenziile, iar tu spui dacă și cum verifici că sunt de la cumpărători; anexa 1, punctele 26 și 27: recenziile false sunt interzise. ([pagina citită la 2026-12-22](https://www.rubinian.com/legea-363-2007-combaterea-practicilor-incorecte-ale-comerciantilor))
+- **De unde:** Legea 363/2007, art. 7 alin. (6): cumpărătorul are acces la toate recenziile, iar tu spui dacă și cum verifici că sunt de la cumpărători. Anexa 1, practici înșelătoare: nu spui că sunt de la cumpărători dacă nu verifici (punctul 26), iar recenziile false sunt interzise (punctul 27). ([pagina citită la 2026-12-22](https://www.rubinian.com/legea-363-2007-combaterea-practicilor-incorecte-ale-comerciantilor))
 - **Poate opri publicarea.**
 - **Altfel la „altceva decât o reclamă”:**
   - **Se numește:** Părerile altora sunt adevărate
@@ -674,7 +674,7 @@ legislatie.just.ro sau întreabă un avocat.
 - **Dovada:** studiu
 - **De ce contează:** Frica fără ieșire doar apasă, iar cea umflată e interzisă.
 - **Cum repari:** Spune pericolul la mărimea lui adevărată și un pas pe care omul îl poate face azi. Altfel, scoate-l.
-- **De unde:** Tannenbaum și colab., Psychological Bulletin, 2015 (127 de lucrări, 27.372 de oameni): frica schimbă purtarea mai ales când mesajul spune și ce poate face omul; cele mai multe studii sunt despre sănătate. Pericolul umflat e interzis: Legea 363/2007, anexa 1, punctul 12.
+- **De unde:** Tannenbaum și colab., Psychological Bulletin, 2015 (127 de lucrări, 27.372 de oameni): frica schimbă purtarea mai ales când mesajul spune și ce poate face omul; cele mai multe studii sunt despre sănătate. Legea 363/2007, anexa 1, practici înșelătoare, punctul 12: e interzis să umfli pericolul pentru siguranța omului sau a familiei lui dacă nu cumpără.
 - **Întrebarea pusă lui Claude:** Dacă materialul vorbește de un pericol sau de o pierdere: e pericolul real, spus la mărimea lui, și îi spune omului un pas concret pe care îl poate face, nu doar „cumpără”? NA dacă nu apare niciun pericol.
 - **Altfel la „altceva decât o reclamă”:**
   - **Întrebarea pusă lui Claude:** Dacă materialul vorbește de un pericol sau de o pierdere: e pericolul real, spus la mărimea lui, și îi spune omului un pas concret pe care îl poate face? NA dacă nu apare niciun pericol.
@@ -692,7 +692,7 @@ legislatie.just.ro sau întreabă un avocat.
 - **Întrebarea pusă lui Claude:** Cere textul cumpărătura din milă, vină sau rușine („închidem dacă nu cumpărați”, „o mamă bună ar lua”, „ți-e rușine cu…”)? DA dacă nu există așa ceva.
 - **Altfel la „altceva decât o reclamă”:**
   - **Cum repari:** Scoate vina sau rușinea. Spune simplu de ce e nevoie, ce poate face omul și că poate spune nu.
-  - **De unde:** Linie roșie din regulile noastre comune: fără rușine sau vină fără temei. Când vinzi ceva, ține și de lege: Legea 363/2007, anexa 1, practici agresive, punctul 7. ([pagina citită la 2026-12-22](https://www.rubinian.com/legea-363-2007-combaterea-practicilor-incorecte-ale-comerciantilor))
+  - **De unde:** Linie roșie din regulile noastre comune: fără rușine sau vină fără temei. Când vinzi ceva, legea interzice anume să-i spui omului că îți pierzi slujba sau traiul dacă nu cumpără: Legea 363/2007, anexa 1, practici agresive, punctul 7. ([pagina citită la 2026-12-22](https://www.rubinian.com/legea-363-2007-combaterea-practicilor-incorecte-ale-comerciantilor))
   - **Din atlas:** `lege:cerere-nerostita`, `lege:libertate-rostita`
   - **Întrebarea pusă lui Claude:** Îl face materialul pe om să se simtă vinovat, rușinat sau dator ca să facă ce i se cere („o mamă bună ar veni”, „numai tu n-ai plătit”, „ne dezamăgești”) ori nu-i lasă loc să spună nu („nu accept un refuz”)? O nevoie adevărată, spusă simplu, e în regulă. DA dacă nu există așa ceva.
 
@@ -724,7 +724,7 @@ legislatie.just.ro sau întreabă un avocat.
 - **Dovada:** lege
 - **De ce contează:** Omul are dreptul să știe când i se vinde ceva și când o imagine nu e reală.
 - **Cum repari:** La publicare, pornește eticheta de reclamă a platformei și scrie „făcut cu AI” unde imaginea pare reală, dar nu e.
-- **De unde:** TikTok cere eticheta de conținut promoțional și când îți lauzi propria firmă. Legea 363/2007, anexa 1, punctele 11 și 22: reclama mascată e interzisă, inclusiv când produsul a fost dat cadou. Regulamentul (UE) 2024/1689, art. 50 alin. (4), din 2 august 2026: ce pare real și e făcut cu AI se spune vizibil. ([pagina citită la 2026-12-22](https://publications.europa.eu/resource/celex/32024R1689))
+- **De unde:** TikTok cere eticheta de conținut promoțional și când îți lauzi propria firmă. Legea 363/2007, anexa 1, practici înșelătoare, punctele 11 și 22: reclama mascată e interzisă; după orientările Comisiei Europene, și când produsul a fost dat cadou. Regulamentul (UE) 2024/1689, art. 50 alin. (4), din 2 august 2026: ce pare real și e făcut cu AI se spune vizibil. ([pagina citită la 2026-12-22](https://publications.europa.eu/resource/celex/32024R1689))
 
 ### r35. Se vede cine vinde
 
@@ -733,7 +733,7 @@ legislatie.just.ro sau întreabă un avocat.
 - **Dovada:** lege
 - **De ce contează:** Un magazin necunoscut pare mai sigur când vezi cine e și unde îl găsești.
 - **Cum repari:** Pune la vedere, și în subsolul paginii, numele firmei, codul ei, adresa, telefonul și emailul.
-- **De unde:** OUG 34/2014, art. 6 alin. (1) lit. b)–d), și Ordinul ANPC 225/2023: numele firmei, codul unic, numărul din registru, adresa, telefonul și emailul se văd de la primul contact. Fogg și colab., CHI, 2001 (1.410 oameni): adresa și telefonul sunt printre lucrurile care dau cea mai multă încredere. ([pagina citită la 2026-12-22](https://avp.ro/wp-content/uploads/2023/12/informare_11dec.pdf))
+- **De unde:** Ordinul ANPC 225/2023: numele firmei, codul unic, numărul din registru și adresa se văd de la primul contact. Legea 365/2002, art. 5: telefonul și emailul stau și ele la vedere, tot timpul, pe site. Fogg și colab., CHI, 2001 (1.410 oameni): adresa și telefonul sunt printre lucrurile care dau cea mai multă încredere. ([pagina citită la 2026-12-22](https://avp.ro/wp-content/uploads/2023/12/informare_11dec.pdf))
 - **Poate opri publicarea.**
 
 ### r36. Livrarea și returul, pe scurt, lângă preț
@@ -787,7 +787,7 @@ legislatie.just.ro sau întreabă un avocat.
 - **Dovada:** lege
 - **De ce contează:** „Cutia e din carton 100% reciclat” spune ceva. „Prietenos cu mediul” nu spune nimic.
 - **Cum repari:** Pune un fapt în locul laudei: care parte, cât la sută, cine a certificat.
-- **De unde:** Legea 363/2007, anexa 1, punctele 28–31, aplicate din 27 septembrie 2026: laudele generale despre mediu, fără o performanță recunoscută, sunt interzise; la fel „neutru” prin compensare și siglele „eco” desenate de firmă. Un fapt exact rămâne permis. ([pagina citită la 2026-12-22](https://www.rubinian.com/legea-363-2007-combaterea-practicilor-incorecte-ale-comerciantilor))
+- **De unde:** Legea 363/2007, anexa 1, practici înșelătoare, punctele 28–31, aplicate din 27 septembrie 2026: laudele generale despre mediu, fără o performanță recunoscută, sunt interzise; la fel „neutru” prin compensare și siglele „eco” desenate de firmă. Un fapt exact rămâne permis. ([pagina citită la 2026-12-22](https://www.rubinian.com/legea-363-2007-combaterea-practicilor-incorecte-ale-comerciantilor))
 - **Poate opri publicarea.**
 
 ### r41. Produsul are voie pe platformă

@@ -1,0 +1,310 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { describe, it } from "node:test";
+import { readTurn } from "./agent.ts";
+import { entryById } from "./catalog.ts";
+import { askedInTests } from "./data/intrebari-de-proba.ts";
+import { askedAbout, askedInLife } from "./data/intrebari.ts";
+import { askedLaws, qRead, sellersOnly } from "./intrebari.ts";
+
+const lines = (text: string) => text.trim().split(/\s*\n\s*/);
+const opened = (text: string) => readTurn(text).findings.map((item) => item.entry.id);
+/** Din viața de zi cu zi, cu vorbe care sună a magazin. Niciuna nu e printre cele din askedInLife. */
+const everyday = lines(`
+  mi-a înghițit bancomatul cardul
+  cardul meu expiră luna asta, ce fac?
+  ce comandăm la desert?
+  când ajunge comanda mea?
+  am returnat pantofii și aștept banii
+  curierul mi-a lăsat coletul la vecina
+  am o programare la oculist la cinci
+  mi-au mutat programarea pe luni
+  am rezervat o cameră și am greșit data
+  mi-a venit o ofertă de job din alt oraș
+  mi-a scris profa pe WhatsApp
+  mă tot sună cineva de pe un număr ascuns
+  care recenzii la restaurante sunt adevărate?
+  ce titlu pun la proiectul de istorie?
+  am văzut o reclamă la o cremă, să o iau?
+  îmi plac reclamele cu animale
+  fetița plânge după o păpușă din reclamă
+  cum îi spun șefului că plec?
+  îmi negociez salariul și mi-e rușine
+  mi-a zis preotul că greșesc
+  am luat premiul doi la concurs
+  ce parchet pun în dormitor?
+  mi-e teamă pentru securitatea copiilor
+  mi-am uitat parola la mail
+  ultima dată când am fost fericit nu mai știu
+  credeți că am vreo șansă să intru la facultate?`);
+const probes = lines(askedInTests).map((line) => {
+  const [law = "", ask = ""] = line.split(" | ");
+  return { law, ask };
+});
+
+/** Câte întrebări de probă își găsesc legea când sunt scrise altfel. Cele pierdute apar în mesajul testului. */
+function reach(least: number, write: (ask: string) => string) {
+  const lost = probes.filter(({ law, ask }) => !opened(write(ask)).includes(law));
+  const list = lost.map(({ law, ask }) => `${law}: ${write(ask)} [${opened(write(ask))}]`);
+  assert.ok(probes.length - lost.length >= least, `\n${list.join("\n")}\n`);
+}
+const plain = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "");
+/** O greșeală de tastare în cel mai lung cuvânt, adică tocmai în cel care spune mult. */
+const slip = (text: string, how: (word: string) => string) => {
+  const longest = plain(text)
+    .split(/[^A-Za-z]+/)
+    .sort((a, b) => b.length - a.length)[0]!;
+  return plain(text).replace(longest, how(longest));
+};
+
+describe("de la întrebare la lege", () => {
+  it("întrebările-model duc la legi care există, iar cele de probă nu sunt printre ele", () => {
+    const models = Object.entries(askedAbout).flatMap(([law, text]) =>
+      lines(text).map((ask) => ({ law, ask: qRead(ask) })),
+    );
+    for (const law of Object.keys(askedAbout)) if (law) assert.ok(entryById.has(law), law);
+    const twice = models.filter(({ ask }, i) => models.findIndex((q) => q.ask === ask) !== i);
+    assert.deepEqual(twice, [], "aceeași întrebare e pusă de două ori");
+    for (const { law, ask } of probes) {
+      assert.ok(entryById.has(law), law);
+      assert.ok(!models.some((q) => q.ask === qRead(ask)), `e și printre modele: ${ask}`);
+    }
+    const home = lines(askedInLife).map(qRead);
+    assert.equal(new Set(home).size, home.length, "o întrebare de acasă e pusă de două ori");
+    for (const { law, ask } of models) assert.ok(!home.includes(ask), `${law}: ${ask}`);
+    for (const ask of everyday) assert.ok(!home.includes(qRead(ask)), ask);
+  });
+
+  it("o întrebare nemaiauzită își găsește legea între primele trei", () => {
+    assert.equal(probes.length, 63);
+    reach(58, (ask) => ask);
+    for (const { ask } of probes) assert.ok(opened(ask).length <= 3, ask);
+  });
+
+  it("și fără diacritice, fără semnul întrebării sau cu o literă greșită", () => {
+    reach(57, (ask) => plain(ask).toLowerCase());
+    reach(55, (ask) => ask.replace(/[?.!]+$/, ""));
+    reach(53, (ask) => slip(ask, (word) => word.slice(0, 3) + word.slice(4)));
+    reach(55, (ask) => slip(ask, (word) => word.slice(0, 4) + word.slice(3)));
+    reach(53, (ask) =>
+      slip(ask, (word) => `${word.slice(0, 2)}${word[3]}${word[2]}${word.slice(4)}`),
+    );
+  });
+
+  it("găsește legile pe care cei care le-au scris nu le-au putut deschide din aplicație", () => {
+    for (const [ask, law] of [
+      ["cine spune primul prețul", "cifra-indrazneata"],
+      ["cât să tac într-o negociere", "trei-secunde"],
+      ["cum suni un client pe care nu îl știi", "apel-recitat"],
+      ["cum răspund la un client nemulțumit", "plangere-ascultata"],
+      ["cum cer ajutor de la necunoscuți", "cerere-nerostita"],
+      ["cum pun prețul la un anunț pe OLX", "suta-rotunda"],
+      ["Sunteți liber să refuzați.", "libertate-rostita"],
+      ["ce e efectul de momeală?", "momeala-pe-raft"],
+      ["spune-mi despre cifra din stânga", "cifra-din-stanga"],
+    ] as const)
+      assert.equal(opened(ask)[0], law, ask);
+  });
+
+  it("la o întrebare despre viața cuiva nu deschide o lege pentru vânzători", () => {
+    for (const text of lines(`
+      de ce mă simt singură?
+      de ce am ajuns la limită?
+      de ce am luat o notă mică?
+      profesorul i-a dat o notă mică, de ce?
+      mi-e frică de negocierea cu șeful
+      soțul meu cere prea mult
+      de ce îmi amorțește mâna?
+      de ce îmi țiuie urechea?
+      de ce mi-e gust amar în gură?
+      de ce caută mereu un pretext ca să plece?
+      de ce nu mai are nicio limită?
+      de ce nu-mi dă numărul ei?
+      de ce m-a lăsat pentru altă persoană?
+      de ce vine mereu pe ultima sută de metri?
+      de ce nu știu ce mărime port la pantofi?
+      de ce am luat zero la test?
+      de ce mă doare capul de trei zile?
+      de ce vrea să stea singură în cameră?
+      de ce nu mă iubește John?
+      ce fac dacă mă reclamă vecinul?
+      am un coș pe față, ce fac?
+      ce variantă aleg, să plec sau să stau?
+      cum scriu un mail către profesor?
+      ce titlu pun la lucrarea de licență?
+      ce poză de profil să pun pe Tinder?
+      îi zic „tu” sau „dumneavoastră” doctorului?
+      site-ul primăriei nu merge, ce fac?
+      tata a cumpărat o mașină la mâna a doua și s-a stricat, ce fac?`)) {
+      assert.deepEqual(opened(text).filter(sellersOnly), [], text);
+      assert.doesNotMatch(readTurn(text).reply, /o trec prin filtru|o să vinzi/, text);
+    }
+  });
+
+  it("nici când viața cuiva are vorbe de magazin: card, comandă, programare, reclamă", () => {
+    for (const text of everyday) {
+      assert.deepEqual(opened(text).filter(sellersOnly), [], text);
+      assert.doesNotMatch(readTurn(text).reply, /o trec prin filtru|o să vinzi/, text);
+    }
+    // Aceleași vorbe, la cineva care vinde, deschid legea.
+    for (const [ask, law] of [
+      ["primesc și plata cu cardul la tarabă?", "fara-bancnote"],
+      ["clientele uită de programare, le dau mesaj?", "reamintirile"],
+      ["îi scriu clientei că i-am rezervat rochia?", "pus-deoparte"],
+      ["cum negociez salariul?", "cifra-indrazneata"],
+    ] as const)
+      assert.ok(opened(ask).includes(law), `${ask} [${opened(ask)}]`);
+  });
+
+  it("nu repară un cuvânt care e deja bun: șeful nu e setul, preotul nu e prețul", () => {
+    for (const text of lines(`
+      cum mă împac cu șeful?
+      ce îi spun preotului?
+      am luat premiul întâi
+      mărirea de salariu a fost mică
+      cine răspunde de securitatea blocului?
+      ce parchet aleg?
+      am verificat la medic și sunt bine
+      cum reduc stresul?
+      am părul subțire, ce fac?`))
+      assert.deepEqual(askedLaws(text), [], text);
+    // O greșeală adevărată se repară în continuare.
+    for (const [ask, law] of [
+      ["ce fac cu o recenize proasta", "recenzia-rea"],
+      ["cat las din perțul cerut cand se tocmeste", "jumatatea-drumului"],
+    ] as const)
+      assert.ok(askedLaws(ask).includes(law), `${ask} [${askedLaws(ask)}]`);
+  });
+
+  it("ce i se spune lui Nous nu e o întrebare despre vânzare", () => {
+    for (const text of lines(`
+      mulțumesc
+      multumesc mult
+      mersi frumos
+      explică-mi
+      explică-mi mai simplu
+      nu înțeleg, explică-mi mai clar
+      mai spune-mi un exemplu`))
+      assert.deepEqual(askedLaws(text), [], text);
+    // La fel de scurt, dar despre ce vinde.
+    for (const [ask, law] of [
+      ["Dau mostre gratuite?", "zero-lei"],
+      ["Explic mai simplu produsul?", "jargon"],
+      ["Sun clienții ca să le mulțumesc?", "apel-de-multumire"],
+    ] as const)
+      assert.ok(askedLaws(ask).includes(law), `${ask} [${askedLaws(ask)}]`);
+  });
+
+  it("aude un vânzător și când povestește, fără să întrebe", () => {
+    for (const [ask, law] of [
+      ["le trimit oferta de pret si nu mai raspund", "cifra-indrazneata"],
+      ["lumea pune in cos si nu termina comanda", "cost-ascuns"],
+      ["ii sun si imi inchid telefonul", "apel-recitat"],
+      ["oamenii iau proba gratuita si pleaca", "trial-abonament"],
+      ["apar abia pe locul 6 in google", "treapta-licitata"],
+      ["toata lumea zice ca sunt prea scump", "scump-si-bun"],
+      ["testul merge de doua zile si una e deja in fata", "pandirea-cifrei"],
+      ["am dat 200 de lei pe reclama si nu am vandut nimic", "clicuri-amagitoare"],
+    ] as const)
+      assert.ok(opened(ask).includes(law), `${ask} [${opened(ask)}]`);
+  });
+
+  it("cine spune că are un magazin sau ce vinde e vânzător", () => {
+    for (const [ask, law] of [
+      ["Am o florărie mică și iau doar cash. Pierd ceva?", "fara-bancnote"],
+      ["Am un salon și lumea uită de programări.", "reamintirile"],
+      ["Vând săpunuri, am 60 de feluri. Sunt prea multe?", "protocol-optiuni"],
+      ["frizerie. jumătate din oameni uită că au programare", "reamintirile"],
+    ] as const)
+      assert.ok(opened(ask).includes(law), `${ask} [${opened(ask)}]`);
+    // „Vând mașina” e despre lucrul lui, nu despre o marfă.
+    for (const text of ["vând mașina sau o las fratelui meu?", "vând casa bunicii și îmi pare rău"])
+      assert.deepEqual(opened(text).filter(sellersOnly), [], text);
+  });
+
+  it("când nu e limpede că omul vinde ceva, îl roagă să spună ce vinde, iar atunci găsește legea", () => {
+    const asksWhat =
+      /Dacă întrebi pentru ceva ce vinzi, scrie întrebarea din nou și începe cu ce vinzi/;
+    const ask = "mai pun și o carte poștală în cutie, sau strică?";
+    assert.match(readTurn(ask).reply, asksWhat);
+    assert.equal(opened(`Vând lumânări. ${ask}`)[0], "brelocul-din-pachet");
+    // Cine vorbește despre viața lui nu e luat la întrebări despre ce vinde.
+    for (const text of lines(`
+      cum mă împac cu șeful?
+      cum scap de frica de vorbit în public?
+      fata de la magazin mi-a zâmbit, ce înseamnă?
+      nimeni nu mi-a scris de ziua mea
+      cum trec peste o despărțire?`))
+      assert.doesNotMatch(readTurn(text).reply, asksWhat, text);
+  });
+
+  it("nici la întrebările de prin casă, care încep ca ale unui vânzător: „pun”, „fac”, „dau”", () => {
+    for (const text of lines(`
+      pun lămâie în ceai sau miere?
+      pun rufele la uscat în casă?
+      fac plăcinta cu mere sau cu brânză?
+      dau drumul la căldură în octombrie?
+      las geamul crăpat la mașină?
+      cer părerea mamei la rochie?
+      arăt bine în costumul ăsta?
+      trimit banii acasă în fiecare lună
+      merge brânza la congelator?
+      cât dau pe o bicicletă pentru copil?`))
+      assert.deepEqual(opened(text).filter(sellersOnly), [], text);
+  });
+
+  it("la clipuri deschide legea care știe ceva despre ele sau spune că nu știe", () => {
+    for (const [ask, law] of [
+      ["ce fac ca să ajung viral?", "emotie-raspandire"],
+      ["ce face lumea să dea mai departe un clip?", "emotie-raspandire"],
+      ["cum fac un început de clip care stârnește curiozitatea?", "gol-curiozitate"],
+    ] as const)
+      assert.equal(opened(ask)[0], law, `${ask} [${opened(ask)}]`);
+    for (const ask of [
+      "ce muzică merge la clipul meu?",
+      "cât să țină un clip?",
+      "pun subtitrări la clip?",
+      "cum închei un film?",
+      "am un canal de YouTube și nu crește, ce fac?",
+    ]) {
+      // Când vine o lege chiar despre asta, răspunde ea. Una despre titluri sau despre prețuri, niciodată.
+      assert.deepEqual(opened(ask).filter(sellersOnly), [], ask);
+      const { reply, findings } = readTurn(ask);
+      if (!findings.length)
+        assert.match(reply, /^La asta nu am încă un răspuns cu dovezi, deci nu ghicesc\./, ask);
+    }
+  });
+
+  it("cine doar se uită la clipuri nu e trimis să-și lipească scenariul", () => {
+    for (const text of lines(`
+      mă uit la clipuri până noaptea târziu, ce fac?
+      copilul stă pe YouTube toată ziua, ce fac?`))
+      assert.match(readTurn(text).reply, /^Te ascult\./, text);
+  });
+
+  it("nici la cineva care cumpără, nu vinde", () => {
+    for (const text of lines(`
+      cum mă dezabonez de la newsletter?
+      cum anulez un abonament?
+      cum returnez un produs?
+      am plătit cu cardul și nu a venit coletul, ce fac?
+      de ce mi-au luat bani de pe card?
+      cum scap de reclamele de pe telefon?
+      de ce cumpăr mereu prostii la reducere?
+      ce brand de pantofi îmi iau?
+      e de încredere magazinul ăsta online?
+      este site-ul exemplu.ro de încredere?
+      e sigură firma de la care iau mobila?`))
+      assert.deepEqual(opened(text).filter(sellersOnly), [], text);
+    assert.equal(opened("site-ul meu pare de încredere?")[0], "insigne-sigilii");
+  });
+
+  it("se încarcă și în pagină, unde o bucată e pusă după alta, fără importuri", () => {
+    const piece = (name: string) =>
+      fs.readFileSync(`src/lib/nous/${name}`, "utf8").replace(/^(?:export |import .*;\n)/gm, "");
+    const inPage = new Function(
+      `${piece("data/intrebari.ts")}\n${piece("intrebari.ts")}\nreturn askedLaws;`,
+    )() as typeof askedLaws;
+    for (const { ask } of probes) assert.deepEqual(inPage(ask), askedLaws(ask), ask);
+  });
+});

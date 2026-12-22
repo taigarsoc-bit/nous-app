@@ -112,7 +112,7 @@ export const part4: Entry[] = [
     substrate:
       "Nu e o scanare a creierului. S-au măsurat fapte: abonamente oprite, cumpărături, plecări din magazin și căsuțe lăsate bifate.",
     evidence:
-      "Einav, Klopack și Mahoney, American Economic Review, 2025: când cardul se schimbă, plata trebuie de obicei confirmată din nou, iar atunci pleacă, pe lună, de patru ori mai mulți abonați decât în rest. Unal și Park, Management Science, 2023 (am citit rezumatul și comunicatul universității): 977 de clienți care au trecut singuri la cumpărarea dintr-o apăsare au cheltuit în medie cu 28,5% mai mult; nu au fost trași la sorți. Huang și colegii, Information Systems Research, 2021, 75.914 vizitatori: o cerere de cont la intrare a gonit pe loc 12,75% dintre ei, față de circa 0,5% fără ea. Au cumpărat la fel de mulți, iar în 47 de zile ceva mai mulți. Oamenii își știu uitarea: Miller, Sahni și Strulov-Shlain, manuscris din ianuarie 2026, 1,4 milioane de cititori ai unui ziar european. Oferta care se reînnoia singură a fost luată cu 35% mai rar decât cea care se oprea singură și a strâns în 20 de luni cu 23% mai puțini abonați, deși la început a adus mai mulți bani.",
+      "Einav, Klopack și Mahoney, American Economic Review, 2025: când cardul se schimbă, plata trebuie de obicei confirmată din nou, iar atunci pleacă, pe lună, de patru ori mai mulți abonați decât în rest. Unal și Park, Management Science, 2023 (am citit rezumatul și comunicatul universității): 977 de clienți care au trecut singuri la cumpărarea dintr-o apăsare au cheltuit în medie cu 28,5% mai mult; nu au fost trași la sorți. Huang și colegii, Information Systems Research, 2021, 75.914 vizitatori: o cerere de cont la intrare a gonit pe loc 12,75% dintre ei, față de circa 0,5% fără ea. Au cumpărat la fel de mulți, iar în 47 de zile ceva mai mulți. Oamenii își știu uitarea: Miller, Sahni și Strulov-Shlain, manuscris din ianuarie 2026, 1,4 milioane de cititori ai unui ziar european. Unii au văzut o probă care se reînnoia singură, alții una care se oprea singură. Cât a ținut proba, la prima s-au abonat cu 35% mai puțini oameni. Cu tot cu cele 20 de luni de după, cu 23% mai puțini; numai în acele 20 de luni, cu 7% mai puțini. La început a adus totuși mai mulți bani, dar din luna 16 diferența n-a mai fost sigură.",
     signature:
       "Aceiași oameni, aceleași păreri, fapte diferite în două locuri care diferă doar prin numărul de pași.",
     recognize:
@@ -154,7 +154,7 @@ export const part4: Entry[] = [
     design:
       "Arată ce fac ceilalți doar când e adevărat și numărat: de pildă, cele mai cerute cinci produse din comenzile de săptămâna trecută. În reclame, spune cifra, nu „numărul 1”: TikTok nu acceptă termeni absoluți. Dacă mulți fac răul, nu spune cât de mulți sunt, spune ce rogi.",
     refuse:
-      "Nu inventa o majoritate, un clasament sau recenzii: recenziile false sunt pe lista neagră din Legea 363/2007 (anexa 1). Arată toate recenziile, nu doar pe cele bune, și spune dacă și cum le verifici (articolul 7 din aceeași lege).",
+      "Nu inventa o majoritate, un clasament sau recenzii: recenziile false sunt pe lista neagră din Legea 363/2007 (anexa 1, practici înșelătoare, punctul 27). Arată toate recenziile, nu doar pe cele bune, și spune dacă și cum le verifici (articolul 7 din aceeași lege).",
     limits:
       "La lucruri deja cunoscute, mulțimea pare să cântărească mai puțin: la filme știute, un loc umflat în clasament s-a corectat repede (Godinho de Matos și colegii, Management Science, 2016; am citit rezumatul). Creșterea de la restaurante vine dintr-un singur lanț. Nu miști așa un om care se simte străin de grupul pe care i-l arăți.",
     tags: ["norma", "cialdini", "dovada sociala", "descriptiv"],
@@ -180,7 +180,7 @@ export const part4: Entry[] = [
     design:
       "Dacă te pricepi, arată un lucru pe care omul îl poate verifica și spune până unde știi. Un sigiliu sau un premiu adevărat a ajutat mai mult decât o vedetă. Vedeta ajută mai mult când se potrivește cu produsul.",
     refuse:
-      "Nu pune un actor în halat. Nu arăta sigilii sau aprobări pe care nu le ai: sunt pe lista neagră din Legea 363/2007 (anexa 1). La alimente și suplimente, un efect asupra sănătății nu se susține cu recomandarea unui singur doctor, nici dacă e adevărată (Regulamentul 1924/2006, articolul 12).",
+      "Nu pune un actor în halat. Nu arăta sigilii sau aprobări pe care nu le ai: sunt pe lista neagră din Legea 363/2007 (anexa 1, practici înșelătoare, punctele 2 și 4). La alimente și suplimente, un efect asupra sănătății nu se susține cu recomandarea unui singur doctor, nici dacă e adevărată (Regulamentul 1924/2006, articolul 12).",
     limits:
       "Milgram a măsurat ascultarea în laborator, nu cât convinge un halat alb într-o reclamă. La vedete s-au măsurat păreri și intenții, nu cumpărături. Nici să respingi din prima orice expert nu înseamnă că ai verificat.",
     tags: ["autoritate", "expert", "milgram", "cialdini", "deferenta"],
@@ -213,7 +213,7 @@ export const part4: Entry[] = [
     design:
       "Spune termenul adevărat o singură dată, cu ce se întâmplă dacă omul așteaptă. Spune dacă limita e de timp sau de bucăți, cât ține și câte sunt; TikTok o cere la vânzările-fulger. Încearcă și un mesaj care ajută la ales, cum e „verifică mărimea”: după retururi, mesajele de felul ăsta au vândut cât presiunea (Ghose și colegii, Journal of Marketing Research, 2024; am citit rezumatul).",
     refuse:
-      "Nu inventa stocuri, nu reseta cronometre, nu simula cozi. Termenul-limită mincinos e pe lista neagră din Legea 363/2007 (anexa 1, punctul 7).",
+      "Nu inventa stocuri, nu reseta cronometre, nu simula cozi. Termenul-limită mincinos e pe lista neagră din Legea 363/2007 (anexa 1, practici înșelătoare, punctul 7).",
     limits:
       "Graba vinde ceva în plus, dar aduce și retururi: numără câștigul după ele. Online, oferta cu termen nu a bătut constant aceeași ofertă fără termen (Hmurovic și colegii, Journal of Marketing Research, 2023; am citit rezumatul). Cele mai multe studii măsoară ce spun oamenii că ar cumpăra. Unele lucruri chiar sunt rare: nu orice termen e o păcăleală.",
     tags: ["scarcitate", "scaritate", "reactanta", "urgenta", "cialdini", "pierdere", "worchel"],

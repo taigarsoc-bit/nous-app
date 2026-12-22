@@ -86,7 +86,7 @@ Reclamele care strâng cele mai multe priviri conving, în medie, mai puțin. Ap
 Pericolul umflat e pe lista europeană a practicilor interzise în orice situație. Nu contează că ai avut intenții bune.
 
 - **Cum verifici** (confirmă omul): Caută propozițiile despre boală, accident, hoți, copii, intoxicare, incendiu sau „altfel o să...”. Pentru fiecare, cere proprietarului documentul care arată cât de mare e riscul și pentru cine. Trece dacă documentul există și propoziția spune aceeași mărime. Pică dacă lipsește dovada sau riscul e exagerat. Ce schimbi: scrie mărimea reală, cu sursa, sau șterge propoziția.
-- **Limite:** Un avertisment adevărat e permis și uneori obligatoriu. Am citit textul european; legea română care îl preia nu am putut-o deschide aici. Codul RAC îi leagă pe membrii RAC.
+- **Limite:** Un avertisment adevărat e permis și uneori obligatoriu. În legea românească regula e punctul 12 din practicile înșelătoare (Legea 363/2007, anexa 1). Codul RAC îi leagă pe membrii RAC.
 - **Nu așa:** Nu ocoli regula cu întrebări („știi ce respiră copilul tău?”) sau cu imagini care sugerează ce nu ai voie să scrii. Nu te folosi de o nenorocire prin care trece omul: directiva o numără la practici agresive (art. 9).
 - **Legi din Nous:** `apel-frica`, `salienta`, `negativitate`
 - **Surse:**
@@ -191,7 +191,7 @@ Cuvintele despre creier fac o explicație să pară mai bună chiar când nu spu
 
 - **Cum verifici** (se numără): Caută rădăcinile: amigdal, dopamin, serotonin, oxitocin, neuro, limbic, reptilian, subconștient, „creierul tău”. Zero apariții: trece. Cel puțin una: trece doar dacă lângă ea e trimiterea la un studiu făcut pe acest produs; altfel pică. Excepție: produsul e chiar despre creier (carte, curs). Ce schimbi: spune ce simte sau ce face omul cu produsul, cu cuvinte obișnuite.
 - **Limite:** Codul RAC îi leagă pe membrii RAC; dovada pentru afirmații poate fi cerută oricărui comerciant. Efectul acestor cuvinte asupra cititorului e mic. Uneori cuvântul e legitim: judecă în context.
-- **Nu așa:** „Activează amigdala ca să cumpere pe loc” nu e o metodă, ci o poveste de vânzare. Comunicarea subliminală e interzisă de Codul RAC (art. 1.6). Legea europeană a inteligenței artificiale (art. 5) interzice sistemele care manipulează omul pe ascuns și îi pot face rău.
+- **Nu așa:** „Activează amigdala ca să cumpere pe loc” nu e o metodă, ci o poveste de vânzare. Comunicarea subliminală e interzisă de Codul RAC (art. 1.6) și de Legea 148/2000, art. 6 (citit într-o copie neoficială, din 2008). Legea europeană a inteligenței artificiale (art. 5) interzice sistemele care manipulează omul pe ascuns și îi pot face rău.
 - **Legi din Nous:** `deturnare-amigdala`, `salienta`, `marker-somatic`, `protocol-fmri`, `protocol-mituri`
 - **Surse:**
   - [Codul de Practică în Comunicarea Comercială, RAC, art. 2 lit. c (versiunea aprobată la 15 decembrie 2025)](https://www.rac.ro/ro/cod/codul-de-practic%C4%82-%C3%8En-comunicarea-comercial%C4%82). Cuvintele științifice nu trebuie să lase impresia falsă că afirmația despre produs are o dovadă științifică. „să folosească vocabularul și terminologia științifică în așa fel încât să nu sugereze în mod fals că afirmația privind produsul are susținere științifică”
@@ -304,7 +304,7 @@ Krause & Rucker: cifrele vin din prezentarea școlii Kellogg, nu din articol. Ch
 
 Zaltman: am verificat în textul cărții (o copie pe archive.org, pe care nu o recomand ca link public) că propoziția despre 95% trimite la nota 39, o listă de cărți, nu la o măsurătoare.
 
-Lege: am citit Directiva 2005/29/CE în română, text consolidat la 27.09.2026. legislatie.just.ro și anpc.ro nu s-au deschis, deci legea română care o preia (din memorie, 363/2007) și Legea 148/2000 privind publicitatea trebuie verificate de cine se ocupă de lege. Codul RAC e autoreglementare, nu lege.
+Lege: am citit în română Directiva 2005/29/CE, consolidată la 27.09.2026, și [Legea 363/2007](https://www.rubinian.com/legea-363-2007-combaterea-practicilor-incorecte-ale-comerciantilor), care o preia, consolidată la 21 decembrie 2026 pe un site neoficial. Punctul 12 e la fel în amândouă, la practici înșelătoare; punctul 30 din directivă e punctul 7 de la practici agresive, iar punctul 23c e punctul 27 de la cele înșelătoare. Din Legea 148/2000 privind publicitatea am citit numai articolul 6, în forma din 2008; el interzice reclama care „exploatează superstiţiile, credulitatea sau frica persoanelor”. Forma la zi n-am găsit-o: legislatie.just.ro și anpc.ro nu s-au deschis. Codul RAC e autoreglementare, nu lege.
 
 Meta: am citit fragmente scurte din versiunea din 23 iulie 2026; de reverificat înainte de publicare.
 

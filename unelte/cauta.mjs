@@ -1,6 +1,7 @@
 // Ce știm despre ceva? Caută în legi, în regulile filtrului, în ce s-a învățat și în cercetare. Înțelege cuvintele după
 // rădăcină și după sens: „discount” găsește și „reducere” (lista e în cuvinte.mjs).
 //   npm run cauta -- pret livrare          cele mai potrivite răspunsuri, cu statutul lor
+//   npm run cauta -- cum raspund unui client suparat          la fel, cu o întrebare întreagă
 //   npm run cauta -- lege:ancorare         o lege întreagă; la fel clip:g3, film:y15, reclama:r20
 // De rulat înainte să scrii ceva nou: poate există deja sau spune pe dos.
 import fs from "node:fs";
@@ -10,6 +11,12 @@ import { fromPage } from "../laborator/construieste.mjs";
 import { potrivesc, radacini } from "./cuvinte.mjs";
 import { citeste, root } from "./invatat.mjs";
 import { legileDeAcum } from "./legi.mjs";
+
+// Aceleași întrebări-model ca în aplicație și în pagină, ca o întrebare să ducă peste tot la aceleași legi.
+const { lawsFor } = fromPage(
+  ["lawsFor"],
+  ["@src/lib/nous/data/intrebari.ts", "@src/lib/nous/intrebari.ts"],
+);
 
 const REGULI = { clip: "G_META", film: "Y_META", reclama: "R_META" };
 const CERCETARE = "reclame/cercetare";
@@ -137,15 +144,22 @@ export function potrivite(intrebare, lucruri, cate = 12) {
     .slice(0, cate);
 }
 
+// Legile, întâi după cum e pusă întrebarea, apoi după cuvintele ei: „cine spune primul prețul” nu are niciun cuvânt din
+// titlul legii care îi răspunde.
+function legile(intrebare, dupaCuvinte, lucruri) {
+  const nume = (item) => item.id.replace("lege:", "");
+  return lawsFor(intrebare, dupaCuvinte.map(nume))
+    .map((id) => lucruri.find((item) => item.id === `lege:${id}`))
+    .filter(Boolean);
+}
+
 // Răspunsurile, pe feluri: din fiecare, doar ce se potrivește aproape la fel de bine ca primul.
 export function raspunsuri(intrebare, lucruri) {
   const gasite = potrivite(intrebare, lucruri, 60);
-  return FELURI.map(([nume, potrivit]) => ({
-    nume,
-    parte: gasite
-      .filter((item) => potrivit(item.id) && item.puncte >= gasite[0].puncte / 3)
-      .slice(0, 5),
-  })).filter(({ parte }) => parte.length);
+  return FELURI.map(([nume, potrivit]) => {
+    const parte = gasite.filter((item) => potrivit(item.id) && item.puncte >= gasite[0].puncte / 3);
+    return { nume, parte: nume === "LEGI" ? legile(intrebare, parte, lucruri) : parte.slice(0, 5) };
+  }).filter(({ parte }) => parte.length);
 }
 
 // Un câmp, scris ca să se poată citi: listele pe rânduri, golurile spuse pe nume.

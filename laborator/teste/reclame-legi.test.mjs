@@ -388,7 +388,7 @@ const CASES = {
 };
 
 /* ---------- fiecare regulă, pe textele ei ---------- */
-const PLAIN = /^[\u0000-\u007f\u2010-\u201f]*$/;
+const PLAIN = /^[\n -~\u2010-\u201f]*$/;
 describe("regulile din legile noi", () => {
   for (const [id, { trec, pica }] of Object.entries(CASES))
     it(`${id}. ${P.R_META[id].name}`, () => {

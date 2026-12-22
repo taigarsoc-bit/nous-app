@@ -212,7 +212,7 @@ export const batchLoyal: Entry[] = [
     substrate:
       "Nu e o scanare a creierului. S-au folosit orele din urmărirea coletelor și nota de la 1 la 5 pe care clientul o dă livrării.",
     evidence:
-      "Bray, Manufacturing & Service Operations Management, 2023, 25:812–826, citit pe secțiuni: livrări ale firmei Cainiao (Alibaba), ianuarie–iulie 2017. Fiecare avea între 4 și 10 mișcări pe care omul le vedea în aplicație. Nota medie: 4,82 din 5. Când mișcările se mutau, în medie, de la o cincime din drum la patru cincimi, nota era mai mare cu 0,05 puncte, cât 1,1 zile de livrare mai rapidă. Autorul a încercat și socoteli care izolează cauza, de pildă după ziua din săptămână, și au ieșit în aceeași direcție. Pentru experiențe de tot felul, o sinteză cu 174 de rezultate (Alaybek și colab., Organizational Behavior and Human Decision Processes, 2022, 170:104149, am citit rezumatul) spune că vârful și finalul se leagă puternic de nota de după (0,58 [0,49; 0,66]), dar media întregii experiențe se leagă la fel de puternic. Cât a durat, aproape deloc. Sinteza are o îndreptare din 2024, pe care n-am putut-o deschide.",
+      "Bray, Manufacturing & Service Operations Management, 2023, 25:812–826, citit pe secțiuni: livrări ale firmei Cainiao (Alibaba), ianuarie–iulie 2017. Fiecare avea între 4 și 10 mișcări pe care omul le vedea în aplicație. Nota medie: 4,82 din 5. Când mișcările se mutau, în medie, de la o cincime din drum la patru cincimi, nota era mai mare cu 0,05 puncte, cât 1,1 zile de livrare mai rapidă. Autorul a încercat și socoteli care izolează cauza, de pildă după ziua din săptămână, și au ieșit în aceeași direcție. Pentru experiențe de tot felul, o sinteză cu 174 de rezultate (Alaybek și colab., Organizational Behavior and Human Decision Processes, 2022, 170:104149, am citit rezumatul) spune că vârful și finalul se leagă puternic de nota de după (0,58 [0,49; 0,66]), dar media întregii experiențe se leagă la fel de puternic. Cât a durat, aproape deloc. Sinteza are o îndreptare din 2024. Textul ei n-am putut să-l deschidem, dar în tabelele îndreptate, puse de autori pe osf.io/74tph, legăturile rămân: 0,53 la vârf și final, 0,60 la medie, 0,04 la durată.",
     signature: "„Trei zile stă pe loc, tocmai acum, când trebuia să ajungă.”",
     recognize:
       "Pune pe o linie toate veștile pe care le primește clientul de la comandă până la ușă. Dacă sunt toate în prima zi și apoi tăcere, ai pus greutatea la capătul greșit.",
@@ -346,7 +346,7 @@ export const batchLoyal: Entry[] = [
     kicker:
       "Miller, Sahni & Strulov-Shlain, manuscris, 2026 · Einav, Klopack & Mahoney, American Economic Review, 2025",
     summary:
-      "Un ziar european a pus în fața a 1,4 milioane de cititori o probă care la final fie se prelungea singură, fie se oprea singură. Pe cea cu prelungire au luat-o cu 35% mai puțini oameni, iar în 20 de luni a strâns cu 23% mai puțini abonați, cu tot cu probă; fără ea, cu 7%. Banii în plus de la început, de la cei care nu opreau plata, n-au mai fost siguri după 16 luni. Mulți știu că vor uita și se feresc.",
+      "Un ziar european a pus în fața a 1,4 milioane de cititori o probă care la final fie se prelungea singură, fie se oprea singură. Pe cea cu prelungire au luat-o cu 35% mai puțini oameni. Cu tot cu cele 20 de luni de după, a strâns cu 23% mai puțini abonați; numai în acele 20 de luni, cu 7%. Banii în plus de la început, de la cei care nu opreau plata, n-au mai fost siguri din luna 16. Mulți știu că vor uita și se feresc.",
     mechanism:
       "Cine a plătit luni întregi pentru ceva uitat citește altfel „se reînnoiește automat”. Autorii socotesc că cei mai mulți dintre cei care uită știu asta despre ei. Cine intră totuși rămâne din inerție, nu din plăcere: abonații prelungiți automat aproape că nu deschideau ziarul. E o explicație probabilă, sprijinită de date.",
     substrate:
@@ -369,7 +369,7 @@ export const batchLoyal: Entry[] = [
         cite: "Miller, Sahni & Strulov-Shlain, manuscris, 2026",
         n: "1.389.869 de cititori ai unui ziar european, cu oferta trasă la sorți",
         result:
-          "Prelungirea automată: −35% la luarea probei și −23% abonați în 20 de luni, cu tot cu probă; fără ea, −7%. Încasările, mai mari la început, n-au mai fost sigur mai mari din luna 16.",
+          "Prelungirea automată: −35% la luarea probei. Cu tot cu cele 20 de luni de după, −23% abonați; numai în acele 20 de luni, −7%. Încasările, mai mari la început, n-au mai fost sigur mai mari din luna 16.",
         status: "ține",
       },
       {
@@ -409,7 +409,7 @@ export const batchLoyal: Entry[] = [
     design:
       "Întreabă fiecare client nou de unde a aflat de tine și notează. După un an, vezi câți din fiecare fel mai cumpără: abia atunci știi cât merită să dai pentru o recomandare. Cere recomandări de la cei care cumpără de măcar șase luni și par că rămân, cum sfătuiesc autorii. E-mailul de după a treia comandă e un loc bun; la un canal, un clip pentru abonații vechi. Când pleacă un client care ți-a adus oameni, scrie-le și lor: ei sunt următorii care pot pleca. Locurile și ultimul sfat sunt ideile noastre, neîncercate.",
     refuse:
-      "Nu plăti oameni ca să pretindă că sunt clienți încântați: recomandările false sunt pe lista neagră (Legea 363/2007, anexa 1, practici înșelătoare, punctul 27). Nici nu face un sistem în care se câștigă din oameni aduși, nu din produse: tot acolo, punctul 14.",
+      "Nu plăti oameni ca să pretindă că sunt clienți încântați: recomandările false sunt pe lista neagră (Legea 363/2007, anexa 1, practici înșelătoare, punctul 27). Nici nu face un sistem în care omul plătește ca să intre și câștigă mai ales din alți oameni aduși, nu din produse vândute: tot acolo, punctul 14.",
     limits:
       "Nu s-a tras la sorți: cine are un prieten client poate fi din start altfel. Diferența de la bancă e de trei oameni din o sută. Banca și telecomunicațiile au contracte; la un magazin, unde pleci fără să spui, nu știm. Repetarea și studiul din telecomunicații le-am citit doar în rezumat.",
     tags: ["schmitt", "skiera", "bulte", "armelini", "wolters", "gedenk", "referral"],
@@ -707,7 +707,7 @@ export const batchLoyal: Entry[] = [
     design:
       "Compară-te cu magazine de mărimea ta. Dacă vrei să crești, pune grosul banilor în a fi găsit de oameni care n-au cumpărat niciodată de la tine: reclamă, căutare, clipuri pentru cine nu te știe. E sfatul pe care autorii îl trag din regulă, nu un test. Revenirea ține-o ușoară: comandă din nou dintr-un clic, un mesaj când se termină produsul. La un canal mic bănuim că e la fel, deci fă clipuri care se înțeleg fără cele dinainte. Proba: în fiecare lună scrie două numere, câți clienți noi ai avut și câte comenzi pe client. Când vânzările cresc, vezi care s-a mișcat.",
     refuse:
-      "Nu te da drept mare: „mii de clienți fideli” când ai zeci e o informație falsă, adică acțiune înșelătoare (Legea 363/2007, articolul 6).",
+      "Nu te da drept mare: „mii de clienți fideli” când ai zeci e o informație falsă și poate fi acțiune înșelătoare (Legea 363/2007, articolul 6).",
     limits:
       "E o regularitate între mărci, nu un test: nu spune ce se întâmplă dacă lucrezi un an la fidelitate. Cele două lucrări despre regulă le-am citit în rezumat, fără mărimi. Institutul care o apără o folosește și ca argument pentru reclamă către toată lumea. Există mărci mici cu clienți foarte fideli.",
     tags: ["ehrenberg", "goodhardt", "barwise", "jeopardy"],
@@ -765,10 +765,10 @@ export const batchLoyal: Entry[] = [
     protocols: [
       {
         cite: "TARP, cifra „de cinci ori”, anii '80",
-        n: "trei surse deschise de noi, niciun studiu cu metodă",
+        n: "nu e un experiment cu N citit aici. trei surse deschise de noi, niciun studiu cu metodă",
         result:
           "Cifra e dată fără an, fără firme și fără fel de măsurare. Cercetătorii care i-au luat urma o numesc mit.",
-        status: "mort",
+        status: "contestat",
       },
       {
         cite: "Reinartz & Kumar, J. Marketing, 2000",
