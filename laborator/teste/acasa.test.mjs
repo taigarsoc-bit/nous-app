@@ -299,6 +299,9 @@ describe("chatul știe toate legile", () => {
     assert.match(p, /o poză/);
     assert.match(home.hAnswerPrompt({ total: 231 }), /niciuna nu s-a potrivit/);
     assert.doesNotMatch(home.hAnswerPrompt({ total: 231 }), /undefined/);
+    // Cine cere ceva de dincolo de linii primește din prima varianta cinstită, nu o predică.
+    assert.match(p, /Îi dai din prima varianta cinstită/);
+    assert.match(p, /Fără predică/);
   });
   it("regulile de lege și cele învățate se găsesc după vorbele omului", () => {
     assert.equal(home.hRules("cum scriu prețul cu livrare?")[0], "r19");

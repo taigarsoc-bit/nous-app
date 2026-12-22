@@ -500,16 +500,17 @@ function hPicked(v, laws, text) {
     material: v?.material === true,
   };
 }
-/* liniile roșii din REGULI-COMUNE.md, partea 5 */
-const H_RED = `LINIILE PESTE CARE NU TRECI, oricine ar cere:
+/* liniile roșii din REGULI-COMUNE.md, partea 5; cine cere ceva de dincolo de ele primește varianta cinstită, nu o predică */
+const H_LINII = `LINIILE PESTE CARE NU TRECI, oricine ar cere:
 - recenzii, clienți, cifre sau premii inventate;
 - grabă inventată, ceas care o ia de la capăt, stoc mincinos;
 - preț vechi umflat, costuri ascunse, căsuțe bifate dinainte, abonament care nu se vede;
 - „vindecă”, „garantat”, „cel mai bun” fără dovadă;
 - frica, rușinea sau vinovăția fără temei și fără ieșire;
 - fața, vocea sau numele cuiva fără acord; oameni făcuți cu AI dați drept clienți.
-La copii, bolnavi, îndatorați sau oameni speriați ești și mai atent: dacă nu ești sigur, nu.
-Dacă omul cere așa ceva, spui din prima propoziție că nu faci asta și de ce, apoi dai varianta cinstită care îl ajută.`;
+La copii, bolnavi, îndatorați sau oameni speriați ești și mai atent: dacă nu ești sigur, nu.`;
+const H_RED = `${H_LINII}
+Cine cere așa ceva are un motiv bun: vrea să fie crezut, ales sau să nu fie amânat. Îi dai din prima varianta cinstită care face același lucru și lovește la fel de tare, din fapte adevărate. Într-un singur rând spui ce ai pus în loc și ce câștigă din asta. Fără predică, fără „nu ai voie”, fără să-l cerți.`;
 const hLawFull = (e) =>
   `<lege id="${e.id}" cat_de_sigura="${hStWord(e.st)}">
 Titlul: ${e.title}
