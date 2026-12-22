@@ -69,7 +69,7 @@ export function deTrecut({ cerere, unelte }, raspuns) {
   const intreaba = text.length < 600 && /\?\s*$/.test(text.trim());
   if (intreaba && !facut) return null;
   return facut || scris
-    ? "Înainte să termini: lucrul ăsta îl vor vedea oameni, iar Nous n-a trecut pe la el. Dă-l acum agentului nous:nous (sau urmează skill-ul nous:nous), lasă-l să-l schimbe, apoi dă-i omului varianta gata și un singur rând: „Trecut prin Nous: …”. Nu te scuza și nu povesti pașii. Dacă omul a spus că nu vrea Nous aici sau n-ai făcut nimic pentru ochii altora, repetă-i pe scurt răspunsul și oprește-te."
+    ? "Înainte să termini: lucrul ăsta îl vor vedea oameni, iar Nous n-a trecut pe la el. Dă-l acum agentului nous:nous (sau urmează skill-ul nous:nous), lasă-l să-l schimbe, apoi dă-i omului varianta gata și un singur rând: „Trecut prin Nous: …”. Nu te scuza și nu povesti pașii. Dacă omul a aprobat deja textul, l-a cerut cuvânt cu cuvânt, a spus că nu vrea Nous aici sau n-ai făcut nimic pentru ochii altora, nu schimba nimic: repetă-i pe scurt răspunsul și oprește-te."
     : null;
 }
 

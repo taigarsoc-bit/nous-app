@@ -13,7 +13,10 @@ Pagina pornește acasă (`#acasa`), cu o singură căsuță în care omul pune o
 întrebare. Tot ce urmează se întâmplă într-o discuție, sub ea.
 
 Dacă omul scrie că e în pericol, primește întâi numerele la care răspunde cineva (`src/lib/nous/pericol.ts`, același fișier ca
-în aplicație), înaintea oricărui filtru și fără să întrebe modelul.
+în aplicație), înaintea oricărui filtru și fără să întrebe modelul. La fel la „Pas cu pas”: dacă era un text de verificat, apasă
+încă o dată „Pornește analiza”. Un text de peste 600 de semne se citește mai departe, sub numere. Vorbele știute prind cam
+jumătate dintre felurile în care se spune asta. Restul îi mai poate recunoaște modelul, când se uită ce e mesajul: atunci
+filtrul nu mai pornește și apar aceleași numere. În aplicație, 112 și linia de ajutor stau tot timpul sub căsuță.
 
 1. **Ce e.** Întâi semnele sigure, fără Claude: un fișier video, linkul unui clip, „Capitolul 1” și „Capitolul 2”, „ține minte”,
    o politețe. Dacă nu ajung, o singură întrebare scurtă către Claude, care are voie să spună că nu știe. Tot el spune dacă un
@@ -91,8 +94,8 @@ sunt de la clienți adevărați”).
 
 1. Numără regulile care ies din text și din prețuri: de exemplu dacă reducerea scrisă iese la socoteală față de cel mai mic
    preț din ultimele 30 de zile.
-2. Claude se uită la imagine, citește textul de pe ea și răspunde la restul regulilor. Un răspuns fără un citat care chiar
-   e în material nu se socotește: regula rămâne „neverificată”.
+2. Claude se uită la imagine, citește textul de pe ea și răspunde la restul regulilor. Ce s-a lămurit din numărătoare nu i se
+   mai cere. Un răspuns fără un citat care chiar e în material nu se socotește: regula rămâne „neverificată”.
 3. Dacă pică o regulă de lege sau de platformă, scrie întâi „Nu o publica așa”, cu ce e de reparat.
 4. Trece materialul prin legile din atlas și scoate lista promisiunilor, cu dovada de care are nevoie fiecare.
 5. Dă sfaturi în ordinea dovezii și scrie varianta nouă, în patru pași:
@@ -130,7 +133,8 @@ pot fi lipite dintr-un chat sau dintr-un tabel: steluțele, numerele din față 
 **„Altceva”** e orice nu e reclamă, produs sau pagină: un e-mail, un mesaj, o ofertă, un meniu, un afiș, un discurs, un nume.
 Omul spune ce este, pentru cine și ce ar trebui să facă cel care îl primește. Se aplică doar regulile care țin la orice text sau
 imagine, spuse cu vorbe potrivite; prețurile stau închise până le deschide omul. O grabă falsă sau o părere inventată îl oprește
-și când nu se vinde nimic.
+și când nu se vinde nimic. Regulile despre preț, reamintiri și „pentru că meriți” vorbesc doar când se aude cel care vinde: între
+prieteni, colegi sau vecini tac, dacă autorul n-a scris că le vinde ceva („mesaj pentru vecini, vând gem”).
 
 Câteva greșeli sigure le vede pagina și fără Claude, la orice fel: vina spusă pe față („numai tu n-ai donat”), premiul pentru
 care omul plătește, câștigul garantat, promisiunea că vindecă, chiar dacă lângă ea scrie „medic”. Sumele mari promise pe lună
@@ -181,14 +185,20 @@ node laborator/teste/pagina.mjs 1/6         # doar o șesime din ele, ca să le 
 Bucățile paginii se lipesc într-un singur script, deci se văd una pe alta: un nume nu poate fi folosit de două ori. Un
 test găsește numele lipsă sau dublate și spune în ce bucată sunt.
 
+O regulă nouă spune din ce lege din atlas vine (`legi`) și are texte care trec și texte care pică. Textele cinstite care i-ar
+semăna intră în `teste/texte-cinstite.mjs`, pe care nicio regulă numărată din legi nu are voie să le certe: o alarmă falsă
+strică mai mult decât o greșeală scăpată.
+
 ## Unde merge
 
 - **În aplicația Nous**, ca primă pagină: aceeași căsuță, același chat și aceleași filtre. `aplicatie/punte.js` îi dă paginii ce
   ar fi avut în claude.ai: modelul aplicației, întrebat prin server (`src/lib/nous/cere.server.ts`), și memoria browserului
-  pentru analize, discuții și poze, deci ce faci rămâne pe aparatul tău. Căutarea pe internet și vidIQ nu există acolo. La
-  construire, `construieste.mjs` potrivește și vorbele: unde pagina spune „Claude”, aplicația spune „AI-ul”. Fiecare întrebare
-  se plătește din creditele stăpânului aplicației; limitele sunt în `cere.server.ts`. Când modelul nu răspunde, chatul
-  răspunde doar din legi, cu motorul din `src/lib/nous/agent.ts`, și spune asta.
+  pentru analize, discuții și poze, deci ce faci rămâne pe aparatul tău. Și ce îi spui să țină minte rămâne tot acolo: de
+  acolo nu-l ia nicio actualizare zilnică. Căutarea pe internet și vidIQ nu există acolo. La construire, `construieste.mjs`
+  potrivește și vorbele: unde pagina spune „Claude”, aplicația spune „AI-ul”, iar sub căsuță și la fiecare formular scrie că
+  textele le citește Grok, de la xAI. Fiecare întrebare se plătește din creditele stăpânului aplicației. Limitele din
+  `cere.server.ts` stau în memoria serverului, deci sunt o frână; lacătul e limita de bani pusă în contul xAI. Când modelul nu
+  răspunde, chatul răspunde doar din legi, cu motorul din `src/lib/nous/agent.ts`, și spune asta.
 - **În afara lor** (fișierul deschis singur, sau în claude.ai fără să fii conectat): căutarea în legi, regulile numărate din
   text, cadrele din video și atlasul. Pagina ascunde tot ce are nevoie de un AI și spune că nimic nu se salvează.
 - **Ca artefact în claude.ai**: totul. Pagina folosește acolo capabilitățile `db`, `sample` (cu imagini și căutare pe

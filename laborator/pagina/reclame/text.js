@@ -101,6 +101,8 @@ const R_CONFIRM = {
     "Reclama duce la pagina cu același produs, același preț și aceeași reducere, iar produsul e în stoc",
   eticheta:
     "Pun eticheta de reclamă a platformei și scriu unde am folosit AI pentru ceva ce pare real",
+  iesire:
+    "Cei cărora le scriu au spus „da” dinainte sau, pe e-mail, au mai cumpărat de la mine ceva asemănător, iar la final apare cine scrie și cum se oprește",
 };
 /* aceleași confirmări, spuse pentru un material care nu e reclamă */
 const R_CONFIRM_ANY = {
@@ -125,7 +127,8 @@ const rConfirm = (key, kind) =>
    fel: aceeași regulă, spusă altfel la un anumit material; ce nu apare acolo rămâne ca mai sus (vezi rMeta).
    la: la ce fel de material se aplică; by: numarat (din text și din cifrele scrise), judecat (de Claude, cu citat),
    om (confirmă omul); stop: nu se publică așa; link și citit: pagina deschisă pentru o lege sau o regulă de platformă și
-   ziua în care a fost citită. Legile și regulile platformelor se schimbă: după șase luni se citesc din nou. */
+   ziua în care a fost citită. Legile și regulile platformelor se schimbă: după șase luni se citesc din nou.
+   legi: legile din atlasul Nous din care vine regula, după numele lor; acolo stau studiile și limitele, aici nu se copiază. */
 const R_READ = "2026-12-22";
 const R_META = {
   r1: {
@@ -285,7 +288,7 @@ const R_META = {
     src: "Akpinar și Berger, Journal of Marketing Research, 2017: emoția aduce distribuiri, iar informația despre folos crește dorința de cumpărare. Cel mai bine merge emoția în care produsul face parte din poveste.",
     fix: "Scrie o propoziție de felul „face asta, ca tu să poți asta”, cu ceva ce omul poate verifica.",
     why: "Oamenii dau mai departe ce îi emoționează și cumpără când înțeleg la ce le folosește.",
-    q: "Citează propoziția care spune un folos pe care omul îl poate verifica: ce face produsul, pentru cine, cât sau în cât timp. DA doar dacă există cel puțin una. „Premium”, „de calitate” sau „cel mai bun” nu sunt folos.",
+    q: "Citează propoziția care spune un folos pe care omul îl poate verifica: ce face produsul, pentru cine, cât sau în cât timp. DA doar dacă există cel puțin una. „Premium”, „de calitate”, „cel mai bun” sau „pentru că meriți” nu sunt folos.",
     fel: {
       altceva: {
         name: "Spune concret la ce îi folosește omului",
@@ -420,7 +423,8 @@ const R_META = {
     la: R_WORDS,
     by: "numarat",
     ev: "practică",
-    src: "Practică și aritmetică: prețul final și suma economisită stau lângă procent. Alegerea între procent și sumă contează puțin (Yi și colab., Journal of Consumer Research, 2025).",
+    legi: ["reducere-in-lei"],
+    src: "Practică și aritmetică: prețul final și suma economisită stau lângă procent. Dacă atrage mai mult procentul sau suma nu e hotărât: legea „La prețuri peste 100, reducerea scrisă ca sumă pare mai mare decât procentul” din atlas e contestată. Într-un singur restaurant, câte o zi de fiecare, același fel redus s-a vândut mai bine când scria cât economisești (71 și 65 de bucăți) decât doar cu prețul vechi și cel nou (40) (Pham, teză, 2013).",
     fix: "Scrie prețul final și suma economisită lângă procent și refă socoteala.",
     why: "Cine vede „−50%” și află apoi o condiție se simte păcălit.",
   },
@@ -472,6 +476,7 @@ const R_META = {
     by: "judecat",
     ev: "lege",
     stop: true,
+    legi: ["zero-lei", "trial-abonament"],
     src: "Legea 363/2007, anexa 1, practici înșelătoare, punctul 20: nu spui „gratis” dacă omul plătește altceva decât costul de neocolit al răspunsului și al livrării.",
     link: "https://www.rubinian.com/legea-363-2007-combaterea-practicilor-incorecte-ale-comerciantilor",
     citit: R_READ,
@@ -600,6 +605,7 @@ const R_META = {
     by: "judecat",
     ev: "lege",
     stop: true,
+    legi: ["pretext-gol"],
     src: "Legea 363/2007, anexa 1, practici agresive, punctul 7: e interzis să-i spui omului că îți pierzi slujba sau traiul dacă nu cumpără. Meta respinge reclamele la slăbit și cosmetice care îl fac pe om să se simtă prost cu el însuși.",
     link: "https://www.rubinian.com/legea-363-2007-combaterea-practicilor-incorecte-ale-comerciantilor",
     citit: R_READ,
@@ -610,8 +616,9 @@ const R_META = {
       altceva: {
         bad: "Îl împinge pe om cu milă, vină sau rușine",
         src: "Linie roșie din regulile noastre comune: fără rușine sau vină fără temei. Când vinzi ceva, ține și de lege: Legea 363/2007, anexa 1, practici agresive, punctul 7.",
-        fix: "Scoate vina sau rușinea. Spune simplu de ce e nevoie și ce poate face omul.",
-        q: "Îl face materialul pe om să se simtă vinovat, rușinat sau dator ca să facă ce i se cere („o mamă bună ar veni”, „numai tu n-ai plătit”, „ne dezamăgești”)? O nevoie adevărată, spusă simplu, e în regulă. DA dacă nu există așa ceva.",
+        legi: ["cerere-nerostita", "libertate-rostita"],
+        fix: "Scoate vina sau rușinea. Spune simplu de ce e nevoie, ce poate face omul și că poate spune nu.",
+        q: "Îl face materialul pe om să se simtă vinovat, rușinat sau dator ca să facă ce i se cere („o mamă bună ar veni”, „numai tu n-ai plătit”, „ne dezamăgești”) ori nu-i lasă loc să spună nu („nu accept un refuz”)? O nevoie adevărată, spusă simplu, e în regulă. DA dacă nu există așa ceva.",
       },
     },
   },
@@ -864,6 +871,7 @@ const R_META = {
     la: R_SEARCH,
     by: "judecat",
     ev: "practică",
+    legi: ["ghicitul-titlurilor"],
     src: "Google Ads, „About Ad Strength”, citită la 22 decembrie 2026: cere titluri și descrieri unice și spune să nu repeți aceleași cuvinte, fraze sau idei. E sfatul platformei; n-am găsit un test făcut de altcineva.",
     fix: "Păstrează-l pe cel mai limpede. În locul celuilalt pune o idee nouă: un fapt, prețul, livrarea, ce face omul.",
     why: "Google pune până la trei titluri unul lângă altul. Dacă spun același lucru, ai pierdut un loc.",
@@ -874,8 +882,9 @@ const R_META = {
     bad: "Cuvintele căutate nu stau bine în titluri",
     la: R_SEARCH,
     by: "numarat",
-    ev: "practică",
-    src: "Google Ads, „About responsive search ads” și „About Ad Strength”, citite la 22 decembrie 2026: pune măcar un cuvânt căutat în titluri, întreg, în același titlu, și scrie titluri cât mai diferite. Pragul „în cel mult două din trei titluri” e al nostru.",
+    ev: "studiu",
+    legi: ["ecoul-interogarii"],
+    src: "Yue, Patel și Roehrig, World Wide Web Conference, 2010 (439.246 de clicuri pe Google, pe rezultate obișnuite, nu pe reclame): vorba căutată a ajutat puțin în titlu și aproape deloc în descriere. Google Ads, „About responsive search ads” și „About Ad Strength”, citite la 22 decembrie 2026, cer același lucru, cu titluri cât mai diferite. Pragul „în cel mult două din trei titluri” e al nostru.",
     fix: "Pune cuvintele căutate, spuse firesc, în 2–4 titluri. Restul titlurilor spun altceva.",
     why: "Omul se uită după vorbele pe care le-a căutat. Dacă le vede în fiecare titlu, nu află nimic în plus.",
   },
@@ -965,10 +974,11 @@ const R_META = {
     la: R_ANY,
     by: "judecat",
     ev: "practică",
+    legi: ["cere-pasul", "taie-randuri"],
     src: "Liaukonyte, Teixeira și Wilbur, Marketing Science, 2015, dar pe reclame TV: cele care cereau un pas anume au adus mai multe vizite în minutele de după. La mesaje, discursuri sau afișe n-am găsit un test, deci aici e practică.",
     fix: "Încheie cu o singură cerere: ce face omul, unde și până când. De pildă: „Răspunde-mi până joi cu ora care ți se potrivește.”",
     why: "Cine e de acord are nevoie să știe ce face acum. Două cereri se încurcă între ele.",
-    q: "La CE VREA AUTORUL scrie ce ar trebui să facă omul după; dacă nu scrie nimic, o scoți din material. Se înțelege ce are de făcut, un singur lucru, ușor de făcut pe loc? NU dacă cererea lipsește, e ascunsă sau sunt mai multe la fel de tari. NA dacă materialul doar informează, urează sau numește ceva și nu trebuie să ceară nimic.",
+    q: "La CE VREA AUTORUL scrie ce ar trebui să facă omul după; dacă nu scrie nimic, o scoți din material. Se înțelege ce are de făcut, un singur lucru, ușor de făcut pe loc? NU dacă cererea lipsește, e ascunsă, vine abia la coada unui mesaj lung sau sunt mai multe la fel de tari. NA dacă materialul doar informează, urează sau numește ceva și nu trebuie să ceară nimic.",
   },
   r59: {
     name: "Omul are tot ce-i trebuie ca să facă pasul",
@@ -980,6 +990,198 @@ const R_META = {
     fix: "Adaugă ce lipsește: când, unde, cât costă, cât durează, pe cine întreabă.",
     why: "Dacă trebuie să mai întrebe ceva, omul amână și poate uita.",
     q: "Citește ca omul căruia îi e făcut materialul. Ce ar trebui să mai întrebe înainte să facă pasul: când, unde, cât costă, cât durează, cine e, cum ajunge, până când? NU dacă lipsește ceva fără de care nu poate face pasul; citează cererea și spune la „de_ce” ce lipsește. NA dacă nu i se cere nimic.",
+  },
+  /* de aici în jos: regulile scoase din legile despre oferte, măsurat, căutare, mesaje și discuții */
+  r60: {
+    name: "Prețul pe zi stă lângă prețul întreg",
+    bad: "Prețul pe zi ascunde cât plătește omul",
+    la: R_WORDS,
+    by: "numarat",
+    ev: "lege",
+    stop: true,
+    legi: ["lei-pe-zi"],
+    src: "Legea 363/2007, art. 7 alin. (4) lit. c): prețul cu toate taxele e o informație esențială; cine o ascunde sau o spune neclar îl înșală pe om. Hershfield, Shu și Benartzi, Marketing Science, 2020 (8.931 de oameni, într-o aplicație de economisit): „5 dolari pe zi” au acceptat 29,9%, aceeași sumă spusă pe lună, 7,1%.",
+    link: "https://www.rubinian.com/legea-363-2007-combaterea-practicilor-incorecte-ale-comerciantilor",
+    citit: R_READ,
+    fix: "Scrie întâi cât plătește omul cu totul, apoi suma pe zi: „365 de lei pe an, adică 1 leu pe zi”.",
+    why: "Suma pe zi pare mică tocmai fiindcă nu se vede cât se adună.",
+  },
+  r61: {
+    name: "Totalul e scris, nu lăsat la adunat",
+    bad: "Omul trebuie să adune singur prețul",
+    la: rNot(R_WORDS, "reclama-google"),
+    by: "numarat",
+    ev: "practică",
+    legi: ["taxe-desprinse", "plusul-afisat"],
+    src: "Morwitz, Greenleaf și Johnson, Journal of Marketing Research, 1998: cu prețul împărțit în două, oamenii și-au amintit un total mai mic. Köcher și colab., Marketing Letters, 2024 (138.026 de vizitatori ai unui magazin de haine): când lângă setul mare scria doar diferența, l-au luat ceva mai mulți. Fără total se poate vinde mai mult; tocmai de aceea îl scrii.",
+    fix: "Scrie întâi totalul, apoi bucățile: „1.050 de lei: masa 900, montajul 150”. La varianta mai mare, scrie totalul și, lângă el, diferența.",
+    why: "Cine adună singur greșește ușor și află suma adevărată abia la plată.",
+  },
+  r62: {
+    name: "Prețul e arătat, nu lăudat",
+    bad: "Lauzi prețul în loc să-l arăți",
+    la: R_WORDS,
+    by: "numarat",
+    ev: "practică",
+    legi: ["cifra-indrazneata", "scump-si-bun"],
+    src: "Maaravi, Ganzach și Pazy, Journal of Personality and Social Psychology, 2011, al treilea experiment (92 de oameni, o negociere pentru un apartament): „e un preț corect”, scris lângă o cerere exagerată, i-a făcut pe cumpărători să ofere mai puțin; lângă o cerere obișnuită n-a schimbat nimic. Pe texte de vânzare n-am găsit un test.",
+    fix: "Scrie suma și ce intră în ea: „149 de lei, cu husă și livrare”. Lauda o scoți.",
+    why: "Oricine vinde spune că are preț bun. Suma și ce primești pentru ea se pot verifica.",
+  },
+  r63: {
+    name: "Procentul spune din câți oameni vine",
+    bad: "Procentul nu spune din câți oameni vine",
+    la: R_WORDS,
+    by: "numarat",
+    ev: "studiu",
+    legi: ["blestemul-castigatorului"],
+    src: "Kohavi și colab., Econ Journal Watch, 2026 (peste 7 milioane de oameni): un buton de pe un site, care la primul test, cu 919 vizite, adusese +55% clicuri, refăcut la scară mare a adus vreo 0,2%, poate zero. Că la „9 din 10 cliente” e la fel e părerea noastră.",
+    fix: "Scrie lângă procent numărul: „din 212 cliente, 187 au comandat din nou”. Dacă au fost puțini, spune-o.",
+    why: "Din puțini oameni iese ușor un procent mare, din noroc.",
+  },
+  r64: {
+    name: "Codul de reducere are condițiile lângă el",
+    bad: "Codul de reducere n-are nicio condiție scrisă",
+    la: rNot(R_WORDS, "reclama-google"),
+    by: "numarat",
+    ev: "lege",
+    legi: ["cod-nefolosit"],
+    src: "Legea 365/2002, art. 6 alin. (2) lit. c): la reduceri, premii și cadouri, condițiile trebuie să fie ușor de găsit și spuse limpede.",
+    link: "https://legeaz.net/legea-365-2002-comertului-electronic/articolul-6-furnizarea-serviciilor-societatii-informationale",
+    citit: R_READ,
+    fix: "Scrie până când merge codul, la ce și de la ce sumă. Dacă merge oricând, la orice, spune și asta.",
+    why: "Cine află abia la plată că nu merge pleacă supărat.",
+  },
+  r65: {
+    name: "După „pentru că” vine un motiv adevărat",
+    bad: "„Pentru că” nu aduce niciun motiv",
+    la: R_WORDS,
+    by: "numarat",
+    ev: "practică",
+    legi: ["pretext-gol"],
+    src: "Langer, Blank și Chanowitz, 1978 (120 de oameni la un copiator): motivul gol a mers doar la o rugăminte mică. Folkes, 1985, a repetat testul de două ori și n-a găsit nicio diferență sigură. Pe texte de vânzare n-am găsit un test.",
+    fix: "Pune motivul adevărat: „Cerem avans 30%, pentru că tăiem lemnul pe măsura ta.” Dacă n-ai unul, taie vorba.",
+    why: "„Pentru că meriți” s-ar potrivi oriunde, deci nu spune nimic.",
+  },
+  r66: {
+    name: "Cuvinte întregi, nu prescurtări de chat",
+    bad: "Scrii prescurtat, ca pe chat",
+    la: R_WORDS,
+    by: "numarat",
+    ev: "studiu",
+    legi: ["prescurtari"],
+    src: "Fang, Zhang și Maglio, Journal of Experimental Psychology: General, 2025 (opt studii, 5.306 oameni; citit rezumatul): cine scrie prescurtat pare mai puțin sincer și primește mai rar răspuns. Au fost discuții între oameni, nu între o firmă și un client.",
+    fix: "Scrie cuvintele întregi, mai ales în primul mesaj și când ceri ceva.",
+    why: "O prescurtare pare să spună că omul nu merita efortul.",
+  },
+  r67: {
+    name: "Reamintești doar ce a început omul",
+    bad: "O ofertă se dă drept reamintire",
+    la: R_ANY,
+    by: "numarat",
+    ev: "lege",
+    legi: ["reamintirile", "reamintire-grabita"],
+    src: "Legea 365/2002, art. 6 alin. (2) lit. a): un mesaj comercial trebuie să se vadă limpede că e comercial. O reamintire adevărată ajută puțin: un SMS despre un vaccin a adus cam doi oameni în plus la sută (Milkman și colab., PNAS, 2022, 689.693 de oameni).",
+    link: "https://legeaz.net/legea-365-2002-comertului-electronic/articolul-6-furnizarea-serviciilor-societatii-informationale",
+    citit: R_READ,
+    fix: "Spune din primul rând ce ai de oferit. „Reamintire” păstrezi pentru o programare, o plată sau un colet.",
+    why: "Cine deschide crezând că a uitat ceva și găsește o ofertă nu te mai crede data viitoare.",
+  },
+  r68: {
+    name: "Mesajul cu oferte spune cine scrie și cum se oprește",
+    bad: "Mesajul cu oferte n-are o ieșire",
+    la: R_ANY,
+    by: "numarat",
+    ev: "lege",
+    legi: ["newsletter-rar"],
+    src: "Legea 506/2004, art. 12: oferte prin e-mail, SMS sau alt mesaj trimiți doar cui a spus „da” dinainte; unui client îi poți scrie pe e-mail despre lucruri asemănătoare cu ce a luat. În e-mail nu ascunzi cine ești și dai o adresă la care omul cere să te oprești.",
+    link: "https://www.rubinian.com/legea-506-2004-prelucrarea-datelor-personale-protectia-vietii-private-comunicatii-electronice",
+    citit: R_READ,
+    fix: "Pune la final cine scrie și cum se oprește: „Nu mai vrei mesaje? Răspunde STOP.”",
+    why: "Cine nu găsește ieșirea se supără, iar pentru oferte trimise fără acord legea dă amenzi mari.",
+  },
+  r69: {
+    name: "Mesajul care cere ceva e scurt",
+    bad: "Mesajul e prea lung pentru ce cere",
+    la: R_ANY,
+    by: "numarat",
+    ev: "practică",
+    legi: ["taie-randuri"],
+    src: "Rogers și Lasky-Fink, Boston Globe, 2020: un e-mail cu un chestionar, trimis la 7.002 oameni. Au intrat în el 4,8% dintre cei care l-au primit cu 49 de cuvinte și 2,7% dintre cei care l-au primit cu 127. E povestit de autori, nu publicat într-o revistă de știință. Pragul de 120 de cuvinte e al nostru.",
+    fix: "Pune cererea în primul rând, cu termenul ei. Apoi taie tot ce nu-l ajută pe om să răspundă.",
+    why: "Omul ocupat se uită o clipă. Dacă nu vede repede ce vrei, amână.",
+  },
+  r70: {
+    name: "La telefon spui din prima cine ești și că vinzi ceva",
+    bad: "Nu spui de la început cine sună și că vinzi ceva",
+    la: R_ANY,
+    by: "numarat",
+    ev: "lege",
+    stop: true,
+    legi: ["apel-recitat"],
+    src: "OUG 34/2014, art. 8 alin. (5) și (6): cine sună ca să vândă spune la începutul discuției cine este și că apelul e comercial, iar omul e legat abia după ce semnează oferta sau își trimite acordul în scris. Legea 506/2004, art. 12: pentru oferte la telefon îți trebuie acordul lui dinainte.",
+    link: "https://www.rubinian.com/oug-34-2014-drepturile-consumatorilor-contracte-cu-profesionistii",
+    citit: R_READ,
+    fix: "Începe cu numele tău și al firmei, apoi „vă sun cu o ofertă”. Spune-le cu vorbele tale, nu le citi.",
+    why: "Omul care află la mijloc că i se vinde ceva se simte păcălit și închide.",
+  },
+  r71: {
+    name: "Răspunsul spune cine se ocupă și până când",
+    bad: "Nu se știe cine se ocupă și până când",
+    la: R_ANY,
+    by: "numarat",
+    ev: "practică",
+    legi: ["eu-nu-noi", "viteza-raspunsului"],
+    src: "Packard, Moore și McFerran, Journal of Marketing Research, 2018: 211 studenți, puși în locul clientului, au fost mai mulțumiți de răspunsul scris cu „eu” decât de același răspuns scris cu „noi”. La 1.277 de clienți adevărați, „eu” a mers împreună cu mai multe cumpărături, dar asta e o legătură, nu o dovadă. Despre termenul spus de la început n-am găsit un test.",
+    fix: "Scrie la persoana întâi, cu o oră sau cu o zi: „Verific la depozit și vă scriu până la 15.” Dacă răspunde un program, spune că e automat și când vine un om.",
+    why: "Omul care nu știe când revii întreabă din nou sau pleacă.",
+  },
+  r72: {
+    name: "Cuvinte pe înțelesul oricui",
+    bad: "Are cuvinte pe care omul nu le știe",
+    la: R_WORDS,
+    by: "judecat",
+    ev: "studiu",
+    legi: ["jargon", "titlu-simplu"],
+    src: "Bullock, Colón Amill, Shulman și Dixon, Public Understanding of Science, 2019 (650 de oameni): textele pline de termeni s-au citit mai greu și au fost primite mai rece. Shulman, Markowitz și Rogers, Science Advances, 2024 (30.035 de teste cu titluri de știri): cele simple au strâns doar puțin mai multe clicuri. Nu s-au măsurat vânzări.",
+    fix: "Spune ce înseamnă pentru om: „nu se vede prin el”, nu „180 g/m²”. Măsura exactă o pui mai jos, la detalii.",
+    why: "Cine dă de un cuvânt pe care nu-l știe își zice că nu e pentru el.",
+    q: "Caută cuvinte pe care omul căruia îi e făcut materialul nu le-ar folosi la o cafea: termeni de specialitate, prescurtări, cuvinte englezești, vorbe știute doar de cel care scrie. NU dacă de unul dintre ele depinde să înțeleagă ce i se spune și nu e lămurit pe loc; citează-l. Un cod, un material sau o măsură puse ca detaliu sunt în regulă. DA dacă toate se înțeleg.",
+  },
+  r73: {
+    name: "Răspunsul la o plângere începe cu ce a pățit omul",
+    bad: "Răspunsul ar merge sub orice plângere",
+    la: R_ANY,
+    by: "judecat",
+    ev: "studiu",
+    legi: ["plangere-ascultata", "replica-publica"],
+    src: "Herhausen și colab., Journal of Marketing, 2023 (6.314 plângeri adevărate): oamenii furioși au mulțumit mai des când răspunsul le recunoștea supărarea. Tran și colab., Journal of the Academy of Marketing Science, 2026 (1.198 de oameni): cei care citesc de pe margine ar cumpăra mai degrabă când se vede că firma a înțeles ce s-a întâmplat. S-au măsurat mulțumiri și intenții, nu vânzări.",
+    fix: "Începe cu ce i s-a întâmplat lui: „Vaza a ajuns spartă și ați rămas fără cadou.” Dacă e foarte supărat și are dreptate, spune-i întâi asta. Apoi scrie ce faci și până când.",
+    why: "O scuză de-a gata îi arată omului că nu l-a citit nimeni.",
+    q: "Materialul răspunde cuiva nemulțumit. După salut, una dintre primele două propoziții spune ce a pățit chiar omul acela, iar apoi se vede ce se face pentru el? NU dacă începe cu scuze de-a gata, cu laude despre firmă sau cu vina altcuiva, dacă are ironie ori dacă ar merge sub orice plângere. NA dacă nu răspunde unei plângeri.",
+  },
+  r74: {
+    name: "Omul vede ce variantă i se potrivește",
+    bad: "Nu e limpede pentru cine e fiecare variantă",
+    la: rNot(R_WORDS, "reclama-google", "reclama-video"),
+    by: "judecat",
+    ev: "practică",
+    legi: ["pachetul-mediu", "momeala-pe-raft"],
+    src: "Neumann, Böckenholt și Sinha, Journal of Consumer Psychology, 2016 (142 de rezultate adunate): din trei variante, cea din mijloc e aleasă mai des; ce scrii lângă ele nu s-a testat. O variantă pusă doar ca momeală n-a mișcat sigur alegerea pe un site adevărat (Rafaï și colab., 2022, 146.851 de căutări).",
+    fix: "Dă-le tuturor aceleași rânduri și scrie la fiecare pentru cine e: „mică, pentru două persoane”. Pe cea pe care n-ai recomanda-o nimănui, scoate-o.",
+    why: "Cine nu știe care i se potrivește amână.",
+    q: "Omul are de ales între mai multe variante sau pachete. Scrie la fiecare pentru cine e ori ce are în plus față de cealaltă, cu aceleași rânduri la toate? NU dacă omul nu poate spune care i se potrivește sau dacă una costă cât alta și dă mai puțin; citeaz-o. NA dacă e o singură variantă.",
+  },
+  r75: {
+    name: "Fiecare titlu spune ceva despre ce vinzi",
+    bad: "Ai titluri goale, care merg la orice",
+    la: R_SEARCH,
+    by: "numarat",
+    ev: "practică",
+    legi: ["titluri-vagi", "cernerea-clicurilor"],
+    src: "Aubin Le Quéré și Matias, Scientific Reports, 2025 (8.977 de teste pe un site de articole): cel mai bine au mers titlurile de la mijloc, nici prea vagi, nici cu tot răspunsul în ele. Schlangenotto și Kundisch, ECIS, 2016 (citit rezumatul): la reclame din căutări, îndemnul n-a îmbunătățit neapărat reclama. Pragul, cel mult două titluri doar cu îndemn, e al nostru.",
+    fix: "În locul fiecăruia pune un fapt: mărimea, prețul, ziua în care ajunge. Un singur îndemn ajunge.",
+    why: "Google arată cel mult trei titluri odată. Unul care merge la orice ocupă locul unuia care spune ce vinzi.",
   },
 };
 const R_JUDGE = Object.keys(R_META).filter((k) => R_META[k].by === "judecat");
@@ -998,6 +1200,7 @@ const rRule = (id, kind, ok, detail, x) => {
     why: M.why,
     fix: M.fix,
     ...(M.link ? { link: M.link, citit: M.citit } : {}),
+    ...(M.legi ? { legi: M.legi } : {}),
     ...(M.stop ? { stop: true } : {}),
     ...(x || {}),
   };
@@ -1064,7 +1267,7 @@ const lei = (v) =>
 const R_PRAISE =
   "premium|superior(?:a|i)?|exceptional(?:a|i|e)?|excelent(?:a|i|e)?|incredibil(?:a|i|e)?|uimitor(?:oare|i)?|minunat(?:a|i|e)?|magic(?:a|i|e)?|superb(?:a|i|e)?|senzational(?:a|i|e)?|revolutionar(?:a|i|e)?|fabulos(?:oasa|i)?|spectaculos(?:oasa|i)?|de vis|de top|de lux|de neratat|de exceptie|inegalabil(?:a|i|e)?|extraordinar(?:a|i|e)?|fantastic(?:a|i|e)?|perfect(?:a|i|e)?|ideal(?:a|i|e)?|de inalta calitate|de cea mai buna calitate|calitate superioara|must have|imbatabil(?:a|i|e)?|de neegalat|fara (?:egal|rival|concurenta)|ireprosabil(?:a|i|e)?|wow";
 const R_PROOF =
-  "cel mai (?!des |mult |putin |tarziu |devreme |mic pret (?:din|al) ultim)[a-z]+|cea mai [a-z]+|cei mai [a-z]+|cele mai [a-z]+|nr\\.? ?1|numarul 1|numarul unu|lider(?:ul|ii)?|singurul din|unicul|garantat(?:a|e)?|100 ?%|testat(?:a|e)? (?:clinic|dermatologic|in laborator)|dovedit(?:a|e)?|recomandat(?:a|e)? de (?:medici|specialisti|experti|doctori)|certificat(?:a|e)?|ecologic(?:a|e)?|sustenabil(?:a|e)?|prietenos cu mediul|biodegradabil(?:a|e)?|natural(?:a|e)? 100";
+  "cel mai (?!des |mult |putin |tarziu |devreme |scurt timp|mic pret (?:[a-z0-9]+ ){0,4}(?:ultim|30 (?:de )?zile|anterior|precedent))[a-z]+|cea mai [a-z]+|cei mai [a-z]+|cele mai [a-z]+|nr\\.? ?1|numarul 1|numarul unu|lider(?:ul|ii)?|singurul din|unicul|garantat(?:a|e)?|100 ?%|testat(?:a|e)? (?:clinic|dermatologic|in laborator)|dovedit(?:a|e)?|recomandat(?:a|e)? de (?:medici|specialisti|experti|doctori)|certificat(?:a|e)?|ecologic(?:a|e)?|sustenabil(?:a|e)?|prietenos cu mediul|biodegradabil(?:a|e)?|natural(?:a|e)? 100";
 /* bolile și necazurile trupului; după ele se recunoaște o promisiune de sănătate: „reduce tensiunea”, nu „reduce zgomotul” */
 const R_ILL =
   "boli|boala|durer|infect|racel|raceal|gripa|gripe|gripei|viroz|alergi|acnee|eczem|psoriaz|diabet|glicemi|colesterol|triglicerid|cancer|tumor|reumat|artr|migren|insomn|anxiet|depres|hipertens|gastrit|reflux|balonar|hemoroiz|varic|ciuperc|micoz|constipat|colit|colic|prostat|menopauz|tuse|sinuzit|astm|inflamat|crampe|febr|infarct|osteopor|anemi|leucemi|autis|hiv|sida|scleroz|alzheimer|parkinson|epileps|hepatit|ciroz";
@@ -1170,6 +1373,9 @@ const R_ASK = {
 const R_SOFT = {
   încearcă: "incearca(?:ti)?(?! sa )(?: l| o| le)?(?: gratis| gratuit)?",
   "uită-te": "vizioneaza(?:ti)?|uita te (?:la|pe)(?! (?:ce|cum|cat) )",
+  /* așa cheamă cine lucrează singur: „scrie-mi”, „sună-mă până la 18”; „sună bine” nu cheamă pe nimeni */
+  "scrie-mi sau sună-mă":
+    "suna(?:ti)? (?:ma|si|pentru|pana|azi|oricand)|scrie(?:ti)? mi|spune(?:ti)? ne|sa (?:imi|mi|ne) (?:scrie|scrii|scrieti|suna|suni|sunati)",
 };
 /* Vina, rușinea și mila, spuse pe față: „o mamă bună ar lua”, „numai tu n-ai plătit”, „dacă nu cumpărați, rămân fără
    serviciu”. Aici stau doar vorbele despre care nu poate fi îndoială; restul îl judecă Claude. */
@@ -1177,6 +1383,8 @@ const R_GAVE =
     "(?:donat|platit|semnat|votat|contribuit|cumparat|comandat|distribuit|venit|confirmat|inscris|raspuns|ajutat|adus)",
   R_DEAR =
     "(?:copilul|copiii|familia|mama|tata|parintii|sotul|sotia|iubita|iubitul|bunica|bunicii|cainele|pisica)";
+/* „Dacă nu comandați până marți, închidem atelierul pentru sărbători și reluăm pe 8” spune un program, nu cere milă. */
+const R_PAUSE = `(?! (?:[a-z0-9.]+ ){0,2}(?:pentru|pana|pe \\d|la \\d|in (?:${R_MONTHS}|vacanta|concediu)|peste|intre|si (?:reluam|revenim|redeschidem|deschidem|ne vedem|va asteptam)))`;
 const R_SHAME = [
   "(?:o |un |orice |fiecare )?(?:mama|tata|parinte|sot|sotie|bunica|fiu|fiica|barbat|femeie|gospodina|roman|crestin|om) (?:buna?|adevarata?|responsabila?|iubitoare?|iubitor|cu suflet|cu inima) (?:si |ti |i |le )?(?:n |nu )?ar(?! fi )",
   `(?:numai|doar) (?:tu (?:n ai|nu (?:te )?ai)|(?:voi|dumneavoastra) (?:n ati|nu (?:v )?ati)) (?:mai )?${R_GAVE}`,
@@ -1185,7 +1393,7 @@ const R_SHAME = [
   "(?:ne|ma) (?:dezamagesti|dezamagiti|vei dezamagi|veti dezamagi)|nu ne dezamagi(?:ti)?",
   "cum (?:mai )?(?:poti|puteti) (?:sa )?[a-z]+ (?:[a-z]+ ){0,2}stiind ca",
   "(?<! (?:nu trebuie|nu e nevoie|n ai de ce|nu ai de ce|fara) )sa (?:ti|va) fie rusine|rusine sa (?:ti|va) fie|nu (?:ti|va) e(?:ste)? rusine|n ai (?:pic de )?(?:suflet|rusine)|(?:o sa (?:l|o|ii|le) ai|il ai|o ai) pe constiinta",
-  "daca nu (?:cumpar|cumper|comand|comanz|rezerv)[a-z]* (?:[a-z0-9]+ ){0,6}(?:raman(?:em)? fara (?:serviciu|slujba|munca|loc de munca|bani|casa)|(?:pierd|pierdem|inchid|inchidem) (?:slujba|serviciul|jobul|firma|magazinul|pravalia|atelierul))",
+  `daca nu (?:cumpar|cumper|comand|comanz|rezerv)[a-z]* (?:[a-z0-9]+ ){0,6}(?:raman(?:em)? fara (?:serviciu|slujba|munca|loc de munca|bani|casa)|(?:pierd|pierdem|inchid|inchidem) (?:slujba|serviciul|jobul|firma|magazinul|pravalia|atelierul)${R_PAUSE})`,
   "daca (?:inchizi|ignori|treci peste|nu (?:donezi|donati|dai|dati|ajuti|ajutati|distribui|votezi|votati|semnezi|semnati)) (?:[a-z0-9]+ ){0,8}(?:moare|mor|va muri|vor muri)",
   `daca (?:iti|ti|va) (?:iubesti|iubiti) ${R_DEAR} (?:cumpar|comand|ia |alege|doneaz|inscrie)[a-z]*`,
 ].join("|");
@@ -1497,6 +1705,7 @@ function checkAd(o, look) {
   }
 
   /* prețul */
+  const said = [...S, ...onImage.map((x) => String(x.t))];
   const hidden = rFind(
     flat,
     "pret(?:ul)? (?:in|pe|prin) (?:privat|pv|mesaj|dm|inbox)|detalii (?:si pret(?:ul)? )?in (?:privat|dm|mesaj|inbox)|pret(?:ul)? la cerere|cere pretul|scrie ne pentru pret",
@@ -1520,6 +1729,22 @@ function checkAd(o, look) {
     /(?:livr[a-z]*|transport[a-z]*|curier[a-z]*|easybox|locker)[^.\n]{0,40}?(?:\n[^.\n\d]{0,12})?\d[\d.,]*\s*(?:de\s+)?(?:lei|ron|€|euro|eur)(?![a-z])|\+\s*\d[\d.,]*\s*(?:lei|ron)\s*(?:pentru |la )?(?:livr|transport|curier)|\d[\d.,]*\s*(?:de\s+)?(?:lei|ron) (?:pentru|la) (?:livr|transport|curier)/.test(
       fold,
     );
+  /* ce citesc regulile din pret.js și mesaje.js; seen: se știe tot textul, și cel de pe imagini, deci ce nu apare chiar
+     nu e în material */
+  const T = {
+    o,
+    any,
+    G,
+    said,
+    own,
+    full,
+    fold,
+    about,
+    money,
+    price,
+    total,
+    seen: Array.isArray(look) || (!o.pics && !R_IMG.includes(kind)),
+  };
   if (hidden.length)
     rule(
       "r19",
@@ -1527,6 +1752,8 @@ function checkAd(o, look) {
       `${q(hidden)}: prețul se scrie, nu se cere în privat`,
       any ? { stop: false } : {},
     );
+  /* un preț spus doar pe zi nu e „scris”: despre el vorbește r60 */
+  else if (pDaily(T)?.ok === false) na("r19", "prețul e spus doar pe zi");
   else if (any && money.length) rule("r19", true, "prețul e scris");
   else if (kind === "pagina-produs") {
     const has = money.length > 0,
@@ -1567,7 +1794,6 @@ function checkAd(o, look) {
       { stop: false },
     );
 
-  const said = [...S, ...onImage.map((x) => String(x.t))];
   const cutTalk = any ? anyCut(said) : cutIn(full);
   if (price.old == null) {
     const N = "(\\d[\\d.,]*)\\s*(?:de\\s+)?(?:lei|ron)?",
@@ -1908,7 +2134,11 @@ function checkAd(o, look) {
   const shame = rFind(flat, R_SHAME),
     prize = rFind(flat, R_PRIZE),
     rich = said.filter(gainSure),
-    earn = rFind(flat, R_EARN);
+    /* un procent cu oamenii sau cu sursa lui alături („potrivit INS”) are deja dovada în text, iar „30% dintre clienți au
+       întrebat de sâmbătă”, scris echipei, nu promite nimic. Un câștig promis cere dovada oricui i-ar fi scris. */
+    earn = rFind(flat, R_EARN).filter(
+      (x) => !(/%|^\d+ (?:din|dintre) \d/.test(x) && (P_COUNTED.test(fold) || pPrivate(T))),
+    );
   if (shame.length)
     rule(
       "r31",
@@ -2095,6 +2325,7 @@ function checkAd(o, look) {
     else ask(id, key, no);
   }
   if (G) gCheck(G, o, { rule, na, ask, unread, money, fold, price, C });
+  checkMore(T, applies, { rule, na, ask, has: (id) => res.some((r) => r.id === id) });
 
   /* pagina */
   /* „CUI RO123” e codul firmei, „nu știi cui să dai” nu; „nr. 1 în cadouri” nu e o adresă, „Bobâlna nr. 57” e */

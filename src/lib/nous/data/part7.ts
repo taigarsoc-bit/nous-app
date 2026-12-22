@@ -35,24 +35,30 @@ export const part7: Entry[] = [
       "SM are amigdale distruse. Comparație: 12 femei fără leziune. Toți trei pacienții au panicat la prima inhalare și la repetări.",
     evidence:
       "Feinstein, Buzza, Hurlemann și colaboratorii, 2013. Panică la toți trei pacienții. Grupul de comparație a panicat mult mai rar. Rezultatul desparte frica de stimul extern de panica internă.",
-    signature: "Cine îți arată un desen cu cortexul „oprit” și amigdala „pornită” nu a citit cazul SM.",
-    recognize: "Dacă explicația nu poate spune de ce SM panică fără amigdală, este un desen, nu un mecanism.",
-    design: "Vorbește de circuite de amenințare și de alarmă interoceptivă, separat. Nu de un comutator.",
+    signature:
+      "Cine îți arată un desen cu cortexul „oprit” și amigdala „pornită” nu a citit cazul SM.",
+    recognize:
+      "Dacă explicația nu poate spune de ce SM panică fără amigdală, este un desen, nu un mecanism.",
+    design:
+      "Vorbește de circuite de amenințare și de alarmă interoceptivă, separat. Nu de un comutator.",
     refuse: "Nu vinde hijack-ul ca pe o anatomie închisă.",
-    limits: "Trei pacienți. Boala nu șterge doar amigdala. Cazul ucide teza „fără amigdală nu există frică”, nu harta completă a emoției.",
+    limits:
+      "Trei pacienți. Boala nu șterge doar amigdala. Cazul ucide teza „fără amigdală nu există frică”, nu harta completă a emoției.",
     tags: ["sm", "feinstein", "co2", "amigdala", "panica", "urbach"],
     related: ["deturnare-amigdala", "protocol-ledoux", "interoceptie"],
     protocols: [
       {
         cite: "Feinstein et al., 2013, Nat. Neurosci.",
         n: "3 pacienți Urbach-Wiethe, 12 comparații",
-        result: "35% CO₂ a produs panică la toți trei, inclusiv la SM, care nu se teme de amenințări externe.",
+        result:
+          "35% CO₂ a produs panică la toți trei, inclusiv la SM, care nu se teme de amenințări externe.",
         status: "ține",
       },
       {
         cite: "LeDoux, Psychology Today, 2015",
         n: "nu e un experiment cu N citit aici. retragere conceptuală",
-        result: "Activitatea amigdalei nu înseamnă că frica este simțită. Circuitul defensiv și sentimentul nu sunt același sistem.",
+        result:
+          "Activitatea amigdalei nu înseamnă că frica este simțită. Circuitul defensiv și sentimentul nu sunt același sistem.",
         status: "ține",
       },
     ],
@@ -72,28 +78,34 @@ export const part7: Entry[] = [
       "Pessoa și Adolphs, Nature Reviews Neuroscience, 2010: de la „low road” la „many roads”. Metafora lui Goleman rămâne pedagogie, nu circuit.",
     signature: "O săgeată roșie unică, desenată peste un creier de profil, fără citare.",
     recognize: "Dacă schema are două culori și zero lucrări, e poster.",
-    design: "Ține separat: detecție de amenințare, pregătire a corpului, construcția sentimentului.",
-    refuse: "Nu spune că omul e incapabil de gândire critică pentru că amigdala a preluat creierul.",
-    limits: "Separarea lui LeDoux e o propunere, nu un consens. Nu o înlocui cu cealaltă caricatură.",
+    design:
+      "Ține separat: detecție de amenințare, pregătire a corpului, construcția sentimentului.",
+    refuse:
+      "Nu spune că omul e incapabil de gândire critică pentru că amigdala a preluat creierul.",
+    limits:
+      "Separarea lui LeDoux e o propunere, nu un consens. Nu o înlocui cu cealaltă caricatură.",
     tags: ["ledoux", "pine", "pessoa", "lowroad", "frica"],
     related: ["protocol-sm", "deturnare-amigdala", "salienta"],
     protocols: [
       {
         cite: "LeDoux, PNAS, 2014",
         n: "nu e un experiment cu N citit aici. sinteză de circuit",
-        result: "„Fear conditioning” amestecă un sentiment cu un răspuns defensiv neconștient. Amigdala nu e semnătura fricii simțite.",
+        result:
+          "„Fear conditioning” amestecă un sentiment cu un răspuns defensiv neconștient. Amigdala nu e semnătura fricii simțite.",
         status: "ține",
       },
       {
         cite: "Pessoa & Adolphs, Nat. Rev. Neurosci., 2010",
         n: "nu e un experiment cu N citit aici. review",
-        result: "La primate, evaluarea semnificației biologice nu stă pe o singură cale subcorticală.",
+        result:
+          "La primate, evaluarea semnificației biologice nu stă pe o singură cale subcorticală.",
         status: "ține",
       },
       {
         cite: "Fanselow & Pennington, 2018",
         n: "nu e un experiment cu N citit aici. critică",
-        result: "Tăierea în două sisteme îngreunează cercetarea acolo unde animalul nu poate raporta sentimentul.",
+        result:
+          "Tăierea în două sisteme îngreunează cercetarea acolo unde animalul nu poate raporta sentimentul.",
         status: "contestat",
       },
     ],
@@ -112,17 +124,21 @@ export const part7: Entry[] = [
     evidence:
       "Pe 563.312 mesaje, media pe trei teme este IRR 1,20, circa 20%. Studiul 1, arme, n = 102.328: IRR 1,19, p < 0,001, interval 1,14–1,23, circa 19%. Studiul 2, căsătorie, n = 47.373: IRR 1,17, circa 17%. Studiul 3, climă, n = 413.611: IRR 1,24, circa 24%.",
     signature: "O propoziție cu „trădare”, „copii” și „ascuns” călătorește fără o cifră.",
-    recognize: "Numără cuvintele care judecă și dor. Dacă sunt și una, și alta, ai combustibilul măsurat, nu o conspirație necesară.",
-    design: "Scoate adjectivul moral din titlu dacă vrei ca propoziția să fie judecată, nu transportată.",
+    recognize:
+      "Numără cuvintele care judecă și dor. Dacă sunt și una, și alta, ai combustibilul măsurat, nu o conspirație necesară.",
+    design:
+      "Scoate adjectivul moral din titlu dacă vrei ca propoziția să fie judecată, nu transportată.",
     refuse: "Nu adăuga cuvinte moral-emoționale ca să cumperi difuzia.",
-    limits: "Trei teme, o platformă, o perioadă. 20% e pe retweet, nu pe schimbarea unei credințe. Nu spune că furia închide cortexul.",
+    limits:
+      "Trei teme, o platformă, o perioadă. 20% e pe retweet, nu pe schimbarea unei credințe. Nu spune că furia închide cortexul.",
     tags: ["brady", "pnas", "moral", "retweet", "contagiune", "20"],
     related: ["negativitate", "grandstanding", "deturnare-amigdala"],
     protocols: [
       {
         cite: "Brady et al., PNAS, 2017",
         n: "563.312 comunicări",
-        result: "Media pe trei teme: IRR 1,20, circa 20% în plus la retweet. Pe arme, studiul 1, n = 102.328: IRR 1,19, circa 19%. Pe căsătorie, n = 47.373: IRR 1,17. Pe climă, n = 413.611: IRR 1,24. Mai puternic în interiorul rețelei ideologice.",
+        result:
+          "Media pe trei teme: IRR 1,20, circa 20% în plus la retweet. Pe arme, studiul 1, n = 102.328: IRR 1,19, circa 19%. Pe căsătorie, n = 47.373: IRR 1,17. Pe climă, n = 413.611: IRR 1,24. Mai puternic în interiorul rețelei ideologice.",
         status: "ține",
       },
     ],
@@ -142,16 +158,20 @@ export const part7: Entry[] = [
       "Autorii scriu că efectul e prea mic ca să justifice, singur, o schimbare de politică. Ochelarii corectori aveau o asociere mai rea. Marijuana de circa 2,7 ori, bullying-ul de circa 4,3 ori, față de ecran, în comunicarea lor.",
     signature: "Un grafic cu o singură specificație, aleasă după ce a ieșit alarma.",
     recognize: "Cere intervalul peste toate specificațiile, nu coeficientul din titlu.",
-    design: "Dacă vrei bunăstarea unui adolescent, măsoară somnul, micul dejun, bullying-ul și relațiile înainte să măsori orele.",
-    refuse: "Nu transforma 0,4% într-o generație distrusă, și nu folosi mica asociere ca permis pentru un produs fără margini.",
-    limits: "Este corelație, nu cauză. Un efect mic în medie poate fi mare pentru o minoritate. Lucrarea nu spune că designul variabilei e inocent.",
+    design:
+      "Dacă vrei bunăstarea unui adolescent, măsoară somnul, micul dejun, bullying-ul și relațiile înainte să măsori orele.",
+    refuse:
+      "Nu transforma 0,4% într-o generație distrusă, și nu folosi mica asociere ca permis pentru un produs fără margini.",
+    limits:
+      "Este corelație, nu cauză. Un efect mic în medie poate fi mare pentru o minoritate. Lucrarea nu spune că designul variabilei e inocent.",
     tags: ["orben", "przybylski", "0.4", "ecran", "adolescent", "wellbeing"],
     related: ["dezvoltare-adolescent", "comparatie-sociala", "dependenta-dezbatere"],
     protocols: [
       {
         cite: "Orben & Przybylski, Nat. Hum. Behav., 2019",
         n: "355.358",
-        result: "Asociere negativă, cel mult 0,4% din variația bunăstării. Prea mică, spun autorii, pentru o politică bazată doar pe ea.",
+        result:
+          "Asociere negativă, cel mult 0,4% din variația bunăstării. Prea mică, spun autorii, pentru o politică bazată doar pe ea.",
         status: "mic",
       },
     ],
@@ -171,16 +191,19 @@ export const part7: Entry[] = [
       "Reducerea negativului: B = −0,07% cuvinte negative, d = 0,02. Autorii scriu explicit că efectele sunt mici, până la d = 0,001.",
     signature: "„Facebook ne controlează emoțiile”, fără d.",
     recognize: "La N de sute de mii, p < 0,001 nu înseamnă că simți diferența.",
-    design: "Orice înclinare a unui flux este o intervenție. Se spune înainte. Nu se justifică prin mărimea efectului și nu se ascunde prin ea.",
+    design:
+      "Orice înclinare a unui flux este o intervenție. Se spune înainte. Nu se justifică prin mărimea efectului și nu se ascunde prin ea.",
     refuse: "Nu optimiza starea unei mulțimi pe ascuns, nici când efectul e mic.",
-    limits: "Efectul mic nu anulează capacitatea de a înclina meniul. Anulează panica că un comutator face o țară tristă într-o săptămână.",
+    limits:
+      "Efectul mic nu anulează capacitatea de a înclina meniul. Anulează panica că un comutator face o țară tristă într-o săptămână.",
     tags: ["kramer", "facebook", "689003", "d", "contagiune"],
     related: ["contagiune-experiment", "protocol-brady", "meniu-algoritmic"],
     protocols: [
       {
         cite: "Kramer et al., PNAS, 2014",
         n: "689.003",
-        result: "d până la 0,001. Direcția există. Mărimea, pe persoană, este sub pragul la care ai simți-o.",
+        result:
+          "d până la 0,001. Direcția există. Mărimea, pe persoană, este sub pragul la care ai simți-o.",
         status: "mic",
       },
     ],
@@ -194,28 +217,31 @@ export const part7: Entry[] = [
       "Linia era evidentă. În 1951, 68% din estimările critice au rămas corecte. Media a fost 3,84 greșeli din 12, față de 0,08 la control. Un sfert nu a cedat deloc.",
     mechanism:
       "Raportul din 1951 are 50 în condiția experimentală și 37 în control, 12 încercări critice. Un sfert nu a cedat deloc. O treime a mers cu grupul la jumătate din încercări sau mai mult. Monografia din 1956 are 123 de studenți: media a fost 4,41 greșeli din 12, adică 36,8% din estimările critice, față de 0,08 la control. Cifra „oamenii se conformează” ascunde că majoritatea răspunsurilor au rămas corecte.",
-    substrate:
-      "Nu e imagistică. Este o sarcină de discriminare vizuală cu unanimitate fabricată.",
+    substrate: "Nu e imagistică. Este o sarcină de discriminare vizuală cu unanimitate fabricată.",
     evidence:
       "Asch, 1951: 50 și 37. 68% din estimările critice au rămas corecte. Media 3,84 greșeli din 12, față de 0,08 la control. Un sfert nu a cedat deloc.",
-    signature: "„Asch a dovedit că nu ne credem ochilor.” Nu. A dovedit că unanimitatea mută o minoritate mare de răspunsuri.",
+    signature:
+      "„Asch a dovedit că nu ne credem ochilor.” Nu. A dovedit că unanimitatea mută o minoritate mare de răspunsuri.",
     recognize: "Cere unitatea: răspunsuri sau oameni. Și cere condiția de control.",
     design: "Un singur dezacord vizibil. Asch a arătat că aliatul prăbușește efectul. Nu predica.",
     refuse: "Nu construi o unanimitate falsă ca să muți un fapt vizibil.",
-    limits: "Bărbați, studenți, Statele Unite, anii 1950. Mărimea nu e o constantă. Protocolul rămâne.",
+    limits:
+      "Bărbați, studenți, Statele Unite, anii 1950. Mărimea nu e o constantă. Protocolul rămâne.",
     tags: ["asch", "123", "conformitate", "linie"],
     related: ["conformitate", "protocol-milgram"],
     protocols: [
       {
         cite: "Asch, 1951, raportul cu 50",
         n: "50 experimental, 37 control",
-        result: "68% din estimările critice au rămas corecte. Media 3,84 greșeli din 12, față de 0,08 la control. Un sfert nu a cedat deloc. O treime a cedat la cel puțin jumătate din încercări.",
+        result:
+          "68% din estimările critice au rămas corecte. Media 3,84 greșeli din 12, față de 0,08 la control. Un sfert nu a cedat deloc. O treime a cedat la cel puțin jumătate din încercări.",
         status: "ține",
       },
       {
         cite: "Asch, Psychological Monographs, 1956",
         n: "123 de studenți; controlul a totalizat 37",
-        result: "Media a fost 4,41 greșeli din 12, adică 36,8% din estimările critice. La control, media a fost 0,08. Unanimitatea mușcă. Majoritatea răspunsurilor au rămas corecte.",
+        result:
+          "Media a fost 4,41 greșeli din 12, adică 36,8% din estimările critice. La control, media a fost 0,08. Unanimitatea mușcă. Majoritatea răspunsurilor au rămas corecte.",
         status: "ține",
       },
     ],
@@ -234,23 +260,28 @@ export const part7: Entry[] = [
     evidence:
       "Meta-Milgram, PLOS One, 2014: opt factori prezic continuarea până la 450 V. Distanța, legitimitatea, presiunea grupului de a se opri.",
     signature: "Un singur procent, 65, scos dintr-un tabel cu zeci de procente.",
-    recognize: "Cere condiția. Dacă nu ți se spune câți s-au oprit când victima era în aceeași cameră, ți se vinde posterul.",
+    recognize:
+      "Cere condiția. Dacă nu ți se spune câți s-au oprit când victima era în aceeași cameră, ți se vinde posterul.",
     design: "Legitimitatea se retrage când scopul e spus pe șleau și când cineva refuză vizibil.",
-    refuse: "Nu urca pe o scară de 15 de volți, cu victima abstractă și cu lauda pentru cine nu întreabă.",
-    limits: "Followership-ul angajat este o reinterpretare puternică, nu un consens care șterge rezultatul. 65% din acea cameră s-a întâmplat.",
+    refuse:
+      "Nu urca pe o scară de 15 de volți, cu victima abstractă și cu lauda pentru cine nu întreabă.",
+    limits:
+      "Followership-ul angajat este o reinterpretare puternică, nu un consens care șterge rezultatul. 65% din acea cameră s-a întâmplat.",
     tags: ["milgram", "65", "450", "haslam", "loughnan", "reicher", "obedienta"],
     related: ["obedienta", "protocol-stanford", "autoritate"],
     protocols: [
       {
         cite: "Milgram, 1963, condiția devenită poster",
         n: "40",
-        result: "26/40, 65%, până la 450 V. Nimeni nu s-a oprit înainte de 300 V. Cinci s-au oprit la 300 și au refuzat să meargă mai departe. Paisprezece seniori de la Yale, la psihologie, au prezis o medie de 1,2%, între 0 și 3%.",
+        result:
+          "26/40, 65%, până la 450 V. Nimeni nu s-a oprit înainte de 300 V. Cinci s-au oprit la 300 și au refuzat să meargă mai departe. Paisprezece seniori de la Yale, la psihologie, au prezis o medie de 1,2%, între 0 și 3%.",
         status: "ține",
       },
       {
         cite: "Haslam, Loughnan & Perry, PLOS One, 2014",
         n: "740, 21 de condiții",
-        result: "43,6% până la capăt. Rata se mișcă cu legitimitatea, distanța și presiunea de a se opri.",
+        result:
+          "43,6% până la capăt. Rata se mișcă cu legitimitatea, distanța și presiunea de a se opri.",
         status: "ține",
       },
     ],
@@ -269,23 +300,29 @@ export const part7: Entry[] = [
     evidence:
       "Haney, Banks și Zimbardo, 1973: 75 de voluntari, 24 aleși, 22 au participat; analiza pe 10 prizonieri și 11 gardieni. Studiul a fost oprit după șase zile. Le Texier, 2019: arhiva și interviuri cu 15 participanți. Gardienii au primit indicații precise. Zimbardo a contestat lectura. Nu cita SPE ca dovadă că situația singură fabrică cruzimea.",
     signature: "„S-a văzut la Stanford” ca înlocuitor de protocol.",
-    recognize: "Dacă gardienii au fost instruiți să fie duri, nu ai măsurat rolul. Ai măsurat regia.",
-    design: "Un rol fără cerere ascunsă. Dacă vrei să știi ce face situația, nu-i șopti rezultatul.",
-    refuse: "Nu folosi închisoarea Stanford ca permis teoretic pentru cruzime sau ca dovadă închisă.",
-    limits: "Critica nu dovedește că rolurile sunt neputincioase. Dovedește că acest studiu nu e proba.",
+    recognize:
+      "Dacă gardienii au fost instruiți să fie duri, nu ai măsurat rolul. Ai măsurat regia.",
+    design:
+      "Un rol fără cerere ascunsă. Dacă vrei să știi ce face situația, nu-i șopti rezultatul.",
+    refuse:
+      "Nu folosi închisoarea Stanford ca permis teoretic pentru cruzime sau ca dovadă închisă.",
+    limits:
+      "Critica nu dovedește că rolurile sunt neputincioase. Dovedește că acest studiu nu e proba.",
     tags: ["stanford", "zimbardo", "letexier", "rol", "gardian"],
     related: ["protocol-milgram", "deindividualizare", "obedienta"],
     protocols: [
       {
         cite: "Haney, Banks & Zimbardo, Int. J. Criminol. Penol., 1973",
         n: "75 de voluntari, 24 aleși, 22 au participat; analiza pe 10 prizonieri și 11 gardieni",
-        result: "Studiul a fost oprit după șase zile, nu după cele două săptămâni planificate. Predat decenii ca dovadă că rolul înghite persoana.",
+        result:
+          "Studiul a fost oprit după șase zile, nu după cele două săptămâni planificate. Predat decenii ca dovadă că rolul înghite persoana.",
         status: "mort",
       },
       {
         cite: "Le Texier, American Psychologist, 2019",
         n: "arhiva SPE și interviuri cu 15 participanți",
-        result: "Gardienii au primit indicații precise despre tratamentul prizonierilor. Datele au fost strânse incomplet. Participanții aproape niciodată nu au fost complet cufundați în situație.",
+        result:
+          "Gardienii au primit indicații precise despre tratamentul prizonierilor. Datele au fost strânse incomplet. Participanții aproape niciodată nu au fost complet cufundați în situație.",
         status: "contestat",
       },
     ],
@@ -307,8 +344,18 @@ export const part7: Entry[] = [
     recognize: "Rescrie propoziția cu verbul opus. Dacă alegerea se răstoarnă, rama lucra.",
     design: "Arată ambele rame înainte de vot. Siguranța și riscul, în câștig și în pierdere.",
     refuse: "Nu alege rama după rezultatul pe care îl vrei și nu spune că ai prezentat faptele.",
-    limits: "Este o problemă ipotetică, pe studenți și pe public, în 1981. Direcția s-a replicat des. Procentele exacte nu sunt o lege.",
-    tags: ["incadrare", "asian", "asiatica", "problema asiatica", "72", "tversky", "kahneman", "rama"],
+    limits:
+      "Este o problemă ipotetică, pe studenți și pe public, în 1981. Direcția s-a replicat des. Procentele exacte nu sunt o lege.",
+    tags: [
+      "incadrare",
+      "asian",
+      "asiatica",
+      "problema asiatica",
+      "72",
+      "tversky",
+      "kahneman",
+      "rama",
+    ],
     related: ["incadrare", "prospect", "protocol-milgram"],
     protocols: [
       {
@@ -333,10 +380,14 @@ export const part7: Entry[] = [
     evidence:
       "Carter și McCullough au arătat bias de publicare în meta-analiza mare. Estimarea corectată nu se deosebea de zero.",
     signature: "„Nu mai am voință, mi s-a golit rezervorul”, spus după o reclamă.",
-    recognize: "Dacă intervenția promite să-ți umple voința ca pe un rezervor, îți vinde modelul care a căzut.",
-    design: "Schimbă mediul și somnul. Nu conta pe o resursă unică care se golește în cincisprezece minute de litere.",
-    refuse: "Nu epuiza pe cineva ca să-i vinzi apoi impulsul. Și nu-ți baza produsul pe un efect cu d = 0,04.",
-    limits: "Hagger a testat un protocol, nu toate protocoalele. Oboseala, foamea și somnul rămân reale. Metafora rezervorului nu.",
+    recognize:
+      "Dacă intervenția promite să-ți umple voința ca pe un rezervor, îți vinde modelul care a căzut.",
+    design:
+      "Schimbă mediul și somnul. Nu conta pe o resursă unică care se golește în cincisprezece minute de litere.",
+    refuse:
+      "Nu epuiza pe cineva ca să-i vinzi apoi impulsul. Și nu-ți baza produsul pe un efect cu d = 0,04.",
+    limits:
+      "Hagger a testat un protocol, nu toate protocoalele. Oboseala, foamea și somnul rămân reale. Metafora rezervorului nu.",
     tags: ["ego", "depletion", "hagger", "baumeister", "vointa", "0.04"],
     related: ["control-executiv", "obicei", "somn-deplasare"],
     protocols: [
@@ -355,7 +406,8 @@ export const part7: Entry[] = [
       {
         cite: "Dang și colab., 12 laboratoare",
         n: "1.775",
-        result: "d = 0,10, interval 0,01–0,19 pe rata de erori; același d = 0,10 pe timpul de reacție. Pe alt cuplu de sarcini. Mic.",
+        result:
+          "d = 0,10, interval 0,01–0,19 pe rata de erori; același d = 0,10 pe timpul de reacție. Pe alt cuplu de sarcini. Mic.",
         status: "mic",
       },
     ],
@@ -373,18 +425,22 @@ export const part7: Entry[] = [
       "Self-Report Habit Index, zilnic. Nu un scan al striatului. Comportamente alese de om: mâncare, băutură, o acțiune, în același context.",
     evidence:
       "European Journal of Social Psychology, online 2009, tipar 2010. „66” este mediana până la 95% din asimptota personală, pe subsetul cu potrivire bună.",
-    signature: "O aplicație care sărbătorește ziua 21 sau ziua 66 ca și cum creierul ar avea un calendar.",
+    signature:
+      "O aplicație care sărbătorește ziua 21 sau ziua 66 ca și cum creierul ar avea un calendar.",
     recognize: "Dacă ți se promite o zi fixă, ți se vinde Maltz sau un titlu, nu curba.",
-    design: "Același context, în fiecare zi, și răbdare pentru coda lungă. O ratare nu resetează nimic.",
+    design:
+      "Același context, în fiecare zi, și răbdare pentru coda lungă. O ratare nu resetează nimic.",
     refuse: "Nu vinde un termen de formare. Nu rupe o serie ca pedeapsă pentru o zi.",
-    limits: "Nu e un esantion clinic. Nu măsoară obiceiuri impuse de un produs cu recompensă variabilă. Acelea pot fi mai lipicioase sau mai goale.",
+    limits:
+      "Nu e un esantion clinic. Nu măsoară obiceiuri impuse de un produs cu recompensă variabilă. Acelea pot fi mai lipicioase sau mai goale.",
     tags: ["lally", "66", "21", "obicei", "maltz", "automat"],
     related: ["obicei", "streak", "modelul-fogg"],
     protocols: [
       {
         cite: "Lally et al., Eur. J. Soc. Psychol., 2010",
         n: "96 înscriși, 39 cu potrivire bună",
-        result: "18–254 de zile până la 95% din asimptotă. Mediana citată: 66. O zi lipsă nu anulează curba.",
+        result:
+          "18–254 de zile până la 95% din asimptotă. Mediana citată: 66. O zi lipsă nu anulează curba.",
         status: "ține",
       },
       {
@@ -410,8 +466,10 @@ export const part7: Entry[] = [
       "Libet și colegii, Brain, 1983: 5 oameni, cel puțin 6 ședințe. La mișcările fără plan, rampa a precedat relatarea intenției cu circa 350 ms în medie, minimum circa 150 ms. Schurger, Sitt și Dehaene, 2012: 16 participanți. Doi fără rampă identificabilă au ieșit din analiza EEG. Pe sarcina clasică, n = 14. Urgența relatată a venit cu 152 ms înainte de mișcare. Nu e o fereastră în care altcineva îți trăiește viața.",
     signature: "„Liberul arbitru a murit în 1983”, pus lângă un algoritm de feed.",
     recognize: "Dacă sarcina nu are miză, nu exporta concluzia la o miză.",
-    design: "Atacă meniul, nu metafizica. Omul poate fi autorul gestului și totuși să nu fi văzut raftul.",
-    refuse: "Nu cita Libet ca să spui că utilizatorul oricum nu alege, deci meniul poate fi cum vrei.",
+    design:
+      "Atacă meniul, nu metafizica. Omul poate fi autorul gestului și totuși să nu fi văzut raftul.",
+    refuse:
+      "Nu cita Libet ca să spui că utilizatorul oricum nu alege, deci meniul poate fi cum vrei.",
     limits: "Schurger nu dovedește liberul arbitru. Dovedește că proba celebră nu l-a ucis.",
     tags: ["libet", "schurger", "arbitru", "pregatire", "eeg"],
     related: ["meniu-algoritmic", "control-executiv"],
@@ -419,13 +477,15 @@ export const part7: Entry[] = [
       {
         cite: "Libet et al., Brain, 1983",
         n: "5 oameni, cel puțin 6 ședințe, mișcări de deget",
-        result: "La seriile fără plan, rampa a precedat relatarea intenției cu circa 350 ms în medie și minimum circa 150 ms. Sarcina nu are miză.",
+        result:
+          "La seriile fără plan, rampa a precedat relatarea intenției cu circa 350 ms în medie și minimum circa 150 ms. Sarcina nu are miză.",
         status: "contestat",
       },
       {
         cite: "Schurger, Sitt & Dehaene, PNAS, 2012",
         n: "16 participanți; 14 în analiza EEG a sarcinii clasice; 13 pe sarcina cu întrerupere",
-        result: "Urgența relatată a venit cu 152 ms înainte de mișcare. Rampa poate fi zgomot care trece un prag. Nu e o decizie inconștientă citită în avans.",
+        result:
+          "Urgența relatată a venit cu 152 ms înainte de mișcare. Rampa poate fi zgomot care trece un prag. Nu e o decizie inconștientă citită în avans.",
         status: "ține",
       },
     ],
@@ -442,19 +502,36 @@ export const part7: Entry[] = [
     substrate:
       "Nielsen și colegii, PLOS One, 2013: conexiunile nu se împart în oameni „de stânga” și „de dreapta”. MacLean: modelul reptilian nu este anatomia folosită azi. Pashler, McDaniel, Rohrer și Bjork, 2008: nu există dovadă adecvată că predarea pe stilul declarat îmbunătățește învățarea.",
     evidence:
-      "Ranehill și colegii, Psychological Science, 2015, N = 200: poziția de putere nu a schimbat cortizolul sau testosteronul. Wagenmakers și 17 laboratoare, 2016: pixul în dinți nu a replicat feedback-ul facial al lui Strack.",
+      "Ranehill și colegii, Psychological Science, 2015, N = 200: poziția de putere nu a schimbat cortizolul sau testosteronul. Wagenmakers și 17 laboratoare, 2016: pixul în dinți nu a replicat feedback-ul facial al lui Strack. Cesario, Johnson și Eisthen, 2020 (am citit rezumatul): că peste un creier vechi, de reptilă, s-ar fi așezat unul nou, care gândește, e o idee pe care cei ce studiază evoluția creierului au părăsit-o demult, deși se mai predă la psihologie.",
     signature: "O listă de „fapte despre creier” fără un singur N.",
     recognize: "Dacă propoziția încape pe o cană, cere protocolul înainte să o crezi.",
-    design: "Predă mecanismul care a rămas: specializare locală, nu personalitate de emisferă. Atenție și somn, nu Mozart.",
-    refuse: "Nu clasifica oameni în stiluri, emisfere sau creiere reptiliene ca să le vinzi o metodă.",
-    limits: "Un efect mort nu înseamnă că domeniul e gol. Înseamnă că forma aceea a murit. Unele versiuni slabe, subiective, ale posturii încă se discută. Hormonii, nu.",
-    tags: ["mit", "mozart", "stiluri", "triun", "emisfera", "putere", "postura", "cuddy", "10", "ranehill"],
-    related: ["protocol-ego", "protocol-lally", "sisteme-duale"],
+    design:
+      "Predă mecanismul care a rămas: specializare locală, nu personalitate de emisferă. Atenție și somn, nu Mozart.",
+    refuse:
+      "Nu clasifica oameni în stiluri, emisfere sau creiere reptiliene ca să le vinzi o metodă.",
+    limits:
+      "Un efect mort nu înseamnă că domeniul e gol. Înseamnă că forma aceea a murit. Unele versiuni slabe, subiective, ale posturii încă se discută. Hormonii, nu.",
+    tags: [
+      "mit",
+      "mozart",
+      "stiluri",
+      "triun",
+      "emisfera",
+      "putere",
+      "postura",
+      "cuddy",
+      "10",
+      "ranehill",
+      "reptilian",
+      "cesario",
+    ],
+    related: ["protocol-ego", "protocol-lally", "sisteme-duale", "fara-buton-de-cumparare"],
     protocols: [
       {
         cite: "Pashler, McDaniel, Rohrer, Bjork, 2008",
         n: "nu e un experiment cu N citit aici. review",
-        result: "Nu există dovadă adecvată pentru predarea după stilul de învățare declarat. Review-ul citează Sternberg și colegii, 1999: 324 de elevi, 112 reținuți după un scor mult mai mare pe o aptitudine. Autorii review-ului numesc dovada aceea subțire.",
+        result:
+          "Nu există dovadă adecvată pentru predarea după stilul de învățare declarat. Review-ul citează Sternberg și colegii, 1999: 324 de elevi, 112 reținuți după un scor mult mai mare pe o aptitudine. Autorii review-ului numesc dovada aceea subțire.",
         status: "mort",
       },
       {
@@ -473,7 +550,15 @@ export const part7: Entry[] = [
       {
         cite: "Nielsen et al., PLOS One, 2013",
         n: "1011 scanări, vârsta 7–29, media 18,3; 587 bărbați și 424 femei",
-        result: "Lateralizarea e locală. Datele nu susțin un creier întreg de emisferă stângă sau dreaptă.",
+        result:
+          "Lateralizarea e locală. Datele nu susțin un creier întreg de emisferă stângă sau dreaptă.",
+        status: "mort",
+      },
+      {
+        cite: "Cesario, Johnson & Eisthen, Current Directions in Psychological Science, 2020",
+        n: "nu e un experiment cu N citit aici. trecere în revistă a studiilor despre evoluția creierului",
+        result:
+          "Creierul nostru nu e unul de reptilă cu unul nou pus deasupra. Ideea e încă în manuale, dar cei care studiază evoluția creierului au respins-o demult.",
         status: "mort",
       },
     ],
@@ -490,25 +575,37 @@ export const part7: Entry[] = [
     substrate:
       "Cronometrare de mers pe hol. Variabila ascunsă era cunoașterea ipotezei de către cel cu cronometrul.",
     evidence:
-      "Doyen și colegii, PLOS One, 2012. Experimentul 1: 120 de studenți, cronometru cu infraroșu. Primul grup a parcurs holul în 6,27 secunde, al doilea în 6,39. Fără așteptarea experimentatorului, diferența nu a apărut. Experimentul 2: 50 de oameni. Efectul a apărut doar când experimentatorul se aștepta la el, și s-a inversat când se aștepta la contrariu.",
-    signature: "„Creierul face X doar dacă citește cuvântul Y”, dintr-un studiu cu N mic și fără orbire.",
+      "Doyen și colegii, PLOS One, 2012. Experimentul 1: 120 de studenți, cronometru cu infraroșu. Primul grup a parcurs holul în 6,27 secunde, al doilea în 6,39. Fără așteptarea experimentatorului, diferența nu a apărut. Experimentul 2: 50 de oameni. Efectul a apărut doar când experimentatorul se aștepta la el, și s-a inversat când se aștepta la contrariu. La fel a pățit alt studiu celebru, din 1998: cine se gândise la profesori răspundea mai bine, cu 13%, la întrebări de cultură generală decât cine se gândise la huligani. În 23 de laboratoare, cu 4.493 de oameni, diferența a fost 0,14% (O’Donnell și colegii, Perspectives on Psychological Science, 2018; am citit rezumatul). Iar din 70 de refaceri apropiate ale unor studii de felul ăsta, cele 52 făcute fără autorii vechi au dat, în medie, zero (Mac Giolla și colegii, Meta-Psychology, 2024; am citit rezumatul).",
+    signature:
+      "„Creierul face X doar dacă citește cuvântul Y”, dintr-un studiu cu N mic și fără orbire.",
     recognize: "Cere dacă cel care măsoară știa rezultatul dorit.",
-    design: "Orbește măsurarea. Publică și nulul. Un efect care trăiește doar în laboratorul inventatorului nu e un mecanism.",
+    design:
+      "Orbește măsurarea. Publică și nulul. Un efect care trăiește doar în laboratorul inventatorului nu e un mecanism.",
     refuse: "Nu proiecta un produs pe un priming social care nu a trecut orbirea.",
-    limits: "Primingul perceptual, de milisecunde, pe cuvinte și fețe, este alt capitol și este real. Nu îl arunca odată cu holul.",
+    limits:
+      "Primingul perceptual, de milisecunde, pe cuvinte și fețe, este alt capitol și este real. Nu îl arunca odată cu holul.",
     tags: ["priming", "bargh", "doyen", "orbire", "mers"],
-    related: ["protocol-ego", "protocol-mituri", "sisteme-duale"],
+    related: ["protocol-ego", "protocol-mituri", "sisteme-duale", "presuasiune"],
     protocols: [
       {
         cite: "Bargh, Chen & Burrows, 1996",
         n: "30 în experimentul 2a; alți 30 în replicarea 2b",
-        result: "La 2a, mersul a durat 8,28 s după cuvintele de bătrânețe și 7,30 s la neutru, t(28) = 2,86. La 2b, 8,20 față de 7,23, t(28) = 2,16. Lucrarea spune că experimentatorul era orb la condiție. Cronometrul l-a ținut un confederat. Doyen, cu senzori, nu a găsit diferența.",
+        result:
+          "La 2a, mersul a durat 8,28 s după cuvintele de bătrânețe și 7,30 s la neutru, t(28) = 2,86. La 2b, 8,20 față de 7,23, t(28) = 2,16. Lucrarea spune că experimentatorul era orb la condiție. Cronometrul l-a ținut un confederat. Doyen, cu senzori, nu a găsit diferența.",
         status: "mort",
       },
       {
         cite: "Doyen et al., PLOS One, 2012",
         n: "120 în experimentul orb; 50 când așteptarea a fost manipulată",
-        result: "Orb, timpii au fost 6,27 și 6,39 secunde. Cu așteptarea că vor merge mai încet, diferența a apărut. Cu așteptarea contrară, s-a inversat.",
+        result:
+          "Orb, timpii au fost 6,27 și 6,39 secunde. Cu așteptarea că vor merge mai încet, diferența a apărut. Cu așteptarea contrară, s-a inversat.",
+        status: "ține",
+      },
+      {
+        cite: "O’Donnell et al., Perspectives on Psychological Science, 2018",
+        n: "4.493 de oameni, 23 de laboratoare",
+        result:
+          "Profesor față de huligan: 0,14% diferență la întrebări de cultură generală, adică nimic. În 1998 fusese 13%.",
         status: "ține",
       },
     ],
@@ -527,17 +624,21 @@ export const part7: Entry[] = [
     evidence:
       "Lucrarea de referință este Kahan, Peters, Dawson și Slovic, „Motivated numeracy and enlightened self-government”, 2017. Direcția: abilitatea crește polarizarea pe tema identitară, nu o scade.",
     signature: "„Dacă le arătăm datele, se liniștesc.” Pe tema de tabără, datele sunt muniție.",
-    recognize: "Dă aceeași tabelă pe un subiect neutru și pe unul de identitate. Dacă doar a doua se rupe, ai motivare, nu analfabetism.",
-    design: "Schimbă sursa, nu doar cifra. O cifră spusă de ai lor intră. Aceeași cifră, spusă de dușman, antrenează avocatul.",
+    recognize:
+      "Dă aceeași tabelă pe un subiect neutru și pe unul de identitate. Dacă doar a doua se rupe, ai motivare, nu analfabetism.",
+    design:
+      "Schimbă sursa, nu doar cifra. O cifră spusă de ai lor intră. Aceeași cifră, spusă de dușman, antrenează avocatul.",
     refuse: "Nu inunda o tabără cu tabele și numește asta informare. Ai crescut avocatul.",
-    limits: "Nu pe toate temele și nu la toți. Efectul nu spune că nimeni nu-și schimbă părerea. Spune că abilitatea nu e suficientă.",
+    limits:
+      "Nu pe toate temele și nu la toți. Efectul nu spune că nimeni nu-și schimbă părerea. Spune că abilitatea nu e suficientă.",
     tags: ["kahan", "numeratie", "identitate", "polarizare", "tabela"],
     related: ["ratiune-identitara", "camera-ecou", "confirmare"],
     protocols: [
       {
         cite: "Kahan, Peters, Dawson, Slovic, 2017",
         n: "aceeași tabelă 2×2, două povești",
-        result: "Pe cremă, numeratia ajută. Pe arme, numeratia mare se desparte și mai tare după tabără.",
+        result:
+          "Pe cremă, numeratia ajută. Pe arme, numeratia mare se desparte și mai tare după tabără.",
         status: "ține",
       },
     ],
@@ -556,17 +657,21 @@ export const part7: Entry[] = [
     evidence:
       "Science, 2018. Criticile ulterioare nu anulează diferența de viteză. Atrag atenția că „fals” și „adevărat” depind de verificatori și că noutatea e o variabilă, nu o sentință morală.",
     signature: "O poveste nouă, fără numitor, care ajunge la tine de trei ori într-o oră.",
-    recognize: "Viteza nu e un proxy pentru adevăr. Este, în datele astea, un proxy pentru noutate.",
-    design: "Încetinește distribuirea la prima vedere. Pune sursa lângă propoziție, nu după ce fluența s-a instalat.",
+    recognize:
+      "Viteza nu e un proxy pentru adevăr. Este, în datele astea, un proxy pentru noutate.",
+    design:
+      "Încetinește distribuirea la prima vedere. Pune sursa lângă propoziție, nu după ce fluența s-a instalat.",
     refuse: "Nu fabrica noutate ca să câștigi cursa pe care datele o descriu.",
-    limits: "O platformă, o perioadă, un mod de a eticheta adevărul. Nu spune că orice lucru repetat e fals. Spune că falsul are un avantaj de viteză.",
+    limits:
+      "O platformă, o perioadă, un mod de a eticheta adevărul. Nu spune că orice lucru repetat e fals. Spune că falsul are un avantaj de viteză.",
     tags: ["vosoughi", "roy", "aral", "fals", "70", "cascade", "noutate", "twitter"],
     related: ["adevar-iluzoriu", "disponibilitate", "influenta-continua", "protocol-brady"],
     protocols: [
       {
         cite: "Vosoughi, Roy & Aral, Science, 2018",
         n: "circa 126.000 de cascade, circa 3 milioane de oameni, peste 4,5 milioane de distribuiri",
-        result: "Falsul, cu circa 70% mai probabil să fie retweetat. Mai departe, mai repede, mai mult. Boții nu explică diferența.",
+        result:
+          "Falsul, cu circa 70% mai probabil să fie retweetat. Mai departe, mai repede, mai mult. Boții nu explică diferența.",
         status: "ține",
       },
     ],
@@ -585,17 +690,21 @@ export const part7: Entry[] = [
     evidence:
       "Festinger și Carlsmith, Journal of Abnormal and Social Psychology, 1959. 71 de studenți, 11 scoși, 20 de oameni în fiecare condiție. Pe scala de la −5 la +5, sarcina a luat −0,45 fără minciună, +1,35 după un dolar și −0,05 după 20 de dolari.",
     signature: "Un angajament public mic, apoi entuziasm crescut pentru ce ai făcut.",
-    recognize: "Dacă lauda crește după ce ieșirea s-a închis și plata a fost simbolică, s-a închis disonanța.",
-    design: "Nu cere unui om să-și laude propria capcană pe gratis. Dacă vrei o părere, plătește-i independența, nu rolul.",
+    recognize:
+      "Dacă lauda crește după ce ieșirea s-a închis și plata a fost simbolică, s-a închis disonanța.",
+    design:
+      "Nu cere unui om să-și laude propria capcană pe gratis. Dacă vrei o părere, plătește-i independența, nu rolul.",
     refuse: "Nu smulge un angajament mic ca să produci, apoi, convingerea.",
-    limits: "Studiile clasice au N mic și proceduri care azi nu ar trece un comitet fără modificări. Direcția s-a văzut de multe ori. Nu transforma un efect de laborator într-o tehnică de convertire.",
+    limits:
+      "Studiile clasice au N mic și proceduri care azi nu ar trece un comitet fără modificări. Direcția s-a văzut de multe ori. Nu transforma un efect de laborator într-o tehnică de convertire.",
     tags: ["festinger", "dolar", "disonanta", "1", "20", "carlsmith"],
     related: ["disonanta", "consistenta", "angajament-prealabil"],
     protocols: [
       {
         cite: "Festinger & Carlsmith, 1959",
         n: "71 de studenți, 11 scoși, 20 în fiecare condiție",
-        result: "Plăcerea sarcinii: −0,45 în control, +1,35 după un dolar, −0,05 după 20 de dolari. Justificarea mare a protejat atitudinea.",
+        result:
+          "Plăcerea sarcinii: −0,45 în control, +1,35 după un dolar, −0,05 după 20 de dolari. Justificarea mare a protejat atitudinea.",
         status: "ține",
       },
     ],
@@ -614,29 +723,34 @@ export const part7: Entry[] = [
     evidence:
       "Wason, 1960, Quarterly Journal of Experimental Psychology: 29 de studenți, 17 bărbați și 12 femei. 6 au anunțat regula corectă din prima. 22 au greșit prima dată. Unul nu a anunțat nimic. Regula era orice trei numere crescătoare. Wason, 1968: 36 recrutați, 2 respinși, 34 analizați. La selecția inițială, 18 din 34 au ales P și Q, iar 1 din 34 a ales perechea corectă. Johnson-Laird și Wason, 1970: patru experimente, 128 de studenți. Tabelul tipărește 59, 42, 9, 5 și 13. Textul spune că cele mai frecvente răspunsuri sunt A și 4, și doar A. Răspunsul corect este A și 7. Din cele 13 de la „others”, 10 au inclus consoana sau au omis vocala, 3 au ales toate cele patru cărți.",
     signature: "O bibliografie formată doar din cazuri care se potrivesc.",
-    recognize: "Scrie tripleta care, dacă iese, te face să arunci ipoteza. Dacă nu există, nu testezi.",
+    recognize:
+      "Scrie tripleta care, dacă iese, te face să arunci ipoteza. Dacă nu există, nu testezi.",
     design: "Dă-i cuiva, ca sarcină, cartea care ucide. Nu ca drept.",
     refuse: "Nu-i arăta omului doar cărțile care confirmă și spune că a verificat.",
-    limits: "Rata de pe proba abstractă nu e o constantă. Regulile sociale se descurcă mai bine. Textul din 1970 spune care sunt cele mai frecvente răspunsuri și care e răspunsul corect. Nu dă, în fraza aceea, câți au ales răspunsul corect.",
+    limits:
+      "Rata de pe proba abstractă nu e o constantă. Regulile sociale se descurcă mai bine. Textul din 1970 spune care sunt cele mai frecvente răspunsuri și care e răspunsul corect. Nu dă, în fraza aceea, câți au ales răspunsul corect.",
     tags: ["wason", "falsificare", "2-4-6", "carti", "confirmare"],
     related: ["confirmare", "protocol-numeracy", "sisteme-duale"],
     protocols: [
       {
         cite: "Wason, Quarterly Journal of Experimental Psychology, 1968",
         n: "36 recrutați, 2 respinși, 34 analizați",
-        result: "La selecția inițială, 18 din 34 au ales P și Q. Unul din 34 a ales P și not-Q. În grupul experimental, nimeni nu a ales din prima perechea corectă.",
+        result:
+          "La selecția inițială, 18 din 34 au ales P și Q. Unul din 34 a ales P și not-Q. În grupul experimental, nimeni nu a ales din prima perechea corectă.",
         status: "ține",
       },
       {
         cite: "Johnson-Laird & Wason, Cognitive Psychology, 1970",
         n: "128 de studenți, patru experimente",
-        result: "Tabelul tipărește 59, 42, 9, 5 și 13. Textul: cele mai frecvente răspunsuri sunt A și 4, și doar A. Corect este A și 7. Fraza nu spune câți au ales răspunsul corect.",
+        result:
+          "Tabelul tipărește 59, 42, 9, 5 și 13. Textul: cele mai frecvente răspunsuri sunt A și 4, și doar A. Corect este A și 7. Fraza nu spune câți au ales răspunsul corect.",
         status: "ține",
       },
       {
         cite: "Wason, Quarterly Journal of Experimental Psychology, 1960",
         n: "29 de studenți la psihologie, 17 bărbați și 12 femei",
-        result: "6 din 29 au anunțat din prima regula corectă: orice trei numere crescătoare. 22 au greșit prima dată. 13 au greșit o dată, 9 de două ori sau mai mult, unul nu a anunțat nimic. Cine a greșit de mai multe ori nu și-a testat ipoteza.",
+        result:
+          "6 din 29 au anunțat din prima regula corectă: orice trei numere crescătoare. 22 au greșit prima dată. 13 au greșit o dată, 9 de două ori sau mai mult, unul nu a anunțat nimic. Cine a greșit de mai multe ori nu și-a testat ipoteza.",
         status: "ține",
       },
     ],
@@ -654,24 +768,39 @@ export const part7: Entry[] = [
       "Aria tegmentală ventrală și substantia nigra spre nucleul accumbens și striatul dorsal. Hedonic hotspots: porțiuni mici din accumbens și pallidumul ventral, opioide și endocanabinoide.",
     evidence:
       "Predicția învățată mută semnalul de pe recompensă pe semnalul care o anunță. De aceea tonul notificării poate trage mai tare decât mesajul, odată ce mesajul e așteptat. Surpriza reaprinde semnalul.",
-    signature: "„Am nevoie de dopamină” spus despre o plăcere. Dacă ar fi plăcere, sațietatea te-ar opri. Wanting-ul nu se satură la fel.",
+    signature:
+      "„Am nevoie de dopamină” spus despre o plăcere. Dacă ar fi plăcere, sațietatea te-ar opri. Wanting-ul nu se satură la fel.",
     recognize: "Urmărești, dar fața nu arată plăcere când primești. Asta e wanting fără liking.",
-    design: "Fă recompensa previzibilă dacă vrei să stingi urmărirea. Surpriza este motorul, nu conținutul.",
+    design:
+      "Fă recompensa previzibilă dacă vrei să stingi urmărirea. Surpriza este motorul, nu conținutul.",
     refuse: "Nu proiecta surpriză pe o recompensă care nu mai place, și nu numi asta fericire.",
-    limits: "Dopamina face și alte lucruri: mișcare, saliență, învățare. A reduce totul la RPE este tot un manual. Este însă manualul bun, nu cel cu rezervorul de plăcere.",
-    tags: ["schultz", "dayan", "montague", "berridge", "rpe", "wanting", "liking", "dopamina", "1997"],
+    limits:
+      "Dopamina face și alte lucruri: mișcare, saliență, învățare. A reduce totul la RPE este tot un manual. Este însă manualul bun, nu cel cu rezervorul de plăcere.",
+    tags: [
+      "schultz",
+      "dayan",
+      "montague",
+      "berridge",
+      "rpe",
+      "wanting",
+      "liking",
+      "dopamina",
+      "1997",
+    ],
     related: ["rpe", "wanting-liking", "recompensa-variabila", "dependenta-dezbatere"],
     protocols: [
       {
         cite: "Schultz, Dayan, Montague, Science, 1997",
         n: "nu e un experiment cu N citit aici. înregistrări pe neuron",
-        result: "Fazic: plus când recompensa depășește predicția, minus când o ratează. Semnalul se mută pe predictor.",
+        result:
+          "Fazic: plus când recompensa depășește predicția, minus când o ratează. Semnalul se mută pe predictor.",
         status: "ține",
       },
       {
         cite: "Berridge & Robinson",
         n: "nu e un experiment cu N citit aici. leziuni și farmacologie",
-        result: "Dopamina poate fi scoasă și plăcerea facială rămâne. Urmărirea cade. Wanting ≠ liking.",
+        result:
+          "Dopamina poate fi scoasă și plăcerea facială rămâne. Urmărirea cade. Wanting ≠ liking.",
         status: "ține",
       },
     ],
@@ -690,17 +819,22 @@ export const part7: Entry[] = [
     evidence:
       "Review-ul din 2009 este sinteza de citat. Datele sunt din fiziologie pe animal și din sarcini pe om sub stres. Nu dintr-un tweet.",
     signature: "Știi regula și, cu pulsul sus, faci opusul. Apoi îți construiești motivul.",
-    recognize: "Dacă performanța cade doar când ești activat, nu când recitești regula pe hârtie, modul s-a schimbat.",
-    design: "Mută decizia în afara vârfurilor de catecolamine. Scrie regula acolo unde mâna ajunge înaintea pulsului.",
-    refuse: "Nu lua decizii de la oameni pe care îi ții în alarmă și nu numi rezultatul caracterul lor.",
-    limits: "Un stres moderat poate și ascuți. Curba e inversată în U, nu o prăpastie. „Orice emoție stinge cortexul” este fals.",
+    recognize:
+      "Dacă performanța cade doar când ești activat, nu când recitești regula pe hârtie, modul s-a schimbat.",
+    design:
+      "Mută decizia în afara vârfurilor de catecolamine. Scrie regula acolo unde mâna ajunge înaintea pulsului.",
+    refuse:
+      "Nu lua decizii de la oameni pe care îi ții în alarmă și nu numi rezultatul caracterul lor.",
+    limits:
+      "Un stres moderat poate și ascuți. Curba e inversată în U, nu o prăpastie. „Orice emoție stinge cortexul” este fals.",
     tags: ["arnsten", "noradrenalina", "hcn", "stres", "prefrontal", "2009"],
     related: ["deturnare-amigdala", "control-executiv", "axa-stres"],
     protocols: [
       {
         cite: "Arnsten, Nat. Rev. Neurosci., 2009",
         n: "nu e un experiment cu N citit aici. sinteză de fiziologie",
-        result: "Stresul acut scoate prefrontalul din modul de lucru prin catecolamine și canale HCN. Amigdala și obiceiul rămân online.",
+        result:
+          "Stresul acut scoate prefrontalul din modul de lucru prin catecolamine și canale HCN. Amigdala și obiceiul rămân online.",
         status: "ține",
       },
     ],
@@ -718,18 +852,23 @@ export const part7: Entry[] = [
       "Experiment online pe rețele construite, nu pe un creier. Diferența este de topologie: clustering versus legături lungi.",
     evidence:
       "Science, 2010. Rezultatul a fost replicat în alte comportamente și în modele. Nu spune că zvonul are nevoie de clustering. Spune că obiceiul da.",
-    signature: "Un mesaj trimis la cât mai mulți străini, și mirarea că nimeni nu și-a schimbat comportamentul.",
-    recognize: "Dacă adopția apare doar după al doilea și al treilea semnal din același cerc, e contagiune complexă.",
-    design: "Pentru un comportament: densitate locală, nu reach. Pentru o știre: legătura slabă ajunge, și tocmai de aceea zvonul o ia înaintea obiceiului bun.",
+    signature:
+      "Un mesaj trimis la cât mai mulți străini, și mirarea că nimeni nu și-a schimbat comportamentul.",
+    recognize:
+      "Dacă adopția apare doar după al doilea și al treilea semnal din același cerc, e contagiune complexă.",
+    design:
+      "Pentru un comportament: densitate locală, nu reach. Pentru o știre: legătura slabă ajunge, și tocmai de aceea zvonul o ia înaintea obiceiului bun.",
     refuse: "Nu confunda impresia de audiență cu schimbarea unui comportament.",
-    limits: "Nu orice comportament are același prag. Unele se iau dintr-un singur model prestigios. Protocolul spune să măsori pragul, nu să-l presupui unu.",
+    limits:
+      "Nu orice comportament are același prag. Unele se iau dintr-un singur model prestigios. Protocolul spune să măsori pragul, nu să-l presupui unu.",
     tags: ["centola", "complex", "clustering", "granovetter", "prag", "science"],
     related: ["contagiune-complexa", "praguri", "protocol-brady"],
     protocols: [
       {
         cite: "Centola, Science, 2010",
         n: "1.528 de participanți, șase perechi de rețele",
-        result: "Înscrierea la forum a ajuns în medie la 53,77% în rețelele grupate și la 38,26% în cele aleatorii. Difuzia în rețelele grupate a fost de peste patru ori mai rapidă.",
+        result:
+          "Înscrierea la forum a ajuns în medie la 53,77% în rețelele grupate și la 38,26% în cele aleatorii. Difuzia în rețelele grupate a fost de peste patru ori mai rapidă.",
         status: "ține",
       },
     ],

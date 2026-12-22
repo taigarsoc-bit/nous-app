@@ -1,5 +1,6 @@
 /* ---------- reclame, produse, poze, pagini și orice altceva: pașii ---------- */
-const RV = "ad-1";
+/* versiunea regulilor: crește când se adaugă reguli, ca o analiză salvată dinainte să spună că nu le-a avut */
+const RV = "ad-2";
 const STEPS_R = [
   ["rules", "Regulile numărate din text"],
   ["look", "Ce se vede și regulile citite de Claude"],
@@ -156,13 +157,21 @@ const R_TICK = {
   oameni: ["r38"],
   pagina: ["r39", "r56"],
   eticheta: ["r34"],
+  iesire: ["r68"],
 };
 const rTicks = (kind) => {
   const on = R_FOR(kind);
   return Object.keys(R_CONFIRM).filter((k) => R_TICK[k].some((id) => on.includes(id)));
 };
 /* ce confirmare ar face regula să treacă; null dacă bifa singură nu ajunge */
-const R_NEED = { r20: "pret", r22: "termen", r23: "stoc", r27: "dovezi", r29: "recenzii" };
+const R_NEED = {
+  r20: "pret",
+  r22: "termen",
+  r23: "stoc",
+  r27: "dovezi",
+  r29: "recenzii",
+  r68: "iesire",
+};
 function adTick(doc, id) {
   const k = R_NEED[id];
   if (!k || doc.confirm?.[k]) return null;
@@ -179,7 +188,7 @@ const adUnproven = (doc) => {
 };
 /* Regulile numărate din text, la materialul de acum sau la o variantă nouă. La o pagină, varianta e doar o bucată din
    ea, deci ce ține de toată pagina (prețul, firma, returul) nu se socotește la niciuna. */
-const R_WHOLE = ["r19", "r35", "r36", "r43"];
+const R_WHOLE = ["r19", "r35", "r36", "r43", "r60", "r61", "r62", "r64"];
 /* Prețul tăiat dintr-o variantă e cel scris în ea, nu cel din formular: poate tocmai pe el l-a reparat. */
 function adPiecePrice(price, text) {
   const P = isObj(price) ? price : {},
@@ -411,7 +420,7 @@ const readTexts = (list) =>
 function readLook(v, ctx, stopped) {
   const { doc, A } = ctx,
     pics = ctx.pack?.blobs.length || 0,
-    ask = adAsk(doc.kind, pics),
+    ask = adAsk(ctx, pics),
     old = isObj(A.look) && A.look.pics === pics ? A.look : null,
     wants = adWantsTexts(doc, pics);
   const texts = wants ? (Array.isArray(v.texte) ? readTexts(v.texte) : old?.texts) : undefined,

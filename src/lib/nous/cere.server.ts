@@ -39,7 +39,7 @@ const eroare = (status: number, code: Cod, message: string) =>
   Response.json({ error: { code, message } }, { status, headers: { "cache-control": "no-store" } });
 
 // Doar pagina din aplicație are voie să întrebe. Alt site ar cheltui creditele de aici.
-function dinAplicatie(request: Request) {
+export function dinAplicatie(request: Request) {
   const loc = request.headers.get("sec-fetch-site");
   if (loc) return loc === "same-origin";
   const origin = request.headers.get("origin");
@@ -58,17 +58,32 @@ export function uitaLimitele() {
   intrebari.clear();
   azi = { zi: "", cate: 0 };
 }
-// Se numără în memoria serverului: când pornește din nou, uită. E o frână, nu un lacăt.
-function preaMulte(request: Request, acum = Date.now()) {
+// Se numără în memoria serverului: când pornește din nou, uită. E o frână, nu un lacăt; lacătul e limita de bani pusă în
+// contul xAI. Întoarce de ce nu mai are voie sau cum se dă înapoi o întrebare la care modelul n-a răspuns deloc: altfel o
+// pană a lui ar închide aplicația oamenilor pentru o oră, deși n-a costat nimic.
+function numara(request: Request, acum = Date.now()): { prea: string } | { inapoi: () => void } {
   const cine = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "necunoscut";
   const zi = new Date(acum).toISOString().slice(0, 10);
   if (azi.zi !== zi) azi = { zi, cate: 0 };
+  if (azi.cate >= LIMITE.peZi)
+    return { prea: "aplicația a răspuns azi la câte întrebări își permite; încearcă mâine" };
   const recente = (intrebari.get(cine) ?? []).filter((cand) => acum - cand < ORA);
-  if (recente.length >= LIMITE.peOra || azi.cate >= LIMITE.peZi) return true;
+  if (recente.length >= LIMITE.peOra)
+    return { prea: "s-au pus prea multe întrebări; încearcă peste o oră" };
   if (intrebari.size > 5_000) intrebari.clear();
   intrebari.set(cine, [...recente, acum]);
   azi.cate++;
-  return false;
+  return {
+    inapoi() {
+      const ale = intrebari.get(cine) ?? [];
+      const care = ale.indexOf(acum);
+      intrebari.set(
+        cine,
+        ale.filter((_, i) => i !== care),
+      );
+      if (azi.zi === zi && azi.cate) azi.cate--;
+    },
+  };
 }
 
 const POZA = /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
@@ -98,7 +113,21 @@ function citeste(body: unknown): Cerere | { code: Cod; message: string } {
   return { messages: curate, images: images as string[], tier };
 }
 
+// O legătură ruptă de model devine un sfârșit obișnuit, ca pagina să primească rândul cu eroarea, nu o legătură tăiată.
+function panaSeRupe(sursa: ReadableStream<Uint8Array>) {
+  const citit = sursa.getReader();
+  return new ReadableStream<Uint8Array>({
+    async pull(controller) {
+      const { value } = await citit.read().catch(() => ({ value: undefined }));
+      if (value) controller.enqueue(value);
+      else controller.close();
+    },
+    cancel: (motiv) => citit.cancel(motiv),
+  });
+}
 // Răspunsul modelului, bucată cu bucată, ca rânduri JSON: {"d":"text"} … {"gata":true,"taiat":false} sau {"error":…}.
+// Primul rând pleacă pe loc, cât modelul încă se gândește: dacă legătura cade înainte să fi venit ceva, browserul trimite
+// singur aceeași cerere din nou, iar o întrebare ar fi plătită de mai multe ori.
 function peRanduri(sursa: ReadableStream<Uint8Array>) {
   const scrie = new TextEncoder();
   const citit = new TextDecoder();
@@ -106,35 +135,45 @@ function peRanduri(sursa: ReadableStream<Uint8Array>) {
   let taiat = false;
   let incheiat = false;
   const linie = (value: unknown) => scrie.encode(`${JSON.stringify(value)}\n`);
-  return sursa.pipeThrough(
+  const citeste = (randuri: string[], controller: TransformStreamDefaultController) => {
+    for (const rand of randuri) {
+      const text = rand.startsWith("data:") ? rand.slice(5).trim() : "";
+      if (!text) continue;
+      if (text === "[DONE]") {
+        incheiat = true;
+        continue;
+      }
+      try {
+        const [alegere] = JSON.parse(text).choices ?? [];
+        const bucata = alegere?.delta?.content;
+        if (bucata && typeof bucata === "string") controller.enqueue(linie({ d: bucata }));
+        const sfarsit = alegere?.finish_reason;
+        // xAI pune „end_turn” și pe bucăți care nu sunt ultima.
+        if (sfarsit && sfarsit !== "end_turn") incheiat = true;
+        if (sfarsit === "length") taiat = true;
+      } catch {
+        /* un rând rupt nu oprește restul */
+      }
+    }
+  };
+  return panaSeRupe(sursa).pipeThrough(
     new TransformStream<Uint8Array, Uint8Array>({
+      start(controller) {
+        controller.enqueue(linie({ gandeste: true }));
+      },
       transform(chunk, controller) {
         rest += citit.decode(chunk, { stream: true });
         const randuri = rest.split("\n");
         rest = randuri.pop() ?? "";
-        for (const rand of randuri) {
-          const text = rand.startsWith("data:") ? rand.slice(5).trim() : "";
-          if (!text) continue;
-          if (text === "[DONE]") {
-            incheiat = true;
-            continue;
-          }
-          try {
-            const [alegere] = JSON.parse(text).choices ?? [];
-            if (alegere?.delta?.content) controller.enqueue(linie({ d: alegere.delta.content }));
-            if (alegere?.finish_reason) incheiat = true;
-            if (alegere?.finish_reason === "length") taiat = true;
-          } catch {
-            /* un rând rupt nu oprește restul */
-          }
-        }
+        citeste(randuri, controller);
       },
       flush(controller) {
+        citeste([rest], controller);
         controller.enqueue(
           linie(
             incheiat
               ? { gata: true, taiat }
-              : { error: { code: "unavailable", message: "răspunsul s-a oprit la mijloc" } },
+              : { error: { code: "unavailable", message: "AI-ul s-a oprit înainte să termine" } },
           ),
         );
       },
@@ -149,20 +188,25 @@ export const stareaModelului = () =>
   );
 
 export async function intreabaModelul(request: Request): Promise<Response> {
-  if (!cheie()) return eroare(503, "unavailable", "aplicația nu are acum un model");
+  if (!cheie()) return eroare(503, "unavailable", "aplicația nu are acum un AI");
   if (!dinAplicatie(request)) return eroare(403, "not_granted", "doar pagina Nous poate întreba");
+  // Mai mare decât tot ce are voie o cerere: nici nu se citește.
+  if (Number(request.headers.get("content-length")) > LIMITE.poze * LIMITE.poza + 4 * LIMITE.text)
+    return eroare(413, "prompt_too_large", "cererea e prea mare pentru aplicație");
   const cerere = citeste(await request.json().catch(() => null));
   if ("code" in cerere)
     return eroare(cerere.code === "prompt_too_large" ? 413 : 400, cerere.code, cerere.message);
-  if (preaMulte(request))
-    return eroare(429, "rate_limited", "s-au pus prea multe întrebări; încearcă peste o oră");
+  const socoteala = numara(request);
+  if ("prea" in socoteala) return eroare(429, "rate_limited", socoteala.prea);
 
   const { messages, images, tier } = cerere;
   const ultimul = messages.at(-1)!;
+  // Omul a plecat sau a trecut prea mult: cererea către model se oprește, dar ce a lucrat până atunci se plătește.
+  const oprit = AbortSignal.any([request.signal, AbortSignal.timeout(240_000)]);
   const raspuns = await fetch(adresa(), {
     method: "POST",
     headers: { "content-type": "application/json", authorization: `Bearer ${cheie()}` },
-    signal: AbortSignal.any([request.signal, AbortSignal.timeout(240_000)]),
+    signal: oprit,
     body: JSON.stringify({
       model: "grok-4.5",
       stream: true,
@@ -184,10 +228,18 @@ export async function intreabaModelul(request: Request): Promise<Response> {
       ],
     }),
   }).catch(() => null);
-  if (!raspuns?.ok || !raspuns.body)
-    return raspuns?.status === 429
-      ? eroare(429, "rate_limited", "modelul are prea multe cereri acum")
-      : eroare(502, "unavailable", "modelul nu a răspuns");
+  if (!raspuns?.ok || !raspuns.body) {
+    const status = raspuns?.status ?? 0;
+    if (!oprit.aborted) {
+      // Doar codul, pentru cine citește jurnalul serverului: cheie greșită, credite terminate. Pagina nu-l vede.
+      console.warn(`Nous: xAI nu a răspuns (${status || "fără legătură"})`);
+      // O cerere refuzată (4xx) rămâne numărată: altfel cineva ar trimite la nesfârșit cereri stricate dinadins.
+      if (!status || status === 429 || status >= 500) socoteala.inapoi();
+    }
+    return status === 429
+      ? eroare(429, "rate_limited", "AI-ul are prea multe cereri acum; încearcă mai târziu")
+      : eroare(502, "unavailable", "AI-ul nu a răspuns");
+  }
   return new Response(peRanduri(raspuns.body), {
     headers: { "content-type": "application/x-ndjson; charset=utf-8", "cache-control": "no-store" },
   });

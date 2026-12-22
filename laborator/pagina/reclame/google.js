@@ -139,11 +139,19 @@ const gRoots = (t) =>
       /* „160x200” și „160x210” sunt două mărimi, deci cifrele rămân întregi */
       .map((w) => (/\d/.test(w) ? w : w.slice(0, 5))),
   );
+/* „Transport gratis” și „Livrare gratuită” sunt o singură idee; la fel „cumpără” și „comandă” */
+const gIdea = (t) =>
+  gRoots(
+    flatR(t)
+      .replace(/\btransport(?:ul)?\b/g, "livrare")
+      .replace(/\bgratis\b/g, "gratuit")
+      .replace(/\bcumpara\b/g, "comanda"),
+  );
 /* Aproape aceleași cuvinte sau unul singur în plus; înțelesul îl judecă Claude. O cifră în plus (prețul, mărimea) e o idee
    nouă: „Consultație oftalmolog” și „Consultație oftalmolog, 150 lei”. */
 function gSame(a, b) {
-  const x = gRoots(a),
-    y = gRoots(b),
+  const x = gIdea(a),
+    y = gIdea(b),
     both = [...x].filter((w) => y.has(w)).length,
     more = [...x, ...y].filter((w) => !x.has(w) || !y.has(w));
   if (!both) return flatR(a) === flatR(b);
@@ -343,6 +351,27 @@ const G_FACT =
 const G_OFFER =
   /\b(?:gratuit[aei]?|gratis|reducer[a-z]*|redus[aei]?|promoti[a-z]*|discount|inclus[aei]?|ofert[ae] (?:la|zilei|saptamanii|lunii|anului|special[ae]|limitata|valabila|pana|de (?:iarna|vara|primavara|toamna|sezon|craciun|paste|lansare|black friday)|\d)|(?:la|super) oferta)\b|^oferte\b/;
 
+/* Titluri care merg la orice reclamă. Un îndemn și atât: „Comandă acum”, „Vezi oferta”; unul e bun, mai multe ocupă locul. */
+const G_PUSH =
+  /^(?:comanda|comandati|cumpara|cumparati|vezi|vedeti|profita|profitati|intra|intrati|alege|incearca|afla|rezerva|suna|scrie|contacteaza|descopera|viziteaza|programeaza)(?: (?:o|l|le|ne|te|va))?(?: (?:acum|azi|astazi|aici|online|rapid|usor|simplu|pe|site|site ul|nostru|oferta|ofertele|noastre|noastra|produsele|colectia|gama|mai|mult|multe|detalii|detaliile|si|tu|chiar|de))*$/;
+/* o vorbă mare, fără nimic despre ce se vinde: „Descoperă diferența”, „Calitate și pasiune” */
+const G_HOLLOW =
+  /^(?:(?:descopera|simte|vezi|gusta|traieste) (?:diferenta|experienta|magia|calitatea)|calitate (?:si|cu) (?:pasiune|incredere|traditie|profesionalism|seriozitate)|calitate (?:superioara|garantata|premium)|(?:alegerea|solutia) (?:ta|potrivita|perfecta|ideala|inteligenta|corecta)|alege inteligent|totul pentru tine|pentru tine si familia ta|asteptarea a luat sfarsit|bun venit(?: (?:la noi|pe site))?|bine (?:ai|ati) venit(?: (?:la noi|pe site))?|(?:te|va) asteptam(?: cu drag)?|doar la noi|suntem aici pentru (?:tine|voi)|mereu alaturi de (?:tine|voi)|(?:servicii|produse) de (?:calitate|top)|profesionalism si [a-z]+|increderea ta conteaza)$/;
+function gEmpty(heads) {
+  const has = (re) => heads.filter((x) => re.test(flatR(x.t).trim())),
+    say = (list) => list.map((x) => `„${x.t}”`).join(", "),
+    hollow = has(G_HOLLOW),
+    push = has(G_PUSH).filter((x) => !hollow.includes(x));
+  return [
+    hollow.length
+      ? `${say(hollow)} ${hollow.length === 1 ? "se potrivește" : "se potrivesc"} la orice: spune ce vinzi sau un fapt`
+      : "",
+    push.length > 2 ? `${say(push)} sunt doar îndemnuri: păstrează unul` : "",
+  ]
+    .filter(Boolean)
+    .join("; ");
+}
+
 /* Prețurile a ce se vinde. Pe lângă ele mai sunt sume: cât costă livrarea, de la cât e gratuită, cât economisești, avansul.
    Acelea pot fi la fel și când prețul s-a schimbat sau pot lipsi de pe pagină. */
 const G_ASIDE =
@@ -484,6 +513,8 @@ function gCheck(G, o, { rule, na, ask, unread, money, fold, price, C }) {
   /* un fapt cu cifră se vede și fără Claude; dacă nu e niciunul, îl caută el printre cele fără cifră */
   const fact = heads.find((_, i) => G_FACT.test(H[i]));
   if (fact) rule("r51", true, `îl spune ${gAt(fact)}: „${fact.t}”`);
+  const empty = gEmpty(heads);
+  rule("r75", !empty, empty || "niciun titlu nu merge la orice reclamă");
   /* începe ca o continuare: „și livrare gratuită” */
   const tail = G.all.filter((x) => G_TAIL.test(foldKeep(x.t)));
   if (tail.length)
@@ -563,15 +594,18 @@ function gFit(text, k) {
   return null;
 }
 /* Regulile de cinste pe care le poate călca și un singur rând: reducerea, graba, stocul, rata, sănătatea, recenziile, vina,
-   mediul. Întoarce ce nu e în regulă la el, chiar dacă rândul a fost scris de autor. O reducere fără prețul de dinainte nu
-   se poate verifica, deci nu intră în setul nou. */
-const G_FAIR = ["r20", "r21", "r22", "r23", "r24", "r25", "r27", "r28", "r29", "r31", "r40"];
+   mediul, prețul spus doar pe zi. Întoarce ce nu e în regulă la el, chiar dacă rândul a fost scris de autor. O reducere fără
+   prețul de dinainte sau „doar 3 lei pe zi” la ceva care poate nu se plătește cu ziua nu se pot verifica, deci nu intră în
+   setul nou. */
+const G_FAIR = ["r20", "r21", "r22", "r23", "r24", "r25", "r27", "r28", "r29", "r31", "r40", "r60"];
 const gUnfair = (doc, t, k) =>
   checkAd({
     ...adInput(doc),
     text: `${k === "t" ? "Titluri" : "Descrieri"}:\n${t}`,
     price: adPiecePrice(doc.price, t),
-  }).res.filter((r) => G_FAIR.includes(r.id) && !r.ok && (r.stop || r.asks || r.id === "r20"));
+  }).res.filter(
+    (r) => G_FAIR.includes(r.id) && !r.ok && (r.stop || r.asks || r.doubt || r.id === "r20"),
+  );
 /* un rând al autorului care se poate folosi așa cum e, ca să completeze setul */
 const gOwn = (x, doc, known) =>
   x.n <= G_MAX[x.k] &&
