@@ -1,7 +1,6 @@
 // Pașii cu Claude ai unui film, încărcați fără browser. Răspunsurile le dă testul, iar ce a cerut pagina rămâne în `asked`.
-import fs from "node:fs";
+import { piece } from "../construieste.mjs";
 
-const piece = (name) => fs.readFileSync(new URL(`../pagina/${name}`, import.meta.url), "utf8");
 const names = [
   "S",
   "mkCtxF",
@@ -9,6 +8,7 @@ const names = [
   "stepJudgeF",
   "stepFactsF",
   "stepAdviceF",
+  "stepOpenF",
   "stepRewriteF",
   "stepPackF",
   "stepPanelF",
@@ -26,12 +26,33 @@ const names = [
   "newFilmText",
   "filmPlain",
   "fx",
+  "openSpanF",
+  "endSpanF",
+  "openChecksF",
+  "editsOf",
+  "restF",
+  "arsenalPrompt",
+  "ARSENAL",
 ];
 // Atlasul și ecranul nu sunt aici: pașii merg și fără ele.
 export const page = new Function(`
   const document = { scripts: [], querySelector: () => null };
   const ATLAS = [], atlasById = new Map(), stOf = () => ["ține"], F_SEC = {}, filmLearn = () => ({ lines: [] });
-  ${["comun/baza.js", "comun/invatat.js", "clipuri/text.js", "comun/spectatori.js", "clipuri/pasi.js", "filme/text.js", "filme/pasi.js"].map(piece).join("\n")}
+  ${[
+    "comun/baza.js",
+    "@unelte/simplu.mjs",
+    "@src/lib/nous/data/arsenal.json",
+    "comun/arsenal.js",
+    "comun/invatat.js",
+    "clipuri/text.js",
+    "comun/spectatori.js",
+    "clipuri/pasi.js",
+    "filme/text.js",
+    "filme/pasi.js",
+    "filme/deschidere.js",
+  ]
+    .map(piece)
+    .join("\n")}
   return { ${names.join(", ")} };`)();
 
 // Ce pas cere un text trimis lui Claude.
@@ -41,9 +62,13 @@ const STEPS = [
   ["faptele", "Ești documentarist"],
   ["căutarea", "Verifică pe internet"],
   ["sfaturile", "Spune ce să îmbunătățească autorul"],
+  ["variantele", "unui film lung de YouTube. Un om care tocmai a apăsat"],
+  ["variantele", "unui film lung de YouTube. Un om care a ajuns la capăt"],
+  ["omul", "Ești omul de mai jos"],
+  ["finala", "Duci la capăt"],
   ["textul", "ÎMBUNĂTĂȚEȘTI bucata"],
   ["verificarea", "Ești redactor de fapte"],
-  ["titlurile", "Ești editor de titluri și coperte"],
+  ["titlurile", "Faci titlul și coperta"],
   ["spectatorii", "simulator de public"],
 ];
 export const lines = (...list) => list.map((x) => JSON.stringify(x)).join("\n");

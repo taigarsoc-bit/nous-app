@@ -191,11 +191,10 @@ describe("ce vede al doilea Claude", () => {
     assert.doesNotMatch(asked(e), /ALTUNDEVA/);
   });
   it("cuvintele din [de verificat: …] nu aduc propoziții", () => {
-    const { edit: e } = edit.change(
-      "Primarul",
-      "Primarul a semănat porumb [de verificat: dacă barajul mai ținea].",
-    );
-    assert.doesNotMatch(asked(e), /ALTUNDEVA/);
+    // Așa arătau schimbările făcute când pagina mai punea locuri goale în text.
+    const p = film.sents.findIndex((s) => s.startsWith("Primarul")) + 1,
+      t = "Primarul a semănat porumb [de verificat: dacă barajul mai ținea].";
+    assert.doesNotMatch(asked({ op: "schimba", a: p, b: p, t }), /ALTUNDEVA/);
   });
 });
 

@@ -7,7 +7,8 @@ const sentF = (doc, p, k = 170) => {
 const pendF = (doc, k, live) => pend(isObj(doc.analysis) ? doc.analysis : {}, k, live);
 const dot = (t) => {
   t = esc(String(t || "").trim());
-  return !t || /[.!?…:]$/.test(t) ? t : t + ".";
+  /* un citat încheiat cu punct nu mai cere unul după ghilimele */
+  return !t || /[.!?…:](?:”|&quot;)?$/.test(t) ? t : t + ".";
 };
 const evCls = (t) =>
   /contrazis|nu se leag|mort|contestat/i.test(t)
@@ -145,6 +146,103 @@ function secMapF(doc, live) {
  <details><summary>Toate capitolele, unul câte unul (${F.parts.length})</summary>${F.parts.map((p, i) => chap(i)).join("")}</details>
  ${(M.fire || []).length ? `<details><summary>Detalii puse și plătite (${M.fire.length})</summary>${M.fire.map((f) => `<div class="adv small"><b>${esc(f.t)}</b>: pus la ${mmss(C.at(f.p))}, ${f.pay ? `plătit la ${mmss(C.at(f.pay))}` : '<span class="tag semn">uitat</span>'}</div>`).join("")}</details>` : ""}`;
 }
+/* ---------- deschiderea și finalul alese ---------- */
+/* legea din spatele unei lovituri, cu cât de sigură e */
+const hitLawF = (hit) => {
+  const e = hit && hitLaw(hit);
+  return e
+    ? ` <a href="#lege-${esc(e.id)}">${esc(e.title)}</a> <span class="small">(${esc(hStWord(e.st))})</span>`
+    : "";
+};
+/* textul unei bucăți alese: „0-main”, „1-main” sau, la celelalte variante, „0-1” */
+const openPieceF = (doc, key) => {
+  const [i, k] = String(key).split("-"),
+    p = openPartsF(doc.analysis).find((x) => (x.a === 1) === (i === "0"));
+  return (k === "main" ? p?.main : p?.alts?.[+k])?.t || "";
+};
+const openRowF = (doc, key, say = "") =>
+  `<div class="row" style="margin:8px 0"><button class="ghost" data-copy-film="piece" data-piece="${key}" data-slug="${esc(doc.slug)}">Copiază</button>${say ? `<span class="small">${say}</span>` : ""}<span class="small" data-copy-msg></span></div>`;
+const openTextF = (t) =>
+  `<div class="newscript">${String(t)
+    .split(/\n\s*\n/)
+    .map((x) => `<p style="max-width:none">${esc(x).replace(/\n/g, "<br>")}</p>`)
+    .join("")}</div>`;
+const OPEN_HOW = {
+  clar: "clar",
+  puțin: "la mică diferență",
+  egal: "deși i s-au părut la fel de bune",
+};
+/* cine a câștigat, într-un rând; e = finalul. Cine e cel care alege se spune o singură dată, la prima bucată (first) */
+function openPickF(p, e, first) {
+  const o = isObj(p.omul) ? p.omul : null,
+    mine = e ? "finalul tău" : "deschiderea ta",
+    from = `${first ? `Un om închipuit de AI, care nu știa care e ${e ? "al tău" : "a ta"}, a ales din` : "Din"} ${esc(o?.n)} ${e ? "finaluri" : "deschideri"}${first ? ". " : ", "}`,
+    pick = (t) => from + (first ? hUp(t) : t),
+    fell = p.fell
+      ? ` Varianta dusă până la capăt schimba un fapt (${esc(String(p.fell).replace(/[.\s]+$/, ""))}), deci ${p.main.same ? `a rămas ${mine}` : "ai aici cea de dinainte de ultima mână"}.`
+      : "";
+  if (!o) return `Ai aici prima variantă curată: alegerea n-a venit.${fell}`;
+  const how = OPEN_HOW[o.how] || "la mică diferență",
+    stop = o.stop ? ` L-a oprit: ${dot(o.stop)}` : "";
+  if (o.win === "nou" && p.main.same) return pick(`a luat alta, dar a rămas ${mine}.${fell}`);
+  if (o.win === "nou")
+    return pick(`${e ? "l-a luat pe ăsta" : "a luat-o pe asta"}, ${how}.${stop}${fell}`);
+  return pick(
+    `a câștigat ${e ? "al tău" : "a ta"}, ${how}. ${e ? "L-am păstrat" : "Am păstrat-o"}${p.main.same ? " cum era" : " și am reparat doar ce l-a pierdut"}.${stop}${fell}`,
+  );
+}
+function openPartHtml(doc, p, live, first) {
+  const e = p.a !== 1,
+    F = fx(doc),
+    C = F.clock,
+    m = p.main,
+    ch = (Array.isArray(p.changed) ? p.changed : []).filter(Boolean),
+    n = p.b - p.a + 1;
+  return `<h4>${e ? "Finalul" : "Deschiderea"}</h4>${openTextF(m.t)}${m.idea ? `<p><b>Ideea:</b> ${dot(m.idea)}</p>` : ""}<p>${openPickF(p, e, first)}</p>${
+    m.same
+      ? ""
+      : `${ch.length ? `<p class="small"><b>Față de ${e ? "al tău" : "a ta"}:</b> ${ch.map(dot).join(" ")}</p>` : ""}${m.q ? `<p class="small"><b>De verificat:</b> ${dot(m.q)}</p>` : m.k || live ? "" : '<p class="small"><b>Al doilea Claude n-a apucat să vadă dacă faptele au rămas la fel:</b> citește cu atenție.</p>'}${openRowF(doc, `${e ? 1 : 0}-main`, `E deja în textul îmbunătățit, în locul ${e ? "ultimelor" : "primelor"} ${n === 1 ? "propoziții" : `${n} ${de(n)}propoziții`} (${mmss(C.at(p.a))}–${mmss(C.end(p.b))}).`)}`
+  }`;
+}
+/* ce se întâmplă în capul omului: momentul, acum, cu cea nouă, legea */
+const capF = (L) =>
+  hObjs(L)
+    .filter((c) => ARS_MOM[c.m] && c.now)
+    .map(
+      (c, i, all) =>
+        `<div class="adv"><b>${esc(hUp(ARS_MOM[c.m].toLowerCase()))}</b>${c.old ? `<div class="small">Acum: ${dot(c.old)}</div>` : ""}<div>${dot(c.now)}</div>${hitLaw(c.hit) && all.findIndex((x) => x.hit === c.hit) === i ? `<div class="small">Legea:${hitLawF(c.hit)}</div>` : ""}</div>`,
+    )
+    .join("");
+function secOpenF(doc, live) {
+  const O = isObj(doc.analysis?.open) ? doc.analysis.open : null,
+    P = openPartsF(doc.analysis);
+  if (!O || !P.length) return pendF(doc, "open", live);
+  if (fx(doc).stale) return staleNote;
+  const V = P.filter((p) => isObj(p.omul)),
+    alts = P.flatMap((p) => hObjs(p.alts).map((v, k) => ({ p, v, k }))).filter((x) => x.v.t),
+    miss = (Array.isArray(O.miss) ? O.miss : []).filter(Boolean),
+    cap = capF(O.cap),
+    no = hObjs(O.refused),
+    tab = (p) => (p.a === 1 ? "Deschiderea" : "Finalul"),
+    said = (p) =>
+      [
+        p.omul.want ? `<li>L-a făcut să vrea mai departe: ${dot(p.omul.want)}</li>` : "",
+        p.omul.soft
+          ? `<li>Unde îl pierdea: ${dot(p.omul.soft)}${p.omul.say ? ` El ar fi zis: „${esc(p.omul.say)}”` : ""}</li>`
+          : "",
+        ...hObjs(p.omul.doubt).map(
+          (x) =>
+            `<li>N-a crezut, la ${x.from === "a ta" ? "a ta" : `„${esc(x.from)}”`}: ${dot(x.t)}</li>`,
+        ),
+      ].join("");
+  return `${Array.isArray(O.lack) && O.lack.length && !live ? halfNote(doc, live, `Nu e totul gata: lipsește ${esc(O.lack.join(", "))}.`) : ""}${P.map((p) => openPartHtml(doc, p, live, p === V[0])).join("")}
+ ${cap ? `<h4>Ce se întâmplă în capul lui</h4>${cap}` : ""}
+ ${miss.length ? `<h4>Și mai tare, dacă e adevărat</h4><ul class="lessons">${miss.map((x) => `<li>${esc(x)}</li>`).join("")}</ul><p class="small">Le știi doar tu. Dacă ai una, pune-o în text și analizează din nou.</p>` : ""}
+ ${alts.length ? `<details><summary>Celelalte variante (${alts.length})</summary>${alts.map(({ p, v, k }) => `<div class="adv"><b>${tab(p)}: ${dot(v.idea || "fără nume")}</b>${openTextF(v.t)}${v.q ? `<p class="small"><b>De verificat:</b> ${dot(v.q)}</p>` : ""}${openRowF(doc, `${p.a === 1 ? 0 : 1}-${k}`)}</div>`).join("")}</details>` : ""}
+ <details><summary>${P.length > 1 ? "Deschiderea și finalul tău, așa cum erau" : `${tab(P[0])} de dinainte`}</summary>${P.map((p) => `<div class="adv"><b>${tab(p)}</b><p>${esc(p.old || "")}</p>${p.strong ? `<div class="small"><b>Rândul tău cel mai tare:</b> „${esc(p.strong)}”</div>` : ""}</div>`).join("")}</details>
+ ${V.some((p) => said(p)) ? `<details><summary>Ce a mai zis cel care a ales</summary>${V.map((p) => (said(p) ? `<p class="small"><b>${tab(p)}</b></p><ul class="lessons">${said(p)}</ul>` : "")).join("")}</details>` : ""}
+ ${no.length ? `<details><summary>Variante aruncate înainte de alegere (${no.length})</summary>${no.map((x) => `<div class="adv"><div class="small"><b>${x.i ? "Finalul" : "Deschiderea"} ${esc(x.r)}</b></div><div>${esc(x.t)}</div></div>`).join("")}</details>` : ""}`;
+}
 /* deasupra textului nou, fără nimic de deschis: ce e pus după o sursă și ce a rămas altfel decât spune o sursă */
 function srcBox(doc) {
   const F = fx(doc),
@@ -206,7 +304,7 @@ function secPackF(doc, live) {
   return `${mine}<h4>${P.titles.length > 2 ? "Trei variante" : P.titles.length === 2 ? "Două variante" : "O variantă"}, titlu și copertă împreună</h4>${P.cut ? halfNote(doc, live, `Lipsește o parte: ${CUT_F}.`) : ""}${P.titles
     .map((t, i) => {
       const c = P.covers.find((x) => x.cu === i + 1) || P.covers[i];
-      return `<div class="adv"><b>${esc(t.t)}</b> ${t.kind ? `<span class="tag">${esc(t.kind)}</span>` : ""}${t.ok ? "" : `<span class="tag bad">${esc(t.d)}</span>`}<div class="small">${dot(t.w)}${t.p ? ` Promisiunea e plătită ${esc(whenF(doc, t.p))}.` : " <b>Nu spune unde e plătită promisiunea: verifică.</b>"}</div>${c ? `<div><b>Coperta:</b> ${dot(c.img)}${c.t ? ` Pe ea scrie <b>„${esc(c.t)}”</b>.` : " Fără text."}${c.ok ? "" : ' <span class="tag semn">peste 4 cuvinte</span>'}</div>${c.how ? `<div class="small"><b>Cum:</b> ${dot(c.how)}</div>` : ""}${c.w ? `<div class="small">${esc(c.w)}</div>` : ""}` : ""}</div>`;
+      return `<div class="adv"><b>${esc(t.t)}</b> ${t.kind ? `<span class="tag">${esc(t.kind)}</span>` : ""}${t.ok ? "" : `<span class="tag bad">${esc(t.d)}</span>`}<div class="small">${dot(t.w)}${hitLaw(t.hit) ? ` Legea:${hitLawF(t.hit)}.` : ""}${t.p ? ` Promisiunea e plătită ${esc(whenF(doc, t.p))}.` : " <b>Nu spune unde e plătită promisiunea: verifică.</b>"}</div>${c ? `<div><b>Coperta:</b> ${dot(c.img)}${c.t ? ` Pe ea scrie <b>„${esc(c.t)}”</b>.` : " Fără text."}${c.ok ? "" : ' <span class="tag semn">peste 4 cuvinte</span>'}</div>${c.how ? `<div class="small"><b>Cum:</b> ${dot(c.how)}</div>` : ""}${c.w ? `<div class="small">${dot(c.w)}${hitLaw(c.hit) ? ` Legea:${hitLawF(c.hit)}.` : ""}</div>` : ""}` : ""}</div>`;
     })
     .join("")}
  <p class="small">La YouTube poți testa până la 3 titluri și coperte pe același film, de pe calculator; câștigă varianta cu cel mai mult timp privit, iar variantele prea asemănătoare lungesc testul. Sunt idei de la Claude, nu preziceri. (${esc(YT)}, „A/B test titles & thumbnails”) La coperte ține cont și de un exemplu public în care cineva arată cum a lucrat una; e un singur exemplu, deci practică.</p>`;
@@ -533,6 +631,7 @@ function secRealF(doc, live) {
 }
 const F_SEC = {
   score: secScoreF,
+  open: secOpenF,
   advice: secAdviceF,
   map: secMapF,
   rewrite: secRewriteF,
@@ -569,7 +668,9 @@ const againWhat = (doc) => {
           : "căutarea faptelor pe internet"
         : k === "rewrite" && !A.rewrite?.failed?.length && editsOf(doc).some((e) => !checkedE(e))
           ? "verificarea schimbărilor"
-          : STEP_NAME_F[k],
+          : k === "open" && gotF(A, k) && Array.isArray(A.open.lack) && A.open.lack.length
+            ? A.open.lack.join(", ")
+            : STEP_NAME_F[k],
     )
     .join(", ");
 };
@@ -687,7 +788,7 @@ function drawFilmResult(doc, live) {
  <p class="small">${esc(fKindLabel(doc.kind))} · ${F.clock.real ? "" : "cam "}${mmss(F.clock.total)} · ${fmt(F.total)} ${de(F.total)}cuvinte · ${F.parts.length === 1 ? "fără capitole" : `${F.parts.length} ${de(F.parts.length)}${F.auto ? "părți, împărțite de laborator" : "capitole"}`}</p>${linksHtml(doc)}
  ${live ? stepsHtml(A, STEPS_F) : oldBar(doc) + saveNote(A, doc) + openNote(F) + retryBarF(doc)}
  <div id="sec-score">${secScoreF(doc, live)}</div>
- ${h("Ce să schimbi întâi", "advice")}${h("Harta filmului", "map")}${h("Textul îmbunătățit", "rewrite")}${h("Titlul și coperta", "pack")}${h("Faptele de verificat", "facts")}${h("Psihologia, lege cu lege (atlasul Nous)", "psych")}${h('Cei 100 de spectatori <span class="tag sim">simulați, nu oameni reali</span>', "panel")}${h("Regulile pentru filme lungi", "rules")}${h("De pus pe YouTube", "yt")}${h("După ce îl publici", "real")}${h("Ce a învățat laboratorul din filmele tale", "learn")}
+ ${live || isObj(A.open) || isObj(A.state?.open) ? h("Deschiderea și finalul", "open") : ""}${h("Ce să schimbi întâi", "advice")}${h("Harta filmului", "map")}${h("Textul îmbunătățit", "rewrite")}${h("Titlul și coperta", "pack")}${h("Faptele de verificat", "facts")}${h("Psihologia, lege cu lege (atlasul Nous)", "psych")}${h('Cei 100 de spectatori <span class="tag sim">simulați, nu oameni reali</span>', "panel")}${h("Regulile pentru filme lungi", "rules")}${h("De pus pe YouTube", "yt")}${h("După ce îl publici", "real")}${h("Ce a învățat laboratorul din filmele tale", "learn")}
  ${doc.contactSheet || doc.seen || (live && S.liveFrames?.length) ? `<details><summary>Ce a văzut în film</summary><div id="sec-seen">${secSeenF(doc, live)}</div><div id="sec-frames">${secFrames(doc, live)}</div></details>` : ""}
  ${!live && isObj(A.state) ? `<details><summary>Cum a lucrat (pașii)</summary>${stepsHtml(A, STEPS_F)}</details>` : ""}${oldBox(doc, live)}</article>`;
 }
@@ -1174,6 +1275,7 @@ const carryF = (A) => {
     "advice",
     "adviceAt",
     "adviceCut",
+    "open",
     "rewrite",
     "pack",
     "panel",
@@ -1306,17 +1408,22 @@ async function rerunFilm(src, mode) {
         await stepAdviceF(ctx);
         await ctx.keep();
       }
+      /* deschiderea și finalul venite acum trec și ele pe la al doilea Claude, fără să se ceară din nou bucățile bune */
+      if (has("open")) {
+        await stepOpenF(ctx);
+        await ctx.keep();
+      }
       const late = R && BASE_F.some((k) => !R.on.includes(k) && gotF(A, k));
       /* bucățile rămase se caută după propoziții: o hartă venită acum le poate fi mutat */
       const left = R?.gaps
-        ? chunksF(ctx.F).flatMap((c, i) =>
+        ? restF(doc).flatMap((c, i) =>
             R.gaps.some(([a, b]) => c.from <= b && c.to >= a) ? [i] : [],
           )
         : R?.failed || [];
       await Promise.all([
         late
           ? stepRewriteF(ctx, null, true)
-          : has("rewrite")
+          : has("rewrite") || (R && openChecksF(A).length)
             ? stepRewriteF(ctx, R ? left : null)
             : 0,
         has("pack") ? stepPackF(ctx) : 0,
@@ -1390,9 +1497,14 @@ document.addEventListener("click", async (e) => {
   if (!d) return;
   const m = b.parentElement.querySelector("[data-copy-msg]");
   if (b.dataset.copyFilm) {
-    const yt = b.dataset.copyFilm === "yt",
-      t = yt ? $("#ytText")?.textContent || "" : filmPlain(d),
-      w = yt ? "" : copyWarn(d, t);
+    const what = b.dataset.copyFilm,
+      t =
+        what === "yt"
+          ? $("#ytText")?.textContent || ""
+          : what === "piece"
+            ? openPieceF(d, b.dataset.piece)
+            : filmPlain(d),
+      w = what === "text" ? copyWarn(d, t) : "";
     let say = "Copiat.";
     try {
       await navigator.clipboard.writeText(t);

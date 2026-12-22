@@ -7,6 +7,7 @@ import path from "node:path";
 import { outputs } from "../construieste.mjs";
 import { homeCases } from "./pagina-acasa.mjs";
 import { appCases } from "./pagina-aplicatie.mjs";
+import { filmCases } from "./pagina-filme.mjs";
 import { adCases } from "./pagina-reclame.mjs";
 
 // Playwright poate fi instalat global, nu în proiect; de aceea îl caută ca un modul vechi.
@@ -156,6 +157,9 @@ async function main() {
     "psyfail",
     "factsfail",
     "advfail",
+    "openfail",
+    "omfail",
+    "lastfail",
     "rewfail",
     "checkfail",
     "packfail",
@@ -829,6 +833,7 @@ async function main() {
     await done(tab);
   });
 
+  filmCases({ check, open, done, again, failed, analyse, film });
   adCases({ check, open, idle, done, again, failed, analyse, clip });
   const laws = JSON.parse(atlas).length;
   homeCases({ check, open, done, film, laws });

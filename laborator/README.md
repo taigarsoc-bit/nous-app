@@ -17,7 +17,7 @@ Dacă omul scrie că e în pericol, primește întâi numerele la care răspunde
 
 1. **Ce e.** Întâi semnele sigure, fără Claude: un fișier video, linkul unui clip, „Capitolul 1” și „Capitolul 2”, „ține minte”,
    o politețe. Dacă nu ajung, o singură întrebare scurtă către Claude, care are voie să spună că nu știe. Tot el spune dacă un
-   text lung, cu titluri, e film sau articol: un film costă de vreo douăzeci de ori mai mult decât întrebarea. Pagina scrie ce a
+   text lung, cu titluri, e film sau articol: un film costă de peste douăzeci de ori mai mult decât întrebarea. Pagina scrie ce a
    înțeles; cu „Nu e asta” omul alege alt fel, iar analiza pornită greșit se scoate.
 2. **Are ce judeca?** Un filtru întreg costă la fel pe un cuvânt ca pe o pagină. De aceea un cuvânt, un link singur, o cerere
    fără material („verifică reclama asta”) sau un clip în care nu vorbește nimeni nu pornesc nimic: omul află ce lipsește, iar
@@ -70,19 +70,27 @@ Primește scriptul cu titlurile capitolelor pe rânduri separate (merge și îna
    internet, le caută pe cele riscante și pune linkurile găsite. O sursă se socotește doar dacă linkul ei e dintre paginile
    găsite la căutare; altfel faptul rămâne de verificat. Doar o astfel de sursă poate pune în textul nou o cifră sau un nume
    care nu erau în script, iar locul se vede deasupra textului, cu linkul de deschis înainte de înregistrare.
-5. Îmbunătățește textul prin schimbări, tăieturi și adăugiri. Ce nu atinge rămâne literă cu literă, cu tot cu notele de
+5. Scrie din nou, întregi, doar deschiderea și finalul, fiindcă acolo se hotărăște filmul: câte trei variante din locuri
+   diferite ale minții, făcute doar din faptele, scenele și vorbele care sunt deja în film. O scenă din mijloc poate sta în
+   față, dacă spune de unde vine. Un om închipuit de AI, care nu știe care e a autorului, le citește amestecate, alege și
+   spune ce l-a oprit, ce a găsit moale și ce nu crede; după el se face varianta finală. Dacă alege textul autorului, acela
+   rămâne. Pasul face patru cereri și poate fi reluat de unde s-a oprit. Într-un interviu se scriu din nou doar vorbele celui
+   care întreabă, iar un film sub 200 de cuvinte rămâne cum e.
+6. Îmbunătățește restul prin schimbări, tăieturi și adăugiri. Ce nu atinge rămâne literă cu literă, cu tot cu notele de
    imagine și numele celor care vorbesc. Pagina respinge o schimbare care aduce cifre, nume, surse sau citate care nu
-   erau în script, atinge un citat, scoate un „nu”, o sursă, un „poate” sau un marcaj [de verificat], amestecă vorbele a
-   doi oameni sau scoate întrebarea mare. Toate cele respinse se văd în pagină, cu motivul.
-6. Propune trei titluri cu coperta lor, se uită la coperta ta la mărimea de pe telefon și pregătește capitolele pentru
+   erau în script, atinge un citat, scoate un „nu”, o sursă, un „poate” sau un marcaj [de verificat], pune un „poate” care
+   nu era ori un loc gol de completat, amestecă vorbele a doi oameni sau scoate întrebarea mare. Aceleași lucruri nu au voie
+   nici în deschidere și în final. Toate cele respinse se văd în pagină, cu motivul. Un al doilea Claude compară fiecare text
+   nou cu cel vechi: dacă deschiderea aleasă schimba un fapt, îi ia locul cea dinaintea ultimei mâini sau textul autorului.
+7. Propune trei titluri cu coperta lor, se uită la coperta ta la mărimea de pe telefon și pregătește capitolele pentru
    descriere.
-7. După publicare primește cifrele de la YouTube și arată unde cade linia de retenție și ce se aude acolo.
-8. Spune ce n-a ieșit. Un răspuns al lui Claude oprit la mijloc se păstrează, dar pagina scrie că e incomplet, iar
-   reluarea cere doar pașii neterminați; la fapte și la verificarea schimbărilor, doar restul lor. Sfaturile se refac numai
-   dacă fuseseră făcute fără hartă, fără regulile citite sau fără psihologie. Schimbările deja acceptate rămân.
-9. Nu pierde ce era. Înainte ca un film să fie scris peste, analiza lui, chiar oprită la jumătate, se păstrează cu scriptul
-   ei. Dacă o reanaliză se oprește pe drum, rezultatele dinainte țin locul celor care n-au venit și sunt însemnate, dar
-   numai dacă laboratorul împarte textul în propoziții la fel ca atunci: altfel o schimbare veche ar cădea în altă parte.
+8. După publicare primește cifrele de la YouTube și arată unde cade linia de retenție și ce se aude acolo.
+9. Spune ce n-a ieșit. Un răspuns al lui Claude oprit la mijloc se păstrează, dar pagina scrie că e incomplet, iar
+   reluarea cere doar pașii neterminați; la deschidere, la fapte și la verificarea schimbărilor, doar restul lor. Sfaturile
+   se refac numai dacă fuseseră făcute fără hartă, fără regulile citite sau fără psihologie. Schimbările deja acceptate rămân.
+10. Nu pierde ce era. Înainte ca un film să fie scris peste, analiza lui, chiar oprită la jumătate, se păstrează cu scriptul
+    ei. Dacă o reanaliză se oprește pe drum, rezultatele dinainte țin locul celor care n-au venit și sunt însemnate, dar
+    numai dacă laboratorul împarte textul în propoziții la fel ca atunci: altfel o schimbare veche ar cădea în altă parte.
 
 ## Ce face la o reclamă, un produs, o pagină sau orice altceva
 
