@@ -276,6 +276,46 @@ export function appCases({ check, open, browser, page, atlas, laws }) {
     assert.match(await tab.innerText("#lnOut"), /Ținut minte pe aparatul ăsta \(1\)/);
     await done(tab);
   });
+  check(
+    "aplicația: un clip primește varianta aleasă orb, iar ce lipsește la limită se reia",
+    async () => {
+      const tab = await openApp({ query: "#analiza" });
+      const talk =
+        "Știi de ce cade frunza? Pomul se pregătește de iarnă. Așa își păstrează apa. Un pădurar mi-a arătat asta. Tu ai văzut?";
+      const settle = async () => {
+        await tab.waitForTimeout(200);
+        await tab.waitForFunction(
+          () => !document.querySelector("#steps[data-live], #bGo:disabled"),
+          null,
+          { timeout: 60000 },
+        );
+      };
+      // Până la variante pleacă șase cereri; a șaptea sunt ele, iar alegerea dă de limită.
+      tab.limit = 7;
+      await tab.evaluate(() => (document.querySelector("#newBox").open = true));
+      await tab.locator(".seg label").first().click();
+      await tab.fill("#nTitle", "Frunza");
+      await tab.fill("#nDay", "2026-01-15");
+      await tab.fill("#nScript", talk);
+      await tab.click("#bGo");
+      await settle();
+      assert.match(await tab.innerText("#sec-rewrite"), /încă n-a ales nimeni între ele/);
+      tab.limit = false;
+      await tab.click("[data-rerun=failed]");
+      await settle();
+      assert.match(
+        await tab.innerText("#sec-rewrite"),
+        /Cinci oameni închipuiți de AI au citit trei variante[^]*Ce se întâmplă în capul lui/,
+      );
+      // Deschisă din nou, de pe disc: tot întreagă, fără rămășițe din prima încercare.
+      await reload(tab);
+      await tab.evaluate(() => (location.hash = "#analiza"));
+      await tab.waitForTimeout(400);
+      assert.match(await tab.innerText("#sec-rewrite"), /Patru au ales-o pe asta/);
+      assert.equal(await tab.locator("[data-rerun=failed]").count(), 0);
+      await done(tab);
+    },
+  );
   const HELP = /112[^]*0374 456 420[^]*0800 500 333/;
   check("aplicația: cine e în pericol primește numerele, iar modelul nu e întrebat", async () => {
     const tab = await openApp();

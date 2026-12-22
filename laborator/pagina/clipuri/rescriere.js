@@ -74,9 +74,9 @@ function clipFound(ctx, none = "nimic") {
 /* ce nu intră în text, oricât ar ajuta: la fel la variante și la cea de filmat */
 const clipRed = (ctx) => `LINIILE PESTE CARE NU TRECI (calculatorul aruncă ce aduce lucruri noi)
 - Nicio cifră, niciun nume de om sau de loc, niciun client, nicio părere a altcuiva, laudă, garanție, reducere sau termen care nu scrie la autor. Nici cifrele scrise cu litere. O cifră rămâne lipită de lucrul ei: „două găleți pe zi” nu devine „de două ori pe zi”. Un loc din viața omului îl spui fără nume: „la coborârea de la munte”, „în parcarea de la bloc”.
-- Nu inventezi întâmplări. „Ieri a venit un om” intră doar dacă scrie la autor. Scena o trăiește cel care privește, la prezent: „apeși frâna”.
+- Nu inventezi întâmplări. „Ieri a venit un om” intră doar dacă scrie la autor. Scena o trăiește cel care privește, la prezent: „apeși frâna”. E una pe care o știe de acasă, nu un loc unde n-ar fi acum: „te duci după rețetă și pe hol sunt treizeci de oameni”, nu „ești pe hol”.
 - Nu schimbi ce spune autorul despre un fapt, despre siguranță sau despre cum se face un lucru și nu adaugi niciun pas, nicio condiție și nicio excepție pe care nu le-a spus el.
-- Un pericol se spune la mărimea lui, cu ce poate face omul imediat după. Fără promisiuni de sănătate sau de bani, fără vină și rușine.
+- Un pericol se spune la mărimea lui, cu ce poate face omul imediat după. Fără promisiuni de sănătate sau de bani, fără vină și rușine. O promisiune scoasă dispare de tot: nu lași în locul ei o scuză, nici spusă, nici scrisă pe ecran („nu vindecă”, „nu înlocuiește medicul”). Cine n-a auzit-o s-ar întreba de ce te aperi.
 - Fără salut, fără „azi vă arăt”, fără „în concluzie” și fără să ceri like-uri, distribuiri, etichete sau vot. ${clipMeta(ctx.doc) ? "Nici comentarii: Facebook și Instagram arată mai rar clipurile care le cer." : "Un comentariu se cere doar dacă omul chiar are ce spune."}`;
 /* La o glumă, la o știre și la o poveste omul rămâne pentru altceva decât la un sfat. La probă, aceeași poveste terminată cu o
    clipă din ea a fost aleasă orb de șase ori din șase în fața celei terminate cu un sfat. */
@@ -87,7 +87,7 @@ const CLIP_KIND = {
   "explicativ judet": CLIP_PLACE,
   umor: "E o glumă: poanta stă la sfârșit și n-o trădează nici primul rând, nici primul cadru. Replicile rămân replici, scurte, una câte una; nu le povestești și nu le explici. La final nu ceri nimic.",
   stire:
-    "E o știre: ce s-a schimbat, unde și până când se aud în primele trei propoziții, apoi ce face omul. Dacă știrea e chiar un program sau o regulă nouă, se aude și ea, nu doar se citește: în ordinea în care se întâmplă, câte un lucru în fiecare propoziție. Ultimul rând o strânge în câteva vorbe de scris pe frigider („Dus, de la peronul doi. Întors, din autogară.”); aici e voie să repeți, iar o glumă ar strica. De unde știi spui o dată.",
+    "E o știre: ce s-a schimbat, unde și până când se aud în primele trei propoziții, apoi ce face omul. Din mai multe schimbări, începi cu cea care îi atinge pe cei mai mulți, spusă ca ce scapă sau ce pățește el („de luni nu mai stați la rând”); celelalte vin după ea, pe scurt. Fără ghicitori. Dacă știrea e chiar un program sau o regulă nouă, se aude și ea, nu doar se citește: în ordinea în care se întâmplă, câte un lucru în fiecare propoziție. Ultimul rând o strânge în câteva vorbe de scris pe frigider („Dus, de la peronul doi. Întors, din autogară.”); aici e voie să repeți, iar o glumă ar strica. De unde știi spui o dată.",
   poveste:
     "E o poveste trăită: omul trage singur concluzia. Prima propoziție e deja în ea: nu un sfat, nu o întrebare de ghicit („câte crezi că…?”). Ce surprinde vine la locul lui, nu din prima. Ce a văzut, a făcut și a simțit cineva în ea rămâne cum scrie la autor: nu adaugi nimic din capul tău și nu explici de ce a făcut cineva un gest. Se termină cu o clipă, cu un lucru sau cu o vorbă din ea, nu cu o morală, cu un sfat sau cu „încearcă și tu”, chiar dacă autorul are așa ceva. Doar dacă autorul vinde ceva, ultimul rând e locul unde e găsit.",
   opinie:
@@ -102,6 +102,9 @@ const CLIP_START = {
   poveste: `1. Din mijlocul întâmplării: clipa ei cea mai încordată, la prezent.
 2. Din ce a rămas: un lucru, un semn sau un obicei pe care îl poți arăta azi. Povestea vine din el.
 3. De la primul lucru neobișnuit pe care l-ai văzut atunci, spus simplu, fără încălzire. Ce surprinde ții pentru locul lui.`,
+  stire: `1. Din cum era până ieri: scena pe care o știe oricine de acolo, cu oamenii și cifrele autorului, apoi ce se schimbă pentru el.
+2. Din schimbarea cea mare, spusă din prima ca ce scapă sau ce câștigă el, apoi cum face.
+3. Din greșeala celui care n-a aflat: se duce ca de obicei și pățește ceva. Apoi cum e de acum.`,
   opinie: `1. Din mijlocul întâmplării care te-a făcut să crezi asta: clipa ei cea mai încordată, la prezent. Dacă autorul n-are una, o clipă din viața celui care privește.
 2. Din ce se poate arăta: un lucru, un semn sau un obicei în care părerea se vede fără s-o rostești.
 3. Din gândul celui care crede altfel, spus cu vorbele lui și fără să râzi de el, apoi ce ai văzut tu.`,
