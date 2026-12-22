@@ -578,8 +578,8 @@ export function homeCases({ check, open, done, film, laws }) {
     await quiet(tab);
     await tab.evaluate(() => (window.__CALLS = []));
     await say(tab, film);
-    // Capitolele se văd fără Claude, deci nu se mai întreabă ce e.
-    assert.ok((await heads(tab)).every((one) => !/intrarea în Nous/.test(one)));
+    // Titluri pe rânduri separate are și un articol: întreabă o dată, apoi pornește filmul.
+    assert.equal((await heads(tab)).filter((one) => /intrarea în Nous/.test(one)).length, 1);
     assert.match(
       await last(tab).innerText(),
       /Am înțeles: film lung de YouTube, „Lacul care a plecat”/,
@@ -594,6 +594,20 @@ export function homeCases({ check, open, done, film, laws }) {
       "Lacul care a plecat",
       "Frunza toamna",
     ]);
+    // Un articol are și el titluri, dar nu e film: nu pornește douăzeci de întrebări despre altceva.
+    await tab.evaluate(() => {
+      window.__SAY = [
+        ["Ești la intrarea în Nous", { fel: "altceva", nume: "Articolul despre rucsacuri" }],
+      ];
+    });
+    const part = `${"Un rucsac bun stă drept pe spate și nu te trage înapoi. ".repeat(10)}\n\n`;
+    await say(
+      tab,
+      `Cum alegi un rucsac\n\n${part}Mărimea\n\n${part}Materialul\n\n${part}Ce eviți\n\n${part}`,
+    );
+    assert.match(await last(tab).innerText(), /Am înțeles: altceva[^]*Articolul despre rucsacuri/);
+    const after = await base(tab);
+    assert.deepEqual([Object.keys(after.films).length, Object.keys(after.ads).length], [1, 1]);
     await done(tab);
   });
   check("acasă: un link sau un video singur cere vorbele, fără să cheltuie nimic", async () => {

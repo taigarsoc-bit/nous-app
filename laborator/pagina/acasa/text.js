@@ -20,7 +20,7 @@ const H_WHAT = {
   intrebare:
     "omul întreabă, cere o părere, o explicație sau o idee, ori cere să schimbi ceva despre care ați vorbit deja",
   clip: "ce se spune într-un clip vertical scurt (TikTok, Reels, Shorts), când nu vinde un produs anume",
-  film: "scriptul unui film lung de YouTube, povestit sau explicat",
+  film: "scriptul unui film lung de YouTube: ce povestește sau explică cineva cu voce, de obicei pe capitole",
   "reclama-imagine": "reclamă plătită: o imagine și textul de lângă ea",
   "reclama-text": "reclamă doar cu text",
   "reclama-video": "scenariul unei reclame filmate: ce se spune și ce se vede",
@@ -30,7 +30,7 @@ const H_WHAT = {
   "pagina-produs": "textul sau capturile paginii unui produs din magazin",
   "pagina-acasa": "textul sau capturile primei pagini a unui magazin",
   altceva:
-    "orice alt text pe care îl va citi cineva: un email, un mesaj către un client, un afiș, o descriere, un nume",
+    "orice alt text pe care îl va citi cineva: un articol, un email, un mesaj către un client, un afiș, o descriere, un nume",
   "de-tinut-minte":
     "omul îi spune lui Nous un rezultat, o hotărâre sau ceva aflat, ca să fie ținut minte",
 };
@@ -97,6 +97,11 @@ const H_TELL =
   /^(?:(?:salut|buna|hei|nous) )*(?:spune mi|explica mi|zi mi|arata mi|da mi|scrie mi|ajuta ma)\b/;
 const H_BACK =
   /^(?:si |dar |acum |ok |bine )*(?:fa (?:l|o|le|i|mi)|mai (?:scurt|lung|simplu|bland|cald|tare|serios|vesel)|scurteaz|lungeste|rescrie|schimba|scoate|adauga|inca (?:un|o|una|unul|doi|doua|trei|cateva)|alt(?:a|ul|e)?\b|de ce|ce inseamna|care (?:lege|e)|esti sigur|pe ce te bazezi|da mi|scrie mi)/;
+/* câte titluri pe rânduri separate are un text lung */
+const hHeads = (text) => {
+  const F = parseFilm(text);
+  return F.auto ? 0 : F.parts.length;
+};
 /* o vorbă dintre doi oameni: nu e nimic de verificat și nu merită nicio cerere */
 const H_HELLO =
     /^(?:salut|buna|buna (?:ziua|seara|dimineata)|hei|hey|hello|noroc|servus|ceau|ciao)(?: nous)?$/,
@@ -177,9 +182,10 @@ function hSigns(text, { video = null, pics = 0, card = false, said = "", greu = 
     );
     if (heads?.length >= 2) return { fel: "film", semn: "capitole" };
     if (n >= 300) {
-      const F = parseFilm(L.rest);
-      if (!F.auto && F.parts.length >= 3) return { fel: "film", semn: "capitole" };
-      if (n >= 1300) return { fel: "film", semn: "lung" };
+      /* titluri pe rânduri separate are și un articol, iar lung e și un newsletter. Un film costă vreo 20 de cereri, deci
+         merită una ca să aflu; fără Claude rămâne ce pare */
+      if (hHeads(L.rest) >= 3) return { fel: "film", semn: "titluri", poate: true };
+      if (n >= 1300) return { fel: "film", semn: "lung", poate: true };
     }
   }
   return null;
@@ -228,6 +234,13 @@ const hEnds = (t, a = 3500, b = 900) => {
   return t.length > a + b + 20 ? `${t.slice(0, a)}\n[…]\n${t.slice(-b)}` : t;
 };
 function hSortPrompt(text, { pics = 0, seen = pics, before = "" } = {}) {
+  /* din mijlocul unui text lung nu se vede nimic, deci spun cât e de lung și dacă are titluri */
+  const n = words(text).length,
+    heads = n >= 300 ? hHeads(text) : 0,
+    size =
+      n >= 300
+        ? `Mesajul întreg are ${n} ${de(n)}cuvinte${heads >= 3 ? `, împărțite sub ${heads} ${de(heads)}titluri; așa arată și un film pe capitole, și un articol` : ""}.\n`
+        : "";
   return `Ești la intrarea în Nous, un filtru prin care trec clipurile, filmele și reclamele unui om înainte să fie publicate. Omul a pus ceva într-o singură căsuță. Spui ce e, ca să ajungă la filtrul potrivit. Nu răspunzi la mesaj și nu-l judeci.
 ${H_DATA}
 
@@ -239,7 +252,7 @@ ${before ? `\nCE S-A VORBIT ÎNAINTE, pe scurt:\n<inainte>\n${hSafe(before)}\n</
 <mesaj>
 ${hSafe(hEnds(text)) || "(fără text)"}
 </mesaj>
-${pics ? `Omul a pus și ${pics === 1 ? "o poză" : `${pics} poze`}; ${seen ? "o vezi pe prima" : "aici nu le poți vedea"}.\n` : ""}
+${size}${pics ? `Omul a pus și ${pics === 1 ? "o poză" : `${pics} poze`}; ${seen ? "o vezi pe prima" : "aici nu le poți vedea"}.\n` : ""}
 Răspunde DOAR cu JSON: {"fel":"…","nume":"…","ce":"…","cerere":"…","felul":"…","cauta":null,"pagina":null,"pas":null}
 - "fel": unul dintre numele de mai sus. Un material pus ca să fie verificat e material, chiar dacă omul întreabă lângă el „e bun?”. Dacă nu se înțelege ce e sau nu e nimic de citit, scrii „neclar”; nu ghicești.
 - "nume": 2–5 cuvinte după care îl găsește mai târziu, luate din mesaj sau din ce se vede în poză.
@@ -280,6 +293,13 @@ const hNameFrom = (text, fel) => {
   }
   return hTitle(w.join(" ")) || hUp(hLabel(fel).split(/[:,]/)[0]);
 };
+/* primul rând, dacă arată a titlu: scurt, singur, fără punct */
+function hTopLine(text) {
+  const [first, next] = String(text || "")
+    .trim()
+    .split(/\r?\n/);
+  return !next?.trim() && words(first).length <= 12 && !/[.,;:…]\s*$/.test(first) ? first : "";
+}
 const hUp = (t) => String(t ?? "").replace(/^\p{Ll}/u, (c) => c.toUpperCase());
 /* pe lângă fel și nume, ce mai spune mesajul: ce se caută în Google, ce pagină se deschide, ce să facă omul după */
 const H_ASIDE = ["cauta", "pagina", "pas"];

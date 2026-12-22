@@ -407,7 +407,7 @@ async function hKnow(t) {
       said: (before.at(-1)?.fel === "intrebare" && before.at(-1).spus) || "",
       greu: hHurt(t),
     });
-  if (sign) {
+  if (sign && !(sign.poate && S.sample)) {
     t.fel = hReal(sign.fel, pics) || "";
     if (sign.spune) return void Object.assign(t, { spus: sign.spune, vorba: true, stare: "gata" });
     if (sign.cere) return hNeeds(t, sign.cere);
@@ -435,6 +435,11 @@ async function hKnow(t) {
   } catch (err) {
     if (H_STOP.includes(err?.code)) throw err;
     why = errMsg(err);
+  }
+  if (!v && sign) {
+    t.fel = sign.fel;
+    t.nume ||= hNameFrom(t.om, t.fel);
+    return;
   }
   if (!v) return hWhich(t, `Nu-mi dau seama ce e${why ? ` (${why})` : ""}.`);
   Object.assign(t, { fel: v.fel, nume: t.nume || v.nume, ce: v.ce, sub: v.sub });
@@ -792,8 +797,9 @@ async function hRun(t) {
     same = (d) => simplu(hSource0(d)) === simplu(text),
     day = today();
   t.nume ||= hNameFrom(text, t.fel);
-  /* titlul unui film e scris de obicei chiar în script, cu majuscule */
-  if (fmt === "film") t.nume = hLower(hTitle(parseFilm(text).title, 90) || t.nume, text);
+  /* titlul unui film e scris de obicei chiar în script, cu majuscule, și e mai bun decât un nume dat de altcineva */
+  if (fmt === "film")
+    t.nume = hLower(hTitle(parseFilm(text).title || hTopLine(text), 90) || t.nume, text);
   t.nume = hFree(
     t.nume,
     hListOf(fmt)

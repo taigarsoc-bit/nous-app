@@ -15,9 +15,10 @@ Pagina pornește acasă (`#acasa`), cu o singură căsuță în care omul pune o
 Dacă omul scrie că e în pericol, primește întâi numerele la care răspunde cineva (`src/lib/nous/pericol.ts`, același fișier ca
 în aplicație), înaintea oricărui filtru și fără să întrebe modelul.
 
-1. **Ce e.** Întâi semnele sigure, fără Claude: un fișier video, linkul unui clip, titluri de capitole, un script lung, „ține
-   minte”, o politețe. Dacă nu ajung, o singură întrebare scurtă către Claude, care are voie să spună că nu știe. Pagina scrie
-   ce a înțeles; cu „Nu e asta” omul alege alt fel, iar analiza pornită greșit se scoate.
+1. **Ce e.** Întâi semnele sigure, fără Claude: un fișier video, linkul unui clip, „Capitolul 1” și „Capitolul 2”, „ține minte”,
+   o politețe. Dacă nu ajung, o singură întrebare scurtă către Claude, care are voie să spună că nu știe. Tot el spune dacă un
+   text lung, cu titluri, e film sau articol: un film costă de vreo douăzeci de ori mai mult decât întrebarea. Pagina scrie ce a
+   înțeles; cu „Nu e asta” omul alege alt fel, iar analiza pornită greșit se scoate.
 2. **Are ce judeca?** Un filtru întreg costă la fel pe un cuvânt ca pe o pagină. De aceea un cuvânt, un link singur, o cerere
    fără material („verifică reclama asta”) sau un clip în care nu vorbește nimeni nu pornesc nimic: omul află ce lipsește, iar
    ce a scris i se întoarce în căsuță. Dacă spune „E tot”, filtrul pornește.

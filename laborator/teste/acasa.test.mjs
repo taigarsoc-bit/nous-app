@@ -69,7 +69,11 @@ describe("ce a pus omul se vede din semne sigure, fără Claude", () => {
     ["Rucsac de oraș, 119 lei. Comandă de pe site.", null, { greu: true }],
     ["fă-l mai scurt", "intrebare urmare", { card: true }],
     ["și titlul?", null, { card: true }],
-    [film, "film capitole"],
+    [film, "film titluri"],
+    [
+      `Capitolul 1\n${"Omul a plecat dimineața. ".repeat(20)}\nCapitolul 2\n${"Nu s-a mai întors. ".repeat(20)}`,
+      "film capitole",
+    ],
     ["Omul a plecat dimineața și nu s-a mai întors. ".repeat(170), "film lung"],
     // Ce nu e limpede merge la Claude.
     ["fă-l mai scurt", null],
@@ -81,6 +85,18 @@ describe("ce a pus omul se vede din semne sigure, fără Claude", () => {
     it(`${want ?? "nu știe"}: ${text.slice(0, 50) || "un video"}`, () =>
       assert.equal(sign(text, more), want));
 
+  it("un articol sau o scrisoare lungă nu trec drept film fără nicio întrebare", () => {
+    const part = `${"Un rucsac bun stă drept pe spate și nu te trage înapoi. ".repeat(12)}\n\n`;
+    const article = `Cum alegi un rucsac\n\n${part}Mărimea\n\n${part}Materialul\n\n${part}Ce eviți\n\n${part}`;
+    const letter = `Bună, Maria!\n\n${part.repeat(11)}Cu drag,\nAndrei`;
+    for (const text of [article, letter, film]) assert.equal(home.hSigns(text).poate, true);
+    assert.match(home.hSortPrompt(article), /are \d+ de cuvinte, împărțite sub \d+ titluri/);
+    assert.match(home.hSortPrompt(letter), /are 1\.?\d{3} de cuvinte\./);
+    assert.doesNotMatch(
+      home.hSortPrompt("Rucsac de oraș, 119 lei."),
+      /cuvinte, împărțite|întreg are/,
+    );
+  });
   it("fără Claude, felul se ghicește după vorbe; aici o greșeală nu costă nimic", () => {
     for (const [text, want] of [
       ["Rucsac premium de oraș, acum la −40%! Doar azi. Comandă de pe site.", "reclama-text"],
