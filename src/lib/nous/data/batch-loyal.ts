@@ -765,10 +765,10 @@ export const batchLoyal: Entry[] = [
     protocols: [
       {
         cite: "TARP, cifra „de cinci ori”, anii '80",
-        n: "trei surse deschise de noi, niciun studiu cu metodă",
+        n: "nu e un experiment cu N citit aici. trei surse deschise de noi, niciun studiu cu metodă",
         result:
           "Cifra e dată fără an, fără firme și fără fel de măsurare. Cercetătorii care i-au luat urma o numesc mit.",
-        status: "mort",
+        status: "contestat",
       },
       {
         cite: "Reinartz & Kumar, J. Marketing, 2000",

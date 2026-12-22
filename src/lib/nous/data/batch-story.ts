@@ -73,7 +73,7 @@ export const batchStory: Entry[] = [
     refuse:
       "Nu vinde un curs, un atelier sau un produs cu „reții 90% din ce faci”. E o promisiune pe care n-o poți dovedi, fiindcă n-a măsurat-o nimeni.",
     limits:
-      "Că nu s-a găsit sursa nu dovedește că nu există, dar au căutat-o zeci de ani oameni care se ocupă cu asta. Moartă e cifra, nu ideea: povestea, exercițiul și întrebările ajută memoria, doar că mai puțin și diferit de la caz la caz. La Letrud și Hernes și la Subramony am citit rezumatele. Pentru „de 22 de ori” avem căutarea noastră și a unei firme, nu un studiu.",
+      "Că nu s-a găsit sursa nu dovedește că nu există, dar au căutat-o zeci de ani oameni care se ocupă cu asta. Fără dovadă e cifra, nu ideea: povestea, exercițiul și întrebările ajută memoria, doar că mai puțin și diferit de la caz la caz. La Letrud și Hernes și la Subramony am citit rezumatele. Pentru „de 22 de ori” avem căutarea noastră și a unei firme, nu un studiu.",
     tags: ["letrud", "subramony", "bruner", "aaker"],
     related: [
       "anecdota-si-procentul",
@@ -85,23 +85,23 @@ export const batchStory: Entry[] = [
     protocols: [
       {
         cite: "Masters, Medical Teacher, 2013",
-        n: "43 de articole și lucrări de educație medicală",
+        n: "nu e un experiment cu N citit aici. 43 de articole și lucrări de educație medicală care folosesc procentele",
         result:
           "Procentele nu se potrivesc între ele și nu duc la niciun studiu. Institutul care spune că sunt ale lui n-a putut arăta datele.",
-        status: "mort",
+        status: "contestat",
       },
       {
         cite: "Letrud & Hernes, Cogent Education, 2018",
-        n: "0 oameni măsurați; versiuni ale piramidei din peste 160 de ani",
+        n: "nu e un experiment cu N citit aici. Versiuni ale piramidei din peste 160 de ani",
         result: "„10% din ce citești, 20% din ce auzi” nu vine din cercetare.",
-        status: "mort",
+        status: "contestat",
       },
       {
         cite: "„De 22 de ori mai ușor de ținut minte”, căutarea sursei, 2026",
-        n: "0 studii găsite, de noi și de o firmă care se ocupă de povestitul în afaceri",
+        n: "nu e un experiment cu N citit aici. Niciun studiu găsit, nici de noi, nici de o firmă care se ocupă de povestitul în afaceri",
         result:
           "O pagină de universitate o repetă fără studiu și trece la bibliografie o carte din 1986.",
-        status: "mort",
+        status: "contestat",
       },
     ],
   },
@@ -133,10 +133,10 @@ export const batchStory: Entry[] = [
     protocols: [
       {
         cite: "Microsoft Canada, „Attention Spans”, 2015",
-        n: "2.000 de canadieni întrebați și 112 urmăriți în laborator; cifra de 8 secunde nu vine de la ei",
+        n: "nu e un experiment cu N citit aici. Firma a întrebat 2.000 de canadieni și a urmărit 112 în laborator, dar cifra de 8 secunde nu vine de la ei",
         result:
           "Cifra e luată de pe un site, iar sursele trecute acolo n-au putut arăta niciun studiu. Despre peștișori se știe că învață și țin minte.",
-        status: "mort",
+        status: "contestat",
       },
       {
         cite: "Guo, Kim & Rubin, Learning at Scale, 2014",

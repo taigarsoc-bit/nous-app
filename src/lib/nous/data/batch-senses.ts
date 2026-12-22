@@ -88,24 +88,24 @@ export const batchSenses: Entry[] = [
     protocols: [
       {
         cite: "Hagen, insights4print, 2019",
-        n: "cele două lucrări invocate, din 1990 și 2000",
+        n: "nu e un experiment cu N citit aici. Cele două lucrări invocate, din 1990 și 2000",
         result:
           "„Culoarea crește recunoașterea mărcii cu 80%” nu e în niciuna. Erau despre culoarea din texte și grafice. Urma cea mai veche e un pliant de reclamă.",
-        status: "mort",
+        status: "contestat",
       },
       {
         cite: "Singh, Management Decision, 2006",
         n: "nu e un experiment cu N citit aici. Articol de sinteză; am citit rezumatul",
         result:
           "„Circa 62–90% din evaluare se bazează doar pe culori” stă scris ca un fapt. O firmă dă aceeași cifră pe seama unui institut, fără lucrare.",
-        status: "mort",
+        status: "contestat",
       },
       {
         cite: "Levine, CogDogBlog, 2022",
         n: "nu e un experiment cu N citit aici. Zece ani de căutat sursa unei cifre",
         result:
           "„De 60.000 de ori mai repede decât textul” duce la o broșură și la un material publicitar din 1982, nu la o măsurătoare.",
-        status: "mort",
+        status: "contestat",
       },
     ],
   },
