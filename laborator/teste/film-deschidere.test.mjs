@@ -356,6 +356,33 @@ describe("deschiderea aleasă și restul textului", () => {
     assert.ok(asked.includes(page.arsenalPrompt(["clip", "text"], ["pricepe", "ramane"])));
     assert.doesNotMatch(asked, /ÎL OPREȘTE|FACE PASUL/);
   });
+  it("bucățile primesc doar ce se poate face din film: fără goluri, fără întrebări puse publicului", async () => {
+    const one = await ready();
+    const tip = (sentence, what, rewrite, evidence = "practică") => ({
+      sentence,
+      what,
+      rewrite,
+      evidence,
+    });
+    one.A.advice = [
+      tip(20, "Arată nămolul", "Pontonul s-a lăsat. Sub el era numai nămol."),
+      tip(21, "Întreabă publicul", "Voi ce ați fi crezut?"),
+      tip(22, "Pune adâncimea", "Avea [de verificat: câți] metri."),
+      tip(23, "Spune că nu e sigur", "Din câte știu, l-a pus în dulap.", "fapt neverificat"),
+    ];
+    one.A.map = {
+      ...map,
+      ch: page.fx(one.doc).parts.map((p) => ({ name: p.name, about: p.name, kind: "nimic" })),
+    };
+    await one.run("stepRewriteF", { textul: nothing, verificarea: same });
+    const asked = one.asked.find((x) => x.step === "textul").prompt;
+    const todo = asked.slice(asked.indexOf("CE E DE FĂCUT"));
+    assert.match(todo, /Arată nămolul/);
+    assert.doesNotMatch(todo, /Întreabă publicul|Pune adâncimea|Spune că nu e sigur/);
+    // Toate capitolele închise stau pe un singur rând, cu voie pentru cel mult două legături.
+    assert.equal(todo.match(/se închid fără nimic deschis/g).length, 1);
+    assert.match(todo, /Alege cel mult două/);
+  });
   it("al doilea Claude citește varianta aleasă și pe celelalte, cu scenele din care sunt făcute", async () => {
     const one = await ready();
     await one.run("stepRewriteF", { textul: nothing, verificarea: same });

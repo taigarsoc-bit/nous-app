@@ -1138,15 +1138,20 @@ function todoF(ctx, c) {
       `propoziția ${x.p}: sursa găsită spune „${x.ss}”; pune varianta sursei sau spune că sursele diferă`,
     );
   if (M) {
-    M.ch.forEach((q, i) => {
+    /* Câte o întrebare la capătul fiecărui capitol sună a prezentator care te ține cu forța: cel mult două legături pe bucată, și din
+       fapte. */
+    const shut = M.ch.flatMap((q, i) => {
       const p = F.parts[i];
-      if (q && q.kind === "nimic" && i < F.parts.length - 1 && inR(p.to)) {
-        const x = M.cuts.find((x) => x.b === p.to && x.a > p.from);
-        L.push(
-          `capitolul „${chName(ctx.doc, i)}” (se termină la ${p.to}) se închide fără nimic deschis; ${x ? `dacă tai ${x.a}–${x.b}, se termină la ${x.a - 1}: e de ajuns dacă acolo rămâne ceva de aflat, altfel ` : ""}fă ultima propoziție să lase o întrebare sau o urmare, din ce spune deja filmul (urmează: ${M.ch[i + 1]?.about || chName(ctx.doc, i + 1)})`,
-        );
-      }
+      if (!q || q.kind !== "nimic" || i >= F.parts.length - 1 || !inR(p.to)) return [];
+      const x = M.cuts.find((x) => x.b === p.to && x.a > p.from);
+      return [
+        `„${chName(ctx.doc, i)}” (se termină la ${p.to}${x ? ` sau, dacă tai ${x.a}–${x.b}, la ${x.a - 1}` : ""}; urmează: ${M.ch[i + 1]?.about || chName(ctx.doc, i + 1)})`,
+      ];
     });
+    if (shut.length)
+      L.push(
+        `capitole care se închid fără nimic deschis: ${shut.join("; ")}. Alege cel mult două, unde chiar urmează ceva mai tare: tai propoziția care încheie sau lași la capăt un fapt din film care cere urmarea („Frâna a ținut. Până joi.”). Pe celelalte le lași cum sunt.`,
+      );
     for (const x of M.cuts.filter((x) => x.a >= c.from && x.b <= c.to))
       L.push(`propozițiile ${x.a}–${x.b} se pot tăia: ${x.w}`);
     for (const f of M.fire.filter((f) => !f.pay && inR(f.p)))
@@ -1161,11 +1166,14 @@ function todoF(ctx, c) {
     if (["text", "judge"].includes(r.by) && (!r.at || at.length))
       L.push(`${r.name}: ${r.detail || ""}${at.length ? ` (propozițiile ${at.join(", ")})` : ""}`);
   }
+  /* un sfat care pune o întrebare publicului rămâne la sfaturi: autorul hotărăște dacă o spune */
+  const asks = (a) => /\?/.test(a.rewrite || "") && !/\?/.test(F.sents[a.sentence - 1] || "");
   for (const a of (A.advice || []).filter(
     (a) =>
       (a.sentence == null || inR(a.sentence)) &&
       !/neverificat/.test(foldA(a.evidence)) &&
-      !/\[de verificat/i.test(a.rewrite || ""),
+      !/\[de verificat/i.test(a.rewrite || "") &&
+      !asks(a),
   ))
     L.push(`${a.what}${a.rewrite ? ` (propunere: ${a.rewrite})` : ""}`);
   return L;
@@ -1184,9 +1192,10 @@ ${M ? `CAPITOLELE: ${M.ch.map((q, i) => `${i + 1}. ${chName(ctx.doc, i)}${q?.abo
 - Doar când omul care ascultă o simte: vede ceva ce nu vedea, pricepe ce i se întâmplă cuiva sau vrea să afle ce urmează. Dacă propoziția nouă nu e mai tare decât cea veche, n-o trimiți.
 - Vorba care cuprinde tot („a fost greu”, „mai multe probleme”) devine lucrul care se vede, dacă filmul îl știe. Explicația merge până la „și ce dacă?”.
 - Propoziția cea mai tare dintr-un paragraf rămâne singură sau ultima. Ce vine după ea și o explică se taie. Amănuntul care se vede („ceasul merge două minute înainte”) nu se taie niciodată: el rămâne în minte, nu concluzia.
-- Un capitol se oprește cu o clipă înainte să se afle ce urmează.
+- Un capitol se oprește cu o clipă înainte să se afle ce urmează: tai încheierea, nu adaugi un anunț.
+- Adaugi doar un lucru din film care îl face să vadă sau să priceapă. O propoziție care doar leagă, promite sau întreabă publicul („Ce credeți că scria?”, „Și ea cum a reușit?”, „Rămâne de văzut”, „Aici e capcana”) sună a prezentator care îl ține cu forța: n-o scrii.
 - Nu îndulcești și nu te aperi: ce spune autorul sigur rămâne sigur, fără „din câte știu”, „mi s-a părut”, „orientativ” sau „potrivit…”. Ce spune el cu „poate” rămâne cu „poate”.
-- De obicei sunt destule între 5 și 12 schimbări bune pe bucată. Sub o treime din propoziții.
+- De obicei sunt destule între 3 și 10 schimbări bune pe bucată. Un text bun rămâne aproape cum e.
 ${arsenalPrompt(["clip", "text"], ["pricepe", "ramane"])}
 REGULI FĂRĂ EXCEPȚIE:
 - Nu adaugi fapte, nume, cifre sau citate care nu sunt în script. O îmbunătățire care cere un fapt pe care nu-l ai n-o faci: autorul are deja lista lui de verificat, iar un loc gol în text îl oprește pe cel care ascultă.

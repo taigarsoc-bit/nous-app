@@ -225,7 +225,7 @@ CUM FACI VARIANTA FINALĂ${both ? ", la fiecare din cele două" : ""}
 - Ce a întrebat și filmul nu spune merge la „lipsesc”, nu în text.
 - Dacă iese mai lungă, mai prudentă sau ca o listă, întorci câștigătoarea neschimbată.
 - Dacă a câștigat a autorului, rămâne ea, cu vorbele lui; repari doar ce l-a pierdut pe om.
-- ${parts.map((i) => `${i ? "Finalul" : "Deschiderea"} are cel mult ${OPEN_F[i].max} ${de(OPEN_F[i].max)}cuvinte.`).join(" ")} Citește cu voce tare, ca unul care aude prima dată: unde te împiedici sau nu știi cine face, repari.${parts.includes(1) ? `\n- Dacă scriptul pomenește alt film de-al autorului, ultima propoziție trimite la el, chiar dacă omului nu i-a plăcut: fără ea, cine a ajuns la capăt pleacă. O faci să-i placă: ca începutul unei povești, nu ca un anunț, iar înaintea ei lași o pauză, scrisă „…”, cât să se așeze ce a auzit.${answerNote(ctx, T.spans[1])}` : ""}
+- ${parts.map((i) => `${i ? "Finalul" : "Deschiderea"} are cel mult ${OPEN_F[i].max} ${de(OPEN_F[i].max)}cuvinte.`).join(" ")} Citește cu voce tare, ca unul care aude prima dată: unde te împiedici, nu știi cine face sau auzi o greșeală de limbă, repari.${parts.includes(1) ? `\n- Dacă scriptul pomenește alt film de-al autorului, ultima propoziție trimite la el, chiar dacă omului nu i-a plăcut: fără ea, cine a ajuns la capăt pleacă. O faci să-i placă: ca începutul unei povești, nu ca un anunț, iar înaintea ei lași o pauză, scrisă „…”, cât să se așeze ce a auzit.${answerNote(ctx, T.spans[1])}` : ""}
 
 LINIILE ROȘII
 ${OPEN_RED}

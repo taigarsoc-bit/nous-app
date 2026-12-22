@@ -569,6 +569,7 @@ async function main() {
     });
     await again(tab, "all");
     assert.deepEqual(await left(), [
+      "sec-open",
       "sec-advice",
       "sec-rewrite",
       "sec-pack",
@@ -701,10 +702,11 @@ async function main() {
           : undefined;
     });
     await analyse(tab, "film", "Lacul care a plecat", film);
-    assert.match(await tab.innerText("#sec-rewrite"), /2 schimbări n-au fost verificate/);
+    // Două din restul filmului, plus deschiderea și finalul alese.
+    assert.match(await tab.innerText("#sec-rewrite"), /4 schimbări n-au fost verificate/);
     await unfold(tab, "#sec-rewrite");
     const marks = (await tab.innerText("#sec-rewrite")).match(/\bneverificată al doilea/g);
-    assert.equal(marks.length, 2);
+    assert.equal(marks.length, 4);
     assert.match(await tab.innerText("[data-rerun=failed]"), /: verificarea schimbărilor$/);
     await asked(tab);
     await tab.evaluate(() => (window.__ANSWER = null));
@@ -735,6 +737,7 @@ async function main() {
         await tab.innerText("#resCard .honest"),
         /analiză mai veche.*nesalvate te așteaptă/,
       );
+      await unfold(tab, "#sec-rewrite");
       assert.match(await tab.innerText("#sec-rewrite"), /Textul din analiza veche/);
       assert.match(await newText(tab), /Textul din analiza veche/);
       // O schimbare din bază nu pune scorul analizei noi peste cea veche.

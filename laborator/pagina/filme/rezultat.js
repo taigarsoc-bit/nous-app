@@ -209,13 +209,14 @@ function openPartHtml(doc, p, live, first) {
       : `${ch.length ? `<p class="small"><b>Față de ${e ? "al tău" : "a ta"}:</b> ${ch.map(dot).join(" ")}</p>` : ""}${m.q ? `<p class="small"><b>De verificat:</b> ${dot(m.q)}</p>` : m.k || live ? "" : '<p class="small"><b>Nu l-a citit încă al doilea Claude, cel care caută fapte schimbate:</b> citește-l tu cu atenție.</p>'}${openRowF(doc, `${e ? 1 : 0}-main`, `E deja în textul îmbunătățit, în locul ${e ? "ultimelor" : "primelor"} ${n === 1 ? "propoziții" : `${n} ${de(n)}propoziții`} (${mmss(C.at(p.a))}–${mmss(C.end(p.b))}).`)}`
   }`;
 }
-/* ce se întâmplă în capul omului: momentul, acum, cu cea nouă, legea */
+/* ce se întâmplă în capul omului: momentul, acum, cu cea nouă și legea, o singură dată fiecare */
 const capF = (L) =>
   hObjs(L)
     .filter((c) => ARS_MOM[c.m] && c.now)
+    .map((c) => ({ ...c, law: hitLaw(c.hit)?.id }))
     .map(
       (c, i, all) =>
-        `<div class="adv"><b>${esc(hUp(ARS_MOM[c.m].toLowerCase()))}</b>${/\p{L}/u.test(c.old || "") ? `<div class="small">Acum: ${dot(c.old)}</div>` : ""}<div>${dot(c.now)}</div>${hitLaw(c.hit) && all.findIndex((x) => x.hit === c.hit) === i ? `<div class="small">Legea:${hitLawF(c.hit)}</div>` : ""}</div>`,
+        `<div class="adv"><b>${esc(hUp(ARS_MOM[c.m].toLowerCase()))}</b>${/\p{L}/u.test(c.old || "") ? `<div class="small">Acum: ${dot(c.old)}</div>` : ""}<div>${dot(c.now)}</div>${c.law && all.findIndex((x) => x.law === c.law) === i ? `<div class="small">Legea:${hitLawF(c.hit)}</div>` : ""}</div>`,
     )
     .join("");
 function secOpenF(doc, live) {

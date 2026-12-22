@@ -118,6 +118,38 @@ export function filmCases({ check, open, done, again, failed, analyse, film }) {
       await done(tab);
     },
   );
+  check(
+    "film lung: dacă deschiderea aleasă schimba un fapt, pagina spune ce ai în loc",
+    async () => {
+      const tab = await open("?ms=5");
+      // Al doilea Claude respinge varianta finală și pe cea din care a pornit; pe celelalte le lasă.
+      await tab.evaluate(() => {
+        window.__ANSWER = (p) => {
+          if (!p.startsWith("Ești redactor de fapte")) return undefined;
+          const rows = [...p.matchAll(/^(\d+)\. \[([^\]]+)\]/gm)],
+            bad = rows.filter((row) => row[2] === "deschidere nouă").slice(0, 2);
+          return rows
+            .map((row) => ({
+              i: +row[1],
+              v: bad.includes(row) ? "altfel" : "la fel",
+              de_ce: "altă oră",
+            }))
+            .map((row) => JSON.stringify(row))
+            .join("\n");
+        };
+      });
+      await analyse(tab, "film", NAME, film);
+      const seen = await tab.innerText("#sec-open");
+      assert.match(
+        seen,
+        /^Deschiderea\s+Dacă ai apă la fântână[^]*A luat alta, clar\. Aceea schimba un fapt \(altă oră\), deci ai aici altă variantă, cu faptele la locul lor\./,
+      );
+      // Ce se spunea despre textul căzut a dispărut odată cu el.
+      assert.doesNotMatch(seen, /Ce se întâmplă în capul lui|Față de a ta/);
+      assert.deepEqual(await failed(tab, "films"), []);
+      await done(tab);
+    },
+  );
   check("film lung: o analiză veche, fără deschidere, arată ca înainte", async () => {
     const doc = filmDoc(),
       tab = await open("?ms=5", true, { db: { films: { [doc.slug]: doc } } });
