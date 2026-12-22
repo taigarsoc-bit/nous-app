@@ -114,7 +114,7 @@ function hLocal(t, failed) {
   const ids = Array.isArray(t.legi) ? t.legi : [];
   if (!ATLAS.length) return "<p>Se încarcă legile…</p>";
   if (failed) return hLawList(ids, "Până atunci, legile care se potrivesc cu vorbele tale:", false);
-  return `${ids.length ? "<p>Fără Claude nu pot să-ți răspund, dar legile astea vorbesc despre ce ai întrebat. Apasă pe una ca s-o citești.</p>" : "<p>N-am găsit nicio lege cu vorbele astea. Încearcă un cuvânt mai obișnuit: preț, poză, titlu, recenzii, grabă, emoție.</p>"}${hLawList(ids, "", false)}<p class="small">Claude răspunde pe înțelesul tău, judecă pozele și trece materialul prin toate filtrele: merge pe claude.ai.</p>`;
+  return `${ids.length ? "<p>Fără Claude nu pot să-ți răspund, dar legile astea vorbesc despre ce ai întrebat. Apasă pe una ca s-o citești.</p>" : "<p>N-am găsit nicio lege cu vorbele astea. Încearcă un cuvânt mai obișnuit: preț, poză, titlu, recenzii, grabă, emoție.</p>"}${hLawList(ids, "", false)}<p class="small">Răspunsul pe înțelesul tău, pozele și filtrele întregi le face Claude: merg pe claude.ai.</p>`;
 }
 
 /* ---------- un mesaj ---------- */

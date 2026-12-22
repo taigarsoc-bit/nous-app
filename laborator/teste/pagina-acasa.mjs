@@ -1015,7 +1015,7 @@ export function homeCases({ check, open, done, film, laws }) {
     assert.match(await last(tab).innerText(), /Fără Claude nu pot să-ți răspund[^]*Costul arătat/);
     assert.match(
       await last(tab).innerText(),
-      /trece materialul prin toate filtrele: merge pe claude\.ai/,
+      /filtrele întregi le face Claude: merg pe claude\.ai/,
     );
     await say(tab, AD);
     const card = await last(tab).innerText();
