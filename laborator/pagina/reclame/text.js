@@ -2130,9 +2130,10 @@ function checkAd(o, look) {
   const shame = rFind(flat, R_SHAME),
     prize = rFind(flat, R_PRIZE),
     rich = said.filter(gainSure),
-    /* un procent cu oamenii sau cu sursa lui alături („potrivit INS”) are deja dovada în text */
+    /* un procent cu oamenii sau cu sursa lui alături („potrivit INS”) are deja dovada în text, iar „30% dintre clienți au
+       întrebat de sâmbătă”, scris echipei, nu promite nimic. Un câștig promis cere dovada oricui i-ar fi scris. */
     earn = rFind(flat, R_EARN).filter(
-      (x) => !(/%|^\d+ (?:din|dintre) \d/.test(x) && P_COUNTED.test(fold)),
+      (x) => !(/%|^\d+ (?:din|dintre) \d/.test(x) && (P_COUNTED.test(fold) || pPrivate(T))),
     );
   if (shame.length)
     rule(
@@ -2152,8 +2153,7 @@ function checkAd(o, look) {
       false,
       `„${cut(rich[0], 90)}”: nimeni nu poate garanta un câștig; scoate promisiunea și spune și ce se poate pierde`,
     );
-  /* „30% dintre clienți au întrebat de sâmbătă”, scris echipei, nu promite nimic nimănui */
-  else if (earn.length && !C.dovezi && !pPrivate(T))
+  else if (earn.length && !C.dovezi)
     ask(
       "r27",
       "dovezi",

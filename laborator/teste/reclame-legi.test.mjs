@@ -492,13 +492,17 @@ describe("regulile vechi, îndreptate", () => {
     assert.ok(!asks("Boxa mică sună bine și în baie. 89 lei."));
   });
   it("un procent cu sursa lângă el nu mai cere dovada", () => {
-    const proof = (text) => rule("r27", [ANY, "discurs", text])?.asks;
+    const asks = (what, text) => rule("r27", [ANY, what, text])?.asks,
+      proof = (text) => asks("discurs", text);
     assert.equal(proof("45% dintre români stau la bloc."), "dovezi");
     assert.equal(proof("Potrivit INS, 45% dintre români stau la bloc."), undefined);
     assert.equal(proof("9 din 10 medici spun asta."), "dovezi");
     assert.equal(proof("Dintre 120 de medici, 9 din 10 medici spun asta."), undefined);
     const team = "Luna asta, 30% dintre clienți au întrebat de livrare sâmbăta.";
     assert.equal(rule("r27", [ANY, "mesaj către echipă", team]), undefined);
+    /* un câștig promis vecinilor sau prietenilor rămâne o promisiune: așa umblă și înșelătoriile */
+    for (const what of ["mesaj pentru vecini", "mesaj către o prietenă", ""])
+      assert.equal(asks(what, "Câștigi 8.000 de euro pe lună lucrând 2 ore pe zi."), "dovezi");
     assert.equal(rule("r27", [ANY, "ofertă pentru un magazin", team]).asks, "dovezi");
   });
   it("„cel mai scurt timp” nu e o laudă de dovedit", () => {
