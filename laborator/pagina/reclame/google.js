@@ -217,6 +217,9 @@ const gKnown = (o) =>
 /* pasul următor, spus într-un titlu */
 const G_DO =
   /\b(?:comanda(?:ti)?|cumpara(?:ti)?|vezi|vedeti|alege(?:ti)?|cere(?:ti)?|suna(?:ti)?|scrie(?:ti)?|rezerva(?:ti)?|programeaza(?:ti)?|inscrie(?:ti)?|descarca(?:ti)?|calculeaza(?:ti)?|compara(?:ti)?|probeaza(?:ti)?|testeaza(?:ti)?|incearca(?:ti)?|afla(?:ti)?|intra(?:ti)?|vino|veniti|gaseste|gasiti|solicita(?:ti)?|cauta(?:ti)?|trimite(?:ti)?|completeaza(?:ti)?|descopera|adauga|verifica|configureaza|planifica|aplica|doneaza|inchiriaza|ia)\b/;
+/* un fapt pe care omul îl poate verifica: o cifră cu măsura ei sau un program */
+const G_FACT =
+  /\d\s*(?:de\s+)?(?:mm|cm|m|km|mp|kg|g|grame|ml|l|litri|w|v|kw|mah|gb|tb|inch|ore|zile|ani|luni|minute|lectii|sedinte|persoane|oameni|locuri|camere|culori|marimi|porturi|buzunare|bucati|recenzii)\b|\b(?:program|deschis)[a-z ]*:? *(?:pana la )?\d|\b\d{1,2} ?[–-] ?\d{1,2}\b/;
 /* „cere o ofertă” întreabă de preț, nu îl spune */
 const G_OFFER =
   /\b(?:gratuit[aei]?|gratis|reducer[a-z]*|redus[aei]?|promoti[a-z]*|discount|inclus[aei]?|(?<!\b(?:cere|cereti|solicita|solicitati|primesti) (?:o )?)ofert[aei])\b/;
@@ -351,6 +354,9 @@ function gCheck(G, o, { rule, na, ask, unread, money, fold, price, C }) {
       ? `o face ${gAt(doing)}: „${doing.t}”`
       : "niciun titlu nu are un îndemn: comandă, vezi, alege, cere, programează-te",
   );
+  /* un fapt cu cifră se vede și fără Claude; dacă nu e niciunul, îl caută el printre cele fără cifră */
+  const fact = heads.find((_, i) => G_FACT.test(H[i]));
+  if (fact) rule("r51", true, `îl spune ${gAt(fact)}: „${fact.t}”`);
   /* începe ca o continuare: „și livrare gratuită” */
   const tail = G.all.filter((x) => G_TAIL.test(foldKeep(x.t)));
   if (tail.length)

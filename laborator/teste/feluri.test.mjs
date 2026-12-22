@@ -384,6 +384,11 @@ describe("reclama din căutarea Google: ce nu merge", () => {
     );
     assert.match(rule(GOOGLE, "r52", { ...BAG, text }).detail, /prețul, 119 lei, nu apare/);
     assert.match(rule(GOOGLE, "r53", { ...BAG, text }).detail, /niciun titlu nu are un îndemn/);
+    // Un fapt cu cifră se vede fără Claude; altfel îl caută el.
+    assert.match(rule(GOOGLE, "r51", { ...BAG, text }).detail, /„Rucsac de oraș, 20 de litri”/);
+    const vague =
+      "Rucsac de calitate\nPrețuri mici, produse bune\nReducere de 20%\n24/7 pentru tine";
+    assert.equal(rule(GOOGLE, "r51", { ...BAG, text: vague }), undefined);
     const free = { ...BAG, price: {}, text: SET.replace(/.*19 lei.*\n/g, "") };
     assert.ok(rule(GOOGLE, "r52", free).na, "fără preț dat, nu se cere");
   });

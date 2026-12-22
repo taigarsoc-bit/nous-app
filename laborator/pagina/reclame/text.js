@@ -1516,13 +1516,15 @@ function checkAd(o, look) {
     const counted = few
         ? few.counted
         : stock.some((s) => /\d/.test(s)) ||
-          /(serie|editie) (?:limitata )?(?:de|la) \d+/.test(fold),
+          /(serie|editie) (?:limitata )?(?:de|la) \d+|locuri(?:le)? (?:sunt )?limitate[^.!?\n]{0,20}\d/.test(
+            fold,
+          ),
       which = q(stock.slice(0, 3));
     if (!counted)
       rule(
         "r23",
         false,
-        `${which}: scrie câte ${any ? "" : "bucăți "}sunt cu adevărat. Altfel, scoate propoziția`,
+        `${which}: scrie câte ${any || / locuri/.test(` ${foldKeep(stock.join(" "))}`) ? "" : "bucăți "}sunt cu adevărat. Altfel, scoate propoziția`,
       );
     else if (!C.stoc)
       ask(
