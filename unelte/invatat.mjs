@@ -10,7 +10,17 @@ export const root = path.resolve(import.meta.dirname, "..");
 
 export const VALORI = {
   sens: ["ajuta", "strica", "nu-conteaza"],
-  la: ["oprire", "tinere", "clic", "comanda", "incredere", "distribuire", "amintire", "intelegere"],
+  la: [
+    "oprire",
+    "tinere",
+    "vizualizari",
+    "clic",
+    "comanda",
+    "incredere",
+    "distribuire",
+    "amintire",
+    "intelegere",
+  ],
   stare: ["ipoteza", "semn", "regula", "retras"],
   dovada: ["test-propriu", "masuratori", "studiu", "lege", "platforma", "carte", "practica"],
   statut: ["tine", "mic", "contestat", "mort"],

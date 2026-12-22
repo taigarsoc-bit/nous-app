@@ -1,5 +1,6 @@
 import { entries, entryById } from "@/lib/nous/catalog";
 import { animalOnly, hasCountedN, leadProtocol, sampleNote } from "@/lib/nous/protocol";
+import { adLaws } from "@/lib/nous/reclame";
 import type { Entry } from "@/lib/nous/types";
 
 export type Finding = {
@@ -905,7 +906,8 @@ function asksOf(body: string) {
   const folded = fold(body);
   const asks: string[] = [];
   if (/scrieti|comentati|lasati un/.test(folded)) asks.push("un comentariu");
-  if (/\bdati\b|le cer|consili/.test(folded)) asks.push("o cerere către consiliu");
+  if (/consili/.test(folded)) asks.push("o cerere către consiliu");
+  else if (/\bdati\b|le cer/.test(folded)) asks.push("o cerere către cine poate face lucrul");
   if (/semnati|semneaza/.test(folded)) asks.push("o semnătură");
   if (/distribui/.test(folded)) asks.push("o distribuire");
   return asks;
@@ -1017,7 +1019,7 @@ export function scoreSpeech(text: string, findings: Finding[], task: string): Sp
         ? `Cerere: una, ${asks[0]}. Asta se poate spune până la capăt.`
         : `Cerere: ${asks.join(" și ")}. Într-un video ajunge una. Comentariul nu hotărăște.`;
   const presiuneLine = comment
-    ? "Presiune: „scrieți” e un da mic, spus în public. Freedman și Fraser, 1966: după un da mic, următorul da vine mai ușor. Aici următorul da nu e al lor. Reducerea o votează consiliul."
+    ? "Presiune: „scrieți” e un da mic, spus în public. Freedman și Fraser, 1966: după un da mic, următorul vine uneori mai ușor. Studiile de după au găsit un efect mult mai mic."
     : pressure.length === 0
       ? "Presiune: nu văd o împingere tare. Faptele duc textul."
       : `Presiune: ${pressure
@@ -1444,6 +1446,7 @@ const nameStop = new Set([
   "academy", "medicine", "lancet", "psychiatry", "general", "applied", "memory", "language",
   "learning", "cognition", "abnormal", "psychonomic", "european", "british", "clinical",
   "neurophysiology", "comprehensive", "communications", "humanities", "today", "science",
+  "troll", // și cercetător, și cuvânt obișnuit: „ce e un troll”
 ]);
 
 function personNames(entry: Entry) {
@@ -1768,6 +1771,30 @@ function unknownReply() {
   };
 }
 
+function adFindings(text: string): Finding[] {
+  if (manipulation.test(fold(text))) return [];
+  return adLaws(fold(text), isQuestion(text))
+    .map(byId)
+    .filter((entry): entry is Entry => Boolean(entry))
+    .map((entry) => ({ entry, quote: entry.title, agent: entry.title, lens: lensFor(entry) }));
+}
+
+/* La o întrebare despre reclame, omul are nevoie de ce să facă, nu de apărare. */
+function adReply(findings: Finding[]) {
+  return [
+    ...findings.map(({ entry }) =>
+      [
+        entry.title,
+        brief(entry.summary),
+        `Cum o folosești: ${brief(entry.design)}`,
+        `Nu face: ${firstLine(entry.refuse)}`,
+        `Cât de sigur: ${firstLine(entry.limits)}`,
+      ].join("\n"),
+    ),
+    "Nicio lege nu spune cât o să vinzi. Reclama, poza sau pagina întreagă o treci prin filtru în Laborator, la „Reclamă sau produs”.",
+  ].join("\n\n");
+}
+
 export function readTurn(raw: string, previous = ""): { reply: string; speech: string; task: string; findings: Finding[] } {
   const text = raw.trim();
   if (!text) return { reply: "Scrie o întrebare sau un text.", speech: "", task: "", findings: [] };
@@ -1776,6 +1803,8 @@ export function readTurn(raw: string, previous = ""): { reply: string; speech: s
   if (pair) return compareReply(pair[0], pair[1]);
   const study = studyAsk(text);
   if (study) return studyReply(study);
+  const ads = adFindings(text);
+  if (ads.length) return { reply: adReply(ads), speech: "", task: text, findings: ads };
   const askedTopic = askTopic(text);
   const topic = topicOpen(askedTopic)
     ? askedTopic
