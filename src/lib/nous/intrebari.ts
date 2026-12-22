@@ -16,7 +16,7 @@ import { askedAbout } from "@/lib/nous/data/intrebari";
  */
 const Q_IDEAS = `
 reclam! anunt! campani! advert! banner! ads_! promoveaz!
-test! experiment! varianta_a_! varianta_b_! ab_! compar concur_ concureze probez! probat probate
+test! experiment! varianta_a_! varianta_b_! ab_! compar concur_ concureze probez! probat probate varianta_cu! varianta_de! versiunea!
 castigat castigator! castiga_ invins batut in_fata conduce mai_bun mai_bine reusit
 noroc intampl coincident baft sansa
 sigur incred cred_ creada real_ adevarat dovedit baza_ bazez conteaza
@@ -31,18 +31,18 @@ clic! click! clik! ctr! apas
 buton! butoan!
 cumpar cumpere! nu_cumpara! cumpara_nimeni! cumpara_lumea! cumpara_oamenii! n_a_luat_nimic! n_au_luat_nimic! nu_ia_nimic! cumper comand! comenz! vand! vandut! vinde_! vinzi! vindem! vanz! incasar!
 nimeni nimic zero_ niciun nicio_
-esec esuat n_a_mers nu_a_mers mizat pariat degeaba
+esec esuat n_a_mers nu_a_mers mizat pariat degeaba n_a_vandut nu_a_vandut n_au_vandut
 client! cumparator! oameni lume abonat! omul omului!
 facebook meta_ instagram tiktok platform
 google! adwords! cautari! cautarile! rezultatele rezultatele_plat! cautar caut_ cauta_ seo_!
 titl! headline! hook!
 mail! newsletter! niusleter! buletin
-sms! whatsapp! mesajel! mesajul_de mesaj notificar! chat_pe! chat
+sms! whatsapp! mesajel! mesajul_de mesaj notificar! chat_pe! chat mesaj_automat! raspuns_automat!
 raspund raspuns raspunzi
-sun_ sunat apel telefonic la_telefon suna_un il_suna cand_ii_sun_! cand_sun_! unui_apel! apelului!
+sun_ sunat apel telefonic la_telefon suna_un il_suna cand_ii_sun_! cand_sun_! unui_apel! apelului! mi_au_inchis!
 nume_ numele prenume brand! marca_! marcii!
-pret_! pretul! preturi! pretur! tarif! cost spus_cat_costa! zis_cat_costa! spun_cat_costa! suma_! lei_! leu_! euro! bani
-scump mare_ mai_mare premium mai_scump! prea_scump!
+pret_! pretul! preturi! pretur! tarif! cost spus_cat_costa! zis_cat_costa! spun_cat_costa! suma_! lei_! leu_! euro! bani spus_cat_face! zis_cat_face! rata_e! zic_cat_costa! dati_pe_facebook! dau_bani_pe!
+scump mare_ mai_mare mai_scump! prea_scump! scumpesc! premium!
 ieftin mic_ mai_mic redus prea_ieftin!
 reducer! discount! promoti! ieftinir!
 oferta! oferte!
@@ -50,52 +50,52 @@ procent! %
 cod_de! codul! coduri! cupon! voucher!
 cosul_! cosuri_aband! cos_! abandon finalizat terminat
 pachet! variant variante_de! varianta_b_! varianta_a_! set_ setul! setului! seturi! abonament! optiun
-mijloc mediu_ medie_ jumatat
+mijloc mediu_ medie_ jumatat centru trei_preturi!
 separat inclus includ impreuna total bucati! componente defalc! desfac cu_tot intr_un_singur
 negoci! tocm! targui! contraofert! las_din de_unde_lasa!
 folosit uzat rulat! second! mana_a_doua! olx! telefon_folosit! laptop_folosit! masina_folosit!
 calitat para_ pare_ valoros valoare lux_ bogat prost slab
-card_! cardul! cardur! pos_! cash! numerar! contactless!
-cadou breloc! surpriz bonus! adaos punga stick maruntis lucruri_mici
-proba_gratuita! perioada_de_proba! proba_ trial! incerce abonament
+card_! cardul! cardur! pos_! cash! numerar! contactless! terminal_de_plata! aparat_de_card!
+cadou breloc! surpriz bonus! adaos punga stick maruntis lucruri_mici magnet sticker abtibild
+proba_gratuita! perioada_de_proba! proba_ trial! incerce abonament sa_plateasca! cursul_meu! cursului_meu!
 gratis gratuit luna_gratuita! gratis_la! zile_gratis! saptamani_gratis!
-site! pagina_! pagini! paginii! pagina magazin! landing!
-frumo aratos urat arata_mai arata_bine design! aspect modern tema_
+site! pagina_! pagini! paginii! pagina magazin! landing! taraba!
+frumo aratos urat arata_mai arata_bine design! aspect modern tema_ invechit innoi vechi_
 culoar culori verde rosu
-incredere par_de_incredere! serios teapa tepar!
+incredere par_de_incredere! serios teapa tepar! escroc! se_tem
 insign! sigil! sigla! sigle! logo! badge! certificat
 sponsoriz! publicitate! platit promovat! eticheta
 primul prima_ locul pozitia sus_ topul top_ in_top! clasament! a_doua_in a_treia al_treilea in_lista
 concuren! alta_firma! altcineva alt_magazin!
-vizit intrat au_fost_pe uitat retarget! remarket! vazut readuc
+vizit intrat au_fost_pe uitat retarget! remarket! vazut readuc rasfoit iesit ii_arat! le_arat! le_mai_arat!
 gandest gandesc gandit
 varst oras personaliz urmarit stie_ stiu_ca datele targetat! tintit!
 dezabon! pleaca plecat
-programari! programare! rezervar!
+programari! programare! rezervar! au_ora! ora_la_mine!
 reamint! amintesc reminder! uita_
-rezervat! deoparte! pastrat oprit_ marimea! asteapta
-lung scurt randuri! mesaj_lung! mesaj_scurt! mesajele_lungi! detalii
+rezervat! deoparte! pastrat oprit_ marimea! asteapta oprit_pentru! un_loc_la!
+lung scurt randuri! mesaj_lung! mesaj_scurt! mesajele_lungi! detalii propozit
 cuvint cuvant
 chestionar! sondaj! formular!
-tehnic! termenii! termeni_te! specificat! jargon! complicat inteles specialitate!
+tehnic! termenii! termeni_te! specificat! jargon! complicat inteles specialitate! inteleg
 simpl clar usor
 exclam!
 automat robot robot_care! chatbot!
 eu_ mine_ meu_ singur verific_
-noi_ echipa echipa_noastra! ne_ocupam! firma! firme! afacere! plural! verificam
+noi_ echipa echipa_noastra! ne_ocupam! firma! firme! afacere! plural! rezolvam! verificam!
 tu_ tutui te_ tutuiesc!
 dumneavoastra dvs va_ politicos adresez alegeti comandati! cumparati! sunati incercati profitati!
 prescurt! abrevi! mrc! ms_ nmk pt_ cf_
 glum umor! ironi! sarcas amuzant haios hater! misto_ banc_ bancuri
-supar furios nervos enerv nemultumit plang urla tipa injur reclamati! impac
-recenz! review! stele! o_stea! nota_
+supar furios nervos enerv nemultumit plang urla tipa injur reclamati! impac foc_si_para om_nemultumit! oameni_nemultumiti!
+recenz! review! stele! o_stea! nota_ parere_ pareri_
 multum mersi bilet
-pofta! gust mancare prajitur miros delicios! gura_apa! textura! crema
+pofta! gust mancare prajitur miros delicios! gura_apa! textura! crema foame
 influencer! creator vedet
 emoji! emoticon! hashtag! inimioare
 intreb
 comentar! comente!
-postar! postez!
+postar! postez! de_postat!
 folosesc foloseste folosit_co folosit_re
 schimb modific refac inlocui
 cresc crescut creste scad scazut dublat mai_mult mai_putin
@@ -110,8 +110,8 @@ teama frica rusine jena_
 defect! problem ascund lovita stricat minus
 furnizor! vanzator!
 ascult vorb discut discuti conversat
-liber liber_sa! obligati! obligat_sa_cumper! poate_refuza! refuz decid presiune
-motiv un_motiv_cand! explic explic_omului! explic_oamenilor! pentru_ca spui_pentru_ca! avans! banii_inainte! cer_bani!
+liber liber_sa! obligati! obligat_sa_cumper! poate_refuza! refuz decid presiune sa_cumperi!
+motiv un_motiv_cand! explic explic_omului! explic_oamenilor! pentru_ca spui_pentru_ca! avans! banii_inainte! cer_bani! bani_inainte!
 zamb serioas de_profil!
 scenari! script! foaie! citesc pe_de_rost!
 tac_ taci_ tacere liniste pauza

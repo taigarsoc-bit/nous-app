@@ -309,26 +309,32 @@ const asksReader =
 const defines =
   /^(?:ce (?:e|este|inseamna)|cine (?:e|este)|explica(?:[- ]?mi)?|defineste)\b(?! (?:mai |bine|rau|ok\b|de facut|in regula|daca|ca |cand|cum|de ce))(?:\s+\S+){1,4}$/;
 const opener =
-  "(?:cum|de (?:ce|cate|unde|cand)|din cate|cu (?:cat|ce|cine)|cat[aei]?|cati|cand|unde|ce|care|cui|cine|(?:la|in|dupa|pe) (?:ce|cat[aei]?|cati|care)|pot|am voie|e (?:voie|bine|ok|rau|normal|mai bun|mai bine|adevarat|de vina|in regula|gresit|o problema|ciudat|bun|sigur|pe bune)|merita|merge (?:sa|un|o|daca|titlul|trucul)|are rost|trebuie|ajuta (?:daca|sa|la)|ajunge (?:sa|daca)|conteaza|functioneaza|inseamna|chiar|mai (?:pot|merge|conteaza|dau|fac|apasa)|sa (?:pun|scriu|fac|dau|las|trimit|raspund|ofer|platesc|folosesc|cer|adaug|arat|spun|zic|sun|iau|ii|le|il|o|mi|imi|ridic|bag))";
+  "(?:cum|de (?:ce|cate|unde|cand)|din cate|cu (?:cat|ce|cine)|cat[aei]?|cati|cand|unde|ce|care|cui|cine|(?:la|in|dupa|pe) (?:ce|cat[aei]?|cati|care)|pot|am voie|e (?:voie|bine|ok|rau|normal|mai bun|mai bine|adevarata?|posibil|de vina|in regula|gresit|o problema|ciudat|bun|sigur|pe bune)|merita|merge (?:sa|un|o|daca|titlul|trucul)|are rost|trebuie|ajuta (?:daca|sa|la)|ajunge (?:sa|daca)|conteaza|functioneaza|inseamna|chiar|daca (?:pun|scriu|zic|spun|dau|fac|impart|tin|ii|le|il|se|imi)|mai (?:pot|merge|conteaza|dau|fac|apasa)|sa (?:pun|scriu|fac|dau|las|trimit|raspund|ofer|platesc|folosesc|cer|adaug|arat|spun|zic|sun|iau|ii|le|il|o|mi|imi|ridic|bag))";
 /** Pe telefon se uită semnul întrebării: „merită să plătesc un influencer”, „site-ul se încarcă greu. cât pierd din asta”. */
 const asksWithoutSign = new RegExp(
   `(?:^|[.!?;:] +|\\n)(?:(?:si|dar|deci|ok|salut|buna|oare) )*${opener}\\b|, (?:si |dar )?${opener}\\b[^,.!]{0,50}$`,
 );
 /** Vorbește despre magazinul lui: „pun insigne lângă butonul de plată”, „scriu eu sau noi”. O reclamă rar spune „eu”. */
 const ofMyShop =
-  /(?:^|[ ,.;:„"(])(?:eu|mi|mi-[a-z]+|imi|ma|am|n-am|meu|mea|mei|mele|vreau|pun|scriu|dau|trimit|fac|vand|cer|las|spun|zic|raspund|arat|trec|tac|sun|bag|iau|inchei|inchid|incep|sting|compar|propun|merg|ascult|intreb|rad|stau|schimb|cred|stiu|aleg|adaug|ofer|verific|modific|par|[a-z]{3,}(?:esc|ez))(?=$|[ ,.;:”"!)])|\b(?:sau|ori|client(?:ul|a|ului|ei))\b/;
+  /(?:^|[ ,.;:„"(])(?:eu|mi|mi-[a-z]+|imi|ma|am|n-am|meu|mea|mei|mele|vreau|pun|scriu|dau|trimit|fac|vand|cer|las|spun|zic|raspund|arat|trec|tac|sun|bag|iau|inchei|inchid|incep|sting|compar|propun|merg|ascult|intreb|rad|stau|schimb|cred|stiu|aleg|adaug|ofer|verific|modific|par|[a-z]{3,}(?:esc|ez))(?=$|[ ,.;:”"!)])|\b(?:sau|ori|client(?:ul|a|ului|ei)|chiar (?:aduc|merg|ajut|function|conteaz|vind)[a-z]*)\b/;
 /** „Clienții intră și nu cumpără nimic” e tot o întrebare, chiar dacă nu are semnul la sfârșit. */
 const complains = (folded: string) =>
   /\b(?:client\w*|oamenii|lumea|toti|abonatii|nimeni)\b/.test(folded) &&
   /\b(?:nu|n-?au?|nimeni|nimic|niciun[a]?|nicio|zero|pleaca|scad|greu|degeaba|in serios|alta firma)\b/.test(
     folded,
   );
-/** Un mesaj scurt despre magazinul lui, fără semnul întrebării, fără preț și fără să-i vorbească cititorului. */
-const hintsAsk = (folded: string) =>
-  folded.length <= 200 &&
-  !toReader.test(folded) &&
-  !/\d ?(?:de )?(?:lei|ron|euro)\b(?!.*\b(?:sau|ori)\b)/.test(folded) &&
-  (ofMyShop.test(folded) || complains(folded));
+/** Un mesaj scurt despre magazinul lui, fără semnul întrebării, fără preț și fără să-i vorbească cititorului. Ce pune între
+    ghilimele nu se socotește: în „scriu „comandă acum””, cu cititorul vorbește reclama, nu el. */
+function hintsAsk(folded: string) {
+  const said = folded.replace(/[„"«][^”"»]*[”"»]/g, " ");
+  const priced = /\d ?(?:de )?(?:lei|ron|euro)\b/.test(said) && !/\b(?:sau|ori)\b/.test(said);
+  return (
+    folded.length <= 200 &&
+    !priced &&
+    !toReader.test(said) &&
+    (ofMyShop.test(said) || complains(said))
+  );
+}
 /** „Mi-e frică de reacția clienților când le spun prețul” cere un sfat, ca o întrebare. */
 const fear = /\b(?:mi-?e|imi e|ma tem|mi-?ar fi) ?(?:frica|teama|rusine|jena)?\b/;
 const worries = (folded: string) =>
@@ -342,7 +348,7 @@ function byQuestion(folded: string, question: boolean) {
   if (question) return askedLaws(withoutPasted(folded));
   // Cuvântul „frică” e al lui, nu al reclamei: fără el nu mai seamănă cu o întrebare despre reclame care sperie.
   if (worries(folded)) return askedLaws(folded.replace(fear, " "));
-  return hintsAsk(folded) ? askedLaws(folded, 3, 0.2) : [];
+  return hintsAsk(folded) ? askedLaws(folded, 3, 0.15) : [];
 }
 
 /** Legile care răspund, cele mai potrivite întâi; niciuna, dacă omul nu întreabă despre vânzare. */

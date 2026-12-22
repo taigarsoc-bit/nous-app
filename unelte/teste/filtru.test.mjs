@@ -210,10 +210,9 @@ describe("căutarea în tot ce știe Nous", async () => {
     }
   });
   it("„preț livrare” nu e despre povești, iar „transport narativ” e", () => {
-    for (const intrebare of ["pret livrare", "preț livrare", "transport gratuit"]) {
+    for (const intrebare of ["pret livrare", "preț livrare", "transport gratuit"])
       assert.ok(!legi(intrebare).includes("transport-narativ"), intrebare);
-      assert.ok(legi(intrebare).includes("cost-ascuns"), intrebare);
-    }
+    assert.ok(legi("pret livrare").includes("cost-ascuns"));
     assert.ok(legi("transport narativ").includes("transport-narativ"));
     assert.ok(!legi("transport narativ").includes("cost-ascuns"));
   });

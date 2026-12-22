@@ -45,16 +45,16 @@ describe("de la întrebare la lege", () => {
 
   it("o întrebare nemaiauzită își găsește legea între primele trei", () => {
     assert.equal(probes.length, 63);
-    reach(57, (ask) => ask);
+    reach(58, (ask) => ask);
     for (const { ask } of probes) assert.ok(opened(ask).length <= 3, ask);
   });
 
   it("și fără diacritice, fără semnul întrebării sau cu o literă greșită", () => {
-    reach(56, (ask) => plain(ask).toLowerCase());
-    reach(53, (ask) => ask.replace(/[?.!]+$/, ""));
-    reach(51, (ask) => slip(ask, (word) => word.slice(0, 3) + word.slice(4)));
-    reach(54, (ask) => slip(ask, (word) => word.slice(0, 4) + word.slice(3)));
-    reach(51, (ask) =>
+    reach(57, (ask) => plain(ask).toLowerCase());
+    reach(55, (ask) => ask.replace(/[?.!]+$/, ""));
+    reach(53, (ask) => slip(ask, (word) => word.slice(0, 3) + word.slice(4)));
+    reach(55, (ask) => slip(ask, (word) => word.slice(0, 4) + word.slice(3)));
+    reach(53, (ask) =>
       slip(ask, (word) => `${word.slice(0, 2)}${word[3]}${word[2]}${word.slice(4)}`),
     );
   });

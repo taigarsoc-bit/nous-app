@@ -11,6 +11,8 @@ filtrul pentru reclame. O idee dintr-o carte sau dintr-o reclamă care a mers nu
    efectul, dacă l-a mai găsit cineva. Ce n-ai deschis nu scrii.
 3. Pune legea într-un fișier al segmentului tău, de exemplu `batch-ads-….ts` pentru reclame, ca să nu vă ciocniți pe același
    rând. Un fișier nou se adaugă și în `../catalog.ts`.
+4. Scrie în `intrebari.ts`, sub numele legii, șase-opt întrebări la care răspunde ea, cu vorbele unui om obișnuit: una lungă,
+   una scurtă, una cu alte cuvinte decât cele din lege. Fără ele, legea se deschide doar cui îi știe numele.
 
 ## Câmpurile
 

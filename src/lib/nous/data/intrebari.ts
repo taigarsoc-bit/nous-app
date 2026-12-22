@@ -93,7 +93,9 @@ export const askedAbout = {
     Pot să zic că am învățat ceva dintr-un singur test?
     Una dintre cele două reclame a bătut-o pe cealaltă la test. Cât de mult mă încred în asta?
     Aplicația de teste îmi arată 95% pentru varianta nouă. Înseamnă că sigur e mai bună?
-    Cât de des refac un test până îl cred?`,
+    Cât de des refac un test până îl cred?
+    Două poze la aceeași reclamă: una a adus mai multe comenzi. E clar care e mai bună?
+    Am pornit testul de la capăt și acum pierde. Care e adevărul?`,
   "blestemul-castigatorului": `
     Mi-a ieșit +60% la o reclamă. Pot să-mi fac planul de bani pe cifra asta?
     Butonul cu colțuri rotunjite chiar aduce mai multe clicuri?
@@ -186,7 +188,8 @@ export const askedAbout = {
     De ce au picat toate variantele pe care le-am încercat?
     Din câte idei iese o reclamă bună?
     Am mizat pe o reclamă și a fost un eșec. Cum așa?
-    Dacă modific pagina, cât mai mult vând?`,
+    Dacă modific pagina, cât mai mult vând?
+    Am muncit mult la un clip și n-a vândut nimic.`,
   "sortare-algoritmica": `
     Am testat două reclame pe Facebook și a câștigat cea cu familia. Înseamnă că oamenii o preferă?
     Pot folosi pe site textul care a câștigat în testul de pe Facebook?
@@ -269,7 +272,9 @@ export const askedAbout = {
     Am două pachete. Îl fac și pe al treilea?
     Unde așez oferta pe care vreau s-o ia cei mai mulți?
     Câte variante de pachet ofer și care stă în mijloc?
-    De ce aleg oamenii pachetul de mijloc?`,
+    De ce aleg oamenii pachetul de mijloc?
+    Am trei prețuri. Pe care îl pun în centru?
+    Fac o variantă simplă, una bună și una premium?`,
   "plusul-afisat": `
     Scriu „+20 de lei” sau prețul întreg la pachetul mare?
     Cum conving clientul să ia setul mai mare?
@@ -284,7 +289,8 @@ export const askedAbout = {
     Clienții iau mereu varianta mică. Cum îi fac s-o ia pe cea mare?
     La pachetul mare arăt doar cât e în plus?
     Cum îl fac pe client să treacă la pachetul mai mare?
-    La pachetul mare trec diferența sau suma întreagă?`,
+    La pachetul mare trec diferența sau suma întreagă?
+    Scriu doar cât mai adaugă la varianta mare?`,
   "lei-pe-zi": `
     E bine să scriu „doar 2 lei pe zi” în reclamă?
     Pot să spun „cât o cafea pe zi” la un abonament sau la o rată?
@@ -327,7 +333,8 @@ export const askedAbout = {
     Se vinde mai bine dacă pare de lux?
     Dacă scumpesc produsul, o să creadă lumea că e mai bun?
     Pare mai ieftin și mai prost dacă îl pun la reducere?
-    Mi-e frică să cresc prețurile, ca să nu-mi plece clienții.`,
+    Mi-e frică să cresc prețurile, ca să nu-mi plece clienții.
+    Dacă mă scumpesc, mă iau clienții mai în serios?`,
   "fara-bancnote": `
     Cumpără lumea mai mult dacă primesc plata cu cardul?
     Să iau POS la magazin?
@@ -340,7 +347,8 @@ export const askedAbout = {
     Primesc doar plata online?
     Merită comisionul pentru plata cu cardul?
     Oamenii dau mai ușor banii când plătesc cu cardul?
-    Vând mai mult dacă pot plăti cu cardul?`,
+    Vând mai mult dacă pot plăti cu cardul?
+    Îmi iau terminal de plată pentru tarabă?`,
   "brelocul-din-pachet": `
     Să adaug un cadou mic în pachet ca să pară mai valoros?
     Ce pun în titlul pachetului și ce las ca surpriză?
@@ -354,7 +362,8 @@ export const askedAbout = {
     Ce arăt în poza setului?
     Dacă trec și mărunțișurile în ofertă, pare mai bogată?
     Bag și un mic cadou în pachet. Pare mai valoros?
-    Ce scriu în numele pachetului și ce țin surpriză?`,
+    Ce scriu în numele pachetului și ce țin surpriză?
+    Bag un magnet sau un sticker pe lângă produs?`,
   "reducere-in-lei": `
     Scriu reducerea în procente sau în lei?
     E adevărată regula lui 100?
@@ -381,7 +390,8 @@ export const askedAbout = {
     Lumea ia proba gratuită și nu plătește apoi.
     Dau acces gratuit o săptămână?
     Dau două săptămâni gratis la program sau o lună?
-    Cât de lungă fac proba gratuită la cursul meu?`,
+    Cât de lungă fac proba gratuită la cursul meu?
+    Cât folosește omul gratis aplicația până plătește?`,
   "cod-pentru-cos": `
     Cui dau reducerea mare, clienților noi sau celor vechi?
     Dau voucher celor cu coșul abandonat?
@@ -612,7 +622,8 @@ export const askedAbout = {
     Ce le arăt celor care s-au uitat la pantofi și au ieșit de pe site?
     Îi mai urmăresc cu reclama la produsul pe care l-au văzut?
     Au intrat pe site și au plecat fără să ia nimic. Ce reclamă le dau?
-    Le arăt fix produsul văzut sau mai multe produse?`,
+    Le arăt fix produsul văzut sau mai multe produse?
+    S-a uitat la o pereche de cizme. Îi arăt tot cizmele alea?`,
   "reamintire-grabita": `
     Când trimit mesajul pentru coșul abandonat?
     Clientul a zis că se mai gândește. Când îi scriu din nou?
@@ -655,7 +666,8 @@ export const askedAbout = {
     Refac aspectul paginii?
     Site-ul meu e cam urât. Pierd vânzări din cauza asta?
     Îmi fac site nou, mai frumos. Cresc vânzările?
-    Butonul de comandă ce culoare să aibă?`,
+    Butonul de comandă ce culoare să aibă?
+    Site-ul meu arată vechi. Dacă îl refac, vând mai mult?`,
   "latenta-paginii": `
     Site-ul se încarcă greu. Cât pierd din asta?
     Ce fac mai rapid întâi, pagina produsului sau pagina de plată?
@@ -684,7 +696,9 @@ export const askedAbout = {
     Ce pun lângă buton ca să nu se teamă omul să plătească?
     Sunt magazin nou, ajută o insignă „cumpărături sigure”?
     Pun niște sigilii lângă plată?
-    Nu mă cunoaște nimeni, abia am deschis magazinul. Cum câștig încrederea oamenilor?`,
+    Nu mă cunoaște nimeni, abia am deschis magazinul. Cum câștig încrederea oamenilor?
+    Lumea se teme să pună cardul pe site-ul meu.
+    Cum arăt că nu sunt escroc?`,
   "o-privire": `
     De ce vinde o reclamă?
     De ce cumpără oamenii?
@@ -840,7 +854,8 @@ export const askedAbout = {
     Mai trimit un mesaj dacă nu a răspuns la primul?
     Le scriu celor cu produse rămase în coș?
     Câte mesaje îi dau clientului înainte de programare?
-    Mulți nu vin la programare. Cum repar?`,
+    Mulți nu vin la programare. Cum repar?
+    Cum le spun clienților că au oră la mine?`,
   "pus-deoparte": `
     Ajută „rezervat pentru tine” într-un SMS?
     Merge mesajul „te așteaptă în coș”?
@@ -854,7 +869,9 @@ export const askedAbout = {
     Îi scriu „ți-am oprit mărimea 38”?
     Ajută să zic „te așteaptă la magazin”?
     Îi spun clientului că i-am pus produsul la o parte?
-    Merge un SMS cu „e rezervat pentru tine”?`,
+    Merge un SMS cu „e rezervat pentru tine”?
+    Scriu că le-am păstrat un loc la curs?
+    Zic „l-am oprit pentru dumneavoastră”?`,
   "prenume-lipit": `
     Să pun numele clientului în subiectul e-mailului?
     De ce nu-mi deschide nimeni e-mailurile?
@@ -884,7 +901,8 @@ export const askedAbout = {
     Cât scriu într-un SMS?
     Scriu un mesaj lung cu toate detaliile sau unul scurt?
     Câte rânduri să aibă un mail prin care cer ceva?
-    Am trimis un chestionar și n-a răspuns aproape nimeni. De ce?`,
+    Am trimis un chestionar și n-a răspuns aproape nimeni. De ce?
+    Câte propoziții pun într-un mail de ofertă?`,
   "titlu-simplu": `
     Cum scriu un titlu pe care să apese lumea?
     Titlul trebuie să fie scurt?
@@ -914,7 +932,8 @@ export const askedAbout = {
     Cum spun pe înțelesul tuturor ce înseamnă un cuvânt tehnic de pe cutie?
     Cum le explic oamenilor ce e aia „membrană Gore-Tex”?
     Scriu cuvintele tehnice pe pagina produsului?
-    Cum fac să priceapă oricine un produs complicat?`,
+    Cum fac să priceapă oricine un produs complicat?
+    Vând ceva tehnic și lumea nu înțelege ce spun.`,
   "ora-trimiterii": `
     La ce oră e cel mai bine să trimit newsletterul?
     În ce zi să postez ca să vadă mai mulți?
@@ -932,7 +951,8 @@ export const askedAbout = {
     Când pun clipul ca să-l vadă mai multă lume?
     Trimit oferta luni dimineața sau vineri?
     Newsletterul pleacă mai bine dimineața sau la prânz?
-    Care e ziua bună pentru o postare?`,
+    Care e ziua bună pentru o postare?
+    Weekendul e bun pentru postări?`,
   "viteza-raspunsului": `
     Cât de repede trebuie să răspund la mesajele clienților?
     Merită un răspuns automat pe WhatsApp?
@@ -947,7 +967,8 @@ export const askedAbout = {
     Clienții așteaptă mult până le răspund. Îi pierd?
     Mi-a scris un client noaptea. Mai contează dacă îi răspund dimineața?
     Îmi pun robot care să răspundă la mesaje?
-    Las WhatsApp-ul să răspundă singur?`,
+    Las WhatsApp-ul să răspundă singur?
+    Las un mesaj automat care zice că revin?`,
   "eu-nu-noi": `
     Scriu „eu” sau „noi” când răspund clienților?
     Cum răspund ca să simtă clientul că mă ocup de el?
@@ -965,7 +986,9 @@ export const askedAbout = {
     E mai bine „mă ocup” sau „ne ocupăm”?
     Cum îi arăt clientului că mă interesează problema lui?
     Răspund clienților la singular sau la plural?
-    Sunt singur, dar scriu „echipa noastră”. E în regulă?`,
+    Sunt singur, dar scriu „echipa noastră”. E în regulă?
+    Zic „rezolv” sau „rezolvăm” în mesajele către clienți?
+    Clienții zic că răspund ca un robot.`,
   "tu-ori-dvs": `
     Le zic clienților „tu” sau „dumneavoastră”?
     Tutuiesc clienții?
@@ -1020,7 +1043,8 @@ export const askedAbout = {
     O clientă face scandal în comentarii. Ce îi răspund?
     Clientul e nervos că a întârziat coletul, cum îl calmez?
     Mi se plânge un client sub o postare. Ce îi scriu?
-    Clientul e foarte furios. Cum îl potolesc?`,
+    Clientul e foarte furios. Cum îl potolesc?
+    Clienta e foc și pară. Cum o iau?`,
   "apel-de-multumire": `
     Să-mi sun clienții ca să le mulțumesc?
     Merită să pun un bilet scris de mână în colet?
@@ -1097,7 +1121,8 @@ export const askedAbout = {
     I-am zis prețul și n-a mai răspuns, am cerut prea mult?
     Ce sumă cer prima dată la o negociere?
     Zic eu prețul primul sau îl las pe el?
-    Mi-e greu să spun prețul cu voce tare. Cu ce încep?`,
+    Mi-e greu să spun prețul cu voce tare. Cu ce încep?
+    Cum aud prețul, nu mai răspund.`,
   "jumatatea-drumului": `
     Ce contraofertă are cele mai mari șanse să fie acceptată?
     Furnizorul cere 1.000, eu vreau 900. Cu ce cifră încep?
@@ -1126,7 +1151,8 @@ export const askedAbout = {
     Mi-e teamă de ce zice clientul când aude prețul.
     Am zis suma. Tac sau continui să vorbesc?
     Am spus cât costă. Acum tac?
-    Cum reacționează clientul când îi spun prețul și ce fac după?`,
+    Cum reacționează clientul când îi spun prețul și ce fac după?
+    I-am spus clientului cât face. Aștept să zică el ceva?`,
   "cerere-de-aproape": `
     Cer o colaborare pe mesaj sau îl sun?
     Cum cer recenzii ca să chiar le primesc?
@@ -1141,7 +1167,9 @@ export const askedAbout = {
     Cum îi rog pe clienți să scrie o recenzie?
     Vreau o recenzie de la cineva mulțumit. Îi scriu sau o cer la livrare?
     Cum propun o colaborare unui magazin, pe mail sau mă duc acolo?
-    Propun colaborarea în scris sau la telefon?`,
+    Propun colaborarea în scris sau la telefon?
+    Trec pe la magazin sau le scriu, dacă vreau să facem ceva împreună?
+    Cum îi fac pe clienți să lase o părere pe Google?`,
   "cerere-nerostita": `
     Mi-e teamă să cer o favoare. Dacă zice nu?
     Câți oameni trebuie să rog până îmi spune cineva da?
@@ -1184,7 +1212,8 @@ export const askedAbout = {
     Cât ascult și cât vorbesc la o vânzare?
     Vorbesc eu mai mult sau îl las pe client să vorbească?
     A vorbit frumos cu mine o jumătate de oră și n-a luat nimic. De ce?
-    Dacă doar îl ascult pe client, cumpără?`,
+    Dacă doar îl ascult pe client, cumpără?
+    E destul să las clientul să vorbească sau îi și explic?`,
   "libertate-rostita": `
     Merge să-i spun clientului că e liber să refuze?
     Ajută să scriu „fără nicio obligație” în ofertă?
@@ -1198,7 +1227,8 @@ export const askedAbout = {
     Insist sau îl las în pace pe client?
     Îi spun omului că poate să zică nu?
     Îi zic omului că nu e nicio obligație?
-    E bine să scriu „fără obligații” la ofertă?`,
+    E bine să scriu „fără obligații” la ofertă?
+    Le spun că nu trebuie să cumpere nimic?`,
   "pretext-gol": `
     E adevărat că oamenii fac ce le ceri dacă spui „pentru că”?
     Cum explic de ce cer avans?
@@ -1213,7 +1243,9 @@ export const askedAbout = {
     Cum îi spun omului de ce vreau bani înainte să încep lucrarea?
     Trebuie să spun de ce cer banii înainte?
     Chiar merge dacă pui un „pentru că” în reclamă?
-    Cum îi spun clientului de ce vreau bani înainte?`,
+    Cum îi spun clientului de ce vreau bani înainte?
+    Le dau un motiv, chiar și unul prostesc. Zic „da” mai ușor?
+    Vreau jumătate din bani înainte. Cum le-o spun frumos?`,
   "capete-calde": `
     Cum încep și cum închei o discuție cu un client nemulțumit?
     Zâmbesc larg în poza de profil a firmei?
@@ -1228,7 +1260,8 @@ export const askedAbout = {
     Cum par mai prietenos în poza de profil?
     Cu ce propoziție închei un răspuns către client?
     Râd sau stau serios în poza de pe pagina firmei?
-    În poza de profil a magazinului zâmbesc sau nu?`,
+    În poza de profil a magazinului zâmbesc sau nu?
+    Cum încep și cum închid discuția cu un om nemulțumit?`,
   "apel-recitat": `
     Îmi scriu un scenariu pentru apelurile de vânzare?
     De ce îmi închid oamenii telefonul din primele secunde?
@@ -1244,7 +1277,9 @@ export const askedAbout = {
     Ce spun în primele zece secunde când sun un client nou?
     Îmi pregătesc un text pentru când sun clienții?
     Oamenii îmi închid imediat când îi sun. De ce?
-    E voie să sun oameni ca să le vând ceva?`,
+    E voie să sun oameni ca să le vând ceva?
+    Abia apuc să zic bună ziua și îmi închid.
+    Îmi scriu dinainte ce spun la telefon unui client?`,
 
   /* ---------- legi mai vechi, la care se ajunge și din întrebări despre reclame ---------- */
   ancorare: `
