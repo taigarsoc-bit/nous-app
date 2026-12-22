@@ -56,47 +56,47 @@ export const batchTalk: Entry[] = [
     id: "suta-rotunda",
     domain: "strategie",
     node: "str",
-    title: "Un preț rotund și negociabil aduce oferte mai mici, dar vinde mai repede",
+    title: "La negociere, prețul rotund vinde mai ușor, dar primește oferte mai mici",
     kicker: "Backus, Blake & Tadelis, Journal of Political Economy, 2019 · Lee et al., 2018",
     summary:
-      "Pe eBay, anunțurile negociabile cu sumă rotundă au primit oferte mai mici și s-au vândut mai ieftin, dar mai repede și mai des decât cele cu sumă precisă. Așa a ieșit pe milioane de anunțuri. Cumpărătorii par să citească suta rotundă ca pe un „mai las din preț”. Când se bat mai mulți pe același lucru, se întoarce pe dos: la locuințele din Amsterdam, suma rotundă a mers cu prețuri ceva mai mari.",
+      "Pe eBay, lucrurile puse la un preț rotund și negociabil, ca 200 sau 300 de dolari, au primit oferte mai mici, dar s-au vândut mai des și mai repede. Cifra rotundă pare să spună „mai las din preț”; una exactă, ca 213, pare socotită, iar oamenii oferă mai aproape de ea. E pe dos când mai mulți se bat pe același lucru și urcă peste preț: la Amsterdam, casele cu preț rotund s-au vândut ceva mai scump. Iar la cei care se pricep, un preț prea exact poate strica.",
     mechanism:
-      "O sumă rotundă pare pusă din ochi, de cineva care vrea să termine repede. Una precisă pare socotită, deci mai greu de mișcat. Semnalul e în parte adevărat: pe eBay, vânzătorii cu preț rotund chiar acceptau mai ușor aceeași ofertă. Se mai adaugă probabil ceva: la o sumă precisă, cumpărătorul răspunde și el în pași mai mici.",
+      "O sumă rotundă pare pusă din ochi, de cineva care vrea să termine repede. Una exactă pare socotită, deci mai greu de mișcat. Semnalul e în parte adevărat: pe eBay, vânzătorii cu preț rotund chiar acceptau mai ușor aceeași ofertă. Se mai adaugă probabil ceva: la o sumă exactă, cumpărătorul răspunde și el în pași mai mici.",
     substrate:
       "S-au numărat oferte, vânzări și prețuri adevărate, pe eBay și la case. În experimente, oamenii au spus cât ar oferi. Ce gândesc cumpărătorii e presupus din ce au făcut; nimeni n-a fost scanat.",
     evidence:
-      "Journal of Political Economy, 2019, 127:1599–1628, citit pe secțiuni: 10,5 milioane de anunțuri negociabile de pe eBay, din SUA, 2012–2013, obiecte de colecție între 50 și 550 de dolari; 2,1 milioane s-au vândut. La sumele rotunde, de 100, 200 și așa mai departe până la 500 de dolari, ofertele și prețul final au fost cu 8–12% mai mici decât la sumele precise de alături. În schimb, prima ofertă a venit cu 6–11 zile mai devreme, iar din 100 de anunțuri s-au vândut 23–26, nu 20. Prețurile de tip 99 s-au purtat ca cele rotunde. Ca să nu fie de vină obiectele, autorii au luat și anunțuri britanice: cumpărătorii din Marea Britanie, care vedeau suma rotundă, au coborât oferta mai tare decât americanii, care vedeau aceeași sumă schimbată în dolari. În medie, prima ofertă e 63% din prețul cerut, iar vânzarea se face la 79%. Altă echipă, Lee și colab., Organizational Behavior and Human Decision Processes, 2018, 148:87–100, citit pe secțiuni: în experimente, oamenii au intrat mai rar în tratative cu cel care cerea o sumă precisă. Din 11.203 case scoase la vânzare, cele cu preț mai precis au fost mai des ieftinite și puse din nou. Leib și colab., Management Science, 2021, 67:1048–1055, citit: 1.809 oameni și-au închipuit că vor un apartament. Când se oferea sub preț, suma rotundă a primit în medie 209.000 de dolari, cea precisă 217.000. Când se oferea peste, suma rotundă a primit 257.000, cea precisă 252.000. La locuințele din Amsterdam vândute în 2017 peste prețul cerut, fiecare zero în plus a mers cu un preț cu 0,6% mai mare, cam 2.099 de euro. În alte două piețe, unde casele se vindeau sub preț, fiecare zero în plus a mers cu 0,09–0,17% mai puțin, adică foarte puțin (Thomas, Simon și Kadiyali, Marketing Science, 2010, 29:175–190; am citit rezumatul, cifrele sunt din Leib). Loschelder și colab., Psychological Science, 2016, 27:1573–1587 (am citit rezumatul), 1.320 de experți și amatori: la experți, prea multă precizie a stricat, dacă cifra nu era explicată.",
+      "Journal of Political Economy, 2019, 127:1599–1628, citit pe secțiuni: 10,5 milioane de anunțuri negociabile de pe eBay, din SUA, 2012–2013, obiecte de colecție între 50 și 550 de dolari; 2,1 milioane s-au vândut. La sumele rotunde, de 100, 200 și așa mai departe până la 500 de dolari, ofertele și prețul final au fost cu 8–12% mai mici decât la sumele exacte de alături. În schimb, prima ofertă a venit cu 6–11 zile mai devreme, față de o medie de 28, iar din 100 de anunțuri s-au vândut 23–26, nu 20. Prețurile de tip 99 s-au purtat ca cele rotunde. Ca să nu fie de vină obiectele, autorii au luat și anunțuri britanice: cumpărătorii din Marea Britanie, care vedeau suma rotundă, au coborât oferta mai tare decât americanii, care vedeau aceeași sumă schimbată în dolari. În medie, prima ofertă e 63% din prețul cerut, iar vânzarea se face la 79%. Lee și colab., Organizational Behavior and Human Decision Processes, 2018, 148:87–100, citit pe secțiuni: în șase experimente, cu 1.580 de oameni, o sumă foarte exactă i-a făcut pe mai mulți să nici nu înceapă negocierea, pentru că vânzătorul părea neînduplecat. Din 11.203 case scoase la vânzare, cele cu preț mai exact au fost mai des ieftinite și puse din nou. Leib și colab., Management Science, 2021, 67:1048–1055, citit: 1.809 oameni și-au închipuit că vor un apartament. Când se oferea sub preț, suma rotundă a primit în medie 209.000 de dolari, cea exactă 217.000. Când se oferea peste, suma rotundă a primit 257.000, cea exactă 252.000. La cele 5.713 locuințe din Amsterdam vândute în 2017 peste prețul cerut, fiecare zero în plus a mers cu un preț cu 0,6% mai mare, cam 2.099 de euro. În alte două piețe, unde casele se vindeau sub preț, fiecare zero în plus a mers cu 0,09–0,17% mai puțin, adică foarte puțin (Thomas, Simon și Kadiyali, Marketing Science, 2010, 29:175–190; am citit rezumatul, cifrele sunt din Leib). Loschelder și colab., Psychological Science, 2016, 27:1573–1587 (am citit rezumatul), 1.320 de oameni: pe nepricepuți, un preț tot mai exact i-a ținut tot mai aproape de el; pe experți, de la un punct i-a îndepărtat, dacă cifra nu era explicată.",
     signature: "„A pus 500 fix. Îi zic 400 și îl dă.”",
     recognize:
-      "La „500 de lei, negociabil” îți vine să spui 400. La „485 de lei” îți vine să spui 460.",
+      "Uită-te la ultimele cifre din anunț. La „500 de lei, negociabil” îți vine să spui 400. La „485 de lei” îți vine să spui 460.",
     design:
-      "Hotărăște întâi ce vrei: repede sau mai mult. Te grăbești? Pune suta rotundă și așteaptă-te la cam o zecime mai puțin. Ai timp? Pune suma socotită și arată socoteala în anunț: „480 de lei: 650 nou, scad doi ani de folosit”. La o ofertă trimisă unui client, la fel: „1.850 de lei, din care 1.200 manopera”, nu „vreo 2.000”. La cineva care se pricepe, nu pune o cifră ca 1.847,50 fără explicație. Se bat mai mulți pe același lucru? Acolo lasă suma rotundă. Probă: două lucruri asemănătoare, unul rotund și unul precis; notezi prima ofertă și câte zile au stat. Exemplele sunt ale noastre.",
+      "Hotărăște întâi ce vrei: repede sau mai mult. Te grăbești? Pune suta rotundă și așteaptă-te la cam o zecime mai puțin. Ai timp? Pune suma socotită și arată socoteala în anunț: „1.120: aparatul 1.000, geanta și bateria noi 120”. Nu 499: pe eBay, prețurile de felul ăsta s-au purtat ca cele rotunde. Și nu 1.119,37 fără explicație: pe cel care se pricepe, prea multă exactitate îl îndepărtează. La o ofertă trimisă unui client, la fel: „1.840 de lei: 23 de ore a câte 80”, nu „vreo 2.000”. Se bat mai mulți pe același lucru? Acolo lasă suma rotundă. Probă: două lucruri asemănătoare, unul rotund și unul exact; notezi prima ofertă și câte zile au stat. Exemplele sunt ale noastre, netestate.",
     refuse:
-      "Nu pune o cifră precisă ca să pară calculată dacă nu e. La întrebarea „de ce 487?” trebuie să ai un răspuns adevărat.",
+      "Nu inventa un calcul ca prețul să pară socotit: la întrebarea „de ce 487?” trebuie să ai un răspuns adevărat. Dacă vinzi ca firmă, o informație falsă despre cum ai calculat prețul e acțiune înșelătoare: Legea 363/2007, articolul 6.",
     limits:
-      "E vorba de prețuri la care se negociază, nu de prețul fix din magazin; acolo lucrează legea despre 99 în loc de 100. Anunțurile n-au fost trase la sorți, iar pe eBay erau obiecte de colecție, în SUA, acum peste zece ani. N-am citit date din România sau de pe site-urile de anunțuri de la noi.",
-    tags: ["backus", "tadelis", "leib", "ebay", "rotunjire", "tocmeala"],
+      "E vorba de prețuri la care se negociază, nu de prețul fix din magazin; acolo lucrează legea despre 99 în loc de 100. Anunțurile n-au fost trase la sorți: cine pune preț rotund poate fi alt fel de vânzător. Pe eBay erau obiecte de colecție, în SUA, acum peste zece ani. N-am citit date din România sau de pe site-urile de anunțuri de la noi. Ideea vecină, că prețul rotund se potrivește la plăceri și cel exact la lucruri utile, n-a mai ieșit la o refacere cu 588 de oameni (Harms și colab., 2018, am citit rezumatul).",
+    tags: ["backus", "tadelis", "leib", "ebay", "rotunjire", "rotunjit", "tocmeala"],
     related: ["cifra-din-stanga", "cifra-indrazneata", "jumatatea-drumului", "ancorare"],
     protocols: [
       {
         cite: "Backus, Blake & Tadelis, J. Political Economy, 2019",
         n: "10,5 milioane de anunțuri negociabile de pe eBay, 2,1 milioane vândute",
         result:
-          "La sumele rotunde, din sută în sută de dolari, ofertele și prețul final sunt cu 8–12% mai mici, dar din 100 de anunțuri se vând 23–26, nu 20, și mai repede. Sunt anunțuri adevărate, nu trase la sorți.",
-        status: "ține",
+          "La sumele rotunde, din sută în sută de dolari, ofertele și prețul final sunt cu 8–12% mai mici, dar din 100 de anunțuri se vând 23–26, nu 20, și mai repede. E o legătură din date, nu o tragere la sorți.",
+        status: "mic",
       },
       {
         cite: "Leib, Köbis, Francke, Shalvi & Roskes, Management Science, 2021",
-        n: "1.809 oameni în experiment și 8.278 de locuințe vândute la Amsterdam",
+        n: "1.809 oameni într-un experiment și 5.713 locuințe vândute la Amsterdam peste prețul cerut",
         result:
-          "Suma precisă ajută vânzătorul când cumpărătorii oferă sub preț. Când se întrec și urcă peste prețul cerut, suma rotundă a mers cu prețuri mai mari: 0,6% la fiecare zero în plus.",
+          "Suma exactă ajută vânzătorul când cumpărătorii oferă sub preț. Când se întrec și urcă peste prețul cerut, suma rotundă a mers cu prețuri mai mari: 0,6% la fiecare zero în plus.",
         status: "mic",
       },
       {
         cite: "Loschelder, Friese, Schaerer & Galinsky, Psychological Science, 2016",
-        n: "1.320 de experți și amatori, în cinci experimente",
+        n: "1.320 de experți și nepricepuți, în cinci experimente",
         result:
-          "La amatori, cu cât cifra e mai precisă, cu atât ține mai bine. La experți, de la un punct încolo strică: pare nepricepere, dacă nu e explicată.",
+          "Pe nepricepuți, prețul mai exact i-a ținut mai aproape de el. Pe experți, prea multă exactitate i-a îndepărtat, dacă nu era explicată.",
         status: "mic",
       },
     ],

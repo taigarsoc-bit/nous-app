@@ -222,55 +222,6 @@ export const batchOffers: Entry[] = [
     ],
   },
   {
-    id: "cifra-rotunda",
-    domain: "strategie",
-    node: "acc",
-    title: "La negociere, prețul rotund vinde mai ușor, dar primește oferte mai mici",
-    kicker: "Backus, Blake & Tadelis, Journal of Political Economy, 2019",
-    summary:
-      "Pe eBay, lucrurile puse la un preț rotund, ca 200 sau 300 de dolari, au primit oferte mai mici, dar s-au vândut mai des și mai repede. Cifra rotundă pare să spună „mai las din preț”; una exactă, ca 213, pare socotită, iar oamenii oferă mai aproape de ea. E pe dos când cumpărătorii oferă peste preț: la Amsterdam, casele cu preț rotund s-au vândut mai scump. Iar la cei care se pricep, un preț prea exact poate strica.",
-    mechanism:
-      "Vânzătorii grăbiți par să folosească cifre rotunde, iar cumpărătorii înțeleg semnalul; cei cu preț rotund chiar au acceptat mai ușor oferte asemănătoare. Apoi, la un preț exact omul negociază cu pași mai mici, deci rămâne mai aproape de el. Sunt explicații probabile.",
-    substrate:
-      "Nu e o scanare a creierului. S-au numărat oferte și vânzări pe eBay, prețuri la care s-au vândut case și oferte făcute în experimente.",
-    evidence:
-      "Backus, Blake și Tadelis, Journal of Political Economy, 2019, 127:1599–1628, citit: 10,5 milioane de anunțuri cu obiecte de colecție (monede, jucării, timbre, antichități), între 50 și 550 de dolari, la care cumpărătorul putea face o ofertă. La multipli de 100, ofertele au fost cu 8–12% mai mici, dar prima a venit cu 6–11 zile mai repede, față de o medie de 28. Șansa de vânzare a fost cu 3–6 puncte mai mare, la o medie de 20%, adică cu 15–25% mai mult. Prețurile ca 99 sau 199 s-au purtat ca cele rotunde. Lee și colab., Organizational Behavior and Human Decision Processes, 2018, 148:87–100 (am citit rezumatul): în șase experimente, cu 1.580 de oameni, un preț foarte exact i-a făcut pe mai mulți să nici nu înceapă negocierea, pentru că vânzătorul părea neînduplecat. Leib și colab., Management Science, 2021, 67:1048–1055, citit: într-un experiment cu 1.809 oameni, când cumpărătorii ofereau sub preț, cel exact a ținut ofertele mai sus; când ofereau peste, cel rotund. La cele 5.713 case vândute la Amsterdam în 2017 peste prețul cerut, fiecare zero în plus la coada prețului a mers împreună cu un preț final cu 0,6% mai mare, cam 2.099 de euro. Thomas, Simon și Kadiyali, Marketing Science, 2010, 29:175–190 (am citit rezumatul): în alte două piețe, casele cu preț mai exact s-au vândut mai scump. Loschelder și colab., Psychological Science, 2016, 27:1573–1587 (am citit rezumatul), 1.320 de oameni: pe nepricepuți, un preț tot mai exact i-a ținut tot mai aproape de el; pe experți, de la un punct i-a îndepărtat, pentru că vânzătorul părea nepriceput. Un motiv bun repara asta.",
-    signature: "„Cere 500? Îi dau 400 și-l iau azi.”",
-    recognize:
-      "Uită-te la ultimele cifre din anunț. 500 sau 1.000 sună a „mai vorbim”. 485 sau 1.120 sună a preț socotit.",
-    design:
-      "Vrei să scapi repede de un lucru? Pune în anunț un preț rotund și așteaptă-te la oferte cu vreo zecime mai mici. Ai timp și vrei mai mult? Pune un preț exact și spune de unde vine: „1.120: aparatul 1.000, geanta și bateria noi 120”. Nu 499: pe eBay, prețurile de felul ăsta s-au purtat ca cele rotunde. Și nu 1.119,37: la un preț prea exact, experții au oferit mai departe de el. La o lucrare, într-un mesaj, încearcă la fel: „1.840 de lei: 23 de ore a câte 80”; asta e ideea noastră, netestată.",
-    refuse:
-      "Nu inventa un calcul ca prețul să pară socotit. Dacă vinzi ca firmă, o informație falsă despre cum ai calculat prețul e acțiune înșelătoare: Legea 363/2007, articolul 6.",
-    limits:
-      "Datele de pe eBay și de la case arată ce merge împreună, nu o tragere la sorți: cine pune preț rotund poate fi alt fel de vânzător. Pe eBay au fost doar obiecte de colecție. Nu știm cum e pe site-urile de anunțuri din România, în lei. La un magazin cu preț fix, legea asta nu spune nimic; acolo vezi „99 în loc de 100”. Ideea vecină, că prețul rotund se potrivește la plăceri și cel exact la lucruri utile, n-a mai ieșit la o refacere cu 588 de oameni (Harms și colab., 2018, am citit rezumatul).",
-    tags: ["ebay", "backus", "leib", "rotunjit"],
-    related: ["cifra-din-stanga", "ancorare"],
-    protocols: [
-      {
-        cite: "Backus, Blake & Tadelis, J. Political Economy, 2019",
-        n: "10,5 milioane de anunțuri pe eBay, 2,8 milioane cu cel puțin o ofertă",
-        result:
-          "La multipli de 100 de dolari, ofertele au fost cu 8–12% mai mici, dar lucrurile au avut cu 15–25% mai multe șanse să se vândă. E o legătură din date, nu o tragere la sorți.",
-        status: "mic",
-      },
-      {
-        cite: "Leib, Köbis, Francke, Shalvi & Roskes, Management Science, 2021",
-        n: "1.809 oameni într-un experiment și 5.713 case vândute la Amsterdam peste prețul cerut",
-        result:
-          "Când se oferă sub prețul cerut, cel exact ține ofertele mai sus. Când se oferă peste el, cel rotund aduce mai mult.",
-        status: "mic",
-      },
-      {
-        cite: "Loschelder, Friese, Schaerer & Galinsky, Psychological Science, 2016",
-        n: "1.320 de experți și nepricepuți, cinci experimente",
-        result:
-          "Pe nepricepuți, prețul mai exact i-a ținut mai aproape de el. Pe experți, prea multă exactitate i-a îndepărtat, dacă nu era explicată.",
-        status: "mic",
-      },
-    ],
-  },
-  {
     id: "scump-si-bun",
     domain: "strategie",
     node: "str",
