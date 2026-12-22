@@ -78,7 +78,7 @@ export const part12: Entry[] = [
     limits:
       "Nu e identic cu ELM. Chaiken permite ambele moduri simultan. Efectele depind de pragul de încredere al omului.",
     tags: ["chaiken", "euristic", "sistematic", "implicare", "sursa"],
-    related: ["ruta-periferica", "autoritate", "norme-dovada"],
+    related: ["ruta-periferica", "autoritate", "norme-dovada", "pretext-gol"],
   },
   {
     id: "stiri-false",

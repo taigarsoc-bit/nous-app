@@ -143,13 +143,13 @@ export const part6: Entry[] = [
       "robertson",
     ],
     related: [
-      "deturnare-amigdala",
-      "disponibilitate",
-      "grandstanding",
-      "heuristica-afect",
-      "recenzia-rea",
-      "titluri-vagi",
       "emotie-raspandire",
+      "titluri-vagi",
+      "recenzia-rea",
+      "disponibilitate",
+      "heuristica-afect",
+      "deturnare-amigdala",
+      "grandstanding",
     ],
     protocols: [
       {
@@ -236,7 +236,13 @@ export const part6: Entry[] = [
     limits:
       "Orice mediu are un meniu. Fără unul nu există alegere, există haos. Problema nu e că există arhitectură. E că e ascunsă și optimizată împotriva interesului celui care alege.",
     tags: ["meniu", "algoritm", "arbitru", "liber", "implicit", "thaler", "libet"],
-    related: ["arhitectura-alegerii", "camera-ecou", "frictiune", "ruta-periferica"],
+    related: [
+      "arhitectura-alegerii",
+      "camera-ecou",
+      "frictiune",
+      "ruta-periferica",
+      "sortare-algoritmica",
+    ],
     protocols: [
       {
         cite: "Johnson & Goldstein, Science, 2003",
@@ -387,7 +393,7 @@ export const part6: Entry[] = [
       "blocare",
       "1966",
     ],
-    related: ["frictiune", "aparare-feed", "disonanta", "control-executiv"],
+    related: ["frictiune", "aparare-feed", "disonanta", "control-executiv", "libertate-rostita"],
   },
   {
     id: "dezinhibitie",
@@ -412,7 +418,13 @@ export const part6: Entry[] = [
     limits:
       "Anonimatul protejează și pe cei vulnerabili. Scoaterea lui nu e mereu etică. Mecanismul cere context, nu o regulă unică.",
     tags: ["suler", "anonim", "comentariu", "cruzime", "ecran", "inhib"],
-    related: ["deindividualizare", "grandstanding", "norme-dovada", "control-executiv"],
+    related: [
+      "deindividualizare",
+      "grandstanding",
+      "norme-dovada",
+      "control-executiv",
+      "gluma-fara-voce",
+    ],
   },
   {
     id: "parasocial",
@@ -554,7 +566,14 @@ export const part6: Entry[] = [
     limits:
       "Cifrele despre bani vin din SUA, de la bilete și de la un serviciu inventat pentru test. Tiparele agresive i-au și supărat pe oameni. Nu orice pas în plus e un tipar întunecat: unul care îl apără pe om și e explicat e protecție.",
     tags: ["dark", "brignull", "confirmshaming", "roach", "preselectie", "iesire", "pattern"],
-    related: ["frictiune", "arhitectura-alegerii", "meniu-algoritmic", "reactanta", "cost-ascuns"],
+    related: [
+      "frictiune",
+      "arhitectura-alegerii",
+      "meniu-algoritmic",
+      "reactanta",
+      "cost-ascuns",
+      "lei-pe-zi",
+    ],
   },
   {
     id: "dependenta-dezbatere",
@@ -615,7 +634,7 @@ export const part6: Entry[] = [
     limits:
       "Fără măsură, te minți în cealaltă direcție. Goodhart nu spune să nu măsori. Spune să nu te închini măsurii.",
     tags: ["goodhart", "metrica", "like", "kpi", "proxy", "cifra", "follower"],
-    related: ["sociometru", "streak", "consistenta", "arhitectura-alegerii"],
+    related: ["sociometru", "streak", "consistenta", "arhitectura-alegerii", "clicuri-amagitoare"],
     protocols: [
       {
         cite: "Reynaert & Sallee, working paper, 12 august 2019",

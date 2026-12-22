@@ -35,7 +35,14 @@ export const batchMessages: Entry[] = [
       "cosguner",
       "wohllebe",
     ],
-    related: ["saturatia-reclamei", "reactanta", "goodhart", "reamintirile"],
+    related: [
+      "saturatia-reclamei",
+      "reactanta",
+      "goodhart",
+      "reamintirile",
+      "cod-nefolosit",
+      "ora-trimiterii",
+    ],
     protocols: [
       {
         cite: "Baek, Chen, Ma & Mitrofanov, manuscris, 2026",
@@ -189,7 +196,13 @@ export const batchMessages: Entry[] = [
     limits:
       "Studiile diferă prin țară, limbă, public și ani: datele primului sunt din 2014, scriu Defau și Zauner. Două au pus numele în subiect, al treilea în salut, iar asta nu e același lucru. Testul din Austria e mult mai mic, deci un câștig mic i-ar fi putut scăpa. Studenții primeau e-mailul de la un club pe care îl știau; niciun test din Austria nu vindea ceva. Mai multe deschideri nu înseamnă mai multe comenzi: la magazinul italian au cumpărat cam la fel de mulți.",
     tags: ["prenume", "personalizare", "sahni", "defau", "zauner", "wattal"],
-    related: ["auto-referinta", "titlu-simplu", "newsletter-rar", "cunoastere-persuasiunii"],
+    related: [
+      "auto-referinta",
+      "titlu-simplu",
+      "newsletter-rar",
+      "cunoastere-persuasiunii",
+      "personalizare-vizibila",
+    ],
     protocols: [
       {
         cite: "Sahni, Wheeler & Chintagunta, Marketing Science, 2018",
@@ -238,7 +251,7 @@ export const batchMessages: Entry[] = [
     limits:
       "Mai ales se cerea completarea unui chestionar, nu o cumpărătură. Testele cu cele 49 de cuvinte și cu donațiile sunt povestite de autori, nu publicate, iar cel cu SMS-uri l-a făcut firma la care lucrau. Despre lungimea textului sunt deci puține teste; despre lungimea chestionarului, multe. La titluri nu e la fel: în mii de teste, titlurile mai lungi n-au mers mai prost. La o hotărâre scumpă omul vrea amănunte; pune-le pe pagină, nu în mesaj.",
     tags: ["lasky", "edwards", "gligoric", "chestionar", "sondaj", "concizie"],
-    related: ["frictiune", "incarcare-cognitiva", "cere-pasul", "titlu-simplu"],
+    related: ["frictiune", "incarcare-cognitiva", "cere-pasul", "titlu-simplu", "prescurtari"],
     protocols: [
       {
         cite: "Edwards et al., Cochrane, 2023",
@@ -279,7 +292,7 @@ export const batchMessages: Entry[] = [
     limits:
       "Efectul e atât de mic încât titlul simplu pierde și el de multe ori. Clicul nu e vânzare. Sunt titluri în engleză, pe două site-uri de știri din SUA, iar a doua echipă, pe o parte din aceleași date, n-a regăsit partea cu ușurința la citit.",
     tags: ["titluri", "headline", "shulman", "markowitz", "upworthy"],
-    related: ["fluenta-adevar", "gol-curiozitate", "jargon", "o-privire"],
+    related: ["ghicitul-titlurilor", "jargon", "fluenta-adevar", "gol-curiozitate", "o-privire"],
     protocols: [
       {
         cite: "Shulman, Markowitz & Rogers, Science Advances, 2024",
@@ -426,7 +439,7 @@ export const batchMessages: Entry[] = [
     limits:
       "E piața muncii la distanță, nu un magazin. E vorba de cineva care te-a întrebat ceva. Cui a lăsat un coș și n-a întrebat nimic nu-i scrie în prima oră: acolo graba a pierdut cumpărători (vezi „Reamintirea coșului trimisă în prima oră a pierdut cumpărători”). Pe site nimeni n-a fost tras la sorți, iar cei rapizi pot fi și mai buni, deși efectul s-a văzut și în experimente. Cifrele de 46% și 90% le-am luat din prezentările universităților, nu din articol. La plângeri, oamenii și-au amintit singuri cât au așteptat.",
     tags: ["hart", "vanepps", "fiverr", "istanbulluoglu"],
-    related: ["incertitudine-mesaj", "eu-nu-noi", "simpatie", "frictiune"],
+    related: ["incertitudine-mesaj", "eu-nu-noi", "simpatie", "frictiune", "reamintire-grabita"],
     protocols: [
       {
         cite: "Hart, VanEpps, Sezer & Amir, Management Science, 2026",
@@ -468,7 +481,15 @@ export const batchMessages: Entry[] = [
     limits:
       "Răspunsuri în engleză, e-mailuri vechi de peste douăzeci de ani, aproape toate studiile de la aceiași autori. În experimente, oamenii își închipuiau că sunt clienți. În e-mailurile și apelurile adevărate, la titluri și la postări s-au văzut doar legături: poate că angajații buni spun „eu” și rezolvă și mai bine.",
     tags: ["pronume", "packard", "mcferran", "gligoric", "pezzuti", "labrecque", "yin"],
-    related: ["concret", "auto-referinta", "viteza-raspunsului", "simpatie"],
+    related: [
+      "capete-calde",
+      "plangere-ascultata",
+      "viteza-raspunsului",
+      "tu-ori-dvs",
+      "concret",
+      "auto-referinta",
+      "simpatie",
+    ],
     protocols: [
       {
         cite: "Packard, Moore & McFerran, JMR, 2018",
@@ -565,7 +586,7 @@ export const batchMessages: Entry[] = [
     limits:
       "Sunt mai ales tineri, în engleză, în discuții personale. Nimeni n-a numărat comenzi. E o singură echipă, iar noi am citit rezumatul, nu articolul. Prescurtările scrise după sunet, ca „plz”, n-au stricat într-unul dintre teste, dar într-altul da.",
     tags: ["prescurtari", "abrevieri", "fang", "maglio"],
-    related: ["viteza-raspunsului", "incertitudine-mesaj", "simpatie"],
+    related: ["viteza-raspunsului", "incertitudine-mesaj", "simpatie", "taie-randuri"],
     protocols: [
       {
         cite: "Fang, Zhang & Maglio, JEP: General, 2025",
@@ -600,7 +621,13 @@ export const batchMessages: Entry[] = [
     limits:
       "Primul studiu e cu studenți din SUA, acum douăzeci de ani, cu propoziții scrise la comandă. Astăzi scriem mult mai mult și poate ne pricepem mai bine. Pe a doua echipă am citit-o doar în rezumat, care nu spune câți oameni au fost. La vești grele scrise între cunoscuți nu știm. Nu s-a măsurat ce urmează după o neînțelegere: o ceartă, o recenzie, un client pierdut.",
     tags: ["sarcasm", "epley", "kruger", "riordan", "pollmann"],
-    related: ["gluma-si-produsul", "atribuire", "dezinhibitie", "plangere-ascultata"],
+    related: [
+      "gluma-si-produsul",
+      "atribuire",
+      "dezinhibitie",
+      "plangere-ascultata",
+      "emoji-si-hashtag",
+    ],
     protocols: [
       {
         cite: "Kruger, Epley, Parker & Ng, JPSP, 2005",
@@ -649,7 +676,7 @@ export const batchMessages: Entry[] = [
     limits:
       "La cei care s-au plâns s-a măsurat mai ales dacă au mulțumit. Dacă au mai cumpărat s-a întrebat doar la o firmă, iar din 500 de oameni au răspuns 127. Au fost numărați doar cei care au mai scris o dată după răspuns. Cei de pe margine doar își închipuiau că aleg un restaurant, un hotel sau un zbor. Sunt mai ales firme mari. Cifrele cu „până la” sunt maxime, nu medii. La hoteluri, scuzele au mers cu mai puține rezervări de la cei care citesc: vezi „Răspunsul la recenzii a adus hotelurilor mai multe recenzii, nu sigur note mai bune”.",
     tags: ["reclamatii", "herhausen", "villarroel", "evanschitzky", "webcare"],
-    related: ["replica-publica", "recenzia-rea", "reglare-emotie", "eu-nu-noi"],
+    related: ["replica-publica", "recenzia-rea", "reglare-emotie", "eu-nu-noi", "capete-calde"],
     protocols: [
       {
         cite: "Herhausen et al., J. Marketing, 2023",
@@ -847,7 +874,13 @@ export const batchMessages: Entry[] = [
       "pancer",
       "labrecque",
     ],
-    related: ["vizualizari-nu-vanzari", "cere-pasul", "goodhart", "plangere-ascultata"],
+    related: [
+      "vizualizari-nu-vanzari",
+      "cere-pasul",
+      "goodhart",
+      "plangere-ascultata",
+      "gluma-fara-voce",
+    ],
     protocols: [
       {
         cite: "de Vries, Gensler & Leeflang, J. Interactive Marketing, 2012",
@@ -901,6 +934,7 @@ export const batchMessages: Entry[] = [
       "vizualizari-nu-vanzari",
       "newsletter-rar",
       "reamintirile",
+      "cod-pentru-cos",
     ],
     protocols: [
       {

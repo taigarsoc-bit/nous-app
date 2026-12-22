@@ -29,7 +29,13 @@ export const part15: Entry[] = [
     limits:
       "Sunt mai ales adjective despre firea omului, nu știri, reclame sau clipuri. Că îți amintești un cuvânt nu înseamnă că l-ai crezut. În reclame, „tu” stă lângă o acțiune sau un folos, nu lângă o însușire: Meta respinge reclama care pare să știe boala, vârsta, datoriile, religia sau numele omului.",
     tags: ["rogers", "auto-referinta", "sine", "reamintire", "kuiper", "kirker"],
-    related: ["sine-narativ", "transport-narativ", "protocol-testare"],
+    related: [
+      "sine-narativ",
+      "transport-narativ",
+      "protocol-testare",
+      "prenume-lipit",
+      "personalizare-vizibila",
+    ],
     protocols: [
       {
         cite: "Rogers, Kuiper & Kirker, JPSP, 1977, exp. 1",
@@ -75,7 +81,14 @@ export const part15: Entry[] = [
     limits:
       "Din articolul din 1994 am citit rezumatul, nu tabelele, deci nu spun cât de mare e avantajul la memorie. Listele de cuvinte nu sunt un clip. Studiul cu clienți e al unei singure echipe și măsoară cum răspunde un angajat, nu un text de reclamă. Când angajatul încurca ce voia omul, vorba concretă nu a mai ajutat.",
     tags: ["paivio", "concret", "abstract", "imagine", "dubla-codare"],
-    related: ["protocol-fluenta", "auto-referinta", "transport-narativ"],
+    related: [
+      "protocol-fluenta",
+      "auto-referinta",
+      "transport-narativ",
+      "jargon",
+      "capete-calde",
+      "cuvant-cu-gust",
+    ],
     protocols: [
       {
         cite: "Paivio, Walsh & Bons, JEP:LMC, 1994",
@@ -156,7 +169,14 @@ export const part15: Entry[] = [
     limits:
       "O singură clasă de elevi, la trigonometrie, nu la reclame sau clipuri. Timpul de rezolvare a fost același; diferența a apărut doar la refacerea din memorie. La reclame, puțin nu înseamnă gol: cu atenție mai slabă au mers detaliile îngrămădite, nu compoziția lucrată. Pe Instagram au strâns mai puține aprecieri și imaginile prea sărace în culoare și lumină, și cele prea încărcate.",
     tags: ["sweller", "incarcare", "schema", "trigonometrie", "memorie"],
-    related: ["control-executiv", "concret", "protocol-fluenta", "marime-si-centru"],
+    related: [
+      "control-executiv",
+      "concret",
+      "protocol-fluenta",
+      "marime-si-centru",
+      "jargon",
+      "taie-randuri",
+    ],
     protocols: [
       {
         cite: "Sweller, Cognitive Science, 1988",
@@ -196,7 +216,7 @@ export const part15: Entry[] = [
     limits:
       "Sunt proceduri medicale, nu clipuri. Corelația nu e o rețetă de montaj. Durata a variat, și tot n-a prezis nota de după.",
     tags: ["kahneman", "redelmeier", "varf", "durere", "amintire"],
-    related: ["pozitie-seriala", "negativitate", "apel-frica"],
+    related: ["pozitie-seriala", "negativitate", "apel-frica", "capete-calde"],
     protocols: [
       {
         cite: "Redelmeier & Kahneman, Pain, 1996",
@@ -327,7 +347,14 @@ export const part15: Entry[] = [
     limits:
       "Diferența e mică și abia trece pragul statistic. S-a văzut la studenți, pe propoziții despre orașe, nu pe titluri sau reclame.",
     tags: ["reber", "schwarz", "fluenta-adevar", "contrast", "lizibil"],
-    related: ["protocol-fluenta", "adevar-iluzoriu", "expunere-mera", "text-mediu"],
+    related: [
+      "protocol-fluenta",
+      "adevar-iluzoriu",
+      "expunere-mera",
+      "text-mediu",
+      "titlu-simplu",
+      "jargon",
+    ],
     protocols: [
       {
         cite: "Reber & Schwarz, Consciousness and Cognition, 1999",
@@ -538,7 +565,7 @@ export const part15: Entry[] = [
     limits:
       "Elevi olandezi, texte scrise, goluri de cloze. Cauza nu a trecut pragul obișnuit. Pe textul întreg, efectul a lipsit. Manualul cere „dar / așa că” între scene și nu dă studiul. Clipul vorbit nu a fost măsurat aici.",
     tags: ["kleijn", "conectiv", "conective", "pander", "contrastiv"],
-    related: ["transport-narativ", "fluenta-adevar", "protocol-fluenta"],
+    related: ["transport-narativ", "fluenta-adevar", "protocol-fluenta", "pretext-gol"],
     protocols: [
       {
         cite: "Kleijn, Pander Maat & Sanders, Discourse Processes, 2019",

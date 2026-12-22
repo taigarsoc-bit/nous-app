@@ -26,7 +26,14 @@ export const batchAdsMeasure: Entry[] = [
     limits:
       "Unu din cinci e o estimare, de pe o singură platformă, și privește clicuri, nu vânzări. Testele sunt din 2014; cele din 2016–2018 de pe aceeași platformă semănau, spun autorii. Nimeni n-a refăcut testele unul câte unul; partea de noroc s-a socotit din forma rezultatelor. Firmele uriașe, cu uneltele lor, nu sunt în date. Cine făcuse multe teste avea mai puține victorii false, dar nu se știe de ce: poate învățase, poate avea mai mulți vizitatori, poate rămân la teste tocmai cei cărora le merge. La un magazin mic, cu puțini vizitatori, partea de noroc poate fi mai mare: așa iese din aceeași formulă, nu dintr-un studiu.",
     tags: ["berman", "bulte", "kohavi", "optimizely"],
-    related: ["blestemul-castigatorului", "pandirea-cifrei", "protocol-replicare", "confirmare"],
+    related: [
+      "blestemul-castigatorului",
+      "pandirea-cifrei",
+      "protocol-replicare",
+      "confirmare",
+      "experimente-nereusite",
+      "fluctuatii-saptamanale",
+    ],
     protocols: [
       {
         cite: "Berman & Van den Bulte, Management Science, 2022",
@@ -179,9 +186,11 @@ export const batchAdsMeasure: Entry[] = [
     related: [
       "vizualizari-nu-vanzari",
       "incrementalitate",
-      "goodhart",
-      "cere-pasul",
+      "cernerea-clicurilor",
       "plusul-afisat",
+      "sortare-algoritmica",
+      "cere-pasul",
+      "goodhart",
     ],
     protocols: [
       {
@@ -280,7 +289,12 @@ export const batchAdsMeasure: Entry[] = [
     limits:
       "Procentele vin mai ales de la firme mari, cu pagini deja lucrate, și fiecare a numărat altfel. Între cele 252 de magazine erau și unele mici, dar n-am găsit cum le-a mers separat. Un magazin nou, cu o greșeală mare în pagină, poate câștiga mult mai mult din repararea ei; asta e o presupunere. Qubit vindea teste. La sala de sport au mers aproape jumătate dintre programe, deci cât de des reușești depinde și de idee, și de oameni. Nici părerile nu sunt mereu degeaba: în alt experiment, media multor specialiști a nimerit bine ce a ieșit (DellaVigna și Pope, 2018, rezumat). Un test pierdut poate însemna și că au fost prea puțini oameni ca să se vadă ceva.",
     tags: ["kohavi", "berman", "azevedo"],
-    related: ["castigatori-intamplatori", "blestemul-castigatorului", "confirmare"],
+    related: [
+      "castigatori-intamplatori",
+      "blestemul-castigatorului",
+      "confirmare",
+      "ghicitul-titlurilor",
+    ],
     protocols: [
       {
         cite: "Berman & Van den Bulte, Management Science, 2022",

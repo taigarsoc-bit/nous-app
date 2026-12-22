@@ -104,7 +104,7 @@ export const part8: Entry[] = [
     limits:
       "În reclame, ghicitoarea nu strică mereu: pierde la privirea scurtă și câștigă la cea lungă. Niciun studiu de aici nu e pe un titlu de rețea. „Doare” nu a fost măsurat cu o scală de durere.",
     tags: ["kang", "curiozitate", "caudat", "loewenstein", "informatie", "macac"],
-    related: ["zeigarnik", "rpe", "aproape-ratat"],
+    related: ["zeigarnik", "rpe", "aproape-ratat", "titluri-vagi"],
     protocols: [
       {
         cite: "Kang et al., Psychol. Sci., 2009",

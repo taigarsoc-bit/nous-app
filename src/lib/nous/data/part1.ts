@@ -34,7 +34,7 @@ export const part1: Entry[] = [
       "crt",
       "reflectie",
     ],
-    related: ["control-executiv", "conflict-acc", "prospect"],
+    related: ["control-executiv", "conflict-acc", "prospect", "fara-buton-de-cumparare"],
   },
   {
     id: "control-executiv",

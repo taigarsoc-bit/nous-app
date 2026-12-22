@@ -27,7 +27,7 @@ export const batchTalk: Entry[] = [
     limits:
       "366 din cele 374 de rezultate vin din laborator, de la cursuri sau din situații imaginate, nu din vânzări adevărate, iar 77 din 90 de studii sunt din țări vestice. La preț, cele mai multe verificări au găsit semne de studii nepublicate, deci câștigul adevărat e probabil mai mic decât pare. Numai șase studii își scriseseră planul dinainte. Rezultatele diferă mult: uneori, cine a cerut mult sau a vorbit primul a ieșit mai prost. Testele cu argumentele și cu taxiul au același prim autor.",
     tags: ["petrowsky", "maaravi", "loschelder", "tocmeala", "ames"],
-    related: ["ancorare", "suta-rotunda", "jumatatea-drumului", "usa-in-fata"],
+    related: ["ancorare", "suta-rotunda", "jumatatea-drumului", "usa-in-fata", "trei-secunde"],
     protocols: [
       {
         cite: "Petrowsky et al., OBHDP, 2025, cât de mare e prima cifră",
@@ -125,7 +125,7 @@ export const batchTalk: Entry[] = [
     limits:
       "Ofertele n-au fost trase la sorți: cine propune mijlocul poate fi și altfel mai împăciuitor. Pe eBay oamenii nu se văd. Cele două lucrări au un autor comun și amândouă folosesc eBay, deci nu sunt două echipe cu totul diferite. N-am citit date din România. Mijlocul e un obicei, nu dovada că prețul e bun.",
     tags: ["backus", "larsen", "keniston", "tadelis", "ebay", "tocmeala"],
-    related: ["cifra-indrazneata", "suta-rotunda", "usa-in-fata", "ancorare"],
+    related: ["cifra-indrazneata", "suta-rotunda", "usa-in-fata", "ancorare", "trei-secunde"],
     protocols: [
       {
         cite: "Backus, Blake, Larsen & Tadelis, Quarterly Journal of Economics, 2020",
@@ -450,7 +450,14 @@ export const batchTalk: Entry[] = [
     limits:
       "Sunt apeluri de ajutor, nu de vânzare, în engleză, la două firme din SUA. Apelurile n-au fost trase la sorți, iar în teste oamenii au citit o convorbire, n-au purtat-o. Câștigul e de vreo jumătate de punct din șapte. S-a măsurat mai ales mulțumirea, nu vânzarea. La zâmbet s-au judecat poze, nu oameni în carne și oase, iar înscrierile la nutriționist ar putea fi și întâmplare.",
     tags: ["packard", "wang", "kickstarter"],
-    related: ["concret", "varf-final", "apel-recitat", "simpatie"],
+    related: [
+      "concret",
+      "varf-final",
+      "apel-recitat",
+      "simpatie",
+      "eu-nu-noi",
+      "plangere-ascultata",
+    ],
     protocols: [
       {
         cite: "Packard, Li & Berger, Journal of Consumer Research, 2024",

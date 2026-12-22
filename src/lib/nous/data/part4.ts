@@ -110,7 +110,14 @@ export const part4: Entry[] = [
     limits:
       "Nu orice pas în plus pierde cumpărători: unii dintre cei care pleacă la el nu ar fi cumpărat oricum. Un drum scurt nu te face să vrei un lucru pe care nu îl vrei. Cifrele vin de la câteva firme din alte țări, la tine pot ieși altfel.",
     tags: ["frictiune", "efort", "design", "impuls"],
-    related: ["obicei", "wanting-liking", "arhitectura-alegerii"],
+    related: [
+      "obicei",
+      "wanting-liking",
+      "arhitectura-alegerii",
+      "latenta-paginii",
+      "taie-randuri",
+      "fara-bancnote",
+    ],
   },
   {
     id: "norme-dovada",
@@ -163,7 +170,14 @@ export const part4: Entry[] = [
     limits:
       "Milgram a măsurat ascultarea în laborator, nu cât convinge un halat alb într-o reclamă. La vedete s-au măsurat păreri și intenții, nu cumpărături. Nici să respingi din prima orice expert nu înseamnă că ai verificat.",
     tags: ["autoritate", "expert", "milgram", "cialdini", "deferenta"],
-    related: ["obedienta", "ruta-periferica", "inoculare", "gandire-grup", "faima-singura"],
+    related: [
+      "obedienta",
+      "ruta-periferica",
+      "inoculare",
+      "gandire-grup",
+      "faima-singura",
+      "insigne-sigilii",
+    ],
   },
   {
     id: "scarcitate",
@@ -189,7 +203,7 @@ export const part4: Entry[] = [
     limits:
       "Graba vinde ceva în plus, dar aduce și retururi: numără câștigul după ele. Online, oferta cu termen nu a bătut constant aceeași ofertă fără termen (Hmurovic și colegii, Journal of Marketing Research, 2023; am citit rezumatul). Cele mai multe studii măsoară ce spun oamenii că ar cumpăra. Unele lucruri chiar sunt rare: nu orice termen e o păcăleală.",
     tags: ["scarcitate", "scaritate", "reactanta", "urgenta", "cialdini", "pierdere", "worchel"],
-    related: ["aversiune-pierdere", "wanting-liking", "inoculare", "termen-limita"],
+    related: ["aversiune-pierdere", "wanting-liking", "inoculare", "termen-limita", "pus-deoparte"],
   },
   {
     id: "consistenta",
@@ -250,7 +264,13 @@ export const part4: Entry[] = [
       "brock",
       "vanlaer",
     ],
-    related: ["sine-narativ", "disponibilitate", "inoculare"],
+    related: [
+      "sine-narativ",
+      "disponibilitate",
+      "inoculare",
+      "urechea-si-argumentul",
+      "canvass-adanc",
+    ],
     protocols: [
       {
         cite: "Green & Brock, JPSP, 2000",

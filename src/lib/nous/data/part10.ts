@@ -77,7 +77,7 @@ export const part10: Entry[] = [
     limits:
       "Nu orice cafea cumpără un vot. Oamenii care văd tehnica o resping. În unele culturi refuzul unui dar e politicos.",
     tags: ["reciprocitate", "cialdini", "dar", "datorie", "regan"],
-    related: ["norme-dovada", "consistenta", "autoritate"],
+    related: ["norme-dovada", "consistenta", "autoritate", "apel-de-multumire"],
   },
   {
     id: "simpatie",
@@ -101,7 +101,14 @@ export const part10: Entry[] = [
     limits:
       "Studiile sunt pe favoruri mici. La o decizie cu miză mare, gândită pe îndelete, plăcerea contează probabil mai puțin. Nu muta legea la poze și clipuri de vânzare: acolo fața omului a strâns aprecieri, iar produsul ținut în mână a adus mai multă dorință de cumpărare.",
     tags: ["simpatie", "cialdini", "placere", "asemanare", "compliment", "liking"],
-    related: ["identitate-sociala", "autoritate", "ruta-periferica", "produs-in-mana"],
+    related: [
+      "identitate-sociala",
+      "autoritate",
+      "ruta-periferica",
+      "produs-in-mana",
+      "urechea-si-argumentul",
+      "capete-calde",
+    ],
     protocols: [
       {
         cite: "Burger, Soroka, Gonzago, Murphy & Somervell, PSPB, 2001, studiul 1",
@@ -264,7 +271,7 @@ export const part10: Entry[] = [
     limits:
       "8,7 puncte e efectul la cei găsiți acasă, într-un oraș, un an, un mesaj nepartizan. Pe toți cei vizați, urcarea a fost 2,43 puncte. Nu e o lege de 8,7%.",
     tags: ["gerber", "green", "vot", "votul", "usa", "canvassing", "afis"],
-    related: ["norme-dovada", "reciprocitate", "frictiune"],
+    related: ["norme-dovada", "reciprocitate", "frictiune", "cerere-de-aproape", "canvass-adanc"],
   },
   {
     id: "canvass-adanc",

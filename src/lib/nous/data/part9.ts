@@ -44,7 +44,13 @@ export const part9: Entry[] = [
     limits:
       "36% nu înseamnă că 64% din psihologie e fals. Înseamnă că pragul de semnificație, singur, nu călătorește. Unele eșecuri sunt de protocol, nu de idee.",
     tags: ["replicare", "nosek", "osc", "reproducere", "criza", "science"],
-    related: ["protocol-ego", "protocol-priming", "protocol-mituri"],
+    related: [
+      "protocol-ego",
+      "protocol-priming",
+      "protocol-mituri",
+      "castigatori-intamplatori",
+      "blestemul-castigatorului",
+    ],
     protocols: [
       {
         cite: "Open Science Collaboration, Science, 2015",
@@ -412,7 +418,13 @@ export const part9: Entry[] = [
     limits:
       "Media zero nu înseamnă că niciun raft nu obosește. Strică mai des când alegerea e grea, opțiunile sunt complicate, omul nu știe ce vrea sau vrea să termine repede. Testul Alibaba e pe oameni care întrebaseră deja de un produs, nu pe oricine.",
     tags: ["scheibehenne", "alegere", "paradox", "optiuni", "meta", "2010", "iyengar"],
-    related: ["arhitectura-alegerii", "meniu-algoritmic", "protocol-replicare"],
+    related: [
+      "arhitectura-alegerii",
+      "meniu-algoritmic",
+      "protocol-replicare",
+      "momeala-pe-raft",
+      "pachetul-mediu",
+    ],
     protocols: [
       {
         cite: "Scheibehenne, Greifeneder & Todd, JCR, 2010",
@@ -784,7 +796,7 @@ export const part9: Entry[] = [
     limits:
       "Meta-analiza amestecă 60 de condiții. Pe durere, rezultatul nu e stabil. Un efect pe raportul pacientului poate fi și o schimbare de răspuns, nu o schimbare a bolii.",
     tags: ["placebo", "hrobjartsson", "gotzsche", "cochrane", "durere", "2010"],
-    related: ["protocol-mituri", "interoceptie", "reglare-emotie"],
+    related: ["protocol-mituri", "interoceptie", "reglare-emotie", "scump-si-bun"],
     protocols: [
       {
         cite: "Hróbjartsson & Gøtzsche, Cochrane, 2010, rezultate binare",

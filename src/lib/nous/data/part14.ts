@@ -255,7 +255,13 @@ export const part14: Entry[] = [
     limits:
       "Cadrul nu e un vaccin. Oamenii pot vedea tactica și tot să spună da, din datorie, frică sau identitate. A ști nu e a putea ieși. Cifrele sunt pe eticheta de reclamă, nu pe orice tehnică, și spun cât de mult cred oamenii reclama, nu câți o văd.",
     tags: ["friestad", "wright", "tactic", "recunoastere", "agent", "tinta"],
-    related: ["reactanta", "inoculare", "ruta-periferica"],
+    related: [
+      "reactanta",
+      "inoculare",
+      "ruta-periferica",
+      "mentiunea-sponsorizat",
+      "personalizare-vizibila",
+    ],
     protocols: [
       {
         cite: "Friestad & Wright, J. Consumer Research, 1994",

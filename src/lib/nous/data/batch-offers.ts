@@ -472,6 +472,7 @@ export const batchOffers: Entry[] = [
     related: [
       "reamintire-grabita",
       "cod-nefolosit",
+      "reamintirile",
       "retur-usor",
       "pret-taiat",
       "cel-mult-cateva-reduceri",

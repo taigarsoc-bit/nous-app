@@ -82,7 +82,14 @@ export const part2: Entry[] = [
       "Nu forța un da printr-o ramă de pierdere pe care întrebarea echivalentă nu l-ar primi.",
     limits: "Cine vede ambele rame deodată e mai puțin captiv. Nu e o sentință asupra prostiei.",
     tags: ["incadrare", "framing", "prospect", "limbaj"],
-    related: ["prospect", "sisteme-duale", "arhitectura-alegerii"],
+    related: [
+      "prospect",
+      "sisteme-duale",
+      "arhitectura-alegerii",
+      "aversiune-pierdere",
+      "lei-pe-zi",
+      "reducere-in-lei",
+    ],
   },
   {
     id: "aversiune-pierdere",
@@ -163,7 +170,14 @@ export const part2: Entry[] = [
     limits:
       "Cifrele mari vin din întrebări de cultură generală, nu din cumpărături. La bani, efectul e mai mic și diferă mult de la un studiu la altul. O singură încercare pe tine nu dovedește efectul: el se vede între grupuri.",
     tags: ["ancorare", "anchoring", "estimare", "negociere", "tversky"],
-    related: ["sisteme-duale", "disponibilitate", "arhitectura-alegerii", "pret-taiat"],
+    related: [
+      "sisteme-duale",
+      "disponibilitate",
+      "arhitectura-alegerii",
+      "pret-taiat",
+      "cifra-indrazneata",
+      "suta-rotunda",
+    ],
     protocols: [
       {
         cite: "Tversky & Kahneman, Science, 1974",
@@ -211,7 +225,7 @@ export const part2: Entry[] = [
     limits:
       "Perseverența e uneori corectă. Biasul începe când standardul se schimbă după direcție.",
     tags: ["confirmare", "wason", "ipoteza", "polarizare", "lord"],
-    related: ["ratiune-identitara", "predictie", "gandire-grup"],
+    related: ["ratiune-identitara", "predictie", "gandire-grup", "castigatori-intamplatori"],
     protocols: [
       {
         cite: "Lord, Ross & Lepper, JPSP, 1979",
@@ -321,7 +335,7 @@ export const part2: Entry[] = [
     limits:
       "Furia la o nedreptate reală e informație. A o dizolva prea devreme poate fi complicitate.",
     tags: ["emotie", "gross", "reevaluare", "suprimare", "reglare"],
-    related: ["interoceptie", "salienta", "control-executiv"],
+    related: ["interoceptie", "salienta", "control-executiv", "plangere-ascultata"],
     protocols: [
       {
         cite: "Gross, JPSP, 1998",
@@ -416,7 +430,7 @@ export const part2: Entry[] = [
     refuse: "Nu pune dacă-atunci pe voința altuia. Devine o lesă elegantă.",
     limits: "Nu înlocuiește resursele. Un plan perfect pe patru ore de somn rămâne o glumă.",
     tags: ["implementare", "gollwitzer", "plan", "scop", "obicei"],
-    related: ["obicei", "control-executiv", "angajament-prealabil"],
+    related: ["obicei", "control-executiv", "angajament-prealabil", "reamintirile"],
     protocols: [
       {
         cite: "Gollwitzer & Sheeran, Adv. Exp. Soc. Psychol., 2006",

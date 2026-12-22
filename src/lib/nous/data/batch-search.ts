@@ -124,7 +124,14 @@ export const batchSearch: Entry[] = [
     limits:
       "Sunt știri și articole gratuite, în engleză, nu reclame la produse. Cei care scriu de meserie au avut de ghicit doar șase perechi, iar studenții au fost întrebați ce titlu îi atrage, nu care a câștigat. Programele se schimbă repede, deci cifrele lor pot fi altele la anul. N-am găsit un test de felul ăsta pe titluri Google sau în română.",
     tags: ["headline", "upworthy", "shulman", "markowitz", "gligoric", "yoganarasimhan"],
-    related: ["titluri-vagi", "ecoul-interogarii", "fluenta-adevar", "vizualizari-nu-vanzari"],
+    related: [
+      "titlu-simplu",
+      "titluri-vagi",
+      "experimente-nereusite",
+      "ecoul-interogarii",
+      "vizualizari-nu-vanzari",
+      "fluenta-adevar",
+    ],
     protocols: [
       {
         cite: "Shulman, Markowitz & Rogers, Science Advances, 2024",
@@ -173,7 +180,13 @@ export const batchSearch: Entry[] = [
     limits:
       "Dovada e subțire. Studiul lui Haans și cele două ale echipei germane le-am citit doar în rezumat: nu știm ce produse erau, câte reclame și cât de mare e diferența. N-am găsit pe nimeni care să le fi repetat, iar autorii primului îl numesc ei înșiși o primă explorare. La reclamele TV, un îndemn clar a mers cu mai multe vizite și vânzări, deci îndemnul nu e de aruncat; vezi „Când ceri un pas clar, unii îl fac pe loc”.",
     tags: ["ctr", "conversie", "adwords", "haans", "raassens", "schlangenotto", "kundisch", "rutz"],
-    related: ["cere-pasul", "ecoul-interogarii", "mai-multe-dovezi", "vizualizari-nu-vanzari"],
+    related: [
+      "cere-pasul",
+      "ecoul-interogarii",
+      "mai-multe-dovezi",
+      "vizualizari-nu-vanzari",
+      "clicuri-amagitoare",
+    ],
     protocols: [
       {
         cite: "Haans, Raassens & van Hout, Marketing Letters, 2013",
@@ -481,7 +494,13 @@ export const batchSearch: Entry[] = [
     limits:
       "Din sinteze am citit doar rezumatele, iar mărimea efectului nu e în ele. Testul de pe Facebook a ținut cinci zile, cu două mărci, nu spune câte afișări au fost, iar platforma alege singură cui arată reclama. Sinteza cea mare spune chiar că personalizarea foarte puternică merge cel mai bine, deci testul acela poate fi excepția. Studiile despre control și despre reclama care sare în ochi sunt de acum peste zece ani. Unde se termină „potrivit” și începe „prea mult” n-am găsit măsurat.",
     tags: ["personalizare", "targeting", "eisend", "yeo", "aguirre", "goldfarb", "privacy"],
-    related: ["retargeting-dinamic", "auto-referinta", "cunoastere-persuasiunii", "reactanta"],
+    related: [
+      "retargeting-dinamic",
+      "auto-referinta",
+      "cunoastere-persuasiunii",
+      "reactanta",
+      "prenume-lipit",
+    ],
     protocols: [
       {
         cite: "Eisend, Niewiadomska & van Noort, Journal of Marketing, 2026",

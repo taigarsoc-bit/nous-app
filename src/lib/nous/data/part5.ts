@@ -224,7 +224,14 @@ export const part5: Entry[] = [
     limits:
       "Oamenii au și vieți în care nu pot răspunde. Ambiguitatea doare fără să fie strategie. Nu diagnostica o relație dintr-un badge.",
     tags: ["incertitudine", "vazut", "mesaj", "trauma", "atasament", "siguranta", "intermitent"],
-    related: ["recompensa-variabila", "atasament", "intermitenta-sociala", "verificare-siguranta"],
+    related: [
+      "recompensa-variabila",
+      "atasament",
+      "intermitenta-sociala",
+      "verificare-siguranta",
+      "viteza-raspunsului",
+      "prescurtari",
+    ],
     protocols: [
       {
         cite: "Hoyle, Das, Kapadia, Lee & Vaniea, CHI, 2017",
