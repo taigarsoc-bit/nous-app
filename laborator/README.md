@@ -38,12 +38,12 @@ Dacă omul scrie că e în pericol, primește întâi numerele la care răspunde
    întâmplă în capul lui când vede asta?”, cu un text sau cu o poză, răspunsul merge pe clipe, în ordine: unde se duce ochiul,
    ce înțelege, ce simte, de ce rămâne sau pleacă, ce schimbi; lângă numărul fiecărei legi scrie și cât e de sigură.
 6. **Un text cerut** („scrie-mi…”, „dă-mi trei titluri”, „fă-l mai tare: …”, „începutul e slab”) face patru cereri. Cea care
-   alege legile spune și ce e de scris; apoi vin trei variante care pornesc din locuri diferite, o alegere oarbă și varianta
-   finală, făcută din cea aleasă. Codul e în `acasa/scris.js`, iar loviturile și întrebarea pusă celui care alege sunt cele din
-   `comun/arsenal.js`, aceleași pentru toată pagina.
+   alege legile spune și ce e de scris; apoi vin trei variante care pornesc din locuri diferite (la un text, una e mereu cea
+   simplă, cu vorbele omului), o alegere oarbă și varianta finală, făcută din cea aleasă. Codul e în `acasa/scris.js`, iar
+   loviturile și întrebarea pusă celui care alege sunt cele din `comun/arsenal.js`, aceleași pentru toată pagina.
    - Varianta care aduce cifre, clienți sau promisiuni pe care omul nu le-a scris iese înainte de alegere.
    - Cine alege e un om închipuit de model, nu unul adevărat, iar pagina o spune. Nu știe care text e al cui. Al omului intră
-     și el la ales, dacă l-a pus în mesaj și îl vrea doar mai tare; dacă îl câștigă, rămâne el, cu ce era de reparat. Unul pe
+     și el la ales, dacă l-a pus în mesaj și îl vrea doar mai tare; dacă el câștigă, rămâne, cu ce era de reparat. Unul pe
      care îl vrea altfel („mai scurt”, „mai cald”) nu intră: ar putea câștiga exact ce nu mai vrea.
    - Omul primește textul gata de copiat și un rând despre ce face el cu cine îl citește. La o apăsare: ce se întâmplă în capul
      lui, cu legile, și celelalte idei. La „trei titluri” primește trei, cele mai tari întâi; cel mult zece deodată. Dintr-un
