@@ -119,6 +119,7 @@ const READERS = [
   "filme/text.js",
   "filme/pasi.js",
   "reclame/text.js",
+  "reclame/cifre.js",
 ];
 export const fromPage = (names, files = READERS) =>
   new Function(`${files.map(piece).join("\n")}\nreturn {${names.join(",")}};`)();
