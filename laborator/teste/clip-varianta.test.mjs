@@ -158,6 +158,8 @@ describe("întrebarea pentru cele trei variante", () => {
     assert.doesNotMatch(say("educativ"), /concluzia|poanta stă|E o știre/);
     // Un exemplu întreg, potrivit felului: la o poveste, unul fără nimic de vândut.
     assert.match(say("poveste"), /CUM SUNĂ[^\n]*\n„Tata n-a zis/);
+    for (const kind of ["poveste", "opinie"])
+      assert.match(say(kind), /nu adaugi nimic din capul tău/);
     // O poveste nu pornește dintr-o întrebare de ghicit; o părere pornește și din gândul celui care crede altfel.
     assert.match(
       say("poveste"),
@@ -339,6 +341,7 @@ describe("omul alege orb, apoi se face varianta de filmat", () => {
     assert.ok(said.includes(`SE AUDE: ${SCENE}`));
     assert.match(said, /a câștigat cea aleasă \(clar\); l-a oprit: mâna pe priză/);
     assert.match(said, /Începi cu ce l-a oprit[^\n]*mergi în ordinea celei alese/);
+    assert.match(said, /nu trece doar în imagine[^]*îl citești cap-coadă/);
     assert.match(said, /locul moale al câștigătoarei: finalul/);
     assert.match(said, /Rândul cel mai tare al autorului rămâne[^\n]*„Priza caldă nu e normală\.”/);
     assert.match(said, /scenă la prezent spune și ea despre ce e/);

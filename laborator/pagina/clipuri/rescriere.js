@@ -82,9 +82,9 @@ const CLIP_KIND = {
   stire:
     "E o știre: ce s-a schimbat, unde și până când se aud în primele trei propoziții, apoi ce face omul. De unde știi spui o dată.",
   poveste:
-    "E o poveste trăită: omul trage singur concluzia. Prima propoziție e deja în ea: nu un sfat, nu o întrebare de ghicit („câte crezi că…?”). Ce surprinde vine la locul lui, nu din prima. Se termină cu o clipă, cu un lucru sau cu o vorbă din ea, nu cu o morală, cu un sfat sau cu „încearcă și tu”, chiar dacă autorul are așa ceva. Doar dacă autorul vinde ceva, ultimul rând e locul unde e găsit.",
+    "E o poveste trăită: omul trage singur concluzia. Prima propoziție e deja în ea: nu un sfat, nu o întrebare de ghicit („câte crezi că…?”). Ce surprinde vine la locul lui, nu din prima. Ce a văzut, a făcut și a simțit cineva în ea rămâne cum scrie la autor: nu adaugi nimic din capul tău și nu explici de ce a făcut cineva un gest. Se termină cu o clipă, cu un lucru sau cu o vorbă din ea, nu cu o morală, cu un sfat sau cu „încearcă și tu”, chiar dacă autorul are așa ceva. Doar dacă autorul vinde ceva, ultimul rând e locul unde e găsit.",
   opinie:
-    "E o părere: omul o primește dacă o vede trăită, nu dacă i se spune ce să creadă. Fără întrebare de ghicit la început. Se termină cu o clipă, cu un lucru sau cu o vorbă care o spune singură, nu cu o morală, cu „încercați și voi” sau cu „voi ce credeți?”, chiar dacă autorul are așa ceva. Doar dacă autorul vinde ceva, ultimul rând e locul unde e găsit.",
+    "E o părere: omul o primește dacă o vede trăită, nu dacă i se spune ce să creadă. Fără întrebare de ghicit la început. Ce a pățit și ce a simțit autorul rămâne cum scrie la el: nu adaugi nimic din capul tău. Se termină cu o clipă, cu un lucru sau cu o vorbă care o spune singură, nu cu o morală, cu „încercați și voi” sau cu „voi ce credeți?”, chiar dacă autorul are așa ceva. Doar dacă autorul vinde ceva, ultimul rând e locul unde e găsit.",
 };
 /* De unde pornesc cele trei. La o poveste, o întrebare de ghicit pusă la început a sunat a momeală: spusă cu vorbe, a pierdut
    de patru ori din șase în fața celei care intra direct în întâmplare. */
@@ -116,7 +116,7 @@ const clipCraft = (ctx) => {
 - Prima propoziție are cel mult 15 cuvinte și din ea un străin pricepe despre ce e. La clip poate fi despre el, despre ce ai pățit tu sau despre lucrul din mână, fiindcă se și vede. O scenă la prezent spune și ea despre ce e: „apeși frâna și pedala se duce în podea” e despre frâne. Nu pune în locul ei un rezumat. Până la a treia propoziție, lucrul are și nume: „lichidul de frână”, nu „lichidul ăsta”. Cine aude o singură dată nu stă să ghicească.${kw ? `\n- „${kw}” e ce scrie omul în căutare: îl spui o dată, în primele 15 cuvinte, dacă acolo cade firesc. Dacă sună pus cu forța, îl lași pentru scrisul de pe ecran.` : ""}
 - Dacă îl ține pe loc un gând („mai merge o iarnă”), i-l spui tu, cu vorbele lui, apoi i-l întorci.
 - Explicația merge din pas în pas până la ce pățește el: ce se strică, de ce, ce urmează. Dacă autorul s-a oprit la jumătate, o duci tu până la capăt, cu ce știe oricine din meserie; pagina îi arată ce ai pus în plus, ca să confirme. Un singur „poate” în tot clipul, unde chiar e nevoie.
-- Proba se vede: un obiect, un gest, două lucruri puse alături, din ce are autorul la îndemână, filmate cu telefonul. Cât o arăți, vorbele arată cu degetul („Uite.”, „Aici.”, „Ascultă.”), nu descriu.
+- Proba se vede și se aude: un obiect, un gest, două lucruri puse alături, din ce are autorul la îndemână, filmate cu telefonul. Vorbele îi spun numele și arată cu degetul („Uite becul ăsta, e negru pe dinăuntru.”), nu descriu; o pricepe și cine ascultă fără să se uite. Una pe care autorul o are deja rămâne în vorbe, nu doar în imagine.
 - Dacă autorul înșiră mai multe sfaturi, unul singur, cel mai puternic, se spune până la capăt, cu motivul lui. Celelalte stau scrise pe ecran: dintr-o listă auzită pe fugă nu rămâne nimic. Ce are de făcut are un singur „când”: „după duș”, nu „după duș și după masă, de două ori pe zi”.
 - Dacă autorul spune ce face, cu cât și când, un străin află toate astea din clip, întregi. Unde e găsit stă la sfârșit, cu vorbele lui. Ultimul rând e cel care îi rămâne în cap. Se leagă de cum a început clipul, dar nu-l repetă, și sună ca între prieteni, nu ca un slogan; niciodată o morală.
 - Limba, numele, cifrele și expresiile rămân ale autorului. Vorbele lui pe care le-ar ține minte un străin rămân și ele, cuvânt cu cuvânt: o imagine („geamul plânge”), o contrazicere în față („nu e iarna”), o glumă. Le muți, nu le îndulcești.${own ? `\n- ${own}` : ""}`;
@@ -249,13 +249,14 @@ ${clipPicked(ctx, R)}
 ${R.omul ? `CE A ZIS CEL CARE A ALES:\n${clipSafe(clipSaid(R.omul))}\n` : ""}${clipProofs(R)}
 CUM LUCREZI
 - Începi cu ce l-a oprit, cuvânt cu cuvânt: dacă e din cea aleasă, primele ei rânduri rămân primele; dacă e dintr-o altă variantă, cu acela începi. De acolo mergi în ordinea celei alese, unde fiecare rând îl cheamă pe următorul. Rămâne cuvânt cu cuvânt și ce l-a făcut să vrea.
-- Niciun rând bun nu se pierde: dacă scoți unul din cea aleasă, în locul lui vine ceva mai tare. Mai scurt nu înseamnă mai bun.${R.strong ? `\n- Rândul cel mai tare al autorului rămâne, măcar cu faptul din el: „${clipSafe(R.strong)}” Dacă omul nu-l crede, îi pui alături motivul; nu îl scoți.` : ""}
+- Niciun rând bun nu se pierde și nu trece doar în imagine sau scris pe ecran: mulți ascultă fără să se uite. Dacă schimbi începutul celei alese, ce era acolo își găsește alt loc, tot spus. Dacă scoți un rând, în locul lui vine ceva mai tare. Mai scurt nu înseamnă mai bun.${R.strong ? `\n- Rândul cel mai tare al autorului rămâne, măcar cu faptul din el: „${clipSafe(R.strong)}” Dacă omul nu-l crede, îi pui alături motivul; nu îl scoți.` : ""}
 - Ce merită furat intră doar dacă se leagă firesc, în locul unui rând mai slab, nu pe lângă el.
 - Locul moale îl ascuți: mai scurt, mai concret sau cu proba arătată. Cum ar spune el îți dă tonul, nu cuvintele.
 - Unde nu crede o vorbă fiindcă e prea tare, o schimbi cu un fapt de la autor pe care nu-l poate contrazice nimeni. O glumă rămâne glumă, chiar dacă el n-a prins-o.
 - Ultimul rând e cel care rămâne: nu-l stingi. Dacă cea aleasă se termină cu o poantă, cu o imagine sau cu locul unde e găsit autorul, așa se termină și a ta.
 - Ce ar fi vrut să afle și autorul n-a spus merge la "lipsesc", nu în text și nici între paranteze.
-- Dacă ce scrii iese mai lung, mai prudent sau mai ca o listă decât cea aleasă, o întorci pe cea aleasă, cuvânt cu cuvânt.
+- La urmă îl citești cap-coadă, ca unul care îl aude prima dată: nimeni nu e prezentat de două ori, timpul nu sare din prezent în trecut și înapoi, fiecare rând îl continuă pe cel dinainte.
+- Dacă ce scrii iese mai lung, mai prudent, mai cârpit sau mai ca o listă decât cea aleasă, o întorci pe cea aleasă, cuvânt cu cuvânt.
 
 ${LOVESTE}
 
@@ -641,9 +642,18 @@ async function stepRewrite(ctx, rest = false) {
 }
 
 /* ---------- pe ecran ---------- */
-/* vorbele cuiva, între ghilimele dacă nu le au deja; o descriere care le are înăuntru curge mai departe din frază */
-const clipQuote = (t) =>
-  /[„”"]/.test(t) ? (/^[„"]/.test(t) ? t : lowFirst(t)) : `„${t.replace(/[.\s]+$/, "")}”.`;
+/* Vorbele cuiva, între ghilimele dacă nu le au deja; o descriere care le are înăuntru curge mai departe din frază. Ce mai zice
+   omul după ele („Exact așa fac și eu.”) nu mai e despre ce l-a oprit. */
+function clipQuote(t) {
+  if (!/[„”"]/.test(t)) return `„${t.replace(/[.\s]+$/, "")}”.`;
+  const s = /^[„"]/.test(t) ? t : lowFirst(t);
+  let open = 0;
+  for (const m of s.matchAll(/„|”[.!?]?(\s+\p{Lu})?/gu)) {
+    open += m[0][0] === "„" ? 1 : -1;
+    if (!open && m[1]) return s.slice(0, m.index + m[0].length - m[1].length);
+  }
+  return s;
+}
 /* cum s-a ales: omul e jucat de un AI și pagina o spune o dată, scurt; kept = ce a rămas din textul autorului, când câștigă el */
 function clipChose(R, kept) {
   const o = R.omul;
