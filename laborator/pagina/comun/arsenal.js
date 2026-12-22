@@ -33,6 +33,7 @@ const LOVESTE = `CUM LOVEȘTI (asta contează cel mai mult; restul regulilor doa
 - Rândul, imaginea sau gluma cea mai tare din varianta autorului rămâne sau e bătută de ceva și mai tare. Mai scurt nu înseamnă mai bun: nu tai ce îl face să vrea și nici ce explică prețul.
 - O singură idee, care încape într-o propoziție pe care omul ar spune-o altcuiva.
 - Prima propoziție e o scenă, un fapt sau o întrebare din viața lui, la prezent, fără „poate”, „cam” sau „uneori”. Nuanța adevărată vine în a doua.
+- Prima propoziție e despre el (grupul lui, săptămâna lui, drumul lui), nu despre alții și nici despre lucru; a doua spune ce e.
 - Lovitura nu e ghicitoare: din primele două rânduri se știe ce e și de la cine. Numele lucrului stă în aceeași frază cu scena sau imediat după ea; un mesaj începe cu salutul și cu cine scrie; un titlu are în el cuvântul pe care l-ar căuta cineva. Ce trebuie citit de două ori se spune altfel.
 - Explicația merge până la „și ce dacă?”: ce i se întâmplă lui.
 - Ideea e despre ce câștigă, simte sau scapă el, nu despre ce are de făcut pentru lucru. Un minus sau o condiție se spune o singură dată, la mijloc, lipită de binele care vine din ea.

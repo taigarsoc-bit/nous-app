@@ -119,8 +119,8 @@ pierduse fiindcă înmuiase începutul, tăiase motivul sau se apărase.
 2. **Arsenalul:** `npm run arsenal`, întreg. Pentru fiecare moment din capul omului (îl oprește, pricepe, vrea, crede, face pasul,
    îi rămâne în cap), loviturile cu exemplul „moale → tare” și legea din spate. Exemplele arată forța, nu sunt de copiat.
 3. **Trei variante care se bat**, fiecare cu altă idee, din alt loc al minții: o scenă la prezent din viața lui, o întrebare la care
-   nu știe să răspundă, munca din spate măsurată cu viața lui, o probă pe care o vede cu ochii lui. Din primele două rânduri se știe
-   ce e și de la cine. Motivul stă înaintea prețului. Ce-i trebuie ca să facă pasul (ziua, locul, adresa, prețul întreg) rămâne.
+   nu știe să răspundă, munca din spate măsurată cu viața lui, o probă pe care o vede cu ochii lui. Prima frază e
+   despre el, nu despre alții; până la sfârșitul celui de-al doilea rând se știe ce e și de la cine. Motivul stă înaintea prețului. Ce-i trebuie ca să facă pasul (ziua, locul, adresa, prețul întreg) rămâne.
 4. **Omul alege orb.** Pornește un agent nou, cu instrucțiunile din [unelte/skill-nous/agents/omul.md](../unelte/skill-nous/agents/omul.md),
    și dă-i varianta primită și cele trei, amestecate, cu litere, fără să spui care e care. Cine le-a scris nu mai vede limpede.
 5. **Varianta finală:** pornești de la câștigătoare, fără să-i atingi începutul, îi adaugi ce merită furat de la celelalte și ascuți
