@@ -1020,7 +1020,7 @@ const R_META = {
     by: "numarat",
     ev: "practică",
     legi: ["cifra-indrazneata", "scump-si-bun"],
-    src: "Maaravi, Ganzach și Pazy, Journal of Personality and Social Psychology, 2011 (508 oameni, patru experimente de negociere): vorba „e un preț corect”, pusă lângă sumă, i-a făcut pe cumpărători să ofere mai puțin. Pe texte de vânzare n-am găsit un test.",
+    src: "Maaravi, Ganzach și Pazy, Journal of Personality and Social Psychology, 2011, al treilea experiment (92 de oameni, o negociere pentru un apartament): „e un preț corect”, scris lângă o cerere exagerată, i-a făcut pe cumpărători să ofere mai puțin; lângă o cerere obișnuită n-a schimbat nimic. Pe texte de vânzare n-am găsit un test.",
     fix: "Scrie suma și ce intră în ea: „149 de lei, cu husă și livrare”. Lauda o scoți.",
     why: "Oricine vinde spune că are preț bun. Suma și ce primești pentru ea se pot verifica.",
   },
@@ -1103,7 +1103,7 @@ const R_META = {
     by: "numarat",
     ev: "practică",
     legi: ["taie-randuri"],
-    src: "Rogers și Lasky-Fink, Boston Globe, 2020: același e-mail, trimis la 7.002 oameni, a adus 4,8% răspunsuri cu 49 de cuvinte și 2,7% cu 127. E povestit de autori, nu publicat într-o revistă de știință. Pragul de 120 de cuvinte e al nostru.",
+    src: "Rogers și Lasky-Fink, Boston Globe, 2020: un e-mail cu un chestionar, trimis la 7.002 oameni. Au intrat în el 4,8% dintre cei care l-au primit cu 49 de cuvinte și 2,7% dintre cei care l-au primit cu 127. E povestit de autori, nu publicat într-o revistă de știință. Pragul de 120 de cuvinte e al nostru.",
     fix: "Pune cererea în primul rând, cu termenul ei. Apoi taie tot ce nu-l ajută pe om să răspundă.",
     why: "Omul ocupat se uită o clipă. Dacă nu vede repede ce vrei, amână.",
   },
@@ -1128,7 +1128,7 @@ const R_META = {
     by: "numarat",
     ev: "practică",
     legi: ["eu-nu-noi", "viteza-raspunsului"],
-    src: "Packard, Moore și McFerran, Journal of Marketing Research, 2018 (1.277 de clienți adevărați): cine a citit un răspuns scris cu „eu” a fost mai mulțumit decât cine l-a citit cu „noi”. Despre termenul spus de la început n-am găsit un test.",
+    src: "Packard, Moore și McFerran, Journal of Marketing Research, 2018: 211 studenți, puși în locul clientului, au fost mai mulțumiți de răspunsul scris cu „eu” decât de același răspuns scris cu „noi”. La 1.277 de clienți adevărați, „eu” a mers împreună cu mai multe cumpărături, dar asta e o legătură, nu o dovadă. Despre termenul spus de la început n-am găsit un test.",
     fix: "Scrie la persoana întâi, cu o oră sau cu o zi: „Verific la depozit și vă scriu până la 15.” Dacă răspunde un program, spune că e automat și când vine un om.",
     why: "Omul care nu știe când revii întreabă din nou sau pleacă.",
   },
@@ -1175,7 +1175,7 @@ const R_META = {
     by: "numarat",
     ev: "practică",
     legi: ["titluri-vagi", "cernerea-clicurilor"],
-    src: "Aubin Le Quéré și Matias, Scientific Reports, 2025 (8.977 de teste pe un site de articole): titlurile prea vagi au strâns mai puține clicuri. Schlangenotto și Kundisch, ECIS, 2016 (citit rezumatul): la reclame din căutări, îndemnul n-a îmbunătățit neapărat reclama. Pragul, cel mult două titluri doar cu îndemn, e al nostru.",
+    src: "Aubin Le Quéré și Matias, Scientific Reports, 2025 (8.977 de teste pe un site de articole): cel mai bine au mers titlurile de la mijloc, nici prea vagi, nici cu tot răspunsul în ele. Schlangenotto și Kundisch, ECIS, 2016 (citit rezumatul): la reclame din căutări, îndemnul n-a îmbunătățit neapărat reclama. Pragul, cel mult două titluri doar cu îndemn, e al nostru.",
     fix: "În locul fiecăruia pune un fapt: mărimea, prețul, ziua în care ajunge. Un singur îndemn ajunge.",
     why: "Google arată cel mult trei titluri odată. Unul care merge la orice ocupă locul unuia care spune ce vinzi.",
   },
@@ -1263,7 +1263,7 @@ const lei = (v) =>
 const R_PRAISE =
   "premium|superior(?:a|i)?|exceptional(?:a|i|e)?|excelent(?:a|i|e)?|incredibil(?:a|i|e)?|uimitor(?:oare|i)?|minunat(?:a|i|e)?|magic(?:a|i|e)?|superb(?:a|i|e)?|senzational(?:a|i|e)?|revolutionar(?:a|i|e)?|fabulos(?:oasa|i)?|spectaculos(?:oasa|i)?|de vis|de top|de lux|de neratat|de exceptie|inegalabil(?:a|i|e)?|extraordinar(?:a|i|e)?|fantastic(?:a|i|e)?|perfect(?:a|i|e)?|ideal(?:a|i|e)?|de inalta calitate|de cea mai buna calitate|calitate superioara|must have|imbatabil(?:a|i|e)?|de neegalat|fara (?:egal|rival|concurenta)|ireprosabil(?:a|i|e)?|wow";
 const R_PROOF =
-  "cel mai (?!des |mult |putin |tarziu |devreme |scurt timp|mic pret (?:din|al) ultim)[a-z]+|cea mai [a-z]+|cei mai [a-z]+|cele mai [a-z]+|nr\\.? ?1|numarul 1|numarul unu|lider(?:ul|ii)?|singurul din|unicul|garantat(?:a|e)?|100 ?%|testat(?:a|e)? (?:clinic|dermatologic|in laborator)|dovedit(?:a|e)?|recomandat(?:a|e)? de (?:medici|specialisti|experti|doctori)|certificat(?:a|e)?|ecologic(?:a|e)?|sustenabil(?:a|e)?|prietenos cu mediul|biodegradabil(?:a|e)?|natural(?:a|e)? 100";
+  "cel mai (?!des |mult |putin |tarziu |devreme |scurt timp|mic pret (?:[a-z0-9]+ ){0,4}(?:ultim|30 (?:de )?zile|anterior|precedent))[a-z]+|cea mai [a-z]+|cei mai [a-z]+|cele mai [a-z]+|nr\\.? ?1|numarul 1|numarul unu|lider(?:ul|ii)?|singurul din|unicul|garantat(?:a|e)?|100 ?%|testat(?:a|e)? (?:clinic|dermatologic|in laborator)|dovedit(?:a|e)?|recomandat(?:a|e)? de (?:medici|specialisti|experti|doctori)|certificat(?:a|e)?|ecologic(?:a|e)?|sustenabil(?:a|e)?|prietenos cu mediul|biodegradabil(?:a|e)?|natural(?:a|e)? 100";
 /* bolile și necazurile trupului; după ele se recunoaște o promisiune de sănătate: „reduce tensiunea”, nu „reduce zgomotul” */
 const R_ILL =
   "boli|boala|durer|infect|racel|raceal|gripa|gripe|gripei|viroz|alergi|acnee|eczem|psoriaz|diabet|glicemi|colesterol|triglicerid|cancer|tumor|reumat|artr|migren|insomn|anxiet|depres|hipertens|gastrit|reflux|balonar|hemoroiz|varic|ciuperc|micoz|constipat|colit|colic|prostat|menopauz|tuse|sinuzit|astm|inflamat|crampe|febr|infarct|osteopor|anemi|leucemi|autis|hiv|sida|scleroz|alzheimer|parkinson|epileps|hepatit|ciroz";

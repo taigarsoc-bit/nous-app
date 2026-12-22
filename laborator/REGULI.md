@@ -1016,7 +1016,7 @@ legislatie.just.ro sau întreabă un avocat.
 - **Dovada:** practică
 - **De ce contează:** Oricine vinde spune că are preț bun. Suma și ce primești pentru ea se pot verifica.
 - **Cum repari:** Scrie suma și ce intră în ea: „149 de lei, cu husă și livrare”. Lauda o scoți.
-- **De unde:** Maaravi, Ganzach și Pazy, Journal of Personality and Social Psychology, 2011 (508 oameni, patru experimente de negociere): vorba „e un preț corect”, pusă lângă sumă, i-a făcut pe cumpărători să ofere mai puțin. Pe texte de vânzare n-am găsit un test.
+- **De unde:** Maaravi, Ganzach și Pazy, Journal of Personality and Social Psychology, 2011, al treilea experiment (92 de oameni, o negociere pentru un apartament): „e un preț corect”, scris lângă o cerere exagerată, i-a făcut pe cumpărători să ofere mai puțin; lângă o cerere obișnuită n-a schimbat nimic. Pe texte de vânzare n-am găsit un test.
 - **Din atlas:** `lege:cifra-indrazneata`, `lege:scump-si-bun`
 
 ### r63. Procentul spune din câți oameni vine
@@ -1086,7 +1086,7 @@ legislatie.just.ro sau întreabă un avocat.
 - **Dovada:** practică
 - **De ce contează:** Omul ocupat se uită o clipă. Dacă nu vede repede ce vrei, amână.
 - **Cum repari:** Pune cererea în primul rând, cu termenul ei. Apoi taie tot ce nu-l ajută pe om să răspundă.
-- **De unde:** Rogers și Lasky-Fink, Boston Globe, 2020: același e-mail, trimis la 7.002 oameni, a adus 4,8% răspunsuri cu 49 de cuvinte și 2,7% cu 127. E povestit de autori, nu publicat într-o revistă de știință. Pragul de 120 de cuvinte e al nostru.
+- **De unde:** Rogers și Lasky-Fink, Boston Globe, 2020: un e-mail cu un chestionar, trimis la 7.002 oameni. Au intrat în el 4,8% dintre cei care l-au primit cu 49 de cuvinte și 2,7% dintre cei care l-au primit cu 127. E povestit de autori, nu publicat într-o revistă de știință. Pragul de 120 de cuvinte e al nostru.
 - **Din atlas:** `lege:taie-randuri`
 
 ### r70. La telefon spui din prima cine ești și că vinzi ceva
@@ -1107,7 +1107,7 @@ legislatie.just.ro sau întreabă un avocat.
 - **Dovada:** practică
 - **De ce contează:** Omul care nu știe când revii întreabă din nou sau pleacă.
 - **Cum repari:** Scrie la persoana întâi, cu o oră sau cu o zi: „Verific la depozit și vă scriu până la 15.” Dacă răspunde un program, spune că e automat și când vine un om.
-- **De unde:** Packard, Moore și McFerran, Journal of Marketing Research, 2018 (1.277 de clienți adevărați): cine a citit un răspuns scris cu „eu” a fost mai mulțumit decât cine l-a citit cu „noi”. Despre termenul spus de la început n-am găsit un test.
+- **De unde:** Packard, Moore și McFerran, Journal of Marketing Research, 2018: 211 studenți, puși în locul clientului, au fost mai mulțumiți de răspunsul scris cu „eu” decât de același răspuns scris cu „noi”. La 1.277 de clienți adevărați, „eu” a mers împreună cu mai multe cumpărături, dar asta e o legătură, nu o dovadă. Despre termenul spus de la început n-am găsit un test.
 - **Din atlas:** `lege:eu-nu-noi`, `lege:viteza-raspunsului`
 
 ### r72. Cuvinte pe înțelesul oricui
@@ -1150,5 +1150,5 @@ legislatie.just.ro sau întreabă un avocat.
 - **Dovada:** practică
 - **De ce contează:** Google arată cel mult trei titluri odată. Unul care merge la orice ocupă locul unuia care spune ce vinzi.
 - **Cum repari:** În locul fiecăruia pune un fapt: mărimea, prețul, ziua în care ajunge. Un singur îndemn ajunge.
-- **De unde:** Aubin Le Quéré și Matias, Scientific Reports, 2025 (8.977 de teste pe un site de articole): titlurile prea vagi au strâns mai puține clicuri. Schlangenotto și Kundisch, ECIS, 2016 (citit rezumatul): la reclame din căutări, îndemnul n-a îmbunătățit neapărat reclama. Pragul, cel mult două titluri doar cu îndemn, e al nostru.
+- **De unde:** Aubin Le Quéré și Matias, Scientific Reports, 2025 (8.977 de teste pe un site de articole): cel mai bine au mers titlurile de la mijloc, nici prea vagi, nici cu tot răspunsul în ele. Schlangenotto și Kundisch, ECIS, 2016 (citit rezumatul): la reclame din căutări, îndemnul n-a îmbunătățit neapărat reclama. Pragul, cel mult două titluri doar cu îndemn, e al nostru.
 - **Din atlas:** `lege:titluri-vagi`, `lege:cernerea-clicurilor`
