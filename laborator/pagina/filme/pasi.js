@@ -1183,7 +1183,7 @@ FILMUL: ${filmLine(ctx)}.${M?.q?.t ? ` Întrebarea mare: ${M.q.t}${M.a?.t ? ` R�
 ${M ? `CAPITOLELE: ${M.ch.map((q, i) => `${i + 1}. ${chName(ctx.doc, i)}${q?.about ? ": " + q.about : ""}`).join(" | ")}\n${M.fire.length ? `FIRE (nu le rupe): ${M.fire.map((f) => `${f.t} (${f.p}→${f.pay || "?"})`).join("; ")}\n` : ""}` : ""}CÂND MERITĂ O SCHIMBARE
 - Doar când omul care ascultă o simte: vede ceva ce nu vedea, pricepe ce i se întâmplă cuiva sau vrea să afle ce urmează. Dacă propoziția nouă nu e mai tare decât cea veche, n-o trimiți.
 - Vorba care cuprinde tot („a fost greu”, „mai multe probleme”) devine lucrul care se vede, dacă filmul îl știe. Explicația merge până la „și ce dacă?”.
-- Propoziția cea mai tare dintr-un paragraf rămâne singură sau ultima. Ce vine după ea și o explică se taie.
+- Propoziția cea mai tare dintr-un paragraf rămâne singură sau ultima. Ce vine după ea și o explică se taie. Amănuntul care se vede („ceasul merge două minute înainte”) nu se taie niciodată: el rămâne în minte, nu concluzia.
 - Un capitol se oprește cu o clipă înainte să se afle ce urmează.
 - Nu îndulcești și nu te aperi: ce spune autorul sigur rămâne sigur, fără „din câte știu”, „mi s-a părut”, „orientativ” sau „potrivit…”. Ce spune el cu „poate” rămâne cu „poate”.
 - De obicei sunt destule între 5 și 12 schimbări bune pe bucată. Sub o treime din propoziții.
@@ -1212,6 +1212,12 @@ Scrie câte o linie JSON pentru fiecare schimbare, fără alt text:
 {"op":"adauga","dupa":61,"text":"...","de_ce":"..."}
 Dacă bucata e bună așa cum e, răspunde {"op":"nimic"}.`;
 }
+/* Rar, modelul strecoară o literă chirilică într-un cuvânt românesc („câт”): pe ecran nu se vede, dar căutarea și vocea se încurcă. */
+const F_CYR = new Map([..."абвгдежзиклмнопрстух"].map((c, i) => [c, "abvgdejziclmnoprstuh"[i]]));
+const latinF = (t) =>
+  String(t).replace(/\p{L}*[а-я]\p{L}*/gu, (w) =>
+    /\p{Script=Latin}/u.test(w) ? w.replace(/[а-я]/g, (c) => F_CYR.get(c) || c) : w,
+  );
 const stripTodo = (s) => String(s).replace(/\[[^\]]*\]/g, " ");
 /* cuvintele obișnuite, culese din atlas și din textele paginii, scrise cu literă mică: după ele știu că „Nimeni” la început de propoziție nu e un nume */
 const F_WORD =
@@ -1980,7 +1986,9 @@ function editGuard(F, M, vocab, src) {
   let film = null;
   const freshBad = (e) => {
     if (todosOf(e.t).length) return "lăsa în text un loc gol, de completat";
-    const n = e.t.replace(/\s+/g, " "),
+    /* „în ’65” e 1965, dacă scriptul are anul */
+    const year = (m, y) => ["19", "20"].map((c) => c + y).find((v) => nums.has(+v)) || m,
+      n = e.t.replace(/\s+/g, " ").replace(/[’'‘](\d\d)(?![\d\p{L}])/gu, year),
       add = { ...e, op: "adauga", t: n, loose: true },
       bad =
         numbersBad(add, "", n, "") ||
@@ -2133,7 +2141,7 @@ function readEdits(text, F, c, guard) {
       : null;
   };
   const clean = (t) => {
-    let s = String(t).replace(/\s+/g, " ").trim(),
+    let s = latinF(t).replace(/\s+/g, " ").trim(),
       by = null;
     for (let l = label(s); l && (!by || keyR(l.n) === keyR(by)); l = label(s)) {
       by = l.n;
@@ -2937,7 +2945,7 @@ async function stepPackF(ctx) {
       .filter((x) => typeof x.t === "string" && x.t.trim())
       .slice(0, 3)
       .map((x) => {
-        const t = cut(x.t, 160),
+        const t = cut(latinF(x.t), 160),
           k = titleCheck(t),
           p = fnum(x.p);
         return {
@@ -2953,7 +2961,8 @@ async function stepPackF(ctx) {
     const covers = arr(r.coperti)
       .slice(0, 3)
       .map((x) => {
-        const t = txtOf(x.text) && !/^fără text$/i.test(x.text.trim()) ? cut(x.text, 60) : "";
+        const t =
+          txtOf(x.text) && !/^fără text$/i.test(x.text.trim()) ? cut(latinF(x.text), 60) : "";
         return {
           t,
           ok: words(t).length <= 4,
@@ -3233,6 +3242,7 @@ function fitFilm(doc) {
       });
     },
     () => {
+      if (isObj(A.open)) A.open.refused = [];
       if (A.panel) A.panel.personas = [];
     },
   ];

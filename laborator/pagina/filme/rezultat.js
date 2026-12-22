@@ -178,13 +178,18 @@ function openPickF(p, e, first) {
     mine = e ? "finalul tău" : "deschiderea ta",
     from = `${first ? `Un om închipuit de AI, care nu știa care e ${e ? "al tău" : "a ta"}, a ales din` : "Din"} ${esc(o?.n)} ${e ? "finaluri" : "deschideri"}${first ? ". " : ", "}`,
     pick = (t) => from + (first ? hUp(t) : t),
+    that = p.back === "castig" ? "Dusă până la capăt," : e ? "Acela" : "Aceea",
     fell = p.fell
-      ? ` Varianta dusă până la capăt schimba un fapt (${esc(String(p.fell).replace(/[.\s]+$/, ""))}), deci ${p.main.same ? `a rămas ${mine}` : "ai aici cea de dinainte de ultima mână"}.`
+      ? ` ${o?.win === "autor" ? (e ? "Cel reparat" : "Cea reparată") : that} schimba un fapt (${esc(String(p.fell).replace(/[.\s]+$/, ""))}), deci ${{ castig: "ai aici textul de dinainte de ultima mână", alta: "ai aici altă variantă, cu faptele la locul lor" }[p.back] || `a rămas ${mine}`}.`
       : "";
-  if (!o) return `Ai aici prima variantă curată: alegerea n-a venit.${fell}`;
+  if (!o)
+    return p.fell
+      ? `Alegerea n-a venit, iar prima variantă schimba un fapt (${esc(p.fell)}): ${p.main.same ? `a rămas ${mine}` : "ai aici următoarea"}.`
+      : "Ai aici prima variantă curată: alegerea n-a venit.";
   const how = OPEN_HOW[o.how] || "la mică diferență",
     stop = o.stop ? ` L-a oprit: ${dot(o.stop)}` : "";
-  if (o.win === "nou" && p.main.same) return pick(`a luat alta, dar a rămas ${mine}.${fell}`);
+  if (o.win === "nou" && (p.main.same || p.back === "alta"))
+    return pick(`${e ? "a luat altul" : "a luat alta"}, ${how}.${fell}`);
   if (o.win === "nou")
     return pick(`${e ? "l-a luat pe ăsta" : "a luat-o pe asta"}, ${how}.${stop}${fell}`);
   return pick(
@@ -201,7 +206,7 @@ function openPartHtml(doc, p, live, first) {
   return `<h4>${e ? "Finalul" : "Deschiderea"}</h4>${openTextF(m.t)}${m.idea ? `<p><b>Ideea:</b> ${dot(m.idea)}</p>` : ""}<p>${openPickF(p, e, first)}</p>${
     m.same
       ? ""
-      : `${ch.length ? `<p class="small"><b>Față de ${e ? "al tău" : "a ta"}:</b> ${ch.map(dot).join(" ")}</p>` : ""}${m.q ? `<p class="small"><b>De verificat:</b> ${dot(m.q)}</p>` : m.k || live ? "" : '<p class="small"><b>Al doilea Claude n-a apucat să vadă dacă faptele au rămas la fel:</b> citește cu atenție.</p>'}${openRowF(doc, `${e ? 1 : 0}-main`, `E deja în textul îmbunătățit, în locul ${e ? "ultimelor" : "primelor"} ${n === 1 ? "propoziții" : `${n} ${de(n)}propoziții`} (${mmss(C.at(p.a))}–${mmss(C.end(p.b))}).`)}`
+      : `${ch.length ? `<p class="small"><b>Față de ${e ? "al tău" : "a ta"}:</b> ${ch.map(dot).join(" ")}</p>` : ""}${m.q ? `<p class="small"><b>De verificat:</b> ${dot(m.q)}</p>` : m.k || live ? "" : '<p class="small"><b>Nu l-a citit încă al doilea Claude, cel care caută fapte schimbate:</b> citește-l tu cu atenție.</p>'}${openRowF(doc, `${e ? 1 : 0}-main`, `E deja în textul îmbunătățit, în locul ${e ? "ultimelor" : "primelor"} ${n === 1 ? "propoziții" : `${n} ${de(n)}propoziții`} (${mmss(C.at(p.a))}–${mmss(C.end(p.b))}).`)}`
   }`;
 }
 /* ce se întâmplă în capul omului: momentul, acum, cu cea nouă, legea */
@@ -210,7 +215,7 @@ const capF = (L) =>
     .filter((c) => ARS_MOM[c.m] && c.now)
     .map(
       (c, i, all) =>
-        `<div class="adv"><b>${esc(hUp(ARS_MOM[c.m].toLowerCase()))}</b>${c.old ? `<div class="small">Acum: ${dot(c.old)}</div>` : ""}<div>${dot(c.now)}</div>${hitLaw(c.hit) && all.findIndex((x) => x.hit === c.hit) === i ? `<div class="small">Legea:${hitLawF(c.hit)}</div>` : ""}</div>`,
+        `<div class="adv"><b>${esc(hUp(ARS_MOM[c.m].toLowerCase()))}</b>${/\p{L}/u.test(c.old || "") ? `<div class="small">Acum: ${dot(c.old)}</div>` : ""}<div>${dot(c.now)}</div>${hitLaw(c.hit) && all.findIndex((x) => x.hit === c.hit) === i ? `<div class="small">Legea:${hitLawF(c.hit)}</div>` : ""}</div>`,
     )
     .join("");
 function secOpenF(doc, live) {

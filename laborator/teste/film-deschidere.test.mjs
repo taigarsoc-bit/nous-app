@@ -206,6 +206,14 @@ describe("variantele, omul și varianta finală", () => {
       null,
     );
   });
+  it("anul scris scurt și o literă străină strecurată de model nu strică varianta", async () => {
+    const one = lake({}, `${story}\n\nToma a murit în 1965, cu caietul în mână.`);
+    const text = "În ’65, Toma ținea în mână un caieт. În el erau trei rânduri despre lac.";
+    await one.run("stepOpenF", { ...good, variantele: variants([{ ideea: "x", text }, pier]) });
+    assert.deepEqual(one.A.open.refused, []);
+    assert.ok(one.A.open.alts.some((v) => v.t === text.replace("caieт", "caiet")));
+    assert.equal(page.latinF("El zice „привет” și râde."), "El zice „привет” și râde.");
+  });
   it("dacă a câștigat textul autorului, rămâne al lui, cu tot cu ce s-a reparat", async () => {
     const one = lake();
     const old = "Într-o dimineață, un sat întreg";
@@ -361,7 +369,7 @@ describe("deschiderea aleasă și restul textului", () => {
     assert.deepEqual([one.A.open.main.k, one.A.open.end.main.k], [1, 1]);
     assert.deepEqual(page.openChecksF(one.A), []);
   });
-  it("dacă varianta aleasă schimba un fapt, îi ia locul cea dinainte, iar la nevoie textul autorului", async () => {
+  it("dacă varianta aleasă schimba un fapt, îi ia locul cea dinainte, apoi alta curată, apoi textul autorului", async () => {
     const no = (from) => (prompt) =>
       `${same(prompt)}\n${lines(...from.map((i) => ({ i, v: "altfel", de_ce: "altă oră" })))}`;
     const one = await ready();
@@ -369,14 +377,24 @@ describe("deschiderea aleasă și restul textului", () => {
     assert.equal(one.A.open.main.t, pier.text);
     assert.equal(one.A.open.fell, "altă oră");
     assert.match(page.filmPlain(one.doc), /Sub el e numai nămol\.\n\nCINE A VĂZUT/);
+    assert.deepEqual([one.A.open.back, one.A.open.cap.length], ["castig", 2]);
+    // Și ea schimba un fapt: rămâne altă variantă nouă, iar ce se spunea despre textul căzut dispare.
     const two = await ready();
     await two.run("stepRewriteF", { textul: nothing, verificarea: no([1, 2, 3]) });
-    assert.equal(two.A.open.main.same, 1);
-    assert.match(page.filmPlain(two.doc), /Bărcile stăteau pe nămol/);
-    assert.deepEqual(
-      two.A.open.alts.map((v) => v.idea),
-      [book.ideea],
-    );
+    assert.deepEqual([two.A.open.back, two.A.open.main.t], ["alta", book.text]);
+    assert.deepEqual([two.A.open.cap, two.A.open.changed, two.A.open.alts], [[], [], []]);
+    const three = await ready();
+    await three.run("stepRewriteF", { textul: nothing, verificarea: no([1, 2, 3, 4]) });
+    assert.deepEqual([three.A.open.back, three.A.open.main.same], ["autor", 1]);
+    assert.match(page.filmPlain(three.doc), /Bărcile stăteau pe nămol/);
+    // Dacă autorul câștigase, nu-i ia locul nicio variantă pe care omul n-a ales-o.
+    const four = lake();
+    await four.run("stepOpenF", {
+      ...good,
+      omul: picks("Într-o dimineață, un sat întreg", "caietul lui Toma"),
+    });
+    await four.run("stepRewriteF", { textul: nothing, verificarea: no([1]) });
+    assert.deepEqual([four.A.open.back, four.A.open.main.same], ["autor", 1]);
   });
   it("o verificare neterminată se vede și se reia fără să ceară textul din nou", async () => {
     const one = await ready();

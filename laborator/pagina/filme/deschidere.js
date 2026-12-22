@@ -84,13 +84,28 @@ const openFilmF = (ctx) => {
 ${M?.q?.t ? `ÎNTREBAREA CARE ȚINE FILMUL: ${M.q.t}\n` : ""}${M?.a?.t ? `RĂSPUNSUL, pe care îl știi doar tu (în deschidere nu-l dai și nu-l lași de ghicit): ${M.a.t}\n` : ""}${M?.miza?.t ? `CE-L PRIVEȘTE PE CEL CARE SE UITĂ: ${M.miza.t}\n` : ""}${bad.length ? `FAPTE LA CARE O SURSĂ SPUNE ALTCEVA (nu le folosești): ${bad.map((x) => `propoziția ${x.p}, „${x.ce}”`).join("; ")}\n` : ""}SCRIPTUL, cu propozițiile numerotate. De aici și doar de aici iei fapte, scene, nume și vorbe:
 ${filmBlock(ctx.F)}`;
 };
-/* ce se aude lângă locul în care intră textul nou */
-const nearF = (F, r, i) =>
-  i ? saidF(F, Math.max(1, r.a - 4), r.a - 1) : saidF(F, r.b + 1, Math.min(F.n, r.b + 2));
+/* ce se aude lângă locul în care intră textul nou; într-un interviu, și cine vorbește */
+const nearF = (F, r, i) => {
+  const [a, b] = i ? [Math.max(1, r.a - 4), r.a - 1] : [r.b + 1, Math.min(F.n, r.b + 2)];
+  if (!F.dialog) return saidF(F, a, b);
+  return F.sents
+    .slice(a - 1, b)
+    .map((s, k) => whoTag(F, a + k, !k) + s)
+    .join(" ");
+};
+/* Într-un interviu, textul nou e spus de gazdă, iar celălalt răspunde: un „Bine v-am găsit” nu poate rămâne fără salut. */
+const talkF = (F, r, i) => {
+  const me = hostF(F),
+    next = F.by[r.b];
+  if (!me) return "";
+  return i
+    ? ` Vorbește ${me}, gazda: îi mulțumește omului în câteva cuvinte și abia apoi lasă ultima imagine.`
+    : ` Vorbește ${me}, gazda: clipa încordată e o vorbă a invitatului, copiată exact între „ și ”, nu povestită de ${me}.${next && next !== me ? ` Imediat după tine răspunde ${next}, deci închizi cu un salut sau o întrebare de cel mult șase cuvinte, la care răspunsul lui să se potrivească.` : ""}`;
+};
 const OPEN_RED = `- Nimic din afara scriptului: nici vremea, nici un sunet, nici ce a simțit cineva, dacă nu scrie acolo. Cifrele, numele, datele și locurile, exact cum sunt; nu socotești tu ani sau sume.
 - Vorbele oamenilor: cuvânt cu cuvânt, între „ și ”, spuse de același om.
-- „poate”, „cam”, „vreo”, „se povestește”, „spune X” rămân lângă faptul lor, în aceeași propoziție sau în următoarea. Ce e nedovedit în film rămâne nedovedit.
-- O scenă adusă din mijloc spune de unde vine: anul, luna, „peste treizeci de ani”. Nu dai pe față ce se află abia la sfârșit.
+- „poate”, „cam”, „vreo”, „mai bine”, „se povestește”, „spune X” rămân lângă faptul lor, în aceeași propoziție sau în următoarea. Ce e nedovedit în film rămâne nedovedit.
+- O scenă adusă din mijloc spune de unde vine, o singură dată și scurt: luna, anul sau „peste treizeci de ani”, cât să nu pară că se întâmplă acum. Nu dai pe față ce se află abia la sfârșit.
 - Nu promiți nimic ce filmul nu dă. Fără cereri de like și de abonare: primul și ultimul rând sunt ale filmului.`;
 /* ce nu merge acum la bucata asta: regulile picate și sfaturile despre ea */
 const openHelpF = (ctx, r, i) => {
@@ -118,7 +133,7 @@ const answerIn = (ctx, r) => {
 /* când harta spune că răspunsul filmului e abia în final */
 const answerNote = (ctx, r) =>
   answerIn(ctx, r)
-    ? " Răspunsul la întrebarea filmului e abia aici. Dacă e un verdict de care omul are nevoie (merită sau nu, da sau nu, cine a fost), îl spui limpede, în cele mai puține cuvinte. Dacă e doar o vorbă generală („e greu, dar merită”), o lași deoparte."
+    ? " Răspunsul la întrebarea filmului e abia aici. Dacă e un verdict de care omul are nevoie (merită sau nu, da sau nu, cine a fost), îl spui limpede, lângă cifra sau lucrul din film care îl dovedește; „depinde” singur nu-i spune nimic. Dacă e doar o vorbă generală („e greu, dar merită”), o lași deoparte."
     : "";
 /* „parts” = ce se scrie: 0 deschiderea, 1 finalul */
 function openVarsPrompt(ctx, T, parts) {
@@ -134,7 +149,7 @@ function openVarsPrompt(ctx, T, parts) {
   return `Scrii ${O && E ? "deschiderea și finalul" : O ? "deschiderea" : "finalul"} unui film lung de YouTube. Un om care ${O ? "tocmai a apăsat pe film" : "a ajuns la capătul filmului"} va auzi ce scrii tu amestecat cu ce a scris autorul, fără să știe care e a cui, și va alege. Scrii ca să te aleagă pe tine, doar cu ce e în film.
 ${openFilmF(ctx)}
 
-${O ? `DESCHIDEREA DE ACUM: propozițiile ${O.a}–${O.b}, ${wordsInF(F, O.a, O.b)} de cuvinte. O înlocuiești pe toată. După ea se aude: „${nearF(F, O, 0)}” Dacă de aici nu se înțelege despre ce e vorba, ultima ta propoziție spune faptul care lipsește, scurt și anume; altfel te oprești în clipa cea mai încordată și lași tăietura să lucreze.${set.length ? ` Se folosesc mai târziu și trebuie auzite de aici, în treacăt: ${set.map((f) => f.t).join("; ")}.` : ""}\n` : ""}${E ? `FINALUL DE ACUM: propozițiile ${E.a}–${E.b}, ${wordsInF(F, E.a, E.b)} de cuvinte. Îl înlocuiești pe tot. Chiar înaintea lui se aude: „${nearF(F, E, 1)}” Citește întâi asta: dacă filmul s-a terminat deja acolo, nu-i strica ecoul.${answerNote(ctx, E)}\n` : ""}
+${O ? `DESCHIDEREA DE ACUM: propozițiile ${O.a}–${O.b}, ${wordsInF(F, O.a, O.b)} de cuvinte. O înlocuiești pe toată. După ea se aude: „${nearF(F, O, 0)}”${talkF(F, O, 0)} Omul a apăsat pentru titlu, deci primele două propoziții sunt deja despre ce i-a promis el. Ultima e clipa cea mai încordată; ce mai trebuie știut ca să se lege de ce urmează stă înaintea ei, în treacăt.${set.length ? ` Se folosesc mai târziu și trebuie auzite de aici, în treacăt: ${set.map((f) => f.t).join("; ")}.` : ""}\n` : ""}${E ? `FINALUL DE ACUM: propozițiile ${E.a}–${E.b}, ${wordsInF(F, E.a, E.b)} de cuvinte. Îl înlocuiești pe tot. Chiar înaintea lui se aude: „${nearF(F, E, 1)}” Citește întâi asta: dacă filmul s-a terminat deja acolo, nu-i strica ecoul.${talkF(F, E, 1)}${answerNote(ctx, E)}\n` : ""}
 ${LOVESTE_F}
 
 ${arsenalPrompt(["clip", "text"], ["opreste", "pricepe", "ramane"])}
@@ -157,7 +172,7 @@ TREI DESCHIDERI, din locuri diferite ale minții, nu aceeași scenă spusă altf
 }${
     E
       ? `
-TREI FINALURI, de la o propoziție la cel mult ${OPEN_F[1].max} de cuvinte, tot din locuri diferite: un lucru din film care se întoarce cu alt înțeles; ce vede sau face el mâine; întrebarea cu care adoarme. După ele, un singur pas, scurt: alt film de-al autorului, dacă scriptul pomenește unul, spus ca începutul unei povești și legat de ce tocmai s-a auzit, nu ca un anunț; altfel, întrebarea lui pentru comentarii, dacă o avea.
+TREI FINALURI, de la o propoziție la cel mult ${OPEN_F[1].max} de cuvinte, tot din locuri diferite: o vorbă exactă sau un lucru din film care se întoarce cu alt înțeles; ce vede sau face el mâine; întrebarea cu care adoarme. Apoi o pauză, scrisă „…”, ca să apuce să se așeze ce a auzit. După ea, un singur pas, scurt: alt film de-al autorului, dacă scriptul pomenește unul, spus ca începutul unei povești, nu ca un anunț; altfel, întrebarea lui pentru comentarii, dacă o avea. Dacă nu are nici una, nici alta, te oprești la imagine.
 `
       : ""
   }
@@ -192,7 +207,7 @@ function openFinalPrompt(ctx, T, parts) {
       return `${i ? "FINALUL" : "DESCHIDEREA"}
 [varianta autorului, propozițiile ${r.a}–${r.b}] ${saidF(F, r.a, r.b)}
 ${V.map((v, k) => `[varianta ${k + 1}: ${v.idea}] ${v.t}`).join("\n")}
-${i ? "Chiar înaintea lui" : "După ea"} se aude: „${nearF(F, r, i)}”
+${i ? "Chiar înaintea lui" : "După ea"} se aude: „${nearF(F, r, i)}”${talkF(F, r, i)}
 CE A ZIS OMUL:
 ${omulSaid(T.o[i], name)}${fix.length ? `\nDE REPARAT:\n${fix.join("\n")}` : ""}`;
     },
@@ -203,14 +218,14 @@ ${openFilmF(ctx)}
 ${parts.map(piece).join("\n\n")}
 
 CUM FACI VARIANTA FINALĂ${both ? ", la fiecare din cele două" : ""}
-- Pornești de la câștigătoare. Ce l-a oprit și ce l-a făcut să vrea rămâne cuvânt cu cuvânt.
+- Pornești de la câștigătoare. Ce l-a oprit și ce l-a făcut să vrea din ea rămâne cuvânt cu cuvânt. Dacă l-a oprit un rând din alta, îl iei doar dacă vorbește despre același lucru: cine aude o singură dată se încurcă la o primă propoziție despre altceva.
 - Ce merită furat intră doar dacă intră firesc, în locul a ceva mai slab și din aceeași scenă. Nu lipești două variante una de alta: a doua scenă, al treilea nume și al treilea an rămân afară.
-- Locul moale îl ascuți: mai scurt, mai concret, cum ar spune-o el. Dacă nu poți decât să adaugi, îl tai. Când moale e ultima propoziție a deschiderii, de obicei e destul s-o tai.
+- Locul moale îl ascuți: mai scurt, mai concret, cum ar spune-o el. Dacă nu poți decât să adaugi, îl tai. Deschiderea se termină în clipa cea mai încordată: ce vine după ea se taie sau, dacă trebuie știut, trece înaintea ei.
 - Unde nu crede o vorbă umflată, pui în loc faptul din script pe care nu-l poate contrazice nimeni sau o scoți. Un amănunt adevărat, care se vede, rămâne, chiar dacă lui i s-a părut de film.
 - Ce a întrebat și filmul nu spune merge la „lipsesc”, nu în text.
 - Dacă iese mai lungă, mai prudentă sau ca o listă, întorci câștigătoarea neschimbată.
 - Dacă a câștigat a autorului, rămâne ea, cu vorbele lui; repari doar ce l-a pierdut pe om.
-- ${parts.map((i) => `${i ? "Finalul" : "Deschiderea"} are cel mult ${OPEN_F[i].max} ${de(OPEN_F[i].max)}cuvinte.`).join(" ")} Citește cu voce tare: unde te împiedici, rupi propoziția.${parts.includes(1) ? `\n- Dacă scriptul pomenește alt film de-al autorului, ultima propoziție trimite la el, chiar dacă omului nu i-a plăcut: fără ea, cine a ajuns la capăt pleacă. O faci să-i placă: legată de ce tocmai s-a auzit, ca începutul unei povești, nu ca un anunț.${answerNote(ctx, T.spans[1])}` : ""}
+- ${parts.map((i) => `${i ? "Finalul" : "Deschiderea"} are cel mult ${OPEN_F[i].max} ${de(OPEN_F[i].max)}cuvinte.`).join(" ")} Citește cu voce tare, ca unul care aude prima dată: unde te împiedici sau nu știi cine face, repari.${parts.includes(1) ? `\n- Dacă scriptul pomenește alt film de-al autorului, ultima propoziție trimite la el, chiar dacă omului nu i-a plăcut: fără ea, cine a ajuns la capăt pleacă. O faci să-i placă: ca începutul unei povești, nu ca un anunț, iar înaintea ei lași o pauză, scrisă „…”, cât să se așeze ce a auzit.${answerNote(ctx, T.spans[1])}` : ""}
 
 LINIILE ROȘII
 ${OPEN_RED}
@@ -226,7 +241,7 @@ ${CAP_ASK}`;
 /* textul curat: fără eticheta celui care vorbește, fără steluțe; paragrafele rămân */
 const proseF = (t) =>
   typeof t === "string"
-    ? t
+    ? latinF(t)
         .replace(/\*\*|__/g, "")
         .replace(/^\s*(?:\[[^\]]{1,30}\]|(?:povestitorul|naratorul|voce)\s*:)\s*/i, "")
         .replace(/[^\S\n]+/g, " ")
@@ -236,7 +251,7 @@ const proseF = (t) =>
     : "";
 const openVar = (x, F) => ({
   t: proseF(x.text),
-  idea: cut(txtOf(x.ideea) || "", 140),
+  idea: cut(latinF(txtOf(x.ideea) || ""), 140),
   hits: hitsOf(x.lovituri),
   from: [
     ...new Set((Array.isArray(x.din) ? x.din : []).map(numIn).filter((p) => p >= 1 && p <= F.n)),
@@ -583,13 +598,29 @@ const openChecksF = (A) =>
           .map((v) => ({ op: "schimba", a: p.a, b: p.b, t: v.t, from: v.from, open: 1, own: v })),
       )
     : [];
-/* Dacă varianta aleasă schimba un fapt, îi ia locul cea de dinaintea ultimei mâini; dacă și ea îl schimba, rămâne textul autorului. */
+/* Dacă varianta aleasă schimba un fapt, îi ia locul cea de dinaintea ultimei mâini, apoi altă variantă curată. Textul autorului
+   rămâne când nu mai e niciuna sau când el câștigase. */
 function settleOpenF(A) {
   for (const p of openPartsF(A)) {
     p.alts = (Array.isArray(p.alts) ? p.alts : []).filter((v) => isObj(v) && !v.no);
     if (!p.main.no) continue;
+    const next =
+      p.omul?.win === "autor" ? null : p.alts.find((v) => v.k) || p.alts.find((v) => !v.same);
     p.fell = p.main.no;
-    p.main = p.won && !p.won.no ? p.won : { t: p.old, idea: "", hits: [], from: [], same: 1 };
+    p.back = p.won && !p.won.no ? "castig" : next ? "alta" : "autor";
+    p.main = { castig: p.won, alta: next }[p.back] || {
+      t: p.old,
+      idea: "",
+      hits: [],
+      from: [],
+      same: 1,
+    };
+    p.alts = p.alts.filter((v) => v !== p.main);
     delete p.won;
+    /* ce s-a schimbat și ce se întâmplă în capul omului erau despre textul care a căzut */
+    if (p.back !== "castig") {
+      p.changed = [];
+      A.open.cap = [];
+    }
   }
 }

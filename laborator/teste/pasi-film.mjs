@@ -9,6 +9,7 @@ const names = [
   "stepFactsF",
   "stepAdviceF",
   "stepOpenF",
+  "latinF",
   "stepRewriteF",
   "stepPackF",
   "stepPanelF",

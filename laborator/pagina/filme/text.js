@@ -1713,13 +1713,14 @@ const F_TICN = {
    istoriei, nu ale autorului: nu dispar, doar nu stau primele. */
 const LOVESTE_F = `CUM LOVEȘTE UN FILM (asta contează cel mai mult; restul regulilor doar te țin cinstit)
 - Omul tocmai a apăsat și are degetul pe ecran. Prima propoziție îl pune lângă cineva, într-o clipă în care ceva nu mai e cum trebuie. Fără salut, fără „în filmul ăsta”, fără vreme și fără istoria locului.
-- Scena sau vorba cea mai tare din tot filmul stă în față, chiar dacă e la minutul nouă. O singură scenă, cu cel mult două nume și doi ani: ce e în plus îl încurcă.
-- O tai în clipa cea mai încordată; restul îl vede la locul ei. După tăietură nu mai vorbești despre tine, despre canal sau despre cum „a început totul”: cel mult un fapt fără de care nu se înțelege ce urmează.
+- Scena sau vorba cea mai tare din tot filmul stă în față, chiar dacă e la minutul nouă. O singură scenă și un singur timp. Primele cuvinte sunt fapta, nu data. Când se întâmplă se spune o dată, lipit de ceva care se vede („bate cineva la ușă, într-o noapte de februarie”), nu ca propoziție a ei și nu în mijlocul încordării.
+- Cine n-a văzut filmul nu știe nume: omul intră prin ce e („o învățătoare”, „paznicul barajului”). O cifră intră doar dacă se simte singură că e mult sau puțin; ziua, ora și anul exact rămân la locul lor în film.
+- O tai în clipa cea mai încordată; restul îl vede la locul ei. Cel mai bine se oprește pe o vorbă exactă a cuiva din film, pe un obiect sau pe un gest. După tăietură nu mai vine nimic: nici despre tine, nici despre canal, nici cum „a început totul”. Ce trebuie știut (cine, unde, cât) se strecoară înainte.
 - Lucruri care se văd și se aud, nu păreri despre ele: nu „a fost greu”, ci ce a găsit omul dimineața.
 - Începi cu ce e sigur. Un „poate”, un „cam” sau un „se povestește” adevărat nu dispare și nu stă primul: vine imediat după, lângă faptul lui.
 - Fiecare propoziție îl face să aibă nevoie de următoarea. Cea care doar anunță, enumeră ce urmează sau dă sfaturi se taie.
 - O singură întrebare, cea la care răspunde filmul, pusă când îl mănâncă deja s-o afle. Uneori nici nu trebuie pusă: se aude singură. Răspunsul nu-l dai.
 - Ce-l privește pe el are nume: cuptorul lui, drumul lui, copilul lui; nu „noi toți”.
-- Propozițiile sunt de spus cu voce: una mai lungă, apoi una scurtă. Cea mai scurtă stă unde doare.
+- Propozițiile sunt de spus cu voce: una mai lungă, apoi una scurtă. Cea mai scurtă stă unde doare. Omul le aude o singură dată: la fiecare „ea”, „a mea”, „acolo” știe pe loc despre cine și ce vorbești.
 - Finalul nu explică și nu rezumă. Lasă un lucru pe care omul îl vede și mâine: un obiect, un loc, o vorbă din film. Dacă filmul s-a terminat deja frumos cu o propoziție înainte, câteva cuvinte ajung.
 - Vorbești ca autorul, cu vorbele lui: fără adjective mari, fără „nu e X, e Y”, fără „nu o să-ți vină să crezi”, fără morală.`;
