@@ -5,6 +5,7 @@ const R_PRAG = { regula: 0.01, semn: 0.2, minim: 30, nuConteaza: 0.15 };
 const R_DID = {
   comanda: ["au comandat", "comandă"],
   clic: ["au apăsat", "apasă"],
+  raspuns: ["au răspuns", "răspund"],
   oprire: ["s-au oprit", "se opresc"],
   tinere: ["au rămas", "rămân"],
   distribuire: ["au dat mai departe", "dau mai departe"],
@@ -12,6 +13,8 @@ const R_DID = {
   intelegere: ["au înțeles", "înțeleg"],
   amintire: ["au ținut minte", "țin minte"],
 };
+/* ce se numără de obicei la felul ăsta de material; omul poate alege altceva */
+const rCount = (kind) => (isAny(kind) ? "raspuns" : isSearch(kind) ? "clic" : "comanda");
 const R_GROW = [0.2, 0.3, 0.5, 1];
 /* câți trebuie să vadă fiecare variantă ca să prinzi creșterea; null când ar trece de 100 din 100 */
 const adNeed = (base, grow) => (base > 0 && base * (1 + grow) < 1 ? catiTrebuie(base, grow) : null);

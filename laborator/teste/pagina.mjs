@@ -807,7 +807,7 @@ async function main() {
       "analizate aici",
       "Seria mea",
       "filme lungi",
-      "reclame și produse",
+      "reclame, produse și altele",
     ]);
     await analyse(tab, "clip", "Frunza", clip);
     assert.match(await tab.innerText("#sec-rules"), /Textul să fie scurt · verificat automat/);

@@ -18,16 +18,18 @@
       "dosare": ["invatat/filme/", "laborator/pagina/filme/"]
     },
     "reclame": {
-      "nume": "Reclame, produse, poze și pagini de magazin",
+      "nume": "Reclame, produse, pagini de magazin și orice alt material",
       "om": 2,
       "unde": [
         "reclama-text",
         "reclama-imagine",
+        "reclama-google",
         "reclama-video",
         "postare",
         "poza-produs",
         "pagina-produs",
         "pagina-acasa",
+        "altceva",
         "pret-oferta"
       ],
       "dosare": ["invatat/reclame/", "laborator/pagina/reclame/", "reclame/"]

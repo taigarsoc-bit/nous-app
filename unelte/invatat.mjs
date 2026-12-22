@@ -16,6 +16,7 @@ export const VALORI = {
     "vizualizari",
     "clic",
     "comanda",
+    "raspuns",
     "incredere",
     "distribuire",
     "amintire",

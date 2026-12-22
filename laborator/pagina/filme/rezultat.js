@@ -588,10 +588,11 @@ function switchHtml(doc) {
   const u = S.unsaved && isObj(S.unsaved.analysis) ? S.unsaved : null;
   const app = S.clips.filter((c) => c.source === "app"),
     last = (L, mine) => (u && mine(u) ? u : L.filter((c) => isObj(c.analysis)).sort(byAt)[0]);
+  const ad = last(S.ads, isAd);
   const L = [
     [last(app, (d) => !isFilm(d) && !isAd(d)), "ultimul clip"],
     [last(S.films || [], isFilm), "ultimul film"],
-    [last(S.ads, isAd), "ultima reclamă"],
+    [ad, ad && isAny(ad.kind) ? "ultimul material" : "ultima reclamă"],
   ].filter((x) => x[0]);
   if (L.length < 2) return "";
   const b = (d, l) =>

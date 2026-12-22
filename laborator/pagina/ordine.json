@@ -17,6 +17,8 @@
     "filme/pasi.js",
     "filme/rezultat.js",
     "reclame/text.js",
+    "reclame/google.js",
+    "reclame/altceva.js",
     "reclame/cifre.js",
     "reclame/intrebari.js",
     "reclame/pasi.js",

@@ -36,6 +36,7 @@ const LA = {
   vizualizari: "la câți ajunge",
   clic: "clicuri",
   comanda: "comenzi",
+  raspuns: "răspunsuri",
   incredere: "încredere",
   distribuire: "distribuiri",
   amintire: "ce țin minte",
