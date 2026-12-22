@@ -129,6 +129,12 @@ describe("cele trei întrebări", () => {
     assert.match(short, /Îl vrea altfel: „mai scurt”/);
     assert.doesNotMatch(short, /printre ele/);
     assert.match(home.hDraftPrompt(want({ cate: 3 }), data), /"variante": exact 6\./);
+    // La un text, una dintre cele trei e cea simplă; la un clip, simplul a pierdut mereu.
+    assert.match(p, /arsenalului\. Una e cea simplă: [^\n]*ea câștigă\. Două care încep la fel/);
+    assert.doesNotMatch(
+      home.hDraftPrompt(want({ fel: "clip" }), data),
+      /Una e cea simplă|undefined/,
+    );
     assert.match(home.hDraftPrompt(want(), { ...data, pics: 1 }), /"vazut"/);
   });
   it("ce scrie omul nu poate ieși din locul lui", () => {

@@ -1,17 +1,18 @@
 /* ---------- când omul cere un text: trei variante, o alegere oarbă, varianta finală ---------- */
 /* În întrebările de aici, „autorul” e cel care a cerut textul, iar „omul”, cel care îl va citi.
    unde = loviturile din arsenal care se potrivesc; cum = forma în care iese; asa = ce au arătat probele cu oameni care aleg
-   orb: unde se pierde felul ăsta de text. */
+   orb: unde se pierde felul ăsta de text; una = cum e una dintre cele trei variante. */
 const H_SCRIE = {
   text: {
     unde: ["text", "discutie"],
     cum: "textul întreg, gata de trimis sau de pus: un titlu are cel mult 10 cuvinte, un mesaj cel mult 70, o postare, un anunț sau o reclamă cel mult 100; un e-mail începe cu rândul „Subiect: …”",
     asa: `- Primul rând ține de clipa în care îl prinzi, chiar dacă mai sus scrie altfel:
   – derulează și nu te caută (o postare, o reclamă): îl oprește o scenă, un fapt sau o întrebare, iar numele lucrului oferit apare până la a doua propoziție; o scenă care putea fi despre orice îl oprește degeaba;
-  – te caută sau compară (un anunț, un răspuns la o cerere de preț): îl oprește chiar oferta, citită dintr-o privire. Rânduri scurte, câte un fapt pe fiecare, nimic spus de două ori: ce e și unde, cât costă cu ce intră în preț, cât durează. Imediat după, o singură lovitură, în cel mult două rânduri. Telefonul, doar dacă autorul a cerut să fie sunat;
-  – te cunoaște și citește oricum (un mesaj către un client, către părinți, pe un grup): câștigă cel limpede. Primul rând spune ce e, când și ce are el din asta; nu e o scenă, o replică sau o ghicitoare. Are tot ce îi trebuie ca să hotărască fără să caute în altă parte (la o ofertă: prețul și ce intră în el). Îi ceri un singur răspuns, în scris, cu un singur termen, iar în el intră tot ce vrei să afli. Unuia singur îi lași trei ieșiri: „da”, cu ce urmează după el, „nu”, care e în regulă, sau ce îl ține pe loc, cu vorbele lui; „da sau nu?” îl strânge de guler, iar o listă cu cifre îi pare robot. Când scrii multora, răspund cu un cuvânt sau, dacă au de ales, cu o cifră din două-trei rânduri, printre care și „nu pot”, cu ce primesc atunci. Telefonul vine doar dacă îl vrea el. Nu-l înțeapă, nu-i amintește că a tăcut și nu începe cu banii.
+  – te caută sau compară (un anunț, un răspuns la o cerere de preț): îl oprește chiar oferta, citită dintr-o privire. Câte o propoziție scurtă pe rând, nimic spus de două ori: ce e și unde, cât costă cu ce intră în preț, cât durează. Imediat după, o singură lovitură, în cel mult două rânduri;
+  – te cunoaște și citește oricum (un mesaj către un client, către părinți, pe un grup): câștigă cel limpede. Primul rând spune ce e, când și ce are el din asta; nu e o scenă, o replică sau o ghicitoare. Are tot ce îi trebuie ca să hotărască fără să caute în altă parte (la o ofertă: prețul și ce intră în el). Îi ceri un singur răspuns, în scris, cu un singur termen, iar în el intră tot ce vrei să afli. Pe unul singur îl întrebi scurt („îl facem?”) și îi lași trei ieșiri în aceeași propoziție, nu pe rânduri: „da”, „nu” sau ce îl ține pe loc, cu vorbele lui; apoi îi spui că și „nu” e în regulă. „Da sau nu?” îl strânge de guler, iar o listă cu cifre îi pare robot. Când scrii multora, răspund cu un cuvânt sau, dacă au de ales, cu o cifră din două-trei rânduri, printre care și „nu pot”, cu ce primesc atunci. Telefonul vine doar dacă îl vrea el. Nu-l înțeapă, nu-i amintește că a tăcut și nu începe cu banii.
 - Un titlu spune despre ce e, cu faptul cel mai neașteptat din ce a scris autorul. „Încearcă asta” și „nu o să crezi” nu spun nimic.
 `,
+    una: "Una e cea simplă: faptele autorului, cu vorbele lui, în ordinea în care le-ar întreba cititorul, câte o propoziție pe rând, apoi pasul. Nicio scenă, nicio întrebare, nicio figură de stil. Când omul știe deja ce vrea, ea câștigă",
   },
   clip: {
     unde: ["clip"],
@@ -33,7 +34,7 @@ const H_SCRIE = {
 };
 /* unde pierd cel mai des textele bune: omul vrea, dar pasul cere un drum, un metru sau un telefon */
 const H_PAS =
-  "Pasul, dacă textul cere unul, e cel mai mic lucru pe care îl poate face de unde e, cu telefonul: un cuvânt, o poză, câte camere are. Nu-i ceri ce nu are la îndemână (metri, acte, un drum) și îi spui ce primește înapoi: „îți scriu cât te costă”.";
+  "Pasul, dacă textul cere unul, e cel mai mic lucru pe care îl poate face de unde e, în scris: un cuvânt, o poză, câte camere are. Într-o singură propoziție îi spui ce trimite, unde, dacă nu răspunde chiar sub text („pe WhatsApp, la [de completat: numărul]”), și exact ce primește înapoi („îți spun cât te costă în total”, nu „îți răspund”). Nu-i ceri ce nu are la îndemână (metri, acte, un drum) și nici să sune, dacă autorul n-a cerut asta.";
 /* „dă-mi zece titluri”: mai multe deodată nu mai citește nimeni; peste cele cerute se scriu încă trei, ca omul să aibă de unde
    alege */
 const H_CATE = 10;
@@ -197,7 +198,7 @@ ${now ? `<acum>\n${hSafe(now)}\n</acum>\nÎn <acum> e ${prev ? "textul scris mai
 FAPTELE sunt doar cele scrise de autor: în <mesaj>, în <acum>, la OMUL din <inainte> și la TEXTUL OMULUI din <material>. Nu aduci nicio cifră, oră, zi, nume, loc, client, garanție sau însușire în plus: pagina aruncă singură varianta care aduce una. Scena o faci din ce știe oricine despre viața omului, fără cifre. În numele autorului promiți doar ce face oricum cu telefonul în mână: răspunde, spune cât costă sau dacă se poate, trimite ce s-a hotărât. Faptul fără de care omul nu poate hotărî sau face pasul (unde, când, cât, ce intră în preț, cum te găsește, în ce cont plătește) și pe care autorul nu l-a scris îl lași gol chiar în propoziția unde s-ar citi firesc („Lucrez în [de completat: orașul]”), nu ca un rând de formular; cel mult trei. Alte lipsuri nu se văd în text.`;
 function hDraftPrompt(want, data) {
   const n = hDraftsFor(want),
-    { cum, unde, asa } = H_SCRIE[want.fel],
+    { cum, unde, asa, una } = H_SCRIE[want.fel],
     { now, vs } = data;
   return `Scrii în locul unui autor: ${want.ce}. Nu el te citește, ci ${want.cui}, ${want.unde}. Scrii ${n} variante. Un om ca acela le primește amestecate${vs ? ", cu textul de acum printre ele" : ""}, fără să știe care e a cui, și alege. Câștigă cea care îl oprește și îl duce până la pas („${want.face}”), nu cea mai corectă.
 ${hCerere(want, data)}
@@ -209,8 +210,8 @@ ${arsenalPrompt(unde)}
 ${H_RED}
 
 CE SCRII
-- Întâi îl vezi pe om, abia apoi scrii. Faptul cel mai tare e de obicei deja la autor, spus în treacăt: îl găsești și spui ce înseamnă el în viața omului. ${now ? "Repari în tăcere tot ce e slab sau riscant în textul de acum; ce scoți înlocuiești cu ceva la fel de tare. " : ""}Faci ce a cerut autorul în <mesaj>: pentru cine, despre ce, cât de lung, cu „tu” sau cu „dumneavoastră”.
-- ${want.cate > 1 ? "Fiecare text are altă idee și altă lovitură de început" : "Cele trei pornesc din locuri diferite ale minții: fiecare are altă idee și altă lovitură de început, din alt moment al arsenalului"}. Două care încep la fel sunt una singură.
+- Întâi îl vezi pe om, abia apoi scrii. Faptul cel mai tare e de obicei deja la autor, spus în treacăt: îl găsești și spui ce înseamnă el în viața omului. ${now ? "Repari în tăcere tot ce e slab sau riscant în textul de acum; ce scoți înlocuiești cu ceva la fel de tare. " : ""}Vorba care dovedește ceva („autorizați”, „în două săptămâni”) rămâne cum a spus-o el. Faci ce a cerut autorul în <mesaj>: pentru cine, despre ce, cât de lung, cu „tu” sau cu „dumneavoastră”.
+- ${want.cate > 1 ? "Fiecare text are altă idee și altă lovitură de început" : `Cele trei pornesc din locuri diferite ale minții: fiecare are altă idee și altă lovitură de început, din alt moment al arsenalului${una ? `. ${una}` : ""}`}. Două care încep la fel sunt una singură.
 - ${H_PAS}
 - Citești fiecare variantă cu ochii lui, o dată, în fugă. Rândul pe care trebuie să-l citească de două ori îl scrii din nou. Româna e curată: acorduri, articole, diacritice.
 - Forma fiecăruia: ${cum}. Autorul poate cere altfel, iar atunci faci ca el. Rândurile le desparți cu \\n. Nu scrii în fața textului ce este.
