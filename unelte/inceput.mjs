@@ -92,15 +92,16 @@ export function noutati(dir, config, spune, titlu) {
       );
     return;
   }
-  const lines = git(dir, ["log", "--no-merges", "--format=%h%x09%as%x09%s", `${vazut}..${acum}`])
+  // Unirile făcute de unelte nu spun nimic; un „Acceptat: …” spune că celălalt a zis da.
+  const lines = git(dir, ["log", "--format=%h%x09%as%x09%s", `${vazut}..${acum}`])
     .out.split("\n")
-    .filter(Boolean);
+    .filter((line) => line && !/\tMerge (?:remote-tracking )?branch /.test(line));
   if (!titlu && !lines.length) return;
   spune(`\n${titlu ?? "ÎNTRE TIMP, CELĂLALT A URCAT PE GITHUB"}`);
   if (!lines.length) spune("  nimic");
   for (const line of lines.slice(0, 15)) {
     const [sha, zi, subiect] = line.split("\t");
-    const fisiere = git(dir, ["show", "--name-only", "--format=", sha])
+    const fisiere = git(dir, ["show", "-m", "--first-parent", "--name-only", "--format=", sha])
       .out.split("\n")
       .filter(Boolean);
     const cui = [...new Set(fisiere.map((name) => alCui(name, config)))].slice(0, 4).join(", ");

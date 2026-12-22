@@ -65,7 +65,10 @@ describe("propunerile", () => {
     assert.equal(inMain("src/ana.txt").out, "de la Ana");
     assert.deepEqual(asteapta(), []);
     assert.doesNotMatch(ana.incepe("clipuri"), /AȘTEAPTĂ/);
-    assert.match(dan.incepe("reclame"), /CE E NOU[\s\S]*Reguli mai clare[\s\S]*de amândoi/);
+    assert.match(
+      dan.incepe("reclame"),
+      /CE E NOU[\s\S]*Acceptat: Reguli mai clare\. {2}\[de amândoi\]/,
+    );
     assert.equal(dan.citeste("REGULI-COMUNE.md"), "Alte reguli.\n");
   });
 

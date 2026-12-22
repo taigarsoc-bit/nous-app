@@ -289,6 +289,8 @@ export async function gata({
     const aleMele = schimbate.filter(({ name }) => !cerut.some(([other]) => other === name));
     let sha = git(dir, ["rev-parse", "HEAD"]).out;
     if (cerut.length) {
+      if (aleMele.length)
+        spune("\nO parte așteaptă „da”-ul celuilalt. Verific dacă restul merge și fără ea.");
       sha = aleMele.length ? await parteaMea(sesiune, aleMele) : null;
       if (aleMele.length && !sha)
         spune("Partea ta nu se leagă fără ce așteaptă un „da”, deci pleacă împreună.");
