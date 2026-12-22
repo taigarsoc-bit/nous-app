@@ -2556,6 +2556,25 @@ const forSellers = (findings: Finding[], text: string) =>
   !ownLife(text) &&
   !/\b(?:salari|interviu)/.test(fold(text));
 
+/* Începuturi de cuvinte care apar în mai toate legile: nu spun despre ce întreabă omul. */
+const inEveryLaw =
+  /^(?:acee|bine|care|cand|cate|cati|clie|cump|cum|dupa|este|face|fiec|maga|mult|oame|pagi|pent|poat|pret|prod|pun|recl|scri|site|sunt|toat|unde|vand|vanz)/;
+/* Rezumatul scurt lasă uneori pe dinafară tocmai fraza care răspunde. La „ce culoare să aibă butonul?”, legea spune mai jos
+   că „culorile și butoanele aproape n-au mișcat încasările”: fraza care are două dintre vorbele omului se arată și ea. */
+function summaryFor(entry: Entry, text: string) {
+  const shown = brief(entry.summary);
+  const words = fold(text)
+    .split(/[^a-z]+/)
+    .filter((word) => word.length > 4 && !inEveryLaw.test(word));
+  const starts = [...new Set(words.map((word) => word.slice(0, 4)))].map((start) => `\\b${start}`);
+  const answers = (line: string) =>
+    starts.filter((start) => new RegExp(start).test(fold(line))).length > 1;
+  const answer = proseSentences(entry.summary).find(
+    (line) => !shown.includes(line) && answers(line),
+  );
+  return answer ? `${shown} ${answer}` : shown;
+}
+
 /* La o întrebare despre reclame, omul are nevoie de ce să facă, nu de apărare. */
 function adReply(findings: Finding[], text: string) {
   return [
@@ -2563,7 +2582,7 @@ function adReply(findings: Finding[], text: string) {
     ...findings.map(({ entry }) =>
       [
         entry.title,
-        brief(entry.summary),
+        summaryFor(entry, text),
         `Cum o folosești: ${brief(entry.design)}`,
         `Nu face: ${firstLine(entry.refuse)}`,
         howSure(entry),

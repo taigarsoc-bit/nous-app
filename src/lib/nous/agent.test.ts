@@ -986,6 +986,15 @@ describe("creierul", () => {
       assert.equal(rushes(text), true, text);
   });
 
+  it("arată și fraza din lege care răspunde chiar la ce a întrebat omul", () => {
+    for (const [ask, answer] of [
+      ["ce culoare să aibă butonul de cumpărare?", /culorile, butoanele .* n-au mișcat încasările/],
+      ["E ciudat dacă în reclamă scriu orașul și vârsta omului?", /clicurile au scăzut când/],
+    ] as const)
+      assert.match(readTurn(ask).reply, answer, ask);
+    assert.doesNotMatch(readTurn("cum fac site-ul mai frumos?").reply, /n-au mișcat încasările/);
+  });
+
   it("„explică mai simplu” e despre textul dinainte, nu despre titlurile simple", () => {
     const before =
       "Ultima șansă! Toți vecinii tăi au semnat deja. Dacă nu semnezi azi, pierzi totul.";
