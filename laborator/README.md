@@ -1,10 +1,10 @@
 # Laboratorul clipurilor
 
-Pagina care verifică un clip scurt (sau un text vorbit) înainte să-l postezi și îl compară, după postare, cu cifrele
-lui reale. A pornit din Nous și folosește atlasul lui: aceleași legi psihologice, cu aceleași studii și același statut
-(ține, efect mic, contestat, mort la replicare).
+Pagina care verifică un clip scurt, un film lung de YouTube sau un text vorbit înainte să-l publici și îl compară, după
+publicare, cu cifrele lui reale. A pornit din Nous și folosește atlasul lui: aceleași legi psihologice, cu aceleași
+studii și același statut (ține, efect mic, contestat, mort la replicare).
 
-## Ce face
+## Ce face la un clip scurt
 
 1. Se uită la cadrele clipului și citește textul.
 2. Verifică regulile generale: unele numărate din text, altele citite de Claude. Fiecare are eticheta dovezii și sursa
@@ -16,25 +16,50 @@ lui reale. A pornit din Nous și folosește atlasul lui: aceleași legi psiholog
    verificarea pe clipurile vechi.
 6. După ce vin cifrele reale, își verifică singur propriile predicții și schimbă ponderile doar când dovada trece pragul.
 
+## Ce face la un film lung
+
+Primește scriptul cu titlurile capitolelor pe rânduri separate (merge și înainte de filmare) și, dacă le ai, filmul gata
+și coperta.
+
+1. Împarte filmul în capitole, socotește minutele și verifică regulile numărate din text.
+2. Face harta filmului: întrebarea care îl ține, unde vine răspunsul, ce rămâne deschis după fiecare capitol, ce detalii
+   sunt puse și plătite, ce se poate tăia.
+3. Trece filmul prin aceleași legi din atlas.
+4. Scoate lista faptelor de verificat și cifrele din script care nu se leagă între ele. Unde e disponibilă căutarea pe
+   internet, le caută pe cele riscante și pune linkurile găsite.
+5. Îmbunătățește textul prin schimbări, tăieturi și adăugiri. Ce nu atinge rămâne literă cu literă, cu tot cu notele de
+   imagine și numele celor care vorbesc. O schimbare care aduce cifre, nume sau citate care nu erau în script, amestecă
+   vorbele a doi oameni sau scoate întrebarea mare e respinsă de pagină.
+6. Propune trei titluri cu coperta lor, se uită la coperta ta la mărimea de pe telefon și pregătește capitolele pentru
+   descriere.
+7. După publicare primește cifrele de la YouTube și arată unde cade linia de retenție și ce se aude acolo.
+
+Analiza se salvează pe parcurs: dacă pagina se închide, se continuă de unde a rămas. O reanalizare care nu merge până la
+capăt nu șterge ce era, iar analizele mai vechi se pot deschide din pagină.
+
+Filmele stau separat de clipuri și nu intră în statisticile lor. Regulile pentru filme sunt, cele mai multe, practică:
+care contează se vede abia din cifrele filmelor publicate (de la 6 în sus).
+
 Nicio unealtă nu ghicește vizualizările, iar laboratorul o spune peste tot.
 
 ## Ce e în dosar
 
-| Fișier | Ce e |
-| --- | --- |
-| `laborator.html` | pagina întreagă (HTML, CSS și JavaScript, fără pași de compilare) |
-| `verificare.py` | verificarea zilnică: pune cifrele reale lângă predicții și pregătește schimbările de ponderi |
-| `SARCINA-ZILNICA.md` | instrucțiunile sesiunii programate care rulează `verificare.py` |
-| `construieste.mjs` | scoate atlasul din `src/lib/nous` și face `public/laborator/` și `REGULI.md` |
-| `REGULI.md` | toate regulile, cu dovada și sursa lor (făcut automat) |
-| `teste/` | testele regulilor numărate din text și ale fișierelor făcute automat |
+| Fișier               | Ce e                                                                                                             |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `laborator.html`     | pagina întreagă (HTML, CSS și JavaScript, fără pași de compilare)                                                |
+| `verificare.py`      | verificarea zilnică: pune cifrele reale lângă predicții și pregătește schimbările de ponderi                     |
+| `SARCINA-ZILNICA.md` | instrucțiunile sesiunii programate care rulează `verificare.py`                                                  |
+| `construieste.mjs`   | scoate atlasul din `src/lib/nous` și face `public/laborator/` și `REGULI.md`                                     |
+| `REGULI.md`          | toate regulile, cu dovada și sursa lor (făcut automat)                                                           |
+| `teste/`             | testele regulilor și ale fișierelor făcute automat; `pagina.mjs` rulează pagina în browser cu un Claude de probă |
 
 ## Comenzi
 
 ```sh
 npm run laborator             # reface atlasul, pagina publică și lista de reguli
 npm run laborator -- --check  # doar spune dacă ceva nu mai e la zi
-npm run test:laborator        # testele
+npm run test:laborator        # testele fără browser
+node laborator/teste/pagina.mjs   # pagina în browser, cap-coadă (are nevoie de Playwright și Chromium)
 ```
 
 După orice schimbare în `src/lib/nous` sau în `laborator.html`, rulează `npm run laborator`. Testele pică dacă uiți.
@@ -43,11 +68,11 @@ După orice schimbare în `src/lib/nous` sau în `laborator.html`, rulează `npm
 
 - **Din aplicația Nous**, la `/laborator/index.html`: regulile numărate din text și atlasul. Aici nu există Claude, nici
   bază de date, deci restul pașilor sunt săriți și pagina o spune.
-- **Ca artefact în claude.ai**: totul. Pagina folosește acolo capabilitățile `db`, `sample` (cu imagini), `assets`,
-  `user`, `ui` și, opțional, conectorul vidIQ. Se publică `laborator.html` ca `index.html`, împreună cu
-  `nous_atlas.json` și `verificare.py`.
+- **Ca artefact în claude.ai**: totul. Pagina folosește acolo capabilitățile `db`, `sample` (cu imagini și căutare pe
+  internet), `assets`, `user`, `ui` și, opțional, conectorul vidIQ. Se publică `laborator.html` ca `index.html`, împreună
+  cu `nous_atlas.json` și `verificare.py`.
 
-Baza de date din artefact are colecțiile `clips`, `analyses`, `weights`, `meta`, `calibration`, `reviews`,
+Baza de date din artefact are colecțiile `clips`, `films`, `analyses`, `weights`, `meta`, `calibration`, `reviews`,
 `proposals`, `loop`, `tests`, `changelog` și `selfchecks`. Un laborator gol își face singur ponderile de început.
 
 ## Ce nu e aici

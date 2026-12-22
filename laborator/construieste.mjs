@@ -67,12 +67,16 @@ ${page}
 </body></html>
 `;
 
-function objectIn(page, name) {
+// Citește o listă de reguli chiar din pagină. `scope` = numele pe care lista le folosește din restul paginii.
+function objectIn(page, name, scope = {}) {
   const start = page.indexOf(`const ${name}={`);
   if (start < 0) return null;
   const end = page.indexOf("}};", start);
-  return Function(`return ${page.slice(start + `const ${name}=`.length, end + 2)}`)();
+  const source = page.slice(start + `const ${name}=`.length, end + 2);
+  return Function(...Object.keys(scope), `return ${source}`)(...Object.values(scope));
 }
+
+const stringIn = (page, name) => page.match(new RegExp(`const ${name}='([^']*)';`))?.[1] ?? "";
 
 export function rulesDoc(page) {
   const table = (meta) =>
@@ -83,6 +87,7 @@ export function rulesDoc(page) {
       )
       .join("\n");
   const clip = objectIn(page, "G_META");
+  const film = objectIn(page, "Y_META", { G_META: clip, YT: stringIn(page, "YT") });
   return `# Regulile laboratorului
 
 Fișier făcut automat din \`laborator/laborator.html\` (\`npm run laborator\`). Nu-l schimba de mână.
@@ -92,7 +97,7 @@ Niciuna nu spune câte vizualizări iei.
 
 ## Clipuri scurte
 
-${table(clip)}`;
+${table(clip)}${film ? `\n## Filme lungi de YouTube\n\n${table(film)}` : ""}`;
 }
 
 async function main() {

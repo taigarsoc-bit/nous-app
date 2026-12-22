@@ -70,6 +70,10 @@ describe("regulile numărate din text", () => {
     assert.equal(rules(text, { keyword: "impozit PFA" }).g3.ok, true);
     assert.equal(rules("Uite ceva ce nu știai. " + text, { keyword: "chirie" }).g3.ok, false);
     assert.equal(rules(text).g3.na, true);
+    assert.equal(
+      rules("Lacul a plecat într-o noapte. Apa nu mai era.", { keyword: "lac" }).g3.ok,
+      true,
+    );
   });
   it("prind momeala de reacții pe Facebook și Instagram", () => {
     const text = "Pisica asta știe să deschidă ușa. Dă like dacă ai și tu una.";

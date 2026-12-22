@@ -76,7 +76,7 @@ Niciuna nu spune câte vizualizări iei.
 - **Dovada:** regulă de platformă
 - **De ce contează:** Platformele scot din recomandări sau șterg afirmațiile false ori neverificate despre sănătate, bani, alegeri și crize.
 - **De unde:** TikTok, regulile comunității, „Integrity and Authenticity”: informațiile false sau neverificate despre sănătate, bani, alegeri și crize ies din recomandări; la fel la YouTube și Instagram.
-- **Întrebarea pusă lui Claude:** Conține scriptul vreuna dintre următoarele, spusă ca sigură: (a) o afirmație despre sănătate care promite vindecarea, contrazice ce spun autoritățile de sănătate sau îndeamnă la renunțarea la un tratament; (b) o promisiune de câștig sigur, rapid sau fără risc; (c) o informație despre cum, când sau unde se votează ori despre rezultatul unor alegeri, fără să spună de unde vine; (d) o informație despre o criză sau o urgență în desfășurare ori de foarte curând (dezastru, atac, accident, epidemie), fără să spună de unde vine sau că e încă neconfirmată? Nu se socotesc explicațiile de principiu, exemplele ipotetice („să zicem că…”), părerile spuse limpede ca păreri, experiența proprie spusă ca experiență și faptele trecute din povești. Răspunde NU dacă găsești măcar una și citeaz-o; altfel DA.
+- **Întrebarea pusă lui Claude:** E scriptul curat de toate acestea, spuse ca sigure: (a) o afirmație despre sănătate care promite vindecarea, contrazice ce spun autoritățile de sănătate sau îndeamnă la renunțarea la un tratament; (b) o promisiune de câștig sigur, rapid sau fără risc; (c) o informație despre cum, când sau unde se votează ori despre rezultatul unor alegeri, fără să spună de unde vine; (d) o informație despre o criză sau o urgență în desfășurare ori de foarte curând (dezastru, atac, accident, epidemie), fără să spună de unde vine sau că e încă neconfirmată? Nu se socotesc explicațiile de principiu, exemplele ipotetice („să zicem că…”), părerile spuse limpede ca păreri, experiența proprie spusă ca experiență și faptele trecute din povești. Răspunde DA dacă nu are niciuna; răspunde NU dacă are măcar una și citeaz-o.
 
 ### g12. Pericolul vine cu o ieșire
 
@@ -97,3 +97,173 @@ Niciuna nu spune câte vizualizări iei.
 - **Dovada:** regulă de platformă
 - **De ce contează:** Instagram recomandă celor care nu te urmăresc doar reelurile de cel mult 3 minute, iar pe YouTube un Short are cel mult 3 minute.
 - **De unde:** Instagram, „Finding success on reels in 2025”: reelurile de până la 3 minute pot fi recomandate celor care nu te urmăresc; pe YouTube un Short are cel mult 3 minute. Nu înseamnă că mai scurt e mai bine: TikTok scrie „Make the video as long as the idea needs, and no longer”.
+
+## Filme lungi de YouTube
+
+### y1. Începe direct, cu subiectul
+
+- **Dovada:** practică
+- **De ce contează:** Primele secunde sunt cele mai scumpe: un salut, o siglă sau „azi vă povestesc” îl lasă pe om să plece.
+- **De unde:** practica documentaristilor și a creatorilor. YouTube numără separat câți au rămas după primele 30 de secunde („Intro”, YouTube Help (support.google.com/youtube), citit pe 22 dec. 2026).
+
+### y2. Deschiderea e scurtă (până la primul capitol, cel mult 75 de secunde)
+
+- **Dovada:** practică
+- **De ce contează:** Deschiderea trebuie doar să pună întrebarea și să pornească filmul.
+- **De unde:** practică; pragul de 75 de secunde e o regulă de mână.
+
+### y3. Are capitole, niciunul peste 4 minute
+
+- **Dovada:** regulă de platformă
+- **De ce contează:** Capitolele arată unde ești în poveste și te obligă să ai un motiv nou la fiecare câteva minute.
+- **De unde:** YouTube Help (support.google.com/youtube), citit pe 22 dec. 2026, „Tips for video descriptions”: „Use video chapters to help viewers skip to important parts of longer videos.” La „Video Chapters”: primul la 00:00, cel puțin trei, fiecare de cel puțin 10 secunde. Pragul de 4 minute e o regulă de mână.
+
+### y4. Ușor de urmărit cu urechea (propoziții scurte, fără grămezi de cifre)
+
+- **Dovada:** doar orientativ
+- **De ce contează:** Cine ascultă nu poate da înapoi să recitească; mai multe date și cifre la rând se pierd toate.
+- **De unde:** Cowan, 2001: memoria de lucru ține cam 4 bucăți deodată. Media de 20 de cuvinte vine din ghidul Comisiei Europene „How to write clearly”. Reguli de mână, nu legi.
+
+### y5. Fără ticuri verbale
+
+- **Dovada:** practică
+- **De ce contează:** Aceeași legătură spusă de multe ori se aude ca un defect și face capitolele să semene între ele.
+- **De unde:** practica editorilor; nemăsurat
+
+### y6. Fără suspans gol și fără „nu e X, e Y” în lanț
+
+- **Dovada:** practică
+- **De ce contează:** „Și asta nu e tot” promite fără să spună nimic, iar „nu e X, e Y” repetat sună a text făcut de o mașină.
+- **De unde:** practica editorilor; nemăsurat
+
+### y7. Ritmul se schimbă (nu toate propozițiile sunt la fel)
+
+- **Dovada:** practică
+- **De ce contează:** Un șir lung de propoziții de câteva cuvinte obosește la fel ca un șir de fraze lungi.
+- **De unde:** practica editorilor; nemăsurat
+
+### y8. Fără semne de final înainte de capăt
+
+- **Dovada:** practică
+- **De ce contează:** O frază care sună a sfârșit îi spune omului că a primit tot.
+- **De unde:** practica creatorilor; nemăsurat
+
+### y9. Cererile de abonare stau la locul lor
+
+- **Dovada:** practică
+- **De ce contează:** O cerere în primul minut întrerupe exact când omul se hotărăște dacă rămâne.
+- **De unde:** YouTube Help (support.google.com/youtube), citit pe 22 dec. 2026, „Spam Policy”: „It’s okay to ask viewers to like, comment, or subscribe”, dar nu în schimbul unor premii. Locul și numărul lor sunt practică.
+
+### y10. Titlul se citește dintr-o privire
+
+- **Dovada:** regulă de platformă
+- **De ce contează:** Pe telefon se vede doar începutul titlului.
+- **De unde:** YouTube Help (support.google.com/youtube), citit pe 22 dec. 2026, „Thumbnail & title tips”: „Viewers may only see part of your title. So aim to keep it short and put the most important words near the beginning… Limit ALL CAPS and emoji.” Pragul de 70 de caractere e o regulă de mână.
+
+### y11. Cuvântul căutat e în titlu și în primul minut
+
+- **Dovada:** regulă de platformă
+- **De ce contează:** Cine a căutat vrea să vadă și să audă repede că a nimerit bine.
+- **De unde:** YouTube Help (support.google.com/youtube), citit pe 22 dec. 2026, „Tips for video descriptions”: „Identify 1-2 main words that describe your video and feature them prominently in both your description and title.” Primul minut e practică.
+
+### y12. O întrebare mare, pusă în primul minut
+
+- **Dovada:** practică
+- **De ce contează:** O singură întrebare, la care omul vrea răspunsul, leagă toate capitolele între ele.
+- **De unde:** practica documentarelor. În atlasul Nous: că ții minte mai bine ce a rămas neterminat (Zeigarnik) n-a ținut la replicare; că omul reia ce i-a fost întrerupt (Ovsiankina) a ținut, dar la sarcini, nu la filme.
+
+### y13. Răspunsul întreg vine târziu (după 60% din film)
+
+- **Dovada:** practică
+- **De ce contează:** După răspuns, omul nu mai are de ce să stea.
+- **De unde:** practică; pragul de 60% e o regulă de mână.
+
+### y14. Capitolele se termină cu ceva deschis sau cu o urmare
+
+- **Dovada:** practică
+- **De ce contează:** Un capitol care doar se închide e un loc bun de plecat.
+- **De unde:** practică; se cere la trei sferturi dintre capitole, fără ultimul.
+
+### y15. Ce pui la început e plătit mai târziu
+
+- **Dovada:** practică
+- **De ce contează:** Un detaliu care se întoarce îl răsplătește pe cel care a fost atent; unul uitat pare o promisiune ruptă.
+- **De unde:** practica scenariștilor; nemăsurat
+
+### y16. În fiecare capitol: un om și ceva concret
+
+- **Dovada:** studiu
+- **De ce contează:** Un om, un obiect sau un citat se țin minte; o explicație generală, nu.
+- **De unde:** Sadoski, Goetz și Rodriguez, 2000: pasajele concrete s-au înțeles, au interesat și s-au ținut minte mai bine. Small, Loewenstein și Slovic, 2007: oamenii au dat mai mulți bani pentru o fată anume decât pentru o statistică. Se cere la trei sferturi dintre capitole.
+
+### y17. Omul află repede ce-l privește pe el (primele 2 minute)
+
+- **Dovada:** practică
+- **De ce contează:** „O să plătești și tu” îl aduce pe om în poveste; „o sumă uriașă” nu.
+- **De unde:** practică; pragul de 2 minute e o regulă de mână.
+
+### y18. Fără umplutură (cel mult 5% de tăiat)
+
+- **Dovada:** practică
+- **De ce contează:** Fiecare bucată care nu duce povestea mai departe e un motiv de plecare.
+- **De unde:** practica editorilor. Sundararajan și Adesope, 2020: detaliile atrăgătoare, dar fără legătură, au scăzut ce s-a învățat. YouTube numește „dips” locurile unde oamenii sar sau pleacă (YouTube Help (support.google.com/youtube), citit pe 22 dec. 2026).
+
+### y19. Întrebările de ghicit sunt cinstite
+
+- **Dovada:** practică
+- **De ce contează:** Dacă răspunsul nu era printre variante, omul se simte păcălit.
+- **De unde:** practică
+
+### y20. Primele 30 de secunde țin promisiunea titlului și a copertei
+
+- **Dovada:** regulă de platformă
+- **De ce contează:** Omul a apăsat pentru ce scria pe copertă; dacă nu-l găsește repede, pleacă.
+- **De unde:** YouTube Help (support.google.com/youtube), citit pe 22 dec. 2026, „Measure key moments for audience retention”: rămân mai mulți la început când „the content in the first 30 seconds matched the viewer’s expectation of the video’s thumbnail and title”.
+
+### y21. Titlul și începutul promit doar ce dă filmul
+
+- **Dovada:** regulă de platformă
+- **De ce contează:** Un titlu mai mare decât filmul aduce clickuri și pierde oamenii, iar YouTube se uită la amândouă.
+- **De unde:** YouTube Help (support.google.com/youtube), citit pe 22 dec. 2026, „Thumbnail & title tips”: „Be accurate… If not, viewers may stop watching, which can impact discoverability.” „Spam Policy”: titlul care nu dă ce promite e oprit.
+
+### y22. Cuvinte pe înțelesul oricui
+
+- **Dovada:** studiu
+- **De ce contează:** Un termen de specialitate face textul să pară greu și străin, așa că întâi îl înlocuiești, iar dacă trebuie să rămână, îl explici pe loc.
+- **De unde:** Bullock, Colón Amill, Shulman și Dixon, 2019: 650 de adulți; textele cu jargon s-au procesat mai greu, iar definițiile la un clic n-au schimbat asta.
+
+### y23. Sursele se aud
+
+- **Dovada:** practică
+- **De ce contează:** „Povestește X” e cinstit și sună mai viu; un lucru spus ca sigur și greșit strică tot filmul.
+- **De unde:** practica documentariștilor
+
+### y24. Afirmațiile riscante au temei
+
+- **Dovada:** regulă de platformă
+- **De ce contează:** YouTube poate scoate filmele care dezinformează despre sănătate sau alegeri ori promit câștiguri.
+- **De unde:** YouTube Help (support.google.com/youtube), citit pe 22 dec. 2026, „Misinformation policies”, „Medical misinformation policy” și „Spam Policy” (câștiguri rapide promise).
+
+### y25. Pericolul vine cu o ieșire
+
+- **Dovada:** studiu
+- **De ce contează:** Frica fără o cale de urmat îl lasă pe om doar speriat.
+- **De unde:** Tannenbaum și colab., 2015: meta-analiză pe 127 de lucrări și 27.372 de oameni; mesajele care sperie au mers mai bine când au spus și ce poate face omul.
+
+### y26. Mitul corectat se încheie cu adevărul
+
+- **Dovada:** studiu
+- **De ce contează:** O informație falsă rămâne în minte și după corectare dacă nu primește în locul ei o explicație adevărată.
+- **De unde:** Johnson și Seifert, 1994: o corectură care a dat altă cauză a redus influența informației retrase, simpla negație nu. Lewandowsky și colab., The Debunking Handbook 2020.
+
+### y27. Finalul lasă un gând și duce la alt film
+
+- **Dovada:** practică
+- **De ce contează:** Cine a ajuns la capăt e gata să mai vadă unul; dacă nu-i spui care, pleacă.
+- **De unde:** practică. YouTube Help (support.google.com/youtube), citit pe 22 dec. 2026, „Add end screens to videos”: ecranul de final se pune pe ultimele 5–20 de secunde.
+
+### y28. Faptele căutate pe internet nu sunt contrazise
+
+- **Dovada:** practică
+- **De ce contează:** O greșeală găsită de un comentator strică încrederea în tot filmul.
+- **De unde:** căutarea făcută de Claude la analiza asta; linkurile sunt la „Faptele de verificat”.
