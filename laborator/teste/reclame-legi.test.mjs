@@ -420,6 +420,21 @@ describe("regulile din legile noi", () => {
   it(`${CINSTITE.length} de texte cinstite, din tot felul de meserii: niciun semnal`, () => {
     for (const row of CINSTITE) assert.deepEqual(says(row), [], row[2].slice(0, 90));
   });
+  it("tac și când omul n-a spus ce e, cum vine un text din căsuța de acasă", () => {
+    /* un articol fără nimic lângă el chiar arată ca un anunț; restul se recunosc din vorbe */
+    for (const [kind, what, text] of CINSTITE)
+      if (kind === ANY && !/articol/.test(what))
+        assert.deepEqual(says([kind, "", text]), [], text.slice(0, 90));
+    for (const text of [
+      "Bunico, îți scriem toți trei, pentru că te iubim. Venim de Paște.",
+      "Ii dau doar 10 lei pe zi de buzunar, crezi ca e putin?",
+      "Abonamentul la sala ma costa 4 lei pe zi, mai putin decat o cafea. Hai si tu!",
+      "Mi-au facturat abonamentul cu 20 de lei în plus, doar luna asta. Știi la cine sun?",
+      "Comanda tot de pe site-ul ala, au preturi foarte bune si ajunge a doua zi.",
+      "O să te sun cât mai repede, sunt încă la medic. Totul e bine.",
+    ])
+      assert.deepEqual(says([ANY, "", text]), [], text);
+  });
   it(`${RELE.length} de texte rele, scrise fără să ne uităm la tipare: le prinde regula lor`, () => {
     for (const [id, ...row] of RELE)
       assert.ok(failed(rule(id, row)), `${id}: ${row[2].slice(0, 90)}`);
@@ -489,12 +504,34 @@ describe("ce scrie lângă fiecare", () => {
       assert.ok(failed(r) && !r.stop, soft[2]);
     }
   });
+  it("suma pe zi oprește doar unde sigur nu se plătește cu ziua; altfel întreabă", () => {
+    const unsure = rule("r60", [POST, "", "Apă bună, doar 90 de bani pe zi. Comandă filtrul azi."]);
+    assert.ok(failed(unsure) && !unsure.stop);
+    assert.match(unsure.detail, /pe lună sau pe an\. Dacă se plătește chiar cu ziua, spune asta$/);
+    /* de la 10 lei în sus, „doar” stă și lângă un tarif cinstit */
+    assert.ok(
+      rule("r60", [POST, "", "Stau cu bunica ta, doar 45 de lei pe zi. Am recomandări."]).na,
+    );
+    /* pragul de la care livrarea e gratuită nu e prețul întreg */
+    const over = "Doar 3 lei pe zi! Livrare gratuită pentru toate comenzile de peste 200 de lei.";
+    assert.ok(failed(rule("r60", [AD, "", over])));
+  });
   it("totalul e socotit când se poate, și nu când ar ieși greșit", () => {
     assert.match(say("r61", CASES.r61.pica[0]), /^„Pentru doar 60 de lei în plus”: .* 209 lei$/);
     assert.match(say("r61", CASES.r61.pica[1]), /^„\+40 lei”: scrie și cât costă cu totul$/);
     assert.match(say("r61", CASES.r61.pica[4]), /sunt 3 sume de adunat.*fac 11\.450 de lei$/);
     const part = [ANY, "deviz", "Manoperă 900 lei. Materiale 600 lei. Avans la semnare 500 lei."];
     assert.doesNotMatch(say("r61", part), /La un loc/);
+    /* pragul de livrare nu e un preț la care se adună diferența */
+    const over =
+      "Cu doar 30 de lei în plus iei setul mare. Livrare gratuită pentru comenzile de peste 200 de lei.";
+    assert.doesNotMatch(say("r61", [POST, "", over]), /adică/);
+    /* se alege una dintre ele, deci nu se adună */
+    for (const text of [
+      "Varianta 1: manoperă și materiale, 5.000 de lei. Varianta 2: doar manopera, 3.000 de lei.",
+      "Manopera 3.000 lei. Daca vreti, montajul il facem tot noi, 400 lei.",
+    ])
+      assert.ok(rule("r61", [ANY, "ofertă pentru zugrăvit", text]).na, text);
   });
   it("lauda de lângă o sumă se scoate, cea fără sumă se înlocuiește cu ea", () => {
     assert.match(say("r62", CASES.r62.pica[4]), /^„preț foarte corect”: scoate lauda, lasă suma/);
@@ -506,6 +543,17 @@ describe("ce scrie lângă fiecare", () => {
       "La cel mai bun preț! Cu 30 de lei în plus iei și husa. Curier 19 lei.",
     ];
     assert.match(say("r62", only), /scrie suma în locul laudei$/);
+  });
+  it("cel mai mic preț din ultimele 30 de zile, cerut de lege, nu e o laudă și nu cere dovadă", () => {
+    for (const text of [
+      "Acum 99 lei. Cel mai mic preț practicat în ultimele 30 de zile: 119 lei.",
+      "99 lei. Cel mai mic pret (30 zile): 119 lei",
+    ]) {
+      const { res, claims } = P.checkAd({ kind: PAGE, text });
+      assert.ok(res.find((r) => r.id === "r62").na, text);
+      assert.deepEqual(claims, [], text);
+    }
+    assert.ok(failed(rule("r62", [PAGE, "", "Avem cel mai mic preț din oraș: 119 lei."])));
   });
   it("prescurtările se arată cu vorbele lor", () => {
     assert.equal(say("r66", CASES.r66.pica[0]), "„pt”, „mrc”: scrie „pentru”, „mulțumesc”");
@@ -524,6 +572,43 @@ describe("ce scrie lângă fiecare", () => {
     assert.match(name.detail, /^spui cine ești; spune tot atunci și că suni cu o ofertă$/);
     assert.ok(!name.stop);
     assert.match(say("r70", CASES.r70.pica[1]), /^începi cu „selectat”, dar vinzi ceva/);
+  });
+  it("cine e sunat nu trebuie să spună că vinde; legea vorbește de cel care sună", () => {
+    for (const [what, text] of [
+      ["ce spun la telefon când mă sună un client", "Bună ziua! Da, mai avem, costă 240 de lei."],
+      ["text pentru robotul de la telefon", "Buna ziua! Ati sunat la florarie. Buchet: 90 lei."],
+      ["discuție la telefon, vânzare", "Bună ziua, mulțumim că ați sunat! Oferta e 300 de lei."],
+    ])
+      assert.ok(rule("r70", [ANY, what, text]).na, what);
+    /* nu scrie că e o vânzare: ce lipsește e un sfat, nu o oprire */
+    const maybe = rule("r70", [ANY, "ce spun la telefon", "Bună ziua! Masa costă 900 de lei."]);
+    assert.ok(failed(maybe) && !maybe.stop);
+  });
+  it("o scuză care spune și ce s-a întâmplat rămâne la Claude", () => {
+    const answer = (text) => rule("r73", [ANY, "răspuns la o reclamație", text]);
+    assert.equal(
+      answer("Ne pare rău pentru situația creată de colegul nostru, care v-a adus supa rece."),
+      undefined,
+    );
+    assert.ok(failed(answer("Ne cerem scuze pentru neplăceri și vă mulțumim pentru înțelegere!")));
+  });
+  it("codul produsului și cel de la ușă nu sunt coduri de reducere", () => {
+    for (const text of [
+      "Scaun de birou, cod SC204, redus cu 20%, la 389 lei.",
+      "Foloseste codul B1200 la poarta. La a doua vizita ai 10% reducere.",
+    ])
+      assert.ok(rule("r64", [POST, "", text]).na, text);
+    assert.ok(failed(rule("r64", [POST, "", "COD: VARA20 = -20% la rochii"])));
+  });
+  it("„retur gratuit 30 de zile” nu e o probă care devine abonament", () => {
+    const shop = "Haine pentru bebeluși. Retur gratuit 30 de zile. Plata cu cardul. Contul meu.";
+    assert.ok(!failed(rule("r24", ["pagina-acasa", "", shop])));
+    const app = "Încearcă aplicația 30 de zile gratuit. Introdu cardul și gata.";
+    assert.ok(rule("r24", [AD, "", app]).stop);
+  });
+  it("sursele spun și unde se opresc studiile", () => {
+    assert.match(P.R_META.r62.src, /cerere exagerată.*lângă o cerere obișnuită n-a schimbat nimic/);
+    assert.match(P.R_META.r71.src, /211 studenți.*1\.277 de clienți adevărați.*o legătură, nu/);
   });
   it("„Livrare gratuită” singur, când pragul stă în alt rând, oprește reclama Google", () => {
     const got = rule("r24", CASES.r24.pica[2]);
