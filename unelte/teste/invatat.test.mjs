@@ -5,8 +5,11 @@ import path from "node:path";
 import { after, describe, it } from "node:test";
 import { catiTrebuie, douaProportii, impreuna } from "../cifre.mjs";
 import { acelasiOm, alCui } from "../git.mjs";
+import { fromPage } from "../../laborator/construieste.mjs";
+import { peScurt } from "../inceput.mjs";
 import { dinArgumente, invata } from "../invata.mjs";
 import {
+  VALORI,
   citeste,
   contraziceri,
   parPeDos,
@@ -287,6 +290,11 @@ describe("restul", () => {
         "|",
       ),
     );
+  });
+  it("fiecare scop are un nume pe înțeles, și în unelte, și în pagină", () => {
+    const { INV_LA } = fromPage(["INV_LA"]);
+    assert.deepEqual(Object.keys(INV_LA).sort(), [...VALORI.la].sort());
+    for (const la of VALORI.la) assert.doesNotMatch(peScurt(nota({ la })), /undefined/, la);
   });
   it("cifrele se potrivesc cu tabelele cunoscute", () => {
     const test = douaProportii({ facut: 36, vazut: 1200 }, { facut: 55, vazut: 1180 });

@@ -4,6 +4,7 @@ const INV_SENS = { ajuta: "ajută", strica: "strică", "nu-conteaza": "nu contea
 const INV_LA = {
   oprire: "oprirea din derulat",
   tinere: "cât stau oamenii",
+  vizualizari: "la câți ajunge",
   clic: "clicuri",
   comanda: "comenzi",
   incredere: "încredere",

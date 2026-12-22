@@ -32,6 +32,7 @@ import { cate } from "./simplu.mjs";
 const LA = {
   oprire: "oprirea din derulat",
   tinere: "cât stau",
+  vizualizari: "la câți ajunge",
   clic: "clicuri",
   comanda: "comenzi",
   incredere: "încredere",
