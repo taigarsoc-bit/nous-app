@@ -164,6 +164,97 @@ async function main() {
     assert.match(await tab.inputValue("#nScript"), /\[CADRU: gaura, de sus\]/);
     await done(tab);
   });
+  check("spune ce a luat drept notă de imagine, iar restul e rostit", async () => {
+    const tab = await open("?ms=5");
+    await analyse(
+      tab,
+      "film",
+      "Telefonul meu, după o lună",
+      "Telefonul costă 2.300 de lei.\n\nEcran: are 6,7 inci și se vede bine la soare.\n\nBaterie: ține o zi și jumătate.\n\n[CADRU: telefonul pe masă]\n\nVideo: cadru larg cu lacul\n\n(râde) Nota: 8 din 10.",
+    );
+    const list = (what) => tab.locator(`#resCard details[data-${what}] li`).allTextContents();
+    assert.match(await tab.innerText("details[data-skip] summary"), /^3 rânduri sau paranteze/);
+    assert.deepEqual(await list("skip"), [
+      "[CADRU: telefonul pe masă]",
+      "Video: cadru larg cu lacul",
+      "(râde)",
+    ]);
+    assert.deepEqual(await list("loud"), [
+      "Ecran: are 6,7 inci și se vede bine la soare.",
+      "Nota: 8 din 10.",
+    ]);
+    const doc = await tab.evaluate(() => Object.values(window.__DB.films)[0]);
+    assert.deepEqual([doc.sentences, doc.words], [4, 25]);
+    await done(tab);
+  });
+  check("citatele, numele și marcajele rămân ale lor în textul nou", async () => {
+    const tab = await open("?ms=5");
+    const lines = (...list) => list.map((one) => JSON.stringify(one)).join("\n");
+    await tab.evaluate(
+      (say) => (window.__SAY = say),
+      [
+        [
+          "ÎMBUNĂTĂȚEȘTI bucata",
+          lines(
+            { op: "schimba", de_la: 4, pana_la: 4, text: "Nu mai merită." },
+            { op: "adauga", dupa: 6, text: "[Mihai] Și i-ai ascultat sfatul?" },
+            { op: "taie", de_la: 8, pana_la: 8 },
+            { op: "schimba", de_la: 10, pana_la: 10, text: "Avea în spate 3 saci." },
+            { op: "schimba", de_la: 11, pana_la: 11, text: "[Vecina] N-am știut nimic." },
+          ),
+        ],
+        [
+          "Ești redactor de fapte",
+          lines({ i: 1, v: "la fel" }, { i: 2, v: "la fel" }, { i: 3, v: "la fel" }),
+        ],
+      ],
+    );
+    const talk = [
+      "Mihai: Cum a fost anul pentru albine?",
+      "Ion: Seceta a venit devreme. Vecinul mi-a zis: “Vinde tot. Nu mai are rost. Albinele mor oricum.” N-am vândut.",
+      "Mihai: Și cu stupii furați?",
+      "**Vecina:** Eu am văzut tot. Era ora zece și a venit o mașină albă. Avea 3 [de verificat] saci în spate.",
+      "Ion: Eu n-am știut nimic.",
+    ].join("\n\n");
+    await analyse(tab, "film", "Anul albinelor", talk);
+    const seen = await tab.evaluate(() => document.querySelector("#sec-rewrite").textContent);
+    assert.match(seen, /Propuneri respinse de laborator \(2\)/);
+    assert.match(seen, /schimba un citat/);
+    assert.match(seen, /era scrisă pentru „Vecina”, dar acolo vorbește „Ion”/);
+    const asked = await tab.evaluate(() => window.__PROMPTS.find((p) => p.includes("redactor de")));
+    assert.match(asked, /NOU \(spune Mihai\): Și i-ai ascultat sfatul\?/);
+    assert.match(asked, /VECHI: \[Vecina\] Eu am văzut tot\./);
+    await tab.click("[data-use-film]");
+    assert.equal(
+      await tab.inputValue("#nScript"),
+      talk
+        .replace("Mihai: Și cu", "Mihai: Și i-ai ascultat sfatul? Și cu")
+        .replace("Eu am văzut tot. ", "")
+        .replace("Avea 3 [de verificat] saci în spate.", "Avea în spate 3 [de verificat] saci."),
+    );
+    await done(tab);
+  });
+  check("o analiză cu altă împărțire a textului nu-și pune schimbările la întâmplare", async () => {
+    const tab = await open("?ms=5");
+    await analyse(tab, "film", "Lacul care a plecat", film);
+    await tab.evaluate(async () => {
+      const [id, doc] = Object.entries(window.__DB.films)[0];
+      const db = await window.claude.use("db");
+      doc.analysis.version = "film-1";
+      await db.doc(`films/${id}`).set({ ...doc, sentences: doc.sentences - 3 });
+    });
+    await tab.waitForTimeout(300);
+    assert.match(await tab.innerText("#sec-rewrite"), /variantă mai veche a laboratorului/);
+    assert.equal(await tab.locator("[data-use-film], [data-rerun=failed]").count(), 0);
+    await again(tab, "all");
+    assert.doesNotMatch(await tab.innerText("#resCard"), /variantă mai veche a laboratorului/);
+    assert.equal(await tab.locator("[data-use-film]").count(), 1);
+    // Și analiza veche, deschisă din listă, spune același lucru.
+    await tab.evaluate(() => (document.querySelector("details[data-old]").open = true));
+    await tab.click("[data-old-open]");
+    assert.match(await tab.innerText("#sec-rewrite"), /variantă mai veche a laboratorului/);
+    await done(tab);
+  });
   check("cifrele de la YouTube se citesc corect", async () => {
     const tab = await open("?ms=5");
     await analyse(tab, "film", "Lacul care a plecat", film);

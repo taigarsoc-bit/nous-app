@@ -321,6 +321,9 @@
   const answer = (p, o) => {
     const ad = p.includes("<material>") ? adAnswer(p, o) : undefined;
     if (ad !== undefined) return ad;
+    /* un test poate pune el răspunsul: [ce scrie în cerere, ce răspunde Claude] */
+    const said = (window.__SAY || []).find(([part]) => p.includes(part));
+    if (said) return said[1];
     if (p.includes("Fă-i HARTA")) {
       if (MODE === "mapfail" && !window.__resume) throw { code: "upstream_error", message: "x" };
       const nums = numbered(p),

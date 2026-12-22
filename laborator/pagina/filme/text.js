@@ -37,50 +37,229 @@ const keyR = (s) =>
   foldR(s)
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
-/* cine vorbește: „Mihai: …”, măcar de două ori; numele se păstrează lângă propoziții. Naratorul se socotește doar când mai vorbește cineva */
+/* ghilimelele de orice fel: „…”, „…“, “…”, "…", «…», ,,…”, ,,…'' și ‘…’. Întoarce locul fiecărui citat; unul poate ține mai multe propoziții sau paragrafe.
+   from = felul de ghilimele, când textul începe în mijlocul unui citat; \u0001 ține locul unui titlu sau al unui nume, iar un citat nu trece peste el */
+const Q_CLOSE = {
+  "„": "”“\"''",
+  ",,": "”“\"''",
+  "“": '”"“',
+  "”": '”"',
+  '"': '"”',
+  "«": "»",
+  "''": "''",
+  "‘": "’",
+};
+function quoteSpans(t, from) {
+  /* apostroful ține și loc de ghilimele („a zis: 'Nu mai avem lac.'”), dar mai des e doar o literă lipsă („da' nu”) */
+  t = t.replace(/(:\s*|^|[\s(])'(\p{Lu}[^'\n]{6,}?)'(?![\p{L}\d'])/gu, (m, a, s) =>
+    a.includes(":") || /[.!?…,]$/.test(s) ? `${a}‘${s}’` : m,
+  );
+  const spans = [],
+    st = from ? [{ k: from, a: 0 }] : [];
+  /* închiderea a fost uitată: e citat măcar până la capătul propoziției */
+  const lost = (end) => {
+    const x = t.slice(st[0].a, end),
+      m = x.match(/^[\s\S]*?[.!?…]+["”“»'’)\]]*(?=\s|$)/);
+    if (st[0].k !== "‘") spans.push([st[0].a, st[0].a + (m ? m[0] : x.trimEnd()).length]);
+    st.length = 0;
+  };
+  for (const m of t.matchAll(/,,|''|[„“”"«»‘’\u0001]|\n[ \t]*\n/g)) {
+    const c = m[0],
+      i = m.index;
+    if (c === "\u0001") {
+      if (st.length) lost(i);
+      continue;
+    }
+    if (c[0] === "\n") {
+      if (!st.length) continue;
+      const k = st[0].k,
+        rest = t.slice(i + c.length, i + 1500).trimStart(),
+        next = rest.match(/,,|''|[„“”"«»‘’\u0001]/);
+      /* un citat pe mai multe paragrafe: fiecare începe cu ghilimele sau se închid abia la ultimul */
+      if (rest.startsWith(k)) {
+        spans.push([st[0].a, i]);
+        st.length = 0;
+      } else if (!next || !Q_CLOSE[k].includes(next[0]) || !/\S$/.test(rest.slice(0, next.index)))
+        lost(i);
+      continue;
+    }
+    const before = t[i - 1] ?? " ",
+      after = t[i + c.length] ?? " ";
+    const opens =
+      (!/[\p{L}\p{N}.!?…,;)%]/u.test(before) && /[\p{L}\p{N}„“«"'‘(\[…*_–—-]/u.test(after)) ||
+      (!st.length &&
+        c === '"' &&
+        /^\s\s$/.test(before + after) &&
+        /^[^\n"]+ "/.test(t.slice(i + 1)));
+    const at = opens ? -1 : st.findLastIndex((x) => Q_CLOSE[x.k].includes(c));
+    if (at >= 0) {
+      if (!at) spans.push([st[0].a, i + c.length]);
+      st.length = at;
+    } else if (Q_CLOSE[c] && (opens || c === "„" || c === "«")) st.push({ k: c, a: i });
+  }
+  const open = st.length ? { k: st[0].k, a: st[0].a } : null;
+  if (open) lost(t.length);
+  return { spans, open };
+}
+/* ce se aude dintr-o bucată a textului */
+const heardF = (F, a, b) => {
+  let t = "";
+  for (let i = a; i < b; i++) if (!F.hid[i]) t += F.raw[i];
+  return t.replace(/\s+/g, " ").trim();
+};
+/* propozițiile unui rând, ca la clipuri, cu două deosebiri: un citat lung se împarte și el (altfel pare o singură propoziție de 50 de cuvinte), iar „Unde e apa?” a întrebat Toma rămâne una singură */
+function splitFilm(l) {
+  const q = l.replace(/[„«]/g, '"'),
+    o = [];
+  let at = 0;
+  for (const s of splitLine(q)) {
+    const a = q.indexOf(s, at);
+    if (a < 0) continue;
+    at = a + s.length;
+    const p = o.at(-1),
+      todo = p && s.match(/^\[de verificat[^\]]*\]\s*/i);
+    if (p && /^\p{Ll}/u.test(s) && /[!?…]["”“»'’]+$/.test(q.slice(p[0], p[1]))) p[1] = at;
+    else if (todo) {
+      /* marcajul ține de ce s-a spus înaintea lui */
+      p[1] = a + todo[0].trimEnd().length;
+      if (/[\p{L}\p{N}]/u.test(s.slice(todo[0].length))) o.push([a + todo[0].length, at]);
+    } else o.push([a, at]);
+  }
+  return o;
+}
+/* prenume des întâlnite: după ele știu că „Vasile: …” e un om care vorbește și că „Maria” nu era în script */
+const F_NAMES = new Map(
+  "Adela Adi Adina Adrian Adriana Agata Alex Alexandra Alexandru Alin Alina Amalia Ana Anastasia Anca Andra Andreea Andrei Angela Anghel Anton Antonia Aurel Aurelia Aurelian Aurora Axinte Beatrice Bianca Bogdan Călin Camelia Carla Carmen Carol Cătălin Cătălina Cecilia Cezar Ciprian Clara Claudia Claudiu Codrin Constantin Corina Cornel Cornelia Cosmin Costel Costică Costin Cristi Cristian Cristina Dan Dana Daniel Daniela Daria Darius David Delia Denis Denisa Diana Dinu Doina Domnica Dora Dorel Dorin Dorina Doru Dragoș Dumitru Ecaterina Eduard Elena Elisabeta Eliza Emanuel Emil Emilia Eugen Eugenia Eva Felicia Felix Filip Flavia Flaviu Floarea Florea Florentina Florian Florica Florin Gabi Gabriel Gabriela George Georgeta Georgiana Gheorghe Ghiță Gică Gigi Gina Grigore Haralambie Horațiu Horia Iacob Iancu Ileana Ilie Ilinca Ioan Ioana Ion Ionel Ionuț Iosif Irina Iulia Iulian Iuliana Iustin Larisa Laura Laurențiu Lavinia Lenuța Leon Leonard Letiția Lia Lidia Ligia Liliana Liviu Livia Loredana Luca Lucia Lucian Ludovic Luiza Luminița Mădălina Magda Magdalena Manole Mara Marcel Marcela Margareta Maria Marian Mariana Marilena Marin Marina Marius Marta Matei Matilda Mihaela Mihai Mihail Mihnea Mioara Mircea Mirela Miron Miruna Mitică Monica Nadia Natalia Neculai Nelu Nicoleta Nicolae Nicu Nicușor Nina Oana Octavian Olga Olimpia Otilia Ovidiu Paraschiva Paul Paula Pavel Petre Petrică Petru Petronela Rada Radu Raluca Ramona Rareș Raul Răzvan Rebeca Remus Robert Rodica Romeo Roxana Ruxandra Sabin Sabina Sanda Sandu Sebastian Sergiu Silvia Silviu Simion Simona Smaranda Sofia Sonia Sorin Sorina Stan Ștefan Ștefania Stela Stelian Tatiana Teodor Teodora Tiberiu Titu Toader Toma Traian Tudor Valentin Valentina Valeria Valeriu Vasile Vasilica Vera Veronica Victor Victoria Viorel Viorica Virgil Virginia Vlad Vladimir Zamfir Zamfira Zoe"
+    .split(" ")
+    .map((n) => [foldR(n), norm(n)]),
+);
+/* etichete întregi, din rădăcini cu terminațiile lor, fără diacritice: „vecin”, „vecina”, „vecinii”. Doar cu terminațiile astea, ca „Drumul” să nu fie „Dr.”, iar „Copilăria” un copil */
+const labelRe = (roots, whole) =>
+  new RegExp(
+    `^(?:un |o )?(?:(?:${roots.replace(/ /g, "|")})(?:a|e|ea|ei|ele|elor|i|ii|ile|ilor|l|le|lui|o|u|ul|ule|ului|uri|urile)?|${whole})(?: .*)?$`,
+  );
+/* cine poate avea o replică fără să aibă nume: „Vecina: …”, „Vorbitor 1: …” */
+const F_ROLE = labelRe(
+  "vorbitor speaker invitat gazd moderator moderatoar reporter reporterit jurnalist ziarist prezentator prezentatoar intervievat interlocutor participant martor vecin primar viceprimar preot parint medic doctor doctorit asistent profesor profesoar invatator invatatoar elev student politist procuror avocat judecator judecatoar sofer pescar cioban paznic inginer geolog cercetator cercetatoar director directoar patron patroan sef angajat client vanzator vanzatoar pacient bunic bunicut mam matus unchi nepot nepoat frat colonel maior capitan locotenent sergent comandant soldat ministr presedint regin actor actrit regizor antrenor jucator jucatoar arbitr barbat femei fetit copil baiat baiet batran domn doamn domnisoar localnic locuitor locatar taran taranc satean satenc saten trecator trecatoar calator calatoar strain prieten coleg scriitor scriitoar muncitor muncitoar marinar pilot hangi morar fermier apicultor padurar portar turist agent candidat deputat inculpat acuzat arestat arheolog psiholog psiholoag bucatar mester multim",
+  "(?:general|mecanic|istoric|operator|specialist)(?:ul|ului)|(?:persoana|personaj|personajul|voce|vocea|host|player)(?= \\d)|om|omul|oamenii|fata|copii|copiii|fiul|fiica|ghidul|sora|surorile|sotul|sotia|sotie|sotii|tata|tatal|tati|tataie|mamaie|tanarul|tanara|tinerii|regele|cineva|toti|amandoi|toata lumea|dl|dna|dr|prof|nea|nenea|tanti",
+);
+/* etichete care nu sunt oameni: „Baterie: …”, „Preț: …” */
+const F_THING = labelRe(
+  "bateri ecran pret camer procesor procesoar memori stocar design culoar culor material motor motoar consum garanti plus minus avantaj dezavantaj verdict scor total durat locati localitat oras judet regiun adres telefon telefoan email site program bilet traseu trasee distant transport sfat avertisment definiti cauz efect simptom tratament metod ipotez dovad dovez argument variant optiun surs link subiect perioad numar numer varst inaltim timp porti calori unelt obiectiv buget benefici risc situati context drum profil profit dimensiun greutat marim lungim latim vitez puter autonomi confort miros cazar plaj problem soluti concluzi exempl rezultat ingredient tax impozit salari credit venit cheltuiel economi fapt teori etap",
+  "cost|costul|costuri|costurile|data|date|datele|ora|ore|orele|orar|orarul|loc|locul|locuri|tara|tari|vreme|vremea|important|tema|teme|anul|anii|nume|numele|morala|gust|gustul|dobanda|rata|rate|ratele|bani|banii|piese|pasi|pasii|[a-z]{2,}(?:[iucrp]tie|[iucrp]tii|atie|atii|ime|imi|tate|tati|(?<!to)are|ere|ire|ment|mente|aj|aje|ism|ura)",
+);
+const F_SAYS_END =
+  /(?:^| )(?:a|au|am|e|este|era|spun|spune|spunea|spus|zic|zice|zicea|zis|scrie|scria|scris|striga|strigat|intreba|intrebat|raspunde|raspuns|adauga)$/;
+/* cine vorbește: „Mihai: …”, „**Mihai:** …”, „Vorbitor 1: …”, „Ion Popescu, apicultor: …”. Numele se păstrează lângă propoziții.
+   Cine vorbește o singură dată se socotește dacă se vede că e om: are un prenume știut sau un rol, ori restul e deja o discuție. Naratorul se socotește doar când mai vorbește cineva */
+const F_WHO =
+  /^(?:[-–—•>]\s+)?(?:[\[(]?\d{1,2}:\d{2}(?::\d{2})?[\])]?\s*[-–—]?\s*)?([*_]{1,3})?\s*(\p{Lu}[\p{L}.'’-]*(?:\s+[\p{L}.'’-]+){0,3}?(?:[\s_#]*\d{1,2})?)\s*\1?\s*(?:,\s*[^,:.!?„“”"*_]{2,40}?)?\s*(?:\([^)]{1,60}\))?\s*\1?\s*:\s*\1?\s*(.*)$/u;
+/* numele stă la începutul rândului, înaintea primelor două puncte; un rând lung sau umplut cu spații nici nu se mai încearcă */
+const whoLine = (l) => {
+  const c = l ? l.indexOf(":", /^\W*\d{1,2}:\d{2}(?::\d{2})?/.exec(l)?.[0].length) : -1;
+  return c > 0 && c < 140 && !/\s{3}/.test(l.slice(0, c)) ? l.match(F_WHO) : null;
+};
 function filmSpeakers(L) {
-  const RE = /^(\p{Lu}[\p{L}.'-]*(?:\s+[\p{L}.'-]+){0,2})\s*(?:\([^)]{1,60}\)\s*)?:\s*(.*)$/u;
-  const cnt = new Map(),
-    at = new Map();
+  const at = new Map(),
+    cnt = new Map(),
+    talk = new Map(),
+    add = (m, k) => m.set(k, (m.get(k) || 0) + 1);
+  const link = (w) => /^(?:cu|din|de|la|lui|al|ai|pe|un|o)$/.test(foldR(w || ""));
+  const isWho = (n) =>
+    F_ROLE.test(keyR(n)) ||
+    [n.split(/\s+/)[0], n.split(/\s+/).at(-1)].some((w) => F_NAMES.has(keyR(w)));
+  /* „MIHAI” sau „**Ion**”, singur pe rând, deasupra vorbelor lui: un nume revine, un titlu nu */
+  const solo = L.map((l, i) => {
+      const m =
+        l &&
+        L[i + 1] &&
+        l.match(/^([*_]{1,3})?(\p{Lu}[\p{L}.'’-]*(?:\s\p{Lu}[\p{L}.'’-]*){0,2}(?: \d{1,2})?)\1?$/u);
+      return m && (m[1] || m[2] === m[2].toUpperCase()) && !F_STAGE.test(foldR(m[2]))
+        ? [m[0], m[1], m[2], ""]
+        : null;
+    }),
+    times = new Map();
+  for (const m of solo) if (m) add(times, keyR(m[2]));
+  const back = (m) => times.get(keyR(m[2])) > 1,
+    play = solo.some((m) => m && back(m) && isWho(m[2]));
   L.forEach((l, i) => {
-    const m = l && l.match(RE);
+    /* „MIHAI – Bună.”: cu linie, doar dacă numele e scris cu majuscule și revine */
+    const dash =
+        l && l.match(/^([*_]{1,3})?(\p{Lu}{2,}(?:[\s-]\p{Lu}{2,}){0,2})\1?\s+[–—-]\s+(.+)$/u),
+      m =
+        whoLine(l) ||
+        dash ||
+        (play && solo[i] && (back(solo[i]) || isWho(solo[i][2])) ? solo[i] : null);
     if (!m) return;
-    const k = keyR(m[1]);
-    if (
-      !k ||
-      CONTENT_LABELS.has(k) ||
-      NOTE_LABELS.has(k) ||
-      F_LABEL.test(m[1]) ||
-      F_STEP.test(m[1])
-    )
-      return;
-    at.set(i, { k, name: m[1], rest: m[2], vo: VOICE_LABELS.has(k) });
-    cnt.set(k, (cnt.get(k) || 0) + 1);
+    const [, bold = "", n0, rest] = m,
+      name = n0.replace(/\s+/g, " "),
+      k = keyR(name),
+      W = name.split(" ");
+    if (!k || CONTENT_LABELS.has(k) || NOTE_LABELS.has(k) || F_LABEL.test(name)) return;
+    if (F_STEP.test(name) || F_SAYS_END.test(k)) return;
+    const role = F_ROLE.test(k),
+      sure = isWho(name);
+    if (!role && (/\d$/.test(k) || (!sure && F_THING.test(k)))) return;
+    /* „Baterie: ține o zi” e o etichetă, nu un om: cine vorbește începe cu literă mare */
+    const big = !rest || /^[„“«"'(\[…–—*_-]*\s*\p{Lu}/u.test(rest);
+    add(cnt, k);
+    if (big) add(talk, k);
+    const len = l.length - rest.length;
+    at.set(i, {
+      k,
+      name,
+      len,
+      /* „**Mihai: Bună.**”, cu tot rândul îngroșat */
+      tail:
+        bold && rest.endsWith(bold) && l.slice(0, len).split(bold).length === 2 ? bold.length : 0,
+      vo: VOICE_LABELS.has(k),
+      big,
+      sure,
+      /* „Maria de la pod: Eu am văzut.” e o replică; „Toma strigă: …” și „Ana: povestea unui pod” nu sunt */
+      line:
+        (big || sure) &&
+        m !== dash &&
+        (!rest || /[.!?…]/.test(rest)) &&
+        W.slice(1).every((w, j) => /^[\p{Lu}\d]/u.test(w) || link(w) || link(W[j])),
+    });
   });
-  /* „Baterie: ține o zi” e o etichetă, nu un om: cine vorbește începe cu literă mare */
-  const talk = new Map();
-  for (const x of at.values())
-    if (!x.rest || /^[„«"'(\[…–—-]*\s*\p{Lu}/u.test(x.rest))
-      talk.set(x.k, (talk.get(x.k) || 0) + 1);
-  for (const [i, x] of [...at]) if ((talk.get(x.k) || 0) < cnt.get(x.k) * 0.6) at.delete(i);
-  const real = [...at.values()].some((x) => !x.vo && cnt.get(x.k) >= 2);
-  for (const [i, x] of [...at]) if (x.vo ? !real : cnt.get(x.k) < 2) at.delete(i);
-  const many = new Set([...at.values()].map((x) => x.k)).size >= 2;
-  return { at, dialog: many && at.size >= Math.max(2, L.filter(Boolean).length / 3) };
+  const often = (x) => cnt.get(x.k) >= 2 && (x.sure || (talk.get(x.k) || 0) >= cnt.get(x.k) * 0.6),
+    names = (f) => new Set([...at.values()].filter(f).map((x) => x.k)).size,
+    real = names((x) => !x.vo && often(x)),
+    once = names((x) => !x.vo && !often(x) && x.line && x.sure),
+    chat = real >= 2 || (real === 1 && once > 0);
+  for (const [i, x] of [...at])
+    if (!x.vo && !often(x) && !(chat ? x.line || x.sure : x.line && x.sure && x.big)) at.delete(i);
+  if (!names((x) => !x.vo)) at.clear();
+  /* numele singur pe rând nu e încă un rând de vorbe */
+  const rows = L.filter((l, i) => l && at.get(i)?.len !== l.length).length;
+  return {
+    at,
+    dialog: names(() => true) >= 2 && at.size >= Math.max(2, rows / (names(often) >= 2 ? 3 : 2)),
+  };
 }
 /* titlurile de capitol: rânduri cu majuscule, cu #, cu „Capitolul…”, „Pasul 1…”, numerotate, cu timp în față sau rânduri scurte, singure între două rânduri goale */
 const F_STEP =
   /^(pasul|ziua|etapa|locul|numărul|nr\.?|regula|greșeala|motivul|metoda|exercițiul|rețeta|proba|runda|sfatul|lecția|modulul|nivelul|faza|actul|anul|luna|săptămâna|oprirea|povestea|cazul|indiciul|secretul|mitul|întrebarea|ideea|trucul)\s+(?:\d{1,3}|[ivxlc]{1,6}|unu|doi|trei|patru|cinci|șase|șapte|opt|nouă|zece|întâi|a\s+\p{L}+a|al\s+\p{L}+lea)(?![\p{L}\d])/iu;
 const F_NOHEAD =
   /^(și|dar|iar|însă|deci|doar|numai|până|nici|atunci|apoi|așa|nu|da|ei bine|pentru că|fiindcă)(?![\p{L}])/iu;
-function filmHeads(L, skip = new Map()) {
-  const ne = L.filter(Boolean);
+/* cum începe o indicație de scenă sau de imagine: „(râde)”, „*(Muzică tensionată)*”, „Video: cadru larg” */
+const F_STAGE =
+  /^(?:rade|razand|rasete?|zambe[a-z]*|zambind|ofte[a-z]*|oftand|plang(?:e|ea|and)|sopt[a-z]*|susot[a-z]*|striga(?:nd|t|te)?|tip(?:a|and)|tuse[a-z]*|tusind|respira[a-z]*|inspira|expira|tace|tacere|liniste|pauz[a-z]*|ironic|sarcastic|in soapta|pe un ton|ton [a-z]+|voce|din off|off|vo|muzic[a-z]*|melodi[a-z]*|sunet[a-z]*|zgomot[a-z]*|aplauz[a-z]*|aplauda|se aud[a-z]*|efecte? sonor[a-z]*|sfx|jingle|cadru|cadre|cadrele|imagin(?:e|ea|i|ile)|prim[ -]?plan[a-z]*|plan(?:uri)? (?:larg|mediu|general|apropiat|detaliu|strans)[a-z]*|zoom[a-z]*|drona|drone|fade[a-z]*|cut to|taietura|tranziti[a-z]*|montaj[a-z]*|b[ -]?roll|pe ecran|text pe ecran|pe fundal|fundal[a-z]*|animati[a-z]*|grafic[a-z]*|filmar[a-z]*|filmat[a-z]*|timelapse|slow motion|ecran negru|insert[a-z]*)(?![a-z])/;
+/* gesturile, doar între paranteze: „(arată spre mal)”; „Ecran: se întoarce cu totul” e altceva */
+const F_MOVE =
+  /^(?:gest|clipeste|arata (?:spre|catre|cu degetul|la camera)|face cu (?:ochiul|mana)|(?:da|ridica) din (?:cap|umeri|mana|maini)|ridica (?:mana|tonul|vocea)|bate din palme|priveste (?:in|spre|la)|se (?:uita (?:in|spre|la)|ridica|opreste|apleaca|intoarce|aseaza))(?![a-z])/;
+function filmHeads(L, skip = new Map(), isTitle = () => false) {
+  const ne = L.filter(Boolean),
+    wc = (a) => a.reduce((s, l) => s + words(l).length, 0);
   const low = (l) => l.replace(/[^\p{L}]/gu, "");
   const caps = (l) => {
     const a = low(l);
     return a.length >= 3 && a === a.toUpperCase() && a !== a.toLowerCase();
   };
-  const capShare = ne.length ? ne.filter(caps).length / ne.length : 0;
+  /* titlurile cu majuscule sunt puține, ca rânduri sau ca vorbe; altfel tot textul e scris cu majuscule */
+  const up = ne.filter(caps),
+    capOk = up.length <= ne.length * 0.4 || wc(up) <= wc(ne) * 0.25;
   const long = ne.filter((l) => words(l).length >= 8);
   const punct = long.length
     ? long.filter((l) => /[.!?…:;]["”“»'’)\]]*$/.test(l)).length / long.length
@@ -90,26 +269,47 @@ function filmHeads(L, skip = new Map()) {
     soft = [],
     first = L.findIndex(Boolean);
   const times = ne.filter((l) => /^[\[(]?\d{1,2}(?::\d{2}){1,2}[\])]?(\s|[-–—:|])/.test(l)).length;
+  /* „CAIETUL” lipit de paragraful lui e titlu doar dacă și celelalte titluri sunt lipite */
+  const tight =
+    capOk &&
+    L.filter(
+      (l, i) =>
+        l &&
+        caps(l) &&
+        words(l).length >= 2 &&
+        !L[i - 1] &&
+        L[i + 1] &&
+        !caps(L[i + 1]) &&
+        !endP(l),
+    ).length >= 2;
   L.forEach((l0, i) => {
     if (!l0 || skip.has(i)) return;
-    let l = l0.replace(/^(\*\*|__)(.+)\1:?$/, "$2").trim();
-    const bold = l !== l0;
+    /* semnele de markdown nu fac parte din titlu: „## **Capitolul 1: …**” */
+    const bare = (t) => t.replace(/^(\*\*\*|\*\*|__)((?:(?!\1).)+)\1:?$/, "$2").trim(),
+      md = l0.match(/^(?:\*\*|__)?\s*#{1,6}\s+(\S.*)$/),
+      l1 = md ? md[1].replace(/\s+#+$/, "").replace(/^([^*_]*)(\*\*|__)$/, "$1") : l0;
+    let l = bare(l1);
+    const bold = !md && l !== l0,
+      /* „**HOOK:** Un sat…” se citește ca „HOOK: Un sat…” */
+      tag = l.match(/^(\*\*|__)([^*_:]{2,60})(?::\1|\1:)\s*(.*)$/);
+    if (tag) l = `${tag[2]}: ${tag[3]}`;
     const br = l.match(/^\[([^\[\]]+)\]$/);
     if (br && (F_LABEL.test(br[1].trim()) || F_STEP.test(br[1].trim()))) l = br[1].trim();
-    l = l
-      .replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u, "")
-      .replace(/^[-–—=~*•]{1,5}\s*(\S.*?)\s*[-–—=~*•]{1,5}$/, "$1")
-      .trim();
-    const deco = !bold && !br && l !== l0;
+    const ital = /^([*_])(?![\s*_])[^*_]*[^\s*_]\1$/.test(l);
+    if (!md) l = l.replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u, "");
+    const l2 = l;
+    l = l.replace(/^[-–—=~*•_]{1,5}\s*(\S.*?)\s*[-–—=~*•_]{1,5}$/, "$1").trim();
+    const deco = !md && !bold && !br && l !== l2;
     const prev = i === 0 || !L[i - 1],
       next = i === L.length - 1 || !L[i + 1];
     const n = words(l).length;
-    if (!n) return;
+    /* „**Narator:**” singur pe rând spune cine citește, nu cum se cheamă capitolul */
+    if (!n || (/:$/.test(l) && VOICE_LABELS.has(keyR(l)))) return;
     let m,
       h = null,
       rest = "",
       kind = "";
-    if ((m = l.match(/^#{1,4}\s+(.+)$/))) [h, kind] = [m[1].replace(/\s+#+$/, ""), "md"];
+    if (md) [h, kind] = [l.replace(/\*\*|__/g, ""), "md"];
     else if (
       (m = l.match(
         /^[\[(]?(\d{1,2}(?::\d{2}){1,2})(?:\s*[-–—]\s*\d{1,2}(?::\d{2}){1,2})?([\])]?\s*[-–—:|]?\s+|[\])]\s*)(.+)$/,
@@ -142,7 +342,7 @@ function filmHeads(L, skip = new Map()) {
       [h, kind] = [l, "label"];
     else if (
       caps(l) &&
-      capShare <= 0.4 &&
+      capOk &&
       n <= 14 &&
       (!endP(l) || (i === first && next && /!$/.test(l))) &&
       (n >= 2
@@ -153,12 +353,13 @@ function filmHeads(L, skip = new Map()) {
               /[.!?…]["”“»'’)\]]*$/.test(L[i - 1]) ||
               (i - 1 === first && caps(L[i - 1]))) &&
             !caps(L[i + 1] || ""))
-        : prev && next && low(l).length >= 4)
+        : prev && (next || tight) && low(l).length >= 4)
     )
       [h, kind] = [l, "caps"];
     else if (/^\d{1,2}[.)]\s+\p{Lu}/u.test(l) && n <= 11 && !endP(l) && prev && next)
       [h, kind] = [l.replace(/^\d{1,2}[.)]\s+/, ""), "num"];
-    else if ((bold || deco) && n <= 12 && !endP(l) && (prev || next)) [h, kind] = [l, "bold"];
+    else if ((bold || deco) && !tag && n <= 12 && !endP(l) && (prev || next))
+      [h, kind] = [l, "bold"];
     else if (
       prev &&
       next &&
@@ -183,8 +384,45 @@ function filmHeads(L, skip = new Map()) {
       soft.push({ i, h: l.replace(/\s*:$/, "").trim(), rest: "", kind: "soft" });
       return;
     }
-    if (h) out.push({ i, h: h.replace(/\s*:$/, "").trim(), rest, kind });
+    if (h)
+      out.push({
+        i,
+        /* „INTRO – 0:00–0:45” se numește „INTRO” */
+        h: h
+          .replace(/\s*:$/, "")
+          .replace(/(?<=\S)\s*[–—-]?\s*[[(]?\d{1,2}:\d{2}\s*[-–—]\s*\d{1,2}:\d{2}[\])]?\s*$/, "")
+          .trim(),
+        rest,
+        kind,
+        bold: bold || ital,
+        /* o întrebare îngroșată sau un rând cursiv, singure, sunt vorbite */
+        said:
+          kind === "bold" &&
+          (ital || (bold && /\?["”“»'’)\]]*$/.test(l))) &&
+          !(i === first && isTitle(l)),
+      });
   });
+  const heads = () =>
+      soft
+        .concat(out)
+        .map((x) => x.i)
+        .sort((a, b) => a - b),
+    body = (s, all) => {
+      const e = all.find((i) => i > s.i) ?? L.length;
+      return L.slice(s.i + 1, e).reduce((a, l) => a + (l ? words(l).length : 0), 0);
+    };
+  /* … în afară de scriptul care își scrie toate titlurile așa: măcar trei, fiecare cu text sub el */
+  if (out.some((o) => o.said)) {
+    const rest = out.filter((o) => o.i !== first),
+      B = rest.filter((o) => o.bold),
+      all = heads();
+    const same =
+      B.length >= 3 &&
+      B.length > rest.length / 2 &&
+      rest.filter((o) => o.kind === "md").length < 2 &&
+      B.filter((s) => body(s, all) >= 8).length >= B.length * 0.8;
+    if (!same) for (const o of out.filter((o) => o.said)) out.splice(out.indexOf(o), 1);
+  }
   /* rândurile singure care se termină cu „?” sau „:” sunt titluri doar dacă sunt măcar trei și fiecare are text sub el */
   if (soft.length >= 3) {
     const paras = [];
@@ -196,24 +434,24 @@ function filmHeads(L, skip = new Map()) {
       } else if (!soft.some((s) => s.i === i) && !out.some((o) => o.i === i)) c += words(l).length;
     });
     if (c) paras.push(c);
-    const all = soft
-      .concat(out)
-      .map((x) => x.i)
-      .sort((a, b) => a - b);
-    const body = (s) => {
-      const e = all.find((i) => i > s.i) ?? L.length;
-      return L.slice(s.i + 1, e).reduce((a, l) => a + (l ? words(l).length : 0), 0);
-    };
+    const all = heads();
     if (
       paras.length &&
       paras.filter((k) => k <= 12).length <= paras.length / 2 &&
-      soft.filter((s) => body(s) >= 25).length >= soft.length * 0.8
+      soft.filter((s) => body(s, all) >= 25).length >= soft.length * 0.8
     )
       out.push(...soft);
     out.sort((a, b) => a.i - b.i);
   }
   return out;
 }
+/* „Ecran: are 6,7 inci și se vede bine la soare.” se aude, „Ecran: harta județului” e o notă de imagine. „Imagine: …” și cele ca ea se aud doar într-un script pe subiecte; restul din NOTE_LABELS sunt mereu note */
+const F_BOTH = new Set("video ecran sunet nota note obs descriere grafica".split(" ")),
+  F_PICT = new Set("imagine imagini scena text muzica".split(" "));
+const F_SHOT =
+  /^(?:apare|se vede|se vad|vedem|camera (?:urca|coboara|trece|se)|harta|logo)(?![a-z])/;
+const F_VERB =
+  /(?<![a-z])(?:e|este|sunt|era|erau|are|au|am|ai|avea|aveau|fost|se|s|imi|iti|mi|ti|i|l|m|te|il|ne|va|nu|n|pot|poti|poate|trebuie|vrei|vreau|merge|face|costa|tine|iau|ia|da|dau|vine|sta)(?![a-z])|[a-z]{3,}(?:eaza|este|esc|esti|eam|eai|eau)(?![a-z])/;
 /* Ce scrie autorul și ce se aude. Fiecare propoziție știe unde stă în textul lui, ca tot ce nu se schimbă (note de imagine, paranteze, nume, semne) să rămână literă cu literă.
    hid: 0 se aude · 1 notă · 2 titlu · 3 numele celui care vorbește · 4 semn de listă, minut */
 function parseFilm(raw, opts = {}) {
@@ -222,8 +460,16 @@ function parseFilm(raw, opts = {}) {
   const hide = (a, b, v) => {
     for (let i = a; i < b; i++) if (!hid[i]) hid[i] = v;
   };
+  /* skip = ce a fost luat drept notă de imagine, așa cum a scris autorul, iar loud = ce are etichetă de notă, dar se aude: pagina i le arată, ca o greșeală să se vadă */
   const notes = [],
+    skip = [],
+    loud = [],
     open = [];
+  const note = (t, a, b) => {
+    notes.push(t.trim());
+    skip.push({ a, b, t: R.slice(a, b).trim() });
+    hide(a, b, 1);
+  };
   let todo = 0;
   const rows = [];
   {
@@ -233,9 +479,9 @@ function parseFilm(raw, opts = {}) {
       a += t.length + 1;
     }
   }
-  const own = (a, b) =>
-    !/\S/.test(R.slice(R.lastIndexOf("\n", a - 1) + 1, a)) &&
-    !/[^\s\n]/.test(R.slice(b, (R + "\n").indexOf("\n", b)));
+  const row0 = (i) => R.lastIndexOf("\n", i - 1) + 1,
+    row1 = (i) => (R + "\n").indexOf("\n", i),
+    own = (a, b) => !/[^\s#*_>]/.test(R.slice(row0(a), a)) && !/[^\s*_]/.test(R.slice(b, row1(b)));
   for (let i = 0; i < R.length; i++) {
     const c = R[i],
       z = c === "[" ? "]" : c === "{" ? "}" : null;
@@ -251,8 +497,7 @@ function parseFilm(raw, opts = {}) {
       let e = R.indexOf("\n", i);
       if (e < 0) e = R.length;
       open.push(cut(R.slice(i, e).trim(), 60));
-      notes.push(R.slice(i + 1, e).trim());
-      hide(i, e, 1);
+      note(R.slice(i + 1, e), i, e);
       i = e;
       continue;
     }
@@ -266,15 +511,9 @@ function parseFilm(raw, opts = {}) {
       i = j;
       continue;
     }
-    notes.push(t);
-    hide(i, j + 1, 1);
+    note(t, i, j + 1);
     i = j;
   }
-  for (const m of R.matchAll(/\(([^()]*)\)/g))
-    if (!hid[m.index] && words(m[1]).length <= 2 && /^\s*\p{Ll}/u.test(m[1])) {
-      notes.push(m[1].trim());
-      hide(m.index, m.index + m[0].length, 1);
-    }
   /* rândul așa cum se aude, plus locul fiecărei litere în textul autorului */
   const vis = (r) => {
     const p = [];
@@ -287,27 +526,94 @@ function parseFilm(raw, opts = {}) {
     const s = t.length - t.trimStart().length;
     return { t: t.trim(), p: p.slice(s, s + t.trim().length) };
   };
-  for (const r of rows) {
-    const v = vis(r);
-    const h = v.t.replace(/[^\p{L}\p{N}_#\s]/gu, " ").trim();
-    if (h && /^(#(?=[\p{N}_]*\p{L})[\p{L}\p{N}_]+\s*)+$/u.test(h)) {
-      hide(r.a, r.b, 1);
-      continue;
-    }
-    const lm = v.t.match(/^(?:[-–—•*]\s+)?([^:]{1,25}):\s*(.*)$/);
-    if (lm && NOTE_LABELS.has(keyR(lm[1]))) {
-      if (lm[2].trim()) notes.push(lm[2].trim());
-      hide(r.a, r.b, 1);
+  /* parantezele: „(râde)”, „(pauză lungă)” între propoziții și cele singure pe rând sunt indicații; „la Vadu Mic (azi pustiu)” și „un semnal (sunetul clopotului)” se aud, deci rămân în propoziție */
+  for (const m of R.matchAll(/\(([^()]*)\)/g)) {
+    const a = m.index,
+      b = a + m[0].length,
+      t = m[1].trim(),
+      n = words(t).length;
+    if (!t || hid[a]) continue;
+    const l = vis({ a: row0(a), b: a }).t,
+      r = vis({ a: b, b: row1(b) }).t,
+      alone = !/[\p{L}\p{N}]/u.test(l + r),
+      full = /[.!?…]["”“»'’]*$/.test(t),
+      between = /(?:^|[.!?…:]["”“»'’)*_]*)$/.test(l) && /^(?:$|[\p{Lu}\d„“«"–—*_-])/u.test(r),
+      stage =
+        F_MOVE.test(foldR(t)) ||
+        (F_STAGE.test(foldR(t)) &&
+          (alone ||
+            between ||
+            !/^(?:\p{L}+(?:ul|ia|ea)|muzica|pauza|tăietura|drona|filmată?)(?!\p{L})/u.test(t)));
+    if (
+      alone
+        ? stage || n <= 3 || (n <= 12 && !full)
+        : (stage && n <= 4) || (n <= 2 && /^\p{Ll}/u.test(t) && (between || full))
+    ) {
+      note(t, a, b);
+      if (alone) hide(row0(a), row1(b), 1);
     }
   }
+  const label = rows.map((r) => {
+    const m = vis(r).t.match(/^(?:[-–—•*>]\s+)?([^:]{1,25}):\s*(.*)$/);
+    return m && { k: keyR(m[1]), n: m[1], t: m[2].replace(/^[*_]+\s*/, "") };
+  });
+  const dot = (t) => /[.!?…]["”“»'’)\]*_]*$/.test(t),
+    full = (t) =>
+      splitFilm(t)
+        .map(([a, b]) => t.slice(a, b))
+        .filter((s) => dot(s) && F_VERB.test(foldR(s))).length;
+  /* scriptul care își scrie vocea separat („Voce: …”) are imaginea pe rândurile celelalte; cel cu „Baterie: …”, „Preț: …” își numește așa subiectele */
+  const voice = label.some((x) => x && VOICE_LABELS.has(x.k)),
+    subj = label.filter(
+      (x) =>
+        x &&
+        !NOTE_LABELS.has(x.k) &&
+        !CONTENT_LABELS.has(x.k) &&
+        !F_SAYS_END.test(x.k) &&
+        !F_LABEL.test(x.n) &&
+        !F_STEP.test(x.n) &&
+        !F_ROLE.test(x.k) &&
+        !F_NAMES.has(x.k.split(" ")[0]) &&
+        words(x.n).length <= 2 &&
+        words(x.t).length >= 2 &&
+        (F_THING.test(x.k) || /^[\p{Ll}\d]/u.test(x.t)),
+    ),
+    topics =
+      subj.length > 0 &&
+      new Set(subj.concat(label.filter((x) => x && F_BOTH.has(x.k) && full(x.t))).map((x) => x.k))
+        .size >= 2,
+    dots = subj.filter((x) => dot(x.t)).length > subj.length / 2;
+  const spoken = ({ k, t }) => {
+    const f = foldR(t),
+      n = words(t).length;
+    if (!t || voice || F_STAGE.test(f) || F_SHOT.test(f)) return false;
+    if (F_PICT.has(k)) return topics && full(t) > 0;
+    if (!F_BOTH.has(k)) return false;
+    if (topics) return dot(t) || /\d/.test(t) || (!dots && n > 2);
+    return (
+      full(t) >= 2 || (full(t) === 1 && n >= 8) || /^\d+(?:[.,]\d+)?\s*(?:din|\/)\s*\d/.test(t)
+    );
+  };
+  rows.forEach((r, i) => {
+    const t = vis(r).t,
+      h = t.replace(/[^\p{L}\p{N}_#\s]/gu, " ").trim(),
+      em = t.match(/^>?\s*([*_]{1,3})([^*_]+)\1$/);
+    if (h && /^(#(?=[\p{N}_]*\p{L})[\p{L}\p{N}_]+\s*)+$/u.test(h)) {
+      skip.push({ a: r.a, b: r.b, t });
+      hide(r.a, r.b, 1);
+    } else if (
+      em &&
+      F_STAGE.test(foldR(em[2])) &&
+      words(em[2]).length <= (em[1].length > 1 ? 2 : 12)
+    )
+      note(em[2], r.a, r.b);
+    else if (label[i] && NOTE_LABELS.has(label[i].k)) {
+      if (spoken(label[i])) loud.push(t);
+      else note(label[i].t, r.a, r.b);
+    }
+  });
   const V = rows.map(vis),
     L = V.map((v) => v.t);
-  const SPK = filmSpeakers(L),
-    H = filmHeads(L, SPK.at);
-  const first = L.findIndex(Boolean);
-  let title = null,
-    maybe = false;
-  const heads = [];
   const R1 = (s) =>
     new Set(
       String(s || "")
@@ -324,6 +630,12 @@ function parseFilm(raw, opts = {}) {
       [...a].filter((x) => b.has(x)).length >= Math.max(1, Math.min(a.size, b.size) * 0.6)
     );
   };
+  const SPK = filmSpeakers(L),
+    H = filmHeads(L, SPK.at, likeT);
+  const first = L.findIndex(Boolean);
+  let title = null,
+    maybe = false;
+  const heads = [];
   if (
     first >= 0 &&
     H[0]?.i !== first &&
@@ -333,7 +645,7 @@ function parseFilm(raw, opts = {}) {
     !SPK.at.has(first) &&
     (likeT(L[first]) || (H[0] && H[0].i === L.findIndex((l, i) => i > first && l)))
   )
-    H.unshift({ i: first, h: L[first], rest: "", kind: "title" });
+    H.unshift({ i: first, h: L[first].replace(/\*\*|__/g, ""), rest: "", kind: "title" });
   {
     const k = H[0] && H[0].i === first ? H[0] : null;
     if (k && !k.rest && !["label", "time", "num"].includes(k.kind)) {
@@ -352,31 +664,38 @@ function parseFilm(raw, opts = {}) {
   const at = new Map(H.map((h) => [h.i, h]));
   const turns = [],
     marks = [];
+  const mark = (a, b, row) => {
+    marks.push({ a, b, row });
+    hide(a, b, 4);
+  };
   rows.forEach((r, i) => {
     const v = V[i];
     if (!v.t) return;
     const sp = SPK.at.get(i);
     if (sp) {
-      const c = v.p[v.t.indexOf(":")];
-      turns.push({ row: i, a: v.p[0], b: c + 1, name: sp.name });
-      hide(r.a, c + 1, 3);
+      const e = v.p[v.t.slice(0, sp.len).trimEnd().length - 1] + 1;
+      turns.push({ row: i, a: v.p[0], b: e, name: sp.name });
+      hide(r.a, e, 3);
+      if (sp.tail) mark(v.p[v.t.length - sp.tail], r.b, i);
     } else {
       const h = at.get(i);
       if (h) {
-        const e = h.rest ? v.p[v.t.length - h.rest.length] : r.b;
+        const k = h.rest ? v.t.lastIndexOf(h.rest) : -1,
+          e = k > 0 ? v.p[k] : r.b;
         h.a = r.a;
         h.b = e;
         if (!(i === first && title != null)) heads.push(h);
         hide(r.a, e, 2);
         if (!h.rest) return;
+        if (k + h.rest.length < v.t.length) mark(v.p[k + h.rest.length], r.b, i);
       }
     }
     const w = vis(r);
     if (!w.t) return;
     let l = w.t,
       k = 0;
-    const lm = l.match(/^([^:]{1,25}):\s*/);
-    if (lm && VOICE_LABELS.has(keyR(lm[1]))) {
+    const lm = l.match(/^([*_]{1,3})?([^:*_]{1,25})\1?\s*:\s*\1?\s*/);
+    if (lm && VOICE_LABELS.has(keyR(lm[2]))) {
       k = lm[0].length;
       l = l.slice(k);
     }
@@ -390,7 +709,7 @@ function parseFilm(raw, opts = {}) {
     for (let q = 0; q < 3; q++) {
       const b = l;
       l = l
-        .replace(/^\s*[-–—•*]\s+/, "")
+        .replace(/^\s*[-–—•*>]\s+/, "")
         .replace(/^\s*\d{1,2}[.)]\s+/, "")
         .replace(/^\s*#\d{1,2}[.):]?\s+/, "")
         .replace(/^\s*\p{Extended_Pictographic}\uFE0F?\s+/u, "")
@@ -398,41 +717,40 @@ function parseFilm(raw, opts = {}) {
       k += b.length - l.length;
       if (l === b) break;
     }
-    if (k && k < w.p.length) {
-      marks.push({ a: w.p[0], b: w.p[k], row: i });
-      hide(w.p[0], w.p[k], 4);
-    }
+    if (k && (k < w.p.length || lm)) mark(w.p[0], w.p[k] ?? w.p.at(-1) + 1, i);
   });
   /* lipirea rândurilor: un rând continuă pe următorul dacă nu se termină cu punct și următorul începe cu literă mică */
-  const ends = (l) => /[.!?…]["”»'’)\]]*$/.test(l),
-    starts = (l) => /^[\p{Lu}\d„«"'(\-–—]/u.test(l);
+  const ends = (l) => /[.!?…]["”“»'’)\]*_]*$/.test(l),
+    starts = (l) => /^[*_]*[\p{Lu}\d„«“"'(\-–—]|^,,/u.test(l);
   const sents = [],
     sp = [],
     seg = [],
     pause = [],
     who = [],
+    said = [],
     parts = [];
   let cur = { h: null, from: 1, at: 0 },
+    twice = 0,
     sg = null,
     k = -1,
-    talk = null;
+    talk = null,
+    turn = null;
   const headAt = new Map(heads.map((h) => [h.i, h])),
     turnAt = new Map(turns.map((t) => [t.row, t]));
   const flush = () => {
     if (!sg) return;
     k++;
     let pos = 0;
-    for (const s of splitLine(sg.t)) {
-      const a = sg.t.indexOf(s, pos);
-      if (a < 0) continue;
+    for (const [a, b] of splitFilm(sg.t)) {
       if (sents.length && seg.at(-1) === k && /(…|\.\.\.)/.test(sg.t.slice(pos, a)))
         pause[sents.length - 1] = true;
-      pos = a + s.length;
-      sents.push(s);
-      sp.push([sg.p[a], sg.p[pos - 1] + 1]);
+      pos = b;
+      sents.push(sg.t.slice(a, b));
+      sp.push([sg.p[a], sg.p[b - 1] + 1]);
       seg.push(k);
       pause.push(false);
       who.push(talk);
+      said.push(turn);
       talk = null;
     }
     if (/^\s*(…|\.\.\.)/.test(sg.t.slice(pos)) && sents.length && seg.at(-1) === k)
@@ -449,22 +767,39 @@ function parseFilm(raw, opts = {}) {
     if (h) {
       flush();
       close();
-      cur = { h: h.h, from: sents.length + 1, at: h.a, he: h.b };
+      /* „CAPITOLUL 1” și sub el „CINE A VĂZUT APA?” sunt același titlu */
+      const two = cur.row === i - 1 && cur.from > sents.length && !cur.rest;
+      if (two) twice++;
+      cur = {
+        h: h.h,
+        from: sents.length + 1,
+        at: two ? cur.at : h.a,
+        he: h.b,
+        row: i,
+        rest: h.rest,
+      };
+      turn = null;
     } else if (at.has(i)) flush();
     if (t) {
       flush();
       talk = t.name;
+      turn = t;
       t.from = sents.length + 1;
     }
     const w = vis(r);
     if (!w.t) {
-      if (!/\S/.test(R.slice(r.a, r.b))) flush();
+      if (/\S/.test(R.slice(r.a, r.b))) return;
+      flush();
+      /* într-o poveste, după paragraful lui „Toma: …” vorbește iar povestitorul; într-un interviu, omul poate vorbi mai multe paragrafe */
+      if (turn && !SPK.dialog && turn.from <= sents.length) turn = null;
       return;
     }
     let c = "",
       q = [];
     for (let x = 0; x < w.t.length; x++) {
-      if (/\s/.test(w.t[x]) && /\s$/.test(c)) continue;
+      /* fără spațiu dublu și fără „lac .” acolo unde era o notă */
+      const gap = /[.,;:!?]/.test(w.t[x + 1] || "") && w.p[x + 1] - w.p[x] > 1;
+      if (/\s/.test(w.t[x]) && (gap || /\s$/.test(c))) continue;
       c += w.t[x];
       q.push(w.p[x]);
     }
@@ -477,14 +812,40 @@ function parseFilm(raw, opts = {}) {
   });
   flush();
   close();
-  turns.forEach((t, i) => {
-    t.to = (turns[i + 1]?.from ?? sents.length + 1) - 1;
+  for (const t of turns) t.to = Math.max(t.from - 1, said.lastIndexOf(t) + 1);
+  const n = sents.length;
+  /* citatele: unde stau în textul autorului și ce propoziții ating (de la, până la) */
+  const quotes = [];
+  {
+    let t = "";
+    for (let i = 0; i < R.length; i++)
+      t += !hid[i] || R[i] === "\n" ? R[i] : hid[i] === 1 || hid[i] === 4 ? " " : "\u0001";
+    let p = 1;
+    for (const [a, b] of quoteSpans(t).spans) {
+      while (p <= n && sp[p - 1][1] <= a) p++;
+      let to = p;
+      while (to < n && sp[to][0] < b) to++;
+      if (p <= n && sp[p - 1][0] < b) quotes.push({ a, b, from: p, to });
+    }
+  }
+  /* propozițiile fără ce e între ghilimele */
+  const heard = (a, b) => heardF({ raw: R, hid }, a, b);
+  const bare = sents.map((s, i) => {
+    const Q = quotes.filter((q) => q.from <= i + 1 && q.to >= i + 1);
+    if (!Q.length) return s;
+    let a = sp[i][0],
+      t = "";
+    for (const q of Q) {
+      if (q.a > a) t += heard(a, q.a) + " ";
+      a = Math.max(a, q.b);
+    }
+    return (t + (a < sp[i][1] ? heard(a, sp[i][1]) : "")).trim();
   });
   const wc = sents.map((s) => words(s).length);
   const total = wc.reduce((a, b) => a + b, 0);
-  const n = sents.length;
   let auto = false;
-  if ((!heads.length && total >= 350) || (heads.length < 3 && total >= 900)) {
+  const nHeads = heads.length - twice;
+  if ((!nHeads && total >= 350) || (nHeads < 3 && total >= 900)) {
     auto = true;
     parts.length = 0;
     let from = 1,
@@ -517,7 +878,7 @@ function parseFilm(raw, opts = {}) {
     maybe,
     parts,
     auto,
-    heads: heads.length,
+    heads: nHeads,
     sents,
     seg,
     pause,
@@ -535,6 +896,18 @@ function parseFilm(raw, opts = {}) {
     rows,
     open,
     todo,
+    /* cine vorbește la fiecare propoziție, citatele și ce rămâne din fiecare propoziție fără ele */
+    by: said.map((t) => (t ? t.name : null)),
+    quotes,
+    bare,
+    /* „(din off)” de lângă numele cuiva ține de nume */
+    skip: skip
+      .filter(
+        (x) => ![...skip, ...turns, ...marks].some((y) => y !== x && y.a <= x.a && y.b >= x.b),
+      )
+      .sort((x, y) => x.a - y.a)
+      .map((x) => x.t),
+    loud,
   };
 }
 /* numerele dintr-un text, ca valori: „douăzeci și trei” și „23” sunt același număr, „1.200” și „1200” la fel */
@@ -587,9 +960,26 @@ const digitVal = (d) =>
   /^\d{1,3}(\.\d{3})+(,\d+)?$/.test(d)
     ? +d.replace(/\./g, "").replace(",", ".")
     : +d.replace(",", ".");
+/* „12.05.1998”, „12/05/1998” sau „1998-05-12”: [ziua, luna, anul]; null dacă nu e o dată */
+const F_DATE = /(?<![\d.,:/-])(\d{1,4})([./-])(\d{1,2})\2(\d{1,4})(?!\d)/g;
+const dateOf = (m) => {
+  const [d, l, a] = (m[1].length === 4 ? [m[4], m[3], m[1]] : [m[1], m[3], m[4]]).map(Number);
+  return d >= 1 && d <= 31 && l >= 1 && l <= 12 && (a > 999 || m[4].length === 2)
+    ? [d, l, a > 999 ? a : a + (a > 30 ? 1900 : 2000)]
+    : null;
+};
+/* textul fără datele scrise cu cifre și cu „10 000” scris dintr-o bucată */
+const numText = (t) =>
+  String(t)
+    .replace(F_DATE, (...m) => (dateOf(m) ? " " : m[0]))
+    .replace(/(?<![\d.,])\d{1,3}(?:[ \u202f\u2009]\d{3})+(?!\d)/g, (m) => m.replace(/\D/g, ""));
 function numVals(text) {
-  const out = [];
-  for (const s of numbersIn(text)) {
+  /* dintr-o dată scrisă cu cifre rămân ziua și anul, ca din „12 mai 1998”; luna o compară garda separat */
+  const out = [...String(text).matchAll(F_DATE)]
+    .map(dateOf)
+    .filter(Boolean)
+    .flatMap(([d, , a]) => [d, a]);
+  for (const s of numbersIn(numText(text))) {
     let sum = 0,
       cur = 0,
       any = false;
@@ -966,7 +1356,8 @@ function checkFilm(raw, opts = {}) {
       ...(extra || {}),
     });
   if (!n) return { ...F, clock: C, res };
-  const flat = sents.map((s) => flatR(s.replace(/[„«"][^”“»"]*[”“»"]/g, " ")));
+  /* ticurile, suspansul gol și cererile se caută doar în vorbele autorului, nu în citate */
+  const flat = F.bare.map(flatR);
   /* y1 */
   let intro = null;
   if (!F.dialog) {
@@ -1149,7 +1540,7 @@ function checkFilm(raw, opts = {}) {
     let b = [0, 0],
       c = 0;
     for (let i = 0; i < n; i++) {
-      if (f(wc[i])) {
+      if (f(wc[i]) && !F.quotes.some((q) => q.to > q.from && q.from <= i + 1 && q.to > i)) {
         c++;
         if (c > b[0]) b = [c, i - c + 2];
       } else c = 0;
