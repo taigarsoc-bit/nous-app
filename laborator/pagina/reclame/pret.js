@@ -20,14 +20,14 @@ const P_CLOSE =
 /* ceilalți cărora le scrii fără să le vinzi ceva: colegi, vecini, doctorul, firma de la care ai cumpărat tu */
 const P_OTHERS =
   /\b(?:coleg|echip|sef(?:ul|a|ului|ei)?\b|angajat|vecin|parint|clas[aei]\b|elev|profesor|invatat|educato|antrenor|medic|doctor|proprietar|chirias|administrator|asociati|primari|banc(?:a|ii)\b|curier|furnizor|contabil|catre (?:un |o )?(?:magazin|firm))/;
-/* cuvântări și povești: spun ceva tuturor, dar nu vând */
+/* cuvântările și poveștile spun ceva tuturor, dar nu vând */
 const P_TOLD = /\b(?:discurs|cuvantar|toast|poveste|poezi|jurnal|slujb|predic|nunt|demisi)/;
 /* așa vorbește cel care vinde */
 const P_SELLER =
   / (?:comanda(?:ti)?|cumpara(?:ti)?|livram|livrarea?|vand|vindem|de vanzare|oferim|ofert[ae][a-z]*|reducer[a-z]*|promoti[a-z]*|discount|rezerva(?:ti)?|programeaza te|programati va|inscrie te|inscrieti va|aboneaza te|abonati va|profita(?:ti)?|client[a-z]*|produsele|serviciile|in stoc|(?:va|te) asteptam|(?:scrie|suna|scrieti|sunati) ne)(?= )/;
 /* așa vorbesc apropiații și cel care a cumpărat: „te pup”, „mă costă”, „mi-au luat” */
 const P_HOMELY =
-  / (?:(?:te|va) (?:pup|iub[a-z]+)|mi e dor|iubi|dragul meu|draga mea|dragii mei|mami?|tati?|mama|tata|bunic[a-z]*|frate|sora mea|sotul|sotia|ne vedem|hai si tu|vii (?:si tu|cu mine)|crezi ca|ce zici|zi mi|(?:ma|ne|m a|ne a) costa[t]?|(?:mi|ne) (?:au|ati|a)|am (?:platit|luat|gasit|primit|cumparat)|(?:imi|iti) (?:dai|dau|iau)|promit|ala|aia)(?= )/;
+  / (?:(?:te|va) (?:pup|iub[a-z]+)|mi e dor|iubi|dragul meu|draga mea|dragii mei|mam[ai]|tat[ai]|bunic[a-z]*|frate|sora mea|sotul|sotia|ne vedem|hai si tu|vii (?:si tu|cu mine)|crezi ca|ce zici|zi mi|(?:ma|ne|m a|ne a) costat?|mi (?:au|ati|ai|a)|ne (?:au|ati|a) (?:luat|cerut|facturat|taxat|incasat|retinut|trimis)|am (?:platit|luat|gasit|primit|cumparat)|(?:imi|iti) (?:dai|dau|iau)|promit|ala|aia)(?= )/;
 const pAt = (re, s) => (re.test(s) ? s.search(re) : Infinity);
 /* Cui îi scrie, după ce a spus autorul. „Mesaj pentru colegi, despre un client” e pentru colegi: contează cine e numit
    întâi. */
@@ -37,11 +37,15 @@ function pTo(T) {
     people = Math.min(pAt(P_CLOSE, what), pAt(P_OTHERS, what));
   return buyers < people ? "buyers" : people < Infinity ? "people" : "";
 }
+/* scris între oameni care nu-și vând nimic */
+function pPrivate(T) {
+  if (!T.any) return false;
+  const to = pTo(T);
+  return to === "people" || (!to && P_HOMELY.test(adFlat(T.full)));
+}
 function pSells(T) {
-  const to = T.any ? pTo(T) : "buyers",
-    flat = adFlat(T.full);
-  if (to) return to === "buyers";
-  return !P_TOLD.test(foldKeep(T.o.what)) && P_SELLER.test(flat) && !P_HOMELY.test(flat);
+  if (!T.any || pTo(T) === "buyers") return true;
+  return !pPrivate(T) && !P_TOLD.test(foldKeep(T.o.what)) && P_SELLER.test(adFlat(T.full));
 }
 
 /* un articol, o poveste sau un toast povestesc despre bani; nu cer nimănui bani */
@@ -273,7 +277,7 @@ const P_SHARE = new RegExp(
     `\\d{1,3}(?:[.,]\\d+)?\\s?(?:%|la suta) din(?:tre)? (?:(?:cei|cele) (?:care\\b|intrebat[ie]\\b)|${P_FOLK})`,
     `\\b(?:\\d|10|99) din (?:3|4|5|10|100) (?:de )?${P_FOLK}`,
     `(?:\\+ ?|\\bcu )\\d{1,3}\\s?% (?:mai mult[ei]? )?${P_GAIN}`,
-    `\\b${P_GAIN}(?: [a-z]+){0,2} (?:au crescut|a crescut|cresc|s au dublat) cu \\d{1,3}\\s?%`,
+    `\\b${P_GAIN}(?: [a-z]+){0,2} (?:au crescut|a crescut|cresc|s au dublat)(?: [a-z]+){0,2} cu \\d{1,3}\\s?%`,
     `\\b(?:creste|crestem|am crescut|a crescut|au crescut)(?: [a-z]+){0,2} ${P_GAIN}(?: [a-z]+){0,3} cu \\d{1,3}\\s?%`,
   ].join("|"),
   "g",
@@ -286,12 +290,12 @@ const P_COUNTED = new RegExp(
 
 /* „au venit 9 din 10 părinți” numără chiar oamenii aceia, nu laudă nimic */
 const P_CAME =
-  /\b(?:au|am) (?:mai |deja )?(?:venit|votat|raspuns|platit|semnat|confirmat|trimis|adus|lipsit|participat|fost prezent)/;
+  /\b(?:au|am) (?:mai |deja )?(?:venit|intrebat|cerut|votat|raspuns|platit|semnat|confirmat|trimis|adus|lipsit|participat|fost prezent)/;
 /* La fel „3 din 5 proprietari sunt de acord”, într-un mesaj către administrator: la „altceva”, numărătoarea scurtă contează
    doar când se vinde ceva. Un procent se cere explicat și într-o prezentare, nu și între colegi. */
 const P_SHORT_COUNT = /^\d+ din \d+ /;
 function pPeople(T) {
-  if (T.any && pTo(T) === "people") return null;
+  if (pPrivate(T)) return null;
   const sells = pSells(T),
     hits = [
       ...new Set(
@@ -385,7 +389,7 @@ function pFree(T) {
   if (!P_FREE.test(T.fold)) return T.seen ? null : undefined;
   const ship = T.G ? pFreeShip(T) : "";
   if (ship) return { ok: false, detail: ship };
-  const trial = pSells(T) && P_TRIAL.exec(T.fold);
+  const trial = !pPrivate(T) && P_TRIAL.exec(T.fold);
   if (trial && P_LASTS.test(T.about) && !T.money.length && !P_AFTER.test(T.fold))
     return {
       ok: false,

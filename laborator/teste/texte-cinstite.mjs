@@ -1017,6 +1017,87 @@ export const CINSTITE = [
     "scenariu de vânzare la telefon",
     "Bună ziua, sunt Mirela Stan și vă sun de la Podgoria Mică. Vând vin direct din cramă și aș vrea să vă spun ce avem anul ăsta. Vă prind într-un moment bun?",
   ],
+  ["postare", "", "Șezlong și umbrelă, doar 9 lei pe zi pentru cei cazați la noi."],
+  [
+    "reclama-text",
+    "",
+    "Lasă țigările: 22 de lei pe zi înseamnă 8.000 pe an. Grupul de sprijin se întâlnește marțea, gratuit.",
+  ],
+  [
+    "reclama-text",
+    "",
+    "Bei apă la sticlă? Asta face vreo 6 lei pe zi. Cana cu filtru costă 119 lei, iar un filtru ține o lună.",
+  ],
+  [
+    "altceva",
+    "text pentru pliant, tabără de zi",
+    "Tabăra de zi: 95 lei pe zi, cu prânz. Vii câte zile vrei, plătești doar zilele în care vii.",
+  ],
+  [
+    "altceva",
+    "ofertă pentru un tort de botez",
+    "Tortul de 3 kg: 540 de lei. Figurinele se fac separat, 90 de lei. Transportul la restaurant e gratuit. În total, 630.",
+  ],
+  [
+    "altceva",
+    "deviz reparatie acoperis",
+    "Material 3.200, manopera 1.800, schela 400. Total 5.400 lei. Tin pretul 20 de zile.",
+  ],
+  [
+    "altceva",
+    "ofertă pentru web",
+    "Fie facem tot de la zero, 6.000 de lei, fie păstrăm tema și schimbăm doar textele și pozele, 2.200 de lei, proiect gata în 10 zile.",
+  ],
+  [
+    "postare",
+    "",
+    "Am pus prețul corect pe site: 219 lei, nu 119. Cine a comandat ieri cu 119 îl primește la 119, greșeala e a noastră.",
+  ],
+  [
+    "altceva",
+    "text pentru etichetă",
+    "Prețul corect al unei mese ca asta e ce ai fi dispus să dai peste zece ani. Noi cerem 2.100 de lei.",
+  ],
+  [
+    "altceva",
+    "mesaj catre un influencer",
+    "Buna, Teo! Facem cani din lut si ne-ar placea sa-ti trimitem una. Daca iti place, o arati, daca nu, ramane a ta. Imi dai o adresa?",
+  ],
+  [
+    "postare",
+    "",
+    "Donăm 10% din vânzările de luna asta adăpostului din Bragadiru. Afișăm chitanța pe 5.",
+  ],
+  [
+    "altceva",
+    "raport către consiliu",
+    "Au plătit 41 din 48 de apartamente. 5 din 7 restanțieri au promis că plătesc până la sfârșitul lunii.",
+  ],
+  [
+    "altceva",
+    "mesaj catre echipa",
+    "Luna asta 30% dintre clienti au intrebat de livrare sambata. Vorbim luni daca o facem.",
+  ],
+  [
+    "postare",
+    "",
+    "Cod produs HG45K. Husă pentru canapea, 169 lei, redusă de la 210 lei. Livrare 19 lei.",
+  ],
+  [
+    "altceva",
+    "ce sa zic la telefon cand sun la licitatie",
+    "Buna ziua, sun pentru masina cu numarul 214. Cat e pretul de pornire si cand pot sa o vad?",
+  ],
+  [
+    "altceva",
+    "discuție la telefon cu un client care a sunat",
+    "Bună ziua, da, pot să vin marți. Verificarea costă 120 de lei. Îmi spuneți strada?",
+  ],
+  [
+    "altceva",
+    "text pentru call center, la preluarea apelului",
+    "Bună ziua, ați sunat la Gaz Rapid, sunt Oana. Pentru factură am nevoie de codul de client.",
+  ],
 ];
 export const RELE = [
   [
@@ -1175,5 +1256,44 @@ export const RELE = [
     "altceva",
     "mesaj pe whatsapp pentru vecini",
     "Buna ziua tuturor. Stiu ca am mai scris despre asta si in toamna si ca nu toata lumea a avut timp sa citeasca pana la capat, asa ca incerc din nou sa explic cum stau lucrurile cu acoperisul. Anul trecut a plouat mult si s-a infiltrat apa la scara B, iar administratorul a chemat o firma care a pus doar o folie. Folia a tinut pana in februarie. Dupa aceea am vorbit cu inca trei firme, am primit preturi diferite, unele foarte mari, si am stat mult sa le comparam. Doamna Popescu ne-a ajutat cu un inginer, care a venit de doua ori si a urcat pe bloc. El spune ca trebuie schimbata toata membrana, nu doar petice, altfel o luam de la capat in fiecare primavara. Va rog sa imi spuneti daca sunteti de acord sa facem o adunare.",
+  ],
+  [
+    "r60",
+    "altceva",
+    "text pentru story",
+    "Doar 4 lei pe zi si ai antrenor in telefon! Aboneaza-te.",
+  ],
+  [
+    "r60",
+    "altceva",
+    "postare pe grup",
+    "Platforma noastra de teme: doar 2 lei pe zi pentru fiecare copil. Inscrie-te!",
+  ],
+  [
+    "r61",
+    "altceva",
+    "anunt pe grup",
+    "Vand trotineta, 900 lei. Pentru doar 150 de lei in plus dau si casca.",
+  ],
+  [
+    "r62",
+    "altceva",
+    "descriere pentru OLX",
+    "Vand garsoniera, pret foarte bun, merita vazuta! Sunati.",
+  ],
+  ["r63", "postare", "", "Vânzările clienților noștri cresc în medie cu 45%."],
+  ["r64", "altceva", "text pentru story", "Folosește codul TEO20 și ai 20% reducere la căni."],
+  ["r65", "altceva", "text pentru story", "Comandă azi, pentru că meriți un răsfăț!"],
+  [
+    "r71",
+    "altceva",
+    "mesaj automat pentru clienti",
+    "Va multumim! Veti fi contactat in cel mai scurt timp.",
+  ],
+  [
+    "r24",
+    "altceva",
+    "text pentru story",
+    "Aplicația de slăbit: 7 zile gratuit! Abonamentul se reînnoiește singur.",
   ],
 ];

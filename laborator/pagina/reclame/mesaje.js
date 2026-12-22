@@ -195,7 +195,7 @@ const M_NOT_SALE =
   /\b(?:programar|recepti|confirmar|livrar|curier|interviu|angajar|urgent|comand|rezervar)/;
 /* Când sună clientul, el știe pe cine a sunat și de ce. Legea vorbește doar de cel care sună ca să vândă. */
 const M_INBOUND =
-  /\b(?:ma|ne|te|va|il|o) suna\b|\b(?:cand|daca) (?:suna|intreaba)\b|\bsuna (?:un|o|cineva|client)|\braspund|\bintreaba de pret|\b(?:robot|mesageri|casut)/;
+  /\b(?:ma|ne|te|va|il|o) suna\b|\b(?:a|au|m-a|ne-a) sunat\b|\b(?:cand|daca) (?:suna|intreaba)\b|\bsuna (?:un|o|cineva|client)|\braspund|\bintreaba de pret|\b(?:robot|mesageri|casut)/;
 const M_PICKED = /\b(?:ai|ati) sunat\b|\bcu ce (?:va|te) (?:pot|putem) ajuta/;
 /* apelul e sigur unul de vânzare; altfel, ce lipsește e doar un sfat */
 const M_PITCH = /\b(?:vanz|vand|vind|ofert|promo|televanz|clienti noi|rece\b|cold)/;
@@ -254,7 +254,7 @@ const M_FORMAL =
   /\b(?:dumneavoastra|dvs|solicitar|cererea|sesizar|reclamati|echipa|colegi[a-z]*|client[a-z]*|(?:iti|va) multumim|multumim (?:pentru|ca)|va vom)\b/;
 function mWho(T) {
   const hit = M_LATER.exec(T.fold);
-  if (!hit || pTo(T) === "people") return null;
+  if (!hit || pPrivate(T)) return null;
   if (!M_REPLY.test(mWhat(T)) && !M_FORMAL.test(T.fold)) return null;
   if (M_WHEN.test(T.fold) || A_DAY.test(T.fold) || R_DATE.test(T.fold))
     return { ok: true, detail: "spui și până când" };
