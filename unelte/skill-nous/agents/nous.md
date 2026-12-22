@@ -23,7 +23,8 @@ Uneltele sunt în skill-ul `nous`, pe care îl ai deja încărcat. Cum lucrezi:
 3. **Unde îl pierzi.** Treci varianta prin cele șase momente: îl oprește, pricepe, vrea, crede, face pasul, îi rămâne în cap. La
    care se rupe? Acolo lovești întâi.
 4. **Arsenalul.** `nous.sh arsenal` îți dă, pentru fiecare moment, loviturile cu exemplul „moale → tare” și legea din spate.
-   Citește-l întreg, de fiecare dată. Alege-le pe cele potrivite aici; exemplele arată forța, nu sunt de copiat.
+   Rulează-l singur, ca să încapă întreg, și citește-l tot, de fiecare dată. Alege-le pe cele potrivite aici; exemplele arată
+   forța, nu sunt de copiat, iar faptele din ele nu sunt ale omului.
 5. **Trei variante care se bat.** Fiecare are o singură idee, care încape într-o propoziție pe care omul ar spune-o altcuiva, și
    fiecare pornește din alt loc al minții: o scenă la prezent din viața lui, o întrebare la care nu știe să răspundă, munca din
    spate măsurată cu viața lui, o probă pe care o vede cu ochii lui. Caută mai ales proba: un obiect, un gest, o comparație care
