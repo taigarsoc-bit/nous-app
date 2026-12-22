@@ -132,8 +132,18 @@ const document_ = (body, inCap = "") =>
 
 // ---------- aceeași pagină, în aplicația Nous ----------
 // Acolo răspunde modelul aplicației, nu Claude, iar întrebările se plătesc din creditele ei. Puntea îi dă paginii uneltele pe
-// care le-ar fi avut în claude.ai; aici se potrivesc doar vorbele, ca omul să știe cine îi răspunde și unde îi pleacă textul.
+// care le-ar fi avut în claude.ai; aici se potrivesc doar vorbele, ca omul să știe cine îi răspunde, unde îi pleacă textul și
+// ce rămâne din ce face.
 const VORBE = [
+  // Unde pleacă textul se spune la fiecare formular, cu numele celui care îl citește.
+  [
+    /la Claude pleacă doar câteva imagini, cu cadrele puse în grile/g,
+    "la AI-ul aplicației (Grok, de la xAI) pleacă textul și câteva imagini, cu cadrele puse în grile",
+  ],
+  [
+    /Folosește limitele tale din claude\.ai: cam/g,
+    "Textul și imaginile pleacă la AI-ul aplicației (Grok, de la xAI) și consumă din creditele ei: cam",
+  ],
   [
     /Pașii cu Claude folosesc limitele tale din claude\.ai/g,
     "Pașii cu AI consumă din creditele aplicației",
@@ -146,7 +156,32 @@ const VORBE = [
     /la Claude, din contul tău, și folose(?:sc|ște) limitele tale/g,
     "la AI-ul aplicației (Grok, de la xAI) și consumă din creditele ei",
   ],
-  [/(?:în varianta din|pe) claude\.ai/g, "când răspunde"],
+  // Limita e a aplicației, nu a omului, iar serverul știe când merită încercat din nou. Al treilea rând e locul din pagină
+  // care recunoaște limita după vorbele ei.
+  [/rate_limited: "/g, 'rate_limited: e?.message || "'],
+  [
+    /([Aa])i atins limita(?: de folosire)?(?: a lui Claude)?/g,
+    "$1plicația a ajuns la limita ei de întrebări",
+  ],
+  [/\/limita de folosire\//g, "/limita ei de întrebări|(?:multe|câte) (?:întrebări|cereri)/"],
+  // Ce spune omul rămâne în browserul lui: de acolo nu-l ia nicio actualizare, iar verificarea zilnică nu rulează.
+  [
+    /Ajunge în creierul comun la următoarea actualizare zilnică[^"]*/g,
+    "Rămâne doar pe aparatul ăsta. În creierul comun ajunge abia când îi spui și agentului cu care lucrezi la Nous. Acolo îl poate citi oricine: nu-i da nume de clienți sau cifre pe care nu vrei să le vadă lumea.",
+  ],
+  [/Până atunci o vezi la/g, "O găsești la"],
+  [/Așteaptă actualizarea zilnică/g, "Ținut minte pe aparatul ăsta"],
+  [
+    /verificarea rulează singură, în fiecare zi/g,
+    "verificarea o pornești tu, la „Auto-îmbunătățire”",
+  ],
+  [/În fiecare zi, verificarea pune/g, "Când apeși „Verifică acum”, verificarea pune"],
+  [
+    /Baza de date nu răspunde încă\.[^"]*/g,
+    "Durează să citesc ce ai făcut până acum. Lasă pagina deschisă: apare singur.",
+  ],
+  [/în varianta din claude\.ai/g, "când răspunde"],
+  [/pe claude\.ai/g, "când răspunde AI-ul"],
   [/să-l folosească pe Claude/g, "să folosească AI-ul"],
   [/(al doilea|alt) Claude/g, "$1 AI"],
   [/lui Claude/g, "AI-ului"],

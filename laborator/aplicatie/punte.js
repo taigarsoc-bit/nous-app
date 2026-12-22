@@ -24,29 +24,38 @@
     if (POZE.includes(blob.type) && blob.size <= MARE) return caText(blob);
     const img = await createImageBitmap(blob).catch(() => null);
     if (!img) throw rau("image_rejected", "poza nu se poate deschide");
-    const panza = document.createElement("canvas");
+    const panza = document.createElement("canvas"),
+      desen = panza.getContext("2d");
     for (const latime of [1600, 1200, 900]) {
       const k = Math.min(1, latime / Math.max(img.width, img.height));
       panza.width = Math.round(img.width * k);
       panza.height = Math.round(img.height * k);
-      panza.getContext("2d").drawImage(img, 0, 0, panza.width, panza.height);
+      /* JPG nu are transparență: fără alb dedesubt, fundalul ar ajunge negru */
+      desen.fillStyle = "#fff";
+      desen.fillRect(0, 0, panza.width, panza.height);
+      desen.drawImage(img, 0, 0, panza.width, panza.height);
       const mic = await new Promise((gata) => panza.toBlob(gata, "image/jpeg", 0.82));
       if (mic && (mic.size <= MARE || latime === 900)) return caText(mic);
     }
     throw rau("image_rejected", "poza e prea mare");
   }
 
-  /* două cereri deodată; restul își așteaptă rândul */
+  /* Două cereri deodată; restul își așteaptă rândul, iar locul trece direct la următoarea. Cine apasă „Oprește” cât
+     așteaptă iese pe loc din rând, nu abia când îi vine rândul. */
   let merg = 0;
   const coada = [];
-  const rand = async () => {
-    if (merg >= 2) await new Promise((gata) => coada.push(gata));
-    merg++;
-  };
-  const liber = () => {
-    merg--;
-    coada.shift()?.();
-  };
+  const rand = (signal) =>
+    new Promise((gata, nu) => {
+      if (merg < 2) return gata(merg++);
+      coada.push(gata);
+      signal?.addEventListener("abort", () => {
+        const i = coada.indexOf(gata);
+        if (i < 0) return;
+        coada.splice(i, 1);
+        nu(rau("cancelled", "oprit"));
+      });
+    });
+  const liber = () => (coada.length ? coada.shift()() : merg--);
 
   async function sample(input, o = {}) {
     const oprit = (text) => rau("cancelled", "oprit", text);
@@ -57,10 +66,10 @@
     const images = await Promise.all(
       (o.images instanceof Blob ? [o.images] : [...(o.images || [])]).map(poza),
     );
-    await rand();
+    if (o.signal?.aborted) throw oprit();
+    await rand(o.signal);
     let text = "";
     try {
-      if (o.signal?.aborted) throw oprit();
       const r = await fetch(API, {
         method: "POST",
         headers: { "content-type": "application/json" },
@@ -69,7 +78,9 @@
       });
       if (!r.ok) {
         const { error } = await r.json().catch(() => ({}));
-        throw rau(error?.code || "unavailable", error?.message || "aplicația nu a răspuns");
+        throw error?.code
+          ? rau(error.code, error.message || "")
+          : rau("unavailable", "aplicația nu a răspuns");
       }
       let rest = "",
         capat = null;
@@ -140,6 +151,7 @@
     return v;
   };
   const copie = (v) => JSON.parse(JSON.stringify(v));
+  const laFel = (a, b) => a === b || JSON.stringify(a) === JSON.stringify(b);
   const eObiect = (v) => !!v && typeof v === "object" && !Array.isArray(v);
   const peste = (vechi, nou) => {
     const out = { ...vechi };
@@ -155,6 +167,7 @@
     return s.join("/");
   };
 
+  /* `scrie(p, v, parte)` întoarce documentul așa cum a rămas pe disc; `parte` e doar ce s-a schimbat, la un update. */
   function baza(doc, scrie) {
     const urechi = new Set();
     const SIGUR = { fromCache: false, hasPendingWrites: false };
@@ -165,21 +178,26 @@
     const suna = (p) => {
       for (const u of urechi) if (u.p === p || p.slice(0, p.lastIndexOf("/")) === u.p) u.f();
     };
-    async function pune(p, v) {
-      const vechi = doc.get(p);
+    const aseaza = (p, v) => {
       if (v === undefined) doc.delete(p);
       else doc.set(p, inghet(v));
       suna(p);
+    };
+    /* a câta scriere e la fiecare document: una mai veche, terminată mai târziu, nu o acoperă pe cea nouă */
+    const ture = new Map();
+    async function pune(p, v, parte) {
+      const vechi = doc.get(p),
+        tura = (ture.get(p) || 0) + 1;
+      ture.set(p, tura);
+      aseaza(p, v);
       try {
-        await scrie(p, v);
+        const ramas = await scrie(p, v, parte);
+        if (ture.get(p) === tura && !laFel(doc.get(p), ramas)) aseaza(p, ramas);
       } catch (e) {
-        if (vechi === undefined) doc.delete(p);
-        else doc.set(p, vechi);
-        suna(p);
-        throw rau(
-          e?.name === "QuotaExceededError" ? "quota_exceeded" : "unavailable",
-          "browserul n-a putut salva",
-        );
+        if (ture.get(p) === tura) aseaza(p, vechi);
+        throw e?.name === "QuotaExceededError"
+          ? rau("quota_exceeded", "browserul nu mai are loc să țină minte")
+          : rau("unavailable", "browserul n-a putut salva");
       }
     }
     const asculta = (p, f, cb) => {
@@ -199,7 +217,8 @@
       set: async (v) => pune(p, corp(v)),
       update: async (v) => {
         if (!doc.has(p)) throw rau("invalid_argument", "documentul nu există");
-        await pune(p, peste(doc.get(p), corp(v)));
+        const parte = corp(v);
+        await pune(p, peste(doc.get(p), parte), parte);
       },
       delete: async () => pune(p, undefined),
       onSnapshot: (cb) => asculta(p, () => poza1(p), cb),
@@ -261,12 +280,7 @@
     }
     return {
       db: { doc: (p) => unul(drum(p, true)), collection: (p) => multe(drum(p, false)) },
-      /* ce a scris altă filă */
-      deAfara(p, v) {
-        if (v === undefined) doc.delete(p);
-        else doc.set(p, inghet(v));
-        suna(p);
-      },
+      aseaza,
     };
   }
 
@@ -282,48 +296,89 @@
       cerere.onupgradeneeded = () => {
         for (const nume of ["documente", "poze"]) cerere.result.createObjectStore(nume);
       };
-      const idb = await cere(cerere),
-        raft = (nume, mod) => idb.transaction(nume, mod).objectStore(nume);
+      /* pe unele telefoane, browserul nu răspunde niciodată la deschidere, iar pagina ar aștepta la nesfârșit */
+      const idb = await Promise.race([
+          cere(cerere),
+          new Promise((_, nu) => setTimeout(() => nu(rau("unavailable", "nu răspunde")), 5000)),
+        ]),
+        raft = (nume) => idb.transaction(nume).objectStore(nume);
       return {
         async tot(nume) {
-          const r = raft(nume, "readonly"),
+          const r = raft(nume),
             [chei, valori] = await Promise.all([cere(r.getAllKeys()), cere(r.getAll())]);
           return chei.map((k, i) => [k, valori[i]]);
         },
-        pune: (nume, k, v) =>
-          cere(
-            v === undefined ? raft(nume, "readwrite").delete(k) : raft(nume, "readwrite").put(v, k),
-          ),
+        una: (nume, k) => cere(raft(nume).get(k)),
+        /* Scris înseamnă tranzacție încheiată: pe un disc plin, cererea reușește, apoi browserul aruncă tot. O schimbare
+           se pune peste ce e atunci pe disc, ca două file care schimbă același document să nu-și șteargă una alteia. */
+        pune: (nume, k, v, parte) =>
+          new Promise((gata, nu) => {
+            const t = idb.transaction(nume, "readwrite"),
+              r = t.objectStore(nume);
+            t.oncomplete = () => gata(v);
+            t.onabort = () => nu(t.error);
+            if (v === undefined) r.delete(k);
+            else if (!parte) r.put(v, k);
+            else
+              r.get(k).onsuccess = ({ target }) =>
+                target.result ? r.put((v = peste(target.result, parte)), k) : t.abort();
+          }),
       };
     })());
   async function deschide() {
-    const m = await memoria(),
-      doc = new Map((await m.tot("documente")).map(([k, v]) => [k, inghet(v)])),
-      { db, deAfara } = baza(doc, async (p, v) => {
-        await m.pune("documente", p, v);
-        file?.postMessage({ doc: [p, v] });
+    const m = await memoria();
+    /* Altă filă spune doar unde a scris; ce a rămas acolo se citește de pe disc, ca ultima scriere să câștige la fel în
+       amândouă. Ce vine cât se citește aici așteaptă, altfel fila asta ar rămâne în urmă. */
+    let primeste;
+    const venite = [];
+    if (file) file.onmessage = ({ data }) => (primeste ? primeste(data) : venite.push(data));
+    const doc = new Map((await m.tot("documente")).map(([k, v]) => [k, inghet(v)])),
+      { db, aseaza } = baza(doc, async (p, v, parte) => {
+        const ramas = await m.pune("documente", p, v, parte);
+        file?.postMessage({ doc: p });
+        return ramas;
       });
     /* pozele se citesc înaintea documentelor care le pomenesc */
     for (const [id, blob] of await m.tot("poze")) pozele.set(id, URL.createObjectURL(blob));
-    if (file)
-      file.onmessage = ({ data }) => {
-        if (data.poza) pozele.set(data.poza[0], URL.createObjectURL(data.poza[1]));
-        else deAfara(...data.doc);
-      };
+    primeste = ({ poza, doc: p }) => {
+      if (poza) pozele.set(poza[0], URL.createObjectURL(poza[1]));
+      else
+        m.una("documente", p).then(
+          (v) => aseaza(p, v),
+          () => {},
+        );
+    };
+    venite.forEach(primeste);
+    unde("tine", "Discuțiile se păstrează doar pe aparatul ăsta.");
     return db;
+  }
+  /* Fără memorie pe disc, ca la unele ferestre private, merge tot, dar nimic nu rămâne: omul află de la început. */
+  function faraMemorie() {
+    document
+      .querySelector("#dbState")
+      ?.insertAdjacentHTML(
+        "beforebegin",
+        '<p class="honest" role="status"><b>Browserul nu mă lasă să țin minte nimic.</b> Poate e o fereastră privată. Poți întreba și verifica orice, dar discuțiile, pozele și analizele dispar când închizi sau reîncarci pagina.</p>',
+      );
+    return baza(new Map(), async (_, v) => v).db;
   }
 
   /* ----- pozele: stau tot în browser, iar pagina primește o adresă făcută pe loc ----- */
   const pozele = new Map();
-  /* aceeași pagină, deschisă în două file */
-  const file = "BroadcastChannel" in window ? new BroadcastChannel("nous") : null;
+  /* aceeași pagină, deschisă în două file; unde browserul nu dă voie, fiecare filă vede doar ce a scris ea */
+  let file = null;
+  try {
+    file = new BroadcastChannel("nous");
+  } catch {
+    /* pagina merge la fel */
+  }
   const assets = {
     async upload(blob) {
       const id = `p${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
       /* fără memorie pe disc, ca la navigarea privată, poza rămâne cât e pagina deschisă, ca tot restul */
       const m = await memoria().catch(() => null);
       await m?.pune("poze", id, blob).catch(() => {
-        throw rau("quota_exceeded", "browserul n-a putut păstra poza");
+        throw rau("quota_exceeded", "browserul nu mai are loc pentru poză");
       });
       pozele.set(id, URL.createObjectURL(blob));
       file?.postMessage({ poza: [id, blob] });
@@ -340,12 +395,20 @@
     }).then((r) => (r.ok ? r.json() : null));
 
   const unelte = {
-    db: () => deschide().catch(() => baza(new Map(), async () => {}).db),
+    db: () => deschide().catch(faraMemorie),
     assets: () => assets,
+    /* pagina nu pornește până nu știe dacă are un AI, deci nu-l așteaptă la nesfârșit */
     sample: () =>
-      fetch(API, { headers: { accept: "application/json" } })
+      fetch(API, {
+        headers: { accept: "application/json" },
+        signal: AbortSignal.timeout?.(8000),
+      })
         .then((r) => (r.ok ? r.json() : null))
-        .then((x) => (x?.are ? sample : null)),
+        .then((x) => {
+          if (!x?.are) return null;
+          unde("cine", "Ce trimiți citește Grok, AI-ul de la xAI.");
+          return sample;
+        }),
   };
   const luate = {};
   window.claude = {
@@ -353,6 +416,33 @@
     poza: (id) => pozele.get(id),
     local,
   };
+
+  /* ----- sub căsuță: cine citește ce trimite omul și unde rămâne ----- */
+  document
+    .querySelector("#hForm")
+    ?.insertAdjacentHTML(
+      "afterend",
+      '<p class="small" id="unde"><span data-unde="cine"></span> <span data-unde="tine"></span></p>',
+    );
+  const unde = (care, text) => {
+    const e = document.querySelector(`#unde [data-unde=${care}]`);
+    if (e) e.textContent = text;
+  };
+
+  /* ----- un link vechi al aplicației, cu întrebarea în adresă ----- */
+  /* Textul ajunge în căsuță, dar îl trimite omul: altfel orice link lăsat undeva ar cheltui din creditele aplicației. */
+  try {
+    const link = new URLSearchParams(parent.location.search),
+      text = link.get("m") || [link.get("q"), link.get("t")].filter(Boolean).join("\n\n"),
+      casuta = document.querySelector("#hText");
+    if (text.trim() && casuta) {
+      casuta.value = text.slice(0, 12_000);
+      document.querySelector("#hNote").textContent =
+        "Textul din link e în căsuță. Tu apeși „Trimite”.";
+    }
+  } catch {
+    /* pagina e deschisă în alta, care nu-i arată adresa */
+  }
 
   /* ----- celelalte ecrane ale aplicației, la „Mai multe” ----- */
   const ECRANE = [

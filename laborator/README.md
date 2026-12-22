@@ -150,10 +150,12 @@ test găsește numele lipsă sau dublate și spune în ce bucată sunt.
 
 - **În aplicația Nous**, ca primă pagină: aceeași căsuță, același chat și aceleași filtre. `aplicatie/punte.js` îi dă paginii ce
   ar fi avut în claude.ai: modelul aplicației, întrebat prin server (`src/lib/nous/cere.server.ts`), și memoria browserului
-  pentru analize, discuții și poze, deci ce faci rămâne pe aparatul tău. Căutarea pe internet și vidIQ nu există acolo. La
-  construire, `construieste.mjs` potrivește și vorbele: unde pagina spune „Claude”, aplicația spune „AI-ul”. Fiecare întrebare
-  se plătește din creditele stăpânului aplicației; limitele sunt în `cere.server.ts`. Când modelul nu răspunde, chatul
-  răspunde doar din legi, cu motorul din `src/lib/nous/agent.ts`, și spune asta.
+  pentru analize, discuții și poze, deci ce faci rămâne pe aparatul tău. Și ce îi spui să țină minte rămâne tot acolo: de
+  acolo nu-l ia nicio actualizare zilnică. Căutarea pe internet și vidIQ nu există acolo. La construire, `construieste.mjs`
+  potrivește și vorbele: unde pagina spune „Claude”, aplicația spune „AI-ul”, iar sub căsuță și la fiecare formular scrie că
+  textele le citește Grok, de la xAI. Fiecare întrebare se plătește din creditele stăpânului aplicației. Limitele din
+  `cere.server.ts` stau în memoria serverului, deci sunt o frână; lacătul e limita de bani pusă în contul xAI. Când modelul nu
+  răspunde, chatul răspunde doar din legi, cu motorul din `src/lib/nous/agent.ts`, și spune asta.
 - **În afara lor** (fișierul deschis singur, sau în claude.ai fără să fii conectat): căutarea în legi, regulile numărate din
   text, cadrele din video și atlasul. Pagina ascunde tot ce are nevoie de un AI și spune că nimic nu se salvează.
 - **Ca artefact în claude.ai**: totul. Pagina folosește acolo capabilitățile `db`, `sample` (cu imagini și căutare pe

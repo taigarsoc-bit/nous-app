@@ -8,6 +8,7 @@ import path from "node:path";
 import { after, before, beforeEach, describe, it } from "node:test";
 import vm from "node:vm";
 import { traduce } from "../../unelte/ts.mjs";
+import { pageSource, pentruAplicatie } from "../construieste.mjs";
 
 const root = path.resolve(import.meta.dirname, "../..");
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), "nous-punte-"));
@@ -278,6 +279,7 @@ describe("uneltele date paginii", () => {
       window,
       URL,
       TextDecoder,
+      AbortSignal,
       queueMicrotask,
       Blob,
       location: { href: "http://nous.test/laborator/index.html" },
@@ -313,6 +315,32 @@ describe("uneltele date paginii", () => {
     delete process.env.XAI_API_KEY;
     assert.equal(await pagina().claude.use("sample"), null);
     assert.equal(await pagina().claude.use("mcp"), null);
+  });
+  it("cine renunță cât își așteaptă rândul iese pe loc din el, iar locul lui nu se pierde", async () => {
+    const sample = await pagina().claude.use("sample");
+    const tinute = [];
+    raspunde = (x) => tinute.push(x);
+    const asteapta = async (cate) => {
+      while (tinute.length < cate) await new Promise((gata) => setTimeout(gata, 5));
+    };
+    const primele = [sample("unu"), sample("doi")];
+    await asteapta(2);
+    const renunt = new AbortController();
+    const [atrei, apatra] = [sample("trei", { signal: renunt.signal }), sample("patru")];
+    await new Promise((gata) => setTimeout(gata, 20));
+    renunt.abort();
+    await assert.rejects(atrei, { code: "cancelled" });
+    assert.equal(tinute.length, 2);
+    for (let i = 0; i < 3; i++) {
+      await asteapta(i + 1);
+      for (const bucata of bucati("Gata.")) tinute[i].write(bucata);
+      tinute[i].end();
+    }
+    for (const r of await Promise.all([...primele, apatra])) assert.equal(r.text, "Gata.");
+    assert.deepEqual(
+      cerute.map(({ messages }) => messages.at(-1).content),
+      ["unu", "doi", "patru"],
+    );
   });
   it("o poză primește o adresă din browser; fără model, răspunde motorul aplicației", async () => {
     const { claude } = pagina();
@@ -359,6 +387,8 @@ describe("uneltele date paginii", () => {
     await new Promise((gata) => setTimeout(gata));
     assert.equal(vazute[0].length, 0);
     assert.equal(vazute.at(-1).length, 1);
+    // Fiecare schimbare se anunță o singură dată: set, update, add, delete și starea de la început.
+    assert.equal(vazute.length, 5);
     stop();
     const cate = vazute.length;
     await rucsac.set({ iar: true });
@@ -366,5 +396,31 @@ describe("uneltele date paginii", () => {
     assert.equal(vazute.length, cate);
     for (const rau of ["ads", "ads//x", "ads/../x", ""])
       assert.throws(() => db.doc(rau), /drum greșit/);
+  });
+});
+
+describe("vorbele paginii din aplicație", () => {
+  // Fără comentarii: ele povestesc și despre claude.ai. „video/*” nu e un comentariu.
+  const vorbe = pentruAplicatie(pageSource()).replace(/(?<=\s)\/\*[^]*?\*\//g, "");
+  it("spun la fiecare formular cine citește ce trimite omul", () => {
+    const formulare = vorbe.match(/<p class="small cx" data-fmt="[^]*?<\/p>/g);
+    assert.equal(formulare.length, 3);
+    for (const text of formulare) assert.match(text, /Grok, de la xAI/);
+    assert.equal(vorbe.match(/intro:\s+"[^"]*Grok, de la xAI/g).length, 3);
+  });
+  it("nu promit ce nu se întâmplă acolo", () => {
+    assert.doesNotMatch(
+      vorbe,
+      /Claude|limitele tale|[Aa]i atins limita|limita de folosire|actualizarea? zilnic|în fiecare zi|În fiecare zi, verific|nu ești conectat/,
+    );
+    // Codul care recunoaște limita după vorbe o recunoaște și cu vorbele de aici, și cu ale serverului.
+    const [, semn] = /limit = steps\.some\(\(k\) => \/(.+?)\/\.test/.exec(vorbe);
+    for (const spus of [
+      "aplicația a ajuns la limita ei de întrebări",
+      ...fs
+        .readFileSync(path.join(root, "src/lib/nous/cere.server.ts"), "utf8")
+        .match(/(?:prea: |"rate_limited", )"[^"]+"/g),
+    ])
+      assert.match(spus, new RegExp(semn), spus);
   });
 });
