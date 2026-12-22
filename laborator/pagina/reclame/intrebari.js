@@ -471,7 +471,13 @@ const adMust = ({ doc, A }) => [
   ...adUnproven(doc)
     .filter((c) => c.risc === "mare" && adRisky(c))
     .slice(0, 6)
-    .map((c) => `spus ca sigur, fără dovadă: „${c.ce}”${c.say ? `. Cinstit: ${c.say}` : ""}`),
+    .map((c) => {
+      /* ce stă în paranteză e un sfat pentru autor: „păstrezi cifra doar dacă ai măsurat” */
+      const say = String(c.say || "")
+        .replace(/\s*\([^)]*\)/g, "")
+        .trim();
+      return `spus ca sigur, fără dovadă: „${c.ce}”${say ? `. Cinstit: ${say}` : ""}`;
+    }),
 ];
 function adTodo(ctx) {
   const { doc, A } = ctx,
@@ -486,7 +492,7 @@ function adTodo(ctx) {
       .filter((a) => !bad.some((r) => r.id === a.on))
       .map((a) => `${a.what}${a.rewrite && !hole(a.rewrite) ? ` (de pildă: ${a.rewrite})` : ""}`),
   ];
-  return `DE REPARAT NEGREȘIT. Repari tot, în tăcere; ce scoți înlocuiești cu ceva la fel de tare:
+  return `DE REPARAT NEGREȘIT. Repari tot, în tăcere; ce scoți înlocuiești cu ceva la fel de tare. Spui ce face autorul, fără să-i pui în gură îndoieli pe care nu le-a scris: „Lipim porțelan spart”, nu „încercăm, dar nu ține mereu”:
 ${list(adMust(ctx), "nimic")}
 SFATURI. Le urmezi doar dacă fac varianta mai tare, nu ca să bifezi:
 ${list(may, "niciunul")}`;
@@ -720,10 +726,10 @@ const LOVESTE_G = `CUM LOVEȘTI ÎN 30 ȘI 90 DE SEMNE (asta contează cel mai m
 - Omul a scris singur ce vrea și vede mai multe firme una sub alta. Știe deja ce faci; nu știe de ce pe tine. Pornești de la ce îl ține pe loc: cât costă, când vii, ce pățește dacă nu iese.
 - Un titlu e o promisiune sau un fapt, nu o treabă dată lui: „Prețul, înainte să plecăm” bate „Aflați prețul la telefon”.
 - Spui ce primește el, nu ce faci tu. Dacă rândul s-ar potrivi și la firma de alături, îl arunci.
-- Două-trei titluri pornesc din ce are el în față acum, ca o întrebare scurtă: „S-a rupt cheia în ușă?” bate „Servicii de lăcătușerie”.
+- Două-trei titluri pornesc din ce are el în față acum, ca o întrebare scurtă: „S-a rupt cheia în ușă?” bate „Servicii de lăcătușerie”. Întrebarea e a celor mai mulți dintre cei care caută: Google o arată oricui, deci un caz îngust („E duminică și cheia e la mare?”) îi pierde pe ceilalți.
 - Faptul exact din material bate lauda: „profesional”, „rapid”, „calitate” și „prețuri mici” le scriu toți.
 - O descriere duce titlul până la „și ce dacă?”: ce se întâmplă după ce apasă și ce rămâne cu el.
-- Vorbești ca un om care răspunde la telefon: întreg și firesc, nu telegrafic, fără cuvinte înșirate cu virgulă.
+- Vorbești ca un om care răspunde la telefon: întreg și firesc, nu telegrafic, fără cuvinte înșirate cu virgulă: „Deschidem și duminica”, nu „Duminica găsești deschis”. Spui numele lucrului căutat, nu „ceva” sau „totul”.
 - Pasul cerut e mic, iar tu faci restul: „Trimiți o poză, primești prețul”.`;
 /* Cer câteva rânduri în plus, fiindcă numărul de semne iese des peste limită, iar pagina aruncă ce nu încape. */
 function rewritePromptG(ctx) {
@@ -822,7 +828,7 @@ VARIANTELE:
 ${pieces.map((x, i) => `${i + 1}. ${[x.head, x.body, x.act].filter(Boolean).join(" / ").replace(/\n+/g, " / ")}`).join("\n")}
 
 Pentru fiecare variantă: {"i":1,"plus":[{"ce":"cuvintele exacte din variantă, cel mult 8","de_ce":"ce nu scrie în material, cel mult 12 cuvinte"}]${isSearch(ctx.kind) ? "" : ',"gresit":[{"rand":"propoziția greșită, copiată exact","corect":"aceeași propoziție, cu cât mai puține cuvinte schimbate"}]'}}
-- E în plus: un material, o mărime, un efect, un termen, un preț, un client, o garanție sau o comparație de care autorul n-a scris; un fapt spus mai tare decât l-a spus el.
+- E în plus: un material, o mărime, un efect, un termen, un preț, un client, o garanție sau o comparație de care autorul n-a scris; un fapt spus mai tare decât l-a spus el; o slăbiciune, o îndoială sau o scuză pe care n-a scris-o („nu promitem că iese”).
 - Nu e în plus: aceeași idee cu alte vorbe, ceva ce reiese sigur din material, ce știe oricine despre lucrul numit de autor (crengile de brad miros a brad), socoteala din cifrele date, o scenă din viața celui care citește, o întrebare pusă lui, un îndemn (când sună, ce scrie, ce alege), ce stă în [de completat: …].
 - Dacă varianta îl pune pe om să încerce ceva singur, treci proba o singură dată, la „plus”: autorul știe dacă iese.
 - "plus" e [] dacă varianta e curată. Nu umfla lista: treci doar ce ar putea păcăli ${any ? "pe cineva" : "un cumpărător"}.${
