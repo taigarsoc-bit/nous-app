@@ -420,11 +420,17 @@ button.ref:hover {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px 16px;
+  gap: 8px 10px;
   background: var(--sf2);
   border-radius: 10px;
-  padding: 10px 14px;
+  padding: 8px 8px 8px 14px;
   margin: 10px 0;
+}
+.halt b {
+  font-size: 15px;
+}
+.halt button {
+  padding-inline: 14px;
 }
 .chips {
   display: flex;

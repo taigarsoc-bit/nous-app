@@ -136,7 +136,7 @@ const hCut = (t, n) => {
   return s.length < n ? s : s.replace(/\s\S*…$/, "…");
 };
 function hYou(t) {
-  const [most, rows, part] = hPhone() ? [100, 2, 70] : [240, 4, 150],
+  const [most, rows, part] = hPhone() ? [100, 2, 56] : [240, 4, 150],
     text = t.om
       ? t.om.length > most || t.om.split("\n").length > rows
         ? `<details class="said"><summary>${esc(hCut(t.om, part))}</summary><p>${esc(t.om)}</p>${t.scurtat ? '<p class="small">Restul textului e lângă analiză, la „Vezi tot”.</p>' : ""}</details>`
