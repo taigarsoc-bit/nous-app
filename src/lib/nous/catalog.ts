@@ -17,6 +17,8 @@ import { part15 } from "@/lib/nous/data/part15";
 import { batchMemory } from "@/lib/nous/data/batch-memory";
 import { batchMind } from "@/lib/nous/data/batch-mind";
 import { batchSocial } from "@/lib/nous/data/batch-social";
+import { batchAdsSeen } from "@/lib/nous/data/batch-ads-seen";
+import { batchAdsTrust } from "@/lib/nous/data/batch-ads-trust";
 import { researchById } from "@/lib/nous/research";
 
 export const nodes: { id: NodeId; label: string; role: string; x: number; y: number }[] = [
@@ -78,6 +80,8 @@ export const entries: Entry[] = attachResearch([
   ...part15,
   ...batchSocial,
   ...batchMind,
+  ...batchAdsSeen,
+  ...batchAdsTrust,
   ...batchMemory,
 ]);
 
