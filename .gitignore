@@ -16,3 +16,4 @@ invatat/privat*
 lucru/
 # Copiile de lucru ale altor sesiuni, pe care Claude Code le ține aici.
 .claude/worktrees/
+unelte/skill-nous/skills/nous/personal.md

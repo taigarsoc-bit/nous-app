@@ -734,6 +734,34 @@ Scrieți „vin” aici.`,
     assert.doesNotMatch(left, /previne gripa|Am dovada/);
     await done(tab);
   });
+  check("altceva: un mesaj cu oferte cere bifa despre listă și arată legea din atlas", async () => {
+    const tab = await open("?ms=5");
+    await fill(tab, {
+      ...NOTE,
+      name: "Noutăți",
+      what: "newsletter pentru clientele atelierului",
+      then: "să comande de pe site",
+      text: "Bună! Avem bluze noi, de la 59 de lei, mrc că ești cu noi.\nComandă de pe site.",
+    });
+    // Bifa apare chiar din formular, de cum se vede că e un mesaj cu oferte trimis mai multora.
+    await tab.waitForFunction(
+      () => !document.querySelector("#rConfirm input[value=iesire]").closest("label").hidden,
+    );
+    await tab.click("#bGo");
+    await idle(tab);
+    const gate = tab.locator("#sec-gate");
+    assert.match(
+      await gate.innerText(),
+      /au spus „da” dinainte sau, pe e-mail, .*iar la final apare cine scrie/,
+    );
+    await gate.locator("[data-ad-tick=iesire]").click();
+    await tab.waitForFunction(() => !document.querySelector("#sec-gate [data-ad-tick=iesire]"));
+    // Regula picată trimite la legea ei, cu titlul și cu cât de sigură e.
+    const seen = await tab.evaluate(() => document.querySelector("#resCard").textContent);
+    assert.match(seen, /„mrc”: scrie „mulțumesc”/);
+    assert.match(seen, /În atlas: „Mesajele prescurtate[^”]*” \((?:ține|efect mic|contestat)\)/);
+    await done(tab);
+  });
   check("altceva: un afiș se citește din imagine", async () => {
     const tab = await open("?ms=5&sm=people");
     await start(tab, { ...NOTE, name: "Afiș", text: "", image: await picture(tab, 1080, 1350) });

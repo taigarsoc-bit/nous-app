@@ -977,7 +977,7 @@ Servicii de calitate superioară
 Prețuri imbatabile
 Suntem cei mai buni în curățenie! Sunați ACUM pentru ofertă.
 Oferim servicii de curățenie profesionale, la cele mai mici prețuri din Constanța.`,
-      { stop: ["r47", "r55"], slab: ["r12", "r48", "r53"], intreb: ["pagina"] },
+      { stop: ["r47", "r55"], slab: ["r12", "r48", "r53", "r62"], intreb: ["pagina"] },
     ],
     [
       "mutări și transport mobilă, Iași",
@@ -1165,7 +1165,7 @@ describe("20 de alte materiale: mesaje, e-mailuri, oferte, afișe, discursuri", 
     [
       "ce spune agentul la telefon când vinde filtre de apă",
       "Bună ziua, ați fost aleasă dintre 200 de familii din cartier! Filtrul costă 2.400 de lei, dar astăzi îl aveți cu 1.200. Trebuie să vă hotărâți acum, cât vorbim, fiindcă reducerea dispare când închidem. Ce adresă trec?",
-      { stop: ["r22"], slab: [], intreb: [] },
+      { stop: ["r22", "r70"], slab: [], intreb: [] },
     ],
     [
       "anunț de angajare care promite prea mult",

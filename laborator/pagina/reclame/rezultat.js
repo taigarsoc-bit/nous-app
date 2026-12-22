@@ -421,7 +421,12 @@ function adRow(r, kind, full) {
     page = /^https:\/\//.test(L.link || "")
       ? ` <a href="${esc(L.link)}" target="_blank" rel="noopener noreferrer">Pagina citită pe ${esc(adDay(L.citit))}</a>`
       : "",
-    src = `<b>De unde știm:</b> ${esc(L.src)}${page}`;
+    laws = (L.legi || []).map((id) => atlasById.get(id)).filter(Boolean),
+    src = `<b>De unde știm:</b> ${esc(L.src)}${page}${
+      laws.length
+        ? ` <b>În atlas:</b> ${laws.map((e) => `„${esc(e.title)}” (${esc(stOf(e)[0])})`).join("; ")}.`
+        : ""
+    }`;
   const more = full
     ? `${why ? `<br>${why}` : ""}<br>${src}`
     : bad
