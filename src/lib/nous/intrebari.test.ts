@@ -265,9 +265,11 @@ describe("de la întrebare la lege", () => {
       "pun subtitrări la clip?",
       "cum închei un film?",
     ]) {
+      // Când vine o lege chiar despre asta, răspunde ea. Una despre titluri sau despre prețuri, niciodată.
+      assert.deepEqual(opened(ask).filter(sellersOnly), [], ask);
       const { reply, findings } = readTurn(ask);
-      assert.deepEqual(findings, [], ask);
-      assert.match(reply, /^La asta nu am încă un răspuns cu dovezi, deci nu ghicesc\./, ask);
+      if (!findings.length)
+        assert.match(reply, /^La asta nu am încă un răspuns cu dovezi, deci nu ghicesc\./, ask);
     }
   });
 
