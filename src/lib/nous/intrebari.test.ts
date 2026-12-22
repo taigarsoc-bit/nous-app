@@ -280,8 +280,12 @@ describe("de la întrebare la lege", () => {
       de ce mi-au luat bani de pe card?
       cum scap de reclamele de pe telefon?
       de ce cumpăr mereu prostii la reducere?
-      ce brand de pantofi îmi iau?`))
+      ce brand de pantofi îmi iau?
+      e de încredere magazinul ăsta online?
+      este site-ul exemplu.ro de încredere?
+      e sigură firma de la care iau mobila?`))
       assert.deepEqual(opened(text).filter(sellersOnly), [], text);
+    assert.equal(opened("site-ul meu pare de încredere?")[0], "insigne-sigilii");
   });
 
   it("se încarcă și în pagină, unde o bucată e pusă după alta, fără importuri", () => {
