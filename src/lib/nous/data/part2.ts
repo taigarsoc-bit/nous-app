@@ -117,7 +117,7 @@ export const part2: Entry[] = [
     refuse: "Nu inventa prețuri vechi sau statistici de deschidere ca să muți estimarea. Un preț vechi umflat e și ilegal (HG 947/2000).",
     limits: "Cifrele mari vin din întrebări de cultură generală, nu din cumpărături. La bani, efectul e mai mic și diferă mult de la un studiu la altul. O singură încercare pe tine nu dovedește efectul: el se vede între grupuri.",
     tags: ["ancorare", "anchoring", "estimare", "negociere", "tversky"],
-    related: ["sisteme-duale", "disponibilitate", "arhitectura-alegerii"],
+    related: ["sisteme-duale", "disponibilitate", "arhitectura-alegerii", "pret-taiat"],
     protocols: [
       {
         cite: "Tversky & Kahneman, Science, 1974",

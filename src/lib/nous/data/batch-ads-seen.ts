@@ -211,7 +211,7 @@ export const batchAdsSeen: Entry[] = [
     design:
       "Pune emoția în clipa în care produsul schimbă ceva: o ușurare, o mirare, o grijă care trece. Atunci produsul să fie în cadru. În studiu, filmul cu străzi pline de spumă a mers pentru un săpun. Filmul cu oameni aruncați de un tobogan uriaș într-un lac n-a mers pentru săpun, dar a mers pentru costume de baie. Arată produsul înainte de clipa frumoasă, nu doar la final.",
     refuse:
-      "Nu umfla un pericol ca să miști omul. Legea 363/2007 interzice să spui neadevăruri despre cât riscă el sau familia lui dacă nu cumpără: anexa 1, practici înșelătoare, punctul 12. Legea 148/2000, art. 6, interzice reclama care exploatează frica.",
+      "Nu umfla un pericol ca să miști omul. Legea 363/2007 interzice să spui neadevăruri despre cât riscă el sau familia lui dacă nu cumpără: anexa 1, practici înșelătoare, punctul 12. Legea 148/2000, art. 6, interzice reclama care exploatează frica (am citit o copie neoficială, din 2008).",
     limits:
       "E o singură echipă, cu studenți din SUA, Turcia și Olanda, mărci inventate și intenții, nu cumpărături. O echipă din Belgia (Geuens și colab., 2010, vreo 390 de oameni) a găsit ceva mai blând: la produse luate fără multă gândire a ajutat și o emoție fără legătură, la cele alese cu grijă aproape deloc, și n-a stricat nicăieri. Vânzările de pe TikTok sunt din China și au crescut mai ales la produse ieftine, luate din impuls. N-am găsit un test făcut de un magazin mic.",
     tags: ["emotie", "akpinar", "berger", "teixeira"],
@@ -309,7 +309,7 @@ export const batchAdsSeen: Entry[] = [
     design:
       "Leagă emoția de ce face produsul: acolo lucrează legea „Emoția te ajută când vine din produs”. Fă prețul ușor de înțeles, fiindcă și el se simte. Apoi întreabă câțiva oameni cât le place și cât ar da. Costă mai puțin decât un scaner și, în studiile astea, a ghicit mai bine.",
     refuse:
-      "Nu promite că o reclamă „activează” ceva în creier și nu pune cuvinte despre creier lângă produs ca să pară dovedit. Nu ascunde mesaje pe care omul să nu le observe: reclama subliminală e interzisă de Legea 148/2000, art. 6.",
+      "Nu promite că o reclamă „activează” ceva în creier și nu pune cuvinte despre creier lângă produs ca să pară dovedit. Nu ascunde mesaje pe care omul să nu le observe: reclama subliminală e interzisă de Legea 148/2000, art. 6 (am citit o copie neoficială, din 2008).",
     limits:
       "Sunt puțini oameni, din SUA, iar la studiul cu produse foarte tineri. Că amigdala n-a arătat nimic la 26 de oameni nu înseamnă că nu contează deloc: la reclamele TV a răspuns la cele care plăceau, doar că n-a arătat nimic sigur despre vânzări. Părerile au fost cerute după ce oamenii aleseseră deja, ceea ce le dă un avantaj. La reclamele TV, scanerul a îmbunătățit mult socoteala peste întrebări, spun autorii, dar pe numai 26 de reclame. Legea nu spune că oamenii cumpără la rece.",
     tags: [
@@ -463,7 +463,7 @@ export const batchAdsSeen: Entry[] = [
     design:
       "Arată corpul doar când produsul se poartă sau se pune pe el, și atunci ca să se vadă produsul. Altfel, dă locul acela produsului. Dacă nu ești sigur, arată reclama câtorva oameni și întreabă-i a doua zi a cui era. Proba e a noastră, nu din studii.",
     refuse:
-      "Nu folosi omul ca decor. Legea 148/2000, art. 6, interzice reclama care atinge demnitatea omului și pe cea care discriminează după sex.",
+      "Nu folosi omul ca decor. Legea 148/2000, art. 6, interzice reclama care atinge demnitatea omului și pe cea care discriminează după sex (am citit o copie neoficială, din 2008).",
     limits:
       "S-au măsurat păreri după reclamă, nu cumpărături. Din rezumate nu reiese cum e la produsele legate de corp, ca parfumul sau lenjeria. O altă sinteză (Hornik și colab., 2017) pune reclamele sexuale și cele amuzante în fruntea celor convingătoare; i-am citit doar rezumatul, care nu spune nimic despre ținerea de minte a mărcii.",
     tags: ["momeala", "nuditate", "sexy", "erotic", "wirtz", "lull", "bushman"],

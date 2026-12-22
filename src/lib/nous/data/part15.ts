@@ -108,7 +108,7 @@ export const part15: Entry[] = [
     limits:
       "Puțini oameni și liste de silabe și cifre, nu imagini sau clipuri. Legea spune ce rămâne în minte, nu ce atrage privirea și nici ce se cumpără: în magazine online, un buton schimbat sau o altă culoare nu a adus, în medie, venit în plus. Nu am citit articolul german din 1933. Cifrele sunt cele tipărite de Hunt.",
     tags: ["restorff", "izolare", "distinct", "hunt", "memorie"],
-    related: ["pozitie-seriala", "amplificare-vizuala", "concret"],
+    related: ["pozitie-seriala", "amplificare-vizuala", "concret", "marime-si-centru"],
     protocols: [
       {
         cite: "von Restorff, 1933, cifre tipărite de Hunt, 1995",
@@ -144,7 +144,7 @@ export const part15: Entry[] = [
     limits:
       "O singură clasă de elevi, la trigonometrie, nu la reclame sau clipuri. Timpul de rezolvare a fost același; diferența a apărut doar la refacerea din memorie. La reclame, puțin nu înseamnă gol: cu atenție mai slabă au mers detaliile îngrămădite, nu compoziția lucrată. Pe Instagram au strâns mai puține aprecieri și imaginile prea sărace în culoare și lumină, și cele prea încărcate.",
     tags: ["sweller", "incarcare", "schema", "trigonometrie", "memorie"],
-    related: ["control-executiv", "concret", "protocol-fluenta"],
+    related: ["control-executiv", "concret", "protocol-fluenta", "marime-si-centru"],
     protocols: [
       {
         cite: "Sweller, Cognitive Science, 1988",
@@ -213,7 +213,7 @@ export const part15: Entry[] = [
     limits:
       "Studenți și liste de cuvinte comune. Nu e un clip și nu e o poveste. Nu e nici o poză: acolo mijlocul e cel mai privit, deci legea nu i se potrivește.",
     tags: ["murdock", "primat", "recenta", "serial"],
-    related: ["varf-final", "restorff", "protocol-ebbinghaus"],
+    related: ["varf-final", "restorff", "protocol-ebbinghaus", "marime-si-centru"],
     protocols: [
       {
         cite: "Murdock, JEP, 1962",
@@ -275,7 +275,7 @@ export const part15: Entry[] = [
     limits:
       "Un singur experiment mic, doar cu bărbați, iar creșterea la omul competent nu a fost sigură. Nu se mută pe orice prezentator și nici pe produse: în reclame, un minus recunoscut crește încrederea. Dacă și convinge mai bine, sintezele nu se înțeleg, iar vânzarea nu au măsurat-o.",
     tags: ["pratfall", "aronson", "willerman", "floyd", "gresala", "cafea"],
-    related: ["protocol-aronson", "simpatie", "parasocial"],
+    related: ["protocol-aronson", "simpatie", "parasocial", "minus-recunoscut"],
     protocols: [
       {
         cite: "Aronson, Willerman & Floyd, Psychonomic Science, 1966",
@@ -306,7 +306,7 @@ export const part15: Entry[] = [
     limits:
       "Diferența e mică și abia trece pragul statistic. S-a văzut la studenți, pe propoziții despre orașe, nu pe titluri sau reclame.",
     tags: ["reber", "schwarz", "fluenta-adevar", "contrast", "lizibil"],
-    related: ["protocol-fluenta", "adevar-iluzoriu", "expunere-mera"],
+    related: ["protocol-fluenta", "adevar-iluzoriu", "expunere-mera", "text-mediu"],
     protocols: [
       {
         cite: "Reber & Schwarz, Consciousness and Cognition, 1999",
@@ -337,7 +337,7 @@ export const part15: Entry[] = [
     limits:
       "O publicație, trei luni din 2008, lista celor mai trimise, nu un clip. Experimentele sunt mici și întreabă doar de dorința de a trimite. La reclame video, cu trimiterea au mers emoțiile plăcute: amuzament, entuziasm, inspirație, căldură. Legea spune ce se trimite, nu ce se deschide și nici ce se cumpără.",
     tags: ["berger", "milkman", "furie", "uimire", "tristete", "viral"],
-    related: ["protocol-brady", "negativitate", "tabara-cealalta"],
+    related: ["protocol-brady", "negativitate", "tabara-cealalta", "emotie-din-produs"],
     protocols: [
       {
         cite: "Berger & Milkman, JMR, 2012",

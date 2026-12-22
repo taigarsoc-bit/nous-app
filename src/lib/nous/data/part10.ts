@@ -87,7 +87,7 @@ export const part10: Entry[] = [
     refuse: "Nu fabrica asemănare și nu flata ca să deschizi o ușă. Simpatia mimată e o mască.",
     limits: "Studiile sunt pe favoruri mici. La o decizie cu miză mare, gândită pe îndelete, plăcerea contează probabil mai puțin. Nu muta legea la poze și clipuri de vânzare: acolo fața omului a strâns aprecieri, iar produsul ținut în mână a adus mai multă dorință de cumpărare.",
     tags: ["simpatie", "cialdini", "placere", "asemanare", "compliment", "liking"],
-    related: ["identitate-sociala", "autoritate", "ruta-periferica"],
+    related: ["identitate-sociala", "autoritate", "ruta-periferica", "produs-in-mana"],
     protocols: [
       {
         cite: "Burger, Soroka, Gonzago, Murphy & Somervell, PSPB, 2001, studiul 1",

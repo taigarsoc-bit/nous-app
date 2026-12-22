@@ -21,7 +21,7 @@ export const part5: Entry[] = [
     refuse: "Nu ține o mulțime în alarmă ca să-i vinzi atenția. Nu numi asta trezire civică.",
     limits: "Nu e un buton de vânzare: în cele două studii despre cumpărat citate aici, amigdala nu a prezis nimic sigur. Nu orice furie e deturnare, unele amenințări sunt reale. „Deturnarea” e o comparație dintr-o carte pentru publicul larg, nu un diagnostic.",
     tags: ["amigdala", "hijack", "indignare", "frica", "stres", "goleman", "outrage", "fight"],
-    related: ["salienta", "axa-stres", "control-executiv", "negativitate", "grandstanding"],
+    related: ["salienta", "axa-stres", "control-executiv", "negativitate", "grandstanding", "fara-buton-de-cumparare"],
   },
   {
     id: "conditionare-operanta",
@@ -96,7 +96,7 @@ export const part5: Entry[] = [
     refuse: "Nu lega semnalul de singurătatea sau de frica omului, ca să apese fără să vrea.",
     limits: "Reclamele TV arată doar că un semnal clar lucrează pe loc, nu că modelul întreg e adevărat. Sondajul arată o legătură, nu o cauză. Un semnal nu ajută dacă omul nu vrea lucrul sau nu îl poate face.",
     tags: ["fogg", "prompt", "trigger", "abilitate", "captologie", "obicei", "plictiseala"],
-    related: ["obicei", "frictiune", "conditionare-clasica", "plictiseala", "aparare-feed"],
+    related: ["obicei", "frictiune", "conditionare-clasica", "plictiseala", "aparare-feed", "cere-pasul"],
     protocols: [
       {
         cite: "Agha, Tollefson, Paul, Green & Babigumira, J. Health Commun., 2019",

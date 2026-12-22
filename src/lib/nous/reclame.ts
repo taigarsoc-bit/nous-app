@@ -3,7 +3,7 @@
 
 /** Fără un cuvânt despre vânzare, o întrebare rămâne a celorlalte lentile: „m-am săturat”, „fata mea nu mă ascultă”. */
 const selling =
-  /\b(?:reclam|anunt(?:ul|uri)|campani|produs|magazin|vand|vind|vanz|cumpar|cumper|clien(?:t|t)i|comenzi|pret|\d+ (?:de )?lei|reducer|oferta|recenzi|livrar|retur(?!n)|(?:din|in) cos\b|cosul de|influencer|pagina de (?:start|inceput|produs|vanzare))/;
+  /\b(?:reclam|anunt(?:ul|uri)|campani|produs|magazin|vand|vind|vanz|cumpar|cumper|clienti|comenzi|pret|\d+ (?:de )?lei|reducer|oferta|recenzi|livrar|retur(?!n)|(?:din|in) cos\b|cosul de|influencer|pagina de (?:start|inceput|produs|vanzare))/;
 
 /** Procente despre emoție și „butonul” din creier: se aud des la cursuri și nu le-a măsurat nimeni. */
 const brainMyth =
@@ -66,7 +66,7 @@ const asks: Array<{ when: RegExp; laws: string[]; oriunde?: true }> = [
   },
   { when: /recenzi|review|testimonial/, laws: ["primele-recenzii", "nota-si-numarul"] },
   { when: /cele mai (?:cerut|vandut|cumparat|popular)|best ?seller/, laws: ["cele-mai-cerute"] },
-  { when: /influencer|vedet|celebr|ambasador/, laws: ["faima-nu-vinde", "parasocial"] },
+  { when: /influencer|vedet|celebr|ambasador/, laws: ["faima-singura", "parasocial"] },
   { when: /glum|umor|amuzant|haios/, laws: ["gluma-si-produsul"] },
   { when: /sexi|sexy|sexual|dezbracat|decolte/, laws: ["momeala-sexuala"] },
   { when: /culoare|culori|contrast/, laws: ["marime-si-centru"] },
@@ -90,11 +90,19 @@ const asks: Array<{ when: RegExp; laws: string[]; oriunde?: true }> = [
   },
 ];
 
+const forJudging = ["o-privire", "mai-multe-dovezi", "cere-pasul"];
+const forMyth = ["fara-buton-de-cumparare", "emotie-din-produs"];
+
+/** Toate legile la care se poate ajunge de aici. */
+export const adLawIds = [
+  ...new Set([...forJudging, ...forMyth, ...asks.flatMap((ask) => ask.laws)]),
+];
+
 /** Legile care răspund, cele mai potrivite întâi; niciuna, dacă omul nu întreabă despre vânzare. */
 export function adLaws(folded: string, question: boolean): string[] {
-  if (judgeMine.test(folded)) return ["o-privire", "mai-multe-dovezi", "cere-pasul"];
+  if (judgeMine.test(folded)) return forJudging;
   if (folded.length > 400) return [];
-  const first = brainMyth.test(folded) ? ["fara-buton-de-cumparare", "emotie-din-produs"] : [];
+  const first = brainMyth.test(folded) ? forMyth : [];
   const sells = selling.test(folded);
   const rest = question
     ? asks

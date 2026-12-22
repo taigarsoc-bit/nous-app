@@ -105,7 +105,7 @@ export const part14: Entry[] = [
     limits:
       "Efectul s-a văzut la favoruri cerute unor studenți. Nu spune cât de des se întâmplă la un abonament sau la o mașină. Acolo contează și cât de greu e să ieși, care e alt lucru. Pe un site de bilete, taxa arătată abia la plată a crescut cumpărările, dar acolo omul nu spusese încă da: îi era mai greu să compare prețurile.",
     tags: ["lowball", "cialdini", "angajament", "ora", "dimineata"],
-    related: ["usa-in-usa", "consistenta", "frictiune", "tipare-intunecate"],
+    related: ["usa-in-usa", "consistenta", "frictiune", "tipare-intunecate", "cost-ascuns"],
     protocols: [
       {
         cite: "Cialdini, Bassett, Cacioppo & Miller, JPSP, 1978",

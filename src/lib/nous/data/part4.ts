@@ -87,7 +87,7 @@ export const part4: Entry[] = [
     refuse: "Nu inventa o majoritate, un clasament sau recenzii: recenziile false sunt pe lista neagră din Legea 363/2007 (anexa 1). Arată toate recenziile, nu doar pe cele bune, și spune dacă și cum le verifici (articolul 7 din aceeași lege).",
     limits: "La lucruri deja cunoscute, mulțimea pare să cântărească mai puțin: la filme știute, un loc umflat în clasament s-a corectat repede (Godinho de Matos și colegii, Management Science, 2016; am citit rezumatul). Creșterea de la restaurante vine dintr-un singur lanț. Nu miști așa un om care se simte străin de grupul pe care i-l arăți.",
     tags: ["norma", "cialdini", "dovada sociala", "descriptiv"],
-    related: ["conformitate", "ignoranta-pluralista", "contagiune-complexa"],
+    related: ["conformitate", "ignoranta-pluralista", "contagiune-complexa", "cele-mai-cerute"],
   },
   {
     id: "autoritate",
@@ -109,7 +109,7 @@ export const part4: Entry[] = [
     refuse: "Nu pune un actor în halat. Nu arăta sigilii sau aprobări pe care nu le ai: sunt pe lista neagră din Legea 363/2007 (anexa 1). La alimente și suplimente, un efect asupra sănătății nu se susține cu recomandarea unui singur doctor, nici dacă e adevărată (Regulamentul 1924/2006, articolul 12).",
     limits: "Milgram a măsurat ascultarea în laborator, nu cât convinge un halat alb într-o reclamă. La vedete s-au măsurat păreri și intenții, nu cumpărături. Nici să respingi din prima orice expert nu înseamnă că ai verificat.",
     tags: ["autoritate", "expert", "milgram", "cialdini", "deferenta"],
-    related: ["obedienta", "ruta-periferica", "inoculare", "gandire-grup"],
+    related: ["obedienta", "ruta-periferica", "inoculare", "gandire-grup", "faima-singura"],
   },
   {
     id: "scarcitate",
@@ -131,7 +131,7 @@ export const part4: Entry[] = [
     refuse: "Nu inventa stocuri, nu reseta cronometre, nu simula cozi. Termenul-limită mincinos e pe lista neagră din Legea 363/2007 (anexa 1, punctul 7).",
     limits: "Graba vinde ceva în plus, dar aduce și retururi: numără câștigul după ele. Online, oferta cu termen nu a bătut constant aceeași ofertă fără termen (Hmurovic și colegii, Journal of Marketing Research, 2023; am citit rezumatul). Cele mai multe studii măsoară ce spun oamenii că ar cumpăra. Unele lucruri chiar sunt rare: nu orice termen e o păcăleală.",
     tags: ["scarcitate", "scaritate", "reactanta", "urgenta", "cialdini", "pierdere", "worchel"],
-    related: ["aversiune-pierdere", "wanting-liking", "inoculare"],
+    related: ["aversiune-pierdere", "wanting-liking", "inoculare", "termen-limita"],
   },
   {
     id: "consistenta",

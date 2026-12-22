@@ -46,9 +46,20 @@ La fiecare răspunzi DA, NU sau NU SE APLICĂ, cu un citat sau cu ce se vede. F�
 ## 4. Trece-l prin legile din Nous
 
 `npm run laborator` face `laborator/gata/nous_atlas.json`: toate legile, cu statut, folosire cinstită („design”) și ce refuză
-atlasul („refuse”). Caută întâi după ce fac: `ancorare`, `scarcitate`, `norme-dovada`, `apel-frica`, `incadrare`, `reciprocitate`,
-`fluenta-adevar`, `restorff`, `incarcare-cognitiva`, `concret`, `auto-referinta`. Spune care lucrează, care lipsește și care e folosită
-într-un fel de evitat, cu statutul ei. O lege „contestată” sau „moartă” nu e un motiv.
+atlasul („refuse”). Începe cu cele care răspund la ce ai în față:
+
+| Ce te întrebi           | Legile                                                                                                                                                                        |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Se vede și se înțelege? | `o-privire`, `marime-si-centru`, `text-mediu`, `restorff`, `incarcare-cognitiva`, `fluenta-adevar`                                                                            |
+| Trezește dorința?       | `produs-in-mana`, `emotie-din-produs`, `concret`, `auto-referinta`, `gluma-si-produsul`, `momeala-sexuala`, `fara-buton-de-cumparare`                                         |
+| E bun prețul?           | `ancorare`, `cifra-din-stanga`, `pret-taiat`, `cel-mult-cateva-reduceri`, `zero-lei`, `cost-ascuns`, `aversiune-pierdere`                                                     |
+| E adevărată graba?      | `scarcitate`, `termen-limita`                                                                                                                                                 |
+| De ce te-ar crede?      | `mai-multe-dovezi`, `minus-recunoscut`, `primele-recenzii`, `nota-si-numarul`, `recenzia-rea`, `cele-mai-cerute`, `norme-dovada`, `faima-singura`, `autoritate`, `apel-frica` |
+| Știe ce are de făcut?   | `cere-pasul`, `frictiune`, `retur-usor`, `arhitectura-alegerii`, `tipare-intunecate`                                                                                          |
+| Cum știi că merge?      | `vizualizari-nu-vanzari`, `saturatia-reclamei`                                                                                                                                |
+
+Spune care lucrează, care lipsește și care e folosită într-un fel de evitat, cu statutul ei. O lege „contestată” sau
+„moartă” nu e un motiv.
 
 Când omul întreabă „de ce?”, `npm run cauta -- cuvinte` găsește regula, legea și cercetarea din spate
 ([cercetare/](cercetare/README.md)), cu mituri cu tot.

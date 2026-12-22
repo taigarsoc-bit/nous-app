@@ -45,7 +45,9 @@ const check = (t, options) => {
 describe("pragurile", () => {
   it("sunt cele din repo, iar lista lucrurilor numărate la fel", () => {
     assert.deepEqual(R_PRAG, PRAG);
-    assert.deepEqual(Object.keys(R_DID).sort(), [...VALORI.la].sort());
+    // vizualizările nu se numără „câți din câți”, deci nu au loc într-un test cu două variante
+    const la = VALORI.la.filter((one) => one !== "vizualizari");
+    assert.deepEqual(Object.keys(R_DID).sort(), la.sort());
   });
   it("verdictul din pagină e exact cât lasă repo-ul, pe sute de teste inventate", () => {
     let seed = 11;

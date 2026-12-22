@@ -330,6 +330,11 @@ export function verifica(
     if (nota.dovada === "studiu" && !nota.statut)
       rau(nota, `la un studiu trebuie „statut”: ${VALORI.statut.join(", ")}`);
     if (nota.dovada === "carte" && !nota.pagina) rau(nota, "la o carte trebuie „pagina”");
+    if (nota.dovada === "test-propriu" && nota.la === "vizualizari")
+      rau(
+        nota,
+        "vizualizările nu se pot număra „câți din câți”: la un test numără opriri, clicuri sau comenzi; la o comparație între clipuri, dovada e „masuratori”",
+      );
     if (nota.dovada === "test-propriu" && !nota.rezultat)
       rau(
         nota,

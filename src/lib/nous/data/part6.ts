@@ -118,7 +118,7 @@ export const part6: Entry[] = [
     refuse: "Nu scrie ca să doară doar ca să oprești degetul.",
     limits: "Jurnalismul de amenințare există pentru că amenințările există. Biasul nu spune să ignori răul. Spune că senzația de cât de mult rău e nu e o măsură.",
     tags: ["negativ", "furie", "frica", "baumeister", "brady", "stire", "outrage"],
-    related: ["deturnare-amigdala", "disponibilitate", "grandstanding", "heuristica-afect"],
+    related: ["deturnare-amigdala", "disponibilitate", "grandstanding", "heuristica-afect", "recenzia-rea"],
   },
   {
     id: "camera-ecou",
@@ -336,7 +336,7 @@ export const part6: Entry[] = [
     refuse: "Nu te preface prieten ca să vinzi, mai ales unui copil. Un influencer făcut cu AI, care pare om și testează un produs, trebuie anunțat vizibil ca făcut cu AI (Regulamentul 2024/1689, articolul 50).",
     limits: "Sunt legături, nu cauze: poate că te apropii tocmai de cine te convinge deja. Într-o reclamă, ochii în cameră pot apropia omul, dar țin privirea pe față, nu pe text. Admirația pentru un autor e veche și poate fi sănătoasă. Devine o problemă când ține locul oamenilor care te cunosc.",
     tags: ["parasocial", "influencer", "intimitate", "horton", "fan", "creator"],
-    related: ["comparatie-sociala", "intermitenta-sociala", "sine-narativ", "transport-narativ"],
+    related: ["comparatie-sociala", "intermitenta-sociala", "sine-narativ", "transport-narativ", "faima-singura"],
     protocols: [
       {
         cite: "Rubin, Perse & Powell, Human Communication Research, 1985",
@@ -433,7 +433,7 @@ export const part6: Entry[] = [
     refuse: "Nu ascunde ieșirea și nici costul. Nu scrie pe butonul de refuz ceva ca „nu, vreau să rămân ignorant”. Căsuța bifată dinainte nu ține loc de acord, nici la o plată în plus (OUG 34/2014, articolul 22), nici la cookie-uri (Legea 506/2004, articolul 4).",
     limits: "Cifrele despre bani vin din SUA, de la bilete și de la un serviciu inventat pentru test. Tiparele agresive i-au și supărat pe oameni. Nu orice pas în plus e un tipar întunecat: unul care îl apără pe om și e explicat e protecție.",
     tags: ["dark", "brignull", "confirmshaming", "roach", "preselectie", "iesire", "pattern"],
-    related: ["frictiune", "arhitectura-alegerii", "meniu-algoritmic", "reactanta"],
+    related: ["frictiune", "arhitectura-alegerii", "meniu-algoritmic", "reactanta", "cost-ascuns"],
   },
   {
     id: "dependenta-dezbatere",
@@ -517,7 +517,7 @@ export const part6: Entry[] = [
     refuse: "Nu urmări omul peste tot cu aceeași reclamă doar ca să-i devină cunoscută.",
     limits: "Plăcerea are un vârf: după un număr de vederi coboară, la reclamele mărcilor necunoscute mai repede. Cele zece vederi vin din experimente, nu din campanii adevărate. Cunoscut nu înseamnă bun: e un semn, nu o dovadă.",
     tags: ["expunere", "zajonc", "familiar", "logo", "repetitie", "preferinta", "exposure"],
-    related: ["adevar-iluzoriu", "disponibilitate", "parasocial", "conditionare-clasica"],
+    related: ["adevar-iluzoriu", "disponibilitate", "parasocial", "conditionare-clasica", "saturatia-reclamei"],
   },
   {
     id: "aparare-feed",

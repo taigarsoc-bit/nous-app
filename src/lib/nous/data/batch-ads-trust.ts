@@ -430,7 +430,7 @@ export const batchAdsTrust: Entry[] = [
     ],
   },
   {
-    id: "faima-nu-vinde",
+    id: "faima-singura",
     domain: "strategie",
     node: "dmn",
     title: "Faima singură schimbă puțin. Contează potrivirea",

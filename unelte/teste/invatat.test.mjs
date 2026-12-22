@@ -110,6 +110,13 @@ describe("verificarea învățăturilor", () => {
     assert.match(greseli(nota({ text: "x".repeat(3001) })), /bucăți din cărți/);
     assert.match(greseli(nota({ text: "De ce." })), /două-trei propoziții/);
     assert.match(greseli(nota({ dovada: "test-propriu", stare: "ipoteza" })), /trebuie „rezultat”/);
+    assert.match(
+      greseli(
+        nota({ dovada: "test-propriu", la: "vizualizari", rezultat: "A 9 din 90 | B 5 din 90" }),
+      ),
+      /câți din câți/,
+    );
+    assert.equal(greseli(nota({ dovada: "masuratori", la: "vizualizari", stare: "semn" })), "");
     assert.equal(greseli(nota({ dovada: "test-propriu", rezultat: "privat" })), "");
     assert.match(greseli(nota(), nota()), /același nume/);
   });

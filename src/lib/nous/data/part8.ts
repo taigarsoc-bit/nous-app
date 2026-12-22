@@ -168,7 +168,7 @@ export const part8: Entry[] = [
     limits:
       "Studiile bune se contrazic: cu donații închipuite efectul nu a apărut, iar cu bani adevărați o dată da și o dată nu. Sunt donații, nu vânzări. La produse, fața omului a adus aprecieri, iar produsul singur sau ținut în mână, mai multe comentarii de cumpărare (Hartmann și colegii, Journal of Marketing Research, 2021).",
     tags: ["small", "victima", "identificabila", "donatie", "statistica", "fata", "2dolari"],
-    related: ["disponibilitate", "heuristica-afect", "amplificare-vizuala"],
+    related: ["disponibilitate", "heuristica-afect", "amplificare-vizuala", "produs-in-mana"],
     protocols: [
       {
         cite: "Small, Loewenstein & Slovic, OBHDP, 2007, 102:143",
