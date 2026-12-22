@@ -689,6 +689,27 @@ describe("ce scrie lângă fiecare", () => {
     ])
       assert.ok(answer(text).ok && !answer(text).na, text);
   });
+  it("motivul pentru care tace o regulă e adevărat și când lucrul apare în text", () => {
+    /* omul îl citește la „Toate regulile”: „nu apare un preț pe zi”, sub „10 lei pe zi”, l-ar face să nu mai creadă nimic */
+    for (const [id, what, text, why] of [
+      [
+        "r60",
+        "mesaj către sora mea",
+        "Îi dau doar 10 lei pe zi de buzunar.",
+        /ascunde prețul întreg/,
+      ],
+      ["r62", "mesaj către o prietenă", "Au cele mai bune prețuri, hai!", /a ceva ce vinzi/],
+      ["r63", "mesaj pentru colegi", "9 din 10 oameni au ales vineri.", /drept dovadă/],
+      ["r65", "mesaj către mama", "Îți scriu pentru că meriți.", /pus ca să vândă/],
+      ["r69", "mesaj către mama", "Vii duminică?", /mesaj de lucru/],
+      ["r71", "mesaj către o prietenă", "O să te sun cât mai repede.", /la un client/],
+      ["r73", "mesaj pentru Ioana", "Ne pare rău pentru situație.", /n-ai spus/],
+    ]) {
+      const r = rule(id, [ANY, what, text]);
+      assert.ok(r.na, id);
+      assert.match(r.detail, why, id);
+    }
+  });
   it("codul produsului și cel de la ușă nu sunt coduri de reducere", () => {
     for (const text of [
       "Scaun de birou, cod SC204, redus cu 20%, la 389 lei.",

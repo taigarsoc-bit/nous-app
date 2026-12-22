@@ -354,25 +354,27 @@ function mTiers(T) {
 }
 
 /* ---------- toate la un loc ---------- */
-/* regula, funcția care îi răspunde și ce scrie când nu e cazul */
+/* Regula, funcția care îi răspunde și ce scrie când nu e cazul. Motivul îl citește omul, deci trebuie să fie adevărat și când
+   regula tace dinadins: „10 lei pe zi de buzunar” chiar e o sumă pe zi, doar că nu ascunde niciun preț. „N-am găsit” spune și
+   că am căutat doar după vorbe. */
 const N_RULES = [
   ["r24", pFree, "nu apare nimic gratuit"],
   ["r31", mPity, ""],
   ["r37", pRights, "nu apar garanția sau returul"],
-  ["r60", pDaily, "nu apare un preț pe zi"],
-  ["r61", pTotal, "nu e nimic de adunat"],
-  ["r62", pBoast, "prețul nu e lăudat"],
-  ["r63", pPeople, "nu apare un procent de oameni"],
-  ["r64", pCode, "nu apare un cod de reducere"],
-  ["r65", mReason, "nu apare niciun „pentru că”"],
-  ["r66", mChat, "nu apar prescurtări de chat"],
-  ["r67", mRemind, "nu e o ofertă dată drept reamintire"],
+  ["r60", pDaily, "n-am găsit o sumă pe zi care ascunde prețul întreg"],
+  ["r61", pTotal, "n-am găsit sume lăsate la adunat"],
+  ["r62", pBoast, "n-am găsit laude la prețul a ceva ce vinzi"],
+  ["r63", pPeople, "n-am găsit un procent de oameni adus drept dovadă"],
+  ["r64", pCode, "n-am găsit un cod de reducere"],
+  ["r65", mReason, "n-am găsit un „pentru că” pus ca să vândă"],
+  ["r66", mChat, "n-am găsit prescurtări de chat"],
+  ["r67", mRemind, "n-am găsit o ofertă dată drept reamintire"],
   ["r68", mExit, "nu e un mesaj cu oferte trimis mai multor oameni"],
-  ["r69", mLength, "nu e un mesaj care cere ceva"],
+  ["r69", mLength, "nu e un mesaj de lucru care cere ceva"],
   ["r70", mCall, "nu e un apel în care vinzi ceva"],
-  ["r71", mWho, "nu promiți că revii"],
-  ["r73", mUpset, "nu răspunde unei plângeri"],
-  ["r74", mTiers, "nu sunt mai multe variante de ales"],
+  ["r71", mWho, "n-am găsit o promisiune că revii la un client"],
+  ["r73", mUpset, "n-ai spus că răspunde unei plângeri"],
+  ["r74", mTiers, "n-am găsit pachete din care să aleagă omul"],
 ];
 /* ce a găsit deja checkAd (un premiu plătit la r24, o vină spusă pe față la r31) rămâne așa cum e */
 function checkMore(T, applies, { rule, na, ask, has }) {
