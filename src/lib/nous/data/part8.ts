@@ -85,19 +85,19 @@ export const part8: Entry[] = [
     title: "Curiozitatea se plătește, nu s-a măsurat ca durere",
     kicker: "Kang, Psychological Science, 2009",
     summary:
-      "Oamenii cheltuiesc jetoane și timp ca să afle un răspuns inutil, mai ales când sunt curioși. Caudatul se activează la anticipare. Teoria că golul doare este o teorie, nu un scor de durere.",
+      "Oamenii dau jetoane și timp ca să afle un răspuns care nu le folosește la nimic, mai ales când sunt curioși. Că „golul” doare e o teorie, nu o măsurătoare. În reclame, ghicitoarea pierde la privirea scurtă și câștigă la cea lungă.",
     mechanism:
-      "Loewenstein, 1994, a descris golul de informație. Kang și colegii au pus întrebări de cultură generală în scanner. Curiozitatea la citirea întrebării a covariat cu regiuni caudate legate de anticiparea recompensei. Apoi oamenii au plătit, în jetoane sau în așteptare, ca să vadă răspunsul. Memoria, la 1–2 săptămâni, a fost mai bună pentru răspunsurile care îi curiosaseră, în special când ghiciseră greșit. Bromberg-Martin și Hikosaka, la macac, au arătat că neuronii dopaminergici care semnalează câtă apă vine semnalează și că urmează informație despre apă. Un titlu care promite un număr și nu îl dă are aceeași structură. Nu are același n.",
+      "Loewenstein, 1994, a spus că ne trage golul dintre ce știm și ce vrem să știm. Kang și colegii au pus întrebări de cultură generală la scaner: cu cât omul era mai curios, cu atât era mai activ caudatul, o zonă legată de așteptarea unei răsplăți. Apoi oamenii au plătit, în jetoane sau în așteptare, ca să vadă răspunsul. La 11–16 zile au ținut minte mai bine răspunsurile care îi făcuseră curioși. La macac, Bromberg-Martin și Hikosaka au văzut că aceiași neuroni care anunță apa anunță și informația despre apă.",
     substrate:
-      "Caudat la anticiparea răspunsului, la om, în Kang 2009. Mezencefal dopaminergic, la macac, pentru informația anunțată. Nu cita un cingulat al mâncărimii: nu e în protocolul ăsta.",
+      "Aici chiar e o scanare, pe 19 studenți: caudatul, la citirea întrebării. La macac s-au înregistrat neuroni. Reclamele au fost judecate prin note, fără scaner.",
     evidence:
-      "Kang, Hsu, Krajbich, Loewenstein, McClure, Wang și Camerer, Psychological Science, 2009: 19 studenți scanați, 40 de întrebări. Curiozitatea a covariat cu caudatul stâng. Experimentul 2: 16 studenți, 11 bărbați și 5 femei; 12 s-au întors și au intrat în analiza de memorie, la 11–16 zile. Bromberg-Martin și Hikosaka, Neuron, 2009, e pe macac. Gruber, Gelman și Ranganath, Neuron, 2014: nu pun un n, nu l-am recitit acum în sursă.",
+      "Kang, Hsu, Krajbich, Loewenstein, McClure, Wang și Camerer, Psychological Science, 2009: 19 studenți scanați, 40 de întrebări. Curiozitatea a mers împreună cu caudatul stâng. Experimentul 2: 16 studenți, 11 bărbați și 5 femei; 12 s-au întors și au intrat în analiza de memorie, la 11–16 zile. Bromberg-Martin și Hikosaka, Neuron, 2009, e pe macac. Pe reclame: Elsen, Pieters și Wedel, Journal of Marketing Research, 2016, trei experimente (am citit rezumatul). Reclamele care ascund ce vând au fost judecate prost la o privire scurtă și bine la una lungă. Cele care spun din prima ce vând, bine de la o zecime de secundă până la 30 de secunde.",
     signature: "Stai până afli și, după, nu poți spune la ce îți folosește.",
-    recognize: "Dacă nu poți formula ce ai învăța și tot nu ieși, produsul e gaura, nu faptul.",
-    design: "Faptul în titlu, când faptul e util. Suspansul rămâne pentru ficțiunea pe care omul a cerut-o.",
-    refuse: "Nu deschide o gaură pe care nu o umpli cu ceva ce omul ar fi vrut și la rece.",
+    recognize: "Dacă nu poți spune ce ai învăța și tot nu ieși, te ține golul, nu răspunsul.",
+    design: "Într-o reclamă pe lângă care omul trece repede, spune din prima ce vinzi. Dacă ai un fapt folositor, pune-l chiar în titlu. Suspansul păstrează-l pentru poveștile pe care omul le-a cerut.",
+    refuse: "Nu promite un răspuns pe care nu îl dai. Google respinge reclamele care ascund informația ca să obțină clicul, iar Facebook arată mai rar linkurile de acest fel.",
     limits:
-      "Niciunul dintre studiile astea nu e pe un titlu de rețea. Saltul este de structură. „Doare” nu a fost măsurat cu o scală de durere.",
+      "În reclame, ghicitoarea nu strică mereu: pierde la privirea scurtă și câștigă la cea lungă. Niciun studiu de aici nu e pe un titlu de rețea. „Doare” nu a fost măsurat cu o scală de durere.",
     tags: ["kang", "curiozitate", "caudat", "loewenstein", "informatie", "macac"],
     related: ["zeigarnik", "rpe", "aproape-ratat"],
     protocols: [
@@ -151,31 +151,45 @@ export const part8: Entry[] = [
     id: "o-singura-fata",
     domain: "protocol",
     node: "ins",
-    title: "O fată identificată ia banii statisticii",
+    title: "O fată identificată ia uneori banii statisticii",
     kicker: "Small, Loewenstein & Slovic, OBHDP, 2007",
     summary:
-      "O victimă cu nume primește mai mulți bani decât o statistică. Dacă le pui împreună, statistica nu urcă mila. O coboară pe cea pentru față. Lecția despre bias a redus darea, nu a echilibrat-o.",
+      "Într-un studiu din 2007, un copil cu nume a primit mai mulți bani decât o statistică. La o repetare mai mare, cu donații închipuite, diferența nu a mai apărut. Cu bani adevărați, prin poștă, a apărut într-un test și nu a apărut în altul.",
     mechanism:
-      "Identifiabilitatea concentrează afectul. Deliberarea, în studiul lor, nu a mutat mila către număr. A tăiat mila către persoană. De aceea un cadru cu o față și o cifră în același ecran poate scoate cifra din joc și, mai rău, poate strica și fața, dacă cifra e citită ca „oricum nu contează cât dau”. Efectul nu spune că un caz nu merită ajutor. Spune că fața falsifică proporția, iar predica despre bias nu repară proporția.",
+      "Probabil un om anume ne mișcă mai ușor decât un număr. În studiul din 2007, unora li s-a explicat că dăm mai mult când vedem un om anume. Au dat mai puțin copilului și nu mai mult statisticii. Copilul pus lângă statistică a primit și el mai puțin.",
     substrate:
-      "Nu e un fMRI. Este o decizie de donație. Fața intră pe afect. Statistica cere comparație și pierde banda.",
+      "Nu e o scanare a creierului. S-au măsurat bani: dați pe loc, spuși într-un chestionar sau trimiși după o scrisoare.",
     evidence:
-      "Organizational Behavior and Human Decision Processes, 2007, 102:143–153. Au fost abordați 121 de oameni. În analiza raportată cu F(1,115): victima identificabilă a primit în medie 2,12 dolari, cea statistică 1,21, F = 6,75, p < 0,05, eta pătrat parțial 0,06. Intervenția care explica biasul a redus donațiile (1,31 contra 2,00), F = 4,15, p < 0,05. Interacțiunea F = 5,32. Fără lecție, fața a primit 2,83 dolari; cu lecție, 1,36. Efectul e mic ca varianță explicată și clar ca direcție.",
-    signature: "După un caz vorbești ca și cum ai văzut clasa întreagă.",
-    recognize: "Cere numitorul înainte să muți furia sau banii. Dacă numitorul îți scade mila și nu îți crește grija pentru număr, e exact rezultatul lor.",
-    design: "Fața și frecvența, cu frecvența la fel de lizibilă. Nu o lecție care doar rușinează mila.",
-    refuse: "Nu folosi o suferință reală ca să vinzi un fenomen pe care numărul nu-l ține.",
+      "Small, Loewenstein și Slovic, Organizational Behavior and Human Decision Processes, 2007, 121 de oameni abordați, bani adevărați. În analiza raportată cu F(1,115), victima cu nume a primit în medie 2,12 dolari, statistica 1,21, F = 6,75, p < 0,05, eta pătrat parțial 0,06. Unde li s-a explicat efectul, oamenii au dat mai puțin, 1,31 față de 2,00; victimei cu nume, 1,36 față de 2,83. Maier, Wong și Feldman, Collabra: Psychology, 2024, repetare anunțată dinainte, 1.004 oameni, donații închipuite: 2,71 dolari pentru victima cu nume, 2,73 pentru statistică, F = 0,01, p = 0,92. Tot ei au refăcut sinteza lui Lee și Feeley din 2016, 41 de rezultate, r = 0,05: după corecția pentru studiile nepublicate rămâne r = 0,002. Cu bani adevărați, prin poștă, sunt două teste mari. Sudhir, Roy și Cherian, Marketing Science, 2016, 184.396 de oameni din India: au donat 0,24% când scrisoarea arăta un om și 0,09% când arăta un grup. Lesner și Rasmussen, Applied Economics, 2014, 25.797 de foști donatori (am citit rezumatul): scrisoarea despre un singur om nu a adus sigur mai mulți bani decât cea cu statistica.",
+    signature: "După un singur caz, vorbești ca și cum i-ai fi văzut pe toți.",
+    recognize: "Înainte să dai bani sau să te înfurii, întreabă din câți e cazul.",
+    design: "Pune fața și cifra una lângă alta, la fel de ușor de citit. Arată un om adevărat, cu acordul lui.",
+    refuse: "Nu folosi suferința unui om ca să sugerezi că așa e peste tot, când cifra spune altceva.",
     limits:
-      "Donații de laborator și de teren, dolari puțini, nu o politică publică. Eta 0,06 înseamnă efect mic. Un caz poate fi, moral, suficient. Protocolul nu spune să ignori omul.",
+      "Studiile bune se contrazic: cu donații închipuite efectul nu a apărut, iar cu bani adevărați o dată da și o dată nu. Sunt donații, nu vânzări. La produse, fața omului a adus aprecieri, iar produsul singur sau ținut în mână, mai multe comentarii de cumpărare (Hartmann și colegii, Journal of Marketing Research, 2021).",
     tags: ["small", "victima", "identificabila", "donatie", "statistica", "fata", "2dolari"],
     related: ["disponibilitate", "heuristica-afect", "amplificare-vizuala"],
     protocols: [
       {
         cite: "Small, Loewenstein & Slovic, OBHDP, 2007, 102:143",
         n: "121 de oameni abordați; analiza raportată cu F(1,115)",
-        status: "ține",
+        status: "contestat",
         result:
-          "Identificabilul primește mai mult. Eta pătrat parțial 0,06. Lecția despre bias a scăzut darea către față și nu a crescut-o către statistică.",
+          "Victima cu nume a primit mai mult: 2,12 dolari față de 1,21. Eta pătrat parțial 0,06. Când li s-a explicat efectul, oamenii au dat mai puțin victimei cu nume și nu mai mult statisticii.",
+      },
+      {
+        cite: "Maier, Wong & Feldman, Collabra: Psychology, 2024",
+        n: "1.004 oameni din SUA, online",
+        status: "contestat",
+        result:
+          "Repetare anunțată dinainte, cu donații închipuite, nu cu bani reali. Victima cu nume: 2,71 dolari. Statistica: 2,73. F = 0,01, p = 0,92, eta pătrat parțial 0,00, interval 0,00–0,003. Fața pusă lângă statistică a primit ceva mai puțin, 2,35, dar nesigur. Nici explicarea efectului nu a schimbat ceva.",
+      },
+      {
+        cite: "Sudhir, Roy & Cherian, Marketing Science, 2016",
+        n: "184.396 de oameni din India, scrisori prin poștă",
+        result:
+          "Test pe teren, cu bani adevărați. Au donat 0,24% când scrisoarea arăta un om și 0,09% când arăta un grup. La foștii donatori diferența a fost mult mai mică: 1,33% față de 1,14%. Alt test prin poștă, pe 25.797 de foști donatori, nu a găsit o diferență sigură (Lesner și Rasmussen, Applied Economics, 2014; am citit rezumatul).",
+        status: "contestat",
       },
     ],
   },

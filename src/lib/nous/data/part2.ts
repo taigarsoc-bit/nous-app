@@ -80,22 +80,22 @@ export const part2: Entry[] = [
     domain: "individ",
     node: "amy",
     title: "Aversiunea la pierdere",
-    kicker: "A ceda doare mai tare decât a căpăta",
+    kicker: "Să pierzi cântărește mai mult decât să câștigi",
     summary:
-      "A renunța la ceva ce ai cântărește mai greu decât a nu obține același lucru. De aceea abonamentele rămân, iar schimbările bune par amenințări.",
+      "A renunța la ceva ce ai cântărește mai greu decât a nu obține același lucru. De aceea și o schimbare bună poate părea o amenințare.",
     mechanism:
-      "Efectul de dotare apare repede: prețul de vânzare sare peste prețul de cumpărare după câteva minute de posesie. Așteptarea tratată ca posesie doare la fel.",
+      "Probabil un lucru devine repede „al meu”. În experimentul cu căni, câteva minute de posesie au ajuns ca oamenii să ceară mult mai mult decât ar fi dat alții pe aceeași cană.",
     substrate:
-      "Pierderea potențială implică amigdala și insula. La unii pacienți cu leziuni amigdaliene, aversiunea de laborator scade. Nu e o singură pată.",
+      "S-au măsurat prețuri, nu creiere: cu cât ar vinde oamenii cana primită și cât ar da pe ea cei care nu o au. Separat, la doi oameni cu amigdala distrusă, ferirea de pierdere la pariuri a scăzut mult (De Martino, Camerer și Adolphs, PNAS, 2010; am citit rezumatul).",
     evidence:
       "Kahneman, Knetsch și Thaler, 1990, experimentul 5: 59 de oameni, 29 de cumpărători și 30 de vânzători. Mediana de vânzare a cănii a fost 5,75 dolari, mediana de cumpărare 2,25. Mediile: 5,78 și 2,21. S-au făcut 6 schimburi din 14,5 așteptate.",
-    signature: "Argumentele pentru statu-quo apar abia după ce proprietatea a fost simțită.",
-    recognize: "Dacă singurul motiv să continui e că ai investit deja, e cost irecuperabil plus durerea de a închide contul.",
-    design: "Lasă o ieșire ușoară. Ea reduce durerea anticipată și ajută decizia, nu doar vânzarea.",
-    refuse: "Nu fabrica o posesie, e deja al tău, ca să faci renunțarea dureroasă.",
-    limits: "Uneori refuzul de risc e precauție rațională, nu o biasare. Ruina reală nu e o cană.",
+    signature: "Găsești motive să păstrezi lucrul abia după ce l-ai ținut în mână.",
+    recognize: "Dacă singurul motiv să continui e că ai băgat deja bani sau timp, întreabă-te ce ai alege dacă ai începe azi.",
+    design: "Lasă o ieșire ușoară, cu retur simplu și spus din timp. Cine știe că poate da înapoi se teme, probabil, mai puțin să încerce.",
+    refuse: "Nu spune „e deja al tău” despre ceva ce omul nu are, ca să-l doară renunțarea.",
+    limits: "Uneori refuzul de risc e precauție, nu o greșeală de judecată. Ruina reală nu e o cană. Abonamentele plătite degeaba au și altă explicație: uitarea și efortul de a opri. Vezi „Fricțiunea”.",
     tags: ["pierdere", "endowment", "dotare", "status quo", "thaler", "cana"],
-    related: ["prospect", "angajament-prealabil", "scarcitate"],
+    related: ["prospect", "angajament-prealabil", "scarcitate", "frictiune"],
   },
   {
     id: "ancorare",
@@ -104,18 +104,18 @@ export const part2: Entry[] = [
     title: "Ancorarea",
     kicker: "Primul număr rămâne în calcul",
     summary:
-      "Un număr văzut înainte de estimare trage estimarea spre el, chiar dacă știi că e absurd. Ajustarea pornește din ancoră și se oprește prea devreme.",
+      "Un număr văzut chiar înainte să estimezi ceva trage estimarea spre el, chiar dacă a ieșit la întâmplare. La bani, efectul e mai mic.",
     mechanism:
-      "Ajustare insuficientă, plus accesibilitate selectivă: ancora activează fapte compatibile cu ea. Funcționează și când numărul e aleator, și când e respins cu voce tare.",
+      "Probabil pornești de la numărul văzut și te oprești prea devreme. Sau numărul îți aduce în minte lucruri care i se potrivesc. În experimentul din 1974 a mers și cu un număr ieșit la ruletă.",
     substrate:
-      "Ajustarea cere memorie de lucru. Sub încărcare, rămâi mai aproape de ancoră. Nu există un nucleu al ancorei.",
+      "Nu e o scanare a creierului. S-au măsurat estimări: procente, distanțe și sume pe care omul le-ar plăti sau le-ar cere.",
     evidence:
-      "Tversky și Kahneman, Science, 1974: medianele pentru procentul țărilor africane din ONU au fost 25 și 45, după ancorele 10 și 65. Textul demonstrației nu dă N. La produsul 1×2×…×8, mediana a fost 512 în ordine crescătoare și 2.250 în ordine descrescătoare. Răspunsul corect e 40.320. Nici acolo textul nu dă N. Klein și colab., Social Psychology, 2014: 36 de eșantioane, 6.344 de oameni în tot proiectul. Pe cele patru întrebări de ancorare, efectul ponderat a fost d = 2,42, 2,23, 1,79 și 1,17. Toate cele 36 de eșantioane au ieșit în direcția așteptată.",
-    signature: "Oferta de deschidere devine intervalul rezonabilului.",
-    recognize: "Notează un interval propriu înainte să vezi cifra lor. Diferența e ancora.",
-    design: "Orice număr pe care îl pui în lume va ancora. Alege-l pentru că e adevărat.",
-    refuse: "Nu inventa prețuri vechi sau statistici de deschidere ca să muți estimarea.",
-    limits: "O singură încercare pe tine nu dovedește efectul. El se vede între grupuri.",
+      "Tversky și Kahneman, Science, 1974: medianele pentru procentul țărilor africane din ONU au fost 25 și 45, după ancorele 10 și 65. Textul demonstrației nu dă N. La produsul 1×2×…×8, mediana a fost 512 în ordine crescătoare și 2.250 în ordine descrescătoare. Răspunsul corect e 40.320. Nici acolo textul nu dă N. Klein și colab., Social Psychology, 2014: 36 de eșantioane, 6.344 de oameni în tot proiectul. Pe cele patru întrebări de ancorare, efectul ponderat a fost d = 2,42, 2,23, 1,79 și 1,17. Toate cele 36 de eșantioane au ieșit în direcția așteptată. La bani, efectul e mai mic: pe 53 de studii despre cât ai plăti sau cu cât ai vinde, legătura e r = 0,27, interval 0,19–0,34 (Li, Maniadis și Sedikides, Journal of Behavioral and Experimental Economics, 2021).",
+    signature: "Prima sumă spusă pare, de acolo înainte, cea normală.",
+    recognize: "Scrie-ți singur un interval înainte să vezi cifra lor. Dacă apoi îl muți spre ea, te-a tras după ea.",
+    design: "Primul număr pe care îl arăți poate trage estimarea spre el, așa că pune unul adevărat. La un preț tăiat, legea cere ca prețul vechi să fie, de regulă, cel mai mic preț al tău din ultimele 30 de zile dinaintea reducerii (HG 947/2000, articolul 4¹).",
+    refuse: "Nu inventa prețuri vechi sau statistici de deschidere ca să muți estimarea. Un preț vechi umflat e și ilegal (HG 947/2000).",
+    limits: "Cifrele mari vin din întrebări de cultură generală, nu din cumpărături. La bani, efectul e mai mic și diferă mult de la un studiu la altul. O singură încercare pe tine nu dovedește efectul: el se vede între grupuri.",
     tags: ["ancorare", "anchoring", "estimare", "negociere", "tversky"],
     related: ["sisteme-duale", "disponibilitate", "arhitectura-alegerii"],
     protocols: [
@@ -130,6 +130,13 @@ export const part2: Entry[] = [
         n: "6.344 în tot proiectul; 5.609 pe întrebarea despre nașteri",
         result:
           "Efect ponderat pe cele patru întrebări: d = 2,42, 2,23, 1,79 și 1,17. Originalul lui Jacowitz și Kahneman, 1995, pe toate întrebările la un loc, fusese d = 0,93. Replicarea a dat ancora și a cerut estimarea, fără întrebarea mai mare sau mai mic.",
+        status: "ține",
+      },
+      {
+        cite: "Li, Maniadis & Sedikides, J. Behavioral and Experimental Economics, 2021",
+        n: "53 de studii din 24 de articole",
+        result:
+          "Între numărul văzut întâi și cât ar plăti sau ar cere omul, legătura medie e r = 0,27, interval 0,19–0,34. E mai mică decât în primele studii și diferă mult de la un studiu la altul. Autorii spun că efectul adevărat poate fi și mai mic.",
         status: "ține",
       },
     ],
