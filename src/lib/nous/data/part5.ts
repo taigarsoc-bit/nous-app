@@ -14,12 +14,12 @@ export const part5: Entry[] = [
     substrate:
       "Amigdală pentru saliență. Arnsten: stresul trece prefrontalul de pe modul de lucru pe reflex. Cingulatul anunță conflictul dacă mai e loc să-l auzi. Insula adaugă senzația de alarmă în corp.",
     evidence:
-      "Brady și colab., PNAS, 2017, n = 563.312: media pe trei teme, IRR 1,20, circa 20%. Pe arme, studiul 1: IRR 1,19, circa 19%. Feinstein, 2013: trei pacienți fără amigdală au panicat la 35% CO₂. Comutatorul total nu e.",
+      "Brady și colab., PNAS, 2017, n = 563.312: media pe trei teme, IRR 1,20, circa 20%. Pe arme, studiul 1: IRR 1,19, circa 19%. Feinstein, 2013: trei pacienți fără amigdală au panicat la 35% CO₂. Comutatorul total nu e. La cumpărat, amigdala nu a spus nimic sigur: la 26 de oameni în scaner nu a prezis ce cumpără (Knutson și colegii, Neuron, 2007), iar la 26 de reclame TV nu a prezis vânzările, −0,164, eroare standard 0,253 (Venkatraman și colegii, Journal of Marketing Research, 2015).",
     signature: "Puls, sentință gata, argument căutat după. Verificarea sursei pare o trădare.",
     recognize: "Dacă nu poți enunța propoziția fără adjectivul moral, ești în saliență, nu în dosar.",
     design: "O singură întrebare înainte de distribuire: care e numitorul, care e sursa, ce ar spune oponenul onest. Frictiunea de zece secunde e suficientă ca să reintre regula.",
     refuse: "Nu ține o mulțime în alarmă ca să-i vinzi atenția. Nu numi asta trezire civică.",
-    limits: "Nu orice furie e deturnare. Unele amenințări sunt reale. Hijack-ul e o metaforă clinic-populară, nu un diagnostic de imagistică.",
+    limits: "Nu orice furie e deturnare. Unele amenințări sunt reale. Hijack-ul e o metaforă clinic-populară, nu un diagnostic de imagistică. Nu e nici un buton de vânzare: în cele două studii despre cumpărat citate aici, amigdala nu a prezis nimic sigur.",
     tags: ["amigdala", "hijack", "indignare", "frica", "stres", "goleman", "outrage", "fight"],
     related: ["salienta", "axa-stres", "control-executiv", "negativitate", "grandstanding"],
   },
@@ -89,12 +89,12 @@ export const part5: Entry[] = [
     substrate:
       "Nu e un centru Fogg. E o rețetă de mediu peste circuite de obicei deja descrise: indiciu striatal, scop prefrontal slab dacă abilitatea e prea mare.",
     evidence:
-      "Modelul e un cadru de design, testat în intervenții mici și în produse, nu o lege ca gravitația. Laboratorul lui Fogg a format o generație de designeri. Asta e istorie intelectuală, nu un efect de mărime unică.",
+      "Modelul e un cadru de design, testat în intervenții mici și în produse, nu o lege ca gravitația. Laboratorul lui Fogg a format o generație de designeri. Asta e istorie intelectuală, nu un efect de mărime unică. Un singur ingredient, semnalul, are o măsurare mare: Liaukonyte, Teixeira și Wilbur, Marketing Science, 2015, 1.224 de reclame TV ale 20 de mărci (am citit rezumatul). Cele care cereau o acțiune au crescut vizitele pe site și vânzările imediat după difuzare.",
     signature: "Deschizi telefonul în fiecare micro-pauză, fără să-ți amintești decizia.",
     recognize: "Întreabă: care a fost semnalul, cât de ieftină era acțiunea, ce emoție o cerea. Dacă toate trei erau acolo, n-a fost voință slabă.",
     design: "Ca să crești un obicei cinstit, ușurează-l și leagă-l de un semnal stabil. Ca să-l oprești, scoate semnalul sau urcă costul cu un pas, nu cu o predică.",
     refuse: "Nu lega un prompt de singurătatea cuiva ca să-i vinzi prezență falsă.",
-    limits: "Fogg insistă pe etică și pe obiceiuri mărunte. Cadrul nu justifică captarea. Motivația nu e un rezervor măsurabil.",
+    limits: "Fogg insistă pe etică și pe obiceiuri mărunte. Cadrul nu justifică captarea. Motivația nu e un rezervor măsurabil. Reclamele TV arată doar că un semnal clar lucrează pe loc, nu că modelul întreg e adevărat.",
     tags: ["fogg", "prompt", "trigger", "abilitate", "captologie", "obicei", "plictiseala"],
     related: ["obicei", "frictiune", "conditionare-clasica", "plictiseala", "aparare-feed"],
     protocols: [
@@ -314,12 +314,12 @@ export const part5: Entry[] = [
     substrate:
       "Insula și amigdala dau valența rapidă. Prefrontalul ventromedial integrează valoarea. Când afectul e puternic, integrarea confirmă, nu corectează.",
     evidence:
-      "Când oamenii sunt puși să judece riscul și beneficiul sub timp, corelația dintre ele devine negativă: mult beneficiu înseamnă puțin risc, împotriva datelor tehnice. Efectul e stabil în decizii de risc.",
+      "Când oamenii sunt puși să judece riscul și beneficiul sub timp, corelația dintre ele devine negativă: mult beneficiu înseamnă puțin risc, împotriva datelor tehnice. Efectul e stabil în decizii de risc. Efendić și colegii, Social Psychological and Personality Science, 2022, l-au regăsit pe 1.552 de oameni: un risc spus mai mare a scăzut beneficiul perceput, iar un beneficiu spus mai mare a scăzut riscul. O excepție: când beneficiul era spus mic, riscul a rămas pe loc.",
     signature: "Cifra care contrazice senzația e citită ca propagandă.",
     recognize: "Notează sentimentul într-un cuvânt înainte de procente. Dacă nu poți trece peste cuvânt, afectul judecă.",
     design: "Separă în timp emoția de decizie. Arată riscul și beneficiul pe același rând, cu sursa, nu în două clipuri opuse.",
     refuse: "Nu stârni întâi dezgustul sau adorația ca să nu mai încapă cifra.",
-    limits: "Afectul e și informație. Un pericol real trebuie simțit. Heuristica e eroare când senzația înlocuiește măsura, nu când o însoțește.",
+    limits: "Afectul e și informație. Un pericol real trebuie simțit. Heuristica e eroare când senzația înlocuiește măsura, nu când o însoțește. Repetările arată că riscul și beneficiul merg invers în minte, nu că sentimentul e cauza.",
     tags: ["afect", "slovic", "risc", "sentiment", "dezgust", "valoare"],
     related: ["prospect", "deturnare-amigdala", "interoceptie", "disponibilitate"],
   },

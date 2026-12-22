@@ -329,12 +329,12 @@ export const part6: Entry[] = [
     substrate:
       "Rețelele de citire a feței și a intenției răspund la o față de pe ecran. Nu disting perfect între prezență și înregistrare. DMN simulează o relație cu materialul pe care îl are.",
     evidence:
-      "Literatura parasocială e amplă, de la televiziune la influenceri. Asociată cu atașament și, la doză mare, cu singurătate, în ambele sensuri cauzale. Nu e, prin ea însăși, patologie.",
+      "Literatura parasocială e amplă, de la televiziune la influenceri. Asociată cu atașament și, la doză mare, cu singurătate, în ambele sensuri cauzale. Nu e, prin ea însăși, patologie. În bannere, pe 72 de studenți, o față cu ochii în cameră a ținut privirea pe ea, iar una care se uita spre reclamă a dus-o pe text (Sajjacholapunt și Ball, Frontiers in Psychology, 2014).",
     signature: "Doliu sau gelozie pentru cineva care nu ți-ar recunoaște fața.",
     recognize: "Dacă timpul emoțional se duce către oameni care nu pot veni la tine la nevoie, portofoliul de relații e înclinat.",
     design: "Spune asimetria. Nu simula intimitate reciprocă cu un automat sau cu o echipă care semnează în numele unei fețe.",
-    refuse: "Nu fabrica o prietenie ca să vinzi. Mai ales nu unui minor.",
-    limits: "Admirația și ucenicia față de un autor sunt vechi și pot fi sănătoase. Parasocialul e problemă când înlocuiește relațiile în care poți fi văzut și tu.",
+    refuse: "Nu fabrica o prietenie ca să vinzi. Mai ales nu unui minor. Un influencer făcut cu AI, care pare om și testează un produs, trebuie anunțat vizibil ca făcut cu AI (Regulamentul 2024/1689, articolul 50).",
+    limits: "Admirația și ucenicia față de un autor sunt vechi și pot fi sănătoase. Parasocialul e problemă când înlocuiește relațiile în care poți fi văzut și tu. Într-o reclamă, ochii în cameră apropie omul, dar țin privirea pe față, nu pe text.",
     tags: ["parasocial", "influencer", "intimitate", "horton", "fan", "creator"],
     related: ["comparatie-sociala", "intermitenta-sociala", "sine-narativ", "transport-narativ"],
     protocols: [
@@ -420,18 +420,18 @@ export const part6: Entry[] = [
     title: "Tipare care se văd doar la ieșire",
     kicker: "Brignull · consimțământul desenat greșit",
     summary:
-      "Un dark pattern nu convinge. Face drumul cinstit mai lung decât drumul care folosește firmei. Ieșirea există, ca să se poată spune că ai ales.",
+      "Un dark pattern nu convinge, dar poate aduce bani. Face drumul cinstit mai lung decât drumul care folosește firmei. Ieșirea există, ca să se poată spune că ai ales.",
     mechanism:
       "Harry Brignull: confirmshaming te face să pari rău dacă refuzi, roach motel te lasă să intri ușor și să ieși greu, preselecțiile pun consimțământul pe implicit, urgența falsă îți împrumută o pierdere. Toate folosesc frictiune asimetrică și normă socială. Nu sunt persuasiune. Sunt costuri puse doar pe refuz. Omul obosit ia drumul ieftin și apoi i se spune că a decis.",
     substrate:
       "Oboseala de decizie predă controlul prefrontal implicitului. Nu e nevoie de un creier nou. E nevoie de un drum mai scurt către ceea ce nu ai fi ales odihnit.",
     evidence:
-      "Auditurile de interfață, inclusiv lucrări ale autorităților de consum, găsesc aceste tipare des. Experimentele arată că preselecția și rușinea de confirmare mută ratele. Mutarea nu e consimțământ informat.",
+      "Auditurile de interfață, inclusiv lucrări ale autorităților de consum, găsesc aceste tipare des. Un control al autorităților europene, publicat în 2023, a găsit măcar unul din trei tipare la 148 din 399 de magazine online. Experimentele arată că preselecția și rușinea de confirmare mută ratele. Blake și colegii, Marketing Science, 2021, câteva milioane de vizitatori ai unui site de bilete: cine a văzut taxele abia la final a cheltuit cu aproape 21% mai mult. Luguri și Strahilevitz, Journal of Legal Analysis, 2021, 1.963 de oameni: un serviciu îndoielnic a fost acceptat de 11,3% la o întrebare simplă, de 25,8% cu tipare blânde și de 41,9% cu tipare agresive. Mutarea nu e consimțământ informat.",
     signature: "Ieșirea cere cinci ecrane. Intrarea cere unul. Ți se spune că ești liber.",
     recognize: "Numără pașii până la nu. Dacă sunt mai mulți decât până la da, mâna a fost desenată.",
-    design: "Simetrie: refuzul la fel de scurt ca acceptarea. Fără rușine în textul butonului. Implicitul pe varianta pe care omul odihnit ar alege-o.",
-    refuse: "Nu ascunde ieșirea. Nu scrie nu, vreau să rămân ignorant. Asta nu e copie. Este un atac pe refuz.",
-    limits: "Nu orice fricțiune e un tipar întunecat. O fricțiune care protejează, simetrică și explicată, este apărare. Diferența e cine plătește pașii și dacă poate vedea prețul.",
+    design: "Simetrie: refuzul la fel de scurt ca acceptarea. Fără rușine în textul butonului. Implicitul pe varianta pe care omul odihnit ar alege-o, dar nu la bani și nu la date: acolo căsuța rămâne goală.",
+    refuse: "Nu ascunde ieșirea și nici costul. Nu scrie nu, vreau să rămân ignorant. Asta nu e copie. Este un atac pe refuz. Căsuța bifată dinainte nu ține loc de acord, nici la o plată în plus (OUG 34/2014, articolul 22), nici la cookie-uri (Legea 506/2004, articolul 4).",
+    limits: "Nu orice fricțiune e un tipar întunecat. O fricțiune care protejează, simetrică și explicată, este apărare. Diferența e cine plătește pașii și dacă poate vedea prețul. Cifrele despre bani vin din SUA, de la bilete și de la un serviciu inventat pentru test.",
     tags: ["dark", "brignull", "confirmshaming", "roach", "preselectie", "iesire", "pattern"],
     related: ["frictiune", "arhitectura-alegerii", "meniu-algoritmic", "reactanta"],
   },
@@ -504,18 +504,18 @@ export const part6: Entry[] = [
     title: "Simpla expunere",
     kicker: "Zajonc · familiarul pare mai bun",
     summary:
-      "Ce vezi des îți place mai mult, înainte să ai un argument. Repetiția nu doar convinge că e adevărat. Convinge că e al tău.",
+      "Ce vezi des îți place mai mult, până la un punct, înainte să ai un argument. Repetiția nu doar convinge că e adevărat. Convinge că e al tău.",
     mechanism:
       "Robert Zajonc: expunerea repetată la un stimul neutru îi crește evaluarea, chiar când oamenii nu își amintesc că l-au mai văzut. Fluenta e citită ca siguranță și ca preferință. Un logo, o față, o teză, un refren. Într-un feed, cine își permite repetiția își cumpără și afecțiune, nu doar notorietate. Se oprește sau se inversează când stimulul era deja urât, sau când repetiția devine sâcâială conștientă.",
     substrate:
       "Familiaritatea perceptuală nu cere recuperarea sursei. De aceea poate ocoli argumentul. Hipocampul poate tăcea în timp ce evaluarea se mișcă.",
     evidence:
-      "Zajonc, 1968, experimentul I: 72 de oameni. Expunerea a urcat nota de sens, F = 5,64. În experimentul II, privirea pasivă a dat F = 4,72, fără ca textul să rescrie N. Pe fețe, doar 9 din 12 au urmat tiparul. Nu transformă un dușman în prieten.",
+      "Zajonc, 1968, experimentul I: 72 de oameni. Expunerea a urcat nota de sens, F = 5,64. În experimentul II, privirea pasivă a dat F = 4,72, fără ca textul să rescrie N. Pe fețe, doar 9 din 12 au urmat tiparul. Nu transformă un dușman în prieten. Montoya și colegii, Psychological Bulletin, 2017, 268 de curbe din 81 de articole (am citit rezumatul): plăcerea urcă, apoi coboară. La reclame, în experimente, părerea bună a avut vârful pe la zece vederi (Schmidt și Eisend, Journal of Advertising, 2015), iar reclama unei mărci necunoscute s-a tocit mai repede (Campbell și Keller, Journal of Consumer Research, 2003); la amândouă am citit rezumatul.",
     signature: "Îl recunoști, deci îți inspiră mai puțină suspiciune, fără să știi de ce.",
     recognize: "Dacă preferința a crescut și dovezile nu, ai fost expus, nu informat.",
-    design: "Pentru un mesaj cinstit, repetiția se însoțește de substanță. Pentru apărare, observă când ceva ți-e drag doar pentru că e mereu acolo.",
+    design: "Pentru un mesaj cinstit, repetiția se însoțește de substanță. Pentru apărare, observă când ceva ți-e drag doar pentru că e mereu acolo. La o marcă nouă, schimbă reclama mai devreme.",
     refuse: "Nu cumpăra afecțiune prin saturație, mai ales pentru un produs sau un om pe care publicul nu l-a putut evita.",
-    limits: "Familiaritatea e și un semn corect: ce e în jurul tău chiar e, adesea, mai sigur. Eroarea e să o iei drept judecată terminată.",
+    limits: "Familiaritatea e și un semn corect: ce e în jurul tău chiar e, adesea, mai sigur. Eroarea e să o iei drept judecată terminată. Plăcerea are un vârf: după un număr de vederi coboară, la reclamele mărcilor necunoscute mai repede.",
     tags: ["expunere", "zajonc", "familiar", "logo", "repetitie", "preferinta", "exposure"],
     related: ["adevar-iluzoriu", "disponibilitate", "parasocial", "conditionare-clasica"],
   },

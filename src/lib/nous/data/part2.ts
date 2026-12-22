@@ -82,7 +82,7 @@ export const part2: Entry[] = [
     title: "Aversiunea la pierdere",
     kicker: "A ceda doare mai tare decât a căpăta",
     summary:
-      "A renunța la ceva ce ai cântărește mai greu decât a nu obține același lucru. De aceea abonamentele rămân, iar schimbările bune par amenințări.",
+      "A renunța la ceva ce ai cântărește mai greu decât a nu obține același lucru. De aceea schimbările bune par amenințări.",
     mechanism:
       "Efectul de dotare apare repede: prețul de vânzare sare peste prețul de cumpărare după câteva minute de posesie. Așteptarea tratată ca posesie doare la fel.",
     substrate:
@@ -93,9 +93,9 @@ export const part2: Entry[] = [
     recognize: "Dacă singurul motiv să continui e că ai investit deja, e cost irecuperabil plus durerea de a închide contul.",
     design: "Lasă o ieșire ușoară. Ea reduce durerea anticipată și ajută decizia, nu doar vânzarea.",
     refuse: "Nu fabrica o posesie, e deja al tău, ca să faci renunțarea dureroasă.",
-    limits: "Uneori refuzul de risc e precauție rațională, nu o biasare. Ruina reală nu e o cană.",
+    limits: "Uneori refuzul de risc e precauție rațională, nu o biasare. Ruina reală nu e o cană. Abonamentele plătite degeaba par să țină mai mult de uitare și de efortul de a opri decât de durerea pierderii; vezi „Fricțiunea”.",
     tags: ["pierdere", "endowment", "dotare", "status quo", "thaler", "cana"],
-    related: ["prospect", "angajament-prealabil", "scarcitate"],
+    related: ["prospect", "angajament-prealabil", "scarcitate", "frictiune"],
   },
   {
     id: "ancorare",
@@ -110,12 +110,12 @@ export const part2: Entry[] = [
     substrate:
       "Ajustarea cere memorie de lucru. Sub încărcare, rămâi mai aproape de ancoră. Nu există un nucleu al ancorei.",
     evidence:
-      "Tversky și Kahneman, Science, 1974: medianele pentru procentul țărilor africane din ONU au fost 25 și 45, după ancorele 10 și 65. Textul demonstrației nu dă N. La produsul 1×2×…×8, mediana a fost 512 în ordine crescătoare și 2.250 în ordine descrescătoare. Răspunsul corect e 40.320. Nici acolo textul nu dă N. Klein și colab., Social Psychology, 2014: 36 de eșantioane, 6.344 de oameni în tot proiectul. Pe cele patru întrebări de ancorare, efectul ponderat a fost d = 2,42, 2,23, 1,79 și 1,17. Toate cele 36 de eșantioane au ieșit în direcția așteptată.",
+      "Tversky și Kahneman, Science, 1974: medianele pentru procentul țărilor africane din ONU au fost 25 și 45, după ancorele 10 și 65. Textul demonstrației nu dă N. La produsul 1×2×…×8, mediana a fost 512 în ordine crescătoare și 2.250 în ordine descrescătoare. Răspunsul corect e 40.320. Nici acolo textul nu dă N. Klein și colab., Social Psychology, 2014: 36 de eșantioane, 6.344 de oameni în tot proiectul. Pe cele patru întrebări de ancorare, efectul ponderat a fost d = 2,42, 2,23, 1,79 și 1,17. Toate cele 36 de eșantioane au ieșit în direcția așteptată. La bani, efectul e mai mic: pe 53 de studii despre cât ai plăti sau cu cât ai vinde, legătura e r = 0,27, interval 0,19–0,34 (Li, Maniadis și Sedikides, Journal of Behavioral and Experimental Economics, 2021).",
     signature: "Oferta de deschidere devine intervalul rezonabilului.",
     recognize: "Notează un interval propriu înainte să vezi cifra lor. Diferența e ancora.",
-    design: "Orice număr pe care îl pui în lume va ancora. Alege-l pentru că e adevărat.",
+    design: "Orice număr pe care îl pui în lume va ancora. Alege-l pentru că e adevărat. La un preț tăiat, prețul vechi e, de regulă, cel mai mic din ultimele 30 de zile dinaintea reducerii (HG 947/2000).",
     refuse: "Nu inventa prețuri vechi sau statistici de deschidere ca să muți estimarea.",
-    limits: "O singură încercare pe tine nu dovedește efectul. El se vede între grupuri.",
+    limits: "Cifrele mari vin din întrebări de cultură generală, nu din cumpărături. La bani, efectul e mai mic. O singură încercare pe tine nu dovedește efectul. El se vede între grupuri.",
     tags: ["ancorare", "anchoring", "estimare", "negociere", "tversky"],
     related: ["sisteme-duale", "disponibilitate", "arhitectura-alegerii"],
     protocols: [
@@ -130,6 +130,13 @@ export const part2: Entry[] = [
         n: "6.344 în tot proiectul; 5.609 pe întrebarea despre nașteri",
         result:
           "Efect ponderat pe cele patru întrebări: d = 2,42, 2,23, 1,79 și 1,17. Originalul lui Jacowitz și Kahneman, 1995, pe toate întrebările la un loc, fusese d = 0,93. Replicarea a dat ancora și a cerut estimarea, fără întrebarea mai mare sau mai mic.",
+        status: "ține",
+      },
+      {
+        cite: "Li, Maniadis & Sedikides, J. Behavioral and Experimental Economics, 2021",
+        n: "53 de studii din 24 de articole",
+        result:
+          "Între numărul văzut întâi și cât ar plăti sau ar cere omul, legătura medie e r = 0,27, interval 0,19–0,34. E mai mică decât în primele studii și diferă mult de la un studiu la altul. Autorii o socotesc o limită de sus.",
         status: "ține",
       },
     ],
