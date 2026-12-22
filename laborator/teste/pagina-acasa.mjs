@@ -291,6 +291,30 @@ export function homeCases({ check, open, done, film }) {
     assert.match(await tab.innerText("#sec-gate"), /Nu o publica așa/);
     await done(tab);
   });
+  check("acasă: ce știe doar omul se bifează pe fișă și se poate lua înapoi", async () => {
+    const tab = await open("?ms=5#");
+    await say(
+      tab,
+      "Rucsac de oraș, 119 lei în loc de 199, livrarea 19 lei. Mai sunt 7 bucăți. Comandă de pe site.",
+    );
+    const box = last(tab).locator(".asks");
+    assert.match(await box.innerText(), /Confirmă întâi[^]*Compari cu 199 lei/);
+    assert.match(await box.innerText(), /Ai scris „Mai sunt 7”/);
+    const doc = async () => Object.values((await base(tab)).ads)[0];
+    await box.locator("[data-ad-tick=pret]").click();
+    await tab.waitForTimeout(150);
+    assert.equal((await doc()).confirm.pret, true);
+    assert.ok(await box.locator("[data-ad-tick=pret]").isChecked());
+    await box.locator("[data-ad-tick=stoc]").click();
+    await tab.waitForTimeout(150);
+    assert.match(await box.innerText(), /^Ai confirmat tu/);
+    // O apăsare greșită pe telefon nu rămâne pentru totdeauna.
+    await box.locator("[data-ad-tick=pret]").click();
+    await tab.waitForTimeout(150);
+    assert.equal((await doc()).confirm.pret, false);
+    assert.match(await box.innerText(), /^Confirmă întâi/);
+    await done(tab);
+  });
   check("acasă: „Nu e asta” scoate analiza greșită și o ia de la capăt", async () => {
     const tab = await open("?ms=5#");
     await tab.evaluate(() => {

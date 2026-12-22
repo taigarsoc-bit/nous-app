@@ -289,6 +289,80 @@ describe("fișa, aceeași pentru orice a trecut prin filtre", () => {
     assert.match(c.sigur, /Cât vinzi nu poate spune nimeni/);
     assert.equal(c.intrebari.length, 3);
   });
+  it("ce știe doar omul se cere cu numele lui, nu ca un număr la capăt", () => {
+    const doc = adDoc(),
+      R = doc.analysis.rules;
+    Object.assign(R[3], {
+      asks: "pret",
+      detail:
+        "compari cu 199 lei: confirmă în formular că acesta e cel mai mic preț din ultimele 30 de zile dinaintea reducerii",
+    });
+    Object.assign(R[4], {
+      asks: "termen",
+      detail: "„Doar azi”: confirmă în formular că oferta chiar se termină atunci",
+    });
+    const c = home.hCard(doc),
+      h = home.hCardHtml(c);
+    assert.deepEqual(
+      c.confirma.map((x) => [x.k, x.scris]),
+      [
+        ["pret", "Compari cu 199 lei"],
+        ["termen", "„Doar azi”"],
+      ],
+    );
+    order(h, "Confirmă întâi", "Aici nu e bine");
+    assert.match(h, /data-ad-tick="pret" data-slug="ad-rucsac-reclama-de-iarna-20261222"/);
+    assert.match(h, /Ai scris „Doar azi”\./);
+    assert.match(c.sigur, /Mai ai de bifat, la „Vezi tot”: eticheta de reclamă\./);
+    assert.match(home.hCardText(c), /ÎNCĂ NU SE ȘTIE:\n- Compari cu 199 lei\./);
+    // Fără altceva de reparat nu e „bine”: încă nu se știe.
+    doc.analysis.advice = [];
+    doc.analysis.claims.items = [];
+    R[1].ok = true;
+    assert.equal(home.hCard(doc).stare, "confirma");
+    assert.equal(home.hWord(doc), "confirma");
+    assert.doesNotMatch(home.hCardHtml(home.hCard(doc)), /Nimic de reparat/);
+  });
+  it("„Asta merge” nu laudă ce trebuie schimbat, nu repetă și nu dă sfaturi despre altceva", () => {
+    const merge = (items, change = () => {}) => {
+      const doc = adDoc();
+      doc.analysis.psych.items = items.map(([id, v, cum, p]) => ({ id, v, p, cum, ok: true }));
+      change(doc);
+      return home.hCard(doc);
+    };
+    // Propoziția 1 are deja un sfat, iar prețul de 199 e încă neconfirmat.
+    const c = merge(
+      [
+        ["concret", "da", "rucsacul se poate imagina", 1],
+        ["ancorare", "da", "199 de lei e prima cifră văzută", 3],
+        ["cere-pasul", "da", "ceri un singur lucru, la sfârșit", 4],
+      ],
+      (doc) =>
+        Object.assign(doc.analysis.rules[3], {
+          asks: "pret",
+          detail: "compari cu 199 lei: confirmă în formular că e adevărat",
+        }),
+    );
+    assert.deepEqual(
+      c.merge.map((x) => x.lege.id),
+      ["cere-pasul"],
+    );
+    // Ce spune deja „Fă așa: … 20 de litri, cu loc separat pentru laptop” nu se mai spune o dată.
+    const d = merge([
+      ["auto-referinta", "nu", "arată locul separat pentru laptop", null],
+      ["retur-usor", "nu", "spune că se poate returna în 14 zile", null],
+    ]);
+    assert.deepEqual(
+      d.merge.map((x) => [x.lege.id, x.ce, x.cum]),
+      [["retur-usor", "Spune că se poate returna în 14 zile", "Acum lipsește."]],
+    );
+    assert.match(home.hCardHtml(d), /Ar mai merge/);
+    // „Pune oamenii la ușă, cu o cerere simplă” e despre alegeri, nu despre rucsacuri.
+    const [e] = merge([["mobilizare-fata", "da", "ceri un singur lucru", 4]]).merge;
+    assert.equal(e.cum, "Păstrează partea asta.");
+    const [f] = merge([["frictiune", "da", "un singur pas până la comandă", 4]]).merge;
+    assert.match(f.cum, /^Păstrează partea asta\. Scoate pașii/);
+  });
   it("ce se completează în formular se spune cu drumul de pe fișă", () => {
     const doc = adDoc();
     doc.price = { now: "119" };

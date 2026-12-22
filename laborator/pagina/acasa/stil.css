@@ -443,6 +443,9 @@ button.lnk {
 .k.good {
   color: var(--ok);
 }
+.k.ask {
+  color: var(--warn);
+}
 .k.new {
   color: var(--accink);
 }
@@ -453,6 +456,29 @@ button.lnk {
 }
 .fisa .stopbox .k {
   font-size: 20px;
+}
+/* ce știe doar omul, cu bifa lângă */
+.fisa .asks {
+  background: var(--warnbg);
+  border-radius: 12px;
+  padding: 14px;
+}
+.asks p {
+  margin: 0 0 6px;
+}
+.asks .small {
+  margin: 10px 0 0;
+  color: var(--ink2);
+}
+.asks .tick {
+  margin: 4px 0 0;
+  padding: 6px 0;
+}
+.fisa .sworn {
+  background: var(--sf2);
+}
+.sworn .k {
+  font-size: 16px;
 }
 .fisa ul,
 .fisa ol {
@@ -516,7 +542,8 @@ button.lnk {
   background: var(--badbg);
   color: var(--bad);
 }
-.w.repara {
+.w.repara,
+.w.confirma {
   background: var(--warnbg);
   color: var(--warn);
 }

@@ -53,8 +53,6 @@ function hKeepHtml(t) {
       : '<p class="warn">Aici nu pot salva: fără bază de date, ce ții minte se pierde. Merge pe claude.ai.</p>'
   }<p class="small">${H_KEEP_NOTE}</p>`;
 }
-const lowFirst = (t) =>
-  H_BIG.test(t) ? String(t) : String(t).replace(/^\p{Lu}/u, (c) => c.toLowerCase());
 async function hKeepIt(t, yes) {
   const m = t.minte;
   if (!m || m.hotarare) return;
