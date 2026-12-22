@@ -22,7 +22,7 @@ export const buyerAsks = (folded: string) =>
 export const aboutSelling = (folded: string) => folded.length <= 400 && seller.test(folded);
 /** Vorbește la persoana întâi: „mi-e frică”, „am datorii”, „nu dorm bine”, „lucrez 12 ore”, „cum scap de frica de…”. */
 const iSay =
-  /\b(?:mi|imi|ma|m|mie|mine|am|vreau|as|alor|meu|mea|mei|mele)\b|(?:^|[,;:] ?|\b(?:si|dar|ca|daca|iar) )(?:nu )?(?:mai )?(?:sunt|stau|beau|dorm|adorm|cred|simt|stiu|pot|plang|suport|vad|fac|joc|cer|incerc|[a-z]{2,}(?:esc|ez))\b(?! (?:oameni|lume|copii|tineri|barbat|feme|client))|\b(?:cum|ce) (?:sa )?(?:(?:ii|il|i|o|le) )?(?:fac|ajung|ajut|spun|zic|vorbesc|raspund|procedez|scap|trec|renunt|slabesc|depasesc)\b(?! (?:oameni|lume|copii|tineri|barbat|feme|client|cei|cele))|\b(?:cu|la) noi\b/;
+  /\b(?:mi|imi|ma|m|mie|mine|am|vreau|as|alor|meu|mea|mei|mele)\b|(?:^|[,;:] ?|\b(?:si|dar|ca|daca|iar) )(?:nu )?(?:(?:il|ii|i|o|le) )?(?:mai )?(?:sunt|stau|beau|dorm|adorm|cred|simt|stiu|pot|plang|suport|vad|fac|joc|cer|incerc|astept|sufar|tremur|merg|ies|plec|dau|las|tin|port|iau|[a-z]{2,}(?:esc|ez))\b(?! (?:oameni|lume|copii|tineri|barbat|feme|client))|\b(?:cum|ce) (?:sa )?(?:(?:ii|il|i|o|le) )?(?:fac|ajung|ajut|spun|zic|vorbesc|raspund|procedez|scap|trec|renunt|slabesc|depasesc)\b(?! (?:oameni|lume|copii|tineri|barbat|feme|client|cei|cele))|\b(?:cu|la) noi\b/;
 /** Îi cere ceva lui Nous: „vreau să știu despre Wason”, „spune-mi de Milgram”. */
 const asksNous =
   /^(?:te rog,? )?(?:(?:as )?(?:vreau|vrea) sa (?:stiu|aflu|inteleg|citesc|vad)|ma intereseaza|(?:spune|zi|explica|arata|fa|scrie|da|citeste|judeca|recomanda|povesteste)(?:[- ]?mi| imi)?)\b/;

@@ -296,6 +296,9 @@ describe("întrebările despre reclame", () => {
       îmi place o fată și nu știu cum să îi spun
       nu dorm bine
       sunt stresat la muncă
+      îl aștept cu groază seara
+      tremur când aud cheia în ușă
+      nu mai simt nimic
       stau prea mult pe telefon
       fiul meu stă toată ziua pe telefon
       prietenul meu cel mai bun nu mi-a mai răspuns la mesaje
