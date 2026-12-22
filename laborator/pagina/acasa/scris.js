@@ -106,6 +106,13 @@ const H_MEND = new RegExp(
 );
 /* „mesaj pe grupul blocului: sâmbătă curățăm curtea”: după două puncte vin faptele, cu literă mică, nu un mesaj gata scris */
 const H_FACTS = new RegExp(`^(?:(?:un|o) )?${H_NOUN} (?:pe|pentru|catre|la|in) `);
+const hAskNew = (t) =>
+  H_WRITE.test(simplu(t)) ||
+  (H_FACTS.test(simplu(t)) && /^[^:\n]{1,80}:\s*(?:\p{Ll}|\d)/u.test(String(t).trim()));
+/* Un text nou, cerut limpede. „Vreau o părere despre textul ăsta” nu e așa ceva. */
+const H_VIEW =
+  /\b(?:parere|parerea|sfat|sfaturi|idee|idei|explic[a-z]*|verific[a-z]*|ajut[a-z]*|intreb[a-z]*)\b/;
+const hNewText = (t) => hAskNew(t) && !H_VIEW.test(simplu(t).split(" ").slice(0, 8).join(" "));
 /* Ordinul stă la început, înaintea textului („e moale, fă-l să răspundă: Bună ziua…”), sau e ultima propoziție, după el. */
 function hOrders(text) {
   const t = String(text ?? "").trim(),
@@ -113,23 +120,42 @@ function hOrders(text) {
     tail = t.split(/(?<=[.!?…])\s+|\n+/),
     last = tail.length > 1 ? simplu(tail.at(-1)) : "";
   return (
-    H_WRITE.test(simplu(t)) ||
+    hAskNew(t) ||
     H_MEND.test(lead) ||
-    (H_FACTS.test(lead) && /^[^:\n]{1,80}:\s*(?:\p{Ll}|\d)/u.test(t)) ||
     (words(last).length <= 14 &&
       (H_MEND.test(last) || (H_WRITE.test(last) && / (?:pentru|despre) /.test(last))))
   );
 }
-/* fără răspunsul celui care alege legile, se vede din vorbe că e de scris */
-const hWantLocal = (text) => {
-  const f = simplu(text);
-  return hOrders(text)
-    ? hWant(
-        { scrie: "text", cate: numVals(f.split(" ").slice(0, 4).join(" ")).find((n) => n > 1) },
-        text,
-      )
-    : null;
-};
+/* Când cel care alege legile nu răspunde sau nu-și dă seama, se vede din vorbe că e de scris: „te rog să-mi scrii un mesaj
+   pentru părinți, joi…” cere „un mesaj pentru părinți”. */
+function hWantLocal(text) {
+  if (!hOrders(text)) return null;
+  const first = String(text)
+      .trim()
+      .split(/[:,.;!?\n]/)[0],
+    ce = hAskNew(text)
+      ? first.replace(
+          /^.{0,24}?\b(?:scrie|scrii|f[ăa]|faci|d[ăa]|dai|compune|compui|propune|propui|g[ăa]se[sș]te|vreau|vrea|trebuie|nevoie)(?:-(?:mi|ne))?\s+(?:de\s+)?/iu,
+          "",
+        )
+      : "",
+    f = simplu(ce),
+    cate = numVals(simplu(first).split(" ").slice(0, 4).join(" ")).find((n) => n > 1);
+  return hWant(
+    {
+      scrie: /\b(?:clip|scenari|script)/.test(f)
+        ? "clip"
+        : /\b(?:afis|pliant|poz)/.test(f)
+          ? "poza"
+          : /\bpagin/.test(f)
+            ? "pagina"
+            : "text",
+      cate,
+      ce,
+    },
+    text,
+  );
+}
 /* „joi, 15 octombrie” e socotit din „joi”, nu inventat */
 const H_LUNA =
   "ianuarie februarie martie aprilie mai iunie iulie august septembrie octombrie noiembrie decembrie".split(

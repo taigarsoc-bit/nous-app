@@ -444,12 +444,16 @@
     ["Scoți pixul fără să golești rucsacul.", "Scoți ce ai nevoie dintr-o mișcare"],
     ["Încape un pulover și tot se închide.", "Încape și puloverul"],
   ];
-  /* cererile astea pomenesc și ele <material>, iar cine alege orb e întrebat la fel și în filtre */
-  const isWrote = (p) =>
-    /^Scrii în locul unui autor|^Faci varianta finală a textului cerut|; unde scrie „de completat”, autorul/.test(
-      p,
-    );
   const wroteAnswer = (p) => {
+    /* cererile astea pomenesc și ele <material>, iar cine alege orb e întrebat la fel și în filtre: le recunosc înaintea lor */
+    if (
+      !/^Scrii în locul unui autor|^Faci varianta finală a textului cerut|; unde scrie „de completat”, autorul/.test(
+        p,
+      )
+    )
+      return undefined;
+    const said = (window.__SAY || []).find(([part]) => p.includes(part));
+    if (said) return said[1];
     const hits = [...p.matchAll(/^- \[([a-z0-9-]+)\]/gm)].map((m) => m[1]);
     if (p.startsWith("Scrii în locul unui autor")) {
       if (down("draftfail")) throw { code: "upstream_error", message: "x" };
@@ -470,7 +474,7 @@
           : null,
       };
     }
-    if (isWrote(p) && p.startsWith("Ești omul de mai jos")) {
+    if (p.startsWith("Ești omul de mai jos")) {
       if (down("omfail")) throw { code: "rate_limited", message: "limită" };
       const L = [...p.matchAll(/<varianta litera="([A-Z])">\n([^]*?)\n<\/varianta>/g)],
         by = (part) => L.find((x) => x[2].startsWith(part))?.[1],
@@ -565,8 +569,6 @@
             }
           : { scrie: null }),
       };
-    const wrote = wroteAnswer(p);
-    if (wrote) return wrote;
     if (p.startsWith("Ești Nous:")) {
       const ids = [...p.matchAll(/^<lege id="([^"]+)"/gm)].map((m) => m[1]);
       if (/^- \[regula:r22\]/m.test(p))
@@ -587,7 +589,7 @@
       };
   };
   const answer = (p, o, ask) => {
-    const ad = p.includes("<material>") && !isWrote(p) ? adAnswer(p, o) : undefined;
+    const ad = p.includes("<material>") ? adAnswer(p, o) : undefined;
     if (ad !== undefined) return ad;
     /* un test poate pune el răspunsul: [ce scrie în cerere, ce răspunde Claude] */
     const said = (window.__SAY || []).find(([part]) => p.includes(part));
@@ -936,7 +938,8 @@
       window.__TURNS.push(turns);
       if (window.__LIMIT) throw { code: "rate_limited", message: "limită" };
       if (o.images && MODE === "noimg") throw { code: "images_unavailable", message: "nu" };
-      const r = (await window.__ANSWER?.(p)) ?? answer(p, o, turns.at(-1).content);
+      const r =
+        (await window.__ANSWER?.(p)) ?? wroteAnswer(p) ?? answer(p, o, turns.at(-1).content);
       if (json) return r;
       const v = typeof r === "string" ? { text: r, truncated: false } : r;
       /* răspunsul din chat vine pe bucăți, ca să se vadă cum se scrie */

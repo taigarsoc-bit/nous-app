@@ -79,10 +79,30 @@ describe("ce are de scris, din răspunsul celui care alege legile", () => {
     assert.equal(ask({ scrie: "text", acum: "textul 2" }).din, 2);
     assert.equal(ask({ scrie: "text", acum: "material" }).din, 1);
   });
-  it("dacă nu răspunde nimeni la alegerea legilor, se vede din vorbe", () => {
-    assert.equal(home.hWantLocal("dă-mi trei titluri pentru rucsac").cate, 3);
-    assert.equal(home.hWantLocal("scrie-mi o postare pentru rucsac").fel, "text");
+  it("dacă nu-și dă seama nimeni la alegerea legilor, se vede din vorbe", () => {
+    for (const [text, fel, cate, ce] of [
+      ["dă-mi trei titluri pentru rucsac", "text", 3, "trei titluri pentru rucsac"],
+      ["Scrie-mi o postare pentru rucsac, 119 lei", "text", 1, "o postare pentru rucsac"],
+      ["te rog să-mi scrii un mesaj pentru părinți: joi", "text", 1, "un mesaj pentru părinți"],
+      ["mesaj pe grupul blocului: sâmbătă la 10", "text", 1, "mesaj pe grupul blocului"],
+      ["vreau un afiș pentru cercul de șah", "poza", 1, "un afiș pentru cercul de șah"],
+      ["fă-mi un clip despre frâne", "clip", 1, "un clip despre frâne"],
+      ["fă-l mai tare: Bună ziua, revin la ofertă.", "text", 1, "un text"],
+    ]) {
+      const W = home.hWantLocal(text);
+      assert.deepEqual([W.fel, W.cate, W.ce], [fel, cate, ce], text);
+    }
     assert.equal(home.hWantLocal("De ce lasă oamenii coșul plin?"), null);
+    // Un text nou, cerut limpede, se scrie și dacă modelul mic zice că nu; o părere sau o corectură rămâne cum zice el.
+    for (const [text, want] of [
+      ["mesaj pe grupul blocului: sâmbătă la 10 curățăm curtea", true],
+      ["scrie-mi o postare pentru rucsac", true],
+      ["vreau o părere despre textul ăsta", false],
+      ["dă-mi o idee de postare", false],
+      ["fă-l mai scurt", false],
+      ["De ce prinde titlul ăsta?", false],
+    ])
+      assert.equal(home.hNewText(text), want, text);
   });
 });
 

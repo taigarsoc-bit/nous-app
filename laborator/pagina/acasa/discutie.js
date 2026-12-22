@@ -571,6 +571,8 @@ async function hChat(t) {
       ATLAS,
       t.om,
     );
+    /* modelul mic se mai înșală; când omul cere limpede un text nou, îl cred pe el */
+    if (!pick.scrie && !pick.cap && hNewText(t.om)) pick.scrie = hWantLocal(t.om);
   } catch (err) {
     if (H_STOP.includes(err?.code)) {
       if (err.code !== "cancelled" && hHelpAgain(t)) return;

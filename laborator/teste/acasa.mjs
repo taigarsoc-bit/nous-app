@@ -39,6 +39,7 @@ const names = [
   "hPicked",
   "hPickPrompt",
   "hNameFrom",
+  "hNewText",
   "hOrder",
   "hReadWrote",
   "hReal",

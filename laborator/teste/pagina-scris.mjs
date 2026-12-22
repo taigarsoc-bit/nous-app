@@ -220,6 +220,31 @@ export function writeCases({ check, open, done }) {
       await done(tab);
     },
   );
+  check("acasă, un text cerut: se scrie și când alegerea legilor nu iese", async () => {
+    const tab = await open("?ms=5#");
+    // Cel care alege legile zice că nu e nimic de scris, apoi nu răspunde deloc: vorbele omului sunt limpezi.
+    for (const miss of [{ legi: ["frictiune"], scrie: null }, null]) {
+      await tab.evaluate((v) => {
+        window.__ANSWER = (p) => {
+          if (!p.startsWith("Nous are")) return undefined;
+          if (!v) throw { code: "upstream_error", message: "x" };
+          return v;
+        };
+      }, miss);
+      const before = (await steps(tab)).length;
+      await say(tab, "mesaj pe grupul blocului: sâmbătă la 10 curățăm curtea, aduc eu cafea");
+      assert.deepEqual((await steps(tab)).slice(before), ["legi", "variante", "ales orb", "final"]);
+      assert.match((await prompts(tab)).at(-1), /cerut de autor: mesaj pe grupul blocului, pentru/);
+      assert.match(await last(tab).innerText(), /un text de scris[^]*Copiază/);
+      await tab.click("[data-h-new]");
+    }
+    // O părere despre un text rămâne o întrebare.
+    await tab.evaluate(() => (window.__ANSWER = null));
+    const before = (await steps(tab)).length;
+    await say(tab, "vreau o părere despre textul ăsta de pe afiș");
+    assert.deepEqual((await steps(tab)).slice(before), ["legi", "răspuns"]);
+    await done(tab);
+  });
   check("acasă, un text cerut: oprit sau cu pagina închisă, ce era scris rămâne", async () => {
     const tab = await open("?ms=5#");
     await tab.evaluate(() => {
