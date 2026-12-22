@@ -803,32 +803,30 @@ Scrieți „vin” aici.`,
     async () => {
       const tab = await open("laborator/index.html", false);
       await fill(tab, NOTE);
+      // Bifa pentru dovezi stă mereu acolo unde răspunde și Claude; contează cele legate de cuvintele din text.
       const ticks = async (text) => {
         await tab.fill("#nScript", text);
         await tab.waitForTimeout(350);
-        return tab
+        const shown = await tab
           .locator("#rConfirm label")
           .evaluateAll((list) =>
             list
               .filter((x) => !x.hidden)
-              .map(
-                (x) =>
-                  `${x.querySelector("input").value}: ${x.querySelector(".small").textContent}`,
-              ),
+              .map((x) => [x.querySelector("input").value, x.querySelector(".small").textContent]),
           );
+        return Object.fromEntries(shown.filter(([id, words]) => id !== "dovezi" || words));
       };
       // Un număr se poate confirma; „locurile sunt limitate” și o grabă fără termen se rescriu.
-      assert.deepEqual(await ticks("Mai sunt 3 locuri la cursul de 90 de lei."), [
-        "stoc: în text scrie „Mai sunt 3”",
-      ]);
+      assert.deepEqual(await ticks("Mai sunt 3 locuri la cursul de 90 de lei."), {
+        stoc: "în text scrie „Mai sunt 3”",
+      });
       assert.deepEqual(
         await ticks("Locurile sunt limitate. Grăbiți-vă! Cursul costă 90 de lei."),
-        [],
+        {},
       );
-      assert.ok(!(await tab.isVisible("#rConfirmBox")));
-      assert.deepEqual(await ticks("Spălatul pe mâini previne gripa."), [
-        "dovezi: în text scrie „previne gripa”",
-      ]);
+      assert.deepEqual(await ticks("Spălatul pe mâini previne gripa."), {
+        dovezi: "în text scrie „previne gripa”",
+      });
       await done(tab);
     },
   );
