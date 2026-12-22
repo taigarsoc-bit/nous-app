@@ -4,11 +4,39 @@ import { describe, it } from "node:test";
 import { readTurn } from "./agent.ts";
 import { entryById } from "./catalog.ts";
 import { askedInTests } from "./data/intrebari-de-proba.ts";
-import { askedAbout } from "./data/intrebari.ts";
+import { askedAbout, askedInLife } from "./data/intrebari.ts";
 import { askedLaws, qRead, sellersOnly } from "./intrebari.ts";
 
 const lines = (text: string) => text.trim().split(/\s*\n\s*/);
 const opened = (text: string) => readTurn(text).findings.map((item) => item.entry.id);
+/** Din viața de zi cu zi, cu vorbe care sună a magazin. Niciuna nu e printre cele din askedInLife. */
+const everyday = lines(`
+  mi-a înghițit bancomatul cardul
+  cardul meu expiră luna asta, ce fac?
+  ce comandăm la desert?
+  când ajunge comanda mea?
+  am returnat pantofii și aștept banii
+  curierul mi-a lăsat coletul la vecina
+  am o programare la oculist la cinci
+  mi-au mutat programarea pe luni
+  am rezervat o cameră și am greșit data
+  mi-a venit o ofertă de job din alt oraș
+  mi-a scris profa pe WhatsApp
+  mă tot sună cineva de pe un număr ascuns
+  care recenzii la restaurante sunt adevărate?
+  ce titlu pun la proiectul de istorie?
+  am văzut o reclamă la o cremă, să o iau?
+  îmi plac reclamele cu animale
+  fetița plânge după o păpușă din reclamă
+  cum îi spun șefului că plec?
+  îmi negociez salariul și mi-e rușine
+  mi-a zis preotul că greșesc
+  am luat premiul doi la concurs
+  ce parchet pun în dormitor?
+  mi-e teamă pentru securitatea copiilor
+  mi-am uitat parola la mail
+  ultima dată când am fost fericit nu mai știu
+  credeți că am vreo șansă să intru la facultate?`);
 const probes = lines(askedInTests).map((line) => {
   const [law = "", ask = ""] = line.split(" | ");
   return { law, ask };
@@ -41,6 +69,10 @@ describe("de la întrebare la lege", () => {
       assert.ok(entryById.has(law), law);
       assert.ok(!models.some((q) => q.ask === qRead(ask)), `e și printre modele: ${ask}`);
     }
+    const home = lines(askedInLife).map(qRead);
+    assert.equal(new Set(home).size, home.length, "o întrebare de acasă e pusă de două ori");
+    for (const { law, ask } of models) assert.ok(!home.includes(ask), `${law}: ${ask}`);
+    for (const ask of everyday) assert.ok(!home.includes(qRead(ask)), ask);
   });
 
   it("o întrebare nemaiauzită își găsește legea între primele trei", () => {
@@ -107,6 +139,25 @@ describe("de la întrebare la lege", () => {
       assert.deepEqual(opened(text).filter(sellersOnly), [], text);
       assert.doesNotMatch(readTurn(text).reply, /o trec prin filtru|o să vinzi/, text);
     }
+  });
+
+  it("nu repară un cuvânt care e deja bun: șeful nu e setul, preotul nu e prețul", () => {
+    for (const text of lines(`
+      cum mă împac cu șeful?
+      ce îi spun preotului?
+      am luat premiul întâi
+      mărirea de salariu a fost mică
+      cine răspunde de securitatea blocului?
+      ce parchet aleg?
+      am verificat la medic și sunt bine
+      cum reduc stresul?`))
+      assert.deepEqual(askedLaws(text), [], text);
+    // O greșeală adevărată se repară în continuare.
+    for (const [ask, law] of [
+      ["ce fac cu o recenize proasta", "recenzia-rea"],
+      ["cat las din perțul cerut cand se tocmeste", "jumatatea-drumului"],
+    ] as const)
+      assert.ok(askedLaws(ask).includes(law), `${ask} [${askedLaws(ask)}]`);
   });
 
   it("nici la cineva care cumpără, nu vinde", () => {

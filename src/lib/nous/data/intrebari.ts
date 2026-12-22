@@ -39,6 +39,24 @@ export const askedAbout = {
     În ce program editez pozele și clipurile?
     Ce telefon sau ce cameră îmi trebuie ca să fac poze la produse?
     Ce melodie pun pe clip?
+    Cum fac un clip care prinde?
+    Cât de lung să fie un clip pe TikTok?
+    Cât trebuie să dureze un clip?
+    Câte clipuri pe zi postez?
+    Cum termin un clip sau un film, ca să rămână lumea cu ceva?
+    Pun subtitrări la clip?
+    Vorbesc repede sau rar în clip?
+    Folosesc vocea mea sau o voce făcută de AI?
+    Cum aleg subiectul unui clip?
+    Ce pun pe miniatura de la video?
+    Cum scriu scenariul unui clip?
+    Cum fac un documentar care să nu plictisească?
+    Cum țin lumea până la finalul filmului?
+    De ce ies oamenii din clip după trei secunde?
+    De ce se uită oamenii la clipuri triste?
+    Cum cresc pe TikTok sau pe YouTube?
+    De ce a mers un clip și altul la fel nu?
+    Cum fac un clip fără voce?
     Mi-a copiat altcineva pozele și textele. Ce fac?
     Ce produse să vând?
     Ce se vinde bine acum?
@@ -95,7 +113,8 @@ export const askedAbout = {
     Aplicația de teste îmi arată 95% pentru varianta nouă. Înseamnă că sigur e mai bună?
     Cât de des refac un test până îl cred?
     Două poze la aceeași reclamă: una a adus mai multe comenzi. E clar care e mai bună?
-    Am pornit testul de la capăt și acum pierde. Care e adevărul?`,
+    Am pornit testul de la capăt și acum pierde. Care e adevărul?
+    Prima reclamă are 31 de vânzări, a doua 27. Prima e mai bună?`,
   "blestemul-castigatorului": `
     Mi-a ieșit +60% la o reclamă. Pot să-mi fac planul de bani pe cifra asta?
     Butonul cu colțuri rotunjite chiar aduce mai multe clicuri?
@@ -112,7 +131,8 @@ export const askedAbout = {
     De ce nu mai iese la fel de bine cum a ieșit prima dată la test?
     Reclama nouă a adus cu 60 la sută mai mult. Pot conta pe creșterea asta și luna viitoare?
     Chiar contează dacă butonul e rotunjit?
-    A doua oară când am testat, plusul s-a făcut mic. De ce?`,
+    A doua oară când am testat, plusul s-a făcut mic. De ce?
+    La început reclama a mers de două ori mai bine, acum merge ca aia veche. Ce s-a întâmplat?`,
   "pandirea-cifrei": `
     După câte zile opresc testul dintre două reclame?
     O reclamă e în față după trei zile. O opresc pe cealaltă?
@@ -151,7 +171,8 @@ export const askedAbout = {
     Reclama asta are mult mai multe clicuri decât cealaltă. O aleg pe ea?
     Intră lume multă din reclamă și nu comandă. Unde e problema?
     Merg pe reclama la care clicul costă cel mai puțin?
-    Dacă trec prețul în reclamă, dau mai puțini click. E rău?`,
+    Dacă trec prețul în reclamă, dau mai puțini click. E rău?
+    Țintesc oameni care dau click sau oameni care cumpără?`,
   incrementalitate: `
     Facebook zice că reclama mi-a adus 20 de comenzi. E adevărat?
     Merită să plătesc reclamă Google pe numele magazinului meu?
@@ -170,7 +191,8 @@ export const askedAbout = {
     Cum îmi dau seama dacă reclamele chiar îmi aduc bani sau clienții veneau și fără ele?
     Tiktok ads se laudă cu 30 de vânzări, e pe bune?
     Dacă fac pauză la reclame, o să vând mai puțin?
-    Meta îmi arată 20 de vânzări din reclamă. Le cred?`,
+    Meta îmi arată 20 de vânzări din reclamă. Le cred?
+    Google își trece în cont clienți care mă știau deja. Cum verific?`,
   "experimente-nereusite": `
     Câte idei de reclamă trebuie să încerc până găsesc una bună?
     Cu cât pot să cresc vânzările dacă îmi schimb pagina?
@@ -189,7 +211,9 @@ export const askedAbout = {
     Din câte idei iese o reclamă bună?
     Am mizat pe o reclamă și a fost un eșec. Cum așa?
     Dacă modific pagina, cât mai mult vând?
-    Am muncit mult la un clip și n-a vândut nimic.`,
+    Am muncit mult la un clip și n-a vândut nimic.
+    Tot schimb câte ceva în magazin și vânzările stau pe loc.
+    Din câte lucruri pe care le încerc merge unul?`,
   "sortare-algoritmica": `
     Am testat două reclame pe Facebook și a câștigat cea cu familia. Înseamnă că oamenii o preferă?
     Pot folosi pe site textul care a câștigat în testul de pe Facebook?
@@ -230,7 +254,8 @@ export const askedAbout = {
     Dacă am mulți urmăritori, vând mai mult?
     Lumea distribuie postarea, dar nu comandă nimeni.
     Contează aprecierile la o reclamă?
-    Fac clipuri virale sau clipuri care vând?`,
+    Fac clipuri virale sau clipuri care vând?
+    Clipul a făcut 100.000 de vizualizări și am vândut trei bucăți.`,
   "saturatia-reclamei": `
     De câte ori să arăt aceeași reclamă?
     Se satură lumea de reclama mea?
@@ -334,7 +359,9 @@ export const askedAbout = {
     Dacă scumpesc produsul, o să creadă lumea că e mai bun?
     Pare mai ieftin și mai prost dacă îl pun la reducere?
     Mi-e frică să cresc prețurile, ca să nu-mi plece clienții.
-    Dacă mă scumpesc, mă iau clienții mai în serios?`,
+    Dacă mă scumpesc, mă iau clienții mai în serios?
+    Alții vând același lucru mai ieftin. Cum le explic oamenilor prețul meu?
+    Mi se spune că la supermarket e mult mai ieftin. Ce le răspund?`,
   "fara-bancnote": `
     Cumpără lumea mai mult dacă primesc plata cu cardul?
     Să iau POS la magazin?
@@ -391,7 +418,8 @@ export const askedAbout = {
     Dau acces gratuit o săptămână?
     Dau două săptămâni gratis la program sau o lună?
     Cât de lungă fac proba gratuită la cursul meu?
-    Cât folosește omul gratis aplicația până plătește?`,
+    Cât folosește omul gratis aplicația până plătește?
+    Cât timp las aplicația moca până cer bani?`,
   "cod-pentru-cos": `
     Cui dau reducerea mare, clienților noi sau celor vechi?
     Dau voucher celor cu coșul abandonat?
@@ -518,7 +546,8 @@ export const askedAbout = {
     Fac anunț pe Google pentru „pantofi de alergare”. Pun fix cuvintele astea în titlu?
     Ce trec în titluri ca să mi se potrivească anunțul cu ce scrie omul în google?
     Ce titlu dau reclamei din Google?
-    Titlul să aibă fix vorbele căutate de om?`,
+    Titlul să aibă fix vorbele căutate de om?
+    Omul tastează ceva în căutare. Reclama mea trebuie să spună la fel?`,
   "titluri-vagi": `
     Merge un titlu misterios, care te face curios?
     Titlu clickbait sau titlu clar?
@@ -681,7 +710,8 @@ export const askedAbout = {
     Cât așteaptă omul până se deschide pagina?
     Pagina mea se deschide în 6 secunde. E rău?
     Pe telefon magazinul merge greu, pierd comenzi?
-    Magazinul se deschide încet. Câți clienți pierd?`,
+    Magazinul se deschide încet. Câți clienți pierd?
+    Pozele au câțiva mega și se încarcă greu pe telefon.`,
   "insigne-sigilii": `
     Pun insigne de încredere lângă butonul de plată?
     Ce siglă de încredere pun pe site?
@@ -720,7 +750,8 @@ export const askedAbout = {
     Pun fața mea în reclamă sau produsul?
     Pun un selfie cu produsul?
     Arăt produsul în mână?
-    Pun un om în poza de la reclamă?`,
+    Pun un om în poza de la reclamă?
+    Pozez produsul singur sau purtat de cineva?`,
   "marime-si-centru": `
     Unde se uită omul prima dată pe o poză?
     Unde pun textul pe imagine?
@@ -773,7 +804,8 @@ export const askedAbout = {
     Spun și ce nu e bun la produs?
     E bine să recunosc un defect al produsului?
     Dacă scriu un minus al produsului, pierd clienți?
-    Recunosc că livrarea durează mult?`,
+    Recunosc că livrarea durează mult?
+    Produsul are un cusur. Îl spun sau tac?`,
   concret: `
     Cum scriu descrierea produsului?
     Ce scriu la descriere la produs?
@@ -855,7 +887,8 @@ export const askedAbout = {
     Le scriu celor cu produse rămase în coș?
     Câte mesaje îi dau clientului înainte de programare?
     Mulți nu vin la programare. Cum repar?
-    Cum le spun clienților că au oră la mine?`,
+    Cum le spun clienților că au oră la mine?
+    Oamenii uită că au oră la salon. Ce fac?`,
   "pus-deoparte": `
     Ajută „rezervat pentru tine” într-un SMS?
     Merge mesajul „te așteaptă în coș”?
@@ -933,7 +966,8 @@ export const askedAbout = {
     Cum le explic oamenilor ce e aia „membrană Gore-Tex”?
     Scriu cuvintele tehnice pe pagina produsului?
     Cum fac să priceapă oricine un produs complicat?
-    Vând ceva tehnic și lumea nu înțelege ce spun.`,
+    Vând ceva tehnic și lumea nu înțelege ce spun.
+    Oamenii nu știu ce înseamnă „densitate” sau „gramaj”. Cum le spun?`,
   "ora-trimiterii": `
     La ce oră e cel mai bine să trimit newsletterul?
     În ce zi să postez ca să vadă mai mulți?
@@ -988,7 +1022,8 @@ export const askedAbout = {
     Răspund clienților la singular sau la plural?
     Sunt singur, dar scriu „echipa noastră”. E în regulă?
     Zic „rezolv” sau „rezolvăm” în mesajele către clienți?
-    Clienții zic că răspund ca un robot.`,
+    Clienții zic că răspund ca un robot.
+    Pe site scriu „facem”, deși lucrez doar eu. E bine?`,
   "tu-ori-dvs": `
     Le zic clienților „tu” sau „dumneavoastră”?
     Tutuiesc clienții?
@@ -1027,7 +1062,8 @@ export const askedAbout = {
     Un client a crezut că râd de el în mesaj.
     Am glumit cu un client pe chat și s-a supărat. De ce?
     Răspund ironic unui hater?
-    Fac glume când le scriu clienților?`,
+    Fac glume când le scriu clienților?
+    Am scris ceva la mișto în comentarii și s-au supărat toți.`,
   "plangere-ascultata": `
     Ce scriu când un client se plânge public pe Facebook?
     Un client urlă la mine pe mesaj. Ce îi zic?
@@ -1044,7 +1080,8 @@ export const askedAbout = {
     Clientul e nervos că a întârziat coletul, cum îl calmez?
     Mi se plânge un client sub o postare. Ce îi scriu?
     Clientul e foarte furios. Cum îl potolesc?
-    Clienta e foc și pară. Cum o iau?`,
+    Clienta e foc și pară. Cum o iau?
+    O clientă îmi scrie mesaje furioase că a primit altceva. Cu ce încep?`,
   "apel-de-multumire": `
     Să-mi sun clienții ca să le mulțumesc?
     Merită să pun un bilet scris de mână în colet?
@@ -1136,7 +1173,8 @@ export const askedAbout = {
     Accept oferta de la mijloc?
     El zice 300, eu 400. Propun 350?
     Cum fac o contraofertă pe care s-o accepte?
-    Furnizorul zice 1.000. Eu pot da 900. Ce spun prima dată?`,
+    Furnizorul zice 1.000. Eu pot da 900. Ce spun prima dată?
+    Eu cer 900, el dă 600. Unde ne întâlnim?`,
   "trei-secunde": `
     După ce spun prețul, tac și aștept?
     Tac după ce zic prețul?
@@ -1169,7 +1207,9 @@ export const askedAbout = {
     Cum propun o colaborare unui magazin, pe mail sau mă duc acolo?
     Propun colaborarea în scris sau la telefon?
     Trec pe la magazin sau le scriu, dacă vreau să facem ceva împreună?
-    Cum îi fac pe clienți să lase o părere pe Google?`,
+    Cum îi fac pe clienți să lase o părere pe Google?
+    Cum conving clienții să scrie câteva cuvinte despre mine pe Google?
+    Vreau să-mi expun produsele la o cafenea. Le scriu sau trec pe la ei?`,
   "cerere-nerostita": `
     Mi-e teamă să cer o favoare. Dacă zice nu?
     Câți oameni trebuie să rog până îmi spune cineva da?
@@ -1198,7 +1238,8 @@ export const askedAbout = {
     Ce verific la o bicicletă la mâna a doua?
     Vreau să iau un telefon folosit. Ce îl întreb pe om ca să nu mă păcălească?
     Cumpăr un telefon folosit. Ce întrebări pun?
-    Furnizorul livrează la timp? Cum aflu?`,
+    Furnizorul livrează la timp? Cum aflu?
+    Iau o unealtă folosită. Cum aflu ce hibe are?`,
   "urechea-si-argumentul": `
     Clientul a fost încântat de discuție, dar n-a cumpărat. De ce?
     Ajunge să ascult clientul ca să vând?
@@ -1228,7 +1269,8 @@ export const askedAbout = {
     Îi spun omului că poate să zică nu?
     Îi zic omului că nu e nicio obligație?
     E bine să scriu „fără obligații” la ofertă?
-    Le spun că nu trebuie să cumpere nimic?`,
+    Le spun că nu trebuie să cumpere nimic?
+    Îi spun omului „nu trebuie să te hotărăști acum”?`,
   "pretext-gol": `
     E adevărat că oamenii fac ce le ceri dacă spui „pentru că”?
     Cum explic de ce cer avans?
@@ -1327,8 +1369,141 @@ export const askedAbout = {
     Cere prea multe date comanda de pe site?
     Cum fac să se comande mai ușor de pe telefon?
     Clienții intră în magazinul online, dar nu ajung la plată. Ce îi oprește?`,
+  "emotie-raspandire": `
+    Cum devin viral?
+    De ce devin virale unele clipuri?
+    Ce fel de clipuri trimit oamenii mai departe?
+    Ce emoție face lumea să dea share?
+    Cum fac oamenii să distribuie clipul?
+    Merge mai bine un clip trist sau unul vesel?
+    Se distribuie mai mult un clip care enervează?`,
+  "gol-curiozitate": `
+    Cum fac un hook bun?
+    Cum stârnesc curiozitatea în primele secunde din clip?
+    Cu ce încep clipul ca să rămână lumea?
+    Încep clipul cu o întrebare fără răspuns?
+    Las ceva nespus la începutul filmului, ca să se uite până la capăt?
+    Cum fac suspans într-un documentar?
+    Cum scriu prima frază dintr-un clip?`,
   reciprocitate: `
     Dau ceva gratis înainte să cumpere clientul?
     Dacă îi fac clientului un cadou, cumpără apoi?
     Ofer un ghid gratuit în schimbul adresei de mail?`,
 };
+
+/* Întrebări din viața de zi cu zi care seamănă cu cele ale unui vânzător: au „card”, „programare”, „titlu” sau „recenzie”, dar
+   omul învață, se plânge, cumpără sau scrie cuiva drag. Una care seamănă mai mult cu ele nu deschide o lege pentru vânzători.
+   Când o întrebare despre viața cuiva primește totuși un sfat de vânzare, scrie-o aici. */
+export const askedInLife = `
+  Mi-am blocat cardul. Ce fac?
+  Am uitat pinul de la card.
+  Nu îmi merge cardul la bancomat.
+  Mi-au luat bani de pe card fără să știu.
+  Cum plătesc cu telefonul la magazin?
+  Copilul a cumpărat jocuri cu cardul meu.
+  Mi-a venit cardul nou acasă.
+  Cum comand o pizza?
+  Ce comand la restaurant?
+  Mi-am comandat o rochie și e prea mare.
+  Am comandat un telefon și a venit altceva.
+  Nu mi-a venit comanda.
+  Unde e coletul meu?
+  Curierul a aruncat coletul peste gard.
+  Îi trimit un pachet surorii mele.
+  S-a pierdut pachetul trimis de mama.
+  Ce îi pun copilului în pachet la școală?
+  Vreau banii înapoi pe bilet.
+  Cât durează până îmi vin banii înapoi?
+  Cum fac o plângere la magazin?
+  Prețul de la raft era altul decât la casă.
+  Vânzătoarea a fost nepoliticoasă cu mine.
+  Mi-e rușine să returnez ceva la magazin.
+  Cum scap de un vânzător insistent?
+  Mă bate la cap un agent de asigurări.
+  Mă simt obligată să cumpăr când mă ajută cineva în magazin.
+  Clientul din fața mea la coadă a țipat la casieră.
+  Sunt client la banca asta de zece ani.
+  Nu mai vreau să primesc reclame.
+  M-am săturat de reclame la televizor.
+  Cum blochez reclamele de pe YouTube?
+  De ce văd reclame la ce am vorbit?
+  Reclama aia mă face să plâng.
+  Am văzut o reclamă la un telefon. Să-l iau?
+  Îmi plac reclamele amuzante.
+  Copilul vrea tot ce vede în reclame.
+  Ce telefon să-mi cumpăr?
+  Ce marcă de mașină e mai bună?
+  Îmi iau mașină nouă sau o repar pe asta?
+  Am luat o bluză la reducere și nu-mi vine.
+  Ce mărime port la pantofi?
+  Soțul meu cumpără numai prostii.
+  Trebuie să vând casa părintească și îmi pare rău.
+  Îmi vând mașina ca să plătesc datoriile.
+  Proprietarul mi-a mărit chiria. Ce fac?
+  Prețul chiriei e prea mare pentru mine.
+  Mi-a cerut 300 de lei împrumut.
+  Am 200 de lei până la salariu.
+  Câți bani dau la nuntă, 500 sau 700?
+  Cât pun în plic la botez?
+  Cât bacșiș las?
+  Cum îi cer șefului o mărire?
+  Îi spun șefului prin mesaj sau personal?
+  Îmi dau demisia prin mail sau față în față?
+  Am primit o ofertă de muncă. O accept?
+  Sunt în perioada de probă la serviciu.
+  Firma unde lucrez se închide.
+  Am o programare la medic.
+  Am o programare la coafor mâine.
+  Am uitat de programarea la dentist.
+  Cum îmi fac programare la pașapoarte?
+  Am rezervat o masă și nu mai pot ajunge.
+  Cum anulez o rezervare la hotel?
+  Site-ul primăriei nu merge.
+  Nu merge site-ul de la bilete.
+  Butonul de la lift nu merge.
+  Cum completez formularul de la primărie?
+  Am primit un mesaj ciudat pe WhatsApp.
+  Cum șterg un mesaj de pe WhatsApp?
+  Mă sună un număr necunoscut.
+  Mă sună mereu cineva cu oferte.
+  Cine m-a sunat de pe numărul ăsta?
+  Mi-au spart mailul.
+  Primesc prea multe mailuri.
+  Cât de lung să fie un mail către profesor?
+  Cum scriu un mail la secretariat?
+  Îmi scrie prescurtat. Îi pasă de mine?
+  Îmi răspunde după ore întregi.
+  I-am scris și n-a răspuns. Îi mai scriu?
+  Mi-a dat like la o poză veche.
+  Mi-a pus inimioară la poză.
+  Am primit comentarii urâte la poza mea.
+  Cum șterg o postare veche?
+  Îmi place un influencer.
+  Copiii mei vor să fie influenceri.
+  Câți urmăritori are vedeta mea?
+  Ce poze pun pe un site de întâlniri?
+  Zâmbesc în poza de buletin?
+  Ce poză pun în rama de la bunici?
+  Ce culoare pun la pereți?
+  Ce variantă de rochie aleg pentru nuntă?
+  Câte persoane chem la botez?
+  Ce titlu pun la referat?
+  Ce titlu dau poeziei mele?
+  Cum scriu o recenzie la o carte pentru școală?
+  Am de făcut o descriere la română.
+  Cum fac descrierea bunicii pentru temă?
+  Ce argumente pun în eseu?
+  Câte cuvinte să aibă eseul?
+  Am de făcut un proiect la școală despre reclame.
+  Am test mâine la mate.
+  Am luat o notă mică la română.
+  Sunt pe locul trei la concurs.
+  Am câștigat la loto.
+  A făcut o glumă proastă și m-a durut.
+  M-a reclamat vecina la poliție.
+  Șeful m-a făcut praf în ședință.
+  Mi-a zis preotul să am răbdare.
+  I-am dat o a doua șansă.
+  Îi zic soacrei „tu” sau „dumneavoastră”?
+  Fratele meu și-a luat o mașină second hand și i s-a stricat.
+`;
