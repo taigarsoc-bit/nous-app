@@ -8,6 +8,7 @@ import { outputs } from "../construieste.mjs";
 import { homeCases } from "./pagina-acasa.mjs";
 import { appCases } from "./pagina-aplicatie.mjs";
 import { adCases } from "./pagina-reclame.mjs";
+import { writeCases } from "./pagina-scris.mjs";
 
 // Playwright poate fi instalat global, nu în proiect; de aceea îl caută ca un modul vechi.
 const { chromium } = createRequire(import.meta.url)("playwright");
@@ -832,6 +833,7 @@ async function main() {
   adCases({ check, open, idle, done, again, failed, analyse, clip });
   const laws = JSON.parse(atlas).length;
   homeCases({ check, open, done, film, laws });
+  writeCases({ check, open, done });
   const closeApp = appCases({ check, open, browser, page: inNous, atlas, laws });
 
   // Trei pagini deodată, ca să nu dureze mult și nici să încarce mașina. Cazurile se pot alege după nume sau pe părți:

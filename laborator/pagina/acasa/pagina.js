@@ -59,7 +59,7 @@ const hHint = () =>
     ? "Întreabă ceva sau pune un text."
     : H.talk?.mesaje.length && hPhone()
       ? "Pune altceva sau întreabă…"
-      : "Pune aici orice: un text, o poză, un link, un clip, o ofertă, o idee. Sau întreabă ceva.";
+      : "Pune aici orice: un text, o poză, un link, un clip, o ofertă, o idee. Întreabă ceva sau cere-mi un text.";
 /* cât ține videoul; bad = browserul nu-l poate deschide */
 const hVideo = (file) =>
   new Promise((done) => {
@@ -152,9 +152,11 @@ function hGo() {
    analiză întreagă. Ctrl și Enter trimit orice. */
 function hKey(e) {
   if (e.key !== "Enter" || e.isComposing || e.shiftKey) return;
+  /* după „fă-l mai tare:” vine textul, pe rândul următor */
   const ask =
     matchMedia("(pointer: fine)").matches &&
     !hIn.video &&
+    !/:\s*$/.test(e.target.value) &&
     hSigns(e.target.value, { pics: hIn.imgs.length, card: true })?.fel === "intrebare";
   if (e.ctrlKey || e.metaKey || ask) {
     e.preventDefault();

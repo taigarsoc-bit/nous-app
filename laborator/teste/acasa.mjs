@@ -4,18 +4,26 @@ import { atlasFromApp, piece, pieces } from "../construieste.mjs";
 
 // Bucățile care pornesc ecranul nu se pot încărca aici; restul intră în ordinea din pagină, deci una nouă vine singură.
 const screen =
-  /^(?:comun\/(?:atlas|pornire|final)|clipuri\/(?:istoric|rezultat|invatare)|filme\/rezultat|reclame\/formular|acasa\/(?!text|card))/;
+  /^(?:comun\/(?:atlas|pornire|final)|clipuri\/(?:istoric|rezultat|invatare)|filme\/rezultat|reclame\/formular|acasa\/(?!text|scris|card))/;
 const quiet = pieces().filter((name) => !screen.test(name));
 const names = [
   "S",
+  "ARSENAL",
   "R_KINDS",
   "R_META",
   "G_META",
   "Y_META",
   "hAnswerPrompt",
+  "hBlindPrompt",
+  "hBrought",
   "hCard",
   "hCardHtml",
   "hCardText",
+  "hChosen",
+  "hDraftPrompt",
+  "hDrafts",
+  "hFinalPrompt",
+  "hFinals",
   "hFmt",
   "hFree",
   "hGuess",
@@ -31,19 +39,32 @@ const names = [
   "hPicked",
   "hPickPrompt",
   "hNameFrom",
+  "hOrder",
+  "hReadWrote",
   "hReal",
   "hRules",
+  "hShuffle",
   "hSigns",
   "hSmallTalk",
   "hSorted",
   "hSortPrompt",
   "hSource",
+  "hSpan",
   "hStrip",
   "hStWord",
   "hThin",
   "hUsed",
+  "hWantLocal",
   "hWhen",
   "hWord",
+  "hWroteAll",
+  "hWroteChosen",
+  "hWroteDone",
+  "hWroteLaws",
+  "hWroteStart",
+  "hWroteText",
+  "hWroteTexts",
+  "hitLaw",
 ];
 export const atlas = await atlasFromApp();
 export const home = new Function(

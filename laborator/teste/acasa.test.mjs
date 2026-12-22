@@ -75,13 +75,33 @@ describe("ce a pus omul se vede din semne sigure, fără Claude", () => {
       "film capitole",
     ],
     ["Omul a plecat dimineața și nu s-a mai întors. ".repeat(170), "film lung"],
+    // Un text cerut, cu tot ce trebuie în mesaj, sau unul de făcut mai tare.
+    ["Scrie-mi o postare pentru un rucsac de oraș, 119 lei.", "intrebare intrebare"],
+    ["scrie-mi o postare pentru cana asta", "intrebare intrebare", { pics: 1 }],
+    ["vreau un afiș pentru cercul de șah", "intrebare intrebare"],
+    ["e moale, fă-l să răspundă: Bună ziua, revin la ofertă.", "intrebare intrebare"],
+    ["Miere de salcâm, 35 de lei. Comandă acum! Fă-o mai tare.", "intrebare intrebare"],
+    [
+      "mesaj pe grupul blocului: sâmbătă la 10 curățăm curtea, aduc eu cafea",
+      "intrebare intrebare",
+    ],
+    ["fă-l mai scurt", "intrebare intrebare"],
+    ["începutul e slab", "intrebare urmare", { card: true }],
+    ["ține vreo zece ani", "intrebare urmare", { scris: true }],
+    ["Rucsac de oraș, 119 lei, livrarea 19 lei. Comandă de pe site.", null, { scris: true }],
+    // Aceleași vorbe, spuse cititorului, fac parte din material.
+    ["Scrie-mi un mesaj și îți trimit prețul. Cană de ceramică, 75 de lei.", null],
+    ["Cană de ceramică, făcută de mână. Pentru comenzi, scrie-mi un mesaj.", null],
+    ["Fă pâinea mai pufoasă cu un singur truc. Pune apă caldă.", null],
+    ["Verifică mesajul ăsta: Bună ziua, revin la ofertă.", null],
+    ["Mesaj pentru clienți: Bună ziua! De luni avem program nou.", null],
+    ["Afiș: rucsacuri la jumătate de preț, sâmbătă.", null],
     // O întrebare despre capul omului nu e materialul pe care îl citează; un clip poate începe cu una.
     ["Ce se întâmplă în capul omului când citește: Reducere 40%, doar azi!", "intrebare intrebare"],
     ["Cum reacționează creierul când vede poza asta?", "intrebare intrebare", { pics: 1 }],
     ["ce simte omul aici?", "intrebare intrebare", { pics: 1 }],
     ["Ce se întâmplă în creierul tău când dormi? Mușchii se relaxează. Apoi vin visele.", null],
     // Ce nu e limpede merge la Claude.
-    ["fă-l mai scurt", null],
     ["Rucsac de oraș, 119 lei. Comandă de pe site.", null],
     ["E bună?\nRucsac de oraș, 119 lei.", null],
     [page, null],
@@ -252,13 +272,14 @@ describe("chatul știe toate legile", () => {
       assert.ok(p.includes(`${id} | ${rule.name} | `), id);
     assert.ok(new Blob([p]).size < 45000, `${new Blob([p]).size}`);
     assert.match(p, /ține în studii/);
-    assert.doesNotMatch(p, /undefined|null\b(?!.*contra)/);
+    assert.doesNotMatch(p, /undefined|NaN|\[object/);
+    assert.doesNotMatch(p.slice(0, p.indexOf("Răspunde DOAR")), /null/);
   });
   it("legile inventate cad, iar la miturile despre creier vine și legea care le corectează", () => {
     const [a, b] = atlas;
     assert.deepEqual(
       home.hPicked({ legi: [a.id, `[lege:${b.id}]`, "inventata", null, a.id] }, atlas, "text"),
-      { legi: [a.id, b.id], reguli: [], material: false, cap: false },
+      { legi: [a.id, b.id], reguli: [], material: false, cap: false, scrie: null },
     );
     assert.deepEqual(
       home.hPicked({ reguli: ["r22", "[regula:g1]", "r999", "constructor", 7] }, atlas, "text")
@@ -321,6 +342,8 @@ describe("chatul știe toate legile", () => {
     assert.match(p, /Fără părți din creier/);
     assert.doesNotMatch(home.hAnswerPrompt({ total: 231 }), /\*\*Ochiul/);
     assert.equal(home.hPicked({ cap: true }, atlas, "text").cap, true);
+    // Cine cere un text primește textul; ce se întâmplă în cap vine sub el.
+    assert.equal(home.hPicked({ cap: true, scrie: "text" }, atlas, "text").cap, false);
   });
   it("regulile de lege și cele învățate se găsesc după vorbele omului", () => {
     assert.equal(home.hRules("cum scriu prețul cu livrare?")[0], "r19");
