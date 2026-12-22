@@ -26,6 +26,19 @@ describe("filtrul pentru agenți", () => {
     assert.match(text, /citit la \d{4}-\d{2}-\d{2}: https:/);
     assert.doesNotMatch(text, /formular/);
   });
+  it("ce așteaptă un „da” de la om îl judecă și agentul, iar ce s-a numărat sigur, nu", () => {
+    const r = filtreaza(
+      "reclama-text",
+      "85% dintre femei au ales rucsacul ăsta. 149 lei, livrare 19 lei.",
+    );
+    assert.ok(ids(r.deIntrebat).includes("r27"));
+    assert.ok(ids(r.intrebari).includes("r27"));
+    /* nu apar „gratuit” și garanția, deci nu întreabă nimeni de ele */
+    for (const id of ["r24", "r37"]) assert.ok(!ids(r.intrebari).includes(id), id);
+    const spus = [];
+    arata(r, (line) => spus.push(line));
+    assert.match(spus.join("\n"), /în atlas: npm run legi -- blestemul-castigatorului/);
+  });
   it("un text cinstit și confirmat nu e oprit de nimic", () => {
     const r = filtreaza("postare", BUNE, { adevarat: "eticheta, oameni, pagina" });
     assert.deepEqual([...ids(r.opresc), ...ids(r.pica), ...ids(r.deIntrebat)], []);

@@ -5,6 +5,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { atlasFromApp, fromPage } from "../construieste.mjs";
+import { CINSTITE, RELE } from "./texte-cinstite.mjs";
 
 const P = fromPage([
   "adBlock",
@@ -51,6 +52,8 @@ const CASES = {
       [ANY, "regulament pentru biblioteca blocului", "Penalizarea e de 1 leu pe zi de întârziere."],
       [ANY, "mesaj pentru donatori", "Donează 2 lei pe zi și hrănești un câine din adăpost."],
       [POST, "", "Cafea în cană mică, tare cât o cafea la ibric. 32 lei, livrare 15 lei."],
+      /* fără o vorbă care s-o micșoreze, suma pe zi e un tarif */
+      [POST, "", "Rochii de seară, le ții trei zile: 20 lei/zi. Le probezi la noi."],
     ],
     pica: [
       [AD, "", "Aplicația de fitness te costă mai puțin de 2 lei pe zi. Descarc-o acum."],
@@ -302,7 +305,7 @@ const CASES = {
       [
         GOOGLE,
         "",
-        "Titluri:\nPat din stejar\nLivrare gratuită\nDescrieri:\nPatul costă 2.400 de lei. Livrare gratuită peste 500 de lei.",
+        "Titluri:\nPat din stejar\nLivrare gratuită\nEconomisești 300 de lei\nDescrieri:\nPatul costă 2.400 de lei. Livrare gratuită peste 500 de lei.",
       ],
     ],
     pica: [
@@ -405,16 +408,58 @@ describe("regulile din legile noi", () => {
         assert.notEqual(atlas.get(law).st, "mort", `${id}: ${law}`);
       }
   });
+  /* și întrebările pentru om sunt un semnal: „confirmă că ai acordul lor”, la un mesaj între vecini, l-ar speria degeaba */
+  const says = (row) =>
+    run(row)
+      .filter((r) => (NEW.includes(r.id) || ["r24", "r31"].includes(r.id)) && !r.ok && !r.na)
+      .map((r) => `${r.id}: ${r.detail}`);
   it("un text cinstit nu pică la nicio regulă nouă, nu doar la a lui", () => {
-    for (const [id, { trec }] of Object.entries(CASES))
-      for (const row of trec)
-        assert.deepEqual(
-          run(row)
-            .filter((r) => (NEW.includes(r.id) || ["r24", "r31"].includes(r.id)) && failed(r))
-            .map((r) => `${r.id}: ${r.detail}`),
-          [],
-          `${id}: ${row[2].slice(0, 80)}`,
-        );
+    for (const { trec } of Object.values(CASES))
+      for (const row of trec) assert.deepEqual(says(row), [], row[2].slice(0, 90));
+  });
+  it(`${CINSTITE.length} de texte cinstite, din tot felul de meserii: niciun semnal`, () => {
+    for (const row of CINSTITE) assert.deepEqual(says(row), [], row[2].slice(0, 90));
+  });
+  it(`${RELE.length} de texte rele, scrise fără să ne uităm la tipare: le prinde regula lor`, () => {
+    for (const [id, ...row] of RELE)
+      assert.ok(failed(rule(id, row)), `${id}: ${row[2].slice(0, 90)}`);
+  });
+  it("nicio regulă nu răspunde de două ori la același material", () => {
+    const rows = [
+      ...CINSTITE,
+      ...RELE.map((x) => x.slice(1)),
+      /* prinse și de checkAd, și de regulile de aici: rămâne primul răspuns */
+      [POST, "", "Dacă nu cumpărați, rămânem fără serviciu și închidem magazinul."],
+      [POST, "", "Ai câștigat un ceas! Plătești doar transportul. Abonament: 14 zile gratuit."],
+    ];
+    for (const row of rows) {
+      const ids = run(row).map((r) => r.id);
+      assert.deepEqual([...new Set(ids)], ids, row[2].slice(0, 90));
+    }
+  });
+});
+
+describe("regulile vechi, îndreptate", () => {
+  it("„scrie-mi” și „sună-mă” sunt o cerere, iar „sună bine” nu", () => {
+    const asks = (text) => rule("r13", [POST, "", text]).ok;
+    for (const text of [
+      "Plimb câini în Drumul Taberei, 25 lei plimbarea. Scrie-mi.",
+      "Covoare din lana, 300 lei. Suna-ma pana la 18.",
+      "Corturi de inchiriat. Suna pentru zilele libere.",
+      /* locul în care întrebi nu e a doua cerere */
+      "Comandă pe site. Ai întrebări? Scrie-mi.",
+    ])
+      assert.ok(asks(text), text);
+    assert.ok(!asks("Boxa mică sună bine și în baie. 89 lei."));
+  });
+  it("un procent cu sursa lângă el nu mai cere dovada", () => {
+    const proof = (text) => rule("r27", [ANY, "discurs", text])?.asks;
+    assert.equal(proof("45% dintre români stau la bloc."), "dovezi");
+    assert.equal(proof("Potrivit INS, 45% dintre români stau la bloc."), undefined);
+  });
+  it("„cel mai scurt timp” nu e o laudă de dovedit", () => {
+    const { claims } = P.checkAd({ kind: ANY, text: "Revenim în cel mai scurt timp." });
+    assert.deepEqual(claims, []);
   });
 });
 
@@ -534,7 +579,7 @@ describe("mesajul cu oferte: cine scrie, cui și cum se oprește", () => {
   it("confirmarea nu apare la un toast", () => {
     const block = (what, raw) => {
       const doc = { kind: ANY, what, raw, price: {}, confirm: {}, platforms: [], analysis: {} };
-      return P.adBlock({ doc, chk: P.checkAd({ ...doc, text: raw }) });
+      return P.adBlock({ doc: { ...doc, pics: 1 }, chk: P.checkAd({ ...doc, text: raw }) });
     };
     assert.match(block(news[1], news[2]), /N-A CONFIRMAT:.*la final apare cine scrie/);
     assert.doesNotMatch(block("toast", "Casă de piatră!"), /la final apare cine scrie/);

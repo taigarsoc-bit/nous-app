@@ -1365,6 +1365,9 @@ const R_ASK = {
 const R_SOFT = {
   încearcă: "incearca(?:ti)?(?! sa )(?: l| o| le)?(?: gratis| gratuit)?",
   "uită-te": "vizioneaza(?:ti)?|uita te (?:la|pe)(?! (?:ce|cum|cat) )",
+  /* așa cheamă cine lucrează singur: „scrie-mi”, „sună-mă până la 18”; „sună bine” nu cheamă pe nimeni */
+  "scrie-mi sau sună-mă":
+    "suna(?:ti)? (?:ma|si|pentru|pana|azi|oricand)|scrie(?:ti)? mi|spune(?:ti)? ne|sa (?:imi|mi|ne) (?:scrie|scrii|scrieti|suna|suni|sunati)",
 };
 /* Vina, rușinea și mila, spuse pe față: „o mamă bună ar lua”, „numai tu n-ai plătit”, „dacă nu cumpărați, rămân fără
    serviciu”. Aici stau doar vorbele despre care nu poate fi îndoială; restul îl judecă Claude. */
@@ -2080,7 +2083,8 @@ function checkAd(o, look) {
   const shame = rFind(flat, R_SHAME),
     prize = rFind(flat, R_PRIZE),
     rich = said.filter(gainSure),
-    earn = rFind(flat, R_EARN);
+    /* un procent cu oamenii sau cu sursa lui alături („potrivit INS”) are deja dovada în text */
+    earn = rFind(flat, R_EARN).filter((x) => !(x.includes("%") && P_COUNTED.test(fold)));
   if (shame.length)
     rule(
       "r31",

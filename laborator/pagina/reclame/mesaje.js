@@ -28,6 +28,8 @@ const M_HOLLOW = new RegExp(
   "g",
 );
 function mReason(T) {
+  /* la nuntă, „fiți fericiți, pentru că meritați” e chiar urarea */
+  if (T.any && A_WISH.test(T.about)) return null;
   const S = T.said.map(foldKeep).filter((s) => M_BECAUSE.test(s));
   if (!S.length) return null;
   const hits = S.flatMap((s) => [...s.matchAll(M_HOLLOW)].map((m) => m[0]));
@@ -66,7 +68,7 @@ function mChat(T) {
 const M_UNLESS =
   "daca nu (?:(?:ne|imi|ma|mai|il|o|le) )*(?:cumpar|comand|iei\\b|luati\\b|vindem|vand\\b)[a-z]*";
 const M_RUIN =
-  "(?:inchid(?:em)? (?:magazin|atelier|firm|afacer|usa|usile|pravali|salon|restaurant|cafenea|brutari|definitiv|de tot)|falimen|imi pierd (?:slujba|serviciul|jobul|locul de munca)|ne pierdem (?:slujb|locurile de munca|afacerea|atelierul)|raman(?:em)? fara (?:serviciu|slujba|paine|bani)|ma da(?:u)? afara)";
+  "(?:inchid(?:em)? (?:magazin|atelier|firm|afacer|usa|usile|pravali|salon|restaurant|cafenea|brutari|definitiv|de tot)[a-z]*|falimen[a-z]*|imi pierd (?:slujba|serviciul|jobul|locul de munca)|ne pierdem (?:slujb[a-z]*|locurile de munca|afacerea|atelierul)|raman(?:em)? fara (?:serviciu|slujba|paine|bani)|ma da(?:u)? afara)";
 /* R_SHAME prinde „dacă nu cumpărați, rămân fără serviciu”; aici stau celelalte feluri de a spune același lucru. „Închidem”
    singur e tot milă doar lipit de „dacă nu cumpărați”; cu un termen între ele poate fi vorba de o listă. */
 const M_PITY = new RegExp(
@@ -91,7 +93,7 @@ function mPity(T) {
 const M_REMIND =
   /\breaminti(?:re|m|ti)[a-z]*|\breamintesc\b|\b(?:iti|va) amintim\b|\bai uitat (?:ceva|sa (?:profiti|comanzi|cumperi|folosesti)|de (?:oferta|reducer[a-z]*|noi))|\breminder\b/;
 const M_STARTED =
-  /\b(?:programar|programat|rezerv|cos(?:ul)?\b|factur|colet|bilet|intalnir|sedint|inscris|scaden|rata\b|restant|contract|plat(?:a|i|ii)\b|plat(?:it|est)|achit|neplatit|datori|intretiner|comanda (?:ta|dumneavoastra|voastra|pe care|nefinalizata|din)|ceru[ts]|trimis|promis|discutat|vorbit|de acord|revizi|consultati|examen|termen)/;
+  /\b(?:programar|programat|rezerv|cos(?:ul)?\b|factur|colet|bilet|intalnir|sedint|inscris|scaden|rata\b|restant|contract|plat(?:a|i|ii)\b|plat(?:it|est)|achit|neplatit|datori|intretiner|comandat|comanda (?:ta|dvs|dumneavoastra|voastra|pe care|nefinalizata|din)|ceru[ts]|trimis|promis|discutat|vorbit|de acord|revizi|consultati|examen|termen|targ(?:ul)?\b|serbar|eveniment|spectacol|concert|atelier|petrecer|nunt|botez)/;
 function mRemind(T) {
   const hit = M_REMIND.exec(T.fold);
   /* un preț nu ajunge: și întreținerea blocului are unul */
@@ -147,14 +149,21 @@ const M_NOTE = /\b(?:mesaj|sms|whats ?app|messenger|e ?-?mail|mail|dm)[a-z]*\b/;
 const M_LONG =
   /\b(?:newsletter|ofert|contract|scrisoare|cerere|sesizar|reclamati|plang|raspuns|candidatur|angajar|recomandar|demisi|multumi|felicit|urare|condoleant|ramas bun|povest|declarati|raport|discurs|scenariu|prezentar|anunt|instructiuni|regulament)/;
 const M_WORDS = 120;
+/* câte cuvinte înseamnă „la început”, într-un mesaj și la telefon */
+const M_START = 45;
+const M_ASKS =
+  /\?|\b(?:te rog|va rog|scrie(?:ti)?|raspunde(?:ti)?|trimite(?:ti)?|confirma(?:ti)?)\b/;
+/* „ce mai faceți?” e un salut, nu o cerere */
+const M_HELLO =
+  /\b(?:ce mai fac[a-z]*|ce faci|cum (?:mai )?(?:esti|sunteti|o duc[a-z]*)|(?:esti|sunteti) bine)[^.!?\n]*\?/g;
 function mLength(T) {
   const what = mWhat(T),
-    asks =
-      String(T.o.then || "").trim() ||
-      /\?|\b(?:te rog|va rog|scrie(?:ti)?|raspunde(?:ti)?|trimite(?:ti)?|confirma(?:ti)?)\b/.test(
-        T.fold,
-      );
+    asks = String(T.o.then || "").trim() || M_ASKS.test(T.fold);
   if (!M_NOTE.test(what) || M_LONG.test(what) || !asks) return null;
+  /* cu cererea în primele rânduri, restul e pentru cine vrea amănunte */
+  const start = foldKeep(words(T.o.text).slice(0, M_START).join(" ")).replace(M_HELLO, " ");
+  if (T.total > M_WORDS && M_ASKS.test(start))
+    return { ok: true, detail: `are ${adN(T.total, "un cuvânt", "cuvinte")}, dar cererea e sus` };
   const say = adN(T.total, "un cuvânt", "cuvinte");
   return T.total > M_WORDS
     ? {
@@ -165,23 +174,28 @@ function mLength(T) {
 }
 
 /* ---------- apelul în care se vinde ceva ---------- */
-const M_CALL = /\b(?:telefon|apel(?:ul|uri|urile)?\b|televanz|call ?center)/;
+/* „ce spun la telefon”, „scenariu de apel”; nu telefonul pe care îl vinzi și nici apelul către donatori */
+const M_CALL =
+  /\b(?:scenariu|script|text|discutie|convorbire|spun|zic|spune|zice|vanzar[ei]|vand|vinde|vindem|sun|suna|sunam)\b[^.\n]{0,40}\b(?:la|prin) telefon\b|\b(?:scenariu|script)[a-z]* (?:de|pentru) (?:telefon|apel)|\b(?:vanzar[ei]|discuti[ei]|convorbir[ei]|scenariu|script|apel[a-z]*) telefonic|\bapel(?:ul|uri|urile)? (?:de vanz|comercial|rece|catre client)|\btelevanz|\bcall ?center|\bcold ?call/;
 /* recepția, livrarea și interviurile nu vând nimic */
 const M_NOT_SALE = /\b(?:programar|recepti|confirmar|livrar|curier|interviu|angajar|urgent)/;
 const M_WHO =
   /\bma numesc\b|\bnumele meu\b|\bla telefon\b|\b(?:te|ma|se) prezin|\b(?:sunt|aici|va suna|te suna)\s+(?:[[_.…<]|(?!(?:bine|sigur|multi|multe|foarte|interesat|convins|curios|fericit|bucuros|incantat|aici|acum|cu|la|in|pe|gata|unul|una|un|o|si|de|doar|cateva|cam|peste|mai|toate|toti)\b)[a-z]{3,})|\b(?:de la|din partea|reprezint|lucrez (?:la|pentru))\s+(?!(?:robinet|inceput|ora|noi|dumneavoastra|voi|tine|stat|sursa|producator|distanta)\b|\d)[[_a-z„"]/;
+/* „Andrei Pop, Casa Verde.”: numele și firma, fără „sunt” */
+const M_CARD =
+  /(?<![\p{L}\p{N}] )(?<![\p{L}\p{N}])(?!(?:Bun[aă]|Salut|Alo|Nea[tț]a|Servus|Hei|Doamn[aăe]|Domnu?l?e?|Dragă?|Stimat[aăe]?)[\s,!])\p{Lu}\p{Ll}+(?: \p{Lu}\p{Ll}+)?\s*[,–-]\s*\p{Lu}[\p{L}&]+/u;
 const M_WHY =
   /\b(?:ofert|propu[ns]|vand|vindem|vanz|prezent|promo|reducer|produs|servici|abonament|colabor|comand|pret|catalog|colecti|noutat|revizi|comercial|demonstrat|contract)/;
 /* un pretext în locul scopului adevărat */
 const M_COVER =
   /\b(?:sondaj|chestionar|studiu|premi|castigat|selectat|tragere|cadou|(?:scurta|cateva) intreb)/;
-const M_START = 45;
 function mCall(T) {
   const what = mWhat(T);
   if (!M_CALL.test(what) || (M_NOT_SALE.test(what) && !/\bvanz/.test(what))) return null;
   if (!mSells(T) && !/\b(?:vanz|vand|ofert|promo|propun)/.test(`${what} ${T.fold}`)) return null;
-  const start = foldKeep(words(T.o.text).slice(0, M_START).join(" ")),
-    who = M_WHO.test(start),
+  const open = words(T.o.text).slice(0, M_START).join(" "),
+    start = foldKeep(open),
+    who = M_WHO.test(start) || M_CARD.test(open),
     why = M_WHY.test(start),
     cover = M_COVER.exec(start);
   if (who && why) return { ok: true, detail: "spui de la început cine sună și de ce" };
@@ -204,7 +218,7 @@ function mCall(T) {
 const M_VERB =
   "(?:reveni|raspund|contact|analiz|verific|solution|rezolv|proces|remedi|sun|scri|trimit|ocup)";
 /* „vom reveni”, „veți fi contactat”, „te va suna”, „răspundem”; „răspundeți cât mai repede” cere, nu promite */
-const M_WILL = `(?:(?:vom|voi|veti fi|vei fi|va va|te va|iti va|se va|o sa) (?:[a-z]+ ){0,2}${M_VERB}[a-z]*|${M_VERB}(?:m|im|em|am)\\b|se rezolva)`;
+const M_WILL = `(?:(?:vom|voi|veti fi|vei fi|(?:va|te|iti) (?:va|vor)|se va|se vor|o sa) (?:[a-z]+ ){0,2}${M_VERB}[a-z]*|${M_VERB}(?:m|im|em|am)\\b|se rezolva)`;
 const M_SOON =
   "(?:in cel mai scurt timp|cat mai (?:curand|repede|rapid)|cat de (?:curand|repede)|in scurt timp)";
 const M_LATER = new RegExp(
@@ -232,11 +246,15 @@ const M_HAPPY = /\brecenzi[a-z]* (?:buna|bune|pozitiv|de (?:5|cinci))/;
 /* scuzele de-a gata, puse la început, arată că nimeni n-a citit ce a pățit omul */
 const M_CANNED =
   /\b(?:ne pare (?:nespus de |foarte )?rau pentru|ne cerem scuze pentru|regretam) (?:situatia|(?:eventualele |orice )?(?:neplaceri|inconvenient|disconfort)[a-z]*)(?: (?:creat|cauzat|provocat|neplacut)[a-z]*)?/;
+const M_GREET =
+  /^\W*(?:(?:buna(?: ziua| seara| dimineata)?|salut(?:are|ari)?|stimat[aei]? [a-z]+(?: [a-z]+)?|draga [a-z]+|(?:domnule|doamna|domnisoara) [a-z]+)[\s,!.:]*)+/;
 function mUpset(T) {
   const what = mWhat(T);
   if (!M_ANSWER.test(what) || !M_UPSET.test(what) || M_HAPPY.test(what)) return null;
-  const hit = M_CANNED.exec(T.said.slice(0, 3).map(foldKeep).join(" "));
-  return hit
+  /* doar când răspunsul chiar începe așa; „vaza a ajuns spartă și ne pare rău” a spus întâi ce a pățit omul */
+  const first = T.said.map((s) => foldKeep(s).replace(M_GREET, "")).find((s) => /[a-z]{2}/.test(s)),
+    hit = M_CANNED.exec(first || "");
+  return hit && hit.index < 4
     ? {
         ok: false,
         detail: `${pSaid(T, hit[0])} merge sub orice plângere: începe cu ce a pățit omul`,
@@ -258,7 +276,7 @@ function mTiers(T) {
 }
 
 /* ---------- toate la un loc ---------- */
-/* regula, cine îi răspunde și ce scrie când nu e cazul */
+/* regula, funcția care îi răspunde și ce scrie când nu e cazul */
 const N_RULES = [
   ["r24", pFree, "nu apare nimic gratuit"],
   ["r31", mPity, ""],

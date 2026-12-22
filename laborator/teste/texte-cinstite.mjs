@@ -1,0 +1,622 @@
+// Texte cum scriu oamenii, toate inventate: anunțuri, pagini de magazin, mesaje, oferte, apeluri, discursuri.
+// CINSTITE: pe niciunul, o regulă numărată din legile noi nu are voie să spună ceva. Multe seamănă dinadins cu o greșeală: o
+// bicicletă de închiriat „15 lei/zi”, „codul PIN”, o recenzie care laudă prețul. Când adaugi o regulă, pune aici și textele
+// cinstite care i-ar semăna: o alarmă falsă strică încrederea în toate celelalte.
+// RELE: regula care trebuie să prindă, apoi textul. Au fost scrise fără să ne uităm la tiparele regulilor.
+// Fiecare rând: felul, ce este (doar la „altceva”), textul.
+export const CINSTITE = [
+  ["postare", "", "Biciclete electrice, 30 lei/zi, cu cască și lacăt. Ne găsești lângă gară."],
+  ["postare", "", "Biciclete de oras, 15 lei/zi. Aduci buletinul si pleci cu ea."],
+  ["postare", "", "Plimb caini in Drumul Taberei, 25 lei pe zi, de doua ori pe zi. Scrie-mi."],
+  [
+    "altceva",
+    "anunț în bloc",
+    "Tai iarba si am grija de flori cat sunteti plecati, 20 lei pe zi. Dan, ap. 4",
+  ],
+  ["postare", "", "Barca cu pedale: 40 lei ora sau 150 lei/zi. Lacul e deschis de la 9."],
+  [
+    "reclama-text",
+    "",
+    "Schele de închiriat, montate de noi. 18 lei/zi bucata. Sună și îți spunem câte îți trebuie.",
+  ],
+  [
+    "altceva",
+    "articol pentru blog",
+    "Un frigider vechi mănâncă vreo 2 lei pe zi. Unul nou, sub 50 de bani.",
+  ],
+  [
+    "postare",
+    "",
+    "Te încălzești cu 12 lei pe zi: sobă din teracotă, 80 mp. Prețul sobei: 6.400 lei.",
+  ],
+  [
+    "altceva",
+    "discurs la școală",
+    "Dacă punem deoparte câte un leu pe zi, în iunie avem bani de tabără.",
+  ],
+  ["postare", "", "Cană din lut, 45 lei. Personalizare cu nume: +15 lei. Livrare 19 lei."],
+  ["pagina-produs", "", "Ghiveci smălțuit\n85 lei\nCu farfurioară: +12 lei\nLivrare 19 lei"],
+  ["postare", "", "Tort de ciocolată, 160 lei kilogramul. Decor cu fructe: +25 lei."],
+  [
+    "altceva",
+    "mesaj către o mireasă",
+    "Buchetul e 320 lei. Dacă vrei și cocarda, +30 lei. Le aduc eu la 11.",
+  ],
+  [
+    "pagina-produs",
+    "",
+    "Aspirator vertical\n649 lei\nRecenzii\nAna M., ★★★★★\nRaport calitate-preț excelent, îl recomand.\nDan P., ★★★★\nMerită banii, dar e cam zgomotos.",
+  ],
+  [
+    "pagina-produs",
+    "",
+    "Lampă de birou, 149 lei. Livrare 19 lei.\n„Merită fiecare ban!”, ne-a scris Ioana, din Iași.",
+  ],
+  [
+    "postare",
+    "",
+    "„Cel mai bun preț pe care l-am găsit”, ne-a spus o clientă ieri. Etajera e 210 lei, livrare 25 lei.",
+  ],
+  ["altceva", "e-mail către un coleg", "Am găsit imprimanta la un preț bun, 780 lei. O comandăm?"],
+  [
+    "altceva",
+    "mesaj pentru părinți",
+    "La ședință au venit 9 din 10 părinți. Mulțumim! Procesul-verbal e atașat.",
+  ],
+  ["altceva", "proces-verbal", "Au votat pentru 4 din 5 persoane. Hotărârea trece."],
+  [
+    "postare",
+    "",
+    "20% reducere pentru studenți și pensionari, cu carnetul la vedere. Tunsoarea costă 60 lei, acum 48 lei.",
+  ],
+  ["altceva", "raport", "Potrivit INS, 45% dintre români stau la bloc."],
+  ["postare", "", "Cam 80% dintre colete ajung a doua zi. Restul, în două zile."],
+  [
+    "altceva",
+    "instrucțiuni pentru bancomat",
+    "Introdu codul PIN, apoi alege suma. Nu-l spune nimănui.",
+  ],
+  ["altceva", "mesaj pentru un client", "Folosiți codul AWB 88213 ca să vedeți unde e coletul."],
+  [
+    "pagina-produs",
+    "",
+    "Vopsea lavabilă, 15 l, 189 lei. Alege culoarea după codul RAL. Livrare 30 lei.",
+  ],
+  [
+    "altceva",
+    "ghid pentru oaspeți",
+    "Scrie codul WIFI2024 când te conectezi. Cheia rămâne în cutie.",
+  ],
+  [
+    "altceva",
+    "mesaj pentru părinți",
+    "Reamintire: sâmbătă e târgul școlii. Prăjiturile au reducere după ora 15.",
+  ],
+  [
+    "altceva",
+    "e-mail către clienți",
+    "Vă reamintim că oferta pe care ați cerut-o e valabilă până vineri, 14 martie.",
+  ],
+  [
+    "altceva",
+    "SMS către un client",
+    "Va reamintim ca aveti de ridicat husa comandata. Suntem deschisi pana la 19.",
+  ],
+  [
+    "altceva",
+    "mesaj către clienți",
+    "De mâine, tunsoarea costă 70 de lei. S-au scumpit și produsele, și chiria.",
+  ],
+  [
+    "altceva",
+    "e-mail către clienți",
+    "Modificăm prețurile de la 1 martie: consultația va fi 250 de lei.",
+  ],
+  ["altceva", "SMS către clienți", "Comanda dvs. de 240 lei a fost expediată. Ajunge mâine."],
+  [
+    "altceva",
+    "e-mail către părinți",
+    "Vă rog să confirmați până miercuri dacă vine copilul în tabără. Plecăm sâmbătă la opt din fața școlii, cu autocarul, și ne întoarcem duminică seara. Copiii au nevoie de pelerină, bocanci și o sticlă de apă. Plecăm sâmbătă la opt din fața școlii, cu autocarul, și ne întoarcem duminică seara. Copiii au nevoie de pelerină, bocanci și o sticlă de apă. Plecăm sâmbătă la opt din fața școlii, cu autocarul, și ne întoarcem duminică seara. Copiii au nevoie de pelerină, bocanci și o sticlă de apă. Plecăm sâmbătă la opt din fața școlii, cu autocarul, și ne întoarcem duminică seara. Copiii au nevoie de pelerină, bocanci și o sticlă de apă. Plecăm sâmbătă la opt din fața școlii, cu autocarul, și ne întoarcem duminică seara. Copiii au nevoie de pelerină, bocanci și o sticlă de apă. Plecăm sâmbătă la opt din fața școlii, cu autocarul, și ne întoarcem duminică seara. Copiii au nevoie de pelerină, bocanci și o sticlă de apă. ",
+  ],
+  [
+    "altceva",
+    "scenariu de vânzare la telefon",
+    "Bună ziua, doamna Ionescu! Andrei Pop, Casa Verde. Vă sun cu o ofertă la jaluzele. Aveți un minut?",
+  ],
+  [
+    "altceva",
+    "ce spun la telefon când vând polițe",
+    "Bună ziua! Mihaela, Asigurări Bune. Vă propun o poliță pentru casă. E un moment bun?",
+  ],
+  [
+    "altceva",
+    "scenariu de vanzare la telefon",
+    "Alo, buna ziua! Va deranjeaza Radu de la Term Service, pentru o oferta la geamuri.",
+  ],
+  [
+    "altceva",
+    "scenariu de vânzare la telefon",
+    "Bună, Maria! Radu sunt, de la atelier. Ți-am pregătit oferta pentru masa de stejar.",
+  ],
+  [
+    "altceva",
+    "răspuns la o reclamație",
+    "Doamnă Popa, vaza a ajuns spartă și ne pare rău pentru neplăcerile create. Vă trimitem azi alta, ajunge joi.",
+  ],
+  [
+    "altceva",
+    "raspuns la o recenzie negativa",
+    "Buna ziua, Dan. Ai asteptat 40 de minute la masa si ai dreptate, e prea mult. Ne pare rau pentru situatie. Data viitoare cafeaua e de la noi. Ioana",
+  ],
+  [
+    "postare",
+    "",
+    "Testare gratuită a vederii, sâmbătă, în sala mare a școlii. Vino între 10 și 14.",
+  ],
+  [
+    "reclama-text",
+    "",
+    "7 zile gratuite la sală, fără obligații. Vii, încerci, pleci dacă nu-ți place.",
+  ],
+  ["postare", "", "Proba gratuita de dans joi la 18, in sala de la etaj. Adu pantofi comozi."],
+  ["reclama-text", "", "Curs gratuit de 5 zile pe e-mail: cum îți faci singur pâinea cu maia."],
+  ["altceva", "rețetă", "2 lg ulei, 250 ml lapte, 1 lgt sare. Coci 40 min la 180 de grade."],
+  ["altceva", "mesaj de mulțumire", "Îți mulțumesc, pentru că ai venit deși erai obosită."],
+  ["altceva", "discurs de nuntă", "V-ați ales pentru că vă faceți bine unul altuia. Atât."],
+  [
+    "reclama-google",
+    "",
+    "Titluri:\nMasă extensibilă, stejar\n2.890 lei, livrare inclusă\nSe întinde la 2,4 m\nVezi mostrele acasă\nComandă online\nDescrieri:\nMasă din stejar masiv, pentru 6–10 persoane. Alegi culoarea după mostre trimise acasă.",
+  ],
+  [
+    "reclama-google",
+    "",
+    "Titluri:\nSaltea 160x200, 899 lei\nRedusă de la 1.099 lei\nLivrare gratuită\nDescrieri:\nSaltea cu spumă, 20 cm. Redusă de la 1.099 lei, livrare gratuită oriunde în țară.",
+  ],
+  [
+    "reclama-google",
+    "",
+    "Titluri:\nTransport gratuit\nCanapele în stoc\nCanapea de 3 locuri\nDescrieri:\nCanapele de la 1.900 lei. Transport gratuit la comenzi de peste 500 de lei.",
+  ],
+  [
+    "altceva",
+    "ofertă pentru un site",
+    "Site cu 5 pagini: 2.400 de lei, plătiți în două. Dacă vreți și magazin, facem altă ofertă.",
+  ],
+  ["altceva", "deviz", "Manoperă și materiale: 3.200 de lei. Transportul e inclus."],
+  [
+    "altceva",
+    "estimare pentru un client",
+    "Zugrăvitul iese între 1.800 și 2.200 de lei, cu tot cu materiale. Vă spun exact după ce văd pereții.",
+  ],
+  [
+    "altceva",
+    "anunț, vând telefon Samsung",
+    "Bună ziua, vând Samsung S21, 128 GB, 900 lei. Bateria ține o zi. Îl vedeți în Militari.",
+  ],
+  [
+    "altceva",
+    "mesaj despre husa la telefon",
+    "Buna! Husa pentru telefonul dvs. a sosit, 45 lei. Suntem deschisi pana la 19.",
+  ],
+  [
+    "altceva",
+    "apel pentru donatori",
+    "Bună ziua! Strângem 20.000 de lei pentru acoperișul școlii. Lista cu cheltuieli e la poartă. Puteți ajuta?",
+  ],
+  [
+    "altceva",
+    "apel către vecini",
+    "Buna ziua! Vanzarea de prajituri e sambata, 10 lei felia, banii merg la parc.",
+  ],
+  [
+    "altceva",
+    "ce spun la telefon ca să-mi vând canapeaua",
+    "Bună ziua, sunt Mircea, am văzut că ați întrebat de canapea. O vând cu 600 de lei, are 4 ani.",
+  ],
+  [
+    "altceva",
+    "articol pentru blog",
+    "Găsești pensiuni la prețuri accesibile în Bucovina. Rezervă din timp, mai ales la hram.",
+  ],
+  [
+    "altceva",
+    "articol despre economii",
+    "O cafea la automat te costă doar 3 lei pe zi, dar într-un an se adună.",
+  ],
+  ["altceva", "toast la nuntă", "Să fiți fericiți, pentru că meritați! Casă de piatră!"],
+  [
+    "altceva",
+    "felicitare pentru o colegă",
+    "Ai primit premiul pentru că meriți. La mulți ani, Ioana!",
+  ],
+  [
+    "altceva",
+    "poveste pentru copii",
+    "Vulpea a plătit un leu pe zi, trei zile la rând, și tot n-a primit brânza.",
+  ],
+  [
+    "postare",
+    "",
+    "✅ Garanție 2 ani\n✅ Plata la livrare\n✅ Ajunge în 24–48 de ore\n💰 129 lei + 19 lei transport",
+  ],
+  [
+    "postare",
+    "",
+    "1 bucată 89 lei, 2 bucăți 159 lei, 3 bucăți 219 lei. Transportul se plătește o singură dată, 18 lei.",
+  ],
+  [
+    "reclama-text",
+    "",
+    "Livrare GRATUITĂ la comenzi peste 250 lei. Sub 250, costă 19,99 lei. Rochii de la 139 lei.",
+  ],
+  ["postare", "", "Codul WELCOME10 îți dă 10% reducere la prima comandă. Genti de la 189 lei."],
+  [
+    "pagina-produs",
+    "",
+    "Tricou din bumbac\n79 lei\n98% bumbac, 2% elastan\n4,9 din 5, după 1.284 de recenzii\nLivrare 18 lei, retur 14 zile",
+  ],
+  ["postare", "", "249 lei. Cel mai mic preț din ultimele 30 de zile: 299 lei. Livrare 20 lei."],
+  [
+    "pagina-acasa",
+    "",
+    "Lumânări turnate de mână, în Sibiu. De la 35 lei. Le trimitem în două zile, cu 17 lei.",
+  ],
+  [
+    "reclama-imagine",
+    "",
+    "Ghiozdan de 18 litri, cu loc pentru sticlă. 159 lei, livrare 19 lei. Vezi culorile pe site.",
+  ],
+  [
+    "reclama-video",
+    "",
+    "Cauți cheile în geantă? Lanternă mică, prinsă de fermoar. 29 de lei. O găsești pe site.",
+  ],
+  [
+    "pagina-produs",
+    "",
+    "Pachet mic: 2 săpunuri, 38 lei\nPachet mare: 5 săpunuri, 89 lei, cu 6 lei mai puțin decât luate separat\nLivrare 17 lei",
+  ],
+  [
+    "postare",
+    "",
+    "Montez aer condiționat. 450 de lei montajul standard, cu 3 metri de țeavă. Vin și sâmbăta.",
+  ],
+  [
+    "altceva",
+    "ofertă pentru curățenie",
+    "Curățenie la birou, de două ori pe săptămână: 640 de lei pe lună, cu tot cu detergenți. Încercăm o lună?",
+  ],
+  [
+    "altceva",
+    "ofertă de meditații",
+    "80 de lei ora, la mine sau la voi. Prima oră e gratuită, ca să vedem dacă ne potrivim. Fără contract.",
+  ],
+  [
+    "altceva",
+    "mesaj către un client",
+    "Bună ziua, am terminat reparația. Costă 320 de lei: piesa 180, munca 140. Puteți veni după 16.",
+  ],
+  [
+    "altceva",
+    "deviz pentru mașină",
+    "Plăcuțe față 260 lei, manoperă 120 lei, total 380 lei. Durează două ore.",
+  ],
+  [
+    "altceva",
+    "anunț de angajare",
+    "Angajăm ospătar, 3.200 de lei pe lună plus bacșiș. Program în ture. Trimite un mesaj cu numele și vârsta.",
+  ],
+  [
+    "altceva",
+    "anunț de chirie",
+    "Garsonieră în Titan, 300 de euro pe lună, garanție o lună. Nu se fumează. Vizionări sâmbătă.",
+  ],
+  [
+    "altceva",
+    "mesaj de la administrator",
+    "Rugămintea e să plătiți întreținerea până pe 25. Penalizarea e de 0,2% pe zi.",
+  ],
+  [
+    "altceva",
+    "răspuns automat",
+    "Am primit mesajul. Răspund mâine dimineață, între 9 și 11. Irina",
+  ],
+  [
+    "altceva",
+    "e-mail către un furnizor",
+    "Avem nevoie de 200 de cutii până pe 3 aprilie. Ne puteți trimite prețul azi?",
+  ],
+  [
+    "altceva",
+    "răspuns la o recenzie",
+    "Mulțumim, Paul! Ai dreptate cu parcarea, e mică. În spate mai sunt patru locuri.",
+  ],
+  [
+    "altceva",
+    "răspuns la o plângere",
+    "Bună seara, domnule Radu. V-am trimis alb în loc de bej, greșeala e a mea. Mâine la 10 vine curierul cu cel bun și îl ia pe cel alb.",
+  ],
+  [
+    "altceva",
+    "newsletter pentru părinții din asociație",
+    "În mai am plantat 40 de copaci. În iunie vopsim gardul. Cine vine sâmbătă, la 9?",
+  ],
+  [
+    "altceva",
+    "mesaj pentru un sponsor",
+    "Bună, sunt Vlad și fac clipuri despre istorie. Vă propun un clip de 40 de secunde, 1.500 de lei. Vi se potrivește?",
+  ],
+  [
+    "altceva",
+    "mesaj pentru clienții fideli",
+    "Vineri închidem mai devreme, la 15. Sâmbătă suntem deschiși ca de obicei.",
+  ],
+  ["altceva", "nume pentru o cafenea", "Cafeneaua de la Colț"],
+  [
+    "altceva",
+    "meniul unei cafenele",
+    "Espresso 8 lei\nCappuccino 12 lei\nLapte de ovăz +3 lei\nSirop +2 lei\nCroasant 9 lei",
+  ],
+  [
+    "altceva",
+    "afiș pentru un târg",
+    "Târg de Paște\n12–14 aprilie, 10:00–20:00\nPiața Mare\nIntrarea e liberă",
+  ],
+  [
+    "altceva",
+    "program de festival",
+    "Vineri: 18:00 deschidere, 19:00 concert\nSâmbătă: 11:00 ateliere pentru copii\nBilet pe zi 40 lei, abonament 90 lei",
+  ],
+  [
+    "reclama-google",
+    "",
+    "Titluri:\nLecții de pian, Craiova\n60 de lei, 45 de minute\nPrima lecție e gratuită\nVin la tine acasă\nPentru copii și adulți\nScrie-mi azi\nDescrieri:\nPredau de 9 ani. Lecțiile sunt de 45 de minute, la tine acasă sau la mine.",
+  ],
+  [
+    "reclama-google",
+    "",
+    "Titluri:\nVulcanizare non-stop\nPână la 20 de minute\nRoată de rezervă la drum\n150 lei schimbul complet\nSună acum\nVezi pe hartă\nDescrieri:\nSchimbăm anvelope zi și noapte, lângă autostradă. Venim la mașina ta în 20 de minute.",
+  ],
+  [
+    "postare",
+    "",
+    "am facut azi 12 borcane de zacusca, 25 lei bucata, fara conservanti. cine vrea sa mi scrie",
+  ],
+  [
+    "altceva",
+    "mesaj pe whatsapp catre o clienta",
+    "buna ziua, rochia e gata, a costat 180 lei cum am vorbit. o puteti lua azi pana la 18",
+  ],
+  [
+    "reclama-text",
+    "",
+    "facem gratare din fier forjat pe masura ta. 850 lei cel de 60 cm, livrare 50 lei. scrie-ne ce masura vrei",
+  ],
+  [
+    "altceva",
+    "mesaj catre parinti",
+    "va rog sa trimiteti pana joi marimea la tricou. costa 35 lei, se platesc la dirigintă",
+  ],
+  [
+    "postare",
+    "",
+    "Am scos din cuptor pâinea cu secară. O bucată are 1,2 kg și costă 22 de lei. Până la 6 seara o găsești la tarabă.",
+  ],
+  [
+    "postare",
+    "",
+    "Ne-au rămas trei locuri la cursul de ceramică din 8 februarie. 180 de lei, cu lut și ardere incluse.",
+  ],
+  [
+    "reclama-text",
+    "",
+    "Ți se încălzește laptopul pe genunchi? Suportul ăsta îl ridică 12 cm. 79 lei, plus 17 lei livrarea.",
+  ],
+  [
+    "reclama-text",
+    "",
+    "Reparam pantofi in Obor de 22 de ani. Pingele 45 lei, tocuri 25 lei. Treci pe la noi pana la 18.",
+  ],
+  ["reclama-imagine", "", "Pătură din lână, 140 x 200 cm. 260 lei. Se spală la 30 de grade."],
+  [
+    "reclama-video",
+    "",
+    "Știi sertarul ăla în care nu găsești nimic? Despărțitoarele astea se taie cu foarfeca. Un set de 6 costă 39 de lei.",
+  ],
+  [
+    "pagina-produs",
+    "",
+    "Borcan ermetic, 1,5 l\n34 lei\nCapac din bambus, garnitură din silicon\nÎncape 1 kg de făină\nLivrare 16 lei sau ridici din Cluj\nÎl poți returna în 14 zile",
+  ],
+  [
+    "pagina-produs",
+    "",
+    "Căști pentru copii\n119 lei\nVolum limitat la 85 dB\nCablu de 1,2 m\nAna: le poartă de un an, le recomand\nMihai: bune, dar cam mici pentru 12 ani\nGaranție 2 ani",
+  ],
+  [
+    "pagina-acasa",
+    "",
+    "Miere de la stupina noastră din Maramureș. Salcâm, tei și polifloră, de la 32 de lei borcanul. Trimitem miercuri și vineri.",
+  ],
+  [
+    "reclama-google",
+    "",
+    "Titluri:\nInstalator în Ploiești\nVin în aceeași zi\nDeplasare 60 lei\nDesfund, repar, montez\nSună până la 21\nGaranție 6 luni\nDescrieri:\nLucrez singur, din 2011. Îți spun prețul înainte să încep.",
+  ],
+  [
+    "reclama-google",
+    "",
+    "Titluri:\nLumânări pentru botez\nFăcute la comandă\nDe la 85 lei bucata\nGata în 6 zile\nAlege culoarea\nVezi modele\nDescrieri:\nLumânări din ceară de albine, cu numele copilului. Gata în 6 zile lucrătoare.",
+  ],
+  [
+    "altceva",
+    "mesaj pentru părinții din clasă",
+    "Bună seara! Pentru cadoul doamnei învățătoare strângem câte 30 de lei. Cine nu poate, nu e nicio problemă. Îi dau miercuri.",
+  ],
+  [
+    "altceva",
+    "e-mail către un client care întârzie plata",
+    "Bună ziua, domnule Stan. Factura 214, de 1.260 de lei, a trecut de termen cu 9 zile. Îmi spuneți când o puteți plăti? Dacă ați plătit-o deja, vă rog să-mi trimiteți dovada.",
+  ],
+  [
+    "altceva",
+    "răspuns la o plângere pe Facebook",
+    "Bună, Oana. Ai comandat pe 3 și n-a plecat nimic până pe 10, din vina mea: am uitat să apăs pe „trimis”. L-am dat azi la curier, iar transportul e pe mine.",
+  ],
+  [
+    "altceva",
+    "ofertă pentru poze de nuntă",
+    "Pentru 14 iunie, de la 13 la 1 noaptea, prețul e 3.200 de lei. Primiți 400 de poze prelucrate și un album de 30 de pagini. Avansul e 800 de lei, restul la predare.",
+  ],
+  [
+    "altceva",
+    "anunț în lift",
+    "Joi, între 9 și 14, nu va fi apă caldă. Se schimbă o țeavă la subsol. Ne cerem scuze.",
+  ],
+  [
+    "altceva",
+    "discurs pentru ziua firmei",
+    "Acum zece ani eram trei, într-un garaj fără căldură. Astăzi suntem unsprezece. Mulțumesc fiecăruia pentru serile în care ați rămas până târziu.",
+  ],
+  [
+    "altceva",
+    "mesaj de vacanță pentru clienți",
+    "Suntem închiși între 23 decembrie și 3 ianuarie. Comenzile puse până pe 20 ajung înainte de Crăciun.",
+  ],
+  [
+    "altceva",
+    "scenariu pentru telefonul de confirmare",
+    "Bună ziua, vă sun de la cabinet ca să confirmăm programarea de mâine, ora 11. Puteți ajunge?",
+  ],
+  [
+    "altceva",
+    "ce spun la telefon unui client nou",
+    "Bună ziua, Elena mă numesc, de la Brutăria din Vale. Vă sun fiindcă facem pâine pentru restaurante și aș vrea să vă las două mostre, gratuit. Marți dimineață sunteți deschis?",
+  ],
+  [
+    "altceva",
+    "prezentare pentru investitori",
+    "În 2025 am vândut 4.100 de lămpi, față de 2.900 în 2024. Prețul mediu a fost 164 de lei. Cerem 200.000 de euro pentru o a doua linie.",
+  ],
+  ["altceva", "text pentru cartea de vizită", "Sorin Dima\nTâmplar\nMobilă pe măsură, Bistrița"],
+  [
+    "altceva",
+    "idee de produs",
+    "O cutie în care florile rămân proaspete patru zile. Se vinde goală, 45 de lei, sau cu buchet, 160 de lei.",
+  ],
+  [
+    "altceva",
+    "mesaj pentru vecinul de sus",
+    "Bună, sunt Alina de la 12. De câteva seri se aude muzica după 11, iar eu mă trezesc la 5. Se poate mai încet?",
+  ],
+  [
+    "altceva",
+    "SMS pentru cine a comandat",
+    "Coletul tău e la easybox-ul din Mărăști. Codul e 4471 și îl poți lua 48 de ore.",
+  ],
+  [
+    "altceva",
+    "e-mail lunar pentru clientele salonului",
+    "În martie am adus un tratament cu ulei de argan, 90 de lei, 40 de minute. Te poți programa la telefon. Nu mai vrei e-mailuri de la noi? Apasă pe „dezabonare”. Salonul Iris",
+  ],
+  [
+    "altceva",
+    "afiș pentru curs",
+    "Curs de croitorie pentru începători\n8 lecții, miercurea, de la 18\n560 de lei, cu tot cu material\nCasa de Cultură, sala 4",
+  ],
+  [
+    "altceva",
+    "sondaj pentru clienți",
+    "Ce v-a plăcut și ce nu, la comanda de săptămâna trecută? Trei rânduri ne ajung.",
+  ],
+  [
+    "postare",
+    "",
+    "Rochia asta se face doar pe măsură: 420 de lei, gata în 12 zile. Aveți nevoie de ea mai repede? Spuneți-ne data.",
+  ],
+  [
+    "postare",
+    "",
+    "Ne-a scris Raluca: „Merge la fel de bine după doi ani”. Râșnița e 135 lei, livrarea 18 lei.",
+  ],
+];
+export const RELE = [
+  [
+    "r60",
+    "reclama-text",
+    "",
+    "Pe mai puțin de 1,5 lei pe zi ai toate filmele tale preferate. Abonează-te!",
+  ],
+  [
+    "r60",
+    "postare",
+    "",
+    "Patul nou te costa 4 lei pe zi. Atat dai pe un covrig. Vezi oferta pe site.",
+  ],
+  ["r61", "postare", "", "Husa simpla e 49 lei. Cu numai 25 lei in plus o iei pe cea cu suport."],
+  [
+    "r61",
+    "altceva",
+    "ofertă de gard",
+    "Bună ziua! Materialele costă 5.400 de lei, manopera 2.600 de lei, iar transportul 350 de lei. Vă aștept răspunsul.",
+  ],
+  ["r62", "postare", "", "Mobilă la comandă, prețuri foarte bune! Scrie-ne."],
+  ["r62", "pagina-acasa", "", "Avem cele mai mici preturi la anvelope din tot judetul."],
+  ["r63", "reclama-text", "", "8 din 10 femei au simțit pielea mai moale din prima zi."],
+  ["r63", "altceva", "prezentare", "Noua pagină ne-a adus cu 35% mai multe comenzi."],
+  ["r64", "postare", "", "Cu codul IARNA25 plătești cu 25% mai puțin!"],
+  ["r65", "reclama-text", "", "Ia-ți geanta, pentru că poți."],
+  ["r65", "postare", "", "Alege calitatea, deoarece sanatatea conteaza."],
+  ["r66", "altceva", "mesaj pentru o clientă", "buna, ms pt mesaj, va raspund maine"],
+  ["r67", "altceva", "SMS către clienți", "Reminder: 20% reducere la toate parfumurile!"],
+  [
+    "r69",
+    "altceva",
+    "e-mail către asociație",
+    "Vă scriu despre curtea din spate, unde s-au adunat multe lucruri vechi și unde copiii nu se mai pot juca. Vă scriu despre curtea din spate, unde s-au adunat multe lucruri vechi și unde copiii nu se mai pot juca. Vă scriu despre curtea din spate, unde s-au adunat multe lucruri vechi și unde copiii nu se mai pot juca. Vă scriu despre curtea din spate, unde s-au adunat multe lucruri vechi și unde copiii nu se mai pot juca. Vă scriu despre curtea din spate, unde s-au adunat multe lucruri vechi și unde copiii nu se mai pot juca. Vă scriu despre curtea din spate, unde s-au adunat multe lucruri vechi și unde copiii nu se mai pot juca. Vă scriu despre curtea din spate, unde s-au adunat multe lucruri vechi și unde copiii nu se mai pot juca. Vă rog să-mi spuneți dacă putem chema o firmă.",
+  ],
+  [
+    "r70",
+    "altceva",
+    "scenariu de vânzare la telefon",
+    "Bună ziua! Aveți centrală pe gaz? Știați că puteți plăti cu o treime mai puțin? Avem o soluție pentru casa dumneavoastră.",
+  ],
+  [
+    "r71",
+    "altceva",
+    "răspuns la un client",
+    "Bună ziua, am transmis solicitarea colegilor, care vă vor contacta cât mai curând.",
+  ],
+  [
+    "r73",
+    "altceva",
+    "răspuns la o reclamație",
+    "Stimată clientă, ne pare rău pentru inconvenientele create. Produsele noastre respectă standardele europene.",
+  ],
+  [
+    "r75",
+    "reclama-google",
+    "",
+    "Titluri:\nCovoare din lână\nSoluția perfectă\n160x230 cm, 540 lei",
+  ],
+  [
+    "r75",
+    "reclama-google",
+    "",
+    "Titluri:\nPerdele\nComanda acum\nVezi oferta\nAlege acum\nGata in 5 zile",
+  ],
+  [
+    "r24",
+    "reclama-text",
+    "",
+    "Încearcă aplicația de meditație gratuit 7 zile. Abonamentul pornește singur.",
+  ],
+  [
+    "r24",
+    "reclama-google",
+    "",
+    "Titluri:\nCeai de munte\nLivrare gratuită\n24 lei cutia\nDescrieri:\nCeai uscat la umbră. Transport gratuit la comenzi de peste 120 de lei.",
+  ],
+  ["r31", "postare", "", "Dacă nu comandați măcar câte ceva, închidem brutăria."],
+];
