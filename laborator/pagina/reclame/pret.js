@@ -13,7 +13,7 @@ const pSaid = (T, hit) =>
    „Îi dau 10 lei pe zi de buzunar” sau „plecați la 14, pentru că meritați” nu vând nimic, deci un preț singur nu ajunge:
    se cere o dovadă că vorbește vânzătorul. Întâi hotărăște ce a spus autorul că este, apoi vorbele din text. */
 const P_BUYERS =
-  /^\W*(?:(?:o|un) )?(?:ofert|deviz|estimar|newsletter|campani|catalog|pliant|flyer|fluturas|brosur|promo|reclam[ae]\b)|\b(?:client|cumparator|abonat|newsletter)|\b(?:de|pentru) vanz|\bvand\b/;
+  /^\W*(?:(?:o|un) )?(?:ofert|deviz|estimar|newsletter|campani|catalog|pliant|flyer|fluturas|brosur|promo|reclam[ae]\b)|\b(?:client|cumparator|abonat|newsletter)|\b(?:de|pentru) vanz/;
 /* apropiații: lor le scrii oricât de lung și din orice motiv */
 const P_CLOSE =
   /\b(?:mam[aei]|mami|tat[aei]|tati|bunic[a-z]*|sor[aei]|surio[a-z]*|frat[a-z]*|sot(?:ul|ului|ia|iei)|iubit[a-z]*|logodni[a-z]*|fi(?:ica|icei|ul|ului)(?: mea| mele| meu)?|(?:parintii|copilul|copiii|baiatul|fata) (?:mei|meu|mea|nostru|nostri|noastra)|nepo[a-z]*|unchi[a-z]*|matus[a-z]*|veri?soa?r[a-z]*|cumna[a-z]*|soacr[a-z]*|socr[a-z]*|nas(?:ul|a|ii|ilor)|fin(?:ul|a|ii|ilor)|prieten[a-z]*|famili[a-z]*|cineva drag|impac[a-z]*|despart[a-z]*)\b/;
@@ -30,10 +30,12 @@ const P_HOMELY =
   / (?:(?:te|va) (?:pup|iub[a-z]+)|mi e dor|iubi|dragul meu|draga mea|dragii mei|mam[ai]|tat[ai]|bunic[a-z]*|frate|sora mea|sotul|sotia|ne vedem|hai si tu|vii (?:si tu|cu mine)|crezi ca|ce zici|zi mi|(?:ma|ne|m a|ne a) costat?|mi (?:au|ati|ai|a)|ne (?:au|ati|a) (?:luat|cerut|facturat|taxat|incasat|retinut|trimis)|am (?:platit|luat|gasit|primit|cumparat)|(?:imi|iti) (?:dai|dau|iau)|imi iei|pasui[a-z]*|promit|ala|aia)(?= )/;
 const pAt = (re, s) => (re.test(s) ? s.search(re) : Infinity);
 /* Cui îi scrie, după ce a spus autorul. „Mesaj pentru colegi, despre un client” e pentru colegi: contează cine e numit
-   întâi. */
+   întâi. „Le vând vecinilor panouri” spune singur că e o vânzare, oricui i-ar fi scris. */
+const P_I_SELL = /\b(?:vand|vindem)\b/;
 function pTo(T) {
-  const what = foldKeep(T.o.what),
-    buyers = pAt(P_BUYERS, what),
+  const what = foldKeep(T.o.what);
+  if (P_I_SELL.test(what)) return "buyers";
+  const buyers = pAt(P_BUYERS, what),
     people = Math.min(pAt(P_CLOSE, what), pAt(P_OTHERS, what));
   return buyers < people ? "buyers" : people < Infinity ? "people" : "";
 }

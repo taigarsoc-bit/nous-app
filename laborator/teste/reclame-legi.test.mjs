@@ -671,6 +671,9 @@ describe("ce scrie lângă fiecare", () => {
       ["discuție la telefon cu banca", "Bună ziua! Mi s-au luat 50 de lei comision. De ce?"],
     ])
       assert.ok(call(what, text).na, what);
+    /* și vecinilor li se poate vinde: când autorul spune asta, regula se aplică */
+    const near = "ce le spun vecinilor la telefon, le vând panouri";
+    assert.ok(call(near, "Bună ziua! Aveți un minut? Cât plătiți la curent?").stop);
     const cold = "ce spun când sun un client nou";
     assert.ok(failed(call(cold, "Bună ziua! Aveți un minut? Vindem uși, 900 de lei bucata.")));
     assert.ok(call(cold, "Bună ziua, mă numesc Radu, de la Uși Bune. Vindem uși.").ok);
