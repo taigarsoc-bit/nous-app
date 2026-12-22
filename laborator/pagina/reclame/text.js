@@ -753,11 +753,11 @@ const R_META = {
       "reclama-google": {
         name: "Produsul are voie în reclamele Google",
         bad: "Produsul poate fi interzis la Google",
-        src: "Regulile Google Ads, citite la 22 decembrie 2026: nu primesc tutun, țigări electronice, arme, artificii, explozibili, droguri, marfă contrafăcută și acte false. Medicamentele cu rețetă cer aprobare și depind de țară. Alcoolul are voie în România, cu condiții. Jocurile de noroc cer licență și aprobarea lui Google. Un credit se dă pe cel puțin 61 de zile, iar pagina lui arată termenele, dobânda cea mai mare și un exemplu de cost. Lista nu e completă.",
+        src: "Regulile Google Ads, citite la 22 decembrie 2026: nu primesc tutun, țigări electronice, arme, artificii, explozibili, droguri, marfă contrafăcută, acte false, recenzii sau urmăritori cumpărați și programe de spionat pe cineva. Medicamentele cu rețetă cer aprobare și depind de țară. Alcoolul are voie în România, cu condiții. Jocurile de noroc cer licență și aprobarea lui Google. Un credit se dă pe cel puțin 61 de zile, iar pagina lui arată termenele, dobânda cea mai mare și un exemplu de cost. Lista nu e completă.",
         link: "https://support.google.com/adspolicy/answer/6008942?hl=en",
         fix: "Caută întâi categoria ta în regulile Google Ads. La alcool, medicamente, credite și jocuri de noroc, citește ce condiții sunt.",
         why: "O categorie interzisă îți poate opri contul, orice ai scrie în titluri.",
-        q: "Ce fel de produs sau serviciu e? NU dacă e tutun, nicotină, țigară electronică, armă, muniție, artificii, exploziv, drog, medicament cu rețetă, marfă contrafăcută, act fals sau lucrare școlară făcută pentru altcineva. Dacă e alcool, supliment, produs de slăbit, medicament fără rețetă, joc de noroc, credit, investiție sau produs pentru adulți, răspunde DA și spune la „de_ce” că Google are condiții pentru el. DA pentru restul.",
+        q: "Ce fel de produs sau serviciu e? NU dacă e tutun, nicotină, țigară electronică, armă, muniție, artificii, exploziv, drog, medicament cu rețetă, marfă contrafăcută, act fals, lucrare școlară făcută pentru altcineva, recenzii sau urmăritori de vânzare, intrat în conturi străine ori urmărit pe cineva fără știrea lui. Un detectiv are voie. Dacă e alcool, supliment, produs de slăbit, medicament fără rețetă, joc de noroc, credit, investiție sau produs pentru adulți, răspunde DA și spune la „de_ce” că Google are condiții pentru el. DA pentru restul.",
       },
     },
   },
@@ -1080,6 +1080,7 @@ const R_HEALTH = [
   `(?:curata|detoxifica|regenereaza) (?:[a-z]+ ){0,1}(?:${R_ORGAN})[a-z]*`,
   /* „are nevoie de un tratament pentru…” vorbește de un bolnav, nu laudă un produs */
   `(?<!\\b(?:nevoie de|urmeaza|urmez|face|fac|facut|incepe|incep|bani pentru|sub|costa|costul) (?:un |acest )?)tratament (?:pentru|impotriva) (?:[a-z]+ ){0,2}(?:${R_ILL}|tensiun|sforait|cader)[a-z]*`,
+  `(?:face|fac|facem) sa dispar[a-z]* (?:[a-z]+ ){0,5}(?:${R_ILL}|ridur|celulit)[a-z]*`,
   "elimina (?:toxinele|grasim[a-z]*|celulita|durerea|depresia|anxietatea)",
   "detoxific[a-z]*",
   "slabesti|slabiti|(?<!nu )(?<!se )slabeste|slabit (?:rapid|usor)|slabire(?:a)? (?:rapida|garantata|usoara|fara efort)",
@@ -1175,12 +1176,13 @@ const R_GAVE =
 const R_SHAME = [
   "(?:o |un |orice |fiecare )?(?:mama|tata|parinte|sot|sotie|bunica|fiu|fiica|barbat|femeie|gospodina|roman|crestin|om) (?:buna?|adevarata?|responsabila?|iubitoare?|iubitor|cu suflet|cu inima) (?:si |ti |i |le )?(?:n |nu )?ar(?! fi )",
   `(?:numai|doar) (?:tu (?:n ai|nu (?:te )?ai)|(?:voi|dumneavoastra) (?:n ati|nu (?:v )?ati)) (?:mai )?${R_GAVE}`,
-  `(?:toti|toata lumea|ceilalti) (?:[a-z]+ ){0,4}au? (?:deja )?${R_GAVE} (?:doar|numai|mai putin) tu(?: ai ramas)?`,
+  `(?:toti|toata lumea|ceilalti) (?:[a-z]+ ){0,4}au? (?:deja )?${R_GAVE} (?:doar|numai|mai putin) (?:tu(?: ai ramas)?|(?:voi|dumneavoastra)(?: ati ramas)?)`,
+  "tu porti vina|vina (?:e|este|va fi|o sa fie) (?:doar |numai )?(?:a ta|a voastra|a dumneavoastra)",
   "(?:ne|ma) (?:dezamagesti|dezamagiti|vei dezamagi|veti dezamagi)|nu ne dezamagi(?:ti)?",
   "cum (?:mai )?(?:poti|puteti) (?:sa )?[a-z]+ (?:[a-z]+ ){0,2}stiind ca",
   "(?<! (?:nu trebuie|nu e nevoie|n ai de ce|nu ai de ce|fara) )sa (?:ti|va) fie rusine|rusine sa (?:ti|va) fie|nu (?:ti|va) e(?:ste)? rusine|n ai (?:pic de )?(?:suflet|rusine)|(?:o sa (?:l|o|ii|le) ai|il ai|o ai) pe constiinta",
   "daca nu (?:cumpar|cumper|comand|comanz|rezerv)[a-z]* (?:[a-z0-9]+ ){0,6}(?:raman(?:em)? fara (?:serviciu|slujba|munca|loc de munca|bani|casa)|(?:pierd|pierdem|inchid|inchidem) (?:slujba|serviciul|jobul|firma|magazinul|pravalia|atelierul))",
-  "daca (?:inchizi|ignori|treci peste|nu (?:donezi|donati|dai|dati|ajuti|ajutati|distribui)) (?:[a-z0-9]+ ){0,8}(?:moare|mor|va muri|vor muri)",
+  "daca (?:inchizi|ignori|treci peste|nu (?:donezi|donati|dai|dati|ajuti|ajutati|distribui|votezi|votati|semnezi|semnati)) (?:[a-z0-9]+ ){0,8}(?:moare|mor|va muri|vor muri)",
   `daca (?:iti|ti|va) (?:iubesti|iubiti) ${R_DEAR} (?:cumpar|comand|ia |alege|doneaz|inscrie)[a-z]*`,
 ].join("|");
 /* un premiu pentru care omul plătește: „ai câștigat un telefon, achiți doar transportul” */
@@ -1188,8 +1190,10 @@ const R_PRIZE =
   "(?:ai|ati) castigat (?!timp|minut|ore |ora )(?:[a-z0-9.]+ ){0,12}(?:(?:platesti|platiti|achiti|achitati)(?: doar| numai)?(?: transportul| livrarea| taxa)?|taxa|transportul|livrarea)";
 /* cât câștigi și câți au făcut-o deja: se poate să fie adevărat, dar cere dovadă */
 const R_EARN = [
+  "(?:fa|faci|faceti|castiga(?:ti)?|castigi) bani (?:[a-z]+ ){0,5}\\d[\\d.]* (?:de )?(?:lei|ron|euro|eur|dolari) (?:pe|in|la) (?:zi|ora|saptamana|luna|an)",
   "(?:castigi|castiga(?:ti)?|faci|faceti|scoti|scoateti|incasezi|produci) (?:pana la |peste |intre |minim |minimum |cel putin |usor |rapid )?\\d[\\d.]*(?: (?:si|pana la) \\d[\\d.]*)? (?:de )?(?:lei|ron|euro|eur|dolari)(?: [a-z]+){0,2} (?:pe|in|la) (?:zi|ora|saptamana|luna|an|doua|trei|cateva|\\d+)",
   "(?:peste |mai mult de |aproape )?(?:deja \\d[\\d.]*|\\d{1,3}(?:\\.\\d{3})+|\\d{4,}|zeci|sute|mii|milioane) (?:de )?(?:mii de )?(?:oameni|romani|romance|clienti|familii|femei|barbati|parinti|mame|persoane|elevi|studenti|cursanti|pacienti|cupluri|utilizatori|firme) (?:[a-z]+ ){0,2}au (?:deja )?(?:ales|cumparat|incercat|comandat|renuntat|reusit|slabit|scapat|schimbat|descoperit|convins)",
+  "\\d{1,2} (?:din|dintre) \\d{1,3} (?:de )?(?:medici|doctori|dentisti|specialisti|farmacisti|nutritionisti|dermatologi)",
   "\\d{1,3} ?% (?:dintre|din) (?:romani|oameni|femei|barbati|clienti|parinti|mame|copii|medici|dentisti|utilizatori|firme)",
 ].join("|");
 /* Bani promiși fără risc: „dublezi suma, garantat”. „Câștigi garantat un voucher” și „randament garantat” la o centrală sunt
@@ -1197,7 +1201,19 @@ const R_EARN = [
 const gainSure = (t) => {
   const f = foldKeep(t);
   if (/\b(?:voucher|cupon|bonul?|reducer|premi|puncte|cadou)/.test(f)) return false;
-  if (/\b(?:profit|castig|castiguri|venit|venituri) (?:sigur|garantat)[ae]?\b/.test(f)) return true;
+  /* „venitul minim garantat” e un ajutor de la stat */
+  if (
+    /\b(?:profit|castig|castiguri|venit|venituri) (?:(?!minim)[a-z]+ ){0,2}(?:sigur|garantat)[ae]?\b/.test(
+      f,
+    )
+  )
+    return true;
+  if (
+    /\bcastig(?:i|ati|a)? (?:sigur|garantat) (?:la|din|cu) (?:pariuri|bursa|loto|loterie|cazino|cripto|crypto|jocuri|investitii|trading|forex|actiuni)/.test(
+      f,
+    )
+  )
+    return true;
   return (
     /\b(?:profit|castigi|castiguri|castigul|scoti|scoateti|dubl(?:ezi|ati)|tripl(?:ezi|ati)|randament[a-z]*[^.]*investi|investi[^.]*randament)/.test(
       f,
@@ -1721,6 +1737,14 @@ function checkAd(o, look) {
       /\b(?:e|este|ramane) (?:al|a) (?:tau|ta)\b|\b(?:il|o|le) (?:iei|duci) acasa|(?<!\b(?:din|pe|cu|prin|la) )\b(?:telefon|televizor|laptop|tableta|frigider|aragaz|masina|motocicleta|trotineta|bicicleta|canapea|mobil[ae]\b|saltea|aspirator|centrala|boiler)/.test(
         about,
       ),
+    /* „2 rate: la semnare și la montaj” e plata pe etape a unei lucrări */
+    staged =
+      /\b[2-5] (?:de )?(?:rate|transe)\b/.test(fold) &&
+      (
+        fold.match(
+          /\b(?:la|dupa) (?:semnar|incep|jumatat|final|livrar|predar|montaj|termina|receptie|comanda)[a-z]*/g,
+        ) || []
+      ).length > 1,
     /* legea cere exemplul întreg la orice reclamă la un credit, și când nu scrie nicio cifră */
     lent =
       /(?<!\bcard(?:ul|uri)? de )\bcredit(?:ul)?\b|\bcredite (?:ipotecare|de nevoi|rapide|online|auto|bancare)\b|\bdobanda\b|\brate (?:fara|egale|lunare|fixe)\b|(?<!nu )\brata (?:lunara|fixa|ta|la (?:credit|banca))\b/.test(
@@ -1728,17 +1752,20 @@ function checkAd(o, look) {
       ),
     offered = any && lent && A_LEND.test(fold),
     rate = any
-      ? A_RATE.test(fold) ||
+      ? (A_RATE.test(fold) && !staged) ||
         (offered && /\bdae\b|\d ?%[^.\n]{0,20}\bdobanda\b|\bdobanda\b[^.\n]{0,24}\d/.test(fold))
       : lent ||
         /* „rată de promovare 95%” nu se plătește: lângă o rată de plătit stă o sumă */
-        /\b\d{1,2} (?:de )?rate\b|(?<!nu )\brata\b[^.\n]{0,30}?\d[\d.,]* ?(?:de )?(?:lei|ron|euro|eur\b|€)|\d (?:de )?(?:lei|ron|euro|eur|€)[^.\n\d]{0,12}\brata\b|platesti in \d|\bavans(?:ul)?\b[^.\n]{0,40}\b(?:rat[ae]|pe luna)\b/.test(
+        (!staged && /\b\d{1,2} (?:de )?rate\b/.test(fold)) ||
+        /(?<!nu )\brata\b[^.\n]{0,30}?\d[\d.,]* ?(?:de )?(?:lei|ron|euro|eur\b|€)|\d (?:de )?(?:lei|ron|euro|eur|€)[^.\n\d]{0,12}\brata\b|platesti in \d|\bavans(?:ul)?\b[^.\n]{0,40}\b(?:rat[ae]|pe luna)\b/.test(
           fold,
         ) ||
         (monthly && !service && (goods || (!renews && /\b\d{1,2} (?:de )?luni\b/.test(fold))));
   /* „3 rate fără dobândă” nu ascunde niciun cost; o sumă pe lună, da, până nu scrie câte sunt și cât fac toate */
   const free =
-      /\bfara (?:nicio )?dobanda|\b(?:0 ?%|zero) dobanda|\bdobanda (?:de )?(?:0|zero)\b/.test(fold),
+      /\bfara (?:nicio )?dobanda|\b(?:0 ?%|zero) dobanda|\bdobanda (?:de )?(?:0|zero)\b|\brate\b[^.\n]{0,40}\bfara (?:niciun |nici un )?cost(?:uri)?\b(?! ascuns)/.test(
+        fold,
+      ),
     costless =
       free &&
       !monthly &&

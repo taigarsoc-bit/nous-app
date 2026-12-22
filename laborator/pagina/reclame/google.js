@@ -222,7 +222,7 @@ const G_SIGNS =
 /* un telefon, oricum ar fi despărțit: cu puncte, cu bară, câte două cifre, cu prefixul în paranteză; sau unul scurt, cu steluță.
    Un „40” fără plus e telefon doar lipit de celelalte cifre: „mărimi 40 38 36 34” nu e. */
 const G_PHONE =
-  /(?<![\d.,])\(?(?:(?:\+|00)[\s.-]?40|0|40(?=[2378]\d{8}(?!\d)))[\s./()-]{0,2}[2378](?:[\s./()-]{0,2}\d){8,9}(?!\d)|(?<![\p{L}\d])\*\d{4}(?!\d)/u;
+  /(?<![\d.,])\(?(?:(?:\+|00)[\s.-]?40|0|40(?=[2378]\d{8}(?!\d)))[\s./()-]{0,2}[2378](?:[\s./()-]{0,2}\d){8,9}(?!\d)|(?<!\d)0[237]\d{2}\s?[/|–-]\s?\d{3}\s?[/|–-]\s?\d{3}(?!\d)|(?<![\p{L}\d])\*\d{4}(?!\d)/u;
 const G_SPAN = /^\d{2}\.\d{2}\s?[-–]\s?\d{2}\.\d{2}/;
 /* „Sale,buy flowers” e exemplul lui Google de spațiu lipsă; adresele de site n-au spații, iar „S,M,L” e o listă */
 const G_TIGHT =
@@ -296,7 +296,8 @@ function gOdd(t, k, known = new Set()) {
     soft = [];
   for (const run of t.match(G_CAPS) || []) {
     const left = run.split(/[\s-]+/).filter((w) => !known.has(foldKeep(w))),
-      plain = left.filter((w) => w.length > 3);
+      /* „CNPP” n-are nicio vocală, deci e sigur o prescurtare */
+      plain = left.filter((w) => w.length > 3 && /[aeiou]/.test(foldKeep(w)));
     if (left.some((w) => G_LOUD.test(foldKeep(w))) || plain.length > 2) hard.push(["caps", run]);
     else for (const w of plain) soft.push(["name", w]);
   }

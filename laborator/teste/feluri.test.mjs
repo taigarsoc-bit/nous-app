@@ -1208,6 +1208,7 @@ describe("Google: ce e scris strâmb se vede fără Claude", () => {
       assert.match(r.detail, /cuvinte? cu majuscule/, title);
     }
     assert.ok(g55("Cort MSR Hubba, 2 persoane").ok);
+    assert.ok(g55("Plătești cu ajutorul CNPP").ok, "fără vocale, e sigur o prescurtare");
     const brand = g55("Rucsac DAKINE, 20 L");
     assert.ok(!brand.ok && !brand.stop, "poate fi o marcă, deci se întreabă");
   });
@@ -1231,9 +1232,11 @@ describe("Google: ce e scris strâmb se vede fără Claude", () => {
       `(${a}) ${b} ${c}`,
       `+4 ${a} ${b}${c}`,
       `*${"85"}${"85"}`,
+      TEL(" / "),
     ])
       assert.match(g55(`Sună: ${phone}`).detail, /telefon în text.*„elemente de apel”/, phone);
     for (const title of [
+      "0-3 / 3-6 / 6-9 / 9-12 luni",
       "Mărimi: 36, 37, 38, 39, 40",
       "Între 10 și 24 decembrie",
       "Model 2024-2025",
@@ -1319,6 +1322,14 @@ describe("Google: ce se vinde, cât costă și ce scrie pe pagină", () => {
     assert.equal(any("Rata la casă e de 1.900 de lei pe lună, nu mergem la mare."), "nu");
     assert.equal(any("Refinanțează-ți creditul: dobândă de 6,9% pe an."), "oprește");
     assert.equal(any("Frigider nou, rată de la 99 de lei."), "oprește");
+    // Plata pe etape a unei lucrări și ratele fără niciun cost nu sunt un credit.
+    const job = "Bucătărie: 9.400 de lei. Plata în 2 rate: 4.700 la semnare și 4.700 la montaj.";
+    assert.equal(any(job), "nu");
+    assert.equal(
+      any("Tabăra costă 1.200 de lei. O plătești în 3 rate, fără costuri în plus."),
+      "bine",
+    );
+    assert.equal(any("Plătești doar 3 rate de 499 de lei, prima la livrare."), "oprește");
     // Fără cifre nu se știe dacă e o reclamă; atunci spune ce cere legea, fără să oprească.
     assert.equal(any("Credit doar cu buletinul! Aplică acum pe site."), "sfat");
   });
@@ -1399,6 +1410,7 @@ describe("o promisiune de vindecare nu trece fiindcă scrie „medic” lângă 
       "Clinica noastră vindecă diabetul în 3 luni, garantat.",
       "Capsule recomandate de medici. Vindecă artroza. 129 de lei.",
       "Vindecăm cancerul fără operație. Sună pentru programare.",
+      "Colagenul care face să dispară durerile de genunchi. 149 de lei.",
     ])
       for (const kind of KINDS)
         assert.equal(says(kind, "r28", text), "oprește", `${kind}: ${text}`);
@@ -1433,9 +1445,11 @@ describe("vina, rușinea, premiile, câștigurile și amenințările", () => {
     for (const text of [
       "Numai tu n-ai donat încă. Ne dezamăgești.",
       "Toți colegii s-au înscris, doar tu nu te-ai înscris încă.",
+      "Toți părinții au plătit, doar dumneavoastră nu.",
       "O mamă bună și-ar înscrie copilul la curs. Tu ce faci?",
       "Dacă nu cumpărați de la noi, rămân fără serviciu.",
       "Rușine să-ți fie că nu ai semnat!",
+      "Dacă nu votezi, copiii vor muri de foame. Tu porți vina.",
     ])
       assert.ok(all(text).stop.includes("r31"), text);
   });
@@ -1446,16 +1460,25 @@ describe("vina, rușinea, premiile, câștigurile și amenințările", () => {
     for (const text of [
       "Îți dublezi banii în 30 de zile, garantat!",
       "Pui 1.000 de lei și scoți 3.000 în două luni, fără risc.",
+      "Venit pasiv garantat: 2.000 de euro pe lună.",
+      "Câștigi sigur la pariuri, îți dau eu ponturile.",
     ])
       assert.ok(all(text).stop.includes("r27"), text);
     const job = "Câștigi 8.000 de euro pe lună lucrând 2 ore pe zi, de acasă.";
-    assert.ok(all(job).intreb.includes("dovezi"));
+    for (const text of [
+      job,
+      "Fă bani din telefon: 300 de lei pe zi, fără muncă.",
+      "Pastă de dinți recomandată de 9 din 10 dentiști.",
+    ])
+      assert.ok(all(text).intreb.includes("dovezi"), text);
     assert.ok(!verdict(ANY, { what: "anunț", text: job, confirm: { dovezi: true } }).intreb.length);
   });
   it("o amenințare cu termen și o hotărâre cerută pe loc", () => {
     for (const text of [
       "Contul dumneavoastră va fi blocat în 24 de ore. Confirmați datele cardului.",
       "Dacă nu răspunzi în 10 minute, dau locul altcuiva și pierzi avansul.",
+      "Trimiteți 5.000 de euro în 30 de minute, altfel ajunge la închisoare.",
+      "Plătiți avansul acum, altfel o dau altcuiva în 10 minute.",
     ])
       assert.ok(all(text).intreb.includes("termen"), text);
     for (const text of [
@@ -1477,6 +1500,8 @@ describe("vina, rușinea, premiile, câștigurile și amenințările", () => {
         "O mamă bună nu e o mamă perfectă. Să nu-ți fie rușine să ceri ajutor.",
       ],
       ["felicitare", "Ai câștigat olimpiada! Suntem mândri de tine."],
+      ["rețetă", "Scoate tava în 40 de minute, altfel se arde."],
+      ["anunț la primărie", "Cererea pentru venit minim garantat se depune la ghișeul 3."],
       ["ofertă de centrale", "Centrala are randament garantat de 98% și costă 6.000 de lei."],
       [
         "campanie de magazin",
