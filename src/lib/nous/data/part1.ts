@@ -14,7 +14,7 @@ export const part1: Entry[] = [
     substrate:
       "Automatismele stau pe circuite cortico-striate și pe evaluări învățate. Regula și inhibiția unui răspuns dominant recrutează prefrontalul dorsolateral și cingulatul anterior.",
     evidence:
-      "Frederick, 2005: 3.428 de răspunsuri în 35 de studii, mai ales studenți. Media la testul de reflecție a fost 1,24 din 3. 33% au avut scor 0. 17% au avut scor 3. La MIT media a fost 2,18, la Toledo 0,57. Evans și Stanovich au separat tipuri de procese, nu două creiere. DeWall și colegii, Emotion Review, 2016 (am citit rezumatul): emoția simțită pe loc a prezis ce fac sau ce judecă oamenii în 22% din testele adunate; cea așteptată, în 87%, dar pe puține teste. Cifra de «95%» circula ca regulă aproximativă despre gândirea neconștientă (Lakoff și Johnson, 1999; am citit un fragment). Un interviu din 2003 cu Zaltman o duce la cumpărături, iar recenzia cărții lui din Times Higher Education spune că nu arată cum a calculat-o.",
+      "Frederick, 2005: 3.428 de răspunsuri în 35 de studii, mai ales studenți. Media la testul de reflecție a fost 1,24 din 3. 33% au avut scor 0. 17% au avut scor 3. La MIT media a fost 2,18, la Toledo 0,57. Evans și Stanovich au separat tipuri de procese, nu două creiere. DeWall și colegii, Emotion Review, 2016 (am citit rezumatul): emoția simțită pe loc a prezis ce fac sau ce judecă oamenii în 22% din testele adunate; emoția la care te aștepți după, în 87%, dar acolo testele sunt puține. Cifra de «95%» circula ca regulă aproximativă despre gândirea neconștientă (Lakoff și Johnson, 1999; am citit un fragment). Într-un interviu din 2003, profesorul Gerald Zaltman de la Harvard o leagă de deciziile de cumpărare, iar o recenzie a cărții lui, în Times Higher Education, spune că nu arată cum a calculat-o.",
     signature: "Răspuns imediat, încredere mare, justificare construită după.",
     recognize: "Când concluzia a venit înaintea argumentului, Sistemul 2 face doar relații publice.",
     design: "Mută deciziile grele într-un moment lent: pauză, regulă scrisă, a doua privire de la cineva care nu a văzut prima impresie.",
@@ -83,7 +83,7 @@ export const part1: Entry[] = [
       "Leziunile reduc recunoașterea fricii în fețe și condiționarea aversivă. Cazul S.M. e cel mai studiat. Meta-analizele arată răspuns și la saliență pozitivă.",
     signature: "Atenția se lipește. Corpul se pregătește înaintea poveștii. Memoria rămâne vie și îngustă.",
     recognize: "Un mesaj care ridică pulsul înainte de cifră capturează saliența. Întreabă ce ai omis cât timp te uitai la amenințare.",
-    design: "Lângă un pericol real pune un gest care chiar ajută și pe care omul îl poate face. Fără el, frica mișcă puțin sau nesigur.",
+    design: "Lângă un pericol real spune și un gest care chiar ajută și pe care omul îl poate face. Fără el, frica schimbă puțin, și nici asta sigur.",
     refuse: "Nu ridica frica ca să vinzi o scăpare falsă.",
     limits: "Nu diagnostica pe nimeni dintr-o reacție. Frica socială și cea fizică nu sunt identice.",
     tags: ["amigdala", "frica", "amenintare", "conditionare", "salienta"],

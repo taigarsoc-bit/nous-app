@@ -13,33 +13,39 @@ export const part14: Entry[] = [
     title: "Piciorul în ușă",
     kicker: "Freedman & Fraser, 1966",
     summary:
-      "Un da mic, îndeplinit, face da-ul mare mai probabil. Nu pentru că a doua cerere e mai bună. Pentru că omul și-a văzut deja mâna mișcându-se în direcția aia.",
+      "Cine a făcut deja un lucru mic spune ceva mai des da și la o cerere mai mare. În experimentul din 1966 diferența a fost foarte mare. În cele de după a fost mică, iar de multe ori a lipsit.",
     mechanism:
-      "Prima cerere e îndeajuns de mică să treacă fără presiune. A doua vine mai târziu, adesea de la altcineva. Consistența cu actul deja făcut cântărește mai greu decât mărimea noii cereri. Efectul e mai tare când tema sau sarcina seamănă, și mai slab când a doua cerere sare în alt domeniu.",
+      "Autorii au presupus că omul începe să se vadă ca unul care ajută la lucruri de felul acesta și vrea să rămână așa. Explicația e disputată. Pare să conteze ca omul chiar să fi făcut lucrul mic, nu doar să fi spus da.",
     substrate:
-      "Nu e un circuit al ușii. Este o inferență despre sine: am făcut asta, deci sunt genul care face asta. Prefrontalul justifică după.",
+      "S-a numărat câți oameni au spus da la a doua cerere. Nu s-a măsurat nici creierul, nici ce credeau oamenii despre ei înșiși.",
     evidence:
-      "Journal of Personality and Social Psychology, 1966, 4:195–202. Experimentul 2, Palo Alto: semnul mic „Be a safe driver”, apoi panoul mare „Drive Carefully”. Aceeași temă și aceeași sarcină: 76% (N=25). Controlul întrebat doar de panou: 16,7% (N=24). Experimentul 1: cei care îndepliniseră cererea mică, 52,8%, față de 22,2% la o singură cerere, câte N=36. Măsura este acordul, nu panoul montat în grădină.",
+      "Journal of Personality and Social Psychology, 1966, 4:195–202. Experimentul 2, Palo Alto: întâi un semn mic, „Be a safe driver”, apoi un panou mare în curte, „Drive Carefully”. Au spus da la panou 76% dintre cei cu aceeași temă și aceeași sarcină (25 de oameni), 55,7% dintre toți cei întrebați de două ori (49 din 88) și 16,7% dintre cei întrebați doar de panou (24). Experimentul 1: 52,8% dintre femeile cărora li se ceruse întâi ceva mic, față de 22,2% întrebate direct, câte 36. S-a numărat acordul, nu panourile montate. Burger, Personality and Social Psychology Review, 1999, a adunat 50 de experimente în care omul chiar a făcut lucrul mic: 41,5% au acceptat cererea mare, față de 28,3% întrebați direct (8.356 de oameni, r = 0,14). Beaman și colegii, Personality and Social Psychology Bulletin, 1983, pe 120 de grupuri: aproape jumătate dintre studii nu au găsit nimic sau au găsit invers. Dillard și colegii, Human Communication Research, 1984: r = 0,17, și numai la cereri pentru o cauză bună. Gamian-Wilk și Doliński, Psychological Reports, 2019, au repetat experimentul original: în 2003 a mers în Ucraina, nu și în Polonia, iar în 2013 în niciuna. La ultimele trei am citit doar rezumatul.",
     signature: "Al doilea da pare o continuare, nu o decizie nouă.",
-    recognize: "Dacă cererea mare vine după una mică pe aceeași temă, întreabă dacă ai fi zis da la ea prima.",
-    design: "Un pas mic e cinstit când pasul mare e același scop, spus de la început, și omul poate refuza fără cost social.",
-    refuse: "Nu lega un da public mărunt de o cerere mare pe care nu ai fi spus-o prima. Nu numi asta consecvență când e o scară.",
+    recognize: "Întâi ți se cere ceva mic (un comentariu, un test, o înscriere gratuită), apoi ceva mare. Întreabă-te dacă ai fi spus da la cererea mare din prima.",
+    design: "Un pas mic e cinstit când spui de la început și pasul mare, iar omul poate refuza liniștit. De exemplu: „Răspunde la trei întrebări, apoi îți arăt cremele potrivite și prețul lor.” Nu te baza pe el la vânzare: acolo efectul nu e dovedit.",
+    refuse: "Nu ascunde o cerere mare în spatele uneia mici. Dacă vrei să vinzi, spune-o de la început: Legea 363/2007, articolul 7, consideră înșelător să ascunzi că vrei să vinzi.",
     limits:
-      "76% este celula cea mai bine potrivită, 25 de gospodării, nu media tuturor condițiilor. Celelalte celule cu două contacte stau în jur de 47%. Efectul slăbește când tehnica e vizibilă. Pe Facebook, „scrie DA în comentarii” trece drept momeală, iar postarea ajunge la mai puțini oameni.",
+      "De obicei diferența e mică, iar de multe ori lipsește. S-a văzut la cereri pentru o cauză bună, nu la vânzări. Experimentul original, repetat în 2013 în Polonia și în Ucraina, nu a mai ieșit. Pe Facebook, „scrie DA în comentarii” trece drept momeală, iar postarea ajunge la mai puțini oameni.",
     tags: ["freedman", "fraser", "petitie", "panou", "angajament", "compliant", "foot", "semn"],
     related: ["consistenta", "usa-in-fata", "minge-joasa", "disonanta"],
     protocols: [
       {
         cite: "Freedman & Fraser, JPSP, 1966, exp. 2",
-        n: "N=25 aceeași temă și sarcină; N=24 o singură cerere",
-        result: "76% au acceptat panoul mare după semnul mic, față de 16,7%. Acord, nu instalare.",
-        status: "ține",
+        n: "88 de oameni întrebați de două ori, dintre care 25 cu aceeași temă și aceeași sarcină; 24 întrebați doar de panou",
+        result: "76% au acceptat panoul mare după un semn mic pe aceeași temă, 55,7% dintre toți cei întrebați de două ori și 16,7% dintre cei întrebați o singură dată. E acordul, nu panoul montat. Studiile de după au găsit diferențe mult mai mici.",
+        status: "mic",
       },
       {
         cite: "Freedman & Fraser, 1966, exp. 1",
-        n: "N=36 pe condiție",
-        result: "52,8% după ce au îndeplinit cererea mică, față de 22,2% la o singură cerere.",
-        status: "ține",
+        n: "câte 36 de femei în fiecare grup",
+        result: "52,8% dintre cele cărora li se ceruse întâi ceva mic au acceptat cererea mare, față de 22,2% întrebate direct. Sunt numărate și cele care refuzaseră lucrul mic.",
+        status: "mic",
+      },
+      {
+        cite: "Burger, Personality and Social Psychology Review, 1999",
+        n: "8.356 de oameni, din 50 de experimente în care lucrul mic chiar a fost făcut",
+        result: "41,5% au acceptat cererea mare, față de 28,3% întrebați direct (r = 0,14). Când oamenii doar spuseseră da, fără să facă lucrul mic, diferența a fost prea mică pentru a fi sigură.",
+        status: "mic",
       },
     ],
   }),
@@ -91,13 +97,13 @@ export const part14: Entry[] = [
     substrate:
       "Consistență și cost de ieșire, nu o nouă dorință. Prefrontalul recalculează prost după ce actul public a fost făcut.",
     evidence:
-      "Cialdini, Bassett, Cacioppo și Miller, JPSP, 1978, experimentul 1: 63 de studenți. Au venit la 7 dimineața 53% (18 din 34) după mingea joasă și 24% (7 din 29) când ora fusese spusă de la început. Acordul verbal a fost 56% față de 31%. Pe teren, ceva asemănător: Blake și colegii, Marketing Science, 2021, câteva milioane de vizitatori ai unui site de bilete. Când taxa de circa 15% apărea abia la plată, oamenii au cumpărat cu 14,1% mai des decât când o vedeau de la început.",
+      "Cialdini, Bassett, Cacioppo și Miller, JPSP, 1978, experimentul 1: 63 de studenți. Au venit la 7 dimineața 53% (18 din 34) după mingea joasă și 24% (7 din 29) când ora fusese spusă de la început. Acordul verbal a fost 56% față de 31%. Pe teren, ceva asemănător: Blake și colegii, Marketing Science, 2021, câteva milioane de vizitatori ai unui site de bilete. Când taxa de circa 15% apărea abia la plată, au cumpărat cu 14,1% mai mulți oameni decât când o vedeau de la început.",
     signature: "„Am zis deja da” ține loc de recalcul.",
     recognize: "Dacă detaliul care doare vine după acord, oprește-te și judecă oferta întreagă ca și cum ai auzi-o prima dată.",
     design: "Costul, ora, taxa și consecința stau în prima propoziție. Un da pe o ofertă incompletă nu e un contract curat.",
-    refuse: "Nu ascunde costul până după da. La vânzarea online, costurile în plus nespuse dinainte nu le datorează cumpărătorul (OUG 34/2014, articolul 6).",
+    refuse: "Nu ascunde costul până după da. Legea cere de la început prețul cu toate costurile obligatorii (Legea 363/2007, articolul 7). La vânzarea online, cumpărătorul nu datorează costurile în plus pe care nu i le-ai spus dinainte (OUG 34/2014, articolul 6).",
     limits:
-      "Efectul ține în laboratorul de complianță. Nu spune cât de des se întâmplă la un abonament sau la o mașină. Acolo se amestecă și fricțiunea de ieșire, care e alt mecanism. Pe un site de bilete, taxa arătată abia la plată a crescut cumpărările, dar acolo omul nu spusese încă da: îi era mai greu să compare prețurile.",
+      "Efectul s-a văzut la favoruri cerute unor studenți. Nu spune cât de des se întâmplă la un abonament sau la o mașină. Acolo contează și cât de greu e să ieși, care e alt lucru. Pe un site de bilete, taxa arătată abia la plată a crescut cumpărările, dar acolo omul nu spusese încă da: îi era mai greu să compare prețurile.",
     tags: ["lowball", "cialdini", "angajament", "ora", "dimineata"],
     related: ["usa-in-usa", "consistenta", "frictiune"],
     protocols: [
@@ -110,7 +116,7 @@ export const part14: Entry[] = [
       {
         cite: "Blake, Moshary, Sweeney & Tadelis, Marketing Science, 2021",
         n: "câteva milioane de vizitatori, împărțiți la întâmplare în două, 10 zile din august 2015",
-        result: "Site de bilete din Statele Unite. Cine a văzut taxa abia la plată a cumpărat cu 14,1% mai des și a cheltuit cu aproape 21% mai mult decât cine a văzut-o de la început. La pasul de plată au renunțat mai mulți. Nu e același lucru cu un da dat înainte de cost.",
+        result: "Site de bilete din Statele Unite. Dintre cei care au văzut taxa abia la plată au cumpărat cu 14,1% mai mulți, iar grupul a cheltuit cu aproape 21% mai mult decât cel care a văzut-o de la început. La pasul de plată au renunțat mai mulți. Nu e același lucru cu un da dat înainte de cost.",
         status: "ține",
       },
     ],
@@ -121,31 +127,37 @@ export const part14: Entry[] = [
     title: "Apelul la frică",
     kicker: "Tannenbaum et al., Psychological Bulletin, 2015",
     summary:
-      "Frica mută atitudinea, intenția și comportamentul în direcția mesajului, cu un efect mediu mic. Nu s-a găsit, în meta-analiză, o condiție în care să se întoarcă pe dos. Un gest care chiar ajută, spus în mesaj, mărește efectul. Fără el, frica mișcă puțin sau nesigur. Nu e o licență să inventezi un pericol.",
+      "Frica mută puțin părerea, intenția și purtarea omului în direcția mesajului. În marea sinteză din 2015 nu s-a găsit o situație în care să se întoarcă pe dos. Efectul crește când mesajul spune și un gest care chiar ajută. Fără el, frica schimbă puțin, și nici asta sigur. Nu e o scuză să inventezi un pericol.",
     mechanism:
-      "Mesajul ridică amenințarea. Dacă lângă ea stă o cale pe care omul crede că o poate face, acțiunea are unde să se ducă. Dacă nu stă, oamenii evită uneori mesajul, dar meta-analiza nu a găsit inversarea temută: fără enunț de eficacitate, efectul mediu e mai mic, nu negativ. Pe fapte, nu doar pe intenții, întrebarea rămâne deschisă.",
+      "Mesajul ridică amenințarea. Dacă lângă ea stă o cale pe care omul crede că o poate urma, acțiunea are unde să se ducă. Dacă nu stă, oamenii evită uneori mesajul, dar meta-analiza nu a găsit inversarea temută: când mesajul nu spune ce ajută, efectul mediu e mai mic, nu negativ. Pe fapte, nu doar pe intenții, întrebarea rămâne deschisă.",
     substrate:
-      "Saliență și stres îngustează banda. Nu sting judecata. Eficacitatea e o cogniție despre „pot face asta”, nu un hormon separat.",
+      "Nu e o scanare a creierului. S-au măsurat păreri, intenții și fapte, unele numărate, altele povestite de oameni.",
     evidence:
-      "Psychological Bulletin, 2015. 127 de lucrări, 248 de eșantioane, N=27.372. d mediu 0,29, interval 0,22–0,35. Eterogenitate mare, I²=85. Cu enunț de eficacitate, intervalul stă la 0,31–0,55. Fără, la 0,13–0,29. Doar pe comportament, fără enunț: d = 0,14, interval −0,05 la 0,33, deci poate fi și zero. Ipoteza tare, că frica fără eficacitate produce backfire, nu s-a ținut. 202 din 245 de eșantioane sunt mesaje despre sănătate. Peters, Ruiter și Kok, Health Psychology Review, 2013, pe șase studii care au numărat fapte: pericolul a ajutat doar când soluția era puternică, d = 0,31; cu soluție slabă, d = −0,31, p = 0,061, adică nesigur. Bigsby și Albarracín, Journal of Communication, 2022 (am citit rezumatul), 19.736 de oameni: a ajutat mesajul care spune că gestul funcționează; să-i spui omului doar că e în stare nu a schimbat efectul.",
+      "Psychological Bulletin, 2015. 127 de lucrări, 248 de eșantioane, N=27.372. d mediu 0,29, interval 0,22–0,35. Rezultatele diferă mult de la un studiu la altul, I²=85. Când mesajul spunea că gestul ajută sau că omul îl poate face, intervalul stă la 0,31–0,55. Când nu spunea, la 0,13–0,29. Doar pe fapte, fără o astfel de frază: d = 0,14, interval −0,05 la 0,33, deci poate fi și zero. Ipoteza că frica fără soluție se întoarce împotriva mesajului nu s-a ținut. 202 din 245 de eșantioane sunt mesaje despre sănătate. Bigsby și Albarracín, Journal of Communication, 2022, 19.736 de oameni: d = 0,35 când mesajul spunea că gestul funcționează, d = 0,18 când nu spunea; să-i spui omului și că e în stare să-l facă nu a mai adăugat nimic. Peters, Ruiter și Kok, Health Psychology Review, 2013, pe șase studii despre ce au făcut oamenii, mai ales după spusele lor: pericolul a ajutat doar când soluția era puternică, d = 0,31; cu soluție slabă, d = −0,31, p = 0,061, adică nesigur.",
     signature: "Pericolul e mare, calea lipsește, iar cererea e să crezi, nu să faci un gest.",
     recognize: "Dacă nu poți spune ce faci mâine, concret, mesajul ți-a luat pulsul și nu ți-a dat o unealtă.",
-    design: "O avertizare cinstită spune pericolul real, cui i se aplică, ce se poate face și cât de bine merge acel gest. Lasă verificarea. Dacă nu ai un gest care ajută, lasă frica deoparte.",
-    refuse: "Nu fabric un pericol și nu îți scriu un apel care să sperie ca să cumpere sau să voteze. Pericolul umflat ca omul să cumpere e interzis (Legea 363/2007, anexa 1). La alimente și suplimente nu ai voie nici să sugerezi că sănătatea suferă fără produs (Regulamentul 1924/2006, articolul 12).",
+    design: "O avertizare cinstită spune pericolul real, cui i se aplică, ce se poate face și cât de bine merge acel gest. Lasă-i omului loc să verifice. Dacă nu ai un gest care ajută, lasă frica deoparte.",
+    refuse: "Nu fabric un pericol și nu îți scriu un apel care să sperie ca să cumpere sau să voteze. Pericolul umflat pentru om sau pentru familia lui, ca să cumpere, e interzis (Legea 363/2007, anexa 1). La alimente și suplimente nu ai voie nici să sugerezi că sănătatea suferă fără produs (Regulamentul 1924/2006, articolul 12).",
     limits:
-      "d=0,29 este mic. I²=85 înseamnă că o campanie anume poate eșua. Cele mai multe studii sunt mesaje despre sănătate, nu reclame. Fără o ieșire, nu e sigur că frica schimbă ce face omul. Meta-analiza nu spune că frica e inocentă. Identitatea și încrederea sunt alte variabile. Google respinge reclamele care sperie cu boala, moartea sau falimentul ca să grăbească omul.",
+      "Efectul mediu e mic, iar rezultatele diferă mult între ele: o campanie anume poate eșua. Cele mai multe studii sunt mesaje despre sănătate, nu reclame. Fără o ieșire, nu e sigur că frica schimbă ce face omul. Meta-analiza nu spune că frica e nevinovată. Cine vorbește și cât e crezut nu s-a măsurat aici. Google respinge reclamele care sperie cu boala, moartea sau falimentul ca să grăbească omul.",
     tags: ["frica", "apel", "tannenbaum", "eficacitate", "witte", "amenintare"],
     related: ["deturnare-amigdala", "salienta", "scarcitate", "protocol-backfire"],
     protocols: [
       {
         cite: "Tannenbaum et al., Psychological Bulletin, 2015",
         n: "127 de lucrări, 248 de eșantioane, N=27.372",
-        result: "d=0,29 [0,22–0,35]. Cu eficacitate, interval 0,31–0,55. Fără, 0,13–0,29. Nicio condiție identificată de backfire. I²=85.",
+        result: "d=0,29 [0,22–0,35]. Când mesajul spunea că gestul ajută sau că omul îl poate face: 0,31–0,55. Când nu spunea: 0,13–0,29. Nu s-a găsit o situație în care frica să se întoarcă împotriva mesajului. I²=85.",
+        status: "ține",
+      },
+      {
+        cite: "Bigsby & Albarracín, Journal of Communication, 2022",
+        n: "158 de comparații, 19.736 de oameni",
+        result: "Pe intenții și fapte, d = 0,31 în medie. Când mesajul spunea că gestul ajută: d = 0,35. Când nu spunea: d = 0,18. Să-i spui omului și că e în stare să-l facă nu a mai adăugat nimic; singură, fraza asta a fost testată prea rar. 80% din mesaje erau despre sănătate.",
         status: "ține",
       },
       {
         cite: "Peters, Ruiter & Kok, Health Psychology Review, 2013",
-        n: "6 studii care au numărat ce au făcut oamenii; 459 de oameni, adunați din tabelul lor",
+        n: "6 studii, 459 de oameni adunați din tabelul lor; în 4 studii, oamenii au spus singuri ce au făcut",
         result: "Pericolul a mișcat faptele doar când soluția era puternică, d = 0,31, p = 0,036. Cu soluție slabă, semnul a fost invers, dar nesigur, d = −0,31, p = 0,061. Autorii cer ca frica să fie folosită doar după o probă care arată că oamenii chiar cred că pot face gestul și că el ajută.",
         status: "contestat",
       },
@@ -191,14 +203,14 @@ export const part14: Entry[] = [
     summary:
       "Oamenii nu sunt ținte goale. Au o teorie despre cum încearcă alții să-i miște, și o folosesc când recunosc încercarea. Recunoașterea schimbă efectul.",
     mechanism:
-      "Modelul spune că ținta ține minte tacticile, motivele agentului și felul în care ea însăși poate răspunde. Când tentativa devine vizibilă, procesarea se mută de pe mesaj pe tactică. Uneori apare reactanță. Uneori doar o reducere a încrederii.",
+      "Modelul spune că omul ține minte trucurile, motivele celui care vorbește și cum poate răspunde. Când vede încercarea, nu mai judecă mesajul, ci trucul. Uneori se împotrivește. Uneori doar are mai puțină încredere.",
     substrate:
       "Este cunoaștere, nu un reflex. Se învață. Copiii o au mai subțire. Un expert într-o meserie o are mai groasă pe meseria lui, nu pe toate.",
     evidence:
-      "Journal of Consumer Research, 1994. Friestad și Wright au dat cadrul, nu un procent de imunitate. Cercetarea de după arată că marcarea unei tehnici îi reduce prinderea, fără să o anuleze. Cel mai bine măsurată e eticheta de reclamă: la conținut plătit de orice fel, oamenii recunosc mai des reclama, o cred mai puțin și au o părere puțin mai slabă despre marcă (Eisend și colegii, 2020). Doar la influenceri, două sinteze din 2025 nu găsesc o scădere a părerii sau a intenției de cumpărare (Pan și colegii; Liu și Zhao, la care am citit rezumatul).",
+      "Journal of Consumer Research, 1994. Friestad și Wright au dat cadrul, nu un procent de imunitate. Cât pierde o tehnică atunci când e la vedere s-a măsurat cel mai bine la eticheta de reclamă. La conținut plătit de orice fel, oamenii recunosc mai des reclama, o cred mai puțin și au o părere puțin mai slabă despre marcă (Eisend și colegii, 2020). Doar la influenceri, două sinteze din 2025 nu găsesc o scădere a părerii sau a intenției de cumpărare (Pan și colegii; Liu și Zhao). Despre cumpărături adevărate nu au destule date.",
     signature: "În clipa în care vezi tehnica, argumentul pare mai slab, chiar dacă faptele au rămas.",
     recognize: "Întreabă: ce tactică e aici, cine câștigă dacă spun da, și ce aș fi răspuns înainte să o văd.",
-    design: "Spune tactica. Un mesaj care supraviețuiește după ce ai numit-o avea și fapte.",
+    design: "Spune tactica. Un mesaj care supraviețuiește după ce ai numit-o avea și fapte. La o postare plătită scrie „reclamă” la vedere, de la început.",
     refuse: "Nu îți arăt cum să ascunzi tehnica ca să nu fie recunoscută. Reclama plătită și nemarcată e interzisă (Legea 363/2007, anexa 1).",
     limits:
       "Cadrul nu e un vaccin. Oamenii pot vedea tactica și tot să spună da, din datorie, frică sau identitate. A ști nu e a putea ieși. Cifrele sunt pe eticheta de reclamă, nu pe orice tehnică, și spun cât de mult cred oamenii reclama, nu câți o văd.",
@@ -220,7 +232,7 @@ export const part14: Entry[] = [
       {
         cite: "Liu & Zhao, Marketing Letters, 2025",
         n: "37 de studii, 12.721 de oameni",
-        result: "Doar influenceri. Eticheta a crescut recunoașterea reclamei și ținerea de minte a mărcii și a scăzut credibilitatea. Asupra părerii și a intenției de cumpărare nu s-a găsit un efect general. Am citit rezumatul.",
+        result: "Doar influenceri. Cu etichetă, oamenii au recunoscut mai ușor reclama, d = 0,394, și au avut mai puțină încredere în influencer, d = −0,137. Părerea despre marcă, d = 0,014, și intenția de cumpărare, d = −0,035, nu s-au schimbat sigur.",
         status: "mic",
       },
     ],

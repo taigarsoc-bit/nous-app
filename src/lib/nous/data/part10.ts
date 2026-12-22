@@ -5,21 +5,21 @@ export const part10: Entry[] = [
     id: "marker-somatic",
     domain: "creier",
     node: "pfc",
-    title: "Fără semnalul de valoare, alegi mai prost",
+    title: "Semnalul din corp care ar înclina alegerea",
     kicker: "Damasio · markerul somatic",
     summary:
-      "Oamenii cu prefrontalul ventromedial lovit au inteligența intactă, dar într-un joc cu cărți aleg mai des pachetele care pierd pe termen lung. Hotărăsc, doar că prost. Damasio crede că le lipsește un semnal din corp care marchează o variantă ca bună sau rea. Explicația asta e contestată.",
+      "Oamenii cu o zonă din fața creierului lovită, prefrontalul ventromedial, au inteligența neatinsă, dar într-un joc cu cărți aleg mai des pachetele care pierd pe termen lung. Hotărăsc, doar că prost. Damasio crede că le lipsește un semnal din corp care marchează o variantă ca bună sau rea. Explicația asta e contestată.",
     mechanism:
       "În ipoteza lui Damasio, un marker somatic e o senzație învățată, legată de un rezultat viitor: corpul înclină balanța înainte să calculezi. Poate fi și invers: întâi afli ce e bun, apoi reacționează corpul. Altă explicație e că pacienților le e greu să-și schimbe alegerea când jocul se întoarce.",
     substrate:
       "Prefrontal ventromedial, amigdală, semnale viscerale. În proba de la Iowa, pielea celor sănătoși reacționează înainte de cărțile proaste. La pacienți, reacția anticipată lipsește.",
     evidence:
-      "Bechara, Damasio, Damasio și Anderson, Cognition, 1994. Pacienții cu leziune ventromedială continuă pachetele care dau câștig mare și pierdere și mai mare. Controalele trec pe pachetele sigure. Ce înseamnă asta e în discuție. Maia și McClelland, PNAS, 2004, câte 20 de studenți pe condiție: cine alege bine poate spune, aproape mereu, ce pachete sunt bune. Fellows și Farah, Cerebral Cortex, 2005 (am citit rezumatul): greșeala pacienților pare să vină mai ales din greutatea de a-și schimba alegerea. Dunn, Dalgleish și Lawrence, 2006: ipoteza are nevoie de dovezi noi ca să rămână în picioare. Simonovic și colegii, 2019 (am citit rezumatul), 20 de studii: reacția pielii se leagă puțin de alegere, r = 0,22, iar studiile nepublicate pot umfla cifra.",
+      "Bechara, Damasio, Damasio și Anderson, Cognition, 1994. Pacienții cu leziune ventromedială continuă pachetele care dau câștig mare și pierdere și mai mare. Oamenii sănătoși trec pe pachetele sigure. Ce înseamnă asta e în discuție. Maia și McClelland, PNAS, 2004, câte 20 de studenți pe condiție: cine alege bine poate spune, aproape mereu, ce pachete sunt bune. Fellows și Farah, Cerebral Cortex, 2005 (am citit rezumatul): greșeala pacienților pare să vină mai ales din greutatea de a-și schimba alegerea, iar în același joc au ales prost și pacienți cu altă zonă din față lovită. Dunn, Dalgleish și Lawrence, 2006: ipoteza are nevoie de dovezi noi ca să rămână în picioare. Simonovic și colegii, 2019, 20 de studii, 1.364 de oameni sănătoși: reacția pielii s-a legat slab de alegeri mai bune, r = 0,22. Între pachetele bune și cele proaste, reacția s-a deosebit abia cu r = 0,10, iar acolo par să lipsească studii nepublicate.",
     signature: "Știe argumentele și tot alege varianta care arată bine acum și doare mai târziu.",
     recognize: "Dacă omul poate recita pro și contra și tot ia câștigul de acum, poate nu-i lipsește logica, ci o miză simțită.",
-    design: "Fă costul viitor simțit acum: o sumă, o față, o consecință concretă. Nu un tabel.",
-    refuse: "Nu fabrica o emoție ca să înlocuiești o alegere. Un marker mincinos e o capcană, nu un ajutor.",
-    limits: "Sunt șase pacienți și un joc cu cărți, nu viața. Semnalul din corp e o ipoteză contestată: oamenii sănătoși știau și conștient ce pachete sunt bune. Legea nu spune că fără emoție nu poți hotărî și nu dă niciun procent de «decizii emoționale». Nu orice leziune frontală face asta și nu orice indecizie e neurologie.",
+    design: "Fă costul viitor simțit acum: o sumă, un om, o urmare concretă. Nu un tabel. Studiile de aici nu au testat sfatul.",
+    refuse: "Nu fabrica o emoție ca să înlocuiești o alegere. Un semnal mincinos e o capcană, nu un ajutor.",
+    limits: "Sunt șase pacienți și un joc cu cărți, nu viața. Semnalul din corp e o ipoteză contestată: oamenii sănătoși știau și conștient ce pachete sunt bune. Legea nu spune că fără emoție nu poți hotărî și nu dă niciun procent de «decizii emoționale». În joc au greșit și pacienți cu alte leziuni în față, iar o îndoială obișnuită nu e o boală a creierului.",
     tags: ["damasio", "somatic", "emotie", "decizie", "ventromedial", "iowa"],
     related: ["sisteme-duale", "heuristica-afect", "prospect"],
   },
@@ -80,7 +80,7 @@ export const part10: Entry[] = [
     substrate:
       "Evaluare socială rapidă: față, voce, apartenență. Nu e un modul separat. E același circuit care decide dacă cineva e de-al nostru.",
     evidence:
-      "Efectele de atractivitate și de asemănare sunt dintre cele mai replicate în persuasiune. Complimentul funcționează chiar și când e vizibil, până la un punct. Dincolo, devine lingușeală și se întoarce. La vânzarea pe ecran e altfel. Hartmann și colegii, Journal of Marketing Research, 2021, peste 250.000 de postări: pozele cu fața omului lângă produs au strâns mai multe aprecieri, cele cu produsul ținut în mână, mai multe comentarii de cumpărare. În experimentul lor cu 750 de oameni, dorința de cumpărare a fost 4,81 din 7 la poza cu fața și 5,21 la poza cu mâna. Bharadwaj și colegii, Journal of Marketing, 2022 (am citit rezumatul), 99.451 de prezentări în direct: orice emoție arătată de vânzător, și bucuria, s-a legat de vânzări mai mici.",
+      "Efectele de atractivitate și de asemănare sunt dintre cele mai replicate în persuasiune. Complimentul funcționează chiar și când e vizibil, până la un punct. Dincolo, devine lingușeală și se întoarce. La vânzarea pe ecran, două studii arată altceva. Hartmann și colegii, Journal of Marketing Research, 2021, peste 250.000 de postări: pozele cu fața omului lângă produs au strâns mai multe aprecieri, cele cu produsul ținut în mână, mai multe comentarii de cumpărare. Pe 622 de reclame la electronice mici, poza cu mâna a mers cu circa 13% mai multe clicuri decât cea cu fața. Într-un experiment cu 750 de oameni și un burger, dorința de cumpărare a fost 4,81 din 7 la poza cu fața, 5,21 la poza cu mâna și 4,65 la produsul singur. Bharadwaj și colegii, Journal of Marketing, 2022 (am citit rezumatul), 99.451 de prezentări în direct: orice emoție arătată de vânzător, și bucuria, s-a legat de vânzări mai mici.",
     signature: "Da-ul vine înaintea argumentului, și vine cu un zâmbet.",
     recognize: "Dacă ți-a plăcut omul și abia apoi ai auzit cererea, ai luat-o pe ruta simpatiei.",
     design: "Fii clar și respectuos. Nu cumpăra plăcerea. O cerere cinstită nu are nevoie de un compliment ca să treacă.",

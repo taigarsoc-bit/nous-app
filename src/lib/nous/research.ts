@@ -58,8 +58,8 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Freedman & Fraser, JPSP, 1966, exp. 2",
       n: "aceeași temă și aceeași sarcină N=25; control cu o singură cerere N=24",
-      result: "76% au acceptat panoul mare după semnul mic de condus prudent, față de 16,7% întrebați doar de panou. Măsura e acordul, nu panoul montat. Celula e mică.",
-      status: "ține",
+      result: "76% au acceptat panoul mare după semnul mic de condus prudent, față de 16,7% întrebați doar de panou. E acordul, nu panoul montat. Grupul e mic, iar studiile de după au găsit diferențe mult mai mici.",
+      status: "mic",
     },
   ],
   "angajament-prealabil": [
@@ -478,9 +478,9 @@ export const researchById: Record<string, Protocol[]> = {
     },
     {
       cite: "Simonovic, Stupple, Gale & Sheffield, Cognitive, Affective & Behavioral Neuroscience, 2019",
-      n: "20 de studii; 15 în prima analiză, 8 în a doua",
+      n: "20 de studii, 1.364 de oameni sănătoși",
       result:
-        "Reacția pielii dinaintea alegerii s-a legat de o alegere mai bună, r = 0,22. Între pachetele bune și cele proaste, diferența de reacție a fost r = 0,10. Autorii spun că studiile nepublicate și metodele amestecate pun cifrele la îndoială. Am citit rezumatul.",
+        "Reacția pielii dinaintea alegerii s-a legat slab de alegeri mai bune, r = 0,22, interval 0,17–0,27, în 15 studii. Între pachetele bune și cele proaste, diferența de reacție a fost r = 0,10, interval 0,04–0,16, în 8 studii, cu semne că lipsesc studii nepublicate. Autorii văd un sprijin pentru ipoteză, dar spun că metodele amestecate îl pun la îndoială.",
       status: "contestat",
     },
   ],
