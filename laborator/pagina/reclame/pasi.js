@@ -434,11 +434,13 @@ function readLook(v, ctx, stopped) {
     verdicts,
     at: new Date().toISOString(),
   };
+  /* o pagină are mereu text; o poză obișnuită poate să n-aibă, iar atunci „” e răspunsul întreg */
+  const readable = !!read || (isAny(doc.kind) && typeof v.citit === "string");
   return {
     asked: ask.length,
     got: ask.filter((id) => verdicts[id]).length,
     blind: ask.filter((id) => verdicts[id]?.r === "?").length,
-    whole: !stopped && (!wants || !!texts) && (!adWantsRead(doc, pics) || !!read),
+    whole: !stopped && (!wants || !!texts) && (!adWantsRead(doc, pics) || readable),
   };
 }
 async function stepLookR(ctx) {

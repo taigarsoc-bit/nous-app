@@ -458,9 +458,11 @@ const rHow = (kind) =>
           R_HOW[2],
         ]
       : R_HOW;
+/* câți din 100 fac, de obicei, ce li se cere: la un mesaj între cunoscuți mult mai mulți decât la o reclamă */
+const rBases = (kind) => (isAny(kind) ? [5, 10, 25] : [1, 2, 5]);
 const rFew = (kind) =>
   isAny(kind)
-    ? "<b>La atâția oameni ajungi rar.</b> Atunci arată-l la trei-cinci oameni ca aceia pentru care e făcut și întreabă-i: despre ce e vorba? Ce ai de făcut? Ce n-ai înțeles? Nu spune care variantă merge mai bine, dar arată repede ce nu e limpede. E practică, nu o măsurătoare."
+    ? "<b>Dacă n-ai atâția oameni</b>, arată-l la trei-cinci oameni ca aceia pentru care e făcut și întreabă-i: despre ce e vorba? Ce ai de făcut? Ce n-ai înțeles? Nu spune care variantă merge mai bine, dar arată repede ce nu e limpede. E practică, nu o măsurătoare."
     : R_FEW;
 function secTestR(doc) {
   const base = fnum(doc.base),
@@ -469,7 +471,14 @@ function secTestR(doc) {
     n == null ? "nu se poate: ar trece de 100 din 100" : `${fmt(n)} ${de(n)}oameni`;
   const table = has
     ? `<ul class="lessons">${R_GROW.map((g) => `<li>ca să prinzi ${g === 1 ? "o dublare" : `o creștere cu ${g * 100}%`} (de la ${n2(base)} la ${n2(base * (1 + g))} din 100): <b>${people(adNeed(base / 100, g))}</b></li>`).join("")}</ul>`
-    : `<div class="scroll"><table><thead><tr><th>Acum fac ce vrei</th>${R_GROW.map((g) => `<th>${g === 1 ? "dublu" : `cu ${g * 100}%`}</th>`).join("")}</tr></thead><tbody>${[1, 2, 5].map((b) => `<tr><td><b>${b} din 100</b></td>${R_GROW.map((g) => `<td class="n">${fmt(adNeed(b / 100, g))}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    : `<div class="scroll"><table><thead><tr><th>Acum fac ce vrei</th>${R_GROW.map((g) => `<th>${g === 1 ? "dublu" : `cu ${g * 100}%`}</th>`).join("")}</tr></thead><tbody>${rBases(
+        doc.kind,
+      )
+        .map(
+          (b) =>
+            `<tr><td><b>${b} din 100</b></td>${R_GROW.map((g) => `<td class="n">${fmt(adNeed(b / 100, g))}</td>`).join("")}</tr>`,
+        )
+        .join("")}</tbody></table></div>`;
   return `<ol class="lessons">${rHow(doc.kind)
     .map((x) => `<li>${x}</li>`)
     .join("")}</ol>

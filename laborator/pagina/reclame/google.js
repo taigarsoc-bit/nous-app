@@ -161,7 +161,9 @@ const gHas = (line, phrase) => {
 /* ---------- ce nu primește Google într-un rând ---------- */
 const G_SIGNS =
   /[\u00b7\u2022\u2190-\u21ff\u25a0-\u27bf\u2b00-\u2bff]|(?![©®™])\p{Extended_Pictographic}/gu;
-const G_PHONE = /(?<![\d.,])(?:\+?40|0040|0)[\s.-]?[2378]\d{1,2}(?:[\s.-]?\d{2,3}){2,3}(?!\d)/;
+/* un „40” fără plus e telefon doar lipit de celelalte cifre; „mărimi 40 38 36 34” nu e */
+const G_PHONE =
+  /(?<![\d.,])(?:\+\s?40|0040|0|40(?=[2378]\d{8}(?!\d)))[\s.-]?[2378]\d{1,2}(?:[\s.-]?\d{2,3}){2,3}(?!\d)/;
 const G_CLICK =
   /\b(?:clic|click|apasa(?:ti)?) (?:aici|pe (?:reclama|anunt|link))[a-z]*|\bclick here\b/;
 const G_BAIT =
@@ -236,20 +238,22 @@ function gCheck(G, o, { rule, na, ask, unread, money, fold, price, C }) {
     rule(
       "r47",
       !long.length,
-      long.length
-        ? long
-            .map(
-              (x) =>
-                `${gAt(x)} are ${gSigns(x.n)}, încap ${G_MAX[x.k]}, deci scoate ${x.n - G_MAX[x.k]}: „${cut(x.t, 100)}”`,
-            )
-            .join("; ")
-        : ["t", "d"]
-            .filter((k) => G[k].length)
-            .map(
-              (k) =>
-                `${k === "t" ? "cel mai lung titlu" : "cea mai lungă descriere"} are ${top(k).n} din ${G_MAX[k]}`,
-            )
-            .join(", ") + " de semne",
+      long.length > 3
+        ? `${long.length} rânduri nu încap: ${long.map((x) => `${gAt(x)} (${x.n} din ${G_MAX[x.k]})`).join(", ")}. Scoate din fiecare cât e peste`
+        : long.length
+          ? long
+              .map(
+                (x) =>
+                  `${gAt(x)} are ${gSigns(x.n)}, încap ${G_MAX[x.k]}, deci scoate ${x.n - G_MAX[x.k]}: „${cut(x.t, 100)}”`,
+              )
+              .join("; ")
+          : ["t", "d"]
+              .filter((k) => G[k].length)
+              .map(
+                (k) =>
+                  `${k === "t" ? "cel mai lung titlu" : "cea mai lungă descriere"} are ${top(k).n} din ${G_MAX[k]}`,
+              )
+              .join(", ") + " de semne",
     );
   /* câte sunt, fără cele scrise la fel */
   const n = { t: 0, d: 0 };
@@ -490,7 +494,7 @@ function readSet(v, ctx) {
     set = { t: [], d: [] },
     refused = [],
     place = gAdd(set, refused, v, ctx);
-  if (!set.t.length || !set.d.length) return null;
+  if (!set.t.length && !set.d.length) return null;
   gFill(set, doc);
   /* „t3”, „Titlul 1”, „descrierea 2”: felul și numărul */
   const spot = (x) => /^(t|d)[a-z]*\s*(\d+)/.exec(foldA(x).trim())?.slice(1) || [];

@@ -153,6 +153,7 @@ function adSync() {
     search = isSearch(kind),
     calls = adCalls(kind);
   adAsks(kind);
+  adDayBox();
   $("#rTextLab").textContent = R_TEXT[kind];
   $("#rCalls").textContent = `${calls} ${de(calls)}cereri`;
   /* la „altceva”, ce este materialul ajută și fără Claude: la un toast, laudele sunt la locul lor */
@@ -194,8 +195,13 @@ function adSync() {
 }
 /* la o reclamă nepublicată ziua e azi, deci nu mai întreb de ea; setFmt cheamă funcția la orice schimbare */
 function adDayBox() {
-  const off = fmtNow() === "ad" && !$("#nPosted").checked;
-  for (const x of [$("#nDay"), document.querySelector("label[for=nDay]")]) x.hidden = off;
+  const ad = fmtNow() === "ad",
+    off = ad && !$("#nPosted").checked,
+    label = document.querySelector("label[for=nDay]");
+  for (const x of [$("#nDay"), label]) x.hidden = off;
+  /* întrebarea obișnuită se ține minte aici: funcția rulează și înainte ca bucata asta de pagină să fie citită toată */
+  S.dayAsk ??= label.textContent;
+  label.textContent = ad && isAny($("#rKind").value) ? "Ziua în care l-ai folosit" : S.dayAsk;
   /* câmpul e obligatoriu, iar unul gol și ascuns ar opri formularul fără nicio vorbă */
   if (off && !$("#nDay").value) $("#nDay").value = today();
 }

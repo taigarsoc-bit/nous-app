@@ -16,6 +16,7 @@ const names = [
   "growSet",
   "gBare",
   "gFit",
+  "gLacks",
   "gLen",
   "gRead",
   "gSame",
@@ -24,6 +25,7 @@ const names = [
   "newInAd",
   "putRulesR",
   "readAdvice",
+  "readLook",
   "readSet",
   "readVerdict",
   "rewritePromptG",
@@ -191,6 +193,18 @@ describe("altceva: ce înșală sau apasă pe om e oprit", () => {
     ])
       stops("r28", "mesaj", text);
   });
+  it("un tratament pentru altceva decât o boală nu e o promisiune de vindecare", () => {
+    for (const [what, text] of [
+      ["salon", "Tratament pentru ten gras, 45 de minute, 180 de lei."],
+      ["firmă de dezinsecție", "Tratament împotriva gândacilor, la bloc sau la casă."],
+      ["mesaj", "Mama are nevoie de un tratament pentru diabet. Cunoașteți un medic bun?"],
+      ["cabinet de kinetoterapie", "Tratament pentru dureri de spate, cu programare."],
+    ])
+      for (const kind of [ANY, GOOGLE]) {
+        const got = rule(kind, "r28", { what, text });
+        assert.ok(got.ok || got.na, `${kind}, ${what}: ${got.detail}`);
+      }
+  });
   it("o plată care se reînnoiește singură și o rată fără suma întreagă", () => {
     stops(
       "r26",
@@ -314,6 +328,13 @@ describe("reclama din căutarea Google: ce nu merge", () => {
       got.detail,
       "titlul 1 are 39 de semne, încap 30, deci scoate 9: „Rucsac de oraș pentru laptop de 15 inch”",
     );
+    // Cu multe rânduri prea lungi, lista rămâne scurtă.
+    const many = rule(GOOGLE, "r47", {
+      ...BAG,
+      text: SET.replace(/^(Rucsac|Laptopul|Din|Alege).*$/gm, "$& și încă ceva pe lângă"),
+    });
+    assert.match(many.detail, /^5 rânduri nu încap: titlul 1 \(42 din 30\), titlul 2 /);
+    assert.ok(many.detail.length < 420);
     const edge = swap("Rucsac pentru laptop", "a".repeat(30));
     assert.ok(rule(GOOGLE, "r47", { ...BAG, text: edge }).ok, "30 de semne încap");
   });
@@ -385,8 +406,14 @@ describe("reclama din căutarea Google: ce nu merge", () => {
       assert.ok(got.stop && !got.ok, `${title}: ${got.detail}`);
       assert.match(got.detail, say);
     }
-    // Un singur „!” sau o prescurtare e un sfat, nu o oprire.
-    for (const title of ["Rucsac de oraș!", "Rucsac cu port USB-C", "Rucsac cu LED și RFID"])
+    // Un singur „!” sau o prescurtare e un sfat, nu o oprire; niște mărimi nu sunt un telefon.
+    for (const title of [
+      "Rucsac de oraș!",
+      "Rucsac cu port USB-C",
+      "Rucsac cu LED și RFID",
+      "Cizme: 40 38 36 34",
+      "Rucsac 20 L, nr. 0 la greutate",
+    ])
       assert.ok(!why(title).stop || why(title).ok, title);
   });
   it("un titlu care continuă altul nu se înțelege singur", () => {
@@ -568,9 +595,12 @@ describe("setul nou pentru Google, numărat din nou de pagină", () => {
     assert.equal(gFit("Rucsac de oraș cu un loc separat pentru laptop", "t"), null);
     assert.equal(gFit("Rucsac, cu un loc separat pentru laptopul tău", "t"), null);
   });
-  it("fără titluri sau fără descrieri bune nu se arată un set", () => {
+  it("fără niciun rând bun nu se arată un set; cu prea puține, spune că nu ajunge", () => {
     assert.equal(readSet({}, make()), null);
-    assert.equal(readSet({ titluri: [{ t: "Rucsac de oraș" }], descrieri: [] }, make()), null);
+    assert.equal(readSet({ titluri: ["CUMPĂRĂ ACUM!!!"], descrieri: [] }, make()), null);
+    const short = readSet({ titluri: ["Rucsac de oraș"], descrieri: [] }, make({ raw: "Rucsac" }));
+    assert.deepEqual(P.gLacks(short.main.set), { t: 13, d: 4 });
+    assert.ok(short.main.score.left.some((r) => r.id === "r48" && r.stop));
   });
   it("sfaturile pentru un rând trebuie să încapă, iar citatele scapă de numărătoarea paginii", () => {
     const ctx = make(),
@@ -686,6 +716,16 @@ describe("altceva: propozițiile paginii se potrivesc și la un meniu", () => {
     }
     assert.equal(of(1).r38.asks, "oameni");
     assert.ok(of(0).r38.na);
+  });
+  it("o poză fără niciun text e citită întreagă, nu un pas de reluat", () => {
+    const look = (kind) => {
+      const doc = { kind, what: "poză", raw: "", pics: 1, analysis: {} };
+      const ctx = { doc, A: doc.analysis, pack: { blobs: [1] } };
+      const v = { vad: "O curte cu un cireș.", oameni: false, texte: [], citit: "", reguli: {} };
+      return P.readLook(v, ctx, false).whole;
+    };
+    assert.ok(look(ANY));
+    assert.ok(!look("pagina-acasa"), "o pagină are mereu text");
   });
   it("cine cere un nume primește nume noi; altfel, un nume nou e o invenție", () => {
     const names = (what) =>

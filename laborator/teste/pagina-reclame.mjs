@@ -640,7 +640,15 @@ export function adCases({ check, open, idle, done, again, failed, analyse, clip 
     await fill(tab, NOTE);
     for (const id of ["#rPlats", "#rBase", "#rSearch", "#rPage"])
       assert.ok(!(await tab.isVisible(id)), id);
-    // Un termen scris altfel nu deschide singur prețurile.
+    // Ziua se întreabă cu vorbele potrivite, iar la un clip întrebarea rămâne cea dinainte.
+    const day = () => tab.textContent("label[for=nDay]");
+    await tab.check("#nPosted");
+    assert.equal(await day(), "Ziua în care l-ai folosit");
+    await tab.uncheck("#nPosted");
+    await tab.locator(".seg label").nth(0).click();
+    assert.match(await day(), /^Data postării/);
+    await tab.locator(".seg label").nth(2).click();
+    // O reducere scrisă în text nu deschide singură prețurile.
     await tab.evaluate(() => (document.querySelector("#rPrice").open = false));
     await tab.fill("#nScript", `${NOTE.text}\nPrețul e redus cu 20%.`);
     await tab.waitForFunction(() => document.querySelector("#rPriceTag").textContent);
