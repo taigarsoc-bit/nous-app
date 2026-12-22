@@ -8,18 +8,18 @@ export const part1: Entry[] = [
     title: "Două sisteme de gândire",
     kicker: "Kahneman · proces dual",
     summary:
-      "Mintea are un mod rapid, asociativ, mereu pornit, și un mod lent, care verifică. Cel lent e scump. De obicei doar aprobă ce a propus deja cel rapid.",
+      "Mintea are un mod rapid, mereu pornit, și un mod lent, care verifică. Cel lent cere efort și de obicei doar aprobă ce a propus deja cel rapid.",
     mechanism:
-      "Sistemul 1 produce impresii și răspunsuri fluente: recunoaștere, amenințare, citirea unei fețe. Sistemul 2 intră la conflict, noutate sau când o regulă trebuie ținută în minte. Nu e un homunculus înțelept. E un controlor cu bandă îngustă.",
+      "Sistemul 1 dă impresii și răspunsuri care vin de la sine: recunoaștere, amenințare, citirea unei fețe. Sistemul 2 intră când ceva nu se potrivește, când apare ceva nou sau când trebuie ținută minte o regulă. Nu e un om mic și înțelept din cap. E un controlor care poate urmări puține lucruri deodată.",
     substrate:
-      "Automatismele stau pe circuite cortico-striate și pe evaluări învățate. Regula și inhibiția unui răspuns dominant recrutează prefrontalul dorsolateral și cingulatul anterior.",
+      "La Frederick s-au numărat răspunsurile corecte la trei întrebări, nu s-a scanat creierul. În alte studii, când trebuie ținută o regulă sau oprit un răspuns grăbit, lucrează mai mult zone din fața creierului.",
     evidence:
-      "Frederick, 2005: 3.428 de răspunsuri în 35 de studii, mai ales studenți. Media la testul de reflecție a fost 1,24 din 3. 33% au avut scor 0. 17% au avut scor 3. La MIT media a fost 2,18, la Toledo 0,57. Evans și Stanovich au separat tipuri de procese, nu două creiere.",
+      "Frederick, 2005: 3.428 de oameni în 35 de studii, mai ales studenți. Media la testul de reflecție a fost 1,24 din 3. 33% au avut scor 0. 17% au avut scor 3. La MIT media a fost 2,18, la Toledo 0,57. Evans și Stanovich au separat tipuri de procese, nu două creiere. DeWall și colegii, Emotion Review, 2016 (am citit rezumatul): emoția simțită pe loc a prezis ce fac sau ce judecă oamenii în 22% din testele adunate; emoția la care te aștepți după, în 87%, dar acolo testele sunt puține. Cifra de «95%» circula ca regulă aproximativă despre gândirea neconștientă (Lakoff și Johnson, 1999; am citit un fragment). Într-un interviu din 2003, profesorul Gerald Zaltman de la Harvard o leagă de deciziile de cumpărare, iar o recenzie a cărții lui, în Times Higher Education, spune că nu arată cum a calculat-o.",
     signature: "Răspuns imediat, încredere mare, justificare construită după.",
-    recognize: "Când concluzia a venit înaintea argumentului, Sistemul 2 face doar relații publice.",
+    recognize: "Dacă ai avut întâi concluzia și abia apoi argumentele, mintea lentă doar a căutat motive pentru ea.",
     design: "Mută deciziile grele într-un moment lent: pauză, regulă scrisă, a doua privire de la cineva care nu a văzut prima impresie.",
-    refuse: "Nu trata oamenii ca pe niște iraționali de exploatat. Capcana etică e un mediu care se hrănește doar din viteză, fără o ieșire lentă.",
-    limits: "Metafora nu e anatomie. Nu există un comutator. «95% din decizii sunt emoționale» nu e din Kahneman și nu e măsurat. Multe erori vin din cunoaștere lipsă, nu din lene.",
+    refuse: "Nu grăbi omul ca să nu apuce să gândească. Lasă-i timp și o cale ușoară să spună nu.",
+    limits: "Metafora nu e anatomie. Nu există un comutator. «95% din decizii sunt emoționale» nu e din Kahneman și nu e măsurat: cifra vorbea despre gândirea neconștientă, iar neconștient nu înseamnă emoțional. Multe greșeli vin din lipsa de cunoștințe, nu din lene.",
     tags: ["sistem 1", "sistem 2", "kahneman", "decizie", "intuitie", "control", "frederick", "crt", "reflectie"],
     related: ["control-executiv", "conflict-acc", "prospect"],
   },
@@ -74,20 +74,20 @@ export const part1: Entry[] = [
     title: "Saliență și amenințare",
     kicker: "Amigdală · nu centrul fricii",
     summary:
-      "Amigdala marchează ce e relevant acum și împinge atenția și memoria spre acel lucru. Frica e unul dintre lucrurile relevante, nu singurul.",
+      "Amigdala, o zonă mică din creier, marchează ce contează acum și trage atenția și memoria spre acel lucru. Frica e doar unul dintre lucrurile care contează.",
     mechanism:
-      "Un stimul neutru legat de ceva intens devine el însuși urgent. Extincția nu șterge urma. Învață o frână nouă, care ține doar în contextul în care a fost învățată.",
+      "Un lucru neutru legat de ceva puternic ajunge să pară și el urgent. Când legătura se stinge, urma nu dispare. Se învață o frână nouă, care ține mai ales în locul în care a fost învățată.",
     substrate:
-      "Bazolateral pentru asociație, central pentru ieșirile autonome. Prefrontalul ventromedial ține extincția. Hipocampul spune în ce context e valabilă frâna.",
+      "Scanări ale creierului, adunate din sute de studii, și teste pe oameni cu amigdala vătămată pe ambele părți. Frâna ține de partea din față a creierului, iar locul în care e valabilă, de hipocamp.",
     evidence:
-      "Leziunile reduc recunoașterea fricii în fețe și condiționarea aversivă. Cazul S.M. e cel mai studiat. Meta-analizele arată răspuns și la saliență pozitivă.",
+      "Oamenii cu amigdala vătămată pe ambele părți recunosc mai greu frica de pe fețe, dar nu toți: din nouă, unii aveau o greutate mare, alții erau aproape normali (Adolphs și colegii, Neuropsychologia, 1999). Cel mai studiat e cazul S.M. În 385 de studii cu scanarea creierului, amigdala a răspuns mai des la ce stârnea emoție decât la ce era neutru, inclusiv la lucruri plăcute, iar la frică și dezgust mai des decât la bucurie (Costafreda și colegii, Brain Research Reviews, 2008). La amândouă am citit rezumatul.",
     signature: "Atenția se lipește. Corpul se pregătește înaintea poveștii. Memoria rămâne vie și îngustă.",
-    recognize: "Un mesaj care ridică pulsul înainte de cifră capturează saliența. Întreabă ce ai omis cât timp te uitai la amenințare.",
-    design: "Frica mișcă doar împreună cu o acțiune clară și fezabilă. Fără eficacitate produce evitare.",
+    recognize: "Un mesaj care te sperie înainte să-ți dea o cifră ți-a prins deja atenția. Întreabă-te ce ai scăpat din vedere cât te uitai la amenințare.",
+    design: "Lângă un pericol real spune și un gest care chiar ajută și pe care omul îl poate face. Fără el, frica schimbă puțin, și nici asta sigur.",
     refuse: "Nu ridica frica ca să vinzi o scăpare falsă.",
     limits: "Nu diagnostica pe nimeni dintr-o reacție. Frica socială și cea fizică nu sunt identice.",
     tags: ["amigdala", "frica", "amenintare", "conditionare", "salienta"],
-    related: ["axa-stres", "memorie-context", "scarcitate"],
+    related: ["axa-stres", "memorie-context", "scarcitate", "apel-frica"],
     protocols: [
       {
         cite: "Costafreda, Brammer, David & Fu, Brain Research Reviews, 2008",

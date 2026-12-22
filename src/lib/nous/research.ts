@@ -58,8 +58,8 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Freedman & Fraser, JPSP, 1966, exp. 2",
       n: "aceeași temă și aceeași sarcină N=25; control cu o singură cerere N=24",
-      result: "76% au acceptat panoul mare după semnul mic de condus prudent, față de 16,7% întrebați doar de panou. Măsura e acordul, nu panoul montat. Celula e mică.",
-      status: "ține",
+      result: "76% au acceptat panoul mare după semnul mic de condus prudent, față de 16,7% întrebați doar de panou. E acordul, nu panoul montat. Grupul e mic, iar studiile de după au găsit diferențe mult mai mici.",
+      status: "mic",
     },
   ],
   "angajament-prealabil": [
@@ -349,10 +349,10 @@ export const researchById: Record<string, Protocol[]> = {
   ],
   simpatie: [
     {
-      cite: "Literatura de atractivitate și asemănare",
-      n: "efecte replicate, fără un procent unic cinstit",
-      result: "Spunem da mai des celor care ne plac, ne seamănă sau ne complimentează. Dincolo de un punct, complimentul se citește ca lingușeală și se întoarce.",
-      status: "ține",
+      cite: "Grant, Fabrigar & Lim, Basic and Applied Social Psychology, 2010",
+      n: "două studii; rezumatul citit nu spune câți oameni",
+      result: "În ambele studii, un compliment a crescut acordul față de grupul fără compliment. Cel care îl făcea a părut și mai plăcut, dar nu de aceea au spus oamenii da.",
+      status: "mic",
     },
   ],
   reactanta: [
@@ -446,7 +446,7 @@ export const researchById: Record<string, Protocol[]> = {
   "sisteme-duale": [
     {
       cite: "Frederick, Journal of Economic Perspectives, 2005",
-      n: "3.428 de răspunsuri, 35 de studii, mai ales studenți",
+      n: "3.428 de oameni, 35 de studii, mai ales studenți",
       result:
         "Media a fost 1,24 din 3. 33% au avut scor 0, 17% scor 3. MIT 2,18, Toledo 0,57. „10 cenți” e răspunsul rapid greșit. Testul măsoară oprirea, nu un al doilea creier.",
       status: "ține",
@@ -502,8 +502,15 @@ export const researchById: Record<string, Protocol[]> = {
       cite: "Bechara, Damasio, Damasio & Anderson, Cognition, 1994",
       n: "6 pacienți cu leziune ventromedială, 4 bărbați și 2 femei; 44 de controale sănătoase; 9 controale cu alte leziuni",
       result:
-        "Controalele au tras mai mult din pachetele care câștigă pe termen lung. Pacienții au tras mai mult din pachetele cu câștig mare și pierdere și mai mare. E un eșantion mic, de leziune, nu o regulă pentru orice decizie.",
-      status: "ține",
+        "Controalele au tras mai mult din pachetele care câștigă pe termen lung. Pacienții au tras mai mult din pachetele cu câștig mare și pierdere și mai mare. E un eșantion mic, de leziune, nu o regulă pentru orice decizie. Că pacienții aleg prost s-a mai văzut; că lipsa semnalului din corp e cauza e contestat.",
+      status: "contestat",
+    },
+    {
+      cite: "Simonovic, Stupple, Gale & Sheffield, Cognitive, Affective & Behavioral Neuroscience, 2019",
+      n: "20 de studii, 1.364 de oameni sănătoși",
+      result:
+        "Reacția pielii dinaintea alegerii s-a legat slab de alegeri mai bune, r = 0,22, interval 0,17–0,27, în 15 studii. Între pachetele bune și cele proaste, diferența de reacție a fost r = 0,10, interval 0,04–0,16, în 8 studii, cu semne că lipsesc studii nepublicate. Autorii văd un sprijin pentru ipoteză, dar spun că metodele amestecate îl pun la îndoială.",
+      status: "contestat",
     },
   ],
   "creier-politic": [
@@ -967,15 +974,22 @@ export const researchById: Record<string, Protocol[]> = {
       cite: "Cialdini, Influence, 1984; Pre-Suasion, 2016",
       n: "șapte principii, nu un singur N",
       result:
-        "Reciprocitatea și dovada socială au cele mai solide probe de teren din atlas. Angajamentul și raritatea țin în multe studii și cad în altele. Unitatea e cea mai nouă și cea mai subțire. Nu trata lista ca pe șapte legi egale.",
+        "Reciprocitatea și dovada socială au cele mai multe probe de teren din atlas. Angajamentul și raritatea țin în multe studii și cad în altele. Unitatea e cea mai nouă și cea mai subțire. Nu trata lista ca pe șapte legi egale.",
       status: "ține",
     },
     {
       cite: "Goldstein, Cialdini & Griskevicius, JCR, 2008, exp. 2",
       n: "1.595 de ocazii, 53 de zile, un hotel",
       result:
-        "Dovada socială, pe un prosop: norma din camera aceasta a dus la 49,3% reutilizare, față de 42,8% la celelalte trei norme descriptive luate împreună. χ²(1, N=1.318) = 4,18, p < 0,05, φ = 0,06. E un hotel și un comportament ieftin; în alte hoteluri nu a ieșit la fel. Nu testează celelalte șase principii.",
+        "Dovada socială, pe un prosop: norma din camera aceasta a dus la 49,3% reutilizare, față de 42,8% la celelalte trei norme descriptive luate împreună. χ²(1, N=1.318) = 4,18, p < 0,05, φ = 0,06. În două hoteluri germane, 724 și 204 ocazii, mesajele despre ce fac alții nu au mers mai bine decât cel de mediu (Bohner și Schlüter, 2014). Sintezele nu se înțeleg. Nu testează celelalte șase principii.",
       status: "contestat",
+    },
+    {
+      cite: "Luguri & Strahilevitz, Journal of Legal Analysis, 2021, exp. 2",
+      n: "3.777 de adulți din Statele Unite, eșantion ponderat după recensământ",
+      result:
+        "Aceeași ofertă, spusă altfel. Fără scurtătură au acceptat 14,8%. Cu «alți 1.657 au acceptat», 22,1%. Cu «mai sunt trei locuri, expiră în 60 de secunde» și cronometru, 14,3%, adică la fel. Oferta și mesajele erau făcute pentru test. Celelalte principii nu au fost comparate.",
+      status: "mic",
     },
   ],
   "energie-libera": [
