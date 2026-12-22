@@ -39,6 +39,16 @@ judecat tu. Ce confirmă omul adaugi la `--adevarat`; ce nu a confirmat nu trece
 La o reclamă video, trece scenariul și prin `npm run filtru -- clip lucru/text.txt`: acolo sunt regulile despre cât stau
 oamenii, învățate pe clipuri. Una spune dacă rămân, cealaltă dacă înțeleg ce vinzi.
 
+La o poză fără text: `npm run filtru -- poza-produs --imagine lucru/citit.json`.
+
+## Clipuri și filme
+
+Aceiași pași, cu alte reguli: `npm run filtru -- clip lucru/text.txt --cuvant "impozit PFA"` sau
+`npm run filtru -- film lucru/scenariu.txt --titlu "De ce a dispărut lacul"`. `--cuvant` e cuvântul pe care l-ar căuta
+cineva; lipsește dacă nu contează. La un film, titlurile capitolelor stau pe rânduri separate. Apoi răspunzi la întrebări
+(partea 3), treci textul prin legi (partea 4) și îi dai omului: ce îl ține pe spectator, trei lucruri de reparat și textul
+nou. Un text nou nu aduce fapte, nume sau cifre care nu erau. Nu spune câte vizualizări o să ia.
+
 ## 3. Răspunde la întrebările de judecat
 
 La fiecare răspunzi DA, NU sau NU SE APLICĂ, cu un citat sau cu ce se vede. Fără citat, răspunsul e „nu știu”, nu DA.
@@ -87,8 +97,9 @@ Totul e explicat, cu surse, în [cercetare/masurare.md](cercetare/masurare.md). 
 
 1. **O singură diferență**, ambele variante în aceleași zile, cel puțin două săptămâni întregi. Diferența să fie mare: altă
    ofertă, altă promisiune, altă poză. Nu culoarea butonului.
-2. **Scrii dinainte la câte comenzi în total te oprești.** Câștigă varianta care ajunge în față cu destule comenzi: la 50 în
-   total, 16; la 100, 23; la 200, 32. Dacă nu ajunge, scrii „nu știm”. Așa te poți uita zilnic fără să te păcălești.
+2. **Scrii dinainte la câte comenzi în total te oprești.** Păstrezi varianta care ajunge în față cu destule comenzi: la 50 în
+   total, 16; la 100, 23; la 200, 32. Dacă niciuna nu ajunge, păstrezi ce e mai simplu sau mai ieftin. Așa te poți uita
+   zilnic fără să te păcălești.
 3. **Numeri comenzi.** Adăugările în coș și vizitele pe pagina produsului sunt indicii. Aprecierile și vizualizările, nimic.
 4. **Zero comenzi** înseamnă „nu merge” abia după de trei ori clicurile din care aștepți una: dacă vinzi la 2 din 100, după
    150 de clicuri.
@@ -106,9 +117,9 @@ Câți oameni trebuie să vadă fiecare variantă, ca să prinzi diferența de 8
 | 10 din 100    | 3.800           | 700             | 200                             |
 
 **Ce variantă păstrezi și ce scrii în Nous sunt două lucruri.** Pragul de la punctul 2 îți spune cu ce mergi mai departe.
-Cât de tare ai voie să spui „am învățat” hotărăște unealta: `semn` dacă întâmplarea ar da diferența cel mult o dată la 5
-teste, `regula` cel mult o dată la 100 și cel puțin 30 de comenzi la fiecare variantă, sau două teste care se adună. Se poate
-să păstrezi varianta din față și să scrii totuși „nu știm”.
+Cât de tare ai voie să spui „am învățat” hotărăște unealta, după pragurile din partea 4 a
+[regulilor](../REGULI-COMUNE.md). De aceea se poate să păstrezi varianta din față și să scrii totuși „nu știm”, sau invers:
+41 de comenzi față de 25 nu ajung la avansul de 19, dar ajung pentru un `semn`.
 
 Un magazin mic ajunge rar la numerele din tabel. Atunci repară întâi ce e sigur greșit, testează schimbări mari și repetă același
 test: două teste mici, în aceeași direcție, se adună (`--repeta`).

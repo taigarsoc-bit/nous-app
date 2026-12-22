@@ -1,7 +1,7 @@
 ---
 titlu: Relația parasocială trece de la „mort” la „ține”
 tema: lege:parasocial
-hotarare: raman-amandoua
+hotarare: statut-schimbat
 data: 2026-12-22
 ---
 

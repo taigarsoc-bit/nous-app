@@ -182,14 +182,15 @@ export function arata(r, log = console.log) {
   for (const item of r.invatat)
     log(`  [${item.stare === "regula" ? "regulă" : "semn"}] ${item.text}`);
   log(
-    "\nApoi: treci textul prin legile din laborator/gata/nous_atlas.json (npm run laborator îl face) și spune-i omului întâi ce oprește publicarea, apoi trei lucruri de reparat, apoi textul rescris. Pașii: reclame/FILTRU.md.",
+    "\nApoi: treci materialul prin toate legile (npm run legi le arată pe scurt, npm run legi -- nume nume, întregi) și spune-i omului întâi ce oprește publicarea, apoi trei lucruri de reparat, apoi textul rescris. Pașii: reclame/FILTRU.md.",
   );
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
     const { fel, fisier, json, imagine, ...o } = argumente(process.argv.slice(2));
-    if (!FELURI.includes(fel) || !fisier) {
+    // O poză poate să nu aibă niciun text: ajunge ce s-a citit de pe ea.
+    if (!FELURI.includes(fel) || !(fisier || imagine)) {
       console.log(
         `Folosire: npm run filtru -- FEL FIȘIER [opțiuni]\nFeluri: ${FELURI.join(", ")}\n${Object.entries(
           OPTIUNI,
@@ -199,7 +200,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       );
       process.exit(1);
     }
-    const text = fs.readFileSync(fisier === "-" ? 0 : fisier, "utf8");
+    const text = fisier ? fs.readFileSync(fisier === "-" ? 0 : fisier, "utf8") : "";
     const r = filtreaza(
       fel,
       text,

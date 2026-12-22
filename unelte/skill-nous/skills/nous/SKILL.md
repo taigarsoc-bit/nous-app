@@ -58,10 +58,22 @@ document nou în colecția `treceri`, ca omul să vadă tot ce a trecut:
 
 ```json
 {
-  "data": "2026-12-22T14:30:00Z", "fel": "postare", "nume": "Postarea cu rucsacul", "de_unde": "sesiunea de reclame",
-  "opreste": [], "nu": [{ "ce": "Produsul se vede mic", "de_ce": "ochiul merge la ce e mare", "lege": "marime-si-centru", "cum": "fă-l cât jumătate din poză" }],
+  "data": "2026-12-22T14:30:00Z",
+  "fel": "postare",
+  "nume": "Postarea cu rucsacul",
+  "de_unde": "sesiunea de reclame",
+  "opreste": [],
+  "nu": [
+    {
+      "ce": "Produsul se vede mic",
+      "de_ce": "ochiul merge la ce e mare",
+      "lege": "marime-si-centru",
+      "cum": "fă-l cât jumătate din poză"
+    }
+  ],
   "merge": [{ "ce": "Emoția vine din produs", "lege": "emotie-din-produs", "cum": "păstreaz-o" }],
-  "varianta": "textul nou", "sigur": "Mărimea: ține. Emoția: efect mic."
+  "varianta": "textul nou",
+  "sigur": "Mărimea: ține. Emoția: efect mic."
 }
 ```
 

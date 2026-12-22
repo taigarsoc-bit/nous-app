@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it } from "node:test";
-import { git } from "../git.mjs";
+import { git, raspunsul } from "../git.mjs";
 import { lume } from "./lume.mjs";
 
 const pret = { titlu: "Prețul cu livrarea ajută", tema: "pret-cu-livrare", sens: "ajuta" };
@@ -91,6 +91,49 @@ describe("învățăturile care urcă singure", () => {
     assert.equal(inMain(pe_dos.fisier).ok, false);
     assert.ok(fs.existsSync(path.join(ana.dir, pe_dos.fisier)));
     assert.equal((await ana.termina("Încerc.")).cum, "pica");
+  });
+
+  it("cu o hotărâre luată pe loc, urcă și ea, iar amândouă rămân de testat la amândoi", () => {
+    const { om, inMain } = lume();
+    const maria = om("maria");
+    const ana = om("ana");
+    maria.incepe("reclame");
+    ana.incepe("reclame");
+    assert.equal(maria.urca(maria.invata("reclame", pret)).cum, "urcata");
+    assert.match(
+      ana.incepe("reclame"),
+      /SEMNE[^]*Prețul cu livrarea ajută[^]*DE TESTAT\n {2}nimic/,
+    );
+    const pe_dos = ana.invata("reclame", {
+      ...pret,
+      titlu: "Prețul cu livrarea strică",
+      sens: "strica",
+      hotarare: "se-testeaza",
+      motiv: "Nu știm încă. Le punem față în față.",
+    });
+    assert.equal(ana.urca(pe_dos).cum, "urcata");
+    assert.ok(inMain(pe_dos.fisier).ok && inMain(pe_dos.hotarari[0].fisier).ok);
+    assert.match(
+      maria.incepe("reclame"),
+      /SEMNE[^\n]*\n {2}niciunul încă[^]*DE TESTAT[^]*livrarea ajută[^]*livrarea strică/,
+    );
+  });
+
+  it("spune dacă agentul nu e conectat sau dacă nu are voie", () => {
+    const zice = {
+      "fatal: could not read Username for 'https://github.com': terminal prompts disabled":
+        "neconectat",
+      "remote: Invalid username or token.\nfatal: Authentication failed": "neconectat",
+      "git@github.com: Permission denied (publickey).": "neconectat",
+      "remote: Permission to x/y.git denied to z.\nThe requested URL returned error: 403":
+        "interzis",
+      "remote: Repository not found.": "interzis",
+      "remote: - GITHUB PUSH PROTECTION\nremote:   - Push cannot contain secrets\n(push declined due to repository rule violations)":
+        "cheie",
+      "! [rejected] main -> main (fetch first)": "vechi",
+      "remote: error: GH006: Protected branch update failed": "pazit",
+    };
+    for (const [err, cum] of Object.entries(zice)) assert.equal(raspunsul(err), cum, err);
   });
 
   it("ce e în partea celuilalt și ce nu poate pleca acum rămâne pentru sfârșit", () => {

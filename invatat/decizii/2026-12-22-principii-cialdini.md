@@ -1,7 +1,7 @@
 ---
 titlu: Cele șapte scurtături trec de la „ține” la „mic”
 tema: lege:principii-cialdini
-hotarare: raman-amandoua
+hotarare: statut-schimbat
 data: 2026-12-22
 ---
 

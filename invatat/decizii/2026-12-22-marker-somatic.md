@@ -1,7 +1,7 @@
 ---
 titlu: Legea despre semnalul din corp trece de la „ține” la „contestat”
 tema: lege:marker-somatic
-hotarare: raman-amandoua
+hotarare: statut-schimbat
 data: 2026-12-22
 ---
 

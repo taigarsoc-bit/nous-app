@@ -231,10 +231,13 @@ describe("greșeli găsite pe texte adevărate", () => {
       "Ofertă valabilă 24 de ore.",
       "Acum ori niciodată.",
       "Ultima zi de reduceri!",
+      "Ultimele 24 de ore!",
+      "Reduceri doar în weekend.",
     ])
       assert.ok(text(bad).r22.stop && !text(bad).r22.ok, bad);
     for (const good of [
       "Deschis doar în weekend, între 10 și 18.",
+      "Brunch doar în weekend.",
       "Lucrăm numai azi până la 14.",
       "Prețul pentru copii până la 12 ani e 50 lei.",
       "Oferte pentru grupuri de până la 20 de persoane.",
@@ -295,6 +298,8 @@ describe("greșeli găsite pe texte adevărate", () => {
     const bun =
       "Covor\n1.290 lei\nPrimești covorul și un suport.\nLivrare 30 lei, ajunge în 3 zile. Retur în 14 zile.";
     for (const id of ["r19", "r36"]) assert.ok(page(bun)[id].ok, id);
+    const randuri = page("Lampă\n199 lei\nLivrare\n19 lei\nAjunge în\n2 zile\nRetur în 14 zile");
+    for (const id of ["r19", "r36"]) assert.ok(randuri[id].ok, `pe rânduri: ${id}`);
     assert.ok(page("Lampă\n199 lei + 19 lei livrare\nAjunge mâine. Retur în 14 zile.").r19.ok);
   });
   it("două prețuri lipite pe pagină sunt un preț tăiat, deci se întreabă de cele 30 de zile", () => {
@@ -315,6 +320,9 @@ describe("greșeli găsite pe texte adevărate", () => {
       "bd. Eroilor 10",
       "satul Vale, comuna Deal",
       "Bobâlna nr. 57",
+      "Cluj-Napoca, Memorandumului 21",
+      "Bdul Unirii 45",
+      "sat Runcu, com. Săliște",
     ])
       assert.ok(home(cine(adresa)).ok, adresa);
     const lipsa = home(
@@ -349,12 +357,21 @@ describe("greșeli găsite pe texte adevărate", () => {
 
 describe("momeala de reacții", () => {
   it("un cuvânt scris la comentarii în schimbul prețului e tot momeală", () => {
-    assert.ok(text("Lustră din sticlă. Comentează PREȚ și îți scriu.").r45.stop);
+    for (const tare of [
+      "Lustră din sticlă. Comentează PREȚ și îți scriu.",
+      "Comentează INFO și primești oferta.",
+    ])
+      assert.ok(text(tare).r45.stop, tare);
     for (const slab of ["Lasă un comentariu cu DA.", "Scrie DA dacă vrei și tu."]) {
       fails("r45", slab);
       assert.ok(!text(slab).r45.stop, slab);
     }
-    for (const bun of ["Scrie-ne dacă ai întrebări.", "Comentează ce culoare îți place."])
+    for (const bun of [
+      "Scrie-ne dacă ai întrebări.",
+      "Comentează ce culoare îți place.",
+      "Pixul scrie frumos dacă îl ții drept.",
+      "Un specialist comentează rezultatele.",
+    ])
       assert.ok(text(bun).r45.ok, bun);
   });
   it("premiul sau prețul pentru o reacție oprește; o întrebare adevărată trece", () => {
@@ -734,7 +751,7 @@ Potrivit pentru cei care merg la birou cu laptop de 15 inch.
 Pachetul conține rucsacul și husa de ploaie.
 Se spală cu mâna, la 30 de grade. Garanție 24 de luni.
 Retur în 14 zile, transportul îl plătești tu, banii vin în cel mult 14 zile.
-Exemplu Magazin S.R.L., CUI RO12345678, Strada Lalelelor nr. 4. Telefon 0212 345 678, email contact@example.com`;
+Exemplu Magazin S.R.L., CUI RO12345678, Strada Lalelelor nr. 4. Telefon 0212 000 000, email contact@example.com`;
   it("o pagină de produs întreagă trece", () => {
     const rules = run({ kind: "pagina-produs", text: page, confirm: DA });
     for (const id of ["r18", "r19", "r35", "r36"])
@@ -833,6 +850,7 @@ describe("textul rescris nu are voie să inventeze", () => {
   it("întrebarea cititorului, sărbătoarea și aceeași durată spusă altfel nu sunt inventate", () => {
     clean("„Unde pun laptopul când plec la birou?” În buzunarul lui.");
     clean("Cadoul de Crăciun pentru drumul la birou.");
+    clean("De 8 Martie, un rucsac în trei culori.");
     clean("Garanție 2 ani.");
     clean("Garanție 24 de luni.", { text: "Rucsac. Garanție 2 ani." });
     clean("Ajunge în 48 de ore.", { text: "Rucsac. Ajunge în 2 zile." });

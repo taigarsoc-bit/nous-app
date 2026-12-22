@@ -52,6 +52,35 @@ export function nesalvate(dir) {
   return nume.includes("package.json") ? nume : nume.filter((name) => name !== "package-lock.json");
 }
 
+// Rândurile adăugate dintr-un „git diff” sau „git log -p”, pe fișiere. Fiecare bucată spune câte rânduri are, deci un text
+// care începe chiar cu „+++ ” nu se ia drept numele altui fișier.
+export function adaugate(text) {
+  const pe = new Map();
+  let fisier = null;
+  let [plus, minus] = [0, 0];
+  for (const line of text.split("\n")) {
+    if (plus > 0 || minus > 0) {
+      // La o unire, primele două semne spun față de cine e nou rândul.
+      if (line.startsWith("\\")) continue;
+      if (/^ ?-/.test(line)) minus--;
+      else {
+        plus--;
+        if (/^ ?\+/.test(line) && fisier)
+          pe.set(fisier, [...(pe.get(fisier) ?? []), line.replace(/^(?:\+\+| \+|\+)/, "")]);
+      }
+      continue;
+    }
+    const bucata = /^@@@? .*?-\d+(?:,(\d+))?.* \+\d+(?:,(\d+))? @@/.exec(line);
+    if (bucata) [minus, plus] = [Number(bucata[1] ?? 1), Number(bucata[2] ?? 1)];
+    else if (line.startsWith("+++ "))
+      fisier = line === "+++ /dev/null" ? null : numeleDin(line.slice(4).trimEnd());
+  }
+  return pe;
+}
+// Git pune între ghilimele numele cu semne neobișnuite.
+const numeleDin = (scris) =>
+  (scris.startsWith('"') ? JSON.parse(scris.replace(/\\(?!["\\nt])/g, "\\\\")) : scris).slice(2);
+
 // Salvează exact fișierele date. Numele trec prin intrare: pot fi mii și pot avea orice semne în ele.
 export function salveaza(dir, fisiere, mesaj) {
   const deoparte = [
@@ -125,16 +154,26 @@ export function comitDin(dir, baza, schimbate, mesaj) {
 }
 
 // Urcă un commit pe o ramură de pe GitHub. Întoarce „ok”, „vechi” (a urcat altcineva între timp), „pazit” (ramura cere
-// aprobare), „interzis” (nu ai voie să scrii) sau ce a zis Git.
+// aprobare), „cheie” (GitHub a văzut o cheie în ce urci), „neconectat” (agentul n-are contul omului), „interzis” (nu ai
+// voie să scrii) sau ce a zis Git.
 export function urca(dir, sha, ramura) {
   const { ok, err } = git(dir, ["push", "--quiet", "origin", `${sha}:refs/heads/${ramura}`], {
     poatePica: true,
   });
-  if (ok) return "ok";
+  return ok ? "ok" : raspunsul(err);
+}
+// Ce înseamnă ce a zis Git când n-a urcat.
+export function raspunsul(err) {
+  if (/push protection|cannot contain secrets/i.test(err)) return "cheie";
   if (/protected|GH006|GH013|rule violation|hook declined|pre-receive/i.test(err)) return "pazit";
   if (/fetch first|non-fast-forward|stale info|cannot lock ref/i.test(err)) return "vechi";
-  if (/\b403\b|denied|permission|not found|could not read|authentication/i.test(err))
-    return "interzis";
+  if (
+    /could not read (?:username|password)|prompts disabled|authentication failed|invalid username|\b401\b|publickey/i.test(
+      err,
+    )
+  )
+    return "neconectat";
+  if (/\b403\b|denied|permission|not found/i.test(err)) return "interzis";
   return err;
 }
 

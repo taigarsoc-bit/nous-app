@@ -1,8 +1,8 @@
 # Nous
 
-Un AI care știe psihologie cu dovezi și o folosește ca pe un filtru: trece prin el un clip, un film, o reclamă, un produs sau
-o pagină înainte să le publici, iar el spune ce pică, de ce și cum se repară. Fiecare lege are studiul din spate și cât de
-sigură e. Nu ghicește vizualizări sau vânzări; nimeni nu poate.
+Un AI care știe psihologie cu dovezi și o folosește ca pe un filtru: trece prin el un clip, un film, o reclamă, un
+produs sau o pagină înainte să le publici, iar el spune ce pică, de ce și cum se repară. Aproape fiecare lege are
+studiul din spate și toate spun cât de sigure sunt. Nu ghicește vizualizări sau vânzări; nimeni nu poate.
 
 La el lucrăm doi oameni, fiecare cu agenții lui. Ce învață unul ajunge și la celălalt.
 

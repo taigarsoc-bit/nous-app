@@ -135,20 +135,51 @@ describe("doi oameni pe același repo", () => {
     assert.equal(inMain("src/dan.txt").out, "de la Dan");
   });
 
-  it("nu urcă un mesaj scris de mână în care a scăpat un nume privat", async () => {
-    const { om, inMain } = lume();
+  it("un nume scăpat într-un mesaj sau într-o variantă ștearsă nu ajunge în istoricul public", async () => {
+    const { om, github, inMain } = lume();
     const dan = om("dan");
     dan.incepe("reclame");
     dan.scrie("invatat/.privat", "Numele Firmei\n");
-    dan.scrie("src/dan.txt", "ceva\n");
-    git(dan.dir, ["add", "src/dan.txt"]);
-    git(dan.dir, ["commit", "--quiet", "--message", "Pentru Numele Firmei."]);
+    for (const [text, mesaj] of [
+      ["Clienta de la Numele Firmei, 0722 123 456.\n", "Pentru Numele Firmei."],
+      ["O clientă.\n", "Am scos numele."],
+    ]) {
+      dan.scrie("src/dan.txt", text);
+      git(dan.dir, ["add", "src/dan.txt"]);
+      git(dan.dir, ["commit", "--quiet", "--message", mesaj]);
+    }
+    assert.equal((await dan.termina("Despre Numele Firmei.")).cum, "oprit");
+    assert.equal((await dan.termina("Am notat o cerere.")).cum, "in-main");
+    assert.equal(inMain("src/dan.txt").out, "O clientă.");
+    const istoric = git(github, ["log", "-p", "--format=%an %ae %cn %ce%n%B", "main"]).out;
+    assert.doesNotMatch(istoric, /Numele Firmei|0722/);
+    assert.match(
+      istoric,
+      /^om 2 om2@nous\.invalid om 2 om2@nous\.invalid\nAm notat o cerere\.\n\n- Am scos numele\./m,
+    );
+    // A doua sesiune pornește din ce e pe GitHub, fără variantele vechi.
+    assert.equal(git(dan.dir, ["log", "--format=%s", "origin/main..HEAD"]).out, "");
+    dan.scrie("src/dan.txt", "Altă notă.\n");
+    assert.equal((await dan.termina("Încă una.")).cum, "in-main");
+    assert.doesNotMatch(git(github, ["log", "-p", "main"]).out, /Numele Firmei|0722/);
+  });
+
+  it("nu urcă nimic până nu se știe ce nume nu au voie în repo", async () => {
+    const { om, inMain } = lume();
+    const dan = om("dan");
+    fs.rmSync(path.join(dan.dir, "invatat/.privat"));
+    assert.match(dan.incepe("reclame"), /FĂ ASTA ACUM[\s\S]*invatat\/\.privat/);
+    const nota = dan.invata("reclame", { titlu: "Prețul ajută", tema: "pret", sens: "ajuta" });
+    assert.equal(dan.urca(nota).cum, "mai-tarziu");
     const r = await dan.termina();
     assert.equal(r.cum, "oprit");
-    assert.match(r.spus, /Mesajele de commit se văd de oricine/);
-    git(dan.dir, ["reset", "--quiet", "--soft", "origin/main"]);
-    assert.equal((await dan.termina("Lucru.")).cum, "in-main");
-    assert.ok(inMain("src/dan.txt").ok);
+    assert.match(r.spus, /Încă nu urc nimic[\s\S]*rând cu #/);
+    // Windows îi pune singur .txt la sfârșit; lista se citește și așa, și nu urcă nici ea.
+    dan.scrie("invatat/.privat.txt", "\uFEFFNumele Firmei\r\n");
+    dan.scrie("src/dan.txt", "ceva\n");
+    assert.equal((await dan.termina()).cum, "in-main");
+    assert.ok(inMain("src/dan.txt").ok && inMain(nota.fisier).ok);
+    assert.ok(!git(dan.dir, ["ls-files"]).out.includes("privat"));
   });
 
   it("nu salvează chei sau lista privată și nu urcă fără mesaj", async () => {
@@ -178,7 +209,7 @@ describe("doi oameni pe același repo", () => {
   });
 
   it("un „npm install” făcut pe alt calculator nu ajunge în repo și nu oprește pe nimeni", async () => {
-    const { om, inMain } = lume();
+    const { om, github, inMain, asteapta } = lume();
     const dan = om("dan");
     dan.scrie("node_modules/legat/index.js", "// pentru Mac\n");
     dan.scrie("node_modules/altul/index.js", "// nou\n");
@@ -191,10 +222,12 @@ describe("doi oameni pe același repo", () => {
     assert.equal(inMain("node_modules/legat/index.js").out, "// pentru Linux");
     assert.equal(inMain("package-lock.json").out, "{}");
     assert.ok(!inMain("node_modules/altul/index.js").ok);
-    // Când chiar adaugă un program, lista lor urcă împreună cu package.json.
+    // Când chiar adaugă un program, lista lor pleacă împreună cu package.json și așteaptă „da”-ul celuilalt.
     dan.scrie("package.json", '{ "dependencies": {} }\n');
-    assert.equal((await dan.termina()).cum, "in-main");
-    assert.equal(inMain("package-lock.json").out, '{ "peer": true }');
+    assert.equal((await dan.termina()).cum, "cere-ok");
+    const [ramura] = asteapta();
+    assert.equal(git(github, ["show", `${ramura}:package-lock.json`]).out, '{ "peer": true }');
+    assert.equal(inMain("package.json").out, "{}");
   });
 
   it("textele de lucru nu ajung la vedere din greșeală", async () => {

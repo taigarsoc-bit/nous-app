@@ -23,11 +23,14 @@ import {
   citeste,
   contraziceri,
   deFolosit,
+  deTestat,
   eInvatatura,
   parse,
   root,
   verifica,
 } from "./invatat.mjs";
+import { identitate } from "./istoric.mjs";
+import { CUM_LISTA, cuvintePrivate } from "./privat.mjs";
 import { cate } from "./simplu.mjs";
 
 const LA = {
@@ -168,14 +171,7 @@ export function raport(date, segment, spune) {
     active.filter((nota) => nota.stare === "semn"),
     "niciunul încă",
   );
-  parte(
-    "DE TESTAT",
-    date.invataturi.filter(
-      (nota) =>
-        nota.stare === "ipoteza" && (nota.segment === segment || nota.segment === "general"),
-    ),
-    "nimic",
-  );
+  parte("DE TESTAT", deTestat(date, segment), "nimic");
   const certuri = contraziceri(date);
   if (certuri.length) {
     spune("\nSPUN LUCRURI DIFERITE");
@@ -203,15 +199,15 @@ function inLucru(dir, spune) {
   if (fisiere.length > 8) spune(`  … și încă ${fisiere.length - 8}`);
 }
 
-function primaData(dir, spune) {
-  if (fs.existsSync(path.join(dir, "invatat/.privat"))) return;
-  const email = setare(dir, "user.email");
-  spune(
-    "\nO SINGURĂ DATĂ\n  - Întreabă-ți omul ce nume nu au voie să apară în repo (al lui, al firmei, al magazinului, ale clienților) și scrie-le în invatat/.privat, câte unul pe rând. Fișierul rămâne doar pe calculatorul lui. Dacă nu vrea să spună, lucrează mai departe, dar fii tu atent: verificarea nu poate căuta ce nu știe.",
-  );
-  if (email && !/noreply/.test(email))
+// În istoricul public nu apare cine e omul, iar numele care nu au voie în repo se scriu o singură dată, la început: până
+// atunci, uneltele nu urcă nimic.
+function primaData(dir, om, spune) {
+  const private_ = cuvintePrivate(dir);
+  const cine = identitate(dir, om, private_ ?? []);
+  if (cine) spune(`\n${cine}`);
+  if (!private_)
     spune(
-      `  - Adresa ${email} se va vedea în istoricul public al repo-ului. Dacă omul nu vrea asta, GitHub îi dă una ascunsă la Settings, Emails; o pui cu git config user.email "adresa ascunsă".`,
+      `\nFĂ ASTA ACUM, altfel nu se urcă nimic\n  - Ca niciun nume să nu ajungă la vedere, ${CUM_LISTA}. Fișierul rămâne doar pe calculatorul ăsta. Într-o sesiune din cloud, unde fiecare copie e nouă, numele pot sta în variabila NOUS_PRIVAT din setările mediului, despărțite prin punct și virgulă.`,
     );
 }
 
@@ -237,7 +233,7 @@ export function inceput({ dir = root, segment, spune = console.log }) {
     if (atentii.length > 5) spune(`  … și încă ${atentii.length - 5}: npm run verifica -- --scurt`);
   }
   inLucru(dir, spune);
-  primaData(dir, spune);
+  primaData(dir, acum.segmente[segment].om, spune);
   spune(
     `\nSEGMENTUL TĂU: ${acum.segmente[segment].nume}. Regulile: REGULI-COMUNE.md. Ce afli scrii cu npm run invata; la sfârșit, npm run gata -- "ce ai făcut".`,
   );

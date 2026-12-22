@@ -31,8 +31,9 @@ npm run invata -- reclame \
 Ce s-a scris pleacă pe loc pe GitHub, singur, fără restul lucrului tău.
 
 - `--proba` arată fișierul, dar nu îl scrie. `--local` îl scrie, dar îl urcă abia la `npm run gata`.
-- `--cifre-publice` spune că omul e de acord ca cifrele testului să fie văzute de oricine. Dacă nu e, scrii
-  `--rezultat privat`, iar învățătura rămâne cel mult `semn`.
+- `--cifre-publice` spune că omul e de acord ca cifrele voastre să fie văzute de oricine; în fișier rămâne `cifre: publice`.
+  Dacă nu e, scrii `--rezultat privat` și, în text, doar direcția. Învățătura rămâne cel mult `semn`.
+- `--hotarare se-testeaza --motiv "…"`: când se bate cu alta la egalitate. Le scrie pe amândouă și hotărârea dintre ele.
 
 Fișierul arată așa (cifrele de aici sunt inventate, ca exemplu):
 
@@ -47,6 +48,7 @@ stare: semn
 dovada: test-propriu
 variante: A = livrarea inclusă în preț | B = livrarea scrisă la final
 rezultat: A 55 din 1180 | B 36 din 1200
+cifre: publice
 data: 2026-12-22
 ---
 
@@ -57,7 +59,7 @@ Le-am arătat în aceleași zile, câte una la doi vizitatori. Repetăm pe alt p
 
 | Ai aflat așa                                           | `dovada`            | `stare`, cel mult                                       | Mai trebuie                           |
 | ------------------------------------------------------ | ------------------- | ------------------------------------------------------- | ------------------------------------- |
-| omul crede ceva, dar nu are de unde                    | `practica`          | `ipoteza`                                               |                                       |
+| omul crede ceva sau a văzut o dată că merge            | `practica`          | `ipoteza`                                               |                                       |
 | omul a văzut de câteva ori că merge                    | `practica`          | `semn`                                                  | în text: de câte ori și unde          |
 | ai comparat ce a fost deja publicat                    | `masuratori`        | `semn`                                                  | în text: ce ai comparat               |
 | ați arătat două variante în același timp               | `test-propriu`      | cât lasă cifrele                                        | `variante`, `rezultat`                |
@@ -87,9 +89,10 @@ dovada.
 | `citit`       | la legi și platforme              | ziua în care ai deschis linkul                                                                                                                                                                 |
 | `variante`    | la teste                          | ce era A și ce era B; A e lucrul din titlu                                                                                                                                                     |
 | `rezultat`    | la teste                          | `A 55 din 1180 \| B 36 din 1200`: câți au făcut, din câți au văzut; sau `privat`, dacă omul nu vrea să se vadă cifrele                                                                         |
+| `cifre`       | când scrii cifrele voastre        | `publice`: omul a spus că le poate vedea oricine                                                                                                                                               |
 | `comparatii`  | nu                                | câte lucruri ai comparat deodată; cu cât sunt mai multe, cu atât pragul e mai greu                                                                                                             |
-| `repeta`      | nu                                | numele testului pe care îl repeți; două teste mici, în aceeași direcție, se adună                                                                                                              |
-| `inlocuieste` | nu                                | numele învățăturii vechi                                                                                                                                                                       |
+| `repeta`      | nu                                | numele testului pe care îl repeți (merge și cu drumul lui); două teste mici, în aceeași direcție, se adună, cu tot cu oamenii lor                                                              |
+| `inlocuieste` | nu                                | numele învățăturii vechi, care nu se mai folosește; a ta are nevoie de o dovadă cel puțin la fel de bună                                                                                       |
 | `motiv`       | la `retras`                       | de ce nu mai e bună                                                                                                                                                                            |
 | `data`        | da                                | ziua, AAAA-LL-ZZ (o pune unealta)                                                                                                                                                              |
 
@@ -97,7 +100,8 @@ Sub câmpuri vine textul: în două-trei propoziții, ce s-a făcut, ce a ieșit
 
 ## Cum scrii o hotărâre
 
-Când două lucruri nu se potrivesc și niciunul nu câștigă de la sine:
+Când două lucruri nu se potrivesc și niciunul nu câștigă de la sine, cel mai simplu e odată cu învățătura nouă:
+`npm run invata -- … --hotarare se-testeaza --motiv "De ce am hotărât așa."`. De mână arată așa:
 
 ```md
 ---
@@ -112,4 +116,5 @@ De ce am hotărât așa și ce facem de acum.
 ```
 
 `hotarare` poate fi `raman-amandoua`, `castiga-prima`, `castiga-a-doua` sau `se-testeaza`. Cea care pierde trece la
-`retras`.
+`retras`. La `se-testeaza`, până vin cifrele, amândouă stau la „de testat”. Când o lege își schimbă statutul, `hotarare` e
+`statut-schimbat`, iar tema e `lege:NUME`.

@@ -29,6 +29,9 @@ export function lume() {
       ["commit.gpgsign", "false"],
     ])
       git(acasa, ["config", key, value]);
+    // Omul a răspuns deja că nu are nume de ascuns.
+    fs.mkdirSync(path.join(acasa, "invatat"), { recursive: true });
+    fs.writeFileSync(path.join(acasa, "invatat/.privat"), "# niciunul\n");
     return {
       dir: acasa,
       scrie(fisier, text) {
@@ -57,6 +60,7 @@ export function lume() {
         const cum = urcaAcum({
           dir: acasa,
           fisier: r.fisier,
+          cu: r.hotarari.map((item) => item.fisier),
           titlu,
           spune: (line) => spus.push(line),
         });

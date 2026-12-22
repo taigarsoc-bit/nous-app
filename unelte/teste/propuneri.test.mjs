@@ -67,7 +67,7 @@ describe("propunerile", () => {
     assert.doesNotMatch(ana.incepe("clipuri"), /AȘTEAPTĂ/);
     assert.match(
       dan.incepe("reclame"),
-      /CE E NOU[\s\S]*Acceptat: Reguli mai clare\. {2}\[de amândoi\]/,
+      /CE E NOU[\s\S]*Acceptat: Reguli mai clare\. {2}\[de amândoi, comun\]/,
     );
     assert.equal(dan.citeste("REGULI-COMUNE.md"), "Alte reguli.\n");
   });

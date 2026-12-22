@@ -13,7 +13,7 @@ valabil `AGENTS.md`.
 | când afli ceva | `npm run invata -- SEGMENT …`   | scrie învățătura, dacă dovada ține, și o urcă pe loc pe GitHub          |
 | la sfârșit     | `npm run gata -- "ce ai făcut"` | verifică tot restul, aduce noutățile și urcă pe GitHub                  |
 
-`SEGMENT` e `clipuri`, `filme` sau `reclame`.
+`SEGMENT` e `clipuri`, `filme` sau `reclame`. La `npm run invata` poate fi și `general`: ce e valabil peste tot.
 
 - Ce nu e pe GitHub nu există pentru celălalt. Nicio sesiune nu se termină cu ceva învățat doar în conversație sau doar pe
   calculatorul tău.
@@ -29,7 +29,7 @@ valabil `AGENTS.md`.
 | clipuri și filme                                                  | `laborator/pagina/clipuri`, `…/filme`, `invatat/clipuri`, `invatat/filme`      | cel care lucrează pe clipuri și filme |
 | reclame, produse, poze, pagini                                    | `laborator/pagina/reclame`, `reclame/`, `invatat/reclame`                      | cel care lucrează pe reclame          |
 | creierul comun: legile, ce folosesc toate, ce e valabil peste tot | `src/lib/nous`, `laborator/pagina/comun`, `invatat/general`, `invatat/decizii` | oricare, dacă trece verificarea       |
-| regulile de aici și uneltele care le verifică                     | `REGULI-COMUNE.md`, `AGENTS.project.md`, `unelte/`, `.github/`                 | doar amândoi, cu „da” de la celălalt  |
+| regulile de aici, ghidurile și uneltele care le verifică          | `REGULI-COMUNE.md`, `AGENTS.project.md`, `unelte/`, `package.json`, `.github/` | doar amândoi, cu „da” de la celălalt  |
 
 Lista exactă e în `invatat/segmente.json`; `npm run gata` o citește. Ce e al tău și ce e comun ajunge direct în `main`. Ce
 e al celuilalt sau al amândurora pleacă separat, ca **propunere**, iar restul nu e ținut pe loc.
@@ -61,14 +61,17 @@ De sus în jos. Ce e mai sus câștigă.
 6. Părerea cuiva, oricât de sigur ar fi. Și a noastră.
 
 - **Mai precis bate mai general**, dacă dovada e cel puțin la fel de bună. „La produse sub 50 de lei” câștigă în fața lui
-  „mereu”: o învățătură cu condiție (`cand`) e excepția celei fără condiție.
+  „mereu”: o învățătură cu condiție (`cand`) e excepția celei fără condiție. Legea și regula platformei nu au excepții: o
+  cifră care spune că merge mai bine fără ele nu se scrie ca învățătură.
 - **Mai nou nu înseamnă mai bun.** O schimbare are nevoie de dovadă, nu de dată.
-- **La egalitate nu alege nimeni după gust.** Se scrie hotărârea `se-testeaza` și, până vin cifrele, niciuna nu e regulă.
+- **La egalitate nu alege nimeni după gust.** Se scrie hotărârea `se-testeaza` și, până vin cifrele, niciuna nu e regulă:
+  amândouă stau la „de testat”.
 
 Verificarea oprește urcarea când două învățături la fel de bune spun lucruri opuse despre aceeași temă, în același loc,
-pentru același scop, iar nicio condiție nu le desparte. Sunt trei ieșiri: scrii la una când e adevărată (`cand`), una o
-înlocuiește pe cealaltă (`inlocuieste`) sau scrii o hotărâre în `invatat/decizii`, cu motivul. Același lucru poate ajuta
-clicurile și strica vânzările: asta nu e contrazicere, sunt două scopuri (`la`).
+pentru același scop, iar nicio condiție nu le desparte. Sunt trei ieșiri: scrii la una când e adevărată (`--cand`), una o
+înlocuiește pe cealaltă (`--inlocuieste`, dacă are o dovadă cel puțin la fel de bună) sau luați o hotărâre odată cu ea
+(`--hotarare se-testeaza --motiv "…"`; ajunge în `invatat/decizii`). Același lucru poate ajuta clicurile și strica
+vânzările: asta nu e contrazicere, sunt două scopuri (`la`).
 
 Calculatorul compară doar învățăturile cu aceeași `tema`. De aceea, înainte să scrii una nouă, cauți ce există și folosești
 același nume de temă; unealta îți arată și pe cele care doar seamănă.
@@ -89,11 +92,13 @@ Cât de sus poate urca depinde de dovadă, iar calculatorul verifică:
 - **un studiu**: `regula` doar dacă ține la replicare; dacă efectul e mic, `semn`; dacă e contestat, `ipoteza`;
 - **testul tău**, cu două variante arătate în același timp: `semn` dacă întâmplarea ar da o asemenea diferență cel mult o
   dată la 5 teste; `regula` dacă ar da-o cel mult o dată la 100 și fiecare variantă a adunat cel puțin 30 de oameni care au
-  făcut lucrul numărat. Două teste mici, în aceeași direcție, se adună. Peste 1 la 5, rămâne `ipoteza`: „nu știm”;
-- **o comparație** (clipuri cu și fără, luna asta față de luna trecută), **o carte**, **practica**: cel mult `semn`.
+  făcut lucrul numărat. Două teste mici, în aceeași direcție, se adună, cu tot cu oamenii lor (`--repeta`). Peste 1 la 5 sau
+  sub 20 de rezultate cu totul, rămâne `ipoteza`: „nu știm”;
+- **o comparație** (clipuri cu și fără, luna asta față de luna trecută), **o carte**, **practica** văzută de câteva ori: cel
+  mult `semn`.
 
-O reclamă care a mers e un semn, nu o regulă. Nu inventăm cifre, studii, clienți sau rezultate. Nicio unealtă nu ghicește
-vizualizări sau vânzări, iar Nous o spune.
+Ăsta e singurul loc cu pragurile; celelalte ghiduri trimit aici. O reclamă care a mers o dată e o `ipoteza`, nu o regulă. Nu
+inventăm cifre, studii, clienți sau rezultate. Nicio unealtă nu ghicește vizualizări sau vânzări, iar Nous o spune.
 
 **Cărțile** intră ca idei, cu vorbele tale, cu pagina și cu studiul din spate dacă există. Textul copiat din cărți nu are ce
 căuta aici: e al altcuiva, iar repo-ul poate fi văzut de oricine. **Clipurile și reclamele altora** intră ca exemple, cu
@@ -120,10 +125,20 @@ Cu copii, bolnavi, îndatorați sau oameni speriați suntem și mai atenți: aco
 
 Chei și parole, adrese de email, telefoane, numele clienților, linkuri private, scripturi și reclame nepublicate, cărți
 întregi, filme. Ce ai de lucru (texte, poze, capturi) pui în dosarul `lucru/`: rămâne doar pe calculatorul tău.
-Numele voastre și ale firmei stau în `invatat/.privat`, un fișier care rămâne doar pe calculatorul tău; verificarea îl
-citește și oprește urcarea dacă scapă vreunul. Cât timp repo-ul e public, cifrele unui test se scriu doar după ce omul a
-spus că pot fi văzute de oricine. Dacă nu vrea, scrii `rezultat: privat`, iar învățătura rămâne cel mult `semn`. Ce a ajuns o
-dată pe GitHub rămâne în istoric și după ce îl ștergi.
+Tabelele, documentele și PDF-urile nu urcă deloc: nimeni nu poate verifica ce scrie în ele.
+
+Numele voastre, ale firmei și ale clienților stau în `invatat/.privat`, câte unul pe rând, un fișier care rămâne doar pe
+calculatorul tău (într-o sesiune din cloud, în variabila `NOUS_PRIVAT` din setările mediului tău). Uneltele îl citesc și
+opresc urcarea dacă scapă vreunul. Până nu există, nu urcă nimic; dacă omul nu vrea să dea niciun nume, scrii în el doar un
+rând cu `#`. În istoric apari ca „om 1” sau „om 2”, nu cu numele tău. Tot ce urcă pleacă într-un singur commit, făcut din
+starea de la sfârșit, deci ce ai scris și ai șters pe drum nu se vede.
+
+Cifrele voastre (teste, comenzi, vizualizări, bani) se scriu doar după ce omul a spus că pot fi văzute de oricine:
+`--cifre-publice`, care rămâne scris în fișier. Dacă nu vrea, scrii `rezultat: privat` și doar direcția, iar învățătura
+rămâne cel mult `semn`. Ce a ajuns o dată pe GitHub rămâne în istoric și după ce îl ștergi.
+
+Un singur link are voie: cel de sesiune pe care Claude Code îl pune la sfârșitul mesajelor de commit. Îl poate deschide doar
+stăpânul contului.
 
 ## 7. Când Git spune conflict
 
@@ -133,7 +148,7 @@ dată pe GitHub rămâne în istoric și după ce îl ștergi.
 2. În segmentul celuilalt păstrezi varianta lui. În segmentul tău păstrezi varianta ta și ce a adăugat el. În partea comună
    păstrezi ce au adăugat amândoi; dacă se contrazic, aplici partea 3 și scrii o hotărâre.
 3. `laborator/REGULI.md` nu se repară de mână: îl reface unealta.
-4. `git add`, `git commit`, apoi din nou aceeași comandă `npm run gata`.
+4. `git add`, `git commit --no-edit`, apoi din nou aceeași comandă `npm run gata`.
 
 Niciodată `--force`, niciodată `reset --hard` peste munca nesalvată, niciodată ștearsă partea celuilalt ca să treacă
 verificarea. Dacă nu ești sigur, lași pe ramură și întrebi.

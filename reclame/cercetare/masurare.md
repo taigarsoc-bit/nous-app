@@ -2,8 +2,11 @@
 
 Cercetare făcută pe 22 decembrie 2026 pentru filtrul de reclame. 13 reguli și 10 mituri. Citatele sunt în limba sursei. Ce înseamnă etichetele și cum se folosesc: [README.md](README.md).
 
-În Nous, „învățat” se scrie `regula`, „indiciu” se scrie `semn`, iar „nimic” rămâne `ipoteza`. Pragurile le verifică unealta;
-sunt în [REGULI-COMUNE.md](../../REGULI-COMUNE.md), partea 4.
+În Nous, „învățat” se scrie `regula`, „indiciu” se scrie `semn`, iar „nimic” rămâne `ipoteza`. Pragurile după care se scrie
+le verifică unealta și sunt în [REGULI-COMUNE.md](../../REGULI-COMUNE.md), partea 4. Cercetarea de mai jos cere două teste,
+fiindcă la pragul obișnuit (întâmplarea dă diferența o dată la 20) un singur test greșește des. Unealta cere pentru `regula`
+un prag de cinci ori mai aspru (o dată la 100) și cel puțin 30 de comenzi la fiecare variantă, deci poate ajunge și un singur
+test mare. Repetarea rămâne cea mai bună dovadă.
 
 ## Regulile
 
