@@ -1,6 +1,6 @@
 # Cercetarea din spatele filtrului de reclame
 
-Filtrul are peste 40 de reguli scurte. Aici e tot ce s-a citit ca să fie scrise: de unde vin, cât de sigure sunt, ce nu se știe și
+Filtrul are aproape 60 de reguli scurte. Aici e tot ce s-a citit ca să fie scrise: de unde vin, cât de sigure sunt, ce nu se știe și
 ce se povestește greșit. Deschide pagina potrivită când cineva întreabă „de ce?” sau când vrei să schimbi o regulă.
 
 | Pagina                                                                  | Despre ce e                                        | Reguli | Mituri |
@@ -11,7 +11,7 @@ ce se povestește greșit. Deschide pagina potrivită când cineva întreabă �
 | [Dovada și încrederea](dovada.md)                                       | recenzii, note, sigilii, recomandări, garanții     | 14     | 10     |
 | [Pagina produsului și pagina de acasă](pagina.md)                       | primul ecran, descrierea, livrarea, comanda        | 14     | 10     |
 | [Reclama video](video.md)                                               | primele secunde, ritmul, cererea, repetiția        | 14     | 10     |
-| [Regulile Facebook, Instagram, TikTok, Google și YouTube](platforme.md) | ce nu e voie și cum trebuie pregătit fișierul      | 14     | 10     |
+| [Regulile Facebook, Instagram, TikTok, Google și YouTube](platforme.md) | ce nu e voie, fișierele, titlurile pentru Google   | 18     | 12     |
 | [Ce cere legea în România](lege.md)                                     | reduceri, recenzii, „eco”, AI, retur, date         | 14     | 10     |
 | [Cum afli ce merge la tine](masurare.md)                                | teste cinstite, cifre mici, capcane                | 13     | 10     |
 

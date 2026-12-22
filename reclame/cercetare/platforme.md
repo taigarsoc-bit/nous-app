@@ -1,6 +1,6 @@
 # Regulile Facebook, Instagram, TikTok, Google și YouTube
 
-Cercetare făcută pe 22 decembrie 2026 pentru filtrul de reclame. 14 reguli și 10 mituri. Citatele sunt în limba sursei. Ce înseamnă etichetele și cum se folosesc: [README.md](README.md).
+Cercetare făcută pe 22 decembrie 2026 pentru filtrul de reclame. 18 reguli și 12 mituri. Citatele sunt în limba sursei. Ce înseamnă etichetele și cum se folosesc: [README.md](README.md).
 
 ## Regulile
 
@@ -254,10 +254,73 @@ Google și TikTok nu permit astfel de texte în reclame. Meta spune că oamenii 
 - **Surse:**
   - [Google Ads, Punctuation and symbols; fără dată pe pagină, citită la 22 decembrie 2026](https://support.google.com/adspolicy/answer/14847994?hl=en). Emoji e trecut la caractere nepermise. „Punctuation or symbols repeated consecutively, like "flowers!!"”
   - [Google Ads, Capitalization; fără dată pe pagină, citită la 22 decembrie 2026](https://support.google.com/adspolicy/answer/14848295?hl=en). Exemplu respins: «FLOWERS». Pot fi permise prescurtările, codurile de reducere și mărcile. „Excessive or gimmicky use of capitalization”
+  - [Google Ads, Style and spelling; fără dată pe pagină, citită la 22 decembrie 2026](https://support.google.com/adspolicy/answer/14848297?hl=en). La fel: liste cu buline și texte care nu spun nimic. „Ads that contain a generic call to action like "click here" that could apply to any ad”
   - [Google Ads, Phone number in ad text; fără dată pe pagină, citită la 22 decembrie 2026](https://support.google.com/adspolicy/answer/14848200?hl=en). E în lista de lucruri nepermise. „Entering a phone number in ad text”
   - [TikTok, Politici de reclamă: Ad format and functionality. Actualizat: aprilie 2026](https://ads.tiktok.com/resources/help/article/tiktok-ads-policy-ad-format-and-functionality?lang=en). Dat ca exemplu nepermis. „Excessive or informal use of capitalization, spacing, numbers, symbols, or punctuation among the letters in the ad caption”
   - [Meta, Product title specifications for catalogs; fără dată pe pagină, citită la 22 decembrie 2026](https://www.facebook.com/business/help/2104231189874655). Scris pentru numele produselor din catalog. „Don't use all caps for certain words or entire titles. People may associate this with spam or misleading marketing.”
   - [Meta, Standarde de publicitate: Profanity. Ultima schimbare în jurnalul paginii: 15 octombrie 2025](https://transparency.meta.com/policies/ad-standards/objectionable-content/profanity/). Scris numai cu majuscule, e în lista «NOT ALLOWED», alături de litere despărțite și de un text încărcat de simboluri. „“T-SHIRTS””
+
+### La reclama din căutarea Google, un titlu are cel mult 30 de semne, iar o descriere cel mult 90. Dă-i cel puțin 3 titluri și 2 descrieri, mai bine 15 și 4.
+
+**Cât de sigur:** obligatoriu · regulă de platformă. **Unde:** reclamă în căutarea Google.
+
+La fiecare căutare, Google alege singur cel mult trei titluri și două descrieri. Un rând mai lung nu se poate salva, iar din trei titluri nu are ce alege.
+
+- **Cum verifici** (se numără): Numără fiecare rând, cu tot cu spații; ă, â, î, ș și ț sunt câte un semn. PICĂ orice titlu peste 30 și orice descriere peste 90: spune câte semne sunt de scos. PICĂ sub 3 titluri sau 2 descrieri. ATENȚIONARE sub 8 titluri și 3 descrieri; pragul ăsta e al nostru. Ce schimbi: scoți întâi vorbele care nu spun nimic, apoi împarți ideea în două titluri.
+- **Limite:** Contează și lățimea: un titlu cu multe litere late poate fi scurtat pe ecran, chiar dacă încape la numărătoare. Cei 15% de mai jos sunt cifra lui Google, din conturile clienților lui, nu un test făcut de altcineva.
+- **Nu așa:** Nu tăia un rând la mijloc ca să încapă. Un text neterminat e respins.
+- **Legi din Nous:** `fluenta-adevar`, `incarcare-cognitiva`
+- **Surse:**
+  - [Google Ads, About responsive search ads; fără dată pe pagină, citită la 22 decembrie 2026](https://support.google.com/google-ads/answer/7684791?hl=en). Limită fixă. „The headline fields for responsive search ads support up to 30 characters. The description fields support up to 90 characters each”
+  - [Google Ads, About responsive search ads; fără dată pe pagină, citită la 22 decembrie 2026](https://support.google.com/google-ads/answer/7684791?hl=en). La descrieri: cel puțin 2, cel mult 4. „You’ll need to enter a minimum of 3 headlines, but you can enter up to 15.”
+  - [Google Ads, About text ads; fără dată pe pagină, citită la 22 decembrie 2026](https://support.google.com/google-ads/answer/1704389?hl=en). Doar semnele chinezești, japoneze și coreene se socotesc duble. „The length limits are the same across all languages.”
+  - [Google Ads, Style and spelling; fără dată pe pagină, citită la 22 decembrie 2026](https://support.google.com/adspolicy/answer/14848297?hl=en). E în lista de lucruri nepermise. „Ad text that is cut off or incomplete”
+  - [Google Ads, About responsive search ads, despre „Puterea anunțului”; fără dată pe pagină, citită la 22 decembrie 2026](https://support.google.com/google-ads/answer/7684791?hl=en). Cifra lui Google, nu un test. „find 15% more clicks & conversions on average”
+
+### La reclama din căutarea Google, fiecare titlu spune altceva și se înțelege singur, fiindcă Google le amestecă.
+
+**Cât de sigur:** practică · sfatul platformei. **Unde:** reclamă în căutarea Google.
+
+Google pune rândurile în orice ordine. Două titluri cu aceeași idee ajung unul lângă altul, iar unul care începe cu „și” rămâne fără început.
+
+- **Cum verifici** (se numără și se judecă, cu citat): Numărat: aproape aceleași cuvinte în două titluri; același cuvânt de două ori într-un titlu; un rând care începe cu „și”, „de aceea”, „acesta”. Judecat: grupează titlurile după idee, nu după cuvinte. Măcar un titlu spune un fapt despre produs, unul prețul sau oferta, dacă le ai, și unul ce să facă omul.
+- **Limite:** Sunt sfaturile lui Google, care câștigă din clicuri. N-am găsit un test făcut de altcineva care să arate cât ajută titlurile diferite.
+- **Nu așa:** Nu umple setul cu laude ca să ajungi la 15 («calitate garantată», «prețuri imbatabile»). Ce nu poți dovedi nu scrii.
+- **Legi din Nous:** `concret`, `cere-pasul`
+- **Surse:**
+  - [Google Ads, About responsive search ads; fără dată pe pagină, citită la 22 decembrie 2026](https://support.google.com/google-ads/answer/7684791?hl=en). „Assets can be shown in any order, so make sure they make sense individually or in combinations”
+  - [Google Ads, About Ad Strength for responsive search ads; fără dată pe pagină, citită la 22 decembrie 2026](https://support.google.com/google-ads/answer/9921843?hl=en). „Try to avoid adding repetitive words, phrases, or ideas.”
+  - [Google Ads, Repetition; fără dată pe pagină, citită la 22 decembrie 2026](https://support.google.com/adspolicy/answer/14848296?hl=en). Aici e regulă, nu sfat: repetarea forțată a unui cuvânt în text. „Non-standard, gimmicky, or unnecessary repetition of names, words, or phrases”
+  - [Google Ads, Best practices for creating effective responsive search ads; fără dată pe pagină, citită la 22 decembrie 2026](https://support.google.com/google-ads/answer/6167122?hl=en). „Include prices, promotions, or exclusives in the headline or description”
+  - [Google Ads, About text ads; fără dată pe pagină, citită la 22 decembrie 2026](https://support.google.com/google-ads/answer/1704389?hl=en). „It’s a good idea to include a “call to action””
+
+### Pune cuvintele căutate de oameni în câteva titluri, întregi și spuse firesc, nu în toate.
+
+**Cât de sigur:** practică · sfatul platformei. **Unde:** reclamă în căutarea Google.
+
+Omul se uită după vorbele pe care tocmai le-a scris. Dacă le găsește în fiecare titlu, nu află nimic în plus.
+
+- **Cum verifici** (se numără): Pentru fiecare cuvânt căutat, vezi în câte titluri apare întreg, în același titlu. TRECE dacă apare în cel puțin unul și în cel mult două titluri din trei; pragul de sus e al nostru. Dacă e mai lung de 30 de semne, îl pui într-o descriere.
+- **Limite:** Cuvintele căutate nu sunt fapte: «rucsac impermeabil» intră într-un titlu doar dacă produsul chiar e. Cifrele despre cât ajută sunt doar ale lui Google.
+- **Nu așa:** Nu pune un cuvânt căutat despre ceva ce nu vinzi, ca să prinzi clicul.
+- **Legi din Nous:** `fluenta-adevar`
+- **Surse:**
+  - [Google Ads, About responsive search ads; fără dată pe pagină, citită la 22 decembrie 2026](https://support.google.com/google-ads/answer/7684791?hl=en). „Be sure to include at least one of your keywords in your headlines”
+  - [Google Ads, About Ad Strength for responsive search ads; fără dată pe pagină, citită la 22 decembrie 2026](https://support.google.com/google-ads/answer/9921843?hl=en). „A keyword must be contained entirely within a single headline to improve Ad Strength.”
+  - [Google Ads, About Ad Strength for responsive search ads; fără dată pe pagină, citită la 22 decembrie 2026](https://support.google.com/google-ads/answer/9921843?hl=en). „For keywords that exceed the 30-character headline limit, place them in the 90-character description fields instead.”
+
+### La reclama din căutarea Google, fixează cât mai puține rânduri, iar ca să compari două variante folosește „Variante ale anunțurilor”.
+
+**Cât de sigur:** practică · sfatul platformei. **Unde:** reclamă în căutarea Google.
+
+Un rând fixat apare doar în locul lui, iar celelalte nu-i mai pot lua locul. Cifrele din cont pe fiecare titlu nu sunt un test: titlurile au fost arătate la alte căutări și de câte ori a vrut Google.
+
+- **Cum verifici** (confirmă omul): Întreabă ce trebuie să apară mereu (o condiție a ofertei, ce fel de produs e). Doar acela se fixează, în «Poziția titlului 1», «Poziția titlului 2» sau «Poziția descrierii 1»: celelalte locuri nu apar de fiecare dată. La test, se schimbă un singur lucru, iar o parte din căutări văd reclama veche.
+- **Limite:** La puține căutări pe zi, testul durează luni. Cât de mare trebuie să fie diferența scrie în [masurare.md](masurare.md).
+- **Nu așa:** Nu fixa toate locurile: restul titlurilor nu se mai arată niciodată.
+- **Surse:**
+  - [Google Ads, About responsive search ads; fără dată pe pagină, citită la 22 decembrie 2026](https://support.google.com/google-ads/answer/7684791?hl=en). „pinning isn't recommended for most advertisers and can affect ad strength”
+  - [Google Ads, About ad variations; fără dată pe pagină, citită la 22 decembrie 2026](https://support.google.com/google-ads/answer/7438541?hl=en). În română, în cont: «Variante ale anunțurilor». „Choose important details like end date and percent of traffic to show the modified ads.”
 
 ## Mituri
 
@@ -327,6 +390,18 @@ Google și TikTok nu permit astfel de texte în reclame. Meta spune că oamenii 
 
 - [Meta Ads Guide, reclamă cu imagine în Instagram Stories; fără dată pe pagină, citită la 22 decembrie 2026](https://www.facebook.com/business/ads-guide/update/image/instagram-story/outcome_sales). „Consider leaving roughly 14% of the top, 35% of the bottom, and 6% on each side of your asset free from text, logos”
 
+**Se spune:** Cuvântul căutat trebuie pus în toate titlurile reclamei Google.
+
+**De fapt:** Google cere măcar un titlu cu el și spune să nu repeți aceleași cuvinte. Când o reclamă are trei titluri cu același cuvânt, două dintre ele nu spun nimic nou.
+
+- [Google Ads, About Ad Strength for responsive search ads; fără dată pe pagină, citită la 22 decembrie 2026](https://support.google.com/google-ads/answer/9921843?hl=en). „Try to avoid adding repetitive words, phrases, or ideas.”
+
+**Se spune:** Dacă la „Puterea anunțului” scrie „slabă”, Google nu mai arată reclama sau o arată mai jos.
+
+**De fapt:** Google spune că nota nu hotărăște dacă reclama se arată și nu intră la socoteala locului ei. E un semn că titlurile seamănă între ele sau că lipsesc cuvintele căutate.
+
+- [Google Ads, About Ad Strength for responsive search ads; fără dată pe pagină, citită la 22 decembrie 2026](https://support.google.com/google-ads/answer/9921843?hl=en). „It isn't used to calculate Ad Rank, Quality Score, or auction wins.”
+
 ## Cum s-a citit și ce lipsește
 
-Am deschis paginile oficiale la 22 decembrie 2026; la cele foarte lungi (politica TikTok de sănătate, ghidul Comisiei Europene) am citit părțile relevante. Fiecare citat a fost comparat automat cu textul paginii. Limita de căutări pe web s-a terminat după primele căutări, așa că am mers direct la paginile oficiale și la linkurile din ele; pot lipsi pagini. NEGĂSITE: pagina Meta despre eticheta AI la reclame plătite obișnuite; un loc oficial, exact, unde se taie textul pe telefon; numărul maxim de caractere pentru textul reclamei TikTok; cifre oficiale despre cât scade distribuția la momeli. Pagina Instagram «Original content guidelines» cere autentificare și nu am citit-o. DATE: paginile Google și ghidurile Meta nu afișează data; am scris data citirii. La TikTok «Ad format and functionality» data apare în coreeană («2026 년 4 월»), adică aprilie 2026. CONTRADICȚII între paginile oficiale: Instagram Feed 4:5 sau 1:1; carusel Facebook 80/20 sau 125/40 de caractere; reclama TikTok 5–60 de secunde sau până la 10 minute; hashtaguri 5 la postare, 30 la reclamă. PAGINI VECHI: Centrul de ajutor Meta trimite încă la politici separate («Low quality or disruptive content», «Unrealistic outcomes», «Non-functional landing page») care nu mai apar ca pagini separate în lista actuală; am folosit textul care există azi. CALCULELE NOASTRE: zona liberă comună vine din procentele Meta, șablonul TikTok (720 × 1280) și șablonul vertical Google (1080 × 1920); marginile Google le-am măsurat noi din imagine. Secțiunea România din politica TikTok de sănătate nu are un rând pentru suplimente alimentare obișnuite; politica de greutate permite în România suplimentele de slăbit, ca reclamă, către 18+. NEACOPERITE: reclame politice, credite, locuințe, locuri de muncă, jocuri de noroc, legea română a reclamei și a prețurilor. Regulile platformelor se schimbă des: filtrul ar trebui să arate data verificării lângă fiecare regulă.
+Am deschis paginile oficiale la 22 decembrie 2026; la cele foarte lungi (politica TikTok de sănătate, ghidul Comisiei Europene) am citit părțile relevante. Fiecare citat a fost comparat automat cu textul paginii. Limita de căutări pe web s-a terminat după primele căutări, așa că am mers direct la paginile oficiale și la linkurile din ele; pot lipsi pagini. NEGĂSITE: pagina Meta despre eticheta AI la reclame plătite obișnuite; un loc oficial, exact, unde se taie textul pe telefon; numărul maxim de caractere pentru textul reclamei TikTok; cifre oficiale despre cât scade distribuția la momeli. Pagina Instagram «Original content guidelines» cere autentificare și nu am citit-o. DATE: paginile Google și ghidurile Meta nu afișează data; am scris data citirii. La TikTok «Ad format and functionality» data apare în coreeană («2026 년 4 월»), adică aprilie 2026. CONTRADICȚII între paginile oficiale: Instagram Feed 4:5 sau 1:1; carusel Facebook 80/20 sau 125/40 de caractere; reclama TikTok 5–60 de secunde sau până la 10 minute; hashtaguri 5 la postare, 30 la reclamă. PAGINI VECHI: Centrul de ajutor Meta trimite încă la politici separate («Low quality or disruptive content», «Unrealistic outcomes», «Non-functional landing page») care nu mai apar ca pagini separate în lista actuală; am folosit textul care există azi. CALCULELE NOASTRE: zona liberă comună vine din procentele Meta, șablonul TikTok (720 × 1280) și șablonul vertical Google (1080 × 1920); marginile Google le-am măsurat noi din imagine. Secțiunea România din politica TikTok de sănătate nu are un rând pentru suplimente alimentare obișnuite; politica de greutate permite în România suplimentele de slăbit, ca reclamă, către 18+. NEACOPERITE: reclame politice, credite, locuințe, locuri de muncă, jocuri de noroc, legea română a reclamei și a prețurilor. Regulile platformelor se schimbă des: filtrul ar trebui să arate data verificării lângă fiecare regulă. CĂUTAREA GOOGLE: paginile despre titluri, descrieri, scris, momeli, oferte și pagina deschisă au fost citite separat, tot la 22 decembrie 2026, iar citatele au fost comparate automat cu textul lor. NEGĂSITE: un test independent care să spună câte titluri ajută și cât; o interdicție scrisă azi pentru un singur «!» în titlu. Pagina Google despre extensia cu texte scurte («callout») dă semnul exclamării ca exemplu de semn pus ca să atragă atenția, deci filtrul îl dă ca sfat, nu ca oprire. NEACOPERITE: extensiile reclamei (linkuri, imagini, locuri), numele altor mărci folosite în text sau la căutări, reclamele Google care nu sunt în căutare.

@@ -1,7 +1,8 @@
 # Laboratorul clipurilor
 
-Pagina care verifică, înainte să publici, un clip scurt, un film lung de YouTube, un text vorbit, o reclamă, un produs sau
-o pagină de magazin, iar după publicare le pune lângă cifrele lor reale. A pornit din Nous și folosește atlasul lui:
+Pagina care verifică, înainte să publici, un clip scurt, un film lung de YouTube, un text vorbit, o reclamă, un produs, o
+pagină de magazin sau orice alt material făcut pentru oameni (un mesaj, un meniu, un discurs), iar după publicare le pune lângă
+cifrele lor reale. A pornit din Nous și folosește atlasul lui:
 aceleași legi psihologice, cu aceleași studii și același statut (ține, efect mic, contestat, mort la replicare). Statutul
 nu e copiat, ci socotit cu regula din `src/lib/nous/protocol.ts`; studiile fără un număr de oameni citit au eticheta „fără
 N”, ca în aplicație.
@@ -46,7 +47,7 @@ Primește scriptul cu titlurile capitolelor pe rânduri separate (merge și îna
    ei. Dacă o reanaliză se oprește pe drum, rezultatele dinainte țin locul celor care n-au venit și sunt însemnate, dar
    numai dacă laboratorul împarte textul în propoziții la fel ca atunci: altfel o schimbare veche ar cădea în altă parte.
 
-## Ce face la o reclamă, un produs, o poză sau o pagină
+## Ce face la o reclamă, un produs, o pagină sau orice altceva
 
 Primește textul, cel mult patru imagini, prețurile, dovezile și câteva bife pe care doar omul le poate pune („recenziile
 sunt de la clienți adevărați”).
@@ -65,8 +66,19 @@ sunt de la clienți adevărați”).
 7. Socotește câți oameni trebuie să vadă două variante ca să se vadă o diferență. După ce rulează, din cifre iese un verdict
    cu pragurile din `unelte/invatat.mjs` și textul învățăturii pentru `invatat/reclame`.
 
-O analiză face 12 cereri către Claude, iar la poza unui produs 7, fiindcă acolo nu e text de rescris și nu se simulează
-cumpărători. Reclamele nu intră în statisticile clipurilor sau ale filmelor.
+**La reclama din căutarea Google** se numără fiecare titlu și fiecare descriere, semn cu semn, și se spune cât e de scos.
+Regulile verifică și dacă titlurile spun lucruri diferite, dacă au cuvintele căutate și dacă pagina deschisă are același
+preț. Varianta nouă e un set: până la 15 titluri și 4 descrieri, fiecare cu ideea sau legea ei, plus ce merită fixat și ce se
+testează întâi. Pagina numără setul din nou, scurtează doar la un capăt de propoziție și aruncă ce e prea lung, inventat,
+repetat sau strigat, cu motivul. Dacă rămân goluri, mai cere o dată doar rândurile lipsă.
+
+**„Altceva”** e orice nu e reclamă, produs sau pagină: un e-mail, un mesaj, o ofertă, un meniu, un afiș, un discurs, un nume.
+Omul spune ce este, pentru cine și ce ar trebui să facă cel care îl primește. Se aplică doar regulile care țin la orice text sau
+imagine, spuse cu vorbe potrivite; prețurile stau închise până le deschide omul. O grabă falsă sau o părere inventată îl oprește
+și când nu se vinde nimic.
+
+O analiză face 12 cereri către Claude: la reclama Google poate fi una în plus, iar la poza unui produs sunt 7, fiindcă acolo
+nu e text de rescris și nu se simulează cumpărători. Reclamele nu intră în statisticile clipurilor sau ale filmelor.
 
 ## Ce e la fel peste tot
 
