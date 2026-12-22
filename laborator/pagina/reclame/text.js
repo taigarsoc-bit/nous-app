@@ -120,7 +120,8 @@ const rConfirm = (key, kind) =>
    fel: aceeași regulă, spusă altfel la un anumit material; ce nu apare acolo rămâne ca mai sus (vezi rMeta).
    la: la ce fel de material se aplică; by: numarat (din text și din cifrele scrise), judecat (de Claude, cu citat),
    om (confirmă omul); stop: nu se publică așa; link și citit: pagina deschisă pentru o lege sau o regulă de platformă și
-   ziua în care a fost citită. Legile și regulile platformelor se schimbă: după șase luni se citesc din nou. */
+   ziua în care a fost citită. Legile și regulile platformelor se schimbă: după șase luni se citesc din nou.
+   legi: legile din atlasul Nous din care vine regula, după numele lor; acolo stau studiile și limitele, aici nu se copiază. */
 const R_READ = "2026-12-22";
 const R_META = {
   r1: {
@@ -280,7 +281,7 @@ const R_META = {
     src: "Akpinar și Berger, Journal of Marketing Research, 2017: emoția aduce distribuiri, iar informația despre folos crește dorința de cumpărare. Cel mai bine merge emoția în care produsul face parte din poveste.",
     fix: "Scrie o propoziție de felul „face asta, ca tu să poți asta”, cu ceva ce omul poate verifica.",
     why: "Oamenii dau mai departe ce îi emoționează și cumpără când înțeleg la ce le folosește.",
-    q: "Citează propoziția care spune un folos pe care omul îl poate verifica: ce face produsul, pentru cine, cât sau în cât timp. DA doar dacă există cel puțin una. „Premium”, „de calitate” sau „cel mai bun” nu sunt folos.",
+    q: "Citează propoziția care spune un folos pe care omul îl poate verifica: ce face produsul, pentru cine, cât sau în cât timp. DA doar dacă există cel puțin una. „Premium”, „de calitate”, „cel mai bun” sau „pentru că meriți” nu sunt folos.",
     fel: {
       altceva: {
         name: "Spune concret la ce îi folosește omului",
@@ -415,7 +416,8 @@ const R_META = {
     la: R_WORDS,
     by: "numarat",
     ev: "practică",
-    src: "Practică și aritmetică: prețul final și suma economisită stau lângă procent. Alegerea între procent și sumă contează puțin (Yi și colab., Journal of Consumer Research, 2025).",
+    legi: ["reducere-in-lei"],
+    src: "Practică și aritmetică: prețul final și suma economisită stau lângă procent. Într-un restaurant, același fel redus s-a vândut mai bine când scria cât economisești (71 și 65 de bucăți) decât doar cu prețul vechi și cel nou (40), dar câte o singură zi de fiecare (Pham, teză, 2013). Dacă scrii suma sau procentul, studiile nu spun toate același lucru.",
     fix: "Scrie prețul final și suma economisită lângă procent și refă socoteala.",
     why: "Cine vede „−50%” și află apoi o condiție se simte păcălit.",
   },
@@ -467,6 +469,7 @@ const R_META = {
     by: "judecat",
     ev: "lege",
     stop: true,
+    legi: ["trial-abonament"],
     src: "Legea 363/2007, anexa 1, practici înșelătoare, punctul 20: nu spui „gratis” dacă omul plătește altceva decât costul de neocolit al răspunsului și al livrării.",
     link: "https://www.rubinian.com/legea-363-2007-combaterea-practicilor-incorecte-ale-comerciantilor",
     citit: R_READ,
@@ -592,6 +595,7 @@ const R_META = {
     by: "judecat",
     ev: "lege",
     stop: true,
+    legi: ["pretext-gol"],
     src: "Legea 363/2007, anexa 1, practici agresive, punctul 7: e interzis să-i spui omului că îți pierzi slujba sau traiul dacă nu cumpără. Meta respinge reclamele la slăbit și cosmetice care îl fac pe om să se simtă prost cu el însuși.",
     link: "https://www.rubinian.com/legea-363-2007-combaterea-practicilor-incorecte-ale-comerciantilor",
     citit: R_READ,
@@ -602,8 +606,9 @@ const R_META = {
       altceva: {
         bad: "Îl împinge pe om cu milă, vină sau rușine",
         src: "Linie roșie din regulile noastre comune: fără rușine sau vină fără temei. Când vinzi ceva, ține și de lege: Legea 363/2007, anexa 1, practici agresive, punctul 7.",
-        fix: "Scoate vina sau rușinea. Spune simplu de ce e nevoie și ce poate face omul.",
-        q: "Îl face materialul pe om să se simtă vinovat, rușinat sau dator ca să facă ce i se cere („o mamă bună ar veni”, „numai tu n-ai plătit”, „ne dezamăgești”)? O nevoie adevărată, spusă simplu, e în regulă. DA dacă nu există așa ceva.",
+        legi: ["cerere-nerostita", "libertate-rostita"],
+        fix: "Scoate vina sau rușinea. Spune simplu de ce e nevoie, ce poate face omul și că poate spune nu.",
+        q: "Îl face materialul pe om să se simtă vinovat, rușinat sau dator ca să facă ce i se cere („o mamă bună ar veni”, „numai tu n-ai plătit”, „ne dezamăgești”) ori nu-i lasă loc să spună nu („nu accept un refuz”)? O nevoie adevărată, spusă simplu, e în regulă. DA dacă nu există așa ceva.",
       },
     },
   },
@@ -856,6 +861,7 @@ const R_META = {
     la: R_SEARCH,
     by: "judecat",
     ev: "practică",
+    legi: ["ghicitul-titlurilor"],
     src: "Google Ads, „About Ad Strength”, citită la 22 decembrie 2026: cere titluri și descrieri unice și spune să nu repeți aceleași cuvinte, fraze sau idei. E sfatul platformei; n-am găsit un test făcut de altcineva.",
     fix: "Păstrează-l pe cel mai limpede. În locul celuilalt pune o idee nouă: un fapt, prețul, livrarea, ce face omul.",
     why: "Google pune până la trei titluri unul lângă altul. Dacă spun același lucru, ai pierdut un loc.",
@@ -866,8 +872,9 @@ const R_META = {
     bad: "Cuvintele căutate nu stau bine în titluri",
     la: R_SEARCH,
     by: "numarat",
-    ev: "practică",
-    src: "Google Ads, „About responsive search ads” și „About Ad Strength”, citite la 22 decembrie 2026: pune măcar un cuvânt căutat în titluri, întreg, în același titlu, și scrie titluri cât mai diferite. Pragul „în cel mult două din trei titluri” e al nostru.",
+    ev: "studiu",
+    legi: ["ecoul-interogarii"],
+    src: "Yue, Patel și Roehrig, World Wide Web Conference, 2010 (439.246 de clicuri pe Google, pe rezultate obișnuite, nu pe reclame): vorba căutată a ajutat puțin în titlu și aproape deloc în descriere. Google Ads, „About responsive search ads” și „About Ad Strength”, citite la 22 decembrie 2026, cer același lucru, cu titluri cât mai diferite. Pragul „în cel mult două din trei titluri” e al nostru.",
     fix: "Pune cuvintele căutate, spuse firesc, în 2–4 titluri. Restul titlurilor spun altceva.",
     why: "Omul se uită după vorbele pe care le-a căutat. Dacă le vede în fiecare titlu, nu află nimic în plus.",
   },
@@ -957,10 +964,11 @@ const R_META = {
     la: R_ANY,
     by: "judecat",
     ev: "practică",
+    legi: ["cere-pasul", "taie-randuri"],
     src: "Liaukonyte, Teixeira și Wilbur, Marketing Science, 2015, dar pe reclame TV: cele care cereau un pas anume au adus mai multe vizite în minutele de după. La mesaje, discursuri sau afișe n-am găsit un test, deci aici e practică.",
     fix: "Încheie cu o singură cerere: ce face omul, unde și până când. De pildă: „Răspunde-mi până joi cu ora care ți se potrivește.”",
     why: "Cine e de acord are nevoie să știe ce face acum. Două cereri se încurcă între ele.",
-    q: "La CE VREA AUTORUL scrie ce ar trebui să facă omul după; dacă nu scrie nimic, o scoți din material. Se înțelege ce are de făcut, un singur lucru, ușor de făcut pe loc? NU dacă cererea lipsește, e ascunsă sau sunt mai multe la fel de tari. NA dacă materialul doar informează, urează sau numește ceva și nu trebuie să ceară nimic.",
+    q: "La CE VREA AUTORUL scrie ce ar trebui să facă omul după; dacă nu scrie nimic, o scoți din material. Se înțelege ce are de făcut, un singur lucru, ușor de făcut pe loc? NU dacă cererea lipsește, e ascunsă, vine abia la coada unui mesaj lung sau sunt mai multe la fel de tari. NA dacă materialul doar informează, urează sau numește ceva și nu trebuie să ceară nimic.",
   },
   r59: {
     name: "Omul are tot ce-i trebuie ca să facă pasul",
@@ -990,6 +998,7 @@ const rRule = (id, kind, ok, detail, x) => {
     why: M.why,
     fix: M.fix,
     ...(M.link ? { link: M.link, citit: M.citit } : {}),
+    ...(M.legi ? { legi: M.legi } : {}),
     ...(M.stop ? { stop: true } : {}),
     ...(x || {}),
   };
