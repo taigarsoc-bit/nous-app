@@ -207,6 +207,7 @@ const stop = new Set([
   "inca", "încă", "aici", "acolo", "atunci", "acum", "sau", "dar", "noi", "voi", "lor", "lui",
   "ele", "ea", "el", "imi", "îmi", "iti", "îți", "unui", "unei", "poate", "text", "texte",
   "intrebare", "întrebare", "spune", "spun", "vreau", "fac", "face", "fie", "cum", "ce",
+  "efect", "efectul", "efecte",
 ]);
 
 function distinctive(value: string) {
@@ -1273,6 +1274,7 @@ function askTopic(text: string) {
 
 const conceptEntry: Record<string, string> = {
   norma: "norme-dovada",
+  turma: "norme-dovada",
   norme: "norme-dovada",
   raritate: "scarcitate",
   "10% din creier": "protocol-mituri",
@@ -1437,7 +1439,8 @@ const conceptEntry: Record<string, string> = {
 
 const commonShort = new Set(["dar", "din", "gol", "gri", "lot", "ora", "ore", "joc", "noi", "ton", "mit", "rol", "usa", "zoo", "pix", "fan"]);
 const weakIds = new Set(["creier", "protocol", "efect", "studiu", "liking"]);
-const topicStop = new Set(["the", "and", "for", "with", "from"]);
+/* „Efectul X” se caută după X: altfel orice efect care nu e în atlas ar deschide efectul de halo. */
+const topicStop = new Set(["the", "and", "for", "with", "from", "efect", "efectul", "efecte"]);
 /* Cuvinte de zi cu zi care nimeresc o lege din întâmplare: „cred” e și cercetătorul Credé, „cafea” e și cafeaua vărsată din pratfall. */
 const everyday = new Set([
   "acelasi", "aceeasi", "bine", "cafea", "casa", "comportament", "consum", "cred", "crede", "critica", "dimineata",

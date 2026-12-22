@@ -227,6 +227,16 @@ export function appCases({ check, open, browser, page, atlas, laws }) {
     await say(mute, "Cât text pun pe o poză de reclamă?");
     assert.match(await last(mute), /textul mediu a adus cele mai multe clicuri/);
     assert.match(await last(mute), /Acum răspund doar din legi, fără AI/);
+    // Și la întrebarea pe care o propune chiar pagina.
+    await say(mute, ASK);
+    assert.match(await last(mute), /Costul arătat abia la final[^]*Pe ce se sprijină/);
+    // „Nu am găsit un răspuns” și „pe ce se sprijină” nu stau împreună.
+    await say(mute, "de ce amână oamenii?");
+    assert.match(
+      await last(mute),
+      /nu am găsit un răspuns cu dovezi[^]*Legile care se potrivesc cu vorbele tale/,
+    );
+    assert.doesNotMatch(await last(mute), /Pe ce se sprijină/);
     assert.equal(mute.asked, 0);
     await done(mute);
     const full = await openApp({ limit: true });
