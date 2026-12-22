@@ -743,6 +743,7 @@ Scrieți „vin” aici.`,
     assert.match(seen, /Textul a fost citit de Claude din imagine/);
     assert.match(await tab.innerText("#sec-gate"), /Am acordul oamenilor care se văd în imagine/);
     assert.match(await tab.innerText("#sec-image"), /Ce a văzut Claude/);
+    assert.match(await tab.innerText("#sec-image"), /Claude n-a propus nicio schimbare la imagine/);
     await done(tab);
   });
   check("altceva, în afara claude.ai, și istoricul lui", async () => {
@@ -765,4 +766,91 @@ Scrieți „vin” aici.`,
     assert.match(await old.innerText("#histAds"), /lucruri îl opresc/);
     await done(old);
   });
+
+  /* ---------- ce prinde pagina și fără Claude ---------- */
+  check(
+    "reclamă Google lipită dintr-un chat: steluțele și numărătoarea nu intră în titluri",
+    async () => {
+      const tab = await open("laborator/index.html", false);
+      await fill(tab, {
+        ...SEARCH,
+        text: `**Titluri:**
+1. **Rucsac laptop de oraș** (21)
+2. **Laptopul are locul lui** – 22 de caractere
+3. **119 lei, livrare 19 lei** (24/30)
+
+**Descrieri:**
+- Rucsac de oraș de 20 de litri, cu loc separat pentru laptop. Comandă de pe site. (80/90)
+- Costă 119 lei. (14)`,
+      });
+      await tab.click("#bGo");
+      await idle(tab);
+      assert.deepEqual(
+        (await rows(tab, "#sec-count")).map((row) => row.t),
+        [
+          "Rucsac laptop de oraș",
+          "Laptopul are locul lui",
+          "119 lei, livrare 19 lei",
+          "Rucsac de oraș de 20 de litri, cu loc separat pentru laptop. Comandă de pe site.",
+          "Costă 119 lei.",
+        ],
+      );
+      await done(tab);
+    },
+  );
+  check(
+    "bifele din formular sunt doar cele care pot lămuri ceva, lângă cuvintele lor",
+    async () => {
+      const tab = await open("laborator/index.html", false);
+      await fill(tab, NOTE);
+      // Bifa pentru dovezi stă mereu acolo unde răspunde și Claude; contează cele legate de cuvintele din text.
+      const ticks = async (text) => {
+        await tab.fill("#nScript", text);
+        await tab.waitForTimeout(350);
+        const shown = await tab
+          .locator("#rConfirm label")
+          .evaluateAll((list) =>
+            list
+              .filter((x) => !x.hidden)
+              .map((x) => [x.querySelector("input").value, x.querySelector(".small").textContent]),
+          );
+        return Object.fromEntries(shown.filter(([id, words]) => id !== "dovezi" || words));
+      };
+      // Un număr se poate confirma; „locurile sunt limitate” și o grabă fără termen se rescriu.
+      assert.deepEqual(await ticks("Mai sunt 3 locuri la cursul de 90 de lei."), {
+        stoc: "în text scrie „Mai sunt 3”",
+      });
+      assert.deepEqual(
+        await ticks("Locurile sunt limitate. Grăbiți-vă! Cursul costă 90 de lei."),
+        {},
+      );
+      assert.deepEqual(await ticks("Spălatul pe mâini previne gripa."), {
+        dovezi: "în text scrie „previne gripa”",
+      });
+      await done(tab);
+    },
+  );
+  check(
+    "altceva: vina și cifrele mari de câștig se văd fără Claude, iar bifa le lămurește",
+    async () => {
+      const tab = await open("laborator/index.html", false);
+      await fill(tab, {
+        ...NOTE,
+        text: "Câștigi 8.000 de euro pe lună lucrând 2 ore pe zi. Numai tu nu te-ai înscris încă.",
+      });
+      // Bifa apare lângă cuvintele ei, chiar în formular.
+      const tick = tab.locator("#rConfirm label", { hasText: "8.000 de euro pe lună" });
+      await tick.waitFor();
+      await tab.click("#bGo");
+      await idle(tab);
+      const gate = tab.locator("#sec-gate");
+      assert.match(await gate.innerText(), /Numai tu nu te-ai înscris[^]*scoate-o/);
+      assert.equal(await gate.locator("[data-ad-tick=dovezi]").count(), 1);
+      await gate.locator("[data-ad-tick=dovezi]").click();
+      await tab.waitForFunction(() => !document.querySelector("#sec-gate [data-ad-tick=dovezi]"));
+      // O dovadă nu face vina mai puțin vină.
+      assert.match(await gate.innerText(), /Numai tu nu te-ai înscris/);
+      await done(tab);
+    },
+  );
 }

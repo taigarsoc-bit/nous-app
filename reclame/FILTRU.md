@@ -36,7 +36,7 @@ npm run filtru -- postare lucru/text.txt --vand "rucsac de oraș, 20 de litri, p
 ```
 
 La o reclamă din căutarea Google, câte un titlu sau o descriere pe rând; „Titluri:” și „Descrieri:” deasupra lor ajută, dar nu
-sunt obligatorii. La `altceva`, spui ce este și ce ar trebui să facă omul după:
+sunt obligatorii. Se pot lipi și cu steluțe, numere sau „(24/30)” la coadă, cum vin dintr-un chat. La `altceva`, spui ce este și ce ar trebui să facă omul după:
 
 ```sh
 npm run filtru -- reclama-google lucru/titluri.txt --vand "rucsac de oraș, 20 de litri" \
@@ -55,6 +55,10 @@ scrie nimic, dai o listă goală, `[]`.
 
 Filtrul scrie pe rând ce oprește publicarea (legea sau platforma), ce mai pică, ce trebuie să-l întrebi pe om și ce ai de
 judecat tu. Ce confirmă omul adaugi la `--adevarat`; ce nu a confirmat nu trece.
+
+Vina spusă pe față, premiul pentru care omul plătește și câștigul garantat le prinde singur, dar numai în vorbele pe care le
+știe. Dacă tace, nu înseamnă că e bine: citești și tu tot. O cifră de câștig („8.000 de euro pe lună”) o vezi de două ori, la
+om și la tine: omul spune dacă are dovada, iar tu te uiți dacă dovada chiar o susține.
 
 La o reclamă video, trece scenariul și prin `npm run filtru -- clip lucru/text.txt`: acolo sunt regulile despre cât stau
 oamenii, învățate pe clipuri. Una spune dacă rămân, cealaltă dacă înțeleg ce vinzi.

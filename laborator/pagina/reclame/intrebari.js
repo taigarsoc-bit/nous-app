@@ -74,9 +74,16 @@ function adBlock(ctx) {
   ]
     .filter(([, v]) => String(v ?? "").trim())
     .map(([k, v]) => `${k}: ${adData(v)}`);
+  /* La „altceva”, ce n-a confirmat autorul se spune doar dacă e vorba de așa ceva în text: la un discurs, „n-a confirmat
+     prețul tăiat” l-ar pune pe Claude să caute un preț. */
+  const asked = (k) =>
+    !isAny(doc.kind) ||
+    doc.pics ||
+    k === "dovezi" ||
+    ctx.chk.res.some((r) => R_TICK[k].includes(r.id) && !r.na);
   const said = (yes) =>
     rTicks(doc.kind)
-      .filter((k) => !!C[k] === yes && (k !== "oameni" || !isAny(doc.kind) || doc.pics))
+      .filter((k) => !!C[k] === yes && (yes || asked(k)))
       .map((k) => `„${rConfirm(k, doc.kind)}”`)
       .join("; ");
   const onImage = (Array.isArray(L.texts) ? L.texts : []).map((x) => `„${adData(x.t)}”`);
@@ -106,10 +113,11 @@ const adLaw = (r, kind) => rMeta(r.id === "r21" && r.stop ? "r20" : r.id, kind);
 /* Legea consumatorului lucrează doar când se vinde ceva; la „altceva” se poate să nu se vândă nimic. */
 const adEv = (M, kind) => (isAny(kind) && M.ev === "lege" ? "lege, dacă vinzi ceva" : M.ev);
 /* Ce faci când pică. La o regulă numărată care oprește publicarea, detaliul spune deja, cu cifrele și cuvintele din
-   text, deci reparația din tabel n-ar face decât să repete. */
+   text, deci reparația din tabel n-ar face decât să repete. Unde aceeași regulă cere lucruri diferite, reparația vine cu ce
+   s-a găsit (r.fix). */
 const adFix = (r, kind) => {
   const M = rMeta(r.id, kind);
-  return (M.by === "judecat" && !r.num) || !r.stop ? M.fix : "";
+  return (M.by === "judecat" && !r.num) || !r.stop ? (r.fix ?? M.fix) : "";
 };
 /* o regulă picată, spusă ca problemă, nu cu numele ei bun */
 const adFail = (r, kind) => `${rMeta(r.id, kind).bad}: ${adDot(r.detail)} ${adFix(r, kind)}`.trim();

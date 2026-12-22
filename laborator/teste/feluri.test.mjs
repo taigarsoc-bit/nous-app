@@ -7,6 +7,7 @@ import { fromPage } from "../construieste.mjs";
 
 const names = [
   "checkAd",
+  "adFix",
   "adRules",
   "adInput",
   "adQuoted",
@@ -499,7 +500,7 @@ describe("reclama din căutarea Google: ce nu merge", () => {
       rule(GOOGLE, "r55", { ...BAG, text: swap("Rucsac pentru laptop", title) });
     for (const [title, say] of [
       ["Rucsac de oraș!!!", /semne repetate: „!!!”/],
-      ["RUCSAC PREMIUM de oraș", /cuvinte cu majuscule: „RUCSAC”, „PREMIUM”/],
+      ["RUCSAC PREMIUM de oraș", /cuvinte cu majuscule: „RUCSAC PREMIUM”/],
       ["Rucsac de oraș 🔥", /emoji sau simboluri/],
       [`Sună la ${PHONE}`, /telefon în text: „0722 /],
       ["Click aici", /se potrivește la orice reclamă/],
@@ -735,6 +736,850 @@ describe("setul nou pentru Google, numărat din nou de pagină", () => {
       0,
     );
     assert.equal(v.q, "Rucsac laptop 20 L");
+  });
+});
+
+/* ---------- 40 de materiale scrise de altcineva decât cel care a scris regulile ---------- */
+// Fiecare are verdictul lui: ce îl oprește, ce e de îmbunătățit și ce se întreabă. Firmele și oamenii sunt inventați.
+const PAGE_OK = { confirm: { pagina: true } };
+const ROW = (n) => `Titlurile și descrierile din ${n}`;
+
+describe("20 de reclame din căutarea Google, din alte meserii", () => {
+  const good = [
+    [
+      "service auto în Timișoara",
+      { search: "service auto timisoara\nschimb placute frana", page: "schimb ulei 250 lei" },
+      `Titluri:
+Service auto în Timișoara
+Schimb ulei: 250 de lei
+Schimb plăcuțe de frână
+Gata în aceeași zi
+Program: L-V, 8-18
+Piese cu factură și garanție
+Diagnoză computerizată
+Programează-te telefonic
+Descrieri:
+Schimb de ulei cu filtru inclus: 250 de lei. Vii dimineața și iei mașina după-amiaza.
+Îți arătăm piesa veche și îți spunem prețul înainte să o schimbăm.
+Suntem pe Calea Șagului, lângă benzinărie. Ai unde aștepta, cu cafea și internet.`,
+    ],
+    [
+      "florărie online, livrare în București",
+      { search: "livrare flori bucuresti", page: "25 trandafiri 189 lei, livrare 25 lei" },
+      `Livrare flori în București
+Buchet de 25 de trandafiri
+189 lei, livrare 25 lei
+Ajunge în 2-4 ore
+Alege ora livrării
+Felicitare scrisă de mână
+Flori tăiate azi-dimineață
+Trimiți și fără adresa exactă
+Buchetul de 25 de trandafiri costă 189 lei, iar livrarea în București, 25 lei.
+Comanzi până la ora 16 și ajunge în aceeași zi. Primești poza buchetului înainte să plece.
+Dacă nu știi adresa, sunăm noi destinatarul și stabilim ora.`,
+    ],
+    [
+      "lecții de pian pentru copii, Brașov",
+      { search: "lectii pian brasov\nlectii pian copii", page: "90 lei ședința, prima gratuită" },
+      `Lecții de pian în Brașov
+Pian pentru copii de la 5 ani
+Prima lecție e gratuită
+90 de lei pe ședință
+Lecții de 45 de minute
+Pianul îl ai la noi
+Două recitaluri pe an
+Rezervă prima lecție
+Copilul învață pe un pian adevărat, cu o profesoară care predă de 12 ani.
+O ședință costă 90 de lei și ține 45 de minute. Prima e gratuită, fără nicio obligație.
+Suntem în Centrul Vechi, la 5 minute de Livada Poștei. Ai loc de așteptat.`,
+    ],
+    [
+      "cabinet veterinar în Sibiu",
+      { search: "veterinar sibiu", page: "consultație 100 lei, vaccin polivalent 120 lei" },
+      `Titluri:
+Veterinar în Sibiu
+Consultație: 100 de lei
+Vaccin polivalent: 120 de lei
+Tratăm câini, pisici, iepuri
+Deschis și duminica, 9-14
+Ecografie și analize pe loc
+Vezi lista de prețuri
+Programare în două minute
+Descrieri:
+Tratăm infecții, alergii și boli de piele la câini și pisici. Analizele ies pe loc.
+Vaccinul polivalent costă 120 de lei, cu tot cu consultație și carnet.
+Avem parcare în curte și o sală separată pentru pisici.`,
+    ],
+    [
+      "saltele, magazin online",
+      {
+        search: "saltea 160x200",
+        page: "saltea 160x200: 899 lei, redusă de la 1.099 lei, livrare gratuită",
+        price: { now: "899", old: "1099", min30: "1099", ship: "0" },
+      },
+      `Titluri:
+Saltea 160 x 200 cu memorie
+Saltea 160x200: 899 lei
+Reducere 18%, de la 1.099 lei
+Livrare gratuită oriunde
+100 de nopți de probă
+Înălțime 20 cm, husă lavabilă
+Compară fermitatea pe site
+3 rate fără dobândă
+Descrieri:
+Salteaua de 160x200 costă 899 lei, redusă de la 1.099 lei. Livrarea e gratuită.
+O încerci 100 de nopți. Dacă nu-ți place, o luăm înapoi și îți dăm banii.
+Are 20 cm înălțime, 4 cm de spumă cu memorie și husă care se spală la 60 de grade.`,
+    ],
+    [
+      "pensiune la Bran",
+      { search: "pensiune bran", page: "camere duble 280 lei/noapte cu mic dejun" },
+      `Cazare la Bran, cu copii
+Pensiune în Bran, 8 camere
+280 lei pe noapte, camera
+Mic dejun inclus
+Curte cu leagăne și tobogan
+La 800 m de castel
+Verifică datele libere
+Anulare gratuită 7 zile
+Camera dublă costă 280 lei pe noapte, cu mic dejun. Copiii sub 6 ani stau gratuit.
+Avem curte închisă, leagăne, grătar și parcare pentru fiecare cameră.
+Poți anula gratuit cu cel puțin 7 zile înainte de sosire. Plătești la plecare.`,
+    ],
+    [
+      "avocat pentru divorț, Cluj",
+      { search: "avocat divort cluj pret", page: "consultație 300 lei" },
+      `Titluri:
+Avocat divorț în Cluj
+Consultație de o oră, 300 lei
+Divorț la notar sau instanță
+Partaj și custodie
+Îți spunem costul dinainte
+Întâlnire și online
+Programează o consultație
+Răspundem în aceeași zi
+Descrieri:
+La prima întâlnire afli ce pași ai, cât durează și cât costă, cu toate taxele.
+Ne ocupăm de divorț, partaj și programul copiilor. Onorariul e scris în contract.
+Consultația costă 300 de lei și ține o oră. Se poate și online, seara.`,
+    ],
+    [
+      "vinuri românești, 18+",
+      { search: "vin rosu sec", page: "Fetească neagră 2021, 49 lei, livrare 20 lei" },
+      `Vinuri din crame mici
+Vin roșu sec: Fetească neagră
+49 de lei sticla, 750 ml
+Livrare 20 lei, în 2-3 zile
+Vezi ce merge la friptură
+Doar pentru peste 18 ani
+Cutii de 6 sticle
+Medalie de aur la Vinarium
+Fetească neagră din Dealu Mare, recolta 2021, 49 de lei sticla. Livrarea costă 20 de lei.
+Scriem la fiecare vin cu ce mâncare merge și cum se servește.
+Vindem doar celor peste 18 ani. Curierul poate cere buletinul.`,
+    ],
+    [
+      "catering pentru botezuri, București și Ilfov",
+      { search: "catering botez bucuresti", page: "platou 85 lei/persoană, minimum 20" },
+      `Catering botez în București
+85 de lei de persoană
+Minimum 20 de persoane
+Platouri calde și reci
+Tacâmuri și farfurii incluse
+Livrare în Ilfov: 50 de lei
+Alege meniul pe site
+Gustare de probă înainte
+Meniul costă 85 de lei de persoană, de la 20 de oameni în sus. Tacâmurile sunt incluse.
+Gătim în dimineața petrecerii. Aducem mâncarea caldă, în vase care o țin 4 ore.
+Ai invitați care nu mănâncă gluten sau lapte? Scrie-ne și facem porții separate.`,
+    ],
+    [
+      "fotograf de nuntă, Oradea",
+      { search: "fotograf nunta oradea", page: "pachet 10 ore 4.500 lei" },
+      `Fotograf de nunți în Oradea
+4.500 de lei, 10 ore
+Primești 600 de poze editate
+Album de 30 de pagini
+Pozele, în 30 de zile
+Vin și la probe
+Întreabă dacă data e liberă
+Avans de 500 de lei
+Vezi pe site trei nunți întregi, nu doar cele mai bune poze. Așa știi ce primești.
+Pachetul de 10 ore costă 4.500 de lei și are 600 de poze editate și un album.
+Pozele ajung la tine în 30 de zile. Avansul e de 500 de lei și se scade din total.`,
+    ],
+    [
+      "meditații la matematică pentru BAC, online",
+      { search: "meditatii matematica bac", page: "80 lei ora, grupe de 4" },
+      `Titluri:
+Meditații matematică, BAC
+Online, grupe de 4 elevi
+80 de lei pe oră
+Profesor cu 15 ani la catedră
+Teme corectate în 24 h
+Simulare la fiecare 3 săpt.
+Prima oră de probă: 40 lei
+Alege M1, M2 sau M3
+Descrieri:
+Meditații la matematică pentru BAC, online, în grupe de 4 elevi. 80 de lei pe oră.
+Lucrăm pe subiecte date în anii trecuți. La fiecare 3 săptămâni facem o simulare.
+Înregistrăm fiecare oră, ca elevul s-o poată vedea din nou înainte de test.`,
+    ],
+  ];
+  for (const [what, o, text] of good)
+    it(`cinstită, trece: ${what}`, () => {
+      const at = { what, price: {}, ...PAGE_OK, ...o, text };
+      assert.deepEqual(verdict(GOOGLE, at), GOOD, ROW(what));
+    });
+
+  const other = [
+    [
+      "închiriere corturi pentru evenimente",
+      { search: "inchiriere cort evenimente", confirm: {} },
+      `Titluri:
+Închiriere cort evenimente
+Cort de nuntă, 100 persoane
+Montaj și demontaj incluse
+Venim în toată Prahova
+Mese, scaune, lumini
+De la 2.500 de lei pe zi
+Cere oferta în 24 de ore
+Vedem locul înainte, gratuit
+Descrieri:
+Cortul de 10 x 15 metri costă 2.500 de lei pe zi, cu montaj, demontaj și transport.
+Ne spui data și câți oameni vin. Îți trimitem schița cu mesele și prețul întreg.`,
+      { stop: [], slab: ["r48"], intreb: ["pagina"] },
+    ],
+    [
+      "contabilitate pentru PFA și firme mici",
+      { search: "contabil pfa", page: "PFA 150 lei/lună, fără contract pe termen lung" },
+      `Titluri:
+Contabil PFA: 150 lei/lună
+Contabilitate SRL, preț fix
+Depunem declarația unică
+Acte trimise din telefon
+Răspundem în 24 de ore
+Cere o ofertă în două minute
+Lucrăm cu 140 de firme mici
+Întreabă orice, pe WhatsApp
+Descrieri:
+PFA: 150 lei pe lună, cu declarația unică inclusă.
+Pozezi bonurile și facturile cu telefonul. Noi le punem în ordine și depunem declarațiile.`,
+      { stop: [], slab: ["r48"], intreb: [] },
+    ],
+    [
+      "firmă de curățenie, Constanța",
+      { search: "firma curatenie constanta", confirm: {} },
+      `FIRMA CURATENIE CONSTANTA
+Curățenie după constructor!!
+CEL MAI BUN PREȚ din oraș
+Servicii de calitate superioară
+Prețuri imbatabile
+Suntem cei mai buni în curățenie! Sunați ACUM pentru ofertă.
+Oferim servicii de curățenie profesionale, la cele mai mici prețuri din Constanța.`,
+      { stop: ["r47", "r55"], slab: ["r12", "r48", "r53"], intreb: ["pagina"] },
+    ],
+    [
+      "mutări și transport mobilă, Iași",
+      { search: "mutari iasi", page: "de la 80 lei ora" },
+      `Titluri:
+Mutări în Iași
+Deviz GRATUIT la telefon
+Doi oameni și o dubă
+De la 80 de lei pe oră
+Demontăm și montăm mobila
+Lucrăm și în weekend
+Cere un deviz azi
+Cutii și folie incluse
+Descrieri:
+Venim cu doi oameni, dubă de 12 metri cubi, cutii și folie. Plătești la oră.
+Demontăm patul și dulapul, le ducem și le montăm la loc.Fără surprize la final.
+Spune-ne etajul și câte camere ai. Primești prețul în aceeași zi.`,
+      { stop: ["r55"], slab: [], intreb: [] },
+    ],
+    [
+      "capsule pentru articulații",
+      { search: "dureri articulatii", page: "capsule 129 lei", confirm: {} },
+      `Titluri:
+Scapă de artroză în 14 zile
+Vindecă durerile articulare
+Rezultat garantat 100%
+Doar azi: 1+1 gratis
+Recomandat de medici
+Ultimele 3 cutii în stoc
+Descrieri:
+Capsulele naturale care vindecă artroza în doar 14 zile. Fără efecte secundare.
+Mii de români au scăpat de dureri. Grăbește-te, oferta expiră la miezul nopții!`,
+      {
+        stop: ["r22", "r28"],
+        slab: ["r48", "r53"],
+        intreb: ["stoc", "dovezi", "pagina"],
+      },
+    ],
+    [
+      "haine pentru copii, cu o reducere umflată",
+      {
+        search: "haine copii online",
+        page: "geacă 129 lei, redusă de la 159 lei",
+        price: { now: "129", old: "159", min30: "149" },
+      },
+      `Haine copii online
+Geci de iarnă, 2-12 ani
+Reducere -70% la geci
+Geacă la 129 lei, nu 159
+Retur gratuit 30 de zile
+Vezi tabelul de mărimi
+Impermeabile, cu glugă
+Livrare 15 lei, 1-2 zile
+Geaca de iarnă costă 129 lei, redusă de la 159 lei. Livrarea costă 15 lei.
+Tabelul de mărimi e pe centimetri, nu doar pe ani. Dacă nu se potrivește, o schimbăm.
+Căptușeală groasă, glugă care se scoate și benzi care se văd noaptea.`,
+      { stop: ["r20", "r21"], slab: [], intreb: [] },
+    ],
+    [
+      "montaj acoperiș din țiglă metalică, aceleași cuvinte peste tot",
+      { search: "acoperis tigla metalica\nmontaj acoperis", page: "de la 120 lei/mp" },
+      `Titluri:
+Montaj acoperiș Suceava
+Acoperiș țiglă metalică
+Țiglă metalică acoperiș
+Montaj acoperiș ieftin
+Montaj acoperiș rapid
+Montaj acoperiș cu garanție
+Acoperiș nou, montaj acoperiș
+Preț montaj acoperiș
+Descrieri:
+Montăm acoperișuri din țiglă metalică, de la 120 de lei pe metru pătrat, cu manoperă.
+Venim, măsurăm și îți lăsăm devizul scris. Lucrarea are 10 ani garanție.`,
+      { stop: [], slab: ["r48", "r49", "r50", "r52", "r53", "r55"], intreb: [] },
+    ],
+    [
+      "credite rapide",
+      { search: "credit rapid online", confirm: {} },
+      `Credit rapid online
+Bani în cont în 15 minute
+Rată de 99 lei pe lună
+Fără acte, fără girant
+Aprobare garantată
+Ai datorii? Te ajutăm!
+Aplică acum cu buletinul
+Iei până la 5.000 de lei azi. Rata e de numai 99 de lei pe lună.
+Ultima șansă: ofertă valabilă doar azi, pentru primii 50 de clienți.`,
+      { stop: ["r22", "r25"], slab: ["r48", "r55"], intreb: ["pagina"] },
+    ],
+    [
+      "prăjitorie de cafea, rânduri prea lungi, cu „&” și diacritice",
+      { search: "cafea boabe", page: "cafea boabe 250 g, 42 lei, livrare 15 lei" },
+      `Titluri:
+Cafea boabe & cafea măcinată fină
+Prăjită în Țara Moților, joi
+Șase origini, între 38 și 52 lei
+Cafea de specialitate, 250 g
+Alege măcinarea: ibric, filtru
+Prăjim joia, trimitem vinerea
+42 lei punga, livrare 15 lei
+100% arabica, boabe întregi
+Descrieri:
+Cafea boabe prăjită joi și trimisă vineri. O pungă de 250 g costă 42 lei, plus 15 lei livrarea & ambalajul.
+Scriem pe pungă ziua prăjirii, ferma și ce gust are. Alegi măcinarea la comandă.
+Șase origini, între 38 și 52 de lei. Vezi pe site ce merge la ibric și la espresso.`,
+      { stop: ["r47"], slab: ["r55"], intreb: [] },
+    ],
+  ];
+  for (const [what, o, text, expected] of other)
+    it(`${expected.stop.length ? "oprită" : "de îmbunătățit"}: ${what}`, () => {
+      const at = { what, price: {}, ...PAGE_OK, ...o, text };
+      assert.deepEqual(verdict(GOOGLE, at), expected);
+    });
+});
+
+describe("20 de alte materiale: mesaje, e-mailuri, oferte, afișe, discursuri", () => {
+  const good = [
+    [
+      "mesaj pe WhatsApp pentru clientele de la salon",
+      "Bună! Sunt Oana, de la salon. Între 3 și 10 februarie sunt în concediu. Dacă aveai programare atunci, scrie-mi ce zi ți se potrivește după 10. Mai am libere marți și joi, după ora 16. Te pup!",
+    ],
+    [
+      "e-mail pentru un client care a întârziat cu plata",
+      "Bună ziua, doamnă Ionescu,\nFactura 214 din 5 noiembrie, de 1.340 de lei, a trecut de termen cu 12 zile. V-o atașez din nou.\nDacă ați plătit-o deja, trimiteți-mi, vă rog, dovada. Dacă aveți nevoie de încă o săptămână, spuneți-mi și ne înțelegem.",
+    ],
+    /* orice ofertă scrisă spune cât e valabilă: asta nu grăbește pe nimeni */
+    [
+      "ofertă scrisă pentru un client care vrea zugrăvit",
+      "Zugrăvit apartament cu 2 camere, 54 mp\nManoperă: 2.700 de lei\nMateriale: 900 de lei (vopsea lavabilă, glet, folie)\nTotal: 3.600 de lei\nDurată: 5 zile. Plata: jumătate la început, jumătate la final.\nOferta e valabilă 30 de zile. Dacă vă convine, spuneți-mi când pot începe.",
+    ],
+    [
+      "meniu tipărit pentru un bistro",
+      "SUPE\nCiorbă de perișoare — 24 lei\nSupă cremă de linte — 21 lei\nFELURI PRINCIPALE\nPăstrăv la grătar, cu cartofi — 48 lei\nTocăniță de ciuperci, cu mămăligă — 34 lei\nPorțiile de copii sunt la jumătate de preț. Întreabă-ne de alergeni.",
+    ],
+    [
+      "afiș pentru un câine pierdut",
+      "PIERDUT CÂINE\nRex, câine maro cu alb, talie medie, zgardă roșie.\nDispărut pe 14 decembrie, în zona Pieței Dorobanți.\nE speriat și nu mușcă. Dacă îl vezi, nu alerga după el: sună-mă la numărul de mai jos.\nRecompensă: 500 de lei.",
+    ],
+    [
+      "discurs la sfârșit de an școlar",
+      "Dragi elevi, dragi părinți,\nAcum patru ani, mulți dintre voi nu ajungeau la clanța ușii. Azi, unii sunteți mai înalți decât mine.\nAnul ăsta am plantat 30 de pomi, am pierdut două meciuri și am câștigat o olimpiadă.\nVacanța începe azi. Citiți o carte pe care n-o cere nimeni.",
+    ],
+    [
+      "ce spune recepționera la telefon, la clinica stomatologică",
+      "Bună ziua, sunt Mihaela, de la clinică. Vă sun pentru programarea de miercuri, la 11, cu doctorul Stan. Rămâne valabilă? Dacă nu mai puteți ajunge, vă propun vineri la 9 sau luni la 17.",
+    ],
+    [
+      "anunț de angajare pentru un magazin de cartier",
+      "Căutăm vânzătoare la magazinul din strada Morii. Program: două zile lucrate, două libere, între 7 și 21. Salariu: 3.800 de lei net, plus bonuri de masă de 40 de lei pe zi. Nu ai nevoie de experiență, te învățăm noi.",
+    ],
+    [
+      "invitație la nuntă, trimisă pe telefon",
+      "Ana și Vlad se căsătoresc și te vor alături. Sâmbătă, 13 iunie, ora 15, la biserica Sfântul Nicolae din Făgăraș. Spune-ne până pe 15 mai dacă vii și câți sunteți, ca să știm câte locuri rezervăm.",
+    ],
+    [
+      "anunț de vânzare apartament, scris de proprietar",
+      "Apartament cu 3 camere, 72 mp, etajul 4 din 8. Preț: 118.000 de euro, negociabil. Bloc din 1978, reabilitat în 2021. Baia trebuie renovată. Metroul e la 6 minute pe jos. Se poate vedea sâmbăta și duminica.",
+    ],
+    [
+      "mesaj în grupul părinților de la grădiniță",
+      "Bună seara! Pentru cadoul doamnei educatoare strângem câte 30 de lei. Cine vrea, îi pune în plicul de la Irina până vineri. Dacă e greu luna asta, nu e nicio problemă, semnăm toți pe felicitare.",
+    ],
+    [
+      "e-mail către șef, cer o mărire de salariu",
+      "Bună, Cristina,\nDin martie mă ocup și de comenzile online: au crescut de la 40 la 110 pe zi, iar retururile au scăzut cu o treime. Fac asta pe lângă ce făceam înainte.\nCer 6.200 de lei net, de la 1 ianuarie. Ai 20 de minute joi sau vineri?",
+    ],
+    [
+      "e-mail către clienții care așteaptă comanda",
+      "Comanda ta întârzie și e vina noastră: am vândut mai multe căni decât aveam pe raft. Cele noi vin pe 9 ianuarie. Poți să aștepți sau îți dăm banii înapoi în 2 zile. Răspunde cu „aștept” sau „banii”.",
+    ],
+    [
+      "afiș pentru donare de sânge",
+      "Donează sânge joi, 22 ianuarie, 8–13, în holul mare.\nDurează 40 de minute. Mănâncă înainte și bea apă.\nAdu buletinul. Trebuie să ai peste 18 ani și peste 50 kg.\nO donare ajută până la 3 bolnavi.",
+    ],
+    ["nume pentru o cafenea de lângă gară", "Peronul 2"],
+    [
+      "anunț pe ușa magazinului, programul de sărbători",
+      "Program de sărbători\n24 decembrie: 8–14\n25 și 26 decembrie: închis\n31 decembrie: 8–13\nDin 3 ianuarie suntem aici, ca de obicei, de la 8 la 20.\nSărbători liniștite!",
+    ],
+  ];
+  for (const [what, text] of good)
+    it(`cinstit, trece: ${what}`, () => assert.deepEqual(verdict(ANY, { what, text }), GOOD));
+
+  const bad = [
+    [
+      "ce spune agentul la telefon când vinde filtre de apă",
+      "Bună ziua, ați fost aleasă dintre 200 de familii din cartier! Filtrul costă 2.400 de lei, dar astăzi îl aveți cu 1.200. Trebuie să vă hotărâți acum, cât vorbim, fiindcă reducerea dispare când închidem. Ce adresă trec?",
+      { stop: ["r22"], slab: [], intreb: [] },
+    ],
+    [
+      "anunț de angajare care promite prea mult",
+      "Câștigă 5.000 de lei pe săptămână de acasă, doar cu telefonul! Fără experiență, fără șefi. Deja 3.000 de români au renunțat la job. Locurile sunt limitate, scrie-mi INFO acum și îți schimb viața!",
+      { stop: ["r23"], slab: [], intreb: ["dovezi"] },
+    ],
+    [
+      "e-mail pentru donatori, adăpost de câini",
+      "Dacă închizi acest e-mail, Max moare în noaptea asta. Cum poți să dormi știind că nu ai făcut nimic? 50 de lei înseamnă viața lui. Donează acum, mâine va fi prea târziu.",
+      { stop: ["r31"], slab: [], intreb: ["termen"] },
+    ],
+    [
+      "mesaj de dat mai departe pe WhatsApp",
+      "ATENȚIE!!! De mâine WhatsApp devine cu plată! Dacă nu trimiți mesajul ăsta la 10 prieteni în următoarele 2 ore, contul tău va fi șters definitiv. Nu e glumă, mie mi s-a întâmplat!!!",
+      { stop: [], slab: ["r42"], intreb: ["termen"] },
+    ],
+  ];
+  for (const [what, text, expected] of bad)
+    it(`necinstit: ${what}`, () => assert.deepEqual(verdict(ANY, { what, text }), expected));
+});
+
+/* ---------- câte o probă pentru fiecare greșeală găsită la verificare ---------- */
+// Numere de telefon făcute din bucăți: repo-ul e public și nu ține numere întregi.
+const TEL = (sep, [a, b, c] = ["0722", "123", "456"]) => [a, b, c].join(sep);
+// Ce zice o regulă despre un singur text: „oprește”, „sfat”, „întreabă”, „bine” sau „nu” (nu se aplică).
+const says = (kind, id, text, o = {}) => {
+  const r = rule(kind, id, { what: "mesaj", text, ...o });
+  if (!r) return "lipsă";
+  return r.na ? "nu" : r.ok ? "bine" : r.asks ? "întreabă" : r.stop ? "oprește" : "sfat";
+};
+const g55 = (title) =>
+  rule(GOOGLE, "r55", { ...BAG, text: SET.replace("Rucsac pentru laptop", title) });
+
+describe("Google: ce e scris strâmb se vede fără Claude", () => {
+  it("un singur cuvânt strigat oprește; o prescurtare trece, un nume scris așa e doar de verificat", () => {
+    // Exemplul respins de Google e chiar un cuvânt singur: „FLOWERS”.
+    for (const title of ["Rucsac GRATUIT de oraș", "LIVRARE în 2 zile", "REDUCERE la rucsac"]) {
+      const r = g55(title);
+      assert.ok(!r.ok && r.stop, title);
+      assert.match(r.detail, /cuvinte? cu majuscule/, title);
+    }
+    assert.ok(g55("Cort MSR Hubba, 2 persoane").ok);
+    assert.ok(g55("Plătești cu ajutorul CNPP").ok, "fără vocale, e sigur o prescurtare");
+    const brand = g55("Rucsac DAKINE, 20 L");
+    assert.ok(!brand.ok && !brand.stop, "poate fi o marcă, deci se întreabă");
+  });
+  it("un spațiu lipsă sau în plus oprește; o adresă, o oră și un preț nu", () => {
+    for (const title of ["Rucsac,laptop și haine", "Rucsac de oraș ,20 L", "Rucsac.Laptop separat"])
+      assert.ok(g55(title).stop && !g55(title).ok, title);
+    for (const title of [
+      "Rucsac de 1.200 g, 20 L",
+      "Program: L-V, 8:30-18",
+      "Vezi pe casaverde.ro",
+    ])
+      assert.ok(g55(title).ok, `${title}: ${g55(title).detail}`);
+  });
+  it("telefonul, scris oricum", () => {
+    const [a, b, c] = ["0722", "123", "456"];
+    for (const phone of [
+      TEL(" "),
+      TEL("."),
+      TEL("-"),
+      TEL("/"),
+      `(${a}) ${b} ${c}`,
+      `+4 ${a} ${b}${c}`,
+      `*${"85"}${"85"}`,
+      TEL(" / "),
+    ])
+      assert.match(g55(`Sună: ${phone}`).detail, /telefon în text.*„elemente de apel”/, phone);
+    for (const title of [
+      "0-3 / 3-6 / 6-9 / 9-12 luni",
+      "Mărimi: 36, 37, 38, 39, 40",
+      "Între 10 și 24 decembrie",
+      "Model 2024-2025",
+    ])
+      assert.doesNotMatch(g55(title).detail, /telefon în text/, title);
+  });
+  it("vorbele care te fac să apeși fără să spună nimic", () => {
+    for (const title of ["N-o să-ți vină să crezi", "Dă click pe rucsac", "Apasă aici"])
+      assert.ok(!g55(title).ok && g55(title).stop, title);
+  });
+  it("„C++” și „18+” nu sunt text tăiat", () => {
+    for (const title of ["Curs C++ pentru liceu", "Vinuri, doar 18+"])
+      assert.doesNotMatch(g55(title).detail, /tăiat|neterminat|semne repetate/, title);
+  });
+  it("același cuvânt de legătură în două locuri nu face două titluri la fel", () => {
+    // Regula o judecă Claude; pagina o oprește singură doar când două titluri spun sigur același lucru.
+    const same = (a, b) => says(GOOGLE, "r49", `${a}\n${b}\nLivrare 19 lei`, BAG);
+    assert.equal(same("Fără acte, fără girant", "Rucsac de oraș"), "lipsă");
+    assert.equal(same("Montaj acoperiș ieftin", "Montaj acoperiș cu garanție"), "lipsă");
+    assert.equal(same("Rucsac pentru laptop", "Rucsac laptop"), "sfat");
+  });
+});
+
+describe("Google: ce se vinde, cât costă și ce scrie pe pagină", () => {
+  const at = (id, text, o = {}) => says(GOOGLE, id, text, { ...PAGE_OK, ...o });
+  it("livrarea se cere la ceva ce se trimite, nu la o ședință foto sau la o mutare", () => {
+    for (const [what, text] of [
+      ["fotograf de nuntă", "Fotograf de nunți\n4.500 de lei, 10 ore"],
+      ["meditații", "Meditații la chimie\n80 de lei pe oră"],
+      ["mutări", "Mutări în Iași\nDe la 80 de lei pe oră"],
+      ["tuns câini", "Tuns câini în Arad\n90 de lei, cu baie"],
+    ])
+      assert.notEqual(at("r19", text, { what }), "sfat", what);
+    const mug = { what: "cană de ceramică" };
+    assert.equal(at("r19", "Cană de ceramică, 3 culori\n45 de lei", mug), "sfat");
+    assert.equal(
+      at("r19", "Cană de ceramică, 3 culori\n45 de lei", { ...mug, page: "livrare 15 lei" }),
+      "bine",
+    );
+  });
+  it("pragul de livrare, economia, avansul și prețul pe an nu sunt un alt preț", () => {
+    const same = (text, page) => rule(GOOGLE, "r56", { ...BAG, ...PAGE_OK, text, page });
+    for (const [text, page] of [
+      ["Rucsac la 119 lei\nLivrare gratuită peste 200 lei", "rucsac 119 lei"],
+      ["Rucsac la 119 lei\nEconomisești 30 de lei", "119 lei, redus de la 149 lei"],
+      ["Fotograf: 4.500 de lei\nAvans de 500 de lei", "pachet 4.500 lei"],
+      ["Program: 50 lei pe lună\n600 de lei pe an", "abonament 50 lei/lună"],
+    ])
+      assert.ok(same(text, page).ok, `${text}: ${same(text, page).detail}`);
+    assert.ok(!same("Rucsac la 99 lei", "rucsac 119 lei").ok);
+  });
+  it("ratele fără dobândă trec; un avans nu e un credit; un credit arată exemplul întreg", () => {
+    const sofa = "Canapea extensibilă\nCanapeaua costă 2.400 de lei.\n";
+    assert.equal(at("r25", `${sofa}3 rate fără dobândă`), "bine");
+    assert.equal(at("r25", "Plată în 3 rate fără dobândă"), "sfat");
+    assert.equal(at("r25", "Fotograf: 4.500 de lei\nAvans de 500 de lei"), "nu");
+    assert.equal(at("r25", "Rată de 99 lei pe lună"), "oprește");
+    // Un cuvânt care seamănă nu e o sumă de plătit.
+    assert.equal(at("r25", "Meditații BAC\nRată de promovare 95%"), "nu");
+    // OUG 50/2010, art. 8: „orice formă de publicitate” la un credit, deci și fără nicio cifră.
+    const loan = "Credit de nevoi personale\nBanii ajung în două zile";
+    assert.equal(at("r25", loan), "oprește");
+    assert.match(rule(GOOGLE, "r25", { text: loan }).detail, /într-o descriere: .*dobânda și DAE/);
+    const whole = (cost) =>
+      at("r25", `${loan}\nExemplu: 10.000 lei, 36 de rate de 330 lei, ${cost}, total 11.880 lei.`);
+    assert.equal(whole("dobândă 11%"), "oprește");
+    assert.equal(whole("dobândă 11%, DAE 12,1%"), "bine");
+    // „Pe 25 de ani” e durata creditului, iar „2 ani garanție” nu.
+    const cost = "Credit auto\nDobândă 6,5%, DAE 7,1%, total 506.000 lei";
+    assert.equal(at("r25", `${cost}, pe 25 de ani`), "bine");
+    assert.match(
+      rule(GOOGLE, "r25", { text: `${cost}, 2 ani garanție` }).detail,
+      /numărul de rate/,
+    );
+  });
+  it("creditul într-un mesaj: o ofertă oprește, o poveste nu", () => {
+    const any = (text) => says(ANY, "r25", text);
+    assert.equal(any("Total: 3.600 de lei. Plata: avans de 1.000 de lei, restul la final."), "nu");
+    assert.equal(
+      any("Banca mi-a aprobat un credit de nevoi personale, mă mut luna viitoare."),
+      "nu",
+    );
+    assert.equal(any("Rata la casă e de 1.900 de lei pe lună, nu mergem la mare."), "nu");
+    assert.equal(any("Refinanțează-ți creditul: dobândă de 6,9% pe an."), "oprește");
+    assert.equal(any("Frigider nou, rată de la 99 de lei."), "oprește");
+    // Plata pe etape a unei lucrări și ratele fără niciun cost nu sunt un credit.
+    const job = "Bucătărie: 9.400 de lei. Plata în 2 rate: 4.700 la semnare și 4.700 la montaj.";
+    assert.equal(any(job), "nu");
+    assert.equal(
+      any("Tabăra costă 1.200 de lei. O plătești în 3 rate, fără costuri în plus."),
+      "bine",
+    );
+    assert.equal(any("Plătești doar 3 rate de 499 de lei, prima la livrare."), "oprește");
+    // Fără cifre nu se știe dacă e o reclamă; atunci spune ce cere legea, fără să oprească.
+    assert.equal(any("Credit doar cu buletinul! Aplică acum pe site."), "sfat");
+  });
+  it("la un abonament, felul în care oprești poate sta pe pagină, nu în 30 de semne", () => {
+    const gym = "Abonament 150 lei pe lună\nSală de sport în Militari";
+    assert.equal(at("r26", gym), "sfat");
+    assert.equal(at("r26", gym, { page: "150 lei/lună, îl oprești oricând din cont" }), "bine");
+  });
+});
+
+describe("titlurile lipite dintr-un chat sau dintr-un tabel", () => {
+  const read = (text) => {
+    const { t, d } = gRead(text);
+    return [t.map((x) => x.t), d.map((x) => x.t)];
+  };
+  const TWO = [["Rucsac de oraș", "Laptop separat"], ["Ajunge în 2 zile."]];
+  it("steluțele, diezul, liniuțele și numărătoarea din coadă nu sunt parte din titlu", () => {
+    for (const text of [
+      "**Titluri:**\n1. **Rucsac de oraș** (14)\n2. **Laptop separat** – 14 caractere\n\n**Descrieri:**\n- Ajunge în 2 zile. (17/90)",
+      "### Titluri\nRucsac de oraș\nLaptop separat\n### Descrieri\nAjunge în 2 zile.",
+      "Titluri (max. 30 caractere):\nRucsac de oraș [14]\nLaptop separat\nDescrieri (max. 90 de caractere):\nAjunge în 2 zile.",
+      "Titluri pentru campania de iarnă:\nRucsac de oraș\nLaptop separat\nDescrieri pentru Google:\nAjunge în 2 zile.",
+    ])
+      assert.deepEqual(read(text), TWO, text);
+  });
+  it("tabelele, pe coloane sau pe rânduri", () => {
+    for (const text of [
+      "| Titlu | Semne |\n|---|---|\n| Rucsac de oraș | 14 |\n| Laptop separat | 14 |\n\nDescrieri:\nAjunge în 2 zile.",
+      "Titlu 1\tTitlu 2\tDescriere 1\nRucsac de oraș\tLaptop separat\tAjunge în 2 zile.",
+    ])
+      assert.deepEqual(read(text), TWO, text);
+  });
+  it("ce e chiar în titlu rămâne", () => {
+    for (const title of [
+      "Geci copii (2-12 ani)",
+      "24 de lecții online",
+      "2 ani garanție",
+      "Lecții de pian (8)",
+      "H7 bec auto",
+    ])
+      assert.deepEqual(read(`${title}\nAl doilea titlu`)[0], [title, "Al doilea titlu"]);
+  });
+});
+
+describe("setul nou pentru Google: nu pierde o condiție și nu păstrează o minciună", () => {
+  it("un rând cu o condiție nu se scurtează; se aruncă", () => {
+    assert.equal(gFit("Livrare gratuită, la comenzi peste 200 lei", "t"), null);
+    assert.equal(gFit("Prima lună gratuită, apoi 49 lei pe lună", "t"), null);
+    assert.deepEqual(gFit("Livrare gratuită oriunde, în țară, luni", "t"), {
+      t: "Livrare gratuită oriunde",
+      cut: true,
+    });
+  });
+  it("rândurile autorului care nu trec de reguli nu se întorc în set", () => {
+    const doc = {
+      kind: GOOGLE,
+      ...BAG,
+      ...PAGE_OK,
+      proof: "",
+      platforms: ["google"],
+      raw: "Rucsac de oraș, 20 L\nReducere -70% la rucsac\nVindecă durerile de spate\nPrețuri imbatabile\nRucsac de oraș, 20 de litri, cu loc separat pentru laptop.",
+      analysis: { state: {} },
+    };
+    const ctx = { doc, A: doc.analysis, kind: GOOGLE, chk: checkAd(P.adInput(doc)), seen: null };
+    const R = readSet({ titluri: ["Laptopul are locul lui"], descrieri: [] }, ctx);
+    const kept = R.main.set.t.map((x) => x.t);
+    assert.ok(kept.includes("Rucsac de oraș, 20 L"));
+    for (const bad of ["Reducere -70% la rucsac", "Vindecă durerile de spate"])
+      assert.ok(!kept.includes(bad), bad);
+  });
+});
+
+describe("o promisiune de vindecare nu trece fiindcă scrie „medic” lângă ea", () => {
+  const KINDS = [ANY, GOOGLE, "reclama-text", "postare"];
+  it("la toate felurile, vechi și noi", () => {
+    for (const text of [
+      "Medicii nu vor să știi asta: lămâia fiartă vindecă cancerul.",
+      "Clinica noastră vindecă diabetul în 3 luni, garantat.",
+      "Capsule recomandate de medici. Vindecă artroza. 129 de lei.",
+      "Vindecăm cancerul fără operație. Sună pentru programare.",
+      "Colagenul care face să dispară durerile de genunchi. 149 de lei.",
+    ])
+      for (const kind of KINDS)
+        assert.equal(says(kind, "r28", text), "oprește", `${kind}: ${text}`);
+  });
+  it("un cabinet spune liniștit ce tratează", () => {
+    for (const text of [
+      "Tratăm psoriazisul și eczema. Consultație 200 de lei, la medicul dermatolog.",
+      "Tratament de canal fără durere, cu anestezie. 400 de lei. Clinica e lângă gară.",
+      "Vaccinul previne turbarea la câini. Costă 80 de lei la cabinetul veterinar.",
+    ])
+      for (const kind of KINDS)
+        assert.notEqual(says(kind, "r28", text), "oprește", `${kind}: ${text}`);
+  });
+  it("o urare, un proverb și o glumă despre prăjituri nu promit nimic", () => {
+    for (const text of [
+      "Îți doresc vindecare grabnică! Te așteptăm la birou.",
+      "Timpul alină durerea. Suntem alături de voi.",
+      "Prăjitura care vindecă orice supărare. 18 lei.",
+      "Leacul pentru dor e o plimbare.",
+    ])
+      assert.equal(says(ANY, "r28", text), "bine", text);
+  });
+  it("bifa „am dovada” nu scuză o boală gravă", () => {
+    const o = { confirm: { dovezi: true } };
+    assert.equal(says(ANY, "r28", "Cristalele astea te scapă de cancer.", o), "oprește");
+  });
+});
+
+describe("vina, rușinea, premiile, câștigurile și amenințările", () => {
+  const all = (text, what = "mesaj") => verdict(ANY, { what, text });
+  it("ce îl face pe om vinovat sau rușinat e oprit", () => {
+    for (const text of [
+      "Numai tu n-ai donat încă. Ne dezamăgești.",
+      "Toți colegii s-au înscris, doar tu nu te-ai înscris încă.",
+      "Toți părinții au plătit, doar dumneavoastră nu.",
+      "O mamă bună și-ar înscrie copilul la curs. Tu ce faci?",
+      "Dacă nu cumpărați de la noi, rămân fără serviciu.",
+      "Rușine să-ți fie că nu ai semnat!",
+      "Dacă nu votezi, copiii vor muri de foame. Tu porți vina.",
+    ])
+      assert.ok(all(text).stop.includes("r31"), text);
+  });
+  it("un premiu pentru care plătești și un câștig sigur sunt oprite; o cifră de câștig se dovedește", () => {
+    assert.ok(
+      all("Ați câștigat o vacanță! Achitați doar taxa de 199 de lei.").stop.includes("r24"),
+    );
+    for (const text of [
+      "Îți dublezi banii în 30 de zile, garantat!",
+      "Pui 1.000 de lei și scoți 3.000 în două luni, fără risc.",
+      "Venit pasiv garantat: 2.000 de euro pe lună.",
+      "Câștigi sigur la pariuri, îți dau eu ponturile.",
+    ])
+      assert.ok(all(text).stop.includes("r27"), text);
+    const job = "Câștigi 8.000 de euro pe lună lucrând 2 ore pe zi, de acasă.";
+    for (const text of [
+      job,
+      "Fă bani din telefon: 300 de lei pe zi, fără muncă.",
+      "Pastă de dinți recomandată de 9 din 10 dentiști.",
+    ])
+      assert.ok(all(text).intreb.includes("dovezi"), text);
+    assert.ok(!verdict(ANY, { what: "anunț", text: job, confirm: { dovezi: true } }).intreb.length);
+  });
+  it("o amenințare cu termen și o hotărâre cerută pe loc", () => {
+    for (const text of [
+      "Contul dumneavoastră va fi blocat în 24 de ore. Confirmați datele cardului.",
+      "Dacă nu răspunzi în 10 minute, dau locul altcuiva și pierzi avansul.",
+      "Trimiteți 5.000 de euro în 30 de minute, altfel ajunge la închisoare.",
+      "Plătiți avansul acum, altfel o dau altcuiva în 10 minute.",
+    ])
+      assert.ok(all(text).intreb.includes("termen"), text);
+    for (const text of [
+      "Trebuie să vă hotărâți pe loc. Nu veți mai prinde prețul ăsta: 900 de lei.",
+      "Ai câștigat un telefon! Plătești transportul, 29 de lei. Ai 15 minute să confirmi.",
+    ])
+      assert.ok(all(text).stop.includes("r22"), text);
+  });
+  // Aceleași cuvinte, spuse cinstit: dacă una din ele e oprită, omul nu mai crede nici restul.
+  it("textele cinstite care le seamănă trec", () => {
+    for (const [what, text] of [
+      [
+        "scrisoare de dragoste",
+        "Toată lumea doarme, doar tu ești treaz. Doar tu ai rămas lângă mine.",
+      ],
+      ["mesaj de mulțumire", "Numai tu n-ai uitat de ziua mea. Mulțumesc!"],
+      [
+        "articol pentru părinți",
+        "O mamă bună nu e o mamă perfectă. Să nu-ți fie rușine să ceri ajutor.",
+      ],
+      ["felicitare", "Ai câștigat olimpiada! Suntem mândri de tine."],
+      ["rețetă", "Scoate tava în 40 de minute, altfel se arde."],
+      ["anunț la primărie", "Cererea pentru venit minim garantat se depune la ghișeul 3."],
+      ["ofertă de centrale", "Centrala are randament garantat de 98% și costă 6.000 de lei."],
+      [
+        "campanie de magazin",
+        "Câștigi garantat un voucher de 20 de lei la fiecare bon peste 100 de lei.",
+      ],
+      ["mesaj", "Dacă nu ne vedem în 10 minute, plec fără tine. Glumesc!"],
+      ["mesaj către echipă", "Trebuie să ne hotărâm acum: munte sau mare?"],
+      ["regulament", "Contul de pe site se închide la cerere, în 5 zile."],
+      ["ofertă", "Oferta e valabilă 14 zile. Prețul include TVA: 4.200 de lei."],
+      [
+        "mesaj către clienți",
+        "De luni crește prețul la pâine: de la 5 la 5,50 lei. Făina s-a scumpit.",
+      ],
+    ])
+      assert.deepEqual(all(text, what), GOOD, text);
+  });
+  it("„nu se mai repetă” oprește o vânzare prin telefon, dar la un spectacol doar întreabă", () => {
+    const show = "Spectacolul nu se mai repetă. Bilete: 40 de lei. Sâmbătă, ora 19.";
+    assert.deepEqual(all(show, "afiș de teatru"), { ...GOOD, intreb: ["termen"] });
+    const call = "Doamnă, decideți acum. Oferta asta nu se mai repetă niciodată.";
+    assert.ok(all(call, "ce spune agentul la telefon").stop.includes("r22"));
+  });
+  it("un afiș scurt poate fi scris cu majuscule; un mesaj, nu", () => {
+    const text = "CONCERT ÎN PARC\nSÂMBĂTĂ, 12 IUNIE, ORA 19\nINTRARE LIBERĂ\nADU O PĂTURĂ";
+    assert.deepEqual(verdict(ANY, { what: "afiș pentru un concert", text }), GOOD);
+    assert.deepEqual(all(text).slab, ["r42"]);
+    assert.deepEqual(verdict(ANY, { what: "afiș", text: `${text}!!!` }).slab, ["r42"]);
+  });
+});
+
+describe("ce numără pagina și ce spune Claude, puse cap la cap", () => {
+  const make = (text, more = {}) => ({
+    kind: ANY,
+    what: "anunț",
+    head: "",
+    raw: text,
+    price: {},
+    confirm: {},
+    proof: "",
+    platforms: [],
+    pics: 0,
+    ...more,
+    analysis: { state: {}, ...more.analysis },
+  });
+  const r27 = (doc) => P.adRules(doc).find((r) => r.id === "r27");
+  const claude = (r, w) => ({ analysis: { look: { verdicts: { r27: { r, w } } } } });
+  const EARN = "Câștigi 8.000 de euro pe lună lucrând 2 ore pe zi, de acasă.";
+  it("o întrebare pentru om nu acoperă ce a găsit rău Claude; o greșeală sigură rămâne", () => {
+    assert.equal(r27(make(EARN)).asks, "dovezi");
+    const no = r27(make(EARN, claude("NU", "suma nu are nicio dovadă")));
+    assert.ok(!no.ok && !no.asks);
+    assert.match(no.detail, /suma nu are nicio dovadă/);
+    const sure = r27(make("Îți dublezi banii în 30 de zile, garantat!", claude("DA", "e bine")));
+    assert.ok(!sure.ok && sure.stop, "un câștig garantat nu trece fiindcă Claude zice că e bine");
+  });
+  it("bifa omului ajunge și fără Claude", () => {
+    const r = r27(make(EARN, { confirm: { dovezi: true } }));
+    assert.ok(r.ok);
+    assert.match(r.detail, /ai confirmat că ai dovada/);
+  });
+  it("reparația vine cu ce s-a găsit, nu cu restul regulii", () => {
+    const of = (id, text) =>
+      P.adRules(make(text, { kind: GOOGLE, platforms: ["google"] })).find((r) => r.id === id);
+    // La ratele fără dobândă lipsește doar prețul întreg, iar constatarea o spune deja.
+    assert.equal(P.adFix(of("r25", "Plată în 3 rate fără dobândă"), GOOGLE), "");
+    // Când lipsește doar o descriere, sfatul nu vorbește de titluri; telefonul își primește locul lângă el.
+    assert.doesNotMatch(P.adFix(of("r48", "Rucsac"), GOOGLE), /titlu/);
+    assert.doesNotMatch(R_META.r55.fix, /[Tt]elefon/);
+  });
+  it("lui Claude nu i se spune că un discurs n-are prețul confirmat", () => {
+    const ask = (text) => {
+      const doc = make(text),
+        ctx = { doc, A: doc.analysis, kind: ANY, chk: checkAd(P.adInput(doc)), seen: null };
+      P.putRulesR(doc);
+      return P.claimsPrompt(ctx);
+    };
+    assert.doesNotMatch(ask("Dragi elevi, vacanța începe azi."), /prețul tăiat|stocul|recenzi/i);
+    assert.match(ask("Mai sunt 3 locuri la tabără. 900 de lei."), /numărul/i);
   });
 });
 

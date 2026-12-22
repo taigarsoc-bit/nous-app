@@ -91,8 +91,19 @@ async function main() {
   const fits = (tab) => tab.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
   const cases = [];
   const check = (name, run) => cases.push({ name, run });
+  // Omul vede text, niciodată cod: un șablon cu ghilimelele greșite arăta pe ecran chiar „${…}”, în loc de propoziție.
+  const words = (tab) =>
+    tab.evaluate(() => {
+      const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT),
+        seen = [];
+      while (walk.nextNode())
+        if (!walk.currentNode.parentElement.closest("script, style, template"))
+          seen.push(walk.currentNode.data);
+      return seen.join("\n");
+    });
   const done = async (tab) => {
     assert.ok(await fits(tab), "pagina e mai lată decât ecranul");
+    assert.doesNotMatch(await words(tab), /.{0,60}(?:\$\{|\[object |\bundefined\b|\bNaN\b).{0,60}/);
     assert.deepEqual(tab.errors, []);
     await tab.close();
   };
