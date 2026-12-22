@@ -120,7 +120,7 @@ export function rulesDoc() {
     Object.entries(meta)
       .map(
         ([id, rule]) =>
-          `### ${id}. ${rule.name}\n\n- **Dovada:** ${rule.ev}\n- **De ce contează:** ${rule.why}\n${rule.fix ? `- **Cum repari:** ${rule.fix}\n` : ""}- **De unde:** ${rule.src}${rule.link ? ` ([pagina citită la ${rule.citit}](${rule.link}))` : ""}\n${rule.stop ? "- **Oprește publicarea** dacă pică.\n" : ""}${rule.q ? `- **Întrebarea pusă lui Claude:** ${rule.q}\n` : ""}`,
+          `### ${id}. ${rule.name}\n\n- **Dovada:** ${rule.ev}\n- **De ce contează:** ${rule.why}\n${rule.fix ? `- **Cum repari:** ${rule.fix}\n` : ""}- **De unde:** ${rule.src}${rule.link ? ` ([pagina citită la ${rule.citit}](${rule.link}))` : ""}\n${rule.stop ? "- **Poate opri publicarea.**\n" : ""}${rule.q ? `- **Întrebarea pusă lui Claude:** ${rule.q}\n` : ""}`,
       )
       .join("\n");
   const { G_META, Y_META, R_META, R_KINDS } = fromPage(["G_META", "Y_META", "R_META", "R_KINDS"]);
@@ -130,7 +130,8 @@ export function rulesDoc() {
 Fișier făcut automat din regulile paginii (\`npm run laborator\`). Nu-l schimba de mână.
 
 Eticheta spune de unde vine regula: o lege, regula unei platforme, un studiu, practica sau doar o orientare.
-Niciuna nu spune câte vizualizări iei.
+Niciuna nu spune câte vizualizări iei. La „poate opri publicarea”, filtrul zice dacă e cazul: o încălcare sigură oprește,
+o lipsă care se repară doar pică.
 
 ## Clipuri scurte
 
@@ -187,7 +188,7 @@ export async function outputs() {
   };
 }
 
-export async function refa(check = false) {
+export async function refa({ check = false, spune = console.log } = {}) {
   let stale = 0;
   for (const [name, text] of Object.entries(await outputs())) {
     const file = at(name);
@@ -198,16 +199,16 @@ export async function refa(check = false) {
       fs.mkdirSync(path.dirname(file), { recursive: true });
       fs.writeFileSync(file, text);
     }
-    console.log(`${check ? "trebuie refăcut" : "scris"}: ${name}`);
+    spune(`${check ? "trebuie refăcut" : "scris"}: ${name}`);
   }
-  if (!stale) console.log("laboratorul e la zi");
+  if (!stale) spune("laboratorul e la zi");
   if (check && stale) process.exitCode = 1;
 }
 
 async function main() {
   const bland = process.argv.includes("--bland");
   try {
-    await refa(process.argv.includes("--check"));
+    await refa({ check: process.argv.includes("--check") });
   } catch (error) {
     if (!bland) throw error;
     console.warn(

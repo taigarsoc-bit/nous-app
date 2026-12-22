@@ -2,6 +2,7 @@
   "segmente": {
     "clipuri": {
       "nume": "Clipuri scurte",
+      "om": 1,
       "unde": ["clip"],
       "dosare": [
         "invatat/clipuri/",
@@ -12,11 +13,13 @@
     },
     "filme": {
       "nume": "Filme lungi de YouTube",
+      "om": 1,
       "unde": ["film"],
       "dosare": ["invatat/filme/", "laborator/pagina/filme/"]
     },
     "reclame": {
       "nume": "Reclame, produse, poze și pagini de magazin",
+      "om": 2,
       "unde": [
         "reclama-text",
         "reclama-imagine",

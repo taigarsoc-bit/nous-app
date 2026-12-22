@@ -1,123 +1,123 @@
 // Sfârșitul fiecărei sesiuni: salvează, aduce ce a făcut celălalt între timp, verifică totul și urcă pe GitHub.
 //   npm run gata -- "Am adăugat regula despre prețul cu livrare."
-// Ce ține de segmentul tău ajunge direct în main. Ce ține de amândoi sau de segmentul celuilalt rămâne pe ramură, cu
-// linkul de trimis celuilalt. Nu șterge nimic și nu urcă niciodată cu forța. Cu --proba spune doar ce ar face.
+//   npm run gata -- --proba              doar spune ce ar urca și unde
+//   npm run gata -- --accept RAMURA      omul a zis „da” la o propunere a celuilalt; intră în main
+//   npm run gata -- --retrag RAMURA      îți retragi o propunere; o copie rămâne la tine
+// Ce e al tău și ce e comun ajunge direct în main. Ce e al celuilalt sau al amândurora pleacă separat, ca propunere, și
+// așteaptă „da”-ul lui; restul nu e ținut pe loc. Nu șterge munca nimănui și nu urcă niciodată cu forța.
 import { pathToFileURL } from "node:url";
+import { TRACKED } from "../laborator/construieste.mjs";
 import {
+  acelasiOm,
   aduceMain,
   adresa,
   alCui,
+  comitDin,
   exista,
-  FARA_PROGRAME,
-  fisiereFataDeMain,
   git,
   nesalvate,
+  propuneri,
   ramuraDeAcum,
+  revino,
+  salveaza,
+  schimbari,
+  setare,
+  urca,
 } from "./git.mjs";
+import { noutati } from "./inceput.mjs";
 import { citeste, root } from "./invatat.mjs";
 import { cautaPrivat, cuvintePrivate } from "./privat.mjs";
+import { cate } from "./simplu.mjs";
 
 const SECRETE = /(^|\/)(\.env(\..*)?|\.privat|.*\.(pem|key|p12))$/;
+const fisiere = (n) => cate(n, "fișier", "fișiere");
+const moment = () => new Date().toISOString().slice(0, 19).replace(/\D/g, "");
 
 // Fișiere noi puse unde repo-ul nu are nimic: aproape mereu texte sau poze de lucru, care nu au voie să ajungă la vedere
 // din greșeală.
-function faraLoc(dir, fisiere) {
+function faraLoc(dir, nume, config) {
   const cunoscute = new Set(git(dir, ["ls-tree", "--name-only", "origin/main"]).out.split("\n"));
-  return fisiere.filter((name) => !cunoscute.has(name.split("/")[0]));
+  return nume.filter(
+    (name) => !cunoscute.has(name.split("/")[0]) && alCui(name, config) === "comun",
+  );
 }
 
-// Ce are voie să ajungă direct în main: segmentul meu și ce e comun. Restul cere OK-ul celuilalt.
-export function deCerut(fisiere, segment, config) {
-  return fisiere
+// Ce nu are voie să ajungă direct în main: ce e de amândoi și ce ține de segmentele celuilalt om.
+export const deCerut = (nume, segment, config) =>
+  nume
     .map((name) => [name, alCui(name, config)])
-    .filter(([, cui]) => cui !== segment && cui !== "comun");
-}
-
-export async function gata({
-  dir = root,
-  mesaj = "",
-  segment,
-  verifica,
-  proba = false,
-  spune = console.log,
-}) {
-  const { config, segmente } = citeste(dir);
-  segment ??= git(dir, ["config", "--get", "nous.segment"], { poatePica: true }).out;
-  if (!segmente[segment]) {
-    spune(
-      `Nu știu pe ce segment lucrezi. Rulează întâi: npm run inceput -- ${Object.keys(segmente).join("|")}`,
+    .filter(
+      ([, cui]) => cui === "amandoi" || (config.segmente[cui] && !acelasiOm(cui, segment, config)),
     );
-    return "oprit";
-  }
-  const adus = aduceMain(dir);
-  if (!adus.ok) {
-    spune(`Nu ajung la GitHub: ${adus.err}`);
-    return "oprit";
-  }
 
-  // 1. salvarea
+// Pasul 1: ce e nesalvat devine un commit pe ramura de lucru. Întoarce false dacă trebuie oprit totul.
+function salvarea({ dir, segment, config, mesaj, spune }, proba) {
   const murdare = nesalvate(dir);
-  if (murdare.length) {
-    const secrete = murdare.filter((name) => SECRETE.test(name));
-    if (secrete.length) {
-      spune(`Nu salvez: ${secrete.join(", ")} nu are ce căuta în repo.`);
-      return "oprit";
-    }
-    const straine = faraLoc(dir, murdare);
-    if (straine.length) {
-      spune(
-        `Nu știu unde vine ${straine.slice(0, 6).join(", ")}. Dacă e de lucru (un text, o poză, o captură), mută-l în lucru/: acolo rămâne doar la tine. Dacă trebuie să ajungă pe GitHub, pune-l în dosarul segmentului tău.`,
-      );
-      return "oprit";
-    }
-    if (!mesaj.trim()) {
-      spune('Spune ce ai făcut: npm run gata -- "ce ai făcut"');
-      return "oprit";
-    }
-    const ascuns = cautaPrivat(mesaj, cuvintePrivate(dir));
-    if (ascuns.length) {
-      spune(`Mesajul conține ${ascuns.join("; ")}. Scrie-l fără.`);
-      return "oprit";
-    }
-    if (!git(dir, ["var", "GIT_AUTHOR_IDENT"], { poatePica: true }).ok) {
-      spune(
-        'Git nu știe cine salvează. O singură dată: git config user.name "numele tău" și git config user.email "adresa ta". Adresa se vede în istoricul public; GitHub îți dă una ascunsă la Settings, Emails.',
-      );
-      return "oprit";
-    }
-    if (proba) spune(`Aș salva ${murdare.length} fișiere: ${murdare.slice(0, 8).join(", ")}`);
-    else {
-      if (["main", ""].includes(ramuraDeAcum(dir))) {
-        const ramura = exista(dir, `lucru/${segment}`)
-          ? `lucru/${segment}-${new Date().toISOString().slice(0, 16).replace(/\D/g, "")}`
-          : `lucru/${segment}`;
-        git(dir, ["switch", "--quiet", "--create", ramura]);
-      }
-      git(dir, ["add", "--all", ...FARA_PROGRAME]);
-      if (!murdare.includes("package.json"))
-        git(dir, ["reset", "--quiet", "--", "package-lock.json"], { poatePica: true });
-      git(dir, ["commit", "--quiet", "--message", mesaj]);
-      spune(`Salvat: ${murdare.length} fișiere.`);
-    }
+  if (!murdare.length) return true;
+  const secrete = murdare.filter((name) => SECRETE.test(name));
+  if (secrete.length) {
+    spune(`Nu salvez: ${secrete.join(", ")} nu are ce căuta în repo.`);
+    return false;
+  }
+  const straine = faraLoc(dir, murdare, config);
+  if (straine.length) {
+    spune(
+      `Nu știu unde vine ${straine.slice(0, 6).join(", ")}. Dacă e de lucru (un text, o poză, o captură), mută-l în lucru/: acolo rămâne doar la tine. Dacă trebuie să ajungă pe GitHub, pune-l în dosarul segmentului tău.`,
+    );
+    return false;
   }
   if (proba) {
-    const fisiere = [...new Set([...fisiereFataDeMain(dir), ...murdare])];
-    const cerut = deCerut(fisiere, segment, config);
     spune(
-      cerut.length
-        ? `Ar rămâne pe ramură, pentru OK-ul celuilalt: ${cerut.map(([name]) => name).join(", ")}`
-        : "Ar ajunge direct în main.",
+      `Aș salva ${fisiere(murdare.length)}: ${murdare.slice(0, 8).join(", ")}${murdare.length > 8 ? "…" : ""}`,
     );
-    return "proba";
+    return true;
   }
+  if (!mesaj.trim()) {
+    spune('Ai ceva nesalvat. Spune întâi ce ai făcut: npm run gata -- "ce ai făcut"');
+    return false;
+  }
+  if (!git(dir, ["var", "GIT_AUTHOR_IDENT"], { poatePica: true }).ok) {
+    spune(
+      'Git nu știe cine salvează. O singură dată: git config user.name "numele tău" și git config user.email "adresa ta". Adresa se vede în istoricul public; GitHub îți dă una ascunsă la Settings, Emails.',
+    );
+    return false;
+  }
+  if (["main", ""].includes(ramuraDeAcum(dir))) {
+    const lucru = `lucru/${segment}`;
+    git(dir, [
+      "switch",
+      "--quiet",
+      "--create",
+      exista(dir, lucru) ? `${lucru}-${moment()}` : lucru,
+    ]);
+  }
+  salveaza(dir, murdare, mesaj);
+  spune(`Salvat: ${fisiere(murdare.length)}.`);
+  return true;
+}
 
-  // 2. trei încercări, pentru cazul în care celălalt urcă exact acum
-  for (let incercare = 1; incercare <= 3; incercare++) {
-    const unit = git(dir, ["merge", "--no-edit", "--quiet", "origin/main"], { poatePica: true });
-    if (!unit.ok) {
-      const fisiere = git(dir, ["diff", "--name-only", "--diff-filter=U"])
-        .out.split("\n")
-        .filter(Boolean);
+const listeSchimbate = (dir) => nesalvate(dir).filter((name) => TRACKED.includes(name));
+
+// Pasul 2: noutățile intră peste munca ta. Întoarce null dacă a mers, altfel cum s-a oprit.
+async function uneste({ dir, refa, spune }, ref, { mesaj, comanda }) {
+  const unit = git(
+    dir,
+    ["merge", "--quiet", ...(mesaj ? ["--no-ff", "-m", mesaj] : ["--no-edit"]), ref],
+    { poatePica: true },
+  );
+  if (!unit.ok) {
+    const nume = git(dir, ["diff", "--name-only", "--diff-filter=U"])
+      .out.split("\n")
+      .filter(Boolean);
+    // Listele făcute de calculator nu se aleg de nimeni: se refac din bucățile lor, care s-au unit bine.
+    const doarListe = refa && nume.length && nume.every((name) => TRACKED.includes(name));
+    const refacute =
+      doarListe &&
+      (await refa().then(
+        () => true,
+        () => false,
+      ));
+    if (!refacute) {
       git(dir, ["merge", "--abort"], { poatePica: true });
       if (/would be overwritten/.test(unit.err)) {
         spune(
@@ -126,76 +126,275 @@ export async function gata({
         return "oprit";
       }
       spune(
-        `Celălalt a schimbat aceleași locuri: ${fisiere.join(", ") || unit.err}. Munca ta e salvată pe ramură. Rezolvă după REGULI-COMUNE.md, partea „Când Git spune conflict”, apoi rulează din nou npm run gata.`,
+        `Amândoi ați schimbat aceleași locuri: ${nume.join(", ") || unit.err}. Munca ta e salvată pe ramură. Rulează git merge ${ref}, alege după REGULI-COMUNE.md, partea „Când Git spune conflict”, fă git commit, apoi din nou ${comanda}.`,
       );
       return "conflict";
     }
-    const fisiere = fisiereFataDeMain(dir);
-    if (!fisiere.length) {
+    git(dir, ["add", "--", ...nume]);
+    git(dir, ["commit", "--quiet", "--no-edit"]);
+  }
+  // Dacă pagina e stricată, spune verificarea ce are.
+  await refa?.().catch(() => {});
+  const liste = refa ? listeSchimbate(dir) : [];
+  if (liste.length) salveaza(dir, liste, "Lista de reguli, refăcută după unire.");
+  return null;
+}
+
+// Mesajul pentru un commit făcut din mai multe: ce s-a spus acum, apoi ce scria la fiecare.
+function mesajul(dir, mesaj) {
+  const vechi = git(dir, ["log", "--no-merges", "--format=%s", "origin/main..HEAD"])
+    .out.split("\n")
+    .filter(Boolean);
+  const titlu = mesaj.trim() || vechi[0];
+  const restul = vechi.filter((line) => line !== titlu).slice(0, 20);
+  return restul.length ? `${titlu}\n\n${restul.map((line) => `- ${line}`).join("\n")}` : titlu;
+}
+
+// Partea care nu are nevoie de niciun „da”, pusă singură peste main și verificată singură. Întoarce commitul ei sau null.
+async function parteaMea({ dir, mesaj, verifica, refa }, aleMele) {
+  const sha = comitDin(dir, "origin/main", aleMele, mesajul(dir, mesaj));
+  setare(dir, "nous.ramura", ramuraDeAcum(dir));
+  try {
+    git(dir, ["switch", "--quiet", "--detach", sha]);
+    await refa?.().catch(() => {});
+    const liste = refa ? listeSchimbate(dir) : [];
+    if (liste.length) {
+      git(dir, ["add", "--", ...liste]);
+      git(dir, ["commit", "--quiet", "--amend", "--no-edit"]);
+    }
+    return (await verifica()) ? git(dir, ["rev-parse", "HEAD"]).out : null;
+  } finally {
+    const liste = listeSchimbate(dir);
+    if (liste.length) git(dir, ["checkout", "--quiet", "--", ...liste], { poatePica: true });
+    revino(dir);
+  }
+}
+
+const enumera = (cerut) =>
+  cerut
+    .map(([name, cui]) => `  - ${name} (${cui === "amandoi" ? "de amândoi" : `segmentul ${cui}`})`)
+    .join("\n");
+
+// Urcă pe o ramură ce nu poate intra acum în main. `peste` = commitul din main peste care vine propunerea.
+function trimite({ dir, segment, mesaj, spune }, cerut, { peste, direct }) {
+  const acum = ramuraDeAcum(dir);
+  const noua = `propunere/${segment}-${moment()}`;
+  // O propunere stă pe ramura ei. Când main e închis cu totul, ramura de lucru crește de la o sesiune la alta.
+  const propus = () =>
+    git(dir, ["commit-tree", "HEAD^{tree}", "-p", peste, "-m", mesajul(dir, mesaj)]).out;
+  const ramura = (direct ? [noua, acum] : [acum, noua]).find(
+    (name) =>
+      name &&
+      name !== "main" &&
+      urca(dir, name === noua && direct ? propus() : "HEAD", name) === "ok",
+  );
+  if (!ramura) {
+    spune(
+      "GitHub nu te lasă să scrii în repo. Roagă-l pe cel care îl ține să te invite, acceptă invitația din email, apoi rulează din nou. Munca ta e salvată aici.",
+    );
+    return false;
+  }
+  setare(dir, "nous.urcat", git(dir, ["rev-parse", "HEAD"]).out);
+  const link = adresa(dir) ? `${adresa(dir)}/compare/main...${ramura}?expand=1` : ramura;
+  if (!direct) {
+    spune(
+      `GitHub nu lasă scrierea direct în main, deci munca e pe ramura „${ramura}”. Cere unirea aici: ${link}${cerut.length ? `\nAre nevoie de „da”-ul celuilalt pentru:\n${enumera(cerut)}` : ""}`,
+    );
+    return true;
+  }
+  spune(
+    `Așteaptă „da”-ul celuilalt:\n${enumera(cerut)}\nTrimite-i linkul: ${link}\nAgentul lui o vede și singur, la npm run inceput. Dacă zice da, intră în main.`,
+  );
+  if (ramura === noua) {
+    // Aici rămâne doar ce e comun; altfel, data viitoare ar fi propusă încă o dată.
+    aduceMain(dir);
+    git(dir, ["switch", "--quiet", "--no-track", "--force-create", acum, "origin/main"]);
+    spune("Până atunci, la tine e varianta din main.");
+  }
+  return true;
+}
+
+export async function gata({
+  dir = root,
+  mesaj = "",
+  segment,
+  verifica,
+  refa = null,
+  proba = false,
+  accept = null,
+  retrag = null,
+  spune = console.log,
+}) {
+  const { config, segmente } = citeste(dir);
+  segment ??= setare(dir, "nous.segment");
+  if (!segmente[segment]) {
+    spune(
+      `Nu știu pe ce segment lucrezi. Rulează întâi: npm run inceput -- ${Object.keys(segmente).join("|")}`,
+    );
+    return "oprit";
+  }
+  revino(dir);
+  const adus = aduceMain(dir);
+  if (!adus.ok) {
+    spune(`Nu ajung la GitHub: ${adus.err}`);
+    return "oprit";
+  }
+  const sesiune = { dir, segment, config, mesaj, verifica, refa, spune };
+  if (retrag) return retragerea(sesiune, retrag);
+  if (!salvarea(sesiune, proba)) return "oprit";
+  if (proba) return arataCeArUrca(sesiune);
+
+  let acceptata = null;
+  if (accept) {
+    acceptata = deAcceptat(sesiune, accept);
+    if (!acceptata) return "oprit";
+    const oprit = await uneste(sesiune, acceptata.ref, {
+      mesaj: `Acceptat: ${acceptata.subiect}`,
+      comanda: `npm run gata -- --accept ${accept}`,
+    });
+    if (oprit) return oprit;
+  }
+
+  // Trei încercări, pentru cazul în care celălalt urcă exact acum.
+  for (let incercare = 1; incercare <= 3; incercare++) {
+    noutati(dir, config, spune);
+    const oprit = await uneste(sesiune, "origin/main", {
+      comanda: accept ? `npm run gata -- --accept ${accept}` : "npm run gata",
+    });
+    if (oprit) return oprit;
+    const schimbate = schimbari(dir, "origin/main", "HEAD");
+    if (!schimbate.length) {
       spune("Nimic de urcat: tot ce ai e deja în main.");
       return "nimic";
+    }
+    const ascuns = cautaPrivat(
+      git(dir, ["log", "--no-merges", "--format=%B", "origin/main..HEAD"]).out,
+      cuvintePrivate(dir),
+    );
+    if (ascuns.length) {
+      spune(
+        `Mesajele de commit se văd de oricine, iar unul conține ${ascuns.join("; ")}. Pune totul într-unul nou: git reset --soft origin/main, apoi npm run gata -- "ce ai făcut".`,
+      );
+      return "oprit";
     }
     if (!(await verifica())) {
       spune("Nu urc nimic până nu se leagă totul. Munca ta e salvată pe ramură.");
       return "pica";
     }
-    const ramura = ramuraDeAcum(dir);
-    const cerut = deCerut(fisiere, segment, config);
-    const urcata = git(dir, ["push", "--quiet", "origin", `HEAD:refs/heads/${ramura}`], {
-      poatePica: true,
-    });
-    if (!urcata.ok) {
-      spune(
-        /403|denied|permission|not found/i.test(urcata.err)
-          ? "GitHub nu te lasă să scrii în repo. Roagă-l pe cel care îl ține să te invite, apoi rulează din nou."
-          : `Ramura nu s-a putut urca: ${urcata.err}`,
-      );
-      return "oprit";
-    }
-    git(dir, ["config", "nous.urcat", git(dir, ["rev-parse", "HEAD"]).out]);
-    const link = adresa(dir) && `${adresa(dir)}/compare/main...${ramura}?expand=1`;
+    const cerut = deCerut(
+      schimbate.map(({ name }) => name).filter((name) => !acceptata?.fisiere.includes(name)),
+      segment,
+      config,
+    );
+    const aleMele = schimbate.filter(({ name }) => !cerut.some(([other]) => other === name));
+    let sha = git(dir, ["rev-parse", "HEAD"]).out;
     if (cerut.length) {
-      spune(
-        `Urcat pe ramura „${ramura}”. Nu l-am pus în main, fiindcă ai schimbat ce ține de amândoi sau de celălalt:\n${cerut.map(([name, cui]) => `  - ${name} (${cui === "amandoi" ? "de amândoi" : cui})`).join("\n")}\nTrimite-i celuilalt linkul, ca să spună da: ${link ?? "(repo-ul nu e pe GitHub)"}`,
-      );
-      return "cere-ok";
+      sha = aleMele.length ? await parteaMea(sesiune, aleMele) : null;
+      if (aleMele.length && !sha)
+        spune("Partea ta nu se leagă fără ce așteaptă un „da”, deci pleacă împreună.");
     }
-    const inMain = git(dir, ["push", "--quiet", "origin", "HEAD:refs/heads/main"], {
-      poatePica: true,
-    });
-    if (inMain.ok) {
+    if (!sha)
+      return trimite(sesiune, cerut, { peste: "origin/main", direct: true }) ? "cere-ok" : "oprit";
+
+    const cum = urca(dir, sha, "main");
+    if (cum === "vechi") {
+      spune("Celălalt a urcat ceva chiar acum. Iau noutățile și verific din nou.");
       aduceMain(dir);
-      git(dir, ["config", "nous.vazut", git(dir, ["rev-parse", "origin/main"]).out]);
-      spune(
-        `Gata: ${fisiere.length} fișiere sunt în main, pe GitHub. Celălalt le primește la npm run inceput.`,
-      );
-      return "in-main";
+      continue;
     }
-    if (
-      !/fetch first|non-fast-forward|rejected/i.test(inMain.err) ||
-      /protected|403|denied/i.test(inMain.err)
-    ) {
-      spune(
-        `Ramura „${ramura}” e urcată, dar GitHub nu lasă scrierea direct în main. Cere unirea aici: ${link ?? ramura}`,
-      );
-      return "cere-ok";
+    if (cum !== "ok") {
+      if (!["pazit", "interzis"].includes(cum)) spune(`GitHub a răspuns: ${cum}`);
+      return trimite(sesiune, cerut, { direct: false }) ? "cere-ok" : "oprit";
     }
-    spune("Celălalt a urcat ceva chiar acum. Iau noutățile și verific din nou.");
+    setare(dir, "nous.vazut", sha);
+    spune(
+      `Gata: ${fisiere(aleMele.length)} ${aleMele.length === 1 ? "e" : "sunt"} în main, pe GitHub. Celălalt le primește la npm run inceput.`,
+    );
+    if (acceptata)
+      git(dir, ["push", "--quiet", "origin", "--delete", acceptata.ramura], { poatePica: true });
+    if (cerut.length)
+      return trimite(sesiune, cerut, { peste: sha, direct: true })
+        ? "in-main-si-propunere"
+        : "oprit";
     aduceMain(dir);
+    return "in-main";
   }
-  spune("Celălalt urcă întruna. Munca ta e pe ramură; încearcă din nou peste câteva minute.");
+  spune("Celălalt urcă întruna. Munca ta e salvată; încearcă din nou peste câteva minute.");
   return "oprit";
+}
+
+function arataCeArUrca({ dir, segment, config, spune }) {
+  const salvate = git(dir, ["diff", "--name-only", "--no-renames", "origin/main...HEAD"], {
+    poatePica: true,
+  }).out.split("\n");
+  const nume = [...new Set([...salvate, ...nesalvate(dir)])].filter(Boolean);
+  const cerut = deCerut(nume, segment, config);
+  const direct = nume.length - cerut.length;
+  if (!nume.length) spune("Nimic de urcat.");
+  if (direct) spune(`Ar ajunge direct în main: ${fisiere(direct)}.`);
+  if (cerut.length) spune(`Ar aștepta „da”-ul celuilalt:\n${enumera(cerut)}`);
+  return "proba";
+}
+
+function deAcceptat({ dir, segment, config, spune }, ramura) {
+  const cautata = propuneri(dir).find((item) => item.ramura === ramura);
+  if (!cautata)
+    spune(
+      `Nu găsesc propunerea „${ramura}”: a intrat deja în main, a fost retrasă sau numele e altul. Vezi lista cu npm run inceput -- ${segment}.`,
+    );
+  else if (acelasiOm(cautata.segment, segment, config))
+    spune("E propunerea ta. „Da”-ul trebuie să vină de la celălalt.");
+  else return cautata;
+  return null;
+}
+
+function retragerea({ dir, segment, config, spune }, ramura) {
+  const cautata = propuneri(dir).find((item) => item.ramura === ramura);
+  if (!cautata || !acelasiOm(cautata.segment, segment, config)) {
+    spune(
+      cautata
+        ? `„${ramura}” e propunerea celuilalt. Dacă omul tău nu e de acord, îi scrie de ce; o retrage el.`
+        : `Nu găsesc propunerea „${ramura}”.`,
+    );
+    return "oprit";
+  }
+  const copie = ramura.replace(/^propunere/, "retras");
+  git(dir, ["branch", "--force", copie, cautata.ref]);
+  const sters = git(dir, ["push", "--quiet", "origin", "--delete", ramura], { poatePica: true });
+  spune(
+    sters.ok
+      ? `Retrasă: „${cautata.subiect}”. O copie e la tine, pe ramura ${copie}; o aduci înapoi cu git merge ${copie}.`
+      : `Nu s-a putut retrage: ${sters.err}`,
+  );
+  return sters.ok ? "retrasa" : "oprit";
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const args = process.argv.slice(2);
+  const dupa = (nume) => (args.includes(nume) ? (args[args.indexOf(nume) + 1] ?? "") : null);
+  const [accept, retrag] = [dupa("--accept"), dupa("--retrag")];
+  const proba = args.includes("--proba");
   const { spune: arata, verificaTot } = await import("./verifica.mjs");
-  // Lista de reguli și pagina se fac singure din bucăți; altfel verificarea ar pica pentru ceva ce nu e treaba omului.
-  if (!args.includes("--proba")) await (await import("../laborator/construieste.mjs")).refa();
-  const cum = await gata({
-    mesaj: args.filter((arg) => !arg.startsWith("--")).join(" "),
-    proba: args.includes("--proba"),
-    verifica: async () => arata(await verificaTot({ scurt: args.includes("--scurt") })),
-  });
-  if (["oprit", "conflict", "pica"].includes(cum)) process.exitCode = 1;
+  const { refa: refaPagina } = await import("../laborator/construieste.mjs");
+  const refa = () => refaPagina({ spune: () => {} });
+  try {
+    // Lista de reguli se face singură din bucăți; altfel verificarea ar pica pentru ceva ce nu e treaba omului.
+    if (!proba) await refa().catch(() => {});
+    const cum = await gata({
+      mesaj: args
+        .filter((arg) => !arg.startsWith("--") && arg !== accept && arg !== retrag)
+        .join(" "),
+      proba,
+      accept,
+      retrag,
+      refa,
+      verifica: async () => arata(await verificaTot({ scurt: args.includes("--scurt") })),
+    });
+    if (["oprit", "conflict", "pica"].includes(cum)) process.exitCode = 1;
+  } catch (error) {
+    console.log(
+      `M-am oprit la mijloc: ${error.message}\nNimic nu s-a pierdut: ce ai schimbat e tot aici. Vezi cu git status unde ai rămas, apoi rulează din nou npm run gata.`,
+    );
+    process.exitCode = 1;
+  }
 }

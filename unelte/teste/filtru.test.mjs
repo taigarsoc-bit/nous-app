@@ -1,7 +1,8 @@
 // Filtrul din linia de comandă, pe texte inventate.
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { potrivite, toate } from "../cauta.mjs";
+import { raspunsuri, toate } from "../cauta.mjs";
+import { comune, radacini } from "../cuvinte.mjs";
 import { arata, argumente, FELURI, filtreaza } from "../filtru.mjs";
 
 const RELE = `RUCSAC PREMIUM incredibil!!! Doar azi -50%
@@ -52,22 +53,54 @@ describe("filtrul pentru agenți", () => {
   });
 });
 
+describe("cuvintele", () => {
+  it("se recunosc după rădăcină și după sens", () => {
+    const seamana = (a, b) => comune(radacini(a), radacini(b)).length > 0;
+    for (const [a, b] of [
+      ["prețurile", "preț"],
+      ["discount", "reduceri"],
+      ["Black Friday", "reducere"],
+      ["ce fac alții", "popularitate"],
+      ["testimoniale", "recenzie"],
+      ["fotografia", "poze"],
+      ["cumpărătorii", "comenzi"],
+    ])
+      assert.ok(seamana(a, b), `${a} ~ ${b}`);
+    for (const [a, b] of [
+      ["frica", "fricțiunea"],
+      ["eco", "economie"],
+      ["care este", "care sunt"],
+    ])
+      assert.ok(!seamana(a, b), `${a} ≁ ${b}`);
+  });
+});
+
 describe("căutarea în tot ce știe Nous", async () => {
   const lucruri = await toate();
-  const prime = (intrebare, cate = 6) => potrivite(intrebare, lucruri, cate).map((item) => item.id);
+  const prime = (intrebare) =>
+    raspunsuri(intrebare, lucruri).flatMap(({ parte }) => parte.map((item) => item.id));
   it("găsește regula, legea și cercetarea după cuvinte obișnuite, cu sau fără diacritice", () => {
-    assert.ok(prime("mărimea textului pe imagine").includes("reclama:r3"));
+    for (const [intrebare, id] of [
+      ["mărimea textului pe imagine", "reclama:r3"],
+      ["cât de mare să fie scrisul?", "reclama:r3"],
+      ["prețul tăiat", "reclama:r20"],
+      ["testimoniale", "reclama:r29"],
+      ["ultimele bucăți", "lege:scarcitate"],
+      ["ce fac alții", "lege:norme-dovada"],
+      ["ancora", "lege:ancorare"],
+      ["amigdala", "reclame/cercetare/emotie.md"],
+      ["culoarea butonului", "reclame/cercetare/atentie.md"],
+    ])
+      assert.ok(prime(intrebare).includes(id), `${intrebare}: ${prime(intrebare)}`);
     assert.deepEqual(prime("mărimea textului pe imagine"), prime("marimea textului pe imagine"));
-    assert.ok(prime("prețul tăiat").includes("reclama:r20"));
-    assert.ok(prime("ancora").includes("lege:ancorare"));
-    assert.ok(prime("recenzii false", 12).some((id) => id.startsWith("reclame/cercetare/")));
   });
   it("nu răspunde la întâmplare când nu știe nimic", () => {
     assert.deepEqual(prime("xilofon submarin"), []);
     assert.deepEqual(prime("care este"), []);
   });
-  it("fiecare lucru are nume, statut și o explicație scurtă", () => {
-    for (const item of lucruri)
+  it("fiecare lucru are nume, statut și o explicație", () => {
+    // Ce scriem noi poate fi oricât de scurt; aici se verifică doar ce vine cu Nous.
+    for (const item of lucruri.filter(({ id }) => !id.startsWith("invatat/")))
       assert.ok(item.id && item.titlu?.length > 3 && item.cat && item.scurt?.length > 10, item.id);
   });
 });

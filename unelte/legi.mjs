@@ -5,7 +5,8 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { atlasFromApp } from "../laborator/construieste.mjs";
-import { lista, root, simplu, slug } from "./invatat.mjs";
+import { lista, root, slug } from "./invatat.mjs";
+import { simplu } from "./simplu.mjs";
 
 const OBLIGATORII = [
   "title",

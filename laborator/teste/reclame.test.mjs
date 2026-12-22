@@ -183,6 +183,8 @@ describe("momeala de reacții", () => {
     fails("r45", "Scrie INFO în comentarii.");
     assert.ok(!text("Scrie INFO în comentarii.").r45.stop);
     skips("r45", "Ce culoare v-ar folosi mai mult?");
+    // „premium” nu e un premiu.
+    assert.ok(!text("Rucsac premium. Lasă o părere în comentarii.").r45.stop);
   });
 });
 
@@ -196,6 +198,11 @@ describe("vorbele", () => {
   });
   it("o singură cerere", () => {
     passes("r13", "Rucsac de 20 de litri, 149 lei. Comandă de pe site.");
+    passes(
+      "r13",
+      "Intră în el un laptop de 15 inch și intră pe mână ca o mănușă. Comandă de pe site.",
+    );
+    passes("r13", "Intră pe casaverde.ro și alege culoarea.");
     fails("r13", "Comandă acum, dă follow și scrie în comentarii ce culoare vrei.");
     fails("r13", "Rucsac de 20 de litri, 149 lei.");
   });
@@ -228,14 +235,32 @@ describe("vorbele", () => {
       "Ai datorii?",
       "Te lupți cu acneea?",
       "Suferi de diabet?",
+      "Te doare spatele? Avem scaunul potrivit.",
+      "Te dor genunchii când urci scările?",
+      "Ai mereu dureri de cap?",
+      "Suferi de insomnie?",
     ])
       fails("r32", bad);
     for (const good of [
       "Ai o cameră mică? Masa se pliază.",
       "Cremă pentru pielea uscată.",
       "Ai drum lung de făcut?",
+      "Te doare să arunci pâinea? Cutia o ține proaspătă trei zile.",
+      "Scaun cu suport pentru spate, reglabil.",
     ])
       passes("r32", good);
+  });
+  it("nota spune din câte recenzii vine", () => {
+    for (const bad of ["Notă 4,9 din 5!", "★ 4,8", "Rucsac de 5 stele", "Nota medie 4,7"])
+      fails("r46", bad);
+    for (const good of ["4,8 din 5, din 212 recenzii", "★ 4,8 (1.204 păreri)"]) passes("r46", good);
+    for (const other of [
+      "Hotel de 3 stele la munte.",
+      "2 din 5 clienți revin.",
+      "Rucsac de 20 de litri.",
+    ])
+      skips("r46", other);
+    skips("r29", "Hotel de 3 stele la munte.");
   });
   it("recenziile cer confirmare, iar pe pagină și felul în care se verifică", () => {
     fails("r29", "4,8 din 5 stele, după 312 recenzii.");

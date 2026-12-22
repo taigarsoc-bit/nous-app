@@ -1,4 +1,5 @@
-// Ce știm despre ceva? Caută în legi, în regulile filtrului, în ce s-a învățat și în cercetare.
+// Ce știm despre ceva? Caută în legi, în regulile filtrului, în ce s-a învățat și în cercetare. Înțelege cuvintele după
+// rădăcină și după sens: „discount” găsește și „reducere” (lista e în cuvinte.mjs).
 //   npm run cauta -- pret livrare          cele mai potrivite răspunsuri, cu statutul lor
 //   npm run cauta -- lege:ancorare         o lege întreagă; la fel clip:g3, film:y15, reclama:r20
 // De rulat înainte să scrii ceva nou: poate există deja sau spune pe dos.
@@ -6,13 +7,20 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { fromPage } from "../laborator/construieste.mjs";
-import { citeste, root, simplu } from "./invatat.mjs";
+import { potrivesc, radacini } from "./cuvinte.mjs";
+import { citeste, root } from "./invatat.mjs";
 import { legileDeAcum } from "./legi.mjs";
 
 const REGULI = { clip: "G_META", film: "Y_META", reclama: "R_META" };
 const CERCETARE = "reclame/cercetare";
+const FELURI = [
+  ["CE AM ÎNVĂȚAT NOI", (id) => id.startsWith("invatat/")],
+  ["REGULI DIN FILTRU", (id) => /^(clip|film|reclama):/.test(id)],
+  ["LEGI", (id) => id.startsWith("lege:")],
+  ["CERCETARE", (id) => id.startsWith(CERCETARE)],
+];
 
-// Fiecare lucru știut: { id, fel, titlu, cat (cât de sigur e), scurt, tot, greu (cuvintele care cântăresc mai mult) }.
+// Fiecare lucru știut: { id, titlu, cat (cât de sigur e), scurt (ce se arată), greu (cuvinte care cântăresc mult), tot }.
 export async function toate(base = root) {
   const legi = (await legileDeAcum()).map((lege) => ({
     id: `lege:${lege.id}`,
@@ -63,6 +71,7 @@ function dinCercetare(base) {
             titlu,
             cat: cat?.match(/\*\*Cât de sigur:\*\* ([^.]+)/)?.[1] ?? "",
             scurt: dece ?? "",
+            text: bloc,
           };
         });
       const mituri = [...text.matchAll(/\*\*Se spune:\*\* (.+)\n\n\*\*De fapt:\*\* (.+)/g)].map(
@@ -81,38 +90,77 @@ function dinCercetare(base) {
     });
 }
 
-const FARA_ROST = new Set(
-  "care pentru este sunt cum cand unde din sau mai pot trebuie vreau despre daca asta ce de la in pe cu si".split(
-    " ",
-  ),
-);
-// Un cuvânt se potrivește după începutul lui: „prețuri” găsește „preț”.
-const radacini = (text) =>
-  simplu(text)
-    .split(" ")
-    .filter((word) => word.length > 2 && !FARA_ROST.has(word))
-    .map((word) => (word.length > 5 ? word.slice(0, 5) : word.slice(0, 4)));
+const tot = (value) =>
+  value && typeof value === "object"
+    ? Object.values(value).map(tot).join(" ")
+    : String(value ?? "");
+// Unde se caută și cât cântărește: titlul mult, textul lung puțin.
+const GREUTATI = { titlu: 5, greu: 4, scurt: 2, lung: 1 };
+const cuRadacini = new WeakMap();
+function radacinile(item) {
+  if (!cuRadacini.has(item))
+    cuRadacini.set(item, {
+      titlu: radacini(item.titlu),
+      greu: radacini(item.greu),
+      scurt: radacini(item.scurt),
+      lung: radacini(tot(item.tot)),
+    });
+  return cuRadacini.get(item);
+}
 
 export function potrivite(intrebare, lucruri, cate = 12) {
-  const cerute = [...new Set(radacini(intrebare))];
-  const are = (text, radacina) => ` ${simplu(text)}`.includes(` ${radacina}`);
+  const cerute = radacini(intrebare);
+  if (!cerute.length) return [];
+  const gasit = lucruri.map((item) => {
+    const texte = radacinile(item);
+    return cerute.map((cuvant) =>
+      Object.entries(GREUTATI).reduce(
+        (sum, [camp, greutate]) =>
+          sum + (texte[camp].some((other) => potrivesc(cuvant, other)) ? greutate : 0),
+        0,
+      ),
+    );
+  });
+  // Un cuvânt care apare peste tot („reclamă”) spune puțin; unul rar („livrare”) spune mult.
+  const rar = cerute.map((_, i) =>
+    Math.log((1 + lucruri.length) / (1 + gasit.filter((puncte) => puncte[i]).length)),
+  );
+  const destule = Math.min(2, Math.ceil(cerute.length / 2));
   return lucruri
-    .map((item) => {
-      const puncte = cerute.map(
-        (radacina) =>
-          (are(item.titlu, radacina) ? 5 : 0) +
-          (are(item.greu, radacina) ? 4 : 0) +
-          (are(item.scurt, radacina) ? 2 : 0),
-      );
-      return {
-        ...item,
-        gasite: puncte.filter(Boolean).length,
-        puncte: puncte.reduce((sum, value) => sum + value, 0),
-      };
-    })
-    .filter((item) => cerute.length && item.gasite >= Math.ceil(cerute.length / 2))
-    .sort((a, b) => b.gasite - a.gasite || b.puncte - a.puncte)
+    .map((item, k) => ({
+      ...item,
+      gasite: gasit[k].filter(Boolean).length,
+      puncte: gasit[k].reduce((sum, value, i) => sum + value * rar[i], 0),
+    }))
+    .filter((item) => item.gasite >= destule && item.puncte > 0)
+    .sort((a, b) => b.puncte - a.puncte)
     .slice(0, cate);
+}
+
+// Răspunsurile, pe feluri: din fiecare, doar ce se potrivește aproape la fel de bine ca primul.
+export function raspunsuri(intrebare, lucruri) {
+  const gasite = potrivite(intrebare, lucruri, 60);
+  return FELURI.map(([nume, potrivit]) => ({
+    nume,
+    parte: gasite
+      .filter((item) => potrivit(item.id) && item.puncte >= gasite[0].puncte / 3)
+      .slice(0, 5),
+  })).filter(({ parte }) => parte.length);
+}
+
+// Un câmp, scris ca să se poată citi: listele pe rânduri, golurile spuse pe nume.
+function frumos(valoare) {
+  if (valoare === null || valoare === undefined || valoare === "") return "—";
+  if (!Array.isArray(valoare)) return tot(valoare);
+  if (valoare.every((item) => typeof item !== "object")) return valoare.join(", ");
+  return valoare
+    .map(
+      (item) =>
+        `\n  - ${Object.entries(item)
+          .map(([camp, text]) => `${camp}: ${frumos(text)}`)
+          .join("; ")}`,
+    )
+    .join("");
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
@@ -124,16 +172,20 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const lucruri = await toate();
   const exact = lucruri.find((item) => item.id === intrebare);
   if (exact) {
+    console.log(`cât de sigur: ${exact.cat}`);
     for (const [camp, valoare] of Object.entries(exact.tot))
-      console.log(`${camp}: ${typeof valoare === "string" ? valoare : JSON.stringify(valoare)}`);
+      if (camp !== "st") console.log(`${camp}: ${frumos(valoare)}`);
   } else {
-    const gasite = potrivite(intrebare, lucruri);
-    for (const item of gasite)
-      console.log(`[${item.cat}] ${item.titlu}  (${item.id})\n      ${item.scurt}\n`);
+    const gasite = raspunsuri(intrebare, lucruri);
+    for (const { nume, parte } of gasite) {
+      console.log(`${nume}\n`);
+      for (const item of parte)
+        console.log(`[${item.cat}] ${item.titlu}  (${item.id})\n      ${item.scurt}\n`);
+    }
     console.log(
       gasite.length
         ? "Întreg: npm run cauta -- lege:NUME. O lege „contestată” sau „moartă” nu e un motiv; un semn se încearcă, nu se crede."
-        : "Nu știm nimic despre asta. Dacă afli ceva cu dovadă, scrie-l: npm run invata.",
+        : "N-am găsit nimic cu cuvintele astea. Încearcă unul mai obișnuit (preț, poză, titlu, recenzii, grabă, emoție) sau spune altfel. Dacă tot nu iese nimic, nu știm încă: spune-i omului asta, nu ghici. Ce afli cu dovadă scrii cu npm run invata.",
     );
   }
 }

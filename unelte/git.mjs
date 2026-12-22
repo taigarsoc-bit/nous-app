@@ -1,33 +1,79 @@
-// Comenzile Git de care au nevoie uneltele. Niciuna nu șterge și nu urcă cu forța.
+// Comenzile Git de care au nevoie uneltele. Niciuna nu șterge munca cuiva și nu urcă cu forța.
 import { spawnSync } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
 
-export function git(dir, args, { poatePica = false } = {}) {
-  // Fără quotepath, un fișier numit „reclamă.txt” ar ieși scris „reclam\\304\\203.txt”.
+export function git(dir, args, { poatePica = false, intrare, env } = {}) {
+  // Fără quotepath, un fișier numit „reclamă.txt” ar ieși scris „reclam\304\203.txt”.
   const run = spawnSync("git", ["-c", "core.quotepath=off", ...args], {
     cwd: dir,
     encoding: "utf8",
     maxBuffer: 1 << 28,
+    input: intrare,
+    env: { ...process.env, ...env },
   });
   if (run.status !== 0 && !poatePica)
-    throw new Error(`git ${args.join(" ")}: ${(run.stderr || run.stdout || "").trim()}`);
-  return { ok: run.status === 0, out: run.stdout.trimEnd(), err: (run.stderr || "").trim() };
+    throw new Error(
+      `git ${args.join(" ")}: ${(run.stderr || run.stdout || run.error || "").toString().trim()}`,
+    );
+  return {
+    ok: run.status === 0,
+    out: (run.stdout ?? "").trimEnd(),
+    err: (run.stderr ?? "").trim(),
+  };
 }
+const lista = (text) => text.split("\0").filter(Boolean);
 
 export const exista = (dir, ref) =>
   git(dir, ["rev-parse", "--verify", "--quiet", `${ref}^{commit}`], { poatePica: true }).ok;
-
 export const ramuraDeAcum = (dir) => git(dir, ["branch", "--show-current"]).out;
+export const setare = (dir, cheie, valoare) =>
+  valoare === undefined
+    ? git(dir, ["config", "--get", cheie], { poatePica: true }).out
+    : git(dir, ["config", cheie, valoare]).out;
 
 // Aplicația își ține în Git și programele din care e făcută. Un „npm install” pe alt calculator le schimbă cu miile;
 // uneltele noastre nu se uită la ele și nu le urcă.
-export const FARA_PROGRAME = ["--", ".", ":(exclude)node_modules", ":(exclude).vercel"];
+const PROGRAME = ["node_modules", ".vercel"];
+export const FARA_PROGRAME = ["--", ".", ...PROGRAME.map((name) => `:(exclude)${name}`)];
 
 export function nesalvate(dir) {
-  const nume = git(dir, ["status", "--porcelain", "--untracked-files=all", ...FARA_PROGRAME])
-    .out.split("\n")
-    .filter(Boolean)
-    .map((line) => line.slice(3).split(" -> ").at(-1).replace(/^"|"$/g, ""));
+  const nume = lista(
+    git(dir, [
+      "status",
+      "--porcelain",
+      "-z",
+      "--no-renames",
+      "--untracked-files=all",
+      ...FARA_PROGRAME,
+    ]).out,
+  ).map((item) => item.slice(3));
   return nume.includes("package.json") ? nume : nume.filter((name) => name !== "package-lock.json");
+}
+
+// Salvează exact fișierele date. Numele trec prin intrare: pot fi mii și pot avea orice semne în ele.
+export function salveaza(dir, fisiere, mesaj) {
+  const deoparte = [
+    ...PROGRAME,
+    ...(fisiere.includes("package.json") ? [] : ["package-lock.json"]),
+  ];
+  for (const name of deoparte) git(dir, ["reset", "--quiet", "--", name], { poatePica: true });
+  git(
+    dir,
+    ["--literal-pathspecs", "add", "--all", "--pathspec-from-file=-", "--pathspec-file-nul"],
+    { intrare: fisiere.map((name) => `${name}\0`).join("") },
+  );
+  git(dir, ["commit", "--quiet", "--message", mesaj]);
+}
+
+// O verificare oprită la mijloc poate lăsa repo-ul între ramuri; de aici se întoarce la ramura de lucru.
+export function revino(dir) {
+  const ramura = setare(dir, "nous.ramura");
+  if (!ramura) return;
+  if (!ramuraDeAcum(dir) && exista(dir, ramura))
+    git(dir, ["switch", "--quiet", ramura], { poatePica: true });
+  if (ramuraDeAcum(dir)) git(dir, ["config", "--unset", "nous.ramura"], { poatePica: true });
 }
 
 export const aduceMain = (dir) =>
@@ -35,8 +81,133 @@ export const aduceMain = (dir) =>
     poatePica: true,
   });
 
-export const fisiereFataDeMain = (dir) =>
-  git(dir, ["diff", "--name-only", "origin/main...HEAD"]).out.split("\n").filter(Boolean);
+// Ce s-a schimbat între două momente, cu tot ce trebuie ca să poată fi pus la loc. `cai` = doar în dosarele astea.
+export function schimbari(dir, baza, sursa, ...cai) {
+  const bucati = lista(
+    git(dir, ["diff", "--raw", "-z", "--no-abbrev", "--no-renames", baza, sursa, "--", ...cai]).out,
+  );
+  return bucati.flatMap((item, i) => {
+    if (i % 2) return [];
+    const [, mode, , sha, fel] = item.split(" ");
+    return [{ name: bucati[i + 1], mode, sha, sters: fel === "D" }];
+  });
+}
+
+// Un commit peste `baza`, doar cu schimbările date. Nu atinge fișierele de pe disc.
+export function comitDin(dir, baza, schimbate, mesaj) {
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), "nous-index-"));
+  const env = { GIT_INDEX_FILE: path.join(temp, "index") };
+  try {
+    git(dir, ["read-tree", baza], { env });
+    git(dir, ["update-index", "-z", "--index-info"], {
+      env,
+      intrare: schimbate
+        .map(({ name, mode, sha, sters }) =>
+          sters ? `0 ${"0".repeat(40)}\t${name}\0` : `${mode} ${sha}\t${name}\0`,
+        )
+        .join(""),
+    });
+    const tree = git(dir, ["write-tree"], { env }).out;
+    return git(dir, ["commit-tree", tree, "-p", baza, "-m", mesaj]).out;
+  } finally {
+    fs.rmSync(temp, { recursive: true, force: true });
+  }
+}
+
+// Urcă un commit pe o ramură de pe GitHub. Întoarce „ok”, „vechi” (a urcat altcineva între timp), „pazit” (ramura cere
+// aprobare), „interzis” (nu ai voie să scrii) sau ce a zis Git.
+export function urca(dir, sha, ramura) {
+  const { ok, err } = git(dir, ["push", "--quiet", "origin", `${sha}:refs/heads/${ramura}`], {
+    poatePica: true,
+  });
+  if (ok) return "ok";
+  if (/protected|GH006|GH013|rule violation|hook declined|pre-receive/i.test(err)) return "pazit";
+  if (/fetch first|non-fast-forward|stale info|cannot lock ref/i.test(err)) return "vechi";
+  if (/\b403\b|denied|permission|not found|could not read|authentication/i.test(err))
+    return "interzis";
+  return err;
+}
+
+// O copie scurtă nu ține toată istoria. Când lipsește locul de unde s-au despărțit două ramuri, se mai aduce din ea.
+function despartirea(dir, ref) {
+  const loc = () => git(dir, ["merge-base", "origin/main", ref], { poatePica: true }).out;
+  for (const cate of [50, 200, 1000]) {
+    if (loc() || git(dir, ["rev-parse", "--is-shallow-repository"]).out !== "true") break;
+    git(
+      dir,
+      [
+        "fetch",
+        "--quiet",
+        `--deepen=${cate}`,
+        "origin",
+        "+refs/heads/main:refs/remotes/origin/main",
+      ],
+      { poatePica: true },
+    );
+  }
+  return loc();
+}
+
+// Dacă schimbările unei propuneri au ajuns deja în main: unite cu tot cu istorie, sau luate una câte una de pe GitHub.
+function eInMain(dir, ref, baza, schimbate) {
+  if (git(dir, ["merge-base", "--is-ancestor", ref, "origin/main"], { poatePica: true }).ok)
+    return true;
+  return schimbate.every(({ name, sha, sters }) => {
+    const acum = git(dir, ["rev-parse", "--verify", "--quiet", `origin/main:${name}`], {
+      poatePica: true,
+    });
+    if (sters) return !acum.ok;
+    // Poate a fost primită și apoi schimbată din nou: se caută și în istoria fișierului.
+    return (
+      acum.out === sha ||
+      git(
+        dir,
+        ["log", "-m", "--first-parent", "--format=", "--raw", "--no-abbrev", "--no-renames"].concat(
+          `${baza}..origin/main`,
+          "--",
+          `:(literal)${name}`,
+        ),
+        { poatePica: true },
+      ).out.includes(sha)
+    );
+  });
+}
+
+// Propunerile de pe GitHub care așteaptă un „da”: ramurile „propunere/SEGMENT-…” care nu au ajuns încă în main.
+export function propuneri(dir) {
+  git(
+    dir,
+    [
+      "fetch",
+      "--quiet",
+      "--prune",
+      "origin",
+      "+refs/heads/propunere/*:refs/remotes/origin/propunere/*",
+    ],
+    { poatePica: true },
+  );
+  return git(dir, ["for-each-ref", "--format=%(refname:short)", "refs/remotes/origin/propunere"])
+    .out.split("\n")
+    .filter(Boolean)
+    .flatMap((ref) => {
+      const baza = despartirea(dir, ref) || (exista(dir, `${ref}~1`) && `${ref}~1`);
+      if (!baza) return [];
+      const schimbate = schimbari(dir, baza, ref);
+      if (eInMain(dir, ref, baza, schimbate)) return [];
+      const [zi, subiect] = git(dir, ["log", "-1", "--format=%as%x09%s", ref]).out.split("\t");
+      const ramura = ref.replace(/^origin\//, "");
+      return [
+        {
+          ref,
+          ramura,
+          zi,
+          subiect,
+          segment: /^propunere\/([a-z]+)-/.exec(ramura)?.[1],
+          fisiere: schimbate.map(({ name }) => name),
+        },
+      ];
+    });
+}
 
 // Adresa repo-ului pe GitHub, fără cheia care poate fi scrisă în ea.
 export function adresa(dir) {
@@ -60,3 +231,6 @@ export function alCui(fisier, config) {
   ].sort((a, b) => b[1] - a[1]);
   return locuri[0][1] ? locuri[0][0] : "comun";
 }
+// Doi oameni, mai multe segmente: clipurile și filmele sunt ale aceluiași om, deci între ele nu e nevoie de niciun „da”.
+export const acelasiOm = (a, b, config) =>
+  a === b || (config.segmente[a]?.om ?? a) === (config.segmente[b]?.om ?? b);

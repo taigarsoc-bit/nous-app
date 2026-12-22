@@ -1,13 +1,25 @@
 // Scrie o învățătură nouă, dacă trece verificarea. Exemplu:
 //   npm run invata -- reclame --tema pret-cu-livrare --titlu "Prețul cu livrarea inclusă aduce mai multe comenzi" \
 //     --sens ajuta --la comanda --unde pagina-produs --stare semn --dovada practica --text "Ce am făcut și ce urmează."
-// Câmpurile și valorile lor: invatat/README.md. Cu --proba arată fișierul, dar nu îl scrie.
+// Câmpurile și valorile lor: invatat/README.md. Cu --proba arată fișierul, dar nu îl scrie. Cu --cifre-publice spui că
+// omul e de acord ca cifrele testului să fie văzute de oricine.
 import { randomBytes } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { citeste, parse, root, slug, temeApropiate, VALORI, verifica } from "./invatat.mjs";
+import {
+  citeste,
+  parLaFel,
+  parse,
+  plafon,
+  rezultat as cifrele,
+  root,
+  slug,
+  VALORI,
+  verifica,
+} from "./invatat.mjs";
 import { cautaPrivat, cuvintePrivate } from "./privat.mjs";
+import { cate } from "./simplu.mjs";
 
 const ORDINE = [
   "titlu",
@@ -32,11 +44,14 @@ const ORDINE = [
   "motiv",
 ];
 
+// Steagurile, fără valoare după ele.
+const STEAGURI = { "--proba": "proba", "--cifre-publice": "cifrePublice" };
+
 export function dinArgumente(args) {
   const campuri = {};
   let dosar = null;
   for (let i = 0; i < args.length; i++) {
-    if (args[i] === "--proba") campuri.proba = true;
+    if (args[i] in STEAGURI) campuri[STEAGURI[args[i]]] = true;
     else if (args[i].startsWith("--")) {
       const nume = args[i].slice(2);
       if (nume !== "text" && !ORDINE.includes(nume)) throw new Error(`nu cunosc „--${nume}”`);
@@ -49,14 +64,19 @@ export function dinArgumente(args) {
 }
 
 export function invata(
-  { dosar, text = "", proba = false, ...campuri },
+  { dosar, text = "", proba = false, cifrePublice = false, ...campuri },
   { cunoscute = null, base = root, azi } = {},
 ) {
   const zi = azi ?? new Date().toISOString().slice(0, 10);
   const date = citeste(base);
   const dosare = ["general", ...Object.keys(date.segmente)];
   if (!dosare.includes(dosar))
-    return { greseli: [`spune întâi segmentul: ${dosare.join(", ")}`], atentii: [], vecine: [] };
+    return {
+      greseli: [`spune întâi segmentul: ${dosare.join(", ")}`],
+      atentii: [],
+      vecine: [],
+      asemanatoare: [],
+    };
   const nota = { ...campuri, tema: campuri.tema ?? slug(campuri.titlu), data: campuri.data ?? zi };
   const rand = (value) =>
     String(value)
@@ -74,20 +94,26 @@ export function invata(
     { cunoscute, azi: zi },
   );
   for (const ce of cautaPrivat(continut, cuvintePrivate(base))) greseli.push(`conține ${ce}`);
-  if (!text.trim())
-    greseli.push("spune în --text, în două-trei propoziții, ce ai făcut, ce a ieșit și ce urmează");
-  const vecine = date.invataturi.filter((other) => !other.gresit && other.tema === noua.tema);
-  const apropiate = temeApropiate(noua.tema, [
-    ...new Set(date.invataturi.map((other) => other.tema)),
-  ]);
+  const variante = cifrele(noua.rezultat);
+  const { cifre, max } = plafon(noua, date.invataturi);
+  if (variante.length && max && !cifrePublice)
+    greseli.push(
+      `repo-ul poate fi văzut de oricine, deci și cifrele testului. Întreabă-l pe om. Dacă e de acord, adaugă --cifre-publice. Dacă nu, scrie --rezultat privat și --stare ${max === "ipoteza" ? "ipoteza" : "semn"}: fără cifre la vedere, mai mult nu se poate`,
+    );
+  const facut = variante.reduce((sum, item) => sum + item.facut, 0);
+  if (cifre && noua.stare !== "ipoteza" && Math.abs(cifre.relativ) > 0.5 && facut < 200)
+    atentii.push(
+      `${fisier}: o diferență de ${Math.round(cifre.relativ * 100)}% scoasă din numai ${cate(facut, "rezultat", "rezultate")} iese aproape mereu mai mică la repetare. Spune-i omului direcția, nu mărimea, și repetă testul`,
+    );
+  const altele = date.invataturi.filter((other) => !other.gresit);
   const aMea = (line) => line.includes(fisier) || line.includes("SE BAT CAP");
   const rezultat = {
     fisier,
     continut,
     greseli: greseli.filter((line) => aMea(line) || !line.startsWith("invatat/")),
     atentii: atentii.filter((line) => aMea(line) || line.includes(`„${noua.tema}”`)),
-    vecine,
-    apropiate,
+    vecine: altele.filter((other) => other.tema === noua.tema),
+    asemanatoare: altele.filter((other) => other.stare !== "retras" && parLaFel(noua, other)),
   };
   if (!rezultat.greseli.length && !proba) {
     fs.mkdirSync(path.join(base, "invatat", dosar), { recursive: true });
@@ -106,7 +132,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       )
         .filter(([name]) => name !== "hotarare")
         .map(([name, values]) => `--${name}: ${values.join(", ")}`)
-        .join("\n")}\n\nToate câmpurile, cu exemple: invatat/README.md`,
+        .join(
+          "\n",
+        )}\n--proba: arată fișierul, dar nu îl scrie\n--cifre-publice: omul e de acord ca cifrele testului să se vadă\n\nToate câmpurile, cu exemple: invatat/README.md`,
     );
     process.exit(1);
   }
@@ -120,18 +148,29 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     process.exit(1);
   }
   const r = invata(cerute, { cunoscute: cunoscute(await legileDeAcum()) });
-  if (r.vecine?.length) {
-    console.log("Despre aceeași temă știm deja:");
-    for (const nota of r.vecine)
+  const arata = (titlu, note) => {
+    if (!note.length) return;
+    console.log(titlu);
+    for (const nota of note.slice(0, 6))
       console.log(`  - [${nota.stare}, ${nota.sens} la ${nota.la}] ${nota.titlu} (${nota.fisier})`);
-  }
-  if (r.apropiate?.length) console.log(`Teme care par la fel: ${r.apropiate.join(", ")}`);
+  };
+  arata("Despre aceeași temă am mai învățat:", r.vecine);
+  arata("Par despre același lucru; dacă sunt, folosește aceeași --tema:", r.asemanatoare);
   for (const line of r.atentii) console.log(`De citit: ${line}`);
   if (r.greseli.length) {
     console.log("Nu am scris nimic:");
     for (const line of r.greseli) console.log(`  - ${line}`);
     process.exitCode = 1;
   } else {
+    // Creierul vechi și ce s-a aflat acum trebuie puse față în față de cineva care înțelege; calculatorul doar le aduce.
+    const { raspunsuri, toate } = await import("./cauta.mjs");
+    const stim = raspunsuri(`${cerute.titlu} ${cerute.tema ?? ""}`, await toate())
+      .filter(({ nume }) => nume !== "CE AM ÎNVĂȚAT NOI")
+      .flatMap(({ parte }) => parte.slice(0, 2));
+    if (stim.length) {
+      console.log("Nous mai știe despre asta (dacă spune altceva, spune-i omului):");
+      for (const item of stim) console.log(`  - [${item.cat}] ${item.titlu} (${item.id})`);
+    }
     console.log(r.scris ? `Scris: ${r.fisier}` : `\n${r.continut}`);
     if (r.scris) console.log('Urcă pe GitHub la sfârșit, cu: npm run gata -- "ce ai făcut"');
   }

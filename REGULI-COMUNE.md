@@ -7,11 +7,11 @@ valabil `AGENTS.md`.
 
 ## 1. Fiecare sesiune are un început și un sfârșit
 
-| Când           | Comanda                         | Ce face                                                          |
-| -------------- | ------------------------------- | ---------------------------------------------------------------- |
-| la început     | `npm run inceput -- SEGMENT`    | aduce ce a lucrat celălalt și îți arată ce s-a învățat până acum |
-| când afli ceva | `npm run invata -- SEGMENT …`   | scrie învățătura, dacă dovada ține                               |
-| la sfârșit     | `npm run gata -- "ce ai făcut"` | verifică tot, aduce noutățile și urcă pe GitHub                  |
+| Când           | Comanda                         | Ce face                                                                 |
+| -------------- | ------------------------------- | ----------------------------------------------------------------------- |
+| la început     | `npm run inceput -- SEGMENT`    | aduce ce a lucrat celălalt, arată ce s-a învățat și ce așteaptă un „da” |
+| când afli ceva | `npm run invata -- SEGMENT …`   | scrie învățătura, dacă dovada ține                                      |
+| la sfârșit     | `npm run gata -- "ce ai făcut"` | verifică tot, aduce noutățile și urcă pe GitHub                         |
 
 `SEGMENT` e `clipuri`, `filme` sau `reclame`.
 
@@ -31,7 +31,15 @@ valabil `AGENTS.md`.
 | regulile de aici și uneltele care le verifică                     | `REGULI-COMUNE.md`, `AGENTS.project.md`, `unelte/`, `.github/`                 | doar amândoi, cu „da” de la celălalt  |
 
 Lista exactă e în `invatat/segmente.json`; `npm run gata` o citește. Ce e al tău și ce e comun ajunge direct în `main`. Ce
-e al celuilalt rămâne pe ramură, iar tu primești linkul pe care i-l trimiți.
+e al celuilalt sau al amândurora pleacă separat, ca **propunere**, iar restul nu e ținut pe loc.
+
+- Celălalt vede propunerea la `npm run inceput`, sub „AȘTEAPTĂ „DA”-UL OMULUI TĂU”. Agentul îi arată ce se schimbă și îl
+  întreabă; **nu spune „da” în locul lui**. Dacă omul e de acord: `npm run gata -- --accept RAMURA`. Se poate și cu butonul
+  de pe GitHub.
+- Dacă nu e de acord, îi scrie celuilalt de ce. Acela o retrage (`npm run gata -- --retrag RAMURA`) și, dacă vrea, face alta.
+- O propunere fără răspuns nu devine „da” după un timp. Până atunci e valabil ce scrie în `main`.
+
+Pentru orice fel de material:
 
 - O lege stă doar în atlas, o regulă de filtru doar în filtru, o învățătură doar în `invatat/`. Nu o copia în al doilea
   loc: trimite la ea după nume, de exemplu `lege:ancorare` sau `clip:g3`. Cauți ce există cu `npm run cauta -- cuvinte`.
@@ -52,14 +60,17 @@ De sus în jos. Ce e mai sus câștigă.
 6. Părerea cuiva, oricât de sigur ar fi. Și a noastră.
 
 - **Mai precis bate mai general**, dacă dovada e cel puțin la fel de bună. „La produse sub 50 de lei” câștigă în fața lui
-  „mereu”.
+  „mereu”: o învățătură cu condiție (`cand`) e excepția celei fără condiție.
 - **Mai nou nu înseamnă mai bun.** O schimbare are nevoie de dovadă, nu de dată.
 - **La egalitate nu alege nimeni după gust.** Se scrie hotărârea `se-testeaza` și, până vin cifrele, niciuna nu e regulă.
 
-Verificarea oprește urcarea când două învățături spun lucruri opuse despre aceeași temă, în același loc, pentru același
-scop. Sunt trei ieșiri: scrii condiția care le desparte (`cand`), una o înlocuiește pe cealaltă (`inlocuieste`) sau scrii o
-hotărâre în `invatat/decizii`, cu motivul. Același lucru poate ajuta clicurile și strica vânzările: asta nu e contrazicere,
-sunt două scopuri (`la`).
+Verificarea oprește urcarea când două învățături la fel de bune spun lucruri opuse despre aceeași temă, în același loc,
+pentru același scop, iar nicio condiție nu le desparte. Sunt trei ieșiri: scrii la una când e adevărată (`cand`), una o
+înlocuiește pe cealaltă (`inlocuieste`) sau scrii o hotărâre în `invatat/decizii`, cu motivul. Același lucru poate ajuta
+clicurile și strica vânzările: asta nu e contrazicere, sunt două scopuri (`la`).
+
+Calculatorul compară doar învățăturile cu aceeași `tema`. De aceea, înainte să scrii una nouă, cauți ce există și folosești
+același nume de temă; unealta îți arată și pe cele care doar seamănă.
 
 ## 4. Când avem voie să spunem „am învățat”
 
@@ -75,8 +86,9 @@ Cât de sus poate urca depinde de dovadă, iar calculatorul verifică:
 - **legea** și **regula platformei**: `regula`, cu linkul și ziua în care ai deschis pagina; după șase luni se citește din
   nou;
 - **un studiu**: `regula` doar dacă ține la replicare; dacă efectul e mic, `semn`; dacă e contestat, `ipoteza`;
-- **testul tău**, cu două variante arătate în același timp: `regula` doar dacă întâmplarea ar da o asemenea diferență cel
-  mult o dată la 100 de teste și fiecare variantă a adunat cel puțin 30 de oameni care au făcut lucrul numărat;
+- **testul tău**, cu două variante arătate în același timp: `semn` dacă întâmplarea ar da o asemenea diferență cel mult o
+  dată la 5 teste; `regula` dacă ar da-o cel mult o dată la 100 și fiecare variantă a adunat cel puțin 30 de oameni care au
+  făcut lucrul numărat. Două teste mici, în aceeași direcție, se adună. Peste 1 la 5, rămâne `ipoteza`: „nu știm”;
 - **o comparație** (clipuri cu și fără, luna asta față de luna trecută), **o carte**, **practica**: cel mult `semn`.
 
 O reclamă care a mers e un semn, nu o regulă. Nu inventăm cifre, studii, clienți sau rezultate. Nicio unealtă nu ghicește
@@ -108,18 +120,19 @@ Cu copii, bolnavi, îndatorați sau oameni speriați suntem și mai atenți: aco
 Chei și parole, adrese de email, telefoane, numele clienților, linkuri private, scripturi și reclame nepublicate, cărți
 întregi, filme. Ce ai de lucru (texte, poze, capturi) pui în dosarul `lucru/`: rămâne doar pe calculatorul tău.
 Numele voastre și ale firmei stau în `invatat/.privat`, un fișier care rămâne doar pe calculatorul tău; verificarea îl
-citește și oprește urcarea dacă scapă vreunul. Cât timp repo-ul e public, cifrele firmei se scriu doar dacă nu te deranjează
-să le vadă oricine; fără ele, o învățătură rămâne `semn`.
+citește și oprește urcarea dacă scapă vreunul. Cât timp repo-ul e public, cifrele unui test se scriu doar după ce omul a
+spus că pot fi văzute de oricine. Dacă nu vrea, scrii `rezultat: privat`, iar învățătura rămâne cel mult `semn`. Ce a ajuns o
+dată pe GitHub rămâne în istoric și după ce îl ștergi.
 
 ## 7. Când Git spune conflict
 
 Înseamnă că amândoi ați schimbat același rând. Munca ta e salvată pe ramură; nu se pierde nimic.
 
-1. `git fetch origin`, apoi `git merge origin/main`.
+1. `git fetch origin`, apoi `git merge origin/main` (la o propunere, comanda scrisă de unealtă).
 2. În segmentul celuilalt păstrezi varianta lui. În segmentul tău păstrezi varianta ta și ce a adăugat el. În partea comună
    păstrezi ce au adăugat amândoi; dacă se contrazic, aplici partea 3 și scrii o hotărâre.
-3. `laborator/REGULI.md` nu se repară de mână: îl reface `npm run laborator`.
-4. `git add`, `git commit`, apoi din nou `npm run gata`.
+3. `laborator/REGULI.md` nu se repară de mână: îl reface unealta.
+4. `git add`, `git commit`, apoi din nou aceeași comandă `npm run gata`.
 
 Niciodată `--force`, niciodată `reset --hard` peste munca nesalvată, niciodată ștearsă partea celuilalt ca să treacă
 verificarea. Dacă nu ești sigur, lași pe ramură și întrebi.

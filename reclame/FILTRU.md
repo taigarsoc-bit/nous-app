@@ -13,6 +13,9 @@ spună ce e de îmbunătățit. Aceiași pași îi face și pagina „Laboratoru
 - Dacă primești un link, deschide pagina și copiază textul de sus până jos, cu tot cu subsol. Dacă nu se deschide, spune și
   cere o captură.
 
+Nu-l ține pe om în întrebări. Dacă lipsesc doar fapte, dă-i din prima verdictul și varianta nouă, cu `[de completat: …]` unde
+lipsește ceva, și pune întrebările în același răspuns.
+
 ## 2. Numără ce se poate număra
 
 Pune textul primit în dosarul `lucru/`. El rămâne doar pe calculatorul tău; nu ajunge pe GitHub.
@@ -65,6 +68,9 @@ Nu promite vânzări. Nimeni nu le poate ghici, nici tu.
 
 ## 6. Cum se testează cu puține comenzi
 
+O ofertă care ține câteva zile nu se poate testa: pui varianta bună și atât. Testul se face pe ceva care rămâne: poza
+principală, titlul, pagina, promisiunea.
+
 Totul e explicat, cu surse, în [cercetare/masurare.md](cercetare/masurare.md). Pe scurt:
 
 1. **O singură diferență**, ambele variante în aceleași zile, cel puțin două săptămâni întregi. Diferența să fie mare: altă
@@ -87,19 +93,26 @@ Câți oameni trebuie să vadă fiecare variantă, ca să prinzi diferența de 8
 | 5 din 100     | 8.200           | 1.500           | 400                             |
 | 10 din 100    | 3.800           | 700             | 200                             |
 
-Un magazin mic ajunge rar la numerele astea. Atunci repară întâi ce e sigur greșit, testează schimbări mari și repetă același
+**Ce variantă păstrezi și ce scrii în Nous sunt două lucruri.** Pragul de la punctul 2 îți spune cu ce mergi mai departe.
+Cât de tare ai voie să spui „am învățat” hotărăște unealta: `semn` dacă întâmplarea ar da diferența cel mult o dată la 5
+teste, `regula` cel mult o dată la 100 și cel puțin 30 de comenzi la fiecare variantă, sau două teste care se adună. Se poate
+să păstrezi varianta din față și să scrii totuși „nu știm”.
+
+Un magazin mic ajunge rar la numerele din tabel. Atunci repară întâi ce e sigur greșit, testează schimbări mari și repetă același
 test: două teste mici, în aceeași direcție, se adună (`--repeta`).
 
 ## 7. După ce rulează
 
 Când vin cifrele, scrie ce ați învățat, chiar dacă n-a ieșit nimic. Un test câștigat o dată e de obicei `semn`; unealta îți
-spune cât de sus poate urca:
+spune cât de sus poate urca. Întreabă-l întâi pe om dacă cifrele pot fi văzute de oricine: dacă da, adaugi
+`--cifre-publice`; dacă nu, scrii `--rezultat privat`. Cu `--proba` vezi rezultatul fără să se scrie nimic.
 
 ```sh
 npm run invata -- reclame --tema titlu-cu-problema --titlu "Titlul care spune problema aduce mai multe comenzi" \
   --sens ajuta --la comanda --unde postare --stare semn --dovada test-propriu \
   --variante "A = titlul spune problema | B = titlul spune numele produsului" \
-  --rezultat "A 41 din 2100 | B 25 din 2080" --text "Ambele au rulat în aceleași 14 zile. Repetăm la alt produs."
+  --rezultat "A 41 din 2100 | B 25 din 2080" --cifre-publice \
+  --text "Ambele au rulat în aceleași 14 zile. Repetăm la alt produs."
 ```
 
 ## Ce nu faci

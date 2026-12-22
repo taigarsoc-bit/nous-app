@@ -3,6 +3,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { douaProportii, impreuna } from "./cifre.mjs";
+import { comune, radacini } from "./cuvinte.mjs";
+import { simplu } from "./simplu.mjs";
 
 export const root = path.resolve(import.meta.dirname, "..");
 
@@ -16,19 +18,14 @@ export const VALORI = {
 };
 const TREAPTA = { ipoteza: 0, semn: 1, regula: 2 };
 const ZI = 86400000;
+// O învățătură sau o hotărâre; README.md nu e niciuna.
+export const eInvatatura = (fisier) => /^invatat\/[^/]+\/.+\.md$/.test(fisier);
 
 export const lista = (text) =>
   String(text ?? "")
     .split(",")
     .map((item) => item.trim())
     .filter(Boolean);
-export const simplu = (text) =>
-  String(text ?? "")
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/\p{M}/gu, "")
-    .replace(/[^a-z0-9]+/g, " ")
-    .trim();
 export const slug = (text) => simplu(text).replace(/ /g, "-").slice(0, 60).replace(/-$/, "");
 const eZi = (text) =>
   /^\d{4}-\d{2}-\d{2}$/.test(text ?? "") && !Number.isNaN(Date.parse(`${text}T00:00:00Z`));
@@ -126,7 +123,11 @@ export function plafon(nota, toate = []) {
 // puțin 30 de oameni care au făcut lucrul numărat la fiecare variantă; altfel e doar „semn”.
 export const PRAG = { regula: 0.01, semn: 0.2, minim: 30, nuConteaza: 0.15 };
 
+const PRIVAT = "privat";
+
 function plafonTest(nota, toate) {
+  if (nota.rezultat === PRIVAT)
+    return { max: "semn", de: "cifrele testului nu se văd, deci nu le poate verifica nimeni" };
   const variante = rezultat(nota.rezultat);
   if (variante.length !== 2 || variante.some((item) => !item.vazut || item.facut > item.vazut))
     return {
@@ -174,8 +175,9 @@ const leaga = (decizie, a, b) => {
   return !decizie.gresit && intre.includes(a) && intre.includes(b);
 };
 
-// Două învățături se contrazic când spun lucruri diferite despre aceeași temă, în același loc, pentru același scop
-// și fără o condiție care să le despartă.
+// Două învățături se contrazic când spun lucruri diferite despre aceeași temă, în același loc, pentru același scop.
+// Le despart condițiile („cand”). Dacă numai una are condiție și dovada ei e cel puțin la fel de bună, ea e excepția:
+// mai precis bate mai general. Altfel câștigă cea cu starea mai mare, iar la egalitate trebuie hotărât.
 export function contraziceri({ invataturi, decizii, segmente }) {
   const active = invataturi.filter(activa);
   const found = [];
@@ -183,36 +185,56 @@ export function contraziceri({ invataturi, decizii, segmente }) {
     for (const b of active.slice(i + 1)) {
       if (a.tema !== b.tema || a.la !== b.la || a.sens === b.sens) continue;
       if (a.cand && b.cand && simplu(a.cand) !== simplu(b.cand)) continue;
-      const comune = locuri(a, segmente).filter((loc) => locuri(b, segmente).includes(loc));
-      if (!comune.length) continue;
+      const laAmandoua = locuri(a, segmente).filter((loc) => locuri(b, segmente).includes(loc));
+      if (!laAmandoua.length) continue;
       if (lista(a.inlocuieste).includes(b.id) || lista(b.inlocuieste).includes(a.id)) continue;
-      const decizie = decizii.find((item) => leaga(item, a.id, b.id));
-      if (decizie) continue;
-      const diferite = TREAPTA[a.stare] !== TREAPTA[b.stare];
+      if (decizii.some((item) => leaga(item, a.id, b.id))) continue;
+      const [precisa, larga] = a.cand ? [a, b] : [b, a];
+      const exceptie =
+        precisa.cand && !larga.cand && TREAPTA[precisa.stare] >= TREAPTA[larga.stare]
+          ? precisa
+          : null;
       const tare = TREAPTA[a.stare] >= TREAPTA[b.stare] ? a : b;
-      found.push({ a, b, comune, castiga: diferite ? tare : null });
+      const castiga = !exceptie && TREAPTA[a.stare] !== TREAPTA[b.stare] ? tare : null;
+      found.push({ a, b, comune: laAmandoua, exceptie, castiga });
     }
   });
   return found;
 }
 
-// Teme scrise altfel, dar care par același lucru: „pret-cu-livrare” și „livrare-in-pret”.
-const cuvinte = (tema) =>
-  new Set(
-    simplu(tema)
-      .split(" ")
-      .filter((word) => word.length > 3)
-      .map((word) => word.slice(0, 5)),
+// Cât de mult seamănă două texte: câte cuvinte cu rost au în comun, din toate. „pret-cu-livrare” și „transport-in-pret”
+// seamănă de tot.
+const seamana = (a, b) => {
+  const [x, y] = [radacini(a), radacini(b)];
+  const impartite = comune(x, y).length;
+  return impartite / Math.max(1, x.length + y.length - impartite) >= 0.5;
+};
+// Teme scrise altfel, dar care par același lucru.
+export const temeApropiate = (tema, teme) =>
+  tema.includes(":")
+    ? []
+    : teme.filter((other) => other !== tema && !other.includes(":") && seamana(tema, other));
+
+// Două învățături care par despre același lucru, dar au teme diferite: calculatorul nu le poate compara singur.
+export const parLaFel = (a, b) =>
+  a.tema !== b.tema && (temeApropiate(a.tema, [b.tema]).length > 0 || seamana(a.titlu, b.titlu));
+
+// Dintre ele, cele care par să spună pe dos, la același scop și în același loc.
+export function parPeDos({ invataturi, segmente }) {
+  const active = invataturi.filter(activa);
+  return active.flatMap((a, i) =>
+    active
+      .slice(i + 1)
+      .filter(
+        (b) =>
+          a.la === b.la &&
+          a.sens !== b.sens &&
+          !(a.cand && b.cand) &&
+          parLaFel(a, b) &&
+          locuri(a, segmente).some((loc) => locuri(b, segmente).includes(loc)),
+      )
+      .map((b) => [a, b]),
   );
-export function temeApropiate(tema, teme) {
-  const mine = cuvinte(tema);
-  if (!mine.size || tema.includes(":")) return [];
-  return teme.filter((other) => {
-    if (other === tema || other.includes(":")) return false;
-    const his = cuvinte(other);
-    const comune = [...mine].filter((word) => his.has(word)).length;
-    return comune / new Set([...mine, ...his]).size >= 0.5;
-  });
 }
 
 const CAMPURI = [
@@ -276,6 +298,8 @@ export function verifica(
       rau(nota, `data „${nota.data}” trebuie scrisă AAAA-LL-ZZ și nu poate fi din viitor`);
     if (nota.titlu?.length > 160)
       rau(nota, "titlul e prea lung: o singură propoziție, cel mult 160 de semne");
+    if (nota.text.length < 20)
+      rau(nota, "spune în text, în două-trei propoziții, ce s-a făcut, ce a ieșit și ce urmează");
     if (nota.text.length > 3000)
       rau(
         nota,
@@ -296,6 +320,11 @@ export function verifica(
     if (nota.dovada === "studiu" && !nota.statut)
       rau(nota, `la un studiu trebuie „statut”: ${VALORI.statut.join(", ")}`);
     if (nota.dovada === "carte" && !nota.pagina) rau(nota, "la o carte trebuie „pagina”");
+    if (nota.dovada === "test-propriu" && !nota.rezultat)
+      rau(
+        nota,
+        `la un test propriu trebuie „rezultat”: „A 55 din 1180 | B 36 din 1200” sau „${PRIVAT}”, dacă cifrele nu au voie să se vadă`,
+      );
     if (["lege", "platforma"].includes(nota.dovada)) {
       if (!/^https:\/\//.test(nota.sursa ?? ""))
         rau(nota, "la o lege sau o regulă de platformă, sursa e un link https");
@@ -359,17 +388,26 @@ export function verifica(
     }
   }
 
-  for (const { a, b, comune, castiga } of contraziceri(date)) {
-    const ce = `„${a.titlu}” (${a.fisier}) și „${b.titlu}” (${b.fisier})`;
+  const amandoua = (a, b) => `„${a.titlu}” (${a.fisier}) și „${b.titlu}” (${b.fisier})`;
+  for (const { a, b, comune: unde, exceptie, castiga } of contraziceri(date)) {
+    if (exceptie) continue;
     if (castiga)
       atentii.push(
-        `${ce} spun lucruri diferite despre ${a.tema}; câștigă regula: ${castiga.fisier}`,
+        `${amandoua(a, b)} spun lucruri diferite despre ${a.tema}; câștigă regula: ${castiga.fisier}`,
       );
     else
       greseli.push(
-        `SE BAT CAP ÎN CAP, la ${comune.join(", ")}: ${ce}. Scrie condiția care le desparte („cand”), înlocuiește una sau pune o decizie în invatat/decizii/.`,
+        `SE BAT CAP ÎN CAP, la ${unde.join(", ")}: ${amandoua(a, b)}. ${
+          a.cand
+            ? "Au aceeași condiție („cand”), deci nu le desparte nimic:"
+            : "Dacă una e adevărată doar uneori, scrie-i condiția („cand”) și devine excepția. Altfel:"
+        } înlocuiește una sau pune o hotărâre în invatat/decizii/.`,
       );
   }
+  for (const [a, b] of parPeDos(date))
+    atentii.push(
+      `${amandoua(a, b)} par să spună lucruri opuse, dar au teme diferite; dacă e același lucru, dați-le aceeași temă`,
+    );
   return { greseli, atentii: [...new Set(atentii)] };
 }
 

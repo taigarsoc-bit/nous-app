@@ -62,7 +62,7 @@ const R_META = {
     by: "numarat",
     img: true,
     ev: "studiu",
-    src: "Farace și colab., Journal of Marketing, 2026: aceeași reclamă pe Facebook, cu text mic, mediu și mare, a adus 0,15%, 0,33% și 0,26% clicuri (165.617 afișări, o singură reclamă, pe calculator). Legge și Bigelow, Journal of Vision, 2011: sub 1,4 mm litera mică se citește mult mai încet. Pragurile în procente din lățime sunt calculul nostru.",
+    src: "Farace și colab., Journal of Marketing, 2026: aceeași reclamă pe Facebook, cu text mic, mediu și mare, a adus 0,15%, 0,33% și 0,26% clicuri (165.617 afișări, o singură reclamă, pe calculator). În postările obișnuite cu poze nemișcate, aceiași cercetători n-au văzut un efect constant. Legge și Bigelow, Journal of Vision, 2011: sub 1,4 mm litera mică se citește mult mai încet. Pragurile în procente din lățime sunt calculul nostru.",
     fix: "Taie din cuvinte, apoi mărește literele: cele mici la cel puțin 24 de pixeli, mesajul principal la cel puțin 38, pe o imagine lată de 1080.",
     why: "Textul prea mic nu se citește, iar cel uriaș nu ajută mai mult decât cel mediu.",
   },
@@ -377,11 +377,11 @@ const R_META = {
     by: "numarat",
     ev: "regulă de platformă",
     stop: true,
-    src: "Meta, „Privacy Violations and Personal Attributes”: reclama nu are voie să lase să se înțeleagă că știe boala, datoriile, vârsta, religia sau numele celui care o vede. Respins: „Ai diabet?”. Acceptat: „Consiliere pentru depresie”.",
+    src: "Meta, „Privacy Violations and Personal Attributes”: reclama nu are voie să lase să se înțeleagă că știe boala, datoriile, vârsta, religia sau numele celui care o vede. Respins: „Ai diabet?”. Acceptat: „Consiliere pentru depresie”. Pentru corp are altă regulă, „Health and Wellness”: la slăbit și cosmetice respinge vorbele care atacă felul în care arată omul.",
     link: "https://transparency.meta.com/policies/ad-standards/objectionable-content/privacy-violations-personal-attributes/",
     citit: R_READ,
     fix: "Vorbește despre produs, nu despre necazul celui care citește.",
-    why: "„Ai datorii?” sau „Ești gras?” sperie omul și duce la respingerea reclamei.",
+    why: "„Ai datorii?” sau „Te doare spatele?” îi spune omului că știi ceva despre el. Îl sperie și poate duce la respingerea reclamei.",
   },
   r33: {
     name: "Fără butoane false și fără „înainte și după” la corp",
@@ -535,6 +535,15 @@ const R_META = {
     fix: "Scrie prețul și linkul direct în postare. Dacă vrei comentarii, pune o întrebare la care omul chiar are ce răspunde.",
     why: "Strângi reacții de la cine vrea premiul, nu de la cine vrea produsul.",
   },
+  r46: {
+    name: "Nota stă lângă numărul de recenzii",
+    la: R_WORDS,
+    by: "numarat",
+    ev: "studiu",
+    src: "Watson, Pocheptsova Ghosh și Trusov, Journal of Marketing, 2018 (7 studii, citit rezumatul): oamenii cântăresc nota împreună cu numărul de recenzii. Powell și colab., Psychological Science, 2017: iau uneori numărul mare drept calitate, deși nu e.",
+    fix: "Scrie-le împreună: „4,8 din 5, din 212 recenzii”. Dacă sunt puține, spune câte.",
+    why: "O notă singură ascunde câți oameni au votat. Poate fi din trei păreri.",
+  },
 };
 const R_JUDGE = Object.keys(R_META).filter((k) => R_META[k].by === "judecat");
 const R_FOR = (kind) => Object.keys(R_META).filter((k) => R_META[k].la.includes(kind));
@@ -597,11 +606,14 @@ const R_STOCK =
   "ultimele (?:\\d+ )?(?:bucati|produse|perechi|locuri|piese)|ultima (?:bucata|pereche)|stoc(?:ul)? (?:e |este )?(?:limitat|redus|mic)|stoc aproape epuizat|in limita stocului|mai (?:sunt|avem|ai|raman|au ramas)(?: doar| numai)? \\d+|au ramas(?: doar| numai)? \\d+|cateva bucati|editie limitata|serie limitata|putine bucati|se epuizeaza";
 const R_PERSON =
   "(?:gras[a-z]*|supraponderal[a-z]*|obez[a-z]*|burta|celulita|vergeturi|riduri|ridat[a-z]*|acnee|cosuri|chel[a-z]*|cheli[a-z]*|diabet[a-z]*|cancer|depresi[a-z]*|anxietate|anxios[a-z]*|datorii|dator[a-z]*|faliment|sarac[a-z]*|singur[a-z]*|divortat[a-z]*|batran[a-z]*|bolnav[a-z]*|impotent[a-z]*|hemoroizi|insarcinat[a-z]*|somer[a-z]*|alcoolic[a-z]*|dependent[a-z]*|handicap[a-z]*)";
+/* întrebări despre durerile sau bolile celui care citește: „te doare spatele?”, „ai dureri de genunchi?” */
+const R_PAIN =
+  "te (?:mai |tot )?(?:doare|dor|chinuie|ustura)(?! (?:sa|cand|ca|daca|inima cand)\\b) [a-z]+|(?:ai|aveti|suferi de|suferiti de|scapi de|scapa de|te lupti cu)\\s+(?:mereu |des |deseori |frecvent |inca |si tu )?(?:dureri|migrene|insomni[a-z]*|alergi[a-z]*|reflux|varice|astm|hipertensiune|tensiune mare|reumatism|artroza|artrita|hernie|constipatie|balonare|psoriazis|eczem[a-z]*|colesterol|glicemie)";
 const R_ASK = {
   cumpără:
     "vino (?:la|in|pe la)|treci pe la|te asteptam (?:la|in)|comanda(?:ti)?(?: acum| azi| si tu| de pe| pe| la| online| aici)?|cumpara(?:ti)?|adauga in cos|ia(?: |-)?(?:ti|l|o|le)|pune in cos|da comanda",
   "intră pe site":
-    "intra(?:ti)? (?:pe|in|aici)|vezi (?:ofert|produs|pagin|detali|aici|colecti|culoril|marimil|modelel|pretul|preturil|toate|cum )[a-z]*|(?:vezi|alege|gasesti) (?:[a-z]+ ){0,3}pe site|click(?: aici| pe)?|da click|acceseaza|afla mai mult|descopera (?:colectia|oferta|produsul)|link(?:ul)? in bio",
+    "intra(?:ti)? (?:acum )?(?:aici|pe (?!orice|toat|mana|usa|geam|raft|pat|cap)[a-z0-9]+|in (?:magazin|aplicati|site|pagin|shop)[a-z]*)|vezi (?:ofert|produs|pagin|detali|aici|colecti|culoril|marimil|modelel|pretul|preturil|toate|cum )[a-z]*|(?:vezi|alege|gasesti) (?:[a-z]+ ){0,3}pe site|click(?: aici| pe)?|da click|acceseaza|afla mai mult|descopera (?:colectia|oferta|produsul)|link(?:ul)? in bio",
   "scrie sau sună":
     "suna(?:ti)?(?: ne| acum| la)|scrie ne|scrieti ne|trimite (?:mesaj|ne)|lasa (?:ne )?(?:un )?mesaj|programeaza(?:ti)?(?: te| va| o [a-z]+)?|rezerva(?:ti)?|inscrie te|inscrieti va|cere (?:o )?oferta",
   urmărește: "urmareste ne|da follow|follow|aboneaza te|abonati va",
@@ -978,12 +990,14 @@ function checkAd(o, look) {
     "r28",
     !health.length && !kilos,
     health.length || kilos
-      ? `${q([...health, ...(kilos ? ["kilograme într-un termen"] : [])].slice(0, 4))}: la alimente, suplimente și cosmetice așa ceva nu e voie; scrie ce este produsul și ce conține`
+      ? `${q([...health, ...(kilos ? ["kilograme într-un termen"] : [])].slice(0, 4))}: nu e voie la mâncare, suplimente și cosmetice, iar la orice alt produs e interzis dacă nu e adevărat și dovedit; scrie ce este produsul și din ce e făcut`
       : "nicio promisiune de vindecare",
   );
+  /* stelele unui hotel nu sunt o notă de la clienți */
+  const starless = fold.replace(/(?:hotel|pensiun|vila|cabana|cazare)[a-z ]{0,20}\d\s*stele/g, "");
   const revs =
     /(recenzi|clienti multumiti|cumparatori multumiti|\d(?:[.,]\d)?\s*(?:\/|din)\s*5\b|\d\s*(?:de\s+)?stele|★|⭐)/.test(
-      (fold + full).replace(/(?:hotel|pensiun|vila|cabana|cazare)[a-z ]{0,20}\d\s*stele/g, ""),
+      starless,
     );
   if (!revs) na("r29", "nu apar recenzii");
   else {
@@ -1002,10 +1016,26 @@ function checkAd(o, look) {
       ask("r29", "recenzii", "confirmă în formular că recenziile sunt de la clienți adevărați");
     else rule("r29", true, "ai confirmat că sunt adevărate");
   }
+  /* o notă: „4,8 din 5”, „★ 4,8”, „nota 4,9”, „5 stele” */
+  const grade =
+      /(?<![\d.,/])[1-5](?:[.,]\d{1,2})?\s*(?:\/\s*5\b|din 5\b(?! (?:clienti|oameni|cumparatori|medici|femei|barbati|bucati|produse))|(?:de )?stele)|[★⭐]\s*[1-5](?:[.,]\d)?|\bnota (?:medie )?(?:de )?[1-5][.,]\d/.test(
+        starless,
+      ),
+    votes =
+      /\d[\d.]*\s*(?:de\s+)?(?:recenzi|parer|evaluar|review|voturi|note\b|clienti|cumparatori|comenzi)/.test(
+        fold,
+      );
+  if (!grade) na("r46", "nu apare nicio notă");
+  else
+    rule(
+      "r46",
+      votes,
+      votes ? "nota are lângă ea numărul de recenzii" : "scrie și din câte recenzii vine nota",
+    );
   const person = [
     ...fold.matchAll(
       new RegExp(
-        `\\b(?:esti|sunteti|te simti|suferi de|ai|aveti|te lupti cu|scapa de|ti-e rusine cu)\\s+(?:prea |mereu |cumva |si tu |inca )?${R_PERSON}`,
+        `\\b(?:(?:esti|sunteti|te simti|suferi de|ai|aveti|te lupti cu|scapa de|ti-e rusine cu)\\s+(?:prea |mereu |cumva |si tu |inca )?${R_PERSON}|${R_PAIN})`,
         "g",
       ),
     ),
@@ -1014,7 +1044,7 @@ function checkAd(o, look) {
     "r32",
     !person.length,
     person.length
-      ? `${q([...new Set(person)].slice(0, 3))}: vorbește despre produs, nu despre defectul omului`
+      ? `${q([...new Set(person)].slice(0, 3))}: vorbește despre produs, nu despre necazul sau trupul celui care citește`
       : "nu presupui nimic despre cel care vede reclama",
   );
   const react = rFind(
@@ -1023,7 +1053,7 @@ function checkAd(o, look) {
     ),
     trade = rFind(
       flat,
-      "ca sa (?:castigi|primesti|participi|afli|intri)|castig[a-z]*|premiu[a-z]*|premii[a-z]*|concurs[a-z]*|giveaway|tombola|extragem|tragere la sorti|si (?:iti|ti) (?:trimit|trimitem|dam|spunem|scriem)|iti (?:trimit|trimitem) (?:link|pret|detalii)[a-z]*|pentru (?:pret|link|detalii|oferta|reducere)",
+      "ca sa (?:castigi|primesti|participi|afli|intri)|castig[a-z]*|premiu(?!m)[a-z]*|premii[a-z]*|concurs[a-z]*|giveaway|tombola|extragem|tragere la sorti|si (?:iti|ti) (?:trimit|trimitem|dam|spunem|scriem)|iti (?:trimit|trimitem) (?:link|pret|detalii)[a-z]*|pentru (?:pret|link|detalii|oferta|reducere)",
     ),
     word = react.filter((x) => /comentarii|comenteaza cu/.test(x));
   if (!react.length) na("r45", "nu ceri reacții la schimb");

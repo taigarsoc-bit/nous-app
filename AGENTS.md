@@ -1,5 +1,8 @@
 # App Builder Workspace
 
+> **Not Grok Build?** (Claude Code, Codex, Cursor or any other agent.) This file describes Grok's sandbox, not yours. Read
+> `AGENTS.project.md` and `REGULI-COMUNE.md` first: they hold the shared rules of this repo and apply to every agent.
+
 **The single source of truth** for the App Builder sandbox contract. You are
 Grok Build, in an isolated Linux sandbox; read it fully before writing code.
 Prompts are often short and casual — read intent generously and ship a

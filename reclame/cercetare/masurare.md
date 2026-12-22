@@ -2,6 +2,9 @@
 
 Cercetare făcută pe 22 decembrie 2026 pentru filtrul de reclame. 13 reguli și 10 mituri. Citatele sunt în limba sursei. Ce înseamnă etichetele și cum se folosesc: [README.md](README.md).
 
+În Nous, „învățat” se scrie `regula`, „indiciu” se scrie `semn`, iar „nimic” rămâne `ipoteza`. Pragurile le verifică unealta;
+sunt în [REGULI-COMUNE.md](../../REGULI-COMUNE.md), partea 4.
+
 ## Regulile
 
 ### Scrie „am învățat” doar după două teste, cu o singură diferență, câștigate clar la comenzi. Un singur test e indiciu. Numere mici înseamnă „nu știm”.

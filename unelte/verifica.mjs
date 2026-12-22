@@ -11,6 +11,7 @@ import { exista, FARA_PROGRAME, git, nesalvate } from "./git.mjs";
 import { citeste, root, verifica as verificaInvataturile, zileDeLa } from "./invatat.mjs";
 import { legileDeAcum, legileDin, verificaLegile } from "./legi.mjs";
 import { cautaPrivat, cuvintePrivate } from "./privat.mjs";
+import { cate } from "./simplu.mjs";
 
 // Regulile despre care se poate scrie o învățătură: legile din atlas și regulile din laborator.
 export function cunoscute(legi) {
@@ -124,13 +125,34 @@ const teste = async (...files) => {
   return run.ok ? [] : testePicate(run.out);
 };
 
+// Dacă legile sau pagina nici măcar nu se pot citi, nu are rost să se verifice restul.
+async function deCitit() {
+  try {
+    const legi = await legileDeAcum();
+    return { legi, stiute: cunoscute(legi) };
+  } catch (error) {
+    return { stricat: `nu se poate citi: ${error.message}` };
+  }
+}
+
 export async function verificaTot({ scurt = false, fataDe = null } = {}) {
   const base = deComparat(fataDe);
   const date = citeste();
-  const legi = await legileDeAcum();
-  const { greseli, atentii } = verificaInvataturile(date, { cunoscute: cunoscute(legi) });
+  const { legi, stiute, stricat } = await deCitit();
+  if (stricat)
+    return {
+      parti: [["Legile din Nous sau regulile din pagină", [stricat]]],
+      atentii: [],
+      invataturi: date.invataturi.length,
+      legi: 0,
+    };
+  const { greseli, atentii } = verificaInvataturile(date, { cunoscute: stiute });
   const inainte = base ? await legileDin(base) : null;
   const private_ = cuvintePrivate();
+  if (!private_ && !process.env.CI)
+    atentii.push(
+      "lipsește invatat/.privat, deci nu pot căuta numele care nu au voie în repo; întreabă-l pe om care sunt",
+    );
   const ascunse = randuriNoi(base).flatMap(([name, lines]) =>
     cautaPrivat(lines.join("\n"), private_).map((ce) => `${name} are ${ce}`),
   );
@@ -175,7 +197,7 @@ export function spune({ parti, atentii, invataturi, legi }, log = console.log) {
   }
   const bine = parti.every(([, rele]) => !rele.length);
   log(
-    `\n${invataturi} învățături, ${legi} legi. ${bine ? "Totul se leagă." : "Repară ce e mai sus, apoi rulează din nou."}`,
+    `\n${cate(invataturi, "învățătură", "învățături")}, ${cate(legi, "lege", "legi")}. ${bine ? "Totul se leagă." : "Repară ce e mai sus, apoi rulează din nou."}`,
   );
   return bine;
 }

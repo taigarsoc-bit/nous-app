@@ -1,10 +1,15 @@
 import assert from "node:assert/strict";
-import { describe, it } from "node:test";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { after, describe, it } from "node:test";
 import { catiTrebuie, douaProportii, impreuna } from "../cifre.mjs";
-import { alCui } from "../git.mjs";
+import { acelasiOm, alCui } from "../git.mjs";
+import { dinArgumente, invata } from "../invata.mjs";
 import {
   citeste,
   contraziceri,
+  parPeDos,
   parse,
   plafon,
   rezultat,
@@ -13,6 +18,7 @@ import {
 } from "../invatat.mjs";
 import { verificaLegile } from "../legi.mjs";
 import { cautaPrivat } from "../privat.mjs";
+import { cate } from "../simplu.mjs";
 
 const { config, segmente } = citeste();
 const nota = (campuri = {}) => ({
@@ -26,7 +32,7 @@ const nota = (campuri = {}) => ({
   stare: "semn",
   dovada: "practica",
   data: "2026-12-01",
-  text: "De ce.",
+  text: "Ce am făcut și ce a ieșit.",
   ...campuri,
 });
 const greseli = (...note) =>
@@ -57,6 +63,8 @@ describe("cât de sus poate sta o învățătură", () => {
     assert.equal(test("A 36 din 1200 | B 55 din 1180").max, null);
     assert.match(test("A 36 din 1200 | B 55 din 1180").de, /pe dos/);
     assert.equal(test("ceva fără cifre").max, "ipoteza");
+    // Cifrele ținute ascunse nu pot fi verificate de celălalt.
+    assert.equal(test("privat").max, "semn");
     // Cine compară zece lucruri deodată găsește și din întâmplare unul „mare”.
     assert.equal(test("A 90 din 1500 | B 45 din 1500", { comparatii: "500" }).max, "semn");
   });
@@ -97,6 +105,9 @@ describe("verificarea învățăturilor", () => {
     assert.match(greseli(nota({ dovada: "carte", sursa: "O carte" })), /pagina/);
     assert.match(greseli(nota({ stare: "retras" })), /motiv/);
     assert.match(greseli(nota({ text: "x".repeat(3001) })), /bucăți din cărți/);
+    assert.match(greseli(nota({ text: "De ce." })), /două-trei propoziții/);
+    assert.match(greseli(nota({ dovada: "test-propriu", stare: "ipoteza" })), /trebuie „rezultat”/);
+    assert.equal(greseli(nota({ dovada: "test-propriu", rezultat: "privat" })), "");
     assert.match(greseli(nota(), nota()), /același nume/);
   });
   it("o lege citită demult se citește din nou", () => {
@@ -147,10 +158,40 @@ describe("contrazicerile", () => {
     const [unul] = cert({ stare: "regula" }, { sens: "strica" });
     assert.equal(unul.castiga.id, "a");
   });
+  it("mai precis bate mai general, dacă dovada e cel puțin la fel de bună", () => {
+    const ieftin = { sens: "strica", cand: "produs sub 50 de lei" };
+    assert.equal(cert({}, ieftin)[0].exceptie.id, "b");
+    assert.equal(cert(ieftin, {})[0].exceptie.id, "a");
+    assert.equal(cert({}, { ...ieftin, stare: "regula" })[0].exceptie.id, "b");
+    // Un semn cu condiție nu răstoarnă o regulă.
+    const [slaba] = cert({ stare: "regula" }, ieftin);
+    assert.equal(slaba.exceptie, null);
+    assert.equal(slaba.castiga.id, "a");
+    assert.equal(cert({ cand: "produs scump" }, ieftin).length, 0);
+  });
+  it("mesajul spune ce lipsește: o condiție sau o hotărâre", () => {
+    const opuse = (a, b) =>
+      greseli(nota({ id: "a", ...a }), nota({ id: "b", sens: "strica", ...b }));
+    assert.match(opuse(), /scrie-i condiția/);
+    assert.match(opuse({ cand: "iarna" }, { cand: "iarna" }), /Au aceeași condiție/);
+    assert.equal(opuse({}, { cand: "iarna" }), "");
+  });
   it("teme scrise altfel, dar care spun același lucru", () => {
-    assert.deepEqual(temeApropiate("pret-cu-livrare", ["livrare-in-pret", "poza-mare"]), [
-      "livrare-in-pret",
-    ]);
+    assert.deepEqual(
+      temeApropiate("pret-cu-livrare", ["transport-in-pret", "poza-mare", "lege:ancorare"]),
+      ["transport-in-pret"],
+    );
+    const note = (b) => ({
+      segmente,
+      invataturi: [
+        nota({ id: "a", tema: "reducere-in-titlu", titlu: "Reducerea în titlu aduce comenzi" }),
+        nota({ id: "b", tema: "promotie-anuntata-sus", sens: "strica", titlu: "Alt titlu", ...b }),
+      ],
+    });
+    assert.equal(parPeDos(note({ tema: "titlu-cu-promotie" })).length, 1);
+    assert.equal(parPeDos(note({ titlu: "Promoția pusă în titlu strică comenzile" })).length, 1);
+    assert.equal(parPeDos(note()).length, 0);
+    assert.equal(parPeDos(note({ tema: "titlu-cu-promotie", sens: "ajuta" })).length, 0);
   });
 });
 
@@ -197,7 +238,56 @@ describe("legile din atlas", () => {
   });
 });
 
+describe("scrierea unei învățături", () => {
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), "nous-invata-"));
+  after(() => fs.rmSync(base, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(base, "invatat"));
+  fs.writeFileSync(path.join(base, "invatat/segmente.json"), JSON.stringify(config));
+  const test = {
+    dosar: "reclame",
+    tema: "titlu-cu-problema",
+    titlu: "Titlul care spune problema aduce comenzi",
+    sens: "ajuta",
+    la: "comanda",
+    stare: "semn",
+    dovada: "test-propriu",
+    rezultat: "A 41 din 2100 | B 25 din 2080",
+    text: "Au rulat în aceleași 14 zile. Repetăm.",
+  };
+  it("cifrele unui test se scriu doar după ce omul a spus că pot fi publice", () => {
+    const oprit = invata(test, { base });
+    assert.match(oprit.greseli.join(), /--cifre-publice[\s\S]*--rezultat privat și --stare semn/);
+    assert.ok(!oprit.scris);
+    const slab = invata(
+      { ...test, rezultat: "A 5 din 100 | B 4 din 100", stare: "ipoteza" },
+      { base },
+    );
+    assert.match(slab.greseli.join(), /--stare ipoteza/);
+    const ascuns = invata({ ...test, rezultat: "privat" }, { base });
+    assert.ok(ascuns.scris);
+    assert.doesNotMatch(fs.readFileSync(path.join(base, ascuns.fisier), "utf8"), /\d din \d/);
+  });
+  it("spune când o diferență mare vine din prea puține comenzi și arată ce seamănă", () => {
+    const { cifrePublice, ...restul } = dinArgumente(["reclame", "--cifre-publice", "--proba"]);
+    assert.ok(cifrePublice && restul.proba);
+    const r = invata({ ...test, tema: "problema-in-titlu", cifrePublice, proba: true }, { base });
+    assert.deepEqual(r.greseli, []);
+    assert.match(r.atentii.join(), /62% scoasă din numai 66 de rezultate/);
+    assert.equal(r.asemanatoare.length, 1);
+    assert.ok(!r.scris);
+  });
+});
+
 describe("restul", () => {
+  it("numără pe românește", () => {
+    const n = (x) => cate(x, "fișier", "fișiere");
+    assert.deepEqual(
+      [0, 1, 2, 19, 20, 100, 101, 119, 120].map(n),
+      "0 fișiere|1 fișier|2 fișiere|19 fișiere|20 de fișiere|100 de fișiere|101 fișiere|119 fișiere|120 de fișiere".split(
+        "|",
+      ),
+    );
+  });
   it("cifrele se potrivesc cu tabelele cunoscute", () => {
     const test = douaProportii({ facut: 36, vazut: 1200 }, { facut: 55, vazut: 1180 });
     assert.ok(Math.abs(test.p - 0.034621) < 1e-4);
@@ -210,6 +300,8 @@ describe("restul", () => {
     assert.equal(alCui("invatat/general/x.md", config), "comun");
     assert.equal(alCui("unelte/gata.mjs", config), "amandoi");
     assert.equal(alCui("src/lib/nous/data/part1.ts", config), "comun");
+    assert.ok(acelasiOm("clipuri", "filme", config));
+    assert.ok(!acelasiOm("clipuri", "reclame", config));
   });
   it("vede ce e privat, dar nu se sperie de texte obișnuite", () => {
     for (const rau of [
@@ -228,6 +320,8 @@ describe("restul", () => {
       "prețul de 0,79 lei",
       "doi oameni din 07 martie 2026",
       "[ghidul](https://exemplu.ro/document/5398281b-0a1b-4c2d-8e3f-0123456789ab)",
+      "Co-Authored-By: Un agent <noreply@anthropic.com>",
+      "12345+ion@users.noreply.github.com",
     ])
       assert.deepEqual(cautaPrivat(bun), [], bun);
     assert.equal(cautaPrivat("Reclama pentru Casa Verde e gata", ["casa verde"]).length, 1);

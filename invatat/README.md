@@ -22,9 +22,13 @@ npm run invata -- reclame \
   --sens ajuta --la comanda --unde pagina-produs \
   --stare semn --dovada test-propriu \
   --variante "A = livrarea inclusă în preț | B = livrarea scrisă la final" \
-  --rezultat "A 55 din 1180 | B 36 din 1200" \
+  --rezultat "A 55 din 1180 | B 36 din 1200" --cifre-publice \
   --text "Le-am arătat în aceleași zile, câte una la doi vizitatori. Repetăm pe alt produs."
 ```
+
+- `--proba` arată fișierul, dar nu îl scrie.
+- `--cifre-publice` spune că omul e de acord ca cifrele testului să fie văzute de oricine. Dacă nu e, scrii
+  `--rezultat privat`, iar învățătura rămâne cel mult `semn`.
 
 Fișierul arată așa (cifrele de aici sunt inventate, ca exemplu):
 
@@ -45,6 +49,22 @@ data: 2026-12-22
 Le-am arătat în aceleași zile, câte una la doi vizitatori. Repetăm pe alt produs.
 ```
 
+## Ce scrii, după cum ai aflat
+
+| Ai aflat așa                                           | `dovada`            | `stare`, cel mult                                       | Mai trebuie                           |
+| ------------------------------------------------------ | ------------------- | ------------------------------------------------------- | ------------------------------------- |
+| omul crede ceva, dar nu are de unde                    | `practica`          | `ipoteza`                                               |                                       |
+| omul a văzut de câteva ori că merge                    | `practica`          | `semn`                                                  | în text: de câte ori și unde          |
+| ai comparat ce a fost deja publicat                    | `masuratori`        | `semn`                                                  | în text: ce ai comparat               |
+| ați arătat două variante în același timp               | `test-propriu`      | cât lasă cifrele                                        | `variante`, `rezultat`                |
+| dintr-o carte                                          | `carte`             | `semn`                                                  | `sursa`, `pagina`; caută și studiul   |
+| dintr-un studiu pe care l-ai deschis                   | `studiu`            | `regula` dacă ține, `semn` dacă e mic, altfel `ipoteza` | `sursa`, `statut`                     |
+| din pagina de reguli a unei platforme sau dintr-o lege | `platforma`, `lege` | `regula`                                                | linkul în `sursa`, ziua în `citit`    |
+| dintr-un clip sau o reclamă care ți-a plăcut           | `practica`          | `ipoteza`                                               | linkul în `sursa`, ce se vede în text |
+
+O părere rămâne `ipoteza` oricât de sigur ar fi omul. Dacă Nous știe deja că e greșită, nu o scrie: spune-i omului, cu
+dovada.
+
 ## Câmpurile
 
 | Câmp          | Trebuie?                          | Ce scrii                                                                                                                                                                                       |
@@ -54,7 +74,7 @@ Le-am arătat în aceleași zile, câte una la doi vizitatori. Repetăm pe alt p
 | `sens`        | da                                | `ajuta`, `strica` sau `nu-conteaza`                                                                                                                                                            |
 | `la`          | da                                | la ce: `oprire` (din derulat), `tinere` (cât stau), `clic`, `comanda`, `incredere`, `distribuire`, `amintire`, `intelegere`                                                                    |
 | `unde`        | nu                                | locurile, cu virgulă: `clip`, `film`, `reclama-text`, `reclama-imagine`, `reclama-video`, `postare`, `poza-produs`, `pagina-produs`, `pagina-acasa`, `pret-oferta`; gol înseamnă tot segmentul |
-| `cand`        | nu                                | condiția în care e adevărat: „produs sub 50 de lei”                                                                                                                                            |
+| `cand`        | nu                                | condiția în care e adevărat: „produs sub 50 de lei”; o învățătură cu condiție e excepția celei fără, dacă dovada ei e cel puțin la fel de bună                                                 |
 | `stare`       | da                                | `ipoteza`, `semn`, `regula`, `retras`                                                                                                                                                          |
 | `dovada`      | da                                | `test-propriu`, `masuratori` (comparații), `studiu`, `lege`, `platforma`, `carte`, `practica`                                                                                                  |
 | `statut`      | la studii                         | `tine`, `mic`, `contestat`, `mort`                                                                                                                                                             |
@@ -62,12 +82,14 @@ Le-am arătat în aceleași zile, câte una la doi vizitatori. Repetăm pe alt p
 | `pagina`      | la cărți                          | pagina                                                                                                                                                                                         |
 | `citit`       | la legi și platforme              | ziua în care ai deschis linkul                                                                                                                                                                 |
 | `variante`    | la teste                          | ce era A și ce era B; A e lucrul din titlu                                                                                                                                                     |
-| `rezultat`    | la teste                          | `A 55 din 1180 \| B 36 din 1200`: câți au făcut, din câți au văzut                                                                                                                             |
+| `rezultat`    | la teste                          | `A 55 din 1180 \| B 36 din 1200`: câți au făcut, din câți au văzut; sau `privat`, dacă omul nu vrea să se vadă cifrele                                                                         |
 | `comparatii`  | nu                                | câte lucruri ai comparat deodată; cu cât sunt mai multe, cu atât pragul e mai greu                                                                                                             |
 | `repeta`      | nu                                | numele testului pe care îl repeți; două teste mici, în aceeași direcție, se adună                                                                                                              |
 | `inlocuieste` | nu                                | numele învățăturii vechi                                                                                                                                                                       |
 | `motiv`       | la `retras`                       | de ce nu mai e bună                                                                                                                                                                            |
 | `data`        | da                                | ziua, AAAA-LL-ZZ (o pune unealta)                                                                                                                                                              |
+
+Sub câmpuri vine textul: în două-trei propoziții, ce s-a făcut, ce a ieșit și ce urmează.
 
 ## Cum scrii o hotărâre
 

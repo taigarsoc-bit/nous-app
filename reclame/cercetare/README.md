@@ -1,6 +1,6 @@
 # Cercetarea din spatele filtrului de reclame
 
-Filtrul are 44 de reguli scurte. Aici e tot ce s-a citit ca să fie scrise: de unde vin, cât de sigure sunt, ce nu se știe și
+Filtrul are peste 40 de reguli scurte. Aici e tot ce s-a citit ca să fie scrise: de unde vin, cât de sigure sunt, ce nu se știe și
 ce se povestește greșit. Deschide pagina potrivită când cineva întreabă „de ce?” sau când vrei să schimbi o regulă.
 
 | Pagina                                                                  | Despre ce e                                        | Reguli | Mituri |

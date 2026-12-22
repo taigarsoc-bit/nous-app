@@ -2,3 +2,5 @@
 laborator/REGULI.md
 laborator/gata/
 public/laborator/
+# Bucățile paginii: aranjate altfel, s-ar schimba și spațiile de pe ecran.
+laborator/pagina/**/*.html
