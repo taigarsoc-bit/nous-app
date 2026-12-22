@@ -74,8 +74,8 @@ export const adDoc = () => ({
       at,
     },
     psych: psych(
-      law("frictiune", "da", "ceri un singur pas: comanda de pe site"),
-      law("cost-ascuns", "nu", "scrie livrarea de 19 lei lângă preț"),
+      law("frictiune", "da", "ceri un singur pas: comanda de pe site", { p: 4 }),
+      law("cost-ascuns", "nu", "scrie livrarea de 19 lei lângă preț", { p: null }),
       law("pret-taiat", "da", "reducerea fără prețul de dinainte pare umflată", { ok: false }),
       law("sisteme-duale", "na", ""),
     ),
@@ -194,8 +194,8 @@ export const clipDoc = () => ({
     rulesPass: 2,
     rulesTotal: 3,
     psych: psych(
-      law("gol-curiozitate", "da", "întrebarea de la început cere un răspuns"),
-      law("frictiune", "nu", "spune ce poate face omul în toamna asta"),
+      law("gol-curiozitate", "da", "frunza tăiată de pom cere o explicație", { p: 3 }),
+      law("frictiune", "nu", "spune ce poate face omul în toamna asta", { p: null }),
     ),
     evid: { hit: 0, of: 0, n: 0 },
     advice: [

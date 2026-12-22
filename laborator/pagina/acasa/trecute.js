@@ -69,6 +69,9 @@ function hHistory() {
         ? '<div class="empty">Nimic din alte sesiuni încă.</div>'
         : "",
   );
+  /* mai jos stau aceleași materiale, cu analiza întreagă; fără titlul ăsta par puse de două ori */
+  const own = { all: ["clips", "films", "ads"], film: ["films"], ad: ["ads"], treceri: [] };
+  $("#histMore").hidden = !(own[f] || ["clips"]).some((c) => S[c]?.length);
 }
 /* alegerea „din alte sesiuni” apare abia când e ceva acolo */
 function hPassOption() {

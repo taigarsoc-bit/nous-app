@@ -438,15 +438,17 @@
   const homeAnswer = (p, o, ask) => {
     const msg = p.slice(p.lastIndexOf("<mesaj>") + 7, p.lastIndexOf("</mesaj>")).trim();
     if (p.startsWith("Ești la intrarea în Nous")) {
-      const fel = /−40%|Comandă/.test(msg)
-        ? "reclama-text"
-        : /frunza/i.test(msg)
-          ? "clip"
-          : /\?$/.test(msg)
-            ? "intrebare"
-            : o.images
-              ? "poza-produs"
-              : "postare";
+      const fel = /împărțite sub \d+ (?:de )?titluri/.test(p)
+        ? "film"
+        : /−40%|Comandă/.test(msg)
+          ? "reclama-text"
+          : /frunza/i.test(msg)
+            ? "clip"
+            : /\?$/.test(msg)
+              ? "intrebare"
+              : o.images
+                ? "poza-produs"
+                : "postare";
       return {
         fel,
         nume: { clip: "Frunza toamna", intrebare: "Întrebarea" }[fel] || "Rucsac de oraș",

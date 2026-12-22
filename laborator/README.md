@@ -15,19 +15,31 @@ Pagina pornește acasă (`#acasa`), cu o singură căsuță în care omul pune o
 Dacă omul scrie că e în pericol, primește întâi numerele la care răspunde cineva (`src/lib/nous/pericol.ts`, același fișier ca
 în aplicație), înaintea oricărui filtru și fără să întrebe modelul.
 
-1. **Ce e.** Întâi semnele sigure, fără Claude: un fișier video, linkul unui clip, titluri de capitole, un script lung, „ține
-   minte”. Dacă nu ajung, o singură întrebare scurtă către Claude. Pagina scrie ce a înțeles; cu „Nu e asta” omul alege alt
-   fel, iar analiza pornită greșit se scoate.
-2. **Un material** trece prin filtrul care există deja. Formularul „Pas cu pas” e împrumutat: pagina îl completează, pornește
-   filtrul, apoi pune la loc ce scrisese omul în el. Se poate opri și continua.
-3. **Fișa** arată la fel pentru orice: ce oprește publicarea, ce nu e bine (cel mult trei), ce merge (cel mult două), varianta
-   îmbunătățită, cât de sigur e și ce mai poți întreba. O face `hCard()`, din documentul salvat de fiecare filtru; „Vezi tot”
-   deschide rezultatul întreg.
-4. **O întrebare** face două cereri: una alege din lista tuturor legilor și regulilor, cealaltă răspunde cu cele alese, puse
-   întregi. Doar legile date devin linkuri, iar când niciuna nu răspunde, pagina scrie asta. O variantă scrisă în chat e
-   căutată de cifre, nume și promisiuni pe care omul nu le-a scris.
-5. **„Ține minte”** arată întâi ce reține și cât de sigur e. După „da”, stă la „Ce a învățat” până o ia actualizarea zilnică.
+1. **Ce e.** Întâi semnele sigure, fără Claude: un fișier video, linkul unui clip, „Capitolul 1” și „Capitolul 2”, „ține minte”,
+   o politețe. Dacă nu ajung, o singură întrebare scurtă către Claude, care are voie să spună că nu știe. Tot el spune dacă un
+   text lung, cu titluri, e film sau articol: un film costă de vreo douăzeci de ori mai mult decât întrebarea. Pagina scrie ce a
+   înțeles; cu „Nu e asta” omul alege alt fel, iar analiza pornită greșit se scoate.
+2. **Are ce judeca?** Un filtru întreg costă la fel pe un cuvânt ca pe o pagină. De aceea un cuvânt, un link singur, o cerere
+   fără material („verifică reclama asta”) sau un clip în care nu vorbește nimeni nu pornesc nimic: omul află ce lipsește, iar
+   ce a scris i se întoarce în căsuță. Dacă spune „E tot”, filtrul pornește.
+3. **Un material** trece prin filtrul care există deja. Formularul „Pas cu pas” e împrumutat: pagina îl completează, pornește
+   filtrul, apoi pune la loc ce scrisese omul în el. Se poate opri și continua. Un clip care vinde are două fețe: întâi trece
+   prin legea reclamelor, apoi, la o apăsare, prin filtrul de clipuri, care se uită la imagini. Fiecare fișă spune ce a ieșit în
+   cealaltă.
+4. **Fișa** arată la fel pentru orice: ce oprește publicarea, ce trebuie confirmat, ce nu e bine (cel mult trei), ce merge (cel
+   mult două), varianta îmbunătățită, cât de sigur e și ce mai poți întreba. O face `hCard()`, din documentul salvat de fiecare
+   filtru; „Vezi tot” deschide rezultatul întreg. La „Confirmă întâi” stau lucrurile pe care le știe doar omul și care ar opri
+   publicarea dacă nu sunt adevărate: prețul tăiat, termenul, stocul, recenziile. Bifa e cea de la „Vezi tot”, iar până la ea
+   materialul e „de confirmat”, nu „bine”. „Asta merge” nu laudă o propoziție care trebuie schimbată.
+5. **O întrebare** face două cereri: una alege din lista tuturor legilor și regulilor, cealaltă răspunde cu cele alese, puse
+   întregi. Legea din spatele unei idei e un număr mic, care o deschide pe loc; numele și cât ține stau sub răspuns. Când
+   niciuna nu răspunde, pagina scrie asta. O variantă scrisă în chat e căutată de cifre, nume și promisiuni pe care omul nu
+   le-a scris. Întrebările trimise una după alta primesc răspuns pe rând, ca fiecare să știe ce s-a spus înainte.
+6. **„Ține minte”** arată întâi ce reține și cât de sigur e. După „da”, stă la „Ce a învățat” până o ia actualizarea zilnică.
    Din pagină, nimic nu intră mai sus de „semn”.
+
+Fără Claude sau la limita lui, legile se caută după cuvinte (`hLaws()`). Omul spune „coșul plin”, legile spun „livrare” și
+„plată”: perechile stau în `H_SAYS`, din `acasa/text.js`, și se adaugă acolo când o întrebare obișnuită nu-și găsește legea.
 
 Unda de sub căsuță are câte o bară pentru fiecare lege, cu atât mai înaltă cu cât dovada e mai bună. Se aprind cele la care
 s-a sprijinit ultimul răspuns.
@@ -170,6 +182,10 @@ ponderile de început.
   a înțeles pagina și răspunsul; rezultatul unui filtru e doar numele documentului (`doc: "ads/…"`), iar pozele, doar numele
   lor din `assets`. `n` e ora la care a fost pus mesajul și îi ține loc de nume, iar `v`, ora ultimei schimbări: după ele se
   unesc mesajele când aceeași discuție e deschisă și pe telefon, și pe calculator.
+  Semnele unui mesaj, puse doar când sunt adevărate: `scurtat` (aici e doar începutul textului), `alege` (omul alege ce e),
+  `scurt` (e prea puțin) și `tot` (omul a zis că atât e), `vq` (se poate citi cu vidIQ), `vorba` (o politețe), `ajutor` (are
+  numerele la care răspunde un om), `rupt` și `refuzat` (răspuns tăiat sau respins), `local` și `motor` (răspuns din legi, fără
+  model). `si` e celălalt filtru prin care mai poate trece un clip care vinde, iar `pereche`, mesajul din care a pornit al doilea.
 - `treceri/<id>`: ce a trecut prin filtre în altă sesiune Claude a omului. Pagina doar citește de aici, verifică fiecare câmp
   și arată aceeași fișă. Forma: `{ data, fel, nume, de_unde, opreste, nu, merge, varianta, sigur }`. `data` e o dată ISO; `fel`
   e unul dintre felurile paginii (`clip`, `film`, `postare`, `pagina-produs`…) sau un cuvânt; `opreste` și `nu` sunt liste de

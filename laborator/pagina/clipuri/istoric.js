@@ -335,9 +335,10 @@ function sheetTable(s) {
     .join("")}</tbody></table></div>${s.notes ? `<p class="small">${esc(s.notes)}</p>` : ""}`;
 }
 function analysisSummary(c) {
+  /* un document vechi sau stricat nu are voie să oprească toată lista */
   const A = c.analysis;
   return `<h4>Reguli care au picat</h4>${
-    (A.rules || [])
+    hObjs(A.rules)
       .filter((r) => !r.ok)
       .map(
         (r) =>
@@ -345,8 +346,8 @@ function analysisSummary(c) {
       )
       .join("") || '<p class="small">Niciuna.</p>'
   }
- <h4>Sfaturi</h4>${(A.advice || []).map(adviceHtml).join("") || '<p class="small">Fără sfaturi salvate.</p>'}
- ${A.laws?.length ? `<h4>Legile din atlasul Nous</h4>${lawsHtml(A.laws, c.script)}` : ""}
+ <h4>Sfaturi</h4>${hObjs(A.advice).map(adviceHtml).join("") || '<p class="small">Fără sfaturi salvate.</p>'}
+ ${hObjs(A.laws).length ? `<h4>Legile din atlasul Nous</h4>${lawsHtml(hObjs(A.laws), c.script)}` : ""}
  ${A.panel ? `<h4>Panelul simulat (nu oameni reali)</h4><svg class="pc" data-slug="${esc(c.slug)}" style="width:100%;height:200px"></svg>` : ""}`;
 }
 function realForm(c) {

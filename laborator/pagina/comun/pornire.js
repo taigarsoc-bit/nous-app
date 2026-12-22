@@ -88,9 +88,9 @@ async function boot() {
     renderAll();
   });
   sub("films", "films", () => {
+    renderHome();
     renderFilms();
     renderResultBox();
-    renderHome();
   });
   /* o bază mai veche poate să nu aibă încă locul pentru reclame: atunci spun asta doar la ele, nu peste tot */
   db.collection("ads").onSnapshot(
@@ -98,9 +98,9 @@ async function boot() {
       S.ads = s.docs.map((d) => ({ id: d.id, ...d.data() }));
       S.adsErr = null;
       S.loaded.ads = true;
+      renderHome();
       renderAds();
       renderResultBox();
-      renderHome();
     },
     (e) => {
       S.adsErr = e?.message || e?.code || "baza nu răspunde";

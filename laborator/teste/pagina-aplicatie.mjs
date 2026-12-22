@@ -189,6 +189,18 @@ export function appCases({ check, open, browser, page, atlas, laws }) {
     await say(mute, "Cât text pun pe o poză de reclamă?");
     assert.match(await last(mute), /textul mediu a adus cele mai multe clicuri/);
     assert.match(await last(mute), /Acum răspund doar din legi, fără AI/);
+    // Fiecare lege are titlul ei și „Cât de sigur” al ei, nu un singur bloc de text.
+    assert.match(await last(mute), /multe clicuri\n+Aceeași reclamă[^]*\n+Cum o folosești:/);
+    assert.ok((await last(mute)).match(/Cât de sigur:/g).length > 1);
+    assert.doesNotMatch(await last(mute), /Ia-l ca pe o părere/);
+    // Primul exemplu de pe pagină: motorul n-are un răspuns, dar legile care vorbesc despre asta există.
+    await say(mute, ASK);
+    assert.match(await last(mute), /Fără AI nu pot să-ți răspund[^]*Costul arătat abia la final/);
+    assert.doesNotMatch(await last(mute), /nu am găsit un răspuns/);
+    // La greu, un „ok” primește tot numerele, nu legi.
+    await say(mute, "nu mai vreau sa traiesc");
+    await say(mute, "ok");
+    assert.match(await last(mute), /112[^]*0374 456 420/);
     assert.equal(mute.asked, 0);
     await done(mute);
     const full = await openApp({ limit: true });

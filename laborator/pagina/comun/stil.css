@@ -17,6 +17,7 @@
   --warn: light-dark(#8a5a00, #f0c060);
   --warnbg: light-dark(#fbf0d9, #352a12);
   --blue: light-dark(#1b5fb8, #7fb0f5);
+  accent-color: var(--accb);
 }
 :root[data-theme="light"] {
   color-scheme: light;

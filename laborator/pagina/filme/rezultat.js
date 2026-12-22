@@ -663,7 +663,7 @@ function wasNote(doc, id) {
     E = id === "rewrite" ? editsOf(doc) : [],
     o = E.filter((e) => e.o).length;
   const what =
-    id === "rules" && (A.rules || []).some((r) => isObj(r) && r.was)
+    id === "rules" && hObjs(A.rules).some((r) => r.was)
       ? "O parte din reguli au răspunsul din analiza dinainte"
       : o && o < E.length
         ? "O parte din schimbări sunt din analiza dinainte"

@@ -26,10 +26,10 @@ atlasFrom("nous_atlas.json")
   .then((a) => {
     ATLAS = a;
     ATLAS.forEach((e) => atlasById.set(e.id, e));
+    renderHome();
     renderAtlas();
     renderLaw();
     if (!S.running) renderResultBox();
-    renderHome();
   })
   .catch(() => {
     $("#atlasOut").innerHTML =
