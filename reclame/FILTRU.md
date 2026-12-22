@@ -56,20 +56,24 @@ Pe scurt, în ordinea asta, fără jargon:
    studiu care ține, practică).
 3. **Varianta nouă**: titlul, textul, ce ceri și ce schimbi la imagine, plus două variante cu alt unghi. Nu aduce cifre,
    recenzii, premii, grabă sau stoc care nu erau. Unde lipsește un fapt, scrii `[de completat: …]`.
-4. **Cum o testează**: o singură schimbare, ambele variante în aceleași zile, hotărăște dinainte ce numără și când se oprește.
+4. **Cum o testează**, după partea 6.
 
 Nu promite vânzări. Nimeni nu le poate ghici, nici tu.
 
-## 6. După ce rulează
+## 6. Cum se testează cu puține comenzi
 
-Când vin cifrele, scrie ce ați învățat, chiar dacă n-a ieșit nimic:
+Totul e explicat, cu surse, în [cercetare/masurare.md](cercetare/masurare.md). Pe scurt:
 
-```sh
-npm run invata -- reclame --tema titlu-cu-problema --titlu "Titlul care spune problema aduce mai multe comenzi" \
-  --sens ajuta --la comanda --unde postare --stare semn --dovada test-propriu \
-  --variante "A = titlul spune problema | B = titlul spune numele produsului" \
-  --rezultat "A 41 din 2100 | B 25 din 2080" --text "Ambele au rulat în aceleași 7 zile. Repetăm la alt produs."
-```
+1. **O singură diferență**, ambele variante în aceleași zile, cel puțin două săptămâni întregi. Diferența să fie mare: altă
+   ofertă, altă promisiune, altă poză. Nu culoarea butonului.
+2. **Scrii dinainte la câte comenzi în total te oprești.** Câștigă varianta care ajunge în față cu destule comenzi: la 50 în
+   total, 16; la 100, 23; la 200, 32. Dacă nu ajunge, scrii „nu știm”. Așa te poți uita zilnic fără să te păcălești.
+3. **Numeri comenzi.** Adăugările în coș și vizitele pe pagina produsului sunt indicii. Aprecierile și vizualizările, nimic.
+4. **Zero comenzi** înseamnă „nu merge” abia după de trei ori clicurile din care aștepți una: dacă vinzi la 2 din 100, după
+   150 de clicuri.
+5. **Primul câștig iese aproape mereu prea mare.** Până repeți testul, pui în planul de bani cel mult jumătate din el.
+6. La testul făcut de platformă, concluzia e „a mers mai bine acolo”, nu „oamenii preferă asta”: fiecare variantă a fost
+   arătată altor oameni.
 
 Câți oameni trebuie să vadă fiecare variantă, ca să prinzi diferența de 8 ori din 10:
 
@@ -80,8 +84,20 @@ Câți oameni trebuie să vadă fiecare variantă, ca să prinzi diferența de 8
 | 5 din 100     | 8.200           | 1.500           | 400                             |
 | 10 din 100    | 3.800           | 700             | 200                             |
 
-Un magazin mic ajunge rar la numerele astea. Atunci repară întâi ce e sigur greșit, testează schimbări mari, nu mărunțișuri,
-și repetă același test: două teste mici, în aceeași direcție, se adună (`--repeta`).
+Un magazin mic ajunge rar la numerele astea. Atunci repară întâi ce e sigur greșit, testează schimbări mari și repetă același
+test: două teste mici, în aceeași direcție, se adună (`--repeta`).
+
+## 7. După ce rulează
+
+Când vin cifrele, scrie ce ați învățat, chiar dacă n-a ieșit nimic. Un test câștigat o dată e de obicei `semn`; unealta îți
+spune cât de sus poate urca:
+
+```sh
+npm run invata -- reclame --tema titlu-cu-problema --titlu "Titlul care spune problema aduce mai multe comenzi" \
+  --sens ajuta --la comanda --unde postare --stare semn --dovada test-propriu \
+  --variante "A = titlul spune problema | B = titlul spune numele produsului" \
+  --rezultat "A 41 din 2100 | B 25 din 2080" --text "Ambele au rulat în aceleași 14 zile. Repetăm la alt produs."
+```
 
 ## Ce nu faci
 

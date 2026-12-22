@@ -187,7 +187,7 @@ export async function outputs() {
   };
 }
 
-async function build(check) {
+export async function refa(check = false) {
   let stale = 0;
   for (const [name, text] of Object.entries(await outputs())) {
     const file = at(name);
@@ -207,7 +207,7 @@ async function build(check) {
 async function main() {
   const bland = process.argv.includes("--bland");
   try {
-    await build(process.argv.includes("--check"));
+    await refa(process.argv.includes("--check"));
   } catch (error) {
     if (!bland) throw error;
     console.warn(

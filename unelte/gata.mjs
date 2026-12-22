@@ -189,6 +189,8 @@ export async function gata({
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const args = process.argv.slice(2);
   const { spune: arata, verificaTot } = await import("./verifica.mjs");
+  // Lista de reguli și pagina se fac singure din bucăți; altfel verificarea ar pica pentru ceva ce nu e treaba omului.
+  if (!args.includes("--proba")) await (await import("../laborator/construieste.mjs")).refa();
   const cum = await gata({
     mesaj: args.filter((arg) => !arg.startsWith("--")).join(" "),
     proba: args.includes("--proba"),

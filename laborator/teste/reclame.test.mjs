@@ -135,6 +135,57 @@ describe("prețul și oferta", () => {
   });
 });
 
+describe("nu strigă degeaba", () => {
+  /* texte cinstite care au fost oprite pe nedrept de o variantă mai veche a regulilor */
+  const curate = {
+    "livrare spusă altfel":
+      "Pâine cu maia, 800 de grame, 18 lei. Livrăm în oraș cu 10 lei. Comandă până la ora 18.",
+    "curs, fără livrare":
+      "Curs de înot, 10 ședințe, 650 de lei. Începem pe 12 ianuarie. Scrie-ne pentru un loc.",
+    "reducerea oboselii":
+      "Magneziul contribuie la reducerea oboselii. 60 de capsule, 49 de lei, livrare 15 lei. Vezi ingredientele pe site.",
+    zgomot: "Căști cu reducere de zgomot, 299 lei, livrare inclusă. Comandă de pe site.",
+    "ulei pentru lemn":
+      "Ulei de in: tratează masa o dată pe an și apa nu mai intră. 45 lei, livrare 19 lei. Comandă de pe site.",
+    "termen de valabilitate":
+      "Iaurt de casă, expiră la 10 zile de la preparare. 12 lei. Vino la magazin.",
+    "stele de hotel": "Hotel de 3 stele la munte, 320 lei pe noapte. Rezervă pe site.",
+    "plată lunară la un serviciu":
+      "Îți facem contabilitatea. 250 de lei pe lună, oprești când vrei. Programează o discuție.",
+    "nu rata nu e o rată":
+      "Nu rata filmul de diseară, la ora 20. Intrarea 25 lei. Rezervă pe site.",
+    "culoarea verde": "Canapea verde, durabilă, 1.899 lei, livrare inclusă. Vezi culorile pe site.",
+  };
+  for (const [nume, value] of Object.entries(curate))
+    it(nume, () => {
+      const stop = Object.values(text(value)).filter((rule) => !rule.ok && !rule.asks);
+      assert.deepEqual(
+        stop.map((rule) => `${rule.id}: ${rule.detail}`),
+        [],
+      );
+    });
+  it("ce nu poate ști se întreabă, nu se socotește greșit", () => {
+    const redus = text("Cizme la 199 lei în loc de 249 lei, livrare 20 lei. Comandă de pe site.");
+    assert.equal(redus.r20.asks, "pret");
+    assert.match(redus.r20.detail, /249 lei/);
+    assert.match(redus.r21.detail, /economie de 50 lei/);
+    const grabit = text("Doar până pe 28 decembrie. Mai sunt 7 bucăți. Comandă de pe site.");
+    assert.equal(grabit.r23.asks, "stoc");
+    assert.equal(text("Oferta expiră pe 28 decembrie, ora 23.").r22.asks, "termen");
+    for (const rule of Object.values(redus)) assert.ok(!rule.asks || !rule.stop);
+  });
+});
+
+describe("momeala de reacții", () => {
+  it("premiul sau prețul pentru o reacție oprește; o întrebare adevărată trece", () => {
+    fails("r45", "Dă like, distribuie și etichetează 3 prieteni ca să câștigi un rucsac!");
+    assert.ok(text("Distribuie și câștigi un rucsac.").r45.stop);
+    fails("r45", "Scrie INFO în comentarii.");
+    assert.ok(!text("Scrie INFO în comentarii.").r45.stop);
+    skips("r45", "Ce culoare v-ar folosi mai mult?");
+  });
+});
+
 describe("vorbele", () => {
   it("laudele goale se numără, faptele nu", () => {
     fails("r12", "Un rucsac premium, incredibil, de vis și absolut superb.");
@@ -276,11 +327,15 @@ Exemplu Magazin S.R.L., CUI RO12345678, Strada Lalelelor nr. 4. Telefon 0212 345
   it("fără livrare, retur, fapte și firmă, pică și spune ce lipsește", () => {
     const rules = run({
       kind: "pagina-produs",
-      text: "Rucsac premium de cea mai bună calitate. 149 lei.",
+      text: "Rucsac premium de cea mai bună calitate. 149 lei.\nTermeni și condiții",
     });
     for (const id of ["r18", "r19", "r35", "r36"]) assert.ok(!rules[id].ok, id);
     assert.match(rules.r36.detail, /livrarea, returul/);
     assert.match(rules.r35.detail, /telefonul, emailul/);
+    /* fără subsol nu se poate spune că lipsesc: se cere textul, nu se oprește publicarea */
+    const fara = run({ kind: "pagina-produs", text: "Rucsac de oraș. 149 lei." }).r35;
+    assert.equal(fara.asks, "subsol");
+    assert.ok(!fara.stop);
   });
 });
 
@@ -289,10 +344,12 @@ describe("ce cere legea pe o pagină", () => {
     "Retrageți-vă din contract aici. Garanția legală e de 2 ani. SAL. Protecția consumatorilor: anpc.ro. Producător: Atelier Exemplu, Strada Morii 3, atelier@example.com.";
   it("vede ce lipsește, ce e vechi și spune că pictogramele nu se citesc din text", () => {
     passes("r43", subsol, { kind: "pagina-produs" });
-    const gol = text("Rucsac de oraș.", { kind: "pagina-produs" }).r43;
+    const gol = text("Rucsac de oraș. Termeni și condiții.", { kind: "pagina-produs" }).r43;
     assert.match(gol.detail, /anpc\.ro.*pictograma SAL.*producătorul.*verifică pe pagină/);
     assert.ok(!gol.stop, "textul lipit poate fi incomplet, deci nu oprește publicarea");
-    assert.doesNotMatch(text("Bun venit.", { kind: "pagina-acasa" }).r43.detail, /producător/);
+    assert.equal(text("Rucsac de oraș.", { kind: "pagina-produs" }).r43.asks, "subsol");
+    const acasa = text("Bun venit. Termeni și condiții.", { kind: "pagina-acasa" }).r43;
+    assert.doesNotMatch(acasa.detail, /producător/);
     const vechi = text(`${subsol} https://ec.europa.eu/consumers/odr`, { kind: "pagina-acasa" });
     assert.match(vechi.r43.detail, /scoate linkul/);
   });

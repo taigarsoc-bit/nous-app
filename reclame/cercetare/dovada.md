@@ -249,6 +249,7 @@ Pozele cu pașii din mijloc au părut mai credibile și au convins mai bine dec�
 
 - **Cum verifici** (se judecă, cu citat): Compară cadrele: același subiect, unghi, distanță, lumină și fundal, fără filtru sau aranjare în plus la „după”. Caută textul cu timpul trecut și ce altceva s-a folosit. Trece: toate acestea, plus o poză intermediară dacă schimbarea durează zile sau săptămâni. Pică: „după” e mai luminos, mai aproape sau retușat; lipsește timpul; poza e luată din altă parte ori generată. În reclamele de pe Facebook și Instagram pică orice alăturare înainte–după la slăbit și la riduri. Omul păstrează originalele datate și acordul persoanei.
 - **Limite:** Dovada vine dintr-un singur articol, cu 7 studii; nu am găsit o repetare independentă. Nu se aplică la efecte care apar pe loc, unde pozele intermediare pot strica.
+- **De știut:** La 22 decembrie 2026 pagina Meta arăta două texte care nu spun același lucru: cel de azi, fără interdicția pentru comparații alăturate, și cel din 22 iulie 2026, care o are la slăbit și la riduri. Nu e limpede care se aplică. Până se lămurește, socotește comparația alăturată la corp ca nepermisă și citește pagina în ziua în care publici.
 - **Nu așa:** Nu arăta cel mai bun caz ca și cum ar fi obișnuit și nu face „înainte” mai urât decât a fost. Nu folosi rușinea față de propriul corp ca să vinzi.
 - **Legi din Nous:** `concret`
 - **Surse:**

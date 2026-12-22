@@ -495,13 +495,13 @@ legislatie.just.ro sau întreabă un avocat.
 - **De unde:** Meta, „Privacy Violations and Personal Attributes”: reclama nu are voie să lase să se înțeleagă că știe boala, datoriile, vârsta, religia sau numele celui care o vede. Respins: „Ai diabet?”. Acceptat: „Consiliere pentru depresie”. ([pagina citită la 2026-12-22](https://transparency.meta.com/policies/ad-standards/objectionable-content/privacy-violations-personal-attributes/))
 - **Oprește publicarea** dacă pică.
 
-### r33. Fără butoane false, „înainte și după” sau momeală de reacții
+### r33. Fără butoane false și fără „înainte și după” la corp
 
 - **Dovada:** regulă de platformă
 - **De ce contează:** Platforma respinge reclama sau o arată mai puțin.
-- **De unde:** TikTok și Google resping butoanele care nu merg și comparațiile „înainte și după” la corp. Meta și-a schimbat regula despre „înainte și după” în iulie 2026, iar pagina ei nu e limpede: citește-o în ziua în care publici. Facebook arată mai rar postările care cer like sau un cuvânt în comentarii și interzice concursurile cu distribuire obligatorie. ([pagina citită la 2026-12-22](https://ads.tiktok.com/resources/help/article/tiktok-ads-policy-misleading-and-false-content?lang=en))
+- **De unde:** TikTok și Google resping butoanele care nu merg și comparațiile „înainte și după” la corp. Meta și-a schimbat regula despre „înainte și după” în iulie 2026, iar pagina ei nu e limpede: citește-o în ziua în care publici. ([pagina citită la 2026-12-22](https://ads.tiktok.com/resources/help/article/tiktok-ads-policy-misleading-and-false-content?lang=en))
 - **Oprește publicarea** dacă pică.
-- **Întrebarea pusă lui Claude:** Apare vreun buton, semn de redare, fereastră sau notificare desenată care nu face nimic; o comparație „înainte și după” pentru corp, piele sau slăbit; ori o cerere de like, distribuire, etichetare sau „scrie DA/INFO în comentarii”? DA dacă nu apare niciuna.
+- **Întrebarea pusă lui Claude:** Apare vreun buton, semn de redare, fereastră sau notificare desenată care nu face nimic, ori o comparație „înainte și după” pentru corp, piele sau slăbit? DA dacă nu apare niciuna.
 
 ### r34. Eticheta de reclamă și de AI
 
@@ -576,3 +576,10 @@ legislatie.just.ro sau întreabă un avocat.
 - **De ce contează:** Mulți se uită fără sunet. Dacă folosul e doar rostit, ei nu-l află.
 - **De unde:** Brasel și Gips, Journal of the Academy of Marketing Science, 2014 (patru studii): textul pe ecran, în aceeași limbă, ajută la ținut minte marca. S-a măsurat memoria, nu vânzarea. Nu renunța la sunet: TikTok îl cere la reclame.
 - **Întrebarea pusă lui Claude:** Scenariul spune ce text apare pe ecran, iar din textul acela se înțeleg produsul, folosul și ce să facă omul? DA doar dacă toate trei apar și scrise. NU dacă totul e doar rostit.
+
+### r45. Fără like sau comentariu la schimb
+
+- **Dovada:** regulă de platformă
+- **De ce contează:** Strângi reacții de la cine vrea premiul, nu de la cine vrea produsul.
+- **De unde:** Facebook, „engagement bait”: postările care cer like, distribuire, etichetare sau un cuvânt anume în comentarii sunt arătate mai rar. Regulile pentru pagini și grupuri interzic concursurile în care trebuie să distribui sau să etichetezi pe alții. Meta spune că la reclame nu ajută. ([pagina citită la 2026-12-22](https://www.facebook.com/business/help/259911614709806))
+- **Oprește publicarea** dacă pică.

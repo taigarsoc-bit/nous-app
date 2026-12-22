@@ -13,6 +13,7 @@ ce se povestește greșit. Deschide pagina potrivită când cineva întreabă �
 | [Reclama video](video.md)                                               | primele secunde, ritmul, cererea, repetiția        | 14     | 10     |
 | [Regulile Facebook, Instagram, TikTok, Google și YouTube](platforme.md) | ce nu e voie și cum trebuie pregătit fișierul      | 14     | 10     |
 | [Ce cere legea în România](lege.md)                                     | reduceri, recenzii, „eco”, AI, retur, date         | 14     | 10     |
+| [Cum afli ce merge la tine](masurare.md)                                | teste cinstite, cifre mici, capcane                | 13     | 10     |
 
 ## Cum se citesc etichetele
 

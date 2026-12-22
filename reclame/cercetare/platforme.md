@@ -86,6 +86,7 @@ TikTok și Google resping aceste comparații. Meta le permite din nou din iulie 
 
 - **Cum verifici** (se judecă, cu citat): Imagine și clip: apar două stări ale aceluiași corp, alăturate sau una după alta? Se vede grăsime strânsă între degete ori o parte a corpului mărită și modificată? Text: citează orice cuvânt sau întrebare care atacă aspectul, o parte a corpului ori igiena și orice promisiune că omul va fi mai iubit, mai fericit sau mai reușit dacă arată altfel. PICĂ pe TikTok și Google dacă există înainte/după la corp. PICĂ pe Meta și TikTok dacă textul jignește aspectul. PICĂ pe Meta dacă apare grăsimea strânsă între degete. TRECE dacă arată produsul, textura și folosirea, fără comparație. Pe Meta, înainte/după poate trece dacă pozele sunt reale, scrie în cât timp s-a ajuns acolo și reclama merge numai către 18+ la slăbire și proceduri.
 - **Limite:** Regula Google vorbește despre schimbări mari ale corpului; înainte/după la curățenie, mobilă sau reparații nu e în textul ei. La TikTok textul e mai larg și cuprinde orice comparație de efect care lasă o impresie falsă. Meta poate schimba din nou regula, deci verifică jurnalul paginii.
+- **De știut:** La 22 decembrie 2026 pagina Meta arăta două texte care nu spun același lucru: cel de azi, fără interdicția pentru comparații alăturate, și cel din 22 iulie 2026, care o are la slăbit și la riduri. Nu e limpede care se aplică. Până se lămurește, socotește comparația alăturată la corp ca nepermisă și citește pagina în ziua în care publici.
 - **Nu așa:** Nu schimba lumina, unghiul, filtrul sau persoana ca să pară că produsul a făcut diferența. Nu crea rușine ca să vinzi apoi leacul.
 - **Legi din Nous:** `dismorfie-filtru`, `comparatie-sociala`
 - **Surse:**
@@ -262,7 +263,7 @@ Google și TikTok nu permit astfel de texte în reclame. Meta spune că oamenii 
 
 **Se spune:** Facebook interzice pozele „înainte și după”.
 
-**De fapt:** Nu mai e așa. La 22 iulie 2026 Meta a șters interdicția pentru comparații alăturate la slăbire și riduri, iar pentru cosmetice în general le permite către 18+. TikTok și Google le resping în continuare la corp.
+**De fapt:** Nu e limpede. La 22 decembrie 2026 pagina Meta arăta două texte care nu spun același lucru: cel de azi, fără interdicția pentru comparații alăturate, și cel din 22 iulie 2026, care o are la slăbit și la riduri. Nu e limpede care se aplică. Până se lămurește, socotește comparația alăturată la corp ca nepermisă și citește pagina în ziua în care publici. TikTok și Google resping clar comparațiile de acest fel la corp.
 
 - [Meta, Standarde de publicitate: Health and Wellness. Ultima schimbare în jurnalul paginii: 22 iulie 2026](https://transparency.meta.com/policies/ad-standards/restricted-goods-services/health-wellness/). „General cosmetic products, procedures, surgeries depicting before and after transformation.”
 - [Google Ads, Clickbait ads; fără dată pe pagină, citită la 22 decembrie 2026](https://support.google.com/adspolicy/answer/15936667?hl=en). „Ads that use “before and after” images to promote significant alterations to the human body”

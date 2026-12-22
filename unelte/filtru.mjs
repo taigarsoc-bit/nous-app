@@ -63,6 +63,7 @@ export function argumente(args) {
 export function filtreaza(fel, text, o = {}, imagine = null) {
   let res;
   let intrebari;
+  let afirmatii = [];
   if (fel === "clip") {
     const check = page.checkScript(text, { keyword: o.cuvant });
     res = check.res;
@@ -78,7 +79,7 @@ export function filtreaza(fel, text, o = {}, imagine = null) {
       .filter(Boolean);
     const straine = confirmat.filter((item) => !(item in page.R_CONFIRM));
     if (straine.length) throw new Error(`nu cunosc la „--adevarat”: ${straine.join(", ")}`);
-    res = page.checkAd(
+    const check = page.checkAd(
       {
         kind: fel,
         what: o.vand,
@@ -95,7 +96,9 @@ export function filtreaza(fel, text, o = {}, imagine = null) {
         confirm: Object.fromEntries(confirmat.map((item) => [item, true])),
       },
       imagine,
-    ).res;
+    );
+    res = check.res;
+    afirmatii = check.claims;
     const care = page.R_FOR(fel).filter((id) => page.R_JUDGE.includes(id));
     intrebari = care.map((id) => [id, page.R_META[id], page.R_META[id].q]);
     // Ce se măsoară pe imagine și nu a fost citit încă.
@@ -125,8 +128,11 @@ export function filtreaza(fel, text, o = {}, imagine = null) {
     trecute: conteaza.filter((rule) => rule.ok),
     deIntrebat: deIntrebat.map((rule) => ({
       ...rule,
-      detail: `întreabă omul dacă e adevărat: „${page.R_CONFIRM[rule.asks]}”. Dacă da, adaugă --adevarat ${rule.asks}`,
+      detail: page.R_CONFIRM[rule.asks]
+        ? `întreabă omul dacă e adevărat: „${page.R_CONFIRM[rule.asks]}”. Dacă da, adaugă --adevarat ${rule.asks}`
+        : rule.detail,
     })),
+    afirmatii,
     intrebari: intrebari.map(([id, meta, q]) => ({
       id,
       nume: meta.name,
@@ -156,6 +162,8 @@ export function arata(r, log = console.log) {
     log("\nDE ÎNTREBAT OMUL:");
     r.deIntrebat.forEach((rule) => log(rand(rule)));
   }
+  if (r.afirmatii.length)
+    log(`\nVORBE CARE CER DOVADĂ: ${r.afirmatii.map((item) => `„${item}”`).join(", ")}`);
   log(
     "\nDE JUDECAT DE TINE, AGENTULE. Răspunde la fiecare cu DA, NU sau NU SE APLICĂ și cu un citat:",
   );
