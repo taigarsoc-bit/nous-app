@@ -566,7 +566,7 @@ export const part7: Entry[] = [
     substrate:
       "Cronometrare de mers pe hol. Variabila ascunsă era cunoașterea ipotezei de către cel cu cronometrul.",
     evidence:
-      "Doyen și colegii, PLOS One, 2012. Experimentul 1: 120 de studenți, cronometru cu infraroșu. Primul grup a parcurs holul în 6,27 secunde, al doilea în 6,39. Fără așteptarea experimentatorului, diferența nu a apărut. Experimentul 2: 50 de oameni. Efectul a apărut doar când experimentatorul se aștepta la el, și s-a inversat când se aștepta la contrariu.",
+      "Doyen și colegii, PLOS One, 2012. Experimentul 1: 120 de studenți, cronometru cu infraroșu. Primul grup a parcurs holul în 6,27 secunde, al doilea în 6,39. Fără așteptarea experimentatorului, diferența nu a apărut. Experimentul 2: 50 de oameni. Efectul a apărut doar când experimentatorul se aștepta la el, și s-a inversat când se aștepta la contrariu. La fel a pățit alt studiu celebru, din 1998: cine se gândise la profesori răspundea mai bine, cu 13%, la întrebări de cultură generală decât cine se gândise la huligani. În 23 de laboratoare, cu 4.493 de oameni, diferența a fost 0,14% (O’Donnell și colegii, Perspectives on Psychological Science, 2018; am citit rezumatul). Iar din 70 de refaceri apropiate ale unor studii de felul ăsta, cele 52 făcute fără autorii vechi au dat, în medie, zero (Mac Giolla și colegii, Meta-Psychology, 2024; am citit rezumatul).",
     signature:
       "„Creierul face X doar dacă citește cuvântul Y”, dintr-un studiu cu N mic și fără orbire.",
     recognize: "Cere dacă cel care măsoară știa rezultatul dorit.",
@@ -576,7 +576,7 @@ export const part7: Entry[] = [
     limits:
       "Primingul perceptual, de milisecunde, pe cuvinte și fețe, este alt capitol și este real. Nu îl arunca odată cu holul.",
     tags: ["priming", "bargh", "doyen", "orbire", "mers"],
-    related: ["protocol-ego", "protocol-mituri", "sisteme-duale"],
+    related: ["protocol-ego", "protocol-mituri", "sisteme-duale", "presuasiune"],
     protocols: [
       {
         cite: "Bargh, Chen & Burrows, 1996",
@@ -590,6 +590,13 @@ export const part7: Entry[] = [
         n: "120 în experimentul orb; 50 când așteptarea a fost manipulată",
         result:
           "Orb, timpii au fost 6,27 și 6,39 secunde. Cu așteptarea că vor merge mai încet, diferența a apărut. Cu așteptarea contrară, s-a inversat.",
+        status: "ține",
+      },
+      {
+        cite: "O’Donnell et al., Perspectives on Psychological Science, 2018",
+        n: "4.493 de oameni, 23 de laboratoare",
+        result:
+          "Profesor față de huligan: 0,14% diferență la întrebări de cultură generală, adică nimic. În 1998 fusese 13%.",
         status: "ține",
       },
     ],

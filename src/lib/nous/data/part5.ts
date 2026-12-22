@@ -107,7 +107,7 @@ export const part5: Entry[] = [
     substrate:
       "Nu e o scanare a creierului. Un studiu a întrebat oamenii ce vor, ce pot și ce fac. Altul a numărat vizitele și cumpărăturile de pe site, înainte și după reclame TV.",
     evidence:
-      "Modelul e un cadru pentru cei care proiectează, nu un experiment. Agha și colegii, Journal of Health Communication, 2019, sondaj pe 617 bărbați căsătoriți din Pakistan: cei care spuneau că vor și pot foloseau prezervativul mult mai des. E o legătură din răspunsurile lor și nu încearcă semnalul. Semnalul are o măsurare mare: Liaukonyte, Teixeira și Wilbur, Marketing Science, 2015, 1.224 de reclame TV ale 20 de mărci (am citit rezumatul). Cele care cereau o acțiune au crescut vizitele pe site și vânzările imediat după difuzare. Cele cu informație sau emoție au scăzut vizitele, dar au crescut cumpărăturile.",
+      "Modelul e un cadru pentru cei care proiectează, nu un experiment. Agha și colegii, Journal of Health Communication, 2019, sondaj pe 617 bărbați căsătoriți din Pakistan: cei care spuneau că vor și pot foloseau prezervativul mult mai des. E o legătură din răspunsurile lor și nu încearcă semnalul. Semnalul are o măsurare mare: Liaukonyte, Teixeira și Wilbur, Marketing Science, 2015, 1.224 de reclame TV ale 20 de mărci (am citit rezumatul). Cele care cereau o acțiune au crescut vizitele pe site și vânzările imediat după difuzare. Cele cu informație sau emoție au scăzut vizitele, dar au crescut cumpărăturile. Contează și ce spune semnalul: Grant și Hofmann, Psychological Science, 2011, au pus afișe chiar lângă dozatoarele de săpun și gel dintr-un spital. Cel care amintea de pacienți a urcat folosirea de la 37,25% la 54,18%, cel despre propria sănătate n-a schimbat nimic.",
     signature: "Deschizi telefonul în fiecare pauză scurtă, fără să-ți amintești că ai hotărât.",
     recognize:
       "Întreabă ce te-a pornit, cât de ușor era și ce simțeai. Dacă toate trei erau acolo, nu da vina doar pe voință.",
@@ -115,7 +115,7 @@ export const part5: Entry[] = [
       "Când omul vrea deja lucrul, cere un singur pas clar și fă-l ușor. Un obicei bun leagă-l de un semnal care vine mereu la fel. Pe unul rău îl slăbești dacă scoți semnalul sau pui un pas în plus.",
     refuse: "Nu lega semnalul de singurătatea sau de frica omului, ca să apese fără să vrea.",
     limits:
-      "Reclamele TV arată doar că un semnal clar lucrează pe loc, nu că modelul întreg e adevărat. Sondajul arată o legătură, nu o cauză. Un semnal nu ajută dacă omul nu vrea lucrul sau nu îl poate face.",
+      "Reclamele TV arată doar că un semnal clar lucrează pe loc, nu că modelul întreg e adevărat. Sondajul arată o legătură, nu o cauză. Afișele au fost într-un singur spital. Un semnal nu ajută dacă omul nu vrea lucrul sau nu îl poate face.",
     tags: ["fogg", "prompt", "trigger", "abilitate", "captologie", "obicei", "plictiseala"],
     related: [
       "obicei",
@@ -131,6 +131,13 @@ export const part5: Entry[] = [
         n: "617 bărbați căsătoriți, Pakistan urban, două valuri de sondaj",
         result:
           "Chestionar, nu experiment. Șansele de folosire a prezervativului au fost de 34 de ori mai mari la cei care spuneau că vor și pot decât la cei care spuneau că nici nu vor, nici nu pot. Arată o legătură din spusele lor, nu o cauză. Semnalul nu a fost încercat.",
+        status: "mic",
+      },
+      {
+        cite: "Grant & Hofmann, Psychological Science, 2011",
+        n: "experimentul 1: 66 de dozatoare; experimentul 2: 322 de ocazii înainte și 245 după",
+        result:
+          "Afișul despre consecințele pentru pacient a urcat folosirea produsului de la 37,25% la 54,18%. Afișul despre consecințele pentru personal a rămas la 33,98%, de la 35,49%. În observație, aderența a urcat de la 80,69% (163 din 202) la 89,20% (157 din 176) pe secțiile cu afișul pentru pacient, și nu s-a mișcat pe cele cu afișul personal, de la 80,00% la 79,71%. Un singur spital, nerepetat din câte știm.",
         status: "mic",
       },
     ],

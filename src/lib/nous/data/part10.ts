@@ -149,35 +149,41 @@ export const part10: Entry[] = [
     id: "presuasiune",
     domain: "strategie",
     node: "pfc",
-    title: "Ce se întâmplă înainte de mesaj",
+    title: "Ce vezi înaintea mesajului îți poate schimba răspunsul",
     kicker: "Cialdini · pre-suasiune",
     summary:
-      "Momentul dinaintea frazei schimbă ce auzi în frază. O întrebare, o imagine, un cuvânt pus înainte deschide o ușă și închide alta.",
+      "Se spune că momentul dinaintea unei cereri o pregătește: un cuvânt, o imagine sau o întrebare văzută chiar înainte ți-ar schimba răspunsul. Studiile se bat cap în cap. Adunate, arată un efect, dar când alte echipe le-au refăcut, fără autorii lor, în medie n-a ieșit nimic. Nu te baza pe pregătiri ascunse. Mai bine pune un mesaj clar, pe față, chiar lângă gestul pe care îl ceri; într-un spital, asta a mers.",
     mechanism:
-      "Atenția e canalul. Ce e în față în secunda dinainte devine criteriul cu care judeci ce urmează. Nu convinge. Pregătește.",
+      "Ideea e că ce ai în minte în clipa aceea devine criteriul după care judeci ce urmează. Cercetătorii îi spun amorsare (în engleză, priming). E explicația unui efect care, la refacere, de cele mai multe ori n-a mai apărut.",
     substrate:
-      "Primește, apoi evaluează. Un indiciu recent crește accesibilitatea unei idei. E același mecanism ca ancorarea și ca disponibilitatea, mutat cu o secundă mai devreme.",
+      "Nu e o scanare a creierului. După un cuvânt sau o imagine văzută în treacăt s-a numărat un gest mărunt ori câte răspunsuri bune dă omul la întrebări de cultură generală.",
     evidence:
-      "Cialdini, Pre-Suasion, 2016, adună studii de primire și de canalizare a atenției. Unele efecte de primire din acei ani nu s-au ținut la replicare. Direcția e reală: contextul dinainte schimbă interpretarea. Mărimea, nu. Nu trata cartea ca pe o lege.",
-    signature:
-      "Înainte de cerere, o întrebare care nu pare o cerere. După, cererea pare consecința ta.",
+      "Dai și colegii, Psychological Bulletin, 2023 (am citit rezumatul): 351 de studii în care oamenii vedeau în treacăt un cuvânt sau o imagine și apoi făceau ceva. Efectul mediu e d = 0,37 și rămâne și după corecturile pentru studii nepublicate. Mac Giolla și colegii, Meta-Psychology, 2024 (am citit rezumatul): 70 de refaceri apropiate ale unor astfel de studii. Doar 17% au ieșit. Când în echipă era și un autor al studiului vechi, efectul era d = 0,40; la cele 52 făcute de alții, d = 0,002, cu interval de la −0,03 la 0,03. Un studiu celebru, cu profesori și huligani, refăcut în 23 de laboratoare, a dat și el aproape zero: vezi „Bătrânii care nu au încetinit mersul”. Daniel Kahneman, care dăduse ideii un capitol în cartea lui, a scris în 2017 că s-a încrezut prea mult în studii cu prea puțini oameni; crede încă în efect, dar nu atât de mare și de sigur. Cialdini, Pre-Suasion, 2016, e o carte care adună studii de felul ăsta. Un mesaj spus pe față e altceva: într-un spital, afișul de lângă dozator care amintea de pacienți a urcat folosirea săpunului și a gelului de la 37,25% la 54,18%, iar cel despre propria sănătate n-a schimbat nimic (Grant și Hofmann, Psychological Science, 2011).",
+    signature: "„M-a întrebat dacă sunt un om generos. Abia apoi mi-a cerut donația.”",
     recognize:
-      "Dacă ți s-a pus o întrebare care îți ocupă mintea chiar înainte de mesaj, mesajul nu a început cu mesajul.",
+      "O întrebare sau o imagine care pare fără legătură, pusă chiar înaintea cererii: „Vă considerați un om curajos?”. Întreabă-te la ce te pregătește.",
     design:
-      "Spune contextul pe față. O întrebare cinstită înaintea unei cereri cinstite e în regulă. Una care îți fură criteriul, nu.",
+      "Nu-ți face planul pe un cuvânt strecurat înainte. Spune contextul pe față și pune-l acolo unde se face gestul: cât costă livrarea și cum e returul, chiar lângă butonul de comandă. O întrebare cinstită înaintea unei cereri cinstite e în regulă, dacă îl ajută pe om să aleagă: „Pentru ce drumuri îl vreți?”. Partea cu butonul e prelungirea noastră; testul a fost cu un afiș lângă un dozator.",
     refuse:
       "Nu planta un cadru ca omul să creadă că a ales singur. Pregătirea ascunsă e manipulare, chiar dacă fraza finală e adevărată.",
     limits:
-      "Oamenii atenți și inoculați văd cadrul. Efectele de primire sunt dintre cele mai fragile din literatură.",
-    tags: ["presuasiune", "cialdini", "inainte", "priming", "cadru"],
-    related: ["ancorare", "ruta-periferica", "inoculare"],
+      "E contestat: sinteza găsește un efect, refacerile făcute de alții, nu. Tragerea spre un număr văzut înainte e altceva și s-a repetat: vezi „Ancorarea”. Testul cu afișele e unul singur, într-un singur spital, și nu e despre cumpărături.",
+    tags: ["presuasiune", "cialdini", "inainte", "priming", "amorsare", "cadru"],
+    related: ["ancorare", "ruta-periferica", "inoculare", "protocol-priming", "modelul-fogg"],
     protocols: [
       {
-        cite: "Grant & Hofmann, Psychological Science, 2011",
-        n: "experimentul 1: 66 de dozatoare; experimentul 2: 322 de ocazii înainte și 245 după",
+        cite: "Mac Giolla, Karlsson, Neequaye & Bergquist, Meta-Psychology, 2024",
+        n: "70 de refaceri ale 49 de rezultate vechi",
         result:
-          "Afișul despre consecințele pentru pacient a urcat folosirea produsului de la 37,25% la 54,18%. Afișul despre consecințele pentru personal a rămas la 33,98%, de la 35,49%. În observație, aderența a urcat de la 80,69% (163 din 202) la 89,20% (157 din 176) pe secțiile cu afișul pentru pacient, și nu s-a mișcat pe cele cu afișul personal, de la 80,00% la 79,71%. Nu e o amorsare de cuvânt. E un semn pus înaintea gestului.",
-        status: "ține",
+          "Doar 17% au ieșit. Cu un autor vechi în echipă, d = 0,40. La cele 52 făcute de alte echipe, d = 0,002, interval de la −0,03 la 0,03, adică nimic.",
+        status: "contestat",
+      },
+      {
+        cite: "Dai et al., Psychological Bulletin, 2023",
+        n: "351 de studii, 862 de rezultate",
+        result:
+          "Un cuvânt sau o imagine văzută în treacăt schimbă, în medie, ce face omul apoi: d = 0,37, și după corecturile pentru studii nepublicate.",
+        status: "contestat",
       },
     ],
   },
