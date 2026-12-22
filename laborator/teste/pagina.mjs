@@ -27,9 +27,13 @@ async function main() {
     .catch(() =>
       chromium.launch({ executablePath: process.env.CHROMIUM || "/opt/pw-browsers/chromium" }),
     );
-  // `db` = ce era deja salvat când se deschide pagina.
-  const open = async (query = "", withClaude = true, db = {}) => {
-    const tab = await browser.newPage({ viewport: { width: 360, height: 800 } });
+  // db: ce găsește pagina deja salvat, ca atunci când o deschizi din nou.
+  const open = async (query = "", withClaude = true, { db = null, dark = false } = {}) => {
+    const tab = await browser.newPage({
+      viewport: { width: 360, height: 800 },
+      colorScheme: dark ? "dark" : "light",
+    });
+    if (db) await tab.addInitScript((data) => (window.__DB = data), db);
     tab.errors = [];
     tab.on("pageerror", (error) => tab.errors.push(error.message));
     await tab.route("**/*", (route) => {
@@ -38,11 +42,7 @@ async function main() {
       if (url.pathname === "/")
         return route.fulfill({
           contentType: "text/html",
-          body: html(
-            withClaude
-              ? `<script>window.__DB=${JSON.stringify(db).replace(/</g, "\\u003c")}</script><script>${fake}</script>`
-              : "",
-          ),
+          body: html(withClaude ? `<script>${fake}</script>` : ""),
         });
       if (["/laborator/index.html", "/laborator"].includes(url.pathname))
         return route.fulfill({ contentType: "text/html", body: inNous });
@@ -290,7 +290,7 @@ async function main() {
           q: "pusă după sursa găsită pe internet; deschide linkul de la „Faptele de verificat” înainte s-o păstrezi",
         },
       ];
-      const tab = await open("?ms=5", true, db);
+      const tab = await open("?ms=5", true, { db });
       const inSight = async () => {
         assert.match(
           await tab.innerText("#sec-rewrite"),
@@ -347,7 +347,7 @@ async function main() {
       const db = await saved(first);
       await first.close();
       // Același titlu, aceeași zi: noua analiză scrie peste film.
-      const tab = await open("?ms=5", true, db);
+      const tab = await open("?ms=5", true, { db });
       assert.match(
         await tab.innerText("[data-rerun=failed]"),
         /Continuă analiza: 100 de spectatori/,
@@ -451,6 +451,75 @@ async function main() {
     await again(tab, "failed");
     assert.deepEqual(await left(), []);
     assert.deepEqual(await failed(tab, "films"), []);
+    await done(tab);
+  });
+  check(
+    "schimbările vechi nu țin locul celor noi dacă textul se împarte altfel în propoziții",
+    async () => {
+      const stopAtText = (tab) =>
+        tab.evaluate(() => {
+          window.__ANSWER = (prompt) => {
+            if (prompt.includes("ÎMBUNĂTĂȚEȘTI bucata"))
+              throw { code: "rate_limited", message: "limită" };
+          };
+        });
+      const first = await open("?ms=5");
+      await analyse(first, "film", "Lacul care a plecat", film);
+      await stopAtText(first);
+      await again(first, "all");
+      assert.match(await newText(first), /Barca pleacă noaptea/);
+      // Ca și cum filmul ar fi fost salvat de o versiune care număra altfel propozițiile.
+      const db = await saved(first);
+      await first.close();
+      const [record] = Object.values(db.films),
+        count = record.sentences;
+      record.sentences += 3;
+      const tab = await open("?ms=5", true, { db });
+      await stopAtText(tab);
+      await again(tab, "all");
+      assert.match(await tab.innerText("#sec-rewrite"), /^textul nou n-a venit/);
+      const now = await saved(tab);
+      assert.equal(Object.values(now.films)[0].sentences, count);
+      // Analiza dinainte rămâne la „Analize mai vechi”, cu numărătoarea ei.
+      const kept = Object.values(now.analyses).find((old) => old.input.sentences === count + 3);
+      assert.ok(kept.analysis.rewrite.edits.length);
+      await done(tab);
+    },
+  );
+  check("o listă de analize vechi venită târziu nu ia locul celei de pe ecran", async () => {
+    const tab = await open("?ms=5");
+    for (const [title, text] of [
+      ["Satul de munte", village],
+      ["Lacul care a plecat", film],
+    ]) {
+      await analyse(tab, "film", title, text);
+      await again(tab, "all");
+    }
+    // Doar prima listă cerută vine târziu, după ce omul a trecut la alt film.
+    await tab.evaluate(async () => {
+      const db = await window.claude.use("db"),
+        read = db.collection;
+      let wait = 600;
+      db.collection = (name) => {
+        const list = read(name),
+          late = wait;
+        wait = 0;
+        return {
+          ...list,
+          get: () => new Promise((done) => setTimeout(() => done(list.get()), late)),
+        };
+      };
+    });
+    const show = (name) =>
+      tab.evaluate((part) => document.querySelector(`[data-open*=${part}]`).click(), name);
+    await show("satul");
+    await older(tab);
+    await show("lacul");
+    await older(tab);
+    await tab.waitForTimeout(600);
+    await tab.click("[data-old-open]");
+    assert.equal(await tab.innerText("#resCard h2"), "Lacul care a plecat");
+    assert.equal(await tab.locator("[data-old-close]").count(), 1);
     await done(tab);
   });
   check("un film nesalvat se poate regăsi după ce deschizi altul", async () => {

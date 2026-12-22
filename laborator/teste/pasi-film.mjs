@@ -19,7 +19,7 @@ const names = [
   "factBad",
   "factV",
   "foundUrl",
-  "srcOf",
+  "editSrc",
   "srcLeft",
   "takeSrc",
   "copyWarn",

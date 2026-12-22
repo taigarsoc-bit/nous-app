@@ -121,11 +121,11 @@ describe("sursele găsite pe internet", () => {
   it("ce se mai schimbă pe lângă sursă e respins de al doilea Claude", async () => {
     const one = await rewritten(
       good,
-      change(2, 3, "În 1987, satul avea 512 case, nu toate din lemn."),
-      verdict("altfel", "nu toate din lemn"),
+      change(2, 3, "În 1987, satul avea 512 case, jumătate din lemn."),
+      verdict("altfel", "jumătate, nu toate"),
     );
     assert.equal(one.plain, text);
-    assert.match(one.A.rewrite.refused[0].r, /schimba faptele: nu toate din lemn/);
+    assert.match(one.A.rewrite.refused[0].r, /schimba faptele: jumătate, nu toate/);
     // Locul rămâne altfel decât spune sursa, iar pagina știe asta.
     assert.deepEqual(
       page.srcLeft(one.doc).map((fact) => fact.p),
@@ -148,7 +148,7 @@ describe("sursele găsite pe internet", () => {
     for (const [edit, sources] of cases) {
       const one = await rewritten(good, edit);
       assert.equal(one.edits.length, 1, JSON.stringify(edit));
-      assert.equal(page.srcOf(one.doc, one.edits[0]).length, sources, JSON.stringify(edit));
+      assert.equal(page.editSrc(one.doc, one.edits[0]).length, sources, JSON.stringify(edit));
       assert.equal(one.edits[0].k, 1, "a trecut pe la al doilea Claude");
     }
   });
@@ -201,7 +201,7 @@ describe("sursele găsite pe internet", () => {
   it("la analizele salvate mai demult, o schimbare după o sursă fără link se vede ca atare", () => {
     const { doc, A } = earlier(null);
     assert.deepEqual(page.factBad(A), []);
-    assert.equal(page.srcOf(doc, A.rewrite.edits[0])[0].src, "Un blog");
+    assert.equal(page.editSrc(doc, A.rewrite.edits[0])[0].src, "Un blog");
     assert.match(
       page.copyWarn(doc, ""),
       /un loc e schimbat după o sursă de pe internet; verifică-l.*o schimbare n-a fost verificată/,
@@ -216,7 +216,7 @@ describe("sursele găsite pe internet", () => {
       const { doc, A, asked, run } = earlier(url);
       page.takeSrc(A);
       A.facts = { items: [], at: A.facts.at }; // faptele de la o reanaliză pot să n-o mai pomenească
-      assert.equal(page.srcOf(doc, A.rewrite.edits[0])[0].ss, said[0]);
+      assert.equal(page.editSrc(doc, A.rewrite.edits[0])[0].ss, said[0]);
       const steps = await run(
         "stepRewriteF",
         { verificarea: verdict(url ? "la fel" : "altfel", url ? null : "alt număr") },

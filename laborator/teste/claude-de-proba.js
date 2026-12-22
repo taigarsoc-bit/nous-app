@@ -36,9 +36,9 @@
     return {
       get: async () => one(c, i),
       set: async (v) => {
-        write(path, v);
         if (new Blob([JSON.stringify(v)]).size > 262144)
           throw { code: "too_large", message: "document prea mare" };
+        write(path, v);
         (DB[c] ??= {})[i] = clone(v);
         window.__WRITES.push("set " + path);
         fire(c);

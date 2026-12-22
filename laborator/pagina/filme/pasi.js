@@ -1654,46 +1654,11 @@ const editCount = (E) => {
 };
 const editsOf = (doc) =>
   Array.isArray(doc.analysis?.rewrite?.edits) ? doc.analysis.rewrite.edits.filter(isObj) : [];
-/* schimbarea atinge propoziția p */
-const touches = (e, p) => (e.op === "adauga" ? p === e.a : p >= e.a && p <= e.b);
-/* La fiecare schimbare făcută după o sursă, ce spune sursa și linkul ei („s”). În analizele salvate de versiunea dinainte scrie doar „pusă după sursa…”: sursa se caută la fapte și poate să n-aibă link, iar al doilea Claude n-a văzut schimbarea, deși e trecută drept verificată. */
-const oldSrc = (e) => !Array.isArray(e.s) && /^pusă după sursa găsită pe internet/.test(e.q || "");
-const checkedE = (e) => !!e.k && !oldSrc(e);
-const srcKeep = (L) => L.map(({ p, ss, src, url }) => ({ p, ss, src, url }));
-const srcOf = (doc, e) => {
-  if (!oldSrc(e)) return Array.isArray(e.s) ? e.s : [];
-  const L = factsOf(doc.analysis).filter(
-    (x) => ["contrazis", "difera"].includes(x.v) && touches(e, x.p),
-  );
-  return L.length ? L : [{ p: e.a, ss: "", src: "", url: null }];
-};
-/* la o reluare, schimbările acelea își iau sursa cu ele înainte ca faptele să fie înlocuite și trec și ele pe la al doilea Claude */
-function takeSrc(A) {
-  for (const e of Array.isArray(A.rewrite?.edits) ? A.rewrite.edits : []) {
-    if (!isObj(e) || !oldSrc(e)) continue;
-    e.s = srcKeep(srcOf({ analysis: A }, e));
-    delete e.q;
-    delete e.k;
-  }
-}
-/* locurile unde o sursă cu link spune altceva, iar textul nou nu e corectat după ea */
-const srcLeft = (doc) => {
-  const E = editsOf(doc);
-  return factBad(doc.analysis || {}).filter(
-    (x) =>
-      !E.some(
-        (e) =>
-          touches(e, x.p) &&
-          (e.op === "taie" || srcOf(doc, e).some((s) => s.ss === x.ss && s.url === x.url)),
-      ),
-  );
-};
-/* pentru ecran: pe capitole, cu schimbările însemnate; cele făcute după o sursă au și o etichetă, care nu se copiază odată cu textul */
-const U7 = "\u0007";
+/* pentru ecran: pe capitole, cu schimbările însemnate */
 function newFilmText(doc) {
   const F = fx(doc),
     E = editsOf(doc);
-  const L = E.map((e) => (e.t && srcOf(doc, e).length ? { ...e, t: e.t + U7 } : e));
+  const L = E.map((e) => (e.t && editSrc(doc, e).length ? { ...e, t: e.t + U7 } : e));
   const T = spliceFilm(F, L, { mark: true, parts: true }).split(U2).slice(1);
   return F.parts.map((p, i) => {
     const t = (T[i] || "").trim();
@@ -1736,11 +1701,47 @@ const filmPlain = (doc) => {
       : "";
   return h ? h + "\n\n" + t : t;
 };
+/* semnul după care ecranul pune eticheta „după o sursă”; eticheta nu se copiază odată cu textul */
+const U7 = "\u0007";
+/* schimbarea atinge propoziția p */
+const touches = (e, p) => (e.op === "adauga" ? p === e.a : p >= e.a && p <= e.b);
+/* La fiecare schimbare făcută după o sursă, ce spune sursa și linkul ei („s”). În analizele salvate de versiunea dinainte scrie doar „pusă după sursa…”: sursa se caută la fapte și poate să n-aibă link, iar al doilea Claude n-a văzut schimbarea, deși e trecută drept verificată. */
+const oldSrc = (e) => !Array.isArray(e.s) && /^pusă după sursa găsită pe internet/.test(e.q || "");
+const checkedE = (e) => !!e.k && !oldSrc(e);
+const srcKeep = (L) => L.map(({ p, ss, src, url }) => ({ p, ss, src, url }));
+const editSrc = (doc, e) => {
+  if (!oldSrc(e)) return Array.isArray(e.s) ? e.s : [];
+  const L = factsOf(doc.analysis).filter(
+    (x) => ["contrazis", "difera"].includes(x.v) && touches(e, x.p),
+  );
+  return L.length ? L : [{ p: e.a, ss: "", src: "", url: null }];
+};
+/* la o reluare, schimbările acelea își iau sursa cu ele înainte ca faptele să fie înlocuite și trec și ele pe la al doilea Claude */
+function takeSrc(A) {
+  for (const e of Array.isArray(A.rewrite?.edits) ? A.rewrite.edits : []) {
+    if (!isObj(e) || !oldSrc(e)) continue;
+    e.s = srcKeep(editSrc({ analysis: A }, e));
+    delete e.q;
+    delete e.k;
+  }
+}
+/* locurile unde o sursă cu link spune altceva, iar textul nou nu e corectat după ea */
+const srcLeft = (doc) => {
+  const E = editsOf(doc);
+  return factBad(doc.analysis || {}).filter(
+    (x) =>
+      !E.some(
+        (e) =>
+          touches(e, x.p) &&
+          (e.op === "taie" || editSrc(doc, e).some((s) => s.ss === x.ss && s.url === x.url)),
+      ),
+  );
+};
 /* ce trebuie știut când textul nou pleacă din pagină, la copiere sau spre formular */
 function copyWarn(doc, text) {
   const E = editsOf(doc),
     k = (text.match(/\[de verificat/gi) || []).length,
-    src = E.map((e) => srcOf(doc, e)).filter((L) => L.length),
+    src = E.map((e) => editSrc(doc, e)).filter((L) => L.length),
     s = src.length,
     u = E.filter((e) => !checkedE(e)).length;
   const w = [

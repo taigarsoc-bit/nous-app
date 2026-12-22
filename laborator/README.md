@@ -36,15 +36,15 @@ Primește scriptul cu titlurile capitolelor pe rânduri separate (merge și îna
 6. Propune trei titluri cu coperta lor, se uită la coperta ta la mărimea de pe telefon și pregătește capitolele pentru
    descriere.
 7. După publicare primește cifrele de la YouTube și arată unde cade linia de retenție și ce se aude acolo.
+8. Spune ce n-a ieșit. Un răspuns al lui Claude oprit la mijloc se păstrează, dar pagina scrie că e incomplet, iar
+   reluarea cere doar pașii neterminați; la fapte și la verificarea schimbărilor, doar restul lor. Sfaturile se refac numai
+   dacă fuseseră făcute fără hartă, fără regulile citite sau fără psihologie. Schimbările deja acceptate rămân.
+9. Nu pierde ce era. Înainte ca un film să fie scris peste, analiza lui, chiar oprită la jumătate, se păstrează cu scriptul
+   ei. Dacă o reanaliză se oprește pe drum, rezultatele dinainte țin locul celor care n-au venit și sunt însemnate, dar
+   numai dacă laboratorul împarte textul în propoziții la fel ca atunci: altfel o schimbare veche ar cădea în altă parte.
 
-Analiza se salvează pe parcurs: dacă pagina se închide, se continuă de unde a rămas. Un răspuns al lui Claude oprit la
-mijloc se păstrează, iar pagina spune că e incomplet. Reluarea cere doar pașii neterminați, iar la fapte și la verificarea
-schimbărilor doar restul lor. Sfaturile se refac numai dacă fuseseră făcute fără hartă, fără regulile citite sau fără
-psihologie, iar schimbările deja acceptate în textul nou rămân.
-
-La o reanaliză oprită pe drum, rezultatele dinainte țin locul celor care n-au venit, iar pagina scrie la fiecare că e din
-analiza dinainte. Înainte ca un film să fie scris peste, analiza lui, chiar oprită la jumătate, se păstrează împreună cu
-scriptul ei și se poate deschide din pagină.
+Analiza se salvează pe parcurs: dacă pagina se închide, se continuă de unde a rămas. O reanalizare care nu merge până la
+capăt nu șterge ce era, iar analizele mai vechi se pot deschide din pagină.
 
 Filmele stau separat de clipuri și nu intră în statisticile lor. Regulile pentru filme sunt, cele mai multe, practică:
 care contează se vede abia din cifrele filmelor publicate (de la 6 în sus).
