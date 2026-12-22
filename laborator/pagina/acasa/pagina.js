@@ -242,12 +242,15 @@ const H_DO = {
   /* același material, și prin celălalt filtru */
   hAlso(n) {
     const t = hTurnOf(n),
+      d = t?.doc && hDocOf(t.doc),
       video = t && H.files.get(t.n)?.video;
-    if (!t?.si) return;
+    if (!t?.si || !d) return;
     hToTop();
-    hSend(hWhole(t), {
+    /* la un clip citit cu vidIQ, omul a pus doar linkul: ce se spune e în analiză */
+    hSend(hThin(hWhole(t), t.si) ? hSource0(d) : hWhole(t), {
       fel: t.si,
       nume: t.nume,
+      pereche: t.n,
       video: video ? { ...video, url: URL.createObjectURL(video.file) } : null,
     });
   },

@@ -635,6 +635,26 @@ export function homeCases({ check, open, done, film, laws }) {
     assert.equal(await tab.inputValue("#hText"), "");
     doc = Object.values((await base(tab)).clips).at(-1);
     assert.equal(doc.scriptFrom, "vidIQ");
+    // Dacă ce se aude în clip vinde ceva, legea reclamelor se verifică pe vorbele scoase din el, nu pe link.
+    await tab.evaluate(() => {
+      window.__SAY = [
+        [
+          "Mai jos e descrierea unui clip vertical",
+          {
+            sentences: ["Rucsac de oraș, 119 lei în loc de 199.", "Doar azi. Comandă de pe site."],
+          },
+        ],
+      ];
+    });
+    await say(tab, "https://www.instagram.com/reel/def/");
+    await tab.locator("[data-h-vq]").click();
+    await quiet(tab);
+    assert.match(await last(tab).innerText(), /La un clip nu verific legea reclamelor/);
+    await last(tab).locator("[data-h-also]").click();
+    await quiet(tab);
+    assert.match(await last(tab).innerText(), /Am înțeles: reclamă filmată[^]*Nu o publica așa/);
+    assert.match(Object.values((await base(tab)).ads)[0].raw, /^Rucsac de oraș, 119 lei/);
+    assert.equal(await tab.locator("[data-h-also]").count(), 0);
     // Pagina unui magazin nu se poate deschide: cere textul ei.
     await say(tab, "https://magazin.example/rucsac");
     assert.match(await last(tab).innerText(), /Copiază aici textul paginii/);

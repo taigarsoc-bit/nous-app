@@ -118,6 +118,7 @@ function hReadTalk(d) {
         ...(typeof m.ce === "string" ? { ce: str(m.ce, 200) } : {}),
         ...(typeof m.sub === "string" ? { sub: str(m.sub, 40) } : {}),
         ...(H_ALSO[m.si] ? { si: m.si } : {}),
+        ...(Number.isInteger(m.pereche) ? { pereche: m.pereche } : {}),
         ...Object.fromEntries(
           H_ASIDE.filter((k) => typeof m[k] === "string").map((k) => [k, str(m[k], 300)]),
         ),
@@ -209,7 +210,10 @@ function hLive(t, txt, more = {}) {
   H.live.set(t.n, { ...(H.live.get(t.n) || {}), txt, ...more });
   hDrawTurn(t);
 }
-async function hSend(text, { imgs = [], video = null, fel = "", despre = "", nume = "" } = {}) {
+async function hSend(
+  text,
+  { imgs = [], video = null, fel = "", despre = "", nume = "", pereche = 0 } = {},
+) {
   hSay("Am primit. Mă uit ce e.");
   /* discuția de dinainte poate să nu fi venit încă din bază */
   if (!H.talk && !H.fresh && window.claude) {
@@ -230,6 +234,7 @@ async function hSend(text, { imgs = [], video = null, fel = "", despre = "", num
     ...(video ? { video: video.name } : {}),
     ...(imgs.length ? { cate: imgs.length } : {}),
     ...(despre ? { despre } : {}),
+    ...(pereche ? { pereche } : {}),
   };
   /* mesajul care aștepta o completare e înlocuit de cel completat */
   const last = talk.mesaje.at(-1);
@@ -348,6 +353,8 @@ const hOops = (err) =>
 async function hInTurn(row, t, wait, run, busy = () => false) {
   const off = hStopper(t);
   let on = false;
+  /* oprit chiar între două cozi: nu mai are ce să aștepte */
+  if (off.aborted) throw { code: "cancelled" };
   if (H.waits[row] || busy()) hLive(t, wait, { wait: true });
   H.waits[row]++;
   const turn = H.chain[row].then(async () => {
@@ -849,7 +856,7 @@ async function hRun(t) {
   if (unseen.length) t.nota = unseen.join(" ");
   /* un clip care vinde are două fețe: legea reclamelor și ce se vede în el; fiecare filtru știe una */
   if (fmt === "ad" && video) t.si = "clip";
-  if (fmt === "clip" && hShop(text)) t.si = "reclama-video";
+  if (fmt === "clip" && hShop(hSource0(doc))) t.si = "reclama-video";
   if (Array.isArray(doc.images) && doc.images.length) t.poze = doc.images.slice(0, R_PICS);
   t.stare = "gata";
   if (S.unsaved === doc && S.db)

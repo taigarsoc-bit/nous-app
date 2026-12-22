@@ -185,7 +185,7 @@ ponderile de început.
   Semnele unui mesaj, puse doar când sunt adevărate: `scurtat` (aici e doar începutul textului), `alege` (omul alege ce e),
   `scurt` (e prea puțin) și `tot` (omul a zis că atât e), `vq` (se poate citi cu vidIQ), `vorba` (o politețe), `ajutor` (are
   numerele la care răspunde un om), `rupt` și `refuzat` (răspuns tăiat sau respins), `local` și `motor` (răspuns din legi, fără
-  model). `si` e celălalt filtru prin care mai poate trece un clip care vinde.
+  model). `si` e celălalt filtru prin care mai poate trece un clip care vinde, iar `pereche`, mesajul din care a pornit al doilea.
 - `treceri/<id>`: ce a trecut prin filtre în altă sesiune Claude a omului. Pagina doar citește de aici, verifică fiecare câmp
   și arată aceeași fișă. Forma: `{ data, fel, nume, de_unde, opreste, nu, merge, varianta, sigur }`. `data` e o dată ISO; `fel`
   e unul dintre felurile paginii (`clip`, `film`, `postare`, `pagina-produs`…) sau un cuvânt; `opreste` și `nu` sunt liste de

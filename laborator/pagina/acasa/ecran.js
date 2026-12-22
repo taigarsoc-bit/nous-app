@@ -182,7 +182,10 @@ function hAlsoHtml(t) {
   const say = H_ALSO[t.si];
   if (!say) return "";
   const other = H.talk.mesaje.findLast(
-    (m) => m !== t && m.fel === t.si && m.om.slice(0, 120) === t.om.slice(0, 120),
+    (m) =>
+      m !== t &&
+      m.fel === t.si &&
+      (m.pereche === t.n || t.pereche === m.n || m.om.slice(0, 120) === t.om.slice(0, 120)),
   );
   if (other) {
     /* cine vede doar fișa asta află și ce spune cealaltă */
