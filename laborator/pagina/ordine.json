@@ -1,0 +1,19 @@
+{
+  "js": [
+    "comun/baza.js",
+    "clipuri/text.js",
+    "clipuri/rescriere.js",
+    "clipuri/date.js",
+    "comun/atlas.js",
+    "comun/spectatori.js",
+    "comun/pornire.js",
+    "clipuri/istoric.js",
+    "clipuri/pasi.js",
+    "clipuri/rezultat.js",
+    "clipuri/invatare.js",
+    "filme/text.js",
+    "filme/pasi.js",
+    "filme/rezultat.js",
+    "comun/final.js"
+  ]
+}

@@ -4,14 +4,16 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
+import { outputs } from "../construieste.mjs";
 
 // Playwright poate fi instalat global, nu în proiect; de aceea îl caută ca un modul vechi.
 const { chromium } = createRequire(import.meta.url)("playwright");
 const at = (...parts) => path.join(import.meta.dirname, ...parts);
-const page = fs.readFileSync(at("..", "laborator.html"), "utf8");
-const inNous = fs.readFileSync(at("..", "..", "public", "laborator", "index.html"), "utf8");
+const files = await outputs();
+const page = files["laborator/gata/index.html"];
+const inNous = files["public/laborator/index.html"];
+const atlas = files["laborator/gata/nous_atlas.json"];
 const fake = fs.readFileSync(at("claude-de-proba.js"), "utf8");
-const atlas = fs.readFileSync(at("..", "..", "public", "laborator", "nous_atlas.json"), "utf8");
 const film = fs.readFileSync(at("film-de-proba.txt"), "utf8");
 const html = (extra) =>
   `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>[hidden]{display:none!important}</style><body>${extra}${page}</body>`;

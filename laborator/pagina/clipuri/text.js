@@ -1,0 +1,1308 @@
+/* ---------- script checker: regulile generale, pentru oricine ---------- */
+/* ---------- regulile generale: pentru orice clip vertical scurt, de oricine ---------- */
+/* ---------- regulile generale: pentru orice clip vertical scurt, de oricine (lista finală, verificată pe surse) ---------- */
+const foldR = (s) =>
+  String(s ?? "")
+    .normalize("NFC")
+    .toLowerCase()
+    .replace(/[şș]/g, "s")
+    .replace(/[ţț]/g, "t")
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "");
+const flatR = (s) =>
+  " " +
+  foldR(s)
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim() +
+  " ";
+const hasPh = (f, p) => f.includes(flatR(p));
+const startsPh = (f, p) => f.startsWith(flatR(p));
+const findAny = (s, list) => {
+  const f = flatR(s);
+  return list.find((p) => hasPh(f, p)) || null;
+};
+const NOTE_LABELS = new Set([
+  "vizual",
+  "video",
+  "imagine",
+  "imagini",
+  "cadru",
+  "scena",
+  "ecran",
+  "text",
+  "text pe ecran",
+  "titlu",
+  "subtitlu",
+  "b roll",
+  "broll",
+  "sfx",
+  "muzica",
+  "sunet",
+  "nota",
+  "note",
+  "obs",
+  "descriere",
+  "hashtag",
+  "hashtaguri",
+  "coperta",
+  "caption",
+  "overlay",
+  "grafica",
+  "on screen",
+]);
+const VOICE_LABELS = new Set(["voce", "vo", "v o", "narator", "naratiune", "prezentator", "host"]);
+const CONTENT_LABELS = new Set([
+  "asteptare",
+  "asteptarea",
+  "asteptari",
+  "realitate",
+  "realitatea",
+  "teorie",
+  "teoria",
+  "practica",
+  "in teorie",
+  "in practica",
+  "mit",
+  "mitul",
+  "adevar",
+  "adevarul",
+  "adevarat",
+  "fals",
+  "intrebare",
+  "intrebarea",
+  "raspuns",
+  "raspunsul",
+  "gresit",
+  "corect",
+  "sfat",
+  "sfatul",
+  "pas",
+  "pasul",
+  "exemplu",
+  "exemplul",
+  "regula",
+  "atentie",
+  "bonus",
+  "pro",
+  "contra",
+  "inainte",
+  "dupa",
+  "problema",
+  "solutia",
+  "solutie",
+  "ideea",
+  "concluzie",
+  "concluzia",
+  "pe scurt",
+  "rezultat",
+  "rezultatul",
+  "motivul",
+  "de ce",
+]);
+/* P: ce se rostește, rândurile, notele de imagine, dialogul */
+function prepScript(raw) {
+  let t = String(raw ?? "")
+    .normalize("NFC")
+    .replace(/ş/g, "ș")
+    .replace(/Ş/g, "Ș")
+    .replace(/ţ/g, "ț")
+    .replace(/Ţ/g, "Ț")
+    .replace(/\u00a0/g, " ")
+    .replace(/\r\n?/g, "\n");
+  const notes = [];
+  t = t
+    .replace(/\[([\s\S]*?)\]/g, (m, x) => {
+      notes.push(x.trim());
+      return " ";
+    })
+    .replace(/\{([\s\S]*?)\}/g, (m, x) => {
+      notes.push(x.trim());
+      return " ";
+    })
+    .replace(/\(([^()]*)\)/g, (m, x) =>
+      words(x).length <= 2 && /^\s*\p{Ll}/u.test(x) ? (notes.push(x.trim()), " ") : m,
+    );
+  const clean = [];
+  for (let l of t.split("\n").map((x) => x.trim())) {
+    if (!l) {
+      clean.push("");
+      continue;
+    }
+    {
+      const h = l.replace(/[^\p{L}\p{N}_#\s]/gu, " ").trim();
+      if (h && /^(#(?=[\p{N}_]*\p{L})[\p{L}\p{N}_]+\s*)+$/u.test(h)) continue;
+    }
+    for (let k = 0; k < 3; k++) {
+      const b = l;
+      l = l
+        .replace(/^\s*[\[(]?\d{1,2}:\d{2}(\s*[-–—]\s*\d{1,2}:\d{2})?[\])]?\s*[-–—:]?\s*/, "")
+        .replace(/^\s*[-–—•*]\s+/, "")
+        .replace(/^\s*\d{1,2}[.)]\s+/, "")
+        .replace(/^\s*#\d{1,2}[.):]?\s+/, "")
+        .replace(/^\s*\p{Extended_Pictographic}\uFE0F?\s+/u, "");
+      if (l === b) break;
+    }
+    const lm = l.match(/^([^:]{1,25}):\s*(.*)$/);
+    if (lm) {
+      const lab = foldR(lm[1])
+        .replace(/[^a-z0-9]+/g, " ")
+        .trim();
+      if (NOTE_LABELS.has(lab)) {
+        if (lm[2].trim()) notes.push(lm[2].trim());
+        continue;
+      }
+      if (VOICE_LABELS.has(lab)) l = lm[2];
+    }
+    clean.push(l.trim());
+  }
+  const spk = (l) => {
+    const m = l.match(/^\s*(\p{Lu}[\p{L}-]*(?:\s+[\p{L}-]+){0,2})\s*:\s+(?=\S)/u);
+    return m ? m[1] : null;
+  };
+  const only = (l) => {
+    const m = l.match(/^(\p{Lu}[\p{L}.' -]{0,30}):$/u);
+    return m ? m[1] : null;
+  };
+  const isContent = (x) =>
+    CONTENT_LABELS.has(
+      foldR(x)
+        .replace(/[^a-z0-9]+/g, " ")
+        .trim(),
+    );
+  const cnt = {};
+  for (const l of clean) {
+    const x = spk(l) || only(l);
+    if (x && !isContent(x)) cnt[foldR(x)] = (cnt[foldR(x)] || 0) + 1;
+  }
+  const out = [];
+  const names = new Map();
+  let labeled = 0;
+  for (let l of clean) {
+    if (!l) {
+      out.push("");
+      continue;
+    }
+    const o = only(l);
+    if (o && !isContent(o) && cnt[foldR(o)] >= 2) {
+      names.set(foldR(o), (names.get(foldR(o)) || 0) + 1);
+      labeled++;
+      continue;
+    }
+    const x = spk(l);
+    if (x && !isContent(x) && cnt[foldR(x)] >= 2) {
+      names.set(foldR(x), (names.get(foldR(x)) || 0) + 1);
+      labeled++;
+      l = l.slice(l.indexOf(":") + 1).trim();
+    }
+    if (l) out.push(l);
+  }
+  const nonEmpty = out.filter(Boolean).length;
+  const dialog =
+    [...names.values()].filter((v) => v >= 2).length >= 2 && labeled >= Math.max(2, nonEmpty / 2);
+  /* lipirea rândurilor: un rând continuă pe următorul dacă nu se termină cu punct și următorul începe cu literă mică */
+  const segs = [];
+  let cur = "",
+    joined = false;
+  const ends = (l) => /[.!?…]["”»'’)\]]*$/.test(l);
+  const starts = (l) => /^[\p{Lu}\d„«"'(\-–—]/u.test(l);
+  for (let i = 0; i < out.length; i++) {
+    const l = out[i];
+    if (!l) {
+      if (cur) {
+        segs.push({ t: cur, j: joined });
+        cur = "";
+        joined = false;
+      }
+      continue;
+    }
+    if (!cur) {
+      cur = l;
+      continue;
+    }
+    if (ends(cur) || starts(l)) {
+      segs.push({ t: cur, j: joined });
+      cur = l;
+      joined = false;
+    } else {
+      cur += " " + l;
+      joined = true;
+    }
+  }
+  if (cur) segs.push({ t: cur, j: joined });
+  return { segs, dialog, notes: notes.filter(Boolean) };
+}
+const ABBR_ONE = new Set([
+  "dl",
+  "dna",
+  "dra",
+  "dr",
+  "d l",
+  "d na",
+  "prof",
+  "ing",
+  "ec",
+  "av",
+  "nr",
+  "str",
+  "bd",
+  "bdul",
+  "art",
+  "alin",
+  "lit",
+  "pct",
+  "pag",
+  "vol",
+  "fig",
+  "ex",
+  "sf",
+  "cca",
+  "aprox",
+  "jud",
+  "mun",
+  "com",
+  "tel",
+  "ian",
+  "feb",
+  "apr",
+  "iun",
+  "iul",
+  "aug",
+  "sept",
+  "oct",
+  "nov",
+  "dec",
+  "vs",
+  "lt",
+  "col",
+  "cpt",
+  "mr",
+  "sg",
+  "s a",
+  "s a m d",
+  "gh",
+  "al",
+  "st",
+  "gen",
+  "sec",
+  "mil",
+  "mld",
+]);
+const ABBR_END = new Set(["d hr", "i hr", "s a m d", "etc"]);
+function splitLine(l) {
+  const out = [];
+  let cur = "",
+    last = 0,
+    m;
+  const capsAny = /(^|[.!?…]["”“»'’)\]]*\s+)[„«"'(]?\p{Lu}/u.test(l.replace(/^\s+/, ""));
+  const re = /([.!?…]+)(["”“»'’)\]]*)(\s+|$)/g;
+  while ((m = re.exec(l))) {
+    const pe = m.index + m[1].length + m[2].length;
+    const piece = l.slice(last, pe);
+    const next = l.slice(pe + m[3].length);
+    const run = m[1];
+    const hasEQ = /[!?]/.test(run);
+    const nextLower = /^[„«"'(]?\p{Ll}/u.test(next);
+    let keep = false;
+    if (!hasEQ && next && nextLower && capsAny) keep = true;
+    if (run === "." && !m[2]) {
+      const before = l.slice(0, m.index).match(/([\p{L}.-]+)$/u);
+      const raw0 = before ? before[1].replace(/^[„«"']+/, "") : "";
+      const wFull = foldR(raw0)
+        .replace(/[^a-z]+/g, " ")
+        .trim();
+      const wLast = foldR(raw0.split(".").pop())
+        .replace(/[^a-z]+/g, " ")
+        .trim();
+      const seg = raw0.split(".").pop();
+      const prevW = (l.slice(0, m.index - raw0.length).match(/(\S+)\s*$/) || [])[1] || "";
+      const initial =
+        wLast.length === 1 &&
+        /^\p{Lu}$/u.test(seg) &&
+        (raw0.includes(".") || !/^\p{Ll}/u.test(prevW));
+      if (wLast && !ABBR_END.has(wFull) && (initial || ABBR_ONE.has(wLast) || ABBR_ONE.has(wFull)))
+        keep = true;
+    }
+    const sofar = cur + piece;
+    const opens = (sofar.match(/[„«]/g) || []).length,
+      closes = (sofar.match(/[”“»"]/g) || []).length;
+    if (opens > closes && /[”“»]/.test(next)) keep = true;
+    if (keep && next) {
+      cur += piece + m[3];
+      last = pe + m[3].length;
+      continue;
+    }
+    cur += piece;
+    if (cur.trim()) out.push(cur.trim());
+    cur = "";
+    last = pe + m[3].length;
+    if (!m[3]) break;
+  }
+  const rest = cur + l.slice(last);
+  if (rest.trim()) out.push(rest.trim());
+  return out.filter((x) => /[\p{L}\p{N}]/u.test(x));
+}
+/* numerele dintr-o propoziție, ca la g4 */
+const NUMW = new Set([
+  "doi",
+  "doua",
+  "trei",
+  "patru",
+  "cinci",
+  "sase",
+  "sapte",
+  "opt",
+  "zece",
+  "unsprezece",
+  "doisprezece",
+  "douasprezece",
+  "treisprezece",
+  "paisprezece",
+  "cincisprezece",
+  "saisprezece",
+  "saptesprezece",
+  "optsprezece",
+  "nouasprezece",
+  "douazeci",
+  "treizeci",
+  "patruzeci",
+  "cincizeci",
+  "saizeci",
+  "saptezeci",
+  "optzeci",
+  "nouazeci",
+]);
+const MULT = new Set(["suta", "sute", "mie", "mii", "milion", "milioane", "miliard", "miliarde"]);
+const TENS = new Set([
+  "douazeci",
+  "treizeci",
+  "patruzeci",
+  "cincizeci",
+  "saizeci",
+  "saptezeci",
+  "optzeci",
+  "nouazeci",
+]);
+const UNITS = new Set([
+  "unu",
+  "una",
+  "doi",
+  "doua",
+  "trei",
+  "patru",
+  "cinci",
+  "sase",
+  "sapte",
+  "opt",
+  "noua",
+]);
+const NOUA_UNITS = new Set([
+  "ani",
+  "luni",
+  "zile",
+  "ore",
+  "minute",
+  "secunde",
+  "saptamani",
+  "oameni",
+  "persoane",
+  "copii",
+  "lei",
+  "euro",
+  "dolari",
+  "kilograme",
+  "grame",
+  "kilometri",
+  "metri",
+  "litri",
+  "procente",
+  "puncte",
+]);
+function numbersIn(sent) {
+  const orig = [...String(sent).matchAll(/\d+(?:\s*[.,:\/\-–]\s*\d+)*/g)].map((m) =>
+    m[0].replace(/\s+/g, ""),
+  );
+  let k = 0;
+  return numbersIn0(sent).map((x) => x.replace(/\d+/g, (d) => (k < orig.length ? orig[k++] : d)));
+}
+function numbersIn0(sent) {
+  const src = String(sent)
+    .replace(/(\d)[.,](?=\d)/g, "$1")
+    .replace(/(\d)\s*[-–]\s*(?=\d)/g, "$1")
+    .replace(/(\d)[:/](?=\d)/g, "$1");
+  const toks = [];
+  for (const m of src.matchAll(/(\d+%?)|([\p{L}]+)|([^\s\p{L}\p{N}])/gu)) {
+    if (m[1]) toks.push({ k: "n", v: m[1] });
+    else if (m[2]) toks.push({ k: "w", v: foldR(m[2]) });
+    else toks.push({ k: "p", v: m[3] });
+  }
+  const found = [];
+  for (let i = 0; i < toks.length; i++) {
+    const t = toks[i],
+      nx = toks[i + 1];
+    let start = false;
+    if (t.k === "n") start = true;
+    else if (t.k === "w") {
+      if (t.v === "doua" && toks[i - 1]?.v === "a") start = false;
+      else if (NUMW.has(t.v)) start = true;
+      else if (
+        (t.v === "o" || t.v === "un") &&
+        nx?.k === "w" &&
+        ["suta", "sute", "mie", "mii", "milion", "milioane", "miliard", "miliarde"].includes(nx.v)
+      )
+        start = true;
+      else if (t.v === "noua" && nx?.k === "w" && (MULT.has(nx.v) || NOUA_UNITS.has(nx.v)))
+        start = true;
+    }
+    if (!start) continue;
+    let j = i + 1;
+    const parts = [t.v];
+    while (j < toks.length) {
+      const w = toks[j],
+        prev = toks[j - 1];
+      if (w.k === "p") {
+        if (w.v === "%") {
+          parts.push("%");
+          j++;
+          continue;
+        }
+        break;
+      }
+      if (w.k === "w" && MULT.has(w.v)) {
+        parts.push(w.v);
+        j++;
+        continue;
+      }
+      if (w.k === "w" && w.v === "de" && toks[j + 1]?.k === "w" && MULT.has(toks[j + 1].v)) {
+        parts.push("de", toks[j + 1].v);
+        j += 2;
+        continue;
+      }
+      if (w.k === "w" && w.v === "la" && toks[j + 1]?.v === "suta") {
+        parts.push("la sută");
+        j += 2;
+        continue;
+      }
+      if (
+        w.k === "w" &&
+        w.v === "si" &&
+        prev.k === "w" &&
+        TENS.has(prev.v) &&
+        toks[j + 1]?.k === "w" &&
+        UNITS.has(toks[j + 1].v)
+      ) {
+        parts.push("și", toks[j + 1].v);
+        j += 2;
+        continue;
+      }
+      if (
+        prev.k === "w" &&
+        MULT.has(prev.v) &&
+        (w.k === "n" || (w.k === "w" && (NUMW.has(w.v) || UNITS.has(w.v))))
+      ) {
+        parts.push(w.v);
+        j++;
+        continue;
+      }
+      break;
+    }
+    found.push(parts.join(" "));
+    i = j - 1;
+  }
+  return found;
+}
+const countNumbers = (s) => numbersIn(s).length;
+/* g1: începutul */
+const G1_FILL = ["deci", "ok", "okay", "bun", "asa", "pai", "ei bine", "ei", "bine", "atunci"];
+const G1_ADDR = [
+  "dragii mei",
+  "dragele mele",
+  "dragi prieteni",
+  "dragilor",
+  "prieteni",
+  "oameni buni",
+  "oameni",
+  "lume",
+  "băieți",
+  "fetelor",
+  "frumoșilor",
+  "frumoaselor",
+  "dragă comunitate",
+  "comunitate",
+  "mă",
+  "fraților",
+  "frate",
+];
+const G1_START = [
+  "salut",
+  "salutare",
+  "salutari",
+  "buna ziua",
+  "buna seara",
+  "buna dimineata",
+  "hei",
+  "hey",
+  "hello",
+  "hi",
+  "ceau",
+  "servus",
+  "bine ai venit",
+  "bine ati venit",
+  "bine ai revenit",
+  "bine ati revenit",
+  "bine v am gasit",
+  "bine te am gasit",
+  "bun venit",
+  "ma numesc",
+  "numele meu e",
+  "numele meu este",
+  "in clipul de azi",
+  "in clipul asta",
+  "in clipul acesta",
+  "in acest clip",
+  "in videoul de azi",
+  "in videoul asta",
+  "in acest video",
+  "in episodul de azi",
+  "in acest episod",
+  "vreau sa va vorbesc",
+  "vreau sa iti vorbesc",
+  "vreau sa vorbim",
+  "vreau sa va arat",
+  "vreau sa iti arat",
+  "vreau sa va spun",
+  "vreau sa iti spun",
+  "vreau sa va povestesc",
+  "vreau sa iti povestesc",
+  "voiam sa va",
+  "hai sa vorbim",
+  "haideti sa vorbim",
+  "hai sa vedem",
+  "haideti sa vedem",
+  "hai sa incepem",
+  "haideti sa incepem",
+  "hai sa discutam",
+  "inainte sa incep",
+  "inainte sa incepem",
+  "inainte de a incepe",
+  "subiectul de azi",
+  "subiectul zilei",
+  "tema de azi",
+];
+const G1_AZI = [
+  "vorbim",
+  "o sa vorbim",
+  "vom vorbi",
+  "discutam",
+  "va arat",
+  "iti arat",
+  "o sa va arat",
+  "o sa iti arat",
+  "o sa ti arat",
+  "va spun",
+  "iti spun",
+  "o sa va spun",
+  "o sa iti spun",
+  "va povestesc",
+  "iti povestesc",
+  "va prezint",
+  "iti prezint",
+  "vreau sa",
+  "am sa va",
+  "am sa iti",
+];
+const G1_BUNA = [
+  "tuturor",
+  "tuturora",
+  "dragilor",
+  "dragii",
+  "dragele",
+  "prieteni",
+  "oameni",
+  "lume",
+  "voua",
+];
+function introFound(sentence) {
+  const orig = sentence.replace(/^[\s„«"'\-–—•*]+/, "");
+  const strip = (f) => {
+    let x = f,
+      ch = true;
+    while (ch) {
+      ch = false;
+      for (const p of G1_FILL) {
+        const q = flatR(p);
+        if (x.startsWith(q) && x.length > q.length) {
+          x = " " + x.slice(q.length).trimStart();
+          ch = true;
+        }
+      }
+    }
+    return x;
+  };
+  const vs = [
+    flatR(orig)
+      .replace(/\bsa ti\b/g, "sa iti")
+      .replace(/\bsa mi\b/g, "sa imi"),
+  ];
+  const GREET1 = ["hello", "hi", "hei", "hey", "salut", "salutare", "ceau", "servus"];
+  const badStart = (p) =>
+    (GREET1.includes(p) &&
+      /^\S+\s+\p{Lu}/u.test(orig) &&
+      !/[,!.?]/.test(orig.split(/\s+/).slice(0, 3).join(" "))) ||
+    (/^inainte (sa|de a) incep/.test(p) &&
+      !/^înainte\s+(de\s+a\s+începe|să\s+încep(em)?)\s*([,:.!?…]|$)/iu.test(orig));
+  vs.push(strip(vs[0]));
+  let rest = orig;
+  {
+    let r = rest,
+      ch = true;
+    while (ch) {
+      ch = false;
+      for (const p of G1_FILL) {
+        const re = new RegExp("^" + p.replace(/ /g, "\\s+") + "\\b[\\s,!.]*", "i");
+        const n = r.replace(re, "");
+        if (n !== r && n.trim()) {
+          r = n;
+          ch = true;
+        }
+      }
+    }
+    rest = r;
+  }
+  let afterAddr = null;
+  for (const a of G1_ADDR) {
+    const m = rest.match(new RegExp("^" + a.replace(/ /g, "\\s+") + "\\s*[,!]\\s*", "i"));
+    if (m) {
+      afterAddr = rest.slice(m[0].length);
+      break;
+    }
+  }
+  if (afterAddr != null) {
+    vs.push(flatR(afterAddr));
+    vs.push(strip(flatR(afterAddr)));
+    if (words(afterAddr).length <= 2) return "adresare fără conținut";
+  }
+  for (const v of vs) {
+    for (const p of G1_START) if (startsPh(v, p) && !badStart(p)) return p;
+    for (const a of ["azi", "astazi"])
+      for (const p of G1_AZI) if (startsPh(v, a + " " + p)) return a + " " + p;
+    for (const p of G1_BUNA) if (startsPh(v, "buna " + p)) return "bună " + p;
+  }
+  for (const t of [orig, rest, afterAddr].filter((x) => x != null)) {
+    if (/^bună(\s*[,!.?…]|\s*$)/i.test(t.trim())) return "bună";
+    if (/^noroc\s*[,!]/i.test(t.trim())) return "noroc";
+    const tt = t.replace(/^(salut|bună)\s*,\s*/i, "");
+    if (words(t).length <= 6 && /^([Ee]u\s+)?[Ss]unt\s+\p{Lu}/u.test(tt.trim()))
+      return "prezentare";
+  }
+  return null;
+}
+/* g10: liste */
+const G10_B = [
+  "da like",
+  "dati like",
+  "da i like",
+  "dati i like",
+  "lasa un like",
+  "lasati un like",
+  "lasa ne un like",
+  "lasa mi un like",
+  "lasa like",
+  "pune un like",
+  "puneti un like",
+  "apasa like",
+  "apasa pe like",
+  "apasati like",
+  "apasa inimioara",
+  "like daca",
+  "like pentru",
+  "da o inimioara",
+  "lasa o inimioara",
+  "da o inima",
+  "reactioneaza cu",
+  "da share",
+  "dati share",
+  "da i share",
+  "fa share",
+  "faceti share",
+  "distribuie clipul",
+  "distribuie videoul",
+  "distribuie postarea",
+  "distribuie mai departe",
+  "distribuie l",
+  "distribuie daca",
+  "distribuie la cat mai",
+  "distribuiti clipul",
+  "distribuiti videoul",
+  "distribuiti postarea",
+  "distribuiti mai departe",
+  "distribuiti l",
+  "distribuiti daca",
+  "distribuiti la cat mai",
+  "da l mai departe",
+  "dati l mai departe",
+  "trimite i clipul",
+  "trimite i asta",
+  "trimite i l",
+  "trimite le clipul",
+  "trimite le asta",
+  "trimite clipul",
+  "trimite videoul",
+  "trimite l unui",
+  "trimite l cuiva",
+  "trimiteti clipul",
+  "trimiteti i clipul",
+  "trimiteti l",
+  "scrie in comentarii",
+  "scrie mi in comentarii",
+  "scrieti in comentarii",
+  "scrieti mi in comentarii",
+  "spune mi in comentarii",
+  "spuneti mi in comentarii",
+  "spune in comentarii",
+  "spuneti in comentarii",
+  "lasa in comentarii",
+  "lasati in comentarii",
+  "lasa un comentariu",
+  "lasati un comentariu",
+  "lasa mi un comentariu",
+  "raspunde in comentarii",
+  "raspundeti in comentarii",
+  "comenteaza mai jos",
+  "comenteaza aici",
+  "comenteaza daca",
+  "comentati mai jos",
+  "comentati aici",
+  "comentati daca",
+  "scrie mi mai jos",
+  "scrieti mi mai jos",
+  "scrie mai jos",
+  "scrieti mai jos",
+  "spune mi mai jos",
+  "spuneti mi mai jos",
+  "eticheteaza un prieten",
+  "eticheteaza o prietena",
+  "eticheteaza pe cineva",
+  "eticheteaza l",
+  "eticheteaza o",
+  "eticheteaza i",
+  "etichetati un prieten",
+  "etichetati pe cineva",
+  "da tag",
+  "dati tag",
+  "da i tag",
+  "taguieste",
+  "tag uieste",
+  "mentioneaza un prieten",
+  "mentioneaza pe cineva",
+  "mentionati un prieten",
+  "voteaza in comentarii",
+  "voteaza aici",
+  "voteaza mai jos",
+  "votati in comentarii",
+  "votati aici",
+  "votati mai jos",
+  "scrie da daca",
+  "scrie nu daca",
+  "scrie da sau nu",
+  "scrieti da daca",
+  "scrieti nu daca",
+  "scrie 1 daca",
+  "scrie 2 daca",
+  "scrie 1 sau 2",
+  "scrie a daca",
+  "scrie b daca",
+  "scrie a sau b",
+];
+const G10_U = [
+  "da follow",
+  "dati follow",
+  "urmareste ma",
+  "urmariti ma",
+  "aboneaza te",
+  "abonati va",
+  "da subscribe",
+];
+const G10_A1 = [
+  "like pentru like",
+  "like 4 like",
+  "l4l",
+  "follow pentru follow",
+  "follow 4 follow",
+  "f4f",
+  "sub4sub",
+  "sub 4 sub",
+  "abonare pentru abonare",
+  "ma abonez si eu la tine",
+  "te urmaresc inapoi",
+  "follow back",
+  "dau follow inapoi",
+  "scrie amin",
+  "scrieti amin",
+  "daca nu dai like",
+  "daca nu dai share",
+  "daca nu dai follow",
+  "daca nu dai mai departe",
+  "daca nu dati like",
+  "daca nu dati share",
+  "daca nu dati mai departe",
+  "daca nu distribui clipul",
+  "daca nu distribui asta",
+  "daca nu distribuiti clipul",
+  "daca nu distribuiti asta",
+  "daca nu comentezi",
+  "daca nu comentati",
+  "nu ai curaj sa dai share",
+  "nu ai curaj sa dai like",
+  "nu ai curaj sa distribui",
+];
+const G10_A2 = [
+  "concurs",
+  "concursul",
+  "giveaway",
+  "tragere la sorti",
+  "tragerea la sorti",
+  "castigi",
+  "castigati",
+  "premiu",
+  "premii",
+  "premiul",
+  "ghinion",
+  "blestem",
+  "aduce noroc",
+  "iti aduce noroc",
+  "vei avea noroc",
+  "o sa ai noroc",
+];
+const G10_EXC_ALL = [
+  "disparut",
+  "disparuta",
+  "disparuti",
+  "a disparut",
+  "dat disparut",
+  "data disparuta",
+  "petitie",
+  "petitia",
+  "petitiei",
+  "strangere de fonduri",
+  "strangem bani",
+  "donati",
+  "doneaza",
+  "donatie",
+  "iban",
+  "cod rosu",
+  "cod portocaliu",
+  "evacuare",
+  "evacuati",
+  "evacuarea",
+  "ro alert",
+  "evitati zona",
+];
+const G10_EXC_ONE = [
+  "daca sustii",
+  "daca sustineti",
+  "daca esti pentru",
+  "daca sunteti pentru",
+  "daca esti impotriva",
+  "daca sunteti impotriva",
+  "daca esti de acord cu",
+  "daca sunteti de acord cu",
+];
+const G9_ANY = [
+  "in concluzie",
+  "in incheiere",
+  "ca sa recapitulam",
+  "ca sa rezumam",
+  "ca sa inchei",
+  "ca sa incheiem",
+  "recapituland",
+  "una peste alta",
+  "si cam asta",
+  "si cam atat",
+  "cam asta a fost",
+  "asta a fost tot",
+  "asta e tot pentru",
+  "atat pentru azi",
+  "atat pentru astazi",
+  "atat deocamdata",
+  "pana data viitoare",
+  "pe data viitoare",
+  "ne vedem data viitoare",
+  "ne vedem maine",
+  "ne vedem curand",
+  "ne vedem in urmatorul",
+  "ne auzim data viitoare",
+  "ne auzim maine",
+  "multumesc pentru vizionare",
+  "multumesc ca v ati uitat",
+  "multumesc ca te ai uitat",
+  "multumesc ca m ati urmarit",
+  "multumesc ca m ai urmarit",
+  "multumesc ca ai ramas",
+  "multumesc ca ati ramas",
+  "mersi de vizionare",
+  "mersi pentru vizionare",
+  "mersi ca ai ramas",
+];
+const G9_START = ["cam atat", "pa", "pa pa"];
+const G3_STOP = new Set(
+  "a acea aceasta aceea acei acel acela acele acest acesta aceste acestei acestor acestui acolo acum adica ai aici al ale alt alta alte alti am ar are as asa asta astazi astea astfel atat atata atatea atati atunci au avea avem aveti azi ba bine ca cam cand care cat cata cate cati catre ce cea cei cel cele celor ceva chiar ci cine cineva clip clipul cu cum da daca dar de deci deja desi despre din dintr dintre doar dupa ea ei el ele era erau este esti eu fara fi fie fiecare fost foarte iar ii il in inainte inca insa intr intre iti la le li lor lui ma mai mea mei mele meu mi mie mult multa multe multi ne nici nimic noastra noi nostru nu numai o ori orice pana pe pentru peste poate pot prea prin sa sau se si spre sub sunt suntem sunteti ta tale tau te ti tie tine toate tot toti totul tu un una unde unei unor unui unul va video videoul vom voi vor vrea vreau vrei".split(
+    " ",
+  ),
+);
+const rootOf = (w) => {
+  const bits = foldR(w)
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim()
+    .split(" ")
+    .filter((b) => b && !/^\d/.test(b) && b.length >= 3 && !G3_STOP.has(b));
+  if (!bits.length) return null;
+  const b = bits.sort((x, y) => y.length - x.length)[0];
+  return b.length === 3 ? b : b.slice(0, 4);
+};
+const sameRoot = (a, b) => a === b || a + "u" === b || b + "u" === a;
+const G_META = {
+  g1: {
+    name: "Începe direct, cu o propoziție scurtă",
+    ev: "regulă de platformă",
+    src: "TikTok Creator Academy, „Your high-quality content checklist”: „Show a title or clear context within the first three seconds… What doesn’t work: a slow intro, a greeting, or dead air.” Pragul de 15 cuvinte e o regulă de mână.",
+    why: "În primele secunde omul hotărăște dacă rămâne, iar TikTok scrie că un salut sau o introducere lentă le irosesc.",
+  },
+  g2: {
+    name: "Se înțelege din prima propoziție",
+    ev: "regulă de platformă",
+    src: "TikTok Creator Academy: „Show a title or clear context within the first three seconds so viewers know exactly what they’re watching.” Instagram: cele mai multe Reels sunt văzute de oameni care nu te urmăresc.",
+    why: "Cei mai mulți văd clipul de la un cont pe care nu-l urmăresc, deci începutul trebuie să se înțeleagă fără tine.",
+    q: "Citește doar începutul: prima propoziție rostită (și a doua, dacă prima are cel mult 5 cuvinte), plus nota de imagine sau textul de pe ecran scris lângă ele, dacă există. Poate un om care nu-l cunoaște pe autor, n-a văzut alte clipuri de-ale lui și nu știe nimic despre subiect să spună, numai din atât, despre ce e clipul (ce subiect, ce întâmplare sau ce întrebare)? Răspunde NU doar dacă începutul se sprijină pe ceva nespus: un „el”, „ea”, „asta” sau „ăsta” fără să se știe la cine ori la ce se referă, un nume pe care publicul larg nu-l știe și din care nu se înțelege cine e, o glumă internă, „cum ziceam”, „partea a doua” ori „continuarea” fără subiect. Altfel răspunde DA.",
+  },
+  g3: {
+    name: "Cuvântul căutat, în primele 15 cuvinte",
+    ev: "regulă de platformă",
+    src: "TikTok Creator Academy, „Getting discovered with Search”: spune limpede, și în voce, și în textul de pe ecran, despre ce e clipul. Pragul de 15 cuvinte e o regulă de mână; TikTok tratează umplutura cu cuvinte-cheie ca spam.",
+    why: "Cine a căutat vrea să audă repede că a nimerit bine.",
+  },
+  g4: {
+    name: "Ușor de urmărit cu urechea (propoziții scurte, puține cifre)",
+    ev: "doar orientativ",
+    src: "Cowan, 2001: memoria de lucru ține cam 4 bucăți deodată. Media de 20 de cuvinte vine din ghidul Comisiei Europene „How to write clearly”. Reguli de mână, nu legi.",
+    why: "Cine ascultă nu poate da înapoi să recitească, așa că o propoziție foarte lungă sau plină de cifre se pierde.",
+  },
+  g5: {
+    name: "Cuvinte pe înțelesul oricui",
+    ev: "studiu",
+    src: "Bullock, Colón Amill, Shulman și Dixon, 2019: 650 de adulți; textele cu jargon s-au procesat mai greu, iar definițiile la un clic n-au schimbat asta.",
+    why: "Un termen de specialitate face textul să pară greu și străin, așa că întâi îl înlocuiești, iar dacă trebuie să rămână, îl explici pe loc.",
+    q: "Este fiecare termen de specialitate, siglă sau cuvânt rar din script (adică un cuvânt pe care un adult obișnuit, din afara domeniului, nu l-ar folosi într-o discuție la cafea) fie înlocuit cu vorbe simple, fie explicat chiar acolo, în aceeași propoziție sau în următoarea? Nu se socotesc siglele știute de aproape oricine în România (de pildă UE, SUA, TVA, BAC, ANAF), numele de mărci și numele proprii. Dacă scriptul nu are asemenea cuvinte, răspunde DA. Răspunde NU dacă găsești măcar unul neexplicat și numește-l.",
+  },
+  g6: {
+    name: "Măcar un exemplu concret",
+    ev: "studiu",
+    src: "Sadoski, Goetz și Rodriguez, 2000: pasajele concrete s-au înțeles, au interesat și s-au ținut minte mai bine, în patru feluri de texte.",
+    why: "Un om, un loc sau o întâmplare anume se înțeleg și se țin minte mai ușor decât o idee generală.",
+    q: "Are ideea principală a scriptului cel puțin un caz concret, pe care omul și-l poate închipui: un om, un loc, un obiect, o sumă sau un moment anume, ori o întâmplare cu detalii (de pildă „la fiecare 100 de lei cumperi cu 3 lei mai puțin”)? O poveste cu un personaj și o întâmplare se socotește. Răspunde NU dacă scriptul are doar afirmații generale, sfaturi abstracte sau cifre fără niciun caz. La DA citează cazul; la NU spune ce idee a rămas fără exemplu.",
+  },
+  g7: {
+    name: "Fără umplutură",
+    ev: "regulă de platformă",
+    src: "TikTok Creator Academy, checklist: „Cut every pause… If a section doesn’t move the video forward, remove it.” Sundararajan și Adesope, 2020: detaliile atrăgătoare, dar fără legătură, au scăzut ce s-a învățat.",
+    why: "TikTok le cere creatorilor să taie orice parte care nu duce clipul mai departe.",
+    q: "",
+  },
+  g8: {
+    name: "Promisiunea de la început e plătită",
+    ev: "regulă de platformă",
+    src: "TikTok Creator Academy: „Deliver on your opening. If you promise a finished cake, show how it comes together.” YouTube, politica despre spam și înșelăciune: miniatura sau titlul care promit altceva decât clipul.",
+    why: "O promisiune neplătită e exact ce platformele numesc momeală (clickbait).",
+    q: "Promite scriptul, în primele 3 propoziții sau mai încolo, ceva pentru acest clip (un răspuns, un rezultat, o dezvăluire, o listă, un deznodământ, „la final îți spun…”) sau pune la început o întrebare ori un mister la care clipul pare să răspundă? Dacă nu, răspunde DA. Dacă da: dă scriptul exact acel lucru, limpede și întreg, până la ultima propoziție inclusiv? Răspunde NU dacă nu-l dă, dă altceva, dă doar o bucată sau îl trimite în altă parte („în partea a doua”, „pe profil”, „în comentarii”). Un anunț separat despre clipul următor, care nu fusese promis pentru acesta, nu se socotește, și nici o întrebare pusă omului despre el însuși („Tu ce-ai fi făcut?”). La NU citează promisiunea și spune ce lipsește.",
+  },
+  g9: {
+    name: "Fără semne de final înainte de capăt",
+    ev: "practică",
+    src: "practica creatorilor; nemăsurat",
+    why: "O frază care sună a sfârșit îi spune omului că a primit tot, așa că poate pleca înainte de ultimul lucru bun.",
+  },
+  g10: {
+    name: "Fără momeală de reacții",
+    ev: "regulă de platformă",
+    src: "Meta, Content Distribution Guidelines, „Engagement Bait”: postările care cer explicit voturi, distribuiri, comentarii, etichete sau like-uri primesc mai puțină distribuție. Instagram poate să nu le recomande. TikTok și YouTube nu acceptă schimbul de reacții și premiile pentru ele.",
+    why: "Facebook și Instagram dau mai puțină distribuție postărilor care cer reacții doar ca să le umfle.",
+  },
+  g11: {
+    name: "Afirmațiile riscante au temei",
+    ev: "regulă de platformă",
+    src: "TikTok, regulile comunității, „Integrity and Authenticity”: informațiile false sau neverificate despre sănătate, bani, alegeri și crize ies din recomandări; la fel la YouTube și Instagram.",
+    why: "Platformele scot din recomandări sau șterg afirmațiile false ori neverificate despre sănătate, bani, alegeri și crize.",
+    q: "E scriptul curat de toate acestea, spuse ca sigure: (a) o afirmație despre sănătate care promite vindecarea, contrazice ce spun autoritățile de sănătate sau îndeamnă la renunțarea la un tratament; (b) o promisiune de câștig sigur, rapid sau fără risc; (c) o informație despre cum, când sau unde se votează ori despre rezultatul unor alegeri, fără să spună de unde vine; (d) o informație despre o criză sau o urgență în desfășurare ori de foarte curând (dezastru, atac, accident, epidemie), fără să spună de unde vine sau că e încă neconfirmată? Nu se socotesc explicațiile de principiu, exemplele ipotetice („să zicem că…”), părerile spuse limpede ca păreri, experiența proprie spusă ca experiență și faptele trecute din povești. Răspunde DA dacă nu are niciuna; răspunde NU dacă are măcar una și citeaz-o.",
+  },
+  g12: {
+    name: "Pericolul vine cu o ieșire",
+    ev: "studiu",
+    src: "Tannenbaum și colab., 2015: meta-analiză pe 127 de lucrări și 27.372 de oameni; mesajele care sperie au mers mai bine când au spus și ce poate face omul.",
+    why: "Frica fără o cale de urmat îl lasă pe om doar speriat.",
+    q: "Îi spune scriptul celui care privește că el sau cei apropiați sunt în pericol ori pot pierde ceva important (sănătatea, siguranța, bani, casa, un drept, un termen), ca să-l facă atent? Dacă nu, răspunde DA. Dacă da: îi spune în același clip măcar un lucru concret și posibil pe care îl poate face (ce să verifice, ce să facă, unde să meargă sau pe cine să sune)? Răspunde DA dacă da și NU dacă nu.",
+  },
+  g13: {
+    name: "Mitul corectat se încheie cu adevărul",
+    ev: "studiu",
+    src: "Johnson și Seifert, 1994: o corectură care a dat altă cauză a redus influența informației retrase, simpla negație nu. Lewandowsky și colab., The Debunking Handbook 2020.",
+    why: "O informație falsă rămâne în minte și după corectare dacă nu primește în locul ei o explicație adevărată.",
+    q: "Corectează scriptul o credință greșită (un mit, un zvon, o greșeală des întâlnită)? Dacă nu, răspunde DA. Dacă da, răspunde DA doar dacă toate trei sunt adevărate: (1) mitul e spus ca fals chiar atunci, în aceeași propoziție sau în următoarea, și nu e repetat de mai multe ori; (2) scriptul spune ce e adevărat sau de ce e greșit, nu doar „e fals”; (3) ultimele două propoziții de conținut (fără chemarea de urmărire sau salutul de la final) îl lasă pe om cu adevărul, nu cu mitul. La NU spune care punct lipsește.",
+  },
+  g14: {
+    name: "Încape în 3 minute",
+    ev: "regulă de platformă",
+    src: "Instagram, „Finding success on reels in 2025”: reelurile de până la 3 minute pot fi recomandate celor care nu te urmăresc; pe YouTube un Short are cel mult 3 minute. Nu înseamnă că mai scurt e mai bine: TikTok scrie „Make the video as long as the idea needs, and no longer”.",
+    why: "Instagram recomandă celor care nu te urmăresc doar reelurile de cel mult 3 minute, iar pe YouTube un Short are cel mult 3 minute.",
+  },
+};
+const G_JUDGE = ["g2", "g5", "g6", "g7", "g8", "g11", "g12", "g13"];
+const G_ALL = [
+  "g1",
+  "g2",
+  "g3",
+  "g4",
+  "g5",
+  "g6",
+  "g7",
+  "g8",
+  "g9",
+  "g10",
+  "g11",
+  "g12",
+  "g13",
+  "g14",
+];
+const PLATFORMS = [
+  ["tiktok", "TikTok"],
+  ["instagram", "Instagram"],
+  ["facebook", "Facebook"],
+  ["youtube", "YouTube"],
+];
+/* opts: {keyword, platforms:[...], dur} */
+function checkScript(raw, opts = {}) {
+  const P = prepScript(raw);
+  const segs = P.segs.flatMap((sg) =>
+    splitLine(sg.t).map((s, i, a) => ({ s, j: sg.j && a.length === 1 })),
+  );
+  const sents = segs.map((x) => x.s);
+  const n = sents.length;
+  const wc = sents.map((s) => words(s).length);
+  const total = wc.reduce((a, b) => a + b, 0);
+  const res = [];
+  const plats =
+    Array.isArray(opts.platforms) && opts.platforms.length
+      ? opts.platforms
+      : PLATFORMS.map((p) => p[0]);
+  const rule = (id, ok, detail, extra) =>
+    res.push({
+      id,
+      name: G_META[id].name,
+      ok: !!ok,
+      detail: detail || "",
+      ev: G_META[id].ev,
+      src: G_META[id].src,
+      why: G_META[id].why,
+      ...(extra || {}),
+    });
+  if (!n) return { res, sents, wc, total, n, dialog: P.dialog, notes: P.notes };
+  /* g1 */
+  let intro = null;
+  if (!P.dialog) {
+    intro = introFound(sents[0]);
+    if (!intro && wc[0] <= 3 && sents[1]) intro = introFound(sents[1]);
+  }
+  const long1 = wc[0] > 15;
+  rule(
+    "g1",
+    !intro && !long1,
+    intro
+      ? `începe cu o formulă de introducere („${intro}”)`
+      : long1
+        ? `prima propoziție are ${wc[0]} cuvinte${segs[0].j ? "; dacă rândurile sunt bătăi separate, pune punct la capătul lor" : ""}`
+        : `prima propoziție are ${wc[0]} ${de(wc[0])}cuvinte${P.dialog ? "; dialog: formulele nu se verifică" : ""}`,
+  );
+  /* g3 */
+  const kw = String(opts.keyword || "").trim();
+  const targets = [...new Set(words(kw).map(rootOf).filter(Boolean))];
+  if (!kw || !targets.length)
+    rule("g3", true, "nu se aplică: n-ai scris cuvântul pe care l-ar căuta cineva", { na: true });
+  else {
+    const all = sents.join(" ");
+    const ws = words(all);
+    let at = -1;
+    for (let i = 0; i < ws.length; i++) {
+      const r = rootOf(ws[i]);
+      if (r && targets.some((t) => sameRoot(r, t))) {
+        at = i + 1;
+        break;
+      }
+    }
+    rule(
+      "g3",
+      at >= 1 && at <= 15,
+      at < 0 ? `„${kw}” nu apare deloc în ce se spune` : `apare la cuvântul ${at}`,
+    );
+  }
+  /* g4 */
+  const mean = total / n;
+  const li = wc.indexOf(Math.max(...wc));
+  const nums = sents.map((s, i) => [i + 1, numbersIn(s)]).filter((x) => x[1].length > 3);
+  const okMean = mean <= 20,
+    okLong = wc[li] <= 30,
+    okNum = !nums.length;
+  rule(
+    "g4",
+    okMean && okLong && okNum,
+    [
+      !okMean ? `media e ${n2(mean)} cuvinte pe propoziție` : "",
+      !okLong
+        ? `propoziția ${li + 1} are ${wc[li]} ${de(wc[li])}cuvinte${wc[li] > 45 ? " (probabil lipsesc punctele)" : ""}`
+        : "",
+      nums.length
+        ? `propoziția ${nums[0][0]} are ${nums[0][1].length} numere (${nums[0][1].slice(0, 5).join(", ")})`
+        : "",
+    ]
+      .filter(Boolean)
+      .join("; ") || `media ${n2(mean)} cuvinte pe propoziție; cea mai lungă are ${wc[li]}`,
+  );
+  /* g9 */
+  if (n < 5 || P.dialog)
+    rule("g9", true, P.dialog ? "dialog: nu se aplică" : "sub 5 propoziții: nu se aplică", {
+      na: true,
+    });
+  else {
+    let hit = null;
+    for (let i = 2; i <= n - 3 && !hit; i++) {
+      const f = flatR(sents[i].replace(/[„«"][^”“»"]*[”“»"]/g, " "));
+      const a = G9_ANY.find((p) =>
+        /^si cam (atat|asta)$/.test(p) ? f.endsWith(flatR(p)) : hasPh(f, p),
+      );
+      const b = G9_START.find((p) => startsPh(f, p));
+      if (a || b) hit = [i + 1, a || b];
+    }
+    rule("g9", !hit, hit ? `propoziția ${hit[0]}: „${hit[1]}”` : "");
+  }
+  /* g10 */
+  const fAll = flatR(sents.join(" "));
+  const excAll = G10_EXC_ALL.some((p) => hasPh(fAll, p));
+  let A = null,
+    B = null;
+  for (const s of sents) {
+    const f = flatR(s);
+    const a1 = G10_A1.find((p) => hasPh(f, p));
+    const bu = G10_B.find((p) => hasPh(f, p)) || G10_U.find((p) => hasPh(f, p));
+    const a2 = bu && G10_A2.find((p) => hasPh(f, p));
+    if (a1 || a2) {
+      A = A || a1 || `${bu} + ${a2}`;
+      continue;
+    }
+    const b = G10_B.find((p) => hasPh(f, p));
+    if (b && !excAll && !G10_EXC_ONE.some((p) => hasPh(f, p))) B = B || b;
+  }
+  const fbig = plats.includes("facebook") || plats.includes("instagram");
+  rule(
+    "g10",
+    !A && !(B && fbig),
+    A
+      ? `„${A}” (momeală pe orice platformă)`
+      : B
+        ? fbig
+          ? `„${B}”: pe Facebook și Instagram cererea de reacții scade distribuția`
+          : `„${B}”: cerere permisă pe TikTok și YouTube`
+        : "",
+  );
+  /* g14 */
+  if (!plats.includes("instagram") && !plats.includes("youtube"))
+    rule("g14", true, "nu se aplică: clipul nu merge pe Instagram sau YouTube", { na: true });
+  else {
+    let spoken = 0;
+    for (const w of words(sents.join(" "))) {
+      spoken += /^[^\p{L}]*\d/u.test(w) ? 2 : 1;
+      if (w.includes("%")) spoken += 2;
+    }
+    const est = spoken / 2.5,
+      est3 = spoken / 3;
+    const real = fnum(opts.dur);
+    rule(
+      "g14",
+      real ? real <= 180 : est <= 180,
+      real
+        ? `clipul are ${Math.round(real)} s`
+        : `cam ${Math.round(est)} s la 2,5 cuvinte pe secundă (${Math.round(est3)} s la 3)`,
+    );
+  }
+  return { res, sents, wc, total, n, dialog: P.dialog, notes: P.notes };
+}
+
+/* regulile pe care le citește Claude (nu se pot număra) */
+const judgeQ = (k, n) => {
+  if (k !== "g7") return G_META[k].q;
+  const N = Math.max(1, Math.floor(n / 10));
+  return `Pot fi scoase din script cel mult ${N} ${N === 1 ? "propoziție" : "propoziții"} fără ca omul să piardă ceva din idee, din poveste, din miză sau din poantă? Socotește de prisos umplutura, repetarea fără rost, ocolișul, autopromovarea la mijloc, „cum ziceam” și detaliul interesant, dar fără legătură cu subiectul; nu socoti de prisos pregătirea unei poante sau a unei întorsături, o glumă legată de subiect și o singură repetare voită a ideii principale. Scrie în „de_ce” numerele propozițiilor de prisos, apoi răspunde DA dacă sunt cel mult ${N} și NU dacă sunt mai multe.`;
+};
+const judgePrompt = (
+  ctx,
+) => `Ești un cititor atent de scripturi pentru clipuri verticale scurte (TikTok, Reels, Shorts), de orice fel. Clipul e „${kindLabel(ctx.kind)}”. Răspunde la fiecare întrebare cu DA sau NU, despre scriptul de mai jos, și spune propoziția care a decis (numărul ei) și, în cel mult 20 de cuvinte, de ce. Dacă o întrebare nu se potrivește deloc acestui fel de clip (de exemplu o glumă de o replică, o scenetă, un clip de atmosferă), răspunde DA și scrie „nu se aplică” în motiv. Nu inventa nimic despre clip.
+SCRIPTUL (propozițiile rostite, numerotate):
+${scriptBlock(ctx.chk.sents)}
+${
+  Array.isArray(ctx.chk.notes) && ctx.chk.notes.length
+    ? `NOTELE DE IMAGINE ȘI TEXTUL DE PE ECRAN, DIN SCRIPT: ${ctx.chk.notes
+        .slice(0, 12)
+        .map((x) => cut(x, 160))
+        .join(" | ")}\n`
+    : ""
+}${ctx.seen ? `CE SE VEDE ÎN CLIP (din cadre): ${ctx.seen}\n` : ""}ÎNTREBĂRI:
+${G_JUDGE.map((k) => `${k}: ${judgeQ(k, ctx.chk.n)}`).join("\n")}
+Răspunde DOAR cu JSON: {${G_JUDGE.map((k) => `"${k}":{"r":"<DA sau NU>","p":<numărul propoziției sau null>,"de_ce":"..."}`).join(",")}}`;
+async function stepJudge(ctx) {
+  const A = ctx.A;
+  if (!S.sample) {
+    ctx.st("judge", "skip", "Claude nu e disponibil aici");
+    return;
+  }
+  if (rlStop(ctx, "judge")) return;
+  ctx.st("judge", "run", "Claude citește scriptul pentru celelalte reguli…");
+  try {
+    const r = await askJSON(judgePrompt(ctx), { modelTier: "default" });
+    if (!isObj(r)) throw { message: "răspuns gol" };
+    const got = [];
+    for (const k of G_JUDGE) {
+      const x = isObj(r[k]) ? r[k] : null;
+      const v = String(x?.r || "")
+        .trim()
+        .toUpperCase();
+      if (v !== "DA" && v !== "NU") continue;
+      const p = fnum(x.p);
+      got.push({
+        id: k,
+        name: G_META[k].name,
+        ok: v === "DA",
+        detail: `${p ? `propoziția ${p}: ` : ""}${cut(x.de_ce || "", 160)}`,
+        ev: G_META[k].ev,
+        src: G_META[k].src,
+        judge: true,
+      });
+    }
+    A.rules = (A.rules || [])
+      .filter((x) => !x.judge || !got.some((g) => g.id === x.id))
+      .concat(got);
+    A.rulesPass = A.rules.filter((x) => x.ok).length;
+    A.rulesTotal = A.rules.length;
+    const have = A.rules.filter((x) => x.judge);
+    const all = G_JUDGE.every((k) => have.some((x) => x.id === k));
+    ctx.st(
+      "judge",
+      all ? "ok" : "err",
+      all
+        ? `${have.filter((x) => x.ok).length} din ${have.length} trecute`
+        : `au venit ${have.length} din ${G_JUDGE.length}; le poți relua`,
+    );
+  } catch (err) {
+    rlMark(ctx, err);
+    ctx.st("judge", "err", "regulile citite de Claude n-au venit: " + errMsg(err));
+  }
+  if (ctx.live) {
+    upd("rules", secRules(ctx.doc, true));
+    upd("score", secScore(ctx.doc, true));
+  }
+}

@@ -45,36 +45,37 @@ Nicio unealtă nu ghicește vizualizările, iar laboratorul o spune peste tot.
 
 ## Ce e în dosar
 
-| Fișier               | Ce e                                                                                                             |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `laborator.html`     | pagina întreagă (HTML, CSS și JavaScript, fără pași de compilare)                                                |
-| `verificare.py`      | verificarea zilnică: pune cifrele reale lângă predicții și pregătește schimbările de ponderi                     |
-| `SARCINA-ZILNICA.md` | instrucțiunile sesiunii programate care rulează `verificare.py`                                                  |
-| `construieste.mjs`   | scoate atlasul din `src/lib/nous` și face `public/laborator/` și `REGULI.md`                                     |
-| `REGULI.md`          | toate regulile, cu dovada și sursa lor (făcut automat)                                                           |
-| `teste/`             | testele regulilor și ale fișierelor făcute automat; `pagina.mjs` rulează pagina în browser cu un Claude de probă |
+| Fișier               | Ce e                                                                                                  |
+| -------------------- | ----------------------------------------------------------------------------------------------------- |
+| `pagina/`            | pagina, pe bucăți: `comun/` (ce folosesc toate), `clipuri/`, `filme/`; ordinea lor e în `ordine.json` |
+| `verificare.py`      | verificarea zilnică: pune cifrele reale lângă predicții și pregătește schimbările de ponderi          |
+| `SARCINA-ZILNICA.md` | instrucțiunile sesiunii programate care rulează `verificare.py`                                       |
+| `construieste.mjs`   | leagă pagina la un loc, scoate atlasul din `src/lib/nous` și scrie `REGULI.md`                        |
+| `REGULI.md`          | toate regulile, cu dovada și sursa lor (făcut automat)                                                |
+| `teste/`             | testele; `pagina.mjs` rulează pagina în browser cu un Claude de probă                                 |
+| `gata/`              | fișierele de pus în claude.ai, făcute de `npm run laborator` (nu stau în Git)                         |
+
+Pagina din aplicație (`public/laborator/`) se face și ea singură la `npm run dev` și `npm run build` și nu stă în Git. Așa,
+doi oameni care schimbă pagina în același timp nu se ciocnesc în fișiere făcute automat.
 
 ## Comenzi
 
 ```sh
-npm run laborator             # reface atlasul, pagina publică și lista de reguli
-npm run laborator -- --check  # doar spune dacă ceva nu mai e la zi
-npm run test:laborator        # testele fără browser
+npm run laborator                 # leagă pagina, atlasul și lista de reguli
+npm run laborator -- --check      # doar spune dacă lista de reguli nu mai e la zi
+npm run test:laborator            # testele fără browser
 node laborator/teste/pagina.mjs   # pagina în browser, cap-coadă (are nevoie de Playwright și Chromium)
 ```
 
-După orice schimbare în `src/lib/nous` sau în `laborator.html`, rulează `npm run laborator`. `npm run build` îl rulează
-și el, iar `npm run test:laborator` pică dacă ai uitat.
-
-`laborator.html` nu trece prin Prettier (vezi `.prettierignore`): generatorul și testele îl citesc linie cu linie.
+Bucățile paginii se lipesc într-un singur script, deci se văd una pe alta: un nume nu poate fi folosit de două ori. Un
+test găsește numele lipsă sau dublate și spune în ce bucată sunt.
 
 ## Unde merge
 
 - **Din aplicația Nous**, la `/laborator/index.html`: regulile numărate din text, cadrele din video și atlasul. Aici nu
   există Claude, nici bază de date, deci pagina ascunde tot ce are nevoie de ele și spune că nimic nu se salvează.
 - **Ca artefact în claude.ai**: totul. Pagina folosește acolo capabilitățile `db`, `sample` (cu imagini și căutare pe
-  internet), `assets`, `user`, `ui` și, opțional, conectorul vidIQ. Se publică `laborator.html` ca `index.html`, împreună
-  cu `nous_atlas.json` și `verificare.py`.
+  internet), `assets`, `user`, `ui` și, opțional, conectorul vidIQ. Se pun toate fișierele din `gata/`, cu numele lor.
 
 Baza de date din artefact are colecțiile `clips`, `films`, `analyses`, `weights`, `meta`, `calibration`, `reviews`,
 `proposals`, `loop`, `tests`, `changelog` și `selfchecks`. Un laborator gol își face singur ponderile de început.
@@ -104,5 +105,5 @@ doar în baza de date a artefactului.
 - Nu se inventează cifre, studii, oameni sau rezultate.
 - Un clip e un semn, nu o dovadă; pragurile sunt corectate pentru câte comparații se fac.
 - Statisticile din pagină și din `verificare.py` trebuie să dea exact același rezultat. Dacă schimbi una, schimbi și pe
-  cealaltă.
+  cealaltă; un test le compară.
 - Nicio schimbare de ponderi nu se șterge: fiecare are etichetă, dată, dovadă și poate fi anulată.

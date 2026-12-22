@@ -1,11 +1,11 @@
-// Face varianta laboratorului care merge din aplicația Nous:
-//   1. scoate atlasul din src/lib/nous (aceleași legi și același statut ca în aplicație) în
-//      public/laborator/nous_atlas.json;
-//   2. pune pagina laborator/laborator.html în public/laborator/index.html, cu antetul unui document întreg și cu
-//      drumul înapoi spre aplicație;
-//   3. scrie laborator/REGULI.md din regulile aflate chiar în pagină.
+// Leagă laboratorul la un loc:
+//   1. scoate atlasul din src/lib/nous (aceleași legi și același statut ca în aplicație);
+//   2. lipește pagina din bucățile din laborator/pagina, în ordinea din ordine.json;
+//   3. scrie public/laborator/ (varianta deschisă din aplicația Nous) și laborator/gata/ (fișierele de pus în claude.ai);
+//   4. scrie laborator/REGULI.md din regulile aflate chiar în pagină.
+// Doar REGULI.md stă în Git. Restul se refac singure la `npm run dev` și `npm run build`, deci nu se bat cap în cap.
 // Rulare: npm run laborator        (doar verificare, fără să scrie: npm run laborator -- --check)
-// `npm run build` îl pornește singur, cu --bland: dacă ceva nu merge aici, aplicația se construiește oricum.
+// Cu --bland, o greșeală de aici e doar un avertisment: aplicația pornește și se construiește oricum.
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -85,7 +85,27 @@ export async function atlasFromApp() {
 export const atlasJson = (entries) =>
   `[\n${entries.map((entry) => JSON.stringify(entry)).join(",\n")}\n]\n`;
 
-export const pageSource = () => fs.readFileSync(at("laborator/laborator.html"), "utf8");
+// ---------- pagina, din bucăți ----------
+const piece = (name) => fs.readFileSync(at("laborator/pagina", name), "utf8");
+export const pieces = () => JSON.parse(piece("ordine.json")).js;
+export const pageScript = () =>
+  pieces()
+    .map((name) => `/* ===== ${name} ===== */\n${piece(name)}`)
+    .join("\n");
+
+export const pageSource = () =>
+  `${piece("comun/cap.html")}<style>
+${piece("comun/stil.css")}</style>
+${piece("comun/corp.html")}<script>
+{
+${pageScript()}}
+</script>
+${piece("comun/dupa.html")}`;
+
+// Funcțiile și regulile din bucățile care doar citesc text, fără browser. Bucățile cu ecranul nu se pot încărca așa.
+const READERS = ["comun/baza.js", "clipuri/text.js", "filme/text.js", "filme/pasi.js"];
+export const fromPage = (names, files = READERS) =>
+  new Function(`${files.map(piece).join("\n")}\nreturn {${names.join(",")}};`)();
 
 export const standalone = (page) =>
   `<!doctype html>
@@ -95,18 +115,7 @@ ${page}
 </body></html>
 `;
 
-// Citește o listă de reguli chiar din pagină. `scope` = numele pe care lista le folosește din restul paginii.
-function objectIn(page, name, scope = {}) {
-  const start = page.indexOf(`const ${name}={`);
-  if (start < 0) return null;
-  const end = page.indexOf("}};", start);
-  const source = page.slice(start + `const ${name}=`.length, end + 2);
-  return Function(...Object.keys(scope), `return ${source}`)(...Object.values(scope));
-}
-
-const stringIn = (page, name) => page.match(new RegExp(`const ${name}='([^']*)';`))?.[1] ?? "";
-
-export function rulesDoc(page) {
+export function rulesDoc() {
   const table = (meta) =>
     Object.entries(meta)
       .map(
@@ -114,33 +123,44 @@ export function rulesDoc(page) {
           `### ${id}. ${rule.name}\n\n- **Dovada:** ${rule.ev}\n- **De ce contează:** ${rule.why}\n- **De unde:** ${rule.src}\n${rule.q ? `- **Întrebarea pusă lui Claude:** ${rule.q}\n` : ""}`,
       )
       .join("\n");
-  const clip = objectIn(page, "G_META");
-  const film = objectIn(page, "Y_META", { G_META: clip, YT: stringIn(page, "YT") });
+  const { G_META: clip, Y_META: film } = fromPage(["G_META", "Y_META"]);
   return `# Regulile laboratorului
 
-Fișier făcut automat din \`laborator/laborator.html\` (\`npm run laborator\`). Nu-l schimba de mână.
+Fișier făcut automat din regulile paginii (\`npm run laborator\`). Nu-l schimba de mână.
 
 Eticheta spune de unde vine regula: ghidul unei platforme, un studiu, practica creatorilor sau doar o orientare.
 Niciuna nu spune câte vizualizări iei.
 
 ## Clipuri scurte
 
-${table(clip)}${film ? `\n## Filme lungi de YouTube\n\n${table(film)}` : ""}`;
+${table(clip)}
+## Filme lungi de YouTube
+
+${table(film)}`;
+}
+
+// Ce stă în Git trebuie să fie la zi; restul doar se reface.
+export const TRACKED = ["laborator/REGULI.md"];
+
+export async function outputs() {
+  const page = pageSource();
+  const atlas = atlasJson(await atlasFromApp());
+  return {
+    "public/laborator/index.html": standalone(page),
+    "public/laborator/nous_atlas.json": atlas,
+    "laborator/gata/index.html": page,
+    "laborator/gata/nous_atlas.json": atlas,
+    "laborator/gata/verificare.py": fs.readFileSync(at("laborator/verificare.py"), "utf8"),
+    "laborator/REGULI.md": rulesDoc(),
+  };
 }
 
 async function build(check) {
-  const page = pageSource();
-  const entries = await atlasFromApp();
-  const files = {
-    "public/laborator/nous_atlas.json": atlasJson(entries),
-    "public/laborator/index.html": standalone(page),
-    "laborator/REGULI.md": rulesDoc(page),
-  };
   let stale = 0;
-  for (const [name, text] of Object.entries(files)) {
+  for (const [name, text] of Object.entries(await outputs())) {
     const file = at(name);
-    const same = fs.existsSync(file) && fs.readFileSync(file, "utf8") === text;
-    if (same) continue;
+    if (fs.existsSync(file) && fs.readFileSync(file, "utf8") === text) continue;
+    if (check && !TRACKED.includes(name)) continue;
     stale++;
     if (!check) {
       fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -148,9 +168,7 @@ async function build(check) {
     }
     console.log(`${check ? "trebuie refăcut" : "scris"}: ${name}`);
   }
-  console.log(
-    `${entries.length} legi în atlas; ${stale ? `${stale} fișiere ${check ? "vechi" : "scrise"}` : "totul e la zi"}`,
-  );
+  if (!stale) console.log("laboratorul e la zi");
   if (check && stale) process.exitCode = 1;
 }
 

@@ -1,6 +1,6 @@
 # Regulile laboratorului
 
-Fișier făcut automat din `laborator/laborator.html` (`npm run laborator`). Nu-l schimba de mână.
+Fișier făcut automat din regulile paginii (`npm run laborator`). Nu-l schimba de mână.
 
 Eticheta spune de unde vine regula: ghidul unei platforme, un studiu, practica creatorilor sau doar o orientare.
 Niciuna nu spune câte vizualizări iei.

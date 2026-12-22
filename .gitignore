@@ -5,3 +5,6 @@ dist/
 .env.local
 .agents/
 *.log
+# Făcute singure la `npm run dev`, `npm run build` și `npm run laborator`.
+public/laborator/
+laborator/gata/

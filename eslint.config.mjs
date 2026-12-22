@@ -15,6 +15,9 @@ export default tseslint.config(
       ".nitro/**",
       "node_modules/**",
       "src/routeTree.gen.ts",
+      // Pieces of one script: they are linted together, assembled, in laborator/teste/la-zi.test.mjs.
+      "laborator/pagina/**",
+      "laborator/gata/**",
     ],
   },
   js.configs.recommended,

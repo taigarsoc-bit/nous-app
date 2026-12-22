@@ -1,0 +1,980 @@
+/* ---------- analysis run ---------- */
+const stepTxt = { run: "lucrează…", ok: "gata", err: "n-a mers", skip: "sărit", wait: "așteaptă" };
+function setStep(id, st, txt) {
+  const li = $("#st-" + id);
+  if (!li) return;
+  li.dataset.s = st;
+  if (txt != null) li.querySelector(".b").textContent = txt;
+}
+/* ---------- felul clipului (general, pentru orice creator) ---------- */
+const KINDS = [
+  ["poveste", "poveste (ce i s-a întâmplat cuiva)"],
+  ["explicativ local", "explicativ despre un loc anume"],
+  ["explicativ judet", "explicativ despre o zonă întreagă"],
+  ["educativ", "educativ, sfaturi, cum se face"],
+  ["umor", "umor, scenetă"],
+  ["stire", "știre, actualitate"],
+  ["opinie", "părere, comentariu, text vorbit"],
+  ["altul", "altul"],
+];
+const kindLabel = (k) =>
+  (KINDS.find((x) => x[0] === k) || [null, typeof k === "string" && k ? k : "nespecificat"])[1];
+const scriptBlock = (sents) => sents.map((s, i) => `${i + 1}. ${s}`).join("\n");
+const secTxt = (t) => (Math.round(t * 10) / 10).toLocaleString("ro-RO") + " s";
+const errMsg = (e) =>
+  ({
+    rate_limited: "ai atins limita de folosire a lui Claude; reia mai târziu",
+    invalid_json: "răspunsul n-a avut forma cerută",
+    not_granted: "n-ai permis paginii să-l folosească pe Claude",
+    image_rejected: "Claude n-a primit imaginile",
+    images_unavailable: "aici Claude nu poate primi imagini",
+    prompt_too_large: "cererea a fost prea mare",
+    upstream_error: "legătura cu Claude s-a întrerupt",
+    refused: "Claude a refuzat cererea",
+    empty_completion: "Claude n-a scris nimic",
+  })[e?.code] ||
+  e?.message ||
+  e?.code ||
+  "n-a mers";
+/* un răspuns care nu e JSON curat: iau obiectul din el; dacă e tăiat la mijloc, păstrez elementele întregi */
+function salvageJSON(t) {
+  if (typeof t !== "string") return null;
+  const a = t.indexOf("{");
+  if (a < 0) return null;
+  const s = t.slice(a);
+  const b = s.lastIndexOf("}");
+  if (b > 0) {
+    try {
+      return JSON.parse(s.slice(0, b + 1));
+    } catch {}
+  }
+  for (let k = s.lastIndexOf("},"), n = 0; k > 0 && n < 40; k = s.lastIndexOf("},", k - 1), n++) {
+    try {
+      return JSON.parse(s.slice(0, k + 1) + "]}");
+    } catch {}
+  }
+  return null;
+}
+/* dacă aici Claude nu poate primi imagini, pasul merge o dată fără ele (altă cerere, nu o repetare) și nu mai trimite imagini */
+async function callImg(ctx, make) {
+  try {
+    const r = await make(ctx.pack?.blobs);
+    if (ctx.pack) ctx.A.imagesSent = Math.max(ctx.A.imagesSent || 0, ctx.pack.blobs.length);
+    return r;
+  } catch (err) {
+    if (ctx.pack && (err?.code === "images_unavailable" || err?.code === "image_rejected")) {
+      ctx.pack = null;
+      ctx.imgDropped = errMsg(err);
+      if (S.packs) delete S.packs[ctx.doc.slug];
+      const f = ctx.A.state.frames;
+      if (isObj(f) && f.s === "ok") {
+        f.m =
+          String(f.m || "").replace(/; (Claude (le )?primește|dar aici Claude n-a putut).*$/, "") +
+          "; dar aici Claude n-a putut primi imaginile, deci judecă doar textul";
+        if (ctx.live) setStep("frames", "ok", f.m);
+      }
+      return await make(undefined);
+    }
+    throw err;
+  }
+}
+async function askJSON(prompt, opts) {
+  const o = { ...opts, ...(S.noCache ? { cache: false } : {}) };
+  try {
+    return await S.sample.json(prompt, o);
+  } catch (err) {
+    if (err?.code === "invalid_json") {
+      const v = salvageJSON(err.text);
+      if (v != null) {
+        if (typeof v === "object") Object.defineProperty(v, "__cut", { value: true });
+        return v;
+      }
+    }
+    throw err;
+  }
+}
+/* o limită atinsă oprește restul cererilor din această rulare; pașii rămași se pot relua mai târziu */
+const rlStop = (ctx, k) => {
+  if (!ctx.rl) return false;
+  ctx.st(k, "err", "n-a pornit: ai atins limita de folosire a lui Claude; reia mai târziu");
+  return true;
+};
+const rlMark = (ctx, err) => {
+  if (err?.code === "rate_limited") ctx.rl = true;
+};
+
+/* ---------- cadrele: multe, puse în grile, ca să încapă în limita de imagini a lui Claude ---------- */
+function seekTo(v, t) {
+  return new Promise((res, rej) => {
+    let done = false;
+    const onS = () => fin(true);
+    const fin = (ok) => {
+      if (done) return;
+      done = true;
+      clearTimeout(to);
+      v.removeEventListener("seeked", onS);
+      ok ? res() : rej(new Error("seek"));
+    };
+    const to = setTimeout(() => fin(false), 7000);
+    v.addEventListener("seeked", onS);
+    try {
+      v.currentTime = t;
+    } catch {
+      fin(false);
+    }
+  });
+}
+const packNote = (p) =>
+  p && p.part
+    ? p.part === 1
+      ? "prima imagine cu cadre salvată atunci"
+      : `primele ${p.part} imagini cu cadre salvate atunci`
+    : "grila de cadre salvată atunci";
+const cadreN = (n) => (+n === 1 ? "un cadru" : `${n} ${de(n)}cadre`);
+const packDesc = (p) => (!p ? "" : p.frames ? cadreN(p.frames) : packNote(p));
+const painted = (v) =>
+  new Promise((r) => {
+    let d = false;
+    const go = () => {
+      if (!d) {
+        d = true;
+        r();
+      }
+    };
+    try {
+      v.requestVideoFrameCallback?.(go);
+    } catch {}
+    setTimeout(go, 250);
+  });
+const frameStep = (dur) => (dur <= 40 ? 2 : dur <= 100 ? 2.5 : Math.max(2.5, dur / 40));
+function frameTimes(dur) {
+  const t = [0.3];
+  if (dur > 2) t.push(1.5);
+  if (dur > 3.5) t.push(3);
+  const st = frameStep(dur);
+  for (let x = 5; x < dur - 0.3 && t.length < 44; x += st) t.push(Math.round(x * 10) / 10);
+  return t;
+}
+function sentAt(chk, dur, t) {
+  const tot = chk.total || 0;
+  if (!tot || !dur) return null;
+  let acc = 0;
+  for (let i = 0; i < chk.n; i++) {
+    acc += chk.wc[i];
+    if ((acc / tot) * dur >= t) return i + 1;
+  }
+  return chk.n || null;
+}
+async function extractFrames(file, chk, onFrame, o = {}) {
+  const url = URL.createObjectURL(file);
+  const v = document.createElement("video");
+  v.muted = true;
+  v.playsInline = true;
+  v.preload = "auto";
+  try {
+    await new Promise((res, rej) => {
+      const to = setTimeout(() => rej(new Error("Clipul nu s-a deschis în 20 s.")), 20000);
+      v.addEventListener(
+        "loadeddata",
+        () => {
+          clearTimeout(to);
+          res();
+        },
+        { once: true },
+      );
+      v.addEventListener(
+        "error",
+        () => {
+          clearTimeout(to);
+          rej(new Error("Clipul nu se poate citi în acest browser."));
+        },
+        { once: true },
+      );
+      v.src = url;
+    });
+    const dur = v.duration;
+    if (!isFinite(dur) || dur <= 0) throw new Error("Clipul nu are o durată pe care s-o pot citi.");
+    const times = (o.times || frameTimes)(dur);
+    const W = o.w || 360;
+    const cv = document.createElement("canvas");
+    cv.width = W;
+    cv.height = Math.round(((v.videoHeight || 640) * W) / (v.videoWidth || 360));
+    const cx = cv.getContext("2d");
+    const out = [];
+    let failed = 0;
+    let streak = 0;
+    for (let i = 0; i < times.length; i++) {
+      const t = times[i];
+      let ok = false;
+      for (let a = 0; a < 2 && !ok; a++) {
+        try {
+          await seekTo(v, a ? Math.max(0, t - 0.2) : t);
+          await painted(v);
+          ok = true;
+        } catch {}
+      }
+      if (!ok) {
+        failed++;
+        streak++;
+        onFrame(null, i, times.length);
+        if (!out.length && streak >= 3)
+          throw new Error(
+            "browserul acesta nu sare la momentele din clip, deci nu pot scoate cadre; încearcă alt browser sau pune linkul și bifează vidIQ",
+          );
+        continue;
+      }
+      streak = 0;
+      try {
+        cx.drawImage(v, 0, 0, cv.width, cv.height);
+        const blob = await new Promise((r) => cv.toBlob(r, "image/jpeg", 0.8));
+        if (!blob) {
+          failed++;
+          continue;
+        }
+        const p = sentAt(chk, dur, t);
+        out.push({
+          t,
+          blob,
+          p,
+          label: (o.lab || secTxt)(t) + (p ? ` · prop. ${p}` : ""),
+          url: URL.createObjectURL(blob),
+        });
+        onFrame(out.at(-1), i, times.length);
+      } catch {
+        failed++;
+      }
+    }
+    return { frames: out, dur, failed, planned: times.length, step: frameStep(dur) };
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+/* imaginile pentru Claude: primul cadru întreg, apoi grile cu câte 4–16 cadre, fiecare cu secunda și propoziția scrise pe el */
+async function frameGrids(fr, lim) {
+  const frames = fr.frames;
+  if (!frames.length || !lim?.images) return null;
+  const maxN = Math.max(1, Math.floor(fnum(lim.images.maxCount) || 1));
+  const maxB = fnum(lim.images.maxInputBytes) || 4e6;
+  const enc = async (cv) => {
+    for (const q of [0.82, 0.7, 0.55]) {
+      const b = await new Promise((r) => cv.toBlob(r, "image/jpeg", q));
+      if (b && b.size <= maxB) return b;
+    }
+    return null;
+  };
+  const sep = maxN >= 2;
+  const first = frames[0];
+  let rest = sep ? frames.slice(1) : frames.slice();
+  const slots = sep ? maxN - 1 : 1;
+  const cap = slots * 16;
+  if (rest.length > cap) {
+    const R = rest.length;
+    rest = Array.from({ length: cap }, (_, i) => rest[Math.round((i * (R - 1)) / (cap - 1))]);
+  }
+  const per = Math.min(16, Math.max(4, Math.ceil(rest.length / slots)));
+  const cols = per <= 4 ? 2 : per <= 9 ? 3 : 4;
+  const tw = fr.film
+    ? cols === 4
+      ? 320
+      : cols === 3
+        ? 400
+        : 480
+    : cols === 4
+      ? 200
+      : cols === 3
+        ? 240
+        : 300;
+  const sT = fr.lab || secTxt;
+  const blobs = [],
+    parts = [];
+  let shown = 0;
+  if (sep && first.blob.size <= maxB) {
+    blobs.push(first.blob);
+    shown++;
+    parts.push(
+      `Imaginea 1: primul cadru, la ${sT(first.t)}${first.p ? ` (se aude propoziția ${first.p})` : ""}.`,
+    );
+  }
+  const bm = [];
+  for (const f of rest) {
+    try {
+      bm.push(await createImageBitmap(f.blob));
+    } catch {
+      bm.push(null);
+    }
+  }
+  const ok0 = bm.find(Boolean);
+  const th = ok0 ? Math.round((ok0.height * tw) / ok0.width) : 0;
+  for (let g = 0; g * per < rest.length && blobs.length < maxN && th; g++) {
+    const fs = rest.slice(g * per, (g + 1) * per),
+      im = bm.slice(g * per, (g + 1) * per);
+    const rows = Math.ceil(fs.length / cols);
+    const cv = document.createElement("canvas");
+    cv.width = cols * tw;
+    cv.height = rows * th;
+    const cx = cv.getContext("2d");
+    cx.fillStyle = "#000";
+    cx.fillRect(0, 0, cv.width, cv.height);
+    im.forEach((b, i) => {
+      const x = (i % cols) * tw,
+        y = Math.floor(i / cols) * th;
+      if (b) cx.drawImage(b, x, y, tw, th);
+      cx.fillStyle = "rgba(0,0,0,.75)";
+      cx.fillRect(x, y, tw, 28);
+      cx.fillStyle = "#fff";
+      cx.font = "bold 17px system-ui,sans-serif";
+      cx.fillText(fs[i].label, x + 6, y + 20);
+    });
+    const b = await enc(cv);
+    if (!b) continue;
+    blobs.push(b);
+    shown += fs.length;
+    parts.push(
+      `Imaginea ${blobs.length}: o grilă cu ${fs.length} ${de(fs.length)}cadre, de la ${sT(fs[0].t)} la ${sT(fs.at(-1).t)}, de citit de la stânga la dreapta, rând cu rând.`,
+    );
+  }
+  bm.forEach((b) => b?.close?.());
+  if (!blobs.length) return null;
+  return {
+    blobs,
+    frames: shown,
+    note: `Ai ${blobs.length} ${blobs.length === 1 ? "imagine" : "imagini"} din ${fr.film ? "film" : "clip"}, cu ${shown} ${de(shown)}cadre în total (din ${frames.length} scoase, ${fr.how || `câte unul la ${secTxt(fr.step)}, mai des în primele 3 secunde`}). ${parts.join(" ")} Pe fiecare cadru din grile scrie secunda și propoziția din script care se aude atunci (estimată după numărul de cuvinte, deci aproximativ). Nu ai sunetul: vocea e scriptul de mai jos.`,
+  };
+}
+async function packFromDoc(doc) {
+  const mem = S.packs?.[doc.slug];
+  if (mem) return mem;
+  const V = isObj(doc.vision) ? doc.vision : null;
+  const get = (id) =>
+    fetch("/_blob/" + encodeURIComponent(id)).then((r) => {
+      if (!r.ok) throw new Error("asset");
+      return r.blob();
+    });
+  try {
+    if (V && Array.isArray(V.ids) && V.ids.length) {
+      const blobs = await Promise.all(V.ids.map(get));
+      return { blobs, frames: fnum(V.frames) || 0, note: String(V.note || "") };
+    }
+    if (doc.contactSheet) {
+      const b = await get(doc.contactSheet);
+      return {
+        blobs: [b],
+        frames: 0,
+        sheetOnly: true,
+        note: "Ai o singură imagine din clip: o grilă cu cadrele scoase la analiza de atunci (fără secunde scrise pe ele). Nu ai sunetul: vocea e scriptul de mai jos.",
+      };
+    }
+  } catch {}
+  return null;
+}
+
+async function contactSheet(frames) {
+  if (!frames.length) return null;
+  const cols = 4,
+    w = 180;
+  const imgs = await Promise.all(frames.map((f) => createImageBitmap(f.blob)));
+  const h = Math.round((imgs[0].height * w) / imgs[0].width);
+  const rows = Math.ceil(imgs.length / cols);
+  const cv = document.createElement("canvas");
+  cv.width = cols * w;
+  cv.height = rows * h;
+  const cx = cv.getContext("2d");
+  cx.fillStyle = "#000";
+  cx.fillRect(0, 0, cv.width, cv.height);
+  imgs.forEach((im, i) => cx.drawImage(im, (i % cols) * w, Math.floor(i / cols) * h, w, h));
+  return new Promise((r) => cv.toBlob(r, "image/jpeg", 0.7));
+}
+function thumbBlob(f) {
+  return f?.blob || null;
+}
+/* ---------- fișa psihologică, pentru orice fel de clip ---------- */
+const SHEET_PROMPT = (
+  ctx,
+) => `Completezi fișa psihologică a unui clip vertical scurt (TikTok, Reels, Shorts), din scriptul de mai jos${ctx.pack ? " și din imaginile din clip" : ""}. Felul clipului: ${kindLabel(ctx.kind)}. Durata: ${ctx.dur ? Math.round(ctx.dur) + " s" : "necunoscută"}.
+${ctx.pack ? ctx.pack.note : "Nu ai imagini din clip: tot ce ține de imagine (F1_face0, progress_bar, text_over_face, seen) pune null."}
+Convenții: F1 = în primul cadru (0,3 s) se vede o față expresivă (uimire, emoție puternică) a cuiva din clip; zâmbet obișnuit, poză neutră sau fără față = 0. F9 = un om CU NUME apare înaintea primului număr sau an. F17 strict: doar dacă ultima propoziție e o întrebare deschisă către cel care privește, despre el. F16_peak_pos = propoziția vârfului / numărul de propoziții. F12: 0 nimic, 1 ceva pierdere, 2 pierderea e centrală. F13 = „noi” care leagă privitorul de un grup. F14: 1 sursă pomenită, 2 document arătat ca dovadă. Pozițiile = numărul propoziției (de la 1); 0 dacă lucrul lipsește din clip. Pune null doar dacă nu se poate spune deloc; nu ghici.
+De pe imagini: progress_bar = 1 dacă se vede o bară de progres sau orice indicator de timp, altfel 0; text_over_face = 1 dacă ceva acoperă fața; seen = ce se vede, în cel mult 70 de cuvinte, în română: întâi primele 3 secunde, apoi ce se schimbă pe parcurs (oameni, locuri, text pe ecran, ritmul tăieturilor).
+SCRIPT:
+${scriptBlock(ctx.chk.sents)}
+Răspunde DOAR cu JSON cu cheile: F1_face0, F2_relev_s1 (loc/zona/tu/om/altceva), F2_addr_you, F3_gap_s1 (mister/paradox/legenda/ghicitoare/legatura cu nume mare/destinul unui om/altceva), F3_bigname_s1, F4_socialproof_s, F5_promise_s, F5_paid_s, F6_fast_answer (ca "s5 -> q s8"), F7_twists, F7_twist_s (listă), F8_discoveries, F9_person_before_number, F10_guess, F11_emotion, F12_loss_frame, F13_we, F14_document, F15_humor, F16_peak_pos, F17_final_q_viewer, F18_next_concrete, F19_reactions, F20_fear_start, F20_requests, F21_follow_ask, F22_honest_no, progress_bar, text_over_face, seen, why (obiect cu aceleași chei F… și o explicație de cel mult 15 cuvinte, în română, pentru fiecare).`;
+
+/* ---------- psihologia: trece prin FIECARE lege din atlasul Nous ---------- */
+const PSY_PARTS = 3;
+const stRank = (e) => ({ ține: 0, mic: 1, contestat: 2, mort: 3 })[e?.st] ?? 4;
+function psyChunks() {
+  const L = ATLAS.filter((e) => e && e.id);
+  const n = Math.ceil(L.length / PSY_PARTS) || 1;
+  return Array.from({ length: PSY_PARTS }, (_, i) => L.slice(i * n, (i + 1) * n)).filter(
+    (x) => x.length,
+  );
+}
+function psyPrompt(chunk, ctx) {
+  return `Ești psiholog și editor de clipuri verticale scurte (TikTok, Reels, Shorts), pentru orice fel de conținut. Treci prin FIECARE lege din lista de mai jos, pe rând, și spune dacă lucrează în acest clip. Clipul e „${kindLabel(ctx.kind)}”${ctx.dur ? `, ${Math.round(ctx.dur)} s` : ""}.
+${ctx.pack ? ctx.pack.note : "Nu ai imagini din clip: judeci doar după script; unde contează imaginea, spune că nu se vede."}
+SCRIPTUL (propozițiile numerotate, așa cum se aud):
+${scriptBlock(ctx.chk.sents)}
+${ctx.seen ? `CE SE VEDE (din fișă): ${ctx.seen}\n` : ""}${ctx.walk ? `DESCRIEREA vidIQ (scrisă de un instrument, cadru cu cadru; folosește-o cu prudență):\n${cut(ctx.walk, 4000)}\n` : ""}
+LEGILE (id | titlu | cum o recunoști | ce refuză atlasul):
+${chunk.map((e) => `${e.id} | ${e.title} | ${cut(e.recognize || e.summary, 170)} | ${cut(e.refuse, 90)}`).join("\n")}
+
+Pentru FIECARE lege scrie EXACT o linie JSON, în ordinea listei, fără alt text înainte sau după, de forma:
+{"id":"<id-ul exact din listă>","v":"da","p":3,"s":12,"cum":"<cel mult 18 cuvinte>","ok":true}
+- v "da": clipul o folosește; p = numărul propoziției, s = secunda din imagini (sau null); în „cum” spui cum lucrează aici.
+- v "nu": s-ar potrivi acestui clip, dar lipsește sau e slabă; în „cum” spui concret ce ar trebui schimbat.
+- v "na": nu are legătură cu acest clip; „cum” gol, p și s null.
+- ok false doar dacă felul în care clipul o folosește intră la „ce refuză atlasul” (sperie fără ieșire, minte, presează); altfel true.
+Nu inventa fapte despre clip. Română simplă.`;
+}
+function parsePsy(text, chunk) {
+  const ids = new Set(chunk.map((e) => e.id));
+  const out = new Map();
+  for (const m of String(text || "").matchAll(/\{[^{}]*\}/g)) {
+    let o;
+    try {
+      o = JSON.parse(m[0]);
+    } catch {
+      continue;
+    }
+    if (!isObj(o) || !ids.has(o.id) || !["da", "nu", "na"].includes(o.v)) continue;
+    out.set(o.id, {
+      id: o.id,
+      v: o.v,
+      p: fnum(o.p),
+      s: fnum(o.s),
+      cum: o.v === "na" ? "" : cut(o.cum, 200),
+      ok: o.ok !== false,
+    });
+  }
+  return out;
+}
+
+/* ---------- sfaturile, separate de psihologie ---------- */
+function advicePrompt(ctx) {
+  const A = ctx.A;
+  const P = isObj(A.psych) && Array.isArray(A.psych.items) ? A.psych.items.filter(isObj) : [];
+  const stT = (e) => stOf(e)[0];
+  const miss = P.filter((x) => x.v === "nu")
+    .map((x) => ({ x, e: atlasById.get(x.id) }))
+    .filter((o) => o.e)
+    .sort((a, b) => stRank(a.e) - stRank(b.e))
+    .slice(0, 14);
+  const bad = P.filter((x) => x.v === "da" && x.ok === false)
+    .map((x) => ({ x, e: atlasById.get(x.id) }))
+    .filter((o) => o.e);
+  const same = sameKindRows(ctx.kind) >= 5;
+  const loop = String(ctx.kind || "").startsWith("explicativ")
+    ? (S.loop || []).filter((l) => String(l.status).startsWith("de aplicat")).map((l) => l.text)
+    : [];
+  return `Ești editor de scripturi pentru clipuri verticale scurte (TikTok, Reels, Shorts), pentru orice fel de conținut. Clipul e „${kindLabel(ctx.kind)}”${ctx.dur ? `, ${Math.round(ctx.dur)} s` : ""}. Spune ce să îmbunătățească autorul, ÎN ORDINEA DOVEZII, nu după gust:
+(1) reguli ale platformelor încălcate (de exemplu cereri de like, comentarii sau distribuiri, pe care platformele le tratează ca momeală de interacțiune);
+(2) legi din psihologie cu studii care țin („ține”) care lipsesc sau sunt folosite greșit (lista PSIHOLOGIA);
+(3) semne din clipurile autorului de până acum${same ? "" : " (puține sau niciunul de același fel cu acesta, deci sunt doar orientative)"};
+(4) reguli generale care au picat (practică, nu dovadă).
+La fiecare punct scrie eticheta dovezii exact din ce ți-am dat; nu inventa cifre, studii sau fapte. Rescrie propoziția exactă, păstrând faptele adevărate; dacă rescrierea cere un fapt pe care nu-l ai, scrie [de verificat]. Dacă imaginile arată ceva de schimbat (primul cadru, textul de pe ecran, fața, ritmul tăieturilor), spune ce și la ce secundă. Cel mult 6 puncte. Română simplă.
+${ctx.pack ? ctx.pack.note : "Nu ai imagini din clip."}
+SCRIPTUL:
+${scriptBlock(ctx.chk.sents)}
+${ctx.seen ? `CE SE VEDE: ${ctx.seen}\n` : ""}REGULI GENERALE CARE AU PICAT:
+${
+  (A.rules || [])
+    .filter((r) => !r.ok)
+    .map((r) => `- ${r.name}${r.detail ? ` (${r.detail})` : ""}${r.ev ? ` [${r.ev}]` : ""}`)
+    .join("\n") || "- niciuna"
+}
+PSIHOLOGIA, legi care s-ar potrivi dar lipsesc (statutul studiilor din atlas):
+${miss.map((o) => `- ${o.e.title} [${stT(o.e)}]: ${o.x.cum}`).join("\n") || "- niciuna găsită"}
+${bad.length ? `PSIHOLOGIA, legi folosite într-un fel pe care atlasul îl refuză:\n${bad.map((o) => `- ${o.e.title}: ${o.x.cum}`).join("\n")}\n` : ""}SEMNE DIN CLIPURILE AUTORULUI (${A.evid?.n || 0} clipuri cu cifre la 7 zile, din care ${sameKindRows(ctx.kind)} de același fel cu acesta):
+${(ctx.evLines || []).join("\n") || "- niciunul"}
+${Array.isArray(S.meta.lessons) && S.meta.lessons.length ? `CE A ÎNVĂȚAT LABORATORUL DIN CIFRELE AUTORULUI:\n${S.meta.lessons.map((l) => "- " + l).join("\n")}\n` : ""}${loop.length ? `CE A HOTĂRÂT AUTORUL SĂ ÎNCERCE LA ACEST FEL DE CLIP: ${loop.join(" | ")}\n` : ""}Notă: nicio unealtă nu ghicește bine vizualizările; nicio lege luată singură nu garantează nimic.
+Răspunde DOAR cu JSON: {"advice":[{"rank":1,"what":"ce e de schimbat, scurt","evidence":"eticheta dovezii (regulă de platformă / studiu care ține: <titlul legii> / semn din clipurile tale, n clipuri / practică, fără dovadă)","sentence":3,"second":null,"original":"propoziția de acum sau null","rewrite":"propoziția rescrisă sau null","why":"de ce, o propoziție"}]}`;
+}
+
+/* ---------- pașii analizei (aceiași la prima rulare și la reluare) ---------- */
+const STEPS = [
+  ["link", "Linkul (vidIQ)"],
+  ["frames", "Cadrele din video"],
+  ["rules", "Regulile generale"],
+  ["sheet", "Fișa psihologică"],
+  ["judge", "Regulile citite de Claude"],
+  ["psych", "Psihologia, lege cu lege"],
+  ["evid", "Filtrele din datele tale"],
+  ["advice", "Sfaturile"],
+  ["rewrite", "Textul îmbunătățit"],
+  ["panel", "100 de spectatori simulați"],
+  ["save", "Salvarea"],
+  ["calib", "Verificarea panelului"],
+];
+const STEP_NAME = Object.fromEntries(STEPS);
+const setLive = (ctx, k, m) => {
+  if (ctx.live) setStep(k, "run", m);
+};
+function mkCtx(doc, o) {
+  const A = doc.analysis;
+  const ctx = {
+    doc,
+    A,
+    kind: doc.kind,
+    dur: fnum(doc.dur),
+    chk: o.chk,
+    pack: o.pack || null,
+    walk: o.walk || (typeof A.walkthrough === "string" ? A.walkthrough : ""),
+    seen: isObj(doc.sheet) && typeof doc.sheet.seen === "string" ? doc.sheet.seen : null,
+    live: o.live !== false,
+    evLines: [],
+  };
+  ctx.st = (k, s, m) => {
+    A.state[k] = { s, m: m || stepTxt[s] };
+    if (ctx.live) setStep(k, s, A.state[k].m);
+  };
+  return ctx;
+}
+function stepRules(ctx) {
+  const { A, chk, doc } = ctx;
+  ctx.st("rules", "run");
+  let rep = null;
+  const olds = S.clips.filter((c) => Array.isArray(c.script) && c.slug !== doc.slug);
+  const mine = [...ngrams(chk.sents)],
+    seen = new Map(),
+    of = olds.map((o) => {
+      const g = ngrams(o.script);
+      const com = mine.filter((x) => g.has(x));
+      com.forEach((x) => seen.set(x, (seen.get(x) || 0) + 1));
+      return { o, com };
+    });
+  const sign = [...seen.values()].some((n) => n >= 3);
+  for (const { o, com } of of) {
+    const c = com.filter((x) => seen.get(x) < 3);
+    if (c.length) {
+      rep = { slug: o.name || o.slug, ex: c.slice(0, 2) };
+      break;
+    }
+  }
+  A.rules = chk.res.concat([
+    {
+      id: "R",
+      name: "Nicio frază repetată dintr-un script de dinainte (6 cuvinte la rând)",
+      ok: !rep,
+      detail: rep
+        ? `la fel ca în ${rep.slug}: ${rep.ex.join(" | ")}`
+        : `comparat cu ${olds.length} scripturi din laborator${sign ? "; o frază care apare în cel puțin 3 dintre ele e socotită semnătura ta, nu copiere" : ""}`,
+      ev: "practică",
+    },
+  ]);
+  A.rulesPass = A.rules.filter((r) => r.ok).length;
+  A.rulesTotal = A.rules.length;
+  A.nextClip = loopChecks(chk, ctx.dur, doc.sheet || null, ctx.kind).filter((x) => !x.quiet);
+  ctx.st("rules", "ok", `${A.rulesPass} din ${A.rulesTotal} trecute`);
+  if (ctx.live) {
+    upd("rules", secRules(doc, true));
+    upd("score", secScore(doc, true));
+  }
+}
+async function stepSheet(ctx) {
+  const doc = ctx.doc;
+  if (!S.sample) {
+    ctx.st("sheet", "skip", "Claude nu e disponibil aici");
+    return;
+  }
+  if (rlStop(ctx, "sheet")) return;
+  ctx.st(
+    "sheet",
+    "run",
+    ctx.pack
+      ? `Claude se uită la ${packDesc(ctx.pack)} și citește scriptul…`
+      : "Claude citește scriptul…",
+  );
+  try {
+    const sh = await callImg(ctx, (imgs) =>
+      askJSON(
+        SHEET_PROMPT(ctx) +
+          (ctx.walk
+            ? `\n\nDESCRIEREA CLIPULUI DE LA vidIQ (scrisă de un instrument, cadru cu cadru; folosește-o cu prudență):\n${cut(ctx.walk, 8000)}`
+            : ""),
+        {
+          images: imgs,
+          modelTier: "default",
+          onText: ({ text }) =>
+            setLive(ctx, "sheet", `Claude scrie fișa… (${text.length} caractere)`),
+        },
+      ),
+    );
+    if (!isObj(sh)) throw { message: "răspuns gol" };
+    const TXT = ["F2_relev_s1", "F3_gap_s1", "F6_fast_answer", "F11_emotion"];
+    for (const k of Object.keys(sh)) {
+      if (/^F\d/.test(k) && !TXT.includes(k) && k !== "F7_twist_s") sh[k] = fnum(sh[k]);
+      if (k === "F7_twist_s" && !Array.isArray(sh[k])) sh[k] = [];
+    }
+    if (!isObj(sh.why)) sh.why = {};
+    if (!ctx.pack) {
+      for (const k of ["F1_face0", "progress_bar", "text_over_face"]) sh[k] = null;
+      sh.seen = null;
+    } else sh.seen = typeof sh.seen === "string" && sh.seen.trim() ? cut(sh.seen, 700) : null;
+    sh.words = ctx.chk.total;
+    sh.sentences = ctx.chk.n;
+    doc.sheet = sh;
+    ctx.seen = sh.seen;
+    ctx.st(
+      "sheet",
+      "ok",
+      ctx.pack
+        ? `gata; s-a uitat la ${packDesc(ctx.pack)}`
+        : `gata, fără imagini${ctx.imgDropped ? " (" + ctx.imgDropped + ")" : ""} (ce ține de imagine rămâne necunoscut)`,
+    );
+  } catch (err) {
+    rlMark(ctx, err);
+    ctx.st("sheet", "err", "fișa nu s-a completat: " + errMsg(err));
+  }
+  if (ctx.live) {
+    const e2 = $("#sec-sheet");
+    if (e2) e2.innerHTML = sheetTable(doc.sheet);
+    upd("seen", secSeen(doc, true));
+  }
+}
+async function stepPsych(ctx, only) {
+  const A = ctx.A;
+  if (!S.sample) {
+    ctx.st("psych", "skip", "Claude nu e disponibil aici");
+    return;
+  }
+  if (!ATLAS.length) {
+    ctx.st("psych", "err", "atlasul nu s-a încărcat; reîncarcă pagina");
+    return;
+  }
+  if (rlStop(ctx, "psych")) return;
+  const parts = psyChunks();
+  const prev = isObj(A.psych) ? A.psych : null;
+  const items = new Map(
+    (Array.isArray(prev?.items) ? prev.items : [])
+      .filter((x) => isObj(x) && x.id)
+      .map((x) => [x.id, x]),
+  );
+  let lastErr = "";
+  const todo = parts.map((c, i) => i).filter((i) => !only || only.includes(i));
+  for (const i of todo) {
+    const chunk = parts[i];
+    ctx.st("psych", "run", `Claude trece prin legi: partea ${i + 1} din ${parts.length}…`);
+    try {
+      const r = await callImg(ctx, (imgs) =>
+        S.sample((ctx.film ? psyPromptF : psyPrompt)(chunk, ctx), {
+          images: imgs,
+          modelTier: "default",
+          ...(S.noCache ? { cache: false } : {}),
+          onText: ({ text }) => {
+            const k = (String(text).match(/"id"\s*:/g) || []).length;
+            setLive(
+              ctx,
+              "psych",
+              `partea ${i + 1} din ${parts.length}: ${Math.min(k, chunk.length)} din ${chunk.length} ${de(chunk.length)}legi`,
+            );
+          },
+        }),
+      );
+      parsePsy(r?.text, chunk).forEach((v, k) => items.set(k, v));
+    } catch (err) {
+      parsePsy(err?.text, chunk).forEach((v, k) => items.set(k, v));
+      lastErr = errMsg(err);
+      rlMark(ctx, err);
+      if (err?.code === "rate_limited") break;
+    }
+    if (ctx.live)
+      upd(
+        "psych",
+        secPsych(
+          {
+            ...ctx.doc,
+            analysis: {
+              ...A,
+              psych: {
+                total: ATLAS.length,
+                items: [...items.values()],
+                failed: [],
+                images:
+                  only && prev && (!ctx.pack || prev.images || prev.imagesNote)
+                    ? prev.images || 0
+                    : ctx.pack?.frames || 0,
+                imagesNote:
+                  only && prev && (!ctx.pack || prev.images || prev.imagesNote)
+                    ? prev.imagesNote || ""
+                    : ctx.pack && !ctx.pack.frames
+                      ? packNote(ctx.pack)
+                      : "",
+              },
+            },
+          },
+          true,
+        ),
+      );
+  }
+  const failed = parts
+    .map((c, i) => i)
+    .filter((i) => parts[i].filter((e) => items.has(e.id)).length < parts[i].length * 0.9);
+  const keepPrev = !!only && prev && (!ctx.pack || prev.images || prev.imagesNote);
+  A.psych = {
+    total: ATLAS.length,
+    items: [...items.values()],
+    failed,
+    images: keepPrev ? prev.images || 0 : ctx.pack?.frames || 0,
+    imagesNote: keepPrev
+      ? prev.imagesNote || ""
+      : ctx.pack && !ctx.pack.frames
+        ? packNote(ctx.pack)
+        : "",
+    at: new Date().toISOString(),
+  };
+  const cnt = (v) => A.psych.items.filter((x) => x.v === v).length;
+  const n = A.psych.items.length;
+  if (!n) ctx.st("psych", "err", "psihologia n-a venit" + (lastErr ? ": " + lastErr : ""));
+  else
+    ctx.st(
+      "psych",
+      failed.length ? "err" : "ok",
+      `a trecut prin ${n} din ${ATLAS.length} ${de(ATLAS.length)}legi: ${cnt("da")} lucrează, ${cnt("nu")} lipsesc, ${cnt("na")} nu se aplică${failed.length ? `; ${failed.length === 1 ? "o parte n-a venit" : failed.length + " părți n-au venit"}${lastErr ? " (" + lastErr + ")" : ""}, o poți relua` : ""}`,
+    );
+  if (ctx.live) {
+    upd("psych", secPsych(ctx.doc, true));
+    upd("score", secScore(ctx.doc, true));
+  }
+}
+function stepEvid(ctx) {
+  const { A, doc } = ctx;
+  ctx.st("evid", "run");
+  if (S.loaded.clips && curW()) {
+    const ev = evidenceFor(doc.sheet || null, ctx.kind, ctx.chk.total);
+    A.evid = { hit: ev.hit, of: ev.of, n: ev.n };
+    ctx.evLines = ev.lines;
+    ctx.st(
+      "evid",
+      "ok",
+      `${ev.hit} din ${ev.of} semne favorabile${sameKindRows(ctx.kind) >= 5 ? "" : " (puține clipuri de același fel: doar orientativ)"}`,
+    );
+  } else ctx.st("evid", "skip", "istoricul nu s-a încărcat, deci n-am cu ce compara");
+  if (ctx.live) {
+    upd("evid", secEvid(doc, true));
+    upd("score", secScore(doc, true));
+  }
+}
+async function stepAdvice(ctx) {
+  const A = ctx.A;
+  if (!S.sample) {
+    ctx.st("advice", "skip", "Claude nu e disponibil aici");
+    return;
+  }
+  if (rlStop(ctx, "advice")) return;
+  ctx.st("advice", "run", "Claude pune sfaturile în ordinea dovezii…");
+  try {
+    const adv = await callImg(ctx, (imgs) =>
+      askJSON(advicePrompt(ctx), {
+        images: imgs,
+        modelTier: "default",
+        onText: ({ text }) =>
+          setLive(ctx, "advice", `Claude scrie sfaturile… (${text.length} caractere)`),
+      }),
+    );
+    const list = Array.isArray(adv) ? adv : Array.isArray(adv?.advice) ? adv.advice : [];
+    const nv = list
+      .filter((x) => isObj(x) && typeof x.what === "string" && x.what.trim())
+      .slice(0, 6)
+      .map((a) => ({
+        rank: fnum(a.rank),
+        what: cut(a.what, 200),
+        evidence: cut(a.evidence, 160),
+        sentence: fnum(a.sentence),
+        second: fnum(a.second),
+        original: a.original ? cut(a.original, 400) : null,
+        rewrite: a.rewrite ? cut(a.rewrite, 400) : null,
+        why: cut(a.why, 300),
+      }));
+    if (!nv.length) throw { message: "n-a venit niciun sfat" };
+    A.advice = nv;
+    ctx.st(
+      "advice",
+      "ok",
+      (nv.length === 1 ? "un sfat" : `${nv.length} ${de(nv.length)}sfaturi`) +
+        (adv?.__cut ? " (răspunsul a venit tăiat; au rămas doar acestea)" : ""),
+    );
+  } catch (err) {
+    rlMark(ctx, err);
+    ctx.st("advice", "err", "sfaturile nu au venit: " + errMsg(err));
+  }
+  if (ctx.live) upd("advice", secAdvice(ctx.doc, true));
+}
+async function stepPanel(ctx, only) {
+  const A = ctx.A,
+    d = ctx.doc;
+  if (!S.sample) {
+    ctx.st("panel", "skip", "Claude nu e disponibil aici");
+    return;
+  }
+  if (rlStop(ctx, "panel")) return;
+  const card = {
+    slug: d.slug,
+    name: d.name,
+    title: d.name,
+    s1: d.s1,
+    dur: ctx.dur,
+    kind: ctx.kind,
+    words: ctx.chk.total,
+    sheet: { ...(isObj(d.sheet) ? d.sheet : {}), words: ctx.chk.total },
+  };
+  const prev = isObj(A.panel) && A.panel.pers === PERS_VERSION ? A.panel : null;
+  const all = new Map(
+    (Array.isArray(prev?.personas) ? prev.personas : [])
+      .filter((p) => isObj(p) && p.id)
+      .map((p) => [p.id, p]),
+  );
+  let lastErr = "";
+  const B = [0, 1, 2, 3, 4];
+  const todo = B.filter((b) => !only || only.includes(b));
+  ctx.st("panel", "run", `${all.size} din 100`);
+  for (const b of todo) {
+    const pers = PERS.slice(b * 20, b * 20 + 20);
+    try {
+      const r = await askJSON(panelPrompt([card], pers), { modelTier: "default" });
+      for (const p of Array.isArray(r?.clips?.[0]?.p) ? r.clips[0].p : [])
+        if (isObj(p) && pers.some((q) => q.id === p.id))
+          all.set(p.id, { id: p.id, leave: fnum(p.leave), why: cut(p.why, 90) });
+    } catch (err) {
+      lastErr = errMsg(err);
+      rlMark(ctx, err);
+      if (err?.code === "rate_limited") break;
+    }
+    ctx.st("panel", "run", `${all.size} din 100`);
+  }
+  const missing = B.filter(
+    (b) => PERS.slice(b * 20, b * 20 + 20).filter((p) => all.has(p.id)).length < 15,
+  );
+  if (all.size) {
+    const list = [...all.values()];
+    const cv = curveFrom(list, ctx.dur);
+    A.panel = { ...cv, pers: PERS_VERSION, personas: list, missing };
+    ctx.st(
+      "panel",
+      missing.length ? "err" : "ok",
+      `${cv.n} din 100 de personaje${missing.length ? `; ${100 - cv.n} n-au răspuns${lastErr ? " (" + lastErr + ")" : ""}, îi poți relua` : ""}`,
+    );
+  } else ctx.st("panel", "err", "panelul n-a răspuns" + (lastErr ? ": " + lastErr : ""));
+  if (ctx.live) {
+    upd("panel", secPanel(d, true));
+    upd("score", secScore(d, true));
+  }
+}
+async function stepCalib(ctx) {
+  if (!latestCal() && statRows().filter((c) => isObj(c.sheet) && c.s1).length < 6) {
+    ctx.st(
+      "calib",
+      "skip",
+      "încă prea puține clipuri cu cifre ca să verific panelul (trebuie cel puțin 6)",
+    );
+    return;
+  }
+  if (!latestCal() && S.sample && S.db && ctx.rl) {
+    ctx.st("calib", "err", "n-a pornit: ai atins limita de folosire a lui Claude; reia mai târziu");
+    return;
+  }
+  if (!latestCal() && S.sample && S.db) {
+    ctx.st("calib", "run", "prima dată cu panelul nou: îl verific pe clipurile tale vechi…");
+    try {
+      const c = await runCalibration((m) => ctx.st("calib", "run", m));
+      ctx.st("calib", c ? "ok" : "err", c ? "gata, salvată" : "prea puține răspunsuri");
+    } catch (err) {
+      ctx.st("calib", "err", err.message || "n-a mers");
+    }
+  } else
+    ctx.st(
+      "calib",
+      "skip",
+      latestCal() ? `făcută deja (${latestCal().date})` : "Claude nu e disponibil aici",
+    );
+}
+/* ce a picat și se poate relua fără clipul video */
+function failedParts(doc) {
+  const A = isObj(doc.analysis) ? doc.analysis : {};
+  const s = isObj(A.state) ? A.state : {};
+  const o = [];
+  if (s.sheet?.s === "err") o.push("sheet");
+  if (s.judge?.s === "err") o.push("judge");
+  if (isObj(A.psych) && Array.isArray(A.psych.failed) && A.psych.failed.length) o.push("psych");
+  else if (s.psych?.s === "err" || (!isObj(A.psych) && s.psych?.s !== "skip")) o.push("psych");
+  if (s.advice?.s === "err") o.push("advice");
+  if (s.rewrite?.s === "err") o.push("rewrite");
+  if (isObj(A.panel) && Array.isArray(A.panel.missing) && A.panel.missing.length) o.push("panel");
+  else if (s.panel?.s === "err") o.push("panel");
+  if (s.calib?.s === "err" && !latestCal()) o.push("calib");
+  return o;
+}
+const isOldAnalysis = (doc) => {
+  const A = isObj(doc.analysis) ? doc.analysis : {};
+  return A.version !== "general-1";
+};
+
+const adviceHtml = (a) =>
+  `<div class="adv"><div class="row"><b>${esc(a.rank)}. ${esc(a.what)}</b><span class="tag ${/mort|contestat|nu ține/i.test(a.evidence) ? "bad" : /\bsemn\b|efect mic|practic/i.test(a.evidence) ? "semn" : /platform|studiu care ține|decizi|hotăr/i.test(a.evidence) ? "ok" : ""}">${esc(a.evidence)}</span></div>${a.second != null ? `<div class="small">La ${esc(secTxt(fnum(a.second) || 0))}</div>` : ""}${a.original ? `<div class="small">Propoziția ${esc(a.sentence)}:</div><div class="o">${esc(a.original)}</div>` : ""}${a.rewrite ? `<div class="r">${esc(a.rewrite)}</div>` : ""}<div class="small">${esc(a.why)}</div></div>`;
+function evidenceFor(sheet, kind, total) {
+  const st = filterStats(),
+    w = isObj(curW()?.items) ? curW().items : {};
+  const lines = [],
+    rows = [];
+  let hit = 0,
+    of = 0;
+  const val = {};
+  for (const [k, F] of Object.entries(FILT)) val[k] = F.f({ kind, sheet: sheet || {} });
+  for (const [k, s] of Object.entries(st)) {
+    if (k === "_n" || k === "_m" || k === "words") continue;
+    const [lab] = evidenceLabel(s);
+    const wi = w[k];
+    lines.push(
+      `- ${s.label}: cu ${s.na} clipuri mediana ${fmt(s.ma)}, fără ${s.nb} clipuri ${fmt(s.mb)}${s.unk ? `, ${s.unk} necunoscute` : ""}, p ${pfmt(s.p)}, corectat pentru ${st._m} comparații ${pfmt(s.q)}, ${timeText(s.time)} → ${lab}${wi?.active ? " (în scor: " + wi.status + ")" : ""}`,
+    );
+    rows.push({ k, label: s.label, has: val[k], s, lab, active: !!wi?.active, status: wi?.status });
+    if (wi?.active && val[k] != null) {
+      of++;
+      if (val[k] === wi.dir > 0) hit++;
+    }
+  }
+  const ws = st.words;
+  lines.push(
+    `- Cuvinte față de ținerea la 10 s: rho ${n2(ws.rho)} (${ws.n} clipuri) → ${wordsLabel(ws)[0]}`,
+  );
+  const wv = fnum(sheet?.words) ?? fnum(total);
+  if (w.words?.active && wv != null) {
+    of++;
+    if (wv <= 250) hit++;
+  }
+  return { lines, rows, hit, of, n: st._n, m: st._m, words: ws };
+}
+function evidHtml(ev, total) {
+  return `<p class="small">${esc(ev.n)} ${de(ev.n)}clipuri ale tale cu cifre la cel puțin 7 zile. Sunt ${esc(ev.m)} comparații: la întâmplare ar ieși cam una „semnificativă”, de aceea lângă p stă și p-ul corectat pentru toate comparațiile (Benjamini–Hochberg); doar acela poate pune un filtru nou în scor. Doar filtrele marcate „în scor” intră în numărătoare (ponderile ${esc(curW()?.label || "W1")}).</p><div class="scroll"><table class="stack"><thead><tr><th>Filtrul</th><th>Clipul tău</th><th>Mediana cu / fără</th><th>Clipuri cu / fără</th><th>p (corectat)</th><th>Dovada</th></tr></thead><tbody>${ev.rows
+    .map((r) => {
+      const [l, c] = evidenceLabel(r.s);
+      return `<tr><td>${esc(r.label)}${r.active ? ` <span class="tag ok">în scor</span>` : ""}</td><td>${r.has == null ? "necunoscut" : r.has ? "da" : "nu"}</td><td class="n">${fmt(r.s.ma)} / ${fmt(r.s.mb)}</td><td class="n">${r.s.na} / ${r.s.nb}${r.s.unk ? ` (${r.s.unk} necunoscute)` : ""}</td><td class="n">${r.s.p == null ? "—" : pfmt(r.s.p) + " (" + pfmt(r.s.q) + ")"}</td><td><span class="${c}">${esc(l)}</span></td></tr>`;
+    })
+    .join("")}
+ <tr><td>Text scurt (≤250 de cuvinte)${curW()?.items?.words?.active ? ' <span class="tag ok">în scor</span>' : ""}</td><td>${esc(total)} cuvinte</td><td colspan="2">rho cu ținerea la 10 s: ${n2(ev.words.rho)} (${esc(ev.words.n)} clipuri)</td><td></td><td><span class="${wordsLabel(ev.words)[1]}">${esc(wordsLabel(ev.words)[0])}</span></td></tr></tbody></table></div>`;
+}
+const scLine = (k) => {
+  const sc = S.meta.selfCheck;
+  const r = isObj(sc) && isObj(sc[k]) ? sc[k] : null;
+  return r && r.rho != null
+    ? `<div class="small"><b>Până acum, pe clipurile noi:</b> rho ${n2(r.rho)} pe ${cl(r.n)}, comparat cu ${k === "panel" ? "rămașii reali la 2 s" : "vizualizările reale"} (0 = la întâmplare; semn, nu dovadă).</div>`
+    : `<div class="small cx">Cât a prezis: încă nu se știe; trebuie cel puțin 6 clipuri analizate aici, cu cifre reale.</div>`;
+};
+function metersHtml(A, doc) {
+  const r = A.rulesPass / A.rulesTotal;
+  const cal = latestCal();
+  const trusted = curW()?.panelTrusted;
+  return `<div class="meters"><div class="meter"><div class="lab">Reguli generale îndeplinite</div><div class="big">${esc(A.rulesPass)} din ${esc(A.rulesTotal)}</div><div class="bar"><i style="width:${Math.round(r * 100)}%"></i></div><div class="small">Reguli pentru orice clip scurt, fiecare cu eticheta dovezii. Nu spun câte vizualizări iei.${
+    A.version === "general-1" && A.state?.judge?.s !== "ok"
+      ? (() => {
+          const jg = (Array.isArray(A.rules) ? A.rules : []).filter(
+            (x) => isObj(x) && x.judge,
+          ).length;
+          return jg
+            ? ` Atenție: au venit doar ${jg} din ${G_JUDGE.length} reguli citite de Claude; scorul e parțial.`
+            : " Atenție: regulile citite de Claude n-au venit, deci aici sunt doar cele numărate din text.";
+        })()
+      : ""
+  }</div>${scLine("rules")}</div>
+ ${isObj(A.psych) && Array.isArray(A.psych.items) ? `<div class="meter"><div class="lab">Psihologie (atlasul Nous)</div><div class="big">${A.psych.items.filter((x) => isObj(x) && x.v === "da").length}</div><div class="small">legi lucrează; alte ${A.psych.items.filter((x) => isObj(x) && x.v === "nu").length} s-ar potrivi, dar lipsesc. Din ${esc(A.psych.items.length)} trecute prin clip.</div></div>` : ""}
+ <div class="meter cx"><div class="lab">Semne din datele tale</div><div class="big">${A.evid ? esc(A.evid.hit) + " din " + esc(A.evid.of) : "—"}</div><div class="bar"><i style="width:${A.evid && A.evid.of ? Math.round((A.evid.hit / A.evid.of) * 100) : 0}%"></i></div><div class="small">Filtre cu „semn, nu dovadă” în ${esc(A.evid?.n || "—")} ${de(A.evid?.n)}clipuri ale tale cu cifre. Niciunul nu e dovedit.${doc && sameKindRows(doc.kind) < 5 ? " Puține clipuri cu cifre de același fel cu acesta, deci aici sunt doar orientative." : ""}</div>${scLine("evid")}</div>
+ <div class="meter cx"><div class="lab">Panel simulat <span class="tag sim">nu sunt oameni reali</span></div><div class="big">${A.panel ? pct(A.panel.r2) + " · " + pct(A.panel.r10) + " · " + pct(A.panel.r30) : "—"}</div><div class="small">Rămași la 2 · 10 · 30 s, după ${esc(A.panel?.n || 0)} ${de(fnum(A.panel?.n) || 0)}personaje inventate. ${A.panel && A.panel.pers !== PERS_VERSION ? "Panel făcut cu personajele de dinainte: calibrarea de acum nu i se aplică, deci nu te baza pe el." : cal ? `Calibrare: rho ${n2(cal.res?.r2?.rho)} la 2 s pe ${esc(cal.res?.r2?.n || 0)} clipuri. ${trusted ? "" : "Nu e de încredere: nu intră în nicio decizie."}` : "Necalibrat încă: nu te baza pe el."}</div>${scLine("panel")}</div></div>`;
+}
