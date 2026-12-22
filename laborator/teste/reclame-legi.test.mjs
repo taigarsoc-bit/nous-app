@@ -497,6 +497,9 @@ describe("regulile vechi, îndreptate", () => {
     assert.equal(proof("Potrivit INS, 45% dintre români stau la bloc."), undefined);
     assert.equal(proof("9 din 10 medici spun asta."), "dovezi");
     assert.equal(proof("Dintre 120 de medici, 9 din 10 medici spun asta."), undefined);
+    const team = "Luna asta, 30% dintre clienți au întrebat de livrare sâmbăta.";
+    assert.equal(rule("r27", [ANY, "mesaj către echipă", team]), undefined);
+    assert.equal(rule("r27", [ANY, "ofertă pentru un magazin", team]).asks, "dovezi");
   });
   it("„cel mai scurt timp” nu e o laudă de dovedit", () => {
     const { claims } = P.checkAd({ kind: ANY, text: "Revenim în cel mai scurt timp." });

@@ -2152,7 +2152,8 @@ function checkAd(o, look) {
       false,
       `„${cut(rich[0], 90)}”: nimeni nu poate garanta un câștig; scoate promisiunea și spune și ce se poate pierde`,
     );
-  else if (earn.length && !C.dovezi)
+  /* „30% dintre clienți au întrebat de sâmbătă”, scris echipei, nu promite nimic nimănui */
+  else if (earn.length && !C.dovezi && !pPrivate(T))
     ask(
       "r27",
       "dovezi",
