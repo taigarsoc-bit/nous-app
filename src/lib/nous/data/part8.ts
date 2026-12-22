@@ -47,8 +47,10 @@ export const part8: Entry[] = [
       "Nu există un centru al tăieturii. Este atribuire: scena pregătește o categorie, fața ambiguă o primește. Nu s-a arătat că pixelii feței se schimbă în cortexul vizual.",
     evidence:
       "Calbi și colegii, Frontiers in Psychology, 2017: 28 de adulți. Contextul de frică a urcat scorul mediu cu 1,29 puncte față de neutru (β = 1,29, SE = 0,2, t = 5,9, p < 0,0001). Contextul vesel: β = 0,33, t = 1,4, p = 0,17. Scientific Reports, 2019: valența în frică, −0,93 față de neutru (p = 0,0001); arousal, +0,79 (p = 0,005). Vesel contra neutru pe valență, p = 0,35.",
-    signature: "Scoți cadrul de dinainte și emoția feței cade. Dacă scena era veselă, căderea e mică.",
-    recognize: "Acoperă contextul. Dacă verdictul nu stă pe față singură, era al tăieturii. Nu te aștepta la același efect pentru bucurie.",
+    signature:
+      "Scoți cadrul de dinainte și emoția feței cade. Dacă scena era veselă, căderea e mică.",
+    recognize:
+      "Acoperă contextul. Dacă verdictul nu stă pe față singură, era al tăieturii. Nu te aștepta la același efect pentru bucurie.",
     design: "Scena întreagă, nu cuplul care forțează cauza. Sunet neutru când vrei judecată.",
     refuse: "Nu lipi o față reală de un context care îi inventează vina.",
     limits:
@@ -67,7 +69,8 @@ export const part8: Entry[] = [
         cite: "Calbi et al., Front. Psychol., 2017",
         n: "28 de adulți, 18 secvențe",
         status: "ține",
-        result: "Frica: +1,29 puncte față de neutru. Bucuria nu se deosebește de neutru (p = 0,17).",
+        result:
+          "Frica: +1,29 puncte față de neutru. Bucuria nu se deosebește de neutru (p = 0,17).",
       },
       {
         cite: "Calbi et al., Sci. Rep., 2019",
@@ -94,12 +97,14 @@ export const part8: Entry[] = [
       "Kang, Hsu, Krajbich, Loewenstein, McClure, Wang și Camerer, Psychological Science, 2009: 19 studenți scanați, 40 de întrebări. Curiozitatea a mers împreună cu caudatul stâng. Experimentul 2: 16 studenți, 11 bărbați și 5 femei; 12 s-au întors și au intrat în analiza de memorie, la 11–16 zile. Bromberg-Martin și Hikosaka, Neuron, 2009, e pe macac. Pe reclame: Elsen, Pieters și Wedel, Journal of Marketing Research, 2016, trei experimente (am citit rezumatul). Reclamele care ascund ce vând au fost judecate prost la o privire scurtă și bine la una lungă. Cele care spun din prima ce vând, bine de la o zecime de secundă până la 30 de secunde.",
     signature: "Stai până afli și, după, nu poți spune la ce îți folosește.",
     recognize: "Dacă nu poți spune ce ai învăța și tot nu ieși, te ține golul, nu răspunsul.",
-    design: "Într-o reclamă pe lângă care omul trece repede, spune din prima ce vinzi. Dacă ai un fapt folositor, pune-l chiar în titlu. Suspansul păstrează-l pentru poveștile pe care omul le-a cerut.",
-    refuse: "Nu promite un răspuns pe care nu îl dai. Google respinge reclamele care ascund informația ca să obțină clicul, iar Facebook arată mai rar linkurile de acest fel.",
+    design:
+      "Într-o reclamă pe lângă care omul trece repede, spune din prima ce vinzi. Dacă ai un fapt folositor, pune-l chiar în titlu. Suspansul păstrează-l pentru poveștile pe care omul le-a cerut.",
+    refuse:
+      "Nu promite un răspuns pe care nu îl dai. Google respinge reclamele care ascund informația ca să obțină clicul, iar Facebook arată mai rar linkurile de acest fel.",
     limits:
-      "În reclame, ghicitoarea nu strică mereu: pierde la privirea scurtă și câștigă la cea lungă. Niciun studiu de aici nu e pe un titlu de rețea. „Doare” nu a fost măsurat cu o scală de durere.",
+      "În reclame, ghicitoarea nu strică mereu: pierde la privirea scurtă și câștigă la cea lungă. Niciun studiu de aici nu e pe un titlu de rețea. La titluri de articole, misterul a ajutat doar până la un punct: vezi „Titlul cu mister ajută doar până la un punct”. „Doare” nu a fost măsurat cu o scală de durere.",
     tags: ["kang", "curiozitate", "caudat", "loewenstein", "informatie", "macac"],
-    related: ["zeigarnik", "rpe", "aproape-ratat"],
+    related: ["zeigarnik", "rpe", "aproape-ratat", "titluri-vagi"],
     protocols: [
       {
         cite: "Kang et al., Psychol. Sci., 2009",
@@ -112,7 +117,8 @@ export const part8: Entry[] = [
         cite: "Bromberg-Martin & Hikosaka, Neuron, 2009, 63:119",
         n: "nu e un experiment cu N citit aici. macaci, informație despre mărimea apei",
         status: "ține",
-        result: "Aceiași neuroni dopaminergici semnalează apa așteptată și informația așteptată. Nu e un studiu pe oameni.",
+        result:
+          "Aceiași neuroni dopaminergici semnalează apa așteptată și informația așteptată. Nu e un studiu pe oameni.",
       },
     ],
   },
@@ -130,11 +136,15 @@ export const part8: Entry[] = [
       "Striat ventral și insulă anterioară, regiuni care răspund și la câștigul în bani. Cingulatul rostral a variat cu controlul personal. Nu rezultă că eroarea de predicție e pozitivă. Rezultă că un eșec apropiat recrutează circuite de câștig și, separat, e trăit urât.",
     evidence:
       "Neuron, 2009, 61:481–490. Experimentul comportamental: 40 de voluntari. În scanner: 17 recrutați, 15 analizați. Mai puțin plăcut, mai multă dorință, doar cu control personal. Extensia la „aproape ai înțeles clipul” este analogie, marcată ca atare.",
-    signature: "Nu ai aflat nimic și tot simți că următoarea tragere e cea bună, pentru că tu ai apăsat.",
-    recognize: "Scrie propoziția pe care ai câștigat-o. Dacă e goală, nu ai progres. Ai un near-miss. Întreabă cine a tras.",
-    design: "Răspunsul în aceeași unitate în care a fost promis. Fără un buton de control care nu controlează nimic.",
+    signature:
+      "Nu ai aflat nimic și tot simți că următoarea tragere e cea bună, pentru că tu ai apăsat.",
+    recognize:
+      "Scrie propoziția pe care ai câștigat-o. Dacă e goală, nu ai progres. Ai un near-miss. Întreabă cine a tras.",
+    design:
+      "Răspunsul în aceeași unitate în care a fost promis. Fără un buton de control care nu controlează nimic.",
     refuse: "Nu tăia la 90 la sută și nu da un gest de control fals ca să crești pofta.",
-    limits: "Slot, voluntari, nu o sesiune de video. Dorința de a continua nu înseamnă că aproape-câștigul place.",
+    limits:
+      "Slot, voluntari, nu o sesiune de video. Dorința de a continua nu înseamnă că aproape-câștigul place.",
     tags: ["clark", "near", "slot", "striat", "control", "insula"],
     related: ["gol-curiozitate", "rpe", "wanting-liking"],
     protocols: [
@@ -163,8 +173,10 @@ export const part8: Entry[] = [
       "Small, Loewenstein și Slovic, Organizational Behavior and Human Decision Processes, 2007, 121 de oameni abordați, bani adevărați. În analiza raportată cu F(1,115), victima cu nume a primit în medie 2,12 dolari, statistica 1,21, F = 6,75, p < 0,05, eta pătrat parțial 0,06. Unde li s-a explicat efectul, oamenii au dat mai puțin, 1,31 față de 2,00; victimei cu nume, 1,36 față de 2,83. Maier, Wong și Feldman, Collabra: Psychology, 2024, repetare anunțată dinainte, 1.004 oameni, donații închipuite: 2,71 dolari pentru victima cu nume, 2,73 pentru statistică, F = 0,01, p = 0,92. Tot ei au refăcut sinteza lui Lee și Feeley din 2016, 41 de rezultate, r = 0,05: după corecția pentru studiile nepublicate rămâne r = 0,002. Cu bani adevărați, prin poștă, sunt două teste mari. Sudhir, Roy și Cherian, Marketing Science, 2016, 184.396 de oameni din India: au donat 0,24% când scrisoarea arăta un om și 0,09% când arăta un grup. Lesner și Rasmussen, Applied Economics, 2014, 25.797 de foști donatori (am citit rezumatul): scrisoarea despre un singur om nu a adus sigur mai mulți bani decât cea cu statistica.",
     signature: "După un singur caz, vorbești ca și cum i-ai fi văzut pe toți.",
     recognize: "Înainte să dai bani sau să te înfurii, întreabă din câți e cazul.",
-    design: "Pune fața și cifra una lângă alta, la fel de ușor de citit. Arată un om adevărat, cu acordul lui.",
-    refuse: "Nu folosi suferința unui om ca să sugerezi că așa e peste tot, când cifra spune altceva.",
+    design:
+      "Pune fața și cifra una lângă alta, la fel de ușor de citit. Arată un om adevărat, cu acordul lui.",
+    refuse:
+      "Nu folosi suferința unui om ca să sugerezi că așa e peste tot, când cifra spune altceva.",
     limits:
       "Studiile bune se contrazic: cu donații închipuite efectul nu a apărut, iar cu bani adevărați o dată da și o dată nu. Sunt donații, nu vânzări. La produse, fața omului a adus aprecieri, iar produsul singur sau ținut în mână, mai multe comentarii de cumpărare (Hartmann și colegii, Journal of Marketing Research, 2021).",
     tags: ["small", "victima", "identificabila", "donatie", "statistica", "fata", "2dolari"],
@@ -240,8 +252,10 @@ export const part8: Entry[] = [
     evidence:
       "Arkes și Blumer, 1985. Pe un chestionar, 33 au ales drumul de 100 de dolari și 28 pe cel de 50, deși al doilea era preferat. La teatru, 60 de cumpărători, 54 analizați: în prima jumătate a stagiunii, cine plătise prețul întreg a folosit 4,11 bilete, față de 3,32 și 3,29 la reducere. În a doua jumătate, diferența nu a mai ținut. Nu e un feed.",
     signature: "Spui că acesta e ultimul și nu există un moment în care chiar ai ales ora.",
-    recognize: "Dacă motivul să rămâi e că ai stat deja, costul scufundat e ipoteza. Nu e, încă, un diagnostic.",
-    design: "Continuarea cere un gest. Ieșirea nu. Asta schimbă implicitul. Nu pretinde că ai măsurat câți se opresc.",
+    recognize:
+      "Dacă motivul să rămâi e că ai stat deja, costul scufundat e ipoteza. Nu e, încă, un diagnostic.",
+    design:
+      "Continuarea cere un gest. Ieșirea nu. Asta schimbă implicitul. Nu pretinde că ai măsurat câți se opresc.",
     refuse: "Nu face din continuat drumul fără gest.",
     limits:
       "Nu cita un procent de sesiune. Nu există în dosarul ăsta. Mecanismul e o ipoteză legată de două literaturi, nu un efect de clip.",
@@ -252,13 +266,15 @@ export const part8: Entry[] = [
         cite: "Arkes & Blumer, OBHDP, 1985",
         n: "chestionar: 33 și 28 de răspunsuri; teatru: 60 de cumpărători, 54 analizați",
         status: "ține",
-        result: "33 au ales drumul de 100 de dolari, 28 pe cel de 50, deși Wisconsin era preferat. La teatru, prima jumătate: 4,11 bilete la preț întreg, 3,32 la reducere de 2 dolari, 3,29 la reducere de 7. A doua jumătate nu a mai despărțit grupurile. Chestionarul nu a folosit bani reali.",
+        result:
+          "33 au ales drumul de 100 de dolari, 28 pe cel de 50, deși Wisconsin era preferat. La teatru, prima jumătate: 4,11 bilete la preț întreg, 3,32 la reducere de 2 dolari, 3,29 la reducere de 7. A doua jumătate nu a mai despărțit grupurile. Chestionarul nu a folosit bani reali.",
       },
       {
         cite: "Aplicarea la „încă un clip”",
         n: "nu e un experiment cu N citit aici. fără protocol publicat în dosarul ăsta",
         status: "contestat",
-        result: "Structura seamănă. Mărimea pe o sesiune de video nu este citată, ca să nu fie inventată.",
+        result:
+          "Structura seamănă. Mărimea pe o sesiune de video nu este citată, ca să nu fie inventată.",
       },
     ],
   },

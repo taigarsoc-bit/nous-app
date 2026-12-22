@@ -3,7 +3,7 @@
 
 /** Fără un cuvânt despre vânzare, o întrebare rămâne a celorlalte lentile: „m-am săturat”, „fata mea nu mă ascultă”. */
 const selling =
-  /\b(?:reclam|anunt(?:ul|uri)|campani|produs|magazin|vand|vind|vanz|cumpar|cumper|client|comenzi|pret|\d+ (?:de )?lei|reducer|oferta|recenzi|livrar|retur(?!n)|(?:din|in) cos\b|cosul de|influencer|pagina de (?:start|inceput|produs|vanzare))/;
+  /\b(?:reclam|anunt(?:ul|uri)|campani|produs|magazin|vand|vind|vanz|cumpar|cumper|client|comenzi|pret|\d+ (?:de )?lei|reducer|oferta|recenzi|livrar|retur(?!n)|(?:din|in) cos\b|cosul de (?!gunoi|rufe|baschet)|influencer|pagina de (?:start|inceput|produs|vanzare))/;
 
 /** Un cuvânt de vânzător: omul are ceva de vândut, nu doar bani dați sau ceva cumpărat. */
 const seller =
@@ -146,7 +146,7 @@ const asks: Array<{ when: RegExp; laws: string[]; oriunde?: true }> = [
     laws: ["cost-ascuns"],
   },
   {
-    when: /abandon[a-z]* .{0,24}\bcos(?:ul|uri|urile)?\b|\bcos(?:ul|uri|urile)?\b.{0,16}abandon/,
+    when: /(?:abandon|\blas)[a-z]* .{0,24}\bcos(?:ul|uri|urile)?\b(?! de )|\bcos(?:ul|uri|urile)?\b.{0,16}abandon/,
     laws: ["cost-ascuns", "frictiune"],
     oriunde: true,
   },

@@ -25,9 +25,16 @@ export const batchTalk: Entry[] = [
     refuse:
       "Nu cere de trei ori prețul doar ca „reducerea” de după să pară un cadou și nu spune că ai alt cumpărător dacă nu ai.",
     limits:
-      "366 din cele 374 de rezultate vin din laborator, de la cursuri sau din situații imaginate, nu din vânzări adevărate, iar 77 din 90 de studii sunt din țări vestice. La preț, cele mai multe verificări au găsit semne de studii nepublicate, deci câștigul adevărat e probabil mai mic decât pare. Numai șase studii își scriseseră planul dinainte. Rezultatele diferă mult: uneori, cine a cerut mult sau a vorbit primul a ieșit mai prost. Testele cu argumentele și cu taxiul au același prim autor.",
+      "366 din cele 374 de rezultate vin din laborator, de la cursuri sau din situații imaginate, nu din vânzări adevărate, iar 77 din 90 de studii sunt din țări vestice. La preț, cele mai multe verificări au găsit semne de studii nepublicate, deci câștigul adevărat e probabil mai mic decât pare. Numai șase studii își scriseseră planul dinainte. Rezultatele diferă mult: uneori, cine a cerut mult sau a vorbit primul a ieșit mai prost. Testele cu argumentele și cu taxiul au același prim autor. La o rugăminte, nu la un preț, un motiv bun ajută: vezi legea despre „pentru că”.",
     tags: ["petrowsky", "maaravi", "loschelder", "tocmeala", "ames"],
-    related: ["ancorare", "suta-rotunda", "jumatatea-drumului", "usa-in-fata"],
+    related: [
+      "ancorare",
+      "suta-rotunda",
+      "jumatatea-drumului",
+      "usa-in-fata",
+      "trei-secunde",
+      "pretext-gol",
+    ],
     protocols: [
       {
         cite: "Petrowsky et al., OBHDP, 2025, cât de mare e prima cifră",
@@ -125,7 +132,7 @@ export const batchTalk: Entry[] = [
     limits:
       "Ofertele n-au fost trase la sorți: cine propune mijlocul poate fi și altfel mai împăciuitor. Pe eBay oamenii nu se văd. Cele două lucrări au un autor comun și amândouă folosesc eBay, deci nu sunt două echipe cu totul diferite. N-am citit date din România. Mijlocul e un obicei, nu dovada că prețul e bun.",
     tags: ["backus", "larsen", "keniston", "tadelis", "ebay", "tocmeala"],
-    related: ["cifra-indrazneata", "suta-rotunda", "usa-in-fata", "ancorare"],
+    related: ["cifra-indrazneata", "suta-rotunda", "usa-in-fata", "ancorare", "trei-secunde"],
     protocols: [
       {
         cite: "Backus, Blake, Larsen & Tadelis, Quarterly Journal of Economics, 2020",
@@ -307,7 +314,7 @@ export const batchTalk: Entry[] = [
     refuse:
       "Nu mima ascultatul și nu folosi ce ți-a spus omul la necaz ca să-l apeși unde îl doare.",
     limits:
-      "E o discuție politică între necunoscuți, nu o vânzare; un experiment pe vânzări n-am găsit. Povestea era aceeași pentru toți: dacă asculți ca să alegi ce spui, câștigul poate fi altul, dar asta nu s-a măsurat. Un ajutor mic din ascultat nu se poate exclude. Autorii studiului cu întrebări spun că prea multe ar putea obosi omul. Experimentul lămurește și legea despre cele zece minute de ascultat: acolo ascultatul și povestea veneau împreună, aici au fost despărțite.",
+      "E o discuție politică între necunoscuți, nu o vânzare; un experiment pe vânzări n-am găsit. Povestea era aceeași pentru toți: dacă asculți ca să alegi ce spui, câștigul poate fi altul, dar asta nu s-a măsurat. Un ajutor mic din ascultat nu se poate exclude. Autorii studiului cu întrebări spun că prea multe ar putea obosi omul. La o rugăminte mică, simpatia ajută: vezi „Spunem da celor care ne plac”. În studiul mai vechi de la ușă, ascultatul și povestea veneau împreună; aici au fost despărțite (vezi „Zece minute și o poveste adevărată pot mișca puțin o convingere”).",
     tags: ["santoro", "broockman", "kalla", "huang", "kluger", "gong"],
     related: ["canvass-adanc", "simpatie", "transport-narativ", "presupunerea-defectului"],
     protocols: [
@@ -406,9 +413,9 @@ export const batchTalk: Entry[] = [
     refuse:
       "Nu inventa motivul. „Dacă nu vând, îmi pierd serviciul”, spus unui client, e practică agresivă chiar și când e adevărat: Legea 363/2007, anexa 1, practici agresive, punctul 7. Graba inventată e practică înșelătoare, punctul 7 din cealaltă listă a aceleiași anexe.",
     limits:
-      "Grupurile din 1978 aveau 15–25 de oameni, toți la același copiator. La repetare, prea mulți spuneau da de la început, așa că un efect mic nu se poate exclude. O repetare mare și nouă n-am găsit. Rezultatul cu 92% vine dintr-o situație imaginată.",
+      "Grupurile din 1978 aveau 15–25 de oameni, toți la același copiator. La repetare, prea mulți spuneau da de la început, așa că un efect mic nu se poate exclude. O repetare mare și nouă n-am găsit. Rezultatul cu 92% vine dintr-o situație imaginată. E vorba de rugăminți. La un preț la care se negociază, „e un preț corect”, lipit de o cifră mare, a coborât oferta celuilalt: vezi „Cine cere mult la început ia adesea mai mult, dar pierde mai des înțelegerea”.",
     tags: ["langer", "folkes", "slugoski", "copiator", "xerox"],
-    related: ["dar-asa-ca", "model-euristic", "termen-limita"],
+    related: ["dar-asa-ca", "model-euristic", "termen-limita", "cifra-indrazneata"],
     protocols: [
       {
         cite: "Langer, Blank & Chanowitz, JPSP, 1978, exp. 1",
@@ -448,9 +455,16 @@ export const batchTalk: Entry[] = [
     refuse:
       "Nu acoperi cu vorbe calde un răspuns prost. „Ne pare nespus de rău” nu ține loc de termen și de bani înapoi.",
     limits:
-      "Sunt apeluri de ajutor, nu de vânzare, în engleză, la două firme din SUA. Apelurile n-au fost trase la sorți, iar în teste oamenii au citit o convorbire, n-au purtat-o. Câștigul e de vreo jumătate de punct din șapte. S-a măsurat mai ales mulțumirea, nu vânzarea. La zâmbet s-au judecat poze, nu oameni în carne și oase, iar înscrierile la nutriționist ar putea fi și întâmplare.",
+      "Sunt apeluri de ajutor, nu de vânzare, în engleză, la două firme din SUA. Când suni tu ca să ceri ceva, o voce prietenoasă n-a ajutat sigur: vezi „La telefon, cine pare că citește de pe foaie primește mai puține „da””. Apelurile n-au fost trase la sorți, iar în teste oamenii au citit o convorbire, n-au purtat-o. Câștigul e de vreo jumătate de punct din șapte. S-a măsurat mai ales mulțumirea, nu vânzarea. La zâmbet s-au judecat poze, nu oameni în carne și oase, iar înscrierile la nutriționist ar putea fi și întâmplare.",
     tags: ["packard", "wang", "kickstarter"],
-    related: ["concret", "varf-final", "apel-recitat", "simpatie"],
+    related: [
+      "concret",
+      "varf-final",
+      "apel-recitat",
+      "simpatie",
+      "eu-nu-noi",
+      "plangere-ascultata",
+    ],
     protocols: [
       {
         cite: "Packard, Li & Berger, Journal of Consumer Research, 2024",
@@ -490,7 +504,7 @@ export const batchTalk: Entry[] = [
     refuse:
       "Nu suna cu oferte pe cine nu ți-a dat dinainte acordul: Legea 506/2004, articolul 12. Nu ascunde că suni ca să vinzi: OUG 34/2014, articolul 8, cere să spui de la început cine ești și că apelul e comercial, iar omul e legat abia după ce semnează oferta sau își trimite acordul în scris. Dacă vorbește un robot, spune că e robot.",
     limits:
-      "Sunt sondaje, nu vânzări. Testul olandez l-am citit doar în rezumat. Datele din America arată o legătură, nu o cauză: poate că operatorii buni vorbesc natural și mai fac și altceva bine. Prima analiză a pauzelor nu ține cont că același operator a dat multe telefoane; autorii o spun singuri. Cele trei lucrări americane pornesc de la aceeași colecție de apeluri. La note s-au încercat douăsprezece însușiri și a ieșit una, deci poate fi și un pic de întâmplare. Cele 3,5 cuvinte pe secundă sunt în engleză și nu se mută la română.",
+      "Sunt sondaje, nu vânzări, la care tu suni și ceri. Când te sună clientul cu o problemă, vorbele calde de la început și de la final au mers cu oameni mai mulțumiți: vezi „Cald la început și la final, la obiect la mijloc: așa au fost clienții mai mulțumiți”. Testul olandez l-am citit doar în rezumat. Datele din America arată o legătură, nu o cauză: poate că operatorii buni vorbesc natural și mai fac și altceva bine. Prima analiză a pauzelor nu ține cont că același operator a dat multe telefoane; autorii o spun singuri. Cele trei lucrări americane pornesc de la aceeași colecție de apeluri. La note s-au încercat douăsprezece însușiri și a ieșit una, deci poate fi și un pic de întâmplare. Cele 3,5 cuvinte pe secundă sunt în engleză și nu se mută la română.",
     tags: ["houtkoop", "benki", "conrad", "broome", "telemarketing"],
     related: ["capete-calde", "urechea-si-argumentul", "cunoastere-persuasiunii"],
     protocols: [

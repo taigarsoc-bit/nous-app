@@ -22,10 +22,12 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-// Prima pagină e una singură: căsuța, chatul și tot ce a trecut prin filtre. Restul ecranelor se deschid din ea.
+// Prima pagină e una singură: căsuța, chatul și tot ce a trecut prin filtre. Restul ecranelor se deschid din ea. Linkurile
+// vechi duceau la chat cu întrebarea în adresă (?view=creier&q=…); puntea din laborator/aplicatie o pune în căsuță.
 function Home() {
   const search = Route.useSearch();
   const { view, id, lab, c, nod, trail } = search;
-  if (!(view || id || lab || c || nod || trail)) return <Acasa />;
+  const intrebare = view === "creier" && (search.q || search.t || search.m);
+  if (!(id || lab || c || nod || trail) && (!view || intrebare)) return <Acasa />;
   return <Shell search={{ ...search, view: view ?? "creier" }} />;
 }

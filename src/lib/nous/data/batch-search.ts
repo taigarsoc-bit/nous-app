@@ -124,7 +124,14 @@ export const batchSearch: Entry[] = [
     limits:
       "Sunt știri și articole gratuite, în engleză, nu reclame la produse. Cei care scriu de meserie au avut de ghicit doar șase perechi, iar studenții au fost întrebați ce titlu îi atrage, nu care a câștigat. Programele se schimbă repede, deci cifrele lor pot fi altele la anul. N-am găsit un test de felul ăsta pe titluri Google sau în română.",
     tags: ["headline", "upworthy", "shulman", "markowitz", "gligoric", "yoganarasimhan"],
-    related: ["titluri-vagi", "ecoul-interogarii", "fluenta-adevar", "vizualizari-nu-vanzari"],
+    related: [
+      "titlu-simplu",
+      "titluri-vagi",
+      "experimente-nereusite",
+      "ecoul-interogarii",
+      "vizualizari-nu-vanzari",
+      "fluenta-adevar",
+    ],
     protocols: [
       {
         cite: "Shulman, Markowitz & Rogers, Science Advances, 2024",
@@ -167,13 +174,19 @@ export const batchSearch: Entry[] = [
     recognize:
       "Reclama are multe clicuri și puține comenzi. Citește-o ca unul care nu are nevoie de produs. Te-ar face să intri? Atunci plătești și pentru el.",
     design:
-      "Scrie titluri pentru două treburi și socotește-le separat. Unele cheamă: o cifră sau părerea unui specialist, amândouă adevărate. Altele aleg: de ce ajută, pentru cine e, cât costă. „Pereți dubli: ține cald 6 ore” are 29 de caractere și spune și cât, și de ce. În contul Google compară costul pe comandă, nu rata de clic. Într-un mesaj de ofertă fă la fel și pune lângă promisiune motivul: „nu intră apa, cusăturile sunt lipite”. Nu te baza pe „Comandă acum” ca să vândă singur. Prețul folosit ca sită e ideea noastră; n-am găsit un studiu care s-o probeze la căutări.",
+      "Scrie titluri pentru două treburi și socotește-le separat. Unele cheamă: o cifră sau părerea unui specialist, amândouă adevărate. Altele aleg: de ce ajută, pentru cine e, cât costă. „Pereți dubli: ține cald 6 ore” are 29 de caractere și spune și cât, și de ce. În contul Google compară costul pe comandă, nu rata de clic. Într-un mesaj de ofertă fă la fel și pune lângă promisiune motivul: „nu intră apa, cusăturile sunt lipite”. Nu te baza pe „Comandă acum” ca să vândă singur. Prețul folosit ca sită e ideea noastră; n-am găsit un studiu care s-o probeze la căutări, doar un test pe o pagină Microsoft (vezi „Cine dă clic nu e neapărat cel care cumpără”).",
     refuse:
       "Nu pune o cifră sau un specialist pe care nu îi ai doar fiindcă aduc clicuri. Că produsul e agreat sau aprobat de cineva, când nu e adevărat, stă pe lista neagră: Legea 363/2007, anexa 1, punctul 4.",
     limits:
       "Dovada e subțire. Studiul lui Haans și cele două ale echipei germane le-am citit doar în rezumat: nu știm ce produse erau, câte reclame și cât de mare e diferența. N-am găsit pe nimeni care să le fi repetat, iar autorii primului îl numesc ei înșiși o primă explorare. La reclamele TV, un îndemn clar a mers cu mai multe vizite și vânzări, deci îndemnul nu e de aruncat; vezi „Când ceri un pas clar, unii îl fac pe loc”.",
     tags: ["ctr", "conversie", "adwords", "haans", "raassens", "schlangenotto", "kundisch", "rutz"],
-    related: ["cere-pasul", "ecoul-interogarii", "mai-multe-dovezi", "vizualizari-nu-vanzari"],
+    related: [
+      "cere-pasul",
+      "ecoul-interogarii",
+      "mai-multe-dovezi",
+      "vizualizari-nu-vanzari",
+      "clicuri-amagitoare",
+    ],
     protocols: [
       {
         cite: "Haans, Raassens & van Hout, Marketing Letters, 2013",
@@ -269,12 +282,12 @@ export const batchSearch: Entry[] = [
     substrate:
       "Nu e un scaner. S-au numărat clicuri și vizite pe site-ul mărcii, plătite și gratuite, cu reclama arătată unora și ascunsă altora. La cele opt mărci mici s-au numărat și vânzările.",
     evidence:
-      "Simonov, Nosko și Rao, Marketing Science, 2018, 37:200–215, citit pe secțiuni: experiment pe Bing cu 2.517 mărci. La 824 de mărci care își fac mereu reclamă pe nume, fără concurenți în listă, reclama a adus în plus 2,27% trafic; pentru cele foarte cunoscute, calculul dă aproape zero. Cam 60% dintre clicuri treceau prin linkul plătit; cu trei concurenți în listă, 84%. Concurenții de pe locurile 2–4 au luat 1–5% din clicuri. La 181 de mărci fără reclamă, cu un concurent pe primul loc, s-au pierdut în medie 12% din clicuri. Unde, fără reclame, sub jumătate dintre oameni intrau la marcă, pierderea a fost de 8,5%; unde intrau peste 70%, de 18%. La 35 dintre acestea din urmă, cu patru concurenți, a ajuns la 42%. Beknazarova și colab., Journal of Business Research, 2026, 218:116485 (am citit rezumatul): nouă experimente la opt mărci mici; oprirea reclamelor pe nume n-a schimbat sigur vânzările la niciuna. Rezumatul nu spune dacă aveau concurenți în listă. Blake, Nosko și Tadelis, Econometrica, 2015, 83:155–174, citit pe secțiuni în varianta autorilor: când eBay și-a oprit reclamele pe numele lui, pe motorul Microsoft, 99,5% dintre clicurile pierdute au venit prin linkul gratuit. Pe Google, vizitele au scăzut cu 3,2%, dar fără un grup de comparație. Coviello, Gneezy și Goette, CESifo, document de lucru 6684, 2017, citit pe secțiuni: Edmunds, un site american despre mașini cu concurenți care plăteau pe numele lui, și-a oprit reclamele pe nume, pe Bing și Yahoo, în jumătate din 210 zone; peste jumătate dintre vizitele aduse de ele s-au pierdut. Golden și Horton, Management Science, 2021, 67:342–362 (am citit rezumatul): o firmă și-a oprit reclamele Google în piețe trase la sorți. A pierdut clienți, dar concurentul ei direct a câștigat surprinzător de puțin, chiar și la căutările pe numele ei.",
+      "Simonov, Nosko și Rao, Marketing Science, 2018, 37:200–215, citit pe secțiuni: experiment pe Bing cu 2.517 mărci. La 824 de mărci care își fac mereu reclamă pe nume, fără concurenți în listă, reclama a adus în plus 2,27% trafic; pentru cele foarte cunoscute, calculul dă aproape zero. Cam 60% dintre clicuri treceau prin linkul plătit; cu trei concurenți în listă, 84%. Concurenții de pe locurile 2–4 au luat 1–5% din clicuri. La 181 de mărci fără reclamă, cu un concurent pe primul loc, s-au pierdut în medie 12% din clicuri. Unde, fără reclame, sub jumătate dintre oameni intrau la marcă, pierderea a fost de 8,5%; unde intrau peste 70%, de 18%. La 35 dintre acestea din urmă, cu patru concurenți, a ajuns la 42%. Beknazarova și colab., Journal of Business Research, 2026, 218:116485 (am citit rezumatul): nouă experimente la opt mărci mici; oprirea reclamelor pe nume n-a schimbat sigur vânzările la niciuna. Rezumatul nu spune dacă aveau concurenți în listă, iar articolul are o corectură din decembrie 2026, pe care n-am putut-o deschide. Blake, Nosko și Tadelis, Econometrica, 2015, 83:155–174, citit pe secțiuni în varianta autorilor: când eBay și-a oprit reclamele pe numele lui, pe motorul Microsoft, 99,5% dintre clicurile pierdute au venit prin linkul gratuit. Pe Google, vizitele au scăzut cu 3,2%, dar fără un grup de comparație. Coviello, Gneezy și Goette, CESifo, document de lucru 6684, 2017, citit pe secțiuni: Edmunds, un site american despre mașini cu concurenți care plăteau pe numele lui, și-a oprit reclamele pe nume, pe Bing și Yahoo, vreo trei săptămâni, în jumătate din 210 zone; peste jumătate dintre vizitele aduse de ele s-au pierdut. Golden și Horton, Management Science, 2021, 67:342–362 (am citit rezumatul): o firmă și-a oprit reclamele Google în piețe trase la sorți. A pierdut clienți, dar concurentul ei direct a câștigat surprinzător de puțin, chiar și la căutările pe numele ei.",
     signature: "„Plătesc ca să mă găsească cei care deja mă căutau.”",
     recognize:
       "Caută-ți numele pe un telefon care nu e al tău. Ce stă deasupra linkului tău gratuit: nimic, reclama ta sau a altcuiva?",
     design:
-      "Fă căutarea asta o dată pe lună. Nu e nimeni deasupra și pagina ta iese prima: oprește reclama pe nume două săptămâni și uită-te la toate vizitele din căutare, plătite și gratuite la un loc, și la comenzi. Dacă totalul nu scade, mută banii la căutările generale. E un concurent deasupra: păstreaz-o, cu numele tău în titlu și cu ce găsește omul numai la tine. Pe ambalaj, în postări și în clipuri scrie numele mereu la fel, ca să poată fi căutat. Proba de două săptămâni e a noastră, după modelul testului eBay; o comparație înainte și după e doar un semn.",
+      "Fă căutarea asta o dată pe lună. E un concurent deasupra: păstreaz-o, cu numele tău în titlu și cu ce găsește omul numai la tine. Nu e nimeni deasupra și pagina ta iese prima: plătești probabil pentru oameni care veneau oricum. Ca să afli, trage la sorți opt săptămâni, patru cu ea și patru fără, și compară toate vizitele din căutare, plătite și gratuite la un loc, și comenzile. Dacă totalul e la fel, mută banii la căutările generale. Pe ambalaj, în postări și în clipuri scrie numele mereu la fel, ca să poată fi căutat. Proba de opt săptămâni e a noastră, după modelul testului eBay; la puține comenzi, uită-te mai ales la vizite.",
     refuse:
       "Nu scrie numele unui concurent în reclama ta ca să pară că ești el. Reclama care face confuzie cu marca sau cu numele altuia e acțiune înșelătoare: Legea 363/2007, articolul 6, alineatul 2.",
     limits:
@@ -291,7 +304,7 @@ export const batchSearch: Entry[] = [
       "beknazarova",
       "adwords",
     ],
-    related: ["treapta-licitata", "ecoul-interogarii", "mentiunea-sponsorizat"],
+    related: ["incrementalitate", "treapta-licitata", "ecoul-interogarii", "mentiunea-sponsorizat"],
     protocols: [
       {
         cite: "Simonov, Nosko & Rao, Marketing Science, 2018",
@@ -414,24 +427,32 @@ export const batchSearch: Entry[] = [
     title: "Reamintirea coșului trimisă în prima oră a pierdut cumpărători",
     kicker: "Li, Luo, Lu & Moriguchi, Journal of Marketing, 2021 · Gopalakrishnan & Park, 2021",
     summary:
-      "Clienții cărora li s-a amintit de coș în prima oră după ce au plecat au cumpărat mai rar decât cei lăsați în pace. Cei cărora li s-a scris după o zi sau după trei au cumpărat mai des decât cei cărora nu li s-a scris. Așa a ieșit la un magazin de modă din Japonia, iar la unul cu lucruri pentru bebeluși din China, la fel pentru prima oră și pentru a doua zi. La un alt magazin, o simplă amintire trimisă după patru zile sau mai târziu n-a mai adus nimic sigur.",
+      "Clienții cărora li s-a amintit de coș în prima oră după ce au plecat au cumpărat mai rar decât cei lăsați în pace. Cei cărora li s-a scris după o zi sau după trei au cumpărat mai des decât cei cărora nu li s-a scris. Așa a ieșit la un magazin de modă din Japonia, iar la unul cu lucruri pentru bebeluși din China, la fel pentru prima oră și pentru a doua zi. La un alt magazin, o simplă reamintire trimisă după patru zile sau mai târziu n-a mai adus nimic sigur.",
     mechanism:
       "În prima oră mulți se întorc singuri. Mesajul venit atunci nu le amintește nimic și pare probabil că îi împinge, așa că unii renunță. După o zi, coșul începe să se uite, iar mesajul devine de folos. Așa cred autorii; supărarea n-au măsurat-o.",
     substrate:
       "Nu e un scaner. S-au numărat cumpărăturile: din luna de după mesaj la magazinul japonez, din săptămâna de după la cel chinez, din cele trei zile ale campaniei la ultimul.",
     evidence:
-      "Li, Luo, Lu și Moriguchi, Journal of Marketing, 2021, 85(4):123–140, citit pe secțiuni. Primul studiu: peste 40.500 de clienți ai unui magazin de modă din Japonia, septembrie–octombrie 2016. La fiecare interval de la plecare, unii primeau un singur mesaj, alții nimic, trași la sorți. E-mail la o jumătate de oră: au cumpărat 13,1%, față de 15,2% fără mesaj (p = 0,012). La o oră: 13,4% față de 16,7% (p < 0,01). Între 3 și 9 ore, nimic sigur. La 24 de ore: 8,3% față de 6,0%; la 72 de ore: 4,8% față de 1,8% (amândouă p < 0,01). Prin aplicație, același desen: la o oră 14,4% față de 18,8%, la limita siguranței (p = 0,074); la 24 de ore 8,0% față de 4,0% (p < 0,01). Al doilea studiu: 23.914 clienți ai unui magazin din China, în martie 2017, prin SMS: la o oră mai puține cumpărături decât fără mesaj, la 24 de ore mai multe (p < 0,01). Autorii amintesc un test mai vechi în care mesajul trimis după o săptămână n-a mai adus nimic. Gopalakrishnan și Park, Marketing Science Institute, 2021, raportul 21-133, text de lucru, citit pe secțiuni: 14.506 clienți ai unui magazin online, în vara lui 2020, care lăsaseră coșul cu 4 până la 28 de zile în urmă, împărțiți la întâmplare. După un SMS care le amintea de coș au cumpărat 1,21%, fără mesaj 1,41%, deci nimic sigur. Când mesajul dădea și o reducere, la o comandă de cel puțin 20 de dolari, au cumpărat 1,89% cu 3 dolari mai puțin și 3,09% cu 6 dolari mai puțin. Altă echipă a găsit totuși că mesajele automate ajută în general, fără să compare orele în rezumat: Goic, Rojas și Saavedra, Journal of Interactive Marketing, 2021, 55:118–145 (am citit rezumatul), la un comerciant care vinde și pe internet, și în magazine. Cam jumătate dintre cei plecați fără să cumpere primeau e-mail, iar vânzările online au crescut.",
+      "Li, Luo, Lu și Moriguchi, Journal of Marketing, 2021, 85(4):123–140, citit pe secțiuni. Primul studiu: peste 40.500 de clienți ai unui magazin de modă din Japonia, septembrie–octombrie 2016. La fiecare interval de la plecare, unii primeau un singur mesaj, alții nimic, trași la sorți. E-mail la o jumătate de oră: au cumpărat 13,1%, față de 15,2% fără mesaj (p = 0,012). La o oră: 13,4% față de 16,7% (p < 0,01). Între 3 și 9 ore, nimic sigur. La 24 de ore: 8,3% față de 6,0%; la 72 de ore: 4,8% față de 1,8% (amândouă p < 0,01). Prin aplicație, același desen: la o oră 14,4% față de 18,8%, la limita siguranței (p = 0,074); la 24 de ore 8,0% față de 4,0% (p < 0,01), la 72 de ore 6,2% față de 2,8% (p = 0,037). Al doilea studiu: 23.914 clienți ai unui magazin din China, în martie 2017, prin SMS: la o oră mai puține cumpărături decât fără mesaj, la 24 de ore mai multe (p < 0,01). Autorii amintesc un test mai vechi în care mesajul trimis după o săptămână n-a mai adus nimic. Gopalakrishnan și Park, Marketing Science Institute, 2021, raportul 21-133, text de lucru, citit pe secțiuni: 14.506 clienți ai unui magazin online, în vara lui 2020, care lăsaseră coșul cu 4 până la 28 de zile în urmă, împărțiți la întâmplare. După un SMS care le amintea de coș au cumpărat 1,21%, fără mesaj 1,41%, deci nimic sigur. Când mesajul dădea și o reducere, au cumpărat mai mulți; cât, vezi în legea „O reducere la coșul lăsat vinde azi și schimbă puțin luna de după”. Altă echipă a găsit totuși că mesajele automate ajută în general, fără să compare orele în rezumat: Goic, Rojas și Saavedra, Journal of Interactive Marketing, 2021, 55:118–145 (am citit rezumatul), la un comerciant care vinde și pe internet, și în magazine. Cam jumătate dintre cei plecați fără să cumpere primeau e-mail, iar vânzările online au crescut.",
     signature: "„Abia am închis pagina și deja îmi scriu.”",
     recognize:
       "Pune ceva în coș la tine în magazin, pleacă și uită-te la ceas. Dacă mesajul vine în prima oră, vine prea repede.",
     design:
-      "Trimite reamintirea a doua zi. Nu o lăsa nici pe săptămâna viitoare: după patru zile, o simplă amintire n-a mai adus nimic sigur. Scoate din listă pe cine a cumpărat între timp. Scrie ce a rămas în coș și răspunsul la ce îl putea opri: livrarea, returul, mărimea. Lasă de fiecare dată un grup mic, tras la sorți, fără niciun mesaj. Fără el te păcălești: mesajele rapide par cele mai bune, fiindcă prind oameni care cumpărau oricum. Dacă vrei și un al doilea mesaj, pune-l la trei zile; în studiu fiecare a primit unul singur, deci două la rând sunt ideea noastră. Cu un client care ți-a spuns „mă mai gândesc” fă la fel și lasă-i o zi. Și asta, și ce scrii în mesaj sunt ale noastre.",
+      "Trimite reamintirea a doua zi. Nu o lăsa nici pe săptămâna viitoare: după patru zile, o simplă reamintire n-a mai adus nimic sigur. Scoate din listă pe cine a cumpărat între timp. Scrie ce a rămas în coș și răspunsul la ce îl putea opri: livrarea, returul, mărimea. Lasă de fiecare dată un grup mic, tras la sorți, fără niciun mesaj. Fără el te păcălești: mesajele rapide par cele mai bune, fiindcă prind oameni care cumpărau oricum. Dacă vrei și un al doilea mesaj, pune-l la trei zile; în studiu fiecare a primit unul singur, deci două la rând sunt ideea noastră. Cu un client care ți-a spuns „mă mai gândesc” fă la fel și lasă-i o zi. Și asta, și ce scrii în mesaj sunt ale noastre.",
     refuse:
       "Nu trimite e-mail sau SMS cu ofertă cui nu ți-a dat voie dinainte. Doar clientului care a cumpărat deja îi poți scrie pe e-mail despre produse asemănătoare, dacă îi lași ușor ieșirea: Legea 506/2004, articolul 12. Nu trimite mesaj după mesaj până cedează: solicitarea insistentă și nedorită e practică agresivă, Legea 363/2007, anexa 1, practici agresive, punctul 3.",
     limits:
-      "Că prima oră strică și a doua zi ajută a găsit-o o singură echipă, la două magazine din Asia. La cel chinez, toți mai cumpăraseră de acolo în ultimele șase luni. Între 24 și 72 de ore nu s-a încercat nimic. La testul cu mesaje după patru zile au cumpărat foarte puțini, deci un folos mic putea rămâne nevăzut. La comenzi care nu pot aștepta, ca mâncarea sau un bilet, poate fi altfel; n-am găsit un test. Un test mai nou, la care a lucrat și Moriguchi, a găsit că simpla reamintire nu aduce nimic sigur, iar oferta de retur gratuit da; vezi „Un retur ușor crește cumpărarea mai mult decât retururile”.",
+      "Că prima oră strică și a doua zi ajută a găsit-o o singură echipă, la două magazine din Asia. La cel chinez, toți mai cumpăraseră de acolo în ultimele șase luni. Între 24 și 72 de ore nu s-a încercat nimic. La testul cu mesaje după patru zile au cumpărat foarte puțini, deci un folos mic putea rămâne nevăzut. La comenzi care nu pot aștepta, ca mâncarea sau un bilet, poate fi altfel; n-am găsit un test. E vorba de omul care a plecat fără să întrebe nimic. Cui te-a întrebat ceva îi răspunzi repede: vezi „Cine își oferă serviciile e ales mai des dacă răspunde repede”. Un test mai nou, la care a lucrat și Moriguchi, a găsit că simpla reamintire nu aduce nimic sigur, iar oferta de retur gratuit da; vezi „Un retur ușor crește cumpărarea mai mult decât retururile”.",
     tags: ["checkout", "reminder", "remarketing", "moriguchi", "luo", "goic", "gopalakrishnan"],
-    related: ["retargeting-dinamic", "retur-usor", "termen-limita", "reactanta"],
+    related: [
+      "cod-pentru-cos",
+      "reamintirile",
+      "retargeting-dinamic",
+      "retur-usor",
+      "viteza-raspunsului",
+      "termen-limita",
+      "reactanta",
+    ],
     protocols: [
       {
         cite: "Li, Luo, Lu & Moriguchi, J. Marketing, 2021",
@@ -444,7 +465,7 @@ export const batchSearch: Entry[] = [
         cite: "Gopalakrishnan & Park, Marketing Science Institute, 2021",
         n: "14.506 clienți ai unui magazin online, cu coșul lăsat de 4 până la 28 de zile",
         result:
-          "O simplă amintire prin SMS n-a adus nimic sigur: au cumpărat 1,21%, față de 1,41% fără mesaj. Cu o reducere au cumpărat mai mulți: 1,89% și 3,09%.",
+          "O simplă reamintire prin SMS n-a adus nimic sigur: au cumpărat 1,21%, față de 1,41% fără mesaj. Cu o reducere au cumpărat mai mulți: 1,89% și 3,09%.",
         status: "mic",
       },
     ],
@@ -473,7 +494,13 @@ export const batchSearch: Entry[] = [
     limits:
       "Din sinteze am citit doar rezumatele, iar mărimea efectului nu e în ele. Testul de pe Facebook a ținut cinci zile, cu două mărci, nu spune câte afișări au fost, iar platforma alege singură cui arată reclama. Sinteza cea mare spune chiar că personalizarea foarte puternică merge cel mai bine, deci testul acela poate fi excepția. Studiile despre control și despre reclama care sare în ochi sunt de acum peste zece ani. Unde se termină „potrivit” și începe „prea mult” n-am găsit măsurat.",
     tags: ["personalizare", "targeting", "eisend", "yeo", "aguirre", "goldfarb", "privacy"],
-    related: ["retargeting-dinamic", "auto-referinta", "cunoastere-persuasiunii", "reactanta"],
+    related: [
+      "retargeting-dinamic",
+      "auto-referinta",
+      "cunoastere-persuasiunii",
+      "reactanta",
+      "prenume-lipit",
+    ],
     protocols: [
       {
         cite: "Eisend, Niewiadomska & van Noort, Journal of Marketing, 2026",
