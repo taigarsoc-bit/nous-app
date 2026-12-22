@@ -292,7 +292,7 @@ export function homeCases({ check, open, done, film, laws }) {
     );
     // Pe telefon, textul omului stă strâns, tăiat la un cuvânt întreg; o apăsare îl arată întreg.
     const mine = card.locator(".said");
-    assert.match(await mine.innerText(), /^Rucsac de oraș[^\n]+ separat de…$/);
+    assert.match(await mine.innerText(), /^Rucsac de oraș[^\n]+ Laptopul…$/);
     await mine.locator("summary").click();
     assert.match(await mine.innerText(), /Doar azi\. Comandă de pe site\.$/);
     assert.ok((await card.locator("section:has(.k.bad) li").count()) <= 3);
@@ -376,19 +376,21 @@ export function homeCases({ check, open, done, film, laws }) {
     const box = last(tab).locator(".asks");
     assert.match(await box.innerText(), /Confirmă întâi[^]*Compari cu 199 de lei/);
     assert.match(await box.innerText(), /Ai scris „Mai sunt 7”/);
-    const doc = async () => Object.values((await base(tab)).ads)[0];
-    await box.locator("[data-ad-tick=pret]").click();
-    await tab.waitForTimeout(150);
-    assert.equal((await doc()).confirm.pret, true);
-    assert.ok(await box.locator("[data-ad-tick=pret]").isChecked());
-    await box.locator("[data-ad-tick=stoc]").click();
-    await tab.waitForTimeout(150);
-    assert.match(await box.innerText(), /^Ai confirmat tu/);
+    // Apasă bifa, apoi așteaptă să ajungă în bază și ca fișa să spună ce trebuie.
+    const tick = async (key, value, title) => {
+      await box.locator(`[data-ad-tick=${key}]`).click();
+      await tab.waitForFunction(
+        ([k, v, t]) =>
+          Object.values(window.__DB.ads)[0].confirm?.[k] === v &&
+          document.querySelector("#hTalk .asks h3").textContent === t &&
+          document.querySelector(`#hTalk [data-ad-tick=${k}]`).checked === v,
+        [key, value, title],
+      );
+    };
+    await tick("pret", true, "Confirmă întâi");
+    await tick("stoc", true, "Ai confirmat tu");
     // O apăsare greșită pe telefon nu rămâne pentru totdeauna.
-    await box.locator("[data-ad-tick=pret]").click();
-    await tab.waitForTimeout(150);
-    assert.equal((await doc()).confirm.pret, false);
-    assert.match(await box.innerText(), /^Confirmă întâi/);
+    await tick("pret", false, "Confirmă întâi");
     await done(tab);
   });
   check("acasă: dacă se strică ceva chiar la trimitere, textul se întoarce în căsuță", async () => {
@@ -412,17 +414,23 @@ export function homeCases({ check, open, done, film, laws }) {
     await done(tab);
   });
   check("acasă: întrebările trimise una după alta primesc răspuns pe rând", async () => {
-    const tab = await open("?ms=200#");
+    const tab = await open("?ms=5#");
+    // Primul răspuns stă pe loc până vede testul că celelalte așteaptă.
+    await tab.evaluate(() => {
+      const gate = new Promise((open) => (window.__OPEN = open));
+      window.__ANSWER = (p) => (p.startsWith("Ești Nous:") ? gate : undefined);
+    });
     // A doua are nevoie de Claude ca să se știe ce e, a treia nu; ordinea rămâne cea a mesajelor.
     const Q = ["De ce lasă oamenii coșul?", "și la livrare ce fac?", "Cât costă o livrare bună?"];
     for (const q of Q) await send(tab, q);
-    await tab.waitForFunction(() =>
-      /Răspund pe rând/.test(document.querySelector("#hTalk").innerText),
+    await tab.waitForFunction(
+      () => document.querySelector("#hTalk").innerText.match(/Răspund pe rând/g)?.length === 2,
     );
     // Cine renunță nu mai așteaptă, iar ceilalți merg mai departe.
     await last(tab).locator("[data-h-stop]").click();
     await tab.waitForTimeout(60);
     assert.match(await last(tab).innerText(), /Ai oprit-o tu/);
+    await tab.evaluate(() => window.__OPEN());
     await quiet(tab);
     // Cel mult un răspuns deodată, plus o întrebare „ce e?”.
     assert.ok((await tab.evaluate(() => window.__MAXLIVE)) <= 2);
