@@ -1156,7 +1156,7 @@ function todoF(ctx, c) {
       L.push(`propozițiile ${x.a}–${x.b} se pot tăia: ${x.w}`);
     for (const f of M.fire.filter((f) => !f.pay && inR(f.p)))
       L.push(
-        `„${f.t}” (propoziția ${f.p}) e pus și uitat: scoate-l sau plătește-l cu ce știe deja filmul`,
+        `„${f.t}” (propoziția ${f.p}) e pus și uitat: plătește-l cu ce știe deja filmul sau scoate-l, dacă e doar un amănunt. O nereușită sau o excepție („un băiat n-a făcut nimic”) rămâne: ea îl face pe om să creadă restul`,
       );
   }
   /* începutul și finalul au regulile lor, iar sursele le știe doar autorul */
@@ -1166,8 +1166,13 @@ function todoF(ctx, c) {
     if (["text", "judge"].includes(r.by) && (!r.at || at.length))
       L.push(`${r.name}: ${r.detail || ""}${at.length ? ` (propozițiile ${at.join(", ")})` : ""}`);
   }
-  /* un sfat care pune o întrebare publicului rămâne la sfaturi: autorul hotărăște dacă o spune */
-  const asks = (a) => /\?/.test(a.rewrite || "") && !/\?/.test(F.sents[a.sentence - 1] || "");
+  /* O întrebare pusă publicului sau un îndemn pe care filmul nu-l dă („Diseară, scoate foliile din sertar”) rămâne la sfaturi: ar fi
+     vorba editorului în gura autorului. */
+  const film = rootsOf(F.sents.join(" ")),
+    asks = (a) =>
+      (/\?/.test(a.rewrite || "") && !/\?/.test(F.sents[a.sentence - 1] || "")) ||
+      (/^psiho/.test(foldA(a.evidence).trim()) &&
+        [...rootsOf(a.rewrite || "")].filter((r) => !film.has(r)).length > 1);
   for (const a of (A.advice || []).filter(
     (a) =>
       (a.sentence == null || inR(a.sentence)) &&
@@ -1194,6 +1199,7 @@ ${M ? `CAPITOLELE: ${M.ch.map((q, i) => `${i + 1}. ${chName(ctx.doc, i)}${q?.abo
 - Propoziția cea mai tare dintr-un paragraf rămâne singură sau ultima. Ce vine după ea și o explică se taie. Amănuntul care se vede („ceasul merge două minute înainte”) și vorba scurtă pe care omul ar repeta-o altcuiva nu se taie niciodată: ele rămân în minte, nu concluzia.
 - Un capitol se oprește cu o clipă înainte să se afle ce urmează: tai încheierea, nu adaugi un anunț.
 - Adaugi doar un lucru din film care îl face să vadă sau să priceapă. O propoziție care doar leagă, promite sau întreabă publicul („Ce credeți că scria?”, „Și ea cum a reușit?”, „Rămâne de văzut”, „Aici e capcana”) sună a prezentator care îl ține cu forța: n-o scrii.
+- Nu-i pui autorului în gură un sfat, un îndemn sau un termen pe care nu-l dă el în film („Diseară scoate foliile din sertar”, „Alegeți ziua și ora”).
 - Nu îndulcești și nu te aperi: ce spune autorul sigur rămâne sigur, fără „din câte știu”, „mi s-a părut”, „orientativ” sau „potrivit…”. Ce spune el cu „poate” rămâne cu „poate”.
 - De obicei sunt destule între 3 și 10 schimbări bune pe bucată. Un text bun rămâne aproape cum e.
 ${arsenalPrompt(["clip", "text"], ["pricepe", "ramane"])}
@@ -1204,7 +1210,7 @@ REGULI FĂRĂ EXCEPȚIE:
 - Marcajele [de verificat] și [de verificat: …] din text rămân lângă lucrul de care țin; altele noi nu pui. Parantezele rotunde fac parte din text: le păstrezi sau spui ce e în ele.
 - Vocea autorului rămâne: expresiile, persoana, tonul. „…” după o propoziție e o pauză pusă de el: dacă schimbi acolo, o păstrezi.${F.turns.length ? ` Numele din paranteze pătrate e cel care vorbește, până la următorul nume: nu-l scrie în text și nu muta vorbele de la unul la altul. Ca să adaugi ceva la începutul vorbelor cuiva, schimbă prima lui propoziție.` : ""}
 - Propoziții ușor de spus cu voce: în medie sub 15 cuvinte, niciuna peste 30, cel mult 3 numere.
-- Nu tai firele care se plătesc mai târziu, întrebarea mare sau răspunsul ei, și nici un fapt de care omul are nevoie: un prag, un termen, un avertisment. Nu muți propoziții: nu tai dintr-un loc ca să pui în altul.
+- Nu tai firele care se plătesc mai târziu, întrebarea mare sau răspunsul ei, și nici un fapt de care omul are nevoie: un prag, un termen, un avertisment, o limită („nu toate”, „la cei mari e altfel”), o nereușită. Nu muți propoziții: nu tai dintr-un loc ca să pui în altul.
 - Fără „și asta nu e tot”, „rămâi până la final”, fără „nu e X, e Y” în lanț, fără lecții generale la capăt de capitol, fără sfaturi strecurate în poveste, fără recapitulări.
 CE E DE FĂCUT ÎN BUCATA ASTA (sari peste ce ar suna, spus cu voce, a reclamă, a recapitulare sau a sfat lipit în poveste: autorul le vede separat):
 ${
@@ -1375,6 +1381,10 @@ const F_MAYBE = reW(
 /* o propoziție care spune de unde se știe sau cât de sigur e ce s-a spus înainte: nu se taie singură */
 const F_CAVEAT =
   /(?<![\p{L}])(document\p{L}*|istoric\p{L}*|stenogram\p{L}*|potrivit|conform|poveste[sș]t\p{L}*|poveste|nu exclude|probabil|se pare|legend\p{L}*|zvon\p{L}*|nu (?:mai )?(?:e|este) (?:sigur|dovedit|confirmat)|nu se știe|din câte|dovad\p{L}*|oficial|neconfirmat\p{L}*|confirmat|sursa|sursă)(?![\p{L}])/iu;
+/* Până unde ține ce spune autorul: „Nu toate, dar sunt.”, „La clasele mari e altfel.”, „nu sunt cercetător”. Tăiată, afirmația de lângă
+   ea ar suna mai sigur decât a spus-o el. */
+const F_LIMIT =
+  /^\W*(?:(?:dar|si|insa|sigur|desigur) )?nu (?:(?:e|sunt|la|in|chiar|se intampla) )?(?:toat[ae]|toti|mereu|intotdeauna|peste tot|neaparat|chiar toat[ae]|chiar asa|o regula|pentru toti|la fel)(?![a-z])|(?<![a-z])(?:nu (?:sunt|am) (?:cercet|medic|specialist|expert|un studiu|studii|dovezi)|nu stiu (?:daca|sigur|de la)|(?:e|este|poate fi|va fi|sunt) altfel(?![a-z])|depinde(?![a-z])|cu exceptia|nu (?:merge|tine|ajuta|functioneaza) (?:la|pentru|mereu))/;
 /* câte lucruri neagă un text: „nimeni nu știa nimic” e o singură negare, „nici ploaie, nici vânt” sunt două; „nu doar” și „nu … decât” nu neagă. fara = false: fără „fără” */
 function negsOf(t, fara = true) {
   let k = 0;
@@ -1656,8 +1666,9 @@ const tagOf = (F, p) => {
   };
 };
 /* O schimbare intră în text doar dacă nu aduce cifre, nume, surse sau citate noi, nu schimbă un nume, o cifră sau o unitate cu alta, nu atinge un citat, nu răstoarnă un „nu”, nu scoate sursa, rezerva sau un marcaj [de verificat], nu mută vorbele de la un om la altul și nu taie ce ține filmul.
+   said = deschiderea și finalul alese: ce s-a spus acolo nu se pierde din film.
    Ce nu poate prinde codul (un fapt spus altfel) prinde verificarea făcută de Claude, după. */
-function editGuard(F, M, vocab, src) {
+function editGuard(F, M, vocab, src, said = "") {
   const texts = [
       F.title || "",
       ...F.parts.map((p) => p.h || ""),
@@ -1782,7 +1793,7 @@ function editGuard(F, M, vocab, src) {
         return "ar fi tăiat peste un minut dintr-odată";
       /* „după zece ani nu le mai folosiți”: un prag spus o singură dată e un fapt, nu umplutură */
       const goes = (p) => p >= e.a && p <= e.b,
-        rest = numVals(F.sents.filter((_, i) => !goes(i + 1)).join(". ")),
+        rest = numVals(F.sents.filter((_, i) => !goes(i + 1)).join(". ") + ". " + said),
         lost = numVals(F.sents.filter((_, i) => goes(i + 1)).join(". ")).find(
           (v) => !rest.includes(v),
         );
@@ -1791,6 +1802,8 @@ function editGuard(F, M, vocab, src) {
     const s = F.sents[e.a - 1];
     if (e.a > 1 && (F_CAVEAT.test(s) || new RegExp(RE_THUS.source).test(foldC(s, dia))))
       return "ar fi tăiat sursa sau rezerva la ce s-a spus înainte";
+    for (let p = e.a; p <= e.b; p++)
+      if (F_LIMIT.test(foldR(F.sents[p - 1]))) return "ar fi tăiat o limită pe care o spui tu";
     return null;
   };
   /* cifrele, unitățile, datele */
@@ -2021,10 +2034,20 @@ function editGuard(F, M, vocab, src) {
           .filter((c) => F_MAYBE.test(foldC(c, dia)))
           .map(rootsOf)
           .filter((r) => r.size > 1);
+      /* „O doamnă zice că banii i-a luat primarul”: zvonul e doar ce vine după „că” */
+      const told = srcOf(b, dia).length > 0,
+        claim = told
+          ? foldC(b, dia)
+              .split("@")
+              .slice(1)
+              .map(rootsOf)
+              .filter((r) => r.size > 2)
+          : [];
       return {
         q: qtyOf(s),
         c: C,
-        soft: srcOf(b, dia).length ? [rootsOf(b), ...soft] : soft,
+        claim,
+        soft: told ? [rootsOf(b), ...soft] : soft,
         /* „Așa spuneau bătrânii.” ține de propoziția dinainte */
         after: i > 0 && F_CAVEAT.test(s) && new RegExp(RE_THUS.source).test(foldC(s, dia)),
         r: rootsOf(b),
@@ -2043,8 +2066,9 @@ function editGuard(F, M, vocab, src) {
       R = L.map(rootsOf),
       two = (j) => new Set([...R[j], ...(R[j + 1] || [])]);
     for (let i = 0; i < film.length; i++) {
-      for (const r of film[i].soft.concat(film[i + 1]?.after ? [film[i].r] : [])) {
-        const j = r.size > 1 ? R.findIndex((_, k) => part(r, two(k)) >= 0.7) : -1;
+      const sure = film[i].soft.concat(film[i + 1]?.after ? [film[i].r] : []).map((r) => [r, 0.7]);
+      for (const [r, min] of sure.concat(film[i].claim.map((r) => [r, 0.6]))) {
+        const j = r.size > 1 ? R.findIndex((_, k) => part(r, two(k)) >= min) : -1;
         if (j < 0) continue;
         const near = L.slice(Math.max(0, j - 1), j + 3).join(" ");
         if (!F_MAYBE.test(foldC(near, dia)) && !srcOf(near, dia, true).length)

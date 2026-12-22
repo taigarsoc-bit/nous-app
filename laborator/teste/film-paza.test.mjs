@@ -43,6 +43,37 @@ it("o tăietură nu scoate din film o cifră spusă o singură dată", () => {
   assert.equal(tires.cut("Anvelopa are patru").why, null);
   assert.equal(tires.cut("Ține minte cifrele").why, null);
 });
+// „Nu toate, dar sunt.” părea umplutură; fără ea, fraza dinainte spunea mai mult decât autorul.
+it("o tăietură nu scoate limita pe care o spune autorul", () => {
+  const talk = script(
+    `${"Oamenii vin la farmacie toamna. ".repeat(6)}Unele infecții ajung azi la spital. Nu toate, dar sunt. Copiii mici uită repede. La cei mari e altfel. Am citit despre asta, dar nu sunt cercetător. Drumul e lung. Nu toarnă nimeni apă aici.`,
+  );
+  for (const start of ["Nu toate", "La cei mari", "Am citit despre asta"])
+    assert.match(talk.cut(start).why, /tăiat o limită pe care o spui tu/, start);
+  assert.equal(talk.cut("Drumul e lung").why, null);
+  assert.equal(talk.cut("Nu toarnă nimeni").why, null);
+});
+// Un text scris din nou poate lua o scenă de oriunde, dar nu și un zvon ca pe un fapt.
+it("un zvon din film nu ajunge în față ca un fapt sigur", () => {
+  const raw = `${"Oamenii trec pe lângă groapă. ".repeat(4)}O doamnă de la blocul vecin zice că banii i-a luat primarul și și-a făcut casă la munte. Orașul spune că ceasul l-a oprit ceasornicarul, ca soldații să piardă trenul. Pe panou scrie că parcul e gata în mai.`;
+  const film = checkFilm(raw);
+  const fresh = (t) => editGuard(film, null)({ op: "scrie", a: 1, b: 2, t });
+  assert.match(fresh("Primarul a luat banii și și-a făcut casă la munte."), /sursa sau un „poate”/);
+  assert.match(
+    fresh("Ceasornicarul a oprit ceasul, ca soldații să piardă trenul."),
+    /sursa sau un „poate”/,
+  );
+  assert.equal(
+    fresh(
+      "Banii i-a luat primarul și și-a făcut casă la munte. Așa zice o doamnă de la blocul vecin.",
+    ),
+    null,
+  );
+  assert.equal(
+    fresh("Oamenii trec pe lângă o groapă. Pe panou scrie că parcul e gata în mai."),
+    null,
+  );
+});
 const filler = "Satul doarme sub deal. Oamenii merg la câmp în fiecare dimineață. ".repeat(3);
 const alone = ([before, after]) => script(`${filler}${before} ${filler}`).change(before, after);
 const refused = (pairs, why) => {
