@@ -329,6 +329,8 @@ async function hWorkOn(t) {
 function hInDanger(t) {
   if (!inDanger(foldA(t.om))) return false;
   t.ajutor = true;
+  /* numerele sunt pe ecran înainte să plece ceva la Claude */
+  hDrawTurn(t);
   if (t.om.length > 600) return false;
   t.stare = "gata";
   return true;
@@ -342,6 +344,12 @@ function hHelpAgain(t) {
   if (!hPrev(t).at(-1)?.ajutor) return false;
   Object.assign(t, { fel: "", ajutor: true, stare: "gata" });
   return true;
+}
+/* Vorbele știute nu prind toți oamenii în pericol. Îi mai recunoaște Claude, când se uită ce e mesajul: scrie „pericol” sau
+   dă chiar el numerele, în loc de ce i s-a cerut. */
+function hHelp(t) {
+  t.ajutor = true;
+  t.stare = "gata";
 }
 const hOops = (err) =>
   ({
@@ -434,17 +442,16 @@ async function hKnow(t) {
   let v = null,
     why = "";
   try {
-    const send = await hSmall(imgs.slice(0, 1));
-    v = hSorted(
-      await S.sample.json(
+    const send = await hSmall(imgs.slice(0, 1)),
+      said = await S.sample.json(
         hSortPrompt(t.om, { pics, seen: send.length, before: hBefore(hSaidBefore(t)) }),
         { modelTier: "quick", signal: hStopper(t), ...(send.length ? { images: send } : {}) },
-      ),
-      t.om,
-      pics,
-    );
+      );
+    if (simplu(said?.fel) === "pericol") return hHelp(t);
+    v = hSorted(said, t.om, pics);
   } catch (err) {
     if (H_STOP.includes(err?.code)) throw err;
+    if (hHelps(err?.text)) return hHelp(t);
     why = errMsg(err);
   }
   if (!v && sign) {

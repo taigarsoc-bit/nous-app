@@ -9,22 +9,22 @@ export const batchMessages: Entry[] = [
     title: "E-mailul mai rar vinde azi puțin mai puțin, dar pierde mult mai puțini abonați",
     kicker: "Baek et al., manuscris, 2026 · Shehu et al., Journal of Retailing, 2026",
     summary:
-      "La un magazin online mare, clienții care au primit oferte pe e-mail la două zile, nu zilnic, au cumpărat ceva mai puțin cât a ținut testul, dar s-au dezabonat de peste două ori mai rar. Un test de la un magazin din Europa a găsit la fel: e-mailurile mai dese alungă abonați, iar cine pleacă cumpără apoi mai rar. Nici prea rar nu e bine: la alt magazin, un calcul a dat cam șapte e-mailuri pe lună, iar patru aduceau mai puțin câștig decât zece. Pe termen lung, scrisul mai rar pare să merite la clienții noi, nu la cei vechi.",
+      "La un magazin online mare, clienții care au primit oferte pe e-mail la două zile, nu zilnic, au cumpărat ceva mai puțin cât a ținut testul, dar s-au dezabonat de peste două ori mai rar. Un test de la un magazin din Europa a găsit la fel: e-mailurile mai dese alungă abonați, iar cine pleacă cumpără apoi mai rar. Nici prea rar nu e bine: la alt magazin, un calcul a dat cam șapte e-mailuri pe lună, iar patru aduceau mai puțin câștig decât zece. Socotit pe termen lung, scrisul zilnic pare să merite doar la cine a cumpărat de curând.",
     mechanism:
-      "Fiecare e-mail îi amintește cuiva să cumpere și îl sâcâie pe altcineva. Vânzarea se vede în aceeași zi, sâcâiala abia când omul pleacă din listă. De aceea pare mereu că mai merită unul. În trei experimente pe internet, oamenii chiar au spus că s-ar simți copleșiți de prea multe e-mailuri; în testele cu clienți adevărați, asta s-a dedus doar din dezabonări.",
+      "Fiecare e-mail îi amintește cuiva să cumpere și îl sâcâie pe altcineva. Vânzarea se vede în aceeași zi, sâcâiala abia când omul pleacă din listă. De aceea pare mereu că mai merită unul. În trei experimente pe internet, oamenii chiar au spus că s-ar simți copleșiți de prea multe e-mailuri, și clienții noi, și cei vechi; în testele cu clienți adevărați, asta s-a dedus doar din dezabonări.",
     substrate:
       "Nu e un scaner. S-au numărat dezabonări, aplicații șterse, cumpărături și bani cheltuiți de clienți adevărați.",
     evidence:
-      "Baek, Chen, Ma și Mitrofanov, manuscris din 2026, citit: 603.153 de clienți ai unui magazin online mare din America de Nord, trași la sorți timp de o săptămână, în octombrie 2024, să primească un cupon pe e-mail zilnic sau la două zile. La cei cărora li s-a scris mai rar, dezabonările au fost cu 59,2% mai puține (p < 0,01), adică, după socoteala noastră, cam una la mie pe săptămână, față de 2,4; banii încasați pe zi au fost cu 7,6% mai puțini (p < 0,05). Pe datele unui an, autorii socotesc că cine se dezabonează cheltuie apoi cu 36% mai puțin pe lună. Puse la un loc, câștigul adus în timp de un client iese aproape la fel: 213,56 dolari la două zile și 213,03 zilnic. La clienții veniți în ultimii șapte ani câștigă e-mailul rar (248 față de 242), la cei mai vechi, cel zilnic (184 față de 179). Shehu, Sarial-Abi și Ulqinaku, Journal of Retailing, 2026 (am citit rezumatul, care nu dă mărimile): test cu tragere la sorți la un magazin online din Europa. E-mailurile mai dese au adus mai multe dezabonări, iar cine s-a dezabonat a cumpărat apoi mai rar, diferență care s-a stins cu timpul. Zhang, Kumar și Cosguner, Journal of Marketing Research, 2017, 54:851–866 (am citit rezumatul și articolul autorilor pentru American Marketing Association): după un model făcut pe datele unui magazin american pentru casă, cel mai bine ies în medie șapte e-mailuri pe lună, între 5 și 14 după client. Cu patru, câștigul în timp ar scădea cu 32%, cu zece, cu 16%. Wohllebe și colab., Innovative Marketing, 2021, 17(2):102–111, citit: 17.500 de oameni cu aplicația unui magazin german, trași la sorți, șapte săptămâni. Au șters aplicația 1,4% dintre cei care n-au primit nimic, 2,5% la o notificare pe lună, 5,1% la una pe săptămână și 6,5% la două. Damgaard și Gravert, Journal of Public Economics, 2018, 157:15–26, citit în varianta de lucru: 43.489 de donatori din Danemarca. Când e-mailul anunța că în trei luni mai vine doar unul, s-au dezabonat 0,30%; când spunea că vine cam unul pe lună, 0,49% (p = 0,01).",
+      "Baek, Chen, Ma și Mitrofanov, manuscris, varianta din octombrie 2026, citit: 603.153 de clienți ai unui magazin online mare din America de Nord, trași la sorți timp de o săptămână, în octombrie 2024, să primească un cupon pe e-mail zilnic sau la două zile. La cei cărora li s-a scris mai rar, dezabonările au fost cu 59,2% mai puține (interval 50,5–67,9), adică, după socoteala noastră, cam una la mie pe săptămână, față de 2,4; banii încasați pe zi au fost cu 7,6% mai puțini (interval 0,2–14,9). Pe date mai vechi, autorii socotesc că cine se dezabonează cheltuie apoi cu 9,31 dolari mai puțin pe lună, cam 41% din cheltuiala medie. Puse la un loc, câștigul adus în timp de un client iese la fel: 213,03 dolari zilnic, 213,56 la două zile. Cel mai bine iese împărțit, 230,76: zilnic pentru cine a cumpărat în ultima lună, la două zile pentru ceilalți. Vechimea clientului ajută puțin la împărțit. Shehu, Sarial-Abi și Ulqinaku, Journal of Retailing, decembrie 2026 (am citit rezumatul, care nu dă mărimea efectului): test cu tragere la sorți la un magazin online din Europa. E-mailurile mai dese au adus mai multe dezabonări, iar cine s-a dezabonat a cumpărat apoi mai rar, diferență care s-a micșorat cu timpul. Cine nu numără plecările crede că e-mailul des aduce cu peste 60% mai mult decât aduce, după calculul autorilor. Zhang, Kumar și Cosguner, Journal of Marketing Research, 2017, 54:851–866 (am citit rezumatul și articolul autorilor pentru American Marketing Association): după un model făcut pe datele unui magazin american pentru casă, cel mai bine ies în medie șapte e-mailuri pe lună, între 5 și 14 după client. Cu patru, câștigul în timp ar scădea cu 32%, cu zece, cu 16%. Wohllebe și colab., Innovative Marketing, 2021, 17(2):102–111, citit: 17.500 de oameni cu aplicația unui magazin german, trași la sorți, șapte săptămâni. Au șters aplicația 1,4% dintre cei care n-au primit nimic, 2,5% la o notificare pe lună, 5,1% la una pe săptămână și 6,5% la două. Damgaard și Gravert, Journal of Public Economics, 2018, 157:15–26, citit în varianta de lucru: 43.489 de donatori din Danemarca. Când e-mailul anunța că în trei luni mai vine doar unul, s-au dezabonat 0,30%; când spunea că vine cam unul pe lună, 0,49% (p = 0,01).",
     signature: "„Iar un e-mail de la ei. Gata, mă dezabonez.”",
     recognize:
       "Pune pe aceeași foaie, pe zile, e-mailurile trimise, vânzările și dezabonările. Dacă vânzările sar în ziua trimiterii, iar lista se subțiază de la o lună la alta, cheltui clienții de mâine.",
     design:
-      "Dacă nu știi de unde să pornești, începe cu unul-două e-mailuri pe săptămână. Apoi împarte lista în două, la întâmplare, patru săptămâni: o jumătate în ritmul de acum, cealaltă de două ori mai rar. Compară banii pe abonat și dezabonările. Ca să vezi la dezabonări o diferență ca aceea de aici îți trebuie cam 3.500 de abonați în fiecare jumătate, după socoteala noastră; cu mai puțini, adună câteva luni. Celor intrați de curând scrie-le mai rar decât clienților vechi. Când urmează o perioadă liniștită, spune-o, ca în testul din Danemarca: „Până în martie îți mai scriem o singură dată.” La notificări, cel mult una pe săptămână. La SMS și WhatsApp n-am găsit cifre; scrie și mai rar, fiindcă îl întrerup pe om. Ritmul de pornire și sfatul despre notificări, SMS și WhatsApp sunt părerea noastră.",
+      "Dacă nu știi de unde să pornești, începe cu unul-două e-mailuri pe săptămână. Apoi împarte lista în două, la întâmplare, patru săptămâni: o jumătate în ritmul de acum, cealaltă de două ori mai rar. Compară banii pe abonat și dezabonările. Ca să vezi la dezabonări o diferență ca aceea de aici îți trebuie cam 3.500 de abonați în fiecare jumătate, după socoteala noastră; cu mai puțini, adună câteva luni. Dacă vrei să le scrii unora mai des, alege-i pe cei care au cumpărat în ultima lună, oricât de noi sau de vechi ar fi. Când urmează o perioadă liniștită, spune-o, ca în testul din Danemarca: „Până în martie îți mai scriem o singură dată.” La notificări, cel mult una pe săptămână. La SMS și WhatsApp n-am găsit cifre; scrie și mai rar, fiindcă îl întrerup pe om. Ritmul de pornire și sfatul despre notificări, SMS și WhatsApp sunt părerea noastră.",
     refuse:
       "Nu trimite oferte pe e-mail sau SMS cui n-a spus „da” dinainte și pune în fiecare mesaj o ieșire simplă și gratuită: Legea 506/2004, art. 12. Unui client care a cumpărat îi poți scrie pe e-mail despre produse asemănătoare, dacă poate refuza ușor de la început și la fiecare mesaj. Mesajele insistente pe care omul nu le vrea, la telefon sau pe e-mail, sunt practică agresivă: Legea 363/2007, anexa 1, practici agresive, punctul 3.",
     limits:
-      "Testul mare e un manuscris, nu un articol publicat, și a durat o săptămână, la un singur magazin, cu un cupon pe zi; pe cel din Europa l-am citit doar în rezumat. Ce urmează pe termen lung e socotit, nu testat, iar dezabonarea poate fi și semnul că omul plecase deja, spun chiar autorii. Cele șapte e-mailuri pe lună ies dintr-un model, pe datele unei singure firme. La notificări s-au numărat aplicații șterse, nu vânzări. La tine ritmul de plecare e probabil altul.",
+      "Testul mare e un manuscris, nu un articol publicat, iar unele socoteli din el s-au schimbat de la o variantă la alta. A durat o săptămână, la un singur magazin, cu un cupon pe zi. Pe cel din Europa l-am citit doar în rezumat. Ce urmează pe termen lung e socotit, nu testat, iar dezabonarea poate fi și semnul că omul plecase deja, spun chiar autorii. Cele șapte e-mailuri pe lună ies dintr-un model, pe datele unei singure firme. La notificări s-au numărat aplicații șterse, nu vânzări. La tine ritmul de plecare e probabil altul.",
     tags: [
       "newsletter",
       "emailuri",
@@ -35,20 +35,27 @@ export const batchMessages: Entry[] = [
       "cosguner",
       "wohllebe",
     ],
-    related: ["saturatia-reclamei", "reactanta", "goodhart", "reamintirile"],
+    related: [
+      "saturatia-reclamei",
+      "reactanta",
+      "goodhart",
+      "reamintirile",
+      "cod-nefolosit",
+      "ora-trimiterii",
+    ],
     protocols: [
       {
         cite: "Baek, Chen, Ma & Mitrofanov, manuscris, 2026",
         n: "603.153 de clienți trași la sorți, o săptămână",
         result:
-          "Ofertă la două zile față de zilnic: dezabonări cu 59,2% mai puține, bani pe zi cu 7,6% mai puțini. Socotit pe termen lung, câștigul pe client iese aproape la fel.",
+          "Ofertă la două zile față de zilnic: dezabonări cu 59,2% mai puține, bani pe zi cu 7,6% mai puțini. Socotit pe termen lung, câștigul pe client iese aproape la fel, iar cel mai bine iese zilnic doar pentru cine a cumpărat de curând.",
         status: "ține",
       },
       {
         cite: "Shehu, Sarial-Abi & Ulqinaku, J. Retailing, 2026",
         n: "nu e un experiment cu N citit aici. Test cu tragere la sorți la un magazin online din Europa; rezumatul nu spune câți clienți",
         result:
-          "E-mailurile mai dese au adus mai multe dezabonări, iar cine s-a dezabonat a cumpărat apoi mai rar. Rezumatul nu dă mărimea.",
+          "E-mailurile mai dese au adus mai multe dezabonări, iar cine s-a dezabonat a cumpărat apoi mai rar. Fără plecări la socoteală, e-mailul des pare cu peste 60% mai bun decât e.",
         status: "mic",
       },
       {
@@ -84,7 +91,15 @@ export const batchMessages: Entry[] = [
     limits:
       "Testele mari sunt despre vaccinuri și spitale, nu despre cumpărături sau saloane. Că prima oră strică și a doua zi ajută a găsit-o o singură echipă. Un câștig de doi la sută se vede doar pe liste mari. Dezabonările le-am găsit numărate doar la organizația din Danemarca, iar plusul ei de donații e la limita întâmplării. Un mesaj care apasă pe vină poate și supăra, iar asta nu s-a măsurat.",
     tags: ["reamintire", "reminder", "milkman", "gravert", "damgaard", "robotham", "hallsworth"],
-    related: ["intentii-implementare", "modelul-fogg", "newsletter-rar", "retur-usor"],
+    related: [
+      "reamintire-grabita",
+      "newsletter-rar",
+      "cod-pentru-cos",
+      "pus-deoparte",
+      "intentii-implementare",
+      "retur-usor",
+      "modelul-fogg",
+    ],
     protocols: [
       {
         cite: "Milkman et al., PNAS, 2022",
@@ -181,7 +196,13 @@ export const batchMessages: Entry[] = [
     limits:
       "Studiile diferă prin țară, limbă, public și ani: datele primului sunt din 2014, scriu Defau și Zauner. Două au pus numele în subiect, al treilea în salut, iar asta nu e același lucru. Testul din Austria e mult mai mic, deci un câștig mic i-ar fi putut scăpa. Studenții primeau e-mailul de la un club pe care îl știau; niciun test din Austria nu vindea ceva. Mai multe deschideri nu înseamnă mai multe comenzi: la magazinul italian au cumpărat cam la fel de mulți.",
     tags: ["prenume", "personalizare", "sahni", "defau", "zauner", "wattal"],
-    related: ["auto-referinta", "titlu-simplu", "newsletter-rar", "cunoastere-persuasiunii"],
+    related: [
+      "auto-referinta",
+      "titlu-simplu",
+      "newsletter-rar",
+      "cunoastere-persuasiunii",
+      "personalizare-vizibila",
+    ],
     protocols: [
       {
         cite: "Sahni, Wheeler & Chintagunta, Marketing Science, 2018",
@@ -224,13 +245,13 @@ export const batchMessages: Entry[] = [
     recognize:
       "Numără cuvintele până la cerere. Dacă omul trebuie să dea cu degetul ca s-o găsească, e prea jos. Numără și cererile: la trei deodată nu știi la care aștepți răspuns.",
     design:
-      "Scrie mesajul, apoi taie tot ce nu-l ajută pe om să răspundă. Pornește de la sub 50 de cuvinte și o singură cerere, pusă sus: „Ana, a mers crema? Răspunde cu o notă de la 1 la 10.” Pe WhatsApp, împarte textul în două mesaje scurte, ca în testul cu SMS-uri. La o postare lungă, taie 10–20% din semne și îndreaptă greșelile. Într-o reclamă care cere ceva, la fel: un pas, spus în primul rând. Pragul de 50, cererea unică și reclama sunt ideile noastre; studiile au testat lungimea, nu numărul de cereri.",
+      "Scrie mesajul, apoi taie tot ce nu-l ajută pe om să răspundă. Taie propoziții, nu litere: cuvintele prescurtate par mai puțin sincere. Pornește de la sub 50 de cuvinte și o singură cerere, pusă sus: „Ana, a mers crema? Răspunde cu o notă de la 1 la 10.” Pe WhatsApp, împarte textul în două mesaje scurte, ca în testul cu SMS-uri. La o postare lungă, taie 10–20% din semne și îndreaptă greșelile. Într-o reclamă care cere ceva, la fel: un pas, spus în primul rând. Pragul de 50, cererea unică și reclama sunt ideile noastre; studiile au testat lungimea, nu numărul de cereri.",
     refuse:
       "Nu scurta tăind tocmai ce îl costă pe om: prețul întreg, cât ține abonamentul, condiția. Informația importantă ascunsă sau spusă neclar e omisiune înșelătoare: Legea 363/2007, art. 7.",
     limits:
       "Mai ales se cerea completarea unui chestionar, nu o cumpărătură. Testele cu cele 49 de cuvinte și cu donațiile sunt povestite de autori, nu publicate, iar cel cu SMS-uri l-a făcut firma la care lucrau. Despre lungimea textului sunt deci puține teste; despre lungimea chestionarului, multe. La titluri nu e la fel: în mii de teste, titlurile mai lungi n-au mers mai prost. La o hotărâre scumpă omul vrea amănunte; pune-le pe pagină, nu în mesaj.",
     tags: ["lasky", "edwards", "gligoric", "chestionar", "sondaj", "concizie"],
-    related: ["frictiune", "incarcare-cognitiva", "cere-pasul", "titlu-simplu"],
+    related: ["frictiune", "incarcare-cognitiva", "cere-pasul", "titlu-simplu", "prescurtari"],
     protocols: [
       {
         cite: "Edwards et al., Cochrane, 2023",
@@ -271,7 +292,7 @@ export const batchMessages: Entry[] = [
     limits:
       "Efectul e atât de mic încât titlul simplu pierde și el de multe ori. Clicul nu e vânzare. Sunt titluri în engleză, pe două site-uri de știri din SUA, iar a doua echipă, pe o parte din aceleași date, n-a regăsit partea cu ușurința la citit.",
     tags: ["titluri", "headline", "shulman", "markowitz", "upworthy"],
-    related: ["fluenta-adevar", "gol-curiozitate", "jargon", "o-privire"],
+    related: ["ghicitul-titlurilor", "jargon", "fluenta-adevar", "gol-curiozitate", "o-privire"],
     protocols: [
       {
         cite: "Shulman, Markowitz & Rogers, Science Advances, 2024",
@@ -416,9 +437,9 @@ export const batchMessages: Entry[] = [
     refuse:
       "Nu da un răspuns automat drept om și nu promite „în cinci minute” dacă nu poți. Nu ține omul de vorbă doar ca să nu scrie altcuiva.",
     limits:
-      "E piața muncii la distanță, nu un magazin. Pe site nimeni n-a fost tras la sorți, iar cei rapizi pot fi și mai buni, deși efectul s-a văzut și în experimente. Cifrele de 46% și 90% le-am luat din prezentările universităților, nu din articol. La plângeri, oamenii și-au amintit singuri cât au așteptat.",
+      "E piața muncii la distanță, nu un magazin. E vorba de cineva care te-a întrebat ceva. Cui a lăsat un coș și n-a întrebat nimic nu-i scrie în prima oră: acolo graba a pierdut cumpărători (vezi „Reamintirea coșului trimisă în prima oră a pierdut cumpărători”). Pe site nimeni n-a fost tras la sorți, iar cei rapizi pot fi și mai buni, deși efectul s-a văzut și în experimente. Cifrele de 46% și 90% le-am luat din prezentările universităților, nu din articol. La plângeri, oamenii și-au amintit singuri cât au așteptat.",
     tags: ["hart", "vanepps", "fiverr", "istanbulluoglu"],
-    related: ["incertitudine-mesaj", "eu-nu-noi", "simpatie", "frictiune"],
+    related: ["incertitudine-mesaj", "eu-nu-noi", "simpatie", "frictiune", "reamintire-grabita"],
     protocols: [
       {
         cite: "Hart, VanEpps, Sezer & Amir, Management Science, 2026",
@@ -443,24 +464,32 @@ export const batchMessages: Entry[] = [
     title: "„Verific eu” i-a mulțumit pe clienți mai mult decât „verificăm noi”",
     kicker: "Packard, Moore & McFerran, JMR, 2018 · Labrecque et al., 2020",
     summary:
-      "Oamenii care au citit răspunsul unui angajat scris cu „eu” au fost mai mulțumiți și au spus că ar cumpăra mai degrabă decât cei care au citit același răspuns cu „noi”. Firmele fac de obicei invers. Cuvintele „tu” și „dumneavoastră” puse în plus n-au ajutat, iar când îi dădeau treabă clientului, par să fi stricat puțin. La postările mărcilor mari a ieșit pe dos: cele cu „noi” au strâns mai multe comentarii, cele cu „eu”, mai puține.",
+      "Oamenii puși în locul unui client au fost mai mulțumiți de un răspuns scris cu „eu” decât de același răspuns cu „noi” și au spus că ar cumpăra mai degrabă. Firmele fac invers: toate cele 40 de magazine online încercate au răspuns cu „noi” și doar 45% măcar cu un „eu”. Cuvintele „tu” și „dumneavoastră” puse în plus n-au ajutat; când îi dădeau treabă clientului, par chiar să fi stricat puțin. La postările mărcilor mari a ieșit pe dos: cele cu „noi” au strâns mai multe comentarii, cele cu „eu”, mai puține.",
     mechanism:
-      "„Eu” arată că există un om care se ocupă. „Noi” sună a firmă în care nu răspunde nimeni anume. În experimente, oamenii au simțit că angajatul care zice „eu” îi înțelege și lucrează pentru ei, iar asta a mers împreună cu mulțumirea. Explicația e sprijinită de date, dar vine de la o singură echipă.",
+      "„Eu” arată că există un om care se ocupă. „Noi” sună a firmă în care nu răspunde nimeni anume. În experimente, oamenii au simțit că angajatul care zice „eu” îi înțelege și lucrează pentru ei, iar asta a mers împreună cu mulțumirea. Explicația e sprijinită de date, dar vine mai ales de la o singură echipă.",
     substrate:
       "Nu e un scaner. Oamenii au notat cât sunt de mulțumiți și cât ar vrea să cumpere după un răspuns scris. La un magazin s-au numărat și banii cheltuiți după aceea.",
     evidence:
-      "Journal of Marketing Research, 2018, 55:541–555, citit în varianta autorilor. La un magazin online mare, e-mailuri din 2004 și 1.277 de clienți cu cumpărături știute: unde angajatul scrisese mai des „eu”, clientul a cumpărat mai mult în următoarele 90 de zile. 10% mai mult „eu” a mers împreună cu 0,8% mai multe cumpărături; „noi” și „you” n-au avut nicio legătură, iar după un an nu se mai vedea nici cea cu „eu”. E o legătură, nu o cauză. Experiment cu 211 studenți din Canada, note până la 7: mulțumire 5,32 cu „eu” și 4,48 cu „noi”, dorința de a cumpăra 5,07 și 4,40. Experiment cu 159 de americani: 5,19 cu „eu”, 4,01 cu „noi”, 4,38 fără niciunul. Experiment cu 451 de americani: când răspunsul îl punea pe client să facă el treaba („puteți verifica”), nota a fost 4,41; când clientul era cel pentru care se face treaba, 4,88 (p < 0,01); fără „you”, 4,70, o diferență la limită (p = 0,08). Alt experiment: când angajatul arătase deja că îi pasă, „eu” n-a mai adus nimic. Ceva asemănător la titluri, la altă echipă (Gligorić și colab., PLOS ONE, 2023, citit pe secțiuni): cele cu „eu” au câștigat mai des, cele cu „noi” mai rar, iar „you” n-a ajutat sigur. Pe dos, la postările de pe Facebook ale firmelor și în două experimente, „you” i-a implicat mai mult pe oameni, dar nu și pe cei care pun grupul înaintea lor (Cruz, Leonhardt și Pezzuti, Journal of Interactive Marketing, 2017, 39:104–116, am citit rezumatul). Iar la 15.788 de postări de pe Facebook ale celor mai cunoscute 90 de mărci, „eu” a mers împreună cu mai puține comentarii și distribuiri, „noi” cu mai multe, iar „you” cu mai multe comentarii (Labrecque, Swani și Stephen, Psychology & Marketing, 2020, 37:796–814, citit pe secțiuni).",
+      "Journal of Marketing Research, 2018, 55:541–555, citit în varianta autorilor. La un magazin online mare, pe e-mailuri din 2004 și 1.277 de clienți cu cumpărături știute, 10% mai mult „eu” în răspuns a mers împreună cu 0,8% mai multe cumpărături în următoarele 90 de zile; „noi” și „tu” (în engleză, același cuvânt cu „dumneavoastră”) n-au avut nicio legătură, iar după un an nu se mai vedea nici cea cu „eu”. Experiment cu 211 studenți din Canada, note până la 7: mulțumire 5,32 cu „eu” și 4,48 cu „noi”, dorința de a cumpăra 5,07 și 4,40. Experiment cu 159 de americani: 5,19 cu „eu”, 4,01 cu „noi”, 4,38 fără niciunul. Experiment cu 451 de americani: când răspunsul îl punea pe client să facă el treaba („puteți verifica”), nota a fost 4,41; când clientul era cel pentru care se face treaba, 4,88 (p < 0,01); fără niciun „tu”, 4,70 (la limită, p = 0,08). Când angajatul arătase deja că îi pasă, „eu” n-a mai adus nimic. Autorii au scris la 40 de magazine online mari: toate au răspuns cu „noi” și doar 45% măcar cu un „eu”. Dintre 67 de manageri întrebați, 92% au ales varianta cu „noi”. La telefon, pe 185 de apeluri la un magazin online, „eu” a mers împreună cu clienți mai mulțumiți (p = 0,040), mai ales la începutul discuției; la mijloc pare că a și stricat puțin (Packard, Li și Berger, Journal of Consumer Research, 2024, citit). La recomandări: în șapte studii, „mie îmi place” a convins mai mult decât „o să vă placă”, deși cei care scriau credeau invers (Yin, Berger și Huang, Psychology & Marketing, 2026, am citit rezumatul). La titluri, altă echipă (Gligorić și colab., PLOS ONE, 2023, citit pe secțiuni): cele cu „eu” au câștigat mai des, cele cu „noi” mai rar, iar „tu” n-a ajutat sigur. Pe dos, la postările de pe Facebook ale firmelor și în două experimente, „tu” i-a implicat mai mult pe oameni, dar nu și pe cei care pun grupul înaintea lor (Cruz, Leonhardt și Pezzuti, Journal of Interactive Marketing, 2017, am citit rezumatul). Iar la 15.788 de postări ale celor mai cunoscute 90 de mărci, „eu” a mers împreună cu mai puține comentarii și distribuiri, „noi” cu mai multe (Labrecque, Swani și Stephen, Psychology & Marketing, 2020, citit pe secțiuni).",
     signature: "„În sfârșit, un om care zice «mă ocup eu».”",
     recognize:
       "Numără în răspunsurile tale „vom verifica”, „echipa noastră”, „se va procesa”. Dacă nicio propoziție nu spune cine face ce, clientul nu știe pe cine se bazează.",
     design:
-      "Semnează cu prenumele și vorbește la persoana întâi: „Sunt Mihai. Am găsit comanda, vorbesc acum cu curierul și vă scriu până la 15.” În română nu-ți trebuie cuvântul „eu”: „verific” în loc de „verificăm” face același lucru. Nu muta treaba pe client: în loc de „puteți urmări coletul pe site”, scrie „am verificat, ajunge mâine; aici e și linkul”. Păstrează „noi” pentru regulile firmei. Încearcă la fel când răspunzi la comentarii și în e-mailul de după comandă, nu și în postările firmei. S-a testat doar în engleză; partea cu verbul românesc e deducția noastră.",
+      "Semnează cu prenumele și vorbește la persoana întâi: „Sunt Mihai. Am găsit comanda, vorbesc acum cu curierul și vă scriu până la 15.” În română nu-ți trebuie cuvântul „eu”: ajunge „verific” în loc de „verificăm”. Contează mai ales la începutul discuției. Nu muta treaba pe client: în loc de „puteți urmări coletul pe site”, scrie „am verificat, ajunge mâine; aici e și linkul”. Când recomanzi ceva, spune cum e la tine, dacă e adevărat: „Eu port M și îmi vine lejer”, nu „o să vă placă”. Păstrează „noi” pentru regulile firmei și pentru postările ei. Probă: la jumătate din răspunsuri, trase la sorți, scrii „verific”, la cealaltă jumătate „verificăm”, și numeri câți mulțumesc. S-a testat doar în engleză; partea cu verbul românesc și proba sunt ideea noastră.",
     refuse:
       "Nu semna cu un nume inventat și nu scrie „mă ocup eu” dacă nu se ocupă nimeni. Un răspuns automat spune că e automat.",
     limits:
-      "Răspunsuri în engleză, e-mailuri vechi de peste douăzeci de ani, o singură echipă. În experimente, oamenii își închipuiau că sunt clienți. Titlurile și postările sunt altceva decât răspunsurile, iar la ele s-au văzut doar legături.",
-    tags: ["pronume", "packard", "mcferran", "gligoric", "pezzuti", "labrecque"],
-    related: ["concret", "auto-referinta", "viteza-raspunsului", "simpatie"],
+      "Răspunsuri în engleză, e-mailuri vechi de peste douăzeci de ani, aproape toate studiile de la aceiași autori. În experimente, oamenii își închipuiau că sunt clienți. În e-mailurile și apelurile adevărate, la titluri și la postări s-au văzut doar legături: poate că angajații buni spun „eu” și rezolvă și mai bine. E vorba de răspunsuri; cum i te adresezi omului într-o reclamă e în legea despre „tu” și „dumneavoastră”.",
+    tags: ["pronume", "packard", "mcferran", "gligoric", "pezzuti", "labrecque", "yin"],
+    related: [
+      "capete-calde",
+      "plangere-ascultata",
+      "viteza-raspunsului",
+      "tu-ori-dvs",
+      "concret",
+      "auto-referinta",
+      "simpatie",
+    ],
     protocols: [
       {
         cite: "Packard, Moore & McFerran, JMR, 2018",
@@ -473,7 +502,7 @@ export const batchMessages: Entry[] = [
         cite: "Gligorić, Lifchits, West & Anderson, PLOS ONE, 2023",
         n: "24.333 de perechi de titluri, dintr-o arhivă de 32.487 de teste",
         result:
-          "Titlurile cu „eu” au câștigat mai des, cele cu „noi” mai rar. „You” n-a avut un efect sigur.",
+          "Titlurile cu „eu” au câștigat mai des, cele cu „noi” mai rar. „Tu” n-a avut un efect sigur.",
         status: "mic",
       },
       {
@@ -506,7 +535,7 @@ export const batchMessages: Entry[] = [
       "„Tu” pentru mâncare, haine, jocuri, ieșiri; „dumneavoastră” unde omul plătește pentru pricepere sau are de ce să se teamă: medic, avocat, credit, mașină, reparații. Dacă nu te știe încă nimeni, începe mai degrabă cu „dumneavoastră”. Alege o formă și păstreaz-o în reclamă, pe pagină și în e-mail; dacă ți-a scăpat una, puțini observă. Nu le ocoli pe amândouă: reclamele care nu i se adresau omului în niciun fel au plăcut mai puțin. În mesajele private, vorbește cum ți-a scris omul. Împărțirea pe domenii și celelalte sfaturi sunt ale noastre, pornite de la studii.",
     refuse: "Nu-l tutui pe un om în vârstă sau speriat ca să pari de-al casei și să-l grăbești.",
     limits:
-      "Studiile sunt din Olanda, Germania și Belgia, unele cu studenți, cu reclame inventate sau cu un vânzător jucat de un actor. Nimeni n-a cumpărat nimic. În filmele din Germania, vânzătorul era tânăr, iar clienta mai în vârstă cu douăzeci de ani, ceea ce poate trage spre „dumneavoastră”. Granița diferă de la o țară la alta, deci pentru România e doar o idee de probat.",
+      "Studiile sunt din Olanda, Germania și Belgia, unele cu studenți, cu reclame inventate sau cu un vânzător jucat de un actor. Nimeni n-a cumpărat nimic. În filmele din Germania, vânzătorul era tânăr, iar clienta mai în vârstă cu douăzeci de ani, ceea ce poate trage spre „dumneavoastră”. Granița diferă de la o țară la alta, deci pentru România e doar o idee de probat. Toate sunt despre reclame și vânzători. În răspunsurile către clienți, un „tu” pus în plus n-a ajutat, dar „verific eu” a mulțumit mai mult decât „verificăm noi”.",
     tags: ["tutuire", "pronume", "leung", "puntoni", "kretzenbacher", "gretry"],
     related: ["eu-nu-noi", "simpatie", "autoritate"],
     protocols: [
@@ -551,13 +580,13 @@ export const batchMessages: Entry[] = [
     recognize:
       "Caută în răspunsurile tale către clienți „mrc”, „pt”, „ms”, „cf”, „nmk” sau un „ok” singur.",
     design:
-      "Scrie cuvintele întregi la primul mesaj și ori de câte ori ceri ceva: „Mulțumesc pentru comandă! Pleacă azi”, nu „mrc, plc azi”. La fel în comentarii și în e-mailuri. Dacă răspunzi de zece ori pe zi la aceeași întrebare, ține câteva răspunsuri gata scrise, întregi, și schimbă numele și amănuntul. Prescurtările care sunt nume, ca TVA, rămân. Că merge la fel între magazin și client e presupunerea noastră.",
+      "Scrie cuvintele întregi la primul mesaj și ori de câte ori ceri ceva: „Mulțumesc pentru comandă! Pleacă azi”, nu „mrc, plc azi”. La fel în comentarii și în e-mailuri. Dacă răspunzi de zece ori pe zi la aceeași întrebare, ține câteva răspunsuri gata scrise, întregi, și schimbă numele și amănuntul. Prescurtările care sunt nume, ca TVA, rămân. Mesajul scurt ajută, dar din mai puține propoziții, nu din cuvinte ciuntite. Că merge la fel între magazin și client e presupunerea noastră.",
     refuse:
       "Nu te preface atent cu un text gata făcut care nu răspunde la întrebare. Dacă nu ai citit, nu scrie că ai citit.",
     limits:
       "Sunt mai ales tineri, în engleză, în discuții personale. Nimeni n-a numărat comenzi. E o singură echipă, iar noi am citit rezumatul, nu articolul. Prescurtările scrise după sunet, ca „plz”, n-au stricat într-unul dintre teste, dar într-altul da.",
     tags: ["prescurtari", "abrevieri", "fang", "maglio"],
-    related: ["viteza-raspunsului", "incertitudine-mesaj", "simpatie"],
+    related: ["viteza-raspunsului", "incertitudine-mesaj", "simpatie", "taie-randuri"],
     protocols: [
       {
         cite: "Fang, Zhang & Maglio, JEP: General, 2025",
@@ -592,7 +621,13 @@ export const batchMessages: Entry[] = [
     limits:
       "Primul studiu e cu studenți din SUA, acum douăzeci de ani, cu propoziții scrise la comandă. Astăzi scriem mult mai mult și poate ne pricepem mai bine. Pe a doua echipă am citit-o doar în rezumat, care nu spune câți oameni au fost. La vești grele scrise între cunoscuți nu știm. Nu s-a măsurat ce urmează după o neînțelegere: o ceartă, o recenzie, un client pierdut.",
     tags: ["sarcasm", "epley", "kruger", "riordan", "pollmann"],
-    related: ["gluma-si-produsul", "atribuire", "dezinhibitie", "plangere-ascultata"],
+    related: [
+      "gluma-si-produsul",
+      "atribuire",
+      "dezinhibitie",
+      "plangere-ascultata",
+      "emoji-si-hashtag",
+    ],
     protocols: [
       {
         cite: "Kruger, Epley, Parker & Ng, JPSP, 2005",
@@ -639,9 +674,9 @@ export const batchMessages: Entry[] = [
     refuse:
       "Nu pune compasiunea în locul rezolvării și nu cere omului să șteargă plângerea ca să primească ce i se cuvine. Nu scrie „e greșeala noastră” dacă nu e.",
     limits:
-      "La cei care s-au plâns s-a măsurat mai ales dacă au mulțumit. Dacă au mai cumpărat s-a întrebat doar la o firmă, iar din 500 de oameni au răspuns 127. Au fost numărați doar cei care au mai scris o dată după răspuns. Cei de pe margine doar își închipuiau că aleg un restaurant, un hotel sau un zbor. Sunt mai ales firme mari. Cifrele cu „până la” sunt maxime, nu medii.",
+      "La cei care s-au plâns s-a măsurat mai ales dacă au mulțumit. Dacă au mai cumpărat s-a întrebat doar la o firmă, iar din 500 de oameni au răspuns 127. Au fost numărați doar cei care au mai scris o dată după răspuns. Cei de pe margine doar își închipuiau că aleg un restaurant, un hotel sau un zbor. Sunt mai ales firme mari. Cifrele cu „până la” sunt maxime, nu medii. La hoteluri, scuzele au mers cu mai puține rezervări de la cei care citesc: vezi „Răspunsul la recenzii a adus hotelurilor mai multe recenzii, nu sigur note mai bune”.",
     tags: ["reclamatii", "herhausen", "villarroel", "evanschitzky", "webcare"],
-    related: ["replica-publica", "recenzia-rea", "reglare-emotie", "eu-nu-noi"],
+    related: ["replica-publica", "recenzia-rea", "reglare-emotie", "eu-nu-noi", "capete-calde"],
     protocols: [
       {
         cite: "Herhausen et al., J. Marketing, 2023",
@@ -681,7 +716,7 @@ export const batchMessages: Entry[] = [
     refuse:
       "Nu șterge criticile adevărate și nu plăti pe nimeni ca să le schimbe. Recenziile false și prezentarea înșelătoare a recenziilor sunt interzise în orice situație: Legea 363/2007, anexa 1, practici înșelătoare, punctul 27.",
     limits:
-      "Sunt hoteluri, pe date vechi, cele mai noi din 2019. Hotelurile au ales singure când și cum răspund, de multe ori după ce le scăzuse nota, deci o parte din creștere poate fi doar revenire ori reparații făcute în același timp. Cele din Belgia sunt doar șapte, iar rezervările s-au numărat pe un singur site. O notă mai mare cu 0,12 stele nu e totuna cu mai mulți clienți.",
+      "Sunt hoteluri, pe date vechi, cele mai noi din 2019. Hotelurile au ales singure când și cum răspund, de multe ori după ce le scăzuse nota, deci o parte din creștere poate fi doar revenire ori reparații făcute în același timp. Cele din Belgia sunt doar șapte, iar rezervările s-au numărat pe un singur site. O notă mai mare cu 0,12 stele nu e totuna cu mai mulți clienți. Că scuzele au mers cu mai puține rezervări nu contrazice legea „Clienții furioși mulțumesc mai des când le recunoști supărarea”: acolo s-a numărat ce face omul supărat, aici ce fac cei care citesc și aleg un hotel.",
     tags: [
       "recenzii",
       "tripadvisor",
@@ -737,7 +772,7 @@ export const batchMessages: Entry[] = [
     refuse:
       "Nu ascunde o vânzare într-un telefon de mulțumire și nu da drept scris de mâna ta un bilet făcut de o mașină.",
     limits:
-      "Telefonul s-a încercat la donatori din SUA, la câteva luni distanță, nu la cumpărători și nu a doua zi. La magazine am găsit doar două teste publicate; pe cel din Coreea nu l-am citit întreg, iar la magazinul de ceai zilele s-au schimbat pe rând, fără tragere la sorți. Un test povestit la un seminar, cu 2.000 de cumpărători (Universitatea Chineză din Hong Kong, 2021), spune și el că scrisoarea de mână ajută, dar că fotocopia nu; în Coreea, fotocopia a mers la fel ca originalul.",
+      "Telefonul s-a încercat la donatori din SUA, la câteva luni distanță, nu la cumpărători și nu a doua zi. Un lucru dăruit e altceva decât o mulțumire: vezi „Datoria unui dar mic”. La magazine am găsit doar două teste publicate; pe cel din Coreea nu l-am citit întreg, iar la magazinul de ceai zilele s-au schimbat pe rând, fără tragere la sorți. Un test povestit la un seminar, cu 2.000 de cumpărători (Universitatea Chineză din Hong Kong, 2021), spune și el că scrisoarea de mână ajută, dar că fotocopia nu; în Coreea, fotocopia a mers la fel ca originalul.",
     tags: ["donatii", "donatori", "samek", "longfield", "adena"],
     related: ["reciprocitate", "simpatie", "principii-cialdini"],
     protocols: [
@@ -839,7 +874,13 @@ export const batchMessages: Entry[] = [
       "pancer",
       "labrecque",
     ],
-    related: ["vizualizari-nu-vanzari", "cere-pasul", "goodhart", "plangere-ascultata"],
+    related: [
+      "vizualizari-nu-vanzari",
+      "cere-pasul",
+      "goodhart",
+      "plangere-ascultata",
+      "gluma-fara-voce",
+    ],
     protocols: [
       {
         cite: "de Vries, Gensler & Leeflang, J. Interactive Marketing, 2012",
@@ -893,6 +934,7 @@ export const batchMessages: Entry[] = [
       "vizualizari-nu-vanzari",
       "newsletter-rar",
       "reamintirile",
+      "cod-pentru-cos",
     ],
     protocols: [
       {

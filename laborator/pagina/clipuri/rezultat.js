@@ -458,6 +458,27 @@ $("#fNew").addEventListener("submit", (e) => {
   e.preventDefault();
   submitNow();
 });
+/* Cine scrie aici că e în pericol primește întâi numerele, ca acasă, și nimic nu pleacă la Claude. Dacă era un text de
+   verificat, apasă încă o dată; până atunci întoarce true. Se uită la apăsarea butonului, nu la trimitere: o dată
+   necompletată ar opri formularul înainte. */
+$("#bGo").addEventListener("click", (e) => helpFirst() && e.preventDefault());
+function helpFirst() {
+  const box = $("#nHelp"),
+    said = [...document.querySelectorAll("#fNew textarea, #fNew input")]
+      .filter((x) => /^text/.test(x.type))
+      .map((x) => x.value)
+      .find((v) => inDanger(foldA(v)));
+  const again = said && box.dataset.said === said;
+  if (!said || again) {
+    box.hidden = !said;
+    return false;
+  }
+  box.dataset.said = said;
+  box.innerHTML = `${hHelpHtml({ fel: "material" })}<p class="small">Era un text de verificat? Apasă încă o dată „Pornește analiza”.</p>`;
+  box.hidden = false;
+  box.scrollIntoView({ block: "nearest" });
+  return true;
+}
 /* Pornește ce e în formular; se termină când rezultatul e gata sau când a spus ce lipsește (#goNote). Așa îl pornește și
    căsuța de acasă. */
 const submitNow = () => ({ film: submitFilm, ad: submitAd })[fmtNow()]?.() ?? submitClip();

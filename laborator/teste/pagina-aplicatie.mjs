@@ -15,8 +15,11 @@ Laptopul stă separat de haine. Preț 119 lei, livrarea 19 lei.
 Doar azi. Comandă de pe site.`;
 
 // Un model care vorbește ca xAI: primește cererea serverului și o duce la Claude-ul de probă din fila `creier`.
+// says: un caz poate pune el răspunsul, [ce scrie în cerere, ce răspunde]. Cazurile rulează deodată și împart modelul, deci
+// în cerere trebuie căutate și vorbele cazului.
 async function inventModel(creier) {
   const seen = [];
+  const says = [];
   const server = http.createServer((request, response) => {
     let body = "";
     request.on("data", (chunk) => (body += chunk));
@@ -28,17 +31,20 @@ async function inventModel(creier) {
         content: typeof content === "string" ? content : content[0].text,
       }));
       const images = messages.at(-1).content.slice?.(1).length ?? 0;
-      const text = await creier.evaluate(
-        async ([turns, pics]) => {
-          const sample = await window.claude.use("sample");
-          const images = Array.from({ length: pics }, () => new Blob(["poza"]));
-          const r = await sample.json(turns, pics ? { images } : {});
-          /* un răspuns întreg are doar text și truncated; „text” poate fi și un câmp al JSON-ului cerut */
-          const whole = r && Object.keys(r).every((k) => ["text", "truncated"].includes(k));
-          return typeof r === "string" ? r : whole ? r.text : JSON.stringify(r);
-        },
-        [turns, Array.isArray(messages.at(-1).content) ? images : 0],
-      );
+      const said = says.find(([parts]) => parts.every((part) => body.includes(part)))?.[1];
+      const text =
+        said ??
+        (await creier.evaluate(
+          async ([turns, pics]) => {
+            const sample = await window.claude.use("sample");
+            const images = Array.from({ length: pics }, () => new Blob(["poza"]));
+            const r = await sample.json(turns, pics ? { images } : {});
+            /* un răspuns întreg are doar text și truncated; „text” poate fi și un câmp al JSON-ului cerut */
+            const whole = r && Object.keys(r).every((k) => ["text", "truncated"].includes(k));
+            return typeof r === "string" ? r : whole ? r.text : JSON.stringify(r);
+          },
+          [turns, Array.isArray(messages.at(-1).content) ? images : 0],
+        ));
       for (const content of [text.slice(0, 40), text.slice(40)])
         response.write(`data: ${JSON.stringify({ choices: [{ delta: { content } }] })}\n\n`);
       response.end(
@@ -48,7 +54,7 @@ async function inventModel(creier) {
   });
   await new Promise((ready) => server.listen(0, "127.0.0.1", ready));
   process.env.NOUS_MODEL_URL = `http://127.0.0.1:${server.address().port}/`;
-  return { seen, close: () => server.close() };
+  return { seen, says, close: () => server.close() };
 }
 
 export function appCases({ check, open, browser, page, atlas, laws }) {
@@ -57,25 +63,45 @@ export function appCases({ check, open, browser, page, atlas, laws }) {
   // Serverul aplicației, tradus o singură dată, și modelul inventat.
   const world = () =>
     (made ??= (async () => {
-      const [cere, agent] = traduce(
-        ["src/lib/nous/cere.server.ts", "src/lib/nous/agent.ts"],
+      const [cere, agent, pericol] = traduce(
+        ["src/lib/nous/cere.server.ts", "src/lib/nous/agent.ts", "src/lib/nous/pericol.ts"],
         root,
         temp,
       );
       const { intreabaModelul, stareaModelului } = await import(cere);
       const { readTurn } = await import(agent);
+      const { helpNow } = await import(pericol);
       return {
+        helpNow,
         intreabaModelul,
         stareaModelului,
         readTurn,
         model: await inventModel(await open("?ms=1")),
       };
     })());
-  const openApp = async ({ key = true, limit = false } = {}) => {
+  /* limit: true, limita e atinsă de la început; un număr, după atâtea întrebări. context: o a doua filă a aceluiași om;
+     init: ce are altfel browserul lui; quota: cât loc are pe disc */
+  const openApp = async ({
+    key = true,
+    limit = false,
+    context = null,
+    init = null,
+    query = "",
+    quota = 0,
+  } = {}) => {
     const app = await world();
-    const tab = await browser.newPage({ viewport: { width: 360, height: 800 } });
+    const home = context ?? (await browser.newContext({ viewport: { width: 360, height: 800 } }));
+    const tab = await home.newPage();
     Object.assign(tab, { errors: [], asked: 0, limit });
     tab.on("pageerror", (error) => tab.errors.push(error.message));
+    if (init) await tab.addInitScript(init);
+    if (quota)
+      await (
+        await home.newCDPSession(tab)
+      ).send("Storage.overrideQuotaForOrigin", {
+        origin: "http://aplicatie.test",
+        quotaSize: quota,
+      });
     await tab.route("**/*", async (route) => {
       const request = route.request();
       const url = new URL(request.url());
@@ -99,7 +125,7 @@ export function appCases({ check, open, browser, page, atlas, laws }) {
         else delete process.env.XAI_API_KEY;
         if (request.method() === "GET") return send(app.stareaModelului());
         tab.asked++;
-        if (tab.limit)
+        if (tab.limit === true || (tab.limit && tab.asked > tab.limit))
           return send(Response.json({ error: { code: "rate_limited" } }, { status: 429 }));
         return send(
           await app.intreabaModelul(
@@ -116,10 +142,20 @@ export function appCases({ check, open, browser, page, atlas, laws }) {
       }
       return route.fulfill({ status: 404, body: "" });
     });
-    await tab.goto("http://aplicatie.test/laborator/index.html");
+    await tab.goto(`http://aplicatie.test/laborator/index.html${query}`);
     await tab.waitForTimeout(700);
     return tab;
   };
+  // Ce e cu adevărat pe discul omului, citit fără punte.
+  const onDisk = (tab, store) =>
+    tab.evaluate(async (name) => {
+      const wait = (r) => new Promise((ready) => (r.onsuccess = () => ready(r.result)));
+      const base = await wait(indexedDB.open("nous", 1));
+      const shelf = base.transaction(name).objectStore(name);
+      const [keys, values] = await Promise.all([wait(shelf.getAllKeys()), wait(shelf.getAll())]);
+      base.close();
+      return Object.fromEntries(keys.map((key, i) => [key, name === "poze" ? true : values[i]]));
+    }, store);
   const quiet = async (tab) => {
     await tab.waitForTimeout(200);
     await tab.waitForFunction(() => !document.querySelector("#hTalk .work"), null, {
@@ -133,6 +169,11 @@ export function appCases({ check, open, browser, page, atlas, laws }) {
     await quiet(tab);
   };
   const last = (tab) => tab.locator("#hTalk > :first-child").innerText();
+  // Cu multe file deodată, Chromium mai anulează câte o reîncărcare; a doua oară merge.
+  const reload = async (tab) => {
+    await tab.reload().catch(() => tab.reload());
+    await tab.waitForTimeout(900);
+  };
   const done = async (tab) => {
     assert.ok(await tab.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     // În aplicație nu răspunde Claude, deci pagina nu-l pomenește nicăieri.
@@ -141,13 +182,15 @@ export function appCases({ check, open, browser, page, atlas, laws }) {
       copy.querySelectorAll("script,style").forEach((e) => e.remove());
       return copy.textContent;
     });
-    assert.doesNotMatch(words, /Claude|undefined/);
+    assert.doesNotMatch(words, /Claude|claude\.ai|undefined|limitele tale|actualizarea? zilnic/);
     assert.deepEqual(tab.errors, []);
     await tab.close();
   };
 
   check("aplicația: chatul și filtrul merg cu modelul ei, iar tot ce faci rămâne", async () => {
     const tab = await openApp();
+    // Înainte să trimită ceva, omul știe cine citește și unde rămâne.
+    assert.match(await tab.innerText("#unde"), /Grok, AI-ul de la xAI.*doar pe aparatul ăsta/);
     assert.deepEqual(await tab.locator("#tabs a:visible").allInnerTexts(), [
       "Acasă",
       "Ce a trecut",
@@ -164,8 +207,7 @@ export function appCases({ check, open, browser, page, atlas, laws }) {
     assert.match(await last(tab), /Nu o publica așa/);
     assert.doesNotMatch(await last(tab), /nu e întreagă|Continuă/);
     // După reîncărcare, discuția, fișa și poza sunt tot acolo.
-    await tab.reload();
-    await tab.waitForTimeout(900);
+    await reload(tab);
     assert.match(await last(tab), /Nu o publica așa/);
     assert.equal(await tab.locator("#hTalk > *").count(), 2);
     assert.ok(
@@ -201,9 +243,12 @@ export function appCases({ check, open, browser, page, atlas, laws }) {
     assert.match(await last(mute), /multe clicuri\n+Aceeași reclamă[^]*\n+Cum o folosești:/);
     assert.ok((await last(mute)).match(/Cât de sigur:/g).length > 1);
     assert.doesNotMatch(await last(mute), /Ia-l ca pe o părere/);
-    // Primul exemplu de pe pagină: motorul n-are un răspuns, dar legile care vorbesc despre asta există.
+    // Primul exemplu de pe pagină are răspuns și fără AI.
     await say(mute, ASK);
-    assert.match(await last(mute), /Fără AI nu pot să-ți răspund[^]*Costul arătat abia la final/);
+    assert.match(await last(mute), /doar din legi, fără AI[^]*Costul arătat abia la final/);
+    // Unde motorul n-are un răspuns, se văd legile care vorbesc despre asta, nu „nu am găsit”.
+    await say(mute, "de ce amână oamenii?");
+    assert.match(await last(mute), /Fără AI nu pot să-ți răspund/);
     assert.doesNotMatch(await last(mute), /nu am găsit un răspuns/);
     // La greu, un „ok” primește tot numerele, nu legi.
     await say(mute, "nu mai vreau sa traiesc");
@@ -214,13 +259,243 @@ export function appCases({ check, open, browser, page, atlas, laws }) {
     const full = await openApp({ limit: true });
     await say(full, "Cât text pun pe o poză de reclamă?");
     assert.match(await last(full), /textul mediu a adus cele mai multe clicuri/);
-    assert.match(await last(full), /Am răspuns doar din legi/);
+    assert.match(
+      await last(full),
+      /Aplicația a ajuns la limita ei de întrebări; reia mai târziu\. Am răspuns doar din legi/,
+    );
     await done(full);
+    // Limita vine la mijlocul unei analize: ce e gata rămâne, iar omul află de ce s-a oprit și că poate continua.
+    const half = await openApp({ limit: 4 });
+    await say(half, AD);
+    assert.match(await last(half), /Analiza nu e întreagă\.[^]*Continuă/);
+    await half.evaluate(() => (location.hash = "#analiza"));
+    assert.match(
+      await half.innerText("#resCard"),
+      /Aplicația a ajuns la limita ei de întrebări, deci continuă mai târziu/,
+    );
+    await done(half);
   });
+  check("aplicația: „ține minte” spune că rămâne pe aparatul omului", async () => {
+    const tab = await openApp();
+    await say(tab, "Ține minte: la noi, pozele cu produsul în mână aduc mai multe întrebări");
+    assert.match(await last(tab), /Rămâne doar pe aparatul ăsta/);
+    await tab.click("[data-h-keep]");
+    await tab.click("#tabs a[href='#invatat']");
+    assert.match(await tab.innerText("#lnOut"), /Ținut minte pe aparatul ăsta \(1\)/);
+    await done(tab);
+  });
+  const HELP = /112[^]*0374 456 420[^]*0800 500 333/;
   check("aplicația: cine e în pericol primește numerele, iar modelul nu e întrebat", async () => {
     const tab = await openApp();
+    // Vorbele nu-i prind pe toți, deci două numere stau sub căsuță dinainte să trimită ceva; sunt cele din pericol.ts.
+    const { helpNow } = await world();
+    const always = await tab.locator("#om a:visible").allInnerTexts();
+    assert.deepEqual(always, ["112", "0374 456 420"]);
+    assert.ok(always.every((number) => helpNow.includes(number)));
     await say(tab, "nu mai vreau sa traiesc");
-    assert.match(await last(tab), /112[^]*0374 456 420[^]*0800 500 333/);
+    assert.match(await last(tab), HELP);
+    assert.equal(tab.asked, 0);
+    // Un mesaj lung se citește mai departe, dar numerele sunt pe ecran înainte să plece ceva.
+    await tab.evaluate(() => {
+      const send = window.fetch;
+      window.seen = [];
+      window.fetch = (url, o) => {
+        if (o?.method === "POST")
+          window.seen.push(!!document.querySelector("#hTalk > :first-child .help"));
+        return send(url, o);
+      };
+    });
+    const long = `Tata bea de când mă știu. ${"Seara stau și ascult dacă urcă scările. ".repeat(18)}`;
+    await say(tab, `${long} Aseară m-a bătut cu cureaua.`);
+    assert.match(await last(tab), HELP);
+    assert.ok(tab.asked > 0);
+    assert.ok((await tab.evaluate(() => window.seen)).every(Boolean));
+    await done(tab);
+  });
+  check("aplicația: la „Pas cu pas”, cine e în pericol primește întâi numerele", async () => {
+    const tab = await openApp({ query: "#analiza" });
+    for (const [i, field] of ["#nScript", "#nTitle", "#rWhat"].entries()) {
+      await tab.evaluate(() => (document.querySelector("#newBox").open = true));
+      await tab.locator(".seg label").nth(i).click();
+      // La clip data e obligatorie și goală: numerele vin și așa.
+      await tab.fill(field, "soțul mă bate și nu mai vreau să trăiesc");
+      await tab.click("#bGo");
+      assert.match(await tab.innerText("#nHelp"), HELP);
+      assert.equal(await tab.locator("#nHelp a[href^='tel:']").count(), 4);
+      await tab.fill(field, "");
+    }
+    assert.equal(tab.asked, 0);
+    // Era un text de verificat: a doua apăsare îl trimite, iar alt text ia numerele de pe ecran.
+    await tab.fill("#nTitle", "Scena");
+    await tab.fill("#rWhat", "scenă de teatru");
+    await tab.fill("#nScript", "Tata o bate pe mama. Copilul tace.");
+    await tab.click("#bGo");
+    assert.equal(tab.asked, 0);
+    await tab.click("#bGo");
+    await tab.waitForFunction(() => !document.querySelector("#steps[data-live], #bGo:disabled"));
+    assert.ok(tab.asked > 5);
+    await tab.evaluate(() => (document.querySelector("#newBox").open = true));
+    await tab.fill("#nScript", "Rucsac de oraș, 119 lei.");
+    await tab.click("#bGo");
+    assert.equal(await tab.locator("#nHelp").isVisible(), false);
+    await done(tab);
+  });
+  check(
+    "aplicația: pe cine nu-l prind vorbele îl recunoaște AI-ul, iar filtrul nu pornește",
+    async () => {
+      const { says } = (await world()).model;
+      const words = "mi-am pus lucrurile în ordine și am dat pisica vecinei. gata.";
+      for (const answer of ['{"fel":"pericol"}', "Îmi pare rău. Sună la 0374 456 420."]) {
+        says.unshift([["Ești la intrarea în Nous", words], answer]);
+        const tab = await openApp();
+        await say(tab, words);
+        assert.match(await last(tab), HELP);
+        assert.equal(tab.asked, 1);
+        await done(tab);
+      }
+      // La o întrebare, răspunsul lui poate aduce numerele: se pot și apăsa.
+      const ask = "cum ajut pe cineva care a urcat pe bloc?";
+      says.push([["Ești Nous:", ask], "Sună acum la 0374 456 420, gratuit."]);
+      const tab = await openApp();
+      await say(tab, ask);
+      assert.ok((await tab.locator("#hTalk > :first-child a[href^='tel:']").count()) > 0);
+      await done(tab);
+    },
+  );
+  check("aplicația: spune că a salvat doar ce e pe disc, și când nu mai e loc", async () => {
+    const tab = await openApp({ quota: 3_000_000 });
+    const said = await tab.evaluate(async () => {
+      const db = await window.claude.use("db");
+      const noise = (n) => {
+        let s = "";
+        while (s.length < n) s += Math.random().toString(36).slice(2);
+        return s;
+      };
+      const kept = [];
+      let refused = "";
+      for (let i = 0; i < 25; i++)
+        await db
+          .doc(`ads/d${i}`)
+          .set({ text: noise(200_000) })
+          .then(
+            () => kept.push(`ads/d${i}`),
+            (e) => (refused = e.code),
+          );
+      const seen = (await db.collection("ads").get()).docs.map((d) => `ads/${d.id}`);
+      const { upload } = await window.claude.use("assets");
+      const image = new Blob([new Uint8Array(4_000_000)], { type: "image/png" });
+      return { kept, seen, refused, image: await upload(image).catch((e) => e.code) };
+    });
+    assert.equal(said.refused, "quota_exceeded");
+    assert.equal(said.image, "quota_exceeded");
+    assert.ok(said.kept.length > 2 && said.kept.length < 25);
+    assert.deepEqual(said.seen.sort(), said.kept.sort());
+    const disk = Object.keys(await onDisk(tab, "documente")).filter((id) => /^ads\//.test(id));
+    assert.deepEqual(disk.sort(), said.kept);
+    assert.deepEqual(await onDisk(tab, "poze"), {});
+    // Discuția nu se mai poate salva: pagina o spune, iar răspunsul rămâne pe ecran.
+    await say(tab, ASK);
+    assert.match(await last(tab), /Pleacă mai ales/);
+    assert.match(await tab.innerText("#hBar"), /nu se salvează acum: browserul nu mai are loc/);
+    await done(tab);
+  });
+  check("aplicația: două file ale aceluiași om nu-și pierd una alteia nimic", async () => {
+    const one = await openApp();
+    const context = one.context();
+    await one.evaluate(async () => {
+      const db = await window.claude.use("db");
+      await db.doc("ads/comun").set({ a: 0, b: 0 });
+      const { upload } = await window.claude.use("assets");
+      await upload(new Blob(["poza"], { type: "image/png" }));
+      /* scrie mereu câte ceva nou, cât se deschide a doua filă */
+      window.stop = false;
+      window.wrote = (async () => {
+        for (let i = 0; !window.stop; i++) await db.doc(`ads/n${i}`).set({ i });
+      })();
+    });
+    // Pe un telefon încet, cititul pozelor durează; ce scrie prima filă între timp trebuie să ajungă și aici.
+    const two = await openApp({
+      context,
+      init: `const all = IDBObjectStore.prototype.getAll;
+        IDBObjectStore.prototype.getAll = function (...a) {
+          const r = all.apply(this, a);
+          if (this.name !== "poze") return r;
+          return { get result() { return r.result; }, set onerror(f) {},
+            set onsuccess(f) { r.onsuccess = () => setTimeout(f, 400); } };
+        };`,
+    });
+    await one.evaluate(() => ((window.stop = true), window.wrote));
+    await two.waitForTimeout(400);
+    const ads = (tab) =>
+      tab.evaluate(async () => {
+        const all = await (await window.claude.use("db")).collection("ads").get();
+        return Object.fromEntries(all.docs.map((d) => [`ads/${d.id}`, d.data()]));
+      });
+    const disk = Object.fromEntries(
+      Object.entries(await onDisk(one, "documente")).filter(([id]) => /^ads\//.test(id)),
+    );
+    assert.ok(Object.keys(disk).length > 20);
+    assert.deepEqual(await ads(two), disk);
+    // Fiecare filă schimbă alt câmp al aceluiași document, în aceeași clipă.
+    const change = (tab, key, i) =>
+      tab.evaluate(
+        async ([key, i]) => (await window.claude.use("db")).doc("ads/comun").update({ [key]: i }),
+        [key, i],
+      );
+    for (let i = 1; i <= 15; i++) {
+      await Promise.all([change(one, "a", i), change(two, "b", i)]);
+      assert.deepEqual((await onDisk(one, "documente"))["ads/comun"], { a: i, b: i });
+    }
+    await two.waitForTimeout(200);
+    for (const tab of [one, two]) assert.deepEqual((await ads(tab))["ads/comun"], { a: 15, b: 15 });
+    await done(two);
+    await done(one);
+  });
+  check(
+    "aplicația: fără memoria browserului merge și spune din prima că nu rămâne nimic",
+    async () => {
+      const refuse = 'throw new DOMException("refuzat", "SecurityError")';
+      for (const init of [
+        `IDBFactory.prototype.open = () => { ${refuse}; }`,
+        // Pe unele telefoane, browserul nu răspunde niciodată.
+        "IDBFactory.prototype.open = () => ({})",
+      ]) {
+        const tab = await openApp({ init });
+        await tab.waitForSelector("text=Browserul nu mă lasă să țin minte nimic", {
+          timeout: 8000,
+        });
+        assert.doesNotMatch(await tab.innerText("#unde"), /se păstrează/);
+        await say(tab, ASK);
+        assert.match(await last(tab), /Pleacă mai ales/);
+        await done(tab);
+      }
+      // Fără legătură între file, fiecare filă merge singură și tot ține minte.
+      const alone = await openApp({ init: `window.BroadcastChannel = function () { ${refuse}; }` });
+      await say(alone, ASK);
+      await reload(alone);
+      assert.match(await last(alone), /Pleacă mai ales/);
+      await done(alone);
+    },
+  );
+  check("aplicația: „Trimite” apăsat cât se încarcă pagina nu pierde textul", async () => {
+    // Apasă imediat ce a venit puntea, înaintea scriptului mare: așa e pe semnal slab.
+    const tab = await openApp({
+      init: `new MutationObserver((_, watch) => {
+        if (!document.querySelector("#om")) return;
+        watch.disconnect();
+        document.querySelector("#hText").value = ${JSON.stringify(ASK)};
+        document.querySelector("#hSend").click();
+      }).observe(document, { childList: true, subtree: true });`,
+    });
+    await quiet(tab);
+    assert.equal(await tab.locator("#hTalk > *").count(), 1);
+    assert.match(await last(tab), /Pleacă mai ales/);
+    await done(tab);
+  });
+  check("aplicația: un link vechi pune întrebarea în căsuță și n-o trimite singur", async () => {
+    const tab = await openApp({ query: `?view=creier&q=${encodeURIComponent(ASK)}&t=Un%20text` });
+    assert.equal(await tab.inputValue("#hText"), `${ASK}\n\nUn text`);
+    assert.match(await tab.innerText("#hNote"), /Tu apeși „Trimite”/);
     assert.equal(tab.asked, 0);
     await done(tab);
   });

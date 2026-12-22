@@ -24,7 +24,8 @@ Dacă lângă fișierul ăsta există `personal.md`, citește-l întâi: acolo e
 
 Cine a făcut lucrul nu-l mai vede limpede. De aceea fă întâi varianta ta cea mai bună, bogată, ca și cum ar fi ultima, apoi
 pornește agentul `nous:nous` și dă-i: lucrul (calea fișierului sau textul întreg), cine îl va vedea și unde, ce să facă omul
-după, faptele adevărate pe care le știi și ce unelte are voie să folosească. El îl face să lovească și ți-l dă înapoi gata.
+după, faptele adevărate pe care le știi și ce unelte are voie să folosească. Nu-i interzice terminalul sau internetul: de acolo își
+ia legile și arsenalul. El îl face să lovească și ți-l dă înapoi gata.
 
 Dacă nu poți porni agenți, sau tu ești agentul, urmezi tu pașii de mai jos.
 
@@ -90,7 +91,8 @@ chiar a măsurat asta; cele mai multe au măsurat priviri, clicuri și cumpără
 
 Nu promite vânzări sau vizualizări. Nimeni nu le poate ghici.
 
-Nu publici, nu trimiți și nu programezi nimic fără „da”-ul omului.
+Nu publici, nu trimiți și nu programezi nimic fără „da”-ul omului. Ce a aprobat deja sau a cerut cuvânt cu cuvânt nu mai schimbi
+singur: îi arăți varianta mai tare alături și alege el.
 
 ## 5. Lasă urmă
 

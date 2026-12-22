@@ -22,9 +22,25 @@ describe("filtrul pentru agenți", () => {
     const spus = [];
     arata(r, (line) => spus.push(line));
     const text = spus.join("\n");
-    assert.match(text, /NU PUBLICA AȘA[\s\S]*PICĂ[\s\S]*DE ÎNTREBAT OMUL[\s\S]*DE JUDECAT DE TINE/);
+    assert.match(
+      text,
+      /REPARI ÎN VARIANTA TA, ÎNAINTE DE ORICE \(legea[\s\S]*REPARI ȘI ASTA[\s\S]*DE ÎNTREBAT OMUL[\s\S]*DE JUDECAT DE TINE[\s\S]*CUM ÎL FACI SĂ LOVEASCĂ/,
+    );
     assert.match(text, /citit la \d{4}-\d{2}-\d{2}: https:/);
     assert.doesNotMatch(text, /formular/);
+  });
+  it("ce așteaptă un „da” de la om îl judecă și agentul, iar ce s-a numărat sigur, nu", () => {
+    const r = filtreaza(
+      "reclama-text",
+      "85% dintre femei au ales rucsacul ăsta. 149 lei, livrare 19 lei.",
+    );
+    assert.ok(ids(r.deIntrebat).includes("r27"));
+    assert.ok(ids(r.intrebari).includes("r27"));
+    /* nu apar „gratuit” și garanția, deci nu întreabă nimeni de ele */
+    for (const id of ["r24", "r37"]) assert.ok(!ids(r.intrebari).includes(id), id);
+    const spus = [];
+    arata(r, (line) => spus.push(line));
+    assert.match(spus.join("\n"), /în atlas: npm run legi -- blestemul-castigatorului/);
   });
   it("un text cinstit și confirmat nu e oprit de nimic", () => {
     const r = filtreaza("postare", BUNE, { adevarat: "eticheta, oameni, pagina" });
@@ -85,8 +101,8 @@ Costă 119 lei, livrarea 19 lei.`;
     const text = spus(r);
     assert.match(text, /titlul 2, 39 din 30 \(scoate 9\): Rucsac de oraș pentru laptop/);
     assert.match(text, /descrierea 1, 80 din 90: /);
-    assert.match(text, /NU O PUBLICA AȘA\. Legea sau Google nu lasă:/);
-    assert.match(text, /setul întreg: 15 titluri și 4 descrieri/);
+    assert.match(text, /REPARI ÎN VARIANTA TA, ÎNAINTE DE ORICE \(legea sau Google nu lasă\)/);
+    assert.match(text, /setul întreg: 15 titluri și 4 descrieri[\s\S]*CUM ÎL FACI SĂ LOVEASCĂ/);
     assert.match(text, /același produs sau serviciu/);
   });
   it("cuvintele căutate și pagina contează, iar imaginea nu se cere", () => {
@@ -113,7 +129,10 @@ Grăbiți-vă, nu ratați! Mai sunt 5 locuri.`;
     const lines = [];
     arata(r, (line) => lines.push(line));
     const text = lines.join("\n");
-    assert.match(text, /NU-L FOLOSI AȘA\. Îl păcălește sau îl apasă pe om/);
+    assert.match(
+      text,
+      /REPARI ÎN VARIANTA TA, ÎNAINTE DE ORICE \(l-ar păcăli sau l-ar apăsa pe om/,
+    );
     assert.match(text, /Numărul de locuri sau de bucăți scris e cel adevărat/);
     assert.match(text, /dovada: lege, dacă vinzi ceva\./);
     // Sursele spun unde s-a măsurat; restul se potrivește la un mesaj.

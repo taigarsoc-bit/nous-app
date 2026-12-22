@@ -26,7 +26,14 @@ export const batchAdsSeen: Entry[] = [
     limits:
       "E o singură echipă. N-am găsit pe altcineva care să fi repetat partea cu privirea scurtă. S-a măsurat cât place reclama, nu cât vinde. Din câte arată comunicatul, au fost imagini, nu clipuri; nu scrie din ce țări. Pentru cine stă pe reclamă, ghicitoarea poate chiar ajuta, deci legea e despre privirea scurtă.",
     tags: ["reclama", "ghicitoare", "elsen", "pieters", "wedel", "simola"],
-    related: ["marime-si-centru", "text-mediu", "gol-curiozitate", "fluenta-adevar"],
+    related: [
+      "marime-si-centru",
+      "text-mediu",
+      "gol-curiozitate",
+      "fluenta-adevar",
+      "cincizeci-de-milisecunde",
+      "titluri-vagi",
+    ],
     protocols: [
       {
         cite: "Elsen, Pieters & Wedel, JMR, 2016",
@@ -117,7 +124,13 @@ export const batchAdsSeen: Entry[] = [
     limits:
       "La clicuri s-a testat o singură reclamă, cu o poză de schi, pe calculator, în SUA, de o singură echipă. S-au încercat poze, nu clipuri. Reclama anunța un concurs, nu vindea un produs, iar clicurile nu sunt vânzări. Facebook alege singur cui arată fiecare variantă. În varianta mare, literele intrau peste schior, iar în cea mică galbenul se vedea slab pe zăpadă, deci nu știm cât face mărimea și cât restul. Pixelii sunt socoteala noastră: 1,4 mm pe un ecran lat de 60–70 mm. Cine vede greu de aproape are nevoie de cam 3% din lățime chiar și la textul mărunt.",
     tags: ["litere", "font", "lizibil", "imagine", "farace", "legge", "bigelow", "boccardo"],
-    related: ["marime-si-centru", "o-privire", "fluenta-adevar", "incarcare-cognitiva"],
+    related: [
+      "marime-si-centru",
+      "o-privire",
+      "fluenta-adevar",
+      "incarcare-cognitiva",
+      "sortare-algoritmica",
+    ],
     protocols: [
       {
         cite: "Farace et al., J. Marketing, 2026, studiul 3a",
@@ -264,7 +277,14 @@ export const batchAdsSeen: Entry[] = [
     limits:
       "Cine nu te-a văzut nu poate cumpăra, deci vizualizările contează ca ocazie. Partea despre ele stă pe un singur studiu, cu reclame din 2010; vizualizările n-au fost trase la sorți, iar convingerea e o intenție spusă într-un sondaj. Postările proprii ale mărcilor merg, în medie, împreună cu vânzări mai mari, și mai ales la mărcile cu puțini urmăritori (Liadeli și colab., 2023, rezumat). Un test pe teren (Mochon și colab., 2017, rezumat) a găsit totuși un folos al urmăritorilor, dar numai când firma a plătit ca postările să ajungă la ei.",
     tags: ["vizualizari", "aprecieri", "viral", "tucker", "mochon"],
-    related: ["goodhart", "emotie-raspandire", "valoare-impartire", "cere-pasul"],
+    related: [
+      "goodhart",
+      "emotie-raspandire",
+      "valoare-impartire",
+      "cere-pasul",
+      "clicuri-amagitoare",
+      "cod-nefolosit",
+    ],
     protocols: [
       {
         cite: "John, Emrich, Gupta & Norton, JMR, 2017",
@@ -327,6 +347,7 @@ export const batchAdsSeen: Entry[] = [
       "heuristica-afect",
       "marker-somatic",
       "protocol-mituri",
+      "sisteme-duale",
     ],
     protocols: [
       {
@@ -376,7 +397,13 @@ export const batchAdsSeen: Entry[] = [
     limits:
       "Zece e o medie din experimente, nu o țintă; multe studii separate găsesc vârful mult mai devreme sau nu văd deloc urcușul. Că marca necunoscută satură mai repede stă pe două experimente. Enervarea poate să treacă, dar numai dacă omul are nevoie de produs atunci când alege. La sinteze am citit rezumatele, nu articolele întregi. Niciunul dintre studiile citite de noi nu măsoară câte vederi suportă un om pe telefon.",
     tags: ["reclama", "repetitie", "schmidt", "eisend", "montoya", "campbell", "kronrod"],
-    related: ["expunere-mera", "adevar-iluzoriu", "cunoastere-persuasiunii"],
+    related: [
+      "expunere-mera",
+      "adevar-iluzoriu",
+      "cunoastere-persuasiunii",
+      "newsletter-rar",
+      "retargeting-dinamic",
+    ],
     protocols: [
       {
         cite: "Montoya, Horton, Vevea, Citkowicz & Lauber, Psychological Bulletin, 2017",
@@ -423,9 +450,16 @@ export const batchAdsSeen: Entry[] = [
     refuse:
       "Nu striga „doar azi” dacă mâine e la fel: Legea 363/2007, anexa 1, practici înșelătoare, punctul 7. Nu îndemna direct copiii să cumpere: practici agresive, punctul 5. Nu cere aprecieri și distribuiri ca să umfli cifra: Meta le numește momeală și arată postarea mai puțin.",
     limits:
-      "E televiziune, în SUA, cu mărci mari, și mai ales minutele de după reclamă. Reclamele n-au fost trase la sorți. Testul altei echipe, pe adresa de site, n-a dat un răspuns sigur. La tonul de comandă, rezultatele se împart: adesea supără, la plăceri merge mai bine (Kronrod și colab., 2012), iar pe clienții fideli îi supără mai tare (Zemack-Rugar și colab., 2017). N-am găsit un test la fel de mare pe clipuri de telefon.",
+      "E televiziune, în SUA, cu mărci mari, și mai ales minutele de după reclamă. Reclamele n-au fost trase la sorți. Testul altei echipe, pe adresa de site, n-a dat un răspuns sigur. La tonul de comandă, rezultatele se împart: adesea supără, la plăceri merge mai bine (Kronrod și colab., 2012), iar pe clienții fideli îi supără mai tare (Zemack-Rugar și colab., 2017). N-am găsit un test la fel de mare pe clipuri de telefon. La reclamele din căutări, îndemnul n-a ajutat mereu: vezi „Vorbele care aduc clicuri nu aduc mereu și comenzi”.",
     tags: ["call-to-action", "liaukonyte", "teixeira", "wilbur", "fossen"],
-    related: ["modelul-fogg", "frictiune", "reactanta", "vizualizari-nu-vanzari"],
+    related: [
+      "modelul-fogg",
+      "frictiune",
+      "reactanta",
+      "vizualizari-nu-vanzari",
+      "cernerea-clicurilor",
+      "taie-randuri",
+    ],
     protocols: [
       {
         cite: "Liaukonyte, Teixeira & Wilbur, Marketing Science, 2015",
@@ -516,7 +550,13 @@ export const batchAdsSeen: Entry[] = [
     limits:
       "Efectele sunt mici și sunt mai ales păreri. Nu e lămurit cât de multă glumă e prea multă: la Eisend, marca place cu atât mai mult cu cât reclama e mai amuzantă; la Walter și colab., de la un punct mai multă glumă strică. La sinteze am citit rezumatele. Între reacțiile neplăcute și marcă e o legătură, nu o cauză dovedită. N-am găsit un test făcut în România.",
     tags: ["reclama", "umor", "eisend", "walter", "warren", "mcgraw"],
-    related: ["viteza-bucuriei", "emotie-din-produs", "simpatie", "momeala-sexuala"],
+    related: [
+      "viteza-bucuriei",
+      "emotie-din-produs",
+      "simpatie",
+      "momeala-sexuala",
+      "gluma-fara-voce",
+    ],
     protocols: [
       {
         cite: "Eisend, J. Academy of Marketing Science, 2009",

@@ -179,6 +179,7 @@ describe("întrebările despre reclame", () => {
       "transport gratuit de la 200 de lei, e bine?": "zero-lei",
       "vin oameni pe site dar nu comandă nimeni, de ce?": "cost-ascuns",
       "de ce abandonează lumea coșul?": "cost-ascuns",
+      "De ce lasă oamenii coșul plin și pleacă?": "cost-ascuns",
       "clienții intră pe site dar nu cumpără nimic": "cost-ascuns",
       "am multe like-uri și zero vânzări": "vizualizari-nu-vanzari",
       "câte cuvinte să pun pe poză la reclamă?": "text-mediu",
@@ -366,6 +367,50 @@ describe("întrebările despre reclame", () => {
       assert.equal(opened(text)[0], id, text);
   });
 
+  it("la un mesaj din viața omului, apărarea nu e un sfat de vânzare", () => {
+    for (const text of [
+      "testul a ieșit negativ",
+      "rezultatul e negativ, ce înseamnă?",
+      "e o știre rea",
+      "de ce mă simt rău după ce citesc știri?",
+      "de ce mă sperie știrile?",
+      "ce răspuns îi dau înainte de întâlnire?",
+      "inainte sa raspund sefului, ce scriu?",
+    ]) {
+      /* Nu orice răspuns are un rând de apărare. Unde e, nu spune cum se vinde. */
+      const defense = readTurn(text).reply.match(/Apărare: .*/)?.[0] ?? "";
+      assert.doesNotMatch(defense, /numește problema|geacă|butonul|livrarea|returul/, text);
+    }
+    const news = readTurn("de ce mă simt rău după ce citesc știri?").reply;
+    assert.match(news, /Apărare: Când citești știri, deschide întâi/);
+  });
+
+  it("o comandă despre răspunsul de dinainte nu deschide legea despre cuvântul strecurat", () => {
+    for (const text of [
+      "schimbă răspunsul de dinainte",
+      "vezi mesajul de dinainte și schimbă-l",
+      "vreau sa vad mesajele de dinainte",
+    ])
+      assert.equal(opened(text).includes("presuasiune"), false, text);
+    assert.equal(opened("ce e presuasiunea")[0], "presuasiune");
+  });
+
+  it("studiile adăugate la o lege nu le scot din răspuns pe cele mai tari de dinainte", () => {
+    assert.match(readTurn("funcționează nudge-ul?").reply, /Jachimowicz[\s\S]*DellaVigna/);
+    assert.match(readTurn("ce e modelul fogg").reply, /Liaukonyte/);
+  });
+
+  it("un efect se caută după numele lui, nu după cuvântul „efect”", () => {
+    for (const [text, ids] of [
+      ["ce e efectul de halo?", "protocol-halo"],
+      ["ce e efectul de turmă?", "norme-dovada"],
+      ["ce e efectul de ancorare?", "ancorare"],
+      ["ce e efectul fluturelui?", ""],
+      ["ce efect are culoarea roșie?", ""],
+    ])
+      assert.equal(opened(text).join(), ids, text);
+  });
+
   it("o lege nu se aprinde la un cuvânt care doar îi cuprinde numele", () => {
     for (const [text, id] of [
       ["O oportunitate rară pentru firme mici.", "unitate"],
@@ -374,6 +419,7 @@ describe("întrebările despre reclame", () => {
       ["Guitarele vechi se cântă mai greu.", "protocol-ebbinghaus"],
       ["Mersi mult pentru tot.", "protocol-priming"],
       ["Ne-a fost bine la munte.", "comparatie-sociala"],
+      ["De ce lasă vecinii coșul de gunoi pe scară?", "cost-ascuns"],
     ] as const)
       assert.equal(opened(text).includes(id), false, text);
     assert.ok(
