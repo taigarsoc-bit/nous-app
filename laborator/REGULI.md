@@ -606,7 +606,7 @@ legislatie.just.ro sau întreabă un avocat.
 - **Dovada:** lege
 - **De ce contează:** „49 de lei pe lună” sună mic până afli de câte luni.
 - **Cum repari:** Scrie lângă rată câte rate sunt, suma întreagă și cât costă creditul.
-- **De unde:** Directiva (UE) 2023/2225, art. 8, aplicată din 20 noiembrie 2026: reclama la un credit are și avertismentul „Atenție! Banii împrumutați costă bani”, ori unul la fel, iar cea care dă cifre despre cost arată și dobânda, durata și suma totală. La ratele fără cost, date direct de magazin, legea poate cere mai puțin. Shin și colab., Frontiers in Psychology, 2020: oamenii se uită la rata lunară și scapă din vedere restul. ([pagina citită la 2026-12-22](https://publications.europa.eu/resource/celex/32023L2225))
+- **De unde:** OUG 50/2010, art. 8 și 9, iar la creditele pentru case OUG 52/2016, art. 7: orice reclamă la un credit arată, printr-un exemplu, dobânda, DAE, suma, durata și totalul de plată. Un credit fără dobândă și fără niciun cost e scutit. Directiva (UE) 2023/2225 mai cere și propoziția „Atenție! Banii împrumutați costă bani”; la 22 decembrie 2026 n-am găsit-o într-o lege românească. Shin și colab., Frontiers in Psychology, 2020: oamenii se uită la rata lunară și scapă din vedere restul. ([pagina citită la 2026-12-22](https://legeaz.net/oug-50-2010-actualizata-ordonanta-creditelor/art-9-informatii-standard-care-trebuie-incluse-in-publicitate-informatii-si-practici-preliminare-incheierii-contractului-de-credit))
 - **Poate opri publicarea.**
 
 ### r26. Abonamentul spune cât, cât de des și cum se oprește
@@ -618,6 +618,8 @@ legislatie.just.ro sau întreabă un avocat.
 - **Cum repari:** Scrie lângă preț cât se plătește, cât de des și cum se oprește.
 - **De unde:** OUG 34/2014, art. 6: durata, reînnoirea și felul în care oprești contractul se spun înainte de comandă. Miller, Sahni și Strulov-Shlain, manuscris din 2026 (1,4 milioane de cititori ai unui ziar): oferta care se reînnoia singură a fost luată cu 35% mai rar; oamenii știu că vor uita s-o oprească. ([pagina citită la 2026-12-22](https://www.rubinian.com/oug-34-2014-drepturile-consumatorilor-contracte-cu-profesionistii))
 - **Poate opri publicarea.**
+- **Altfel la „reclamă în căutarea Google”:**
+  - **Cum repari:** Scrie cât se plătește, cât de des și cum se oprește.
 - **Altfel la „altceva decât o reclamă”:**
   - **Cum repari:** Scrie cât se plătește, cât de des și cum se oprește.
 
@@ -873,7 +875,7 @@ legislatie.just.ro sau întreabă un avocat.
 - **Cum se verifică:** numărată de calculator
 - **Dovada:** regulă de platformă
 - **De ce contează:** Google alege singur ce titluri vede fiecare om. Din trei, nu are ce alege.
-- **Cum repari:** Mai scrie titluri, fiecare cu altă idee: ce este, la ce folosește, un fapt, prețul, livrarea, ce face omul.
+- **Cum repari:** Fiecare rând nou spune altceva: ce este, la ce folosește, un fapt, prețul, livrarea, ce face omul.
 - **De unde:** Google Ads, „About responsive search ads”: cel puțin 3 titluri și 2 descrieri, cel mult 15 și 4. Cu cât sunt mai multe și mai diferite, cu atât Google are din ce alege. Pragul de 8 titluri și 3 descrieri e al nostru. ([pagina citită la 2026-12-22](https://support.google.com/google-ads/answer/7684791?hl=en))
 - **Poate opri publicarea.**
 
@@ -942,7 +944,7 @@ legislatie.just.ro sau întreabă un avocat.
 - **Cum se verifică:** numărată de calculator
 - **Dovada:** regulă de platformă
 - **De ce contează:** Google respinge rândul, iar reclama poate sta pe loc până îl schimbi.
-- **Cum repari:** Scrie ca într-o propoziție obișnuită. Telefonul îl pui în Google la „elemente de apel”, nu în text.
+- **Cum repari:** Scrie rândul ca pe o propoziție obișnuită, fără repetări și fără semne puse ca să atragă atenția.
 - **De unde:** Google Ads, „Editorial”: fără cuvinte cu majuscule („FLOWERS”), semne repetate („flowers!!”), emoji, simboluri în loc de litere, spații lipsă sau în plus („Sale,buy flowers”), cuvinte repetate fără rost, număr de telefon, text tăiat sau „click aici”. „Clickbait ads”: fără „n-o să-ți vină să crezi”. Un cod de reducere, o prescurtare sau o marcă pot rămâne cu majuscule. ([pagina citită la 2026-12-22](https://support.google.com/adspolicy/answer/6021546?hl=en))
 - **Poate opri publicarea.**
 

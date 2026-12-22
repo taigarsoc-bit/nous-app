@@ -113,10 +113,11 @@ const adLaw = (r, kind) => rMeta(r.id === "r21" && r.stop ? "r20" : r.id, kind);
 /* Legea consumatorului lucrează doar când se vinde ceva; la „altceva” se poate să nu se vândă nimic. */
 const adEv = (M, kind) => (isAny(kind) && M.ev === "lege" ? "lege, dacă vinzi ceva" : M.ev);
 /* Ce faci când pică. La o regulă numărată care oprește publicarea, detaliul spune deja, cu cifrele și cuvintele din
-   text, deci reparația din tabel n-ar face decât să repete. */
+   text, deci reparația din tabel n-ar face decât să repete. Unde aceeași regulă cere lucruri diferite, reparația vine cu ce
+   s-a găsit (r.fix). */
 const adFix = (r, kind) => {
   const M = rMeta(r.id, kind);
-  return (M.by === "judecat" && !r.num) || !r.stop ? M.fix : "";
+  return (M.by === "judecat" && !r.num) || !r.stop ? (r.fix ?? M.fix) : "";
 };
 /* o regulă picată, spusă ca problemă, nu cu numele ei bun */
 const adFail = (r, kind) => `${rMeta(r.id, kind).bad}: ${adDot(r.detail)} ${adFix(r, kind)}`.trim();
