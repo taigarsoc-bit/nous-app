@@ -19,6 +19,8 @@ valabil `AGENTS.md`.
   calculatorul tău.
 - O învățătură pe care ai aflat-o de la om, dintr-o carte, dintr-un clip sau din cifre se scrie atunci, nu „mai târziu”.
   Pleacă singură pe GitHub, fără restul lucrului tău. Dacă unealta spune că n-a putut, are un motiv și o urci la sfârșit.
+- Într-un dosar lucrează o singură sesiune odată. Dacă deschizi două și una verifică, cealaltă așteaptă; dacă faci des asta,
+  dă-i fiecăreia copia ei (`git worktree add ../nous-2`).
 - Dacă agentul tău nu poate rula comenzi, face aceiași pași de mână: citește `invatat/`, scrie fișierul după
   `invatat/README.md` și deschide o cerere de unire (pull request).
 
@@ -38,6 +40,7 @@ e al celuilalt sau al amândurora pleacă separat, ca **propunere**, iar restul 
   întreabă; **nu spune „da” în locul lui**. Dacă omul e de acord: `npm run gata -- --accept RAMURA`. Se poate și cu butonul
   de pe GitHub.
 - Dacă nu e de acord, îi scrie celuilalt de ce. Acela o retrage (`npm run gata -- --retrag RAMURA`) și, dacă vrea, face alta.
+  Oricum ar dispărea o propunere de pe GitHub, textul ei rămâne la cel care a scris-o, pe o ramură `retras/…`.
 - O propunere fără răspuns nu devine „da” după un timp. Până atunci e valabil ce scrie în `main`.
 
 Pentru orice fel de material:
@@ -142,7 +145,8 @@ stăpânul contului.
 
 ## 7. Când Git spune conflict
 
-Înseamnă că amândoi ați schimbat același rând. Munca ta e salvată pe ramură; nu se pierde nimic.
+Înseamnă că amândoi ați schimbat același rând. Munca ta e salvată pe ramură; nu se pierde nimic. Dacă te oprești la jumătate,
+uneltele nu urcă nimic până nu termini și îți spun ce a rămas de ales.
 
 1. `git fetch origin`, apoi `git merge origin/main` (la o propunere, comanda scrisă de unealtă).
 2. În segmentul celuilalt păstrezi varianta lui. În segmentul tău păstrezi varianta ta și ce a adăugat el. În partea comună

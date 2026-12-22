@@ -128,6 +128,14 @@ describe("învățăturile care urcă singure", () => {
       "remote: Permission to x/y.git denied to z.\nThe requested URL returned error: 403":
         "interzis",
       "remote: Repository not found.": "interzis",
+      "error: RPC failed; HTTP 403\nfatal: the remote end hung up unexpectedly": "interzis",
+      "fatal: unable to access 'https://github.com/x/y/': Could not resolve host: github.com":
+        "fara-net",
+      "fatal: unable to access 'https://github.com/x/y/': Couldn't connect to server": "fara-net",
+      "ssh: connect to host github.com port 22: Operation timed out\nfatal: Could not read from remote repository.\n\nPlease make sure you have the correct access rights":
+        "fara-net",
+      "remote: error: GH001: Large files detected.\nremote: error: File a.mp4 is 120.00 MB; this exceeds GitHub's file size limit of 100.00 MB\n ! [remote rejected] main -> main (pre-receive hook declined)":
+        "mare",
       "remote: - GITHUB PUSH PROTECTION\nremote:   - Push cannot contain secrets\n(push declined due to repository rule violations)":
         "cheie",
       "! [rejected] main -> main (fetch first)": "vechi",
@@ -147,6 +155,6 @@ describe("învățăturile care urcă singure", () => {
     inchideMain();
     assert.match(dan.urca(a_lui).spus, /nu lasă acum scrierea/);
     fs.renameSync(github, `${github}-plecat`);
-    assert.match(dan.urca(a_lui).spus, /Nu ajung acum la GitHub/);
+    assert.match(dan.urca(a_lui).spus, /Nu ajung la GitHub/);
   });
 });

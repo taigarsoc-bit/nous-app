@@ -1,6 +1,6 @@
 // Istoricul e la fel de public ca fișierele: cine a salvat, ce scrie în mesaje și fiecare variantă de pe drum, nu doar cea
 // de la sfârșit. De aceea tot ce urcă uneltele e un singur commit, făcut din starea de acum, deja verificată.
-import { git, setare } from "./git.mjs";
+import { capul, cuprinde, git, setare } from "./git.mjs";
 import { cautaPrivat } from "./privat.mjs";
 
 const linii = (text) => text.split("\n").filter(Boolean);
@@ -39,15 +39,23 @@ export function mesajul(dir, mesaj, private_, baza = "origin/main") {
     .join("\n\n");
 }
 
-// Starea de acum, într-un singur commit peste `baza`. Ramura trece pe el; variantele de pe drum rămân doar la tine.
-export function strange(dir, mesaj, private_, baza = "origin/main") {
+// Starea de acum, într-un singur commit peste `baza`. Ramura trece pe el; variantele de pe drum rămân doar la tine. `main` =
+// ce e deja unit în ea din main, ca pe GitHub să se vadă doar ce ai schimbat tu.
+export function strange(dir, mesaj, private_, baza = "origin/main", main = baza) {
   const drum = linii(git(dir, ["rev-list", intre(baza)]).out);
   if (!drum.length) return git(dir, ["rev-parse", "HEAD"]).out;
   const parinte = git(dir, ["rev-parse", "--verify", "--quiet", "HEAD^"], { poatePica: true }).out;
   const deja = drum.length === 1 && parinte === git(dir, ["rev-parse", `${baza}^{commit}`]).out;
   if (deja && !deLaCine(dir, "HEAD", private_).length) return git(dir, ["rev-parse", "HEAD"]).out;
   const text = mesajul(dir, mesaj, private_, baza);
-  const sha = git(dir, ["commit-tree", "HEAD^{tree}", "-p", baza, "-m", text]).out;
+  const parinti = [baza, ...(cuprinde(dir, main, baza) ? [] : [main])];
+  const sha = git(
+    dir,
+    ["commit-tree", "HEAD^{tree}", ...parinti.flatMap((ref) => ["-p", capul(dir, ref)])].concat(
+      "-m",
+      text,
+    ),
+  ).out;
   git(dir, ["reset", "--quiet", "--soft", sha]);
   return sha;
 }

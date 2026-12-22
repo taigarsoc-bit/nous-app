@@ -14,3 +14,5 @@ invatat/.Privat*
 invatat/privat*
 # Texte, poze și capturi de lucru: rămân doar pe calculatorul tău.
 lucru/
+# Copiile de lucru ale altor sesiuni, pe care Claude Code le ține aici.
+.claude/worktrees/

@@ -10,11 +10,18 @@ import {
   adresa,
   aleMele,
   alCui,
+  altRepo,
+  cuprinde,
+  DE_CE_NU,
+  deCeNuSUnit,
   exista,
   git,
+  lacat,
+  laJumatate,
   nesalvate,
-  propuneri,
+  OCUPAT,
   ramuraDeAcum,
+  raspunsul,
   revino,
   schimbari,
   setare,
@@ -31,6 +38,7 @@ import {
 } from "./invatat.mjs";
 import { identitate } from "./istoric.mjs";
 import { CUM_LISTA, cuvintePrivate } from "./privat.mjs";
+import { lasate, propuneri, refuzate } from "./propuneri.mjs";
 import { cate } from "./simplu.mjs";
 
 const LA = {
@@ -48,38 +56,77 @@ const SENS = { ajuta: "ajută", strica: "strică", "nu-conteaza": "nu contează"
 export const peScurt = (nota) =>
   `${nota.titlu} (${SENS[nota.sens]} la ${LA[nota.la]}${nota.cand ? `, când: ${nota.cand}` : ""}; ${nota.dovada}; ${nota.fisier})`;
 
-// Te pune pe ramura de lucru cu tot ce e nou în main. Nu pierde nimic nesalvat: dacă e ceva, se oprește și spune.
+// Te pune pe ramura de lucru cu tot ce e nou în main. Nu pierde nimic nesalvat: dacă e ceva, se oprește și spune. Întoarce
+// dacă a ajuns la GitHub: fără asta, nu se poate spune ce e nou.
 export function pregateste(dir, segment, spune) {
+  const comanda = `npm run inceput -- ${segment}`;
+  const jumatate = laJumatate(dir, comanda);
+  if (jumatate) {
+    spune(`REZOLVĂ ASTA ÎNTÂI\n  ${jumatate}`);
+    return aduceMain(dir).ok;
+  }
   revino(dir);
   const adus = aduceMain(dir);
-  if (!adus.ok) spune(`Nu am putut lua noutățile de pe GitHub: ${adus.err}`);
-  if (!exista(dir, "origin/main")) return;
+  if (!adus.ok)
+    spune(
+      `Nu am putut lua noutățile. ${DE_CE_NU[raspunsul(adus.err)] ?? `GitHub a răspuns: ${adus.err}`}`,
+    );
+  if (!exista(dir, "origin/main")) return adus.ok;
   const murdare = nesalvate(dir);
   const ramura = ramuraDeAcum(dir);
   if (murdare.length) {
     spune(
-      `Ai ${cate(murdare.length, "fișier schimbat și nesalvat", "fișiere schimbate și nesalvate")} pe ramura „${ramura}”: ${murdare.slice(0, 6).join(", ")}${murdare.length > 6 ? "…" : ""}. Le las așa. Termină întâi cu ele: npm run gata -- "ce ai făcut"`,
+      `Ai ${cate(murdare.length, "fișier schimbat și nesalvat", "fișiere schimbate și nesalvate")} ${ramura ? `pe ramura „${ramura}”` : "între ramuri"}: ${murdare.slice(0, 6).join(", ")}${murdare.length > 6 ? "…" : ""}. Le las așa. Termină întâi cu ele: npm run gata -- "ce ai făcut"`,
     );
-    return;
+    return adus.ok;
   }
-  const lucru = `lucru/${segment}`;
-  if (ramura === "main" || !ramura) {
-    if (exista(dir, lucru)) git(dir, ["switch", "--quiet", lucru]);
-    else git(dir, ["switch", "--quiet", "--no-track", "--create", lucru, "origin/main"]);
-  }
+  if (["main", ""].includes(ramura)) peRamuraDeLucru(dir, segment, spune);
   const unit = git(dir, ["merge", "--no-edit", "--quiet", "origin/main"], { poatePica: true });
   if (!unit.ok) {
     const fisiere = git(dir, ["diff", "--name-only", "--diff-filter=U"]).out;
     git(dir, ["merge", "--abort"], { poatePica: true });
     spune(
-      `Ramura „${ramuraDeAcum(dir)}” și main au schimbat aceleași locuri${fisiere ? `: ${fisiere.split("\n").join(", ")}` : ""}. Rezolvă după REGULI-COMUNE.md, partea „Când Git spune conflict”.`,
+      fisiere
+        ? `Ramura „${ramuraDeAcum(dir)}” și main au schimbat aceleași locuri: ${fisiere.split("\n").join(", ")}. Rezolvă după REGULI-COMUNE.md, partea „Când Git spune conflict”.`
+        : deCeNuSUnit(unit.err),
     );
-    return;
+    return adus.ok;
   }
   const ramase = schimbari(dir, "origin/main", "HEAD").length;
   spune(
-    `Lucrezi pe ramura „${ramuraDeAcum(dir)}”, cu tot ce e nou în main.${ramase ? ` Ai ${cate(ramase, "fișier care nu e încă în main; îl duce", "fișiere care nu sunt încă în main; le duce")} npm run gata.` : ""}`,
+    `Lucrezi pe ramura „${ramuraDeAcum(dir)}”, cu ${adus.ok ? "tot ce e nou în main" : `ce era în main la ultima legătură cu GitHub (${git(dir, ["log", "-1", "--format=%as", "origin/main"]).out})`}.${ramase ? ` Ai ${cate(ramase, "fișier care nu e încă în main; îl duce", "fișiere care nu sunt încă în main; le duce")} npm run gata.` : ""}`,
   );
+  return adus.ok;
+}
+
+// Munca stă pe o ramură a ei. Ce era deja salvat pe main sau între ramuri vine cu ea, altfel ar rămâne uitat acolo.
+function peRamuraDeLucru(dir, segment, spune) {
+  const lucru = `lucru/${segment}`;
+  const alta = `${lucru}-${new Date().toISOString().slice(0, 19).replace(/\D/g, "")}`;
+  const noua = exista(dir, lucru) ? alta : lucru;
+  if (!cuprinde(dir, "HEAD", "origin/main")) {
+    git(dir, ["switch", "--quiet", "--no-track", "--create", noua]);
+    spune(
+      `Aveai ceva salvat direct pe main sau între ramuri; l-am adus pe ramura „${noua}”, ca să nu se piardă.`,
+    );
+  } else if (
+    !exista(dir, lucru) ||
+    // Ramura poate fi deschisă deja în altă copie („git worktree”).
+    !git(dir, ["switch", "--quiet", lucru], { poatePica: true }).ok
+  )
+    git(dir, ["switch", "--quiet", "--no-track", "--create", noua, "origin/main"]);
+}
+
+// Ce a rămas pe alte ramuri ale acestui calculator și n-a ajuns în main.
+export function spuneLasate(dir, spune) {
+  const alte = lasate(dir);
+  if (!alte.length) return;
+  spune("\nA RĂMAS PE ALTE RAMURI DE AICI, iar în main nu e (poate lucrează altă sesiune la ele)");
+  for (const { ramura, zi, subiect, fisiere } of alte.slice(0, 8))
+    spune(
+      `  - ${ramura}, ${zi}: „${subiect}”, ${cate(fisiere.length, "fișier", "fișiere")}. O aduci aici cu git merge ${ramura}`,
+    );
+  if (alte.length > 8) spune(`  … și încă ${alte.length - 8}`);
 }
 
 // Ce a ajuns în main de când te-ai uitat ultima oară: ce s-a lucrat și ce învățături au apărut. Ce s-a arătat nu se mai
@@ -130,6 +177,12 @@ export function noutati(dir, config, spune, titlu) {
 
 // Ce a propus fiecare în partea comună sau în partea celuilalt și așteaptă răspuns.
 export function propunerile(dir, segment, config, spune) {
+  const nu = refuzate(dir);
+  if (nu.length) spune("\nNU S-A PRIMIT, deci în main e tot varianta veche");
+  for (const { subiect, zi, copie } of nu)
+    spune(
+      `  - ${zi}  „${subiect}”: propunerea nu mai e pe GitHub. Întreabă-l pe celălalt de ce. Textul tău e pe ramura ${copie}: îl vezi cu git diff origin/main...${copie}`,
+    );
   const toate = propuneri(dir);
   const deLaCelalalt = toate.filter((item) => !acelasiOm(item.segment, segment, config));
   const aleMele = toate.filter((item) => !deLaCelalalt.includes(item));
@@ -199,19 +252,27 @@ function inLucru(dir, spune) {
   if (fisiere.length > 8) spune(`  … și încă ${fisiere.length - 8}`);
 }
 
-// În istoricul public nu apare cine e omul, iar numele care nu au voie în repo se scriu o singură dată, la început: până
-// atunci, uneltele nu urcă nimic.
-function primaData(dir, om, spune) {
-  const private_ = cuvintePrivate(dir);
-  const cine = identitate(dir, om, private_ ?? []);
-  if (cine) spune(`\n${cine}`);
-  if (!private_)
+// Numele care nu au voie în repo se scriu o singură dată, la început: până atunci, uneltele nu urcă nimic.
+function primaData(dir, spune) {
+  if (!cuvintePrivate(dir))
     spune(
       `\nFĂ ASTA ACUM, altfel nu se urcă nimic\n  - Ca niciun nume să nu ajungă la vedere, ${CUM_LISTA}. Fișierul rămâne doar pe calculatorul ăsta. Într-o sesiune din cloud, unde fiecare copie e nouă, numele pot sta în variabila NOUS_PRIVAT din setările mediului, despărțite prin punct și virgulă.`,
     );
 }
 
 export function inceput({ dir = root, segment, spune = console.log }) {
+  const descuie = lacat(dir);
+  if (!descuie) {
+    spune(OCUPAT);
+    return false;
+  }
+  try {
+    return deschide(dir, segment, spune);
+  } finally {
+    descuie();
+  }
+}
+function deschide(dir, segment, spune) {
   const date = citeste(dir);
   const nume = Object.keys(date.segmente);
   if (!nume.includes(segment)) {
@@ -221,10 +282,17 @@ export function inceput({ dir = root, segment, spune = console.log }) {
     return false;
   }
   setare(dir, "nous.segment", segment);
-  pregateste(dir, segment, spune);
+  // Înainte de orice unire: fără un nume, Git nu poate salva, iar cu cel adevărat l-ar arăta tuturor.
+  const cine = identitate(dir, date.segmente[segment].om, cuvintePrivate(dir) ?? []);
+  const legat = pregateste(dir, segment, spune);
   const acum = citeste(dir);
-  noutati(dir, acum.config, spune, "CE E NOU PE GITHUB de la ultima ta sesiune");
-  if (exista(dir, "origin/main")) propunerile(dir, segment, acum.config, spune);
+  const strain = altRepo(dir, acum.config);
+  if (strain) spune(`\nREZOLVĂ ASTA ÎNTÂI\n  ${strain}`);
+  if (legat && exista(dir, "origin/main")) {
+    noutati(dir, acum.config, spune, "CE E NOU PE GITHUB de la ultima ta sesiune");
+    propunerile(dir, segment, acum.config, spune);
+    spuneLasate(dir, spune);
+  }
   raport(acum, segment, spune);
   const { atentii } = verifica(acum);
   if (atentii.length) {
@@ -233,7 +301,8 @@ export function inceput({ dir = root, segment, spune = console.log }) {
     if (atentii.length > 5) spune(`  … și încă ${atentii.length - 5}: npm run verifica -- --scurt`);
   }
   inLucru(dir, spune);
-  primaData(dir, acum.segmente[segment].om, spune);
+  if (cine) spune(`\n${cine}`);
+  primaData(dir, spune);
   spune(
     `\nSEGMENTUL TĂU: ${acum.segmente[segment].nume}. Regulile: REGULI-COMUNE.md. Ce afli scrii cu npm run invata; la sfârșit, npm run gata -- "ce ai făcut".`,
   );

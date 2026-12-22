@@ -13,6 +13,12 @@ import { urcaAcum } from "../urca-acum.mjs";
 
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), "nous-doi-"));
 after(() => fs.rmSync(temp, { recursive: true, force: true }));
+// Setările Git ale calculatorului pe care se rulează (sfârșitul de rând de pe Windows, semnăturile) nu intră în probe.
+fs.writeFileSync(path.join(temp, "gitconfig"), "");
+Object.assign(process.env, {
+  GIT_CONFIG_GLOBAL: path.join(temp, "gitconfig"),
+  GIT_CONFIG_NOSYSTEM: "1",
+});
 let numar = 0;
 
 export function lume() {

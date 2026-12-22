@@ -8,9 +8,15 @@ import {
   aduceMain,
   aleMele,
   alCui,
+  altRepo,
+  capul,
   comitDin,
+  DE_CE_NU,
   git,
+  lacat,
+  laJumatate,
   ramuraDeAcum,
+  raspunsul,
   revino,
   setare,
   urca,
@@ -20,16 +26,16 @@ import { identitate } from "./istoric.mjs";
 import { cautaPrivat, cuvintePrivate, FARA_LISTA } from "./privat.mjs";
 
 // Învățăturile din main, puse într-un dosar de probă împreună cu cea nouă: așa se vede dacă se bat cap în cap.
-function laProba(dir, noi) {
+function laProba(dir, noi, main) {
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), "nous-proba-"));
   const scrie = (name, text) => {
     fs.mkdirSync(path.dirname(path.join(temp, name)), { recursive: true });
     fs.writeFileSync(path.join(temp, name), text);
   };
-  const nume = git(dir, ["ls-tree", "-r", "-z", "--name-only", "origin/main", "--", "invatat/"])
+  const nume = git(dir, ["ls-tree", "-r", "-z", "--name-only", main, "--", "invatat/"])
     .out.split("\0")
     .filter((name) => name === "invatat/segmente.json" || eInvatatura(name));
-  for (const name of nume) scrie(name, `${git(dir, ["show", `origin/main:${name}`]).out}\n`);
+  for (const name of nume) scrie(name, `${git(dir, ["show", `${main}:${name}`]).out}\n`);
   for (const { name, text } of noi) scrie(name, text);
   return temp;
 }
@@ -44,27 +50,32 @@ function siLaMine(dir, fisiere, mesaj) {
 }
 
 // `cu` = hotărârile scrise odată cu ea, când se bate cu alta la egalitate.
-export function urcaAcum({
-  dir = root,
-  fisier,
-  cu = [],
-  titlu,
-  cunoscute = null,
-  azi,
-  spune = console.log,
-}) {
-  revino(dir);
-  const segment = setare(dir, "nous.segment");
-  const { config } = citeste(dir);
-  const cui = alCui(fisier, config);
+export function urcaAcum({ dir = root, spune = console.log, ...nota }) {
   const laSfarsit = (motiv) => {
     spune(`${motiv} Pleacă la sfârșit, cu: npm run gata -- "ce ai făcut"`);
     return "mai-tarziu";
   };
+  const descuie = lacat(dir);
+  if (!descuie) return laSfarsit("Altă sesiune verifică chiar acum în dosarul ăsta.");
+  try {
+    return urcarea({ dir, spune, laSfarsit, ...nota });
+  } finally {
+    descuie();
+  }
+}
+
+function urcarea({ dir, fisier, cu = [], titlu, cunoscute = null, azi, spune, laSfarsit }) {
+  if (laJumatate(dir, "npm run gata")) return laSfarsit("Ai o unire neterminată.");
+  revino(dir);
+  const segment = setare(dir, "nous.segment");
+  const { config } = citeste(dir);
+  const cui = alCui(fisier, config);
   if (!config.segmente[segment])
     return laSfarsit("Nu știu pe ce segment lucrezi, deci n-am urcat-o încă.");
   if (cui === "amandoi" || (config.segmente[cui] && !acelasiOm(cui, segment, config)))
     return laSfarsit("E în partea celuilalt, deci așteaptă „da”-ul lui.");
+  const strain = altRepo(dir, config);
+  if (strain) return laSfarsit(strain);
   const private_ = cuvintePrivate(dir);
   if (!private_) return laSfarsit(`N-am urcat-o încă: ${FARA_LISTA}.`);
   const cine = identitate(dir, config.segmente[segment].om, private_);
@@ -79,8 +90,10 @@ export function urcaAcum({
     return laSfarsit("Are ceva privat în ea, deci n-am urcat-o.");
   // Trei încercări, pentru cazul în care celălalt urcă exact acum.
   for (let incercare = 1; incercare <= 3; incercare++) {
-    if (!aduceMain(dir).ok) return laSfarsit("Nu ajung acum la GitHub.");
-    const temp = laProba(dir, noi);
+    const adus = aduceMain(dir);
+    if (!adus.ok) return laSfarsit(DE_CE_NU[raspunsul(adus.err)] ?? "Nu ajung acum la GitHub.");
+    const peste = capul(dir, "origin/main");
+    const temp = laProba(dir, noi, peste);
     try {
       const nume = path.basename(fisier, ".md");
       const { greseli } = verifica(citeste(temp), { cunoscute, azi });
@@ -98,15 +111,13 @@ export function urcaAcum({
       mode: "100644",
       sha: git(dir, ["hash-object", "-w", "--", name]).out,
     }));
-    const commit = comitDin(dir, "origin/main", schimbate, mesaj);
+    const commit = comitDin(dir, peste, schimbate, mesaj);
     const cum = urca(dir, commit, "main");
     if (cum === "vechi") continue;
-    if (cum === "neconectat")
+    if (cum !== "ok")
       return laSfarsit(
-        "Agentul tău nu e conectat la contul tău de GitHub, deci poate citi, dar nu poate urca. Conectează-l la setări, GitHub, sau cu gh auth login.",
+        (cum !== "interzis" && DE_CE_NU[cum]) || "GitHub nu lasă acum scrierea direct în main.",
       );
-    if (cum === "cheie") return laSfarsit("GitHub vede o cheie sau o parolă în ea: scoate-o.");
-    if (cum !== "ok") return laSfarsit("GitHub nu lasă acum scrierea direct în main.");
     aleMele(dir, commit);
     aduceMain(dir);
     siLaMine(

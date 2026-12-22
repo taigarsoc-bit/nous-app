@@ -7,6 +7,7 @@
 // Textul vine dintr-un fișier sau, cu „-”, de la intrare. --json dă rezultatul pentru calculator.
 // Cum se folosește, pas cu pas: reclame/FILTRU.md.
 import fs from "node:fs";
+import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { fromPage } from "../laborator/construieste.mjs";
 import { peScurt } from "./inceput.mjs";
@@ -186,6 +187,14 @@ export function arata(r, log = console.log) {
   );
 }
 
+// npm pornește uneltele din dosarul repo-ului, dar omul scrie numele fișierului față de dosarul în care se află.
+function deschide(name) {
+  if (name === "-") return fs.readFileSync(0, "utf8");
+  const file = path.resolve(process.env.INIT_CWD ?? ".", name);
+  if (!fs.existsSync(file)) throw new Error(`Nu găsesc fișierul ${name} (l-am căutat la ${file}).`);
+  return fs.readFileSync(file, "utf8");
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
     const { fel, fisier, json, imagine, ...o } = argumente(process.argv.slice(2));
@@ -200,13 +209,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       );
       process.exit(1);
     }
-    const text = fisier ? fs.readFileSync(fisier === "-" ? 0 : fisier, "utf8") : "";
-    const r = filtreaza(
-      fel,
-      text,
-      o,
-      imagine ? JSON.parse(fs.readFileSync(imagine, "utf8")) : null,
-    );
+    const text = fisier ? deschide(fisier) : "";
+    const r = filtreaza(fel, text, o, imagine ? JSON.parse(deschide(imagine)) : null);
     if (json) console.log(JSON.stringify(r, null, 1));
     else arata(r);
   } catch (error) {

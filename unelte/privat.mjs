@@ -2,6 +2,7 @@
 // private, căi de pe calculatorul cuiva și numele din lista ta (invatat/.privat), un fișier care rămâne doar la tine.
 import fs from "node:fs";
 import path from "node:path";
+import { git } from "./git.mjs";
 import { root } from "./invatat.mjs";
 import { simplu } from "./simplu.mjs";
 
@@ -38,7 +39,7 @@ const INTERZISE = [
   {
     // example.com e adresa rezervată pentru exemple, iar cele de mai jos sunt ale uneltelor, nu ale cuiva.
     ce: "o adresă de email",
-    cum: /(?<![\w.+-])(?!(?:noreply|no-reply)@(?:anthropic|github|x)\.com\b|cursoragent@cursor\.com\b|git@)[\w.+-]+@(?!\d+x\.|example\.(?:com|org|net)\b|users\.noreply\.github\.com\b|[\w-]+\.invalid\b)[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}/gi,
+    cum: /(?<![\w.+-])(?!(?:noreply|no-reply)@(?:anthropic|github|x)\.com\b|cursoragent@cursor\.com\b|git@)[\w.+-]+@(?!\d+x\.|example\.(?:com|org|net)\b|users\.noreply\.github\.com\b|[\w.-]+\.invalid\b)[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}/gi,
   },
   {
     ce: "o adresă de email",
@@ -59,21 +60,31 @@ const INTERZISE = [
     cum: /(?<!https?:\/\/[^\s)"'<>]*)\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi,
   },
   { ce: "o cheie", cum: new RegExp(`\\b(?:${CHEI})|-----BEGIN [A-Z ]*PRIVATE KEY`, "g") },
-  { ce: "o parolă", cum: /\bparol[aă]\s?(?:e|este)?\s?[:=]\s?(?!["'`[<{(]|de completat)\S{4,}/gi },
   {
+    // „parola: vezi în cont” e o vorbă; o parolă are o cifră sau un semn în ea, ori e ultimul cuvânt.
+    ce: "o parolă",
+    cum: /\bparol[aă]\s?(?:e|este)?\s?[:=]\s?(?!["'`[<{(]|de completat)(?:(?=\S*[\d!@#$%^&*])\S{4,}|\p{L}{4,}(?=[.,;]?\s*$))|\bparol[aă]\b[^.:\n]{0,40}\s(?:e|este)\s+(?=\S*\d)(?=\S*\p{L})\S{6,}/gimu,
+  },
+  {
+    // „/home/deco/” poate fi pagina unui site; pe un calculator, după numele omului mai urmează ceva.
     ce: "o cale de pe calculatorul cuiva",
-    cum: /(?:^|[\s`(]|(?<!href=)["'])\/(?:home|Users|root)\/[\w.-]+|\b[A-Z]:\\Users\\[^\\\s]+/gm,
+    cum: /(?:^|[\s`(]|(?<!href=)["'])\/(?:home\/[\w.-]+\/[\w.-]|(?:Users|root)\/[\w.-])[\w./-]*|\b[A-Z]:\\Users\\[^\\\s]+/gm,
   },
   {
     // Fix sau mobil, cu puncte, linii, spații sau paranteze. Un număr care se termină în 000 000 e un exemplu.
     ce: "un număr de telefon",
-    cum: /(?<![\d.,])(?:(?:\+|\b00)\s?40[\s.\-/()]{0,3}[237]\d|0[237]\d)(?:[\s.\-/()]{0,2}\d){7}(?!\d|[.,]\d)/g,
+    cum: /(?<!\d|\d[.,])(?:(?:\+|\b00)\s?40[\s.\-–/]{0,2}(?:\(0\)|\(?0?)\s?[237]\d|\(?0[237]\d)(?:[\s.\-–/()]{0,2}\d){7}(?!\d|[.,]\d)/g,
     nu: (gasit, inainte) =>
-      /000000$/.test(cifre(gasit)) || /(?:isbn(?:-1[03])?|awb)[\s:.-]*$/i.test(inainte),
+      /000000$/.test(cifre(gasit)) ||
+      /(?:isbn(?:-1[03])?|awb|97[89])[\s:.-]*$/i.test(inainte) ||
+      // o revistă, după numărul ei: 0278-7393.25
+      /^\d{4}-\d{4}[.(]/.test(gasit),
   },
+  { ce: "un număr de telefon", cum: /\b(?:wa\.me\/|tel:)\+?\d{9,15}\b/gi },
   {
+    // „+100.000.000 de oameni” e un număr obișnuit.
     ce: "un număr de telefon",
-    cum: /(?<![\d\w])\+(?!40)[1-9]\d{0,2}[\s.-]?\(?\d{2,4}\)?(?:[\s.-]?\d{2,4}){2,3}(?!\d|[.,]\d)/g,
+    cum: /(?<![\d\w])\+(?!40|\d{1,3}(?:\.\d{3})+(?![\d.]))[1-9]\d{0,2}[\s.\-–]?\(?\d{2,4}\)?(?:[\s.\-–]?\d{2,4}){2,3}(?!\d|[.,]\d)/g,
   },
   { ce: "un cont bancar", cum: /\bRO\d{2}\s?[A-Z]{4}(?:\s?[A-Z0-9]{4}){4}\b/g },
   {
@@ -82,7 +93,11 @@ const INTERZISE = [
     cum: /(?<!https?:\/\/[^\s)"'<>]*)(?<![\d./])\d{4}(?:[ -]?\d{4}){3}(?![\d./])/g,
     nu: (gasit) => !eCard(gasit),
   },
-  { ce: "un CNP", cum: /(?<![\d.])[1-9]\d{12}(?![\d.])/g, nu: (gasit) => !eCnp(gasit) },
+  {
+    ce: "un CNP",
+    cum: /(?<![\d.])[1-9]\d{12}(?!\d|\.\d)/g,
+    nu: (gasit, inainte) => !eCnp(gasit) && !/\bcnp\b/i.test(inainte),
+  },
 ];
 
 // ---------- lista ta de nume ----------
@@ -105,14 +120,22 @@ const PRENUME = new Set(
   ),
 );
 
+// O copie deschisă cu „git worktree” nu are fișierele nepuse în Git; lista e în dosarul din care a fost făcută.
+const dosarulPrincipal = (base) =>
+  /^worktree (.+)$/m.exec(
+    git(base, ["worktree", "list", "--porcelain"], { poatePica: true }).out,
+  )?.[1] ?? base;
+
 // Lista stă în invatat/.privat. Un nume apropiat (.privat.txt, cum îl salvează Windows) e citit la fel. Într-o sesiune din
 // cloud, unde fiecare copie e nouă, poate veni din variabila NOUS_PRIVAT a mediului, cu numele despărțite prin punct și
 // virgulă. `are` = omul a răspuns la întrebare, chiar dacă răspunsul e „niciun nume” (un rând cu #).
 export function listaPrivata(base = root) {
-  const dir = path.join(base, "invatat");
-  const texte = (fs.existsSync(dir) ? fs.readdirSync(dir) : [])
-    .filter((name) => /^\.?privat(?!.*\.m?js$)/i.test(name))
-    .map((name) => inText(fs.readFileSync(path.join(dir, name))) ?? "");
+  const texte = [...new Set([base, dosarulPrincipal(base)])].flatMap((dosar) => {
+    const dir = path.join(dosar, "invatat");
+    return (fs.existsSync(dir) ? fs.readdirSync(dir) : [])
+      .filter((name) => /^\.?privat(?!.*\.m?js$)/i.test(name))
+      .map((name) => inText(fs.readFileSync(path.join(dir, name))) ?? "");
+  });
   if (process.env.NOUS_PRIVAT) texte.push(process.env.NOUS_PRIVAT);
   const toate = texte
     .flatMap((text) => text.split(/[\r\n]+/))

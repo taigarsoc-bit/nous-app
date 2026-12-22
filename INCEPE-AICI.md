@@ -11,7 +11,8 @@ care o primesc amândoi, se numește „main”.
 ## Ce îți trebuie, o singură dată
 
 1. **Un cont pe GitHub**, gratuit. Trimite-i numele tău de utilizator celui care ți-a dat linkul. Primești o invitație pe
-   email; accept-o, ca să poți și scrie, nu doar citi.
+   email; accept-o, ca să poți și scrie, nu doar citi. Nu apăsa „Fork” pe pagina repo-ului: ți-ar face un dosar separat, pe
+   care celălalt nu-l vede.
 2. **Un agent AI care poate lucra cu un repo de pe GitHub**: Claude Code, Codex, Cursor sau altul de felul ăsta. Un chat
    simplu poate citi, dar nu poate urca.
 3. **Agentul conectat la contul tău de GitHub.** Fără asta învață, dar nu poate urca nimic. În aplicația lui, caută GitHub la
@@ -80,6 +81,7 @@ Dacă primești un email de la GitHub care spune că verificarea a picat, scrie-
 
 - **„Agentul tău nu e conectat la contul tău de GitHub”**: pasul 3 de mai sus.
 - **„GitHub nu te lasă să scrii în repo”**: n-ai acceptat încă invitația sau agentul e conectat cu alt cont.
+- **„Copia asta e legată de alt repo”**: s-a făcut un „Fork”. Agentul o leagă de repo-ul comun cu comanda din mesaj.
 - **„Încă nu urc nimic: nu știu ce nume nu au voie în repo”**: spune-i agentului numele tău, al firmei și al clienților de
   care vorbiți, sau „niciunul”.
 - **Orice altceva**: spune-i agentului „Nu pierde nimic și spune-mi pe înțelesul meu ce s-a întâmplat”. Ce ai lucrat e salvat

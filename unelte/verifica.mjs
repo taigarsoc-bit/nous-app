@@ -61,10 +61,11 @@ const DOCUMENT =
 const POZA = /\.(png|jpe?g|webp|gif|avif|heic|psd|mp[34]|mov|webm|wav|m4a)$/i;
 const NECITIT = /\.(ico|woff2?|ttf|lock)$|package-lock\.json$/i;
 
+// Fișierele noi. Un nume care se termină în „/” e un alt repo pus în ăsta: nu se poate citi și nu se urcă.
 const necunoscute = (dir) =>
   git(dir, ["ls-files", "--others", "--exclude-standard", "-z", ...FARA_PROGRAME])
     .out.split("\0")
-    .filter(Boolean);
+    .filter((name) => name && !name.endsWith("/"));
 const marime = (dir, name) =>
   fs.statSync(path.join(dir, name), { throwIfNoEntry: false })?.size ?? 0;
 
@@ -93,11 +94,8 @@ const preaMari = (dir, fataDe) =>
         `${name} are ${Math.round(marime(dir, name) / 1e6)} MB: micșoreaz-o sau pune un link`,
     );
 
-// Date private în rândurile adăugate, în numele fișierelor și în fișierele noi, inclusiv cele scrise pe Windows. Ce nu se
-// poate citi de aici se spune, nu se dă drept bun.
-export function dateAscunse(dir, fataDe, private_) {
-  const gasite = [];
-  const necitite = [];
+// Ce s-a scris nou în fiecare fișier: rândurile adăugate, iar la cele noi, tot. `text` e null dacă nu se poate citi de aici.
+function scriseNou(dir, fataDe) {
   const randuri = new Map(
     fataDe
       ? adaugate(
@@ -114,28 +112,52 @@ export function dateAscunse(dir, fataDe, private_) {
       : [],
   );
   const noi = new Set(schimbate(dir, fataDe, "A"));
-  for (const name of schimbate(dir, fataDe)) {
+  return schimbate(dir, fataDe).map((name) => {
+    const file = path.join(dir, name);
+    const greu = NECITIT.test(name) || DOCUMENT.test(name) || POZA.test(name);
+    return {
+      name,
+      nou: noi.has(name),
+      // Un fișier pe care Git îl crede binar (UTF-16, de pe Windows) se citește întreg.
+      text: greu
+        ? null
+        : (randuri.get(name)?.join("\n") ??
+          (marime(dir, name) < MARE && fs.existsSync(file) ? inText(fs.readFileSync(file)) : "")),
+    };
+  });
+}
+
+// O unire salvată la jumătate lasă în text ambele variante, cu semnele lui Git între ele.
+export const semneDeConflict = (dir, fataDe) =>
+  scriseNou(dir, fataDe)
+    .filter(({ text }) => text && /^(?:<{7}|>{7}) /m.test(text))
+    .map(
+      ({ name }) =>
+        `${name}: au rămas semnele unui conflict (<<<<<<< și >>>>>>>). Alege varianta bună și șterge semnele`,
+    );
+
+// Date private în rândurile adăugate, în numele fișierelor și în fișierele noi, inclusiv cele scrise pe Windows. Ce nu se
+// poate citi de aici se spune, nu se dă drept bun.
+export function dateAscunse(dir, fataDe, private_) {
+  const gasite = [];
+  const necitite = [];
+  for (const { name, nou, text } of scriseNou(dir, fataDe)) {
     if (NECITIT.test(name)) continue;
-    for (const ce of cautaPrivat(noi.has(name) ? name : "", private_))
+    for (const ce of cautaPrivat(nou ? name : "", private_))
       gasite.push(`numele fișierului ${name} are ${ce}`);
     if (DOCUMENT.test(name)) {
-      if (noi.has(name))
+      if (nou)
         gasite.push(
           `${name}: nu pot citi ce scrie într-un astfel de fișier, deci nu-l urc. Mută-l în lucru/ și scrie ideile într-un text`,
         );
       continue;
     }
     if (POZA.test(name)) {
-      if (noi.has(name) && /^(reclame|invatat)\//.test(name))
+      if (nou && /^(reclame|invatat)\//.test(name))
         gasite.push(`${name}: pozele și filmele de lucru stau în lucru/, nu pe GitHub`);
-      else if (noi.has(name)) necitite.push(name);
+      else if (nou) necitite.push(name);
       continue;
     }
-    const file = path.join(dir, name);
-    // Rândurile adăugate ajung; un fișier pe care Git îl crede binar (UTF-16, de pe Windows) se citește întreg.
-    const text =
-      randuri.get(name)?.join("\n") ??
-      (marime(dir, name) < MARE && fs.existsSync(file) ? inText(fs.readFileSync(file)) : "");
     if (text === null) necitite.push(name);
     else for (const ce of ascunsIn(name, text, private_)) gasite.push(`${name} are ${ce}`);
   }
@@ -206,6 +228,7 @@ export async function verificaTot({ scurt = false, fataDe = null } = {}) {
     ["Legile din Nous", verificaLegile(legi, date.decizii, inainte)],
     ["Nimic privat", gasite, faraLista ? FARA_LISTA : ""],
     ["Nimic prea mare", preaMari(root, base)],
+    ["Nicio unire la jumătate", semneDeConflict(root, base)],
   ];
   if (!scurt)
     parti.push(
