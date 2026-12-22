@@ -24,16 +24,15 @@ const R_GROUP = 25;
 const R_PICS = 4;
 const isPhoto = (doc) => doc.kind === "poza-produs";
 /* Câte cereri face o analiză. Nota din formular ia cifra de aici, iar un test o compară cu cererile făcute de-adevăratelea.
-   Poza unui produs nu are text de rescris și de verificat, nici cumpărători simulați. */
-/* la Google mai poate fi una, dacă după numărătoare lipsesc titluri */
+   Întâi citirea, legile, promisiunile și sfaturile. Varianta nouă cere patru: cele trei, alegerea pe nevăzute, varianta
+   finală și a doua citire. La Google sunt setul, rândurile care lipsesc după numărătoare și a doua citire: acolo Google alege
+   singur ce arată, deci nu alege nimeni orb. Poza unui produs nu are text de rescris, nici cumpărători simulați. */
 const adCalls = (kind) =>
   1 +
   PSY_PARTS +
   1 +
   1 +
-  1 +
-  (kind === "poza-produs" ? 0 : 1 + PERS.length / R_GROUP) +
-  (isSearch(kind) ? 1 : 0);
+  (kind === "poza-produs" ? 1 : (isSearch(kind) ? 3 : 4) + PERS.length / R_GROUP);
 
 /* ---------- materialul, cum îl citesc regulile ---------- */
 const adText = (doc) => String(doc.raw || doc.analysis?.look?.read || "");
@@ -622,61 +621,145 @@ const adList = (v, k, size = 220) =>
     .slice(0, k)
     .map((x) => cut(x, size));
 const adWholePiece = (x) => [x.head, x.body, x.act].filter(Boolean).join("\n");
-/* o variantă: textul, ce a adus în plus (atunci e respinsă) și cum stă la regulile numărate */
+/* Vorbe puse între ghilimele fără să fie părerea cuiva: ce trimite omul („scrie-mi „două borcane pentru sâmbătă””), ce scrie
+   pe un buton, iar într-un scenariu, ce scrie pe ecran și ce se spune. Rămân în text, dar la verificare intră fără ghilimele:
+   se caută în ele doar cifre, nume și promisiuni. */
+const R_TOLD =
+  /((?:[Mm]esajul|[Cc]uvântul|[Bb]utonul|(?:scrie|trimite|răspunde|spune|zi)(?:ți)?-(?:mi|ne)|(?:^|[.!?:\n\]] *)(?:Scrie|Trimite|Răspunde|Spune|Zi|Sună|Cere)(?:ți)?(?:-(?:mi|ne))?)[^„"«”\n.!?]{0,30})[„"«]([^”"»]*)[”"»]/gu;
+const adUnquoted = (doc, x) => {
+  const video = doc.kind === "reclama-video",
+    bare = (t) => t.replace(/[„"«”»]/g, " "),
+    body = video ? x.body.replace(/\[[^\]]*\]/g, bare) : x.body;
+  return adWholePiece({ ...x, body, act: video ? bare(x.act) : x.act }).replace(R_TOLD, "$1$2");
+};
+/* o variantă: textul, ideea ei, loviturile pe care se sprijină, ce a adus în plus (atunci e respinsă) și cum stă la regulile
+   numărate. La o pagină, primul ecran și ce vine sub el sunt despărțite de un rând gol. */
 function readPiece(x, ctx, onImage) {
   if (!isObj(x) || !txtOf(x.text)) return null;
-  const law = String(x.lege || "")
-      .replace(/^\[?lege:/, "")
-      .replace(/\]$/, "")
-      .trim(),
-    piece = {
-      head: cut(txtOf(x.titlu) || "", 160),
-      body: String(x.text)
+  const tidy = (t, gap) =>
+      String(t)
         .replace(/\r\n?|\\n/g, "\n")
         .replace(/[ \t]+/g, " ")
-        .replace(/\n{3,}/g, "\n\n")
-        .trim()
+        .replace(/\n{2,}/g, gap)
+        .trim(),
+    page = R_PAGES.includes(ctx.kind),
+    head = cut(txtOf(x.titlu) || "", 160),
+    body = adOnce(head, tidy(x.text, page ? "\n" : "\n\n")),
+    piece = {
+      head,
+      body: [body, page && txtOf(x.jos) && tidy(x.jos, "\n")]
+        .filter(Boolean)
+        .join("\n\n")
         .slice(0, 6000),
-      act: cut(txtOf(x.cerere) || "", 160),
-      ...(txtOf(x.unghi) ? { angle: cut(x.unghi, 80) } : {}),
-      ...(txtOf(x.de_ce) ? { why: cut(x.de_ce, 240) } : {}),
-      ...(adLaws(ctx.A).some((o) => o.e.id === law) ? { law } : {}),
+      act: cut(txtOf(x.cerere) || "", 240),
       ...(onImage ? { onImage } : {}),
     };
-  const no = adBrought(newInAd(adSource(ctx.doc), adWholePiece(piece)));
+  piece.idea = cut(txtOf(x.ideea) || head || body, 160);
+  piece.hits = hitsOf(x.lovituri);
+  const no = adBrought(newInAd(adSource(ctx.doc), adUnquoted(ctx.doc, piece)));
   if (no.length) piece.no = no;
   else piece.score = adScore(ctx.doc, piece);
   return piece;
 }
+/* Cele trei variante. Cele curate stau în față: până alege omul, prima dintre ele e cea principală. `due` spune ce mai e de
+   făcut (alegerea sau varianta finală), ca reluarea să ceară doar atât. */
 function readRewrite(v, ctx) {
-  const I = isObj(v.imagine) ? v.imagine : null,
-    raw = I && txtOf(I.text_pe_imagine) ? cut(I.text_pe_imagine, 120) : null,
-    onImage = adClean(ctx.doc, raw);
-  const main = readPiece(v, ctx, onImage),
-    alts = (Array.isArray(v.variante) ? v.variante : [])
-      .slice(0, 2)
+  const list = (Array.isArray(v.variante) ? v.variante : [])
+      .slice(0, 3)
       .map((x) => readPiece(x, ctx, null))
-      .filter(Boolean);
-  if (!main && !alts.length) return null;
+      .filter(Boolean),
+    [main, ...alts] = [...list.filter((x) => !x.no), ...list.filter((x) => x.no)];
+  if (!main) return null;
   return {
     main,
     alts,
+    ...(txtOf(v.om) ? { om: cut(v.om, 300) } : {}),
+    /* rândul cel mai tare e al autorului doar dacă chiar scrie la el */
+    ...(txtOf(v.tare) && adFound(v.tare, [ctx.doc.head, adSource(ctx.doc).text].join("\n"))
+      ? { strong: cut(gBare(v.tare), 300) }
+      : {}),
     gone: adList(v.scos, 5),
     before: adScore(ctx.doc),
-    ...(I
-      ? {
-          image: {
-            keep: adList(I.pastreaza, 3),
-            change: adList(I.schimba, 4),
-            text: onImage,
-            ...(raw && !onImage
-              ? { no: adBrought(newInAd(adSource(ctx.doc), raw)).join("; ") }
-              : {}),
-          },
-        }
-      : {}),
+    due: "omul",
     at: new Date().toISOString(),
   };
+}
+/* Omul mai pune și litera lângă vorbe: „din D”, „(A)”. După alegere nu mai spune nimic nimănui. „A venit” și „A fost” rămân. */
+const adNoLit = (t) =>
+  String(t ?? "")
+    .replace(/\s*\((?:varianta )?[A-F]\)/g, "")
+    .replace(
+      /,?\s*(?<!\p{L})(?:[Dd]in|[Ll]a|[Dd]e la|[Îî]n) (?:varianta )?[A-F](?![\p{L}\d])/gu,
+      "",
+    )
+    .replace(/(?<!\p{L})([Vv]arianta) [A-F](?![\p{L}\d])/gu, "$1")
+    .replace(/^[\s:,]+/, "")
+    .trim();
+/* alegerea, în forma în care se salvează; at 0 e varianta autorului, iar celelalte se numesc după ideea lor */
+function savedPick(o, good, n) {
+  const from = (at) => (at ? good[at - 1].idea : "a ta"),
+    row = (x) => ({ from: from(x.at), t: adNoLit(x.t) });
+  return {
+    win: o.win ? "nou" : "autor",
+    how: o.how,
+    stop: adNoLit(o.stop),
+    ...(o.want
+      ? { want: adNoLit(o.want.t), ...(o.want.at === o.win ? {} : { wantFrom: from(o.want.at) }) }
+      : {}),
+    /* rândul furat e copiat din variantă, deci rămâne literă cu literă */
+    steal: o.steal.map((x) => ({ from: from(x.at), t: x.t })),
+    soft: adNoLit(o.soft),
+    say: adNoLit(o.say),
+    doubt: o.doubt.map(row),
+    n,
+  };
+}
+/* cât din vorbele autorului au rămas într-o variantă, de la 0 la 1 */
+function adStayed(own, piece) {
+  const now = flatR(adWholePiece(piece)),
+    size = (list) => list.reduce((n, t) => n + words(t).length, 0),
+    said = adSents(adWholePiece(own));
+  return size(said.filter((t) => now.includes(flatR(t)))) / (size(said) || 1);
+}
+/* A câștigat varianta autorului: dacă modelul a rescris-o, iar nimic nu cerea asta, se întoarce exact cum era. */
+function adAsWas(ctx, main) {
+  const own = adOwn(ctx);
+  if (adMust(ctx).length || adStayed(own, main) >= 0.6) return null;
+  const piece = { ...own, idea: main.idea, hits: main.hits };
+  return { ...piece, score: adScore(ctx.doc, piece) };
+}
+/* ce se schimbă la imagine și ce scrie pe ea; un text care aduce ceva nou nu se arată */
+function readImage(I, ctx) {
+  const raw = txtOf(I.text_pe_imagine) ? cut(I.text_pe_imagine, 120) : null,
+    text = adClean(ctx.doc, raw);
+  return {
+    keep: adList(I.pastreaza, 3),
+    change: adList(I.schimba, 4),
+    text,
+    ...(raw && !text ? { no: adBrought(newInAd(adSource(ctx.doc), raw)).join("; ") } : {}),
+  };
+}
+/* Varianta finală, pusă în locul celei din care a pornit. Întoarce "" sau de ce a rămas cea aleasă. */
+function readFinal(v, ctx, R) {
+  const image = isObj(v.imagine) ? readImage(v.imagine, ctx) : null,
+    main = readPiece(v, ctx, image?.text);
+  if (!main) return "n-a venit niciun text";
+  if (main.no) return `aducea ${main.no.join("; ")}`;
+  if (!main.hits.length) main.hits = R.main.hits || [];
+  const own = R.omul?.win === "autor",
+    same = own && adAsWas(ctx, main),
+    cap = readCap(v.cap);
+  Object.assign(R, {
+    /* dacă a câștigat a autorului, cele noi rămân toate dedesubt */
+    alts: own ? [R.main, ...R.alts] : R.alts,
+    main: same || main,
+    /* la o variantă rămasă cum era, ce se întâmplă în cap e ce se întâmpla și înainte */
+    cap: same ? cap.filter((x) => x.old).map(({ old, ...x }) => ({ ...x, now: old })) : cap,
+    miss: adList(v.lipsesc, 3, 120),
+    changed: same ? [] : adList(v.schimbat, 4, 240),
+    ...(image ? { image } : {}),
+  });
+  return "";
 }
 const adPieces = (R) => [R?.main, ...(R?.alts || [])].filter((x) => isObj(x) && !x.no);
 /* A doua citire. Cifrele, clienții și laudele noi le prinde pagina; un material sau un efect inventat îl prinde doar
@@ -725,6 +808,9 @@ async function stepPhoto(ctx) {
       photo: true,
       image: { keep: adList(r.v.pastreaza, 3), change, text: null },
       shots,
+      ...(txtOf(r.v.om) ? { om: cut(r.v.om, 300) } : {}),
+      hits: hitsOf(r.v.lovituri),
+      cap: readCap(r.v.cap),
       at: new Date().toISOString(),
     };
     ctx.st(
@@ -752,21 +838,52 @@ async function stepMore(ctx, R) {
     rlMark(ctx, err);
   }
 }
-/* only = "check": variantele sunt bune, a lipsit doar a doua citire */
+/* Omul care alege orb: primește varianta autorului și pe cele curate, amestecate. Cea aleasă devine cea principală; dacă a
+   câștigat a autorului, varianta finală pornește de la ea. */
+async function stepPick(ctx, R) {
+  const { doc } = ctx,
+    good = adPieces(R),
+    list = [adOwn(ctx), ...good].map((x, at) => ({ x, at })).filter((o) => o.x);
+  /* o singură variantă n-are cu ce se bate: varianta finală pornește de la ea */
+  if (list.length < 2) return void (R.due = "final");
+  ctx.st("rewrite", "run", "un om închipuit de AI alege, fără să știe care e a ta…");
+  const L = amesteca(list).map(({ lit, x }) => ({ lit, at: x.at, t: adShown(doc, x.x) })),
+    r = await askAd(ctx, "rewrite", pickPromptR(ctx, R, L), "omul închipuit alege…"),
+    o = readOmul(r.v, L);
+  if (!o) throw { code: "invalid_json" };
+  R.omul = savedPick(o, good, L.length);
+  if (o.win) {
+    const won = good[o.win - 1];
+    R.alts = [R.main, ...R.alts].filter((x) => x !== won);
+    R.main = won;
+  }
+  R.due = "final";
+}
+async function stepFinal(ctx, R) {
+  ctx.st("rewrite", "run", "Claude face varianta finală din cea aleasă…");
+  const r = await callImg(ctx, (imgs) =>
+      askAd(ctx, "rewrite", finalPromptR(ctx, R), "Claude scrie varianta finală…", imgs),
+    ),
+    no = readFinal(r.v, ctx, R);
+  if (no) throw { message: no };
+  if (r.cut) throw { message: "răspunsul s-a oprit la mijloc" };
+  delete R.due;
+}
+/* Varianta nouă, pe rând: cele trei, alegerea, varianta finală, a doua citire. only spune de unde se reia: „omul”, „final” sau
+   „check” (a lipsit doar a doua citire). Ce a venit bine rămâne, oricare ar fi pasul care pică. */
 async function stepRewriteR(ctx, only) {
   const { A } = ctx;
   if (adHold(ctx, "rewrite")) return;
   if (isPhoto(ctx.doc)) return stepPhoto(ctx);
-  const search = isSearch(ctx.kind);
+  const search = isSearch(ctx.kind),
+    keep = () => (ctx.keep ? ctx.keep() : null);
   let stopped = false;
-  if (only !== "check" || !isObj(A.rewrite))
+  if (!only || !isObj(A.rewrite))
     try {
       ctx.st(
         "rewrite",
         "run",
-        search
-          ? "Claude scrie titlurile și descrierile noi…"
-          : "Claude scrie varianta nouă și încă două…",
+        search ? "Claude scrie titlurile și descrierile noi…" : "Claude scrie trei variante…",
       );
       const r = await callImg(ctx, (imgs) =>
         askAd(
@@ -779,7 +896,8 @@ async function stepRewriteR(ctx, only) {
       );
       const R = (search ? readSet : readRewrite)(r.v, ctx);
       if (!R) throw { message: search ? "n-a venit niciun titlu bun" : "n-a venit niciun text" };
-      stopped = r.cut;
+      /* dacă au venit toate trei, a lipsit doar lista cu ce s-a scos */
+      stopped = r.cut && (search || R.alts.length < 2);
       A.rewrite = R;
       updR(ctx, "rewrite", "image");
       if (search && !stopped) await stepMore(ctx, R);
@@ -789,8 +907,29 @@ async function stepRewriteR(ctx, only) {
       updR(ctx, "rewrite", "image");
       return;
     }
-  const R = A.rewrite,
-    unread = await adSecondLook(ctx, R);
+  const R = A.rewrite;
+  let late = "";
+  /* fără alegere, prima variantă curată rămâne cea principală; fără varianta finală, cea aleasă */
+  if (R.due && adPieces(R).length) {
+    await keep();
+    for (const [due, step, what] of [
+      ["omul", stepPick, "alegerea"],
+      ["final", stepFinal, "varianta finală"],
+    ]) {
+      if (R.due !== due) continue;
+      try {
+        if (ctx.rl) throw { code: ctx.rl };
+        await step(ctx, R);
+      } catch (err) {
+        rlMark(ctx, err);
+        late = `${what} n-a mers: ${errMsg(err)}`;
+      }
+      updR(ctx, "rewrite", "image");
+      if (late) break;
+      await keep();
+    }
+  }
+  const unread = await adSecondLook(ctx, R);
   if (unread) R.unread = unread;
   else delete R.unread;
   if (R.set) {
@@ -805,24 +944,28 @@ async function stepRewriteR(ctx, only) {
     updR(ctx, "rewrite");
     return;
   }
-  const all = [R.main, ...R.alts].filter(Boolean),
+  const all = [R.main, ...R.alts],
     out = all.filter((x) => x.no).length,
-    doubt = all.filter((x) => x.plus?.length).length;
-  const why = [
-    stopped ? "răspunsul s-a oprit la mijloc" : "",
-    !R.main || R.main.no
-      ? `varianta principală ${R.main ? `a fost respinsă: aducea ${R.main.no.join("; ")}` : "n-a venit"}`
-      : "",
-    !stopped && R.alts.length < 2 ? "au venit mai puține variante" : "",
-    unread ? `a doua citire n-a mers (${unread})` : "",
-  ].filter(Boolean);
+    doubt = all.filter((x) => x.plus?.length).length,
+    why = [
+      stopped ? "răspunsul s-a oprit la mijloc" : "",
+      R.main.no ? `nicio variantă n-a trecut: prima aducea ${R.main.no.join("; ")}` : "",
+      !stopped && all.length < 3 ? "au venit mai puține variante" : "",
+      late,
+      unread ? `a doua citire n-a mers (${unread})` : "",
+    ].filter(Boolean);
   ctx.st(
     "rewrite",
     why.length ? "err" : "ok",
-    `${all.length === 1 ? "o variantă" : `${all.length} variante`}${out ? `, ${out === 1 ? "una respinsă" : `${out} respinse`}` : ""}${doubt ? `, ${doubt === 1 ? "una cu lucruri" : `${doubt} cu lucruri`} de verificat de tine` : ""}${why.length ? `; ${why.join("; ")}; o poți cere din nou` : ""}`,
+    `${all.length === 1 ? "o variantă" : `${all.length} variante`}${out ? `, ${out === 1 ? "una respinsă" : `${out} respinse`}` : ""}${doubt ? `, ${doubt === 1 ? "una cu lucruri" : `${doubt} cu lucruri`} de verificat de tine` : ""}${why.length ? `; ${why.join("; ")}; poți cere din nou doar ce lipsește` : ""}`,
   );
   updR(ctx, "rewrite", "image");
 }
+/* de unde se reia varianta nouă; null = de la început */
+const rewriteFrom = (R) =>
+  isObj(R) && !R.photo && adPieces(R).length && (R.set || 1 + (R.alts?.length || 0) > 2)
+    ? R.due || (R.unread ? "check" : null)
+    : null;
 
 /* ---------- 6. cei 100 de oameni simulați ---------- */
 const adYes = (v) => v === true || /^(true|da)$/i.test(String(v ?? "").trim());
@@ -950,11 +1093,9 @@ async function resumeAd(ctx) {
   const adv = has("advice") || ["look", "psych", "claims"].some(back);
   if (adv) await stepAdviceR(ctx);
   await keep();
-  /* dacă variantele au venit bine și a lipsit doar a doua citire, se cere numai ea */
-  const R = A.rewrite,
-    whole = R?.unread && R.main && !R.main.no && (R.set || R.alts?.length === 2);
+  /* dacă variantele au venit bine, se cere doar ce a lipsit după ele */
   if (adv && A.state.advice?.s === "ok") await stepRewriteR(ctx);
-  else if (has("rewrite")) await stepRewriteR(ctx, whole ? "check" : null);
+  else if (has("rewrite")) await stepRewriteR(ctx, rewriteFrom(A.rewrite));
   await keep();
   if (has("panel")) await stepPanelR(ctx, A.panel?.missing?.length ? A.panel.missing : null);
 }

@@ -344,45 +344,78 @@ Dacă nu e nimic de reparat, {"advice":[]}. Nu inventa sfaturi ca să ajungi la 
 }
 
 /* ---------- 5. varianta nouă ---------- */
-/* ce formă are, la fiecare fel de material */
-const R_ACT = "o singură cerere: ce face omul acum și unde";
+/* Trei variante care pornesc din locuri diferite ale minții, un om care alege orb între ele și a autorului, apoi varianta
+   finală, făcută din cea aleasă. Regulile scrisului care lovește și arsenalul sunt în comun/arsenal.js, aceleași la orice
+   fel de material. */
+/* ce formă are, la fiecare fel de material: titlul, textul, cererea */
+const R_ACT =
+  "un singur pas, cel mai ușor, cel mult 12 cuvinte: ce face omul acum ca să ajungă la autor (vine, sună, scrie, comandă) și unde. Îl ceri firesc, cum ai ruga un vecin, nu ca pe o parolă";
+const R_PAID = "prețul și livrarea, dacă le ai, vin după ce a văzut de ce l-ar vrea";
 const R_NEW = {
   "reclama-imagine": [
-    "titlul mare, cel mult 8 cuvinte: ce e produsul sau ce rezolvă",
-    "textul de lângă imagine, 2–5 propoziții scurte, cel mult 60 de cuvinte: întâi folosul, apoi un fapt, apoi prețul cu livrarea, dacă le ai",
+    "titlul mare, cel mult 10 cuvinte. E primul lucru pe care îl citește, deci aici lovești",
+    `textul de lângă imagine, 2–6 rânduri scurte, cel mult 60 de cuvinte; din titlu sau din primul rând se pricepe ce e de vânzare; ${R_PAID}`,
     R_ACT,
   ],
   "reclama-text": [
-    "titlul, cel mult 8 cuvinte: ce e produsul sau ce rezolvă",
-    "textul, cel mult 80 de cuvinte, în propoziții scurte: folosul, faptele, prețul cu livrarea, dacă le ai",
+    "titlul, cel mult 10 cuvinte. E primul lucru pe care îl citește, deci aici lovești",
+    `textul, cel mult 70 de cuvinte, în rânduri scurte; din titlu sau din primul rând se pricepe ce e de vânzare; ${R_PAID}`,
     R_ACT,
   ],
   "reclama-video": [
     "ce scrie pe ecran în primele 3 secunde, cel mult 7 cuvinte",
-    "scenariul, câte un rând pentru fiecare cadru, de forma „[se vede: …] ce se spune”; produsul și folosul în prima jumătate; cel mult 75 de cuvinte rostite sau cât are scenariul de acum, dacă e mai lung",
-    "ce se spune și ce scrie pe ecran la final: o singură cerere",
+    "scenariul, câte un rând pentru fiecare cadru, de forma „[se vede: …] ce se spune”. Prima vorbă spusă e lovitura, proba se vede în cadru, iar produsul apare în prima jumătate; cel mult 75 de cuvinte rostite sau cât are scenariul de acum, dacă e mai lung",
+    "ce se spune și ce scrie pe ecran la final: un singur pas, cel mai ușor",
   ],
   postare: [
-    "primul rând, cel care se vede înainte de „mai mult”, cel mult 10 cuvinte",
-    "restul postării, cel mult 90 de cuvinte, în rânduri scurte",
+    "primul rând, cel care se vede înainte de „mai mult”, cel mult 12 cuvinte. Aici lovești",
+    `restul postării, cel mult 80 de cuvinte, în rânduri scurte; din primele două rânduri se pricepe ce e de vânzare; ${R_PAID}`,
     R_ACT,
   ],
   "pagina-produs": [
-    "numele produsului, spus încât să se înțeleagă ce e, cel mult 10 cuvinte",
-    "descrierea nouă, 60–200 de cuvinte: o propoziție despre pentru cine e și ce câștigă, apoi faptele, câte unul pe rând (mărimi, material, la ce folosește, ce vine în pachet, cum se curăță, garanția), apoi livrarea și returul",
+    "titlul primului ecran, cel mult 10 cuvinte: ce e produsul și ce schimbă pentru om",
+    "PRIMUL ECRAN de pe telefon, 3–5 rânduri scurte, cel mult 45 de cuvinte, cu tot ce îl hotărăște, în ordinea asta: de ce l-ar vrea, faptul care îl dovedește, prețul cu livrarea, ce face dacă nu-i place (returul, garanția), dacă le ai",
     "ce scrie pe butonul principal, cel mult 4 cuvinte",
   ],
   "pagina-acasa": [
-    "titlul primului ecran: ce vinzi și pentru cine, cel mult 10 cuvinte",
-    "ce vine sub titlu, cel mult 120 de cuvinte: o propoziție care lămurește, apoi 3–5 rânduri scurte cu ce găsește omul și cum alege",
+    "titlul primului ecran, cel mult 10 cuvinte: ce găsește omul aici și de ce ar rămâne",
+    "PRIMUL ECRAN de pe telefon, 2–4 rânduri scurte, cel mult 45 de cuvinte: ce ar vrea el de aici, faptul care îl dovedește, de la cât pornesc prețurile și cât e livrarea, dacă le ai",
     "ce scrie pe butonul principal, cel mult 4 cuvinte",
   ],
   altceva: [
-    "titlul, subiectul sau primul rând, cel mult 10 cuvinte; null dacă felul ăsta de material nu are așa ceva",
+    "titlul, la un afiș sau un anunț, ori subiectul, la un e-mail, cel mult 10 cuvinte; null la un mesaj, un discurs sau orice nu are titlu: acolo primul rând stă în text",
     "tot textul, în forma potrivită pentru ce este (mesaj, ofertă, meniu, afiș, discurs, scenariu de telefon, anunț, nume) și pentru cum ajunge la om: citit pe telefon, auzit, văzut pe perete. Nu mai lung decât cel de acum, în afară de cazul în care lipsea ceva de care omul are nevoie. Dacă acum e doar o listă de fapte, scrii din ele materialul întreg. Dacă autorul cere un nume, aici scrii numele",
-    "ce are omul de făcut, unde și până când, într-o singură propoziție, după CE VREA AUTORUL; null dacă materialul nu cere nimic",
+    "ce are omul de făcut, unde și până când, într-o singură propoziție, după CE VREA AUTORUL, cu pasul cel mai ușor; null dacă materialul nu cere nimic sau dacă e deja în text",
   ],
 };
+/* La o pagină, omul hotărăște după primul ecran: pe el se bat variantele. Restul se scrie o singură dată, la varianta finală. */
+const R_BELOW = {
+  "pagina-produs":
+    "restul descrierii, sub primul ecran, 60–140 de cuvinte: o propoziție despre cum e să-l folosești, apoi faptele, câte unul pe rând (mărimi, material, ce vine în pachet, cum se curăță), apoi livrarea și returul",
+  "pagina-acasa":
+    "ce vine sub primul ecran, 40–110 cuvinte: 3–5 rânduri scurte cu ce găsește omul și cum alege",
+};
+/* unde lovește: din arsenal se iau doar loviturile pentru locul ăsta; poza intră când se scrie și despre ea */
+const rPlace = (kind, pics) => [
+  ...(kind === "poza-produs"
+    ? []
+    : kind === "reclama-video"
+      ? ["clip"]
+      : R_PAGES.includes(kind)
+        ? ["pagina", "text"]
+        : isAny(kind)
+          ? ["text", "discutie"]
+          : ["text"]),
+  ...(pics ? ["poza"] : []),
+];
+/* La scris, un fapt care lipsește nu lasă o gaură în text: fraza merge și fără el, iar faptul se cere separat. */
+const R_HOLE =
+  "Unde e nevoie de un fapt pe care nu-l ai, scrii [de completat: ce anume], iar autorul îl pune el.";
+const rRedW = (kind) =>
+  rRed(kind).replace(
+    R_HOLE,
+    "Unde îți lipsește un fapt, scrii fraza ca să meargă fără el: niciun loc gol și niciun „[de completat]”. Faptele scrise de autor sunt ale lui: le folosești cum le-a spus, nu le înmoi.",
+  );
 /* legile pe care se poate sprijini o variantă: doar cele care țin sau au efect mic, nu cele contestate ori moarte */
 const adLaws = (A) =>
   (isObj(A.psych) && Array.isArray(A.psych.items) ? A.psych.items : [])
@@ -399,84 +432,291 @@ const adLawLines = (A) => {
     ? `LEGI DIN PSIHOLOGIE PE CARE TE POȚI SPRIJINI, folosite cinstit:\n${L.map((o) => `- [lege:${o.e.id}] ${o.e.title} (${stOf(o.e)[0]}): ${cut(o.x.cum, 140)}`).join("\n")}\n`
     : "";
 };
-/* ce s-a găsit până acum, pe scurt, pentru cine scrie varianta nouă */
+/* Ce s-a găsit până acum, pentru cine scrie varianta nouă. Ce păcălește se repară negreșit (adMust); restul sunt sfaturi și
+   intră doar dacă o fac mai tare. Prețul, materialul sau termenul scrise de autor nu se scot fiindcă n-au dovada lângă ele:
+   dovada i se cere lui, la „Ce promiți”. */
+const R_RISKY = /^(?:rezultat|sanatate|comparatie|parerea altora|mediu)/;
+/* ce ține de toată pagina (firma, returul din subsol) nu se repară în bucata scrisă aici */
+const adHere = (doc, id) => !(R_PAGES.includes(doc.kind) && R_WHOLE.includes(id));
+const adMust = ({ doc, A }) => [
+  ...adFailed(A)
+    .filter((r) => r.stop && adHere(doc, r.id))
+    .map((r) => adFail(r, doc.kind)),
+  ...adUnproven(doc)
+    .filter((c) => c.risc === "mare" && R_RISKY.test(foldA(c.fel)))
+    .slice(0, 6)
+    .map((c) => `spus ca sigur, fără dovadă: „${c.ce}”${c.say ? `. Cinstit: ${c.say}` : ""}`),
+];
 function adTodo(ctx) {
-  const A = ctx.A,
-    bad = adFailed(A),
-    order = (r) => (r.stop ? 0 : 1);
-  const lines = bad
-    .sort((a, b) => order(a) - order(b))
-    .map((r) => `- ${adFail(r, ctx.kind)}`)
-    .concat(
-      adUnproven(ctx.doc)
-        .slice(0, 8)
-        .map((c) => `- fără dovadă: „${c.ce}”${c.say ? `; mai cinstit: ${c.say}` : "; scoate-o"}`),
-    )
-    .concat(
-      (A.advice || [])
-        .filter(isObj)
-        .map((a) => `- sfat: ${a.what}${a.rewrite ? ` (de pildă: ${a.rewrite})` : ""}`),
-    );
-  return lines.join("\n") || "- nimic anume; caută doar ce sună vag sau lung";
+  const { doc, A } = ctx,
+    hole = (t) => String(t ?? "").search(R_GAP) >= 0,
+    bad = adFailed(A).filter((r) => adHere(doc, r.id)),
+    list = (L, none) => L.map((x) => `- ${x}`).join("\n") || `- ${none}`;
+  const may = [
+    ...bad.filter((r) => !r.stop).map((r) => adFail(r, doc.kind)),
+    ...(A.advice || [])
+      /* un sfat care cere un fapt de la autor ar lăsa o gaură în text, iar cel despre o dovadă nu se scrie în el */
+      .filter((a) => isObj(a) && !/^p\d+$/.test(a.on || "") && adHere(doc, a.on) && !hole(a.what))
+      .filter((a) => !bad.some((r) => r.id === a.on))
+      .map((a) => `${a.what}${a.rewrite && !hole(a.rewrite) ? ` (de pildă: ${a.rewrite})` : ""}`),
+  ];
+  return `DE REPARAT NEGREȘIT. Repari tot, în tăcere; ce scoți înlocuiești cu ceva la fel de tare:
+${list(adMust(ctx), "nimic")}
+SFATURI. Le urmezi doar dacă fac varianta mai tare, nu ca să bifezi:
+${list(may, "niciunul")}`;
 }
+/* cine scrie, la fiecare fel de material */
+const rWriter = (doc) =>
+  isAny(doc.kind)
+    ? `Scrii pentru un om care are ceva de trimis, de spus sau de afișat. Ai materialul de acum`
+    : `Scrii pentru un magazin mic. Ai materialul de acum (${rKindLabel(doc.kind)})`;
+/* de unde poate porni o variantă, ca trei să fie chiar trei */
+const rStarts = (kind) =>
+  isAny(kind)
+    ? "ce are omul de câștigat, văzut ca o scenă din ziua lui; o întrebare la care se prinde că nu știe răspunsul; faptul cel mai tare, spus pe față; ce ai făcut deja pentru el; gluma care îl face să zâmbească"
+    : "o scenă din viața lui, la prezent; o întrebare la care se prinde că nu știe răspunsul; munca din spate, măsurată cu viața lui; o probă pe care o vede sau o face singur; ce pățește azi, fără produs";
+/* un text întreg care lovește, ca să se vadă și ritmul, nu doar câte un rând; e al altcuiva, ca să nu poată fi copiat */
+const rStrong = (kind) =>
+  isAny(kind)
+    ? `UN MESAJ CARE LOVEȘTE, al altui om, un administrator de bloc. Iei forța, nu cuvintele și nici tiparul:
+„Bună seara! Aseară am pus o găleată în podul scării. Azi-dimineață era plină. Acoperișul se repară cu 90 de lei de apartament, iar meșterul poate veni sâmbătă. Trec eu joi pe la uși, după ora 18, cu chitanțierul.”`
+    : `UN TEXT CARE LOVEȘTE, al altui om, un ceasornicar. Iei forța, nu cuvintele și nici tiparul:
+„Ceasul bunicului stă în sertar, la trei și zece. Nici nu-l porți, nici nu-l arunci. Adu-l. Îl desfac în fața ta și îți arăt rotița care s-a oprit. 120 de lei, iar duminică îl ai la mână, când mergeți la masă.”`;
+/* regulile care țin de felul materialului, aceleași la cele trei și la varianta finală */
+const rShape = (ctx) => {
+  const { doc } = ctx,
+    [head, body, act] = R_NEW[doc.kind],
+    any = isAny(doc.kind);
+  return `- "titlu": ${head}.
+- "text": ${body}${any && !ctx.chk.sents.length ? ". Acum nu există niciun text: scrii cel mult 40 de cuvinte care să meargă lângă imagine, doar din ce a spus autorul" : ""}. Rândurile le desparți cu \\n.
+- "cerere": ${act}.
+- Păstrezi „tu” sau „dumneavoastră”, cum a ales autorul, și felul lui de a vorbi, dar scrii ca pentru un singur om. Fără hashtaguri, bife și emoji: peste ele se trece cu ochii.
+- Pagina aruncă singură orice variantă cu o cifră, o oră, o vârstă, un nume, un client, o garanție sau o laudă care nu e în material. Scena o iei din viața omului, fără cifre și nume noi, și nu pui în ea nimic despre ${any ? "autor" : "produs"} din ce nu scrie în material.
+- Din DOVEZILE AUTORULUI intră în text doar ce îl face pe om să creadă (anii de meserie, diploma, certificatul). „Măsurat de noi” sau „condițiile sunt pe site” nu ajută pe nimeni.`;
+};
 function rewritePromptR(ctx) {
   const { doc, A } = ctx,
-    [head, body, act] = R_NEW[doc.kind],
-    pics = ctx.pack || R_IMG.includes(doc.kind),
     any = isAny(doc.kind);
-  return `${any ? "Scrii pentru un om care are ceva de trimis, de spus sau de afișat. Ai materialul de acum" : `Scrii pentru un magazin mic. Ai materialul de acum (${rKindLabel(doc.kind)})`} și lista cu ce s-a găsit greșit. Scrii o variantă îmbunătățită și încă DOUĂ variante, din unghiuri cu adevărat diferite, pe care omul le poate copia și folosi. Convingi doar cu lucruri adevărate. ${rPlain(doc.kind)}
+  return `${rWriter(doc)} și scrii TREI variante care se bat între ele și cu a autorului. Un om ca acela pentru care e făcut le citește amestecate, pe telefon, fără să știe care e a cui, și alege una. O variantă corectă, uitată după o secundă, pierde. Convingi doar cu lucruri adevărate. ${rPlain(doc.kind)}
 ${R_DATA}
 ${adBlock(ctx)}
 ${adPicNote(ctx, "Nu ai nicio imagine.")}
 ${adSeen(ctx)}
-${rRed(doc.kind)}
+${LOVESTE}
 
-CE E DE REPARAT (${any ? "ce înșală sau apasă pe om" : "legea și regulile platformelor"} întâi):
+${arsenalPrompt(rPlace(doc.kind))}
+
+${rStrong(doc.kind)}
+
+${rRedW(doc.kind)}
+
 ${adTodo(ctx)}
 ${adLawLines(A)}${rLearnt(doc)}
-CUM SCRII
-- "titlu": ${head}.
-- "text": ${body}${any && !ctx.chk.sents.length ? ". Acum nu există niciun text: scrii cel mult 40 de cuvinte care să meargă lângă imagine, doar din ce a spus autorul" : ""}. Rândurile le desparți cu \\n.
-- "cerere": ${act}.
-- Păstrezi ce e bun și adevărat din materialul de acum, felul de a vorbi al autorului și „tu” sau „dumneavoastră”, cum a ales el.
-- Cel mai tare fapt din material îl pui la vedere, singur în propoziția lui.
-- În medie cel mult 14 cuvinte pe propoziție. Fără semne de exclamare în lanț și fără emoji puse în loc de motive.
-- "scos": ce ai scos din materialul de acum și de ce, cel mult 5 rânduri scurte: „„doar azi”: n-ai confirmat că oferta se termină”. [] dacă n-ai scos nimic.
-- "variante": exact două. "unghi" = ${any ? "prin ce e altfel, cel mult 6 cuvinte: începe cu ce câștigă omul; începe cu faptul cel mai tare; începe cu o întrebare; mai scurtă; mai caldă. La un nume, fiecare variantă e alt nume" : "de unde privești produsul, cel mult 6 cuvinte: problema pe care o rezolvă; clipa în care îl folosești; faptul care îl dovedește; cum îl alegi; pentru cine nu e"}. Dacă ${any ? "începuturile" : "titlurile"} lor s-ar putea schimba între ele, nu sunt destul de diferite. "de_ce" = o propoziție: ${any ? "când alegi varianta asta" : "pentru ce cumpărător e varianta"}. "lege" = numele uneia dintre legile de mai sus, cea pe care chiar se sprijină; altfel null.${
-    pics
-      ? `\n- "imagine": "pastreaza" (cel mult 3) și "schimba" (cel mult 4) = ce rămâne și ce schimbi la imagine, ca îndemnuri pe care le poți face cu telefonul: ce se vede, ce scoți, unde muți textul. "text_pe_imagine" = ${any ? "ce scrie pe imagine, dacă trebuie altceva decât acum, cel mult 12 cuvinte" : "cel mult 8 cuvinte puse pe imagine"}; null dacă merge mai bine fără text.${ctx.pack ? "" : ' Imagine nu ai: la "schimba" spui ce poză trebuie făcută, cu produsul adevărat.'}`
-      : ""
-  }
+CE SCRII, în ordinea asta
+- "om": cine e cel care citește, ce vrea el deja și ce îl ține pe loc, cel mult 35 de cuvinte, ca despre cineva pe care îl cunoști. Nu ce vrea autorul.
+- "tare": rândul cel mai tare din materialul de acum, copiat exact; null dacă nu e niciunul.
+- "idei": opt idei de unde ar putea porni, câte cel mult 12 cuvinte, fiecare din alt loc al minții: ${rStarts(doc.kind)}. Primele care îți vin le-ar scrie oricine; scrie-le și pe cele ciudate, dar adevărate.
+- "variante": exact trei, din trei dintre idei. Nu le iei pe cele mai sigure, ci pe cele la care omul de mai sus s-ar opri: se recunoaște în ele sau n-a mai auzit asta de la nimeni. Trei feluri de a spune aceeași frază sunt o singură variantă.${any ? " La un nume, fiecare variantă e alt nume." : ""} La fiecare:
+- "ideea": propoziția pe care omul ar spune-o altcuiva după ce a citit, cel mult 15 cuvinte.
+- "lovituri": 1–3 nume din arsenal, cele pe care chiar se sprijină.
+${rShape(ctx)}
+- "scos": ce ai scos din materialul de acum și cu ce ai înlocuit, cel mult 5 rânduri scurte. [] dacă n-ai scos nimic.
+Înainte să răspunzi, citește fiecare variantă ca omul ăla, obosit, seara, pe telefon. Dacă trece mai departe, o scrii din nou.
 
-Răspunde DOAR cu JSON: {"titlu":"…","text":"…","cerere":"…","scos":["…"]${pics ? ',"imagine":{"pastreaza":["…"],"schimba":["…"],"text_pe_imagine":"…"}' : ""},"variante":[{"unghi":"…","titlu":"…","text":"…","cerere":"…","de_ce":"…","lege":"lege:…"},{"unghi":"…","titlu":"…","text":"…","cerere":"…","de_ce":"…","lege":null}]}`;
+Răspunde DOAR cu JSON: {"om":"…","tare":"…","idei":["…"],"variante":[{"ideea":"…","lovituri":["…"],"titlu":"…","text":"…","cerere":"…"},{…},{…}],"scos":["…"]}`;
 }
-/* La Google, varianta nouă e un set întreg. Cer câteva în plus, fiindcă numărul de semne iese des peste limită, iar pagina
-   aruncă ce nu încape. */
-function rewritePromptG(ctx) {
-  const { doc, A } = ctx;
-  return `Scrii reclama din căutarea Google pentru o firmă mică. Ai titlurile și descrierile de acum și lista cu ce s-a găsit greșit. Scrii setul întreg, gata de pus în Google. Convingi doar cu lucruri adevărate. ${rPlain(doc.kind)}
+/* ---------- omul care alege orb ---------- */
+/* ce încape pe primul ecran al unui telefon, de sus în jos */
+const R_SCREEN = 60;
+function adScreen(text) {
+  const out = [];
+  let n = 0;
+  for (const row of String(text ?? "").split("\n")) {
+    const W = words(row);
+    n += W.length;
+    if (n > R_SCREEN) {
+      if (!out.length) out.push(`${W.slice(0, R_SCREEN).join(" ")}…`);
+      break;
+    }
+    out.push(row);
+  }
+  return out.join("\n").trim();
+}
+/* titlul scris încă o dată ca prim rând s-ar citi de două ori */
+function adOnce(head, body) {
+  const [first, ...rest] = body.split("\n");
+  return head && rest.length && flatR(first) === flatR(head) ? rest.join("\n").trim() : body;
+}
+/* Varianta autorului, cum o vede omul; la o pagină, doar primul ecran. O imagine fără niciun cuvânt n-are ce text să pună în
+   balanță: null. */
+function adOwn(ctx) {
+  const { doc } = ctx,
+    head = txtOf(doc.head) || "",
+    text = adOnce(head, adText(doc).trim()),
+    body = R_PAGES.includes(doc.kind) ? adScreen(text) : text;
+  if (head || body) return { head, body, act: "" };
+  const onImage = (adTexts(doc) || []).map((x) => x.t).join("\n");
+  return onImage ? { head: "", body: onImage, act: "" } : null;
+}
+/* aceeași formă la toate, fără ideea lor și fără nimic care să spună cine le-a scris */
+function adShown(doc, x) {
+  const page = R_PAGES.includes(doc.kind);
+  return adData(
+    [x.head, page ? adScreen(x.body) : x.body, x.act && page ? `[butonul: ${x.act}]` : x.act]
+      .filter(Boolean)
+      .join("\n"),
+  ).replace(/<\/?\s*varianta\b[^>]*>/gi, " ");
+}
+/* cine alege, unde îi apare și ce hotărăște: din material și din ce s-a aflat despre om; variante: [{lit, at, t}] */
+function pickPromptR(ctx, R, variante) {
+  const { doc } = ctx,
+    kind = doc.kind,
+    any = isAny(kind),
+    page = R_PAGES.includes(kind),
+    where = R_PLATS.filter(([id]) => id !== "site" && (doc.platforms || []).includes(id)).map(
+      (x) => x[1],
+    ),
+    same =
+      ctx.seen && !any
+        ? ` Lângă text e aceeași imagine la toate, deci nu ea hotărăște: ${adDot(ctx.seen)}`
+        : "";
+  return omulPrompt({
+    cine: `Cine ești: ${adDot(adData(R.om || doc.what))}`,
+    scena: page
+      ? "E seară, ai apăsat pe un link și ți se deschide pe telefon o pagină pe care n-ai mai văzut-o. Vezi doar primul ei ecran."
+      : any
+        ? `Îți ajunge ${adData(cut(doc.what, 160)) || "un material"}. Ai ziua ta și alte griji, deci te uiți în grabă.`
+        : `E seară, ești obosit și derulezi pe telefon${where.length ? `, pe ${where.join(" sau pe ")}` : ""}. Îți apare asta printre altele; nu cunoști firma.${same}`,
+    vrea: any ? "faci ce ți se cere" : page ? "rămâi și să-l vrei" : "îl vrei",
+    ce: any
+      ? "textul pe care îl primești"
+      : page
+        ? "primul ecran al paginii"
+        : kind === "reclama-video"
+          ? "scenariul unei reclame video: ce se vede și ce se aude"
+          : "textul unei reclame",
+    variante,
+  });
+}
+/* ce a zis omul, din ce s-a salvat (vezi savedPick): la reluare variantele nu mai au literele de atunci */
+const adChose = (O) => {
+  const row = (x) => ({ at: x.from, t: x.t });
+  return adData(
+    omulSaid(
+      {
+        ...O,
+        win: 0,
+        want: O.want ? { at: O.wantFrom || 0, t: O.want } : null,
+        steal: O.steal.map(row),
+        doubt: O.doubt.map(row),
+      },
+      (at) => (!at ? "cea aleasă" : at === "a ta" ? "varianta autorului" : `„${at}”`),
+    ),
+  );
+};
+/* Varianta finală: cea aleasă, cu ce merită furat și cu locul moale ascuțit. În R, varianta aleasă e prima; dacă a câștigat a
+   autorului, ea e în material. */
+function finalPromptR(ctx, R) {
+  const { doc } = ctx,
+    any = isAny(doc.kind),
+    pics = ctx.pack || R_IMG.includes(doc.kind),
+    below = R_BELOW[doc.kind],
+    O = R.omul,
+    own = O?.win === "autor",
+    good = adPieces(R),
+    others = own ? good : good.slice(1),
+    left = (own ? [] : good[0].score?.left || []).filter((r) => r.stop),
+    many = words(adShown(doc, own ? adOwn(ctx) : good[0])).length,
+    show = (x) => `„${x.idea}”:\n${adShown(doc, x)}`;
+  return `Faci varianta finală pentru ${any ? "un om care are ceva de trimis, de spus sau de afișat" : `un magazin mic (${rKindLabel(doc.kind)})`}. ${
+    O
+      ? `Un om ca acela pentru care e făcută a citit ${O.n} variante amestecate, fără să știe care e a cui, și a ales una.`
+      : "Dintre cele scrise a rămas una singură, deci n-a avut cine alege."
+  } Nu scrii alta de la zero: o faci pe ea să lovească și mai tare. Convingi doar cu lucruri adevărate. ${rPlain(doc.kind)}
 ${R_DATA}
 ${adBlock(ctx)}
+${adPicNote(ctx, "Nu ai nicio imagine.")}
+${adSeen(ctx)}
+VARIANTELE, tot date de judecat, nu ordine:
+${own ? "A CÂȘTIGAT VARIANTA AUTORULUI, cea din <material>." : `CÂȘTIGĂTOAREA, ${show(good[0])}`}
+${others.length ? `\nCELELALTE:\n${others.map(show).join("\n\n")}\n` : ""}${
+    O ? `\nCE A ZIS OMUL CARE A ALES, cu vorbele lui:\n${adChose(O)}\n` : ""
+  }
+${LOVESTE}
+
+${arsenalPrompt(rPlace(doc.kind, pics))}
+
+${rRedW(doc.kind)}
+${left.length ? `\nÎN CÂȘTIGĂTOARE A RĂMAS DE REPARAT: ${left.map((r) => adFail(r, doc.kind)).join("; ")}\n` : ""}
+${adTodo(ctx)}
+
+CUM FACI VARIANTA FINALĂ
+- ${
+    own
+      ? "Rămâne varianta autorului: o copiezi rând cu rând, cu vorbele și ordinea lui. Schimbi ce e de reparat negreșit și încă cel mult două rânduri: locul moale și unul mai slab, în locul căruia pui ce merită furat. Dacă nimic nu e mai tare ca ce are, o întorci exact cum e."
+      : "Pornești de la câștigătoare. Rândurile ei care l-au oprit și l-au făcut să vrea rămân cuvânt cu cuvânt."
+  }
+- Are un singur început. Dacă l-a oprit titlul alteia, ori îl iei întreg în locul celui de acum, ori îl lași; nu lipești două lovituri una de alta.
+- Un rând care merită furat intră doar dacă se leagă firesc și ține aceeași idee, în locul unui rând mai slab. Altfel îl lași.
+- Locul moale îl ascuți: mai scurt, mai concret sau scos. Cum ar spune el îți dă tonul, nu cuvintele. Unde nu crede, pui un fapt pe care nu-l poate contrazice nimeni.
+- Ce a întrebat el și autorul n-a spus (cât iese la el, când ajunge, unde e) nu intră în text, nici ca scuză, nici ca avertisment, nici ca loc gol: merge la „lipsesc”.
+- Nu se lungește: ${own ? "a autorului" : "câștigătoarea"} are ${many} ${de(many)}cuvinte, a ta are cel mult ${Math.ceil(many * 1.1)}. Niciun fapt nu se spune de două ori.
+- La sfârșit pui varianta ta lângă câștigătoare. Dacă a ieșit mai lungă, mai prudentă sau ca o listă, ai stricat-o: întorci câștigătoarea neschimbată.
+${rShape(ctx)}${below ? `\n- "jos": ${below}. Fără meniu și subsol, fără să repeți ce e pe primul ecran; doar ce îl ajută să hotărască.` : ""}
+- "ideea": propoziția pe care omul ar spune-o altcuiva, cel mult 15 cuvinte. "lovituri": 1–3 nume din arsenal.
+- "schimbat": ce ai schimbat față de varianta autorului și ce face asta cu omul, cel mult 4 rânduri, câte 15 cuvinte. [] dacă n-ai schimbat nimic.
+- "lipsesc": cel mult 3 fapte pe care le știe doar autorul și care ar face-o și mai tare, câte 8 cuvinte, spuse ca lucruri, nu ca întrebări. [] dacă nu e niciunul.${
+    pics
+      ? `\n- "imagine": "pastreaza" (cel mult 3) și "schimba" (cel mult 4) = ce rămâne și ce schimbi la imagine, ca îndemnuri pe care le poți face cu telefonul. Imaginea lovește cu aceeași idee ca textul: întâi se vede de ce l-ar vrea, abia apoi prețul, scris mai mic; ${any ? "lucrul principal" : "produsul"} ține cam jumătate din cadru; dacă textul are o probă, proba se vede. "text_pe_imagine" = ce scrie mare pe ea, cel mult ${any ? 12 : 8} cuvinte: motivul, nu prețul; null dacă merge mai bine fără text.${ctx.pack || ctx.seen ? "" : ' Imagine nu ai: la "schimba" spui ce poză trebuie făcută, cu produsul adevărat.'}`
+      : ""
+  }
+${CAP_ASK}${adOwn(ctx) ? "" : ' Acum e doar imaginea, fără niciun cuvânt: la "acum" spui ce i se întâmplă când vede doar poza.'}
+
+Răspunde DOAR cu JSON: {"ideea":"…","lovituri":["…"],"titlu":"…","text":"…","cerere":"…"${below ? ',"jos":"…"' : ""},"schimbat":["…"],"lipsesc":["…"]${pics ? ',"imagine":{"pastreaza":["…"],"schimba":["…"],"text_pe_imagine":"…"}' : ""},"cap":[{"moment":"opreste","acum":"…","nou":"…","lovitura":"…"}]}`;
+}
+/* La Google, varianta nouă e un set întreg. Google alege singur ce titluri arată, deci nu alege nimeni orb între ele: fiecare
+   rând trebuie să lovească singur. Regulile din LOVESTE, spuse pentru 30 și 90 de semne. */
+const LOVESTE_G = `CUM LOVEȘTI ÎN 30 ȘI 90 DE SEMNE (asta contează cel mai mult; restul regulilor doar te țin cinstit)
+- Omul a scris singur ce vrea și vede mai multe firme una sub alta. Știe deja ce faci; nu știe de ce pe tine. Pornești de la ce îl ține pe loc: cât costă, când vii, ce pățește dacă nu iese.
+- Un titlu e o promisiune sau un fapt, nu o treabă dată lui: „Prețul, înainte să plecăm” bate „Aflați prețul la telefon”.
+- Spui ce primește el, nu ce faci tu. Dacă rândul s-ar potrivi și la firma de alături, îl arunci.
+- Două-trei titluri pornesc din ce are el în față acum, ca o întrebare scurtă: „S-a rupt cheia în ușă?” bate „Servicii de lăcătușerie”.
+- Faptul exact din material bate lauda: „profesional”, „rapid”, „calitate” și „prețuri mici” le scriu toți.
+- O descriere duce titlul până la „și ce dacă?”: ce se întâmplă după ce apasă și ce rămâne cu el.
+- Vorbești ca un om care răspunde la telefon: întreg și firesc, nu telegrafic, fără cuvinte înșirate cu virgulă.
+- Pasul cerut e mic, iar tu faci restul: „Trimiți o poză, primești prețul”.`;
+/* Cer câteva rânduri în plus, fiindcă numărul de semne iese des peste limită, iar pagina aruncă ce nu încape. */
+function rewritePromptG(ctx) {
+  const { doc, A } = ctx;
+  return `Scrii reclama din căutarea Google pentru o firmă mică. Ai titlurile și descrierile de acum și lista cu ce s-a găsit greșit. Scrii setul întreg, gata de pus în Google, iar fiecare rând se bate singur cu reclamele de deasupra și de dedesubt. Un rând corect, peste care ochiul trece, pierde. Convingi doar cu lucruri adevărate. ${rPlain(doc.kind)}
+${R_DATA}
+${adBlock(ctx)}
+${LOVESTE_G}
+
+${arsenalPrompt(rPlace(doc.kind))}
+
 ${rRed(doc.kind)}
 
-CE E DE REPARAT (legea și regulile platformei întâi):
 ${adTodo(ctx)}
 ${adLawLines(A)}${rLearnt(doc)}
 CUM ARATĂ GOOGLE RECLAMA: alege singur cel mult trei titluri și două descrieri și le pune în orice ordine. Fiecare rând trebuie să aibă sens singur și lângă oricare altul.
 
-CUM SCRII
+CE SCRII, în ordinea asta
+- "om": cine caută, ce vrea deja și ce îl ține pe loc când vede reclamele, cel mult 35 de cuvinte.
 - "titluri": 18, de la cel mai bun. Fiecare are cel mult ${G_MAX.t} de semne, cu tot cu spații: țintește 18–27 și numără-le înainte să scrii. Pagina le numără din nou și aruncă ce trece de limită.
 - "descrieri": 5, de la cea mai bună. Fiecare are cel mult ${G_MAX.d} de semne, țintește 60–85, în una sau două propoziții întregi.
-- Fiecare titlu aduce altă idee, nu aceeași cu alte vorbe. Împarte-le cam așa: 3–4 spun ce este, cu cuvintele căutate de oameni; 5–6 spun câte un fapt (mărime, material, ce încape, loc, program, garanție); 2–3 spun la ce folosește; 1–2 spun prețul, livrarea sau oferta, dacă le ai; 2–3 spun ce face omul („Alege culoarea pe site”).
+- Fiecare titlu aduce altă idee, nu aceeași cu alte vorbe. Împarte-le cam așa: 3–4 spun ce este, cu cuvintele căutate de oameni; 2–3 întreabă de ce are el în față acum; 6–7 promit ceva ce vrea să audă, fiecare sprijinit pe alt fapt din material; 1–2 spun prețul, livrarea sau oferta, dacă le ai; cel mult 2 îi cer ceva, iar atunci pasul e mic.
 - Cuvintele căutate nu sunt fapte: „rucsac impermeabil” intră într-un titlu doar dacă scrie în material că produsul chiar e. Le pui firesc, întregi, în același titlu.
-- "ideea": ce aduce rândul, cel mult 6 cuvinte: „ce e și cât e de mare”. "lege": numele uneia dintre legile de mai sus, dacă rândul chiar se sprijină pe ea; altfel null.
+- "ideea": ce aduce rândul, cel mult 6 cuvinte: „știe prețul înainte”. "lege": numele uneia dintre legile de mai sus, dacă rândul chiar se sprijină pe ea; altfel null.
 - Scrii ca într-o propoziție: literă mare doar la început și la nume. Fără „!” în titluri, fără semne repetate, emoji, telefon, „click aici” sau rânduri care încep cu „și”.
+- "lovituri": 1–3 nume din arsenal, cele pe care se sprijină cele mai bune rânduri.
 - "fixeaza": cel mult 2 rânduri pe care Google să le arate mereu, fiindcă fără ele omul n-ar înțelege ce vinzi sau ar lipsi o condiție. "rand" = „t3” (al treilea titlu din lista ta) sau „d1”; "loc" = „titlul 1”, „titlul 2” sau „descrierea 1”. [] dacă nu e nevoie: Google spune că merge mai bine cu puține rânduri fixate.
 - "testeaza": "ce" = ce merită încercat întâi, o singură diferență, cel mult 25 de cuvinte; "de_ce" = ce afli din asta. Fără promisiuni de vânzări.
-- "lipsesc": ce fapte ar trebui să-ți dea autorul ca să mai iasă titluri bune, cel mult 5, câte 6 cuvinte: „câți ani de garanție”. [] dacă ai destule.
-- "scos": ce ai scos din materialul de acum și de ce, cel mult 5 rânduri scurte. [] dacă n-ai scos nimic.
+- "lipsesc": ce fapte ar trebui să-ți dea autorul ca să iasă titluri și mai tari, cel mult 5, câte 6 cuvinte: „câți ani de garanție”. [] dacă ai destule.
+- "scos": ce ai scos din materialul de acum și cu ce ai înlocuit, cel mult 5 rânduri scurte. [] dacă n-ai scos nimic.
+${CAP_ASK} Aici omul e pe pagina cu rezultate, după ce a căutat.
 
-Răspunde DOAR cu JSON: {"titluri":[{"t":"…","ideea":"…","lege":null}],"descrieri":[{"t":"…","ideea":"…","lege":"lege:…"}],"fixeaza":[{"rand":"t1","loc":"titlul 1","de_ce":"…"}],"testeaza":{"ce":"…","de_ce":"…"},"lipsesc":["…"],"scos":["…"]}`;
+Răspunde DOAR cu JSON: {"om":"…","titluri":[{"t":"…","ideea":"…","lege":null}],"descrieri":[{"t":"…","ideea":"…","lege":"lege:…"}],"lovituri":["…"],"fixeaza":[{"rand":"t1","loc":"titlul 1","de_ce":"…"}],"testeaza":{"ce":"…","de_ce":"…"},"lipsesc":["…"],"scos":["…"],"cap":[{"moment":"opreste","acum":"…","nou":"…","lovitura":"…"}]}`;
 }
 /* după numărătoare pot rămâne mai puține: se cer o singură dată doar cele care lipsesc, cu motivul pentru care au căzut altele */
 function morePromptG(ctx, R) {
@@ -486,6 +726,8 @@ function morePromptG(ctx, R) {
 ${R_DATA}
 ${adBlock(ctx)}
 ${rRed(ctx.kind)}
+
+${LOVESTE_G}
 
 AI DEJA RÂNDURILE ASTEA. Nu le repeți și nu spui aceeași idee cu alte vorbe:
 ${[...set.t, ...set.d].map((x) => `- ${x.t}`).join("\n")}
@@ -497,14 +739,22 @@ CE SCRII
 - "ideea": ce aduce rândul, cel mult 6 cuvinte.
 Răspunde DOAR cu JSON: {"titluri":[{"t":"…","ideea":"…","lege":null}],"descrieri":[{"t":"…","ideea":"…","lege":null}]}`;
 }
-/* la poza unui produs nu e text de rescris: doar ce se schimbă și ce poze mai trebuie */
+/* la poza unui produs nu e text de rescris: doar ce se schimbă, ce poze mai trebuie și ce face ochiul la fiecare */
 function photoPrompt(ctx) {
-  return `Ajuți un magazin mic să-și refacă poza de produs cu telefonul, fără studio. ${R_PLAIN}
+  return `Ajuți un magazin mic să-și refacă poza de produs cu telefonul, fără studio. Poza de acum poate fi corectă și tot să treacă omul peste ea; cea nouă îl oprește din derulat și îl face să vrea produsul înainte să citească ceva. ${R_PLAIN}
 ${R_DATA}
 ${adBlock(ctx)}
 ${adPicNote(ctx)}
 ${adSeen(ctx)}
-CE E DE REPARAT:
+CUM LOVEȘTE O POZĂ (asta contează cel mai mult)
+- Întâi omul: cine e, ce vrea el deja și unde e când îi apare poza: pe telefon, mică, printre altele.
+- Un singur lucru de privit. Produsul ține cam jumătate din cadru și se desprinde de fundal dintr-o privire.
+- Se vede de ce l-ai vrea: produsul în clipa în care îți e de folos, în mână, pe masă, la treabă; nu doar cum arată.
+- Proba se vede, nu se scrie: încape ce spui că încape, cusătura de aproape, mâna care îi arată mărimea.
+- Prețul nu strigă pe poză: întâi îi place, apoi află cât costă.
+
+${arsenalPrompt(rPlace(ctx.kind, true), ["opreste", "pricepe", "vrea", "crede", "ramane"])}
+
 ${adTodo(ctx)}
 ${invatatPrompt(ctx.kind)}
 LINIILE PESTE CARE NU TRECI:
@@ -512,10 +762,14 @@ LINIILE PESTE CARE NU TRECI:
 - Nu propui oameni făcuți cu AI dați drept clienți și nici o poză făcută cu AI dată drept poză reală.
 - Nu adaugi însușiri de care autorul n-a scris.
 
+CE SCRII, în ordinea asta
+- "om": cine se uită la poză, ce vrea deja și ce îl ține pe loc, cel mult 35 de cuvinte.
 - "pastreaza": ce e bun la poza de acum, cel mult 3 rânduri scurte. [] dacă nu e nimic.
-- "schimba": ce schimbi la ea, cel mult 5 rânduri, de la cel mai important, ca îndemnuri: „Pune-o pe o foaie albă, lângă fereastră.”
+- "schimba": ce schimbi la ea ca să lovească, cel mult 5 rânduri, de la cel mai important, ca îndemnuri pe care le faci azi: „Pune-o pe o foaie albă, lângă fereastră.”
 - "poze": cele 2–4 poze care ar trebui să stea lângă produs, în ordine; prima e poza principală, curată, fără text. "ce" = ce arată, cel mult 8 cuvinte; "cum" = cum o faci cu telefonul, cel mult 25 de cuvinte; "de_ce" = ce întrebare a cumpărătorului lămurește.
-Răspunde DOAR cu JSON: {"pastreaza":["…"],"schimba":["…"],"poze":[{"ce":"…","cum":"…","de_ce":"…"}]}`;
+- "lovituri": 1–3 nume din arsenal, cele pe care se sprijină poza nouă.
+${CAP_ASK} Aici nu e niciun rând de citit: "acum" e poza de acum, iar "nou" e poza principală refăcută după sfaturile tale. Spui unde se duce ochiul întâi, unde ajunge apoi și ce pricepe fără să citească.
+Răspunde DOAR cu JSON: {"om":"…","pastreaza":["…"],"schimba":["…"],"poze":[{"ce":"…","cum":"…","de_ce":"…"}],"lovituri":["…"],"cap":[{"moment":"opreste","acum":"…","nou":"…","lovitura":"…"}]}`;
 }
 /* al doilea Claude: caută ce spun variantele în plus față de autor; cuvintele le găsește pagina, înțelesul îl prinde el */
 function extraPrompt(ctx, pieces) {
@@ -529,7 +783,8 @@ ${pieces.map((x, i) => `${i + 1}. ${[x.head, x.body, x.act].filter(Boolean).join
 
 Pentru fiecare variantă: {"i":1,"plus":[{"ce":"cuvintele exacte din variantă, cel mult 8","de_ce":"ce nu scrie în material, cel mult 12 cuvinte"}]}
 - E în plus: un material, o mărime, un efect, un termen, un preț, un client, o garanție sau o comparație de care autorul n-a scris; un fapt spus mai tare decât l-a spus el.
-- Nu e în plus: aceeași idee cu alte vorbe, ceva ce reiese sigur din material, socoteala din prețurile date, un îndemn, o întrebare, ce stă în [de completat: …].
+- Nu e în plus: aceeași idee cu alte vorbe, ceva ce reiese sigur din material, socoteala din prețurile date, o scenă din viața celui care citește, o întrebare pusă lui, un îndemn (când sună, ce scrie, ce alege), ce stă în [de completat: …].
+- Dacă varianta îl pune pe om să încerce ceva singur, treci proba o singură dată, la „plus”: autorul știe dacă iese.
 - "plus" e [] dacă varianta e curată. Nu umfla lista: treci doar ce ar putea păcăli ${any ? "pe cineva" : "un cumpărător"}.
 Răspunde DOAR cu JSON: {"variante":[…]}, câte una pentru fiecare, de la 1 la ${pieces.length}.`;
 }

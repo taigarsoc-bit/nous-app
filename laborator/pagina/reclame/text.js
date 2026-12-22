@@ -29,7 +29,9 @@ const rThe = (k) =>
 /* propozițiile în care materialul e „o” sau „îl”; un meniu sau un discurs nu se „publică” */
 const R_TALK = {
   no: "Nu o publica așa",
-  nor: "Nici pe asta n-o publica așa.",
+  nor: "Mai ai de reparat în ea, înainte s-o publici:",
+  yours: "Varianta ta de acum",
+  halted: "ce te-ar fi oprit s-o publici pe a ta",
   free: "nimic nu o oprește",
   before: "înainte să publici",
   used: "publicată",
@@ -46,7 +48,9 @@ const R_TALK = {
 };
 const R_TALK_ANY = {
   no: "Nu-l folosi așa",
-  nor: "Nici pe asta n-o folosi așa.",
+  nor: "Mai ai de reparat în ea, înainte s-o folosești:",
+  yours: "Varianta ta de acum",
+  halted: "ce te-ar fi oprit s-o folosești pe a ta",
   free: "nimic nu-l oprește",
   before: "înainte să-l folosești",
   used: "folosit",
@@ -2311,6 +2315,36 @@ const spansIn = (t) =>
     v: Number(n) || 1,
     k: (/^(an|lun)/.test(u) ? "luni" : "ore") + (Number(n) || 1) * R_SPAN[u],
   }));
+/* „90 × 200 cm” și „lung de 2 metri”, „0,5 kg” și „500 g”: aceeași măsură, cu altă unitate */
+const R_SIZE = {
+  mm: ["l", 1],
+  cm: ["l", 10],
+  centimetri: ["l", 10],
+  m: ["l", 1000],
+  metru: ["l", 1000],
+  metri: ["l", 1000],
+  g: ["g", 1],
+  grame: ["g", 1],
+  kg: ["g", 1000],
+  kilogram: ["g", 1000],
+  kilograme: ["g", 1000],
+  kile: ["g", 1000],
+  ml: ["v", 1],
+  l: ["v", 1000],
+  litru: ["v", 1000],
+  litri: ["v", 1000],
+};
+const sizesIn = (t) =>
+  [
+    ...foldKeep(t).matchAll(
+      /((?:\d[\d.,]*\s*[x×]\s*)*\d[\d.,]*)\s*(?:de\s+)?(mm|cm|centimetri|metru|metri|m|kilograme|kilogram|kile|kg|grame|g|ml|litri|litru|l)(?![a-z])/g,
+    ),
+  ].flatMap(([, list, u]) =>
+    adDigits(list.replace(/[x×]/g, " ")).map(({ v }) => ({
+      v,
+      k: `${R_SIZE[u][0]}${Math.round(v * R_SIZE[u][1])}`,
+    })),
+  );
 /* cuvinte despre sănătate care pot rămâne în text: nu laudă nimic de vândut sau omul are dovada lor */
 function rHarmless(o) {
   const f = foldKeep([o.what, o.head, o.text].join(" ")),
@@ -2333,14 +2367,18 @@ function newInAd(o, text) {
   const bare = adBare(text).replace(R_FEAST_DAY, " "),
     old = adFlat(src),
     now = adFlat(bare);
-  const given = new Set(spansIn(src).map((x) => x.k)),
+  const alike = (list) => {
+      const given = new Set(list(src).map((x) => x.k));
+      return list(bare)
+        .filter((x) => given.has(x.k))
+        .map((x) => x.v);
+    },
     have = new Set([
       ...adDigits(src).map((x) => x.v),
       ...numVals(src),
       ...adMath(o.price),
-      ...spansIn(bare)
-        .filter((x) => given.has(x.k))
-        .map((x) => x.v),
+      ...alike(spansIn),
+      ...alike(sizesIn),
     ]);
   const digits = adDigits(bare).filter((x) => x.v > 1 && !have.has(x.v)),
     spelled = numVals(bare.replace(/\d[\d.,]*/g, " ")).filter((v) => v > 2 && !have.has(v));

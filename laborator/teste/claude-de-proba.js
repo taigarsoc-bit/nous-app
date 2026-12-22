@@ -141,6 +141,48 @@
     ],
   };
   const down = (mode) => MODE === mode && !window.__resume;
+  /* loviturile numite în întrebare, plus una inventată: pagina o aruncă */
+  const hits = (p) => [
+    ...[...p.matchAll(/^- \[([a-z0-9-]+)\] .* Moale: /gm)].slice(0, 2).map((m) => m[1]),
+    "lovitura-inventata",
+  ];
+  const mind = (p) => [
+    {
+      moment: "face",
+      acum: "Vede „Comandă de pe site” și amână.",
+      nou: "Știe ce are de făcut.",
+      lovitura: "lovitura-inventata",
+    },
+    {
+      moment: "opreste",
+      acum: "Vede „premium” și trece mai departe.",
+      nou: "Se vede pe drum, cu laptopul în spate.",
+      lovitura: `[${hits(p)[0]}]`,
+    },
+    { moment: "vrea", acum: null, nou: "Vede unde stă laptopul.", lovitura: hits(p)[1] },
+  ];
+  /* Omul care alege orb: litera variantei care are în ea vorbele cerute. Un test alege altele cu window.__PICK. */
+  const PICKS = ["mâinile libere", "au iar unde să se joace"];
+  const pickAnswer = (p) => {
+    if (down("pickfail")) throw { code: "upstream_error", message: "x" };
+    const L = [...p.matchAll(/<varianta litera="([A-F])">\n([^]*?)\n<\/varianta>/g)].map((m) => ({
+        lit: m[1],
+        t: m[2],
+      })),
+      want = window.__PICK ? [window.__PICK] : PICKS,
+      won = L.find((x) => want.some((w) => x.t.includes(w))) || L[0],
+      other = L.find((x) => x !== won);
+    return {
+      castiga: won.lit,
+      cat: "clar",
+      oprit: "drumul la birou",
+      vreau: { litera: won.lit, ce: "m-am văzut pe drum" },
+      fura: [{ litera: other.lit, rand: other.t.split("\n")[0] }],
+      moale: "nu știu cât de mare e",
+      ai_spune: "încape laptopul și atât",
+      nu_cred: [{ litera: other.lit, ce: "sună a reclamă" }],
+    };
+  };
   const adAnswer = (p, o) => {
     const S = numbered(p.slice(p.lastIndexOf("<material>"), p.lastIndexOf("</material>"))),
       quote = S.length ? S.at(-1)[1].split(" ").slice(0, 8).join(" ") : "";
@@ -169,25 +211,28 @@
           : {}),
         ...(p.includes('"texte":[…]')
           ? {
-              texte: [
-                {
-                  i: 1,
-                  t: "Laptopul are locul lui",
-                  rand: "Laptopul are",
-                  lat: 60,
-                  fg: "#ffffff",
-                  bg: "#1a3c5e",
-                  main: true,
-                },
-                {
-                  i: 1,
-                  t: "ofertă valabilă doar online",
-                  rand: "ofertă valabilă doar online",
-                  lat: 30,
-                  fg: "#999",
-                  bg: "#aaaaaa",
-                },
-              ],
+              texte:
+                MODE === "notext"
+                  ? []
+                  : [
+                      {
+                        i: 1,
+                        t: "Laptopul are locul lui",
+                        rand: "Laptopul are",
+                        lat: 60,
+                        fg: "#ffffff",
+                        bg: "#1a3c5e",
+                        main: true,
+                      },
+                      {
+                        i: 1,
+                        t: "ofertă valabilă doar online",
+                        rand: "ofertă valabilă doar online",
+                        lat: 30,
+                        fg: "#999",
+                        bg: "#aaaaaa",
+                      },
+                    ],
             }
           : {}),
         ...(p.includes('"citit":"…"')
@@ -294,6 +339,9 @@
     if (p.startsWith("Ajuți un magazin mic să-și refacă poza")) {
       if (down("adrewfail")) throw { code: "upstream_error", message: "x" };
       return {
+        om: "Cineva care merge pe jos la birou și caută un rucsac.",
+        lovituri: hits(p),
+        cap: mind(p),
         pastreaza: ["Fundalul simplu."],
         schimba: ["Pune rucsacul mai aproape.", "Scoate eticheta de pe poză."],
         poze: [
@@ -325,6 +373,9 @@
           { rand: "t6", loc: "titlul 2", de_ce: "Rândul ăsta a fost aruncat." },
           { rand: "d1", loc: "titlul 1", de_ce: "O descriere nu stă în locul unui titlu." },
         ],
+        om: "Cineva care caută un rucsac de laptop și nu știe cât costă.",
+        lovituri: hits(p),
+        cap: mind(p),
         testeaza: { ce: "Titlul cu prețul, față de titlul cu laptopul.", de_ce: "Afli ce caută." },
         lipsesc: ["câți ani de garanție", "din ce material e"],
         scos: ["„doar azi”: n-ai confirmat că oferta se termină"],
@@ -345,63 +396,105 @@
     if (p.startsWith("Scrii pentru un om care are ceva de trimis")) {
       if (down("adrewfail")) throw { code: "upstream_error", message: "x" };
       return {
-        titlu: "Sâmbătă, la 10, curățăm curtea blocului",
-        text: "Strângem frunzele și vopsim băncile. Ținem două ore, cu cine vine.\nMănușile le aducem noi. Cafeaua: [de completat: cine o face].",
-        cerere: "Scrie „vin” aici, până vineri seara.",
-        scos: ["„cine nu vine nu e om”: îl face pe om de rușine"],
-        imagine: null,
+        om: "Un vecin cu un copil mic, care ar vrea o curte curată, dar are treabă sâmbăta.",
+        tare: "sâmbătă la 10 facem curățenie în curte",
+        idei: ["copiii în curte", "două ore"],
         variante: [
           {
-            unghi: "mai scurtă",
-            titlu: "Curățăm curtea sâmbătă, la 10",
-            text: "Două ore, frunze și bănci. Mănușile le aducem noi.",
-            cerere: "Scrie „vin” până vineri seara.",
-            de_ce: "Când mesajul se citește în fugă.",
-            lege: (p.match(/\[(lege:[a-z0-9-]+)\]/) || [])[1] || null,
+            ideea: "Sâmbătă strângem frunzele, în două ore.",
+            lovituri: hits(p),
+            titlu: "Sâmbătă, la 10, curățăm curtea blocului",
+            text: "Strângem frunzele și vopsim băncile. Ținem două ore, cu cine vine.\nMănușile le aducem noi.",
+            cerere: "Scrie „vin” aici, până vineri seara.",
           },
           {
-            unghi: "începe cu ce câștigă omul",
+            ideea: "Copiii au iar unde să se joace.",
+            lovituri: [],
             titlu: "Copiii au iar unde să se joace",
-            text: "Au venit deja 40 de vecini anul trecut. Sâmbătă, la 10, curățăm curtea.",
+            text: "Sâmbătă, la 10, curățăm curtea. Mănușile le aducem noi.",
             cerere: "Scrie „vin” aici.",
-            de_ce: "Când vecinii au copii.",
-            lege: null,
+          },
+          {
+            ideea: "Au venit deja mulți.",
+            titlu: null,
+            text: "Au venit deja 40 de vecini anul trecut. Sâmbătă, la 10, curățăm curtea.",
+            cerere: null,
           },
         ],
+        scos: ["„cine nu vine nu e om”: îl face pe om de rușine"],
       };
     }
     if (p.startsWith("Scrii pentru un magazin mic")) {
       if (down("adrewfail")) throw { code: "upstream_error", message: "x" };
-      const bad = MODE === "badmain" && !window.__resume;
-      const r = {
-        titlu: "Laptopul are locul lui",
-        text: `Rucsac de oraș, 20 de litri. Laptopul stă separat de haine.\nFermoarul nu lasă apa să intre.\n119 lei, livrarea costă 19 lei. Garanția: [de completat: câte luni].${bad ? " Peste 5.000 de clienți îl au." : ""}`,
-        cerere: "Comandă de pe site.",
-        scos: ["„doar azi”: n-ai confirmat că oferta se termină"],
-        imagine: {
-          pastreaza: ["Biroul luminos."],
-          schimba: ["Mută textul pe perete."],
-          text_pe_imagine: "Laptopul are locul lui",
-        },
+      const crowd = down("badmain") ? " Peste 5.000 de clienți îl au." : "";
+      return {
+        om: "Cineva care merge pe jos la birou, cu laptopul în mână.",
+        tare: "Ține laptopul separat de haine.",
+        idei: ["laptopul în mână", "locul lui"],
         variante: [
           {
-            unghi: "clipa în care îl folosești",
-            titlu: "Pleci la birou cu mâinile libere",
-            text: "Rucsac de oraș, 20 de litri. 119 lei, livrarea 19 lei.",
+            ideea: "Laptopul stă la locul lui, separat de haine.",
+            lovituri: hits(p),
+            titlu: "Unde stă laptopul tău acum?",
+            text: `Rucsac de oraș, 20 de litri. Laptopul stă separat de haine.\n119 lei, livrarea costă 19 lei.${crowd}`,
             cerere: "Comandă de pe site.",
-            de_ce: "Pentru cine merge pe jos.",
-            lege: (p.match(/\[(lege:[a-z0-9-]+)\]/) || [])[1] || null,
           },
           {
-            unghi: "faptul care îl dovedește",
+            ideea: "Mergi la birou cu mâinile libere.",
+            lovituri: hits(p),
+            titlu: "Pleci la birou cu mâinile libere",
+            text: `Rucsac de oraș, 20 de litri. 119 lei, livrarea 19 lei.${crowd}`,
+            cerere: "Comandă de pe site.",
+          },
+          {
+            ideea: "Îl poartă deja mulți.",
             titlu: "Îl poartă deja mulți",
             text: "Peste 5.000 de clienți mulțumiți îl poartă zilnic.",
             cerere: "Comandă de pe site.",
-            de_ce: "x",
-            lege: "lege:nu-exista",
           },
         ],
+        scos: ["„doar azi”: n-ai confirmat că oferta se termină"],
       };
+    }
+    if (p.startsWith("Faci varianta finală")) {
+      if (down("finalfail")) throw { code: "upstream_error", message: "x" };
+      const own = p.includes("A CÂȘTIGAT VARIANTA AUTORULUI"),
+        any = p.startsWith("Faci varianta finală pentru un om");
+      const r = {
+        ...(any
+          ? {
+              ideea: "Copiii au iar unde să se joace.",
+              titlu: "Sâmbătă, la 10, curățăm curtea blocului",
+              text: "Copiii au iar unde să se joace. Ținem două ore, cu cine vine.\nMănușile le aducem noi.",
+              cerere: "Scrie „vin” aici, până vineri seara.",
+            }
+          : {
+              ideea: "Laptopul are locul lui, iar tu ai mâinile libere.",
+              titlu: "Laptopul are locul lui",
+              text: "Pleci la birou cu mâinile libere.\nRucsac de oraș, 20 de litri. Laptopul stă separat de haine.\nFermoarul nu lasă apa să intre.\n119 lei, livrarea costă 19 lei.",
+              cerere: "Comandă de pe site.",
+            }),
+        lovituri: hits(p),
+        ...(p.includes('"jos":"…"')
+          ? { jos: "Husa se scoate și se spală.\nRetur la magazin." }
+          : {}),
+        schimbat: ["Începe cu drumul la birou, nu cu „premium”."],
+        lipsesc: ["ce mărime de laptop încape"],
+        ...(p.includes('"text_pe_imagine":"…"')
+          ? {
+              imagine: any
+                ? null
+                : {
+                    pastreaza: ["Biroul luminos."],
+                    schimba: ["Mută textul pe perete."],
+                    text_pe_imagine: "Laptopul are locul lui",
+                  },
+            }
+          : {}),
+        cap: mind(p),
+      };
+      if (own) r.schimbat = ["Am scos „premium”."];
+      if (down("finalbad")) r.text += " Îl au peste 5.000 de oameni.";
       return r;
     }
     if (p.startsWith("Verifici fapte înainte")) {
@@ -483,6 +576,8 @@
       };
   };
   const answer = (p, o, ask) => {
+    if (p.startsWith("Ești omul de mai jos") && /reclame|primul ecran|pe care îl primești/.test(p))
+      return pickAnswer(p);
     const ad = p.includes("<material>") ? adAnswer(p, o) : undefined;
     if (ad !== undefined) return ad;
     /* un test poate pune el răspunsul: [ce scrie în cerere, ce răspunde Claude] */

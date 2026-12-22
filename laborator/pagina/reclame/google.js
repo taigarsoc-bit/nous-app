@@ -234,9 +234,9 @@ const G_CLICK =
   / (?:(?:da(?:ti)?|dai) (?:un )?(?:clic|click)|(?:clic|click) (?:aici|acum|here)|apasa(?:ti)? (?:aici|pe (?:reclama|anunt|link|buton)[a-z]*))(?= )|^ (?:clic|click) (?:pentru|pe|si|ca)(?= )/;
 const G_BAIT =
   / (?:(?:nu|n) (?:o sa |vei |veti )(?:(?:iti|ti|va) (?:vina|vine) sa )?(?:crezi|crede|credeti)|nu (?:iti|ti|va) vine sa (?:crezi|credeti)|(?:afla|descopera|dezvaluim) secret[a-z]*|secretul (?:pe care|ascuns|nespus)|ce nu (?:(?:iti|ti|va) spun[a-z]*|vor sa (?:stii|afli))|vezi ce s a intamplat|(?:medicii|doctorii) (?:il|o|le) urasc|socant[a-z]*|scandal[a-z]*)(?= )/;
-/* se termină înainte de capăt: „…”, o virgulă, „și”, „pentru”; „C++” și „18+” sunt întregi */
+/* se termină înainte de capăt: „…”, o virgulă, „și”, „pentru”; „C++”, „18+” și „Poze înainte și după” sunt întregi */
 const G_CUT =
-  /(?:…|\.\.\.|[,;:&-]|\s\+)$| (?:si|sau|iar|dar|cu|de|la|pe|in|din|pentru|fara|prin|spre|catre|ca|sa|un|al|ale|despre|dupa|peste)$/;
+  /(?:…|\.\.\.|[,;:&-]|\s\+)$| (?:si|sau|iar|dar|cu|de|la|pe|in|din|pentru|fara|prin|spre|catre|ca|sa|un|al|ale|despre|(?<!\binainte si )dupa|peste)$/;
 /* începe ca o continuare a altui rând */
 const G_TAIL =
   /^(?:si|iar|dar|insa|sau|plus|deci|de aceea|asa ca|pentru ca|fiindca|acesta|aceasta|acestea|acestia)\b/;
@@ -665,6 +665,7 @@ function readSet(v, ctx) {
       act: "",
       set,
       pins,
+      hits: hitsOf(v.lovituri),
       ...(T ? { test: { what: cut(T.ce, 220), why: cut(txtOf(T.de_ce) || "", 220) } } : {}),
     };
   main.score = adScore(doc, main);
@@ -672,6 +673,8 @@ function readSet(v, ctx) {
     set: true,
     main,
     alts: [],
+    ...(txtOf(v.om) ? { om: cut(v.om, 300) } : {}),
+    cap: readCap(v.cap),
     refused: refused.slice(0, 24),
     gone: adList(v.scos, 5),
     lacks: adList(v.lipsesc, 5, 120),

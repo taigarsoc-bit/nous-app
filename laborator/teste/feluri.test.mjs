@@ -13,6 +13,7 @@ const names = [
   "adQuoted",
   "adviceSources",
   "advicePromptR",
+  "arsenalPrompt",
   "claimsPrompt",
   "extraPrompt",
   "growSet",
@@ -1645,8 +1646,12 @@ describe("altceva: propozițiile paginii se potrivesc și la un meniu", () => {
       rewrite: P.rewritePromptR(ctx),
       extra: P.extraPrompt(ctx, [{ head: "a", body: "b", act: "" }]),
     };
+    // Exemplele din arsenal sunt din toate meseriile; restul e scris pentru un om care nu vinde nimic.
+    const arsenal = P.arsenalPrompt(["text", "discutie"]);
+    assert.ok(all.rewrite.includes(arsenal));
     for (const [k, prompt] of Object.entries(all)) {
       const ours = prompt
+        .replace(arsenal, "")
         .replace("FELUL: altceva decât o reclamă", "")
         .replace("nu ca pe o reclamă", "");
       assert.doesNotMatch(ours, /magazin|cumpărător|reclam/i, k);
