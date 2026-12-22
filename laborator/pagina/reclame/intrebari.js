@@ -462,6 +462,10 @@ const adRisky = (c) => {
     (!fel.startsWith("sanatate") || !!c.say || rFind(adFlat(c.ce), R_HEALTH).length > 0)
   );
 };
+/* o îndoială în locul promisiunii: „încercăm să…”, „nu garantăm că…”. E cinstită, dar autorul n-a spus-o, iar pe cititor îl
+   sperie de la prima citire; mai bine spune ce face. */
+const R_WAVER =
+  /\b(?:incerc(?:am)?|nu (?:putem |pot |iti |va )?(?:garant|promit)[a-z]*|nu (?:reus|iese|merge|tine)[a-z]* (?:mereu|intotdeauna)|s-ar putea)\b/;
 /* ce ține de toată pagina (firma, returul din subsol) nu se repară în bucata scrisă aici */
 const adHere = (doc, id) => !(R_PAGES.includes(doc.kind) && R_WHOLE.includes(id));
 const adMust = ({ doc, A }) => [
@@ -476,7 +480,7 @@ const adMust = ({ doc, A }) => [
       const say = String(c.say || "")
         .replace(/\s*\([^)]*\)/g, "")
         .trim();
-      return `spus ca sigur, fără dovadă: „${c.ce}”${say ? `. Cinstit: ${say}` : ""}`;
+      return `spus ca sigur, fără dovadă: „${c.ce}”${say && !R_WAVER.test(foldKeep(say)) ? `. Cinstit: ${say}` : ""}`;
     }),
 ];
 function adTodo(ctx) {

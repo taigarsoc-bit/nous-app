@@ -842,6 +842,13 @@ describe("întrebările puse lui Claude", () => {
               have: null,
               say: "Ține mult. (Spune dinainte că nu ține mereu.)",
             },
+            {
+              ce: "scoate orice pată",
+              risc: "mare",
+              fel: "rezultat",
+              have: null,
+              say: "Încercăm să scoatem pata.",
+            },
             { ce: "119 lei", risc: "mare", fel: "preț și ofertă", have: null },
             { ce: "nu lasă urme pe umeri", risc: "mare", fel: "sănătate", have: null, say: null },
             {
@@ -863,6 +870,7 @@ describe("întrebările puse lui Claude", () => {
     // Sfatul din paranteză e pentru autor: scris în text, i-ar pune în gură o îndoială pe care n-a spus-o.
     assert.match(must, /„ține 10 ani”\. Cinstit: Ține mult\.$/m);
     assert.match(must, /fără să-i pui în gură îndoieli pe care nu le-a scris/);
+    assert.match(must, /„scoate orice pată”$/m);
     // Prețul scris de autor e al lui: nu se scoate fiindcă n-are o hârtie lângă el. La fel ce face produsul, dacă nu
     // promite că vindecă.
     assert.doesNotMatch(must, /„119 lei”|urme pe umeri/);
