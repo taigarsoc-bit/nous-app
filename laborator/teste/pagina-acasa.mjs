@@ -700,6 +700,9 @@ export function homeCases({ check, open, done, film, laws }) {
     assert.ok(
       (await tab.locator("#hFilter option").allTextContents()).includes("din alte sesiuni"),
     );
+    // Doar din altă sesiune: nu e nimic „pe larg”, iar „niciun clip încă” ar încurca.
+    assert.equal(await tab.isVisible("#histMore"), false);
+    assert.equal(await tab.isVisible("#hist .empty"), false);
     await tab.selectOption("#hFilter", "treceri");
     assert.match(await tab.innerText("#histPassed"), /Pagina rucsacului/);
     assert.equal(await tab.isVisible("#graph"), false);

@@ -642,6 +642,13 @@ button.ref:hover {
   flex-wrap: wrap;
   gap: 8px;
 }
+/* „niciun clip încă” sub o listă plină ar încurca */
+#histPassed:not(:empty) ~ #hist > .empty {
+  display: none;
+}
+#histMore {
+  margin-top: 32px;
+}
 .passlist {
   padding: 2px 14px;
 }
