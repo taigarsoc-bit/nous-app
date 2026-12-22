@@ -319,12 +319,14 @@ const hEvWord = (ev) => {
 const H_MYTH =
   /\b(?:9\d|100) (?:la suta )?(?:din )?.{0,40}(?:emoti|inconstient|subconstient)|(?:emoti|inconstient|subconstient).{0,60}\b(?:9\d|100)\b|amigdal|buton.{0,20}creier|creier.{0,30}(?:cumpar|reptil)|neuromarketing/;
 const H_MYTH_LAWS = ["fara-buton-de-cumparare", "emotie-din-produs"];
-const hLawLine = (e) => `${e.id} | ${hStWord(e.st)} | ${e.title}`;
+/* Lista pleacă la fiecare întrebare și are sute de rânduri: siguranța e un singur cuvânt, lămurit o dată deasupra ei. */
+const H_SHORT = { ține: "ține", mic: "puțin", contestat: "disputat", mort: "căzut" };
+const hLawLine = (e) => `${e.id} | ${H_SHORT[e.st] || "?"} | ${e.title}`;
 function hPickPrompt(text, laws, before = "") {
   return `Nous are ${laws.length} ${de(laws.length)}legi din psihologie și câteva zeci de reguli de publicare. Alege-le pe cele de care e nevoie ca să se răspundă cu dovezi la ultimul mesaj. Nu răspunzi la mesaj, doar alegi.
 ${H_DATA}
 
-LEGILE (id | cât de sigură e | titlu):
+LEGILE (id | cât de sigură e | titlu). „ține” = ține în studii, „puțin” = ajută puțin, „disputat” = studiile se bat cap în cap, „căzut” = n-a ținut când a fost refăcută, „?” = fără un studiu numărat:
 ${laws.map(hLawLine).join("\n")}
 
 REGULILE (cod | regula | de unde vine):
@@ -332,7 +334,7 @@ ${hRuleSets()
   .map(
     ([where, set]) =>
       `${where}:\n${Object.entries(set)
-        .map(([id, m]) => `${id} | ${m.name} | ${hEvWord(m.ev)}`)
+        .map(([id, m]) => `${id} | ${m.name} | ${m.ev.replace("regulă de ", "")}`)
         .join("\n")}`,
   )
   .join("\n")}
