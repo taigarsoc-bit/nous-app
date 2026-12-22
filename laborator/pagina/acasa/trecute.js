@@ -61,11 +61,14 @@ function hHistory() {
   hPassOption();
   const L = hRows({ all: "", film: "films", ad: "ads", treceri: "treceri" }[f] ?? "clips"),
     show = L.slice(0, H.more);
-  box.innerHTML = show.length
-    ? `<div class="card passlist">${show.map(hRowHtml).join("")}</div>${L.length > show.length ? hBtn("data-h-more", `Arată încă ${Math.min(20, L.length - show.length)}`, "ghost") : ""}`
-    : f === "treceri"
-      ? '<div class="empty">Nimic din alte sesiuni încă.</div>'
-      : "";
+  hPut(
+    box,
+    show.length
+      ? `<div class="card passlist">${show.map(hRowHtml).join("")}</div>${L.length > show.length ? hBtn("data-h-more", `Arată încă ${Math.min(20, L.length - show.length)}`, "ghost") : ""}`
+      : f === "treceri"
+        ? '<div class="empty">Nimic din alte sesiuni încă.</div>'
+        : "",
+  );
 }
 /* alegerea „din alte sesiuni” apare abia când e ceva acolo */
 function hPassOption() {

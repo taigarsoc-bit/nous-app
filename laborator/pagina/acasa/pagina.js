@@ -160,11 +160,19 @@ function hVariant(at) {
 }
 const H_DO = {
   hTry(i) {
-    const box = $("#hText");
-    box.value = H_TRY[i].t;
-    hFit();
-    box.focus({ preventScroll: true });
-    hNote("Apasă „Trimite” sau schimbă textul cum vrei.");
+    const box = $("#hText"),
+      own = box.value.trim();
+    /* exemplul nu șterge ce a scris omul */
+    if (hIn.imgs.length || hIn.video || (own && !H_TRY.some((x) => x.t === own)))
+      hNote("Ai deja ceva în căsuță. Trimite-l sau șterge-l, apoi încearcă exemplul.");
+    else {
+      box.value = H_TRY[i].t;
+      hFit();
+      hNote("Apasă „Trimite” sau schimbă textul cum vrei.");
+    }
+    /* pe telefon, tastatura ar acoperi butonul „Trimite” */
+    if (matchMedia("(pointer: fine)").matches) box.focus({ preventScroll: true });
+    hToTop();
   },
   hOut(i) {
     const x = i === "video" ? hIn.video : hIn.imgs.splice(+i, 1)[0];

@@ -70,7 +70,6 @@ async function hKeepIt(t, yes) {
         data: new Date().toISOString(),
         de_unde: "pagina",
       });
-      m.id = id;
     } catch (err) {
       t.nota = `Nu s-a salvat (${err?.message || err?.code || "baza nu răspunde"}). Mai apasă o dată.`;
       hDrawTurn(t);

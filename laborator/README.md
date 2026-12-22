@@ -146,7 +146,8 @@ ponderile de început.
 
 - `discutii/<id>`: o discuție, `{ titlu, inceput, data, mesaje }`, cu cel mult 40 de mesaje. Un mesaj ține ce a scris omul, ce
   a înțeles pagina și răspunsul; rezultatul unui filtru e doar numele documentului (`doc: "ads/…"`), iar pozele, doar numele
-  lor din `assets`.
+  lor din `assets`. `n` e ora la care a fost pus mesajul și îi ține loc de nume, iar `v`, ora ultimei schimbări: după ele se
+  unesc mesajele când aceeași discuție e deschisă și pe telefon, și pe calculator.
 - `treceri/<id>`: ce a trecut prin filtre în altă sesiune Claude a omului. Pagina doar citește de aici, verifică fiecare câmp
   și arată aceeași fișă. Forma: `{ data, fel, nume, de_unde, opreste, nu, merge, varianta, sigur }`. `data` e o dată ISO; `fel`
   e unul dintre felurile paginii (`clip`, `film`, `postare`, `pagina-produs`…) sau un cuvânt; `opreste` și `nu` sunt liste de

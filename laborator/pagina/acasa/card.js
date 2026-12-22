@@ -472,9 +472,10 @@ function hChips(c, fel) {
 }
 
 /* ---------- fișa ---------- */
-/* cât mai e de făcut la o analiză; la filme, întrebarea scumpă se pune doar pentru fișa deschisă */
+/* mai e ceva de făcut la analiza asta? */
 const hHalf = (doc) =>
   !!hA(doc).partial ||
+  !Array.isArray(hA(doc).rules) ||
   (isAd(doc) ? failedR(doc) : isFilm(doc) ? failedF(doc) : failedParts(doc)).some(
     (k) => k !== "calib",
   );
@@ -484,13 +485,18 @@ const H_WORD = {
   bine: "bine",
   jumatate: "neterminat",
 };
-/* cuvântul din listă, fără restul fișei */
+/* Cuvântul din listă, fără restul fișei. La un film, întrebarea întreagă împarte din nou tot textul, prea mult pentru fiecare
+   rând din listă; un pas picat se vede și din starea lui. */
 function hWord(raw) {
   const doc = hTidy(raw),
     A = hA(doc);
   if ((isAd(doc) ? hAdStops(doc) : hStopsTalk(doc)).length) return "stop";
   if ((isAd(doc) ? hBadAd(doc) : hBadTalk(doc)).length) return "repara";
-  return A.partial || !Array.isArray(A.rules) ? "jumatate" : "bine";
+  const half =
+    isFilm(doc) && Array.isArray(A.rules) && !A.partial
+      ? Object.values(A.state || {}).some((x) => x?.s === "err")
+      : hHalf(doc);
+  return half ? "jumatate" : "bine";
 }
 function hCard(raw) {
   const doc = hTidy(raw),
@@ -588,10 +594,10 @@ function hFrom(l) {
 }
 /* textul de copiat, cu locurile de completat la vedere */
 const hGaps = (t) => esc(t).replace(/\[\s*de (?:completat|verificat)[^\]]*\]/gi, "<mark>$&</mark>");
-/* punctul de la capăt, dacă nu e deja unul acolo */
 /* pe buton, un titlu lung de lege se taie la un cuvânt întreg; întrebarea pleacă întreagă */
 const hBrief = (q) =>
   q.replace(/(„[^”]{0,34}[^”\s,.])[\s,.][^”]*”/, (t, a) => (t.length > 44 ? `${a}…”` : t));
+/* punctul de la capăt, dacă nu e deja unul acolo */
 const hDot = (t) => (/[.!?…:][”"]?$/.test(t) ? t : `${t}.`);
 const hHead = (t) => `<b>${esc(/[.!?…”]$/.test(t) ? t : `${t}.`)}</b>`;
 const hRow = (x) =>

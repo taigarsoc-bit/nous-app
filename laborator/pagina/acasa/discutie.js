@@ -47,7 +47,10 @@ function hBody(talk) {
 }
 const hToSave = new Set();
 let hSaving = null;
-function hSave() {
+/* t = mesajul care s-a schimbat; după ora din `v` se știe care variantă a lui e mai nouă, dacă discuția e deschisă și pe
+   alt ecran */
+function hSave(t) {
+  if (t) t.v = Date.now();
   if (!S.db || !S.canEdit || !H.talk?.mesaje.length) return hSaving;
   H.talk.data = new Date().toISOString();
   hToSave.add(H.talk);
@@ -70,6 +73,7 @@ function hSave() {
 }
 /* o discuție citită din bază: doar ce are forma așteptată */
 const H_STARE = ["gata", "lucreaza", "cere", "gresit", "oprit"];
+const H_FLAGS = ["scurtat", "alege", "local", "vq"];
 function hReadTalk(d) {
   if (!isObj(d) || typeof d.id !== "string" || !Array.isArray(d.mesaje)) return null;
   const str = (v, n) => (typeof v === "string" ? v.slice(0, n) : ""),
@@ -77,8 +81,9 @@ function hReadTalk(d) {
       .slice(-H_MAX)
       .map((m, i) => ({
         n: Number.isInteger(m.n) ? m.n : i + 1,
+        v: Number.isInteger(m.v) ? m.v : 0,
         la: str(m.la, 40),
-        om: str(m.om, 24000),
+        om: str(m.om, 200000),
         fel: hHas(m.fel) ? m.fel : "",
         nume: str(m.nume, 90),
         stare: H_STARE.includes(m.stare) ? m.stare : "gata",
@@ -96,7 +101,9 @@ function hReadTalk(d) {
         ...(typeof m.ce === "string" ? { ce: str(m.ce, 200) } : {}),
         ...(typeof m.sub === "string" ? { sub: str(m.sub, 40) } : {}),
         ...(typeof m.cerere === "string" ? { cerere: str(m.cerere, 300) } : {}),
-        ...(m.scurtat ? { scurtat: true } : {}),
+        ...(Number.isInteger(m.inloc) ? { inloc: m.inloc } : {}),
+        ...(m.cate > 0 ? { cate: Math.min(Math.round(m.cate), R_PICS) } : {}),
+        ...Object.fromEntries(H_FLAGS.filter((k) => m[k]).map((k) => [k, true])),
         ...(isObj(m.minte)
           ? {
               minte: {
@@ -110,6 +117,8 @@ function hReadTalk(d) {
             }
           : {}),
       }));
+  /* numărul e și numele mesajului pe ecran, deci nu se poate repeta */
+  if (new Set(mesaje.map((m) => m.n)).size < mesaje.length) mesaje.forEach((m, i) => (m.n = i + 1));
   return mesaje.length
     ? {
         id: d.id,
@@ -127,11 +136,26 @@ function hTalksIn(list) {
     .sort((a, b) => b.data.localeCompare(a.data));
   const now = H.talk && H.talks.find((x) => x.id === H.talk.id);
   if (!H.talk && !H.fresh && H.talks[0]) H.talk = hWake(H.talks[0]);
-  /* aceeași discuție, schimbată pe alt ecran; una la care se lucrează aici nu se ia peste */
-  else if (now && now.data > H.talk.data && !H.live.size && !hSaving && !hToSave.size)
-    H.talk = hWake(now);
+  else if (now) hMeet(hWake(now));
   hFirstTalk();
   hDraw();
+}
+/* Aceeași discuție poate fi deschisă pe telefon și pe calculator, iar fiecare scrie documentul întreg. Ca niciunul să nu
+   șteargă ce a pus celălalt, de acolo se iau mesajele care lipsesc aici și variantele mai noi; la ce se lucrează aici nu se
+   umblă. */
+function hMeet(now) {
+  const mine = new Map(H.talk.mesaje.map((m) => [m.n, m])),
+    there = new Map(now.mesaje.map((m) => [m.n, m]));
+  for (const [n, m] of there)
+    if (!mine.has(n) || (m.v > mine.get(n).v && !H.live.has(n))) mine.set(n, m);
+  const gone = new Set([...mine.values()].map((m) => m.inloc));
+  H.talk.mesaje = [...mine.values()]
+    .filter((m) => !gone.has(m.n))
+    .sort((a, b) => a.n - b.n)
+    .slice(-H_MAX);
+  if (now.data > H.talk.data) H.talk.data = now.data;
+  /* ce lipsește acolo se scrie din nou; mesajele mai vechi decât primul de acolo au fost scoase ca să încapă */
+  if (H.talk.mesaje.some((m) => m.n > now.mesaje[0].n && !(there.get(m.n)?.v >= m.v))) hSave();
 }
 /* un mesaj rămas „în lucru” de la o pagină închisă nu mai lucrează nimeni la el */
 function hWake(talk) {
@@ -174,13 +198,15 @@ async function hSend(text, { imgs = [], video = null, fel = "", despre = "", num
   }
   const talk = hTalkNow(),
     t = {
-      n: Math.max(0, ...talk.mesaje.map((m) => m.n)) + 1,
+      /* ora, ca două ecrane să nu dea același număr la două mesaje */
+      n: Math.max(Date.now(), ...talk.mesaje.map((m) => m.n + 1)),
       la: new Date().toISOString(),
       om: text,
       fel,
       nume,
       stare: "lucreaza",
       ...(video ? { video: video.name } : {}),
+      ...(imgs.length ? { cate: imgs.length } : {}),
       ...(despre ? { despre } : {}),
     };
   /* mesajul care aștepta o completare e înlocuit de cel completat */
@@ -188,16 +214,18 @@ async function hSend(text, { imgs = [], video = null, fel = "", despre = "", num
   if (
     last?.stare === "cere" &&
     !last.alege &&
-    ((last.om && text.includes(last.om)) || (video && video.name === last.video))
+    ((last.om && text.includes(last.om)) ||
+      (video && video.name === last.video) ||
+      (!last.om && last.cate && imgs.length))
   )
-    talk.mesaje.pop();
+    t.inloc = talk.mesaje.pop().n;
   talk.mesaje.push(t);
   if (talk.mesaje.length > H_MAX) talk.mesaje.shift();
   talk.titlu ||= hTitle(text, 60) || (video ? video.name : "O poză");
   H.files.set(t.n, { imgs, video });
   H.live.set(t.n, { txt: "Mă uit ce e…" });
   hDraw();
-  hSave();
+  hSave(t);
   await hHandle(t);
   return t;
 }
@@ -205,10 +233,20 @@ async function hHandle(t) {
   try {
     await hCaps;
     await hBring(t);
-    /* un video nu se păstrează nicăieri: după reîncărcare trebuie pus din nou */
-    if (t.video && !H.files.get(t.n)?.video) {
+    /* Un video nu se păstrează nicăieri, iar pozele abia după ce le-a primit Claude: după reîncărcare trebuie puse din nou.
+       Altfel aș judeca doar textul, fără să spun. */
+    const had = H.files.get(t.n),
+      lost =
+        t.video && !had?.video
+          ? "Videoul nu mai e în pagină. Pune-l"
+          : t.cate && !had?.imgs?.length
+            ? t.cate === 1
+              ? "Poza nu mai e în pagină. Pune-o"
+              : "Pozele nu mai sunt în pagină. Pune-le"
+            : "";
+    if (lost) {
       t.stare = "cere";
-      t.spus = "Videoul nu mai e în pagină. Pune-l din nou în căsuță, cu tot cu text.";
+      t.spus = `${lost} din nou ${t.om ? "lângă text" : "în căsuță"} și trimite încă o dată.`;
       hGiveBack(t);
     } else if (!hHas(t.fel)) await hKnow(t);
     if (t.stare === "lucreaza" && hHas(t.fel)) {
@@ -229,7 +267,7 @@ async function hHandle(t) {
     /* s-a terminat sub un mesaj mai nou: rămâne deschis, ca rezultatul să nu se strângă tocmai când a venit */
     if (H.talk?.mesaje.at(-1) !== t) H.open.add(t.n);
     hDraw();
-    hSave();
+    hSave(t);
     hSay(hOutcome(t));
   }
 }
@@ -658,7 +696,7 @@ S.onResult = (doc, live) => {
   /* de la primul pas se știe unde se salvează: dacă pagina se închide acum, mesajul își găsește analiza și o continuă */
   if (live && H.run && H.run.doc !== ref && S.db) {
     H.run.doc = ref;
-    hSave();
+    hSave(H.run);
   }
   const t = (H.talk?.mesaje || []).findLast((m) => m.doc === ref);
   if (live && !H.run && t) {
@@ -697,6 +735,8 @@ async function hRekind(t, fel) {
     hStop(t);
     while (H.live.has(t.n)) await hSleep(100);
   }
+  H.live.set(t.n, { txt: "O iau de la capăt…" });
+  hDraw();
   const d = t.doc && hDocOf(t.doc),
     full = H.files.get(t.n)?.text || (t.scurtat && d && hSource0(d)),
     wrong = H.made.get(t.n);
@@ -728,7 +768,6 @@ async function hRekind(t, fel) {
     delete t[k];
   Object.assign(t, { fel, stare: "lucreaza" });
   t.nume ||= hFmt(fel) ? hNameFrom(t.om, fel) : "";
-  H.live.set(t.n, { txt: "O iau de la capăt…" });
   hDraw();
   await hHandle(t);
 }

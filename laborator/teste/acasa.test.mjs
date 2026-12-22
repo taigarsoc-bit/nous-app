@@ -361,6 +361,31 @@ describe("fișa, aceeași pentru orice a trecut prin filtre", () => {
     assert.match(home.hCardHtml(home.hCard(doc)), /Nimic de reparat până aici/);
     assert.match(home.hCard(doc).sigur, /nu e întreagă/);
   });
+  it("cuvântul din listă e cel de pe fișă, și când un pas n-a mers", () => {
+    const words = new Set();
+    for (const make of [adDoc, photoDoc, clipDoc, filmDoc])
+      for (const clean of [false, true])
+        for (const change of [
+          () => {},
+          (A) => (A.partial = true),
+          (A) => (A.state = { ...A.state, psych: { s: "err", m: "fără net" } }),
+          (A) => delete A.rules,
+        ]) {
+          const doc = make(),
+            A = doc.analysis;
+          if (clean) {
+            A.advice = [];
+            A.claims = { items: [] };
+            A.rules = A.rules.map((r) => ({ ...r, ok: true }));
+            if (A.facts) A.facts = { items: [] };
+          }
+          change(A);
+          const word = home.hWord(doc);
+          assert.equal(word, home.hCard(doc).stare, `${make.name}, ${clean}, ${change}`);
+          words.add(word);
+        }
+    assert.deepEqual([...words].sort(), ["bine", "jumatate", "repara", "stop"]);
+  });
   it("documentele vechi, fără psihologie sau fără text nou, se văd și ele", () => {
     const clip = clipDoc(),
       A = clip.analysis;

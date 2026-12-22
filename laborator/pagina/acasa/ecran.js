@@ -67,7 +67,9 @@ function hPicsHtml(t) {
     L = src.length ? src : (t.poze || []).map((id) => "/_blob/" + encodeURIComponent(id));
   return L.length
     ? `<div class="mini">${L.map((u, i) => `<img src="${esc(u)}" alt="Poza ${i + 1} pusă de tine">`).join("")}</div>`
-    : "";
+    : t.cate
+      ? `<p class="small">${t.cate === 1 ? "Cu o poză, care nu s-a păstrat" : `Cu ${t.cate} poze, care nu s-au păstrat`}.</p>`
+      : "";
 }
 function hYou(t) {
   const long = t.om.length > 240 || t.om.split("\n").length > 4,
@@ -167,12 +169,12 @@ function hDrawTurn(t) {
     e.id = "hT" + t.n;
     e.className = full ? "card turn" : "card turn old";
     e.innerHTML = full ? H_PARTS : "<summary></summary>";
-    if (!full) e.dataset.hOld = t.n;
+    /* de aici încolo îl deschide și îl închide doar omul */
+    if (!full) Object.assign(e, { open: H.open.has(t.n) }).dataset.hOld = t.n;
     if (had) hKeepFocus(() => had.replaceWith(e));
   }
   if (!full) {
     hPut(e.firstElementChild, `${hShort(t)}<span class="small">${esc(hWhen(t.la))}</span>`);
-    e.open = H.open.has(t.n);
     if (!e.open) {
       e.querySelector(".in2")?.remove();
       return e;
@@ -254,6 +256,8 @@ function hTalkBar() {
   const box = $("#hBar");
   if (!box) return;
   const old = H.talks.filter((x) => x.id !== H.talk?.id).slice(0, 10),
-    busy = H.live.size ? " disabled" : "";
-  box.innerHTML = `${H.saveErr ? `<p class="warn">Discuția nu se salvează acum: ${esc(H.saveErr)}. Rămâne doar pe ecran.</p>` : ""}${H.talk?.mesaje.length ? `<div class="row">${hBtn(`data-h-new${busy}`, "Începe o discuție nouă", "lnk")}${busy ? '<span class="small">După ce termin ce e în lucru.</span>' : ""}</div>` : ""}${old.length ? `<details class="talks"><summary>Discuții mai vechi (${old.length})</summary>${old.map((x) => hBtn(`data-h-talk="${esc(x.id)}"${busy}`, `<span class="nm">${esc(x.titlu || "Fără titlu")}</span><span class="small">${esc(hWhen(x.data))}</span>`, "pick1")).join("")}</details>` : ""}`;
+    busy = H.live.size ? " disabled" : "",
+    /* lista deschisă de om nu se strânge când se schimbă ceva prin pagină */
+    open = box.querySelector(".talks")?.open ? " open" : "";
+  box.innerHTML = `${H.saveErr ? `<p class="warn">Discuția nu se salvează acum: ${esc(H.saveErr)}. Rămâne doar pe ecran.</p>` : ""}${H.talk?.mesaje.length ? `<div class="row">${hBtn(`data-h-new${busy}`, "Începe o discuție nouă", "lnk")}${busy ? '<span class="small">După ce termin ce e în lucru.</span>' : ""}</div>` : ""}${old.length ? `<details class="talks"${open}><summary>Discuții mai vechi (${old.length})</summary>${old.map((x) => hBtn(`data-h-talk="${esc(x.id)}"${busy}`, `<span class="nm">${esc(x.titlu || "Fără titlu")}</span><span class="small">${esc(hWhen(x.data))}</span>`, "pick1")).join("")}</details>` : ""}`;
 }
