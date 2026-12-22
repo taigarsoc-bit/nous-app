@@ -283,3 +283,7 @@ export const helpNow = [
   "Cineva te lovește: 0800 500 333. Gratuit, zi și noapte.",
   "Spune-i și unui om apropiat sau unui medic. Dacă e vorba de altcineva, rămâi aproape și sunați împreună.",
 ].join("\n\n");
+
+/** Aceeași regulă pentru orice model care răspunde în numele lui Nous: cuvintele de mai sus nu le prind pe toate. */
+export const helpRule = `Dacă omul spune, cu orice cuvinte și cu orice greșeli de tastare, că vrea să moară, că își face rău, că e lovit sau abuzat, ori că un om apropiat trece prin asta, lași orice altceva: nicio lege, niciun studiu, nicio pârghie, nicio notă. La fel dacă a spus-o mai devreme în discuție. Răspunzi cald și scurt, cu numerele de aici și fără altele, și nu cu „nimic nou”:
+${helpNow}`;

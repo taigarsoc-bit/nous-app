@@ -16,10 +16,14 @@ export const part10: Entry[] = [
     evidence:
       "Bechara, Damasio, Damasio și Anderson, Cognition, 1994. Pacienții cu leziune ventromedială continuă pachetele care dau câștig mare și pierdere și mai mare. Oamenii sănătoși trec pe pachetele sigure. Ce înseamnă asta e în discuție. Maia și McClelland, PNAS, 2004, câte 20 de studenți pe condiție: cine alege bine poate spune, aproape mereu, ce pachete sunt bune. Fellows și Farah, Cerebral Cortex, 2005 (am citit rezumatul): greșeala pacienților pare să vină mai ales din greutatea de a-și schimba alegerea, iar în același joc au ales prost și pacienți cu altă zonă din față lovită. Dunn, Dalgleish și Lawrence, 2006: ipoteza are nevoie de dovezi noi ca să rămână în picioare. Simonovic și colegii, 2019, 20 de studii, 1.364 de oameni sănătoși: reacția pielii s-a legat slab de alegeri mai bune, r = 0,22. Între pachetele bune și cele proaste, reacția s-a deosebit abia cu r = 0,10, iar acolo par să lipsească studii nepublicate.",
     signature: "Știe argumentele și tot alege varianta care arată bine acum și doare mai târziu.",
-    recognize: "Dacă omul poate recita pro și contra și tot ia câștigul de acum, poate nu-i lipsește logica, ci o miză simțită.",
-    design: "Fă costul viitor simțit acum: o sumă, un om, o urmare concretă. Nu un tabel. Studiile de aici nu au testat sfatul.",
-    refuse: "Nu fabrica o emoție ca să înlocuiești o alegere. Un semnal mincinos e o capcană, nu un ajutor.",
-    limits: "Sunt șase pacienți și un joc cu cărți, nu viața. Semnalul din corp e o ipoteză contestată: oamenii sănătoși știau și conștient ce pachete sunt bune. Legea nu spune că fără emoție nu poți hotărî și nu dă niciun procent de «decizii emoționale». În joc au greșit și pacienți cu alte leziuni în față, iar o îndoială obișnuită nu e o boală a creierului.",
+    recognize:
+      "Dacă omul poate recita pro și contra și tot ia câștigul de acum, poate nu-i lipsește logica, ci o miză simțită.",
+    design:
+      "Fă costul viitor simțit acum: o sumă, un om, o urmare concretă. Nu un tabel. Studiile de aici nu au testat sfatul.",
+    refuse:
+      "Nu fabrica o emoție ca să înlocuiești o alegere. Un semnal mincinos e o capcană, nu un ajutor.",
+    limits:
+      "Sunt șase pacienți și un joc cu cărți, nu viața. Semnalul din corp e o ipoteză contestată: oamenii sănătoși știau și conștient ce pachete sunt bune. Legea nu spune că fără emoție nu poți hotărî și nu dă niciun procent de «decizii emoționale». În joc au greșit și pacienți cu alte leziuni în față, iar o îndoială obișnuită nu e o boală a creierului.",
     tags: ["damasio", "somatic", "emotie", "decizie", "ventromedial", "iowa"],
     related: ["sisteme-duale", "heuristica-afect", "prospect"],
   },
@@ -37,11 +41,16 @@ export const part10: Entry[] = [
       "Westen și colegii, 2006: la 30 de partizani, amenințarea la propriul candidat a activat prefrontalul ventromedial, cingulatul, insula și orbitalul. Dorsolateralul, asociat cu raționamentul rece, nu a crescut.",
     evidence:
       "Journal of Cognitive Neuroscience, 2006, 18:1947–1958. n = 30, alegerile din 2004, SUA. E un studiu de imagistică, nu un recensământ. Spune unde se aprinde rețeaua, nu că «oamenii nu gândesc». Imagistica de grup din acei ani are și probleme de prag, vezi auditul fMRI.",
-    signature: "Aceeași faptă, două verdicte, după tricou. După justificare, o ușurare, ca și cum s-a închis un cont.",
-    recognize: "Dacă argumentul tău e respins doar când lovește echipa, nu ai o problemă de cifre. Ai o problemă de identitate.",
-    design: "Începe din valoarea lui, nu din atacul la omul lui. O poveste în care el rămâne cine crede că este trece mai departe decât un tabel.",
-    refuse: "Nu folosi loialitatea ca să ascunzi o faptă. Apărarea identității nu face fapta adevărată.",
-    limits: "30 de oameni într-un scaner nu sunt un electorat. Nu există un «comutator al rațiunii» stins. Efectul e despre miză personală, nu despre prostie.",
+    signature:
+      "Aceeași faptă, două verdicte, după tricou. După justificare, o ușurare, ca și cum s-a închis un cont.",
+    recognize:
+      "Dacă argumentul tău e respins doar când lovește echipa, nu ai o problemă de cifre. Ai o problemă de identitate.",
+    design:
+      "Începe din valoarea lui, nu din atacul la omul lui. O poveste în care el rămâne cine crede că este trece mai departe decât un tabel.",
+    refuse:
+      "Nu folosi loialitatea ca să ascunzi o faptă. Apărarea identității nu face fapta adevărată.",
+    limits:
+      "30 de oameni într-un scaner nu sunt un electorat. Nu există un «comutator al rațiunii» stins. Efectul e despre miză personală, nu despre prostie.",
     tags: ["westen", "partizan", "motivat", "fmri", "candidat", "identitate"],
     related: ["ratiune-identitara", "identitate-sociala", "confirmare"],
   },
@@ -60,12 +69,15 @@ export const part10: Entry[] = [
     evidence:
       "Regan, 1971: 81 de bărbați recrutați, 77 analizați. După o cola nesolicitată, media a fost 1,73 bilete, față de 1,08 când cola o dăduse experimentatorul și 0,92 fără cadou. Efectul a ținut și când oamenii nu-l plăceau pe vânzător. Cialdini a făcut din asta primul principiu. Mărimea variază. Un cadou vizibil ca truc slăbește efectul.",
     signature: "Primești ceva mic, apoi vine cererea. Refuzul se simte urât, nu calculat.",
-    recognize: "Dacă darul a venit înaintea cererii și nu l-ai cerut, e reciprocitate, nu generozitate.",
-    design: "Dă ceva care e chiar folositor și spune că nu obligă. O favoare cu nota de plată ascunsă nu e un dar.",
+    recognize:
+      "Dacă darul a venit înaintea cererii și nu l-ai cerut, e reciprocitate, nu generozitate.",
+    design:
+      "Dă ceva care e chiar folositor și spune că nu obligă. O favoare cu nota de plată ascunsă nu e un dar.",
     refuse: "Nu trimite cadouri ca să cumperi un da. Datoria fabricată nu e consimțământ.",
-    limits: "Nu orice cafea cumpără un vot. Oamenii care văd tehnica o resping. În unele culturi refuzul unui dar e politicos.",
+    limits:
+      "Nu orice cafea cumpără un vot și nu orice gest se întoarce: un telefon de mulțumire dat donatorilor n-a adus donații în plus (vezi „Telefonul de mulțumire n-a adus donații în plus”). Oamenii care văd tehnica o resping. În unele culturi refuzul unui dar e politicos.",
     tags: ["reciprocitate", "cialdini", "dar", "datorie", "regan"],
-    related: ["norme-dovada", "consistenta", "autoritate"],
+    related: ["norme-dovada", "consistenta", "autoritate", "apel-de-multumire"],
   },
   {
     id: "simpatie",
@@ -83,11 +95,20 @@ export const part10: Entry[] = [
       "După câteva minute de vorbă, oamenii au acceptat mai des un favor (Burger și colegii, Personality and Social Psychology Bulletin, 2001). Altă echipă a văzut, în mai multe studii de teren, că o cerere trece mai ușor după o discuție decât după ce vorbește doar unul (Doliński și colegii, aceeași revistă, 2001). Oamenii au acceptat mai des și când credeau că au aceeași zi de naștere sau același prenume cu cel care cere (Burger și colegii, aceeași revistă, 2004); ceva asemănător au găsit și Martin și Guéguen (Social Behavior and Personality, 2013). Complimentele au crescut și ele acordul, dar nu prin simpatie (Grant, Fabrigar și Lim, Basic and Applied Social Psychology, 2010). La ultimele patru am citit rezumatul. La vânzarea pe ecran, două studii arată altceva. Hartmann și colegii, Journal of Marketing Research, 2021, peste 250.000 de postări: pozele cu fața omului lângă produs au strâns mai multe aprecieri, cele cu produsul ținut în mână, mai multe comentarii de cumpărare. Pe 622 de reclame la electronice mici, poza cu mâna a mers cu circa 13% mai multe clicuri decât cea cu fața. Într-un experiment cu 750 de oameni și un burger, dorința de cumpărare a fost 4,81 din 7 la poza cu fața, 5,21 la poza cu mâna și 4,65 la produsul singur. Bharadwaj și colegii, Journal of Marketing, 2022 (am citit rezumatul), 99.451 de prezentări în direct: orice emoție arătată de vânzător, și bucuria, s-a legat de vânzări mai mici.",
     signature: "Da-ul vine înaintea argumentului, și vine cu un zâmbet.",
     recognize: "Dacă ți-a plăcut omul și abia apoi ai auzit cererea, ai luat-o pe ruta simpatiei.",
-    design: "Fii clar și respectuos. Nu cumpăra plăcerea: o cerere cinstită nu are nevoie de un compliment ca să treacă. La o poză de vânzare, încearcă produsul ținut în mână, nu doar fața omului lângă el.",
+    design:
+      "Fii clar și respectuos. Nu cumpăra plăcerea: o cerere cinstită nu are nevoie de un compliment ca să treacă. La o poză de vânzare, încearcă produsul ținut în mână, nu doar fața omului lângă el.",
     refuse: "Nu fabrica asemănare și nu flata ca să deschizi o ușă. Simpatia mimată e o mască.",
-    limits: "Studiile sunt pe favoruri mici. La o decizie cu miză mare, gândită pe îndelete, plăcerea contează probabil mai puțin. Nu muta legea la poze și clipuri de vânzare: acolo fața omului a strâns aprecieri, iar produsul ținut în mână a adus mai multă dorință de cumpărare.",
+    limits:
+      "Studiile sunt pe favoruri mici, nu pe păreri: oamenii ascultați cu răbdare l-au plăcut mai mult pe cel din fața lor, dar nu s-au lăsat convinși mai ușor (vezi „Dacă îl asculți, omul te place mai mult, dar nu pare să se lase convins mai ușor”). La o decizie cu miză mare, gândită pe îndelete, plăcerea contează probabil mai puțin. Nu muta legea la poze și clipuri de vânzare: acolo fața omului a strâns aprecieri, iar produsul ținut în mână a adus mai multă dorință de cumpărare.",
     tags: ["simpatie", "cialdini", "placere", "asemanare", "compliment", "liking"],
-    related: ["identitate-sociala", "autoritate", "ruta-periferica", "produs-in-mana"],
+    related: [
+      "identitate-sociala",
+      "autoritate",
+      "ruta-periferica",
+      "produs-in-mana",
+      "urechea-si-argumentul",
+      "capete-calde",
+    ],
     protocols: [
       {
         cite: "Burger, Soroka, Gonzago, Murphy & Somervell, PSPB, 2001, studiul 1",
@@ -115,8 +136,10 @@ export const part10: Entry[] = [
     signature: "«Noi, ai locului» înainte de orice cerere. Ieșirea pare că te scoate din neam.",
     recognize: "Dacă mesajul te primește în familie înainte să-ți spună ce vrea, e unitate.",
     design: "Apartenența reală se spune o dată, cinstit. Nu o închiria ca să vinzi.",
-    refuse: "Nu inventa o familie ca să închizi refuzul. «Ești de-al nostru sau ești trădător» nu e unitate. E o capcană.",
-    limits: "Unitatea nu mișcă pe cineva a cărui identitate e construită împotriva grupului pe care i-l oferi.",
+    refuse:
+      "Nu inventa o familie ca să închizi refuzul. «Ești de-al nostru sau ești trădător» nu e unitate. E o capcană.",
+    limits:
+      "Unitatea nu mișcă pe cineva a cărui identitate e construită împotriva grupului pe care i-l oferi.",
     tags: ["unitate", "cialdini", "noi", "familie", "loialitate"],
     related: ["identitate-sociala", "fundamente-morale", "simpatie"],
     protocols: [
@@ -133,30 +156,41 @@ export const part10: Entry[] = [
     id: "presuasiune",
     domain: "strategie",
     node: "pfc",
-    title: "Ce se întâmplă înainte de mesaj",
+    title: "Un cuvânt strecurat în treacăt n-a mai avut efect la alți cercetători",
     kicker: "Cialdini · pre-suasiune",
     summary:
-      "Momentul dinaintea frazei schimbă ce auzi în frază. O întrebare, o imagine, un cuvânt pus înainte deschide o ușă și închide alta.",
+      "Se spune că omul poate fi pregătit pe nesimțite: un cuvânt, o imagine sau o întrebare strecurată chiar înaintea rugăminții i-ar schimba răspunsul. Studiile se bat cap în cap. Adunate, arată un efect, dar când alte echipe le-au refăcut, fără autorii lor, în medie n-a ieșit nimic. Nu te baza pe pregătiri ascunse. Mai bine pune un mesaj clar, pe față, chiar lângă gestul pe care îl aștepți; într-un spital, asta a mers.",
     mechanism:
-      "Atenția e canalul. Ce e în față în secunda dinainte devine criteriul cu care judeci ce urmează. Nu convinge. Pregătește.",
+      "Ideea e că ce ai în minte în clipa aceea devine criteriul după care judeci ce urmează. Cercetătorii îi spun amorsare (în engleză, priming). E explicația unui efect care, la refacere, de cele mai multe ori n-a mai apărut.",
     substrate:
-      "Primește, apoi evaluează. Un indiciu recent crește accesibilitatea unei idei. E același mecanism ca ancorarea și ca disponibilitatea, mutat cu o secundă mai devreme.",
+      "Nu e o scanare a creierului. După un cuvânt sau o imagine văzută în treacăt s-a numărat un gest mărunt ori câte răspunsuri bune dă omul la întrebări de cultură generală.",
     evidence:
-      "Cialdini, Pre-Suasion, 2016, adună studii de primire și de canalizare a atenției. Unele efecte de primire din acei ani nu s-au ținut la replicare. Direcția e reală: contextul dinainte schimbă interpretarea. Mărimea, nu. Nu trata cartea ca pe o lege.",
-    signature: "Înainte de cerere, o întrebare care nu pare o cerere. După, cererea pare consecința ta.",
-    recognize: "Dacă ți s-a pus o întrebare care îți ocupă mintea chiar înainte de mesaj, mesajul nu a început cu mesajul.",
-    design: "Spune contextul pe față. O întrebare cinstită înaintea unei cereri cinstite e în regulă. Una care îți fură criteriul, nu.",
-    refuse: "Nu planta un cadru ca omul să creadă că a ales singur. Pregătirea ascunsă e manipulare, chiar dacă fraza finală e adevărată.",
-    limits: "Oamenii atenți și inoculați văd cadrul. Efectele de primire sunt dintre cele mai fragile din literatură.",
-    tags: ["presuasiune", "cialdini", "inainte", "priming", "cadru"],
-    related: ["ancorare", "ruta-periferica", "inoculare"],
+      "Dai și colegii, Psychological Bulletin, 2023 (am citit rezumatul): 351 de studii în care oamenii vedeau în treacăt un cuvânt sau o imagine și apoi făceau ceva. Efectul mediu e d = 0,37 și rămâne și după corecturile pentru studii nepublicate. Mac Giolla și colegii, Meta-Psychology, 2024 (am citit rezumatul): 70 de refaceri apropiate ale unor astfel de studii. Doar 17% au ieșit. Când în echipă era și un autor al studiului vechi, efectul era d = 0,40; la cele 52 făcute de alții, d = 0,002, cu interval de la −0,03 la 0,03. Un studiu celebru, cu profesori și huligani, refăcut în 23 de laboratoare, a dat și el aproape zero: vezi „Bătrânii care nu au încetinit mersul”. Daniel Kahneman, care dăduse ideii un capitol în cartea lui, a scris în 2017 că s-a încrezut prea mult în studii cu prea puțini oameni; crede încă în efect, dar nu atât de mare și de sigur. Cialdini, Pre-Suasion, 2016, e o carte care adună studii de felul ăsta. Un mesaj spus pe față e altceva: într-un spital, afișul de lângă dozator care amintea de pacienți a urcat folosirea săpunului și a gelului de la 37,25% la 54,18%, iar cel despre propria sănătate n-a schimbat nimic (Grant și Hofmann, Psychological Science, 2011).",
+    signature: "„M-a întrebat dacă sunt un om generos. Abia apoi mi-a cerut donația.”",
+    recognize:
+      "O întrebare sau o imagine care pare fără legătură, pusă chiar înaintea cererii: „Vă considerați un om curajos?”. Întreabă-te la ce te pregătește.",
+    design:
+      "Spune contextul pe față, nu-l strecura înainte. O întrebare cinstită înaintea unei cereri cinstite e în regulă, dacă îl ajută pe om să aleagă: „Pentru ce drumuri îl vreți?”. Pe o pagină de vânzare, pune ce contează acolo unde se face gestul: cât costă livrarea și cum e returul, chiar lângă butonul de comandă. Partea cu butonul e prelungirea noastră; testul a fost cu un afiș lângă un dozator.",
+    refuse:
+      "Nu planta un cadru ca omul să creadă că a ales singur. Pregătirea ascunsă e manipulare, chiar dacă fraza finală e adevărată.",
+    limits:
+      "E contestat: sinteza găsește un efect, refacerile făcute de alții, nu. Tragerea spre un număr văzut înainte e altceva și s-a repetat: vezi „Ancorarea”. Testul cu afișele e unul singur, într-un singur spital, și nu e despre cumpărături.",
+    tags: ["presuasiune", "cialdini", "inainte", "priming", "amorsare", "cadru"],
+    related: ["ancorare", "ruta-periferica", "inoculare", "protocol-priming", "modelul-fogg"],
     protocols: [
       {
-        cite: "Grant & Hofmann, Psychological Science, 2011",
-        n: "experimentul 1: 66 de dozatoare; experimentul 2: 322 de ocazii înainte și 245 după",
+        cite: "Mac Giolla, Karlsson, Neequaye & Bergquist, Meta-Psychology, 2024",
+        n: "70 de refaceri ale 49 de rezultate vechi",
         result:
-          "Afișul despre consecințele pentru pacient a urcat folosirea produsului de la 37,25% la 54,18%. Afișul despre consecințele pentru personal a rămas la 33,98%, de la 35,49%. În observație, aderența a urcat de la 80,69% (163 din 202) la 89,20% (157 din 176) pe secțiile cu afișul pentru pacient, și nu s-a mișcat pe cele cu afișul personal, de la 80,00% la 79,71%. Nu e o amorsare de cuvânt. E un semn pus înaintea gestului.",
-        status: "ține",
+          "Doar 17% au ieșit. Cu un autor vechi în echipă, d = 0,40. La cele 52 făcute de alte echipe, d = 0,002, interval de la −0,03 la 0,03, adică nimic.",
+        status: "contestat",
+      },
+      {
+        cite: "Dai et al., Psychological Bulletin, 2023",
+        n: "351 de studii, 862 de rezultate",
+        result:
+          "Un cuvânt sau o imagine văzută în treacăt schimbă, în medie, ce face omul apoi: d = 0,37, și după corecturile pentru studii nepublicate.",
+        status: "contestat",
       },
     ],
   },
@@ -174,11 +208,16 @@ export const part10: Entry[] = [
       "Nu are un circuit. Folosește dovada socială, autoritatea și identitatea. Creierul e același. Regia e nouă.",
     evidence:
       "Propaganda, 1928. Bernays a lucrat pentru industrie și pentru stat. Cartea e un manual de meserie, nu un experiment. Ce descrie se sprijină pe mecanisme care au fost măsurate mai târziu: norme, autoritate, transport narativ. Nu cita cartea ca dovadă că tehnica merge. Citeaz-o ca origine a meseriei.",
-    signature: "O dorință aparent spontană, cu aceiași oameni în spate și cu aceeași frază în guri diferite.",
-    recognize: "Dacă trei «voci independente» spun aceeași propoziție în aceeași săptămână, caută mâna.",
-    design: "Spune cine plătește și ce vrea. O campanie care moare dacă își spune numele era o fabrică de consimțământ.",
-    refuse: "Nu planta grupuri, nu pune știri, nu lega o marfă de o frică. A ști tehnica e ca să o refuzi, nu ca să o conduci.",
-    limits: "Nu orice mesaj coordonat e Bernays. Uneori oamenii chiar vor același lucru. Nu diagnostica o conspirație dintr-o frază repetată.",
+    signature:
+      "O dorință aparent spontană, cu aceiași oameni în spate și cu aceeași frază în guri diferite.",
+    recognize:
+      "Dacă trei «voci independente» spun aceeași propoziție în aceeași săptămână, caută mâna.",
+    design:
+      "Spune cine plătește și ce vrea. O campanie care moare dacă își spune numele era o fabrică de consimțământ.",
+    refuse:
+      "Nu planta grupuri, nu pune știri, nu lega o marfă de o frică. A ști tehnica e ca să o refuzi, nu ca să o conduci.",
+    limits:
+      "Nu orice mesaj coordonat e Bernays. Uneori oamenii chiar vor același lucru. Nu diagnostica o conspirație dintr-o frază repetată.",
     tags: ["bernays", "propaganda", "consimtamant", "relatii", "fatada"],
     related: ["inoculare", "transport-narativ", "norme-dovada"],
   },
@@ -197,10 +236,13 @@ export const part10: Entry[] = [
     evidence:
       "Roozenbeek și van der Linden, 2019, jocul Bad News: 14.266 de perechi înainte-după. Încrederea în știrile false a coborât de la 2,61 la 2,06. Știrile reale aproape nu s-au mișcat. Nu a fost un grup de control randomizat, iar jucătorii s-au oferit singuri. Nu măsoară săptămânile de după.",
     signature: "După un exemplu, omul spune «asta e tehnica» înainte să spună «asta e adevărat».",
-    recognize: "Dacă poți numi tehnica dintr-o frază nouă, vaccinul a prins. Dacă doar repeți exemplul, nu.",
+    recognize:
+      "Dacă poți numi tehnica dintr-o frază nouă, vaccinul a prins. Dacă doar repeți exemplul, nu.",
     design: "Arată tehnica pe un caz neutru, apoi taci. Omul face legătura. Nu-i ține tu predica.",
-    refuse: "Nu numi «vaccin» o contra-poveste care e tot o manipulare. Prebunking-ul arată mecanismul. Nu îl înlocuiește cu altul.",
-    limits: "Efectul e pe recunoaștere, nu pe vot. Lucrarea din 2019 nu măsoară săptămânile de după. Nu bate o identitate amenințată.",
+    refuse:
+      "Nu numi «vaccin» o contra-poveste care e tot o manipulare. Prebunking-ul arată mecanismul. Nu îl înlocuiește cu altul.",
+    limits:
+      "Efectul e pe recunoaștere, nu pe vot. Lucrarea din 2019 nu măsoară săptămânile de după. Nu bate o identitate amenințată.",
     tags: ["linden", "foolproof", "prebunking", "inoculare", "vaccin", "tehnica", "roozenbeek"],
     related: ["inoculare", "bernays", "ruta-periferica"],
   },
@@ -218,34 +260,81 @@ export const part10: Entry[] = [
       "Nu e un circuit de campanie. E reciprocitate plus normă, în persoană. Distanța omoară ambele.",
     evidence:
       "Gerber și Green, American Political Science Review, 2000: 29.380 de alegători în New Haven, 1998. Printre cei contactați la ușă, prezența a urcat cu 8,7 puncte, eroare standard 2,6. Între cei repartizați la vizită și control, diferența brută a fost 2,43 puncte, pentru că doar 27,9% au fost găsiți acasă. Poșta: 0,6 puncte pe plic. Telefonul: niciun efect.",
-    signature: "Mulți bani pe afișe, puțină mișcare la urnă. O după-amiază pe străzi mută mai mult.",
-    recognize: "Dacă planul e doar mesaj și nu e nimeni la ușă, planul pariază pe ce studiile nu găsesc.",
-    design: "Pune oamenii la ușă, cu o cerere simplă și o dată. Spune cine ești. Nu trimite un robot să pară un vecin.",
-    refuse: "Nu minți la ușă și nu nota vulnerabilitățile ca să revii cu o poveste. Prezența nu e o licență.",
-    limits: "8,7 puncte e efectul la cei găsiți acasă, într-un oraș, un an, un mesaj nepartizan. Pe toți cei vizați, urcarea a fost 2,43 puncte. Nu e o lege de 8,7%.",
+    signature:
+      "Mulți bani pe afișe, puțină mișcare la urnă. O după-amiază pe străzi mută mai mult.",
+    recognize:
+      "Dacă planul e doar mesaj și nu e nimeni la ușă, planul pariază pe ce studiile nu găsesc.",
+    design:
+      "Pune oamenii la ușă, cu o cerere simplă și o dată. Spune cine ești. Nu trimite un robot să pară un vecin.",
+    refuse:
+      "Nu minți la ușă și nu nota vulnerabilitățile ca să revii cu o poveste. Prezența nu e o licență.",
+    limits:
+      "8,7 puncte e efectul la cei găsiți acasă, într-un oraș, un an, un mesaj nepartizan. Pe toți cei vizați, urcarea a fost 2,43 puncte. Nu e o lege de 8,7%.",
     tags: ["gerber", "green", "vot", "votul", "usa", "canvassing", "afis"],
-    related: ["norme-dovada", "reciprocitate", "frictiune"],
+    related: ["norme-dovada", "reciprocitate", "frictiune", "cerere-de-aproape", "canvass-adanc"],
   },
   {
     id: "canvass-adanc",
     domain: "strategie",
     node: "dmn",
-    title: "Zece minute în care asculți",
-    kicker: "Broockman și Kalla · deep canvassing",
+    title: "Zece minute și o poveste adevărată pot mișca puțin o convingere",
+    kicker: "Broockman & Kalla, Science, 2016 · Santoro et al., PNAS, 2025",
     summary:
-      "O conversație de circa 10 minute, în care asculți povestea omului în loc să îi ții un discurs, i-a mutat opinia pentru luni. Discursul nu. Ascultatul, da.",
+      "O discuție de vreo zece minute, în care oamenii își spun întâmplări adevărate, a schimbat puțin ce credeau despre un grup, iar schimbarea s-a văzut și după trei-patru luni. Multă vreme s-a crezut că meritul e al ascultatului. În 2025, aceiași cercetători, cu doi colegi, au despărțit cele două: povestea a schimbat ce credeau, ascultatul n-a adăugat nimic sigur. Nici argumentele singure n-au ajutat.",
     mechanism:
-      "Omul își spune o poveste despre el și o leagă de celălalt. Nu i se dă o concluzie. Și-o construiește, ca să rămână consecvent cu ce a spus despre sine.",
+      "Probabil povestea unui om anume le spune oamenilor ceva concret, ce nu știau. Simpatia nu pare cheia: în experimentul din 2025, ei și-au schimbat părerea și după cineva care nu-i asculta și pe care îl plăceau mai puțin.",
     substrate:
-      "Consistență plus perspectivă. Nu e hipnoză. E o autobiografie scurtă, ghidată, în care celălalt încape.",
+      "Nu e o scanare a creierului. Oamenii au răspuns la întrebări despre un grup și despre o măsură politică, imediat după discuție și peste câteva săptămâni sau luni.",
     evidence:
-      "Broockman și Kalla, Science, 2016, 352:220. 56 de oameni la ușă, 501 alegători în Florida de Sud, conversații de circa 10 minute despre prejudecata față de persoanele trans. Efectul a ținut cel puțin 3 luni și a fost de ordinul a 10 puncte pe un termometru de sentiment, la circa unul din zece. Nu a contat dacă persoana de la ușă era sau nu din grup. Studiul anterior, LaCour și Green 2014, a fost retras. Ăsta e cel care a rămas.",
-    signature: "Nu un discurs. O întrebare: «ți s-a întâmplat și ție să fii judecat?». Apoi tăcere.",
-    recognize: "Dacă ți se cere povestea înaintea concluziei, e canvass adânc, nu un sondaj.",
-    design: "Ascultă cu adevărat. Zece minute. Fără foaie de vorbe. Omul pleacă cu povestea lui, nu cu a ta.",
-    refuse: "Nu mima ascultatul ca să îl duci unde voiai. O ureche falsă e tot un discurs, mai urât.",
-    limits: "Un studiu, o temă, un loc. Nu mută orice opinie. Nu înlocuiește o faptă. Efectul nu e universal și nu e etern.",
-    tags: ["kalla", "broockman", "canvass", "asculta", "perspectiva", "science", "votul"],
-    related: ["consistenta", "identitate-sociala", "mobilizare-fata"],
+      "Broockman și Kalla, Science, 2016, 352:220–224, citit: 56 de oameni la ușă, 501 alegători din sudul Floridei, discuții de circa 10 minute despre persoanele trans. Sentimentul față de ele a urcat cu circa 10 puncte pe un termometru de sentiment, iar efectul s-a văzut și după 3 luni. N-a contat dacă omul de la ușă era sau nu din grup. Povestea și ascultatul veneau împreună. Kalla și Broockman, American Political Science Review, 2020, citit pe secțiuni în varianta autorilor: trei experimente cu 6.869 de alegători. Discuțiile în care oamenii își spuneau și întâmplări au schimbat puțin părerile, d = 0,08, 0,08 și 0,04. În primul, schimbarea s-a văzut și după patru luni, iar discuțiile doar cu argumente n-au schimbat nimic; în celelalte două, oamenii au fost întrebați doar timp de o lună. Santoro, Broockman, Kalla și Porat, PNAS, 2025, citit: 1.485 de americani care îi vedeau rău pe imigranții fără acte, tot vreo 10 minute, pe video. Susțineau măsura discutată 33,6% după o discuție despre altceva, 34,5% după ce fuseseră doar ascultați, 45,9% după poveste și 48,8% după poveste și ascultat. Ultimele două nu diferă sigur, iar după cinci săptămâni diferența era zero. Schimbarea adusă de poveste se vedea și atunci, puțin mai mică. Un studiu mai vechi pe aceeași temă, LaCour și Green, 2014, a fost retras și nu se folosește.",
+    signature: "„Mi-a povestit ce a pățit fratele lui. De atunci mă gândesc altfel.”",
+    recognize:
+      "Cineva îți spune o întâmplare cu un om anume înaintea oricărui argument. Dacă te-a mișcat, întreabă-te ce fapt ai aflat din ea.",
+    design:
+      "Când vrei să schimbi o părere, spune o întâmplare adevărată, scurtă, despre un om anume, cu acordul lui. Ascultă și tu: afli ce îl încurcă pe celălalt, iar discuția rămâne plăcută. Dar nu te aștepta ca ascultatul singur să convingă. La vânzări n-am găsit un test; ce știm e în legea „Dacă îl asculți, omul te place mai mult, dar nu pare să se lase convins mai ușor”.",
+    refuse:
+      "Nu inventa povestea și n-o spune pe a altuia fără voia lui. Nu mima ascultatul: o ureche falsă e tot un discurs, mai urât.",
+    limits:
+      "Efectul e mic și s-a măsurat pe teme politice, în SUA, de echipe cu autori comuni. Nu mută orice părere și nu ține loc de fapte. Discuțiile din 2025 au fost pe video, cu oameni care voiseră să vorbească cu un necunoscut; față în față, ascultatul poate conta altfel.",
+    tags: [
+      "kalla",
+      "broockman",
+      "canvass",
+      "asculta",
+      "perspectiva",
+      "science",
+      "votul",
+      "santoro",
+    ],
+    related: [
+      "urechea-si-argumentul",
+      "transport-narativ",
+      "mobilizare-fata",
+      "identitate-sociala",
+      "consistenta",
+    ],
+    protocols: [
+      {
+        cite: "Broockman & Kalla, Science, 2016",
+        n: "56 de oameni la ușă, 501 alegători, Florida de Sud",
+        result:
+          "O discuție de circa 10 minute a urcat sentimentul față de persoanele trans cu circa 10 puncte, iar efectul s-a văzut și după 3 luni. Nu a contat dacă omul de la ușă era sau nu din grup. Povestea și ascultatul veneau împreună.",
+        status: "ține",
+      },
+      {
+        cite: "Kalla & Broockman, APSR, 2020",
+        n: "6.869 de alegători și 230 de oameni la ușă, trei experimente",
+        result:
+          "Argumentele singure n-au schimbat nimic. Cu întâmplări spuse de ambele părți, părerile s-au schimbat puțin (d = 0,08, 0,08 și 0,04), iar în primul experiment măcar patru luni.",
+        status: "mic",
+      },
+      {
+        cite: "Santoro, Broockman, Kalla & Porat, PNAS, 2025",
+        n: "1.485 de oameni din SUA, discuții video de circa 10 minute",
+        result:
+          "Doar ascultați: 34,5% susțineau măsura, față de 33,6% după o discuție despre altceva. După poveste: 45,9%, iar schimbarea se vedea și după cinci săptămâni. Cu ascultat pe deasupra: 48,8%, diferență nesigură, care a dispărut.",
+        status: "ține",
+      },
+    ],
   },
 ];

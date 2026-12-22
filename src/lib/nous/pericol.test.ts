@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { describe, it } from "node:test";
 import { needsPerson, readTurn } from "./agent.ts";
-import { helpNow, inDanger } from "./pericol.ts";
+import { helpNow, helpRule, inDanger } from "./pericol.ts";
 
 const lines = (text: string) => text.trim().split(/\s*\n\s*/);
 const allInDanger = (text: string) => {
@@ -264,7 +264,8 @@ describe("cine e în pericol", () => {
 
   it("modelul are aceeași regulă și nu poate înlocui numerele de telefon", () => {
     const source = fs.readFileSync("src/lib/nous/deepen.ts", "utf8");
-    assert.match(source, /\$\{helpNow\}/);
+    assert.match(source, /\$\{helpRule\}/);
+    assert.ok(helpRule.endsWith(helpNow));
     assert.match(source, /if \(needsPerson\(data\.question\)\) return \{ ok: false/);
     assert.ok(source.indexOf("needsPerson(data.question)") < source.indexOf("await fetch("));
   });

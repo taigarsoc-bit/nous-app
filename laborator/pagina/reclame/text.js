@@ -420,7 +420,7 @@ const R_META = {
     by: "numarat",
     ev: "practică",
     legi: ["reducere-in-lei"],
-    src: "Practică și aritmetică: prețul final și suma economisită stau lângă procent. Într-un restaurant, același fel redus s-a vândut mai bine când scria cât economisești (71 și 65 de bucăți) decât doar cu prețul vechi și cel nou (40), dar câte o singură zi de fiecare (Pham, teză, 2013). Dacă scrii suma sau procentul, studiile nu spun toate același lucru.",
+    src: "Practică și aritmetică: prețul final și suma economisită stau lângă procent. Dacă atrage mai mult procentul sau suma nu e hotărât: legea „La prețuri peste 100, reducerea scrisă ca sumă pare mai mare decât procentul” din atlas e contestată. Într-un singur restaurant, câte o zi de fiecare, același fel redus s-a vândut mai bine când scria cât economisești (71 și 65 de bucăți) decât doar cu prețul vechi și cel nou (40) (Pham, teză, 2013).",
     fix: "Scrie prețul final și suma economisită lângă procent și refă socoteala.",
     why: "Cine vede „−50%” și află apoi o condiție se simte păcălit.",
   },

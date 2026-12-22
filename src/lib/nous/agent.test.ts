@@ -529,7 +529,7 @@ describe("creierul", () => {
     assert.doesNotMatch(graded.reply, /De spus, din frazele tale/);
     const dollar = readTurn("ce e disonanța cognitivă");
     assert.match(dollar.reply, /1,35/);
-    assert.match(dollar.reply, /\-0,05|−0,05/);
+    assert.match(dollar.reply, /-0,05|−0,05/);
   });
 
   it("ține fișa existentă, studiul și limita, fără să inventeze un nume", () => {

@@ -1,0 +1,23 @@
+{
+  "description": "Ce vor vedea oamenii trece prin Nous înainte să fie gata: o frază la început și o singură verificare la sfârșit.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "cat \"${CLAUDE_PLUGIN_ROOT}/hooks/la-inceput.md\"" }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/la-final.mjs\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

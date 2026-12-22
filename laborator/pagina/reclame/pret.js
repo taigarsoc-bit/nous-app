@@ -364,13 +364,14 @@ const P_CUTS =
   /\d ?%|\b(?:reduc|discount|promo|economis|mai ieftin|scapi de|gratuit|gratis|cadou|voucher|cupon)/;
 const P_USES = /\b(?:folos|introdu|aplic|pune|scrie)/;
 /* „Cod: MAMA15.”, singur în propoziția lui, are reducerea în cea de alături; „Cod: SC204.” e tot al produsului */
-const P_ALONE =
+const P_CODE_ALONE =
   /^\W*(?:cod|COD)(?:ul|UL)?\s*:?\s*[„"'“]?(?=[A-Z]*[AEIOU])[A-Z]{4,}\d{0,2}[”"'“]?\W*$/i;
 function pCode(T) {
   const sale = P_CUTS.test(T.fold),
     near = (f) => (P_CUTS.test(f) || (sale && P_USES.test(f))) && !P_DOOR.test(f),
     beside = (i) =>
-      P_ALONE.test(T.said[i]) && [i - 1, i + 1].some((j) => P_CUTS.test(foldKeep(T.said[j] || ""))),
+      P_CODE_ALONE.test(T.said[i]) &&
+      [i - 1, i + 1].some((j) => P_CUTS.test(foldKeep(T.said[j] || ""))),
     code = T.said
       .map((s, i) => (near(foldKeep(s)) || beside(i)) && P_CODE.exec(s))
       .find((m) => m && P_PROMO.test(m[0]));

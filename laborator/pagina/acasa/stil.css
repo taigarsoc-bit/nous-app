@@ -59,9 +59,17 @@
   border: 1px solid var(--line);
   border-radius: 10px;
 }
+/* scosul unei poze nu se bate cu „Trimite” */
 .askbox .thumbs button {
   padding-inline: 10px;
   font-size: 14px;
+  font-weight: 500;
+  background: none;
+  border-color: transparent;
+  color: var(--ink2);
+}
+.askbox .thumbs button:hover {
+  background: var(--sf2);
 }
 .askrow {
   display: flex;
@@ -242,6 +250,13 @@
   font-size: 13px;
   font-weight: 400;
 }
+/* la o întrebare, rândul cu ora ține și ce am înțeles */
+.you > .got {
+  margin-top: -8px;
+  padding-top: 0;
+  font-size: 13px;
+  color: var(--ink3);
+}
 .said {
   border: 0;
   padding: 0;
@@ -309,6 +324,34 @@ button.lnk {
 .ans ul {
   padding-left: 1.2em;
 }
+.ans h4 {
+  margin: 18px 0 4px;
+}
+.ans h4:first-child {
+  margin-top: 4px;
+}
+.ans .row {
+  margin: 10px 0 16px;
+}
+/* Numărul de lângă o idee: a câta lege sau regulă din lista de sub răspuns. E scris în rând, ca să nu treacă singur pe
+   rândul următor; marginea lui face loc degetului. */
+.ref {
+  display: inline;
+  min-height: 0;
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--sf2);
+  color: var(--accink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+}
+a.ref:hover,
+button.ref:hover {
+  border-color: var(--accink);
+}
 .work {
   display: flex;
   align-items: center;
@@ -327,6 +370,36 @@ button.lnk {
   border: 2px solid var(--acc);
   border-top-color: transparent;
   animation: sp 1s linear infinite;
+}
+/* numerele la care răspunde un om: se văd primele și se apasă ușor cu degetul */
+.help {
+  border: 2px solid var(--acc);
+  border-radius: 12px;
+  padding: 14px 16px 6px;
+  margin: 8px 0 12px;
+}
+.help p {
+  font-size: 17px;
+  margin: 0 0 10px;
+}
+.help a {
+  display: inline-block;
+  padding-block: 6px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+/* celălalt filtru, la un clip care vinde */
+.also {
+  background: var(--sf2);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin: 8px 0 14px;
+}
+.also p {
+  margin: 0 0 8px;
+}
+.also p:last-child {
+  margin: 0;
 }
 .warn {
   background: var(--warnbg);
@@ -347,11 +420,17 @@ button.lnk {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px 16px;
+  gap: 8px 10px;
   background: var(--sf2);
   border-radius: 10px;
-  padding: 10px 14px;
+  padding: 8px 8px 8px 14px;
   margin: 10px 0;
+}
+.halt b {
+  font-size: 15px;
+}
+.halt button {
+  padding-inline: 14px;
 }
 .chips {
   display: flex;
@@ -380,9 +459,35 @@ button.lnk {
   margin-top: 16px;
 }
 .laws .card {
-  margin: 6px 0;
-  padding: 2px 12px;
+  margin: 8px 0;
+  padding: 0 14px;
   background: var(--sf2);
+}
+.laws .card > summary {
+  gap: 10px;
+  padding: 10px 0;
+  min-height: 48px;
+}
+.laws .card > summary::before {
+  margin-right: 4px;
+}
+.laws .card > summary .ref {
+  flex: none;
+  background: var(--sf);
+}
+.laws .card {
+  scroll-margin-top: 16px;
+}
+.laws .card[open] {
+  padding-bottom: 10px;
+}
+.nm2 {
+  flex: 1;
+  line-height: 1.4;
+}
+.nm2 .small {
+  display: block;
+  font-weight: 400;
 }
 #hBar {
   display: flex;
@@ -443,6 +548,9 @@ button.lnk {
 .k.good {
   color: var(--ok);
 }
+.k.ask {
+  color: var(--warn);
+}
 .k.new {
   color: var(--accink);
 }
@@ -453,6 +561,29 @@ button.lnk {
 }
 .fisa .stopbox .k {
   font-size: 20px;
+}
+/* ce știe doar omul, cu bifa lângă */
+.fisa .asks {
+  background: var(--warnbg);
+  border-radius: 12px;
+  padding: 14px;
+}
+.asks p {
+  margin: 0 0 6px;
+}
+.asks .small {
+  margin: 10px 0 0;
+  color: var(--ink2);
+}
+.asks .tick {
+  margin: 4px 0 0;
+  padding: 6px 0;
+}
+.fisa .sworn {
+  background: var(--sf2);
+}
+.sworn .k {
+  font-size: 16px;
 }
 .fisa ul,
 .fisa ol {
@@ -516,7 +647,8 @@ button.lnk {
   background: var(--badbg);
   color: var(--bad);
 }
-.w.repara {
+.w.repara,
+.w.confirma {
   background: var(--warnbg);
   color: var(--warn);
 }
@@ -528,6 +660,13 @@ button.lnk {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+}
+/* „niciun clip încă” sub o listă plină ar încurca */
+#histPassed:not(:empty) ~ #hist > .empty {
+  display: none;
+}
+#histMore {
+  margin-top: 32px;
 }
 .passlist {
   padding: 2px 14px;
@@ -644,7 +783,8 @@ button.lnk {
     min-height: 48px;
   }
   /* pe telefon, după primul mesaj, locul e al răspunsului */
-  .has-talk .hi {
+  .has-talk .hi,
+  .has-talk .wave.plain figcaption {
     display: none;
   }
   .wave {
@@ -655,6 +795,10 @@ button.lnk {
   }
   .turn {
     padding: 12px 14px 14px;
+  }
+  .newtext {
+    padding: 12px 14px;
+    font-size: 16px;
   }
   .turn.old > summary > .small {
     display: none;

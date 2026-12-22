@@ -2,7 +2,7 @@
 
 Pentru agentul care primește o reclamă, un produs, o poză, o pagină de magazin sau orice alt material făcut pentru oameni (un
 mesaj, o ofertă, un meniu, un afiș, un discurs, un nume) și trebuie să spună ce e de îmbunătățit. Aceiași pași îi face și
-pagina „Laboratorul clipurilor”, cu butoane.
+pagina Nous, cu butoane.
 
 ## 1. Află ce ai în față
 

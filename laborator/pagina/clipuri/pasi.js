@@ -351,7 +351,7 @@ async function packFromDoc(doc) {
   if (mem) return mem;
   const V = isObj(doc.vision) ? doc.vision : null;
   const get = (id) =>
-    fetch("/_blob/" + encodeURIComponent(id)).then((r) => {
+    fetch(pozaLa(id)).then((r) => {
       if (!r.ok) throw new Error("asset");
       return r.blob();
     });

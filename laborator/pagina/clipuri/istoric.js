@@ -219,7 +219,7 @@ function renderHist() {
       const sc = A
         ? `<div class="nums"><span>reguli <b>${esc(A.rulesPass)}/${esc(A.rulesTotal)}</b>${A.version === "general-1" && A.state?.judge?.s !== "ok" ? " (parțial)" : ""}</span><span>semne din date <b>${A.evid ? esc(A.evid.hit) + "/" + esc(A.evid.of) : "—"}</b></span><span>panel simulat 2/10/30 s <b>${A.panel ? pct(A.panel.r2) + " / " + pct(A.panel.r10) + " / " + pct(A.panel.r30) : "—"}</b></span></div>`
         : "";
-      return `<article class="card clip"><div><div class="d">${esc(c.day || "zi necunoscută")}</div>${c.thumb ? `<img src="/_blob/${esc(c.thumb)}" alt="" style="width:96px;border-radius:6px;margin-top:6px">` : ""}<div class="small">${esc(src)}</div></div><div>
+      return `<article class="card clip"><div><div class="d">${esc(c.day || "zi necunoscută")}</div>${c.thumb ? `<img src="${esc(pozaLa(c.thumb))}" alt="" style="width:96px;border-radius:6px;margin-top:6px">` : ""}<div class="small">${esc(src)}</div></div><div>
   <h3 style="margin-top:0">${esc(c.name || c.slug)}${c.draft ? ' <span class="tag">ciornă</span>' : ""}</h3><p class="small">${esc(c.title || c.s1 || "")}</p>${linksHtml(c)}
   ${numsHtml(c.real?.h48, "48 h")}${numsHtml(d7(c), "7 zile+")}${!c.real?.h48 && !d7(c) && c.real?.latest ? numsHtml(c.real.latest, "ultima citire") : ""}${c.real?.note ? `<p class="small">${esc(c.real.note)}</p>` : ""}${sc}
   <p class="small"><b>Ce s-a schimbat față de clipul dinainte${p ? " (" + esc(p.slug) + ")" : ""}:</b> ${ch.length ? esc(ch.join("; ")) : p ? "nimic din ce notează fișa" : "e primul de felul lui"}</p>
@@ -335,9 +335,10 @@ function sheetTable(s) {
     .join("")}</tbody></table></div>${s.notes ? `<p class="small">${esc(s.notes)}</p>` : ""}`;
 }
 function analysisSummary(c) {
+  /* un document vechi sau stricat nu are voie să oprească toată lista */
   const A = c.analysis;
   return `<h4>Reguli care au picat</h4>${
-    (A.rules || [])
+    hObjs(A.rules)
       .filter((r) => !r.ok)
       .map(
         (r) =>
@@ -345,8 +346,8 @@ function analysisSummary(c) {
       )
       .join("") || '<p class="small">Niciuna.</p>'
   }
- <h4>Sfaturi</h4>${(A.advice || []).map(adviceHtml).join("") || '<p class="small">Fără sfaturi salvate.</p>'}
- ${A.laws?.length ? `<h4>Legile din atlasul Nous</h4>${lawsHtml(A.laws, c.script)}` : ""}
+ <h4>Sfaturi</h4>${hObjs(A.advice).map(adviceHtml).join("") || '<p class="small">Fără sfaturi salvate.</p>'}
+ ${hObjs(A.laws).length ? `<h4>Legile din atlasul Nous</h4>${lawsHtml(hObjs(A.laws), c.script)}` : ""}
  ${A.panel ? `<h4>Panelul simulat (nu oameni reali)</h4><svg class="pc" data-slug="${esc(c.slug)}" style="width:100%;height:200px"></svg>` : ""}`;
 }
 function realForm(c) {

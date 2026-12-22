@@ -18,8 +18,8 @@ Omul tău vrea să lucreze cu tine la Nous. Pregătește tu totul. Nu-l trimite 
    GitHub. Dacă lipsește ceva, îți spune exact ce faci tu și ce mesaj îi dai lui.
 3. **Citește `AGENTS.project.md` și `REGULI-COMUNE.md`** și lucrează după ele de acum încolo.
 4. **Spune-i în două-trei fraze simple că ești gata** și ce îți poate cere: „trece reclama asta prin filtru”, „adaugă asta”, „fă
-   research pe asta”, „învață din cartea asta”, „de ce nu merge postarea mea?”. Dacă ți-a dat deja ceva de făcut, odată cu
-   linkul, fă întâi aia.
+   research pe asta”, „învață din cartea asta”, „de ce nu merge postarea mea?”. Dacă `inceput` ți-a dat o vorbă de la celălalt,
+   începi cu ea. Dacă omul ți-a dat deja ceva de făcut, odată cu linkul, fă întâi aia.
 
 Nu ai terminal, ești într-un chat obișnuit? Atunci nu poți face pașii de mai sus. Spune-i omului doar atât: „Deschide în Claude
 partea Code și lipește acolo același link.”

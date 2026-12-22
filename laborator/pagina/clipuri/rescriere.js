@@ -154,7 +154,9 @@ function secRewrite(doc, live) {
   const A = isObj(doc.analysis) ? doc.analysis : {};
   const R = isObj(A.rewrite) ? A.rewrite : null;
   if (!R || !Array.isArray(R.items)) return pend(A, "rewrite", live);
-  const it = R.items.filter((x) => isObj(x) && typeof x.s === "string");
+  const it = R.items
+    .filter((x) => isObj(x) && typeof x.s === "string")
+    .map((x) => ({ ...x, din: Array.isArray(x.din) ? x.din : [] }));
   const ch = it.filter((x) => x.schimbat);
   const added = new Map(ch.map((x) => [x, clipBrought(doc, x.s)]).filter(([, L]) => L.length));
   return `<p class="small">Rescris de Claude cu regulile generale, psihologia și sfaturile de mai sus. I-am cerut să-ți păstreze faptele și să scrie [de verificat] unde ar trebui unul nou. Calculatorul caută doar cifre, nume și citate noi, deci citește textul înainte să filmezi. Propozițiile schimbate sunt marcate. Nu e un „10 din 10” garantat: nicio unealtă nu ghicește vizualizările; e varianta cea mai bună după dovezile de aici.</p>

@@ -23,6 +23,8 @@ function hWaveDraw() {
     cap ||
     `${n} ${de(n)}legi din psihologie, câte o bară. Cu cât e mai înaltă, cu atât dovada e mai bună.`;
   $("#hWaveCap").textContent = say;
+  /* pe telefon, după primul mesaj, ce înseamnă barele nu mai are de ce să împingă răspunsul în jos */
+  box.classList.toggle("plain", !cap);
   box.querySelector("svg").setAttribute("aria-label", say);
 }
 function hWave(marks = new Map(), { cap = "", upTo = 0 } = {}) {

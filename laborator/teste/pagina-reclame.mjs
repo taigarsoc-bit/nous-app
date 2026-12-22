@@ -470,8 +470,8 @@ export function adCases({ check, open, idle, done, again, failed, analyse, clip 
     assert.deepEqual([tests.length, tests[0].a.f], [1, 60]);
     await done(tab);
   });
-  check("reclamă, deschisă din Nous: numără doar ce se poate număra", async () => {
-    const tab = await open("laborator/index.html", false);
+  check("reclamă, în afara claude.ai: numără doar ce se poate număra", async () => {
+    const tab = await open("", false);
     await fill(tab);
     for (const id of ["#rWhat", "#rPlats", "#rImgBox", "#rProof", "#rBase"])
       assert.ok(!(await tab.isVisible(id)), id);
@@ -621,9 +621,9 @@ export function adCases({ check, open, idle, done, again, failed, analyse, clip 
   });
   for (const dark of [false, true])
     check(
-      `reclamă Google, deschisă din Nous, pe temă ${dark ? "închisă" : "deschisă"}`,
+      `reclamă Google, în afara claude.ai, pe temă ${dark ? "închisă" : "deschisă"}`,
       async () => {
-        const tab = await open("laborator/index.html", false, { dark });
+        const tab = await open("", false, { dark });
         await fill(tab, SEARCH);
         for (const id of ["#rWhat", "#rPlats", "#rImgBox", "#rProof", "#rBase"])
           assert.ok(!(await tab.isVisible(id)), id);
@@ -774,8 +774,8 @@ Scrieți „vin” aici.`,
     assert.match(await tab.innerText("#sec-image"), /Claude n-a propus nicio schimbare la imagine/);
     await done(tab);
   });
-  check("altceva, deschis din Nous, și istoricul lui", async () => {
-    const tab = await open("laborator/index.html", false);
+  check("altceva, în afara claude.ai, și istoricul lui", async () => {
+    const tab = await open("", false);
     await fill(tab, NOTE);
     assert.ok(await tab.isVisible("#rWhat"), "la un toast, laudele sunt la locul lor");
     await tab.click("#bGo");

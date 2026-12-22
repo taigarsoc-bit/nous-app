@@ -26,7 +26,7 @@ export const batchAdsTrust: Entry[] = [
     limits:
       "Testul mare e pe bilete, în SUA, cu o taxă procentuală. La un cinema german, unde costul se afla repede și renunțarea era ușoară, oamenii au pus mai des bilete în coș, dar n-au cumpărat mai mult. La cei care veneau des pe site, efectul e mai mic, nu zero. În anul de după, clienții nu au plecat mai des, dar între timp tot site-ul trecuse la taxe ascunse. Ce pierde firma în timp nu știm.",
     tags: ["livrare", "ramburs", "drip", "stubhub", "blake", "tadelis"],
-    related: ["minge-joasa", "tipare-intunecate", "frictiune", "pret-taiat"],
+    related: ["minge-joasa", "tipare-intunecate", "frictiune", "pret-taiat", "taxe-desprinse"],
     protocols: [
       {
         cite: "Blake, Moshary, Sweeney & Tadelis, Marketing Science, 2021",
@@ -68,7 +68,15 @@ export const batchAdsTrust: Entry[] = [
     limits:
       "Nu știm cât aduce, în lei, o reducere cinstită la un magazin mic. Cifra din magazinele outlet e o legătură dintr-un singur lanț. Sintezele măsoară mai ales cât de bună pare oferta, nu vânzări, iar rezumatul nu spune de unde încolo o reducere e „mare”. Experimentul din 2023 nu l-am găsit refăcut. Cine îți știe prețurile e mai greu de mișcat.",
     tags: ["reducere", "discount", "outlet", "krishna", "ngwe", "staelin"],
-    related: ["ancorare", "prospect", "cel-mult-cateva-reduceri", "cost-ascuns"],
+    related: [
+      "ancorare",
+      "cel-mult-cateva-reduceri",
+      "reducere-in-lei",
+      "cod-pentru-cos",
+      "scump-si-bun",
+      "cost-ascuns",
+      "prospect",
+    ],
     protocols: [
       {
         cite: "Krishna, Briesch, Lehmann & Yuan, Journal of Retailing, 2002",
@@ -117,7 +125,14 @@ export const batchAdsTrust: Entry[] = [
     limits:
       "Efectul mediu e mic și, după corecții, poate fi zero. Niciun test citit nu e în lei: pragul de 100 de lei e o presupunere. La o cursă se decide repede; la o mobilă sau la un cadou poate fi altfel. Când oamenii știu prețurile, efectul pare mai slab.",
     tags: ["lyft", "strulov", "loschelder", "malkoc"],
-    related: ["ancorare", "incadrare", "pret-taiat"],
+    related: [
+      "ancorare",
+      "incadrare",
+      "pret-taiat",
+      "suta-rotunda",
+      "reducere-in-lei",
+      "plusul-afisat",
+    ],
     protocols: [
       {
         cite: "Troll, Frankenbach, Friese & Loschelder, Journal of Consumer Psychology, 2024",
@@ -164,9 +179,15 @@ export const batchAdsTrust: Entry[] = [
     refuse:
       "Nu numi „gratuit” un lucru pentru care omul plătește altceva decât livrarea. E pe lista neagră: Legea 363/2007, anexa 1, practici înșelătoare, punctul 20. Nu lăsa proba gratuită să devină singură abonament fără prețul și data scrise la vedere.",
     limits:
-      "Testele celebre sunt pe bomboane de câțiva cenți, într-un campus. La lucruri scumpe nu știm cât ține. E contestat pentru că studiile nu spun același lucru: uneori zero aduce mai mulți oameni, uneori nu schimbă nimic sigur, uneori strică. Datele despre cursuri sunt o legătură, nu o tragere la sorți.",
+      "Testele celebre sunt pe bomboane de câțiva cenți, într-un campus. La lucruri scumpe nu știm cât ține. Un cadou slab pus lângă un lucru bun poate chiar strica: vezi „Un adaos slab poate face tot pachetul să pară mai ieftin”. E contestat pentru că studiile nu spun același lucru: uneori zero aduce mai mulți oameni, uneori nu schimbă nimic sigur, uneori strică. Datele despre cursuri sunt o legătură, nu o tragere la sorți.",
     tags: ["gratis", "gratuit", "bonus", "shampanier"],
-    related: ["heuristica-afect", "reciprocitate", "cost-ascuns"],
+    related: [
+      "heuristica-afect",
+      "reciprocitate",
+      "cost-ascuns",
+      "trial-abonament",
+      "brelocul-din-pachet",
+    ],
     protocols: [
       {
         cite: "Shampanier, Mazar & Ariely, Marketing Science, 2007",
@@ -215,7 +236,13 @@ export const batchAdsTrust: Entry[] = [
     limits:
       "Sinteza despre online nu am putut-o citi întreagă, deci nu știm mărimea efectelor. Cea care găsește un efect bun măsoară aproape numai ce spun oamenii că ar face. Scrisorile erau despre împrumuturi. E contestat pentru că studiile nu spun același lucru.",
     tags: ["cronometru", "countdown", "expira", "hmurovic", "lamberton", "qubit"],
-    related: ["scarcitate", "fomo", "cunoastere-persuasiunii", "tipare-intunecate"],
+    related: [
+      "scarcitate",
+      "fomo",
+      "cunoastere-persuasiunii",
+      "tipare-intunecate",
+      "cod-pentru-cos",
+    ],
     protocols: [
       {
         cite: "Hmurovic, Lamberton & Goldsmith, Journal of Marketing Research, 2023",
@@ -264,7 +291,13 @@ export const batchAdsTrust: Entry[] = [
     limits:
       "Legătura nu spune cine pe cine trage: produsele bune strâng și recenzii, și cumpărători. Cifra uriașă e „până la” și vine dintr-un singur magazin; nu promite nimănui așa ceva. Cele două sinteze nu cad de acord dacă numărul sau nota cântărește mai mult. Pe Airbnb, cele mai multe locuințe ar fi primit oricum o recenzie, cu câteva zile mai târziu. Pentru un magazin mic nu am găsit niciun test.",
     tags: ["recenzii", "recenzie", "spiegel", "airbnb", "fradkin", "askalidis"],
-    related: ["nota-si-numarul", "recenzia-rea", "norme-dovada"],
+    related: [
+      "nota-si-numarul",
+      "recenzia-rea",
+      "norme-dovada",
+      "insigne-sigilii",
+      "replica-publica",
+    ],
     protocols: [
       {
         cite: "Babić Rosario, Sotgiu, de Valck & Bijmolt, Journal of Marketing Research, 2016",
@@ -313,7 +346,13 @@ export const batchAdsTrust: Entry[] = [
     limits:
       "Alegerile sunt din experimente pe ecran, cu produse simple și fără bani cheltuiți. Cât de bună e nota ca măsură a calității e contestat: alți cercetători spun că rămâne o sursă folositoare, chiar dacă nu se potrivește cu testele. Nu știm cât se schimbă vânzările când arăți ambele cifre.",
     tags: ["rating", "recenzii", "powell", "langhe", "trusov"],
-    related: ["primele-recenzii", "recenzia-rea", "cele-mai-cerute", "norme-dovada"],
+    related: [
+      "primele-recenzii",
+      "recenzia-rea",
+      "cele-mai-cerute",
+      "norme-dovada",
+      "replica-publica",
+    ],
     protocols: [
       {
         cite: "Powell, Yu, DeWolf & Holyoak, Psychological Science, 2017",
@@ -362,7 +401,14 @@ export const batchAdsTrust: Entry[] = [
     limits:
       "Cifra mare vine de la un singur magazin, pe două luni, la cei care citesc recenziile; de aceea statutul e „mic”, deși efectul de acolo e mare. Nu e o tragere la sorți. Vana și Lambrecht, Marketing Science, 2021, găsesc și ei un efect puternic, dar pe aceleași date, deci nu e o repetare. La lucruri cumpărate pentru gust, efectul aproape dispare. Că nota umflată aduce retururi spun două echipe, dar mărimea nu am putut-o citi, iar despre numărul de recenzii nu cad de acord.",
     tags: ["recenzie", "recenzii", "retururi", "varga", "albuquerque", "sahoo"],
-    related: ["negativitate", "nota-si-numarul", "primele-recenzii", "retur-usor"],
+    related: [
+      "negativitate",
+      "nota-si-numarul",
+      "primele-recenzii",
+      "retur-usor",
+      "plangere-ascultata",
+      "replica-publica",
+    ],
     protocols: [
       {
         cite: "Varga & Albuquerque, Journal of Marketing Research, 2024",
@@ -453,7 +499,7 @@ export const batchAdsTrust: Entry[] = [
     limits:
       "Sinteza se oprește în 2016 și măsoară mai ales păreri, nu vânzări. Comparația dintre mici și mari vine de la o singură firmă. O sinteză mai nouă spune că cei mari ridică mai mult intenția de cumpărare, iar la sportivi s-au văzut și vânzări mai mari. Deci faima nu e inutilă, doar nu ajunge singură.",
     tags: ["vedeta", "influencer", "celebritate", "knoll", "beichert"],
-    related: ["autoritate", "simpatie", "parasocial", "protocol-halo"],
+    related: ["autoritate", "simpatie", "parasocial", "protocol-halo", "cuvant-cu-gust"],
     protocols: [
       {
         cite: "Knoll & Matthes, J. Academy of Marketing Science, 2017",
@@ -495,7 +541,14 @@ export const batchAdsTrust: Entry[] = [
     limits:
       "Nu am putut citi cât de mare e efectul mediu, doar direcția lui, și nici câte dintre studii sunt pe magazine online. Comparația din Suedia e între țări, nu o tragere la sorți, și arată doar costul pe termen scurt, la haine. Când returul gratuit a fost oferit doar celor plecați fără să cumpere, un alt test a ieșit pe plus, deci socoteala o faci la tine.",
     tags: ["retur", "returul", "returnare", "rambursare", "janakiraman", "patel"],
-    related: ["aversiune-pierdere", "frictiune", "cost-ascuns", "recenzia-rea"],
+    related: [
+      "aversiune-pierdere",
+      "frictiune",
+      "cost-ascuns",
+      "recenzia-rea",
+      "cod-pentru-cos",
+      "reamintire-grabita",
+    ],
     protocols: [
       {
         cite: "Janakiraman, Syrdal & Freling, Journal of Retailing, 2016",
@@ -537,7 +590,13 @@ export const batchAdsTrust: Entry[] = [
     limits:
       "Efectul mediu e zero sau foarte mic, dar foarte diferit de la caz la caz, și nu știm dinainte în ce parte cade. Din sinteza doar pe reclame am citit un document de lucru. Studiul despre neîncrezători nu l-am găsit refăcut. Minusul scris de altcineva, într-o recenzie, lucrează altfel: acolo cumpărarea scade.",
     tags: ["credibilitate", "sinceritate", "okeefe", "hornik"],
-    related: ["pratfall", "cunoastere-persuasiunii", "mai-multe-dovezi", "recenzia-rea"],
+    related: [
+      "pratfall",
+      "cunoastere-persuasiunii",
+      "mai-multe-dovezi",
+      "recenzia-rea",
+      "presupunerea-defectului",
+    ],
     protocols: [
       {
         cite: "O’Keefe & Hoeken, Frontiers in Psychology, 2021",
@@ -586,7 +645,13 @@ export const batchAdsTrust: Entry[] = [
     limits:
       "Experimentele sunt vechi, din laborator, pe teme diverse, nu anume pe reclame, și măsoară păreri imediat după citit, nu cumpărături. Statutul e „mic” pentru că efectul e mic, iar studiile noi despre numărul de argumente nu mai găsesc un câștig clar. „Cel mult trei laude” vine de la o singură echipă. Nu știm câte dovezi încap într-o reclamă scurtă.",
     tags: ["dovezi", "argumente", "laude", "okeefe", "stiff"],
-    related: ["ruta-periferica", "concret", "model-euristic", "minus-recunoscut"],
+    related: [
+      "ruta-periferica",
+      "concret",
+      "model-euristic",
+      "minus-recunoscut",
+      "brelocul-din-pachet",
+    ],
     protocols: [
       {
         cite: "O’Keefe & Hoeken, Frontiers in Psychology, 2021",
@@ -621,7 +686,14 @@ export const batchAdsTrust: Entry[] = [
     limits:
       "O singură echipă, SUA, înainte de 2001, catalog pe hârtie și supermarket. Nu am găsit testul refăcut într-un magazin online. Sfertul e vârful din trei rafturi de supermarket, nu o regulă pentru orice magazin. În catalog, o parte din scădere poate veni din faptul că oamenii au ales alt produs, nu din neîncredere.",
     tags: ["promotii", "eticheta", "simester", "anderson"],
-    related: ["pret-taiat", "restorff", "cunoastere-persuasiunii", "scarcitate"],
+    related: [
+      "pret-taiat",
+      "restorff",
+      "cunoastere-persuasiunii",
+      "scarcitate",
+      "cod-pentru-cos",
+      "reducere-in-lei",
+    ],
     protocols: [
       {
         cite: "Anderson & Simester, Marketing Science, 2001",

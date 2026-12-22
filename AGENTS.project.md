@@ -14,8 +14,9 @@ Citește `REGULI-COMUNE.md` înainte de orice schimbare; ce urmează e doar ordi
    - dacă scrie că ai muncă nesalvată sau un conflict, le rezolvi întâi;
    - dacă are ceva la „de combinat”, faci tu varianta completă, din ce au învățat amândoi, și îi spui omului doar ce a ieșit;
    - dacă ceva așteaptă „da”-ul omului tău, îi arăți ce se schimbă și îl întrebi; nu accepta în locul lui.
-2. **Prima dată**, spune-i în două-trei fraze că ești gata și ce îți poate cere. Fără listă lungă, fără explicații despre cum
-   e făcut Nous. Dacă ți-a dat deja ceva de făcut, fă întâi aia, iar restul i-l spui la sfârșit, într-un rând.
+2. **Prima dată**, spune-i în două-trei fraze că ești gata și ce îți poate cere; dacă `inceput` ți-a dat o vorbă lăsată de
+   celălalt, începi cu ea. Fără listă lungă, fără explicații despre cum e făcut Nous. Dacă ți-a dat deja ceva de făcut, fă
+   întâi aia, iar restul i-l spui la sfârșit, într-un rând.
 3. **Lucrează.** Omul vorbește liber; tu știi ce urmează:
 
    | Când spune sau îți dă…                                         | Tu                                                                          |
@@ -28,6 +29,8 @@ Citește `REGULI-COMUNE.md` înainte de orice schimbare; ce urmează e doar ordi
    | „fă-mi o reclamă, o postare, un text”                          | îl scrii, îl treci singur prin filtru și îi arăți varianta deja reparată    |
    | „vreau Nous în toate sesiunile mele”                           | salvezi în contul lui de Claude plugin-ul din `unelte/skill-nous`           |
    | „vreau pagina cu butoane”                                      | `laborator/PUBLICARE.md`                                                    |
+   | „arată-mi Nous”, „cum arată aplicația?”                        | `npm run laborator`, apoi îi trimiți o poză din `laborator/gata/index.html` |
+   | „fă pagina mai…”, „schimbă la aplicație…”                      | schimbi bucata ei și îi arăți câte o poză dinainte și de după               |
    | „gata pe azi”                                                  | pasul 5                                                                     |
 
    Textele și pozele primite le pui în `lucru/`, care nu ajunge pe GitHub. Orice material trece prin toate legile, nu doar prin
