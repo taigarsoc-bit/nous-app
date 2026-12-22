@@ -20,7 +20,8 @@
   border-radius: 16px;
   padding: 6px;
 }
-.askbox:focus-within {
+/* doar cât scrie: butonul apăsat păstrează și el focusul */
+.askbox:has(textarea:focus) {
   border-color: var(--acc);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--acc) 22%, transparent);
 }

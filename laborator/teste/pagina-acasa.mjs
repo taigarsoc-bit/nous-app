@@ -254,6 +254,11 @@ export function homeCases({ check, open, done, film }) {
       at.every((x, i) => x > (at[i - 1] ?? -1)),
       at.join(),
     );
+    // Pe telefon, textul omului stă strâns, tăiat la un cuvânt întreg; o apăsare îl arată întreg.
+    const mine = card.locator(".said");
+    assert.match(await mine.innerText(), /^Rucsac de oraș[^\n]+ separat de…$/);
+    await mine.locator("summary").click();
+    assert.match(await mine.innerText(), /Doar azi\. Comandă de pe site\.$/);
     assert.ok((await card.locator("section:has(.k.bad) li").count()) <= 3);
     assert.ok((await card.locator("section:has(.k.good) li").count()) <= 2);
     const db = await base(tab);

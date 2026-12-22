@@ -57,7 +57,7 @@ function hThumbs() {
 const hHint = () =>
   hBlind || FARA()
     ? "Întreabă ceva sau pune un text."
-    : H.talk?.mesaje.length && matchMedia("(max-width:600px)").matches
+    : H.talk?.mesaje.length && hPhone()
       ? "Pune altceva sau întreabă…"
       : "Pune aici orice: un text, o poză, un link, un clip, o ofertă, o idee. Sau întreabă ceva.";
 /* cât ține videoul; 0 dacă browserul nu-l poate deschide */

@@ -71,11 +71,18 @@ function hPicsHtml(t) {
       ? `<p class="small">${t.cate === 1 ? "Cu o poză, care nu s-a păstrat" : `Cu ${t.cate} poze, care nu s-au păstrat`}.</p>`
       : "";
 }
+/* pe telefon, un text mai lung al omului se strânge la două rânduri, ca răspunsul să înceapă pe primul ecran */
+const hPhone = () => matchMedia("(max-width:600px)").matches;
+/* ca cut(), dar taie la un cuvânt întreg */
+const hCut = (t, n) => {
+  const s = cut(t, n);
+  return s.length < n ? s : s.replace(/\s\S*…$/, "…");
+};
 function hYou(t) {
-  const long = t.om.length > 240 || t.om.split("\n").length > 4,
+  const [most, rows, part] = hPhone() ? [100, 2, 70] : [240, 4, 150],
     text = t.om
-      ? long
-        ? `<details class="said"><summary>${esc(cut(t.om, 150))}</summary><p>${esc(t.om)}</p>${t.scurtat ? '<p class="small">Restul textului e lângă analiză, la „Vezi tot”.</p>' : ""}</details>`
+      ? t.om.length > most || t.om.split("\n").length > rows
+        ? `<details class="said"><summary>${esc(hCut(t.om, part))}</summary><p>${esc(t.om)}</p>${t.scurtat ? '<p class="small">Restul textului e lângă analiză, la „Vezi tot”.</p>' : ""}</details>`
         : `<p>${esc(t.om)}</p>`
       : "";
   return `<div class="you"><span class="small">Tu${hWhen(t.la) ? `, ${esc(hWhen(t.la))}` : ""}</span>${text}${t.video ? `<p class="small">Videoul „${esc(t.video)}”</p>` : ""}${hPicsHtml(t)}</div>`;
