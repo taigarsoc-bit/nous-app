@@ -1,11 +1,12 @@
+/* acasă întâi: un document stricat, care ar opri istoricul sau rezultatul vechi, nu are voie să oprească și căsuța */
 function renderAll() {
+  renderHome();
   drawTimeline();
   renderHist();
   renderLoop();
   renderAuto();
   renderResultBox();
   hookCurves();
-  renderHome();
 }
 renderHome();
 boot();

@@ -1,7 +1,7 @@
 // Cazurile din browser pentru pagina de acasă: căsuța, discuția, fișa, ce a trecut și ce s-a ținut minte. Le rulează
 // pagina.mjs. „#” singur la adresă înseamnă pagina deschisă fără nicio ancoră, cum o deschide omul.
 import assert from "node:assert/strict";
-import { passDoc } from "./documente.mjs";
+import { clipDoc, passDoc } from "./documente.mjs";
 import { contrast, picture } from "./pagina-reclame.mjs";
 
 const ASK = "De ce lasă oamenii coșul plin și pleacă?";
@@ -757,6 +757,27 @@ export function homeCases({ check, open, done, film }) {
     assert.equal((await talk(again)).length, 1);
     assert.equal(Object.values((await base(again)).ads)[0].images.length, 1);
     await done(again);
+  });
+  check("acasă: un document stricat încurcă doar părțile vechi, nu și căsuța", async () => {
+    // E ultima analiză, deci „Pas cu pas” se împiedică de ea la fiecare veste din bază.
+    const bad = {
+      slug: "vechi",
+      format: "film",
+      title: "Vechi",
+      analysis: { atISO: "2027-01-01T00:00:00Z", rules: {} },
+    };
+    const tab = await open("?ms=5#", true, {
+      db: { clips: { bun: clipDoc() }, films: { vechi: bad } },
+    });
+    assert.match(
+      await tab.innerText("#hPassed"),
+      /neterminat\s+Vechi[^]*de reparat\s+Frunza toamna/,
+    );
+    await say(tab, ASK);
+    assert.match(await last(tab).innerText(), /Pleacă mai ales/);
+    // Greșeala rămâne a părților vechi; pagina deschisă în fiecare zi merge.
+    assert.ok(tab.errors.splice(0).length);
+    await done(tab);
   });
   check("acasă: aceeași discuție deschisă pe două ecrane nu pierde niciun mesaj", async () => {
     const tab = await open("?ms=120#");
