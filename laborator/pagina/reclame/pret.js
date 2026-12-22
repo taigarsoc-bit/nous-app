@@ -123,7 +123,7 @@ function pDaily(T) {
   return {
     ok: false,
     detail: `${said}: scrie lângă el cât plătește omul cu totul, pe lună sau pe an${note || doubt}`,
-    ...(!sure || !days.length || most > 20 || page ? { x: { stop: false } } : {}),
+    ...(!sure || !days.length || most > 20 || page ? { x: { stop: false, doubt: !sure } } : {}),
   };
 }
 

@@ -16,6 +16,7 @@ const P = fromPage([
   "hSorted",
   "hSortPrompt",
   "lookPrompt",
+  "readSet",
   "readVerdict",
   "rMeta",
   "rTicks",
@@ -522,6 +523,26 @@ describe("ce scrie lângă fiecare", () => {
     /* pragul de la care livrarea e gratuită nu e prețul întreg */
     const over = "Doar 3 lei pe zi! Livrare gratuită pentru toate comenzile de peste 200 de lei.";
     assert.ok(failed(rule("r60", [AD, "", over])));
+  });
+  it("în setul nou de titluri Google nu intră o sumă pe zi fără prețul întreg", () => {
+    const rows = (what) => {
+      const doc = {
+          kind: GOOGLE,
+          what,
+          raw: "",
+          price: {},
+          confirm: {},
+          platforms: [],
+          analysis: {},
+        },
+        ctx = { doc, A: doc.analysis, kind: GOOGLE, chk: P.checkAd({ ...doc, text: "" }) };
+      doc.raw = `Titluri:\n${what}\nDoar 3 lei pe zi`;
+      return P.readSet({ titluri: ["Doar 3 lei pe zi", what], descrieri: [] }, ctx).main.set.t;
+    };
+    const has = (what) => rows(what).some((x) => /pe zi/.test(x.t));
+    assert.ok(!has("Curs de engleză online"));
+    assert.ok(!has("Filtru de apă"));
+    assert.ok(has("Parcare lângă gară"));
   });
   it("totalul e socotit când se poate, și nu când ar ieși greșit", () => {
     assert.match(say("r61", CASES.r61.pica[0]), /^„Pentru doar 60 de lei în plus”: .* 209 lei$/);

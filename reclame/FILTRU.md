@@ -37,13 +37,18 @@ npm run filtru -- postare lucru/text.txt --vand "rucsac de oraș, 20 de litri, p
 ```
 
 La o reclamă din căutarea Google, câte un titlu sau o descriere pe rând; „Titluri:” și „Descrieri:” deasupra lor ajută, dar nu
-sunt obligatorii. Se pot lipi și cu steluțe, numere sau „(24/30)” la coadă, cum vin dintr-un chat. La `altceva`, spui ce este și ce ar trebui să facă omul după:
+sunt obligatorii. Se pot lipi și cu steluțe, numere sau „(24/30)” la coadă, cum vin dintr-un chat. La `altceva`, spui ce este și
+ce ar trebui să facă omul după:
 
 ```sh
 npm run filtru -- reclama-google lucru/titluri.txt --vand "rucsac de oraș, 20 de litri" \
   --cauta "rucsac laptop, rucsac de oraș" --pagina "pagina rucsacului: 119 lei, livrare 19 lei, în stoc"
 npm run filtru -- altceva lucru/mesaj.txt --ce "mesaj pe WhatsApp pentru vecini" --pas "să vină sâmbătă la 10"
 ```
+
+La `altceva`, scrie în `--ce` și cui îi e făcut: „mesaj pentru clienți”, „mesaj pentru sora mea”, „ce spun la telefon când mă
+sună cineva”. După asta știe filtrul dacă se vinde ceva. Între prieteni, colegi sau vecini, regulile despre preț, reamintiri și
+„pentru că meriți” tac.
 
 La imagini, citește întâi ce scrie pe ele și dă filtrului ce ai văzut, cu `--imagine lucru/citit.json`:
 

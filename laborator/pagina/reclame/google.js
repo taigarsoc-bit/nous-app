@@ -594,15 +594,18 @@ function gFit(text, k) {
   return null;
 }
 /* Regulile de cinste pe care le poate călca și un singur rând: reducerea, graba, stocul, rata, sănătatea, recenziile, vina,
-   mediul, prețul spus doar pe zi. Întoarce ce nu e în regulă la el, chiar dacă rândul a fost scris de autor. O reducere fără prețul de dinainte nu
-   se poate verifica, deci nu intră în setul nou. */
+   mediul, prețul spus doar pe zi. Întoarce ce nu e în regulă la el, chiar dacă rândul a fost scris de autor. O reducere fără
+   prețul de dinainte sau „doar 3 lei pe zi” la ceva care poate nu se plătește cu ziua nu se pot verifica, deci nu intră în
+   setul nou. */
 const G_FAIR = ["r20", "r21", "r22", "r23", "r24", "r25", "r27", "r28", "r29", "r31", "r40", "r60"];
 const gUnfair = (doc, t, k) =>
   checkAd({
     ...adInput(doc),
     text: `${k === "t" ? "Titluri" : "Descrieri"}:\n${t}`,
     price: adPiecePrice(doc.price, t),
-  }).res.filter((r) => G_FAIR.includes(r.id) && !r.ok && (r.stop || r.asks || r.id === "r20"));
+  }).res.filter(
+    (r) => G_FAIR.includes(r.id) && !r.ok && (r.stop || r.asks || r.doubt || r.id === "r20"),
+  );
 /* un rând al autorului care se poate folosi așa cum e, ca să completeze setul */
 const gOwn = (x, doc, known) =>
   x.n <= G_MAX[x.k] &&
