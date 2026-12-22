@@ -32,6 +32,12 @@ Uneltele sunt în skill-ul `nous`, pe care îl ai deja încărcat. Cum lucrezi:
    minus, o condiție sau o grijă se spune o singură dată, la mijloc, lipită de binele care vine din ea; nu e nici titlu, nici
    prima frază, nici ultima. Trei corecturi ale aceleiași fraze sunt o singură variantă. La poze, trei încadrări sau trei ordini
    ale textului; la clipuri, trei începuturi și trei sfârșituri; la pagini, trei prime ecrane.
+   - **Lovitura nu e ghicitoare.** Din primele două rânduri se știe ce e și de la cine: numele lucrului stă în aceeași frază cu
+     scena sau imediat după ea. Un mesaj începe cu salutul și cu cine scrie. Un titlu de film sau de Google are în el cuvântul pe
+     care l-ar căuta cineva. Dacă un rând trebuie citit de două ori, îl spui altfel.
+   - **Ce-i trebuie ca să facă pasul rămâne întreg:** ziua, ora, locul, adresa, până când, prețul cu tot ce intră în el. La un
+     lucru scump, datele stau jos, într-o listă scurtă. Pe ultimul cadru al unui clip stă unde te găsește.
+   - **Ultima frază se leagă de prima** și de lucru; o întrebare care schimbă vorba iese.
 6. **Omul alege orb.** Pornește agentul `nous:omul`: spune-i în două rânduri cine e, unde e, ce vede și ce i se cere să facă, apoi
    dă-i varianta primită și cele trei ale tale, amestecate, numite A, B, C, D, fără să spui care e care și fără să-i spui ce ai
    vrut. Pozele le dai ca fișiere cu nume care nu trădează nimic. Dacă nu poți porni agenți, le citești tu cu voce de om obosit și
