@@ -1,29 +1,123 @@
 import { getEntry } from "@/lib/nous/catalog";
 import { hasCountedN, leadProtocol } from "@/lib/nous/protocol";
 import type { LabId, NousSearch } from "@/lib/nous/types";
-import { CompareLab, MenuLab, NegativityLab, OutrageLab, VariableLab, ZeigarnikLab } from "@/components/nous/labs-feed";
+import {
+  CompareLab,
+  MenuLab,
+  NegativityLab,
+  OutrageLab,
+  VariableLab,
+  ZeigarnikLab,
+} from "@/components/nous/labs-feed";
 import { GapLab, KuleshovLab, OneMoreLab } from "@/components/nous/labs-gaze";
 import { Btn, Kicker, Panel } from "@/components/nous/ui";
 import { useEffect, useState } from "react";
 
 export const labCatalog: { id: LabId; title: string; source: string; blurb: string }[] = [
-  { id: "ancorare", title: "Ancorarea", source: "Tversky & Kahneman, 1974", blurb: "1974 nu dă N. Medianele: 25 și 45. Klein, 2014: 6.344 de oameni." },
-  { id: "incadrare", title: "Încadrarea", source: "Tversky & Kahneman, 1981", blurb: "Aceeași matematică. 152 și 155 de oameni. 72% sigur, 78% risc." },
-  { id: "pierdere", title: "Aversiunea la pierdere", source: "Kahneman, Knetsch & Thaler, 1990", blurb: "Experimentul 5: 29 de cumpărători, 30 de vânzători. Cana: 5,75 și 2,25." },
-  { id: "conformitate", title: "Conformitatea", source: "Asch, 1951", blurb: "50 în grup, 37 singuri. 68% din estimări au rămas corecte. Media: 3,84 greșeli din 12." },
-  { id: "cascada", title: "Pragurile", source: "Centola, 2010", blurb: "1.528 de oameni. Adoptarea: 53,77% în rețele grupate, 38,26% în rețele aleatorii." },
-  { id: "ignoranta", title: "Ignoranța pluralistă", source: "Prentice & Miller, 1993", blurb: "N=132. Confortul propriu 5,33. Cel atribuit studentului mediu, 7,04." },
-  { id: "stroop", title: "Conflictul Stroop", source: "Stroop, 1935", blurb: "N=100. Culoarea incompatibilă: 110,3 secunde. Controlul: 63,3." },
-  { id: "disonanta", title: "Disonanța", source: "Brehm, 1956", blurb: "225 de studente înscrise. După alegerea grea, obiectul respins a scăzut cu 0,66." },
-  { id: "variabila", title: "Recompensa fără orar", source: "Ferster & Skinner, 1957", blurb: "Ferster și Skinner: fără N pe oameni. Flora și Pavlik, 1990: 52 de studenți, contestat." },
-  { id: "zeigarnik", title: "Bucla deschisă", source: "Zeigarnik, 1927", blurb: "1927: 32 de subiecți, circa 1,9 ori. Meta-analiza pe 38 de publicații: 0,99." },
-  { id: "negativitate", title: "Magnetul de alarmă", source: "Brady, 2017", blurb: "563.312 mesaje. Media pe trei teme: IRR 1,20, circa 20% în plus la retweet. Pe arme, studiul 1: 19%." },
-  { id: "meniu", title: "Meniul deja ales", source: "Johnson & Goldstein, 2003", blurb: "Raftul ascuns nu are N propriu. Implicitul, la 161 de respondenți: 42% și 82%." },
-  { id: "comparatie", title: "Coșul de maxime", source: "Festinger, 1954", blurb: "Festinger, 1954, nu dă N. Orben, 2019: 355.358 de adolescenți, cel mult 0,4%." },
-  { id: "indignare", title: "Înainte de sursă", source: "Saliență, nu comutator", blurb: "Proba nu are N propriu. Costafreda, 2008: 385 de studii. Adolphs, 1999: 9 oameni." },
-  { id: "kuleshov", title: "Tăietura", source: "Calbi, 2017", blurb: "Barratt, 2016: 36 de oameni. Calbi, 2017: 28 de adulți. Frica: +1,29." },
-  { id: "gol", title: "Gaura din titlu", source: "Kang, 2009", blurb: "19 scanați. Plata: 10 cu jetoane, 20 cu așteptare. Durerea nu a fost măsurată." },
-  { id: "inca-unul", title: "Încă unul", source: "Arkes & Blumer, 1985", blurb: "Teatru: 60 de cumpărători, 54 analizați. 4,11 față de 3,32. Clipul nu are N." },
+  {
+    id: "ancorare",
+    title: "Ancorarea",
+    source: "Tversky & Kahneman, 1974",
+    blurb: "1974 nu dă N. Medianele: 25 și 45. Klein, 2014: 6.344 de oameni.",
+  },
+  {
+    id: "incadrare",
+    title: "Încadrarea",
+    source: "Tversky & Kahneman, 1981",
+    blurb: "Aceeași matematică. 152 și 155 de oameni. 72% sigur, 78% risc.",
+  },
+  {
+    id: "pierdere",
+    title: "Aversiunea la pierdere",
+    source: "Kahneman, Knetsch & Thaler, 1990",
+    blurb: "Experimentul 5: 29 de cumpărători, 30 de vânzători. Cana: 5,75 și 2,25.",
+  },
+  {
+    id: "conformitate",
+    title: "Conformitatea",
+    source: "Asch, 1951",
+    blurb: "50 în grup, 37 singuri. 68% din estimări au rămas corecte. Media: 3,84 greșeli din 12.",
+  },
+  {
+    id: "cascada",
+    title: "Pragurile",
+    source: "Centola, 2010",
+    blurb: "1.528 de oameni. Adoptarea: 53,77% în rețele grupate, 38,26% în rețele aleatorii.",
+  },
+  {
+    id: "ignoranta",
+    title: "Ignoranța pluralistă",
+    source: "Prentice & Miller, 1993",
+    blurb: "N=132. Confortul propriu 5,33. Cel atribuit studentului mediu, 7,04.",
+  },
+  {
+    id: "stroop",
+    title: "Conflictul Stroop",
+    source: "Stroop, 1935",
+    blurb: "N=100. Culoarea incompatibilă: 110,3 secunde. Controlul: 63,3.",
+  },
+  {
+    id: "disonanta",
+    title: "Disonanța",
+    source: "Brehm, 1956",
+    blurb: "225 de studente înscrise. După alegerea grea, obiectul respins a scăzut cu 0,66.",
+  },
+  {
+    id: "variabila",
+    title: "Recompensa fără orar",
+    source: "Ferster & Skinner, 1957",
+    blurb:
+      "Ferster și Skinner: fără N pe oameni. Flora și Pavlik, 1990: 52 de studenți, contestat.",
+  },
+  {
+    id: "zeigarnik",
+    title: "Bucla deschisă",
+    source: "Zeigarnik, 1927",
+    blurb: "1927: 32 de subiecți, circa 1,9 ori. Meta-analiza pe 38 de publicații: 0,99.",
+  },
+  {
+    id: "negativitate",
+    title: "Magnetul de alarmă",
+    source: "Brady, 2017",
+    blurb:
+      "563.312 mesaje. Media pe trei teme: IRR 1,20, circa 20% în plus la retweet. Pe arme, studiul 1: 19%.",
+  },
+  {
+    id: "meniu",
+    title: "Meniul deja ales",
+    source: "Johnson & Goldstein, 2003",
+    blurb: "Raftul ascuns nu are N propriu. Implicitul, la 161 de respondenți: 42% și 82%.",
+  },
+  {
+    id: "comparatie",
+    title: "Coșul de maxime",
+    source: "Festinger, 1954",
+    blurb: "Festinger, 1954, nu dă N. Orben, 2019: 355.358 de adolescenți, cel mult 0,4%.",
+  },
+  {
+    id: "indignare",
+    title: "Înainte de sursă",
+    source: "Saliență, nu comutator",
+    blurb: "Proba nu are N propriu. Costafreda, 2008: 385 de studii. Adolphs, 1999: 9 oameni.",
+  },
+  {
+    id: "kuleshov",
+    title: "Tăietura",
+    source: "Calbi, 2017",
+    blurb: "Barratt, 2016: 36 de oameni. Calbi, 2017: 28 de adulți. Frica: +1,29.",
+  },
+  {
+    id: "gol",
+    title: "Gaura din titlu",
+    source: "Kang, 2009",
+    blurb: "19 scanați. Plata: 10 cu jetoane, 20 cu așteptare. Durerea nu a fost măsurată.",
+  },
+  {
+    id: "inca-unul",
+    title: "Încă unul",
+    source: "Arkes & Blumer, 1985",
+    blurb: "Teatru: 60 de cumpărători, 54 analizați. 4,11 față de 3,32. Clipul nu are N.",
+  },
 ];
 
 export function Labs({
@@ -35,36 +129,42 @@ export function Labs({
   trail?: string;
 }) {
   const [query, setQuery] = useState("");
-  const needle = query
-    .trim()
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/\p{M}/gu, "");
+  const needle = query.trim().toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
   const list = labCatalog.filter((item) => {
     if (!needle) return true;
-    return `${item.title} ${item.source} ${item.blurb}`.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").includes(needle);
+    return `${item.title} ${item.source} ${item.blurb}`
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/\p{M}/gu, "")
+      .includes(needle);
   });
   if (!lab) {
     return (
       <div className="mx-auto flex max-w-3xl flex-col gap-4">
         {trail && (
-          <a href={`?view=creier&trail=${trail}`} className="inline-flex min-h-11 items-center text-sm text-muted">
+          <a
+            href={`?view=creier&trail=${trail}`}
+            className="inline-flex min-h-11 items-center text-sm text-muted"
+          >
             Înapoi la traseu
           </a>
         )}
         <header>
           <Kicker>Laborator</Kicker>
-          <h1 className="mt-2 font-display text-2xl md:text-4xl">{labCatalog.length} probe, pe tine.</h1>
+          <h1 className="mt-2 font-display text-2xl md:text-4xl">
+            {labCatalog.length} probe, pe tine.
+          </h1>
           <p className="nous-read mt-3 text-muted">
-            O încercare nu te diagnostichează. Îți arată protocolul. Efectele clasice sunt,
-            aproape toate, diferențe între grupuri, nu sentințe despre un om.
+            O încercare nu te diagnostichează. Îți arată protocolul. Efectele clasice sunt, aproape
+            toate, diferențe între grupuri, nu sentințe despre un om.
           </p>
         </header>
         <a href="./" className="block rounded-xl border border-accent bg-surface p-4 text-left">
           <span className="font-mono text-xs text-subtle">Pentru ce ai făcut tu</span>
           <span className="mt-1 block font-display text-2xl">Pune-l în Nous</span>
           <span className="mt-1 block text-sm text-muted">
-            Un text, o poză, o reclamă, un clip, o pagină sau o întrebare: toate pe prima pagină, în aceeași căsuță.
+            Un text, o poză, o reclamă, un clip, o pagină sau o întrebare: toate pe prima pagină, în
+            aceeași căsuță.
           </span>
         </a>
         <input
@@ -73,7 +173,9 @@ export function Labs({
           placeholder="Caută: Asch, ancoră, Stroop"
           className="min-h-11 w-full rounded-lg border border-line bg-surface px-4 text-base text-fg outline-none placeholder:text-subtle"
         />
-        {list.length === 0 && <p className="text-sm text-muted">Nicio probă pentru „{query.trim()}”.</p>}
+        {list.length === 0 && (
+          <p className="text-sm text-muted">Nicio probă pentru „{query.trim()}”.</p>
+        )}
         <div className="grid gap-3">
           {list.map((item) => (
             <a
@@ -105,11 +207,17 @@ export function Labs({
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-4">
       <div className="flex flex-wrap gap-4">
-        <a href={trail ? `?view=lab&trail=${trail}` : "?view=lab"} className="inline-flex min-h-11 items-center text-sm text-muted">
+        <a
+          href={trail ? `?view=lab&trail=${trail}` : "?view=lab"}
+          className="inline-flex min-h-11 items-center text-sm text-muted"
+        >
           Toate probele
         </a>
         {trail && (
-          <a href={`?view=creier&trail=${trail}`} className="inline-flex min-h-11 items-center text-sm text-muted">
+          <a
+            href={`?view=creier&trail=${trail}`}
+            className="inline-flex min-h-11 items-center text-sm text-muted"
+          >
             Înapoi la traseu
           </a>
         )}
@@ -278,9 +386,10 @@ function FrameLab() {
   return (
     <Panel>
       <p className="nous-read text-sm">
-        Problema vorbește de 600 de vieți. Aceeași matematică, două rame. În câștig, siguranța pare înțeleaptă. În
-        pierdere, același număr împinge spre risc. Tversky și Kahneman, 1981: 152 de oameni în rama de
-        câștig, 155 în rama de pierdere. 72% au ales siguranța în câștig. 78% au ales riscul în pierdere.
+        Problema vorbește de 600 de vieți. Aceeași matematică, două rame. În câștig, siguranța pare
+        înțeleaptă. În pierdere, același număr împinge spre risc. Tversky și Kahneman, 1981: 152 de
+        oameni în rama de câștig, 155 în rama de pierdere. 72% au ales siguranța în câștig. 78% au
+        ales riscul în pierdere.
       </p>
       {!pick && gain && (
         <div className="mt-4 flex flex-col gap-2">
@@ -306,10 +415,11 @@ function FrameLab() {
       )}
       {pick && (
         <p className="nous-read mt-4 text-sm">
-          Ai ales varianta {pick === "sigur" ? "sigură" : "riscantă"} în rama {gain ? "de câștig" : "de pierdere"}.
-          200 salvați sigur este identic cu 400 mor sigur. În 1981, din 152 de oameni în rama de câștig,
-          72% au ales siguranța. Din 155 în rama de pierdere, 78% au ales riscul. O alegere a ta nu
-          dovedește efectul. Îți arată că rama era deja în întrebare.
+          Ai ales varianta {pick === "sigur" ? "sigură" : "riscantă"} în rama{" "}
+          {gain ? "de câștig" : "de pierdere"}. 200 salvați sigur este identic cu 400 mor sigur. În
+          1981, din 152 de oameni în rama de câștig, 72% au ales siguranța. Din 155 în rama de
+          pierdere, 78% au ales riscul. O alegere a ta nu dovedește efectul. Îți arată că rama era
+          deja în întrebare.
         </p>
       )}
     </Panel>
@@ -328,8 +438,8 @@ function LossLab() {
       <p className="nous-read text-sm">
         În 1990, Kahneman, Knetsch și Thaler au dat o cană unora și au lăsat pe alții să o cumpere.
         Experimentul 5: 29 de cumpărători și 30 de vânzători. Mediana de vânzare a fost 5,75 dolari,
-        mediana de cumpărare 2,25. S-au făcut 6 schimburi din 14,5 așteptate. Nu există un coeficient
-        universal 2. Aici primești un rol. O singură prețuire nu e eșantionul.
+        mediana de cumpărare 2,25. S-au făcut 6 schimburi din 14,5 așteptate. Nu există un
+        coeficient universal 2. Aici primești un rol. O singură prețuire nu e eșantionul.
       </p>
       {!role && <p className="mt-4 text-sm text-muted">Se trage rolul.</p>}
       {role && !done && (
@@ -356,8 +466,8 @@ function LossLab() {
         <p className="nous-read mt-4 text-sm">
           Ai fost {role === "vanzator" ? "vânzător" : "cumpărător"} și ai pus{" "}
           {price.toFixed(2).replace(".", ",")} dolari. În experimentul 5, vânzătorii au cerut în
-          mediană 5,75, cumpărătorii au oferit 2,25. Diferența de grup e studiul. Prețul tău, singur,
-          nu măsoară aversiunea la pierdere.
+          mediană 5,75, cumpărătorii au oferit 2,25. Diferența de grup e studiul. Prețul tău,
+          singur, nu măsoară aversiunea la pierdere.
         </p>
       )}
     </Panel>
@@ -377,8 +487,9 @@ function ConformLab() {
     <Panel>
       <p className="nous-read text-sm">
         Linia de referință are lungimea lui B. Patru oameni înaintea ta spun, clar, A. În protocolul
-        lui Asch, ei erau instruiți. Linia rămâne vizibilă. În 1951: 50 în grup și 37 singuri. 68% din
-        estimările critice au rămas corecte. Media a fost 3,84 greșeli din 12, față de 0,08 la control.
+        lui Asch, ei erau instruiți. Linia rămâne vizibilă. În 1951: 50 în grup și 37 singuri. 68%
+        din estimările critice au rămas corecte. Media a fost 3,84 greșeli din 12, față de 0,08 la
+        control.
       </p>
       <div className="mt-4 flex flex-wrap items-end gap-3">
         <div>
@@ -405,8 +516,8 @@ function ConformLab() {
         <p className="nous-read mt-4 text-sm">
           Ai spus {pick}. Potrivirea vizibilă e B, iar grupul a spus A. Dacă ai spus A, ai mers cu
           grupul împotriva liniei. La Asch, 1951: 50 în grup și 37 singuri. Circa o treime din
-          răspunsurile critice au urmat grupul, nu o treime din oameni. În 1951, 68% din estimări
-          au rămas corecte. Media a fost 3,84 greșeli din 12, față de 0,08 la control. Un sfert nu a
+          răspunsurile critice au urmat grupul, nu o treime din oameni. În 1951, 68% din estimări au
+          rămas corecte. Media a fost 3,84 greșeli din 12, față de 0,08 la control. Un sfert nu a
           cedat deloc. Dacă ai spus B, ai ținut proba. Efectul nu e că toți cedează.
         </p>
       )}
@@ -414,7 +525,10 @@ function ConformLab() {
   );
 }
 
-const thresholds = [0, 0, 1, 1, 2, 3, 4, 5, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 40, 40, 45, 50, 55, 60, 70, 80];
+const thresholds = [
+  0, 0, 1, 1, 2, 3, 4, 5, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33,
+  34, 40, 40, 45, 50, 55, 60, 70, 80,
+];
 
 function CascadeLab() {
   const [joined, setJoined] = useState<boolean[]>(() => thresholds.map(() => false));
@@ -436,10 +550,10 @@ function CascadeLab() {
   return (
     <Panel>
       <p className="nous-read text-sm">
-        Un model cu 36 de praguri, nu un sondaj. Doi intră oricum. Următorul intră doar dacă pragul lui
-        încape în câți sunt deja înăuntru. Când nu încape, cascada se oprește înainte să ia pe toți.
-        La Centola, 2010, pe 1.528 de oameni, înscrierea a ajuns la 53,77% în rețelele grupate și la
-        38,26% în cele aleatorii. Proba de aici nu e acel experiment.
+        Un model cu 36 de praguri, nu un sondaj. Doi intră oricum. Următorul intră doar dacă pragul
+        lui încape în câți sunt deja înăuntru. Când nu încape, cascada se oprește înainte să ia pe
+        toți. La Centola, 2010, pe 1.528 de oameni, înscrierea a ajuns la 53,77% în rețelele grupate
+        și la 38,26% în cele aleatorii. Proba de aici nu e acel experiment.
       </p>
       <div className="mt-4 grid grid-cols-6 gap-2">
         {thresholds.map((threshold, index) => (
@@ -467,8 +581,8 @@ function CascadeLab() {
             : steps > 0
               ? "Urcă atât cât pragul următor încape în câți sunt deja înăuntru."
               : "Pornește pasul."}{" "}
-        Modelul de aici e Granovetter, pe hârtie, fără un N de oameni. Studiul numărat rămâne Centola,
-        2010: 1.528 de oameni, 53,77% în rețele grupate, 38,26% în rețele aleatorii.
+        Modelul de aici e Granovetter, pe hârtie, fără un N de oameni. Studiul numărat rămâne
+        Centola, 2010: 1.528 de oameni, 53,77% în rețele grupate, 38,26% în rețele aleatorii.
       </p>
     </Panel>
   );
@@ -497,7 +611,9 @@ function IgnoranceLab() {
         {crowd.map((person) => (
           <div key={person.name} className="rounded-sm border border-line px-3 py-2">
             <p className="text-sm">{person.name}</p>
-            <p className="text-xs text-subtle">{open ? (person.priv ? "O crede" : "Nu o crede") : "De acord, în public"}</p>
+            <p className="text-xs text-subtle">
+              {open ? (person.priv ? "O crede" : "Nu o crede") : "De acord, în public"}
+            </p>
           </div>
         ))}
         <div className="rounded-sm border border-accent px-3 py-2">
@@ -622,9 +738,9 @@ function StroopLab() {
         <p className="tabular-nums">Interferență: {mean(incongruent) - mean(congruent)} ms</p>
         <p className="tabular-nums">Erori: {errors}</p>
         <p className="nous-read mt-3 text-sm">
-          Diferența este costul de a opri un răspuns dominant. La Stroop, 1935, experimentul 2, N=100,
-          numirea culorii incompatibile a luat 110,3 secunde, iar controlul 63,3. O rundă a ta nu e
-          acel eșantion.
+          Diferența este costul de a opri un răspuns dominant. La Stroop, 1935, experimentul 2,
+          N=100, numirea culorii incompatibile a luat 110,3 secunde, iar controlul 63,3. O rundă a
+          ta nu e acel eșantion.
         </p>
       </Panel>
     );
@@ -663,8 +779,8 @@ function DissonanceLab() {
         <div className="flex flex-col gap-3">
           <p className="nous-read text-sm">
             Notează două opțiuni apropiate, de la 1 la 7, înainte să alegi. Brehm, 1956: 225 de
-            studente înscrise. După o alegere grea, obiectul respins a scăzut cu 0,66. La cadou, nota
-            nu s-a mișcat. O rundă a ta nu e acel eșantion.
+            studente înscrise. După o alegere grea, obiectul respins a scăzut cu 0,66. La cadou,
+            nota nu s-a mișcat. O rundă a ta nu e acel eșantion.
           </p>
           <label className="text-sm tabular-nums">Un an la mare: {sea}</label>
           <input
@@ -742,10 +858,10 @@ function DissonanceLab() {
       )}
       {phase === "done" && (
         <p className="nous-read text-sm">
-          Ai ales {choice === "mare" ? "marea" : "muntele"}. Marea s-a mișcat cu {sea2 - sea}, muntele
-          cu {mountain2 - mountain}. Brehm, 1956: 225 de studente înscrise. După o alegere grea,
-          obiectul respins a scăzut cu 0,66 pe nota corectată. La cadou, nota nu s-a mișcat. Dacă la
-          tine nu s-a întâmplat, efectul nu e obligatoriu pe o persoană.
+          Ai ales {choice === "mare" ? "marea" : "muntele"}. Marea s-a mișcat cu {sea2 - sea},
+          muntele cu {mountain2 - mountain}. Brehm, 1956: 225 de studente înscrise. După o alegere
+          grea, obiectul respins a scăzut cu 0,66 pe nota corectată. La cadou, nota nu s-a mișcat.
+          Dacă la tine nu s-a întâmplat, efectul nu e obligatoriu pe o persoană.
         </p>
       )}
     </Panel>

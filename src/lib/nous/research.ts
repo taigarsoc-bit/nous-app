@@ -10,7 +10,8 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Brady et al., PNAS, 2017",
       n: "563.312",
-      result: "Media pe trei teme: IRR 1,20, circa 20% în plus la retweet. Pe arme, studiul 1: IRR 1,19, circa 19%. Mai ales în interiorul taberei. Nu e un comutator care stinge prefrontalul.",
+      result:
+        "Media pe trei teme: IRR 1,20, circa 20% în plus la retweet. Pe arme, studiul 1: IRR 1,19, circa 19%. Mai ales în interiorul taberei. Nu e un comutator care stinge prefrontalul.",
       status: "ține",
     },
   ],
@@ -18,7 +19,8 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Cazul S.M. și meta-analizele de saliență",
       n: "un caz foarte studiat, nu o populație",
-      result: "Leziunea de amigdală reduce recunoașterea fricii în fețe și condiționarea aversivă. Aceeași structură răspunde și la saliență pozitivă. Frica nu e singurul ei obiect.",
+      result:
+        "Leziunea de amigdală reduce recunoașterea fricii în fețe și condiționarea aversivă. Aceeași structură răspunde și la saliență pozitivă. Frica nu e singurul ei obiect.",
       status: "mic",
     },
   ],
@@ -26,7 +28,8 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Brady et al., PNAS, 2017",
       n: "563.312",
-      result: "Media pe trei teme: IRR 1,20, circa 20% în plus la retweet. Pe arme, studiul 1: IRR 1,19, circa 19%. Algoritmul nu trebuie să iubească ura. Măsoară oprirea.",
+      result:
+        "Media pe trei teme: IRR 1,20, circa 20% în plus la retweet. Pe arme, studiul 1: IRR 1,19, circa 19%. Algoritmul nu trebuie să iubească ura. Măsoară oprirea.",
       status: "ține",
     },
   ],
@@ -34,7 +37,8 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Ferster & Skinner, Schedules of Reinforcement, 1957",
       n: "nu e un experiment cu N citit aici. programe de laborator, porumbei și șobolani",
-      result: "Raportul variabil rezistă la extincție mai bine decât recompensa de fiecare dată. Cât din timpul pe telefon e pur acest program nu e măsurat ca un singur procent.",
+      result:
+        "Raportul variabil rezistă la extincție mai bine decât recompensa de fiecare dată. Cât din timpul pe telefon e pur acest program nu e măsurat ca un singur procent.",
       status: "ține",
     },
   ],
@@ -42,7 +46,8 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Berridge & Robinson, wanting fără liking",
       n: "nu e un experiment cu N citit aici. modele animale; la om, craving și plăcere se despart clinic",
-      result: "Dopamina crește apăsarea, nu reacția facială de plăcere. Dorința poate urca în timp ce plăcerea scade.",
+      result:
+        "Dopamina crește apăsarea, nu reacția facială de plăcere. Dorința poate urca în timp ce plăcerea scade.",
       status: "ține",
     },
   ],
@@ -50,7 +55,8 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Ferster & Skinner, 1957",
       n: "programe, nu un eșantion de oameni pe telefon",
-      result: "Recompensa variabilă crește verificarea în laborator. Pe teren, informația reală și programul se amestecă. Nu există procentul cinstit unic.",
+      result:
+        "Recompensa variabilă crește verificarea în laborator. Pe teren, informația reală și programul se amestecă. Nu există procentul cinstit unic.",
       status: "ține",
     },
   ],
@@ -58,7 +64,8 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Freedman & Fraser, JPSP, 1966, exp. 2",
       n: "aceeași temă și aceeași sarcină N=25; control cu o singură cerere N=24",
-      result: "76% au acceptat panoul mare după semnul mic de condus prudent, față de 16,7% întrebați doar de panou. E acordul, nu panoul montat. Grupul e mic, iar studiile de după au găsit diferențe mult mai mici.",
+      result:
+        "76% au acceptat panoul mare după semnul mic de condus prudent, față de 16,7% întrebați doar de panou. E acordul, nu panoul montat. Grupul e mic, iar studiile de după au găsit diferențe mult mai mici.",
       status: "mic",
     },
   ],
@@ -66,7 +73,8 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Thaler & Benartzi, Journal of Political Economy, 2004",
       n: "315 de angajați eligibili la prima firmă; 207 oferiți planul, 162 au intrat",
-      result: "79 din 286 au luat sfatul consultantului pe loc. 162 din 207 au intrat în plan. 80% au rămas până la a patra mărire. Rata a urcat de la 3,5% la 13,6%. Rămân doar cei încă angajați: 315, apoi 229. Nu e randomizat.",
+      result:
+        "79 din 286 au luat sfatul consultantului pe loc. 162 din 207 au intrat în plan. 80% au rămas până la a patra mărire. Rata a urcat de la 3,5% la 13,6%. Rămân doar cei încă angajați: 315, apoi 229. Nu e randomizat.",
       status: "ține",
     },
   ],
@@ -74,13 +82,15 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Festinger & Carlsmith, J. Abnorm. Soc. Psychol., 1959",
       n: "20 de oameni în fiecare condiție, pe o scală de la −5 la +5",
-      result: "Sarcina a fost notată −0,45 fără minciună, +1,35 după un dolar și −0,05 după 20 de dolari. Plata mare a justificat vorba. Plata mică a mutat părerea.",
+      result:
+        "Sarcina a fost notată −0,45 fără minciună, +1,35 după un dolar și −0,05 după 20 de dolari. Plata mare a justificat vorba. Plata mică a mutat părerea.",
       status: "ține",
     },
     {
       cite: "Brehm, J. Abnorm. Soc. Psychol., 1956",
       n: "225 de studente înscrise; în tabel, 27, 27, 33 și 30 la alegere, 30 cadou; 48 scoase",
-      result: "După o alegere grea, fără informație nouă, obiectul respins a scăzut cu 0,66 pe scara corectată. La cadou, nota corectată nu s-a mișcat. Informația nouă nu a mărit reducerea.",
+      result:
+        "După o alegere grea, fără informație nouă, obiectul respins a scăzut cu 0,66 pe scara corectată. La cadou, nota corectată nu s-a mișcat. Informația nouă nu a mărit reducerea.",
       status: "ține",
     },
   ],
@@ -88,19 +98,22 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Goldstein, Cialdini & Griskevicius, J. Consumer Res., 2008",
       n: "exp. 1, N=433; exp. 2, N=1.595",
-      result: "Când au citit că majoritatea oaspeților refolosesc prosopul: 44,1%, față de 35,1% la apelul pentru mediu. În al doilea experiment, mesajul despre camera aceasta: 49,3%, față de 42,8% la celelalte trei mesaje despre ce fac alții. Repetările din alte hoteluri nu au ieșit clar.",
+      result:
+        "Când au citit că majoritatea oaspeților refolosesc prosopul: 44,1%, față de 35,1% la apelul pentru mediu. În al doilea experiment, mesajul despre camera aceasta: 49,3%, față de 42,8% la celelalte trei mesaje despre ce fac alții. Repetările din alte hoteluri nu au ieșit clar.",
       status: "contestat",
     },
     {
       cite: "Cai, Chen & Fang, American Economic Review, 2009",
       n: "13.302 note de plată din două săptămâni, nouă localuri din Beijing",
-      result: "Test cu tragere la sorți pe mese. În cinci localuri, lista celor mai cerute cinci feluri, făcută după comenzile din săptămâna dinainte, le-a crescut comenzile cu 13–20%. În celelalte patru, cinci feluri arătate doar ca exemple din meniu nu s-au cerut sigur mai mult. Am citit rezumatul și fișa datelor.",
+      result:
+        "Test cu tragere la sorți pe mese. În cinci localuri, lista celor mai cerute cinci feluri, făcută după comenzile din săptămâna dinainte, le-a crescut comenzile cu 13–20%. În celelalte patru, cinci feluri arătate doar ca exemple din meniu nu s-au cerut sigur mai mult. Am citit rezumatul și fișa datelor.",
       status: "ține",
     },
     {
       cite: "Cialdini et al., Social Influence, 2006",
       n: "2.655 de vizitatori; analiza furtului pe 1.140 de bucăți marcate",
-      result: "La mesajul „mulți au luat lemn” s-au furat 7,92% din bucățile marcate, la „te rog, nu lua”, 1,67%. La mesajul că cei mai mulți au lăsat lemnul, 5,00%, dar diferența față de 7,92 nu e sigură, p = 0,166. La „te rog, lasă lemnul”, articolul scrie o dată 5,33% și o dată 5,53%.",
+      result:
+        "La mesajul „mulți au luat lemn” s-au furat 7,92% din bucățile marcate, la „te rog, nu lua”, 1,67%. La mesajul că cei mai mulți au lăsat lemnul, 5,00%, dar diferența față de 7,92 nu e sigură, p = 0,166. La „te rog, lasă lemnul”, articolul scrie o dată 5,33% și o dată 5,53%.",
       status: "ține",
     },
   ],
@@ -108,7 +121,8 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Noelle-Neumann, spirala tăcerii",
       n: "sondaje pe disponibilitatea de a vorbi, nu un singur experiment",
-      result: "Oamenii tac mai des când cred că sunt în minoritate și că abaterea se sancționează. Efectul e moderat și depinde de cât de moralizată e tema.",
+      result:
+        "Oamenii tac mai des când cred că sunt în minoritate și că abaterea se sancționează. Efectul e moderat și depinde de cât de moralizată e tema.",
       status: "mic",
     },
   ],
@@ -116,7 +130,8 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Asch, Groups, Leadership and Men, 1951",
       n: "50 în grup, 37 de controale; monografia din 1956, N=123",
-      result: "68% din estimările critice au rămas corecte. Media: 3,84 greșeli din 12, față de 0,08 la control. Un sfert nu a cedat deloc. O treime a mers cu grupul la cel puțin jumătate din încercări.",
+      result:
+        "68% din estimările critice au rămas corecte. Media: 3,84 greșeli din 12, față de 0,08 la control. Un sfert nu a cedat deloc. O treime a mers cu grupul la cel puțin jumătate din încercări.",
       status: "ține",
     },
   ],
@@ -133,13 +148,15 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Milgram, J. Abnorm. Soc. Psychol., 1963",
       n: "40 în condiția devenită poster",
-      result: "26 din 40, 65%, au mers la 450 V. Cifra e a unei camere cu un experimentator, nu a oricărui halat. Pe 21 de condiții, Haslam, Loughnan și Perry, 2014: 323 din 740, adică 43,6%.",
+      result:
+        "26 din 40, 65%, au mers la 450 V. Cifra e a unei camere cu un experimentator, nu a oricărui halat. Pe 21 de condiții, Haslam, Loughnan și Perry, 2014: 323 din 740, adică 43,6%.",
       status: "ține",
     },
     {
       cite: "Knoll & Matthes, J. Academy of Marketing Science, 2017",
       n: "46 de studii, 10.357 de oameni",
-      result: "Vedetele nu au schimbat în medie răspunsul la reclamă: d = 0,04, interval de la −0,09 la 0,17. Față de nicio recomandare, părerea despre produs a urcat puțin, d = 0,24, iar intenția de cumpărare deloc, d = 0,01. Un sigiliu de calitate sau un premiu a ieșit mai bine, d = −0,44. Între vedetă și expert nu s-a văzut o diferență sigură.",
+      result:
+        "Vedetele nu au schimbat în medie răspunsul la reclamă: d = 0,04, interval de la −0,09 la 0,17. Față de nicio recomandare, părerea despre produs a urcat puțin, d = 0,24, iar intenția de cumpărare deloc, d = 0,01. Un sigiliu de calitate sau un premiu a ieșit mai bine, d = −0,44. Între vedetă și expert nu s-a văzut o diferență sigură.",
       status: "mic",
     },
   ],
@@ -147,7 +164,8 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Milgram, 1963; agregat Haslam, Loughnan & Perry, 2014",
       n: "40 în poster; 740 pe 21 de condiții",
-      result: "65% până la 450 V în camera clasică. Nimeni nu s-a oprit înainte de 300 V. Cinci s-au oprit la 300. 43,6% pe toate condițiile publicate în agregatul lor. Paisprezece seniori de la Yale au prezis o medie de 1,2%. 65% nu este omul. Este o cameră.",
+      result:
+        "65% până la 450 V în camera clasică. Nimeni nu s-a oprit înainte de 300 V. Cinci s-au oprit la 300. 43,6% pe toate condițiile publicate în agregatul lor. Paisprezece seniori de la Yale au prezis o medie de 1,2%. 65% nu este omul. Este o cameră.",
       status: "ține",
     },
   ],
@@ -155,19 +173,22 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Worchel, Lee & Adewole, JPSP, 1975",
       n: "146 de studente recrutate, 134 analizate",
-      result: "Pe scala de plăcere, 1 înseamnă foarte mult. La participare mare și raritate, mediile au fost 2,25 când scăderea venea din cerere, 3,27 din accident și 4,08 fără schimbare. Prețul estimat a fost 71,5, 60,9 și 45,8 cenți. Un cronometru resetat nu e același studiu.",
+      result:
+        "Pe scala de plăcere, 1 înseamnă foarte mult. La participare mare și raritate, mediile au fost 2,25 când scăderea venea din cerere, 3,27 din accident și 4,08 fără schimbare. Prețul estimat a fost 71,5, 60,9 și 45,8 cenți. Un cronometru resetat nu e același studiu.",
       status: "ține",
     },
     {
       cite: "Barton, Zlatevska & Oppewal, Journal of Retailing, 2022",
       n: "416 rezultate din 131 de studii; 193 despre intenția de cumpărare",
-      result: "Raritatea crește intenția de cumpărare: efect 0,31, interval 0,25–0,37. Numai 24 din cele 416 rezultate sunt pe purtări reale. Producția limitată, 0,39, timpul limitat, 0,34, și cererea mare, 0,28, nu s-au despărțit sigur. Ladeira și colegii, 2023, pe 335 de rezultate, găsesc 0,28 în medie, dar pun cererea mare în față.",
+      result:
+        "Raritatea crește intenția de cumpărare: efect 0,31, interval 0,25–0,37. Numai 24 din cele 416 rezultate sunt pe purtări reale. Producția limitată, 0,39, timpul limitat, 0,34, și cererea mare, 0,28, nu s-au despărțit sigur. Ladeira și colegii, 2023, pe 335 de rezultate, găsesc 0,28 în medie, dar pun cererea mare în față.",
       status: "ține",
     },
     {
       cite: "Calvo, Cui & Wagner, Manufacturing & Service Operations Management, 2023",
       n: "472.980 de clienți și 190.696 de produse, un magazin online, un an",
-      result: "Magazinul arăta stocul doar la ultimele cinci bucăți. Vânzările pe oră au crescut cu 13,6%, rata de retur cu 17,0%, iar vânzările rămase după retururi cu 12,5%. Nu e un test cu tragere la sorți; am citit rezumatul. Într-un astfel de test, cu aproape 6.000 de clienți, mesajele de presiune au adus vânzări puțin mai mari și multe retururi (Ghose și colegii, 2024).",
+      result:
+        "Magazinul arăta stocul doar la ultimele cinci bucăți. Vânzările pe oră au crescut cu 13,6%, rata de retur cu 17,0%, iar vânzările rămase după retururi cu 12,5%. Nu e un test cu tragere la sorți; am citit rezumatul. Într-un astfel de test, cu aproape 6.000 de clienți, mesajele de presiune au adus vânzări puțin mai mari și multe retururi (Ghose și colegii, 2024).",
       status: "ține",
     },
   ],
@@ -175,7 +196,8 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Kahneman, Knetsch & Thaler, J. Political Economy, 1990",
       n: "experimentul 5: 29 de cumpărători și 30 de vânzători",
-      result: "Mediana de vânzare a cănii a fost 5,75 dolari, mediana de cumpărare 2,25. Mediile: 5,78 și 2,21. S-au făcut 6 schimburi, nu cele 14,5 așteptate. Nu există lambda universal 2.",
+      result:
+        "Mediana de vânzare a cănii a fost 5,75 dolari, mediana de cumpărare 2,25. Mediile: 5,78 și 2,21. S-au făcut 6 schimburi, nu cele 14,5 așteptate. Nu există lambda universal 2.",
       status: "ține",
     },
   ],
@@ -183,7 +205,8 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Tversky & Kahneman, Science, 1981",
       n: "152 de studenți în rama de câștig, 155 în rama de pierdere",
-      result: "În rama de câștig, 72% au ales salvarea sigură a 200 din 600. În rama de pierdere, 78% au ales varianta riscantă echivalentă. Numerele sunt aceleași. Preferința se inversează.",
+      result:
+        "În rama de câștig, 72% au ales salvarea sigură a 200 din 600. În rama de pierdere, 78% au ales varianta riscantă echivalentă. Numerele sunt aceleași. Preferința se inversează.",
       status: "ține",
     },
   ],
@@ -191,7 +214,8 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Tajfel, Billig, Bundy & Flament, EJSP, 1971",
       n: "64 de băieți în experimentul 1; 48 în experimentul 2, 47 analizați",
-      result: "În experimentul 1, 54 din 64 au favorizat propriul grup la alegerile dintre grupuri. În experimentul 2, 34 din 47 au avut majoritatea alegerilor în favoarea grupului propriu. Eticheta a fost trasă, fără istorie și fără câștig personal.",
+      result:
+        "În experimentul 1, 54 din 64 au favorizat propriul grup la alegerile dintre grupuri. În experimentul 2, 34 din 47 au avut majoritatea alegerilor în favoarea grupului propriu. Eticheta a fost trasă, fără istorie și fără câștig personal.",
       status: "ține",
     },
   ],
@@ -199,7 +223,8 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Kahan, Peters, Dawson & Slovic, Behavioural Public Policy, 2017",
       n: "1.111 adulți în original; 3.154 în replicarea din 2021",
-      result: "În 2017, cei mai numerici au fost mai exacți pe cremă și mai polarizați pe controlul armelor. Replicarea preregistrată pe 3.154 de oameni nu a găsit același tipar. Nu trata numeracy-ul ca pe o armă care apără mereu tabăra.",
+      result:
+        "În 2017, cei mai numerici au fost mai exacți pe cremă și mai polarizați pe controlul armelor. Replicarea preregistrată pe 3.154 de oameni nu a găsit același tipar. Nu trata numeracy-ul ca pe o armă care apără mereu tabăra.",
       status: "contestat",
     },
   ],
@@ -207,7 +232,8 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Haidt, Koller & Dias, dumbfounding; Moral Foundations Questionnaire",
       n: "nu e un experiment cu N citit aici. demonstrații și chestionar, nu un efect cu un singur d",
-      result: "Condamnare imediată, apoi incapacitate de a explica, pe scenarii inofensive dar dezgustătoare. Diferențele de grup pe chestionar s-au replicat parțial și au fost criticate structural.",
+      result:
+        "Condamnare imediată, apoi incapacitate de a explica, pe scenarii inofensive dar dezgustătoare. Diferențele de grup pe chestionar s-au replicat parțial și au fost criticate structural.",
       status: "mic",
     },
   ],
@@ -215,7 +241,8 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Kang et al., Psychological Science, 2009",
       n: "19 studenți scanați; experimentul 2: 16 studenți, 12 în analiza de memorie",
-      result: "Curiozitatea la citirea întrebării a covariat cu caudatul stâng. În experimentul 2, 12 s-au întors la 11–16 zile. Eșantionul e mic. „Doare” nu a fost măsurat.",
+      result:
+        "Curiozitatea la citirea întrebării a covariat cu caudatul stâng. În experimentul 2, 12 s-au întors la 11–16 zile. Eșantionul e mic. „Doare” nu a fost măsurat.",
       status: "mic",
     },
   ],
@@ -223,7 +250,8 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Zeigarnik, 1927; meta-analiză, Humanities and Social Sciences Communications, 2025",
       n: "32 de subiecți în primul experiment; 38 de publicații în meta-analiză",
-      result: "În 1927, sarcinile întrerupte au fost reamintite de circa 1,9 ori mai bine. Meta-analiza pe 38 de publicații a găsit un raport de 0,99: neterminatul nu s-a ținut minte mai bine. Reluarea sarcinii întrerupte, efectul Ovsiankina, s-a ținut, circa 67%. Badge-ul nu e o lege de memorie.",
+      result:
+        "În 1927, sarcinile întrerupte au fost reamintite de circa 1,9 ori mai bine. Meta-analiza pe 38 de publicații a găsit un raport de 0,99: neterminatul nu s-a ținut minte mai bine. Reluarea sarcinii întrerupte, efectul Ovsiankina, s-a ținut, circa 67%. Badge-ul nu e o lege de memorie.",
       status: "mort",
     },
   ],
@@ -231,7 +259,8 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Hasher, Goldstein & Toppino, J. Verbal Learning, 1977",
       n: "40 de studenți analizați; 10 excluși pentru că au lipsit",
-      result: "Pe o scală de la 1 la 7, enunțurile repetate au urcat de la 4,35 la 4,67 și 4,74 în trei ședințe. Cele nereluate au rămas pe loc, de la 4,25 la 4,16. Urcarea a apărut și la enunțurile false.",
+      result:
+        "Pe o scală de la 1 la 7, enunțurile repetate au urcat de la 4,35 la 4,67 și 4,74 în trei ședințe. Cele nereluate au rămas pe loc, de la 4,25 la 4,16. Urcarea a apărut și la enunțurile false.",
       status: "ține",
     },
   ],
@@ -239,7 +268,8 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Loftus & Palmer, 1974, exp. 2",
       n: "150 de studenți, câte 50; retest la o săptămână",
-      result: "Un film, nu cele șapte din experimentul 1. Cioburi care nu erau în film: 16/50 după smashed, 7/50 după hit, 6/50 fără întrebare de viteză. Viteza reestimată: smashed 10,46 mph, hit 8,00.",
+      result:
+        "Un film, nu cele șapte din experimentul 1. Cioburi care nu erau în film: 16/50 după smashed, 7/50 după hit, 6/50 fără întrebare de viteză. Viteza reestimată: smashed 10,46 mph, hit 8,00.",
       status: "ține",
     },
   ],
@@ -247,7 +277,8 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Johnson & Seifert, JEP:LMC, 1994",
       n: "32 în experimentul 1A și 33 în 1B; apoi 61, 81 și 40",
-      result: "Corectura imediată a lăsat tot atâtea inferențe din informația retrasă ca și corectura întârziată. Efectul a ținut când faptul retras era cauza din poveste, nu când era doar pomenit. O cauză alternativă a redus efectul. O negație singură nu l-a șters.",
+      result:
+        "Corectura imediată a lăsat tot atâtea inferențe din informația retrasă ca și corectura întârziată. Efectul a ținut când faptul retras era cauza din poveste, nu când era doar pomenit. O cauză alternativă a redus efectul. O negație singură nu l-a șters.",
       status: "ține",
     },
   ],
@@ -255,25 +286,29 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Zajonc, JPSP Monograph Supplement, 1968",
       n: "72 de subiecți în experimentul I, câte 12 pe replicare",
-      result: "Cuvintele fără sens, pronunțate, au fost notate mai bine pe scara bun-rău după 0, 1, 2, 5, 10 și 25 de expuneri: F = 5,64, df = 5/355. Toate cele 12 cuvinte au urcat. Nota era „ce înseamnă”, nu „cât îmi place”.",
+      result:
+        "Cuvintele fără sens, pronunțate, au fost notate mai bine pe scara bun-rău după 0, 1, 2, 5, 10 și 25 de expuneri: F = 5,64, df = 5/355. Toate cele 12 cuvinte au urcat. Nota era „ce înseamnă”, nu „cât îmi place”.",
       status: "ține",
     },
     {
       cite: "Zajonc, JPSP Monograph Supplement, 1968, experimentul II",
       n: "nu e un experiment cu N citit aici. textul spune că, în rest, a fost identic cu primul",
-      result: "Caractere privite pasiv, circa 2 secunde, fără pronunție: F = 4,72, df = 5/335. Efectul a apărut la toate stimulii în afară de unul. Tot o notă de sens, nu de plăcere.",
+      result:
+        "Caractere privite pasiv, circa 2 secunde, fără pronunție: F = 4,72, df = 5/335. Efectul a apărut la toate stimulii în afară de unul. Tot o notă de sens, nu de plăcere.",
       status: "ține",
     },
     {
       cite: "Zajonc, JPSP Monograph Supplement, 1968, fețe",
       n: "nu e un experiment cu N citit aici. același desen ca la caractere",
-      result: "Pe fotografii, nota a fost cât de mult ar putea să le placă omul: F = 9,96, df = 5/355. Doar 9 din 12 fețe au arătat efectul. Nu e o lege pe orice față.",
+      result:
+        "Pe fotografii, nota a fost cât de mult ar putea să le placă omul: F = 9,96, df = 5/355. Doar 9 din 12 fețe au arătat efectul. Nu e o lege pe orice față.",
       status: "ține",
     },
     {
       cite: "Montoya, Horton, Vevea, Citkowicz & Lauber, Psychological Bulletin, 2017",
       n: "268 de curbe din 81 de articole",
-      result: "Meta-analiză (am citit rezumatul). Plăcerea crește cu numărul de expuneri, apoi scade, ca un U întors. Forma a apărut la tot ce se vede, nu și la sunete.",
+      result:
+        "Meta-analiză (am citit rezumatul). Plăcerea crește cu numărul de expuneri, apoi scade, ca un U întors. Forma a apărut la tot ce se vede, nu și la sunete.",
       status: "ține",
     },
   ],
@@ -281,7 +316,8 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Tversky & Kahneman, Science, 1981",
       n: "152 și 155 de studenți, două grupuri",
-      result: "Rama de câștig: 72% aleg salvarea sigură. Rama de pierdere: 78% aleg riscul echivalent. Levin și colegii au separat rama de risc, de atribut și de scop.",
+      result:
+        "Rama de câștig: 72% aleg salvarea sigură. Rama de pierdere: 78% aleg riscul echivalent. Levin și colegii au separat rama de risc, de atribut și de scop.",
       status: "ține",
     },
   ],
@@ -289,7 +325,8 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Tversky & Kahneman, Science, 1974",
       n: "nu e un experiment cu N citit aici. demonstrația din 1974 nu dă N",
-      result: "Medianele pentru procentul țărilor africane din ONU au fost 25 și 45, după ancorele 10 și 65.",
+      result:
+        "Medianele pentru procentul țărilor africane din ONU au fost 25 și 45, după ancorele 10 și 65.",
       status: "ține",
     },
     {
@@ -304,7 +341,8 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Nu există un N doctoral pentru „feed-ul e o alegere deja făcută”",
       n: "cadru, nu un experiment unic",
-      result: "Meniul e deja o selecție. Libet nu dovedește că agentul nu există. Nu confund degetul cu raftul și nu inventez un procent de opțiuni ascunse.",
+      result:
+        "Meniul e deja o selecție. Libet nu dovedește că agentul nu există. Nu confund degetul cu raftul și nu inventez un procent de opțiuni ascunse.",
       status: "mic",
     },
   ],
@@ -312,7 +350,8 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Johnson & Goldstein, Science, 2003",
       n: "161 de respondenți online",
-      result: "Opt-in 42%, opt-out 82%, neutru 79%. Între țări, consimțământul explicit stă jos și cel prezumat sus, fără suprapunere, aproape 60 de puncte: Danemarca 4,25%, Austria 99,98%. Comparația între țări nu e un experiment.",
+      result:
+        "Opt-in 42%, opt-out 82%, neutru 79%. Între țări, consimțământul explicit stă jos și cel prezumat sus, fără suprapunere, aproape 60 de puncte: Danemarca 4,25%, Austria 99,98%. Comparația între țări nu e un experiment.",
       status: "ține",
     },
     {
@@ -327,7 +366,8 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Nu există un experiment doctoral pe flacăra de pe ecran",
       n: "nu e un experiment cu N citit aici. mecanism împrumutat: aversiunea la pierdere",
-      result: "Pierderea seriei doare prin pierdere, nu printr-o lege proprie a numărului. Cifra poate înlocui obiceiul pe care îl măsura.",
+      result:
+        "Pierderea seriei doare prin pierdere, nu printr-o lege proprie a numărului. Cifra poate înlocui obiceiul pe care îl măsura.",
       status: "mic",
     },
   ],
@@ -335,7 +375,8 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Nu pun un procent de sesiune",
       n: "nu e în dosar",
-      result: "Costul scufundat și bucla deschisă sunt ipoteze. Procentul „nu mă pot opri” pe un flux nu e măsurat aici, așa că nu îl inventez.",
+      result:
+        "Costul scufundat și bucla deschisă sunt ipoteze. Procentul „nu mă pot opri” pe un flux nu e măsurat aici, așa că nu îl inventez.",
       status: "mic",
     },
   ],
@@ -343,7 +384,8 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Regan, Journal of Experimental Social Psychology, 1971",
       n: "81 de studenți recrutați, 77 analizați",
-      result: "După o cola nesolicitată, oamenii au cumpărat în medie 1,73 bilete de tombolă, față de 1,08 când cola o dăduse experimentatorul și 0,92 fără cadou. Efectul a ținut și când confederatul fusese neplăcut. Eșantionul e mic și numai bărbați.",
+      result:
+        "După o cola nesolicitată, oamenii au cumpărat în medie 1,73 bilete de tombolă, față de 1,08 când cola o dăduse experimentatorul și 0,92 fără cadou. Efectul a ținut și când confederatul fusese neplăcut. Eșantionul e mic și numai bărbați.",
       status: "ține",
     },
   ],
@@ -351,7 +393,8 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Grant, Fabrigar & Lim, Basic and Applied Social Psychology, 2010",
       n: "două studii; rezumatul citit nu spune câți oameni",
-      result: "În ambele studii, un compliment a crescut acordul față de grupul fără compliment. Cel care îl făcea a părut și mai plăcut, dar nu de aceea au spus oamenii da.",
+      result:
+        "În ambele studii, un compliment a crescut acordul față de grupul fără compliment. Cel care îl făcea a părut și mai plăcut, dar nu de aceea au spus oamenii da.",
       status: "mic",
     },
   ],
@@ -359,13 +402,15 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Brehm & Cole, JPSP, 1966",
       n: "77 de studenți bărbați recrutați, 60 analizați, 15 pe celulă",
-      result: "După o cola nesolicitată, 14 din 15 au ajutat la stivuit hârtii când nota conta puțin. Când nota conta mult, doar 2 din 15 au ajutat. Fără cola, 16 din 30 au ajutat. Nu e studiul cu jucăria interzisă. E un favor care ia libertatea de a nu datora.",
+      result:
+        "După o cola nesolicitată, 14 din 15 au ajutat la stivuit hârtii când nota conta puțin. Când nota conta mult, doar 2 din 15 au ajutat. Fără cola, 16 din 30 au ajutat. Nu e studiul cu jucăria interzisă. E un favor care ia libertatea de a nu datora.",
       status: "ține",
     },
     {
       cite: "Brehm, Stires, Sensenig & Shaban, JESP, 1966",
       n: "62 de studenți în primul experiment, 15 scoși, 47 analizați; al doilea, 72 la prima sesiune, 42 în analiză",
-      result: "Discul cotat al treilea a urcat cu 6,33 după eliminare și cu 0,32 în control. Diferența nu a fost semnificativă, t = 1,38. Fără libertatea de a alege, în al doilea experiment, nota a scăzut cu 5,40.",
+      result:
+        "Discul cotat al treilea a urcat cu 6,33 după eliminare și cu 0,32 în control. Diferența nu a fost semnificativă, t = 1,38. Fără libertatea de a alege, în al doilea experiment, nota a scăzut cu 5,40.",
       status: "contestat",
     },
   ],
@@ -373,7 +418,8 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Petty, Cacioppo & Goldman, JPSP, 1981",
       n: "145 de studenți",
-      result: "Când examenul îi privea anul următor, a contat calitatea argumentului. Când era peste 10 ani, a contat expertul, nu argumentul. Argumentele tari au avut acord mediu 0,36, cele slabe −0,36.",
+      result:
+        "Când examenul îi privea anul următor, a contat calitatea argumentului. Când era peste 10 ani, a contat expertul, nu argumentul. Argumentele tari au avut acord mediu 0,36, cele slabe −0,36.",
       status: "ține",
     },
   ],
@@ -381,7 +427,8 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "McGuire, Sociometry, 1961",
       n: "168 de studenți la psihologie introductivă, Universitatea Illinois",
-      result: "Fără atac, credința a stat la 12,44 pe o scară de 15. Atacul singur a coborât-o la 9,94. Cu apărare, media a fost 11,32. Refutația a ținut aproape de control când atacul folosea aceleași contraargumente, 12,26. Pe contraargumente noi, refutația singură nu a ținut: 9,96 și 9,62. Lucrarea nu măsoară săptămânile de după. Sunt truisme de sănătate, nu o identitate.",
+      result:
+        "Fără atac, credința a stat la 12,44 pe o scară de 15. Atacul singur a coborât-o la 9,94. Cu apărare, media a fost 11,32. Refutația a ținut aproape de control când atacul folosea aceleași contraargumente, 12,26. Pe contraargumente noi, refutația singură nu a ținut: 9,96 și 9,62. Lucrarea nu măsoară săptămânile de după. Sunt truisme de sănătate, nu o identitate.",
       status: "ține",
     },
   ],
@@ -403,7 +450,8 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Latané & Darley, JPSP, 1968, camera cu fum",
       n: "24 de bărbați singuri, 10 cu doi confederați pasivi, 24 în opt grupuri de câte trei",
-      result: "Singuri, 75% au anunțat fumul. Cu confederații pasivi, 1 din 10. În grupurile de trei, 3 din 24 de oameni au anunțat, și 38% din grupuri au avut măcar un anunț.",
+      result:
+        "Singuri, 75% au anunțat fumul. Cu confederații pasivi, 1 din 10. În grupurile de trei, 3 din 24 de oameni au anunțat, și 38% din grupuri au avut măcar un anunț.",
       status: "ține",
     },
   ],
@@ -610,7 +658,8 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Festinger, Human Relations, 1954",
       n: "nu e un experiment cu N citit aici. teorie din 1954, fără N în textul citit",
-      result: "Fără o măsură obiectivă, omul își evaluează părerile și abilitățile prin comparație cu alții. Lucrarea spune că trei experimente au confirmat predicțiile, fără să le număr.",
+      result:
+        "Fără o măsură obiectivă, omul își evaluează părerile și abilitățile prin comparație cu alții. Lucrarea spune că trei experimente au confirmat predicțiile, fără să le număr.",
       status: "ține",
     },
     {
@@ -1189,7 +1238,8 @@ export const researchById: Record<string, Protocol[]> = {
     {
       cite: "Roozenbeek & van der Linden, Palgrave Communications, 2019",
       n: "14.266 de perechi înainte-după, din 43.687 de răspunsuri",
-      result: "Încrederea în știrile false a coborât de la 2,61 la 2,06, d = −0,52. Știrile reale aproape nu s-au mișcat. Nu a existat grup de control randomizat. Eșantionul s-a oferit singur.",
+      result:
+        "Încrederea în știrile false a coborât de la 2,61 la 2,06, d = −0,52. Știrile reale aproape nu s-au mișcat. Nu a existat grup de control randomizat. Eșantionul s-a oferit singur.",
       status: "ține",
     },
   ],
