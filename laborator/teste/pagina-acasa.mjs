@@ -67,6 +67,18 @@ export function homeCases({ check, open, done, film, laws }) {
       [...document.querySelectorAll("[data-view]")].filter((v) => !v.hidden).map((v) => v.id),
     );
   const lit = (tab) => tab.innerText("#tabs [aria-current=page]");
+  // Ține pe loc cererile alese, până când testul a văzut că restul așteaptă; altfel depinde de cât de repede merge mașina.
+  const hold = (tab, start) =>
+    tab.evaluate((begin) => {
+      const gate = new Promise((open) => (window.__OPEN = open));
+      window.__ANSWER = (p) => (new RegExp(begin).test(p) ? gate : undefined);
+    }, start);
+  const release = (tab) => tab.evaluate(() => window.__OPEN());
+  const shown = (tab, text, times = 1) =>
+    tab.waitForFunction(
+      ([t, n]) => document.querySelector("#hTalk").innerText.split(t).length - 1 === n,
+      [text, times],
+    );
 
   check(
     "acasă: prima vizită arată căsuța și trei exemple; o apăsare doar completează",
@@ -415,22 +427,16 @@ export function homeCases({ check, open, done, film, laws }) {
   });
   check("acasă: întrebările trimise una după alta primesc răspuns pe rând", async () => {
     const tab = await open("?ms=5#");
-    // Primul răspuns stă pe loc până vede testul că celelalte așteaptă.
-    await tab.evaluate(() => {
-      const gate = new Promise((open) => (window.__OPEN = open));
-      window.__ANSWER = (p) => (p.startsWith("Ești Nous:") ? gate : undefined);
-    });
+    await hold(tab, "^Ești Nous:");
     // A doua are nevoie de Claude ca să se știe ce e, a treia nu; ordinea rămâne cea a mesajelor.
     const Q = ["De ce lasă oamenii coșul?", "și la livrare ce fac?", "Cât costă o livrare bună?"];
     for (const q of Q) await send(tab, q);
-    await tab.waitForFunction(
-      () => document.querySelector("#hTalk").innerText.match(/Răspund pe rând/g)?.length === 2,
-    );
+    await shown(tab, "Răspund pe rând", 2);
     // Cine renunță nu mai așteaptă, iar ceilalți merg mai departe.
     await last(tab).locator("[data-h-stop]").click();
     await tab.waitForTimeout(60);
     assert.match(await last(tab).innerText(), /Ai oprit-o tu/);
-    await tab.evaluate(() => window.__OPEN());
+    await release(tab);
     await quiet(tab);
     // Cel mult un răspuns deodată, plus o întrebare „ce e?”.
     assert.ok((await tab.evaluate(() => window.__MAXLIVE)) <= 2);
@@ -892,19 +898,20 @@ export function homeCases({ check, open, done, film, laws }) {
     await done(tab);
   });
   check("acasă: două materiale trimise unul după altul trec pe rând", async () => {
-    const tab = await open("?ms=40#");
+    const tab = await open("?ms=5#");
+    // Primul filtru stă la prima lui cerere; „ce e?” primește răspuns.
+    await hold(tab, "^(?!Ești la intrarea în Nous)");
     await send(tab, AD);
     await send(tab, CLIP);
-    await tab.waitForFunction(() =>
-      /Își așteaptă rândul/.test(document.querySelector("#hTalk").innerText),
-    );
+    await shown(tab, "Își așteaptă rândul");
     // Al treilea se răzgândește: nu mai așteaptă să termine primele două.
     await send(tab, "Afiș: rucsacuri la jumătate de preț, sâmbătă.");
-    await tab.waitForFunction(() => /Renunță/.test(document.querySelector("#hTalk").innerText));
+    await shown(tab, "Își așteaptă rândul", 2);
     await last(tab).locator("[data-h-stop]").click();
     await tab.waitForTimeout(100);
     assert.match(await last(tab).innerText(), /Ai oprit-o tu/);
-    assert.ok(await tab.locator("#hTalk .work").count());
+    assert.equal(await tab.locator("#hTalk .work").count(), 2);
+    await release(tab);
     await quiet(tab);
     const db = await base(tab);
     assert.deepEqual([Object.keys(db.ads).length, Object.keys(db.clips).length], [1, 1]);
