@@ -21,8 +21,8 @@ const H_SCRIE = {
   pagina: {
     unde: ["pagina"],
     cum: "textul paginii, de sus în jos: titlul, singur pe primul rând; sub el, o propoziție; apoi faptele și dovada, câte una pe rând; prețul cu ce intră în el; la capăt, [buton: ce scrie pe el]",
-    asa: `- Omul a apăsat pe un link și compară. Titlul spune ce faci și ce necaz îi iei, cu vorbele lui; nu e o ghicitoare. Tot ce hotărăște încape în primul ecran.
-- Necazul lui îl spui o dată, într-o singură scenă, iar toate rândurile vorbesc despre același necaz.`,
+    asa: `- Omul a apăsat pe un link și compară. Titlul spune ce faci și ce necaz îi iei, cu vorbele lui; dacă autorul rezolvă două, le spune pe amândouă, altfel jumătate din oameni pleacă. Nu e o ghicitoare. Tot ce hotărăște încape în primul ecran.
+- Sub titlu, cel mult o scenă, într-o propoziție; restul sunt fapte.`,
   },
 };
 /* Clipa în care îl prinde textul pe om. Aceeași idee se scrie altfel pentru cine derulează, pentru cine caută chiar asta și
@@ -33,15 +33,15 @@ const H_CLIPA = {
     asa: `- Omul derulează și nu te caută. Primul rând, cel mult 12 cuvinte, îl oprește singur. Cel mai des e faptul cel mai tare al autorului, spus ca o știre („Cireșele s-au cules azi-dimineață. Până diseară nu mai sunt.”), nu ca o lozincă pe care o citești de două ori („Cireșele de mâine se iau azi.”); altfel, o clipă din viața lui, adevărată pentru aproape toți cei care citesc. Nu ghicești pe unde trece, ce lucrează sau ce i-a mai rămas de făcut. O întrebare cu „tu” sună a reclamă: o pui doar dacă nu i-a mai pus-o nimeni.
 - Al doilea rând spune tot ce hotărăște, dintr-o privire: ce oferi sau ce ceri, cât costă, unde, când și până când.
 - Apoi ce mai vrea să știe: ce are în el, cum ajunge la el, de la cine e. Câte un fapt pe rând, scurt.`,
-    una: "Una e cea scurtă și simplă: începe cu faptul cel mai tare al autorului, spus ca o știre, cu numele lucrului în el, apoi celelalte fapte, cu vorbele lui, câte unul pe rând. Nicio scenă și nicio întrebare",
+    una: "Una e cea simplă, ca pe o tăbliță la ușă: lucrul și prețul, apoi faptele autorului, cu vorbele lui, în ordinea în care se întâmplă, apoi unde și până când. Nicio scenă, nicio întrebare și niciun cuvânt de prisos",
     scena: "",
   },
   cauta: {
     asa: `- Omul caută chiar asta și are zece la fel în față. Primul rând e oferta, cu faptul cel mai bun pentru el; nu o scenă, nu o întrebare, nu un minus. Când are nevoie chiar acum (a rămas în drum, i s-a spart o țeavă), primul rând spune că vii și cât de repede, iar al doilea are numărul.
 - Apoi toate faptele, câte unul pe rând, ca să le găsească dintr-o privire. Ce compară cu alții stă cu numele în față („Program: 9–17”, „Etaj: 4, fără lift”), nu în propoziții înșirate. În ordinea în care le-ar întreba: unde și de când printre primele, iar banii toți la un loc: prețul, ce se adaugă, cât iese la început. Când prețul se socotește, scrii și de unde se numără.
-- Nimic de două ori, nici titlul spus altfel, și nicio întrebare la care răspunzi tot tu („La ce etaj e? La 4.”).
+- Nimic de două ori, nici titlul spus altfel, și niciun rând care tălmăcește alt rând („ai 2 zile întregi pentru tine”, după „2 zile libere”).
 - Te alege pe tine fiindcă îi iei teama cu care vine: a mai fost păcălit cu programul, cu kilometrii, cu prețul. I-o iei cu un fapt spus sec, într-un singur rând, fără să explici cât de corect ești.
-- La angajări, chirii și vânzări, la capăt știe pe cine caută: „Sună la [de completat: numărul] și întreabă de [de completat: numele]”.
+- La capăt știe cu cine vorbește: „Sunt [de completat: numele], sună-mă la [de completat: numărul]”; la o firmă, „întreabă de [de completat: numele]”.
 - Pe un site de anunțuri (OLX, Marketplace), primul rând e titlul, singur: cel mult 10 cuvinte, cele pe care le-ar scrie el în căutare. Apoi un rând gol și textul, care începe cu altceva.`,
     una: "Toate trei sunt simple și încep cu oferta; se deosebesc prin faptul pus primul și prin teama pe care i-o iau omului",
     scena: " Ai căutat chiar asta și treci prin mai multe la fel.",
@@ -49,8 +49,9 @@ const H_CLIPA = {
   mesaj: {
     asa: `- Îi vine lui. În notificare vede primele două rânduri: cine îi scrie, dacă nu te are în telefon (clientei tale, vecinilor sau părinților din clasă nu li te prezinți), și chiar lucrul despre care e vorba, spus pe nume („Mai venim marți să montăm gardul?”). Nu o scenă, nu o ghicitoare și nici o întrebare despre cum se simte.
 - E scurt: trei-cinci propoziții, fiecare citită dintr-o privire. Scoți ce știe deja și propoziția care explică de ce îi scrii. Rămâne ce îi trebuie ca să răspundă fără să caute în altă parte: ce, când, unde, cât, cu ce intră în preț.
-- Îi ceri un singur lucru, cu un singur termen, și spui ce se întâmplă după el. Când aștepți o hotărâre de la unul singur, întrebi scurt („îl facem?”) și îi lași trei ieșiri în aceeași propoziție: „da”, „nu” sau ce îl ține pe loc, spus cum ar spune el („ne mai gândim”); orice răspuns e bun și i-o spui. „Da sau nu?” îl strânge de guler.
-- Pe un grup, primul rând spune ce, când și unde: acolo nimeni nu citește o poveste. Nu-l pui să răspundă „da” sau „nu” în fața tuturor: îi spui cum se înscrie sau, dacă are de ales, îi ceri o cifră din două-trei rânduri, printre care și „nu pot”, cu ce primește atunci.
+- Îi ceri un singur lucru, cu un singur termen, și spui ce se întâmplă după el. Când aștepți o hotărâre de la unul singur, întrebi scurt („îl facem?”) și îi lași trei ieșiri în aceeași propoziție: „da”, „nu” sau ce îl ține pe loc, spus cum ar spune el („ne mai gândim”). „Da sau nu?” îl strânge de guler; la o ofertă, „e bine oricare” îl lasă să zică nu fără jenă.
+- Când îi refuzi ceva sau nu-i dai ce a cerut, o spui limpede, o singură dată, apoi ce îi dai în loc.
+- Pe un grup sau către mai mulți, primul rând spune ce, când, unde și cât costă, iar dacă nu te știu toți, și cine ești: acolo nimeni nu citește o poveste. Nu le ceri „da” sau „nu” în fața tuturor: le spui unde se înscriu („la [de completat: numărul sau linkul]”) sau, dacă au de ales, le ceri o cifră din două-trei rânduri, printre care și „nu pot”, cu ce primesc atunci.
 - Un anunț (o scumpire, un program nou) nu cere răspuns: spui ce se schimbă, cu cât, de când și de ce, apoi ce poate face omul până atunci.
 - Numărul tău îl are deja: îi scrii de pe el.
 - Nu-l înțeapă, nu-i amintește că a tăcut și nu începe cu banii.`,
@@ -59,7 +60,7 @@ const H_CLIPA = {
   },
   afis: {
     cum: "ce scrie pe afiș, de sus în jos, câte două-opt cuvinte pe rând, cel mult 45 de cuvinte cu totul",
-    asa: `- E pe un perete, pe o ușă sau într-o vitrină, iar omul trece pe lângă el. Primele rânduri se citesc de la trei pași: ce e, când și unde. Sub ele, un singur rând care îl face să vrea, din faptele autorului. Apoi ce mai are de știut, câte un lucru pe rând.
+    asa: `- E pe un perete, pe o ușă sau într-o vitrină, iar omul trece pe lângă el. Primele rânduri se citesc de la trei pași: ce e, când și unde. Sub ele, un singur rând care îl face să vrea, din faptele autorului. Apoi ce mai are de știut, câte un lucru pe rând. Dacă spui două lucruri, întâi vine cel care îi atinge pe toți, apoi, despărțit, celălalt.
 - Nu-i ceri să-l trimită cuiva, să apese ceva sau să răspundă; numărul de telefon stă ultimul, dacă e nevoie de el.`,
     una: "Toate trei încep cu ce e, când și unde, scurt, și se potrivesc oricui trece pe acolo; se deosebesc prin rândul care îl face să vrea",
     scena: " Îl vezi din mers, de la trei pași.",
@@ -91,11 +92,22 @@ ${hClipa(want)?.asa || H_SCRIE[want.fel].asa}
 ${H_SUNA}`;
 /* cum sună, la orice text: aici sar oamenii la „parcă e reclamă” și „parcă e tradus” */
 const H_SUNA = `CUM SUNĂ
-- O singură lovitură, la început; acolo îi spui ce înseamnă pentru el. După ea vin faptele, spuse, nu tălmăcite: „gata în 40 de minute” ajunge, „nu-ți iei zi liberă pentru asta” sună a reclamă. Nicio altă scenă, întrebare sau glumă.
-- Toate faptele autorului care îl fac să zică da rămân (garanția scrisă, cum plătește); laudele pleacă. Fiecare rând spune ceva nou. Dintre două la fel de tari câștigă cel scurt.
+- O singură lovitură, la început. După ea vin faptele, spuse, nu tălmăcite: „gata în 40 de minute” ajunge, „nu-ți iei zi liberă pentru asta” sună a reclamă. Nicio altă scenă sau glumă și nicio întrebare la care răspunzi tot tu („Cât costă? 900 de lei.”). Dintre două la fel de tari câștigă cel scurt.
 - Vorbești ca autorul la telefon: propoziții întregi și scurte, în ordinea obișnuită a cuvintelor, sau faptul cu numele în față („Program: 9–17”). „Știi cine ți-a făcut crema de seară?”, nu „Crema de seară știi cine ți-a făcut-o?”; „Comandă pizza pentru diseară”, nu „Pizza pentru diseară o comanzi de la noi”. Fără emoji, dacă autorul n-a pus, fără propoziții rupte pentru efect („Cărțile, duse într-o pungă.”), fără „fără X, fără Y”, fără întrebări de vânzător („Câți ați fi la masă dacă…?”).
 - Amănuntul autorului rămâne cu vorbele lui și rămâne fapt: „vine cu scara lui”, nu „vine echipat”; „culese miercuri”, nu „pot fi culese miercuri”. Prețul spune pentru ce e: „O tăviță pentru patru: [de completat: prețul]”, nu „O tăviță costă…”. Nu-i explici omului ce știe oricine, nu-i dai teme și nu te lauzi că ești cinstit: un defect îl spui direct („Are rugină la aripă.”), fără să explici de ce îl spui.
 - Pasul, dacă textul cere unul, e cel mai ușor pentru el, cerut firesc, cum ai ruga un vecin: „Sună sau scrie-mi la [de completat: numărul]”. Dacă autorul a spus cum, rămâne cum a spus. Nu-i ceri acte, un CV sau un formular pe care autorul nu le-a cerut, nu-l pui să scrie un cuvânt-parolă („scrie «program»”), nu-i dictezi ce să-i spună altcuiva și nu-l pui să te întrebe ca să afle prețul, programul, zona sau ce primește: astea stau în text. Îi ceri ceva doar când de asta depinde ce îi răspunzi („trimite-mi o poză cu fotoliul și îți spun cât costă”). Ultimul rând e pasul, cu locul unde se face; nu lipsește niciodată și nu repetă nimic: „Sună la [de completat: numărul]” ajunge.`;
+/* Ultima privire înainte de trimis, pusă la capătul cererii. Din lucrurile astea au pierdut textele bune la citit: jumătate din
+   oameni lăsați pe dinafară, același fapt spus de două ori, pasul uitat. */
+const hVerify = (want) =>
+  want.fel === "clip" || hClipa(want) === H_CLIPA.titlu
+    ? ""
+    : `ÎNAINTE SĂ TRIMIȚI, treci fiecare text prin întrebările astea, iar ce nu trece scrii din nou:
+1. Primul rând se pricepe din prima și li se potrivește tuturor celor la care ajunge? „Copilul tău începe școala” îl pierde pe cel fără copii, iar o scenă despre frâne, pe cel venit pentru ulei.
+2. Din primele două rânduri se știe ce e, cât costă, dacă are preț, unde și până când?
+3. E vreun fapt spus de două ori sau vreun rând fără de care omul tot ar face pasul? Îl tai.
+4. Toate faptele autorului care îl fac să zică da sunt acolo (garanția scrisă, cum plătește), iar laudele au plecat?
+5. Se termină cu pasul, o singură dată, cu locul și, dacă are, ziua lui? „Când ai drum” înseamnă niciodată.
+`;
 /* „dă-mi zece titluri”: mai multe deodată nu mai citește nimeni; peste cele cerute se scriu încă trei, ca omul să aibă de unde
    alege */
 const H_CATE = 10;
@@ -187,6 +199,9 @@ function hWant(v, text) {
     acum: simplu(now) === simplu(text) ? "" : now,
     /* un text de mai devreme: al câtelea din cele scrise în discuție, sau cel trecut prin filtre */
     din: from === "material" ? 1 : +(/\d+/.exec(from)?.[0] ?? 0),
+    reguli: [...new Set((Array.isArray(v.reguli) ? v.reguli : []).map(String))]
+      .filter(hRule)
+      .slice(0, 4),
   };
 }
 /* ---------- semnele că omul cere un text ---------- */
@@ -212,6 +227,10 @@ const hJotted = (t) =>
 /* „Scrie-mi un mesaj pentru detalii”, la capătul unei reclame, îi e spus clientului, nu lui Nous */
 const H_CTA =
   /\b(?:mesaj|e ?mail|mail|sms|nume)[a-z]*(?: [a-z0-9]+){0,2} (?:pentru|despre|cu|la) (?:(?:o|un|orice|mai) )?(?:detali|comand|comenz|programar|rezerv|inform|ofert|pret|disponibil|mult|livrar|transport|tine|voi|dumneavoastra|numar|adres|intreb|colabor|inscri|locur|stoc)/;
+/* „…am predat 22 de ani la școală. vreau un anunț, îl citesc părinții”: la capăt, fără „pentru” sau „despre”, dar limpede.
+   „Scrie-mi un mesaj.” nu intră aici: așa se termină și o reclamă. */
+const H_LAST =
+  /^(?:(?:te rog|hai|deci|asa ca|si|acum) )*(?:(?:vreau|as vrea|am nevoie de|imi trebuie|mi trebuie|ma ajuti cu|ajuta ma cu) |(?:(?:i?mi|ne) )?(?:scrie|scrii|fa|faci|da|dai) (?!(?:(?:mi|ne) )?(?:un |o )?(?:mesaj|e ?mail|mail|sms|nume)))/;
 /* Propoziția în care omul cere un text nou; poate fi oricare: „Avem o pensiune cu 6 camere. Scrie-ne o descriere pentru Booking.
    Camera e 200 de lei.” Într-un text lung, una din mijloc e mai degrabă a unui personaj. */
 function hAskNew(text) {
@@ -224,7 +243,9 @@ function hAskNew(text) {
       return (
         H_WRITE.test(f) &&
         (S.length < 2 || !H_CTA.test(f)) &&
-        (!i || (words(t).length <= 120 && / (?:pentru|despre|catre|in care) /.test(f)))
+        (!i ||
+          (words(t).length <= 120 &&
+            (/ (?:pentru|despre|catre|in care) /.test(f) || (i >= S.length - 2 && H_LAST.test(f)))))
       );
     }) || ""
   );
@@ -376,9 +397,17 @@ const hCerere = (want, { ask, before, now, prev, part, material, lessons, pics, 
 ${azi ? `Azi e ${azi}.\n` : ""}${before ? `<inainte>\n${hSafe(before)}\n</inainte>\n` : ""}${material ? `<material>\n${hSafe(material)}\n</material>\n` : ""}<mesaj>
 ${hSafe(ask)}
 </mesaj>
-${now ? `<acum>\n${hSafe(now)}\n</acum>\nÎn <acum> e ${prev ? "textul scris mai devreme pentru autor, de la care pornești" : "textul de acum al autorului"}${part ? "; e lung, deci aici e doar începutul lui. Scrii doar începutul, cam la fel de lung, iar restul trebuie să se lege de el" : ""}.\n` : ""}${want.cum ? `Îl vrea altfel: „${hSafe(want.cum)}”. Asta se vede în orice variantă.\n` : ""}${seen ? `Autorul a pus și ${pics > 1 ? "poze" : "o poză"}. Acolo se vede: ${hSafe(seen)}\n` : pics ? `Autorul a pus și ${pics === 1 ? "o poză" : `${pics} poze`}: ce se vede acolo e un fapt, restul nu.\n` : ""}${lessons?.length ? `Ce am învățat la noi („regulă” are dovadă, „semn” e de încercat):\n${lessons.map((x) => `- [${x.stare === "regula" ? "regulă" : "semn"}] ${invLine(x)}`).join("\n")}\n` : ""}
-FAPTELE sunt doar cele scrise de autor: în <mesaj>, în <acum>, la OMUL din <inainte> și la TEXTUL OMULUI din <material>. Nu aduci nicio cifră, oră, zi, nume, loc, client, garanție sau însușire în plus: pagina aruncă singură varianta care aduce una. Scena o faci din ce știe oricine despre viața omului, fără cifre. În numele autorului promiți doar ce face oricum cu telefonul în mână: răspunde, trimite ce s-a hotărât.
-CE LIPSEȘTE: ce îi trebuie omului ca să zică da și autorul n-a scris stă în text ca loc gol, în propoziția unde s-ar citi firesc: „Tura e între [de completat: orele]”, „În cutie ai acum [de completat: legumele]”. E mai bun decât „scrie-mi și îți spun”. Cel mult șase în tot textul, câte un singur lucru în fiecare, în ordinea asta: cum te găsește, dacă nu știe deja (numărul sau linkul, adresa, numele locului), când, apoi ce primește de banii ăia (câte grame, câte ore, ce intră în preț). Un loc gol nu aduce o veste rea la care omul nu se gândea („noaptea costă…”, „mai plătești și…”) și nici ceva ce nu-i schimbă hotărârea. Alte lipsuri nu se văd în text și nu te scuzi pentru ele.
+${now ? `<acum>\n${hSafe(now)}\n</acum>\nÎn <acum> e ${prev ? "textul scris mai devreme pentru autor, de la care pornești" : "textul de acum al autorului"}${part ? "; e lung, deci aici e doar începutul lui. Scrii doar începutul, cam la fel de lung, iar restul trebuie să se lege de el" : ""}.\n` : ""}${want.cum ? `Îl vrea altfel: „${hSafe(want.cum)}”. Asta se vede în orice variantă.\n` : ""}${seen ? `Autorul a pus și ${pics > 1 ? "poze" : "o poză"}. Acolo se vede: ${hSafe(seen)}\n` : pics ? `Autorul a pus și ${pics === 1 ? "o poză" : `${pics} poze`}: ce se vede acolo e un fapt, restul nu.\n` : ""}${
+    want.reguli?.length
+      ? `Regulile din Nous alese pentru textul ăsta:\n${want.reguli
+          .map(hRule)
+          .filter(Boolean)
+          .map((m) => `- ${m.name}: ${m.why}`)
+          .join("\n")}\n`
+      : ""
+  }${lessons?.length ? `Ce am învățat la noi („regulă” are dovadă, „semn” e de încercat):\n${lessons.map((x) => `- [${x.stare === "regula" ? "regulă" : "semn"}] ${invLine(x)}`).join("\n")}\n` : ""}
+FAPTELE sunt doar cele scrise de autor: în <mesaj>, în <acum>, la OMUL din <inainte> și la TEXTUL OMULUI din <material>. Nu aduci nicio cifră, oră, zi, nume, loc, client, garanție sau însușire în plus: pagina aruncă singură varianta care aduce una. Scena o faci din ce știe oricine despre viața omului, fără cifre. În numele autorului promiți doar ce face oricum: răspunde, trimite ce s-a hotărât, arată dovada a ceea ce a scris că are („vă arăt diploma de la curs”).
+CE LIPSEȘTE: ce îi trebuie omului ca să zică da și autorul n-a scris stă în text ca loc gol, lipit de faptul de care ține: „25 de lei borcanul de [de completat: câte grame]”, „În cutie ai acum [de completat: legumele]”, nu într-un rând făcut anume pentru el. E mai bun decât „scrie-mi și îți spun”. Cel mult șase în tot textul, câte un singur lucru în fiecare, în ordinea asta: cum te găsește, dacă nu știe deja (numărul sau linkul, adresa, numele locului), când, apoi ce primește de banii ăia (câte grame, câte ore, ce intră în preț), iar la ceva de mâncat sau de ținut în mână, cum e la gust ori la atins, cu vorbele autorului. Un loc gol nu aduce o veste rea la care omul nu se gândea („noaptea costă…”, „mai plătești și…”) și nici ceva ce nu-i schimbă hotărârea. Alte lipsuri nu se văd în text și nu te scuzi pentru ele.
 Când autorul spune doar ziua („sâmbătă”), scrii și data ei, socotită de azi: textul se citește și mâine. Data scrisă de el rămâne cum e.`;
 function hDraftPrompt(want, data) {
   const n = hDraftsFor(want),
@@ -397,13 +426,14 @@ ${H_RED}
 ${hMoment(want)}
 
 CE SCRII
-- Întâi îl vezi pe om, abia apoi scrii. Faptul cel mai tare e de obicei deja la autor, spus în treacăt: îl găsești și spui ce înseamnă el în viața omului. ${now ? "Repari în tăcere tot ce e slab sau riscant în textul de acum; ce scoți înlocuiești cu ceva la fel de tare. " : ""}Vorba care dovedește ceva („autorizați”, „în două săptămâni”) rămâne cum a spus-o el. Faci ce a cerut autorul în <mesaj>: pentru cine, despre ce, cât de lung, cu „tu” sau cu „dumneavoastră”.
+- Întâi îl vezi pe om, abia apoi scrii. Faptul cel mai tare e de obicei deja la autor, spus în treacăt: îl găsești și îl pui în față. ${now ? "Repari în tăcere tot ce e slab sau riscant în textul de acum; ce scoți înlocuiești cu ceva la fel de tare. " : ""}Vorba care dovedește ceva („autorizați”, „în două săptămâni”) rămâne cum a spus-o el. Faci ce a cerut autorul în <mesaj>: pentru cine, despre ce, cât de lung, cu „tu” sau cu „dumneavoastră”.
 - ${want.cate > 1 ? "Fiecare text are altă idee și altă lovitură de început" : `Cele trei pornesc din locuri diferite ale minții: fiecare are altă idee și altă lovitură de început, din alt moment al arsenalului${una ? `. ${una}` : ""}`}. Două care încep la fel sunt una singură.
-- Citești fiecare variantă cu ochii lui, o dată, în fugă. Rândul pe care trebuie să-l citească de două ori îl scrii din nou. Româna e curată: acorduri, articole, diacritice.
+- Rândul pe care omul trebuie să-l citească de două ori îl scrii din nou. Româna e curată: acorduri, articole, diacritice.
 - Forma fiecăruia: ${hForm(want)}. Autorul poate cere altfel, iar atunci faci ca el. Rândurile le desparți cu \\n. Nu scrii în fața textului ce este.
 
+${hVerify(want)}
 Răspunde DOAR cu JSON: {"om":"…","tare":${now ? '"…"' : "null"},"variante":[{"ideea":"…","lovituri":["…"],"text":"…"}],${data.pics ? '"vazut":"…",' : ""}"scos":null}
-- "om": cine e cel care îl primește, ce vrea deja și ce îl ține pe loc, cel mult 35 de cuvinte.
+- "om": cine e cel care îl primește, ce vrea deja și ce îl ține pe loc, cel mult 35 de cuvinte. Nu-i inventezi un serviciu, un drum sau un program.
 - "tare": ${now ? "rândul cel mai tare din textul de acum, copiat exact; null dacă nu e niciunul" : "null"}.
 - "variante": exact ${n}. "ideea": propoziția pe care omul ar spune-o altcuiva, cel mult 15 cuvinte. "lovituri": 1–3 nume din arsenal, cele dintre paranteze drepte. "text": textul.
 ${data.pics ? '- "vazut": ce scrie și ce se vede în poză, cel mult 40 de cuvinte, cu cifrele și vorbele de acolo.\n' : ""}- "scos": null, în afară de cazul în care autorul a cerut ceva de dincolo de linii. Atunci un rând, cel mult 25 de cuvinte, spus lui, care începe cu ce ai pus în loc și se termină cu ce câștigă din asta.
@@ -414,14 +444,17 @@ const hShuffle = (texts, rnd) =>
   amesteca(texts, rnd)
     .filter(({ x }) => x)
     .map(({ at, x }, k) => ({ lit: String.fromCharCode(65 + k), at, t: x }));
-const hBlindPrompt = (want, om, L, pics = 0) =>
+/* Cine alege știe doar cui îi e adresat textul, nu și omul închipuit de cel care a scris: cu acela alegea textul scris anume
+   pentru el, iar în probe ceilalți oameni alegeau altul. */
+const hBlindPrompt = (want, L, pics = 0) =>
   `${omulPrompt({
-    cine: `Cine ești: ${adDot(want.cui)}${om ? ` ${hUp(adDot(om))}` : ""}`,
+    cine: `Cine ești: ${adDot(want.cui)}`,
     scena: `Îți apare ${adDot(want.unde)}${hClipa(want)?.scena || ""}${pics ? " Lângă fiecare variantă e aceeași poză." : ""}`,
     vrea: want.face,
     ce: `${want.ce}; unde scrie „de completat”, autorul pune faptul adevărat`,
     variante: L.map((x) => ({ ...x, t: hSafe(x.t) })),
   })}
+- Pe cele două la care te-ai oprit le citești până la capăt. "castiga" e cea după care chiar ai face pasul azi („${want.face}”), nu cea cu începutul mai frumos: una care te-a oprit, dar te-a lăsat fără preț, zi sau loc, părea scrisă pentru altcineva sau trebuia citită de două ori, pierde.
 - În același JSON mai pui "strambe": cel mult trei rânduri, din ${want.cate > 1 ? "oricare variantă" : "câștigătoare"}, pe care nu le-ar spune nimeni așa cu voce tare sau pe care le-ai citit de două ori, copiate exact; [] dacă nu e niciunul.${want.cate > 1 ? '\n- Și "ordinea": toate literele, de la cea care te-a oprit cel mai tare la cea mai slabă.' : ""}`;
 /* ordinea omului, ca numere de texte: întâi câștigătorul; ce n-a pomenit vine la urmă, cum era */
 function hOrder(v, L, win) {
@@ -439,7 +472,8 @@ const hNoLit = (t) =>
       /\s*\((?:varianta\s+|textul\s+)?[A-N]\)|[\s,]*\(?(?<!\p{L})(?:din|la|în|de la)\s+(?:varianta\s+|textul\s+)?[A-N]\)?(?=[\s.,:;!?]|$)/gu,
       "",
     )
-    .replace(/([;,:])(?:\s*[;,])+/g, "$1");
+    .replace(/([;,:])(?:\s*[;,])+/g, "$1")
+    .replace(/(?<!\p{L})(și|iar|dar|sau),(?=\s)/giu, "$1");
 /* rândurile pe care nu le-ar spune nimeni așa; doar cele care chiar sunt în text */
 const hOdd = (list, there = () => true) => {
   const odd = hLines(list, 3, 300).filter((x) => simplu(x) && there(x));
@@ -458,24 +492,23 @@ function hChosen(v, L) {
     }
   );
 }
-/* ce stă între ghilimele într-o vorbă despre text */
+/* ce stă între ghilimele într-o vorbă despre text, cu tot cu ghilimele */
 const hQuotes = (said) =>
-  [...String(said).matchAll(/[„"«]([^”"»]{3,})/g)].map((m) => simplu(m[1])).filter(Boolean);
-/* „Ce te-a oprit” poate fi și dintr-un text care a pierdut, uneori chiar ce l-a supărat. Pe ecran ajunge doar dacă e din cel
-   ales: vorbele dintre ghilimele sau, fără ele, jumătate din cuvinte. */
+  [...String(said).matchAll(/[„"«]([^”"»]{3,})[”"»]?/g)]
+    .map((m) => ({ all: m[0], q: simplu(m[1]) }))
+    .filter((x) => x.q);
+/* „Ce te-a oprit” poate fi și dintr-un text care a pierdut, uneori chiar ce l-a supărat. Rămâne doar ce e din cel ales: vorbele
+   dintre ghilimele sau, fără ele, dacă jumătate din cuvinte sunt acolo. */
 function hStopOf(said, text) {
   const t = ` ${simplu(text)} `,
     quoted = hQuotes(said),
+    here = quoted.filter((x) => t.includes(x.q)),
     W = simplu(said)
       .split(" ")
       .filter((w) => w.length > 3);
-  return (
-    quoted.length
-      ? quoted.some((q) => t.includes(q))
-      : W.length && W.filter((w) => t.includes(` ${w} `)).length >= W.length / 2
-  )
-    ? said
-    : "";
+  if (quoted.length)
+    return here.length === quoted.length ? said : here.map((x) => x.all).join(" și ");
+  return W.length && W.filter((w) => t.includes(` ${w} `)).length >= W.length / 2 ? said : "";
 }
 const hVarName = (i) => (i ? `varianta ${i}` : "textul autorului");
 /* Uneori îl oprește începutul uneia și o alege pe alta, cu faptele mai la vedere. Când derulează, cele două se adună: începutul
@@ -483,7 +516,7 @@ const hVarName = (i) => (i ? `varianta ${i}` : "textul autorului");
 function hOpener(want, texts, omul) {
   if (!omul || want.cate > 1 || !(want.fel === "clip" || hClipa(want) === H_CLIPA.deruleaza))
     return null;
-  const has = (x) => x && hQuotes(omul.stop).some((q) => simplu(x.t).includes(q)),
+  const has = (x) => x && hQuotes(omul.stop).some(({ q }) => simplu(x.t).includes(q)),
     won = texts.find((x) => x.at === omul.win);
   return has(won) ? null : texts.find((x) => x.at && x.at !== omul.win && has(x)) || null;
 }
@@ -492,8 +525,10 @@ function hFinalPrompt(want, data, texts, omul) {
   const many = want.cate > 1,
     win = hVarName(omul ? omul.win : texts.find((x) => x.at)?.at),
     open = hOpener(want, texts, omul),
+    won = texts.find((x) => x.at === omul?.win)?.t || "",
     said = omul && [
-      omulSaid(omul, hVarName),
+      /* ce l-a oprit la alt text nu se mută în ăsta, decât dacă trece cu totul în față */
+      omulSaid(open || many ? omul : { ...omul, stop: hStopOf(omul.stop, won) }, hVarName),
       open &&
         `- l-a oprit însă începutul din ${hVarName(open.at)}, deci textul tău începe cu el, ca propoziție scurtă, de sine stătătoare, apoi vin faptele din ${win}`,
       omul.odd?.length &&
@@ -508,7 +543,7 @@ ${said ? `\nCE A ZIS OMUL CARE A ALES:\n${said.filter(Boolean).join("\n")}\n` : 
 CUM FACI
 - ${many ? "Păstrezi textele și ordinea lor. Îl ascuți pe fiecare doar unde are un loc moale; unul bun rămâne neatins" : `Iei ${win} și o lași să fie ea. Ce l-a oprit și ce l-a făcut să vrea rămâne cuvânt cu cuvânt`}.
 - Un fapt al autorului care l-ar face să zică da și lipsește din câștigătoare îl pui la loc, scurt.${data.gone ? ` Autorului i-am spus deja „${hSafe(data.gone)}”, deci ce scrie acolo se găsește în text.` : ""}
-- Locul moale îl ascuți cu faptele autorului. Din ce a întrebat omul intră în text doar ce i-ar opri și pe alții: cu faptul, dacă autorul l-a scris, sau ca loc gol, cât încap după CE LIPSEȘTE.
+- Locul moale îl ascuți cu faptele autorului. La ce a întrebat omul răspunzi cu faptul, dacă autorul l-a scris; ca loc gol intră doar dacă e unul din CE LIPSEȘTE.
 - Ce nu crede sau îl enervează scoți, sau spui așa cum ar spune el.
 - Ce merită furat intră doar dacă se leagă de rândul dinainte și ia locul a ceva mai slab. O glumă sau o imagine mutată fără începutul ei încurcă, iar una pusă la coadă, după ce omul știe tot, sună a reclamă: o lași acolo.
 - Rândul la care cineva aflat la telefon ar întreba „cum adică?” îl spui simplu și mai scurt; nu-l lipești de altul cu „dacă” sau „ca să”. Dacă a ta e mai prudentă sau mai încurcată decât câștigătoarea, o întorci pe a lui, neschimbată. Româna e curată: acorduri, articole, diacritice.${omul?.win === 0 && !many ? "\n- A câștigat textul autorului, deci rămâne al lui: schimbi doar ce e greșit sau riscant în el și pui ce merită furat." : ""}
@@ -519,6 +554,7 @@ ${hMoment(want)}
 
 ${H_LINII}
 
+${hVerify(want)}
 Răspunde DOAR cu JSON: ${many ? '{"texte":[{"text":"…","ideea":"…"}]}' : '{"text":"…","ideea":"…"}'}
 - ${many ? `"texte": exact ${texts.length}, de la cel mai tare. ` : ""}"text": ${hForm(want)}. Dacă autorul a cerut altfel, ca el. "ideea": propoziția pe care omul ar spune-o altcuiva, cel mult 15 cuvinte.`;
 }
@@ -652,21 +688,38 @@ const hReread = (t, list, own, la) =>
         ? out.replace(odd, () => say)
         : out;
     }, t);
+/* Un rând schimbat rămâne uneori cum era. Ce citează explicația din celălalt devine rândul de pe ecran. */
+function hQuoteShown(said, texts, list) {
+  const shown = simplu(texts.map((x) => x.t).join("\n")),
+    pairs = hObjs(list)
+      .map((x) => [String(x.rand ?? ""), String(x.simplu ?? "")])
+      .flatMap(([a, b]) => [
+        [a, b],
+        [b, a],
+      ])
+      .filter(([off, on]) => simplu(off) && simplu(on) && shown.includes(simplu(on)));
+  return String(said).replace(/„([^”]{3,})”/g, (m, q) => {
+    const on = !shown.includes(simplu(q)) && pairs.find(([off]) => simplu(off).includes(simplu(q)));
+    return on ? `„${cut(on[1], 90).replace(/[.\s]+$/, "")}”` : m;
+  });
+}
 /* Citirea cu voce tare: textele, cu rândurile strâmbe spuse simplu, ce spun în plus față de om și ce se întâmplă în capul
    cititorului. null = nu se poate citi */
 function hTold(v, { texts, own = "", la }) {
   const L = texts.map((x) => ({ ...x, t: hReread(x.t, v?.strambe, own, la) })),
     hits = hitsOf(v?.lovituri),
-    cap = hCapOf(v?.cap),
-    does = cut(txtOf(v?.face) || "", 260);
+    say = (x) => hQuoteShown(x, L, v?.strambe),
+    cap = hCapOf(v?.cap).map((x) => ({ ...x, now: say(x.now) })),
+    does = say(cut(txtOf(v?.face) || "", 260));
   return does || cap.length
     ? {
         texts: L.map((x, i) => (i || !hits.length ? x : { ...x, hits })),
         does,
-        changed: hLines(v?.schimbat, 4),
+        changed: hLines(v?.schimbat, 4).map(say),
         miss: hLines(v?.lipsesc, 3, 90),
         extra: hLines(v?.in_plus, 3, 200).filter(
-          (x) => simplu(x) && L.some((y) => simplu(y.t).includes(simplu(x))),
+          /* două vorbe scoase din rând nu-i spun omului ce să verifice */
+          (x) => words(x).length > 2 && L.some((y) => simplu(y.t).includes(simplu(x))),
         ),
         cap,
       }

@@ -89,6 +89,11 @@ export function writeCases({ check, open, done }) {
       await tab.evaluate(() => window.__COPY),
       "Unde stă laptopul tău când plouă?\n119 lei, livrarea 19 lei.\nÎncape și un pulover.\nAjunge: [de completat: în câte zile].",
     );
+    await tab.waitForFunction(() =>
+      [...document.querySelectorAll("[data-copy-msg]")].some(
+        (e) => e.textContent === "Copiat. Mai ai un loc de completat.",
+      ),
+    );
     // La o apăsare: ce se întâmplă în capul lui, cu legea și cât e de sigură, apoi ideea care a pierdut.
     await card.locator(".more1 summary").first().click();
     const head = await card.locator(".mom").innerText();

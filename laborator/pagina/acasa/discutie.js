@@ -796,7 +796,7 @@ async function hWriteOn(t, pics) {
     if (!W.rest.fin && !W.rest.o && list.length + !!rival > 1) {
       hWriting(t, 1, "Un om închipuit de AI alege, fără să știe care e a cui…");
       const L = hShuffle([rival, ...list.map((x) => x.t)]),
-        v = await hAskJson(t, hBlindPrompt(want, W.om, L, pics.length), pics),
+        v = await hAskJson(t, hBlindPrompt(want, L, pics.length), pics),
         o = hChosen(v, L);
       if (!o) throw { code: "invalid_json" };
       keep(hWroteChosen(W, o, hOrder(v, L, o.win)));

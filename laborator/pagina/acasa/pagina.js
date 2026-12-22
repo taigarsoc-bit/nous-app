@@ -229,8 +229,15 @@ const H_DO = {
     if (v) adCopy(b, v.copie || v.t, v.atentie[0] ? ` Atenție: ${v.atentie[0]}` : "");
   },
   hVcopy(at, b) {
-    const { v } = hVariant(at);
-    if (v) adCopy(b, v, "");
+    const { v } = hVariant(at),
+      gaps = v?.match(/\[de completat[^\]]*\]/g)?.length;
+    /* un text trimis cu locurile goale în el face mai rău decât niciunul */
+    if (v)
+      adCopy(
+        b,
+        v,
+        gaps ? ` Mai ai ${adN(gaps, "un loc de completat", "locuri de completat")}.` : "",
+      );
   },
   /* varianta din chat trece prin același filtru ca materialul despre care s-a vorbit */
   hVrun(at) {

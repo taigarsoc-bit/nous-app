@@ -89,6 +89,10 @@ describe("ce a pus omul se vede din semne sigure, fără Claude", () => {
     ["începutul e slab", "intrebare urmare", { card: true }],
     ["ține vreo zece ani", "intrebare urmare", { scris: true }],
     ["Rucsac de oraș, 119 lei, livrarea 19 lei. Comandă de pe site.", null, { scris: true }],
+    /* sub un text scris, o corectură cu un preț în ea nu e un material nou și nici ceva de ținut minte */
+    ["de fapt kilogramul e 130 de lei", "intrebare urmare", { said: "[[[Torturi, 120 lei.]]]" }],
+    ["scoate prețul", "intrebare urmare", { said: "[[[Torturi, 120 lei.]]]" }],
+    ["Rucsac de oraș, 119 lei, livrarea 19 lei.", null, { said: "[[[Torturi, 120 lei.]]]" }],
     // Aceleași vorbe, spuse cititorului, fac parte din material.
     ["Scrie-mi un mesaj și îți trimit prețul. Cană de ceramică, 75 de lei.", null],
     ["Cană de ceramică, făcută de mână. Pentru comenzi, scrie-mi un mesaj.", null],

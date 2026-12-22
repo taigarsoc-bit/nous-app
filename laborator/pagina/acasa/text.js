@@ -138,6 +138,9 @@ const H_BARE =
 /* un răspuns la ce tocmai a scris Nous: „da”, „a doua”, „și la livrare?” */
 const H_REPLY =
   /^(?:da|nu|sigur|exact|corect|poate|prima|a doua|a treia|amandoua|ambele|si|dar|atunci|adica)\b/;
+/* „de fapt kilogramul e 130 de lei”, „scoate prețul”: corectează un text scris mai sus, nu aduce unul nou */
+const H_FIXES =
+  /^(?:(?:stai|scuze|pardon|ups|nu|a|si|am gresit|gresit) )*(?:de fapt|corect(?:ie|ez|eaza)|am gresit|nu mai|pretul (?:e|nu|s a)|(?:pune|scoate|schimba|adauga|lasa|trece) |(?:costa|e|sunt|avem|am) (?:de fapt|acum|doar) )/;
 /* „nu se vorbește, e doar muzică” spune ce e în clip, nu ce se aude în el; într-o singură propoziție, ca „Nu se aude nimic.
    Apoi, un foșnet.” să rămână text de clip */
 const H_MUTE =
@@ -191,7 +194,8 @@ function hSigns(
       (said && n <= 6 && H_REPLY.test(flat)) ||
       (asked && n <= 8 && !hShop(t)) ||
       /* sub un text scris de Nous stă „și mai tare, dacă e adevărat: câți ani ține?” */
-      (scris && n <= 25 && !hShop(t) && !L.urls.length)
+      (scris && n <= 25 && !hShop(t) && !L.urls.length) ||
+      (said.includes("[[[") && n <= 16 && H_FIXES.test(flat))
     )
       return { fel: "intrebare", semn: "urmare" };
     if (!card && H_BARE.test(flat)) return { fel: "", semn: "cerere", cere: "material" };
@@ -517,7 +521,7 @@ Răspunde DOAR cu JSON: {"legi":["id","id"],"reguli":["r22"],"material":false,"c
 Când "scrie" nu e null, același JSON mai are:
 - "cate": câte texte cere („trei titluri” înseamnă 3); 1 dacă nu spune.
 - "ce": ce este, cel mult 8 cuvinte: „un mesaj pentru părinți”.
-- "cui": cine îl va citi și în ce stare e atunci, cel mult 15 cuvinte: „părintele unui copil de clasa întâi, seara, obosit”.
+- "cui": cine îl va citi, cel mult 15 cuvinte: „părinții unei clase întâi, seara, pe telefon”. Pui toți oamenii la care ajunge, nu pe unul dintre ei; că se grăbesc, ce lucrează sau unde merg scrii doar dacă reiese din mesaj.
 - "unde": unde îi apare, cel mult 8 cuvinte: „pe grupul de WhatsApp al clasei”.
 - "clipa": „deruleaza”, dacă îi apare printre altele, fără s-o caute (o postare, o reclamă); „cauta”, dacă a căutat chiar asta și compară (un anunț de vânzare, de angajare sau de servicii, o descriere de produs, un răspuns la „cât costă?”); „mesaj”, dacă îi e trimis lui sau grupului lui (WhatsApp, SMS, e-mail); „afis”, dacă stă pe un perete, pe o ușă sau într-o vitrină.
 - "face": ce vrei să facă cititorul după ce îl vede (el, nu autorul), cel mult 6 cuvinte, spuse lui: „vii la ședință”, „deschizi clipul”, „suni”.
