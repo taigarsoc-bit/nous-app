@@ -109,7 +109,7 @@ function hMaterial(t) {
   /* o întrebare pusă de om lângă material devine primul lucru de întrebat */
   const own =
     t.cerere && /\?\s*$/.test(t.cerere) && words(t.cerere).length > 2 ? cut(t.cerere, 90) : "";
-  return `${c.half ? hHalted(t, d) : ""}${t.nota ? `<p class="warn">${esc(t.nota)}</p>` : ""}${hCardHtml(own ? { ...c, intrebari: [own, ...c.intrebari].slice(0, 3) } : c)}`;
+  return `${c.half ? hHalted(t, d) : ""}${t.nota ? `<p class="warn">${esc(t.nota)}</p>` : ""}${hCardHtml(own ? { ...c, intrebari: [own, ...c.intrebari].slice(0, 3) } : c, { chips: !!S.sample })}`;
 }
 /* un mesaj oprit la mijloc are totuși ceva de arătat: un răspuns început sau o analiză salvată pe jumătate */
 const hKeptWork = (t) => t.spus || (t.doc && (hDocOf(t.doc) || !S.loaded[t.doc.split("/")[0]]));

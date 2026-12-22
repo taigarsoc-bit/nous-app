@@ -168,7 +168,7 @@ function hBadAd(doc) {
       /* promisiunile sunt numerotate cum erau la analiză; dacă omul a bifat că are dovada, nu mai e nimic de reparat */
       const c = owed[+on.slice(1) - 1];
       if (!c) continue;
-      ce = `Promiți fără dovadă: „${cut(c.ce, 90)}”`;
+      ce = `${hAdMeta("r27", doc.kind).bad}: „${cut(c.ce, 90)}”`;
       from = hAdRef(doc, { id: "r27" });
     } else if (on.startsWith("lege:") && atlasById.has(on.slice(5)))
       from = hLawRef(atlasById.get(on.slice(5)));
@@ -448,7 +448,7 @@ function hChips(c, fel) {
     page = /^pagina/.test(fel);
   return [
     c.opreste.length
-      ? "Cum scriu altfel ce mă oprește s-o public?"
+      ? `Cum scriu altfel ce mă oprește s${fel === "altceva" ? "ă-l folosesc" : "-o public"}?`
       : c.nu.length
         ? "De ce contează primul lucru de reparat?"
         : "Ce aș mai putea încerca?",

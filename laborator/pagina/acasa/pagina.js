@@ -137,11 +137,15 @@ function hGo() {
   hToTop();
   hSend(text, { imgs, video });
 }
-/* Enter trimite un singur rând. Într-un text pe mai multe rânduri face rând nou, ca să nu plece pe jumătate. */
+/* Enter trimite o întrebare, ca în orice chat. La un text de verificat face rând nou: altfel primul rând ar porni singur o
+   analiză întreagă. Ctrl și Enter trimit orice. */
 function hKey(e) {
-  if (e.key !== "Enter" || e.isComposing) return;
-  const one = !e.target.value.trim().includes("\n") && matchMedia("(pointer: fine)").matches;
-  if (e.ctrlKey || e.metaKey || (one && !e.shiftKey)) {
+  if (e.key !== "Enter" || e.isComposing || e.shiftKey) return;
+  const ask =
+    matchMedia("(pointer: fine)").matches &&
+    !hIn.video &&
+    hSigns(e.target.value, { pics: hIn.imgs.length, card: true })?.fel === "intrebare";
+  if (e.ctrlKey || e.metaKey || ask) {
     e.preventDefault();
     hGo();
   }
@@ -354,6 +358,9 @@ hTries();
 function hStart() {
   hBlind = !S.sample;
   $("#hFile").parentElement.hidden = hBlind;
+  /* fără bază nu se ține minte nimic, deci n-are ce să se adune aici */
+  $("#hPast").hidden = !S.db;
+  $("#hHome").classList.toggle("solo", !S.db);
   hTries();
   S.capsReady();
   if (!S.db) {

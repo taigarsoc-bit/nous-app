@@ -55,9 +55,9 @@ async function boot() {
   if (!db) {
     clearTimeout(tm);
     showDb(
-      window.claude
-        ? "Baza de date nu e disponibilă în această vizualizare: istoricul, bucla și salvarea nu merg. Regulile din script merg oricum."
-        : "Aici, în afara claude.ai, merg regulile numărate din text și atlasul. Claude, cei 100 de spectatori, istoricul și salvarea merg doar în varianta din claude.ai.",
+      sample
+        ? "Baza de date nu e disponibilă aici: poți întreba și verifica orice, dar nimic nu se păstrează după ce închizi pagina."
+        : "Aici caut în legi și număr regulile din text. Răspunsurile lui Claude, pozele și salvarea merg pe claude.ai.",
     );
     $("#hist").innerHTML = '<div class="empty">Fără baza de date nu se vede istoricul.</div>';
     return;

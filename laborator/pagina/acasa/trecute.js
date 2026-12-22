@@ -38,7 +38,7 @@ function hRowHtml(r) {
 }
 function hPassIn(ref) {
   const c = hCardOf(ref);
-  return `<div class="in2">${c ? hCardHtml(c) : "<p>Fișa nu se poate citi.</p>"}</div>`;
+  return `<div class="in2">${c ? hCardHtml(c, { chips: !!S.sample }) : "<p>Fișa nu se poate citi.</p>"}</div>`;
 }
 H.openPass = new Set();
 H.more = 20;

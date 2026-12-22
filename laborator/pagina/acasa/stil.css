@@ -42,6 +42,10 @@
 .askbox textarea:focus-visible {
   outline: none;
 }
+.askbox textarea::placeholder {
+  color: var(--ink3);
+  opacity: 1;
+}
 .askbox .thumbs {
   margin: 4px 8px 10px;
 }
@@ -144,7 +148,7 @@
   margin: 22px 0 10px;
 }
 @media (min-width: 1100px) {
-  .home {
+  .home:not(.solo) {
     grid-template-columns: minmax(0, 1fr) 360px;
     align-items: start;
   }
@@ -366,6 +370,10 @@ button.lnk {
 }
 .chips button:hover {
   border-color: var(--ink3);
+}
+.kinds button {
+  padding-inline: 13px;
+  font-size: 14px;
 }
 .laws {
   margin-top: 16px;
@@ -630,7 +638,8 @@ button.lnk {
     min-height: 92px;
     font-size: 16px;
   }
-  .has-talk .askbox textarea {
+  .has-talk .askbox textarea,
+  [data-fara] .askbox textarea {
     min-height: 48px;
   }
   /* pe telefon, după primul mesaj, locul e al răspunsului */

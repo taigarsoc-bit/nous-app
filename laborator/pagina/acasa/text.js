@@ -343,7 +343,7 @@ ${hSafe(hEnds(text, 3000, 600))}
 
 Răspunde DOAR cu JSON: {"legi":["id","id"],"reguli":["r22"],"material":false}
 - "legi": cel mult 8 id-uri din listă, copiate exact, întâi cea mai potrivită. [] dacă nicio lege nu vorbește despre asta; nu pune una care doar seamănă.
-- "reguli": cel mult 4 coduri, când omul întreabă ce are voie sau cum se scrie, se filmează ori se arată ceva; altfel [].
+- "reguli": cel mult 4 coduri, când ajută la răspuns: ce are voie omul, cum se scrie sau se arată ceva, de ce a picat ceva; altfel [].
 - Dacă omul pornește de la o credință greșită, pune și legea care o corectează.
 - "material": true doar dacă mesajul se referă la materialul trecut ultima dată prin filtre („de ce ai zis asta?”, „fă-l mai scurt”, „și titlul?”).`;
 }

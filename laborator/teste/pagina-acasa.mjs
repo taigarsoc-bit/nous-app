@@ -71,6 +71,11 @@ export function homeCases({ check, open, done, film }) {
         assert.match(await tab.inputValue("#hText"), text);
       }
       assert.deepEqual(await heads(tab), []);
+      // Enter la capătul unui text de verificat face rând nou; doar o întrebare pleacă așa.
+      await tab.fill("#hText", "Rucsac de oraș");
+      await tab.press("#hText", "Enter");
+      assert.equal(await tab.inputValue("#hText"), "Rucsac de oraș\n");
+      assert.deepEqual(await heads(tab), []);
       // Butonul fără nimic în căsuță spune ce lipsește și nu trimite nimic.
       await say(tab, " ");
       assert.match(await tab.innerText("#hNote"), /Pune întâi ceva/);
@@ -255,6 +260,9 @@ export function homeCases({ check, open, done, film }) {
     // Un cip întreabă despre materialul ăsta: Claude primește și textul, și ce s-a spus despre el.
     await tab.locator("#hTalk [data-h-ask]").nth(1).click();
     await quiet(tab);
+    // Fișa de dinainte se strânge pe un rând, cu cuvântul ei.
+    assert.match(await tab.innerText("#hTalk details.old"), /^nu o publica așa\s+Rucsac de oraș/);
+    assert.equal(await tab.locator("#hTalk details.old[open]").count(), 0);
     const prompt = await tab.evaluate(() => window.__TURNS.at(-1)[0].content);
     assert.match(
       prompt,
@@ -510,6 +518,7 @@ export function homeCases({ check, open, done, film }) {
       /<material>[^]*Pagina rucsacului[^]*<\/material>/,
     );
     await tab.click("#tabs a[href='#istoric']");
+    await tab.waitForTimeout(80);
     assert.ok(
       (await tab.locator("#hFilter option").allTextContents()).includes("din alte sesiuni"),
     );
@@ -640,7 +649,8 @@ export function homeCases({ check, open, done, film }) {
     await say(tab, AD);
     const card = await last(tab).innerText();
     assert.match(card, /Nu o publica așa[^]*Graba e adevărată/);
-    assert.doesNotMatch(card, /undefined|nu e întreagă|Continuă/);
+    assert.doesNotMatch(card, /undefined|nu e întreagă|Continuă|Întreabă-mă/);
+    assert.equal(await tab.isVisible("#hPast"), false);
     await say(tab, "Ține minte: verde.");
     assert.match(await last(tab).innerText(), /Aici nu pot salva/);
     await tab.click("#tabs a[href='#invatat']");

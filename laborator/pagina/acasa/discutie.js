@@ -227,7 +227,7 @@ async function hHandle(t) {
   } finally {
     H.live.delete(t.n);
     /* s-a terminat sub un mesaj mai nou: rămâne deschis, ca rezultatul să nu se strângă tocmai când a venit */
-    H.open.add(t.n);
+    if (H.talk?.mesaje.at(-1) !== t) H.open.add(t.n);
     hDraw();
     hSave();
     hSay(hOutcome(t));
@@ -638,8 +638,7 @@ S.onStep = (id, st, txt) => {
     name = all.find((x) => x[0] === id)?.[1] || "";
   L.done = all.filter((x) => ["ok", "err", "skip"].includes(L.steps[x[0]])).length;
   L.total = all.length;
-  if (st === "run" && name)
-    L.txt = `${name.replace(/ \(.*\)$/, "")}${txt && txt !== stepTxt.run ? `: ${txt}` : ""}`;
+  if (st === "run" && name) L.txt = `${name}…`;
   /* unda se umple pe măsură ce trec legile */
   const m = id === "psych" && /partea (\d+) din (\d+): (\d+) din (\d+)/.exec(txt || "");
   if (m) {
