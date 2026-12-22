@@ -194,8 +194,8 @@ sigură oprește, o lipsă care se repară doar pică. Ce n-a putut fi verificat
 ### y16. În fiecare capitol: un om și ceva concret
 
 - **Dovada:** studiu
-- **De ce contează:** Un om, un obiect sau un citat se țin minte; o explicație generală, nu.
-- **De unde:** Sadoski, Goetz și Rodriguez, 2000: pasajele concrete s-au înțeles, au interesat și s-au ținut minte mai bine. Small, Loewenstein și Slovic, 2007: oamenii au dat mai mulți bani pentru o fată anume decât pentru o statistică. Se cere la trei sferturi dintre capitole.
+- **De ce contează:** Un om, un obiect sau un citat se țin minte mai ușor decât o explicație generală.
+- **De unde:** Sadoski, Goetz și Rodriguez, 2000: pasajele concrete s-au înțeles, au interesat și s-au ținut minte mai bine. Small, Loewenstein și Slovic, 2007: oamenii au dat mai mulți bani pentru o fată anume decât pentru o statistică; la o refacere mare, din 2024, diferența n-a mai apărut, deci partea cu omul e nesigură. Se cere la trei sferturi dintre capitole.
 
 ### y17. Omul află repede ce-l privește pe el (primele 2 minute)
 
@@ -525,7 +525,7 @@ legislatie.just.ro sau întreabă un avocat.
 - **Dovada:** lege
 - **De ce contează:** Banii luați din uitare nu sunt un acord.
 - **Cum repari:** Scrie lângă preț cât se plătește, cât de des și cum se oprește.
-- **De unde:** OUG 34/2014, art. 6: durata, reînnoirea și felul în care oprești contractul se spun înainte de comandă. Miller, Sahni și Strulov-Shlain, 2023 (două milioane de cititori): oferta care se reînnoia singură a adus cu 24% mai puține abonări; oamenii știu că vor uita s-o oprească. ([pagina citită la 2026-12-22](https://www.rubinian.com/oug-34-2014-drepturile-consumatorilor-contracte-cu-profesionistii))
+- **De unde:** OUG 34/2014, art. 6: durata, reînnoirea și felul în care oprești contractul se spun înainte de comandă. Miller, Sahni și Strulov-Shlain, manuscris din 2026 (1,4 milioane de cititori ai unui ziar): oferta care se reînnoia singură a fost luată cu 35% mai rar; oamenii știu că vor uita s-o oprească. ([pagina citită la 2026-12-22](https://www.rubinian.com/oug-34-2014-drepturile-consumatorilor-contracte-cu-profesionistii))
 - **Poate opri publicarea.**
 
 ### r27. Fiecare promisiune are dovadă

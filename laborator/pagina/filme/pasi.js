@@ -2405,6 +2405,26 @@ const mergeEdits = (old, got, c) =>
         !got.some((n) => n.op !== "adauga" && e.op !== "adauga" && n.a <= e.b && n.b >= e.a),
     )
     .concat(got);
+/* Propozițiile din restul filmului care vorbesc despre ce aduce textul nou: fără ele, al doilea Claude s-ar îndoi de un lucru spus cu zece rânduri mai sus. Contează întâi cuvintele rare din film. */
+const elsewhereF = (F, e) => {
+  if (!e.t) return [];
+  const a = e.op === "adauga" ? e.a + 1 : e.a,
+    b = e.op === "adauga" ? e.a : e.b,
+    near = (k) => k >= a - 2 && k <= b + 2,
+    R = F.sents.map(rootsOf),
+    seen = new Set(R.flatMap((r, i) => (near(i + 1) ? [...r] : []))),
+    now = [...rootsOf(e.t.replace(/\[de verificat[^\]]*\]/gi, " "))].filter((k) => !seen.has(k)),
+    rare = new Map(now.map((k) => [k, R.filter((r) => r.has(k)).length]));
+  return R.map((r, i) => ({
+    k: i + 1,
+    s: near(i + 1) ? 0 : now.reduce((s, w) => s + (r.has(w) ? 1 / rare.get(w) : 0), 0),
+  }))
+    .filter((x) => x.s >= 0.2)
+    .sort((x, y) => y.s - x.s || x.k - y.k)
+    .slice(0, 3)
+    .map((x) => x.k)
+    .sort((x, y) => x - y);
+};
 const checkPromptF = (ctx, L) => {
   const F = ctx.F,
     q = (a, b) => {
@@ -2425,6 +2445,9 @@ ${L.map((e, i) => {
     e.op === "adauga" ? "" : `VECHI: ${cut(q(e.a, e.b), 900)}`,
     e.t ? `NOU${F.turns.length ? ` (spune ${by(e)})` : ""}: ${e.t}` : "",
     `DUPĂ: ${cut(q(b + 1, b + 2), 260) || "(sfârșitul filmului)"}`,
+    elsewhereF(F, e)
+      .map((k, j) => `${j ? "" : "ALTUNDEVA ÎN FILM: "}${cut(q(k, k), 160)}`)
+      .join(" … "),
   ]
     .filter(Boolean)
     .join(" | ")}`;

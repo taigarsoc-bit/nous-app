@@ -351,7 +351,7 @@ const R_META = {
     by: "numarat",
     ev: "lege",
     stop: true,
-    src: "OUG 34/2014, art. 6: durata, reînnoirea și felul în care oprești contractul se spun înainte de comandă. Miller, Sahni și Strulov-Shlain, 2023 (două milioane de cititori): oferta care se reînnoia singură a adus cu 24% mai puține abonări; oamenii știu că vor uita s-o oprească.",
+    src: "OUG 34/2014, art. 6: durata, reînnoirea și felul în care oprești contractul se spun înainte de comandă. Miller, Sahni și Strulov-Shlain, manuscris din 2026 (1,4 milioane de cititori ai unui ziar): oferta care se reînnoia singură a fost luată cu 35% mai rar; oamenii știu că vor uita s-o oprească.",
     link: "https://www.rubinian.com/oug-34-2014-drepturile-consumatorilor-contracte-cu-profesionistii",
     citit: R_READ,
     fix: "Scrie lângă preț cât se plătește, cât de des și cum se oprește.",

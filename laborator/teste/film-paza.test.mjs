@@ -176,6 +176,29 @@ describe("cine vorbește", () => {
   });
 });
 
+describe("ce vede al doilea Claude", () => {
+  const story =
+    "Nu fusese secetă. Nu se rupsese niciun baraj. Seara, apa era la locul ei. Dimineața, un copil a mers prin mijloc. Oamenii au căutat luni întregi. Toma păzea bărcile. A stins felinarul. Primarul a semănat porumb. Plugul a căzut într-o gaură. A coborât o studentă.";
+  const { film, ...edit } = script(story);
+  const asked = (e) => checkPromptF({ F: film, A: {}, doc: {} }, [e]);
+
+  it("primește și propozițiile din restul filmului despre ce aduce textul nou", () => {
+    const { edit: e } = edit.add("Plugul", "Cum pleacă un lac fără niciun baraj rupt?");
+    assert.match(asked(e), /ALTUNDEVA ÎN FILM: Nu se rupsese niciun baraj\./);
+  });
+  it("nu primește nimic în plus când restul filmului nu vorbește despre asta", () => {
+    const { edit: e } = edit.change("Primarul", "Primarul a semănat porumb repede.");
+    assert.doesNotMatch(asked(e), /ALTUNDEVA/);
+  });
+  it("cuvintele din [de verificat: …] nu aduc propoziții", () => {
+    const { edit: e } = edit.change(
+      "Primarul",
+      "Primarul a semănat porumb [de verificat: dacă barajul mai ținea].",
+    );
+    assert.doesNotMatch(asked(e), /ALTUNDEVA/);
+  });
+});
+
 describe("sursa, rezerva și „nu”-urile", () => {
   it("o afirmație nu rămâne fără cel care o spune", () => {
     const says = [

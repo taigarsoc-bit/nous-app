@@ -46,6 +46,22 @@ ${
 Răspunde DOAR cu JSON: {"script":[{"s":"propoziția nouă","din":[1],"schimbat":true,"de_ce":"ce ai schimbat și după ce regulă sau lege, cel mult 15 cuvinte"}],"schimbari":["cel mult 6 schimbări mari, câte o propoziție scurtă"]}
 „din” = numerele propozițiilor vechi din care vine propoziția nouă ([] dacă e nouă). Pentru o propoziție lăsată neschimbată: "schimbat":false și "de_ce":"".`;
 }
+/* Ce aduce o propoziție nouă și nu era în textul omului: cifre, nume, citate, păreri, laude, promisiuni de sănătate. O numără calculatorul; un sens schimbat îl vede doar cine citește. */
+function clipBrought(doc, s) {
+  const src = [doc.name, doc.keyword, ...(Array.isArray(doc.script) ? doc.script : [])]
+      .filter((x) => typeof x === "string")
+      .join("\n"),
+    x = newInAd({ text: src }, s),
+    old = adFlat(src);
+  return adBrought({
+    ...x,
+    health: x.health.filter((t) => !old.includes(adFlat(t).trim())),
+    push: [],
+    free: [],
+    sure: [],
+    made: [],
+  });
+}
 async function stepRewrite(ctx) {
   const A = ctx.A;
   if (!S.sample) {
@@ -60,6 +76,8 @@ async function stepRewrite(ctx) {
       onText: ({ text }) =>
         setLive(ctx, "rewrite", `Claude rescrie textul… (${text.length} caractere)`),
     });
+    /* o propoziție trimisă ca neschimbată, dar care nu e în textul vechi, tot schimbată se arată */
+    const asWas = new Set(ctx.chk.sents.map((x) => adFlat(x).trim()));
     const items = (Array.isArray(r?.script) ? r.script : [])
       .filter((x) => isObj(x) && typeof x.s === "string" && x.s.trim())
       .slice(0, 120)
@@ -69,7 +87,7 @@ async function stepRewrite(ctx) {
           .map(fnum)
           .filter((v) => v != null)
           .slice(0, 6),
-        schimbat: x.schimbat !== false,
+        schimbat: x.schimbat !== false || !asWas.has(adFlat(x.s).trim()),
         de_ce: cut(x.de_ce, 200),
       }));
     if (!items.length) throw { message: "n-a venit niciun text" };
@@ -138,12 +156,14 @@ function secRewrite(doc, live) {
   if (!R || !Array.isArray(R.items)) return pend(A, "rewrite", live);
   const it = R.items.filter((x) => isObj(x) && typeof x.s === "string");
   const ch = it.filter((x) => x.schimbat);
-  return `<p class="small">Rescris de Claude cu regulile generale, psihologia și sfaturile de mai sus. Faptele rămân ale tale: unde ar trebui un fapt nou scrie [de verificat]. Propozițiile schimbate sunt marcate. Nu e un „10 din 10” garantat: nicio unealtă nu ghicește vizualizările; e varianta cea mai bună după dovezile de aici.</p>
+  const added = new Map(ch.map((x) => [x, clipBrought(doc, x.s)]).filter(([, L]) => L.length));
+  return `<p class="small">Rescris de Claude cu regulile generale, psihologia și sfaturile de mai sus. I-am cerut să-ți păstreze faptele și să scrie [de verificat] unde ar trebui unul nou. Calculatorul caută doar cifre, nume și citate noi, deci citește textul înainte să filmezi. Propozițiile schimbate sunt marcate. Nu e un „10 din 10” garantat: nicio unealtă nu ghicește vizualizările; e varianta cea mai bună după dovezile de aici.</p>
+ ${added.size ? `<p class="honest small"><b>${added.size === 1 ? "O propoziție aduce" : `${added.size} ${de(added.size)}propoziții aduc`} ceva ce nu era în textul tău:</b> caută „De verificat” în lista „Propoziție cu propoziție”.</p>` : ""}
  <div class="newscript">${it.map((x) => (x.schimbat ? `<mark>${esc(x.s)}</mark>` : esc(x.s))).join(" ")}</div>
  <div class="row" style="margin:8px 0"><button class="ghost" data-copy-rewrite="${esc(doc.slug)}">Copiază textul nou</button>${S.canEdit ? `<button class="ghost" data-use-rewrite="${esc(doc.slug)}">Analizează textul nou</button>` : ""}<span class="small" data-copy-msg></span></div>
  <p class="small"><b>Regulile generale${R.judged ? "" : " care se pot număra"}:</b> ${esc(R.before?.pass)} din ${esc(R.before?.total)} la textul vechi, ${esc(R.after?.pass)} din ${esc(R.after?.total)} la cel nou. Cuvinte: ${esc(R.wordsBefore)} → ${esc(R.words)}.</p>
  ${Array.isArray(R.changes) && R.changes.length ? `<h4>Ce s-a schimbat</h4><ul>${R.changes.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}
- ${ch.length ? `<details><summary>Propoziție cu propoziție, cu motivul (${ch.length} schimbate)</summary>${ch.map((x) => `<div class="adv"><div class="r">${esc(x.s)}</div>${x.din.length ? `<div class="small">din propoziția ${esc(x.din.join(", "))}${x.din.length === 1 && Array.isArray(doc.script) && doc.script[x.din[0] - 1] ? `: <span class="o">${esc(cut(doc.script[x.din[0] - 1], 220))}</span>` : ""}</div>` : '<div class="small">propoziție nouă</div>'}${x.de_ce ? `<div class="small">${esc(x.de_ce)}</div>` : ""}</div>`).join("")}</details>` : ""}
+ ${ch.length ? `<details><summary>Propoziție cu propoziție, cu motivul (${ch.length} schimbate)</summary>${ch.map((x) => `<div class="adv"><div class="r">${esc(x.s)}</div>${x.din.length ? `<div class="small">din propoziția ${esc(x.din.join(", "))}${x.din.length === 1 && Array.isArray(doc.script) && doc.script[x.din[0] - 1] ? `: <span class="o">${esc(cut(doc.script[x.din[0] - 1], 220))}</span>` : ""}</div>` : '<div class="small">propoziție nouă</div>'}${x.de_ce ? `<div class="small">${esc(x.de_ce)}</div>` : ""}${added.has(x) ? `<div class="small"><b>De verificat:</b> aduce ${esc(added.get(x).join("; "))}.</div>` : ""}</div>`).join("")}</details>` : ""}
  <details><summary>Textul nou, simplu, de copiat de mână</summary><textarea readonly rows="8" aria-label="Textul nou">${esc(it.map((x) => x.s).join("\n"))}</textarea></details>`;
 }
 document.addEventListener("click", async (e) => {

@@ -1135,8 +1135,8 @@ const Y_META = {
   y16: {
     name: "În fiecare capitol: un om și ceva concret",
     ev: "studiu",
-    src: "Sadoski, Goetz și Rodriguez, 2000: pasajele concrete s-au înțeles, au interesat și s-au ținut minte mai bine. Small, Loewenstein și Slovic, 2007: oamenii au dat mai mulți bani pentru o fată anume decât pentru o statistică. Se cere la trei sferturi dintre capitole.",
-    why: "Un om, un obiect sau un citat se țin minte; o explicație generală, nu.",
+    src: "Sadoski, Goetz și Rodriguez, 2000: pasajele concrete s-au înțeles, au interesat și s-au ținut minte mai bine. Small, Loewenstein și Slovic, 2007: oamenii au dat mai mulți bani pentru o fată anume decât pentru o statistică; la o refacere mare, din 2024, diferența n-a mai apărut, deci partea cu omul e nesigură. Se cere la trei sferturi dintre capitole.",
+    why: "Un om, un obiect sau un citat se țin minte mai ușor decât o explicație generală.",
   },
   y17: {
     name: "Omul află repede ce-l privește pe el (primele 2 minute)",

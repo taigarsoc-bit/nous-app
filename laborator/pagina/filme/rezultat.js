@@ -50,12 +50,16 @@ const halfNote = (doc, live, t) =>
 const doneTag = (doc, a) => {
   if (!a.sentence || !isObj(doc.analysis?.rewrite)) return "";
   const p = a.sentence,
-    E = editsOf(doc);
-  return E.some((e) => (e.op === "adauga" ? e.a === p : p >= e.a && p <= e.b))
-    ? '<span class="tag">propoziția e schimbată în textul nou</span>'
-    : a.rewrite
-      ? '<span class="tag">nu e în textul nou</span>'
-      : "";
+    here = (e) => (e.op === "adauga" ? e.a === p : p >= e.a && p <= e.b);
+  if (editsOf(doc).some(here))
+    return '<span class="tag">propoziția e schimbată în textul nou</span>';
+  if (!a.rewrite) return "";
+  /* o reparație care schimbă un fapt nu intră singură în text: hotărăște cel care știe faptul */
+  const no = doc.analysis.rewrite.refused,
+    fact = (Array.isArray(no) ? no : []).some(
+      (e) => isObj(e) && e.a && here(e) && String(e.r).startsWith("schimba faptele"),
+    );
+  return `<span class="tag">nu e în textul nou${fact ? ": ar schimba un fapt, hotărăști tu" : ""}</span>`;
 };
 /* ce spune o sursă, cu linkul ei; fără link nu te poți lua după ea, iar „bare” spune ce e de făcut */
 const srcHtml = (L, bare = "pune înapoi varianta ta sau caut-o tu") =>

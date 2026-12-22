@@ -105,6 +105,24 @@ async function main() {
     assert.match(await tab.innerText("#sec-rewrite"), /Pomul își păstrează apa/);
     await done(tab);
   });
+  check("clip scurt: ce aduce textul nou și nu era în al omului se spune", async () => {
+    const first = await open("?ms=5");
+    await analyse(first, "clip", "Frunza", clip);
+    assert.doesNotMatch(await first.innerText("#sec-rewrite"), /nu era în textul tău/);
+    const db = await saved(first);
+    await first.close();
+    Object.values(db.clips)[0].analysis.rewrite.items.push({
+      s: "Pădurarul Ion Popescu a numărat 312 frunze.",
+      din: [],
+      schimbat: true,
+      de_ce: "",
+    });
+    const tab = await open("?ms=5", true, { db });
+    const seen = await tab.evaluate(() => document.querySelector("#sec-rewrite").textContent);
+    assert.match(seen, /O propoziție aduce ceva ce nu era în textul tău/);
+    assert.match(seen, /De verificat: aduce cifra 312; un nume nou: „Ion”, „Popescu”/);
+    await done(tab);
+  });
   check("film lung, cap-coadă", async () => {
     const tab = await open("?ms=5");
     await analyse(tab, "film", "Lacul care a plecat", film);
