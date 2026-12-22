@@ -3,7 +3,11 @@
 //   npm run filtru -- film scenariu.txt --titlu "De ce a dispărut lacul"
 //   npm run filtru -- reclama-imagine text.txt --vand "rucsac de oraș, 20 de litri" --pret-acum 119 --pret-taiat 149
 //       --pret-minim-30 149 --livrare 19 --pana-la "28 decembrie, ora 23" --adevarat pret,termen --imagine citit.json
-// Felurile: clip, film, reclama-imagine, reclama-text, reclama-video, postare, poza-produs, pagina-produs, pagina-acasa.
+//   npm run filtru -- reclama-google titluri.txt --vand "rucsac de oraș" --cauta "rucsac laptop, rucsac de oraș"
+//       --pagina "pagina rucsacului: 119 lei, livrare 19 lei, în stoc" --adevarat pagina
+//   npm run filtru -- altceva mesaj.txt --ce "mesaj pe WhatsApp pentru vecini" --pas "să vină sâmbătă la 10"
+// Felurile: clip, film, reclama-imagine, reclama-text, reclama-google, reclama-video, postare, poza-produs, pagina-produs,
+// pagina-acasa, altceva (orice alt material: un mesaj, o ofertă, un meniu, un afiș, un discurs, un nume).
 // Textul vine dintr-un fișier sau, cu „-”, de la intrare. --json dă rezultatul pentru calculator.
 // Cum se folosește, pas cu pas: reclame/FILTRU.md.
 import fs from "node:fs";
@@ -27,14 +31,25 @@ const page = fromPage([
   "R_FOR",
   "R_KINDS",
   "R_CONFIRM",
+  "G_MAX",
+  "adEv",
+  "rConfirm",
+  "rMeta",
 ]);
 export const FELURI = ["clip", "film", ...page.R_KINDS.map(([name]) => name)];
 const SEGMENT = (fel) => (fel === "clip" ? "clipuri" : fel === "film" ? "filme" : "reclame");
 
+const GOOGLE = "reclama-google";
+const ALTCEVA = "altceva";
+
 const OPTIUNI = {
-  cuvant: "cuvântul pe care l-ar căuta cineva",
-  titlu: "titlul (al filmului, al reclamei sau al produsului)",
+  cuvant: "cuvântul pe care l-ar căuta cineva (la clip și film)",
+  titlu: "titlul (al filmului, al reclamei, al produsului sau subiectul unui mesaj)",
   vand: "ce se vinde și pentru cine",
+  ce: "la „altceva”: ce este materialul și pentru cine",
+  pas: "la „altceva”: ce ar trebui să facă omul după",
+  cauta: "la „reclama-google”: ce cuvinte caută oamenii, despărțite cu virgulă",
+  pagina: "la „reclama-google”: ce pagină deschide reclama și ce scrie pe ea (prețul, livrarea)",
   "pret-acum": "prețul de acum",
   "pret-taiat": "prețul tăiat",
   "pret-minim-30": "cel mai mic preț din ultimele 30 de zile dinaintea reducerii",
@@ -42,7 +57,7 @@ const OPTIUNI = {
   "pana-la": "până când ține oferta",
   adevarat: `ce a confirmat omul: ${Object.keys(page.R_CONFIRM).join(", ")}`,
   dovezi: "ce dovezi are omul pentru ce promite",
-  imagine: "fișier JSON cu textele citite de pe imagine",
+  imagine: "fișier JSON cu textele citite de pe imagine; [] dacă pe ea nu scrie nimic",
 };
 
 export function argumente(args) {
@@ -64,6 +79,7 @@ export function filtreaza(fel, text, o = {}, imagine = null) {
   let res;
   let intrebari;
   let afirmatii = [];
+  let randuri = [];
   if (fel === "clip") {
     const check = page.checkScript(text, { keyword: o.cuvant });
     res = check.res;
@@ -82,9 +98,13 @@ export function filtreaza(fel, text, o = {}, imagine = null) {
     const check = page.checkAd(
       {
         kind: fel,
-        what: o.vand,
+        what: o.ce ?? o.vand,
         head: o.titlu,
         text,
+        then: o.pas,
+        search: o.cauta,
+        page: o.pagina,
+        pics: imagine ? 1 : 0,
         proof: o.dovezi,
         price: {
           now: o["pret-acum"],
@@ -99,23 +119,36 @@ export function filtreaza(fel, text, o = {}, imagine = null) {
     );
     res = check.res;
     afirmatii = check.claims;
-    const care = page.R_FOR(fel).filter((id) => page.R_JUDGE.includes(id));
-    intrebari = care.map((id) => [id, page.R_META[id], page.R_META[id].q]);
+    randuri = (check.search?.all ?? []).map((rand) => ({ ...rand, max: page.G_MAX[rand.k] }));
+    const regula = (id) => page.rMeta(id, fel);
+    // Un mesaj sau un discurs n-are nevoie de imagine: regulile ei apar doar când există una, cu --imagine.
+    const faraImagine = fel === ALTCEVA && !imagine;
+    const numarate = new Set(check.res.map((rule) => rule.id));
+    const care = page
+      .R_FOR(fel)
+      .filter((id) => page.R_JUDGE.includes(id) && !(faraImagine && page.R_META[id].img))
+      // O greșeală sigură, găsită deja prin numărare (două titluri scrise la fel), nu se mai întreabă.
+      .filter((id) => !numarate.has(id));
+    intrebari = care.map((id) => [id, regula(id), regula(id).q]);
     // Ce se măsoară pe imagine și nu a fost citit încă.
-    if (!imagine)
+    if (!imagine && !faraImagine)
       for (const id of page
         .R_FOR(fel)
         .filter((name) => page.R_META[name].img && !page.R_JUDGE.includes(name)))
         intrebari.push([
           id,
-          page.R_META[id],
+          regula(id),
           "Citește textele puse pe imagine și dă-le filtrului cu --imagine: o listă JSON de { t: textul, h: înălțimea literei mici în % din lățimea imaginii, fg și bg: culoarea literei și a fundalului, main: true la mesajul principal }.",
         ]);
   }
   // Aceleași explicații ca în pagină, dar aici nu există formular.
   const numarate = res
     .filter((rule) => !rule.na)
-    .map((rule) => ({ ...rule, detail: rule.detail.replaceAll(" în formular", "") }));
+    .map((rule) => ({
+      ...rule,
+      ev: page.adEv(rule, fel),
+      detail: rule.detail.replaceAll(" în formular", ""),
+    }));
   // Ce știe doar omul și n-a spus încă sau ce n-a putut fi citit nu e nici trecut, nici picat.
   const deIntrebat = numarate.filter((rule) => rule.asks && !rule.ok);
   const necitite = numarate.filter((rule) => rule.un && !rule.ok);
@@ -132,16 +165,20 @@ export function filtreaza(fel, text, o = {}, imagine = null) {
     deIntrebat: deIntrebat.map((rule) => ({
       ...rule,
       detail: page.R_CONFIRM[rule.asks]
-        ? `întreabă omul dacă e adevărat: „${page.R_CONFIRM[rule.asks]}”. Dacă da, adaugă --adevarat ${rule.asks}`
+        ? `întreabă omul dacă e adevărat: „${page.rConfirm(rule.asks, fel)}”. Dacă da, adaugă --adevarat ${rule.asks}`
         : rule.detail,
     })),
     necitite,
     afirmatii,
+    randuri,
     intrebari: intrebari.map(([id, meta, q]) => ({
       id,
       nume: meta.name,
-      dovada: meta.ev,
-      intrebare: q,
+      dovada: page.adEv(meta, fel),
+      // În pagină, răspunsurile omului au nume cu majuscule; aici sunt opțiunile comenzii.
+      intrebare: q
+        .replaceAll("DOVEZILE AUTORULUI", "--dovezi")
+        .replaceAll("CE VREA AUTORUL", "--pas"),
     })),
     invatat: deFolosit(citeste(), SEGMENT(fel)).map((nota) => ({
       stare: nota.stare,
@@ -150,12 +187,37 @@ export function filtreaza(fel, text, o = {}, imagine = null) {
   };
 }
 
+// Ce oprește materialul și ce primește omul la sfârșit, spuse după felul lui.
+const SPUNE = {
+  [ALTCEVA]: {
+    opreste:
+      "NU-L FOLOSI AȘA. Îl păcălește sau îl apasă pe om; dacă se vinde ceva, nici legea nu lasă:",
+    apoi: "întâi ce îl păcălește sau îl apasă pe cel care citește, apoi trei lucruri de reparat, apoi textul rescris",
+  },
+  [GOOGLE]: {
+    opreste: "NU O PUBLICA AȘA. Legea sau Google nu lasă:",
+    apoi: "întâi ce oprește publicarea, apoi trei lucruri de reparat, apoi setul întreg: 15 titluri și 4 descrieri. Trece și setul tău prin filtru: numără din nou fiecare rând",
+  },
+};
+const OBISNUIT = {
+  opreste: "NU PUBLICA AȘA. Legea sau platforma nu lasă:",
+  apoi: "întâi ce oprește publicarea, apoi trei lucruri de reparat, apoi textul rescris",
+};
+
 export function arata(r, log = console.log) {
+  const spune = SPUNE[r.fel] ?? OBISNUIT;
   const rand = (rule) =>
     `  ${rule.id}. ${rule.name}: ${rule.detail}\n      cum repari: ${rule.fix ?? "—"}\n      de ce: ${rule.why}\n      dovada: ${rule.ev}. ${rule.src}${rule.link ? `\n      citit la ${rule.citit}: ${rule.link}` : ""}`;
   log(`NUMĂRAT DIN TEXT: ${r.trec} din ${r.din} reguli trec`);
+  if (r.randuri.length) {
+    log("\nTITLURILE ȘI DESCRIERILE, CU SEMNELE NUMĂRATE:");
+    for (const { k, i, t, n, max } of r.randuri)
+      log(
+        `  ${k === "t" ? "titlul" : "descrierea"} ${i}, ${n} din ${max}${n > max ? ` (scoate ${n - max})` : ""}: ${t}`,
+      );
+  }
   if (r.opresc.length) {
-    log("\nNU PUBLICA AȘA. Legea sau platforma nu lasă:");
+    log(`\n${spune.opreste}`);
     r.opresc.forEach((rule) => log(rand(rule)));
   }
   if (r.pica.length) {
@@ -182,7 +244,7 @@ export function arata(r, log = console.log) {
   for (const item of r.invatat)
     log(`  [${item.stare === "regula" ? "regulă" : "semn"}] ${item.text}`);
   log(
-    "\nApoi: treci textul prin legile din laborator/gata/nous_atlas.json (npm run laborator îl face) și spune-i omului întâi ce oprește publicarea, apoi trei lucruri de reparat, apoi textul rescris. Pașii: reclame/FILTRU.md.",
+    `\nApoi: treci textul prin legile din laborator/gata/nous_atlas.json (npm run laborator îl face) și spune-i omului ${spune.apoi}. Pașii: reclame/FILTRU.md.`,
   );
 }
 
