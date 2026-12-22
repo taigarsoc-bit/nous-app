@@ -354,10 +354,14 @@ const bareOpenF = (F, r) => {
 /* ---------- întrebările ---------- */
 const openMapF = (ctx) => (isObj(ctx.A.map) ? ctx.A.map : null);
 /* filmul, la fel în întrebarea cu variantele și în cea cu varianta finală */
+const plainF = (F) =>
+  /[ăâîșțşţ]/i.test(F.sents.join(" "))
+    ? ""
+    : " Autorul scrie fără diacritice: la fel scrii și tu în texte, ca filmul să fie dintr-o bucată.";
 const openFilmF = (ctx) => {
   const M = openMapF(ctx),
     bad = factBad(ctx.A);
-  return `FILMUL: ${filmLine(ctx)}.${ctx.doc.keyword ? ` Cuvântul căutat, „${ctx.doc.keyword}”, se aude o dată în deschidere, dacă intră firesc.` : ""}
+  return `FILMUL: ${filmLine(ctx)}.${plainF(ctx.F)}${ctx.doc.keyword ? ` Cuvântul căutat, „${ctx.doc.keyword}”, se aude o dată în deschidere, dacă intră firesc.` : ""}
 ${M?.q?.t ? `ÎNTREBAREA CARE ȚINE FILMUL: ${M.q.t}\n` : ""}${M?.a?.t ? `RĂSPUNSUL, pe care îl știi doar tu (în deschidere nu-l dai și nu-l lași de ghicit): ${M.a.t}\n` : ""}${M?.miza?.t ? `CE-L PRIVEȘTE PE CEL CARE SE UITĂ: ${M.miza.t}\n` : ""}${bad.length ? `FAPTE LA CARE O SURSĂ SPUNE ALTCEVA (nu le folosești): ${bad.map((x) => `propoziția ${x.p}, „${x.ce}”`).join("; ")}\n` : ""}SCRIPTUL, cu propozițiile numerotate. De aici și doar de aici iei fapte, scene, nume și vorbe:
 ${filmBlock(ctx.F)}`;
 };
@@ -459,6 +463,7 @@ TREI DESCHIDERI, din locuri diferite ale minții, nu aceeași scenă spusă altf
 1. o clipă din film, cea mai încordată, spusă la prezent, ca și cum ai sta lângă omul acela; dacă autorul începe deja așa, aici stă începutul lui, neschimbat, fără ce vine după și îl răcește;
 2. viața celui care se uită: ce are și el, în casă, în drum sau în minte, din povestea asta. Dacă titlul e o întrebare de-a lui („ce alegi”, „cum faci”, „merită?”), aici vede din primele două propoziții ce câștigă sau ce pierde după cum răspunde, pe un lucru al lui, cu deosebirea din film;
 3. lucrul care nu se potrivește: un obiect, o vorbă sau un gest din film la care zici „stai, cum adică?”.
+La un film care arată cum se face ceva, niciuna nu e un pas scos din rând: cine aude pasul cinci înaintea primului se încurcă. Clipa e greșeala care strică tot și ce a pățit cineva din cauza ei; viața lui e ce are stricat sau neînceput acasă; iar până la prima propoziție din film, omul știe ce o să poată face singur.
 `
     : ""
 }${
@@ -579,7 +584,7 @@ function openSeamPrompt(ctx, T, miss) {
     said = twiceF(F, O, p.main.t, F_FRESH),
     late = sideF(F, p).late;
   return `Un film de YouTube a primit o deschidere nouă, iar restul lui a rămas cum era. Omul le aude la rând, o singură dată. Faci ca trecerea să nu se simtă. Deschiderea e gata: nu o schimbi, și nici altceva din film.
-FILMUL: ${filmLine(ctx)}.
+FILMUL: ${filmLine(ctx)}.${plainF(F)}
 
 DESCHIDEREA NOUĂ: „${p.main.t.replace(/\s+/g, " ")}”
 

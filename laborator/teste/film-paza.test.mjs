@@ -181,8 +181,14 @@ describe("cine vorbește", () => {
     const show = script(
       "Ana: Ce greșesc oamenii când sună?\n\nRadu: Închid prea repede. Noi nu știm nici strada. Mașina e pe drum.\n\nAna: Și pe urmă?\n\nRadu: Pe urmă sună iar.",
     );
-    assert.match(show.change("Noi nu știm", "Noi nu știm strada.").why, /în gura lui Radu/);
-    assert.match(show.add("Mașina e", "Mașina e pe drum, strada nu.").why, /în gura lui Radu/);
+    assert.match(
+      show.change("Noi nu știm", "Noi nu știm strada.").why,
+      /în gura altcuiva \(Radu\)/,
+    );
+    assert.match(
+      show.add("Mașina e", "Mașina e pe drum, strada nu.").why,
+      /în gura altcuiva \(Radu\)/,
+    );
     assert.equal(show.cut("Noi nu știm").why, null);
     assert.equal(show.change("Și pe urmă", "Pe urmă ce fac?").why, null);
     // Claude o știe dinainte.

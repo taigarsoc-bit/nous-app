@@ -1796,14 +1796,15 @@ function editGuard(F, M, vocab, src, said = "") {
       }
       if (F.clock && F.clock.end(e.b) - F.clock.at(e.a) > 60)
         return "ar fi tăiat peste un minut dintr-odată";
-      /* „după zece ani nu le mai folosiți”: un prag spus o singură dată e un fapt, nu umplutură */
-      const goes = (p) => p >= e.a && p <= e.b,
-        rest = numVals(F.sents.filter((_, i) => !goes(i + 1)).join(". ") + ". " + said),
-        lost = numVals(F.sents.filter((_, i) => goes(i + 1)).join(". ")).find(
-          (v) => !rest.includes(v),
-        );
-      if (lost != null) return `ar fi scos din film o cifră spusă o singură dată (${numTxt(lost)})`;
     }
+    /* „după zece ani nu le mai folosiți”, „prima dată o să-ți ia vreo 40 de minute”: spus o singură dată, e un fapt, nu umplutură,
+       chiar dacă harta zice că bucata se poate tăia; asta hotărăște autorul */
+    const goes = (p) => p >= e.a && p <= e.b,
+      rest = numVals(F.sents.filter((_, i) => !goes(i + 1)).join(". ") + ". " + said),
+      lost = numVals(F.sents.filter((_, i) => goes(i + 1)).join(". ")).find(
+        (v) => !rest.includes(v),
+      );
+    if (lost != null) return `ar fi scos din film o cifră spusă o singură dată (${numTxt(lost)})`;
     const s = F.sents[e.a - 1];
     if (e.a > 1 && (F_CAVEAT.test(s) || new RegExp(RE_THUS.source).test(foldC(s, dia))))
       return "ar fi tăiat sursa sau rezerva la ce s-a spus înainte";
@@ -2125,7 +2126,7 @@ function editGuard(F, M, vocab, src, said = "") {
     if (bad) return bad;
     /* Într-un interviu, vorbele invitatului sunt ale lui: o propoziție de-a lui se poate tăia, nu și rescrie. */
     const guest = guestF(F, add ? (e.next ? e.a + 1 : Math.max(1, e.a)) : e.a, add ? 0 : e.b),
-      own = guest ? `punea vorbe noi în gura lui ${guest}` : null;
+      own = guest ? `punea vorbe noi în gura altcuiva (${guest})` : null;
     if (add) return own;
     /* o întrebare („cine ar fi putut…?”) nu înmoaie nimic */
     const firm = foldC(n.replace(/[^.!?…]*\?/g, " "), dia);
@@ -2977,16 +2978,20 @@ ${filmBlock(F, from, Math.min(F.n, from + 39))}
 ${M && M.a?.p ? `UNDE VINE RĂSPUNSUL (tot cu numerele propozițiilor):\n${filmBlock(F, Math.max(1, M.a.p - 3), Math.min(F.n, M.a.p + 3))}\n` : ""}
 CUM LOVESC TITLUL ȘI COPERTA, ÎMPREUNĂ
 - Dintr-o privire, un străin pricepe despre ce e și ce e în neregulă acolo. Dacă trebuie să se gândească, a trecut mai departe: limpede bate misterios.
-- Titlul spune necazul lui, o pățanie sau două lucruri adevărate care nu pot sta împreună („Farul era stins de trei ani. În noaptea aia a luminat.”), cu vorbe de toate zilele. În el cineva face ceva („I-am dat…”, „Am oprit…”, „Zicea că…”): un loc descris sau două cifre de comparat nu opresc pe nimeni. Lasă deschisă o singură întrebare: de ce, cine sau cum s-a ajuns aici. Dacă povestește toată scena, omul nu mai are de ce să apese.
+- Exemplele îți arată forma, nu sunt de copiat. Titlul are vorbe de toate zilele și un lucru anume în el, nu o părere despre film. Lasă deschisă o singură întrebare: de ce, cine sau cum s-a ajuns aici. Dacă povestește toată scena, omul nu mai are de ce să apese.
 - Arată că e pe pielea cuiva: „după un an”, „a treia oară”, „la 4 dimineața”, dacă scrie în film. Un singur amănunt din ăsta; al doilea îl încurcă.
 - Cel mult 70 de caractere; cel mai bine sub 55, cu ce contează la început: pe telefon restul se taie. Fără „tot ce trebuie să știi”, „părerea mea sinceră”, „o poveste incredibilă”, fără „?!” și fără majuscule peste tot.
-- Coperta e dovada: lucrul adevărat din film, unul singur, de aproape, cu urma, cifra sau golul care spune că s-a întâmplat. Se înțelege și la mărimea unui timbru.
+- Coperta e dovada, din aceeași scenă cu titlul ei: lucrul adevărat din film, unul singur, de aproape, cu urma, cifra sau golul care spune că s-a întâmplat. Se înțelege și la mărimea unui timbru.
 - Scrisul de pe copertă, 1–4 cuvinte, e o propoziție mică în care se răstoarnă ceva („Ușa era deschisă”), nu o etichetă și nu un număr singur: vinovatul la care nu se gândea, ce nu se potrivește sau o vorbă din film. Se înțelege fără să fi văzut filmul și nu repetă titlul.
 - Subiectul se desparte de fundal prin lumină și contrast; scrisul are umbră sub el; colțul din dreapta jos rămâne liber (acolo stă durata).
 ${arsenalPrompt(["poza", "text"], ["opreste"])}
 LINIILE ROȘII: YouTube cere titluri exacte („be accurate”), iar un titlu mai mare decât filmul aduce clickuri și pierde oamenii. Promiți doar ce dă filmul. Nu inventezi fapte. Nu pui pe copertă oameni reali într-o scenă care n-a existat; alegi obiectul. Nu scrii în răspuns avertismente despre asta.
 
-Propune 3 titluri și 3 coperte, câte una pentru fiecare titlu. Pornesc din locuri diferite, ca la un test de pe YouTube să se vadă care prinde: 1. cel limpede, de căutat: necazul sau întrebarea lui, cu vorbele pe care le-ar scrie în căutare, și că aici află de ce, ori lucrul pe care îl are și el și la care nu s-a uitat niciodată; pe copertă, chiar lucrul lui, de aproape, așa cum îl știe; 2. două lucruri din film care nu pot sta împreună, în două propoziții scurte sau în una singură; 3. pățania cea mai tare sau cea mai caraghioasă: ce a făcut cineva, apoi lucrul la care nu se aștepta nimeni. Cine a pățit-o și o povestește chiar el în film, autorul sau invitatul, vorbește cu „am” și „mi-a”; altfel, „un domn”, „o femeie”. Citește-le cu voce tare: dacă sună strâmb sau a traducere, le spui mai simplu.
+Propune 3 titluri și 3 coperte, câte una pentru fiecare titlu. Sunt pentru trei oameni diferiți, ca la un test de pe YouTube să se vadă care prinde:
+1. pentru cel care caută chiar asta și n-are chef de mistere: vorbele pe care le-ar scrie în căutare, apoi, pe nume, ce găsește înăuntru sau după ce hotărăște („Leasing sau credit: pe care îl alegi, după cât conduci”, „Cum vopsești singur o ușă, pas cu pas”). Fără sperietură și fără ghicitoare; pe copertă, chiar lucrul lui, gata făcut, sau unealta, așa cum le știe.
+2. pentru cel care crede că știe deja: ce crede toată lumea sau lucrul pentru care vine el (banii, timpul, sănătatea, liniștea), întors de un fapt din film, într-o frază sau în două scurte („Casă ieftină la țară: sună bine, până plouă”, „Vopseaua se cojește după o lună? Aici greșesc cei mai mulți”).
+3. pentru cel care nu caută nimic: pățania cea mai tare sau cea mai caraghioasă, ca o cifră adevărată lângă un lucru de toate zilele („14 umbrele uitate, toate pe același scaun”) sau ce a făcut cineva și lucrul la care nu se aștepta nimeni. Cine a pățit-o și o povestește chiar el în film, autorul sau invitatul, vorbește cu „am” și „mi-a”; altfel, „un domn”, „o femeie”.
+Citește-le cu voce tare: dacă sună strâmb sau a traducere, le spui mai simplu.
 La fiecare titlu, p = numărul propoziției unde filmul dă ce promite titlul (la o întrebare, unde vine răspunsul, nu unde e pusă); null dacă n-o vezi mai sus. „lovitura” = numele din arsenal pe care se sprijină. „de_ce” = ce i se întâmplă omului când îl vede, ca povestit unui prieten, cel mult 20 de cuvinte. Română simplă.
 Răspunde DOAR cu JSON: {"titluri":[{"t":"...","fel":"de căutat","p":12,"lovitura":"...","de_ce":"..."}],"coperti":[{"cu":1,"text":"0-4 cuvinte sau gol","imagine":"ce se vede, un singur lucru mare","cum":"culorile, lumina și cum se desparte subiectul de fundal, cel mult 20 de cuvinte","lovitura":"...","de_ce":"unde se duce ochiul întâi și ce vrea omul să afle"}],"titlul_tau":{"ok":true,"de_ce":"..."},"coperta_ta":${ctx.cover ? '{"ok":true,"scrie":"ce scrie pe ea","telefon":"ce se mai înțelege la 168×94 și dacă subiectul se desparte de fundal","de_ce":"..."}' : "null"},"descriere":"primele două rânduri ale descrierii de pe YouTube, cel mult 200 de caractere: încep cu ce e mai ciudat, nu cu „în acest film”"}`;
 }

@@ -94,8 +94,8 @@ Primește scriptul cu titlurile capitolelor pe rânduri separate (merge și îna
    imagine și numele celor care vorbesc. Pagina respinge o schimbare care aduce cifre, nume, surse sau citate care nu
    erau în script, atinge un citat, scoate un „nu”, o sursă, un „poate” sau un marcaj [de verificat], pune un „poate” care
    nu era ori un loc gol de completat, taie o cifră spusă o singură dată sau o limită pusă de autor („nu toate, dar sunt”),
-   amestecă vorbele a doi oameni sau scoate întrebarea mare. Aceleași lucruri nu au voie nici în deschidere și în final, iar un
-   zvon rămâne zvon. Toate cele respinse se văd în pagină, cu motivul. Un al
+   amestecă vorbele a doi oameni sau scoate întrebarea mare. Într-un interviu, din vorbele invitatului se poate doar tăia: nimic
+   nou nu i se pune în gură. Aceleași lucruri nu au voie nici în deschidere și în final, iar un zvon rămâne zvon. Toate cele respinse se văd în pagină, cu motivul. Un al
    doilea Claude compară fiecare text nou cu cel vechi: dacă deschiderea aleasă schimba un fapt, îi ia locul cea dinaintea
    ultimei mâini, apoi altă variantă curată, iar dacă nu e niciuna, textul autorului.
 7. Propune trei titluri cu coperta lor, se uită la coperta ta la mărimea de pe telefon și pregătește capitolele pentru

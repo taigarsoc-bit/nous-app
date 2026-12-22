@@ -801,6 +801,21 @@ describe("când se oprește pe drum", () => {
     assert.equal(one.A.open.main.t, pier.text);
     assert.match(one.state("open").m, /ai atins limita/);
   });
+  it("„Oprește” la mijloc lasă ce era gata și nu mai cere nimic; reluarea continuă de acolo", async () => {
+    const one = lake();
+    const stop = () => {
+      throw { code: "cancelled", message: "oprit" };
+    };
+    await one.run("stepOpenF", { ...good, finala: stop });
+    assert.deepEqual(
+      one.asked.map((x) => x.step),
+      ["variantele", "omul", "omul", "finala"],
+    );
+    assert.equal(one.state("open").s, "err");
+    assert.equal(one.A.open.main.t, pier.text);
+    assert.deepEqual(await one.run("stepOpenF", good), ["finala", "legătura"]);
+    assert.equal(one.state("open").s, "ok");
+  });
   it("la limita atinsă chiar la legătură, restul rămâne gata, iar reluarea cere doar legătura", async () => {
     const one = lake();
     const limit = () => {

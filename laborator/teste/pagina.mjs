@@ -255,9 +255,11 @@ async function main() {
     ].join("\n\n");
     await analyse(tab, "film", "Anul albinelor", talk);
     const seen = await tab.evaluate(() => document.querySelector("#sec-rewrite").textContent);
-    assert.match(seen, /Propuneri respinse de laborator \(2\)/);
+    assert.match(seen, /Propuneri respinse de laborator \(3\)/);
     assert.match(seen, /schimba un citat/);
     assert.match(seen, /era scrisă pentru „Vecina”, dar acolo vorbește „Ion”/);
+    // Ce spune cel invitat se poate tăia, nu și rescrie.
+    assert.match(seen, /punea vorbe noi în gura altcuiva \(Vecina\)/);
     const asked = await tab.evaluate(() => window.__PROMPTS.find((p) => p.includes("redactor de")));
     assert.match(asked, /NOU \(spune Mihai\): Și i-ai ascultat sfatul\?/);
     assert.match(asked, /VECHI: \[Vecina\] Eu am văzut tot\./);
@@ -266,8 +268,7 @@ async function main() {
       await tab.inputValue("#nScript"),
       talk
         .replace("Mihai: Și cu", "Mihai: Și i-ai ascultat sfatul? Și cu")
-        .replace("Eu am văzut tot. ", "")
-        .replace("Avea 3 [de verificat] saci în spate.", "Avea în spate 3 [de verificat] saci."),
+        .replace("Eu am văzut tot. ", ""),
     );
     await done(tab);
   });
@@ -703,11 +704,11 @@ async function main() {
           : undefined;
     });
     await analyse(tab, "film", "Lacul care a plecat", film);
-    // Două din restul filmului, plus deschiderea și finalul alese.
-    assert.match(await tab.innerText("#sec-rewrite"), /4 schimbări n-au fost verificate/);
+    // Una din restul filmului, plus deschiderea, propoziția legată de ea, scena reluată și finalul.
+    assert.match(await tab.innerText("#sec-rewrite"), /5 schimbări n-au fost verificate/);
     await unfold(tab, "#sec-rewrite");
     const marks = (await tab.innerText("#sec-rewrite")).match(/\bneverificată al doilea/g);
-    assert.equal(marks.length, 4);
+    assert.equal(marks.length, 5);
     assert.match(await tab.innerText("[data-rerun=failed]"), /: verificarea schimbărilor$/);
     await asked(tab);
     await tab.evaluate(() => (window.__ANSWER = null));
