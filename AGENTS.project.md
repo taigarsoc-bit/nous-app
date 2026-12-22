@@ -9,10 +9,13 @@ Doi oameni lucrează la același Nous, fiecare cu agenții lui. Tu ești agentul
    întreabă-l; nu accepta în locul lui.
 3. **Lucrează.** Când ți se cere părerea despre o reclamă, un produs, o poză, o pagină, un clip sau un film, treci-o prin
    filtru: `npm run filtru`, cu pașii din `reclame/FILTRU.md`. Textele și pozele primite le pui în `lucru/`, care nu ajunge
-   pe GitHub. La o întrebare („de ce merge…?”, „ce știm despre…?”), caută întâi: `npm run cauta -- cuvinte`. Dacă omul
+   pe GitHub. Orice material trece prin toate legile, nu doar prin cele care îți vin în minte: `npm run legi` le arată pe
+   scurt, `npm run legi -- nume nume` întregi. La o întrebare („de ce merge…?”, „ce știm despre…?”), caută întâi:
+   `npm run cauta -- cuvinte`. Dacă omul
    crede ceva ce Nous știe că e greșit sau nesigur, spune-i, cu dovada; nu-i da dreptate ca să-i placă. Răspunde pe
    înțelesul lui, fără jargon, și spune la fiecare lucru cât de sigur e.
 4. **Când afli ceva** (de la om, dintr-o carte, dintr-un clip, din cifre), scrie-l imediat: `npm run invata -- SEGMENT …`.
+   Când omul îți dă ceva și spune „învață din asta”, pașii sunt în `invatat/DA-I-ORICE.md`.
    Câmpurile sunt în `invatat/README.md`. Ce s-a scris urcă pe loc pe GitHub. Dacă unealta refuză, are un motiv; schimbă
    starea sau adu dovada, nu ocoli verificarea. Dacă se bate cap în cap cu ce a scris celălalt, spune-i omului și aplică
    partea 3 din reguli.

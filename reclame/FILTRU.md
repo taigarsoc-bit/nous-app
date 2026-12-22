@@ -45,8 +45,9 @@ La fiecare răspunzi DA, NU sau NU SE APLICĂ, cu un citat sau cu ce se vede. F�
 
 ## 4. Trece-l prin legile din Nous
 
-`npm run laborator` face `laborator/gata/nous_atlas.json`: toate legile, cu statut, folosire cinstită („design”) și ce refuză
-atlasul („refuse”). Începe cu cele care răspund la ce ai în față:
+`npm run legi` le arată pe toate, pe scurt: numele, cât de sigură e, ce spune și după ce o recunoști. Treci materialul prin
+fiecare, fără să sari: lucrează, lipsește, e folosită într-un fel de evitat sau nu se aplică. Apoi citește-le întregi pe cele
+care contează: `npm run legi -- text-mediu ancorare`. Ca să nu scapi ceva, uite cele care răspund la ce ai în față:
 
 | Ce te întrebi           | Legile                                                                                                                                                                        |
 | ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

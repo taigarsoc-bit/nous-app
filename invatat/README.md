@@ -7,6 +7,8 @@ are numele ei, deci doi oameni pot scrie în același timp fără să se ciocnea
 - `general/`: ce e valabil peste tot
 - `decizii/`: hotărârile, atunci când două lucruri nu se potrivesc
 
+Cum înveți dintr-o carte, un clip, un articol sau niște cifre: [DA-I-ORICE.md](DA-I-ORICE.md).
+
 De ce contează forma: calculatorul citește câmpurile, găsește contrazicerile și nu lasă pe nimeni să spună mai mult decât
 arată dovada. Regulile întregi sunt în [REGULI-COMUNE.md](../REGULI-COMUNE.md).
 

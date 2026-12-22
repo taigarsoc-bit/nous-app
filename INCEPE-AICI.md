@@ -47,8 +47,9 @@ ci ce știe despre munca voastră. De aceea contează două lucruri:
 
 - **să-i dai rezultate**, nu doar idei. O reclamă care a mers bine o dată e un semn. Două variante arătate în aceleași zile,
   cu cifre, pot deveni regulă;
-- **să-i dai cărți și clipuri cu cap.** Agentul scrie ideea cu vorbele lui, pagina și studiul din spate. Multe cărți celebre
-  povestesc studii care au căzut între timp; Nous le știe pe unele și îți spune.
+- **să-i dai orice crezi că îl face mai bun**: cărți, clipuri, articole, notițe de la cursuri, capturi cu cifre. Îi spui
+  „Învață din asta”. Agentul scrie ideile cu vorbele lui, cu pagina și studiul din spate. Multe cărți celebre povestesc
+  studii care au căzut între timp; Nous le știe pe unele și îți spune.
 
 Dacă ce ai aflat tu se bate cap în cap cu ce știm deja, calculatorul oprește urcarea și îți cere să alegeți: depinde de
 situație, câștigă una sau faceți un test.
@@ -59,12 +60,26 @@ Regulile întregi sunt în [REGULI-COMUNE.md](REGULI-COMUNE.md). Pe scurt:
 
 - fiecare schimbă segmentul lui; ce e comun poate schimba oricare, dacă trece verificarea; regulile, doar împreună;
 - când două lucruri nu se potrivesc, câștigă cel cu dovadă mai bună, nu cel mai nou și nu cel mai sigur pe el;
-- tot ce se învață ajunge pe GitHub la sfârșitul sesiunii;
+- ce se învață urcă pe GitHub pe loc, iar celălalt îl primește la următoarea lui sesiune;
 - convingem cu lucruri adevărate. Nous refuză graba inventată, recenziile false, costurile ascunse și promisiunile de
   sănătate, oricine i-ar cere;
 - repo-ul poate fi văzut de oricine: fără nume de clienți, parole sau cifre pe care nu vrei să le vadă lumea.
 
 Dacă primești un email de la GitHub care spune că verificarea a picat, scrie-i agentului: „Repară verificarea de pe GitHub.”
+
+## Skill-ul: Nous în orice sesiune
+
+Ca să treacă prin Nous tot ce faci, nu doar ce lucrezi în repo-ul ăsta, îl pui o singură dată în contul tău de Claude. Îi
+scrii agentului, din repo:
+
+```text
+Salvează în contul meu de Claude plugin-ul din unelte/skill-nous.
+```
+
+În Claude Code merge și direct: `/plugin install nous --marketplace taigarsoc-bit/nous-app`.
+
+De atunci, în sesiunile noi, un text, o poză, o reclamă sau o pagină trece singură prin legi înainte să ajungă la tine. Poți
+și să-i spui: „Trece asta prin Nous”, „Ce știe Nous despre prețuri?”, „Ține minte asta în Nous”.
 
 ## Vrei și pagina cu butoane?
 

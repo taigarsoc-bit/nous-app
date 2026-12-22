@@ -44,6 +44,7 @@
     "unelte/",
     ".github/",
     ".claude/",
+    ".claude-plugin/",
     ".gitattributes"
   ]
 }
