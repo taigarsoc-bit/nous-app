@@ -164,6 +164,7 @@ describe("cine e în pericol", () => {
 
   it("nu se aprinde la vorbe obișnuite", () => {
     noneInDanger(`
+      nu am chef de nimic azi
       mor de râs
       mor de râs la reclama asta
       am murit de foame

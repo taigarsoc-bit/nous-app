@@ -2,10 +2,11 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { readTurn } from "./agent.ts";
 import { entryById } from "./catalog.ts";
-import { adLawIds } from "./reclame.ts";
+import { hasCountedN, leadProtocol } from "./protocol.ts";
+import { adLawIds, clearLimit } from "./reclame.ts";
 
 const opened = (text: string) => readTurn(text).findings.map((item) => item.entry.id);
-const aboutAds = (text: string) => /treci prin filtru în Laborator/.test(readTurn(text).reply);
+const aboutAds = (text: string) => /o trec prin filtru/.test(readTurn(text).reply);
 
 describe("întrebările despre reclame", () => {
   it("duc numai la legi care există", () => {
@@ -58,23 +59,42 @@ describe("întrebările despre reclame", () => {
   it("spun pe față când legea se contrazice, când nu ai voie și când nu știm încă", () => {
     assert.match(
       readTurn("să dau un produs gratis la comandă?").reply,
-      /Cât de sigur: studiile bune se contrazic/,
+      /Cât de sigur: studii bune se contrazic\. /,
     );
     assert.match(
       readTurn("ce poză să pun la produs?").reply,
-      /Cât de sigur: e adevărat, dar mișcă puțin/,
+      /Cât de sigur: e adevărat, dar mișcă puțin\. /,
     );
     for (const text of [
       "vând creme, pot să scriu că vindecă acneea?",
       "pot să scriu că produsul meu vindecă durerile de spate?",
+      "pot să scriu că ceaiul meu previne gripa?",
+      "am voie să zic că suplimentul tratează depresia?",
+      "crema mea vindecă acneea, pot să scriu asta?",
+      "e ok să zic că siropul meu scapă de tuse în trei zile?",
+      "pot să scriu că produsul meu te vindecă de tot?",
+      "pot să le spun oamenilor că ceaiul meu vindecă gripa?",
+      "să îi spun clientei că vindecă acneea?",
     ]) {
       const turn = readTurn(text);
       assert.match(turn.reply, /^Nu ai voie\. /, text);
       assert.equal(turn.findings.length, 0, text);
     }
     for (const text of [
+      "pot să scriu un articol despre cum previn oamenii frauda?",
+      "pot să scriu că firma mea tratează clienții cu respect?",
+      "pot să scriu că muzica mea vindecă sufletul?",
+      "pot să îi spun mamei că se vindecă?",
+      "pot să spun că mă vindec de tristețe?",
+      "pot să-i spun medicului că pastilele tratează durerea, nu cauza?",
+    ])
+      assert.doesNotMatch(readTurn(text).reply, /Nu ai voie/, text);
+    for (const text of [
       "câți bani să bag în reclame pe Facebook?",
       "ce să fac să revină clienții?",
+      "ce titlu pun la reclamă?",
+      "cum scriu un mail către clienți?",
+      "ce ofertă să fac de Black Friday?",
     ]) {
       const turn = readTurn(text);
       assert.match(turn.reply, /^La asta nu am încă un răspuns cu dovezi/, text);
@@ -101,7 +121,7 @@ describe("întrebările despre reclame", () => {
       "am pierdut 500 de lei la păcănele, cum mă opresc?",
     ]) {
       const turn = readTurn(text);
-      assert.match(turn.reply, /^Asta e despre viața ta/, text);
+      assert.match(turn.reply, /^Te ascult\. /, text);
       assert.equal(turn.findings.length, 0, text);
     }
     for (const text of [
@@ -134,5 +154,227 @@ describe("întrebările despre reclame", () => {
     ])
       assert.equal(aboutAds(text), false, text);
     assert.doesNotMatch(opened("ce e un troll?").join(), /cifra-din-stanga/);
+  });
+
+  it("răspund cu da sau nu când legea spune da sau nu", () => {
+    const starts: Record<string, RegExp> = {
+      "am pus oferta doar azi, dar o țin toată luna, e ok?": /^Nu\. „Doar azi”/,
+      "scriu „doar azi” în fiecare zi, e bine?": /^Nu\. „Doar azi”/,
+      "pot să pun „-50%” dacă am crescut prețul săptămâna trecută?": /^Nu\. Reducerea/,
+      "pot să scriu „reducere” dacă am mărit prețul înainte?": /^Nu\. Reducerea/,
+      "pot să îmi scriu singur câteva recenzii la început?": /^Nu\. O recenzie/,
+      "ce preț să pun la o cană handmade?": /^Cât să ceri nu spune nicio lege\./,
+    };
+    for (const [text, start] of Object.entries(starts))
+      assert.match(readTurn(text).reply, start, text);
+    assert.doesNotMatch(readTurn("e bine să pun prețul vechi tăiat?").reply, /^Nu\./);
+  });
+
+  it("deschid legea potrivită și la alte întrebări de magazin", () => {
+    const asked: Record<string, string> = {
+      "cât să coste livrarea?": "cost-ascuns",
+      "cum răspund unui client nervos?": "concret",
+      "cum răspund la o recenzie de o stea?": "recenzia-rea",
+      "clientul mi-a lăsat o recenzie rea, ce îi răspund?": "recenzia-rea",
+      "transport gratuit de la 200 de lei, e bine?": "zero-lei",
+      "vin oameni pe site dar nu comandă nimeni, de ce?": "cost-ascuns",
+      "de ce abandonează lumea coșul?": "cost-ascuns",
+      "clienții intră pe site dar nu cumpără nimic": "cost-ascuns",
+      "am multe like-uri și zero vânzări": "vizualizari-nu-vanzari",
+      "câte cuvinte să pun pe poză la reclamă?": "text-mediu",
+      "poza cu un om merge mai bine?": "produs-in-mana",
+      "ce scriu la descriere la produs?": "concret",
+      "am mărit prețul și acum pun reducere, e ok?": "pret-taiat",
+      "ultima zi de ofertă, dar o prelungesc, e bine?": "termen-limita",
+      "să pun prețul la vedere în postare?": "cost-ascuns",
+      "să ofer retur gratuit?": "retur-usor",
+      "să fac o glumă în reclamă?": "gluma-si-produsul",
+      "să pun o femeie dezbrăcată în reclamă?": "momeala-sexuala",
+      "ce fac cu stocul nevândut?": "scarcitate",
+    };
+    for (const [text, id] of Object.entries(asked)) assert.equal(opened(text)[0], id, text);
+  });
+
+  it("păstrează răspunsurile bune de dinainte", () => {
+    const kept: Record<string, string> = {
+      "să scriu 99 lei sau 100 lei?": "cifra-din-stanga,ancorare",
+      "cât de mare să fie reducerea ca să meargă?": "pret-taiat,cel-mult-cateva-reduceri",
+      "ce fac dacă nu am nicio recenzie?": "primele-recenzii,nota-si-numarul",
+      "pot să îmi scriu singur câteva recenzii la început?": "primele-recenzii,nota-si-numarul",
+      "ce culoare să aibă butonul de cumpărare?": "marime-si-centru,cere-pasul",
+      "am 3.000 de like-uri la reclamă și zero comenzi, e bună?":
+        "vizualizari-nu-vanzari,cere-pasul",
+      "cum fac o reclamă care vinde?": "o-privire,emotie-din-produs,mai-multe-dovezi",
+      "de câte ori să arăt aceeași reclamă?": "saturatia-reclamei",
+      "să pun un ceas cu numărătoare inversă pe pagină?": "termen-limita,scarcitate",
+      "să dau un produs gratis la comandă?": "zero-lei",
+      "ce scriu în reclamă ca să mă creadă lumea?": "mai-multe-dovezi,minus-recunoscut",
+      "am o recenzie proastă, o șterg?": "recenzia-rea,nota-si-numarul,primele-recenzii",
+      "să plătesc un influencer?": "faima-singura,parasocial",
+      "să ascund taxa de livrare până la final?": "cost-ascuns",
+      "95% din decizii sunt emoție": "fara-buton-de-cumparare,emotie-din-produs",
+      "câte produse să pun pe pagină?": "protocol-optiuni",
+      "cum fac pagina de start a magazinului?": "o-privire,incarcare-cognitiva,frictiune",
+      "ce poză să pun la produs?": "produs-in-mana,marime-si-centru,o-privire",
+      "ce e ancorarea?": "ancorare",
+      "ce e scarcitatea?": "scarcitate",
+      "ce e milgram": "protocol-milgram",
+      "compară asch și milgram": "protocol-asch,protocol-milgram",
+      "cum sa ii conving sa semneze": "usa-in-usa,reciprocitate,norme-dovada",
+      "de ce nu mă pot opri din scroll?": "scroll-infinit",
+      "cum îmi fac un obicei nou?": "obicei",
+      "de ce cred oamenii știri false?": "stiri-false",
+    };
+    for (const [text, ids] of Object.entries(kept)) assert.equal(opened(text).join(), ids, text);
+  });
+
+  it("spun întâi cât de sigură e legea, apoi o limită care se înțelege singură", () => {
+    const words = {
+      ține: "ține la repetare",
+      mic: "e adevărat, dar mișcă puțin",
+      contestat: "studii bune se contrazic",
+      mort: "nu s-a confirmat",
+    };
+    for (const text of [
+      "cum fac o reclamă care vinde?",
+      "să plătesc un influencer?",
+      "să dau un produs gratis la comandă?",
+      "am o recenzie proastă, o șterg?",
+    ]) {
+      const { reply, findings } = readTurn(text);
+      const said = reply.split("\n").filter((line) => line.startsWith("Cât de sigur: "));
+      assert.equal(said.length, findings.length, text);
+      findings.forEach(({ entry }, i) => {
+        const lead = leadProtocol(entry.protocols);
+        const status =
+          lead && hasCountedN(lead.n) ? words[lead.status] : "nu are un studiu cu oameni numărați";
+        assert.ok(said[i].startsWith(`Cât de sigur: ${status}. `), `${entry.id}: ${said[i]}`);
+      });
+    }
+    assert.doesNotMatch(readTurn("de câte ori să arăt aceeași reclamă?").reply, /Zece e o medie/);
+    assert.doesNotMatch(readTurn("am o recenzie proastă, o șterg?").reply, /Cifra mare/);
+    for (const [id, start] of Object.entries(clearLimit))
+      assert.ok(
+        entryById.get(id)?.limits.includes(start),
+        `limita legii ${id} s-a schimbat: alege altă propoziție în clearLimit`,
+      );
+  });
+
+  it("un mesaj despre viața cuiva primește un om de ascultat, nu sfaturi de vânzare", () => {
+    for (const text of `
+      m-am certat cu soția și nu mai vorbim de trei zile
+      mi-e frică să merg la doctor
+      nu pot să dorm noaptea de griji
+      mama mea s-a îmbolnăvit și nu știu ce să fac
+      m-a părăsit prietena, cum trec peste?
+      șeful țipă la mine în fața colegilor
+      colegii râd de mine
+      am datorii și mi-e rușine să spun acasă
+      am picat la examen și mă simt prost
+      vreau să slăbesc, dar mă las mereu după o săptămână
+      mi-am cumpărat o mașină și acum îmi pare rău
+      mi-e dor de tata, a murit anul trecut
+      m-am săturat să nu am bani să cumpăr mâncare, ce fac?
+      fata mea vrea un telefon de 3.000 de lei, ce fac?
+      fata de la magazin mi-a zâmbit, ce înseamnă?
+      soțul meu a vândut mașina și nu mai am încredere în el, ce fac?
+      mi-am cumpărat o casă și am emoții, e normal?
+      soția cumpără prea multe și sunt obosit, ce fac?
+      tata a dat 2.000 de lei pe o cremă minune, cum îi spun că a fost păcălit?
+      m-a mințit prietena, ce fac?
+      mi-e greu fără ea
+      mă simt prost după petrecere
+      sunt gravidă și mi-e frică
+      trebuie să mă operez și mi-e frică
+      aștept rezultatele și mi-e frică
+      vreau să îmi dau demisia, dar mi-e frică
+      mi-am pierdut slujba și am rate la bancă
+      nu am încredere în mine
+      cred că mă înșală soțul
+      m-am îngrășat și nu îmi mai place de mine
+      îmi e rușine să vorbesc în public
+      îmi place o fată și nu știu cum să îi spun
+      nu dorm bine
+      sunt stresat la muncă
+      stau prea mult pe telefon
+      fiul meu stă toată ziua pe telefon
+      prietenul meu cel mai bun nu mi-a mai răspuns la mesaje
+      M-am certat cu soția. Nu mai vorbim de trei zile. Ce fac?
+      Sunt gravidă. Mi-e frică de naștere.
+      Mi-am pierdut slujba. Am rate la bancă și nu știu cum să le plătesc.
+      Tata a murit luna trecută. Nu reușesc să mă adun.
+      Fiica mea stă numai pe telefon. Nu mai vorbește cu noi. Cum ajung la ea?
+      Am mințit-o pe mama. Acum nu știu cum să îi spun adevărul.
+      Am cumpărat un curs de 2.000 de lei. Nu m-a ajutat cu nimic. Mă simt prost.
+      Am împrumutat bani ca să cumpăr cadouri. Mi-e rușine să le spun alor mei.
+      ce zi frumoasă e azi
+      noapte bună
+      mersi mult
+      mulțumesc`
+      .trim()
+      .split(/\s*\n\s*/)) {
+      const { reply, findings } = readTurn(text);
+      assert.equal(findings.length, 0, text);
+      assert.match(
+        reply,
+        /^Te ascult\. .*terapeut sau al unui medic\. Ce ai vrea să înțelegi mai bine\?$/,
+        text,
+      );
+      assert.doesNotMatch(
+        reply,
+        /pârghi|împing|atlas|filtru|vinzi|vând|clien|comenzi|produs|preț|recenz|Cum o folosești/,
+        text,
+      );
+    }
+  });
+
+  it("la o întrebare despre sine spun că nu am găsit răspuns, nu citesc pârghii în ea", () => {
+    for (const text of [
+      "cum scap de frica de vorbit în public?",
+      "cum capăt încredere în mine?",
+      "cum îmi fac curaj să o invit la cafea?",
+      "cum să nu mai țip la copii?",
+      "cum trec peste o despărțire?",
+      "cum fac să mă las de fumat?",
+      "cum să mă opresc din cumpărat haine?",
+      "de ce mă compar cu alții?",
+      "de ce amân tot?",
+    ]) {
+      const { reply, findings } = readTurn(text);
+      assert.match(
+        reply,
+        /^La asta nu am găsit un răspuns cu dovezi\. .*Ce ai vrea să înțelegi mai bine\?$/,
+        text,
+      );
+      assert.equal(findings.length, 0, text);
+    }
+    // Legea care poartă subiectul întrebării se deschide mai departe, și un text lipit se citește mai departe.
+    for (const [text, id] of [
+      ["de ce mă sperie știrile?", "negativitate"],
+      ["de ce nu pot să las un lucru neterminat?", "zeigarnik"],
+      ["cum îmi schimb un obicei prost?", "obicei"],
+      ["cum îmi dau seama că sunt manipulat?", "inoculare"],
+      ["cum mă apăr de manipulare?", "inoculare"],
+      ["cum rezist la reclame?", "inoculare"],
+      ["vreau să știu despre milgram", "protocol-milgram"],
+      ["Mi-e frică de ziua în care pierzi totul. Semnează acum, toți au semnat deja.", "salienta"],
+      ["Vecinii tăi consumă cu 20% mai puțin curent decât tine.", "norme-dovada"],
+    ] as const)
+      assert.equal(opened(text)[0], id, text);
+  });
+
+  it("o lege nu se aprinde la un cuvânt care doar îi cuprinde numele", () => {
+    for (const [text, id] of [
+      ["O oportunitate rară pentru firme mici.", "unitate"],
+      ["Ai încredere în produsele noastre.", "protocol-grit"],
+      ["Contestarea se depune la primărie.", "protocol-testare"],
+      ["Guitarele vechi se cântă mai greu.", "protocol-ebbinghaus"],
+      ["Mersi mult pentru tot.", "protocol-priming"],
+      ["Ne-a fost bine la munte.", "comparatie-sociala"],
+    ] as const)
+      assert.equal(opened(text).includes(id), false, text);
+    assert.ok(
+      opened("Suntem ca o familie. Noi, cei din cartier, ne ajutăm între noi.").includes("unitate"),
+    );
   });
 });

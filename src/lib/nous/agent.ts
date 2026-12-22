@@ -1,7 +1,7 @@
 import { entries, entryById } from "@/lib/nous/catalog";
 import { helpNow, inDanger } from "@/lib/nous/pericol";
 import { animalOnly, hasCountedN, leadProtocol, sampleNote } from "@/lib/nous/protocol";
-import { aboutLife, aboutSelling, adLaws, confiding, healthPromise } from "@/lib/nous/reclame";
+import { aboutLife, aboutSelling, adLaws, buyerAsks, clearLimit, confiding, firstWords, healthPromise, plainQuestion } from "@/lib/nous/reclame";
 import type { Entry } from "@/lib/nous/types";
 
 export type Finding = {
@@ -496,7 +496,7 @@ const laws: Array<{ keys: string[]; id: string }> = [
   { keys: ["mbti", "myers", "briggs"], id: "protocol-mbti" },
   { keys: ["canetti", "masa si puterea", "crowds and power"], id: "protocol-canetti" },
   { keys: ["flow", "csikszentmihalyi", "lefevre"], id: "protocol-flow" },
-  { keys: ["grit", "duckworth", "crede"], id: "protocol-grit" },
+  { keys: ["grit", "duckworth"], id: "protocol-grit" },
   { keys: ["harlow", "mama de panza", "surogat"], id: "protocol-harlow" },
   { keys: ["albert", "micul albert", "little albert", "watson", "rayner"], id: "protocol-albert" },
   { keys: ["maslow", "piramida", "ierarhia nevoilor", "tay", "diener", "hagerty"], id: "protocol-maslow" },
@@ -509,11 +509,18 @@ const laws: Array<{ keys: string[]; id: string }> = [
   { keys: ["adancime explicativa", "rozenblit", "iluzia adancimii"], id: "adancime-explicativa" },
 ];
 
+/* Cheia stă la început de cuvânt: „unitate” nu e în „oportunitate”, nici „testare” în „contestare”. */
+function keyIn(folded: string, key: string) {
+  let at = folded.indexOf(key);
+  while (at > 0 && /[a-z0-9]/.test(folded[at - 1]!)) at = folded.indexOf(key, at + 1);
+  return at >= 0;
+}
+
 function namedFindings(body: string): Finding[] {
   const folded = fold(body);
   const hits: Finding[] = [];
   for (const law of laws) {
-    if (!law.keys.some((key) => folded.includes(key))) continue;
+    if (!law.keys.some((key) => keyIn(folded, key))) continue;
     const entry = entryById.get(law.id);
     if (!entry) continue;
     hits.push({ entry, quote: quoteFor(body, law.keys), agent: entry.title });
@@ -1163,7 +1170,7 @@ export function replyTo(
   }
   if (/^(limita|protocolul|protocol |studiul|dovada|dovad)\b/.test(folded) || /\blimita\b/.test(folded) || /e sigur/.test(folded)) {
     const hit = findingFor(asked, findings);
-    if (!hit) return "Nu văd o împingere clară. Spune-mi fraza.";
+    if (!hit) return material ? "Nu văd o împingere clară. Spune-mi fraza." : humanReply(asked);
     return [
       hit.entry.title,
       `Limită: ${hit.entry.limits}`,
@@ -1172,7 +1179,7 @@ export function replyTo(
   }
   if (/(explica|ce inseamna|de ce|ce e |ce face|pe inteles|mecanism)/.test(folded)) {
     const hit = findingFor(asked, findings);
-    if (!hit) return "Nu văd o împingere clară. Spune-mi fraza.";
+    if (!hit) return material ? "Nu văd o împingere clară. Spune-mi fraza." : humanReply(asked);
     return explain(hit);
   }
   if (/(aparare|cum ma apar|cum mă apăr|ce scot)/.test(folded)) {
@@ -1189,7 +1196,7 @@ export function replyTo(
   if (findings.length > 0) {
     return `${talk(findings, "")}\n\nTe ascult. Spune „de la 1 la 10”, „de ce”, „scoate pârghiile” sau „textul final”.`;
   }
-  return "La asta nu am un răspuns cu dovezi. Eu știu cum hotărăsc oamenii și ce face un text, o reclamă sau o pagină: lipește textul aici sau întreabă altfel. Dacă e ceva din viața ta, nu țin locul unui om apropiat sau al unui medic.";
+  return humanReply(asked);
 }
 
 function finalDraft(text: string, findings: Finding[]) {
@@ -1207,7 +1214,7 @@ function finalDraft(text: string, findings: Finding[]) {
 
 function tagHits(entry: Entry, tokens: string[]) {
   const tags = entry.tags.flatMap((tag) => tokensOf(tag));
-  return tokens.filter((token) => tags.some((tag) => wordNear(tag, token) > 0));
+  return tokens.filter((token) => !everyday.has(token) && tags.some((tag) => wordNear(tag, token) > 0));
 }
 
 function atlasExtras(body: string, taken: Set<string>): Finding[] {
@@ -1431,6 +1438,12 @@ const conceptEntry: Record<string, string> = {
 const commonShort = new Set(["dar", "din", "gol", "gri", "lot", "ora", "ore", "joc", "noi", "ton", "mit", "rol", "usa", "zoo", "pix", "fan"]);
 const weakIds = new Set(["creier", "protocol", "efect", "studiu", "liking"]);
 const topicStop = new Set(["the", "and", "for", "with", "from"]);
+/* Cuvinte de zi cu zi care nimeresc o lege din întâmplare: „cred” e și cercetătorul Credé, „cafea” e și cafeaua vărsată din pratfall. */
+const everyday = new Set([
+  "acelasi", "aceeasi", "bine", "cafea", "casa", "comportament", "consum", "cred", "crede", "critica", "dimineata",
+  "face", "front", "inca", "loturi", "masura", "mult", "multe", "niciun", "pasii", "practica", "primul",
+  "prins", "raspuns", "toti", "trebuie", "usor", "vindeca",
+]);
 
 function topicTokens(topic: string) {
   return topic
@@ -1447,7 +1460,7 @@ const nameStop = new Set([
   "academy", "medicine", "lancet", "psychiatry", "general", "applied", "memory", "language",
   "learning", "cognition", "abnormal", "psychonomic", "european", "british", "clinical",
   "neurophysiology", "comprehensive", "communications", "humanities", "today", "science",
-  "troll", // și cercetător, și cuvânt obișnuit: „ce e un troll”
+  "troll", "cred", "crede", // și cercetători, și cuvinte obișnuite: „ce e un troll”, „cred că…” (Credé)
 ]);
 
 function personNames(entry: Entry) {
@@ -1601,11 +1614,20 @@ function questionName(text: string) {
     ...new Set(
       fold(text)
         .split(/[^a-z0-9]+/)
-        .filter((token) => token.length >= 4 && !stop.has(token) && !topicStop.has(token)),
+        .filter((token) => token.length >= 4 && !stop.has(token) && !topicStop.has(token) && !everyday.has(token)),
     ),
   ];
   const hits = tokens.filter((token) => Boolean(resolveTopic(token)) || topicSiblings(token).length > 1);
   return hits.length === 1 ? hits[0] : "";
+}
+
+/* „De ce…?” cere o explicație, deci se caută legea. „Cum…?” deschide doar legea care îi poartă subiectul („obicei”), iar o
+   mărturisire, doar una numită întreagă. */
+function lawAsked(text: string) {
+  const folded = fold(text);
+  if (/^(?:si |dar )?de ce\b/.test(folded)) return true;
+  if (plainQuestion(folded)) return Boolean(questionName(text) || entryNamed(text));
+  return entries.some((entry) => folded.includes(fold(entry.title)));
 }
 
 function titlePrefix(topic: string): Entry | undefined {
@@ -1624,7 +1646,9 @@ function entryNamed(text: string): Entry | undefined {
     let score = 0;
     if (title.length >= 8 && folded.includes(title)) score = 100 + title.length;
     else {
-      const words = title.split(/[^a-z0-9]+/).filter((word) => word.length >= 7 && word !== "efectul" && word !== "protocol");
+      const words = title
+        .split(/[^a-z0-9]+/)
+        .filter((word) => word.length >= 7 && word !== "efectul" && word !== "protocol" && !everyday.has(word));
       const hit = words.filter((word) => folded.includes(word)).length;
       if (hit > 0 && (hit === words.length || words.length === 1)) score = hit * 10 + title.length;
     }
@@ -1780,35 +1804,45 @@ function adFindings(text: string): Finding[] {
     .map((entry) => ({ entry, quote: entry.title, agent: entry.title, lens: lensFor(entry) }));
 }
 
-const cat = {
-  ține: "ține când se repetă studiul",
-  mic: "e adevărat, dar mișcă puțin",
-  contestat: "studiile bune se contrazic, deci nu te baza pe asta",
-  mort: "nu s-a ținut când s-a repetat",
-} as const;
-const aboutYou =
-  "Asta e despre viața ta, nu despre un text, și nu vreau să caut manipulare în ce simți. Eu știu cum hotărăsc oamenii și cum e făcut un text ca să convingă. Pentru restul, vorbește cu cineva apropiat sau cu un specialist; dacă vrei să știi ce spune un studiu, întreabă-mă de el pe nume.";
+/* Ce spune Nous cui nu are un text de citit, ci o viață: ce poate, ce nu poate și o întrebare simplă. */
+const whatICanDo =
+  "Pot să-ți explic, cu studii, de ce fac oamenii ce fac, și pot să judec un text, o reclamă sau o ofertă. Nu țin locul unui om apropiat, al unui terapeut sau al unui medic. Ce ai vrea să înțelegi mai bine?";
+const humanReply = (text: string) =>
+  `${plainQuestion(fold(text)) ? "La asta nu am găsit un răspuns cu dovezi." : "Te ascult."} ${whatICanDo}`;
 const filterNote =
-  "Nicio lege nu spune cât o să vinzi. Reclama, poza sau pagina întreagă o treci prin filtru în Laborator: meniul „Lab”, „Laboratorul clipurilor”, apoi „Reclamă, produs sau pagină”.";
+  "Nicio lege nu spune cât o să vinzi. Pune textul sau poza în căsuță și o trec prin filtru.";
+const sureWords = {
+  ține: "ține la repetare",
+  mic: "e adevărat, dar mișcă puțin",
+  contestat: "studii bune se contrazic",
+  mort: "nu s-a confirmat",
+} as const;
+/* Întâi statutul legii, pe înțelesul oricui, apoi o limită care se înțelege și fără restul fișei. */
 function howSure(entry: Entry) {
   const lead = leadProtocol(entry.protocols);
-  return lead && hasCountedN(lead.n) ? cat[lead.status] : "nu l-a numărat nimeni într-un studiu";
+  const status = lead && hasCountedN(lead.n) ? sureWords[lead.status] : "nu are un studiu cu oameni numărați";
+  const start = clearLimit[entry.id];
+  const limit = (start && proseSentences(entry.limits).find((line) => line.startsWith(start))) || firstLine(entry.limits);
+  return `Cât de sigur: ${status}. ${limit}`;
 }
 
 /* La o întrebare despre reclame, omul are nevoie de ce să facă, nu de apărare. */
-function adReply(findings: Finding[]) {
+function adReply(findings: Finding[], text: string) {
   return [
+    firstWords(fold(text)),
     ...findings.map(({ entry }) =>
       [
         entry.title,
         brief(entry.summary),
         `Cum o folosești: ${brief(entry.design)}`,
         `Nu face: ${firstLine(entry.refuse)}`,
-        `Cât de sigur: ${howSure(entry)}. Limita: ${firstLine(entry.limits)}`,
+        howSure(entry),
       ].join("\n"),
     ),
     filterNote,
-  ].join("\n\n");
+  ]
+    .filter(Boolean)
+    .join("\n\n");
 }
 
 export const needsPerson = (raw: string) => inDanger(fold(raw));
@@ -1837,10 +1871,19 @@ function readText(raw: string, previous = ""): { reply: string; speech: string; 
       findings: [],
     };
   const ads = adFindings(text);
-  if (ads.length) return { reply: adReply(ads), speech: "", task: text, findings: ads };
-  const askedTopic = askTopic(text);
-  if (confiding(fold(text)) && !topicOpen(askedTopic) && !convinceAsk(text) && !entryNamed(text))
-    return { reply: aboutYou, speech: "", task: text, findings: [] };
+  if (ads.length) return { reply: adReply(ads, text), speech: "", task: text, findings: ads };
+  // „Cum rezist la reclame?” e aceeași întrebare ca „cum mă apăr de manipulare?”.
+  const askedTopic = /^cum\b/.test(fold(text)) && buyerAsks(fold(text)) ? "inoculare" : askTopic(text);
+  if (
+    confiding(fold(text)) &&
+    !topicOpen(askedTopic) &&
+    !manipulation.test(fold(text)) &&
+    !convinceAsk(text) &&
+    !isHoldAsk(text) &&
+    !splitJob(text).draft &&
+    !lawAsked(text)
+  )
+    return { reply: humanReply(text), speech: "", task: text, findings: [] };
   const topic = topicOpen(askedTopic)
     ? askedTopic
     : isQuestion(text) &&
@@ -1867,6 +1910,7 @@ function readText(raw: string, previous = ""): { reply: string; speech: string; 
   // O întrebare de vânzător la care nu avem răspuns: se spune, nu se deschide o lege după un cuvânt din titlu.
   if (
     aboutSelling(fold(text)) &&
+    !buyerAsks(fold(text)) &&
     (/[?]$/.test(text) || /^(?:cum|ce|cat[ei]?|cati|care|unde|cand|pot|merita|e bine)\b/.test(fold(text))) &&
     sentencesOf(text).length <= 2 &&
     !topicOpen(askedTopic) &&
@@ -1959,7 +2003,9 @@ function readText(raw: string, previous = ""): { reply: string; speech: string; 
   }
   if (topic && findings.length === 0) {
     return {
-      reply: `Nu e în atlas: ${topic}. Scrie numele studiului sau un cuvânt din titlul fișei.`,
+      reply: plainQuestion(fold(text))
+        ? humanReply(text)
+        : `Nu e în atlas: ${topic}. Scrie numele studiului sau un cuvânt din titlul fișei.`,
       speech: "",
       task: text,
       findings: [],
@@ -1967,7 +2013,9 @@ function readText(raw: string, previous = ""): { reply: string; speech: string; 
   }
   if (task) return { reply: replyTo("", speech, task, findings), speech, task, findings };
   if (reading.kind === "answer") return { reply: talk(findings, ""), speech, task, findings };
-  if (reading.kind === "outside") return { reply: reading.text, speech, task, findings };
+  // Câteva cuvinte în care nimic nu împinge nu sunt un text de judecat: e cineva care vorbește.
+  if (reading.kind === "outside")
+    return { reply: text.length < 80 && !/\d/.test(text) ? humanReply(text) : reading.text, speech, task, findings };
   return { reply: "Te ascult. Scrie întrebarea sau textul în aceeași căsuță.", speech, task, findings };
 }
 

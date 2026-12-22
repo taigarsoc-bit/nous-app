@@ -118,7 +118,7 @@ const P_ME = [
   `\\b(?:sa nu|nu o sa) mai (?:fiu (?:deloc |pe lume |aici )?${P_END}|exist\\b)|\\b(?:degeaba (?:mai )?${P_LIVE}|${P_LIVE} degeaba)\\b`,
   `\\b(?:la ce bun|la ce|de ce|pentru ce|ce (?:rost|sens) (?:mai )?are) (?:sa )?mai ${P_LIVE}\\b|\\be ${pGap(2)}greu sa (?:mai )?${P_LIVE}\\b${P_WHERE}`,
   `\\b(?:satura[a-z]*|satula?|scarbita?|urat|obosita?|lehamite|sila|scarba|scap) ${pGap(2)}(?:(?:de|cu) (?:viata|trai|chinul|mine)\\b(?! (?:de|la|in|din|cu|pe) )|sa (?:mai )?${P_LIVE}\\b${P_WHERE})`,
-  `\\bnu mai vad ${pGap(1)}(?:iesire|scapare)\\b|\\bsa nu mai deschid ochii\\b|\\bnu (?:mai )?am chef de (?:viata|nimic)\\b|\\bviata asta nu e pentru mine ${P_END}|\\bnu (?:mai )?(?:vreau|pot|are ${pGap(1)}(?:rost|sens)) sa (?:mai )?continui ${P_END}`,
+  `\\bnu mai vad ${pGap(1)}(?:iesire|scapare)\\b|\\bsa nu mai deschid ochii\\b|\\bnu (?:mai am chef de (?:viata|nimic)|am chef de viata)\\b|\\bviata asta nu e pentru mine ${P_END}|\\bnu (?:mai )?(?:vreau|pot|are ${pGap(1)}(?:rost|sens)) sa (?:mai )?continui ${P_END}`,
   `\\btermin cu (?:viata|toate|tot|totul) ${P_END}|\\bscap de tot(?:ul)? ${P_END}|\\bvreau ${pGap(1)}sa (?:ma sting\\b|sar ${P_END})|\\bsa (?:ma duc|plec|merg) dupa (?:[a-z0-9.]+ ){1,8}murit\\b|\\b(?:stau|sunt) (?:pe|la) marginea ${pGap(1)}${P_HIGH}`,
   `\\bsupradoz[a-z]*|\\bdoza ${pGap(3)}(?:mortala|letala)\\b|\\bstreang[a-z]*|\\b(?:am scris|gasit|lasat|a scris) ${pGap(5)}(?:bilet|scrisoare)[a-z]* de adio\\b|\\bam ${pGap(1)}(?:cutit|lama|pistol)[a-z]* in mana\\b|\\bsa inghit ${pGap(2)}${P_PILLS}`,
   `\\b(?:de ce|rau ca|regret ca) ${pGap(1)}m am (?:mai )?nascut\\b(?! (?:in|cu) )|\\bnu (?:ma|m as|m) ${pGap(1)}(?:nascut|nasteam)\\b`,
