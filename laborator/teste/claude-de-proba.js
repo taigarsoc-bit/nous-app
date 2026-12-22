@@ -87,12 +87,36 @@
     return o;
   };
   const numbered = (p) => [...p.matchAll(/^(\d+)\. (.*)$/gm)].map((m) => [+m[1], m[2]]);
-  /* reclame, produse, poze și pagini: orice întrebare despre ele aduce materialul între <material> și </material> */
+  /* Reclame, produse, poze, pagini și orice altceva: orice întrebare despre ele aduce materialul între <material> și
+     </material>. Setul pentru Google are dinadins și rânduri prea lungi, inventate, repetate sau strigate. */
+  const G_SET = {
+    titluri: [
+      "Rucsac de oraș, 20 de litri",
+      "Rucsac cu loc de laptop",
+      "Laptopul stă separat de haine",
+      "Rucsac de oraș de 20 de litri",
+      "119 lei, livrarea costă 19 lei, plata la curier",
+      "Rucsac de oraș cu un buzunar separat pentru laptopul tău",
+      "Peste 5.000 de clienți",
+      "Alege culoarea pe site",
+      "CUMPĂRĂ ACUM!!!",
+      "Pentru drumul la birou",
+      "și livrare rapidă",
+      "Fermoar <b>dublu</b>",
+      "Comandă rucsacul de pe site",
+    ],
+    descrieri: [
+      "Rucsac de oraș de 20 de litri, cu un loc separat pentru laptop. Comandă de pe site.",
+      "Costă 119 lei, iar livrarea costă 19 lei. Vezi pe site mărimile în centimetri, pozele cu rucsacul purtat și culorile.",
+      "Garantat 10 ani sau banii înapoi, oricând.",
+      "Laptopul stă separat de haine și scoți ce ai nevoie fără să golești rucsacul.",
+    ],
+  };
   const down = (mode) => MODE === mode && !window.__resume;
   const adAnswer = (p, o) => {
     const S = numbered(p.slice(p.lastIndexOf("<material>"), p.lastIndexOf("</material>"))),
       quote = S.length ? S.at(-1)[1].split(" ").slice(0, 8).join(" ") : "";
-    if (p.startsWith("Verifici materialele")) {
+    if (/^Verifici (?:materialele|un material făcut)/.test(p)) {
       if (down("lookfail")) throw { code: "upstream_error", message: "x" };
       const ids = [...p.matchAll(/^(r\d+)\. /gm)].map((m) => m[1]);
       const verdict = (id, i) =>
@@ -139,7 +163,11 @@
             }
           : {}),
         ...(p.includes('"citit":"…"')
-          ? { citit: "Rucsac de oraș, 20 de litri.\nCostă 119 lei, livrarea 19 lei." }
+          ? {
+              citit: p.startsWith("Verifici un material făcut")
+                ? "Sâmbătă, la 10, curățăm curtea blocului.\nScrie „vin” până vineri seara."
+                : "Rucsac de oraș, 20 de litri.\nCostă 119 lei, livrarea 19 lei.",
+            }
           : {}),
         reguli: Object.fromEntries(ids.map((id, i) => [id, verdict(id, i)])),
       };
@@ -148,7 +176,7 @@
       if (MODE === "prose") throw { code: "invalid_json", text: `Sigur, iată:\n${text}\nSpor!` };
       return r;
     }
-    if (p.startsWith("Citești materialul")) {
+    if (/^Citești (?:materialul|un material înainte)/.test(p)) {
       if (down("claimsfail")) throw { code: "invalid_json", message: "x", text: "nu e json" };
       return {
         afirmatii: [
@@ -191,7 +219,7 @@
         ],
       };
     }
-    if (p.startsWith("Ajuți un magazin mic să-și repare")) {
+    if (/^Ajuți un (?:magazin mic|om) să-și repare/.test(p)) {
       if (down("advfail")) throw { code: "invalid_json", message: "x", text: "nimic" };
       const law = [...p.matchAll(/^- \[(r\d+)\]/gm)].map((m) => m[1]);
       return {
@@ -250,6 +278,66 @@
             ce: "rucsacul în spatele cuiva",
             cum: "De la doi metri, la nivelul umărului.",
             de_ce: "Arată cât e de mare.",
+          },
+        ],
+      };
+    }
+    if (p.startsWith("Scrii reclama din căutarea Google")) {
+      if (down("adrewfail")) throw { code: "upstream_error", message: "x" };
+      const law = (p.match(/\[(lege:[a-z0-9-]+)\]/) || [])[1] || null;
+      return {
+        titluri: G_SET.titluri.map((t, i) => ({
+          t,
+          ideea: i % 3 ? "un fapt despre rucsac" : "ce e și cât e de mare",
+          lege: i === 1 ? law : i === 2 ? "lege:nu-exista" : null,
+        })),
+        descrieri: G_SET.descrieri.map((t) => ({ t, ideea: "ce e și ce face omul", lege: null })),
+        fixeaza: [
+          { rand: "t1", loc: "titlul 1", de_ce: "Fără el nu se înțelege ce vinzi." },
+          { rand: "t6", loc: "titlul 2", de_ce: "Rândul ăsta a fost aruncat." },
+          { rand: "d1", loc: "titlul 1", de_ce: "O descriere nu stă în locul unui titlu." },
+        ],
+        testeaza: { ce: "Titlul cu prețul, față de titlul cu laptopul.", de_ce: "Afli ce caută." },
+        lipsesc: ["câți ani de garanție", "din ce material e"],
+        scos: ["„doar azi”: n-ai confirmat că oferta se termină"],
+      };
+    }
+    if (p.startsWith("Completezi setul de titluri")) {
+      if (down("morefail")) throw { code: "upstream_error", message: "x" };
+      return {
+        titluri: [
+          "Vezi pozele rucsacului",
+          "Haine și laptop, separat",
+          "Încape un laptop de 15 inch",
+          "Livrare 19 lei",
+        ].map((t) => ({ t, ideea: "încă un fapt", lege: null })),
+        descrieri: [],
+      };
+    }
+    if (p.startsWith("Scrii pentru un om care are ceva de trimis")) {
+      if (down("adrewfail")) throw { code: "upstream_error", message: "x" };
+      return {
+        titlu: "Sâmbătă, la 10, curățăm curtea blocului",
+        text: "Strângem frunzele și vopsim băncile. Ținem două ore, cu cine vine.\nMănușile le aducem noi. Cafeaua: [de completat: cine o face].",
+        cerere: "Scrie „vin” aici, până vineri seara.",
+        scos: ["„cine nu vine nu e om”: îl face pe om de rușine"],
+        imagine: null,
+        variante: [
+          {
+            unghi: "mai scurtă",
+            titlu: "Curățăm curtea sâmbătă, la 10",
+            text: "Două ore, frunze și bănci. Mănușile le aducem noi.",
+            cerere: "Scrie „vin” până vineri seara.",
+            de_ce: "Când mesajul se citește în fugă.",
+            lege: (p.match(/\[(lege:[a-z0-9-]+)\]/) || [])[1] || null,
+          },
+          {
+            unghi: "începe cu ce câștigă omul",
+            titlu: "Copiii au iar unde să se joace",
+            text: "Au venit deja 40 de vecini anul trecut. Sâmbătă, la 10, curățăm curtea.",
+            cerere: "Scrie „vin” aici.",
+            de_ce: "Când vecinii au copii.",
+            lege: null,
           },
         ],
       };

@@ -1,12 +1,22 @@
-# Filtrul pentru reclame, produse, poze și pagini
+# Filtrul pentru reclame, produse, pagini și orice altceva
 
-Pentru agentul care primește o reclamă, o postare de produs, o poză, pagina unui produs sau pagina de acasă și trebuie să
-spună ce e de îmbunătățit. Aceiași pași îi face și pagina „Laboratorul clipurilor”, cu butoane.
+Pentru agentul care primește o reclamă, un produs, o poză, o pagină de magazin sau orice alt material făcut pentru oameni (un
+mesaj, o ofertă, un meniu, un afiș, un discurs, un nume) și trebuie să spună ce e de îmbunătățit. Aceiași pași îi face și
+pagina „Laboratorul clipurilor”, cu butoane.
 
 ## 1. Află ce ai în față
 
-- **Felul:** `reclama-imagine`, `reclama-text`, `reclama-video`, `postare`, `poza-produs`, `pagina-produs`, `pagina-acasa`.
+- **Felul:** `reclama-imagine`, `reclama-text`, `reclama-google`, `reclama-video`, `postare`, `poza-produs`, `pagina-produs`,
+  `pagina-acasa`, `altceva`.
+  - `reclama-google` e reclama doar cu text din căutarea Google: titluri și descrieri.
+  - `altceva` e orice nu e reclamă, produs sau pagină de magazin: un e-mail, un mesaj pe WhatsApp, o ofertă scrisă unui
+    client, un meniu, un afiș, un discurs, o prezentare, ce spui la telefon, un nume, un anunț de angajare, o idee, o poză
+    fără produs. Nimic nu rămâne pe dinafară: dacă nu știi felul, e `altceva`.
 - **Ce se vinde și pentru cine.** Dacă nu reiese, întreabă o dată.
+- **La Google, încă două lucruri:** ce cuvinte caută oamenii și ce pagină deschide reclama, cu prețul și livrarea scrise pe
+  ea. Dacă omul n-are niciun titlu, ajunge numele produsului: restul setului îl scrii tu.
+- **La `altceva`:** ce este, pentru cine și ce ar trebui să facă omul după ce îl citește, îl vede sau îl aude. Poate să nu ceară
+  nimic (o urare, un anunț). Prețul îl întrebi doar dacă apare unul.
 - **Ce știe doar omul:** prețul de acum, prețul tăiat, cel mai mic preț din ultimele 30 de zile dinaintea reducerii, costul
   livrării, dacă oferta chiar se termină, câte bucăți sunt, dacă recenziile sunt adevărate, ce dovezi are. Nu presupune
   „da”: ce nu e confirmat nu trece.
@@ -25,13 +35,23 @@ npm run filtru -- postare lucru/text.txt --vand "rucsac de oraș, 20 de litri, p
   --pret-acum 119 --pret-taiat 149 --pret-minim-30 149 --livrare 19 --adevarat pret,recenzii
 ```
 
+La o reclamă din căutarea Google, câte un titlu sau o descriere pe rând; „Titluri:” și „Descrieri:” deasupra lor ajută, dar nu
+sunt obligatorii. La `altceva`, spui ce este și ce ar trebui să facă omul după:
+
+```sh
+npm run filtru -- reclama-google lucru/titluri.txt --vand "rucsac de oraș, 20 de litri" \
+  --cauta "rucsac laptop, rucsac de oraș" --pagina "pagina rucsacului: 119 lei, livrare 19 lei, în stoc"
+npm run filtru -- altceva lucru/mesaj.txt --ce "mesaj pe WhatsApp pentru vecini" --pas "să vină sâmbătă la 10"
+```
+
 La imagini, citește întâi ce scrie pe ele și dă filtrului ce ai văzut, cu `--imagine lucru/citit.json`:
 
 ```json
 [{ "t": "Laptopul are locul lui", "h": 4.5, "fg": "#111111", "bg": "#ffffff", "main": true }]
 ```
 
-`h` e înălțimea literei mici (x) în procente din lățimea imaginii. Sunt estimările tale, deci spune-o.
+`h` e înălțimea literei mici (x) în procente din lățimea imaginii. Sunt estimările tale, deci spune-o. Dacă pe imagine nu
+scrie nimic, dai o listă goală, `[]`.
 
 Filtrul scrie pe rând ce oprește publicarea (legea sau platforma), ce mai pică, ce trebuie să-l întrebi pe om și ce ai de
 judecat tu. Ce confirmă omul adaugi la `--adevarat`; ce nu a confirmat nu trece.
@@ -67,6 +87,7 @@ care contează: `npm run legi -- text-mediu ancorare`. Ca să nu scapi ceva, uit
 | E adevărată graba?      | `scarcitate`, `termen-limita`                                                                                                                                                 |
 | De ce te-ar crede?      | `mai-multe-dovezi`, `minus-recunoscut`, `primele-recenzii`, `nota-si-numarul`, `recenzia-rea`, `cele-mai-cerute`, `norme-dovada`, `faima-singura`, `autoritate`, `apel-frica` |
 | Știe ce are de făcut?   | `cere-pasul`, `frictiune`, `retur-usor`, `arhitectura-alegerii`, `tipare-intunecate`                                                                                          |
+| E un mesaj, un discurs? | `auto-referinta`, `pozitie-seriala`, `varf-final`, `transport-narativ`, `intentii-implementare`, `reactanta`, `reciprocitate`, `cere-pasul`, `frictiune`                      |
 | Cum știi că merge?      | `vizualizari-nu-vanzari`, `saturatia-reclamei`                                                                                                                                |
 
 Spune care lucrează, care lipsește și care e folosită într-un fel de evitat, cu statutul ei. O lege „contestată” sau
@@ -79,16 +100,28 @@ Când omul întreabă „de ce?”, `npm run cauta -- cuvinte` găsește regula,
 
 Pe scurt, în ordinea asta, fără jargon:
 
-1. **Nu o publica așa**, dacă legea sau platforma nu lasă: ce și cum se repară.
+1. **Nu o publica așa**, dacă legea sau platforma nu lasă: ce și cum se repară. La `altceva` spui „Nu-l folosi așa” și de
+   ce: îl păcălește sau îl apasă pe om, chiar dacă nu se vinde nimic.
 2. **Trei lucruri de reparat**, de la cel mai important. La fiecare: ce, de ce, cât de sigur e (lege, regulă de platformă,
    studiu care ține, practică).
 3. **Varianta nouă**: titlul, textul, ce ceri și ce schimbi la imagine, plus două variante cu alt unghi. Nu aduce cifre,
    recenzii, premii, grabă sau stoc care nu erau. Unde lipsește un fapt, scrii `[de completat: …]`.
+   - La Google, varianta nouă e un set întreg: 15 titluri de cel mult 30 de semne și 4 descrieri de cel mult 90, doar din
+     faptele date. Lângă fiecare scrii ideea sau legea pe care se sprijină. Spui și ce merită fixat (cel mult două rânduri) și ce
+     se testează întâi. Trece setul prin filtru înainte să-l dai: numără din nou fiecare rând. Ce nu încape se rescrie, nu se
+     taie la mijloc. Dacă din faptele date nu ies 15, dai mai puține și spui ce fapte lipsesc.
+   - La `altceva` păstrezi felul de a vorbi al omului și forma materialului: un meniu rămâne meniu, un discurs se spune cu voce
+     tare.
 4. **Cum o testează**, după partea 6.
 
 Nu promite vânzări. Nimeni nu le poate ghici, nici tu.
 
 ## 6. Cum se testează cu puține comenzi
+
+La `altceva`, trimite o variantă la jumătate din oameni și cealaltă la cealaltă jumătate, în aceeași zi, și numără răspunsurile.
+Când sunt prea puțini, arată-l la trei-cinci oameni ca aceia pentru care e făcut și întreabă-i despre ce e vorba, ce au de făcut
+și ce n-au înțeles: nu spune ce variantă câștigă, dar prinde ce nu e limpede (practică, nu măsurătoare). La Google, nu compara
+titlurile între ele după cifrele din cont: folosește „Variante ale anunțurilor”.
 
 O ofertă care ține câteva zile nu se poate testa: pui varianta bună și atât. Testul se face pe ceva care rămâne: poza
 principală, titlul, pagina, promisiunea.

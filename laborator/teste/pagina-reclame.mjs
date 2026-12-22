@@ -1,4 +1,4 @@
-// Cazurile din browser pentru reclame, produse, poze și pagini. Le rulează pagina.mjs; magazinul și produsele sunt inventate.
+// Cazurile din browser pentru reclame, produse, poze, pagini și orice altceva. Le rulează pagina.mjs; magazinul și produsele sunt inventate.
 import assert from "node:assert/strict";
 import { citeste, parse, verifica } from "../../unelte/invatat.mjs";
 
@@ -11,6 +11,37 @@ const PAGE = `Rucsac de oraș
 119 lei, livrare 19 lei
 Calitate superioară pentru tine.
 Adaugă în coș`;
+
+// Reclama din căutarea Google: un titlu prea lung și unul fără dovadă.
+const SEARCH = {
+  kind: "reclama-google",
+  name: "Rucsac, căutarea Google",
+  price: {},
+  search: "rucsac laptop",
+  page: "pagina rucsacului: 119 lei, livrare 19 lei",
+  text: `Titluri:
+Rucsac laptop de oraș
+Cel mai bun rucsac de laptop din România
+Laptopul are locul lui
+
+Descrieri:
+Rucsac de oraș de 20 de litri, cu loc separat pentru laptop. Comandă de pe site.
+Costă 119 lei.`,
+};
+// Un mesaj obișnuit, care grăbește fără termen.
+const NOTE = {
+  kind: "altceva",
+  name: "Mesaj pentru vecini",
+  what: "mesaj pe WhatsApp pentru vecinii din bloc",
+  then: "să vină sâmbătă la 10",
+  price: {},
+  text: `Dragi vecini, sâmbătă la 10 facem curățenie în curte.
+Aducem noi mănuși și saci. Mai sunt doar 5 locuri!!!
+Grăbiți-vă, nu ratați!
+Scrieți „vin” aici.`,
+};
+// La „altceva” pagina nu vorbește de reclame, magazine sau cumpărători.
+const ADS = /reclam|magazin|cumpărăt|o publica|să publici/i;
 
 // O imagine desenată pe loc, ca repo-ul să nu care poze.
 const picture = async (tab, w = 1080, h = 1080) => {
@@ -54,11 +85,18 @@ export function adCases({ check, open, idle, done, again, failed, analyse, clip 
   const fill = async (tab, form = {}) => {
     const { kind = "reclama-imagine", name = "Rucsac, reclama de iarnă" } = form;
     const { text = TEXT, price = PRICE, image } = form;
+    const { what = "rucsac de oraș, 20 de litri", then, search, page } = form;
     await tab.evaluate(() => (document.querySelector("#newBox").open = true));
     await tab.locator(".seg label").nth(2).click();
     await tab.selectOption("#rKind", kind);
     await tab.fill("#nTitle", name);
-    if (await tab.isVisible("#rWhat")) await tab.fill("#rWhat", "rucsac de oraș, 20 de litri");
+    for (const [id, value] of [
+      ["#rWhat", what],
+      ["#rThen", then],
+      ["#rSearch", search],
+      ["#rPage", page],
+    ])
+      if (value && (await tab.isVisible(id))) await tab.fill(id, value);
     await tab.fill("#nScript", text);
     if (image) {
       await tab.setInputFiles("#rImg", image);
@@ -511,5 +549,220 @@ export function adCases({ check, open, idle, done, again, failed, analyse, clip 
     await tab.locator("#resCard").getByRole("button", { name: "ultima reclamă" }).click();
     assert.match(await tab.innerText("#resCard h2"), /Rucsac/);
     await done(tab);
+  });
+
+  /* ---------- reclama din căutarea Google ---------- */
+  const rows = (tab, part) =>
+    tab.locator(`${part} .glist li`).evaluateAll((list) =>
+      list.map((row) => {
+        const [n, max] = row.querySelector(".gn").textContent.split("/").map(Number);
+        return { t: row.querySelector(".gr > span").textContent, n, max };
+      }),
+    );
+  check("reclamă Google, cap-coadă: rândurile se numără, iar setul nou încape", async () => {
+    const tab = await open("?ms=5");
+    await fill(tab, SEARCH);
+    await tab.waitForFunction(() =>
+      /3 titluri și 2 descrieri\. Nu încap: titlul 2 \(40 din 30\)/.test(
+        document.querySelector("#rTextNote").textContent,
+      ),
+    );
+    for (const id of ["#rHead", "#rPlats", "#rImgBox", "#rThen"])
+      assert.ok(!(await tab.isVisible(id)), id);
+    await tab.click("#bGo");
+    await idle(tab);
+    assert.deepEqual(await failed(tab, "ads"), []);
+    // Încă o cerere completează setul, când după numărătoare rămân prea puține; formularul o anunță.
+    await costs(tab);
+    const gate = await tab.innerText("#sec-gate");
+    assert.match(gate, /Titlul 2 are 40 de semne, încap 30, deci scoate 10/);
+    assert.match(gate, /Reclama duce la pagina cu același produs sau serviciu/);
+    const set = await rows(tab, "#sec-rewrite");
+    assert.ok(set.length > 12);
+    for (const row of set) {
+      assert.equal(row.n, [...row.t].length, row.t);
+      assert.ok(row.n <= row.max, row.t);
+    }
+    const said = set.map((row) => row.t).join("\n");
+    assert.doesNotMatch(said, /5\.000|Garantat|CUMPĂRĂ|15 inch|buzunar separat pentru laptopul/);
+    assert.match(said, /Fermoar <b>dublu<\/b>/);
+    const rewrite = await tab.textContent("#sec-rewrite");
+    assert.match(rewrite, /„Rucsac de oraș, 20 de litri”, în „Poziția titlului 1”/);
+    assert.doesNotMatch(rewrite, /Rândul ăsta a fost aruncat|O descriere nu stă/);
+    assert.match(rewrite, /Respinse de pagină \(\d+\)[^]*[Aa]duce cifra 5\.000/);
+    // Varianta se întoarce în formular și, verificată din nou, încape.
+    await tab.click("#sec-rewrite [data-ad-use='0']");
+    await tab.waitForFunction(() => document.querySelector("#goNote").textContent);
+    assert.equal(await tab.inputValue("#rKind"), "reclama-google");
+    assert.equal(await tab.inputValue("#rSearch"), "rucsac laptop");
+    assert.match(await tab.inputValue("#nScript"), /^Titluri:\n[^]*\nDescrieri:\n/);
+    await tab.click("#bGo");
+    await idle(tab);
+    assert.doesNotMatch(await tab.innerText("#sec-gate"), /nu încape la Google/);
+    await done(tab);
+  });
+  for (const mode of ["lookfail", "adrewfail", "extrafail"])
+    check(`reclamă Google, reluare după ${mode}`, async () => {
+      const tab = await open(`?ms=5&sm=${mode}`);
+      await start(tab, SEARCH);
+      assert.notDeepEqual(await failed(tab, "ads"), []);
+      await tab.evaluate(() => (window.__resume = true));
+      await again(tab, "failed");
+      assert.deepEqual(await failed(tab, "ads"), []);
+      assert.equal((await saved(tab)).analysis.rewrite.unread, undefined);
+      await done(tab);
+    });
+  check("reclamă Google: fără a doua cerere, setul rămâne scurt, dar bun", async () => {
+    const tab = await open("?ms=5&sm=morefail");
+    await start(tab, SEARCH);
+    assert.deepEqual(await failed(tab, "ads"), []);
+    assert.match(await tab.innerText("#sec-rewrite"), /Google primește până la 15 titluri/);
+    await done(tab);
+  });
+  for (const dark of [false, true])
+    check(
+      `reclamă Google, deschisă din Nous, pe temă ${dark ? "închisă" : "deschisă"}`,
+      async () => {
+        const tab = await open("laborator/index.html", false, { dark });
+        await fill(tab, SEARCH);
+        for (const id of ["#rWhat", "#rPlats", "#rImgBox", "#rProof", "#rBase"])
+          assert.ok(!(await tab.isVisible(id)), id);
+        await tab.click("#bGo");
+        await idle(tab);
+        assert.deepEqual(
+          (await rows(tab, "#sec-count")).map((row) => `${row.n}/${row.max}`),
+          ["21/30", "40/30", "22/30", "80/90", "14/90"],
+        );
+        assert.match(await tab.innerText("#sec-count .over"), /Scoate 10 semne/);
+        for (const part of ["#sec-count .gx", "#sec-count .over .gn", "#sec-count .gn"]) {
+          const ratio = await tab.evaluate(contrast, part);
+          assert.ok(ratio >= 4.5, `${part}: contrast ${ratio.toFixed(2)} la 1`);
+        }
+        await done(tab);
+      },
+    );
+
+  /* ---------- orice altceva ---------- */
+  check("altceva, cap-coadă: nicio vorbă de reclame sau cumpărători", async () => {
+    const tab = await open("?ms=5");
+    await fill(tab, NOTE);
+    for (const id of ["#rPlats", "#rBase", "#rSearch", "#rPage"])
+      assert.ok(!(await tab.isVisible(id)), id);
+    // Cine n-are încă un text află că ajung faptele; nota pleacă odată ce scrie ceva.
+    await tab.waitForFunction(() => document.querySelector("#rTextNote").hidden);
+    await tab.fill("#nScript", "");
+    await tab.waitForFunction(() => /Scrie pe scurt faptele/.test(document.body.innerText));
+    await tab.fill("#nScript", NOTE.text);
+    // Ziua se întreabă cu vorbele potrivite, iar la un clip întrebarea rămâne cea dinainte.
+    const day = () => tab.textContent("label[for=nDay]");
+    await tab.check("#nPosted");
+    assert.equal(await day(), "Ziua în care l-ai folosit");
+    await tab.uncheck("#nPosted");
+    await tab.locator(".seg label").nth(0).click();
+    assert.match(await day(), /^Data postării/);
+    await tab.locator(".seg label").nth(2).click();
+    // O reducere scrisă în text nu deschide singură prețurile.
+    await tab.evaluate(() => (document.querySelector("#rPrice").open = false));
+    await tab.fill("#nScript", `${NOTE.text}\nPrețul e redus cu 20%.`);
+    await tab.waitForFunction(() => document.querySelector("#rPriceTag").textContent);
+    assert.ok(!(await tab.evaluate(() => document.querySelector("#rPrice").open)));
+    await tab.fill("#nScript", NOTE.text);
+    await tab.click("#bGo");
+    await idle(tab);
+    assert.deepEqual(await failed(tab, "ads"), []);
+    await costs(tab);
+    const seen = await tab.innerText("#resCard");
+    assert.match(seen, /Nu-l folosi așa: 2 lucruri de reparat întâi/);
+    assert.match(seen, /Mesaj pe WhatsApp pentru vecinii din bloc · ciornă · analizat pe/);
+    assert.match(seen, /Sâmbătă, la 10, curățăm curtea blocului/);
+    assert.doesNotMatch(seen, ADS);
+    // Nici cu toate secțiunile deschise; doar sursele spun unde s-a măsurat.
+    await tab.evaluate(() =>
+      document.querySelectorAll("#resCard details.fold").forEach((part) => (part.open = true)),
+    );
+    for (const id of ["claims", "psych", "panel", "learn", "test", "nums"])
+      assert.doesNotMatch(await tab.innerText(`#sec-${id}`), ADS, id);
+    assert.match(await tab.innerText("#sec-panel"), /ar face ce vrei/);
+    // Ce n-a scris autorul nu trece: „40 de vecini”.
+    assert.equal(await tab.locator("#sec-rewrite .piece").count(), 2);
+    assert.match(await tab.textContent("#sec-rewrite"), /Respinsă: aducea cifra 40/);
+    await done(tab);
+  });
+  check("altceva: cifrele unei probe dau o învățătură bună pentru repo", async () => {
+    const tab = await open("?ms=5");
+    await start(tab, NOTE);
+    await tab.click("details[data-fold=nums] > summary");
+    assert.equal(await tab.inputValue("form.abf [name=la]"), "raspuns");
+    await tab.check("form.abf [name=same]");
+    for (const [name, value] of Object.entries({
+      ce: "prima propoziție",
+      an: "începe cu ziua și locul",
+      av: "400",
+      af: "90",
+      bn: "începe cu salutul",
+      bv: "400",
+      bf: "45",
+    }))
+      await tab.fill(`form.abf [name=${name}]`, value);
+    await tab.click("form.abf button[type=submit]");
+    await tab.waitForFunction(() => document.querySelector("[data-ab-text]"));
+    assert.match(await tab.innerText("#sec-nums"), /Cu A au răspuns 90 din 400/);
+    const text = await tab.textContent("[data-ab-text]"),
+      nota = { id: "proba", fisier: "proba.md", segment: "reclame", ...parse(text) };
+    assert.deepEqual([nota.la, nota.unde], ["raspuns", "altceva"]);
+    const { segmente } = citeste();
+    assert.deepEqual(verifica({ invataturi: [nota], decizii: [], segmente }).greseli, [], text);
+    await done(tab);
+  });
+  check("altceva: aceeași bifă se cere o singură dată", async () => {
+    const tab = await open("?ms=5");
+    await start(tab, {
+      ...NOTE,
+      text: `Sâmbătă la 10 facem curățenie în curte. Mai sunt doar 5 locuri.
+Spălatul pe mâini previne gripa.
+Scrieți „vin” aici.`,
+    });
+    const gate = tab.locator("#sec-gate"),
+      proof = gate.locator("[data-ad-tick=dovezi]");
+    assert.match(await gate.innerText(), /Ai scris „Mai sunt doar 5”\./);
+    // O cer și dovada promisiunilor, și regula despre sănătate; o singură bifă le rezolvă pe amândouă.
+    assert.equal(await proof.count(), 1);
+    await proof.click();
+    await tab.waitForFunction(() => !document.querySelector("#sec-gate [data-ad-tick=dovezi]"));
+    const left = await gate.innerText();
+    assert.match(left, /Un lucru îl știi doar tu/);
+    assert.doesNotMatch(left, /previne gripa|Am dovada/);
+    await done(tab);
+  });
+  check("altceva: un afiș se citește din imagine", async () => {
+    const tab = await open("?ms=5&sm=people");
+    await start(tab, { ...NOTE, name: "Afiș", text: "", image: await picture(tab, 1080, 1350) });
+    assert.deepEqual(await failed(tab, "ads"), []);
+    await costs(tab);
+    const seen = await tab.innerText("#resCard");
+    assert.match(seen, /Textul a fost citit de Claude din imagine/);
+    assert.match(await tab.innerText("#sec-gate"), /Am acordul oamenilor care se văd în imagine/);
+    assert.match(await tab.innerText("#sec-image"), /Ce a văzut Claude/);
+    await done(tab);
+  });
+  check("altceva, deschis din Nous, și istoricul lui", async () => {
+    const tab = await open("laborator/index.html", false);
+    await fill(tab, NOTE);
+    assert.ok(await tab.isVisible("#rWhat"), "la un toast, laudele sunt la locul lor");
+    await tab.click("#bGo");
+    await idle(tab);
+    const seen = await tab.innerText("#resCard");
+    assert.match(seen, /Nu-l folosi așa/);
+    assert.match(seen, /„Grăbiți-vă”, „nu ratați”: scrie până când/);
+    assert.doesNotMatch(seen.split("Atât se poate fără Claude")[0], ADS);
+    await done(tab);
+    const old = await open("?ms=5");
+    await start(old, NOTE);
+    await analyse(old, "clip", "Frunza", clip);
+    await old.locator("#resCard").getByRole("button", { name: "ultimul material" }).click();
+    assert.match(await old.innerText("#resCard h2"), /Mesaj pentru vecini/);
+    await old.click("#tabs a[href='#istoric']");
+    assert.match(await old.innerText("#histAds"), /lucruri îl opresc/);
+    await done(old);
   });
 }

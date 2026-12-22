@@ -4,18 +4,44 @@
       <label for="rKind">Ce este?</label
       ><select id="rKind"></select>
     </div>
-    <fieldset class="plats cx">
+    <fieldset class="plats cx" id="rPlatBox">
       <legend>Unde o pui</legend>
       <div id="rPlats"></div>
     </fieldset>
   </div>
-  <div class="cx">
+  <div class="cx" id="rWhatBox">
     <label for="rWhat">Ce vinzi și pentru cine</label
     ><textarea
       id="rWhat"
       rows="2"
       class="low"
       placeholder="de ex. rucsac de oraș, 20 de litri, pentru cei care merg la birou cu laptopul"
+    ></textarea>
+  </div>
+  <div class="cx" id="rThenBox" hidden>
+    <label for="rThen">Ce vrei să facă omul după (opțional)</label
+    ><input id="rThen" placeholder="de ex. să vină sâmbătă la 10, cu mănuși" />
+  </div>
+  <div id="rSearchBox" hidden>
+    <label for="rSearch">Ce cuvinte caută oamenii, câte unul pe rând</label
+    ><textarea
+      id="rSearch"
+      rows="2"
+      class="low"
+      placeholder="de ex. rucsac laptop"
+      aria-describedby="rSearchNote"
+    ></textarea
+    ><span class="small" id="rSearchNote"
+      >Le iei din contul Google sau scrii cum ai căuta tu produsul.</span
+    >
+  </div>
+  <div id="rPageBox" hidden>
+    <label for="rPage">Ce pagină deschide reclama și ce scrie pe ea</label
+    ><textarea
+      id="rPage"
+      rows="2"
+      class="low"
+      placeholder="de ex. pagina rucsacului: 119 lei, redus de la 149, livrare 19 lei, în stoc"
     ></textarea>
   </div>
   <div id="rHeadBox">

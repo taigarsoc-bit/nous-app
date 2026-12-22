@@ -1,24 +1,67 @@
-/* ---------- reclame, produse, poze și pagini: regulile și ce se poate număra din text ---------- */
+/* ---------- reclame, produse, poze, pagini și orice altceva: regulile și ce se poate număra din text ---------- */
 const R_KINDS = [
   ["reclama-imagine", "reclamă: text cu imagine"],
   ["reclama-text", "reclamă doar cu text"],
+  ["reclama-google", "reclamă în căutarea Google"],
   ["reclama-video", "reclamă video: scenariul"],
   ["postare", "postare de produs"],
   ["poza-produs", "poza unui produs"],
   ["pagina-produs", "pagina unui produs"],
   ["pagina-acasa", "pagina de acasă a magazinului"],
+  ["altceva", "altceva decât o reclamă"],
 ];
 const rKindLabel = (k) => (R_KINDS.find((x) => x[0] === k) || ["", "reclamă"])[1];
 const isAd = (d) => isObj(d) && d.format === "ad";
-/* cum îi spunem materialului în propoziții: „Nu o publica așa” merge la toate */
+/* „altceva” e orice nu vinde un produs printr-o reclamă: un mesaj, un meniu, un discurs. Google are titluri și descrieri. */
+const isAny = (k) => k === "altceva";
+const isSearch = (k) => k === "reclama-google";
+/* cum îi spunem materialului în propoziții: „Nu o publica așa” merge la toate, în afară de „altceva” */
 const rThe = (k) =>
-  k === "postare"
-    ? "postarea"
-    : k === "poza-produs"
-      ? "poza"
-      : /^pagina/.test(k)
-        ? "pagina"
-        : "reclama";
+  isAny(k)
+    ? "materialul"
+    : k === "postare"
+      ? "postarea"
+      : k === "poza-produs"
+        ? "poza"
+        : /^pagina/.test(k)
+          ? "pagina"
+          : "reclama";
+/* propozițiile în care materialul e „o” sau „îl”; un meniu sau un discurs nu se „publică” */
+const R_TALK = {
+  no: "Nu o publica așa",
+  nor: "Nici pe asta n-o publica așa.",
+  free: "nimic nu o oprește",
+  before: "înainte să publici",
+  used: "publicată",
+  read: "analizată",
+  stop: ["un lucru o oprește", "lucruri o opresc"],
+  score: "Scorul nu spune cât vinzi.",
+  law: "O lege care ține în studii nu garantează vânzări.",
+  prove: "Cine promite ceva într-o reclamă trebuie să poată dovedi.",
+  proven: "Toate promisiunile au dovadă sau se văd pe loc.",
+  noclaim: "Claude n-a găsit nicio promisiune care să ceară dovadă.",
+  claims: "Ce promiți și ce trebuie să poți dovedi",
+  labels:
+    "Eticheta spune de unde vine regula: legea, platforma, un studiu, practica sau doar o orientare. Niciuna nu spune cât vinzi.",
+};
+const R_TALK_ANY = {
+  no: "Nu-l folosi așa",
+  nor: "Nici pe asta n-o folosi așa.",
+  free: "nimic nu-l oprește",
+  before: "înainte să-l folosești",
+  used: "folosit",
+  read: "analizat",
+  stop: ["un lucru îl oprește", "lucruri îl opresc"],
+  score: "Scorul nu spune ce vor face oamenii.",
+  law: "O lege care ține în studii nu garantează că oamenii vor face ce vrei.",
+  prove: "Ce spui ca sigur trebuie să poți arăta de unde știi.",
+  proven: "Tot ce spui ca sigur are dovadă sau se vede pe loc.",
+  noclaim: "Claude n-a găsit nimic spus ca sigur care să ceară dovadă.",
+  claims: "Ce spui ca sigur și ce trebuie să poți dovedi",
+  labels:
+    "Eticheta spune de unde vine regula: legea, un studiu sau practica. Niciuna nu spune ce vor face oamenii.",
+};
+const rTalk = (k) => (isAny(k) ? R_TALK_ANY : R_TALK);
 const R_PLATS = [
   ["meta", "Facebook și Instagram"],
   ["tiktok", "TikTok"],
@@ -27,10 +70,19 @@ const R_PLATS = [
   ["site", "site-ul meu"],
 ];
 const R_ADS = ["reclama-imagine", "reclama-text", "reclama-video", "postare"];
+const R_SEARCH = ["reclama-google"];
+const R_ANY = ["altceva"];
 const R_PAGES = ["pagina-produs", "pagina-acasa"];
 const R_IMG = ["reclama-imagine", "postare"];
 const R_ALL = R_KINDS.map((x) => x[0]);
 const R_WORDS = R_ALL.filter((k) => k !== "poza-produs");
+/* unde se vinde ceva; „altceva” poate să nu vândă nimic */
+const R_SELLS = R_WORDS.filter((k) => !isAny(k));
+/* fără cele care nu se potrivesc */
+const rNot = (list, ...out) => list.filter((k) => !out.includes(k));
+/* „20 de lucruri”, dar „20 lipsesc”: „de” se pune doar înaintea unui nume */
+const adN = (n, one, many) => (n === 1 ? one : `${n} ${de(n)}${many}`);
+const adV = (n, one, many) => (n === 1 ? one : `${n} ${many}`);
 
 /* ce confirmă omul; fără confirmare, o afirmație de felul ăsta nu trece */
 const R_CONFIRM = {
@@ -46,10 +98,26 @@ const R_CONFIRM = {
   eticheta:
     "Pun eticheta de reclamă a platformei și scriu unde am folosit AI pentru ceva ce pare real",
 };
+/* aceleași confirmări, spuse pentru un material care nu e reclamă */
+const R_CONFIRM_ANY = {
+  termen: "Termenul scris e adevărat: după el chiar nu se mai poate sau prețul se schimbă",
+  stoc: "Numărul de locuri sau de bucăți scris e cel adevărat, de azi",
+  recenzii: "Părerile și notele sunt de la oameni adevărați, iar cele slabe nu sunt ascunse",
+  dovezi: "Am dovada pentru tot ce spun ca sigur (document, test, cifre)",
+  oameni: "Am acordul oamenilor care se văd în imagine, iar pozele străine au licență",
+};
+/* pe Google se caută și servicii, iar un instalator nu e „în stoc” */
+const R_CONFIRM_G = {
+  pagina:
+    "Reclama duce la pagina cu același produs sau serviciu, același preț și aceeași reducere; dacă e un produs, e în stoc",
+};
+const rConfirm = (key, kind) =>
+  (isAny(kind) ? R_CONFIRM_ANY[key] : isSearch(kind) ? R_CONFIRM_G[key] : "") || R_CONFIRM[key];
 
 /* bad: numele lucrului când pică (la ce e de reparat, „Fapte, nu laude” s-ar citi pe dos); fix: ce face omul, cu vorbe
    simple. La o regulă numărată care oprește publicarea, detaliul spune deja ce faci, cu cifrele și cuvintele din text,
    deci fix nu se mai repetă acolo.
+   fel: aceeași regulă, spusă altfel la un anumit material; ce nu apare acolo rămâne ca mai sus (vezi rMeta).
    la: la ce fel de material se aplică; by: numarat (din text și din cifrele scrise), judecat (de Claude, cu citat),
    om (confirmă omul); stop: nu se publică așa; link și citit: pagina deschisă pentru o lege sau o regulă de platformă și
    ziua în care a fost citită. Legile și regulile platformelor se schimbă: după șase luni se citesc din nou. */
@@ -58,18 +126,29 @@ const R_META = {
   r1: {
     name: "Se vede din prima ce vinzi",
     bad: "Nu se vede din prima ce vinzi",
-    la: R_ALL,
+    la: rNot(R_ALL, "reclama-google"),
     by: "judecat",
     ev: "studiu",
     src: "Elsen, Pieters și Wedel, Journal of Marketing Research, 2016: reclamele care arată imediat ce vând plac și după o clipă, și după o privire lungă; cele misterioase displac la o privire scurtă. S-a măsurat plăcerea, nu vânzarea.",
     fix: "Arată produsul mare sau scrie în primele cuvinte ce este: „rucsac de oraș, 20 de litri”.",
     why: "Cele mai multe reclame primesc o singură privire. Dacă omul nu înțelege ce e, trece mai departe.",
     q: "Uită-te o secundă la imagine și la primele cuvinte (sau doar la titlu și la prima propoziție, dacă nu ai imagine). Poate un om care nu cunoaște firma să spună ce fel de produs se vinde aici? Răspunde DA doar dacă se poate numi felul produsului.",
+    fel: {
+      altceva: {
+        name: "Se vede din prima despre ce e vorba",
+        bad: "Nu se vede din prima despre ce e vorba",
+        ev: "practică",
+        src: "Elsen, Pieters și Wedel, Journal of Marketing Research, 2016, dar pe reclame: cele care arată imediat despre ce sunt plac și după o clipă. La mesaje, meniuri sau discursuri n-am găsit un test, deci aici e practică.",
+        fix: "Pune în primele cuvinte ce este și pe cine privește: „Sâmbătă curățăm curtea blocului”.",
+        why: "Omul hotărăște din primele cuvinte dacă merge mai departe.",
+        q: "Citește doar titlul și prima propoziție sau uită-te o secundă la imagine. Poate cineva care nu știe nimic dinainte să spună despre ce e vorba și pe cine privește? La un nume: se poate ghici din ce domeniu e? DA doar dacă se poate numi subiectul.",
+      },
+    },
   },
   r2: {
     name: "Un singur lucru mare în imagine",
     bad: "Sunt prea multe lucruri în imagine",
-    la: [...R_IMG, "poza-produs"],
+    la: [...R_IMG, "poza-produs", ...R_ANY],
     by: "judecat",
     img: true,
     ev: "studiu",
@@ -77,22 +156,34 @@ const R_META = {
     fix: "Scoate întâi etichetele, al doilea text și decorul. Lasă produsul cel mai mare, spre mijloc.",
     why: "Fiecare lucru în plus ia din atenția celui important.",
     q: "Numără elementele separate din imagine (produs, om, fiecare bloc de text, siglă, etichetă, săgeată, obiect de decor). DA doar dacă produsul sau oferta e cel mai mare element și sunt cel mult 5 elemente; spune câte ai numărat și care e cel mai mare.",
+    fel: {
+      altceva: {
+        fix: "Scoate întâi ornamentele și al doilea text. Lasă lucrul important cel mai mare, spre mijloc.",
+        q: "Numără elementele separate din imagine (om, obiect, fiecare bloc de text, siglă, săgeată, decor). DA doar dacă lucrul important e cel mai mare element și sunt cel mult 5 elemente; spune câte ai numărat și care e cel mai mare. NA la un meniu, un program sau un tabel, unde omul caută un rând anume.",
+      },
+    },
   },
   r3: {
     name: "Textul din imagine se citește pe telefon",
     bad: "Textul din imagine e prea mic",
-    la: R_IMG,
+    la: [...R_IMG, ...R_ANY],
     by: "numarat",
     img: true,
     ev: "studiu",
     src: "Farace și colab., Journal of Marketing, 2026: aceeași reclamă pe Facebook, cu text mic, mediu și mare, a adus 0,15%, 0,33% și 0,26% clicuri (165.617 afișări, pe calculator; o singură reclamă, cu o poză de schi, a unei firme inventate pentru test). La pozele liniștite, cum e un produs pe masă, aceiași cercetători n-au văzut un efect constant. Legge și Bigelow, Journal of Vision, 2011: sub 1,4 mm litera mică se citește mult mai încet. Pragurile în procente din lățime sunt calculul nostru.",
     fix: "Taie din cuvinte, apoi mărește literele: cele mici la cel puțin 24 de pixeli, mesajul principal la cel puțin 38, pe o imagine lată de 1080.",
     why: "Textul prea mic nu se citește, iar cel uriaș nu ajută mai mult decât cel mediu.",
+    fel: {
+      altceva: {
+        name: "Textul din imagine se citește ușor",
+        fix: "Taie din cuvinte, apoi mărește literele: cele mici la cel puțin 24 de pixeli, mesajul principal la cel puțin 38, pe o imagine lată de 1080. Dacă o tipărești, verifică mărimea pe hârtie.",
+      },
+    },
   },
   r4: {
     name: "Textul iese clar din fundal",
     bad: "Textul se pierde în fundal",
-    la: R_IMG,
+    la: [...R_IMG, ...R_ANY],
     by: "numarat",
     img: true,
     ev: "studiu",
@@ -114,7 +205,7 @@ const R_META = {
   r6: {
     name: "Textul nu acoperă produsul, fața sau zona butoanelor",
     bad: "Textul stă peste produs, peste o față sau sub butoane",
-    la: R_IMG,
+    la: [...R_IMG, ...R_ANY],
     by: "judecat",
     img: true,
     ev: "studiu",
@@ -122,6 +213,15 @@ const R_META = {
     fix: "Mută textul pe o parte goală din imagine: cer, perete, masă. Dacă nu e loc, lasă imaginea fără text.",
     why: "Textul pus peste subiect face imaginea dezordonată, iar ce e sub butoanele aplicației nu se vede.",
     q: "Textul pus pe imagine acoperă fața cuiva, partea importantă a produsului sau stă lipit de margini? La o imagine înaltă (9:16), zona liberă e fără 14% sus, 35% jos și 6% pe laturi. DA dacă textul e într-un loc liber; NA dacă imaginea nu are text pus peste ea.",
+    fel: {
+      altceva: {
+        name: "Textul nu acoperă fața sau lucrul important",
+        bad: "Textul stă peste o față sau peste lucrul important",
+        src: "Farace și colab., Journal of Marketing, 2026: pe o poză de surf pusă ca reclamă, același text pus la margine a adus 0,74% clicuri, în mijloc 0,62% (diferență la limita întâmplării).",
+        why: "Textul pus peste subiect face imaginea dezordonată.",
+        q: "Textul pus pe imagine acoperă fața cuiva sau lucrul important din ea? DA dacă textul stă într-un loc liber; NA dacă imaginea nu are text pus peste ea.",
+      },
+    },
   },
   r7: {
     name: "Poza principală e curată: produsul întreg, fără text",
@@ -181,6 +281,16 @@ const R_META = {
     fix: "Scrie o propoziție de felul „face asta, ca tu să poți asta”, cu ceva ce omul poate verifica.",
     why: "Oamenii dau mai departe ce îi emoționează și cumpără când înțeleg la ce le folosește.",
     q: "Citează propoziția care spune un folos pe care omul îl poate verifica: ce face produsul, pentru cine, cât sau în cât timp. DA doar dacă există cel puțin una. „Premium”, „de calitate” sau „cel mai bun” nu sunt folos.",
+    fel: {
+      altceva: {
+        name: "Spune concret la ce îi folosește omului",
+        bad: "Nu spune la ce îi folosește omului",
+        src: "Bhargava și Manoli, American Economic Review, 2015 (35.050 de scrisori trimise de fiscul din SUA): când suma pe care o puteau primi era scrisă în titlu, au răspuns 31 din 100, față de 23. E un test pe scrisori, nu pe orice fel de material.",
+        fix: "Scrie într-o propoziție ce primește sau ce află omul: cât, când, ce se schimbă pentru el.",
+        why: "Omul merge mai departe când vede că îl privește pe el.",
+        q: "Citează propoziția care spune de ce îl privește pe om: ce primește, ce află, ce se schimbă pentru el, cât sau când. Vorbe mari ca „deosebit” sau „o experiență unică” nu ajung. DA dacă există cel puțin una. NA la un nume sau la ceva făcut doar ca să fie privit.",
+      },
+    },
   },
   r12: {
     name: "Fapte, nu laude",
@@ -191,6 +301,12 @@ const R_META = {
     src: "Rocklage și Fazio, Journal of Marketing Research, 2020: la produse cumpărate pentru folos, cuvintele foarte entuziaste scad încrederea; la cele de plăcere, ajută. Studiul e pe recenzii. Pragul de două laude la 100 de cuvinte e al nostru.",
     fix: "Șterge laudele și pune în locul lor un fapt: materialul, mărimea, cât ține.",
     why: "O laudă o poate scrie oricine. Un fapt se poate verifica.",
+    fel: {
+      altceva: {
+        src: "Rocklage și Fazio, Journal of Marketing Research, 2020, pe recenzii: la lucruri cumpărate pentru folos, cuvintele foarte entuziaste scad încrederea; la cele de plăcere, ajută. Pragul de trei laude la 100 de cuvinte e al nostru. La o urare, câteva laude sunt la locul lor.",
+        fix: "Șterge laudele și pune în locul lor un fapt: ce s-a întâmplat, cât, când, cine.",
+      },
+    },
   },
   r13: {
     name: "O singură cerere, clară",
@@ -205,17 +321,24 @@ const R_META = {
   r14: {
     name: "Ușor de citit",
     bad: "E greu de citit",
-    la: R_WORDS,
+    la: rNot(R_WORDS, "reclama-google"),
     by: "numarat",
     ev: "practică",
     src: "Practica celor care scriu pentru web; pragurile (în medie cel mult 16 cuvinte pe propoziție, nicio propoziție peste 30) sunt de lucru.",
     fix: "Împarte propozițiile lungi: o idee, o propoziție.",
     why: "Pe telefon, o propoziție lungă se pierde. Una scurtă se înțelege din prima.",
+    fel: {
+      altceva: {
+        ev: "studiu",
+        src: "Bhargava și Manoli, American Economic Review, 2015 (35.050 de scrisori trimise de fiscul din SUA): scrisoarea scurtată, pe o singură față și cu litere mai mari, a adus 23 de răspunsuri la 100, față de 14. Pragurile (în medie cel mult 16 cuvinte pe propoziție, niciuna peste 30) sunt ale noastre.",
+        why: "O propoziție lungă se pierde, și pe telefon, și la auz. Una scurtă se înțelege din prima.",
+      },
+    },
   },
   r15: {
     name: "Emoția vine din produs",
     bad: "Emoția nu vine din produs",
-    la: R_WORDS,
+    la: rNot(R_SELLS, "reclama-google"),
     by: "judecat",
     ev: "studiu",
     src: "Akpinar și Berger, Journal of Marketing Research, 2017 (240 de reclame reale și trei experimente): povestea emoționantă fără produs se distribuie, dar marca nu câștigă; când produsul schimbă ceva în poveste, câștigă și ea. S-a măsurat intenția de cumpărare.",
@@ -267,6 +390,11 @@ const R_META = {
     citit: R_READ,
     fix: "Scrie prețul întreg, cu taxe, și lângă el cât costă livrarea. Fără „preț în privat”.",
     why: "Cine vede totul din prima compară corect. Costul aflat la final e o păcăleală, chiar dacă aduce bani.",
+    fel: {
+      altceva: {
+        fix: "Scrie prețul întreg, cu taxe, și ce intră în el. Fără „preț în privat”.",
+      },
+    },
   },
   r20: {
     name: "Prețul tăiat e adevărat",
@@ -303,6 +431,13 @@ const R_META = {
     citit: R_READ,
     fix: "Scrie ziua și ora la care se termină oferta, dacă chiar se termină atunci. Altfel, scoate graba.",
     why: "Graba falsă îi ia omului timpul de gândire, iar câștigul e mic sau zero.",
+    fel: {
+      altceva: {
+        src: "Legea 363/2007, anexa 1, practici înșelătoare, punctul 7: cine vinde ceva n-are voie să spună fals că oferta ține foarte puțin. Pentru orice altceva, e o linie roșie din regulile noastre comune: nu grăbim pe nimeni cu un termen inventat.",
+        fix: "Scrie până când, dacă termenul e adevărat. Altfel, scoate graba.",
+        why: "Graba falsă îi ia omului timpul de gândire. Când o descoperă, nu te mai crede nici la cea adevărată.",
+      },
+    },
   },
   r23: {
     name: "Stocul mic e adevărat",
@@ -316,6 +451,14 @@ const R_META = {
     citit: R_READ,
     fix: "Scrie câte bucăți sunt cu adevărat în stoc. Altfel, scoate propoziția.",
     why: "„Ultimele bucăți” la tot magazinul nu mai crede nimeni.",
+    fel: {
+      altceva: {
+        name: "Locurile puține sunt adevărate",
+        bad: "Nu spui câte locuri sau bucăți sunt cu adevărat",
+        fix: "Scrie câte sunt cu adevărat. Altfel, scoate propoziția.",
+        why: "„Ultimele locuri”, spus de fiecare dată, nu mai crede nimeni.",
+      },
+    },
   },
   r24: {
     name: "„Gratuit” fără ascunzișuri",
@@ -356,6 +499,11 @@ const R_META = {
     citit: R_READ,
     fix: "Scrie lângă preț cât se plătește, cât de des și cum se oprește.",
     why: "Banii luați din uitare nu sunt un acord.",
+    fel: {
+      altceva: {
+        fix: "Scrie cât se plătește, cât de des și cum se oprește.",
+      },
+    },
   },
   r27: {
     name: "Fiecare promisiune are dovadă",
@@ -370,6 +518,16 @@ const R_META = {
     fix: "Scoate afirmația sau spune doar ce poți dovedi: un fapt măsurat, în loc de „cel mai bun”.",
     why: "„Cel mai bun”, „nr. 1”, „garantat” sau „testat” fără hârtie se întorc împotriva ta.",
     q: "Fă lista afirmațiilor care cer dovadă: superlative („cel mai”, „nr. 1”, „lider”), „garantat”, „testat”, „recomandat de medici”, cifre de rezultat, comparații cu alții. Pentru fiecare, vezi dacă dovada e scrisă la DOVEZILE AUTORULUI sau în text. O exagerare evidentă, pe care nimeni nu o ia la propriu, nu cere dovadă. DA dacă nu există astfel de afirmații ori toate au dovadă.",
+    fel: {
+      altceva: {
+        name: "Ce spui ca sigur are dovadă",
+        bad: "Spui ceva ca sigur, fără dovadă",
+        src: "Legea 363/2007, art. 11, când vinzi ceva: dovada pentru ce afirmi o aduci tu. Pentru orice text: O’Keefe și Hoeken, Frontiers in Psychology, 2021, mai multe dovezi conving mai bine decât puține (r = 0,225, 31 de comparații).",
+        fix: "Spune de unde știi sau scrie doar ce poți arăta: un fapt, în loc de „cel mai bun” sau „studiile arată”.",
+        why: "„Studiile arată” sau „nr. 1”, fără sursă, te fac greu de crezut.",
+        q: "Fă lista lucrurilor spuse ca sigure și care cer dovadă: „cel mai”, „nr. 1”, „garantat”, „dovedit”, cifre, studii, comparații, lucruri spuse despre alții. Pentru fiecare, vezi dacă dovada sau sursa e scrisă la DOVEZILE AUTORULUI sau în text. Prețul, ora și locul, o urare, o părere spusă ca părere și o exagerare evidentă nu cer dovadă. DA dacă nu există astfel de lucruri ori toate au dovadă.",
+      },
+    },
   },
   r28: {
     name: "Fără promisiuni de sănătate nepermise",
@@ -383,6 +541,12 @@ const R_META = {
     citit: R_READ,
     fix: "Scoate promisiunea. Spune ce este produsul și ce conține.",
     why: "O promisiune de vindecare face rău unui om bolnav și îți închide contul de reclame.",
+    fel: {
+      altceva: {
+        fix: "Scoate promisiunea. Spune ce este sau ce faci, fără să promiți că vindecă.",
+        why: "O promisiune de vindecare face rău unui om bolnav, oricât de bine e spusă.",
+      },
+    },
   },
   r29: {
     name: "Recenziile sunt adevărate și spui cum le verifici",
@@ -396,6 +560,14 @@ const R_META = {
     citit: R_READ,
     fix: "Folosește doar recenzii de la clienți adevărați. Pe pagină, scrie și cum verifici că sunt ale lor.",
     why: "Recenziile slabe, lăsate la vedere, fac credibile pe cele bune.",
+    fel: {
+      altceva: {
+        name: "Părerile altora sunt adevărate",
+        bad: "Părerile altora nu sunt confirmate",
+        fix: "Folosește doar păreri de la oameni adevărați, cu voia lor.",
+        why: "Cine citește poate întreba cine a spus asta. La o părere inventată, nu e nimeni de întrebat.",
+      },
+    },
   },
   r30: {
     name: "Frica vine cu o ieșire",
@@ -407,6 +579,11 @@ const R_META = {
     fix: "Spune pericolul la mărimea lui adevărată și un pas pe care omul îl poate face azi. Altfel, scoate-l.",
     why: "Frica fără ieșire doar apasă, iar cea umflată e interzisă.",
     q: "Dacă materialul vorbește de un pericol sau de o pierdere: e pericolul real, spus la mărimea lui, și îi spune omului un pas concret pe care îl poate face, nu doar „cumpără”? NA dacă nu apare niciun pericol.",
+    fel: {
+      altceva: {
+        q: "Dacă materialul vorbește de un pericol sau de o pierdere: e pericolul real, spus la mărimea lui, și îi spune omului un pas concret pe care îl poate face? NA dacă nu apare niciun pericol.",
+      },
+    },
   },
   r31: {
     name: "Fără milă, vină sau rușine",
@@ -421,6 +598,14 @@ const R_META = {
     fix: "Scoate mila, vina sau rușinea. Spune ce câștigă omul, nu ce pățești tu.",
     why: "Vina apăsată pe față se întoarce împotriva celui care o folosește.",
     q: "Cere textul cumpărătura din milă, vină sau rușine („închidem dacă nu cumpărați”, „o mamă bună ar lua”, „ți-e rușine cu…”)? DA dacă nu există așa ceva.",
+    fel: {
+      altceva: {
+        bad: "Îl împinge pe om cu milă, vină sau rușine",
+        src: "Linie roșie din regulile noastre comune: fără rușine sau vină fără temei. Când vinzi ceva, ține și de lege: Legea 363/2007, anexa 1, practici agresive, punctul 7.",
+        fix: "Scoate vina sau rușinea. Spune simplu de ce e nevoie și ce poate face omul.",
+        q: "Îl face materialul pe om să se simtă vinovat, rușinat sau dator ca să facă ce i se cere („o mamă bună ar veni”, „numai tu n-ai plătit”, „ne dezamăgești”)? O nevoie adevărată, spusă simplu, e în regulă. DA dacă nu există așa ceva.",
+      },
+    },
   },
   r32: {
     name: "Nu îi spui omului ceva despre el",
@@ -490,7 +675,7 @@ const R_META = {
   r37: {
     name: "Drepturile din lege nu sunt cadouri",
     bad: "Un drept din lege e dat drept cadou",
-    la: R_WORDS,
+    la: R_SELLS,
     by: "judecat",
     ev: "lege",
     stop: true,
@@ -504,7 +689,7 @@ const R_META = {
   r38: {
     name: "Ai acord pentru oameni, muzică și poze străine",
     bad: "Nu e confirmat acordul pentru oameni, muzică sau poze",
-    la: R_ALL.filter((k) => k !== "reclama-text"),
+    la: rNot(R_ALL, "reclama-text", "reclama-google"),
     by: "om",
     ev: "lege",
     src: "Codul civil, art. 73: omul poate interzice folosirea chipului și a vocii lui. Regulamentul (UE) 2016/679, art. 7: dovada acordului o păstrezi tu. TikTok și Meta: licențele muzicii din aplicație nu acoperă reclamele, în afară de biblioteca lor comercială.",
@@ -512,6 +697,15 @@ const R_META = {
     citit: R_READ,
     fix: "Cere acordul în scris, cu cuvântul „reclamă” în el. Ia muzica din biblioteca pentru firme a aplicației.",
     why: "Un like, o etichetare sau o comandă nu sunt un acord.",
+    fel: {
+      altceva: {
+        name: "Ai acordul oamenilor din imagine",
+        bad: "Nu e confirmat acordul oamenilor din imagine",
+        src: "Codul civil, art. 73: omul poate interzice folosirea chipului și a vocii lui. Regulamentul (UE) 2016/679, art. 7: dovada acordului o păstrezi tu. O poză luată de pe internet are de obicei un autor.",
+        fix: "Cere acordul celor care se văd, înainte să arăți imaginea. La copii, cere-l părinților.",
+        why: "Că cineva s-a lăsat pozat nu înseamnă că vrea să fie arătat peste tot.",
+      },
+    },
   },
   r39: {
     name: "Reclama și pagina spun același lucru",
@@ -528,7 +722,7 @@ const R_META = {
   r40: {
     name: "„Eco” doar cu un fapt dovedit",
     bad: "Lauda despre mediu nu are un fapt lângă ea",
-    la: R_WORDS,
+    la: R_SELLS,
     by: "numarat",
     ev: "lege",
     stop: true,
@@ -541,7 +735,7 @@ const R_META = {
   r41: {
     name: "Produsul are voie pe platformă",
     bad: "Produsul poate fi interzis pe platformă",
-    la: R_ADS,
+    la: [...R_ADS, ...R_SEARCH],
     by: "judecat",
     ev: "regulă de platformă",
     stop: true,
@@ -551,11 +745,22 @@ const R_META = {
     fix: "Caută întâi categoria ta în regulile platformei. La suplimente, slăbire și alcool, arată reclama numai celor peste 18 ani.",
     why: "O categorie interzisă îți poate închide contul, orice ai scrie în text.",
     q: "Ce fel de produs e? NU dacă e tutun, nicotină, țigară electronică, armă, drog, produs pentru plăcere sexuală, medicament cu rețetă sau cutie-surpriză care promite lucruri scumpe. Dacă e supliment, produs de slăbit, alcool, medicament fără rețetă sau dispozitiv medical, răspunde DA și spune la „de_ce” că reclama merge numai către 18+ și poate cere acte. DA pentru restul.",
+    fel: {
+      "reclama-google": {
+        name: "Produsul are voie în reclamele Google",
+        bad: "Produsul poate fi interzis la Google",
+        src: "Regulile Google Ads, citite la 22 decembrie 2026: nu primesc tutun, țigări electronice, arme, explozibili și droguri. Medicamentele cu rețetă cer aprobare și depind de țară. Alcoolul are voie în România, cu condiții, iar jocurile de noroc, doar cu licență. Lista nu e completă.",
+        link: "https://support.google.com/adspolicy/answer/6014299?hl=en",
+        fix: "Caută întâi categoria ta în regulile Google Ads. La alcool, medicamente și jocuri de noroc, citește ce condiții sunt.",
+        why: "O categorie interzisă îți poate opri contul, orice ai scrie în titluri.",
+        q: "Ce fel de produs sau serviciu e? NU dacă e tutun, nicotină, țigară electronică, armă, muniție, exploziv, drog sau medicament cu rețetă. Dacă e alcool, supliment, produs de slăbit, medicament fără rețetă, joc de noroc sau produs pentru adulți, răspunde DA și spune la „de_ce” că Google are condiții pentru el. DA pentru restul.",
+      },
+    },
   },
   r42: {
     name: "Scris normal, fără strigăte",
     bad: "Textul strigă",
-    la: [...R_ADS, "pagina-produs"],
+    la: [...R_ADS, "pagina-produs", ...R_ANY],
     by: "numarat",
     ev: "regulă de platformă",
     src: "Google Ads și TikTok nu permit cuvinte întregi cu majuscule, semne repetate („!!!”) sau simboluri puse în loc de litere. Meta scrie că oamenii le leagă de spam.",
@@ -563,6 +768,15 @@ const R_META = {
     citit: R_READ,
     fix: "Scrie ca într-o propoziție obișnuită, cu literă mare doar la început și un singur semn la final.",
     why: "„REDUCERI!!!” arată a spam. „Reduceri de 20% până duminică” spune ceva.",
+    fel: {
+      altceva: {
+        ev: "practică",
+        src: "Practică: un text numai cu majuscule și cu „!!!” seamănă cu mesajele de care oamenii se feresc. Meta scrie, despre numele de produse, că oamenii pot lega majusculele de spam. Un titlu scurt cu majuscule e în regulă.",
+        link: null,
+        fix: "Scrie ca într-o propoziție obișnuită, cu un singur semn la final.",
+        why: "Când totul strigă, nu se mai vede ce e important.",
+      },
+    },
   },
   r43: {
     name: "Pagina are ce cere legea în România",
@@ -610,22 +824,176 @@ const R_META = {
     fix: "Scrie-le împreună: „4,8 din 5, din 212 recenzii”. Dacă sunt puține, spune câte.",
     why: "O notă singură ascunde câți oameni au votat. Poate fi din trei păreri.",
   },
+  r47: {
+    name: "Titlurile și descrierile încap la Google",
+    bad: "Un titlu sau o descriere nu încape la Google",
+    la: R_SEARCH,
+    by: "numarat",
+    ev: "regulă de platformă",
+    stop: true,
+    src: "Google Ads, „About responsive search ads”: titlul are cel mult 30 de caractere, iar descrierea cel mult 90 („support up to 30 characters”, „up to 90 characters each”). Limita e aceeași în orice limbă. Numărăm și spațiile, iar ă, â, î, ș și ț câte unul.",
+    link: "https://support.google.com/google-ads/answer/7684791?hl=en",
+    citit: R_READ,
+    fix: "Scoate întâi vorbele care nu spun nimic („acum”, „de calitate”, „pentru tine”). Dacă tot nu încape, împarte ideea în două titluri.",
+    why: "Google nu primește un rând mai lung, deci reclama nu pornește.",
+  },
+  r48: {
+    name: "Sunt destule titluri și descrieri",
+    bad: "Sunt prea puține titluri sau descrieri",
+    la: R_SEARCH,
+    by: "numarat",
+    ev: "regulă de platformă",
+    stop: true,
+    src: "Google Ads, „About responsive search ads”: cel puțin 3 titluri și 2 descrieri, cel mult 15 și 4. Cu cât sunt mai multe și mai diferite, cu atât Google are din ce alege. Pragul de 8 titluri și 3 descrieri e al nostru.",
+    link: "https://support.google.com/google-ads/answer/7684791?hl=en",
+    citit: R_READ,
+    fix: "Mai scrie titluri, fiecare cu altă idee: ce este, la ce folosește, un fapt, prețul, livrarea, ce face omul.",
+    why: "Google alege singur ce titluri vede fiecare om. Din trei, nu are ce alege.",
+  },
+  r49: {
+    name: "Titlurile spun lucruri diferite",
+    bad: "Două titluri spun același lucru",
+    la: R_SEARCH,
+    by: "judecat",
+    ev: "practică",
+    src: "Google Ads, „About Ad Strength”, citită la 22 decembrie 2026: cere titluri și descrieri unice și spune să nu repeți aceleași cuvinte, fraze sau idei. E sfatul platformei; n-am găsit un test făcut de altcineva.",
+    fix: "Păstrează-l pe cel mai limpede. În locul celuilalt pune o idee nouă: un fapt, prețul, livrarea, ce face omul.",
+    why: "Google pune până la trei titluri unul lângă altul. Dacă spun același lucru, ai pierdut un loc.",
+    q: "Grupează titlurile după ideea lor, nu după cuvinte: „Rucsac încăpător” și „Mult loc în rucsac” sunt aceeași idee. NU dacă măcar două titluri spun același lucru cu alte vorbe; citează-le pe amândouă, despărțite cu „ / ”. DA dacă fiecare aduce altceva.",
+  },
+  r50: {
+    name: "Cuvintele căutate apar în câteva titluri, nu în toate",
+    bad: "Cuvintele căutate nu stau bine în titluri",
+    la: R_SEARCH,
+    by: "numarat",
+    ev: "practică",
+    src: "Google Ads, „About responsive search ads” și „About Ad Strength”, citite la 22 decembrie 2026: pune măcar un cuvânt căutat în titluri, întreg, în același titlu, și scrie titluri cât mai diferite. Pragul „în cel mult două din trei titluri” e al nostru.",
+    fix: "Pune cuvintele căutate, spuse firesc, în 2–4 titluri. Restul titlurilor spun altceva.",
+    why: "Omul se uită după vorbele pe care le-a căutat. Dacă le vede în fiecare titlu, nu află nimic în plus.",
+  },
+  r51: {
+    name: "Măcar un titlu spune un fapt despre ce vinzi",
+    bad: "Niciun titlu nu spune un fapt",
+    la: R_SEARCH,
+    by: "judecat",
+    ev: "practică",
+    src: "Google Ads, „Write successful text ads”, citită la 22 decembrie 2026: spune ce te face diferit. Legea „Cuvintele concrete” din atlas: ajută, dar puțin. N-am găsit un test independent pe titluri din căutare.",
+    fix: "Scrie într-un titlu ceva ce omul poate verifica: mărimea, materialul, locul, programul, câți ani de garanție.",
+    why: "În lista de rezultate, multe reclame zic „calitate” și „prețuri bune”. Un fapt te deosebește.",
+    q: "Citează titlul care spune un fapt despre produs sau serviciu, ceva ce omul poate verifica: mărime, material, loc, program, termen, ce e inclus. „De calitate”, „profesionist”, „cel mai bun” și „prețuri mici” nu sunt fapte. DA dacă există cel puțin un astfel de titlu.",
+  },
+  r52: {
+    name: "Prețul sau oferta apare într-un titlu",
+    bad: "Prețul lipsește din titluri",
+    la: R_SEARCH,
+    by: "numarat",
+    ev: "practică",
+    src: "Google Ads, „Write successful text ads”, citită la 22 decembrie 2026: pune prețul, oferta și ce ai doar tu, ca omul să aibă după ce hotărî. E sfatul platformei și nu dă nicio cifră.",
+    fix: "Scrie într-un titlu prețul întreg sau oferta, exact cum e pe pagină.",
+    why: "Cine vede prețul știe la ce se duce. Cine nu și-l permite apasă mai rar, iar tu plătești clicurile.",
+  },
+  r53: {
+    name: "Măcar un titlu spune ce să facă omul",
+    bad: "Niciun titlu nu spune ce să facă omul",
+    la: R_SEARCH,
+    by: "numarat",
+    ev: "practică",
+    src: "Google Ads, „Write successful text ads”, citită la 22 decembrie 2026: spune limpede pasul următor. Pe reclame TV, cele care cereau un pas anume au adus mai multe vizite în minutele de după (Liaukonyte, Teixeira și Wilbur, Marketing Science, 2015).",
+    fix: "Adaugă un titlu cu pasul următor: „Alege mărimea pe site”, „Cere o ofertă”, „Programează o vizită”.",
+    why: "Cine a căutat e gata să facă ceva. Spune-i ce poate face dacă apasă.",
+  },
+  r54: {
+    name: "Fiecare titlu se înțelege singur",
+    bad: "Un titlu nu se înțelege singur",
+    la: R_SEARCH,
+    by: "judecat",
+    ev: "regulă de platformă",
+    src: "Google Ads, „About responsive search ads”: titlurile și descrierile pot apărea în orice ordine și nu toate odată („may appear in any order”). „Style and spelling”: un rând care nu are sens nu e primit.",
+    link: "https://support.google.com/adspolicy/answer/14848297?hl=en",
+    citit: R_READ,
+    fix: "Rescrie-l ca un gând întreg, fără „și”, „de aceea” sau „acesta” legate de alt rând.",
+    why: "Google amestecă rândurile. Un titlu care continuă altul ajunge singur pe ecran.",
+    q: "Citește fiecare titlu și fiecare descriere ca și cum ar fi singure pe ecran, apoi lângă altele alese la întâmplare. NU dacă măcar un rând n-are sens fără altul sau spune ceva greșit lângă altul; citează-l. DA dacă toate stau singure.",
+  },
+  r55: {
+    name: "Scris cum cere Google",
+    bad: "Ceva din text nu e primit de Google",
+    la: R_SEARCH,
+    by: "numarat",
+    ev: "regulă de platformă",
+    stop: true,
+    src: "Google Ads, „Editorial”: fără cuvinte întregi cu majuscule, semne repetate („flowers!!”), emoji, simboluri în loc de litere, număr de telefon, text tăiat sau „click aici”. „Clickbait ads”: fără „n-o să-ți vină să crezi”. Un cod de reducere, o prescurtare sau o marcă pot rămâne cu majuscule.",
+    link: "https://support.google.com/adspolicy/answer/6021546?hl=en",
+    citit: R_READ,
+    fix: "Scrie ca într-o propoziție obișnuită. Telefonul îl pui în Google la „elemente de apel”, nu în text.",
+    why: "Google respinge rândul, iar reclama poate sta pe loc până îl schimbi.",
+  },
+  r56: {
+    name: "Pagina pe care o deschide spune același lucru",
+    bad: "Pagina spune altceva decât reclama",
+    la: R_SEARCH,
+    by: "om",
+    ev: "regulă de platformă",
+    src: "Google Ads, „Unavailable offers”: nu e voie să promiți un produs, un preț sau o ofertă pe care omul nu le găsește ușor pe pagină și nici un produs care nu e în stoc. „Destination requirements”: pagina trebuie să meargă, și pe telefon.",
+    link: "https://support.google.com/adspolicy/answer/15937063?hl=en",
+    citit: R_READ,
+    fix: "Deschide pagina de pe telefon și compară: produsul, prețul, reducerea, stocul. Repară pagina sau reclama.",
+    why: "Omul care găsește altceva decât i s-a promis pleacă, iar clicul l-ai plătit.",
+  },
+  r57: {
+    name: "O singură idee de ținut minte",
+    bad: "Sunt prea multe idei deodată",
+    la: R_ANY,
+    by: "judecat",
+    ev: "practică",
+    src: "Rogers și Lasky-Fink, Boston Globe, 2020, și Behavioral Scientist, 2023: același e-mail, trimis la 7.002 oameni, a adus 4,8% răspunsuri când avea 49 de cuvinte și 2,7% când avea 127. E povestit de autori; n-am găsit articolul într-o revistă de știință. Câte idei încap n-a măsurat nimeni: „una” e practică.",
+    fix: "Scrie într-o propoziție ce vrei să țină minte omul. Ce n-o ajută, scoți sau trimiți altă dată.",
+    why: "Când toate par importante, omul nu știe pe care s-o țină minte.",
+    q: "Spune în cel mult 10 cuvinte ce ar trebui să țină minte omul. NU dacă materialul împinge la fel de tare două lucruri fără legătură între ele; citează-l pe al doilea. La un meniu, un program sau o listă, DA dacă tot ce e acolo răspunde la aceeași întrebare. La un nume, DA dacă spune un singur lucru.",
+  },
+  r58: {
+    name: "Un singur pas următor, limpede",
+    bad: "Nu e limpede ce are de făcut omul",
+    la: R_ANY,
+    by: "judecat",
+    ev: "practică",
+    src: "Liaukonyte, Teixeira și Wilbur, Marketing Science, 2015, dar pe reclame TV: cele care cereau un pas anume au adus mai multe vizite în minutele de după. La mesaje, discursuri sau afișe n-am găsit un test, deci aici e practică.",
+    fix: "Încheie cu o singură cerere: ce face omul, unde și până când. De pildă: „Răspunde-mi până joi cu ora care ți se potrivește.”",
+    why: "Cine e de acord are nevoie să știe ce face acum. Două cereri se încurcă între ele.",
+    q: "La CE VREA AUTORUL scrie ce ar trebui să facă omul după; dacă nu scrie nimic, o scoți din material. Se înțelege ce are de făcut, un singur lucru, ușor de făcut pe loc? NU dacă cererea lipsește, e ascunsă sau sunt mai multe la fel de tari. NA dacă materialul doar informează, urează sau numește ceva și nu trebuie să ceară nimic.",
+  },
+  r59: {
+    name: "Omul are tot ce-i trebuie ca să facă pasul",
+    bad: "Lipsește ceva ce omul trebuie să știe",
+    la: R_ANY,
+    by: "judecat",
+    ev: "practică",
+    src: "Practică. Legea „Fricțiunea” din atlas ține în studii: un pas în plus schimbă ce fac oamenii. Studiile ei sunt pe comenzi și abonamente, nu pe mesaje.",
+    fix: "Adaugă ce lipsește: când, unde, cât costă, cât durează, pe cine întreabă.",
+    why: "Dacă trebuie să mai întrebe ceva, omul amână și poate uita.",
+    q: "Citește ca omul căruia îi e făcut materialul. Ce ar trebui să mai întrebe înainte să facă pasul: când, unde, cât costă, cât durează, cine e, cum ajunge, până când? NU dacă lipsește ceva fără de care nu poate face pasul; citează cererea și spune la „de_ce” ce lipsește. NA dacă nu i se cere nimic.",
+  },
 };
 const R_JUDGE = Object.keys(R_META).filter((k) => R_META[k].by === "judecat");
 const R_FOR = (kind) => Object.keys(R_META).filter((k) => R_META[k].la.includes(kind));
-const rRule = (id, ok, detail, x) => ({
-  id,
-  name: R_META[id].name,
-  ok,
-  detail: detail || "",
-  ev: R_META[id].ev,
-  src: R_META[id].src,
-  why: R_META[id].why,
-  fix: R_META[id].fix,
-  ...(R_META[id].link ? { link: R_META[id].link, citit: R_META[id].citit } : {}),
-  ...(R_META[id].stop ? { stop: true } : {}),
-  ...(x || {}),
-});
+/* regula, cu vorbele potrivite felului ăsta de material */
+const rMeta = (id, kind) => ({ ...R_META[id], ...(R_META[id].fel?.[kind] || {}) });
+const rRule = (id, kind, ok, detail, x) => {
+  const M = rMeta(id, kind);
+  return {
+    id,
+    name: M.name,
+    ok,
+    detail: detail || "",
+    ev: M.ev,
+    src: M.src,
+    why: M.why,
+    fix: M.fix,
+    ...(M.link ? { link: M.link, citit: M.citit } : {}),
+    ...(M.stop ? { stop: true } : {}),
+    ...(x || {}),
+  };
+};
 
 /* ---------- bani, procente, date ---------- */
 const moneyNum = (s) => {
@@ -652,7 +1020,7 @@ const R_CUT = new RegExp(
     "pret(?:ul|uri|urile)? (?:vechi|initial|redus|reduse|special|speciale|promotional|promotionale)",
     "redus(?:a|e)? (?:de la|cu|la)\\s+\\d",
     /* „reducerea timpului de gătit” nu e o ofertă; „reducerea prețului” și „reducerea săptămânii” sunt */
-    "\\breducer(?:e|ea|i|ile|ii)\\b(?! (?:activa )?(?:a |al |de )?(?:zgomot|consum|risc|stres|obose|vibrat|pierder|frecar|emisi|greut|durer|ridur|inflam|grasim|temperatur|umidit|timp|factur|poft|febr|miros|praf))(?! (?:a )?(?!pret|sezon|anul|client|produs|comenz)[a-z]+(?:ului|ilor|elor)\\b)",
+    "\\breducer(?:e|ea|i|ile|ii)\\b(?! (?:activa )?(?:a |al |de )?(?:zgomot|consum|risc|stres|obose|vibrat|pierder|frecar|emisi|greut|durer|ridur|inflam|grasim|temperatur|umidit|timp|factur|poft|febr|miros|praf|cheltuiel|costur|personal|taxe|impozit|deseu|trafic|accident|polu|somaj|datori))(?! (?:a )?(?!pret|sezon|anul|client|produs|comenz)[a-z]+(?:ului|ilor|elor)\\b)",
     "\\b(?:discount|scont|promotie|promotii|promotia(?! (?:19|20)\\d\\d)|black friday|lichidare|soldare)\\b",
     "(?<!\\d\\s?)-\\s?\\d{1,2}\\s?%",
     "\\d{1,2}\\s?% (?:reducere|mai ieftin|discount|off)",
@@ -701,7 +1069,8 @@ const R_HEALTH = [
   `(?:alin|alina|alinam|reduc|reduce|reducem|scad|scade|scadem|regleaza|reglam|elimina|eliminam|opreste|oprim|scapa|scapi|te scapa) (?:[a-z]+ ){0,2}(?:${R_ILL})[a-z]*`,
   "(?:reduce|scade|regleaza|scad|reduc) (?:rapid |usor |natural )?(?:tensiunea(?: arteriala)?|hormonii)(?! (?:electrica|musculara|curelei|arcului|de (?:la|iesire|intrare)|din|pe) )",
   `(?:curata|detoxifica|regenereaza) (?:[a-z]+ ){0,1}(?:${R_ORGAN})[a-z]*`,
-  "tratament (?:pentru|impotriva) (?!par|piele|lemn|metal|suprafete|parchet|textile)",
+  /* „are nevoie de un tratament pentru…” vorbește de un bolnav, nu laudă un produs */
+  `(?<!\\b(?:nevoie de|urmeaza|urmez|face|fac|facut|incepe|incep|bani pentru|sub|costa|costul) (?:un |acest )?)tratament (?:pentru|impotriva) (?:[a-z]+ ){0,2}(?:${R_ILL}|leucemi|tensiun|sforait|cader)[a-z]*`,
   "elimina (?:toxinele|grasim[a-z]*|celulita|durerea|depresia|anxietatea)",
   "detoxific[a-z]*",
   "slabesti|(?<!nu )(?<!se )slabeste|slabit (?:rapid|usor)|slabire(?:a)? (?:rapida|garantata|usoara|fara efort)",
@@ -744,7 +1113,7 @@ const R_HURRY = [
   "pret(?:ul|urile) (?:va creste|vor creste|creste|cresc|urca|revine|revin|se intoarce|se intorc|se scumpeste)(?! (?:cu|in functie|odata) )|revine la pret[a-z]*|(?:de )?maine (?:e|este|va fi|o sa fie) mai scump[a-z]*",
   "(?:mai ai|mai sunt|au mai ramas|mai raman)(?: doar| numai)? \\d+ (?:de )?(?:ore|zile|minute)(?! (?:de (?!reducer|ofert|promoti|pret)|pana la (?:craciun|paste|revelion|sarbatori|vacanta) ))",
   "inscrieri(?:le)? se inchid|se inchid(?:e)? (?:inscrierile|inscrierea|comenzile|rezervarile)",
-  "nu mai prinzi (?:oferta|pretul|reducerea)|grabeste te|grabiti va|nu rata (?:oferta|ocazia|sansa|reducerea|reducerile|promotia|pretul)|nu rata(?= $)|profita acum",
+  "nu mai prinzi (?:oferta|pretul|reducerea)|grabeste te|grabiti va|nu rata(?:ti)? (?:oferta|ocazia|sansa|reducerea|reducerile|promotia|pretul)|nu rata(?:ti)?(?= $)|profita(?:ti)? acum",
   "oferta limitata|timp limitat|perioada limitata|(?:inainte )?sa (?:nu )?fie prea tarziu|cat mai e timp|pana epuizam|contra (?:timp|cronometru)",
 ].join("|");
 /* mulțimea care se uită „chiar acum”: aproape mereu un număr scos de un program */
@@ -756,7 +1125,7 @@ const R_NOT_STOCK =
 const R_STOCK = [
   "ultimele (?:\\d+ )?(?:bucati|produse|perechi|locuri|piese|bilete|camere)|ultima (?:bucata|pereche|camera)|ultimul (?:loc|bilet)",
   "stoc(?:ul)? (?:e |este )?(?:foarte |aproape )?(?:limitat|redus|mic|epuizat)|aproape epuizat|(?:stocul|stocurile|marimile|bucatile) se epuizeaza|se epuizeaza stocul",
-  "(?:locuri|locurile|bucati|bucatile) (?:sunt )?limitate|(?:numar|in numar) limitat(?: de [a-z]+)?|cantitat(?:e|ea|i|ile) (?:e |este |sunt )?limitat(?:a|e)",
+  "locurile se (?:ocupa|dau) (?:repede|rapid|pe loc)|(?:locuri|locurile|bucati|bucatile) (?:sunt )?limitate|(?:numar|in numar) limitat(?: de [a-z]+)?|cantitat(?:e|ea|i|ile) (?:e |este |sunt )?limitat(?:a|e)",
   `(?:mai (?:sunt|avem|raman|au ramas)|au (?:mai )?ramas)(?: doar| numai)? \\d+(?!\\d| (?:de )?(?:${R_NOT_STOCK}))`,
   "mai ai(?: doar| numai)? \\d+ (?:de )?(?:locuri|bucati|bilete|camere|perechi|produse|piese)",
   "(?:doar|numai|mai sunt|mai avem|au (?:mai )?ramas)(?: doar| numai)? (?:cateva|putine) (?:bucati|locuri|bilete|camere|perechi|produse|piese)|putine bucati",
@@ -823,6 +1192,9 @@ function adSaid(text, hit) {
   return t.slice(W[i].index, end.index + end[0].length).replace(/\s+/g, " ");
 }
 
+/* cuvintele găsite cu care începe un verdict, întregi: între ghilimele pot fi și două puncte */
+const adQuoted = (detail) => (/^„[^”]*”(?:, „[^”]*”)*(?=: )/.exec(String(detail ?? "")) || [""])[0];
+
 /* ---------- contrastul dintre două culori (WCAG) ---------- */
 const lumOf = (hex) => {
   const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || "").trim());
@@ -852,6 +1224,26 @@ const adSents = (t) =>
     .map((s) => s.trim())
     .filter((s) => /[\p{L}\p{N}]/u.test(s));
 
+/* ce strigă într-un text: majuscule, semne repetate, litere stricate dinadins. known: numele scrise dinadins cu majuscule;
+   codurile cu cifre nu se numără */
+const rShout = (text, known) => ({
+  caps: [
+    ...new Set(
+      (text.match(/(?<![\p{L}\p{N}])\p{Lu}{4,}(?![\p{L}\p{N}])/gu) || []).filter(
+        (w) => !known.has(foldKeep(w)),
+      ),
+    ),
+  ],
+  marks: [...new Set(text.match(/[!?]{2,}/g) || [])],
+  odd: [
+    ...new Set(
+      text.match(
+        /(?:\p{L}\.){4,}|(?<![\p{L}\p{N}])(?:\p{L}{1,4}[@$€0]\p{L}{2,}|0\p{L}{3,})(?![\p{L}\p{N}-]*\.\p{L})/gu,
+      ) || [],
+    ),
+  ],
+});
+
 /* o adresă: „str. Lungă 5”, „Aleea Florilor 2”, „satul Vale”; „ești sătul” și „o problemă comună” nu sunt, de aceea numele
    de după se cere cu literă mare */
 const adWhere = (t) =>
@@ -859,12 +1251,15 @@ const adWhere = (t) =>
     String(t ?? ""),
   );
 
-/* o: {kind, what, head, text, price:{now,old,min30,ship,end}, confirm:{…}, proof, platforms:[…]}
+/* o: {kind, what, head, text, price:{now,old,min30,ship,end}, confirm:{…}, proof, platforms:[…], pics: câte imagini are;
+   la Google: search (cuvintele căutate) și page (pagina pe care o deschide); la „altceva”: then (ce face omul după)}
    look: ce a citit Claude din imagini: [{i, t, h, fg, bg, main}] (i = a câta imagine; h = înălțimea literei mici, în %
    din lățimea imaginii). Două feluri de reguli nu sunt nici trecute, nici picate: un: true, când nu s-a putut verifica, și
    asks: căsuța, când răspunsul îl știe doar omul și n-a confirmat încă. */
 function checkAd(o, look) {
   const kind = o.kind,
+    any = isAny(kind),
+    G = isSearch(kind) ? gRead(o.text) : null,
     applies = R_FOR(kind),
     C = isObj(o.confirm) ? o.confirm : {},
     P = isObj(o.price) ? o.price : {},
@@ -872,16 +1267,19 @@ function checkAd(o, look) {
   const onImage = Array.isArray(look)
     ? look.filter((x) => isObj(x) && String(x.t || "").trim())
     : [];
-  const own = [o.head, o.text].filter((x) => String(x || "").trim()).join("\n");
+  const own = G
+    ? G.all.map((x) => x.t).join("\n")
+    : [o.head, o.text].filter((x) => String(x || "").trim()).join("\n");
   const full = [own, onImage.map((x) => x.t).join("\n")].filter(Boolean).join("\n");
-  const S = adSents(own),
+  /* la Google, fiecare titlu și fiecare descriere e un rând întreg */
+  const S = G ? G.all.map((x) => x.t) : adSents(own),
     W = S.map((s) => words(s).length),
     total = W.reduce((a, b) => a + b, 0);
   const flat = adFlat(full);
   const fold = foldKeep(full);
   const res = [];
   const rule = (id, ok, detail, x) => {
-    if (applies.includes(id)) res.push(rRule(id, ok, detail, x));
+    if (applies.includes(id)) res.push(rRule(id, kind, ok, detail, x));
   };
   const na = (id, why) => rule(id, true, "nu se aplică: " + why, { na: true });
   /* ce știe doar omul: nici trecut, nici picat, până nu bifează (key = căsuța din R_CONFIRM) */
@@ -966,14 +1364,19 @@ function checkAd(o, look) {
 
   /* vorbele */
   const praise = [...flat.matchAll(new RegExp(` (${R_PRAISE})(?= )`, "g"))].map((m) => m[1]);
-  const max = Math.max(1, Math.floor((words(full).length / 100) * 2));
-  rule(
-    "r12",
-    praise.length <= max,
-    praise.length
-      ? `${praise.length} ${praise.length === 1 ? "laudă" : "laude"}: ${q([...new Set(praise)].slice(0, 6))}`
-      : "nicio laudă goală",
-  );
+  const max = any
+    ? Math.max(2, Math.floor((words(full).length / 100) * 3))
+    : Math.max(1, Math.floor((words(full).length / 100) * 2));
+  if (any && praise.length && A_WISH.test(foldKeep([o.what, full].join(" "))))
+    na("r12", "la o urare, laudele sunt la locul lor");
+  else
+    rule(
+      "r12",
+      praise.length <= max,
+      praise.length
+        ? `${praise.length} ${praise.length === 1 ? "laudă" : "laude"}: ${q([...new Set(praise)].slice(0, 6))}`
+        : "nicio laudă goală",
+    );
   const wanted = (lists) =>
       Object.entries(lists)
         .map(([k, list]) => [k, rFind(flat, list)])
@@ -1002,7 +1405,7 @@ function checkAd(o, look) {
       "r14",
       avg <= 16 && !long.length,
       long.length
-        ? `${long.length} ${de(long.length)}${long.length === 1 ? "propoziție" : "propoziții"} peste 30 de cuvinte, de exemplu „${cut(long[0], 90)}”`
+        ? `${adN(long.length, "o propoziție", "propoziții")} peste 30 de cuvinte${long.length === 1 ? "" : ", de exemplu"}: „${cut(long[0], 90)}”`
         : `în medie ${n2(avg)} cuvinte pe propoziție`,
     );
   }
@@ -1029,11 +1432,10 @@ function checkAd(o, look) {
     flat,
     "pret(?:ul)? (?:in|pe|prin) (?:privat|pv|mesaj|dm|inbox)|detalii (?:si pret(?:ul)? )?in (?:privat|dm|mesaj|inbox)|pret(?:ul)? la cerere|cere pretul|scrie ne pentru pret",
   );
-  const shipTalk =
-    /(livr(?:are|ari|am|ez|eaza|at)|transport|curier|ridic(?:are|i|ati)\b|\bse ridica (?:din|de la|personal)|\b(?:il|o|le|ii) iei (?:din|de la)|predare personala|colet|easybox|locker)/.test(
-      fold,
-    );
-  const about = foldKeep([o.what, full].join(" "));
+  const shipWords =
+      /(livr(?:are|ari|am|ez|eaza|at)|transport|curier|ridic(?:are|i|ati)\b|\bse ridica (?:din|de la|personal)|\b(?:il|o|le|ii) iei (?:din|de la)|predare personala|colet|easybox|locker)/,
+    shipTalk = shipWords.test(fold);
+  const about = foldKeep([o.what, o.page, full].join(" "));
   /* la servicii, cursuri, cazare, aplicații, donații și la ce se ia din magazin nu e nimic de livrat */
   const service =
     /(curs(?:ul|uri)?\b|sedint|programar|programeaza|program de|consultat|consultant|servici|service|repar|schimbam|cazare|camera|camere|pe noapte|bilet|inchiri|chiri[ea]|apartament|manoper|abonament|antrenament|spectacol|atelier de|rezerv|salon|in magazin|la magazin|te asteptam|ne gasesti|doneaz|donati|petiti|aplicati[ae]\b|software|hosting|gazduire|gradinit|asigurar|instalator|electrician|deplasare|tuns|coafat|manichiur|masaj|frizer|deschis[aie]?\b|\bprogram:|\be-?book|\bpdf\b|descarc)/.test(
@@ -1049,7 +1451,14 @@ function checkAd(o, look) {
     /(?:livr[a-z]*|transport[a-z]*|curier[a-z]*|easybox|locker)[^.\n]{0,40}?(?:\n[^.\n\d]{0,12})?\d[\d.,]*\s*(?:de\s+)?(?:lei|ron|€|euro|eur)(?![a-z])|\+\s*\d[\d.,]*\s*(?:lei|ron)\s*(?:pentru |la )?(?:livr|transport|curier)|\d[\d.,]*\s*(?:de\s+)?(?:lei|ron) (?:pentru|la) (?:livr|transport|curier)/.test(
       fold,
     );
-  if (hidden.length) rule("r19", false, `${q(hidden)}: prețul se scrie, nu se cere în privat`);
+  if (hidden.length)
+    rule(
+      "r19",
+      false,
+      `${q(hidden)}: prețul se scrie, nu se cere în privat`,
+      any ? { stop: false } : {},
+    );
+  else if (any && money.length) rule("r19", true, "prețul e scris");
   else if (kind === "pagina-produs") {
     const has = money.length > 0,
       ship = shipFree || shipCost;
@@ -1065,6 +1474,15 @@ function checkAd(o, look) {
   } else if (!money.length) na("r19", "nu apare niciun preț");
   else if (kind === "pagina-acasa" || shipTalk || service || monthly || price.ship != null)
     rule("r19", true, `prețul e scris${shipTalk ? ", iar livrarea e pomenită" : ""}`);
+  else if (isSearch(kind))
+    rule(
+      "r19",
+      shipWords.test(foldKeep(o.page)),
+      shipWords.test(foldKeep(o.page))
+        ? "prețul e scris, iar livrarea e pe pagina pe care o deschide"
+        : "ai scris prețul, dar nu găsesc cât costă livrarea: pune-o într-o descriere sau pe pagina pe care o deschide reclama",
+      { stop: false },
+    );
   /* într-o reclamă scurtă livrarea poate sta pe pagină: e un sfat, nu o oprire */
   else
     rule(
@@ -1074,7 +1492,8 @@ function checkAd(o, look) {
       { stop: false },
     );
 
-  const cutTalk = cutIn(full);
+  const said = [...S, ...onImage.map((x) => String(x.t))];
+  const cutTalk = any ? anyCut(said) : cutIn(full);
   if (price.old == null) {
     const N = "(\\d[\\d.,]*)\\s*(?:de\\s+)?(?:lei|ron)?",
       m =
@@ -1166,58 +1585,67 @@ function checkAd(o, look) {
   }
 
   /* „brunch doar în weekend” e un program; „reduceri doar în weekend” grăbește: contează ce mai scrie în propoziție */
-  const near = [...S, ...onImage.map((x) => String(x.t))].map(adFlat);
-  const hurry = rFind(flat, R_HURRY).filter(
-      (x) =>
-        !/^(?:doar|numai) (?:in )?(?:weekend|saptamana|aceasta|luna|perioada)/.test(x) ||
-        near.some(
-          (s) =>
-            s.includes(` ${x} `) && /ofert|reduc|promot|pret|discount|gratis|gratuit|%/.test(s),
+  const rush = any ? anyHurry(said, P.end) : null,
+    near = said.map(adFlat);
+  const hurry = rush
+      ? rush.hits
+      : rFind(flat, R_HURRY).filter(
+          (x) =>
+            !/^(?:doar|numai) (?:in )?(?:weekend|saptamana|aceasta|luna|perioada)/.test(x) ||
+            near.some(
+              (s) =>
+                s.includes(` ${x} `) && /ofert|reduc|promot|pret|discount|gratis|gratuit|%/.test(s),
+            ),
         ),
-    ),
     crowd = rFind(flat, R_CROWD);
+  const dated = rush ? rush.dated : R_DATE.test(fold) || String(P.end || "").trim(),
+    which = q(hurry.slice(0, 3)),
+    noEnd = any
+      ? `${which}: scrie până când, cu ziua, dacă termenul e adevărat. Altfel, scoate graba`
+      : `${which}: scrie ziua și ora la care se termină, dacă chiar se termină atunci. Altfel, scoate graba`;
   if (crowd.length)
     rule(
       "r22",
       false,
-      `${q(crowd.slice(0, 2))}: scoate-l, dacă nu sunt oameni adevărați, numărați chiar acum`,
+      `${q(crowd.slice(0, 2))}: scoate-l, dacă nu sunt oameni adevărați, numărați chiar acum${hurry.length && !dated ? `. ${noEnd}` : ""}`,
     );
   else if (!hurry.length) na("r22", "nu grăbești pe nimeni");
+  else if (!dated) rule("r22", false, noEnd);
+  else if (!C.termen)
+    ask(
+      "r22",
+      "termen",
+      any
+        ? `${which}: confirmă în formular că termenul e adevărat. Altfel, scoate graba`
+        : `${which}: confirmă în formular că oferta chiar se termină atunci. Altfel, scoate graba`,
+    );
+  else rule("r22", true, `${which}: are dată și ai confirmat că e adevărat`);
+  const few = any ? anyStock(said) : null,
+    stock = few ? few.hits : rFind(flat, R_STOCK);
+  if (!stock.length) na("r23", any ? "nu spui că sunt puține" : "nu vorbești de stoc");
   else {
-    const dated = R_DATE.test(fold) || String(P.end || "").trim(),
-      said = q(hurry.slice(0, 3));
-    if (!dated)
-      rule(
-        "r22",
-        false,
-        `${said}: scrie ziua și ora la care se termină, dacă chiar se termină atunci. Altfel, scoate graba`,
-      );
-    else if (!C.termen)
-      ask(
-        "r22",
-        "termen",
-        `${said}: confirmă în formular că oferta chiar se termină atunci. Altfel, scoate graba`,
-      );
-    else rule("r22", true, `${said}: are dată și ai confirmat că e adevărat`);
-  }
-  const stock = rFind(flat, R_STOCK);
-  if (!stock.length) na("r23", "nu vorbești de stoc");
-  else {
-    const counted =
-        stock.some((s) => /\d/.test(s)) ||
-        /(serie|editie) (?:limitata )?(?:de|la) \d+|(?:locuri|cantitate|numar) (?:sunt )?limitat[ae]?[^.\n]{0,25}\d/.test(
-          fold,
-        ),
-      said = q(stock.slice(0, 3));
+    const counted = few
+        ? few.counted
+        : stock.some((s) => /\d/.test(s)) ||
+          /(serie|editie) (?:limitata )?(?:de|la) \d+|(?:locuri(?:le)?|cantitate|numar) (?:sunt )?limitat[ae]?[^.\n]{0,25}\d/.test(
+            fold,
+          ),
+      which = q(stock.slice(0, 3));
     if (!counted)
-      rule("r23", false, `${said}: scrie câte bucăți sunt cu adevărat. Altfel, scoate propoziția`);
+      rule(
+        "r23",
+        false,
+        `${which}: scrie câte ${any || / locuri/.test(` ${foldKeep(stock.join(" "))}`) ? "" : "bucăți "}sunt cu adevărat. Altfel, scoate propoziția`,
+      );
     else if (!C.stoc)
       ask(
         "r23",
         "stoc",
-        `${said}: confirmă în formular că numărul e cel din stocul de azi. Altfel, scoate-l`,
+        any
+          ? `${which}: confirmă în formular că numărul e cel adevărat. Altfel, scoate-l`
+          : `${which}: confirmă în formular că numărul e cel din stocul de azi. Altfel, scoate-l`,
       );
-    else rule("r23", true, `${said}: ai scris numărul și l-ai confirmat`);
+    else rule("r23", true, `${which}: ai scris numărul și l-ai confirmat`);
   }
   const renews = /(abonament(?! la newsletter)|reinnoi[a-z]* automat|se reinnoieste)/.test(fold);
   /* Un preț pe lună e o rată doar când plătești așa un lucru care rămâne al tău. La un program, o grădiniță sau o chirie
@@ -1226,17 +1654,21 @@ function checkAd(o, look) {
       /\b(?:e|este|ramane) (?:al|a) (?:tau|ta)\b|\b(?:il|o|le) (?:iei|duci) acasa|(?<!\b(?:din|pe|cu|prin|la) )\b(?:telefon|televizor|laptop|tableta|frigider|aragaz|masina|motocicleta|trotineta|bicicleta|canapea|mobil[ae]\b|saltea|aspirator|centrala|boiler)/.test(
         about,
       ),
-    rate =
-      /\b\d{1,2} (?:de )?rate\b|\brate (?:fara|egale|lunare|fixe)|(?<!nu )\brata\b|platesti in \d|\bavans\b|\bcredit\b|\bdobanda\b/.test(
-        fold,
-      ) ||
-      (monthly && !service && (goods || (!renews && /\b\d{1,2} (?:de )?luni\b/.test(fold))));
+    rate = any
+      ? A_RATE.test(fold)
+      : /\b\d{1,2} (?:de )?rate\b|\brate (?:fara|egale|lunare|fixe)|(?<!nu )\brata\b|platesti in \d|\bavans\b|(?<!\bcard(?:ul|uri)? de )\bcredit\b|\bdobanda\b/.test(
+          fold,
+        ) ||
+        (monthly && !service && (goods || (!renews && /\b\d{1,2} (?:de )?luni\b/.test(fold))));
   if (!rate) na("r25", "nu apar rate");
   else {
+    /* „300 de lei, în 3 rate de câte 100” între vecini: socoteala iese, deci nu se ascunde nicio dobândă */
+    const even = any && A_PARTS.exec(fold),
+      fair = !!even && money.some((v) => Math.abs(v - even[1] * moneyNum(even[2])) < 1);
     const n = /\b(\d{1,2})\s*(?:de\s+)?(?:rate|luni|plati)/.test(fold),
       sum =
         /(total|in total|pret(?:ul)? (?:intreg|total)|suma totala)/.test(fold) || money.length > 1,
-      cost = /(dobanda|dae|comision|cost(?:ul)? credit)/.test(fold);
+      cost = fair || /(dobanda|dae|comision|cost(?:ul)? credit)/.test(fold);
     rule(
       "r25",
       n && sum && cost,
@@ -1254,7 +1686,8 @@ function checkAd(o, look) {
       monthly &&
       !rate &&
       !/(chiri|apartament|garsonier|camer[ae]|gradinit|cresa|scoala|salari|castig)/.test(about);
-  if (!renews && !likely) na("r26", "nu e abonament");
+  if (any ? !A_RENEW.test(fold) : !renews && !likely)
+    na("r26", any ? "nu se reînnoiește nimic singur" : "nu e abonament");
   else {
     const stopT =
         /(anulez|anulezi|anulare|oprest|opresti|oprit|renunti|renunta|dezabone|fara (?:obligatii|contract))/.test(
@@ -1273,25 +1706,44 @@ function checkAd(o, look) {
         .join(", ")
         ? `scrie lângă preț: ${[money.length ? "" : "cât costă", often ? "" : "cât de des se plătește", stopT ? "" : "cum se oprește"].filter(Boolean).join(", ")}`
         : "suma, ritmul și oprirea sunt scrise",
-      renews ? {} : { stop: false },
+      any || renews ? {} : { stop: false },
     );
   }
 
   /* cinstea */
-  const health = rFind(flat, R_HEALTH).filter(
-    (x) => !(/grasim/.test(x) && R_GREASE.test(about)) && !(/ boli/.test(x) && R_PLANT.test(about)),
+  const health = (any ? anyIll(flat) : rFind(flat, R_HEALTH)).filter(
+    (x) =>
+      !(/grasim/.test(x) && R_GREASE.test(about)) &&
+      !(/ (?:boli|ciuperc)/.test(x) && R_PLANT.test(about)),
   );
   const kilos =
     /(\d+)\s*(?:de\s+)?(?:kg|kilograme)[^.\n]{0,30}\b(?:in|intr-o|pe)\b[^.\n]{0,12}(?:zi|zile|saptaman|luna|luni)/.test(
       fold,
     ) && /(slab|pierz|dai jos|scap)/.test(fold);
-  rule(
-    "r28",
-    !health.length && !kilos,
-    health.length || kilos
-      ? `${q([...health, ...(kilos ? ["kilograme într-un termen"] : [])].slice(0, 4))}: nu e voie la mâncare, suplimente și cosmetice, iar la orice alt produs e interzis dacă nu e adevărat și dovedit; scrie ce este produsul și din ce e făcut`
-      : "n-am găsit nicio promisiune de vindecare",
-  );
+  const heals = q([...health, ...(kilos ? ["kilograme într-un termen"] : [])].slice(0, 4)),
+    heal = any ? anyHeal(fold, health, kilos) : "";
+  if ((health.length || kilos) && anyCare(about))
+    na("r28", "e vorba de îngrijire medicală, nu de un produs care vindecă");
+  else if (any && !heal)
+    rule(
+      "r28",
+      true,
+      health.length || kilos
+        ? "nu promiți nimănui nimic despre sănătate"
+        : "n-am găsit nicio promisiune de vindecare",
+    );
+  else if (heal === "dovada" && C.dovezi) rule("r28", true, `${heals}: ai confirmat că ai dovada`);
+  else if (heal === "dovada")
+    ask("r28", "dovezi", `${heals}: confirmă în formular că ai dovada. Altfel, scoate propoziția`);
+  else if (A_HEAL[heal]) rule("r28", false, `${heals}: ${A_HEAL[heal]}`);
+  else
+    rule(
+      "r28",
+      !health.length && !kilos,
+      health.length || kilos
+        ? `${heals}: nu e voie la mâncare, suplimente și cosmetice, iar la orice alt produs e interzis dacă nu e adevărat și dovedit; scrie ce este produsul și din ce e făcut`
+        : "n-am găsit nicio promisiune de vindecare",
+    );
   /* stelele unui hotel nu sunt o notă de la clienți */
   const starless = fold.replace(/(?:hotel|pensiun|vila|cabana|cazare)[a-z ]{0,20}\d\s*stele/g, "");
   /* o notă: „4,8 din 5”, „★ 4,8”, „nota 4,9”, „5 stele”, „★★★★★”; „2 din 5 culori” și o stea pusă ca punct, nu */
@@ -1301,10 +1753,11 @@ function checkAd(o, look) {
     );
   const revs =
     grade ||
-    /recenzi|clienti (?:multumiti|fericiti)|cumparatori multumiti|clientii (?:nostri )?(?:spun|ne spun|scriu)/.test(
-      fold,
-    );
-  if (!revs) na("r29", "nu apar recenzii");
+    (any
+      ? A_VOICES
+      : /recenzi|clienti (?:multumiti|fericiti)|cumparatori multumiti|clientii (?:nostri )?(?:spun|ne spun|scriu)/
+    ).test(fold);
+  if (!revs) na("r29", any ? "nu apar părerile altora" : "nu apar recenzii");
   else {
     const how =
       /(verificat|cumparator verificat|achizitie verificata|cum verificam|doar clientii care au cumparat)/.test(
@@ -1321,7 +1774,9 @@ function checkAd(o, look) {
       ask(
         "r29",
         "recenzii",
-        "confirmă în formular că recenziile sunt de la clienți adevărați. Altfel, scoate-le",
+        any
+          ? "confirmă în formular că părerile sunt de la oameni adevărați. Altfel, scoate-le"
+          : "confirmă în formular că recenziile sunt de la clienți adevărați. Altfel, scoate-le",
       );
     else rule("r29", true, "ai confirmat că sunt adevărate");
   }
@@ -1382,7 +1837,7 @@ function checkAd(o, look) {
   /* „eco” trece doar cu un fapt în aceeași propoziție: un procent, un sistem de certificare cunoscut */
   const flatOf = (t) => ` ${foldKeep(t).replace(/[^a-z0-9%]+/g, " ")} `;
   const co2 = rFind(flat, R_CO2);
-  const vague = [...S, ...onImage.map((x) => String(x.t))].flatMap((t) => {
+  const vague = said.flatMap((t) => {
     const f = flatOf(t);
     const fact =
       /\d{1,3} ?%|\d+ (?:de )?(?:g|kg|grame|litri)\b|certificat|eticheta ecologica|ecolabel|\bfsc\b|\bpefc\b|\bgots\b|oeko tex|ro eco \d+/.test(
@@ -1403,24 +1858,16 @@ function checkAd(o, look) {
           : "lauda despre mediu are un fapt lângă ea; păstrează dovada",
     );
   if (applies.includes("r42")) {
-    /* numele de produse scrise dinadins cu majuscule nu se numără; nici codurile cu cifre */
-    const known = new Set((String(o.what || "").match(/\p{Lu}{4,}/gu) || []).map(foldKeep));
-    const caps = [
-      ...new Set(
-        (own.match(/(?<![\p{L}\p{N}])\p{Lu}{4,}(?![\p{L}\p{N}])/gu) || []).filter(
-          (w) => !known.has(foldKeep(w)),
-        ),
-      ),
-    ];
-    const marks = [...new Set(own.match(/[!?]{2,}/g) || [])],
-      odd = [
-        ...new Set(
-          own.match(
-            /(?:\p{L}\.){4,}|(?<![\p{L}\p{N}])(?:\p{L}{1,4}[@$€0]\p{L}{2,}|0\p{L}{3,})(?![\p{L}\p{N}-]*\.\p{L})/gu,
-          ) || [],
-        ),
-      ];
-    const bad = [...(caps.length > 1 ? caps.slice(0, 4) : []), ...marks.slice(0, 2), ...odd];
+    /* numele de produse scrise dinadins cu majuscule nu se numără */
+    const { caps, marks, odd } = rShout(
+      own,
+      new Set((String(o.what || "").match(/\p{Lu}{4,}/gu) || []).map(foldKeep)),
+    );
+    /* un titlu de afiș sau de meniu e scris des cu majuscule; un text întreg, nu */
+    const loud = any
+      ? caps.length > 4 && caps.length * 2 > words(own).filter((w) => w.length > 3).length
+      : caps.length > 1;
+    const bad = [...(loud ? caps.slice(0, 4) : []), ...marks.slice(0, 2), ...odd];
     rule(
       "r42",
       !bad.length,
@@ -1446,8 +1893,14 @@ function checkAd(o, look) {
       "ai confirmat că pagina arată același lucru",
       "confirmă în formular că reclama duce la pagina cu același produs, preț și aceeași reducere, în stoc",
     ],
-  ])
-    C[key] ? rule(id, true, yes) : ask(id, key, no);
+  ]) {
+    if (id === "r38" && any && !o.pics) na(id, "nu ai pus nicio imagine");
+    else if (C[key]) rule(id, true, yes);
+    else if (id === "r38" && any)
+      ask(id, key, "confirmă în formular că ai acordul oamenilor care se văd în imagine");
+    else ask(id, key, no);
+  }
+  if (G) gCheck(G, o, { rule, na, ask, unread, money, fold, price, C });
 
   /* pagina */
   /* „CUI RO123” e codul firmei, „nu știi cui să dai” nu; „nr. 1 în cadouri” nu e o adresă, „Bobâlna nr. 57” e */
@@ -1559,6 +2012,7 @@ function checkAd(o, look) {
     pcts,
     claims: rFind(flat, R_PROOF).map((x) => adSaid(full, x)),
     text: full,
+    ...(G ? { search: G } : {}),
   };
 }
 
@@ -1667,12 +2121,21 @@ const spansIn = (t) =>
     v: Number(n) || 1,
     k: (/^(an|lun)/.test(u) ? "luni" : "ore") + (Number(n) || 1) * R_SPAN[u],
   }));
+/* cuvinte despre sănătate care pot rămâne în text: nu laudă nimic de vândut sau omul are dovada lor */
+function rHarmless(o) {
+  const f = foldKeep([o.what, o.head, o.text].join(" "));
+  if (anyCare(f)) return true;
+  const heal = isAny(o.kind) ? anyHeal(f, anyIll(adFlat(f))) : "marfa";
+  return !heal || (heal === "dovada" && !!o.confirm?.dovezi);
+}
 function newInAd(o, text) {
   const src = [
     o.what,
     o.head,
     o.text,
     o.proof,
+    o.then,
+    o.page,
     ...(isObj(o.price) ? Object.values(o.price) : []),
   ].join("\n");
   const bare = adBare(text).replace(R_FEAST_DAY, " "),
@@ -1700,12 +2163,17 @@ function newInAd(o, text) {
     raw: [...new Set([...digits.map((x) => x.raw), ...spelled.map(String)])],
     claims: same(R_PROOF),
     push: [R_HURRY, R_STOCK].flatMap(same),
-    health: rFind(now, R_HEALTH),
+    /* ce tratează un cabinet sau „vindecare grabnică” dintr-o urare pot rămâne în text; la un produs, nici ce a scris autorul */
+    health: rHarmless(o) ? same(R_HEALTH) : rFind(now, R_HEALTH),
     voices: [...kin(R_VOICE), ...adQuotes(src, bare)],
     free: freeShip ? [] : kin(R_FREE),
     sure: kin(R_SURE),
     made: kin(R_MADE),
-    names: adNames(src, bare),
+    /* cuvintele căutate dau un nume (un oraș), nu un fapt; iar cine cere un nume nou îl vrea chiar nou */
+    names:
+      isAny(o.kind) && A_NAMING.test(foldKeep(o.what))
+        ? []
+        : adNames(`${src}\n${o.search || ""}`, bare),
   };
   for (const k of ["claims", "push", "health", "voices", "free", "sure", "made"])
     out[k] = out[k].map((x) => adSaid(bare, x));

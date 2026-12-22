@@ -105,6 +105,8 @@ const READERS = [
   "filme/text.js",
   "filme/pasi.js",
   "reclame/text.js",
+  "reclame/google.js",
+  "reclame/altceva.js",
   "reclame/cifre.js",
   "reclame/intrebari.js",
   "reclame/pasi.js",
@@ -127,29 +129,41 @@ export function rulesDoc() {
     judecat: "citită de Claude",
     om: "confirmată de om",
   };
-  const rand = (nume, text) => (text ? [`- **${nume}:** ${text}`] : []);
+  const rand = (nume, text, tab = "") => (text ? [`${tab}- **${nume}:** ${text}`] : []);
+  // O regulă care lipsește de la cel mult trei feluri se spune prin ele, nu prin lista celor unde se aplică.
+  const unde = (la) => {
+    const lipsa = [...feluri.keys()].filter((fel) => !la.includes(fel));
+    const nume = (list) => list.map((fel) => feluri.get(fel)).join("; ");
+    if (!lipsa.length) return "orice material";
+    return lipsa.length < 4 ? `orice material, în afară de: ${nume(lipsa)}` : nume(la);
+  };
+  const deUnde = (rule) =>
+    rule.link ? `${rule.src} ([pagina citită la ${rule.citit}](${rule.link}))` : rule.src;
+  // Aceeași regulă, spusă altfel la un fel de material: se scriu doar lucrurile care diferă.
+  const altfel = (rule) =>
+    Object.entries(rule.fel ?? {}).flatMap(([fel, own]) => [
+      `- **Altfel la „${feluri.get(fel)}”:**`,
+      ...rand("Se numește", own.name, "  "),
+      ...rand("Dovada", own.ev, "  "),
+      ...rand("De ce contează", own.why, "  "),
+      ...rand("Cum repari", own.fix, "  "),
+      ...rand("De unde", own.src && deUnde({ ...rule, ...own }), "  "),
+      ...rand("Întrebarea pusă lui Claude", own.q, "  "),
+    ]);
   const table = (meta) =>
     Object.entries(meta)
       .map(([id, rule]) =>
         [
           `### ${id}. ${rule.name}\n`,
-          ...rand(
-            "La",
-            rule.la &&
-              (rule.la.length === feluri.size
-                ? "orice material"
-                : rule.la.map((fel) => feluri.get(fel)).join("; ")),
-          ),
+          ...rand("La", rule.la && unde(rule.la)),
           ...rand("Cum se verifică", CUM[rule.by]),
           ...rand("Dovada", rule.ev),
           ...rand("De ce contează", rule.why),
           ...rand("Cum repari", rule.fix),
-          ...rand(
-            "De unde",
-            rule.link ? `${rule.src} ([pagina citită la ${rule.citit}](${rule.link}))` : rule.src,
-          ),
+          ...rand("De unde", deUnde(rule)),
           ...(rule.stop ? ["- **Poate opri publicarea.**"] : []),
           ...rand("Întrebarea pusă lui Claude", rule.q),
+          ...altfel(rule),
           "",
         ].join("\n"),
       )
@@ -168,7 +182,11 @@ ${table(G_META)}
 ## Filme lungi de YouTube
 
 ${table(Y_META)}
-## Reclame, produse, poze și pagini de magazin
+## Reclame, produse, pagini de magazin și orice altceva
+
+„${R_KINDS.at(-1)[1]}” înseamnă orice alt material: un mesaj, o ofertă, un meniu, un afiș, un discurs, un nume. Acolo se
+aplică doar regulile care țin la orice text sau imagine; cele din lege opresc materialul și când nu se vinde nimic, fiindcă
+o grabă falsă sau o părere inventată păcălește la fel.
 
 Regulile din lege și cele ale platformelor sunt o listă de verificare, nu sfat de avocat. Legile românești au fost citite în
 copii neoficiale la zi, fiindcă portalul oficial nu s-a deschis; la o amendă sau la un caz neclar, verifică pe

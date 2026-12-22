@@ -1,19 +1,62 @@
-/* ---------- reclame, produse, poze și pagini: formularul, rularea, salvarea ---------- */
+/* ---------- reclame, produse, poze, pagini și orice altceva: formularul, rularea, salvarea ---------- */
+/* în listă, ultimul fel spune cu exemple cât de larg e */
+const R_PICK = { altceva: "altceva: un mesaj, o ofertă, un meniu, un afiș, un discurs…" };
 const R_TEXT = {
   "reclama-imagine": "Textul de lângă imagine",
   "reclama-text": "Textul reclamei",
+  "reclama-google": "Titlurile și descrierile, câte una pe rând",
   "reclama-video": "Scenariul: ce se spune și ce se vede",
   postare: "Textul postării",
   "poza-produs": "Descrierea de lângă poză (opțional)",
   "pagina-produs": "Textul paginii, copiat de sus până jos, cu tot cu subsol",
   "pagina-acasa": "Textul paginii, copiat de sus până jos, cu tot cu subsol",
+  altceva: "Textul, exact cum îl trimiți, îl afișezi sau îl spui",
 };
+/* cum întreabă formularul, la fiecare fel: [eticheta, exemplul] */
+const R_FORM = {
+  what: [
+    "Ce vinzi și pentru cine",
+    "de ex. rucsac de oraș, 20 de litri, pentru cei care merg la birou cu laptopul",
+  ],
+  head: ["Titlul mare, dacă are", "de ex. Laptopul are locul lui"],
+  proof: [
+    "Ce dovezi ai pentru ce promiți (opțional)",
+    "de ex. fișa materialului de la furnizor; am măsurat eu cât ține căldura",
+  ],
+  name: ["Cum îi spui, ca s-o găsești mai târziu", "de ex. Rucsac, reclama de iarnă"],
+  posted: "E deja publicată",
+  intro:
+    "Spui ce vinzi, lipești textul, pui imaginea și apeși o singură dată. Afli dacă ceva te oprește s-o publici, ce repari întâi și primești trei variante scrise doar din ce ai pus tu. Nu se publică nimic nicăieri. Textul și imaginile pleacă la Claude, din contul tău, și folosesc limitele tale: cam ",
+};
+const R_FORM_G = {
+  ...R_FORM,
+  name: [R_FORM.name[0], "de ex. Rucsac, căutarea Google"],
+  intro:
+    "Pui titlurile și descrierile pe care le ai, spui ce caută oamenii și ce pagină deschide reclama, apoi apeși o singură dată. Fiecare rând e numărat semn cu semn, afli ce nu primește Google și primești un set întreg: până la 15 titluri și 4 descrieri, fiecare în limita ei, scrise doar din ce ai pus tu. Nu se publică nimic nicăieri. Textul pleacă la Claude, din contul tău, și folosește limitele tale: cam ",
+};
+const R_FORM_ANY = {
+  what: [
+    "Ce este și pentru cine",
+    "de ex. mesaj pe WhatsApp pentru vecinii din bloc; meniul de prânz pentru cei de la birouri",
+  ],
+  head: ["Titlul sau subiectul, dacă are", "de ex. Sâmbătă curățăm curtea blocului"],
+  proof: [
+    "De unde știi ce spui ca sigur (opțional)",
+    "de ex. factura lucrării; am numărat eu câți au venit",
+  ],
+  name: [R_FORM.name[0], "de ex. Mesajul pentru vecini"],
+  posted: "L-am folosit deja",
+  intro:
+    "Spui ce este și pentru cine, lipești textul sau pui imaginea și apeși o singură dată. Afli dacă ceva îl păcălește sau îl apasă pe om, ce nu se înțelege, ce repari întâi și primești trei variante scrise doar din ce ai pus tu. Nu se trimite nimic nimănui. Textul și imaginile pleacă doar la Claude, din contul tău, și folosesc limitele tale: cam ",
+};
+const rForm = (k) => (isAny(k) ? R_FORM_ANY : isSearch(k) ? R_FORM_G : R_FORM);
 const R_PICTURE = {
   "reclama-imagine": "imaginea reclamei",
   postare: "pozele din postare",
   "poza-produs": "poza produsului; prima e cea principală",
   "pagina-produs": "capturi de pe telefon, de sus în jos",
   "pagina-acasa": "capturi de pe telefon, de sus în jos",
+  altceva: "afișul, meniul sau poza",
 };
 S.adImgs = [];
 /* imaginile care contează acum: cele puse la alt fel de material rămân în formular, dar nu se socotesc */
@@ -33,17 +76,20 @@ function adConfirms(o) {
     recenzii: on("r29"),
     dovezi: !FARA() && o.kind !== "poza-produs",
     oameni: on("r38"),
-    pagina: on("r39"),
+    pagina: on("r39") || on("r56"),
     eticheta: on("r34"),
   };
 }
 const adField = (id) => $(id).value.trim();
 function adRead() {
-  const free = (v) => (/^(gratis|gratuit)/i.test(v) ? "0" : v);
+  const free = (v) => (/^(gratis|gratuit)/i.test(v) ? "0" : v),
+    kind = $("#rKind").value;
   return {
-    kind: $("#rKind").value,
+    kind,
     what: adField("#rWhat"),
-    head: $("#rKind").value === "poza-produs" ? "" : adField("#rHead"),
+    head: kind === "poza-produs" || isSearch(kind) ? "" : adField("#rHead"),
+    ...(isSearch(kind) ? { search: adField("#rSearch"), page: adField("#rPage") } : {}),
+    ...(isAny(kind) ? { then: adField("#rThen") } : {}),
     raw: $("#nScript").value.replace(/\r\n?/g, "\n").trim(),
     price: {
       now: adField("#rNow"),
@@ -58,27 +104,80 @@ function adRead() {
         .map((x) => [x.value, true]),
     ),
     proof: adField("#rProof"),
-    base: adField("#rBase"),
-    platforms: [...document.querySelectorAll("#rPlats input:checked")].map((x) => x.value),
+    base: isAny(kind) ? "" : adField("#rBase"),
+    platforms: isSearch(kind)
+      ? ["google"]
+      : isAny(kind)
+        ? []
+        : [...document.querySelectorAll("#rPlats input:checked")].map((x) => x.value),
   };
+}
+/* sub titlurile și descrierile pentru Google, cât scrie: câte sunt și care nu încap */
+function gTyped(raw) {
+  const G = gRead(raw.slice(0, R_LONG));
+  if (!G.all.length)
+    return "Un titlu are cel mult 30 de semne, o descriere cel mult 90. Rândurile scurte sunt luate drept titluri; dacă vrei altfel, pune deasupra „Titluri:” și „Descrieri:”.";
+  const long = G.all.filter((x) => x.n > G_MAX[x.k]);
+  return `${upFirst(gMany("t", G.t.length))} și ${gMany("d", G.d.length)}. ${
+    long.length
+      ? `Nu încap: ${long
+          .slice(0, 6)
+          .map((x) => `${gAt(x)} (${x.n} din ${G_MAX[x.k]})`)
+          .join(", ")}${long.length > 6 ? " și altele" : ""}.`
+      : "Încap toate."
+  }`;
+}
+/* întrebările din formular, cu vorbele potrivite felului ales */
+function adAsks(kind) {
+  const A = rForm(kind);
+  const put = (label, input, [t, ex]) => {
+    document.querySelector(label).textContent = t;
+    $(input).placeholder = ex;
+  };
+  put("label[for=rWhat]", "#rWhat", A.what);
+  put("label[for=rHead]", "#rHead", A.head);
+  put("label[for=rProof]", "#rProof", A.proof);
+  put("label[for=nTitle] [data-fmt=ad]", "#nTitle", A.name);
+  $("#nPosted").closest("label").querySelector("[data-fmt=ad]").textContent = A.posted;
+  const intro = $("#rCalls").closest("p").firstChild;
+  if (intro.nodeType === 3) intro.textContent = A.intro;
+  for (const x of document.querySelectorAll("#rConfirm input"))
+    x.closest("label").querySelector("span").firstChild.textContent = `${rConfirm(x.value, kind)}.`;
 }
 /* formularul se potrivește după felul ales și după ce scrie în text */
 function adSync() {
   const o = adRead(),
     kind = o.kind,
     photo = kind === "poza-produs",
+    any = isAny(kind),
+    search = isSearch(kind),
     calls = adCalls(kind);
+  adAsks(kind);
+  adDayBox();
   $("#rTextLab").textContent = R_TEXT[kind];
   $("#rCalls").textContent = `${calls} ${de(calls)}cereri`;
-  $("#rHeadBox").hidden = photo;
+  /* la „altceva”, ce este materialul ajută și fără Claude: la un toast, laudele sunt la locul lor */
+  $("#rWhatBox").classList.toggle("cx", !any);
+  $("#rPlatBox").hidden = any || search;
+  $("#rThenBox").hidden = !any;
+  $("#rSearchBox").hidden = !search;
+  $("#rPageBox").hidden = !search;
+  const note = search
+    ? gTyped(o.raw)
+    : any && !o.raw && !FARA()
+      ? "N-ai încă un text? Scrie pe scurt faptele: ce, când, unde, cât costă. Varianta nouă iese din ele."
+      : "";
+  $("#rTextNote").hidden = !note;
+  $("#rTextNote").textContent = note;
+  $("#rHeadBox").hidden = photo || search;
   $("#rPrice").hidden = photo;
   $("#rProofBox").hidden = photo;
-  $("#rBaseBox").hidden = photo;
-  $("#rImgBox").hidden = kind === "reclama-text" || kind === "reclama-video";
+  $("#rBaseBox").hidden = photo || any;
+  $("#rImgBox").hidden = search || kind === "reclama-text" || kind === "reclama-video";
   if (!S.adPlatTouched)
     for (const x of document.querySelectorAll("#rPlats input"))
       x.checked = x.value === (/^p(oza|agina)/.test(kind) ? "site" : "meta");
-  const said = { ...o, text: o.raw.slice(0, R_LONG), confirm: {} },
+  const said = { ...o, text: o.raw.slice(0, R_LONG), confirm: {}, pics: adPics() },
     by = new Map(checkAd(said).res.map((r) => [r.id, r])),
     show = adConfirms(said),
     from = { termen: "r22", stoc: "r23" };
@@ -93,21 +192,31 @@ function adSync() {
     show.pret && !o.price.old
       ? "<b>Ai scris de o reducere.</b> Pune prețurile aici, ca să se poată verifica dacă e adevărată."
       : "Completează ce apare în text sau pe imagine. Cu cifrele de aici se verifică dacă reducerea e adevărată.";
-  if (show.pret && !o.price.old && !S.adPriceTouched) $("#rPrice").open = true;
+  /* la „altceva” prețurile rămân închise până le deschide omul; rândul de sus îi spune doar că ar fi de pus */
+  $("#rPriceTag").textContent =
+    any && show.pret && !o.price.old ? "ai scris de o reducere: pune prețurile aici" : "";
+  if (show.pret && !o.price.old && !S.adPriceTouched && !any) $("#rPrice").open = true;
   if (!S.adImgs.length) adNote();
 }
 /* la o reclamă nepublicată ziua e azi, deci nu mai întreb de ea; setFmt cheamă funcția la orice schimbare */
 function adDayBox() {
-  const off = fmtNow() === "ad" && !$("#nPosted").checked;
-  for (const x of [$("#nDay"), document.querySelector("label[for=nDay]")]) x.hidden = off;
+  const ad = fmtNow() === "ad",
+    off = ad && !$("#nPosted").checked,
+    label = document.querySelector("label[for=nDay]");
+  for (const x of [$("#nDay"), label]) x.hidden = off;
+  /* întrebarea obișnuită se ține minte aici: funcția rulează și înainte ca bucata asta de pagină să fie citită toată */
+  S.dayAsk ??= label.textContent;
+  label.textContent = ad && isAny($("#rKind").value) ? "Ziua în care l-ai folosit" : S.dayAsk;
   /* câmpul e obligatoriu, iar unul gol și ascuns ar opri formularul fără nicio vorbă */
   if (off && !$("#nDay").value) $("#nDay").value = today();
 }
-/* setFmt o cheamă când omul alege „Reclamă, produs sau pagină” */
+/* setFmt o cheamă când omul alege „Reclamă, pagină sau altceva” */
 function adForm() {
   const pick = $("#rKind");
   if (!pick.options.length) {
-    pick.innerHTML = R_KINDS.map(([k, t]) => `<option value="${k}">${esc(t)}</option>`).join("");
+    pick.innerHTML = R_KINDS.map(
+      ([k, t]) => `<option value="${k}">${esc(R_PICK[k] || t)}</option>`,
+    ).join("");
     $("#rPlats").innerHTML = R_PLATS.map(
       ([k, t]) => `<label><input type="checkbox" name="rplat" value="${k}"> ${esc(t)}</label>`,
     ).join("");
@@ -130,6 +239,8 @@ function adForm() {
     clearTimeout(wait);
     wait = setTimeout(adSync, 200);
   });
+  /* câmpurile se schimbă pe loc când alegi alt fel de material */
+  $("#rKind").addEventListener("change", adSync);
   $("#nPosted").addEventListener("change", adDayBox);
   $("#rPrice summary").addEventListener("click", () => {
     S.adPriceTouched = true;
@@ -195,14 +306,27 @@ function adMissing(o, name) {
   if (!name) return ["Spune-i cumva, ca s-o găsești mai târziu.", "#nTitle"];
   if (FARA() && o.kind === "poza-produs")
     return ["Poza o judecă Claude, deci merge doar în varianta din claude.ai.", "#rKind"];
-  if (!FARA() && !o.what) return ["Scrie ce vinzi și pentru cine, într-un rând.", "#rWhat"];
+  if (!FARA() && !o.what)
+    return [
+      isAny(o.kind)
+        ? "Scrie ce este și pentru cine, într-un rând."
+        : "Scrie ce vinzi și pentru cine, într-un rând.",
+      "#rWhat",
+    ];
   if (o.kind === "poza-produs" && !n) return ["Pune poza produsului.", "#rImg"];
+  if (isSearch(o.kind) && !gRead(o.raw.slice(0, R_LONG)).all.length)
+    return [
+      FARA()
+        ? "Lipește titlurile și descrierile, câte una pe rând."
+        : "Scrie măcar un titlu, chiar și doar numele produsului. Restul setului îl primești la sfârșit.",
+      "#nScript",
+    ];
   if (o.kind !== "poza-produs" && !o.raw && !o.head && !(n && S.sample))
     return ["Lipește textul sau pune imaginea pe care e scris.", "#nScript"];
   const w = words(o.raw.slice(0, R_LONG * 2)).length;
   if (w > 4000 || o.raw.length > R_LONG)
     return [
-      `Textul e prea lung: ${fmt(Math.max(w, 1))} ${de(w)}cuvinte, ${fmt(o.raw.length)} ${de(o.raw.length)}semne. Lipește doar pagina asta, fără meniuri, recenzii și alte produse.`,
+      `Textul e prea lung: ${fmt(Math.max(w, 1))} ${de(w)}cuvinte, ${fmt(o.raw.length)} ${de(o.raw.length)}semne. Lipește doar ${isAny(o.kind) ? "partea care contează" : "pagina asta, fără meniuri, recenzii și alte produse"}.`,
       "#nScript",
     ];
   for (const [k, id, t] of [
@@ -231,6 +355,9 @@ const adGiven = (d) =>
       "kind",
       "what",
       "head",
+      "search",
+      "page",
+      "then",
       "raw",
       "price",
       "confirm",
@@ -541,6 +668,9 @@ async function adRefill(doc, piece) {
   put("#rKind", doc.kind);
   put("#rWhat", doc.what);
   put("#rHead", piece ? piece.head : doc.head);
+  put("#rSearch", doc.search);
+  put("#rPage", doc.page);
+  put("#rThen", doc.then);
   put("#nScript", piece ? [piece.body, piece.act].filter(Boolean).join("\n") : doc.raw);
   for (const [id, k] of [
     ["#rNow", "now"],
@@ -629,7 +759,7 @@ document.addEventListener("click", async (e) => {
     return adCopy(
       b,
       [piece.head, piece.body, piece.act].filter(Boolean).join("\n\n"),
-      todo ? ` Atenție, are ${todo} înainte s-o publici.` : "",
+      todo ? ` Atenție, are ${todo} ${rTalk(doc.kind).before}.` : "",
     );
   }
   if (S.running) return;

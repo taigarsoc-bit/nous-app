@@ -1,4 +1,4 @@
-/* ---------- reclame, produse, poze și pagini: pașii ---------- */
+/* ---------- reclame, produse, poze, pagini și orice altceva: pașii ---------- */
 const RV = "ad-1";
 const STEPS_R = [
   ["rules", "Regulile numărate din text"],
@@ -11,14 +11,29 @@ const STEPS_R = [
   ["save", "Salvarea"],
 ];
 const STEP_NAME_R = Object.fromEntries(STEPS_R);
+/* la „altceva” nu cumpără nimeni nimic, deci nici pașii nu vorbesc de cumpărători și de promisiuni */
+const R_STEPS_ANY = {
+  claims: "Ce spui ca sigur și ce trebuie dovedit",
+  panel: "100 de oameni simulați",
+};
+const rStep = (k, kind) => (isAny(kind) && R_STEPS_ANY[k]) || STEP_NAME_R[k];
+const rSteps = (kind) => STEPS_R.map(([k]) => [k, rStep(k, kind)]);
+const rPeople = (kind) => (isAny(kind) ? "oameni" : "cumpărători");
 const RUN_R = ["look", "psych", "claims", "advice", "rewrite", "panel"];
 const R_GROUP = 25;
 const R_PICS = 4;
 const isPhoto = (doc) => doc.kind === "poza-produs";
 /* Câte cereri face o analiză. Nota din formular ia cifra de aici, iar un test o compară cu cererile făcute de-adevăratelea.
    Poza unui produs nu are text de rescris și de verificat, nici cumpărători simulați. */
+/* la Google mai poate fi una, dacă după numărătoare lipsesc titluri */
 const adCalls = (kind) =>
-  1 + PSY_PARTS + 1 + 1 + 1 + (kind === "poza-produs" ? 0 : 1 + PERS.length / R_GROUP);
+  1 +
+  PSY_PARTS +
+  1 +
+  1 +
+  1 +
+  (kind === "poza-produs" ? 0 : 1 + PERS.length / R_GROUP) +
+  (isSearch(kind) ? 1 : 0);
 
 /* ---------- materialul, cum îl citesc regulile ---------- */
 const adText = (doc) => String(doc.raw || doc.analysis?.look?.read || "");
@@ -31,6 +46,9 @@ const adInput = (doc) => ({
   confirm: doc.confirm,
   proof: doc.proof,
   platforms: doc.platforms,
+  pics: doc.pics,
+  ...(isSearch(doc.kind) ? { search: doc.search, page: doc.page } : {}),
+  ...(isAny(doc.kind) ? { then: doc.then } : {}),
 });
 const adTexts = (doc) => {
   const T = doc.analysis?.look?.texts;
@@ -72,7 +90,7 @@ function adJudged(id, doc, claims) {
   if (id === "r27" && v.r === "NU" && doc.confirm?.dovezi)
     return {
       ok: true,
-      detail: "ai confirmat că ai dovada pentru tot ce promiți; ține-o la îndemână",
+      detail: `ai confirmat că ai dovada pentru tot ce ${isAny(doc.kind) ? "spui ca sigur" : "promiți"}; ține-o la îndemână`,
     };
   const from = v.q ? (v.pic ? `în imagine, ${v.q}` : `„${v.q}”`) : "";
   return { ok: v.r === "DA", detail: [from, v.w].filter(Boolean).join(": ") };
@@ -84,10 +102,18 @@ function adRules(doc) {
   const C = checkAd(adInput(doc), adTexts(doc)),
     counted = new Map(C.res.map((r) => [r.id, r]));
   return R_FOR(doc.kind).map((id) => {
-    const r =
-      R_META[id].by === "judecat"
-        ? adJudged(id, doc, C.claims)
-        : counted.get(id) || { ok: false, un: true, detail: adUnread(id, doc) };
+    /* la câteva reguli judecate, pagina prinde singură greșelile sigure (două titluri scrise la fel): acelea nu mai așteaptă
+       părerea lui Claude */
+    const sure = R_META[id].by === "judecat" && counted.get(id);
+    /* un mesaj sau un discurs n-are nevoie de imagine: fără ea, regulile ei nu se aplică */
+    const bare = isAny(doc.kind) && R_META[id].img && !doc.pics;
+    const r = sure
+      ? { ...sure, num: true }
+      : bare
+        ? { ok: true, na: true, detail: "nu se aplică: n-ai pus nicio imagine" }
+        : R_META[id].by === "judecat"
+          ? adJudged(id, doc, C.claims)
+          : counted.get(id) || { ok: false, un: true, detail: adUnread(id, doc) };
     /* fără subsolul paginii nu e nimic de confirmat: pur și simplu nu s-a putut verifica */
     const asks = !r.ok && r.asks in R_CONFIRM ? r.asks : null,
       un = r.un || (!r.ok && r.asks && !asks);
@@ -98,6 +124,7 @@ function adRules(doc) {
       ...(r.na ? { na: true } : {}),
       ...(un ? { un: true } : {}),
       ...(asks ? { asks } : {}),
+      ...(r.num ? { num: true } : {}),
       ...(r.approx ? { approx: true } : {}),
       /* la o regulă numărată, verificarea știe dacă oprește sau doar lipsește ceva */
       ...((counted.has(id) && !r.na && !un && !asks && !r.ok ? r.stop : R_META[id].stop)
@@ -116,6 +143,21 @@ function putRulesR(doc) {
   A.rulesPass = on.filter((r) => r.ok).length;
   A.rulesTotal = on.length;
 }
+/* bifele care au rost la felul ăsta de material: cele de care se leagă o regulă a lui */
+const R_TICK = {
+  pret: ["r20"],
+  termen: ["r22"],
+  stoc: ["r23"],
+  recenzii: ["r29"],
+  dovezi: ["r27"],
+  oameni: ["r38"],
+  pagina: ["r39", "r56"],
+  eticheta: ["r34"],
+};
+const rTicks = (kind) => {
+  const on = R_FOR(kind);
+  return Object.keys(R_CONFIRM).filter((k) => R_TICK[k].some((id) => on.includes(id)));
+};
 /* ce confirmare ar face regula să treacă; null dacă bifa singură nu ajunge */
 const R_NEED = { r20: "pret", r22: "termen", r23: "stoc", r27: "dovezi", r29: "recenzii" };
 function adTick(doc, id) {
@@ -308,9 +350,7 @@ function readVerdict(id, x, src, pics) {
       .trim()
       .toUpperCase(),
     w = cut(txtOf(x.de_ce) || "", 220),
-    said = String(x.citat ?? "")
-      .normalize("NFC")
-      .trim(),
+    said = gBare(x.citat).normalize("NFC").trim(),
     q = cut(said.replace(/^[„"«]|[”"»]$/g, ""), 200);
   if (r === "NA" || r === "?") return { r, w };
   if (r !== "DA" && r !== "NU") return null;
@@ -394,11 +434,13 @@ function readLook(v, ctx, stopped) {
     verdicts,
     at: new Date().toISOString(),
   };
+  /* o pagină are mereu text; o poză obișnuită poate să n-aibă, iar atunci „” e răspunsul întreg */
+  const readable = !!read || (isAny(doc.kind) && typeof v.citit === "string");
   return {
     asked: ask.length,
     got: ask.filter((id) => verdicts[id]).length,
     blind: ask.filter((id) => verdicts[id]?.r === "?").length,
-    whole: !stopped && (!wants || !!texts) && (!adWantsRead(doc, pics) || !!read),
+    whole: !stopped && (!wants || !!texts) && (!adWantsRead(doc, pics) || readable),
   };
 }
 async function stepLookR(ctx) {
@@ -438,7 +480,7 @@ function readClaim(x, ctx) {
     risc = foldA(x.risc).trim();
   return {
     /* pagina pune singură ghilimelele */
-    ce: cut(String(x.ce).replace(/^[„"«\s]+|[”"»\s]+$/g, ""), 200),
+    ce: cut(gBare(x.ce).replace(/^[„"«\s]+|[”"»\s]+$/g, ""), 200),
     p: p >= 1 && p <= ctx.chk.sents.length ? p : null,
     fel: cut(txtOf(x.fel) || "altceva", 40),
     need: cut(txtOf(x.dovada_ceruta) || "o dovadă scrisă", 160),
@@ -450,10 +492,12 @@ function readClaim(x, ctx) {
 async function stepClaims(ctx) {
   const { A, doc } = ctx;
   if (adHold(ctx, "claims")) return;
-  ctx.st("claims", "run", "Claude caută ce promiți…");
+  const any = isAny(ctx.kind),
+    said = any ? "ce spui ca sigur" : "ce promiți";
+  ctx.st("claims", "run", `Claude caută ${said}…`);
   try {
     const r = await callImg(ctx, (imgs) =>
-      askAd(ctx, "claims", claimsPrompt(ctx), "Claude scrie ce promiți…", imgs),
+      askAd(ctx, "claims", claimsPrompt(ctx), `Claude scrie ${said}…`, imgs),
     );
     const list = Array.isArray(r.v) ? r.v : r.v.afirmatii;
     if (!Array.isArray(list)) throw { code: "invalid_json" };
@@ -469,27 +513,33 @@ async function stepClaims(ctx) {
       "claims",
       r.cut ? "err" : "ok",
       (items.length
-        ? `${items.length === 1 ? "o promisiune" : `${items.length} ${de(items.length)}promisiuni`}, ${open === 0 ? "toate cu dovadă sau ușor de văzut" : open === 1 ? "una fără dovadă" : `${open} fără dovadă`}`
-        : "nicio promisiune care să ceară dovadă") +
+        ? `${any ? adN(items.length, "o afirmație", "afirmații") : adN(items.length, "o promisiune", "promisiuni")}, ${open === 0 ? "toate cu dovadă sau ușor de văzut" : open === 1 ? "una fără dovadă" : `${open} fără dovadă`}`
+        : `nicio ${any ? "afirmație" : "promisiune"} care să ceară dovadă`) +
         (r.cut ? "; răspunsul s-a oprit la mijloc, îl poți relua" : ""),
     );
   } catch (err) {
     rlMark(ctx, err);
-    ctx.st("claims", "err", "lista de promisiuni n-a venit: " + errMsg(err));
+    ctx.st(
+      "claims",
+      "err",
+      `${any ? "lista cu ce spui ca sigur" : "lista de promisiuni"} n-a venit: ${errMsg(err)}`,
+    );
   }
   updR(ctx, "claims");
 }
 
 /* ---------- 4. ce repari întâi ---------- */
 /* eticheta dovezii și locul în ordine, după numele lucrului pe care se sprijină sfatul */
-function adEvidence(id, src) {
+function adEvidence(id, src, kind) {
   const x = src.get(id);
   if (x?.fel === "regula") {
-    const ev = adLaw(x.r).ev;
-    if (/^(lege|regulă)/.test(ev)) return [ev, 0];
+    const M = adLaw(x.r, kind),
+      ev = M.ev;
+    if (/^(lege|regulă)/.test(ev)) return [adEv(M, kind), 0];
     return ev === "studiu" ? ["studiu", 2] : [`${ev}, fără dovadă`, 3];
   }
-  if (x?.fel === "promisiune") return ["promisiune fără dovadă", 1];
+  if (x?.fel === "promisiune")
+    return [isAny(kind) ? "spus ca sigur, fără dovadă" : "promisiune fără dovadă", 1];
   if (x?.fel === "lege") {
     const st = stOf(x.e)[0];
     return [`psihologie, ${st}: ${x.e.title}`, x.bad ? 1 : st === "ține" ? 2 : 3];
@@ -503,9 +553,16 @@ function readAdvice(list, src, ctx) {
     .filter((a) => isObj(a) && txtOf(a.what))
     .map((a, i) => {
       const on = String(a.dupa || "").replace(/[[\]\s]/g, ""),
-        [evidence, at] = adEvidence(on, src),
+        [evidence, at] = adEvidence(on, src, ctx.kind),
         p = numIn(a.sentence),
-        now = p >= 1 && p <= n ? p : null;
+        now = p >= 1 && p <= n ? p : null,
+        /* la Google, un rând propus trebuie să și încapă; unul care nu ține locul altuia vine cu setul nou */
+        row = ctx.chk.search?.all[(now || 0) - 1],
+        next = !ctx.chk.search
+          ? a.rewrite
+          : row && txtOf(a.rewrite)
+            ? gFit(gBare(a.rewrite), row.k)?.t
+            : null;
       return {
         i,
         at,
@@ -514,8 +571,8 @@ function readAdvice(list, src, ctx) {
         evidence: cut(evidence, 160),
         sentence: now,
         second: null,
-        original: now && txtOf(a.original) ? cut(a.original, 400) : null,
-        rewrite: cut(adClean(ctx.doc, a.rewrite) || "", 500) || null,
+        original: now && txtOf(a.original) ? cut(gBare(a.original), 400) : null,
+        rewrite: cut(adClean(ctx.doc, next) || "", 500) || null,
         why: cut(txtOf(a.why) || "", 300),
       };
     })
@@ -677,23 +734,51 @@ async function stepPhoto(ctx) {
   }
   updR(ctx, "image", "rewrite");
 }
+/* setul pentru Google, când după numărătoare nu mai e întreg: încă o cerere, doar pentru ce lipsește. Dacă nu merge, rămâne
+   ce a venit; nu e o greșeală de reluat. */
+async function stepMore(ctx, R) {
+  const { t, d } = gLacks(R.main.set);
+  if ((t < 1 && d < 1) || ctx.rl) return;
+  ctx.st("rewrite", "run", "Claude scrie titlurile care lipsesc…");
+  try {
+    const r = await askAd(ctx, "rewrite", morePromptG(ctx, R), "Claude completează setul…");
+    growSet(R, r.v, ctx);
+    updR(ctx, "rewrite");
+  } catch (err) {
+    rlMark(ctx, err);
+  }
+}
 /* only = "check": variantele sunt bune, a lipsit doar a doua citire */
 async function stepRewriteR(ctx, only) {
   const { A } = ctx;
   if (adHold(ctx, "rewrite")) return;
   if (isPhoto(ctx.doc)) return stepPhoto(ctx);
+  const search = isSearch(ctx.kind);
   let stopped = false;
   if (only !== "check" || !isObj(A.rewrite))
     try {
-      ctx.st("rewrite", "run", "Claude scrie varianta nouă și încă două…");
-      const r = await callImg(ctx, (imgs) =>
-        askAd(ctx, "rewrite", rewritePromptR(ctx), "Claude scrie variantele…", imgs),
+      ctx.st(
+        "rewrite",
+        "run",
+        search
+          ? "Claude scrie titlurile și descrierile noi…"
+          : "Claude scrie varianta nouă și încă două…",
       );
-      const R = readRewrite(r.v, ctx);
-      if (!R) throw { message: "n-a venit niciun text" };
+      const r = await callImg(ctx, (imgs) =>
+        askAd(
+          ctx,
+          "rewrite",
+          (search ? rewritePromptG : rewritePromptR)(ctx),
+          search ? "Claude scrie titlurile…" : "Claude scrie variantele…",
+          imgs,
+        ),
+      );
+      const R = (search ? readSet : readRewrite)(r.v, ctx);
+      if (!R) throw { message: search ? "n-a venit niciun titlu bun" : "n-a venit niciun text" };
       stopped = r.cut;
       A.rewrite = R;
       updR(ctx, "rewrite", "image");
+      if (search && !stopped) await stepMore(ctx, R);
     } catch (err) {
       rlMark(ctx, err);
       ctx.st("rewrite", "err", "varianta nouă n-a venit: " + errMsg(err));
@@ -704,6 +789,18 @@ async function stepRewriteR(ctx, only) {
     unread = await adSecondLook(ctx, R);
   if (unread) R.unread = unread;
   else delete R.unread;
+  if (R.set) {
+    const n = { t: R.main.set.t.length, d: R.main.set.d.length },
+      few = n.t < G_GOOD.t || n.d < G_GOOD.d,
+      bad = R.refused.length;
+    ctx.st(
+      "rewrite",
+      stopped || few || unread ? "err" : "ok",
+      `${gMany("t", n.t)} și ${gMany("d", n.d)}, numărate din nou aici${bad ? `; ${adV(bad, "unul respins", "respinse")}` : ""}${stopped ? "; răspunsul s-a oprit la mijloc" : ""}${few ? "; sunt prea puține" : ""}${unread ? `; a doua citire n-a mers (${unread})` : ""}${stopped || few || unread ? "; le poți cere din nou" : ""}`,
+    );
+    updR(ctx, "rewrite");
+    return;
+  }
   const all = [R.main, ...R.alts].filter(Boolean),
     out = all.filter((x) => x.no).length,
     doubt = all.filter((x) => x.plus?.length).length;
@@ -723,7 +820,7 @@ async function stepRewriteR(ctx, only) {
   updR(ctx, "rewrite", "image");
 }
 
-/* ---------- 6. cei 100 de cumpărători simulați ---------- */
+/* ---------- 6. cei 100 de oameni simulați ---------- */
 const adYes = (v) => v === true || /^(true|da)$/i.test(String(v ?? "").trim());
 function adCrowd(list) {
   const why = {};
@@ -781,11 +878,36 @@ async function stepPanelR(ctx, only) {
     ctx.st(
       "panel",
       missing.length ? "err" : "ok",
-      `${list.length} din ${PERS.length} ${de(PERS.length)}personaje inventate: ${A.panel.stop} s-ar opri, ${A.panel.click} ar apăsa${missing.length ? `; restul n-au răspuns${last ? ` (${last})` : ""}, îi poți relua` : ""}`,
+      `${list.length} din ${PERS.length} ${de(PERS.length)}personaje inventate: ${A.panel.stop} ${rActs(ctx.kind).stop}, ${A.panel.click} ${rActs(ctx.kind).click}${missing.length ? `; restul n-au răspuns${last ? ` (${last})` : ""}, îi poți relua` : ""}`,
     );
-  } else ctx.st("panel", "err", "cumpărătorii simulați n-au răspuns" + (last ? ": " + last : ""));
+  } else
+    ctx.st(
+      "panel",
+      "err",
+      `${isAny(ctx.kind) ? "oamenii simulați" : "cumpărătorii simulați"} n-au răspuns${last ? `: ${last}` : ""}`,
+    );
   updR(ctx, "panel");
 }
+
+/* cum se numește ce ar face ei, pe scurt; întrebarea întreagă e în rScene. each: ce scrie lângă fiecare personaj */
+const rActs = (kind) =>
+  R_PAGES.includes(kind)
+    ? {
+        stop: "ar citi mai departe",
+        click: "ar apăsa butonul",
+        rest: "apăsa",
+        each: ["apasă", "se oprește"],
+      }
+    : isSearch(kind)
+      ? { stop: "ar citi-o", click: "ar apăsa", rest: "apăsa", each: ["apasă", "citește"] }
+      : isAny(kind)
+        ? {
+            stop: "ar fi atenți până la capăt",
+            click: "ar face ce vrei",
+            rest: "face ce vrei",
+            each: ["face", "e atent"],
+          }
+        : { stop: "s-ar opri", click: "ar apăsa", rest: "apăsa", each: ["apasă", "se oprește"] };
 
 /* ---------- rularea, salvarea pe parcurs, ce a picat ---------- */
 /* după fiecare grup se salvează ce e gata, ca o pagină închisă să nu piardă munca */
@@ -826,7 +948,7 @@ async function resumeAd(ctx) {
   await keep();
   /* dacă variantele au venit bine și a lipsit doar a doua citire, se cere numai ea */
   const R = A.rewrite,
-    whole = R?.unread && R.main && !R.main.no && R.alts?.length === 2;
+    whole = R?.unread && R.main && !R.main.no && (R.set || R.alts?.length === 2);
   if (adv && A.state.advice?.s === "ok") await stepRewriteR(ctx);
   else if (has("rewrite")) await stepRewriteR(ctx, whole ? "check" : null);
   await keep();
