@@ -228,6 +228,13 @@ describe("căutarea în tot ce știe Nous", async () => {
       "stau prea mult pe telefon",
       "cum mă dezabonez de la newsletter?",
       "cum returnez un produs?",
+      // vorbe care sună a magazin, spuse de cineva care nu vinde
+      "mi-a înghițit bancomatul cardul",
+      "am o programare la oculist la cinci",
+      "ce comandăm la desert?",
+      "curierul mi-a lăsat coletul la vecina",
+      "am văzut o reclamă la o cremă, să o iau?",
+      "cum îi spun șefului că plec?",
     ])
       assert.deepEqual(legi(intrebare).filter(sellersOnly), [], intrebare);
   });

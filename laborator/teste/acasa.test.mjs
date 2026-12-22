@@ -230,6 +230,10 @@ describe("chatul știe toate legile", () => {
       "soțul meu cere prea mult",
       "sunt trist",
       "mulțumesc",
+      "mi-a înghițit bancomatul cardul",
+      "am o programare la oculist la cinci",
+      "am văzut o reclamă la o cremă, să o iau?",
+      "cum îi spun șefului că plec?",
     ])
       assert.deepEqual(
         home
