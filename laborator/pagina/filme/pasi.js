@@ -1041,7 +1041,7 @@ ${
         .map((o) => `- ${o.e.title}: ${o.x.cum}`)
         .join("\n")}\n`
     : ""
-}${L.lines.length ? `CE AU ARĂTAT CIFRELE FILMELOR AUTORULUI (puține filme: semn, nu dovadă):\n${L.lines.map((l) => "- " + l).join("\n")}\n` : ""}Notă: nicio unealtă nu ghicește vizualizările; nicio regulă nu garantează nimic.
+}${L.lines.length ? `CE AU ARĂTAT CIFRELE FILMELOR AUTORULUI (puține filme: semn, nu dovadă):\n${L.lines.map((l) => "- " + l).join("\n")}\n` : ""}${invatatPrompt("film")}Notă: nicio unealtă nu ghicește vizualizările; nicio regulă nu garantează nimic.
 Răspunde DOAR cu JSON: {"advice":[{"rank":1,"what":"ce e de schimbat, scurt","evidence":"eticheta dovezii (fapt contrazis / cifre care nu se leagă / fapt neverificat / regulă de platformă (YouTube) / psihologie, ține: <titlul legii> / psihologie, efect mic: <titlul legii> / practică, fără dovadă)","sentence":3,"original":"propoziția de acum sau null","rewrite":"propoziția rescrisă sau null","why":"de ce, o propoziție"}]}`;
 }
 async function stepAdviceF(ctx) {
@@ -1191,7 +1191,7 @@ ${
     .map((x) => "- " + x)
     .join("\n") || "- nimic anume; caută doar ce sună greu sau lungește"
 }
-${psy.length ? `LEGI DIN PSIHOLOGIE CARE AR AJUTA (folosite cinstit):\n${psy.map((x) => "- " + x).join("\n")}\n` : ""}${c.from > 1 ? `ÎNAINTE (doar ca să știi, nu schimba): ${F.sents.slice(Math.max(0, c.from - 4), c.from - 1).join(" ")}\n` : ""}BUCATA, propozițiile ${c.from}–${c.to}:
+${psy.length ? `LEGI DIN PSIHOLOGIE CARE AR AJUTA (folosite cinstit):\n${psy.map((x) => "- " + x).join("\n")}\n` : ""}${invatatPrompt("film")}${c.from > 1 ? `ÎNAINTE (doar ca să știi, nu schimba): ${F.sents.slice(Math.max(0, c.from - 4), c.from - 1).join(" ")}\n` : ""}BUCATA, propozițiile ${c.from}–${c.to}:
 ${filmBlock(F, c.from, c.to)}
 ${c.to < F.n ? `DUPĂ (doar ca să știi, nu schimba): ${F.sents.slice(c.to, c.to + 3).join(" ")}\n` : ""}
 Scrie câte o linie JSON pentru fiecare schimbare, fără alt text:
