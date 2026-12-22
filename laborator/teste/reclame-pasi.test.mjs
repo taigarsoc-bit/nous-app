@@ -459,6 +459,20 @@ describe("cele trei variante", () => {
       no("reclama-video", "[se vede: Peste 5.000 de clienți] 20 de litri.").join(),
       /5\.000/,
     );
+    // O vorbă auzită în casa oricui, fără cine s-o fi spus, e scena lui; una despre ce se vinde sau pățită de cineva, nu.
+    for (const text of [
+      "„Ține-mi ușa! Nu acolo, mai la dreapta!” Cu rucsacul în spate, ai mâinile libere. 20 de litri.",
+      "„Lasă, că le duc eu pe toate.” Și nu ți-a mai rămas nicio mână. Rucsac de 20 de litri.",
+    ])
+      assert.equal(no("reclama-text", text), undefined, text);
+    for (const text of [
+      "„Rucsacul ăsta le duce pe toate, zău așa.” 20 de litri.",
+      "„M-am simțit altfel din prima zi cu el.” 20 de litri.",
+      "„Le duce pe toate și nu se rupe”, zice o vecină. 20 de litri.",
+      "„Merită toți banii, îl recomand la toată lumea.” 20 de litri.",
+      "„Arată ca nou și după doi ani de mers cu metroul.” 20 de litri.",
+    ])
+      assert.match(String(no("reclama-text", text)), /păreri de care n-ai scris/, text);
   });
 });
 

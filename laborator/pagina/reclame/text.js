@@ -1266,8 +1266,10 @@ const lei = (v) =>
 /* ---------- cuvintele căutate; textul e fără diacritice ---------- */
 const R_PRAISE =
   "premium|superior(?:a|i)?|exceptional(?:a|i|e)?|excelent(?:a|i|e)?|incredibil(?:a|i|e)?|uimitor(?:oare|i)?|minunat(?:a|i|e)?|magic(?:a|i|e)?|superb(?:a|i|e)?|senzational(?:a|i|e)?|revolutionar(?:a|i|e)?|fabulos(?:oasa|i)?|spectaculos(?:oasa|i)?|de vis|de top|de lux|de neratat|de exceptie|inegalabil(?:a|i|e)?|extraordinar(?:a|i|e)?|fantastic(?:a|i|e)?|perfect(?:a|i|e)?|ideal(?:a|i|e)?|de inalta calitate|de cea mai buna calitate|calitate superioara|must have|imbatabil(?:a|i|e)?|de neegalat|fara (?:egal|rival|concurenta)|ireprosabil(?:a|i|e)?|wow";
-const R_PROOF =
-  "cel mai (?!des |mult |putin |tarziu |devreme |scurt timp|mic pret (?:[a-z0-9]+ ){0,4}(?:ultim|30 (?:de )?zile|anterior|precedent))[a-z]+|cea mai [a-z]+|cei mai [a-z]+|cele mai [a-z]+|nr\\.? ?1|numarul 1|numarul unu|lider(?:ul|ii)?|singurul din|unicul|garantat(?:a|e)?|100 ?%|testat(?:a|e)? (?:clinic|dermatologic|in laborator)|dovedit(?:a|e)?|recomandat(?:a|e)? de (?:medici|specialisti|experti|doctori)|certificat(?:a|e)?|ecologic(?:a|e)?|sustenabil(?:a|e)?|prietenos cu mediul|biodegradabil(?:a|e)?|natural(?:a|e)? 100";
+/* „cel mai mofturos coleg” e despre cititor și ai lui; „cel mai bun meseriaș” laudă ce se vinde */
+const R_KIN =
+  "(?! (?:coleg|copil|copii|vecin|priete|musafir|nepo|frat|sora|surori|bunic|elev|verisor)[a-z]*(?= ))";
+const R_PROOF = `cel mai (?!des |mult |putin |tarziu |devreme |scurt timp|mic pret (?:[a-z0-9]+ ){0,4}(?:ultim|30 (?:de )?zile|anterior|precedent))[a-z]+${R_KIN}|cea mai [a-z]+${R_KIN}|cei mai [a-z]+${R_KIN}|cele mai [a-z]+${R_KIN}|nr\\.? ?1|numarul 1|numarul unu|lider(?:ul|ii)?|singurul din|unicul|garantat(?:a|e)?|100 ?%|testat(?:a|e)? (?:clinic|dermatologic|in laborator)|dovedit(?:a|e)?|recomandat(?:a|e)? de (?:medici|specialisti|experti|doctori)|certificat(?:a|e)?|ecologic(?:a|e)?|sustenabil(?:a|e)?|prietenos cu mediul|biodegradabil(?:a|e)?|natural(?:a|e)? 100`;
 /* bolile și necazurile trupului; după ele se recunoaște o promisiune de sănătate: „reduce tensiunea”, nu „reduce zgomotul” */
 const R_ILL =
   "boli|boala|durer|infect|racel|raceal|gripa|gripe|gripei|viroz|alergi|acnee|eczem|psoriaz|diabet|glicemi|colesterol|triglicerid|cancer|tumor|reumat|artr|migren|insomn|anxiet|depres|hipertens|gastrit|reflux|balonar|hemoroiz|varic|ciuperc|micoz|constipat|colit|colic|prostat|menopauz|tuse|sinuzit|astm|inflamat|crampe|febr|infarct|osteopor|anemi|leucemi|autis|hiv|sida|scleroz|alzheimer|parkinson|epileps|hepatit|ciroz";
@@ -2481,7 +2483,7 @@ const R_LISTED = [
 ]);
 const R_LIST = /[^\s,.:;!?]+(?:, [^,.:;!?\n]{1,40}){1,7} (?:și|si|sau) [^\s,.:;!?]+/gu;
 function adUncount(text, old) {
-  const rows = String(text).split(/(?<=[.!?\n])/),
+  const rows = String(text).split(/(?<=[.!?]\s+|\n\s*)(?=\S)/),
     /* șirurile din fiecare propoziție, dacă fiecare lucru din ele e la autor */
     sizes = rows.map((row) =>
       [...row.matchAll(R_LIST)]
@@ -2567,6 +2569,10 @@ function adWorked(text, have, prices, alone) {
         .filter((v) => lei.some((p) => is(2 * p, v))),
     ],
     money = moneyIn(text),
+    /* „2.400 lei sus și 2.400 jos, adică 4.800” */
+    twice = adDigits(text)
+      .map((x) => x.v)
+      .filter((v, i, L) => L.indexOf(v) < i),
     paid = [...money, ...totals].filter((v) => v != null && !have.has(v)),
     out = new Set();
   /* un total se poate sprijini pe altul: „cinci bucăți, 90 de lei; cu livrare, 105 lei” */
@@ -2577,7 +2583,7 @@ function adWorked(text, have, prices, alone) {
       const n = all.find((x) => x % 1 === 0 && x !== v && lei.some((p) => is(p * x, v))),
         made = lei.flatMap((p) => [
           ...mine.map((x) => p / x),
-          ...lei.filter((q) => q !== p).map((q) => p + q),
+          ...lei.filter((q) => q !== p || twice.includes(p)).map((q) => p + q),
         ]);
       if (!n && !made.some((x) => is(x, v))) continue;
       if (n) out.add(n);

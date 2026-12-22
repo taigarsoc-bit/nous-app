@@ -848,6 +848,8 @@ describe("textul rescris nu are voie să inventeze", () => {
     clean("Aparat de la 2.400 lei sus sau jos, 4.800 ambele. Plată și lunară.", aparat);
     brings("nums", "Aparat de la 2.400 lei sus sau jos, 5.800 ambele.", aparat);
     brings("nums", "Aparat pentru ambele arcade: 4.800.", aparat);
+    clean("Aparatul începe de la 2.400 lei sus și 2.400 jos, adică 4.800 în total.", aparat);
+    brings("nums", "Aparatul începe de la 2.400 lei, adică 4.800 în total.", aparat);
     const break_ = { text: "212.000 km. Distribuția, schimbată la 180.000.", price: {} };
     clean("La 180.000 am schimbat distribuția. Acum are 212.000: a mers 32.000 cu ea.", break_);
     brings("nums", "La 180.000 am schimbat distribuția. Acum are 212.000: a mers 20.000.", break_);
@@ -860,6 +862,7 @@ describe("textul rescris nu are voie să inventeze", () => {
       ceai = { text: `Ceai cu ${sir}. 20 de plicuri, 35 lei.`, price: {} };
     clean(`În cană ai patru plante: ${sir}.`, ceai);
     clean(`Ai ${sir} în același plic. Nu cauți 4 pungi prin dulap.`, ceai);
+    clean(`Ai ${sir} în același plic.\nNu cauți patru pungi prin dulap.`, ceai);
     brings("nums", `Ai ${sir} în plic. Se păstrează patru ani.`, ceai);
     brings("nums", `Cinci plante: ${sir}.`, ceai);
     brings("nums", "Patru plante: mentă, fenicul, ginseng și tei.", ceai);
@@ -896,6 +899,11 @@ describe("textul rescris nu are voie să inventeze", () => {
     // Câte lucruri tocmai s-au înșirat sau câte cuvinte scrie omul nu e un fapt despre produs.
     clean("Culoarea, mărimea și prețul: atât. Scrie-ne aceste patru cuvinte și gata.");
     brings("claims", "Cel mai bun rucsac din oraș.");
+    // Superlativul despre cititor sau despre ai lui nu laudă ce se vinde.
+    clean(
+      "Dă-i-l celui mai grăbit coleg. Sau celui mai mic: cel mai mofturos coleg îl vrea pe gri.",
+    );
+    brings("claims", "Cel mai cerut rucsac, cel mai bun meseriaș.");
     brings("push", "Doar azi, la 119 lei.");
     brings("health", "Tratează durerile de spate.");
   });

@@ -643,13 +643,34 @@ const R_YOU_SAY =
     `(${R_YOU_SAY}[^„"«”\\n.!?]{0,30})[„"«]([^”"»]*)[”"»]|[„"«]([^”"»]*)[”"»](?=[\\s,–-]*(?:(?:asta|așa|mesajul|ăsta|îi|le|îl)\\s+){0,3}${R_YOU_SAY})`,
     "giu",
   );
+/* O vorbă din casa oricui, fără cine s-o fi spus, e scena cititorului: „Ține-mi ușa! Nu acolo!” Rămâne de verificat, ca
+   părerea cuiva, dacă vorbește despre ce se vinde, dacă laudă, dacă povestește o pățanie sau dacă scrie lângă ea cine a zis-o. */
+const R_TELLER =
+    /(?<![a-z])(?:zis|spus|scris|zice|zic|spune|spun|scrie|scriu|povestit|povestesc|povesteste|parere|parerea)(?![a-z])/,
+  R_LIVED =
+    /(?<![a-z])(?:am|m-am|mi-am|ne-am|mi-a|mi-au|ne-a|ne-au|eram|merita|recomand[a-z]*|multumesc|super|arata|miroase|functioneaza|(?:se )?potriveste|ca nou[a-z]*)(?![a-z])/;
+function adScene(doc, text) {
+  const goods = [...gRoots(`${doc.what} ${doc.head || ""}`)].filter((w) => /^[a-z]{4,}$/.test(w));
+  return text.replace(/[„"«]([^”"»]*)[”"»]/gu, (all, q, at) => {
+    const end = at + all.length,
+      near = foldKeep(`${text.slice(Math.max(0, at - 40), at)} ${text.slice(end, end + 40)}`);
+    return R_TELLER.test(near) ||
+      R_LIVED.test(foldKeep(q)) ||
+      goods.some((w) => flatR(q).includes(` ${w}`))
+      ? all
+      : q;
+  });
+}
 const adUnquoted = (doc, x) => {
   const video = doc.kind === "reclama-video",
     bare = (t) => t.replace(/[„"«”»]/g, " "),
     body = video ? x.body.replace(/\[[^\]]*\]/g, bare) : x.body;
-  return adWholePiece({ ...x, body, act: video ? bare(x.act) : x.act })
-    .replace(R_TOLD, "$1$2")
-    .replace(R_YOURS, "$1$2$3");
+  return adScene(
+    doc,
+    adWholePiece({ ...x, body, act: video ? bare(x.act) : x.act })
+      .replace(R_TOLD, "$1$2")
+      .replace(R_YOURS, "$1$2$3"),
+  );
 };
 /* o variantă: textul, ideea ei, loviturile pe care se sprijină, ce a adus în plus (atunci e respinsă) și cum stă la regulile
    numărate. La o pagină, primul ecran și ce vine sub el sunt despărțite de un rând gol. */
