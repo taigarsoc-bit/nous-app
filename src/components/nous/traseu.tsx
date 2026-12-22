@@ -18,7 +18,7 @@ export function Traseu({ id }: { id: string }) {
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-4">
       <a href="?view=creier" className="inline-flex min-h-11 items-center text-sm text-muted">
-        Înapoi la creier
+        Înapoi la hartă
       </a>
       <header>
         <Kicker>Traseu · {trail.steps.length} pași</Kicker>

@@ -60,15 +60,11 @@ export function Labs({
             aproape toate, diferențe între grupuri, nu sentințe despre un om.
           </p>
         </header>
-        <a
-          href="laborator/index.html"
-          className="block rounded-xl border border-accent bg-surface p-4 text-left"
-        >
-          <span className="font-mono text-xs text-subtle">Pentru clipul, filmul sau reclama ta</span>
-          <span className="mt-1 block font-display text-2xl">Laboratorul clipurilor</span>
+        <a href="./" className="block rounded-xl border border-accent bg-surface p-4 text-left">
+          <span className="font-mono text-xs text-subtle">Pentru ce ai făcut tu</span>
+          <span className="mt-1 block font-display text-2xl">Pune-l în Nous</span>
           <span className="mt-1 block text-sm text-muted">
-            Lipești textul unui clip, al unei reclame sau al unei pagini, ori scriptul unui film lung, și vezi
-            ce reguli numărate din text pică și de unde vine fiecare. Nu spune câte vizualizări sau comenzi iei.
+            Un text, o poză, o reclamă, un clip, o pagină sau o întrebare: toate pe prima pagină, în aceeași căsuță.
           </span>
         </a>
         <input

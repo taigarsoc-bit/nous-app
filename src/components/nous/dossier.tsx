@@ -20,7 +20,7 @@ function backLabel(back: NousSearch["view"], trail?: string) {
   if (back === "lab") return "Înapoi la probă";
   if (back === "strategii") return "Înapoi la strategii";
   if (back === "caiet") return "Înapoi la caiet";
-  return "Înapoi la creier";
+  return "Înapoi la hartă";
 }
 
 const statusLabel = {

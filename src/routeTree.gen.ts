@@ -10,11 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApiLocalRouteImport } from './routes/api/local'
 import { Route as ApiNousRouteImport } from './routes/api/nous'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiLocalRoute = ApiLocalRouteImport.update({
+  id: '/api/local',
+  path: '/api/local',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiNousRoute = ApiNousRouteImport.update({
@@ -25,27 +31,31 @@ const ApiNousRoute = ApiNousRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/api/local': typeof ApiLocalRoute
   '/api/nous': typeof ApiNousRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/api/local': typeof ApiLocalRoute
   '/api/nous': typeof ApiNousRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/api/local': typeof ApiLocalRoute
   '/api/nous': typeof ApiNousRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/api/nous'
+  fullPaths: '/' | '/api/local' | '/api/nous'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/api/nous'
-  id: '__root__' | '/' | '/api/nous'
+  to: '/' | '/api/local' | '/api/nous'
+  id: '__root__' | '/' | '/api/local' | '/api/nous'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ApiLocalRoute: typeof ApiLocalRoute
   ApiNousRoute: typeof ApiNousRoute
 }
 
@@ -56,6 +66,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/local': {
+      id: '/api/local'
+      path: '/api/local'
+      fullPath: '/api/local'
+      preLoaderRoute: typeof ApiLocalRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/nous': {
@@ -70,6 +87,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ApiLocalRoute: ApiLocalRoute,
   ApiNousRoute: ApiNousRoute,
 }
 export const routeTree = rootRouteImport
