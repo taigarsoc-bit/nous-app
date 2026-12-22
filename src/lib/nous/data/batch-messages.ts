@@ -228,17 +228,17 @@ export const batchMessages: Entry[] = [
     substrate:
       "Nu e un scaner. S-au numărat clicuri spre un chestionar, chestionare completate și, într-un test povestit, bani donați.",
     evidence:
-      "Rogers și Lasky-Fink, Boston Globe, 19 decembrie 2020, articolul autorilor, citit; n-am găsit testul publicat într-o revistă științifică. 7.002 conducători de districte școlare din SUA, trași la sorți: e-mailul de 49 de cuvinte era cel de 127, fără cinci propoziții din mijloc. Au intrat în chestionar 4,8% față de 2,7%. Din 148 de oameni întrebați dinainte, 67% au crezut că va merge mai bine cel lung. Tot acolo, firma la care lucrau amândoi autorii a trimis unui număr de 22.694 de părinți aceleași două propoziții, într-un singur SMS sau în două; în două, au răspuns cu 15% mai mulți. Rogers povestește, în două interviuri (unul la Stanford, în octombrie 2023), și un test cu 700.000 de donatori ai unui partid american: din e-mailul de șase paragrafe s-a șters fiecare al doilea, la întâmplare. Textul nu mai avea șir, dar a strâns cu 16% mai mult. Edwards și colab., Cochrane, 2023, citit pe secțiuni. Chestionarele mai scurte: șanse de răspuns de 1,51 ori mai mari pe internet [1,06; 2,16], din 5 teste cu 12.325 de oameni, și de 1,58 ori pe hârtie [1,40; 1,78], din 72 de teste cu 84.954 de oameni; testele au ieșit foarte diferit între ele. Un e-mail scurt față de unul amănunțit: șanse de 3,26 ori mai mari [1,79; 5,94], dar dintr-un singur test, cu 1.250 de oameni; la scrisorile pe hârtie, un test cu 500 de oameni n-a găsit nicio diferență. Un termen de răspuns a ajutat puțin pe internet (1,18 [1,03; 1,34], un test), dar deloc pe hârtie (șase teste).",
+      "Rogers și Lasky-Fink, Boston Globe, 19 decembrie 2020, articolul autorilor, citit; n-am găsit testul publicat într-o revistă științifică. 7.002 conducători de districte școlare din SUA, trași la sorți: e-mailul de 49 de cuvinte era cel de 127, fără cinci propoziții din mijloc. Au intrat în chestionar 4,8% față de 2,7%. Din 148 de oameni întrebați dinainte, 67% au crezut că va merge mai bine cel lung. Tot acolo, firma la care lucrau amândoi autorii a trimis unui număr de 22.694 de părinți aceleași două propoziții, într-un singur SMS sau în două; în două, au răspuns cu 15% mai mulți. Rogers povestește, în două interviuri (unul la Stanford, în octombrie 2023), și un test cu 700.000 de donatori ai unui partid american: din e-mailul de șase paragrafe s-a șters fiecare al doilea, la întâmplare. Textul nu mai avea șir, dar a strâns cu 16% mai mult. La postări: Gligorić, Anderson și West, Proceedings of the ACM on Human-Computer Interaction, 2019, 3:45, citit pe secțiuni. 60 de postări de câte 250 de semne au fost scurtate de oameni plătiți, apoi comparate cu originalul, câte 50 de voturi la fiecare pereche. Scurtate cu 10–20% au ieșit cel mai bine, iar peste 30–40% câștigul dispărea. O parte din el vine din greșelile îndreptate pe drum: la 65% dintre postări a fost preferată și varianta doar corectată. S-a votat, nu s-au numărat clicuri. Edwards și colab., Cochrane, 2023, citit pe secțiuni. Chestionarele mai scurte: șanse de răspuns de 1,51 ori mai mari pe internet [1,06; 2,16], din 5 teste cu 12.325 de oameni, și de 1,58 ori pe hârtie [1,40; 1,78], din 72 de teste cu 84.954 de oameni; testele au ieșit foarte diferit între ele. Un e-mail scurt față de unul amănunțit: șanse de 3,26 ori mai mari [1,79; 5,94], dar dintr-un singur test, cu 1.250 de oameni; la scrisorile pe hârtie, un test cu 500 de oameni n-a găsit nicio diferență. Un termen de răspuns a ajutat puțin pe internet (1,18 [1,03; 1,34], un test), dar deloc pe hârtie (șase teste).",
     signature: "„E lung, îl citesc mai târziu.” Și nu-l mai citește.",
     recognize:
       "Numără cuvintele până la cerere. Dacă omul trebuie să dea cu degetul ca s-o găsească, e prea jos. Numără și cererile: la trei deodată nu știi la care aștepți răspuns.",
     design:
-      "Scrie mesajul, apoi taie tot ce nu-l ajută pe om să răspundă. Pornește de la sub 50 de cuvinte și o singură cerere, pusă sus: „Ana, a mers crema? Răspunde cu o notă de la 1 la 10.” Pe WhatsApp, împarte textul în două mesaje scurte, ca în testul cu SMS-uri. Într-o reclamă care cere ceva, la fel: un pas, spus în primul rând. Pragul de 50, cererea unică și reclama sunt ideile noastre; studiile au testat lungimea, nu numărul de cereri.",
+      "Scrie mesajul, apoi taie tot ce nu-l ajută pe om să răspundă. Pornește de la sub 50 de cuvinte și o singură cerere, pusă sus: „Ana, a mers crema? Răspunde cu o notă de la 1 la 10.” Pe WhatsApp, împarte textul în două mesaje scurte, ca în testul cu SMS-uri. La o postare lungă, taie 10–20% din semne și îndreaptă greșelile. Într-o reclamă care cere ceva, la fel: un pas, spus în primul rând. Pragul de 50, cererea unică și reclama sunt ideile noastre; studiile au testat lungimea, nu numărul de cereri.",
     refuse:
       "Nu scurta tăind tocmai ce îl costă pe om: prețul întreg, cât ține abonamentul, condiția. Informația importantă ascunsă sau spusă neclar e omisiune înșelătoare: Legea 363/2007, art. 7.",
     limits:
       "Mai ales se cerea completarea unui chestionar, nu o cumpărătură. Testele cu cele 49 de cuvinte și cu donațiile sunt povestite de autori, nu publicate, iar cel cu SMS-uri l-a făcut firma la care lucrau. Despre lungimea textului sunt deci puține teste; despre lungimea chestionarului, multe. La titluri nu e la fel: în mii de teste, titlurile mai lungi n-au mers mai prost. La o hotărâre scumpă omul vrea amănunte; pune-le pe pagină, nu în mesaj.",
-    tags: ["lasky", "edwards", "chestionar", "sondaj", "concizie"],
+    tags: ["lasky", "edwards", "gligoric", "chestionar", "sondaj", "concizie"],
     related: ["frictiune", "incarcare-cognitiva", "cere-pasul", "titlu-simplu"],
     protocols: [
       {
@@ -450,25 +450,25 @@ export const batchMessages: Entry[] = [
     domain: "strategie",
     node: "dmn",
     title: "„Verific eu” i-a mulțumit pe clienți mai mult decât „verificăm noi”",
-    kicker: "Packard, Moore & McFerran, Journal of Marketing Research, 2018",
+    kicker: "Packard, Moore & McFerran, JMR, 2018 · Labrecque et al., 2020",
     summary:
-      "Oamenii care au citit răspunsul unui angajat scris cu „eu” au fost mai mulțumiți și au spus că ar cumpăra mai degrabă decât cei care au citit același răspuns cu „noi”. Firmele fac de obicei invers. Cuvintele „tu” și „dumneavoastră” puse în plus n-au ajutat, iar când îi dădeau treabă clientului, par să fi stricat puțin.",
+      "Oamenii care au citit răspunsul unui angajat scris cu „eu” au fost mai mulțumiți și au spus că ar cumpăra mai degrabă decât cei care au citit același răspuns cu „noi”. Firmele fac de obicei invers. Cuvintele „tu” și „dumneavoastră” puse în plus n-au ajutat, iar când îi dădeau treabă clientului, par să fi stricat puțin. La postările mărcilor mari a ieșit pe dos: cele cu „noi” au strâns mai multe comentarii, cele cu „eu”, mai puține.",
     mechanism:
       "„Eu” arată că există un om care se ocupă. „Noi” sună a firmă în care nu răspunde nimeni anume. În experimente, oamenii au simțit că angajatul care zice „eu” îi înțelege și lucrează pentru ei, iar asta a mers împreună cu mulțumirea. Explicația e sprijinită de date, dar vine de la o singură echipă.",
     substrate:
       "Nu e un scaner. Oamenii au notat cât sunt de mulțumiți și cât ar vrea să cumpere după un răspuns scris. La un magazin s-au numărat și banii cheltuiți după aceea.",
     evidence:
-      "Journal of Marketing Research, 2018, 55:541–555, citit în varianta autorilor. La un magazin online mare, e-mailuri din 2004 și 1.277 de clienți cu cumpărături știute: unde angajatul scrisese mai des „eu”, clientul a cumpărat mai mult în următoarele 90 de zile. 10% mai mult „eu” a mers împreună cu 0,8% mai multe cumpărături; „noi” și „you” n-au avut nicio legătură, iar după un an nu se mai vedea nici cea cu „eu”. E o legătură, nu o cauză. Experiment cu 211 studenți din Canada, note până la 7: mulțumire 5,32 cu „eu” și 4,48 cu „noi”, dorința de a cumpăra 5,07 și 4,40. Experiment cu 159 de americani: 5,19 cu „eu”, 4,01 cu „noi”, 4,38 fără niciunul. Experiment cu 451 de americani: când răspunsul îl punea pe client să facă el treaba („puteți verifica”), nota a fost 4,41; când clientul era cel pentru care se face treaba, 4,88 (p < 0,01); fără „you”, 4,70, o diferență la limită (p = 0,08). Alt experiment: când angajatul arătase deja că îi pasă, „eu” n-a mai adus nimic. Ceva asemănător la titluri, la altă echipă (Gligorić și colab., PLOS ONE, 2023, citit pe secțiuni): cele cu „eu” au câștigat mai des, cele cu „noi” mai rar, iar „you” n-a ajutat sigur. Pe dos, la postările de pe Facebook ale firmelor și în două experimente, „you” i-a implicat mai mult pe oameni, dar nu și pe cei care pun grupul înaintea lor (Cruz, Leonhardt și Pezzuti, Journal of Interactive Marketing, 2017, 39:104–116, am citit rezumatul).",
+      "Journal of Marketing Research, 2018, 55:541–555, citit în varianta autorilor. La un magazin online mare, e-mailuri din 2004 și 1.277 de clienți cu cumpărături știute: unde angajatul scrisese mai des „eu”, clientul a cumpărat mai mult în următoarele 90 de zile. 10% mai mult „eu” a mers împreună cu 0,8% mai multe cumpărături; „noi” și „you” n-au avut nicio legătură, iar după un an nu se mai vedea nici cea cu „eu”. E o legătură, nu o cauză. Experiment cu 211 studenți din Canada, note până la 7: mulțumire 5,32 cu „eu” și 4,48 cu „noi”, dorința de a cumpăra 5,07 și 4,40. Experiment cu 159 de americani: 5,19 cu „eu”, 4,01 cu „noi”, 4,38 fără niciunul. Experiment cu 451 de americani: când răspunsul îl punea pe client să facă el treaba („puteți verifica”), nota a fost 4,41; când clientul era cel pentru care se face treaba, 4,88 (p < 0,01); fără „you”, 4,70, o diferență la limită (p = 0,08). Alt experiment: când angajatul arătase deja că îi pasă, „eu” n-a mai adus nimic. Ceva asemănător la titluri, la altă echipă (Gligorić și colab., PLOS ONE, 2023, citit pe secțiuni): cele cu „eu” au câștigat mai des, cele cu „noi” mai rar, iar „you” n-a ajutat sigur. Pe dos, la postările de pe Facebook ale firmelor și în două experimente, „you” i-a implicat mai mult pe oameni, dar nu și pe cei care pun grupul înaintea lor (Cruz, Leonhardt și Pezzuti, Journal of Interactive Marketing, 2017, 39:104–116, am citit rezumatul). Iar la 15.788 de postări de pe Facebook ale celor mai cunoscute 90 de mărci, „eu” a mers împreună cu mai puține comentarii și distribuiri, „noi” cu mai multe, iar „you” cu mai multe comentarii (Labrecque, Swani și Stephen, Psychology & Marketing, 2020, 37:796–814, citit pe secțiuni).",
     signature: "„În sfârșit, un om care zice «mă ocup eu».”",
     recognize:
       "Numără în răspunsurile tale „vom verifica”, „echipa noastră”, „se va procesa”. Dacă nicio propoziție nu spune cine face ce, clientul nu știe pe cine se bazează.",
     design:
-      "Semnează cu prenumele și vorbește la persoana întâi: „Sunt Mihai. Am găsit comanda, vorbesc acum cu curierul și vă scriu până la 15.” În română nu-ți trebuie cuvântul „eu”: „verific” în loc de „verificăm” face același lucru. Nu muta treaba pe client: în loc de „puteți urmări coletul pe site”, scrie „am verificat, ajunge mâine; aici e și linkul”. Păstrează „noi” pentru regulile firmei. Încearcă la fel în comentarii și în e-mailul de după comandă. S-a testat doar în engleză; partea cu verbul românesc e deducția noastră.",
+      "Semnează cu prenumele și vorbește la persoana întâi: „Sunt Mihai. Am găsit comanda, vorbesc acum cu curierul și vă scriu până la 15.” În română nu-ți trebuie cuvântul „eu”: „verific” în loc de „verificăm” face același lucru. Nu muta treaba pe client: în loc de „puteți urmări coletul pe site”, scrie „am verificat, ajunge mâine; aici e și linkul”. Păstrează „noi” pentru regulile firmei. Încearcă la fel când răspunzi la comentarii și în e-mailul de după comandă, nu și în postările firmei. S-a testat doar în engleză; partea cu verbul românesc e deducția noastră.",
     refuse:
       "Nu semna cu un nume inventat și nu scrie „mă ocup eu” dacă nu se ocupă nimeni. Un răspuns automat spune că e automat.",
     limits:
-      "Răspunsuri în engleză, e-mailuri vechi de peste douăzeci de ani, o singură echipă. În experimente, oamenii își închipuiau că sunt clienți. Titlurile sunt altceva decât răspunsurile: acolo „eu” e cel care povestește.",
-    tags: ["pronume", "packard", "mcferran", "gligoric", "pezzuti"],
+      "Răspunsuri în engleză, e-mailuri vechi de peste douăzeci de ani, o singură echipă. În experimente, oamenii își închipuiau că sunt clienți. Titlurile și postările sunt altceva decât răspunsurile, iar la ele s-au văzut doar legături.",
+    tags: ["pronume", "packard", "mcferran", "gligoric", "pezzuti", "labrecque"],
     related: ["concret", "auto-referinta", "viteza-raspunsului", "simpatie"],
     protocols: [
       {
@@ -486,10 +486,10 @@ export const batchMessages: Entry[] = [
         status: "mic",
       },
       {
-        cite: "Cruz, Leonhardt & Pezzuti, J. Interactive Marketing, 2017",
-        n: "nu e un experiment cu N citit aici. Rezumatul nu spune câte postări și câți oameni",
+        cite: "Labrecque, Swani & Stephen, Psychology & Marketing, 2020",
+        n: "15.788 de postări de pe Facebook ale celor mai cunoscute 90 de mărci",
         result:
-          "Postările cu „you” i-au implicat mai mult pe oameni și le-au plăcut mai mult, dar nu celor care pun grupul înaintea lor.",
+          "În postări, „eu” a mers împreună cu mai puține comentarii și distribuiri, „noi” cu mai multe. O legătură, nu o cauză.",
         status: "mic",
       },
     ],
@@ -581,15 +581,16 @@ export const batchMessages: Entry[] = [
     id: "gluma-fara-voce",
     domain: "strategie",
     node: "dmn",
-    title: "Tonul din scris se pierde mai des decât crezi",
-    kicker: "Kruger, Epley, Parker & Ng, JPSP, 2005",
+    title: "Ironia scrisă se pierde mai des decât crezi",
+    kicker: "Kruger, Epley, Parker & Ng, JPSP, 2005 · Pollmann & Roos, 2025",
     summary:
-      "Studenții care trimiteau pe e-mail propoziții ironice, serioase, triste sau furioase se așteptau să fie înțeleși în aproape 9 cazuri din 10, dar tonul a fost ghicit cam în 6. Spus cu voce tare, a fost ghicit cam în 7 din 10. N-a contat dacă erau prieteni sau străini.",
+      "Studenții care trimiteau pe e-mail propoziții ironice, serioase, triste sau furioase se așteptau să fie înțeleși în aproape 9 cazuri din 10, dar tonul a fost ghicit cam în 6. Spus cu voce tare, a fost ghicit cam în 7 din 10. Într-un test doar cu ironii și propoziții serioase, pe e-mail s-a ghicit cât la aruncarea banului. La mesajele obișnuite dintre cunoscuți e mai bine: un studiu mai nou n-a găsit că ele ar fi luate, în medie, mai rău decât au fost gândite.",
     mechanism:
-      "Când scrii, îți auzi în minte propriul ton și uiți că celălalt vede doar litere. Un experiment sprijină explicația: cei puși să-și citească propozițiile pe tonul nepotrivit au devenit mai puțin siguri că vor fi înțeleși.",
-    substrate: "Nu e un scaner. S-a numărat de câte ori a ghicit celălalt tonul.",
+      "Când scrii, îți auzi în minte propriul ton și uiți că celălalt vede doar litere. Un experiment sprijină explicația: cei puși să-și citească propozițiile pe tonul nepotrivit au devenit mai puțin siguri că vor fi înțeleși. Între cunoscuți, la mesaje simple, restul discuției ajută probabil.",
+    substrate:
+      "Nu e un scaner. S-a numărat de câte ori a ghicit celălalt tonul sau s-au comparat notele date mesajului de cine l-a scris și de cine l-a primit.",
     evidence:
-      "Journal of Personality and Social Psychology, 2005, 89:925–936, citit pe secțiuni. Cinci experimente cu studenți americani. Cu 29 de perechi: propozițiile ironice sau serioase au fost ghicite în aproape trei sferturi din cazuri când erau spuse cu voce tare, iar pe e-mail, cât la aruncarea banului. Cei care scriau n-au bănuit diferența. Cu 154 de perechi: tonul a fost ghicit la 62,8% dintre propoziții pe e-mail, la 73,3% doar cu vocea și la 73,9% față în față, iar oamenii se așteptau la circa 89%, oricum ar fi vorbit. Într-o probă în plus, fețele zâmbitoare făcute din semne n-au micșorat distanța dintre așteptare și realitate. Altă echipă a găsit la fel, în trei experimente: și cei care scriu e-mailuri, și cei care le citesc sunt mai siguri pe ei decât ar trebui, iar prietenii nu se înțeleg mai bine decât străinii (Riordan și Trichtinger, Human Communication Research, 2017, 43:1–24, am citit rezumatul).",
+      "Journal of Personality and Social Psychology, 2005, 89:925–936, citit pe secțiuni. Cinci experimente cu studenți americani. Cu 29 de perechi: propozițiile ironice sau serioase au fost ghicite în aproape trei sferturi din cazuri când erau spuse cu voce tare, iar pe e-mail, cât la aruncarea banului. Cei care scriau n-au bănuit diferența. Cu 154 de perechi: tonul a fost ghicit la 62,8% dintre propoziții pe e-mail, la 73,3% doar cu vocea și la 73,9% față în față, iar oamenii se așteptau la circa 89%, oricum ar fi vorbit. Într-o probă în plus, fețele zâmbitoare făcute din semne n-au micșorat distanța dintre așteptare și realitate. Altă echipă a găsit la fel, în trei experimente: și cei care scriu e-mailuri, și cei care le citesc sunt mai siguri pe ei decât ar trebui, iar prietenii nu se înțeleg mai bine decât străinii (Riordan și Trichtinger, Human Communication Research, 2017, 43:1–24, am citit rezumatul). La mesajele de zi cu zi: Pollmann și Roos, Computers in Human Behavior Reports, 2025, 18:100689, citit pe secțiuni. La 171 de mesaje între prieteni și 61 de e-mailuri de la serviciu sau școală, cel care a scris și cel care a primit au notat, de la 1 la 9, cât de plăcut e mesajul. În medie, notele au fost la fel: 7,39 și 7,25 la mesaje, 6,92 și 7,07 la e-mailuri. Autorii spun că oamenii se înțeleg bine, dar luate unul câte unul, notele s-au potrivit destul de slab (r = 0,33 și 0,38), iar mesajele erau mai ales plăcute.",
     signature: "„Era o glumă!” „De unde să știu?”",
     recognize:
       "Citește mesajul cu voce tare, pe un ton supărat. Dacă merge și așa, cineva îl va citi chiar așa.",
@@ -598,8 +599,8 @@ export const batchMessages: Entry[] = [
     refuse:
       "Nu te ascunde după „era o glumă” când ai jignit pe cineva sau ai promis ceva. Dacă omul a înțeles altceva, repari.",
     limits:
-      "Primul studiu e cu studenți din SUA, acum douăzeci de ani, cu propoziții scrise la comandă. Astăzi scriem mult mai mult și poate ne pricepem mai bine. Pe a doua echipă am citit-o doar în rezumat, care nu spune câți oameni au fost. Nu s-a măsurat ce urmează după o neînțelegere: o ceartă, o recenzie, un client pierdut.",
-    tags: ["sarcasm", "epley", "kruger", "riordan"],
+      "Primul studiu e cu studenți din SUA, acum douăzeci de ani, cu propoziții scrise la comandă. Astăzi scriem mult mai mult și poate ne pricepem mai bine. Pe a doua echipă am citit-o doar în rezumat, care nu spune câți oameni au fost. La vești grele scrise între cunoscuți nu știm. Nu s-a măsurat ce urmează după o neînțelegere: o ceartă, o recenzie, un client pierdut.",
+    tags: ["sarcasm", "epley", "kruger", "riordan", "pollmann"],
     related: ["gluma-si-produsul", "atribuire", "dezinhibitie", "plangere-ascultata"],
     protocols: [
       {
@@ -614,6 +615,13 @@ export const batchMessages: Entry[] = [
         n: "nu e un experiment cu N citit aici. Trei experimente; rezumatul nu spune câți oameni",
         result:
           "Cei care scriu și cei care citesc e-mailuri sunt mai siguri pe ei decât ar trebui. Prietenii nu ghicesc mai bine decât străinii.",
+        status: "mic",
+      },
+      {
+        cite: "Pollmann & Roos, Computers in Human Behavior Reports, 2025",
+        n: "232 de mesaje și e-mailuri adevărate, notate și de cine le-a scris, și de cine le-a primit",
+        result:
+          "În medie, mesajele n-au fost luate mai rău decât au fost gândite: 7,25 față de 7,39 din 9, iar la e-mailuri 7,07 față de 6,92.",
         status: "mic",
       },
     ],
@@ -814,23 +822,32 @@ export const batchMessages: Entry[] = [
     title: "Întrebarea a strâns comentarii, iar emoji-ul a ajutat lângă cuvânt, nu în locul lui",
     kicker: "de Vries et al., 2012 · Maiberger et al., 2024",
     summary:
-      "La 355 de postări ale unor mărci mari pe o rețea de socializare, cele cu o întrebare au avut mai multe comentarii, dar mai puține aprecieri. Într-o reclamă pe Facebook, un emoji pus lângă cuvântul pe care îl arată a adus mai multe clicuri: 4,5%, față de 3,0% fără el. Pus în locul cuvântului, n-a ajutat sigur. La comenzi nu s-a văzut nicio diferență, într-un test mic cu reclame adevărate din Cehia.",
+      "La 355 de postări ale unor mărci mari pe o rețea de socializare, cele cu o întrebare au avut mai multe comentarii, dar mai puține aprecieri. Într-o reclamă pe Facebook, un emoji pus lângă cuvântul pe care îl arată a adus mai multe clicuri: 4,5%, față de 3,0% fără el. Pus în locul cuvântului, n-a ajutat sigur. Și e-mailurile cu emoji au fost deschise mai des, în patru experimente. La comenzi nu s-a văzut nicio diferență, într-un test mic cu reclame adevărate din Cehia.",
     mechanism:
       "La o întrebare poți răspunde doar scriind, deci comentariile cresc, iar aprecierea singură nu mai e un răspuns. Emoji-ul care repetă un cuvânt îl face mai vesel și mai limpede; cel pus în locul cuvântului te lasă să ghicești. Asta s-a văzut și în experimente. Un șir de hashtaguri face probabil textul mai greu de citit.",
     substrate:
       "Nu e un scaner. S-au numărat aprecieri, comentarii, distribuiri, clicuri și, într-un test mic, comenzi.",
     evidence:
-      "De Vries, Gensler și Leeflang, Journal of Interactive Marketing, 2012, 26:83–91, citit pe secțiuni: 355 de postări ale 11 mărci din șase domenii, din 2010–2011; articolul nu spune numele rețelei. Întrebarea a mers împreună cu mai multe comentarii (coeficient 0,968, p < 0,01) și cu mai puține aprecieri (−0,193, p < 0,05). Maiberger, Schindler și Koschate-Fischer, Journal of the Academy of Marketing Science, 2024, 52:119–139, citit pe secțiuni. O reclamă la căști, pentru o firmă inventată, văzută de 7.948 de oameni pe Facebook: 3,0% clicuri fără emoji, 4,5% cu el lângă cuvântul „fun” (p = 0,004) și 3,5% cu el în locul cuvântului (p = 0,31). Un clic a costat 0,73, 0,55 și 0,68 euro. La 2.137 de postări ale unor mărci mari pe Twitter, emoji-urile care repetau un cuvânt au mers împreună cu mai multe aprecieri și distribuiri; cele care îl înlocuiau, nu. Altă echipă a găsit la fel în trei studii: emoji-ul pus în locul cuvântului a lăsat o părere mai proastă despre marcă decât cel pus lângă el, când nu se potrivea cu textul sau când textul era complicat (Deng și McShane, International Journal of Consumer Studies, 2025, 49:e70088, rezumat). Mladenović și colab., International Journal of Consumer Studies, 2023, 47:977–994, citit în varianta de lucru: reclame la ceai și la piscine, în Cehia, pe 907 dolari. Cu emoji au venit 56 de comenzi, fără, 55. Autorii vorbesc de un câștig la piscine, dar el stă pe 13 comenzi față de 9. Pancer și Poole, Social Influence, 2016, 11:259–270 (am citit rezumatul): la postările lui Hillary Clinton și Donald Trump, timp de trei luni, hashtagurile, linkurile și numele altor conturi au mers împreună cu mai puține aprecieri și distribuiri, iar pozele cu mai multe. La titluri, întrebarea a adus mai mulți cititori în două teste pe teren, dar nu la toate temele (Lai și Farbrot, Social Influence, 2014, rezumat). În răspunsurile către clienți, fețele zâmbitoare îl fac pe angajat să pară mai cald, dar mai puțin priceput (Li, Chan și Kim, Journal of Consumer Research, 2019, 45:973–987, rezumat). La șapte hoteluri din Belgia, răspunsurile la recenzii cu astfel de semne au mers împreună cu mai puține rezervări (Lopes și colab., Journal of Service Management, 2024).",
+      "De Vries, Gensler și Leeflang, Journal of Interactive Marketing, 2012, 26:83–91, citit pe secțiuni: 355 de postări ale 11 mărci din șase domenii, din 2010–2011; articolul nu spune numele rețelei. Întrebarea a mers împreună cu mai multe comentarii (coeficient 0,968, p < 0,01) și cu mai puține aprecieri (−0,193, p < 0,05). Maiberger, Schindler și Koschate-Fischer, Journal of the Academy of Marketing Science, 2024, 52:119–139, citit pe secțiuni. O reclamă la căști, pentru o firmă inventată, văzută de 7.948 de oameni pe Facebook: 3,0% clicuri fără emoji, 4,5% cu el lângă cuvântul „fun” (p = 0,004) și 3,5% cu el în locul cuvântului (p = 0,31). Un clic a costat 0,73, 0,55 și 0,68 euro. La 2.137 de postări ale unor mărci mari pe Twitter, emoji-urile care repetau un cuvânt au mers împreună cu mai multe aprecieri și distribuiri; cele care îl înlocuiau, nu. Altă echipă a găsit la fel în trei studii: emoji-ul pus în locul cuvântului a lăsat o părere mai proastă despre marcă decât cel pus lângă el, când nu se potrivea cu textul sau când textul era complicat (Deng și McShane, International Journal of Consumer Studies, 2025, 49:e70088, rezumat). Mladenović și colab., International Journal of Consumer Studies, 2023, 47:977–994, citit în varianta de lucru: reclame la ceai și la piscine, în Cehia, pe 907 dolari. Cu emoji au venit 56 de comenzi, fără, 55. Autorii vorbesc de un câștig la piscine, dar el stă pe 13 comenzi față de 9. În e-mailurile a două mărci, patru experimente: cele cu emoji au fost deschise mai des și au adus mai multe clicuri; rezumatul nu spune cu cât (Valenzuela-Gálvez, Garrido-Morgado și González-Benito, Journal of Research in Interactive Marketing, 2023, 17:337–352). Pancer și Poole, Social Influence, 2016, 11:259–270 (am citit rezumatul): la postările lui Hillary Clinton și Donald Trump, timp de trei luni, hashtagurile, linkurile și numele altor conturi au mers împreună cu mai puține aprecieri și distribuiri, iar pozele cu mai multe. La 15.788 de postări de pe Facebook ale celor mai cunoscute 90 de mărci, hashtagurile au mers împreună cu mai multe reacții la mărcile cu lucruri practice și cu mai puține la cele de plăcere (Labrecque, Swani și Stephen, Psychology & Marketing, 2020, 37:796–814, citit pe secțiuni). La titluri, întrebarea a adus mai mulți cititori în două teste pe teren, dar nu la toate temele (Lai și Farbrot, Social Influence, 2014, rezumat). În răspunsurile către clienți, fețele zâmbitoare îl fac pe angajat să pară mai cald, dar mai puțin priceput (Li, Chan și Kim, Journal of Consumer Research, 2019, 45:973–987, rezumat). La șapte hoteluri din Belgia, răspunsurile la recenzii cu astfel de semne au mers împreună cu mai puține rezervări (Lopes și colab., Journal of Service Management, 2024).",
     signature: "„Voi ce culoare ați alege?” Și cincizeci de oameni scriu „verde”.",
     recognize:
       "Uită-te ce vrei de la postare. Dacă vrei comenzi, numărul de răspunsuri la „pisici sau câini?” nu-ți spune nimic despre ele.",
     design:
-      "Pune o întrebare când îți trebuie răspunsul și are legătură cu produsul: „Ce v-a deranjat la ultimul rucsac?” Apoi citește și răspunde. Dacă vrei ca omul să intre pe link, cere doar asta. În reclamă și în postare, scrie întâi cuvântul, apoi emoji-ul care îl arată: „livrare azi” și un camion, nu doar camionul. În răspunsul la o plângere sau la o întrebare despre bani, mai bine niciunul. Hashtagurile, puține și la coadă, nu în mijlocul propoziției. Probează două săptămâni cu întrebare și două fără, și numără comenzile și întrebările de preț; la puține comenzi, e doar un semn. Locul hashtagurilor și proba sunt sfatul nostru.",
+      "Pune o întrebare când îți trebuie răspunsul și are legătură cu produsul: „Ce v-a deranjat la ultimul rucsac?” Apoi citește și răspunde. Dacă vrei ca omul să intre pe link, cere doar asta. În e-mail, în reclamă și în postare, scrie întâi cuvântul, apoi emoji-ul care îl arată: „livrare azi” și un camion, nu doar camionul. În răspunsul la o plângere sau la o întrebare despre bani, mai bine niciunul. Hashtagurile, puține și la coadă; la lucruri practice par să ajute, la cele de plăcere, nu. Probează două săptămâni cu întrebare și două fără, și numără comenzile și întrebările de preț; la puține comenzi, e doar un semn. Locul hashtagurilor și proba sunt sfatul nostru.",
     refuse:
       "Nu cere aprecieri sau „scrie DA în comentarii” doar ca să umfli cifra. Nu pune întrebări la care nu citești răspunsul.",
     limits:
-      "Întrebările și hashtagurile s-au văzut pe postări din 2010–2011 și din 2016, de la mărci uriașe și politicieni, când platformele arătau altfel; acolo nimeni n-a tras la sorți nimic. Clicurile cu emoji vin dintr-o singură reclamă, cu o față cu limba scoasă, pentru o firmă inventată. În testul cu comenzi au fost prea puține ca să se vadă un câștig mic. Mai multe dintre studii le-am citit doar în rezumat sau în varianta de lucru.",
-    tags: ["emoji", "hashtag", "hashtaguri", "gensler", "maiberger", "mladenovic", "pancer"],
+      "Întrebările și hashtagurile s-au văzut pe postări din 2010–2016, de la mărci uriașe și politicieni, când platformele arătau altfel; acolo nimeni n-a tras la sorți nimic. Clicurile din reclamă vin dintr-una singură, cu o față cu limba scoasă, pentru o firmă inventată. În testul cu comenzi au fost prea puține ca să se vadă un câștig mic. Mai multe dintre studii le-am citit doar în rezumat sau în varianta de lucru.",
+    tags: [
+      "emoji",
+      "hashtag",
+      "hashtaguri",
+      "gensler",
+      "maiberger",
+      "mladenovic",
+      "pancer",
+      "labrecque",
+    ],
     related: ["vizualizari-nu-vanzari", "cere-pasul", "goodhart", "plangere-ascultata"],
     protocols: [
       {
