@@ -386,6 +386,7 @@ async function rewrite(answers, { doc = make(), only = null } = {}) {
     state: doc.analysis.state.rewrite,
     asked: asked.map((x) => x.step),
     prompt: (step) => asked.find((x) => x.step === step)?.prompt,
+    prompts: (step) => asked.filter((x) => x.step === step).map((x) => x.prompt),
   };
 }
 const names = (R) => [R.main, ...R.alts].map((x) => x.idea);
@@ -575,6 +576,8 @@ describe("alegerea oarbă și varianta finală", () => {
     assert.match(prompt("omul"), /Primești 2 variante/);
     assert.match(prompt("final"), /Acum e doar imaginea, fără niciun cuvânt/);
     assert.equal(R.omul.n, 2);
+    // Autorul n-avea niciun rând, deci nu e nimic schimbat „față de a ta”.
+    assert.deepEqual(R.changed, []);
     // Un text pus pe imagine e textul autorului.
     doc.analysis.look.texts = [{ i: 1, t: "119 LEI" }];
     assert.equal(adOwn(context(doc)).body, "119 LEI");
@@ -682,10 +685,34 @@ describe("un pas picat nu strică ce a venit înainte", () => {
       assert.match(two.R.main.body, /livrarea 19 lei/);
     }
   });
+  it("o variantă finală aruncată de verificare se mai cere o dată, cu motivul lângă ea", async () => {
+    let n = 0;
+    const { asked, prompts, state, R } = await rewrite({
+      final: () => (n++ ? final() : final({ text: "119 lei. Peste 5.000 de clienți îl au." })),
+    });
+    assert.deepEqual(asked, ["trei", "omul", "final", "final", "citire"]);
+    const [first, second] = prompts("final");
+    assert.doesNotMatch(first, /a fost aruncată/);
+    assert.match(second, /Varianta scrisă adineauri a fost aruncată[^\n]*aducea cifra 5\.000/);
+    assert.deepEqual([state.s, R.due], ["ok", undefined]);
+    // Dacă iese la fel, rămâne cea aleasă, iar a treia oară nu se mai cere singură.
+    const again = await rewrite({ final: final({ text: "Peste 5.000 de clienți îl au." }) });
+    assert.deepEqual(again.asked, ["trei", "omul", "final", "final", "citire"]);
+    assert.equal(again.R.due, "final");
+    // O cerere care n-a mers deloc nu se repetă: la limită ar pica și a doua.
+    const lostOnce = await rewrite({ final: lost });
+    assert.deepEqual(lostOnce.asked, ["trei", "omul", "final", "citire"]);
+  });
   it("la limită nu mai cere nimic, iar o alegere fără literă bună nu se ia în seamă", async () => {
     const stop = await rewrite({ omul: { code: "rate_limited" } });
     assert.deepEqual(stop.asked, ["trei", "omul"]);
     assert.ok(stop.R.unread && stop.R.due === "omul");
+    assert.match(stop.R.unread, /ai atins limita/);
+    // Oprită de om nu înseamnă limită atinsă.
+    const own = await rewrite({ omul: { code: "cancelled" } });
+    assert.deepEqual(own.asked, ["trei", "omul"]);
+    assert.match(own.R.unread, /ai oprit-o tu/);
+    assert.doesNotMatch(own.state.m, /limit/);
     const odd = await rewrite({ omul: { castiga: "Z" } });
     assert.match(odd.state.m, /alegerea n-a mers: răspunsul n-a avut forma cerută/);
   });
@@ -701,9 +728,11 @@ describe("un pas picat nu strică ce a venit înainte", () => {
   });
   it("rămasă singură, o variantă curată trece direct la varianta finală", async () => {
     const [good, , bad] = three().variante,
-      doc = make({ kind: "postare", head: "", raw: "" });
+      proof = "fișa materialului: poliester de 600D",
+      doc = make({ kind: "postare", head: "", raw: "", proof });
     const { asked, R } = await rewrite({ trei: three({ variante: [good, bad, bad] }) }, { doc });
     assert.deepEqual(asked, ["trei", "final", "citire"]);
+    assert.equal(R.due, undefined);
     assert.equal(R.omul, undefined);
   });
 });
@@ -774,6 +803,27 @@ describe("întrebările puse lui Claude", () => {
       assert.ok(!prompt.includes(`[${x.id}]`), x.id);
     assert.ok(ARSENAL.some((x) => prompt.includes(`[${x.id}]`)));
     assert.match(prompt, /unde se duce ochiul întâi/);
+  });
+  it("la poză, omul nu citește „din rândul 2”: rândurile sunt ale sfaturilor, nu ale pozei", async () => {
+    const said = (nou) => ({ moment: "opreste", acum: "Se pierde.", nou, lovitura: HIT.id });
+    S.sample = {
+      json: async () => ({
+        schimba: ["Pune-l pe o foaie albă."],
+        cap: [
+          said("Ochiul cade pe rucsac. Din rândurile 1 și 2."),
+          said("Vede cât e de mare (din sfatul 3)."),
+          said("Numără două buzunare din trei."),
+        ],
+      }),
+    };
+    const doc = make({ kind: "poza-produs", head: "", raw: "" }),
+      ctx = mkCtxR(doc, { pack: { blobs: [], note: "Ai o imagine." } });
+    ctx.live = false;
+    await stepRewriteR(ctx);
+    assert.deepEqual(
+      doc.analysis.rewrite.cap.map((x) => x.now),
+      ["Ochiul cade pe rucsac.", "Vede cât e de mare.", "Numără două buzunare din trei."],
+    );
   });
   it("fără imagine, nu întreabă de imagine", () => {
     const prompt = lookPrompt(context(make({ kind: "reclama-imagine" })));

@@ -2462,6 +2462,43 @@ const R_FEAST_DAY =
 /* câte lucruri s-au înșirat deja în text sau câte cuvinte scrie omul: o numărătoare, nu un fapt */
 const R_COUNTED =
   /(?<!\p{L})(?:dou[ăa]|trei|patru|cinci|[2-5])\s+(?:lucruri|cuvinte|vorbe|întrebări|rânduri)(?!\p{L})/giu;
+/* „Trei plante: mentă, fenicul și coada-șoricelului”: câte lucruri ale autorului sunt înșirate alături se vede, deci nu e o
+   cifră nouă. „Trei ani” sau „3 kg” nu numără un șir. Întoarce textul fără numerele astea. old: ce a scris autorul, turtit. */
+const R_LISTED = [
+  [3, "trei"],
+  [4, "patru"],
+  [5, "cinci"],
+  [6, "[șs]ase"],
+  [7, "[șs]apte"],
+  [8, "opt"],
+  [9, "nou[ăa]"],
+].map(([n, word]) => [
+  n,
+  new RegExp(
+    `(?<![\\p{L}\\d.,])(?:${n}|${word})(?= (?!(?:ani|luni|zile|ore|minute|secunde|săptămâni|lei|ron|euro|bani|ori|kg|kilograme|g|grame|l|litri|ml|m|metri|cm|mm|km|clienți|cliente|oameni|persoane|recenzii|stele)(?!\\p{L}))\\p{L})`,
+    "giu",
+  ),
+]);
+const R_LIST = /[^\s,.:;!?]+(?:, [^,.:;!?\n]{1,40}){1,7} (?:și|si|sau) [^\s,.:;!?]+/gu;
+function adUncount(text, old) {
+  const rows = String(text).split(/(?<=[.!?\n])/),
+    /* șirurile din fiecare propoziție, dacă fiecare lucru din ele e la autor */
+    sizes = rows.map((row) =>
+      [...row.matchAll(R_LIST)]
+        .map(([list]) => list.split(/, | (?:și|si|sau) /))
+        .filter((items) => items.every((x) => old.includes(adFlat(x).split(" ", 2).join(" "))))
+        .map((items) => items.length),
+    );
+  return rows
+    .map((row, i) => {
+      const near = sizes.slice(Math.max(0, i - 1), i + 2).flat();
+      return R_LISTED.filter(([n]) => near.includes(n)).reduce(
+        (t, [, re]) => t.replace(re, " "),
+        row,
+      );
+    })
+    .join("");
+}
 /* sărbătorile au literă mare, dar nu sunt un nume inventat */
 const R_FEAST = new Set(
   "mos craciun craciunul craciunului paste pastele pastelui pasti florii revelion revelionul dragobete martisor valentine halloween black friday anul nou mamei mamelor tatalui copilului".split(
@@ -2664,8 +2701,8 @@ function newInAd(o, text) {
     o.page,
     ...(isObj(o.price) ? Object.values(o.price) : []),
   ].join("\n");
-  const bare = adBare(text).replace(R_FEAST_DAY, " ").replace(R_COUNTED, " "),
-    old = adFlat(src),
+  const old = adFlat(src),
+    bare = adUncount(adBare(text).replace(R_FEAST_DAY, " ").replace(R_COUNTED, " "), old),
     now = adFlat(bare);
   const alike = (list) => {
       const given = new Set(list(src).map((x) => x.k));

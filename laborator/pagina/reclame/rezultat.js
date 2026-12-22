@@ -223,22 +223,23 @@ function adChoice(doc, R, live) {
       ? `<p>${live ? "Acum un om închipuit de AI alege între ele și a ta, fără să știe care e a cui." : `E prima dintre cele trei: încă n-a ales nimeni între ele și a ta.${more}`}</p>`
       : "";
   const how =
-      { clar: "clar", puțin: "la mică diferență", egal: "aproape la egalitate" }[O.how] || "",
-    n = O.n === 4 ? "patru variante" : O.n === 3 ? "trei variante" : `${O.n} variante`,
-    who = `om închipuit de AI, care nu știa ${adOwn({ doc }) ? "care e a ta" : "cine le-a scris"}, a citit ${n} și a ales`,
-    stop = O.stop ? ` L-a oprit: ${esc(adQuote(O.stop))}` : "";
+      { clar: " clar", puțin: " la mică diferență", egal: " aproape la egalitate" }[O.how] || "",
+    n = { 2: "două", 3: "trei", 4: "patru" }[O.n] || `${O.n}`,
+    blind = `A citit ${n}, fără să știe ${adOwn({ doc }) ? "care e a ta" : "cine le-a scris"}.`,
+    /* vorbele lui sunt la persoana întâi: „m-am văzut la ușă” */
+    stop = O.stop ? ` L-a oprit, cu vorbele lui: ${esc(adDot(adQuote(O.stop)))}` : "";
   if (O.win === "autor")
-    return `<p><b>A câștigat varianta ta.</b> Un ${who}-o pe a ta, ${how}. ${
+    return `<p><b>A câștigat varianta ta.</b> A ales-o${how} un om închipuit de AI. ${blind} ${
       R.due
         ? `Ce am fi ascuțit la ea n-a venit încă, deci mai sus e prima dintre cele noi.${more}`
         : R.changed?.length
           ? "Am păstrat-o și am schimbat doar ce scrie mai jos."
           : "Am păstrat-o exact cum era."
     }${stop}</p>`;
-  return `<p>Un ${who}, ${how}, ${
+  return `<p>${
     R.due
-      ? `varianta asta.${stop} Varianta finală, făcută după ce a zis el, n-a venit încă.${more}`
-      : `varianta din care am făcut-o pe asta.${stop}`
+      ? `Pe asta a ales-o${how} un om închipuit de AI. ${blind}${stop} Varianta finală, făcută după ce a zis el, n-a venit încă.${more}`
+      : `Am făcut-o din varianta pe care a ales-o${how} un om închipuit de AI. ${blind}${stop}`
   }</p>`;
 }
 /* cine e omul, apoi moment cu moment: ce pățește cu varianta de acum, ce pățește cu cea nouă și legea din spate, cu cât de
@@ -247,9 +248,11 @@ function adCapHtml(R, title, now = "Acum") {
   const rows = (Array.isArray(R.cap) ? R.cap : []).filter((x) => isObj(x) && ARS_MOM[x.m] && x.now);
   if (!rows.length) return "";
   return `<h4>${title}</h4>${txtOf(R.om) ? `<p class="small">${esc(adDot(R.om))}</p>` : ""}${rows
-    .map((x) => {
-      const e = hitLaw(x.hit);
-      return `<div class="adv"><b>${esc(upFirst(ARS_MOM[x.m].toLowerCase()))}</b>${x.old ? `<div class="small">${now}: ${esc(x.old)}</div>` : ""}<div>${x.old ? "Cu cea nouă: " : ""}${esc(x.now)}</div>${e ? `<div class="small">Legea: <a href="#lege-${esc(e.id)}">${esc(e.title)}</a> <span class="${stOf(e)[1]}">${esc(stOf(e)[0])}</span></div>` : ""}</div>`;
+    .map((x, i) => {
+      const e = hitLaw(x.hit),
+        /* două schimbări în aceeași clipă stau sub același nume */
+        same = rows[i - 1]?.m === x.m;
+      return `<div class="adv">${same ? "" : `<b>${esc(upFirst(ARS_MOM[x.m].toLowerCase()))}</b>`}${x.old ? `<div class="small">${now}: ${esc(x.old)}</div>` : ""}<div>${x.old ? "Cu cea nouă: " : ""}${esc(x.now)}</div>${e ? `<div class="small">Legea: <a href="#lege-${esc(e.id)}">${esc(e.title)}</a> <span class="${stOf(e)[1]}">${esc(stOf(e)[0])}</span></div>` : ""}</div>`;
     })
     .join("")}`;
 }

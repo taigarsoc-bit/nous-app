@@ -785,7 +785,8 @@ function readFinal(v, ctx, R) {
     /* la o variantă rămasă cum era, ce se întâmplă în cap e ce se întâmpla și înainte */
     cap: same ? cap.filter((x) => x.old).map(({ old, ...x }) => ({ ...x, now: old })) : cap,
     miss: adList(v.lipsesc, 3, 120),
-    changed: same ? [] : adList(v.schimbat, 4, 240),
+    /* la o imagine fără text, autorul n-avea ce rând să i se schimbe */
+    changed: same || !adOwn(ctx) ? [] : adList(v.schimbat, 4, 240),
     ...(image ? { image } : {}),
   });
   return "";
@@ -796,7 +797,8 @@ const adPieces = (R) => [R?.main, ...(R?.alts || [])].filter((x) => isObj(x) && 
 async function adSecondLook(ctx, R) {
   const list = adPieces(R);
   if (!list.length) return "";
-  if (ctx.rl) return "ai atins limita de folosire a lui Claude";
+  /* limita sau „Oprește”: se spune care dintre ele */
+  if (ctx.rl) return errMsg({ code: ctx.rl });
   ctx.st("rewrite", "run", "alt Claude caută ce spun variantele în plus față de tine…");
   try {
     const r = await askAd(ctx, "rewrite", extraPrompt(ctx, list), "Claude verifică variantele…");
@@ -816,6 +818,15 @@ async function adSecondLook(ctx, R) {
     return errMsg(err);
   }
 }
+/* La o poză nu e niciun rând de citit: „din rândurile 1 și 2” sunt sfaturile de mai sus, pe care omul din fața pozei nu le vede. */
+const adNoRow = (t) =>
+  String(t ?? "")
+    .replace(
+      /\s*\(?(?<!\p{L})din (?:rând|sfat|punct)(?:ul|urile)\s+\d+(?:(?:\s*,\s*|\s+și\s+)\d+)*\)?(?=\.|$)/giu,
+      "",
+    )
+    .replace(/([.!?])\s*\.$/, "$1")
+    .trim();
 async function stepPhoto(ctx) {
   const { A } = ctx;
   ctx.st("rewrite", "run", "Claude scrie cum refaci poza…");
@@ -839,7 +850,7 @@ async function stepPhoto(ctx) {
       shots,
       ...(txtOf(r.v.om) ? { om: cut(r.v.om, 300) } : {}),
       hits: hitsOf(r.v.lovituri),
-      cap: readCap(r.v.cap),
+      cap: readCap(r.v.cap).map((x) => ({ ...x, now: adNoRow(x.now) })),
       at: new Date().toISOString(),
     };
     ctx.st(
@@ -890,12 +901,17 @@ async function stepPick(ctx, R) {
 }
 async function stepFinal(ctx, R) {
   ctx.st("rewrite", "run", "Claude face varianta finală din cea aleasă…");
-  const r = await callImg(ctx, (imgs) =>
-      askAd(ctx, "rewrite", finalPromptR(ctx, R), "Claude scrie varianta finală…", imgs),
-    ),
+  let no = "";
+  /* una aruncată de verificare se mai cere o dată, cu motivul lângă ea: altfel ar cădea la fel și la reluare */
+  for (const again of [false, true]) {
+    const r = await callImg(ctx, (imgs) =>
+      askAd(ctx, "rewrite", finalPromptR(ctx, R, no), "Claude scrie varianta finală…", imgs),
+    );
     /* "cap" vine ultimul: dacă a ajuns acolo, restul e întreg */
     no =
       r.cut && !readCap(r.v.cap).length ? "răspunsul s-a oprit la mijloc" : readFinal(r.v, ctx, R);
+    if (again || !no.startsWith("aducea ")) break;
+  }
   if (no) throw { message: no };
   delete R.due;
 }

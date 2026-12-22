@@ -354,8 +354,10 @@ Dacă nu e nimic de reparat, {"advice":[]}. Nu inventa sfaturi ca să ajungi la 
    finală, făcută din cea aleasă. Regulile scrisului care lovește și arsenalul sunt în comun/arsenal.js, aceleași la orice
    fel de material. */
 /* ce formă are, la fiecare fel de material: titlul, textul, cererea */
-const R_ACT =
-  "un singur pas, cel mai ușor, cel mult 12 cuvinte: ce face omul acum ca să ajungă la autor (vine, sună, scrie, comandă) și unde. Îl ceri firesc, cum ai ruga un vecin, nu ca pe o parolă";
+/* „Scrie-mi, îți dau numărul și mă suni” sunt trei pași; numărul lipsă se cere autorului, la „lipsesc”. */
+const R_STRAIGHT =
+  "Dacă autorul vrea să fie sunat sau vizitat și n-a scris numărul ori adresa, ceri pasul simplu („Sună-mă și vino s-o vezi”), fără să-l pui pe om să le ceară el";
+const R_ACT = `un singur pas, cel mai ușor, cel mult 12 cuvinte: ce face omul acum ca să ajungă la autor (vine, sună, scrie, comandă) și unde. Îl ceri firesc, cum ai ruga un vecin, nu ca pe o parolă. ${R_STRAIGHT}`;
 const R_PAID = "prețul și livrarea, dacă le ai, vin după ce a văzut de ce l-ar vrea";
 const R_NEW = {
   "reclama-imagine": [
@@ -380,18 +382,18 @@ const R_NEW = {
   ],
   "pagina-produs": [
     "titlul primului ecran, cel mult 10 cuvinte: ce e produsul și ce schimbă pentru om",
-    "PRIMUL ECRAN de pe telefon, 3–5 rânduri scurte, cel mult 45 de cuvinte, cu tot ce îl hotărăște, în ordinea asta: de ce l-ar vrea, faptul care îl dovedește, prețul cu livrarea, ce face dacă nu-i place (returul, garanția), dacă le ai",
+    "PRIMUL ECRAN de pe telefon, 3–5 rânduri scurte, cel mult 55 de cuvinte, cu tot ce îl hotărăște, în ordinea asta: de ce l-ar vrea, faptul care îl dovedește, prețul cu livrarea, ce face dacă nu-i place (returul, garanția), dacă le ai",
     "ce scrie pe butonul principal, cel mult 4 cuvinte",
   ],
   "pagina-acasa": [
     "titlul primului ecran, cel mult 10 cuvinte: ce găsește omul aici și de ce ar rămâne",
-    "PRIMUL ECRAN de pe telefon, 2–4 rânduri scurte, cel mult 45 de cuvinte: ce ar vrea el de aici, faptul care îl dovedește, de la cât pornesc prețurile și cât e livrarea, dacă le ai",
+    "PRIMUL ECRAN de pe telefon, 2–5 rânduri scurte, cel mult 55 de cuvinte: pentru cine e, ce ar vrea el de aici, faptul care îl dovedește, cât dă cu totul (de la cât pornesc prețurile, livrarea), dacă le ai",
     "ce scrie pe butonul principal, cel mult 4 cuvinte",
   ],
   altceva: [
     "titlul, la un afiș sau un anunț, ori subiectul, la un e-mail, cel mult 10 cuvinte; null la un mesaj, un discurs sau orice nu are titlu: acolo primul rând stă în text",
-    "tot textul, în forma potrivită pentru ce este (mesaj, ofertă, meniu, afiș, discurs, scenariu de telefon, anunț, nume) și pentru cum ajunge la om: citit pe telefon, auzit, văzut pe perete. Nu mai lung decât cel de acum, în afară de cazul în care lipsea ceva de care omul are nevoie. Dacă acum e doar o listă de fapte, scrii din ele materialul întreg. Dacă autorul cere un nume, aici scrii numele",
-    "ce are omul de făcut, unde și până când, într-o singură propoziție, după CE VREA AUTORUL, cu pasul cel mai ușor; null dacă materialul nu cere nimic sau dacă e deja în text",
+    "tot textul, în forma potrivită pentru ce este (mesaj, ofertă, meniu, afiș, discurs, scenariu de telefon, anunț, nume) și pentru cum ajunge la om: citit pe telefon, auzit, văzut pe perete. Nu mai lung decât cel de acum, în afară de cazul în care lipsea ceva de care omul are nevoie. Dacă acum e doar o listă de fapte, scrii din ele materialul întreg. La un anunț pe care omul îl caută singur (îți vinzi mașina, închiriezi o cameră), el compară fapte și fuge de vorbele care vor să-l prindă: nici scenă, nici întrebare de început. Acolo lovești cu ce ascund sau uită ceilalți (hârtia, defectul, motivul), spus simplu, la persoana întâi, chiar după ce e; apoi datele, pe rânduri. Dacă autorul cere un nume, aici scrii numele",
+    `ce are omul de făcut, unde și până când, într-o singură propoziție, după CE VREA AUTORUL, cu pasul cel mai ușor; null dacă materialul nu cere nimic sau dacă e deja în text. ${R_STRAIGHT}`,
   ],
 };
 /* La o pagină, omul hotărăște după primul ecran: pe el se bat variantele. Restul se scrie o singură dată, la varianta finală. */
@@ -507,6 +509,7 @@ const rShape = (ctx) => {
 - "text": ${body}${any && !ctx.chk.sents.length ? ". Acum nu există niciun text: scrii cel mult 40 de cuvinte care să meargă lângă imagine, doar din ce a spus autorul" : ""}. Rândurile le desparți cu \\n.
 - "cerere": ${act}.
 - Păstrezi „tu” sau „dumneavoastră”, cum a ales autorul, și felul lui de a vorbi, dar scrii ca pentru un singur om. Fără hashtaguri, bife și emoji: peste ele se trece cu ochii.
+- Datele de care are nevoie (când, unde, cât, ce mărime) stau împreună, în rânduri scurte, ca să le prindă dintr-o privire. Prețul îl spui ca la tejghea: „40 de lei, plus 15 livrarea”, nu „40 lei + 15 livrare = 55 lei”.
 - Pagina aruncă singură orice variantă cu o cifră, o oră, o vârstă, un nume, un client, o garanție sau o laudă care nu e în material. O socoteală din prețurile lui rămâne, dacă se văd lângă ea și numerele din care iese: „4 scaune, 1.200 de lei, adică 300 de lei scaunul”. Scena o iei din viața omului, fără cifre și nume noi, și nu pui în ea nimic despre ${any ? "autor" : "produs"} din ce nu scrie în material.
 - Din DOVEZILE AUTORULUI intră în text doar ce îl face pe om să creadă (anii de meserie, diploma, certificatul). „Măsurat de noi” sau „condițiile sunt pe site” nu ajută pe nimeni.`;
 };
@@ -529,15 +532,15 @@ ${rRedW(doc.kind)}
 ${adTodo(ctx)}
 ${adLawLines(A)}${rLearnt(doc)}
 CE SCRII, în ordinea asta
-- "om": cine e cel care citește, ce vrea el deja și ce îl ține pe loc, cel mult 35 de cuvinte, ca despre cineva pe care îl cunoști. Nu ce vrea autorul.
+- "om": un om obișnuit dintre cei pentru care e făcut: cine e, ce vrea el deja și ce îl ține pe loc, cel mult 35 de cuvinte, ca despre cineva pe care îl cunoști, fără nume. Îl iei din viața lui, nu din ofertă: ce are autorul de dat („primim și câini”, „lucrăm sâmbăta”) nu e ce îl ține pe loc, iar ce au doar unii dintre ei nu pui la el. Nu ce vrea autorul.
 - "tare": rândul cel mai tare din materialul de acum, copiat exact; null dacă nu e niciunul.
 - "idei": opt idei de unde ar putea porni, câte cel mult 12 cuvinte, fiecare din alt loc al minții: ${rStarts(doc.kind)}. Primele care îți vin le-ar scrie oricine; scrie-le și pe cele ciudate, dar adevărate.
-- "variante": exact trei, din trei dintre idei. Nu le iei pe cele mai sigure, ci pe cele la care omul de mai sus s-ar opri: se recunoaște în ele sau n-a mai auzit asta de la nimeni. Trei feluri de a spune aceeași frază sunt o singură variantă.${any ? " La un nume, fiecare variantă e alt nume." : ""} La fiecare:
+- "variante": exact trei, din trei dintre idei. Nu le iei pe cele mai sigure, ci pe cele la care omul de mai sus s-ar opri: se recunoaște în ele sau n-a mai auzit asta de la nimeni. Trei feluri de a spune aceeași frază sunt o singură variantă.${any ? " La un nume, fiecare variantă e alt nume." : ""} Scena e adevărată pentru cei mai mulți dintre oamenii pentru care e făcut; dacă prinde doar o parte dintre ei, rândul următor îi cheamă și pe ceilalți. Omul nu iese prost din ea și nu e luat la întrebări ca la examen: „Știți de ce ia note mici?” îl ceartă, „Întrebați cum a fost la școală și primiți un «bine»?” e seara lui. Râzi cu el, nu de el. La cel puțin două, lucrul e numit chiar în titlu sau în prima propoziție: cine derulează nu citește mai departe ca să afle ce e. La fiecare:
 - "ideea": propoziția pe care omul ar spune-o altcuiva după ce a citit, cel mult 15 cuvinte.
 - "lovituri": 1–3 nume din arsenal, cele pe care chiar se sprijină.
 ${rShape(ctx)}
 - "scos": ce ai scos din materialul de acum și cu ce ai înlocuit, cel mult 5 rânduri scurte. [] dacă n-ai scos nimic.
-Înainte să răspunzi, citește fiecare variantă ca omul ăla, obosit, seara, pe telefon. Dacă trece mai departe, o scrii din nou.
+Înainte să răspunzi, citește fiecare variantă ca omul ăla, obosit, seara, pe telefon. Dacă trece mai departe, o scrii din nou. Apoi o citești cu voce tare: un rând pe care nu l-ar spune nimeni cu gura îl spui altfel.
 
 Răspunde DOAR cu JSON: {"om":"…","tare":"…","idei":["…"],"variante":[{"ideea":"…","lovituri":["…"],"titlu":"…","text":"…","cerere":"…"},{…},{…}],"scos":["…"]}`;
 }
@@ -637,8 +640,8 @@ const adChose = (O) => {
   );
 };
 /* Varianta finală: cea aleasă, cu ce merită furat și cu locul moale ascuțit. În R, varianta aleasă e prima; dacă a câștigat a
-   autorului, ea e în material. */
-function finalPromptR(ctx, R) {
+   autorului, ea e în material. no: de ce a fost aruncată cea scrisă adineauri, când se cere a doua oară. */
+function finalPromptR(ctx, R, no) {
   const { doc } = ctx,
     any = isAny(doc.kind),
     pics = ctx.pack || R_IMG.includes(doc.kind),
@@ -671,7 +674,7 @@ ${arsenalPrompt(rPlace(doc.kind, pics))}
 ${rRedW(doc.kind)}
 ${left.length ? `\nÎN CÂȘTIGĂTOARE A RĂMAS DE REPARAT: ${left.map((r) => adFail(r, doc.kind)).join("; ")}\n` : ""}
 ${adTodo(ctx)}
-
+${no ? `\nVarianta scrisă adineauri a fost aruncată, fiindcă ${no}. Asta nu e nicăieri în material și nu iese din cifrele lui: spui același lucru fără ea.\n` : ""}
 CUM FACI VARIANTA FINALĂ
 - ${
     own
@@ -680,13 +683,13 @@ CUM FACI VARIANTA FINALĂ
   }
 - Are un singur început. Titlul care l-a oprit rămâne titlu, iar primul rând nu-l spune încă o dată. Dacă l-a oprit titlul alteia, ori îl iei întreg în locul celui de acum, ori îl lași; nu lipești două lovituri una de alta.
 - Un rând care merită furat intră doar dacă se leagă firesc și ține aceeași idee, în locul unui rând mai slab. Altfel îl lași.
-- Locul moale îl ascuți: mai scurt, mai concret sau scos. Excepție: un adevăr neplăcut spus pe față („lucrarea face praf”) sau un „cine poate” care nu obligă pe nimeni. Pe astea le lași, fiindcă de la ele te crede, și pui lângă ele ce câștigă. Cum ar spune el îți dă tonul, nu cuvintele. Unde nu crede, pui un fapt pe care nu-l poate contrazice nimeni. Ce trebuie lămurit intră după rândul care l-a oprit, niciodată înaintea lui: o explicație pusă în față îi ia puterea.
+- Locul moale îl ascuți: mai scurt, mai concret sau scos. Excepție: un adevăr neplăcut spus pe față („lucrarea face praf”) sau un „cine poate” care nu obligă pe nimeni. Pe astea le lași, fiindcă de la ele te crede, și pui lângă ele ce câștigă. Cum ar spune el îți dă tonul, nu cuvintele. Unde nu crede, pui un fapt pe care nu-l poate contrazice nimeni; un fapt adevărat al autorului pe care el l-a luat drept laudă sau grabă („fac câte trei pe zi”) nu se scoate, ci se leagă de motivul lui. Ce trebuie lămurit intră după rândul care l-a oprit, niciodată înaintea lui: o explicație pusă în față îi ia puterea.
 ${R.strong ? `- Rândul cel mai tare al autorului, „${adData(R.strong)}”, rămâne sau e bătut de ceva și mai tare. Nu-l scoți doar fiindcă unui singur om i s-a părut moale.\n` : ""}- La ce a întrebat el cauți răspunsul în <material>. Dacă e acolo, intră în text, chiar dacă nicio variantă nu l-a avut. Dacă autorul n-a spus (cât iese la el, când ajunge, unde e), nu intră nici ca scuză, nici ca avertisment, nici ca loc gol: merge la „lipsesc”.
-- Nu se lungește: ${own ? "a autorului" : "câștigătoarea"} are ${many} ${de(many)}cuvinte, a ta are cel mult ${Math.ceil(many * 1.1)}. Dacă nu încape, scoți un rând întreg; nu prescurtezi unul bun. Propozițiile rămân întregi, cum le-ar spune cineva cu gura, și niciun fapt nu se spune de două ori.
+- Nu se lungește: ${own ? "a autorului" : "câștigătoarea"} are ${many} ${de(many)}cuvinte, a ta are cel mult ${Math.ceil(many * 1.1)}. Peste poate intra doar un rând scurt, cu răspunsul din <material> la ce a întrebat el. Dacă nu încape, scoți un rând întreg; nu prescurtezi unul bun. Propozițiile rămân întregi, cum le-ar spune cineva cu gura, și niciun fapt nu se spune de două ori.
 - La sfârșit pui varianta ta lângă câștigătoare. Dacă a ieșit mai lungă, mai prudentă sau ca o listă, ai stricat-o: întorci câștigătoarea neschimbată.
-${rShape(ctx)}${below ? `\n- "jos": ${below}. Fără meniu și subsol. Fiecare rând aduce ceva ce nu e pe primul ecran și îl ajută să hotărască; dacă în material nu mai e nimic, scrii mai puține rânduri, oricât de scurt iese.` : ""}
+${rShape(ctx)}${below ? `\n- "jos": ${below}. Fără meniu și subsol. Fiecare rând aduce ceva ce nu e pe primul ecran și îl ajută să hotărască; dacă în material nu mai e nimic, scrii mai puține rânduri, oricât de scurt iese. Un rând de care nu depinde nicio hotărâre („lista de prețuri e la recepție”) nu se scrie.` : ""}
 - "ideea": propoziția pe care omul ar spune-o altcuiva, cel mult 15 cuvinte. "lovituri": 1–3 nume din arsenal.
-- "schimbat": ce ai schimbat față de varianta autorului și ce face asta cu omul, cel mult 4 rânduri, câte 15 cuvinte. [] dacă n-ai schimbat nimic.
+- "schimbat": ${adOwn(ctx) ? "ce ai schimbat față de varianta autorului și ce face asta cu omul, cel mult 4 rânduri, câte 15 cuvinte. [] dacă n-ai schimbat nimic" : "[], fiindcă autorul n-avea niciun text"}.
 - "lipsesc": cel mult 3 fapte care nu sunt nicăieri în material, le știe doar autorul și ar face-o și mai tare, câte 8 cuvinte, spuse ca lucruri, nu ca întrebări. [] dacă nu e niciunul.${
     pics
       ? `\n- "imagine": "pastreaza" (cel mult 3) și "schimba" (cel mult 4) = ce rămâne și ce schimbi la imagine, ca îndemnuri pe care le poți face cu telefonul. Imaginea lovește cu aceeași idee ca textul: întâi se vede de ce l-ar vrea, abia apoi prețul, scris mai mic; ${any ? "lucrul principal" : "produsul"} ține cam jumătate din cadru; dacă textul are o probă, proba se vede. "text_pe_imagine" = ce scrie mare pe ea, cel mult ${any ? 12 : 8} cuvinte: motivul, nu prețul; null dacă merge mai bine fără text.${ctx.pack || ctx.seen ? "" : ' Imagine nu ai: la "schimba" spui ce poză trebuie făcută, cu produsul adevărat.'}`
@@ -790,7 +793,7 @@ CE SCRII, în ordinea asta
 - "schimba": ce schimbi la ea ca să lovească, cel mult 5 rânduri, de la cel mai important, ca îndemnuri pe care le faci azi: „Pune-o pe o foaie albă, lângă fereastră.”
 - "poze": cele 2–4 poze care ar trebui să stea lângă produs, în ordine; prima e poza principală, curată, fără text. "ce" = ce arată, cel mult 8 cuvinte; "cum" = cum o faci cu telefonul, cel mult 25 de cuvinte; "de_ce" = ce întrebare a cumpărătorului lămurește.
 - "lovituri": 1–3 nume din arsenal, cele pe care se sprijină poza nouă.
-${CAP_ASK} Aici nu e niciun rând de citit: "acum" e poza de acum, iar "nou" e poza principală refăcută după sfaturile tale. Spui unde se duce ochiul întâi, unde ajunge apoi și ce pricepe fără să citească.
+${CAP_ASK} Aici nu e niciun rând de citit: "acum" e poza de acum, iar "nou" e poza principală refăcută după sfaturile tale. Spui unde se duce ochiul întâi, unde ajunge apoi și ce pricepe fără să citească, nu de la al câtelea sfat vine.
 Răspunde DOAR cu JSON: {"om":"…","pastreaza":["…"],"schimba":["…"],"poze":[{"ce":"…","cum":"…","de_ce":"…"}],"lovituri":["…"],"cap":[{"moment":"opreste","acum":"…","nou":"…","lovitura":"…"}]}`;
 }
 /* al doilea Claude: caută ce spun variantele în plus față de autor; cuvintele le găsește pagina, înțelesul îl prinde el */
@@ -805,7 +808,7 @@ ${pieces.map((x, i) => `${i + 1}. ${[x.head, x.body, x.act].filter(Boolean).join
 
 Pentru fiecare variantă: {"i":1,"plus":[{"ce":"cuvintele exacte din variantă, cel mult 8","de_ce":"ce nu scrie în material, cel mult 12 cuvinte"}]}
 - E în plus: un material, o mărime, un efect, un termen, un preț, un client, o garanție sau o comparație de care autorul n-a scris; un fapt spus mai tare decât l-a spus el.
-- Nu e în plus: aceeași idee cu alte vorbe, ceva ce reiese sigur din material, socoteala din prețurile date, o scenă din viața celui care citește, o întrebare pusă lui, un îndemn (când sună, ce scrie, ce alege), ce stă în [de completat: …].
+- Nu e în plus: aceeași idee cu alte vorbe, ceva ce reiese sigur din material, ce știe oricine despre lucrul numit de autor (crengile de brad miros a brad), socoteala din cifrele date, o scenă din viața celui care citește, o întrebare pusă lui, un îndemn (când sună, ce scrie, ce alege), ce stă în [de completat: …].
 - Dacă varianta îl pune pe om să încerce ceva singur, treci proba o singură dată, la „plus”: autorul știe dacă iese.
 - "plus" e [] dacă varianta e curată. Nu umfla lista: treci doar ce ar putea păcăli ${any ? "pe cineva" : "un cumpărător"}.
 Răspunde DOAR cu JSON: {"variante":[…]}, câte una pentru fiecare, de la 1 la ${pieces.length}.`;

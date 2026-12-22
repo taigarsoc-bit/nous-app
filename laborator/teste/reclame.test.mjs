@@ -855,6 +855,15 @@ describe("textul rescris nu are voie să inventeze", () => {
     const ora = { text: "90 de minute, din care 20 de test.", price: {} };
     clean("90 de minute: 20 de test, iar restul de 70, lucrat împreună.", ora);
     brings("nums", "90 de minute: 20 de test. Vin 70 de elevi.", ora);
+    // Câte lucruri ale autorului sunt înșirate alături se vede; o durată sau un lucru nou în șir, nu.
+    const sir = "mentă, fenicul, tei și coada-șoricelului",
+      ceai = { text: `Ceai cu ${sir}. 20 de plicuri, 35 lei.`, price: {} };
+    clean(`În cană ai patru plante: ${sir}.`, ceai);
+    clean(`Ai ${sir} în același plic. Nu cauți 4 pungi prin dulap.`, ceai);
+    brings("nums", `Ai ${sir} în plic. Se păstrează patru ani.`, ceai);
+    brings("nums", `Cinci plante: ${sir}.`, ceai);
+    brings("nums", "Patru plante: mentă, fenicul, ginseng și tei.", ceai);
+    brings("nums", "Patru plante alese de noi, într-un singur plic.", ceai);
     // Din două prețuri mari puse alături nu iese o economie.
     const doua = { text: "Unul costă 1.990 lei, celălalt 3.190 lei.", price: {} };
     brings("nums", "Unul: 1.990 lei. Celălalt: 3.190 lei. Economisești 1.200 lei.", doua);

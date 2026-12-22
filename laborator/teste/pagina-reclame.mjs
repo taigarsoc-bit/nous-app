@@ -154,7 +154,7 @@ export function adCases({ check, open, idle, done, again, failed, analyse, clip 
     assert.match(seen, /^Ideea: Laptopul are locul lui, iar tu ai mâinile libere\./);
     assert.match(
       seen,
-      /Un om închipuit de AI, care nu știa care e a ta, a citit trei variante și a ales, clar, varianta din care am făcut-o pe asta\. L-a oprit: „drumul la birou”/,
+      /Am făcut-o din varianta pe care a ales-o clar un om închipuit de AI\. A citit trei, fără să știe care e a ta\. L-a oprit, cu vorbele lui: „drumul la birou”\./,
     );
     assert.match(seen, /CE SE ÎNTÂMPLĂ|Ce se întâmplă în capul lui/i);
     assert.match(
@@ -203,7 +203,10 @@ export function adCases({ check, open, idle, done, again, failed, analyse, clip 
     await start(tab, { image: await picture(tab) });
     assert.deepEqual(await failed(tab, "ads"), []);
     const seen = await tab.innerText("#sec-rewrite");
-    assert.match(seen, /A câștigat varianta ta\.[^]*a ales-o pe a ta, clar\. Am păstrat-o/);
+    assert.match(
+      seen,
+      /A câștigat varianta ta\. A ales-o clar un om închipuit de AI\.[^]*Am păstrat-o/,
+    );
     assert.match(seen, /Ce am schimbat la a ta\s+Am scos „premium”/i);
     const { rewrite } = (await saved(tab)).analysis;
     assert.equal(rewrite.omul.win, "autor");
@@ -220,7 +223,10 @@ export function adCases({ check, open, idle, done, again, failed, analyse, clip 
       window.__PROMPTS.find((x) => x.startsWith("Ești omul de mai jos")),
     );
     assert.match(pick, /Primești 2 variante/);
-    assert.match(await tab.innerText("#sec-rewrite"), /care nu știa cine le-a scris/);
+    const text = await tab.innerText("#sec-rewrite");
+    assert.match(text, /A citit două, fără să știe cine le-a scris\./);
+    // Autorul n-avea niciun rând, deci nu e nimic „altfel decât a ta”.
+    assert.doesNotMatch(text, /altfel decât a ta/i);
     await done(tab);
   });
   check("reclamă: un link lung nu lățește pagina pe telefon", async () => {
@@ -362,6 +368,12 @@ export function adCases({ check, open, idle, done, again, failed, analyse, clip 
       assert.notDeepEqual(broken, []);
       // Ce a venit bine se vede și se poate folosi și până la reluare.
       if (REST[mode]) assert.ok(await tab.locator("#sec-rewrite [data-ad-copy='0']").count());
+      // Fiecare propoziție despre alegere se termină, oricum și-ar fi încheiat omul vorba.
+      if (mode === "finalfail")
+        assert.match(
+          await tab.innerText("#sec-rewrite"),
+          /Pe asta a ales-o clar un om închipuit de AI\.[^]*„drumul la birou”\. Varianta finală, făcută după ce a zis el, n-a venit încă\./,
+        );
       const before = await calls(tab);
       await tab.evaluate(() => (window.__resume = true));
       await again(tab, "failed");
