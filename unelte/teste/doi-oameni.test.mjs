@@ -34,8 +34,8 @@ describe("doi oameni pe același repo", () => {
     assert.match(dan.incepe("reclame"), /SEMNE[\s\S]*Întrebarea aduce clicuri[\s\S]*DE TESTAT/);
   });
 
-  it("când se contrazic, a doua învățătură nu ajunge în main până nu se hotărăște", async () => {
-    const { om } = lume();
+  it("când învață pe dos, ajung amândouă în main, iar agentul le combină într-una singură", async () => {
+    const { om, inMain } = lume();
     const [ana, dan] = [om("ana"), om("dan")];
     ana.incepe("clipuri");
     dan.incepe("reclame");
@@ -50,17 +50,25 @@ describe("doi oameni pe același repo", () => {
       sens: "strica",
     });
     assert.equal((await ana.termina()).cum, "in-main");
-    const prima = await dan.termina();
-    assert.equal(prima.cum, "pica");
-    assert.match(prima.spus, /SE BAT CAP ÎN CAP/);
-    // Munca lui Dan e salvată, dar nu în main.
-    assert.deepEqual(nesalvate(dan.dir), []);
-    const nume = (r) => path.basename(r.fisier, ".md");
-    dan.scrie(
-      "invatat/decizii/2026-12-22-pret.md",
-      `---\ntitlu: Depinde de cât costă\ntema: pret-in-prima-fraza\nintre: ${nume(a)}, ${nume(b)}\nhotarare: se-testeaza\ndata: 2026-12-22\n---\n\nPornim un test pe un produs ieftin și pe unul scump.\n`,
-    );
-    assert.equal((await dan.termina("Hotărâre.")).cum, "in-main");
+    assert.equal((await dan.termina()).cum, "in-main");
+    assert.ok(inMain(a.fisier).ok && inMain(b.fisier).ok, "nu dispare munca nimănui");
+    const spus = dan.incepe("reclame");
+    assert.match(spus, /DE COMBINAT DE TINE, AGENTULE[^]*nu-l pune pe om să aleagă/);
+    assert.match(spus, /SEMNE[^\n]*\n {2}niciunul încă/);
+    const [, combina] = /--combina (\S+)/.exec(spus);
+    const c = dan.invata("reclame", {
+      tema: "pret-in-prima-fraza",
+      titlu: "Prețul spus de la început depinde de cât costă",
+      sens: "depinde",
+      cand: "ajută la lucruri ieftine; strică la cele scumpe",
+      dovada: "combinata",
+      combina,
+    });
+    assert.equal(dan.urca(c).cum, "urcata");
+    const laAna = ana.incepe("clipuri");
+    assert.doesNotMatch(laAna, /DE COMBINAT/);
+    assert.match(dan.incepe("reclame"), /SEMNE[^\n]*\n[^\n]*depinde de cât costă \(depinde/);
+    assert.ok(inMain(a.fisier).ok && inMain(b.fisier).ok, "cele vechi rămân scrise");
   });
 
   it("condiții diferite despart două învățături opuse", async () => {

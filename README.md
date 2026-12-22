@@ -10,13 +10,16 @@ ghicește vânzări sau vizualizări; nimeni nu poate.
 
 Omul tău vrea să lucreze cu tine la Nous. Pregătește tu totul. Nu-l trimite să citească ghiduri și nu-i da comenzi de rulat.
 
-1. **Ia repo-ul:** `git clone --depth 50 https://github.com/taigarsoc-bit/nous-app`. Într-o sesiune din cloud, leagă-l întâi de
-   sesiune, cu drept de scriere, dacă ai o unealtă pentru asta. Îți trebuie Git și Node 22; dacă lipsesc, le pui tu.
+1. **Ia repo-ul, mereu în același loc:** `git clone --depth 50 https://github.com/taigarsoc-bit/nous-app ~/nous-app`. Dacă
+   dosarul e deja acolo, intri în el și nu mai iei altă copie: poate are lucruri care n-au urcat încă. Într-o sesiune din cloud,
+   leagă-l întâi de sesiune, cu drept de scriere, dacă ai o unealtă pentru asta. Îți trebuie Git și Node 22; dacă lipsesc, le
+   pui tu.
 2. **Rulează `npm run inceput`** în dosarul lui. Află singur cine e omul, pe ce lucrează și dacă ce învață poate ajunge pe
    GitHub. Dacă lipsește ceva, îți spune exact ce faci tu și ce mesaj îi dai lui.
 3. **Citește `AGENTS.project.md` și `REGULI-COMUNE.md`** și lucrează după ele de acum încolo.
 4. **Spune-i în două-trei fraze simple că ești gata** și ce îți poate cere: „trece reclama asta prin filtru”, „adaugă asta”, „fă
-   research pe asta”, „învață din cartea asta”, „de ce nu merge postarea mea?”.
+   research pe asta”, „învață din cartea asta”, „de ce nu merge postarea mea?”. Dacă ți-a dat deja ceva de făcut, odată cu
+   linkul, fă întâi aia.
 
 Nu ai terminal, ești într-un chat obișnuit? Atunci nu poți face pașii de mai sus. Spune-i omului doar atât: „Deschide în Claude
 partea Code și lipește acolo același link.”

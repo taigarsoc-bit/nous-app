@@ -167,6 +167,23 @@ describe("propunerile", () => {
     assert.equal(propuneri(dan.dir).length, 1);
   });
 
+  it("ce doar adaugă în partea celuilalt intră direct; ce ar înlocui din ea i se arată întâi", async () => {
+    const { om, inMain, asteapta } = lume();
+    const dan = om("dan");
+    dan.incepe("reclame");
+    dan.scrie("laborator/pagina/clipuri/text.js", "// clipuri\n// de la Dan: încă o regulă\n");
+    dan.scrie("invatat/clipuri/idee.txt", "o idee pentru clipuri\n");
+    assert.equal((await dan.termina("Am adăugat.")).cum, "in-main");
+    assert.match(inMain("laborator/pagina/clipuri/text.js").out, /încă o regulă/);
+    dan.scrie(
+      "laborator/pagina/clipuri/text.js",
+      "// clipuri, altfel\n// de la Dan: încă o regulă\n",
+    );
+    assert.equal((await dan.termina("Am schimbat.")).cum, "cere-ok");
+    assert.match(inMain("laborator/pagina/clipuri/text.js").out, /^\/\/ clipuri\n/);
+    assert.equal(asteapta().length, 1);
+  });
+
   it("clipurile și filmele sunt ale aceluiași om: între ele nu cere nimeni voie", async () => {
     const { om, inMain } = lume();
     const ana = om("ana");

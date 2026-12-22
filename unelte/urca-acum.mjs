@@ -4,7 +4,6 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import {
-  acelasiOm,
   aduceMain,
   aleMele,
   alCui,
@@ -72,8 +71,8 @@ function urcarea({ dir, fisier, cu = [], titlu, cunoscute = null, azi, spune, la
   const cui = alCui(fisier, config);
   if (!config.segmente[segment])
     return laSfarsit("Nu știu pe ce segment lucrezi, deci n-am urcat-o încă.");
-  if (cui === "amandoi" || (config.segmente[cui] && !acelasiOm(cui, segment, config)))
-    return laSfarsit("E în partea celuilalt, deci așteaptă „da”-ul lui.");
+  // O învățătură se adaugă, nu șterge nimic: are voie și în partea celuilalt.
+  if (cui === "amandoi") return laSfarsit("E în partea comună, deci așteaptă „da”-ul celuilalt.");
   const strain = altRepo(dir, config);
   if (strain) return laSfarsit(strain);
   const private_ = cuvintePrivate(dir);

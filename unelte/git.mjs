@@ -231,6 +231,18 @@ export function schimbari(dir, baza, sursa, ...cai) {
     return [{ name: bucati[i + 1], mode, sha, sters: fel === "D" }];
   });
 }
+// Dintre ele, fișierele în care doar s-a adăugat: noi sau cu rânduri în plus, fără niciun rând șters sau schimbat.
+export function doarAdaugate(dir, baza, sursa) {
+  const { out } = git(dir, ["diff", "--numstat", "-z", "--no-renames", baza, sursa]);
+  const curate = new Set(
+    lista(out)
+      .map((item) => item.split("\t"))
+      .filter(([, minus]) => minus === "0")
+      .map(([, , name]) => name),
+  );
+  for (const { name, sters } of schimbari(dir, baza, sursa, ".")) if (sters) curate.delete(name);
+  return curate;
+}
 
 // Un commit peste `baza`, doar cu schimbările date. Nu atinge fișierele de pe disc.
 export function comitDin(dir, baza, schimbate, mesaj) {

@@ -11,6 +11,8 @@ import { pathToFileURL } from "node:url";
 import {
   citeste,
   contraziceri,
+  CUM_COMBINI,
+  deCombinat,
   lista,
   parLaFel,
   parse,
@@ -42,6 +44,7 @@ const ORDINE = [
   "cifre",
   "comparatii",
   "repeta",
+  "combina",
   "data",
   "de-la",
   "inlocuieste",
@@ -109,6 +112,7 @@ export function invata(
     data: campuri.data ?? zi,
     inlocuieste: nume(campuri.inlocuieste),
     repeta: nume(campuri.repeta),
+    combina: nume(campuri.combina),
     ...(cifrePublice && { cifre: "publice" }),
     // Cu o hotărâre, motivul e al ei.
     ...(hotarare && { motiv: "" }),
@@ -137,13 +141,18 @@ export function invata(
       `${fisier}: o diferență de ${Math.round(cifre.relativ * 100)}% scoasă din numai ${cate(facut, "rezultat", "rezultate")} iese aproape mereu mai mică la repetare. Spune-i omului direcția, nu mărimea, și repetă testul`,
     );
   const altele = date.invataturi.filter((other) => !other.gresit);
-  const aMea = (line) => line.includes(fisier) || line.includes("SE BAT CAP");
+  const aMea = (line) => line.includes(fisier);
+  const deAcum = { ...date, invataturi, decizii: [...date.decizii, ...(decizie?.note ?? [])] };
   const rezultat = {
     fisier,
+    // Ce s-a mai învățat despre același lucru: nu oprește nimic, dar e de combinat de agent.
+    combinat: deCombinat(deAcum).find(({ note }) => note.includes(noua)),
     continut,
     hotarari: decizie?.fisiere ?? [],
     greseli: greseli.filter((line) => aMea(line) || !line.startsWith("invatat/")),
-    atentii: atentii.filter((line) => aMea(line) || line.includes(`„${noua.tema}”`)),
+    atentii: atentii.filter(
+      (line) => !line.startsWith("DE COMBINAT") && (aMea(line) || line.includes(`„${noua.tema}”`)),
+    ),
     vecine: altele.filter((other) => other.tema === noua.tema),
     asemanatoare: altele.filter((other) => other.stare !== "retras" && parLaFel(noua, other)),
   };
@@ -230,6 +239,11 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   arata("Despre aceeași temă am mai învățat:", r.vecine);
   arata("Par despre același lucru; dacă sunt, folosește aceeași --tema:", r.asemanatoare);
   for (const line of r.atentii) console.log(`De citit: ${line}`);
+  if (r.combinat && !r.greseli.length) {
+    console.log(
+      `DE COMBINAT DE TINE, AGENTULE: ${r.combinat.peDos ? "spun pe dos, la fel de sigur" : "spun despre același lucru"}. Nu s-a oprit nimic; ${CUM_COMBINI}.\n  --combina ${r.combinat.note.map(({ id }) => id).join(",")}`,
+    );
+  }
   if (r.greseli.length) {
     console.log("Nu am scris nimic:");
     for (const line of r.greseli) console.log(`  - ${line}`);

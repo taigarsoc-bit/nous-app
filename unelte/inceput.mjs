@@ -31,6 +31,8 @@ import {
 import {
   citeste,
   contraziceri,
+  CUM_COMBINI,
+  deCombinat,
   deFolosit,
   deTestat,
   eInvatatura,
@@ -53,8 +55,14 @@ const LA = {
   distribuire: "distribuiri",
   amintire: "ce țin minte",
   intelegere: "cât se înțelege",
+  "nu-se-stie": "ce anume, nu se știe încă",
 };
-const SENS = { ajuta: "ajută", strica: "strică", "nu-conteaza": "nu contează" };
+const SENS = {
+  ajuta: "ajută",
+  strica: "strică",
+  "nu-conteaza": "nu contează",
+  depinde: "depinde",
+};
 export const peScurt = (nota) =>
   `${nota.titlu} (${SENS[nota.sens]} la ${LA[nota.la]}${nota.cand ? `, când: ${nota.cand}` : ""}; ${nota.dovada}; ${nota.fisier})`;
 
@@ -227,12 +235,20 @@ export function raport(date, segment, spune) {
     "niciunul încă",
   );
   parte("DE TESTAT", deTestat(date, segment), "nimic");
-  const certuri = contraziceri(date);
+  const certuri = contraziceri(date).filter(({ exceptie, castiga }) => exceptie || castiga);
   if (certuri.length) {
-    spune("\nSPUN LUCRURI DIFERITE");
+    spune("\nSPUN LUCRURI DIFERITE, dar se știe care când");
     for (const { a, b, castiga, exceptie } of certuri)
       spune(
-        `  - ${a.fisier} și ${b.fisier}, despre ${a.tema}${exceptie ? `; ${exceptie.fisier} e excepția, când: ${exceptie.cand}` : castiga ? `; câștigă ${castiga.fisier}` : ": trebuie hotărât"}`,
+        `  - ${a.fisier} și ${b.fisier}, despre ${a.tema}${exceptie ? `; ${exceptie.fisier} e excepția, când: ${exceptie.cand}` : `; câștigă ${castiga.fisier}, are dovada mai bună`}`,
+      );
+  }
+  const combinate = deCombinat(date);
+  if (combinate.length) {
+    spune(`\nDE COMBINAT DE TINE, AGENTULE\n  La fiecare: ${CUM_COMBINI}.`);
+    for (const { tema, note, peDos } of combinate.slice(0, 8))
+      spune(
+        `  - ${tema}${peDos ? ", spun pe dos" : ""}:\n${note.map((nota) => `      „${nota.titlu}” (${nota.stare}, ${nota.dovada})`).join("\n")}\n      --combina ${note.map(({ id }) => id).join(",")}`,
       );
   }
 }

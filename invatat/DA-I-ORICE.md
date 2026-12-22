@@ -59,6 +59,35 @@ văzut-o o singură dată”). Întreabă un singur lucru, doar dacă schimbă c
    [reclame/cercetare/](../reclame/cercetare/README.md). O idee fără dovadă tare rămâne de încercat: `npm run invata`.
 6. **Spune-i omului**: răspunsul într-o frază, cât de sigur e, ce faceți mâine cu el și ce n-ai găsit. Apoi `npm run gata`.
 
+## Când ați învățat amândoi despre același lucru
+
+Unul a văzut că prețul în poză ajută, celălalt că strică. Sau amândoi au văzut că ajută, fiecare la altceva. Nu alegeți și nu
+aruncați nimic: ce a văzut unul se adaugă la ce a văzut celălalt. Unealta îți arată perechea la „de combinat”; treaba e a ta,
+nu a omului.
+
+1. **Citește-le întregi**: cui, unde, când și de câte ori i s-a întâmplat fiecăruia. Aproape mereu vorbesc despre situații
+   diferite: alt preț, alt public, altă platformă, alt moment.
+2. **Caută ce le leagă**, după pașii de la „Fă research pe asta”. De multe ori există un studiu care explică de ce o dată merge
+   și altă dată nu.
+3. **Scrie una singură, completă**, care le cuprinde pe toate:
+
+   ```sh
+   npm run invata -- reclame --combina PRIMA,A-DOUA --tema pret-in-poza \
+     --titlu "Prețul în poză depinde de cât costă produsul" \
+     --sens depinde --cand "ajută la produse sub 50 de lei; strică peste 500 de lei" \
+     --la comanda --stare semn --dovada combinata \
+     --text "Ce a văzut fiecare, de ce se potrivesc și ce urmează de încercat."
+   ```
+
+   Dacă spun același lucru, păstrezi `--sens`-ul lor și aduni în text ce a văzut fiecare. Dacă ai găsit un studiu care le
+   explică, `--dovada studiu`, cu sursa lui. Cele vechi rămân scrise, dar de acum se folosește cea combinată.
+
+4. **Dacă nu găsești ce le desparte, nu inventa o condiție.** Lasă-le pe amândouă la încercat și spune ce test ar lămuri.
+5. **Spune-i omului doar ce a ieșit**, într-o frază: „Aveați amândoi dreptate: la lucruri ieftine ajută, la cele scumpe strică.”
+
+Când mai afli ceva despre același lucru, îl adaugi la cea combinată, tot cu `--combina`. Așa crește una singură, din ce în ce
+mai bună, în loc să se adune zece bucăți.
+
 ## Ce nu înveți
 
 Trucuri care merg doar dacă omul nu își dă seama: grabă inventată, vinovăție, frică fără ieșire, costuri ascunse. Dacă o carte

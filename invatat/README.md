@@ -9,7 +9,7 @@ are numele ei, deci doi oameni pot scrie în același timp fără să se ciocnea
 
 Cum înveți dintr-o carte, un clip, un articol sau niște cifre: [DA-I-ORICE.md](DA-I-ORICE.md).
 
-De ce contează forma: calculatorul citește câmpurile, găsește contrazicerile și nu lasă pe nimeni să spună mai mult decât
+De ce contează forma: calculatorul citește câmpurile, găsește ce e de combinat și nu lasă pe nimeni să spună mai mult decât
 arată dovada. Regulile întregi sunt în [REGULI-COMUNE.md](../REGULI-COMUNE.md).
 
 ## Cum scrii una
@@ -33,7 +33,8 @@ Ce s-a scris pleacă pe loc pe GitHub, singur, fără restul lucrului tău.
 - `--proba` arată fișierul, dar nu îl scrie. `--local` îl scrie, dar îl urcă abia la `npm run gata`.
 - `--cifre-publice` spune că omul e de acord ca cifrele voastre să fie văzute de oricine; în fișier rămâne `cifre: publice`.
   Dacă nu e, scrii `--rezultat privat` și, în text, doar direcția. Învățătura rămâne cel mult `semn`.
-- `--hotarare se-testeaza --motiv "…"`: când se bate cu alta la egalitate. Le scrie pe amândouă și hotărârea dintre ele.
+- `--combina PRIMA,A-DOUA`: o scrie pe cea completă, din ce ați învățat amândoi despre același lucru. Pașii:
+  [DA-I-ORICE.md](DA-I-ORICE.md), „Când ați învățat amândoi despre același lucru”.
 
 Fișierul arată așa (cifrele de aici sunt inventate, ca exemplu):
 
@@ -73,39 +74,40 @@ dovada.
 
 ## Câmpurile
 
-| Câmp          | Trebuie?                          | Ce scrii                                                                                                                                                                                       |
-| ------------- | --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `titlu`       | da                                | ce ai învățat, într-o propoziție                                                                                                                                                               |
-| `tema`        | da                                | despre ce e: cuvinte scurte, fără diacritice, cu liniuțe; sau numele unei reguli (`clip:g3`, `film:y15`, `reclama:r4`) ori al unei legi (`lege:ancorare`)                                      |
-| `sens`        | da                                | `ajuta`, `strica` sau `nu-conteaza`                                                                                                                                                            |
-| `la`          | da                                | la ce: `oprire` (din derulat), `tinere` (cât stau), `vizualizari` (la câți ajunge), `clic`, `comanda`, `incredere`, `distribuire`, `amintire`, `intelegere`                                    |
-| `unde`        | nu                                | locurile, cu virgulă: `clip`, `film`, `reclama-text`, `reclama-imagine`, `reclama-video`, `postare`, `poza-produs`, `pagina-produs`, `pagina-acasa`, `pret-oferta`; gol înseamnă tot segmentul |
-| `cand`        | nu                                | condiția în care e adevărat: „produs sub 50 de lei”; o învățătură cu condiție e excepția celei fără, dacă dovada ei e cel puțin la fel de bună                                                 |
-| `stare`       | da                                | `ipoteza`, `semn`, `regula`, `retras`                                                                                                                                                          |
-| `dovada`      | da                                | `test-propriu`, `masuratori` (comparații), `studiu`, `lege`, `platforma`, `carte`, `practica`                                                                                                  |
-| `statut`      | la studii                         | `tine`, `mic`, `contestat`, `mort`                                                                                                                                                             |
-| `sursa`       | la studii, legi, platforme, cărți | linkul sau citarea                                                                                                                                                                             |
-| `pagina`      | la cărți                          | pagina                                                                                                                                                                                         |
-| `citit`       | la legi și platforme              | ziua în care ai deschis linkul                                                                                                                                                                 |
-| `variante`    | la teste                          | ce era A și ce era B; A e lucrul din titlu                                                                                                                                                     |
-| `rezultat`    | la teste                          | `A 55 din 1180 \| B 36 din 1200`: câți au făcut, din câți au văzut; sau `privat`, dacă omul nu vrea să se vadă cifrele                                                                         |
-| `cifre`       | când scrii cifrele voastre        | `publice`: omul a spus că le poate vedea oricine                                                                                                                                               |
-| `comparatii`  | nu                                | câte lucruri ai comparat deodată; cu cât sunt mai multe, cu atât pragul e mai greu                                                                                                             |
-| `repeta`      | nu                                | numele testului pe care îl repeți (merge și cu drumul lui); două teste mici, în aceeași direcție, se adună, cu tot cu oamenii lor                                                              |
-| `inlocuieste` | nu                                | numele învățăturii vechi, care nu se mai folosește; a ta are nevoie de o dovadă cel puțin la fel de bună                                                                                       |
-| `motiv`       | la `retras`                       | de ce nu mai e bună                                                                                                                                                                            |
-| `data`        | da                                | ziua, AAAA-LL-ZZ (o pune unealta)                                                                                                                                                              |
+| Câmp          | Trebuie?                          | Ce scrii                                                                                                                                                                                                                         |
+| ------------- | --------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `titlu`       | da                                | ce ai învățat, într-o propoziție                                                                                                                                                                                                 |
+| `tema`        | da                                | despre ce e: cuvinte scurte, fără diacritice, cu liniuțe; sau numele unei reguli (`clip:g3`, `film:y15`, `reclama:r4`) ori al unei legi (`lege:ancorare`)                                                                        |
+| `sens`        | da                                | `ajuta`, `strica`, `nu-conteaza` sau `depinde` (cu amândouă părțile în `cand`)                                                                                                                                                   |
+| `la`          | da                                | la ce: `oprire` (din derulat), `tinere` (cât stau), `vizualizari` (la câți ajunge), `clic`, `comanda`, `incredere`, `distribuire`, `amintire`, `intelegere`; `nu-se-stie`, dacă omul n-a spus la ce (rămâne `ipoteza` până afli) |
+| `unde`        | nu                                | locurile, cu virgulă: `clip`, `film`, `reclama-text`, `reclama-imagine`, `reclama-video`, `postare`, `poza-produs`, `pagina-produs`, `pagina-acasa`, `pret-oferta`; gol înseamnă tot segmentul                                   |
+| `cand`        | nu                                | condiția în care e adevărat: „produs sub 50 de lei”; o învățătură cu condiție e excepția celei fără, dacă dovada ei e cel puțin la fel de bună                                                                                   |
+| `stare`       | da                                | `ipoteza`, `semn`, `regula`, `retras`                                                                                                                                                                                            |
+| `dovada`      | da                                | `test-propriu`, `masuratori` (comparații), `studiu`, `lege`, `platforma`, `carte`, `practica`, `combinata` (vine din cele de la `combina`, deci nu e mai sigură decât ele)                                                       |
+| `statut`      | la studii                         | `tine`, `mic`, `contestat`, `mort`                                                                                                                                                                                               |
+| `sursa`       | la studii, legi, platforme, cărți | linkul sau citarea                                                                                                                                                                                                               |
+| `pagina`      | la cărți                          | pagina                                                                                                                                                                                                                           |
+| `citit`       | la legi și platforme              | ziua în care ai deschis linkul                                                                                                                                                                                                   |
+| `variante`    | la teste                          | ce era A și ce era B; A e lucrul din titlu                                                                                                                                                                                       |
+| `rezultat`    | la teste                          | `A 55 din 1180 \| B 36 din 1200`: câți au făcut, din câți au văzut; sau `privat`, dacă omul nu vrea să se vadă cifrele                                                                                                           |
+| `cifre`       | când scrii cifrele voastre        | `publice`: omul a spus că le poate vedea oricine                                                                                                                                                                                 |
+| `comparatii`  | nu                                | câte lucruri ai comparat deodată; cu cât sunt mai multe, cu atât pragul e mai greu                                                                                                                                               |
+| `repeta`      | nu                                | numele testului pe care îl repeți (merge și cu drumul lui); două teste mici, în aceeași direcție, se adună, cu tot cu oamenii lor                                                                                                |
+| `combina`     | la cele combinate                 | numele celor din care vine, cu virgulă; de acum se folosește ea, iar ele rămân scrise                                                                                                                                            |
+| `inlocuieste` | nu                                | numele învățăturii vechi, care nu se mai folosește; a ta are nevoie de o dovadă cel puțin la fel de bună                                                                                                                         |
+| `motiv`       | la `retras`                       | de ce nu mai e bună                                                                                                                                                                                                              |
+| `data`        | da                                | ziua, AAAA-LL-ZZ (o pune unealta)                                                                                                                                                                                                |
 
 Sub câmpuri vine textul: în două-trei propoziții, ce s-a făcut, ce a ieșit și ce urmează.
 
-## Cum scrii o hotărâre
+## Hotărârile
 
-Când două lucruri nu se potrivesc și niciunul nu câștigă de la sine, cel mai simplu e odată cu învățătura nouă:
-`npm run invata -- … --hotarare se-testeaza --motiv "De ce am hotărât așa."`. De mână arată așa:
+Când două învățături nu se potrivesc, nu alege nimeni: se combină. O hotărâre în `decizii/` se scrie doar când o lege din atlas
+își schimbă statutul (`hotarare: statut-schimbat`, tema `lege:NUME`) sau când oamenii chiar au hotărât ceva împreună:
 
 ```md
 ---
-titlu: Prețul în poză depinde de cât costă produsul
+titlu: Prețul în poză se testează la primăvară
 tema: pret-in-poza
 intre: 2026-12-22-pret-in-poza-1a2b, 2026-12-23-pret-in-poza-3c4d
 hotarare: se-testeaza
@@ -115,6 +117,5 @@ data: 2026-12-23
 De ce am hotărât așa și ce facem de acum.
 ```
 
-`hotarare` poate fi `raman-amandoua`, `castiga-prima`, `castiga-a-doua` sau `se-testeaza`. Cea care pierde trece la
-`retras`. La `se-testeaza`, până vin cifrele, amândouă stau la „de testat”. Când o lege își schimbă statutul, `hotarare` e
-`statut-schimbat`, iar tema e `lege:NUME`.
+`hotarare` mai poate fi `raman-amandoua`, `castiga-prima` sau `castiga-a-doua`; cea care pierde trece la `retras`. Cu unealta,
+odată cu învățătura: `npm run invata -- … --hotarare se-testeaza --motiv "De ce."`.

@@ -10,7 +10,7 @@ import { simplu } from "./simplu.mjs";
 export const root = path.resolve(import.meta.dirname, "..");
 
 export const VALORI = {
-  sens: ["ajuta", "strica", "nu-conteaza"],
+  sens: ["ajuta", "strica", "nu-conteaza", "depinde"],
   la: [
     "oprire",
     "tinere",
@@ -21,9 +21,19 @@ export const VALORI = {
     "distribuire",
     "amintire",
     "intelegere",
+    "nu-se-stie",
   ],
   stare: ["ipoteza", "semn", "regula", "retras"],
-  dovada: ["test-propriu", "masuratori", "studiu", "lege", "platforma", "carte", "practica"],
+  dovada: [
+    "test-propriu",
+    "masuratori",
+    "studiu",
+    "lege",
+    "platforma",
+    "carte",
+    "practica",
+    "combinata",
+  ],
   statut: ["tine", "mic", "contestat", "mort"],
   hotarare: ["raman-amandoua", "castiga-prima", "castiga-a-doua", "se-testeaza", "statut-schimbat"],
   cifre: ["publice"],
@@ -107,6 +117,8 @@ export function rezultat(text) {
 // Cât de sus poate sta o învățătură, după dovada ei, și de ce. `toate` = celelalte învățături, pentru testele repetate.
 export function plafon(nota, toate = []) {
   const { dovada } = nota;
+  if (nota.la === "nu-se-stie")
+    return { max: "ipoteza", de: "nu se știe încă la ce ajută: opriri, clicuri, comenzi, altceva" };
   if (dovada === "lege" || dovada === "platforma")
     return { max: "regula", de: "e regula scrisă a cuiva: legea sau platforma" };
   if (dovada === "studiu") {
@@ -127,6 +139,16 @@ export function plafon(nota, toate = []) {
   if (dovada === "practica") return { max: "semn", de: "e practică, nu a măsurat-o nimeni" };
   if (dovada === "masuratori")
     return { max: "semn", de: "e o comparație, nu un test: altceva putea face diferența" };
+  if (dovada === "combinata") {
+    const din = lista(nota.combina).map((id) => toate.find((other) => other.id === id));
+    if (din.length < 2 || din.some((other) => !(other?.stare in TREAPTA)))
+      return { max: "ipoteza", de: "nu are la „combina” cel puțin două învățături valabile" };
+    const slaba = din.sort((a, b) => TREAPTA[a.stare] - TREAPTA[b.stare])[0];
+    return {
+      max: slaba.stare,
+      de: `vine din celelalte, iar „${slaba.titlu}” e doar „${slaba.stare}”`,
+    };
+  }
   if (dovada === "test-propriu") return plafonTest(nota, toate);
   return { max: "ipoteza", de: "nu are dovadă" };
 }
@@ -197,16 +219,23 @@ function plafonTest(nota, toate) {
 }
 
 const activa = (nota) => !nota.gresit && (nota.stare === "semn" || nota.stare === "regula");
-// Ce a fost înlocuit de altă învățătură nu mai e valabil, chiar dacă fișierul lui a rămas neschimbat.
+// Ce a fost înlocuit de altă învățătură sau a intrat într-una combinată nu se mai folosește singur, chiar dacă fișierul lui a
+// rămas neschimbat.
 const inlocuite = (invataturi) =>
-  new Set(invataturi.filter(activa).flatMap((nota) => lista(nota.inlocuieste)));
-// Cele două părți ale unei hotărâri „se-testeaza”: până vin cifrele, niciuna nu e regulă și niciuna nu e semn.
-const inTest = (decizii) =>
   new Set(
-    decizii
+    invataturi
+      .filter(activa)
+      .flatMap((nota) => [...lista(nota.inlocuieste), ...lista(nota.combina)]),
+  );
+// Ce se încearcă încă: cele două părți ale unei hotărâri „se-testeaza” și cele care spun pe dos cu dovezi la fel de bune.
+// Până se vede când e adevărată fiecare, niciuna nu e regulă și niciuna nu e semn.
+const inTest = (date) =>
+  new Set([
+    ...(date.decizii ?? [])
       .filter((item) => !item.gresit && item.hotarare === "se-testeaza")
       .flatMap((item) => lista(item.intre)),
-  );
+    ...deImpacat(date).flatMap(({ a, b }) => [a.id, b.id]),
+  ]);
 // O lege sau o regulă de platformă nu are excepții: nicio cifră nu te lasă s-o calci.
 const scrisa = (nota) => ["lege", "platforma"].includes(nota.dovada) && nota.stare === "regula";
 const leaga = (decizie, a, b) => {
@@ -216,9 +245,9 @@ const leaga = (decizie, a, b) => {
 
 // Două învățături se contrazic când spun lucruri diferite despre aceeași temă, în același loc, pentru același scop.
 // Le despart condițiile („cand”). Dacă numai una are condiție și dovada ei e cel puțin la fel de bună, ea e excepția:
-// mai precis bate mai general. Altfel câștigă cea cu starea mai mare, iar la egalitate trebuie hotărât. Legea și regula
+// mai precis bate mai general. Altfel câștigă cea cu starea mai mare, iar la egalitate se face una mai bună din amândouă. Legea și regula
 // platformei câștigă mereu, fără excepții și fără hotărâri.
-export function contraziceri({ invataturi, decizii, segmente }) {
+export function contraziceri({ invataturi, decizii = [], segmente }) {
   const trecute = inlocuite(invataturi);
   const active = invataturi.filter((nota) => activa(nota) && !trecute.has(nota.id));
   const found = [];
@@ -246,6 +275,50 @@ export function contraziceri({ invataturi, decizii, segmente }) {
   });
   return found;
 }
+
+// Cele care spun pe dos, la fel de sigur: niciuna nu câștigă de la sine.
+const deImpacat = (date) =>
+  contraziceri(date).filter(({ exceptie, castiga }) => !exceptie && !castiga);
+
+// Ce au învățat amândoi despre același lucru: aceeași temă, același scop, același loc. Oamenii nu aleg și nimic nu se aruncă;
+// agentul le combină într-una singură, completă, în care ce a văzut unul se adaugă la ce a văzut celălalt.
+export function deCombinat(date) {
+  const { invataturi, segmente } = date;
+  const trecute = inlocuite(invataturi);
+  const active = invataturi.filter(
+    (nota) => activa(nota) && !scrisa(nota) && !trecute.has(nota.id),
+  );
+  const peDos = deImpacat(date).map(({ a, b }) => [a, b, true]);
+  const completeaza = (a, b) =>
+    a.sens === b.sens
+      ? simplu(a.cand ?? "") === simplu(b.cand ?? "") &&
+        !lista(a.repeta).includes(b.id) &&
+        !lista(b.repeta).includes(a.id)
+      : Boolean(a.combina) !== Boolean(b.combina);
+  const laFel = active.flatMap((a, i) =>
+    active
+      .slice(i + 1)
+      .filter(
+        (b) =>
+          a.tema === b.tema &&
+          a.la === b.la &&
+          completeaza(a, b) &&
+          locuri(a, segmente).some((loc) => locuri(b, segmente).includes(loc)),
+      )
+      .map((b) => [a, b, false]),
+  );
+  const grupe = new Map();
+  for (const [a, b, opuse] of [...peDos, ...laFel]) {
+    const cheie = `${a.tema}|${a.la}`;
+    const grupa = grupe.get(cheie) ?? { tema: a.tema, la: a.la, note: [], peDos: false };
+    grupa.note = [...new Set([...grupa.note, a, b])];
+    grupa.peDos ||= opuse;
+    grupe.set(cheie, grupa);
+  }
+  return [...grupe.values()];
+}
+export const CUM_COMBINI =
+  "nu-l pune pe om să aleagă și nu arunca niciuna. Vezi cui, unde și când i s-a întâmplat fiecăruia, caută ce spun studiile și scrie una singură, completă, în care se adaugă una la alta. Pașii: invatat/DA-I-ORICE.md, „Când ați învățat amândoi despre același lucru”";
 
 // Cât de mult seamănă două texte: câte cuvinte cu rost au în comun, din toate. „pret-cu-livrare” și „transport-in-pret”
 // seamănă de tot.
@@ -300,6 +373,7 @@ const CAMPURI = [
   "cifre",
   "comparatii",
   "repeta",
+  "combina",
   "data",
   "de-la",
   "inlocuieste",
@@ -371,10 +445,33 @@ export function verifica(
     for (const loc of lista(nota.unde))
       if (!locuriBune.includes(loc))
         rau(nota, `„unde: ${loc}” nu se poate; alege din: ${locuriBune.join(", ")}`);
-    for (const camp of ["inlocuieste", "repeta"])
+    for (const camp of ["inlocuieste", "repeta", "combina"])
       for (const alta of lista(nota[camp]))
         if (!ids.has(alta)) rau(nota, `„${camp}: ${alta}” nu există`);
-    for (const veche of invataturi.filter(({ id }) => lista(nota.inlocuieste).includes(id)))
+    if (
+      nota.sens === "depinde" &&
+      !(/ajut/i.test(nota.cand ?? "") && /stric|nu conteaz/i.test(nota.cand ?? ""))
+    )
+      rau(
+        nota,
+        "la „depinde” scrie în „cand” amândouă părțile: „ajută la produse sub 50 de lei; strică peste 500 de lei”",
+      );
+    if (nota.dovada === "combinata" && !nota.combina)
+      rau(nota, "la dovada „combinata” spune în „combina” din ce învățături vine");
+    if (nota.combina) {
+      const din = invataturi.filter(({ id }) => lista(nota.combina).includes(id));
+      if (din.length < 2) rau(nota, "„combina” are nevoie de cel puțin două învățături");
+      if (din.some((other) => ![nota.la, "nu-se-stie"].includes(other.la)))
+        rau(
+          nota,
+          `se combină doar ce ajută același lucru, iar una dintre ele nu e despre „${nota.la}”`,
+        );
+      if (din.some(scrisa))
+        rau(nota, "o lege sau o regulă de platformă nu se combină cu o excepție: se respectă");
+    }
+    for (const veche of invataturi.filter(({ id }) =>
+      [...lista(nota.inlocuieste), ...lista(nota.combina)].includes(id),
+    ))
       if (
         activa(nota) &&
         ((scrisa(veche) && !scrisa(nota)) || TREAPTA[veche.stare] > TREAPTA[nota.stare])
@@ -494,12 +591,8 @@ export function verifica(
         `${amandoua(a, b)} spun lucruri diferite despre ${a.tema}; câștigă regula: ${castiga.fisier}`,
       );
     else
-      greseli.push(
-        `SE BAT CAP ÎN CAP, la ${unde.join(", ")}: ${amandoua(a, b)}. ${
-          a.cand
-            ? "Au aceeași condiție („cand”), deci nu le desparte nimic:"
-            : "Dacă una e adevărată doar uneori, scrie-i condiția („cand”) și devine excepția. Altfel:"
-        } înlocuiește una sau pune o hotărâre în invatat/decizii/.`,
+      atentii.push(
+        `DE COMBINAT, la ${unde.join(", ")}: ${amandoua(a, b)} spun pe dos. Până sunt combinate, niciuna nu se folosește ca regulă. Agentule, ${CUM_COMBINI}`,
       );
   }
   for (const [a, b] of parPeDos(date))
@@ -511,23 +604,27 @@ export function verifica(
 
 // Ce trebuie să știe un agent înainte să lucreze: regulile întâi, apoi semnele.
 // Fără segment, le dă pe toate.
-export function deFolosit({ invataturi, decizii, segmente }, segment) {
+export function deFolosit(date, segment) {
+  const { invataturi, segmente } = date;
   const locul = segment ? (segmente[segment]?.unde ?? []) : toateLocurile(segmente);
-  const scoase = new Set([...inlocuite(invataturi), ...inTest(decizii)]);
+  const scoase = new Set([...inlocuite(invataturi), ...inTest(date)]);
   return invataturi
     .filter((nota) => activa(nota) && !scoase.has(nota.id))
     .filter((nota) => locuri(nota, segmente).some((loc) => locul.includes(loc)))
     .sort((a, b) => TREAPTA[b.stare] - TREAPTA[a.stare] || b.data.localeCompare(a.data));
 }
 
-// Ce așteaptă cifre: ideile de încercat și cele două părți ale fiecărei hotărâri „se-testeaza”.
-export function deTestat({ invataturi, decizii, segmente }, segment) {
+// Ce așteaptă cifre: ideile de încercat și cele care spun pe dos. Ce a fost înlocuit de o variantă mai bună nu mai așteaptă.
+export function deTestat(date, segment) {
+  const { invataturi, segmente } = date;
   const locul = segment ? (segmente[segment]?.unde ?? []) : toateLocurile(segmente);
-  const cu = inTest(decizii);
+  const cu = inTest(date);
+  const trecute = inlocuite(invataturi);
   return invataturi.filter(
     (nota) =>
       !nota.gresit &&
       nota.stare !== "retras" &&
+      !trecute.has(nota.id) &&
       (nota.stare === "ipoteza" || cu.has(nota.id)) &&
       locuri(nota, segmente).some((loc) => locul.includes(loc)),
   );

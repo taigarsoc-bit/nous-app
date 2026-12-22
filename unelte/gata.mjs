@@ -36,6 +36,7 @@ import {
   urca,
   urcatDeAici,
   deCeNuSUnit,
+  doarAdaugate,
 } from "./git.mjs";
 import { noutati, spuneLasate } from "./inceput.mjs";
 import { citeste, root } from "./invatat.mjs";
@@ -76,12 +77,15 @@ function deOprit({ dir, config }, lista, salvate) {
     : null;
 }
 
-// Ce nu are voie să ajungă direct în main: ce e de amândoi și ce ține de segmentele celuilalt om.
-export const deCerut = (nume, segment, config) =>
+// Ce nu are voie să ajungă direct în main: regulile și uneltele amândurora, plus ce ar șterge sau ar înlocui din munca
+// celuilalt. Ce doar se adaugă în partea lui (`adaugate`) intră fără nicio întrebare.
+export const deCerut = (nume, segment, config, adaugate = new Set()) =>
   nume
     .map((name) => [name, alCui(name, config)])
     .filter(
-      ([, cui]) => cui === "amandoi" || (config.segmente[cui] && !acelasiOm(cui, segment, config)),
+      ([name, cui]) =>
+        cui === "amandoi" ||
+        (config.segmente[cui] && !acelasiOm(cui, segment, config) && !adaugate.has(name)),
     );
 // Al cui e fiecare dosar se citește din main: o împărțire schimbată aici nu e valabilă până nu primește „da”.
 function impartirea(dir, deAici) {
@@ -342,7 +346,7 @@ async function urcarea({
     const nuMerge =
       (await uneste(sesiune, peste, {
         laConflict: (nume) =>
-          `Amândoi ați schimbat aceleași locuri: ${nume}. Munca ta e salvată pe ramură. Rulează git merge origin/main, alege după REGULI-COMUNE.md, partea „Când Git spune conflict”, fă git commit, apoi din nou ${comanda}.`,
+          `Amândoi ați lucrat în aceleași locuri: ${nume}. Munca ta e salvată pe ramură. Agentule, combină-le tu, nu-l pune pe om să aleagă: git merge origin/main, apoi în fiecare loc păstrezi ce au adăugat amândoi și faci din ele un singur text, mai bun (REGULI-COMUNE.md, partea „Când Git spune conflict”), git add, git commit --no-edit și din nou ${comanda}.`,
       })) ??
       (acceptata &&
         (await uneste(sesiune, acceptata.ref, {
@@ -375,6 +379,7 @@ async function urcarea({
       schimbate.map(({ name }) => name).filter((name) => !acceptata?.fisiere.includes(name)),
       segment,
       config,
+      doarAdaugate(dir, peste, "HEAD"),
     );
     const aleMele = schimbate.filter(({ name }) => !cerut.some(([other]) => other === name));
     // Verificarea a citit starea de acum. Ce a fost scris și șters pe drum nu urcă: pleacă un singur commit, cel de acum.
@@ -434,7 +439,7 @@ function arataCeArUrca({ dir, segment, config, spune }) {
     poatePica: true,
   }).out.split("\n");
   const nume = [...new Set([...salvate, ...nesalvate(dir)])].filter(Boolean);
-  const cerut = deCerut(nume, segment, config);
+  const cerut = deCerut(nume, segment, config, doarAdaugate(dir, "origin/main", "HEAD"));
   const direct = nume.length - cerut.length;
   if (!nume.length) spune("Nimic de urcat.");
   if (direct) spune(`Ar ajunge direct în main: ${fisiere(direct)}.`);

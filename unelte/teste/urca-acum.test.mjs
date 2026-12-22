@@ -1,7 +1,6 @@
 // O învățătură pleacă pe GitHub în clipa în care e scrisă, singură, și nu strică nimic din ce mai e de lucru.
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import path from "node:path";
 import { describe, it } from "node:test";
 import { git, raspunsul } from "../git.mjs";
 import { lume } from "./lume.mjs";
@@ -72,25 +71,41 @@ describe("învățăturile care urcă singure", () => {
     assert.ok(inMain(a.fisier).ok && inMain(b.fisier).ok);
   });
 
-  it("nu urcă ce se bate cap în cap cu ce a urcat celălalt între timp", async () => {
+  it("urcă și când celălalt a scris între timp pe dos: nimic nu se oprește, se combină după", async () => {
     const { om, inMain } = lume();
     const maria = om("maria");
     const ana = om("ana");
     maria.incepe("reclame");
     ana.incepe("reclame");
-    assert.equal(maria.urca(maria.invata("reclame", pret)).cum, "urcata");
+    const una = maria.invata("reclame", pret);
+    assert.equal(maria.urca(una).cum, "urcata");
     const pe_dos = ana.invata("reclame", {
       ...pret,
       titlu: "Prețul cu livrarea strică",
       sens: "strica",
     });
-    const { cum, spus } = ana.urca(pe_dos);
+    assert.equal(ana.urca(pe_dos).cum, "urcata");
+    assert.ok(inMain(una.fisier).ok && inMain(pe_dos.fisier).ok);
+    assert.match(maria.incepe("reclame"), /DE COMBINAT[^]*livrarea ajută[^]*livrarea strică/);
+    // Ce se bate cu legea rămâne oprit.
+    maria.invata("reclame", {
+      titlu: "Prețul întreg se arată",
+      tema: "pret-intreg",
+      sens: "ajuta",
+      stare: "regula",
+      dovada: "lege",
+      sursa: "https://legislatie.just.ro",
+      citit: new Date().toISOString().slice(0, 10),
+    });
+    assert.equal((await maria.termina("O lege.")).cum, "in-main");
+    const contra = ana.invata("reclame", {
+      titlu: "Prețul întreg strică",
+      tema: "pret-intreg",
+      sens: "strica",
+    });
+    const { cum, spus } = ana.urca(contra);
     assert.equal(cum, "mai-tarziu");
-    assert.match(spus, /nu se potrivește cu asta/);
-    assert.match(spus, /SE BAT CAP ÎN CAP/);
-    assert.equal(inMain(pe_dos.fisier).ok, false);
-    assert.ok(fs.existsSync(path.join(ana.dir, pe_dos.fisier)));
-    assert.equal((await ana.termina("Încerc.")).cum, "pica");
+    assert.match(spus, /SE BATE CU O LEGE/);
   });
 
   it("cu o hotărâre luată pe loc, urcă și ea, iar amândouă rămân de testat la amândoi", () => {
@@ -144,13 +159,13 @@ describe("învățăturile care urcă singure", () => {
     for (const [err, cum] of Object.entries(zice)) assert.equal(raspunsul(err), cum, err);
   });
 
-  it("ce e în partea celuilalt și ce nu poate pleca acum rămâne pentru sfârșit", () => {
+  it("ce învață cineva pentru partea celuilalt urcă direct; ce nu poate pleca acum rămâne pentru sfârșit", () => {
     const { github, om, inMain, inchideMain } = lume();
     const dan = om("dan");
     dan.incepe("clipuri");
     const straina = dan.invata("reclame", pret);
-    assert.match(dan.urca(straina).spus, /partea celuilalt/);
-    assert.equal(inMain(straina.fisier).ok, false);
+    assert.equal(dan.urca(straina).cum, "urcata");
+    assert.ok(inMain(straina.fisier).ok);
     const a_lui = dan.invata("clipuri", { ...pret, tema: "alta" });
     inchideMain();
     assert.match(dan.urca(a_lui).spus, /nu lasă acum scrierea/);

@@ -54,6 +54,10 @@ describe("doar linkul", () => {
     );
     assert.match(fara, /poate lucra deja[^]*urcă singur după aceea/);
     assert.match(ceLipseste("interzis", config.repo, null), /află-l tu/);
+    // Adăugat deja, dar invitația nu se poate accepta de aici: un singur lucru de apăsat, nu încă un mesaj de trimis.
+    const adaugat = ceLipseste("interzis", config.repo, "contul-lui", true);
+    assert.match(adaugat, /\/invitations și apasă Accept invitation/);
+    assert.doesNotMatch(adaugat, /Adaugă-mă/);
     assert.match(ceLipseste("neconectat", config.repo, null), /gh auth login --web/);
     assert.match(
       ceLipseste("nelegat", config.repo, null),

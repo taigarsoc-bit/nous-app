@@ -12,6 +12,7 @@ import {
   VALORI,
   citeste,
   contraziceri,
+  deCombinat,
   deFolosit,
   deTestat,
   parPeDos,
@@ -56,6 +57,7 @@ describe("cât de sus poate sta o învățătură", () => {
     assert.equal(max({ dovada: "studiu", statut: "mort" }), "ipoteza");
     assert.equal(max({ dovada: "studiu", statut: "mort", sens: "nu-conteaza" }), "regula");
     for (const dovada of ["carte", "practica", "masuratori"]) assert.equal(max({ dovada }), "semn");
+    assert.equal(max({ la: "nu-se-stie" }), "ipoteza", "omul n-a spus la ce a mers mai bine");
   });
   it("un test propriu urcă doar cât îl lasă cifrele", () => {
     const test = (rezultat, altele) =>
@@ -267,12 +269,68 @@ describe("contrazicerile", () => {
       ["a", "b"],
     );
   });
-  it("mesajul spune ce lipsește: o condiție sau o hotărâre", () => {
-    const opuse = (a, b) =>
-      greseli(nota({ id: "a", ...a }), nota({ id: "b", sens: "strica", ...b }));
-    assert.match(opuse(), /scrie-i condiția/);
-    assert.match(opuse({ cand: "iarna" }, { cand: "iarna" }), /Au aceeași condiție/);
-    assert.equal(opuse({}, { cand: "iarna" }), "");
+  it("cele la fel de sigure nu opresc nimic și nu cer nimănui să aleagă: se combină", () => {
+    const date = (...note) => ({ config, segmente, invataturi: note, decizii: [] });
+    const [a, b] = [nota({ id: "a" }), nota({ id: "b", sens: "strica" })];
+    assert.equal(greseli(a, b), "");
+    const [grupa, ...altele] = deCombinat(date(a, b));
+    assert.deepEqual([grupa.note.map(({ id }) => id), grupa.peDos, altele], [["a", "b"], true, []]);
+    assert.match(
+      verifica(date(a, b), { azi: "2026-12-22" }).atentii.join(),
+      /DE COMBINAT[^]*nu-l pune pe om să aleagă/,
+    );
+    // Până sunt combinate, niciuna nu e folosită ca adevărată.
+    assert.deepEqual(deFolosit(date(a, b), "reclame"), []);
+    assert.equal(deTestat(date(a, b), "reclame").length, 2);
+    // Dacă o condiție le desparte deja sau una are dovada mai bună, nu e nimic de combinat.
+    assert.deepEqual(deCombinat(date(a, { ...b, cand: "iarna" })), []);
+    assert.deepEqual(deCombinat(date(nota({ ...a, stare: "regula" }), b)), []);
+  });
+  it("una combinată le cuprinde pe amândouă, le ia locul și crește cu ce se mai învață", () => {
+    const [a, b] = [nota({ id: "a" }), nota({ id: "b", sens: "strica" })];
+    const c = nota({
+      id: "c",
+      sens: "depinde",
+      cand: "ajută la produse sub 50 de lei; strică peste 500 de lei",
+      dovada: "combinata",
+      combina: "a, b",
+    });
+    const date = (...note) => ({ config, segmente, invataturi: note, decizii: [] });
+    assert.equal(greseli(a, b, c), "");
+    assert.deepEqual(deCombinat(date(a, b, c)), []);
+    assert.deepEqual(
+      deFolosit(date(a, b, c), "reclame").map(({ id }) => id),
+      ["c"],
+    );
+    assert.deepEqual(deTestat(date(a, b, c), "reclame"), []);
+    // Ce mai învață cineva despre același lucru se adaugă la ea, nu stă alături.
+    const d = nota({ id: "d", titlu: "Merge și la cadouri" });
+    assert.deepEqual(
+      deCombinat(date(a, b, c, d))[0].note.map(({ id }) => id),
+      ["c", "d"],
+    );
+    // Nu poate fi mai sigură decât cele din care vine și nu poate amesteca legea cu excepții.
+    assert.match(greseli(a, b, { ...c, stare: "regula" }), /cel mult „semn”: vine din celelalte/);
+    assert.match(greseli(a, b, { ...c, cand: "iarna" }), /scrie în „cand” amândouă părțile/);
+    assert.match(greseli(a, { ...c, combina: "a" }), /cel puțin două învățături/);
+    assert.match(greseli(a, { ...b, la: "clic" }, c), /nu e despre „comanda”/);
+    const lege = nota({
+      id: "b",
+      dovada: "lege",
+      stare: "regula",
+      sursa: "https://legislatie.just.ro",
+      citit: "2026-12-20",
+      sens: "strica",
+    });
+    assert.match(greseli(a, lege, c), /nu se combină cu o excepție/);
+  });
+  it("două care spun același lucru se combină și ele, dacă nu sunt un test și repetarea lui", () => {
+    const date = (...note) => ({ config, segmente, invataturi: note, decizii: [] });
+    const [a, b] = [nota({ id: "a" }), nota({ id: "b", titlu: "Altfel spus" })];
+    assert.equal(deCombinat(date(a, b))[0].peDos, false);
+    assert.equal(deFolosit(date(a, b), "reclame").length, 2, "până atunci se folosesc amândouă");
+    assert.deepEqual(deCombinat(date(a, { ...b, repeta: "a" })), []);
+    assert.deepEqual(deCombinat(date(a, { ...b, la: "clic" })), []);
   });
   it("teme scrise altfel, dar care spun același lucru", () => {
     assert.deepEqual(
@@ -382,7 +440,7 @@ describe("scrierea unei învățături", () => {
     assert.deepEqual(bun.greseli, []);
     assert.match(bun.continut, /\ncifre: publice\n/);
   });
-  it("când se bate cu alta la egalitate, hotărârea se scrie odată cu ea", () => {
+  it("când spune pe dos, se scrie oricum și spune cu ce se combină", () => {
     const acasa = fs.mkdtempSync(path.join(os.tmpdir(), "nous-hotarare-"));
     try {
       fs.mkdirSync(path.join(acasa, "invatat"));
@@ -399,13 +457,35 @@ describe("scrierea unei învățături", () => {
       };
       const alta = { ...una, titlu: "Prețul în poză strică", sens: "strica" };
       const veche = invata(una, { base: acasa });
-      const oprita = invata(alta, { base: acasa });
-      assert.match(oprita.greseli.join(), /SE BAT CAP ÎN CAP/);
+      const aDoua = invata(alta, { base: acasa });
+      assert.deepEqual(aDoua.greseli, []);
+      assert.deepEqual(
+        aDoua.combinat.note.map(({ fisier }) => fisier).sort(),
+        [veche.fisier, aDoua.fisier].sort(),
+      );
       assert.equal(
         invata(alta, { base: acasa }).fisier,
-        oprita.fisier,
+        aDoua.fisier,
         "același nume la a doua încercare",
       );
+      const una_ = invata(
+        {
+          ...una,
+          titlu: "Prețul în poză depinde de cât costă produsul",
+          sens: "depinde",
+          cand: "ajută sub 50 de lei; strică peste 500 de lei",
+          dovada: "combinata",
+          combina: `${veche.fisier}, ${aDoua.fisier}`,
+        },
+        { base: acasa },
+      );
+      assert.deepEqual([una_.greseli, una_.combinat], [[], undefined]);
+      assert.deepEqual(
+        deFolosit(citeste(acasa), "reclame").map(({ sens }) => sens),
+        ["depinde"],
+      );
+      fs.rmSync(path.join(acasa, una_.fisier));
+      // O hotărâre se poate lua în continuare, dacă omul chiar vrea.
       assert.match(
         invata({ ...alta, hotarare: "se-testeaza" }, { base: acasa }).greseli.join(),
         /--motiv/,

@@ -27,15 +27,19 @@ valabil `AGENTS.md`.
 
 ## 2. Fiecare lucru are un singur loc și un stăpân
 
-| Ce                                                                | Unde                                                                           | Cine îl schimbă                       |
-| ----------------------------------------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------- |
-| clipuri și filme                                                  | `laborator/pagina/clipuri`, `…/filme`, `invatat/clipuri`, `invatat/filme`      | cel care lucrează pe clipuri și filme |
-| reclame, produse, poze, pagini                                    | `laborator/pagina/reclame`, `reclame/`, `invatat/reclame`                      | cel care lucrează pe reclame          |
-| creierul comun: legile, ce folosesc toate, ce e valabil peste tot | `src/lib/nous`, `laborator/pagina/comun`, `invatat/general`, `invatat/decizii` | oricare, dacă trece verificarea       |
-| regulile de aici, ghidurile și uneltele care le verifică          | `REGULI-COMUNE.md`, `AGENTS.project.md`, `unelte/`, `package.json`, `.github/` | doar amândoi, cu „da” de la celălalt  |
+| Ce                                                                | Unde                                                                           | Cine îl schimbă                                                        |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------- |
+| clipuri și filme                                                  | `laborator/pagina/clipuri`, `…/filme`, `invatat/clipuri`, `invatat/filme`      | adaugă oricine; înlocuiește doar cel care lucrează pe clipuri și filme |
+| reclame, produse, poze, pagini                                    | `laborator/pagina/reclame`, `reclame/`, `invatat/reclame`                      | adaugă oricine; înlocuiește doar cel care lucrează pe reclame          |
+| creierul comun: legile, ce folosesc toate, ce e valabil peste tot | `src/lib/nous`, `laborator/pagina/comun`, `invatat/general`, `invatat/decizii` | oricare, dacă trece verificarea                                        |
+| regulile de aici, ghidurile și uneltele care le verifică          | `REGULI-COMUNE.md`, `AGENTS.project.md`, `unelte/`, `package.json`, `.github/` | doar amândoi, cu „da” de la celălalt                                   |
 
-Lista exactă e în `invatat/segmente.json`; `npm run gata` o citește. Ce e al tău și ce e comun ajunge direct în `main`. Ce
-e al celuilalt sau al amândurora pleacă separat, ca **propunere**, iar restul nu e ținut pe loc.
+Lista exactă e în `invatat/segmente.json`; `npm run gata` o citește.
+
+**Se adaugă și se îmbunătățește; nu se șterge munca celuilalt.** Ce e al tău, ce e comun și tot ce **adaugi** în partea
+celuilalt (o învățătură, o notă, un rând în plus) ajunge direct în `main`. Doar două lucruri i se arată întâi, ca
+**propunere**: ce ar șterge sau ar înlocui ceva scris de el și ce schimbă regulile sau uneltele amândurora. Restul nu e ținut
+pe loc.
 
 - Celălalt vede propunerea la `npm run inceput`, sub „AȘTEAPTĂ „DA”-UL OMULUI TĂU”. Agentul îi arată ce se schimbă și îl
   întreabă; **nu spune „da” în locul lui**. Dacă omul e de acord: `npm run gata -- --accept RAMURA`. Se poate și cu butonul
@@ -68,14 +72,14 @@ De sus în jos. Ce e mai sus câștigă.
   „mereu”: o învățătură cu condiție (`cand`) e excepția celei fără condiție. Legea și regula platformei nu au excepții: o
   cifră care spune că merge mai bine fără ele nu se scrie ca învățătură.
 - **Mai nou nu înseamnă mai bun.** O schimbare are nevoie de dovadă, nu de dată.
-- **La egalitate nu alege nimeni după gust.** Se scrie hotărârea `se-testeaza` și, până vin cifrele, niciuna nu e regulă:
-  amândouă stau la „de testat”.
+- **La egalitate nu alege nimeni: se combină.** Când cei doi au învățat despre același lucru, fie că spun la fel, fie că spun
+  pe dos, amândouă urcă și niciuna nu se aruncă. Agentul care le vede le unește într-una singură, completă, în care ce a
+  văzut unul se adaugă la ce a văzut celălalt.
 
-Verificarea oprește urcarea când două învățături la fel de bune spun lucruri opuse despre aceeași temă, în același loc,
-pentru același scop, iar nicio condiție nu le desparte. Sunt trei ieșiri: scrii la una când e adevărată (`--cand`), una o
-înlocuiește pe cealaltă (`--inlocuieste`, dacă are o dovadă cel puțin la fel de bună) sau luați o hotărâre odată cu ea
-(`--hotarare se-testeaza --motiv "…"`; ajunge în `invatat/decizii`). Același lucru poate ajuta clicurile și strica
-vânzările: asta nu e contrazicere, sunt două scopuri (`la`).
+Oamenii nu sunt puși să aleagă între ele și urcarea nu se oprește. `npm run inceput` și `npm run invata` îi arată agentului
+ce e **de combinat**, iar pașii sunt în [invatat/DA-I-ORICE.md](invatat/DA-I-ORICE.md), partea „Când ați învățat amândoi despre
+același lucru”. Până sunt combinate, cele care spun pe dos stau la „de testat” și nu se folosesc ca reguli. Același lucru
+poate ajuta clicurile și strica vânzările: asta nu e contrazicere, sunt două scopuri (`la`).
 
 Calculatorul compară doar învățăturile cu aceeași `tema`. De aceea, înainte să scrii una nouă, cauți ce există și folosești
 același nume de temă; unealta îți arată și pe cele care doar seamănă.
@@ -134,7 +138,8 @@ Tabelele, documentele și PDF-urile nu urcă deloc: nimeni nu poate verifica ce 
 Numele voastre, ale firmei și ale clienților stau în `invatat/.privat`, câte unul pe rând, un fișier care rămâne doar pe
 calculatorul tău (într-o sesiune din cloud, în variabila `NOUS_PRIVAT` din setările mediului tău). Uneltele îl citesc și
 opresc urcarea dacă scapă vreunul. Până nu există, nu urcă nimic; dacă omul nu vrea să dea niciun nume, scrii în el doar un
-rând cu `#`. În istoric apari ca „om 1” sau „om 2”, nu cu numele tău. Tot ce urcă pleacă într-un singur commit, făcut din
+rând cu `#`. În istoric apari ca „om 1” sau „om 2”, nu cu numele tău; pe pagina „Activity” de pe GitHub se vede totuși contul
+cu care s-a urcat. Tot ce urcă pleacă într-un singur commit, făcut din
 starea de la sfârșit, deci ce ai scris și ai șters pe drum nu se vede.
 
 Cifrele voastre (teste, comenzi, vizualizări, bani) se scriu doar după ce omul a spus că pot fi văzute de oricine:
@@ -146,12 +151,12 @@ stăpânul contului.
 
 ## 7. Când Git spune conflict
 
-Înseamnă că amândoi ați schimbat același rând. Munca ta e salvată pe ramură; nu se pierde nimic. Dacă te oprești la jumătate,
+Înseamnă că amândoi ați lucrat la același rând. Munca ta e salvată pe ramură; nu se pierde nimic. Dacă te oprești la jumătate,
 uneltele nu urcă nimic până nu termini și îți spun ce a rămas de ales.
 
 1. `git fetch origin`, apoi `git merge origin/main` (la o propunere, comanda scrisă de unealtă).
-2. În segmentul celuilalt păstrezi varianta lui. În segmentul tău păstrezi varianta ta și ce a adăugat el. În partea comună
-   păstrezi ce au adăugat amândoi; dacă se contrazic, aplici partea 3 și scrii o hotărâre.
+2. Le combini tu, agentul; omul nu e pus să aleagă. În fiecare loc păstrezi ce au adăugat amândoi și faci din ele un singur
+   text, mai bun decât oricare. Dacă spun pe dos, contează dovada (partea 3), nu cine a scris și nici când.
 3. `laborator/REGULI.md` nu se repară de mână: îl reface unealta.
 4. `git add`, `git commit --no-edit`, apoi din nou aceeași comandă `npm run gata`.
 
