@@ -26,7 +26,9 @@ const {
   readClaim,
   readRewrite,
   readVerdict,
+  resumeAd,
   rewriteFrom,
+  runAd,
   stepRewriteR,
   ARSENAL,
   S,
@@ -59,7 +61,9 @@ const {
   "readClaim",
   "readRewrite",
   "readVerdict",
+  "resumeAd",
   "rewriteFrom",
+  "runAd",
   "stepRewriteR",
   "ARSENAL",
   "S",
@@ -1072,5 +1076,69 @@ describe("ce ajunge pe fișă din răspunsurile de mai sus", () => {
       main.set.t.map((x) => x.t),
       ["Rucsac de oraș"],
     );
+  });
+});
+
+// Omul așteaptă varianta nouă, deci ea nu stă după restul: legile și sfaturile merg pe lângă ea. Doar la Google titlurile se
+// sprijină pe legile găsite, deci acolo varianta vine după sfaturi.
+describe("ordinea pașilor", () => {
+  const STEPS = [
+    ["varianta", /^Ești cel mai bun om de (?:scris|reclamă|reclame pe Google) pe/],
+    ["promisiuni", /^Citești materialul unui magazin mic înainte să apară/],
+    ["sfaturi", /^Ajuți un magazin mic să-și repare/],
+    ["panel", /^Ești un simulator de public/],
+  ];
+  /** Rulează analiza cu răspunsuri goale; întoarce ce s-a întâmplat, în ordine. „hold” ține un răspuns până vine altă cerere. */
+  async function order(doc, run, hold = {}) {
+    const log = [],
+      waits = new Map();
+    const sent = (step) =>
+      new Promise((done) => {
+        if (log.includes(`cere ${step}`)) done();
+        else waits.set(step, done);
+      });
+    S.sample = {
+      json: async (prompt) => {
+        const step = STEPS.find(([, start]) => start.test(prompt))?.[0] || "alta";
+        log.push(`cere ${step}`);
+        waits.get(step)?.();
+        if (hold[step]) await sent(hold[step]);
+        log.push(`vine ${step}`);
+        return step === "promisiuni" ? { afirmatii: [] } : {};
+      },
+    };
+    const ctx = mkCtxR(doc);
+    ctx.live = false;
+    await run(ctx);
+    return log;
+  }
+  it("varianta nouă pleacă înainte să vină sfaturile", { timeout: 5000 }, async () => {
+    // Sfaturile răspund abia după ce s-a cerut varianta nouă: dacă ea le-ar aștepta, proba s-ar opri aici.
+    const log = await order(make(), runAd, { sfaturi: "varianta" });
+    assert.ok(log.indexOf("vine promisiuni") < log.indexOf("cere varianta"));
+    assert.ok(log.indexOf("cere varianta") < log.indexOf("vine sfaturi"));
+    assert.ok(log.lastIndexOf("vine varianta") < log.indexOf("cere panel"));
+  });
+  it("la Google, titlurile se scriu după sfaturi", { timeout: 5000 }, async () => {
+    const log = await order(make({ kind: "reclama-google", search: "rucsac laptop" }), runAd);
+    assert.ok(log.includes("cere sfaturi") && log.includes("cere varianta"));
+    assert.ok(log.indexOf("vine sfaturi") < log.indexOf("cere varianta"));
+  });
+  it("la reluare, varianta bună rămâne; se scrie din nou doar dacă a venit abia acum ceva din ce se scrie", async () => {
+    const saved = (failed) => {
+      const state = Object.fromEntries(
+        ["rules", "look", "psych", "claims", "advice", "rewrite", "panel"].map((k) => [
+          k,
+          { s: failed.includes(k) ? "err" : "ok" },
+        ]),
+      );
+      return make({ analysis: { state, rewrite: { main: { text: "Laptopul are locul lui." } } } });
+    };
+    const again = async (...failed) => {
+      const log = await order(saved(failed), resumeAd);
+      return log.filter((x) => x.startsWith("cere")).map((x) => x.slice(5));
+    };
+    assert.ok(!(await again("advice")).includes("varianta"));
+    assert.ok((await again("claims")).includes("varianta"));
   });
 });
