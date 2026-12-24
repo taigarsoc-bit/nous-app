@@ -5,7 +5,19 @@ import fs from "node:fs";
 import { describe, it } from "node:test";
 import { fromPage } from "../construieste.mjs";
 import { atlas, home } from "./acasa.mjs";
-import { adDoc, clipDoc, filmDoc, passDoc, photoDoc } from "./documente.mjs";
+import {
+  adDoc,
+  adNew,
+  clipDoc,
+  clipNew,
+  filmDoc,
+  filmNew,
+  googleDoc,
+  passDoc,
+  passNew,
+  photoDoc,
+  photoNew,
+} from "./documente.mjs";
 
 const film = fs.readFileSync(new URL("film-de-proba.txt", import.meta.url), "utf8");
 const sign = (text, more) => {
@@ -324,7 +336,11 @@ describe("chatul știe toate legile", () => {
     assert.ok(red.length > 10);
     for (const part of red) assert.ok(p.includes(part), part);
     assert.match(p, /Nous nu are nicio lege despre asta/);
-    assert.match(p, /\[de completat: ce anume\]/);
+    // Un fapt care lipsește nu lasă un loc gol în text: textul merge fără el, iar după el vine o singură întrebare.
+    assert.doesNotMatch(p, /\[de completat/);
+    assert.match(p, /scrii textul ca să meargă fără el și, după text, întrebi un singur lucru/);
+    assert.match(p, /Înăuntru nu lași locuri goale și nu pui coduri de legi/);
+    assert.match(p, /Ești de partea lui/);
     assert.match(p, /buton de cumpărare/);
     assert.equal(p.match(/<\/material>/g).length, 1);
     assert.match(p, /o poză/);
@@ -334,18 +350,17 @@ describe("chatul știe toate legile", () => {
     assert.match(p, /Îi dai din prima varianta cinstită/);
     assert.match(p, /Fără predică/);
   });
-  it("ce se întâmplă în capul omului se răspunde pe clipe, în ordine, doar când o cere", () => {
-    const p = home.hAnswerPrompt({ total: 231, cap: true }),
-      at = ["Ochiul", "Ce înțelege", "Ce simte", "De ce rămâne sau pleacă", "Ce schimbi"].map((x) =>
-        p.indexOf(`- **${x}:**`),
-      );
-    assert.ok(at[0] > 0);
-    assert.deepEqual(
-      at,
-      [...at].sort((a, b) => a - b),
-    );
-    assert.match(p, /Fără părți din creier/);
-    assert.doesNotMatch(home.hAnswerPrompt({ total: 231 }), /\*\*Ochiul/);
+  it("„ce face creierul” se răspunde în pași, fiecare cu lege și cu ce faci, doar când o cere", () => {
+    const p = home.hAnswerPrompt({ total: 231, cap: true });
+    assert.match(p, /CE CERE ACUM: ce face creierul/);
+    assert.match(p, /„După o secundă îi rămâne: „…”\.”/);
+    assert.match(p, /3 sau 4 pași/);
+    assert.match(p, /\[lege:id\]\. Ca să ajungă la el:/);
+    assert.match(p, /Merge deja, păstrează/);
+    assert.match(p, /părerea mea/);
+    assert.match(p, /Nu numești părți din creier, hormoni/);
+    assert.match(p, /Nu pui procente și nu ghicești vânzări/);
+    assert.doesNotMatch(home.hAnswerPrompt({ total: 231 }), /CE CERE ACUM: ce face creierul/);
     assert.equal(home.hPicked({ cap: true }, atlas, "text").cap, true);
     // Cine cere un text primește textul; ce se întâmplă în cap vine sub el.
     assert.equal(home.hPicked({ cap: true, scrie: "text" }, atlas, "text").cap, false);
@@ -487,241 +502,247 @@ describe("fișa, aceeași pentru orice a trecut prin filtre", () => {
       `ordinea părților: ${at}`,
     );
   };
-  it("o reclamă: întâi ce oprește publicarea, apoi restul, în aceeași ordine", () => {
-    const c = home.hCard(adDoc()),
-      h = html(adDoc());
-    assert.equal(c.stare, "stop");
+  it("o reclamă: întâi varianta, apoi de ce prinde, ce trebuie știut, o întrebare și ce face creierul", () => {
+    const c = home.hCard(adNew()),
+      h = html(adNew());
     order(
       h,
-      "Nu o publica așa",
-      "Aici nu e bine",
-      "Asta merge",
-      "Varianta îmbunătățită",
-      "Cât de sigur e",
+      "Reclama ta, mai puternică",
+      "De ce prinde",
+      "De știut",
+      "Îmi mai spui un lucru?",
+      "Ce face creierul când citește asta",
+      "Asta ai făcut bine",
       "Întreabă-mă",
+      "Vezi tot",
     );
-    assert.deepEqual(
-      c.opreste.map((x) => [x.lege.t, x.lege.w]),
-      [
-        ["Prețul tăiat e adevărat", "e în lege"],
-        ["Graba e adevărată", "e în lege"],
-      ],
-    );
-    // Reparația scrisă de Claude pentru ce oprește stă lângă regula ei, nu încă o dată mai jos.
-    assert.match(c.opreste[1].cum, /duminică, 28 decembrie/);
-    assert.equal(c.nu.length, 1);
-    assert.match(c.nu[0].cum, /20 de litri/);
-    // Ce lucrează, apoi ce lipsește; o lege folosită de evitat nu se laudă.
-    assert.deepEqual(
-      c.merge.map((x) => x.lege.id),
-      ["frictiune", "cost-ascuns"],
-    );
-    assert.match(h, /href="#lege-cost-ascuns"/);
-    assert.match(c.varianta.copie, /^Laptopul are locul lui\n\n[\s\S]+Comandă de pe site\.$/);
+    assert.match(c.noua.copie, /^Laptopul are locul lui\n[\s\S]+Comandă de pe site\.$/);
+    assert.match(h, /data-h-copy="ads\/ad-rucsac-reclama-de-iarna-20261222">Copiază</);
     assert.match(h, /<mark>\[de completat: câte luni\]<\/mark>/);
-    assert.match(c.varianta.atentie.join(" "), /N-ai scris nicăieri: „buzunar separat”/);
-    assert.match(c.sigur, /Cât vinzi nu poate spune nimeni/);
-    assert.equal(c.intrebari.length, 3);
+    assert.equal(c.prinde.lege.id, "concret");
+    assert.match(h, /href="#lege-concret"/);
+    assert.equal(c.creier.pasi.length, 3);
+    assert.deepEqual(
+      c.creier.pasi.map((x) => x.nou),
+      ["vede laptopul în locul lui", "rândul", "îndemnul"],
+    );
+    assert.match(h, /După o secundă îi rămâne: <b>„un rucsac redus cu 40%”<\/b>/);
+    assert.match(h, /Merge deja\. Păstrează:<\/b> îndemnul\./);
+    assert.match(h, /n-a măsurat nimeni/);
+    // Riscul de lege rămâne sus, cu vorbele lui, iar cuvântul din listă o spune.
+    assert.match(c.stiut.join(" "), /„−40%”, „Doar azi” și „ține 10 ani”[^]*amendă/);
+    assert.equal(c.stare, "stop");
+    assert.equal(home.H_WORD[c.stare], "pune varianta nouă");
+    // Ce nu are ce spune nu se arată, nici cu titlul.
+    const bare = adNew();
+    bare.analysis.claims.items = [];
+    bare.analysis.rules = [];
+    delete bare.analysis.look;
+    delete bare.analysis.rewrite.fisa;
+    bare.analysis.rewrite.main.plus = [];
+    for (const title of ["De ce prinde", "De știut", "Ce face creierul", "Asta ai făcut bine"])
+      assert.doesNotMatch(html(bare), new RegExp(title));
   });
-  it("ce știe doar omul se cere cu numele lui, nu ca un număr la capăt", () => {
-    const doc = adDoc(),
-      R = doc.analysis.rules;
-    Object.assign(R[3], {
-      asks: "pret",
-      detail:
-        "compari cu 199 lei: confirmă în formular că acesta e cel mai mic preț din ultimele 30 de zile dinaintea reducerii",
-    });
-    Object.assign(R[4], {
-      asks: "termen",
-      detail: "„Doar azi”: confirmă în formular că oferta chiar se termină atunci",
-    });
+  it("sănătatea stă singură, prima", () => {
+    const doc = adNew();
+    doc.analysis.rules.push({ id: "r28", ok: false, detail: "„vindecă durerea de spate”" });
+    const [first, ...rest] = home.hCard(doc).stiut;
+    assert.match(first, /^„vindecă durerea de spate”: legea nu te lasă[^]*amâna medicul\.$/);
+    assert.doesNotMatch(rest.join(" "), /vindecă/);
+  });
+  it("o singură întrebare odată: întâi banii și termenul, apoi faptul; „Nu știu” trece mai departe", () => {
+    const doc = adNew();
+    doc.analysis.claims.items = [];
     const c = home.hCard(doc),
       h = home.hCardHtml(c);
-    assert.deepEqual(
-      c.confirma.map((x) => [x.k, x.scris]),
-      [
-        ["pret", "Compari cu 199 lei"],
-        ["termen", "„Doar azi”"],
-      ],
-    );
-    order(h, "Confirmă întâi", "Aici nu e bine");
-    assert.match(h, /data-ad-tick="pret" data-slug="ad-rucsac-reclama-de-iarna-20261222"/);
-    assert.match(h, /Ai scris „Doar azi”\./);
-    assert.match(c.sigur, /Mai ai de bifat, la „Vezi tot”: eticheta de reclamă\./);
-    assert.match(home.hCardText(c), /ÎNCĂ NU SE ȘTIE:\n- Compari cu 199 lei\./);
-    // Fără altceva de reparat nu e „bine”: încă nu se știe.
-    doc.analysis.advice = [];
-    doc.analysis.claims.items = [];
-    R[1].ok = true;
-    assert.equal(home.hCard(doc).stare, "confirma");
-    assert.equal(home.hWord(doc), "confirma");
-    assert.doesNotMatch(home.hCardHtml(home.hCard(doc)), /Nimic de reparat/);
+    assert.equal(c.intreb.k, "old");
+    assert.equal(c.stare, "stop");
+    assert.equal(h.match(/data-f-pune=/g).length, 1);
+    assert.match(h, /data-f-pune="ads\/ad-rucsac[^"]+" data-k="old"/);
+    assert.match(h, /data-f-nustiu=/);
+    // Întrebarea e pe fișă: omul nu e trimis în niciun formular.
+    assert.doesNotMatch(h, /formular|data-ad-tick/);
+    doc.analysis.rewrite.skip = ["old", "end"];
+    assert.equal(home.hCard(doc).intreb.k, "fapt");
+    assert.match(html(doc), /Nu știi\? Umple-l cu sticle/);
+    doc.analysis.rewrite.skip.push("fapt");
+    assert.equal(home.hCard(doc).intreb, null);
+    assert.doesNotMatch(html(doc), /Îmi mai spui/);
   });
-  it("„Asta merge” nu laudă ce trebuie schimbat, nu repetă și nu dă sfaturi despre altceva", () => {
-    const merge = (items, change = () => {}) => {
-      const doc = adDoc();
-      doc.analysis.psych.items = items.map(([id, v, cum, p]) => ({ id, v, p, cum, ok: true }));
-      change(doc);
-      return home.hCard(doc);
-    };
-    // Propoziția 1 are deja un sfat, iar prețul de 199 e încă neconfirmat.
-    const c = merge(
-      [
-        ["concret", "da", "rucsacul se poate imagina", 1],
-        ["ancorare", "da", "199 de lei e prima cifră văzută", 3],
-        ["cere-pasul", "da", "ceri un singur lucru, la sfârșit", 4],
-      ],
-      (doc) =>
-        Object.assign(doc.analysis.rules[3], {
-          asks: "pret",
-          detail: "compari cu 199 lei: confirmă în formular că e adevărat",
-        }),
-    );
-    assert.deepEqual(
-      c.merge.map((x) => x.lege.id),
-      ["cere-pasul"],
-    );
-    // Ce spune deja „Fă așa: … 20 de litri, cu loc separat pentru laptop” nu se mai spune o dată.
-    const d = merge([
-      ["auto-referinta", "nu", "arată locul separat pentru laptop", null],
-      ["retur-usor", "nu", "spune că se poate returna în 14 zile", null],
-    ]);
-    assert.deepEqual(
-      d.merge.map((x) => [x.lege.id, x.ce, x.cum]),
-      [["retur-usor", "Spune că se poate returna în 14 zile", "Acum lipsește."]],
-    );
-    assert.match(home.hCardHtml(d), /Ar mai merge/);
-    // „Pune oamenii la ușă, cu o cerere simplă” e despre alegeri, nu despre rucsacuri.
-    const [e] = merge([["mobilizare-fata", "da", "ceri un singur lucru", 4]]).merge;
-    assert.equal(e.cum, "Păstrează partea asta.");
-    const [f] = merge([["frictiune", "da", "un singur pas până la comandă", 4]]).merge;
-    assert.match(f.cum, /^Păstrează partea asta\. Scoate pașii/);
+  it("ce spune varianta și n-a scris el se întreabă „E adevărat?”, cu da și nu", () => {
+    const doc = adNew();
+    doc.analysis.rewrite.skip = ["old", "end"];
+    doc.analysis.rewrite.main.plus = [
+      { t: "buzunar separat", q: "Are buzunar separat?", w: "n-ai scris" },
+    ];
+    const h = html(doc);
+    assert.match(h, /E adevărat\?[^]*Are buzunar separat\?[^]*Am scris „buzunar separat”/);
+    assert.match(h, /data-f-da=[^]*data-f-nu=/);
   });
-  it("ce se completează în formular se spune cu drumul de pe fișă", () => {
-    const doc = adDoc();
-    doc.price = { now: "119" };
-    Object.assign(doc.analysis.rules[3], {
-      stop: false,
-      detail:
-        "spui că e reducere; scrie în formular prețul tăiat și cel mai mic preț din ultimele 30 de zile dinaintea ei. Dacă nu-l știi, scoate reducerea",
-    });
-    const row = home.hCard(doc).nu.find((x) => /Prețul tăiat/.test(x.ce));
-    assert.match(row.de_ce, /^Spui că e reducere; scrie la „Vezi tot” prețul tăiat/);
+  it("„Asta ai făcut bine” și „N-au mai intrat” nu repetă ce scrie deja la „De știut”", () => {
+    const doc = adNew();
+    doc.raw += "\nAre husă de ploaie.";
+    const c = home.hCard(doc);
+    assert.deepEqual(c.bun, ["„Comandă de pe site” îi arată unde să meargă"]);
+    assert.ok(c.scos.includes("Are husă de ploaie"), c.scos.join());
+    assert.doesNotMatch(c.scos.join(" "), /−40|Doar azi/);
+    // Fără fișă, rămâne rândul lui cel mai tare, doar dacă e chiar în varianta nouă.
+    delete doc.analysis.rewrite.fisa;
+    doc.analysis.rewrite.strong = "Comandă de pe site.";
+    assert.match(home.hCard(doc).bun[0], /^„Comandă de pe site” a rămas/);
+    doc.analysis.rewrite.strong = "Ține 100 de ani.";
+    assert.deepEqual(home.hCard(doc).bun, []);
   });
-  it("la orice altceva decât o reclamă, vorbele se potrivesc materialului", () => {
-    const own = home.R_META.r22.fel;
-    home.R_META.r22.fel = { altceva: { bad: "Termenul nu e adevărat" } };
-    const doc = { ...adDoc(), kind: "altceva" },
-      c = home.hCard(doc);
-    assert.equal(c.opreste[1].ce, "Termenul nu e adevărat");
-    assert.equal(c.opreste[1].lege.w, "e în lege, dacă vinzi ceva");
-    assert.match(home.hCardHtml(c), /Nu-l folosi așa/);
-    assert.match(c.sigur, /Ce vor face oamenii nu poate spune nimeni/);
-    assert.match(home.hCard(adDoc()).opreste[1].ce, /Grăbești omul/);
-    if (own) home.R_META.r22.fel = own;
-    else delete home.R_META.r22.fel;
+  it("cu mai multe idei apare „Altă idee”", () => {
+    const doc = adNew();
+    doc.analysis.rewrite.alts = [{ head: "Alt început", body: "Rucsac de oraș.", act: "" }];
+    const c = home.hCard(doc);
+    assert.equal(c.noua.alte.length, 1);
+    assert.match(home.hCardHtml(c), />Altă idee</);
   });
-  it("o poză: pașii de refăcut, în loc de text", () => {
-    const c = home.hCard(photoDoc()),
-      h = html(photoDoc());
-    assert.deepEqual(c.varianta.pasi, ["Pune rucsacul mai aproape."]);
-    assert.match(h, /Cum refaci poza/);
-    assert.doesNotMatch(h, /data-h-copy/);
+  it("Google: trei titluri, două descrieri și tot setul de copiat", () => {
+    const c = home.hCard(googleDoc()),
+      h = home.hCardHtml(c);
+    assert.match(h, /cum o vede cine caută[^]*class="gad"/);
+    assert.match(c.noua.copie, /^Titluri:\nRucsac laptop, 20 de litri\n[^]*\nDescrieri:\n/);
+    assert.match(h, /Copiază tot setul[^]*data-f-alta/);
   });
-  it("un clip: sfatul lui Claude, legea cu statutul din atlas, textul rescris", () => {
-    const c = home.hCard(clipDoc());
-    assert.equal(c.stare, "repara");
-    // Regula picată din cauza salutului nu repetă sfatul despre salut.
-    assert.deepEqual(
-      c.nu.map((x) => x.ce),
-      ["Începe cu întrebarea"],
-    );
-    assert.equal(c.merge[0].lege.id, "gol-curiozitate");
-    assert.doesNotMatch(c.merge[0].cum, /reclam|vinzi/);
-    assert.match(c.varianta.t, /^Știi de ce cade frunza\? Pomul/);
-    assert.equal(c.varianta.copie.split("\n").length, 3);
+  it("la orice altceva, numele e al lucrului, iar amenda o primește doar cine vinde", () => {
+    const doc = { ...adNew(), kind: "altceva", what: "afiș cu meniul zilei" };
+    assert.equal(home.hCard(doc).noua.titlu, "Afișul tău, mai puternic");
+    assert.match(home.hCard(doc).stiut.join(" "), /amendă/);
+    Object.assign(doc, { what: "mesaj pentru vecini", raw: "Sâmbătă curățăm curtea.", price: {} });
+    doc.analysis.claims.items = [
+      { ce: "cea mai curată curte", p: 1, fel: "comparație", risc: "mare" },
+    ];
+    assert.doesNotMatch(home.hCard(doc).stiut.join(" "), /amendă/);
+    assert.equal(home.hCard(doc).noua.titlu, "Mesajul tău, mai puternic");
   });
-  it("un film: întâi faptul contrazis, cu sursa lui", () => {
-    const c = home.hCard(filmDoc()),
-      h = html(filmDoc());
-    assert.equal(c.nu[0].ce, "Un fapt pare greșit");
-    assert.match(
+  it("o poză: cum arată cea nouă, ce muți și ce mai stă lângă ea, cu cifrele pe poza lui", () => {
+    const c = home.hCard(photoNew()),
+      h = home.hCardHtml(c, { poze: ["blob:poza"] });
+    assert.deepEqual(c.noua.poza.schimba, ["Pune rucsacul mai aproape."]);
+    assert.match(h, /Poza ta, mai puternică[^]*iese pe ușă[^]*Lângă ea mai stau/);
+    assert.match(h, /data-f-cutie="20,25,80,90"/);
+    assert.match(h, /Salvează poza[^]*Copiază lista/);
+    assert.equal(h.match(/<span class="nr/g).length, 2);
+    // Fără poza în memorie nu se decupează nimic, iar o analiză veche n-are casetă goală.
+    assert.doesNotMatch(html(photoNew()), /data-f-cutie|data-f-poza|class="nr/);
+    assert.match(html(photoDoc()), /Pune rucsacul mai aproape/);
+    assert.doesNotMatch(html(photoDoc()), /<p class="big"><\/p>/);
+  });
+  it("un clip: cadre cu ce se vede, vorba și ecranul, apoi pașii pe secunde", () => {
+    const c = home.hCard(clipNew()),
+      h = home.hCardHtml(c);
+    assert.match(h, /Clipul tău, mai puternic[^]*class="cadre"[^]*pe ecran: De ce cade\?/);
+    assert.match(c.noua.copie, /^\[O frunză cade în palmă; pe ecran: De ce cade\?\]\nȘtii de ce/);
+    assert.match(c.creier.titlu, /secundă cu secundă/);
+    assert.match(c.creier.pasi[0].unde, /^„Salut, azi vă arăt”, secunda \d+$/);
+    assert.match(c.mana[0], /^De câți ani urmărești pomul\? Spune-o /);
+    // La clip nu e formular; întrebarea stă la „cu mâna ta”.
+    assert.doesNotMatch(h, /data-f-pune/);
+  });
+  it("un film: începutul și finalul, fiecare de copiat, și filmul întreg", () => {
+    const c = home.hCard(filmNew()),
+      h = home.hCardHtml(c);
+    order(
       h,
-      /<a href="https:\/\/arhiva\.example\/lac"[^>]*rel="noopener noreferrer">Arhiva județului/,
+      "Primele 30 de secunde, mai puternice",
+      "lacul nu mai era",
+      "Și ultimele cuvinte",
+      "De ce prinde",
+      "capitol cu capitol",
     );
-    assert.match(c.varianta.copie, /Bărcile zăceau pe nămol/);
+    assert.match(h, /Copiază începutul[^]*Copiază sfârșitul[^]*Copiază tot filmul/);
+    assert.match(c.creier.pasi[0].unde, /, la 0:00$/);
+    assert.equal(c.creier.cand, "A doua zi");
   });
-  it("regula care oprește un clip sau un film se vede sus", () => {
+  it("ce aduce varianta și n-a spus el se vede la „De știut”, la clip și la film", () => {
+    const clip = clipNew();
+    clip.analysis.rewrite.plus = [{ t: "Pomul se pregătește de iarnă." }];
+    assert.match(home.hCard(clip).stiut[0], /asta n-ai spus-o tu\. Fă să fie așa la filmare/);
+    const film = filmNew();
+    film.analysis.open.main.plus = [{ t: "Bărcile stăteau pe nămol." }];
+    assert.match(home.hCard(film).stiut[0], /asta n-ai spus-o tu\. Dacă nu e așa, scoate-o\./);
+    const like = clipNew();
+    like.analysis.rules.find((r) => r.id === "g10").ok = false;
+    assert.match(home.hCard(like).stiut[0], /cer like sau comentariu sunt arătate mai rar/);
+  });
+  it("o lege pe care n-o știe nu primește nume sau statut din burtă", () => {
+    const doc = adNew();
+    doc.analysis.rewrite.fisa.lege = "lege-inventata";
+    doc.analysis.look.cap[0].law = "alta-inventata";
+    const c = home.hCard(doc);
+    assert.equal(c.prinde.lege, null);
+    assert.equal(c.creier.pasi[0].lege, null);
+    assert.doesNotMatch(home.hCardHtml(c), /inventata/);
+  });
+  it("a câștigat textul lui: scrie asta; oprită înainte de variantă, spune că mai are puțin", () => {
+    const own = clipNew();
+    own.analysis.rewrite.omul = { win: "autor" };
+    const c = home.hCard(own);
+    assert.equal(c.noua.titlu, "Al tău e deja tare");
+    assert.equal(c.stare, "bine");
+    assert.match(home.hCardHtml(c), /a ales-o pe a ta/);
+    const half = clipNew();
+    delete half.analysis.rewrite;
+    half.analysis.partial = true;
+    assert.equal(home.hCard(half).stare, "jumatate");
+    assert.match(home.hCardHtml(home.hCard(half)), /Mai am puțin[^]*Apasă „Continuă”/);
+  });
+  it("fără variantă nouă: nimic nu „n-a mai intrat”, iar ce are o problemă nu e „bună de pus”", () => {
+    const doc = adNew();
+    delete doc.analysis.rewrite;
+    const c = home.hCard(doc);
+    assert.equal(c.noua, null);
+    assert.deepEqual(c.scos, []);
+    assert.equal(c.stare, "jumatate");
+    assert.doesNotMatch(home.hCardHtml(c), /N-au mai intrat|În varianta nouă nu/);
     const clip = clipDoc();
-    clip.analysis.rules[3] = { ...clip.analysis.rules[3], ok: false, detail: "promite vindecare" };
-    assert.equal(home.hCard(clip).stare, "stop");
-    const long = filmDoc();
-    long.analysis.rules[2] = { ...long.analysis.rules[2], ok: false };
-    assert.equal(home.hCard(long).stare, "stop");
-  });
-  it("o lege numită greșit de Claude nu primește statut din burtă", () => {
-    const doc = clipDoc();
-    doc.analysis.advice[0].evidence = "studiu care ține: Legea inventată";
-    assert.match(home.hCard(doc).nu[0].lege.w, /legea nu e în Nous/);
-    doc.analysis.advice[0].evidence = "studiu contestat: Fricțiunea";
-    assert.deepEqual(
-      [home.hCard(doc).nu[0].lege.id, home.hCard(doc).nu[0].lege.w],
-      ["frictiune", "ține în studii"],
-    );
-  });
-  it("fără nimic de reparat scrie asta; oprită la jumătate, nu se laudă", () => {
-    const doc = clipDoc();
-    doc.analysis.advice = [];
-    doc.analysis.rules[0].ok = true;
-    assert.equal(home.hCard(doc).stare, "bine");
-    assert.match(home.hCardHtml(home.hCard(doc)), /Nimic de reparat</);
-    doc.analysis.partial = true;
-    assert.equal(home.hCard(doc).stare, "jumatate");
-    assert.match(home.hCardHtml(home.hCard(doc)), /Nimic de reparat până aici/);
-    assert.match(home.hCard(doc).sigur, /nu e întreagă/);
+    delete clip.analysis.rewrite;
+    assert.equal(home.hWord(clip), "jumatate");
+    clip.analysis.rules.forEach((r) => (r.ok = true));
+    assert.equal(home.hWord(clip), "bine");
   });
   it("cuvântul din listă e cel de pe fișă, și când un pas n-a mers", () => {
     const words = new Set();
-    for (const make of [adDoc, photoDoc, clipDoc, filmDoc])
+    for (const make of [adDoc, adNew, photoNew, clipNew, filmNew, googleDoc])
       for (const clean of [false, true])
         for (const change of [
           () => {},
           (A) => (A.partial = true),
           (A) => (A.state = { ...A.state, psych: { s: "err", m: "fără net" } }),
           (A) => delete A.rules,
+          (A) => {
+            A.partial = true;
+            delete A.rewrite;
+            delete A.open;
+          },
+          (A) => A.rewrite && (A.rewrite.omul = { win: "autor" }),
         ]) {
           const doc = make(),
             A = doc.analysis;
           if (clean) {
-            A.advice = [];
             A.claims = { items: [] };
             A.rules = A.rules.map((r) => ({ ...r, ok: true }));
-            if (A.facts) A.facts = { items: [] };
           }
           change(A);
           const word = home.hWord(doc);
           assert.equal(word, home.hCard(doc).stare, `${make.name}, ${clean}, ${change}`);
+          assert.ok(home.H_WORD[word], word);
           words.add(word);
         }
-    assert.deepEqual([...words].sort(), ["bine", "jumatate", "repara", "stop"]);
+    assert.deepEqual([...words].sort(), ["bine", "confirma", "jumatate", "repara", "stop"]);
   });
-  it("documentele vechi, fără psihologie sau fără text nou, se văd și ele", () => {
-    const clip = clipDoc(),
-      A = clip.analysis;
-    delete A.psych;
-    delete A.rewrite;
-    delete A.state;
-    delete A.advice;
-    A.laws = [{ id: "frictiune", sentence: 1, how: "un singur pas", honest: true }];
-    A.rules.push({ id: "g99", name: "O regulă veche", ok: false, detail: "nu trece" });
-    const c = home.hCard(clip);
-    assert.equal(c.varianta, null);
-    assert.deepEqual(
-      c.merge.map((x) => x.lege.id),
-      ["frictiune"],
-    );
-    assert.match(c.nu.at(-1).ce, /O regulă veche/);
+  it("documentele vechi se văd și ele, fără părțile care le lipsesc", () => {
+    const c = home.hCard(clipDoc()),
+      h = home.hCardHtml(c);
+    assert.match(c.noua.copie, /^Știi de ce cade frunza\?/);
+    assert.doesNotMatch(h, /De ce prinde|Ce face creierul|Îmi mai spui/);
     for (const doc of [
+      adDoc(),
+      photoDoc(),
+      filmDoc(),
       { slug: "vechi", name: "Vechi", analysis: {} },
       { slug: "ad-vechi", format: "ad", kind: "postare", analysis: { rules: [] } },
       {
@@ -731,7 +752,7 @@ describe("fișa, aceeași pentru orice a trecut prin filtre", () => {
         analysis: { rules: null, advice: "x" },
       },
     ])
-      assert.doesNotMatch(home.hCardHtml(home.hCard(doc)), /undefined|\[object/);
+      assert.doesNotMatch(html(doc), /undefined|\[object|NaN/);
   });
   it("orice câmp stricat dintr-un document nu dărâmă fișa și nu devine HTML", () => {
     const junk = [
@@ -767,43 +788,86 @@ describe("fișa, aceeași pentru orice a trecut prin filtre", () => {
         }
   });
   it("fișa, ca text pentru chat, spune aceleași lucruri", () => {
-    const t = home.hCardText(home.hCard(adDoc()));
-    assert.match(t, /NU O PUBLICA AȘA:\n- Prețul tăiat/);
-    assert.match(t, /VARIANTA ÎMBUNĂTĂȚITĂ:\nLaptopul/);
+    const t = home.hCardText(home.hCard(adNew()));
+    order(
+      t,
+      "RECLAMA TA, MAI PUTERNICĂ:\nLaptopul",
+      "DE CE PRINDE:",
+      "DE ȘTIUT (risc de lege):",
+      "ÎNCĂ NEAFLAT DE LA OM: Cât costa înainte?",
+      "CE FACE CREIERUL ACUM",
+      "[lege:cere-pasul]",
+      "A FĂCUT DEJA BINE:",
+    );
     assert.match(home.hSource(adDoc()), /acum la −40%[\s\S]*119/);
   });
 });
 
 describe("ce a trecut prin filtre în altă sesiune", () => {
-  it("se citește, cu legea recunoscută după nume sau după id", () => {
+  it("forma de acum: varianta, de ce prinde, ce trebuie știut și pașii", () => {
+    const c = home.hPass(passNew()),
+      h = home.hCardHtml(c);
+    assert.equal(c.stare, "stop");
+    assert.match(c.noua.copie, /^Urci scările cu brațele libere\.\nRucsac de oraș, 119 lei\.$/);
+    assert.equal(c.prinde.lege.id, "concret");
+    assert.equal(c.stiut.length, 1);
+    assert.deepEqual(
+      c.creier.pasi.map((x) => [x.lege.id, x.ok, !!x.mana, x.nou]),
+      [
+        ["concret", false, false, "vede pâinea și laptele venind în spate"],
+        ["produs-in-mana", false, true, "fotografiază-l pe umărul tău"],
+        ["cere-pasul", true, false, "îndemnul"],
+      ],
+    );
+    assert.deepEqual([c.mana, c.bun.length], [["Câți litri are?"], 1]);
+    assert.match(h, /Cu varianta nouă: <b>„brațele libere”/);
+    assert.match(h, /A trecut prin Nous în altă parte: sesiunea de reclame/);
+    assert.doesNotMatch(h, /Vezi tot<|Păstrează:<\/b> păstrează/i);
+    assert.equal(home.hPass({ ...passNew(), stiut: [] }).stare, "repara");
+  });
+  it("forma veche: riscul trece la „De știut”, restul devin pași", () => {
     const c = home.hPass(passDoc());
     assert.equal(c.stare, "repara");
-    assert.deepEqual([c.nu[0].lege.id, c.merge[0].lege.id], ["cost-ascuns", "frictiune"]);
+    assert.deepEqual(
+      c.creier.pasi.map((x) => [x.lege.id, x.ok, x.nou]),
+      [
+        ["cost-ascuns", false, "Scrie livrarea lângă preț"],
+        ["frictiune", true, "poza cu omul"],
+      ],
+    );
     assert.equal(c.varianta.copie, "119 lei, livrarea 19 lei.\nAjunge în două zile.");
-    const h = home.hCardHtml(c);
-    assert.match(h, /A trecut prin filtre în altă parte: sesiunea de luni/);
-    assert.doesNotMatch(h, /Vezi tot</);
-    assert.equal(home.hPass({ ...passDoc(), opreste: [{ ce: "Oprește" }] }).stare, "stop");
+    assert.match(home.hCardHtml(c), /sesiunea de luni/);
+    const stop = home.hPass({ ...passDoc(), opreste: [{ ce: "Oprește", de_ce: "e în lege" }] });
+    assert.deepEqual([stop.stare, stop.stiut], ["stop", ["Oprește. E în lege"]]);
     assert.equal(home.hPass({ id: "x", nume: "Doar nume" }).stare, "bine");
   });
   it("nu crede nimic din el: tipuri, lungimi, HTML, linkuri", () => {
     const evil = '"><script>alert(1)</script><img src=x onerror=alert(1)>',
-      row = { ce: evil, de_ce: evil, lege: evil, cum: evil, acum: evil },
+      row = { ce: evil, de_ce: evil, lege: evil, cum: evil, nou: evil, la: evil, fiindca: evil },
       c = home.hPass({
         id: "x",
         data: evil,
         fel: evil,
         nume: evil,
         de_unde: evil,
+        prinde: { t: evil, lege: evil },
+        stiut: Array(50).fill(evil),
+        ramane: { acum: evil, nou: evil },
+        cap: Array(50).fill(row),
         opreste: Array(50).fill(row),
         nu: Array(50).fill(row),
         merge: [row, 7, null, "text", [row]],
+        bun: Array(50).fill(evil),
+        mai_tare: Array(50).fill(evil),
         varianta: evil.repeat(500),
-        sigur: evil,
       }),
       h = home.hCardHtml(c);
     assert.doesNotMatch(h, /<script|<img|onerror=alert\(1\)>(?!&)/);
-    assert.deepEqual([c.opreste.length, c.nu.length, c.merge.length, c.data], [5, 3, 1, ""]);
+    assert.deepEqual(
+      [c.stiut.length, c.creier.pasi.length + c.creier.rest.length, c.bun.length, c.data],
+      [3, 5, 2, ""],
+    );
+    assert.ok(c.noua.copie.length <= 4000);
     assert.ok(h.length < 60000, `${h.length}`);
     for (const bad of [
       null,

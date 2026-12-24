@@ -321,7 +321,8 @@ export function writeCases({ check, open, done }) {
   check("acasă: o reclamă care se termină cu „scrie-mi un mesaj” merge la filtru", async () => {
     const tab = await open("?ms=5#");
     await say(tab, "Rucsac de oraș, 119 lei, livrarea 19 lei. Scrie-mi un mesaj pentru detalii.");
-    assert.match(await last(tab).innerText(), /Am înțeles: reclamă/);
+    // E un material, nu un text de scris: primește fișa lui.
+    assert.match(await last(tab).innerText(), /Am înțeles: (?:reclamă|postare)/);
     assert.equal(Object.keys((await base(tab)).ads ?? {}).length, 1);
     await done(tab);
   });
@@ -580,35 +581,39 @@ export function writeCases({ check, open, done }) {
       await done(again);
     },
   );
-  check("acasă: ce se întâmplă în capul omului se spune pe clipe, în ordine", async () => {
-    const tab = await open("?ms=5#");
-    await say(tab, "Ce se întâmplă în capul omului când citește: Rucsac, 119 lei, livrarea 19?");
-    // Textul din întrebare nu pornește un filtru, iar răspunsul face două cereri, ca oricare altul.
-    assert.deepEqual(await steps(tab), ["legi", "răspuns"]);
-    const text = await last(tab).innerText(),
-      at = [
-        "Trece mai departe după o clipă",
-        "Ochiul:",
-        "Ce înțelege:",
-        "De ce rămâne sau pleacă:",
-        "Ce schimbi:",
-        "Cât de sigur:",
-        "Pe ce se sprijină",
-      ].map((part) => text.indexOf(part));
-    assert.ok(
-      at.every((x, i) => x > (at[i - 1] ?? -1)),
-      at.join(),
-    );
-    // Lângă numărul legii scrie și cât de sigură e.
-    assert.match(text, /cel mai mare lucru\s1 (?:ține în studii|ajută puțin)/);
-    await tab.setInputFiles("#hFile", await picture(tab));
-    await tab.waitForSelector("#hThumbs img");
-    await say(tab, "ce simte omul când vede poza asta, ce se întâmplă în capul lui?");
-    assert.deepEqual((await steps(tab)).slice(2), ["legi", "răspuns"]);
-    assert.equal(await tab.evaluate(() => window.__CALLS.at(-1).imgs), 1);
-    assert.match(await last(tab).innerText(), /Ochiul:[^]*Ce schimbi:/);
-    await done(tab);
-  });
+  check(
+    "acasă: „ce face creierul” se spune în pași, fiecare cu legea lui și cu ce faci",
+    async () => {
+      const tab = await open("?ms=5#");
+      await say(tab, "Ce se întâmplă în capul omului când citește: Rucsac, 119 lei, livrarea 19?");
+      // Textul din întrebare nu pornește un filtru, iar răspunsul face două cereri, ca oricare altul.
+      assert.deepEqual(await steps(tab), ["legi", "răspuns"]);
+      const text = await last(tab).innerText(),
+        at = [
+          "După o secundă îi rămâne: „119 lei”",
+          "„119 lei”:",
+          "„Rucsac de oraș”:",
+          "„livrarea 19 lei”:",
+          "Laptopul stă separat de haine.",
+          "Copiază",
+          "Cât de sigur:",
+          "Pe ce se sprijină",
+        ].map((part) => text.indexOf(part));
+      assert.ok(
+        at.every((x, i) => x > (at[i - 1] ?? -1)),
+        at.join(),
+      );
+      // Lângă numărul legii scrie și cât de sigură e.
+      assert.match(text, /cifra cea mai mare\s1 (?:ține în studii|ajută puțin)/);
+      await tab.setInputFiles("#hFile", await picture(tab));
+      await tab.waitForSelector("#hThumbs img");
+      await say(tab, "ce simte omul când vede poza asta, ce se întâmplă în capul lui?");
+      assert.deepEqual((await steps(tab)).slice(2), ["legi", "răspuns"]);
+      assert.equal(await tab.evaluate(() => window.__CALLS.at(-1).imgs), 1);
+      assert.match(await last(tab).innerText(), /„119 lei”:[^]*Ca să ajungă la el:/);
+      await done(tab);
+    },
+  );
   check("acasă, un text cerut: orice ar scrie Claude sau baza de date rămâne text", async () => {
     const bad = {
       fel: "text",

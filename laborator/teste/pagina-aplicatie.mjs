@@ -204,11 +204,11 @@ export function appCases({ check, open, browser, page, atlas, laws }) {
     assert.ok(tab.asked >= 2);
     await tab.setInputFiles("#hFile", await picture(tab));
     await say(tab, AD);
-    assert.match(await last(tab), /Nu o publica așa/);
+    assert.match(await last(tab), /Reclama ta, mai puternică/);
     assert.doesNotMatch(await last(tab), /nu e întreagă|Continuă/);
     // După reîncărcare, discuția, fișa și poza sunt tot acolo.
     await reload(tab);
-    assert.match(await last(tab), /Nu o publica așa/);
+    assert.match(await last(tab), /Reclama ta, mai puternică/);
     assert.equal(await tab.locator("#hTalk > *").count(), 2);
     assert.ok(
       await tab
@@ -313,7 +313,7 @@ export function appCases({ check, open, browser, page, atlas, laws }) {
       await settle();
       assert.match(
         await tab.innerText("#sec-rewrite"),
-        /Cinci oameni închipuiți de AI au citit trei variante[^]*Ce se întâmplă în capul lui/,
+        /Cinci oameni închipuiți de AI au citit trei variante[^]*Ce s-a schimbat/,
       );
       // Deschisă din nou, de pe disc: tot întreagă, fără rămășițe din prima încercare.
       await reload(tab);

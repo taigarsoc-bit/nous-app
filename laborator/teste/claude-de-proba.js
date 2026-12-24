@@ -688,8 +688,9 @@
       const ids = [...p.matchAll(/^<lege id="([^"]+)"/gm)].map((m) => m[1]);
       if (/^- \[regula:r22\]/m.test(p))
         return "Doar dacă oferta chiar se termină azi [regula:r22] [regula:r1].\n\nCât de sigur: e în lege.";
-      if (p.includes("CE CERE ACUM: ce se întâmplă în capul"))
-        return `Trece mai departe după o clipă.\n\n- **Ochiul:** merge la „119 lei”, cel mai mare lucru [lege:${ids[0]}].\n- **Ce înțelege:** că e o reducere, nu ce e lucrul (părerea mea).\n- **De ce rămâne sau pleacă:** pleacă la „livrarea 19 lei” [lege:${ids[1] || ids[0]}].\n- **Ce schimbi:** scrii totalul: „138 de lei cu tot cu livrare”.\n\nCât de sigur: legile țin, restul e ce văd eu aici.`;
+      /* „ce face creierul”: pași în ordine, fiecare cu legea lui, ca pe fișă */
+      if (p.includes("CE CERE ACUM: ce face creierul"))
+        return `După o secundă îi rămâne: „119 lei”.\n\n- **„119 lei”:** ochiul merge aici întâi, fiindcă e cifra cea mai mare [lege:${ids[0]}]. Merge deja, păstrează prețul sus.\n- **„Rucsac de oraș”:** mintea caută la ce îi folosește și nu găsește, fiindcă scrie doar ce e (părerea mea). Ca să ajungă la el: spune ce încape în el.\n- **„livrarea 19 lei”:** aici pleacă, fiindcă suma crește la final [lege:${ids[1] || ids[0]}]. Ca să ajungă la el: scrie totalul, 138 de lei.\n\n[[[Laptopul stă separat de haine.\nRucsac de oraș, 138 de lei cu livrare.]]]\n\nCât de sigur: legile țin, restul e ce văd eu aici.`;
       if (!ids.length)
         return "Nous nu are nicio lege despre asta. Ca practică, întreabă trei clienți.\n\nCât de sigur: e doar o părere.";
       return `Pleacă mai ales când suma crește la final [lege:${ids[0]}]. Livrarea apare târziu, iar omul se simte păcălit.\n\n- Scrie livrarea lângă preț${ids[1] ? ` [lege:${ids[1]}]` : ""}.\n- Arată **totalul** înainte de adresă.\n${/scrie|scurt|variant/i.test(ask) ? "\n[[[Rucsac de oraș, 20 de litri.\nLivrarea: [de completat: câți lei].]]]\n" : ""}\nCât de sigur: studiile sunt făcute pe magazine mari; la tine merită încercat.`;
