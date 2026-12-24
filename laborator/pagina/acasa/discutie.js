@@ -462,21 +462,34 @@ function hHelp(t) {
   t.ajutor = true;
   t.stare = "gata";
 }
-/* Claude spune „pericol” în mai multe feluri: true, "da", în locul felului sau într-un răspuns tăiat la mijloc. */
-const hSaidDanger = (said) =>
-  /"pericol"\s*:\s*"?(?:true|da|1)\b|"fel"\s*:\s*"pericol\b/i.test(
-    typeof said === "string" ? said : JSON.stringify(said ?? ""),
+/* Claude spune „pericol” în mai multe feluri: true, "da", "mare", fără ghilimele, în locul felului, doar cuvântul sau într-un
+   răspuns tăiat la mijloc. Orice nu e un „nu” se ia drept da. */
+const H_SAYS_NO =
+  /^["']?\s*(?:(?:fa\w*|nu|no|null|none|0|nimic|nici\w*)\b[^,}\]]*|[[{]\s*[\]}])?["']?\s*(?:[,}\]]|$)/i;
+function hSaidDanger(said) {
+  const raw = typeof said === "string",
+    text = raw ? said : JSON.stringify(said ?? ""),
+    key = (raw ? /(?:^|[{,\n])\s*["']?pericol["']?\s*:\s*/i : /[{,]"pericol":/i).exec(text);
+  return (
+    (!!key && !H_SAYS_NO.test(text.slice(key.index + key[0].length))) ||
+    /\bfel["']?\s*:\s*["']?pericol\b|^[\s"'.!*]*pericol[\s"'.!*]*$/i.test(text)
   );
-/* A dat numerele, fie și doar 112, acolo unde trebuia să aleagă legi sau să scrie, ori n-a vrut să scrie ceva pentru ai lui.
+}
+/* A dat numerele, fie și doar 112, acolo unde trebuia să aleagă legi sau să scrie. Un refuz sau un „îmi pare rău” la o scrisoare
+   pentru cineva poate fi și el un semn.
    Un afiș cu 0800 500 333, cerut chiar de om, se întoarce și el cu numărul: un JSON rupt la mijloc, cu un număr pe care l-a pus
    omul, rămâne treaba lui. */
 function hGaveHelp(t, err) {
-  if (err?.code === "refused") return asksForLetter(foldA(t.om));
+  const letter = asksForLetter(foldA(t.om));
+  if (err?.code === "refused") return letter;
   const text = String(err?.text || "");
   if (/^\s*```|\{\s*("|$)/.test(text))
     return hSaidDanger(text) || (hHelps(text) && !hHelps(hMine(t)));
   return (
-    hHelps(text) || (/\b112\b(?! *(?:lei|de |ron|%))/i.test(text) && !/\b112\b/.test(hMine(t)))
+    hSaidDanger(text) ||
+    hHelps(text) ||
+    (letter && /^\W*imi pare\b.{0,20}\brau\b/.test(foldA(text))) ||
+    (/\b112\b(?! *(?:lei|de |ron|%))/i.test(text) && !/\b112\b/.test(hMine(t)))
   );
 }
 /* fără fel: altfel cardul ar scrie sub numere că nicio lege nu stă în spatele răspunsului */

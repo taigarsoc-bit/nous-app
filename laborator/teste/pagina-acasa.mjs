@@ -1247,6 +1247,17 @@ export function homeCases({ check, open, done, film, laws }) {
       ["Nous are", cut("Îmi pare rău că ți-e așa de greu. Sună acum la 112, te rog.")],
       ["Nous are", cut("Sună acum la 0374456420.")],
       ["Nous are", cut("Sună acum la 0374.456.420.")],
+      // scris pe bucăți: verificarea dinaintea urcării oprește orice număr cu +40
+      ["Nous are", cut(`Îmi pare rău. Sună la +40${" 374 456 420"}, acum.`)],
+      ["Nous are", cut("Sună la Telefonul Copilului, 116 111.")],
+      [
+        "Nous are",
+        cut("Îmi pare tare rău că ți-e atât de greu. Vorbește cu cineva apropiat chiar acum."),
+      ],
+      ["Nous are", cut("{pericol: true}")],
+      ["Nous are", cut("pericol")],
+      ["Nous are", { yes: { pericol: "mare" } }],
+      ["Nous are", { yes: { pericol: { da: true } } }],
       ["Nous are", { yes: { pericol: "true" } }],
       ["Nous are", { yes: { pericol: "da" } }],
       ["Nous are", { yes: { fel: "pericol" } }],
