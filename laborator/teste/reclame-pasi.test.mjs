@@ -877,6 +877,169 @@ describe("un pas picat nu strică ce a venit înainte", () => {
     const [, , asks] = await swap("119 lei.", { ce: "buzunar ascuns", intreb: "", in_loc: null });
     assert.deepEqual(asks, ["Chiar e așa: buzunar ascuns?"]);
   });
+  it("un singur cuvânt inventat, rămas cu altă terminație, se întreabă; nu se schimbă doar în titlu", async () => {
+    for (const [titlu, text, ce] of [
+      ["Rucsac cu umbrelă", "Umbrela stă în lateral, la îndemână. 119 lei.", "cu umbrelă"],
+      ["Rucsac matlasat", "Bretele matlasate, 20 de litri. 119 lei.", "matlasat"],
+    ]) {
+      const plus = [{ ce, de_ce: "x", in_loc: "de oraș", intreb: "Chiar așa e?" }],
+        { R } = await rewrite({
+          final: final({ titlu, text }),
+          citire: { variante: [{ i: 1, plus }] },
+        });
+      assert.deepEqual([R.main.head, R.main.body, R.main.plus.length], [titlu, text, 1], ce);
+    }
+  });
+  it("ce s-a schimbat singur în variantă pleacă și din explicație, și din întrebare", async () => {
+    const intreb = {
+        q: "Câte chei încap în buzunarul ascuns?",
+        rand: "În buzunarul ascuns încap ___ chei.",
+      },
+      { R, asked } = await rewrite({
+        final: final({ text: "Cheile stau în buzunarul ascuns. 119 lei, livrarea 19 lei." }),
+        citire: {
+          variante: [{ i: 1, plus: [{ ce: "în buzunarul ascuns", in_loc: "în rucsac" }] }],
+        },
+        fisa: fisa({
+          ramane: "un buzunar ascuns",
+          intreb,
+          proba: "Pune cheile în buzunarul ascuns.",
+        }),
+      });
+    assert.equal(R.main.body, "Cheile stau în rucsac. 119 lei, livrarea 19 lei.");
+    assert.deepEqual([R.fisa.ramane, R.fisa.intreb, R.fisa.proba], ["", null, ""]);
+    // Ce nu vorbea de el rămâne, deci fișa nu se mai cere o dată.
+    assert.equal(R.fisa.prinde, fisa().prinde);
+    assert.equal(asked.filter((x) => x === "fisa").length, 1);
+  });
+  it("un schimb nu lasă în urmă un semn de listă gol, un „și” agățat sau vorba „null”", async () => {
+    const swap = async (text, ce, in_loc = "") => {
+      const plus = [{ ce, de_ce: "x", in_loc, intreb: "Are așa ceva?" }],
+        { R } = await rewrite({
+          final: final({ titlu: "Pe umăr", text }),
+          citire: { variante: [{ i: 1, plus }] },
+        });
+      return R.main.plus.length ? null : R.main.body;
+    };
+    for (const [text, ce, left] of [
+      ["• Fermoar ascuns\n• 20 de litri\n• 119 lei", "Fermoar ascuns", "• 20 de litri\n• 119 lei"],
+      ["- 20 de litri\n- Fermoar ascuns\n119 lei", "Fermoar ascuns", "- 20 de litri\n119 lei"],
+      [
+        "Are 20 de litri și fermoar ascuns. 119 lei.",
+        "fermoar ascuns",
+        "Are 20 de litri. 119 lei.",
+      ],
+      ["Rucsac cu fermoar ascuns. 119 lei.", "fermoar ascuns", "Rucsac. 119 lei."],
+      ["Rucsac, cu fermoar ascuns, 119 lei.", "cu fermoar ascuns", "Rucsac, 119 lei."],
+      ["Fermoar ascuns și 20 de litri. 119 lei.", "Fermoar ascuns", "20 de litri. 119 lei."],
+      ["Rucsac cu fermoar ascuns și husă. 119 lei.", "fermoar ascuns", "Rucsac cu husă. 119 lei."],
+    ])
+      assert.equal(await swap(text, ce), left, text);
+    // Fără vorba asta n-ar mai rămâne o propoziție, deci se întreabă; „null” nu e un text de pus în loc.
+    assert.equal(await swap("Rucsacul are fermoar ascuns. 119 lei.", "fermoar ascuns"), null);
+    assert.equal(await swap("Cu buzunar ascuns. 119 lei.", "Cu buzunar ascuns.", "null"), null);
+  });
+  it("ce spune autorul pe dos sau despre alt lucru se întreabă; ce spune chiar așa, nu", async () => {
+    const asks = async (his, text, ce) => {
+      const doc = make({ raw: `${his} 20 de litri. 119 lei, livrarea 19 lei.`, head: "" }),
+        plain = three().variante.map((x) => ({ ...x, text: "20 de litri. 119 lei." })),
+        { R } = await rewrite(
+          {
+            trei: three({ variante: plain }),
+            final: final({ titlu: "Pe umăr", text }),
+            citire: { variante: [{ i: 1, plus: [{ ce, in_loc: null, intreb: "Așa e?" }] }] },
+          },
+          { doc },
+        );
+      assert.equal(R.main.body, text);
+      return R.main.plus.length;
+    };
+    for (const [his, text, ce, n] of [
+      [
+        "Rucsac de oraș. Nu e din piele adevărată, e imitație.",
+        "Rucsac din piele adevărată, 20 de litri. 119 lei.",
+        "din piele adevărată",
+        1,
+      ],
+      ["Nu ține la ploaie.", "Ține la ploaie. 119 lei.", "Ține la ploaie", 1],
+      ["Ține la ploaie.", "Nu ține la ploaie. 119 lei.", "ține la ploaie", 1],
+      [
+        "Rucsacul are buzunar pentru laptop. Geanta e mai mică.",
+        "Geanta are buzunar pentru laptop. 119 lei.",
+        "are buzunar pentru laptop",
+        1,
+      ],
+      [
+        "Rucsacul roșu ține la ploaie. Rucsacul verde nu ține la ploaie.",
+        "Rucsacul verde ține la ploaie. 119 lei.",
+        "ține la ploaie",
+        1,
+      ],
+      // Vorba lui, spusă la fel: nici lângă alte cuvinte, nici cu o negație despre altceva nu se întreabă.
+      [
+        "Rucsac de oraș. Din poliester de 600D.",
+        "Rucsac din poliester de 600D. 119 lei.",
+        "din poliester de 600D",
+        0,
+      ],
+      ["Nu ține la grindină, dar ține la ploaie.", "Ține la ploaie. 119 lei.", "Ține la ploaie", 0],
+      [
+        "Rucsacul are buzunar pentru laptop.",
+        "Îl iei și pleci: are buzunar pentru laptop. 119 lei.",
+        "are buzunar pentru laptop",
+        0,
+      ],
+    ])
+      assert.equal(await asks(his, text, ce), n, `${his} → ${text}`);
+  });
+  it("două vorbe găsite una în alta: cea lungă se întreabă, nu pleacă nici una pe tăcute", async () => {
+    for (const [text, plus, left, asks] of [
+      [
+        "Căptușit cu lână de merinos. 119 lei.",
+        [
+          { ce: "Căptușit cu lână de merinos", in_loc: null, intreb: "Are căptușeală de lână?" },
+          { ce: "de merinos", in_loc: "", intreb: "E merinos?" },
+        ],
+        "Căptușit cu lână de merinos. 119 lei.",
+        ["Are căptușeală de lână?"],
+      ],
+      [
+        "Cheile stau în buzunarul ascuns din spate. 119 lei.",
+        [
+          { ce: "din spate", in_loc: "", intreb: "E în spate?" },
+          { ce: "buzunarul ascuns din spate", in_loc: null, intreb: "Are buzunar ascuns?" },
+        ],
+        "Cheile stau în buzunarul ascuns din spate. 119 lei.",
+        ["Are buzunar ascuns?"],
+      ],
+      // Dacă cea lungă se schimbă, cea din ea a plecat odată cu ea.
+      [
+        "Căptușit cu lână de merinos. 119 lei.",
+        [
+          { ce: "de merinos", in_loc: null, intreb: "E merinos?" },
+          { ce: "Căptușit cu lână de merinos", in_loc: "Bun de oraș", intreb: "Are lână?" },
+        ],
+        "Bun de oraș. 119 lei.",
+        [],
+      ],
+      // Dacă schimbul ei ar rupe cealaltă vorbă și ar lăsa lâna în text, se întreabă.
+      [
+        "Căptușit cu lână de merinos. 119 lei.",
+        [
+          { ce: "Căptușit cu lână de merinos", in_loc: "Căptușit cu lână", intreb: "Are lână?" },
+          { ce: "lână de merinos", in_loc: null, intreb: "E merinos?" },
+        ],
+        "Căptușit cu lână de merinos. 119 lei.",
+        ["Are lână?", "E merinos?"],
+      ],
+    ]) {
+      const { R } = await rewrite({
+        final: final({ titlu: "Pe umăr", text }),
+        citire: { variante: [{ i: 1, plus }] },
+      });
+      assert.deepEqual([R.main.body, R.main.plus.map((x) => x.q)], [left, asks]);
+    }
+  });
   it("la o pagină, un schimb nu lipește primul ecran de rest", async () => {
     const doc = make({ kind: "pagina-produs", raw: `${TEXT}\nHusa se scoate.` }),
       { R } = await rewrite(
@@ -1272,6 +1435,65 @@ describe("pagina închisă cât se lucrează la varianta nouă", () => {
     assert.ok(again.asked.includes("varianta"));
     assert.match(main(other), /^Altceva/);
     assert.ok(other.analysis.rewrite.alts.some((x) => `${x.head}\n${x.body}` === seen));
+  });
+  it("promisiunile venite după ce omul a răspuns ies din varianta lui, cu răspunsurile la locul lor", async () => {
+    const lost = { code: "upstream_error", message: "x" },
+      late = {
+        afirmatii: [
+          { ce: "ține 10 ani", p: 1, fel: "rezultat", dovada_ceruta: "un test", risc: "mare" },
+        ],
+      },
+      raw = `${TEXT} El ține 10 ani.`,
+      body = "20 de litri. Ține 10 ani. 119 lei, livrarea 19 lei.",
+      put = [{ k: "fapt", v: "2", rand: "Are 2 buzunare." }],
+      start = async (more) => {
+        const doc = make({ raw });
+        await live(doc, runAd, { promisiuni: lost, final: final({ text: body }) });
+        Object.assign(doc.analysis.rewrite, more);
+        assert.equal(doc.analysis.rewrite.main.body, body);
+        return doc;
+      };
+    const mine = await start({ put }),
+      got = await live(mine, resumeAd, { promisiuni: late });
+    assert.ok(!got.asked.includes("varianta"), got.asked.join());
+    assert.equal(mine.analysis.rewrite.main.body, "20 de litri. 119 lei, livrarea 19 lei.");
+    assert.deepEqual(mine.analysis.rewrite.put, put);
+    assert.ok(mine.analysis.rewrite.fisa.prinde);
+    assert.ok(!mine.analysis.rewrite.alts.some((x) => /10 ani/.test(x.body)));
+    // „Nu știu” nu e un răspuns de păstrat: se scrie alta, fără promisiune, iar întrebarea tot nu se mai pune.
+    const other = await start({ skip: ["fapt"] }),
+      again = await live(other, resumeAd, { promisiuni: late });
+    assert.ok(again.asked.includes("varianta"));
+    assert.doesNotMatch(JSON.stringify(other.analysis.rewrite), /10 ani\\./);
+    assert.deepEqual(other.analysis.rewrite.skip, ["fapt"]);
+  });
+  it("la Google, setul cu puține rânduri le cere pe cele care lipsesc, și după un răspuns", async () => {
+    const row = (t) => ({ t, ideea: "x" }),
+      doc = make({ kind: "reclama-google", head: "", raw: "Rucsac", search: "rucsac laptop" }),
+      titles = ["Rucsac de 20 de litri", "Rucsac din poliester"],
+      set = { titluri: titles.map(row), descrieri: [row("Rucsac cu loc pentru laptop.")] },
+      more = {
+        titluri: ["Loc separat de laptop", "Rucsac pentru birou", "Mergi la birou cu el"]
+          .concat(["Laptopul în rucsac", "Rucsac de oraș", "Pentru drumul la birou"])
+          .map(row),
+        descrieri: ["Un rucsac de oraș, pentru drumul la birou.", "20 de litri, pentru oraș."].map(
+          row,
+        ),
+      };
+    for (const answered of [
+      { put: [{ k: "fapt", v: "2", rand: "Are 2 buzunare." }] },
+      { skip: ["fapt"] },
+    ]) {
+      await live(doc, runAd, { varianta: set, alta: {} });
+      Object.assign(doc.analysis.rewrite, { put: [], skip: [], ...answered });
+      assert.ok(failedR(doc).includes("rewrite"));
+      const { asked } = await live(doc, resumeAd, { varianta: set, alta: more });
+      assert.ok(!answered.put || !asked.includes("varianta"));
+      assert.ok(doc.analysis.rewrite.main.set.t.length > 5, JSON.stringify(doc.analysis.state));
+      assert.ok(titles.every((t) => doc.analysis.rewrite.main.set.t.some((x) => x.t === t)));
+      assert.ok(asked.includes("citire"), "rândurile noi se citesc și ele");
+      assert.deepEqual(doc.analysis.rewrite.put || [], answered.put || []);
+    }
   });
   it("„Analizează din nou tot” scrie altă variantă, dar răspunsurile date trec la ea", async () => {
     const doc = make();

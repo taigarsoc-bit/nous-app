@@ -75,7 +75,7 @@ describe("răspunsul la întrebarea de pe fișă", () => {
     assert.match(home.fApply(adNew(), "fapt", "nu știu, cam 20").no, /doar răspunsul/);
     const doc = adNew();
     assert.ok(home.fApply(doc, "fapt", "numai 20 de litri").ok);
-    assert.match(text(doc), /Încap numai 20 litri\./);
+    assert.match(text(doc), /Încap numai 20 de litri\./);
   });
   it("rândul scris de model intră doar dacă n-aduce o laudă; ce a confirmat omul răspunzând, da", () => {
     const ask = (q, rand) => {
@@ -176,6 +176,215 @@ describe("răspunsul la întrebarea de pe fișă", () => {
     assert.match(home.fApply(only, "plus", "nu").no, /nu mai rămâne nimic/);
     assert.equal(text(only), "Pe umăr");
   });
+  it("un singur cuvânt inventat pleacă și cu altă terminație; al autorului rămâne", () => {
+    const wet = { t: "impermeabil", q: "E impermeabil?" },
+      one = claim({
+        body: "Rucsac impermeabil de oraș. Buzunare impermeabile. 119 lei.",
+        plus: [wet],
+      });
+    assert.equal(home.fApply(one, "plus", "nu").spune, "Am scos-o.");
+    assert.equal(text(one), "Pe umăr\n119 lei.");
+    // Nici ideea care îi ia locul nu o mai spune.
+    const two = claim(
+      { head: "Rucsac impermeabil", body: "Stofa e impermeabilă. 119 lei.", plus: [wet] },
+      [{ head: "Pleci?", body: "Husă impermeabilă. 119 lei." }],
+    );
+    assert.equal(home.fApply(two, "plus", "nu").spune, "Am scos-o.");
+    assert.doesNotMatch(JSON.stringify(home.hCard(two).noua), /impermeabil/);
+    const alt = claim({ body: "119 lei.", plus: [] }, [
+      {
+        head: "La drum",
+        body: "Rucsac matlasat, pentru birou. Bretelele matlasate nu apasă. 119 lei.",
+        plus: [{ t: "matlasat", q: "E matlasat?" }],
+      },
+    ]);
+    assert.deepEqual(
+      home.hCard(alt).noua.alte.map((x) => x.copie),
+      ["La drum\n119 lei."],
+    );
+    // „Rucsac” e scris de autor: „nu” scoate doar vorba întrebată, nu tot ce spune el despre rucsac.
+    const his = claim({
+      body: "Un rucsac mare. Rucsacul de oraș, 119 lei.",
+      plus: [{ t: "Un rucsac mare.", q: "E mare?" }],
+    });
+    his.raw = "Rucsacul mare de oraș, 119 lei.";
+    his.analysis.rewrite.main.plus[0].t = "un rucsac";
+    assert.ok(home.fApply(his, "plus", "nu").ok);
+    assert.equal(text(his), "Pe umăr\nRucsacul de oraș, 119 lei.");
+  });
+  it("după „Nu, scoate”, fișa nu mai explică și nu mai întreabă nimic despre ce a plecat", () => {
+    for (const t of ["buzunarul ascuns", "Cheile stau în buzunarul ascuns."]) {
+      const doc = claim({
+          body: "Rucsac de oraș cu loc pentru laptop. Cheile stau în buzunarul ascuns. 119 lei.",
+          plus: [{ t, q: "Are buzunar ascuns?" }],
+        }),
+        R = doc.analysis.rewrite;
+      doc.analysis.look.cap = [
+        { see: "Rucsac de oraș", what: "știe ce e", why: "scrie", ok: true },
+        { see: "119 lei", what: "știe cât dă", why: "scrie" },
+      ];
+      R.fisa = {
+        prinde: "Se vede cu laptopul la locul lui.",
+        pasi: [{ nou: "Știe că are cheile în buzunarul ascuns" }, { nou: "Vede prețul" }],
+        ramane: "un buzunar ascuns pentru chei",
+        bun: [],
+        intreb: {
+          q: "Câte chei încap în buzunarul ascuns?",
+          rand: "În buzunarul ascuns încap ___ chei.",
+          dupa: "",
+        },
+        proba: "Pune cheile în buzunarul ascuns.",
+      };
+      R.image = { keep: [], change: ["Arată de aproape buzunarul ascuns."], text: null };
+      const old = structuredClone(R.fisa);
+      assert.ok(home.fApply(doc, "plus", "nu").ok);
+      const c = home.hCard(doc);
+      assert.equal(c.intreb, null);
+      assert.doesNotMatch(JSON.stringify(c), /ascuns/);
+      assert.match(JSON.stringify(c), /la locul lui[^]*Vede prețul/);
+      // O fișă venită după răspuns nu aduce înapoi întrebarea.
+      R.fisa = old;
+      assert.equal(home.fAsk(doc), null);
+    }
+  });
+  it("prețul și livrarea nu pleacă odată cu propoziția în care stătea ce nu e adevărat", () => {
+    const no = (body, t, main = {}, more = {}) => {
+      const doc = Object.assign(claim({ body, plus: [{ t, q: "Așa e?" }], ...main }), more);
+      doc.price = { now: "119", ship: "19" };
+      assert.equal(home.fApply(doc, "plus", "nu").spune, "Am scos-o.");
+      return text(doc);
+    };
+    const act = { act: "Comandă de pe site." };
+    for (const [body, t, left] of [
+      [
+        "Rucsac cu fermoar ascuns, 119 lei, livrarea 19 lei",
+        "cu fermoar ascuns",
+        "Rucsac, 119 lei, livrarea 19 lei",
+      ],
+      ["Rucsac cu fermoar ascuns la 119 lei.", "fermoar ascuns", "Rucsac la 119 lei."],
+      ["Rucsac impermeabil, 119 lei.", "impermeabil", "Rucsac, 119 lei."],
+      ["Are fermoar ascuns, de 20 cm, 119 lei.", "fermoar ascuns", "119 lei."],
+      [
+        "Căptușit cu lână, 119 lei, livrarea 19 lei.",
+        "Căptușit cu lână",
+        "119 lei, livrarea 19 lei.",
+      ],
+      // Ce nu se poate tăia curat pleacă tot, iar prețul se pune pe rândul lui.
+      ["Cu fermoarul ascuns și 119 lei, pleci liniștit.", "fermoarul ascuns", "119 lei."],
+    ])
+      assert.equal(no(body, t, act), `Pe umăr\n${left}\nComandă de pe site.`, body);
+    // Un preț la care a spus „nu” nu se întoarce.
+    assert.doesNotMatch(no("Rucsac de oraș. Livrarea 19 lei.", "Livrarea 19 lei."), /19 lei/);
+    // La fel la „Altă idee”.
+    const doc = claim({ body: "119 lei.", plus: [] }, [
+      {
+        head: "La drum",
+        body: "Stă bine în spate. Căptușit cu lână, 119 lei, livrarea 19 lei.",
+        plus: [{ t: "Căptușit cu lână" }],
+      },
+    ]);
+    assert.deepEqual(
+      home.hCard(doc).noua.alte.map((x) => x.copie),
+      ["La drum\nStă bine în spate. 119 lei, livrarea 19 lei."],
+    );
+  });
+  /* o fișă cu o singură întrebare, cea scrisă de model */
+  const asked = (q, rand) => {
+    const doc = claim({ body: "Rucsac de oraș. 119 lei.", plus: [] });
+    doc.analysis.rewrite.fisa = { intreb: { q, rand, dupa: "" }, proba: "" };
+    return doc;
+  };
+  it("„nu știu”, oricum ar fi scris, nu ajunge în text; unde e o măsură merge doar un număr", () => {
+    const weight = () => asked("Cât cântărește?", "Cântărește ___ grame."),
+      cloth = () => asked("Din ce e făcută husa?", "Husa e din ___.");
+    for (const said of [
+      ...["nustiu", "nuștiu", "pai nu stiu", "nici eu nu știu", "chiar nu știu", "sincer nu știu"],
+      ...["încă nu știu", "hmm, nu știu", "n am idee", "depinde", "idk", "n/a", "nu știm"],
+      ...["nu-mi amintesc", "nu prea știu", "trebuie să măsor"],
+    ])
+      for (const doc of [weight(), cloth()]) {
+        const before = text(doc);
+        assert.ok(home.fApply(doc, "fapt", said).ok, said);
+        assert.equal(text(doc), before, said);
+        assert.equal(home.fAsk(doc), null, said);
+      }
+    for (const said of ["mult", "piele", "jumătate de kilogram"])
+      assert.match(home.fApply(weight(), "fapt", said).no, /doar un număr/, said);
+    assert.match(home.fApply(weight(), "fapt", "sincer nu știu, 20?").no, /doar răspunsul/);
+    for (const [doc, said, row] of [
+      [weight(), "cam 20", "Cântărește cam 20 de grame."],
+      [weight(), "douăzeci", "Cântărește douăzeci de grame."],
+      [weight(), "5", "Cântărește 5 grame."],
+      [cloth(), "piele care nu are miros", "Husa e din piele care nu are miros."],
+      [cloth(), "lână, nu poliester", "Husa e din lână, nu poliester."],
+    ]) {
+      assert.ok(home.fApply(doc, "fapt", said).ok, said);
+      assert.ok(text(doc).includes(row), `${said}: ${text(doc)}`);
+    }
+  });
+  it("din rândul scris de model intră doar ce confirmă omul răspunzând", () => {
+    for (const [q, rand, row] of [
+      ["Cât cântărește?", "Verificată de medici: ___ grame.", "20 de grame."],
+      ["Câți litri are?", "___ litri, din piele adevărată.", "20 de litri."],
+      ["Câte ore arde?", "Arde ___ ore, de două ori mai mult decât altele.", "Arde 20 de ore."],
+      ["Câte ore arde?", "Arde ___ ore, fără fum și fără miros.", "Arde 20 de ore."],
+      ["Câte buzunare are?", "Unic în România: ___ buzunare.", "20 de buzunare."],
+      // Ce spune întrebarea, ce a scris el și numele măsurii rămân.
+      [
+        "Cât de înalt e cel mai înalt brad?",
+        "Cel mai înalt brad are ___ metri.",
+        "Cel mai înalt brad are 20 de metri.",
+      ],
+      ["Cât cântărește?", "Greutate: ___ grame.", "Greutate: 20 de grame."],
+      ["Câți litri încap?", "Rucsac de oraș, ___ litri.", "Rucsac de oraș, 20 de litri."],
+      ["Câte buzunare are?", "Vine cu ___ buzunare.", "Vine cu 20 de buzunare."],
+    ]) {
+      const doc = asked(q, rand);
+      assert.equal(home.fAsk(doc)?.k, "fapt", rand);
+      assert.ok(home.fApply(doc, "fapt", "20").ok, rand);
+      assert.equal(text(doc), `Pe umăr\n${row}\nRucsac de oraș. 119 lei.`);
+    }
+  });
+  it("livrarea și prețurile răspunse se văd mereu; se tac doar când chiar scriu deja în variantă", () => {
+    const put = (body, k, v, rand, act = "") => {
+      const doc = claim({ body, act, plus: [] });
+      doc.analysis.rewrite.put = [{ k, v, rand }];
+      return text(doc).split("\n").includes(rand);
+    };
+    const free = ["ship", "0", "Livrarea e gratuită."],
+      paid = ["ship", "19", "Livrarea costă 19 lei."],
+      old = ["old", "199", "Acum 119 lei, înainte 199 de lei: −40%."],
+      now = ["now", "19", "19 lei."];
+    for (const [body, p] of [
+      ["Cană de lut. 45 lei, TVA inclus. Livrăm în toată țara.", free],
+      ["Cană de lut, 45 lei. O livrăm ambalată, cu felicitare gratuită.", free],
+      ["Livrare gratuită peste 200 de lei. Cana, 45 lei.", free],
+      ["Cana e 19 lei, o livrăm oriunde în țară.", paid],
+      ["Rucsac 119 lei. Husa costă 199 lei.", old],
+      ["Rucsac de oraș. Livrarea costă 19 lei.", now],
+    ])
+      assert.ok(put(body, ...p), body);
+    for (const [body, p] of [
+      ["Cană de lut, 45 lei, livrare gratuită.", free],
+      ["Cană de lut, 45 lei, cu transport inclus.", free],
+      ["Cana e 45 lei, livrarea 19 lei.", paid],
+      ["Cana e 45 lei. O livrăm cu 19 lei.", paid],
+      ["45 lei cana, 19 lei livrarea.", paid],
+      ["Rucsac 119 lei, față de 199 de lei.", old],
+      ["Cana, 19 lei, livrare inclusă.", now],
+    ])
+      assert.ok(!put(body, ...p), body);
+    // Costul livrării din variantă nu ține loc de preț.
+    const doc = claim({
+      body: "Rucsac de oraș. Livrarea costă 19 lei.",
+      act: "Comandă.",
+      plus: [],
+    });
+    Object.assign(doc, { raw: "Rucsac de oraș.", price: { ship: "19" } });
+    assert.equal(home.fAsk(doc).k, "now");
+    assert.ok(say(doc, "119").ok);
+    assert.equal(text(doc), "Pe umăr\n119 lei.\nRucsac de oraș. Livrarea costă 19 lei.\nComandă.");
+  });
   it("fără primul rând, îi ia locul o idee curată; cea stricată nu se mai oferă", () => {
     const wool = { t: "Căptușit cu lână", q: "Are căptușeală de lână?" },
       doc = claim({ head: "Căptușit cu lână", body: "119 lei.", plus: [wool] }, [
@@ -247,6 +456,22 @@ describe("răspunsul la întrebarea de pe fișă", () => {
     // Scurtat mult, dar numai cu vorbele lui: tot al lui e.
     assert.match(see("Rucsac de 20 de litri. Livrarea 19 lei.", ["x"]), /schimbat doar ce scrie/);
     assert.match(see("Urci cu mâinile libere. 119 lei.", ["x"]), /e scrisă din nou/);
+    // Propozițiile lui sunt toate acolo, dar cele mai multe rânduri sunt scrise de altcineva.
+    const doc = claim({
+      idea: "a",
+      head: "Urci scările cu mâinile libere",
+      body: "Te-ai dus după pâine și te întorci ca un jongler: chei în dinți, telefon sub bărbie, plasa pe deget. Pune totul în spate și deschide ușa ca un om liniștit. Rucsac de oraș, 20 de litri. 119 lei.",
+      plus: [],
+    });
+    Object.assign(doc, { head: "", raw: "Rucsac de oraș, 20 de litri. 119 lei." });
+    Object.assign(doc.analysis.rewrite, { omul: { win: "autor", n: 3 }, changed: ["x"] });
+    assert.deepEqual(
+      [home.hCard(doc).noua.own, home.hCard(doc).noua.titlu],
+      [false, "Reclama ta, mai puternică"],
+    );
+    assert.match(home.secRewriteR(doc), /e scrisă din nou/);
+    Object.assign(doc.analysis.rewrite.main, { head: "Rucsacul tău de oraș", body: doc.raw });
+    assert.equal(home.hCard(doc).noua.own, true);
   });
   it("„sunt deja rezolvate” se spune doar când chiar sunt: nu la livrarea unei pagini, nici la ce scrie pe poză", () => {
     const see = (more, main, rewrite = {}) => {
@@ -279,6 +504,40 @@ describe("răspunsul la întrebarea de pe fișă", () => {
     // Cu alt text pe poză, chiar e rezolvat.
     const fixed = see(tea, warm, { image: { keep: [], change: [], text: "Ceai de casă" } });
     assert.match(fixed, /deja rezolvat[^]*nu mai e aici/);
+    // Un singur text propus nu acoperă două poze.
+    const both = [
+      { i: 1, t: "Vindecă răceala în 2 zile" },
+      { i: 2, t: "Slăbești 5 kg în 7 zile" },
+    ];
+    const two = see({ ...tea, pics: 2, look: { pics: 2, texts: both } }, warm, {
+      image: { keep: [], change: [], text: "Ceai de casă" },
+    });
+    assert.match(two, /De schimbat în varianta ta/);
+    assert.doesNotMatch(two, /deja rezolvat|nu mai e aici/);
+  });
+  it("o promisiune rămasă pe poză nu se dă drept scoasă", () => {
+    const boast = "Cea mai ieftină miere din țară",
+      know = (image, texts = [{ i: 1, t: boast }]) => {
+        const doc = Object.assign(claim({ body: "Miere de salcâm. 119 lei.", plus: [] }), {
+          kind: "pagina-produs",
+          raw: "Miere de salcâm. 119 lei.",
+          pics: texts.length,
+        });
+        doc.analysis.look = { pics: texts.length, texts };
+        doc.analysis.claims.items = [{ ce: boast, fel: "comparație", risc: "mare" }];
+        doc.analysis.rewrite.image = { keep: [], change: [], text: image };
+        return home.hCard(doc).stiut.join("\n");
+      };
+    assert.match(know(null), /„Cea mai ieftină miere din țară” a rămas pe poză/);
+    assert.doesNotMatch(know(null), /pe dinafară/);
+    assert.match(know("Miere de salcâm"), /Am lăsat pe dinafară „Cea mai ieftină/);
+    assert.match(
+      know("Miere", [
+        { i: 1, t: boast },
+        { i: 2, t: "Borcan" },
+      ]),
+      /a rămas pe poză/,
+    );
   });
   it("„Altă idee” vine fără ce a găsit a doua citire în plus; dacă nu mai e întreagă, nu vine", () => {
     const plus = [{ t: "Căptușit cu lână de merinos", w: "nu scrie" }],
