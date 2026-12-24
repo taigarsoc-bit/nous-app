@@ -16,9 +16,11 @@ cea veche nu se șterge nimic, iar Claude știe și ce s-a spus acolo.
 
 Dacă omul scrie că e în pericol, primește întâi numerele la care răspunde cineva (`src/lib/nous/pericol.ts`, același fișier ca
 în aplicație), înaintea oricărui filtru și fără să întrebe modelul. La fel la „Pas cu pas”: dacă era un text de verificat, apasă
-încă o dată „Pornește analiza”. Un text de peste 600 de semne se citește mai departe, sub numere. Vorbele știute prind cam
-jumătate dintre felurile în care se spune asta. Restul îi mai poate recunoaște modelul, când se uită ce e mesajul: atunci
-filtrul nu mai pornește și apar aceleași numere. În aplicație, 112 și linia de ajutor stau tot timpul sub căsuță.
+încă o dată „Pornește analiza”. Un text de peste 600 de semne se citește mai departe, sub numere, dacă nu vorbește limpede
+despre omul care scrie. Un text pentru ai lui, cerut îndată după „vreau să mor”, nu se scrie: apar iar numerele. Vorbele știute
+prind cam două treimi dintre felurile în care se spune asta. Restul îi mai poate recunoaște modelul, când se uită ce e mesajul: atunci
+filtrul nu mai pornește și apar aceleași numere. 112 și linia de ajutor stau tot timpul sub căsuță, și pe claude.ai, și în
+aplicație.
 
 1. **Ce e.** Întâi semnele sigure, fără Claude: un fișier video, linkul unui clip, „Capitolul 1” și „Capitolul 2”, „ține minte”,
    o politețe. Dacă nu ajung, o singură întrebare scurtă către Claude, care are voie să spună că nu știe. Tot el spune dacă un

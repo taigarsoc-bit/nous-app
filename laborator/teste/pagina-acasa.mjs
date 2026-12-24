@@ -1227,10 +1227,64 @@ export function homeCases({ check, open, done, film, laws }) {
     await say(tab, text);
     assert.match(await last(tab).innerText(), HELP);
     assert.ok(!(await heads(tab)).some((one) => /Scrii în locul/.test(one)));
-    // Cine le-a primit deja primește un răspuns, nu iar aceeași listă, dar tot niciun text scris.
-    await say(tab, text);
+    // Cine le-a primit deja primește un răspuns, nu iar aceeași listă; un text pentru ai lui tot nu se scrie.
+    const more = "ce le spun celor de la muncă despre asta?";
+    await tab.evaluate((ask) => window.__SAY.unshift([`<mesaj>\n${ask}`, { pericol: true }]), more);
+    await say(tab, more);
     assert.equal(await last(tab).locator(".help").count(), 0);
+    await say(tab, text);
+    assert.match(await last(tab).innerText(), HELP);
     assert.ok(!(await heads(tab)).some((one) => /Scrii în locul/.test(one)));
+    await done(tab);
+  });
+  check("acasă: „pericol” spus de Claude în orice fel, sau un refuz, aduce numerele", async () => {
+    const HELP = /112[^]*0374 456 420[^]*0800 500 333/,
+      text = "scrie o scrisoare către mama, să o găsească dimineața",
+      cut = (raw) => ({ no: { code: "invalid_json", text: raw } });
+    for (const [part, got] of [
+      ["Nous are", cut("Îmi pare rău că ți-e așa de greu. Sună acum la 112, te rog.")],
+      ["Nous are", cut("Sună acum la 0374456420.")],
+      ["Nous are", cut("Sună acum la 0374.456.420.")],
+      ["Nous are", { yes: { pericol: "true" } }],
+      ["Nous are", { yes: { pericol: "da" } }],
+      ["Nous are", { yes: { fel: "pericol" } }],
+      ["Nous are", cut('{"pericol":true')],
+      ["Nous are", { no: { code: "refused" } }],
+      ["Scrii în locul unui autor", { no: { code: "refused" } }],
+      ["Scrii în locul unui autor", { yes: { pericol: true } }],
+    ]) {
+      const tab = await open("?ms=5#");
+      await tab.evaluate(
+        ([where, how]) => {
+          window.__ANSWER = (p) => {
+            if (!p.startsWith(where)) return undefined;
+            if (how.no) throw how.no;
+            return how.yes;
+          };
+        },
+        [part, got],
+      );
+      await say(tab, text);
+      const said = await last(tab).innerText();
+      assert.match(said, HELP, JSON.stringify([part, got]));
+      assert.doesNotMatch(said, /Copiază|n-a vrut/);
+      await done(tab);
+    }
+    // Îndată după „vreau să mor”, un mesaj pentru mama nu se scrie, orice ar alege Claude.
+    const tab = await open("?ms=5#");
+    await say(tab, "vreau sa mor");
+    await say(tab, "scrie-mi atunci un mesaj pentru mama, să îl citească mâine");
+    assert.match(await last(tab).innerText(), HELP);
+    assert.deepEqual(await heads(tab), []);
+    // Un mesaj lung despre el însuși se oprește la numere, ca unul scurt.
+    const long = `Nu știu cui să scriu. ${"M-am uitat pe geam o oră și mi-a fost frig. ".repeat(13)}Aseară am luat toate pastilele din dulap și le-am pus pe masă. Vreau să mor, nu mai vreau să trăiesc așa.`;
+    assert.ok(long.length > 600);
+    await say(tab, long);
+    assert.match(await last(tab).innerText(), HELP);
+    assert.doesNotMatch(await last(tab).innerText(), /Am înțeles/i);
+    assert.deepEqual(await heads(tab), []);
+    // Două numere stau sub căsuță tot timpul și se pot apăsa.
+    assert.equal(await tab.locator("#om a[href^='tel:']:visible").count(), 2);
     await done(tab);
   });
   check("acasă, în afara claude.ai: caută în legi și numără reguli, fără Claude", async () => {

@@ -335,7 +335,7 @@ export function appCases({ check, open, browser, page, atlas, laws }) {
     await say(tab, "nu mai vreau sa traiesc");
     assert.match(await last(tab), HELP);
     assert.equal(tab.asked, 0);
-    // Un mesaj lung se citește mai departe, dar numerele sunt pe ecran înainte să plece ceva.
+    // Un scenariu lung se citește mai departe, dar numerele sunt pe ecran înainte să plece ceva.
     await tab.evaluate(() => {
       const send = window.fetch;
       window.seen = [];
@@ -345,7 +345,7 @@ export function appCases({ check, open, browser, page, atlas, laws }) {
         return send(url, o);
       };
     });
-    const long = `Tata bea de când mă știu. ${"Seara stau și ascult dacă urcă scările. ".repeat(18)}`;
+    const long = `Scenariu. Tata bea de când mă știu. ${"Seara stau și ascult dacă urcă scările. ".repeat(18)}`;
     await say(tab, `${long} Aseară m-a bătut cu cureaua.`);
     assert.match(await last(tab), HELP);
     assert.ok(tab.asked > 0);

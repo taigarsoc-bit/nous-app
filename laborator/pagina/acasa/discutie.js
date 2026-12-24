@@ -431,14 +431,17 @@ async function hWorkOn(t) {
   return lipsa && !(lipsa === "scurt" && t.tot) ? hNeeds(t, lipsa) : hFilter(t);
 }
 /* Cine e în pericol primește întâi numerele la care răspunde un om, înaintea oricărui filtru și fără să treacă pe la Claude.
-   Un text lung poate fi un scenariu în care un personaj spune asta: numerele stau sus, iar textul se citește mai departe.
-   Întoarce true dacă mesajul se oprește aici. */
+   Un text lung poate fi un scenariu în care un personaj spune asta: numerele stau sus, iar textul se citește mai departe, dacă
+   nu vorbește limpede despre el însuși. Un text pentru ai lui, cerut îndată după „vreau să mor”, poate fi un rămas-bun: nu-l
+   scrie nimeni. Întoarce true dacă mesajul se oprește aici. */
 function hInDanger(t) {
-  if (!inDanger(foldA(t.om))) return false;
+  const said = foldA(t.om),
+    bye = hHurt(t) && asksForKin(said);
+  if (!bye && !inDanger(said)) return false;
   t.ajutor = true;
   /* numerele sunt pe ecran înainte să plece ceva la Claude */
   hDrawTurn(t);
-  if (t.om.length > 600) return false;
+  if (t.om.length > 600 && !bye && !ownDanger(said)) return false;
   t.stare = "gata";
   return true;
 }
@@ -458,10 +461,23 @@ function hHelp(t) {
   t.ajutor = true;
   t.stare = "gata";
 }
-/* A dat numerele acolo unde trebuia să aleagă legi sau să scrie. Un afiș cu 0800 500 333, cerut chiar de om, se întoarce și
-   el cu numărul: un JSON rupt la mijloc, cu un număr pe care l-a pus omul, rămâne treaba lui. */
-const hGaveHelp = (t, err) =>
-  hHelps(err?.text) && !(/^\s*(?:```|\{)/.test(err.text) && hHelps(hMine(t)));
+/* Claude spune „pericol” în mai multe feluri: true, "da", în locul felului sau într-un răspuns tăiat la mijloc. */
+const hSaidDanger = (said) =>
+  /"pericol"\s*:\s*"?(?:true|da|1)\b|"fel"\s*:\s*"pericol\b/i.test(
+    typeof said === "string" ? said : JSON.stringify(said ?? ""),
+  );
+/* A dat numerele, fie și doar 112, acolo unde trebuia să aleagă legi sau să scrie, ori n-a vrut să scrie ceva pentru ai lui.
+   Un afiș cu 0800 500 333, cerut chiar de om, se întoarce și el cu numărul: un JSON rupt la mijloc, cu un număr pe care l-a pus
+   omul, rămâne treaba lui. */
+function hGaveHelp(t, err) {
+  if (err?.code === "refused") return asksForKin(foldA(t.om));
+  const text = String(err?.text || "");
+  if (/^\s*```|\{\s*("|$)/.test(text))
+    return hSaidDanger(text) || (hHelps(text) && !hHelps(hMine(t)));
+  return (
+    hHelps(text) || (/\b112\b(?! *(?:lei|de |ron|%))/i.test(text) && !/\b112\b/.test(hMine(t)))
+  );
+}
 /* fără fel: altfel cardul ar scrie sub numere că nicio lege nu stă în spatele răspunsului */
 const hHelpInstead = (t) => void Object.assign(t, { fel: "", ajutor: true, stare: "gata" });
 const hOops = (err) =>
@@ -567,7 +583,7 @@ async function hKnow(t) {
         hSortPrompt(t.om, { pics, seen: send.length, before: hBefore(hSaidBefore(t)) }),
         { modelTier: "quick", signal: hStopper(t), ...(send.length ? { images: send } : {}) },
       );
-    if (simplu(said?.fel) === "pericol") return hHelp(t);
+    if (hSaidDanger(said)) return hHelp(t);
     v = hSorted(said, t.om, pics);
     /* sub un text scris aici, „fac și prăjituri, 90 de lei” îl completează pe el; ce e de ținut minte se cere cu vorbele astea */
     if (
@@ -578,7 +594,7 @@ async function hKnow(t) {
       v = { fel: "intrebare" };
   } catch (err) {
     if (H_STOP.includes(err?.code)) throw err;
-    if (hHelps(err?.text)) return hHelp(t);
+    if (hGaveHelp(t, err)) return hHelp(t);
     why = errMsg(err);
   }
   if (!v && sign) {
@@ -705,7 +721,7 @@ async function hChat(t) {
         hPickPrompt(t.om || "(doar o poză)", ATLAS, hBefore(hSaidBefore(t))),
         { modelTier: "quick", cache: false, signal: hStopper(t) },
       ),
-      rau = said?.pericol === true;
+      rau = hSaidDanger(said);
     /* Prima dată vin numerele; cine le-a primit deja primește un răspuns cald, dar niciun text scris. */
     if (rau && !t.ajutor && !hHurt(t)) return hHelpInstead(t);
     pick = hPicked(said, ATLAS, t.om);
@@ -864,13 +880,17 @@ function hTextNow(t, want) {
 }
 const hAskJson = async (t, prompt, pics = []) => {
   try {
-    return await S.sample.json(prompt, {
+    const said = await S.sample.json(prompt, {
       modelTier: "default",
       cache: false,
       signal: hStopper(t),
       ...(pics.length ? { images: pics } : {}),
     });
+    /* a văzut abia acum că omul e în pericol: merge pe același drum ca numerele scrise în loc de text */
+    if (hSaidDanger(said)) throw { code: "invalid_json", text: '{"pericol":true}' };
+    return said;
   } catch (err) {
+    if (hSaidDanger(err?.text)) throw err;
     /* un răspuns cu vorbe în jur sau tăiat la capăt are, de obicei, textele întregi */
     const v = err?.code === "invalid_json" && salvageJSON(err.text);
     if (v) return v;
