@@ -259,6 +259,16 @@ function fHas(rows, p) {
     return sums.length > 0 && sums.every((v) => moneyIn(L.join("\n")).includes(v));
   return p.k === "end" && !!p.v && flatR(L.join("\n")).includes(flatR(p.v));
 }
+/* Prețul și livrarea date de om, plecate odată cu o propoziție scoasă: se pun la loc, pe rândul lor. */
+function fLost(doc, was, now) {
+  const P = isObj(doc.price) ? doc.price : {},
+    [had, has] = [was, now].map((x) => moneyIn(adWholePiece(x))),
+    put = hObjs(hA(doc).rewrite?.put).map((p) => p.k);
+  return ["now", "ship"]
+    .map((k) => ({ k, n: moneyNum(P[k]) }))
+    .filter(({ k, n }) => n > 0 && had.includes(n) && !has.includes(n) && !put.includes(k))
+    .map(({ k, n }) => ({ k, v: String(n), rand: fAnswer(doc, k, n).rand }));
+}
 /* Ce a răspuns omul intră singur în text: prețul în locul celui vechi sau înaintea pasului, faptul măsurat după rândul lui.
    Niciodată înaintea primului rând sau după cerere. */
 function fPut(rows, puts) {
@@ -507,15 +517,15 @@ function fNew(doc) {
   const own = adOwnKept(doc),
     image = (R_IMG.includes(doc.kind) || doc.pics) && R.image?.text,
     /* ce a răspuns omul intră în fiecare idee: el citește și copiază ce are pe ecran */
-    all = [
-      P[0],
-      ...P.slice(1)
-        .map((x) => fClean(x, doc))
-        .filter(Boolean),
-    ].map((x, i) => {
-      const rows = fPut(fBack(doc, fRows(doc, x, i ? null : image)), R.put);
+    all = P.map((was, i) => {
+      const x = i ? fClean(was, doc) : was;
+      if (!x) return null;
+      const rows = fPut(fBack(doc, fRows(doc, x, i ? null : image)), [
+        ...hObjs(R.put),
+        ...fLost(doc, was, x),
+      ]);
       return { rows, copie: fText(rows) };
-    });
+    }).filter(Boolean);
   return {
     titlu: own ? "A ta e deja tare" : fStrong(name),
     own,
@@ -859,7 +869,8 @@ function fPlus(doc, yes) {
     R.alts = alts.map((y) => (y.no ? y : adSettle(y, z, doc)));
     return { ok: true, spune: "" };
   }
-  const next = adSettle(x, z, doc),
+  const was = { ...x },
+    next = adSettle(x, z, doc),
     /* o idee căreia i-a plecat primul rând nu mai e de folosit */
     settled = alts.map((y) => {
       if (y.no) return y;
@@ -887,6 +898,11 @@ function fPlus(doc, yes) {
   if (isObj(R.image) && adTelling([R.image.text], p.t, doc).size)
     R.image = { ...R.image, text: null };
   R.zis = zis;
+  if (!x.set)
+    R.put = [
+      ...hObjs(R.put),
+      ...fLost(doc, was, R.main).filter((y) => !moneyIn(p.t).includes(moneyNum(y.v))),
+    ];
   adForget(R, doc, adDenied(R));
   /* fișa cita poate chiar vorbele plecate */
   if (isObj(R.fisa))

@@ -1056,6 +1056,51 @@ function adTelling(list, said, doc) {
     });
   return out;
 }
+/* vorba, căutată literă cu literă; rândurile pleacă la citit despărțite de „ / ” */
+const adLetters = (said) =>
+  said
+    .trim()
+    .split(/\s+\/\s+|\s+/)
+    .map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+    .join("\\s+");
+/* O propoziție care spune și prețul nu pleacă toată: „Rucsac cu fermoar ascuns, 119 lei” rămâne „Rucsac, 119 lei”. "" dacă din ea
+   nu rămâne prețul. */
+function adSpare(s, said, doc) {
+  if (!moneyIn(s).length) return "";
+  const end = /[.!?…]*$/.exec(s)[0],
+    parts = s.slice(0, s.length - end.length).split(/[,;]\s+/),
+    out = adTelling(parts, said, doc),
+    /* se taie doar la capăt sau înaintea prețului: din „cu fermoar ascuns și husă” ar rămâne alt lucru */
+    find = new RegExp(
+      `\\s+((?:(?:și|cu|din|de|fără|pentru)\\s+)*${adLetters(said)})(?=$|\\s+(?:la|doar|acum|numai|costă|e)\\s+\\d)`,
+      "iu",
+    ),
+    his = adStems(adWrote(doc)),
+    left = [];
+  let gap = false;
+  parts.forEach((p, i) => {
+    if (out.has(i)) {
+      const m = find.exec(p),
+        rest = m ? p.replace(find, "") : "",
+        before = adStems(m ? p.slice(0, m.index) : ""),
+        /* „Rucsac impermeabil” rămâne „Rucsac”, dar „Are fermoar” nu rămâne „Are” */
+        whole =
+          before.length > 0 &&
+          (/^(?:și|cu|din|de|fără|pentru)\s/iu.test(m[1]) ||
+            comune(before, his).length === before.length);
+      gap = !whole || adTelling([rest], said, doc).size > 0;
+      if (!gap) left.push(rest);
+      /* „de 20 cm” era despre ce a plecat */
+    } else if (!gap || !/^(?:cu|din|de|fără|pentru|care|ce|în|pe|ca)\s/iu.test(p)) {
+      gap = false;
+      left.push(p);
+    }
+  });
+  const t = left.join(", ").replace(/^(?:și|iar|dar|la)\s+/iu, "");
+  return moneyIn(t).length
+    ? (/^\p{Lu}/u.test(s) ? t.replace(/^\p{Ll}/u, (c) => c.toUpperCase()) : t) + end
+    : "";
+}
 /* varianta fără propozițiile care spun vorba asta, oriunde ar fi în ea */
 function adWithout(x, said, doc) {
   const cuts = AD_BITS.map((k) =>
@@ -1067,9 +1112,12 @@ function adWithout(x, said, doc) {
     next = { ...x };
   let n = 0;
   AD_BITS.forEach((k, i) => {
-    const rows = cuts[i].map((row) => row.filter(() => !out.has(n++)));
+    const from = n,
+      rows = cuts[i].map((row) =>
+        row.flatMap((s) => (out.has(n++) ? [adSpare(s, said, doc)].filter(Boolean) : [s])),
+      );
     /* rândul gol din pagină desparte primul ecran de rest, deci rămâne; cel golit acum, nu */
-    if (x[k] && rows.some((row, j) => row.length < cuts[i][j].length))
+    if (x[k] && [...out].some((at) => at >= from && at < n))
       next[k] = rows
         .filter((row) => row.length)
         .map((row) => row.join(" "))
@@ -1134,15 +1182,12 @@ const adStands = (was, now) =>
 function adSwap(ctx, piece, y) {
   /* La Google se văd rândurile setului, deci acolo se întreabă. Ce a scris chiar autorul rămâne cum l-a scris. */
   const src = adSource(ctx.doc),
-    /* rândurile pleacă la citit despărțite de „ / ”, deci așa se și întorc */
-    said = y.ce.trim().split(/\s+\/\s+|\s+/);
+    said = y.ce.trim();
   if (typeof y.in_loc !== "string" || piece.set) return false;
   if (flatR(`${src.head || ""}\n${src.text}`).includes(flatR(y.ce))) return false;
   const to = y.in_loc.trim().replace(/\s+\/\s+/g, "\n"),
     find = new RegExp(
-      `${/^[\p{L}\p{N}]/u.test(said[0]) ? "(?<![\\p{L}\\p{N}])" : ""}${said
-        .map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
-        .join("\\s+")}${/[\p{L}\p{N}]$/u.test(said.at(-1)) ? "(?![\\p{L}\\p{N}])" : ""}`,
+      `${/^[\p{L}\p{N}]/u.test(said) ? "(?<![\\p{L}\\p{N}])" : ""}${adLetters(said)}${/[\p{L}\p{N}]$/u.test(said) ? "(?![\\p{L}\\p{N}])" : ""}`,
       "giu",
     ),
     big = (t) => /^\p{Lu}/u.test(t),

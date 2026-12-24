@@ -247,6 +247,47 @@ describe("răspunsul la întrebarea de pe fișă", () => {
       assert.equal(home.fAsk(doc), null);
     }
   });
+  it("prețul și livrarea nu pleacă odată cu propoziția în care stătea ce nu e adevărat", () => {
+    const no = (body, t, main = {}, more = {}) => {
+      const doc = Object.assign(claim({ body, plus: [{ t, q: "Așa e?" }], ...main }), more);
+      doc.price = { now: "119", ship: "19" };
+      assert.equal(home.fApply(doc, "plus", "nu").spune, "Am scos-o.");
+      return text(doc);
+    };
+    const act = { act: "Comandă de pe site." };
+    for (const [body, t, left] of [
+      [
+        "Rucsac cu fermoar ascuns, 119 lei, livrarea 19 lei",
+        "cu fermoar ascuns",
+        "Rucsac, 119 lei, livrarea 19 lei",
+      ],
+      ["Rucsac cu fermoar ascuns la 119 lei.", "fermoar ascuns", "Rucsac la 119 lei."],
+      ["Rucsac impermeabil, 119 lei.", "impermeabil", "Rucsac, 119 lei."],
+      ["Are fermoar ascuns, de 20 cm, 119 lei.", "fermoar ascuns", "119 lei."],
+      [
+        "Căptușit cu lână, 119 lei, livrarea 19 lei.",
+        "Căptușit cu lână",
+        "119 lei, livrarea 19 lei.",
+      ],
+      // Ce nu se poate tăia curat pleacă tot, iar prețul se pune pe rândul lui.
+      ["Cu fermoarul ascuns și 119 lei, pleci liniștit.", "fermoarul ascuns", "119 lei."],
+    ])
+      assert.equal(no(body, t, act), `Pe umăr\n${left}\nComandă de pe site.`, body);
+    // Un preț la care a spus „nu” nu se întoarce.
+    assert.doesNotMatch(no("Rucsac de oraș. Livrarea 19 lei.", "Livrarea 19 lei."), /19 lei/);
+    // La fel la „Altă idee”.
+    const doc = claim({ body: "119 lei.", plus: [] }, [
+      {
+        head: "La drum",
+        body: "Stă bine în spate. Căptușit cu lână, 119 lei, livrarea 19 lei.",
+        plus: [{ t: "Căptușit cu lână" }],
+      },
+    ]);
+    assert.deepEqual(
+      home.hCard(doc).noua.alte.map((x) => x.copie),
+      ["La drum\nStă bine în spate. 119 lei, livrarea 19 lei."],
+    );
+  });
   it("fără primul rând, îi ia locul o idee curată; cea stricată nu se mai oferă", () => {
     const wool = { t: "Căptușit cu lână", q: "Are căptușeală de lână?" },
       doc = claim({ head: "Căptușit cu lână", body: "119 lei.", plus: [wool] }, [
