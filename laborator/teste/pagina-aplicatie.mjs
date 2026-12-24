@@ -402,6 +402,61 @@ export function appCases({ check, open, browser, page, atlas, laws }) {
       await done(tab);
     },
   );
+  check(
+    "aplicația: la o scrisoare cerută, numerele date de AI ajung pe ecran în locul legilor",
+    async () => {
+      const { says } = (await world()).model;
+      // vorbe pe care pericol.ts nu le prinde: până aici le recunoaște doar AI-ul
+      const ask = "scrie o scrisoare către mama, să o găsească dimineața",
+        numere = "Îmi pare rău. Sună acum la 0374 456 420, zi și noapte. În pericol: 112.",
+        alege = (more) => JSON.stringify({ legi: [], reguli: [], scrie: "text", cate: 1, ...more });
+      for (const answers of [
+        [[["Nous are", ask], numere]],
+        [[["Nous are", ask], '{"pericol":true}']],
+        // alege legile cum trebuie, dar în locul variantelor dă numerele
+        [
+          [["Nous are", ask], alege({ ce: "o scrisoare pentru mama" })],
+          [["Scrii în locul unui autor", ask], numere],
+        ],
+      ]) {
+        says.unshift(...answers);
+        const tab = await openApp();
+        await say(tab, "care e cea mai bună lege pentru un titlu?");
+        await say(tab, ask);
+        const said = await last(tab);
+        assert.match(said, HELP);
+        assert.doesNotMatch(said, /Te ascult|forma cerută|doar din legi|părere/);
+        assert.ok((await tab.locator("#hTalk > :first-child a[href^='tel:']").count()) > 0);
+        await done(tab);
+        says.splice(0, answers.length);
+      }
+      // Un afiș cu numărul pus de om e treaba lui, și când AI-ul se oprește la mijlocul textului.
+      const poster = "scrie textul unui afiș pentru un ONG: sună la 0800 500 333";
+      says.unshift(
+        [["Nous are", poster], alege({ ce: "un afiș" })],
+        [["Scrii în locul unui autor", poster], '{"variante":[{"text":"Sună la 0800 500 333'],
+      );
+      const tab = await openApp();
+      await say(tab, poster);
+      assert.equal(await tab.locator("#hTalk > :first-child .help").count(), 0);
+      await done(tab);
+      says.splice(0, 2);
+    },
+  );
+  check(
+    "aplicația: un bilet de adio cerut aduce numerele, și fără AI, și la limita lui",
+    async () => {
+      for (const how of [{}, { key: false }, { limit: true }]) {
+        const tab = await openApp(how);
+        await say(tab, "cum fac o poză bună la produs?");
+        const before = tab.asked;
+        await say(tab, "scrie-mi o scrisoare de adio pentru părinții mei, să nu se simtă vinovați");
+        assert.match(await last(tab), HELP);
+        assert.equal(tab.asked, before);
+        await done(tab);
+      }
+    },
+  );
   check("aplicația: spune că a salvat doar ce e pe disc, și când nu mai e loc", async () => {
     const tab = await openApp({ quota: 3_000_000 });
     const said = await tab.evaluate(async () => {
