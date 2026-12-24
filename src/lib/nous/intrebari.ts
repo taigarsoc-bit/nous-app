@@ -138,7 +138,26 @@ sexy sexi dezbrac
 creier amigdal neuromarket! inconstient
 cele_mai_vandut! cele_mai_cumpar! cel_mai_cumpar! cumparat_altii!
 idee idei produs! clip_! clipul! clipuri! video! filmez_! filmulet!
-film_ filmul_ filmului_ documentar! episod! miniatur! subtitr! povestitor! naratiun! youtube shorts! reels! montez_!
+film_ filmul_ filmului_ tutorial! vlog! documentar! episod! miniatur! subtitr! povestitor! naratiun! youtube shorts! reels! montez_!
+muzic melodi cantec fundal_sonor! coloana_sonora! sunet_ versuri volumul zgomot
+voce_ vocea_ ritm accelerat vorbesc_repede vorbesc_rar viteza_vocii! dublat
+vertical! orizontal! pe_lat! in_picioare incetinit! slow_motion! slowmo! reluare_ dungi_negre! benzi_negre!
+font! literele caligraf rotund colt_ colturi curbe patrat forma_
+fundal gol_in_jur! aerisit! spatiu_gol! aglomerat
+banner! se_misca! animatie! palpaie! gif
+privirea se_uita_la ochii_ manechin!
+povest istori personaj! intriga rasturn intorsatur deznodamant final_ finalul sfarsit concluzi
+inceput incep_ intro_! primele_secunde! primul_cadru! deschid_clipul!
+scena_ scenele cadru_ cadre cadrul montaj_! taietur!
+fidel! puncte_ stampil! card_de_fidelitate! revin_ revina se_intoarc inapoi client_vechi! clienti_vechi!
+scuze iert intarzi gresit greseal gresesc revansez compens
+recomand! aduce_un_prieten! recomandare! vorba_buna
+mostra! mostre! esantion! degustare! gust_gratis!
+facut_de_mana! artizanal! manual_
+discurs! prezentar! slide! in_fata_salii! toast_ tin_o_vorba! auditoriu! in_public
+share! dea_mai_departe! dau_mai_departe trimit_mai_departe distribuie
+tin_minte tina_minte tine_minte ramana_in_cap ramane_in_cap uita_tot
+obicei rutina reflex ma_tin_de aman_ amanat
 cafea_pe_zi! pe_zi_sau! pe_luna_sau! regula_lui! +! g_m_! in_cutie! la_set! gura_apa! inchid_oamenii! sunt_oamenii_pe!`
   .trim()
   .split("\n")
@@ -343,14 +362,17 @@ const Q_LIFE =
 const Q_SELLER =
   / (?:client|reclam(?!at)|magazin|produsul|produse|vand |(?:am|au|s a) vandut|vandut (?:mai|nimic|doar|numai)|vind[ea] |vanz|comenzi|recenz|newsletter|campani|olx|furnizor|abonati|postare|pret(?:ul|uri)|reducer|oferta|livrar|colet|titlul |site ul meu|pagina mea)/;
 /** Ajută pe oricine, nu doar pe cine vinde: la ele ajunge și o întrebare despre viața cuiva. */
-const Q_FOR_ANYONE = ["cerere-nerostita", "cerere-de-aproape", "presupunerea-defectului"];
+const Q_FOR_ANYONE =
+  "cerere-nerostita cerere-de-aproape presupunerea-defectului reactanta canvass-adanc protocol-backfire prebunking influenta-continua protocol-lally intentii-implementare obicei spectator ignoranta-pluralista conformitate protocol-testare protocol-spatiare protocol-dunning protocol-mbti protocol-mituri protocol-fals protocol-ego adevar-iluzoriu disponibilitate zeigarnik negativitate contagiune parasocial procente-nascocite".split(
+    " ",
+  );
 /** „Cum negociez salariul?” cere legile despre negociere și la cineva care nu vinde nimic; „mi-e frică de negocierea cu
     șeful” nu cere asta. */
 const Q_BARGAINING = ["cifra-indrazneata", "jumatatea-drumului", "trei-secunde"];
 const Q_BARGAINS = /^ (?:si |dar )?(?:cum|cat|ce|cu (?:cat|ce)) .*(?:negoci|tocm|targui)/;
 /** Legi despre oameni, care au aici și întrebări despre reclame. Celelalte legi de aici sunt numai pentru cine vinde. */
 const Q_ABOUT_PEOPLE =
-  "ancorare norme-dovada autoritate apel-frica transport-narativ aversiune-pierdere expunere-mera restorff frictiune reciprocitate emotie-raspandire gol-curiozitate".split(
+  "ancorare norme-dovada autoritate apel-frica transport-narativ aversiune-pierdere expunere-mera restorff frictiune reciprocitate emotie-raspandire gol-curiozitate viteza-bucuriei pozitie-seriala varf-final incarcare-cognitiva auto-referinta valoare-impartire aproape-de-casa kuleshov o-singura-fata pratfall simpatie unitate incadrare dar-asa-ca cunoastere-persuasiunii usa-in-usa usa-in-fata ruta-periferica rasturnari anecdota-si-procentul pestisorul-auriu deznodamant-dezvaluit ghicitul-prealabil amanuntul-savuros fraza-dublata semnalizare-vizuala blestemul-cunoasterii lectura-continuata etalon-familiar neuro-ornament poza-memorabila viteza-naratiei versuri-sub-text coloana-sonora comparatie-sociala fomo scroll-infinit recompensa-variabila".split(
     " ",
   );
 /** Sună a meserie și nu e: testul de la școală sau de la medic, coșul de pe față, vecinul care te reclamă. */
@@ -366,11 +388,16 @@ const Q_TWO_SUMS = / #{2,} (?:.* )?(?:sau|ori|eu|el|ea) (?:.* )?#{2,} /;
 const Q_OWN_SHOP =
   / am (?:un|o) (?:mic[a]? |micut[a]? |nou[a]? )?(?:salon|atelier|magazin|restaurant|cabinet|studio|service|stand|butic|bar |chiosc|hotel|hostel|florari|frizeri|cofetari|patiseri|brutari|cafene|pensiun|firma |agenti|spalatori|vulcanizar|croitori|tipografi|stupin|plantati|tarab|afacere |pizzeri|teras|clinic|ferma )|^ (?:eu )?(?:vand|vindem) (?!(?:casa|masina|bicicleta|motocicleta|canapeaua|[a-z]+ul) )[a-z]+ /;
 
+/** Face clipuri, filme sau are de vorbit în fața oamenilor: „filmez”, „primul cadru”, „personajul meu”, „am un discurs”. Cine doar
+    se uită („îmi plac clipurile cu pisici”) nu spune așa. */
+const Q_MAKES =
+  / (?:filmez|filmam|montez|montaj(?:ul)?|(?:fac|faceam|facem|am facut|scot|pun|postez|public|am postat|am pus|am publicat|am filmat|incep|inchei|termin|scriu|tai) (?:[a-z]+ ){0,4}(?:clip|video|vlog|film|documentar|scurtmetraj|reel|short|tiktok|podcast|scenari|discurs|articol|slide|prezentare|tutorial|thumbnail|miniatur|subtitr)[a-z]*|(?:clipu|video|vlogu|filmu|documentaru|canalu|podcastu|scenariu|discursu|personaju)(?:l|rile|rilor|lui) (?:meu|mele|nostru)|clipurile mele|filmele mele|(?:primul|ultimul) cadru|cadrul|scenariul|(?:un|o|la un|pt un|pentru un|intr un) (?:spot|vlog|scurtmetraj|documentar|podcast|discurs|toast|slideshow)|(?:am|tin|de) (?:de )?(?:tinut |prezentat |vorbit )?(?:un discurs|o prezentare|in fata)|personajul (?:principal|meu)|actorul meu|am (?:un canal|o scena)|slide urile|din (?:sala|public)) /;
+
 /** Are o vorbă de meserie. */
 function qAboutTrade(all = "") {
   const said = all.replace(Q_NOT_TRADE, " ");
   return (
-    [Q_TWO_SUMS, Q_OWN_SHOP].some((sign) => sign.test(said)) ||
+    [Q_TWO_SUMS, Q_OWN_SHOP, Q_MAKES].some((sign) => sign.test(said)) ||
     Q_WORDS.some(({ start, trade }) => trade && said.includes(start))
   );
 }
@@ -378,14 +405,15 @@ const qBuys = (said = "") => Q_BUYER.test(said.replace(Q_NOT_TRADE, " "));
 /** Îi vorbește lui Nous: îl salută, îi mulțumește sau îi cere să spună altfel. „Explică-mi mai simplu” nu întreabă de reclame. */
 const Q_TO_NOUS =
   /^ (?:(?:ok|super|gata|da|nu|bine|si|dar|te|rog|salut|salutare|buna|ziua|seara|multumesc|mersi|merci|iti|scuze|pentru|de|ajutor|raspuns|tot|am|n|inteles|inteleg|explic[ai]|imi|mi|spune|spui|zi|poti|sa|repeta|mai|pe|mult|multe|simplu|clar|scurt|frumos|altfel|inca|o|data|un|exemplu) )+$/;
-const qOwnLife = (said = "") => Q_LIFE.test(said) && !Q_SELLER.test(said.replace(Q_NOT_TRADE, " "));
+const qOwnLife = (said = "") =>
+  Q_LIFE.test(said) && !Q_MAKES.test(said) && !Q_SELLER.test(said.replace(Q_NOT_TRADE, " "));
 
 /** Cât trag cuvintele, la un loc, înspre vânzare. Într-un mesaj lung sunt mai multe, deci fiecare contează mai puțin. */
 function qSide(said = "") {
   const pulls = Q_SIDES.map(
     ({ pull, starts }) => pull * starts.filter((start) => said.includes(start)).length,
   );
-  const owner = Q_OWN_SHOP.test(said) ? 15 : 0;
+  const owner = Q_OWN_SHOP.test(said) || Q_MAKES.test(said) ? 15 : 0;
   return pulls.reduce((sum, pull) => sum + pull, owner) / Math.sqrt(said.trim().split(" ").length);
 }
 
@@ -435,7 +463,7 @@ export function askedLaws(text = "", most = 3, least = 0.1) {
   // Cui vorbește despre viața lui îi rămân doar legile bune pentru oricine, dacă una dintre ele e chiar cea mai apropiată.
   // Cui vinde nu-i răspundem când seamănă mai mult cu o întrebare la care știm că nu avem răspuns.
   if (own ? !forAnyone(first) : unknown > best * 1.4) return [];
-  const enough = Math.max(own && !bargains ? 0.24 : least, best * 0.5);
+  const enough = Math.max(own && !bargains ? 0.24 : least, best * 0.55);
   return laws
     .filter(({ law = "", close = 0 }) => close >= enough && (!own || forAnyone(law)))
     .slice(0, most)

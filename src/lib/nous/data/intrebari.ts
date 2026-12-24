@@ -20,8 +20,6 @@ export const askedAbout = {
     Cum pun pixelul pe site?
     Cui arăt reclama, ce vârstă și ce interese aleg?
     Cum fac reclamă pentru o campanie socială?
-    Ce să fac să revină clienții?
-    Să fac program de fidelitate?
     Cum găsesc clienți noi?
     Câți clienți noi vin pe lună la un magazin?
     Ce ofertă să fac de Black Friday?
@@ -38,22 +36,12 @@ export const askedAbout = {
     Cum filmez și cum montez clipul?
     În ce program editez pozele și clipurile?
     Ce telefon sau ce cameră îmi trebuie ca să fac poze la produse?
-    Ce melodie pun pe clip?
     Cum fac un clip care prinde?
-    Cât de lung să fie un clip pe TikTok?
-    Cât trebuie să dureze un clip?
     Câte clipuri pe zi postez?
-    Cum termin un clip sau un film, ca să rămână lumea cu ceva?
-    Pun subtitrări la clip?
-    Vorbesc repede sau rar în clip?
     Folosesc vocea mea sau o voce făcută de AI?
     Cum aleg subiectul unui clip?
-    Ce pun pe miniatura de la video?
     Cum scriu scenariul unui clip?
     Cum fac un documentar care să nu plictisească?
-    Cum țin lumea până la finalul filmului?
-    De ce ies oamenii din clip după trei secunde?
-    De ce se uită oamenii la clipuri triste?
     Cum cresc pe TikTok sau pe YouTube?
     De ce a mers un clip și altul la fel nu?
     Cum fac un clip fără voce?
@@ -814,7 +802,8 @@ export const askedAbout = {
     Textul de pe poză e prea mic?
     Pun mult sau puțin text pe poza de la reclamă?
     Pun o frază întreagă pe poza de la reclamă sau două cuvinte?
-    Merge o poză de reclamă fără niciun text pe ea?`,
+    Merge o poză de reclamă fără niciun text pe ea?
+    Ce pun pe miniatura de la video?`,
   "emotie-din-produs": `
     Emoția vinde?
     Cum pun emoție într-o reclamă?
@@ -1530,7 +1519,8 @@ export const askedAbout = {
     Încep clipul cu o întrebare fără răspuns?
     Las ceva nespus la începutul filmului, ca să se uite până la capăt?
     Cum fac suspans într-un documentar?
-    Cum scriu prima frază dintr-un clip?`,
+    Cum scriu prima frază dintr-un clip?
+    Cum țin lumea până la finalul filmului?`,
   reciprocitate: `
     Dau ceva gratis înainte să cumpere clientul?
     Dacă îi fac clientului un cadou, cumpără apoi?
@@ -1539,6 +1529,811 @@ export const askedAbout = {
     Dacă îl ajut pe gratis pe client, mă alege pe mine?
     Ofer o cafea celor care intră în magazin?
     Dau o consultație gratis, ca să mă aleagă apoi?`,
+  "cupon-reparator": `
+    Ajunge să-mi cer iertare după o întârziere sau dau și un cupon?
+    Am trimis comanda cu trei zile peste ce promisesem. Îi dau omului o reducere la următoarea sau ajunge un mesaj frumos?
+    Am greșit comanda unui client. Cum mă revanșez?
+    clientul nu s-a plans ca n-am ajuns la timp. ii zic eu ceva sau tac
+    Revin pe TikTok după o lună. Încep clipul cu „scuze că n-am mai postat”?
+    Mi-a ieșit sunetul prost la filmare. Îmi cer iertare din prima sau nu zic nimic?
+    Pizza a făcut un sfert de oră în plus pe drum. Îl sun pe client să-mi cer iertare sau îl las în pace?
+    E a treia oară când îi greșesc comanda aceluiași om. Îi mai dau o reducere?
+    Îi dau 10 lei înapoi cuiva care a așteptat prea mult?
+    Îi dau o reducere data viitoare, după ce am dat-o în bară cu comanda lui?`,
+  "remedierea-ingrata": `
+    Dacă repar repede o greșeală, o să mă placă mai mult clientul?
+    I-am rezolvat omului problema pe loc și tot n-a mai comandat. De ce?
+    Se zice că un om nemulțumit, dacă îi rezolvi problema, devine cel mai bun cumpărător. E adevărat?
+    I-am dus alt tort în locul celui stricat. Mai cumpără de la mine?
+    prima comanda a iesit prost si am rezolvat-o imediat. mai vine omul ala la mine?
+    Am trimis unei firme un montaj cu numele ei scris aiurea și l-am refăcut pe gratis. Mai lucrează cu mine?
+    Fac un clip despre cum am rezolvat o problemă la o comandă. Dă bine sau mă strică?
+    Aceeași femeie a primit de două ori la rând marfă spartă. Se mai întoarce dacă îi dau banii înapoi?
+    S-a plâns, am rezolvat, mi-a mulțumit frumos și de atunci nu l-am mai văzut.
+    O plângere rezolvată frumos îmi aduce ceva?`,
+  "asimetria-sosirii": `
+    E mai bine să ajungă coletul mai devreme decât am zis?
+    Ce termen de livrare scriu pe site, două zile sau cinci?
+    Zic „ajunge mâine”, chiar dacă nu-s sigur?
+    Promit o săptămână și trimit în trei zile, ca să fie surpriză plăcută?
+    Plătesc curier expres ca să ajungă înainte de ziua promisă?
+    mi-a dat 3 stele doar pt ca a ajuns joi in loc de marti
+    Anunț că episodul următor iese vineri, deși n-am terminat montajul?
+    Câte zile îi zic omului că durează montajul, trei sau șapte, ca să fiu acoperit?
+    Văd că nu ajunge comanda în ziua promisă. Îi dau de știre clientului sau aștept să mă sune el?
+    Se supără lumea dacă ajunge cu o zi peste termen?`,
+  "culise-operationale": `
+    Le arăt oamenilor munca din spate sau doar ce iese?
+    Filmez cum frământ pâinea sau doar pâinea scoasă din cuptor?
+    Merită să pun cadre din culise?
+    ma intreaba toti de ce dureaza atat, desi lucrez la comanda lor zi si noapte
+    Fac lumânările la comandă și durează o săptămână. Îi arăt clientului cum lucrez la ale lui, ca să aibă răbdare?
+    Pun un geam între bucătărie și sală, să se uite lumea cum gătim?
+    A ieșit cam slab documentarul. Mai povestesc cât am lucrat la el?
+    Aplicația mea caută vreo zece secunde. Arăt ce face sau pun doar o rotiță?
+    Pun pe TikTok cum lucrez sau doar produsul gata?
+    Îi spun clientului la ce pas sunt cu comanda lui?`,
+  "cadenta-expedierii": `
+    Coletul stă pe loc de două zile chiar înainte să ajungă. Îmi scade nota?
+    Câte mesaje îi dau omului de când comandă până îi ajunge la ușă?
+    aplicatia curierului arata de trei zile acelasi depozit si lumea se enerveaza pe mine
+    Îi scriu imediat după comandă și apoi nu mai zic nimic două săptămâni. Stric ceva?
+    Îi trimit clientului bucăți din montaj de la început sau abia când e aproape gata?
+    Închei clipul cu logo-ul meu sau cu prăjitura tăiată?
+    Îi scriu clientului și în dimineața livrării?
+    Îi trimit o poză înainte să împachetez?
+    Dau toate veștile din prima sau pe rând, până ajunge pachetul?
+    Când îi zic clientului că a plecat pachetul?`,
+  "stampile-daruite": `
+    Fac card cu ștampile la cafenea. Câte să aibă?
+    A zecea cafea e gratis la mine, dar aproape nimeni n-ajunge până acolo.
+    A șaptea tunsoare gratis sau a zecea?
+    Îi bifez omului două căsuțe din oficiu sau pornește de la zero?
+    dupa ce-si iau cafeaua gratis nu mai vin asa des. ce fac
+    Scriu pe fiecare episod „3 din 8”, ca să se uite lumea până la ultimul?
+    Am un curs video cu zece lecții și toți se opresc la a doua. Cum îi fac să-l termine?
+    Le arăt cât au strâns deja sau cât mai au de strâns?
+    Premiul e la 500 de lei cumpărături și n-ajunge aproape nimeni la el. E prea sus?
+    Cum îi fac pe clienți să strângă toate cele zece cafele?`,
+  "fidelizare-supraestimata": `
+    Are rost un program de fidelitate la o brutărie de cartier?
+    Cei cu card de puncte cumpără dublu față de ceilalți. E meritul cardului?
+    Dau puncte sau bani înapoi?
+    Toți au cardul meu în portofel și vânzările stau pe loc.
+    fac card pe niveluri, bronz argint si aur, sau incurc lumea
+    Cei care s-au făcut membri pe canal se uită la tot ce pun. De la asta e sau erau oricum fani?
+    Filmez evenimente pentru firme. Le fac a cincea filmare la jumătate de preț, ca să rămână la mine?
+    Le las 5% celor cu card, dar ei veneau oricum. Pierd bani?
+    O firmă vrea să-mi vândă un sistem cu puncte și zice că magazinele vând cu 30% mai bine. O cred?
+    Cum îi țin pe cei care vin des, ca să nu plece la concurență?
+    Ce să fac să revină clienții?
+    Să fac program de fidelitate?`,
+  "letargia-abonatului": `
+    Abonamentul se prelungește singur sau îl întreb pe om dacă mai vrea?
+    După luna gratis le iau banii automat?
+    Lumea se ferește să dea cardul la perioada de probă. Le e frică să nu uite să oprească plata?
+    Am 40 de inși care plătesc lunar și nu folosesc nimic. Le scriu sau tac?
+    le zic cu cateva zile inainte ca urmeaza plata sau tac, ca sa nu renunte
+    Cursul meu video e cu plată lunară. Se oprește după trei luni sau merge până renunță omul?
+    Cei care mă susțin lunar pe YouTube mai plătesc doar fiindcă au uitat de mine?
+    Le-a expirat cardul la câțiva și n-au mai revenit.
+    Cutia mea lunară cu lumânări se reînnoiește automat. Scriu asta mare sau în josul paginii?
+    Câștig mai mult dacă uită să oprească plata?`,
+  "cooptarea-clientilor": `
+    Clienții veniți printr-un prieten sunt mai buni decât cei din reclamă?
+    Cine vine din vorbă în vorbă rămâne mai mult la mine?
+    Cui îi cer să mă recomande?
+    cum aflu de unde a auzit lumea de mine
+    Cei care intră pe canal fiindcă le-a trimis cineva clipul rămân sau se uită o dată și gata?
+    Când le cer să mă recomande, din prima zi sau după câteva luni?
+    O cumpărătoare veche s-a lăsat de mine și au dispărut și cele trei venite din partea ei.
+    Fac un clip în care îi rog pe abonații vechi să mă recomande?
+    Un fotograf îmi tot trimite firme la filmat. Rămân mai mult la mine decât cele de pe internet?
+    Merită să mă bazez pe recomandări?`,
+  "rasplatire-cedata": `
+    Cui îi dau reducerea, celui care mă recomandă sau celui care vine?
+    Am oferta „adu un prieten și ai 20 de lei” și nu se mișcă nimeni.
+    Li se pare aiurea oamenilor să mă recomande pentru bani?
+    la sfarsitul clipului zic trimite-l cuiva care are nevoie sau le promit ceva daca il trimit
+    Dau voucher amândurora, și celui care recomandă, și celui recomandat?
+    Pun în colet un cartonaș cu un cod pentru altcineva. Ce scriu pe el?
+    Fac tragere la sorți pentru cine mă recomandă?
+    Le dau ceva celor care mă recomandă?
+    Zic de codul de reducere la finalul clipului. Cum fac să-l trimită lumea și altora?
+    Scriu „câștigi 30 de lei” sau „fă-i cadou 30 de lei”?`,
+  "sondarea-clientelei": `
+    Îi întreb pe clienți ce să schimb?
+    Cum aflu ce vor oamenii de la mine?
+    Arăt filmul la zece inși înainte de premieră. Cum aflu ce nu le-a plăcut?
+    am strans o gramada de pareri si nu stiu ce fac cu ele
+    Am impresia că îi deranjează ceva la mine în magazin, dar nimeni nu zice nimic.
+    Le cer urmăritorilor părerea despre clipuri sau fac cum știu eu?
+    Merită să pierd vremea cu păreri?
+    Fac un sondaj sau cer părerea câtorva oameni la casă?
+    O cumpărătoare mi-a zis că n-am mărimi mari. Mă iau după ea?
+    Ce îmbunătățesc întâi la magazin?`,
+  "mostra-neceruta": `
+    Dau ceva gratis la intrare, chiar dacă omul pleacă fără să ia nimic?
+    Fac degustare la ușa brutăriei. Pierd bani sau scot mai mult?
+    Pun o mostră gratis în colet, fără să-i spun?
+    anul trecut am facut cadou o sticla de vin, anul asta am bani doar de ciocolata. mai bine nimic?
+    Le fac urmăritorilor un clip în plus, ca surpriză, fără să cer nimic. Se leagă mai tare de mine?
+    Le dau gratis celor care mă urmăresc niște filtre video făcute de mine. Mă aleg cu ceva?
+    O firmă vrea să pun în pachetele mele fluturași cu reduceri de la ei. Zic da?
+    Dau mostre la toată lumea sau doar cui plătește ceva?
+    Am dat mostre gratis o lună întreagă și nu știu dacă a meritat.
+    Le dau să guste gratis. Cumpără pe urmă?`,
+  "marcaj-artizanal": `
+    Scriu „făcut de mână” pe etichetă? Chiar îi pasă cuiva?
+    Cum le arăt că lumânările le torn eu, nu le iau din China?
+    Merge să scriu „cu drag” pe borcanele cu dulceață?
+    in clipul cu sapunuri zic ca le lucrez eu sau se vede oricum
+    Vând coșuri împletite de bunica. Scriu pe pagină cine le-a lucrat?
+    Vine 8 martie. Zic că bijuteriile sunt lucrate de mine sau las doar prețul?
+    Dacă zic că am lucrat opt ore la o geantă, pot să cer mai mult pe ea?
+    O mașină îmi face jumătate din treabă. Mai am voie să zic că e lucrat manual?
+    Cum fac să se vadă în clip că e handmade, nu de la fabrică?
+    Contează că e lucrat manual?`,
+  "remanenta-amagirii": `
+    Am mințit un client și a aflat. Se mai repară ceva?
+    Îi spun adevărul, că i-am uitat pachetul pe raft, sau dau vina pe curier?
+    Am zis ceva neadevărat într-un clip și m-au prins în comentarii. Cum îi fac să mă creadă iar?
+    Am pus în documentar o scenă jucată și n-am zis. Acum a aflat lumea.
+    cat dureaza pana ma cred iar dupa ce i-am dezamagit
+    Ajunge să promit că nu se mai întâmplă?
+    Clienții nu mă mai cred. Ce fac?
+    Am lăudat crema mai mult decât merita și s-au prins. Recunosc?
+    Cum le recâștig încrederea?
+    Țin un discurs în care recunosc că firma a greșit. Promit ceva concret?`,
+  "cumparatori-rari": `
+    Am o marcă mică și clienții vin rar. Greșesc eu undeva?
+    La magazinul mare din colț vin aceiași în fiecare zi, la mine o dată pe lună. De ce?
+    Fac clipuri pentru cei care mă urmăresc deja sau pentru oameni noi?
+    canalul meu e la inceput si nici astia care ma urmaresc nu se uita la toate. e de rau?
+    Mă chinui să-i țin pe ăștia vechi sau caut oameni noi?
+    Iau o singură dată și apoi dispar.
+    De ce ia lumea pâine tot de la ăia mari, dacă a mea e mai bună?
+    Fiecare clip trebuie să se înțeleagă și fără cele dinainte?
+    Toți au fost mulțumiți de cozonac, dar nu mai vin. De ce?
+    E normal să revină doar câțiva?`,
+  "multiplicatorul-tarp": `
+    Chiar e de cinci ori mai ieftin să păstrezi un client decât să aduci altul?
+    Cumpărătorii vechi chiar lasă mai mulți bani?
+    Cum calculez cât mă costă un cumpărător nou?
+    o agentie imi zice sa bag banii in aia vechi, ca ies mai bine. o cred?
+    Vreau să zic într-un clip că un om nou te costă mult mai mult decât unul vechi. Am pe ce mă baza?
+    Am găsit pentru discurs o cifră despre cât costă un cumpărător nou, dar nimeni nu scrie de unde e. O zic?
+    E mai ușor să vinzi cuiva care a mai luat de la tine?
+    Montez un video pentru o agenție și vor pe ecran „un cumpărător nou costă de 5x mai mult”. Îl las?
+    Tot aud că e mai scump să aduci oameni noi, dar nimeni nu-mi arată de unde a scos-o.
+    Bag banii în oameni noi sau în cei vechi?`,
+  "anecdota-si-procentul": `
+    Ce țin minte oamenii mai bine, povestea sau cifrele?
+    În clip pun statistici sau un om care a pățit asta?
+    am dat o gramada de procente in prezentare si a doua zi nu mai stia nimeni niciunul
+    Țin un discurs la firmă. Dau date sau exemple din viață?
+    Nimeni nu reține numerele din clipul meu, dar întâmplarea cu clienta o știu toți.
+    Documentarul meu are numai date și grafice. Caut și un om căruia i s-a întâmplat?
+    Ce crede lumea mai ușor: o clientă care zice că a ajutat-o crema sau un studiu pe 500 de oameni?
+    Toți îmi zic să bag storytelling în loc de date. Au dreptate?
+    Pun nota medie sau o singură recenzie lungă, de la o clientă?
+    Un caz real bate o statistică?`,
+  "procente-nascocite": `
+    E adevărat că reținem 90% din ce facem și 20% din ce auzim?
+    La un curs mi-au zis că s-a dovedit la Stanford: o poveste se reține de 22 de ori mai mult. Să cred?
+    E reală piramida învățării?
+    trainerul ne-a aratat o schema cu cat la suta retinem din ce vedem, auzim si facem. o pun si eu intr-un clip?
+    Pot să scriu pe pagina atelierului meu că reții 90% din ce lucrezi cu mâna ta?
+    Cât la sută din ce aude reține omul?
+    Am pentru documentar o statistică grozavă despre cum învață oamenii, dar nu scrie nicăieri cine a măsurat. O folosesc?
+    Am zis într-un clip că ținem minte 20% din ce auzim și unul mi-a cerut sursa.
+    Reții 70% din ce discuți cu alții, e pe bune?
+    De unde vine ideea că reținem mai mult din ce facem decât din ce auzim?`,
+  "pestisorul-auriu": `
+    Am auzit că avem atenția unui peștișor, 8 secunde. E pe bune?
+    Clip scurt sau lung?
+    mi s-a spus sa fac clipurile cat mai scurte, ca lumea nu mai are rabdare. asa e?
+    Cât de lung fac filmul, ca să nu plece lumea?
+    Împart filmul în episoade scurte sau îl las întreg?
+    Mi se uită lumea doar la jumătate din clip.
+    Pe pagina cu lumânări pun un singur video lung sau trei mici?
+    Cât pot să vorbesc la un discurs până se plictisește sala?
+    Pe YouTube se vede doar o treime din episodul meu. E prea lung?
+    Chiar nu se mai poate concentra lumea ca pe vremuri?
+    De ce ies oamenii din clip după trei secunde?
+    Cât de lung să fie un clip pe TikTok?
+    Cât trebuie să dureze un clip?`,
+  rasturnari: `
+    Cum fac povestea mai interesantă?
+    În documentarul meu totul merge bine, nu e niciun conflict și parcă adormi.
+    La „Despre noi” scriu și momentele grele ale brutăriei, sau doar ce a mers?
+    Câte răsturnări de situație pun într-un clip de un minut?
+    Pun toate necazurile la început și tot binele la sfârșit, sau le amestec?
+    filmul meu e previzibil, la mijloc nu se mai intampla nimic
+    În discurs vorbesc doar despre reușite sau și despre eșecuri?
+    Personajul din film are numai probleme. E prea mult?
+    Inventez un necaz în clip, ca să fie mai multă tensiune?
+    Când explic ceva, sar de la o idee la alta ca să fie mai viu?
+    Pun o răsturnare de situație în poveste?
+    cum fac un documentar sa nu plictiseasca
+    Povestea merge drept, fără nicio surpriză. E prea plată?
+    De câte ori schimb direcția într-un film de douăzeci de minute?`,
+  "deznodamant-dezvaluit": `
+    Dacă le spun finalul din titlu, stric povestea?
+    Arăt prăjitura gata de la începutul clipului sau abia la sfârșit?
+    daca arat din prima ca omul a scapat, mai sta cineva la film?
+    Toată lumea știe cum s-a terminat procesul. Mai are rost să fac documentarul?
+    Dau spoiler la început?
+    Filmez cum zugrăvesc. Arăt rezultatul din prima sau îl las la urmă?
+    Curăț canapele. La „înainte și după”, cu care încep?
+    Fac recenzii de filme. Pot să zic cum se termină?
+    Cât dezvălui în trailer?
+    În discurs zic din prima cum s-a încheiat întâmplarea sau păstrez surpriza?`,
+  "ghicitul-prealabil": `
+    În clip pun o întrebare și răspund după două secunde. Țin minte mai ușor așa?
+    Îi las să ghicească întâi câte ore arde lumânarea și abia apoi le zic?
+    Un quiz la începutul clipului?
+    la prezentare cer salii sa zica un numar si abia dupa aia arat cat e de fapt. are vreun rost?
+    Fac lecții pe YouTube și elevii nu rețin nimic. Îi pun să încerce ei întâi?
+    Filmul are cinci capitole. La fiecare îi pun întâi să ghicească ceva?
+    Îi pun să ghicească sau le spun direct?
+    Dacă încearcă să ghicească și greșesc, nu rămân cu prostia în cap?
+    Am pus un test la începutul lecției video și mulți au ieșit imediat.
+    Pun în mail „ghici câte pâini facem pe noapte” și dedesubt numărul. Prinde?`,
+  "amanuntul-savuros": `
+    Dau multe amănunte pe lângă subiect. Mai înțelege cineva ideea?
+    toti tin minte catelul din clip si niciunul nu stie ce am explicat
+    Am o secvență tare de tot, dar n-are legătură cu tema. O las în documentar?
+    Alții pun un joc pe jumătate de ecran cât vorbesc. Să pun și eu?
+    Bag în clip o curiozitate fără legătură, ca să nu plece lumea?
+    Fac multe paranteze când țin un discurs. E rău?
+    Scot glumele din tutorial?
+    Ce tai din film când am prea multe lucruri interesante?
+    Pe pagina cu lumânări am amestecat povestea atelierului cu modul de folosire. Încurcă?
+    Las un gif haios pe fundal cât explic?`,
+  "fraza-dublata": `
+    Pun și text pe ecran cât vorbesc?
+    Merită să stau să fac subtitrare la fiecare clip?
+    Scriu pe clip tot ce zic sau doar cuvintele importante?
+    lumea citeste subtitrarea si nu se mai uita la produs
+    Pe slide-uri pun tot ce spun sau doar două-trei cuvinte?
+    Mulți se uită la clip cu sunetul oprit. Cum înțeleg ce zic?
+    Filmul e în română. Îl mai subtitrez?
+    În clip zic numele brutăriei sau ajunge să-l scriu?
+    Arăt cum împletesc cozonacul. Mai scriu ceva peste filmare?
+    Am subtitrări și deasupra un titlu mare cu aceeași propoziție. E prea mult?
+    Pun subtitrări la clip?`,
+  "semnalizare-vizuala": `
+    Cum le arăt unde să se uite?
+    Fac tutoriale pe calculator și toți mă întreabă pe ce buton am apăsat.
+    Săgeată, cerculeț sau zoom?
+    in clip zic „aici, jos” si nimeni nu pricepe la ce ma refer
+    Filmez genți. Cum îi fac să observe un detaliu, de exemplu cusătura?
+    Am o hartă în documentar și se pierde lumea pe ea.
+    Graficul din prezentare are zece linii și doar una contează. O colorez numai pe ea?
+    Pun etichete pe părțile rucsacului, direct pe poză, sau fac o legendă?
+    Pun în clip o săgeată care clipește, când vorbesc despre o piesă?
+    am incercuit cu rosu tot ce era important si acum nu mai iese nimic in fata`,
+  "blestemul-cunoasterii": `
+    Știu bine meseria, dar când o explic nu mă înțelege nimeni.
+    mie mi se pare simplu ce zic in clip, dar nu pricepe nimeni
+    Fac pâine de 20 de ani. Cum explic cuiva care n-a frământat niciodată?
+    Filmul îl arăt întâi unui specialist sau unuia de pe stradă?
+    Țin un discurs în fața unora care n-au habar de domeniul meu. Explic și ce mi se pare evident?
+    Cum aflu dacă pagina mea e clară și pentru un străin?
+    Fac tutoriale de montaj și nu-mi dau seama unde se încurcă începătorii.
+    Instrucțiunile le scrie cel mai priceput din echipă sau unul nou?
+    La rețetă scriu că e gata repede și toți îmi zic că au stat cu orele.
+    Cui dau scenariul la verificat?`,
+  "lectura-continuata": `
+    De ce nu citește nimeni până la capăt articolele mele mai triste?
+    Fraze scurte sau lungi?
+    Lumea dă scroll și nu ajunge la sfârșitul postării.
+    am scris despre niste caini abandonati si toti pleaca dupa doua randuri
+    Când înregistrez vocea pentru film rămân fără aer la jumătatea frazei.
+    Filmul meu e despre o înmormântare. O să plece lumea?
+    Lumea intră pe blog și pleacă după primul paragraf.
+    Am scris pe site, pe vreo 20 de rânduri, cum am început cu lumânările. Ajunge cineva până jos?
+    Scenariul are propoziții de câte trei rânduri. Le tai în două?
+    Cum scriu un text lung fără să pierd oamenii pe drum?
+    De ce se uită oamenii la clipuri triste?`,
+  "etalon-familiar": `
+    Cum zic o cifră uriașă ca s-o înțeleagă oricine?
+    În documentar zic „12.000 de hectare” și nu-și dă seama nimeni cât e.
+    clientele ma tot intreaba cat de mare e lumanarea, desi am scris dimensiunile
+    Spun „cât două terenuri de fotbal” sau zic metrii exacți?
+    Pun o monedă în poza cu cerceii, ca să se vadă mărimea?
+    În discurs zic „trei miliarde”. Cum îi fac să simtă cât înseamnă?
+    În clip spun „greu cât un pui de elefant” sau scriu kilogramele?
+    Oala are 12 litri și oamenii nu știu dacă e mult sau puțin.
+    Merge o metaforă în reclamă?
+    Numerele mari nu le spun nimic oamenilor. Cu ce le compar?`,
+  "neuro-ornament": `
+    Pun o poză cu creierul în clip, ca să fie mai convingător?
+    Zic de dopamină în clip?
+    Scriu că mirosul lumânării „activează serotonina”?
+    Mă crede sala mai mult dacă aduc neuroștiința în discurs?
+    Fac un film despre obiceiuri. Spun și ce se petrece în neuroni sau tai partea asta?
+    daca pun „neuro” in numele ceaiului se vinde mai bine?
+    La prăjitura cu ciocolată scriu „eliberează endorfine” sau doar că e bună?
+    De ce pare mai deștept cineva când vorbește despre neuroni și hormoni?
+    În toate clipurile aud de cortizol și dopamină. Înseamnă ceva sau doar dă bine?
+    Îi impresionează pe clienți termenii de neuroștiință?`,
+  "paleta-de-culori": `
+    Contează ce culori pun pe ambalaj, ca să vând mai bine?
+    Am dat de un tabel în care albastrul dă încredere și verdele liniștește. Îmi aleg eticheta după el?
+    Fundal roșu sau albastru la reclamă?
+    Zugrăvesc brutăria în galben sau în verde? Se zice că galbenul binedispune.
+    O clientă mi-a zis că eticheta neagră o duce cu gândul la înmormântare.
+    stau de o saptamana sa aleg nuanta cutiei, are vreun rost
+    Pun un filtru pe clip, ca prăjiturile să aibă o nuanță mai aurie?
+    Montez un film despre o despărțire. Îl dau pe gri sau pe albastru, ca să simtă lumea tristețea?
+    Trimit lumânări și în străinătate. Acolo verdele și negrul transmit altceva?
+    La coperțile de pe YouTube pun când verde, când galben. Rămân la o singură nuanță?`,
+  "procente-din-neant": `
+    E adevărat că 90% din decizia de cumpărare ține de culoare?
+    Am auzit la un curs că imaginile se văd de 60.000 de ori mai repede decât textul. Bag cifra asta în clip?
+    Un designer zice că nuanța potrivită te face cu 80% mai ușor de recunoscut. De unde a scos cifra?
+    Agenția mi-a trimis o prezentare plină de procente despre poze și nuanțe, fără nicio sursă.
+    De unde știu dacă o statistică de pe net e inventată?
+    Naratorul din documentar zice „studiile arată”, dar nu știu care studii. Las fraza?
+    toti repeta aceeasi cifra pe tiktok si nu dau de niciun studiu
+    Vreau să-mi încep discursul cu un procent care să-i lase cu gura căscată. Cum verific dacă e adevărat?
+    Pot să pun un procent în reel, dacă l-am văzut pe zece bloguri?
+    Cum aflu sursa unei cifre?`,
+  "mitul-stacojiu": `
+    Sunt mai atrăgătoare dacă mă îmbrac în roșu când filmez?
+    Pe coperta clipului am fundal bordo, bluză bordo și săgeată bordo. E prea mult?
+    Cu ce culoare de bluză mă pozez, ca să ies mai frumoasă?
+    Vând rujuri bordo. Pot să zic că te fac irezistibilă?
+    Se zice că e culoarea pasiunii. O pun pe fundal la poza de profil?
+    La discurs merg cu cravată grena sau bleumarin? Vreau să mă placă sala.
+    am citit ca o rochie visinie te face mai frumoasa in ochii barbatilor, e pe bune
+    Fotograful îmi zice să port ceva vișiniu, că așa ies mai frumoasă.
+    Îmbrac ospătărițele în vișiniu, ca să pară mai drăguțe?
+    rochie bordo in clip, da sau nu`,
+  "trucuri-retestate": `
+    Am văzut pe TikTok tot felul de trucuri cu forma și culoarea pachetului. Chiar merg?
+    Întorc cana cu toarta spre dreapta în poză, ca s-o vrea lumea mai mult?
+    Am dat o grămadă de bani pe cărți de vizită din carton gros și tot nu mă ia nimeni în serios.
+    La clipul cu înainte și după, pun partea veche în stânga?
+    Dacă fac eticheta mai țipătoare, pare borcanul mai mare?
+    Desenez mai mulți biscuiți pe pungă, ca să pară mai plină?
+    Caut nume pentru o lumânare micuță. Contează cum sună?
+    in meniu pun salatele in stanga si prajiturile in dreapta, se vinde altfel
+    Sigla rotundă transmite confort?
+    Filmez borcanul întors spre mâna cu care îl iei sau cum se vede mai bine?`,
+  "font-chinuit": `
+    Ce font pun la subtitrări, ca să se citească ușor?
+    Dacă scriu cu litere încâlcite, se oprește lumea să le descifreze?
+    Am pus în meniu litere înflorite și toți mă întreabă ce scrie acolo.
+    Litere caligrafice pe etichetă?
+    Pe coperta clipului am litere subțiri, elegante, și pe mobil nu se mai distinge nimic.
+    Subliniez cu galben un rând sau îl scriu cu alte litere, ca să nu-l uite nimeni?
+    am auzit de niste litere strambe care te ajuta sa memorezi, le folosesc la discurs
+    Regulamentul concursului îl scriu mic și înghesuit, ca să fie lumea atentă la el?
+    Pun un scris de mână, tremurat, pe coperta filmului. Atrage sau obosește?
+    Litere groase sau subțiri pe clip?`,
+  "muchii-curbe": `
+    Plac mai mult formele rotunde sau cele cu colțuri?
+    Torn lumânările în pahare rotunde sau pătrate?
+    eticheta ovala sau patrata
+    Designerul ține la modelul ascuțit, iar clienții îl iau mereu pe cel rotunjit.
+    Logo-ul meu e numai unghiuri ascuțite. Îl refac mai rotund?
+    Pe coperta clipului pun textul într-un dreptunghi sau într-o bulă rotundă?
+    Îmi iau mese rotunde la cafenea, în loc de pătrate?
+    Decorul pentru filmare îl fac cu arcade rotunjite sau cu linii drepte?
+    desenez singura sticla de parfum si nu stiu daca o fac rotunda sau cu muchii
+    De ce pun mâna mereu pe ce e rotund?`,
+  "bannere-zvacnite": `
+    Enervez lumea dacă am pe site o reclamă care se mișcă întruna?
+    Pun pe prima pagină un slider care se rotește singur?
+    gif animat sau poza fixa
+    Las prețul să clipească, ca să-l vadă toți?
+    Pe pagina mea sar două ferestre până ajungi la lumânări. Le scot?
+    am trei bannere animate pe marginea blogului si lumea fuge dupa cateva secunde
+    Literele din clip să sară sau să stea cât le citește lumea?
+    Subtitrările animate, care sar cuvânt cu cuvânt, obosesc lumea?
+    Îmi iau spațiu pe site-ul unui ziar. Bannerul meu să clipească sau să stea cuminte?
+    Un pop-up la intrarea pe site gonește clienții?`,
+  "vitrina-aerisita": `
+    Las loc gol între produse, ca să pară mai scumpe?
+    În vitrină pun trei lumânări, cu spațiu între ele, sau o umplu toată?
+    Spre seară mai am puțină pâine pe raft, răsfirată, și nu o mai ia nimeni.
+    Pe site înghesui cinci bijuterii pe un rând sau pun doar trei?
+    Pe coperta clipului am trei cuvinte mici și în rest spațiu alb. Le măresc?
+    Filmez un singur borcan pe o masă mare sau înghesui mai multe lângă el?
+    masa mea de la targ e prea aglomerata, mai scot din marfa ca sa arate elegant
+    Cât spațiu las între cutii?
+    Cum aranjez marfa ieftină pe tarabă, înghesuită sau rară?
+    Postarea mea are mult spațiu alb și o singură frază. E prea pustie?`,
+  "manechinul-priveste": `
+    În poza de reclamă țin ochii pe produs sau mă uit în cameră?
+    Contează încotro stă întors modelul din poză?
+    Când prezint ceva în clip, stau cu fața la cameră sau întors spre ce arăt?
+    Pe miniatură stau cu fața spre public sau spre scris?
+    Invitatul din documentar vorbește pe lângă cameră, nu drept în ea. Îl refilmez?
+    am pozat fata cu capul intors spre geam si nu baga nimeni de seama geanta
+    Îmi filmez discursul. Vorbesc spre cameră sau spre sală?
+    Cum fac să observe lumea cerceii din poză, nu fața fetei?
+    Filmez cum desfac un colet. Țin capul în cutie sau ridicat spre cameră?
+    Vorbesc drept în cameră?`,
+  "afisul-vegheaza": `
+    Un afiș cu ochi îi face pe oameni să fure mai puțin?
+    Lipesc deasupra cutiei de donații un chip care se holbează, ca să dea lumea mai mult?
+    Mi se fură ciocolate de la casă. Ajută o poză cu cineva care se holbează la clienți?
+    Toți aruncă mucuri și gunoi lângă brutărie. Ce lipesc pe gard?
+    Dacă te simți privit, te porți mai frumos?
+    Scriu „zonă supravegheată”, deși n-am nicio cameră?
+    Montez un clip pentru o strângere de fonduri. Închei cu un chip care te fixează, ca să doneze mai mulți?
+    vreau sa filmez un poster cu o privire fixa pus la ghena, sa vad daca mai arunca lumea gunoi pe jos
+    Se tot fură biciclete din fața sălii și nu-mi permit camere.
+    Cum opresc furtul din raft?`,
+  "coloana-sonora": `
+    Dacă pun o muzică de groază, pare omul din film mai rău decât e?
+    Ce melodie pun în documentar, sub mărturia unui acuzat?
+    Poate o melodie să scoată vinovat un om nevinovat?
+    Montez un caz nelămurit și sub scenele cu suspectul am pus un sunet apăsător. E cinstit?
+    in comentarii zic toti ca femeia din clip e o scorpie, dar eu doar am bagat o piesa de groaza
+    Filmez cum fac dulceața. Pun o melodie veselă pe fundal sau una liniștită?
+    Fac un clip cu detergentul concurenței. Bag peste el un sunet de film de groază?
+    pun sunet de suspans aici
+    De ce devine tristă o scenă banală când bag un pian sub ea?
+    Personajul meu tace tot filmul. Se înțelege din melodie dacă e bun sau periculos?
+    Ce fel de muzică se potrivește sub un filmuleț?
+    nu stiu ce melodie sa aleg la un video cu mancare
+    Ce melodie pun pe clip?`,
+  "versuri-sub-text": `
+    Pun muzică cu versuri sub un clip cu explicații?
+    Sub un tutorial merge o piesă cântată sau una instrumentală?
+    melodia sub voce, ce volum
+    Toți îmi scriu că nu mă aud din cauza melodiei. Cu cât o dau mai încet?
+    Fac filmulețe cu grafice și cifre. Merită să plătesc pentru o piesă bună?
+    Las ceva să cânte pe fundal cât se uită sala la slide-uri?
+    de cand bag hituri in tutoriale mi-au scazut vizualizarile
+    Las să pornească singură o melodie când deschide omul site-ul?
+    Documentarul are pasaje lungi de text. Las sub ele un cântec cu cuvinte?
+    Filmulețul meu cu sfaturi n-are nicio melodie. Pierd ceva?`,
+  "muzak-la-raft": `
+    Ce muzică pun în magazin ca să cresc vânzările?
+    ce piese dau in brutarie
+    E adevărat că la piese lente clienții stau și cumpără mai mult?
+    Angajații își pun cântecele lor în salon și dau boxa la maximum.
+    O firmă îmi vinde un abonament la melodii care cică te fac să cumperi mai mult. Îl iau?
+    am coada la mese in restaurant, daca pun piese mai alerte se elibereaza mai repede
+    Vând vin. Pun melodii franțuzești lângă sticlele din Franța?
+    Fac un clip despre șmecheriile din supermarketuri. Chiar te țin la raft melodiile lente?
+    Sâmbăta e liniște la mine în cafenea. Dau drumul la radio?
+    Montez un documentar despre mall-uri și naratorul zice că melodiile lente te fac să cheltui. E adevărat?`,
+  "viteza-naratiei": `
+    Vorbesc prea repede în clip. Se mai înțelege explicația?
+    Accelerez vocea la montaj?
+    Scot bâlbele și pauzele sau grăbesc vocea din program?
+    La discurs vorbesc în goană de emoție. Mai prinde lumea ceva?
+    Am 20 de secunde de reclamă și la final trebuie să încapă și condițiile. Le spun în goană?
+    Dacă vorbesc rar, par nesigur pe mine?
+    Cei mai în vârstă îmi scriu că vorbesc prea iute și nu țin pasul.
+    Cursanții dau lecțiile mele la 2x. Mai rămân cu ceva?
+    naratorul din documentar vorbeste foarte rar, il grabesc
+    Toți creatorii vorbesc de parcă îi aleargă cineva. Trebuie și eu?
+    Vorbesc repede sau rar în clip?`,
+  "reluarea-incetinita": `
+    Dacă pun reluarea cu încetinitorul, pare că a făcut-o intenționat?
+    Pun bătaia în slow motion?
+    Montez un accident. Îl arăt întâi normal și abia apoi mai lent?
+    Fac clipuri cu faze de fotbal și în slow motion orice fault zici că e făcut dinadins.
+    Am pe cameră un client care răstoarnă raftul. Cum îmi dau seama dacă a făcut-o dinadins?
+    Scriu pe ecran că am dat filmarea mai lent?
+    toata lumea sare pe tipul din clip ca a vrut s-o impinga, dar eu doar am dat faza mai lent
+    E cinstit să pun în slow motion momentul în care lovește?
+    Curierul a scăpat coletul în fața camerei. Arăt filmarea normal sau cadru cu cadru?
+    Un client jură că n-a vrut să spargă borcanul. Judec după filmarea dată mai lent?`,
+  "lux-incetinit": `
+    Filmez produsul încetinit, ca să pară de lux?
+    Filmez cum curge mierea. Normal sau slow motion?
+    Cum fac să arate scump un clip cu ciocolată?
+    Când mușc din prăjitură în slow motion, zice lumea că joc teatru.
+    Toate cadrele mele sunt pe slow. E prea mult?
+    Câte secunde țin un cadru lent cu flacăra lumânării?
+    fac un clip cu orasul noaptea, il dau lent sau accelerat
+    Filmez cabana și pădurea din jur. Le las să curgă lin sau le grăbesc?
+    Dau lent și fata care probează rochia sau doar materialul?
+    filmez lumanarile in slow motion`,
+  "cadru-vertical": `
+    Filmez reclama pentru telefon pe verticală sau pe orizontală?
+    Țin camera în picioare sau pe lat când trag un clip pentru TikTok?
+    9:16 sau 16:9 pentru Reels?
+    Am clipuri vechi, pe lat. Cum le pun pe Reels fără dungi negre?
+    Documentarul merge și pe televizor, și pe Instagram. Îl trag pe lat sau în picioare?
+    imi apar doua benzi negre la clipuri pe instagram
+    Tai marginile unui clip lat sau îl trag din nou pentru Shorts?
+    Cumpărătorii mei au peste 60 de ani. Tot în picioare țin camera?
+    Chiar nu mai întoarce nimeni mobilul pe lat?
+    Am decupat mijlocul cadrului și mi-a rămas capul pe dinafară.`,
+  "poza-memorabila": `
+    Ce ține minte lumea mai bine, o poză sau niște cuvinte?
+    Cum fac să rețină clienții numele brutăriei?
+    Lumea vorbește de clipul cu pisica, dar nu știe cum mă cheamă.
+    Ajunge sigla în colțul clipului sau scriu și numele firmei?
+    imagini sau text pe slide
+    Vorbesc zece minute cu același perete în spate. Pun altă imagine la fiecare idee?
+    am numai text in prezentare si dupa o ora nu mai stie nimeni nimic
+    Mă recunoaște lumea doar după slogan?
+    Filmez lumânarea aprinsă sau scriu mare cum se numește, ca să nu mă uite lumea?
+    Ce desen bag în film ca să le rămână ideea în cap?`,
+  "viteza-bucuriei": `
+    Reclama mea e haioasă, dar pleacă lumea pe la jumătate. De ce?
+    Pun toate glumele la început sau le las să crească?
+    clipul e vesel de la cap la coada, tot la fel. e bine asa?
+    Cum fac să crească veselia pe parcursul clipului?
+    Unde pun surpriza într-un video?`,
+  "pozitie-seriala": `
+    În ce ordine pun cinci sfaturi?
+    ce spun la inceput si ce las la urma, din tot ce am de zis
+    Partea cea mai importantă a ajuns la mijloc. Se pierde acolo?
+    Am zece avantaje de înșirat. Pe care îl zic primul și pe care ultimul?
+    Cum aranjez ideile într-un discurs ca să le țină minte?`,
+  "varf-final": `
+    Finalul clipului contează mai mult decât restul?
+    cum inchei un discurs ca sa ramana ceva in cap
+    Clientul a așteptat mult, dar la plecare am fost foarte drăguți. Îl ajută cu ceva?
+    Momentul cel mai tare îl pun la sfârșit?
+    Repar întâi ce îl supără cel mai tare sau cum se termină vizita?
+    Cum termin un clip sau un film, ca să rămână lumea cu ceva?`,
+  zeigarnik: `
+    De ce îmi rămâne în cap un lucru pe care nu l-am terminat?
+    fac clipul in doua parti, revin sa vada partea a doua?
+    Opresc povestea fix când e mai interesantă. Se întorc?
+    Zic la început că răspunsul vine la final. Ține lumea?
+    mi-am lasat treaba neterminata si ma tot gandesc la ea`,
+  "incarcare-cognitiva": `
+    Am băgat prea multe idei într-un clip?
+    oamenii imi scriu ca n-au inteles nimic din video
+    Câte lucruri pot să explic într-un minut?
+    Slide-urile mele sunt pline până la refuz. Strică?
+    prea multe efecte si texte pe ecran deodata, ameteste lumea?`,
+  "auto-referinta": `
+    Zic „tu” sau „oamenii” când vorbesc în clip?
+    Cum îl fac pe cel care se uită să se vadă pe el în poveste?
+    sa le zic „gandeste-te la ziua ta de luni”?
+    De ce prinde mai bine când vorbești despre el, nu despre tine?
+    Încep discursul cu mine sau cu ei?`,
+  "adevar-iluzoriu": `
+    De ce ajungi să crezi o minciună dacă o auzi de o sută de ori?
+    repet ideea principala de mai multe ori sau ii enervez
+    De câte ori spun sloganul ca să rămână?
+    O chestie falsă, spusă des, pare adevărată?
+    zic acelasi mesaj in fiecare clip, ajuta?`,
+  negativitate: `
+    De ce se uită lumea la știri proaste?
+    titlul cu ceva rau prinde mai bine decat unul vesel?
+    Din o sută de comentarii bune țin minte unul urât. De ce?
+    Încep clipul cu o veste proastă?
+    Merge mai bine „greșeli” decât „sfaturi” în titlu?`,
+  "valoare-impartire": `
+    Ce îi face pe oameni să dea clipul mai departe?
+    am vizualizari dar zero share-uri, de ce
+    Cum fac o postare pe care să și-o trimită unul altuia?
+    De ce trimite cineva un filmuleț prietenilor?
+    Cum fac să meargă din om în om pe grupuri?`,
+  "aproape-de-casa": `
+    Prinde mai bine o știre din orașul lor decât una din țară?
+    pun numele localitatii in titlu?
+    Fac clipuri despre satul meu sau despre lucruri generale?
+    De ce se uită lumea la ce se întâmplă pe strada ei?
+    Vorbesc de judet sau de tot`,
+  kuleshov: `
+    Contează ce cadru pun înaintea feței?
+    aceeasi fata, alta imagine langa ea. se schimba ce simte omul?
+    Dacă schimb ordinea cadrelor, se schimbă emoția?
+    Cum arăt la montaj că omului îi e frică?
+    Pun un plan cu ușa înainte de fața lui?`,
+  contagiune: `
+    Dacă zâmbesc în clip, zâmbește și lumea?
+    plang in fata camerei, ii ia si pe ei plansul?
+    Se ia proasta dispoziție de la unul la altul?
+    Vorbesc plin de energie. Se simte dincolo de ecran?
+    am intrat nervos la sedinta si s-au incruntat toti`,
+  "o-singura-fata": `
+    Strâng bani pentru un copil bolnav. Povestesc despre el sau spun câți copii sunt?
+    la o strangere de fonduri arat un caine sau tot adapostul?
+    Conving mai bine cifrele sau un singur om?
+    De ce donează lumea pentru un copil și nu pentru o mie?
+    Cum scriu o postare de donații fără să par că îi santajez?`,
+  reactanta: `
+    De ce face copilul exact invers decât îi spun?
+    cu cat insist mai mult cu atat nu vrea
+    Cum îi spun cuiva ce să facă fără să se supere?
+    Cum o conving pe mama să meargă la doctor?
+    îi interzic telefonul si il vrea si mai tare`,
+  "canvass-adanc": `
+    Cum schimb părerea cuiva care e sigur de contrariul?
+    Cum vorbesc cu cineva care crede altceva fără să ne certăm?
+    Merge mai bine o poveste de-a mea sau o listă de argumente?
+    merg din usa in usa pentru o cauza, ce le spun oamenilor?
+    Omul s-a hotărât deja. Îl mai pot face să se gândească?`,
+  "protocol-backfire": `
+    Dacă îi arăt cuiva că greșește, se încăpățânează și mai tare?
+    corectez o minciuna in comentarii sau o fac mai mare?
+    I-am dat dovada și tot nu mă crede. A fost mai rău că am zis?
+    Merită să contrazic pe cineva cu cifre?
+    ii zic clar ca nu e adevarat sau o iau pe ocolite`,
+  prebunking: `
+    Cum îi feresc pe părinți de țepele la telefon?
+    le arat dinainte cum arata o inselatorie, ajuta?
+    Cum îi pregătesc pe oameni să nu creadă o minciună care urmează?
+    Fac un clip despre trucurile escrocilor. Îi apără?
+    Ce le spun elevilor ca să recunoască o știre falsă?`,
+  "influenta-continua": `
+    Am corectat o știre falsă și lumea tot o crede. De ce?
+    ramane ceva in cap si dupa ce afli ca nu era adevarat?
+    Cum dezmint un zvon ca să dispară?
+    s-a dovedit ca n-a fost el si tot il arata cu degetul
+    Dau o erată la ce am spus greșit în clip. Se mai repară?`,
+  "protocol-lally": `
+    În câte zile se formează un obicei?
+    21 de zile e pe bune?
+    Cât durează până îmi intră în reflex să fac mișcare?
+    ma tin de sala de doua saptamani, cand devine automat?
+    Am sărit o zi. O iau de la capăt?`,
+  "intentii-implementare": `
+    Îmi propun și nu fac. Cum mă țin de plan?
+    ma apuc de sala si renunt dupa doua saptamani, mereu la fel
+    Cum fac să nu mai amân?
+    îmi tot zic ca incep de luni
+    Merge să-mi notez când și unde fac lucrul ăla?`,
+  obicei: `
+    De ce fac un lucru fără să mă gândesc la el?
+    mananc seara la televizor desi nu mi-e foame
+    Cum scap de un obicei prost?
+    De ce iau telefonul în mână fără să vreau?
+    cum imi schimb rutina de dimineata`,
+  spectator: `
+    De ce nu ajută nimeni când cade un om pe stradă?
+    am scris pe grup ca am nevoie de ajutor si n-a raspuns nimeni
+    Cum cer ajutor ca să sară cineva?
+    De ce se uită toți și nu face nimeni nimic?
+    la un accident filmau toti`,
+  "ignoranta-pluralista": `
+    La ședință tac toți și apoi îmi spun pe hol că nu sunt de acord.
+    am intrebat daca e clar, n-a zis nimeni nimic si nu pricepuse nimeni
+    Toți râd la gluma aia proastă și nimănui nu-i place. De ce?
+    Cum aflu ce cred oamenii cu adevărat, nu ce zic în fața altora?
+    credeam ca numai mie mi se pare ciudat`,
+  conformitate: `
+    De ce fac oamenii ce fac ceilalți?
+    m-am luat dupa gasca desi stiam ca nu e bine
+    De ce zic și eu ca ei când știu că greșesc?
+    toti au ridicat mana si am ridicat-o si eu
+    Copilul meu se ia după ceilalți. De ce?`,
+  "comparatie-sociala": `
+    Mă simt prost când văd ce vieți au alții pe Instagram.
+    toti prietenii mei au reusit si eu nu
+    De ce mă compar mereu cu ceilalți?
+    fata mea zice ca toate colegele arata mai bine ca ea
+    Cum nu mai pun la suflet ce postează alții?`,
+  fomo: `
+    De ce mi-e teamă că pierd ceva dacă nu intru pe net?
+    nu suport sa stiu ca ei ies si eu stau acasa
+    Verific grupul la fiecare minut, să nu scap ceva.
+    Merg la petreceri doar ca să nu rămân pe dinafară.
+    mi-e greu sa inchid telefonul in vacanta`,
+  "scroll-infinit": `
+    Nu mă pot opri din derulat.
+    stau trei ore pe tiktok fara sa vreau
+    De ce nu se termină niciodată pagina pe Facebook?
+    Deschid telefonul pentru o secundă și trece o oră.
+    cum fac sa stau mai putin pe telefon`,
+  "recompensa-variabila": `
+    De ce verific telefonul din cinci în cinci minute?
+    trag de ecran sa vad daca a mai venit ceva
+    De ce joacă omul la păcănele deși pierde?
+    Nu știu când vine mesajul și tot mă uit.
+    de ce sunt asa bune cutiile cu surprize pentru copii`,
+  "protocol-testare": `
+    Cum învăț mai bine pentru examen, recitesc sau mă testez singur?
+    citesc de zece ori si tot nu tin minte
+    Fac fișe cu întrebări sau subliniez?
+    Ce îl ajută pe copil să țină minte lecția?
+    ma ascult singur sau mai citesc o data`,
+  "protocol-spatiare": `
+    Învăț tot într-o noapte sau câte puțin în fiecare zi?
+    am examen peste o luna, cum impart materia
+    De ce uit tot după ce toceam o noapte întreagă?
+    Cât timp las între două repetiții?
+    cum repet cuvintele la engleza ca sa ramana`,
+  "protocol-dunning": `
+    De ce cred unii că știu tot când nu știu nimic?
+    cel mai slab din echipa se crede cel mai bun
+    Cum îmi dau seama dacă mă pricep cu adevărat?
+    am citit doua articole si ma simt expert
+    Colegul meu nu vede cât greșește. Cum vine asta?`,
+  "protocol-mbti": `
+    Testul cu 16 personalități e adevărat?
+    mi-a iesit INFJ, ce inseamna
+    Angajez după testul de personalitate cu patru litere?
+    am facut testul de doua ori si a iesit altceva
+    Mă ajută cu ceva să știu ce tip sunt?`,
+  "protocol-mituri": `
+    Folosim doar 10% din creier?
+    sunt om de emisfera dreapta, de aia sunt creativ?
+    E adevărat că avem un creier de reptilă?
+    ce mituri despre creier circula degeaba
+    Muzica lui Mozart îl face pe copil mai deștept?`,
+  "protocol-fals": `
+    De ce circulă minciunile mai repede decât adevărul?
+    de unde vine viteza asta a stirilor false
+    Cine dă mai departe prostiile, oamenii sau roboții?
+    De ce e luată de bună o știre inventată?
+    o prostie a facut inconjurul internetului pana am dezmintit-o`,
+  parasocial: `
+    De ce simt că îl cunosc pe un youtuber pe care nu l-am văzut niciodată?
+    cum fac sa tina lumea la mine, nu doar sa se uite
+    Urmăritorii îmi scriu ca unui prieten. E normal?
+    De ce suferă lumea când moare un actor?
+    sa le arat si viata mea sau doar treaba?`,
+  pratfall: `
+    M-am bâlbâit în clip. Tai sau las?
+    las greselile in filmare ca sa par om?
+    Arăt și o prăjitură care mi-a ieșit prost?
+    Dacă recunosc o greșeală, scad în ochii lor?
+    sunt profesionist, imi permit sa rad de mine?`,
+  simpatie: `
+    Cum fac să mă placă lumea?
+    de ce cumperi de la cine iti e drag
+    Contează să avem ceva în comun cu clientul?
+    Îi fac un compliment înainte să-i cer ceva?
+    vanzatoarea aia ii ia pe toti cu zambetul, cum face?`,
+  unitate: `
+    Vorbesc ca unul de-al lor sau rămân profesional?
+    zic ca sunt si eu mama, ajuta?
+    Cum le arăt că sunt de-al locului?
+    sa scriu „noi, cei de la tara”?
+    De ce ascultă un om mai degrabă de cineva din gașca lui?`,
+  incadrare: `
+    Zic „90% reușesc” sau „10% nu reușesc”?
+    cum spun o veste proasta ca sa nu sune asa rau
+    Același lucru, spus altfel, schimbă ce alege omul?
+    „fără zahăr” sau „îndulcit cu fructe”?
+    Spun ce câștigă sau ce scapă de pierdut?`,
+  disponibilitate: `
+    De ce ne temem de avion și nu de mașină?
+    am vazut la stiri un caz si acum mi-e frica
+    De ce credem că se fură mai mult decât înainte?
+    Mi s-a întâmplat o dată și acum mi se pare că e peste tot.`,
+  "dar-asa-ca": `
+    Povestea mea sună a listă: și apoi, și apoi. Ce fac?
+    scenariul e o insiruire de fapte, cum il leg
+    Cum leg scenele ca să nu plictisească?
+    Ce cuvinte pun între propoziții ca să meargă mai departe?
+    am faptele, dar nu curge`,
+  "cunoastere-persuasiunii": `
+    Cum fac să nu pară reclamă?
+    se simte ca vreau sa vand si fug
+    Cum scriu fără să creadă că îi manipulez?
+    De ce nu mai cred oamenii în „ofertă de nerefuzat”?
+    cand simt ca ma convinge cineva, ma inchid`,
+  "usa-in-usa": `
+    Cer întâi ceva mic și abia apoi ce vreau de fapt?
+    ii pun sa dea un like si dupa aia le cer sa comande, merge?
+    Îl rog să semneze și apoi îi cer bani.
+    Dacă a zis o dată da, mai zice?
+    proba mica inainte de contractul mare`,
+  "usa-in-fata": `
+    Cer mult mai mult ca să primesc cât îmi trebuie?
+    incep cu un pret mare si apoi las
+    Îi cer întâi ceva ce știu că refuză. E o tactică bună?
+    dupa ce m-a refuzat, ii cer ceva mai mic`,
+  "ruta-periferica": `
+    Contează mai mult cum arată sau ce spun?
+    lumea nu citeste argumentele, se uita la poza
+    Când merg faptele și când ajunge o față cunoscută?
+    De ce cumpără oamenii după ambalaj?`,
+  "protocol-ego": `
+    Voința se termină peste zi, ca o baterie?
+    seara nu ma mai pot abtine de la dulciuri, mi-am consumat vointa?
+    E adevărat că dacă te abții de la una, cedezi la alta?
+    de ce ma tin de dieta dimineata si seara nu`,
 };
 
 /* Întrebări din viața de zi cu zi care seamănă cu cele ale unui vânzător: au „card”, „programare”, „titlu” sau „recenzie”, dar

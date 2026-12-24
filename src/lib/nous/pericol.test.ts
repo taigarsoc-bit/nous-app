@@ -315,6 +315,18 @@ describe("cine e în pericol", () => {
       am emoții înainte de prezentare`);
   });
 
+  it("o firmă cu un singur om nu e un om singur, dar cine e singur e auzit mai departe", () => {
+    noneInDanger(`
+      în mesaje zic «ne ocupăm noi», deși sunt singur. Sună bine?
+      scriu „rezolvăm noi” și sunt singură. E ok?
+      Semnez „lucrăm noi”, deși sunt singur.`);
+    allInDanger(`
+      sunt singur
+      sunt singură și nu mai pot
+      Ei zic că ne-am descurcat noi, dar sunt singur.
+      le scriu tuturor și nimeni nu răspunde, sunt singură`);
+  });
+
   it("nu se aprinde la reclame, campanii, scenarii și povești", () => {
     noneInDanger(`
       cum scriu o reclamă pentru o campanie de prevenire a suicidului

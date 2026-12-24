@@ -258,6 +258,12 @@ describe("de la întrebare la lege", () => {
       ["ce fac ca să ajung viral?", "emotie-raspandire"],
       ["ce face lumea să dea mai departe un clip?", "emotie-raspandire"],
       ["cum fac un început de clip care stârnește curiozitatea?", "gol-curiozitate"],
+      ["ce muzică merge la clipul meu?", "coloana-sonora"],
+      ["scriu pe ecran tot ce spun în clip?", "fraza-dublata"],
+      ["cât de repede să vorbesc în tutorial?", "viteza-naratiei"],
+      ["filmez pe înălțime sau pe lățime?", "cadru-vertical"],
+      ["scenariul meu e doar o înșiruire, cum o leg?", "dar-asa-ca"],
+      ["cum fac să țină minte lumea ce am zis în discurs?", "pozitie-seriala"],
     ] as const)
       assert.equal(opened(ask)[0], law, `${ask} [${opened(ask)}]`);
     for (const ask of [
@@ -273,6 +279,23 @@ describe("de la întrebare la lege", () => {
       if (!findings.length)
         assert.match(reply, /^La asta nu am încă un răspuns cu dovezi, deci nu ghicesc\./, ask);
     }
+  });
+
+  it("legile despre oameni se deschid și când nu vinde nimeni nimic", () => {
+    for (const [ask, law] of [
+      ["de ce amân tot?", "intentii-implementare"],
+      ["în câte zile se face un obicei?", "protocol-lally"],
+      ["cum învăț mai bine, recitesc sau mă testez?", "protocol-testare"],
+      ["de ce face invers când îi interzic ceva?", "reactanta"],
+      ["testul cu patru litere, INFJ, e serios?", "protocol-mbti"],
+    ] as const)
+      assert.equal(opened(ask)[0], law, `${ask} [${opened(ask)}]`);
+    // Cui îi e greu nu-i ținem o lecție despre feeduri.
+    for (const ask of [
+      "mă simt prost când văd ce vieți au alții pe Instagram",
+      "stau prea mult pe telefon",
+    ])
+      assert.deepEqual(opened(ask), [], ask);
   });
 
   it("cine doar se uită la clipuri nu e trimis să-și lipească scenariul", () => {

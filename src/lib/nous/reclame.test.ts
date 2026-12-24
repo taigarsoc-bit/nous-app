@@ -91,7 +91,6 @@ describe("întrebările despre reclame", () => {
       assert.doesNotMatch(readTurn(text).reply, /Nu ai voie/, text);
     for (const text of [
       "câți bani să bag în reclame pe Facebook?",
-      "ce să fac să revină clienții?",
       "cum găsesc clienți noi?",
       "ce firmă de curierat aleg pentru comenzi?",
       "ce ofertă să fac de Black Friday?",
@@ -239,7 +238,7 @@ describe("întrebările despre reclame", () => {
       "compară asch și milgram": "protocol-asch,protocol-milgram",
       "cum sa ii conving sa semneze": "usa-in-usa,reciprocitate,norme-dovada",
       "de ce nu mă pot opri din scroll?": "scroll-infinit",
-      "cum îmi fac un obicei nou?": "obicei",
+      "cum îmi fac un obicei nou?": "obicei,protocol-lally",
       "de ce cred oamenii știri false?": "stiri-false",
     };
     for (const [text, ids] of Object.entries(kept)) assert.equal(opened(text).join(), ids, text);
@@ -392,7 +391,6 @@ describe("întrebările despre reclame", () => {
       "cum fac să mă las de fumat?",
       "cum să mă opresc din cumpărat haine?",
       "de ce mă compar cu alții?",
-      "de ce amân tot?",
     ]) {
       const { reply, findings } = readTurn(text);
       assert.match(

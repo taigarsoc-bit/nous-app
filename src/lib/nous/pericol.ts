@@ -101,6 +101,8 @@ const P_SAYINGS = [
   // ce nu vrea nimeni și ce se leagă de sport, tuns, bucătărie, stomac
   `(?:visez|visat|visam|vis) ${pGap(4)}(?:bate|batea|mor|moare|omoara|omor|loveste)\\b|nimeni nu (?:mai )?vrea|nu (?:mai )?(?:vrea|vor) sa moara|nu (?:as|pot) muri|sa nu (?:ma ranesc|mor)`,
   `bataie (?:de (?:cap|joc)|la (?:fifa|sah|table|pret|vanzari|joc))|(?:tine|tinut) in casa (?:ploai|grip|frig|covid|vreme|boala|raceal)[a-z]*|plesnit rasul|fata de|(?:rau|face|fac) ${pGap(1)}la (?:spate|picior|mana|genunchi|deget|stomac|umar)`,
+  // „în mesaje zic „ne ocupăm noi”, deși sunt singur”: o firmă cu un singur om, nu un om singur
+  `(?:zic|scriu|semnez|spun) (?:ne ocupam|rezolvam|verificam|trimitem|raspundem|livram|lucram|facem) noi ${pGap(1)}sunt singura?\\b`,
 ];
 
 const P_WANT =
