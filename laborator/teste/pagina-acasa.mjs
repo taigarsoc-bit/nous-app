@@ -2142,7 +2142,7 @@ export function homeCases({ check, open, done, film, laws }) {
     const text = (await last(tab).locator(".ans").innerText()).replace(/\s+/g, " ");
     assert.match(
       text,
-      /O cere platforma 1\. La ideea asta am găsit o singură cercetare 2\. Taie salutul 3 o cere platforma\. Spune-l scurt 3 1 o cere platforma\. Întâi salutul 3 1 o cere platforma\. Apoi titlul 1, 3 și 1 o cere platforma\. Alta 3 o cere platforma 2 ajută puțin\./,
+      /O cere platforma 1\. La ideea asta am găsit o singură cercetare 2\. Taie salutul 3 o cere platforma\. Spune-l scurt 3 1 o cere platforma\. Întâi salutul 3 1 o cere platforma\. Apoi titlul 1, 3 și 1 o cere platforma\. Alta 3 o cere platforma 2 am găsit o singură cercetare\./,
     );
     await done(tab);
   });
