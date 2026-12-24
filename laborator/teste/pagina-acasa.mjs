@@ -2210,8 +2210,12 @@ export function homeCases({ check, open, done, film, laws }) {
     await asAd(first);
     await say(first, AD);
     await say(first, AD);
-    const db = await base(first);
-    assert.equal(new Set((await talk(first)).map((m) => m.doc)).size, 1);
+    /* acum al doilea mesaj are analiza lui; în discuțiile mai vechi, amândouă duc la prima */
+    const db = await base(first),
+      [one, ...rest] = Object.keys(db.ads);
+    assert.equal(rest.length, 1);
+    delete db.ads[rest[0]];
+    for (const m of Object.values(db.discutii)[0].mesaje) m.doc = `ads/${one}`;
     await first.close();
     const tab = await open("?ms=5#", true, { db });
     await tab.click("#hTalk details.old > summary");
