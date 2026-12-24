@@ -621,8 +621,9 @@ function fKnow(doc) {
     now = flatR(noua?.copie || ""),
     /* „−40%” nu e în „arde 40 de ore”; ce așteaptă răspunsul lui n-a intrat oricum */
     held = new Set(wait.values()),
-    kept = (t) =>
-      !held.has(t) && now.includes(` ${flatR(t).trim().split(" ").slice(0, 5).join(" ")} `),
+    within = (all, t) => all.includes(` ${flatR(t).trim().split(" ").slice(0, 5).join(" ")} `),
+    kept = (t) => !held.has(t) && within(now, t),
+    pics = flatR(adOnPhotos(doc)),
     said = [];
   for (const t of [
     ...failed
@@ -647,7 +648,8 @@ function fKnow(doc) {
   /* ce a rămas pe dinafară se spune ca scos; ce a scăpat și în varianta nouă, ca de scos */
   const top = said.slice(0, 4),
     still = noua ? top.filter(kept) : [],
-    gone = top.filter((t) => !still.includes(t));
+    seen = noua ? top.filter((t) => !still.includes(t) && within(pics, t)) : [],
+    gone = top.filter((t) => ![...still, ...seen].includes(t));
   if (gone.length)
     out.push(
       noua
@@ -657,6 +659,10 @@ function fKnow(doc) {
   if (still.length)
     out.push(
       `${q(still)} ${still.length === 1 ? "e" : "sunt"} și în varianta nouă: ți se poate cere dovada și poți lua amendă. Fără dovadă, scoate ${still.length === 1 ? "propoziția" : "propozițiile"}.`,
+    );
+  if (seen.length)
+    out.push(
+      `${q(seen)} ${seen.length === 1 ? "a rămas" : "au rămas"} pe poză: ți se poate cere dovada și poți lua amendă. Fără dovadă, schimbă și poza.`,
     );
   const owes = (w) =>
     R_PAGES.includes(doc.kind) &&

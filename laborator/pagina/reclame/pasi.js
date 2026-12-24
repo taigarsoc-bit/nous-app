@@ -54,6 +54,16 @@ const adTexts = (doc) => {
   const T = doc.analysis?.look?.texts;
   return Array.isArray(T) ? T.filter(isObj) : undefined;
 };
+/* Ce scrie pe poze lângă varianta nouă. Textul propus ține locul vorbelor de pe o singură poză; la mai multe nu se știe care, deci
+   rămân toate. */
+const adOnPhotos = (doc) => {
+  const now = txtOf(doc.analysis?.rewrite?.image?.text),
+    T = (adTexts(doc) || []).filter((x) => txtOf(x.t));
+  return [
+    ...(now ? [now] : []),
+    ...(now && new Set(T.map((x) => x.i ?? 1)).size < 2 ? [] : T.map((x) => x.t)),
+  ].join("\n");
+};
 /* tot ce a spus autorul, inclusiv pe imagine: după asta se judecă ce e nou într-o variantă */
 const adSource = (doc) => ({
   ...adInput(doc),
@@ -877,17 +887,23 @@ function adStayed(own, piece) {
     said = adSents(adWholePiece(own));
   return size(said.filter((t) => now.includes(flatR(t)))) / (size(said) || 1);
 }
-/* „A ta e deja tare” se spune doar despre un text care e chiar al lui: a câștigat, iar varianta de sus e tot ea. Când avea ceva
-   ce nu poate rămâne, finala poate fi scrisă cu totul altfel. */
+/* „A ta e deja tare” se spune doar despre un text care e chiar al lui: a câștigat, iar varianta de sus e tot ea. Finala poate fi
+   scrisă cu totul altfel sau poate pune trei rânduri noi în fața propoziției lui. */
 function adOwnKept(doc) {
   const R = doc.analysis?.rewrite,
     own = R?.omul?.win === "autor" && !R.due && isObj(R.main) && adOwn({ doc });
   if (!own) return false;
   /* fie au rămas cele mai multe propoziții ale lui, fie ce a rămas e scris aproape numai cu vorbele lui */
-  const [his, now] = [own, R.main].map((x) => flatR(adWholePiece(x)).trim().split(" "));
+  const [his, now, all] = [
+      adWholePiece(own),
+      adWholePiece(R.main),
+      `${doc.head}\n${adText(doc)}`,
+    ].map((t) => flatR(t).trim().split(" ")),
+    /* cât din ce se vede acum e scris cu vorbele lui; la o pagină, din toată pagina */
+    share = now.filter((w) => his.includes(w) || all.includes(w)).length / now.length;
   return (
-    adStayed(own, R.main) >= 0.6 ||
-    (now.length * 2 >= his.length && now.filter((w) => his.includes(w)).length >= now.length * 0.85)
+    (share >= 0.6 && adStayed(own, R.main) >= 0.6) ||
+    (now.length * 2 >= his.length && share >= 0.85)
   );
 }
 /* A câștigat varianta autorului: dacă modelul a rescris-o, iar nimic nu cerea asta, se întoarce exact cum era. La o pagină

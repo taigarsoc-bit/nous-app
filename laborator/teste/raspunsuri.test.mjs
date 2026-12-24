@@ -456,6 +456,22 @@ describe("răspunsul la întrebarea de pe fișă", () => {
     // Scurtat mult, dar numai cu vorbele lui: tot al lui e.
     assert.match(see("Rucsac de 20 de litri. Livrarea 19 lei.", ["x"]), /schimbat doar ce scrie/);
     assert.match(see("Urci cu mâinile libere. 119 lei.", ["x"]), /e scrisă din nou/);
+    // Propozițiile lui sunt toate acolo, dar cele mai multe rânduri sunt scrise de altcineva.
+    const doc = claim({
+      idea: "a",
+      head: "Urci scările cu mâinile libere",
+      body: "Te-ai dus după pâine și te întorci ca un jongler: chei în dinți, telefon sub bărbie, plasa pe deget. Pune totul în spate și deschide ușa ca un om liniștit. Rucsac de oraș, 20 de litri. 119 lei.",
+      plus: [],
+    });
+    Object.assign(doc, { head: "", raw: "Rucsac de oraș, 20 de litri. 119 lei." });
+    Object.assign(doc.analysis.rewrite, { omul: { win: "autor", n: 3 }, changed: ["x"] });
+    assert.deepEqual(
+      [home.hCard(doc).noua.own, home.hCard(doc).noua.titlu],
+      [false, "Reclama ta, mai puternică"],
+    );
+    assert.match(home.secRewriteR(doc), /e scrisă din nou/);
+    Object.assign(doc.analysis.rewrite.main, { head: "Rucsacul tău de oraș", body: doc.raw });
+    assert.equal(home.hCard(doc).noua.own, true);
   });
   it("„sunt deja rezolvate” se spune doar când chiar sunt: nu la livrarea unei pagini, nici la ce scrie pe poză", () => {
     const see = (more, main, rewrite = {}) => {
@@ -488,6 +504,40 @@ describe("răspunsul la întrebarea de pe fișă", () => {
     // Cu alt text pe poză, chiar e rezolvat.
     const fixed = see(tea, warm, { image: { keep: [], change: [], text: "Ceai de casă" } });
     assert.match(fixed, /deja rezolvat[^]*nu mai e aici/);
+    // Un singur text propus nu acoperă două poze.
+    const both = [
+      { i: 1, t: "Vindecă răceala în 2 zile" },
+      { i: 2, t: "Slăbești 5 kg în 7 zile" },
+    ];
+    const two = see({ ...tea, pics: 2, look: { pics: 2, texts: both } }, warm, {
+      image: { keep: [], change: [], text: "Ceai de casă" },
+    });
+    assert.match(two, /De schimbat în varianta ta/);
+    assert.doesNotMatch(two, /deja rezolvat|nu mai e aici/);
+  });
+  it("o promisiune rămasă pe poză nu se dă drept scoasă", () => {
+    const boast = "Cea mai ieftină miere din țară",
+      know = (image, texts = [{ i: 1, t: boast }]) => {
+        const doc = Object.assign(claim({ body: "Miere de salcâm. 119 lei.", plus: [] }), {
+          kind: "pagina-produs",
+          raw: "Miere de salcâm. 119 lei.",
+          pics: texts.length,
+        });
+        doc.analysis.look = { pics: texts.length, texts };
+        doc.analysis.claims.items = [{ ce: boast, fel: "comparație", risc: "mare" }];
+        doc.analysis.rewrite.image = { keep: [], change: [], text: image };
+        return home.hCard(doc).stiut.join("\n");
+      };
+    assert.match(know(null), /„Cea mai ieftină miere din țară” a rămas pe poză/);
+    assert.doesNotMatch(know(null), /pe dinafară/);
+    assert.match(know("Miere de salcâm"), /Am lăsat pe dinafară „Cea mai ieftină/);
+    assert.match(
+      know("Miere", [
+        { i: 1, t: boast },
+        { i: 2, t: "Borcan" },
+      ]),
+      /a rămas pe poză/,
+    );
   });
   it("„Altă idee” vine fără ce a găsit a doua citire în plus; dacă nu mai e întreagă, nu vine", () => {
     const plus = [{ t: "Căptușit cu lână de merinos", w: "nu scrie" }],

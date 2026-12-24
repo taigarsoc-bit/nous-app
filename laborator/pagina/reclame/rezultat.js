@@ -55,12 +55,11 @@ function adStopItem(doc, r, { fix, mixed, live }) {
     ev = adLaw(r, doc.kind).ev;
   return `<li><b>${esc(M.bad)}</b>${mixed && ev !== "lege" ? ` <span class="tag">${esc(ev)}</span>` : ""}<div>${esc(upFirst(adDot(r.detail)))}${judged ? ' <span class="small">(citit de Claude)</span>' : ""}</div>${fix?.rewrite ? `<div><b>Mai bine:</b> ${esc(fix.rewrite)}</div>` : more ? `<div>${esc(more)}</div>` : ""}${k ? adTickHtml(doc, k, live) : ""}</li>`;
 }
-/* Ce mai pică la varianta nouă așa cum ajunge la oameni: cu răspunsurile puse în ea și cu ce scrie pe poză. Cât pe poză nu e
-   propus alt text, rămâne cel de acum. */
+/* ce mai pică la varianta nouă așa cum ajunge la oameni: cu răspunsurile puse în ea și cu ce scrie pe poze */
 function adLeft(doc) {
   const R = doc.analysis?.rewrite,
     x = adPieces(R)[0],
-    onImage = txtOf(R?.image?.text) || (adTexts(doc) || []).map((t) => t.t).join("\n");
+    onImage = adOnPhotos(doc);
   return x ? adScore(doc, { ...(x === R.main ? adFilled(doc) : x), onImage }).left : null;
 }
 /* Spus liniștit: ce e, cum se repară și dacă varianta nouă l-a rezolvat deja. */
@@ -288,12 +287,7 @@ function adCapHtml(R, title, now = "Acum") {
 /* Ce oprea varianta autorului și nu mai e în cea nouă. Se spune doar ce se poate vedea: o regulă numărată care acum trece sau,
    la una citită de Claude, cuvintele citate care au dispărut. */
 function adMended(doc, R) {
-  const now = flatR(
-      [
-        adWholePiece(adFilled(doc)),
-        txtOf(R.image?.text) || (adTexts(doc) || []).map((t) => t.t).join("\n"),
-      ].join("\n"),
-    ),
+  const now = flatR([adWholePiece(adFilled(doc)), adOnPhotos(doc)].join("\n")),
     left = new Set((adLeft(doc) || []).map((r) => r.id)),
     gone = (r) => {
       const q = [...adQuoted(r.detail).matchAll(/„([^”]*)”/g)].map((m) => flatR(m[1]));
