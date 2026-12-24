@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { readTurn } from "./agent.ts";
 import { entryById } from "./catalog.ts";
-import { hasCountedN, leadProtocol } from "./protocol.ts";
+import { lawStatusById } from "./data/statut.ts";
+import { hasCountedN, lawStatus, leadProtocol } from "./protocol.ts";
 import { adLawIds, clearLimit } from "./reclame.ts";
 
 const opened = (text: string) => readTurn(text).findings.map((item) => item.entry.id);
@@ -63,7 +64,7 @@ describe("întrebările despre reclame", () => {
     );
     assert.match(
       readTurn("ce poză să pun la produs?").reply,
-      /Cât de sigur: e adevărat, dar mișcă puțin\. /,
+      /Cât de sigur: ajută puțin sau s-a văzut într-un singur studiu\. /,
     );
     for (const text of [
       "vând creme, pot să scriu că vindecă acneea?",
@@ -204,7 +205,7 @@ describe("întrebările despre reclame", () => {
       "să ofer retur gratuit?": "retur-usor",
       "să fac o glumă în reclamă?": "gluma-si-produsul",
       "să pun o femeie dezbrăcată în reclamă?": "momeala-sexuala",
-      "ce fac cu stocul nevândut?": "scarcitate",
+      "am patru bucăți în stoc, scriu asta?": "scarcitate",
     };
     for (const [text, id] of Object.entries(asked)) assert.equal(opened(text)[0], id, text);
   });
@@ -246,8 +247,8 @@ describe("întrebările despre reclame", () => {
 
   it("spun întâi cât de sigură e legea, apoi o limită care se înțelege singură", () => {
     const words = {
-      ține: "ține la repetare",
-      mic: "e adevărat, dar mișcă puțin",
+      ține: "ține în studii",
+      mic: "ajută puțin sau s-a văzut într-un singur studiu",
       contestat: "studii bune se contrazic",
       mort: "nu s-a confirmat",
     };
@@ -261,9 +262,8 @@ describe("întrebările despre reclame", () => {
       const said = reply.split("\n").filter((line) => line.startsWith("Cât de sigur: "));
       assert.equal(said.length, findings.length, text);
       findings.forEach(({ entry }, i) => {
-        const lead = leadProtocol(entry.protocols);
-        const status =
-          lead && hasCountedN(lead.n) ? words[lead.status] : "nu are un studiu cu oameni numărați";
+        const known = lawStatus(entry);
+        const status = known ? words[known] : "nu are un studiu cu oameni numărați";
         assert.ok(said[i].startsWith(`Cât de sigur: ${status}. `), `${entry.id}: ${said[i]}`);
       });
     }
@@ -274,6 +274,46 @@ describe("întrebările despre reclame", () => {
         entryById.get(id)?.limits.includes(start),
         `limita legii ${id} s-a schimbat: alege altă propoziție în clearLimit`,
       );
+  });
+
+  it("statutul pus pe lege doar o coboară, iar studiul arătat lângă el e chiar cel care îl are", () => {
+    const steps = ["ține", "mic", "contestat", "mort"];
+    for (const [id, status] of Object.entries(lawStatusById)) {
+      const entry = entryById.get(id);
+      assert.ok(entry, id);
+      const best = leadProtocol(entry.protocols)!;
+      assert.ok(hasCountedN(best.n), id);
+      assert.ok(steps.indexOf(status) > steps.indexOf(best.status), `${id}: ${best.status}`);
+      assert.equal(lawStatus(entry), status, id);
+    }
+    const shown = (id: string) => {
+      const entry = entryById.get(id)!;
+      return leadProtocol(entry.protocols, entry.statut)!.cite;
+    };
+    assert.match(shown("autoritate"), /^Knoll/);
+    assert.match(shown("reactanta"), /^Brehm, Stires/);
+    assert.match(shown("usa-in-fata"), /^O’Keefe/);
+  });
+
+  it("nu spun că o lege ține când studiul ei e mic și nerepetat, când ajută puțin sau când a încercat altceva", () => {
+    for (const [text, id] of [
+      ["Dacă îi fac clientului un cadou, cumpără apoi?", "reciprocitate"],
+      ["Vorbesc ca unul de-al lor sau rămân profesional?", "unitate"],
+      ["Merge frica în reclame?", "apel-frica"],
+    ] as const) {
+      const { reply, findings } = readTurn(text);
+      const at = findings.findIndex(({ entry }) => entry.id === id);
+      assert.ok(at >= 0, `${text} [${opened(text)}]`);
+      const said = reply.split("\n").filter((line) => line.startsWith("Cât de sigur: "));
+      assert.match(
+        said[at],
+        /^Cât de sigur: ajută puțin sau s-a văzut într-un singur studiu\. /,
+        id,
+      );
+    }
+    const { reply } = readTurn("De ce face copilul exact invers decât îi spun?");
+    assert.match(reply, /Cât de sigur: studii bune se contrazic\. /);
+    assert.doesNotMatch(reply, /ține la repetare|ține în studii/);
   });
 
   it("o reclamă la persoana întâi sau despre clienți se citește ca o reclamă", () => {

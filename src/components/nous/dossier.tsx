@@ -1,6 +1,6 @@
 import { domainLabel, entries, getEntry } from "@/lib/nous/catalog";
 import { useNous } from "@/lib/nous/store";
-import { hasCountedN, leadProtocol, sampleNote } from "@/lib/nous/protocol";
+import { hasCountedN, lawStatus, leadProtocol, sampleNote, statusLabel } from "@/lib/nous/protocol";
 import { startStudyClock } from "@/components/nous/chronometer";
 import type { NousSearch } from "@/lib/nous/types";
 import { Btn, Kicker, Panel } from "@/components/nous/ui";
@@ -22,13 +22,6 @@ function backLabel(back: NousSearch["view"], trail?: string) {
   if (back === "caiet") return "Înapoi la caiet";
   return "Înapoi la hartă";
 }
-
-const statusLabel = {
-  ține: "Ține",
-  mort: "Nu s-a ținut",
-  mic: "Efect mic",
-  contestat: "Contestat",
-} as const;
 
 const blocks = [
   ["recognize", "Cum recunoști"],
@@ -55,7 +48,8 @@ export function Dossier({
   nod?: string;
 }) {
   const entry = getEntry(id);
-  const lead = entry ? leadProtocol(entry.protocols) : undefined;
+  const lead = entry ? leadProtocol(entry.protocols, entry.statut) : undefined;
+  const sure = entry ? lawStatus(entry) : undefined;
   const saved = useNous((state) => state.saved);
   const notes = useNous((state) => state.notes);
   const toggleSaved = useNous((state) => state.toggleSaved);
@@ -79,7 +73,10 @@ export function Dossier({
     return (
       <Panel>
         <p>Intrarea nu există în atlas.</p>
-        <a href={dossierBack(back, trail, lab, nod)} className="mt-4 inline-flex min-h-11 items-center text-sm text-muted">
+        <a
+          href={dossierBack(back, trail, lab, nod)}
+          className="mt-4 inline-flex min-h-11 items-center text-sm text-muted"
+        >
           {backLabel(back, trail)}
         </a>
       </Panel>
@@ -109,11 +106,16 @@ export function Dossier({
       </header>
       <Panel>
         <Kicker>Ce poți ține</Kicker>
+        <p className="mt-2 font-mono text-xs text-accent">
+          {sure ? `Cât de sigur: ${statusLabel[sure].toLowerCase()}` : "Cât de sigur: fără N"}
+        </p>
         <p className="nous-read mt-2 text-sm text-fg">
           {lead && hasCountedN(lead.n) ? `Cine: ${lead.n}` : "Cine: nu e un N citit pe fișa asta."}
         </p>
         <p className="nous-read mt-2 text-sm text-muted">
-          {lead ? `Ce s-a măsurat: ${lead.result}` : "Ce s-a măsurat: fișa nu are încă un protocol."}
+          {lead
+            ? `Ce s-a măsurat: ${lead.result}`
+            : "Ce s-a măsurat: fișa nu are încă un protocol."}
         </p>
         <p className="nous-read mt-2 text-sm text-muted">Unde se oprește: {entry.limits}</p>
         <div className="mt-3 flex flex-wrap gap-2">
@@ -158,11 +160,17 @@ export function Dossier({
           </Panel>
         ) : (
           <div className="flex flex-wrap items-center gap-3">
-            <Btn variant={kept ? "solid" : "ghost"} onClick={() => (kept ? setDropping(true) : toggleSaved(entry.id))}>
+            <Btn
+              variant={kept ? "solid" : "ghost"}
+              onClick={() => (kept ? setDropping(true) : toggleSaved(entry.id))}
+            >
               {kept ? "Păstrat în caiet" : "Păstrează în caiet"}
             </Btn>
             {kept && (
-              <a href="?view=caiet" className="inline-flex min-h-11 items-center text-sm text-muted">
+              <a
+                href="?view=caiet"
+                className="inline-flex min-h-11 items-center text-sm text-muted"
+              >
                 Deschide caietul
               </a>
             )}
@@ -184,7 +192,9 @@ export function Dossier({
             <Panel key={`${item.cite}|${item.n}`}>
               <div className="flex items-start justify-between gap-3">
                 <p className="min-w-0 font-mono text-xs text-subtle">{item.cite}</p>
-                <p className="shrink-0 font-mono text-xs text-accent">{hasCountedN(item.n) ? statusLabel[item.status] : "Fără N"}</p>
+                <p className="shrink-0 font-mono text-xs text-accent">
+                  {hasCountedN(item.n) ? statusLabel[item.status] : "Fără N"}
+                </p>
               </div>
               <p className="mt-2 text-sm text-muted tabular-nums">{sampleNote(item.n)}</p>
               <p className="nous-read mt-2 text-sm">{item.result}</p>
@@ -255,7 +265,12 @@ export function Dossier({
               <div key={item.id} className="rounded-sm border border-line px-3 py-3">
                 <p className="nous-read text-sm text-fg">{item.body}</p>
                 <p className="mt-2 font-mono text-xs text-subtle">
-                  {new Date(item.at).toLocaleString("ro-RO", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
+                  {new Date(item.at).toLocaleString("ro-RO", {
+                    day: "numeric",
+                    month: "short",
+                    hour: "2-digit",
+                    minute: "2-digit",
+                  })}
                 </p>
                 {pending === item.id ? (
                   <div className="mt-3 flex flex-col gap-2">
@@ -276,7 +291,11 @@ export function Dossier({
                     </div>
                   </div>
                 ) : (
-                  <Btn className="mt-3 self-start" variant="ghost" onClick={() => setPending(item.id)}>
+                  <Btn
+                    className="mt-3 self-start"
+                    variant="ghost"
+                    onClick={() => setPending(item.id)}
+                  >
                     Șterge
                   </Btn>
                 )}

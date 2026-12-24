@@ -352,7 +352,7 @@ export const researchById: Record<string, Protocol[]> = {
       n: "81 de studenți recrutați, 77 analizați",
       result:
         "După o cola nesolicitată, oamenii au cumpărat în medie 1,73 bilete de tombolă, față de 1,08 când cola o dăduse experimentatorul și 0,92 fără cadou. Efectul a ținut și când confederatul fusese neplăcut. Eșantionul e mic și numai bărbați.",
-      status: "ține",
+      status: "mic",
     },
   ],
   simpatie: [

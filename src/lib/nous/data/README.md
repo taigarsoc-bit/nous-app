@@ -43,6 +43,9 @@ Forma e în `../types.ts` (`Entry`); un exemplu bine scris e primul din `batch-s
 - `contestat`: studii bune se contrazic
 - `mort`: s-a repetat și n-a mai ieșit
 
+Statutul unei legi e cel al studiului ei cel mai bun. Dacă asta ar spune prea mult, îl cobori în `statut.ts`, fără să umbli la
+studiu: când efectul se repetă, dar e mic, sau când studiul acela a încercat altceva decât spune legea.
+
 Când nu ești sigur, alegi treapta mai joasă. Același studiu are același text la `cite` și același statut peste tot. Dacă
 schimbi statutul unei legi, scrii de ce în `invatat/decizii/`, cu `tema: lege:NUME` și `hotarare: statut-schimbat`; altfel
 verificarea oprește.

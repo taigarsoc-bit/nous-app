@@ -158,7 +158,8 @@ discurs! prezentar! slide! in_fata_salii! toast_ tin_o_vorba! auditoriu! in_publ
 share! dea_mai_departe! dau_mai_departe trimit_mai_departe distribuie
 tin_minte tina_minte tine_minte ramana_in_cap ramane_in_cap uita_tot
 obicei rutina reflex ma_tin_de aman_ amanat
-cafea_pe_zi! pe_zi_sau! pe_luna_sau! regula_lui! +! g_m_! in_cutie! la_set! gura_apa! inchid_oamenii! sunt_oamenii_pe!`
+cafea_pe_zi! pe_zi_sau! pe_luna_sau! regula_lui! +! g_m_! in_cutie! la_set! gura_apa! inchid_oamenii! sunt_oamenii_pe!
+meniu! meniul! meniuri! feluri_! bucatar!`
   .trim()
   .split("\n")
   .map((row) => row.split(" ").map((word) => ({ start: qStart(word), trade: word.endsWith("!") })));
@@ -179,7 +180,7 @@ const Q_SIDES = `
 12 reclam ofert titl
 11 furniz
 10 vanz vand_ pretul arat_ recenz gratis_
-9 comenz scriu_ pret_ omul_ omului_ clic o_stea_ #_stea_
+9 meniu comenz scriu_ pret_ omul_ omului_ clic o_stea_ #_stea_
 8 newsletter test_ zic_ firma_ varianta postar google_ negoc pagin influenc cosul suma_ comenzi_
 7 vandut lumea_ oameni ca_sa_ sa_zic firmei_ reducer produs postez_ pun_ buton ##% mail comentar in_poza_ livr verific
 7 ofer_ clip_ clipul clipuri vizualiz viral hook contraofert dau_un_
@@ -363,7 +364,7 @@ const Q_SELLER =
   / (?:client|reclam(?!at)|magazin|produsul|produse|vand |(?:am|au|s a) vandut|vandut (?:mai|nimic|doar|numai)|vind[ea] |vanz|comenzi|recenz|newsletter|campani|olx|furnizor|abonati|postare|pret(?:ul|uri)|reducer|oferta|livrar|colet|titlul |site ul meu|pagina mea)/;
 /** Ajută pe oricine, nu doar pe cine vinde: la ele ajunge și o întrebare despre viața cuiva. */
 const Q_FOR_ANYONE =
-  "cerere-nerostita cerere-de-aproape presupunerea-defectului reactanta canvass-adanc protocol-backfire prebunking influenta-continua protocol-lally intentii-implementare obicei spectator ignoranta-pluralista conformitate protocol-testare protocol-spatiare protocol-dunning protocol-mbti protocol-mituri protocol-fals protocol-ego adevar-iluzoriu disponibilitate zeigarnik negativitate contagiune parasocial procente-nascocite".split(
+  "o-singura-fata cerere-nerostita cerere-de-aproape presupunerea-defectului reactanta canvass-adanc protocol-backfire prebunking influenta-continua protocol-lally intentii-implementare obicei spectator ignoranta-pluralista conformitate protocol-testare protocol-spatiare protocol-dunning protocol-mbti protocol-mituri protocol-fals protocol-ego adevar-iluzoriu disponibilitate zeigarnik negativitate contagiune parasocial procente-nascocite".split(
     " ",
   );
 /** „Cum negociez salariul?” cere legile despre negociere și la cineva care nu vinde nimic; „mi-e frică de negocierea cu
@@ -372,7 +373,7 @@ const Q_BARGAINING = ["cifra-indrazneata", "jumatatea-drumului", "trei-secunde"]
 const Q_BARGAINS = /^ (?:si |dar )?(?:cum|cat|ce|cu (?:cat|ce)) .*(?:negoci|tocm|targui)/;
 /** Legi despre oameni, care au aici și întrebări despre reclame. Celelalte legi de aici sunt numai pentru cine vinde. */
 const Q_ABOUT_PEOPLE =
-  "ancorare norme-dovada autoritate apel-frica transport-narativ aversiune-pierdere expunere-mera restorff frictiune reciprocitate emotie-raspandire gol-curiozitate viteza-bucuriei pozitie-seriala varf-final incarcare-cognitiva auto-referinta valoare-impartire aproape-de-casa kuleshov o-singura-fata pratfall simpatie unitate incadrare dar-asa-ca cunoastere-persuasiunii usa-in-usa usa-in-fata ruta-periferica rasturnari anecdota-si-procentul pestisorul-auriu deznodamant-dezvaluit ghicitul-prealabil amanuntul-savuros fraza-dublata semnalizare-vizuala blestemul-cunoasterii lectura-continuata etalon-familiar neuro-ornament poza-memorabila viteza-naratiei versuri-sub-text coloana-sonora comparatie-sociala fomo scroll-infinit recompensa-variabila".split(
+  "ancorare norme-dovada autoritate apel-frica transport-narativ aversiune-pierdere expunere-mera restorff frictiune reciprocitate emotie-raspandire gol-curiozitate viteza-bucuriei pozitie-seriala varf-final incarcare-cognitiva auto-referinta valoare-impartire aproape-de-casa kuleshov pratfall simpatie unitate incadrare dar-asa-ca cunoastere-persuasiunii usa-in-usa usa-in-fata ruta-periferica rasturnari anecdota-si-procentul pestisorul-auriu deznodamant-dezvaluit ghicitul-prealabil amanuntul-savuros fraza-dublata semnalizare-vizuala blestemul-cunoasterii lectura-continuata etalon-familiar neuro-ornament poza-memorabila viteza-naratiei versuri-sub-text coloana-sonora comparatie-sociala fomo scroll-infinit recompensa-variabila".split(
     " ",
   );
 /** Sună a meserie și nu e: testul de la școală sau de la medic, coșul de pe față, vecinul care te reclamă. */
@@ -417,6 +418,10 @@ function qSide(said = "") {
   return pulls.reduce((sum, pull) => sum + pull, owner) / Math.sqrt(said.trim().split(" ").length);
 }
 
+/** Întrebările-model ale acestor legi spun mai degrabă un greu decât o întrebare: „mă simt prost când văd ce vieți au alții”.
+    Cui îi e greu nu-i ținem o lecție despre feeduri, nici când scrie chiar o întrebare-model. */
+const Q_HARD_TIMES = "comparatie-sociala fomo scroll-infinit recompensa-variabila".split(" ");
+
 /** Cu ce seamănă o întrebare: legile, cea mai apropiată întâi, întrebările fără răspuns și cele despre viața cuiva. Spune și
     dacă omul vorbește de viața lui (`own`): cuvintele trag într-acolo mai mult decât seamănă el cu un vânzător. */
 function qWeigh(said = "") {
@@ -433,7 +438,7 @@ function qWeigh(said = "") {
   const outside = watches || Q_TO_NOUS.test(said) || qBuys(said) || qOwnLife(said);
   // Fără vorbe de meserie, restul trebuie să tragă mai tare: „țintesc oameni care apasă sau oameni care cumpără?”.
   const own = outside || side < (trade ? 4.5 : 6);
-  return { laws, unknown: closest(""), own, unsure: own && !outside && side >= 3.5 };
+  return { laws, unknown: closest(""), home, own, unsure: own && !outside && side >= 3.5 };
 }
 
 /** Întreabă cineva care cumpără, nu cineva care vinde: „cum anulez un abonament?”. */
@@ -450,19 +455,28 @@ export const maybeSells = (text = "") => qWeigh(qFixed(qRead(text))).unsure;
 export const sellersOnly = (law = "") =>
   law in askedAbout && !Q_FOR_ANYONE.includes(law) && !Q_ABOUT_PEOPLE.includes(law);
 
+/** E chiar o întrebare-model a unei legi, literă cu literă sau aproape: atunci nu mai ghicim cine vorbește. */
+const qModel = (said = "") => {
+  const { law = "", close = 0 } = qRank(said)[0] ?? {};
+  return close === 1 && law && law !== Q_HOME && !Q_HARD_TIMES.includes(law) ? law : "";
+};
+export const modelAsked = (text = "") => qModel(qRead(text)) !== "";
 /** Legile care răspund, cea mai apropiată întâi; niciuna, dacă întrebarea nu e despre vânzare sau nu seamănă cu nimic.
-    `least`: cât de mult trebuie să semene, măcar. */
-export function askedLaws(text = "", most = 3, least = 0.1) {
+    `least`: cât de mult trebuie să semene, măcar. Mai jos au ieșit numai legi pe lângă; mai sus se pierd și cele bune. */
+export function askedLaws(text = "", most = 3, least = 0.14) {
+  const model = qModel(qRead(text));
   const said = qFixed(qRead(text));
   if (said.length > 400) return [];
-  const { laws, unknown, own } = qWeigh(said);
+  const { laws, unknown, home, own: outside } = qWeigh(said);
+  const own = outside && !model;
   const { law: first = "", close: best = 0 } = laws[0] ?? {};
   const bargains = Q_BARGAINS.test(said);
   const forAnyone = (law = "") =>
     Q_FOR_ANYONE.includes(law) || (bargains && Q_BARGAINING.includes(law));
   // Cui vorbește despre viața lui îi rămân doar legile bune pentru oricine, dacă una dintre ele e chiar cea mai apropiată.
   // Cui vinde nu-i răspundem când seamănă mai mult cu o întrebare la care știm că nu avem răspuns.
-  if (own ? !forAnyone(first) : unknown > best * 1.4) return [];
+  // La fel când povestește ceva de acasă: „cum scap de un vânzător insistent?” nu cere întrebări pentru vânzători.
+  if (own ? !forAnyone(first) || (home > best * 1.4 && !bargains) : unknown > best * 1.4) return [];
   const enough = Math.max(own && !bargains ? 0.24 : least, best * 0.55);
   return laws
     .filter(({ law = "", close = 0 }) => close >= enough && (!own || forAnyone(law)))
@@ -473,11 +487,26 @@ export function askedLaws(text = "", most = 3, least = 0.1) {
 /** Cineva întreabă sau povestește ceva; „preț livrare” sunt doar cuvinte de căutat. */
 const Q_SAYS =
   /^ (?:si |dar )?(?:cum|de ce|ce|cat|cata|cate|cati|cand|unde|care|cine|pot|merita|trebuie|e bine|e ok|sa) |^ (?:salut|buna|multumesc|mersi|merci)(?: [a-z]+)? $| (?:eu|mie?|imi|ma?|mine|am|sunt|vreau|nu|meu|mea|mei|mele|ne|a fost|azi|ieri|stau|dorm|cred|simt|stiu|pot|plang|vad|fac|joc|cer|astept|merg|plec|dau|las|tin|iau|[a-z]{3,}(?:esc|ez)) /;
+/** Întreabă sau povestește ceva; „telefonul la masă” sunt doar cuvinte de căutat. */
+const qSays = (text = "") => /[?]\s*$/.test(text) || Q_SAYS.test(qRead(text));
+/** Seamănă cu o întrebare la care știm că nu avem răspuns: „vânzare”, „acasă” sau nimic. Atunci spunem că nu știm, în loc să
+    căutăm un cuvânt din ea prin titlurile legilor: „ce fac cu stocul nevândut?” ar deschide „ultimele bucăți”. */
+export function knownUnanswered(text = "") {
+  const said = qFixed(qRead(text));
+  if (said.length > 400) return "";
+  const { laws, unknown, home, own } = qWeigh(said);
+  const kind = unknown > home ? "vânzare" : Q_HOME;
+  if (Math.max(unknown, home) > 0.95) return kind;
+  // Ce sună ca de acasă poate fi și un text de citit („Ultima șansă! Mai sunt 3 locuri.”): acolo trebuie semnul întrebării.
+  if (!(own ? /[?]\s*$/.test(text) : qSays(text))) return "";
+  const near = own ? Math.max(home, unknown) : unknown;
+  return near >= 0.4 && near > (laws[0]?.close ?? 0) * 1.4 ? kind : "";
+}
 /** Legile pentru o căutare: întâi cele la care duce întrebarea, așa cum e pusă, apoi cele în care apar cuvintele ei
     (`found`). La cineva care nu vorbește de vânzare, cele numai pentru vânzători nu apar. */
 export function lawsFor(text = "", found = [""], most = 5) {
-  const says = /[?]\s*$/.test(text) || Q_SAYS.test(qRead(text));
-  const outside = ownLife(text) || (says && !sellerAsks(text));
+  if (knownUnanswered(text)) return [];
+  const outside = ownLife(text) || (qSays(text) && !sellerAsks(text));
   const kept = found.filter((law) => law && !(outside && sellersOnly(law)));
   return [...new Set([...askedLaws(text), ...kept])].slice(0, most);
 }

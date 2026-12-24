@@ -148,7 +148,7 @@ export const part10: Entry[] = [
         n: "45 de fani Manchester United; 10 excluși pentru că nu au observat accidentul; 35 analizați",
         result:
           "Când victima purta tricoul Manchester United, 12 din 13 au ajutat. Cu tricou simplu, 4 din 12. Cu tricou Liverpool, 3 din 10. Tricoul simplu și cel Liverpool nu s-au deosebit. χ²(2, N = 35) = 12,07, p = 0,0024. Celulele sunt mici. În studiul 2, cu identitatea de fan de fotbal salientă, tricoul Liverpool a primit ajutor de la 7 din 10.",
-        status: "ține",
+        status: "mic",
       },
     ],
   },

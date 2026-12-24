@@ -255,12 +255,30 @@ export function arata(r, log = console.log) {
   log(`\n${LOVESTE}`);
 }
 
+// Notepad și Excel salvează uneori textul ca UTF-16, iar o poză sau un document Word nu sunt text deloc. Citite greșit, din ele
+// nu iese nicio vorbă oprită, deci aproape toate regulile ar „trece”: mai bine spune că n-a putut citi.
+export function caText(octeti) {
+  const [a, b] = octeti;
+  const mic = a === 0xff && b === 0xfe;
+  const mare = a === 0xfe && b === 0xff;
+  const intreg = octeti.length % 2 === 0;
+  const text =
+    (mic || mare) && intreg
+      ? (mic ? octeti : Buffer.from(octeti).swap16()).toString("utf16le")
+      : octeti.toString("utf8");
+  if (/[\0\uFFFD]/.test(text))
+    throw new Error(
+      "Nu pot citi fișierul ca text. Salvează-l ca text simplu (UTF-8) sau lipește textul.",
+    );
+  return text.replace(/^\uFEFF/, "");
+}
+
 // npm pornește uneltele din dosarul repo-ului, dar omul scrie numele fișierului față de dosarul în care se află.
 function deschide(name) {
-  if (name === "-") return fs.readFileSync(0, "utf8");
+  if (name === "-") return caText(fs.readFileSync(0));
   const file = path.resolve(process.env.INIT_CWD ?? ".", name);
   if (!fs.existsSync(file)) throw new Error(`Nu găsesc fișierul ${name} (l-am căutat la ${file}).`);
-  return fs.readFileSync(file, "utf8");
+  return caText(fs.readFileSync(file));
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
@@ -278,6 +296,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       process.exit(1);
     }
     const text = fisier ? deschide(fisier) : "";
+    if (!text.trim() && !imagine)
+      throw new Error(
+        "Nu e niciun text de verificat: fișierul e gol. Pune textul în el sau lipește-l.",
+      );
     const r = filtreaza(fel, text, o, imagine ? JSON.parse(deschide(imagine)) : null);
     if (json) console.log(JSON.stringify(r, null, 1));
     else arata(r);

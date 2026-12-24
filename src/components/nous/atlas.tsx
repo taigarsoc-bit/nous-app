@@ -1,29 +1,33 @@
 import { domainLabel, entries } from "@/lib/nous/catalog";
-import { hasCountedN, leadProtocol, sampleNote } from "@/lib/nous/protocol";
+import { hasCountedN, lawStatus, leadProtocol, sampleNote, statusLabel } from "@/lib/nous/protocol";
 import type { Domain, Entry, Protocol } from "@/lib/nous/types";
 import { Btn, Kicker, Panel } from "@/components/nous/ui";
 import { useEffect, useMemo, useState } from "react";
 
-const statusLabel: Record<Protocol["status"], string> = {
-  ține: "Ține",
-  mort: "Nu s-a ținut",
-  mic: "Efect mic",
-  contestat: "Contestat",
-};
-
-const filters: Array<Domain | "toate"> = ["toate", "protocol", "creier", "individ", "masa", "strategie"];
-const statuses: Array<Protocol["status"] | "toate" | "fara"> = ["toate", "ține", "mort", "mic", "contestat", "fara"];
+const filters: Array<Domain | "toate"> = [
+  "toate",
+  "protocol",
+  "creier",
+  "individ",
+  "masa",
+  "strategie",
+];
+const statuses: Array<Protocol["status"] | "toate" | "fara"> = [
+  "toate",
+  "ține",
+  "mort",
+  "mic",
+  "contestat",
+  "fara",
+];
 const atlasKey = "nous-atlas";
 
 function shownProtocol(entry: Entry) {
-  return leadProtocol(entry.protocols);
+  return leadProtocol(entry.protocols, entry.statut);
 }
 
 function fold(value: string) {
-  return value
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/\p{M}/gu, "");
+  return value.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
 }
 
 function resultWord(count: number) {
@@ -40,7 +44,9 @@ function readAtlasState(): {
     if (!raw) return null;
     const parsed = JSON.parse(raw) as { query?: unknown; domain?: unknown; status?: unknown };
     const query = typeof parsed.query === "string" ? parsed.query : "";
-    const domain = filters.includes(parsed.domain as Domain | "toate") ? (parsed.domain as Domain | "toate") : "toate";
+    const domain = filters.includes(parsed.domain as Domain | "toate")
+      ? (parsed.domain as Domain | "toate")
+      : "toate";
     const status = statuses.includes(parsed.status as Protocol["status"] | "toate" | "fara")
       ? (parsed.status as Protocol["status"] | "toate" | "fara")
       : "toate";
@@ -72,16 +78,12 @@ export function Atlas() {
   }, [ready, query, domain, status]);
 
   const list = useMemo(() => {
-    const tokens = fold(query.trim())
-      .split(/\s+/)
-      .filter(Boolean);
+    const tokens = fold(query.trim()).split(/\s+/).filter(Boolean);
     return entries.filter((entry) => {
       if (domain !== "toate" && entry.domain !== domain) return false;
-      const counted = entry.protocols?.some((item) => hasCountedN(item.n));
-      if (status === "fara" && counted) return false;
-      if (status !== "toate" && status !== "fara" && !entry.protocols?.some((item) => hasCountedN(item.n) && item.status === status)) {
-        return false;
-      }
+      // Butonul alege după eticheta care se vede pe fișă, nu după orice studiu din ea.
+      const sure = lawStatus(entry);
+      if (status !== "toate" && (sure ?? "fara") !== status) return false;
       if (!tokens.length) return true;
       const hay = fold(
         [
@@ -115,8 +117,10 @@ export function Atlas() {
         <Kicker>Atlas · {entries.length} fișe</Kicker>
         <h1 className="mt-2 font-display text-2xl md:text-4xl">Tot ce ține agentul.</h1>
         <p className="mt-2 font-mono text-xs text-subtle tabular-nums">
-          {entries.filter((entry) => entry.protocols?.some((item) => hasCountedN(item.n))).length} cu N citit ·{" "}
-          {entries.filter((entry) => !entry.protocols?.some((item) => hasCountedN(item.n))).length} fără N
+          {entries.filter((entry) => entry.protocols?.some((item) => hasCountedN(item.n))).length}{" "}
+          cu N citit ·{" "}
+          {entries.filter((entry) => !entry.protocols?.some((item) => hasCountedN(item.n))).length}{" "}
+          fără N
         </p>
       </header>
       <div className="relative">
@@ -167,7 +171,7 @@ export function Atlas() {
                 : "min-h-11 shrink-0 rounded-sm border border-line px-3 text-sm text-muted"
             }
           >
-            {item === "toate" ? "Orice studiu" : item === "fara" ? "Fără N" : statusLabel[item]}
+            {item === "toate" ? "Oricât de sigure" : item === "fara" ? "Fără N" : statusLabel[item]}
           </button>
         ))}
       </div>
@@ -175,62 +179,73 @@ export function Atlas() {
         <p className="text-sm text-subtle">Se încarcă atlasul.</p>
       ) : (
         <>
-      <p className="font-mono text-xs text-subtle tabular-nums">
-        {list.length} {resultWord(list.length)}
-      </p>
-      {list.length === 0 && (
-        <Panel>
-          <p className="text-sm text-muted">
-            {query.trim() && (domain !== "toate" || status !== "toate")
-              ? `Nicio fișă pentru „${query.trim()}” cu filtrul ăsta.`
-              : query.trim()
-                ? `Nicio fișă pentru „${query.trim()}”.`
-                : "Nicio fișă cu filtrul ăsta."}
+          <p className="font-mono text-xs text-subtle tabular-nums">
+            {list.length} {resultWord(list.length)}
           </p>
-          {filtered && (
-            <Btn className="mt-3" variant="ghost" onClick={reset}>
-              Arată tot atlasul
-            </Btn>
-          )}
-        </Panel>
-      )}
-      <div className="flex flex-col gap-2">
-        {list.map((entry) => {
-          const protocol = shownProtocol(entry);
-          const first = entry.protocols?.[0];
-          const unreadFirst = Boolean(
-            first && protocol && first !== protocol && !hasCountedN(first.n) && hasCountedN(protocol.n),
-          );
-          const counted = protocol ? hasCountedN(protocol.n) : false;
-          return (
-            <a
-              key={entry.id}
-              href={`?view=atlas&id=${entry.id}`}
-              className="block rounded-lg border border-line bg-surface px-4 py-3 text-left hover:bg-elevated"
-            >
-              <span className="flex items-start justify-between gap-3">
-                <span className="min-w-0 font-mono text-xs text-subtle">
-                  {domainLabel[entry.domain]} · {entry.kicker}
-                </span>
-                <span className="shrink-0 font-mono text-xs text-accent">
-                  {unreadFirst && protocol
-                    ? `Fără N · ${statusLabel[protocol.status]}`
-                    : protocol && counted
-                      ? statusLabel[protocol.status]
-                      : "Fără N"}
-                </span>
-              </span>
-              <span className="mt-1 block text-base text-fg">{entry.title}</span>
-              <span className="mt-1 block text-sm text-muted">{entry.summary.split(/(?<=[.!?])\s/)[0]}</span>
-              {protocol && (
-                <span className="mt-2 line-clamp-2 block font-mono text-xs text-subtle">
-                  {unreadFirst && first ? `${first.cite} · ${sampleNote(first.n)}` : counted ? protocol.n : protocol.result}
-                </span>
+          {list.length === 0 && (
+            <Panel>
+              <p className="text-sm text-muted">
+                {query.trim() && (domain !== "toate" || status !== "toate")
+                  ? `Nicio fișă pentru „${query.trim()}” cu filtrul ăsta.`
+                  : query.trim()
+                    ? `Nicio fișă pentru „${query.trim()}”.`
+                    : "Nicio fișă cu filtrul ăsta."}
+              </p>
+              {filtered && (
+                <Btn className="mt-3" variant="ghost" onClick={reset}>
+                  Arată tot atlasul
+                </Btn>
               )}
-            </a>
-          );
-        })}
-      </div>
+            </Panel>
+          )}
+          <div className="flex flex-col gap-2">
+            {list.map((entry) => {
+              const protocol = shownProtocol(entry);
+              const first = entry.protocols?.[0];
+              const unreadFirst = Boolean(
+                first &&
+                protocol &&
+                first !== protocol &&
+                !hasCountedN(first.n) &&
+                hasCountedN(protocol.n),
+              );
+              const counted = protocol ? hasCountedN(protocol.n) : false;
+              const sure = lawStatus(entry);
+              return (
+                <a
+                  key={entry.id}
+                  href={`?view=atlas&id=${entry.id}`}
+                  className="block rounded-lg border border-line bg-surface px-4 py-3 text-left hover:bg-elevated"
+                >
+                  <span className="flex items-start justify-between gap-3">
+                    <span className="min-w-0 font-mono text-xs text-subtle">
+                      {domainLabel[entry.domain]} · {entry.kicker}
+                    </span>
+                    <span className="shrink-0 font-mono text-xs text-accent">
+                      {!sure
+                        ? "Fără N"
+                        : unreadFirst
+                          ? `Fără N · ${statusLabel[sure]}`
+                          : statusLabel[sure]}
+                    </span>
+                  </span>
+                  <span className="mt-1 block text-base text-fg">{entry.title}</span>
+                  <span className="mt-1 block text-sm text-muted">
+                    {entry.summary.split(/(?<=[.!?])\s/)[0]}
+                  </span>
+                  {protocol && (
+                    <span className="mt-2 line-clamp-2 block font-mono text-xs text-subtle">
+                      {unreadFirst && first
+                        ? `${first.cite} · ${sampleNote(first.n)}`
+                        : counted
+                          ? protocol.n
+                          : protocol.result}
+                    </span>
+                  )}
+                </a>
+              );
+            })}
+          </div>
         </>
       )}
     </div>

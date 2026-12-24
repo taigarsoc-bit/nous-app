@@ -298,6 +298,79 @@ describe("de la întrebare la lege", () => {
       assert.deepEqual(opened(ask), [], ask);
   });
 
+  it("fiecare întrebare-model își deschide legea, oricine ar părea că vorbește", () => {
+    for (const [ask, law] of [
+      [
+        "Strâng bani pentru un copil bolnav. Povestesc despre el sau spun câți copii sunt?",
+        "o-singura-fata",
+      ],
+      ["De ce donează lumea pentru un copil și nu pentru o mie?", "o-singura-fata"],
+      ["M-am bâlbâit în clip. Tai sau las?", "pratfall"],
+      ["De ce trimite cineva un filmuleț prietenilor?", "valoare-impartire"],
+      ["zic ca sunt si eu mama, ajuta?", "unitate"],
+      ["Magazinul online merge greu pe telefon.", "latenta-paginii"],
+      ["strâng bani pentru spital, arăt un copil sau cifrele?", "o-singura-fata"],
+    ] as const)
+      assert.equal(opened(ask)[0], law, `${ask} [${opened(ask)}]`);
+    // Trei legi sunt despre un greu al omului: acolo ascultăm, nu ținem lecții.
+    const heavy = "comparatie-sociala fomo scroll-infinit recompensa-variabila".split(" ");
+    const lost = Object.entries(askedAbout)
+      .filter(([law]) => law && !heavy.includes(law))
+      .flatMap(([law, text]) => lines(text).map((ask) => ({ law, ask })))
+      .filter(({ law, ask }) => askedLaws(ask)[0] !== law);
+    assert.deepEqual(lost, []);
+  });
+
+  it("la o întrebare despre meniu răspund legile despre câte feluri și despre poftă", () => {
+    for (const [ask, law] of [
+      ["cate feluri sa pun in meniu?", "protocol-optiuni"],
+      ["cum scriu un meniu care sa faca pofta?", "cuvant-cu-gust"],
+      ["am o cafenea, cate feluri sa pun in meniu?", "protocol-optiuni"],
+    ] as const)
+      assert.equal(opened(ask)[0], law, `${ask} [${opened(ask)}]`);
+    for (const ask of ["ce gătesc diseară, am meniul gol", "cum fac meniul pentru nunta noastră?"])
+      assert.deepEqual(opened(ask), [], ask);
+  });
+
+  it("când știm că nu avem răspuns, o spune, nu deschide o lege pe lângă", () => {
+    for (const text of lines(`
+      ce fac daca un client nu plateste?
+      cum ii fac pe clienti sa plateasca la timp?
+      clientul imi datoreaza bani de doua luni
+      cate cadre pe minut in montaj?
+      cat de des sa postez pe facebook la pensiune?
+      ce rezolutie export clipul?
+      Ce fac cu stocul nevândut?
+      Cum fac cont de reclame?
+      Cât costă reclama la televizor?`)) {
+      assert.deepEqual(opened(text), [], text);
+      assert.match(readTurn(text).reply, /nu am încă un răspuns cu dovezi/, text);
+    }
+    // Nici cele din viața cuiva nu ajung la o lege: acolo Nous ascultă.
+    for (const text of [
+      ...lines(askedInLife),
+      "cum scap de vanzatorii care suna?",
+      "cum refuz un vanzator la usa?",
+    ])
+      assert.deepEqual(opened(text), [], text);
+    // Vecinele lor, la care avem răspuns, îl primesc în continuare.
+    for (const [ask, law] of [
+      ["clientii imi zic ca e prea scump, ce le raspund?", "scump-si-bun"],
+      ["scriu preturile in postare sau le zic in mesaj?", "cost-ascuns"],
+      ["sa pun pret pe facebook sau scriu pret in privat?", "cost-ascuns"],
+      ["cum fac o reclamă care vinde?", "o-privire"],
+    ] as const)
+      assert.ok(opened(ask).includes(law), `${ask} [${opened(ask)}]`);
+  });
+
+  it("cine întreabă de semnul exclamării află ce s-a măsurat despre el", () => {
+    for (const ask of [
+      "E bine să pun semnul exclamării în subiect?",
+      "Pun „!” la subiectul mailului?",
+    ])
+      assert.match(readTurn(ask).reply, /semnul exclamării a luat o jumătate de punct/, ask);
+  });
+
   it("cine doar se uită la clipuri nu e trimis să-și lipească scenariul", () => {
     for (const text of lines(`
       mă uit la clipuri până noaptea târziu, ce fac?

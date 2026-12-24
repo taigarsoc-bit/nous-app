@@ -93,6 +93,42 @@ describe("ce s-a îndreptat după sursă", () => {
   });
 });
 
+describe("cât de sigură e o lege", () => {
+  it("o lege al cărei text spune că efectul e mic nu poartă „ține”", () => {
+    const mic =
+      /\befectul (?:mediu )?(?:e|a fost) (?:foarte )?mic\b|\bcâștigul e mic\b|pot mișca puțin|în medie, puțin$/im;
+    const spun = legi.filter(
+      ({ title, limits, design }) =>
+        [title, limits, design].some((text) => mic.test(text.replace(/„[^”]*”/g, ""))), // fără titlurile altor legi
+    );
+    assert.ok(spun.length > 5, `${spun.length} legi găsite`);
+    assert.deepEqual(
+      spun.filter(({ st }) => st === "ține").map(({ id }) => id),
+      [],
+    );
+  });
+  it("nici una care spune chiar ea că nimeni n-a încercat-o", () => {
+    const neincercat = legi.filter(({ protocols }) =>
+      protocols.some(
+        ({ cite, n }) => /^nu există un/i.test(cite) || /fără protocol publicat/.test(n),
+      ),
+    );
+    assert.ok(neincercat.length > 2, `${neincercat.length} legi găsite`);
+    assert.deepEqual(
+      neincercat.filter(({ st }) => st === "ține").map(({ id }) => id),
+      [],
+    );
+  });
+  it("un studiu mic și nerepetat sau despre altceva nu face o lege sigură", () => {
+    for (const id of ["reciprocitate", "unitate", "autoritate", "sine-narativ"])
+      assert.equal(lege(id).st, "mic", id);
+    for (const id of ["reactanta", "protocol-stereotip"])
+      assert.equal(lege(id).st, "contestat", id);
+    // La celelalte legi unde stă, Milgram rămâne ce e.
+    assert.equal(lege("protocol-milgram").st, "ține");
+  });
+});
+
 describe("cuvintele spun ce trebuie", () => {
   it("mesajul care îți aduce aminte e o reamintire, nu o amintire", () => {
     for (const id of [

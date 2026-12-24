@@ -373,7 +373,7 @@ export const batchMessages: Entry[] = [
     title: "Ora și ziua trimiterii au mișcat puțin clicurile",
     kicker: "Office of Evaluation Sciences, SUA, 2015 · Sauermann & Roach, 2013",
     summary:
-      "Același e-mail, trimis din oră în oră la grupuri de câte 96.000 de angajați americani, a strâns 13,3% clicuri la ora cea mai slabă și 15,3% la cea mai bună. Cel mai prost a mers primul, plecat înainte de nouă dimineața; de la zece la două a fost aproape la fel. Marțea și miercurea au bătut vinerea cu circa un punct. Un alt test, cu peste 24.000 de tineri cercetători, n-a găsit niciun câștig sigur din oră sau din zi.",
+      "Același e-mail, trimis din oră în oră la grupuri de câte 96.000 de angajați americani, a strâns 13,3% clicuri la ora cea mai slabă și 15,3% la cea mai bună. Cel mai prost a mers primul, plecat înainte de nouă dimineața; de la zece la două a fost aproape la fel. Marțea și miercurea au bătut vinerea cu circa un punct. Un alt test, cu peste 24.000 de tineri cercetători, n-a găsit niciun câștig sigur din oră sau din zi. În subiectul e-mailului, semnul exclamării a luat o jumătate de punct din clicuri.",
     mechanism:
       "Dimineața, mesajul intră probabil într-un morman, iar spre prânz omul îl vede sus. E o bănuială: testele au numărat clicuri, nu i-au întrebat pe oameni de ce.",
     substrate:

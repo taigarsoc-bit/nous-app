@@ -27,6 +27,7 @@ import { batchTalk } from "@/lib/nous/data/batch-talk";
 import { batchLoyal } from "@/lib/nous/data/batch-loyal";
 import { batchStory } from "@/lib/nous/data/batch-story";
 import { batchSenses } from "@/lib/nous/data/batch-senses";
+import { lawStatusById } from "@/lib/nous/data/statut";
 import { researchById } from "@/lib/nous/research";
 
 export const nodes: { id: NodeId; label: string; role: string; x: number; y: number }[] = [
@@ -70,36 +71,43 @@ function attachResearch(list: Entry[]): Entry[] {
   });
 }
 
-export const entries: Entry[] = attachResearch([
-  ...part1,
-  ...part2,
-  ...part3,
-  ...part4,
-  ...part5,
-  ...part6,
-  ...part7,
-  ...part8,
-  ...part9,
-  ...part10,
-  ...part11,
-  ...part12,
-  ...part13,
-  ...part14,
-  ...part15,
-  ...batchSocial,
-  ...batchMind,
-  ...batchAdsSeen,
-  ...batchAdsTrust,
-  ...batchAdsMeasure,
-  ...batchOffers,
-  ...batchSearch,
-  ...batchMessages,
-  ...batchTalk,
-  ...batchLoyal,
-  ...batchStory,
-  ...batchSenses,
-  ...batchMemory,
-]);
+const withStatus = (list: Entry[]): Entry[] =>
+  list.map((entry) =>
+    lawStatusById[entry.id] ? { ...entry, statut: lawStatusById[entry.id] } : entry,
+  );
+
+export const entries: Entry[] = withStatus(
+  attachResearch([
+    ...part1,
+    ...part2,
+    ...part3,
+    ...part4,
+    ...part5,
+    ...part6,
+    ...part7,
+    ...part8,
+    ...part9,
+    ...part10,
+    ...part11,
+    ...part12,
+    ...part13,
+    ...part14,
+    ...part15,
+    ...batchSocial,
+    ...batchMind,
+    ...batchAdsSeen,
+    ...batchAdsTrust,
+    ...batchAdsMeasure,
+    ...batchOffers,
+    ...batchSearch,
+    ...batchMessages,
+    ...batchTalk,
+    ...batchLoyal,
+    ...batchStory,
+    ...batchSenses,
+    ...batchMemory,
+  ]),
+);
 
 export const entryById = new Map(entries.map((item) => [item.id, item]));
 
@@ -222,37 +230,44 @@ export const audit: { claim: string; id: string; verdict: string }[] = [
   {
     claim: "Westen: rațiunea nu se activează",
     id: "creier-politic",
-    verdict: "Parțial. La 30 de partizani, dorsolateralul nu a crescut la amenințarea propriului candidat. Nu e un electorat.",
+    verdict:
+      "Parțial. La 30 de partizani, dorsolateralul nu a crescut la amenințarea propriului candidat. Nu e un electorat.",
   },
   {
     claim: "Deturnarea amigdalei",
     id: "deturnare-amigdala",
-    verdict: "Parțial. Saliența și stresul îngustează prefrontalul. Nu există un comutator care stinge gândirea.",
+    verdict:
+      "Parțial. Saliența și stresul îngustează prefrontalul. Nu există un comutator care stinge gândirea.",
   },
   {
     claim: "Skinner, recompensa imprevizibilă",
     id: "conditionare-operanta",
-    verdict: "Ține. Raportul variabil e real. Omul nu e porumbelul: mai există și informație, nu doar peleți.",
+    verdict:
+      "Ține. Raportul variabil e real. Omul nu e porumbelul: mai există și informație, nu doar peleți.",
   },
   {
     claim: "Pavlov pe relații și pe ton",
     id: "conditionare-clasica",
-    verdict: "Tonul devine predictor. Apăsarea e operant, nu Pavlov. Sunt două mecanisme înlănțuite.",
+    verdict:
+      "Tonul devine predictor. Apăsarea e operant, nu Pavlov. Sunt două mecanisme înlănțuite.",
   },
   {
     claim: "Fogg, trigger intern și extern",
     id: "modelul-fogg",
-    verdict: "Cadru de design, nu lege neurală. Prompt plus ușurință explică reflexul mai bine decât voința slabă.",
+    verdict:
+      "Cadru de design, nu lege neurală. Prompt plus ușurință explică reflexul mai bine decât voința slabă.",
   },
   {
     claim: "Zeigarnik, notificarea necitită",
     id: "zeigarnik",
-    verdict: "Memoria pentru neterminat nu s-a ținut la meta-analiză. Reluarea sarcinii, da. Badge-ul e o buclă, nu o lege.",
+    verdict:
+      "Memoria pentru neterminat nu s-a ținut la meta-analiză. Reluarea sarcinii, da. Badge-ul e o buclă, nu o lege.",
   },
   {
     claim: "Trauma bonding cu telefonul",
     id: "intermitenta-sociala",
-    verdict: "Nu. Intermitența explică preocuparea. Trauma bonding cere abuz, frică și alinare de la același om.",
+    verdict:
+      "Nu. Intermitența explică preocuparea. Trauma bonding cere abuz, frică și alinare de la același om.",
   },
   {
     claim: "Plictiseala atrofiată",
@@ -262,92 +277,110 @@ export const audit: { claim: string; id: string; verdict: string }[] = [
   {
     claim: "Liberul arbitru e o iluzie a meniului",
     id: "meniu-algoritmic",
-    verdict: "Meniul e deja o alegere. Libet nu dovedește că agentul nu există. Nu confunda degetul cu raftul.",
+    verdict:
+      "Meniul e deja o alegere. Libet nu dovedește că agentul nu există. Nu confunda degetul cu raftul.",
   },
   {
     claim: "Validarea tribală, like-ul",
     id: "sociometru",
-    verdict: "Sociometrul e real. Cifra publică îl externalizează. Nu orice like rănește pe termen lung.",
+    verdict:
+      "Sociometrul e real. Cifra publică îl externalizează. Nu orice like rănește pe termen lung.",
   },
   {
     claim: "Comparație și dismorfie de filtru",
     id: "dismorfie-filtru",
-    verdict: "Discrepanța de sine e reală. Snapchat dysmorphia nu e diagnostic. Seria clinică nu e o epidemie.",
+    verdict:
+      "Discrepanța de sine e reală. Snapchat dysmorphia nu e diagnostic. Seria clinică nu e o epidemie.",
   },
   {
     claim: "FOMO",
     id: "fomo",
-    verdict: "Definit de Przybylski. Verificarea nu poate să-l satureze, pentru că feed-ul produce mereu încă o absență.",
+    verdict:
+      "Definit de Przybylski. Verificarea nu poate să-l satureze, pentru că feed-ul produce mereu încă o absență.",
   },
   {
     claim: "Bias de negativitate în algoritm",
     id: "negativitate",
-    verdict: "Ține. Alarma captează. Algoritmul nu trebuie să iubească ura, doar să măsoare oprirea degetului.",
+    verdict:
+      "Ține. Alarma captează. Algoritmul nu trebuie să iubească ura, doar să măsoare oprirea degetului.",
   },
   {
     claim: "Bias de confirmare, toată lumea gândește la fel",
     id: "camera-ecou",
-    verdict: "Confirmarea e reală. Bula ermetică e exagerată. Oamenii văd și opusul, apoi îl resping mai tare.",
+    verdict:
+      "Confirmarea e reală. Bula ermetică e exagerată. Oamenii văd și opusul, apoi îl resping mai tare.",
   },
   {
     claim: "Dopamina de dependență și detox-ul",
     id: "dependenta-dezbatere",
-    verdict: "Wanting-ul se sensibilizează. Nu există un rezervor de dopamină pe care scroll-ul îl golește.",
+    verdict:
+      "Wanting-ul se sensibilizează. Nu există un rezervor de dopamină pe care scroll-ul îl golește.",
   },
   {
     claim: "Streak, serie, flacără",
     id: "streak",
-    verdict: "Pierderea seriei doare mai tare decât ziua. Numărul poate înlocui obiceiul pe care îl măsura.",
+    verdict:
+      "Pierderea seriei doare mai tare decât ziua. Numărul poate înlocui obiceiul pe care îl măsura.",
   },
   {
     claim: "Dark patterns",
     id: "tipare-intunecate",
-    verdict: "Nu e persuasiune. Este fricțiune pusă doar pe refuz, ca să se poată spune că ai ales.",
+    verdict:
+      "Nu e persuasiune. Este fricțiune pusă doar pe refuz, ca să se poată spune că ai ales.",
   },
   {
     claim: "Imaginea te lovește înaintea gândului",
     id: "kuleshov",
-    verdict: "Frica mută judecata unei fețe neutre. Bucuria, în Calbi 2017, nu se deosebește de neutru (p = 0,17). Eye-tracking-ul lui Barratt nu a confirmat mitul.",
+    verdict:
+      "Frica mută judecata unei fețe neutre. Bucuria, în Calbi 2017, nu se deosebește de neutru (p = 0,17). Eye-tracking-ul lui Barratt nu a confirmat mitul.",
   },
   {
     claim: "Neuronii oglindă te fac să simți clipul",
     id: "mimica-faciala",
-    verdict: "Imitația feței, în milisecunde, e reală și mică. Povestea tare cu neuronii oglindă, la om, e supra-vândută.",
+    verdict:
+      "Imitația feței, în milisecunde, e reală și mică. Povestea tare cu neuronii oglindă, la om, e supra-vândută.",
   },
   {
     claim: "Nu mă pot opri din încă unul",
     id: "inca-unul",
-    verdict: "Modelul de cost scufundat ține. Procentul pe o sesiune de video nu e în dosar, ca să nu fie inventat.",
+    verdict:
+      "Modelul de cost scufundat ține. Procentul pe o sesiune de video nu e în dosar, ca să nu fie inventat.",
   },
   {
     claim: "Titlul cu gaură mă ține până la capăt",
     id: "gol-curiozitate",
-    verdict: "Kang 2009: oamenii plătesc timp sau jetoane, caudatul anticipează. „Doare” nu a fost măsurat.",
+    verdict:
+      "Kang 2009: oamenii plătesc timp sau jetoane, caudatul anticipează. „Doare” nu a fost măsurat.",
   },
   {
     claim: "Dopamina din cadru mă ține lipit",
     id: "orientare-ne",
-    verdict: "Prima smulgere e noradrenalină, un reset de atenție. Dopamina e wanting-ul de după, nu plăcerea din pixeli.",
+    verdict:
+      "Prima smulgere e noradrenalină, un reset de atenție. Dopamina e wanting-ul de după, nu plăcerea din pixeli.",
   },
   {
     claim: "Următorul video trebuie să fie mai tare",
     id: "escaladare",
-    verdict: "După un vârf, același cadru nu mai ajunge. Fluxul care premiază contrastul alunecă spre extrem.",
+    verdict:
+      "După un vârf, același cadru nu mai ajunge. Fluxul care premiază contrastul alunecă spre extrem.",
   },
   {
     claim: "Corecția îi face pe oameni mai greșiți",
     id: "protocol-backfire",
-    verdict: "Nu ca regulă. Nyhan, 2010: 130, apoi 197. În 2005, pe armele din Irak, unii conservatori au devenit mai siguri de greșeală. În 2006, pe aceeași temă, nu. Wood și Porter: 10.257 de oameni, 52 de teme, niciun backfire. Pe întrebarea lungă despre Irak, corecția a fost ignorată.",
+    verdict:
+      "Nu ca regulă. Nyhan, 2010: 130, apoi 197. În 2005, pe armele din Irak, unii conservatori au devenit mai siguri de greșeală. În 2006, pe aceeași temă, nu. Wood și Porter: 10.257 de oameni, 52 de teme, niciun backfire. Pe întrebarea lungă despre Irak, corecția a fost ignorată.",
   },
   {
     claim: "Când sunt mulți, nimeni nu ajută",
     id: "protocol-latane",
-    verdict: "Probabilitatea ta scade: 85% singur, 31% dacă mai crezi că sunt patru. În 219 conflicte filmate, cineva a intervenit în 90,9%.",
+    verdict:
+      "Probabilitatea ta scade: 85% singur, 31% dacă mai crezi că sunt patru. În 219 conflicte filmate, cineva a intervenit în 90,9%.",
   },
   {
     claim: "Memoria e înregistrarea",
     id: "protocol-loftus",
-    verdict: "Șapte filme. Smashed 40,8 mph, contacted 31,8. În al doilea experiment, un film: o săptămână mai târziu, 16 din 50 au văzut cioburi care nu existau.",
+    verdict:
+      "Șapte filme. Smashed 40,8 mph, contacted 31,8. În al doilea experiment, un film: o săptămână mai târziu, 16 din 50 au văzut cioburi care nu existau.",
   },
   {
     claim: "Paradoxul alegerii",
@@ -357,22 +390,26 @@ export const audit: { claim: string; id: string; verdict: string }[] = [
   {
     claim: "Dunning-Kruger, proștii se cred genii",
     id: "protocol-dunning",
-    verdict: "Cvartila de jos era pe la percentila 12 și s-a estimat pe la 62. Graficul ține. Mecanismul special e contestat: regresia spre medie desenează și ea curba.",
+    verdict:
+      "Cvartila de jos era pe la percentila 12 și s-a estimat pe la 62. Graficul ține. Mecanismul special e contestat: regresia spre medie desenează și ea curba.",
   },
   {
     claim: "70% din studiile de creier sunt false",
     id: "protocol-fmri",
-    verdict: "Până la 70% fals-pozitive pe cluster, sub ipoteza nulă, nu 70% din lucrări. Corecția a scos cifra de 40.000. Nichols a estimat apoi circa 3.500 de lucrări cu pragul de cluster p = 0,01.",
+    verdict:
+      "Până la 70% fals-pozitive pe cluster, sub ipoteza nulă, nu 70% din lucrări. Corecția a scos cifra de 40.000. Nichols a estimat apoi circa 3.500 de lucrări cu pragul de cluster p = 0,01.",
   },
   {
     claim: "O lună fără Facebook îți repară mintea",
     id: "protocol-facebook",
-    verdict: "Bunăstarea a urcat cu 0,09 abateri. Ai pierdut și știri. Nu e un rezervor de dopamină golit.",
+    verdict:
+      "Bunăstarea a urcat cu 0,09 abateri. Ai pierdut și știri. Nu e un rezervor de dopamină golit.",
   },
   {
     claim: "Pixul din dinți te face fericit",
     id: "protocol-zambet",
-    verdict: "Metoda a murit: 0,04 puncte, interval prin zero, 3.878 de oameni. O față făcută voit dă un plus mic, 0,40–0,49.",
+    verdict:
+      "Metoda a murit: 0,04 puncte, interval prin zero, 3.878 de oameni. O față făcută voit dă un plus mic, 0,40–0,49.",
   },
 ];
 
