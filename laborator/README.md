@@ -54,10 +54,34 @@ s-a sprijinit ultimul răspuns.
    (vezi [REGULI.md](REGULI.md)).
 3. Trece textul prin toate legile din atlasul Nous, una câte una, și spune care lucrează, care lipsește și care e folosită
    într-un fel de evitat.
-4. Dă sfaturi în ordinea dovezii și rescrie textul, cu schimbările marcate.
+4. Dă sfaturi în ordinea dovezii, apoi face varianta nouă, din trei cereri. Întâi trei variante întregi, care pornesc din
+   locuri diferite: mijlocul întâmplării, o probă arătată la cameră, ce crede omul greșit; la o poveste, clipa cea mai
+   încordată, ce a rămas de atunci, primul lucru neobișnuit. Apoi cinci oameni închipuiți de AI, foarte diferiți, le pun în
+   ordine pe ele și pe textul autorului, fără să știe care e a cui; toate patru au imagini la fel de bune, ca să se bată
+   textele, iar la fiecare văd întâi primul cadru și primele două propoziții. Câștigă cea pusă prima de cel puțin
+   trei; dacă gusturile se împart, cea care stă cel mai bine la toți. La urmă, ultima mână: cel mult trei locuri schimbate în textul ales
+   (cinci, dacă e chiar al autorului), ce se vede la început, la mijloc și la sfârșit și ce se întâmplă în capul omului,
+   moment cu moment. Dacă e ales textul autorului, rămâne al lui.
+   - Un clip ține o singură idee. Sfaturile celelalte, condițiile, prețurile pe rând și programul stau scrise pe ecran; ce nu
+     încape nici acolo apare la „Ce a rămas pe dinafară”, ca să poată ieși alt clip din el.
+   - Primele două cereri merg la modelul cel mai bun (`complex`), restul la cel obișnuit. Dacă cel mai bun e la limită, răspunde
+     cel obișnuit.
+   - O variantă care aduce cifre, nume, clienți, păreri, laude, grabă, stoc, garanții sau „gratis” nu intră la alegere, iar
+     o schimbare sau un rând de pe ecran cu așa ceva nu se pune. Ce spune varianta nouă și n-a scris autorul (o explicație
+     dusă până la capăt, un pas în plus) se vede imediat sub ea și e marcat în text, ca s-o confirme el.
+   - Ultima mână nu atinge primele două rânduri ale variantei alese: după ele au ales cei cinci.
+   - Dacă ceva nu se leagă chiar în textul autorului (o zi care nu se potrivește cu data, două rânduri care se bat cap în cap),
+     i se spune sub text, la „De lămurit înainte să filmezi”.
+   - Dacă alegerea sau ultima mână nu vine, rămâne ce a venit, iar „Reia ce a picat” cere doar ce lipsește.
+   - De ce așa, din probele oarbe cu un model adevărat (oameni închipuiți, nu spectatori): rescris întreg la sfârșit, textul
+     ales pierdea în fața lui însuși, de 21 de ori la 14; un singur om alegea aproape la întâmplare, iar cinci au nimerit de
+     13 ori din 16 varianta pe care o alegeau judecătorii; un text lung căruia i se schimbau doar începutul și sfârșitul
+     pierdea toate voturile în fața unei rescrieri simple.
 5. Simulează 100 de spectatori. Sunt personaje inventate, nu oameni reali, și nu intră în nicio decizie până nu trec
    verificarea pe clipurile vechi.
 6. După ce vin cifrele reale, își verifică singur propriile predicții și schimbă ponderile doar când dovada trece pragul.
+
+O analiză face 15 cereri către Claude, iar prima dată încă vreo 10, pentru verificarea spectatorilor pe clipurile vechi.
 
 ## Ce face la un film lung
 

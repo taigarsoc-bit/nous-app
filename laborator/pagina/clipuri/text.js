@@ -1268,8 +1268,10 @@ const judgeQ = (k, n) => {
   const N = Math.max(1, Math.floor(n / 10));
   return `Pot fi scoase din script cel mult ${N} ${N === 1 ? "propoziție" : "propoziții"} fără ca omul să piardă ceva din idee, din poveste, din miză sau din poantă? Socotește de prisos umplutura, repetarea fără rost, ocolișul, autopromovarea la mijloc, „cum ziceam” și detaliul interesant, dar fără legătură cu subiectul; nu socoti de prisos pregătirea unei poante sau a unei întorsături, o glumă legată de subiect și o singură repetare voită a ideii principale. Scrie în „de_ce” numerele propozițiilor de prisos, apoi răspunde DA dacă sunt cel mult ${N} și NU dacă sunt mai multe.`;
 };
+/* was = propozițiile autorului, când se judecă un text rescris: atunci se caută și ce spune în plus față de ele */
 const judgePrompt = (
   ctx,
+  was,
 ) => `Ești un cititor atent de scripturi pentru clipuri verticale scurte (TikTok, Reels, Shorts), de orice fel. Clipul e „${kindLabel(ctx.kind)}”. Răspunde la fiecare întrebare cu DA sau NU, despre scriptul de mai jos, și spune propoziția care a decis (numărul ei) și, în cel mult 20 de cuvinte, de ce. Dacă o întrebare nu se potrivește deloc acestui fel de clip (de exemplu o glumă de o replică, o scenetă, un clip de atmosferă), răspunde DA și scrie „nu se aplică” în motiv. Nu inventa nimic despre clip.
 SCRIPTUL (propozițiile rostite, numerotate):
 ${scriptBlock(ctx.chk.sents)}
@@ -1282,7 +1284,14 @@ ${
     : ""
 }${ctx.seen ? `CE SE VEDE ÎN CLIP (din cadre): ${ctx.seen}\n` : ""}ÎNTREBĂRI:
 ${G_JUDGE.map((k) => `${k}: ${judgeQ(k, ctx.chk.n)}`).join("\n")}
-Răspunde DOAR cu JSON: {${G_JUDGE.map((k) => `"${k}":{"r":"<DA sau NU>","p":<numărul propoziției sau null>,"de_ce":"..."}`).join(",")}}`;
+${
+  was
+    ? `plus: Scriptul e rescris după textul autorului, de mai jos. Ce spune ca fapt și nu reiese din textul lui: un efect, o cauză, un material, o promisiune, un pas de făcut, o cifră pusă pe alt lucru? Nu socoti alt fel de a spune același lucru, ce face, simte sau gândește cel care privește, întrebările și ce doar se arată la cameră. Pentru fiecare, copiază cuvintele exacte din script, cel mult 12, și spune în cel mult 12 cuvinte ce nu scrie la autor. Cel mult cinci; [] dacă nu e nimic.
+TEXTUL AUTORULUI:
+${was.map((s) => `- ${s}`).join("\n")}
+`
+    : ""
+}Răspunde DOAR cu JSON: {${G_JUDGE.map((k) => `"${k}":{"r":"<DA sau NU>","p":<numărul propoziției sau null>,"de_ce":"..."}`).join(",")}${was ? ',"plus":[{"ce":"...","de_ce":"..."}]' : ""}}`;
 async function stepJudge(ctx) {
   const A = ctx.A;
   if (!S.sample) {

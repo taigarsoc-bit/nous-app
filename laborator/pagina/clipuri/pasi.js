@@ -41,6 +41,29 @@ const errMsg = (e) =>
   e?.message ||
   e?.code ||
   "n-a mers";
+/* Un răspuns întreg, chiar dacă are vorbe pe lângă el. Când vin două la rând, Claude s-a oprit prea devreme și a scris totul
+   încă o dată: contează ultimul. */
+function wholeJSON(t) {
+  const s = String(t ?? "");
+  let depth = 0,
+    from = 0,
+    quoted = false,
+    out = null;
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (quoted) {
+      if (c === "\\") i++;
+      else if (c === '"') quoted = false;
+    } else if (c === '"') quoted = depth > 0;
+    else if (c === "{") {
+      if (!depth++) from = i;
+    } else if (c === "}" && depth && !--depth)
+      try {
+        out = JSON.parse(s.slice(from, i + 1));
+      } catch {}
+  }
+  return out;
+}
 /* un răspuns care nu e JSON curat: iau obiectul din el; dacă e tăiat la mijloc, păstrez elementele întregi */
 function salvageJSON(t) {
   if (typeof t !== "string") return null;
@@ -89,6 +112,8 @@ async function askJSON(prompt, opts) {
     return await S.sample.json(prompt, o);
   } catch (err) {
     if (err?.code === "invalid_json") {
+      const whole = wholeJSON(err.text);
+      if (whole) return whole;
       const v = salvageJSON(err.text);
       if (v != null) {
         if (typeof v === "object") Object.defineProperty(v, "__cut", { value: true });
@@ -504,12 +529,18 @@ const STEPS = [
   ["psych", "Psihologia, lege cu lege"],
   ["evid", "Filtrele din datele tale"],
   ["advice", "Sfaturile"],
-  ["rewrite", "Textul îmbunătățit"],
+  ["rewrite", "Varianta nouă"],
   ["panel", "100 de spectatori simulați"],
   ["save", "Salvarea"],
   ["calib", "Verificarea panelului"],
 ];
 const STEP_NAME = Object.fromEntries(STEPS);
+/* ce se cere din nou, spus pe nume: la varianta nouă poate lipsi doar o parte */
+const clipStep = (doc, k) =>
+  (k === "rewrite" && CLIP_DUE[doc.analysis?.rewrite?.due]) || STEP_NAME[k];
+/* Câte cereri face o analiză; un test o compară cu cele făcute de-adevăratelea. Fișa și regulile citite, legile, sfaturile,
+   apoi la varianta nouă trei variante, alegerea, varianta de filmat și a doua citire, iar la urmă spectatorii. */
+const clipCalls = () => 2 + PSY_PARTS + 1 + 4 + PERS.length / 20;
 const setLive = (ctx, k, m) => {
   if (ctx.live) setStep(k, "run", m);
 };

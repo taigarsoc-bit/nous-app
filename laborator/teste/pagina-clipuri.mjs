@@ -1,0 +1,266 @@
+// Clipurile scurte în browser: varianta nouă, alegerea oarbă și reluarea. Le rulează pagina.mjs.
+import assert from "node:assert/strict";
+import { clipDoc } from "./documente.mjs";
+
+export function clipCases({ check, open, done, again, failed, analyse, clip }) {
+  const saved = (tab) => tab.evaluate(() => Object.values(window.__DB.clips)[0].analysis.rewrite);
+  const asked = (tab) =>
+    tab.evaluate(() => window.__PROMPTS.splice(0).map((p) => p.split(" ").slice(0, 2).join(" ")));
+  // Un răspuns care pică sau e altul, pentru întrebările care încep așa.
+  const answer = (tab, start, value) =>
+    tab.evaluate(
+      ([head, v]) => {
+        window.__ANSWER = (p) => {
+          if (!p.startsWith(head)) return undefined;
+          if (v?.code) throw v;
+          return v;
+        };
+      },
+      [start, value],
+    );
+  const texts = (tab) => tab.evaluate(() => document.querySelector("#sec-rewrite").textContent);
+
+  check(
+    "clip scurt: întâi varianta, apoi cine a ales-o și ce se întâmplă în capul lui",
+    async () => {
+      const tab = await open("?ms=5");
+      await analyse(tab, "clip", "Frunza", clip);
+      assert.deepEqual(await failed(tab, "clips"), []);
+      const seen = await tab.innerText("#sec-rewrite");
+      assert.match(
+        seen,
+        /^Ideea: Pomul își lasă frunzele[^]*Tragi de o frunză galbenă și îți rămâne în mână\. Zici că e vântul\. Pomul își păstrează apa\.\n[^]*N-ai scris asta, deci confirmă tu: „Pomul își păstrează apa”\. E marcat și în text\.[^]*De lămurit înainte să filmezi\s+Spui „se pregătește de iarnă”[^]*Ce se vede\s+Început:[^\n]*Pe ecran: „Toamna, în parc”\n[^]*Cinci oameni închipuiți de AI au citit trei variante, fără să știe care e a ta\. Patru au ales-o pe asta\. I-a oprit: „mâna care trage de frunză”\. Doi dintre ei au zis: [^\n]*Apoi am schimbat doar câteva locuri\.[^]*Ce se întâmplă în capul lui[^]*Îl oprește[^]*Cu textul tău: aude o întrebare[^]*Îi rămâne în cap[^]*Și mai tare, dacă e adevărat[^]*Cum îl cheamă pe pădurar\?/,
+      );
+      assert.doesNotMatch(seen, /Un cadru fără loc|nu o publica/i);
+      // O cifră inventată nu trece nici pe ecran, nici la ultima mână.
+      assert.doesNotMatch(await texts(tab), /700 de lei|9\.000/);
+      // În text e marcat doar rândul pe care îl confirmă el.
+      assert.deepEqual(await tab.locator("#sec-rewrite .newscript mark").allInnerTexts(), [
+        "Pomul își păstrează apa.",
+      ]);
+      // Varianta cu o cifră inventată n-a intrat la alegere, iar pagina spune de ce.
+      assert.match(await texts(tab), /O variantă n-a intrat la alegere: aducea cifra 4\.000/);
+      // Cea aleasă se vede și cum era înainte de ultima mână.
+      assert.match(
+        await texts(tab),
+        /Celelalte variante \(2\)[^]*Cea aleasă, cum era înainte de ultima mână\.[^]*ca să-și păstreze apa\./,
+      );
+      // Legea se deschide din rândul ei.
+      const law = tab.locator("#sec-rewrite a[href^='#lege-']").first();
+      assert.ok(await law.innerText());
+      const R = await saved(tab);
+      assert.deepEqual([R.omul.win, R.omul.n, R.alts.length, R.cap.length], ["nou", 3, 1, 2]);
+      assert.deepEqual([R.omul.first, R.omul.of, R.omul.zis.length, R.due], [4, 5, 4, ""]);
+      assert.ok(R.idea && R.om && R.own.cadru && R.hits.length === 1 && R.changed.length === 1);
+      // Câte cereri scrie că face, atâtea face.
+      const [, note] = /cam (\d+) (?:de )?cereri pe clip/.exec(
+        await tab.evaluate(() => document.querySelector("[data-fmt=clip].cx").textContent),
+      );
+      assert.equal(await tab.evaluate(() => window.__CALLS.length), Number(note));
+      await done(tab);
+    },
+  );
+  check("clip scurt: ce lipsește din varianta nouă se cere din nou, fără restul", async () => {
+    const tab = await open("?ms=5");
+    const down = { code: "upstream_error", message: "x" };
+    await answer(tab, "Ești omul de mai jos", down);
+    await analyse(tab, "clip", "Frunza", clip);
+    assert.deepEqual(await failed(tab, "clips"), ["rewrite"]);
+    // Rămâne prima variantă curată, spusă ca atare.
+    assert.match(
+      await tab.innerText("#sec-rewrite"),
+      /Tragi de o frunză galbenă[^]*încă n-a ales nimeni/,
+    );
+    assert.match(await tab.innerText("[data-rerun=failed]"), /: alegerea și varianta de filmat$/);
+    await asked(tab);
+    await answer(tab, "Faci varianta de filmat", down);
+    await again(tab, "failed");
+    assert.deepEqual(await asked(tab), ["Ești omul", "Faci varianta", "Ești un"]);
+    assert.match(await tab.innerText("#sec-rewrite"), /E varianta aleasă; ultima mână/);
+    assert.match(await tab.innerText("[data-rerun=failed]"), /: varianta de filmat$/);
+    await tab.evaluate(() => (window.__ANSWER = null));
+    await again(tab, "failed");
+    assert.deepEqual(await asked(tab), ["Faci varianta", "Ești un"]);
+    assert.match(await tab.innerText("#sec-rewrite"), /Pomul își păstrează apa\./);
+    assert.deepEqual(await failed(tab, "clips"), []);
+    assert.equal(await tab.locator("[data-rerun=failed]").count(), 0);
+    // Deschisă din nou, din ce s-a salvat peste încercările dinainte, tot întreagă e.
+    const db = await tab.evaluate(() => window.__DB);
+    await done(tab);
+    const later = await open("?ms=5", true, { db });
+    assert.doesNotMatch(await later.innerText("#sec-rewrite"), /ultima mână n-a|încă n-a ales/);
+    assert.equal(await later.locator("[data-rerun=failed]").count(), 0);
+    await done(later);
+  });
+  check(
+    "clip scurt: la limita lui Claude rămâne ce e bun, iar restul se cere mai târziu",
+    async () => {
+      const tab = await open("?ms=5");
+      await answer(tab, "Ești omul de mai jos", { code: "rate_limited" });
+      await analyse(tab, "clip", "Frunza", clip);
+      assert.match(
+        await tab.innerText("#sec-rewrite"),
+        /Tragi de o frunză galbenă[^]*E prima dintre variantele noi; încă n-a ales nimeni/,
+      );
+      // După limită nu mai pleacă nimic, nici pentru oamenii simulați.
+      const heads = await asked(tab);
+      assert.deepEqual(heads.slice(-2), ["Ești omul", "Ești omul"]);
+      await tab.evaluate(() => (window.__ANSWER = null));
+      await again(tab, "failed");
+      assert.deepEqual(await failed(tab, "clips"), []);
+      assert.deepEqual((await asked(tab)).slice(0, 3), ["Ești omul", "Faci varianta", "Ești un"]);
+      assert.match(await tab.innerText("#sec-rewrite"), /Patru au ales-o pe asta/);
+      await done(tab);
+    },
+  );
+  check("clip scurt: când câștigă textul omului, pagina i-o spune și i-l lasă", async () => {
+    const tab = await open("?ms=5");
+    await tab.evaluate(() => {
+      window.__ANSWER = (p) => {
+        if (!p.startsWith("Ești omul de mai jos")) return undefined;
+        const mine = /litera="(\w)">\n[^<]*Un pădurar mi-a arătat asta/.exec(p)[1],
+          rest = "ABC".replace(mine, "");
+        return {
+          cinci: [1, 2, 3, 4, 5].map((om) => ({
+            om,
+            ordine: om < 4 ? mine + rest : rest + mine,
+            fiindca: om === 1 ? "Așa zicea și bunicul." : "",
+          })),
+          castiga: mine,
+          cat: "putin",
+          oprit: "„Zicea: „Lasă frunza.” Așa zic și eu.” Exact ca bunicul.",
+        };
+      };
+    });
+    await analyse(tab, "clip", "Frunza", clip);
+    const seen = await tab.innerText("#sec-rewrite");
+    assert.match(
+      seen,
+      /Trei au ales-o pe a ta\. I-a oprit: „Zicea: „Lasă frunza\.” Așa zic și eu\.” Unul a zis: „Așa zicea și bunicul”\. Am schimbat ce e marcat; restul a rămas cuvânt cu cuvânt\./,
+    );
+    // Din ce l-a oprit rămân vorbele, nu și ce mai zice el după ele.
+    assert.doesNotMatch(seen, /Exact ca bunicul/);
+    // Textul e al lui, deci nu se compară cu el însuși.
+    assert.doesNotMatch(seen, /Cu textul tău:|Cu varianta nouă:/);
+    // Un singur rând schimbat din cinci: aici semnul arată unde.
+    assert.deepEqual(await tab.locator("#sec-rewrite .newscript mark").allInnerTexts(), [
+      "Pomul își păstrează apa.",
+    ]);
+    assert.match(
+      await tab.innerText("#sec-rewrite .newscript"),
+      /^Știi de ce cade frunza\? Pomul se pregătește de iarnă\. Pomul își păstrează apa\. Un pădurar mi-a arătat asta\. Tu ai văzut\?$/,
+    );
+    assert.equal((await saved(tab)).omul.win, "autor");
+    await done(tab);
+  });
+  check("clip lung: varianta e întreagă, iar ce a rămas pe dinafară se vede", async () => {
+    const tab = await open("?ms=5");
+    const long = Array.from(
+      { length: 24 },
+      (_, i) => `Toamna a ${i + 1}-a frunză cade din pom și ajunge pe pământul ud de lângă gard.`,
+    ).join(" ");
+    await tab.evaluate(() => {
+      window.__ANSWER = (p) => {
+        if (!p.startsWith("Ești omul de mai jos")) return undefined;
+        const L = [...p.matchAll(/litera="(\w)">\n([^<]*)/g)].map((x) => ({ l: x[1], t: x[2] })),
+          best = L.find((x) => /Tragi de o frunză/.test(x.t)).l,
+          rest = L.map((x) => x.l).filter((l) => l !== best);
+        return {
+          cinci: [1, 2, 3, 4, 5].map((om) => ({ om, ordine: [best, ...rest].join("") })),
+          castiga: best,
+        };
+      };
+    });
+    await analyse(tab, "clip", "Frunza", long);
+    const man = await tab.evaluate(() =>
+      window.__PROMPTS.find((p) => p.startsWith("Ești omul de mai jos")),
+    );
+    // Cei cinci aud tot textul autorului, nu doar marginile lui.
+    assert.match(
+      man,
+      /SE AUDE ÎNTÂI: Toamna a 1-a[^\n]*\n[^]*?SE AUDE APOI: Toamna a 3-a[^\n]*a 24-a/,
+    );
+    const { items } = await saved(tab);
+    assert.equal(items.length, 3);
+    const all = await texts(tab);
+    assert.match(all, /Toți au ales-o pe asta/);
+    assert.match(all, /Ce a rămas pe dinafară din textul tău \(\d+\)[^]*Toamna a 12-a frunză/);
+    assert.match(all, /Un clip ține o singură idee\. Cu astea poți face altul\./);
+    await done(tab);
+  });
+  check("clip scurt: când toate variantele aduc ceva străin, rămâne textul omului", async () => {
+    const tab = await open("?ms=5");
+    const bad = (text) => ({ ideea: "x", lovituri: [], cadru: "x", proba: null, text });
+    await answer(tab, "Scrii clipuri scurte", {
+      variante: [bad("Cad 300 de frunze."), bad("Costă 90 de lei."), bad("Cad 300 de frunze azi.")],
+    });
+    await analyse(tab, "clip", "Frunza", clip);
+    assert.deepEqual(await failed(tab, "clips"), []);
+    assert.match(
+      await tab.innerText("#sec-rewrite"),
+      /Variantele scrise de la zero spuneau lucruri care nu sunt la tine \([^)]*300[^)]*\), deci n-au intrat\. Am lucrat direct pe textul tău\. Am schimbat ce e marcat; restul/,
+    );
+    await done(tab);
+  });
+  check(
+    "clip scurt: replicile unei scenete stau pe rânduri, iar o lege se spune o dată",
+    async () => {
+      const tab = await open("?ms=5");
+      await tab.evaluate(() => {
+        window.__ANSWER = (p) => {
+          const hit = /^- (?:\[([a-z0-9-]+)\]|([a-z0-9-]+):) /m.exec(p)?.slice(1).find(Boolean),
+            one = (text) => ({
+              ideea: "Pomul nu știe glume.",
+              lovituri: [hit],
+              cadru: "Un pom.",
+              text,
+            });
+          if (p.startsWith("Scrii clipuri scurte"))
+            return {
+              variante: [
+                one(
+                  "— De ce cade frunza asta, bunicule? — I-a dat drumul pomul, ca să-și țină apa peste iarnă. — Și n-o doare? — Întreab-o tu, că e la picioarele tale.",
+                ),
+                one("— Pică frunza. — Las-o."),
+              ],
+            };
+          if (p.startsWith("Faci varianta de filmat"))
+            return {
+              locuri: [],
+              ideea: "Pomul nu știe glume.",
+              cap: ["opreste", "ramane", "ramane"].map((moment) => ({
+                moment,
+                nou: "Râde.",
+                lovitura: hit,
+              })),
+            };
+          return undefined;
+        };
+      });
+      await analyse(tab, "clip", "Frunza", clip);
+      assert.match(
+        await tab.innerText("#sec-rewrite .newscript"),
+        /^— De ce cade frunza asta, bunicule\?\n— I-a dat drumul[^\n]*\n— Și n-o doare\?\n— Întreab-o[^\n]*$/,
+      );
+      const seen = await texts(tab);
+      assert.equal(seen.match(/Cu varianta nouă: râde\./g).length, 3);
+      assert.equal(seen.match(/Îi rămâne în cap/g).length, 1);
+      assert.equal(seen.match(/Legea „/g).length, 1);
+      assert.match(
+        await tab.evaluate(() => document.querySelector("#sec-rewrite").innerHTML),
+        /<p>— Pică frunza\.<br>— Las-o\.<\/p>/,
+      );
+      await done(tab);
+    },
+  );
+  check("clip scurt: o analiză de dinainte de alegerea oarbă se arată cum era", async () => {
+    const old = clipDoc();
+    const tab = await open("?ms=5", true, { db: { clips: { [old.slug]: old } } });
+    const seen = await tab.innerText("#sec-rewrite");
+    assert.match(seen, /^Rescris de Claude cu regulile generale[^]*Știi de ce cade frunza\?/);
+    assert.match(seen, /Ce s-a schimbat\s+Am scos salutul/);
+    assert.doesNotMatch(seen, /Ideea:|închipuit|în capul lui|Celelalte variante/);
+    assert.equal(await tab.locator("#sec-rewrite mark").count(), 2);
+    await done(tab);
+  });
+}
