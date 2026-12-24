@@ -24,21 +24,26 @@ const hHow = (id) => {
 };
 /* Cât de sigură e legea se scrie lângă număr o singură dată: nu și când propoziția tocmai a spus-o cu aceleași vorbe, nici
    după fiecare număr dintr-un șir la fel de sigur. */
-function hSureAt(L, i, before) {
-  const how = hHow(L[i]),
-    said = simplu(before.replace(H_CODE, "").replace(/<[^>]*>/g, " ")).trim();
-  return how === (L[i + 1] && hHow(L[i + 1])) || ` ${said}`.endsWith(` ${simplu(how).trim()}`)
+function hSureAt(id, next, before) {
+  const how = hHow(id),
+    said = simplu(before.replace(/\uE000\d+\uE001/g, "").replace(/<[^>]*>/g, " ")).trim();
+  return (next && how === hHow(next)) || ` ${said}`.endsWith(` ${simplu(how).trim()}`)
     ? ""
     : ` <span class="small">${esc(how)}</span>`;
 }
 /* ce scrie Claude: întâi esc(), apoi doar semnele știute; sure = lângă număr scrie și cât de sigură e legea */
+/* Codurile devin întâi semne de un singur fel, ca două vecine să se vadă ca vecine oricum le-ar fi scris: în aceeași paranteză,
+   în două paranteze lipite sau cu „,” ori „și” între ele. */
 const hInline = (text, t, ids, live, sure = false) =>
-  hCodes(hGaps(text), ids, (L, before) =>
-    L.map(
-      (id, i) =>
-        `\u00a0${hRefHtml(t, id, ids.indexOf(id) + 1, live)}${sure ? hSureAt(L, i, before) : ""}`,
-    ).join(""),
-  ).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+  hCodes(hGaps(text).replace(/[\uE000\uE001]/g, ""), ids, (L) =>
+    L.map((id) => `\uE000${ids.indexOf(id)}\uE001`).join(""),
+  )
+    .replace(/\uE000(\d+)\uE001(?=(?:(?:[\s,;]|și)*\uE000(\d+)\uE001)?)/g, (_, k, next, at, all) =>
+      k === next
+        ? ""
+        : `\u00a0${hRefHtml(t, ids[k], +k + 1, live)}${sure ? hSureAt(ids[k], ids[next], all.slice(0, at)) : ""}`,
+    )
+    .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
 /* Numerele la care răspunde un om, scrise de pagină sau de Claude: pe telefon se apasă pe ele. */
 const H_TEL = helpNow.match(/\b(?:112|0\d{3} \d{3} \d{3})\b/g);
 const hCall = (html) =>

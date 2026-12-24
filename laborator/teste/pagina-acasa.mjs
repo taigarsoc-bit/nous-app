@@ -2063,7 +2063,7 @@ export function homeCases({ check, open, done, film, laws }) {
                 ...told(1, at),
                 cap: true,
                 legi: ["g2", "gol-curiozitate", "g1"],
-                spus: "- O cere platforma [regula:g2].\n- Ideea asta **ajută puțin** [lege:gol-curiozitate].\n- Taie salutul [regula:g1].\n- Spune-l scurt [regula:g1, regula:g2].",
+                spus: "- O cere platforma [regula:g2].\n- Ideea asta **ajută puțin** [lege:gol-curiozitate].\n- Taie salutul [regula:g1].\n- Spune-l scurt [regula:g1, regula:g2].\n- Întâi salutul [regula:g1] [regula:g2].\n- Apoi titlul (regula:g2), regula:g1 și [lege:inventata] [regula:g2].\n- Alta [regula:g1] [lege:gol-curiozitate].",
               },
             ],
           },
@@ -2073,7 +2073,7 @@ export function homeCases({ check, open, done, film, laws }) {
     const text = (await last(tab).locator(".ans").innerText()).replace(/\s+/g, " ");
     assert.match(
       text,
-      /O cere platforma 1\. Ideea asta ajută puțin 2\. Taie salutul 3 o cere platforma\. Spune-l scurt 3 1 o cere platforma\./,
+      /O cere platforma 1\. Ideea asta ajută puțin 2\. Taie salutul 3 o cere platforma\. Spune-l scurt 3 1 o cere platforma\. Întâi salutul 3 1 o cere platforma\. Apoi titlul 1, 3 și 1 o cere platforma\. Alta 3 o cere platforma 2 ajută puțin\./,
     );
     await done(tab);
   });
