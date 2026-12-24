@@ -11,6 +11,8 @@ N”, ca în aplicație.
 
 Pagina pornește acasă (`#acasa`), cu o singură căsuță în care omul pune orice: un text, o poză, un link, un video, o
 întrebare sau o rugăminte („scrie-mi o postare pentru…”). Tot ce urmează se întâmplă într-o discuție, sub ea.
+O discuție plină (40 de mesaje sau cât încape într-un document) merge mai departe în alta, legată de ea prin `dinainte`; din
+cea veche nu se șterge nimic, iar Claude știe și ce s-a spus acolo.
 
 Dacă omul scrie că e în pericol, primește întâi numerele la care răspunde cineva (`src/lib/nous/pericol.ts`, același fișier ca
 în aplicație), înaintea oricărui filtru și fără să întrebe modelul. La fel la „Pas cu pas”: dacă era un text de verificat, apasă

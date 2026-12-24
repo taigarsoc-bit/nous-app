@@ -351,9 +351,11 @@ const H_DO = {
     hSwitch(null);
     $("#hText").focus({ preventScroll: true });
   },
-  hTalk(id) {
-    const x = H.talks.find((d) => d.id === id);
+  async hTalk(id) {
+    const x = await hKinIn(id);
+    if (H.live.size) return;
     if (x) hSwitch(hWake(x));
+    else hNote("Discuția aceea nu se poate deschide acum. Mai încearcă o dată.");
   },
   hOlder() {
     if (H.wait) return;

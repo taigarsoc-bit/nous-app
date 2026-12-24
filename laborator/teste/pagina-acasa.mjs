@@ -1378,6 +1378,93 @@ export function homeCases({ check, open, done, film, laws }) {
     assert.equal((await names()).length, 29);
     await done(tab);
   });
+  check("acasă: o discuție plină merge mai departe în alta, iar cea veche rămâne", async () => {
+    const old = many("lungă", Date.now() - 86400000, 40);
+    const tab = await open("?ms=5#", true, { db: { discutii: { d1: old } } });
+    await say(tab, "Cum o fac mai scurtă?");
+    let { discutii } = await base(tab);
+    assert.deepEqual(discutii.d1, old);
+    const [id, next] = Object.entries(discutii).find(([k]) => k !== "d1");
+    assert.deepEqual(
+      [next.dinainte, next.mesaje.map((m) => m.om)],
+      ["d1", ["Cum o fac mai scurtă?"]],
+    );
+    // Claude știe și ce s-a vorbit înainte.
+    assert.match(
+      await tab.evaluate(() => JSON.stringify(window.__TURNS.at(-1))),
+      /stupina 40, 35 de lei/,
+    );
+    assert.match(await tab.innerText("#hBar"), /merge mai departe aici/);
+    await tab.click("#hBar p + [data-h-talk]");
+    assert.equal(await tab.locator("#hTalk > *").count(), 40);
+    await tab.locator("#hTalk summary").last().click();
+    assert.match(await tab.locator("#hTalk > *").last().innerText(), /stupina 1, 35 de lei/);
+    await tab.click("#hBar p + [data-h-talk]");
+    assert.match(await last(tab).innerText(), /Cum o fac mai scurtă/);
+    const db = await base(tab);
+    await done(tab);
+    // După reîncărcare se deschide unde a rămas; începutul se aduce chiar dacă nu e printre cele mai noi.
+    const now = Date.now();
+    for (let i = 0; i < 14; i++) db.discutii[`e${i}`] = many(`e${i}`, now - 80000000 + i * 1000);
+    const again = await open("?ms=5#", true, { db });
+    await again.waitForTimeout(200);
+    await say(again, "și mai caldă?");
+    ({ discutii } = await base(again));
+    assert.equal(discutii[id].mesaje.length, 2);
+    assert.match(await again.evaluate(() => JSON.stringify(window.__TURNS.at(-1))), /stupina 40/);
+    await again.click("#hBar p + [data-h-talk]");
+    await again.waitForFunction(() => document.querySelectorAll("#hTalk > *").length === 40);
+    await done(again);
+  });
+  check("acasă: și o discuție cu texte lungi se păstrează întreagă", async () => {
+    const old = many("grea", Date.now() - 86400000, 5);
+    old.mesaje.forEach((m) => (m.om = `Întrebare lungă. ${"cuvânt ".repeat(5500)}`));
+    const tab = await open("?ms=5#", true, { db: { discutii: { d1: old } } });
+    await say(tab, `Ce zici de asta? ${"cuvânt ".repeat(5500)}`);
+    const { discutii } = await base(tab);
+    assert.deepEqual(discutii.d1, old);
+    assert.equal(Object.keys(discutii).length, 2);
+    assert.doesNotMatch(await tab.innerText("#hBar"), /nu se salvează/);
+    await done(tab);
+  });
+  check(
+    "acasă: și fără bază de date, o discuție plină nu pierde nimic cât e pagina deschisă",
+    async () => {
+      const tab = await open("?ms=1&sm=nodb#");
+      for (let i = 1; i <= 41; i++) {
+        await tab.fill("#hText", `Ce fac cu livrarea ${i}?`);
+        await tab.press("#hText", "Enter");
+        await tab.waitForFunction(() => !document.querySelector("#hTalk .work"));
+      }
+      assert.equal(await tab.locator("#hTalk > *").count(), 1);
+      await tab.click("#hBar p + [data-h-talk]");
+      assert.equal(await tab.locator("#hTalk > *").count(), 40);
+      await tab.click("#hBar p + [data-h-talk]");
+      assert.match(await last(tab).innerText(), /livrarea 41/);
+      await done(tab);
+    },
+  );
+  check("acasă: discuția se umple cât încă se lucrează la un mesaj din ea", async () => {
+    const tab = await open("?ms=5#", true, {
+      db: { discutii: { d1: many("lungă", Date.now() - 86400000, 39) } },
+    });
+    await hold(tab, "^Ești Nous:");
+    await send(tab, ASK);
+    await tab.waitForFunction(() => window.__PROMPTS.length > 1);
+    await send(tab, "și la livrare ce fac?");
+    await shown(tab, "Răspund pe rând");
+    // Se văd amândouă, iar cel vechi se mai poate opri.
+    assert.equal(await tab.locator("#hTalk .work").count(), 2);
+    await release(tab);
+    await quiet(tab);
+    await tab.waitForTimeout(150);
+    assert.equal(await tab.locator("#hTalk > *").count(), 2);
+    const { d1, ...rest } = (await base(tab)).discutii;
+    assert.equal(d1.mesaje.length, 40);
+    for (const m of [d1.mesaje.at(-1), Object.values(rest)[0].mesaje[0]])
+      assert.deepEqual([m.stare, !!m.spus], ["gata", true]);
+    await done(tab);
+  });
   for (const dark of [false, true])
     check(
       `acasă: se citește și se apasă ușor pe temă ${dark ? "închisă" : "deschisă"}`,
