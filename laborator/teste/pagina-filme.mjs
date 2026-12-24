@@ -30,15 +30,42 @@ export function filmCases({ check, open, done, again, failed, analyse, film }) {
   };
 
   check(
+    "film lung: rezultatul întreg începe cu ce ia omul; scorul, regulile și cifrele stau strânse",
+    async () => {
+      const first = await open("?ms=5");
+      await analyse(first, "film", NAME, film);
+      const db = await first.evaluate(() => window.__DB);
+      await first.close();
+      const tab = await open("?ms=5", true, { db });
+      await tab.waitForSelector("#resCard [data-fold=psych]");
+      const seen = await tab.innerText("#resCard");
+      assert.match(
+        seen,
+        /Deschiderea și finalul[^]*Ce face creierul[^]*Textul îmbunătățit[^]*Ce mai rămâne de văzut[^]*Psihologia/,
+      );
+      assert.match(seen, /Psihologia, lege cu lege\s+\d+ lucrează/);
+      assert.doesNotMatch(seen, /din \d+ reguli|\brho\b|[Pp]onderi|[Pp]anel/);
+      assert.equal(await tab.locator("#resCard details.fold[open]").count(), 0);
+      // Ce ține doar de textul vechi stă într-un singur loc, cu scorul și regulile lui.
+      await tab.click("#resCard [data-fold=acum] > summary");
+      assert.match(
+        await tab.innerText("#resCard [data-fold=acum]"),
+        /Dacă păstrezi [^]*reguli trecute/,
+      );
+      await done(tab);
+    },
+  );
+  check(
     "film lung: întâi deschiderea nouă, apoi cine a ales-o și ce se întâmplă în capul lui",
     async () => {
       const tab = await run("?ms=5");
       assert.deepEqual(await failed(tab, "films"), []);
-      // Stă imediat după notă, înaintea sfaturilor.
+      // Întâi ce ia: deschiderea nouă și textul întreg; apoi ce mai are de văzut. Scorul stă strâns, la textul de acum.
       const order = await tab.evaluate(() =>
         [...document.querySelectorAll("#resCard [id^=sec-]")].map((x) => x.id),
       );
-      assert.deepEqual(order.slice(0, 3), ["sec-open", "sec-score", "sec-advice"]);
+      assert.deepEqual(order.slice(0, 3), ["sec-open", "sec-rewrite", "sec-advice"]);
+      assert.ok(order.indexOf("sec-psych") < order.indexOf("sec-score"));
       const seen = await tab.innerText("#sec-open");
       assert.match(
         seen,

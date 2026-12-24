@@ -21,6 +21,32 @@ export function clipCases({ check, open, done, again, failed, analyse, clip }) {
   const texts = (tab) => tab.evaluate(() => document.querySelector("#sec-rewrite").textContent);
 
   check(
+    "clip scurt: rezultatul întreg începe cu ce ia omul; scorul, regulile și cifrele stau strânse",
+    async () => {
+      const first = await open("?ms=5");
+      await analyse(first, "clip", "Frunza", clip);
+      const db = await first.evaluate(() => window.__DB);
+      await first.close();
+      const tab = await open("?ms=5", true, { db });
+      await tab.waitForSelector("#resCard [data-fold=psych]");
+      const seen = await tab.innerText("#resCard");
+      assert.match(
+        seen,
+        /Varianta nouă[^]*Ce face creierul[^]*Ce mai rămâne de văzut[^]*Psihologia/,
+      );
+      assert.match(seen, /Psihologia, lege cu lege\s+\d+ lucrează/);
+      assert.doesNotMatch(seen, /din \d+ reguli|\brho\b|[Pp]onderi|[Pp]anel/);
+      assert.equal(await tab.locator("#resCard details.fold[open]").count(), 0);
+      // Ce ține doar de textul vechi stă într-un singur loc, cu scorul și regulile lui.
+      await tab.click("#resCard [data-fold=acum] > summary");
+      assert.match(
+        await tab.innerText("#resCard [data-fold=acum]"),
+        /Dacă păstrezi [^]*reguli trecute/,
+      );
+      await done(tab);
+    },
+  );
+  check(
     "clip scurt: întâi varianta, apoi cine a ales-o și ce se întâmplă în capul lui",
     async () => {
       const tab = await open("?ms=5");

@@ -83,7 +83,13 @@ async function main() {
     await tab.fill("#nScript", text);
     await tab.click("#bGo");
     await idle(tab);
+    await unroll(tab);
   };
+  // Sub varianta nouă, secțiunile stau strânse. Probele le desfac, ca să poată citi tot; că stau strânse se verifică separat.
+  const unroll = (tab) =>
+    tab.evaluate(() => {
+      for (const part of document.querySelectorAll("#resCard details.fold")) part.open = true;
+    });
   const failed = (tab, collection) =>
     tab.evaluate((name) => {
       const doc = Object.values(window.__DB[name]).at(-1);
@@ -557,9 +563,9 @@ async function main() {
     const tab = await open("?ms=5");
     const left = () =>
       tab.evaluate(() =>
-        [...document.querySelectorAll("#resCard h3")]
-          .filter((title) => /din analiza dinainte/.test(title.nextElementSibling.textContent))
-          .map((title) => title.nextElementSibling.nextElementSibling.id),
+        [...document.querySelectorAll("#resCard [id^=sec-]")]
+          .filter((part) => /din analiza dinainte/.test(part.previousElementSibling?.textContent))
+          .map((part) => part.id),
       );
     await analyse(tab, "film", "Lacul care a plecat", film);
     assert.deepEqual(await left(), []);
@@ -574,8 +580,8 @@ async function main() {
     await again(tab, "all");
     assert.deepEqual(await left(), [
       "sec-open",
-      "sec-advice",
       "sec-rewrite",
+      "sec-advice",
       "sec-pack",
       "sec-panel",
       "sec-rules",
