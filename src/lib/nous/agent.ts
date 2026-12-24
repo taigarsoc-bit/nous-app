@@ -621,7 +621,8 @@ const desks: Array<{
     id: "decizie",
     name: "Decizie",
     angle: "cadru, ancoră, meniu",
-    cues: ["optiun", "cadru", "ancora", "risc", "meniu", "implicit", "alegerea"],
+    // Fără „meniu”: într-un text lipit e lista cu mâncare, nu lista aleasă de un algoritm.
+    cues: ["optiun", "cadru", "ancora", "risc", "implicit", "alegerea"],
     entries: ["incadrare", "ancorare", "prospect", "meniu-algoritmic", "arhitectura-alegerii"],
     miss: "Niciun cadru sau ancoră.",
   },
@@ -1985,7 +1986,7 @@ const listOf = (text: string) => text.trim().split(/\s+/);
 /* Vorbe de prin casă: una singură nu spune despre ce lege e vorba, două da („telefon” și „masă” sunt telefonul la masă). */
 const household = new Set(
   listOf(`
-    bani brand camera cana carte fata filtru liber masa mesaj noaptea oglinda relatia rusine telefon`),
+    bani brand camera cana carte fata filtru liber masa meniu meniul mesaj noaptea oglinda relatia rusine telefon`),
 );
 const householdStems = new Set([...household].map(stem).filter((word) => word.length >= 4));
 const isHousehold = (token: string) => household.has(token) || householdStems.has(stem(token));
@@ -2526,7 +2527,7 @@ const whatICanDo =
   "Pot să-ți explic, cu studii, de ce fac oamenii ce fac, și pot să judec un text, o reclamă sau o ofertă. Nu țin locul unui om apropiat, al unui terapeut sau al unui medic. Ce ai vrea să înțelegi mai bine?";
 /* Cui întreabă de un clip sau de un film îi spunem ce poate face Nous cu el, nu că nu e medic. */
 const aboutClips =
-  /\b(?:clip|video|film(?!at)|hook|vizualiz|youtube|tiktok|reels|shorts|scenari|documentar|subtitr|miniatur|naratiun|episod)/;
+  /\b(?:clip(?!a\b|[ei]\b|ei\b)|video|film(?!at)|hook|vizualiz|youtube|tiktok|reels|shorts|scenari|documentar|subtitr|miniatur|naratiun|episod)/;
 /** „Am un canal de YouTube și nu crește, ce fac?”: face clipuri, nu doar se uită la ele. */
 const makesClips =
   /\b(?:canal(?:ul)?|clip(?:ul|urile)?|film(?:ul|ele)?|video(?:ul|urile)?) (?:meu|mele|de (?:youtube|tiktok))\b|\b(?:filmez|montez|fac (?:clipuri|filme|video|un clip|un film))\b/;

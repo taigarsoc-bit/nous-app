@@ -384,13 +384,10 @@ function hintsAsk(folded: string) {
 const fear = /\b(?:mi-?e|imi e|ma tem|mi-?ar fi) ?(?:frica|teama|rusine|jena)?\b/;
 const worries = (folded: string) =>
   folded.length <= 160 && fear.test(folded) && seller.test(folded);
-/** Ce stă între ghilimele și e lung e textul lipit, nu întrebarea. */
-const withoutPasted = (folded: string) => folded.replace(/[„"«][^„”"»]{60,}[”"»]/g, " ");
-
 /** Legile ale căror întrebări-model seamănă cu ce a întrebat omul; fără semnul întrebării cerem o asemănare mai mare. */
 function byQuestion(folded: string, question: boolean) {
   if (buyerAsks(folded) || defines.test(folded) || asksReader.test(folded)) return [];
-  if (question || modelAsked(folded)) return askedLaws(withoutPasted(folded));
+  if (question || modelAsked(folded)) return askedLaws(folded);
   // Cuvântul „frică” e al lui, nu al reclamei: fără el nu mai seamănă cu o întrebare despre reclame care sperie.
   if (worries(folded)) return askedLaws(folded.replace(fear, " "));
   return hintsAsk(folded) ? askedLaws(folded, 3, 0.15) : [];
