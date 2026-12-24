@@ -1067,12 +1067,13 @@ function adSwap(ctx, piece, y) {
   return true;
 }
 /* De ce prinde, ce se schimbă la fiecare clipă, ce a făcut deja bine și întrebarea cea mai bună. Fără ea, varianta rămâne: fișa
-   arată doar ce are. */
+   arată doar ce are, iar R.nofisa ține minte de ce n-a venit, ca reluarea s-o ceară doar pe ea. */
 const adNow = (R) =>
   [R.image?.text, R.set ? R.main.body : adWholePiece(R.main)].filter(Boolean).join("\n");
 async function stepFisa(ctx, R) {
-  if (ctx.rl || R.due || (!R.set && !adPieces(R).length)) return;
+  if (R.due || (!R.set && !adPieces(R).length)) return;
   try {
+    if (ctx.rl) throw { code: ctx.rl };
     const r = await callImg(ctx, (imgs) =>
         askAd(ctx, "rewrite", fisaPrompt(ctx, R), "Claude îți arată de ce prinde…", imgs),
       ),
@@ -1082,13 +1083,17 @@ async function stepFisa(ctx, R) {
         adNow(R),
         [ctx.doc.head, adText(ctx.doc), ...(adTexts(ctx.doc) || []).map((x) => x.t)].join("\n"),
       );
-    if (f) R.fisa = f;
+    if (!f) throw { code: "invalid_json" };
+    R.fisa = f;
+    delete R.nofisa;
   } catch (err) {
     rlMark(ctx, err);
+    R.nofisa = errMsg(err);
   }
 }
 async function adSecondLook(ctx, R) {
-  const list = adPieces(R);
+  /* cele citite deja nu se mai citesc: omul poate să fi răspuns la întrebările lor */
+  const list = adPieces(R).filter((x) => !Array.isArray(x.plus));
   if (!list.length) return "";
   /* limita sau „Oprește”: se spune care dintre ele */
   if (ctx.rl) return errMsg({ code: ctx.rl });
@@ -1241,7 +1246,8 @@ async function stepFinal(ctx, R) {
   delete R.due;
 }
 /* Varianta nouă, pe rând: variantele, alegerea, varianta finală, a doua citire. only spune de unde se reia: „omul”, „final” sau
-   „check” (a lipsit doar a doua citire). Ce a venit bine rămâne, oricare ar fi pasul care pică. */
+   „check” (varianta e gata, a lipsit doar a doua citire sau fișa). Ce a venit bine rămâne, oricare ar fi pasul care pică.
+   Cât mai are ceva de făcut, R.half stă în copia salvată: o pagină închisă aici nu mai scrie altă variantă la reluare. */
 /* cele două cereri deodată; una care nu vine nu o oprește pe cealaltă. Cel mult șase la alegere, cu a autorului. */
 async function adTwice(ctx, ask) {
   const got = await Promise.allSettled(
@@ -1282,9 +1288,11 @@ async function stepRewriteR(ctx, only) {
       if (!R) throw { message: search ? "n-a venit niciun titlu bun" : "n-a venit niciun text" };
       /* dacă au venit toate trei, a lipsit doar lista cu ce s-a scos */
       stopped = r.cut && (search || R.alts.length < 2);
+      R.half = true;
       A.rewrite = R;
       updR(ctx, "rewrite", "image");
       if (search && !stopped) await stepMore(ctx, R);
+      if (search) await keep();
     } catch (err) {
       rlMark(ctx, err);
       ctx.st("rewrite", "err", "varianta nouă n-a venit: " + errMsg(err));
@@ -1292,6 +1300,7 @@ async function stepRewriteR(ctx, only) {
       return;
     }
   const R = A.rewrite;
+  R.half = true;
   let late = "";
   /* fără alegere, prima variantă curată rămâne cea principală; fără varianta finală, cea aleasă */
   if (R.due && adPieces(R).length) {
@@ -1314,7 +1323,10 @@ async function stepRewriteR(ctx, only) {
     }
   }
   /* amândouă au nevoie doar de varianta gata, deci pleacă odată */
-  const [unread] = await Promise.all([adSecondLook(ctx, R), R.fisa ? null : stepFisa(ctx, R)]);
+  const [unread] = await Promise.all([
+    adSecondLook(ctx, R),
+    R.fisa && !R.nofisa ? null : stepFisa(ctx, R),
+  ]);
   /* a doua citire a schimbat chiar vorbele despre care vorbea fișa: se mai scrie o dată */
   if (R.fisa?.prinde) {
     R.fisa = fisaAcum(R.fisa, adNow(R));
@@ -1322,6 +1334,8 @@ async function stepRewriteR(ctx, only) {
   }
   if (unread) R.unread = unread;
   else delete R.unread;
+  delete R.half;
+  const mute = R.nofisa ? `; „De ce prinde” n-a venit (${R.nofisa})` : "";
   if (R.set) {
     const n = { t: R.main.set.t.length, d: R.main.set.d.length },
       few = n.t < G_GOOD.t || n.d < G_GOOD.d,
@@ -1329,7 +1343,7 @@ async function stepRewriteR(ctx, only) {
     ctx.st(
       "rewrite",
       stopped || few || unread ? "err" : "ok",
-      `${gMany("t", n.t)} și ${gMany("d", n.d)}, numărate din nou aici${bad ? `; ${adV(bad, "unul respins", "respinse")}` : ""}${stopped ? "; răspunsul s-a oprit la mijloc" : ""}${few ? "; sunt prea puține" : ""}${unread ? `; a doua citire n-a mers (${unread})` : ""}${stopped || few || unread ? "; le poți cere din nou" : ""}`,
+      `${gMany("t", n.t)} și ${gMany("d", n.d)}, numărate din nou aici${bad ? `; ${adV(bad, "unul respins", "respinse")}` : ""}${stopped ? "; răspunsul s-a oprit la mijloc" : ""}${few ? "; sunt prea puține" : ""}${unread ? `; a doua citire n-a mers (${unread})` : ""}${mute}${stopped || few || unread || mute ? "; le poți cere din nou" : ""}`,
     );
     updR(ctx, "rewrite");
     return;
@@ -1340,22 +1354,26 @@ async function stepRewriteR(ctx, only) {
     why = [
       stopped ? "răspunsul s-a oprit la mijloc" : "",
       R.main.no ? `nicio variantă n-a trecut: prima aducea ${R.main.no.join("; ")}` : "",
-      !stopped && all.length < 3 ? "au venit mai puține variante" : "",
+      !stopped && !only && all.length < 3 ? "au venit mai puține variante" : "",
       late,
       unread ? `a doua citire n-a mers (${unread})` : "",
     ].filter(Boolean);
   ctx.st(
     "rewrite",
     why.length ? "err" : "ok",
-    `${all.length === 1 ? "o variantă" : `${all.length} variante`}${out ? `, ${out === 1 ? "una respinsă" : `${out} respinse`}` : ""}${doubt ? `, ${doubt === 1 ? "una cu lucruri" : `${doubt} cu lucruri`} de verificat de tine` : ""}${why.length ? `; ${why.join("; ")}; ${rewriteFrom(R) ? "poți cere din nou doar ce lipsește" : "poți cere altele"}` : ""}`,
+    /* fără fișă, varianta e bună de luat, deci pasul nu e picat; ce lipsește se cere la „Continuă” (failedR) */
+    `${all.length === 1 ? "o variantă" : `${all.length} variante`}${out ? `, ${out === 1 ? "una respinsă" : `${out} respinse`}` : ""}${doubt ? `, ${doubt === 1 ? "una cu lucruri" : `${doubt} cu lucruri`} de verificat de tine` : ""}${why.length ? `; ${why.join("; ")}` : ""}${mute}${why.length || mute ? `; ${rewriteFrom(R) ? "poți cere din nou doar ce lipsește" : "poți cere altele"}` : ""}`,
   );
   updR(ctx, "rewrite", "image");
 }
-/* de unde se reia varianta nouă; null = de la început */
-const rewriteFrom = (R) =>
-  isObj(R) && !R.photo && adPieces(R).length && (R.set || 1 + (R.alts?.length || 0) > 2)
-    ? R.due || (R.unread ? "check" : null)
-    : null;
+/* De unde se reia varianta nouă; null = de la început. O variantă finală gata nu se mai scrie: i se cere doar ce-i lipsește, și
+   dacă pagina s-a închis între timp (la copiile de dinainte de R.half se vede după a doua citire, care lipsește). */
+function rewriteFrom(R) {
+  if (!isObj(R) || R.photo || !adPieces(R).length) return null;
+  if (R.due && !R.set && 1 + (R.alts?.length || 0) < 3) return null;
+  const lacks = R.unread || R.nofisa || R.half || (R.main.idea && !R.main.plus);
+  return R.due || (lacks ? "check" : null);
+}
 
 /* ---------- 6. cei 100 de oameni simulați ---------- */
 const adYes = (v) => v === true || /^(true|da)$/i.test(String(v ?? "").trim());
@@ -1495,6 +1513,9 @@ async function resumeAd(ctx) {
   if (isSearch(doc.kind) ? adv && A.state.advice?.s === "ok" : ["look", "claims"].some(back))
     await stepRewriteR(ctx);
   else if (has("rewrite")) await stepRewriteR(ctx, rewriteFrom(A.rewrite));
+  /* după „Nu, scoate” poate sta sus altă idee, fără explicația ei: se scrie acum */
+  else if (!ctx.rl && A.rewrite?.main?.idea && !A.rewrite.fisa && !A.rewrite.due)
+    await stepRewriteR(ctx, "check");
   await keep();
   if (has("panel")) await stepPanelR(ctx, A.panel?.missing?.length ? A.panel.missing : null);
 }
@@ -1505,6 +1526,7 @@ function failedR(doc) {
     (k) =>
       s[k]?.s === "err" ||
       (k === "psych" && A.psych?.failed?.length > 0) ||
+      (k === "rewrite" && !!A.rewrite?.nofisa) ||
       (k === "panel" && A.panel?.missing?.length > 0),
   );
 }

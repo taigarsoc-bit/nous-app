@@ -926,6 +926,31 @@ describe("un pas picat nu strică ce a venit înainte", () => {
     assert.deepEqual([worded.state.s, worded.R.omul.win], ["ok", "nou"]);
     assert.equal(worded.R.main.idea, "Mergi la birou cu mâinile libere.");
   });
+  it("fără fișă, varianta e bună de luat, iar reluarea cere doar fișa", async () => {
+    for (const bad of [lost, { code: "rate_limited" }, { code: "invalid_json", text: "nimic" }]) {
+      const one = await rewrite({ fisa: bad });
+      assert.deepEqual([one.state.s, one.R.fisa], ["ok", undefined]);
+      assert.match(one.state.m, /„De ce prinde” n-a venit[^]*doar ce lipsește/);
+      assert.ok(failedR(one.doc).includes("rewrite"));
+      const was = structuredClone(one.R.main),
+        two = await rewrite({}, { doc: one.doc, only: rewriteFrom(one.R) });
+      assert.deepEqual(two.asked, ["fisa"]);
+      assert.deepEqual(two.R.main, was);
+      assert.equal(two.R.fisa.prinde, fisa().prinde);
+      assert.ok(!failedR(two.doc).includes("rewrite"));
+    }
+  });
+  it("ce s-a citit a doua oară nu se mai citește: la reluare pleacă doar cele necitite", async () => {
+    const one = await rewrite({ citire: { variante: [{ i: 1, plus: [] }] } });
+    assert.match(one.R.unread, /n-a ajuns pentru toate/);
+    const two = await rewrite(
+      { citire: { variante: [{ i: 1, plus: [] }] } },
+      { doc: one.doc, only: rewriteFrom(one.R) },
+    );
+    assert.deepEqual(two.asked, ["citire"]);
+    assert.doesNotMatch(two.prompt("citire").split("RÂNDURILE:")[1], /^2\. /m);
+    assert.equal(two.R.unread, undefined);
+  });
   it("dacă nu trece niciuna, se cer altele de la început", async () => {
     const [, , bad] = three().variante;
     const { R, asked, state } = await rewrite({ trei: three({ variante: [bad, bad, bad] }) });
@@ -1134,6 +1159,93 @@ describe("ce ajunge pe fișă din răspunsurile de mai sus", () => {
       main.set.t.map((x) => x.t),
       ["Rucsac de oraș"],
     );
+  });
+});
+
+// Pagina închisă în orice clipă: din copia salvată atunci se cere doar ce lipsea, iar varianta văzută de om rămâne.
+describe("pagina închisă cât se lucrează la varianta nouă", () => {
+  const NAMES = [
+    ["omul", /^Ești omul de mai jos/],
+    ["final", /O faci să prindă și mai tare/],
+    ["varianta", /^Ești cel mai bun om de (?:scris|reclamă|reclame pe Google) pe/],
+    ["citire", /^Citești cu ochii celui/],
+    ["fisa", /^Stai lângă cineva care a făcut materialul/],
+    ["promisiuni", /^Citești materialul unui magazin mic înainte să apară/],
+    ["panel", /^Ești un simulator de public/],
+  ];
+  const good = {
+    varianta: three(),
+    omul: pick("mâinile libere"),
+    final: final(),
+    citire: { variante: [1, 2, 3, 4, 5, 6].map((i) => ({ i, plus: [] })) },
+    fisa: fisa(),
+    promisiuni: { afirmatii: [] },
+  };
+  async function live(doc, run, answers = {}) {
+    const asked = [],
+      copies = [];
+    S.sample = {
+      json: async (prompt) => {
+        const step = NAMES.find(([, start]) => start.test(prompt))?.[0] || "alta",
+          given = { ...good, ...answers }[step],
+          a = typeof given === "function" ? given(prompt) : given;
+        asked.push(step);
+        if (a?.code) throw a;
+        return structuredClone(a ?? {});
+      },
+    };
+    const ctx = mkCtxR(doc);
+    ctx.live = false;
+    ctx.keep = async () => copies.push(halfAd(doc));
+    await run(ctx);
+    return { asked: asked.filter((x) => !["alta", "panel"].includes(x)), copies };
+  }
+  const main = (doc) => [doc.analysis.rewrite.main.head, doc.analysis.rewrite.main.body].join("\n");
+  it("după varianta finală nu se mai scrie alta: se cer doar a doua citire și fișa", async () => {
+    const doc = make(),
+      { copies } = await live(doc, runAd),
+      after = copies.filter((d) => d.analysis.rewrite && !d.analysis.rewrite.due);
+    assert.ok(after.length >= 2);
+    const [closed] = after,
+      old = structuredClone(closed),
+      seen = main(closed);
+    assert.equal(closed.analysis.rewrite.main.plus, undefined, "închisă înainte de a doua citire");
+    const { asked } = await live(closed, resumeAd, {
+      final: final({ titlu: "Altceva" }),
+      varianta: three({ variante: [] }),
+    });
+    assert.deepEqual(asked, ["citire", "fisa"]);
+    assert.equal(main(closed), seen);
+    assert.equal(closed.analysis.rewrite.half, undefined);
+    assert.equal(doc.analysis.rewrite.half, undefined);
+    // Copiile salvate înainte de semnul ăsta se recunosc după a doua citire, care lipsește.
+    delete old.analysis.rewrite.half;
+    assert.equal(rewriteFrom(old.analysis.rewrite), "check");
+  });
+  it("la fel la Google: setul gata rămâne", async () => {
+    const doc = make({ kind: "reclama-google", head: "", search: "rucsac laptop" }),
+      row = (t) => ({ t, ideea: "x" }),
+      set = {
+        titluri: ["Rucsac de 20 de litri", "Rucsac din poliester"].map(row),
+        descrieri: ["Rucsac din poliester de 600D, 20 de litri."].map(row),
+      },
+      { copies } = await live(doc, runAd, { varianta: set });
+    const closed = copies.find((d) => d.analysis.rewrite?.set);
+    assert.ok(closed);
+    const { asked } = await live(closed, resumeAd);
+    assert.deepEqual(
+      asked.filter((x) => x !== "promisiuni"),
+      ["citire", "fisa"],
+    );
+  });
+  it("fișa care n-a venit se cere și când omul continuă pentru altceva", async () => {
+    const doc = make(),
+      lost = { code: "upstream_error", message: "x" };
+    await live(doc, runAd, { fisa: lost, panel: lost });
+    assert.ok(doc.analysis.rewrite.nofisa);
+    const { asked } = await live(doc, resumeAd);
+    assert.deepEqual(asked, ["fisa"]);
+    assert.ok(doc.analysis.rewrite.fisa.prinde);
   });
 });
 
