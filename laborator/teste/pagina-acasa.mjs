@@ -1711,6 +1711,43 @@ export function homeCases({ check, open, done, film, laws }) {
     );
     assert.equal(await slow.locator("#hTalk > *").count(), 4);
     await done(slow);
+    // Dacă mutarea nu se poate salva, mesajul rămâne unde era: nimic nu se șterge înainte să fie scris dincolo.
+    const fail = await start(300);
+    await fail.evaluate(() => (window.__NOSAVE = (path, v) => v && path === "discutii/b"));
+    await say(fail, "Prima întrebare, aici?");
+    await fail.waitForTimeout(700);
+    const kept = Object.values((await base(fail)).discutii).flatMap((d) => d.mesaje);
+    assert.equal(kept.filter((m) => m.om === "Prima întrebare, aici?").length, 1);
+    await done(fail);
+  });
+  check("acasă: cine e în pericol e salvat și dacă a scris înainte să vină baza", async () => {
+    const tab = await open("?ms=5#", true, {
+      init: () => {
+        let api;
+        Object.defineProperty(window, "claude", {
+          configurable: true,
+          get: () => api,
+          set: (v) => {
+            const use = v.use;
+            api = {
+              ...v,
+              use: async (name) => {
+                await new Promise((r) => setTimeout(r, 700));
+                return use(name);
+              },
+            };
+          },
+        });
+      },
+    });
+    await tab.fill("#hText", "nu mai vreau să trăiesc");
+    await tab.click("#hSend");
+    await tab.waitForTimeout(200);
+    assert.match(await last(tab).innerText(), /112[^]*0374 456 420/);
+    await tab.waitForFunction(() =>
+      JSON.stringify(window.__DB.discutii || {}).includes("nu mai vreau să trăiesc"),
+    );
+    await done(tab);
   });
   check("acasă: și o discuție cu texte lungi se păstrează întreagă", async () => {
     const old = many("grea", Date.now() - 86400000, 5);
@@ -2018,7 +2055,9 @@ export function homeCases({ check, open, done, film, laws }) {
     assert.deepEqual(ads[slug], whole);
     assert.equal(Object.keys(ads).length, 2);
     await tab.locator("#hTalk details.old > summary").click();
-    assert.match(await tab.locator("#hTalk details.old").innerText(), /mai puternică/);
+    await tab.waitForFunction(() =>
+      /mai puternică/.test(document.querySelector("#hTalk details.old").innerText),
+    );
     await done(tab);
   });
   check("acasă: fără Claude, „Nu e asta” nu ia locul unei analize plătite", async () => {

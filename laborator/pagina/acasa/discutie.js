@@ -138,6 +138,15 @@ async function hJoinTail(fresh, after) {
     fresh.dinainte = end.id;
     return void hSave(null, fresh);
   }
+  /* cea nouă se șterge abia după ce mesajele ei stau sigur în cealaltă */
+  try {
+    await S.db
+      .doc("discutii/" + end.id)
+      .set(hBody({ ...end, data: fresh.data, mesaje: [...end.mesaje, ...fresh.mesaje] }));
+  } catch {
+    return;
+  }
+  if (H.talk !== fresh) return;
   end.mesaje.push(...fresh.mesaje);
   H.talk = end;
   hToSave.delete(fresh);
@@ -449,8 +458,8 @@ function hWithLink(text, last, fel) {
 }
 async function hHandle(t) {
   try {
-    /* numerele nu așteaptă după Claude și nici după bază */
-    if (!hHas(t.fel) && hInDanger(t)) return;
+    /* numerele nu așteaptă după Claude și nici după bază; mesajul se salvează când vin și ele */
+    if (!hHas(t.fel) && hInDanger(t)) return void hCaps.then(() => hSave(t));
     await hCaps;
     await hBring(t);
     await hKinIn(hTalkOf(t)?.dinainte);
@@ -1232,11 +1241,11 @@ async function hRun(t) {
     { imgs = [], video = null } = H.files.get(t.n) || {},
     { links, text } = hUnlink(hStrip(t.om, t.cerere), fmt),
     /* Același text, trimis din nou ca același fel, trece peste o analiză rămasă la jumătate, iar aceea se păstrează la „Analize
-       mai vechi”. Una întreagă nu-și pierde locul, nici aici, nici după „Nu e asta”: cea nouă primește alt nume. */
+       mai vechi”. Una cu varianta gata nu-și pierde locul, nici aici, nici după „Nu e asta”: cea nouă primește alt nume. */
     same = (d) =>
       !t.facute &&
       hKindOf(d) === t.fel &&
-      !(hPaid(d) && hWholeDoc(d)) &&
+      !(hPaid(d) && (hWholeDoc(d) || hCardOf(hRefOf(d))?.noua)) &&
       simplu(hSource0(d)) === simplu(text),
     day = today(),
     /* ce s-a început sau n-a apucat să se salveze se duce la capăt; ce e gata nu se mai cere */
