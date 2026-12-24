@@ -3082,10 +3082,10 @@ const adReadOnce = (read) => {
 const [adHisVals, adHisNums] = [numVals, adNums].map(adReadOnce);
 /* „Pasul 1:”, „Pasul 2:” numără rândurile, dacă merg unul după altul; „Ziua 40: încă arde” e o cifră */
 const R_STEP =
-  /^([^\S\n]*(?:pasul|etapa|ziua|regula|sfatul|motivul|punctul|trucul|exemplul)\s+)(\d{1,2})(?=\s*[:.)–—-])/gimu;
+  /^([^\S\n]*(?:pasul|etapa|ziua|regula|sfatul|motivul|punctul|trucul|exemplul)\s+)(\d{1,2})(\s*[:.)–—-]\s*)/gimu;
 function adUnstep(text) {
   let n = 0;
-  return String(text).replace(R_STEP, (m, a, d) => (Number(d) === n + 1 ? ((n += 1), a) : m));
+  return String(text).replace(R_STEP, (m, a, d) => (Number(d) === n + 1 ? ((n += 1), "") : m));
 }
 /* Vinde ceva omul, sau doar explică ori povestește? Cine vorbește despre un truc din magazin, o boală sau o baterie folosește
    aceleași vorbe („pe site”, „mai sunt trei bucăți”, „99 de lei”) și nu promite nimic. */

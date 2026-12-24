@@ -574,7 +574,7 @@ describe("omul nu rămâne fără variantă din cauza pazei", () => {
     delete home.S.sample;
     return { R: d.analysis.rewrite, asked, card: home.hCard(d) };
   }
-  it("lauda se scoate din propoziție, iar lucrul și prețul rămân", async () => {
+  it("dacă nici a doua oară nu vine una curată, lauda se scoate din propoziție, iar lucrul rămâne", async () => {
     const { R, asked, card } = await run(bagDoc(), [
       [
         row(`${LAUDA}, 119 lei.`),
@@ -582,15 +582,16 @@ describe("omul nu rămâne fără variantă din cauza pazei", () => {
         row(`20 de litri, cel mai bun rucsac din România, la 119 lei.`),
       ],
       [row("E cel mai bun rucsac din piele. 119 lei.")],
+      [],
     ]);
-    assert.equal(asked.length, 2);
+    assert.equal(asked.length, 3);
     assert.deepEqual(
       [R.main, ...R.alts].map((x) => x.body),
       [
         "Rucsac, 119 lei.",
         "E un rucsac din piele. 119 lei.",
         "Pleci cu mâinile libere și cu un rucsac: 119 lei.",
-        "20 de litri, rucsac, la 119 lei.",
+        "20 de litri, la 119 lei.",
       ],
     );
     assert.equal(card.noua.copie, "Rucsac, 119 lei.\nComandă de pe site.");
@@ -632,7 +633,77 @@ describe("omul nu rămâne fără variantă din cauza pazei", () => {
     ])
       assert.ok(deep(text).no?.length, text);
   });
-  it("când nici așa nu se poate, se mai cere o dată, cu motivul alături", async () => {
+  it("se taie doar unde rămâne o frază întreagă; altfel varianta rămâne respinsă", () => {
+    const deep = (d, text) => home.readPiece(row(text), home.mkCtxR(d), null, undefined, true),
+      soy = () => structuredClone(candle),
+      cake = () => {
+        const d = doc("postare", "eclere", "Eclere, 9 lei. Cele mai bune prăjituri din oraș.", {
+          now: "9",
+        });
+        d.analysis.claims = {
+          items: [{ ce: "Cele mai bune prăjituri din oraș", fel: "comparație", risc: "mare" }],
+        };
+        return d;
+      };
+    for (const [d, text, body] of [
+      [
+        bagDoc(),
+        `Pui laptopul, sticla și haina în ${LAUDA.toLowerCase().replace("românia", "România")}, la 119 lei.`,
+        "Pui laptopul, sticla și haina într-un rucsac, la 119 lei.",
+      ],
+      [
+        bagDoc(),
+        "Rucsacul nostru, cel mai bun din România, costă 119 lei.",
+        "Rucsacul nostru costă 119 lei.",
+      ],
+      [cake(), "9 lei un ecler, cele mai bune prăjituri.", "9 lei un ecler."],
+      [
+        soy(),
+        "Preț: 45 lei\nArde: 40 de ore\nStoc: au mai rămas puține\nLivrare: 18 lei",
+        "Preț: 45 lei\nArde: 40 de ore\nLivrare: 18 lei",
+      ],
+      [
+        soy(),
+        "Pasul 1: o aprinzi.\nPasul 2: stingi telefonul.\nPasul 3: vine mâine.\nPasul 4: respiri.\n45 de lei.",
+        "Pasul 1: o aprinzi.\nPasul 2: stingi telefonul.\nPasul 3: respiri.\n45 de lei.",
+      ],
+      [
+        soy(),
+        "a) Miroase a vanilie\nb) Clienții revin\nc) Arde 40 de ore\n45 de lei",
+        "a) Miroase a vanilie\nb) Arde 40 de ore\n45 de lei",
+      ],
+    ])
+      assert.equal(deep(d, text).body, body, text);
+    for (const [d, text] of [
+      [bagDoc(), `De ce plătești 119 lei? Pentru că e cel mai bun rucsac din România.`],
+      [bagDoc(), "Fiindcă e cel mai bun rucsac din România, costă 119 lei."],
+      [bagDoc(), "Cel mai bun rucsac pe care l-ai purtat: 20 de litri, 119 lei."],
+      [cake(), "Eclerul nostru e printre cele mai bune prăjituri. 9 lei."],
+      [soy(), "Alungă insomnia, stresul și mirosul de ceapă, pentru 45 de lei."],
+      [
+        soy(),
+        "Două lucruri știm despre ea: arde 40 de ore și clienții revin la 45 de lei. Livrare 18 lei.",
+      ],
+      [soy(), "Dacă o comanzi azi, vine mâine, iar tu o aprinzi seara: 45 de lei."],
+    ])
+      assert.ok(deep(d, text).no?.length, `${text} → ${deep(d, text).body}`);
+  });
+  it("dintr-o discuție nu pleacă o replică, nici când e scrisă fără ghilimele", () => {
+    const read = (text) => home.readPiece(row(text), home.mkCtxR(structuredClone(candle)), null);
+    for (const text of [
+      "Ana: De unde e mirosul?\nTu: Au mai rămas puține.\nAna: Vreau și eu una.\nTu: 45 de lei, livrare 18 lei.",
+      "- De unde e mirosul?\n- Au mai rămas puține.\n- Vreau și eu una.\n- 45 de lei, livrare 18 lei.",
+      "Mama: Ce ai copt?\nEu: Vine mâine la tine.\nMama: Ia-mi și mie.\nEu: 45 de lei bucata.",
+    ])
+      assert.ok(read(text).no?.length, `${text} → ${read(text).body}`);
+    const list = "- Miroase a vanilie\n- Arde 40 de ore\n- Au mai rămas puține\n- 45 de lei bucata";
+    assert.equal(
+      read(list).body,
+      "- Miroase a vanilie\n- Arde 40 de ore\n- 45 de lei bucata",
+      "o listă nu e o discuție",
+    );
+  });
+  it("când cad toate, întâi se mai cere o dată, cu motivul alături", async () => {
     const bad = row("La cel mai bun preț din România.", "Comandă la cel mai bun preț."),
       good = row("Mâinile rămân libere pentru chei. 119 lei.");
     const { R, asked } = await run(bagDoc(), [[bad, bad, bad], [bad], [good]]);
