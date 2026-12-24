@@ -116,6 +116,24 @@ describe("fișa: când varianta nouă lipsește", () => {
     Object.assign(S, { canEdit: true, sample: null });
     assert.match(html(half()), /Aici n-am AI cu care s-o termin\./);
   });
+  it("când toate variantele au fost respinse, nu spune că n-au apucat să vină", () => {
+    const ad = adNew(),
+      R = ad.analysis.rewrite;
+    R.main.no = ["cifra 5.000"];
+    R.alts = [{ head: "", body: "5.000 de clienți", act: "", no: ["cifra 5.000"] }];
+    ad.analysis.partial = true;
+    const clip = clipNew();
+    clip.analysis.rewrite.items = [];
+    clip.analysis.partial = true;
+    for (const doc of [ad, clip]) {
+      assert.match(
+        html(doc, { continua: true }),
+        /Nicio variantă n-a trecut de verificare[^]*Apasă „Continuă” și scriu altele\./,
+      );
+      assert.match(html(doc), /Apasă „Vezi tot”, iar de acolo poți cere altele cu o apăsare\./);
+      assert.doesNotMatch(html(doc), /n-a apucat să vină/);
+    }
+  });
   it("fără AI, reclama spune de ce nu e o variantă nouă și ce schimbă omul, nu doar că poate lua amendă", () => {
     S.sample = null;
     const doc = adNew();

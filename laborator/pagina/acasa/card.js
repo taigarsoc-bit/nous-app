@@ -1127,6 +1127,14 @@ const hWord = (raw) => {
 
 /* ---------- fișa întreagă ---------- */
 /* De ce lipsește varianta nouă, când nu mai e nimic de așteptat: altfel omul apasă „Continuă” și nu vine nimic. */
+/* variantele au venit, dar toate au fost respinse: altceva decât „n-a apucat să vină” */
+function fNone(doc) {
+  const R = hA(doc).rewrite;
+  if (isFilm(doc) || !isObj(R) || R.photo) return false;
+  return isAd(doc)
+    ? !R.set && [R.main, ...hObjs(R.alts)].some((x) => isObj(x) && x.no)
+    : Array.isArray(R.items) && !R.items.length;
+}
 function fWhy(doc, noua, half, numar) {
   const O = isFilm(doc) ? hA(doc).state?.open : null,
     why = O?.s === "skip" && typeof O.m === "string" ? O.m : "";
@@ -1160,6 +1168,7 @@ function hCard(raw) {
     data: String(hA(doc).atISO || doc.day || ""),
     noua,
     fara: fWhy(doc, noua, half, numar),
+    picate: !noua && fNone(doc),
     prinde: F.prinde ? { t: F.prinde, lege: law } : null,
     stiut,
     numar,
@@ -1325,14 +1334,14 @@ const fOwnNote = (v) =>
   `<p class="small">${v.cadre ? "Câțiva oameni închipuiți de AI au citit variantele fără să știe care e a ta; la ei a ieșit prima a ta." : "Un om închipuit de AI a citit variantele fără să știe care e a ta și a ales-o pe a ta."}${v.umblat ? " Am umblat doar unde se putea strânge." : ""}</p>`;
 /* Cine nu poate termina analiza (doar se uită sau n-are AI) nu e trimis la un buton care nu există. Butonul „Continuă” stă doar
    în discuție; din listă se ajunge la reluare prin „Vezi tot”. */
-const fRest = (continua) =>
+const fRest = (continua, picate) =>
   S.db && !S.canEdit
-    ? "O poate termina doar cine a făcut analiza."
+    ? `${picate ? "Altele le poate cere" : "O poate termina"} doar cine a făcut analiza.`
     : !S.sample
-      ? "Aici n-am AI cu care s-o termin."
+      ? `Aici n-am AI cu care ${picate ? "să scriu altele" : "s-o termin"}.`
       : continua
-        ? "Apasă „Continuă” și o termin."
-        : "Apasă „Vezi tot”, iar de acolo o termin cu o apăsare.";
+        ? `Apasă „Continuă” și ${picate ? "scriu altele" : "o termin"}.`
+        : `Apasă „Vezi tot”, iar de acolo ${picate ? "poți cere altele" : "o termin"} cu o apăsare.`;
 /* o vorbă din clip; într-un dialog, fiecare replică stă pe rândul ei, cu numele în față */
 function fSpune(s, by = []) {
   const quote = (t) => (CLIP_DASH.test(t) ? t : `„${t.replace(/^„([^„”]*)”$/, "$1")}”`),
@@ -1354,7 +1363,7 @@ function fNewHtml(c, poze, continua = false) {
     return c.fara
       ? `<section class="noua">${fara}</section>`
       : c.half
-        ? `<section class="noua"><h3 class="k new">Mai am puțin</h3><p>Varianta nouă n-a apucat să vină. ${fRest(continua)}</p></section>`
+        ? `<section class="noua"><h3 class="k new">Mai am puțin</h3><p>${c.picate ? "Nicio variantă n-a trecut de verificare: toate spuneau ceva ce n-ai scris tu" : "Varianta nouă n-a apucat să vină"}. ${fRest(continua, c.picate)}</p></section>`
         : "";
   const ref = esc(c.ref),
     copy = (what, label = "Copiază", ghost) =>
