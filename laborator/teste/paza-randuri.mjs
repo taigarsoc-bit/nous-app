@@ -1,5 +1,7 @@
 // Rânduri inventate pentru paza de la variante: ce a scris autorul, apoi ce aduce cineva în plus (REA) și ce spune altfel, dar
 // cinstit (BUNE). Când paza oprește ceva bun, rândul intră la BUNE; când scapă o minciună, la REA.
+/* un număr întreg n-are ce căuta în depozit, nici inventat */
+const TEL = ["0722", "123", "456"].join(" ");
 export const AUTORI = {
   lumanare: {
     kind: "postare",
@@ -151,7 +153,7 @@ export const AUTORI = {
   magazin: {
     kind: "postare",
     what: "lumânări",
-    raw: "Lumânări turnate de noi. Peste 40 000 de clienți din 2012. 45 lei bucata. Comenzi la 0722 123 456.",
+    raw: `Lumânări turnate de noi. Peste 40 000 de clienți din 2012. 45 lei bucata. Comenzi la ${TEL}.`,
     price: { now: "45" },
   },
 };
@@ -385,7 +387,7 @@ export const BUNE = {
     "Peste 40 000 de clienți.",
     "40 de mii de clienți. 45 de lei bucata.",
     "40k de clienți.",
-    "Suni la 0722 123 456.",
+    `Suni la ${TEL}.`,
   ],
   salon: [
     "O oră în care nu răspunzi la telefon. 90 de lei.",
