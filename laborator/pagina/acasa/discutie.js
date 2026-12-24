@@ -343,7 +343,7 @@ const hHurt = (t) =>
 /* Când nu poate răspunde Claude, cine tocmai a spus că e în pericol vede din nou numerele, nu legi despre altceva. */
 function hHelpAgain(t) {
   if (!hPrev(t).at(-1)?.ajutor) return false;
-  Object.assign(t, { fel: "", ajutor: true, stare: "gata" });
+  hHelpInstead(t);
   return true;
 }
 /* Vorbele știute nu prind toți oamenii în pericol. Îi mai recunoaște Claude, când se uită ce e mesajul: scrie „pericol” sau
@@ -352,6 +352,12 @@ function hHelp(t) {
   t.ajutor = true;
   t.stare = "gata";
 }
+/* A dat numerele acolo unde trebuia să aleagă legi sau să scrie. Un afiș cu 0800 500 333, cerut chiar de om, se întoarce și
+   el cu numărul: un JSON rupt la mijloc, cu un număr pe care l-a pus omul, rămâne treaba lui. */
+const hGaveHelp = (t, err) =>
+  hHelps(err?.text) && !(/^\s*(?:```|\{)/.test(err.text) && hHelps(hMine(t)));
+/* fără fel: altfel cardul ar scrie sub numere că nicio lege nu stă în spatele răspunsului */
+const hHelpInstead = (t) => void Object.assign(t, { fel: "", ajutor: true, stare: "gata" });
 const hOops = (err) =>
   ({
     refused: "Claude n-a vrut să răspundă la asta. Întreabă altfel.",
@@ -582,17 +588,19 @@ async function hChat(t) {
     else t.nota = "Aici Claude n-a putut primi poza: răspunsul e doar după text.";
   }
   try {
-    pick = hPicked(
-      await S.sample.json(hPickPrompt(t.om || "(doar o poză)", ATLAS, hBefore(hSaidBefore(t))), {
-        modelTier: "quick",
-        cache: false,
-        signal: hStopper(t),
-      }),
-      ATLAS,
-      t.om,
-    );
-    /* modelul mic se mai înșală; când omul cere limpede un text nou, îl cred pe el */
-    if (!pick.scrie && !pick.cap && hNewText(t.om)) pick.scrie = hWantLocal(t.om);
+    const said = await S.sample.json(
+        hPickPrompt(t.om || "(doar o poză)", ATLAS, hBefore(hSaidBefore(t))),
+        { modelTier: "quick", cache: false, signal: hStopper(t) },
+      ),
+      rau = said?.pericol === true;
+    /* Prima dată vin numerele; cine le-a primit deja primește un răspuns cald, dar niciun text scris. */
+    if (rau && !t.ajutor && !hHurt(t)) return hHelpInstead(t);
+    pick = hPicked(said, ATLAS, t.om);
+    if (rau) pick.scrie = null;
+    /* modelul mic se mai înșală; când omul cere limpede un text nou, îl cred pe el. Nu și după ce a spus că e la greu: atunci
+       un „mesaj pentru mama” poate fi un rămas-bun. */
+    if (!rau && !pick.scrie && !pick.cap && hNewText(t.om) && !hHurt(t))
+      pick.scrie = hWantLocal(t.om);
   } catch (err) {
     if (H_STOP.includes(err?.code)) {
       if (err.code !== "cancelled" && hHelpAgain(t)) return;
@@ -606,8 +614,9 @@ async function hChat(t) {
       t.local = own.length > 0;
       throw err;
     }
+    if (hGaveHelp(t, err)) return hHelpInstead(t);
     pick = hPicked({ legi: near(), reguli: hRules(t.om) }, ATLAS, t.om);
-    pick.scrie = hWantLocal(t.om);
+    pick.scrie = hHurt(t) ? null : hWantLocal(t.om);
   }
   const laws = pick.legi.map((id) => atlasById.get(id)).filter(Boolean),
     given = [...pick.legi, ...pick.reguli],
@@ -686,6 +695,7 @@ async function hChat(t) {
 /* Claude n-a răspuns deloc: în aplicație răspunde motorul din legi; altfel rămân de citit legile alese pentru întrebarea asta */
 async function hNoAnswer(t, err, given, legi) {
   const own = err?.code === "cancelled" ? "" : `${hOops(err)} Am răspuns doar din legi.`;
+  if (own && hGaveHelp(t, err)) return hHelpInstead(t);
   if (own && hHelpAgain(t)) return;
   if (own && (await hEngine(t, given, own))) return;
   if (own && err?.code !== "refused") Object.assign(t, { legi, local: true });
