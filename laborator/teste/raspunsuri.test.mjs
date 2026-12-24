@@ -75,7 +75,7 @@ describe("răspunsul la întrebarea de pe fișă", () => {
     assert.match(home.fApply(adNew(), "fapt", "nu știu, cam 20").no, /doar răspunsul/);
     const doc = adNew();
     assert.ok(home.fApply(doc, "fapt", "numai 20 de litri").ok);
-    assert.match(text(doc), /Încap numai 20 litri\./);
+    assert.match(text(doc), /Încap numai 20 de litri\./);
   });
   it("rândul scris de model intră doar dacă n-aduce o laudă; ce a confirmat omul răspunzând, da", () => {
     const ask = (q, rand) => {
@@ -287,6 +287,63 @@ describe("răspunsul la întrebarea de pe fișă", () => {
       home.hCard(doc).noua.alte.map((x) => x.copie),
       ["La drum\nStă bine în spate. 119 lei, livrarea 19 lei."],
     );
+  });
+  /* o fișă cu o singură întrebare, cea scrisă de model */
+  const asked = (q, rand) => {
+    const doc = claim({ body: "Rucsac de oraș. 119 lei.", plus: [] });
+    doc.analysis.rewrite.fisa = { intreb: { q, rand, dupa: "" }, proba: "" };
+    return doc;
+  };
+  it("„nu știu”, oricum ar fi scris, nu ajunge în text; unde e o măsură merge doar un număr", () => {
+    const weight = () => asked("Cât cântărește?", "Cântărește ___ grame."),
+      cloth = () => asked("Din ce e făcută husa?", "Husa e din ___.");
+    for (const said of [
+      ...["nustiu", "nuștiu", "pai nu stiu", "nici eu nu știu", "chiar nu știu", "sincer nu știu"],
+      ...["încă nu știu", "hmm, nu știu", "n am idee", "depinde", "idk", "n/a", "nu știm"],
+      ...["nu-mi amintesc", "nu prea știu", "trebuie să măsor"],
+    ])
+      for (const doc of [weight(), cloth()]) {
+        const before = text(doc);
+        assert.ok(home.fApply(doc, "fapt", said).ok, said);
+        assert.equal(text(doc), before, said);
+        assert.equal(home.fAsk(doc), null, said);
+      }
+    for (const said of ["mult", "piele", "jumătate de kilogram"])
+      assert.match(home.fApply(weight(), "fapt", said).no, /doar un număr/, said);
+    assert.match(home.fApply(weight(), "fapt", "sincer nu știu, 20?").no, /doar răspunsul/);
+    for (const [doc, said, row] of [
+      [weight(), "cam 20", "Cântărește cam 20 de grame."],
+      [weight(), "douăzeci", "Cântărește douăzeci de grame."],
+      [weight(), "5", "Cântărește 5 grame."],
+      [cloth(), "piele care nu are miros", "Husa e din piele care nu are miros."],
+      [cloth(), "lână, nu poliester", "Husa e din lână, nu poliester."],
+    ]) {
+      assert.ok(home.fApply(doc, "fapt", said).ok, said);
+      assert.ok(text(doc).includes(row), `${said}: ${text(doc)}`);
+    }
+  });
+  it("din rândul scris de model intră doar ce confirmă omul răspunzând", () => {
+    for (const [q, rand, row] of [
+      ["Cât cântărește?", "Verificată de medici: ___ grame.", "20 de grame."],
+      ["Câți litri are?", "___ litri, din piele adevărată.", "20 de litri."],
+      ["Câte ore arde?", "Arde ___ ore, de două ori mai mult decât altele.", "Arde 20 de ore."],
+      ["Câte ore arde?", "Arde ___ ore, fără fum și fără miros.", "Arde 20 de ore."],
+      ["Câte buzunare are?", "Unic în România: ___ buzunare.", "20 de buzunare."],
+      // Ce spune întrebarea, ce a scris el și numele măsurii rămân.
+      [
+        "Cât de înalt e cel mai înalt brad?",
+        "Cel mai înalt brad are ___ metri.",
+        "Cel mai înalt brad are 20 de metri.",
+      ],
+      ["Cât cântărește?", "Greutate: ___ grame.", "Greutate: 20 de grame."],
+      ["Câți litri încap?", "Rucsac de oraș, ___ litri.", "Rucsac de oraș, 20 de litri."],
+      ["Câte buzunare are?", "Vine cu ___ buzunare.", "Vine cu 20 de buzunare."],
+    ]) {
+      const doc = asked(q, rand);
+      assert.equal(home.fAsk(doc)?.k, "fapt", rand);
+      assert.ok(home.fApply(doc, "fapt", "20").ok, rand);
+      assert.equal(text(doc), `Pe umăr\n${row}\nRucsac de oraș. 119 lei.`);
+    }
   });
   it("fără primul rând, îi ia locul o idee curată; cea stricată nu se mai oferă", () => {
     const wool = { t: "Căptușit cu lână", q: "Are căptușeală de lână?" },
