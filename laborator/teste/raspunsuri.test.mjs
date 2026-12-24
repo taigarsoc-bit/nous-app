@@ -345,6 +345,46 @@ describe("răspunsul la întrebarea de pe fișă", () => {
       assert.equal(text(doc), `Pe umăr\n${row}\nRucsac de oraș. 119 lei.`);
     }
   });
+  it("livrarea și prețurile răspunse se văd mereu; se tac doar când chiar scriu deja în variantă", () => {
+    const put = (body, k, v, rand, act = "") => {
+      const doc = claim({ body, act, plus: [] });
+      doc.analysis.rewrite.put = [{ k, v, rand }];
+      return text(doc).split("\n").includes(rand);
+    };
+    const free = ["ship", "0", "Livrarea e gratuită."],
+      paid = ["ship", "19", "Livrarea costă 19 lei."],
+      old = ["old", "199", "Acum 119 lei, înainte 199 de lei: −40%."],
+      now = ["now", "19", "19 lei."];
+    for (const [body, p] of [
+      ["Cană de lut. 45 lei, TVA inclus. Livrăm în toată țara.", free],
+      ["Cană de lut, 45 lei. O livrăm ambalată, cu felicitare gratuită.", free],
+      ["Livrare gratuită peste 200 de lei. Cana, 45 lei.", free],
+      ["Cana e 19 lei, o livrăm oriunde în țară.", paid],
+      ["Rucsac 119 lei. Husa costă 199 lei.", old],
+      ["Rucsac de oraș. Livrarea costă 19 lei.", now],
+    ])
+      assert.ok(put(body, ...p), body);
+    for (const [body, p] of [
+      ["Cană de lut, 45 lei, livrare gratuită.", free],
+      ["Cană de lut, 45 lei, cu transport inclus.", free],
+      ["Cana e 45 lei, livrarea 19 lei.", paid],
+      ["Cana e 45 lei. O livrăm cu 19 lei.", paid],
+      ["45 lei cana, 19 lei livrarea.", paid],
+      ["Rucsac 119 lei, față de 199 de lei.", old],
+      ["Cana, 19 lei, livrare inclusă.", now],
+    ])
+      assert.ok(!put(body, ...p), body);
+    // Costul livrării din variantă nu ține loc de preț.
+    const doc = claim({
+      body: "Rucsac de oraș. Livrarea costă 19 lei.",
+      act: "Comandă.",
+      plus: [],
+    });
+    Object.assign(doc, { raw: "Rucsac de oraș.", price: { ship: "19" } });
+    assert.equal(home.fAsk(doc).k, "now");
+    assert.ok(say(doc, "119").ok);
+    assert.equal(text(doc), "Pe umăr\n119 lei.\nRucsac de oraș. Livrarea costă 19 lei.\nComandă.");
+  });
   it("fără primul rând, îi ia locul o idee curată; cea stricată nu se mai oferă", () => {
     const wool = { t: "Căptușit cu lână", q: "Are căptușeală de lână?" },
       doc = claim({ head: "Căptușit cu lână", body: "119 lei.", plus: [wool] }, [

@@ -243,20 +243,26 @@ function fRows(doc, x, image) {
     x.act && { t: x.act, pas: true, ...(page ? { buton: true } : {}) },
   ].filter(Boolean);
 }
+/* Livrarea, cu suma ei: „livrarea 19 lei”, „19 lei livrarea”. „Cana e 19 lei, o livrăm oriunde” nu spune cât costă livrarea. */
+const F_LIVRARE =
+    /\b(?:livrar|transport|curier|livram (?:cu|la|pentru) )[^.!?;,\n\d]{0,25}(\d[\d.,]*) ?(?:de )?(?:lei|leu)\b|(\d[\d.,]*) ?(?:de )?(?:lei|leu) (?:e |costa |pentru )?(?:livrar|transport|curier)[a-z]*\b(?! (?:e |este |costa )?(?:gratu|inclus|\d))/g,
+  F_LIVRARE_ZERO =
+    /\b(?:(?:livrar|transport|curier)[^.!?;,\n\d]{0,20}\b(?:gratu|gratis|inclus)|gratuit[a-z]* (?:livrar|transport|curier))[a-z]*(?![^.!?\n]{0,25}\b(?:peste|de la|minim|daca|pentru comenz))/;
+/* sumele dintr-un rând, fără cea a livrării */
+const fSums = (t) => moneyIn(foldKeep(t).replace(F_LIVRARE, " "));
 /* O variantă scrisă din nou știe deja prețul, livrarea și termenul date de om: ce spune ea nu se mai pune o dată. */
 function fHas(rows, p) {
-  const L = rows.filter((r) => !r.poza).map((r) => r.t),
+  const L = rows.filter((r) => !r.poza).flatMap((r) => adSents(r.t)),
     sums = moneyIn(p.rand);
   if (p.k === "ship")
-    return L.some(
-      (t) =>
-        /livr|transport|curier/.test(foldKeep(t)) &&
-        (sums.length
-          ? sums.every((v) => moneyIn(t).includes(v))
-          : /gratu|gratis|inclus/.test(foldKeep(t))),
+    return L.some((t) =>
+      sums.length
+        ? [...foldKeep(t).matchAll(F_LIVRARE)].some((m) => moneyNum(m[1] || m[2]) === sums[0])
+        : F_LIVRARE_ZERO.test(foldKeep(t)),
     );
+  /* „119 lei. Husa costă 199 lei.” nu spune că prețul era 199 */
   if (["now", "old"].includes(p.k))
-    return sums.length > 0 && sums.every((v) => moneyIn(L.join("\n")).includes(v));
+    return sums.length > 0 && L.some((t) => sums.every((v) => fSums(t).includes(v)));
   return p.k === "end" && !!p.v && flatR(L.join("\n")).includes(flatR(p.v));
 }
 /* Prețul și livrarea date de om, plecate odată cu o propoziție scoasă: se pun la loc, pe rândul lor. */
@@ -276,7 +282,8 @@ function fPut(rows, puts) {
     at = (t) => L.findIndex((r) => flatR(r.t).trim() === flatR(t).trim());
   for (const p of hObjs(puts).filter((x) => x.rand && !fHas(rows, x))) {
     const row = { t: p.rand, nou: true },
-      lei = L.findIndex((r) => !r.poza && /(?<!\p{L})(?:lei|leu)(?!\p{L})/u.test(r.t)),
+      priced = (r) => !r.poza && fSums(r.t).length > 0,
+      lei = L.findIndex(priced),
       step = L.findIndex((r) => r.pas),
       end = step < 0 ? L.length : step,
       after = p.dupa ? at(p.dupa) : -1,
@@ -287,8 +294,7 @@ function fPut(rows, puts) {
       /* „119 lei.” chiar sub „Facem și livrare.” s-ar citi ca prețul livrării */
       const liv = L.findIndex((r) => !r.poza && /livr|transport|curier/.test(foldKeep(r.t)));
       add(liv < 0 ? end : liv);
-    } else if (["ship", "zile"].includes(p.k) && lei >= 0)
-      add(L.findLastIndex((r) => !r.poza && /(?<!\p{L})(?:lei|leu)(?!\p{L})/u.test(r.t)) + 1);
+    } else if (["ship", "zile"].includes(p.k) && lei >= 0) add(L.findLastIndex(priced) + 1);
     else add(after >= 0 ? after + 1 : p.k === "fapt" && lei >= 0 ? lei : end);
   }
   return L;
@@ -951,8 +957,7 @@ function fApply(doc, k, said) {
   const was = structuredClone({ price: doc.price, confirm: doc.confirm, put: R.put, skip: R.skip });
   if (x.price) doc.price = { ...doc.price, ...x.price };
   if (x.confirm) doc.confirm = { ...doc.confirm, ...x.confirm };
-  const rows = fNew(doc)?.rows || [];
-  if (x.rand && !(k === "now" && moneyIn(fText(rows)).length))
+  if (x.rand)
     R.put = [
       ...hObjs(R.put).filter((p) => p.k !== k && !(k === "old" && p.k === "now")),
       { k, v: String(said).trim(), rand: x.rand, ...(x.dupa ? { dupa: x.dupa } : {}) },
