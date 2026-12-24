@@ -445,6 +445,7 @@ Dacă vreți lista mea, linkul e în descriere. Mulțumesc că v-ați uitat pân
         cap: [],
       },
       legătura,
+      fișa: card,
     };
     await one.run("stepOpenF", given);
     return { ...one, given };
@@ -676,6 +677,7 @@ Dacă vreți lista mea, linkul e în descriere. Mulțumesc că v-ați uitat pân
       },
       omul: picks("O fetiță de 9 ani numără", "Mulțumesc, Radu. Fetița"),
       finala: { deschidere: { text }, final: { text: "Mulțumesc, Radu. Fetița încă număra." } },
+      fișa: card,
     });
     assert.deepEqual(steps, ["variantele", "omul", "omul", "finala", "fișa"]);
     assert.equal(show.state("open").s, "ok");
@@ -890,8 +892,43 @@ describe("fișa filmului", () => {
     await one.run("stepOpenF", good);
     assert.ok(one.A.open.fisa.prinde);
     await one.run("stepOpenF", { ...good, fișa: () => broken("") });
-    assert.equal(one.state("open").s, "ok");
     assert.equal(one.A.open.fisa, null);
+    assert.match(one.A.open.main.t, /Unde dispare un lac/);
+  });
+  it("dacă nu vine, pasul o spune, iar reluarea o cere doar pe ea", async () => {
+    for (const code of ["upstream_error", "rate_limited", "cancelled"]) {
+      const one = lake(),
+        fail = () => {
+          throw { code, message: "x" };
+        };
+      await one.run("stepOpenF", { ...good, fișa: fail });
+      const had = one.A.open.main.t;
+      assert.equal(one.state("open").s, "err", code);
+      assert.match(one.state("open").m, /a câștigat una nouă.*lipsește de ce prinde textul nou: /);
+      assert.deepEqual(
+        [one.A.open.lack, one.A.open.todo],
+        [["de ce prinde textul nou"], undefined],
+      );
+      assert.ok(page.failedF(one.doc).includes("open"));
+      Object.assign(one.doc.analysis, JSON.parse(JSON.stringify(one.A)));
+      assert.deepEqual(await one.run("stepOpenF", { fișa: fail }), ["fișa"]);
+      assert.equal(one.state("open").s, "err");
+      assert.deepEqual(await one.run("stepOpenF", good), ["fișa"]);
+      assert.equal(one.state("open").s, "ok");
+      assert.deepEqual(
+        [one.A.open.main.t, one.A.open.fisa.prinde, one.A.open.lack],
+        [had, card.prinde, undefined],
+      );
+      assert.ok(!page.failedF(one.doc).includes("open"));
+    }
+  });
+  it("un film salvat ca reușit, dar fără fișă, o poate cere; unul de dinainte de fișă e gata cum e", async () => {
+    const one = lake();
+    await one.run("stepOpenF", good);
+    one.A.open.fisa = null;
+    assert.ok(page.failedF(one.doc).includes("open"));
+    one.A.open.cap = [{ m: "opreste", now: "Vede pontonul." }];
+    assert.ok(!page.failedF(one.doc).includes("open"));
   });
   it("la reluarea legăturii nu se cere din nou: textul despre care vorbește e același", async () => {
     const one = lake();

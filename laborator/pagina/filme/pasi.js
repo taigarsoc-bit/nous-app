@@ -3328,7 +3328,11 @@ function failedF(doc) {
   )
     o.push("psych");
   /* la analizele mai vechi, o listă de fapte tăiată sau o verificare neterminată apar ca pași reușiți */
-  const late = { facts: factsCut(A), rewrite: editsOf(doc).some((e) => !checkedE(e)) };
+  const late = {
+    facts: factsCut(A),
+    open: noFisaF(A),
+    rewrite: editsOf(doc).some((e) => !checkedE(e)),
+  };
   for (const k of ["facts", "advice", "open", "rewrite", "pack"])
     if (s[k]?.s === "err" || late[k]) o.push(k);
   if (

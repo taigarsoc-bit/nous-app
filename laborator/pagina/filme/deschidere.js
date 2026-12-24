@@ -918,6 +918,13 @@ async function stepOpenF(ctx) {
     return;
   }
   if (rlStop(ctx, "open")) return;
+  /* deschiderea și finalul sunt gata, doar fișa lor a lipsit: textul nu se mai cere */
+  if (!mine && gotF(A, "open") && noFisaF(A)) {
+    const why = await filmFisa(ctx);
+    ctx.st("open", why ? "err" : "ok", openSaidF(A.open, [], why));
+    updF(ctx, "open");
+    return;
+  }
   const T = mine || {
       spans,
       om: "",
@@ -1116,44 +1123,73 @@ async function stepOpenF(ctx) {
     }
   }
   putOpenF(ctx, T);
+  let late = "";
   if (had && had.t === newOpenF(ctx.A.open)) ctx.A.open.fisa = had.fisa;
-  else if (openPartsF(ctx.A).length && !ctx.rl)
-    try {
-      const v = await askJSON(filmFisaPrompt(ctx), { modelTier: "default" }),
-        O = ctx.A.open,
-        f = readFisa(v, ctx.A.map?.cap || [], newOpenF(O), F.sents.join(" ")),
-        a = fnum(v?.taie?.de_la),
-        b = fnum(v?.taie?.pana_la);
-      if (f)
-        O.fisa = {
-          prinde: "",
-          lege: "",
-          intreb: null,
-          taie: null,
-          ...f,
-          ...(a >= 1 && b >= a && b <= F.n && b - a <= 40
-            ? { taie: { de_la: a, pana_la: b, de_ce: cut(txtOf(v.taie.de_ce) || "", 120) } }
-            : {}),
-        };
-    } catch (err) {
-      rlMark(ctx, err);
-    }
-  const lack = openNeedF(T),
-    won = [0, 1]
-      .filter((i) => T.o[i])
-      .map((i) =>
-        T.o[i].win
-          ? `${OPEN_F[i].name}: a câștigat una nouă (${T.o[i].how})`
-          : `${OPEN_F[i].name}: a câștigat varianta ta`,
-      );
+  else if (openPartsF(ctx.A).length) late = await filmFisa(ctx);
+  const lack = openNeedF(T);
   ctx.st(
     "open",
-    lack.length ? "err" : "ok",
-    lack.length
-      ? `${[...won, `lipsește ${lack.join(", ")}`].join("; ")}: ${why || limF(ctx)}, o poți relua`
-      : won.join("; "),
+    lack.length || late ? "err" : "ok",
+    openSaidF(T, lack, lack.length ? why || limF(ctx) : late),
   );
   updF(ctx, "open");
+}
+/* fișa: de ce prinde textul nou, cu legea lui. Întoarce de ce n-a venit, sau "" dacă a venit. */
+async function filmFisa(ctx) {
+  const { A, F } = ctx,
+    O = A.open;
+  let why = ctx.rl ? limF(ctx) : "";
+  if (!ctx.rl)
+    try {
+      ctx.st("open", "run", "Claude spune de ce prinde textul nou…");
+      const v = await askJSON(filmFisaPrompt(ctx), { modelTier: "default" }),
+        f = readFisa(v, A.map?.cap || [], newOpenF(O), F.sents.join(" ")),
+        a = fnum(v?.taie?.de_la),
+        b = fnum(v?.taie?.pana_la);
+      if (!f) throw { message: "n-a venit întreagă" };
+      O.fisa = {
+        prinde: "",
+        lege: "",
+        intreb: null,
+        taie: null,
+        ...f,
+        ...(a >= 1 && b >= a && b <= F.n && b - a <= 40
+          ? { taie: { de_la: a, pana_la: b, de_ce: cut(txtOf(v.taie.de_ce) || "", 120) } }
+          : {}),
+      };
+    } catch (err) {
+      why = errMsg(err);
+      rlMark(ctx, err);
+    }
+  /* scris lângă celelalte lipsuri, ca reluarea și butonul ei să știe ce cer */
+  const L = (O.lack || []).filter((x) => x !== FISA_F);
+  if (!isObj(O.fisa)) L.push(FISA_F);
+  if (L.length) O.lack = L;
+  else delete O.lack;
+  return isObj(O.fisa) ? "" : why;
+}
+const FISA_F = "de ce prinde textul nou";
+/* Textul nou e aici, dar fișa lui n-a venit. Cele de dinainte de fișă aveau în locul ei rânduri în cap. */
+const noFisaF = (A) =>
+  openPartsF(A).length > 0 &&
+  !isObj(A.open.fisa) &&
+  !(Array.isArray(A.open.cap) && A.open.cap.length);
+/* cum s-a ales și ce mai lipsește, într-un rând; x = pasul neterminat sau deschiderea salvată */
+function openSaidF(x, lack, why) {
+  const won = Array.isArray(x.o)
+      ? [0, 1].filter((i) => x.o[i]).map((i) => [i, x.o[i].win, x.o[i].how])
+      : [x, x.end].flatMap((p, i) =>
+          isObj(p?.omul) ? [[i, p.omul.win === "nou", p.omul.how]] : [],
+        ),
+    miss = [...lack, ...(why && !lack.length ? [FISA_F] : [])];
+  return [
+    ...won.map(([i, win, how]) =>
+      win
+        ? `${OPEN_F[i].name}: a câștigat una nouă (${how})`
+        : `${OPEN_F[i].name}: a câștigat varianta ta`,
+    ),
+    ...(miss.length ? [`lipsește ${miss.join(", ")}: ${why}, o poți relua`] : []),
+  ].join("; ");
 }
 
 /* ---------- în textul nou ---------- */

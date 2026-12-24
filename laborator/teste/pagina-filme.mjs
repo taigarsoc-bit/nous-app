@@ -193,4 +193,59 @@ export function filmCases({ check, open, done, again, failed, analyse, film }) {
     assert.equal(await tab.locator("[data-rerun=failed]").count(), 0);
     await done(tab);
   });
+  check(
+    "film lung: fișa care n-a venit se cere singură, iar ce lipsea nu mai rămâne în bază",
+    async () => {
+      const tab = await open("?ms=5");
+      await tab.evaluate(() => {
+        window.__ANSWER = (p) => {
+          if (p.startsWith("Stai lângă cineva care a făcut filmul"))
+            throw { code: "upstream_error", message: "x" };
+          return undefined;
+        };
+      });
+      await analyse(tab, "film", NAME, film);
+      assert.deepEqual(await failed(tab, "films"), ["open"]);
+      assert.match(await tab.innerText("[data-rerun=failed]"), /: de ce prinde textul nou$/);
+      const had = (await saved(tab)).open.main.t;
+      await asked(tab);
+      await tab.evaluate(() => (window.__ANSWER = null));
+      await again(tab, "failed");
+      assert.deepEqual(await asked(tab), ["Stai lângă"]);
+      const A = await saved(tab);
+      assert.deepEqual([A.open.main.t, A.open.lack, A.state.open.s], [had, undefined, "ok"]);
+      assert.ok(A.open.fisa.prinde);
+      assert.equal(await tab.locator("[data-rerun=failed]").count(), 0);
+      await done(tab);
+    },
+  );
+  check("film lung: după „Continuă analiza”, filmul nu mai apare oprit la jumătate", async () => {
+    const tab = await open("?ms=5");
+    await tab.evaluate(() => {
+      window.__ANSWER = (p) =>
+        p.startsWith("Ești un simulator") || p.includes("simulator de public")
+          ? new Promise(() => {})
+          : undefined;
+    });
+    await tab.evaluate(() => (document.querySelector("#newBox").open = true));
+    await tab.locator(".seg label").nth(1).click();
+    await tab.fill("#nTitle", NAME);
+    if (await tab.locator("#nDay").isVisible()) await tab.fill("#nDay", "2026-01-15");
+    await tab.fill("#nScript", film);
+    await tab.click("#bGo");
+    await tab.waitForFunction(
+      () => window.__PROMPTS.some((p) => p.includes("simulator de public")),
+      null,
+      { timeout: 30000 },
+    );
+    await tab.waitForTimeout(150);
+    const db = await tab.evaluate(() => JSON.parse(JSON.stringify(window.__DB)));
+    await tab.close();
+    const later = await open("?ms=5", true, { db });
+    assert.match(await later.innerText("[data-rerun=failed]"), /^Continuă analiza: /);
+    await again(later, "failed");
+    assert.equal((await saved(later)).partial, undefined);
+    assert.equal(await later.locator("[data-rerun=failed]").count(), 0);
+    await done(later);
+  });
 }

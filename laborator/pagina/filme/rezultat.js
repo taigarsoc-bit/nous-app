@@ -712,8 +712,8 @@ const againWhat = (doc) => {
           : "căutarea faptelor pe internet"
         : k === "rewrite" && !A.rewrite?.failed?.length && editsOf(doc).some((e) => !checkedE(e))
           ? "verificarea schimbărilor"
-          : k === "open" && gotF(A, k) && Array.isArray(A.open.lack) && A.open.lack.length
-            ? A.open.lack.join(", ")
+          : k === "open" && gotF(A, k) && (A.open.lack?.length || noFisaF(A))
+            ? (A.open.lack?.length ? A.open.lack : [FISA_F]).join(", ")
             : STEP_NAME_F[k],
     )
     .join(", ");
@@ -1406,7 +1406,7 @@ async function rerunFilm(src, mode) {
         const h = halfFilm(doc);
         /* reluarea unui pas nu face dintr-o analiză terminată una oprită la jumătate */
         if (!all && !old.partial) delete h.analysis.partial;
-        await S.db.doc("films/" + doc.slug).update({
+        await putWhole("films/" + doc.slug, {
           analysis: h.analysis,
           sentences: h.sentences,
           words: h.words,
@@ -1502,11 +1502,12 @@ async function rerunFilm(src, mode) {
     };
     if (!fitFilm(doc)) throw { message: "analiza e prea mare pentru baza de date" };
     const { sentences, words, seen } = doc;
-    await S.db
-      .doc("films/" + doc.slug)
-      .update(
-        JSON.parse(JSON.stringify({ analysis: A, sentences, words, ...(seen ? { seen } : {}) })),
-      );
+    await putWhole("films/" + doc.slug, {
+      analysis: A,
+      sentences,
+      words,
+      ...(seen ? { seen } : {}),
+    });
     ok = true;
     setStep("save", "ok", A.state.save.m);
   } catch (err) {
