@@ -1220,24 +1220,28 @@ const percentIn = (t) =>
   [...String(t || "").matchAll(/(\d{1,3}(?:[.,]\d+)?)\s*(?:%|la suta)/gi)]
     .map((m) => Number(m[1].replace(",", ".")))
     .filter((v) => v > 0 && v <= 100);
+/* „Economisești 40% energie”, „200 de lei pe an la curent” sau „300 de lei față de service” spun ce nu mai cheltuie omul, nu cât
+   taie prețul */
+const R_SPENT =
+  "(?:energi|curent(?:ul|ului)?\\b|electricit|ap(?:a|ei)\\b|gaz|caldur|incalzi|combustibil|motorin|benzin|carburant|bateri|detergent|spati|(?:din|la|de) timp|factur|consum|pe (?:an|luna|zi)\\b|fata de (?!pret|cat a )|la fiecare (?!bucat|produs|comand|cuti|set|pachet)[a-z]{3}|de fiecare data|cat (?:dai|platesti|costa))";
+/* ce se micșorează fără să fie un preț: „Consum redus cu 30%”, „−80% consum” */
+const R_LESS =
+  "(?:consum|factur|energi|curent|zgomot|risip|pierder|efort|calori|zahar|sare|grasim|plastic|hartie|emisi|praf|riduri|umiditat|greutat)";
 /* Reducerea, recunoscută după felul în care se scrie. „În loc de zahăr” sau „reducerea zgomotului” nu sunt reduceri. */
 const R_CUT = new RegExp(
   [
     "in loc de\\s+\\d",
     "pret(?:ul|uri|urile)? (?:vechi|initial|redus|reduse|special|speciale|promotional|promotionale)",
-    "redus(?:a|e)? (?:de la|cu|la)\\s+\\d",
+    `(?<!\\b${R_LESS}[a-z]* (?:(?:e|este|sunt|mult|mai) ){0,2})redus(?:a|e)? (?:de la|cu|la)\\s+\\d`,
     /* „reducerea timpului de gătit” nu e o ofertă; „reducerea prețului” și „reducerea săptămânii” sunt */
     "\\breducer(?:e|ea|i|ile|ii)\\b(?! (?:activa )?(?:a |al |de )?(?:zgomot|consum|risc|stres|obose|vibrat|pierder|frecar|emisi|greut|durer|ridur|inflam|grasim|temperatur|umidit|timp|factur|poft|febr|miros|praf|cheltuiel|costur|personal|taxe|impozit|deseu|trafic|accident|polu|somaj|datori))(?! (?:a )?(?!pret|sezon|anul|client|produs|comenz)[a-z]+(?:ului|ilor|elor)\\b)",
     "\\b(?:discount|scont|promotie|promotii|promotia(?! (?:19|20)\\d\\d)|black friday|lichidare|soldare)\\b",
-    "(?<!\\d\\s?)-\\s?\\d{1,2}\\s?%",
+    `(?<!\\d\\s?)-\\s?\\d{1,2}\\s?%(?! ?(?:de |la |din )?${R_LESS})`,
     "\\d{1,2}\\s?% (?:reducere|mai ieftin|discount|off)",
   ].join("|"),
 );
 /* „Porțiile de copii sunt la jumătate de preț” e prețul lor de fiecare zi */
 const R_HALF_WHO = "(?<!\\b(?:copii|copilul|elev|student|pensionar|abonat|membri)[^.!?\\n]{0,40})";
-/* „Economisești 40% energie” sau „200 de lei pe an la curent” spun ce consumă omul, nu cât taie prețul */
-const R_SPENT =
-  "(?:energi|curent(?:ul|ului)?\\b|electricit|ap(?:a|ei)\\b|gaz|caldur|incalzi|combustibil|motorin|benzin|carburant|bateri|detergent|spati|timp|ore\\b|minute\\b|factur|consum|pe (?:an|luna|zi)\\b)";
 /* Tot reduceri, spuse fără cuvântul lor. La autor nu se judecă după ele (checkAd), dar cât nu le confirmă nu intră în ce scriem
    noi, iar fișa îl întreabă. */
 const R_CUT_MORE = new RegExp(
@@ -1260,10 +1264,13 @@ const R_TWO = new RegExp(
     "\\b(?:la|cu|in) pret(?:ul)? (?:de |a )?(?:una|unul|uneia|unuia)(?: singur[ae]?)?\\b",
     "\\b(?:doua|doi|trei|patru|cinci|[2-9]) (?:[a-z]+ )?(?:la|cu|in) pret(?:ul)? (?:de |a )(?:doua|doi|trei|patru|[2-4])\\b(?!(?: de)? (?:lei|ron|euro|sute|mii)|[.,]?\\d)",
     "\\bplat(?:esti|iti) (?:doar |numai )?(?:una|unul|doua|doi|[12])\\b[^.!?\\n]{0,12}\\b(?:iei|luati|primesti|primiti) (?:doua|doi|trei|patru|[2-4])\\b",
-    "\\b(?:iei|luati|ia|primesti|primiti|comanzi|comandati|comanda|cumperi|cumparati|cumpara) (?:doua|doi|trei|patru|[2-4])\\b[^.!?\\n]{0,12}\\bplat(?:esti|iti) (?:doar |numai )?(?:una|unul|doua|doi|[1-3])\\b(?!(?: de)? (?:lei|ron|euro)|[.,]?\\d)",
+    "\\b(?:iei|luati|ia|primesti|primiti|comanzi|comandati|comanda|cumperi|cumparati|cumpara) (?:doua|doi|trei|patru|[2-4])\\b[^.!?\\n]{0,16}\\bplat(?:esti|iti|este) (?:doar |numai )?(?:pe )?(?:una|unul|doua|doi|prima|primul|[1-3])\\b(?!(?: de)? (?:lei|ron|euro)|[.,]?\\d)",
+    "\\bpune (?:doua|doi|trei) in cos\\b[^.!?\\n]{0,12}\\bplateste (?:doar |numai )?(?:una|unul|doua)\\b",
     "\\bprim(?:esti|iti) inca (?:una|unul)\\b",
+    "\\b(?:cumperi|cumpara|iei|ia|comanzi|comanda) (?:una|unul)\\b[^.!?\\n]{0,12}\\bprim(?:esti|iti) (?:una|unul|doua|doi)\\b",
+    "\\b(?:una|unul|alta|altul) (?:e |este |vine )?din partea (?:noastra|mea|casei)\\b",
     "\\b(?:una|unul) (?:cumparat|platit|comandat)a?\\b[^.!?\\n]{0,20}\\b(?:cadou|gratis|gratuit|din partea|bonus)\\b",
-    "\\b(?:a doua|al doilea|a treia|al treilea),? [^.!?\\n]{0,25}(?:la jumatate|mai ieftin|la pret redus|-\\s?\\d+\\s?%|gratis|gratuit|cadou\\b(?! (?:pentru|de) )|din partea (?:noastra|mea|casei)|plat(?:este|esc) (?:doar |numai )?jumatate)",
+    "\\b(?:a doua|al doilea|a treia|al treilea),? [^.!?\\n]{0,25}(?:la jumatate|mai ieftin|la pret redus|-\\s?\\d+\\s?%|gratis|gratuit|(?<!(?:faci|dai|duci|trimiti|oferi|pui) )cadou\\b(?! (?:pentru|de) )|din partea (?:noastra|mea|casei)|(?:plat(?:este|esc)|costa) (?:doar |numai )?(?:pe )?jumatate)",
   ].join("|"),
 );
 /* „sale” și „solduri” înseamnă și altceva („secretele sale”, „lejeră pe șolduri”): le cred doar scrise ca într-un anunț */
@@ -1311,7 +1318,7 @@ const cutPercents = (t) =>
   [
     ...adMaterial(t).matchAll(
       new RegExp(
-        `(?<!\\d ?)-\\s?(\\d{1,2}(?:[.,]\\d+)?)\\s?%${R_STUFF}|\\b(\\d{1,2}(?:[.,]\\d+)?)\\s?% (?:reducere|mai ieftin|discount|off|economie(?![^.!?\\n]{0,30}\\b${R_SPENT}))|\\b(?:reducer[a-z]*|discount|scont|redus[ae]?|mai ieftin[ae]?)\\b[^.\\n%]{0,20}?\\b(\\d{1,2}(?:[.,]\\d+)?)\\s?%${R_STUFF}|(?<!\\b${R_SPENT}[^.!?\\n]{0,40})\\b(?:economisesti|economie)\\b[^.\\n%]{0,20}?\\b(\\d{1,2}(?:[.,]\\d+)?)\\s?%${R_STUFF}(?![^.!?\\n]{0,40}\\b${R_SPENT})`,
+        `(?<!\\d ?)-\\s?(\\d{1,2}(?:[.,]\\d+)?)\\s?%${R_STUFF}(?! ?(?:de |la |din )?${R_LESS})|\\b(\\d{1,2}(?:[.,]\\d+)?)\\s?% (?:reducere|mai ieftin|discount|off|economie(?![^.!?\\n]{0,30}\\b${R_SPENT}))|(?<!\\b${R_LESS}[a-z]* (?:(?:e|este|sunt|mult|mai) ){0,2})\\b(?:reducer[a-z]*|discount|scont|redus[ae]?|mai ieftin[ae]?)\\b[^.\\n%]{0,20}?\\b(\\d{1,2}(?:[.,]\\d+)?)\\s?%${R_STUFF}|(?<!\\b${R_SPENT}[^.!?\\n]{0,40})\\b(?:economisesti|economie)\\b[^.\\n%]{0,20}?\\b(\\d{1,2}(?:[.,]\\d+)?)\\s?%${R_STUFF}(?![^.!?\\n]{0,40}\\b${R_SPENT})`,
         "g",
       ),
     ),
@@ -1319,7 +1326,7 @@ const cutPercents = (t) =>
 /* Reducerea dintr-un text, cum a scris-o omul: „−40%”, „reducere de 40%”, „Preț redus”; "" dacă nu e niciuna. Procentul din
    material nu e una. Întâi forma cu procent, fiindcă pe ea o recunoaște autorul. */
 const R_OFF = new RegExp(
-    `\\b(?:reducer[a-z]*|redus[ae]?|discount[a-z]*|scont)\\s*(?:de |cu |la )?(?:pana la )?-?\\s?\\d{1,2}(?:[.,]\\d+)?\\s?%${R_STUFF}|(?<!\\d ?)-\\s?\\d{1,2}(?:[.,]\\d+)?\\s?%${R_STUFF}|(?<![\\d.,])\\d{1,2}(?:[.,]\\d+)?\\s?% (?:reducere|mai ieftin[ae]?|discount|off\\b|economie(?![^.!?\\n]{0,30}\\b${R_SPENT}))`,
+    `(?<!\\b${R_LESS}[a-z]* (?:(?:e|este|sunt|mult|mai) ){0,2})\\b(?:reducer[a-z]*|redus[ae]?|discount[a-z]*|scont)\\s*(?:de |cu |la )?(?:pana la )?-?\\s?\\d{1,2}(?:[.,]\\d+)?\\s?%${R_STUFF}|(?<!\\d ?)-\\s?\\d{1,2}(?:[.,]\\d+)?\\s?%${R_STUFF}(?! ?(?:de |la |din )?${R_LESS})|(?<![\\d.,])\\d{1,2}(?:[.,]\\d+)?\\s?% (?:reducere|mai ieftin[ae]?|discount|off\\b|economie(?![^.!?\\n]{0,30}\\b${R_SPENT}))`,
   ),
   /* „zgomotul e redus”, „merge la viteză redusă”, „lumina e redusă” */
   R_LOW =
@@ -1327,6 +1334,25 @@ const R_OFF = new RegExp(
   /* reduceri spuse pe ocolite; se caută doar în ce scriem noi */
   R_CHEAP =
     /\bpret(?:ul|uri|urile)? (?:de (?:lansare|deschidere|introducere|promotie|lichidare)|scade|scad|coboara)\b|\bmai ieftin[ae]? ca (?:niciodata|oricand)\b|\bofert(?:a|e|ele) special[ae]\b|\bprim(?:a|ul|ele) (?:[a-z]+ ){0,3}la jumatate\b(?! (?:din|de (?!pret)|lui))/;
+/* „Economisești 300 de lei”, pe care autorul i-a legat de altceva decât de preț („față de service”), rămâne al lui și spus scurt.
+   Un procent singur („Economisești 80%. Doar 15 lei.”) s-ar citi ca o reducere. Întoarce textul fără economiile astea. */
+const R_SAVES = /\beconomis[a-z]* (?:pana la |inca )?(\d[\d.,]*)\s*(?:de )?(lei|ron|euro)/g;
+function adUnsaved(text, src) {
+  const his = new Set(
+    foldKeep(src)
+      .split(/[.!?\n]/)
+      .filter((s) => !R_CUT_MORE.test(s))
+      .flatMap((s) => [...s.matchAll(R_SAVES)].map((m) => `${moneyNum(m[1])} ${m[2]}`)),
+  );
+  return !his.size
+    ? text
+    : [...foldKeep(text).matchAll(R_SAVES)]
+        .filter((m) => his.has(`${moneyNum(m[1])} ${m[2]}`))
+        .reduce(
+          (t, m) => t.slice(0, m.index) + " ".repeat(m[0].length) + t.slice(m.index + m[0].length),
+          String(text),
+        );
+}
 function adCut(text) {
   const s = String(text ?? "").normalize("NFC"),
     /* „un plic în loc de 4 pungi” schimbă lucruri, nu prețuri */
@@ -1461,7 +1487,7 @@ const R_WARES =
   /^(?:bucat|produse|rezervar|programar|comenz|perech|locuri|piese|bilet|camere|marimi|exemplar|cuti|seturi|apartament|borcan|porti|sticl|pachet|modele|articol|stoc|liber|disponibil)/;
 /* vorbe care nu spun despre ce e vorba: „toate se dau repede”, „au mai rămas puține azi” */
 const R_NOBODY =
-  /^(?:in|la|pe|din|de|cu|fara|pentru|pana|dupa|prin|si|iar|dar|sau|ori|ca|sa|nu|se|o|il|le|ii|va|ti|te|ele|ei|ea|el|asta|astea|aceasta|acestea|acesta|toate|toti|tot|totul|noi|voi|tine|azi|astazi|maine|acum|inca|deja|aici|acolo|doar|numai|mai|foarte|mereu|cam|obicei|sigur|oricum|grabeste|grabiti)$/;
+  /^(?:in|la|pe|din|de|cu|fara|pentru|pana|dupa|prin|si|iar|dar|sau|ori|ca|sa|nu|se|o|il|le|ii|va|ti|te|ele|ei|ea|el|asta|astea|aceasta|acestea|acesta|toate|toti|tot|totul|noi|voi|tine|azi|astazi|maine|acum|inca|deja|aici|acolo|fiindca|deoarece|caci|altfel|devreme|vino|veniti|doar|numai|mai|foarte|mereu|cam|obicei|sigur|oricum|grabeste|grabiti)$/;
 const R_PERSON =
   "(?:gras|grasa|grasi|grase|grasut[a-z]*|supraponderal[a-z]*|obez[a-z]*|burta|celulita|vergeturi|riduri|ridat[a-z]*|acnee[a-z]*|cosuri(?! (?:de|pentru|cu) )|chel|cheli|chelie|diabet[a-z]*|cancer[a-z]*|depresi[a-z]*|anxietate[a-z]*|anxios[a-z]*|datorii[a-z]*|dator|datoare|faliment[a-z]*|sarac[a-z]*|singur|singura(?! care)|divortat[a-z]*|batran[a-z]*|bolnav[a-z]*|impotent[a-z]*|hemoroizi[a-z]*|insarcinat[a-z]*|somer[a-z]*|alcoolic[a-z]*|dependent[a-z]*|handicap[a-z]*)(?![a-z])";
 /* întrebări despre durerile sau bolile celui care citește: „te doare spatele?”, „ai dureri de genunchi?” */
@@ -2587,16 +2613,23 @@ const R_NEXT = "(?:maine|poimaine|a doua zi|(?:in )?ziua urmatoare|peste noapte)
   R_MORNING = "(?: (?:dis de |de )?(?:dimineata|pranz|seara)| la pranz| dupa (?:amiaza|masa))?",
   /* „comandă azi sau mâine”, „comandă azi, nu mâine” */
   R_NO_JOIN = "(?!(?:nu|sau|ori|nici|pana|pentru) )",
+  R_WEEK = "(?:luni|marti|miercuri|joi|vineri|sambata|duminica)",
+  /* „primești mâine musafiri” e din viața cititorului */
+  R_GUESTS =
+    "(?:musafir|oaspet|vizit|invitat|pe cineva|un (?:mesaj|mail|sms|telefon|raspuns)|raspuns|nota|note|bani)",
   R_DAYS_N = `(?:\\d+|${R_SPOKEN})`,
   R_SOON = [
     `(?:livr[a-z]*|ajunge|expedi[a-z]*|trimitem|aducem|curierul|(?:(?:colet|comenzi|pachet|produse)[a-z]*(?: [a-z]+){0,2}|(?!fetele|mamele|femeile)[a-z]{4,}le) ajung)(?: [a-z]+){0,3} (?:${R_DAY}|(?:in|dupa) (?:[a-z]+ ){0,2}(?:${R_DAYS_N}|o)(?: ${R_DAYS_N})? (?:de )?(?:zile|zi|ore|ora|minute))`,
     `(?:vine|vin|primesti|primiti)(?: [a-z]+){0,3} (?:in|dupa) (?:[a-z]+ ){0,1}(?:${R_DAYS_N}|o)(?: ${R_DAYS_N})? (?:de )?(?:zile|zi|ore|ora)`,
     `(?:comanzi|comandati|comanda|platesti)(?: [a-z0-9]+){0,4} (?:vine|ajunge|o ai|il ai|le ai|primesti|primiti)(?: [a-z]+){0,2} ${R_DAY}`,
     /* „azi comanzi, mâine o aprinzi” */
-    `(?:azi|astazi|acum|diseara) (?:o |il |le )?(?:comanzi|comandati|comanda|platesti)(?: ${R_NO_JOIN}[a-z]+){0,2} ${R_NEXT}(?= )`,
+    `(?:azi|astazi|acum|diseara) (?:o |il |le )?(?:comanzi|comandati|comanda|platesti|dai comanda)(?: ${R_NO_JOIN}[a-z]+){0,2} ${R_NEXT}(?= )`,
+    `(?:comanzi|comandati|comanda)(?: ${R_NO_JOIN}[a-z0-9]+){0,3} (?:o|il|le) [a-z]+ ${R_NEXT}`,
+    `(?:comanzi|comandati|comanda) ${R_WEEK} (?:iar |si )?${R_WEEK} (?:o|il|le|e|ai|ajunge|vine)`,
+    `(?:iti|va|ti|vi) vine ${R_NEXT}|vine ${R_NEXT} (?:cu|prin) (?:curier[a-z]*|posta)|(?:pleaca|trimis[ae]?|expediat[ae]?) (?:chiar )?(?:in aceeasi zi)`,
     `(?:comanzi|comandati|comanda)(?: ${R_NO_JOIN}[a-z0-9]+){0,3} ${R_NEXT} (?:o|il|le|esti|ai|miroase|incepi)`,
     `(?:o|il|le) (?:ai|aveti|primesti|primiti)(?: deja)? (?:in aceeasi zi|${R_NEXT})`,
-    `(?:primesti|primiti) (?:in aceeasi zi|${R_NEXT})(?=  | $| (?:acasa|direct|la (?:usa|tine|poarta|birou|adresa)|coletul|pachetul|comanda) )`,
+    `(?:primesti|primiti) (?:in aceeasi zi|${R_NEXT})(?! ${R_GUESTS})`,
     `(?:vine|e|este) ${R_DAY} (?:la tine|la usa|acasa la tine)|(?:e|este|vine) (?:deja )?(?:la (?:tine|voi)|(?:in fata |la )usa(?: ta)?|acasa la tine) ${R_DAY}`,
     /* „Vine mâine.”, singură în propoziție */
     `(?<=^ |  )vine ${R_DAY}(?=  | $)`,
@@ -2639,7 +2672,8 @@ const R_LISTED = [
     "giu",
   ),
 ]);
-const R_LIST = /[^\s,.:;!?]+(?:, [^,.:;!?\n]{1,40}){1,7} (?:și|si|sau) [^\s,.:;!?]+/gu;
+const R_LIST =
+  /[^\s,.:;!?]+(?:, [^,.:;!?\n]{1,40}){1,7} (?:și|si|sau) [^\s,.:;!?]+|[^\s,.:;!?]+(?:, [^\s,.:;!?]+){2,7}(?=[.!?\n]|$)/gu;
 /* „Toate trei, 35 de lei”, sub „ciorbă”, „șnițel” și „papanași”: numără ce e scris chiar deasupra, nu aduce o cifră nouă. */
 const R_TOATE = /(?<!\p{L})toate (?:cele )?(dou[ăa]|trei|patru|cinci|[2-5])(?!\p{L})/giu;
 const adAllOf = (text, old) =>
@@ -2840,7 +2874,17 @@ const adQuotes = (src, text) =>
   [...String(text ?? "").matchAll(/[„«"]([^”“»"]{12,})[”“»"]/g)]
     .map((m) => m[1].trim())
     /* o întrebare e gândul cititorului, nu părerea unui client */
-    .filter((q) => !q.endsWith("?") && words(q).length >= 5 && !flatR(src).includes(flatR(q)));
+    .filter((q) => !q.endsWith("?") && words(q).length >= 5 && !flatR(src).includes(flatR(q)))
+    /* „O clientă ne-a scris: „E perfectă!””, oricât de scurt */
+    .concat(
+      [
+        ...String(text ?? "").matchAll(
+          /(?:\b(?:ne|mi)-a(?:u)? (?:scris|zis|spus)|client[ăa]?(?: [\p{L}-]+){0,3})\s*:?\s*[„«"]([^”“»"]{2,60})[”“»"]/giu,
+        ),
+      ]
+        .map((m) => m[1].trim())
+        .filter((q) => words(q).length < 5 && !q.endsWith("?") && !flatR(src).includes(flatR(q))),
+    );
 /* De ce ține fiecare număr, după cuvântul de lângă el: „40 de ore” nu dă voie nici la „−40%”, nici la „40 de clienți”. k = de câte
    ori intră în unitatea de bază, ca „2 ani” și „24 de luni” sau „0,5 kg” și „500 g” să fie tot una. */
 const R_UNITS = [
@@ -2940,6 +2984,7 @@ function adSoon(src, text) {
       ...(/ (?:azi|astazi|aceeasi zi) /.test(f) ? ["azi"] : []),
       ...(/ (?:maine|a doua zi|ziua urmatoare|peste noapte) /.test(f) ? ["maine", "zile 1"] : []),
       ...(/ poimaine /.test(f) ? ["poimaine", "zile 2"] : []),
+      ...(f.match(new RegExp(` ${R_WEEK}(?= )`, "g")) || []),
     ],
     keys = (t) =>
       adNums(t)
@@ -2955,14 +3000,17 @@ function adSoon(src, text) {
   if (had.has("zile 2")) had.add("poimaine");
   return hits.filter((hit) => {
     /* la „comanzi azi, vine mâine” contează doar când vine */
-    const next = new RegExp(`(?: |^)(${R_NEXT})(?= |$)`).exec(hit)?.[1],
+    const next =
+        new RegExp(`(?: |^)(${R_NEXT})(?= |$)`).exec(hit)?.[1] ||
+        new RegExp(` ${R_WEEK} (?:iar |si )?(${R_WEEK})`).exec(hit)?.[1],
       when = ` ${next || hit.replace(/^(?:comanzi|comandati|comanda|platesti) (?:[a-z0-9]+ )*?(?=(?:vine|ajunge|o|il|le|primesti|primiti) )/, "")} `;
     return ![...keys(when), ...days(when)].every((k) => had.has(k));
   });
 }
 /* Reducerea pe care autorul n-a spus-o. real = cât la sută iese din prețurile lui; o reducere mai mare decât atât nu e nici ea
    adevărată. */
-function adCheap(src, text, real) {
+function adCheap(src, all, real) {
+  const text = adUnsaved(all, src);
   const f = adMaterial(foldKeep(text), foldKeep(src)),
     was = foldKeep(src),
     cut = adCut(text),
@@ -3084,27 +3132,23 @@ const adReadOnce = (read) => {
 const [adHisVals, adHisNums] = [numVals, adNums].map(adReadOnce);
 /* „Pasul 1:”, „Pasul 2:” numără rândurile, dacă merg unul după altul; „Ziua 40: încă arde” e o cifră */
 const R_STEP =
-  /^([^\S\n]*(?:pasul|etapa|ziua|regula|sfatul|motivul|punctul|trucul|exemplul)\s+)(\d{1,2})(\s*[:.)–—-]\s*)/gimu;
+    /^([^\S\n]*(?:pas(?:ul)?|etapa|ziua|seara|s[ăa]pt[ăa]m[âa]na|lec[țt]ia|cadrul|slide(?:-?ul)?|regula|sfatul|motiv(?:ul)?|punctul|trucul|exemplul)\s+)(\d{1,2})(\s*[:.)–—-]\s*|[^\S\n]*$)/gimu,
+  /* „1.”, „1)”, „1/” și „1️⃣” */
+  R_ROWNR = /^(\s*)(\d{1,2})(\uFE0F?\u20E3\s*|\/\s+|[.)]\s)/gmu;
 function adUnstep(text) {
   let n = 0;
   return String(text).replace(R_STEP, (m, a, d) => (Number(d) === n + 1 ? ((n += 1), "") : m));
 }
 /* Vinde ceva omul, sau doar explică ori povestește? Cine vorbește despre un truc din magazin, o boală sau o baterie folosește
-   aceleași vorbe („pe site”, „mai sunt trei bucăți”, „99 de lei”) și nu promite nimic. */
+   aceleași vorbe („pe site”, „mai sunt trei bucăți”, „99 de lei”) și nu promite nimic. R_BUY ajunge singur; R_OFFERS doar lângă un
+   preț: „un tricou costă 99 de lei” poate fi și o știre. */
 const R_BUY =
-    /(?<![a-z])(?:comand(?:a|ati)(?:-(?:l|o|le|ti|va)| (?:acum|azi|aici|online|de pe|pe|la|din))|comanzi (?:acum|aici|de pe|pe)|comenzi(?:le)? (?:la|pe|prin|in)|cumpar(?:a|ati)-(?:l|o|le|ti|va)|rezerv(?:a|ati)-(?:l|o|le|ti|va)|programeaza-te|vindem|(?:va|te) asteptam|(?:magazinul|atelierul|salonul|cabinetul) (?:meu|nostru)|cod(?:ul)? de reducere)(?![a-z])/,
-  /* unul singur nu ajunge: „o cană costă 12 lei” poate fi și o știre, „scrie-mi” cere orice */
-  R_SELLER = [
-    /(?<![a-z])(?:suna(?:ti)?-(?:ma|ne)|(?:scrie|scrieti|trimite|trimiteti)-(?:mi|ne) (?:un |pe )?(?:mesaj|sms|whatsapp|privat)|inscrie-te|inscrieti-va|intra si tu|(?:vino|veniti) (?:la noi|si tu|sa (?:gusti|vezi|probezi|incerci))|te astept|comenzi)(?![a-z])/,
-    /(?<![a-z])(?:magazin|atelier|salon|cabinet|cafene|cofetari|brutari|patiseri|florari|restaurant|pizzeri|pensiun|caban|ferm|stupin|gradin|livad|crama|firm|clinic|sala|scoal|studio|servic|curs|produs|client|mester)[a-z]* (?:meu|mea|mele|mei|nostru|noastra|noastre|nostri)(?![a-z])/,
-    /(?<![a-z])(?:vand|coc|cos|pictez|repar|predau|livrez|livram|inchiriez|inchiriem|(?:fac|facem) (?!(?:o|un|niste|asta|azi|ce|cum|si|bani|banii|parte|poze|clip[a-z]*|video[a-z]*|film[a-z]*)(?![a-z])|\d)[a-z]{4,})(?![a-z])/,
-    /\d ?(?:de )?(?:lei|euro) (?:bucata|borcanul|kilogramul|kilul|kg|metrul|sedinta|ora|lectia|noaptea|persoana|abonamentul|intrarea|cutia|punga|pe sedinta)(?![a-z])/,
-  ];
+    /(?<![a-z])(?:comand(?:a|ati)(?:-(?:l|o|le|ti|va)| (?:acum|azi|aici|online|de pe|pe|la|din))|comanzi (?:acum|aici|de pe|pe)|comenzi(?:le)? (?:la|pe|prin|in|sunt)|cumpar(?:a|ati)-(?:l|o|le|ti|va)|rezerv(?:a|ati)-(?:l|o|le|ti|va)|programeaza-te|suna(?:ti)?-(?:ma|ne)|vindem|(?:va|te) asteptam|(?:magazinul|atelierul|salonul|cabinetul) (?:meu|nostru)|cod(?:ul)? de reducere)(?![a-z])/,
+  R_OFFERS =
+    /(?<![a-z])(?:(?:scrie|scrieti|trimite|trimiteti)-(?:ne|(?:mi|ne) (?:un |pe )?(?:mesaj|sms|whatsapp|privat))|inscrie-te|inscrieti-va|inscrieri(?:le)?|intra si tu|(?:vino|veniti) (?:la noi|si tu|sa (?:gusti|vezi|probezi|incerci))|te astept|link(?:ul)? (?:e )?in (?:bio|descriere)|(?:o|il|le) (?:gasesti|gasiti) (?:in|pe|la)|(?:croit|facut|cusut|pictat|gatit|copt|lucrat|turnat)[a-z]* de (?:mine|noi)|vand|livrez|livram|livrare|inchiriez|inchiriem|(?:am|avem) (?:o|un) (?:[a-z]+ ){0,1}(?:magazin|atelier|salon|cabinet|cafenea|cofetarie|brutarie|patiserie|florarie|restaurant|pizzerie|pensiune|cabana|ferma|stupina|livada|firma|clinica)|(?:magazin|atelier|salon|cabinet|cafene|cofetari|brutari|patiseri|florari|restaurant|pizzeri|pensiun|caban|ferm|stupin|livad|crama|firm|clinic|sala|scoal|studio|servic|curs|produs)[a-z]* (?:meu|mea|mele|mei|nostru|noastra|noastre|nostri))(?![a-z])/;
 const adSells = (text) => {
   const f = foldKeep(text);
-  return (
-    R_BUY.test(f) || (moneyIn(text).length > 0) + R_SELLER.filter((sign) => sign.test(f)).length > 1
-  );
+  return R_BUY.test(f) || (moneyIn(text).length > 0 && R_OFFERS.test(f));
 };
 /* „Între 20% și 80%”, din „între 20 și 80”: într-o explicație, e procentul lui, scris întreg. „80% dintre oameni” sau „cu 80%
    mai mult” e altceva, oricare ar fi numărul. */
@@ -3135,7 +3179,7 @@ function newInAd(o, text) {
         adUnstep(adBare(text))
           .replace(R_FEAST_DAY, " ")
           .replace(R_COUNTED, " ")
-          .replace(/^[^\S\n]*\d{1,2}(?:\s*[=)]\s*|\.\s+(?=\S))/gm, ""),
+          .replace(/^[^\S\n]*\d{1,2}(?:\s*[=)]\s*|\uFE0F?\u20E3\s*|\/\s+|\.\s+(?=\S))/gmu, ""),
         old,
       ),
       old,
@@ -3225,10 +3269,8 @@ function newInAd(o, text) {
   /* aceleași cuvinte, la fel spuse */
   const same = (list) => rFind(now, list).filter((c) => !old.includes(` ${c} `)),
     /* „Scriu „ultimele bucăți” ca să te grăbești”: cine explică trucul îl citează */
-    hurry = (list) =>
-      adPush(o.calm ? bare.replace(/[„«"][^”“»"]*[”“»"]/g, " ") : bare, list).filter(
-        (c) => !old.includes(` ${c} `),
-      );
+    uncited = o.calm ? bare.replace(/[„«"][^”“»"]*[”“»"]/g, " ") : bare,
+    hurry = (list) => adPush(uncited, list).filter((c) => !old.includes(` ${c} `));
   /* la un singur cuvânt ajunge aceeași familie: „garanția” e în regulă dacă autorul a scris „garanție” */
   const kin = (list) =>
     rFind(now, list).filter((c) => !old.includes(c.includes(" ") ? ` ${c} ` : ` ${c.slice(0, 7)}`));
@@ -3270,8 +3312,8 @@ function newInAd(o, text) {
       ...adQuotes(src, bare),
     ],
     free: freeShip ? [] : kin(R_FREE).filter((c) => !(given && rFind(` ${c} `, R_NOPAY).length)),
-    /* unde e un preț, „ajunge mâine la tine” e o promisiune, oricât de liniștit ar fi restul */
-    sure: [...kin(R_SURE), ...(o.calm && !moneyIn(src).length ? [] : adSoon(src, bare))],
+    /* „ajunge mâine la tine” e o promisiune, oricât de liniștit ar fi restul */
+    sure: [...kin(R_SURE), ...adSoon(src, uncited)],
     made: [
       ...kin(R_MADE).filter((c) => !(R_HAND.test(` ${c} `) && R_HAND.test(old))),
       ...(/ (?:multi)?(?:premi[ui]|medali|trofe|distincti|laureat|locul )/.test(old)

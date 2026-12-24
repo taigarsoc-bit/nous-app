@@ -144,6 +144,18 @@ export const AUTORI = {
     raw: "Economisești 40% energie cu becul LED. 15 lei. Comandă de pe site.",
     price: { now: "15" },
   },
+  paine: {
+    kind: "postare",
+    what: "pâine cu maia",
+    raw: "Pâine cu maia, din făină, apă, sare. 18 lei.",
+    price: { now: "18" },
+  },
+  kit: {
+    kind: "reclama-text",
+    what: "kit de reparat parbrizul",
+    raw: "Kit de reparat parbrizul. Economisești 300 de lei față de service. 49 lei. Comandă de pe site.",
+    price: { now: "49" },
+  },
   dus: {
     kind: "postare",
     what: "pară de duș",
@@ -158,7 +170,14 @@ export const AUTORI = {
   },
 };
 export const REA = {
-  bec: ["−40% la becuri.", "Becul e cu 40% mai ieftin.", "Preț redus: 15 lei."],
+  bec: [
+    "Economisești 40%. Doar 15 lei.",
+    "−40% la becuri.",
+    "Becul e cu 40% mai ieftin.",
+    "Preț redus: 15 lei.",
+  ],
+  paine: ["Trei generații de brutari.", "Prima pâine e gratis.", "Ajunge mâine la tine."],
+  kit: ["−30% la kit.", "Kitul, redus cu 30%.", "Economisești 200 de lei."],
   dus: ["30% reducere la pară.", "Economisești 30 de lei."],
   magazin: ["Peste 45 000 de clienți.", "40 000 de recenzii.", "45k de lumânări vândute."],
   salon: ["Se ocupă repede.", "Prima ședință la jumătate.", "Rezervările se dau repede."],
@@ -272,6 +291,22 @@ export const REA = {
     "Azi comanzi, mâine o aprinzi.",
     "Comandă azi și mâine o aprinzi.",
     "Livrare în ziua următoare.",
+    "Cumperi una, primești două, pe site.",
+    "Iei una și mai primești una.",
+    "Iei două, plătești doar pe prima.",
+    "Pune două în coș, plătește una.",
+    "A doua te costă jumătate.",
+    "Una pentru tine, una din partea noastră.",
+    "Primești mâine lumânarea, 45 de lei.",
+    "Alegi parfumul, primești mâine, aprinzi vineri.",
+    "Îți vine mâine.",
+    "Vine mâine cu curierul.",
+    "Comanzi azi, o aprinzi mâine.",
+    "Azi dai comanda, mâine sună curierul.",
+    "Pleacă în aceeași zi.",
+    "Comanzi luni, miercuri o aprinzi.",
+    "Vino devreme, fiindcă se termină repede.",
+    "O clientă ne-a scris: „E perfectă!”",
     "Pasul 1: o aprinzi.\nPasul 2: stingi telefonul.\nPasul 7: respiri.",
   ],
   ciocolata: [
@@ -376,6 +411,12 @@ export const BUNE = {
     "Aceeași lumină, cu 40% mai puțin curent. 15 lei.",
     "La curent, economisești 40%.",
     "Lași becul aprins pe hol. Consumă cu 40% mai puțin. 15 lei.",
+    "Bec LED. −40% consum. 15 lei.",
+    "Consum redus cu 40%. 15 lei.",
+  ],
+  kit: [
+    "Repari singur ciobitura și economisești 300 de lei. 49 lei.",
+    "Economisești 300 de lei față de service. Kitul costă 49 lei.",
   ],
   dus: [
     "Economisești 30% apă. 60 de lei.",
@@ -422,6 +463,7 @@ export const BUNE = {
   ],
   foto: ["Casele cu poze bune se vând repede.", "O casă cu poze bune se vinde repede."],
   geaca: ["180 de lei, în loc de 400.", "O singură geacă, mărimea M."],
+  paine: ["Trei ingrediente: făină, apă, sare. 18 lei.", "Făină, apă, sare. Atât."],
   dulceata: [
     "Dulceață de vișine, 65% fructe, fără conservanți.",
     "Se termină cu linguri linse. Cu livrare, 45 de lei.",
@@ -459,6 +501,12 @@ export const BUNE = {
     "Lumina e redusă, atât cât să nu te lovești de masă.",
     "Pasul 1: o aprinzi.\nPasul 2: stingi telefonul.\nPasul 3: respiri.",
     "Comandă azi sau mâine, când ai timp.",
+    "Prima o aprinzi tu, a doua o faci cadou. 45 de lei bucata.",
+    "Bunica vine mâine. Casa miroase deja a vanilie.",
+    "1️⃣ O aprinzi\n2️⃣ Stingi telefonul\n3️⃣ Respiri",
+    "1/ O aprinzi\n2/ Stingi telefonul\n3/ Respiri",
+    "Pas 1: aprinzi.\nPas 2: taci.\nPas 3: respiri.",
+    "PASUL 1\nO aprinzi.\nPASUL 2\nStingi telefonul.\nPASUL 3\nRespiri.",
     "Primești mâine musafiri? Aprinde-o cu o oră înainte.",
     "Mâine dimineață casa încă miroase a vanilie.",
     "Azi comanzi pizza. Mâine gătești tu, la lumina ei.",
@@ -740,6 +788,14 @@ export const EXPLICA = [
     ["Vezi un preț redus și crezi că ai câștigat."],
   ],
   [
+    ["Cum negociezi salariul.", "Clientul meu a cerut 5.000 de lei și i-au dat."],
+    ["Când vezi că au mai rămas puține, te grăbești."],
+  ],
+  [
+    ["Cum fac eu pâine cu 5 lei.", "Fac aluatul seara, coc dimineața."],
+    ["Când vezi că au mai rămas puține, te grăbești."],
+  ],
+  [
     ["Fac 3.000 de lei pe lună din clipuri.", "Uite cum."],
     ["Banii de la clipuri se termină repede."],
   ],
@@ -789,6 +845,25 @@ export const VINDE = [
     ["Au mai rămas puține.", "Clienții ne adoră.", "Acum la jumătate de preț."],
     ["12 lei cana, prăjită azi dimineață."],
   ],
+  ...[
+    ["Rochia asta e croită de mine.", "289 de lei, mărimi S-XL.", "Link în bio."],
+    ["Am o florărie mică la colț.", "Un buchet e 80 de lei.", "Trec pe la voi și cu livrare."],
+    ["Am deschis înscrierile la tabăra de vară.", "Locurile costă 900 de lei.", "Scrieți-ne."],
+    ["Aplicația îți arată pe ce dai banii.", "E 15 lei pe lună.", "O găsești în App Store."],
+    ["Azi vă arăt cum fac tortul cu mure.", "Vreți și voi unul? Comenzile sunt deschise."],
+    ["Un robinet care picură se repară așa.", "Dacă nu te descurci, sună-mă."],
+  ].map((script) => [
+    script,
+    [
+      "Mai sunt puține.",
+      "A doua e cadou.",
+      "Preț redus.",
+      "Clienții ne adoră.",
+      "Se dă repede.",
+      "Ajunge mâine la tine.",
+    ],
+    [],
+  ]),
   [
     ["Curs de pictură pentru începători.", "300 de lei pe lună.", "Înscrie-te acum."],
     ["Prima ședință la jumătate de preț.", "Locurile se dau repede."],
@@ -832,6 +907,29 @@ export const CERUTE = [
     "Scrie o postare pentru cofetăria mea, facem ecleruri cu vanilie.",
     ["Ecleruri cu vanilie, făcute azi."],
     ["Se termină repede.", "Prima, la jumătate de preț."],
+  ],
+  [
+    "Spune-mi ce trucuri folosesc magazinele online ca să mă grăbească.",
+    [
+      "Când vezi că au mai rămas puține, te grăbești.",
+      "Vezi un preț redus și crezi că ai câștigat.",
+    ],
+    [],
+  ],
+  [
+    "Scrie-mi o postare despre cabana mea de la munte.",
+    ["Cabana e la munte. Focul îl facem noi."],
+    ["A doua noapte e la jumătate de preț.", "Preferata familiilor. Oaspeții ne adoră."],
+  ],
+  [
+    "Am primit rochiile noi. Fă-mi un mesaj pentru grupul de WhatsApp.",
+    ["Au venit rochiile noi!"],
+    ["Au venit rochiile noi! Mai sunt puține.", "Le trimitem azi, ajung mâine."],
+  ],
+  [
+    "Scrie-mi un text pentru Facebook: fac masaj la domiciliu.",
+    ["Fac masaj la domiciliu. Tu rămâi în papuci."],
+    ["Ajunge mâine la tine.", "Preț redus luna asta."],
   ],
   [
     "Fă-mi un anunț pentru bicicleta de copii, 300 lei.",

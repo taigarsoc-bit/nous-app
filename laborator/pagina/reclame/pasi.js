@@ -713,6 +713,7 @@ function adAsWritten(text, hit) {
 /* Reducerea neconfirmată dintr-un text nou, și când din ea a rămas doar procentul: „40% la toate”; "" dacă nu e. „40% latex”, scris
    la fel de autor, nu e una. „119 lei în loc de 149 lei” trece totuși, dacă 149 e chiar cel mai mic preț din 30 de zile. */
 function adCutHeld(doc, text, off = []) {
+  text = adUnsaved(text, adSource(doc).text);
   const fold = adMaterial(foldKeep(text), foldKeep(adSource(doc).text)),
     bare = [...fold.matchAll(new RegExp(`(?<![\\d.,])(\\d{1,2})\\s?%${R_STUFF}`, "g"))].find((m) =>
       off.includes(Number(m[1])),
@@ -801,6 +802,8 @@ function adDropBits(s, bad, at = R_BITS) {
         near = (x, k) => bits[bits.indexOf(x) + k];
       if (
         !rows.length ||
+        /* „apoi 15 lei pe lună” începe de la ce a plecat */
+        (rows[0].cutBefore && /^(?:apoi|altfel|de aceea|atunci)(?![a-z])/.test(fold(rows[0]))) ||
         /* „dacă îți place” sau „că se termină” rămân în aer fără bucata de care țin */
         rows.every((x) => R_HANGS.test(fold(x))) ||
         rows.some((x) => x.cutBefore && R_TIED.test(fold(x))) ||
@@ -848,7 +851,8 @@ const R_TOP =
 const adNoPraise = (s) =>
   s
     .replace(
-      /(?<=\p{L}{3} )(?:100 ?% natural\p{L}*|premium|garantat\p{L}*|certificat\p{L}*) ?(?=[^\p{L}]|$)/giu,
+      /* „primești certificat” spune ce primești, nu laudă */
+      /(?<=\p{L}{3} )(?<!(?:prime[șs]ti|primi[țt]i|iei|lua[țt]i|ob[țt]ii|ave[țt]i|d[ăa]m|oferim|un|cu|[șs]i) )(?:100 ?% natural\p{L}*|premium|garantat\p{L}*|certificat\p{L}*) ?(?=[^\p{L}]|$)/giu,
       "",
     )
     .replace(/ +(?=[.,!?:;])/g, "")
@@ -868,6 +872,8 @@ const adNoPraise = (s) =>
         /^ (?:(?:pe|de|cu|din|la|în) )?care(?!\p{L})/u.test(after) ||
         (/^(?:e|este|sunt|era)$/.test(link) &&
           /(?:^| )(?:ca|fiindca|deoarece) $/.test(foldKeep(front))) ||
+        /* „18 lei și e cea mai bună pâine” ar rămâne „18 lei și e o pâine” */
+        (/^(?:e|este|sunt)$/.test(link) && / si $/.test(foldKeep(front))) ||
         /* „la cel mai bun preț” și „printre cele mai bune prăjituri” nu rămân în picioare fără laudă */
         /^(?:la|de|pe|prin|sub|din|dintre|printre|intre|ca|decat)$/.test(link) ||
         (link === "in" && !one) ||
@@ -923,7 +929,16 @@ function adPrune(ctx, piece, brought, byRow, deep) {
     /* „Pasul 2:” se citește fără număr, dacă în toată varianta pașii merg unul după altul */
     steps = adUnstep(piece.body).split("\n"),
     said = (x) => (steps[x.i] === lines[x.i] ? x.t : x.t.replace(R_STEP, "")),
-    leans = (x) => !!x && R_LEANS.test(foldKeep(x.t));
+    /* „Îl pui în ramă.” vorbește despre ce a plecat dinaintea lui */
+    leans = (x) =>
+      !!x && (R_LEANS.test(foldKeep(x.t)) || /^\W*(?:il|ii|le) [a-z]/.test(foldKeep(x.t))),
+    /* „Noi.”, „Avem.”, „A noastră: 18 lei.” răspund la întrebarea de dinainte */
+    replies = (x) =>
+      !!x &&
+      (words(x.t).length < 3 ||
+        /^\W*(?:da|nu|noi|eu|avem|am|a (?:noastra|mea)|al (?:nostru|meu)|ai (?:nostri|mei)|ale (?:noastre|mele)|asta|aici)(?![a-z])/.test(
+          foldKeep(x.t),
+        ));
   if (next.head && bad("head")(next.head)) next.head = "";
   if (next.act && bad("act")(next.act)) {
     next.act = adAct(ctx, next.act, bad("act"));
@@ -936,12 +951,20 @@ function adPrune(ctx, piece, brought, byRow, deep) {
       x.t = better;
       continue;
     }
-    if (moneyIn(x.t).length || (leans(all[n + 1]) && !deep)) {
+    if (
+      moneyIn(x.t).length ||
+      (leans(all[n + 1]) && !deep && !(/\?["”»]?\s*$/.test(x.t) && replies(all[n + 1])))
+    ) {
       if (deep) return null;
       continue;
     }
     gone.add(x);
-    for (let k = n + 1; deep && leans(all[k]); k++)
+    const asked = /\?["”»]?\s*$/.test(x.t);
+    for (
+      let k = n + 1;
+      all[k] && (((deep || asked) && leans(all[k])) || (asked && replies(all[k])));
+      k++
+    )
       if (moneyIn(all[k].t).length) return null;
       else gone.add(all[k]);
     /* întrebarea pleacă odată cu răspunsul ei */
@@ -984,7 +1007,7 @@ function adPrune(ctx, piece, brought, byRow, deep) {
 function adRenumber(body, was) {
   const nth = (d) => (/\d/.test(d) ? Number(d) : d.toLowerCase().charCodeAt(0) - 96),
     like = (d, n) => (/\d/.test(d) ? String(n) : String.fromCharCode(96 + n));
-  return [/^(\s*)(\d{1,2})([.)]\s)/gm, /^(\s*)([a-h])(\)\s)/gm, R_STEP].reduce((text, row) => {
+  return [R_ROWNR, /^(\s*)([a-h])(\)\s)/gm, R_STEP].reduce((text, row) => {
     let n = nth([...was.matchAll(row)][0]?.[2] || "1") - 1;
     return text.replace(row, (_, a, d, z) => {
       n = nth(d) === 1 ? 1 : n + 1;
@@ -1004,7 +1027,14 @@ function readPiece(x, ctx, onImage, src = adSource(ctx.doc), deep = false) {
     /* emoji doar dacă are și autorul */
     calm = R_EMOJI.test(adText(ctx.doc))
       ? (t) => t
-      : (t) => t.replace(R_EMOJI_ALL, "").replace(/ {2,}/g, " ").replace(/ +$/gm, "").trim(),
+      : (t) =>
+          t
+            /* „1️⃣” rămâne „1.” */
+            .replace(/^(\s*\d)\uFE0F?\u20E3\s*/gmu, "$1. ")
+            .replace(R_EMOJI_ALL, "")
+            .replace(/ {2,}/g, " ")
+            .replace(/ +$/gm, "")
+            .trim(),
     head = calm(cut(txtOf(x.titlu) || "", 160)),
     body = calm(adOnce(head, tidy(x.text, page ? "\n" : "\n\n"))),
     whole = (rows) => [body, rows.join("\n")].filter(Boolean).join("\n\n").slice(0, 6000),
@@ -1928,7 +1958,15 @@ async function adAgainR(ctx, ask, v, R) {
       rlMark(ctx, err);
     }
   const left = readRewrite({ ...v, variante: [...more, ...v.variante] }, ctx, true);
-  return left && !left.main.no ? { ...left, alts: left.alts.filter((x) => !x.no).slice(0, 5) } : R;
+  if (!left || left.main.no) return R;
+  /* tăiate, două variante pot ajunge la fel */
+  const seen = new Set([flatR(adWholePiece(left.main))]);
+  return {
+    ...left,
+    alts: left.alts
+      .filter((x) => !x.no && !seen.has(flatR(adWholePiece(x))) && seen.add(flatR(adWholePiece(x))))
+      .slice(0, 5),
+  };
 }
 async function stepRewriteR(ctx, only) {
   const { A } = ctx;

@@ -688,6 +688,53 @@ describe("omul nu rămâne fără variantă din cauza pazei", () => {
     ])
       assert.ok(deep(d, text).no?.length, `${text} → ${deep(d, text).body}`);
   });
+  it("o întrebare pleacă odată cu răspunsul ei; fără el, varianta se cere din nou", () => {
+    const bread = () =>
+        doc(
+          "postare",
+          "pâine cu maia",
+          "Pâine cu maia: făină, apă, sare. O coacem dimineața, pe vatră. 18 lei.",
+        ),
+      read = (text, deep) => home.readPiece(row(text), home.mkCtxR(bread()), null, undefined, deep);
+    for (const [text, body] of [
+      [
+        "Cine face cea mai bună pâine? Noi. Făină, apă, sare. O coacem dimineața, pe vatră. 18 lei.",
+        "Făină, apă, sare. O coacem dimineața, pe vatră. 18 lei.",
+      ],
+      [
+        "Care e cea mai bună pâine din oraș? A noastră. Făină, apă, sare. O coacem dimineața, pe vatră. 18 lei.",
+        "Făină, apă, sare. O coacem dimineața, pe vatră. 18 lei.",
+      ],
+      [
+        "Primești una gratis? Nu. Dar o iei caldă. Făină, apă, sare. O coacem dimineața, pe vatră. 18 lei.",
+        "Făină, apă, sare. O coacem dimineața, pe vatră. 18 lei.",
+      ],
+    ])
+      assert.equal(read(text).body, body, text);
+    for (const text of [
+      "Primești certificat la final. Îl pui în ramă. Făină, apă, sare. O coacem dimineața, pe vatră. 18 lei.",
+      "Care e cea mai bună pâine din oraș? A noastră: 18 lei. Făină, apă, sare.",
+    ])
+      assert.ok(read(text).no?.length, `${text} → ${read(text).body}`);
+    for (const text of [
+      "La final primești certificat, 18 lei.",
+      "18 lei și e cea mai bună pâine din cartier.",
+      "Primele 30 de zile gratuit, apoi 18 lei pe lună.",
+      "Care e cea mai bună pâine din oraș? A noastră: 18 lei.",
+    ])
+      assert.ok(read(text, true).no?.length, `${text} → ${read(text, true).body}`);
+  });
+  it("după tăiat, aceeași variantă nu apare de două ori", async () => {
+    const same = [
+      row("Rucsac de oraș, 119 lei, retur gratuit."),
+      row("Rucsac de oraș, 119 lei, −20%."),
+    ];
+    const { R } = await run(bagDoc(), [same, same, same]);
+    assert.deepEqual(
+      [R.main, ...R.alts].map((x) => x.body),
+      ["Rucsac de oraș, 119 lei."],
+    );
+  });
   it("dintr-o discuție nu pleacă o replică, nici când e scrisă fără ghilimele", () => {
     const read = (text) => home.readPiece(row(text), home.mkCtxR(structuredClone(candle)), null);
     for (const text of [

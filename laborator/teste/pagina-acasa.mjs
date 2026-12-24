@@ -1728,12 +1728,12 @@ export function homeCases({ check, open, done, film, laws }) {
           configurable: true,
           get: () => api,
           set: (v) => {
-            const use = v.use;
+            const answer = v.use;
             api = {
               ...v,
               use: async (name) => {
                 await new Promise((r) => setTimeout(r, 700));
-                return use(name);
+                return answer(name);
               },
             };
           },
