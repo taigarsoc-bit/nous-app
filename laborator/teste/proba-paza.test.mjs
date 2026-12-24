@@ -84,3 +84,67 @@ describe("paza de la variante", () => {
       assert.equal(!piece.no, passes, JSON.stringify(piece.no));
     });
 });
+
+describe("reducerea neconfirmată se recunoaște, iar procentul din material nu", () => {
+  const read = (material, text) =>
+    home.readPiece(
+      { titlu: "", text, cerere: "" },
+      home.mkCtxR(structuredClone(material), { pack: null }),
+      null,
+    );
+  const shirts = doc(
+      "reclama-text",
+      "tricouri",
+      "Tricouri 100% bumbac, moi. Acum −40%! 59 lei. Comandă de pe site.",
+      { now: "59" },
+    ),
+    cocoa = doc(
+      "postare",
+      "ciocolată neagră",
+      "Ciocolată cu 70% cacao, de la noi din bucătărie. Reducere 20% la tablete! 24 lei.",
+      { now: "24" },
+    ),
+    socks = doc("postare", "șosete", "Șosete cu lână 80%. Preț redus, 35 lei perechea.", {
+      now: "35",
+    });
+  it("ce îl întrebăm pe autor e reducerea lui, cu vorbele lui", () => {
+    const said = (d) => home.adAwait(home.mkCtxR(structuredClone(d), { pack: null }))[0]?.t;
+    assert.equal(said(shirts), "−40%");
+    assert.equal(said(cocoa), "Reducere 20%");
+    assert.equal(said(socks), "Preț redus");
+  });
+  it("materialul rămâne în varianta nouă", () => {
+    for (const [material, text] of [
+      [shirts, "Tricou 100% bumbac. Moale. 59 lei."],
+      [shirts, "Bumbac 100%, moale pe piele. 59 de lei."],
+      [cocoa, "O tabletă cu 70% cacao, făcută în bucătăria noastră. 24 de lei."],
+      [cocoa, "Cacao 70%. Restul e liniște. 24 de lei tableta."],
+      [socks, "Lână 80%, deci degetele stau la cald. 35 de lei perechea."],
+    ])
+      assert.equal(read(material, text).no, undefined, text);
+  });
+  it("reducerea nu intră, oricum ar fi scrisă", () => {
+    for (const [material, text] of [
+      [shirts, "Tricou 100% bumbac, acum −40%."],
+      [shirts, "Bumbac moale, cu reducere de 40%."],
+      [shirts, "40% la toate tricourile."],
+      [cocoa, "70% cacao și 20% mai ieftină."],
+      [socks, "Lână 80%, la preț redus."],
+      [socks, "Șosete de lână, acum reduse."],
+    ])
+      assert.match(String(read(material, text).no), /reducerea, fără să fi spus tu/, text);
+  });
+  it("o reducere confirmată intră", () => {
+    const real = structuredClone(shirts);
+    Object.assign(real, {
+      raw: "Tricouri 100% bumbac. Acum −20%: 59 lei în loc de 74 lei.",
+      price: { now: "59", old: "74", min30: "74" },
+      confirm: { pret: true },
+    });
+    for (const text of [
+      "Tricou 100% bumbac, acum −20%: 59 de lei în loc de 74.",
+      "59 de lei, nu 74. Economisești 15 lei la un tricou din bumbac.",
+    ])
+      assert.equal(read(real, text).no, undefined, text);
+  });
+});

@@ -700,12 +700,24 @@ function adAsWritten(text, hit) {
         .join(" ")
         .replace(/^[^\p{L}\p{N}−-]+|[^\p{L}\p{N}%]+$/gu, "");
 }
+/* Reducerea neconfirmată dintr-un text nou, și când din ea a rămas doar procentul: „40% la toate”; "" dacă nu e. „119 lei în
+   loc de 149 lei” trece totuși, dacă 149 e chiar cel mai mic preț din 30 de zile, scris de autor. */
+function adCutHeld(doc, text, off = []) {
+  const bare = [
+      ...foldKeep(text).matchAll(new RegExp(`(?<![\\d.,])(\\d{1,2})\\s?%${R_STUFF}`, "g")),
+    ].find((m) => off.includes(Number(m[1])))?.[0],
+    said = adCut(text) || bare || "";
+  if (!said) return "";
+  const R = checkAd({ ...adInput(doc), head: "", text, price: adPiecePrice(doc.price, text) }).res,
+    real = ["r20", "r21"].every((id) => R.some((r) => r.id === id && r.ok && !r.na));
+  return real ? "" : said;
+}
 /* ce așteaptă răspunsul autorului (reducerea, graba, stocul, recenziile) nu intră în varianta nouă, chiar dacă e în textul lui */
 function adEarly(ctx, text) {
   const flat = adFlat(text),
     list = { r22: R_HURRY, r23: R_STOCK, r29: R_VOICE };
   return adAwait(ctx).flatMap((h) => {
-    const hit = h.id === "r20" ? text.match(R_AWAIT.r20[1])?.[0] : rFind(flat, list[h.id])[0];
+    const hit = h.id === "r20" ? adCutHeld(ctx.doc, text, h.off) : rFind(flat, list[h.id])[0];
     return hit
       ? [`${h.name}, fără să fi spus tu dacă e așa: „${cut(adAsWritten(text, hit), 40)}”`]
       : [];

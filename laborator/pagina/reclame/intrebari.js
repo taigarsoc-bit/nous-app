@@ -510,25 +510,22 @@ const adMute = (ctx) => R_IMG.includes(ctx.doc.kind) && !!(ctx.pack || ctx.seen)
 /* ---------- scrisul: întrebări scurte. Cu cât are mai multe reguli de bifat, cu atât scrie mai șters. ---------- */
 /* Reducerea, graba, stocul și recenziile pe care autorul nu le-a confirmat stau pe loc, cu vorbele lui: nu intră în varianta
    nouă, iar fișa îl întreabă după ea. */
-const R_AWAIT = {
-  r20: [
-    "reducerea",
-    /(?<!\p{L})(?:(?:reducere|redus(?:ă|e)?|discount)(?: de| cu)?\s*)?[−–-]?\s?\d{1,2}\s?%|(?<!\p{L})(?:reducere|redus(?:ă|e)?|discount)(?!\p{L})/iu,
-  ],
-  r22: ["graba", null],
-  r23: ["stocul", null],
-  r29: ["recenziile", null],
-};
+const R_AWAIT = { r20: "reducerea", r22: "graba", r23: "stocul", r29: "recenziile" };
 const adAwait = (ctx) =>
   ctx.chk.res
     .filter((r) => R_AWAIT[r.id] && !r.na && !r.ok)
     .map((r) => {
-      const [name, find] = R_AWAIT[r.id],
-        own = [ctx.doc.head, adText(ctx.doc), ...(adTexts(ctx.doc) || []).map((x) => x.t)].join(
+      const own = [ctx.doc.head, adText(ctx.doc), ...(adTexts(ctx.doc) || []).map((x) => x.t)].join(
           "\n",
         ),
-        said = find ? own.match(find)?.[0] : /„([^”]+)”/.exec(r.detail)?.[1];
-      return { id: r.id, name, t: said ? said.trim() : "" };
+        said = r.id === "r20" ? adCut(own) : /„([^”]+)”/.exec(r.detail)?.[1] || "";
+      return {
+        id: r.id,
+        name: R_AWAIT[r.id],
+        /* „în loc de 199 de lei” nu e un procent, iar fișa caută aici procentul lui */
+        t: r.id === "r20" && /\d/.test(said) && !said.includes("%") ? "" : said.trim(),
+        ...(r.id === "r20" ? { off: cutPercents(foldKeep(own)) } : {}),
+      };
     });
 /* Materialul, doar cu ce îi trebuie celui care scrie: lista a ce n-a confirmat autorul l-ar face să se apere. */
 function adMat(ctx) {

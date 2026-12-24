@@ -1240,13 +1240,42 @@ const R_SOLD =
   /(?<!\p{L}|\b(?:pe|la|sub|pe sub|peste) )solduri(?!\p{L})[^.!?\n]*(?:%|\blei\b|\bpre[tțţ]|iarn|var[aă]|sezon|magazin)|(?:%|\blei\b|\bpre[tțţ])[^.!?\n]*(?<!\p{L}|\b(?:pe|la|sub|pe sub|peste) )solduri(?!\p{L})/iu;
 const cutIn = (t) =>
   R_CUT.test(foldKeep(t)) || R_SALE.test(String(t ?? "")) || R_SOLD.test(String(t ?? ""));
+/* „70% cacao” și „80% bumbac” spun din ce e făcut lucrul, oricât de aproape ar sta de o reducere */
+const R_STUFF =
+  "(?! ?(?:de |din )?(?:bumbac|lana|in\\b|matase|casmir|poliester|poliamid|elastan|v[ai]scoz|piele|canepa|bambus|lemn|otel|inox|argint|aur\\b|cacao|ciocolat|unt\\b|lapte|fruct|carne|miere|ulei|ceara|soia|arabica|robusta|cafea|faina|integral|ovaz|sec[ae]r|alcool|grasim|proteine|apa\\b|suc\\b|natural|vegetal|reciclat|puf\\b|pene\\b))";
 /* doar procentele reducerii: „100% bumbac” nu e una */
 const cutPercents = (t) =>
   [
     ...t.matchAll(
-      /(?<!\d\s?)-\s?(\d{1,2}(?:[.,]\d+)?)\s?%|\b(\d{1,2}(?:[.,]\d+)?)\s?% (?:reducere|mai ieftin|discount|off|economie)|\b(?:reducer[a-z]*|discount|scont|redus[ae]?|economisesti|economie|mai ieftin[ae]?)\b[^.\n%]{0,20}?\b(\d{1,2}(?:[.,]\d+)?)\s?%/g,
+      new RegExp(
+        `(?<!\\d\\s?)-\\s?(\\d{1,2}(?:[.,]\\d+)?)\\s?%${R_STUFF}|\\b(\\d{1,2}(?:[.,]\\d+)?)\\s?% (?:reducere|mai ieftin|discount|off|economie)|\\b(?:reducer[a-z]*|discount|scont|redus[ae]?|economisesti|economie|mai ieftin[ae]?)\\b[^.\\n%]{0,20}?\\b(\\d{1,2}(?:[.,]\\d+)?)\\s?%${R_STUFF}`,
+        "g",
+      ),
     ),
   ].map((m) => Number((m[1] || m[2] || m[3]).replace(",", ".")));
+/* Reducerea dintr-un text, cum a scris-o omul: „−40%”, „reducere de 40%”, „Preț redus”; "" dacă nu e niciuna. Procentul din
+   material nu e una. Întâi forma cu procent, fiindcă pe ea o recunoaște autorul. */
+const R_OFF = new RegExp(
+    `\\b(?:reducer[a-z]*|redus[ae]?|discount[a-z]*|scont)\\s*(?:de |cu |la )?(?:pana la )?-?\\s?\\d{1,2}(?:[.,]\\d+)?\\s?%${R_STUFF}|(?<!\\d\\s?)-\\s?\\d{1,2}(?:[.,]\\d+)?\\s?%${R_STUFF}|(?<![\\d.,])\\d{1,2}(?:[.,]\\d+)?\\s?% (?:reducere|mai ieftin[ae]?|discount|off\\b|economie)`,
+  ),
+  R_LOW =
+    /(?<!\b(?:consum|zgomot|mobilitate|sodiu|zahar|grasimi?|calorii|dimensiuni|spatiu|timp|volum|gabarit|sare|stoc|program|efort|greutate) )\bredus[ae]?\b(?! (?:la minimum|la minim|la esential))/;
+function adCut(text) {
+  const s = String(text ?? "").normalize("NFC"),
+    /* „un plic în loc de 4 pungi” schimbă lucruri, nu prețuri */
+    f = foldKeep(s).replace(
+      /in loc de \d+ (?:de )?(?!lei|leu|ron|euro?\b|acum|azi|astazi|doar|numai|la |cu |pe |pentru |si |in |daca |pana )[a-z]+/g,
+      (m) => " ".repeat(m.length),
+    ),
+    m =
+      R_OFF.exec(f) ||
+      /in loc de\s+\d[\d.,]*(?:\s*(?:de )?(?:lei|ron|euro))?/.exec(f) ||
+      R_CUT.exec(f) ||
+      R_LOW.exec(f) ||
+      R_SALE.exec(s) ||
+      R_SOLD.exec(s);
+  return m ? s.slice(m.index, m.index + m[0].length).replace(/^\s+|[\s.,]+$/g, "") : "";
+}
 const R_MONTHS =
   "ian(?:uarie)?|feb(?:ruarie)?|mart(?:ie)?|apr(?:ilie)?|mai|iun(?:ie)?|iul(?:ie)?|aug(?:ust)?|sept?(?:embrie)?|oct(?:ombrie)?|noi?(?:embrie)?|dec(?:embrie)?";
 const R_DATE = new RegExp(
