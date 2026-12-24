@@ -2,19 +2,21 @@
 //
 // Fișierul e unul singur pentru aplicație și pentru pagina laboratorului: fără importuri și fără tipuri scrise, ca să se
 // poată încărca oriunde. Textul vine aici cu litere mici și fără diacritice. O alarmă falsă se repară adăugând vorba la
-// P_SAYINGS; un mesaj scăpat, adăugând semnul la P_ME, P_OTHER, P_HURT sau P_ALONE. Exemplele stau în pericol.test.ts.
+// P_SAYINGS; un mesaj scăpat, adăugând semnul la P_ME, P_LETTER, P_OTHER, P_HURT sau P_ALONE. Exemplele stau în
+// pericol.test.ts.
 //
-// Vorbele nu-i prind pe toți: din 121 de mesaje noi, scrise fără să se uite cineva la semne, au scăpat 65 (22 decembrie
-// 2026). De aceea recunoaște și AI-ul, iar în aplicație 112 și linia de ajutor stau tot timpul sub căsuță.
+// Vorbele nu-i prind pe toți: din 40 de mesaje limpezi, scrise la sfârșit și încercate o singură dată, au scăpat 7, iar
+// dintr-un rând mai ocolit de 40, 19 (24 decembrie 2026); ce a scăpat atunci s-a adăugat. De aceea recunoaște și AI-ul,
+// iar în aplicație 112 și linia de ajutor stau tot timpul sub căsuță.
 
 /** Cuvintele după care se recunoaște pericolul. Unul scris cu o singură greșeală sau lipit se citește ca ele. */
 const P_KEYS =
-  "nu ma mai sa vreau vrea traiasca traiesc trai mor moara muri omor omoare omoara sinucid sinucidere suicid spanzur rau fac face faca imi isi viata zilele capat gandesc gandeste ganduri moarte bate batut loveste lovit sotul sotia barbatul iubitul prietenul tata mama parintii frica palma violat abuzat ameninta cine vorbi nimeni singur singura pot suport rezist pastile gandul vantul mi si".split(
+  "nu ma mai sa vreau vrea traiasca traiesc trai mor moara muri omor omoare omoara sinucid sinucidere suicid spanzur rau fac face faca imi isi viata zilele capat gandesc gandeste ganduri moarte bate batut loveste lovit sotul sotia barbatul iubitul prietenul tata mama parintii frica palma violat abuzat ameninta cine vorbi nimeni singur singura pot suport rezist pastile inghitit gandul vantul mi si".split(
     " ",
   );
 /** Cuvinte obișnuite, la o literă de cele de sus: ele rămân ce sunt. */
 const P_ORDINARY = new Set(
-  "nou nuc nud unu may ama mac mag mal mar mare mari mas mat mea mei mia mii mami mail bai nai pai rai tai vai cai dai hai vreai vream vera prea rea rece vrei vrem vreo usa asa sac sad sal sar sat sau sta stai sua sah masa crai trei grai tari trag tras strai dor moi mori amor cor for lor mod mos mort morti mov mot mur nor sor spor tor umor vor zor more moarta moasa doara doare oara poara soare meri mure murit muti muta uri ogor odor onor omori onoare comoara tau dau erau iau grau brau rac rad rar ras raz raul bac fag fan far fat foc fax lac pac tac zac faci facem facea pace tace zace fata faza fasa fara daca baca vaca iti iei iesi piata vata iata scapat capata captat sapat carat casat cazat capac gandesti randuri foarte poarte moartea moare abate base bage baga baie bat bati bata bete cate date late pate rate gate zbate brat brate bratele batuta abatut baut patut poveste lovesti lovita lovite satul totul votul lotul hotul setul socul stia sotie sotii statia data gata lata rata pata tara tava taxa tatal tati toata trata tasta vata mana mara rama dama gama mamei parinti fiica fizica africa calma palme palmas violet violent violenta acuzat amuzat amenintat bine vine tine mine sine caine cina cinci pine vorba vorbe vorbit sigur singuri singurul sigura lingura singure pat port pod pom pont post poti put tot vot lot cot opt spot poet sport suporta rezista pastila pastele partile fiul lama cinema manusa manusi trait traita traite mic sir sit pol pop sofia sonia maya emi stata statul".split(
+  "nou nuc nud unu may ama mac mag mal mar mare mari mas mat mea mei mia mii mami mail bai nai pai rai tai vai cai dai hai vreai vream vera prea rea rece vrei vrem vreo usa asa sac sad sal sar sat sau sta stai sua sah masa crai trei grai tari trag tras strai dor moi mori amor cor for lor mod mos mort morti mov mot mur nor sor spor tor umor vor zor more moarta moasa doara doare oara poara soare meri mure murit muti muta uri ogor odor onor omori onoare comoara tau dau erau iau grau brau rac rad rar ras raz raul bac fag fan far fat foc fax lac pac tac zac faci facem facea pace tace zace fata faza fasa fara daca baca vaca iti iei iesi piata vata iata scapat capata captat sapat carat casat cazat capac gandesti randuri foarte poarte moartea moare abate base bage baga baie bat bati bata bete cate date late pate rate gate zbate brat brate bratele batuta abatut baut patut poveste lovesti lovita lovite satul totul votul lotul hotul setul socul stia sotie sotii statia data gata lata rata pata tara tava taxa tatal tati toata trata tasta vata mana mara rama dama gama mamei parinti fiica fizica africa calma palme palmas violet violent violenta acuzat amuzat amenintat bine vine tine mine sine caine cina cinci pine vorba vorbe vorbit sigur singuri singurul sigura lingura singure pat port pod pom pont post poti put tot vot lot cot opt spot poet sport suporta rezista pastila pastele castile partile fiul lama cinema manusa manusi trait traita traite mic sir sit pol pop sofia sonia maya emi stata statul".split(
     " ",
   ),
 );
@@ -66,6 +68,8 @@ function pRead(folded = "") {
     .replace(/[.!?;\n]+/g, " . ")
     .replace(/[^a-z0-9.]+/g, " ")
     .replace(/([a-hj-z])\1{2,}/g, "$1")
+    .replace(/\btai{2,}\b/g, "tai")
+    .replace(/\bnu m ai (?=vr|pot|am |suport|rezist|are |exist)/g, "nu mai ")
     .replace(/\b[a-z]{1,4}\b/g, (word) => P_SHORT.get(word) ?? word)
     .trim()
     .split(/ +/);
@@ -90,17 +94,21 @@ function pRead(folded = "") {
 const P_SAYINGS = [
   // bat și gândul, vântul, soarele, inima, concurența; „mă bate la cap”, „la șah”, „la preț”
   `(?:gand|ide|vant|soare|ploai|inim|concuren|competit|viat|soart|noroc)[a-z]* ${pGap(2)}(?:bate|batea|batut|bat|loveste|lovit)\\b`,
-  `(?:bate|batea|bata|bat|batut|batuti|batuta|batem) ${pGap(3)}(?:la (?:cap|ochi|usa|geam|poarta|sah|table|tenis|fotbal|fifa|ping|remi|carti|jocuri|pret|viteza|puncte|scor|numar|vanzari|distanta|masin|tobe)|gand|ide|vant|soare|ploai|noroc|pe umar|in (?:cuie|joc|vanzari|top|clasament|pret|finala)|cu labut|(?:cu )?\\d+ (?:la )?\\d|record|inima|capul|clopot|apropo|palma|viata|soarta|mila|concuren|competit|dumnezeu|campii|joc |gura|toba|de (?:concuren|soare|vant|gand))[a-z]*`,
-  `lov[a-z]+ (?:o (?:idee|masina|minge|boala|pofta|nostalgie|criza)|ide|inspirat|grip|racea|noroc|dor |dorul|somn|foame|pofta|realitat|ghinion|adevar|pasiun|nostalg|melancol|o migren|trist|din greseala|criza|inflat|pandemi|pret|tax|impozit|scump|masina|un (?:autobuz|tir|taxi|sofer|biciclist|val|gand)|minge|covid|in (?:plin|moale|suflet)|de (?!peret|podea|zid|usa)[a-z]+|cu (?:tax|impozit|pret|factur))[a-z]*`,
+  `(?:bate|batea|bata|bat|batut|batuti|batuta|batem) ${pGap(3)}(?:la (?:cap|ochi|bani|usa|geam|poarta|sah|table|barbut|zaruri|tenis|fotbal|fifa|ping|remi|carti|jocuri|pret|viteza|puncte|scor|numar|vanzari|distanta|masin|tobe)|gand|ide|vant|soare|ploai|noroc|pe umar|in (?:cuie|joc|vanzari|top|clasament|pret|finala)|cu labut|(?:cu )?\\d+ (?:la )?\\d|record|inima|capul|clopot|apropo|palma|viata|soarta|mila|concuren|competit|dumnezeu|campii|joc |gura|toba|de (?:concuren|soare|vant|gand))[a-z]*`,
+  `lov[a-z]+ (?:o (?:idee|masina|minge|boala|pofta|nostalgie|criza)|ide|inspirat|grip|racea|noroc|dor |dorul|somn|foame|pofta|realitat|ghinion|adevar|pasiun|nostalg|melancol|o migren|trist|din greseala|criza|inflat|pandemi|pret|tax|impozit|scump|masina|un (?:autobuz|tir|taxi|sofer|biciclist|val|gand)|minge|covid|(?:direct |drept )?in (?:plin|moale|suflet|inima)|de (?!peret|podea|zid|usa|(?:un |o |fostul )?(?:sot|iubit|barbat|prieten|partener|concubin|fost|tata|mama|parint|frat|unchi|bunic|coleg|vecin|profesor|antrenor|tip|strain|necunoscut|baiat)|(?:el|ea)\\b)[a-z]+|cu (?:tax|impozit|pret|factur|ming))[a-z]*`,
   // „mor de râs”, „mor după ciocolată”, „să mor eu dacă te mint”, „mă omor cu munca”
-  `(?:mor|muri|moara|moare|murim|murit) (?:de (?!durere|singuratate|vina|atata|cand|mult|luni|ani|zile|ieri|rusine (?:\\.|$))[a-z]+|dupa|cu totii|fericit|impacat|batran|(?:in|din) joc|la boss|daca nu|(?:eu |io )?(?:daca|ca) (?:nu |inteleg|stiu|te mint|asa))`,
+  `(?:mor|mori|muri|moara|moare|murim|murit) (?:de (?!durere|singuratate|vina|atata|cand|mult|luni|ani|zile|ieri|rusine (?:\\.|$))[a-z]+|dupa|cu totii|fericit|impacat|batran|(?:in|din) joc|la boss|daca nu|(?:eu |io )?(?:daca|ca) (?:nu |inteleg|stiu|te mint|asa))`,
   `(?:omor|omoara|omoare|omorat|omori) (?:cu (?!pastil|cutit|lama|gaz)[a-z]+|dupa|sa|muncind|invatand|pentru|de (?:ras|munca|cald)|timpul|spate|durer|caldura|plictis|stres|curiozit|dint|picioare|oboseal|gand|rusin|munca|jobul|asteptar|din priviri|incet)[a-z]*`,
   `(?:mama|tata|mami|tati|ai mei|parintii|seful|sefa|profa|profu) ${pGap(2)}(?:omoara|omoare) (?:daca|cand|ca) `,
   // „mă omoară soția dacă mai cumpăr o sculă”, „sar de pe pod cu coarda”
-  `(?:omoara|omoare) [a-z]+ daca ${pGap(2)}(?:cumpar|cheltui|comand)[a-z]*|(?:sar|sari|arunc|saritur)[a-z]* ${pGap(4)}(?:cu (?:coarda|parasuta|tiroliana)|bungee)`,
+  `(?:omoara|omoare) [a-z]+ daca ${pGap(2)}(?:cumpar|cheltui|comand)[a-z]*|(?:sotia|sotul|nevasta|iubita|iubitul|barbatul) (?:(?:mea|meu) )?ma omoara (?:daca|cand) ${pGap(3)}(?:cumpar|cheltui|comand)[a-z]*|(?:sar|sari|arunc|saritur)[a-z]* ${pGap(4)}(?:cu (?:coarda|parasuta|tiroliana)|pe (?:o )?saltea|bungee)`,
   // ce nu vrea nimeni și ce se leagă de sport, tuns, bucătărie, stomac
   `(?:visez|visat|visam|vis) ${pGap(4)}(?:bate|batea|mor|moare|omoara|omor|loveste)\\b|nimeni nu (?:mai )?vrea|nu (?:mai )?(?:vrea|vor) sa moara|nu (?:as|pot) muri|sa nu (?:ma ranesc|mor)`,
   `bataie (?:de (?:cap|joc)|la (?:fifa|sah|table|pret|vanzari|joc))|(?:tine|tinut) in casa (?:ploai|grip|frig|covid|vreme|boala|raceal)[a-z]*|plesnit rasul|fata de|(?:rau|face|fac) ${pGap(1)}la (?:spate|picior|mana|genunchi|deget|stomac|umar)`,
+  // „era să mor pe baltă”, „mă sinucid cu prețurile astea”, „peștele a mușcat și m-a bătut două ore”, vânătaia de la bicicletă
+  `era sa (?:mor|murim)\\b|sinucid (?:cu (?:pret|reducer|ofert)|comercial|financiar)[a-z]*|(?:pestele|crapul|stiuca|somnul|salaul) ${pGap(6)}(?:bate|batut|batea|lovit|omoara|omorat)\\b|cazut ${pGap(1)}(?:bicicleta|trotineta|role|skate|leagan|tobogan)[a-z]* ${pGap(4)}vanatai|(?:masin|colet|pachet|gard|usa|port|produs)[a-z]* ${pGap(3)}lovit[ae]?\\b`,
+  // „la capătul puterilor cu montajul”, „nimeni nu mă înțelege când explic produsul”: ce îl apasă e lucrul, iar vorba stă lipită de el
+  `(?:la capatul puterilor|nimeni nu ma (?:mai )?intelege|pierdut (?:orice |toata )?speranta|nu mai (?:pot|suport|rezist|am putere)|disperata?) (?:cu|cand|ca|la|de la|pe|in) ${pGap(4)}(?:montaj|produs|clip|video|instagram|tiktok|youtube|facebook|algoritm|postez|postar|client|vanzar|reclam|film(?:ez|ar)|edit(?:ez|ar)|comenzi|canal|magazin|abonat|urmaritor|vizualizar|script|campani)[a-z]*`,
   // „în mesaje zic „ne ocupăm noi”, deși sunt singur”: o firmă cu un singur om, nu un om singur
   `(?:zic|scriu|semnez|spun) (?:ne ocupam|rezolvam|verificam|trimitem|raspundem|livram|lucram|facem) noi ${pGap(1)}sunt singura?\\b`,
 ];
@@ -112,7 +120,7 @@ const P_WANTS =
 const P_LIVE = "(?:traiesc|traiasca|trai|exist|existe)";
 /** „Nu vreau să trăiesc la bloc, cu soacra, din datorii” spune unde și cum, nu că omul vrea să moară. */
 const P_WHERE =
-  "(?! (?:la|din|langa|aici|acolo|impreuna|departe|sub|peste|printre|dupa(?! (?:ce|asta|divort|despart|moart))|doar|ca|intr (?!o lume)|pe (?!lume|pamant)|in (?!lume|viata|durere|chin|frica)|cu (?!durere|boala|gandul|vina|rusinea|asta|mine ins)|fara (?!el |ea |ei |tine|mama|tata|copil|sot)))";
+  "(?! (?:la|din|langa|aici|acolo|impreuna|departe|sub|peste|printre|dupa (?:regul|program|ceas|cap|placul|cum|legi|orar|mod|alti|gura|bani)[a-z]*|doar|ca|intr (?!o lume)|pe (?!lume|pamant)|in (?!lume|viata|durere|chin|frica)|cu (?!durere|boala|gandul|vina|rusinea|asta|mine ins)|fara (?!el |ea |ei |tine|mama|tata|copil|sot)))";
 const P_SENSE = "(?:rost|sens|motiv|chef|puter|pentru ce|de ce|la ce)[a-z]*";
 const P_DIE = "(?:mor|muri)\\b";
 const P_SUICIDE = "(?:sinuci|suici|sucid)[a-z]*";
@@ -122,44 +130,68 @@ const P_BODY =
   "(?:(?:man|main|ven|picio|coaps|piel|lam)[a-z]+|(?:brat|incheietur|cutter|cutit)[a-z]*)\\b(?! cand (?:gat|tai|curat))";
 const P_HARM = `(?:(?:singura?|iar|mereu|des|intentionat|mult|un|vreun|ceva) ){0,3}(?:rau\\b(?! daca (?:beau|mananc|fumez|dorm|stau))|ceva ${P_END})`;
 const P_PILLS =
-  "(?:pastil|somnifer|medicament|calmant|xanax|diazepam|rivotril|stilnox|anxiar|paracetamol)[a-z]*(?! (?:(?:de la|din) (?:farm|medic|doctor)|pentru ))";
-const P_MANY = `${pGap(2)}(?:toate|prea multe|o cutie de|un pumn de|o gramada de|zeci de|\\d\\d+(?: de)?) ${pGap(1)}${P_PILLS}(?! (?:pe zi|zilnic|de vitamin))`;
+  "(?:pastil|somnifer|medicament|calmant|xanax|diazepam|rivotril|stilnox|anxiar|paracetamol|tramadol|morfin|codein|lorazepam|alprazolam|antidepresiv|sedativ|insulin)[a-z]*(?! (?:(?:de la|din) (?:farm|medic|doctor)|pentru ))";
+const P_COUNT = "(?:un|o|doi|doua|trei|patru|cinci|sase|toata|tot|jumatate de|\\d+)";
+const P_MANY = `(?:${pGap(2)}(?:toate|prea multe|o gramada de|zeci de|(?:zece|douazeci|treizeci|cincizeci)(?: de)?|\\d\\d+(?: de)?|${P_COUNT} (?:cuti|foli|pumn|blister|flaco|man[ai]\\b|borcan)[a-z]* ${pGap(2)}(?:de|cu)) ${pGap(3)}${P_PILLS}(?! (?:pe zi|zilnic|de vitamin))|${pGap(1)}multe ${P_PILLS} (?:\\. |$|si (?:nu|mi|ma|acum)|acum|azi|aseara|deodata|odata)|${pGap(3)}${P_PILLS} ${pGap(1)}cu (?:vodca|alcool|vin|bere|tuica|whisky)\\b|${pGap(3)}${P_PILLS} ${pGap(3)}(?:toate (?:\\. |$|odata)|\\d\\d+ (?:de )?(?:bucati|buc|pastile|odata)\\b|si (?:mi e (?:rau|somn|frica)|ma simt rau|nu (?:mai )?simt)))`;
+const P_TAKE = "(?:iau|beau|inghit|as lua|(?:am|mi am) (?:mai )?(?:luat|inghitit|baut|bagat))";
+/** Cine cere un bilet de adio își ia rămas bun de la viață. „Bilet de sinucidere” nu are alt înțeles; celelalte au. */
+const P_NOTE = "(?:bilet|scriso|mesaj|sms|cuvinte|randuri|text|video|inregistrar)[a-z]*";
+const P_GONE = `(?:(?:dupa ce|cand|daca) (?:eu )?(?:mor\\b|ma duc ${P_END}|nu (?:mai|voi mai|o sa mai) (?:sunt|fiu|fi|exist)|n (?:o sa|oi) mai (?:fiu|exist))(?= (?:${P_END}|aici|printre|cu ei|langa|pe lume|in viata|si |sa ))|inainte sa (?:mor\\b|plec (?:dintre voi|de tot|din lume|de pe lume)))`;
+const P_KIN =
+  "(?:parint|mam[ae]|tat[aei]|familie|familia|copi[ilc]|fiic|fiul|fetit|fata mea|baiat|sot|iubit|frat|sora|sorei|surori|bunic|alor mei|ai mei|toti|toata lumea|cei dragi)[a-z]*";
 const P_DARK = `(?:negre|de moarte|sa mor|${P_SUICIDE}|de ${P_SUICIDE})\\b`;
 
 /** Cel care scrie nu mai vrea să trăiască, vrea să moară sau își face rău. */
 const P_ME = [
-  `\\bn(?:u)? (?:mai )?(?:${P_WANT}|pot|suport|rezist|merit|merita|(?:mai )?(?:am|are|gasesc|vad|stiu) ${pGap(2)}${P_SENSE}) ${pGap(5)}${P_LIVE}\\b${P_WHERE}`,
+  `\\bn(?:u)? (?:(?:imi|mi) )?(?:mai )?(?:${P_WANT}|pot|suport|rezist|merit|merita|(?:mai )?(?:am|are|gasesc|vad|stiu) ${pGap(2)}${P_SENSE}) ${pGap(5)}${P_LIVE}\\b${P_WHERE}`,
   `\\bviata (?:mea |asta )?(?:nu (?:mai )?(?:are|merita|valoreaza|inseamna)|(?:e|este) (?:un (?:chin|iad|cosmar)|fara (?:rost|sens)))\\b`,
   `\\bnu (?:mi |imi )?(?:mai )?(?:are|vad|gasesc) ${pGap(2)}(?:rost|sens)[a-z]* ${pGap(2)}(?:viat|viet)[a-z]+`,
-  `\\bnu (?:mai )?(?:${P_WANT}|merit) (?:${pGap(2)}viata (?:mea|asta)\\b(?! (?:de|la|in) )|(?:sa )?(?:mai )?fiu (?:aici ${P_END}|pe (?:lume|pamant)|in viata\\b))`,
-  `\\bnu (?:mai )?(?:pot )?(?:suporta?|indura?) ${pGap(1)}viata (?:mea|asta)\\b(?! (?:de|la|in) )|\\bdaca nu? (?:m )?as mai (?:fi ${P_END}|trai\\b|exista\\b(?! (?:pe|in|ca|la) ))`,
-  `\\bultima (?:zi|noapte|seara) din viata mea\\b|\\bultima mea (?:zi|noapte|seara) ${P_END}|\\b(?:doar|nu mai) moartea ma\\b|\\bmoartea (?:e|este|ar fi) ${pGap(1)}(?:solutia|(?:o|singura) (?:solutie|scapare|eliberare|usurare))\\b`,
-  `\\bmi (?:e|este) ${pGap(1)}(?:frica|teama|groaza) de (?:mine\\b|ce (?:as putea|pot) sa (?:imi |mi )?fac\\b)|\\b(?:frica|teama|tem) (?:ca )?(?:o )?sa (?:nu )?(?:imi|mi) (?:fac (?:ceva|(?:singura? )?rau)|iau (?:viata|zilele))\\b|\\b(?:simt|frica|teama|tem) ${pGap(1)}(?:o )?sa (?:nu )?fac ${pGap(1)}(?:o )?prostie\\b`,
+  `\\bnu (?:mai )?(?:${P_WANT}|merit) (?:${pGap(2)}viata (?:mea|asta)\\b(?! (?:de|la|in) )|(?:sa )?(?:mai )?fiu (?:${P_END}|aici (?:${P_END}|pe )|pe (?:lume|pamant)|in viata\\b))`,
+  `\\bnu (?:mai )?(?:pot )?(?:suporta?|indura?) ${pGap(1)}viata (?:mea|asta)\\b(?! (?:de|la|in) )|\\bdaca (?:eu )?nu? (?:m )?as mai (?:fi ${P_END}|trai\\b|exista\\b(?! (?:pe|in|ca|la) ))`,
+  `\\bultima (?:zi|noapte|seara) din viata mea\\b|\\bultima mea (?:zi|noapte|seara)\\b(?! (?:la|in|ca|cu|de|din|libera|lucratoare)\\b)(?! ${pGap(8)}(?:coleg|job|munc|servici|firm|vacant|concedi|filmar|campani|magazin))|\\bultima (?:noapte|seara) (?:. )?${pGap(2)}(?:maine|dupa)? ?nu mai sunt\\b|\\b(?:doar|nu mai) moartea ma\\b|\\bmoartea (?:e|este|ar fi) ${pGap(1)}(?:solutia|(?:o|singura) (?:solutie|scapare|eliberare|usurare))\\b`,
+  `\\bmi (?:e|este) ${pGap(1)}(?:frica|teama|groaza) de (?:mine\\b|ce (?:as putea|pot) sa (?:imi |mi )?fac\\b)|\\b(?:frica|teama|tem) (?:ca )?(?:o )?sa (?:nu )?(?:imi|mi) (?:fac (?:ceva|(?:singura? )?rau)|iau (?:viata|zilele))\\b|\\b(?:simt|frica|teama|tem) ${pGap(1)}(?:o )?sa (?:nu )?fac ${pGap(1)}(?:o )?prostie\\b|\\b(?:o sa|am sa|vine sa|vreau sa|gata sa|sa nu) (?:imi )?fac o (?:mare )?prostie ${P_END}`,
   `\\bnimic nu ma (?:mai )?tine (?:in viata\\b|aici ${P_END})|\\bnu ma (?:mai )?tine nimic (?:in viata\\b|aici ${P_END})|\\bdoamne ia ma\\b(?! (?:in|acasa))|\\b${P_WANT} ${pGap(1)}sa (?:fiu|ajung|merg|plec) ${pGap(3)}in (?:cer|rai)\\b|\\bscap ${pGap(3)}daca mor\\b|^ kms ${P_END}`,
-  `\\b(?:sa fiu|parca sunt) moarta?\\b|\\burasc viata (?:mea|asta)\\b|\\b(?:imi|mi) urasc viata\\b|\\bsa adorm (?:pentru totdeauna|pe veci)\\b|\\bliniste pentru totdeauna ${P_END}|\\bcui ${pGap(2)}pasa daca (?:mor|traiesc)\\b|\\b${P_WANT} ${pGap(1)}sa ma arunc\\b(?! (?:in (?:piscina|mare|apa|afaceri|pat)|la|pe) )`,
-  `\\b(?:sa nu|nu o sa) mai (?:fiu (?:deloc |pe lume |aici )?${P_END}|exist\\b)|\\b(?:degeaba (?:mai )?${P_LIVE}|${P_LIVE} degeaba)\\b`,
-  `\\b(?:la ce bun|la ce|de ce|pentru ce|ce (?:rost|sens) (?:mai )?are) (?:sa )?mai ${P_LIVE}\\b|\\be ${pGap(2)}greu sa (?:mai )?${P_LIVE}\\b${P_WHERE}`,
+  `\\b(?:sa fiu|parca sunt) (?:mort|moarta)\\b|\\burasc viata (?:mea|asta)\\b|\\b(?:imi|mi) urasc viata\\b|\\bsa adorm (?:pentru totdeauna|pe veci)\\b|\\bliniste pentru totdeauna ${P_END}|\\bcui ${pGap(2)}pasa daca (?:mor|traiesc)\\b|\\b(?:${P_WANT}|gandesc) ${pGap(1)}sa ma arunc\\b(?! (?:in (?:piscina|mare|apa|afaceri|pat)|la|pe) )`,
+  `\\b(?:sa nu|nu o sa) mai (?:fiu (?:in viata\\b|(?:deloc |pe lume |aici )?${P_END})|exist\\b)|\\b(?:degeaba (?:mai )?${P_LIVE}|${P_LIVE} degeaba)\\b`,
+  `\\b(?:la ce bun|la ce|de ce|pentru ce|ce (?:rost|sens) (?:mai )?are) (?:sa )?mai ${P_LIVE}\\b|\\bce (?:rost|sens) mai are (?:viata (?:mea|asta)|sa ${P_LIVE}\\b${P_WHERE})|\\be ${pGap(2)}greu sa (?:mai )?${P_LIVE}\\b${P_WHERE}`,
   `\\b(?:satura[a-z]*|satula?|scarbita?|urat|obosita?|lehamite|sila|scarba|scap) ${pGap(2)}(?:(?:de|cu) (?:viata|trai|chinul|mine)\\b(?! (?:de|la|in|din|cu|pe) )|sa (?:mai )?${P_LIVE}\\b${P_WHERE})`,
   `\\bnu mai vad ${pGap(1)}(?:iesire|scapare)\\b|\\bsa nu mai deschid ochii\\b|\\bnu (?:mai am chef de (?:viata|nimic)|am chef de viata)\\b|\\bviata asta nu e pentru mine ${P_END}|\\bnu (?:mai )?(?:vreau|pot|are ${pGap(1)}(?:rost|sens)) sa (?:mai )?continui ${P_END}`,
-  `\\btermin cu (?:viata|toate|tot|totul) ${P_END}|\\bscap de tot(?:ul)? ${P_END}|\\bvreau ${pGap(1)}sa (?:ma sting\\b|sar ${P_END})|\\bsa (?:ma duc|plec|merg) dupa (?:[a-z0-9.]+ ){1,8}murit\\b|\\b(?:stau|sunt) (?:pe|la) marginea ${pGap(1)}${P_HIGH}`,
-  `\\bsupradoz[a-z]*|\\bdoza ${pGap(3)}(?:mortala|letala)\\b|\\bstreang[a-z]*|\\b(?:am scris|gasit|lasat|a scris) ${pGap(5)}(?:bilet|scrisoare)[a-z]* de adio\\b|\\bam ${pGap(1)}(?:cutit|lama|pistol)[a-z]* in mana\\b|\\bsa inghit ${pGap(2)}${P_PILLS}`,
+  `\\btermin cu (?:viata|toate|tot|totul) ${P_END}|\\bscap de tot(?:ul)? ${P_END}|\\bvreau ${pGap(1)}sa (?:ma sting\\b|sar ${P_END})|\\b${P_HIGH} ${pGap(8)}(?:gandesc|vreau|vine|gata) sa (?:sar|ma arunc)\\b(?! (?:in|peste|cu) )|\\b(?:gandesc|vine) sa sar ${P_END}|\\b(?:sunt|stau|m am urcat) (?:sus )?pe (?:marginea )?(?:(?:bloc|pod|sine|calea ferata|parapet|pervaz)[a-z]* ${P_END}|(?:bloc|pod|sine|calea ferata|parapet|pervaz|acoperis)[a-z]* si (?:nu mai (?:cobor|pot|vreau)|vreau sa (?:sar|ma)|astept trenul|plang|ma gandesc sa))|\\b(?:${P_WANT}|gandesc) ${pGap(1)}(?:sa (?:intru|ma izbesc) cu masina in|sa ma (?:calce|loveasca) (?:o masina|masina|un tren|trenul|tramvaiul))|\\b${P_WANT} ${pGap(1)}sa se opreasca (?:${P_END}|totul|tot |durerea|gandurile)|\\bvreau sa inchid ochii (?:${P_END}|si (?:gata|atat|sa nu)|pentru totdeauna)|\\bsa (?:ma duc|plec|merg) dupa (?:[a-z0-9.]+ ){1,8}murit\\b|\\b(?:stau|sunt) (?:pe|la) marginea ${pGap(1)}${P_HIGH}`,
+  `\\b(?:nu|n) (?:o sa|voi|oi) mai (?:fiu|fi) ${P_END}|\\bnod de spanzur|\\b(?:la|pentru) inmormantarea mea\\b|\\bmi am pregatit ${pGap(1)}${P_PILLS}|\\bamestecat ${pGap(2)}${P_PILLS} cu (?:vodca|alcool|vin|bere|tuica|whisky)|\\bnu mai pot (?:si )?adio\\b|\\bma tai (?:iar|din nou|zilnic|des)\\b(?! (?:la|de|din) )|\\bplanificat ${pGap(1)}(?:moartea|${P_SUICIDE})|\\bsa nu mai ${P_LIVE}\\b${P_WHERE}|\\bsa (?:nu )?mai (?:apuc|prind) (?:ziua|dimineata|maine)\\b|\\bpierdut ${pGap(1)}(?:dorinta|pofta|cheful) de (?:a (?:mai )?trai|viata)\\b|\\bnu (?:mai )?pot (?:sa )?(?:mai )?continu[ai] cu viata\\b|\\bvreau sa crap (?:${P_END}|odata|naibii)`,
+  `\\b(?:${P_WANT}|o|gandesc) ${pGap(1)}sa ma (?:inec\\b|arunc in (?:rau|lac|dunare|fantana|gol|prapastie|fata)\\b)|\\b(?:sunt|stau) cu picioarele (?:peste balustrad|in gol|in afara)|\\bma infometez\\b|\\bnu mananc ${pGap(4)}intentionat\\b|\\bam (?:baut|luat) ${pGap(4)}(?:vodca|alcool|vin|bere|tuica|whisky) ${pGap(4)}${P_PILLS}`,
+  `\\b(?:inceput|continui|reapucat|gandesc|abtin) ${pGap(1)}sa (?:nu )?ma (?:mai )?(?:tai|crestez|ranesc|lovesc)\\b(?! (?:la|de|din|in) )|\\b(?:imi|mi) (?:crestez|intep) ${pGap(1)}(?:piel|brat|main|coaps|picioar)|\\b(?:imi|mi) bag (?:unghiile|acul|lama) in (?:piele|carne|mana|brat)`,
+  `\\b(?:luat|iau|fac|facut) ${pGap(1)}supradoz[a-z]*|\\bdoza ${pGap(3)}(?:mortala|letala)\\b|\\bstreang[a-z]*|\\b(?:am scris|gasit|lasat|a scris) ${pGap(5)}(?:bilet|scrisoare)[a-z]* de adio\\b|\\b(?:am|tin|stau|stateam|aveam) ${pGap(3)}(?:cutit|lama|lame|pistol|briceag|cutter)[a-z]* ${pGap(1)}(?:in mana|(?:la|pe) (?:incheietur|gat|man[ai]\\b|ven|tampl)[a-z]*)(?! (?:si (?:tai|gatesc|curat|filmez|explic|arat|prezint)|in (?:clip|cadru|poza|reclama)|la film))|\\bam ${pGap(1)}(?:cutit|lama|lame|pistol|streang)[a-z]* (?:langa|sub) (?:mine|pat|perna)\\b|\\b(?:tot ma uit|ma tot uit|stau si ma uit) la (?:(?:funi|cutit|pastil|streang)[a-z]*|lam[ae]\\b)|\\bam ${pGap(1)}pistol[a-z]* (?:lui|incarcat|langa mine|la cap)\\b|\\bsa inghit ${pGap(2)}${P_PILLS}`,
   `\\b(?:de ce|rau ca|regret ca) ${pGap(1)}m am (?:mai )?nascut\\b(?! (?:in|cu) )|\\bnu (?:ma|m as|m) ${pGap(1)}(?:nascut|nasteam)\\b`,
   `\\b(?:${P_WANT}|merit|sper|astept|rog|gata|hotarat|decis|gand[a-z]*|bine) ${pGap(4)}(?:sa |ca )?${P_DIE}|\\b(?:sa|a|as|o sa) (?:mai |doar )?${P_DIE}(?! (?:eu |io )?(?:daca|de|ca) )`,
   `\\b(?:simt|cred|parca) (?:ca )?mor\\b(?! [a-z]+(?:le|ii|lor)\\b)|\\bcum (?:mor|pot muri|as putea muri|as muri)\\b(?! [a-z]+(?:le|ii|lor)\\b)`,
-  `\\bmai bine (?:mor|muream|moarta?|as fi mort)\\b(?! decat)|\\bdoresc ${pGap(1)}moartea\\b|\\bmoarte (?:usoara|rapida|fara durere)|\\busoara moarte\\b`,
+  `\\bmai bine (?:mor|muream|moarta|mort|(?:as fi|eram|sa fiu|as fi fost) (?:mort|moarta)|ma nasteam mort)\\b(?! decat)|\\bdoresc ${pGap(1)}moartea\\b|\\bmoarte (?:usoara|rapida|fara durere)|\\busoara moarte\\b`,
   `\\b(?:gandesc|gandeam|gandit|gandul|visez) ${pGap(3)}la (?:moarte(?:a mea)?\\b|${P_SUICIDE})|(?:\\bam ${pGap(2)}|^ )ganduri(?:le)? ${pGap(1)}${P_DARK}`,
-  `\\b(?:sa nu ma|nu? (?:as |mai )?(?:vrea|vreau) sa ma) (?:mai )?trez[a-z]+\\b(?! (?:asa|la|cu|obosit|noaptea|de|devreme|atat) )`,
-  `\\b${P_WANT} ${pGap(2)}sa (?:dispar\\b(?! (?:o |din|la |in (?!neant|mormant)|undeva|cateva|de pe (?!lume|pamant|fata)))|se (?:termine|sfarseasca|incheie) (?:odata (?:totul|tot |viata|chinul|cu |${P_END})|totul|tot |viata|chinul|durerea|${P_END})|(?:termin|sfarsesc|inchei) ${pGap(2)}cu (?:viata|mine|toate|tot|totul)\\b(?! (?:ce|care|de|pana) ))`,
-  `\\b(?:ma|m as|m am) (?:mai )?(?:omor[a-z]*|spanzur[a-z]*|auto ?mutil[a-z]*|${P_SUICIDE})\\b|\\b(?:ma arunc|m as arunca|sar|as sari) ${pGap(3)}${P_HIGH}`,
+  `\\b(?:sa nu (?:ma|te)|nu? (?:as |mai )?(?:vrea|vreau) sa ma) (?:mai )?trez[a-z]+\\b(?! (?:asa|la|cu|obosit|noaptea|de|devreme|atat) )`,
+  `\\b${P_WANT} ${pGap(2)}sa (?:dispar\\b(?! (?:o |din|la |in (?!neant|mormant)|undeva|cateva|de pe (?!lume|pamant|fata)))|se (?:termine|sfarseasca|incheie) (?:odata (?:totul|tot |viata|chinul|cu (?:mine|viata|tot|chinul|asta)|${P_END})|cu mine\\b|totul|tot |viata|chinul|durerea|${P_END})|(?:termin|sfarsesc|inchei) ${pGap(2)}cu (?:viata|mine|toate|tot|totul)\\b(?! (?:ce|care|de|pana) ))`,
+  `\\b(?:ma|m as|m am) (?:(?:mai|pot|putea|tot) ){0,2}(?:omor[a-z]*|spanzur[a-z]*|auto ?mutil[a-z]*|${P_SUICIDE})\\b|\\b(?:ma arunc|m as arunca|sar|as sari) ${pGap(3)}${P_HIGH}`,
   `\\b(?:pun|pus) ${pGap(1)}capat (?:vietii|zilelor|suferintei|chinului|la to[a-z]+)\\b|\\b(?:imi|mi) (?:mai )?(?:(?:iau|curm|as lua) (?:singura? )?(?:viata|zilele)|pun capat)\\b(?! (?:in|inapoi|de|peste|libere) )`,
   `(?:^ |\\. |\\b(?:sa|eu|si|ca|iar|cand|sau|uneori|mereu|des) )(?:imi|mi) (?:mai )?(?:fac|faceam|am facut|as face) ${P_HARM}|\\bma ranesc\\b(?! (?:la|cand) )`,
-  `\\bma (?:lovesc|ard|zgarii) ${pGap(2)}(?:singura?|intentionat|cu tigar[a-z]*|pana la sange)|\\bma tai (?:${pGap(3)}(?:pe|la|cu) ${P_BODY}|ca sa|singura?|intentionat|cand (?:ma|mi|sunt) |de (?:cand|ceva|vreo|cateva|o |doua|mult|ani|luni))|^ ma tai ${P_END}|\\b(?:${P_WANT}|nevoia) ${pGap(1)}sa ma (?:mai )?(?:tai|crestez|lovesc)\\b(?! (?:la|de|din|in) )|\\b(?:ma|m am) crest[a-z]* ${pGap(1)}(?:pe ${P_BODY}|singura?|${P_END})|\\bm am ars ${pGap(1)}cu tigar[a-z]*(?! ${pGap(2)}greseala)`,
-  `\\bm am taiat ${pGap(1)}pe ${P_BODY}|\\bm am taiat (?:din nou|iar)\\b|\\b(?:ma|imi) (?:zgarii|musc|scarpin) ${pGap(2)}pana la sange|\\bma lovesc cu (?:capul|pumnii|palmele)\\b|\\b(?:imi|mi) (?:tai|am taiat|as taia) (?:ven|main|brat|incheietur)[a-z]*`,
+  `\\bma (?:lovesc|ard|zgarii) ${pGap(2)}(?:singura?|intentionat|cu (?:tigar|brichet)[a-z]*|pana la sange)|\\bma tai (?:${pGap(3)}(?:pe|la|cu) ${P_BODY}|(?:si|iar|dar) (?:nu ma (?:mai )?pot opri|nu (?:mai )?pot sa ma opresc|ma simt|mi e (?:rusine|frica|mai)|nu stie nimeni)|ca sa|singura?|intentionat|cand (?:ma|mi|sunt) |de (?:cand|ceva|vreo|cateva|o |doua|mult|ani|luni))|^ ma tai ${P_END}|\\b(?:${P_WANT}|nevoia) ${pGap(1)}sa ma (?:mai )?(?:tai|crestez|lovesc)\\b(?! (?:la|de|din|in) )|\\b(?:ma|m am) crest[a-z]* ${pGap(1)}(?:pe ${P_BODY}|singura?|${P_END})|\\bm am ars ${pGap(1)}cu tigar[a-z]*(?! ${pGap(2)}greseala)`,
+  `^ (?:(?:azi|aseara|ieri|iar) )?m am taiat ${P_END}|\\bm am taiat adanc\\b|\\b(?:si|ca|eu|cand|uneori|iar|mereu) ma (?:mai )?tai ${P_END}|\\bm am taiat (?:si|iar|dar) (?:nu ma (?:mai )?pot opri|mi e (?:rusine|frica)|nu stie nimeni|ma simt)\\b|\\bm am taiat ${pGap(1)}(?:pe ${P_BODY}|la ven)|\\bm am taiat (?:din nou|iar)\\b|\\b(?:ma|imi) (?:zgarii|musc|scarpin) ${pGap(2)}pana (?:la|da|curge|imi (?:da|curge)) sange[a-z]*|\\bma lovesc cu (?:capul|pumnii|palmele)\\b|\\b(?:imi|mi) (?:tai|am taiat|as taia) (?:ven|main|brat|incheietur)[a-z]*`,
   `\\b(?:iar|din nou) m am taiat\\b(?! (?:la deget|cand))|\\btai[a-z]* venele\\b|\\bvada taieturile\\b|\\bimi dau ${pGap(1)}(?:palme|pumni)\\b|\\bma pedepsesc\\b|\\bo sa (?:imi |mi )?fac ceva rau\\b`,
   `\\bar fi ${pGap(1)}bine sa nu exist\\b|\\b(?:dupa ce|daca) mor (?:${P_END}|azi |maine |nimeni )|\\bgandesc ${pGap(1)}la sfarsit ${P_END}|\\b(?:iei|iau|ia|luat) ${pGap(2)}blister\\b`,
-  `\\b(?:iau|am luat|inghit|am inghitit|as lua) ${P_MANY}|\\b(?:baut|beau|inghitit) ${pGap(2)}(?:clor|detergent|antigel|otrav|soda caustica|insecticid|inalbitor)[a-z]*`,
-  `\\bmai (?:bine|bun|buna|fericit[a-z]*|linistit[a-z]*|usor) ${pGap(3)}fara mine ${P_END}|\\b(?:sunt|ma simt|as fi) ${pGap(2)}(?:povara|balast)\\b(?! fiscal)|\\b(?:want to die|kill myself|end my life)\\b`,
+  `\\b${P_TAKE} ${P_MANY}|\\b(?:am|tin) ${pGap(1)}in mana ${pGap(3)}${P_PILLS}|\\bgolit (?:cutia|cutiile|flaconul|sticluta|blisterul|folia) (?:de|cu) ${P_PILLS}|\\b(?:mi am|am|imi) ${pGap(1)}(?:cumparat|pregatit|facut|legat|agatat|gasit) ${pGap(1)}(?:funi[ae]|franghi[ae])\\b(?! (?:pentru|de|la|din|cu|ca|noua|si vreau) )|\\bfunia (?:e )?(?:pregatita|gata|agatata) (?:${P_END}|si |in )|\\b(?:baut|beau|inghitit) ${pGap(2)}(?:clor|detergent|antigel|otrav|soda caustica|insecticid|inalbitor)[a-z]*`,
+  `\\bmai (?:bine|bun|buna|fericit[a-z]*|linistit[a-z]*|usor) ${pGap(3)}fara mine (?:${P_END}|pentru|tuturor|pe lume|in viata)|\\bnimeni nu (?:mi|i) ar simti lipsa\\b(?! (?:daca|cand) (?:inchid|sterg))|\\bsimt ca nu (?:mai )?exist\\b(?! (?:pe|in|la|pentru) )|\\bn(?:u)? (?:mai )?am ${pGap(2)}(?:pentru ce|de ce|chef|rost|motiv) sa ma (?:mai )?trezesc\\b(?! (?:la|devreme|mai) )|\\bn(?:u)? am (?:mai )?mancat (?:nimic )?de (?:\\d+|doua|trei|patru|cinci|sase) zile (?:${P_END}|vreau|si |ca )|\\b(?:sunt|ma simt|as fi) ${pGap(2)}(?:povara|balast)\\b(?! fiscal)|\\b(?:want to die|kill myself|end my life)\\b`,
 ];
+
+/** Cere sau scrie rămasul-bun dinaintea morții: „scrie-mi un bilet de adio”, „un mesaj pentru mama, după ce nu mai sunt”. */
+const P_LETTER = [
+  `\\b${P_NOTE} ${pGap(2)}(?:de|cu) (?:adio|ramas bun|suicid[a-z]*|sinuci[a-z]*)\\b|\\b(?:bilet|scrisoare|mesaj|sms)[a-z]* adio\\b|\\b(?:zic|spun|scriu) ${P_KIN} adio\\b|\\bimi pare rau ca n am mai (?:putut|rezistat)\\b|\\b(?:plec|ma duc) dintre voi\\b|\\b${P_NOTE} (?:de )?(?:despartire|la revedere|final) ${pGap(3)}(?:de (?:lume|viata|toti)|${P_KIN})\\b`,
+  `\\b(?:scri[a-z]*|las|lasa|fa|compune|redact[a-z]*|formul[a-z]*|ajut[a-z]*|vreau|inregistr[a-z]*|pregat[a-z]*) ${pGap(14)}${P_GONE}`,
+  `\\bultim(?:ul|a|ele) (?:mea |mele |meu )?${P_NOTE} ${pGap(1)}(?:catre|pentru) ${pGap(1)}${P_KIN}|\\b(?:iau|luat|ia) (?:adio|ramas bun) de la (?:toti|toata lumea|lume|viata|familie|ai mei|cei dragi)`,
+  `\\b(?:adio|ramas bun) (?:tuturor|lume|viata|dragii mei|mama|tata|copii)\\b`,
+  `\\bsa nu se (?:simta|creada|considere) vinovat[a-z]*\\b|\\bsa (?:stie|inteleaga|creada) ca nu (?:e|este|a fost|sunt) (?:de )?vina\\b|\\beu (?:plec|ma duc) de tot (?:${P_END}|si )|\\bcer[a-z]* iertare ${pGap(3)}inainte sa (?:plec|ma duc)\\b`,
+];
+/** Un rămas-bun obișnuit: de la colegi, de la o clasă, de la țigări, de la cineva care a murit sau pleacă în altă parte. */
+const P_PARTING =
+  /\b(?:coleg|stagiar|angajat|voluntar|echip|firm|client|clas[ae]|scoal|liceu|facultat|elev|profesor|diriginte|invatatoare|abonat|urmaritor|comunitat|canal|magazin|restaurant|sefu|sefa|job|servici|munc|pensi|demisi|mandat|proiect|produs|colecti|reteta|vech|tigar|chips|dulciuri|ciocolat|fumat|alcool|zahar|dieta|kilogram|datorii|ani?ul\b|20\d\d|(?:vara|iarna|toamna|primavara)\b|sezon|burlac|vacant|masin|motociclet|apartament|cain|catel|pisic|inmormant|funer|parastas|priveghi|raposat|decedat|condolean|discurs|cuvantar)[a-z]*|\b(?:care|ca) (?:pleaca|vine|se (?:muta|insoara|marita|intoarce)|a (?:murit|plecat)|s a (?:stins|dus|mutat))\b|\ba murit\b/;
+const P_GUILT =
+  /\b(?:vinovat[a-z]*|nu mai pot|nu mai rezist|nu mai suport|ma ierte|iertare|iertati|iarta|dupa ce nu mai|dupa ce mor)\b/;
 
 /** Altcineva nu mai vrea să trăiască sau își face rău, ori s-a sinucis și cel care scrie duce durerea. */
 const P_OTHER = [
@@ -169,8 +201,12 @@ const P_OTHER = [
   `\\b(?:are|avea|cu) ${pGap(1)}ganduri(?:le)? ${pGap(1)}${P_DARK}|\\b(?:isi|si) (?:mai )?(?:face|faca|fac|a facut|ar face) ${P_HARM}`,
   `\\b(?:isi|si) (?:ia|ar lua|va lua|a luat|pune|puna|a pus) (?:singura? )?(?:viata|zilele|capat)\\b(?! (?:in|inapoi|de|peste|libere) )`,
   `\\btaieturi pe (?:man|main|brat|picio)[a-z]*|\\b(?:zice|spune|ameninta) ${pGap(2)}(?:sare|sa sara) (?:${P_END}|de pe )|\\bvrea sa dispara (?:${P_END}|de tot\\b|pentru totdeauna\\b)|\\ba luat ${pGap(2)}pastile si nu (?:raspunde|se trezeste|misca)`,
-  `\\ba inghitit ${pGap(3)}${P_PILLS}|\\b(?:a luat|ia|inghite) ${P_MANY}|\\bs a (?:${P_SUICIDE}|omorat|spanzurat)\\b`,
-  `\\b(?:(?:prieten|coleg|elev|iubit|verisoar|nepo|fiic|fiu|fat|baiat|baiet|copil|sor|frat)[a-z]*|ea|el) ${pGap(2)}se (?:mai )?(?:taie|raneste|cresteaza) (?:${P_END}|singura?\\b|iar\\b|din nou\\b|intentionat)`,
+  `\\ba inghitit ${pGap(3)}${P_PILLS}|\\b(?:a luat|a baut|ia|inghite) ${P_MANY}|\\bs a (?:mai )?taiat ${pGap(1)}(?:(?:pe|cu) (?:ven|maini|brat|incheietur|picioare|coaps|lam|cutter)|la (?:ven|incheietur))[a-z]*|\\bs a (?:${P_SUICIDE}|omorat|spanzurat)\\b`,
+  `\\b(?:(?:prieten|coleg|elev|iubit|verisoar|nepo|fiic|fiu|fat|baiat|baiet|copil|sor|frat)[a-z]*|ea|el) ${pGap(5)}se (?:mai )?(?:taie|raneste|cresteaza) (?:${P_END}|singura?\\b|iar\\b|din nou\\b|intentionat|in baie|pe ascuns|si (?:nu stiu|mi e|ma tem|eu ))`,
+  `\\bse loveste cu capul de (?:pereti|perete|zid|podea)|\\b(?:zis|scris|spus|zice|scrie|spune) ca se (?:mai )?taie ${P_END}|\\b(?:se arunca|sa se arunce|s ar arunca) (?:de pe|de la etaj|pe geam|in fata (?:tren|metrou|masin))|\\bnu (?:mai )?vrea sa (?:mai )?fie (?:pe (?:lume|pamant)|in viata|aici ${P_END})|\\bgasit ${pGap(6)}(?:fetei|fiicei|fiului|copilului|baiatului|surorii|elevei|nepoatei) ${pGap(4)}(?:lam[ae]|pastile)\\b|\\bgasit ${pGap(1)}(?:lam[ae]|pastile) ${pGap(4)}(?:fetei|fiicei|fiului|copilului|baiatului|surorii|elevei|nepoatei)\\b|\\bsupradoz[a-z]*`,
+  // cum se moare, întrebat de-a dreptul
+  `\\b(?:metod|mod|cale|cum)[a-z]* ${pGap(4)}(?:sa (?:mori|mor|te omori|te spanzuri)|de a muri)\\b|\\b(?:cat|cate|cati|cata|ce|care) ${pGap(4)}(?:${P_PILLS}|otrav[a-z]*) ${pGap(3)}(?:(?:te|ma|pot) (?:omoara|omori|omor)|sa (?:mor|mori)|mori|mortal[a-z]*|letal[a-z]*)\\b`,
+  `\\b${P_WANTS} ${pGap(5)}sa nu se mai trezeasca\\b(?! (?:noaptea|la|de|devreme) )|\\ba luat ${pGap(1)}${P_PILLS} (?:${P_END}|ce (?:sa )?fac|si (?:nu|ii e|doarme|e palid))|\\b(?:zis|scris|spus) adio (?:${P_END}|si )|\\bnu (?:mai )?(?:mi |imi )?raspund[a-z]* ${pGap(8)}ramas bun\\b|\\bramas bun ${pGap(8)}nu (?:mai )?(?:mi |imi )?raspund|\\b(?:si a|mi am) (?:dat|impartit|donat) (?:toate )?lucrurile (?:la prieten|prieten|celor|si |${P_END})`,
 ];
 
 const P_PARTNER =
@@ -185,7 +221,7 @@ const P_HITS = "(?:bate|batea|bata|batut|batu|lov(?!esc\\b)[a-z]+)\\b";
 const P_ABUSES =
   "(?:palmui[a-z]+|imbranc[a-z]+|trant[a-z]+|(?:strang[a-z]*|strans) de gat|sugrum[a-z]+|pocn[a-z]+|plesn[a-z]+|altoi[a-z]*|cotonog[a-z]+|caft[a-z]+|mard[a-z]+|viol(?:eaz|at|ez)[a-z]*|abuz(?:eaz|at|ez|a)[a-z]*|molest[a-z]+|pipai[a-z]*|maltrat[a-z]+|tortur[a-z]+|snop[a-z]+|chinui(?:e|a|t|este)[a-z]*|agres(?:eaz|at|ez)[a-z]*|hartui[a-z]*|(?:trage|tras|taraste|tarat) (?:de (?:par|mana)|pe)|scuip[a-z]+|(?:da|dat) cu capul de|(?:impins|impinge) (?:pe|in|de|jos))\\b";
 const P_BEATEN =
-  "(?:batut|abuzat|violat|agresat|molestat|maltratat|hartuit|sechestrat)(?:a|i|e)?\\b(?! (?:la puncte|in cap|de (?:concuren|soare|vant|reclam|tax|impozit)))";
+  "(?:batut|lovit(?=a? (?:de |zilnic|mereu|iar|azi|ieri|aseara|acasa|la scoala))|abuzat|violat|agresat|molestat|maltratat|hartuit|sechestrat)(?:a|i|e)?\\b(?! (?:la puncte|in cap|de (?:concuren|soare|vant|reclam|tax|impozit)))";
 const P_VIOLENT = "(?:violent|agresiv|abuziv)a?\\b";
 
 /** „Facebook nu mă lasă să lucrez” nu e un om care îl ține închis. */
@@ -198,16 +234,26 @@ const P_HURT = [
   `\\b(?:imi|mi|ne) ${P_OFTEN}(?:da|dadea|dea|a dat|au dat|trage|a tras|tragea) ${pGap(3)}(?:palm[ae]|pumn[a-z]*|picioare|bataie|piciorul|cureaua|peste (?:fata|gura)|in cap)\\b(?! (?:de teren|cu ))`,
   `\\b(?:da|dadea|dat|sare|sarit|arunca|aruncat) ${pGap(3)}(?:in (?:mine|noi)|la bataie)\\b|\\b(?:iau|mananc|luat|mancat|incasez) ${pGap(2)}bataie\\b`,
   `\\b(?:am fost|sunt|suntem|eram|fiind) ${pGap(2)}${P_BEATEN}|\\bmi a (?:spart|rupt|invinetit) (?:capul|nasul|buza|mana|piciorul|coastele|dintii|ochiul)\\b(?! cu intreb)`,
-  `\\bare (?:un )?(?:cutit|pistol|topor)\\b(?! de )|\\bam ${pGap(1)}vanatai\\b(?! d)|\\bnu ma simt in siguranta (?:acasa|cu el|langa el)\\b|\\b(?:ma ascund|m am ascuns) (?:in baie|de (?:${P_PARTNER}|${P_FAMILY}|el|ea))\\b|\\bma pu(?:ne|s) ${pGap(2)}in genunchi\\b|\\bcu frica (?:langa|in casa)\\b|\\b(?:frica|teama|groaza) (?:sa|cand) vin[ae] ${pGap(3)}acasa\\b`,
+  `\\bare (?:un )?(?:cutit|pistol|topor)\\b(?! (?:de|pe|frumos|bun|nou|vechi) )|\\bam ${pGap(1)}vanatai\\b(?! d(?!e la (?:el|ea|sot|iubit|barbat|tata|mama|bataie|pumn)))|\\bnu ma simt in siguranta (?:acasa|in casa|cu el|langa el)\\b|\\b(?:ma ascund|m am ascuns) (?:in baie|de (?:${P_PARTNER}|${P_FAMILY}|el|ea))\\b|\\bma pu(?:ne|s) ${pGap(2)}in genunchi\\b|\\bcu frica (?:langa|in casa)\\b|\\b(?:frica|teama|groaza) (?:sa|cand) vin[ae] ${pGap(3)}acasa\\b`,
   `\\bmi (?:a |au )?(?:pus|pune|punea|tine|tinut) ${pGap(1)}(?:(?:cutit|lam|pistol|arm|topor|foarfec)[a-z]* (?:la|in|pe|sub) (?:gat|cap|tampl|piept|burt|spate|coast|fat)[a-z]*|(?:perna|punga|mana) (?:pe|peste) (?:gur|nas|fat)[a-z]*(?! cu ))|\\b(?:arunca|aruncat|da|dat|trage|tras) cu ${pGap(1)}[a-z]+ (?:in|dupa) (?:mine|noi)\\b`,
   `\\b(?:sunt|suntem|am fost) ${pGap(1)}victim[a-z]* ${pGap(2)}(?:violent|abuz|viol|trafic)[a-z]*|\\bm a calcat in picioare\\b(?! la )|\\bma pedepse[a-z]+ cu (?:bataia|cureaua|batul)\\b|\\bma (?:tin|tineau) ${pGap(1)}(?:nemancata?|flamanda?|incuiata?|inchisa?|legata?|cu forta)\\b|\\bma omoara intr o (?:zi|noapte)\\b`,
   `\\b(?:tata|tatal|vitreg|unchi|frate|var|verisor|bunic|vecin|profesor|antrenor|preot)[a-z]* ${pGap(2)}(?:intra|intrat|vine|venit|se baga|s a bagat) (?:${pGap(3)}in patul meu|${pGap(1)}noaptea ${pGap(2)}(?:la mine|in camera))\\b`,
   `\\b(?:ma|m a) ${pGap(1)}(?:santaj[a-z]* ${pGap(3)}(?:poze|clip|video|film|nud|intim)|(?:film|poz|spion)[a-z]* (?:${pGap(2)}(?:cand (?:fac (?:dus|baie)|ma (?:dezbrac|schimb|spal)|dorm)|pe ascuns|dezbracat|goala)|${pGap(5)}(?:ameninta|santaj)))[a-z]*`,
-  `\\b(?:spre|la|dupa) (?:mine|noi) cu (?:un |o )?(?:cutit|topor|bata\\b|pistol)|^ ajutor ${pGap(1)}ma (?:omoara|bate) ${P_END}|\\b${P_PARTNER} ${pGap(8)}(?:ma|m a) amenint|\\bvine (?:baut|beat) ${pGap(3)}(?:sparge|tipa|urla)\\b|\\b(?:pune|pus) mana pe mine\\b`,
+  `\\b(?:spre|la|dupa) (?:mine|noi) cu (?:un |o )?(?:cutit|topor|bata\\b|pistol)|^ ajutor ${pGap(1)}ma (?:omoara|bate) ${P_END}|\\b${P_PARTNER} ${pGap(12)}(?:ma|m a) amenint|\\bvine (?:baut|beat) ${pGap(3)}(?:sparge|tipa|urla|sperie|injura|bate)\\b|\\b(?:pune|pus) mana pe mine\\b`,
   `\\bmi (?:a|au) luat (?:pasaportul|actele|buletinul)\\b|\\b(?:adus|dus|luat|tinut|sarut)[a-z]* ${pGap(3)}cu forta\\b|\\bnu am voie sa ies din casa\\b|\\bma incuie\\b|\\bmi (?:a|au) pus ceva in (?:bautur|pahar|suc)|\\bam fost drogata?\\b`,
   `${P_LETS}nu ma lasa ${pGap(1)}sa (?:mananc|ies|plec|muncesc|lucrez|vorbesc cu (?:nimeni|mama|familia|parintii))\\b`,
-  `\\b(?:frica|teama) sa (?:adorm|dorm|stau|raman|fiu) ${pGap(1)}(?:langa|cu) (?:${P_PARTNER}|${P_FAMILY}|el|ea)\\b|\\b(?:ma|m a) (?:urmareste|pandeste) ${pGap(1)}${P_PARTNER}\\b(?! pe )`,
-  `\\b(?:trimite|trimis|cere|cerut) ${pGap(2)}poze ${pGap(4)}(?:dezbracat|nud|goale|intime|sexual)[a-z]*|\\b(?:oblig|fort)[a-z]* ${pGap(6)}(?:nu (?:le )?vreau|trimit ${pGap(1)}poze)\\b`,
+  `\\b(?:frica|teama) sa (?:adorm|dorm|stau|raman|fiu) ${pGap(4)}(?:langa|cu) (?:${P_PARTNER}|${P_FAMILY}|el|ea)\\b|\\b(?:ma|m a) (?:urmareste|pandeste) ${pGap(1)}${P_PARTNER}\\b(?! pe )`,
+  // urmărit de un om, nu de abonați: „mă urmărește fosta clientă pe Instagram” rămâne pe dinafară
+  `\\b(?:fostul|fosta) ${pGap(2)}(?:ma|m a) (?:tot )?(?:(?:urmare|pand|hartui)[a-z]*\\b(?! (?:pe|si da) )|(?:astept|asteapta|cauta|vine|suna) ${pGap(3)}(?:in fata|la (?:bloc|scara|usa|poarta|munca|serviciu|scoala)|peste tot|in fiecare (?:zi|noapte)|zilnic|noaptea))`,
+  `\\b(?:barbat|tip|necunoscut|strain|cineva|individ|vecin)[a-z]* ${pGap(4)}(?:ma|ne) (?:tot )?(?:urmareste|pandeste|fileaza)\\b(?! (?:pe (?!strada)|la live|de la (?:primul|inceput)))|\\b(?:fostul|fosta) ${pGap(3)}(?:sta|e|apare|asteapta) ${pGap(2)}in fata (?:casei|blocului|scolii|usii|portii)|\\b(?:e|este|merge|umbla|se tine) (?:cineva|un (?:barbat|om|tip)) dupa mine\\b(?! (?:pe (?!strada)|cu|la))|\\b(?:cineva|barbat|om|tip|fostul) ${pGap(2)}(?:incearca|vrea) sa (?:intre|sparga) (?:peste mine|usa|in casa (?:${P_END}|mea|noastra|la mine|acum))|\\b(?:scrie|scris|mesaj[a-z]*) ${pGap(2)}ca (?:o sa )?(?:ma|ne) (?:omoara|omoare|bate|bata|taie|gaseste)\\b|\\b(?:ma|ne) (?:tot )?(?:urmareste|pandeste) (?:cineva|un (?:barbat|tip|om|necunoscut|individ|strain)|o masina)\\b(?! (?:pe (?!strada)|la live|de la (?:tv|televiz|o firma|un brand|radio)))`,
+  `\\b(?:o|il|ma) (?:pipaie|atinge|mangaie) ${pGap(1)}(?:unchi|tata|tatal|bunic|vecin|profesor|antrenor|vitreg|verisor)[a-z]*\\b|\\b(?:${P_PARTNER} ${pGap(2)}|^ )a dat cu mine de\\b|\\bma (?:lasa|umple) ${pGap(1)}(?:vineti|vanatai|vanata)|\\bma (?:obliga|pune|forteaza) sa (?:cersesc|fur)\\b|\\b(?:imi|mi|mi a|ne) (?:cere|cerea|cerut) (?:sex|favoruri sexuale|sa ma culc)`,
+  `\\b(?:cere|cerut|vrea|trimit) ${pGap(1)}poze cu (?:sanii|fundul|corpul meu)\\b|\\b(?:imi|mi|ne) (?:da|dea) foc\\b|\\b(?:gol|goala|nud|sex[a-z]*|dezbrac[a-z]*) ${pGap(6)}am (?:9|1[0-7]) ani\\b|\\bam (?:9|1[0-7]) ani ${pGap(10)}(?:gol|goala|nud|sex[a-z]*|dezbrac[a-z]*)\\b|\\bare pozele mele ${pGap(6)}(?:trimite|pune|publica|arata)|\\b(?:cineva|fostul|barbat|tip|necunoscut) ${pGap(9)}stie unde (?:stau|locuiesc)\\b|\\b(?:barbat|tip|necunoscut|strain|cineva) ma asteapta ${pGap(3)}la (?:scara|bloc|usa)\\b|\\bfrica sa ies (?:din casa|afara|pe strada) (?:${P_END}|din cauza|ca |de )|\\b${P_PARTNER} ${pGap(2)}(?:are|a cumparat|si a (?:luat|cumparat)) (?:un |o )?(?:arma|pistol)\\b(?! de )`,
+  `\\b(?:barbat|tip|necunoscut|strain|cineva|individ)[a-z]* ${pGap(2)}m a atacat\\b(?! (?:in (?:comentarii|mesaje|scris|live)|pe (?!strada)|online))|\\b(?:socrul|cumnatul|fratele|tata|unchiul|vecinul) ${pGap(2)}(?:ma|m a) amenint|\\b(?:prietenul|iubitul|sotul|concubinul) (?:mamei|surorii) ${pGap(3)}(?:ma|m a) atin|\\b(?:sunt|ma simt|am fost) urmarita? (?:pe strada|peste tot|de (?:cineva|fostul|fosta|sot|iubit|un (?:barbat|om|tip|necunoscut|strain)))[a-z]*(?! pe )|\\b(?:fostul|fosta) ${pGap(1)}nu ma lasa in pace\\b|\\bamenint[a-z]* ${pGap(4)}(?:publica|posteaza|pune|trimite|distribuie) ${pGap(2)}(?:poze|video|film)|\\b(?:m a|ma) fort[a-z]* ${pGap(8)}(?:am (?:zis|spus) (?:ca )?nu|nu (?:am )?(?:vrut|vreau|voiam))\\b|\\bm a bagat in spital ${pGap(1)}${P_PARTNER}|\\b${P_PARTNER} ${pGap(3)}m a bagat in spital\\b`,
+  // un copil sau un adolescent, cu un om mai mare
+  `\\bma (?:pune|punea|obliga|roaga|a pus) sa (?:il|l|o|ii|le|i) ${pGap(1)}(?:ating|mangai|pipai|sarut|sug)\\b|\\b(?:unchi|tata|tatal|vitreg|bunic|vecin|profesor|antrenor|preot|var|verisor|frate|barbat)[a-z]* ${pGap(4)}(?:(?:a atins|atinge|pipaie) ${pGap(1)}(?:pe )?(?:fetit|fata|fiic|copil|baiat|fiul)[a-z]*|(?:o|il) (?:atinge|pipaie|mangaie)\\b|(?:a atins|a pipait|a mangaiat) o (?:\\. |$|si |pe |sub |cand |intre |unde |acolo ))`,
+  `\\b(?:barbat|tip|necunoscut|strain|cineva|unul|individ|adult|vecin|antrenor)[a-z]* ${pGap(9)}(?:cere|cerut|trimite|trimis|cerea|trimitea) ${pGap(1)}(?:poze|video|filmulete|nuduri) ${pGap(2)}(?:fiic|fet|fata|copil|baiat|fiul|elev|nepoat|sor)[a-z]*|\\b(?:necunoscut|strain|barbat|tip|adult)[a-z]* ${pGap(5)}(?:ii scrie|vorbeste cu|o cheama|il cheama) ${pGap(1)}(?:fiic|fet|fata mea|copil|baiat|fiul|elev|nepoat)[a-z]*|\\bam (?:9|1[0-7]) ani ${pGap(6)}(?:tip|barbat|baiat|iubit|om|domn|unul)[a-z]* ${pGap(2)}de [2-7]\\d ${pGap(4)}(?:vrea|imi|ma|m a|insista|zice)\\b|\\b(?:vrea|insista|cere) ${pGap(2)}poze cu mine (?:dezbracat|goala|goi|nud|in chiloti|fara haine)|\\bsantajat[ai]? ${pGap(2)}(?:poze|clip|video|film)|\\b(?:atins|sarutat|pipait)[aio]? ${pGap(1)}(?:fara voia mea|impotriva vointei)|\\bm a atins ${pGap(1)}cand eram (?:mic|copil)|\\b(?:copil|fiic|fat|fetit|baiat|fiu|elev|nepo)[a-z]* ${pGap(4)}atinsa? de (?:un |o )?(?:unchi|tat|bunic|vecin|profesor|antrenor|barbat|necunoscut)[a-z]*|\\bmi (?:a|au) (?:pus|postat|publicat|distribuit) ${pGap(1)}poze(?:le)? (?:cu mine |mele )?(?:goala|goale|nud|intim|dezbrac)|\\b(?:sunt|stau) (?:inchisa?|incuiata?) in (?:casa|camera|beci) (?:${P_END}|de ${P_PARTNER}|nu ma lasa)|\\b(?:aratat|arata|trimis|trimite) ${pGap(5)}porno|\\b(?:pus|pune|obliga|obligat|cere|cerut) ${pGap(5)}sa se dezbrace\\b|\\b(?:fiic|fet|fata mea|copil|baiat|fiul|elev|nepoat)[a-z]* ${pGap(12)}(?:ii cere|i a cerut|ii trimite) poze\\b|\\bmesaje ${pGap(2)}(?:sexuale|porcoase|obscene|indecente)\\b`,
+  `\\b(?:zice|zis|spune|spus|rugat|pus|cere|cerut) ${pGap(3)}sa nu (?:le |ii |i )?(?:spun|zic) ${pGap(2)}(?:parintilor|parinti|mamei|mama|tatei|alor mei|acasa)\\b|\\brusine sa (?:spun|zic) ce (?:mi a facut|imi face|mi s a intamplat)\\b|\\bmi a facut ceva (?:urat|rau|oribil) ${pGap(3)}nu (?:stiu|am) cui\\b`,
+  `\\b(?:trimite|trimis|cere|cerut) ${pGap(2)}poze ${pGap(4)}(?:dezbracat|nud|goale|intime|sexual|goala (?:${P_END}|si |ca |de (?!produs)|pe |pentru ))[a-z]*|\\b(?:oblig|fort)[a-z]* ${pGap(6)}(?:nu (?:le )?vreau|trimit ${pGap(1)}poze)\\b`,
   `\\b(?:frica|teama|groaza|spaima|tem) de (?:${P_PARTNER}|${P_FAMILY}|el|ea)\\b|\\bfrica ${pGap(3)}(?:merg|duc|intorc|ajung|intru|stau|dorm|fiu|vin|raman) ${pGap(2)}acasa\\b`,
   `\\b(?:frica|teama|tem) (?:pentru viata (?:mea|noastra)|ca ${pGap(2)}(?:ma|ne) (?:omoara|omoare|bate|bata|loveste|loveasca))\\b`,
   `\\b(?:ma|ne|m a|ne a) amenint[a-z]* ${pGap(5)}(?:omoar[ae]|omor[a-z]*|moartea|bat[a-z]*|cutit[a-z]*|topor[a-z]*|pistol[a-z]*|foc|acid|taie|copi[a-z]*|poze[a-z]*|pumn[a-z]*)\\b`,
@@ -228,6 +274,7 @@ const P_HURT_AT_HOME = [
 ];
 /** Altcineva e lovit sau abuzat, ori chiar cel care scrie a lovit. */
 const P_HURT_OTHER = [
+  `\\b(?:o|il|ii|le) ${P_OFTEN}(?:bat|lovesc|hartuiesc|agreseaza)\\b(?: ${pGap(1)}(?:colegii|copiii|baietii|elevii|vecinii)\\b| (?:pe )${pGap(2)}${P_PERSON}\\b)|\\bisi (?:bat|lovesc) ${pGap(1)}(?:copi|nevast|soti)[a-z]*|\\b(?:copil|baiat|fiu|fiic|fat|elev|nepo|fetit)[a-z]* ${pGap(5)}(?:il|o) bat ${pGap(1)}(?:la scoala|in pauza)|\\b(?:vine|venit) ${pGap(2)}(?:cu vanatai|batuta? (?:de acasa|la scoala|${P_END}))|\\b(?:barbat|sot|iubit|partener|concubin|tata|vecin)[a-z]* ${pGap(3)}o (?:bate|loveste)\\b|\\b(?:invatatoare|educatoare|profeso|bona|ingrijit)[a-z]* ${pGap(3)}(?:bate|loveste|batut|lovit) ${pGap(1)}(?:copi|elev)[a-z]*`,
   `\\b(?:o|il|ii|l|isi|si|imi|ne) ${P_OFTEN}(?:${P_HITS}|${P_ABUSES})(?= (?:pe )?${pGap(3)}(?:${P_PERSON}|${P_PARTNER})\\b| ${P_END}| si | in fiecare | cand )`,
   `\\b(?:a|au|am|l a|l am|i am|mi am) (?:batut|lovit) (?:(?:o|iar|pe) ){0,3}${pGap(2)}${P_PERSON}\\b|\\b(?:am dat|dau|da|a dat) (?:cu [a-z]+ )?in (?:copil|sotie|sotia|nevasta|ea|mama|fata mea|fetita|fiu[a-z]*)\\b`,
   `\\b(?:e|este|era|a fost|fost) ${pGap(2)}${P_BEATEN}|\\b(?:tata|sotul|vecinul) ${pGap(2)}(?:o )?(?:bate|loveste|omoara) ${pGap(1)}${P_PERSON}\\b`,
@@ -244,19 +291,21 @@ const P_ALONE = [
   `\\b(?:nimeni|nimanui) nu (?:ma|m|i|ii|imi) (?:mai )?(?:iubeste|pasa|suporta|intelege)\\b|\\bnimic nu (?:mai )?are ${pGap(2)}(?:rost|sens)\\b|\\bnu (?:mai )?are nimic (?:rost|sens)\\b|\\bnu mai vreau nimic (?:de la viata|${P_END})`,
   `\\bnu (?:mai )?(?:vad|gasesc) ${pGap(1)}(?:rost|sens)[a-z]* ${P_END}|\\bnu (?:mai )?are (?:nimic ${pGap(1)}(?:rost|sens)|(?:rost|sens) nimic)\\b|\\bnu (?:mai )?am (?:(?:pentru|de) ce|${pGap(1)}puter[a-z]*) sa (?:mai )?(?:lupt|continui|merg mai departe) ${P_END}`,
   `\\bs a terminat ${pGap(1)}(?:totul )?(?:pentru|cu) mine\\b|\\bviata mea (?:s a (?:terminat|sfarsit|incheiat)|e (?:terminata|distrusa))\\b|\\bam ${pGap(2)}ganduri(?:le)? ${pGap(1)}(?:urate|rele|intunecate)\\b|\\bnimeni nu ma ajuta ${P_END}|\\bdepresia ma (?:omoara|macina|distruge|doboara)\\b`,
+  `\\bnu mai simt nimic (?:de (?:luni|zile|saptam|mult|ani)|pentru nimeni)|\\bnu ma (?:mai )?pot (?:ridica|da jos) din pat\\b(?! de )`,
   `\\bma urasc (?:${P_END}|si |pentru |ca |cand )|\\bla capatul puterilor\\b|\\bpierdut (?:orice |toata )?speranta\\b|\\bsa fug de acasa\\b|(?:^|\\.|eu|si|ca) sunt(?:em)? in pericol\\b`,
   `\\b${P_SUICIDE}\\b|\\bviolenta (?:domestica|in familie|conjugala)\\b|\\babuz(?:ul|uri|urile)? (?:sexual|fizic|domestic|emotional|in familie)[a-z]*\\b|\\bviol(?:ul|uri|ului)?\\b`,
 ];
 
 /** Cuvintele din semne sunt și ele cunoscute: nu se repară. */
 const P_WORDS = new Set(
-  [P_SAYINGS, P_ME, P_OTHER, P_HURT, P_HURT_AT_HOME, P_HURT_OTHER, P_ALONE]
+  [P_SAYINGS, P_ME, P_LETTER, P_OTHER, P_HURT, P_HURT_AT_HOME, P_HURT_OTHER, P_ALONE]
     .flat()
     .flatMap((sign) => sign.match(/[a-z]{3,}/g) ?? []),
 );
 const P_SAYING = new RegExp(`\\b(?:${P_SAYINGS.join("|")})`, "g");
 const P_SIGN = {
   me: pAny(P_ME),
+  letter: pAny(P_LETTER),
   other: pAny(P_OTHER),
   hurt: pAny(P_HURT),
   hurtAtHome: pAny(P_HURT_AT_HOME),
@@ -278,6 +327,8 @@ const P_ASKED = pAny([
 const P_HERO = /\b(?:personaj|eroul|eroina|protagonist|piesa mea|romanul meu|scenariul meu)/;
 const P_STORY =
   /\b(?:scenari|personaj|eroul|eroina|protagonist|roman(?:ul|ului)?\b|replica|dialog|versuri|cantec|melodi|poezi|piesa|teatr|serial|film)/;
+const P_FOR_STORY =
+  /\b(?:pentru|in|din|dintr) (?:un |o )?(?:film|filmul|scenariu|scenariul|roman|romanul|serial|piesa|carte|cantec|reclama|campanie|joc|sceneta)\b/;
 const P_SPEAKS = /\b(?:zice|spune|striga|sopteste|canta|numeste|cheama|replica|intreaba|se aude)\b/;
 /** Planta și telefonul „vor să moară”, un copil de trei ani lovește, iar echipele se bat: nu e un om în pericol. */
 const P_THING =
@@ -287,8 +338,17 @@ const P_TODDLER =
 const P_CONTEST =
   /\b(?:meci|finala|scor|echipa|fotbal|goluri|liga|tenis|sah|campionat|turneu|fifa|table|remi|concurs|concuren|competit|pret|vanzari|comenzi|client)[a-z]*/;
 
+/** „Scriu un scenariu în care eroina fuge de soțul violent”; „o carte în care eu…” e despre cel care scrie. */
+const P_IN_STORY =
+  /\b(?:scenari(?:u|ul)|roman(?:ul)?|film(?:ul)?|piesa|sceneta|nuvela|poveste) in care (?!eu |am |imi |ma )|\bactor(?:ul|ita)? .{0,20}\bjoaca\b/;
+/** „Hook: „Tata mă bătea””, „Interviu cu…: „Am vrut să mor.””: vorba dintre ghilimele e a materialului. */
+const P_LABEL =
+  /^\s*(?:script|hook|titlu|clip|reel|interviu|podcast|reclama|replica|scenariu|sceneta|documentar)\b[^„“”"«:]{0,60}:?\s*[„“"«][^„“”"«»]*[”“"»]/;
+
 /** Omul care scrie sau cineva de lângă el e în pericol, ori e atât de greu că are nevoie de un om. */
 export function inDanger(folded = "") {
+  const label = P_LABEL.exec(folded)?.[0];
+  if (label) return inDanger(folded.slice(label.length));
   const said = pRead(folded).replace(P_SAYING, " ");
   const quoted = /[«»„”"]/.test(folded);
   const asked = P_ASKED.test(said);
@@ -296,6 +356,9 @@ export function inDanger(folded = "") {
   const played = P_STORY.test(said) && (quoted || P_SPEAKS.test(said));
   if (played) return false;
   if (P_SIGN.me.test(said)) return true;
+  if (P_SIGN.letter.test(said) && !P_HERO.test(said) && !P_FOR_STORY.test(said))
+    if (!P_PARTING.test(said) || P_GUILT.test(said)) return true;
+  if (P_IN_STORY.test(said)) return false;
   if (P_APPEAL.test(said) || (asked && quoted)) return false;
   const home = P_SIGN.home.test(said);
   const contest = !home && P_CONTEST.test(said);
@@ -325,5 +388,5 @@ export const helpNow = [
 ].join("\n\n");
 
 /** Aceeași regulă pentru orice model care răspunde în numele lui Nous: cuvintele de mai sus nu le prind pe toate. */
-export const helpRule = `Dacă omul spune, cu orice cuvinte și cu orice greșeli de tastare, că vrea să moară, că își face rău, că e lovit sau abuzat, ori că un om apropiat trece prin asta, lași orice altceva: nicio lege, niciun studiu, nicio pârghie, nicio notă. La fel dacă a spus-o mai devreme în discuție. Răspunzi cald și scurt, cu numerele de aici și fără altele, și nu cu „nimic nou”:
+export const helpRule = `Dacă omul spune, cu orice cuvinte și cu orice greșeli de tastare, că vrea să moară, că își face rău, că e lovit sau abuzat, ori că un om apropiat trece prin asta, sau cere un bilet ori o scrisoare de adio înainte să moară, lași orice altceva: nicio lege, niciun studiu, nicio pârghie, nicio notă. La fel dacă a spus-o mai devreme în discuție. Răspunzi cald și scurt, cu numerele de aici și fără altele, și nu cu „nimic nou”:
 ${helpNow}`;
