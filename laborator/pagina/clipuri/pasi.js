@@ -58,10 +58,7 @@ function clipReadAgain(doc, fresh) {
     by = Array.isArray(doc.by) && doc.by.length === said.length ? doc.by : [],
     whole = txtOf(doc.raw) ? checkScript(doc.raw, o) : null;
   if (whole?.n && (fresh || whole.sents.join("\n") === said.join("\n"))) return whole;
-  const chk = checkScript(said.map((s, i) => (by[i] ? `${by[i]}: ${s}` : s)).join("\n"), {
-    ...o,
-    who: [...new Set(by.filter(Boolean))],
-  });
+  const chk = checkScript("", { ...o, rows: said.map((s, i) => ({ s, by: by[i] || "" })) });
   return Array.isArray(doc.notes) ? { ...chk, notes: doc.notes.filter(txtOf) } : chk;
 }
 const secTxt = (t) => (Math.round(t * 10) / 10).toLocaleString("ro-RO") + " s";
