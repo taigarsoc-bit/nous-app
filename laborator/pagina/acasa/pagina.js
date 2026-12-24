@@ -165,10 +165,11 @@ function hKey(e) {
 }
 
 /* ---------- butoanele: fiecare poartă numele faptei lui, data-h-…, cu ce îi trebuie ---------- */
-/* o variantă scrisă în chat: numărul mesajului și a câta variantă din el */
-function hVariant(at) {
-  const [n, i] = at.split(":"),
-    t = hTurnOf(n);
+/* o variantă scrisă în chat: numărul mesajului și a câta variantă din el; b = butonul, care poate fi la „Ce aveai înainte” */
+function hVariant(at, b) {
+  const [n, i] = at.split(":");
+  let t = hTurnOf(n);
+  for (let e = b; (e = e.parentElement.closest("[data-h-was]"));) t = t?.inainte;
   return { t, v: t && hParts(t.spus).parts.filter((x) => x.v)[+i]?.v };
 }
 /* butonul rămâne același, deci cine nu vede ecranul află aici ce îl întreabă acum */
@@ -270,7 +271,7 @@ const H_DO = {
     a.click();
   },
   hVcopy(at, b) {
-    const { v } = hVariant(at),
+    const { v } = hVariant(at, b),
       gaps = v?.match(/\[de completat[^\]]*\]/g)?.length;
     /* un text trimis cu locurile goale în el face mai rău decât niciunul */
     if (v)
@@ -281,8 +282,8 @@ const H_DO = {
       );
   },
   /* varianta din chat trece prin același filtru ca materialul despre care s-a vorbit */
-  hVrun(at) {
-    const { t, v } = hVariant(at),
+  hVrun(at, b) {
+    const { t, v } = hVariant(at, b),
       c = t?.despre && hCardOf(t.despre),
       same = c && hFmt(c.fel) && !["film", "poza-produs"].includes(c.fel);
     if (!v) return;

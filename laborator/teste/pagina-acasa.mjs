@@ -1948,6 +1948,41 @@ export function homeCases({ check, open, done, film, laws }) {
     assert.equal(Object.keys((await base(again)).ads).length, 2);
     await done(again);
   });
+  check("acasă: textul cerut rămâne de copiat sub analiza care i-a luat locul", async () => {
+    const tab = await open("?ms=5#");
+    await say(tab, "Scrie-mi o postare pentru rucsacul meu de 119 lei, livrarea 19 lei");
+    const copies = () => last(tab).locator("[data-h-was] [data-h-vcopy]"),
+      had = await last(tab).locator("[data-h-vcopy]").count(),
+      text = await last(tab).locator(".newtext").first().textContent();
+    assert.ok(had > 1);
+    await rekind(tab, "postare");
+    await quiet(tab);
+    assert.equal(await copies().count(), had);
+    assert.match(
+      await last(tab).textContent(),
+      /Ce aveai înainte[^]*Ce se întâmplă în capul lui[^]*Cealaltă idee/,
+    );
+    await tab.evaluate(() => {
+      window.__COPIED = [];
+      Object.defineProperty(navigator, "clipboard", {
+        value: { writeText: async (t) => window.__COPIED.push(t) },
+      });
+    });
+    const was = last(tab).locator("[data-h-was]");
+    if ((await was.getAttribute("open")) === null) await was.locator("summary").first().click();
+    await copies().first().click();
+    const [copied] = await tab.evaluate(() => window.__COPIED);
+    assert.equal(copied.replace(/\s/g, ""), text.replace(/\s/g, ""));
+    assert.equal(await last(tab).locator("[data-h-was] [data-h-again]").count(), 0);
+    // Cerut încă o dată și lăsat iar: se văd amândouă.
+    await rekind(tab, "intrebare");
+    await quiet(tab);
+    assert.equal(await copies().count(), had);
+    await rekind(tab, "postare");
+    await quiet(tab);
+    assert.equal(await copies().count(), 2 * had);
+    await done(tab);
+  });
   check("acasă: „Încearcă din nou” nu șterge răspunsul început", async () => {
     const tab = await open("?ms=5#");
     await tab.evaluate(() => {
