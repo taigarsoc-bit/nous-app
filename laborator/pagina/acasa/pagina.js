@@ -172,8 +172,18 @@ function hVariant(at, b) {
   for (let e = b; (e = e.parentElement.closest("[data-h-was]"));) t = t?.inainte;
   return { t, v: t && hParts(t.spus).parts.filter((x) => x.v)[+i]?.v };
 }
-/* butonul rămâne același, deci cine nu vede ecranul află aici ce îl întreabă acum */
-const hNextAsk = (ref) => hSay(hCardOf(ref)?.intreb?.q || "Gata, nu mai am nimic de întrebat.");
+/* Butonul rămâne același, deci cine nu vede ecranul află aici ce s-a ales de răspunsul lui (poate n-a fost primit sau salvat),
+   apoi ce îl întreabă acum. */
+const hNextAsk = (ref) =>
+  hSay(
+    [
+      fSpus.get(ref),
+      fNesalvat.get(ref) && hUp(hDot(fNesalvat.get(ref))),
+      hCardOf(ref)?.intreb?.q || "Gata, nu mai am nimic de întrebat.",
+    ]
+      .filter(Boolean)
+      .join(" "),
+  );
 const H_DO = {
   hTry(i) {
     const box = $("#hText"),
@@ -398,7 +408,7 @@ document.addEventListener("submit", (e) => {
   if (!f) return;
   e.preventDefault();
   const ref = f.dataset.fPune;
-  fSend(ref, f.dataset.k, f.elements.v.value).then(() => hSay(fSpus.get(ref) || ""));
+  fSend(ref, f.dataset.k, f.elements.v.value).then(() => hNextAsk(ref));
 });
 document.addEventListener("click", (e) => {
   const b = e.target.closest(H_SEL),

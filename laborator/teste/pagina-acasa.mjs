@@ -2119,6 +2119,15 @@ export function homeCases({ check, open, done, film, laws }) {
     await tab.fill(field, "149");
     await tab.press(field, "Enter");
     await shown(tab, "După ce termin ce e în lucru");
+    // Cine nu vede ecranul află că n-a fost luat, la orice buton de pe fișă.
+    const heard = () => tab.innerText("#hSay");
+    assert.match(await heard(), /^După ce termin ce e în lucru/);
+    await tab.evaluate(() => (document.querySelector("#hSay").textContent = ""));
+    await tab.focus("#hTalk [data-f-nustiu]");
+    await tab.keyboard.press("Enter");
+    await tab.waitForTimeout(100);
+    assert.match(await heard(), /^După ce termin ce e în lucru\. .*\?/);
+    await tab.focus(field);
     assert.equal(await tab.inputValue(field), "149");
     assert.equal(await tab.evaluate(() => document.activeElement.name), "v");
     await release(tab);
