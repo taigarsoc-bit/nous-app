@@ -165,14 +165,25 @@ function hKey(e) {
 }
 
 /* ---------- butoanele: fiecare poartă numele faptei lui, data-h-…, cu ce îi trebuie ---------- */
-/* o variantă scrisă în chat: numărul mesajului și a câta variantă din el */
-function hVariant(at) {
-  const [n, i] = at.split(":"),
-    t = hTurnOf(n);
+/* o variantă scrisă în chat: numărul mesajului și a câta variantă din el; b = butonul, care poate fi la „Ce aveai înainte” */
+function hVariant(at, b) {
+  const [n, i] = at.split(":");
+  let t = hTurnOf(n);
+  for (let e = b; (e = e.parentElement.closest("[data-h-was]"));) t = t?.inainte;
   return { t, v: t && hParts(t.spus).parts.filter((x) => x.v)[+i]?.v };
 }
-/* butonul rămâne același, deci cine nu vede ecranul află aici ce îl întreabă acum */
-const hNextAsk = (ref) => hSay(hCardOf(ref)?.intreb?.q || "Gata, nu mai am nimic de întrebat.");
+/* Butonul rămâne același, deci cine nu vede ecranul află aici ce s-a ales de răspunsul lui (poate n-a fost primit sau salvat),
+   apoi ce îl întreabă acum. */
+const hNextAsk = (ref) =>
+  hSay(
+    [
+      fSpus.get(ref),
+      fNesalvat.get(ref) && hUp(hDot(fNesalvat.get(ref))),
+      hCardOf(ref)?.intreb?.q || "Gata, nu mai am nimic de întrebat.",
+    ]
+      .filter(Boolean)
+      .join(" "),
+  );
 const H_DO = {
   hTry(i) {
     const box = $("#hText"),
@@ -270,7 +281,7 @@ const H_DO = {
     a.click();
   },
   hVcopy(at, b) {
-    const { v } = hVariant(at),
+    const { v } = hVariant(at, b),
       gaps = v?.match(/\[de completat[^\]]*\]/g)?.length;
     /* un text trimis cu locurile goale în el face mai rău decât niciunul */
     if (v)
@@ -281,8 +292,8 @@ const H_DO = {
       );
   },
   /* varianta din chat trece prin același filtru ca materialul despre care s-a vorbit */
-  hVrun(at) {
-    const { t, v } = hVariant(at),
+  hVrun(at, b) {
+    const { t, v } = hVariant(at, b),
       c = t?.despre && hCardOf(t.despre),
       same = c && hFmt(c.fel) && !["film", "poza-produs"].includes(c.fel);
     if (!v) return;
@@ -397,7 +408,7 @@ document.addEventListener("submit", (e) => {
   if (!f) return;
   e.preventDefault();
   const ref = f.dataset.fPune;
-  fSend(ref, f.dataset.k, f.elements.v.value).then(() => hSay(fSpus.get(ref) || ""));
+  fSend(ref, f.dataset.k, f.elements.v.value).then(() => hNextAsk(ref));
 });
 document.addEventListener("click", (e) => {
   const b = e.target.closest(H_SEL),
@@ -411,8 +422,8 @@ document.addEventListener(
     /* „Vezi tot” la un rezultat care n-a ajuns în bază îl aduce înapoi, cu tot cu „încearcă să salvezi din nou” */
     const tick = e.target.closest?.("#v-acasa [data-ad-tick], #histPassed [data-ad-tick]"),
       slug = tick?.dataset.slug || e.target.closest?.("[data-open]")?.dataset.open,
-      kept = slug && !S.running && [...H.docs.values()].find((d) => d.slug === slug);
-    if (kept && !hListIn(kept)) S.unsaved = kept;
+      kept = slug && !S.running && hLoose().find((d) => d.slug === slug);
+    if (kept) S.unsaved = kept;
     /* o bifă pusă cât lucrează un filtru s-ar pierde */
     if (tick && S.running) {
       e.preventDefault();

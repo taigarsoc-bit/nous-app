@@ -24,21 +24,26 @@ const hHow = (id) => {
 };
 /* Cât de sigură e legea se scrie lângă număr o singură dată: nu și când propoziția tocmai a spus-o cu aceleași vorbe, nici
    după fiecare număr dintr-un șir la fel de sigur. */
-function hSureAt(L, i, before) {
-  const how = hHow(L[i]),
-    said = simplu(before.replace(H_CODE, "").replace(/<[^>]*>/g, " ")).trim();
-  return how === (L[i + 1] && hHow(L[i + 1])) || ` ${said}`.endsWith(` ${simplu(how).trim()}`)
+function hSureAt(id, next, before) {
+  const how = hHow(id),
+    said = simplu(before.replace(/\uE000\d+\uE001/g, "").replace(/<[^>]*>/g, " ")).trim();
+  return (next && how === hHow(next)) || ` ${said}`.endsWith(` ${simplu(how).trim()}`)
     ? ""
     : ` <span class="small">${esc(how)}</span>`;
 }
 /* ce scrie Claude: întâi esc(), apoi doar semnele știute; sure = lângă număr scrie și cât de sigură e legea */
+/* Codurile devin întâi semne de un singur fel, ca două vecine să se vadă ca vecine oricum le-ar fi scris: în aceeași paranteză,
+   în două paranteze lipite sau cu „,” ori „și” între ele. */
 const hInline = (text, t, ids, live, sure = false) =>
-  hCodes(hGaps(text), ids, (L, before) =>
-    L.map(
-      (id, i) =>
-        `\u00a0${hRefHtml(t, id, ids.indexOf(id) + 1, live)}${sure ? hSureAt(L, i, before) : ""}`,
-    ).join(""),
-  ).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+  hCodes(hGaps(text).replace(/[\uE000\uE001]/g, ""), ids, (L) =>
+    L.map((id) => `\uE000${ids.indexOf(id)}\uE001`).join(""),
+  )
+    .replace(/\uE000(\d+)\uE001(?=(?:(?:[\s,;]|și)*\uE000(\d+)\uE001)?)/g, (_, k, next, at, all) =>
+      k === next
+        ? ""
+        : `\u00a0${hRefHtml(t, ids[k], +k + 1, live)}${sure ? hSureAt(ids[k], ids[next], all.slice(0, at)) : ""}`,
+    )
+    .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
 /* Numerele la care răspunde un om, scrise de pagină sau de Claude: pe telefon se apasă pe ele. */
 const H_TEL = helpNow.match(/\b(?:112|0\d{3} \d{3} \d{3})\b/g);
 /* și scrise de Claude cu puncte, cu liniuțe sau lipite */
@@ -151,7 +156,8 @@ function hChoiceHtml(W) {
 }
 /* „vorba care l-a oprit” vine uneori deja între ghilimele */
 const hQuoted = (t) => (/[„"«]/.test(t) ? t : `„${t}”`);
-function hWroteHtml(t) {
+/* go = se mai poate continua de aici */
+function hWroteHtml(t, go = true) {
   const W = t.scris,
     many = W.cate > 1,
     run = W.fel !== "poza" && !many,
@@ -161,7 +167,7 @@ function hWroteHtml(t) {
       body
         ? `<details class="card more1"${open ? " open" : ""}><summary>${title}</summary>${body}</details>`
         : "";
-  return `${W.omul?.win === "autor" ? `<p><b>${many ? "Al tău a ieșit primul. Astea vin după el." : "A câștigat textul tău. L-am păstrat și am reparat doar ce trebuia."}</b></p>` : ""}${many ? `<ol class="wrote">${boxes.map((b) => `<li>${b}</li>`).join("")}</ol>` : boxes[0]}${W.rest ? `<div class="halt"><span>${esc(t.nota || "Pagina s-a închis înainte să termin. Textul de sus e bun de folosit.")}</span>${S.sample ? hBtn(`data-h-again="${t.n}"`, "Continuă", "acc") : ""}</div>` : t.nota ? `<p class="warn">${esc(t.nota)}</p>` : ""}${W.does ? `<p><b>Ce face cu omul:</b> ${esc(hDot(W.does))}</p>` : ""}${W.gone ? `<p>${esc(hDot(W.gone))}</p>` : ""}${W.extra?.length ? `<p><b>E adevărat?</b> N-ai scris asta: ${esc(hDot(W.extra.map((x) => `„${x.replace(/[.\s]+$/, "")}”`).join("; ")))}</p>` : ""}${W.part ? '<p class="small">Textul e lung, așa că am rescris doar începutul: de el depinde dacă e citit restul.</p>' : ""}${
+  return `${W.omul?.win === "autor" ? `<p><b>${many ? "Al tău a ieșit primul. Astea vin după el." : "A câștigat textul tău. L-am păstrat și am reparat doar ce trebuia."}</b></p>` : ""}${many ? `<ol class="wrote">${boxes.map((b) => `<li>${b}</li>`).join("")}</ol>` : boxes[0]}${W.rest ? `<div class="halt"><span>${esc(t.nota || "Pagina s-a închis înainte să termin. Textul de sus e bun de folosit.")}</span>${go && S.sample ? hBtn(`data-h-again="${t.n}"`, "Continuă", "acc") : ""}</div>` : t.nota ? `<p class="warn">${esc(t.nota)}</p>` : ""}${W.does ? `<p><b>Ce face cu omul:</b> ${esc(hDot(W.does))}</p>` : ""}${W.gone ? `<p>${esc(hDot(W.gone))}</p>` : ""}${W.extra?.length ? `<p><b>E adevărat?</b> N-ai scris asta: ${esc(hDot(W.extra.map((x) => `„${x.replace(/[.\s]+$/, "")}”`).join("; ")))}</p>` : ""}${W.part ? '<p class="small">Textul e lung, așa că am rescris doar începutul: de el depinde dacă e citit restul.</p>' : ""}${
     W.miss?.length
       ? `<p class="small"><b>Și mai tare, dacă e adevărat:</b> ${esc(
           hDot(
@@ -300,10 +306,13 @@ function hHelpHtml(t) {
     .join("");
   return `<div class="help">${lines}</div>${t.fel ? "" : `<p class="small">Era un text de verificat? ${hBtn(`data-h-not="${t.n}" aria-expanded="${H.asks.has(t.n)}"`, "Alege ce e", "lnk")}</p>${H.asks.has(t.n) ? hKindChips(t) : ""}`}`;
 }
-/* cât merge o încercare nouă, ce era rămâne la vedere, fără butoanele care ar porni altceva */
-function hWasHtml(t) {
+/* Ce era înainte rămâne la vedere. Cât merge o încercare nouă, fără butoanele care ar porni altceva; după aceea, un text sau un
+   răspuns care nu mai e nicăieri altundeva se vede întreg și se poate copia. */
+function hWasHtml(t, live = true) {
   const w = t.inainte,
     c = w?.doc && hCardOf(w.doc);
+  if (!live && w?.scris) return `<div class="ans">${hWroteHtml(w, false)}</div>`;
+  if (!live && w?.spus && !w.motor) return hSpusHtml(w);
   return c
     ? hCardHtml({ ...c, intreb: null }, { chips: false, poze: hPicsOf(t) })
     : w?.scris
@@ -320,12 +329,17 @@ const hNowHtml = (t, L) =>
     ? hAnswerHtml(t, L.text, L.ids || [], true)
     : (H.run === t && (!t.inainte || fEarly()) && fWait(t)) ||
       hWasHtml(t).replace(/^(?=.)/s, '<p class="small">Până termin, ai aici ce era.</p>');
+/* un text cerut de două ori și lăsat de două ori: cel mai vechi stă în cutia celui de după el */
+const hWasBox = (t) =>
+  t?.inainte
+    ? `<details class="card more1" data-h-was${t.doc && hCardOf(t.doc)?.noua ? "" : " open"}><summary>Ce aveai înainte</summary>${hWasHtml(t, false)}${hWasBox(t.inainte)}</details>`
+    : "";
 const hBody2 = (t) =>
-  (t.ramas && !H.live.has(t.n) ? `<p>${esc(t.ramas)}</p>` : "") +
+  (t.ramas && !H.live.has(t.n)
+    ? `<p${t.ramas === H_LEFT ? ' class="small"' : ""}>${esc(t.ramas)}</p>`
+    : "") +
   hBodyIn(t) +
-  (t.inainte && !H.live.has(t.n)
-    ? `<details class="card more1" open><summary>Ce aveai înainte</summary>${hWasHtml(t)}</details>`
-    : "");
+  (H.live.has(t.n) ? "" : hWasBox(t));
 const hBodyIn = (t) =>
   t.ajutor ? `${hHelpHtml(t)}${t.fel || H.live.has(t.n) ? hBody3(t) : ""}` : hBody3(t);
 function hBody3(t) {
@@ -345,15 +359,24 @@ function hBody3(t) {
   if (t.doc) return hMaterial(t);
   if (t.scris) return `<div class="ans">${hWroteHtml(t)}</div>`;
   if (t.local) return hLocal(t, false);
-  const legi = Array.isArray(t.legi) ? t.legi : [];
   if (t.motor)
-    return `<p class="warn">${esc(t.nota)}</p>${S.sample ? `<div class="row">${hBtn(`data-h-again="${t.n}"`, "Încearcă din nou", "ghost")}</div>` : ""}<div class="ans">${hEngineHtml(t.spus)}</div>${hLawList(legi, "Legile din răspuns; apasă ca să vezi dovada:", false)}`;
-  const ids = hUsed(t.spus, legi),
+    return `<p class="warn">${esc(t.nota)}</p>${S.sample ? `<div class="row">${hBtn(`data-h-again="${t.n}"`, "Încearcă din nou", "ghost")}</div>` : ""}<div class="ans">${hEngineHtml(t.spus)}</div>${hLawList(Array.isArray(t.legi) ? t.legi : [], "Legile din răspuns; apasă ca să vezi dovada:", false)}`;
+  return hSpusHtml(
+    t,
+    t.rupt
+      ? `<div class="row">${hBtn(`data-h-again="${t.n}"`, "Încearcă din nou", "ghost")}</div>`
+      : "",
+  );
+}
+/* răspunsul din chat, cu legile pe care se sprijină; more = ce mai stă sub el */
+function hSpusHtml(t, more = "") {
+  const legi = Array.isArray(t.legi) ? t.legi : [],
+    ids = hUsed(t.spus, legi),
     /* un răspuns oprit la jumătate, un text cerut de om sau un ajutor dat cuiva la greu nu sunt păreri de crezut sau nu */
     bare =
       !ids.length &&
       !(t.rupt || t.nescris || t.despre || /\[\[\[/.test(t.spus) || hHelps(t.spus) || hHurt(t));
-  return `<div class="ans">${hAnswerHtml(t, t.spus, ids, false)}</div>${t.nota ? `<p class="warn">${esc(t.nota)}</p>` : ""}${t.rupt ? `<div class="row">${hBtn(`data-h-again="${t.n}"`, "Încearcă din nou", "ghost")}</div>` : ""}${ids.length ? hLawList(ids, "Pe ce se sprijină; apasă ca să vezi dovada:") : bare ? '<p class="small">Nicio lege din Nous nu stă în spatele răspunsului ăsta. Ia-l ca pe o părere.</p>' : ""}`;
+  return `<div class="ans">${hAnswerHtml(t, t.spus, ids, false)}</div>${t.nota ? `<p class="warn">${esc(t.nota)}</p>` : ""}${more}${ids.length ? hLawList(ids, "Pe ce se sprijină; apasă ca să vezi dovada:") : bare ? '<p class="small">Nicio lege din Nous nu stă în spatele răspunsului ăsta. Ia-l ca pe o părere.</p>' : ""}`;
 }
 /* un mesaj vechi, pe un singur rând, cu ce a ieșit din el */
 function hShort(t) {
@@ -496,6 +519,7 @@ function hWork(t, body) {
   }
 }
 function hDraw() {
+  hShown().forEach(hWakeOne);
   const box = $("#hTalk"),
     L = hShown().reverse(),
     ids = new Set(L.map((t) => "hT" + t.n));
