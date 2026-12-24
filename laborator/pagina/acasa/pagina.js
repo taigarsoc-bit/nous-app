@@ -357,6 +357,15 @@ const H_DO = {
     if (x) hSwitch(hWake(x));
     else hNote("Discuția aceea nu se poate deschide acum. Mai încearcă o dată.");
   },
+  /* de la „Ce a trecut” la discuții, cu lista celor vechi deschisă */
+  hTalks() {
+    location.hash = "#acasa";
+    route();
+    const old = $("#hBar .talks");
+    if (old) old.open = true;
+    (old || $("#hTalk")).scrollIntoView({ block: "center" });
+    (old?.querySelector("summary") || $("#hText")).focus({ preventScroll: true });
+  },
   hOlder() {
     if (H.wait) return;
     H.wait = true;

@@ -252,6 +252,7 @@ function hTalksIn(list) {
     }
   hFirstTalk();
   hDraw();
+  hPassed();
   hFromKin();
 }
 /* o discuție care continuă alta își verifică textele și după ce s-a spus acolo */
@@ -290,6 +291,7 @@ function hSwitch(talk) {
   H.talk = talk;
   for (const k of ["open", "asks", "vq", "files", "kept"]) H[k].clear();
   hDraw();
+  hPassed();
   hToTop();
   hFromKin();
 }

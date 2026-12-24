@@ -1615,6 +1615,24 @@ export function homeCases({ check, open, done, film, laws }) {
     assert.equal((await talk(tab))[0].inainte, undefined);
     await done(tab);
   });
+  check("acasă: pagina spune unde rămân întrebările și textele cerute", async () => {
+    const tab = await open("?ms=5#", true, {
+      db: { discutii: { d1: many(1, Date.now() - 86400000), d2: many(2, Date.now() - 3600000) } },
+    });
+    const text = await tab.innerText("#hPassed");
+    assert.match(text, /textele cerute rămân în discuție[^]*„Discuții mai vechi”/);
+    assert.doesNotMatch(text, /Tot ce treci/);
+    await tab.click("#tabs a[href='#istoric']");
+    await tab.waitForTimeout(80);
+    assert.equal(await tab.isVisible("#hist .empty"), false);
+    assert.match(await tab.innerText("#histPassed"), /Încă nimic[^]*textele cerute/);
+    await tab.click("#histPassed [data-h-talks]");
+    await tab.waitForTimeout(80);
+    assert.deepEqual(await views(tab), ["v-acasa"]);
+    await tab.click("#hBar .talks[open] [data-h-talk=d1]");
+    assert.match(await last(tab).innerText(), /stupina 1, 35 de lei/);
+    await done(tab);
+  });
   for (const dark of [false, true])
     check(
       `acasă: se citește și se apasă ușor pe temă ${dark ? "închisă" : "deschisă"}`,

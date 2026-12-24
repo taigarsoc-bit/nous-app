@@ -40,6 +40,11 @@ function hPassIn(ref) {
   const c = hCardOf(ref);
   return `<div class="in2">${c ? hCardHtml(c, { chips: !!S.sample }) : "<p>Fișa nu se poate citi.</p>"}</div>`;
 }
+/* Întrebările și textele cerute nu trec prin filtre, deci nu sunt în lista asta: pagina spune unde sunt. */
+function hWhereTalks() {
+  const old = H.talks.some((x) => x.id !== H.talk?.id);
+  return `Răspunsurile și textele cerute rămân în discuție, acasă${old ? "; cele de dinainte sunt acolo, la „Discuții mai vechi”" : ""}.`;
+}
 H.openPass = new Set();
 H.more = 20;
 function hPassed() {
@@ -48,7 +53,7 @@ function hPassed() {
   const L = hRows(),
     html = L.length
       ? L.slice(0, 6).map(hRowHtml).join("")
-      : `<p class="small">Încă nimic. Tot ce treci prin Nous apare aici, cu un cuvânt în față:</p><p class="words">${["bine", "repara", "confirma", "stop"].map((k) => `<span class="w ${k}">${H_WORD[k]}</span>`).join(" ")}</p>`;
+      : `<p class="small">Încă nimic. Aici apar clipurile, filmele, reclamele și pozele trecute prin filtre, cu un cuvânt în față:</p><p class="words">${["bine", "repara", "confirma", "stop"].map((k) => `<span class="w ${k}">${H_WORD[k]}</span>`).join(" ")}</p><p class="small">${hWhereTalks()}</p>`;
   hPut(box, html);
   $("#hPassedAll").hidden = L.length <= 6;
   if (!$("#v-istoric").hidden) hHistory();
@@ -63,11 +68,16 @@ function hHistory() {
     show = L.slice(0, H.more);
   hPut(
     box,
-    show.length
+    (show.length
       ? `<div class="card passlist">${show.map(hRowHtml).join("")}</div>${L.length > show.length ? hBtn("data-h-more", `Arată încă ${Math.min(20, L.length - show.length)}`, "ghost") : ""}`
       : f === "treceri"
         ? '<div class="empty">Nimic din alte sesiuni încă.</div>'
-        : "",
+        : f === "all"
+          ? '<div class="empty">Încă nimic trecut prin filtre.</div>'
+          : "") +
+      (f === "all" && S.db
+        ? `<p class="small">${hWhereTalks()}</p>${hBtn("data-h-talks", "Mergi la discuții", "lnk")}`
+        : ""),
   );
   /* mai jos stau aceleași materiale, cu analiza întreagă; fără titlul ăsta par puse de două ori */
   const own = { all: ["clips", "films", "ads"], film: ["films"], ad: ["ads"], treceri: [] };
