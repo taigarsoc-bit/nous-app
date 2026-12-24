@@ -113,7 +113,8 @@ function renderLearned() {
       : "";
   const rule = INVATAT.filter((x) => x.stare === "regula"),
     sign = INVATAT.filter((x) => x.stare !== "regula");
-  box.innerHTML =
+  hPut(
+    box,
     list(
       "Așteaptă răspunsul tău",
       "Le-a găsit altă sesiune a ta. Spune tu dacă le ține minte.",
@@ -123,7 +124,8 @@ function renderLearned() {
       list("Așteaptă actualizarea zilnică", H_KEEP_NOTE, wait, kept) +
       list("Învățat, cu dovadă", "Se respectă la fiecare filtru.", rule, known) +
       list("Semne", "Nu sunt dovezi. Se încearcă, nu se cred.", sign, known) ||
-    `<div class="empty"><p><b>Încă nimic aici.</b></p><p>Scrie-i lui Nous, acasă, ce ai aflat: „Ține minte: la noi, pozele cu produsul în mână aduc mai multe întrebări”. Sau spune-i un rezultat, cu cifre.</p><p><a href="#acasa">Mergi acasă</a></p></div>`;
+      `<div class="empty"><p><b>Încă nimic aici.</b></p><p>Scrie-i lui Nous, acasă, ce ai aflat: „Ține minte: la noi, pozele cu produsul în mână aduc mai multe întrebări”. Sau spune-i un rezultat, cu cifre.</p><p><a href="#acasa">Mergi acasă</a></p></div>`,
+  );
 }
 async function hDecide(id, say) {
   const m = $("#lnMsg");

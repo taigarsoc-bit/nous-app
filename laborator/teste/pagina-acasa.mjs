@@ -1659,6 +1659,56 @@ export function homeCases({ check, open, done, film, laws }) {
     );
     await done(tab);
   });
+  check("acasă: cu tastatura, focusul rămâne pe buton sau pe ce i-a luat locul", async () => {
+    const tab = await open("?ms=5#");
+    await asAd(tab);
+    await say(tab, AD);
+    const press = async (css) => {
+      await tab.focus(css);
+      await tab.keyboard.press("Enter");
+      await tab.waitForTimeout(150);
+    };
+    const on = () =>
+      tab.evaluate(() => {
+        const e = document.activeElement;
+        return [e.closest("#hTalk, #hPassed")?.id, e.matches("[data-f-alta]"), e.localName];
+      });
+    for (let i = 0; i < 2; i++) {
+      await press("#hTalk [data-f-alta]");
+      assert.deepEqual((await on()).slice(0, 2), ["hTalk", true]);
+    }
+    // „Nu știu” până nu mai e nimic de întrebat: apoi focusul stă pe fișă.
+    for (let i = 0; i < 12 && (await tab.locator("#hTalk [data-f-nustiu]").count()); i++) {
+      await press("#hTalk [data-f-nustiu]");
+      assert.equal((await on())[0], "hTalk", `după „Nu știu” ${i + 1}`);
+    }
+    assert.equal(await tab.locator("#hTalk [data-f-nustiu]").count(), 0);
+    // Aceeași fișă, din lista de jos: focusul rămâne în ea, nu sare la cea de sus.
+    await tab.click("#hPassed summary");
+    await press("#hPassed [data-f-alta]");
+    assert.deepEqual((await on()).slice(0, 2), ["hPassed", true]);
+    await done(tab);
+  });
+  check("acasă: un răspuns scris cât lucrează alt filtru nu se șterge", async () => {
+    const tab = await open("?ms=5#");
+    await asAd(tab);
+    await say(tab, AD);
+    await hold(tab, "^(?!Ești la intrarea în Nous)");
+    await send(tab, CLIP);
+    await tab.waitForFunction(() => document.querySelector("#hTalk .bar"));
+    await tab.click("#hTalk details.old > summary");
+    const field = "#hTalk form[data-f-pune] input";
+    await tab.fill(field, "149");
+    await tab.press(field, "Enter");
+    await shown(tab, "După ce termin ce e în lucru");
+    assert.equal(await tab.inputValue(field), "149");
+    assert.equal(await tab.evaluate(() => document.activeElement.name), "v");
+    await release(tab);
+    await quiet(tab);
+    await tab.press(field, "Enter");
+    await shown(tab, "149");
+    await done(tab);
+  });
   for (const dark of [false, true])
     check(
       `acasă: se citește și se apasă ușor pe temă ${dark ? "închisă" : "deschisă"}`,

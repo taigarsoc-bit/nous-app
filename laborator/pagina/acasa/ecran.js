@@ -367,18 +367,44 @@ function hPut(e, html) {
   H_PUT.set(e, html);
   hKeepFocus(() => (e.innerHTML = html));
 }
-/* Cine merge cu tastatura rămâne pe butonul lui și după ce acesta e desenat din nou, iar dacă butonul nu mai e, în lista din
-   care a apăsat. */
+/* Cine merge cu tastatura rămâne pe butonul lui și după ce acesta e desenat din nou: același buton, în același mesaj sau pe
+   același rând din listă. Dacă nu mai e, focusul trece la ce i-a luat locul: fișa, mesajul sau lista, nu la capul paginii. */
+const H_BOXES = "#hTalk > [id], #hBar, #hPassed, #histPassed, #lnOut";
 function hKeepFocus(draw) {
   const a = document.activeElement,
-    box = a?.closest?.("#hTalk, #hBar"),
-    key = box && [...a.attributes].find((x) => /^data-(?:h-|open|rerun)/.test(x.name));
+    id = a?.closest?.(H_BOXES)?.id,
+    row = a?.closest?.("[data-h-pass]")?.dataset.hPass,
+    /* câmpul și butonul „Pune în text” n-au nume: le știe întrebarea lor */
+    form = a?.closest?.("form[data-f-pune]"),
+    names = id ? [...a.attributes].filter((x) => x.name.startsWith("data-")) : [],
+    pick = (x) => `[${x.name}="${CSS.escape(x.value)}"]`,
+    /* ce a scris omul la o întrebare și încă n-a intrat în text */
+    typed = [...document.querySelectorAll("form[data-f-pune]")].filter((f) => f.elements.v.value);
   draw();
-  if (!key || a.isConnected) return;
-  const same = box.querySelector(`[${key.name}="${CSS.escape(key.value)}"]`);
-  (same || (box.id === "hBar" && [...box.querySelectorAll("button")].at(-1)))?.focus?.({
-    preventScroll: true,
-  });
+  for (const f of typed) {
+    const { fPune, k } = f.dataset;
+    if (!f.isConnected)
+      for (const x of document.querySelectorAll(
+        `form[data-f-pune="${CSS.escape(fPune)}"][data-k="${CSS.escape(k)}"]`,
+      ))
+        x.elements.v.value ||= f.elements.v.value;
+  }
+  if (!id || a.isConnected) return;
+  const box = document.getElementById(id),
+    at = (row && box?.querySelector(`[data-h-pass="${CSS.escape(row)}"]`)) || box;
+  if (!at) return;
+  const same =
+      (names.length && at.querySelector(names.map(pick).join(""))) ||
+      (names.length && at.querySelector(pick(names[0]))) ||
+      (form && at.querySelector("form[data-f-pune] input")),
+    list = !row && !at.matches("#hTalk > *"),
+    to =
+      same ||
+      (list && [...at.querySelectorAll("button, summary")].at(-1)) ||
+      at.querySelector(".fisa") ||
+      at;
+  if (!to.matches("a, button, input, summary")) to.tabIndex = -1;
+  to.focus({ preventScroll: true });
 }
 const H_PARTS = '<div class="head"></div><div class="body"></div>';
 /* Un mesaj: cel mai nou și cele la care se lucrează stau întregi; restul, pe un rând care se deschide. */
@@ -452,7 +478,7 @@ function hWork(t, body) {
   H_PUT.delete(body);
   const ans = body.querySelector(".ans"),
     now = hNowHtml(t, L);
-  if (L.text || ans.fNow !== now) ans.innerHTML = now;
+  if (L.text || ans.fNow !== now) hKeepFocus(() => (ans.innerHTML = now));
   ans.fNow = now;
   work.querySelector(".txt").textContent = L.txt;
   if (bar) {
