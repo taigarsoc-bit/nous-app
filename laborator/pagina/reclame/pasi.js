@@ -1384,7 +1384,8 @@ async function adSecondLook(ctx, R, off = []) {
   /* limita sau „Oprește”: se spune care dintre ele */
   if (ctx.rl) return errMsg({ code: ctx.rl });
   ctx.st("rewrite", "run", "alt Claude caută ce spun variantele în plus față de tine…");
-  const onImage = R.main.onImage;
+  const onImage = R.main.onImage,
+    wrote = adStems(adWrote(ctx.doc));
   try {
     const r = await askAd(ctx, "rewrite", extraPrompt(ctx, list), "Claude verifică variantele…");
     const rows = Array.isArray(r.v) ? r.v : r.v.variante;
@@ -1406,9 +1407,19 @@ async function adSecondLook(ctx, R, off = []) {
       for (const y of [...flags].sort((a, b) => b.ce.length - a.ce.length)) {
         /* a plecat odată cu alta */
         if (!has(y.ce)) continue;
-        const was = { ...piece };
+        const was = { ...piece },
+          near = flags.filter((o) => o !== y && has(o.ce));
         if (adSwap(ctx, piece, y)) {
-          if ([...asks].every((o) => has(o.ce))) {
+          const now = adStems(adAllText(piece));
+          /* o vorbă vecină, ruptă de schimb: ori a plecat și ea cu totul, ori nu se schimbă nimic și se întreabă */
+          if (
+            near.every(
+              (o) =>
+                has(o.ce) ||
+                (!asks.has(o) &&
+                  !comune(adStems(o.ce), now).some((w) => !comune([w], wrote).length)),
+            )
+          ) {
             if (piece === R.main) off.push(y.ce);
             continue;
           }

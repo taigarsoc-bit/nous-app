@@ -1022,6 +1022,16 @@ describe("un pas picat nu strică ce a venit înainte", () => {
         "Bun de oraș. 119 lei.",
         [],
       ],
+      // Dacă schimbul ei ar rupe cealaltă vorbă și ar lăsa lâna în text, se întreabă.
+      [
+        "Căptușit cu lână de merinos. 119 lei.",
+        [
+          { ce: "Căptușit cu lână de merinos", in_loc: "Căptușit cu lână", intreb: "Are lână?" },
+          { ce: "lână de merinos", in_loc: null, intreb: "E merinos?" },
+        ],
+        "Căptușit cu lână de merinos. 119 lei.",
+        ["Are lână?", "E merinos?"],
+      ],
     ]) {
       const { R } = await rewrite({
         final: final({ titlu: "Pe umăr", text }),
