@@ -618,7 +618,7 @@ export function homeCases({ check, open, done, film, laws }) {
       await done(tab);
     },
   );
-  check("acasă: „Nu e asta” scoate analiza greșită și o ia de la capăt", async () => {
+  check("acasă: „Nu e asta” o ia de la capăt și nu șterge nimic", async () => {
     const tab = await open("?ms=5#");
     await tab.evaluate(() => {
       window.__SAY = [["Ești la intrarea în Nous", { fel: "postare", nume: "Rucsac" }]];
@@ -629,18 +629,24 @@ export function homeCases({ check, open, done, film, laws }) {
     await tab.click("#hTalk [data-h-fel$=':reclama-text']");
     await quiet(tab);
     const { ads } = await base(tab);
-    assert.deepEqual(
-      Object.values(ads).map((d) => [d.name, d.kind]),
-      [["Rucsac", "reclama-text"]],
-    );
+    const both = [
+      ["Rucsac", "postare"],
+      ["Rucsac 2", "reclama-text"],
+    ];
+    const kinds = (all) => Object.values(all).map((d) => [d.name, d.kind]);
+    assert.deepEqual(kinds(ads), both);
     assert.match(await last(tab).innerText(), /Am înțeles: reclamă doar cu text/);
-    // O întrebare luată drept material se întoarce în chat, fără să mai rămână ceva în bază.
+    assert.match(await last(tab).innerText(), /Analiza dinainte a rămas la „Ce a trecut”/);
+    // Cele două rânduri se deosebesc: fiecare își spune felul.
+    const rows = (await tab.locator("#hPassed summary").allInnerTexts()).join("\n");
+    assert.match(rows, /Rucsac 2\s+reclamă doar cu text/);
+    assert.match(rows, /Rucsac\s+postare/);
+    // O întrebare luată drept material se întoarce în chat.
     await tab.click("#hTalk [data-h-not]");
     await tab.click("#hTalk [data-h-fel$=':intrebare']");
     await quiet(tab);
-    assert.deepEqual((await base(tab)).ads, {});
+    assert.deepEqual(kinds((await base(tab)).ads), both);
     assert.equal(await tab.locator("#hTalk .ans").count(), 1);
-    assert.match(await tab.innerText("#hPassed"), /Încă nimic/);
     await done(tab);
   });
   check(
@@ -796,11 +802,12 @@ export function homeCases({ check, open, done, film, laws }) {
     assert.match(await last(tab).innerText(), /Copiază tot filmul/);
     const db = await base(tab);
     assert.equal(Object.values(db.films)[0].title, "Lacul care a plecat");
-    assert.equal(Object.keys(db.clips).length, 1);
+    assert.equal(Object.keys(db.clips).length, 2);
     // Textul lung stă lângă film; în discuție rămâne începutul.
     assert.ok((await talk(tab)).at(-1).om.length < 1200);
     assert.deepEqual(await tab.locator("#hPassed .nm").allInnerTexts(), [
       "Lacul care a plecat",
+      "Frunza toamna 2",
       "Frunza toamna",
     ]);
     // Un articol are și el titluri, dar nu e film: nu pornește douăzeci de întrebări despre altceva.
@@ -1635,12 +1642,15 @@ export function homeCases({ check, open, done, film, laws }) {
     assert.equal(Object.keys((await base(tab)).ads).length, 2);
     await tab.evaluate(() => (window.__ANSWER = null));
     const again = (await heads(tab)).length;
-    // Aceeași alegere merge de acolo; abia atunci pleacă analiza greșită, iar numele rămâne al ei.
+    // Aceeași alegere merge de acolo.
     await rekind(tab, "postare");
     await quiet(tab);
     assert.deepEqual(
       Object.values((await base(tab)).ads).map((d) => [d.name, d.kind]),
-      [["Rucsac", "postare"]],
+      [
+        ["Rucsac", "reclama-text"],
+        ["Rucsac 2", "postare"],
+      ],
     );
     assert.match(await last(tab).innerText(), /Am înțeles: postare/);
     assert.doesNotMatch(await last(tab).innerText(), /A rămas ce aveai/);
@@ -1649,10 +1659,7 @@ export function homeCases({ check, open, done, film, laws }) {
     assert.ok(asked.length > again);
     assert.ok(!asked.slice(again).some((p) => paid.includes(p)), "a cerut ce avea deja");
     const [m] = await talk(tab);
-    assert.deepEqual(
-      [m.inainte, m.ramas, m.incercat, m.nume],
-      [undefined, undefined, undefined, "Rucsac"],
-    );
+    assert.deepEqual([m.inainte, m.nume], [undefined, "Rucsac 2"]);
     await done(tab);
   });
   check("acasă: „Nu e asta” nu scoate o analiză la care omul a răspuns ceva", async () => {
@@ -1707,8 +1714,189 @@ export function homeCases({ check, open, done, film, laws }) {
     await quiet(again);
     assert.deepEqual(
       Object.values((await base(again)).ads).map((d) => [d.name, d.kind]),
-      [["Rucsac", "postare"]],
+      [
+        ["Rucsac", "reclama-text"],
+        ["Rucsac 2", "postare"],
+      ],
     );
+    await done(again);
+  });
+  const cost = async (tab) => (await heads(tab)).length;
+  check("acasă: un fel analizat o dată din același text nu se mai plătește", async () => {
+    const tab = await open("?ms=5#");
+    await asAd(tab);
+    await say(tab, AD);
+    // Limita vine după trei cereri; analiza începută se termină de la „Ce a trecut”.
+    const from = await cost(tab);
+    await tab.evaluate((n) => {
+      window.__ANSWER = () => {
+        if (window.__CALLS.length > n) throw { code: "rate_limited", message: "limită" };
+      };
+    }, from + 3);
+    await rekind(tab, "postare");
+    await quiet(tab);
+    await tab.evaluate(() => (window.__ANSWER = null));
+    await tab.locator("#hPassed summary", { hasText: "Rucsac 2" }).click();
+    await tab.locator("#hPassed [data-open]").click();
+    await tab.locator("#resCard [data-rerun=failed]").first().click();
+    await tab.waitForFunction(
+      () =>
+        window.__DB.ads["ad-rucsac-2-" + Object.keys(window.__DB.ads)[0].slice(-8)].analysis.panel,
+    );
+    await tab.waitForTimeout(400);
+    await tab.evaluate(() => (location.hash = "acasa"));
+    const before = await cost(tab),
+      { ads } = await base(tab);
+    for (const [fel, name] of [
+      ["postare", "Rucsac 2"],
+      ["reclama-text", "Rucsac"],
+      ["postare", "Rucsac 2"],
+    ]) {
+      await rekind(tab, fel);
+      await quiet(tab);
+      const [m] = await talk(tab);
+      assert.deepEqual([m.stare, m.nume, m.fel, m.inainte], ["gata", name, fel, undefined]);
+      assert.match(await last(tab).innerText(), /mai puternică|mai tare/);
+    }
+    assert.equal(await cost(tab), before);
+    assert.deepEqual((await base(tab)).ads, ads);
+    // Același text, într-un mesaj nou și ca altceva: „postare” există deja.
+    await say(tab, AD);
+    const paid = await cost(tab);
+    await rekind(tab, "postare");
+    await quiet(tab);
+    assert.equal(await cost(tab), paid);
+    assert.match((await talk(tab)).at(-1).doc, /rucsac-2/);
+    // Cu o virgulă schimbată e alt text.
+    await say(tab, AD.replace("Doar azi.", "Doar azi, la prânz."));
+    const other = await cost(tab);
+    await rekind(tab, "postare");
+    await quiet(tab);
+    assert.ok((await cost(tab)) > other);
+    await done(tab);
+  });
+  check("acasă: o analiză nouă care nu se salvează nu ia nimic din ce era", async () => {
+    const tab = await open("?ms=5#");
+    await asAd(tab);
+    await say(tab, AD);
+    const [[slug, before]] = Object.entries((await base(tab)).ads);
+    await tab.evaluate(() => (window.__NOSAVE = (path, v) => v && path.startsWith("ads/")));
+    await rekind(tab, "postare");
+    await quiet(tab);
+    assert.deepEqual((await base(tab)).ads, { [slug]: before });
+    assert.match(
+      await last(tab).innerText(),
+      /reclamă doar cu text[^]*nu s-a putut salva\. A rămas ce aveai\.[^]*până reîncarci pagina[^]*mai puternică/,
+    );
+    // Cea nouă se vede în listă, cu răspunsul pus pe ea; când merge baza, se salvează fără nicio cerere.
+    const row = tab.locator("#hPassed [data-h-pass]", { hasText: "Rucsac 2" });
+    await row.locator("summary").click();
+    await row.locator("form[data-f-pune] input").fill("149");
+    await row.locator("form[data-f-pune] input").press("Enter");
+    await tab.waitForTimeout(150);
+    const db = await base(tab);
+    await tab.evaluate(() => (window.__NOSAVE = null));
+    const paid = await cost(tab);
+    await rekind(tab, "postare");
+    await quiet(tab);
+    assert.equal(await cost(tab), paid);
+    const { ads } = await base(tab);
+    assert.deepEqual(ads[slug], before);
+    assert.equal(Object.keys(ads).length, 2);
+    assert.match(JSON.stringify(ads), /149/);
+    assert.match(await last(tab).innerText(), /Am înțeles: postare/);
+    await done(tab);
+    // Reîncărcată cu baza de atunci, pagina are ce arăta.
+    const again = await open("?ms=5#", true, { db });
+    assert.match(await last(again).innerText(), /reclamă doar cu text[^]*mai puternică/);
+    await done(again);
+  });
+  check("acasă: fără Claude, „Nu e asta” nu ia locul unei analize plătite", async () => {
+    const first = await open("?ms=5#");
+    await asAd(first);
+    await say(first, AD);
+    const db = await base(first);
+    await first.close();
+    const tab = await open("?ms=5&sm=nosample#", true, { db });
+    for (const fel of ["postare", "clip", "intrebare"]) {
+      await rekind(tab, fel);
+      await quiet(tab);
+      const now = await base(tab);
+      assert.deepEqual([now.ads, now.clips || {}], [db.ads, {}]);
+      assert.match(
+        await last(tab).innerText(),
+        /Fără Claude[^]*A rămas ce aveai\.[^]*mai puternică/,
+      );
+    }
+    await done(tab);
+    // Când nici cea dinainte n-a fost făcută cu Claude, felul ales de om rămâne.
+    const mute = await open("?ms=5&sm=nosample#");
+    await say(mute, AD);
+    await rekind(mute, "postare");
+    await quiet(mute);
+    assert.match(await last(mute).innerText(), /Am înțeles: postare/);
+    await done(mute);
+  });
+  check("acasă: o analiză folosită de două mesaje rămâne a amândurora", async () => {
+    const first = await open("?ms=5#");
+    await asAd(first);
+    await say(first, AD);
+    await say(first, AD);
+    const db = await base(first);
+    assert.equal(new Set((await talk(first)).map((m) => m.doc)).size, 1);
+    await first.close();
+    const tab = await open("?ms=5#", true, { db });
+    await tab.click("#hTalk details.old > summary");
+    await tab.locator("#hTalk details.old [data-h-not]").click();
+    await tab.click("#hTalk details.old [data-h-fel$=':intrebare']");
+    await quiet(tab);
+    const after = await base(tab);
+    assert.deepEqual(after.ads, db.ads);
+    await done(tab);
+    const again = await open("?ms=5#", true, { db: after });
+    assert.match(await last(again).innerText(), /mai puternică/);
+    await done(again);
+    // Un nume lung nu se scrie peste cel dinainte, deși numele documentului se taie.
+    const long = await open("?ms=5#");
+    const nume = "Rucsac de oraș cu buzunar pentru laptop și pentru acte, gri";
+    await long.evaluate(
+      (n) => (window.__SAY = [["Ești la intrarea în Nous", { fel: "reclama-text", nume: n }]]),
+      `${nume}!`,
+    );
+    await say(long, AD);
+    const { ads } = await base(long);
+    await rekind(long, "postare");
+    await quiet(long);
+    const now = (await base(long)).ads;
+    assert.equal(Object.keys(now).length, 2);
+    assert.deepEqual(now[Object.keys(ads)[0]], Object.values(ads)[0]);
+    await done(long);
+  });
+  check("acasă: analiza terminată se vede și dacă mesajul n-a apucat să afle", async () => {
+    const tab = await open("?ms=5#");
+    await asAd(tab);
+    await say(tab, AD);
+    await tab.evaluate(
+      () =>
+        (window.__NOSAVE = (path, v) =>
+          path.startsWith("discutii/") && v.mesaje.some((m) => m.stare === "gata")),
+    );
+    await rekind(tab, "postare");
+    await quiet(tab);
+    await tab.waitForTimeout(150);
+    const db = await base(tab);
+    assert.equal(Object.values(db.discutii)[0].mesaje[0].stare, "lucreaza");
+    await tab.close();
+    const again = await open("?ms=5#", true, { db });
+    const text = await last(again).innerText();
+    assert.match(text, /Am înțeles: postare[^]*Analiza dinainte a rămas[^]*mai puternică/);
+    assert.doesNotMatch(text, /s-a închis|nu mai e în bază/);
+    // Și cea dinainte e tot acolo, fără nicio cerere.
+    await rekind(again, "reclama-text");
+    await quiet(again);
+    assert.deepEqual(await heads(again), []);
+    assert.match(await last(again).innerText(), /reclamă doar cu text[^]*mai puternică/);
+    assert.equal(Object.keys((await base(again)).ads).length, 2);
     await done(again);
   });
   check("acasă: „Încearcă din nou” nu șterge răspunsul început", async () => {

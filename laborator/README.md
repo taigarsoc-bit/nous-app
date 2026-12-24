@@ -23,8 +23,9 @@ filtrul nu mai pornește și apar aceleași numere. În aplicație, 112 și lini
 1. **Ce e.** Întâi semnele sigure, fără Claude: un fișier video, linkul unui clip, „Capitolul 1” și „Capitolul 2”, „ține minte”,
    o politețe. Dacă nu ajung, o singură întrebare scurtă către Claude, care are voie să spună că nu știe. Tot el spune dacă un
    text lung, cu titluri, e film sau articol: un film costă de peste douăzeci de ori mai mult decât întrebarea. Pagina scrie ce a
-   înțeles; cu „Nu e asta” omul alege alt fel, iar analiza pornită greșit se scoate abia după ce vine cea bună. La fel la „Încearcă din
-   nou”: până vine altceva, ce era rămâne pe ecran și în bază (`inainte`), iar dacă nu vine, se pune la loc.
+   înțeles; cu „Nu e asta” omul alege alt fel. Nicio analiză din care a răspuns Claude nu se șterge: cea dinainte rămâne la
+   „Ce a trecut”, iar dacă felul ales are deja una gata din același text, se pune aceea, fără nicio cerere. Cât se lucrează, și la
+   „Încearcă din nou”, ce era rămâne pe ecran și în bază (`inainte`); dacă nu vine ceva mai bun, se pune la loc.
 2. **Are ce judeca?** Un filtru întreg costă la fel pe un cuvânt ca pe o pagină. De aceea un cuvânt, un link singur, o cerere
    fără material („verifică reclama asta”) sau un clip în care nu vorbește nimeni nu pornesc nimic: omul află ce lipsește, iar
    ce a scris i se întoarce în căsuță. Dacă spune „E tot”, filtrul pornește.
@@ -310,6 +311,7 @@ ponderile de început.
   `scurt` (e prea puțin) și `tot` (omul a zis că atât e), `vq` (se poate citi cu vidIQ), `vorba` (o politețe), `ajutor` (are
   numerele la care răspunde un om), `rupt` și `refuzat` (răspuns tăiat sau respins), `local` și `motor` (răspuns din legi, fără
   model), `cap` (răspunsul merge pe clipe), `nescris` (a cerut un text care nu se scrie). `si` e celălalt filtru prin care mai poate trece un clip care vinde, iar `pereche`, mesajul din care a pornit al doilea.
+  `facute` sunt analizele făcute din mesajul ăsta după „Nu e asta”, ca niciuna să nu se plătească de două ori.
   Un text scris la cerere stă în `scris`: `fel` (`text`, `clip`, `poza`, `pagina`), `cate`, `ce`, `cui`, `unde`, apoi textele,
   fiecare `{ t, idea, hits }`: `main` e cel de folosit, `more`, restul celor cerute, `alts`, ideile care au pierdut. `prev`: a
   pornit de la un text scris tot de Nous; `part`: s-a rescris doar începutul. `om`, `strong`, `omul`, `cap`, `miss` și `changed`

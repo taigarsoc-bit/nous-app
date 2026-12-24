@@ -9,10 +9,14 @@ function hWordOf(d) {
 }
 /* rândurile, cele mai noi întâi; which = ce colecții intră */
 function hRows(which) {
-  const own = ["clips", "films", "ads"]
+  /* și ce n-a ajuns în bază, cât e pagina deschisă */
+  const loose = hLoose(),
+    own = ["clips", "films", "ads"]
       .filter((c) => !which || which === c)
       .flatMap((c) =>
         hObjs(S[c])
+          .filter((d) => !loose.some((x) => hCol(x) === c && x.slug === d.slug))
+          .concat(loose.filter((d) => hCol(d) === c))
           .filter((d) => isObj(d.analysis))
           .map((d) => ({
             ref: `${c}/${d.slug}`,

@@ -411,8 +411,8 @@ document.addEventListener(
     /* „Vezi tot” la un rezultat care n-a ajuns în bază îl aduce înapoi, cu tot cu „încearcă să salvezi din nou” */
     const tick = e.target.closest?.("#v-acasa [data-ad-tick], #histPassed [data-ad-tick]"),
       slug = tick?.dataset.slug || e.target.closest?.("[data-open]")?.dataset.open,
-      kept = slug && !S.running && [...H.docs.values()].find((d) => d.slug === slug);
-    if (kept && !hListIn(kept)) S.unsaved = kept;
+      kept = slug && !S.running && hLoose().find((d) => d.slug === slug);
+    if (kept) S.unsaved = kept;
     /* o bifă pusă cât lucrează un filtru s-ar pierde */
     if (tick && S.running) {
       e.preventDefault();

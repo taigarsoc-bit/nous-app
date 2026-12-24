@@ -491,6 +491,7 @@ function hWork(t, body) {
   }
 }
 function hDraw() {
+  hShown().forEach(hWakeOne);
   const box = $("#hTalk"),
     L = hShown().reverse(),
     ids = new Set(L.map((t) => "hT" + t.n));
