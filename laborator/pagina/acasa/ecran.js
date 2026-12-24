@@ -272,8 +272,7 @@ function hMaterial(t) {
   const also = hAlsoHtml(t),
     first = t.si === "reclama-video",
     more = c.half ? hHalted(t, d) : "";
-  c.continua = !!more;
-  return `${more}${t.nota ? `<p class="warn">${esc(t.nota)}</p>` : ""}${first ? also : ""}${hCardHtml(own ? { ...c, intrebari: [own, ...c.intrebari].slice(0, 3) } : c, { chips: !!S.sample, poze: hPicsOf(t) })}${first ? "" : also}`;
+  return `${more}${t.nota ? `<p class="warn">${esc(t.nota)}</p>` : ""}${first ? also : ""}${hCardHtml(own ? { ...c, intrebari: [own, ...c.intrebari].slice(0, 3) } : c, { chips: !!S.sample, poze: hPicsOf(t), continua: !!more })}${first ? "" : also}`;
 }
 /* un mesaj oprit la mijloc are totuși ceva de arătat: un răspuns început sau o analiză salvată pe jumătate */
 const hKeptWork = (t) =>

@@ -747,15 +747,15 @@ describe("fișa, aceeași pentru orice a trecut prin filtre", () => {
     const c = home.hCard(own);
     assert.equal(c.noua.titlu, "Al tău e deja tare");
     assert.equal(c.stare, "bine");
-    assert.match(home.hCardHtml(c), /a ales-o pe a ta/);
+    assert.match(home.hCardHtml(c), /închipuiți de AI[^]*a ieșit prima a ta/);
     const half = clipNew();
     delete half.analysis.rewrite;
     half.analysis.partial = true;
     assert.equal(home.hCard(half).stare, "jumatate");
-    assert.match(home.hCardHtml(home.hCard(half)), /Mai am puțin[^]*Apasă „Vezi tot”/);
-    // În discuție stă deasupra butonul care o termină; în listă nu există, deci nu se pomenește.
-    const talk = { ...home.hCard(half), continua: true };
-    assert.match(home.hCardHtml(talk), /Mai am puțin[^]*Apasă „Continuă”/);
+    assert.match(
+      home.hCardHtml(home.hCard(half)),
+      /Mai am puțin[^]*Varianta nouă n-a apucat să vină/,
+    );
   });
   it("fără variantă nouă: nimic nu „n-a mai intrat”, iar ce are o problemă nu e „bună de pus”", () => {
     const doc = adNew();

@@ -36,6 +36,7 @@ const H_FISA = {
   bun: ["t"],
   proba: "t",
   intreb: { q: "t", rand: "t", dupa: "t" },
+  taie: { de_la: "n", pana_la: "n", de_ce: "t" },
 };
 const H_SHAPE = {
   ...Object.fromEntries(
@@ -272,7 +273,11 @@ function fPut(rows, puts) {
       add = (i) => L.splice(Math.min(Math.max(i, L.findIndex((r) => r.big) + 1), end), 0, row);
     if (["now", "old"].includes(p.k) && lei >= 0 && L[lei].nou) L[lei] = row;
     else if (["now", "old"].includes(p.k) && lei >= 0) add(lei);
-    else if (["ship", "zile"].includes(p.k) && lei >= 0)
+    else if (["now", "old"].includes(p.k)) {
+      /* „119 lei.” chiar sub „Facem și livrare.” s-ar citi ca prețul livrării */
+      const liv = L.findIndex((r) => !r.poza && /livr|transport|curier/.test(foldKeep(r.t)));
+      add(liv < 0 ? end : liv);
+    } else if (["ship", "zile"].includes(p.k) && lei >= 0)
       add(L.findLastIndex((r) => !r.poza && /(?<!\p{L})(?:lei|leu)(?!\p{L})/u.test(r.t)) + 1);
     else add(after >= 0 ? after + 1 : p.k === "fapt" && lei >= 0 ? lei : end);
   }
@@ -389,7 +394,19 @@ function fNew(doc) {
   if (isFilm(doc)) {
     /* deschiderea și finalul; ce rămâne lângă ele din vorbele autorului se copiază odată cu ele */
     const [O, E] = [A.open, A.open?.end].map((p) => (p?.main?.t && p.a >= 1 ? p : null));
-    if (!O && !E) return null;
+    if (!O && !E) {
+      /* fără un început nou rămân schimbările din text: filmul întreg se poate copia și așa */
+      const n = editsOf(doc).length;
+      return n
+        ? {
+            titlu: "Filmul tău, îmbunătățit",
+            own: false,
+            film: { incep: "", dupa: "", final: "", inainte: "", revine: null, locuri: n },
+            copie: "",
+            tot: filmPlain(doc),
+          }
+        : null;
+    }
     const F = fx(doc),
       fresh = (p) => !!p && !p.main.same,
       own = !fresh(O) && !fresh(E),
@@ -442,6 +459,14 @@ function fNew(doc) {
       ? {
           titlu: R.omul?.win === "autor" ? "Al tău e deja tare" : fStrong(name),
           own: R.omul?.win === "autor",
+          /* ultimul pas poate să nu fi venit: atunci textul lui a rămas cum era */
+          umblat:
+            !R.due &&
+            (hObjs(R.items).some((x) => x.schimbat) ||
+              (doc.script || []).some(
+                (_, i) =>
+                  !hObjs(R.items).some((x) => Array.isArray(x.din) && x.din.includes(i + 1)),
+              )),
           cadre: L,
           copie: L.map((x) =>
             [x.vezi && `[${x.vezi}${x.ecran ? `; pe ecran: ${x.ecran}` : ""}]`, x.s]
@@ -472,11 +497,18 @@ function fNew(doc) {
   /* cât varianta finală n-a venit sau dacă a ieșit alt text, cea de sus nu e a lui, deci nu se spune că e */
   const own = adOwnKept(doc),
     image = (R_IMG.includes(doc.kind) || doc.pics) && R.image?.text,
+    /* ce a răspuns omul intră în fiecare idee: el citește și copiază ce are pe ecran */
     all = [P[0], ...P.slice(1).map(fClean).filter(Boolean)].map((x, i) => {
-      const rows = i ? fRows(doc, x) : fPut(fBack(doc, fRows(doc, x, image)), R.put);
+      const rows = fPut(fBack(doc, fRows(doc, x, i ? null : image)), R.put);
       return { rows, copie: fText(rows) };
     });
-  return { titlu: own ? "A ta e deja tare" : fStrong(name), own, ...all[0], alte: all.slice(1) };
+  return {
+    titlu: own ? "A ta e deja tare" : fStrong(name),
+    own,
+    umblat: Array.isArray(R.changed) && R.changed.length > 0,
+    ...all[0],
+    alte: all.slice(1),
+  };
 }
 
 /* ---------- de știut: ce poate aduce o amendă, cu vorbele lui, într-un rând ---------- */
@@ -505,14 +537,28 @@ function fKnow(doc) {
       ),
       plus = hObjs(film ? A.open?.main?.plus : A.rewrite?.plus).filter(
         (x) => x.t && now.includes(flatR(x.t).trim()),
-      );
+      ),
+      many = plus.length > 1,
+      added = hJoin(plus.map((x) => `„${x.t.replace(/[.\s]+$/, "")}”`)),
+      /* ce i s-a părut nelămurit celui de-al doilea cititor, în bucata care se copiază */
+      doubt = (main, where) =>
+        main?.t && !main.same && typeof main.q === "string" && main.q.trim()
+          ? [`De verificat în ${where}: ${hDot(lowFirst(main.q.trim()))}`]
+          : [];
     return [
-      ...plus
-        .slice(0, 2)
-        .map(
-          (x) =>
-            `„${x.t.replace(/[.\s]+$/, "")}”: asta n-ai spus-o tu. ${film ? "Dacă nu e așa, scoate-o." : "Fă să fie așa la filmare sau scoate vorba."}`,
-        ),
+      ...(plus.length
+        ? [
+            `${added}: ${many ? "astea nu le-ai spus" : "asta n-ai spus-o"} tu. ${film ? `Dacă nu e așa, ${many ? "scoate-le" : "scoate-o"}.` : `Fă să fie așa la filmare sau scoate ${many ? "vorbele" : "vorba"}.`}`,
+          ]
+        : []),
+      ...(film
+        ? [...doubt(A.open?.main, "începutul nou"), ...doubt(A.open?.end?.main, "ultimele cuvinte")]
+        : []),
+      ...(!film && doc.scriptFrom === "vidIQ"
+        ? [
+            "Vorbele le-am scos din descrierea clipului, deci poate lipsește sau e greșit vreunul. Uită-te dacă sunt ale tale.",
+          ]
+        : []),
       /* un film rămâne ani de zile; aici intră doar ce contrazice o sursă cu link, iar linkul e la „Vezi tot” */
       ...(film ? factBad(A) : [])
         .slice(0, 2)
@@ -537,7 +583,8 @@ function fKnow(doc) {
     ill = (t) => rFind(adFlat(t), R_HEALTH).length > 0,
     trade = fTrade(doc),
     /* ce a rămas în varianta nouă e un fapt al lui, nu un risc */
-    now = flatR(fNew(doc)?.copie || ""),
+    noua = fNew(doc),
+    now = flatR(noua?.copie || ""),
     kept = (t) => now.includes(flatR(t).trim().split(" ").slice(0, 5).join(" ")),
     said = [];
   for (const t of [
@@ -561,7 +608,9 @@ function fKnow(doc) {
     );
   if (said.length)
     out.push(
-      `${q(said.slice(0, 4))}: pentru ${said.length === 1 ? "asta" : "fiecare"} ți se poate cere dovada și poți lua amendă. ${now && (doc.kind === "altceva" || R_PAGES.includes(doc.kind)) ? `În varianta nouă nu ${said.length === 1 ? "mai e" : "mai sunt"}.` : "Dacă e deja pusă, schimb-o și acolo."}`,
+      noua
+        ? `Am lăsat pe dinafară ${q(said.slice(0, 4))}, fiindcă ți se poate cere dovada și poți lua amendă.${doc.kind === "altceva" || R_PAGES.includes(doc.kind) ? "" : " Dacă varianta veche e deja pusă, schimb-o și acolo."}`
+        : `${q(said.slice(0, 4))}: ți se poate cere dovada și poți lua amendă.`,
     );
   const owes = (w) =>
     R_PAGES.includes(doc.kind) &&
@@ -574,17 +623,20 @@ function fKnow(doc) {
 }
 
 /* Cât nu e nicio variantă nouă (fără Claude, sau analiza s-a oprit înainte de ea), omul primește ce se poate număra: ce schimbă
-   și de ce. Ce ține de lege și de sănătate stă deja la „De știut”. */
+   și de ce. Amenda e spusă deja la „De știut”, deci la regulile de lege rămâne doar ce are de făcut; sănătatea stă toată acolo. */
 function fCount(doc) {
   const A = hA(doc),
     bad = isAd(doc)
-      ? adFailed(A).filter((r) => !F_LEGAL[r.id] && r.id !== "r28" && adHere(doc, r.id))
+      ? adFailed(A).filter((r) => r.id !== "r28" && adHere(doc, r.id))
       : hObjs(A.rules).filter((r) => !r.ok && !r.na);
   return bad
-    .map((r) => (isAd(doc) ? rMeta(r.id, doc.kind) : (isFilm(doc) ? Y_META : G_META)[r.id]))
-    .filter((m) => m?.fix && m.why)
+    .map((r) => [
+      isAd(doc) ? rMeta(r.id, doc.kind) : (isFilm(doc) ? Y_META : G_META)[r.id],
+      isAd(doc) && F_LEGAL[r.id] && fTrade(doc),
+    ])
+    .filter(([m]) => m?.fix && m.why)
     .slice(0, 4)
-    .map((m) => `${m.fix} ${m.why}`);
+    .map(([m, law]) => (law ? m.fix : `${m.fix} ${m.why}`));
 }
 
 /* ---------- o singură întrebare odată ---------- */
@@ -612,6 +664,28 @@ function fRandBun(doc, f) {
     !adBrought(newInAd({ ...src, text: `${wrote}\n${f.q}` }, row)).length
   );
 }
+/* Lucrul la care e prețul: „−20% la ecler” → „ecler”. Se ia doar un cuvânt care e și în ce vinde omul: „−10% la casă” nu e. */
+const F_LA =
+  /(?:\d ?%|\breducer[ei][a-z]*|\bofert[ae][a-z]*|\bpromoti[ea][a-z]*)(?: (?:reducere|discount))? la ([a-z][a-z-]*)/g;
+function fItem(doc) {
+  const own = [doc.head, adText(doc)].join("\n"),
+    sold = radacini([doc.what, doc.name].join(" "));
+  for (const m of foldKeep(own).matchAll(F_LA)) {
+    const at = m.index + m[0].length - m[1].length,
+      t = own.slice(at, at + m[1].length);
+    if (m[1].length > 2 && radacini(t).some((x) => sold.some((y) => potrivesc(x, y)))) return t;
+  }
+  return "";
+}
+/* „prăjituri, torturi și eclere”: un preț singur n-ar spune al cui e; „rucsac cu husă și buzunar” e un singur lucru */
+function fMany(doc) {
+  const what = ` ${foldKeep(doc.what).replace(/\s*,?\s*\bpentru\b.*$/, "")}`,
+    and = what.search(/ si (?!(?:cu|de|din|la|in|pe|fara)\b)/),
+    has = what.indexOf(" cu ");
+  return (
+    (and > 0 && (has < 0 || and < has)) || /\b(?:multe alte|diverse|tot felul|sortiment)/.test(what)
+  );
+}
 function fAsk(doc) {
   const R = hA(doc).rewrite;
   if (!isAd(doc) || !isObj(R) || R.photo || (!fPieces(doc).length && !R.set)) return null;
@@ -626,7 +700,7 @@ function fAsk(doc) {
     ),
     ship = String(P.ship ?? "").trim(),
     L = [
-      sells && !lei && "now",
+      sells && !lei && (!fMany(doc) || fItem(doc)) && "now",
       held.has("r20") && lei && !isSearch(doc.kind) && "old",
       held.has("r22") && "end",
       sells && owes && !ship && "ship",
@@ -637,7 +711,11 @@ function fAsk(doc) {
         "zile",
       held.has("r23") && "stoc",
     ].filter((k) => k && !done.has(k));
-  if (L.length) return { k: L[0], ...F_INTREB[L[0]] };
+  if (L.length) {
+    const k = L[0],
+      item = ["now", "old"].includes(k) ? fItem(doc) : "";
+    return { k, ...F_INTREB[k], ...(item && { q: F_INTREB[k].q.replace("?", ` (${item})?`) }) };
+  }
   /* ce spune varianta și n-a scris nicăieri: „da” o lasă, „nu” o scoate */
   const p = hObjs(R.main?.plus).find((x) => x.q);
   if (p) return { k: "plus", q: p.q, t: String(p.t).replace(/\s+\/\s+/g, " "), da: true };
@@ -653,13 +731,14 @@ function fAnswer(doc, k, said) {
       .replace(/\s+/g, " "),
     n = moneyNum(v),
     P = isObj(doc.price) ? doc.price : {},
-    bani = lei;
+    bani = lei,
+    item = ["now", "old"].includes(k) ? hUp(fItem(doc)) : "";
   if (!v) return { no: "Scrie răspunsul sau apasă „Nu știu”." };
   if (["now", "old", "ship", "stoc"].includes(k) && !(n != null && n >= 0))
     return { no: "Aici merge doar un număr." };
   if (k === "now")
     return n > 0
-      ? { price: { now: String(n) }, rand: `${hUp(bani(n))}.` }
+      ? { price: { now: String(n) }, rand: `${item ? `${item}: ` : ""}${bani(n)}.` }
       : { no: "Prețul nu poate fi zero." };
   if (k === "old") {
     const now = moneyNum(P.now) ?? moneyIn([doc.head, adText(doc)].join("\n"))[0];
@@ -673,7 +752,9 @@ function fAnswer(doc, k, said) {
     return {
       price: { now: String(now), old: String(n), min30: String(n) },
       confirm: { pret: true },
-      rand: `Acum ${bani(now)}, înainte ${bani(n)}: −${pct}%.`,
+      rand: item
+        ? `${item}: acum ${bani(now)}, înainte ${bani(n)}, −${pct}%.`
+        : `Acum ${bani(now)}, înainte ${bani(n)}: −${pct}%.`,
       ...(had && Math.abs(had - pct) > 1
         ? { spune: `Iese −${pct}%, nu −${had}%. Am scris cât iese.` }
         : {}),
@@ -840,6 +921,11 @@ function fWhen(doc, x) {
   const before = text.slice(0, i).split(" ").filter(Boolean).length;
   return `secunda ${Math.max(1, Math.round((before / all) * (fnum(doc.dur) || all / 2.5)))}`;
 }
+/* de unde se știu pașii; fără nicio lege în spate sunt doar o părere, și asta se spune */
+const fDin = (laws, what) =>
+  laws.length
+    ? `Știut din studii cu ${capDin(laws) || "oameni"}. ${what} n-a măsurat nimeni.`
+    : "Pașii ăștia sunt o părere, nu vin dintr-un studiu.";
 const fSame = (a, b) => flatR(String(a || "")).trim() === flatR(String(b || "")).trim();
 function fBrain(doc) {
   const { L: all, left } = fCapOf(doc),
@@ -900,7 +986,10 @@ function fBrain(doc) {
     };
   return {
     titlu: F_HEAD[kind],
-    din: `Știut din studii cu ${capDin(L.map((x) => x.law).filter(Boolean))}. Pe ${film ? "filmul tău" : kind === "clip" ? "clipul tău" : lowFirst(fName(doc))} n-a măsurat nimeni.`,
+    din: fDin(
+      L.map((x) => x.law).filter(Boolean),
+      `Pe ${film ? "filmul tău" : kind === "clip" ? "clipul tău" : lowFirst(fName(doc))}`,
+    ),
     cand: film ? "A doua zi" : kind === "clip" ? "După ce trece mai departe" : "După o secundă",
     /* când rămâne același lucru, nu se spune de două ori */
     ramane: { acum: left, nou: own || fSame(F.ramane, left) ? "" : F.ramane || "" },
@@ -1012,6 +1101,16 @@ const hWord = (raw) => {
 };
 
 /* ---------- fișa întreagă ---------- */
+/* De ce lipsește varianta nouă, când nu mai e nimic de așteptat: altfel omul apasă „Continuă” și nu vine nimic. */
+function fWhy(doc, noua, half, numar) {
+  const O = isFilm(doc) ? hA(doc).state?.open : null,
+    why = O?.s === "skip" && typeof O.m === "string" ? O.m : "";
+  if (why && !/Claude nu e disponibil/.test(why) && !noua?.film?.incep && !noua?.film?.final)
+    return `Începutul nu l-am rescris: ${lowFirst(hDot(why))}`;
+  return !noua && !half && !S.sample
+    ? `Aici n-am AI, deci varianta nouă n-o pot scrie. ${numar.length ? "Îți spun mai jos ce schimbi tu." : "Din ce se poate număra, nu e nimic de schimbat."}`
+    : "";
+}
 function hCard(raw) {
   const doc = hTidy(raw),
     fel = isAd(doc) ? doc.kind : isFilm(doc) ? "film" : "clip",
@@ -1019,6 +1118,8 @@ function hCard(raw) {
     half = hHalf(doc),
     noua = fNew(doc),
     stiut = fKnow(doc),
+    /* un film cu textul îmbunătățit, dar fără început nou, mai are de lucru la el */
+    numar = noua && !(noua.film && !noua.film.incep && !noua.film.final) ? [] : fCount(doc),
     ask = fAsk(doc),
     now = noua ? [noua.copie, noua.tot].join("\n") : "",
     strong = hA(doc).rewrite?.strong,
@@ -1033,9 +1134,10 @@ function hCard(raw) {
     felul: hLabel(fel),
     data: String(hA(doc).atISO || doc.day || ""),
     noua,
+    fara: fWhy(doc, noua, half, numar),
     prinde: F.prinde ? { t: F.prinde, lege: law } : null,
     stiut,
-    numar: noua ? [] : fCount(doc),
+    numar,
     intreb: ask,
     creier: fBrain(doc),
     mana: fHand(doc, ask),
@@ -1139,7 +1241,7 @@ function hPass(d) {
               : fel === "film"
                 ? F_HEAD.film
                 : F_HEAD.text,
-          din: `Știut din studii cu ${capDin(pasi.map((x) => x.lege?.id).filter(Boolean)) || "oameni"}. Pe ce ai făcut tu n-a măsurat nimeni.`,
+          din: fDin(pasi.map((x) => x.lege?.id).filter(Boolean), "Pe ce ai făcut tu"),
           cand:
             fel === "film"
               ? "A doua zi"
@@ -1179,6 +1281,8 @@ function hPass(d) {
 const fAles = new Map();
 /* ce i se spune omului sub întrebare, după un răspuns */
 const fSpus = new Map();
+/* de ce n-a ajuns ultimul răspuns în bază; întrebarea poate să fi plecat, deci stă separat de ea */
+const fNesalvat = new Map();
 const fShown = (c) => {
   const L = [c.noua, ...(c.noua.alte || [])];
   return L[(fAles.get(c.ref) || 0) % L.length];
@@ -1191,19 +1295,32 @@ const fLege = (l) =>
     : "";
 const fRow = (r) =>
   `<p class="${[r.big && "big", r.nou && "pus", r.pas && !r.buton && "pas"].filter(Boolean).join(" ")}">${r.poza ? '<span class="pe">pe poză</span> ' : ""}${r.buton ? `<span class="buton">${esc(r.t)}</span>` : hGaps(r.t)}</p>`;
-function fNewHtml(c, poze) {
-  const v = c.noua;
-  /* butonul „Continuă” stă doar în discuție; din listă se ajunge la reluare prin „Vezi tot” */
+/* Când a ieșit varianta lui: cine a ales era închipuit de AI, iar asta se spune chiar aici. */
+const fOwnNote = (v) =>
+  `<p class="small">${v.cadre ? "Câțiva oameni închipuiți de AI au citit variantele fără să știe care e a ta; la ei a ieșit prima a ta." : "Un om închipuit de AI a citit variantele fără să știe care e a ta și a ales-o pe a ta."}${v.umblat ? " Am umblat doar unde se putea strânge." : ""}</p>`;
+/* Cine nu poate termina analiza (doar se uită sau n-are AI) nu e trimis la un buton care nu există. Butonul „Continuă” stă doar
+   în discuție; din listă se ajunge la reluare prin „Vezi tot”. */
+const fRest = (continua) =>
+  S.db && !S.canEdit
+    ? "O poate termina doar cine a făcut analiza."
+    : !S.sample
+      ? "Aici n-am AI cu care s-o termin."
+      : continua
+        ? "Apasă „Continuă” și o termin."
+        : "Apasă „Vezi tot”, iar de acolo o termin cu o apăsare.";
+function fNewHtml(c, poze, continua = false) {
+  const v = c.noua,
+    fara = c.fara ? `<p class="small">${esc(c.fara)}</p>` : "";
   if (!v)
-    return c.half
-      ? `<section class="noua"><h3 class="k new">Mai am puțin</h3><p>Varianta nouă n-a apucat să vină. Apasă ${c.continua ? "„Continuă” și o termin" : "„Vezi tot”, iar de acolo o termin cu o apăsare"}.</p></section>`
-      : "";
+    return c.fara
+      ? `<section class="noua">${fara}</section>`
+      : c.half
+        ? `<section class="noua"><h3 class="k new">Mai am puțin</h3><p>Varianta nouă n-a apucat să vină. ${fRest(continua)}</p></section>`
+        : "";
   const ref = esc(c.ref),
     copy = (what, label = "Copiază", ghost) =>
       `<button type="button" class="${ghost ? "ghost" : "acc"}" data-h-copy="${ref}"${what ? ` data-ce="${what}"` : ""}>${label}</button>`,
-    note = v.own
-      ? `<p class="small">Un cititor care nu știa a cui e a ales-o pe a ta. Am umblat doar unde se putea strânge.</p>`
-      : "";
+    note = v.own ? fOwnNote(v) : "";
   let body = "",
     acts = copy();
   if (v.google) {
@@ -1219,7 +1336,10 @@ function fNewHtml(c, poze) {
       S1 = X.incep.split(/(?<=[.!?…”])\s+(?=[\p{Lu}„])/u),
       own = (t, at) => (t ? `<p class="small">${at} rămân vorbele tale: „${esc(t)}”</p>` : "");
     body = `${X.incep ? `<div class="newtext"><p class="big">${esc(S1.slice(0, 2).join(" "))}</p>${S1.length > 2 ? `<p>${esc(S1.slice(2).join(" "))}</p>` : ""}</div>${own(X.dupa, "Imediat după")}${X.revine ? `<p class="small">Scena asta revine la ${esc(X.revine.la)}. Ca să nu se audă de două ori, acolo merge mai departe așa: „${esc(X.revine.t)}”</p>` : ""}` : ""}${X.final ? `${X.incep ? "<h4>Și ultimele cuvinte</h4>" : ""}<div class="newtext"><p>${esc(X.final).replace(/\n+/g, "<br>")}</p></div>${own(X.inainte, "Chiar înainte")}` : ""}`;
-    acts = `${X.incep ? copy("", v.own ? "Copiază" : "Copiază începutul") : ""}${X.final ? copy("final", "Copiază sfârșitul", !!X.incep) : ""}${v.tot ? copy("tot", "Copiază tot filmul", true) : ""}`;
+    const whole = !X.incep && !X.final;
+    if (whole)
+      body = `<p>Am schimbat ${hCount(X.locuri, "un loc", "locuri")} din text. Îl iei întreg de aici, iar ce s-a schimbat vezi la „Vezi tot”.</p>${fara}`;
+    acts = `${X.incep ? copy("", v.own ? "Copiază" : "Copiază începutul") : ""}${X.final ? copy("final", "Copiază sfârșitul", !!X.incep) : ""}${v.tot ? copy("tot", "Copiază tot filmul", !whole) : ""}`;
   } else if (v.poza) {
     const p = v.poza,
       src = poze?.[0],
@@ -1319,20 +1439,21 @@ function fOther(c) {
     },
   };
 }
-function hCardHtml(card, { chips = true, poze = null } = {}) {
+function hCardHtml(card, { chips = true, poze = null, continua = false } = {}) {
   const c = fOther(card),
     slug = c.ref.split("/")[1];
   return `<div class="fisa" data-stare="${esc(c.stare)}">
-${fNewHtml(c, poze)}
+${fNewHtml(c, poze, continua)}
 ${c.prinde ? `<section class="prinde"><h3 class="k">De ce prinde</h3><p>${esc(fEnd(c.prinde.t))}</p>${fLege(c.prinde.lege)}</section>` : ""}
 ${c.stiut.length ? `<section class="stiut"><h3 class="k">De știut</h3>${c.stiut.map((t) => `<p>${esc(t)}</p>`).join("")}</section>` : ""}
 ${fList("Ce schimbi acum", "mana", c.numar || [])}
+${fNesalvat.get(c.ref) ? `<p class="warn" role="status">${esc(hUp(hDot(fNesalvat.get(c.ref))))}</p>` : ""}
 ${fAskHtml(c)}
 ${fBrainHtml(c, poze)}
 ${fList("Și mai tare, cu mâna ta", "mana", c.mana)}
 ${fList("Asta ai făcut bine", "bine", c.bun)}
 ${c.scos.length ? `<p class="small scos">N-au mai intrat: ${esc(c.scos.map((t) => `„${t}”`).join(", "))}. Vrei vreuna înapoi? Scrie-mi.</p>` : ""}
-${c.taie ? `<p class="small scos">Poți tăia fără să pierzi nimic: propozițiile ${c.taie.de_la}–${c.taie.pana_la}. ${esc(hUp(hDot(c.taie.de_ce)))}</p>` : ""}
+${c.taie?.de_la && c.taie.pana_la ? `<p class="small scos">Poți tăia fără să pierzi nimic: propozițiile ${esc(c.taie.de_la)}–${esc(c.taie.pana_la)}.${c.taie.de_ce ? ` ${esc(hUp(hDot(c.taie.de_ce)))}` : ""}</p>` : ""}
 ${chips && c.intrebari.length ? `<div class="chips" role="group" aria-label="Întreabă-mă"><span class="small">Întreabă-mă:</span>${c.intrebari.map((q) => `<button type="button" data-h-ask="${esc(q)}" data-h-ref="${esc(c.ref)}">${esc(q)}</button>`).join("")}</div>` : ""}
 ${c.tot ? `<div class="row"><button type="button" class="ghost" data-open="${esc(slug)}">Vezi tot</button></div>` : c.de_unde ? `<p class="small">A trecut prin Nous în altă parte: ${esc(c.de_unde)}.</p>` : ""}
 </div>`;
@@ -1353,6 +1474,8 @@ async function fSend(ref, k, said, skip = false) {
     putRulesR(next);
     adRescore(next);
     await adChange(doc, { price: next.price, confirm: next.confirm, analysis: next.analysis });
+    if (S.flash?.slug === doc.slug) fNesalvat.set(ref, S.flash.m);
+    else fNesalvat.delete(ref);
   }
   renderHome();
 }
