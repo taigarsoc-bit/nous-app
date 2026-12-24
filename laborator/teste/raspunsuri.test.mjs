@@ -212,6 +212,41 @@ describe("răspunsul la întrebarea de pe fișă", () => {
     assert.ok(home.fApply(his, "plus", "nu").ok);
     assert.equal(text(his), "Pe umăr\nRucsacul de oraș, 119 lei.");
   });
+  it("după „Nu, scoate”, fișa nu mai explică și nu mai întreabă nimic despre ce a plecat", () => {
+    for (const t of ["buzunarul ascuns", "Cheile stau în buzunarul ascuns."]) {
+      const doc = claim({
+          body: "Rucsac de oraș cu loc pentru laptop. Cheile stau în buzunarul ascuns. 119 lei.",
+          plus: [{ t, q: "Are buzunar ascuns?" }],
+        }),
+        R = doc.analysis.rewrite;
+      doc.analysis.look.cap = [
+        { see: "Rucsac de oraș", what: "știe ce e", why: "scrie", ok: true },
+        { see: "119 lei", what: "știe cât dă", why: "scrie" },
+      ];
+      R.fisa = {
+        prinde: "Se vede cu laptopul la locul lui.",
+        pasi: [{ nou: "Știe că are cheile în buzunarul ascuns" }, { nou: "Vede prețul" }],
+        ramane: "un buzunar ascuns pentru chei",
+        bun: [],
+        intreb: {
+          q: "Câte chei încap în buzunarul ascuns?",
+          rand: "În buzunarul ascuns încap ___ chei.",
+          dupa: "",
+        },
+        proba: "Pune cheile în buzunarul ascuns.",
+      };
+      R.image = { keep: [], change: ["Arată de aproape buzunarul ascuns."], text: null };
+      const old = structuredClone(R.fisa);
+      assert.ok(home.fApply(doc, "plus", "nu").ok);
+      const c = home.hCard(doc);
+      assert.equal(c.intreb, null);
+      assert.doesNotMatch(JSON.stringify(c), /ascuns/);
+      assert.match(JSON.stringify(c), /la locul lui[^]*Vede prețul/);
+      // O fișă venită după răspuns nu aduce înapoi întrebarea.
+      R.fisa = old;
+      assert.equal(home.fAsk(doc), null);
+    }
+  });
   it("fără primul rând, îi ia locul o idee curată; cea stricată nu se mai oferă", () => {
     const wool = { t: "Căptușit cu lână", q: "Are căptușeală de lână?" },
       doc = claim({ head: "Căptușit cu lână", body: "119 lei.", plus: [wool] }, [

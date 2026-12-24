@@ -749,8 +749,14 @@ function fAsk(doc) {
   /* ce spune varianta și n-a scris nicăieri: „da” o lasă, „nu” o scoate */
   const p = hObjs(R.main?.plus).find((x) => x.q);
   if (p) return { k: "plus", q: p.q, t: String(p.t).replace(/\s+\/\s+/g, " "), da: true };
-  const f = fFisaOf(doc).intreb;
-  return f?.q && f.rand && !done.has("fapt") && fRandBun(doc, f)
+  const f = fFisaOf(doc).intreb,
+    no = adDenied(R);
+  return f?.q &&
+    f.rand &&
+    !done.has("fapt") &&
+    /* omul a spus că așa ceva nu are: nu se mai întreabă câte încap în el */
+    !(no.length && [f.q, f.rand].some(adEchoes(R, doc, no))) &&
+    fRandBun(doc, f)
     ? { k: "fapt", q: f.q, rand: f.rand, dupa: f.dupa, cum: fFisaOf(doc).proba || "" }
     : null;
 }
@@ -881,6 +887,7 @@ function fPlus(doc, yes) {
   if (isObj(R.image) && adTelling([R.image.text], p.t, doc).size)
     R.image = { ...R.image, text: null };
   R.zis = zis;
+  adForget(R, doc, adDenied(R));
   /* fișa cita poate chiar vorbele plecate */
   if (isObj(R.fisa))
     R.fisa = {

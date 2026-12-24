@@ -1193,6 +1193,40 @@ function adSwap(ctx, piece, y) {
    arată doar ce are, iar R.nofisa ține minte de ce n-a venit, ca reluarea s-o ceară doar pe ea. */
 const adNow = (R) =>
   [R.image?.text, R.set ? R.main.body : adWholePiece(R.main)].filter(Boolean).join("\n");
+/* vorbele la care omul a spus „nu” */
+const adDenied = (R) =>
+  (Array.isArray(R?.zis) ? R.zis : []).filter((z) => isObj(z) && z.t && !z.da).map((z) => z.t);
+/* Un rând despre variantă mai vorbește de ceva plecat din ea? Se caută doar vorbele care nu mai sunt nicăieri, nici la autor:
+   „Câte chei încap în buzunarul ascuns?” vorbește de „Cheile stau în buzunar ascuns”. */
+function adEchoes(R, doc, gone) {
+  const known = adStems([adWrote(doc), adNow(R)].join("\n")),
+    lost = gone.map((g) => [g, adStems(g).filter((x) => !comune([x], known).length)]);
+  return (t) =>
+    !!txtOf(t) &&
+    lost.some(([g, L]) =>
+      L.length ? comune(L, adStems(t)).length * 2 >= L.length : adTelling([t], g, doc).size > 0,
+    );
+}
+/* Fișa se scrie odată cu a doua citire, deci poate explica și întreba despre ce a plecat între timp. gone: vorbele plecate. */
+function adForget(R, doc, gone) {
+  if (!gone.length) return;
+  const off = adEchoes(R, doc, gone),
+    keep = (L) => (Array.isArray(L) ? L.filter((t) => !off(t)) : L);
+  if (isObj(R.fisa)) {
+    const { prinde, intreb, pasi, ramane, proba } = R.fisa;
+    /* scris gol, nu șters: baza de date unește ce e nou cu ce era */
+    R.fisa = {
+      ...R.fisa,
+      ...(off(prinde) ? { prinde: "", lege: "" } : {}),
+      ...(isObj(intreb) && [intreb.q, intreb.rand].some(off) ? { intreb: null } : {}),
+      pasi: (Array.isArray(pasi) ? pasi : []).map((x) => (isObj(x) && !off(x.nou) ? x : null)),
+      ramane: off(ramane) ? "" : ramane,
+      proba: off(proba) ? "" : proba,
+    };
+  }
+  if (isObj(R.image)) R.image = { ...R.image, change: keep(R.image.change) };
+  if (R.changed) R.changed = keep(R.changed);
+}
 async function stepFisa(ctx, R) {
   if (R.due || (!R.set && !adPieces(R).length)) return;
   try {
@@ -1214,7 +1248,8 @@ async function stepFisa(ctx, R) {
     R.nofisa = errMsg(err);
   }
 }
-async function adSecondLook(ctx, R) {
+/* off adună ce s-a schimbat singur în varianta de sus */
+async function adSecondLook(ctx, R, off = []) {
   /* cele citite deja nu se mai citesc: omul poate să fi răspuns la întrebările lor */
   const list = adPieces(R).filter((x) => !Array.isArray(x.plus));
   if (!list.length) return "";
@@ -1238,7 +1273,7 @@ async function adSecondLook(ctx, R) {
           (y) => isObj(y) && txtOf(y.ce) && has(y.ce) && !(words(y.ce).length > 2 && mine(y.ce)),
         )
         .slice(0, 6)
-        .filter((y) => !adSwap(ctx, piece, y))
+        .filter((y) => !(adSwap(ctx, piece, y) && (piece !== R.main || off.push(y.ce))))
         /* un schimb de mai sus poate să fi luat cu el și vorba asta */
         .filter((y) => has(y.ce))
         .map((y) => ({
@@ -1462,14 +1497,21 @@ async function stepRewriteR(ctx, only) {
     }
   }
   /* amândouă au nevoie doar de varianta gata, deci pleacă odată */
-  const [unread] = await Promise.all([
-    adSecondLook(ctx, R),
-    R.fisa && !R.nofisa ? null : stepFisa(ctx, R),
-  ]);
+  const off = [],
+    [unread] = await Promise.all([
+      adSecondLook(ctx, R, off),
+      R.fisa && !R.nofisa ? null : stepFisa(ctx, R),
+    ]);
+  const told = !!R.fisa?.prinde,
+    tidy = () => {
+      adForget(R, ctx.doc, [...off, ...adDenied(R)]);
+      R.fisa = fisaAcum(R.fisa, adNow(R));
+    };
+  if (R.fisa) tidy();
   /* a doua citire a schimbat chiar vorbele despre care vorbea fișa: se mai scrie o dată */
-  if (R.fisa?.prinde) {
-    R.fisa = fisaAcum(R.fisa, adNow(R));
-    if (!R.fisa.prinde) await stepFisa(ctx, R);
+  if (told && !R.fisa.prinde) {
+    await stepFisa(ctx, R);
+    tidy();
   }
   if (unread) R.unread = unread;
   else delete R.unread;

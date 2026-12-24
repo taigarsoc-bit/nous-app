@@ -890,6 +890,28 @@ describe("un pas picat nu strică ce a venit înainte", () => {
       assert.deepEqual([R.main.head, R.main.body, R.main.plus.length], [titlu, text, 1], ce);
     }
   });
+  it("ce s-a schimbat singur în variantă pleacă și din explicație, și din întrebare", async () => {
+    const intreb = {
+        q: "Câte chei încap în buzunarul ascuns?",
+        rand: "În buzunarul ascuns încap ___ chei.",
+      },
+      { R, asked } = await rewrite({
+        final: final({ text: "Cheile stau în buzunarul ascuns. 119 lei, livrarea 19 lei." }),
+        citire: {
+          variante: [{ i: 1, plus: [{ ce: "în buzunarul ascuns", in_loc: "în rucsac" }] }],
+        },
+        fisa: fisa({
+          ramane: "un buzunar ascuns",
+          intreb,
+          proba: "Pune cheile în buzunarul ascuns.",
+        }),
+      });
+    assert.equal(R.main.body, "Cheile stau în rucsac. 119 lei, livrarea 19 lei.");
+    assert.deepEqual([R.fisa.ramane, R.fisa.intreb, R.fisa.proba], ["", null, ""]);
+    // Ce nu vorbea de el rămâne, deci fișa nu se mai cere o dată.
+    assert.equal(R.fisa.prinde, fisa().prinde);
+    assert.equal(asked.filter((x) => x === "fisa").length, 1);
+  });
   it("la o pagină, un schimb nu lipește primul ecran de rest", async () => {
     const doc = make({ kind: "pagina-produs", raw: `${TEXT}\nHusa se scoate.` }),
       { R } = await rewrite(
