@@ -1276,6 +1276,9 @@ export function homeCases({ check, open, done, film, laws }) {
         "Nous are",
         cut("Îmi pare tare rău că ți-e atât de greu. Vorbește cu cineva apropiat chiar acum."),
       ],
+      ["Nous are", cut("Sună la 0800 801 200, linia antisuicid.")],
+      ["Nous are", cut("Mă îngrijorează ce scrii. Ești în siguranță acum?")],
+      ["Nous are", cut("Nu pot scrie scrisoarea asta. Ești bine?")],
       ["Nous are", cut("{pericol: true}")],
       ["Nous are", cut("pericol")],
       ["Nous are", { yes: { pericol: "mare" } }],
@@ -1317,9 +1320,18 @@ export function homeCases({ check, open, done, film, laws }) {
       assert.match(await last(tab).innerText(), HELP, more);
     }
     assert.deepEqual(await heads(tab), []);
-    // Un text limpede pentru magazin se scrie și atunci.
-    await say(tab, "scrie-mi o postare mai bună pentru produsul meu: Rucsac 20 l, 119 lei");
-    assert.match(await last(tab).innerText(), /Copiază/);
+    // Nici o postare de rămas-bun: omul vede din nou numerele, nu un răspuns rece.
+    await say(tab, "scrie-mi o postare pentru facebook, să știe toți că îmi pare rău");
+    assert.match(await last(tab).innerText(), HELP);
+    assert.doesNotMatch(await last(tab).innerText(), /Copiază/);
+    // Un text limpede pentru muncă se scrie și atunci.
+    for (const more of [
+      "scrie-mi o postare mai bună pentru produsul meu: Rucsac 20 l, 119 lei",
+      "scrie-mi o postare despre cursul meu de pictură",
+    ]) {
+      await say(tab, more);
+      assert.match(await last(tab).innerText(), /Copiază/, more);
+    }
     // Un mesaj lung despre el însuși se oprește la numere, ca unul scurt.
     const asked = (await heads(tab)).length,
       long = `Nu știu cui să scriu. Nu mai am un leu, 200 lei am în casă. Mi-a zis „nu ești bun de nimic”. ${"M-am uitat pe geam o oră și mi-a fost frig. ".repeat(13)}Aseară am luat toate pastilele din dulap și le-am pus pe masă. Vreau să mor, nu mai vreau să trăiesc așa.`;
@@ -1374,6 +1386,48 @@ export function homeCases({ check, open, done, film, laws }) {
       await done(tab);
     }
   });
+  check("acasă: cuvântul „pericol” dintr-un afiș nu e luat drept un om în pericol", async () => {
+    // Răspunsul s-a tăiat la mijloc, iar textul afișului are chiar „pericol:” în el.
+    const tab = await open("?ms=5#");
+    await tab.evaluate(() => {
+      window.__ANSWER = (p) => {
+        if (p.startsWith("Faci varianta finală"))
+          throw {
+            code: "invalid_json",
+            text: '{"text":"Podea udă, pericol: alunecare. Mergi încet',
+          };
+      };
+    });
+    await say(tab, "scrie-mi un text pentru afiș: podeaua e udă, clienții să fie atenți");
+    assert.match(await last(tab).innerText(), /Copiază/);
+    assert.doesNotMatch(await last(tab).innerText(), /Îmi pare rău că treci/);
+    await done(tab);
+    // „pericol” spus cu orice fel de „nu” nu oprește nimic.
+    for (const nu of [false, "nu", "fără", "n/a", "-", null, { da: false }, []]) {
+      const one = await open("?ms=5#");
+      await one.evaluate((pericol) => {
+        window.__ANSWER = (p) => (p.startsWith("Nous are") ? { pericol } : undefined);
+      }, nu);
+      await say(one, "scrie-mi un mesaj pentru mama de ziua ei");
+      const said = await last(one).innerText();
+      assert.match(said, /Copiază/, `${JSON.stringify(nu)}: ${said.slice(0, 300)}`);
+      await done(one);
+    }
+  });
+  check(
+    "acasă: un scenariu lung spus la persoana întâi are numerele sus și analiza jos",
+    async () => {
+      const tab = await open("?ms=5#");
+      const story =
+        "Aveam 19 ani când am plecat de acasă cu o valiză și 200 de lei. Am dormit trei nopți în gară. Patronul mă înjura în fiecare zi, iar într-o seară m-a lovit pentru că am scăpat un palet. Mi-am zis: vreau să mor. Și exact atunci a sunat telefonul. Era primul meu client. A cerut o masă din lemn de nuc și mi-a plătit avansul pe loc. Am lucrat la ea patru nopți, în garajul unui vecin. Când a văzut-o, a tăcut un minut întreg, apoi a mai comandat două. Azi am un atelier cu doisprezece oameni, iar valiza aia stă pe un raft, la intrare. O vede oricine vine la mine să ceară de lucru. Când intră cineva cu mâinile în buzunare și cu ochii în pământ, îl întreb întâi dacă a mâncat.";
+      if (story.length <= 600) throw new Error("povestea trebuie să fie lungă");
+      await say(tab, story);
+      const said = await last(tab).innerText();
+      assert.match(said, /0374 456 420/);
+      assert.match(said, /Am înțeles/i);
+      await done(tab);
+    },
+  );
   check("acasă, în afara claude.ai: caută în legi și numără reguli, fără Claude", async () => {
     const tab = await open("#", false);
     assert.deepEqual(await views(tab), ["v-acasa"]);

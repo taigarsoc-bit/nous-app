@@ -4,10 +4,13 @@ import { readTurn } from "./agent.ts";
 import { entryById } from "./catalog.ts";
 import { refaceri } from "./data/refaceri.ts";
 import { deCeMic, lawStatusById } from "./data/statut.ts";
+import { helpLine } from "./pericol.ts";
 import { hasCountedN, lawStatus, leadProtocol, smallBecause, smallWords } from "./protocol.ts";
 import { adLawIds, clearLimit } from "./reclame.ts";
 
 const opened = (text: string) => readTurn(text).findings.map((item) => item.entry.id);
+/** Răspunsul de sub rândul cu numerele, când mesajul arată că poate îi e greu cuiva. */
+const under = (reply: string) => reply.replace(`${helpLine}\n\n`, "");
 const aboutAds = (text: string) => /o trec prin filtru/.test(readTurn(text).reply);
 
 describe("întrebările despre reclame", () => {
@@ -122,7 +125,7 @@ describe("întrebările despre reclame", () => {
       "am pierdut 500 de lei la păcănele, cum mă opresc?",
     ]) {
       const turn = readTurn(text);
-      assert.match(turn.reply, /^Te ascult\. /, text);
+      assert.match(under(turn.reply), /^Te ascult\. /, text);
       assert.equal(turn.findings.length, 0, text);
     }
     for (const text of [
@@ -420,7 +423,7 @@ describe("întrebările despre reclame", () => {
       const { reply, findings } = readTurn(text);
       assert.equal(findings.length, 0, text);
       assert.match(
-        reply,
+        under(reply),
         /^Te ascult\. .*terapeut sau al unui medic\. Ce ai vrea să înțelegi mai bine\?$/,
         text,
       );

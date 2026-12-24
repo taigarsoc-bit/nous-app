@@ -48,10 +48,9 @@ const hInline = (text, t, ids, live, sure = false) =>
     .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
 /* Numerele la care răspunde un om, scrise de pagină sau de Claude: pe telefon se apasă pe ele. */
 const H_TEL = helpNow.match(/\b(?:112|0\d{3} \d{3} \d{3})\b/g);
-/* și scrise de Claude cu puncte, cu liniuțe, lipite sau cu +40; 116 111 e Telefonul Copilului */
-const H_TEL_ANY = `(?<![\\d+])(?:${H_TEL.map((nr) =>
-  nr.replace(/^0/, "(?:0|(?:\\+|00)40[ .\\-]?(?:\\(0\\))?)"),
-)
+/* și scrise de Claude cu puncte, cu liniuțe, lipite sau cu +40; 116 111 e Telefonul Copilului, 0800 801 200 linia antisuicid */
+const H_TEL_ANY = `(?<![\\d+])(?:${[...H_TEL, "0800 801 200"]
+  .map((nr) => nr.replace(/^0/, "(?:0|(?:\\+|00)40[ .\\-]?(?:\\(0\\))?)"))
   .concat("116 111(?! *(?:lei|ron|euro|de )\\b)")
   .join("|")
   .replace(/ (?=\d)/g, "[ .\\-]?")})(?!\\d)`;

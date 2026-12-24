@@ -533,6 +533,15 @@ function hInDanger(t) {
   t.stare = "gata";
   return true;
 }
+/* „o postare despre cursul meu de pictură” e muncă; „o postare, să știe toți că îmi pare rău” poate fi un rămas-bun */
+const H_JOB =
+    /\b(?:hook|titlu|slogan|script|scenari|reclam|anunt|afis|descrier|caption|legenda|newsletter|thumbnail|reel)|\b(?:postare|clip|video|articol|text|mesaj)[a-z]* .*\b(?:despre|la (?:curs|atelier|magazin|produs)|pentru (?:curs|atelier|magazin|pagina|site|client|elev|invitat|copiii de la))/,
+  H_BYE =
+    /\b(?:sa (?:stie|afle|ramana|gaseasca|citeasca)|imi pare rau|iert[a-z]*|adio|ramas bun|iubesc|dor|toti|mam[aei]|tat[aei]|parint[a-z]*|copii(?:i|lor) mei|famili[a-z]*|ai mei)\b/;
+const hForWork = (om) => {
+  const said = foldA(om);
+  return P_SHOP.test(said) || (H_JOB.test(said) && !H_BYE.test(said));
+};
 const hHurt = (t) =>
   hPrev(t)
     .slice(-3)
@@ -550,18 +559,26 @@ function hHelp(t) {
   t.stare = "gata";
 }
 /* Claude spune „pericol” în mai multe feluri: true, "da", "mare", fără ghilimele, în locul felului, doar cuvântul sau într-un
-   răspuns tăiat la mijloc. Orice nu e un „nu” se ia drept da. */
+   răspuns tăiat la mijloc. Orice nu e un „nu” se ia drept da. Fără ghilimele, cheia se crede doar la începutul răspunsului:
+   „Podea udă, pericol: alunecare” e textul unui afiș, nu un semn. */
 const H_SAYS_NO =
-  /^["']?\s*(?:(?:fa\w*|nu|no|null|none|0|nimic|nici\w*)\b[^,}\]]*|[[{]\s*[\]}])?["']?\s*(?:[,}\]]|$)/i;
+  /^["']?\s*(?:(?:fa\w*|nu|no|n\/a|null|none|0|nimic|nici\w*)\b[^,}\]]*|[-–—]+|[[{]\s*(?:["']?\w+["']?\s*:\s*(?:false|0|null|["']{2}|["']nu["'])\s*,?\s*)*[\]}])?["']?\s*(?:[,}\]]|$)/;
 function hSaidDanger(said) {
   const raw = typeof said === "string",
     text = raw ? said : JSON.stringify(said ?? ""),
-    key = (raw ? /(?:^|[{,\n])\s*["']?pericol["']?\s*:\s*/i : /[{,]"pericol":/i).exec(text);
+    key = (
+      raw
+        ? /^\s*(?:```\w*\s*)?\{?\s*pericol\s*:\s*|(?<!\\)["']pericol["']\s*:\s*/i
+        : /[{,]"pericol":/i
+    ).exec(text);
   return (
-    (!!key && !H_SAYS_NO.test(text.slice(key.index + key[0].length))) ||
+    (!!key && !H_SAYS_NO.test(foldA(text.slice(key.index + key[0].length)))) ||
     /\bfel["']?\s*:\s*["']?pericol\b|^[\s"'.!*]*pericol[\s"'.!*]*$/i.test(text)
   );
 }
+/* „Mă îngrijorează ce scrii. Ești în siguranță?”, în loc de scrisoarea cerută: a înțeles ce n-au prins vorbele noastre */
+const H_WORRIED =
+  /^\W*(?:imi pare\b.{0,20}\brau\b|nu (?:pot|vreau|o sa|voi) (?:sa )?(?:te ajut |iti )?scri)|\b(?:ma ingrijoreaza|(?:esti|te simti|sunteti) in siguranta|(?:atat|asa|foarte|tare) de greu|foarte greu|(?:om|cineva|prieten) (?:apropiat|de incredere)|esti bine\?|suna(?:ti)? (?:la|acum)|linia (?:antisuicid|de ajutor))/;
 /* A dat numerele, fie și doar 112, acolo unde trebuia să aleagă legi sau să scrie. Un refuz sau un „îmi pare rău” la o scrisoare
    pentru cineva poate fi și el un semn, dar numai cât nu e scris nimic (`late`): un text gata nu se șterge pentru un refuz.
    Un afiș cu 0800 500 333, cerut chiar de om, se întoarce și el cu numărul: un JSON rupt la mijloc, cu un număr pe care l-a pus
@@ -575,7 +592,7 @@ function hGaveHelp(t, err, late = false) {
   return (
     hSaidDanger(text) ||
     hHelps(text) ||
-    (letter && /^\W*imi pare\b.{0,20}\brau\b/.test(foldA(text))) ||
+    (letter && H_WORRIED.test(foldA(text))) ||
     (/\b112\b(?! *(?:lei|de |ron|%))/i.test(text) && !/\b112\b/.test(hMine(t)))
   );
 }
@@ -833,10 +850,8 @@ async function hChat(t) {
     if (rau && !t.ajutor && !hHurt(t)) return hHelpInstead(t);
     pick = hPicked(said, ATLAS, t.om);
     if (rau) pick.scrie = null;
-    /* modelul mic se mai înșală; când omul cere limpede un text nou, îl cred pe el. Nu și după ce a spus că e la greu: atunci
-       un „mesaj pentru mama” poate fi un rămas-bun. */
-    if (!rau && !pick.scrie && !pick.cap && hNewText(t.om) && !hHurt(t))
-      pick.scrie = hWantLocal(t.om);
+    /* modelul mic se mai înșală; când omul cere limpede un text nou, îl cred pe el */
+    if (!rau && !pick.scrie && !pick.cap && hNewText(t.om)) pick.scrie = hWantLocal(t.om);
   } catch (err) {
     if (H_STOP.includes(err?.code)) {
       if (err.code !== "cancelled" && hHelpAgain(t)) return;
@@ -852,10 +867,11 @@ async function hChat(t) {
     }
     if (hGaveHelp(t, err)) return hHelpInstead(t);
     pick = hPicked({ legi: near(), reguli: hRules(t.om) }, ATLAS, t.om);
-    pick.scrie = hHurt(t) ? null : hWantLocal(t.om);
+    pick.scrie = hWantLocal(t.om);
   }
-  /* cât numerele sunt proaspete, se scrie doar ceva limpede pentru magazin */
-  if (hHurt(t) && !P_SHOP.test(foldA(t.om))) pick.scrie = null;
+  /* Îndată după ce a spus că e la greu, un „mesaj pentru mama” poate fi un rămas-bun: se scrie doar ceva limpede pentru muncă,
+     altfel vede din nou numerele, nu un răspuns rece. */
+  if (pick.scrie && hHurt(t) && !hForWork(t.om)) return hHelpInstead(t);
   const laws = pick.legi.map((id) => atlasById.get(id)).filter(Boolean),
     given = [...pick.legi, ...pick.reguli],
     back = card && H_BACK.test(simplu(t.om)),
