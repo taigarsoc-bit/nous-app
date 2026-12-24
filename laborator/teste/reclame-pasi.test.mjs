@@ -989,6 +989,37 @@ describe("un pas picat nu strică ce a venit înainte", () => {
         "husa de ploaie",
         1,
       ]),
+      // Ce schimbă vorba lui poate sta lângă ea sau după ea.
+      ...[
+        [
+          "Rucsac mare, 30 de litri. Rucsac mic, 15 litri.",
+          "Rucsac mic, 30 de litri.",
+          "30 de litri",
+        ],
+        [
+          "Rucsac mic și rucsac mare, cu buzunar pentru laptop doar la cel mare.",
+          "Rucsac mic, cu buzunar pentru laptop.",
+          "cu buzunar pentru laptop",
+        ],
+        [
+          "Modelul pentru femei, cu bretele căptușite moi. Modelul pentru bărbați, simplu.",
+          "Modelul pentru bărbați, cu bretele căptușite moi.",
+          "bretele căptușite moi",
+        ],
+        ...[
+          "Husa de ploaie costă 30 de lei în plus.",
+          "Husa de ploaie e 30 de lei.",
+          "Husa de ploaie s-a terminat.",
+          "Husa de ploaie, la cerere.",
+          "Husa de ploaie se cumpără de la magazin.",
+        ].map((x) => [x, "Primești și husa de ploaie.", "husa de ploaie"]),
+        ["Garanție 2 ani la fermoar.", "Garanție 2 ani la rucsac.", "Garanție 2 ani"],
+        [
+          "Livrare gratuită în oraș peste 200 de lei.",
+          "Livrare gratuită în oraș.",
+          "Livrare gratuită în oraș",
+        ],
+      ].map(([a, b, ce]) => [a, `${b} 119 lei.`, ce, 1]),
       // O propoziție a lui, cuvânt cu cuvânt, nu se întreabă niciodată.
       ["Husa de ploaie se vinde separat.", "Husa de ploaie se vinde separat.", "husa de ploaie", 0],
       ["Are husă.", "Are husă. 119 lei.", "husă", 0],

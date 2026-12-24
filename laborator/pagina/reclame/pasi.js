@@ -889,18 +889,18 @@ function adTry(s, bad, byRow) {
   if (byRow) return "";
   return adDropBits(s, bad) || adDropBits(plain, bad) || adDropBits(s, bad, R_AND);
 }
-/* cererea fără ce aduce în plus; dacă nu mai cheamă nicăieri, cererea scrisă de autor */
+const adBids = (t) =>
+  rFind(adFlat(t).replace(/ la comanda /g, " "), R_CALLS).length > 0 ||
+  /\w\.(?:ro|com|eu|net|md)\b|\b0\d{3}/.test(t);
+/* cererea scrisă de autor, dacă poate rămâne */
+const adHisCall = (doc, bad) =>
+  adSents(adText(doc)).find(
+    (t) => adBids(t) && words(t).length <= 15 && !moneyIn(t).length && !bad(t),
+  ) || "";
+/* cererea fără ce aduce în plus; dacă nu mai cheamă nicăieri, a lui */
 function adAct(ctx, act, bad) {
-  const asks = (t) =>
-      rFind(adFlat(t).replace(/ la comanda /g, " "), R_CALLS).length > 0 ||
-      /\w\.(?:ro|com|eu|net|md)\b|\b0\d{3}/.test(t),
-    left = adTry(act, bad);
-  if (left && asks(left)) return left;
-  return (
-    adSents(adText(ctx.doc)).find(
-      (t) => asks(t) && words(t).length <= 15 && !moneyIn(t).length && !bad(t),
-    ) || ""
-  );
+  const left = adTry(act, bad);
+  return left && adBids(left) ? left : adHisCall(ctx.doc, bad);
 }
 function adPrune(ctx, piece, brought, byRow, deep) {
   const bad = (k) => (t) => brought({ head: "", body: "", act: "", [k]: t }).length > 0,
@@ -1344,23 +1344,46 @@ function adTelling(list, said, exact = false) {
     want = flatR(whole).match(/\S+/g) || [],
     out = new Set(),
     all = list.flatMap((s, i) => (flatR(s).match(/\S+/g) || []).map((w) => [w, i])),
-    stems = exact ? [] : adStems(whole);
+    stems = exact ? [] : adStems(adFigures(whole));
   if (!want.length) return out;
   for (let k = 0; k + want.length <= all.length; k++)
     if (want.every((w, j) => all[k + j][0] === w))
       for (let j = 0; j < want.length; j++) out.add(all[k + j][1]);
   if (stems.length)
     list.forEach((s, i) => {
-      const has = adStems(s);
+      const has = adStems(adFigures(s));
       if (stems.every((w) => has.some((x) => adKin(w, x)))) out.add(i);
     });
   return out;
 }
+/* Ce face dintr-o vorbă o promisiune: „cel mai”, „singurul”, „niciodată”, „fără”, „100%”. „Rucsac ușor” nu spune „cel mai ușor
+   rucsac”. */
+const R_MAKERS =
+  / (?:(ce(?:l|a|i|le|lui|lei|lor) mai)|(singur(?:ul|a|ii|ele))|(niciodata)|(nu|n|nici)|(fara)|(mai (?=(?:[a-z]+ ){1,4}(?:decat|ca) )))(?= )/g;
+const adMakers = (t) => [
+  ...[...flatR(t).matchAll(R_MAKERS)].map((m) => m.findIndex((x, i) => i && x)),
+  ...percentIn(foldKeep(t)).map((v) => `${v}%`),
+];
+/* care dintre propoziții spun promisiunea asta, cu tot ce o face promisiune */
+function adVows(list, said) {
+  const makers = adMakers(said);
+  return new Set(
+    [...adTelling(list, said)].filter((i) => {
+      const has = makers.length ? adMakers(list[i]) : [];
+      return makers.every((m) => has.includes(m));
+    }),
+  );
+}
 /* propozițiile, luate și câte două: o promisiune poate începe într-una și se poate termina în cealaltă */
 const adTold = (text, said) => {
   const S = adSents(text);
-  return adTelling([...S, ...S.slice(1).map((s, i) => `${S[i]} ${s}`)], said).size > 0;
+  return adVows([...S, ...S.slice(1).map((s, i) => `${S[i]} ${s}`)], said).size > 0;
 };
+/* cuvintele care nu promit nimic: numele măsurii sau al rubricii, verbele cu care se spune o cifră și limitele */
+const F_SIMPLE =
+  "greutate lungime latime inaltime adancime grosime capacitate volum util total net durata autonomie marime dimensiune diametru putere portie cantitate temperatura varsta vechime gramaj continut contine pachet material compozitie adresa program termen lucru ridicare personala culoare numar interior gata copt inchis deschis incap incape intra cantareste tine dureaza arde duce rezista vine vin primesti iese ies costa coace gasesti ajunge numai putin aproximativ aproape circa vreo minim maxim"
+    .split(" ")
+    .map(radacina);
 /* o cifră cu unitatea ei: „10 ani”, „20 de litri” */
 const R_MASURA =
   /(\d[\d.,]*)\s*(?:de\s+)?(?:ani?|luni|zile|ore|minute|secunde|grame|kg|kilograme|litri|ml|cm|mm|metri|km|inch|grade|lei|ron)(?!\p{L})/giu;
@@ -1376,19 +1399,40 @@ function adAgainst(doc, { t, q = "", lasa = "" }) {
     mine = adOwnLines(doc),
     [thing] = adStems(doc.what || ""),
     ask = adStems(q),
-    /* unitatea unei cifre nu spune nimic singură: „10 ani” nu ia cu el „anii” */
-    all = adStems(t.replace(R_MASURA, "$1 ")).filter((w) => !adKnows(adStems(lasa), w)),
+    /* „5 ani” e o singură vorbă, scrisă și „cinci ani”; nici „5”, nici „anii” nu spun singure ceva */
+    sizes = (s) =>
+      adNums(s)
+        .filter((x) => x.u && x.u !== "lucruri")
+        .map(adNumKey),
+    known = [adWrote(doc), lasa].flatMap(sizes),
+    size = sizes(t).filter((k) => !known.includes(k)),
+    all = adStems(t.replace(R_MASURA, (m, n) => (sizes(m).length ? " " : `${n} `))).filter(
+      (w) => !adKnows(adStems(lasa), w),
+    ),
     fresh = all.filter((w) => !his.some((x) => adKin(w, x))),
-    said = fresh.length ? fresh : all.filter((w) => !/\d/.test(w) && !(thing && adKin(w, thing))),
-    /* dintr-o frază întreagă contează ce a fost întrebat: „Are buzunar ascuns?” */
+    said =
+      fresh.length || size.length
+        ? fresh
+        : all.filter((w) => !/\d/.test(w) && !(thing && adKin(w, thing))),
+    /* dintr-o frază întreagă contează ce a fost întrebat: „Are buzunar ascuns?”; „are” și „ține” nu spun nimic singure */
     core = said.length > 3 ? said.filter((w) => adKnows(ask, w)) : said,
-    L = core.length ? core : said,
-    need = L.length > 3 ? 2 : 1;
+    full = (core.length ? core : said).filter((w) => !F_SIMPLE.includes(w)),
+    L = full.length || size.length ? full : core.length ? core : said,
+    /* ce n-a scris autorul nicăieri pleacă și spus pe jumătate: „Lanterna ține toată noaptea” */
+    need = fresh.length || L.length < 4 ? 1 : 2;
   return (list, act = false) => {
-    const out = adTelling(list, t, act || L.length > 0 || !/\d/.test(t));
+    const out = adTelling(
+      list,
+      t,
+      act ? adStems(t).length < 2 : L.length > 0 || size.length > 0 || !/\d/.test(t),
+    );
     list.forEach((s, i) => {
       const has = act ? [] : adStems(s);
-      if (L.filter((w) => has.some((x) => adKin(w, x))).length >= need) out.add(i);
+      if (
+        L.filter((w) => has.some((x) => adKin(w, x))).length >= need ||
+        (!act && size.length && sizes(s).some((k) => size.includes(k)))
+      )
+        out.add(i);
       if (mine(s)) out.delete(i);
     });
     return out;
@@ -1403,7 +1447,12 @@ const adSpots = (x) =>
           .flatMap((row, i) => (row.trim() ? splitLine(row) : [""]).map((t) => ({ k, i, t })))
       : [],
   );
-/* Care dintre ele pleacă. „El ține cheile.” și răspunsul „Are.” nu stau fără propoziția dinainte. */
+/* Care dintre ele pleacă. „El ține cheile.”, „Unul pentru chei.” și răspunsul „Are.” nu stau fără propoziția dinainte, iar „Cum
+   stau cheile?”, „Ce primești:” și un „2.” singur nu stau fără cea de după. */
+const R_ONE =
+    /^\W*(?:unul|una|altul|alta|unele|altele|unii|altii|amandoua|amandoi|ambele|ambii|alege-(?:o|l|le|i))(?![a-z])/,
+  R_REPLY = /^\W*(?:da|nu|in|pe|la|cu|din|prin|pentru|fiindca|asa)(?![a-z])/,
+  R_BULLET = /^\s*(?:[•*✓✔–—-]|\d{1,2}[.)]|[a-h]\))/;
 function adFinds(all, tells) {
   const rest = all.filter((x) => x.k !== "act"),
     act = all.filter((x) => x.k === "act"),
@@ -1419,10 +1468,21 @@ function adFinds(all, tells) {
     if (
       out.has(rest[i - 1]) &&
       ((R_LEANS.test(foldKeep(t)) && !/^\W*(?:dar|iar|si|ori|sau|nici) /.test(foldKeep(t))) ||
+        R_ONE.test(foldKeep(t)) ||
         (/\?\W*$/.test(rest[i - 1].t) && words(t).length < 3))
     )
       out.add(rest[i]);
   });
+  for (const [i, x] of [...rest.entries()].reverse()) {
+    const next = rest[i + 1];
+    if (x.k !== "body" || !out.has(next)) continue;
+    if (
+      (/\?\W*$/.test(x.t) && (words(next.t).length < 5 || R_REPLY.test(foldKeep(next.t)))) ||
+      (/:\s*$/.test(x.t) && !R_BULLET.test(rest.slice(i + 1).find((y) => !out.has(y))?.t || "")) ||
+      (/^\s*(?:\d{1,2}[.)]|[a-h]\)|[•*✓✔–—-])\s*$/.test(x.t) && next.i === x.i)
+    )
+      out.add(x);
+  }
   return out;
 }
 /* Varianta fără propozițiile astea, întregi: nicio frază nu se taie pe dinăuntru. Fără titlu, îi ia locul prima propoziție care
@@ -1449,6 +1509,7 @@ function adWithout(x, tells) {
           .replace(/\n{3,}/g, "\n\n")
           .trim();
     }
+    if (next.body) next.body = adRenumber(next.body, x.body);
   }
   if (next === x) return x;
   if (x.idea && tells([x.idea]).size) next.idea = cut(next.head || next.body, 160);
@@ -1470,10 +1531,12 @@ function adSettle(x, z, doc) {
     plus = Array.isArray(x.plus) ? x.plus.filter(isObj) : null,
     rest = plus?.filter((p) => !same(p));
   if (z.da) return plus ? { ...x, plus: rest } : x;
-  return [z, ...(plus || []).filter(same)].reduce(
-    (y, p) => adWithout(y, adAgainst(doc, p)),
-    plus ? { ...x, plus: rest } : x,
-  );
+  const tells = [z, ...(plus || []).filter(same)].map((p) => adAgainst(doc, p)),
+    y = tells.reduce(adWithout, plus ? { ...x, plus: rest } : x);
+  /* cererea a plecat cu vorba din ea: îi ia locul a autorului */
+  return x.act && !y.act && !x.set
+    ? { ...y, act: adHisCall(doc, (t) => tells.some((f) => f([t], true).size)) }
+    : y;
 }
 /* la Google se văd rândurile setului: pleacă rândul cu totul, iar fixările rămân lângă rândurile lor */
 function adSetWithout(x, tells) {
@@ -1527,6 +1590,9 @@ function adSwap(ctx, piece, y) {
       "giu",
     ),
     big = (t) => /^\p{Lu}/u.test(t),
+    tells = adAgainst(ctx.doc, { t: said, lasa: to }),
+    /* „Comandă rucsacul și husa” o spune și el, chiar dacă la un „nu” ar rămâne */
+    left = (x) => adFinds(adSpots(x), tells).size > 0 || (!!x.act && tells([x.act]).size > 0),
     next = { ...piece };
   for (const k of AD_BITS)
     if (piece[k])
@@ -1534,7 +1600,7 @@ function adSwap(ctx, piece, y) {
   if (
     AD_BITS.every((k) => next[k] === piece[k]) ||
     adTelling([to], said).size ||
-    adFinds(adSpots(next), adAgainst(ctx.doc, { t: said, lasa: to })).size ||
+    left(next) ||
     adBrought(newInAd(src, [next.onImage, adUnquoted(ctx.doc, next)].filter(Boolean).join("\n")))
       .length ||
     adEarly(ctx, adAllText(next)).length
@@ -1597,6 +1663,8 @@ async function stepFisa(ctx, R) {
 }
 /* Scrie chiar autorul asta? 2 = propoziția e a lui, cuvânt cu cuvânt; 1 = spune același lucru despre același lucru; 0 = nu e sigur,
    deci se întreabă: la el e „nu e din piele adevărată”, „se vinde separat” sau vorbea de altceva („Rucsac mare: 30 de litri”). */
+const R_ONLY =
+  /^ (?:doar|numai|daca|contra|separat|optional|la cerere|in plus|peste|dar|exceptand) /;
 function adHisOwn(doc, piece, said) {
   const want = flatR(said),
     names = adStems(doc.what || ""),
@@ -1606,7 +1674,9 @@ function adHisOwn(doc, piece, said) {
     told = [...adTelling(S, said, true)].map((i) => S[i]).filter((s) => !mine(s)),
     has = (t) => flatR(t).includes(want),
     own = adSays(doc, said).filter((x) => has(x.t)),
-    lead = (t) => adStems(flatR(t).split(want)[0]).filter((w) => !/\d|^(?:dar|iar)$/.test(w)),
+    word = (w) => !/\d|^(?:dar|iar|lei|ron)$/.test(w),
+    lead = (t) => adStems(flatR(t).split(want)[0]).filter(word),
+    tail = (t) => adStems(flatR(t).split(want).slice(1).join(" ")).filter(word),
     same = (s) => {
       const near = adStems(s),
         bit = adBits(s).find(has);
@@ -1615,11 +1685,18 @@ function adHisOwn(doc, piece, said) {
         !R_NU.test(adBut(bit, said)) &&
         own.some(
           (o) =>
-            lead(o.t).every((w) => adKnows([...near, ...names], w)) &&
-            /* „Geanta, cu buzunar”: geanta e și ea a lui, dar în altă propoziție */
-            [...near.slice(0, 1), ...lead(bit)].every(
-              (w) => !adKnows(all, w) || adKnows([...adStems(o.s), ...names], w),
-            ),
+            /* „Garanție 2 ani la fermoar”, „Husa costă 30 de lei în plus”: ce urmează la el schimbă vorba */
+            [...lead(o.t), ...tail(o.t)].every((w) => adKnows([...near, ...names], w)) &&
+            /* „Husa e 30 de lei” nu spune că vine cu el */
+            moneyIn(o.t).every((v) => moneyIn(s).includes(v)) &&
+            ![
+              flatR(o.t).split(want).slice(1).join(" "),
+              o.s.slice(o.s.indexOf(o.t) + o.t.length),
+            ].some((t) => R_ONLY.test(flatR(t))) &&
+            /* „Geanta, cu buzunar” sau „Rucsac mic, 30 de litri”: și geanta, și „mic” sunt ale lui, dar din altă propoziție */
+            near
+              .filter((w) => word(w) && !adKnows(adStems(said), w))
+              .every((w) => !adKnows(all, w) || adKnows([...adStems(o.s), ...names], w)),
         )
       );
     };
@@ -2105,7 +2182,7 @@ const adDaring = (doc, x) =>
    sau nu mai e întreagă fără ele: atunci se scrie alta. */
 function adSober({ doc, A }) {
   const R = A.rewrite,
-    clean = (x) => adDaring(doc, x).reduce((y, t) => adWithout(y, (L) => adTelling(L, t)), x),
+    clean = (x) => adDaring(doc, x).reduce((y, t) => adWithout(y, (L) => adVows(L, t)), x),
     whole = (x, y) => adStands(x, y) && !adDaring(doc, y).length,
     was = R.main,
     gone = adDaring(doc, was),

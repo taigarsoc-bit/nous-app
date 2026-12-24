@@ -2886,6 +2886,8 @@ const R_AFTER = new RegExp(
       "g",
     );
   })();
+/* „cinci ani” și „5 ani” sunt aceeași cifră: numerele scrise în litere, scrise cu cifre */
+const adFigures = (t) => foldKeep(t).replace(R_SPELL, (m) => NUMV[m] ?? numVals(m)[0] ?? m);
 /* numerele dintr-un text: {v, u, k, raw}; fără u, bare spune că stă singur („Preț: 45”), fără niciun cuvânt după el */
 function adNums(text) {
   const f = foldKeep(numText(text))

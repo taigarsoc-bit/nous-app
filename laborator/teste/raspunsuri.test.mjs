@@ -347,6 +347,201 @@ describe("răspunsul la întrebarea de pe fișă", () => {
             assert.match(now, /^Pe umăr\n[^]*\nComandă de pe site\.$/, body);
           }
   });
+  /* varianta după „Nu, scoate”: raw e textul autorului, body cel nou */
+  const refused = (raw, body, t, more = {}) => {
+    const { what = "rucsac de oraș", price = {}, act = "", q = `Are ${t}?`, ...main } = more,
+      doc = claim({ body, act, plus: [{ t, q }], ...main });
+    Object.assign(doc, { raw, what, price });
+    assert.equal(home.fApply(doc, "plus", "nu").spune, "Am scos-o.", body);
+    return text(doc);
+  };
+  it("o vorbă lungă pleacă și spusă pe jumătate, iar cifra ei și scrisă în litere", () => {
+    const end = "Se deschide cu o mână. Pleci cu mâinile libere. 119 lei.",
+      raw = "Rucsac de oraș, 119 lei.";
+    for (const [t, told, kin] of [
+      [
+        "lanternă, busolă și fluier de urgență",
+        "Vine cu lanternă, busolă și fluier de urgență. Lanterna ține toată noaptea.",
+        /lantern|busol|fluier/i,
+      ],
+      [
+        "Buzunar secret la spate, cu fermoar YKK",
+        "Buzunar secret la spate, cu fermoar YKK. Fermoarul nu se blochează.",
+        /fermoar|secret/i,
+      ],
+      [
+        "Vine cu husă de ploaie galbenă, impermeabilă.",
+        "Vine cu husă de ploaie galbenă, impermeabilă. Husa intră în buzunarul lateral. E galbenă, să te vadă șoferii.",
+        /husă|husa|galben/i,
+      ],
+      [
+        "buzunar ascuns din piele întoarsă",
+        "Are buzunar ascuns din piele întoarsă. Buzunarul ține cheile. Pielea se înmoaie în timp.",
+        /buzunar|piele/i,
+      ],
+      ["Garanție 5 ani", "Garanție 5 ani. Cinci ani îl repari pe banii mei.", /garan|ani/i],
+      ["Rezistă 5 ani", "Rezistă 5 ani. Cinci ani nu mai cauți altul.", /5|cinci/i],
+      ["20 de litri", "Încap 20 de litri. Douăzeci de litri ajung pentru un weekend.", /litri/i],
+      ["Ține 10 ani", "Ține 10 ani. Zece ani de drumuri cu același rucsac.", /10|zece/i],
+    ]) {
+      const now = refused(raw, `${told} ${end}`, t);
+      assert.doesNotMatch(now, kin, told);
+      assert.ok(now.includes(end.slice(0, 40)), now);
+    }
+  });
+  it("după ce a plecat o propoziție nu rămâne nici întrebarea ei, nici „Ce primești:”, nici un „1.” gol", () => {
+    const raw = "Rucsac de oraș, 119 lei.",
+      end = "Stă bine în spate. 119 lei.";
+    for (const [body, t, left] of [
+      [
+        `Are două buzunare ascunse. Unul pentru chei, altul pentru telefon. ${end}`,
+        "două buzunare ascunse",
+        end,
+      ],
+      [`Are trei culori. Alege-o pe a ta: negru, gri sau verde. ${end}`, "trei culori", end],
+      [`Cum stau cheile în siguranță? În buzunarul ascuns. ${end}`, "buzunarul ascuns", end],
+      [`Ce primești:\n• husă de ploaie\n${end}`, "husă de ploaie", end],
+      [
+        `Ce primești:\n• rucsacul\n• husă de ploaie\n${end}`,
+        "husă de ploaie",
+        `Ce primești:\n• rucsacul\n${end}`,
+      ],
+      [
+        "1. Husă de ploaie.\n2. Loc de laptop.\n3. Mâini libere.\n119 lei.",
+        "Husă de ploaie",
+        "1. Loc de laptop.\n2. Mâini libere.\n119 lei.",
+      ],
+      // O întrebare la care nu răspundea ce a plecat rămâne.
+      [
+        `Unde ții laptopul acum? Rucsacul are fermoar ascuns, deci pleci liniștit. ${end}`,
+        "fermoar ascuns",
+        `Rucsac de oraș.\nUnde ții laptopul acum? ${end}`,
+      ],
+    ])
+      assert.equal(refused(raw, body, t), `Pe umăr\n${left}`, body);
+  });
+  it("cererea care spunea și ea vorba scoasă lasă locul cererii autorului", () => {
+    const go = (t, act) =>
+      refused(
+        "Rucsac de oraș, 119 lei. Comandă de pe site.",
+        `${t}. Stă bine în spate. 119 lei.`,
+        t,
+        {
+          act,
+          q: "Așa e?",
+        },
+      );
+    assert.match(
+      go("Livrare gratuită", "Comandă azi și livrarea e gratuită."),
+      /119 lei\.\nComandă de pe site\.$/,
+    );
+    assert.match(go("Husă de ploaie", "Comandă azi."), /\nComandă azi\.$/);
+  });
+  it("prețul și livrarea se întorc cu vorbele autorului: „de la 80 lei” nu devine „80 lei”", () => {
+    for (const [raw, body, t, row, no, more] of [
+      [
+        "Buchete de flori. Prețuri de la 80 lei.",
+        "Trandafiri, lalele sau bujori, de la 80 lei, legați cu panglică.",
+        "legați cu panglică",
+        "Prețuri de la 80 lei.",
+        /^80 de lei/m,
+        { what: "buchete de flori", price: { now: "80" } },
+      ],
+      [
+        "Torturi la comandă, de la 120 lei/kg.",
+        "Tort cu frișcă naturală, de la 120 lei/kg.",
+        "frișcă naturală",
+        "De la 120 lei/kg.",
+        /120 de lei/,
+        { what: "torturi" },
+      ],
+      [
+        "Închiriez garsonieră, 300 euro pe lună.",
+        "Garsonieră cu parcare, 300 euro pe lună.",
+        "cu parcare",
+        "300 euro pe lună.",
+        /300 euro\.|300 de euro/,
+        { what: "garsonieră de închiriat" },
+      ],
+      [
+        "Masaj de relaxare, 150 lei/oră.",
+        "Masaj cu uleiuri calde, 150 lei/oră.",
+        "uleiuri calde",
+        "150 lei/oră.",
+        /150 de lei/,
+        { what: "masaj de relaxare" },
+      ],
+      [
+        "Săpunuri, 3 la 50 lei.",
+        "Săpunuri cu lavandă, 3 la 50 lei.",
+        "cu lavandă",
+        "3 la 50 lei.",
+        /^50 de lei/m,
+        { what: "săpunuri" },
+      ],
+      [
+        "Sală pentru nunți, 100 de locuri. Avans 500 lei.",
+        "Rezervi cu un avans de 500 lei, înapoiat dacă anulezi.",
+        "înapoiat dacă anulezi",
+        "Avans 500 lei.",
+        /^500 de lei/m,
+        { what: "sală de nuntă" },
+      ],
+      [
+        "Rucsac de oraș. Husa costă 30 lei.",
+        "Husa matlasată costă 30 lei.",
+        "matlasată",
+        "Husa costă 30 lei.",
+        /^30 de lei/m,
+      ],
+      [
+        "Rucsac de oraș, 119 lei. Livrare gratuită la două bucăți.",
+        "Livrare gratuită la două bucăți, în aceeași zi.",
+        "în aceeași zi",
+        "Livrare gratuită la două bucăți.",
+        /Livrarea e gratuită/,
+      ],
+      [
+        "Rucsac de oraș, 119 lei. Livrare 15 lei în oraș, 25 lei în țară.",
+        "Livrare cu ambalaj cadou: 15 lei în oraș, 25 lei în țară.",
+        "cu ambalaj cadou",
+        "Livrare 15 lei în oraș, 25 lei în țară.",
+        /Livrarea costă/,
+      ],
+      [
+        "Rucsac de oraș, 119 lei. Livrare de la 15 lei.",
+        "Livrare rapidă, de la 15 lei.",
+        "rapidă",
+        "Livrare de la 15 lei.",
+        /Livrarea costă/,
+      ],
+      // Unde la el e doar suma, rândul scurt ajunge.
+      [
+        "Rucsac de oraș, 119 lei, livrarea 19 lei.",
+        "Rucsac matlasat, 119 lei, livrarea 19 lei.",
+        "matlasat",
+        "119 lei.\nLivrarea costă 19 lei.",
+        /matlasat/,
+      ],
+    ]) {
+      const now = refused(raw, `${body} Stă bine și pleci liniștit la drum.`, t, more);
+      assert.ok(`\n${now}\n`.includes(`\n${row}\n`), `${body}\n→ ${now}`);
+      assert.doesNotMatch(now, no, body);
+    }
+  });
+  it("telefonul sau adresa scrise de autor nu pleacă odată cu vorba scoasă", () => {
+    const tel = ["0722", "123", "456"].join(" "),
+      call = `Sună la ${tel}.`,
+      place = "Ne găsești pe Strada Mare 5, deschis 9-18.";
+    for (const [mine, body, t] of [
+      [call, `Rucsac de oraș. Sună la ${tel}, răspund și seara. 119 lei.`, "răspund și seara"],
+      [place, "Ne găsești pe Strada Mare 5, cu parcare, deschis 9-18. 119 lei.", "cu parcare"],
+    ])
+      assert.ok(
+        refused(`Rucsac de oraș, 119 lei. ${mine}`, `${body} Stă bine în spate.`, t).includes(mine),
+        body,
+      );
+  });
   it("fără titlu, îi ia locul o propoziție bună de titlu; propoziția autorului, cuvânt cu cuvânt, rămâne", () => {
     const wet = { t: "impermeabil", q: "E impermeabil?" },
       body = "119 lei. Pleci cu mâinile libere la birou. Laptopul stă în spate.",
@@ -430,6 +625,10 @@ describe("răspunsul la întrebarea de pe fișă", () => {
       ["Câte kilograme duce?", "Duce ___ kg, dar numai pe podea dreaptă."],
       ["Câte ore ține?", "Ține ___ ore, iar dacă nu, banii înapoi."],
       ["Câte mese sunt?", "___ mese și ___ scaune."],
+      // „Cât rezistă” nu e o garanție, iar mânerul din piele nu face buzunarele din piele.
+      ["Câți ani rezistă?", "Garanție: ___ ani."],
+      ["Câți ani ține?", "Garanție ___ ani."],
+      ["Câte buzunare are?", "Are ___ buzunare din piele."],
     ])
       assert.equal(home.fAsk(asked(q, rand)), null, rand);
     for (const [q, rand, said, row] of [
@@ -502,6 +701,46 @@ describe("răspunsul la întrebarea de pe fișă", () => {
       [years, "doi ani", "Garanție doi ani."],
     ])
       assert.equal(put(f, said), row, said);
+    // Răspunsuri de fiecare zi: „o oră”, „un an”, „una”, „250 g” la „Câtă cafea?”.
+    const hours = ["Câte ore ține?", "Ține ___ ore."],
+      room = ["Ce suprafață are?", "Are ___ metri pătrați."],
+      mp = ["Câți metri pătrați are?", "Are ___ mp."],
+      coffee = ["Câtă cafea e în pungă?", "Punga are ___ de cafea."],
+      water = ["Câtă apă încape?", "Încape ___ de apă."],
+      soon = ["În cât timp ajunge?", "Ajunge în ___ lucrătoare."],
+      from = ["Din ce e făcută husa?", "Husa e din ___."];
+    for (const [f, said, row] of [
+      [hours, "o oră", "Ține o oră."],
+      [hours, "una", "Ține o oră."],
+      [hours, "o oră și jumătate", "Ține o oră și jumătate."],
+      [hours, "8 ore și jumătate", "Ține 8 ore și jumătate."],
+      [years, "un an", "Garanție un an."],
+      [["Câte zile durează?", "Durează ___ zile."], "o săptămână", "Durează o săptămână."],
+      [["Câte zile durează?", "Durează ___ zile."], "o zi", "Durează o zi."],
+      [["Câte luni garanție dai?", "Garanție ___ luni."], "un an", "Garanție un an."],
+      [room, "55 metri pătrați", "Are 55 de metri pătrați."],
+      [mp, "55 de metri pătrați", "Are 55 mp."],
+      [["Ce putere are?", "Are ___ W."], "60W", "Are 60 W."],
+      [coffee, "250 g", "Punga are 250 g de cafea."],
+      [water, "2 litri", "Încape 2 litri de apă."],
+      [["Câtă lână are?", "Are ___ lână."], "80%", "Are 80% lână."],
+      [soon, "2 zile", "Ajunge în 2 zile lucrătoare."],
+      [from, "e din pânză", "Husa e din pânză."],
+      [from, "husa e din pânză", "Husa e din pânză."],
+      [
+        ["Ce scrie pe felicitare?", "Pe felicitare scrie ___."],
+        "O idee de cadou",
+        "Pe felicitare scrie O idee de cadou.",
+      ],
+    ])
+      assert.equal(put(f, said), row, said);
+    // Un număr gol, unde nu se știe de ce anume, se cere din nou cu măsura lui.
+    for (const [f, said] of [
+      [coffee, "250"],
+      [water, "1"],
+      [soon, "2"],
+    ])
+      assert.match(go(f, said).no, /măsura/, said);
     for (const [f, said] of [
       [grams, "20 grame fără husă"],
       [grams, "20 cm"],
@@ -721,6 +960,24 @@ describe("răspunsul la întrebarea de pe fișă", () => {
     assert.match(know("Rucsac de 20 de litri. Costă 119 lei."), /pe dinafară „Rucsac de 20/);
     for (const body of [`${boast}. 119 lei.`, "Rucsac de 20 de litri. Ține 10 ani. 119 lei."])
       assert.match(know(body), /e și în varianta nouă/, body);
+    // „Ușor” nu spune „cel mai ușor”, iar „100 de grame” nu spune „100%”.
+    const says = (ce, body) => {
+      const doc = claim({ body, plus: [] });
+      doc.raw = `${ce}. 119 lei.`;
+      doc.analysis.claims.items = [{ ce, fel: "comparație", risc: "mare" }];
+      return home.hCard(doc).stiut.join("\n");
+    };
+    for (const [ce, body] of [
+      ["Cel mai ușor rucsac", "Rucsac ușor de pus în spate. 119 lei."],
+      ["Cea mai bună pâine din oraș", "Pâine bună, coaptă la noi în oraș. 119 lei."],
+      ["Cel mai ieftin din oraș", "Rucsac de oraș, ieftin. 119 lei."],
+      ["100% natural", "Săpun cu unt natural, 100 de grame. 119 lei."],
+    ])
+      assert.doesNotMatch(says(ce, body), /și în varianta nouă/, ce);
+    assert.match(
+      says("Cel mai ușor rucsac", "Ai cel mai ușor rucsac. 119 lei."),
+      /și în varianta nouă/,
+    );
   });
   it("„Altă idee” vine fără ce a găsit a doua citire în plus; dacă nu mai e întreagă, nu vine", () => {
     const plus = [{ t: "Căptușit cu lână de merinos", w: "nu scrie" }],

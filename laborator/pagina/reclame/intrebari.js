@@ -597,7 +597,6 @@ const R_LOSE =
    scrisă acolo; "" dacă a plecat. */
 function adAgain(text, said) {
   const flat = adFlat(text),
-    figures = (t) => foldKeep(t).replace(R_SPELL, (m) => NUMV[m] ?? numVals(m)[0] ?? m),
     keys = (t) =>
       adNums(t)
         .filter((x) => x.u && x.u !== "lei")
@@ -617,7 +616,7 @@ function adAgain(text, said) {
   );
   if (word) return word;
   const rows = adSents(text),
-    [same] = adTelling(rows.map(figures), figures(said)),
+    [same] = adTelling(rows, said),
     want = keys(said),
     thin = want.filter((k) => k.startsWith("greu") && rFind(adFlat(said), R_HEALTH).length),
     /* „minus 5 kg în două săptămâni” promite la fel ca „slăbești 5 kg în 2 săptămâni” */
