@@ -107,7 +107,7 @@ function foldHtml(doc, id, title, body, key = "") {
 function mineHtml(doc) {
   const text = txtOf(doc.raw) || clipLines(clipOldLines(doc)).join("\n");
   return text
-    ? `<details data-raw><summary>Textul tău, așa cum l-ai pus</summary><div class="newscript" style="white-space:pre-wrap">${esc(text)}</div></details>`
+    ? `<details data-raw><summary>${doc.scriptFrom === "vidIQ" ? "Scriptul scos de Claude din descrierea vidIQ" : txtOf(doc.raw) ? "Textul tău, așa cum l-ai pus" : "Textul tău, pe propoziții"}</summary><div class="newscript" style="white-space:pre-wrap">${esc(text)}</div></details>`
     : "";
 }
 const clipOldLines = (doc) =>
