@@ -582,10 +582,13 @@ function fKnow(doc) {
       .map((c) => adDot(c.ce).replace(/[.!\s]+$/, "")),
     ill = (t) => rFind(adFlat(t), R_HEALTH).length > 0,
     trade = fTrade(doc),
-    /* ce a rămas în varianta nouă e un fapt al lui, nu un risc */
+    /* o laudă rămasă în varianta nouă se spune cu atât mai mult: pe aceea o copiază */
     noua = fNew(doc),
     now = flatR(noua?.copie || ""),
-    kept = (t) => now.includes(flatR(t).trim().split(" ").slice(0, 5).join(" ")),
+    /* „−40%” nu e în „arde 40 de ore”; ce așteaptă răspunsul lui n-a intrat oricum */
+    held = new Set(wait.values()),
+    kept = (t) =>
+      !held.has(t) && now.includes(` ${flatR(t).trim().split(" ").slice(0, 5).join(" ")} `),
     said = [];
   for (const t of [
     ...failed
@@ -596,7 +599,8 @@ function fKnow(doc) {
     if (
       trade &&
       !ill(t) &&
-      !kept(t) &&
+      /* o frază fără nicio laudă, rămasă în varianta nouă, e un fapt al lui, citat greșit de cine a judecat */
+      (!kept(t) || adLoud(t) || risky.some((r) => r.startsWith(t.replace(/…$/, "")))) &&
       ![...said, ...health].some((x) => flatR(x).includes(flatR(t)) || flatR(t).includes(flatR(x)))
     )
       said.push(t);
@@ -606,11 +610,19 @@ function fKnow(doc) {
     out.push(
       `${q(health.slice(0, 2))}: ${trade ? "legea nu te lasă să scrii asta despre ce vinzi. Poți lua amendă, iar un om bolnav ar putea amâna medicul." : "un om bolnav ar putea să creadă și să amâne medicul."}`,
     );
-  if (said.length)
+  /* ce a rămas pe dinafară se spune ca scos; ce a scăpat și în varianta nouă, ca de scos */
+  const top = said.slice(0, 4),
+    still = noua ? top.filter(kept) : [],
+    gone = top.filter((t) => !still.includes(t));
+  if (gone.length)
     out.push(
       noua
-        ? `Am lăsat pe dinafară ${q(said.slice(0, 4))}, fiindcă ți se poate cere dovada și poți lua amendă.${doc.kind === "altceva" || R_PAGES.includes(doc.kind) ? "" : " Dacă varianta veche e deja pusă, schimb-o și acolo."}`
-        : `${q(said.slice(0, 4))}: ți se poate cere dovada și poți lua amendă.`,
+        ? `Am lăsat pe dinafară ${q(gone)}, fiindcă ți se poate cere dovada și poți lua amendă.${doc.kind === "altceva" || R_PAGES.includes(doc.kind) ? "" : " Dacă varianta veche e deja pusă, schimb-o și acolo."}`
+        : `${q(gone)}: ți se poate cere dovada și poți lua amendă.`,
+    );
+  if (still.length)
+    out.push(
+      `${q(still)} ${still.length === 1 ? "e" : "sunt"} și în varianta nouă: ți se poate cere dovada și poți lua amendă. Fără dovadă, scoate ${still.length === 1 ? "propoziția" : "propozițiile"}.`,
     );
   const owes = (w) =>
     R_PAGES.includes(doc.kind) &&

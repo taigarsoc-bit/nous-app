@@ -941,7 +941,7 @@ describe("textul rescris nu are voie să inventeze", () => {
     );
     assert.deepEqual(newInAd(intreaba, "Rucsacul de la Popescu.").names, ["Popescu"]);
     assert.deepEqual(newInAd(intreaba, "Livrăm în toată țara.").sure, []);
-    assert.deepEqual(newInAd(intreaba, "Livrăm în 24 de ore.").sure, ["Livrăm în 24"]);
+    assert.deepEqual(newInAd(intreaba, "Livrăm în 24 de ore.").sure, ["Livrăm în 24 de ore"]);
     // „Ultimele 30 de zile” e din lege, dar doar dacă omul a dat prețul acela.
     const din30 = "149 lei: cel mai mic preț din ultimele 30 de zile.";
     assert.deepEqual(newInAd({ text: "Rucsac.", price: { min30: "149" } }, din30).nums, []);

@@ -507,6 +507,8 @@ function clipBrought(doc, s, opens = true) {
     raw: x.raw.filter((v) => !oneMore.has(v)),
     push: doc.kind === "umor" ? [] : x.push.filter((t) => !CLIP_LASTS.test(t)),
     free: / grat(?:is|uit)/.test(old) ? [] : sold(x.free),
+    /* „mi l-a dat la jumătate de preț” e povestea lui, nu o ofertă */
+    cut: sold(x.cut),
     sure: sold(x.sure),
     made: sold(x.made),
   });

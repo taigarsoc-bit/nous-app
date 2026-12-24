@@ -649,9 +649,9 @@ const adWholePiece = (x) => [x.head, x.body, x.act].filter(Boolean).join("\n");
    se caută în ele doar cifre, nume și promisiuni. */
 const R_TOLD =
   /((?:[Mm]esajul|[Cc]uvântul|[Bb]utonul|(?:scrie|trimite|răspunde|spune|zi)(?:ți)?-(?:mi|ne)|(?:^|[.!?:\n\]] *)(?:Scrie|Trimite|Răspunde|Spune|Zi|Sună|Cere)(?:ți)?(?:-(?:mi|ne))?)[^„"«”\n.!?]{0,30})[„"«]([^”"»]*)[”"»]/gu;
-/* ce spune chiar cititorul, în scena lui: „strigați „jos!”, el sare iar”, „„Eu am făcut-o.” Asta spui acasă” */
+/* ce spune chiar cititorul, în scena lui: „strigați „jos!”, el sare iar”, „„De tort mă ocup eu”, ați zis” */
 const R_YOU_SAY =
-    "(?<!\\p{L})(?:spui|spuneți|zici|ziceți|strigi|strigați|întrebi|întrebați|răspunzi|răspundeți|scrii|scrieți|trimiți|trimiteți)(?!\\p{L})",
+    "(?<!\\p{L})(?:spui|spuneți|zici|ziceți|strigi|strigați|întrebi|întrebați|răspunzi|răspundeți|scrii|scrieți|trimiți|trimiteți|(?:ți-|v-)?a(?:i|ți) (?:zis|spus|promis|strigat|răspuns|scris))(?!\\p{L})",
   R_YOURS = new RegExp(
     `(${R_YOU_SAY}[^„"«”\\n.!?]{0,30})[„"«]([^”"»]*)[”"»]|[„"«]([^”"»]*)[”"»](?=[\\s,–-]*(?:(?:asta|așa|mesajul|ăsta|îi|le|îl)\\s+){0,3}${R_YOU_SAY})`,
     "giu",
@@ -700,16 +700,77 @@ function adAsWritten(text, hit) {
         .join(" ")
         .replace(/^[^\p{L}\p{N}−-]+|[^\p{L}\p{N}%]+$/gu, "");
 }
-/* ce așteaptă răspunsul autorului (reducerea, graba, stocul, recenziile) nu intră în varianta nouă, chiar dacă e în textul lui */
+/* Reducerea neconfirmată dintr-un text nou, și când din ea a rămas doar procentul: „40% la toate”; "" dacă nu e. „119 lei în
+   loc de 149 lei” trece totuși, dacă 149 e chiar cel mai mic preț din 30 de zile, scris de autor. */
+function adCutHeld(doc, text, off = []) {
+  const bare = [
+      ...foldKeep(text).matchAll(new RegExp(`(?<![\\d.,])(\\d{1,2})\\s?%${R_STUFF}`, "g")),
+    ].find((m) => off.includes(Number(m[1])))?.[0],
+    said = adCut(text) || bare || "";
+  if (!said) return "";
+  const R = checkAd({ ...adInput(doc), head: "", text, price: adPiecePrice(doc.price, text) }).res,
+    real = ["r20", "r21"].every((id) => R.some((r) => r.id === id && r.ok && !r.na));
+  return real ? "" : said;
+}
+/* ce așteaptă răspunsul autorului (reducerea, graba, stocul, recenziile) și ce trebuie să iasă, fiindcă n-are dovadă, nu intră în
+   varianta nouă, chiar dacă e în textul lui */
 function adEarly(ctx, text) {
-  const flat = adFlat(text),
-    list = { r22: R_HURRY, r23: R_STOCK, r29: R_VOICE };
-  return adAwait(ctx).flatMap((h) => {
-    const hit = h.id === "r20" ? text.match(R_AWAIT.r20[1])?.[0] : rFind(flat, list[h.id])[0];
+  const list = { r22: R_HURRY, r23: R_STOCK, r29: R_VOICE };
+  const wait = adAwait(ctx).flatMap((h) => {
+    const hit = h.id === "r20" ? adCutHeld(ctx.doc, text, h.off) : adPush(text, list[h.id])[0];
     return hit
       ? [`${h.name}, fără să fi spus tu dacă e așa: „${cut(adAsWritten(text, hit), 40)}”`]
       : [];
   });
+  return [
+    ...wait,
+    ...adStill(ctx, text).map(
+      (t) => `ce trebuia să iasă din textul tău, fără dovadă: „${cut(adAsWritten(text, t), 60)}”`,
+    ),
+  ];
+}
+/* O frază care aduce ceva în plus pleacă singură, dacă restul stă în picioare fără ea: omul are nevoie de o variantă, nu de un
+   refuz. Nu pleacă un preț și nici o frază de care se leagă cea de după ea; dacă rămâne prea puțin, null. byRow: la un
+   scenariu pleacă rândul, cu tot cu ce se vede. */
+const R_LEANS =
+  /^[\s„"«]*(?:de aceea|asa ca|asa|asta|astea|ea|el|ele|ei|dar|iar|si|ori|sau|altfel|apoi|acolo|atunci|nici|doar ca|pentru ca|fiindca)(?![a-z])/;
+function adPrune(piece, brought, byRow) {
+  const alone = (k, t) => brought({ head: "", body: "", act: "", [k]: t }).length > 0,
+    size = (x) => words(x.body).length,
+    rows = piece.body.split("\n").map((l) => (byRow ? [l] : splitLine(l))),
+    all = rows.flatMap((parts, i) => parts.map((t, j) => ({ t, i, j }))).filter((x) => x.t.trim()),
+    text = (gone) =>
+      rows
+        .map((parts, i) =>
+          parts
+            .filter((_, j) => !gone.some((x) => x.i === i && x.j === j))
+            .map((t) => t.trim())
+            .join(" "),
+        )
+        /* rândurile goale dinainte rămân; unul golit acum nu lasă o gaură */
+        .filter((l, i) => l || !rows[i].some((t) => t.trim()))
+        .join("\n")
+        .trim(),
+    next = { head: piece.head, body: piece.body, act: piece.act };
+  if (next.head && alone("head", next.head)) next.head = "";
+  if (next.act && alone("act", next.act)) {
+    /* „Comandă azi, până nu se termină.” rămâne „Comandă azi.” */
+    const [ask] = next.act.split(/[,;:.!?]| [–—-] /);
+    if (!words(ask).length || alone("act", ask)) return null;
+    next.act = `${ask.trim()}.`;
+  }
+  const gone = all.filter(
+    (x, n) =>
+      alone("body", x.t) && !moneyIn(x.t).length && !R_LEANS.test(foldKeep(all[n + 1]?.t || "")),
+  );
+  next.body = text(gone);
+  if (all.length - gone.length < 2 || size(next) * 2 < size(piece) || brought(next).length)
+    return null;
+  /* nici numele ideii nu mai vorbește despre ce a plecat */
+  return {
+    ...next,
+    ...(alone("body", piece.idea) ? { idea: cut(next.head || next.body, 160) } : {}),
+  };
 }
 function readPiece(x, ctx, onImage, src = adSource(ctx.doc)) {
   if (!isObj(x) || !txtOf(x.text)) return null;
@@ -735,20 +796,25 @@ function readPiece(x, ctx, onImage, src = adSource(ctx.doc)) {
     };
   piece.idea = cut(txtOf(x.ideea) || head || body, 160);
   piece.hits = hitsOf(x.lovituri);
-  const brought = (rows) => [
-    ...adBrought(newInAd(src, adUnquoted(ctx.doc, { ...piece, body: whole(rows) }))),
-    ...adEarly(ctx, [head, whole(rows), piece.act, onImage].filter(Boolean).join("\n")),
-  ];
+  const brought = (y) => [
+      ...adBrought(newInAd(src, adUnquoted(ctx.doc, y))),
+      ...adEarly(ctx, [y.head, y.body, y.act, onImage].filter(Boolean).join("\n")),
+    ],
+    first = (rows) => brought({ ...piece, body: whole(rows) });
   let below = page && txtOf(x.jos) ? calm(tidy(x.jos, "\n")).split("\n") : [],
-    no = brought(below);
+    no = first(below);
   /* sub primul ecran, un rând care aduce ceva nou pleacă singur, nu ia cu el toată pagina */
   if (no.length && below.length) {
-    below = below.filter((row) => !brought([row]).length);
-    no = brought(below);
+    below = below.filter((row) => !first([row]).length);
+    no = first(below);
   }
   piece.body = whole(below);
-  if (no.length) piece.no = no;
-  else piece.score = adScore(ctx.doc, piece);
+  if (no.length) {
+    const left = adPrune(piece, brought, ctx.kind === "reclama-video");
+    if (left) Object.assign(piece, left);
+    else piece.no = no;
+  }
+  if (!piece.no) piece.score = adScore(ctx.doc, piece);
   return piece;
 }
 /* Variantele. Cele curate stau în față: până alege omul, prima dintre ele e cea principală. `due` spune ce mai e de
@@ -838,15 +904,51 @@ function adAsIs(ctx, main) {
     piece = { ...own, body, idea: main.idea, hits: main.hits };
   return { ...piece, score: adScore(ctx.doc, piece) };
 }
+/* Un sfat pentru poză pune și el vorbe în fața cumpărătorului: „Scrie mare „−50%, ultimele 3 bucăți””. Ce stă între ghilimele se
+   verifică întreg, ca orice text nou. În rest, „la 45 de grade” sau „lasă 20% loc gol” sunt despre poză; nu trec doar prețul,
+   reducerea, graba, clienții, premiile și promisiunile. */
+const R_TAKE_OFF =
+    /^[^a-z]*(?:scoate|sterge|elimina|renunta|ascunde|acopera|taie|nu (?:mai )?(?:pune|scrie|lasa|arata))/,
+  R_PUT = /^.*?(?=\s(?:și|iar|apoi)\s+(?:pune|scrie|adaugă|lasă|arată|așază)|$)/iu;
+function adHintBad(ctx, s, src) {
+  /* „Scoate „−40%” din colț” e un sfat bun: contează doar ce se pune în loc */
+  const text = R_TAKE_OFF.test(foldKeep(s))
+      ? s.replace(R_PUT, "")
+      : /^\W*(?:inlocui|schimb)/.test(foldKeep(s))
+        ? s.replace(/^.*?\s(?:cu|în)\s/u, "")
+        : s,
+    said = [...text.matchAll(/[„«"]([^”“»"]+)[”“»"]/g)].map((m) => m[1]),
+    rest = text.replace(/[„“”«»"]/g, " "),
+    f = foldKeep(rest),
+    x = newInAd(src, rest);
+  return (
+    said.some((t) => newInAd(src, t).any) ||
+    adEarly(ctx, rest).length > 0 ||
+    [x.cut, x.push, x.sure, x.health].some((l) => l.length) ||
+    (x.voices.length > 0 && !/\bdaca (?:ai|exista)|adevarat/.test(f)) ||
+    (x.free.length > 0 && /livrare|transport|cadou|bonus/.test(f)) ||
+    x.made.some((t) => t.includes(" ") || /^(?:bio|eco|handmade|premi|medali)/i.test(t)) ||
+    adNums(rest).some(
+      (n) => ["lei", "euro", "clienti", "pareri"].includes(n.u) && x.nums.includes(n.v),
+    )
+  );
+}
+/* sfatul fără propozițiile care aduc ceva nou; "" dacă nu mai rămâne nimic */
+const adHint = (ctx, t, src = adSource(ctx.doc)) =>
+  adSents(txtOf(t) || "")
+    .filter((s) => !adHintBad(ctx, s, src))
+    .join(" ");
+const adHints = (ctx, v, k, src) =>
+  adList((Array.isArray(v) ? v : []).map((t) => adHint(ctx, t, src)).filter(Boolean), k);
 /* ce se schimbă la imagine și ce scrie pe ea; un text care aduce ceva nou nu se arată */
 function readImage(I, ctx, src) {
   const raw = txtOf(I.text_pe_imagine) ? cut(I.text_pe_imagine, 120) : null,
-    text = adClean(ctx.doc, raw, src);
+    no = raw ? [...adBrought(newInAd(src, raw)), ...adEarly(ctx, raw)] : [];
   return {
-    keep: adList(I.pastreaza, 3),
-    change: adList(I.schimba, 4),
-    text,
-    ...(raw && !text ? { no: adBrought(newInAd(src, raw)).join("; ") } : {}),
+    keep: adHints(ctx, I.pastreaza, 3, src),
+    change: adHints(ctx, I.schimba, 4, src),
+    text: raw && !no.length ? raw.trim() : null,
+    ...(no.length ? { no: no.join("; ") } : {}),
   };
 }
 /* Varianta finală, pusă în locul celei din care a pornit. Întoarce "" sau de ce a rămas cea aleasă. */
@@ -1164,22 +1266,31 @@ async function stepPhoto(ctx) {
     const r = await callImg(ctx, (imgs) =>
       askAd(ctx, "rewrite", photoPrompt(ctx), "Claude scrie cum refaci poza…", imgs),
     );
-    const shots = (Array.isArray(r.v.poze) ? r.v.poze : [])
-      .filter((x) => isObj(x) && txtOf(x.ce))
-      .slice(0, 4)
-      .map((x) => ({
-        what: cut(x.ce, 120),
-        how: cut(txtOf(x.cum) || "", 260),
-        why: cut(txtOf(x.de_ce) || "", 200),
-      }));
-    const change = adList(r.v.schimba, 5);
-    if (!shots.length && !change.length) throw { message: "n-a venit nimic de folosit" };
+    const say = (t) => adHint(ctx, t),
+      shots = (Array.isArray(r.v.poze) ? r.v.poze : [])
+        .filter((x) => isObj(x) && say(x.ce))
+        .slice(0, 4)
+        .map((x) => ({
+          what: cut(say(x.ce), 120),
+          how: cut(say(x.cum), 260),
+          why: cut(say(x.de_ce), 200),
+        })),
+      change = adHints(ctx, r.v.schimba, 5),
+      poza = say(r.v.poza),
+      /* pașii și proba de pe fișă îi spun tot ce să pună în poză */
+      told = {
+        ...r.v,
+        poza,
+        ...Object.fromEntries(["prinde", "ramane", "proba"].map((k) => [k, say(r.v[k])])),
+        pasi: (Array.isArray(r.v.pasi) ? r.v.pasi : []).filter((x) => isObj(x) && say(x.nou)),
+      };
+    if (!shots.length && !change.length && !poza) throw { message: "n-a venit nimic de folosit" };
     A.rewrite = {
       photo: true,
-      image: { keep: adList(r.v.pastreaza, 3), change, text: null },
+      image: { keep: adHints(ctx, r.v.pastreaza, 3), change, text: null },
       shots,
       ...(txtOf(r.v.om) ? { om: cut(r.v.om, 300) } : {}),
-      ...(txtOf(r.v.poza) ? { poza: cut(txtOf(r.v.poza), 260) } : {}),
+      ...(poza ? { poza: cut(poza, 260) } : {}),
       ...(Array.isArray(r.v.cutie) &&
       r.v.cutie.length === 4 &&
       r.v.cutie.every((n) => fnum(n) >= 0 && fnum(n) <= 100) &&
@@ -1187,7 +1298,7 @@ async function stepPhoto(ctx) {
       fnum(r.v.cutie[3]) > fnum(r.v.cutie[1])
         ? { cutie: r.v.cutie.map(fnum) }
         : {}),
-      fisa: readFisa(r.v, A.look?.cap || [], [r.v.poza, ...change].join("\n"), adText(ctx.doc)),
+      fisa: readFisa(told, A.look?.cap || [], [poza, ...change].join("\n"), adText(ctx.doc)),
       at: new Date().toISOString(),
     };
     ctx.st(

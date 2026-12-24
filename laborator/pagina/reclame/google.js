@@ -613,6 +613,7 @@ const gOwn = (x, doc, known) =>
   !G_TAIL.test(foldKeep(x.t)) &&
   adBare(x.t).trim() === x.t &&
   ![R_PROOF, R_PRAISE].some((list) => rFind(adFlat(x.t), list).length) &&
+  !adStill({ doc, A: doc.analysis || {} }, x.t).length &&
   !gUnfair(doc, x.t, x.k).length;
 /* Pune în set rândurile bune din ce a scris Claude. Ce e prea lung, inventat, repetat sau scris cum nu primește Google cade
    la refused, cu motivul lui. Întoarce unde a ajuns fiecare rând: „t3” → ["t", 2]. */
@@ -636,7 +637,10 @@ function gAdd(set, refused, v, ctx) {
       ];
     /* ce repetă din textul autorului, dar nu e cinstit sau n-a fost confirmat */
     if (!no.length)
-      no.push(...gUnfair(doc, t, k).map((r) => rMeta(r.id, doc.kind).bad.toLowerCase()));
+      no.push(
+        ...adStill(ctx, t).map((x) => `păstrează „${cut(x, 60)}”, fără dovadă`),
+        ...gUnfair(doc, t, k).map((r) => rMeta(r.id, doc.kind).bad.toLowerCase()),
+      );
     if (no.length) return void refused.push({ k, t: cut(t, 200), no });
     const law = String((isObj(x) && x.lege) || "")
       .replace(/^\[?lege:|\]$/g, "")

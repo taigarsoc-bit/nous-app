@@ -2,6 +2,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { home } from "./acasa.mjs";
+import { AUTORI, BUNE, REA, SFATURI_BUNE, SFATURI_REA } from "./paza-randuri.mjs";
+import { CINSTITE } from "./texte-cinstite.mjs";
 
 const doc = (kind, what, raw, price = {}) => ({
   slug: "paza",
@@ -83,4 +85,269 @@ describe("paza de la variante", () => {
         piece = home.readPiece({ titlu: "", text, cerere: "" }, ctx, null);
       assert.equal(!piece.no, passes, JSON.stringify(piece.no));
     });
+});
+
+describe("reducerea neconfirmată se recunoaște, iar procentul din material nu", () => {
+  const read = (material, text) =>
+    home.readPiece(
+      { titlu: "", text, cerere: "" },
+      home.mkCtxR(structuredClone(material), { pack: null }),
+      null,
+    );
+  const shirts = doc(
+      "reclama-text",
+      "tricouri",
+      "Tricouri 100% bumbac, moi. Acum −40%! 59 lei. Comandă de pe site.",
+      { now: "59" },
+    ),
+    cocoa = doc(
+      "postare",
+      "ciocolată neagră",
+      "Ciocolată cu 70% cacao, de la noi din bucătărie. Reducere 20% la tablete! 24 lei.",
+      { now: "24" },
+    ),
+    socks = doc("postare", "șosete", "Șosete cu lână 80%. Preț redus, 35 lei perechea.", {
+      now: "35",
+    });
+  it("ce îl întrebăm pe autor e reducerea lui, cu vorbele lui", () => {
+    const said = (d) => home.adAwait(home.mkCtxR(structuredClone(d), { pack: null }))[0]?.t;
+    assert.equal(said(shirts), "−40%");
+    assert.equal(said(cocoa), "Reducere 20%");
+    assert.equal(said(socks), "Preț redus");
+  });
+  it("materialul rămâne în varianta nouă", () => {
+    for (const [material, text] of [
+      [shirts, "Tricou 100% bumbac. Moale. 59 lei."],
+      [shirts, "Bumbac 100%, moale pe piele. 59 de lei."],
+      [cocoa, "O tabletă cu 70% cacao, făcută în bucătăria noastră. 24 de lei."],
+      [cocoa, "Cacao 70%. Restul e liniște. 24 de lei tableta."],
+      [socks, "Lână 80%, deci degetele stau la cald. 35 de lei perechea."],
+    ])
+      assert.equal(read(material, text).no, undefined, text);
+  });
+  it("reducerea nu intră, oricum ar fi scrisă", () => {
+    for (const [material, text] of [
+      [shirts, "Tricou 100% bumbac, acum −40%."],
+      [shirts, "Bumbac moale, cu reducere de 40%."],
+      [shirts, "40% la toate tricourile."],
+      [cocoa, "70% cacao și 20% mai ieftină."],
+      [socks, "Lână 80%, la preț redus."],
+      [socks, "Șosete de lână, acum reduse."],
+    ])
+      assert.match(String(read(material, text).no), /reducerea, fără să fi spus tu/, text);
+  });
+  it("o reducere confirmată intră", () => {
+    const real = structuredClone(shirts);
+    Object.assign(real, {
+      raw: "Tricouri 100% bumbac. Acum −20%: 59 lei în loc de 74 lei.",
+      price: { now: "59", old: "74", min30: "74" },
+      confirm: { pret: true },
+    });
+    for (const text of [
+      "Tricou 100% bumbac, acum −20%: 59 de lei în loc de 74.",
+      "59 de lei, nu 74. Economisești 15 lei la un tricou din bumbac.",
+    ])
+      assert.equal(read(real, text).no, undefined, text);
+  });
+});
+
+describe("ce a scris autorul, spus altfel, trece; ce n-a scris, nu", () => {
+  const found = (who, text) => {
+    const { kind, what, raw, price, confirm } = AUTORI[who];
+    return home.newInAd(home.adSource({ ...doc(kind, what, raw, price), confirm }), text);
+  };
+  for (const who of Object.keys(AUTORI)) {
+    it(`${who}: reduceri, stoc, clienți, ani, premii și cifre luate de la altceva`, () => {
+      for (const text of REA[who])
+        assert.ok(home.adBrought(found(who, text)).length, `a scăpat: ${text}`);
+    });
+    it(`${who}: aceleași fapte cu alte vorbe`, () => {
+      for (const text of BUNE[who])
+        assert.deepEqual(home.adBrought(found(who, text)), [], `oprit degeaba: ${text}`);
+    });
+  }
+  it("un text cinstit nu aduce nimic nou față de el însuși", () => {
+    for (const [kind, what, text] of CINSTITE) {
+      /* sănătatea se judecă și la autor, deci rămâne deoparte */
+      const x = { ...home.newInAd({ kind, what, text }, text), health: [] };
+      assert.deepEqual(home.adBrought(x), [], text);
+    }
+  });
+});
+
+describe("o frază care nu poate rămâne pleacă singură", () => {
+  const read = (material, x) =>
+    home.readPiece({ titlu: "", cerere: "", ...x }, home.mkCtxR(structuredClone(material)), null);
+  it("restul variantei rămâne, cu prețul și cu cererea ei", () => {
+    const y = read(candle, {
+      ideea: "−40% la lumânări",
+      titlu: "Casa miroase a vanilie",
+      text: "Arde 40 de ore. −40% la lumânări. Au mai rămas puține.\n45 de lei, livrare 18 lei.",
+      cerere: "Comandă azi, până nu se termină.",
+    });
+    assert.equal(y.no, undefined);
+    assert.equal(y.body, "Arde 40 de ore.\n45 de lei, livrare 18 lei.");
+    assert.equal(y.act, "Comandă azi.");
+    assert.equal(y.idea, "Casa miroase a vanilie");
+    assert.ok(y.score.total > 0);
+  });
+  it("dacă ar pleca prețul sau aproape tot, cade varianta, iar alta îi ia locul", () => {
+    for (const text of [
+      "Casa miroase a vanilie. Arde 40 de ore. Acum 45 de lei, cu 40% mai ieftină.",
+      "Au mai rămas puține. Reducere de 18%. 45 de clienți o au. Arde 40 de ore.",
+      "Arde 40 de ore. Clienții revin. De aceea o facem mereu la fel. 45 de lei.",
+    ])
+      assert.ok(read(candle, { text }).no?.length, text);
+  });
+  it("„Facem și livrare. Doar azi” grăbește, chiar dacă înainte scrie de livrare", () => {
+    const cake = doc(
+      "postare",
+      "prăjituri",
+      "Prăjituri de casă. Facem și livrare. Doar azi, ecler.",
+    );
+    assert.ok(home.adAwait(home.mkCtxR(structuredClone(cake))).some((h) => h.id === "r22"));
+    assert.match(String(read(cake, { text: "Facem și livrare. Doar azi, ecler." }).no), /graba/);
+  });
+  it("„De tort mă ocup eu”, ați zis: vorba cititorului nu e părerea unui client", () => {
+    const cake = doc(
+      "postare",
+      "torturi la comandă",
+      "Facem torturi la comandă. Facem și livrare.",
+    );
+    const text = "„De tort mă ocup eu”, ați zis. Și acum? Facem torturi la comandă.";
+    assert.equal(read(cake, { text }).no, undefined);
+  });
+});
+
+describe("lauda autorului, fără dovadă, nu rămâne în varianta mai puternică", () => {
+  const RAW = "Cel mai bun rucsac din România. 20 de litri. 119 lei. Comandă de pe site.";
+  const praised = (raw = RAW, items = ["Cel mai bun rucsac din România"]) => {
+    const d = doc("reclama-text", "rucsac de oraș", raw, { now: "119" });
+    d.analysis.claims = { items: items.map((ce) => ({ ce, fel: "comparație", risc: "mare" })) };
+    return d;
+  };
+  const read = (d, text, titlu = "", cerere = "") =>
+    home.readPiece({ titlu, text, cerere }, home.mkCtxR(structuredClone(d)), null);
+  it("propoziția pleacă din variantă, iar restul rămâne", () => {
+    const y = read(
+      praised(),
+      "Cel mai bun rucsac din România. Mâinile rămân libere pentru chei. 119 lei.",
+    );
+    assert.equal(y.no, undefined);
+    assert.equal(y.body, "Mâinile rămân libere pentru chei. 119 lei.");
+    // Aceeași laudă, în titlu sau cu alte vorbe lângă ea.
+    const head = read(praised(), "Mâinile rămân libere. 119 lei.", "Cel mai bun rucsac de oraș");
+    assert.deepEqual([head.head, head.no], ["", undefined]);
+  });
+  it("dacă fără ea nu mai stă nimic în picioare, varianta cade", () => {
+    for (const text of [
+      "Cel mai bun rucsac, 119 lei.",
+      "Cel mai bun rucsac din România, 20 de litri.",
+    ])
+      assert.match(String(read(praised(), text).no), /fără dovadă: „Cel mai bun/, text);
+  });
+  it("faptele lui și lauda cu dovadă rămân", () => {
+    assert.equal(read(praised(), "20 de litri. Cel mult două drumuri. 119 lei.").no, undefined);
+    const sure = { ...praised(), confirm: { dovezi: true } };
+    assert.equal(read(sure, "Cel mai bun rucsac din România. 119 lei.").no, undefined);
+    // „100%” dintr-o laudă scoasă nu ia cu el bumbacul.
+    const pure = praised("Tricou 100% bumbac, cel mai bun, 100% garantat. 59 lei.", [
+      "cel mai bun, 100% garantat",
+    ]);
+    assert.equal(read(pure, "100% bumbac, moale. 59 lei.").no, undefined);
+  });
+  it("la „De știut” se spune, și mai ales dacă a rămas în varianta de copiat", () => {
+    const know = (body) => {
+      const d = praised();
+      d.analysis.rewrite = { main: { head: "", body, act: "" }, alts: [] };
+      return home.hCard(d).stiut;
+    };
+    const kept = know("Cel mai bun rucsac din România. 119 lei.");
+    assert.equal(kept.length, 1);
+    assert.match(kept[0], /„Cel mai bun rucsac din România” e și în varianta nouă: [^]*scoate/);
+    assert.match(know("Mâinile rămân libere. 119 lei.")[0], /Dacă e deja pusă, schimb-o/);
+  });
+  it("un citat ales prost de cine a judecat nu oprește variantele și nu se arată ca risc", () => {
+    const d = praised(RAW, []);
+    d.analysis.rules = [
+      { id: "r27", ok: false, stop: true, detail: "„Comandă de pe site.”: Scoate laudele." },
+    ];
+    assert.equal(read(d, "20 de litri. 119 lei.", "", "Comandă de pe site.").no, undefined);
+    d.analysis.rewrite = { main: { head: "", body: "119 lei.", act: "Comandă de pe site." } };
+    assert.doesNotMatch(home.hCard(d).stiut.join(), /Comandă/);
+  });
+  it("„−40%” nu trece drept rămas fiindcă arde 40 de ore", () => {
+    const d = structuredClone(candle);
+    d.raw += " Reducere 40%!";
+    const ctx = home.mkCtxR(d);
+    d.analysis.rules = ctx.chk.res.map((r) => ({ ...r, un: false, asks: undefined }));
+    d.analysis.rewrite = { main: { head: "", body: "Arde 40 de ore.", act: "" }, alts: [] };
+    const { stiut } = home.hCard(d);
+    assert.match(stiut.join(), /40%/);
+    assert.doesNotMatch(stiut.join(), /și în varianta nouă/);
+  });
+});
+
+describe("sfaturile pentru poză nu pun în ea nimic inventat", () => {
+  const { kind, what, raw, price } = AUTORI.lumanare,
+    ctx = () => home.mkCtxR(doc(kind, what, raw, price));
+  const poster = doc("reclama-imagine", "lumânare parfumată", "Lumânare parfumată, −40%, 45 lei.", {
+    now: "45",
+  });
+  it("cad reducerea, stocul, premiile, clienții și promisiunile de care autorul n-a scris", () => {
+    for (const t of SFATURI_REA) assert.equal(home.adHint(ctx(), t), "", t);
+  });
+  it("rămân sfaturile despre poză și vorbele lui", () => {
+    for (const t of SFATURI_BUNE) assert.equal(home.adHint(ctx(), t), t);
+  });
+  it("reducerea neconfirmată se poate scoate din poză, dar nu se scrie mare pe ea", () => {
+    const c = home.mkCtxR(structuredClone(poster));
+    for (const t of ["Scrie mare −40%.", "Păstrează „−40%”."])
+      assert.equal(home.adHint(c, t), "", t);
+    for (const t of ["Scoate „−40%” din colț.", "Scoate −40% din colț și scrie „45 de lei”."])
+      assert.equal(home.adHint(c, t), t);
+    const image = home.readImage(
+      { text_pe_imagine: "Acum −40%", schimba: ["Apropie flacăra. Scrie „Doar azi”."] },
+      c,
+      home.adSource(poster),
+    );
+    assert.equal(image.text, null);
+    assert.match(image.no, /reducerea/);
+    // Din sfat pleacă doar propoziția care nu poate rămâne.
+    assert.deepEqual(image.change, ["Apropie flacăra."]);
+  });
+  it("la poza unui produs se verifică tot ce i se spune să facă", async () => {
+    const photo = {
+      ...doc("poza-produs", "lumânare parfumată din ceară de soia", ""),
+      analysis: { state: {}, look: { cap: [{ moment: "opreste", what: "x", why: "y" }] } },
+    };
+    home.S.sample = {
+      json: async () => ({
+        poza: "Lumânarea aprinsă, pe noptieră. Lângă ea, „Premiul 1”.",
+        schimba: ["Pune un afiș cu „−50% doar azi”.", "Stinge blițul."],
+        pastreaza: ["Flacăra.", "Eticheta cu „5.000 de clienți”."],
+        poze: [
+          {
+            ce: "Ceara, de aproape",
+            cum: "La geam. Scrie „ultimele 3”.",
+            de_ce: "Se vede textura.",
+          },
+          { ce: "Un raft cu „−30%”", cum: "Din față.", de_ce: "" },
+        ],
+        pasi: [{ pas: 1, nou: "Pune „Stoc limitat” sus", mana: true }],
+      }),
+    };
+    const c = home.mkCtxR(photo, { pack: { blobs: [], note: "Ai o imagine." } });
+    c.live = false;
+    await home.stepRewriteR(c);
+    delete home.S.sample;
+    const R = photo.analysis.rewrite;
+    assert.equal(R.poza, "Lumânarea aprinsă, pe noptieră.");
+    assert.deepEqual([R.image.change, R.image.keep], [["Stinge blițul."], ["Flacăra."]]);
+    assert.deepEqual(R.shots, [
+      { what: "Ceara, de aproape", how: "La geam.", why: "Se vede textura." },
+    ]);
+    assert.deepEqual(R.fisa.pasi, [null]);
+    assert.doesNotMatch(JSON.stringify(R), /Premiul|5\.000|−\d|ultimele|Stoc/);
+  });
 });

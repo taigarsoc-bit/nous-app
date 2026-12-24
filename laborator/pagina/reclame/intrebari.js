@@ -510,25 +510,22 @@ const adMute = (ctx) => R_IMG.includes(ctx.doc.kind) && !!(ctx.pack || ctx.seen)
 /* ---------- scrisul: întrebări scurte. Cu cât are mai multe reguli de bifat, cu atât scrie mai șters. ---------- */
 /* Reducerea, graba, stocul și recenziile pe care autorul nu le-a confirmat stau pe loc, cu vorbele lui: nu intră în varianta
    nouă, iar fișa îl întreabă după ea. */
-const R_AWAIT = {
-  r20: [
-    "reducerea",
-    /(?<!\p{L})(?:(?:reducere|redus(?:ă|e)?|discount)(?: de| cu)?\s*)?[−–-]?\s?\d{1,2}\s?%|(?<!\p{L})(?:reducere|redus(?:ă|e)?|discount)(?!\p{L})/iu,
-  ],
-  r22: ["graba", null],
-  r23: ["stocul", null],
-  r29: ["recenziile", null],
-};
+const R_AWAIT = { r20: "reducerea", r22: "graba", r23: "stocul", r29: "recenziile" };
 const adAwait = (ctx) =>
   ctx.chk.res
     .filter((r) => R_AWAIT[r.id] && !r.na && !r.ok)
     .map((r) => {
-      const [name, find] = R_AWAIT[r.id],
-        own = [ctx.doc.head, adText(ctx.doc), ...(adTexts(ctx.doc) || []).map((x) => x.t)].join(
+      const own = [ctx.doc.head, adText(ctx.doc), ...(adTexts(ctx.doc) || []).map((x) => x.t)].join(
           "\n",
         ),
-        said = find ? own.match(find)?.[0] : /„([^”]+)”/.exec(r.detail)?.[1];
-      return { id: r.id, name, t: said ? said.trim() : "" };
+        said = r.id === "r20" ? adCut(own) : /„([^”]+)”/.exec(r.detail)?.[1] || "";
+      return {
+        id: r.id,
+        name: R_AWAIT[r.id],
+        /* „în loc de 199 de lei” nu e un procent, iar fișa caută aici procentul lui */
+        t: r.id === "r20" && /\d/.test(said) && !said.includes("%") ? "" : said.trim(),
+        ...(r.id === "r20" ? { off: cutPercents(foldKeep(own)) } : {}),
+      };
     });
 /* Materialul, doar cu ce îi trebuie celui care scrie: lista a ce n-a confirmat autorul l-ar face să se apere. */
 function adMat(ctx) {
@@ -559,7 +556,10 @@ function adOut(ctx) {
             r.stop && adHere(doc, r.id) && !R_AWAIT[r.id] && !["r19", "r36", "r43"].includes(r.id),
         )
         .flatMap((r) => {
-          const q = [...String(r.detail).matchAll(/„([^”]+)”/g)].map((m) => m[1]);
+          /* vorbele lui stau la începutul verdictului; mai departe poate fi citat și ce i se propune în loc */
+          const q = [...(adQuoted(r.detail) || String(r.detail)).matchAll(/„([^”]+)”/g)].map(
+            (m) => m[1],
+          );
           return q.length ? q.slice(0, 3) : [rMeta(r.id, doc.kind).bad.toLowerCase()];
         }),
       ...adUnproven(doc)
@@ -573,6 +573,27 @@ function adOut(ctx) {
     if (!out.some((x) => flatR(x).includes(f) || f.includes(flatR(x)))) out.push(t);
   }
   return out;
+}
+/* are în ea o laudă sau o promisiune de sănătate pe care o recunoaște și pagina, nu doar cine a citit textul */
+const adLoud = (t) => rFind(adFlat(t), `${R_PROOF}|${R_PRAISE}|${R_HEALTH}`).length > 0;
+/* Ce trebuia să iasă din textul autorului și e tot în varianta nouă: propoziția lui sau lauda din ea („cel mai bun”). Un citat
+   ales prost („Comandă de pe site”) nu oprește nimic: fie are o laudă în el, fie e o promisiune din lista celor riscante. */
+function adStill(ctx, text) {
+  const now = flatR(text),
+    flat = adFlat(text),
+    loud = `${R_PROOF.replace("|100 ?%", "")}|${R_HEALTH}`,
+    claims = adUnproven(ctx.doc)
+      .filter((c) => c.risc === "mare" && adRisky(c))
+      .map((c) => flatR(c.ce));
+  return adOut(ctx).flatMap((t) => {
+    const said = t.replace(/…$/, "").trim(),
+      own = flatR(said),
+      risky = adLoud(said) || (words(said).length > 2 && claims.some((c) => c.includes(own)));
+    if (risky && now.includes(own)) return [said];
+    return rFind(adFlat(said), loud)
+      .filter((m) => flat.includes(` ${m} `))
+      .slice(0, 1);
+  });
 }
 /* Ce nu are voie, spus ca schimb: ce pui în loc prinde mereu mai tare. */
 const rSwap = (ctx) => {
