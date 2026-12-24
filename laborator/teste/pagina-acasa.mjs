@@ -420,6 +420,45 @@ export function homeCases({ check, open, done, film, laws }) {
     assert.deepEqual((await ad()).analysis.rewrite.skip, ["end"]);
     await done(tab);
   });
+  check(
+    "acasă: un răspuns care nu s-a putut salva se spune pe fișă, nu doar la „Vezi tot”",
+    async () => {
+      const doc = adNew();
+      doc.analysis.rewrite.skip = ["old", "end"];
+      const tab = await open("?ms=5#", true, { db: { ads: { [doc.slug]: doc } } });
+      await tab.click("#hPassed summary");
+      const card = tab.locator("#hPassed .fisa"),
+        put = async (v) => {
+          await card.locator("form[data-f-pune] input").fill(v);
+          await card.locator("form[data-f-pune] button[type=submit]").click();
+        };
+      await tab.evaluate(() => (window.__NOSAVE = (path) => path.startsWith("ads/")));
+      await put("20");
+      await card.locator(".warn").waitFor({ timeout: 5000 });
+      assert.match(
+        await card.locator(".warn").innerText(),
+        /^Schimbarea nu s-a salvat \(fără net\): se vede doar pe ecran, până reîncarci pagina\.$/,
+      );
+      assert.match(await card.locator(".newtext").innerText(), /Încap 20/);
+      assert.equal(Object.values((await base(tab)).ads)[0].analysis.rewrite.put, undefined);
+      await done(tab);
+    },
+  );
+  check("acasă: cine doar se uită nu e trimis la un buton care nu există", async () => {
+    const doc = adNew();
+    delete doc.analysis.rewrite;
+    doc.analysis.partial = true;
+    const tab = await open("?ms=5&sm=viewer#", true, { db: { ads: { [doc.slug]: doc } } });
+    await tab.click("#hPassed summary");
+    const card = tab.locator("#hPassed .fisa");
+    assert.match(
+      await card.innerText(),
+      /Varianta nouă n-a apucat să vină\. O poate termina doar cine/,
+    );
+    await card.locator("[data-open]").click();
+    assert.equal(await tab.locator("#resCard [data-rerun]:visible").count(), 0);
+    await done(tab);
+  });
   check("acasă: „E adevărat?” se răspunde pe fișă, și din lista „Ce a trecut”", async () => {
     const doc = adNew();
     doc.analysis.rewrite.skip = ["old", "end"];

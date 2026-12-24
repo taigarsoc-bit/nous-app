@@ -202,8 +202,10 @@ sunt de la clienți adevărați”).
 7. Socotește câți oameni trebuie să vadă două variante ca să se vadă o diferență. După ce rulează, din cifre iese un verdict
    cu pragurile din `unelte/invatat.mjs` și textul învățăturii pentru `invatat/reclame`.
 
-„Vezi tot” începe tot cu varianta nouă: ideea ei, cum s-a ales și ce face creierul, pas cu pas. Ce era de reparat la varianta
-autorului vine după. Dacă pică alegerea sau varianta finală, rămâne ce e bun și se cere din nou doar ce lipsește.
+„Vezi tot” începe tot cu varianta nouă: ideea ei, cum s-a ales și ce face creierul, pas cu pas; la o poză, scena de făcut și cifrele
+puse pe poza ta. Ce ține doar de varianta veche (ce era de schimbat, scorul, propozițiile tăiate, promisiunile de dovedit) stă
+strâns într-un singur loc, „Dacă păstrezi varianta ta de acum”: cine o ia pe cea nouă nu mai are ce repara acolo. Dacă pică
+alegerea sau varianta finală, rămâne ce e bun și se cere din nou doar ce lipsește.
 
 **La reclama din căutarea Google** nu alege nimeni orb, fiindcă Google alege singur ce arată; fiecare rând trebuie să
 lovească singur. Se numără fiecare titlu și fiecare descriere, semn cu semn, și se spune cât e de scos.
