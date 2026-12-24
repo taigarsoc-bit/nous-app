@@ -721,6 +721,7 @@ function fWhen(doc, x) {
   const before = text.slice(0, i).split(" ").filter(Boolean).length;
   return `secunda ${Math.max(1, Math.round((before / all) * (fnum(doc.dur) || all / 2.5)))}`;
 }
+const fSame = (a, b) => flatR(String(a || "")).trim() === flatR(String(b || "")).trim();
 function fBrain(doc) {
   const { L: all, left } = fCapOf(doc),
     F = fFisaOf(doc),
@@ -782,7 +783,8 @@ function fBrain(doc) {
     titlu: F_HEAD[kind],
     din: `Știut din studii cu ${capDin(L.map((x) => x.law).filter(Boolean))}. Pe ${film ? "filmul tău" : kind === "clip" ? "clipul tău" : lowFirst(fName(doc))} n-a măsurat nimeni.`,
     cand: film ? "A doua zi" : kind === "clip" ? "După ce trece mai departe" : "După o secundă",
-    ramane: { acum: left, nou: own ? "" : F.ramane || "" },
+    /* când rămâne același lucru, nu se spune de două ori */
+    ramane: { acum: left, nou: own || fSame(F.ramane, left) ? "" : F.ramane || "" },
     pasi: sus.map(step),
     rest: rest.map((i) => ({ ...step(i, 0), ...(pic ? {} : { nr: 0 }) })),
     poza: pic,
@@ -1095,7 +1097,7 @@ function fNewHtml(c, poze) {
       S1 = X.incep.split(/(?<=[.!?…”])\s+(?=[\p{Lu}„])/u),
       own = (t, at) => (t ? `<p class="small">${at} rămân vorbele tale: „${esc(t)}”</p>` : "");
     body = `${X.incep ? `<div class="newtext"><p class="big">${esc(S1.slice(0, 2).join(" "))}</p>${S1.length > 2 ? `<p>${esc(S1.slice(2).join(" "))}</p>` : ""}</div>${own(X.dupa, "Imediat după")}${X.revine ? `<p class="small">Scena asta revine la ${esc(X.revine.la)}. Ca să nu se audă de două ori, acolo merge mai departe așa: „${esc(X.revine.t)}”</p>` : ""}` : ""}${X.final ? `${X.incep ? "<h4>Și ultimele cuvinte</h4>" : ""}<div class="newtext"><p>${esc(X.final).replace(/\n+/g, "<br>")}</p></div>${own(X.inainte, "Chiar înainte")}` : ""}`;
-    acts = `${X.incep ? copy("", v.own ? "Copiază" : "Copiază începutul") : ""}${X.final ? copy("final", "Copiază sfârșitul", !!X.incep) : ""}${copy("tot", "Copiază tot filmul", true)}`;
+    acts = `${X.incep ? copy("", v.own ? "Copiază" : "Copiază începutul") : ""}${X.final ? copy("final", "Copiază sfârșitul", !!X.incep) : ""}${v.tot ? copy("tot", "Copiază tot filmul", true) : ""}`;
   } else if (v.poza) {
     const p = v.poza,
       src = poze?.[0],

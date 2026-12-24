@@ -577,7 +577,7 @@ describe("ce s-a schimbat în lege și pe platforme", () => {
   });
 });
 
-describe("„Nu o publica așa” se spune doar când e cazul", () => {
+describe("„De schimbat în varianta ta” se spune doar când e cazul", () => {
   // O propoziție nevinovată care primește avertisment roșu strică încrederea în toate celelalte.
   const price = { now: "119", old: "149", min30: "149", ship: "19" };
   // Orice regulă din lege sau de pe platforme care are ceva de spus: oprește, cere un preț sau întreabă omul.

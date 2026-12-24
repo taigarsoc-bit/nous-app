@@ -374,9 +374,13 @@ function hDrawTurn(t) {
 function fEarly(ref = "") {
   const doc = S.running && isObj(S.liveDoc) ? hTidy(S.liveDoc) : null;
   if (!doc || (ref && `${hCol(doc)}/${doc.slug}` !== ref)) return null;
-  const ready = hA(doc).state?.rewrite?.s === "ok" && !hA(doc).rewrite?.due,
+  const A = hA(doc),
+    film = isFilm(doc),
+    ready = film ? A.state?.open?.s === "ok" : A.state?.rewrite?.s === "ok" && !A.rewrite?.due,
     c = ready ? hCard(doc) : null;
-  return c?.noua ? c : null;
+  if (!c?.noua) return null;
+  /* la film, mijlocul se mai îmbunătățește: filmul întreg se copiază abia la sfârșit */
+  return film ? { ...c, noua: { ...c.noua, tot: "" } } : c;
 }
 /* cât se scrie varianta nouă, omul vede deja ce face creierul cu cea de acum; întrebarea și „Vezi tot” vin la urmă */
 function fWait(t) {
@@ -384,7 +388,7 @@ function fWait(t) {
     doc = S.running && S.liveDoc ? hTidy(S.liveDoc) : null,
     B = doc && fBrain(doc);
   if (c)
-    return `<p class="small">Varianta nouă e gata, o poți lua de acum. Mai verific restul.</p>${hCardHtml({ ...c, intreb: null, tot: null }, { chips: false, poze: hPicsOf(t) })}`;
+    return `<p class="small">${c.noua.film ? "Începutul și sfârșitul sunt gata, le poți lua de acum." : "Varianta nouă e gata, o poți lua de acum."} Mai verific restul.</p>${hCardHtml({ ...c, intreb: null, tot: null }, { chips: false, poze: hPicsOf(t) })}`;
   return B
     ? `<p class="small">Scriu varianta nouă. Până atunci, uite ce face creierul cu cea de acum.</p>${fBrainHtml({ creier: B }, hPicsOf(t))}`
     : "";

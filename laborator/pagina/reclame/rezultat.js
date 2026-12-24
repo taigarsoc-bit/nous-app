@@ -30,9 +30,9 @@ const adRulesOf = (doc) =>
     (r) => isObj(r) && R_META[r.id],
   );
 
-/* ---------- se poate publica? ---------- */
+/* ---------- ce nu e voie sau poate costa ---------- */
 const adStops = (doc) => adRulesOf(doc).filter((r) => r.stop && !r.ok && adCounts(r));
-/* Sfatul care repară chiar ce oprește publicarea se arată lângă regula lui, nu încă o dată mai jos. */
+/* Sfatul care repară chiar lucrul ăsta se arată lângă regula lui, nu încă o dată mai jos. */
 function adFixes(doc) {
   const L = Array.isArray(doc.analysis?.advice) ? doc.analysis.advice.filter(isObj) : [];
   return new Map(
@@ -55,20 +55,29 @@ function adStopItem(doc, r, { fix, mixed, live }) {
     ev = adLaw(r, doc.kind).ev;
   return `<li><b>${esc(M.bad)}</b>${mixed && ev !== "lege" ? ` <span class="tag">${esc(ev)}</span>` : ""}<div>${esc(upFirst(adDot(r.detail)))}${judged ? ' <span class="small">(citit de Claude)</span>' : ""}</div>${fix?.rewrite ? `<div><b>Mai bine:</b> ${esc(fix.rewrite)}</div>` : more ? `<div>${esc(more)}</div>` : ""}${k ? adTickHtml(doc, k, live) : ""}</li>`;
 }
+/* Spus liniștit: ce e, cum se repară și dacă varianta nouă l-a rezolvat deja. */
 function adStopBox(doc, live) {
   const bad = adStops(doc),
+    n = bad.length,
+    next = adPieces(doc.analysis?.rewrite)[0]?.score,
+    /* se spune doar despre ce se poate număra din nou; ce judecă Claude nu s-a citit și în varianta nouă */
+    done =
+      !live &&
+      !!next &&
+      !(next.left || []).some((r) => r.stop) &&
+      bad.every((r) => rMeta(r.id, doc.kind).by !== "judecat" || r.num),
     law = bad.filter((r) => adLaw(r, doc.kind).ev === "lege").length,
-    mixed = law > 0 && law < bad.length,
+    mixed = law > 0 && law < n,
     from = mixed ? "lege sau de regula platformei" : law ? "lege" : "regula platformei",
     fixes = adFixes(doc),
     why = isAny(doc.kind)
-      ? `Dacă vinzi ceva, legea nu${bad.length === 1 ? "-l" : " le"} lasă. Dacă nu vinzi nimic, tot îl ${bad.length === 1 ? "poate" : "pot"} păcăli sau apăsa pe om.`
-      : `${bad.length === 1 ? "Ține" : "Țin"} de ${from}.`;
-  return `<div class="gate bad"><h3>${rTalk(doc.kind).no}: ${adN(bad.length, "un lucru", "lucruri")} de reparat întâi</h3><p class="small">${why} E o listă de verificat, nu sfat juridic.</p><ol>${bad.map((r) => adStopItem(doc, r, { fix: fixes.get(r.id), mixed, live })).join("")}</ol></div>`;
+      ? `Dacă vinzi ceva, legea nu${n === 1 ? "-l" : " le"} lasă. Dacă nu vinzi nimic, tot îl ${n === 1 ? "poate" : "pot"} păcăli sau apăsa pe om.`
+      : `${n === 1 ? "Ține" : "Țin"} de ${from}${law ? ", deci poți lua amendă" : ""}.`;
+  return `<div class="gate ask"><h3>De schimbat în varianta ta: ${adN(n, "un lucru", "lucruri")}</h3><p class="small">${done ? `În varianta nouă ${n === 1 ? "e deja rezolvat" : "sunt deja rezolvate"}. ` : ""}${why} E o listă de verificat, nu sfat juridic.</p><ol>${bad.map((r) => adStopItem(doc, r, { fix: fixes.get(r.id), mixed, live })).join("")}</ol></div>`;
 }
 /* Ce știe doar omul. Nu e o greșeală cât timp n-a răspuns, dar fără răspuns nu se publică. */
 function secAsks(doc, live) {
-  /* aceeași bifă nu se cere de două ori: nici în lista roșie și aici, nici la două reguli */
+  /* aceeași bifă nu se cere de două ori: nici în lista de mai sus și aici, nici la două reguli */
   const seen = new Set(
       adStops(doc)
         .map((r) => adTick(doc, r.id))
@@ -121,7 +130,7 @@ function secAdviceR(doc, live) {
   const all = Array.isArray(doc.analysis?.advice) ? doc.analysis.advice.filter(isObj) : null;
   if (!all) return pendR(doc, "advice", live);
   if (!all.length) return "<p>Claude n-a găsit nimic de reparat.</p>";
-  /* fără ce e spus deja în „Nu o publica așa” și fără regulile rezolvate între timp printr-o bifă */
+  /* fără ce e spus deja în „De schimbat în varianta ta” și fără regulile rezolvate între timp printr-o bifă */
   const said = new Set(adFixes(doc).values()),
     solved = new Set(
       adRulesOf(doc)
@@ -550,9 +559,9 @@ function secRulesR(doc, live) {
     stops = adStops(doc),
     bad = adFailed({ rules: R }).filter((r) => !stops.includes(r)),
     un = R.filter((r) => r.un || r.asks);
-  /* ce oprește publicarea e deja sus, în caseta roșie */
+  /* ce nu e voie sau poate costa e deja sus, în lista lui */
   const above = stops.length
-    ? ` ${upFirst(adV(stops.length, "una picată e", "picate sunt"))} sus, la „${rTalk(doc.kind).no}”.`
+    ? ` ${upFirst(adV(stops.length, "una picată e", "picate sunt"))} sus, la „De schimbat în varianta ta”.`
     : "";
   return `<p><b>${esc(A.rulesPass)} din ${esc(A.rulesTotal)}</b> reguli trecute.${above}${bad.length ? (stops.length ? " Au mai picat:" : " Au picat:") : ""}</p>${bad.map((r) => adRow(r, doc.kind)).join("")}
  ${un.length ? `<details><summary>Fără răspuns încă (${un.length})</summary>${un.map((r) => adRow(r, doc.kind)).join("")}</details>` : ""}
@@ -828,6 +837,6 @@ function renderAds() {
         img = (Array.isArray(d.images) ? d.images : []).find((x) => typeof x === "string"),
         stop = adStops(d).length,
         last = adTests(d).at(-1);
-      return `<article class="card clip"><div><div class="d">${esc(adDay(d.day) || "zi necunoscută")}</div>${img ? `<img src="${esc(pozaLa(img))}" alt="" style="width:96px;border-radius:6px;margin-top:6px">` : ""}</div><div><h3 style="margin-top:0">${esc(d.name || d.slug)}${d.draft ? ' <span class="tag">ciornă</span>' : ""}</h3><p class="small">${esc(upFirst(adWhat(d)))}</p>${fnum(A.rulesTotal) ? `<div class="nums"><span>reguli <b>${esc(A.rulesPass)}/${esc(A.rulesTotal)}</b></span>${stop ? `<span class="tag bad">${adN(stop, ...rTalk(d.kind).stop)}</span>` : ""}</div>` : ""}${last ? `<p class="small"><b>Ultimul test:</b> ${esc(abSay(last).cap)}.</p>` : ""}<div class="row" style="margin-top:8px"><button class="ghost" data-open="${esc(d.slug)}">Deschide analiza</button></div></div></article>`;
+      return `<article class="card clip"><div><div class="d">${esc(adDay(d.day) || "zi necunoscută")}</div>${img ? `<img src="${esc(pozaLa(img))}" alt="" style="width:96px;border-radius:6px;margin-top:6px">` : ""}</div><div><h3 style="margin-top:0">${esc(d.name || d.slug)}${d.draft ? ' <span class="tag">ciornă</span>' : ""}</h3><p class="small">${esc(upFirst(adWhat(d)))}</p>${fnum(A.rulesTotal) ? `<div class="nums"><span>reguli <b>${esc(A.rulesPass)}/${esc(A.rulesTotal)}</b></span>${stop ? `<span class="tag semn">${adN(stop, ...rTalk(d.kind).stop)}</span>` : ""}</div>` : ""}${last ? `<p class="small"><b>Ultimul test:</b> ${esc(abSay(last).cap)}.</p>` : ""}<div class="row" style="margin-top:8px"><button class="ghost" data-open="${esc(d.slug)}">Deschide analiza</button></div></div></article>`;
     }).join("");
 }

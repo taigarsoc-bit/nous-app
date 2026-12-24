@@ -15,7 +15,7 @@ const isAd = (d) => isObj(d) && d.format === "ad";
 /* „altceva” e orice nu vinde un produs printr-o reclamă: un mesaj, un meniu, un discurs. Google are titluri și descrieri. */
 const isAny = (k) => k === "altceva";
 const isSearch = (k) => k === "reclama-google";
-/* cum îi spunem materialului în propoziții: „Nu o publica așa” merge la toate, în afară de „altceva” */
+/* cum îi spunem materialului în propoziții */
 const rThe = (k) =>
   isAny(k)
     ? "materialul"
@@ -28,14 +28,13 @@ const rThe = (k) =>
           : "reclama";
 /* propozițiile în care materialul e „o” sau „îl”; un meniu sau un discurs nu se „publică” */
 const R_TALK = {
-  no: "Nu o publica așa",
   nor: "Mai ai de reparat în ea, înainte s-o publici:",
   yours: "Varianta ta de acum",
-  free: "nimic nu o oprește",
+  free: "nu e nimic de schimbat",
   before: "înainte să publici",
   used: "publicată",
   read: "analizată",
-  stop: ["un lucru o oprește", "lucruri o opresc"],
+  stop: ["un lucru de schimbat", "lucruri de schimbat"],
   score: "Scorul nu spune cât vinzi.",
   law: "O lege care ține în studii nu garantează vânzări.",
   prove: "Cine promite ceva într-o reclamă trebuie să poată dovedi.",
@@ -46,14 +45,13 @@ const R_TALK = {
     "Eticheta spune de unde vine regula: legea, platforma, un studiu, practica sau doar o orientare. Niciuna nu spune cât vinzi.",
 };
 const R_TALK_ANY = {
-  no: "Nu-l folosi așa",
   nor: "Mai ai de reparat în ea, înainte s-o folosești:",
   yours: "Varianta ta de acum",
-  free: "nimic nu-l oprește",
+  free: "nu e nimic de schimbat",
   before: "înainte să-l folosești",
   used: "folosit",
   read: "analizat",
-  stop: ["un lucru îl oprește", "lucruri îl opresc"],
+  stop: ["un lucru de schimbat", "lucruri de schimbat"],
   score: "Scorul nu spune ce vor face oamenii.",
   law: "O lege care ține în studii nu garantează că oamenii vor face ce vrei.",
   prove: "Ce spui ca sigur trebuie să poți arăta de unde știi.",

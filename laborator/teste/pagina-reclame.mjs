@@ -136,7 +136,13 @@ export function adCases({ check, open, idle, done, again, failed, analyse, clip 
     assert.ok(await tab.evaluate(() => window.__CALLS[0].imgs === 1));
 
     const gate = await tab.innerText("#sec-gate");
-    assert.match(gate, /Nu o publica așa: \d lucruri de reparat întâi/);
+    assert.match(gate, /De schimbat în varianta ta: \d lucruri[^]*deci poți lua amendă/);
+    // Pagina ajută, nu ceartă: nicio casetă roșie și niciun „nu publica”.
+    assert.doesNotMatch(
+      await tab.innerText("#resCard"),
+      /Nu o publica|Nu-l folosi|oprește publicarea/,
+    );
+    assert.equal(await tab.locator("#resCard .gate.bad").count(), 0);
     assert.match(gate, /Poți tăia cel mult 149 de lei, nu 199 de lei/);
     assert.match(gate, /„Doar azi”: scrie ziua și ora/);
 
@@ -668,7 +674,9 @@ export function adCases({ check, open, idle, done, again, failed, analyse, clip 
     await tab.click("#bGo");
     await idle(tab);
     const seen = await tab.innerText("#resCard");
-    assert.match(seen, /Nu o publica așa/);
+    assert.match(seen, /De schimbat în varianta ta/);
+    // Fără variantă nouă nu se spune că ea a rezolvat ceva.
+    assert.doesNotMatch(seen, /În varianta nouă/);
     assert.match(seen, /\d+ n-au putut fi verificate/);
     assert.match(seen, /Atât se poate fără Claude/);
     assert.doesNotMatch(seen, /nu e disponibil aici|Se încarcă|Reia ce a picat/);
@@ -680,7 +688,7 @@ export function adCases({ check, open, idle, done, again, failed, analyse, clip 
     await tab.click("#bGo");
     await idle(tab);
     const gate = await tab.innerText("#sec-gate");
-    assert.match(gate, /Din ce s-a putut verifica, nimic nu o oprește/);
+    assert.match(gate, /Din ce s-a putut verifica, nu e nimic de schimbat/);
     assert.match(gate, /N-au fost verificate: [^]*Fiecare promisiune are dovadă/);
     await done(tab);
   });
@@ -690,7 +698,7 @@ export function adCases({ check, open, idle, done, again, failed, analyse, clip 
     const db = await first.evaluate(() => window.__DB);
     await first.close();
     const tab = await open("?ms=5&sm=viewer", true, { db });
-    assert.match(await tab.innerText("#sec-gate"), /Nu o publica așa/);
+    assert.match(await tab.innerText("#sec-gate"), /De schimbat în varianta ta/);
     const change = "[data-rerun], .tick, form.abf, [data-ad-edit], [data-ad-use]";
     assert.equal(await tab.locator("#resCard").locator(change).count(), 0);
     assert.ok(await tab.locator("#resCard [data-ad-copy]").count());
@@ -868,7 +876,7 @@ export function adCases({ check, open, idle, done, again, failed, analyse, clip 
     assert.deepEqual(await failed(tab, "ads"), []);
     await costs(tab);
     const seen = await tab.innerText("#resCard");
-    assert.match(seen, /Nu-l folosi așa: 2 lucruri de reparat întâi/);
+    assert.match(seen, /De schimbat în varianta ta: 2 lucruri/);
     assert.match(seen, /Mesaj pe WhatsApp pentru vecinii din bloc · ciornă · analizat pe/);
     assert.match(seen, /Sâmbătă, la 10, curățăm curtea blocului/);
     assert.doesNotMatch(seen, ADS);
@@ -978,7 +986,7 @@ Scrieți „vin” aici.`,
     await tab.click("#bGo");
     await idle(tab);
     const seen = await tab.innerText("#resCard");
-    assert.match(seen, /Nu-l folosi așa/);
+    assert.match(seen, /De schimbat în varianta ta/);
     assert.match(seen, /„Grăbiți-vă”, „nu ratați”: scrie până când/);
     assert.doesNotMatch(seen.split("Atât se poate fără Claude")[0], ADS);
     await done(tab);
@@ -988,7 +996,7 @@ Scrieți „vin” aici.`,
     await old.locator("#resCard").getByRole("button", { name: "ultimul material" }).click();
     assert.match(await old.innerText("#resCard h2"), /Mesaj pentru vecini/);
     await old.click("#tabs a[href='#istoric']");
-    assert.match(await old.innerText("#histAds"), /lucruri îl opresc/);
+    assert.match(await old.innerText("#histAds"), /lucruri de schimbat/);
     await done(old);
   });
 

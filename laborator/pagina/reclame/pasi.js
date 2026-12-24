@@ -633,7 +633,7 @@ async function stepAdviceR(ctx) {
     rlMark(ctx, err);
     ctx.st("advice", "err", "sfaturile n-au venit: " + errMsg(err));
   }
-  /* sfatul care repară ceva din „Nu o publica așa” se arată chiar acolo */
+  /* sfatul care repară ceva din „De schimbat în varianta ta” se arată chiar acolo */
   updR(ctx, "gate", "advice");
 }
 

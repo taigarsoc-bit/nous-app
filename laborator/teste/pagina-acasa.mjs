@@ -346,7 +346,7 @@ export function homeCases({ check, open, done, film, laws }) {
     await tab.locator("#hPassed [data-open]").last().click();
     assert.deepEqual(await views(tab), ["v-analiza"]);
     assert.equal(await tab.innerText("#resCard h2"), "Rucsac de oraș");
-    assert.match(await tab.innerText("#sec-gate"), /Nu o publica așa/);
+    assert.match(await tab.innerText("#sec-gate"), /De schimbat în varianta ta/);
     await done(tab);
   });
   check("acasă: un cuvânt, o cerere fără material sau un link nu pornesc un filtru", async () => {
@@ -450,6 +450,42 @@ export function homeCases({ check, open, done, film, laws }) {
       await done(tab);
     },
   );
+  check("acasă: ce e scris nou se poate lua de îndată, cât restul încă merge", async () => {
+    const tab = await open("?ms=5#");
+    // Clipboardul nu e la fel în orice browser de probă, deci se ține minte ce i s-a dat.
+    await tab.evaluate(() => {
+      window.__COPIED = [];
+      const clipboard = { writeText: async (t) => void window.__COPIED.push(t) };
+      Object.defineProperty(navigator, "clipboard", { value: clipboard, configurable: true });
+    });
+    const take = async () => {
+      await tab.locator("#hTalk > :first-child [data-h-copy]").first().click();
+      return tab.evaluate(() => window.__COPIED.at(-1));
+    };
+    await hold(tab, "^Ești un simulator de public");
+    await send(tab, AD);
+    await shown(tab, "Varianta nouă e gata, o poți lua de acum. Mai verific restul.");
+    const ans = last(tab).locator(".ans"),
+      early = await take();
+    assert.ok(early.length > 40);
+    assert.ok((await ans.locator(".newtext").innerText()).includes(early.split("\n").at(-1)));
+    // Întrebarea și „Vezi tot” vin la sfârșit.
+    assert.doesNotMatch(await ans.innerText(), /Vezi tot|Îmi mai spui un lucru/);
+    await release(tab);
+    await quiet(tab);
+    assert.doesNotMatch(await last(tab).innerText(), /Mai verific restul/);
+    assert.equal(await take(), early);
+    // La film, mijlocul se mai îmbunătățește: întâi se iau începutul și sfârșitul, apoi filmul întreg.
+    await hold(tab, "^Ești un simulator de public");
+    await send(tab, film);
+    await shown(tab, "Începutul și sfârșitul sunt gata, le poți lua de acum. Mai verific restul.");
+    assert.match(await last(tab).innerText(), /Copiază începutul[^]*Copiază sfârșitul/);
+    assert.doesNotMatch(await last(tab).innerText(), /Copiază tot filmul/);
+    await release(tab);
+    await quiet(tab);
+    assert.match(await last(tab).innerText(), /Copiază tot filmul/);
+    await done(tab);
+  });
   check("acasă: dacă se strică ceva chiar la trimitere, textul se întoarce în căsuță", async () => {
     const tab = await open("?ms=5#");
     await tab.evaluate(() => {
@@ -891,7 +927,8 @@ export function homeCases({ check, open, done, film, laws }) {
     await done(tab);
   });
   check("acasă: „Oprește” taie cererile, iar analiza se poate continua", async () => {
-    const tab = await open("?ms=400#");
+    // Destul de încet cât analiza să nu se termine înainte de „Oprește”, nici pe o mașină încărcată.
+    const tab = await open("?ms=1200#");
     await send(tab, AD);
     await tab.waitForFunction(() => window.__CALLS.length >= 3);
     assert.match(await last(tab).innerText(), /Durează câteva minute/);

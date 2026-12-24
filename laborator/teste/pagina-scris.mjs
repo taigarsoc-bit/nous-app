@@ -540,6 +540,8 @@ export function writeCases({ check, open, done }) {
           },
         },
       });
+      // Când vin legile, pagina se desenează din nou și ce era deschis se închide; pe o mașină încărcată vin târziu.
+      await tab.waitForSelector("#hWave rect", { state: "attached" });
       assert.match(await last(tab).innerText(), /Unde stă laptopul tău când plouă\?[^]*Continuă/);
       await last(tab).locator("[data-h-again]").click();
       await quiet(tab);

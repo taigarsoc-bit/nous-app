@@ -656,6 +656,11 @@ describe("fișa, aceeași pentru orice a trecut prin filtre", () => {
     assert.match(h, /Copiază începutul[^]*Copiază sfârșitul[^]*Copiază tot filmul/);
     assert.match(c.creier.pasi[0].unde, /, la 0:00$/);
     assert.equal(c.creier.cand, "A doua zi");
+    // Ce rămâne la fel după varianta nouă nu se spune de două ori.
+    assert.match(h, /Cu varianta nouă: <b>„un lac care a plecat”/);
+    const same = filmNew();
+    same.analysis.open.fisa.ramane = "Un lac care a dispărut.";
+    assert.doesNotMatch(home.hCardHtml(home.hCard(same)), /Cu varianta nouă:/);
   });
   it("ce aduce varianta și n-a spus el se vede la „De știut”, la clip și la film", () => {
     const clip = clipNew();
