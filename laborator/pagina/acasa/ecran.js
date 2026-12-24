@@ -41,13 +41,18 @@ const hInline = (text, t, ids, live, sure = false) =>
   ).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
 /* Numerele la care răspunde un om, scrise de pagină sau de Claude: pe telefon se apasă pe ele. */
 const H_TEL = helpNow.match(/\b(?:112|0\d{3} \d{3} \d{3})\b/g);
+/* și scrise de Claude cu puncte, cu liniuțe sau lipite */
+const H_TEL_ANY = `(?<!\\d)(?:${H_TEL.join("|").replace(/ /g, "[ .\\-]?")})(?!\\d)`;
 const hCall = (html) =>
   html.replace(
-    new RegExp(`(?<!\\d)(?:${H_TEL.join("|")})(?!\\d)`, "g"),
-    (nr) => `<a href="tel:${nr.replace(/ /g, "")}">${nr}</a>`,
+    new RegExp(H_TEL_ANY, "g"),
+    (nr) => `<a href="tel:${nr.replace(/\D/g, "")}">${nr}</a>`,
   );
+/* Vorbele din pericol.ts nu prind pe toată lumea, deci două numere stau sub căsuță tot timpul, înainte să trimită ceva. */
+$("#om").innerHTML = hCall($("#om").innerHTML);
 /* un răspuns care dă numerele astea e pentru cineva la greu; 112 singur poate fi orice */
-const hHelps = (text) => H_TEL.some((nr) => nr.length > 3 && String(text).includes(nr));
+const hHelps = (text) =>
+  (String(text).match(new RegExp(H_TEL_ANY, "g")) || []).some((nr) => nr.length > 3);
 /* o variantă scrisă în chat nu are voie să aducă pe ascuns fapte noi: calculatorul caută cifre, nume, clienți, promisiuni */
 const hBrings = (t, text) => hBrought(hMine(t), text, t.la);
 /* un text de copiat; k = al câtelea din răspuns, pentru butoanele lui */
