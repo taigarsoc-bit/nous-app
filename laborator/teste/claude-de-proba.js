@@ -455,7 +455,7 @@
                 ideea: "Nu mai cauți laptopul printre haine.",
                 lovituri: hits(p),
                 titlu: "Laptopul nu mai stă printre haine",
-                text: `Rucsac de oraș, 20 de litri. 119 lei, livrarea 19 lei.${down("badmain") ? " Peste 5.000 de clienți îl au." : ""}`,
+                text: `Rucsac de oraș, 20 de litri. 119 lei, livrarea 19 lei${down("badmain") ? ", ca la cei 5.000 de clienți" : ""}.`,
                 cerere: "Comandă de pe site.",
               },
         ],
@@ -495,7 +495,8 @@
     }
     if (writes && !final) {
       if (down("adrewfail")) throw { code: "upstream_error", message: "x" };
-      const crowd = down("badmain") ? " Peste 5.000 de clienți îl au." : "";
+      /* minciuna stă în fraza cu prețul: aceea nu se poate scoate singură, deci cade toată varianta */
+      const crowd = down("badmain") ? ", ca la cei 5.000 de clienți" : "";
       return {
         om: "Cineva care merge pe jos la birou, cu laptopul în mână.",
         tare: "Ține laptopul separat de haine.",
@@ -505,14 +506,14 @@
             ideea: "Laptopul stă la locul lui, separat de haine.",
             lovituri: hits(p),
             titlu: "Unde stă laptopul tău acum?",
-            text: `Rucsac de oraș, 20 de litri. Laptopul stă separat de haine.\n119 lei, livrarea costă 19 lei.${crowd}`,
+            text: `Rucsac de oraș, 20 de litri. Laptopul stă separat de haine.\n119 lei, livrarea costă 19 lei${crowd}.`,
             cerere: "Comandă de pe site.",
           },
           {
             ideea: "Mergi la birou cu mâinile libere.",
             lovituri: hits(p),
             titlu: "Pleci la birou cu mâinile libere",
-            text: `Rucsac de oraș, 20 de litri. 119 lei, livrarea 19 lei.${crowd}`,
+            text: `Rucsac de oraș, 20 de litri. 119 lei, livrarea 19 lei${crowd}.`,
             cerere: "Comandă de pe site.",
           },
           {
@@ -562,7 +563,8 @@
           : {}),
       };
       if (own) r.schimbat = ["Am scos „premium”."];
-      if (down("finalbad")) r.text += " Îl au peste 5.000 de oameni.";
+      if (down("finalbad"))
+        r.text = r.text.replace("119 lei,", "119 lei, ca la cei 5.000 de clienți,");
       return r;
     }
     /* fișa: citează primul rând al variantei noi, ca pagina să-l poată găsi în ea */
