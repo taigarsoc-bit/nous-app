@@ -287,12 +287,42 @@ function hHelpHtml(t) {
     .join("");
   return `<div class="help">${lines}</div>${t.fel ? "" : `<p class="small">Era un text de verificat? ${hBtn(`data-h-not="${t.n}" aria-expanded="${H.asks.has(t.n)}"`, "Alege ce e", "lnk")}</p>${H.asks.has(t.n) ? hKindChips(t) : ""}`}`;
 }
+/* cât merge o încercare nouă, ce era rămâne la vedere, fără butoanele care ar porni altceva */
+function hWasHtml(t) {
+  const w = t.inainte,
+    c = w?.doc && hCardOf(w.doc);
+  return c
+    ? hCardHtml({ ...c, intreb: null }, { chips: false, poze: hPicsOf(t) })
+    : w?.scris
+      ? [w.scris.main, ...w.scris.more].map((x, k) => hCopyBox(w, x.t, k, { live: true })).join("")
+      : w?.motor
+        ? hEngineHtml(w.spus)
+        : w?.spus
+          ? hAnswerHtml(w, w.spus, hUsed(w.spus, w.legi || []), true)
+          : "";
+}
+/* ce se vede cât se lucrează: ce se scrie acum, varianta nouă de îndată ce e gata, altfel ce era */
+const hNowHtml = (t, L) =>
+  L.text
+    ? hAnswerHtml(t, L.text, L.ids || [], true)
+    : (H.run === t && (!t.inainte || fEarly()) && fWait(t)) ||
+      hWasHtml(t).replace(/^(?=.)/s, '<p class="small">Până termin, ai aici ce era.</p>');
 const hBody2 = (t) =>
+  (t.ramas && !H.live.has(t.n) ? `<p>${esc(t.ramas)}</p>` : "") +
+  hBodyIn(t) +
+  (t.inainte && !H.live.has(t.n)
+    ? `<details class="card more1" open><summary>Ce aveai înainte</summary>${hWasHtml(t)}</details>`
+    : "");
+const hBodyIn = (t) =>
   t.ajutor ? `${hHelpHtml(t)}${t.fel || H.live.has(t.n) ? hBody3(t) : ""}` : hBody3(t);
 function hBody3(t) {
   const L = H.live.get(t.n);
-  if (L)
-    return `<div class="ans" aria-busy="true">${L.text ? hAnswerHtml(t, L.text, L.ids || [], true) : ""}</div>${hProgressHtml(t)}`;
+  if (L) {
+    const now = `<div class="ans" aria-busy="true">${hNowHtml(t, L)}</div>`,
+      work = hProgressHtml(t);
+    /* ce era poate fi lung: cât s-a făcut stă deasupra lui */
+    return t.inainte ? work + now : now + work;
+  }
   if (t.vorba) return `<p>${esc(t.spus)}</p>`;
   if (t.stare === "cere")
     return `<p>${esc(t.spus)}</p>${t.alege ? hKindChips(t) : ""}${t.scurt ? `<div class="row">${hBtn(`data-h-tot="${t.n}"`, "E tot, lucrează cu atât", "ghost")}</div>` : ""}${t.vq ? `<div class="row">${hBtn(`data-h-vq="${t.n}"`, "Citește clipul cu vidIQ (10 credite)")}</div><p class="small">Creditele sunt din contul tău vidIQ. Se uită la clip și scrie ce se spune.</p>` : ""}`;
@@ -412,7 +442,7 @@ function hWork(t, body) {
     return hPut(body, hBody2(t));
   H_PUT.delete(body);
   const ans = body.querySelector(".ans"),
-    now = L.text ? hAnswerHtml(t, L.text, L.ids || [], true) : fWait(t);
+    now = hNowHtml(t, L);
   if (L.text || ans.fNow !== now) ans.innerHTML = now;
   ans.fNow = now;
   work.querySelector(".txt").textContent = L.txt;

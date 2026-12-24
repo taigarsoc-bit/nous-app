@@ -23,7 +23,8 @@ filtrul nu mai pornește și apar aceleași numere. În aplicație, 112 și lini
 1. **Ce e.** Întâi semnele sigure, fără Claude: un fișier video, linkul unui clip, „Capitolul 1” și „Capitolul 2”, „ține minte”,
    o politețe. Dacă nu ajung, o singură întrebare scurtă către Claude, care are voie să spună că nu știe. Tot el spune dacă un
    text lung, cu titluri, e film sau articol: un film costă de peste douăzeci de ori mai mult decât întrebarea. Pagina scrie ce a
-   înțeles; cu „Nu e asta” omul alege alt fel, iar analiza pornită greșit se scoate.
+   înțeles; cu „Nu e asta” omul alege alt fel, iar analiza pornită greșit se scoate abia după ce vine cea bună. La fel la „Încearcă din
+   nou”: până vine altceva, ce era rămâne pe ecran și în bază (`inainte`), iar dacă nu vine, se pune la loc.
 2. **Are ce judeca?** Un filtru întreg costă la fel pe un cuvânt ca pe o pagină. De aceea un cuvânt, un link singur, o cerere
    fără material („verifică reclama asta”) sau un clip în care nu vorbește nimeni nu pornesc nimic: omul află ce lipsește, iar
    ce a scris i se întoarce în căsuță. Dacă spune „E tot”, filtrul pornește.

@@ -10,8 +10,6 @@ const H = {
   files: new Map(),
   /* ce face Nous acum la un mesaj */
   live: new Map(),
-  /* documentele făcute de un mesaj, ca „Nu e asta” să le poată scoate */
-  made: new Map(),
   /* mesajele vechi deschise, cele la care se alege alt fel și cele pentru care omul a dat voie la vidIQ */
   open: new Set(),
   asks: new Set(),
@@ -62,11 +60,11 @@ function hBody(talk) {
 }
 const hBytes = (x) => new Blob([JSON.stringify(x)]).size;
 /* mai încape mesajul ăsta, cu răspunsurile care se scriu acum? */
-function hFull(talk, more) {
-  const n = talk.mesaje.length,
-    busy = talk.mesaje.filter((m) => H.live.has(m.n)).length;
-  return n >= H_MAX || (n > 0 && hBytes([talk, more]) + H_ANSROOM * (busy + 1) > H_ROOM);
+function hTight(talk, more) {
+  const busy = talk.mesaje.filter((m) => H.live.has(m.n)).length;
+  return talk.mesaje.length > 0 && hBytes([talk, more]) + H_ANSROOM * (busy + 1) > H_ROOM;
 }
+const hFull = (talk, more) => talk.mesaje.length >= H_MAX || hTight(talk, more);
 /* discuția plină rămâne cum e, iar cea nouă știe de unde vine */
 function hGoOn(from) {
   for (const m of from.mesaje) if (H.live.has(m.n)) H.kept.set(m.n, from);
@@ -166,53 +164,62 @@ function hTalksOn(n) {
 const H_STARE = ["gata", "lucreaza", "cere", "gresit", "oprit"];
 const H_FLAGS =
   "scurtat alege local vq scurt tot vorba rupt refuzat motor ajutor cap nescris".split(" ");
+const hCutStr = (v, n) => (typeof v === "string" ? v.slice(0, n) : "");
+function hReadMsg(m, i, old = 0) {
+  const str = hCutStr;
+  return {
+    n: Number.isInteger(m.n) ? m.n : i + 1,
+    v: Number.isInteger(m.v) ? m.v : 0,
+    la: str(m.la, 40),
+    om: str(m.om, 200000),
+    fel: hHas(m.fel) ? m.fel : "",
+    nume: str(m.nume, 90),
+    stare: H_STARE.includes(m.stare) ? m.stare : "gata",
+    ...(Array.isArray(m.poze)
+      ? { poze: m.poze.filter((x) => typeof x === "string" && x).slice(0, R_PICS) }
+      : {}),
+    ...(typeof m.video === "string" ? { video: str(m.video, 120) } : {}),
+    ...(typeof m.spus === "string" ? { spus: str(m.spus, 12000) } : {}),
+    ...(Array.isArray(m.legi)
+      ? { legi: m.legi.filter((x) => typeof x === "string").slice(0, 12) }
+      : {}),
+    ...(m.scris ? { scris: hReadWrote(m.scris) || undefined } : {}),
+    ...(typeof m.doc === "string" ? { doc: str(m.doc, 300) } : {}),
+    ...(typeof m.despre === "string" ? { despre: str(m.despre, 300) } : {}),
+    ...(typeof m.nota === "string" ? { nota: str(m.nota, 400) } : {}),
+    ...(typeof m.ce === "string" ? { ce: str(m.ce, 200) } : {}),
+    ...(typeof m.sub === "string" ? { sub: str(m.sub, 40) } : {}),
+    ...(H_ALSO[m.si] ? { si: m.si } : {}),
+    ...(Number.isInteger(m.pereche) ? { pereche: m.pereche } : {}),
+    ...Object.fromEntries(
+      H_ASIDE.filter((k) => typeof m[k] === "string").map((k) => [k, str(m[k], 300)]),
+    ),
+    ...(typeof m.cerere === "string" ? { cerere: str(m.cerere, 300) } : {}),
+    ...(Number.isInteger(m.inloc) ? { inloc: m.inloc } : {}),
+    ...(m.cate > 0 ? { cate: Math.min(Math.round(m.cate), R_PICS) } : {}),
+    ...Object.fromEntries(H_FLAGS.filter((k) => m[k]).map((k) => [k, true])),
+    ...(isObj(m.minte)
+      ? {
+          minte: {
+            pe_scurt: str(m.minte.pe_scurt, 300),
+            segment: str(m.minte.segment, 20),
+            cat_de_sigur: str(m.minte.cat_de_sigur, 20),
+            de_ce: str(m.minte.de_ce, 200),
+            contra: str(m.minte.contra, 90) || null,
+            hotarare: ["da", "nu"].includes(m.minte.hotarare) ? m.minte.hotarare : "",
+          },
+        }
+      : {}),
+    ...(m.nou ? { nou: true } : {}),
+    ...(typeof m.ramas === "string" ? { ramas: str(m.ramas, 600) } : {}),
+    ...(typeof m.incercat === "string" ? { incercat: str(m.incercat, 300) } : {}),
+    ...(old < 2 && isObj(m.inainte) ? { inainte: hReadMsg(m.inainte, i, old + 1) } : {}),
+  };
+}
 function hReadTalk(d) {
   if (!isObj(d) || typeof d.id !== "string" || !Array.isArray(d.mesaje)) return null;
-  const str = (v, n) => (typeof v === "string" ? v.slice(0, n) : ""),
-    mesaje = hObjs(d.mesaje).map((m, i) => ({
-      n: Number.isInteger(m.n) ? m.n : i + 1,
-      v: Number.isInteger(m.v) ? m.v : 0,
-      la: str(m.la, 40),
-      om: str(m.om, 200000),
-      fel: hHas(m.fel) ? m.fel : "",
-      nume: str(m.nume, 90),
-      stare: H_STARE.includes(m.stare) ? m.stare : "gata",
-      ...(Array.isArray(m.poze)
-        ? { poze: m.poze.filter((x) => typeof x === "string" && x).slice(0, R_PICS) }
-        : {}),
-      ...(typeof m.video === "string" ? { video: str(m.video, 120) } : {}),
-      ...(typeof m.spus === "string" ? { spus: str(m.spus, 12000) } : {}),
-      ...(Array.isArray(m.legi)
-        ? { legi: m.legi.filter((x) => typeof x === "string").slice(0, 12) }
-        : {}),
-      ...(m.scris ? { scris: hReadWrote(m.scris) || undefined } : {}),
-      ...(typeof m.doc === "string" ? { doc: str(m.doc, 300) } : {}),
-      ...(typeof m.despre === "string" ? { despre: str(m.despre, 300) } : {}),
-      ...(typeof m.nota === "string" ? { nota: str(m.nota, 400) } : {}),
-      ...(typeof m.ce === "string" ? { ce: str(m.ce, 200) } : {}),
-      ...(typeof m.sub === "string" ? { sub: str(m.sub, 40) } : {}),
-      ...(H_ALSO[m.si] ? { si: m.si } : {}),
-      ...(Number.isInteger(m.pereche) ? { pereche: m.pereche } : {}),
-      ...Object.fromEntries(
-        H_ASIDE.filter((k) => typeof m[k] === "string").map((k) => [k, str(m[k], 300)]),
-      ),
-      ...(typeof m.cerere === "string" ? { cerere: str(m.cerere, 300) } : {}),
-      ...(Number.isInteger(m.inloc) ? { inloc: m.inloc } : {}),
-      ...(m.cate > 0 ? { cate: Math.min(Math.round(m.cate), R_PICS) } : {}),
-      ...Object.fromEntries(H_FLAGS.filter((k) => m[k]).map((k) => [k, true])),
-      ...(isObj(m.minte)
-        ? {
-            minte: {
-              pe_scurt: str(m.minte.pe_scurt, 300),
-              segment: str(m.minte.segment, 20),
-              cat_de_sigur: str(m.minte.cat_de_sigur, 20),
-              de_ce: str(m.minte.de_ce, 200),
-              contra: str(m.minte.contra, 90) || null,
-              hotarare: ["da", "nu"].includes(m.minte.hotarare) ? m.minte.hotarare : "",
-            },
-          }
-        : {}),
-    }));
+  const str = hCutStr,
+    mesaje = hObjs(d.mesaje).map((m, i) => hReadMsg(m, i));
   /* numărul e și numele mesajului pe ecran, deci nu se poate repeta */
   if (new Set(mesaje.map((m) => m.n)).size < mesaje.length) mesaje.forEach((m, i) => (m.n = i + 1));
   return mesaje.length
@@ -268,7 +275,12 @@ function hMeet(talk, now) {
 }
 /* un mesaj rămas „în lucru” de la o pagină închisă nu mai lucrează nimeni la el */
 function hWake(talk) {
-  for (const t of talk.mesaje) if (t.stare === "lucreaza") t.stare = "oprit";
+  for (const t of talk.mesaje)
+    if (t.stare === "lucreaza") {
+      if (t.inainte)
+        hPutBack(t, "Pagina s-a închis înainte să termin sau lucrează încă pe alt ecran.");
+      else t.stare = "oprit";
+    }
   return talk;
 }
 /* altă discuție pe ecran; ce ținea pagina minte despre mesajele celei dinainte nu se amestecă */
@@ -276,7 +288,7 @@ function hSwitch(talk) {
   /* fără bază de date, de aici se ajunge înapoi la ea */
   if (H.talk) H.kin.set(H.talk.id, H.talk);
   H.talk = talk;
-  for (const k of ["open", "asks", "vq", "files", "made", "kept"]) H[k].clear();
+  for (const k of ["open", "asks", "vq", "files", "kept"]) H[k].clear();
   hDraw();
   hToTop();
   hFromKin();
@@ -397,6 +409,7 @@ async function hHandle(t) {
       if (err?.code === "refused") t.refuzat = true;
     }
   } finally {
+    hSettle(t);
     H.live.delete(t.n);
     /* s-a terminat sub un mesaj mai nou: rămâne deschis, ca rezultatul să nu se strângă tocmai când a venit */
     if (H.talk?.mesaje.at(-1) !== t) H.open.add(t.n);
@@ -479,6 +492,7 @@ async function hInTurn(row, t, wait, run, busy = () => false) {
 }
 /* ce se aude la un cititor de ecran când s-a terminat */
 function hOutcome(t) {
+  if (t.ramas) return t.ramas;
   if (t.stare === "gresit" || t.stare === "oprit") return t.nota || "Nu s-a terminat.";
   if (t.stare === "cere") return t.spus || "";
   if (t.ajutor && !t.fel) return "Ai mai jos numere de telefon la care răspunde un om chiar acum.";
@@ -1019,6 +1033,9 @@ const hFileIn = (sel, file) => {
 async function hFill(t, text, { imgs, video, links }) {
   const fmt = hFmt(t.fel);
   if (fmt === "ad") {
+    /* ce a răspuns omul pe fișa dinainte (prețul, ce e adevărat) nu se mai întreabă o dată */
+    const had = t.inainte?.doc && hDocOf(t.inainte.doc),
+      { price = {}, confirm = {} } = isAd(had) ? had : {};
     await adRefill(
       {
         name: t.nume,
@@ -1028,8 +1045,9 @@ async function hFill(t, text, { imgs, video, links }) {
         page: t.pagina,
         then: t.pas,
         raw: text,
-        price: {},
-        confirm: {},
+        price,
+        confirm,
+        day: today(),
         platforms: [],
         draft: true,
       },
@@ -1087,8 +1105,10 @@ async function hRun(t) {
       .filter((i) => (fmt === "ad" ? !hRealWords(L.rest).length : parseLinks(L.urls[i]).ok.length)),
     links = fmt === "ad" ? [] : at.map((i) => L.urls[i]),
     text = at.reduce((s, i) => s.replace(L.raws[i], " "), whole).trim(),
-    same = (d) => simplu(hSource0(d)) === simplu(text),
-    day = today();
+    /* analiza dinainte rămâne la locul ei până vine asta, deci nu-i ia numele */
+    same = (d) => simplu(hSource0(d)) === simplu(text) && `${hCol(d)}/${d.slug}` !== t.inainte?.doc,
+    day = today(),
+    begun = hBegun(t);
   t.nume ||= hNameFrom(text, t.fel);
   /* titlul unui film e scris de obicei chiar în script, cu majuscule, și e mai bun decât un nume dat de altcineva */
   if (fmt === "film")
@@ -1099,6 +1119,7 @@ async function hRun(t) {
       .filter((d) => d.day === day && !same(d))
       .map((d) => d.title || d.name),
   );
+  if (begun) t.nume = begun.title || begun.name;
   const had = new Set(hListOf(fmt).map((d) => d.slug)),
     was = S.liveDoc,
     note = $("#goNote").textContent,
@@ -1109,10 +1130,12 @@ async function hRun(t) {
   hLive(t, "Pornesc filtrele…", { wait: false, steps: {}, fmt });
   let said = "";
   try {
-    await hFill(t, text, { imgs, video, links });
+    if (!begun) await hFill(t, text, { imgs, video, links });
     $("#goNote").textContent = "";
     H.lent = giveBack;
-    await submitNow();
+    await (begun
+      ? { ad: rerunAd, film: rerunFilm, clip: rerun }[fmt](begun, "failed")
+      : submitNow());
   } finally {
     said = $("#goNote").textContent;
     giveBack();
@@ -1129,7 +1152,8 @@ async function hRun(t) {
     return;
   }
   t.doc = `${hCol(doc)}/${doc.slug}`;
-  if (!had.has(doc.slug)) H.made.set(t.n, t.doc);
+  /* l-a făcut mesajul ăsta, deci „Nu e asta” îl poate scoate */
+  if (begun || !had.has(doc.slug)) t.nou = true;
   if (S.unsaved === doc || !S.db) hKeepDoc(doc);
   const unseen = [
     hUnseen(fmt, imgs.length),
@@ -1236,65 +1260,165 @@ const hWhole = (t) => {
   const d = t.scurtat && t.doc && hDocOf(t.doc);
   return H.files.get(t.n)?.text || (d && hSource0(d)) || t.om;
 };
-/* „Nu e asta”: ce s-a pornit greșit se oprește și se scoate, apoi mesajul merge la filtrul ales de om */
+/* ---------- încă o încercare: ce era rămâne până vine ceva mai bun ---------- */
+/* Cât ține o încercare nouă, mesajul poartă în `inainte` tot ce avea. Așa ajunge și în bază, deci nu se pierde nici dacă se
+   închide pagina la mijloc. */
+const H_WORK = "spus legi doc minte nota local scris rupt motor cap nescris ramas".split(" ");
+function hSnap(t) {
+  const has = ["gata", "oprit"].includes(t.stare) && !t.vorba;
+  if (!has || !(t.doc || t.spus || t.scris || t.minte)) return null;
+  const d = JSON.parse(JSON.stringify(t));
+  for (const k of ["incercat", "ramas", "v"]) delete d[k];
+  delete d.inainte?.inainte;
+  return d;
+}
+/* cât a ieșit dintr-un mesaj: 0 nimic, 1 un început, 2 tot ce trebuia */
+function hGrade(t) {
+  if (!["gata", "oprit"].includes(t.stare)) return 0;
+  if (t.ajutor && !t.fel) return 2;
+  if (t.doc) {
+    const c = hCardOf(t.doc);
+    return !c ? 0 : c.noua || !c.half || !S.sample ? 2 : 1;
+  }
+  if (t.minte) return 2;
+  if (t.scris) return t.scris.rest ? 1 : 2;
+  return !t.spus ? 0 : t.rupt || t.motor ? 1 : 2;
+}
+/* s-a terminat încercarea: rămâne ce a ieșit acum sau se pune la loc ce era */
+function hSettle(t) {
+  const was = t.inainte;
+  if (!was) return;
+  const got = hGrade(t),
+    doc = t.doc && t.doc !== was.doc ? hDocOf(t.doc) : null,
+    /* ce era se oprise și el la mijloc */
+    half = hGrade(was) < 2 && !hEnded(hDocOf(was.doc)),
+    longer = !was.spus || was.motor || (t.spus?.length >= was.spus.length && !t.motor),
+    /* un început ajunge doar dacă nu ia locul a ceva mai bun */
+    kept = t.doc ? hEnded(doc) || (was.doc && half && hPaid(doc)) : was.doc || t.scris || longer;
+  if (!got || (got === 1 && !kept)) {
+    const why = hWhyNot(t);
+    /* o analiză din care n-a răspuns Claude nimic n-are ce să continue */
+    if (doc && !hPaid(doc)) {
+      hDropDoc(t.doc);
+      delete t.doc;
+    }
+    return hPutBack(t, why);
+  }
+  /* fără variantă nouă, textul scris înainte rămâne sub analiză: nu mai e nicăieri altundeva */
+  const text = got === 1 && (t.doc && was.spus ? was : was.inainte);
+  if (text) t.inainte = text;
+  else delete t.inainte;
+  if (got === 2) delete t.incercat;
+  if (!was.doc || t.doc === was.doc) return;
+  /* analiza pornită greșit pleacă abia acum; una întreagă nu pleacă pentru un răspuns început */
+  if (was.nou && (got === 2 || half) && !hMarked(hDocOf(was.doc))) hSwap(was, t);
+  else t.ramas = "Analiza dinainte a rămas la „Ce a trecut”.";
+}
+/* toți pașii au mers, doar că nicio variantă n-a trecut de verificare: nu e o analiză întreruptă */
+const hEnded = (d) =>
+  isAd(d) &&
+  !hA(d).partial &&
+  isObj(hA(d).rewrite?.main) &&
+  failedR(d).every((k) => k === "rewrite");
+function hPutBack(t, why) {
+  const { v, inainte: was } = t,
+    begun = t.doc && t.doc !== was.doc ? t.doc : t.incercat;
+  for (const k of Object.keys(t)) delete t[k];
+  Object.assign(t, was, {
+    v,
+    ramas: `${why} A rămas ce aveai.${begun ? " Ce a ieșit din analiza nouă e la „Ce a trecut”." : ""}`,
+    /* dacă omul alege iar același fel, merg de unde am rămas */
+    ...(begun ? { incercat: begun } : {}),
+  });
+}
+function hWhyNot(t) {
+  const doc = t.doc && hDocOf(t.doc),
+    err = doc && Object.values(hA(doc).state || {}).filter((x) => x?.s === "err"),
+    lim = errMsg({ code: "rate_limited" });
+  if (H.live.get(t.n)?.stopped) return "Ai oprit-o tu.";
+  if (doc)
+    return err.some((x) => String(x.m).includes("limita"))
+      ? `N-am terminat: ${lim}.`
+      : "N-am putut termina analiza nouă.";
+  if (t.stare === "cere") return t.spus;
+  return (
+    t.nota?.replace(/ Am răspuns doar din legi\.$/, "") || "Fără Claude nu pot încerca din nou."
+  );
+}
+/* analiza începută la o încercare dinainte, pentru același fel */
+function hBegun(t) {
+  const d = t.incercat && S.sample && S.db ? hDocOf(t.incercat) : null;
+  return d && hListIn(d) && hHalf(d) && (isAd(d) ? d.kind : hFmtOf(d)) === t.fel ? d : null;
+}
+/* are ceva pus de om după analiză: cifre reale, teste, ce a învățat din ele */
+const hMarked = (d) =>
+  !!(d?.tests?.length || d?.lessons || Object.keys(d?.real || {}).some((k) => k !== "note"));
+/* Claude a răspuns măcar la un pas */
+const hPaid = (d) =>
+  !!d &&
+  ([...RUN_R, ...RUN_F, "sheet"].some((k) => hA(d).state?.[k]?.s === "ok") ||
+    hA(d).psych?.items?.length > 0);
+async function hDropDoc(ref) {
+  const [col, slug] = ref.split("/");
+  H.docs.delete(ref);
+  if (S.unsaved?.slug === slug) S.unsaved = null;
+  if (S.pick === slug) S.pick = null;
+  S[col] = S[col].filter((x) => x.slug !== slug);
+  try {
+    await S.db?.doc(ref).delete();
+  } catch {}
+  if (!S.running) renderResultBox();
+  renderHome();
+}
+/* analiza pornită greșit pleacă, iar numele ei trece la cea bună */
+async function hSwap({ doc: ref, nume }, t) {
+  await hDropDoc(ref);
+  /* între timp poate să fi pornit alt filtru: numele se schimbă după el */
+  while (S.running) await hSleep(300);
+  const now = t.doc && hDocOf(t.doc);
+  if (!isAd(now) || !nume || !/^ \d+$/.test(t.nume.slice(nume.length))) return;
+  t.nume = nume;
+  await adChange(now, { name: nume });
+  hSave(t);
+  renderHome();
+}
+/* „Nu e asta”: ce s-a pornit greșit se oprește, apoi mesajul merge la filtrul ales de om */
 async function hRekind(t, fel) {
   if (H.live.has(t.n)) {
     hStop(t);
     while (H.live.has(t.n)) await hSleep(100);
   }
+  const om = hWhole(t),
+    was = hSnap(t);
   H.live.set(t.n, { txt: "O iau de la capăt…" });
-  hDraw();
-  const full = hWhole(t),
-    wrong = H.made.get(t.n);
-  if (wrong && t.doc === wrong) {
-    H.made.delete(t.n);
-    const [col, slug] = [wrong.slice(0, wrong.indexOf("/")), wrong.slice(wrong.indexOf("/") + 1)];
-    H.docs.delete(wrong);
-    if (S.unsaved?.slug === slug) S.unsaved = null;
-    if (S.pick === slug) S.pick = null;
-    S[col] = S[col].filter((d) => d.slug !== slug);
-    try {
-      await S.db?.doc(wrong).delete();
-    } catch {}
-    if (!S.running) renderResultBox();
+  await hBring(t);
+  const files = H.files.get(t.n);
+  /* textul întreg nu mai încape în discuția asta: merge mai departe în alta, iar aici rămâne tot ce era */
+  if (om.length > t.om.length && hTight(hTalkOf(t), om) && (files?.video || !t.video)) {
+    H.live.delete(t.n);
+    return hSend(om, { imgs: files?.imgs, video: files?.video, fel, nume: t.nume });
   }
-  t.om = full;
+  t.om = om;
   /* omul a spus că e un text de verificat, nu ceva ce trăiește */
   if (hFmt(fel)) delete t.ajutor;
   for (const k of [
-    "spus",
-    "legi",
-    "doc",
-    "minte",
-    "nota",
-    "alege",
-    "local",
-    "despre",
-    "scurtat",
-    "vq",
-    "cerere",
-    "scurt",
-    "tot",
-    "vorba",
-    "rupt",
-    "refuzat",
-    "motor",
-    "si",
-    "scris",
-    "cap",
-    "nescris",
+    ...H_WORK,
+    ..."alege despre scurtat vq cerere scurt tot vorba refuzat si nou".split(" "),
   ])
     delete t[k];
-  Object.assign(t, { fel, stare: "lucreaza", tot: true });
+  Object.assign(t, { fel, stare: "lucreaza", tot: true, ...(was ? { inainte: was } : {}) });
   t.nume ||= hFmt(fel) ? hNameFrom(t.om, fel) : "";
   hDraw();
   await hHandle(t);
 }
 async function hAgain(t) {
   if (H.live.has(t.n)) return;
-  for (const k of "spus legi nota alege local scurt rupt refuzat motor cap nescris".split(" "))
+  const was = hSnap(t);
+  for (const k of "spus legi nota alege local scurt rupt refuzat motor cap nescris ramas".split(
+    " ",
+  ))
     delete t[k];
-  t.stare = "lucreaza";
+  Object.assign(t, { stare: "lucreaza", ...(was ? { inainte: was } : {}) });
   H.live.set(t.n, { txt: t.scris ? "Continui de unde a rămas…" : "Mai încerc o dată…" });
   hDraw();
   await hHandle(t);

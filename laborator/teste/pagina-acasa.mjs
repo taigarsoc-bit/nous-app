@@ -1398,7 +1398,7 @@ export function homeCases({ check, open, done, film, laws }) {
     await tab.click("#hBar p + [data-h-talk]");
     assert.equal(await tab.locator("#hTalk > *").count(), 40);
     await tab.locator("#hTalk summary").last().click();
-    assert.match(await tab.locator("#hTalk > *").last().innerText(), /stupina 1, 35 de lei/);
+    await shown(tab, "stupina 1, 35 de lei");
     await tab.click("#hBar p + [data-h-talk]");
     assert.match(await last(tab).innerText(), /Cum o fac mai scurtă/);
     const db = await base(tab);
@@ -1463,6 +1463,156 @@ export function homeCases({ check, open, done, film, laws }) {
     assert.equal(d1.mesaje.length, 40);
     for (const m of [d1.mesaje.at(-1), Object.values(rest)[0].mesaje[0]])
       assert.deepEqual([m.stare, !!m.spus], ["gata", true]);
+    await done(tab);
+  });
+  // Ce era bun înainte de „Nu e asta” sau „Încearcă din nou”.
+  const limit = (tab, on) => tab.evaluate((v) => (window.__LIMIT = v), on);
+  const asAd = (tab) =>
+    tab.evaluate(
+      () =>
+        (window.__SAY = [["Ești la intrarea în Nous", { fel: "reclama-text", nume: "Rucsac" }]]),
+    );
+  const rekind = async (tab, fel) => {
+    await tab.click("#hTalk [data-h-not]");
+    await tab.click(`#hTalk [data-h-fel$=':${fel}']`);
+  };
+  check("acasă: „Nu e asta” la limita lui Claude lasă analiza de dinainte", async () => {
+    const tab = await open("?ms=5#");
+    await asAd(tab);
+    await say(tab, AD);
+    const [slug, before] = Object.entries((await base(tab)).ads)[0],
+      text = await last(tab).locator(".newtext").first().innerText();
+    await limit(tab, true);
+    await rekind(tab, "postare");
+    await quiet(tab);
+    assert.deepEqual((await base(tab)).ads[slug], before);
+    assert.match(await last(tab).innerText(), /Am înțeles: reclamă[^]*limita[^]*A rămas ce aveai/);
+    assert.equal(await last(tab).locator(".newtext").first().innerText(), text);
+    // Nu răspunsese Claude nimic, deci nu rămâne o analiză goală în urmă.
+    assert.equal(Object.keys((await base(tab)).ads).length, 1);
+    await limit(tab, false);
+    // Limita vine după primii pași: ce s-a plătit e păstrat, iar data viitoare se cere doar restul.
+    const from = (await heads(tab)).length;
+    await tab.evaluate((n) => {
+      window.__ANSWER = () => {
+        if (window.__CALLS.length > n) throw { code: "rate_limited", message: "limită" };
+      };
+    }, from + 2);
+    await rekind(tab, "postare");
+    await quiet(tab);
+    assert.match(await last(tab).innerText(), /limita[^]*A rămas ce aveai\. Ce a ieșit din/);
+    assert.equal(await last(tab).locator(".newtext").first().innerText(), text);
+    assert.equal(Object.keys((await base(tab)).ads).length, 2);
+    await tab.evaluate(() => (window.__ANSWER = null));
+    const again = (await heads(tab)).length;
+    // Aceeași alegere merge de acolo; abia atunci pleacă analiza greșită, iar numele rămâne al ei.
+    await rekind(tab, "postare");
+    await quiet(tab);
+    assert.deepEqual(
+      Object.values((await base(tab)).ads).map((d) => [d.name, d.kind]),
+      [["Rucsac", "postare"]],
+    );
+    assert.match(await last(tab).innerText(), /Am înțeles: postare/);
+    assert.doesNotMatch(await last(tab).innerText(), /A rămas ce aveai/);
+    const asked = await tab.evaluate(() => window.__PROMPTS),
+      paid = asked.slice(from, from + 2);
+    assert.ok(asked.length > again);
+    assert.ok(!asked.slice(again).some((p) => paid.includes(p)), "a cerut ce avea deja");
+    const [m] = await talk(tab);
+    assert.deepEqual(
+      [m.inainte, m.ramas, m.incercat, m.nume],
+      [undefined, undefined, undefined, "Rucsac"],
+    );
+    await done(tab);
+  });
+  check("acasă: „Nu e asta” oprit, picat sau cu pagina închisă dă înapoi ce era", async () => {
+    const tab = await open("?ms=5#");
+    await asAd(tab);
+    await say(tab, AD);
+    const before = Object.values((await base(tab)).ads)[0];
+    // Ca întrebare, fără niciun răspuns.
+    await limit(tab, true);
+    await rekind(tab, "intrebare");
+    await quiet(tab);
+    assert.match(await last(tab).innerText(), /limita[^]*A rămas ce aveai[^]*mai puternică/);
+    await limit(tab, false);
+    // Oprit la mijloc; cât merge, analiza veche se vede.
+    await tab.evaluate(() => {
+      const gate = new Promise((_, no) => (window.__OPEN = () => no({ code: "cancelled" })));
+      window.__ANSWER = () => gate;
+    });
+    await rekind(tab, "postare");
+    await tab.waitForFunction(() => window.__DB.ads && Object.keys(window.__DB.ads).length > 1);
+    assert.match(await last(tab).innerText(), /ai aici ce era[^]*mai puternică/);
+    await tab.waitForTimeout(150);
+    const db = await base(tab);
+    await last(tab).locator("[data-h-stop]").click();
+    await tab.evaluate(() => window.__OPEN());
+    await quiet(tab);
+    assert.match(await last(tab).innerText(), /oprit-o tu[^]*A rămas ce aveai[^]*mai puternică/);
+    assert.deepEqual((await base(tab)).ads[before.slug], before);
+    await done(tab);
+    // Pagina s-a închis chiar atunci.
+    const again = await open("?ms=5#", true, { db });
+    const seenNow = await last(again).innerText();
+    assert.match(seenNow, /Am înțeles: reclamă[^]*A rămas ce aveai[^]*mai puternică/);
+    // Ales încă o dată, merge de unde a rămas, nu face a treia analiză.
+    await rekind(again, "postare");
+    await quiet(again);
+    assert.deepEqual(
+      Object.values((await base(again)).ads).map((d) => [d.name, d.kind]),
+      [["Rucsac", "postare"]],
+    );
+    await done(again);
+  });
+  check("acasă: „Încearcă din nou” nu șterge răspunsul început", async () => {
+    const tab = await open("?ms=5#");
+    await tab.evaluate(() => {
+      window.__ANSWER = (p) => {
+        if (p.startsWith("Ești Nous:"))
+          throw { code: "rate_limited", text: "Pleacă la coș.\n\nSpune livrarea lângă preț." };
+      };
+    });
+    await say(tab, ASK);
+    const keeps = async (why) => {
+      const text = await last(tab).innerText();
+      assert.match(text, why);
+      assert.match(text, /A rămas ce aveai[^]*Spune livrarea lângă preț\.[^]*Încearcă din nou/);
+      assert.match((await talk(tab))[0].spus, /Spune livrarea lângă preț/);
+    };
+    await limit(tab, true);
+    await last(tab).locator("[data-h-again]").click();
+    await quiet(tab);
+    await keeps(/limita/);
+    await limit(tab, false);
+    // Oprit înainte să scrie ceva.
+    await tab.evaluate(() => {
+      const gate = new Promise((_, no) => (window.__OPEN = () => no({ code: "cancelled" })));
+      window.__ANSWER = () => gate;
+    });
+    await last(tab).locator("[data-h-again]").click();
+    await tab.waitForTimeout(100);
+    assert.match(await last(tab).innerText(), /ai aici ce era[^]*Spune livrarea lângă preț/);
+    await last(tab).locator("[data-h-stop]").click();
+    await tab.evaluate(() => window.__OPEN());
+    await quiet(tab);
+    await keeps(/oprit-o tu/);
+    // Un al doilea început, mai scurt, nu ia locul celui mai lung.
+    await tab.evaluate(() => {
+      window.__ANSWER = (p) => {
+        if (p.startsWith("Ești Nous:")) throw { code: "upstream_error", text: "Pleacă" };
+      };
+    });
+    await last(tab).locator("[data-h-again]").click();
+    await quiet(tab);
+    await keeps(/întrerupt/);
+    await tab.evaluate(() => (window.__ANSWER = null));
+    await last(tab).locator("[data-h-again]").click();
+    await quiet(tab);
+    const text = await last(tab).innerText();
+    assert.match(text, /Pleacă mai ales/);
+    assert.doesNotMatch(text, /A rămas ce aveai|Spune livrarea lângă preț/);
+    assert.equal((await talk(tab))[0].inainte, undefined);
     await done(tab);
   });
   for (const dark of [false, true])
