@@ -225,7 +225,7 @@ const H_DO = {
     hSend(ask, { fel: "intrebare", despre: b.dataset.hRef || "" });
   },
   hCopy(ref, b) {
-    const c = hCardOf(ref),
+    const c = fEarly(ref) || hCardOf(ref),
       v = c?.noua;
     if (!v) {
       if (c?.varianta) adCopy(b, c.varianta.copie, "");

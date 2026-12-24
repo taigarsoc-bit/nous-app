@@ -1293,11 +1293,18 @@ async function runAd(ctx) {
   await keep();
   await stepLookR(ctx);
   await keep();
-  await Promise.all([adHold(ctx, "psych") ? 0 : stepPsych(ctx), stepClaims(ctx)]);
+  /* Varianta nouă se scrie din ce s-a văzut și din ce promite textul; legile și sfaturile merg pe lângă ea, ca omul să n-o
+     aștepte. La Google, titlurile se sprijină pe legile găsite, deci vin după ele. */
+  const claims = stepClaims(ctx),
+    rest = (async () => {
+      if (!adHold(ctx, "psych")) await stepPsych(ctx);
+      await claims;
+      await keep();
+      await stepAdviceR(ctx);
+    })();
+  await (isSearch(ctx.doc.kind) ? rest : claims);
   await keep();
-  await stepAdviceR(ctx);
-  await keep();
-  await stepRewriteR(ctx);
+  await Promise.all([rest, stepRewriteR(ctx)]);
   await keep();
   if (!isPhoto(ctx.doc)) await stepPanelR(ctx);
 }
@@ -1321,8 +1328,10 @@ async function resumeAd(ctx) {
   const adv = has("advice") || ["look", "psych", "claims"].some(back);
   if (adv) await stepAdviceR(ctx);
   await keep();
-  /* dacă variantele au venit bine, se cere doar ce a lipsit după ele */
-  if (adv && A.state.advice?.s === "ok") await stepRewriteR(ctx);
+  /* dacă variantele au venit bine, se cere doar ce a lipsit după ele; se scriu din nou doar când a venit abia acum ceva din ce
+     se scriu */
+  if (isSearch(doc.kind) ? adv && A.state.advice?.s === "ok" : ["look", "claims"].some(back))
+    await stepRewriteR(ctx);
   else if (has("rewrite")) await stepRewriteR(ctx, rewriteFrom(A.rewrite));
   await keep();
   if (has("panel")) await stepPanelR(ctx, A.panel?.missing?.length ? A.panel.missing : null);

@@ -304,17 +304,6 @@ const capText = (L, ramane) =>
 ${L.map((x, i) => `${i + 1}. [${x.ok ? "lucrează deja" : "aici îl pierzi"}] ${x.see ? `${/^„|^În imagine/.test(x.see) ? x.see : `„${x.see}”`}: ` : ""}${x.what}, fiindcă ${x.why}.`).join("\n")}${ramane ? `\nDupă o secundă îi rămâne: „${ramane}”.` : ""}
 `
     : "";
-/* Loviturile, câte un rând, doar pentru clipele cerute. Exemplele „moale → tare” ale fiecăreia fac întrebarea de cinci ori mai
-   lungă, iar textul care iese e mai șters. */
-const arsenalScurt = (unde, momente) =>
-  Object.entries(ARS_MOM)
-    .filter(([m]) => momente.includes(m))
-    .map(([m, nume]) => {
-      const M = arsFor(unde, [m]);
-      return M.length ? `${nume}: ${M.map((x) => `[${x.id}] ${x.miscare}`).join(" ")}` : "";
-    })
-    .filter(Boolean)
-    .join("\n");
 /* Fișa: ce spune cine a pus cele două texte alături. Pagina o crede doar cât poate verifica: vorbele dintre ghilimele sunt chiar
    în textul nou (la „bun”, în cel vechi), legea ține, iar întrebarea nu e una pe care o pune oricum pagina. */
 const CAP_BANI =

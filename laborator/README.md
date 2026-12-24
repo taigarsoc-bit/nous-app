@@ -29,11 +29,17 @@ filtrul nu mai pornește și apar aceleași numere. În aplicație, 112 și lini
    filtrul, apoi pune la loc ce scrisese omul în el. Se poate opri și continua. Un clip care vinde are două fețe: întâi trece
    prin legea reclamelor, apoi, la o apăsare, prin filtrul de clipuri, care se uită la imagini. Fiecare fișă spune ce a ieșit în
    cealaltă.
-4. **Fișa** arată la fel pentru orice: ce oprește publicarea, ce trebuie confirmat, ce nu e bine (cel mult trei), ce merge (cel
-   mult două), varianta îmbunătățită, cât de sigur e și ce mai poți întreba. O face `hCard()`, din documentul salvat de fiecare
-   filtru; „Vezi tot” deschide rezultatul întreg. La „Confirmă întâi” stau lucrurile pe care le știe doar omul și care ar opri
-   publicarea dacă nu sunt adevărate: prețul tăiat, termenul, stocul, recenziile. Bifa e cea de la „Vezi tot”, iar până la ea
-   materialul e „de confirmat”, nu „bine”. „Asta merge” nu laudă o propoziție care trebuie schimbată.
+4. **Fișa** arată la fel pentru orice și începe cu ce îi folosește omului, nu cu un verdict. În ordine: varianta mai puternică, gata
+   de copiat, cu încă una-două idei la o apăsare; „De ce prinde”, cu legea din spate; „De știut”, cel mult trei rânduri calme
+   despre ce l-ar fi putut costa, scrise de pagină din regulile picate, cu vorbele lui; o singură întrebare („Cât costă acum?”),
+   al cărei răspuns intră singur în text; „Ce face creierul”, pas cu pas, fiecare cu ce se întâmplă, „fiindcă” ce, legea și
+   ce faci ca să ajungi la el, iar la o poză, cu cifre puse chiar pe ea; ce poate face mai departe cu mâna lui; ce a făcut deja bine.
+   Ce n-are ce spune nu apare. O face `hCard()` din documentul salvat de fiecare filtru, iar „Vezi tot” deschide rezultatul întreg.
+   - Reducerea, graba, stocul și recenziile neconfirmate nu intră în varianta nouă: ea merge fără ele, iar fișa întreabă după.
+   - Legile de pe fișă țin la repetare sau ajută puțin; una contestată sau căzută nu apare. Nu se numesc părți din creier.
+   - Cât se lucrează, pașii creierului apar primii, după vreo douăzeci de secunde. Varianta nouă apare imediat ce e gata, cu
+     butonul ei de copiat, chiar dacă legile și cumpărătorii închipuiți mai merg.
+   - Când Claude nu e sigur ce fel de text e, pagina merge pe cel mai apropiat, iar omul îl schimbă cu „Nu e asta”.
 5. **O întrebare** face două cereri: una alege din lista tuturor legilor și regulilor, cealaltă răspunde cu cele alese, puse
    întregi. Legea din spatele unei idei e un număr mic, care o deschide pe loc; numele și cât ține stau sub răspuns. Când
    niciuna nu răspunde, pagina scrie asta. O variantă scrisă în chat e căutată de cifre, nume și promisiuni pe care omul nu
@@ -81,14 +87,15 @@ s-a sprijinit ultimul răspuns.
    (vezi [REGULI.md](REGULI.md)).
 3. Trece textul prin toate legile din atlasul Nous, una câte una, și spune care lucrează, care lipsește și care e folosită
    într-un fel de evitat.
-4. Dă sfaturi în ordinea dovezii, apoi face varianta nouă, din trei cereri. Întâi trei variante întregi, care pornesc din
-   locuri diferite: mijlocul întâmplării, o probă arătată la cameră, ce crede omul greșit; la o poveste, clipa cea mai
-   încordată, ce a rămas de atunci, primul lucru neobișnuit. Apoi cinci oameni închipuiți de AI, foarte diferiți, le pun în
-   ordine pe ele și pe textul autorului, fără să știe care e a cui; toate patru au imagini la fel de bune, ca să se bată
-   textele, iar la fiecare văd întâi primul cadru și primele două propoziții. Câștigă cea pusă prima de cel puțin
-   trei; dacă gusturile se împart, cea care stă cel mai bine la toți. La urmă, ultima mână: cel mult trei locuri schimbate în textul ales
-   (cinci, dacă e chiar al autorului), ce se vede la început, la mijloc și la sfârșit și ce se întâmplă în capul omului,
-   moment cu moment. Dacă e ales textul autorului, rămâne al lui.
+4. Dă sfaturi în ordinea dovezii, apoi face varianta nouă. Întâi variante întregi, care pornesc din locuri diferite: mijlocul
+   întâmplării, o probă arătată la cameră, ce crede omul greșit; la o poveste, clipa cea mai încordată, ce a rămas de atunci,
+   primul lucru neobișnuit. La „cum se face” și la prezentări vin din două cereri deodată, una cu reguli și una scurtă, cu exemple
+   întregi, și intră cel mult cinci la alegere. Apoi cinci oameni închipuiți de AI, foarte diferiți, le pun în ordine pe ele și pe
+   textul autorului, fără să știe care e a cui; toate au imagini la fel de bune, ca să se bată textele, iar la fiecare văd întâi
+   primul cadru și primele două propoziții. Câștigă cea pusă prima de cel puțin trei; dacă gusturile se împart, cea care stă cel
+   mai bine la toți. Urmează ultima mână: cel mult trei locuri schimbate în textul ales (cinci, dacă e chiar al autorului) și ce
+   se vede la început, la mijloc și la sfârșit. La urmă, fișa: de ce prinde și ce se schimbă la fiecare clipă. Dacă e ales textul
+   autorului, rămâne al lui.
    - Un clip ține o singură idee. Sfaturile celelalte, condițiile, prețurile pe rând și programul stau scrise pe ecran; ce nu
      încape nici acolo apare la „Ce a rămas pe dinafară”, ca să poată ieși alt clip din el.
    - Primele două cereri merg la modelul cel mai bun (`complex`), restul la cel obișnuit. Dacă cel mai bun e la limită, răspunde
@@ -108,7 +115,7 @@ s-a sprijinit ultimul răspuns.
    verificarea pe clipurile vechi.
 6. După ce vin cifrele reale, își verifică singur propriile predicții și schimbă ponderile doar când dovada trece pragul.
 
-O analiză face 15 cereri către Claude, iar prima dată încă vreo 10, pentru verificarea spectatorilor pe clipurile vechi.
+O analiză face 16 sau 17 cereri către Claude, iar prima dată încă vreo 10, pentru verificarea spectatorilor pe clipurile vechi.
 
 ## Ce face la un film lung
 
@@ -168,16 +175,17 @@ sunt de la clienți adevărați”).
    preț din ultimele 30 de zile.
 2. Claude se uită la imagine, citește textul de pe ea și răspunde la restul regulilor. Ce s-a lămurit din numărătoare nu i se
    mai cere. Un răspuns fără un citat care chiar e în material nu se socotește: regula rămâne „neverificată”.
-3. Dacă pică o regulă de lege sau de platformă, scrie întâi „Nu o publica așa”, cu ce e de reparat.
+3. Ce pică dintre regulile de lege și de platformă se repară în varianta nouă, iar pe fișă stă un rând calm, la „De știut”. Lista
+   întreagă e la „Vezi tot”.
 4. Trece materialul prin legile din atlas și scoate lista promisiunilor, cu dovada de care are nevoie fiecare.
-5. Dă sfaturi în ordinea dovezii și scrie varianta nouă, în patru pași:
-   - **trei variante** care pornesc din locuri diferite ale minții: o scenă din viața omului, o întrebare la care nu știe
-     răspunsul, munca din spate, o probă pe care o face singur. Scena e adevărată pentru cei mai mulți dintre oamenii pentru
-     care e făcut materialul și nu-i ceartă; la un anunț pe care omul îl caută singur (o mașină, o chirie) nu e scenă, ci
-     faptul pe care ceilalți îl ascund, iar lângă o imagine fără niciun cuvânt sunt doar fapte: imaginea l-a oprit deja. Loviturile vin din `src/lib/nous/data/arsenal.json`, iar regulile scrisului, din
-     `pagina/comun/arsenal.js`. Pagina respinge orice variantă care aduce cifre, clienți, grabă,
-     stoc, garanții sau promisiuni de sănătate pe care autorul nu le-a scris. O socoteală din numerele lui rămâne, dacă o
-     poate face și cititorul: „8 lecții, 480 de lei, adică 60 de lei lecția”;
+5. Dă sfaturi în ordinea dovezii și scrie varianta nouă. Scrisul pornește odată cu trecerea prin legi, nu după ea:
+   - **variante din două locuri ale minții,** cerute deodată: ce simte omul cu lucrul în mână și ce pățește fără el. Întrebările
+     sunt scurte și învață din exemple întregi „înainte → după” (`R_EX`, din `reclame/intrebari.js`): cu cât au avut mai multe
+     reguli de bifat, cu atât textul a ieșit mai șters. Scena e adevărată pentru cei mai mulți dintre oamenii pentru care e făcut
+     materialul și nu-i ceartă; la un anunț pe care omul îl caută singur (o mașină, o chirie) nu e scenă, ci faptul pe care
+     ceilalți îl ascund, iar lângă o imagine fără niciun cuvânt sunt doar fapte: imaginea l-a oprit deja. Pagina respinge orice
+     variantă care aduce cifre, clienți, grabă, stoc, garanții sau promisiuni de sănătate pe care autorul nu le-a scris. O
+     socoteală din numerele lui rămâne, dacă o poate face și cititorul: „8 lecții, 480 de lei, adică 60 de lei lecția”;
    - **un om alege orb.** Un AI îl joacă pe cel pentru care e făcut materialul, primește varianta autorului și pe cele
      curate, amestecate, și spune care l-a oprit, ce merită furat și unde l-a pierdut câștigătoarea. Pagina spune că e
      închipuit. La o pagină se compară primul ecran; o imagine fără text se bate doar cu cele noi între ele;
@@ -186,15 +194,16 @@ sunt de la clienți adevărați”).
      repară doar ce e de reparat, iar dacă modelul o rescrie degeaba, pagina o pune la loc exact cum era. Faptele pe care
      le-a întrebat omul și autorul nu le-a spus nu intră în text, ci la „Și mai tare, dacă e adevărat”;
    - **a doua citire:** alt Claude caută ce spun variantele în plus, iar omul hotărăște dacă e adevărat. Tot el arată
-     greșelile de limbă; pagina îndreaptă rândul singură, dar numai dacă rămân aceleași cifre și aproape aceleași cuvinte.
+     greșelile de limbă; pagina îndreaptă rândul singură, dar numai dacă rămân aceleași cifre și aproape aceleași cuvinte;
+   - **fișa** pune cele două texte alături și spune de ce prinde cel nou, ce se schimbă la fiecare clipă și ce întrebare l-ar face
+     și mai tare. Fără ea, varianta rămâne.
 6. Simulează 100 de cumpărători: sunt personaje inventate, n-au fost comparate niciodată cu oameni reali și nu intră în
    nicio hotărâre.
 7. Socotește câți oameni trebuie să vadă două variante ca să se vadă o diferență. După ce rulează, din cifre iese un verdict
    cu pragurile din `unelte/invatat.mjs` și textul învățăturii pentru `invatat/reclame`.
 
-Rezultatul începe cu varianta nouă: ideea ei, cum s-a ales și ce se întâmplă în capul omului, moment cu moment, la varianta
-de acum și la cea nouă, cu legea din spate și cât de sigură e. Ce era de reparat la varianta autorului vine după. Dacă pică
-alegerea sau varianta finală, rămâne ce e bun și se cere din nou doar ce lipsește.
+„Vezi tot” începe tot cu varianta nouă: ideea ei, cum s-a ales și ce face creierul, pas cu pas. Ce era de reparat la varianta
+autorului vine după. Dacă pică alegerea sau varianta finală, rămâne ce e bun și se cere din nou doar ce lipsește.
 
 **La reclama din căutarea Google** nu alege nimeni orb, fiindcă Google alege singur ce arată; fiecare rând trebuie să
 lovească singur. Se numără fiecare titlu și fiecare descriere, semn cu semn, și se spune cât e de scos.
@@ -215,7 +224,7 @@ Câteva greșeli sigure le vede pagina și fără Claude, la orice fel: vina spu
 care omul plătește, câștigul garantat, promisiunea că vindecă, chiar dacă lângă ea scrie „medic”. Sumele mari promise pe lună
 nu se opresc, se întreabă omul dacă are dovada. Pagina caută doar vorbele pe care le știe: când tace, nu înseamnă că e bine.
 
-O analiză face 14 cereri către Claude, plus una dacă varianta finală aducea ceva ce n-a scris autorul și a trebuit cerută din
+O analiză face 16 cereri către Claude, plus una dacă varianta finală aducea ceva ce n-a scris autorul și a trebuit cerută din
 nou. La reclama Google sunt 12, plus una dacă lipsesc rânduri după numărătoare, iar la poza unui produs sunt 7, fiindcă acolo
 nu e text de rescris și nu se simulează cumpărători. Reclamele nu intră în statisticile
 clipurilor sau ale filmelor.
@@ -303,11 +312,12 @@ ponderile de început.
   dintre ale loviturii. `does` spune ce face textul cu omul, `gone`, ce s-a pus în locul a ceva necinstit, `extra`, ce spune
   textul și omul n-a scris, iar `seen`, ce scria în poză. `rest` există doar cât mai e ceva de cerut; `rest.fin` înseamnă că
   lipsește doar citirea. Același răspuns, ca text, stă în `spus`, cu fiecare variantă între `[[[` și `]]]`.
-- `treceri/<id>`: ce a trecut prin filtre în altă sesiune Claude a omului. Pagina doar citește de aici, verifică fiecare câmp
-  și arată aceeași fișă. Forma: `{ data, fel, nume, de_unde, opreste, nu, merge, varianta, sigur }`. `data` e o dată ISO; `fel`
-  e unul dintre felurile paginii (`clip`, `film`, `postare`, `pagina-produs`…) sau un cuvânt; `opreste` și `nu` sunt liste de
-  `{ ce, de_ce, lege, cum }`, iar `merge`, de `{ ce, lege, cum }`; `lege` e id-ul sau titlul unei legi din atlas, ori o regulă
-  spusă cu vorbe; `varianta` și `sigur` sunt texte.
+- `treceri/<id>`: ce a trecut prin Nous în altă sesiune Claude a omului. Pagina doar citește de aici, verifică fiecare câmp și arată
+  aceeași fișă. Forma: `{ data, fel, nume, de_unde, inainte, varianta, prinde: { t, lege }, stiut: [text], ramane: { acum, nou },
+cap: [{ la, ce, fiindca, lege, nou, mana, bine }], bun: [text], mai_tare: [text] }`. `data` e o dată ISO; `fel` e unul dintre
+  felurile paginii (`clip`, `film`, `postare`, `pagina-produs`…) sau un cuvânt; `lege` e id-ul sau titlul unei legi din atlas;
+  `cap` are cel mult cinci pași, în ordinea în care se întâmplă: `nou` e ce se întâmplă acolo cu varianta nouă, `mana: true` spune
+  că depinde de om, iar `bine: true`, că lucra deja. Forma veche, cu `opreste`, `nu`, `merge` și `sigur`, se citește în continuare.
 - `sesiuni/<id>`: ce e de ținut minte, `{ pe_scurt, text, segment, cat_de_sigur, hotarare, data, de_unde }`. `segment`:
   `clipuri`, `filme`, `reclame` sau `general`. `cat_de_sigur`: `ipoteza` sau `semn`. `hotarare`: `da` ori `nu`; lipsește când o
   propune altă sesiune, iar atunci pagina îl întreabă pe om. După ce o învățătură a ajuns în `invatat/`, cine a dus-o pune

@@ -781,7 +781,6 @@ describe("ce lipsește se cere din nou, fără restul", () => {
       "scurte",
       "omul",
       "judecata",
-      "fisa",
     ]);
     const R = ctx.A.rewrite;
     assert.equal(R.items.map((x) => x.s).join(" "), SCENE);
@@ -813,7 +812,7 @@ describe("ce lipsește se cere din nou, fără restul", () => {
     const ctx = clip();
     assert.deepEqual(
       await run(ctx, { variante: VARIANTS, omul: picks("Bună, prieteni"), final: down }),
-      ["variante", "scurte", "omul", "final", "fisa"],
+      ["variante", "scurte", "omul", "final"],
     );
     assert.deepEqual(
       ctx.A.rewrite.items.map((x) => x.s),
@@ -964,7 +963,8 @@ describe("ce lipsește se cere din nou, fără restul", () => {
         "variante",
         "scurte",
         "omul",
-        ...(bad.code === "cancelled" ? [] : ["judecata", "fisa"]),
+        /* cât mai e un pas de făcut, fișa nu se cere: textul se mai schimbă */
+        ...(bad.code === "cancelled" ? [] : ["judecata"]),
       ]);
       assert.equal(later.A.rewrite.due, "omul");
       assert.match(later.A.state.rewrite.m, why);

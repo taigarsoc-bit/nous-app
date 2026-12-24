@@ -449,29 +449,6 @@ const R_BELOW = {
   "pagina-acasa":
     "ce vine sub primul ecran, 40–110 cuvinte: 3–5 rânduri scurte cu ce găsește omul și cum alege",
 };
-/* unde lovește: din arsenal se iau doar loviturile pentru locul ăsta; poza intră când se scrie și despre ea */
-const rPlace = (kind, pics) => [
-  ...(kind === "poza-produs"
-    ? []
-    : kind === "reclama-video"
-      ? ["clip"]
-      : R_PAGES.includes(kind)
-        ? ["pagina", "text"]
-        : isAny(kind)
-          ? ["text", "discutie"]
-          : ["text"]),
-  ...(pics ? ["poza"] : []),
-];
-/* Sub fiecare clipă pagina arată legea loviturii ei: una luată din altă grupă ar sta acolo fără nicio legătură. */
-const R_CAP = `${CAP_ASK} "lovitura" e din grupa clipei aceleia și e cea pe care chiar se sprijină rândul; null dacă niciuna nu se potrivește.`;
-/* La scris, un fapt care lipsește nu lasă o gaură în text: fraza merge și fără el, iar faptul se cere separat. */
-const R_HOLE =
-  "Unde e nevoie de un fapt pe care nu-l ai, scrii [de completat: ce anume], iar autorul îl pune el.";
-const rRedW = (kind) =>
-  rRed(kind).replace(
-    R_HOLE,
-    "Unde îți lipsește un fapt, scrii fraza ca să meargă fără el: niciun loc gol și niciun „[de completat]”. Faptele scrise de autor sunt ale lui: le folosești cum le-a spus, nu le înmoi.",
-  );
 /* Legile pe care se poate sprijini o variantă: doar cele care țin sau au efect mic, nu cele contestate ori moarte. O lege
    care cere un fapt de la autor („dacă e adevărat: …”) n-are ce căuta aici. */
 const adLaws = (A) =>
@@ -483,12 +460,6 @@ const adLaws = (A) =>
       (a, b) => stRank(a.e) - stRank(b.e) || (a.x.v === "nu" ? 0 : 1) - (b.x.v === "nu" ? 0 : 1),
     )
     .slice(0, 14);
-const adLawLines = (A) => {
-  const L = adLaws(A);
-  return L.length
-    ? `LEGI DIN PSIHOLOGIE PE CARE TE POȚI SPRIJINI, folosite cinstit:\n${L.map((o) => `- [lege:${o.e.id}] ${o.e.title} (${stOf(o.e)[0]}): ${cut(o.x.cum, 140)}`).join("\n")}\n`
-    : "";
-};
 /* Ce s-a găsit până acum, pentru cine scrie varianta nouă. Ce păcălește se repară negreșit (adMust); restul sunt sfaturi și
    intră doar dacă o fac mai tare. Prețul, materialul sau termenul scrise de autor nu se scot fiindcă n-au dovada lângă ele:
    dovada i se cere lui, la „Ce promiți”. */
@@ -533,60 +504,9 @@ const adMust = ({ doc, A }) => [
       return `spus ca sigur, fără dovadă: „${c.ce}”${say && !R_WAVER.test(foldKeep(say)) ? `. Cinstit: ${say}` : ""}`;
     }),
 ];
-function adTodo(ctx) {
-  const { doc, A } = ctx,
-    hole = (t) => String(t ?? "").search(R_GAP) >= 0,
-    bad = adFailed(A).filter((r) => adHere(doc, r.id)),
-    list = (L, none) => L.map((x) => `- ${x}`).join("\n") || `- ${none}`;
-  const may = [
-    ...bad.filter((r) => !r.stop).map((r) => adFail(r, doc.kind)),
-    ...(A.advice || [])
-      /* un sfat care cere un fapt de la autor ar lăsa o gaură în text, iar cel despre o dovadă nu se scrie în el */
-      .filter((a) => isObj(a) && !/^p\d+$/.test(a.on || "") && adHere(doc, a.on) && !hole(a.what))
-      .filter((a) => !bad.some((r) => r.id === a.on))
-      .map((a) => `${a.what}${a.rewrite && !hole(a.rewrite) ? ` (de pildă: ${a.rewrite})` : ""}`),
-  ];
-  return `DE REPARAT NEGREȘIT. Repari tot, în tăcere; ce scoți înlocuiești cu ceva la fel de tare. Spui ce face autorul, fără să-i pui în gură îndoieli pe care nu le-a scris: „Lipim porțelan spart”, nu „încercăm, dar nu ține mereu”:
-${list(adMust(ctx), "nimic")}
-SFATURI. Le urmezi doar dacă fac varianta mai tare, nu ca să bifezi:
-${list(may, "niciunul")}`;
-}
-/* cine scrie, la fiecare fel de material */
-const rWriter = (doc) =>
-  isAny(doc.kind)
-    ? `Scrii pentru un om care are ceva de trimis, de spus sau de afișat. Ai materialul de acum`
-    : `Scrii pentru un magazin mic. Ai materialul de acum (${rKindLabel(doc.kind)})`;
 /* O imagine fără niciun cuvânt l-a oprit deja pe om. Lângă ea, o scenă sau o glumă doar lungește: vrea să știe ce e, cine îl
    face, cât costă și de unde îl ia. */
 const adMute = (ctx) => R_IMG.includes(ctx.doc.kind) && !!(ctx.pack || ctx.seen) && !adOwn(ctx);
-/* de unde poate porni o variantă, ca trei să fie chiar trei */
-const rStarts = (ctx) =>
-  adMute(ctx)
-    ? "cine îl face și cum; din ce e făcut; câte face și de ce atâtea; de ce muncă îl scapă; cui i-l poate duce; ce primește de banii ăștia"
-    : isAny(ctx.doc.kind)
-      ? "ce are omul de câștigat, văzut ca o scenă din ziua lui; o întrebare la care se prinde că nu știe răspunsul; faptul cel mai tare, spus pe față; ce ai făcut deja pentru el; gluma care îl face să zâmbească"
-      : "o scenă din viața lui, la prezent; o întrebare la care se prinde că nu știe răspunsul; munca din spate, măsurată cu viața lui; o probă pe care o vede sau o face singur; ce pățește azi, fără produs";
-/* un text întreg care lovește, ca să se vadă și ritmul, nu doar câte un rând; e al altcuiva, ca să nu poată fi copiat */
-const rStrong = (kind) =>
-  isAny(kind)
-    ? `UN MESAJ CARE LOVEȘTE, al altui om, un administrator de bloc. Iei forța, nu cuvintele și nici tiparul:
-„Bună seara! Aseară am pus o găleată în podul scării. Azi-dimineață era plină. Acoperișul se repară cu 90 de lei de apartament, iar meșterul poate veni sâmbătă. Trec eu joi pe la uși, după ora 18, cu chitanțierul.”`
-    : `UN TEXT CARE LOVEȘTE, al altui om, un ceasornicar. Iei forța, nu cuvintele și nici tiparul:
-„Ceasul bunicului stă în sertar, la trei și zece. Nici nu-l porți, nici nu-l arunci. Adu-l. Îl desfac în fața ta și îți arăt rotița care s-a oprit. 120 de lei, iar duminică îl ai la mână, când mergeți la masă.”`;
-/* regulile care țin de felul materialului, aceleași la cele trei și la varianta finală */
-const rShape = (ctx) => {
-  const { doc } = ctx,
-    [head, body, act] = adMute(ctx) ? R_NEW_MUTE : R_NEW[doc.kind],
-    any = isAny(doc.kind);
-  return `- "titlu": ${head}. Se înțelege singur, fără rândul de sub el, și e spus întreg: nu „Vii cu plasele. Pe masă, pâine.”
-- "text": ${body}${any && !ctx.chk.sents.length ? ". Acum nu există niciun text: scrii cel mult 40 de cuvinte care să meargă lângă imagine, doar din ce a spus autorul" : ""}. Rândurile le desparți cu \\n; o propoziție nu se rupe în două rânduri.
-- "cerere": ${act}.
-- Lovești o dată, nu la fiecare rând. Dacă ${any ? "prima propoziție" : "titlul"} a arătat deja scena, rândul următor nu o spune încă o dată cu alte cuvinte: ori o duce mai departe cu ceva ce omul nu știa, ori trece la lucru. De acolo în jos spui faptele pe față, cum sunt: „sala are 8 locuri”, nu „la noi nu există rândul din spate”; „are o zgârietură pe capac”, nu „ți-o spun cinstit, să nu afli singur”.
-- Păstrezi „tu” sau „dumneavoastră”, cum a ales autorul, și felul lui de a vorbi, dar scrii ca pentru un singur om. Fără hashtaguri, bife și emoji: peste ele se trece cu ochii.
-- Datele de care are nevoie (când, unde, cât, ce mărime) stau împreună, în rânduri scurte, ca să le prindă dintr-o privire. Prețul îl spui ca la tejghea, cu tot cu total: „40 de lei, plus 15 livrarea, 55 cu totul”, nu „40 lei + 15 livrare = 55 lei”.
-- Pagina aruncă singură orice variantă cu o cifră, o oră, o vârstă, un nume, un client, o garanție sau o laudă care nu e în material. O socoteală din prețurile lui rămâne, dacă se văd lângă ea și numerele din care iese: „4 scaune, 1.200 de lei, adică 300 de lei scaunul”. Scena o iei din viața omului, fără cifre și nume noi, și nu pui în ea nimic despre ${any ? "autor" : "produs"} din ce nu scrie în material.
-- Din DOVEZILE AUTORULUI intră în text doar ce îl face pe om să creadă (anii de meserie, diploma, certificatul). „Măsurat de noi” sau „condițiile sunt pe site” nu ajută pe nimeni. Când textul vorbește de un pericol sau de un termen pus de altcineva, hârtia din care îl știi intră și ea, lângă el: spui că o ai, nu că o atașezi sau că e afișată, dacă autorul n-a scris asta.`;
-};
 /* ---------- scrisul: întrebări scurte. Cu cât are mai multe reguli de bifat, cu atât scrie mai șters. ---------- */
 /* Reducerea, graba, stocul și recenziile pe care autorul nu le-a confirmat stau pe loc, cu vorbele lui: nu intră în varianta
    nouă, iar fișa îl întreabă după ea. */

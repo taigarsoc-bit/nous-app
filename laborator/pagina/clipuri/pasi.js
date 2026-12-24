@@ -85,12 +85,15 @@ function salvageJSON(t) {
 }
 /* dacă aici Claude nu poate primi imagini, pasul merge o dată fără ele (altă cerere, nu o repetare) și nu mai trimite imagini */
 async function callImg(ctx, make) {
+  /* două cereri pot pleca deodată: și cea care pică a doua se reia fără imagini */
+  const sent = ctx.pack?.blobs;
   try {
-    const r = await make(ctx.pack?.blobs);
+    const r = await make(sent);
     if (ctx.pack) ctx.A.imagesSent = Math.max(ctx.A.imagesSent || 0, ctx.pack.blobs.length);
     return r;
   } catch (err) {
-    if (ctx.pack && (err?.code === "images_unavailable" || err?.code === "image_rejected")) {
+    if (sent && (err?.code === "images_unavailable" || err?.code === "image_rejected")) {
+      if (!ctx.pack) return await make(undefined);
       ctx.pack = null;
       ctx.imgDropped = errMsg(err);
       if (S.packs) delete S.packs[ctx.doc.slug];
@@ -710,10 +713,14 @@ async function stepPsych(ctx, only) {
       .map((x) => [x.id, x]),
   );
   let lastErr = "";
-  const todo = parts.map((c, i) => i).filter((i) => !only || only.includes(i));
-  for (const i of todo) {
+  const todo = parts.map((c, i) => i).filter((i) => !only || only.includes(i)),
+    queue = [...todo],
+    all = todo.reduce((n, i) => n + parts[i].length, 0),
+    /* câte legi are fiecare parte până acum: omul vede un singur număr, oricâte părți vin deodată */
+    come = new Map();
+  ctx.st("psych", "run", `Claude trece prin ${all} ${de(all)}legi…`);
+  const part = async (i) => {
     const chunk = parts[i];
-    ctx.st("psych", "run", `Claude trece prin legi: partea ${i + 1} din ${parts.length}…`);
     try {
       const r = await callImg(ctx, (imgs) =>
         S.sample((ctx.ad ? psyPromptR : ctx.film ? psyPromptF : psyPrompt)(chunk, ctx), {
@@ -721,12 +728,9 @@ async function stepPsych(ctx, only) {
           modelTier: "default",
           ...(S.noCache ? { cache: false } : {}),
           onText: ({ text }) => {
-            const k = (String(text).match(/"id"\s*:/g) || []).length;
-            setLive(
-              ctx,
-              "psych",
-              `partea ${i + 1} din ${parts.length}: ${Math.min(k, chunk.length)} din ${chunk.length} ${de(chunk.length)}legi`,
-            );
+            come.set(i, Math.min((String(text).match(/"id"\s*:/g) || []).length, chunk.length));
+            const k = [...come.values()].reduce((n, x) => n + x, 0);
+            setLive(ctx, "psych", `a trecut prin ${k} din ${all} ${de(all)}legi`);
           },
         }),
       );
@@ -735,7 +739,7 @@ async function stepPsych(ctx, only) {
       parsePsy(err?.text, chunk).forEach((v, k) => items.set(k, v));
       lastErr = errMsg(err);
       rlMark(ctx, err);
-      if (ctx.rl) break;
+      if (ctx.rl) return;
     }
     if (ctx.live)
       upd(
@@ -765,7 +769,13 @@ async function stepPsych(ctx, only) {
           true,
         ),
       );
-  }
+  };
+  /* Câte două părți deodată: cu una, omul așteaptă degeaba; cu toate, s-ar atinge mai repede limita. La o reclamă, varianta nouă
+     se scrie în același timp, deci legile merg câte una. */
+  const line = async () => {
+    while (queue.length && !ctx.rl) await part(queue.shift());
+  };
+  await Promise.all(ctx.ad ? [line()] : [line(), line()]);
   const failed = parts
     .map((c, i) => i)
     .filter((i) => parts[i].filter((e) => items.has(e.id)).length < parts[i].length * 0.9);

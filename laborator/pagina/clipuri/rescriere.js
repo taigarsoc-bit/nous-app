@@ -777,7 +777,8 @@ async function clipMeasure(ctx, items) {
 }
 /* de ce prinde și ce se schimbă la fiecare clipă; fără ea, clipul nou rămâne */
 async function clipFisa(ctx, R) {
-  if (ctx.rl) return null;
+  /* cât mai e un pas de făcut, textul se mai schimbă: fișa vine la urmă */
+  if (ctx.rl || R.due) return null;
   try {
     const f = readFisa(
       await askJSON(clipFisaPrompt(ctx, R), { modelTier: "default" }),

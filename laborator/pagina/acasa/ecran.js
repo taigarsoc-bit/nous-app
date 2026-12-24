@@ -370,10 +370,21 @@ function hDrawTurn(t) {
   return e;
 }
 /* cât se lucrează se schimbă doar scrisul: butonul de oprit rămâne același */
-/* cât se scrie varianta nouă, omul vede deja ce face creierul cu cea de acum */
+/* textul nou e gata, iar restul mai merge: omul îl poate lua de acum */
+function fEarly(ref = "") {
+  const doc = S.running && isObj(S.liveDoc) ? hTidy(S.liveDoc) : null;
+  if (!doc || (ref && `${hCol(doc)}/${doc.slug}` !== ref)) return null;
+  const ready = hA(doc).state?.rewrite?.s === "ok" && !hA(doc).rewrite?.due,
+    c = ready ? hCard(doc) : null;
+  return c?.noua ? c : null;
+}
+/* cât se scrie varianta nouă, omul vede deja ce face creierul cu cea de acum; întrebarea și „Vezi tot” vin la urmă */
 function fWait(t) {
-  const doc = S.running && S.liveDoc ? hTidy(S.liveDoc) : null,
+  const c = fEarly(),
+    doc = S.running && S.liveDoc ? hTidy(S.liveDoc) : null,
     B = doc && fBrain(doc);
+  if (c)
+    return `<p class="small">Varianta nouă e gata, o poți lua de acum. Mai verific restul.</p>${hCardHtml({ ...c, intreb: null, tot: null }, { chips: false, poze: hPicsOf(t) })}`;
   return B
     ? `<p class="small">Scriu varianta nouă. Până atunci, uite ce face creierul cu cea de acum.</p>${fBrainHtml({ creier: B }, hPicsOf(t))}`
     : "";

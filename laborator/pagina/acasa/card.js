@@ -710,13 +710,15 @@ function fBrain(doc) {
   if (L.length < 2) return null;
   const film = isFilm(doc),
     pic = L.some((x) => x.x != null),
+    /* a câștigat textul lui: nu există „varianta nouă”, deci rămâne doar ce are de făcut */
+    own = !!fNew(doc)?.own,
     kind = film
       ? "film"
       : !isAd(doc)
         ? "clip"
         : isSearch(doc.kind)
           ? "google"
-          : pic
+          : pic || isPhoto(doc)
             ? "poza"
             : isWall(doc)
               ? "perete"
@@ -739,7 +741,7 @@ function fBrain(doc) {
         fiindca: x.why,
         lege: x.law ? capLege(x.law) : null,
         ok: !!x.ok,
-        ...(n?.nou
+        ...(n?.nou && !(own && !n.mana)
           ? { nou: n.nou, mana: !!n.mana }
           : x.do
             ? {
@@ -756,7 +758,7 @@ function fBrain(doc) {
     titlu: F_HEAD[kind],
     din: `Știut din studii cu ${capDin(L.map((x) => x.law).filter(Boolean))}. Pe ${film ? "filmul tău" : kind === "clip" ? "clipul tău" : lowFirst(fName(doc))} n-a măsurat nimeni.`,
     cand: film ? "A doua zi" : kind === "clip" ? "După ce trece mai departe" : "După o secundă",
-    ramane: { acum: left, nou: F.ramane || "" },
+    ramane: { acum: left, nou: own ? "" : F.ramane || "" },
     pasi: sus.map(step),
     rest: rest.map((i) => ({ ...step(i, 0), ...(pic ? {} : { nr: 0 }) })),
     poza: pic,
