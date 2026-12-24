@@ -642,7 +642,8 @@ ${
 }${lessons.length ? `\nCE AM ÎNVĂȚAT LA NOI („regulă” are dovadă; „semn” e doar de încercat, și spui asta):\n${lessons.map((x) => `- [${x.stare === "regula" ? "regulă" : "semn"}] ${invLine(x)}`).join("\n")}\n` : ""}${material ? `\nULTIMUL MATERIAL TRECUT PRIN FILTRE; la el se referă omul:\n<material>\n${hSafe(material)}\n</material>\n` : ""}${pics ? `\nOmul a pus la mesajul ăsta ${pics === 1 ? "o poză" : `${pics} poze`}: uită-te la ${pics === 1 ? "ea" : "ele"} și spune doar ce se vede.\n` : ""}`;
 }
 /* Codurile de legi și de reguli din răspuns, oricum le-ar scrie Claude: [lege:id], [lege:a, regula:b], (lege:a), lege:a sau
-   [id]. put primește cele cunoscute, dintre cele date la întrebarea asta; una inventată dispare, nu rămâne scrisă. */
+   [id]. put primește cele cunoscute, dintre cele date la întrebarea asta, și textul de dinaintea lor; una inventată dispare, nu
+   rămâne scrisă. */
 const H_CODE =
   /\s*(?:\[\s*((?:lege|regula)\s*:[^\][\n]{0,200})\]|\(\s*((?:lege|regula)\s*:[^()\n]{0,200})\)|\[([a-z0-9-]{2,60}(?:\s*[,;]\s*[a-z0-9-]{2,60}){0,7})\]|(?<![\p{L}\p{N}:])((?:lege|regula):[a-z0-9-]+))/giu;
 function hCodes(text, given, put) {
@@ -651,7 +652,7 @@ function hCodes(text, given, put) {
       const id = x.replace(/^\s*(?:lege|regula)\s*:/i, "").trim();
       return given.includes(id) ? id : given.find((g) => simplu(id) && name(g) === simplu(id));
     };
-  return String(text ?? "").replace(H_CODE, (m, a, b, c, d) => {
+  return String(text ?? "").replace(H_CODE, (m, a, b, c, d, at, all) => {
     const said = a ?? b ?? c ?? d,
       one = find(said),
       ids = one
@@ -661,7 +662,7 @@ function hCodes(text, given, put) {
             .map(find)
             .filter(Boolean);
     /* un cuvânt între paranteze drepte care nu e cod rămâne cum e */
-    return ids.length || c == null ? put([...new Set(ids)]) : m;
+    return ids.length || c == null ? put([...new Set(ids)], all.slice(0, at)) : m;
   });
 }
 function hUsed(text, given) {

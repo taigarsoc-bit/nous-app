@@ -1633,6 +1633,32 @@ export function homeCases({ check, open, done, film, laws }) {
     assert.match(await last(tab).innerText(), /stupina 1, 35 de lei/);
     await done(tab);
   });
+  check("acasă: cât de sigură e o lege se scrie o singură dată", async () => {
+    const at = Date.now() - 60000;
+    const tab = await open("?ms=5#", true, {
+      db: {
+        discutii: {
+          d1: {
+            ...many(1, at),
+            mesaje: [
+              {
+                ...told(1, at),
+                cap: true,
+                legi: ["g2", "gol-curiozitate", "g1"],
+                spus: "- O cere platforma [regula:g2].\n- Ideea asta **ajută puțin** [lege:gol-curiozitate].\n- Taie salutul [regula:g1].\n- Spune-l scurt [regula:g1, regula:g2].",
+              },
+            ],
+          },
+        },
+      },
+    });
+    const text = (await last(tab).locator(".ans").innerText()).replace(/\s+/g, " ");
+    assert.match(
+      text,
+      /O cere platforma 1\. Ideea asta ajută puțin 2\. Taie salutul 3 o cere platforma\. Spune-l scurt 3 1 o cere platforma\./,
+    );
+    await done(tab);
+  });
   for (const dark of [false, true])
     check(
       `acasă: se citește și se apasă ușor pe temă ${dark ? "închisă" : "deschisă"}`,

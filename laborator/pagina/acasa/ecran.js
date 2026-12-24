@@ -22,12 +22,21 @@ const hHow = (id) => {
   const e = atlasById.get(id);
   return e ? hStWord(e.st) : hEvWord(hRule(id)?.ev);
 };
+/* Cât de sigură e legea se scrie lângă număr o singură dată: nu și când propoziția tocmai a spus-o cu aceleași vorbe, nici
+   după fiecare număr dintr-un șir la fel de sigur. */
+function hSureAt(L, i, before) {
+  const how = hHow(L[i]),
+    said = simplu(before.replace(H_CODE, "").replace(/<[^>]*>/g, " ")).trim();
+  return how === (L[i + 1] && hHow(L[i + 1])) || ` ${said}`.endsWith(` ${simplu(how).trim()}`)
+    ? ""
+    : ` <span class="small">${esc(how)}</span>`;
+}
 /* ce scrie Claude: întâi esc(), apoi doar semnele știute; sure = lângă număr scrie și cât de sigură e legea */
 const hInline = (text, t, ids, live, sure = false) =>
-  hCodes(hGaps(text), ids, (L) =>
+  hCodes(hGaps(text), ids, (L, before) =>
     L.map(
-      (id) =>
-        `\u00a0${hRefHtml(t, id, ids.indexOf(id) + 1, live)}${sure ? ` <span class="small">${esc(hHow(id))}</span>` : ""}`,
+      (id, i) =>
+        `\u00a0${hRefHtml(t, id, ids.indexOf(id) + 1, live)}${sure ? hSureAt(L, i, before) : ""}`,
     ).join(""),
   ).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
 /* Numerele la care răspunde un om, scrise de pagină sau de Claude: pe telefon se apasă pe ele. */
