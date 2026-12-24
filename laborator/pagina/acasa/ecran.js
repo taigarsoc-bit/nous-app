@@ -327,17 +327,18 @@ function hPut(e, html) {
   H_PUT.set(e, html);
   hKeepFocus(() => (e.innerHTML = html));
 }
-/* cine merge cu tastatura rămâne pe butonul lui și după ce acesta e desenat din nou */
+/* Cine merge cu tastatura rămâne pe butonul lui și după ce acesta e desenat din nou, iar dacă butonul nu mai e, în lista din
+   care a apăsat. */
 function hKeepFocus(draw) {
   const a = document.activeElement,
-    key =
-      a?.closest?.("#hTalk") &&
-      [...a.attributes].find((x) => /^data-(?:h-|open|rerun)/.test(x.name));
+    box = a?.closest?.("#hTalk, #hBar"),
+    key = box && [...a.attributes].find((x) => /^data-(?:h-|open|rerun)/.test(x.name));
   draw();
-  if (key && !a.isConnected)
-    document
-      .querySelector(`#hTalk [${key.name}="${CSS.escape(key.value)}"]`)
-      ?.focus({ preventScroll: true });
+  if (!key || a.isConnected) return;
+  const same = box.querySelector(`[${key.name}="${CSS.escape(key.value)}"]`);
+  (same || (box.id === "hBar" && [...box.querySelectorAll("button")].at(-1)))?.focus?.({
+    preventScroll: true,
+  });
 }
 const H_PARTS = '<div class="head"></div><div class="body"></div>';
 /* Un mesaj: cel mai nou și cele la care se lucrează stau întregi; restul, pe un rând care se deschide. */
@@ -465,9 +466,12 @@ function hWaveTurn(t) {
 function hTalkBar() {
   const box = $("#hBar");
   if (!box) return;
-  const old = H.talks.filter((x) => x.id !== H.talk?.id).slice(0, 10),
+  const old = H.talks.filter((x) => x.id !== H.talk?.id),
     busy = H.live.size ? " disabled" : "",
     /* lista deschisă de om nu se strânge când se schimbă ceva prin pagină */
     open = box.querySelector(".talks")?.open ? " open" : "";
-  box.innerHTML = `${H.saveErr ? `<p class="warn">Discuția nu se salvează acum: ${esc(H.saveErr)}. Rămâne doar pe ecran.</p>` : ""}${H.talk?.mesaje.length ? `<div class="row">${hBtn(`data-h-new${busy}`, "Începe o discuție nouă", "lnk")}${busy ? '<span class="small">După ce termin ce e în lucru.</span>' : ""}</div>` : ""}${old.length ? `<details class="talks"${open}><summary>Discuții mai vechi (${old.length})</summary>${old.map((x) => hBtn(`data-h-talk="${esc(x.id)}"${busy}`, `<span class="nm">${esc(x.titlu || "Fără titlu")}</span><span class="small">${esc(hWhen(x.data))}</span>`, "pick1")).join("")}</details>` : ""}`;
+  hPut(
+    box,
+    `${H.saveErr ? `<p class="warn">Discuția nu se salvează acum: ${esc(H.saveErr)}. Rămâne doar pe ecran.</p>` : ""}${H.talk?.mesaje.length ? `<div class="row">${hBtn(`data-h-new${busy}`, "Începe o discuție nouă", "lnk")}${busy ? '<span class="small">După ce termin ce e în lucru.</span>' : ""}</div>` : ""}${old.length ? `<details class="talks"${open}><summary>Discuții mai vechi (${H.deep ? "peste " : ""}${old.length})</summary>${old.map((x) => hBtn(`data-h-talk="${esc(x.id)}"${busy}`, `<span class="nm">${esc(x.titlu || "Fără titlu")}</span><span class="small">${esc(hWhen(x.data))}</span>`, "pick1")).join("")}${H.deep ? hBtn("data-h-older", H.wait ? "Se încarcă…" : "Arată încă…", "ghost") : ""}</details>` : ""}`,
+  );
 }

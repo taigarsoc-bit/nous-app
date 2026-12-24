@@ -96,9 +96,10 @@
         setTimeout(() => no?.({ code: "permission_denied", message: "nu ai voie" }), 10);
         return () => {};
       }
-      subs.push({ c, q, cb });
-      setTimeout(() => cb(all(c, q)), 10);
-      return () => {};
+      const sub = { c, q, cb: (v) => subs.includes(sub) && cb(v) };
+      subs.push(sub);
+      setTimeout(() => sub.cb(all(c, q)), 10);
+      return () => void subs.splice(subs.indexOf(sub) >>> 0, 1);
     },
     get: async () => all(c, q),
     add: async (v) => {

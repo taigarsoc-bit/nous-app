@@ -18,6 +18,10 @@ const H = {
   /* rezultatele care n-au ajuns în bază: fără ea, fișele de aici se fac */
   docs: new Map(),
   run: null,
+  /* câte discuții s-au cerut din bază, dacă mai sunt altele mai vechi și dacă tocmai se aduc */
+  sub: null,
+  deep: false,
+  wait: false,
   /* trei cozi: ce e fiecare mesaj, răspunsurile din chat și filtrele */
   chain: { fel: Promise.resolve(), chat: Promise.resolve(), filtru: Promise.resolve() },
   waits: { fel: 0, chat: 0, filtru: 0 },
@@ -88,6 +92,34 @@ const H_ALSO = {
     "Fișa pentru legea reclamelor, tot aici, spune:",
   ],
 };
+/* Se citesc întâi cele mai noi discuții, ca pe telefon să nu vină toate deodată. „Arată încă” le cere și pe următoarele; până
+   vin, sau dacă nu vin, rămân cele de pe ecran. Se cere una în plus, ca să se știe dacă mai sunt. */
+const H_PAGE = 12;
+function hTalksOn(n) {
+  const was = H.sub,
+    now = { n };
+  H.sub = now;
+  now.off = S.db
+    .collection("discutii")
+    .orderBy("data", "desc")
+    .limit(n + 1)
+    .onSnapshot(
+      (s) => {
+        if (H.sub !== now) return;
+        if (H.wait) was?.off?.();
+        H.wait = false;
+        H.deep = s.docs.length > n;
+        hTalksIn(s.docs.slice(0, n).map((d) => ({ ...d.data(), id: d.id })));
+      },
+      () => {
+        if (H.sub !== now) return;
+        if (!was) return hTalksIn([]);
+        Object.assign(H, { sub: was, wait: false });
+        hNote("Discuțiile mai vechi n-au venit. Mai încearcă o dată.");
+        hTalkBar();
+      },
+    );
+}
 /* o discuție citită din bază: doar ce are forma așteptată */
 const H_STARE = ["gata", "lucreaza", "cere", "gresit", "oprit"];
 const H_FLAGS =

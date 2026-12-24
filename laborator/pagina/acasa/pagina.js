@@ -355,6 +355,12 @@ const H_DO = {
     const x = H.talks.find((d) => d.id === id);
     if (x) hSwitch(hWake(x));
   },
+  hOlder() {
+    if (H.wait) return;
+    H.wait = true;
+    hTalkBar();
+    hTalksOn(H.sub.n + H_PAGE);
+  },
   hMore() {
     H.more += 20;
     hHistory();
@@ -512,7 +518,7 @@ function hStart() {
         (s) => take(s.docs.map((d) => ({ ...d.data(), id: d.id }))),
         () => take([]),
       );
-  sub("discutii", 12, hTalksIn);
+  hTalksOn(H_PAGE);
   sub("treceri", 60, (L) => {
     S.passed = L;
     S.loaded.treceri = true;

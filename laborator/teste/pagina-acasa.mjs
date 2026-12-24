@@ -1331,6 +1331,53 @@ export function homeCases({ check, open, done, film, laws }) {
     assert.equal(await tab.evaluate(() => window.__WRITES.length), writes);
     await done(tab);
   });
+  // ---------- nimic din ce a făcut omul nu se pierde ----------
+  const TEXT = (k) => `Miere de tei de la stupina ${k}, 35 de lei borcanul.`;
+  const told = (k, at) => ({
+    n: at,
+    v: at,
+    la: new Date(at).toISOString(),
+    om: `Întrebarea ${k}`,
+    fel: "intrebare",
+    stare: "gata",
+    legi: [],
+    spus: `Uite textul:\n\n[[[${TEXT(k)}]]]`,
+  });
+  const many = (k, from, size = 0) => ({
+    titlu: `Discuția ${k}`,
+    inceput: new Date(from).toISOString(),
+    data: new Date(from).toISOString(),
+    mesaje: Array.from({ length: size || 1 }, (_, i) => told(size ? i + 1 : k, from + i * 1000)),
+  });
+  check("acasă: orice discuție veche se poate deschide, oricâte ar fi", async () => {
+    const begin = Date.now() - 40 * 86400000,
+      discutii = Object.fromEntries(
+        Array.from({ length: 30 }, (_, i) => [`d${i + 1}`, many(i + 1, begin + i * 86400000)]),
+      );
+    const tab = await open("?ms=5#", true, { db: { discutii } });
+    const names = () => tab.locator("#hBar .talks .nm").allTextContents();
+    const list = Array.from({ length: 29 }, (_, i) => `Discuția ${29 - i}`);
+    // La început vin doar cele mai noi, iar pagina spune că mai sunt.
+    assert.deepEqual(await names(), list.slice(0, 11));
+    assert.match(await tab.innerText("#hBar summary"), /Discuții mai vechi \(peste 11\)/);
+    await tab.click("#hBar summary");
+    for (const left of [23, 29]) {
+      await tab.focus("[data-h-older]");
+      await tab.keyboard.press("Enter");
+      await tab.waitForTimeout(150);
+      assert.deepEqual(await names(), list.slice(0, left));
+      // Lista rămâne deschisă, iar cine merge cu tastatura rămâne în ea.
+      assert.ok(await tab.evaluate(() => !!document.activeElement.closest("#hBar .talks[open]")));
+    }
+    assert.equal(await tab.locator("[data-h-older]").count(), 0);
+    assert.match(await tab.innerText("#hBar summary"), /\(29\)/);
+    await tab.click("#hBar [data-h-talk=d1]");
+    assert.match(await last(tab).innerText(), /stupina 1, 35 de lei/);
+    // O discuție nouă nu strânge la loc lista.
+    await say(tab, ASK);
+    assert.equal((await names()).length, 29);
+    await done(tab);
+  });
   for (const dark of [false, true])
     check(
       `acasă: se citește și se apasă ușor pe temă ${dark ? "închisă" : "deschisă"}`,
