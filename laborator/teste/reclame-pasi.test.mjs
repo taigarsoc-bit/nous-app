@@ -877,6 +877,19 @@ describe("un pas picat nu strică ce a venit înainte", () => {
     const [, , asks] = await swap("119 lei.", { ce: "buzunar ascuns", intreb: "", in_loc: null });
     assert.deepEqual(asks, ["Chiar e așa: buzunar ascuns?"]);
   });
+  it("un singur cuvânt inventat, rămas cu altă terminație, se întreabă; nu se schimbă doar în titlu", async () => {
+    for (const [titlu, text, ce] of [
+      ["Rucsac cu umbrelă", "Umbrela stă în lateral, la îndemână. 119 lei.", "cu umbrelă"],
+      ["Rucsac matlasat", "Bretele matlasate, 20 de litri. 119 lei.", "matlasat"],
+    ]) {
+      const plus = [{ ce, de_ce: "x", in_loc: "de oraș", intreb: "Chiar așa e?" }],
+        { R } = await rewrite({
+          final: final({ titlu, text }),
+          citire: { variante: [{ i: 1, plus }] },
+        });
+      assert.deepEqual([R.main.head, R.main.body, R.main.plus.length], [titlu, text, 1], ce);
+    }
+  });
   it("la o pagină, un schimb nu lipește primul ecran de rest", async () => {
     const doc = make({ kind: "pagina-produs", raw: `${TEXT}\nHusa se scoate.` }),
       { R } = await rewrite(

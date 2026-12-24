@@ -176,6 +176,42 @@ describe("răspunsul la întrebarea de pe fișă", () => {
     assert.match(home.fApply(only, "plus", "nu").no, /nu mai rămâne nimic/);
     assert.equal(text(only), "Pe umăr");
   });
+  it("un singur cuvânt inventat pleacă și cu altă terminație; al autorului rămâne", () => {
+    const wet = { t: "impermeabil", q: "E impermeabil?" },
+      one = claim({
+        body: "Rucsac impermeabil de oraș. Buzunare impermeabile. 119 lei.",
+        plus: [wet],
+      });
+    assert.equal(home.fApply(one, "plus", "nu").spune, "Am scos-o.");
+    assert.equal(text(one), "Pe umăr\n119 lei.");
+    // Nici ideea care îi ia locul nu o mai spune.
+    const two = claim(
+      { head: "Rucsac impermeabil", body: "Stofa e impermeabilă. 119 lei.", plus: [wet] },
+      [{ head: "Pleci?", body: "Husă impermeabilă. 119 lei." }],
+    );
+    assert.equal(home.fApply(two, "plus", "nu").spune, "Am scos-o.");
+    assert.doesNotMatch(JSON.stringify(home.hCard(two).noua), /impermeabil/);
+    const alt = claim({ body: "119 lei.", plus: [] }, [
+      {
+        head: "La drum",
+        body: "Rucsac matlasat, pentru birou. Bretelele matlasate nu apasă. 119 lei.",
+        plus: [{ t: "matlasat", q: "E matlasat?" }],
+      },
+    ]);
+    assert.deepEqual(
+      home.hCard(alt).noua.alte.map((x) => x.copie),
+      ["La drum\n119 lei."],
+    );
+    // „Rucsac” e scris de autor: „nu” scoate doar vorba întrebată, nu tot ce spune el despre rucsac.
+    const his = claim({
+      body: "Un rucsac mare. Rucsacul de oraș, 119 lei.",
+      plus: [{ t: "Un rucsac mare.", q: "E mare?" }],
+    });
+    his.raw = "Rucsacul mare de oraș, 119 lei.";
+    his.analysis.rewrite.main.plus[0].t = "un rucsac";
+    assert.ok(home.fApply(his, "plus", "nu").ok);
+    assert.equal(text(his), "Pe umăr\nRucsacul de oraș, 119 lei.");
+  });
   it("fără primul rând, îi ia locul o idee curată; cea stricată nu se mai oferă", () => {
     const wool = { t: "Căptușit cu lână", q: "Are căptușeală de lână?" },
       doc = claim({ head: "Căptușit cu lână", body: "119 lei.", plus: [wool] }, [

@@ -1020,9 +1020,14 @@ const adStems = (t) => [
       .map(radacina),
   ),
 ];
+/* tot ce a scris autorul: după asta se știe dacă o vorbă e a lui */
+const adWrote = (doc) => {
+  const src = adSource(doc);
+  return [src.what, src.head, src.text, src.proof].filter(Boolean).join("\n");
+};
 /* Care dintre propoziții spun vorba asta: unde începe, unde se termină (poate ține două rânduri) și unde e spusă încă o dată,
    cu alte terminații. Întoarce locurile lor din listă. */
-function adTelling(list, said) {
+function adTelling(list, said, doc) {
   const want = flatR(said).trim().split(" ").filter(Boolean),
     out = new Set(),
     all = list.flatMap((s, i) =>
@@ -1039,7 +1044,11 @@ function adTelling(list, said) {
   for (let k = 0; k + want.length <= all.length; k++)
     if (want.every((w, j) => all[k + j][0] === w))
       for (let j = 0; j < want.length; j++) out.add(all[k + j][1]);
-  if (stems.length > 1)
+  /* un singur cuvânt cu rost („impermeabil”) ajunge doar dacă autorul nu l-a scris nicăieri: altfel ar lua cu el vorbele lui */
+  if (
+    stems.length > 1 ||
+    (stems.length && !/\d/.test(stems[0]) && !comune(stems, adStems(adWrote(doc))).length)
+  )
     list.forEach((s, i) => {
       const has = adStems(s);
       if (stems.every((x) => has.some((y) => (/\d/.test(x) ? x === y : potrivesc(x, y)))))
@@ -1048,13 +1057,13 @@ function adTelling(list, said) {
   return out;
 }
 /* varianta fără propozițiile care spun vorba asta, oriunde ar fi în ea */
-function adWithout(x, said) {
+function adWithout(x, said, doc) {
   const cuts = AD_BITS.map((k) =>
       String(x[k] || "")
         .split("\n")
         .map((row) => row.split(/(?<=[.!?…])\s+/)),
     ),
-    out = adTelling(cuts.flat(2), said),
+    out = adTelling(cuts.flat(2), said, doc),
     next = { ...x };
   let n = 0;
   AD_BITS.forEach((k, i) => {
@@ -1072,26 +1081,25 @@ function adWithout(x, said) {
 }
 /* Varianta după ce autorul a răspuns la „E adevărat?”. z: {t, q, da}. Da: nu se mai întreabă. Nu: vorba pleacă de peste tot,
    iar întrebările despre ce a plecat odată cu ea cad și ele. */
-function adSettle(x, z) {
+function adSettle(x, z, doc) {
   const same = (p) => flatR(p.t) === flatR(z.t) || (!!z.q && flatR(p.q) === flatR(z.q)),
     plus = Array.isArray(x.plus) ? x.plus.filter(isObj) : null,
     rest = plus?.filter((p) => !same(p));
   if (z.da) return plus ? { ...x, plus: rest } : x;
   let next = x;
-  for (const t of [z.t, ...(plus || []).filter(same).map((p) => p.t)]) {
-    if (isObj(next.set)) next = adSetWithout(next, t);
-    else next = adWithout(next, t);
-  }
+  for (const t of [z.t, ...(plus || []).filter(same).map((p) => p.t)])
+    next = (isObj(next.set) ? adSetWithout : adWithout)(next, t, doc);
   return plus
-    ? { ...next, plus: rest.filter((p) => adTelling([adAllText(next)], p.t).size) }
+    ? { ...next, plus: rest.filter((p) => adTelling([adAllText(next)], p.t, doc).size) }
     : next;
 }
 /* la Google se văd rândurile setului: pleacă rândul cu totul, iar fixările rămân lângă rândurile lor */
-function adSetWithout(x, said) {
+function adSetWithout(x, said, doc) {
   const [t, d] = [x.set.t, x.set.d].map((L) => (Array.isArray(L) ? L : [])),
     out = adTelling(
       [...t, ...d].map((r) => r.t),
       said,
+      doc,
     ),
     gone = (k, i) => out.has(k === "t" ? i : t.length + i);
   if (!out.size) return x;
@@ -1140,7 +1148,7 @@ function adSwap(ctx, piece, y) {
     big = (t) => /^\p{Lu}/u.test(t),
     next = { ...piece },
     left = { ...piece };
-  if (flatR(to).includes(flatR(y.ce))) return false;
+  if (adTelling([to], y.ce, ctx.doc).size) return false;
   for (const k of AD_BITS) {
     if (!piece[k]) continue;
     left[k] = piece[k].replace(find, " ");
@@ -1171,7 +1179,7 @@ function adSwap(ctx, piece, y) {
   if (AD_BITS.every((k) => next[k] === piece[k])) return false;
   if (!(next.head || next.body)) return false;
   /* încă o dată, spusă puțin altfel sau ruptă între titlu și text: n-a plecat, deci se întreabă */
-  if (adTelling([left.onImage, ...adSents(adWholePiece(left))], y.ce).size) return false;
+  if (adTelling([left.onImage, ...adSents(adWholePiece(left))], y.ce, ctx.doc).size) return false;
   if (
     adBrought(newInAd(src, [next.onImage, adUnquoted(ctx.doc, next)].filter(Boolean).join("\n")))
       .length
@@ -1243,7 +1251,7 @@ async function adSecondLook(ctx, R) {
         }));
       /* la ce a răspuns deja omul nu se mai întreabă, nici într-o variantă scrisă din nou */
       for (const z of (Array.isArray(R.zis) ? R.zis : []).filter((z) => isObj(z) && z.t)) {
-        const now = adSettle(piece, z);
+        const now = adSettle(piece, z, ctx.doc);
         if (z.da || adStands(piece, now))
           Object.assign(piece, now, { score: adScore(ctx.doc, now) });
       }
@@ -1629,7 +1637,7 @@ function adStay({ doc, A }, was) {
   if (R === was || !isObj(R) || R.set || !x?.idea || x.no || was.due) return;
   const said = adSents(adWholePiece(x)),
     risky = adUnproven(doc).some(
-      (c) => c.risc === "mare" && adRisky(c) && adTelling(said, c.ce).size,
+      (c) => c.risc === "mare" && adRisky(c) && adTelling(said, c.ce, doc).size,
     );
   if (!risky && !adPieces(R).some((y) => flatR(adWholePiece(y)) === flatR(adWholePiece(x))))
     R.alts = [...R.alts, x];

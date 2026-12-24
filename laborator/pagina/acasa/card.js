@@ -227,8 +227,8 @@ const fPieces = (doc) => {
   return isObj(R) && !R.photo ? [R.main, ...hObjs(R.alts)].filter((x) => isObj(x) && !x.no) : [];
 };
 /* „Altă idee” se copiază fără nicio întrebare, deci intră fără ce a găsit a doua citire în plus; null dacă nu mai rămâne întreagă */
-function fClean(x) {
-  const now = hObjs(x.plus).reduce((y, p) => (p.t ? adWithout(y, p.t) : y), x);
+function fClean(x, doc) {
+  const now = hObjs(x.plus).reduce((y, p) => (p.t ? adWithout(y, p.t, doc) : y), x);
   return adStands(x, now) ? now : null;
 }
 function fRows(doc, x, image) {
@@ -507,7 +507,12 @@ function fNew(doc) {
   const own = adOwnKept(doc),
     image = (R_IMG.includes(doc.kind) || doc.pics) && R.image?.text,
     /* ce a răspuns omul intră în fiecare idee: el citește și copiază ce are pe ecran */
-    all = [P[0], ...P.slice(1).map(fClean).filter(Boolean)].map((x, i) => {
+    all = [
+      P[0],
+      ...P.slice(1)
+        .map((x) => fClean(x, doc))
+        .filter(Boolean),
+    ].map((x, i) => {
       const rows = fPut(fBack(doc, fRows(doc, x, i ? null : image)), R.put);
       return { rows, copie: fText(rows) };
     });
@@ -844,15 +849,15 @@ function fPlus(doc, yes) {
     zis = [...hObjs(R.zis), z];
   if (yes) {
     R.zis = zis;
-    Object.assign(x, adSettle(x, z));
-    R.alts = alts.map((y) => (y.no ? y : adSettle(y, z)));
+    Object.assign(x, adSettle(x, z, doc));
+    R.alts = alts.map((y) => (y.no ? y : adSettle(y, z, doc)));
     return { ok: true, spune: "" };
   }
-  const next = adSettle(x, z),
+  const next = adSettle(x, z, doc),
     /* o idee căreia i-a plecat primul rând nu mai e de folosit */
     settled = alts.map((y) => {
       if (y.no) return y;
-      const now = adSettle(y, z);
+      const now = adSettle(y, z, doc);
       return adStands(y, now) ? now : { ...y, no: [`„${p.t}”, iar tu ai spus că nu e așa`] };
     }),
     good = settled.filter((y) => !y.no),
@@ -873,7 +878,8 @@ function fPlus(doc, yes) {
     return {
       no: "Fără asta nu mai rămâne nimic din variantă. Scrie-mi cum e de fapt și o schimb.",
     };
-  if (isObj(R.image) && adTelling([R.image.text], p.t).size) R.image = { ...R.image, text: null };
+  if (isObj(R.image) && adTelling([R.image.text], p.t, doc).size)
+    R.image = { ...R.image, text: null };
   R.zis = zis;
   /* fișa cita poate chiar vorbele plecate */
   if (isObj(R.fisa))
