@@ -417,16 +417,13 @@
     local,
   };
 
-  /* ----- sub căsuță: cine citește ce trimite omul, unde rămâne și la cine sună dacă e în pericol ----- */
-  /* Vorbele din pericol.ts prind cam jumătate dintre felurile în care un om spune că e în pericol, iar restul ajunge la AI
-     înainte să apară vreun număr. De aceea două numere stau aici tot timpul, aceleași ca acolo (proba le compară). */
-  const suna = (nr) =>
-    `<a href="tel:${nr.replaceAll(" ", "")}" style="display:inline-block;padding-block:6px;white-space:nowrap">${nr}</a>`;
-  document.querySelector("#hForm")?.insertAdjacentHTML(
-    "afterend",
-    `<p class="small" id="unde"><span data-unde="cine"></span> <span data-unde="tine"></span></p>
-      <p class="small" id="om">Ești în pericol? ${suna("112")}. Ți-e greu? ${suna("0374 456 420")}.</p>`,
-  );
+  /* ----- sub căsuță: cine citește ce trimite omul și unde rămâne; numerele de ajutor vin din pagină ----- */
+  document
+    .querySelector("#hForm")
+    ?.insertAdjacentHTML(
+      "afterend",
+      `<p class="small" id="unde"><span data-unde="cine"></span> <span data-unde="tine"></span></p>`,
+    );
   const unde = (care, text) => {
     const e = document.querySelector(`#unde [data-unde=${care}]`);
     if (e) e.textContent = text;

@@ -13,6 +13,15 @@
   letter-spacing: -0.02em;
   margin: 6px 0 14px;
 }
+/* cele două numere de sub căsuță */
+#om {
+  margin-block: 0.25rem;
+}
+#om a {
+  display: inline-block;
+  padding-block: 6px;
+  white-space: nowrap;
+}
 /* căsuța: singurul lucru de care are nevoie omul */
 .askbox {
   background: var(--sf);
