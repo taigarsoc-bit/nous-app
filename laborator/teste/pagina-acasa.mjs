@@ -1553,6 +1553,55 @@ export function homeCases({ check, open, done, film, laws }) {
     await again.waitForFunction(() => document.querySelectorAll("#hTalk > *").length === 40);
     await done(again);
   });
+  check("acasă: la redeschidere vine discuția în care omul a scris ultima dată", async () => {
+    const now = Date.now(),
+      link = (k, from, size, dinainte) => ({
+        ...many(k, from, size),
+        ...(dinainte && { dinainte }),
+      }),
+      discutii = {
+        a: link("a", now - 9000000, 40),
+        b: link("b", now - 6000000, 40, "a"),
+        c: link("c", now - 3000000, 2, "b"),
+      };
+    // „Nu e asta” în cea dintâi o schimbă pe ea ultima, dar omul a scris ultima dată în c.
+    discutii.a.data = new Date(now - 1000).toISOString();
+    const tab = await open("?ms=5#", true, { db: { discutii } });
+    assert.equal(await tab.locator("#hTalk > *").count(), 2);
+    // Din discuția plină, un mesaj nou merge la capătul șirului, nu începe a doua continuare.
+    await tab.click("#hBar summary");
+    await tab.click("#hBar .talks [data-h-talk=a]");
+    assert.equal(await tab.locator("#hTalk > *").count(), 40);
+    await say(tab, "Și acum?");
+    let db = await base(tab);
+    assert.deepEqual(Object.keys(db.discutii).sort(), ["a", "b", "c"]);
+    assert.deepEqual([db.discutii.a, db.discutii.b], [discutii.a, discutii.b]);
+    assert.equal(db.discutii.c.mesaje.at(-1).om, "Și acum?");
+    assert.equal(await tab.locator("#hTalk > *").count(), 3);
+    await done(tab);
+    // La fel când continuarea nu e printre cele citite; iar dacă și capătul e plin, se leagă de el.
+    const far = { ...discutii, c: link("c", now - 3000000, 40, "b") };
+    for (let i = 0; i < 14; i++) far[`e${i}`] = many(`e${i}`, now - 900000 + i * 1000);
+    const deep = await open("?ms=5#", true, { db: { discutii: far } });
+    await deep.click("#hBar summary");
+    await deep.click("#hBar .talks [data-h-talk=a]");
+    await say(deep, "Și acum?");
+    db = await base(deep);
+    const [added] = Object.entries(db.discutii).filter(([id]) => !far[id]);
+    assert.deepEqual([added[1].dinainte, added[1].mesaje.length], ["c", 1]);
+    await done(deep);
+    // O discuție care are continuare, dar mai are loc: ce s-a scris acolo se vede la redeschidere.
+    const short = await open("?ms=5#", true, {
+      db: { discutii: { a: link("a", now - 9000000, 3), b: link("b", now - 6000000, 2, "a") } },
+    });
+    await short.click("#hBar p + [data-h-talk]");
+    await say(short, "Ultima mea întrebare, aici?");
+    db = await base(short);
+    await done(short);
+    const again = await open("?ms=5#", true, { db });
+    assert.match(await last(again).innerText(), /Ultima mea întrebare, aici/);
+    await done(again);
+  });
   check("acasă: și o discuție cu texte lungi se păstrează întreagă", async () => {
     const old = many("grea", Date.now() - 86400000, 5);
     old.mesaje.forEach((m) => (m.om = `Întrebare lungă. ${"cuvânt ".repeat(5500)}`));

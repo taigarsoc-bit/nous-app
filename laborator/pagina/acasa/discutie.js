@@ -65,12 +65,20 @@ function hTight(talk, more) {
   return talk.mesaje.length > 0 && hBytes([talk, more]) + H_ANSROOM * (busy + 1) > H_ROOM;
 }
 const hFull = (talk, more) => talk.mesaje.length >= H_MAX || hTight(talk, more);
-/* discuția plină rămâne cum e, iar cea nouă știe de unde vine */
-function hGoOn(from) {
+/* Discuția plină rămâne cum e, iar cea nouă știe de unde vine. next = continuarea care există deja; after = capătul șirului,
+   dacă e plin și el. */
+function hGoOn(from, next = null, after = from) {
   for (const m of from.mesaje) if (H.live.has(m.n)) H.kept.set(m.n, from);
-  H.kin.set(from.id, from);
+  for (const x of [from, after]) H.kin.set(x.id, x);
   const now = new Date().toISOString();
-  H.talk = { id: hStamp(), titlu: "", inceput: now, data: now, dinainte: from.id, mesaje: [] };
+  H.talk = next || {
+    id: hStamp(),
+    titlu: "",
+    inceput: now,
+    data: now,
+    dinainte: after.id,
+    mesaje: [],
+  };
   return H.talk;
 }
 const hTalkOf = (t) => H.kept.get(t.n) || H.talk;
@@ -92,6 +100,26 @@ async function hKinIn(id) {
     if (x) H.kin.set(id, hWake(x));
   } catch {}
   return hKin(id);
+}
+/* Capătul șirului de discuții pornit dintr-una plină: acolo se scrie mai departe, ca să nu iasă două continuări. Dacă nu e
+   printre cele citite, se caută în bază; dacă baza nu răspunde, discuția merge oricum mai departe. */
+async function hTailOf(talk) {
+  const seen = new Set([talk.id]);
+  let end = null;
+  for (let id = talk.id; ; id = end.id) {
+    let next = hNextOf(id);
+    if (!next && S.db && H.deep)
+      try {
+        const c = S.db.collection("discutii"),
+          s = await (c.where ? c.where("dinainte", "==", id) : c).get(),
+          d = s.docs.map((x) => ({ ...x.data(), id: x.id })).find((x) => x.dinainte === id);
+        next = d ? hReadTalk(d) : null;
+      } catch {}
+    if (!next || seen.has(next.id)) return end;
+    seen.add(next.id);
+    end = hWake(next);
+    H.kin.set(end.id, end);
+  }
 }
 const hToSave = new Set();
 let hSaving = null;
@@ -250,8 +278,11 @@ function hTalksIn(list) {
   const mine = new Set([...H.kept.values(), H.talk].filter(Boolean));
   for (const x of H.talks)
     if (H.kin.has(x.id) && ![...mine].some((m) => m.id === x.id)) H.kin.set(x.id, x);
-  /* un mesaj terminat târziu în discuția plină n-o pune înaintea celei în care s-a vorbit ultima dată */
-  if (!H.talk && !H.fresh && H.talks[0]) H.talk = hWake(hNextOf(H.talks[0].id) || H.talks[0]);
+  /* Se deschide cea în care omul a scris ultima dată. Un răspuns terminat târziu sau un „Nu e asta” schimbă și o discuție mai
+     veche, dar nu o pune înaintea ei. */
+  const wrote = (x) => x.mesaje.at(-1).la || x.data;
+  if (!H.talk && !H.fresh && H.talks[0])
+    H.talk = hWake(H.talks.reduce((a, b) => (wrote(b) > wrote(a) ? b : a)));
   else
     for (const talk of mine) {
       const now = H.talks.find((x) => x.id === talk.id);
@@ -352,6 +383,9 @@ async function hSend(
     ...(despre ? { despre } : {}),
     ...(pereche ? { pereche } : {}),
   };
+  const tail = hFull(talk, t) ? await hTailOf(talk) : null;
+  /* cât s-a căutat, omul putea deschide alta */
+  talk = hTalkNow();
   /* mesajul care aștepta o completare e înlocuit de cel completat */
   const last = talk.mesaje.at(-1),
     swap =
@@ -363,7 +397,9 @@ async function hSend(
   if (swap) talk.mesaje.pop();
   if (hFull(talk, t)) {
     if (swap) talk.mesaje.push(last);
-    talk = hGoOn(talk);
+    const end = tail && !hFull(tail, t) ? tail : null;
+    talk = hGoOn(talk, end, tail || talk);
+    t.n = Math.max(t.n, ...talk.mesaje.map((m) => m.n + 1));
   } else if (swap) t.inloc = last.n;
   /* după un „mulțumesc”, răspunsul pentru care mulțumește rămâne deschis */
   else if (last && !imgs.length && !video && hSmallTalk(text)) H.open.add(last.n);
