@@ -25,10 +25,9 @@ export const batchMind: Entry[] = [
   study({
     id: "protocol-flow",
     node: "pfc",
-    title: "Calitatea trăirii a ținut de flow, nu de eticheta muncă sau timp liber",
+    title: "Cât de bine te-ai simțit a ținut de „flow”, nu de muncă sau de timpul liber",
     kicker: "Csikszentmihalyi & LeFevre, JPSP, 1989",
-    summary:
-      "78 de adulți care munceau au fost urmăriți o săptămână prin eșantionare a experienței. Întrebarea a fost dacă trăirea depinde mai mult de faptul că ești la muncă sau în timp liber, ori de faptul că ești în flow, adică provocări și abilități ridicate. Toate variabilele de calitate a experienței, în afară de relaxare și motivație, au fost mai afectate de flow decât de context. Majoritatea episoadelor de flow au fost raportate la muncă. Motivația a fost totuși mai mare în timpul liber.",
+    summary: "78 de adulți care munceau au fost întrebați din când în când, o săptămână, ce fac și cum se simt. S-au simțit cel mai bine când lucrul era greu și se pricepeau la el (asta înseamnă „flow”), fie la muncă, fie în timpul liber. Doar relaxarea și cheful au ținut mai mult de altceva: cheful era mai mare în timpul liber. Cele mai multe momente de „flow” au apărut la muncă.",
     mechanism:
       "Flow, în abstractul citit aici, este o condiție de provocări și abilități ridicate, nu o recompensă și nu o oră liberă. Calitatea raportată a urmat această condiție. Dorința de a face altceva a rămas mai mare în timpul liber, chiar când trăirea de la muncă era mai bună. Cine era mai motivat în flow decât în apatie a raportat experiențe mai pozitive la muncă.",
     substrate:
@@ -36,7 +35,7 @@ export const batchMind: Entry[] = [
     evidence:
       "Journal of Personality and Social Psychology, 1989, 56:815–822. Abstractul, citit aici, spune: 78 de adulți care munceau, o săptămână, experience sampling. Flow este definit ca provocări și abilități ridicate. Toate variabilele de calitate, exceptând relaxarea și motivația, sunt mai afectate de flow decât de muncă sau timp liber. Majoritatea experiențelor de flow apar la muncă. Respondenții sunt mai motivați în timpul liber. Cine e mai motivat în flow decât în apatie raportează experiențe mai pozitive la muncă. Nu pun aici procente, medii sau valori p: tabelele articolului nu au fost citite în această sarcină.",
     signature: "„La muncă nu poți avea flow, doar în weekend.” Abstractul spune că majoritatea episoadelor de flow au fost raportate la muncă.",
-    recognize: "Dacă omul e absorbit, întreabă dacă provocarea și abilitatea sunt amândouă ridicate. Eticheta muncă sau timp liber nu a fost, în acest abstract, predictorul principal al calității.",
+    recognize: "Dacă omul e absorbit, întreabă dacă lucrul e greu și el se pricepe. Dacă e la muncă sau liber contează mai puțin.",
     design: "Potrivește dificultatea cu priceperea, și cere un scop clar. Nu vinde timpul liber ca pe singurul loc al trăirii bune.",
     refuse: "Nu folosi cuvântul flow ca să ții pe cineva la o sarcină fără ieșire, și nu numi orice concentrare o stare optimă.",
     limits:
@@ -56,10 +55,9 @@ export const batchMind: Entry[] = [
   study({
     id: "protocol-grit",
     node: "pfc",
-    title: "Grit a explicat, în medie, 4% din rezultat",
+    title: "Perseverența („grit”) a explicat, în medie, 4% din rezultat",
     kicker: "Duckworth et al., 2007 · Credé, Tynan & Harms, 2016",
-    summary:
-      "Duckworth și colegii au definit grit ca perseverență și pasiune pentru scopuri pe termen lung. În abstract, grit a explicat în medie 4% din varianța rezultatelor. Meta-analiza din 2016, pe 88 de eșantioane și 66.807 oameni, a găsit o corelație moderată cu performanța academică, ρ = 0,18, și o corelație foarte mare cu conștiinciozitatea, ρ = 0,84. După controlul conștiinciozității, grit-ul total nu a mai explicat varianță în performanța academică de ansamblu.",
+    summary: "Duckworth a numit „grit” perseverența și pasiunea pentru un scop de ani de zile. În studiile ei, a explicat în medie 4% din diferențele de rezultat dintre oameni. O sinteză din 2016, pe 66.807 oameni, a găsit o legătură mică cu notele (0,18) și una foarte mare cu conștiinciozitatea (0,84). După ce ții cont de conștiinciozitate, „grit” nu mai adaugă nimic la notele de ansamblu.",
     mechanism:
       "Scala cere omului să spună dacă își ține efortul și interesele. Asta se suprapune cu conștiinciozitatea. În sinteza din 2016, fațeta de perseverență a efortului a prezis mai bine decât consistența interesului. Intervențiile care ar crește grit-ul, spun autorii sintezei, pot avea doar efecte slabe pe performanță.",
     substrate:
@@ -67,7 +65,7 @@ export const batchMind: Entry[] = [
     evidence:
       "Duckworth, Peterson, Matthews și Kelly, Journal of Personality and Social Psychology, 2007, 92:1087–1101. Abstract: medie 4% din varianță. Studiul 1: 1.545 de adulți de 25 de ani sau mai mult, media de vârstă 45, 73% femei; grit și educație, F(5, 1535) = 15,48, p < 0,001, ηp² = 0,05. Studiul 2: 690 după excluderi; grit cu conștiinciozitatea, r = 0,77. Studiul 3: tabelul 2 dă N = 138; metoda spune 139 de studenți; grit și GPA, r = 0,25; cu SAT ținut constant, r = 0,34; grit și SAT, r = −0,20. Studiul 4: 1.218 cadeți din 1.223; 94,2% au terminat vara; grit, OR = 1,62. Studiul 5: 1.308 din 1.310; retenție 95,3%; grit, OR = 1,36. Studiul 6: 175 de finaliști; grit și runda finală, OR = 1,41; cu IQ verbal în model, grit nu a mai fost semnificativ. Tabelul 3: varianță 4,8%, 4,8%, 6,3%, 3,9%, 1,4% și 3,8%. Credé, Tynan și Harms, JPSP, 2016, doi 10.1037/pspp0000102: 584 de mărimi de efect, 88 de eșantioane, 66.807 oameni. Performanță academică ρ = 0,18 (k = 39, N = 13.141). Perseverență ρ = 0,26, consistență ρ = 0,10, ambele pe N = 5.221. Conștiinciozitate ρ = 0,84 (k = 22, N = 18.826). Abilitate cognitivă ρ = 0,05 (k = 21, N = 11.513). După conștiinciozitate, grit total: ΔR = 0,000 pe performanța academică de ansamblu și ΔR = 0,004 pe GPA-ul de facultate.",
     signature: "„Antrenează grit-ul și succesul vine”, spus fără mărimea medie și fără conștiinciozitate pe masă.",
-    recognize: "Dacă ți se vinde grit ca trăsătură nouă, cere corelația cu conștiinciozitatea și efectul după acest control.",
+    recognize: "Dacă ți se vinde „grit” ca trăsătură nouă, întreabă ce aduce în plus față de conștiinciozitate.",
     design: "Uită-te la perseverența efortului pe o sarcină anume. Nu promite o schimbare mare de note dintr-un chestionar.",
     refuse: "Nu eticheta un elev ca lipsit de grit și nu vinde scala ca tratament pentru eșec.",
     limits:

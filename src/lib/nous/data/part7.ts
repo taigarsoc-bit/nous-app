@@ -69,7 +69,7 @@ export const part7: Entry[] = [
     title: "Două sisteme, nu o cale joasă de basm",
     kicker: "LeDoux & Pine, 2016 · Pessoa & Adolphs, 2010",
     summary:
-      "Calea rapidă talamus–amigdală este un rezultat pe șobolan, pentru un sunet condiționat. La om, Pessoa și Adolphs au argumentat că evaluarea trece pe multe căi corticale. LeDoux a separat răspunsul defensiv de sentimentul de frică.",
+      "Drumul scurt prin care un sunet ajunge direct la amigdală, zona care dă alarma, s-a văzut la șobolani. La om, Pessoa și Adolphs spun că pericolul e judecat pe multe căi, prin scoarța creierului. LeDoux însuși a despărțit reacția de apărare a corpului de sentimentul de frică.",
     mechanism:
       "În „Coming to Terms with Fear”, 2014, LeDoux cere să nu mai numim „frică” și circuitul care îngheață corpul, și experiența conștientă. LeDoux și Pine, American Journal of Psychiatry, 2016: două sisteme. Fanselow nu e de acord cu tăietura, pentru că la animal nu poți întreba ce simte. Dezbaterea e deschisă. Desenul cu cortexul stins nu e în ea.",
     substrate:
@@ -79,7 +79,7 @@ export const part7: Entry[] = [
     signature: "O săgeată roșie unică, desenată peste un creier de profil, fără citare.",
     recognize: "Dacă schema are două culori și zero lucrări, e poster.",
     design:
-      "Ține separat: detecție de amenințare, pregătire a corpului, construcția sentimentului.",
+      "Ține separat trei lucruri: observi pericolul, corpul se pregătește, apoi apare sentimentul.",
     refuse:
       "Nu spune că omul e incapabil de gândire critică pentru că amigdala a preluat creierul.",
     limits:
@@ -812,7 +812,7 @@ export const part7: Entry[] = [
     title: "Stresul nu stinge cortexul. Îi schimbă modul",
     kicker: "Arnsten, Nature Reviews Neuroscience, 2009",
     summary:
-      "Prefrontalul dorsolateral ține informația prin conexiuni recurente, dependente de un nivel potrivit de noradrenalină și dopamină. Sub stres acut, catecolaminele urcă, canalele se deschid, reprezentarea cade. Câștigă amigdala și striatul, care în stres funcționează bine.",
+      "Partea din față a creierului, care ține minte ce ai de făcut acum, are nevoie de o cantitate potrivită de noradrenalină și dopamină. Sub stres puternic cantitatea sare, firul se pierde și preiau comanda părțile care reacționează din reflex. Acelea merg bine sub stres.",
     mechanism:
       "Nu e un întrerupător pus de amigdală. Este o chimie: prea multă noradrenalină pe receptori alfa-1 și prea multă dopamină pe D1 deschid canale HCN, prin cAMP, și neuronii prefrontali nu mai își țin semnalul. Reflexul și obiceiul rămân. De aceea sub frică alegi rapid și greșit, deși „știi” regula când ești liniștit.",
     substrate:
@@ -821,9 +821,9 @@ export const part7: Entry[] = [
       "Review-ul din 2009 este sinteza de citat. Datele sunt din fiziologie pe animal și din sarcini pe om sub stres. Nu dintr-un tweet.",
     signature: "Știi regula și, cu pulsul sus, faci opusul. Apoi îți construiești motivul.",
     recognize:
-      "Dacă performanța cade doar când ești activat, nu când recitești regula pe hârtie, modul s-a schimbat.",
+      "Dacă greșești doar când ești agitat, nu și când recitești regula pe hârtie, stresul ți-a schimbat felul de a lucra.",
     design:
-      "Mută decizia în afara vârfurilor de catecolamine. Scrie regula acolo unde mâna ajunge înaintea pulsului.",
+      "Mută decizia în afara momentelor de agitație. Scrie regula acolo unde mâna ajunge înaintea pulsului.",
     refuse:
       "Nu lua decizii de la oameni pe care îi ții în alarmă și nu numi rezultatul caracterul lor.",
     limits:

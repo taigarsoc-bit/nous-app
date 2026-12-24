@@ -43,7 +43,7 @@ export const part1: Entry[] = [
     title: "Controlul executiv",
     kicker: "Prefrontal · o regulă ținută activă",
     summary:
-      "Prefrontalul nu e sediul personalității. Ține un scop activ în timp ce lumea împinge un răspuns mai ușor, mai vechi sau mai social.",
+      "Partea din față a creierului nu e sediul personalității. Ține un scop activ în timp ce lumea împinge un răspuns mai ușor, mai vechi sau mai pe placul celorlalți.",
     mechanism:
       "Trei operații: ții minte și împrospătezi ce ai de făcut, treci de la o sarcină la alta, oprești răspunsul care vine primul. Un scop limpede înclină balanța. Fără el câștigă legătura cea mai puternică. Miller și Cohen l-au descris ca o împingere de sus în jos.",
     substrate:
@@ -54,7 +54,7 @@ export const part1: Entry[] = [
     recognize:
       "Dacă regula dispare sub oboseală, foame sau viteză, controlul a fost doar declarat, nu pus în mediu.",
     design:
-      "Scrie regula acolo unde se ia acțiunea. Scoate din câmp răspunsul dominant. Somnul e bandă pentru prefrontal, nu un premiu moral.",
+      "Scrie regula acolo unde se face fapta. Scoate din vedere răspunsul care vine primul. De somn are nevoie partea asta a creierului; nu e un premiu moral.",
     refuse: "Nu cere unui om epuizat să se abțină prin caracter.",
     limits:
       "Teza tare a epuizării eului nu s-a replicat. Oboseala contează. Rezervorul unic e prea simplu.",
@@ -68,7 +68,7 @@ export const part1: Entry[] = [
     title: "Monitorul de conflict",
     kicker: "Cingulat anterior",
     summary:
-      "Cingulatul nu decide ce e bine. Semnalează că două răspunsuri se bat sau că rezultatul a fost mai rău decât predicția. E alarma, nu judecătorul.",
+      "O zonă din mijlocul creierului, cingulatul, nu decide ce e bine. Semnalează că două răspunsuri se bat sau că a ieșit mai rău decât te așteptai. E alarma, nu judecătorul.",
     mechanism:
       "În modelul lui Botvinick, conflictul cere mai mult control prefrontal. În variantele mai noi, regiunea codifică surpriza neplăcută. Conflictul e un semnal de învățare, nu o emoție de rușine.",
     substrate:
@@ -263,10 +263,10 @@ export const part1: Entry[] = [
     id: "interoceptie",
     domain: "creier",
     node: "ins",
-    title: "Interocepția",
+    title: "Interocepția: corpul luat drept părere",
     kicker: "Insulă · corpul ca dovadă",
     summary:
-      "Insula transformă pulsul, respirația, greața și căldura într-un sentiment despre lume. Adesea crezi că judeci o idee. Judeci un corp.",
+      "O zonă din creier, insula, transformă pulsul, respirația, greața și căldura într-un sentiment despre lume. Adesea crezi că judeci o idee. Judeci un corp.",
     mechanism:
       "Semnalele viscerale devin un sentiment care înclină riscul, dezgustul și empatia. Nepotrivirea dintre ce te așteptai să simți și ce simți e anxietate sau impuls.",
     substrate:
@@ -348,7 +348,7 @@ export const part1: Entry[] = [
     title: "Axa de stres",
     kicker: "HPA · cortizolul nu e dușmanul",
     summary:
-      "Stresul acut mobilizează. Stresul fără recuperare lasă amigdala tare, hipocampul fără context și prefrontalul fără scop lung.",
+      "Stresul scurt te pune în mișcare. Stresul fără odihnă lasă alarma din creier pornită, memoria fără context și gândul fără un scop lung.",
     mechanism:
       "Simpaticul răspunde în secunde. Axa hipotalamus-hipofiză-corticosuprarenală, în minute. Cortizolul ar trebui să și stingă răspunsul. Dacă semnalul nu se stinge, vigilența rămâne sus și controlul scade.",
     substrate:

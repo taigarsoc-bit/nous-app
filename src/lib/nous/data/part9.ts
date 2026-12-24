@@ -286,7 +286,7 @@ export const part9: Entry[] = [
     title: "O noapte albă urcă amigdala cu 60%",
     kicker: "Yoo, Gujar, Hu, Jolesz & Walker, 2007",
     summary:
-      "26 de oameni. 14 au stat treji cam 35 de ore. 12 au dormit. La imagini negative, grupul nedormit a avut o activare a amigdalei cu 60% mai mare și un volum activat de circa trei ori. Legătura cu prefrontalul medial a căzut. Asta nu stinge gândirea. Îi schimbă câștigul.",
+      "14 oameni au stat treji cam 35 de ore, alți 12 au dormit. La imagini neplăcute, amigdala celor nedormiți, zona din creier care dă alarma, a reacționat cu 60% mai tare și pe o suprafață de circa trei ori mai mare. Legătura ei cu partea din față a creierului, care o ține în frâu, a slăbit. Nesomnul nu stinge gândirea, dă alarma mai tare.",
     mechanism:
       "Somnul nu e odihna unui rezervor de dopamină. Este, aici, cuplajul dintre evaluarea prefrontală și alarma amigdalei. Fără o noapte, aceeași poză negativă primește mai mult câștig și mai puțină frână medială. Un alt articol al aceluiași grup, în același an, arată și că o noapte albă strică encodarea hipocampică de a doua zi. Sunt două costuri, nu un comutator de frică.",
     substrate:
@@ -324,10 +324,10 @@ export const part9: Entry[] = [
   study({
     id: "protocol-fmri",
     node: "pfc",
-    title: "Până la 70% fals-pozitive nu înseamnă 70% articole moarte",
+    title: "Până la 70% alarme false nu înseamnă 70% articole moarte",
     kicker: "Eklund, Nichols & Knutsson, PNAS, 2016",
     summary:
-      "Pe date de repaus, tratate ca și cum ar fi o sarcină, metodele parametrice pe cluster au dat rate de fals-pozitive de până la 70%, la un prag nominal de 5%. Inferența voxel cu voxel a fost conservatoare. Titlul din presă a sărit de la metodă la „tot fMRI-ul e fals”.",
+      "Cercetătorii au luat scanări ale unor oameni care nu făceau nimic și le-au analizat ca și cum ar fi avut o sarcină. O metodă folosită des a „găsit” activitate în creier în până la 70% din cazuri, deși ar fi trebuit în cel mult 5%. Altă metodă, mai strictă, a greșit rar. Titlul din presă a sărit de aici la „toate scanările sunt false”.",
     mechanism:
       "Autocorelația spațială a zgomotului nu e gaussiană, cum presupune corecția clasică pe cluster. De aici inflația. Bug-ul vechi dintr-un pachet a fost o parte din poveste, nu toată. Autorii pachetelor au arătat că, la praguri obișnuite, multe teste stăteau la 20–40%, nu la 70%, și că 70% era vârful, nu media. Corecția din 2016 a scos cifra de 40.000 și a lăsat „un număr de studii”. Nichols a estimat apoi, pe blog, circa 3.500 de lucrări care foloseau pragul de cluster p = 0,01. Corecția însăși nu tipărește 3.500.",
     substrate:
@@ -337,9 +337,9 @@ export const part9: Entry[] = [
     signature:
       "O pată colorată pe un creier de sticlă, fără corecție și fără N, citită ca locul emoției.",
     recognize:
-      "Întreabă: voxel sau cluster, ce corecție, câți oameni. O pată unică pe n = 16 nu e un organ nou.",
+      "Când citești că „s-a aprins o zonă din creier”, întreabă câți oameni au fost și cum s-au ferit de alarme false. O pată unică la 16 oameni nu e un organ nou.",
     design:
-      "Pentru o pretenție despre creier, preferă praguri care țin la permutări, eșantioane mari și o ipoteză pusă înainte de pată.",
+      "Pentru o pretenție despre creier, cere mulți oameni, o metodă care ține la verificări stricte și o presupunere scrisă înainte de a vedea pata.",
     refuse:
       "Nu folosi o figură de activare ca dovadă că omul nu poate gândi. Nici nu arunca toată literatura pentru un titlu.",
     limits:
@@ -503,7 +503,7 @@ export const part9: Entry[] = [
     title: "Zece minute, nu șase ore",
     kicker: "Schiller, Monfils, Raio, LeDoux & Phelps, 2010",
     summary:
-      "În 2010, extincția începută la 10 minute după o reamintire a blocat revenirea fricii la un pătrat colorat. La 6 ore, sau fără reamintire, frica s-a întors. Reanaliza din 2020 a numit rezultatul nesigur când excluderile nu mai sunt cele originale.",
+      "În 2010, oamenilor care învățaseră să se teamă de un pătrat colorat li s-a amintit de el, iar la 10 minute după li s-a arătat de multe ori fără să pățească nimic. Frica nu s-a mai întors. La 6 ore după, sau fără reamintire, s-a întors. O reanaliză din 2020 a numit rezultatul nesigur când nu mai scoți din calcul aceiași oameni.",
     mechanism:
       "Reconsolidarea: recuperarea face urma labilă pentru o fereastră scurtă. Informația nouă, extincția, poate intra în urmă, nu doar peste ea. De aceea 10 minute și 6 ore nu sunt același tratament. Efectul a fost selectiv pentru stimulul reactivat, nu pentru un altul învățat în aceeași zi. Nu e ștergere garantată. Este o actualizare în fereastră.",
     substrate:

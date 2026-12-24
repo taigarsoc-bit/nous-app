@@ -522,9 +522,9 @@ export const part6: Entry[] = [
     domain: "individ",
     node: "ins",
     title: "Telefonul între doi oameni",
-    kicker: "Technoference · prezența tăiată",
+    kicker: "Telefonul la masă · prezența tăiată",
     summary:
-      "Când telefonul intră într-o conversație, celălalt înregistrează o micro-excludere. Nu e sensibilitate. Este un semnal vechi: nu ești prioritar.",
+      "Când telefonul intră într-o conversație, celălalt simte o mică excludere. Nu e sensibilitate. Este un semnal vechi: nu ești prioritar.",
     mechanism:
       "McDaniel a numit technoference întreruperea relației de către tehnologie. Phubbing, phone plus snubbing, este cazul în care privirea pleacă la ecran. Partenerul îl citește ca pe o scădere a apartenenței, exact pe sociometru. În 2013, un telefon pe masă a coborât calitatea conversației. Replicarea din 2021, pe 356 de oameni, nu a găsit efectul simplei prezențe. Conflictul nu vine din gelozie pe aparat. Vine din semnalul de rang: ce e pe ecran a câștigat în fața omului din cameră.",
     substrate:

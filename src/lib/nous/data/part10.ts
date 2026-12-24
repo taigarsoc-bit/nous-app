@@ -8,7 +8,7 @@ export const part10: Entry[] = [
     title: "Semnalul din corp care ar înclina alegerea",
     kicker: "Damasio · markerul somatic",
     summary:
-      "Oamenii cu o zonă din fața creierului lovită, prefrontalul ventromedial, au inteligența neatinsă, dar într-un joc cu cărți aleg mai des pachetele care pierd pe termen lung. Hotărăsc, doar că prost. Damasio crede că le lipsește un semnal din corp care marchează o variantă ca bună sau rea. Explicația asta e contestată.",
+      "Oamenii cu o anumită zonă din fața creierului lovită au inteligența neatinsă, dar într-un joc cu cărți aleg mai des pachetele care pierd pe termen lung. Hotărăsc, doar că prost. Damasio crede că le lipsește un semnal din corp care marchează o variantă ca bună sau rea. Explicația asta e contestată.",
     mechanism:
       "În ipoteza lui Damasio, un marker somatic e o senzație învățată, legată de un rezultat viitor: corpul înclină balanța înainte să calculezi. Poate fi și invers: întâi afli ce e bun, apoi reacționează corpul. Altă explicație e că pacienților le e greu să-și schimbe alegerea când jocul se întoarce.",
     substrate:
