@@ -71,6 +71,7 @@ const H_SHAPE = {
       put: [{ k: "t", v: "t", rand: "t", dupa: "t" }],
       skip: ["t"],
       poza: "t",
+      cutie: ["n"],
       shots: [{ what: "t", how: "t" }],
       strong: "t",
       main: { ...H_PIECE, set: { t: [{ t: "t" }], d: [{ t: "t" }] } },
@@ -351,7 +352,7 @@ function fNew(doc) {
         stau: hObjs(R.shots)
           .filter((x) => x.what)
           .slice(0, 2),
-        cutie: R.cutie || null,
+        cutie: R.cutie?.length === 4 ? R.cutie : null,
       },
       copie: [R.poza, ...(R.image?.change || [])].filter(Boolean).join("\n"),
     };
@@ -410,6 +411,8 @@ const F_NEGOT =
 const fTrade = (doc) =>
   !isAny(doc.kind) ||
   (!isSale(doc) && (F_NEGOT.test(foldKeep(doc.what)) || A_SALE.test(foldKeep(adText(doc)))));
+/* fără ghilimele și fără punct la capăt: le pune fraza în care intră */
+const fBare = (t) => String(t || "").replace(/^[„"«\s]+|[.”"»\s]+$/g, "");
 const F_LEGAL = { r20: 1, r21: 1, r22: 1, r23: 1, r27: 1, r29: 1 };
 function fKnow(doc) {
   const A = hA(doc);
@@ -432,6 +435,13 @@ function fKnow(doc) {
         .map(
           (x) =>
             `„${x.t.replace(/[.\s]+$/, "")}”: asta n-ai spus-o tu. ${film ? "Dacă nu e așa, scoate-o." : "Fă să fie așa la filmare sau scoate vorba."}`,
+        ),
+      /* un film rămâne ani de zile; aici intră doar ce contrazice o sursă cu link, iar linkul e la „Vezi tot” */
+      ...(film ? factBad(A) : [])
+        .slice(0, 2)
+        .map(
+          (x) =>
+            `„${fBare(x.ce)}”: ${fBare(x.src) || "o sursă de pe internet"} spune altfel${x.ss ? `: ${fBare(x.ss)}` : ""}. Uită-te înainte să filmezi; linkul e la „Vezi tot”.`,
         ),
       ...(like && clipMeta(doc)
         ? [
@@ -474,7 +484,7 @@ function fKnow(doc) {
     );
   if (said.length)
     out.push(
-      `${q(said.slice(0, 4))}: pentru ${said.length === 1 ? "asta" : "fiecare"} ți se poate cere dovada și poți lua amendă. ${doc.kind === "altceva" || R_PAGES.includes(doc.kind) ? `În varianta nouă nu ${said.length === 1 ? "mai e" : "mai sunt"}.` : "Dacă e deja pusă, schimb-o și acolo."}`,
+      `${q(said.slice(0, 4))}: pentru ${said.length === 1 ? "asta" : "fiecare"} ți se poate cere dovada și poți lua amendă. ${now && (doc.kind === "altceva" || R_PAGES.includes(doc.kind)) ? `În varianta nouă nu ${said.length === 1 ? "mai e" : "mai sunt"}.` : "Dacă e deja pusă, schimb-o și acolo."}`,
     );
   const owes = (w) =>
     R_PAGES.includes(doc.kind) &&
@@ -484,6 +494,20 @@ function fKnow(doc) {
       `Lângă preț, legea cere și cât costă livrarea, și că omul are 14 zile să se răzgândească. ${owes("retur") ? "Zilele le-am pus eu; livrarea o știi doar tu." : "Livrarea o știi doar tu."}`,
     );
   return out;
+}
+
+/* Cât nu e nicio variantă nouă (fără Claude, sau analiza s-a oprit înainte de ea), omul primește ce se poate număra: ce schimbă
+   și de ce. Ce ține de lege și de sănătate stă deja la „De știut”. */
+function fCount(doc) {
+  const A = hA(doc),
+    bad = isAd(doc)
+      ? adFailed(A).filter((r) => !F_LEGAL[r.id] && r.id !== "r28" && adHere(doc, r.id))
+      : hObjs(A.rules).filter((r) => !r.ok && !r.na);
+  return bad
+    .map((r) => (isAd(doc) ? rMeta(r.id, doc.kind) : (isFilm(doc) ? Y_META : G_META)[r.id]))
+    .filter((m) => m?.fix && m.why)
+    .slice(0, 4)
+    .map((m) => `${m.fix} ${m.why}`);
 }
 
 /* ---------- o singură întrebare odată ---------- */
@@ -539,7 +563,7 @@ function fAnswer(doc, k, said) {
     P = isObj(doc.price) ? doc.price : {},
     bani = lei;
   if (!v) return { no: "Scrie răspunsul sau apasă „Nu știu”." };
-  if (["now", "old", "ship", "stoc"].includes(k) && !(n >= 0))
+  if (["now", "old", "ship", "stoc"].includes(k) && !(n != null && n >= 0))
     return { no: "Aici merge doar un număr." };
   if (k === "now")
     return n > 0
@@ -646,7 +670,7 @@ function fApply(doc, k, said) {
     was = structuredClone({ price: doc.price, confirm: doc.confirm, put: R.put, skip: R.skip });
   if (x.price) doc.price = { ...doc.price, ...x.price };
   if (x.confirm) doc.confirm = { ...doc.confirm, ...x.confirm };
-  const rows = fNew(doc).rows || [];
+  const rows = fNew(doc)?.rows || [];
   if (x.rand && !(k === "now" && moneyIn(fText(rows)).length))
     R.put = [
       ...hObjs(R.put).filter((p) => p.k !== k && !(k === "old" && p.k === "now")),
@@ -661,7 +685,7 @@ function fApply(doc, k, said) {
   const now = fNew(doc),
     stop = adScore(doc, {
       head: "",
-      body: now.rows ? fText(now.rows) : x.rand || "",
+      body: now?.rows ? fText(now.rows) : x.rand || "",
       act: "",
     }).left.find((r) => r.stop && !["r19", "r36", "r43"].includes(r.id));
   if (stop) {
@@ -841,7 +865,11 @@ const H_WORD = {
 function fState(doc, half) {
   const R = isFilm(doc) ? fNew(doc) : hA(doc).rewrite,
     has = isFilm(doc) ? !!R : R?.photo || R?.set || R?.items?.length || fPieces(doc).length;
-  if (!has) return half ? "jumatate" : "bine";
+  /* fără variantă, ce are o problemă nu trece drept „bună de pus” */
+  if (!has)
+    return half || (isAd(doc) && fKnow(doc).length) || adFailed(hA(doc)).length
+      ? "jumatate"
+      : "bine";
   if (isAd(doc) && fKnow(doc).length) return "stop";
   /* o întrebare despre bani, termen sau stoc; faptul care ar face-o și mai tare nu ține nimic pe loc */
   if (!["fapt", undefined].includes(fAsk(doc)?.k)) return "confirma";
@@ -884,6 +912,7 @@ function hCard(raw) {
     noua,
     prinde: F.prinde ? { t: F.prinde, lege: law } : null,
     stiut,
+    numar: noua ? [] : fCount(doc),
     intreb: ask,
     creier: fBrain(doc),
     mana: fHand(doc, ask),
@@ -892,7 +921,8 @@ function hCard(raw) {
       : strong && flatR(now).includes(flatR(strong).trim())
         ? [`„${strong.replace(/[.\s]+$/, "")}” a rămas: e rândul tău cel mai tare.`]
         : [],
-    scos: noua?.own ? [] : fGone(doc, now, stiut),
+    /* fără variantă nouă n-a ieșit nimic din textul lui */
+    scos: !noua || noua.own ? [] : fGone(doc, now, stiut),
     taie: isFilm(doc) ? F.taie || null : null,
     intrebari: fChips(doc),
     half,
@@ -928,21 +958,26 @@ function hPass(d) {
       ...hObjs(d.merge).map((x) => ({ ...x, bine: true })),
     ]
       .slice(0, 5)
-      .map((x, i) => ({
-        nr: i + 1,
-        unde: bare(x.la, 90) || bare(x.clipa, 60),
-        ce: bare(x.ce, 220),
-        fiindca: bare(x.fiindca, 200),
-        lege: law(x.lege),
-        ok: x.bine === true,
-        ...(bare(x.nou ?? x.cum, 220)
-          ? {
-              nou: bare(x.nou ?? x.cum, 220),
-              mana: x.mana === true,
-              ...(x.bine === true ? { tine: "Merge deja. Păstrează" } : {}),
-            }
-          : {}),
-      }))
+      .map((x, i) => {
+        /* „Merge deja. Păstrează:” o spune pagina, deci nu mai stă și în rând */
+        const todo = bare(x.nou ?? x.cum, 220),
+          nou = x.bine === true ? todo.replace(/^păstrează\s+/i, "") : todo;
+        return {
+          nr: i + 1,
+          unde: bare(x.la, 90) || bare(x.clipa, 60),
+          ce: bare(x.ce, 220),
+          fiindca: bare(x.fiindca, 200),
+          lege: law(x.lege),
+          ok: x.bine === true,
+          ...(nou
+            ? {
+                nou,
+                mana: x.mana === true,
+                ...(x.bine === true ? { tine: "Merge deja. Păstrează" } : {}),
+              }
+            : {}),
+        };
+      })
       .filter((x) => x.ce),
     prinde = isObj(d.prinde) ? d.prinde : { t: d.prinde },
     left = isObj(d.ramane) ? d.ramane : {},
@@ -1065,7 +1100,7 @@ function fNewHtml(c, poze) {
     const p = v.poza,
       src = poze?.[0],
       b = p.cutie;
-    body = `${src && b ? `<figure class="decupat"><img src="${esc(src)}" alt="Poza ta, mai de aproape" data-f-cutie="${b.join(",")}"><figcaption class="small">Poza ta, adusă mai aproape, până o faci pe cea nouă.</figcaption></figure>` : ""}<div class="newtext"><p class="big">${esc(p.cum)}</p></div><ol>${p.schimba.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>${p.stau.length ? `<h4>Lângă ea mai stau</h4><ul>${p.stau.map((x) => `<li><b>${esc(hDot(x.what))}</b> ${esc(x.how)}</li>`).join("")}</ul>` : ""}`;
+    body = `${src && b ? `<figure class="decupat"><img src="${esc(src)}" alt="Poza ta, mai de aproape" data-f-cutie="${b.join(",")}"><figcaption class="small">Poza ta, adusă mai aproape, până o faci pe cea nouă.</figcaption></figure>` : ""}${p.cum ? `<div class="newtext"><p class="big">${esc(p.cum)}</p></div>` : ""}<ol>${p.schimba.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>${p.stau.length ? `<h4>Lângă ea mai stau</h4><ul>${p.stau.map((x) => `<li><b>${esc(hDot(x.what))}</b> ${esc(x.how)}</li>`).join("")}</ul>` : ""}`;
     acts = `${src && b ? `<button type="button" class="acc" data-f-poza="${ref}">Salvează poza</button>` : ""}${copy("", "Copiază lista", !!(src && b))}`;
   } else {
     const n = (v.alte?.length || 0) + 1,
@@ -1089,7 +1124,7 @@ const fStep = (x) =>
 /* cifrele de pe poză: niciuna peste marginea ei și niciuna peste alta */
 function fSpots(L) {
   const out = [];
-  for (const x of L.filter((x) => x.x != null && (x.i || 1) === 1)) {
+  for (const x of L.filter((x) => x.x != null && x.y != null && (x.i || 1) === 1)) {
     const at = { ...x, x: Math.min(94, Math.max(6, x.x)), y: Math.min(94, Math.max(6, x.y)) };
     while (out.some((o) => Math.hypot(o.x - at.x, o.y - at.y) < 9))
       at.x = at.x < 85 ? at.x + 9 : 12;
@@ -1149,6 +1184,7 @@ function hCardHtml(card, { chips = true, poze = null } = {}) {
 ${fNewHtml(c, poze)}
 ${c.prinde ? `<section class="prinde"><h3 class="k">De ce prinde</h3><p>${esc(fEnd(c.prinde.t))}</p>${fLege(c.prinde.lege)}</section>` : ""}
 ${c.stiut.length ? `<section class="stiut"><h3 class="k">De știut</h3>${c.stiut.map((t) => `<p>${esc(t)}</p>`).join("")}</section>` : ""}
+${fList("Ce schimbi acum", "mana", c.numar || [])}
 ${fAskHtml(c)}
 ${fBrainHtml(c, poze)}
 ${fList("Și mai tare, cu mâna ta", "mana", c.mana)}
@@ -1165,7 +1201,8 @@ async function fSend(ref, k, said, skip = false) {
   const doc = hDocOf(ref);
   if (!doc) return;
   let x = { spune: "" };
-  const next = adClone(doc);
+  /* ca fișa: din ce e stricat în document nu se socotește nimic */
+  const next = hTidy(adClone(doc));
   if (S.running) x = { no: "După ce termin ce e în lucru." };
   else if (skip) next.analysis.rewrite.skip = [...(next.analysis.rewrite.skip || []), k];
   else x = fApply(next, k, said);

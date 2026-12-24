@@ -321,3 +321,259 @@ export const passDoc = () => ({
   varianta: "119 lei, livrarea 19 lei.\nAjunge în două zile.",
   sigur: "Vine dintr-un studiu mare; la tine nu s-a măsurat.",
 });
+
+/* ---------- forma de acum: privirea clipă cu clipă și fișa scrisă lângă variantă ---------- */
+const seen = (at, see, what, why, law, todo, more = {}) => ({
+  at,
+  m: "opreste",
+  see,
+  what,
+  why,
+  law,
+  do: todo,
+  ...more,
+});
+
+export const adNew = () => {
+  const doc = adDoc();
+  doc.analysis.look = {
+    pics: 0,
+    left1: "un rucsac redus cu 40%",
+    cap: [
+      seen(
+        "primul rând",
+        "Rucsac premium de oraș",
+        "încearcă să-l vadă și nu vede nimic anume",
+        "„premium” nu spune din ce e",
+        "concret",
+        "spune ce încape în el",
+      ),
+      seen(
+        "la mijloc",
+        "Ține laptopul separat",
+        "înțelege la ce îi folosește",
+        "e un lucru pe care îl poate vedea",
+        "concret",
+        "păstrează rândul",
+        { ok: true },
+      ),
+      seen(
+        "la sfârșit",
+        "Comandă de pe site",
+        "știe ce are de făcut",
+        "e un singur pas",
+        "cere-pasul",
+        "păstrează îndemnul",
+        { ok: true },
+      ),
+    ],
+  };
+  doc.analysis.rewrite.fisa = {
+    prinde: "La „Laptopul are locul lui” îl vede stând separat, în rucsacul de pe spate.",
+    lege: "concret",
+    pasi: [{ nou: "vede laptopul în locul lui" }, null, null],
+    ramane: "laptopul stă separat",
+    bun: ["„Comandă de pe site” îi arată unde să meargă"],
+    intreb: {
+      q: "Câți litri are?",
+      rand: "Încap ___ litri.",
+      dupa: "Laptopul are locul lui",
+    },
+    proba: "Umple-l cu sticle de un litru și numără-le.",
+  };
+  return doc;
+};
+
+export const photoNew = () => {
+  const doc = photoDoc();
+  doc.analysis.look.left1 = "un birou cu lucruri";
+  doc.analysis.look.cap = [
+    seen(
+      "prima clipă",
+      "În imagine: biroul",
+      "ochiul cade pe birou",
+      "rucsacul e mic",
+      "marime-si-centru",
+      "apropie-te",
+      { x: 40, y: 60, i: 1 },
+    ),
+    seen(
+      "apoi",
+      "În imagine: rucsacul",
+      "îl recunoaște târziu",
+      "stă în colț",
+      "o-privire",
+      "pune-l în mijloc",
+      { x: 80, y: 30, i: 1 },
+    ),
+  ];
+  Object.assign(doc.analysis.rewrite, {
+    poza: "Cineva iese pe ușă cu rucsacul pe umăr.",
+    cutie: [20, 25, 80, 90],
+    shots: [{ what: "Rucsacul deschis", how: "Pune lângă el laptopul." }],
+    fisa: {
+      prinde: "Ochiul cade direct pe rucsac.",
+      lege: "marime-si-centru",
+      pasi: [{ nou: "Apropie telefonul până umple jumătate de poză", mana: true }, null],
+      ramane: "rucsacul gata de plecare",
+      bun: [],
+    },
+  });
+  return doc;
+};
+
+export const googleDoc = () => {
+  const doc = adDoc(),
+    A = doc.analysis;
+  Object.assign(doc, {
+    slug: "ad-rucsac-google-20261222",
+    name: "Rucsac, Google",
+    kind: "reclama-google",
+    search: "rucsac laptop",
+    price: { now: "119", ship: "19" },
+  });
+  A.look = { pics: 0, left1: "", cap: [] };
+  delete A.claims;
+  A.rules = [];
+  const row = (t) => ({ t });
+  A.rewrite = {
+    set: true,
+    main: {
+      head: "",
+      body: "Rucsac laptop, 20 de litri",
+      act: "",
+      set: {
+        t: ["Rucsac laptop, 20 de litri", "Livrare 19 lei", "Loc separat de haine"].map(row),
+        d: ["Rucsac de oraș cu loc separat pentru laptop. 119 lei.", "Comandă de pe site."].map(
+          row,
+        ),
+      },
+    },
+    alts: [],
+    at: A.atISO,
+  };
+  return doc;
+};
+
+export const clipNew = () => {
+  const doc = clipDoc();
+  doc.sheet.left1 = "cineva vorbește despre toamnă";
+  doc.sheet.cap = [
+    seen(
+      "prima secundă",
+      "Salut, azi vă arăt",
+      "aude un salut și degetul vrea mai departe",
+      "nu află nimic",
+      "viteza-bucuriei",
+      "începe cu frunza",
+    ),
+    seen(
+      "apoi",
+      "Pomul se pregătește",
+      "își închipuie pomul",
+      "e un lucru care se vede",
+      "concret",
+      "păstrează pomul",
+      { ok: true },
+    ),
+  ];
+  Object.assign(doc.analysis.rewrite, {
+    vazut: [
+      { la: "început", ce: "O frunză cade în palmă. Pe ecran: De ce cade?" },
+      { la: "mijloc", ce: "Pomul întreg" },
+    ],
+    fisa: {
+      prinde: "La „Știi de ce cade frunza?” vrea să afle.",
+      lege: "gol-curiozitate",
+      pasi: [{ nou: "rămâne să afle de ce" }, null],
+      ramane: "pomul își taie frunza",
+      bun: [],
+      intreb: { q: "De câți ani urmărești pomul?", rand: "Îl văd de ___ ani.", dupa: "" },
+    },
+  });
+  return doc;
+};
+
+export const filmNew = () => {
+  const doc = filmDoc(),
+    A = doc.analysis;
+  A.map = {
+    left1: "un lac care a dispărut",
+    cap: [
+      seen(
+        "primele secunde",
+        "Un sat întreg",
+        "vede satul și se întreabă ce s-a întâmplat",
+        "lacul lipsește",
+        "gol-curiozitate",
+        "păstrează începutul",
+        { ok: true, p: 1 },
+      ),
+      seen(
+        "mai târziu",
+        "Oamenii au căutat",
+        "aude o cifră și nu o simte",
+        "anii nu se văd",
+        "concret",
+        "spune ce au găsit",
+        { p: 3 },
+      ),
+    ],
+  };
+  A.open = {
+    a: 1,
+    b: 1,
+    main: { t: "Într-o dimineață, lacul nu mai era. Bărcile stăteau pe nămol.", plus: [] },
+    end: { a: 3, b: 3, main: { t: "De atunci, satul se uită în fiecare zi la fundul lacului." } },
+    alts: [],
+    fisa: {
+      prinde: "La „lacul nu mai era” vrea să știe unde a plecat.",
+      lege: "gol-curiozitate",
+      pasi: [{ nou: "vede locul gol" }, null],
+      ramane: "un lac care a plecat",
+      bun: [],
+    },
+  };
+  return doc;
+};
+
+// aceeași trecere, în forma pe care o scrie acum skill-ul
+export const passNew = () => ({
+  id: "t2",
+  data: "2026-12-22T14:30:00Z",
+  fel: "postare",
+  nume: "Postarea cu rucsacul",
+  de_unde: "sesiunea de reclame",
+  inainte: "Rucsac premium de oraș",
+  varianta: "Urci scările cu brațele libere.\nRucsac de oraș, 119 lei.",
+  prinde: { t: "La „brațele libere” se vede pe el", lege: "concret" },
+  stiut: ["„Cel mai bun de pe piață”: ți se poate cere dovada și poți lua amendă."],
+  ramane: { acum: "un rucsac redus", nou: "brațele libere" },
+  cap: [
+    {
+      la: "„Rucsac premium de oraș”",
+      ce: "încearcă să și-l închipuie și nu vede nimic",
+      fiindca: "„premium” nu spune din ce e",
+      lege: "concret",
+      nou: "vede pâinea și laptele venind în spate",
+    },
+    {
+      la: "poza",
+      ce: "vede rucsacul singur",
+      fiindca: "nu e nimeni lângă el",
+      lege: "produs-in-mana",
+      nou: "fotografiază-l pe umărul tău",
+      mana: true,
+    },
+    {
+      la: "„de pe site”",
+      ce: "știe unde să meargă",
+      fiindca: "e un singur loc",
+      lege: "cere-pasul",
+      nou: "Păstrează îndemnul",
+      bine: true,
+    },
+  ],
+  bun: ["„de pe site” îi arată unde să meargă"],
+  mai_tare: ["Câți litri are?"],
+});

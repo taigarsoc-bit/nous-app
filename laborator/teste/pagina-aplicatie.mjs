@@ -204,11 +204,11 @@ export function appCases({ check, open, browser, page, atlas, laws }) {
     assert.ok(tab.asked >= 2);
     await tab.setInputFiles("#hFile", await picture(tab));
     await say(tab, AD);
-    assert.match(await last(tab), /Nu o publica așa/);
+    assert.match(await last(tab), /Reclama ta, mai puternică/);
     assert.doesNotMatch(await last(tab), /nu e întreagă|Continuă/);
     // După reîncărcare, discuția, fișa și poza sunt tot acolo.
     await reload(tab);
-    assert.match(await last(tab), /Nu o publica așa/);
+    assert.match(await last(tab), /Reclama ta, mai puternică/);
     assert.equal(await tab.locator("#hTalk > *").count(), 2);
     assert.ok(
       await tab
@@ -436,7 +436,12 @@ export function appCases({ check, open, browser, page, atlas, laws }) {
     // Discuția nu se mai poate salva: pagina o spune, iar răspunsul rămâne pe ecran.
     await say(tab, ASK);
     assert.match(await last(tab), /Pleacă mai ales/);
-    assert.match(await tab.innerText("#hBar"), /nu se salvează acum: browserul nu mai are loc/);
+    // Salvarea vine după răspuns, deci pe o mașină încărcată mesajul se așteaptă, nu se citește pe loc.
+    await tab.waitForFunction(() =>
+      /nu se salvează acum: browserul nu mai are loc/.test(
+        document.querySelector("#hBar").innerText,
+      ),
+    );
     await done(tab);
   });
   check("aplicația: două file ale aceluiași om nu-și pierd una alteia nimic", async () => {

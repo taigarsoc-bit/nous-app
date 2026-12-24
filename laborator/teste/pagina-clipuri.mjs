@@ -92,7 +92,8 @@ export function clipCases({ check, open, done, again, failed, analyse, clip }) {
     await asked(tab);
     await answer(tab, "Faci varianta de filmat", down);
     await again(tab, "failed");
-    assert.deepEqual(await asked(tab), ["Ești omul", "Faci varianta", "Ești un", "Stai lângă"]);
+    // Fișa explică varianta de filmat, deci nu se cere cât ea lipsește.
+    assert.deepEqual(await asked(tab), ["Ești omul", "Faci varianta", "Ești un"]);
     assert.match(await tab.innerText("#sec-rewrite"), /E varianta aleasă; ultima mână/);
     assert.match(await tab.innerText("[data-rerun=failed]"), /: varianta de filmat$/);
     await tab.evaluate(() => (window.__ANSWER = null));

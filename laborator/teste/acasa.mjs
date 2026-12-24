@@ -8,6 +8,7 @@ const screen =
 const quiet = pieces().filter((name) => !screen.test(name));
 const names = [
   "S",
+  "H_WORD",
   "ARSENAL",
   "R_KINDS",
   "R_META",
@@ -71,7 +72,15 @@ const names = [
   "hWroteStart",
   "hWroteText",
   "hWroteTexts",
+  "hTidy",
   "hitLaw",
+  "fAnswer",
+  "fApply",
+  "fAsk",
+  "fBrainIn",
+  "mkCtxR",
+  "readPiece",
+  "readFisa",
   "sellersOnly",
 ];
 export const atlas = await atlasFromApp();

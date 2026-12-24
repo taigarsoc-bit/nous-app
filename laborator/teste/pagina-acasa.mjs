@@ -1,7 +1,7 @@
 // Cazurile din browser pentru pagina de acasă: căsuța, discuția, fișa, ce a trecut și ce s-a ținut minte. Le rulează
 // pagina.mjs. „#” singur la adresă înseamnă pagina deschisă fără nicio ancoră, cum o deschide omul.
 import assert from "node:assert/strict";
-import { clipDoc, passDoc } from "./documente.mjs";
+import { adNew, clipDoc, passDoc } from "./documente.mjs";
 import { contrast, picture } from "./pagina-reclame.mjs";
 
 const ASK = "De ce lasă oamenii coșul plin și pleacă?";
@@ -99,14 +99,17 @@ export function homeCases({ check, open, done, film, laws }) {
         /^Pune aici orice: un text, o poză/,
       );
       assert.equal(await tab.locator("#hWave rect").count(), laws);
-      assert.match(await tab.innerText("#hPassed"), /bine\s+de reparat\s+nu o publica așa/);
+      assert.match(
+        await tab.innerText("#hPassed"),
+        /bună de pus\s+ai una mai tare\s+o întrebare\s+pune varianta nouă/,
+      );
       // Pe un telefon, căsuța și primul exemplu se văd fără să derulezi.
       const box = await tab.locator("[data-h-try]").first().boundingBox();
       assert.ok(box.y + box.height < 800, `primul exemplu se termină la ${box.y + box.height}`);
       for (const [i, text] of [
-        [0, /coșul plin/],
-        [1, /−40%/],
-        [2, /cade frunza/],
+        [0, /−40%/],
+        [1, /cade frunza/],
+        [2, /coșul plin/],
       ]) {
         await tab.locator("[data-h-try]").nth(i).click();
         assert.match(await tab.inputValue("#hText"), text);
@@ -290,11 +293,11 @@ export function homeCases({ check, open, done, film, laws }) {
       text = await card.innerText(),
       at = [
         "Am înțeles: reclamă doar cu text",
-        "Nu o publica așa",
-        "Aici nu e bine",
-        "Asta merge",
-        "Varianta îmbunătățită",
-        "Cât de sigur e:",
+        "Reclama ta, mai puternică",
+        "De ce prinde",
+        "De știut",
+        "Îmi mai spui un lucru?",
+        "Ce face creierul când citește asta",
         "Întreabă-mă:",
         "\nVezi tot",
       ].map((part) => text.indexOf(part));
@@ -307,8 +310,14 @@ export function homeCases({ check, open, done, film, laws }) {
     assert.match(await mine.innerText(), /^Rucsac de oraș[^\n]+ Laptopul…$/);
     await mine.locator("summary").click();
     assert.match(await mine.innerText(), /Doar azi\. Comandă de pe site\.$/);
-    assert.ok((await card.locator("section:has(.k.bad) li").count()) <= 3);
-    assert.ok((await card.locator("section:has(.k.good) li").count()) <= 2);
+    // O singură întrebare odată, cel mult trei pași la un text, iar butonul de copiat spune ce a făcut.
+    assert.equal(await card.locator("form[data-f-pune]").count(), 1);
+    assert.equal(await card.locator(".creier > ol > li").count(), 3);
+    await card.locator("[data-h-copy]").click();
+    await tab.waitForFunction(() => document.querySelector("#hTalk [data-copy-msg]").textContent);
+    await card.locator("[data-f-alta]").click();
+    assert.match(await card.innerText(), /Altă idee \(2 din \d\)/);
+    assert.doesNotMatch(await card.innerText(), /De ce prinde/);
     const db = await base(tab);
     assert.equal(Object.keys(db.ads).length, 1);
     assert.equal((await talk(tab))[0].doc, `ads/${Object.keys(db.ads)[0]}`);
@@ -316,17 +325,18 @@ export function homeCases({ check, open, done, film, laws }) {
     assert.equal(await tab.inputValue("#nScript"), "Prima propoziție.");
     assert.ok(await tab.isChecked("#fmtClip"));
     // Un cip întreabă despre materialul ăsta: Claude primește și textul, și ce s-a spus despre el.
-    await tab.locator("#hTalk [data-h-ask]").nth(1).click();
+    await tab.locator("#hTalk [data-h-ask]").nth(2).click();
     await quiet(tab);
     // Fișa de dinainte se strânge pe un rând, cu cuvântul ei.
-    assert.match(await tab.innerText("#hTalk details.old"), /^nu o publica așa\s+Rucsac de oraș/);
+    assert.match(await tab.innerText("#hTalk details.old"), /^pune varianta nouă\s+Rucsac de oraș/);
     assert.equal(await tab.locator("#hTalk details.old[open]").count(), 0);
     const prompt = await tab.evaluate(() => window.__TURNS.at(-1)[0].content);
     assert.match(
       prompt,
-      /<material>[^]*TEXTUL OMULUI:[^]*−40%[^]*NU O PUBLICA AȘA:[^]*<\/material>/,
+      /<material>[^]*TEXTUL OMULUI:[^]*−40%[^]*DE ȘTIUT \(risc de lege\):[^]*CE FACE CREIERUL[^]*<\/material>/,
     );
-    // Varianta scrisă în chat se poate copia sau trece prin filtre, iar locurile goale se văd.
+    // Un text cerut după aceea se scrie din varianta de pe fișă; se poate copia sau trece prin filtre.
+    await say(tab, "Fă varianta mai scurtă");
     assert.match(await last(tab).innerHTML(), /<mark>\[de completat: în câte zile\]<\/mark>/);
     await tab.locator("[data-h-vrun]").first().click();
     await quiet(tab);
@@ -379,32 +389,67 @@ export function homeCases({ check, open, done, film, laws }) {
     assert.equal((await heads(tab)).length, 1);
     await done(tab);
   });
-  check("acasă: ce știe doar omul se bifează pe fișă și se poate lua înapoi", async () => {
+  check("acasă: ce știe doar omul se întreabă pe fișă, pe rând, și intră în text", async () => {
     const tab = await open("?ms=5#");
-    await say(
-      tab,
-      "Rucsac de oraș, 119 lei în loc de 199, livrarea 19 lei. Mai sunt 7 bucăți. Comandă de pe site.",
+    await say(tab, `${AD} Mai sunt 7 bucăți.`);
+    const card = last(tab),
+      form = card.locator("form[data-f-pune]"),
+      asked = (k) => card.locator(`form[data-k=${k}]`).waitFor({ timeout: 5000 }),
+      ad = async () => Object.values((await base(tab)).ads)[0];
+    await asked("old");
+    // Un răspuns care nu se poate nu intră, iar omul vede de ce.
+    await form.locator("input").fill("99");
+    await form.locator("button[type=submit]").click();
+    await tab.waitForFunction(() =>
+      /mai mare decât/.test(document.querySelector("#hTalk .intreb").textContent),
     );
-    const box = last(tab).locator(".asks");
-    assert.match(await box.innerText(), /Confirmă întâi[^]*Compari cu 199 de lei/);
-    assert.match(await box.innerText(), /Ai scris „Mai sunt 7”/);
-    // Apasă bifa, apoi așteaptă să ajungă în bază și ca fișa să spună ce trebuie.
-    const tick = async (key, value, title) => {
-      await box.locator(`[data-ad-tick=${key}]`).click();
-      await tab.waitForFunction(
-        ([k, v, t]) =>
-          Object.values(window.__DB.ads)[0].confirm?.[k] === v &&
-          document.querySelector("#hTalk .asks h3").textContent === t &&
-          document.querySelector(`#hTalk [data-ad-tick=${k}]`).checked === v,
-        [key, value, title],
-      );
-    };
-    await tick("pret", true, "Confirmă întâi");
-    await tick("stoc", true, "Ai confirmat tu");
-    // O apăsare greșită pe telefon nu rămâne pentru totdeauna.
-    await tick("pret", false, "Confirmă întâi");
+    assert.equal((await ad()).analysis.rewrite.put, undefined);
+    // Enter din câmp trimite ca butonul, iar pagina rămâne pe loc.
+    await form.locator("input").fill("199");
+    await form.locator("input").press("Enter");
+    await asked("end");
+    assert.deepEqual(await views(tab), ["v-acasa"]);
+    assert.match(await card.locator(".newtext").innerText(), /înainte 199 de lei: −40%/);
+    assert.equal((await ad()).confirm.pret, true);
+    // „Nu știu” trece la următoarea, și rămâne ținut minte.
+    await form.locator("[data-f-nustiu]").click();
+    await asked("stoc");
+    assert.deepEqual((await ad()).analysis.rewrite.skip, ["end"]);
     await done(tab);
   });
+  check("acasă: „E adevărat?” se răspunde pe fișă, și din lista „Ce a trecut”", async () => {
+    const doc = adNew();
+    doc.analysis.rewrite.skip = ["old", "end"];
+    doc.analysis.rewrite.main.plus = [
+      { t: "Garanție: [de completat: câte luni].", q: "Are garanție?" },
+    ];
+    const tab = await open("?ms=5#", true, { db: { ads: { [doc.slug]: doc } } });
+    await tab.click("#hPassed summary");
+    const card = tab.locator("#hPassed .fisa");
+    assert.match(await card.innerText(), /E adevărat\?[^]*Are garanție\?/);
+    await card.locator("[data-f-nu]").click();
+    await tab.waitForFunction(() => !document.querySelector("#hPassed [data-f-nu]"));
+    assert.doesNotMatch(await card.locator(".newtext").innerText(), /Garanție/);
+    const saved = Object.values((await base(tab)).ads)[0].analysis.rewrite.main;
+    assert.deepEqual([saved.plus, /Garanție/.test(saved.body)], [[], false]);
+    await done(tab);
+  });
+  check(
+    "acasă: cât se scrie varianta nouă, se vede deja ce face creierul cu cea de acum",
+    async () => {
+      const tab = await open("?ms=5#");
+      await hold(tab, "^Ești cel mai bun om de reclamă");
+      await send(tab, AD);
+      await tab.waitForFunction(() =>
+        /Scriu varianta nouă\. Până atunci/.test(document.querySelector("#hTalk").innerText),
+      );
+      assert.equal(await tab.locator("#hTalk .ans .creier > ol > li").count(), 3);
+      await release(tab);
+      await quiet(tab);
+      assert.doesNotMatch(await last(tab).innerText(), /Scriu varianta nouă/);
+      await done(tab);
+    },
+  );
   check("acasă: dacă se strică ceva chiar la trimitere, textul se întoarce în căsuță", async () => {
     const tab = await open("?ms=5#");
     await tab.evaluate(() => {
@@ -560,7 +605,16 @@ export function homeCases({ check, open, done, film, laws }) {
       // Fără text, Claude vede poza ca să spună ce e.
       assert.deepEqual(await tab.evaluate(() => window.__CALLS[0].imgs), 1);
       assert.match(await last(tab).innerText(), /Am înțeles: poza unui produs/);
-      assert.match(await last(tab).innerText(), /Cum refaci poza/);
+      assert.match(await last(tab).innerText(), /Poza ta, mai puternică[^]*Salvează poza/);
+      // Poza de pe fișă e a lui, decupată în pagină; se poate descărca.
+      await tab.waitForFunction(() =>
+        document.querySelector("#hTalk .decupat img")?.src.startsWith("blob:"),
+      );
+      const [saved] = await Promise.all([
+        tab.waitForEvent("download"),
+        tab.click("#hTalk [data-f-poza]"),
+      ]);
+      assert.equal(saved.suggestedFilename(), "poza-apropiata.jpg");
       const db = await base(tab),
         [m] = await talk(tab);
       assert.equal(Object.values(db.ads)[0].images.length, 1);
@@ -600,7 +654,7 @@ export function homeCases({ check, open, done, film, laws }) {
       await last(tab).innerText(),
       /Am înțeles: film lung de YouTube, „Lacul care a plecat”/,
     );
-    assert.match(await last(tab).innerText(), /Copiază tot textul/);
+    assert.match(await last(tab).innerText(), /Copiază tot filmul/);
     const db = await base(tab);
     assert.equal(Object.values(db.films)[0].title, "Lacul care a plecat");
     assert.equal(Object.keys(db.clips).length, 1);
@@ -666,7 +720,7 @@ export function homeCases({ check, open, done, film, laws }) {
     assert.match(await last(tab).innerText(), /La un clip nu verific legea reclamelor/);
     await last(tab).locator("[data-h-also]").click();
     await quiet(tab);
-    assert.match(await last(tab).innerText(), /Am înțeles: reclamă filmată[^]*Nu o publica așa/);
+    assert.match(await last(tab).innerText(), /Am înțeles: reclamă filmată[^]*De știut/);
     assert.match(Object.values((await base(tab)).ads)[0].raw, /^Rucsac de oraș, 119 lei/);
     assert.equal(await tab.locator("[data-h-also]").count(), 0);
     // Pagina unui magazin nu se poate deschide: cere textul ei.
@@ -702,12 +756,12 @@ export function homeCases({ check, open, done, film, laws }) {
     await put(clip);
     await say(tab, AD);
     assert.match(await last(tab).innerText(), /Am înțeles: reclamă filmată/);
-    assert.match(await last(tab).innerText(), /Nu o publica așa[^]*La imagini nu m-am uitat/);
+    assert.match(await last(tab).innerText(), /De știut[^]*La imagini nu m-am uitat/);
     await last(tab).locator("[data-h-also]").click();
     await quiet(tab);
     assert.match(
       await last(tab).innerText(),
-      /Am înțeles: clip scurt[^]*Fișa pentru legea reclamelor, tot aici, spune: nu o publica așa/,
+      /Am înțeles: clip scurt[^]*Fișa pentru legea reclamelor, tot aici, spune: pune varianta nouă/,
     );
     const db = await base(tab);
     assert.deepEqual([Object.keys(db.ads).length, Object.keys(db.clips).length], [1, 2]);
@@ -808,7 +862,7 @@ export function homeCases({ check, open, done, film, laws }) {
   });
   check("acasă: ce a trecut prin altă sesiune apare în listă și se deschide", async () => {
     const tab = await open("?ms=5#", true, { db: { treceri: { t1: passDoc() } } });
-    assert.match(await tab.innerText("#hPassed"), /de reparat\s+Pagina rucsacului/);
+    assert.match(await tab.innerText("#hPassed"), /ai una mai tare\s+Pagina rucsacului/);
     await tab.click("#hPassed summary");
     const card = await tab.innerText("#hPassed .fisa");
     assert.match(
@@ -817,7 +871,7 @@ export function homeCases({ check, open, done, film, laws }) {
     );
     assert.match(card, /sesiunea de luni/);
     // Întrebarea de pe fișă merge în discuție, cu fișa ei.
-    await tab.locator("#hPassed [data-h-ask]").first().click();
+    await tab.locator("#hPassed [data-h-ask]").nth(2).click();
     await quiet(tab);
     assert.match(
       await tab.evaluate(() => window.__TURNS.at(-1)[0].content),
@@ -870,7 +924,7 @@ export function homeCases({ check, open, done, film, laws }) {
     assert.equal(await tab.locator("#hTalk .work").count(), 1);
     await quiet(tab);
     assert.equal(await tab.locator("#hTalk .halt").count(), 0);
-    assert.match(await tab.innerText("#hTalk"), /Varianta îmbunătățită/);
+    assert.match(await tab.innerText("#hTalk"), /Reclama ta, mai puternică/);
     await done(tab);
   });
   check("acasă: o analiză întreruptă de închiderea paginii se continuă din discuție", async () => {
@@ -888,11 +942,13 @@ export function homeCases({ check, open, done, film, laws }) {
     await tab.click("#hTalk [data-rerun]");
     await tab.waitForTimeout(100);
     await quiet(tab);
-    assert.match(await last(tab).innerText(), /Varianta îmbunătățită/);
+    assert.match(await last(tab).innerText(), /Reclama ta, mai puternică/);
     assert.equal(await tab.locator("#hTalk .halt").count(), 0);
     // Continuă, nu o ia de la capăt: nu mai întreabă ce e și nu face alt document.
     assert.ok(
-      (await heads(tab)).every((one) => !/intrarea în Nous|^Verifici materialele/.test(one)),
+      (await heads(tab)).every(
+        (one) => !/intrarea în Nous|^Ești de partea celui care a făcut materialul/.test(one),
+      ),
     );
     assert.equal(Object.keys((await base(tab)).ads).length, 1);
     await done(tab);
@@ -948,9 +1004,9 @@ export function homeCases({ check, open, done, film, laws }) {
   check("acasă, în afara claude.ai: cele trei exemple fac ce promit", async () => {
     const tab = await open("#", false);
     for (const [i, got] of [
-      [0, /am înțeles: întrebare[^]*Costul arătat abia la final/],
-      [1, /Am înțeles: reclamă doar cu text[^]*Nu o publica așa/],
-      [2, /Am înțeles: clip scurt[^]*Aici nu e bine/],
+      [0, /Am înțeles: reclamă doar cu text[^]*De știut[^]*amendă/],
+      [1, /Am înțeles: clip scurt[^]*Vezi tot/],
+      [2, /am înțeles: întrebare[^]*Costul arătat abia la final/],
     ]) {
       await tab.click("[data-h-new]").catch(() => {});
       await tab.locator("[data-h-try]").nth(i).click();
@@ -1026,18 +1082,22 @@ export function homeCases({ check, open, done, film, laws }) {
     );
     await say(tab, AD);
     const card = await last(tab).innerText();
-    assert.match(card, /Nu o publica așa[^]*Graba e adevărată/);
-    assert.doesNotMatch(card, /undefined|nu e întreagă|Continuă|Întreabă-mă/);
+    assert.match(card, /De știut[^]*„Doar azi”[^]*amendă/);
+    // Fără Claude nu e nicio variantă nouă, deci nimic nu „n-a mai intrat” în ea.
+    assert.doesNotMatch(
+      card,
+      /undefined|nu e întreagă|Continuă|Întreabă-mă|mai puternic|n-au mai intrat/i,
+    );
     // Al doilea material nu ia locul primului, deși aici nu există bază de date.
     await say(tab, "Cană de ceramică, 49 de lei. Ultimele bucăți. Comandă de pe site.");
-    assert.match(await last(tab).innerText(), /Stocul mic/);
+    assert.match(await last(tab).innerText(), /„Ultimele bucăți”/);
     await tab
       .locator("#hTalk details.old", { hasText: "Rucsac" })
       .locator("summary")
       .first()
       .click();
     await tab.waitForSelector("#hTalk details.old[open] .fisa");
-    assert.match(await tab.innerText("#hTalk details.old[open]"), /Graba e adevărată/);
+    assert.match(await tab.innerText("#hTalk details.old[open]"), /„Doar azi”/);
     assert.equal(await tab.isVisible("#hPast"), false);
     await say(tab, "Ține minte: verde.");
     assert.match(await last(tab).innerText(), /Aici nu pot salva/);
@@ -1052,14 +1112,14 @@ export function homeCases({ check, open, done, film, laws }) {
       await say(nodb, ASK);
       assert.match(await last(nodb).innerText(), /Pleacă mai ales/);
       await say(nodb, AD);
-      assert.match(await last(nodb).innerText(), /Nu o publica așa/);
+      assert.match(await last(nodb).innerText(), /De știut[^]*„Doar azi”/);
       // Alt material cu același nume primește fișa lui, nu a celui dinainte.
       await say(nodb, "Rucsac de oraș, 119 lei. Ultimele bucăți. Comandă de pe site.");
-      assert.match(await last(nodb).innerText(), /„Rucsac de oraș 2”[^]*Stocul mic/);
+      assert.match(await last(nodb).innerText(), /„Rucsac de oraș 2”[^]*„Ultimele bucăți”/);
       await nodb.locator("#hTalk details.old summary").first().click();
       const first = nodb.locator("#hTalk details.old[open]");
       await first.locator(".fisa").waitFor();
-      assert.match(await first.innerText(), /Graba e adevărată/);
+      assert.match(await first.innerText(), /„Doar azi”/);
       await first.locator("[data-open]").click();
       assert.equal(await nodb.innerText("#resCard h2"), "Rucsac de oraș");
       await nodb.evaluate(() => (location.hash = "acasa"));
@@ -1170,7 +1230,7 @@ export function homeCases({ check, open, done, film, laws }) {
     });
     assert.match(
       await tab.innerText("#hPassed"),
-      /neterminat\s+Film vechi[^]*de reparat\s+Frunza toamna/,
+      /de continuat\s+Film vechi[^]*ai una mai tare\s+Frunza toamna/,
     );
     await say(tab, ASK);
     assert.match(await last(tab).innerText(), /Pleacă mai ales/);
@@ -1246,16 +1306,17 @@ export function homeCases({ check, open, done, film, laws }) {
         await tab.locator("#hPassed summary").last().click();
         for (const css of [
           "#hWaveCap",
-          ".k.stop",
-          ".k.bad",
-          ".k.good",
           ".k.new",
-          ".fisa .from",
-          ".fisa .from a",
-          ".fisa .now",
+          ".k.ask",
+          ".k.head",
+          ".prinde .k",
+          ".fisa .lege",
+          ".fisa .lege a",
+          ".fisa .fix",
+          ".fisa .stiut p",
+          ".fisa .newtext p",
+          ".fisa .intreb input",
           ".newtext mark",
-          ".warn",
-          ".sure",
           ".chips button",
           ".w.stop",
           ".w.repara",

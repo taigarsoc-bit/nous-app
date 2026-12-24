@@ -548,8 +548,16 @@ export function adCases({ check, open, idle, done, again, failed, analyse, clip 
     const tab = await open("?ms=5", true, { db });
     await again(tab, "failed");
     assert.deepEqual(await failed(tab, "ads"), []);
-    // Alegerea, varianta finală, a doua citire, fișa și cei 100 de cumpărători.
-    assert.equal(await calls(tab), 8);
+    // Variantele nu se mai cer: din cererile de scris rămâne una, varianta finală.
+    const written = await tab.evaluate(
+      () =>
+        window.__PROMPTS.filter((p) => p.startsWith("Ești cel mai bun om de reclamă pe")).length,
+    );
+    assert.equal(written, 1);
+    // Alegerea, varianta finală, a doua citire, fișa și cei 100 de cumpărători sunt opt. Legile (trei părți) și sfaturile merg
+    // pe lângă variante, deci se cer din nou doar dacă erau încă pe drum.
+    const n = await calls(tab);
+    assert.ok(n >= 8 && n <= 12, `${n} cereri`);
     await done(tab);
   });
   check("reclamă: o analiză de dinainte de alegerea oarbă se arată cum era", async () => {
