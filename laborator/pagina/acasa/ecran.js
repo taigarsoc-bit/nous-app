@@ -20,7 +20,7 @@ function hRefHtml(t, id, k, live) {
 }
 const hHow = (id) => {
   const e = atlasById.get(id);
-  return e ? hStWord(e.st) : hEvWord(hRule(id)?.ev);
+  return e ? hLawWord(e) : hEvWord(hRule(id)?.ev);
 };
 /* Cât de sigură e legea se scrie lângă număr o singură dată: nu și când propoziția tocmai a spus-o cu aceleași vorbe, nici
    după fiecare număr dintr-un șir la fel de sigur. */
@@ -98,7 +98,7 @@ function hLawRow(e, k) {
     e.id,
     k,
     e.title,
-    hStWord(e.st),
+    hLawWord(e),
     `<p>${esc(e.summary)}</p>${p ? `<p class="small"><b>Dovada:</b> ${esc(p.cite)}; ${esc(p.n)}. ${esc(p.result)}</p>` : ""}<p><a href="#lege-${esc(e.id)}">Vezi toată legea: cum o folosești și până unde ține</a></p>`,
   );
 }

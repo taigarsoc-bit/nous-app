@@ -383,7 +383,7 @@ const capLege = (id) => {
     ? {
         id,
         t: e.title,
-        w: hStWord(e.st),
+        w: hLawWord(e),
         ...(CAP_LEGI[id] && (e.title.split(/\s+/).length < 5 || CAP_GREU.split(" ").includes(id))
           ? { zi: CAP_LEGI[id][0] }
           : {}),

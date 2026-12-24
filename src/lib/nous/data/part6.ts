@@ -365,24 +365,24 @@ export const part6: Entry[] = [
     id: "reactanta",
     domain: "individ",
     node: "pfc",
-    title: "Reactanța",
-    kicker: "Brehm · interdicția face pofta",
+    title: "Reactanța: ordinul stârnește împotrivire",
+    kicker: "Brehm · tonul poruncitor supără",
     summary:
-      "Când o libertate pare luată, crește dorința pentru exact lucrul interzis. O blocare brutală poate întări comportamentul pe care voia să-l oprească.",
+      "Când cineva pare că îți ia o libertate („trebuie”, „n-ai voie”), te superi și cauți motive împotrivă. Că ți-ai dori mai tare chiar lucrul interzis nu s-a văzut sigur.",
     mechanism:
-      "Jack Brehm: oamenii reacționează la amenințarea unei libertăți prin a o reafirma. Mesajul tu nu ai voie urcă atractivitatea opțiunii și scade simpatia pentru sursa interdicției. De aceea predica și blocajul total, fără o libertate de înlocuit, produc ocolire, nu convingere. Frictiunea mică, aleasă de om, nu declanșează același reflex. Impunerea din afară, da.",
+      "Jack Brehm: omul care simte că i se ia o libertate încearcă s-o ia înapoi. Se vede în două feluri: se înfurie și își face contraargumente. De aceea predica și blocajul total, fără o libertate de înlocuit, produc ocolire, nu convingere. Frictiunea mică, aleasă de om, nu declanșează același reflex. Impunerea din afară, da.",
     substrate:
       "Conflictul dintre normă externă și agent este o temă prefrontală și de insulă: furie, nu doar dorință. Nu e un centru al rebeliunii.",
     evidence:
-      "Brehm și Cole, 1966: 60 de bărbați analizați. După un favor, 14 din 15 au întors ajutorul când miza era mică, și doar 2 din 15 când miza era mare. Brehm, Stires, Sensenig și Shaban, 1966: în primul experiment, 62 de studenți, 15 scoși ca suspicioși, 47 analizați. Discul cotat al treilea a urcat cu 6,33 după ce a devenit indisponibil și cu 0,32 în control. Diferența dintre condiții nu a fost semnificativă, t = 1,38. În al doilea experiment, fără libertatea de a alege, nota a scăzut cu 5,40. Cartea din 1966 nu e citită aici ca experiment cu N.",
-    signature: "După o interdicție, gândul la lucrul interzis e mai des decât înainte.",
+      "Li și Shi, 2025, rezumat citit: 33 de studii. Un mesaj care amenință libertatea a crescut furia (r = 0,21) și gândurile împotrivă (r = 0,17) față de unul blând, iar cu cât era mai multă furie, cu atât mesajul convingea mai slab (r = −0,23). Chu, Liu și Gan, 2026, rezumat citit: 142 de eșantioane despre reclame. Tonul poruncitor a crescut împotrivirea (d = 0,39), dar reclama a convins doar cu foarte puțin mai slab (d = −0,08). Despre lucrul interzis: Brehm, Stires, Sensenig și Shaban, 1966, 47 de studenți analizați. Discul cotat al treilea a urcat cu 6,33 după ce a devenit indisponibil și cu 0,32 în control, dar diferența nu a fost semnificativă, t = 1,38. Brehm și Cole, 1966: 60 de bărbați analizați. După un favor, 14 din 15 au întors ajutorul când miza era mică, și doar 2 din 15 când miza era mare.",
+    signature: "După un „trebuie” spus apăsat, primul gând e un motiv ca să n-o faci.",
     recognize: "Dacă motivația de acum este să nu ți se spună ție, ai părăsit scopul inițial.",
     design:
-      "Oferă controlul: ore alese de om, nu un lacăt străin. Explică limita. Lasă o libertate vizibilă lângă restricție.",
+      "Dă motivul și lasă-l pe om să aleagă: „dacă vrei”, „tu hotărăști”, ore alese de el, nu un lacăt străin. Lasă o libertate vizibilă lângă restricție.",
     refuse:
       "Nu interzice ca să creezi dorință. Nu folosi reactanța ca pe un condiment de marketing.",
     limits:
-      "Copiii și unele dependențe au nevoie de limite care nu sunt negociate în clipa impulsului. Reactanța nu anulează regula. Spune cum să n-o transformi într-un magnet.",
+      "Un îndemn scurt într-o reclamă, ca „Comandă azi”, nu strică aproape nimic: supără mai tare tonul poruncitor la o cauză decât la ceva de vânzare. Sintezele sunt mai ales despre mesaje de sănătate și reclame, nu despre copii. Copiii și unele dependențe au nevoie de limite care nu sunt negociate în clipa impulsului.",
     tags: [
       "reactanta",
       "brehm",

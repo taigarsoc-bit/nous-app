@@ -36,6 +36,7 @@ const FIELDS = [
 
 // Statutul se socotește cu regula aplicației (src/lib/nous/protocol.ts), nu cu o copie a ei:
 //   st     cât de sigură e legea, dacă are un studiu cu un număr de oameni citit;
+//   cum    la „mic”, de ce: efect, o-data, putine sau asemanator;
 //   faraN  studiile fără un astfel de număr; aplicația scrie la ele „Fără N”.
 // O versiune mai veche a aplicației, cu care se compară legile, nu are lawStatus: acolo hotăra doar studiul.
 const statutVechi = (leadProtocol, hasCountedN) => (entry) => {
@@ -44,7 +45,12 @@ const statutVechi = (leadProtocol, hasCountedN) => (entry) => {
 };
 function forLab(
   entry,
-  { hasCountedN, leadProtocol, lawStatus = statutVechi(leadProtocol, hasCountedN) },
+  {
+    hasCountedN,
+    leadProtocol,
+    lawStatus = statutVechi(leadProtocol, hasCountedN),
+    smallBecause = () => undefined,
+  },
 ) {
   const fields = FIELDS.filter((key) => entry[key] !== undefined).map((key) => [key, entry[key]]);
   return {
@@ -55,6 +61,7 @@ function forLab(
       ),
     }),
     st: lawStatus(entry) ?? null,
+    ...(smallBecause(entry) && { cum: smallBecause(entry) }),
   };
 }
 

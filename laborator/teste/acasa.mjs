@@ -65,6 +65,8 @@ const names = [
   "hSpan",
   "hStrip",
   "hStWord",
+  "hLawWord",
+  "H_CUM",
   "hTellPrompt",
   "hThin",
   "hTold",

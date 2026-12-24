@@ -1,6 +1,6 @@
 import { domainLabel, entries, getEntry } from "@/lib/nous/catalog";
 import { useNous } from "@/lib/nous/store";
-import { hasCountedN, lawStatus, leadProtocol, sampleNote, statusLabel } from "@/lib/nous/protocol";
+import { hasCountedN, lawLabel, leadProtocol, sampleNote, statusLabel } from "@/lib/nous/protocol";
 import { startStudyClock } from "@/components/nous/chronometer";
 import type { NousSearch } from "@/lib/nous/types";
 import { Btn, Kicker, Panel } from "@/components/nous/ui";
@@ -49,7 +49,7 @@ export function Dossier({
 }) {
   const entry = getEntry(id);
   const lead = entry ? leadProtocol(entry.protocols, entry.statut) : undefined;
-  const sure = entry ? lawStatus(entry) : undefined;
+  const label = entry && lawLabel(entry);
   const saved = useNous((state) => state.saved);
   const notes = useNous((state) => state.notes);
   const toggleSaved = useNous((state) => state.toggleSaved);
@@ -107,7 +107,7 @@ export function Dossier({
       <Panel>
         <Kicker>Ce poți ține</Kicker>
         <p className="mt-2 font-mono text-xs text-accent">
-          {sure ? `Cât de sigur: ${statusLabel[sure].toLowerCase()}` : "Cât de sigur: fără N"}
+          {`Cât de sigur: ${label ? label.toLowerCase() : "fără N"}`}
         </p>
         <p className="nous-read mt-2 text-sm text-fg">
           {lead && hasCountedN(lead.n) ? `Cine: ${lead.n}` : "Cine: nu e un N citit pe fișa asta."}

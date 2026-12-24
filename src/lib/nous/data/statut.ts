@@ -18,13 +18,40 @@ export const lawStatusById: Record<string, NonNullable<Entry["statut"]>> = {
   "muchii-curbe": "mic", // „preferă puțin formele curbe”
   "efect-adormit": "mic", // d = 0,08 pe toate studiile
   reamintirile: "mic", // cam doi oameni în plus la sută
-  // Studiul cu statutul cel mai bun a încercat altceva decât spune legea.
-  autoritate: "mic", // Milgram a măsurat ascultarea; despre convins e studiul cu vedetele
+  autoritate: "mic", // Milgram a măsurat ascultarea; despre convins e studiul cu vedetele, iar acolo efectul e mic
+  // Studiul a încercat altceva decât spune legea (vezi și „deCeMic”, mai jos).
   "sine-narativ": "mic", // s-a măsurat oxigenul din creier în repaus, nu ce crede omul despre el
   streak: "mic", // un card cu ștampile, nu șirul de zile dintr-o aplicație
   "meniu-algoritmic": "mic", // o căsuță bifată dinainte, nu lista aleasă de un algoritm
   "inca-unul": "mic", // bilete deja plătite, nu încă un clip
-  reactanta: "contestat", // o favoare; studiul cu lucrul luat înapoi n-a găsit o diferență sigură
   // Studiile mici de la început au ieșit; sinteza de mai târziu, după corectură, nu se mai desparte de zero.
   "protocol-stereotip": "contestat",
+};
+
+/** De ce e „mică” o lege, când nu iese singur din studiile ei (protocol.ts, smallBecause). Omului i se spune asta, pe scurt:
+    la „efect”, că ajută puțin; la „asemanator”, că s-a măsurat ceva apropiat. Fără rând aici se numără cercetările. */
+export const deCeMic: Record<string, NonNullable<Entry["cum"]>> = {
+  // S-a măsurat pe foarte mulți oameni, deci se știe că mișcă puțin.
+  contagiune: "efect",
+  "contagiune-experiment": "efect",
+  "protocol-kramer": "efect",
+  "protocol-orben": "efect",
+  "comparatie-sociala": "efect",
+  "canvass-adanc": "efect",
+  "ora-trimiterii": "efect",
+  "ecoul-interogarii": "efect",
+  "trial-abonament": "efect",
+  "pus-deoparte": "efect",
+  "plusul-afisat": "efect",
+  "cupon-reparator": "efect",
+  "asimetria-sosirii": "efect",
+  "cadenta-expedierii": "efect",
+  rasturnari: "efect",
+  "protocol-grit": "efect", // „Grit a explicat, în medie, 4% din rezultat”
+  "eu-nu-noi": "putine", // „32.487 de teste” e arhiva din care vin titlurile, nu numărul cercetărilor
+  // S-a măsurat altceva, asemănător.
+  "sine-narativ": "asemanator",
+  streak: "asemanator",
+  "meniu-algoritmic": "asemanator",
+  "inca-unul": "asemanator",
 };

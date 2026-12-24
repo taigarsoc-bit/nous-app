@@ -366,6 +366,20 @@ export const researchById: Record<string, Protocol[]> = {
   ],
   reactanta: [
     {
+      cite: "Li & Shi, Human Communication Research, 2025",
+      n: "33 de studii, 146 de rezultate; rezumatul citit nu spune câți oameni",
+      result:
+        "Mesajul care amenință libertatea, față de unul blând: mai multă furie (r = 0,21), mai multe gânduri împotrivă (r = 0,17); la un loc, r = 0,20. Cu cât e mai multă furie, cu atât mesajul convinge mai slab (r = −0,23).",
+      status: "ține",
+    },
+    {
+      cite: "Chu, Liu & Gan, Journal of Advertising, 2026",
+      n: "142 de eșantioane despre reclame; rezumatul citit nu spune câți oameni",
+      result:
+        "Tonul poruncitor a crescut senzația că ți se ia libertatea (d = 0,72) și împotrivirea (d = 0,39). Reclama a convins doar cu foarte puțin mai slab (d = −0,08). La o cauză, tonul supără mai tare decât la ceva de vânzare.",
+      status: "ține",
+    },
+    {
       cite: "Brehm & Cole, JPSP, 1966",
       n: "77 de studenți bărbați recrutați, 60 analizați, 15 pe celulă",
       result:

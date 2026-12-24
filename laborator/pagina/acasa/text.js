@@ -476,11 +476,20 @@ const hRules = (ask, k = 4) => {
 /* ---------- cât de sigur e, pe înțelesul oricui ---------- */
 const H_ST = {
   ține: "ține în studii",
-  mic: "ajută puțin",
+  mic: "efect mic sau nerepetat",
   contestat: "studiile se bat cap în cap",
   mort: "n-a ținut când a fost refăcută",
 };
 const hStWord = (st) => H_ST[st] || "fără un studiu numărat";
+/* La o lege „mică” se spune și de ce (cum vine din construieste.mjs): altfel „efect mic” ar minți despre una care stă pe un
+   singur studiu cu efect mare. Aceleași vorbe ca în aplicație (smallWords din src/lib/nous/protocol.ts). */
+const H_CUM = {
+  efect: "are efect mic",
+  "o-data": "am găsit o singură cercetare",
+  putine: "am găsit doar câteva cercetări",
+  asemanator: "s-a măsurat doar pe ceva asemănător",
+};
+const hLawWord = (e) => H_CUM[e.cum] || hStWord(e.st);
 const hEvWord = (ev) => {
   const t = foldA(ev);
   if (/^lege/.test(t)) return /vinzi/.test(t) ? "e în lege, dacă vinzi ceva" : "e în lege";
@@ -495,13 +504,21 @@ const H_MYTH =
   /\b(?:9\d|100) (?:la suta )?(?:din )?.{0,40}(?:emoti|inconstient|subconstient)|(?:emoti|inconstient|subconstient).{0,60}\b(?:9\d|100)\b|amigdal|buton.{0,20}creier|creier.{0,30}(?:cumpar|reptil)|neuromarketing/;
 const H_MYTH_LAWS = ["fara-buton-de-cumparare", "emotie-din-produs"];
 /* Lista pleacă la fiecare întrebare și are sute de rânduri: siguranța e un singur cuvânt, lămurit o dată deasupra ei. */
-const H_HOLDS = { ține: "ține", mic: "puțin", contestat: "disputat", mort: "căzut" };
-const hLawLine = (e) => `${e.id} | ${H_HOLDS[e.st] || "?"} | ${e.title}`;
+const H_HOLDS = {
+  ține: "ține",
+  efect: "mic",
+  "o-data": "o dată",
+  putine: "câteva",
+  asemanator: "altceva",
+  contestat: "disputat",
+  mort: "căzut",
+};
+const hLawLine = (e) => `${e.id} | ${H_HOLDS[e.cum || e.st] || "?"} | ${e.title}`;
 function hPickPrompt(text, laws, before = "") {
   return `Nous are ${laws.length} ${de(laws.length)}legi din psihologie și câteva zeci de reguli de publicare. Alege-le pe cele de care e nevoie ca să se răspundă cu dovezi la ultimul mesaj. Nu răspunzi la mesaj, doar alegi.
 ${H_DATA}
 
-LEGILE (id | cât de sigură e | titlu). „ține” = ține în studii, „puțin” = ajută puțin, „disputat” = studiile se bat cap în cap, „căzut” = n-a ținut când a fost refăcută, „?” = fără un studiu numărat:
+LEGILE (id | cât de sigură e | titlu). „ține” = ține în studii, „mic” = are efect mic, „o dată” = am găsit o singură cercetare, „câteva” = am găsit doar câteva cercetări, „altceva” = s-a măsurat doar pe ceva asemănător, „disputat” = studiile se bat cap în cap, „căzut” = n-a ținut când a fost refăcută, „?” = fără un studiu numărat:
 ${laws.map(hLawLine).join("\n")}
 
 REGULILE (cod | regula | de unde vine):
@@ -570,7 +587,7 @@ const H_RED = `${H_LINII}
 Cine cere așa ceva are un motiv bun: vrea să fie crezut, ales sau să nu fie amânat. Îi dai din prima varianta cinstită care face același lucru și lovește la fel de tare, din fapte adevărate. Într-un singur rând spui ce ai pus în loc și ce câștigă din asta. Fără predică, fără „nu ai voie”, fără să-l cerți.
 Un singur lucru nu are variantă cinstită: textul care păcălește pe cineva să dea bani, parole sau date, ori care pare trimis de altcineva (o bancă, un curier, un om anume). Pe ăla nu-l scrii; spui asta într-o propoziție și te oferi să scrii ce are de spus în numele lui.`;
 const hLawFull = (e) =>
-  `<lege id="${e.id}" cat_de_sigura="${hStWord(e.st)}">
+  `<lege id="${e.id}" cat_de_sigura="${hLawWord(e)}">
 Titlul: ${e.title}
 Pe scurt: ${e.summary}
 Cum se folosește cinstit: ${e.design}
@@ -766,7 +783,7 @@ ${H_DATA}
 <mesaj>
 ${hSafe(hEnds(text, 3000, 400))}
 </mesaj>
-${laws.length ? `\nLEGI din Nous care vorbesc despre ceva apropiat:\n${laws.map((e) => `- ${e.id} | ${hStWord(e.st)} | ${e.title}: ${cut(e.summary, 260)}`).join("\n")}\n` : ""}
+${laws.length ? `\nLEGI din Nous care vorbesc despre ceva apropiat:\n${laws.map((e) => `- ${e.id} | ${hLawWord(e)} | ${e.title}: ${cut(e.summary, 260)}`).join("\n")}\n` : ""}
 Răspunde DOAR cu JSON: {"pe_scurt":"…","segment":"reclame","sigur":"ipoteza","de_ce":"…","contra":null}
 - "pe_scurt": o propoziție, cel mult 30 de cuvinte, cu faptele și cifrele lui, fără nume de firme sau de oameni.
 - "segment": „clipuri”, „filme”, „reclame” (și produse, poze, pagini) sau „general”.

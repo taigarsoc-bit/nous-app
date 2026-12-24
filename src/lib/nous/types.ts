@@ -32,6 +32,8 @@ export type Entry = {
   protocols?: Protocol[];
   /** Cât de sigură e legea, când e mai puțin decât spune studiul ei cel mai bun; vine din data/statut.ts. */
   statut?: Exclude<Protocol["status"], "ține">;
+  /** De ce e „mică” legea, când nu iese singur din studii; tot de acolo. */
+  cum?: "efect" | "o-data" | "putine" | "asemanator";
 };
 
 export type LabId =

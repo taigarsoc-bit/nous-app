@@ -9,7 +9,15 @@ import {
   talksToNous,
 } from "@/lib/nous/intrebari";
 import { helpNow, inDanger } from "@/lib/nous/pericol";
-import { animalOnly, hasCountedN, lawStatus, leadProtocol, sampleNote } from "@/lib/nous/protocol";
+import {
+  animalOnly,
+  hasCountedN,
+  lawStatus,
+  leadProtocol,
+  sampleNote,
+  smallBecause,
+  smallWords,
+} from "@/lib/nous/protocol";
 import {
   aboutLife,
   aboutSelling,
@@ -1136,6 +1144,7 @@ function explain(hit: Finding, hint = "") {
     quote,
     voiceOf(hit.agent, hit.entry),
     study,
+    `Cât de sigur: ${lawSays(hit.entry)}.`,
     `Mecanism: ${brief(hit.entry.mechanism)}`,
     repeats ? "" : `Dovadă: ${proof}`,
     `Limită: ${brief(hit.entry.limits)}`,
@@ -2539,23 +2548,25 @@ function humanReply(text: string) {
 const filterNote =
   "Nicio lege nu spune cât o să vinzi. Pune textul sau poza în căsuță și o trec prin filtru.";
 const notKnownToSeller = `La asta nu am încă un răspuns cu dovezi, deci nu ghicesc.\n\n${filterNote}`;
-/* „Ține la repetare” ar fi prea mult: o lege poate ține și pe un singur test foarte mare. Iar „mic” înseamnă două lucruri
-   (data/README.md), deci le spune pe amândouă: altfel, un studiu cu efect mare, dar nerepetat, ar părea că mișcă puțin. */
+/* „Ține la repetare” ar fi prea mult: o lege poate ține și pe un singur test foarte mare. La „mic” se spune de ce: altfel,
+   un studiu cu efect mare, dar nerepetat, ar părea că mișcă puțin. */
 const sureWords = {
   ține: "ține în studii",
-  mic: "ajută puțin sau s-a văzut într-un singur studiu",
   contestat: "studii bune se contrazic",
   mort: "nu s-a confirmat",
-} as const;
+};
+function lawSays(entry: Entry) {
+  const status = lawStatus(entry);
+  if (!status) return "nu are un studiu cu oameni numărați";
+  return status === "mic" ? smallWords[smallBecause(entry) ?? "putine"] : sureWords[status];
+}
 /* Întâi statutul legii, pe înțelesul oricui, apoi o limită care se înțelege și fără restul fișei. */
 function howSure(entry: Entry) {
-  const known = lawStatus(entry);
-  const status = known ? sureWords[known] : "nu are un studiu cu oameni numărați";
   const start = clearLimit[entry.id];
   const limit =
     (start && proseSentences(entry.limits).find((line) => line.startsWith(start))) ||
     firstLine(entry.limits);
-  return `Cât de sigur: ${status}. ${limit}`;
+  return `Cât de sigur: ${lawSays(entry)}. ${limit}`;
 }
 
 /* Filtrul e pentru cine vinde, nu pentru „mi-e teamă să cer o favoare” sau „cum negociez salariul?”. */

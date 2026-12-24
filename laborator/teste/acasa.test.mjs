@@ -1006,3 +1006,23 @@ describe("când a fost", () => {
     );
   });
 });
+
+describe("cât de sigură e o lege", () => {
+  it("la una „mică” spune de ce, cu aceleași vorbe ca în aplicație", () => {
+    const app = fs.readFileSync(new URL("../../src/lib/nous/protocol.ts", import.meta.url), "utf8");
+    for (const [cum, words] of Object.entries(home.H_CUM))
+      assert.ok(
+        app.includes(`${JSON.stringify(cum)}: "${words}"`) || app.includes(`${cum}: "${words}"`),
+        cum,
+      );
+    const mici = atlas.filter((e) => e.st === "mic");
+    assert.ok(mici.length > 50);
+    for (const e of mici) assert.ok(home.H_CUM[e.cum], e.id);
+    for (const e of atlas) if (e.st !== "mic") assert.equal(e.cum, undefined, e.id);
+    const word = (id) => home.hLawWord(atlas.find((e) => e.id === id));
+    assert.equal(word("reciprocitate"), "am găsit o singură cercetare");
+    assert.equal(word("streak"), "s-a măsurat doar pe ceva asemănător");
+    assert.equal(word("primele-recenzii"), "are efect mic");
+    assert.equal(word("ancorare"), "ține în studii");
+  });
+});

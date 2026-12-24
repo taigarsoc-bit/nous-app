@@ -47,7 +47,7 @@ function hKeepHtml(t) {
   const what = `<p class="keep">„${esc(m.pe_scurt)}”</p><p class="small">Pentru ${esc(H_SEG[m.segment] || H_SEG.general)}. Cât de sigur: ${esc(sure)}${m.de_ce ? `, fiindcă ${esc(lowFirst(m.de_ce).replace(/[.\s]+$/, ""))}` : ""}.</p>`;
   if (m.hotarare === "da")
     return `<p><b>Am notat.</b></p>${what}<p class="small">${H_KEEP_NOTE} Până atunci o vezi la <a href="#invatat">Ce a învățat</a>.</p>`;
-  return `<p>Țin minte așa?</p>${what}${e ? `<p class="warn">Atenție: Nous știe altceva. Vezi legea ${hLawLink(hLawRef(e))}, ${esc(hStWord(e.st))}.</p>` : ""}${
+  return `<p>Țin minte așa?</p>${what}${e ? `<p class="warn">Atenție: Nous știe altceva. Vezi legea ${hLawLink(hLawRef(e))}, ${esc(hLawWord(e))}.</p>` : ""}${
     S.db && S.canEdit
       ? `<div class="row"><button type="button" class="acc" data-h-keep="${t.n}">Da, ține minte</button><button type="button" class="ghost" data-h-drop="${t.n}">Nu</button></div>`
       : '<p class="warn">Aici nu pot salva: fără bază de date, ce ții minte se pierde. Merge pe claude.ai.</p>'

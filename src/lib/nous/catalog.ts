@@ -27,7 +27,7 @@ import { batchTalk } from "@/lib/nous/data/batch-talk";
 import { batchLoyal } from "@/lib/nous/data/batch-loyal";
 import { batchStory } from "@/lib/nous/data/batch-story";
 import { batchSenses } from "@/lib/nous/data/batch-senses";
-import { lawStatusById } from "@/lib/nous/data/statut";
+import { deCeMic, lawStatusById } from "@/lib/nous/data/statut";
 import { researchById } from "@/lib/nous/research";
 
 export const nodes: { id: NodeId; label: string; role: string; x: number; y: number }[] = [
@@ -72,9 +72,11 @@ function attachResearch(list: Entry[]): Entry[] {
 }
 
 const withStatus = (list: Entry[]): Entry[] =>
-  list.map((entry) =>
-    lawStatusById[entry.id] ? { ...entry, statut: lawStatusById[entry.id] } : entry,
-  );
+  list.map((entry) => ({
+    ...entry,
+    ...(lawStatusById[entry.id] && { statut: lawStatusById[entry.id] }),
+    ...(deCeMic[entry.id] && { cum: deCeMic[entry.id] }),
+  }));
 
 export const entries: Entry[] = withStatus(
   attachResearch([
@@ -302,7 +304,7 @@ export const audit: { claim: string; id: string; verdict: string }[] = [
     claim: "Bias de negativitate în algoritm",
     id: "negativitate",
     verdict:
-      "Ține. Alarma captează. Algoritmul nu trebuie să iubească ura, doar să măsoare oprirea degetului.",
+      "Alarma captează, dar puțin: un cuvânt negativ a adus cu 2,3% mai multe clicuri. Algoritmul nu trebuie să iubească ura, doar să măsoare oprirea degetului.",
   },
   {
     claim: "Bias de confirmare, toată lumea gândește la fel",

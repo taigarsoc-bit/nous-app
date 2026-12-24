@@ -113,7 +113,7 @@ const lowFirst = (t) =>
   H_BIG.test(t) ? String(t) : String(t).replace(/^\p{Lu}/u, (c) => c.toLowerCase());
 /* de unde vine: o lege din atlas (are id) sau o regulă din filtre; f = felul dovezii, pentru „Cât de sigur e” */
 const H_FEL = { ține: "studii", mic: "slab", contestat: "slab", mort: "slab" };
-const hLawRef = (e) => ({ id: e.id, t: e.title, w: hStWord(e.st), f: H_FEL[e.st] || "slab" });
+const hLawRef = (e) => ({ id: e.id, t: e.title, w: hLawWord(e), f: H_FEL[e.st] || "slab" });
 const hCount = (n, one, many) => (n === 1 ? one : `${n} ${de(n)}${many}`);
 const hJoin = (L) => (L.length < 2 ? L.join("") : `${L.slice(0, -1).join(", ")} și ${L.at(-1)}`);
 /* mai e ceva de făcut la analiza asta? */

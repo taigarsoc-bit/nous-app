@@ -1,5 +1,12 @@
 import { domainLabel, entries } from "@/lib/nous/catalog";
-import { hasCountedN, lawStatus, leadProtocol, sampleNote, statusLabel } from "@/lib/nous/protocol";
+import {
+  hasCountedN,
+  lawLabel,
+  lawStatus,
+  leadProtocol,
+  sampleNote,
+  statusLabel,
+} from "@/lib/nous/protocol";
 import type { Domain, Entry, Protocol } from "@/lib/nous/types";
 import { Btn, Kicker, Panel } from "@/components/nous/ui";
 import { useEffect, useMemo, useState } from "react";
@@ -225,8 +232,8 @@ export function Atlas() {
                       {!sure
                         ? "Fără N"
                         : unreadFirst
-                          ? `Fără N · ${statusLabel[sure]}`
-                          : statusLabel[sure]}
+                          ? `Fără N · ${lawLabel(entry)}`
+                          : lawLabel(entry)}
                     </span>
                   </span>
                   <span className="mt-1 block text-base text-fg">{entry.title}</span>

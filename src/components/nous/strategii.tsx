@@ -1,5 +1,5 @@
 import { entries } from "@/lib/nous/catalog";
-import { hasCountedN, lawStatus, leadProtocol, statusLabel } from "@/lib/nous/protocol";
+import { hasCountedN, lawLabel, leadProtocol } from "@/lib/nous/protocol";
 import type { NousSearch } from "@/lib/nous/types";
 import { Kicker, Panel } from "@/components/nous/ui";
 import { useMemo, useState } from "react";
@@ -49,7 +49,6 @@ export function Strategii(_props: { go: (next: NousSearch) => void }) {
       )}
       {list.map((entry) => {
         const lead = leadProtocol(entry.protocols, entry.statut);
-        const status = lawStatus(entry);
         return (
           <Panel key={entry.id}>
             <Kicker>{entry.kicker}</Kicker>
@@ -58,7 +57,7 @@ export function Strategii(_props: { go: (next: NousSearch) => void }) {
             <p className="mt-2 border-l-2 border-line pl-3 text-sm text-muted">{entry.signature}</p>
             {lead && (
               <p className="mt-2 font-mono text-xs text-subtle">
-                {status ? statusLabel[status] : "Fără N"}
+                {lawLabel(entry) ?? "Fără N"}
                 {" · "}
                 {lead.cite}
                 {hasCountedN(lead.n) ? ` · ${lead.n}` : ""}

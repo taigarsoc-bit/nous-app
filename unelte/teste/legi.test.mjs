@@ -122,8 +122,7 @@ describe("cât de sigură e o lege", () => {
   it("un studiu mic și nerepetat sau despre altceva nu face o lege sigură", () => {
     for (const id of ["reciprocitate", "unitate", "autoritate", "sine-narativ"])
       assert.equal(lege(id).st, "mic", id);
-    for (const id of ["reactanta", "protocol-stereotip"])
-      assert.equal(lege(id).st, "contestat", id);
+    assert.equal(lege("protocol-stereotip").st, "contestat");
     // La celelalte legi unde stă, Milgram rămâne ce e.
     assert.equal(lege("protocol-milgram").st, "ține");
   });

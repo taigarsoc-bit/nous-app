@@ -7,11 +7,18 @@ import { cate } from "./simplu.mjs";
 
 const SIGUR = {
   ține: "ține",
-  mic: "efect mic",
+  mic: "efect mic sau nerepetat",
   contestat: "contestată",
   mort: "a căzut la repetare",
 };
-const statut = (lege) => SIGUR[lege.st] ?? "fără număr de oameni";
+// La legile „mici” se spune și de ce (cum, din laborator/construieste.mjs).
+const CUM = {
+  efect: "efect mic",
+  "o-data": "am găsit o singură cercetare",
+  putine: "am găsit doar câteva cercetări",
+  asemanator: "s-a măsurat doar pe ceva asemănător",
+};
+export const statut = (lege) => CUM[lege?.cum] ?? SIGUR[lege?.st] ?? "fără număr de oameni";
 const prima = (text, max) => {
   const fraza = /^[\s\S]*?[.!?](?=\s|$)/.exec(text)?.[0] ?? text;
   return fraza.length > max ? `${fraza.slice(0, max - 1).trimEnd()}…` : fraza;

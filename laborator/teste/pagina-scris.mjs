@@ -618,7 +618,7 @@ export function writeCases({ check, open, done }) {
         at.join(),
       );
       // Lângă numărul legii scrie și cât de sigură e.
-      assert.match(text, /cifra cea mai mare\s1 (?:ține în studii|ajută puțin)/);
+      assert.match(text, /cifra cea mai mare\s1 (?:ține în studii|are efect mic|am găsit)/);
       await tab.setInputFiles("#hFile", await picture(tab));
       await tab.waitForSelector("#hThumbs img");
       await say(tab, "ce simte omul când vede poza asta, ce se întâmplă în capul lui?");

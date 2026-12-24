@@ -1,14 +1,26 @@
 /* ---------- atlasul Nous ---------- */
 let ATLAS = [];
 const atlasById = new Map();
-/* statutul fiecărei legi (st) și studiile fără număr de oameni (faraN) le socotește construieste.mjs, cu regula din aplicație */
+/* statutul fiecărei legi (st), de ce e „mică” (cum) și studiile fără număr de oameni (faraN) le socotește construieste.mjs, cu
+   regula din aplicație */
 const ST_TAG = {
   ține: ["ține", "tag ok"],
-  mic: ["efect mic", "tag semn"],
+  mic: ["efect mic sau nerepetat", "tag semn"],
   contestat: ["contestat", "tag semn"],
   mort: ["n-a ținut la refacere", "tag bad"],
 };
-const stOf = (e) => (e.st ? ST_TAG[e.st] || [e.st, "tag"] : ["fără studiu numărat", "tag"]);
+const CUM_TAG = {
+  efect: "efect mic",
+  "o-data": "o singură cercetare",
+  putine: "doar câteva cercetări",
+  asemanator: "măsurat pe ceva asemănător",
+};
+const stOf = (e) =>
+  CUM_TAG[e.cum]
+    ? [CUM_TAG[e.cum], "tag semn"]
+    : e.st
+      ? ST_TAG[e.st] || [e.st, "tag"]
+      : ["fără studiu numărat", "tag"];
 const stStudy = (p) =>
   p.faraN ? ["nu scrie câți oameni", "tag"] : ST_TAG[p.status] || [p.status, "tag"];
 /* a doua adresă e pentru când pagina e deschisă ca /laborator, fără bară la sfârșit */
@@ -80,7 +92,7 @@ function lawPage(e) {
       .filter(Boolean)
       .slice(0, 6),
     part = (title, text) => (text ? `<h3>${title}</h3><p>${esc(text)}</p>` : "");
-  return `<article class="card law1"><h2>${esc(e.title)}</h2><p class="small">${esc(e.kicker)}</p><p><span class="${stOf(e)[1]}">${esc(hStWord(e.st))}</span></p><p class="say">${esc(e.summary)}</p>
+  return `<article class="card law1"><h2>${esc(e.title)}</h2><p class="small">${esc(e.kicker)}</p><p><span class="${stOf(e)[1]}">${esc(hLawWord(e))}</span></p><p class="say">${esc(e.summary)}</p>
 ${part("Cum o folosești cinstit", e.design)}${part("Ce nu faci cu ea", e.refuse)}${part("Până unde ține", e.limits)}
 <div class="row cx"><button type="button" class="acc" data-h-ask="${esc(`Cum folosesc legea „${e.title}” la ce fac eu?`)}">Întreabă-mă despre ea</button></div>
 <details><summary>Dovada și studiile</summary><p>${esc(e.evidence)}</p>${studiesHtml(e)}</details>

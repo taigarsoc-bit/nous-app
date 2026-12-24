@@ -5,6 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { statut } from "./arata-legi.mjs";
 import { root } from "./invatat.mjs";
 import { legileDeAcum } from "./legi.mjs";
 
@@ -16,7 +17,6 @@ export const MOMENTE = {
   face: "FACE PASUL",
   ramane: "ÎI RĂMÂNE ÎN CAP",
 };
-const SIGUR = { ține: "ține", mic: "efect mic" };
 
 export const loviturile = () =>
   JSON.parse(fs.readFileSync(path.join(root, "src/lib/nous/data/arsenal.json"), "utf8"));
@@ -29,7 +29,7 @@ export function pePagina(lovituri, legi, momente = Object.keys(MOMENTE)) {
       `- ${x.miscare} [${x.unde.join(", ")}]`,
       `  moale: ${x.moale}`,
       `  TARE: ${x.tare}`,
-      `  în capul lui: ${x.in_cap} (${x.legi.join(", ")}: ${SIGUR[lege?.st] ?? "nesigur"})`,
+      `  în capul lui: ${x.in_cap} (${x.legi.join(", ")}: ${statut(lege)})`,
       x.grija ? `  grijă: ${x.grija}` : "",
     ]
       .filter(Boolean)

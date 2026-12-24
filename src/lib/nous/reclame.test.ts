@@ -3,7 +3,7 @@ import { describe, it } from "node:test";
 import { readTurn } from "./agent.ts";
 import { entryById } from "./catalog.ts";
 import { lawStatusById } from "./data/statut.ts";
-import { hasCountedN, lawStatus, leadProtocol } from "./protocol.ts";
+import { hasCountedN, lawStatus, leadProtocol, smallBecause, smallWords } from "./protocol.ts";
 import { adLawIds, clearLimit } from "./reclame.ts";
 
 const opened = (text: string) => readTurn(text).findings.map((item) => item.entry.id);
@@ -64,7 +64,7 @@ describe("întrebările despre reclame", () => {
     );
     assert.match(
       readTurn("ce poză să pun la produs?").reply,
-      /Cât de sigur: ajută puțin sau s-a văzut într-un singur studiu\. /,
+      /Cât de sigur: am găsit o singură cercetare\. /,
     );
     for (const text of [
       "vând creme, pot să scriu că vindecă acneea?",
@@ -248,9 +248,9 @@ describe("întrebările despre reclame", () => {
   it("spun întâi cât de sigură e legea, apoi o limită care se înțelege singură", () => {
     const words = {
       ține: "ține în studii",
-      mic: "ajută puțin sau s-a văzut într-un singur studiu",
       contestat: "studii bune se contrazic",
       mort: "nu s-a confirmat",
+      ...smallWords,
     };
     for (const text of [
       "cum fac o reclamă care vinde?",
@@ -263,7 +263,9 @@ describe("întrebările despre reclame", () => {
       assert.equal(said.length, findings.length, text);
       findings.forEach(({ entry }, i) => {
         const known = lawStatus(entry);
-        const status = known ? words[known] : "nu are un studiu cu oameni numărați";
+        const status = known
+          ? words[known === "mic" ? smallBecause(entry)! : known]
+          : "nu are un studiu cu oameni numărați";
         assert.ok(said[i].startsWith(`Cât de sigur: ${status}. `), `${entry.id}: ${said[i]}`);
       });
     }
@@ -291,29 +293,31 @@ describe("întrebările despre reclame", () => {
       return leadProtocol(entry.protocols, entry.statut)!.cite;
     };
     assert.match(shown("autoritate"), /^Knoll/);
-    assert.match(shown("reactanta"), /^Brehm, Stires/);
+    assert.match(shown("reactanta"), /^Li & Shi/);
     assert.match(shown("usa-in-fata"), /^O’Keefe/);
   });
 
-  it("nu spun că o lege ține când studiul ei e mic și nerepetat, când ajută puțin sau când a încercat altceva", () => {
-    for (const [text, id] of [
-      ["Dacă îi fac clientului un cadou, cumpără apoi?", "reciprocitate"],
-      ["Vorbesc ca unul de-al lor sau rămân profesional?", "unitate"],
-      ["Merge frica în reclame?", "apel-frica"],
+  it("la o lege care nu ține sigur spun de ce: efect mic, o singură cercetare sau ceva asemănător", () => {
+    for (const [text, id, why] of [
+      ["Dacă îi fac clientului un cadou, cumpără apoi?", "reciprocitate", "o-data"],
+      ["Vorbesc ca unul de-al lor sau rămân profesional?", "unitate", "o-data"],
+      ["Merge frica în reclame?", "apel-frica", "efect"],
     ] as const) {
       const { reply, findings } = readTurn(text);
       const at = findings.findIndex(({ entry }) => entry.id === id);
       assert.ok(at >= 0, `${text} [${opened(text)}]`);
       const said = reply.split("\n").filter((line) => line.startsWith("Cât de sigur: "));
-      assert.match(
-        said[at],
-        /^Cât de sigur: ajută puțin sau s-a văzut într-un singur studiu\. /,
-        id,
-      );
+      assert.ok(said[at].startsWith(`Cât de sigur: ${smallWords[why]}. `), `${id}: ${said[at]}`);
     }
-    const { reply } = readTurn("De ce face copilul exact invers decât îi spun?");
-    assert.match(reply, /Cât de sigur: studii bune se contrazic\. /);
-    assert.doesNotMatch(reply, /ține la repetare|ține în studii/);
+    const why = (id: string) => smallBecause(entryById.get(id)!);
+    assert.equal(why("streak"), "asemanator"); // un card cu ștampile, nu șirul de zile din aplicație
+    assert.equal(why("primele-recenzii"), "efect"); // 96 de studii: se știe că mișcă puțin
+    assert.equal(why("prescurtari"), "o-data"); // opt studii, dar un singur articol
+    assert.equal(why("lux-incetinit"), "putine"); // 12 experimente într-un articol nu sunt o sinteză
+    assert.equal(why("viteza-raspunsului"), "putine");
+    assert.equal(why("ancorare"), undefined);
+    // Întrebată pe nume, legea își spune și ea cât de sigură e, nu doar studiul ei.
+    assert.match(readTurn("ce e apelul la frica?").reply, /Cât de sigur: are efect mic\./);
   });
 
   it("o reclamă la persoana întâi sau despre clienți se citește ca o reclamă", () => {

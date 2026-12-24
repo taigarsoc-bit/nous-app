@@ -178,7 +178,7 @@ function secMapF(doc, live) {
 const hitLawF = (hit) => {
   const e = hit && hitLaw(hit);
   return e
-    ? ` <a href="#lege-${esc(e.id)}">${esc(e.title)}</a> <span class="small">(${esc(hStWord(e.st))})</span>`
+    ? ` <a href="#lege-${esc(e.id)}">${esc(e.title)}</a> <span class="small">(${esc(hLawWord(e))})</span>`
     : "";
 };
 /* textul unei bucăți alese: „0-main”, „1-main” sau, la celelalte variante, „0-1” */

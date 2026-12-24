@@ -1,5 +1,5 @@
 import { getEntry } from "@/lib/nous/catalog";
-import { lawStatus, leadProtocol, sampleNote, statusLabel } from "@/lib/nous/protocol";
+import { lawLabel, leadProtocol, sampleNote } from "@/lib/nous/protocol";
 import { Kicker, Panel } from "@/components/nous/ui";
 
 export function Compare({ ids }: { ids: string[] }) {
@@ -35,14 +35,11 @@ export function Compare({ ids }: { ids: string[] }) {
       <div className="grid gap-3 md:grid-cols-2">
         {pair.map((entry) => {
           const lead = leadProtocol(entry.protocols, entry.statut);
-          const status = lawStatus(entry);
           return (
             <Panel key={entry.id}>
               <Kicker>{entry.kicker}</Kicker>
               <h2 className="mt-2 font-display text-2xl text-fg">{entry.title}</h2>
-              <p className="mt-2 font-mono text-xs text-accent">
-                {status ? statusLabel[status] : "Fără N"}
-              </p>
+              <p className="mt-2 font-mono text-xs text-accent">{lawLabel(entry) ?? "Fără N"}</p>
               <p className="nous-read mt-3 text-sm text-fg">
                 {lead ? sampleNote(lead.n) : "Nu e un protocol pe fișa asta."}
               </p>
