@@ -186,9 +186,11 @@ sunt de la clienți adevărați”).
      sunt scurte și învață din exemple întregi „înainte → după” (`R_EX`, din `reclame/intrebari.js`): cu cât au avut mai multe
      reguli de bifat, cu atât textul a ieșit mai șters. Scena e adevărată pentru cei mai mulți dintre oamenii pentru care e făcut
      materialul și nu-i ceartă; la un anunț pe care omul îl caută singur (o mașină, o chirie) nu e scenă, ci faptul pe care
-     ceilalți îl ascund, iar lângă o imagine fără niciun cuvânt sunt doar fapte: imaginea l-a oprit deja. Pagina respinge orice
-     variantă care aduce cifre, clienți, grabă, stoc, garanții sau promisiuni de sănătate pe care autorul nu le-a scris. O
-     socoteală din numerele lui rămâne, dacă o poate face și cititorul: „8 lecții, 480 de lei, adică 60 de lei lecția”;
+     ceilalți îl ascund, iar lângă o imagine fără niciun cuvânt sunt doar fapte: imaginea l-a oprit deja. Dintr-o variantă pleacă
+     fraza care aduce cifre, clienți, grabă, stoc, garanții sau promisiuni de sănătate pe care autorul nu le-a scris; dacă fără
+     ea nu mai stă în picioare, cade toată. Când ar cădea toate, se taie doar vorbele cu pricina („Cel mai bun rucsac din
+     România, 119 lei” → „Rucsac, 119 lei”), iar dacă nici așa nu se poate, se mai cere o dată. O socoteală din numerele lui
+     rămâne, dacă o poate face și cititorul: „8 lecții, 480 de lei, adică 60 de lei lecția”;
    - **un om alege orb.** Un AI îl joacă pe cel pentru care e făcut materialul, primește varianta autorului și pe cele
      curate, amestecate, și spune care l-a oprit, ce merită furat și unde l-a pierdut câștigătoarea. Pagina spune că e
      închipuit. La o pagină se compară primul ecran; o imagine fără text se bate doar cu cele noi între ele;

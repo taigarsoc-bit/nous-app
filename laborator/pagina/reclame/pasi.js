@@ -732,48 +732,200 @@ function adEarly(ctx, text) {
 }
 /* O frază care aduce ceva în plus pleacă singură, dacă restul stă în picioare fără ea: omul are nevoie de o variantă, nu de un
    refuz. Nu pleacă un preț și nici o frază de care se leagă cea de după ea; dacă rămâne prea puțin, null. byRow: la un
-   scenariu pleacă rândul, cu tot cu ce se vede. */
+   scenariu pleacă rândul, cu tot cu ce se vede. deep: au căzut toate variantele, deci se taie și în propoziție. */
 const R_LEANS =
   /^[\s„"«]*(?:de aceea|asa ca|asa|asta|astea|ea|el|ele|ei|dar|iar|si|ori|sau|altfel|apoi|acolo|atunci|nici|doar ca|pentru ca|fiindca)(?![a-z])/;
-function adPrune(piece, brought, byRow) {
-  const alone = (k, t) => brought({ head: "", body: "", act: "", [k]: t }).length > 0,
-    size = (x) => words(x.body).length,
-    rows = piece.body.split("\n").map((l) => (byRow ? [l] : splitLine(l))),
-    all = rows.flatMap((parts, i) => parts.map((t, j) => ({ t, i, j }))).filter((x) => x.t.trim()),
-    text = (gone) =>
-      rows
-        .map((parts, i) =>
-          parts
-            .filter((_, j) => !gone.some((x) => x.i === i && x.j === j))
-            .map((t) => t.trim())
-            .join(" "),
+/* o bucată care nu stă singură: depinde de cea dinainte sau de cea de după ea */
+const R_HANGS =
+    /^(?:ca|care|ci|fiindca|pentru ca|deoarece|unde|cand|daca|pana|desi|sa|nici|cu|la|din|de|pe|in)(?![a-z])/,
+  R_TIED = /^(?:ca|care|ci|fiindca|pentru ca|deoarece|nici)(?![a-z])/,
+  R_LINKS = /^(?:iar|dar|și|deci|așa că|așa)\s+/iu,
+  R_CALLS = [...Object.values(R_ASK), ...Object.values(R_SOFT)].join("|");
+/* „Ana: „De unde e?””, „— Vine azi?”: o replică scoasă lasă întrebarea fără răspuns */
+const R_REPLICA = /^\s*(?:[—–]\s|[^:\n]{1,25}:\s*[„"«])/;
+const adBig = (t) => t.replace(/^([\s„"«]*)(\p{Ll})/u, (_, a, b) => a + b.toUpperCase());
+/* Propoziția fără bucățile care aduc ceva; "" dacă ce rămâne nu se leagă. Se rupe la virgulă, la două puncte și la capăt, niciodată
+   într-o adresă sau într-un număr, iar ghilimelele rămân perechi. */
+const R_BITS = /([,;:]\s+|\s+[–—]\s+|[.!?…]+(?:\s+|$))/;
+function adDropBits(s, bad, at = R_BITS) {
+  const raw = s.split(at),
+    bits = raw
+      .filter((_, i) => i % 2 === 0)
+      .map((t, i) => ({ t, i, sep: raw[2 * i + 1] || "" }))
+      .filter((x) => x.t.trim()),
+    end = /[.!?…]+\s*$/.exec(s)?.[0].trim() || ".",
+    join = (kept) => {
+      const rows = kept.map((x) => {
+          const cutBefore = x !== bits[0] && !kept.includes(bits[bits.indexOf(x) - 1]);
+          /* „așa că” sau „iar” legau de bucata scoasă */
+          return { ...x, cutBefore, t: cutBefore ? x.t.replace(R_LINKS, "") : x.t };
+        }),
+        fold = (x) => foldKeep(x.t.trim());
+      if (
+        !rows.length ||
+        /* „dacă îți place” sau „că se termină” rămân în aer fără bucata de care țin */
+        rows.every((x) => R_HANGS.test(fold(x))) ||
+        rows.some((x) => x.cutBefore && R_TIED.test(fold(x))) ||
+        (rows.length < bits.length &&
+          rows.some((x) => /^nu (?:[a-z]+ )?(?:doar|numai) /.test(fold(x)))) ||
+        /* „O colegă a zis: „…””, „„…”, zice o vecină”: fără vorba ei nu mai spun nimic */
+        bits.some(
+          (x) => !kept.includes(x) && (/^[„"«]|[”"»]$/.test(x.t.trim()) || R_TELLER.test(fold(x))),
         )
-        /* rândurile goale dinainte rămân; unul golit acum nu lasă o gaură */
-        .filter((l, i) => l || !rows[i].some((t) => t.trim()))
-        .join("\n")
-        .trim(),
-    next = { head: piece.head, body: piece.body, act: piece.act };
-  if (next.head && alone("head", next.head)) next.head = "";
-  if (next.act && alone("act", next.act)) {
-    /* „Comandă azi, până nu se termină.” rămâne „Comandă azi.” */
-    const [ask] = next.act.split(/[,;:.!?]| [–—-] /);
-    if (!words(ask).length || alone("act", ask)) return null;
-    next.act = `${ask.trim()}.`;
+      )
+        return "";
+      const text = rows
+        .map((x, k) => (k < rows.length - 1 ? x.t + (x.sep || " ") : x.t))
+        .join("")
+        .replace(/[\s,;:–—]+$/, "")
+        .trim();
+      return (text.match(/[„«]/g) || []).length !== (text.match(/[”»]/g) || []).length || bad(text)
+        ? ""
+        : adBig(text) + end;
+    },
+    kept = bits.filter((x) => !bad(x.t));
+  if (kept.length < bits.length) return join(kept);
+  /* „Comandă azi, vine mâine”: niciuna singură, doar împreună */
+  for (const x of bits.length > 1 ? bits.toReversed() : []) {
+    const left = join(bits.filter((y) => y !== x));
+    if (left) return left;
   }
-  const gone = all.filter(
-    (x, n) =>
-      alone("body", x.t) && !moneyIn(x.t).length && !R_LEANS.test(foldKeep(all[n + 1]?.t || "")),
+  return "";
+}
+/* „Pleci cu cel mai bun rucsac din România: 119 lei” → „Pleci cu un rucsac: 119 lei”. Lauda pleacă, lucrul rămâne. */
+const R_TOP =
+  /(?<=^|[^\p{L}])(?:(\p{L}+) )?[Cc]e(l|a|i|le) mai \p{L}+ (?!(?:din|de|în|la|pe|cu|și|pentru|dintre)(?!\p{L}))(\p{L}{3,})(?: (?:din|de pe|de la) (?:\p{Lu}\p{L}+|țară|oraș|lume|piață|zonă|județ|cartier|planetă|internet)(?!\p{L}))?/gu;
+const adNoPraise = (s) =>
+  s
+    .replace(
+      /(?<=\p{L}{3} )(?:100 ?% natural\p{L}*|premium|garantat\p{L}*|certificat\p{L}*) ?(?=[^\p{L}]|$)/giu,
+      "",
+    )
+    .replace(/ +(?=[.,!?:;])/g, "")
+    .replace(R_TOP, (all, before, kind, what, at, whole) => {
+      const one = { l: "un ", a: "o " }[kind] || "",
+        front = whole.slice(0, at),
+        /* „Cel mai bun rucsac costă 119 lei” → „Un rucsac costă…”; la mai multe, „rucsacuri costă” n-ar mai fi corect */
+        verb = /^ (?!(?:de|cu|din|pentru|la|în|pe|și|sau)(?!\p{L}))\p{L}/u.test(
+          whole.slice(at + all.length),
+        );
+      if (
+        /* „Știi care e cel mai bun?” întreabă chiar de laudă; „nu e doar un rucsac, e cel mai bun rucsac” se sprijină pe ea */
+        /(?<!\p{L})care(?!\p{L})/iu.test(front) ||
+        flatR(front).includes(flatR(what)) ||
+        /* „la cel mai bun preț” și „în cea mai mare grabă” nu rămân în picioare fără laudă */
+        /^(?:la|in|de|pe|prin|sub|dintre|din)$/.test(foldKeep(before || "")) ||
+        (!before && ((at && !/[,;:.!?–—-]\s*$/.test(front)) || (verb && !one)))
+      )
+        return all;
+      if (before) return `${before} ${one}${what}`;
+      const t = verb ? one + what : what;
+      return at ? t : adBig(t);
+    });
+/* propoziția curățată: întâi fără laudă, apoi fără bucățile dintre virgule, la urmă fără ce vine după „și” */
+function adTry(s, bad, byRow) {
+  const plain = adNoPraise(s);
+  if (plain !== s && !bad(plain)) return plain;
+  if (byRow) return "";
+  return adDropBits(s, bad) || adDropBits(plain, bad) || adDropBits(s, bad, /(\s+și\s+)/iu);
+}
+/* cererea fără ce aduce în plus; dacă nu mai cheamă nicăieri, cererea scrisă de autor */
+function adAct(ctx, act, bad) {
+  const asks = (t) =>
+      rFind(adFlat(t).replace(/ la comanda /g, " "), R_CALLS).length > 0 ||
+      /\w\.(?:ro|com|eu|net|md)\b|\b0\d{3}/.test(t),
+    left = adTry(act, bad);
+  if (left && asks(left)) return left;
+  return (
+    adSents(adText(ctx.doc)).find(
+      (t) => asks(t) && words(t).length <= 15 && !moneyIn(t).length && !bad(t),
+    ) || ""
   );
-  next.body = text(gone);
-  if (all.length - gone.length < 2 || size(next) * 2 < size(piece) || brought(next).length)
+}
+function adPrune(ctx, piece, brought, byRow, deep) {
+  const bad = (k) => (t) => brought({ head: "", body: "", act: "", [k]: t }).length > 0,
+    size = (x) => words(x.body).length,
+    /* „1.” ține de rândul lui */
+    rows = piece.body.split("\n").map((l) =>
+      byRow
+        ? [l]
+        : splitLine(l).reduce((L, t) => {
+            if (/^\d{1,2}[.)]$/.test(L.at(-1) || "")) L[L.length - 1] += ` ${t}`;
+            else L.push(t);
+            return L;
+          }, []),
+    ),
+    all = rows.flatMap((parts, i) => parts.map((t) => ({ t, i }))).filter((x) => x.t.trim()),
+    next = { head: piece.head, body: piece.body, act: piece.act },
+    gone = new Set(),
+    leans = (x) => !!x && R_LEANS.test(foldKeep(x.t));
+  if (next.head && bad("head")(next.head)) next.head = "";
+  if (next.act && bad("act")(next.act)) {
+    next.act = adAct(ctx, next.act, bad("act"));
+    if (!next.act && !deep) return null;
+  }
+  for (const [n, x] of all.entries()) {
+    if (gone.has(x) || !bad("body")(x.t)) continue;
+    const better = deep ? adTry(x.t, bad("body"), byRow) : "";
+    if (better && (words(better).length > 2 || moneyIn(better).length)) {
+      x.t = better;
+      continue;
+    }
+    if (moneyIn(x.t).length || (leans(all[n + 1]) && !deep)) {
+      if (deep) return null;
+      continue;
+    }
+    gone.add(x);
+    for (let k = n + 1; deep && leans(all[k]); k++)
+      if (moneyIn(all[k].t).length) return null;
+      else gone.add(all[k]);
+    /* întrebarea pleacă odată cu răspunsul ei */
+    for (let k = n - 1; /\?["”»]?\s*$/.test(all[k]?.t || "") && !gone.has(all[k]); k--)
+      if (moneyIn(all[k].t).length) return null;
+      else gone.add(all[k]);
+    if (rows.filter((r) => R_REPLICA.test(r[0] || "")).length > 1 && R_REPLICA.test(rows[x.i][0]))
+      return null;
+    /* „Trei motive:”, urmat de două, ar fi o greșeală */
+    const head = all.slice(0, n).find((y) => !gone.has(y) && y.t.search(R_COUNTED) >= 0);
+    if (head && !(deep && /:\s*$/.test(head.t))) return null;
+    if (head) gone.add(head);
+  }
+  const rest = rows
+      .map((parts, i) => ({
+        empty: !parts.some((t) => t.trim()),
+        t: all
+          .filter((x) => x.i === i && !gone.has(x))
+          .map((x) => x.t.trim())
+          .join(" "),
+      }))
+      /* rândurile goale dinainte rămân; unul golit acum nu lasă o gaură */
+      .filter((r) => r.t || r.empty)
+      .map((r) => r.t)
+      .join("\n")
+      .trim(),
+    left = all.length - gone.size;
+  next.body = gone.size ? adRenumber(rest, piece.body) : rest;
+  if (
+    deep ? size(next) < 3 || size(next) * 3 < size(piece) : left < 2 || size(next) * 2 < size(piece)
+  )
     return null;
+  if (brought(next).length) return null;
   /* nici numele ideii nu mai vorbește despre ce a plecat */
   return {
     ...next,
-    ...(alone("body", piece.idea) ? { idea: cut(next.head || next.body, 160) } : {}),
+    ...(bad("body")(piece.idea) ? { idea: cut(next.head || next.body, 160) } : {}),
   };
 }
-function readPiece(x, ctx, onImage, src = adSource(ctx.doc)) {
+/* o listă din care a plecat un rând se numără din nou: 1, 2, 3 */
+function adRenumber(body, was) {
+  const row = /^(\s*)(\d{1,2})([.)]\s)/gm;
+  let n = Number([...was.matchAll(row)][0]?.[2]) - 1;
+  return body.replace(row, (_, a, d, z) => {
+    n = Number(d) === 1 ? 1 : n + 1;
+    return `${a}${n}${z}`;
+  });
+}
+function readPiece(x, ctx, onImage, src = adSource(ctx.doc), deep = false) {
   if (!isObj(x) || !txtOf(x.text)) return null;
   const tidy = (t, gap) =>
       String(t)
@@ -785,7 +937,7 @@ function readPiece(x, ctx, onImage, src = adSource(ctx.doc)) {
     /* emoji doar dacă are și autorul */
     calm = R_EMOJI.test(adText(ctx.doc))
       ? (t) => t
-      : (t) => t.replace(R_EMOJI_ALL, "").replace(/ +$/gm, "").trim(),
+      : (t) => t.replace(R_EMOJI_ALL, "").replace(/ {2,}/g, " ").replace(/ +$/gm, "").trim(),
     head = calm(cut(txtOf(x.titlu) || "", 160)),
     body = calm(adOnce(head, tidy(x.text, page ? "\n" : "\n\n"))),
     whole = (rows) => [body, rows.join("\n")].filter(Boolean).join("\n\n").slice(0, 6000),
@@ -811,7 +963,7 @@ function readPiece(x, ctx, onImage, src = adSource(ctx.doc)) {
   }
   piece.body = whole(below);
   if (no.length) {
-    const left = adPrune(piece, brought, ctx.kind === "reclama-video");
+    const left = adPrune(ctx, piece, brought, ctx.kind === "reclama-video", deep);
     if (left) Object.assign(piece, left);
     else piece.no = no;
   }
@@ -821,10 +973,14 @@ function readPiece(x, ctx, onImage, src = adSource(ctx.doc)) {
 /* Variantele. Cele curate stau în față: până alege omul, prima dintre ele e cea principală. `due` spune ce mai e de
    făcut (alegerea sau varianta finală), ca reluarea să ceară doar atât. */
 function readRewrite(v, ctx) {
-  const list = (Array.isArray(v.variante) ? v.variante : [])
-      .slice(0, 6)
-      .map((x) => readPiece(x, ctx, null))
-      .filter(Boolean),
+  const all = (deep) =>
+      (Array.isArray(v.variante) ? v.variante : [])
+        .slice(0, 6)
+        .map((x) => readPiece(x, ctx, null, undefined, deep))
+        .filter(Boolean),
+    whole = all(),
+    /* au căzut toate: omul primește una curățată în propoziție, nu un refuz */
+    list = whole.length && whole.every((x) => x.no) ? all(true) : whole,
     [main, ...alts] = [...list.filter((x) => !x.no), ...list.filter((x) => x.no)];
   if (!main) return null;
   return {
@@ -1437,7 +1593,19 @@ async function stepRewriteR(ctx, only) {
         r = search
           ? await ask(rewritePromptG(ctx), "Claude scrie titlurile…")
           : await adTwice(ctx, ask);
-      const R = (search ? readSet : readRewrite)(r.v, ctx);
+      let R = (search ? readSet : readRewrite)(r.v, ctx);
+      /* nici curățată nu stă în picioare niciuna: se mai cere o dată, cu motivul lângă ea */
+      if (R?.main?.no && !ctx.rl)
+        try {
+          const again = await ask(
+              rewritePromptR(ctx, 0, `aducea ${R.main.no.join("; ")}`),
+              "Claude scrie alte variante…",
+            ),
+            next = readRewrite(again.v, ctx);
+          if (next && !next.main.no) R = next;
+        } catch (err) {
+          rlMark(ctx, err);
+        }
       if (!R) throw { message: search ? "n-a venit niciun titlu bun" : "n-a venit niciun text" };
       /* dacă au venit toate trei, a lipsit doar lista cu ce s-a scos */
       stopped = r.cut && (search || R.alts.length < 2);

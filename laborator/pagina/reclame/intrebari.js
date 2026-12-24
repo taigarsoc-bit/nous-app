@@ -870,7 +870,8 @@ ${R_LOCURI_ANUNT[loc] ? `${R_LOCURI_ANUNT[loc]}\n` : ""}2. "randuri": zece prime
       : `1. Alegi un singur om și o singură clipă din ziua lui în care lucrul ăsta îi prinde bine. O recunoaște pe loc, cu un zâmbet sau cu un oftat: „asta sunt eu”.
 ${rFrom(doc, loc)}2. "randuri": zece prime rânduri, cel mult 10 cuvinte fiecare, din locuri diferite: clipa lui; ce miroase, ce aude, ce simte în palmă; o întrebare la care se prinde; munca din spate; ce pățește azi; gluma. Rândul bun se vede cu ochii minții, se pricepe din prima și îl face să zâmbească sau să ofteze. O glumă pe care trebuie s-o descifreze pierde. La fel, rândul care explică, laudă sau spune cum se folosește lucrul.
 3. "variante": alegi trei dintre rânduri, care n-au nimic în comun, și scrii sub fiecare textul întreg. O singură scenă, în cel mult două rânduri, adevărată pentru cei mai mulți dintre ei; râzi cu omul, nu de el. Restul sunt fapte. Faptele autorului rămân toate, cu forța lor: „arde 40 de ore” nu devine „arde mult”. O cifră greu de cântărit o pui lângă ceva știut, dar numai dacă se înțelege pe loc. O socoteală o scrii doar dacă se văd lângă ea numerele din care iese.`;
-function rewritePromptR(ctx, loc = -1) {
+/* no = de ce au căzut toate variantele scrise adineauri, când se mai cere o dată */
+function rewritePromptR(ctx, loc = -1, no = "") {
   const { doc } = ctx,
     any = isAny(doc.kind);
   return `Ești cel mai bun om de ${any ? "scris" : "reclamă"} pe care l-a avut vreodată cel care a făcut materialul de mai jos și ești de partea lui. Îi dai textul pe care l-ar fi scris el într-o zi foarte bună. Scrii TREI variante: un om ca acela pentru care sunt făcute le citește amestecate, pe telefon, alături de cea de acum, și alege una. Cine e corect, dar uitat, pierde.
@@ -880,7 +881,7 @@ CUM SCRII
 ${rCum(doc, loc, adMute(ctx))}
 4. Tai ce omul știe deja: cum se face un ceai, cum se apasă un buton, ce pui într-o geantă. Apoi citești cu voce tare: ce n-ar spune nimeni cu gura spui altfel.
 5. Vorbești ca autorul: „tu” sau „voi”, cum a ales el, cu vorba lui caldă, dacă o are. Fără hashtaguri, emoji, „descoperă”, „nu rata” și „nu X, ci Y”.
-${rSwap(ctx)}
+${rSwap(ctx)}${no ? `\nVariantele scrise adineauri au fost aruncate toate, fiindcă prima ${no}. Asta nu intră nici în text, nici în titlu, nici în cerere: spui același lucru fără ea, cu prețul și faptele din material.` : ""}
 
 EXEMPLE, de la alte lucruri. Iei îndrăzneala și ritmul, nu cuvintele:
 ${rExamples(doc, adMute(ctx))}

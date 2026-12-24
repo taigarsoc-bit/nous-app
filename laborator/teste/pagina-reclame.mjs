@@ -466,6 +466,23 @@ export function adCases({ check, open, idle, done, again, failed, analyse, clip 
       await done(tab);
     },
   );
+  check(
+    "reclamă: când toate variantele aduc clienți inventați, omul tot primește una",
+    async () => {
+      const tab = await open("?ms=5&sm=badcut");
+      await start(tab, { image: await picture(tab) });
+      assert.deepEqual(await failed(tab, "ads"), []);
+      const { rewrite } = (await saved(tab)).analysis,
+        good = [rewrite.main, ...rewrite.alts].filter((x) => !x.no);
+      assert.ok(!rewrite.main.no && good.length > 2);
+      for (const x of good) {
+        assert.match(x.body, /119 lei/);
+        assert.doesNotMatch(x.body, /5\.000|, *\./);
+      }
+      assert.ok(await tab.locator("#sec-rewrite [data-ad-copy='0']").count());
+      await done(tab);
+    },
+  );
   check("reclamă: fără fișă, varianta rămâne întreagă, iar reluarea cere doar fișa", async () => {
     const tab = await open("?ms=5&sm=fisafail");
     await start(tab, { image: await picture(tab) });
