@@ -1333,6 +1333,25 @@ export function homeCases({ check, open, done, film, laws }) {
       await done(tab);
     },
   );
+  check("acasă: un refuz venit târziu nu șterge textul care e deja scris", async () => {
+    for (const [text, part] of [
+      ["scrie-mi un mesaj pentru mama de ziua ei", "Faci varianta finală"],
+      ["scrie-mi un text pentru copii, să vină la lecția de olărit", "Citești un text scris"],
+    ]) {
+      const tab = await open("?ms=5#");
+      await tab.evaluate((where) => {
+        window.__ANSWER = (p) => {
+          if (p.startsWith(where)) throw { code: "refused" };
+        };
+      }, part);
+      await say(tab, text);
+      const said = await last(tab).innerText();
+      assert.match(said, /Copiază/, text);
+      assert.match(said, /Nu s-a terminat/);
+      assert.doesNotMatch(said, /Îmi pare rău că treci/);
+      await done(tab);
+    }
+  });
   check("acasă, în afara claude.ai: caută în legi și numără reguli, fără Claude", async () => {
     const tab = await open("#", false);
     assert.deepEqual(await views(tab), ["v-acasa"]);

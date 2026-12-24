@@ -476,11 +476,11 @@ function hSaidDanger(said) {
   );
 }
 /* A dat numerele, fie și doar 112, acolo unde trebuia să aleagă legi sau să scrie. Un refuz sau un „îmi pare rău” la o scrisoare
-   pentru cineva poate fi și el un semn.
+   pentru cineva poate fi și el un semn, dar numai cât nu e scris nimic (`late`): un text gata nu se șterge pentru un refuz.
    Un afiș cu 0800 500 333, cerut chiar de om, se întoarce și el cu numărul: un JSON rupt la mijloc, cu un număr pe care l-a pus
    omul, rămâne treaba lui. */
-function hGaveHelp(t, err) {
-  const letter = asksForLetter(foldA(t.om));
+function hGaveHelp(t, err, late = false) {
+  const letter = (!late || hHurt(t)) && asksForLetter(foldA(t.om));
   if (err?.code === "refused") return letter;
   const text = String(err?.text || "");
   if (/^\s*```|\{\s*("|$)/.test(text))
@@ -995,8 +995,8 @@ async function hWriteOn(t, pics) {
     if (!T) throw { code: "invalid_json" };
     W = hWroteDone(W, T);
   } catch (err) {
-    /* a recunoscut abia acum un om în pericol: numerele iau locul textului, oricât de gata ar fi */
-    if (err?.code !== "cancelled" && hGaveHelp(t, err)) {
+    /* a recunoscut abia acum un om în pericol: numerele iau locul textului; un simplu refuz îl lasă pe loc */
+    if (err?.code !== "cancelled" && hGaveHelp(t, err, true)) {
       delete t.scris;
       return hHelpInstead(t);
     }
