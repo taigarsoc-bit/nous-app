@@ -32,6 +32,8 @@ const names = [
   "openChecksF",
   "lostF",
   "againF",
+  "recapF",
+  "toldF",
   "tillF",
   "bareOpenF",
   "editsOf",

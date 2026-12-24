@@ -228,6 +228,35 @@ describe("variantele, omul și varianta finală", () => {
     );
     assert.doesNotMatch(end, /O primă propoziție|Omul se numea Toma/);
   });
+  // În probe, finalul care repeta un sfat auzit cu jumătate de minut înainte plăcea singur și enerva la capătul filmului.
+  it("finalul nu spune încă o dată ce s-a auzit chiar înaintea lui, iar cel care alege aude tot ultimul minut", async () => {
+    const again = {
+      ideea: "Apa e mai jos",
+      din: [52, 53],
+      text: "Apa n-a plecat departe. Iese la doi kilometri mai jos, într-un izvor de unde beau trei sate.",
+    };
+    const one = lake();
+    await one.run("stepOpenF", {
+      ...good,
+      variantele: variants(undefined, [last, again]),
+      finala: { ...final, final: { ...last, text: `${last.text.split("? ")[0]}? ${again.text}` } },
+    });
+    const [vars, , end, fin] = one.asked.map((x) => x.prompt);
+    assert.match(vars, /propozițiile \d+–54\) e încă în urechea omului/);
+    assert.match(end, /Chiar acum s-a auzit: „Ilinca a cerut hârtiile[^]*din lacul lui Toma\.”/);
+    assert.match(
+      fin,
+      /la varianta 2: spune încă o dată ce s-a auzit chiar înaintea lui \(propozițiile 52, 53\)/,
+    );
+    assert.doesNotMatch(fin, /la varianta 1: spune încă o dată/);
+    assert.equal(one.A.open.end.main.t, last.text);
+    assert.match(one.A.open.refused.at(-1).r, /încă o dată ce se auzise chiar înainte/);
+    // O vorbă scurtă care se întoarce e ecou, nu recapitulare.
+    const F = page.fx({ raw: story, analysis: {} });
+    const said = (t) => page.recapF(F, { a: 55, b: 56 }, t);
+    assert.deepEqual(said("Primul spunea ora. Tu ce ai fi scris?"), []);
+    assert.deepEqual(said(again.text), [52, 53]);
+  });
   it("un rând din restul filmului nu e de furat: se aude oricum", async () => {
     const one = lake();
     const omul = (prompt) => {
@@ -347,11 +376,16 @@ describe("variantele, omul și varianta finală", () => {
     assert.match(one.A.open.refused.at(-1).r, /cifră care nu e în script \(77\)/);
     assert.equal(one.state("open").s, "ok");
   });
-  it("la un film prea scurt pasul e sărit și nu costă nimic", async () => {
+  it("la un film prea scurt sau fără puncte pasul e sărit, spune de ce și nu costă nimic", async () => {
     const one = lake({}, "Lacul a plecat. Nimeni nu l-a văzut.");
     assert.deepEqual(await one.run("stepOpenF", good), []);
     assert.equal(one.state("open").s, "skip");
+    assert.match(one.state("open").m, /prea scurt/);
     assert.deepEqual(page.failedF(one.doc), []);
+    // O subtitrare lipită fără semne nu are propoziții din care să se vadă unde se termină salutul.
+    const flat = lake({}, story.replace(/[.,!?…„”:\n]+/g, " ").toLowerCase());
+    assert.deepEqual(await flat.run("stepOpenF", good), []);
+    assert.match(flat.state("open").m, /pune punct la capătul propozițiilor/);
   });
 });
 
@@ -564,6 +598,46 @@ Dacă vreți lista mea, linkul e în descriere. Mulțumesc că v-ați uitat pân
       /^Mă întorc la domnul cu folia\. Am sunat eu la medicul de gardă\. Fetița avea o viroză\./,
     );
   });
+  it("dacă deschiderea se întoarce la varianta dinainte, din scena de mai târziu lipsește doar ce spune și ea", async () => {
+    const short = scene.split(" „Atunci")[0],
+      end = "Folia aia cu patru pastile…";
+    const one = film(raw, { title: "Antibioticele din sertar" });
+    await one.run("stepOpenF", {
+      variantele: {
+        deschideri: [{ ideea: "x", text: short }],
+        finaluri: [{ ideea: "y", text: end }],
+      },
+      omul: picks("Scoate din buzunar", "Folia aia"),
+      finala: { deschidere: { text: scene }, final: { text: end } },
+      legătura: join(),
+    });
+    assert.equal(one.A.open.echo.b, at("„Atunci"));
+    const no = (p) =>
+      lines(
+        ...[...p.matchAll(/^(\d+)\. \[([^\]]+)\](.*)$/gm)].map((m) => ({
+          i: +m[1],
+          v: m[2] === "deschidere nouă" && m[3].includes("„Atunci") ? "altfel" : "la fel",
+        })),
+      );
+    await one.run("stepRewriteF", { textul: nothing, verificarea: no });
+    assert.deepEqual([one.A.open.back, one.A.open.main.t], ["castig", short]);
+    assert.match(
+      page.filmPlain(one.doc),
+      /GHIȘEU\n\nDomnul își ținea fetița de mână, cu folia gata scoasă\. „Atunci îi dau din astea”, a zis\. Am sunat/,
+    );
+  });
+  it("scena se recunoaște și când deschiderea o spune cu alte verbe", async () => {
+    const text = raw.replace(
+      "Voia amoxicilină pentru ea.",
+      "Voia amoxicilină pentru ea. I-am zis că fără rețetă nu pot.",
+    );
+    const heard = scene
+      .replace("cere amoxicilină pentru ea", "vrea amoxicilină pentru ea")
+      .replace("Scoate", "Îi zic că fără rețetă nu pot. Scoate");
+    const F = page.fx({ raw: text, analysis: {} });
+    const said = (start) => page.toldF(F, at(start, text), heard, 0.6);
+    assert.deepEqual(["Voia", "I-am zis", "Am sunat"].map(said), [true, true, false]);
+  });
   it("un pas pentru cel care se uită nu pleacă de la locul lui, chiar dacă s-a auzit la început", async () => {
     const step = (x) =>
       raw
@@ -575,6 +649,12 @@ Dacă vreți lista mea, linkul e în descriere. Mulțumesc că v-ați uitat pân
     const one = await pills(join({ reluare }), undefined, text);
     assert.equal(one.A.open.echo, undefined);
     assert.match(page.filmPlain(one.doc), /GHIȘEU\n\nCăutați în sertar o folie începută/);
+  });
+  it("două vorbe risipite prin film nu sunt o scenă spusă de două ori", async () => {
+    const F = page.fx({ raw, analysis: {} });
+    const heard = (t) => page.againF(F, { a: 1, b: 4, main: { t } }).length;
+    assert.equal(heard(scene) > 1, true);
+    assert.equal(heard("Un antibiotic omoară bacterii. Fetița avea o viroză."), 0);
   });
   it("într-un interviu nu cere nicio legătură: invitatul răspunde cu vorbele lui", async () => {
     const say = "Garda e de 12 ore, iar oamenii închid repede când sună. ".repeat(20);
@@ -595,6 +675,32 @@ Dacă vreți lista mea, linkul e în descriere. Mulțumesc că v-ați uitat pân
     assert.deepEqual(steps, ["variantele", "omul", "omul", "finala"]);
     assert.equal(show.state("open").s, "ok");
     assert.deepEqual(page.againF(page.fx(show.doc), show.A.open), []);
+    assert.match(show.asked[0].prompt, /Vorbește Ana, gazda: .*o singură propoziție a invitatului/);
+  });
+  it("gazda nu-i ia invitatului toată povestea din gură", async () => {
+    const say = "Garda e de 12 ore, iar oamenii închid repede când sună. ".repeat(20);
+    const show = film(
+      `Ana: Bună și bine ați venit! Astăzi stăm de vorbă cu Radu, paramedic de 13 ani. Radu, bine ai venit!\n\nRadu: Mulțumesc. ${say}\n\nAna: Ai un caz pe care nu îl uiți?\n\nRadu: O fetiță de 9 ani număra la telefon. Când am intrat, încă număra. Nu s-a oprit când ne-a văzut.\n\nAna: Mulțumesc, Radu. Abonați-vă și pe curând!`,
+      { title: "De vorbă cu un paramedic" },
+    );
+    const one = "O fetiță numără la telefon. „Când am intrat, încă număra.” Radu, bine ai venit!",
+      two =
+        "O fetiță numără. „Când am intrat, încă număra. Nu s-a oprit când ne-a văzut.” Radu, bine ai venit!",
+      bye = "Mulțumesc, Radu. Fetița încă număra.";
+    await show.run("stepOpenF", {
+      variantele: {
+        deschideri: [two, one].map((text) => ({ ideea: "x", text })),
+        finaluri: [{ ideea: "y", text: bye }],
+      },
+      omul: picks("O fetiță numără la telefon", bye),
+      finala: { deschidere: { text: two }, final: { text: bye } },
+    });
+    assert.match(
+      show.asked.at(-1).prompt,
+      /la varianta 1: ia din gura invitatului mai mult de o propoziție/,
+    );
+    assert.equal(show.A.open.main.t, one);
+    assert.match(show.A.open.refused.at(-1).r, /lua din gura invitatului o poveste/);
   });
   it("omul află ce nu mai e nicăieri în film, mai ales unde îl trimitea finalul", async () => {
     const one = await pills(join(), "Folia aia e și la tine în sertar?");
@@ -880,6 +986,15 @@ describe("deschiderea aleasă și restul textului", () => {
     await one.run("stepOpenF", good);
     return one;
   };
+  // „JOI” scrie doar în titlul capitolului: fără el, al doilea Claude credea că ziua e inventată și arunca deschiderea.
+  it("al doilea Claude vede și din ce capitol vine fiecare scenă", async () => {
+    const one = await ready();
+    await one.run("stepRewriteF", { textul: nothing, verificarea: same });
+    assert.match(
+      one.asked.at(-1).prompt,
+      /\[deschidere nouă\][^\n]*DIN FILM: \[capitolul „CINE A VĂZUT ULTIMUL APA\?”\] \d+\. /,
+    );
+  });
   it("bucățile n-o ating: Claude o știe, iar o schimbare trimisă acolo e lăsată deoparte", async () => {
     const one = await ready();
     const edits = lines(

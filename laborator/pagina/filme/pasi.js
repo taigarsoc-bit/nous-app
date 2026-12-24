@@ -1197,7 +1197,7 @@ ${M ? `CAPITOLELE: ${M.ch.map((q, i) => `${i + 1}. ${chName(ctx.doc, i)}${q?.abo
 - Doar când omul care ascultă o simte: vede ceva ce nu vedea, pricepe ce i se întâmplă cuiva sau vrea să afle ce urmează. Dacă propoziția nouă nu e mai tare decât cea veche, n-o trimiți.
 - Vorba care cuprinde tot („a fost greu”, „mai multe probleme”) devine lucrul care se vede, dacă filmul îl știe. Explicația merge până la „și ce dacă?”.
 - Propoziția cea mai tare dintr-un paragraf rămâne singură sau ultima. Ce vine după ea și o explică se taie. Amănuntul care se vede („ceasul merge două minute înainte”) și vorba scurtă pe care omul ar repeta-o altcuiva nu se taie niciodată: ele rămân în minte, nu concluzia.
-- Un capitol se oprește cu o clipă înainte să se afle ce urmează: tai încheierea, nu adaugi un anunț.
+- Un capitol se oprește cu o clipă înainte să se afle ce urmează: tai încheierea, nu adaugi un anunț.${F.parts.some((p) => p.h != null) ? "\n- Titlurile de capitol se văd în script, dar în film nu se aud. Când prima propoziție de sub unul nu se înțelege fără el („Se udă o dată pe săptămână.” sub „CACTUSUL”), spui în ea despre ce e vorba: „Cactusul se udă o dată pe săptămână.”" : ""}
 - Adaugi doar un lucru din film care îl face să vadă sau să priceapă. O propoziție care doar leagă, promite sau întreabă publicul („Ce credeți că scria?”, „Și ea cum a reușit?”, „Rămâne de văzut”, „Aici e capcana”) sună a prezentator care îl ține cu forța: n-o scrii.
 - Nu-i pui autorului în gură un sfat, un îndemn sau un termen pe care nu-l dă el în film („Diseară scoate foliile din sertar”, „Alegeți ziua și ora”).
 - Nu îndulcești și nu te aperi: ce spune autorul sigur rămâne sigur, fără „din câte știu”, „mi s-a părut”, „orientativ” sau „potrivit…”. Ce spune el cu „poate” rămâne cu „poate”.
@@ -2651,7 +2651,11 @@ ${L.map((e, i) => {
       e.from,
     )
       .filter((p) => p < e.a || p > e.b)
-      .map((p) => `${p}. ${cut(q(p, p), 200)}`)
+      .map((p, i, L) => {
+        /* ziua sau anul stau uneori doar în titlul capitolului („JOI”), deci și el e din film */
+        const h = (k) => F.parts.find((x) => x.h != null && k >= x.from && k <= x.to)?.name;
+        return `${h(p) && (!i || h(p) !== h(L[i - 1])) ? `[capitolul „${h(p)}”] ` : ""}${p}. ${cut(q(p, p), 200)}`;
+      })
       .join(" ")} | NOU: ${e.t.replace(/\s+/g, " ")}`;
   return `${i + 1}. [${e.op === "adauga" ? "adaugă" : e.op === "taie" ? "taie" : "schimbă"}] ${[
     `ÎNAINTE: ${cut(q(a - 2, a - 1), 260) || "(începutul filmului)"}`,
@@ -2704,7 +2708,7 @@ EXCEPȚIE: la schimbările de mai jos s-a găsit pe internet o sursă, iar edito
 ${L.join("\n")}`
     : "";
 };
-/* Întoarce schimbările bune; cele care schimbă un fapt pleacă la „respinse”, cele nesigure rămân însemnate („q”). Ce n-a primit răspuns rămâne neverificat (fără „k”), iar „err” spune de ce. */
+/* Întoarce schimbările bune; cele care schimbă un fapt pleacă la „respinse”, cele nesigure rămân însemnate („q”). O tăietură nesigură pleacă și ea: propoziția scoasă nu se mai vede, deci omul n-ar avea ce verifica. Ce n-a primit răspuns rămâne neverificat (fără „k”), iar „err” spune de ce. */
 async function verifyEdits(ctx, edits, no) {
   const L = edits.filter((e) => !e.k),
     src = factBad(ctx.A);
@@ -2748,6 +2752,11 @@ async function verifyEdits(ctx, edits, no) {
         out.add(e);
         if (e.own) e.own.no = w || "schimba un fapt";
         else no = no.concat([noOf(e, "schimba faptele" + (w ? ": " + w : ""))]);
+        continue;
+      }
+      if (g === 1 && e.op === "taie" && !e.own) {
+        out.add(e);
+        no = no.concat([noOf(e, "poate scotea ceva de care e nevoie" + (w ? ": " + w : ""))]);
         continue;
       }
       for (const x of [e, e.own].filter(Boolean)) {
