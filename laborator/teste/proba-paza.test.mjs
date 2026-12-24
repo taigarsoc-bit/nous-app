@@ -337,6 +337,39 @@ describe("lauda autorului, fără dovadă, nu rămâne în varianta mai puternic
       /^Am lăsat pe dinafară „Cel mai bun rucsac din România”[^]*deja pusă, schimb-o/,
     );
   });
+  it("aceeași laudă, cu alte terminații sau cu numărul în litere, pleacă și ea", () => {
+    const cream = praised("Creme unice în lume, 100% naturale. Cremă de mâini, 30 ml, 119 lei.", [
+      "unice în lume",
+      "100% naturale",
+    ]);
+    for (const text of ["Unică în lume.", "100% naturală.", "100 % naturale."])
+      assert.equal(
+        read(cream, `${text} Mâinile nu mai strâng. 30 ml, 119 lei.`).body,
+        "Mâinile nu mai strâng. 30 ml, 119 lei.",
+        text,
+      );
+    const tea = praised("Slăbești 5 kg în 2 săptămâni. Ceai verde, 119 lei.", []);
+    tea.analysis.claims.items = [
+      { ce: "Slăbești 5 kg în 2 săptămâni", fel: "sănătate", risc: "mare" },
+    ];
+    for (const text of ["Minus 5 kg în două săptămâni.", "Cu 5 kg mai puțin în 2 săptămâni."])
+      assert.equal(
+        read(tea, `${text} Ceai verde, cald, seara, pe canapea. 119 lei cutia.`).body,
+        "Ceai verde, cald, seara, pe canapea. 119 lei cutia.",
+        text,
+      );
+  });
+  it("„cel mai mic preț din ultimele 30 de zile” e rândul cerut de lege, nu lauda lui", () => {
+    const d = praised(
+      "Cel mai mic preț din oraș! Rucsac 119 lei în loc de 149 lei. Comandă de pe site.",
+      ["Cel mai mic preț din oraș"],
+    );
+    Object.assign(d, { price: { now: "119", old: "149", min30: "149" }, confirm: { pret: true } });
+    const text =
+      "Mâinile rămân libere. 119 lei în loc de 149 lei (cel mai mic preț din ultimele 30 de zile).";
+    assert.deepEqual([read(d, text).no, read(d, text).body], [undefined, text]);
+    assert.match(String(read(d, "Cele mai mici prețuri din oraș: 119 lei.").no), /fără dovadă/);
+  });
   it("un citat ales prost de cine a judecat nu oprește variantele și nu se arată ca risc", () => {
     const d = praised(RAW, []);
     d.analysis.rules = [

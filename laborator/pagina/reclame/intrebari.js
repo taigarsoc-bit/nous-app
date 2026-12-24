@@ -580,24 +580,68 @@ function adOut(ctx) {
 }
 /* are în ea o laudă sau o promisiune de sănătate pe care o recunoaște și pagina, nu doar cine a citit textul */
 const adLoud = (t) => rFind(adFlat(t), `${R_PROOF}|${R_PRAISE}|${R_HEALTH}`).length > 0;
-/* Ce trebuia să iasă din textul autorului și e tot în varianta nouă: propoziția lui sau lauda din ea („cel mai bun”). Un citat
-   ales prost („Comandă de pe site”) nu oprește nimic: fie are o laudă în el, fie e o promisiune din lista celor riscante. */
+/* Laudele cu „cel mai” dintr-un text turtit, pe rădăcini: „cele mai bune rucsacuri” laudă la fel ca „cel mai bun rucsac”. „Cel mai mic
+   preț din ultimele 30 de zile” nu e aici: îl cere legea lângă o reducere (R_PROOF). */
+const adMost = (flat) =>
+  [
+    ...flat.matchAll(
+      new RegExp(` (?=(?:${R_PROOF})(?= ))(ce(?:l|a|i|le) mai ([a-z]+))(?: ([a-z]+))?`, "g"),
+    ),
+  ].map(([, t, how, what = ""]) => ({ t, how: radacina(how), what: radacina(what) }));
+/* la o măsură contează și lucrul: „cel mai mic preț” nu e „cel mai mic buzunar” */
+const R_SIZES = /^(?:mic|mar|scurt|lung|usor|usoar|gre|nou|inalt)/;
+/* Vorba asta a autorului (said) e și în text, chiar cu alte terminații, cu numărul scris în litere sau întoarsă? Întoarce cum e
+   scrisă acolo; "" dacă a plecat. */
+function adAgain(text, said) {
+  const flat = adFlat(text),
+    figures = (t) => foldKeep(t).replace(R_SPELL, (m) => NUMV[m] ?? numVals(m)[0] ?? m),
+    keys = (t) =>
+      adNums(t)
+        .filter((x) => x.u && x.u !== "lei")
+        .map(adNumKey);
+  if (flatR(text).includes(flatR(said))) return said;
+  const most = adMost(adFlat(said));
+  if (most.length)
+    return (
+      adMost(flat).find((x) =>
+        most.some(
+          (y) => x.how === y.how && (!R_SIZES.test(x.how) || !x.what || potrivesc(x.what, y.what)),
+        ),
+      )?.t || ""
+    );
+  const word = rFind(adFlat(said), `${R_PROOF.replace("|100 ?%", "")}|${R_HEALTH}`).find((m) =>
+    flat.includes(` ${m} `),
+  );
+  if (word) return word;
+  const rows = adSents(text),
+    [same] = adTelling(rows.map(figures), figures(said)),
+    want = keys(said),
+    thin = want.filter((k) => k.startsWith("greu") && rFind(adFlat(said), R_HEALTH).length),
+    /* „minus 5 kg în două săptămâni” promite la fel ca „slăbești 5 kg în 2 săptămâni” */
+    at =
+      same ??
+      rows.findIndex((s) => {
+        const has = keys(s);
+        return (
+          (want.length > 1 && want.every((k) => has.includes(k))) ||
+          thin.some((k) => has.includes(k))
+        );
+      });
+  return at >= 0 ? rows[at] : "";
+}
+/* Ce trebuia să iasă din textul autorului și e tot în varianta nouă. Un citat ales prost („Comandă de pe site”) nu oprește nimic:
+   fie are o laudă în el, fie e o promisiune din lista celor riscante. */
 function adStill(ctx, text) {
-  const now = flatR(text),
-    flat = adFlat(text),
-    loud = `${R_PROOF.replace("|100 ?%", "")}|${R_HEALTH}`,
-    claims = adUnproven(ctx.doc)
-      .filter((c) => c.risc === "mare" && adRisky(c))
-      .map((c) => flatR(c.ce));
-  return adOut(ctx).flatMap((t) => {
-    const said = t.replace(/…$/, "").trim(),
-      own = flatR(said),
-      risky = adLoud(said) || (words(said).length > 2 && claims.some((c) => c.includes(own)));
-    if (risky && now.includes(own)) return [said];
-    return rFind(adFlat(said), loud)
-      .filter((m) => flat.includes(` ${m} `))
-      .slice(0, 1);
-  });
+  const claims = adUnproven(ctx.doc)
+    .filter((c) => c.risc === "mare" && adRisky(c))
+    .map((c) => flatR(c.ce));
+  return adOut(ctx)
+    .map((t) => t.replace(/…$/, "").trim())
+    .filter(
+      (t) => adLoud(t) || (words(t).length > 2 && claims.some((c) => c.includes(flatR(t).trim()))),
+    )
+    .map((t) => adAgain(text, t))
+    .filter(Boolean);
 }
 /* Ce nu are voie, spus ca schimb: ce pui în loc prinde mereu mai tare. */
 const rSwap = (ctx) => {
