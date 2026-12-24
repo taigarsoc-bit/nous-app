@@ -9,6 +9,7 @@ const quiet = pieces().filter((name) => !screen.test(name));
 const names = [
   "S",
   "adAwait",
+  "adBrought",
   "adCut",
   "adSource",
   "newInAd",

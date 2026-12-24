@@ -649,9 +649,9 @@ const adWholePiece = (x) => [x.head, x.body, x.act].filter(Boolean).join("\n");
    se caută în ele doar cifre, nume și promisiuni. */
 const R_TOLD =
   /((?:[Mm]esajul|[Cc]uvântul|[Bb]utonul|(?:scrie|trimite|răspunde|spune|zi)(?:ți)?-(?:mi|ne)|(?:^|[.!?:\n\]] *)(?:Scrie|Trimite|Răspunde|Spune|Zi|Sună|Cere)(?:ți)?(?:-(?:mi|ne))?)[^„"«”\n.!?]{0,30})[„"«]([^”"»]*)[”"»]/gu;
-/* ce spune chiar cititorul, în scena lui: „strigați „jos!”, el sare iar”, „„Eu am făcut-o.” Asta spui acasă” */
+/* ce spune chiar cititorul, în scena lui: „strigați „jos!”, el sare iar”, „„De tort mă ocup eu”, ați zis” */
 const R_YOU_SAY =
-    "(?<!\\p{L})(?:spui|spuneți|zici|ziceți|strigi|strigați|întrebi|întrebați|răspunzi|răspundeți|scrii|scrieți|trimiți|trimiteți)(?!\\p{L})",
+    "(?<!\\p{L})(?:spui|spuneți|zici|ziceți|strigi|strigați|întrebi|întrebați|răspunzi|răspundeți|scrii|scrieți|trimiți|trimiteți|(?:ți-|v-)?a(?:i|ți) (?:zis|spus|promis|strigat|răspuns|scris))(?!\\p{L})",
   R_YOURS = new RegExp(
     `(${R_YOU_SAY}[^„"«”\\n.!?]{0,30})[„"«]([^”"»]*)[”"»]|[„"«]([^”"»]*)[”"»](?=[\\s,–-]*(?:(?:asta|așa|mesajul|ăsta|îi|le|îl)\\s+){0,3}${R_YOU_SAY})`,
     "giu",
@@ -714,14 +714,56 @@ function adCutHeld(doc, text, off = []) {
 }
 /* ce așteaptă răspunsul autorului (reducerea, graba, stocul, recenziile) nu intră în varianta nouă, chiar dacă e în textul lui */
 function adEarly(ctx, text) {
-  const flat = adFlat(text),
-    list = { r22: R_HURRY, r23: R_STOCK, r29: R_VOICE };
+  const list = { r22: R_HURRY, r23: R_STOCK, r29: R_VOICE };
   return adAwait(ctx).flatMap((h) => {
-    const hit = h.id === "r20" ? adCutHeld(ctx.doc, text, h.off) : rFind(flat, list[h.id])[0];
+    const hit = h.id === "r20" ? adCutHeld(ctx.doc, text, h.off) : adPush(text, list[h.id])[0];
     return hit
       ? [`${h.name}, fără să fi spus tu dacă e așa: „${cut(adAsWritten(text, hit), 40)}”`]
       : [];
   });
+}
+/* O frază care aduce ceva în plus pleacă singură, dacă restul stă în picioare fără ea: omul are nevoie de o variantă, nu de un
+   refuz. Nu pleacă un preț și nici o frază de care se leagă cea de după ea; dacă rămâne prea puțin, null. byRow: la un
+   scenariu pleacă rândul, cu tot cu ce se vede. */
+const R_LEANS =
+  /^[\s„"«]*(?:de aceea|asa ca|asa|asta|astea|ea|el|ele|ei|dar|iar|si|ori|sau|altfel|apoi|acolo|atunci|nici|doar ca|pentru ca|fiindca)(?![a-z])/;
+function adPrune(piece, brought, byRow) {
+  const alone = (k, t) => brought({ head: "", body: "", act: "", [k]: t }).length > 0,
+    size = (x) => words(`${x.head} ${x.body}`).length,
+    rows = piece.body.split("\n").map((l) => (byRow ? [l] : splitLine(l))),
+    all = rows.flatMap((parts, i) => parts.map((t, j) => ({ t, i, j }))).filter((x) => x.t.trim()),
+    text = (gone) =>
+      rows
+        .map((parts, i) =>
+          parts
+            .filter((_, j) => !gone.some((x) => x.i === i && x.j === j))
+            .map((t) => t.trim())
+            .join(" "),
+        )
+        /* rândurile goale dinainte rămân; unul golit acum nu lasă o gaură */
+        .filter((l, i) => l || !rows[i].some((t) => t.trim()))
+        .join("\n")
+        .trim(),
+    next = { head: piece.head, body: piece.body, act: piece.act };
+  if (next.head && alone("head", next.head)) next.head = "";
+  if (next.act && alone("act", next.act)) {
+    /* „Comandă azi, până nu se termină.” rămâne „Comandă azi.” */
+    const [ask] = next.act.split(/[,;:.!?]| [–—-] /);
+    if (!words(ask).length || alone("act", ask)) return null;
+    next.act = `${ask.trim()}.`;
+  }
+  const gone = all.filter(
+    (x, n) =>
+      alone("body", x.t) && !moneyIn(x.t).length && !R_LEANS.test(foldKeep(all[n + 1]?.t || "")),
+  );
+  next.body = text(gone);
+  if (all.length - gone.length < 2 || size(next) * 2 < size(piece) || brought(next).length)
+    return null;
+  /* nici numele ideii nu mai vorbește despre ce a plecat */
+  return {
+    ...next,
+    ...(alone("body", piece.idea) ? { idea: cut(next.head || next.body, 160) } : {}),
+  };
 }
 function readPiece(x, ctx, onImage, src = adSource(ctx.doc)) {
   if (!isObj(x) || !txtOf(x.text)) return null;
@@ -747,20 +789,25 @@ function readPiece(x, ctx, onImage, src = adSource(ctx.doc)) {
     };
   piece.idea = cut(txtOf(x.ideea) || head || body, 160);
   piece.hits = hitsOf(x.lovituri);
-  const brought = (rows) => [
-    ...adBrought(newInAd(src, adUnquoted(ctx.doc, { ...piece, body: whole(rows) }))),
-    ...adEarly(ctx, [head, whole(rows), piece.act, onImage].filter(Boolean).join("\n")),
-  ];
+  const brought = (y) => [
+      ...adBrought(newInAd(src, adUnquoted(ctx.doc, y))),
+      ...adEarly(ctx, [y.head, y.body, y.act, onImage].filter(Boolean).join("\n")),
+    ],
+    first = (rows) => brought({ ...piece, body: whole(rows) });
   let below = page && txtOf(x.jos) ? calm(tidy(x.jos, "\n")).split("\n") : [],
-    no = brought(below);
+    no = first(below);
   /* sub primul ecran, un rând care aduce ceva nou pleacă singur, nu ia cu el toată pagina */
   if (no.length && below.length) {
-    below = below.filter((row) => !brought([row]).length);
-    no = brought(below);
+    below = below.filter((row) => !first([row]).length);
+    no = first(below);
   }
   piece.body = whole(below);
-  if (no.length) piece.no = no;
-  else piece.score = adScore(ctx.doc, piece);
+  if (no.length) {
+    const left = adPrune(piece, brought, ctx.kind === "reclama-video");
+    if (left) Object.assign(piece, left);
+    else piece.no = no;
+  }
+  if (!piece.no) piece.score = adScore(ctx.doc, piece);
   return piece;
 }
 /* Variantele. Cele curate stau în față: până alege omul, prima dintre ele e cea principală. `due` spune ce mai e de

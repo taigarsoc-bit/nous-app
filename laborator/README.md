@@ -272,7 +272,8 @@ test găsește numele lipsă sau dublate și spune în ce bucată sunt.
 
 O regulă nouă spune din ce lege din atlas vine (`legi`) și are texte care trec și texte care pică. Textele cinstite care i-ar
 semăna intră în `teste/texte-cinstite.mjs`, pe care nicio regulă numărată din legi nu are voie să le certe: o alarmă falsă
-strică mai mult decât o greșeală scăpată.
+strică mai mult decât o greșeală scăpată. Paza de la variantele noi (`newInAd`) are și ea două liste, în
+`teste/paza-randuri.mjs`: ce trebuie oprit și ce trebuie lăsat în pace.
 
 ## Unde merge
 

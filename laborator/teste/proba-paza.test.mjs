@@ -2,6 +2,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { home } from "./acasa.mjs";
+import { AUTORI, BUNE, REA } from "./paza-randuri.mjs";
+import { CINSTITE } from "./texte-cinstite.mjs";
 
 const doc = (kind, what, raw, price = {}) => ({
   slug: "paza",
@@ -146,5 +148,73 @@ describe("reducerea neconfirmată se recunoaște, iar procentul din material nu"
       "59 de lei, nu 74. Economisești 15 lei la un tricou din bumbac.",
     ])
       assert.equal(read(real, text).no, undefined, text);
+  });
+});
+
+describe("ce a scris autorul, spus altfel, trece; ce n-a scris, nu", () => {
+  const found = (who, text) => {
+    const { kind, what, raw, price, confirm } = AUTORI[who];
+    return home.newInAd(home.adSource({ ...doc(kind, what, raw, price), confirm }), text);
+  };
+  for (const who of Object.keys(AUTORI)) {
+    it(`${who}: reduceri, stoc, clienți, ani, premii și cifre luate de la altceva`, () => {
+      for (const text of REA[who])
+        assert.ok(home.adBrought(found(who, text)).length, `a scăpat: ${text}`);
+    });
+    it(`${who}: aceleași fapte cu alte vorbe`, () => {
+      for (const text of BUNE[who])
+        assert.deepEqual(home.adBrought(found(who, text)), [], `oprit degeaba: ${text}`);
+    });
+  }
+  it("un text cinstit nu aduce nimic nou față de el însuși", () => {
+    for (const [kind, what, text] of CINSTITE) {
+      /* sănătatea se judecă și la autor, deci rămâne deoparte */
+      const x = { ...home.newInAd({ kind, what, text }, text), health: [] };
+      assert.deepEqual(home.adBrought(x), [], text);
+    }
+  });
+});
+
+describe("o frază care nu poate rămâne pleacă singură", () => {
+  const read = (material, x) =>
+    home.readPiece({ titlu: "", cerere: "", ...x }, home.mkCtxR(structuredClone(material)), null);
+  it("restul variantei rămâne, cu prețul și cu cererea ei", () => {
+    const y = read(candle, {
+      ideea: "−40% la lumânări",
+      titlu: "Casa miroase a vanilie",
+      text: "Arde 40 de ore. −40% la lumânări. Au mai rămas puține.\n45 de lei, livrare 18 lei.",
+      cerere: "Comandă azi, până nu se termină.",
+    });
+    assert.equal(y.no, undefined);
+    assert.equal(y.body, "Arde 40 de ore.\n45 de lei, livrare 18 lei.");
+    assert.equal(y.act, "Comandă azi.");
+    assert.equal(y.idea, "Casa miroase a vanilie");
+    assert.ok(y.score.total > 0);
+  });
+  it("dacă ar pleca prețul sau aproape tot, cade varianta, iar alta îi ia locul", () => {
+    for (const text of [
+      "Casa miroase a vanilie. Arde 40 de ore. Acum 45 de lei, cu 40% mai ieftină.",
+      "Au mai rămas puține. Reducere de 18%. 45 de clienți o au. Arde 40 de ore.",
+      "Arde 40 de ore. Clienții revin. De aceea o facem mereu la fel. 45 de lei.",
+    ])
+      assert.ok(read(candle, { text }).no?.length, text);
+  });
+  it("„Facem și livrare. Doar azi” grăbește, chiar dacă înainte scrie de livrare", () => {
+    const cake = doc(
+      "postare",
+      "prăjituri",
+      "Prăjituri de casă. Facem și livrare. Doar azi, ecler.",
+    );
+    assert.ok(home.adAwait(home.mkCtxR(structuredClone(cake))).some((h) => h.id === "r22"));
+    assert.match(String(read(cake, { text: "Facem și livrare. Doar azi, ecler." }).no), /graba/);
+  });
+  it("„De tort mă ocup eu”, ați zis: vorba cititorului nu e părerea unui client", () => {
+    const cake = doc(
+      "postare",
+      "torturi la comandă",
+      "Facem torturi la comandă. Facem și livrare.",
+    );
+    const text = "„De tort mă ocup eu”, ați zis. Și acum? Facem torturi la comandă.";
+    assert.equal(read(cake, { text }).no, undefined);
   });
 });
