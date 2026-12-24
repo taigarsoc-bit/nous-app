@@ -980,6 +980,7 @@ describe("creierul", () => {
     for (const text of [
       "i-am dat o a doua șansă",
       "ultima dată când am râs nu mai știu",
+      "ma simt ultimul om cand vad pozele colegilor din vacanta",
       "în ultimul timp nu mai am chef de nimic",
       "Ce șanse am să intru la facultate?",
     ])

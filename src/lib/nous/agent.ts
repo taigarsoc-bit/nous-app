@@ -799,9 +799,9 @@ function pickDeskEntry(desk: (typeof desks)[number], cue: string, body: string) 
   return best ?? candidates[0];
 }
 
-/* „Ultima dată când am fost fericit”, „am ieșit ultimul la concurs” și „i-am dat o a doua șansă” nu grăbesc pe nimeni. */
+/* „Ultima dată când am fost fericit”, „mă simt ultimul om” și „i-am dat o a doua șansă” nu grăbesc pe nimeni. */
 const notUrgent =
-  /\bultim[a-z]+ (?:data|oara|vreme|perioada|timp|an|\d* ?ani|luni|film[a-z]*|episod[a-z]*)\b|\bultim[a-z]+ (?:la|din|pe) |\b(?:a doua|vreo|nicio|ce|am|are|avea|exista) (?:alta |o )?sans[ae]\b/g;
+  /\bultim[a-z]+ (?:data|oara|vreme|perioada|timp|an|\d* ?ani|luni|film[a-z]*|episod[a-z]*|om)\b|\bultim[a-z]+ (?:la|din|pe) |\b(?:a doua|vreo|nicio|ce|am|are|avea|exista) (?:alta |o )?sans[ae]\b/g;
 
 function runDesk(desk: (typeof desks)[number], folded: string, body: string): AgentReport {
   const read = desk.id === "pierdere" ? folded.replace(notUrgent, " ") : folded;
