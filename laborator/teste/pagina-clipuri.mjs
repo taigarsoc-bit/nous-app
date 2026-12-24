@@ -280,4 +280,261 @@ export function clipCases({ check, open, done, again, failed, analyse, clip }) {
     assert.equal(await tab.locator("#sec-rewrite mark").count(), 2);
     await done(tab);
   });
+  // Pagina se închide cât un pas încă lucrează: se deschide alta, cu ce a apucat să ajungă în bază.
+  const base = (tab) => tab.evaluate(() => JSON.parse(JSON.stringify(window.__DB)));
+  const states = (doc) =>
+    Object.entries(doc.analysis.state)
+      .filter(([, x]) => x.s === "err")
+      .map(([k]) => k);
+  const start = async (tab, text = clip) => {
+    await tab.evaluate(() => (document.querySelector("#newBox").open = true));
+    await tab.fill("#nTitle", "Frunza");
+    if (await tab.locator("#nDay").isVisible()) await tab.fill("#nDay", "2026-01-15");
+    await tab.fill("#nScript", text);
+    await tab.click("#bGo");
+  };
+  const stuck = (tab, head) =>
+    tab.evaluate((begin) => {
+      window.__ANSWER = (p) => (p.startsWith(begin) ? new Promise(() => {}) : undefined);
+    }, head);
+  check("clip scurt: închis pe drum, se reia de unde a rămas", async () => {
+    for (const [head, due, first, seen] of [
+      ["Ești un simulator de public", "", "Ești un", /Pomul își păstrează apa/],
+      ["Ești omul de mai jos", "omul", "Ești omul", /încă n-a ales nimeni[^]*„Continuă analiza”/],
+      ["Completezi fișa", null, "Completezi fișa", null],
+    ]) {
+      const tab = await open("?ms=5");
+      await stuck(tab, head);
+      await start(tab);
+      await tab.waitForFunction(
+        (begin) => window.__PROMPTS.some((p) => p.startsWith(begin)),
+        head,
+        { timeout: 20000 },
+      );
+      await tab.waitForTimeout(150);
+      const db = await base(tab),
+        [doc] = Object.values(db.clips);
+      assert.equal(doc.analysis.partial, true, head);
+      assert.equal(doc.raw, clip);
+      if (due != null) assert.equal(doc.analysis.rewrite.due, due);
+      await done(tab);
+      const later = await open("?ms=5", true, { db });
+      assert.match(await later.innerText("[data-rerun=failed]"), /^Continuă analiza: /);
+      if (seen) assert.match(await later.innerText("#sec-rewrite"), seen);
+      await again(later, "failed");
+      assert.equal((await asked(later))[0], first);
+      const [after] = Object.values((await base(later)).clips);
+      assert.deepEqual([states(after), after.analysis.partial], [[], undefined], head);
+      assert.equal(await later.locator("[data-rerun=failed]").count(), 0);
+      await done(later);
+    }
+  });
+  check("clip scurt: cifrele scrise de altcineva cât se lucrează rămân", async () => {
+    const tab = await open("?ms=5");
+    await tab.evaluate(() => {
+      window.__ANSWER = (p) => {
+        const [doc] = Object.values(window.__DB.clips || {});
+        if (p.startsWith("Ești un simulator") && doc)
+          Object.assign(doc, { real: { h48: { fy: 900 } }, lessons: { a: "b" } });
+        return undefined;
+      };
+    });
+    await analyse(tab, "clip", "Frunza", clip);
+    const [doc] = Object.values((await base(tab)).clips);
+    assert.deepEqual([doc.real, doc.lessons], [{ h48: { fy: 900 } }, { a: "b" }]);
+    assert.deepEqual([states(doc), doc.analysis.partial], [[], undefined]);
+    // Aceeași zi, același nume: cifrele și lecțiile trec la analiza nouă, iar cea dinainte se păstrează.
+    await analyse(tab, "clip", "Frunza", clip);
+    const db = await base(tab);
+    assert.deepEqual(Object.values(db.clips)[0].lessons, { a: "b" });
+    assert.equal(Object.values(db.analyses)[0].raw, clip);
+    await done(tab);
+  });
+  check(
+    "clip scurt: o salvare picată pe drum se spune, iar la sfârșit se mai încearcă",
+    async () => {
+      const tab = await open("?ms=5");
+      await tab.evaluate(() => (window.__NOSAVE = (path) => path.startsWith("clips/")));
+      await analyse(tab, "clip", "Frunza", clip);
+      assert.match(await tab.innerText("#resCard [role=alert]"), /Nu s-a salvat: fără net/);
+      await done(tab);
+    },
+  );
+  check(
+    "clip scurt: „Reia” cere doar ce lipsește; varianta gata rămâne cuvânt cu cuvânt",
+    async () => {
+      const tab = await open("?ms=5&sm=psyfail");
+      await analyse(tab, "clip", "Frunza", clip);
+      assert.deepEqual(await failed(tab, "clips"), ["psych"]);
+      const had = (await saved(tab)).items;
+      await asked(tab);
+      await tab.evaluate(() => (window.__resume = true));
+      await again(tab, "failed");
+      assert.deepEqual(await asked(tab), ["Ești psiholog"]);
+      assert.deepEqual(await failed(tab, "clips"), []);
+      assert.deepEqual((await saved(tab)).items, had);
+      await done(tab);
+    },
+  );
+  check(
+    "clip scurt: o problemă aflată abia acum, pe care o are și varianta nouă, o rescrie; cea dinainte rămâne",
+    async () => {
+      const tab = await open("?ms=5");
+      const judge = (mine, fresh) =>
+        tab.evaluate(
+          ([a, b]) => {
+            const all = (r) =>
+              Object.fromEntries(
+                ["g2", "g5", "g6", "g7", "g8", "g11", "g12", "g13"].map((k) => [
+                  k,
+                  { r: k === "g5" ? r : "DA", p: 1, de_ce: "x" },
+                ]),
+              );
+            window.__ANSWER = (p) => {
+              if (!p.startsWith("Ești un cititor atent de scripturi pentru clipuri"))
+                return undefined;
+              if (p.includes("TEXTUL AUTORULUI")) return { ...all(b), plus: [] };
+              if (!a) throw { code: "upstream_error", message: "x" };
+              return all(a);
+            };
+          },
+          [mine, fresh],
+        );
+      await judge(null, "NU");
+      await analyse(tab, "clip", "Frunza", clip);
+      assert.deepEqual(await failed(tab, "clips"), ["judge"]);
+      const had = (await saved(tab)).items.map((x) => x.s).join("\n");
+      await asked(tab);
+      await judge("NU", "DA");
+      await again(tab, "failed");
+      assert.deepEqual((await asked(tab)).slice(0, 2), ["Ești un", "Scrii clipuri"]);
+      const R = await saved(tab);
+      assert.deepEqual([R.earlier.length, R.earlier[0].t], [1, had]);
+      assert.match(await texts(tab), /Varianta pe care o aveai înainte de asta\./);
+      // Aceeași problemă, dar numai la textul vechi: nimic de rescris.
+      await done(tab);
+      const other = await open("?ms=5");
+      await other.evaluate(() => {
+        window.__ANSWER = (p) => {
+          if (p.startsWith("Ești un cititor atent") && !p.includes("TEXTUL AUTORULUI"))
+            throw { code: "upstream_error", message: "x" };
+          return undefined;
+        };
+      });
+      await analyse(other, "clip", "Frunza", clip);
+      await asked(other);
+      await other.evaluate(() => (window.__ANSWER = null));
+      await again(other, "failed");
+      assert.deepEqual(await asked(other), ["Ești un"]);
+      await done(other);
+    },
+  );
+  check(
+    "clip scurt: ce n-a fost citit a doua oară se spune, iar „Reia” cere doar atât",
+    async () => {
+      const tab = await open("?ms=5");
+      await tab.evaluate(() => {
+        window.__ANSWER = (p) => {
+          if (p.includes("TEXTUL AUTORULUI") || p.startsWith("Stai lângă"))
+            throw { code: "upstream_error", message: "x" };
+          return undefined;
+        };
+      });
+      await analyse(tab, "clip", "Frunza", clip);
+      assert.match(await tab.innerText("#sec-rewrite"), /N-am apucat să caut ce am pus în plus/);
+      assert.match(
+        await tab.innerText("[data-rerun=failed]"),
+        /: a doua citire a variantei noi, de ce prinde varianta nouă$/,
+      );
+      await asked(tab);
+      await tab.evaluate(() => (window.__ANSWER = null));
+      await again(tab, "failed");
+      assert.deepEqual((await asked(tab)).sort(), ["Ești un", "Stai lângă"].sort());
+      assert.doesNotMatch(await tab.innerText("#sec-rewrite"), /N-am apucat/);
+      assert.equal(await tab.locator("[data-rerun=failed]").count(), 0);
+      // Și în bază lista de lipsuri e goală: deschisă din nou, nu mai cere nimic.
+      const db = await base(tab);
+      await done(tab);
+      const later = await open("?ms=5", true, { db });
+      assert.equal(await later.locator("[data-rerun=failed]").count(), 0);
+      await done(later);
+    },
+  );
+  check("clip scurt: numele, notele și textul întreg rămân ale omului", async () => {
+    const tab = await open("?ms=5");
+    const text =
+      "Mama: De ce cade frunza?\nIon: Pomul se pregătește de iarnă.\n[pe ecran: Aleea 8, 45 lei]\nMama: Și nu-l doare?\nIon: Un pădurar mi-a arătat asta.";
+    await tab.evaluate(() => {
+      window.__ANSWER = (p) => {
+        if (p.startsWith("Ești omul de mai jos")) {
+          const L = [...p.matchAll(/litera="(\w)">\n([^<]*)/g)].map((x) => ({ l: x[1], t: x[2] })),
+            best = L.find((x) => /Aleea 8, 45 lei/.test(x.t) && /Un pădurar/.test(x.t)).l,
+            rest = L.map((x) => x.l).filter((l) => l !== best);
+          return {
+            cinci: [1, 2, 3, 4, 5].map((om) => ({ om, ordine: [best, ...rest].join("") })),
+            castiga: best,
+          };
+        }
+        if (p.startsWith("Faci varianta de filmat")) return { locuri: [], ideea: "x" };
+        return undefined;
+      };
+    });
+    await analyse(tab, "clip", "Frunza", text);
+    const doc = await tab.evaluate(() => Object.values(window.__DB.clips)[0]);
+    assert.deepEqual([doc.raw, doc.by], [text, ["Mama", "Ion", "Mama", "Ion"]]);
+    assert.match(
+      await tab.innerText("#sec-rewrite .newscript"),
+      /^Mama: De ce cade frunza\?\nIon: Pomul se pregătește de iarnă\.\nMama: Și nu-l doare\?\nIon: Un pădurar/,
+    );
+    assert.equal(
+      await tab.evaluate(() => document.querySelector("[data-raw] .newscript").textContent),
+      text,
+    );
+    await tab.click("[data-use-rewrite]");
+    assert.match(await tab.inputValue("#nScript"), /^Mama: De ce cade frunza\?\nIon: Pomul/);
+    await done(tab);
+  });
+  check("clip scurt: sfaturile făcute deja în varianta nouă nu mai stau ca treabă", async () => {
+    const tab = await open("?ms=5");
+    const text = `Salut prieteni, bine ați revenit! ${clip}`;
+    await answer(tab, "Ești editor de scripturi", {
+      advice: [
+        {
+          rank: 1,
+          what: "Taie salutul.",
+          evidence: "practică",
+          sentence: 1,
+          original: "Salut prieteni, bine ați revenit!",
+          why: "x",
+        },
+        {
+          rank: 2,
+          what: "Spune în ce lună cade.",
+          evidence: "practică",
+          sentence: 2,
+          original: "Știi de ce cade frunza?",
+          why: "x",
+        },
+      ],
+    });
+    await analyse(tab, "clip", "Frunza", text);
+    const box = await tab.evaluate(() => {
+      const e = document.querySelector("#sec-advice");
+      return {
+        head: e.previousElementSibling.textContent,
+        open: [...e.children].map((x) => x.textContent),
+      };
+    });
+    assert.equal(box.head, "Ce mai rămâne de văzut");
+    assert.equal(box.open.length, 2);
+    assert.match(
+      box.open[0],
+      /^1\. Spune în ce lună cade\.[^]*nu mai e la fel, dar uită-te și la asta/,
+    );
+    assert.match(
+      box.open[1],
+      /^Rezolvat deja în varianta nouă \(1\)Taie salutul\. „Salut prieteni, bine ați revenit!” nu mai e în text\./,
+    );
+    await done(tab);
+  });
 }

@@ -265,7 +265,10 @@ describe("lauda autorului, fără dovadă, nu rămâne în varianta mai puternic
     const kept = know("Cel mai bun rucsac din România. 119 lei.");
     assert.equal(kept.length, 1);
     assert.match(kept[0], /„Cel mai bun rucsac din România” e și în varianta nouă: [^]*scoate/);
-    assert.match(know("Mâinile rămân libere. 119 lei.")[0], /Dacă e deja pusă, schimb-o/);
+    assert.match(
+      know("Mâinile rămân libere. 119 lei.")[0],
+      /^Am lăsat pe dinafară „Cel mai bun rucsac din România”[^]*deja pusă, schimb-o/,
+    );
   });
   it("un citat ales prost de cine a judecat nu oprește variantele și nu se arată ca risc", () => {
     const d = praised(RAW, []);

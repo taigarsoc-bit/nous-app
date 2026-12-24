@@ -44,16 +44,30 @@ function secScoreF(doc, live) {
  ${P ? `<div class="meter"><div class="lab">Panel simulat <span class="tag sim">nu sunt oameni reali</span></div><div class="big">${esc(P.click)} din ${esc(P.n)}</div><div class="small">ar apăsa pe film. ${P.click ? `Dintre ei, ${pct(fnum(P.r30))} mai sunt la 0:30 și ${pct(fnum(P.end))} ajung la capăt.` : ""} Pe filme lungi panelul n-a fost verificat niciodată: nu te baza pe el.</div></div>` : ""}</div>`;
 }
 /* ce n-a venit întreg se spune chiar unde se citește, nu doar la pași */
-const AGAIN = (doc) => (doc.analysis?.partial ? "Continuă analiza" : "Reia ce a picat");
 const halfNote = (doc, live, t) =>
   `<p class="honest small"><b>${t}</b>${!live && canRetry(doc) ? ` Se reia din butonul „${AGAIN(doc)}”, de sus.` : ""}</p>`;
-/* propoziția din sfat e schimbată în textul nou sau a rămas cum era */
+/* schimbările din textul nou care ating propoziția p */
+const editsAt = (doc, p) =>
+  editsOf(doc).filter((e) => (e.op === "adauga" ? e.a === p : p >= e.a && p <= e.b));
+/* sfatul e făcut în textul nou doar dacă se vede acolo; tăiat sau schimbat pentru altceva nu ajunge. all = tot textul nou */
+function adviceDoneF(doc, a, all) {
+  const E = a.sentence && isObj(doc.analysis?.rewrite) ? editsAt(doc, a.sentence) : [];
+  return E.length
+    ? adviceDone(
+        a,
+        fx(doc).sents[a.sentence - 1],
+        checkScript(E.map((e) => e.t || "").join("\n")).sents,
+        all,
+      )
+    : "";
+}
+/* propoziția din sfat nu mai e la fel în textul nou sau a rămas cum era */
 const doneTag = (doc, a) => {
   if (!a.sentence || !isObj(doc.analysis?.rewrite)) return "";
   const p = a.sentence,
     here = (e) => (e.op === "adauga" ? e.a === p : p >= e.a && p <= e.b);
-  if (editsOf(doc).some(here))
-    return '<span class="tag">propoziția e schimbată în textul nou</span>';
+  if (editsAt(doc, p).length)
+    return '<span class="tag">propoziția nu mai e la fel în textul nou, dar uită-te și la asta</span>';
   if (!a.rewrite) return "";
   /* o reparație care schimbă un fapt nu intră singură în text: hotărăște cel care știe faptul */
   const no = doc.analysis.rewrite.refused,
@@ -82,7 +96,16 @@ function secAdviceF(doc, live) {
   const A = doc.analysis,
     L = Array.isArray(A?.advice) ? A.advice.filter(isObj) : null;
   if (!L) return pendF(doc, "advice", live);
-  const f = adviceF(doc);
+  const f = adviceF(doc),
+    all = isObj(A.rewrite) ? checkScript(filmPlain(doc)).sents : [],
+    rows = L.map((a) => ({
+      a,
+      was: fx(doc).sents[a.sentence - 1] || "",
+      how: adviceDoneF(doc, a, all),
+    })),
+    left = rows
+      .filter((x) => !x.how)
+      .map((x, i, l) => (l.length < L.length ? { ...x.a, rank: i + 1 } : x.a));
   /* faptele venite după sfaturi nu sunt în ele, deși o greșeală de fapt trece înaintea tuturor */
   const late = A.adviceAt && A.facts?.at > A.adviceAt ? factBad(A) : [];
   return (
@@ -90,10 +113,14 @@ function secAdviceF(doc, live) {
     (late.length
       ? `<p class="honest small"><b>Întâi faptele:</b> sfaturile s-au făcut înainte ca lista de fapte să fie gata. O sursă spune altceva ${late.map((x) => `la ${mmss(fx(doc).clock.at(x.p))}`).join(", ")}; vezi „Faptele de verificat”.</p>`
       : "") +
-    L.slice(0, 3).map(f).join("") +
-    (L.length > 3
-      ? `<details><summary>Încă ${L.length - 3}</summary>${L.slice(3).map(f).join("")}</details>`
-      : "")
+    left.slice(0, 3).map(f).join("") +
+    (left.length > 3
+      ? `<details><summary>Încă ${left.length - 3}</summary>${left.slice(3).map(f).join("")}</details>`
+      : "") +
+    adviceDoneHtml(
+      rows.filter((x) => x.how),
+      "textul nou",
+    )
   );
 }
 function secMapF(doc, live) {
@@ -713,8 +740,8 @@ const againWhat = (doc) => {
           : "căutarea faptelor pe internet"
         : k === "rewrite" && !A.rewrite?.failed?.length && editsOf(doc).some((e) => !checkedE(e))
           ? "verificarea schimbărilor"
-          : k === "open" && gotF(A, k) && Array.isArray(A.open.lack) && A.open.lack.length
-            ? A.open.lack.join(", ")
+          : k === "open" && gotF(A, k) && (A.open.lack?.length || noFisaF(A))
+            ? (A.open.lack?.length ? A.open.lack : [FISA_F]).join(", ")
             : STEP_NAME_F[k],
     )
     .join(", ");
@@ -757,7 +784,17 @@ const saveNote = (A, doc) => {
 /* analizele mai vechi ale aceluiași film sau clip: se citesc doar când omul le cere */
 const oldBar = (doc) =>
   doc.old
-    ? `<div class="honest small"><b>Asta e o analiză mai veche${doc.analysis?.at ? ", din " + esc(doc.analysis.at) : ""}.</b> ${isFilm(doc) && doc.analysis?.partial ? `S-a oprit la jumătate; n-a apucat: ${esc(againWhat(doc))}. ` : ""}${isFilm(doc) && typedF(doc) ? "Cifrele de la YouTube scrise și nesalvate te așteaptă la cea nouă. " : ""}<button class="ghost" data-old-close>Înapoi la cea nouă</button></div>`
+    ? `<div class="honest small"><b>Asta e o analiză mai veche${doc.analysis?.at ? ", din " + esc(doc.analysis.at) : ""}.</b> ${
+        doc.analysis?.partial && !isAd(doc)
+          ? `S-a oprit la jumătate; n-a apucat: ${esc(
+              isFilm(doc)
+                ? againWhat(doc)
+                : failedParts(doc)
+                    .map((k) => clipStep(doc, k))
+                    .join(", "),
+            )}. `
+          : ""
+      }${isFilm(doc) && typedF(doc) ? "Cifrele de la YouTube scrise și nesalvate te așteaptă la cea nouă. " : ""}<button class="ghost" data-old-close>Înapoi la cea nouă</button></div>`
     : "";
 const oldBox = (doc, live) =>
   live || doc.old || !S.db
@@ -1397,7 +1434,7 @@ async function rerunFilm(src, mode) {
         const h = halfFilm(doc);
         /* reluarea unui pas nu face dintr-o analiză terminată una oprită la jumătate */
         if (!all && !old.partial) delete h.analysis.partial;
-        await S.db.doc("films/" + doc.slug).update({
+        await putWhole("films/" + doc.slug, {
           analysis: h.analysis,
           sentences: h.sentences,
           words: h.words,
@@ -1493,11 +1530,12 @@ async function rerunFilm(src, mode) {
     };
     if (!fitFilm(doc)) throw { message: "analiza e prea mare pentru baza de date" };
     const { sentences, words, seen } = doc;
-    await S.db
-      .doc("films/" + doc.slug)
-      .update(
-        JSON.parse(JSON.stringify({ analysis: A, sentences, words, ...(seen ? { seen } : {}) })),
-      );
+    await putWhole("films/" + doc.slug, {
+      analysis: A,
+      sentences,
+      words,
+      ...(seen ? { seen } : {}),
+    });
     ok = true;
     setStep("save", "ok", A.state.save.m);
   } catch (err) {

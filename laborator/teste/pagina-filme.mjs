@@ -1,6 +1,7 @@
 // Deschiderea și finalul unui film lung, în browser: ce se vede, ce se copiază, ce se reia. Le rulează pagina.mjs.
 import assert from "node:assert/strict";
 import { filmDoc } from "./documente.mjs";
+import { parseFilm } from "./incarca.mjs";
 
 const NAME = "Lacul care a plecat";
 const OLD = "Într-o dimineață, un sat întreg s-a trezit fără lac.";
@@ -192,5 +193,92 @@ export function filmCases({ check, open, done, again, failed, analyse, film }) {
     assert.equal(await tab.locator("#sec-open").count(), 0);
     assert.equal(await tab.locator("[data-rerun=failed]").count(), 0);
     await done(tab);
+  });
+  check(
+    "film lung: fișa care n-a venit se cere singură, iar ce lipsea nu mai rămâne în bază",
+    async () => {
+      const tab = await open("?ms=5");
+      await tab.evaluate(() => {
+        window.__ANSWER = (p) => {
+          if (p.startsWith("Stai lângă cineva care a făcut filmul"))
+            throw { code: "upstream_error", message: "x" };
+          return undefined;
+        };
+      });
+      await analyse(tab, "film", NAME, film);
+      assert.deepEqual(await failed(tab, "films"), ["open"]);
+      assert.match(await tab.innerText("[data-rerun=failed]"), /: de ce prinde textul nou$/);
+      const had = (await saved(tab)).open.main.t;
+      await asked(tab);
+      await tab.evaluate(() => (window.__ANSWER = null));
+      await again(tab, "failed");
+      assert.deepEqual(await asked(tab), ["Stai lângă"]);
+      const A = await saved(tab);
+      assert.deepEqual([A.open.main.t, A.open.lack, A.state.open.s], [had, undefined, "ok"]);
+      assert.ok(A.open.fisa.prinde);
+      assert.equal(await tab.locator("[data-rerun=failed]").count(), 0);
+      await done(tab);
+    },
+  );
+  check("film lung: după „Continuă analiza”, filmul nu mai apare oprit la jumătate", async () => {
+    const tab = await open("?ms=5");
+    await tab.evaluate(() => {
+      window.__ANSWER = (p) =>
+        p.startsWith("Ești un simulator") || p.includes("simulator de public")
+          ? new Promise(() => {})
+          : undefined;
+    });
+    await tab.evaluate(() => (document.querySelector("#newBox").open = true));
+    await tab.locator(".seg label").nth(1).click();
+    await tab.fill("#nTitle", NAME);
+    if (await tab.locator("#nDay").isVisible()) await tab.fill("#nDay", "2026-01-15");
+    await tab.fill("#nScript", film);
+    await tab.click("#bGo");
+    await tab.waitForFunction(
+      () => window.__PROMPTS.some((p) => p.includes("simulator de public")),
+      null,
+      { timeout: 30000 },
+    );
+    await tab.waitForTimeout(150);
+    const db = await tab.evaluate(() => JSON.parse(JSON.stringify(window.__DB)));
+    await tab.close();
+    const later = await open("?ms=5", true, { db });
+    assert.match(await later.innerText("[data-rerun=failed]"), /^Continuă analiza: /);
+    await again(later, "failed");
+    assert.equal((await saved(later)).partial, undefined);
+    assert.equal(await later.locator("[data-rerun=failed]").count(), 0);
+    await done(later);
+  });
+  check("film lung: un sfat nu trece drept rezolvat fiindcă propoziția sună altfel", async () => {
+    const tab = await run("?ms=5"),
+      db = await tab.evaluate(() => JSON.parse(JSON.stringify(window.__DB))),
+      [doc] = Object.values(db.films);
+    await done(tab);
+    const gone = "Ține minte caietul.",
+      at = parseFilm(film).sents.indexOf(gone) + 1;
+    doc.analysis.rewrite.edits = [{ op: "taie", a: at, b: at, w: "x", k: 1 }];
+    const tip = (rank, what, sentence, original) => ({
+      ...{ rank, what, sentence, original },
+      ...{ evidence: "practică", rewrite: null, why: "x" },
+    });
+    doc.analysis.advice = [
+      tip(1, "Taie recapitularea.", at, gone),
+      tip(2, "Spune și unde s-a întâmplat.", 1, OLD),
+      tip(3, "Taie și rândul cu satul.", 1, OLD),
+    ];
+    const later = await open("?ms=5", true, { db }),
+      seen = await later.evaluate(() => document.querySelector("#sec-advice").textContent);
+    // Rândul 1 a fost înlocuit de deschidere: nu mai e la fel, dar unde s-a întâmplat tot nu se spune.
+    assert.match(
+      seen,
+      /^1\. Spune și unde s-a întâmplat\.practicăpropoziția nu mai e la fel în textul nou, dar uită-te și la asta/,
+    );
+    assert.doesNotMatch(seen, /e schimbată în textul nou/);
+    // Cel tăiat cu adevărat e făcut și stă strâns, cu dovada lângă el.
+    assert.match(
+      seen,
+      /Rezolvat deja în textul nou \(\d\)Taie recapitularea\. „[^”]+” nu mai e în text\./,
+    );
+    await done(later);
   });
 }
