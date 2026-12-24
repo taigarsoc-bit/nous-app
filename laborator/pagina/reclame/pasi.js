@@ -816,7 +816,13 @@ function adStayed(own, piece) {
 function adOwnKept(doc) {
   const R = doc.analysis?.rewrite,
     own = R?.omul?.win === "autor" && !R.due && isObj(R.main) && adOwn({ doc });
-  return !!own && adStayed(own, R.main) >= 0.6;
+  if (!own) return false;
+  /* fie au rămas cele mai multe propoziții ale lui, fie ce a rămas e scris aproape numai cu vorbele lui */
+  const [his, now] = [own, R.main].map((x) => flatR(adWholePiece(x)).trim().split(" "));
+  return (
+    adStayed(own, R.main) >= 0.6 ||
+    (now.length * 2 >= his.length && now.filter((w) => his.includes(w)).length >= now.length * 0.85)
+  );
 }
 /* A câștigat varianta autorului: dacă modelul a rescris-o, iar nimic nu cerea asta, se întoarce exact cum era. La o pagină
    se bătuse doar primul ecran; înapoi vine toată. */

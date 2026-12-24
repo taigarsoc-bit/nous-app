@@ -745,7 +745,14 @@ const adBar = (buttons) =>
 function adHalted(doc, steps) {
   const A = doc.analysis,
     limit = steps.some((k) => /limita de folosire/.test(A.state?.[k]?.m || "")),
-    names = steps.map((k) => rStep(k, doc.kind).toLowerCase()).join("; ");
+    names = steps
+      .map((k) =>
+        /* varianta e gata, a lipsit doar explicația ei */
+        k === "rewrite" && A.state?.rewrite?.s === "ok"
+          ? "de ce prinde varianta nouă"
+          : rStep(k, doc.kind).toLowerCase(),
+      )
+      .join("; ");
   return `<div class="gate ask"><b>${A.partial ? "Analiza s-a oprit la jumătate." : "Analiza nu e întreagă."}</b><div>${steps.length === 1 ? "N-a mers" : "N-au mers"} până la capăt: ${esc(names)}.${limit ? " Ai atins limita de folosire a lui Claude, deci continuă mai târziu." : ""} Ce e gata rămâne.</div>${adBar([`<button class="acc" data-rerun="failed" data-slug="${esc(doc.slug)}">${A.partial ? "Continuă analiza" : "Reia ce a picat"}</button>`])}</div>`;
 }
 function resumeBarR(doc) {

@@ -209,24 +209,27 @@ export function adCases({ check, open, idle, done, again, failed, analyse, clip 
     for (const x of [R.main, ...R.alts.filter((y) => !y.no)]) assert.ok(x.idea && x.hits, x.head);
     await done(tab);
   });
-  check("reclamă: dacă a câștigat varianta autorului, rămâne ea", async () => {
-    const tab = await open("?ms=5");
-    await tab.evaluate(() => (window.__PICK = "Rucsac premium"));
-    await start(tab, { image: await picture(tab) });
-    assert.deepEqual(await failed(tab, "ads"), []);
-    const seen = await tab.innerText("#sec-rewrite");
-    assert.match(
-      seen,
-      /A câștigat varianta ta\. A ales-o clar un om închipuit de AI\.[^]*Am păstrat-o/,
-    );
-    assert.match(seen, /Ce am schimbat la a ta\s+Am scos „premium”/i);
-    const { rewrite } = (await saved(tab)).analysis;
-    assert.equal(rewrite.omul.win, "autor");
-    // Cele trei curate rămân dedesubt, lângă cea respinsă.
-    assert.equal(rewrite.alts.length, 4);
-    assert.equal(await tab.locator("#sec-rewrite .piece").count(), 4);
-    await done(tab);
-  });
+  check(
+    "reclamă: dacă a câștigat varianta autorului, se spune, chiar dacă finala a ieșit alt text",
+    async () => {
+      const tab = await open("?ms=5");
+      await tab.evaluate(() => (window.__PICK = "Rucsac premium"));
+      await start(tab, { image: await picture(tab) });
+      assert.deepEqual(await failed(tab, "ads"), []);
+      const seen = await tab.innerText("#sec-rewrite");
+      assert.match(
+        seen,
+        /A câștigat varianta ta\. A ales-o clar un om închipuit de AI\.[^]*nu poate rămâne, deci cea de mai sus e scrisă din nou/,
+      );
+      assert.match(seen, /Ce are altfel decât a ta\s+Am scos „premium”/i);
+      const { rewrite } = (await saved(tab)).analysis;
+      assert.equal(rewrite.omul.win, "autor");
+      // Cele trei curate rămân dedesubt, lângă cea respinsă.
+      assert.equal(rewrite.alts.length, 4);
+      assert.equal(await tab.locator("#sec-rewrite .piece").count(), 4);
+      await done(tab);
+    },
+  );
   check("reclamă: o imagine fără text se bate doar cu cele noi între ele", async () => {
     const tab = await open("?ms=5&sm=notext");
     await start(tab, { kind: "postare", text: "", image: await picture(tab) });
@@ -413,7 +416,7 @@ export function adCases({ check, open, idle, done, again, failed, analyse, clip 
       await done(tab);
     },
   );
-  check("reclamă: fără fișă, varianta rămâne întreagă și nu e nimic de reluat", async () => {
+  check("reclamă: fără fișă, varianta rămâne întreagă, iar reluarea cere doar fișa", async () => {
     const tab = await open("?ms=5&sm=fisafail");
     await start(tab, { image: await picture(tab) });
     assert.deepEqual(await failed(tab, "ads"), []);
@@ -421,6 +424,19 @@ export function adCases({ check, open, idle, done, again, failed, analyse, clip 
     const seen = await tab.innerText("#sec-rewrite");
     assert.match(seen, /Laptopul are locul lui[^]*Ce face creierul/);
     assert.doesNotMatch(seen, /În varianta nouă:/);
+    assert.match(
+      await tab.innerText("#resCard"),
+      /N-a mers până la capăt: de ce prinde varianta nouă\. Ce e gata rămâne/,
+    );
+    const { main } = (await saved(tab)).analysis.rewrite,
+      before = await calls(tab);
+    await tab.evaluate(() => (window.__resume = true));
+    await again(tab, "failed");
+    assert.equal((await calls(tab)) - before, 1);
+    const { rewrite } = (await saved(tab)).analysis;
+    assert.deepEqual(rewrite.main, main);
+    assert.ok(rewrite.fisa.prinde);
+    assert.equal(await tab.locator("[data-rerun=failed]").count(), 0);
     await done(tab);
   });
   check("reclamă: un răspuns cu vorbe în jur se citește la fel de bine", async () => {

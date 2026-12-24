@@ -217,6 +217,8 @@ describe("răspunsul la întrebarea de pe fișă", () => {
       see("Rucsac de oraș. 20 de litri. Doar 119 lei. Livrarea 19 lei."),
       /se putea strânge/,
     );
+    // Scurtat mult, dar numai cu vorbele lui: tot al lui e.
+    assert.match(see("Rucsac de 20 de litri. Livrarea 19 lei.", ["x"]), /schimbat doar ce scrie/);
     assert.match(see("Urci cu mâinile libere. 119 lei.", ["x"]), /e scrisă din nou/);
   });
   it("„sunt deja rezolvate” se spune doar când chiar sunt: nu la livrarea unei pagini, nici la ce scrie pe poză", () => {
