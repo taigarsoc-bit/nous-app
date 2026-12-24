@@ -81,16 +81,21 @@ const final = {
   },
   final: { ...last, schimbat: ["Întrebarea stă prima."] },
   lipsesc: ["ce culoare avea caietul"],
-  cap: [
-    { moment: "opreste", acum: "așteaptă", nou: "calcă în gol", lovitura: hit },
-    { moment: "vrea", nou: "vrea să afle unde e apa", lovitura: "inventata" },
-  ],
+};
+/* fișa: un citat care chiar e în deschiderea nouă, unul care nu e, și bucata care se poate tăia */
+const card = {
+  prinde: "Aude „Unde dispare un lac” și vrea răspunsul.",
+  pasi: [],
+  ramane: "lacul dispărut peste noapte",
+  bun: ["„Apa nu mai era.” te pune pe mal.", "„Vorbe pe care nu le-a spus nimeni.”"],
+  taie: { de_la: 25, pana_la: 27, de_ce: "recapitulare" },
 };
 const good = {
   variantele: variants(),
   omul: picks("Toma pune piciorul", "caietul lui Toma"),
   finala: final,
   legătura: { raman: [], legatura: null, reluare: null },
+  fișa: card,
 };
 const same = (prompt) =>
   lines(
@@ -155,11 +160,14 @@ describe("ce bucată se înlocuiește", () => {
   });
 });
 
+/** Ultima cerere care scrie ceva; fișa vine după ea și doar povestește. */
+const written = (one) => one.asked.filter((x) => x.step !== "fișa").at(-1);
+
 describe("variantele, omul și varianta finală", () => {
   it("cap-coadă: câștigă cea nouă, ajunge în text, iar ce lipsea se spune", async () => {
     const one = lake();
     const steps = await one.run("stepOpenF", good);
-    assert.deepEqual(steps, ["variantele", "omul", "omul", "finala", "legătura"]);
+    assert.deepEqual(steps, ["variantele", "omul", "omul", "finala", "legătura", "fișa"]);
     assert.equal(one.state("open").s, "ok");
     const O = one.A.open;
     assert.deepEqual([O.a, O.b, O.end.a, O.end.b], [1, 12, 55, 56]);
@@ -182,11 +190,8 @@ describe("variantele, omul și varianta finală", () => {
     );
     assert.deepEqual([O.miss, O.changed], [["ce culoare avea caietul"], ["Începe pe ponton."]]);
     assert.deepEqual(
-      O.cap.map((c) => [c.m, c.hit]),
-      [
-        ["opreste", hit],
-        ["vrea", undefined],
-      ],
+      [O.fisa.prinde, O.fisa.ramane, O.fisa.bun, O.fisa.taie, O.cap],
+      [card.prinde, card.ramane, [card.bun[0]], card.taie, []],
     );
     assert.equal(O.todo, undefined);
     const text = page.filmPlain(one.doc);
@@ -546,7 +551,7 @@ Dacă vreți lista mea, linkul e în descriere. Mulțumesc că v-ați uitat pân
     ]) {
       const one = await pills(join({ reluare }));
       assert.equal(one.asked.filter((x) => x.step === "legătura").length, 2);
-      assert.match(one.asked.at(-1).prompt, /ÎNCERCAREA TA DE DINAINTE A CĂZUT: /);
+      assert.match(written(one).prompt, /ÎNCERCAREA TA DE DINAINTE A CĂZUT: /);
       assert.equal(one.state("open").s, "ok");
       assert.equal(one.A.open.echo, undefined);
       assert.equal(one.A.open.refused.length, 1);
@@ -672,7 +677,7 @@ Dacă vreți lista mea, linkul e în descriere. Mulțumesc că v-ați uitat pân
       omul: picks("O fetiță de 9 ani numără", "Mulțumesc, Radu. Fetița"),
       finala: { deschidere: { text }, final: { text: "Mulțumesc, Radu. Fetița încă număra." } },
     });
-    assert.deepEqual(steps, ["variantele", "omul", "omul", "finala"]);
+    assert.deepEqual(steps, ["variantele", "omul", "omul", "finala", "fișa"]);
     assert.equal(show.state("open").s, "ok");
     assert.deepEqual(page.againF(page.fx(show.doc), show.A.open), []);
     assert.match(show.asked[0].prompt, /Vorbește Ana, gazda: .*o singură propoziție a invitatului/);
@@ -696,7 +701,7 @@ Dacă vreți lista mea, linkul e în descriere. Mulțumesc că v-ați uitat pân
       finala: { deschidere: { text: two }, final: { text: bye } },
     });
     assert.match(
-      show.asked.at(-1).prompt,
+      written(show).prompt,
       /la varianta 1: ia din gura invitatului mai mult de o propoziție/,
     );
     assert.equal(show.A.open.main.t, one);
@@ -754,8 +759,8 @@ Mulțumesc că v-ați uitat până aici! Ne vedem data viitoare.`;
     const one = await run(tight, "Ani de zile am dat");
     const asked = one.asked.find((x) => x.step === "omul").prompt;
     assert.equal(asked.match(/<varianta litera/g).length, 3, "a lui, cea nouă și cea fără salut");
-    assert.deepEqual(one.steps, ["variantele", "omul", "omul", "finala"]);
-    assert.doesNotMatch(one.asked.at(-1).prompt, /"deschidere":/);
+    assert.deepEqual(one.steps, ["variantele", "omul", "omul", "finala", "fișa"]);
+    assert.doesNotMatch(written(one).prompt, /"deschidere":/);
     const O = one.A.open;
     assert.deepEqual([O.b, O.main.cut, O.main.k, O.omul.win], [3, 1, 1, "nou"]);
     assert.deepEqual(
@@ -772,7 +777,7 @@ Mulțumesc că v-ați uitat până aici! Ne vedem data viitoare.`;
     // Al doilea Claude nu are ce verifica acolo, iar bucata știe că filmul începe cu ea.
     await one.run("stepRewriteF", { textul: nothing, verificarea: same });
     assert.match(one.asked[0].prompt, /FILMUL ÎNCEPE DIRECT CU BUCATA ASTA/);
-    assert.doesNotMatch(one.asked.at(-1).prompt, /NOU: Ani de zile/);
+    assert.doesNotMatch(written(one).prompt, /NOU: Ani de zile/);
     assert.equal(one.state("rewrite").s, "ok");
   });
   it("nu taie salutul dacă odată cu el ar pleca singurul loc unde se aude cuvântul căutat", async () => {
@@ -848,13 +853,63 @@ Mulțumesc că v-ați uitat până aici! Ne vedem data viitoare.`;
   });
 });
 
+describe("ce se întâmplă în capul omului, din hartă", () => {
+  it("rămân pașii cu vorbe din film, fiecare la propoziția lui", async () => {
+    const one = lake({ analysis: { state: {} } });
+    const step = (vezi) => ({ moment: "opreste", vezi, ce: "vede apa", fiindca: "e prima" });
+    await one.run("stepMapF", {
+      harta: {
+        ...map,
+        capitole: [{ c: 1, de_la: 1, pana_la: 56, nume: "Lacul" }],
+        cap: [step("„Apa nu mai era.”"), step("„Peștii cântau noaptea pe mal.”")],
+        ramane: "„lacul dispărut”",
+      },
+    });
+    const M = one.A.map;
+    assert.deepEqual(
+      M.cap.map((c) => [c.see, c.p > 1]),
+      [["„Apa nu mai era.”", true]],
+    );
+    assert.equal(M.left1, "lacul dispărut");
+  });
+});
+
+describe("fișa filmului", () => {
+  const prompt = (one) => one.asked.find((x) => x.step === "fișa").prompt;
+  it("primește deschiderea și finalul noi; tăierea care n-are loc în film nu intră", async () => {
+    const one = lake();
+    await one.run("stepOpenF", {
+      ...good,
+      fișa: { ...card, taie: { de_la: 2, pana_la: 900, de_ce: "x" } },
+    });
+    assert.match(prompt(one), /DESCHIDEREA NOUĂ:\n[^\n]*[^]*FINALUL NOU:\n/);
+    assert.deepEqual([one.A.open.fisa.taie, one.A.open.fisa.ramane], [null, card.ramane]);
+  });
+  it("dacă nu vine, deschiderea rămâne, iar cea salvată înainte nu stă lângă textul nou", async () => {
+    const one = lake();
+    await one.run("stepOpenF", good);
+    assert.ok(one.A.open.fisa.prinde);
+    await one.run("stepOpenF", { ...good, fișa: () => broken("") });
+    assert.equal(one.state("open").s, "ok");
+    assert.equal(one.A.open.fisa, null);
+  });
+  it("la reluarea legăturii nu se cere din nou: textul despre care vorbește e același", async () => {
+    const one = lake();
+    await one.run("stepOpenF", { ...good, legătura: () => broken("") });
+    const had = one.A.open.fisa;
+    assert.ok(had.prinde);
+    assert.deepEqual(await one.run("stepOpenF", good), ["legătura"]);
+    assert.deepEqual(one.A.open.fisa, had);
+  });
+});
+
 describe("când se oprește pe drum", () => {
   const cases = [
     [
       "variantele nu vin",
       { variantele: () => broken("") },
       /lipsește variantele la deschidere și la final/,
-      ["variantele", "omul", "omul", "finala", "legătura"],
+      ["variantele", "omul", "omul", "finala", "legătura", "fișa"],
       null,
     ],
     [
@@ -868,21 +923,21 @@ describe("când se oprește pe drum", () => {
       "omul nu răspunde",
       { omul: () => broken("") },
       /lipsește alegerea la deschidere și la final/,
-      ["omul", "omul", "finala", "legătura"],
+      ["omul", "omul", "finala", "legătura", "fișa"],
       /Toma pune piciorul pe ponton/,
     ],
     [
       "omul răspunde aiurea",
       { omul: () => ({ castiga: "Z" }) },
       /alegerea nu s-a putut citi/,
-      ["omul", "omul", "finala", "legătura"],
+      ["omul", "omul", "finala", "legătura", "fișa"],
       /Toma pune piciorul pe ponton/,
     ],
     [
       "varianta finală nu vine",
       { finala: () => broken("") },
       /lipsește varianta finală la deschidere și la final/,
-      ["finala", "legătura"],
+      ["finala", "legătura", "fișa"],
       /Sub el e numai nămol\.$/,
     ],
     [
@@ -935,7 +990,7 @@ describe("când se oprește pe drum", () => {
     );
     assert.equal(one.state("open").s, "err");
     assert.equal(one.A.open.main.t, pier.text);
-    assert.deepEqual(await one.run("stepOpenF", good), ["finala", "legătura"]);
+    assert.deepEqual(await one.run("stepOpenF", good), ["finala", "legătura", "fișa"]);
     assert.equal(one.state("open").s, "ok");
   });
   it("la limita atinsă chiar la legătură, restul rămâne gata, iar reluarea cere doar legătura", async () => {
@@ -950,7 +1005,7 @@ describe("când se oprește pe drum", () => {
       /lipsește legătura deschiderii cu restul filmului: ai atins limita/,
     );
     assert.match(one.A.open.main.t, /Unde dispare un lac/);
-    assert.deepEqual(await one.run("stepOpenF", good), ["legătura"]);
+    assert.deepEqual(await one.run("stepOpenF", good), ["legătura", "fișa"]);
     assert.equal(one.state("open").s, "ok");
   });
   it("o legătură tăiată la mijloc se cere din nou, iar una scrisă aiurea nu strică nimic", async () => {
@@ -1083,12 +1138,17 @@ describe("deschiderea aleasă și restul textului", () => {
     assert.equal(one.A.open.main.t, pier.text);
     assert.equal(one.A.open.fell, "altă oră");
     assert.match(page.filmPlain(one.doc), /Sub el e numai nămol\.\n\nCINE A VĂZUT/);
-    assert.deepEqual([one.A.open.back, one.A.open.cap.length], ["castig", 2]);
+    /* rândul citat de fișă venise doar la ultima mână: cade cu ea */
+    assert.deepEqual(
+      [one.A.open.back, one.A.open.fisa.prinde, one.A.open.fisa.ramane],
+      ["castig", undefined, card.ramane],
+    );
     // Și ea schimba un fapt: rămâne altă variantă nouă, iar ce se spunea despre textul căzut dispare.
     const two = await ready();
     await two.run("stepRewriteF", { textul: nothing, verificarea: no([1, 2, 3]) });
     assert.deepEqual([two.A.open.back, two.A.open.main.t], ["alta", book.text]);
-    assert.deepEqual([two.A.open.cap, two.A.open.changed, two.A.open.alts], [[], [], []]);
+    assert.deepEqual([two.A.open.changed, two.A.open.alts], [[], []]);
+    assert.deepEqual([two.A.open.fisa.prinde, two.A.open.fisa.ramane], [undefined, ""]);
     const three = await ready();
     await three.run("stepRewriteF", { textul: nothing, verificarea: no([1, 2, 3, 4]) });
     assert.deepEqual([three.A.open.back, three.A.open.main.same], ["autor", 1]);

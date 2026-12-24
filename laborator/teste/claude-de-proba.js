@@ -121,6 +121,28 @@
     }
     return o;
   };
+  /* ce se întâmplă în capul omului, pornind de la un rând care chiar e în material */
+  const brain = (row = "", first, last) => ({
+    cap: [
+      {
+        clipa: "prima clipă",
+        moment: "opreste",
+        vezi: row,
+        ce: "aude o întrebare",
+        fiindca: "e prima vorbă",
+        lege: first,
+      },
+      {
+        clipa: "la sfârșit",
+        moment: "ramane",
+        vezi: row,
+        ce: "uită repede",
+        fiindca: "nu vede nimic al lui",
+        lege: last,
+      },
+    ],
+    ramane: "o întrebare de la școală",
+  });
   const numbered = (p) => [...p.matchAll(/^(\d+)\. (.*)$/gm)].map((m) => [+m[1], m[2]]);
   /* Reclame, produse, poze, pagini și orice altceva: orice întrebare despre ele aduce materialul între <material> și
      </material>. Setul pentru Google are dinadins și rânduri prea lungi, inventate, repetate sau strigate. */
@@ -742,6 +764,7 @@
         intrebare: { text: "Unde s-a dus lacul?", p: 5 },
         raspuns: { text: "Sub sat, într-o peșteră.", p: Math.round(last * 0.8) },
         miza: { text: "apa din fântâna ta", p: 9 },
+        ...brain(nums[0]?.[1], "gol-curiozitate", "pozitie-seriala"),
         capitole: cap,
         fire: [
           { ce: "caietul", p: 12, platit: 60 },
@@ -910,15 +933,6 @@
           schimbat: ["Întrebarea stă prima."],
         },
         lipsesc: ["ce scria pe coperta caietului <b>exact</b>"],
-        cap: [
-          {
-            moment: "opreste",
-            acum: "Află de un sat și așteaptă.",
-            nou: "Calcă și el pe ponton, în gol.",
-            lovitura: hit,
-          },
-          { moment: "ramane", acum: null, nou: "Se gândește ce ar fi scris el.", lovitura: "x" },
-        ],
       };
     }
     if (p.startsWith("Un film de YouTube a primit o deschidere nouă")) {
@@ -1082,7 +1096,36 @@
         ],
       };
     }
-    // clipurile scurte
+    // clipurile scurte și filmele: cererea a doua de variante și fișa
+    if (p.startsWith("Ești cel mai bun om de clipuri scurte")) {
+      const one = (ideea, cadru, text) => ({ ideea, cadru, proba: null, text, pe_ecran: [] });
+      return {
+        variante: [
+          one("Frunza nu cade singură.", "O creangă goală.", "Cine a rupt frunza? Pomul."),
+          one("Pomul bea mai puțin iarna.", "Un pahar gol.", "Pomul ține apa. Frunza pleacă."),
+        ],
+      };
+    }
+    if (p.startsWith("Stai lângă cineva care a făcut clipul"))
+      return {
+        prinde: "La „Tragi de o frunză” îți vezi mâna pe ea.",
+        lege: "gol-curiozitate",
+        pasi: [{ pas: 1, nou: "se uită după frunza lui", mana: true }],
+        ramane: "pomul care strânge apă",
+        bun: ["„Un pădurar mi-a arătat asta” îl face să creadă."],
+        intreb: null,
+        proba: "Arată primele trei secunde cuiva, fără sunet.",
+      };
+    if (p.startsWith("Stai lângă cineva care a făcut filmul"))
+      return {
+        prinde: "La „pune piciorul pe ponton” calci și tu în gol.",
+        lege: "gol-curiozitate",
+        pasi: [{ pas: 1, nou: "calcă și el pe ponton, în gol", mana: true }],
+        ramane: "lacul dispărut peste noapte",
+        bun: [],
+        taie: null,
+        proba: "Pune primele 30 de secunde cuiva și oprește.",
+      };
     if (p.startsWith("Mai jos e descrierea unui clip vertical"))
       return { sentences: ["Știi de ce cade frunza?", "Pomul se pregătește de iarnă."] };
     if (p.startsWith("Completezi fișa"))
@@ -1095,6 +1138,7 @@
         F17_final_q_viewer: 1,
         seen: o.images ? "Un om vorbește la cameră." : null,
         why: {},
+        ...brain(numbered(p)[0]?.[1], "gol-curiozitate", "pozitie-seriala"),
       };
     if (p.startsWith("Ești un cititor atent de scripturi pentru clipuri"))
       return {
@@ -1198,15 +1242,6 @@
         lovituri: [hit],
         schimbari: ["Am strâns explicația."],
         lipsesc: ["Cum îl cheamă pe pădurar?"],
-        cap: [
-          {
-            moment: "opreste",
-            acum: "Aude o întrebare de la școală.",
-            nou: "La „Tragi de o frunză” se uită după frunza lui.",
-            lovitura: hit,
-          },
-          { moment: "ramane", acum: null, nou: "Îi rămâne pomul care strânge apă.", lovitura: "x" },
-        ],
       };
     }
     if (p.includes("editor de scripturi pentru clipuri"))

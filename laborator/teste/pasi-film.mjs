@@ -75,6 +75,7 @@ const STEPS = [
   ["omul", "Ești omul de mai jos"],
   ["finala", "Duci la capăt"],
   ["legătura", "a primit o deschidere nouă"],
+  ["fișa", "Stai lângă cineva care a făcut filmul"],
   ["textul", "ÎMBUNĂTĂȚEȘTI bucata"],
   ["verificarea", "Ești redactor de fapte"],
   ["titlurile", "Faci titlul și coperta"],

@@ -29,7 +29,7 @@ export function clipCases({ check, open, done, again, failed, analyse, clip }) {
       const seen = await tab.innerText("#sec-rewrite");
       assert.match(
         seen,
-        /^Ideea: Pomul își lasă frunzele[^]*Tragi de o frunză galbenă și îți rămâne în mână\. Zici că e vântul\. Pomul își păstrează apa\.\n[^]*N-ai scris asta, deci confirmă tu: „Pomul își păstrează apa”\. E marcat și în text\.[^]*De lămurit înainte să filmezi\s+Spui „se pregătește de iarnă”[^]*Ce se vede\s+Început:[^\n]*Pe ecran: „Toamna, în parc”\n[^]*Cinci oameni închipuiți de AI au citit trei variante, fără să știe care e a ta\. Patru au ales-o pe asta\. I-a oprit: „mâna care trage de frunză”\. Doi dintre ei au zis: [^\n]*Apoi am schimbat doar câteva locuri\.[^]*Ce se întâmplă în capul lui[^]*Îl oprește[^]*Cu textul tău: aude o întrebare[^]*Îi rămâne în cap[^]*Și mai tare, dacă e adevărat[^]*Cum îl cheamă pe pădurar\?/,
+        /^Ideea: Pomul își lasă frunzele[^]*Tragi de o frunză galbenă și îți rămâne în mână\. Zici că e vântul\. Pomul își păstrează apa\.\n[^]*N-ai scris asta, deci confirmă tu: „Pomul își păstrează apa”\. E marcat și în text\.[^]*De lămurit înainte să filmezi\s+Spui „se pregătește de iarnă”[^]*Ce se vede\s+Început:[^\n]*Pe ecran: „Toamna, în parc”\n[^]*Cinci oameni închipuiți de AI au citit trei variante, fără să știe care e a ta\. Patru au ales-o pe asta\. I-a oprit: „mâna care trage de frunză”\. Doi dintre ei au zis: [^\n]*Apoi am schimbat doar câteva locuri\.[^]*Ce face creierul, secundă cu secundă[^]*După ce trece mai departe îi rămâne: „o întrebare de la școală”\. Cu varianta nouă: „pomul care strânge apă”\.[^]*„Știi de ce cade frunza\?”, secunda 1\s+Aude o întrebare, fiindcă e prima vorbă\.\s+Legea: [^\n]*\s+Ca să ajungă la el: se uită după frunza lui\.[^]*Și mai tare, dacă e adevărat[^]*Cum îl cheamă pe pădurar\?/,
       );
       assert.doesNotMatch(seen, /Un cadru fără loc|nu o publica/i);
       // O cifră inventată nu trece nici pe ecran, nici la ultima mână.
@@ -49,17 +49,34 @@ export function clipCases({ check, open, done, again, failed, analyse, clip }) {
       const law = tab.locator("#sec-rewrite a[href^='#lege-']").first();
       assert.ok(await law.innerText());
       const R = await saved(tab);
-      assert.deepEqual([R.omul.win, R.omul.n, R.alts.length, R.cap.length], ["nou", 3, 1, 2]);
+      assert.deepEqual([R.omul.win, R.omul.n, R.alts.length, R.cap], ["nou", 3, 1, null]);
+      assert.deepEqual(
+        [R.fisa.lege, R.fisa.pasi.filter(Boolean).length, R.fisa.bun.length],
+        ["gol-curiozitate", 1, 1],
+      );
       assert.deepEqual([R.omul.first, R.omul.of, R.omul.zis.length, R.due], [4, 5, 4, ""]);
       assert.ok(R.idea && R.om && R.own.cadru && R.hits.length === 1 && R.changed.length === 1);
-      // Câte cereri scrie că face, atâtea face.
+      // Câte cereri scrie că face, atâtea face; la o poveste, variantele se cer o singură dată, deci una mai puțin.
       const [, note] = /cam (\d+) (?:de )?cereri pe clip/.exec(
         await tab.evaluate(() => document.querySelector("[data-fmt=clip].cx").textContent),
       );
-      assert.equal(await tab.evaluate(() => window.__CALLS.length), Number(note));
+      assert.equal(await tab.evaluate(() => window.__CALLS.length), Number(note) - 1);
       await done(tab);
     },
   );
+  check("clip scurt: la un „cum se face”, variantele vin din două cereri", async () => {
+    const tab = await open("?ms=5");
+    await tab.evaluate(() => (document.querySelector("#newBox").open = true));
+    await tab.selectOption("#nKind", "educativ");
+    await analyse(tab, "clip", "Frunza", clip);
+    assert.deepEqual(await failed(tab, "clips"), []);
+    assert.match(await texts(tab), /au citit cinci variante[^]*Celelalte variante \(4\)/);
+    const [, note] = /cam (\d+) (?:de )?cereri pe clip/.exec(
+      await tab.evaluate(() => document.querySelector("[data-fmt=clip].cx").textContent),
+    );
+    assert.equal(await tab.evaluate(() => window.__CALLS.length), Number(note));
+    await done(tab);
+  });
   check("clip scurt: ce lipsește din varianta nouă se cere din nou, fără restul", async () => {
     const tab = await open("?ms=5");
     const down = { code: "upstream_error", message: "x" };
@@ -75,12 +92,12 @@ export function clipCases({ check, open, done, again, failed, analyse, clip }) {
     await asked(tab);
     await answer(tab, "Faci varianta de filmat", down);
     await again(tab, "failed");
-    assert.deepEqual(await asked(tab), ["Ești omul", "Faci varianta", "Ești un"]);
+    assert.deepEqual(await asked(tab), ["Ești omul", "Faci varianta", "Ești un", "Stai lângă"]);
     assert.match(await tab.innerText("#sec-rewrite"), /E varianta aleasă; ultima mână/);
     assert.match(await tab.innerText("[data-rerun=failed]"), /: varianta de filmat$/);
     await tab.evaluate(() => (window.__ANSWER = null));
     await again(tab, "failed");
-    assert.deepEqual(await asked(tab), ["Faci varianta", "Ești un"]);
+    assert.deepEqual(await asked(tab), ["Faci varianta", "Ești un", "Stai lângă"]);
     assert.match(await tab.innerText("#sec-rewrite"), /Pomul își păstrează apa\./);
     assert.deepEqual(await failed(tab, "clips"), []);
     assert.equal(await tab.locator("[data-rerun=failed]").count(), 0);
@@ -141,7 +158,7 @@ export function clipCases({ check, open, done, again, failed, analyse, clip }) {
     // Din ce l-a oprit rămân vorbele, nu și ce mai zice el după ele.
     assert.doesNotMatch(seen, /Exact ca bunicul/);
     // Textul e al lui, deci nu se compară cu el însuși.
-    assert.doesNotMatch(seen, /Cu textul tău:|Cu varianta nouă:/);
+    assert.doesNotMatch(seen, /Cu textul tău:/);
     // Un singur rând schimbat din cinci: aici semnul arată unde.
     assert.deepEqual(await tab.locator("#sec-rewrite .newscript mark").allInnerTexts(), [
       "Pomul își păstrează apa.",
@@ -202,57 +219,56 @@ export function clipCases({ check, open, done, again, failed, analyse, clip }) {
     );
     await done(tab);
   });
-  check(
-    "clip scurt: replicile unei scenete stau pe rânduri, iar o lege se spune o dată",
-    async () => {
-      const tab = await open("?ms=5");
-      await tab.evaluate(() => {
-        window.__ANSWER = (p) => {
-          const hit = /^- (?:\[([a-z0-9-]+)\]|([a-z0-9-]+):) /m.exec(p)?.slice(1).find(Boolean),
-            one = (text) => ({
-              ideea: "Pomul nu știe glume.",
-              lovituri: [hit],
-              cadru: "Un pom.",
-              text,
-            });
-          if (p.startsWith("Scrii clipuri scurte"))
-            return {
-              variante: [
-                one(
-                  "— De ce cade frunza asta, bunicule? — I-a dat drumul pomul, ca să-și țină apa peste iarnă. — Și n-o doare? — Întreab-o tu, că e la picioarele tale.",
-                ),
-                one("— Pică frunza. — Las-o."),
-              ],
-            };
-          if (p.startsWith("Faci varianta de filmat"))
-            return {
-              locuri: [],
-              ideea: "Pomul nu știe glume.",
-              cap: ["opreste", "ramane", "ramane"].map((moment) => ({
-                moment,
-                nou: "Râde.",
-                lovitura: hit,
-              })),
-            };
-          return undefined;
-        };
-      });
-      await analyse(tab, "clip", "Frunza", clip);
-      assert.match(
-        await tab.innerText("#sec-rewrite .newscript"),
-        /^— De ce cade frunza asta, bunicule\?\n— I-a dat drumul[^\n]*\n— Și n-o doare\?\n— Întreab-o[^\n]*$/,
-      );
-      const seen = await texts(tab);
-      assert.equal(seen.match(/Cu varianta nouă: râde\./g).length, 3);
-      assert.equal(seen.match(/Îi rămâne în cap/g).length, 1);
-      assert.equal(seen.match(/Legea „/g).length, 1);
-      assert.match(
-        await tab.evaluate(() => document.querySelector("#sec-rewrite").innerHTML),
-        /<p>— Pică frunza\.<br>— Las-o\.<\/p>/,
-      );
-      await done(tab);
-    },
-  );
+  check("clip scurt: replicile unei scenete stau pe rânduri", async () => {
+    const tab = await open("?ms=5");
+    await tab.evaluate(() => {
+      window.__ANSWER = (p) => {
+        const hit = /^- (?:\[([a-z0-9-]+)\]|([a-z0-9-]+):) /m.exec(p)?.slice(1).find(Boolean),
+          one = (text) => ({
+            ideea: "Pomul nu știe glume.",
+            lovituri: [hit],
+            cadru: "Un pom.",
+            text,
+          });
+        if (p.startsWith("Scrii clipuri scurte"))
+          return {
+            variante: [
+              one(
+                "— De ce cade frunza asta, bunicule? — I-a dat drumul pomul, ca să-și țină apa peste iarnă. — Și n-o doare? — Întreab-o tu, că e la picioarele tale.",
+              ),
+              one("— Pică frunza. — Las-o."),
+            ],
+          };
+        if (p.startsWith("Faci varianta de filmat"))
+          return { locuri: [], ideea: "Pomul nu știe glume." };
+        return undefined;
+      };
+    });
+    await analyse(tab, "clip", "Frunza", clip);
+    assert.match(
+      await tab.innerText("#sec-rewrite .newscript"),
+      /^— De ce cade frunza asta, bunicule\?\n— I-a dat drumul[^\n]*\n— Și n-o doare\?\n— Întreab-o[^\n]*$/,
+    );
+    assert.match(
+      await tab.evaluate(() => document.querySelector("#sec-rewrite").innerHTML),
+      /<p>— Pică frunza\.<br>— Las-o\.<\/p>/,
+    );
+    await done(tab);
+  });
+  check("clip scurt: la o analiză cu pași vechi, o lege se spune o dată", async () => {
+    const old = clipDoc();
+    old.analysis.rewrite.cap = ["opreste", "ramane", "ramane"].map((m) => ({
+      m,
+      now: "Râde.",
+      hit: "in-mijlocul-incurcaturii",
+    }));
+    const later = await open("?ms=5", true, { db: { clips: { [old.slug]: old } } });
+    const seen = await texts(later);
+    assert.equal(seen.match(/Cu varianta nouă: râde\./g).length, 3);
+    assert.equal(seen.match(/Îi rămâne în cap/g).length, 1);
+    assert.equal(seen.match(/Legea „/g).length, 1);
+    await done(later);
+  });
   check("clip scurt: o analiză de dinainte de alegerea oarbă se arată cum era", async () => {
     const old = clipDoc();
     const tab = await open("?ms=5", true, { db: { clips: { [old.slug]: old } } });
