@@ -153,20 +153,29 @@
     ...[...p.matchAll(/^- \[([a-z0-9-]+)\] .* Moale: /gm)].slice(0, 2).map((m) => m[1]),
     "lovitura-inventata",
   ];
-  const mind = (p) => [
-    {
-      moment: "face",
-      acum: "Vede „Comandă de pe site” și amână.",
-      nou: "Știe ce are de făcut.",
-      lovitura: "lovitura-inventata",
-    },
-    {
-      moment: "opreste",
-      acum: "Vede „premium” și trece mai departe.",
-      nou: "Se vede pe drum, cu laptopul în spate.",
-      lovitura: `[${hits(p)[0]}]`,
-    },
-    { moment: "vrea", acum: null, nou: "Vede unde stă laptopul.", lovitura: hits(p)[1] },
+  /* privirea, clipă cu clipă: dovada e din text sau din imagine, iar legea se potrivește clipei */
+  const seen = (quote, images) =>
+    [
+      ["opreste", "marime-si-centru", "ochiul cade pe primul rând", "e cel mai mare", false],
+      ["vrea", "concret", "nu vede lucrul cu ochii minții", "vorbele sunt largi", false],
+      ["face", "frictiune", "știe ce are de făcut", "pasul e scris la capăt", true],
+    ].map(([moment, lege, ce, fiindca, bine], i) => ({
+      clipa: ["prima clipă", "apoi", "la capăt"][i],
+      moment,
+      vezi: images ? "În imagine: rucsacul, mare, în mijloc" : quote,
+      ce,
+      fiindca,
+      lege,
+      fa: "pune lucrul în prim-plan",
+      bine,
+      ...(images ? { i: 1, x: 50, y: 30 + 20 * i } : {}),
+    }));
+  /* cum începe al doilea loc din care se cer variantele (magazin, mesaj, anunț, poză fără cuvinte) */
+  const SECOND = [
+    "din ce pățește omul azi, fără lucrul ăsta",
+    "din cât de ușor îi e acum",
+    "cu faptul care îl face să te creadă",
+    "cu ce are numai lucrul ăsta",
   ];
   /* Omul care alege orb: litera variantei care are în ea vorbele cerute. Un test alege altele cu window.__PICK. */
   const PICKS = ["mâinile libere", "au iar unde să se joace"];
@@ -193,7 +202,7 @@
   const adAnswer = (p, o) => {
     const S = numbered(p.slice(p.lastIndexOf("<material>"), p.lastIndexOf("</material>"))),
       quote = S.length ? S.at(-1)[1].split(" ").slice(0, 8).join(" ") : "";
-    if (/^Verifici (?:materialele|un material făcut)/.test(p)) {
+    if (p.startsWith("Ești de partea celui care a făcut materialul de mai jos")) {
       if (down("lookfail")) throw { code: "upstream_error", message: "x" };
       const ids = [...p.matchAll(/^(r\d+)\. /gm)].map((m) => m[1]);
       const verdict = (id, i) =>
@@ -244,12 +253,14 @@
           : {}),
         ...(p.includes('"citit":"…"')
           ? {
-              citit: p.startsWith("Verifici un material făcut")
+              citit: !p.includes("pentru magazinul lui mic")
                 ? "Sâmbătă, la 10, curățăm curtea blocului.\nScrie „vin” până vineri seara."
                 : "Rucsac de oraș, 20 de litri.\nCostă 119 lei, livrarea 19 lei.",
             }
           : {}),
         reguli: Object.fromEntries(ids.map((id, i) => [id, verdict(id, i)])),
+        cap: seen(quote, o.images),
+        ramane: "un rucsac pe un birou",
       };
       const text = JSON.stringify(r);
       if (down("lookcut")) throw { code: "invalid_json", text: text.slice(0, text.length * 0.7) };
@@ -343,12 +354,10 @@
         ],
       };
     }
-    if (p.startsWith("Ajuți un magazin mic să-și refacă poza")) {
+    if (p.startsWith("Ești cel mai bun fotograf de produse")) {
       if (down("adrewfail")) throw { code: "upstream_error", message: "x" };
       return {
         om: "Cineva care merge pe jos la birou și caută un rucsac.",
-        lovituri: hits(p),
-        cap: mind(p),
         pastreaza: ["Fundalul simplu."],
         schimba: ["Pune rucsacul mai aproape.", "Scoate eticheta de pe poză."],
         poze: [
@@ -363,9 +372,16 @@
             de_ce: "Arată cât e de mare.",
           },
         ],
+        poza: "Cineva merge pe stradă cu rucsacul pe umăr, văzut de aproape.",
+        cutie: [20, 25, 80, 90],
+        prinde: "Ochiul cade pe rucsac, nu pe masă, și îl vede purtat.",
+        lege: "marime-si-centru",
+        pasi: [{ pas: 1, nou: "Apropie-te până rucsacul ține jumătate din poză", mana: true }],
+        ramane: "un rucsac purtat pe umăr",
+        proba: "Ține telefonul la un braț distanță. Vezi din prima ce e?",
       };
     }
-    if (p.startsWith("Scrii reclama din căutarea Google")) {
+    if (p.startsWith("Ești cel mai bun om de reclame pe Google")) {
       if (down("adrewfail")) throw { code: "upstream_error", message: "x" };
       const law = (p.match(/\[(lege:[a-z0-9-]+)\]/) || [])[1] || null;
       return {
@@ -382,7 +398,6 @@
         ],
         om: "Cineva care caută un rucsac de laptop și nu știe cât costă.",
         lovituri: hits(p),
-        cap: mind(p),
         testeaza: { ce: "Titlul cu prețul, față de titlul cu laptopul.", de_ce: "Afli ce caută." },
         lipsesc: ["câți ani de garanție", "din ce material e"],
         scos: ["„doar azi”: n-ai confirmat că oferta se termină"],
@@ -400,7 +415,32 @@
         descrieri: [],
       };
     }
-    if (p.startsWith("Scrii pentru un om care are ceva de trimis")) {
+    const writes = /^Ești cel mai bun om de (scris|reclamă) pe care/.exec(p),
+      final = !!writes && p.includes("O faci să prindă și mai tare");
+    if (writes && !final && SECOND.some((t) => p.includes(t))) {
+      if (down("adrewfail")) throw { code: "upstream_error", message: "x" };
+      return {
+        om: "Cineva care n-are timp de pierdut.",
+        variante: [
+          writes[1] === "scris"
+            ? {
+                ideea: "Curtea arată altfel în două ore.",
+                titlu: "Frunzele nu pleacă singure",
+                text: "Sâmbătă, la 10, curățăm curtea. Mănușile le aducem noi.",
+                cerere: "Scrie „vin” aici.",
+              }
+            : {
+                ideea: "Nu mai cauți laptopul printre haine.",
+                lovituri: hits(p),
+                titlu: "Laptopul nu mai stă printre haine",
+                text: `Rucsac de oraș, 20 de litri. 119 lei, livrarea 19 lei.${down("badmain") ? " Peste 5.000 de clienți îl au." : ""}`,
+                cerere: "Comandă de pe site.",
+              },
+        ],
+        scos: [],
+      };
+    }
+    if (writes && !final && writes[1] === "scris") {
       if (down("adrewfail")) throw { code: "upstream_error", message: "x" };
       return {
         om: "Un vecin cu un copil mic, care ar vrea o curte curată, dar are treabă sâmbăta.",
@@ -431,7 +471,7 @@
         scos: ["„cine nu vine nu e om”: îl face pe om de rușine"],
       };
     }
-    if (p.startsWith("Scrii pentru un magazin mic")) {
+    if (writes && !final) {
       if (down("adrewfail")) throw { code: "upstream_error", message: "x" };
       const crowd = down("badmain") ? " Peste 5.000 de clienți îl au." : "";
       return {
@@ -463,10 +503,10 @@
         scos: ["„doar azi”: n-ai confirmat că oferta se termină"],
       };
     }
-    if (p.startsWith("Faci varianta finală")) {
+    if (final) {
       if (down("finalfail")) throw { code: "upstream_error", message: "x" };
-      const own = p.includes("A CÂȘTIGAT VARIANTA AUTORULUI"),
-        any = p.startsWith("Faci varianta finală pentru un om");
+      const own = p.includes("A CÂȘTIGAT CHIAR TEXTUL AUTORULUI"),
+        any = writes[1] === "scris";
       const r = {
         ...(any
           ? {
@@ -498,15 +538,32 @@
                   },
             }
           : {}),
-        cap: mind(p),
       };
       if (own) r.schimbat = ["Am scos „premium”."];
       if (down("finalbad")) r.text += " Îl au peste 5.000 de oameni.";
       return r;
     }
-    if (p.startsWith("Verifici fapte înainte")) {
+    /* fișa: citează primul rând al variantei noi, ca pagina să-l poată găsi în ea */
+    if (p.startsWith("Stai lângă cineva care a făcut materialul de mai jos")) {
+      if (down("fisafail")) throw { code: "upstream_error", message: "x" };
+      const first = (p.split(/\nVARIANTA NOUĂ[^\n]*:\n/)[1] || "").split("\n")[0];
+      return {
+        prinde: `Citește „${first}” și se vede în ea.`,
+        lege: "concret",
+        pasi: [
+          { pas: 1, nou: `Ochiul cade pe „${first}”`, mana: false },
+          { pas: 2, nou: "Pune lângă ea o poză cu lucrul în mână", mana: true },
+          null,
+        ],
+        ramane: "lucrul lui, în mâna cuiva",
+        bun: [],
+        intreb: { q: "Câți litri are?", rand: "Încap ___ litri.", dupa: first },
+        proba: "Umple-l cu sticle de un litru și numără-le.",
+      };
+    }
+    if (p.startsWith("Citești cu ochii celui care ar putea cere dovada")) {
       if (down("extrafail")) throw { code: "upstream_error", message: "x" };
-      const n = (p.slice(p.indexOf("VARIANTELE:")).match(/^\d+\. /gm) || []).length;
+      const n = (p.slice(p.indexOf("RÂNDURILE:")).match(/^\d+\. /gm) || []).length;
       return {
         variante: Array.from({ length: n }, (_, i) => ({
           i: i + 1,

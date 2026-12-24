@@ -391,7 +391,8 @@ function fNew(doc) {
   }
   const P = fPieces(doc);
   if (!P.length) return null;
-  const own = R.omul?.win === "autor",
+  /* cât varianta finală n-a venit, cea de sus nu e a lui, deci nu se spune că e */
+  const own = R.omul?.win === "autor" && !R.due,
     image = (R_IMG.includes(doc.kind) || doc.pics) && R.image?.text,
     all = P.map((x, i) => {
       const rows = i ? fRows(doc, x) : fPut(fBack(doc, fRows(doc, x, image)), R.put);
@@ -611,6 +612,10 @@ function fPlus(doc, yes) {
     p = hObjs(x.plus).find((y) => y.q);
   x.plus = hObjs(x.plus).filter((y) => y !== p);
   if (yes) return { ok: true, spune: "" };
+  /* la Google se văd rândurile setului: pleacă rândul cu totul */
+  if (x.set)
+    for (const k of ["t", "d"])
+      x.set[k] = x.set[k].filter((row) => !flatR(row.t).includes(flatR(p.t).trim()));
   const out = (t) =>
       String(t || "")
         .split("\n")

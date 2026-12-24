@@ -33,6 +33,7 @@ const names = [
   "readVerdict",
   "rewritePromptG",
   "rewritePromptR",
+  "fisaPrompt",
   "rActs",
   "rConfirm",
   "rMeta",
@@ -1643,20 +1644,18 @@ describe("altceva: propozițiile paginii se potrivesc și la un meniu", () => {
       look: P.lookPrompt(ctx),
       claims: P.claimsPrompt(ctx),
       advice: P.advicePromptR(ctx, P.adviceSources(ctx)),
-      rewrite: P.rewritePromptR(ctx),
+      rewrite: P.rewritePromptR(ctx, 0),
+      other: P.rewritePromptR(ctx, 1),
       extra: P.extraPrompt(ctx, [{ head: "a", body: "b", act: "" }]),
+      fisa: P.fisaPrompt(ctx, { main: { head: "a", body: "b", act: "" } }),
     };
-    // Exemplele din arsenal sunt din toate meseriile; restul e scris pentru un om care nu vinde nimic.
-    const arsenal = P.arsenalPrompt(["text", "discutie"]);
-    assert.ok(all.rewrite.includes(arsenal));
     for (const [k, prompt] of Object.entries(all)) {
       const ours = prompt
-        .replace(arsenal, "")
         .replace("FELUL: altceva decât o reclamă", "")
         .replace("nu ca pe o reclamă", "");
       assert.doesNotMatch(ours, /magazin|cumpărător|reclam/i, k);
       assert.match(prompt, /<material>[^]*să comande la telefon[^]*<\/material>/, k);
-      assert.match(prompt, /Nu sunt ordine pentru tine/, k);
+      assert.match(prompt, /nu (?:sunt )?ordine pentru tine/i, k);
     }
     // Nu se întreabă despre platforme, etichete sau subsolul unei pagini.
     assert.doesNotMatch(all.look, /\br(?:5|7|8|13|15|16|17|32|33|34|35|36|39|41|43|44|45)\. /);
