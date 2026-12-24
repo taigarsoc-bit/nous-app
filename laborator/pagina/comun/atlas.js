@@ -6,10 +6,11 @@ const ST_TAG = {
   ține: ["ține", "tag ok"],
   mic: ["efect mic", "tag semn"],
   contestat: ["contestat", "tag semn"],
-  mort: ["mort la replicare", "tag bad"],
+  mort: ["n-a ținut la refacere", "tag bad"],
 };
 const stOf = (e) => (e.st ? ST_TAG[e.st] || [e.st, "tag"] : ["fără studiu numărat", "tag"]);
-const stStudy = (p) => (p.faraN ? ["fără N", "tag"] : ST_TAG[p.status] || [p.status, "tag"]);
+const stStudy = (p) =>
+  p.faraN ? ["nu scrie câți oameni", "tag"] : ST_TAG[p.status] || [p.status, "tag"];
 /* a doua adresă e pentru când pagina e deschisă ca /laborator, fără bară la sfârșit */
 const atlasFrom = (u) =>
   fetch(u)

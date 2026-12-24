@@ -96,7 +96,7 @@ $("#bCal").addEventListener("click", async () => {
     const d = await runCalibration((m) => {
       note.textContent = m;
     });
-    if (d) note.textContent = "Calibrare salvată.";
+    if (d) note.textContent = "Proba e gata și salvată.";
   } catch (err) {
     note.textContent = err.message || "";
   }
@@ -107,7 +107,7 @@ function renderCal() {
   const c = S.calibUnsaved || latestCal();
   if (!c) {
     $("#calOut").innerHTML =
-      '<p class="small">Nicio calibrare rulată încă. Până atunci panelul nu e de încredere.</p>';
+      '<p class="small">Proba nu s-a făcut încă. Până atunci, ce spun ele nu intră în nicio hotărâre.</p>';
     return;
   }
   const R = isObj(c.res) ? c.res : {},
@@ -115,13 +115,13 @@ function renderCal() {
   const verdict = (m) => {
     const r = isObj(R[m]) ? R[m] : {};
     if (r.rho == null) return ["prea puține date", "tag"];
-    if (r.p != null && r.p >= 0.05) return ["nu bate întâmplarea", "tag bad"];
-    if (calOk(r)) return ["trece pragul", "tag ok"];
-    return ["bate întâmplarea, dar nu pragul sau lungimea", "tag semn"];
+    if (r.p != null && r.p >= 0.05) return ["ghicește ca la întâmplare", "tag bad"];
+    if (calOk(r)) return ["ghicește destul de bine", "tag ok"];
+    return ["mai bine ca la întâmplare, dar nu destul", "tag semn"];
   };
   $("#calOut").innerHTML =
-    `<div class="card">${unsaved ? '<p class="honest"><b>Rezultat nesalvat:</b> nu intră în nicio decizie. Rulează din nou calibrarea.</p>' : ""}<p class="small">Rulată pe ${esc(c.date)} · ${esc(Array.isArray(c.clips) ? c.clips.length : "—")} clipuri · ${esc(c.personas)} ${de(c.personas)}personaje pe clip. Prag: rho ≥ 0,45 pe 20 de clipuri sau ≥ 0,36 pe 30, și mai bine decât simpla lungime.</p>
- <div class="scroll"><table class="stack"><thead><tr><th>Ce ghicește</th><th>rho (Spearman)</th><th>Clipuri</th><th>p la întâmplare</th><th>Doar lungimea</th><th>Verdict</th></tr></thead><tbody>${Object.keys(
+    `<div class="card">${unsaved ? '<p class="honest"><b>Rezultat nesalvat:</b> nu intră în nicio hotărâre. Fă proba din nou.</p>' : ""}<p class="small">Făcută pe ${esc(c.date)}, pe ${esc(Array.isArray(c.clips) ? c.clips.length : "—")} clipuri, cu ${esc(c.personas)} ${de(c.personas)}personaje la fiecare. „Cât seamănă” merge de la 0 (ca la întâmplare) la 1 (aceeași ordine). Ca să conteze, trebuie cel puțin 0,45 pe 20 de clipuri sau 0,36 pe 30, și mai mult decât dacă te-ai uita doar la lungimea clipului.</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>Ce ghicește</th><th>Cât seamănă</th><th>Clipuri</th><th>Cât de des ar ieși din întâmplare</th><th>Doar după lungime</th><th>Concluzia</th></tr></thead><tbody>${Object.keys(
    lab,
  )
    .map((m) => {
@@ -130,7 +130,7 @@ function renderCal() {
      return `<tr><td>${lab[m]}</td><td class="n">${n2(r.rho)}</td><td class="n">${esc(r.n)}</td><td class="n">${pfmt(r.p)}</td><td class="n">${n2(r.lengthRho)}</td><td><span class="${v[1]}">${v[0]}</span></td></tr>`;
    })
    .join("")}</tbody></table></div>
- <p>${Object.keys(lab).some((m) => verdict(m)[0] === "trece pragul") ? "Panelul ordonează unele clipuri vechi mai bine decât întâmplarea. Tot nu e o măsurătoare: îl verificăm din nou pe clipurile noi, cu cifrele lor reale." : "<b>Panelul nu e de încredere.</b> Nu ghicește ordinea clipurilor vechi destul de bine. Îl arătăm doar ca joc, nu intră în nicio decizie."}</p>
+ <p>${Object.keys(lab).some((m) => verdict(m)[0] === "ghicește destul de bine") ? "Personajele ghicesc ordinea unor clipuri vechi mai bine ca la întâmplare. Tot nu e o măsurătoare: le verificăm din nou pe clipurile noi, cu cifrele lor adevărate." : "<b>Nu te lua după ele.</b> Nu ghicesc destul de bine ordinea clipurilor vechi. Le arătăm doar ca joc, nu intră în nicio hotărâre."}</p>
  <details><summary>Clip cu clip: ghicit și real</summary><div class="scroll"><table class="stack"><thead><tr><th>Clip</th><th>2 s ghicit / real</th><th>10 s ghicit / real</th><th>30 s ghicit / real</th></tr></thead><tbody>${(Array.isArray(c.clips) ? c.clips : []).map((x) => `<tr><td>${esc(x.slug)}</td><td class="n">${pct(x.pred.r2)} / ${pct(x.real.r2)}</td><td class="n">${pct(x.pred.r10)} / ${pct(x.real.r10)}</td><td class="n">${pct(x.pred.r30)} / ${pct(x.real.r30)}</td></tr>`).join("")}</tbody></table></div></details></div>`;
 }
 function renderPersonas() {
@@ -242,7 +242,7 @@ function propState(p) {
   )
     return "aplicată automat";
   const w = curW();
-  if (!w || p.basedOn !== w.id) return "depășită: ponderile s-au schimbat de atunci";
+  if (!w || p.basedOn !== w.id) return "depășită: scorul s-a schimbat de atunci";
   if (String(p.key).startsWith("rule:")) {
     const lr = S.meta.liveRuleProps;
     return !Array.isArray(lr) || lr.includes(p.key + "|" + p.mode)
@@ -253,11 +253,15 @@ function propState(p) {
   if (!L) return "propusă";
   return L.some((x) => x.k === p.key && x.mode === p.mode)
     ? "propusă"
-    : "depășită: dovada nu mai trece pragul azi";
+    : "depășită: azi dovada nu mai e destulă";
 }
 function renderAuto() {
   const w = curW();
   const cal = latestCal();
+  /* ce n-are încă nicio cifră în spate se spune într-un singur rând, nu de paisprezece ori */
+  const items = Object.values(isObj(w?.items) ? w.items : {}).filter(isObj),
+    blank = items.filter((i) => !i.active && /^nicio (?:dovadă|dată) încă/.test(i.status || "")),
+    known = items.filter((i) => !blank.includes(i));
   const sc = isObj(S.meta.selfCheck) ? S.meta.selfCheck : null;
   const L = Array.isArray(S.meta.lessons)
     ? S.meta.lessons.filter((x) => typeof x === "string")
@@ -271,9 +275,9 @@ function renderAuto() {
   if (!ae)
     $("#autoSelf").innerHTML =
       `<div class="card"><h3 style="margin-top:0">Se îmbunătățește singur</h3>${S.canEdit ? `<label class="row" style="margin:6px 0;font-weight:600"><input type="checkbox" id="autoApply" ${S.meta.autoApply ? "checked" : ""} style="width:24px;height:24px"> Aplică singur schimbările care trec pragul de dovadă</label>` : `<p><b>${S.meta.autoApply ? "Pornit" : "Oprit"}</b></p>`}
- <p class="small">În fiecare zi, verificarea pune cifrele reale lângă propriile ei predicții și învață trei lucruri: ce filtre contează la tine, dacă panelul simulat ghicește și care reguli din script contează. ${S.meta.autoApply ? "Când ceva trece pragul de dovadă (corectat pentru câte comparații face), schimbă singură ponderile, într-o versiune nouă, cu etichetă și dată; o poți anula din jurnalul de mai jos." : "Acum doar propune; tu aplici."} După 10 clipuri analizate cu o versiune nouă își verifică singură schimbarea și o anulează dacă semnele n-au mers în direcția bună. Merge doar cât îi permit cifrele: cu un clip pe zi, primele schimbări serioase vin după câteva săptămâni. Nu ghicește și nu inventează.</p>
+ <p class="small">În fiecare zi, verificarea pune cifrele reale lângă propriile ei predicții și învață trei lucruri: ce contează la clipurile tale, dacă spectatorii simulați ghicesc și care reguli din script contează. ${S.meta.autoApply ? "Când are destulă dovadă (ținând cont că a comparat multe lucruri deodată), schimbă singură ce intră în scor, într-o versiune nouă, cu etichetă și dată; o poți anula din jurnalul de mai jos." : "Acum doar propune; tu aplici."} După 10 clipuri analizate cu o versiune nouă își verifică singură schimbarea și o anulează dacă semnele n-au mers în direcția bună. Merge doar cât îi permit cifrele: cu un clip pe zi, primele schimbări serioase vin după câteva săptămâni. Nu ghicește și nu inventează.</p>
  <h4>Ce a învățat până acum</h4>${L.length ? `<ul class="lessons">${L.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : '<p class="small">Încă nimic: prima verificare cu cifre noi vine după ce apar cifrele reale ale unui clip analizat aici.</p>'}
- ${sc ? `<p class="small"><b>Cât au prezis părțile scorului</b> (clipuri analizate aici, cu cifre): reguli ${sc.rules?.rho != null ? "rho " + n2(sc.rules.rho) + " pe " + cl(sc.rules.n) : "încă nu se știe"}; semne din date ${sc.evid?.rho != null ? "rho " + n2(sc.evid.rho) + " pe " + cl(sc.evid.n) : "încă nu se știe"}; panel ${sc.panel?.rho != null ? "rho " + n2(sc.panel.rho) + " pe " + esc(sc.panel.n) : "încă nu se știe"}.</p>` : ""}
+ ${sc ? `<p class="small"><b>Cât a ghicit fiecare parte din scor</b>, pe clipurile analizate aici, cu cifre (0 = ca la întâmplare, 1 = perfect): regulile ${sc.rules?.rho != null ? n2(sc.rules.rho) + " pe " + cl(sc.rules.n) : "încă nu se știe"}; semnele din cifrele tale ${sc.evid?.rho != null ? n2(sc.evid.rho) + " pe " + cl(sc.evid.n) : "încă nu se știe"}; spectatorii simulați ${sc.panel?.rho != null ? n2(sc.panel.rho) + " pe " + cl(sc.panel.n) : "încă nu se știe"}.</p>` : ""}
  ${rl.length ? `<h4>Regulile învățate</h4><ul class="lessons">${rl.map(([id, r]) => `<li>${esc(id)}. ${esc(r.name || "")}: <b>${esc(r.status)}</b> (${esc(r.n)} clipuri, ${esc(r.date)})</li>`).join("")}</ul>` : ""}
  ${revs.length ? `<h4>Schimbările pe care și le-a verificat singur</h4><ul class="lessons">${revs.map((x) => `<li>${esc(x.text || "")} Rezultat: <b>${esc(x.result)}</b>.</li>`).join("")}</ul>` : ""}
  ${
@@ -282,25 +286,25 @@ function renderAuto() {
          .slice(0, 30)
          .map(
            (x) =>
-             `<div class="small">${esc(x.at)} · ponderile ${esc(String(x.weights || "").toUpperCase())} · ${esc(x.clipsWith7d)} clipuri cu 7 zile, ${esc(x.appClipsWith48h)} analizate aici cu cifre</div>`,
+             `<div class="small">${esc(x.at)} · scorul ${esc(String(x.weights || "").toUpperCase())} · ${esc(x.clipsWith7d)} clipuri cu cifre la 7 zile, ${esc(x.appClipsWith48h)} analizate aici</div>`,
          )
          .join("")}</details>`
      : ""
  }</div>`;
   $("#autoNow").innerHTML =
-    `<div class="card"><div class="row"><b>Ponderile de acum: ${esc(w?.label || "—")}</b><span class="small">${esc(w?.date || "")} · ${esc(w?.title || "")}</span></div>${
+    `<div class="card"><div class="row"><b>Ce intră acum în scor</b><span class="small">${esc([w?.label, w?.date, w?.title !== w?.label && w?.title].filter(Boolean).join(" · "))}</span></div>${
       w
-        ? `<div class="scroll"><table class="stack"><thead><tr><th>Filtrul</th><th>În scor</th><th>Starea dovezii</th><th>De unde</th></tr></thead><tbody>${Object.entries(
-            isObj(w.items) ? w.items : {},
-          )
-            .map(
-              ([k, i]) =>
-                `<tr><td>${esc(i.label)}</td><td>${i.active ? '<span class="tag ok">da</span>' : "nu"}</td><td>${esc(i.status)}</td><td class="small">${esc(i.note || "")}</td></tr>`,
-            )
-            .join(
-              "",
-            )}</tbody></table></div><p class="small">Panelul simulat: ${w.panelTrusted ? "intră în decizii" : "nu intră în nicio decizie"}${cal ? ` (ultima calibrare ${esc(cal.date)}, rho la 2 s ${n2(cal.res?.r2?.rho)})` : " (necalibrat)"}.</p>`
-        : '<p class="small">Ponderile se încarcă…</p>'
+        ? `${
+            known.length
+              ? `<div class="scroll"><table class="stack"><thead><tr><th>La ce se uită</th><th>În scor</th><th>Ce se vede</th><th>De unde</th></tr></thead><tbody>${known
+                  .map(
+                    (i) =>
+                      `<tr><td>${esc(i.label)}</td><td>${i.active ? '<span class="tag ok">da</span>' : "nu"}</td><td>${esc(i.status)}</td><td class="small">${esc(i.note || "")}</td></tr>`,
+                  )
+                  .join("")}</tbody></table></div>`
+              : ""
+          }${blank.length ? `<p class="small"><b>${known.length ? "Despre restul nu se știe încă" : "Încă nimic nu e dovedit la tine"}:</b> ${esc(blank.map((i) => lowFirst(String(i.label || ""))).join("; "))}. Trebuie mai multe clipuri cu cifrele lor.</p>` : ""}<p class="small">Cei 100 de spectatori simulați ${w.panelTrusted ? "intră în hotărâri" : "nu intră în nicio hotărâre"}${cal ? `. La ultima probă, din ${esc(cal.date)}, ordinea ghicită la 2 secunde a semănat ${n2(cal.res?.r2?.rho)} cu cea adevărată (0 = ca la întâmplare, 1 = la fel)` : ": n-au fost încercați încă pe clipurile tale"}.</p>`
+        : '<p class="small">Se încarcă…</p>'
     }
  <p class="small">Verificarea automată programată: ${esc(S.meta.scheduledTask || "nepornită")}${S.meta.lastRun ? `; ultima rulare ${esc(S.meta.lastRun)}` : ""}.</p></div>`;
   const sp = S.props
@@ -320,7 +324,7 @@ function renderAuto() {
   const dis = APPLYING || !S.loaded.clips ? " disabled" : "";
   $("#autoRuns").innerHTML =
     `<div class="card"><h3 style="margin-top:0">Verificarea automată</h3>${S.meta.lastRun ? `<p class="small">Ultima rulare: ${esc(S.meta.lastRun)}.</p><div class="stream" style="max-height:none">${esc(S.meta.lastRunSummary || "")}</div>` : '<p class="small">N-a rulat încă.</p>'}${(Array.isArray(S.meta.missing) ? S.meta.missing : []).length ? `<p class="small"><b>Lipsesc cifre:</b> ${esc(S.meta.missing.join("; "))}. Le scrii la Istoric, la clipul respectiv.</p>` : ""}
- <h4>Propuneri care așteaptă hotărârea ta</h4>${open.length ? open.map(({ p }) => `<div class="adv"><b>${esc(p.what)}</b><div class="small">${esc(p.ev)} · propus ${esc(p.at)} de ${esc(p.by || "")}, pe ponderile ${esc(String(p.basedOn || "").toUpperCase())}</div>${S.canEdit ? `<div class="row" style="margin-top:6px"><button class="ghost" data-sapply="${esc(p.id)}"${dis}>Aplică</button><button class="ghost" data-sreject="${esc(p.id)}"${dis}>Respinge</button></div>` : ""}</div>`).join("") : '<p class="small">Niciuna. Verificarea propune ceva doar când dovada trece pragul, după corectura pentru câte comparații sunt.</p>'}
+ <h4>Propuneri care așteaptă hotărârea ta</h4>${open.length ? open.map(({ p }) => `<div class="adv"><b>${esc(p.what)}</b><div class="small">${esc(p.ev)} · propus ${esc(p.at)} de ${esc(p.by || "")}, la scorul ${esc(String(p.basedOn || "").toUpperCase())}</div>${S.canEdit ? `<div class="row" style="margin-top:6px"><button class="ghost" data-sapply="${esc(p.id)}"${dis}>Aplică</button><button class="ghost" data-sreject="${esc(p.id)}"${dis}>Respinge</button></div>` : ""}</div>`).join("") : '<p class="small">Niciuna. Verificarea propune ceva doar când are destulă dovadă, ținând cont că a comparat multe lucruri deodată.</p>'}
  ${done.length ? `<details><summary>Propuneri hotărâte sau depășite (${done.length})</summary>${done.map(({ p, state }) => `<div class="adv small"><b>${esc(p.what)}</b> · ${esc(state)}${p.appliedAs ? " ca " + esc(String(p.appliedAs).toUpperCase()) : ""}${p.decidedAt ? " · " + esc(p.decidedAt) : ""}<div>${esc(p.ev)}</div></div>`).join("")}</details>` : ""}
  <h4>Verificările clip cu clip</h4>${
    rv.length
@@ -352,7 +356,7 @@ $("#bCheck").addEventListener("click", () => {
   statCache = null;
   const w = curW();
   if (!w) {
-    $("#checkNote").textContent = "Ponderile nu s-au încărcat.";
+    $("#checkNote").textContent = "Scorul nu s-a încărcat. Reîncarcă pagina.";
     return;
   }
   if (!S.loaded.clips) {

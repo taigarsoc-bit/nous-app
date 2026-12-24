@@ -631,6 +631,22 @@ describe("fișa, aceeași pentru orice a trecut prin filtre", () => {
     assert.match(html(photoDoc()), /Pune rucsacul mai aproape/);
     assert.doesNotMatch(html(photoDoc()), /<p class="big"><\/p>/);
   });
+  it("la „Vezi tot”, fiecare pas are o singură cifră, la rând; la o poză, cea de pe poză", () => {
+    const nr = (h) => [...h.matchAll(/<li[^>]*?(?: value="(\d+)")?>/g)].map((m) => +m[1]);
+    for (const make of [adNew, clipNew, filmNew]) {
+      const L = nr(home.fBrainIn(make()));
+      assert.ok(L.length > 1);
+      assert.deepEqual(
+        L,
+        L.map((_, i) => i + 1),
+      );
+    }
+    const h = home.fBrainIn(photoNew(), ["blob:poza"]),
+      onPic = [...h.matchAll(/<span class="nr[^>]*>(\d+)</g)].map((m) => +m[1]);
+    assert.ok(onPic.length > 1);
+    assert.ok(onPic.every((n) => nr(h).includes(n)));
+    assert.doesNotMatch(home.fBrainIn(photoNew()), /class="nr/);
+  });
   it("un clip: cadre cu ce se vede, vorba și ecranul, apoi pașii pe secunde", () => {
     const c = home.hCard(clipNew()),
       h = home.hCardHtml(c);

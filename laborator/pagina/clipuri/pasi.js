@@ -1011,19 +1011,19 @@ function evidenceFor(sheet, kind, total) {
   return { lines, rows, hit, of, n: st._n, m: st._m, words: ws };
 }
 function evidHtml(ev, total) {
-  return `<p class="small">${esc(ev.n)} ${de(ev.n)}clipuri ale tale cu cifre la cel puțin 7 zile. Sunt ${esc(ev.m)} comparații: la întâmplare ar ieși cam una „semnificativă”, de aceea lângă p stă și p-ul corectat pentru toate comparațiile (Benjamini–Hochberg); doar acela poate pune un filtru nou în scor. Doar filtrele marcate „în scor” intră în numărătoare (ponderile ${esc(curW()?.label || "W1")}).</p><div class="scroll"><table class="stack"><thead><tr><th>Filtrul</th><th>Clipul tău</th><th>Mediana cu / fără</th><th>Clipuri cu / fără</th><th>p (corectat)</th><th>Dovada</th></tr></thead><tbody>${ev.rows
+  return `<p class="small">${esc(ev.n)} ${de(ev.n)}clipuri ale tale cu cifre la cel puțin 7 zile. Sunt ${esc(ev.m)} comparații. Când compari atâtea lucruri deodată, unul poate părea important doar din întâmplare, așa că în paranteză e cifra care ține cont de asta; doar ea poate pune ceva nou în scor. În numărătoare intră doar ce e marcat „în scor”.</p><div class="scroll"><table class="stack"><thead><tr><th>La ce se uită</th><th>Clipul tău</th><th>Vizualizări la mijloc, cu / fără</th><th>Clipuri cu / fără</th><th>Cât de des ar ieși din întâmplare</th><th>Dovada</th></tr></thead><tbody>${ev.rows
     .map((r) => {
       const [l, c] = evidenceLabel(r.s);
       return `<tr><td>${esc(r.label)}${r.active ? ` <span class="tag ok">în scor</span>` : ""}</td><td>${r.has == null ? "necunoscut" : r.has ? "da" : "nu"}</td><td class="n">${fmt(r.s.ma)} / ${fmt(r.s.mb)}</td><td class="n">${r.s.na} / ${r.s.nb}${r.s.unk ? ` (${r.s.unk} necunoscute)` : ""}</td><td class="n">${r.s.p == null ? "—" : pfmt(r.s.p) + " (" + pfmt(r.s.q) + ")"}</td><td><span class="${c}">${esc(l)}</span></td></tr>`;
     })
     .join("")}
- <tr><td>Text scurt (≤250 de cuvinte)${curW()?.items?.words?.active ? ' <span class="tag ok">în scor</span>' : ""}</td><td>${esc(total)} cuvinte</td><td colspan="2">rho cu ținerea la 10 s: ${n2(ev.words.rho)} (${esc(ev.words.n)} clipuri)</td><td></td><td><span class="${wordsLabel(ev.words)[1]}">${esc(wordsLabel(ev.words)[0])}</span></td></tr></tbody></table></div>`;
+ <tr><td>Text scurt (≤250 de cuvinte)${curW()?.items?.words?.active ? ' <span class="tag ok">în scor</span>' : ""}</td><td>${esc(total)} cuvinte</td><td colspan="2">cât se leagă de câți rămân la 10 secunde: ${n2(ev.words.rho)} din 1 (${esc(ev.words.n)} clipuri)</td><td></td><td><span class="${wordsLabel(ev.words)[1]}">${esc(wordsLabel(ev.words)[0])}</span></td></tr></tbody></table></div>`;
 }
 const scLine = (k) => {
   const sc = S.meta.selfCheck;
   const r = isObj(sc) && isObj(sc[k]) ? sc[k] : null;
   return r && r.rho != null
-    ? `<div class="small"><b>Până acum, pe clipurile noi:</b> rho ${n2(r.rho)} pe ${cl(r.n)}, comparat cu ${k === "panel" ? "rămașii reali la 2 s" : "vizualizările reale"} (0 = la întâmplare; semn, nu dovadă).</div>`
+    ? `<div class="small"><b>Până acum, pe clipurile noi:</b> a ghicit ${n2(r.rho)} din 1, pe ${cl(r.n)}, față de ${k === "panel" ? "câți au rămas de-adevărat la 2 secunde" : "vizualizările adevărate"} (0 = ca la întâmplare; e un semn, nu o dovadă).</div>`
     : `<div class="small cx">Cât a prezis: încă nu se știe; trebuie cel puțin 6 clipuri analizate aici, cu cifre reale.</div>`;
 };
 function metersHtml(A, doc) {

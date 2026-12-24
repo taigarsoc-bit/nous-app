@@ -105,10 +105,22 @@ export function adCases({ check, open, idle, done, again, failed, analyse, clip 
     await tab.evaluate(() => (document.querySelector("#rPrice").open = true));
     for (const [id, value] of Object.entries(price)) await tab.fill(id, value);
   };
+  // Ce ține de varianta veche și ce e de bifat stau strânse sub varianta nouă; aici se desfac, ca să se poată citi.
+  const old = (tab) =>
+    tab.evaluate(() => {
+      for (const part of document.querySelectorAll(
+        "#resCard [data-fold=acum], #resCard [data-fold=asks]",
+      ))
+        part.open = true;
+      return ["#sec-gate", "#sec-asks"]
+        .map((id) => document.querySelector(id)?.innerText || "")
+        .join("\n");
+    });
   const start = async (tab, form) => {
     await fill(tab, form);
     await tab.click("#bGo");
     await idle(tab);
+    await old(tab);
   };
   const saved = (tab) => tab.evaluate(() => Object.values(window.__DB.ads)[0]);
   const calls = (tab) => tab.evaluate(() => window.__CALLS.length);
@@ -135,7 +147,7 @@ export function adCases({ check, open, idle, done, again, failed, analyse, clip 
     }
     assert.ok(await tab.evaluate(() => window.__CALLS[0].imgs === 1));
 
-    const gate = await tab.innerText("#sec-gate");
+    const gate = await old(tab);
     assert.match(gate, /De schimbat în varianta ta: \d lucruri[^]*deci poți lua amendă/);
     // Pagina ajută, nu ceartă: nicio casetă roșie și niciun „nu publica”.
     assert.doesNotMatch(
@@ -209,6 +221,31 @@ export function adCases({ check, open, idle, done, again, failed, analyse, clip 
     for (const x of [R.main, ...R.alts.filter((y) => !y.no)]) assert.ok(x.idea && x.hits, x.head);
     await done(tab);
   });
+  check(
+    "reclamă: rezultatul întreg începe cu ce prinde; ce ține de varianta veche stă strâns",
+    async () => {
+      const tab = await open("?ms=5", true);
+      await fill(tab, { image: await picture(tab) });
+      await tab.click("#bGo");
+      await idle(tab);
+      const seen = await tab.innerText("#resCard");
+      // Pe ecran, fără nicio apăsare: varianta nouă, creierul și legile. Nicio amendă, niciun scor, nimic tăiat cu roșu.
+      assert.match(seen, /Varianta nouă[^]*Ce face creierul[^]*Psihologia, lege cu lege/);
+      assert.match(seen, /Înainte să publici\s+\d lucruri de bifat/);
+      assert.match(seen, /Dacă păstrezi varianta ta de acum\s+\d lucruri de schimbat/);
+      assert.doesNotMatch(seen, /amend|Reguli trecute|Bifează|fără dovadă/i);
+      // Singura casetă rămasă la vedere întreabă despre varianta nouă: e adevărat ce a pus în plus?
+      for (const box of await tab.locator("#resCard .gate:visible").all())
+        assert.match(await box.innerText(), /N-ai scris nicăieri asta/);
+      assert.equal(await tab.locator("#resCard .adv .o:visible").count(), 0);
+      // Întâi se copiază; „Schimbă textul” nu mai strigă mai tare decât varianta nouă.
+      assert.equal(await tab.getAttribute("#resCard [data-ad-edit]", "class"), "ghost");
+      await tab.click("#resCard [data-fold=acum] > summary");
+      const kept = await tab.innerText("#resCard [data-fold=acum]");
+      assert.match(kept, /De schimbat în varianta ta[^]*Reguli trecute[^]*Ce repari[^]*Ce promiți/);
+      await done(tab);
+    },
+  );
   check("reclamă: dacă a câștigat varianta autorului, rămâne ea", async () => {
     const tab = await open("?ms=5");
     await tab.evaluate(() => (window.__PICK = "Rucsac premium"));
@@ -253,15 +290,17 @@ export function adCases({ check, open, idle, done, again, failed, analyse, clip 
     const tab = await open("?ms=5&sm=people");
     await start(tab, { image: await picture(tab) });
     const before = await calls(tab);
-    assert.match(await tab.innerText("#sec-gate"), /Se vede un om în imagine/);
+    assert.match(await old(tab), /Se vede un om în imagine/);
     for (const tick of ["dovezi", "oameni"]) {
-      await tab.locator(`#sec-gate [data-ad-tick=${tick}]`).click();
+      await tab.locator(`#resCard [data-ad-tick=${tick}]`).click();
       await tab.waitForFunction(
-        (k) => !document.querySelector(`#sec-gate [data-ad-tick=${k}]`),
+        (k) => !document.querySelector(`#resCard [data-ad-tick=${k}]`),
         tick,
       );
     }
-    assert.doesNotMatch(await tab.innerText("#sec-gate"), /Promiți fără dovadă|Se vede un om/);
+    // Secțiunea deschisă de om rămâne deschisă și după ce pagina se redesenează.
+    assert.ok(await tab.isVisible("#sec-score"));
+    assert.doesNotMatch(await old(tab), /Promiți fără dovadă|Se vede un om/);
     assert.equal(await calls(tab), before);
     assert.deepEqual((await saved(tab)).confirm, { dovezi: true, oameni: true });
     await done(tab);
@@ -291,7 +330,7 @@ export function adCases({ check, open, idle, done, again, failed, analyse, clip 
     await start(tab, { kind: "pagina-produs", name: "Pagina rucsacului", text: PAGE, price: {} });
     assert.deepEqual(await failed(tab, "ads"), []);
     await costs(tab);
-    const gate = await tab.innerText("#sec-gate");
+    const gate = await old(tab);
     assert.match(gate, /Livrarea sau returul nu sunt scrise/);
     // Subsolul nu s-a lipit, deci despre firmă nu se poate spune nimic: nici bine, nici rău.
     assert.doesNotMatch(gate, /cine vinde/);
@@ -329,8 +368,15 @@ export function adCases({ check, open, idle, done, again, failed, analyse, clip 
     assert.equal(await tab.locator("#sec-rewrite .shots li").count(), 2);
     assert.match(
       await tab.innerText("#sec-image"),
-      /Ce face creierul când vede poza asta[^]*Ochiul cade pe primul rând[^]*Ca să ajungă la el: apropie-te până rucsacul/i,
+      /^Poza ta, mai puternică[^]*Ce face creierul când vede poza asta[^]*Ochiul cade pe primul rând[^]*Ca să ajungă la el: apropie-te până rucsacul/i,
     );
+    // Aceeași variantă ca pe fișă: poza adusă mai aproape se salvează și de aici, iar pașii au cifrele pe poză.
+    await tab.waitForFunction(() =>
+      document.querySelector("#sec-image .decupat img")?.src.startsWith("blob:"),
+    );
+    assert.ok(await tab.isVisible("#sec-image [data-f-poza]"));
+    assert.ok((await tab.locator("#sec-image .ochi .nr").count()) > 1);
+    assert.equal(await tab.locator("#sec-image .thumbs img").count(), 0);
     const { rewrite } = (await saved(tab)).analysis;
     assert.deepEqual([rewrite.cutie, rewrite.fisa.lege], [[20, 25, 80, 90], "marime-si-centru"]);
     assert.equal(await tab.locator("#sec-panel").count(), 0);
@@ -606,7 +652,7 @@ export function adCases({ check, open, idle, done, again, failed, analyse, clip 
     await tab.fill("#nScript", TEXT.replace("Doar azi.\n", ""));
     await tab.click("#bGo");
     await idle(tab);
-    assert.doesNotMatch(await tab.innerText("#sec-gate"), /Doar azi/);
+    assert.doesNotMatch(await old(tab), /Doar azi/);
     const db = await tab.evaluate(() => window.__DB);
     assert.equal(Object.keys(db.ads).length, 1);
     assert.deepEqual(
@@ -698,7 +744,7 @@ export function adCases({ check, open, idle, done, again, failed, analyse, clip 
     const db = await first.evaluate(() => window.__DB);
     await first.close();
     const tab = await open("?ms=5&sm=viewer", true, { db });
-    assert.match(await tab.innerText("#sec-gate"), /De schimbat în varianta ta/);
+    assert.match(await old(tab), /De schimbat în varianta ta/);
     const change = "[data-rerun], .tick, form.abf, [data-ad-edit], [data-ad-use]";
     assert.equal(await tab.locator("#resCard").locator(change).count(), 0);
     assert.ok(await tab.locator("#resCard [data-ad-copy]").count());
@@ -771,7 +817,7 @@ export function adCases({ check, open, idle, done, again, failed, analyse, clip 
     assert.deepEqual(await failed(tab, "ads"), []);
     // Încă o cerere completează setul, când după numărătoare rămân prea puține; formularul o anunță.
     await costs(tab);
-    const gate = await tab.innerText("#sec-gate");
+    const gate = await old(tab);
     assert.match(gate, /Titlul 2 are 40 de semne, încap 30, deci scoate 10/);
     assert.match(gate, /Reclama duce la pagina cu același produs sau serviciu/);
     const set = await rows(tab, "#sec-rewrite");
@@ -802,7 +848,7 @@ export function adCases({ check, open, idle, done, again, failed, analyse, clip 
     assert.match(await tab.inputValue("#nScript"), /^Titluri:\n[^]*\nDescrieri:\n/);
     await tab.click("#bGo");
     await idle(tab);
-    assert.doesNotMatch(await tab.innerText("#sec-gate"), /nu încape la Google/);
+    assert.doesNotMatch(await old(tab), /nu încape la Google/);
     await done(tab);
   });
   for (const mode of ["lookfail", "adrewfail", "extrafail"])
@@ -875,6 +921,7 @@ export function adCases({ check, open, idle, done, again, failed, analyse, clip 
     await idle(tab);
     assert.deepEqual(await failed(tab, "ads"), []);
     await costs(tab);
+    await old(tab);
     const seen = await tab.innerText("#resCard");
     assert.match(seen, /De schimbat în varianta ta: 2 lucruri/);
     assert.match(seen, /Mesaj pe WhatsApp pentru vecinii din bloc · ciornă · analizat pe/);
@@ -927,14 +974,13 @@ export function adCases({ check, open, idle, done, again, failed, analyse, clip 
 Spălatul pe mâini previne gripa.
 Scrieți „vin” aici.`,
     });
-    const gate = tab.locator("#sec-gate"),
-      proof = gate.locator("[data-ad-tick=dovezi]");
-    assert.match(await gate.innerText(), /Ai scris „Mai sunt doar 5”\./);
+    const proof = tab.locator("#resCard [data-ad-tick=dovezi]");
+    assert.match(await old(tab), /Ai scris „Mai sunt doar 5”\./);
     // O cer și dovada promisiunilor, și regula despre sănătate; o singură bifă le rezolvă pe amândouă.
     assert.equal(await proof.count(), 1);
     await proof.click();
-    await tab.waitForFunction(() => !document.querySelector("#sec-gate [data-ad-tick=dovezi]"));
-    const left = await gate.innerText();
+    await tab.waitForFunction(() => !document.querySelector("#resCard [data-ad-tick=dovezi]"));
+    const left = await old(tab);
     assert.match(left, /Un lucru îl știi doar tu/);
     assert.doesNotMatch(left, /previne gripa|Am dovada/);
     await done(tab);
@@ -954,13 +1000,12 @@ Scrieți „vin” aici.`,
     );
     await tab.click("#bGo");
     await idle(tab);
-    const gate = tab.locator("#sec-gate");
     assert.match(
-      await gate.innerText(),
+      await old(tab),
       /au spus „da” dinainte sau, pe e-mail, .*iar la final apare cine scrie/,
     );
-    await gate.locator("[data-ad-tick=iesire]").click();
-    await tab.waitForFunction(() => !document.querySelector("#sec-gate [data-ad-tick=iesire]"));
+    await tab.locator("#resCard [data-ad-tick=iesire]").click();
+    await tab.waitForFunction(() => !document.querySelector("#resCard [data-ad-tick=iesire]"));
     // Regula picată trimite la legea ei, cu titlul și cu cât de sigură e.
     const seen = await tab.evaluate(() => document.querySelector("#resCard").textContent);
     assert.match(seen, /„mrc”: scrie „mulțumesc”/);
@@ -974,7 +1019,7 @@ Scrieți „vin” aici.`,
     await costs(tab);
     const seen = await tab.innerText("#resCard");
     assert.match(seen, /Textul a fost citit de Claude din imagine/);
-    assert.match(await tab.innerText("#sec-gate"), /Am acordul oamenilor care se văd în imagine/);
+    assert.match(await old(tab), /Am acordul oamenilor care se văd în imagine/);
     assert.match(await tab.innerText("#sec-image"), /Ce a văzut Claude/);
     assert.match(await tab.innerText("#sec-image"), /Claude n-a propus nicio schimbare la imagine/);
     await done(tab);
@@ -1076,13 +1121,13 @@ Scrieți „vin” aici.`,
       await tick.waitFor();
       await tab.click("#bGo");
       await idle(tab);
-      const gate = tab.locator("#sec-gate");
-      assert.match(await gate.innerText(), /Numai tu nu te-ai înscris[^]*scoate-o/);
-      assert.equal(await gate.locator("[data-ad-tick=dovezi]").count(), 1);
-      await gate.locator("[data-ad-tick=dovezi]").click();
-      await tab.waitForFunction(() => !document.querySelector("#sec-gate [data-ad-tick=dovezi]"));
+      const proof = tab.locator("#resCard [data-ad-tick=dovezi]");
+      assert.match(await tab.innerText("#sec-gate"), /Numai tu nu te-ai înscris[^]*scoate-o/);
+      assert.equal(await proof.count(), 1);
+      await proof.click();
+      await tab.waitForFunction(() => !document.querySelector("#resCard [data-ad-tick=dovezi]"));
       // O dovadă nu face vina mai puțin vină.
-      assert.match(await gate.innerText(), /Numai tu nu te-ai înscris/);
+      assert.match(await tab.innerText("#sec-gate"), /Numai tu nu te-ai înscris/);
       await done(tab);
     },
   );

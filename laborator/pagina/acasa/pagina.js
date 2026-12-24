@@ -481,7 +481,7 @@ function hTries() {
   $("#hTry").innerHTML = H_TRY.map((x, i) =>
     hBtn(
       `data-h-try="${i}"`,
-      `<b>${esc(x.ce)}</b><span class="q">„${esc(x.t)}”</span><span class="small">${esc(FARA() ? x.fara : x.out)}</span>`,
+      `<b>${esc(x.ce)}</b><span class="q">„${esc(x.t)}”</span><span class="small">${esc(FARA() || hBlind ? x.fara : x.out)}</span>`,
       "try",
     ),
   ).join("");

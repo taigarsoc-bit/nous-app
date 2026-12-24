@@ -88,7 +88,7 @@ export const home = new Function(
   "ATLAS",
   `const document = { scripts: [], querySelector: () => null, addEventListener: () => {} };
   const atlasById = new Map(ATLAS.map((law) => [law.id, law]));
-  const ST_TAG = { ține: ["ține"], mic: ["efect mic"], contestat: ["contestat"], mort: ["mort la replicare"] };
+  const ST_TAG = { ține: ["ține"], mic: ["efect mic"], contestat: ["contestat"], mort: ["n-a ținut la refacere"] };
   const stOf = (law) => ST_TAG[law.st] || ["fără studiu numărat"];
   ${quiet.map(piece).join("\n")}
   return { ${names.join(", ")} };`,

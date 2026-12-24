@@ -742,7 +742,15 @@ button.ref:hover {
 }
 /* pașii: cifra de pe poză e cifra pasului */
 .creier ol {
-  counter-reset: pas;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.creier li + li {
+  margin-top: 16px;
+}
+.creier li p {
+  margin: 3px 0 0;
 }
 .creier li {
   position: relative;
@@ -799,6 +807,10 @@ button.ref:hover {
 }
 .ochi {
   position: relative;
+  margin: 12px 0;
+}
+.decupat,
+.creier figure {
   margin: 12px 0;
 }
 .ochi img,

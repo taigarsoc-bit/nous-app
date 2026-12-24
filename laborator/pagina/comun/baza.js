@@ -8,6 +8,8 @@ const esc = (v) =>
 const pozaLa = (id) => window.claude?.poza?.(id) || "/_blob/" + encodeURIComponent(id);
 const fmt = (n) => (n == null || isNaN(n) ? "—" : Math.round(n).toLocaleString("ro-RO"));
 const pct = (x) => (x == null || isNaN(x) ? "—" : Math.round(x * 100) + "%");
+/* 0,28 → „28”, pentru „din 100 de oameni” */
+const din100 = (x) => (x == null || isNaN(x) ? "—" : String(Math.round(x * 100)));
 const today = () => {
   const d = new Date();
   return (

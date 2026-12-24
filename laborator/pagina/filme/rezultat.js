@@ -859,7 +859,7 @@ function drawFilm(svg, doc) {
     .map(([t, v]) => x(t) + "," + y(v))
     .join(
       " ",
-    )}"/><text x="${W - pr}" y="${pt + 12}" text-anchor="end" font-size="12" fill="var(--accink)">panel simulat</text>`;
+    )}"/><text x="${W - pr}" y="${pt + 12}" text-anchor="end" font-size="12" fill="var(--accink)">spectatori simulați</text>`;
   const R = parseCurveF(realF(doc).curve);
   if (R.length > 1) {
     const k = (D * 60) / (fx(doc).clock.total || D * 60);

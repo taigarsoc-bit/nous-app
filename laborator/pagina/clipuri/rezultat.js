@@ -1106,7 +1106,7 @@ function secPsych(doc, live) {
     const [t, c] = stOf(o.e);
     const s = o.x.p && sents[o.x.p - 1] ? `„${esc(cut(sents[o.x.p - 1], 160))}”` : "";
     const r = stRank(o.e);
-    return `<div class="adv"><div class="row"><b>${esc(o.e.title)}</b><span class="${c}">${esc(t)}</span>${o.x.ok === false ? '<span class="tag bad">folosită într-un fel de evitat</span>' : ""}</div>${o.x.p || o.x.s != null ? `<div class="small">${o.x.p ? esc(where(o.x.p)) : ""}${o.x.p && o.x.s != null ? " · " : ""}${o.x.s != null ? "la " + esc(secTxt(o.x.s)) : ""}${s ? ": " + s : ""}</div>` : ""}<div>${esc(o.x.cum)}</div>${o.x.ok === false ? `<div class="small"><b>Ce refuză atlasul:</b> ${esc(o.e.refuse)}</div>` : ""}${r === 2 || r === 3 ? `<div class="small"><b>Atenție:</b> studiile pentru legea asta ${r === 3 ? "n-au trecut de replicare" : "sunt contestate"}; nu te baza pe ea.</div>` : ""}</div>`;
+    return `<div class="adv"><div class="row"><b>${esc(o.e.title)}</b><span class="${c}">${esc(t)}</span>${o.x.ok === false ? '<span class="tag bad">folosită într-un fel de evitat</span>' : ""}</div>${o.x.p || o.x.s != null ? `<div class="small">${o.x.p ? esc(where(o.x.p)) : ""}${o.x.p && o.x.s != null ? " · " : ""}${o.x.s != null ? "la " + esc(secTxt(o.x.s)) : ""}${s ? ": " + s : ""}</div>` : ""}<div>${esc(o.x.cum)}</div>${o.x.ok === false ? `<div class="small"><b>Ce refuză atlasul:</b> ${esc(o.e.refuse)}</div>` : ""}${r === 2 || r === 3 ? `<div class="small"><b>Atenție:</b> studiile pentru legea asta ${r === 3 ? "n-au trecut când au fost refăcute" : "sunt contestate"}; nu te baza pe ea.</div>` : ""}</div>`;
   };
   const total = fnum(P.total) || ATLAS.length;
   const more = (L, k) =>
@@ -1118,7 +1118,7 @@ function secPsych(doc, live) {
  <h4>Ce lucrează deja (${da.length})</h4>${da.slice(0, 5).map(card).join("") || '<p class="small">Nimic găsit.</p>'}${more(da, 5)}
  ${na.length ? `<details><summary>Nu se aplică la acest ${W} (${na.length})</summary><p class="small">${na.map((o) => esc(o.e.title)).join(" · ")}</p></details>` : ""}
  ${Array.isArray(P.failed) && P.failed.length ? `<p class="small"><b>${P.failed.length === 1 ? "O parte din legi n-a primit răspuns" : P.failed.length + " părți din legi n-au primit răspuns"}.</b> O poți relua din butonul de sus.</p>` : ""}
- <p class="small">Statutul (ține / efect mic / contestat / mort la replicare) e al studiilor din atlas, nu al ${film ? "filmelor" : "clipurilor"} tale. O lege care „ține” în studii nu garantează vizualizări.</p>`;
+ <p class="small">Eticheta („ține”, „efect mic”, „contestat”, „n-a ținut la refacere”) e despre studiile din atlas, nu despre ${film ? "filmele" : "clipurile"} tale. O lege care „ține” în studii nu garantează vizualizări.</p>`;
 }
 
 /* ---------- butonul de reluare ---------- */

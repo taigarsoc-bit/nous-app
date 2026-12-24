@@ -63,10 +63,10 @@
 <section id="v-spectatori" data-view hidden>
 <p class="back"><a href="#mai-multe">Mai multe</a></p>
 <h2>Testul pe 100 de spectatori</h2>
-<div class="honest"><b>Aceștia nu sunt oameni reali.</b> Sunt 100 de personaje inventate, un public larg din România, Republica Moldova și diaspora (vârste, locuri, felul în care derulează, ce le place), jucate de Claude. Răspunsul lor e o simulare, nu o măsurătoare. Înainte să conteze, panelul trebuie să ghicească ordinea clipurilor tale vechi la care se știu cifrele reale.</div>
-<h3>Calibrarea pe clipurile vechi</h3>
-<p>Panelul vede la fiecare clip vechi aproape ce vede și la unul nou: titlul, prima propoziție, lungimea, felul clipului și fișa (la clipurile noi, și ce s-a văzut în cadre). Nu vede cifrele. Când se schimbă personajele, calibrarea se face din nou, singură, la prima analiză. 20 de personaje pe clip, câte 3 clipuri pe cerere (cam 9–10 cereri). Apoi ordinea ghicită e pusă lângă ordinea reală (Spearman), pentru rămași la 2 s, la 10 s și la 30 s.</p>
-<div class="row"><button id="bCal">Rulează calibrarea</button><span class="small" id="calNote"></span></div>
+<div class="honest"><b>Aceștia nu sunt oameni reali.</b> Sunt 100 de personaje inventate, un public larg din România, Republica Moldova și diaspora (vârste, locuri, felul în care derulează, ce le place), jucate de Claude. Răspunsul lor e o simulare, nu o măsurătoare. Înainte să conteze, trebuie să ghicească în ce ordine au mers clipurile tale vechi, la care se știu cifrele adevărate.</div>
+<h3>Proba pe clipurile tale vechi</h3>
+<p>La fiecare clip vechi, personajele văd aproape ce văd și la unul nou: titlul, prima propoziție, lungimea, felul clipului și fișa (la clipurile noi, și ce s-a văzut în cadre). Cifrele nu le văd. Apoi pagina compară: clipurile la care zic ele că rămân mai mulți oameni sunt chiar cele la care au rămas mai mulți, după 2, 10 și 30 de secunde? Când se schimbă personajele, proba se face din nou, singură, la prima analiză. Pentru fiecare clip răspund 20 de personaje (cam 9–10 cereri către Claude).</p>
+<div class="row"><button id="bCal">Fă proba</button><span class="small" id="calNote"></span></div>
 <div id="calOut"></div>
 <h3>Personajele</h3>
 <div id="personas" class="small"></div>
@@ -94,7 +94,7 @@
 <section id="v-auto" data-view hidden>
 <p class="back"><a href="#mai-multe">Mai multe</a></p>
 <h2>Auto-îmbunătățire</h2>
-<p>După ce vin cifrele reale ale unui clip (la 48 h și la 7 zile), aplicația pune lângă ele scorul și sfaturile pe care le-a dat. Ponderile și regulile se schimbă doar cu dovadă: fiecare schimbare are o etichetă și o dată, iar nimic din istorie nu se șterge.</p>
+<p>După ce vin cifrele reale ale unui clip (la 48 h și la 7 zile), aplicația pune lângă ele scorul și sfaturile pe care le-a dat. Scorul și regulile se schimbă doar cu dovadă: fiecare schimbare are o etichetă și o dată, iar nimic din istorie nu se șterge.</p>
 <div id="autoSelf"></div>
 <div id="autoNow"></div>
 <div id="autoRuns"></div>

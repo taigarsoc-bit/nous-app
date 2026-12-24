@@ -1124,16 +1124,32 @@ function fAskHtml(c) {
 }
 const fStep = (x) =>
   `<li${x.ok ? ' class="ok"' : ""}${x.nr ? ` value="${x.nr}"` : ""}>${x.unde ? `<b>${esc(x.unde)}</b>` : ""}<p>${esc(hUp(x.ce))}${x.fiindca ? `${/[?!]$/.test(x.ce) ? " Asta" : ","} fiindcă ${esc(lowFirst(x.fiindca))}` : ""}.</p>${fLege(x.lege)}${x.nou ? `<p class="fix"><b>${x.tine || (x.mana ? "Ca să ajungă la el" : "În varianta nouă")}:</b> ${esc(fEnd(lowFirst(x.nou)))}</p>` : ""}</li>`;
-/* cifrele de pe poză: niciuna peste marginea ei și niciuna peste alta */
-function fSpots(L) {
-  const out = [];
-  for (const x of L.filter((x) => x.x != null && x.y != null && (x.i || 1) === 1)) {
-    const at = { ...x, x: Math.min(94, Math.max(6, x.x)), y: Math.min(94, Math.max(6, x.y)) };
-    while (out.some((o) => Math.hypot(o.x - at.x, o.y - at.y) < 9))
-      at.x = at.x < 85 ? at.x + 9 : 12;
-    out.push(at);
+/* locurile de pe prima poză */
+const fSpots = (L) => L.filter((x) => x.x != null && x.y != null && (x.i || 1) === 1);
+/* Cifrele de pe poză: niciuna peste marginea ei și niciuna peste alta, oricât de mică e poza pe ecran.
+   Fiecare stă la locul ei sau, dacă acolo e deja alta, cât mai aproape de el. */
+const F_NR = 34;
+function fApart(box) {
+  const W = box.clientWidth,
+    H = box.clientHeight,
+    put = [];
+  if (!W || !H) return;
+  const keep = (v, all) => Math.min(Math.max(v, F_NR / 2), all - F_NR / 2);
+  for (const e of box.querySelectorAll(".nr")) {
+    const at = (r, k) => ({
+      x: keep((e.dataset.x / 100) * W + r * Math.cos((k * Math.PI) / 12), W),
+      y: keep((e.dataset.y / 100) * H + r * Math.sin((k * Math.PI) / 12), H),
+    });
+    let to = null;
+    for (let r = 0; !to && r < W + H; r += 4)
+      for (let k = 0; !to && k < (r ? 24 : 1); k++) {
+        const p = at(r, k);
+        if (put.every((o) => Math.hypot(o.x - p.x, o.y - p.y) >= F_NR)) to = p;
+      }
+    put.push((to ||= at(0, 0)));
+    e.style.left = `${(to.x / W) * 100}%`;
+    e.style.top = `${(to.y / H) * 100}%`;
   }
-  return out;
 }
 function fBrainHtml(c, poze) {
   const B = c.creier;
@@ -1146,7 +1162,7 @@ function fBrainHtml(c, poze) {
         )
           .map(
             (x) =>
-              `<span class="nr${x.ok ? " ok" : ""}" style="left:${x.x}%;top:${x.y}%">${x.nr}</span>`,
+              `<span class="nr${x.ok ? " ok" : ""}" data-x="${x.x}" data-y="${x.y}" style="left:${x.x}%;top:${x.y}%">${x.nr}</span>`,
           )
           .join(
             "",
@@ -1155,10 +1171,12 @@ function fBrainHtml(c, poze) {
     left = B.ramane;
   return `<section class="creier"><h3 class="k head">${B.titlu}</h3><p class="small">${esc(B.din)}</p>${figs}${left.acum ? `<p class="ramane">${B.cand} îi rămâne: <b>„${esc(left.acum)}”</b>.${left.nou ? ` Cu varianta nouă: <b>„${esc(left.nou)}”</b>.` : ""}</p>` : ""}<ol>${B.pasi.map(fStep).join("")}</ol>${B.rest.length ? `<details><summary>${B.rest.length === 1 ? "Încă un pas" : `Încă ${B.rest.length} pași`}</summary><ol>${B.rest.map(fStep).join("")}</ol></details>` : ""}</section>`;
 }
-/* aceiași pași, la „Vezi tot”; acolo poza e deja sus, cu cifrele ei */
-function fBrainIn(doc) {
+/* aceiași pași, la „Vezi tot”: toți la vedere, numărați la rând; la o poză, cifra e a locului de pe ea */
+function fBrainIn(doc, poze) {
   const B = fBrain(hTidy(doc));
-  return B ? fBrainHtml({ creier: { ...B, pasi: [...B.pasi, ...B.rest], rest: [] } }) : "";
+  if (!B) return "";
+  const rest = B.rest.map((x, i) => (x.nr ? x : { ...x, nr: B.pasi.length + i + 1 }));
+  return fBrainHtml({ creier: { ...B, pasi: [...B.pasi, ...rest], rest: [] } }, poze);
 }
 const fList = (title, cls, L) =>
   L.length
@@ -1239,12 +1257,21 @@ async function fCrop(src, box, side = 1080) {
 }
 /* se cheamă după fiecare desenare a fișei */
 function fCrops(root = document) {
+  /* înălțimea pozei se știe abia după ce s-a încărcat, iar lățimea se schimbă când se întoarce telefonul */
+  for (const box of root.querySelectorAll(".ochi:not([data-gata])")) {
+    box.dataset.gata = "";
+    new ResizeObserver(() => fApart(box)).observe(box);
+  }
   for (const img of root.querySelectorAll("img[data-f-cutie]")) {
     const box = img.dataset.fCutie.split(",").map(Number);
     delete img.dataset.fCutie;
     fCrop(img.src, box)
       .then((b) => (img.src = URL.createObjectURL(b)))
-      .catch(() => img.closest("figure").remove());
+      .catch(() => {
+        /* fără poză tăiată nu e nimic de salvat */
+        img.closest(".noua")?.querySelector("[data-f-poza]")?.remove();
+        img.closest("figure").remove();
+      });
   }
 }
 

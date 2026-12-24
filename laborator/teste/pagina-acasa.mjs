@@ -346,6 +346,9 @@ export function homeCases({ check, open, done, film, laws }) {
     await tab.locator("#hPassed [data-open]").last().click();
     assert.deepEqual(await views(tab), ["v-analiza"]);
     assert.equal(await tab.innerText("#resCard h2"), "Rucsac de oraș");
+    // Întâi varianta nouă; ce ține de cea veche se desface la cerere.
+    assert.equal(await tab.isVisible("#sec-gate"), false);
+    await tab.click("#resCard [data-fold=acum] > summary");
     assert.match(await tab.innerText("#sec-gate"), /De schimbat în varianta ta/);
     await done(tab);
   });
@@ -651,6 +654,67 @@ export function homeCases({ check, open, done, film, laws }) {
         tab.click("#hTalk [data-f-poza]"),
       ]);
       assert.equal(saved.suggestedFilename(), "poza-apropiata.jpg");
+      // Pe un telefon îngust, cifrele de pe poză nu stau una peste alta, oricât de apropiate ar fi locurile lor.
+      const apart = (spots) =>
+        tab.evaluate(async (places) => {
+          const box = document.querySelector("#hTalk .ochi"),
+            W = box.clientWidth,
+            H = Math.round((W * 9) / 16);
+          Object.assign(box.querySelector("img").style, { height: `${H}px`, objectFit: "cover" });
+          box.querySelectorAll(".nr").forEach((e) => e.remove());
+          for (const [i, [x, y]] of places.entries()) {
+            const e = Object.assign(document.createElement("span"), { className: "nr" });
+            Object.assign(e.dataset, { x, y });
+            e.textContent = i + 1;
+            box.append(e);
+          }
+          // Poza își schimbă mărimea, ca la întoarcerea telefonului: atunci se așază din nou.
+          box.style.width = `${W - 2}px`;
+          await new Promise((ok) => requestAnimationFrame(() => setTimeout(ok, 60)));
+          const at = [...box.querySelectorAll(".nr")].map((e) => {
+              const r = e.getBoundingClientRect(),
+                b = box.getBoundingClientRect();
+              return [r.x + r.width / 2 - b.x, r.y + r.height / 2 - b.y];
+            }),
+            gaps = at.flatMap(([x, y], i) =>
+              at.slice(i + 1).map(([u, v]) => Math.hypot(x - u, y - v)),
+            );
+          return {
+            gap: Math.min(...gaps),
+            inside: at.every(([x, y]) => x >= 13 && y >= 13 && x <= W - 13 && y <= H - 13),
+            off: Math.max(
+              ...at.map(([x, y], i) =>
+                Math.hypot(x - (places[i][0] / 100) * (W - 2), y - (places[i][1] / 100) * H),
+              ),
+            ),
+          };
+        }, spots);
+      await tab.setViewportSize({ width: 360, height: 780 });
+      for (const spots of [
+        [
+          [50, 30],
+          [50, 40],
+          [50, 50],
+          [50, 60],
+        ],
+        [
+          [16, 82],
+          [16, 75],
+          [1, 1],
+          [99, 99],
+        ],
+        [
+          [50, 50],
+          [50, 50],
+          [50, 50],
+          [50, 50],
+        ],
+      ]) {
+        const { gap, inside, off } = await apart(spots);
+        assert.ok(gap >= 32, `cifrele stau la ${gap.toFixed(1)} px`);
+        assert.ok(inside, "o cifră iese din poză");
+        assert.ok(off < 45, `o cifră a ajuns la ${off.toFixed(0)} px de locul ei`);
+      }
       const db = await base(tab),
         [m] = await talk(tab);
       assert.equal(Object.values(db.ads)[0].images.length, 1);

@@ -217,7 +217,7 @@ function renderHist() {
           : seriesOf(c.source)?.note || seriesOf(c.source)?.name || c.source || "";
       const A = isObj(c.analysis) ? c.analysis : null;
       const sc = A
-        ? `<div class="nums"><span>reguli <b>${esc(A.rulesPass)}/${esc(A.rulesTotal)}</b>${A.version === "general-1" && A.state?.judge?.s !== "ok" ? " (parțial)" : ""}</span><span>semne din date <b>${A.evid ? esc(A.evid.hit) + "/" + esc(A.evid.of) : "—"}</b></span><span>panel simulat 2/10/30 s <b>${A.panel ? pct(A.panel.r2) + " / " + pct(A.panel.r10) + " / " + pct(A.panel.r30) : "—"}</b></span></div>`
+        ? `<div class="nums"><span>reguli <b>${esc(A.rulesPass)}/${esc(A.rulesTotal)}</b>${A.version === "general-1" && A.state?.judge?.s !== "ok" ? " (parțial)" : ""}</span>${fnum(A.evid?.of) > 0 ? `<span>semne din cifrele tale <b>${esc(A.evid.hit)}/${esc(A.evid.of)}</b></span>` : ""}${A.panel ? `<span>din 100 de spectatori simulați rămân <b>${din100(A.panel.r2)}</b> după 2 secunde, <b>${din100(A.panel.r10)}</b> după 10, <b>${din100(A.panel.r30)}</b> după 30</span>` : ""}</div>`
         : "";
       return `<article class="card clip"><div><div class="d">${esc(c.day || "zi necunoscută")}</div>${c.thumb ? `<img src="${esc(pozaLa(c.thumb))}" alt="" style="width:96px;border-radius:6px;margin-top:6px">` : ""}<div class="small">${esc(src)}</div></div><div>
   <h3 style="margin-top:0">${esc(c.name || c.slug)}${c.draft ? ' <span class="tag">ciornă</span>' : ""}</h3><p class="small">${esc(c.title || c.s1 || "")}</p>${linksHtml(c)}
@@ -421,7 +421,7 @@ function drawCurve(svg, c) {
   let g = "";
   for (const v of [0, 0.5, 1])
     g += `<line x1="${pl}" x2="${W - pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pl - 4}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="var(--ink3)">${v * 100}</text>`;
-  g += `<polyline fill="none" stroke="var(--acc)" stroke-width="2.5" points="${P.curve.map(([t, v]) => x(t) + "," + y(v)).join(" ")}"/><text x="${W - pr}" y="${pt + 12}" text-anchor="end" font-size="12" fill="var(--accink)">panel simulat</text>`;
+  g += `<polyline fill="none" stroke="var(--acc)" stroke-width="2.5" points="${P.curve.map(([t, v]) => x(t) + "," + y(v)).join(" ")}"/><text x="${W - pr}" y="${pt + 12}" text-anchor="end" font-size="12" fill="var(--accink)">spectatori simulați</text>`;
   const R = parseCurve(c.real?.curve);
   const h = c.real?.h48;
   const rp = R.length

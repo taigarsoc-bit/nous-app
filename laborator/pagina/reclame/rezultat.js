@@ -76,14 +76,17 @@ function adStopBox(doc, live) {
   return `<div class="gate ask"><h3>De schimbat în varianta ta: ${adN(n, "un lucru", "lucruri")}</h3><p class="small">${done ? `În varianta nouă ${n === 1 ? "e deja rezolvat" : "sunt deja rezolvate"}. ` : ""}${why} E o listă de verificat, nu sfat juridic.</p><ol>${bad.map((r) => adStopItem(doc, r, { fix: fixes.get(r.id), mixed, live })).join("")}</ol></div>`;
 }
 /* Ce știe doar omul. Nu e o greșeală cât timp n-a răspuns, dar fără răspuns nu se publică. */
-function secAsks(doc, live) {
-  /* aceeași bifă nu se cere de două ori: nici în lista de mai sus și aici, nici la două reguli */
+function adToTick(doc) {
+  /* aceeași bifă nu se cere de două ori: nici la ce e de schimbat și aici, nici la două reguli */
   const seen = new Set(
-      adStops(doc)
-        .map((r) => adTick(doc, r.id))
-        .filter(Boolean),
-    ),
-    L = live ? [] : adRulesOf(doc).filter((r) => r.asks && !seen.has(r.asks) && !!seen.add(r.asks));
+    adStops(doc)
+      .map((r) => adTick(doc, r.id))
+      .filter(Boolean),
+  );
+  return adRulesOf(doc).filter((r) => r.asks && !seen.has(r.asks) && !!seen.add(r.asks));
+}
+function secAsks(doc, live) {
+  const L = live ? [] : adToTick(doc);
   if (!L.length) return "";
   const why = (r) =>
     r.asks === "oameni" && doc.analysis?.look?.people
@@ -93,18 +96,17 @@ function secAsks(doc, live) {
         : "";
   const row = (r) =>
     `${why(r) ? `<div class="small">${esc(why(r))}</div>` : ""}${adTickHtml(doc, r.asks, live) || `<div>${esc(rConfirm(r.asks, doc.kind))}.</div>`}`;
-  return `<div class="gate ask"><b>${L.length === 1 ? "Un lucru îl știi" : `${L.length} ${de(L.length)}lucruri le știi`} doar tu. Bifează ce e adevărat:</b>${L.map(row).join("")}<div class="small">Ce nu e adevărat repari sau scoți ${rTalk(doc.kind).before}.</div></div>`;
+  return `<div class="gate ask"><b>${L.length === 1 ? "Un lucru îl știi" : `${L.length} ${de(L.length)}lucruri le știi`} doar tu. Bifează ce e adevărat:</b>${L.map(row).join("")}<div class="small">Ce nu e adevărat lași nebifat și scoți din text.</div></div>`;
 }
 function secGate(doc, live) {
   const law = adRulesOf(doc).filter((r) => r.stop && !r.na),
     open = law.filter((r) => r.un);
-  const asks = secAsks(doc, live);
-  if (adStops(doc).length) return adStopBox(doc, live) + asks;
+  if (adStops(doc).length) return adStopBox(doc, live);
   /* cât timp nu s-au citit toate, nu spun că e în regulă */
-  if (live || !law.length) return asks;
+  if (live || !law.length) return "";
   if (open.length)
-    return `<div class="gate ask"><b>Din ce s-a putut verifica, ${rTalk(doc.kind).free}.</b><div>N-au fost verificate: ${esc(open.map((r) => rMeta(r.id, doc.kind).name).join("; "))}.${FARA() ? ` Uită-te tu la ele ${rTalk(doc.kind).before}.` : ""}</div></div>${asks}`;
-  if (asks) return asks;
+    return `<div class="gate ask"><b>Din ce s-a putut verifica, ${rTalk(doc.kind).free}.</b><div>N-au fost verificate: ${esc(open.map((r) => rMeta(r.id, doc.kind).name).join("; "))}.${FARA() ? ` Uită-te tu la ele ${rTalk(doc.kind).before}.` : ""}</div></div>`;
+  if (adToTick(doc).length) return "";
   return `<div class="gate good"><b>${isAny(doc.kind) ? "N-am găsit nimic care să-l păcălească sau să-l apese pe om." : "Nu încalcă nicio regulă de lege sau de platformă dintre cele pe care le verificăm aici."}</b><div class="small">E o listă de verificat, nu sfat juridic.</div></div>`;
 }
 function secScoreR(doc, live) {
@@ -417,6 +419,14 @@ function adMeasures(doc) {
   };
   return `<details><summary>Cât de mare și de clar e textul</summary><p class="small">Măsuri estimate de Claude din imagine, nu măsurate cu rigla: dacă sunt aproape de prag, uită-te pe un telefon.</p><div class="scroll"><table class="stack"><thead><tr><th>Textul</th><th>Mărimea literei</th><th>Cât iese din fundal</th></tr></thead><tbody>${T.map(row).join("")}</tbody></table></div></details>`;
 }
+/* la o poză de produs, varianta nouă e scena de făcut și poza ta adusă mai aproape: aceeași ca pe fișă */
+function adBetter(doc, live) {
+  const c = !live && isPhoto(doc) && doc.analysis?.rewrite?.photo ? hCard(hTidy(doc)) : null,
+    P = c?.noua?.poza;
+  return P && (P.cum || P.cutie || P.schimba.length)
+    ? { ...c, noua: { ...c.noua, poza: { ...P, stau: [] } } }
+    : null;
+}
 function secImageR(doc, live) {
   const A = isObj(doc.analysis) ? doc.analysis : {},
     I = isObj(A.rewrite?.image) ? A.rewrite.image : null,
@@ -426,17 +436,24 @@ function secImageR(doc, live) {
     list?.length
       ? `<p><b>${t}</b></p><ul class="lessons">${list.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`
       : "";
-  const tips = I ? ul("Schimbă:", I.change) + ul("Păstrează:", I.keep) : "",
+  const best = adBetter(doc, live),
+    brain = A.rewrite?.photo
+      ? adCapHtml(A.rewrite, "Ce face ochiul lui", "La poza de acum") ||
+        fBrainIn(doc, live ? null : src)
+      : "",
+    /* ce schimbi e deja în varianta nouă, iar poza cu cifre ține loc de cea mică */
+    tips = I ? (best ? "" : ul("Schimbă:", I.change)) + ul("Păstrează:", I.keep) : "",
+    small = brain.includes('class="ochi"') ? src.slice(1) : src,
     none =
       !live && isObj(A.rewrite)
         ? `<p class="small">${A.rewrite.due ? "Ce schimbi la imagine vine odată cu varianta finală." : "Claude n-a propus nicio schimbare la imagine."}</p>`
         : pendR(doc, "rewrite", live);
-  return `${src.length ? `<div class="thumbs">${src.map((u, i) => `<img src="${esc(u)}" alt="Imaginea ${i + 1}">`).join("")}</div>` : ""}
+  return `${best ? fNewHtml(best, src) + brain : ""}${small.length ? `<div class="thumbs">${small.map((u) => `<img src="${esc(u)}" alt="Imaginea ${src.indexOf(u) + 1}">`).join("")}</div>` : ""}
  ${L?.noImg ? `<p class="honest small"><b>Claude nu s-a putut uita la imagine:</b> ${esc(L.noImg)}. Regulile despre imagine rămân neverificate.</p>` : ""}
  ${L?.left ? `<p class="honest small"><b>Nu a încăput tot ce ai pus.</b> Claude s-a uitat doar la ${L.pics === 1 ? "prima imagine" : `primele ${esc(L.pics)} imagini`}${R_PAGES.includes(doc.kind) ? ", de sus în jos" : ""}. Restul nu l-a văzut nimeni.</p>` : ""}
  ${L?.seen ? `<p class="small"><b>Ce a văzut Claude:</b> ${esc(L.seen)}</p>` : ""}
- ${tips || none}
- ${A.rewrite?.photo ? adCapHtml(A.rewrite, "Ce face ochiul lui", "La poza de acum") || fBrainIn(doc) : ""}
+ ${tips || (best ? "" : none)}
+ ${best ? "" : brain}
  ${I?.text ? `<p><b>Pe imagine scrie:</b> „${esc(I.text)}”</p>` : ""}${I?.no ? `<p class="small">Textul propus pentru imagine a fost respins: aducea ${esc(I.no)}.</p>` : ""}
  ${adMeasures(doc)}`;
 }
@@ -487,9 +504,9 @@ function secPsychR(doc, live) {
       : "");
   const total = fnum(P.total) || ATLAS.length;
   return `<p class="small">Claude a trecut prin ${esc(all.length)} din ${esc(total)} ${de(total)}legi din atlasul Nous${P.images ? " și s-a uitat și la imagine" : ", fără imagine"}. ${rTalk(doc.kind).law}</p>
- ${bad.length ? `<h4>Folosite într-un fel de evitat (${bad.length})</h4>${list(bad, 5)}` : ""}
- <h4>Ce lipsește și s-ar potrivi (${nu.length})</h4>${nu.length ? list(nu, 4) : '<p class="small">Nimic.</p>'}
+ <h4>${isAny(doc.kind) ? "Ce l-ar putea face mai puternic" : "Ce ar putea s-o facă mai puternică"} (${nu.length})</h4>${nu.length ? list(nu, 4) : '<p class="small">Nimic.</p>'}
  <h4>Ce lucrează deja (${da.length})</h4>${da.length ? list(da, 3) : '<p class="small">Nimic găsit.</p>'}
+ ${bad.length ? `<h4>De folosit altfel (${bad.length})</h4>${list(bad, 4)}` : ""}
  ${na.length ? `<details><summary>Nu au legătură cu ${name} (${na.length})</summary><p class="small">${na.map((o) => esc(o.e.title)).join(" · ")}</p></details>` : ""}
  ${P.failed?.length ? `<p class="small"><b>O parte din legi n-a primit răspuns.</b> O poți relua, sus, cu „Reia ce a picat”.</p>` : ""}`;
 }
@@ -561,7 +578,7 @@ function secRulesR(doc, live) {
     un = R.filter((r) => r.un || r.asks);
   /* ce nu e voie sau poate costa e deja sus, în lista lui */
   const above = stops.length
-    ? ` ${upFirst(adV(stops.length, "una picată e", "picate sunt"))} sus, la „De schimbat în varianta ta”.`
+    ? ` ${upFirst(adV(stops.length, "una picată e", "picate sunt"))} sus, la „${adReady(doc, live) ? adKeep(doc) : "De schimbat în varianta ta"}”.`
     : "";
   return `<p><b>${esc(A.rulesPass)} din ${esc(A.rulesTotal)}</b> reguli trecute.${above}${bad.length ? (stops.length ? " Au mai picat:" : " Au picat:") : ""}</p>${bad.map((r) => adRow(r, doc.kind)).join("")}
  ${un.length ? `<details><summary>Fără răspuns încă (${un.length})</summary>${un.map((r) => adRow(r, doc.kind)).join("")}</details>` : ""}
@@ -682,6 +699,7 @@ const secLearnR = (doc) =>
   '<p class="small">Încă nimic pentru felul ăsta de material. Când pui cifrele unui test, ce iese ajunge aici, pentru amândoi.</p>';
 const R_SEC = {
   gate: secGate,
+  asks: secAsks,
   score: secScoreR,
   count: secCount,
   advice: secAdviceR,
@@ -698,6 +716,11 @@ const R_SEC = {
 /* cifra care se vede fără să deschizi secțiunea */
 function adKey(doc, id) {
   const A = isObj(doc.analysis) ? doc.analysis : {};
+  if (id === "asks") return adV(adToTick(doc).length, "un lucru de bifat", "lucruri de bifat");
+  if (id === "acum") {
+    const n = adStops(doc).length;
+    return n ? adV(n, ...rTalk(doc.kind).stop) : "";
+  }
   if (id === "claims" && Array.isArray(A.claims?.items)) {
     const n = adUnproven(doc).length;
     return n ? adV(n, "una fără dovadă", "fără dovadă") : "nimic de dovedit în plus";
@@ -748,18 +771,24 @@ function actBarR(doc) {
   if (!adMine(doc) || S.running) return "";
   const slug = `data-slug="${esc(doc.slug)}"`;
   return adBar([
-    `<button class="${adStops(doc).length ? "" : "ghost"}" data-ad-edit ${slug}>${isPhoto(doc) ? "Schimbă poza" : "Schimbă textul"} și verifică din nou</button>`,
+    `<button class="${adStops(doc).length && !adReady(doc) ? "" : "ghost"}" data-ad-edit ${slug}>${isPhoto(doc) ? "Schimbă poza" : "Schimbă textul"} și verifică din nou</button>`,
     adSaved(doc) && S.sample
       ? `<button class="ghost" data-rerun="all" ${slug}>Analizează din nou tot</button>`
       : "",
   ]);
 }
 /* secțiunile lungi stau strânse; cele deschise de om rămân deschise când pagina se redesenează */
-function adFold(doc, title, id) {
+function adFold(doc, title, id, body) {
   const open = S.adFold?.slug === doc.slug && S.adFold.ids.has(id),
     key = adKey(doc, id);
-  return `<details class="fold" data-fold="${id}"${open ? " open" : ""}><summary><span class="ft"><span>${title}</span>${key ? `<span class="small">${esc(key)}</span>` : ""}</span></summary><div id="sec-${id}">${R_SEC[id](doc, false)}</div></details>`;
+  return `<details class="fold" data-fold="${id}"${open ? " open" : ""}><summary><span class="ft"><span>${title}</span>${key ? `<span class="small">${esc(key)}</span>` : ""}</span></summary>${body ?? `<div id="sec-${id}">${R_SEC[id](doc, false)}</div>`}</details>`;
 }
+/* are varianta nouă: atunci ea stă sus, iar ce ține doar de cea veche se strânge într-un singur loc */
+const adReady = (doc, live) =>
+  !live &&
+  isObj(doc.analysis?.rewrite) &&
+  (isPhoto(doc) || adPieces(doc.analysis.rewrite).length > 0);
+const adKeep = (doc) => `Dacă păstrezi ${isPhoto(doc) ? "poza" : "varianta ta"} de acum`;
 const COUNT = "Titlurile și descrierile tale, numărate";
 const NUMS = (kind) => (isAny(kind) ? "După ce l-ai folosit: cifrele" : "După ce rulează: cifrele");
 function renderAdResult(doc, live) {
@@ -771,7 +800,8 @@ function renderAdResult(doc, live) {
   const A = isObj(doc.analysis) ? doc.analysis : {},
     photo = isPhoto(doc),
     h = (title, id) => `<h3>${title}</h3><div id="sec-${id}">${R_SEC[id](doc, live)}</div>`,
-    fold = (title, id) => adFold(doc, title, id),
+    fold = (title, id, body) => adFold(doc, title, id, body),
+    part = (id) => `<div id="sec-${id}">${R_SEC[id](doc, live)}</div>`,
     T = rTalk(doc.kind),
     /* la Google și la „altceva” locul e spus deja de felul materialului */
     where =
@@ -781,30 +811,44 @@ function renderAdResult(doc, live) {
   const head = `<div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="margin:0">${esc(doc.name || doc.slug)}</h2>${live ? '<span class="small"><b>analiza rulează acum</b></span>' : ""}</div>`;
   if (FARA() && !live) {
     $("#resultBox").innerHTML =
-      `<article class="card result" id="resCard" tabindex="-1">${head}<p class="small">${esc(upFirst(adWhat(doc)))}</p><div id="sec-gate">${secGate(doc, live)}</div><div id="sec-score">${secScoreR(doc, live)}</div>${actBarR(doc)}${isSearch(doc.kind) ? h(COUNT, "count") : ""}${h("Regulile numărate din text", "rules")}<div class="folds">${fold(isAny(doc.kind) ? "Cum îl testezi" : "Cum o testezi", "test")}${fold(NUMS(doc.kind), "nums")}</div>${FARA_NOTE}</article>`;
+      `<article class="card result" id="resCard" tabindex="-1">${head}<p class="small">${esc(upFirst(adWhat(doc)))}</p>${part("gate")}${part("asks")}${part("score")}${actBarR(doc)}${isSearch(doc.kind) ? h(COUNT, "count") : ""}${h("Regulile numărate din text", "rules")}<div class="folds">${fold(isAny(doc.kind) ? "Cum îl testezi" : "Cum o testezi", "test")}${fold(NUMS(doc.kind), "nums")}</div>${FARA_NOTE}</article>`;
     return;
   }
   const image = doc.pics || A.rewrite?.image,
     when = String(A.at || "").replace(/(\d:\d\d):\d\d$/, "$1"),
-    /* cât rulează, părțile vin în ordinea pașilor; la sfârșit, întâi ce poate folosi: varianta nouă, apoi ce nu mergea la a lui */
-    ready = !live && isObj(A.rewrite) && (photo || adPieces(A.rewrite).length > 0),
+    /* cât rulează, părțile vin în ordinea pașilor; la sfârșit, întâi ce poate folosi: varianta nouă și ce face creierul */
+    ready = adReady(doc, live),
     next = photo
-      ? h("Ce schimbi la poză", "image") + h("Ce poze să ai lângă produs", "rewrite")
+      ? (adBetter(doc, live) ? part("image") : h("Ce schimbi la poză", "image")) +
+        h("Ce poze să ai lângă produs", "rewrite")
       : h(isSearch(doc.kind) ? "Titlurile și descrierile noi" : "Varianta nouă", "rewrite") +
         (image ? h("Ce schimbi la imagine", "image") : ""),
-    now = `${ready ? `<h3>${photo ? "Poza ta de acum" : T.yours}</h3>` : ""}<div id="sec-gate">${secGate(doc, live)}</div><div id="sec-score">${secScoreR(doc, live)}</div>${live ? "" : actBarR(doc)}
- ${h(`${ready ? "Dacă o păstrezi, ce" : "Ce"} repari ${!live && adStops(doc).length ? "după aceea" : "întâi"}`, "advice")}`;
+    fix = h(`Ce repari ${!live && adStops(doc).length ? "după aceea" : "întâi"}`, "advice"),
+    now = `${part("gate")}${part("asks")}${part("score")}${live ? "" : actBarR(doc)}${fix}`,
+    count = isSearch(doc.kind),
+    laws = "Psihologia, lege cu lege",
+    crowd = (tag) => `100 de ${rPeople(doc.kind)} <span class="tag sim">${tag}</span>`,
+    /* ce e de citit despre varianta veche: cine o ia pe cea nouă nu mai are ce repara acolo */
+    keep = ready
+      ? fold(
+          adKeep(doc),
+          "acum",
+          `${part("gate")}${part("score")}${fix}${count ? h(COUNT, "count") : ""}${h(T.claims, "claims")}`,
+        )
+      : "";
   $("#resultBox").innerHTML =
     `<article class="card result" id="resCard" tabindex="-1">${live ? "" : switchHtml(doc)}${head}
  <p class="small">${esc([upFirst(adWhat(doc)), where.join(", "), doc.draft ? "ciornă" : `${T.used} pe ${adDay(doc.day)}`, when ? `${T.read} pe ${when}` : ""].filter(Boolean).join(" · "))}</p>
  ${live ? stepsHtml(A, rSteps(doc.kind)) : oldBar(doc) + saveNote(A, doc) + resumeBarR(doc)}
  ${A.look?.read && !doc.raw ? `<p class="honest small"><b>${R_PAGES.includes(doc.kind) ? "Textul paginii a fost citit de Claude din capturi" : "Textul a fost citit de Claude din imagine"}.</b> Poate avea cuvinte greșite sau lipsă; pentru un verdict sigur, lipește textul.</p>` : ""}
- ${ready ? next + now : now + next}
- <div${live ? "" : ' class="folds"'}>${isSearch(doc.kind) ? (live ? h(COUNT, "count") : fold(COUNT, "count")) : ""}${live ? h(T.claims, "claims") : fold(T.claims, "claims")}
- ${live ? h("Psihologia, lege cu lege", "psych") : fold("Psihologia, lege cu lege", "psych")}
- ${photo ? "" : live ? h(`100 de ${rPeople(doc.kind)} <span class="tag sim">${isAny(doc.kind) ? "simulați, nu adevărați" : "simulați, nu oameni reali"}</span>`, "panel") : fold(`100 de ${rPeople(doc.kind)} <span class="tag sim">simulați</span>`, "panel")}
+ ${ready ? next + actBarR(doc) : now + next}
+ <div${live ? "" : ' class="folds"'}>${live ? `${count ? h(COUNT, "count") : ""}${h(T.claims, "claims")}` : ready ? "" : `${count ? fold(COUNT, "count") : ""}${fold(T.claims, "claims")}`}
+ ${live ? h(laws, "psych") : fold(laws, "psych")}
+ ${photo ? "" : live ? h(crowd(isAny(doc.kind) ? "simulați, nu adevărați" : "simulați, nu oameni reali"), "panel") : fold(crowd("simulați"), "panel")}
+ ${ready && adToTick(doc).length ? fold(upFirst(T.before), "asks") : ""}${keep}
  ${live ? h("Toate regulile", "rules") : fold("Toate regulile", "rules") + fold("Ce am învățat până acum", "learn") + fold(isAny(doc.kind) ? "Cum îl testezi" : "Cum o testezi", "test") + fold(NUMS(doc.kind), "nums")}
  ${!live && isObj(A.state) ? `<details><summary>Cum a lucrat (pașii)</summary>${stepsHtml(A, rSteps(doc.kind))}</details>` : ""}${oldBox(doc, live)}</div></article>`;
+  fCrops($("#resultBox"));
 }
 
 /* ---------- istoricul ---------- */
