@@ -21,7 +21,49 @@ const KINDS = [
 ];
 const kindLabel = (k) =>
   (KINDS.find((x) => x[0] === k) || [null, typeof k === "string" && k ? k : "nespecificat"])[1];
-const scriptBlock = (sents) => sents.map((s, i) => `${i + 1}. ${s}`).join("\n");
+/* propozițiile, numerotate; by = cine o spune pe fiecare, dacă textul are mai mulți oameni */
+const scriptBlock = (sents, by) =>
+  sents.map((s, i) => `${i + 1}. ${by?.[i] ? `${by[i]}: ` : ""}${s}`).join("\n");
+/* Notele autorului, puse lângă vorbe: fără ele, cine citește doar ce se aude crede că prețul sau adresa lipsesc din clip. */
+const noteLine = (chk) =>
+  Array.isArray(chk?.notes) && chk.notes.length
+    ? `NOTELE AUTORULUI (ce se vede și ce scrie pe ecran; nu se rostesc): ${chk.notes
+        .slice(0, 40)
+        .map((x) => cut(x, 200))
+        .join(" | ")}\n`
+    : "";
+/* Ce ține clipul din textul omului: propozițiile, cine le spune, notele lui și textul întreg, cum l-a pus. */
+function clipPut(doc, chk, raw) {
+  doc.script = chk.sents;
+  doc.s1 = chk.sents[0] || "";
+  doc.words = chk.total;
+  doc.sentences = chk.n;
+  for (const [k, v] of [
+    ["by", chk.by],
+    ["notes", chk.notes?.length ? chk.notes : null],
+    ["raw", raw?.trim() ? raw : null],
+  ])
+    if (v) doc[k] = v;
+    else delete doc[k];
+}
+/* Textul clipului, citit din nou din ce s-a salvat. Dacă textul întreg s-ar împărți azi altfel decât atunci, numerele propozițiilor
+   din analiză ar arăta alte locuri: atunci se merge pe propozițiile salvate. fresh = analiza se face toată din nou. */
+function clipReadAgain(doc, fresh) {
+  const o = {
+      keyword: doc.keyword || "",
+      platforms: Array.isArray(doc.platforms) ? doc.platforms : null,
+      dur: fnum(doc.dur),
+    },
+    said = (Array.isArray(doc.script) ? doc.script : []).filter((s) => typeof s === "string"),
+    by = Array.isArray(doc.by) && doc.by.length === said.length ? doc.by : [],
+    whole = txtOf(doc.raw) ? checkScript(doc.raw, o) : null;
+  if (whole?.n && (fresh || whole.sents.join("\n") === said.join("\n"))) return whole;
+  const chk = checkScript(said.map((s, i) => (by[i] ? `${by[i]}: ${s}` : s)).join("\n"), {
+    ...o,
+    who: [...new Set(by.filter(Boolean))],
+  });
+  return Array.isArray(doc.notes) ? { ...chk, notes: doc.notes.filter(txtOf) } : chk;
+}
 const secTxt = (t) => (Math.round(t * 10) / 10).toLocaleString("ro-RO") + " s";
 const errMsg = (e) =>
   ({
@@ -425,8 +467,8 @@ ${ctx.pack ? ctx.pack.note : "Nu ai imagini din clip: tot ce ține de imagine (F
 Convenții: F1 = în primul cadru (0,3 s) se vede o față expresivă (uimire, emoție puternică) a cuiva din clip; zâmbet obișnuit, poză neutră sau fără față = 0. F9 = un om CU NUME apare înaintea primului număr sau an. F17 strict: doar dacă ultima propoziție e o întrebare deschisă către cel care privește, despre el. F16_peak_pos = propoziția vârfului / numărul de propoziții. F12: 0 nimic, 1 ceva pierdere, 2 pierderea e centrală. F13 = „noi” care leagă privitorul de un grup. F14: 1 sursă pomenită, 2 document arătat ca dovadă. Pozițiile = numărul propoziției (de la 1); 0 dacă lucrul lipsește din clip. Pune null doar dacă nu se poate spune deloc; nu ghici.
 De pe imagini: progress_bar = 1 dacă se vede o bară de progres sau orice indicator de timp, altfel 0; text_over_face = 1 dacă ceva acoperă fața; seen = ce se vede, în cel mult 70 de cuvinte, în română: întâi primele 3 secunde, apoi ce se schimbă pe parcurs (oameni, locuri, text pe ecran, ritmul tăieturilor).
 SCRIPT:
-${scriptBlock(ctx.chk.sents)}
-${capCere({
+${scriptBlock(ctx.chk.sents, ctx.chk.by)}
+${noteLine(ctx.chk)}${capCere({
   ids: capLegi("clip"),
   cum: "pe telefon, seara, când derulează",
   clipe: "„secunda 1”, „secunda 4”, „pe la jumătate”, „la sfârșit”",
@@ -452,8 +494,8 @@ function psyPrompt(chunk, ctx) {
   return `Ești psiholog și editor de clipuri verticale scurte (TikTok, Reels, Shorts), pentru orice fel de conținut. Treci prin FIECARE lege din lista de mai jos, pe rând, și spune dacă lucrează în acest clip. Clipul e „${kindLabel(ctx.kind)}”${ctx.dur ? `, ${Math.round(ctx.dur)} s` : ""}.
 ${ctx.pack ? ctx.pack.note : "Nu ai imagini din clip: judeci doar după script; unde contează imaginea, spune că nu se vede."}
 SCRIPTUL (propozițiile numerotate, așa cum se aud):
-${scriptBlock(ctx.chk.sents)}
-${ctx.seen ? `CE SE VEDE (din fișă): ${ctx.seen}\n` : ""}${ctx.walk ? `DESCRIEREA vidIQ (scrisă de un instrument, cadru cu cadru; folosește-o cu prudență):\n${cut(ctx.walk, 4000)}\n` : ""}
+${scriptBlock(ctx.chk.sents, ctx.chk.by)}
+${noteLine(ctx.chk)}${ctx.seen ? `CE SE VEDE (din fișă): ${ctx.seen}\n` : ""}${ctx.walk ? `DESCRIEREA vidIQ (scrisă de un instrument, cadru cu cadru; folosește-o cu prudență):\n${cut(ctx.walk, 4000)}\n` : ""}
 LEGILE (id | titlu | cum o recunoști | ce refuză atlasul):
 ${chunk.map((e) => `${e.id} | ${e.title} | ${cut(e.recognize || e.summary, 170)} | ${cut(e.refuse, 90)}`).join("\n")}
 
@@ -513,8 +555,8 @@ function advicePrompt(ctx) {
 La fiecare punct scrie eticheta dovezii exact din ce ți-am dat; nu inventa cifre, studii sau fapte. Rescrie propoziția exactă, păstrând faptele adevărate; dacă rescrierea cere un fapt pe care nu-l ai, scrie [de verificat]. Dacă imaginile arată ceva de schimbat (primul cadru, textul de pe ecran, fața, ritmul tăieturilor), spune ce și la ce secundă. Cel mult 6 puncte. Română simplă.
 ${ctx.pack ? ctx.pack.note : "Nu ai imagini din clip."}
 SCRIPTUL:
-${scriptBlock(ctx.chk.sents)}
-${ctx.seen ? `CE SE VEDE: ${ctx.seen}\n` : ""}REGULI GENERALE CARE AU PICAT:
+${scriptBlock(ctx.chk.sents, ctx.chk.by)}
+${noteLine(ctx.chk)}${ctx.seen ? `CE SE VEDE: ${ctx.seen}\n` : ""}REGULI GENERALE CARE AU PICAT:
 ${
   (A.rules || [])
     .filter((r) => !r.ok)
@@ -656,6 +698,9 @@ async function stepSheet(ctx) {
       for (const k of ["F1_face0", "progress_bar", "text_over_face"]) sh[k] = null;
       sh.seen = null;
     } else sh.seen = typeof sh.seen === "string" && sh.seen.trim() ? cut(sh.seen, 700) : null;
+    /* numele din fața replicii nu se aude: fără el, vorba copiată de Claude se găsește în text */
+    for (const x of Array.isArray(sh.cap) ? sh.cap.filter(isObj) : [])
+      if (typeof x.vezi === "string") x.vezi = clipBare(x.vezi, clipWho(ctx.chk));
     const own = flatR(ctx.chk.sents.join(" ")),
       cap = readCapPasi(sh.cap, (q) => {
         const said = String(q ?? "")

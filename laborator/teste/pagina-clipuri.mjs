@@ -280,4 +280,55 @@ export function clipCases({ check, open, done, again, failed, analyse, clip }) {
     assert.equal(await tab.locator("#sec-rewrite mark").count(), 2);
     await done(tab);
   });
+  // Pagina se închide cât un pas încă lucrează: se deschide alta, cu ce a apucat să ajungă în bază.
+  const base = (tab) => tab.evaluate(() => JSON.parse(JSON.stringify(window.__DB)));
+  const states = (doc) =>
+    Object.entries(doc.analysis.state)
+      .filter(([, x]) => x.s === "err")
+      .map(([k]) => k);
+  const start = async (tab, text = clip) => {
+    await tab.evaluate(() => (document.querySelector("#newBox").open = true));
+    await tab.fill("#nTitle", "Frunza");
+    if (await tab.locator("#nDay").isVisible()) await tab.fill("#nDay", "2026-01-15");
+    await tab.fill("#nScript", text);
+    await tab.click("#bGo");
+  };
+  const stuck = (tab, head) =>
+    tab.evaluate((begin) => {
+      window.__ANSWER = (p) => (p.startsWith(begin) ? new Promise(() => {}) : undefined);
+    }, head);
+  check("clip scurt: numele, notele și textul întreg rămân ale omului", async () => {
+    const tab = await open("?ms=5");
+    const text =
+      "Mama: De ce cade frunza?\nIon: Pomul se pregătește de iarnă.\n[pe ecran: Aleea 8, 45 lei]\nMama: Și nu-l doare?\nIon: Un pădurar mi-a arătat asta.";
+    await tab.evaluate(() => {
+      window.__ANSWER = (p) => {
+        if (p.startsWith("Ești omul de mai jos")) {
+          const L = [...p.matchAll(/litera="(\w)">\n([^<]*)/g)].map((x) => ({ l: x[1], t: x[2] })),
+            best = L.find((x) => /Aleea 8, 45 lei/.test(x.t) && /Un pădurar/.test(x.t)).l,
+            rest = L.map((x) => x.l).filter((l) => l !== best);
+          return {
+            cinci: [1, 2, 3, 4, 5].map((om) => ({ om, ordine: [best, ...rest].join("") })),
+            castiga: best,
+          };
+        }
+        if (p.startsWith("Faci varianta de filmat")) return { locuri: [], ideea: "x" };
+        return undefined;
+      };
+    });
+    await analyse(tab, "clip", "Frunza", text);
+    const doc = await tab.evaluate(() => Object.values(window.__DB.clips)[0]);
+    assert.deepEqual([doc.raw, doc.by], [text, ["Mama", "Ion", "Mama", "Ion"]]);
+    assert.match(
+      await tab.innerText("#sec-rewrite .newscript"),
+      /^Mama: De ce cade frunza\?\nIon: Pomul se pregătește de iarnă\.\nMama: Și nu-l doare\?\nIon: Un pădurar/,
+    );
+    assert.equal(
+      await tab.evaluate(() => document.querySelector("[data-raw] .newscript").textContent),
+      text,
+    );
+    await tab.click("[data-use-rewrite]");
+    assert.match(await tab.inputValue("#nScript"), /^Mama: De ce cade frunza\?\nIon: Pomul/);
+    await done(tab);
+  });
 }

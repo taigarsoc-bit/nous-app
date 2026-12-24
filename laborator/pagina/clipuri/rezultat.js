@@ -72,12 +72,24 @@ function drawResult(doc, live) {
  <h3>Regulile generale</h3><div id="sec-rules">${secRules(doc, live)}</div>
  <h3>Filtrele din datele tale</h3><div id="sec-evid">${secEvid(doc, live)}</div>
  <h3>Ce a învățat laboratorul până acum</h3><div id="sec-lessons">${secLessons()}</div>
+ ${mineHtml(doc)}
  <details><summary>Fișa psihologică completă (22 de filtre)</summary><div id="sec-sheet">${isObj(doc.sheet) ? sheetTable(doc.sheet) : '<p class="small">' + (live ? "se completează…" : "Fără fișă.") + "</p>"}</div></details>
  <details><summary>Cadrele din clip</summary><div id="sec-frames">${secFrames(doc, live)}</div></details>
  ${!live && isObj(A.state) ? `<details><summary>Cum a lucrat (pașii)</summary>${stepsHtml(A)}</details>` : ""}${oldBox(doc, live)}
  </article>`;
   hookCurves();
 }
+/* textul întreg, așa cum l-a pus omul, cu notele lui; un clip mai vechi are doar propozițiile */
+function mineHtml(doc) {
+  const text = txtOf(doc.raw) || clipLines(clipOldLines(doc)).join("\n");
+  return text
+    ? `<details data-raw><summary>Textul tău, așa cum l-ai pus</summary><div class="newscript" style="white-space:pre-wrap">${esc(text)}</div></details>`
+    : "";
+}
+const clipOldLines = (doc) =>
+  (Array.isArray(doc.script) ? doc.script : [])
+    .filter((s) => typeof s === "string")
+    .map((s, i) => ({ s, by: doc.by?.[i] || "" }));
 function upd(id, html) {
   const e = $("#sec-" + id);
   if (e) {
@@ -555,12 +567,7 @@ async function submitClip() {
   if (S.packs) delete S.packs[slug];
   const copts = { keyword, platforms };
   let chk = checkScript(raw, copts);
-  const setChk = () => {
-    doc.script = chk.sents;
-    doc.s1 = chk.sents[0] || "";
-    doc.words = chk.total;
-    doc.sentences = chk.n;
-  };
+  const setChk = () => clipPut(doc, chk, raw);
   setChk();
   const ctx = mkCtx(doc, { chk, live: true });
   const st = ctx.st;
@@ -818,11 +825,7 @@ async function rerun(src, mode) {
   const doc = JSON.parse(JSON.stringify(src));
   delete doc.id;
   const old = isObj(src.analysis) ? JSON.parse(JSON.stringify(src.analysis)) : null;
-  const chk = checkScript((Array.isArray(doc.script) ? doc.script : []).join("\n"), {
-    keyword: doc.keyword || "",
-    platforms: Array.isArray(doc.platforms) ? doc.platforms : null,
-    dur: fnum(doc.dur),
-  });
+  const chk = clipReadAgain(doc, mode === "all");
   let A;
   if (mode === "all" || !old) {
     A = {
@@ -844,12 +847,7 @@ async function rerun(src, mode) {
     A.state = isObj(A.state) ? A.state : {};
   }
   doc.analysis = A;
-  if (mode === "all") {
-    doc.script = chk.sents;
-    doc.s1 = chk.sents[0] || "";
-    doc.words = chk.total;
-    doc.sentences = chk.n;
-  }
+  if (mode === "all") clipPut(doc, chk, doc.raw);
   S.liveDoc = doc;
   S.liveFrames = [];
   renderResult(doc, true);
@@ -1013,10 +1011,7 @@ document.addEventListener("click", async (e) => {
     S.clips.find((c) => c.slug === slug);
   const it = d?.analysis?.rewrite?.items;
   if (!Array.isArray(it)) return;
-  const text = it
-    .filter(isObj)
-    .map((x) => x.s)
-    .join("\n");
+  const text = clipLines(it.filter((x) => isObj(x) && txtOf(x.s))).join("\n");
   if (b.dataset.copyRewrite) {
     const m = b.parentElement.querySelector("[data-copy-msg]");
     try {
