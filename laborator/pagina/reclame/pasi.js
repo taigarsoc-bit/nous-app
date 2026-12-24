@@ -1290,113 +1290,179 @@ const adStems = (t) => [
       .map(radacina),
   ),
 ];
+/* Din aceeași familie cu ce se caută: „căptușit” și „căptușeală”, „reglabil” și „reglezi”. Ajung primele cinci litere ale
+   rădăcinii; o cifră e doar ea însăși. */
+const adRoot = (w) =>
+  w
+    .replace(/(?<=.{3})atur$/, "ut")
+    .replace(/(?<=.{4})(?:abil|ibil|eal|eaz|ez|az|at|it|ut|ur|am)$|(?:bil|z)$/, "")
+    .replace(/oa/g, "o")
+    .replace(/ea/g, "e")
+    .replace(/(?<=.{3})[ei]+$/, "");
+const adKin = (w, x) => (/\d/.test(w + x) ? w === x : adRoot(x).startsWith(adRoot(w).slice(0, 5)));
+const adKnows = (list, w) => list.some((x) => adKin(w, x) || adKin(x, w));
 /* tot ce a scris autorul: după asta se știe dacă o vorbă e a lui */
 const adWrote = (doc) => {
   const src = adSource(doc);
   return [src.what, src.head, src.text, src.proof].filter(Boolean).join("\n");
 };
-/* Care dintre propoziții spun vorba asta: unde începe, unde se termină (poate ține două rânduri) și unde e spusă încă o dată,
-   cu alte terminații. Întoarce locurile lor din listă. */
-function adTelling(list, said, doc) {
-  const want = flatR(said).trim().split(" ").filter(Boolean),
-    out = new Set(),
-    all = list.flatMap((s, i) =>
-      flatR(s)
-        .trim()
-        .split(" ")
-        .filter(Boolean)
-        .map((w) => [w, i]),
-    ),
-    stems = adStems(said);
+/* O propoziție pe bucăți, apoi întreagă. „Fără griji: rucsac din piele” nu neagă rucsacul, deci eticheta pleacă. */
+const R_NU = / (?:nu|n|nici|fara|niciun|nicio) /,
+  R_NESIGUR =
+    / (?:nu mai|nu stiu|separat(?! de )|contra cost|optional|scos|scoase|avea|aveau|daca) /,
+  adBits = (s) => [
+    ...s
+      .replace(/^[^:]*:\s+/, (m) => (R_NU.test(flatR(m)) ? "" : m))
+      .split(/[,;]\s+|\s+[–—-]\s+|\s+(?=(?:dar|iar|ci)\s)/),
+    s,
+  ],
+  /* vorba căutată nu se numără ea însăși */
+  adBut = (t, said) => flatR(t).replace(said ? flatR(said) : "\n", " | ");
+/* Bucățile în care autorul chiar spune ceva despre ce vinde: nu o întrebare, nu „nu e…”, nu „se vinde separat” sau „l-am scos”, nu
+   ceva urmat de „Noi n-avem.” */
+const adSays = (doc, said = "") =>
+  adSents(adWrote(doc)).flatMap((s, i, L) =>
+    /\?\W*$/.test(s) ||
+    R_NESIGUR.test(adBut(s, said)) ||
+    (words(L[i + 1] || "").length < 4 && R_NU.test(flatR(L[i + 1])))
+      ? []
+      : adBits(s)
+          .filter((t) => !R_NU.test(adBut(t, said)))
+          .map((t) => ({ t, s })),
+  );
+/* Care propoziții sunt scrise chiar de autor, cuvânt cu cuvânt. O întrebare de-a lui nu ține loc de răspuns. */
+const adOwnLines = (doc) => {
+  const key = (s) => flatR(s) + /\?\W*$/.test(s),
+    his = new Set(adSents(adWrote(doc)).map(key));
+  return (s) => his.has(key(s));
+};
+/* Care dintre propoziții spun toată vorba asta: cuvânt cu cuvânt (poate ține două rânduri) sau, fără exact, cu alte terminații,
+   dar cu toate cifrele ei. Întoarce locurile lor din listă. */
+function adTelling(list, said, exact = false) {
   /* analizele de dinainte au vorbele lungi tăiate, cu „…” la capăt */
-  if (/…$/.test(said) && want.length > 1) want.pop();
+  const whole = said.replace(/\s+\S*…$/, ""),
+    want = flatR(whole).match(/\S+/g) || [],
+    out = new Set(),
+    all = list.flatMap((s, i) => (flatR(s).match(/\S+/g) || []).map((w) => [w, i])),
+    stems = exact ? [] : adStems(whole);
   if (!want.length) return out;
   for (let k = 0; k + want.length <= all.length; k++)
     if (want.every((w, j) => all[k + j][0] === w))
       for (let j = 0; j < want.length; j++) out.add(all[k + j][1]);
-  /* un singur cuvânt cu rost („impermeabil”) ajunge doar dacă autorul nu l-a scris nicăieri: altfel ar lua cu el vorbele lui */
-  if (
-    stems.length > 1 ||
-    (stems.length && !/\d/.test(stems[0]) && !comune(stems, adStems(adWrote(doc))).length)
-  )
+  if (stems.length)
     list.forEach((s, i) => {
       const has = adStems(s);
-      if (stems.every((x) => has.some((y) => (/\d/.test(x) ? x === y : potrivesc(x, y)))))
-        out.add(i);
+      if (stems.every((w) => has.some((x) => adKin(w, x)))) out.add(i);
     });
   return out;
 }
-/* vorba, căutată literă cu literă; rândurile pleacă la citit despărțite de „ / ” */
-const adLetters = (said) =>
-  said
-    .trim()
-    .split(/\s+\/\s+|\s+/)
-    .map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
-    .join("\\s+");
-/* O propoziție care spune și prețul nu pleacă toată: „Rucsac cu fermoar ascuns, 119 lei” rămâne „Rucsac, 119 lei”. "" dacă din ea
-   nu rămâne prețul. */
-function adSpare(s, said, doc) {
-  if (!moneyIn(s).length) return "";
-  const end = /[.!?…]*$/.exec(s)[0],
-    parts = s.slice(0, s.length - end.length).split(/[,;]\s+/),
-    out = adTelling(parts, said, doc),
-    /* se taie doar la capăt sau înaintea prețului: din „cu fermoar ascuns și husă” ar rămâne alt lucru */
-    find = new RegExp(
-      `\\s+((?:(?:și|cu|din|de|fără|pentru)\\s+)*${adLetters(said)})(?=$|\\s+(?:la|doar|acum|numai|costă|e)\\s+\\d)`,
-      "iu",
+/* propozițiile, luate și câte două: o promisiune poate începe într-una și se poate termina în cealaltă */
+const adTold = (text, said) => {
+  const S = adSents(text);
+  return adTelling([...S, ...S.slice(1).map((s, i) => `${S[i]} ${s}`)], said).size > 0;
+};
+/* o cifră cu unitatea ei: „10 ani”, „20 de litri” */
+const R_MASURA =
+  /(\d[\d.,]*)\s*(?:de\s+)?(?:ani?|luni|zile|ore|minute|secunde|grame|kg|kilograme|litri|ml|cm|mm|metri|km|inch|grade|lei|ron)(?!\p{L})/giu;
+/* La „nu” pleacă tot ce spune vorba sau ceva din familia ei: o propoziție în minus costă puțin, una neadevărată mult. Cuvintele pe
+   care autorul le spune și el nu se numără, dacă vorba are și altele. Rămân propozițiile lui, cuvânt cu cuvânt, iar cererea pleacă
+   doar pentru vorba întreagă. z: {t, q, lasa}; lasa = ce i-a luat locul. Întoarce o funcție care găsește propozițiile. */
+function adAgainst(doc, { t, q = "", lasa = "" }) {
+  const his = adStems(
+      adSays(doc)
+        .map((x) => x.t)
+        .join("\n"),
     ),
-    his = adStems(adWrote(doc)),
-    left = [];
-  let gap = false;
-  parts.forEach((p, i) => {
-    if (out.has(i)) {
-      const m = find.exec(p),
-        rest = m ? p.replace(find, "") : "",
-        before = adStems(m ? p.slice(0, m.index) : ""),
-        /* „Rucsac impermeabil” rămâne „Rucsac”, dar „Are fermoar” nu rămâne „Are” */
-        whole =
-          before.length > 0 &&
-          (/^(?:și|cu|din|de|fără|pentru)\s/iu.test(m[1]) ||
-            comune(before, his).length === before.length);
-      gap = !whole || adTelling([rest], said, doc).size > 0;
-      if (!gap) left.push(rest);
-      /* „de 20 cm” era despre ce a plecat */
-    } else if (!gap || !/^(?:cu|din|de|fără|pentru|care|ce|în|pe|ca)\s/iu.test(p)) {
-      gap = false;
-      left.push(p);
-    }
-  });
-  const t = left.join(", ").replace(/^(?:și|iar|dar|la)\s+/iu, "");
-  return moneyIn(t).length
-    ? (/^\p{Lu}/u.test(s) ? t.replace(/^\p{Ll}/u, (c) => c.toUpperCase()) : t) + end
-    : "";
+    mine = adOwnLines(doc),
+    [thing] = adStems(doc.what || ""),
+    ask = adStems(q),
+    /* unitatea unei cifre nu spune nimic singură: „10 ani” nu ia cu el „anii” */
+    all = adStems(t.replace(R_MASURA, "$1 ")).filter((w) => !adKnows(adStems(lasa), w)),
+    fresh = all.filter((w) => !his.some((x) => adKin(w, x))),
+    said = fresh.length ? fresh : all.filter((w) => !/\d/.test(w) && !(thing && adKin(w, thing))),
+    /* dintr-o frază întreagă contează ce a fost întrebat: „Are buzunar ascuns?” */
+    core = said.length > 3 ? said.filter((w) => adKnows(ask, w)) : said,
+    L = core.length ? core : said,
+    need = L.length > 3 ? 2 : 1;
+  return (list, act = false) => {
+    const out = adTelling(list, t, act || L.length > 0 || !/\d/.test(t));
+    list.forEach((s, i) => {
+      const has = act ? [] : adStems(s);
+      if (L.filter((w) => has.some((x) => adKin(w, x))).length >= need) out.add(i);
+      if (mine(s)) out.delete(i);
+    });
+    return out;
+  };
 }
-/* varianta fără propozițiile care spun vorba asta, oriunde ar fi în ea */
-function adWithout(x, said, doc) {
-  const cuts = AD_BITS.map((k) =>
-      String(x[k] || "")
-        .split("\n")
-        .map((row) => row.split(/(?<=[.!?…])\s+/)),
-    ),
-    out = adTelling(cuts.flat(2), said, doc),
-    next = { ...x };
-  let n = 0;
-  AD_BITS.forEach((k, i) => {
-    const from = n,
-      rows = cuts[i].map((row) =>
-        row.flatMap((s) => (out.has(n++) ? [adSpare(s, said, doc)].filter(Boolean) : [s])),
-      );
-    /* rândul gol din pagină desparte primul ecran de rest, deci rămâne; cel golit acum, nu */
-    if (x[k] && [...out].some((at) => at >= from && at < n))
-      next[k] = rows
-        .filter((row) => row.length)
-        .map((row) => row.join(" "))
-        .join("\n")
-        .replace(/\n{3,}/g, "\n\n")
-        .trim();
+/* propozițiile unei variante, cu locul lor; și un rând gol e un loc: în pagină desparte primul ecran de rest */
+const adSpots = (x) =>
+  AD_BITS.flatMap((k) =>
+    x[k]
+      ? String(x[k])
+          .split("\n")
+          .flatMap((row, i) => (row.trim() ? splitLine(row) : [""]).map((t) => ({ k, i, t })))
+      : [],
+  );
+/* Care dintre ele pleacă. „El ține cheile.” și răspunsul „Are.” nu stau fără propoziția dinainte. */
+function adFinds(all, tells) {
+  const rest = all.filter((x) => x.k !== "act"),
+    act = all.filter((x) => x.k === "act"),
+    of = (L, asked) =>
+      [
+        ...tells(
+          L.map((x) => x.t),
+          asked,
+        ),
+      ].map((i) => L[i]),
+    out = new Set([...of(rest, false), ...of(act, true)]);
+  rest.forEach(({ t }, i) => {
+    if (
+      out.has(rest[i - 1]) &&
+      ((R_LEANS.test(foldKeep(t)) && !/^\W*(?:dar|iar|si|ori|sau|nici) /.test(foldKeep(t))) ||
+        (/\?\W*$/.test(rest[i - 1].t) && words(t).length < 3))
+    )
+      out.add(rest[i]);
   });
+  return out;
+}
+/* Varianta fără propozițiile astea, întregi: nicio frază nu se taie pe dinăuntru. Fără titlu, îi ia locul prima propoziție care
+   poate sta singură sus. Nici întrebările, nici numele ideii nu mai vorbesc despre ce a plecat. */
+function adWithout(x, tells) {
+  const next = isObj(x.set) ? adSetWithout(x, tells) : { ...x };
+  if (!isObj(x.set)) {
+    const all = adSpots(x),
+      out = adFinds(all, tells),
+      left = all.filter((p) => !out.has(p));
+    if (!out.size) return x;
+    if (x.head && !left.some((p) => p.k === "head")) {
+      const top = left.find((p) => p.k === "body" && adHeads(p.t));
+      if (top) top.k = "head";
+    }
+    for (const k of AD_BITS) {
+      const rows = [];
+      for (const p of left) if (p.k === k) (rows[p.i] ??= []).push(p.t);
+      if (x[k])
+        next[k] = rows
+          .filter(Boolean)
+          .map((row) => row.join(" "))
+          .join("\n")
+          .replace(/\n{3,}/g, "\n\n")
+          .trim();
+    }
+  }
+  if (next === x) return x;
+  if (x.idea && tells([x.idea]).size) next.idea = cut(next.head || next.body, 160);
+  if (Array.isArray(x.plus))
+    next.plus = x.plus.filter((p) => isObj(p) && p.t && adTold(adAllText(next), p.t));
   return next;
 }
+/* o propoziție bună de titlu: scurtă, fără bani și întreagă și fără cea dinainte */
+const adHeads = (s) =>
+  /^[„"]?\p{Lu}/u.test(s) &&
+  words(s).length > 1 &&
+  words(s).length < 13 &&
+  !moneyIn(s).length &&
+  !R_LEANS.test(foldKeep(s));
 /* Varianta după ce autorul a răspuns la „E adevărat?”. z: {t, q, da}. Da: nu se mai întreabă. Nu: vorba pleacă de peste tot,
    iar întrebările despre ce a plecat odată cu ea cad și ele. */
 function adSettle(x, z, doc) {
@@ -1404,21 +1470,15 @@ function adSettle(x, z, doc) {
     plus = Array.isArray(x.plus) ? x.plus.filter(isObj) : null,
     rest = plus?.filter((p) => !same(p));
   if (z.da) return plus ? { ...x, plus: rest } : x;
-  let next = x;
-  for (const t of [z.t, ...(plus || []).filter(same).map((p) => p.t)])
-    next = (isObj(next.set) ? adSetWithout : adWithout)(next, t, doc);
-  return plus
-    ? { ...next, plus: rest.filter((p) => adTelling([adAllText(next)], p.t, doc).size) }
-    : next;
+  return [z, ...(plus || []).filter(same)].reduce(
+    (y, p) => adWithout(y, adAgainst(doc, p)),
+    plus ? { ...x, plus: rest } : x,
+  );
 }
 /* la Google se văd rândurile setului: pleacă rândul cu totul, iar fixările rămân lângă rândurile lor */
-function adSetWithout(x, said, doc) {
+function adSetWithout(x, tells) {
   const [t, d] = [x.set.t, x.set.d].map((L) => (Array.isArray(L) ? L : [])),
-    out = adTelling(
-      [...t, ...d].map((r) => r.t),
-      said,
-      doc,
-    ),
+    out = tells([...t, ...d].map((r) => r.t)),
     gone = (k, i) => out.has(k === "t" ? i : t.length + i);
   if (!out.size) return x;
   const set = {
@@ -1442,86 +1502,44 @@ function adSetWithout(x, said, doc) {
       : {}),
   };
 }
-/* mai e o variantă întreagă după ce a plecat ceva din ea? */
-const adStands = (was, now) =>
-  isObj(was.set)
-    ? now.set.t?.length > 0
-    : (!!now.head || !was.head) && (!!now.body || !was.body) && !!(now.head || now.body);
-/* Rândul din care a plecat o vorbă, curățat de ce a rămas agățat: „20 de litri și .” \uE002 = golul începea propoziția, \uE003 = era
-   mai încolo. null dacă rândul nu mai spune nimic; false dacă fraza a rămas ruptă („Are .”). */
-const R_VERB =
-  "(?:are|au|ai|am|aveți|e|este|sunt|vine|vin|ține|face|la|pe|în|un|o|care|mai|foarte|ca|să|nu)";
-function adMendRow(row) {
-  const t = row
-    .replace(/\uE002[\s,;:]*(?:(?:și|sau|iar|dar)\s+)?(\p{Ll}?)/gu, (_, c) => c.toUpperCase())
-    .replace(/(?<!\p{L})(cu|din|fără|pentru)\s+\uE003\s*(?:,|și|sau)\s+/giu, "$1 ")
-    .replace(
-      /(?:[\s,;:]+(?:și|sau|iar|dar|plus|cu|din|de|fără|pentru))*[\s,;:]*\uE003(?=\s*(?:[.,;!?…]|$))/giu,
-      "\uE003",
-    )
-    .replace(/[,;]\s*\uE003\s+(?=(?:și|sau)\s)/gu, " ");
-  if (
-    new RegExp(
-      `(?<!\\p{L})${R_VERB}\\s*\\uE003\\s*(?:[.,;!?…]|$|(?:cu|de|din|pentru|în|pe|la|care)\\s)`,
-      "iu",
-    ).test(t)
-  )
-    return false;
-  const left = t
-    .replaceAll("\uE003", "")
-    .replace(/[ \t]+/g, " ")
-    .replace(/ +([.,!?])/g, "$1")
-    /* o bucată scoasă lasă virgula ei în urmă: „litri, .” */
-    .replace(/[,;:]+(?=[.!?]|$)/g, "")
-    .replace(/^[ .,]+/, "")
-    .trim();
-  return /[\p{L}\p{N}]/u.test(left) ? left : null;
-}
-/* Ce spune varianta și nu scrie în material se schimbă pe loc cu ce a propus chiar cine a găsit-o, peste tot unde apare. Dacă nu
-   se poate, fișa îl întreabă pe autor: „Are buzunar cu fermoar?”. */
+/* A rămas cel puțin jumătate din vorbe? Atunci varianta stă în picioare, dacă are și titlu sau n-avea nici înainte. */
+const adMuch = (was, now) => {
+  const size = (x) => words(`${x.head || ""} ${x.body || ""}`).length;
+  return isObj(was.set) ? now.set.t?.length > 0 : size(now) > 0 && size(now) * 2 >= size(was);
+};
+const adStands = (was, now) => (!!now.head || !was.head) && adMuch(was, now);
+/* Ce spune varianta și nu scrie în material se schimbă pe loc cu ce a propus chiar cine a găsit-o, peste tot unde apare. Fără o
+   propunere sau dacă ar mai rămâne ceva din familia ei, fișa îl întreabă pe autor: „Are buzunar cu fermoar?”. */
 function adSwap(ctx, piece, y) {
   /* La Google se văd rândurile setului, deci acolo se întreabă. Ce a scris chiar autorul rămâne cum l-a scris. */
   const src = adSource(ctx.doc),
-    said = y.ce.trim();
-  if (typeof y.in_loc !== "string" || /^\s*null\s*$/i.test(y.in_loc) || piece.set) return false;
-  if (flatR(`${src.head || ""}\n${src.text}`).includes(flatR(y.ce))) return false;
-  const to = y.in_loc.trim().replace(/\s+\/\s+/g, "\n"),
+    said = y.ce.trim(),
+    to = (txtOf(y.in_loc) || "").trim().replace(/\s+\/\s+/g, "\n");
+  if (!to || /^null$/i.test(to) || piece.set) return false;
+  if (flatR(`${src.head || ""}\n${src.text}`).includes(flatR(said))) return false;
+  /* rândurile pleacă la citit despărțite de „ / ” */
+  const letters = said
+      .split(/\s+\/\s+|\s+/)
+      .map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+      .join("\\s+"),
     find = new RegExp(
-      `${/^[\p{L}\p{N}]/u.test(said) ? "(?<![\\p{L}\\p{N}])" : ""}${adLetters(said)}${/[\p{L}\p{N}]$/u.test(said) ? "(?![\\p{L}\\p{N}])" : ""}`,
+      `${/^[\p{L}\p{N}]/u.test(said) ? "(?<![\\p{L}\\p{N}])" : ""}${letters}${/[\p{L}\p{N}]$/u.test(said) ? "(?![\\p{L}\\p{N}])" : ""}`,
       "giu",
     ),
     big = (t) => /^\p{Lu}/u.test(t),
-    next = { ...piece },
-    left = { ...piece };
-  if (adTelling([to], y.ce, ctx.doc).size) return false;
-  for (const k of AD_BITS) {
-    if (!piece[k]) continue;
-    left[k] = piece[k].replace(find, " ");
-    const rows = piece[k]
-      .replace(find, (m) => {
-        const t = big(m) && !big(y.ce.trim()) ? to.replace(/^\p{Ll}/u, (c) => c.toUpperCase()) : to;
-        /* \uE001 = rând atins */
-        return `\uE001${t ? t.replaceAll("\n", "\n\uE001") : big(m) ? "\uE002" : "\uE003"}`;
-      })
-      .split("\n")
-      .map((row) => (row.includes("\uE001") ? adMendRow(row.replaceAll("\uE001", "")) : row));
-    /* fără vorba asta fraza nu mai stă în picioare: se întreabă */
-    if (rows.includes(false)) return false;
-    next[k] = rows
-      .filter((row) => row !== null)
-      .join("\n")
-      .trim();
-  }
-  if (AD_BITS.every((k) => next[k] === piece[k])) return false;
-  if (!(next.head || next.body)) return false;
-  /* încă o dată, spusă puțin altfel sau ruptă între titlu și text: n-a plecat, deci se întreabă */
-  if (adTelling([left.onImage, ...adSents(adWholePiece(left))], y.ce, ctx.doc).size) return false;
+    next = { ...piece };
+  for (const k of AD_BITS)
+    if (piece[k])
+      next[k] = piece[k].replace(find, (m) => (big(m) && !big(said) ? hUp(to) : to)).trim();
   if (
+    AD_BITS.every((k) => next[k] === piece[k]) ||
+    adTelling([to], said).size ||
+    adFinds(adSpots(next), adAgainst(ctx.doc, { t: said, lasa: to })).size ||
     adBrought(newInAd(src, [next.onImage, adUnquoted(ctx.doc, next)].filter(Boolean).join("\n")))
-      .length
+      .length ||
+    adEarly(ctx, adAllText(next)).length
   )
     return false;
-  if (adEarly(ctx, adAllText(next)).length) return false;
   Object.assign(piece, next, { score: adScore(ctx.doc, next) });
   return true;
 }
@@ -1531,23 +1549,16 @@ const adNow = (R) =>
   [R.image?.text, R.set ? R.main.body : adWholePiece(R.main)].filter(Boolean).join("\n");
 /* vorbele la care omul a spus „nu” */
 const adDenied = (R) =>
-  (Array.isArray(R?.zis) ? R.zis : []).filter((z) => isObj(z) && z.t && !z.da).map((z) => z.t);
-/* Un rând despre variantă mai vorbește de ceva plecat din ea? Se caută doar vorbele care nu mai sunt nicăieri, nici la autor:
-   „Câte chei încap în buzunarul ascuns?” vorbește de „Cheile stau în buzunar ascuns”. */
-function adEchoes(R, doc, gone) {
-  const known = adStems([adWrote(doc), adNow(R)].join("\n")),
-    lost = gone.map((g) => [g, adStems(g).filter((x) => !comune([x], known).length)]);
-  return (t) =>
-    !!txtOf(t) &&
-    lost.some(([g, L]) =>
-      L.length ? comune(L, adStems(t)).length * 2 >= L.length : adTelling([t], g, doc).size > 0,
-    );
-}
-/* Fișa se scrie odată cu a doua citire, deci poate explica și întreba despre ce a plecat între timp. gone: vorbele plecate. */
-function adForget(R, doc, gone) {
-  if (!gone.length) return;
-  const off = adEchoes(R, doc, gone),
-    keep = (L) => (Array.isArray(L) ? L.filter((t) => !off(t)) : L);
+  (Array.isArray(R?.zis) ? R.zis : []).filter((z) => isObj(z) && z.t && !z.da);
+/* Un rând despre variantă mai vorbește de ceva plecat din ea? gone: {t, q, lasa} */
+const adEchoes = (doc, gone) => {
+  const L = gone.map((z) => adAgainst(doc, z));
+  return (t) => !!txtOf(t) && L.some((tells) => tells([t]).size > 0);
+};
+/* Fișa se scrie odată cu a doua citire, deci poate explica și întreba despre ce a plecat între timp; off știe ce rând vorbește
+   de asta. */
+function adForget(R, off) {
+  const keep = (L) => (Array.isArray(L) ? L.filter((t) => !off(t)) : L);
   if (isObj(R.fisa)) {
     const { prinde, intreb, pasi, ramane, proba } = R.fisa;
     /* scris gol, nu șters: baza de date unește ce e nou cu ce era */
@@ -1584,51 +1595,35 @@ async function stepFisa(ctx, R) {
     R.nofisa = errMsg(err);
   }
 }
-/* Bucățile de frază care spun vorba, cuvânt cu cuvânt: rest = despre ce o spune, nu = dacă o neagă. */
-function adSaying(text, said) {
-  const want = flatR(said).trim(),
-    parts = adSents(text).flatMap((s) => s.split(/(?<=[,;:])\s+/)),
-    size = want.split(" ").length,
-    out = [];
-  parts.forEach((_, i) => {
-    /* o vorbă lungă poate ține mai multe bucăți */
-    for (let n = 1; n <= size && i + n <= parts.length; n++) {
-      const flat = flatR(parts.slice(i, i + n).join(" ")),
-        at = flat.indexOf(` ${want} `);
-      if (at < 0) continue;
-      const before = flat.slice(0, at + 1),
-        after = flat.slice(at + want.length + 1);
-      if (n > 1 && flatR(parts.slice(i + 1, i + n).join(" ")).includes(` ${want} `)) break;
-      out.push({
-        rest: adStems(before).filter((w) => !/\d/.test(w)),
-        nu:
-          / (?:nu|n|nici|fara|niciun|nicio) /.test(before.split(/ (?:si|dar|iar|ci) /).at(-1)) ||
-          /^ nu (?:e|este|are|avem|vine|exista) /.test(after),
-      });
-      break;
-    }
-  });
-  return out;
-}
-/* Scrie chiar autorul asta? Nu, dacă la el e „nu e din piele adevărată” sau dacă vorbea de alt lucru de-al lui: buzunarul
-   rucsacului, mutat la geantă. */
+/* Scrie chiar autorul asta? 2 = propoziția e a lui, cuvânt cu cuvânt; 1 = spune același lucru despre același lucru; 0 = nu e sigur,
+   deci se întreabă: la el e „nu e din piele adevărată”, „se vinde separat” sau vorbea de altceva („Rucsac mare: 30 de litri”). */
 function adHisOwn(doc, piece, said) {
-  const his = adStems(adWrote(doc)),
-    own = adSaying(adWrote(doc), said),
-    near = (o, x) => comune(o.rest, x.rest).length;
-  return (
-    own.length > 0 &&
-    adSaying(adAllText(piece), said).every((x) => {
-      /* se compară cu fraza lui cea mai apropiată: „cel roșu ține la ploaie, cel verde nu” */
-      const best = Math.max(...own.map((o) => near(o, x)));
-      return own.some(
-        (o) =>
-          near(o, x) === best &&
-          o.nu === x.nu &&
-          (best > 0 || !o.rest.length || !comune(x.rest, his).length),
+  const want = flatR(said),
+    names = adStems(doc.what || ""),
+    all = adStems(adWrote(doc)),
+    mine = adOwnLines(doc),
+    S = adSents(adAllText(piece)),
+    told = [...adTelling(S, said, true)].map((i) => S[i]).filter((s) => !mine(s)),
+    has = (t) => flatR(t).includes(want),
+    own = adSays(doc, said).filter((x) => has(x.t)),
+    lead = (t) => adStems(flatR(t).split(want)[0]).filter((w) => !/\d|^(?:dar|iar)$/.test(w)),
+    same = (s) => {
+      const near = adStems(s),
+        bit = adBits(s).find(has);
+      return (
+        !!bit &&
+        !R_NU.test(adBut(bit, said)) &&
+        own.some(
+          (o) =>
+            lead(o.t).every((w) => adKnows([...near, ...names], w)) &&
+            /* „Geanta, cu buzunar”: geanta e și ea a lui, dar în altă propoziție */
+            [...near.slice(0, 1), ...lead(bit)].every(
+              (w) => !adKnows(all, w) || adKnows([...adStems(o.s), ...names], w),
+            ),
+        )
       );
-    })
-  );
+    };
+  return !told.length ? 2 : told.every(same) ? 1 : 0;
 }
 /* off adună ce s-a schimbat singur în varianta de sus */
 async function adSecondLook(ctx, R, off = []) {
@@ -1638,8 +1633,7 @@ async function adSecondLook(ctx, R, off = []) {
   /* limita sau „Oprește”: se spune care dintre ele */
   if (ctx.rl) return errMsg({ code: ctx.rl });
   ctx.st("rewrite", "run", "alt Claude caută ce spun variantele în plus față de tine…");
-  const onImage = R.main.onImage,
-    wrote = adStems(adWrote(ctx.doc));
+  const onImage = R.main.onImage;
   try {
     const r = await askAd(ctx, "rewrite", extraPrompt(ctx, list), "Claude verifică variantele…");
     const rows = Array.isArray(r.v) ? r.v : r.v.variante;
@@ -1648,12 +1642,12 @@ async function adSecondLook(ctx, R, off = []) {
       if (!piece) continue;
       const has = (t) => flatR(adBare(adAllText(piece))).includes(flatR(t));
       /* ce scrie chiar la autor, cu aceleași cuvinte, nu e în plus: „la tine nu scrie” n-ar fi adevărat */
-      const his = new Map(),
-        flags = (Array.isArray(x.plus) ? x.plus : [])
-          .filter((y) => isObj(y) && txtOf(y.ce) && has(y.ce))
+      const flags = (Array.isArray(x.plus) ? x.plus : [])
           .filter((y) => {
-            his.set(y, adHisOwn(ctx.doc, piece, y.ce));
-            return !(words(y.ce).length > 2 && his.get(y));
+            if (!isObj(y) || !txtOf(y.ce) || !has(y.ce)) return false;
+            const own = adHisOwn(ctx.doc, piece, y.ce);
+            /* „din piele”, la el „din piele ecologică”: două cuvinte pot fi doar un început */
+            return !own || (own < 2 && words(y.ce).length < 3 && !!txtOf(y.intreb));
           })
           .slice(0, 6),
         asks = new Set();
@@ -1664,27 +1658,18 @@ async function adSecondLook(ctx, R, off = []) {
         const was = { ...piece },
           near = flags.filter((o) => o !== y && has(o.ce));
         if (adSwap(ctx, piece, y)) {
-          const now = adStems(adAllText(piece));
           /* o vorbă vecină, ruptă de schimb: ori a plecat și ea cu totul, ori nu se schimbă nimic și se întreabă */
           if (
             near.every(
               (o) =>
                 has(o.ce) ||
-                (!asks.has(o) &&
-                  !comune(adStems(o.ce), now).some((w) => !comune([w], wrote).length)),
+                (!asks.has(o) && !adFinds(adSpots(piece), adAgainst(ctx.doc, { t: o.ce })).size),
             )
           ) {
-            if (piece === R.main) off.push(y.ce);
+            if (piece === R.main) off.push({ t: y.ce, lasa: y.in_loc });
             continue;
           }
           Object.assign(piece, was);
-          /* se întreabă deja cu totul: o singură întrebare ajunge */
-          if (
-            [...asks].some(
-              (o) => !flatR(adAllText(piece)).replaceAll(flatR(o.ce), " ").includes(flatR(y.ce)),
-            )
-          )
-            continue;
         }
         asks.add(y);
       }
@@ -1694,9 +1679,7 @@ async function adSecondLook(ctx, R, off = []) {
           t: cut(y.ce, 240),
           w: cut(txtOf(y.de_ce) || "", 160),
           /* fără întrebarea ei, vorba ar rămâne în text fără ca omul să afle de ea */
-          ...(txtOf(y.intreb) || !his.get(y)
-            ? { q: cut(txtOf(y.intreb) || `Chiar e așa: ${y.ce.trim()}?`, 90) }
-            : {}),
+          q: cut(txtOf(y.intreb) || `Chiar e așa: ${y.ce.trim()}?`, 90),
         }));
       /* la ce a răspuns deja omul nu se mai întreabă, nici într-o variantă scrisă din nou */
       for (const z of (Array.isArray(R.zis) ? R.zis : []).filter((z) => isObj(z) && z.t)) {
@@ -1944,7 +1927,7 @@ async function stepRewriteR(ctx, only) {
     ]);
   const told = !!R.fisa?.prinde,
     tidy = () => {
-      adForget(R, ctx.doc, [...off, ...adDenied(R)]);
+      adForget(R, adEchoes(ctx.doc, [...off, ...adDenied(R)]));
       R.fisa = fisaAcum(R.fisa, adNow(R));
     };
   if (R.fisa) tidy();
@@ -2115,32 +2098,33 @@ async function runAd(ctx) {
 }
 /* promisiunile autorului pentru care i se poate cere dovada, spuse și într-o variantă */
 const adDaring = (doc, x) =>
-  adUnproven(doc).filter(
-    (c) => c.risc === "mare" && adRisky(c) && adTelling(adSents(adAllText(x)), c.ce, doc).size,
-  );
+  adUnproven(doc)
+    .filter((c) => c.risc === "mare" && adRisky(c) && adTold(adAllText(x), c.ce))
+    .map((c) => c.ce);
 /* Promisiunile aflate abia acum ies din varianta la care omul a și răspuns, iar răspunsurile lui rămân. false dacă pleacă și prețul
-   sau nu mai e întreagă: atunci se scrie alta. */
+   sau nu mai e întreagă fără ele: atunci se scrie alta. */
 function adSober({ doc, A }) {
   const R = A.rewrite,
-    clean = (x) =>
-      x.no ? x : adDaring(doc, x).reduce((y, c) => adSettle(y, { t: c.ce, da: false }, doc), x),
-    main = clean(R.main),
-    gone = adDaring(doc, R.main).map((c) => c.ce),
+    clean = (x) => adDaring(doc, x).reduce((y, t) => adWithout(y, (L) => adTelling(L, t)), x),
+    whole = (x, y) => adStands(x, y) && !adDaring(doc, y).length,
+    was = R.main,
+    gone = adDaring(doc, was),
+    main = clean(was),
     sums = moneyIn(adAllText(main));
-  if (!adStands(R.main, main) || moneyIn(adAllText(R.main)).some((n) => !sums.includes(n)))
-    return false;
+  if (!whole(was, main) || moneyIn(adAllText(was)).some((n) => !sums.includes(n))) return false;
   if (gone.length) {
-    if (isObj(R.image) && R.main.onImage !== main.onImage)
+    if (isObj(R.image) && was.onImage !== main.onImage)
       R.image = { ...R.image, text: main.onImage || null };
     R.main = { ...main, score: adScore(doc, main) };
-    adForget(R, doc, gone);
+    adForget(R, (t) => !!txtOf(t) && gone.some((g) => adTold(t, g)));
     if (isObj(R.fisa)) R.fisa = fisaAcum(R.fisa, adNow(R));
     /* explicația era chiar despre ce a plecat: se scrie din nou */
     if (R.fisa && !R.fisa.prinde) R.fisa = null;
   }
   R.alts = (R.alts || []).flatMap((x) => {
+    if (x.no) return [x];
     const y = clean(x);
-    return x.no || adStands(x, y) ? [y] : [];
+    return whole(x, y) ? [y] : [];
   });
   return true;
 }
