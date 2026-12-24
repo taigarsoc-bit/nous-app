@@ -22,6 +22,7 @@
     "clipuri/invatare.js",
     "filme/text.js",
     "filme/pasi.js",
+    "filme/deschidere.js",
     "filme/rezultat.js",
     "reclame/text.js",
     "reclame/google.js",

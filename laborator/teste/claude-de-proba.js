@@ -704,6 +704,110 @@
         })),
       };
     }
+    /* Deschiderea și finalul filmului de probă: câte trei variante, dintre care una inventează o cifră; omul o alege pe cea cu
+       pontonul și pe cea cu caietul, oricare le-ar fi litera; varianta finală le duce la capăt, iar scena de pe ponton merge mai
+       departe la locul ei. */
+    if (/^Scrii (?:deschiderea|finalul)[^.]* unui film lung de YouTube/.test(p)) {
+      if (down("openfail")) throw { code: "upstream_error", message: "x" };
+      const hit = (p.match(/^- \[([a-z0-9-]+)\]/m) || [])[1];
+      return {
+        om: "Cineva căruia îi plac poveștile cu sate. Iese dacă aude o introducere.",
+        tare: "Dimineața, un copil a mers prin mijloc fără să se ude la genunchi.",
+        deschideri: [
+          {
+            ideea: "Un om pune piciorul pe ponton și sub el e numai nămol",
+            lovituri: [hit, "lovitura-inventata"],
+            din: [18, 19, 20],
+            text: "La cinci dimineața, Toma pune piciorul pe ponton. Pontonul se lasă într-o parte. Sub el e numai nămol.\n\nSeara, apa era la locul ei.",
+          },
+          {
+            ideea: "Apa din fântâna ta poate veni dintr-un lac plecat",
+            lovituri: [],
+            din: [12],
+            text: "Dacă ai apă la fântână, povestea asta te privește. Un sat întreg s-a trezit fără lac, într-o dimineață.",
+          },
+          {
+            ideea: "Un lac a înghițit oameni",
+            lovituri: [],
+            din: [],
+            text: "Au dispărut 312 oameni într-o singură noapte. Nimeni nu i-a mai văzut.",
+          },
+        ],
+        finaluri: [
+          {
+            ideea: "Ai fi scris și tu în caiet?",
+            lovituri: [],
+            din: [55, 56],
+            text: "Caietul lui Toma avea trei rânduri. Tu ce ai fi scris? Data viitoare, un sat care și-a mutat biserica pe roți.",
+          },
+          {
+            ideea: "Mâine te uiți altfel în fântână",
+            lovituri: [],
+            din: [54],
+            text: "Mâine, când ridici găleata din fântână, gândește-te de unde vine.",
+          },
+          { ideea: "Gol", lovituri: [], din: [], text: "" },
+        ],
+        scos: ["Descrierea satului: în loc, pontonul."],
+      };
+    }
+    if (p.startsWith("Ești omul de mai jos") && /ale filmului/.test(p)) {
+      if (down("omfail")) throw { code: "upstream_error", message: "x" };
+      const V = [...p.matchAll(/<varianta litera="(\w)">\n([\s\S]*?)\n<\/varianta>/g)],
+        by = (part) => (V.find((v) => v[2].includes(part)) || V[0])[1],
+        win = by(MODE === "omulmeu" ? "s-a trezit fără lac. Bărcile" : "Toma pune piciorul"),
+        [a, b] = /ultimele cuvinte/.test(p)
+          ? [by("Caietul lui Toma"), by("găleata")]
+          : [win, by("fără lac, într-o")];
+      return {
+        castiga: a,
+        cat: "clar",
+        oprit: "vorba despre nămol",
+        vreau: { litera: a, ce: "vreau să aflu unde s-a dus apa" },
+        fura: [{ litera: b, rand: "un rând care nu e nicăieri" }],
+        moale: "ultima propoziție",
+        ai_spune: "și apoi nimic",
+        nu_cred: [{ litera: b, ce: "sună a sfat" }],
+      };
+    }
+    if (p.startsWith("Duci la capăt")) {
+      if (down("lastfail")) throw { code: "upstream_error", message: "x" };
+      const hit = (p.match(/^- \[([a-z0-9-]+)\]/m) || [])[1];
+      return {
+        deschidere: {
+          text: "La cinci dimineața, Toma pune piciorul pe ponton. Pontonul se lasă într-o parte. Sub el e numai nămol. Unde dispare un lac într-o singură noapte?",
+          ideea: "Un om calcă pe ponton și sub el nu mai e lac",
+          lovituri: [hit],
+          din: [18, 19, 20, 9],
+          schimbat: ["Începe pe ponton, nu cu satul."],
+        },
+        final: {
+          text: "Tu ce ai fi scris în caietul lui Toma? Data viitoare, un sat care și-a mutat biserica pe roți.",
+          ideea: "Ai fi scris și tu în caiet?",
+          lovituri: ["lovitura-inventata"],
+          din: [55, 56],
+          schimbat: ["Întrebarea stă prima."],
+        },
+        lipsesc: ["ce scria pe coperta caietului <b>exact</b>"],
+        cap: [
+          {
+            moment: "opreste",
+            acum: "Află de un sat și așteaptă.",
+            nou: "Calcă și el pe ponton, în gol.",
+            lovitura: hit,
+          },
+          { moment: "ramane", acum: null, nou: "Se gândește ce ar fi scris el.", lovitura: "x" },
+        ],
+      };
+    }
+    if (p.startsWith("Un film de YouTube a primit o deschidere nouă")) {
+      if (down("seamfail")) throw { code: "upstream_error", message: "x" };
+      return {
+        raman: [],
+        legatura: "În satul acela, omul se numea Toma și păzea bărcile.",
+        reluare: { de_la: 18, pana_la: 20, text: "Așa a ajuns Toma pe pontonul acela." },
+      };
+    }
     if (p.includes("ÎMBUNĂTĂȚEȘTI bucata")) {
       window.__REW = (window.__REW || 0) + 1;
       if (MODE === "rewfail" && !window.__resume) throw { code: "upstream_error", message: "x" };
@@ -761,7 +865,7 @@
         })),
       );
     }
-    if (p.startsWith("Ești editor de titluri și coperte")) {
+    if (p.startsWith("Faci titlul și coperta")) {
       if (MODE === "packfail" && !window.__resume) throw { code: "upstream_error", message: "x" };
       return {
         titluri: [

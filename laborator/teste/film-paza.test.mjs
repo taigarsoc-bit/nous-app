@@ -34,6 +34,46 @@ const script = (text, sources = []) => {
   };
 };
 // [vechi, nou]: fiecare pereche e pusă singură într-un text care nu ajută cu nimic
+// O mutare trimisă ca tăietură și adăugire poate pierde a doua jumătate; faptul nu are voie să dispară cu ea.
+it("o tăietură nu scoate din film o cifră spusă o singură dată", () => {
+  const tires = script(
+    `${"Oamenii vin la atelier toamna. ".repeat(6)}Anvelopa are patru cifre. După zece ani nu o mai folosiți. Patru cifre spun anul. Ține minte cifrele. Drumul e lung.`,
+  );
+  assert.match(tires.cut("După zece ani").why, /cifră spusă o singură dată \(10\)/);
+  assert.equal(tires.cut("Anvelopa are patru").why, null);
+  assert.equal(tires.cut("Ține minte cifrele").why, null);
+});
+// „Nu toate, dar sunt.” părea umplutură; fără ea, fraza dinainte spunea mai mult decât autorul.
+it("o tăietură nu scoate limita pe care o spune autorul", () => {
+  const talk = script(
+    `${"Oamenii vin la farmacie toamna. ".repeat(6)}Unele infecții ajung azi la spital. Nu toate, dar sunt. Copiii mici uită repede. La cei mari e altfel. Am citit despre asta, dar nu sunt cercetător. Drumul e lung. Nu toarnă nimeni apă aici.`,
+  );
+  for (const start of ["Nu toate", "La cei mari", "Am citit despre asta"])
+    assert.match(talk.cut(start).why, /tăiat o limită pe care o spui tu/, start);
+  assert.equal(talk.cut("Drumul e lung").why, null);
+  assert.equal(talk.cut("Nu toarnă nimeni").why, null);
+});
+// Un text scris din nou poate lua o scenă de oriunde, dar nu și un zvon ca pe un fapt.
+it("un zvon din film nu ajunge în față ca un fapt sigur", () => {
+  const raw = `${"Oamenii trec pe lângă groapă. ".repeat(4)}O doamnă de la blocul vecin zice că banii i-a luat primarul și și-a făcut casă la munte. Orașul spune că ceasul l-a oprit ceasornicarul, ca soldații să piardă trenul. Pe panou scrie că parcul e gata în mai.`;
+  const film = checkFilm(raw);
+  const fresh = (t) => editGuard(film, null)({ op: "scrie", a: 1, b: 2, t });
+  assert.match(fresh("Primarul a luat banii și și-a făcut casă la munte."), /sursa sau un „poate”/);
+  assert.match(
+    fresh("Ceasornicarul a oprit ceasul, ca soldații să piardă trenul."),
+    /sursa sau un „poate”/,
+  );
+  assert.equal(
+    fresh(
+      "Banii i-a luat primarul și și-a făcut casă la munte. Așa zice o doamnă de la blocul vecin.",
+    ),
+    null,
+  );
+  assert.equal(
+    fresh("Oamenii trec pe lângă o groapă. Pe panou scrie că parcul e gata în mai."),
+    null,
+  );
+});
 const filler = "Satul doarme sub deal. Oamenii merg la câmp în fiecare dimineață. ".repeat(3);
 const alone = ([before, after]) => script(`${filler}${before} ${filler}`).change(before, after);
 const refused = (pairs, why) => {
@@ -137,6 +177,27 @@ describe("cine vorbește", () => {
     ];
     for (const result of bad) assert.match(result.why || "acceptată", /doi oameni|acolo vorbește/);
   });
+  it("într-un interviu nu pune vorbe noi în gura invitatului; din ale lui se poate doar tăia", () => {
+    const show = script(
+      "Ana: Ce greșesc oamenii când sună?\n\nRadu: Închid prea repede. Noi nu știm nici strada. Mașina e pe drum.\n\nAna: Și pe urmă?\n\nRadu: Pe urmă sună iar.",
+    );
+    assert.match(
+      show.change("Noi nu știm", "Noi nu știm strada.").why,
+      /în gura altcuiva \(Radu\)/,
+    );
+    assert.match(
+      show.add("Mașina e", "Mașina e pe drum, strada nu.").why,
+      /în gura altcuiva \(Radu\)/,
+    );
+    assert.equal(show.cut("Noi nu știm").why, null);
+    assert.equal(show.change("Și pe urmă", "Pe urmă ce fac?").why, null);
+    // Claude o știe dinainte.
+    const ask = rewritePromptF({ F: show.film, A: {}, doc: {} }, { from: 1, to: show.film.n });
+    assert.match(ask, /Schimbi și adaugi doar la Ana; vorbele celuilalt sunt ale lui/);
+    // Când nu e limpede cine întreabă, nu ghicește cine e gazda.
+    const play = script("Ana: Ai venit.\n\nRadu: Am venit.\n\nAna: Stai jos.\n\nRadu: Stau.");
+    assert.equal(play.change("Am venit", "Am venit, da.").why, null);
+  });
   it("numele rămâne la vorbele lui când prima propoziție e tăiată", () => {
     assert.match(talk.cut("Eu am văzut").text, /\n\nVecina: Era ora zece și a venit/);
     assert.match(talk.cut("Greu.").text, /\n\n\*\*Ion:\*\* Seceta a venit devreme\./);
@@ -191,11 +252,10 @@ describe("ce vede al doilea Claude", () => {
     assert.doesNotMatch(asked(e), /ALTUNDEVA/);
   });
   it("cuvintele din [de verificat: …] nu aduc propoziții", () => {
-    const { edit: e } = edit.change(
-      "Primarul",
-      "Primarul a semănat porumb [de verificat: dacă barajul mai ținea].",
-    );
-    assert.doesNotMatch(asked(e), /ALTUNDEVA/);
+    // Așa arătau schimbările făcute când pagina mai punea locuri goale în text.
+    const p = film.sents.findIndex((s) => s.startsWith("Primarul")) + 1,
+      t = "Primarul a semănat porumb [de verificat: dacă barajul mai ținea].";
+    assert.doesNotMatch(asked({ op: "schimba", a: p, b: p, t }), /ALTUNDEVA/);
   });
 });
 

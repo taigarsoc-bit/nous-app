@@ -152,6 +152,26 @@ describe("a doua verificare care nu vine întreagă", () => {
     assert.deepEqual(shown(one), ["schimba 6", "adauga 12", "schimba 19"]);
     assert.equal(one.A.rewrite.refused.length, 1);
   });
+  // „Am vorbit cu ai lui.”, tăiat „la nesigur”: propoziția lipsea din text, deci omul nu mai avea ce verifica.
+  it("la o tăietură de care nu e sigur, propoziția rămâne; o schimbare nesigură rămâne însemnată", async () => {
+    const one = lake();
+    const cut = { op: "taie", de_la: 24, pana_la: 24, de_ce: "se înțelege" };
+    const answer = lines(
+      { i: 1, v: "nesigur", de_ce: "alt cuvânt" },
+      { i: 2, v: "nesigur", de_ce: "pleacă pasul făcut" },
+    );
+    const was = page.filmPlain(one.doc);
+    await one.run("stepRewriteF", { textul: lines(edits[0], cut), verificarea: answer });
+    assert.deepEqual(
+      one.A.rewrite.edits.map((e) => [e.op, e.q]),
+      [["schimba", "alt cuvânt"]],
+    );
+    assert.match(one.A.rewrite.refused[0].r, /de care e nevoie: pleacă pasul făcut/);
+    assert.equal(
+      page.filmPlain(one.doc).length,
+      was.length - "Bărcile stăteau pe nămol.".length + edits[0].text.length,
+    );
+  });
   it("la analizele salvate mai demult, schimbările neverificate se pot verifica", () => {
     const rewrite = { edits: [{ op: "taie", a: 2, b: 2 }], failed: [] };
     const doc = { raw: story, analysis: { rewrite, state: { rewrite: { s: "ok", m: "x" } } } };
