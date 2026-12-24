@@ -1352,9 +1352,14 @@ function hBegun(t) {
   const d = t.incercat && S.sample && S.db ? hDocOf(t.incercat) : null;
   return d && hListIn(d) && hHalf(d) && (isAd(d) ? d.kind : hFmtOf(d)) === t.fel ? d : null;
 }
-/* are ceva pus de om după analiză: cifre reale, teste, ce a învățat din ele */
+/* are ceva pus de om după analiză: un răspuns la o întrebare de pe fișă, cifre reale, teste, ce a învățat din ele */
 const hMarked = (d) =>
-  !!(d?.tests?.length || d?.lessons || Object.keys(d?.real || {}).some((k) => k !== "note"));
+  !!(
+    hA(d).rewrite?.put?.length ||
+    d?.tests?.length ||
+    d?.lessons ||
+    Object.keys(d?.real || {}).some((k) => k !== "note")
+  );
 /* Claude a răspuns măcar la un pas */
 const hPaid = (d) =>
   !!d &&

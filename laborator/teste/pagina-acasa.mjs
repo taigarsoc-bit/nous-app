@@ -1525,6 +1525,22 @@ export function homeCases({ check, open, done, film, laws }) {
     );
     await done(tab);
   });
+  check("acasă: „Nu e asta” nu scoate o analiză la care omul a răspuns ceva", async () => {
+    const tab = await open("?ms=5#");
+    await asAd(tab);
+    await say(tab, AD);
+    await tab.fill("#hTalk form[data-f-pune] input", "149");
+    await tab.press("#hTalk form[data-f-pune] input", "Enter");
+    await tab.waitForFunction(() =>
+      Object.values(window.__DB.ads).some((d) => d.analysis.rewrite.put?.length),
+    );
+    await rekind(tab, "intrebare");
+    await quiet(tab);
+    assert.match(await last(tab).innerText(), /Analiza dinainte a rămas la „Ce a trecut”/);
+    assert.match(JSON.stringify((await base(tab)).ads), /149/);
+    assert.match(await tab.innerText("#hPassed"), /Rucsac/);
+    await done(tab);
+  });
   check("acasă: „Nu e asta” oprit, picat sau cu pagina închisă dă înapoi ce era", async () => {
     const tab = await open("?ms=5#");
     await asAd(tab);
