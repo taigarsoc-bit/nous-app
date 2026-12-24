@@ -224,6 +224,11 @@ const fPieces = (doc) => {
   const R = hA(doc).rewrite;
   return isObj(R) && !R.photo ? [R.main, ...hObjs(R.alts)].filter((x) => isObj(x) && !x.no) : [];
 };
+/* „Altă idee” se copiază fără nicio întrebare, deci intră fără ce a găsit a doua citire în plus; null dacă nu mai rămâne întreagă */
+function fClean(x) {
+  const now = hObjs(x.plus).reduce((y, p) => (p.t ? adWithout(y, p.t) : y), x);
+  return adStands(x, now) ? now : null;
+}
 function fRows(doc, x, image) {
   const page = R_PAGES.includes(doc.kind);
   return [
@@ -395,7 +400,7 @@ function fNew(doc) {
   /* cât varianta finală n-a venit, cea de sus nu e a lui, deci nu se spune că e */
   const own = R.omul?.win === "autor" && !R.due,
     image = (R_IMG.includes(doc.kind) || doc.pics) && R.image?.text,
-    all = P.map((x, i) => {
+    all = [P[0], ...P.slice(1).map(fClean).filter(Boolean)].map((x, i) => {
       const rows = i ? fRows(doc, x) : fPut(fBack(doc, fRows(doc, x, image)), R.put);
       return { rows, copie: fText(rows) };
     });
@@ -548,7 +553,7 @@ function fAsk(doc) {
   if (L.length) return { k: L[0], ...F_INTREB[L[0]] };
   /* ce spune varianta și n-a scris nicăieri: „da” o lasă, „nu” o scoate */
   const p = hObjs(R.main?.plus).find((x) => x.q);
-  if (p) return { k: "plus", q: p.q, t: p.t, da: true };
+  if (p) return { k: "plus", q: p.q, t: String(p.t).replace(/\s+\/\s+/g, " "), da: true };
   const f = fFisaOf(doc).intreb;
   return f?.q && f.rand && !done.has("fapt")
     ? { k: "fapt", q: f.q, rand: f.rand, dupa: f.dupa, cum: fFisaOf(doc).proba || "" }
@@ -629,36 +634,47 @@ function fAnswer(doc, k, said) {
     dupa: f.dupa,
   };
 }
-/* „Are buzunar cu fermoar?” Da: rămâne. Nu: pleacă propoziția; dacă era primul rând, îi ia locul altă idee. */
+/* „Are buzunar cu fermoar?” Da: rămâne. Nu: pleacă propozițiile care o spun, din toate ideile; dacă era primul rând, îi ia locul
+   altă idee. „Am scos-o” se spune doar după ce chiar nu mai e. */
 function fPlus(doc, yes) {
   const R = doc.analysis.rewrite,
     x = R.main,
     p = hObjs(x.plus).find((y) => y.q);
-  x.plus = hObjs(x.plus).filter((y) => y !== p);
-  if (yes) return { ok: true, spune: "" };
-  /* la Google se văd rândurile setului: pleacă rândul cu totul */
-  if (x.set)
-    for (const k of ["t", "d"])
-      x.set[k] = x.set[k].filter((row) => !flatR(row.t).includes(flatR(p.t).trim()));
-  const out = (t) =>
-      String(t || "")
-        .split("\n")
-        .map((row) =>
-          row
-            .split(/(?<=[.!?…])\s+/)
-            .filter((s) => !flatR(s).includes(flatR(p.t).trim()))
-            .join(" "),
-        )
-        .filter((row) => row.trim())
-        .join("\n"),
-    next = { ...x, head: out(x.head), body: out(x.body), act: out(x.act) };
-  if (next.head || !x.head) Object.assign(x, next);
-  else if (hObjs(R.alts).some((y) => !y.no)) {
-    const alt = R.alts.find((y) => !y.no);
-    R.alts = [...R.alts.filter((y) => y !== alt), { ...next, no: ["n-are primul rând"] }];
+  if (!p) return { ok: true, spune: "" };
+  const z = { t: p.t, q: p.q, da: yes },
+    alts = hObjs(R.alts);
+  if (yes) {
+    Object.assign(x, adSettle(x, z));
+    R.alts = alts.map((y) => (y.no ? y : adSettle(y, z)));
+    return { ok: true, spune: "" };
+  }
+  const next = adSettle(x, z),
+    /* o idee căreia i-a plecat primul rând nu mai e de folosit */
+    settled = alts.map((y) => {
+      if (y.no) return y;
+      const now = adSettle(y, z);
+      return adStands(y, now) ? now : { ...y, no: [`„${p.t}”, iar tu ai spus că nu e așa`] };
+    }),
+    good = settled.filter((y) => !y.no),
+    alt = good.find((y) => !hObjs(y.plus).length) || good[0];
+  if (adStands(x, next) || (!alt && !x.set && (next.head || next.body))) {
+    Object.assign(x, next);
+    R.alts = settled;
+  } else if (alt) {
     R.main = alt;
+    R.alts = [
+      ...settled.filter((y) => y !== alt),
+      { ...x, no: [`„${p.t}”, iar tu ai spus că nu e așa`] },
+    ];
     delete R.fisa;
-  } else Object.assign(x, next);
+  } else
+    return {
+      no: "Fără asta nu mai rămâne nimic din variantă. Scrie-mi cum e de fapt și o schimb.",
+    };
+  if (isObj(R.image) && adTelling([R.image.text], p.t).size) R.image = { ...R.image, text: null };
+  /* fișa cita poate chiar vorbele plecate */
+  if (isObj(R.fisa))
+    R.fisa = fisaAcum({ ...R.fisa, pasi: Array.isArray(R.fisa.pasi) ? R.fisa.pasi : [] }, adNow(R));
   return { ok: true, spune: "Am scos-o." };
 }
 /* Pune răspunsul în document. Regulile se numără din nou: un răspuns care ar opri publicarea nu intră. */
@@ -1119,7 +1135,7 @@ function fAskHtml(c) {
   if (!a) return "";
   const ref = esc(c.ref);
   if (a.da)
-    return `<section class="intreb"><h3 class="k ask">E adevărat?</h3><p class="cer">${esc(a.q)}</p><p class="small">Am scris „${esc(a.t)}”, iar la tine nu scrie.</p><div class="row"><button type="button" data-f-da="${ref}">Da, așa e</button><button type="button" class="ghost" data-f-nu="${ref}">Nu, scoate</button></div></section>`;
+    return `<section class="intreb"><h3 class="k ask">E adevărat?</h3><p class="cer">${esc(a.q)}</p><p class="small">Am scris „${esc(a.t)}”, iar la tine nu scrie.</p><div class="row"><button type="button" data-f-da="${ref}">Da, așa e</button><button type="button" class="ghost" data-f-nu="${ref}">Nu, scoate</button></div>${fSpus.get(c.ref) ? `<p class="small" role="status">${esc(fSpus.get(c.ref))}</p>` : ""}</section>`;
   return `<section class="intreb"><h3 class="k ask">Îmi mai spui un lucru?</h3><form data-f-pune="${ref}" data-k="${a.k}"><label><span>${esc(a.q)}</span><input name="v" type="text" autocomplete="off" ${a.u ? 'inputmode="decimal" class="scurt"' : ""}${a.ex ? ` placeholder="${esc(a.ex)}"` : ""}>${a.u ? ` ${a.u}` : ""}</label><button type="submit">Pune în text</button><button type="button" class="ghost" data-f-nustiu="${ref}" data-k="${a.k}">Nu știu</button><p class="small" role="status">${fSpus.get(c.ref) ? esc(fSpus.get(c.ref)) : a.cum ? `Nu știi? ${esc(hDot(a.cum))} Varianta merge și fără.` : a.spun ? `${a.spun} Varianta merge și fără răspuns.` : "Varianta merge și fără. Cu răspunsul, prinde și mai tare."}</p></form></section>`;
 }
 const fStep = (x) =>

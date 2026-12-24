@@ -832,11 +832,8 @@ describe("un pas picat nu strică ce a venit înainte", () => {
       look = { variante: [{ i: 1, plus }] };
     const { R } = await rewrite({ final: final({ text }), citire: look });
     assert.equal(R.main.body, "Rucsac din poliester de 600D. 119 lei.");
-    // Vorbele autorului nu se schimbă, chiar dacă cine citește a doua oară le socotește în plus.
-    assert.deepEqual(
-      R.main.plus.map((x) => x.t),
-      ["din poliester de 600D"],
-    );
+    // Vorbele autorului nu se schimbă și nici nu se întreabă, chiar dacă cine citește a doua oară le socotește în plus.
+    assert.deepEqual(R.main.plus, []);
     const kept = await rewrite({
       final: final({ text }),
       citire: { variante: [{ i: 1, plus: [{ ...plus[0], in_loc: null }] }] },
@@ -845,6 +842,67 @@ describe("un pas picat nu strică ce a venit înainte", () => {
       kept.R.main.plus.map((x) => x.q),
       ["Are fermoar ascuns?"],
     );
+  });
+  it("o vorbă inventată pleacă de peste tot sau se întreabă; niciodată doar dintr-un loc", async () => {
+    const swap = async (text, y, more = {}) => {
+      const { R } = await rewrite({
+        final: final({ titlu: "Rucsac cu buzunar ascuns", text, ...more }),
+        citire: { variante: [{ i: 1, plus: [{ de_ce: "x", intreb: "Are așa ceva?", ...y }] }] },
+      });
+      return [R.main.head, R.main.body, R.main.plus.map((x) => x.q)];
+    };
+    // De trei ori, și la început de propoziție.
+    assert.deepEqual(
+      await swap("Buzunar ascuns pentru telefon. Cheile, tot în buzunar ascuns. 119 lei.", {
+        ce: "buzunar ascuns",
+        in_loc: "buzunar",
+      }),
+      ["Rucsac cu buzunar", "Buzunar pentru telefon. Cheile, tot în buzunar. 119 lei.", []],
+    );
+    // Spusă și cu alte terminații, nu se poate schimba din vorbe: se întreabă, iar textul rămâne cum era.
+    const odd = "Cheile stau în buzunarul ascuns. 119 lei.";
+    assert.deepEqual(await swap(odd, { ce: "buzunar ascuns", in_loc: "buzunar" }), [
+      "Rucsac cu buzunar ascuns",
+      odd,
+      ["Are așa ceva?"],
+    ]);
+    // Pe două rânduri, cum le primește a doua citire; golul lăsat nu desparte rândurile și nu începe cu virgulă.
+    const rows = "20 de litri.\nStofa nu lasă apa.\nLaptopul rămâne uscat, 119 lei.",
+      titlu = "Pe umăr";
+    assert.deepEqual(
+      await swap(rows, { ce: "Stofa nu lasă apa. / Laptopul rămâne uscat", in_loc: "" }, { titlu }),
+      ["Pe umăr", "20 de litri.\n119 lei.", []],
+    );
+    // Fără întrebarea ei, vorba tot se întreabă: altfel ar rămâne în text pe tăcute.
+    const [, , asks] = await swap("119 lei.", { ce: "buzunar ascuns", intreb: "", in_loc: null });
+    assert.deepEqual(asks, ["Chiar e așa: buzunar ascuns?"]);
+  });
+  it("la o pagină, un schimb nu lipește primul ecran de rest", async () => {
+    const doc = make({ kind: "pagina-produs", raw: `${TEXT}\nHusa se scoate.` }),
+      { R } = await rewrite(
+        {
+          final: final({ text: "Cu fermoar ascuns.\n20 de litri.", jos: "Husa se scoate." }),
+          citire: { variante: [{ i: 1, plus: [{ ce: "Cu fermoar ascuns.", in_loc: "" }] }] },
+        },
+        { doc },
+      );
+    assert.equal(R.main.body, "20 de litri.\n\nHusa se scoate.");
+  });
+  it("ce a inventat pe poză se prinde și acolo", async () => {
+    const run = async (in_loc) =>
+      (
+        await rewrite(
+          {
+            final: final({ imagine: { text_pe_imagine: "Căptușit cu lână, 119 lei" } }),
+            citire: { variante: [{ i: 1, plus: [{ ce: "Căptușit cu lână", in_loc }] }] },
+          },
+          { doc: make({ kind: "postare" }) },
+        )
+      ).R;
+    const ok = await run("");
+    assert.deepEqual([ok.image.text, ok.main.onImage, ok.main.plus], ["119 lei", "119 lei", []]);
+    const ask = await run(null);
+    assert.deepEqual([ask.image.text, ask.main.plus.length], ["Căptușit cu lână, 119 lei", 1]);
   });
   it("la limită nu mai cere nimic, iar o alegere fără literă bună nu se ia în seamă", async () => {
     const stop = await rewrite({ omul: { code: "rate_limited" } });
