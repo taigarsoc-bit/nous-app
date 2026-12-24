@@ -5,7 +5,7 @@ import { readTurn } from "./agent.ts";
 import { entryById } from "./catalog.ts";
 import { askedInTests } from "./data/intrebari-de-proba.ts";
 import { askedAbout, askedInLife } from "./data/intrebari.ts";
-import { askedLaws, qRead, sellersOnly } from "./intrebari.ts";
+import { askedLaws, knownUnanswered, lawsFor, qRead, sellersOnly } from "./intrebari.ts";
 
 const lines = (text: string) => text.trim().split(/\s*\n\s*/);
 const opened = (text: string) => readTurn(text).findings.map((item) => item.entry.id);
@@ -326,10 +326,42 @@ describe("de la întrebare la lege", () => {
       ["cate feluri sa pun in meniu?", "protocol-optiuni"],
       ["cum scriu un meniu care sa faca pofta?", "cuvant-cu-gust"],
       ["am o cafenea, cate feluri sa pun in meniu?", "protocol-optiuni"],
+      ["meniu scurt sau lung la restaurant?", "protocol-optiuni"],
+      ["Meniul meu are 80 de feluri, e prea lung?", "protocol-optiuni"],
+      ["descrierea mancarii in meniu", "cuvant-cu-gust"],
+      ["Cum denumesc felurile din meniu?", "cuvant-cu-gust"],
+      ["cum denumesc pizza in meniu?", "cuvant-cu-gust"],
+      ["Pun poze în meniu?", "produs-in-mana"],
+      ["Pun prețurile în meniu?", "cifra-din-stanga"],
+      ["scriu preturile fara lei in meniu?", "cifra-din-stanga"],
+      ["Marchez în meniu „cel mai comandat”?", "cele-mai-cerute"],
+      ["Ce font pun în meniu?", "font-chinuit"],
     ] as const)
       assert.equal(opened(ask)[0], law, `${ask} [${opened(ask)}]`);
     for (const ask of ["ce gătesc diseară, am meniul gol", "cum fac meniul pentru nunta noastră?"])
       assert.deepEqual(opened(ask), [], ask);
+    // Dieta cuiva nu e o întrebare de restaurant.
+    for (const ask of [
+      "fac un meniu de 300 de calorii, e bine?",
+      "ce meniu tin ca sa slabesc 10 kile intr-o saptamana?",
+      "fac un meniu de slabit pentru mine",
+    ]) {
+      assert.deepEqual(opened(ask), [], ask);
+      assert.doesNotMatch(readTurn(ask).reply, /o să vinzi/, ask);
+    }
+    // Legea cu „meniul” unui algoritm vine numai când e cerută pe nume, și la căutarea după cuvinte.
+    for (const ask of [
+      "meniul pentru nunta",
+      "Traduc meniul în engleză?",
+      "ce poze pun în meniu?",
+    ]) {
+      assert.ok(!opened(ask).includes("meniu-algoritmic"), ask);
+      assert.ok(!lawsFor(ask, ["meniu-algoritmic"]).includes("meniu-algoritmic"), ask);
+    }
+    assert.equal(opened("ce e meniul algoritmic?")[0], "meniu-algoritmic");
+    assert.deepEqual(lawsFor("ce e meniul algoritmic?", ["meniu-algoritmic"]), [
+      "meniu-algoritmic",
+    ]);
   });
 
   it("când știm că nu avem răspuns, o spune, nu deschide o lege pe lângă", () => {
@@ -340,6 +372,14 @@ describe("de la întrebare la lege", () => {
       cate cadre pe minut in montaj?
       cat de des sa postez pe facebook la pensiune?
       ce rezolutie export clipul?
+      cat de des schimb cadrele in montaj?
+      la cate fps filmez?
+      30 sau 60 fps?
+      cum fac un contract cu un client?
+      cat iau pe un clip filmat pentru un client?
+      scriu caloriile si alergenii in meniul restaurantului?
+      Clientul anulează în ultima clipă. Ce fac?
+      marfa nevanduta, ce fac cu ea?
       Ce fac cu stocul nevândut?
       Cum fac cont de reclame?
       Cât costă reclama la televizor?`)) {
@@ -358,9 +398,117 @@ describe("de la întrebare la lege", () => {
       ["clientii imi zic ca e prea scump, ce le raspund?", "scump-si-bun"],
       ["scriu preturile in postare sau le zic in mesaj?", "cost-ascuns"],
       ["sa pun pret pe facebook sau scriu pret in privat?", "cost-ascuns"],
-      ["cum fac o reclamă care vinde?", "o-privire"],
     ] as const)
-      assert.ok(opened(ask).includes(law), `${ask} [${opened(ask)}]`);
+      assert.equal(opened(ask)[0], law, `${ask} [${opened(ask)}]`);
+    assert.ok(opened("cum fac o reclamă care vinde?").includes("o-privire"));
+  });
+
+  it("„nu știu” nu ia locul unei legi care răspunde", () => {
+    for (const [ask, law] of [
+      // Seamănă la început cu „cât de des schimb cadrul?”, dar întreabă de altceva.
+      ["Cât de des schimb reclama?", "saturatia-reclamei"],
+      ["cat de des schimb anuntul?", "saturatia-reclamei"],
+      ["Cât de des schimb textul reclamei?", "saturatia-reclamei"],
+      ["Cât de des schimb mesajul din reclamă?", "saturatia-reclamei"],
+      ["Cât de des schimb pozele din reclamă?", "saturatia-reclamei"],
+      ["Cât de des schimb reclama la un magazin mic?", "saturatia-reclamei"],
+      // Marfa a rămas, dar omul numește unealta: reducere, gratis, pachet.
+      ["Marfa nevândută o pun la reducere?", "cel-mult-cateva-reduceri"],
+      ["Fac reducere la stocul nevândut?", "cel-mult-cateva-reduceri"],
+      ["Ce reducere pun la marfa nevândută?", "cel-mult-cateva-reduceri"],
+      ["marfa nevanduta, o dau cu 1+1 gratis?", "zero-lei"],
+      ["Dau gratis marfa nevândută?", "zero-lei"],
+      ["Pun marfa nevândută la pachet cu alta?", "plusul-afisat"],
+      // „Cât costă un clip?” nu ține loc de „clientul zice că un clip e scump”.
+      ["Clientul zice că un clip de prezentare e prea scump", "scump-si-bun"],
+      ["Clientul zice că un clip de prezentare e prea scump. Ce îi spun?", "scump-si-bun"],
+      ["Mi se spune că un clip de prezentare e scump. Ce răspund?", "scump-si-bun"],
+      ["fac reducere de black friday?", "cel-mult-cateva-reduceri"],
+      ["pun cadou la comanda de craciun?", "brelocul-din-pachet"],
+      ["cum aleg titlul unui clip?", "ghicitul-titlurilor"],
+      ["scriu pretul pe instagram sau in mesaj?", "cost-ascuns"],
+      ["arat pretul pe tiktok?", "cost-ascuns"],
+    ] as const) {
+      assert.equal(opened(ask)[0], law, `${ask} [${opened(ask)}]`);
+      assert.equal(askedLaws(ask)[0], law, ask);
+      assert.equal(knownUnanswered(ask), "", ask);
+    }
+    assert.ok(opened("Dau stocul nevândut cu -50%?").includes("pret-taiat"));
+  });
+
+  it("textul la care lucrează omul nu e întrebarea lui", () => {
+    const titles = ["titlu-simplu", "titluri-vagi", "ghicitul-titlurilor"];
+    for (const ask of lines(`
+      E bun titlul ăsta: Ce fac dacă un client nu îmi plătește?
+      E bun titlul: „Ce fac dacă un client nu îmi plătește?”
+      E bun titlul „Cum îmi cresc vânzările?”
+      E bun titlul: Cum fac o factură?
+      E ok titlul “Clienții plătesc târziu”?
+      Ce titlu e mai bun: „Cât costă un clip de prezentare?” sau „Clip la 500 de lei”?
+      Care titlu e mai bun: Cum vând mai mult de Crăciun sau Trei idei de Crăciun?
+      Titlu bun pentru clip: La ce rezoluție salvez clipul?
+      Titlu pentru YouTube: Cât de des să postez pe Facebook? E bun?
+      Fac un clip despre cât costă un clip de prezentare. Ce titlu pun?
+      Vreau un titlu pentru un articol despre stocul nevândut
+      ce titlu dau unui clip despre taxe?
+      Pun „Ce gătești diseară?” ca titlu la reclamă?`)) {
+      assert.ok(titles.includes(opened(ask)[0] ?? ""), `${ask} [${opened(ask)}]`);
+      assert.ok(titles.includes(askedLaws(plain(ask).toLowerCase())[0] ?? ""), ask);
+    }
+    for (const [ask, law] of [
+      [
+        "Ce fac dacă un client nu îmi plătește? scriu un clip despre asta, cum il incep?",
+        "gol-curiozitate",
+      ],
+      ["Încep clipul cu „Un client îmi datorează bani”. E bun începutul?", "gol-curiozitate"],
+      ["Fac o postare despre stocul nevândut. Cum o încep?", "gol-curiozitate"],
+      ["filmez un clip despre cum vand la piata. cum il incep?", "gol-curiozitate"],
+      ["Scriu un mail către clienții care plătesc târziu. Ce subiect pun?", "taie-randuri"],
+      // Un cuvânt sau două între ghilimele fac parte din întrebare, iar după două puncte poate sta chiar ea.
+      ["Scriu „gratuit” în titlu?", "zero-lei"],
+      ["Scriu „doar azi” în titlul reclamei?", "termen-limita"],
+      ["Titlul reclamei: cu întrebare sau fără?", "titluri-vagi"],
+      ["Subiectul mailului: scurt sau lung?", "taie-randuri"],
+      ["Am o întrebare: cât de des schimb reclama?", "saturatia-reclamei"],
+      ["Vreau să pun în reclamă: transport gratuit la peste 200 de lei. E bine?", "zero-lei"],
+    ] as const)
+      assert.equal(opened(ask)[0], law, `${ask} [${opened(ask)}]`);
+    assert.doesNotMatch(
+      readTurn("E bun textul ăsta: Am rămas cu marfă nevândută?").reply,
+      /nu am încă un răspuns/,
+    );
+  });
+
+  it("întâi vine legea care are o întrebare apropiată, nu una care vorbește doar de același subiect", () => {
+    for (const [ask, law] of [
+      ["cum cer recenzii?", "cerere-de-aproape"],
+      ["de ce abandoneaza cosul?", "cost-ascuns"],
+      ["cum raspund la o stea", "recenzia-rea"],
+      ["cum scriu un mail de reamintire", "reamintirile"],
+      ["de ce au scazut vanzarile dupa reducere", "fluctuatii-saptamanale"],
+      ["cum cresc pretul fara sa pierd clienti?", "scump-si-bun"],
+      ["un comentariu urat la postare, il sterg sau raspund?", "recenzia-rea"],
+      ["trimit newsletter zilnic?", "newsletter-rar"],
+      ["trei pachete sau doua?", "pachetul-mediu"],
+      ["fac ofertă cu trei variante de preț?", "pachetul-mediu"],
+      ["20% sau 40 de lei", "reducere-in-lei"],
+      ["99 sau 100 lei?", "cifra-din-stanga"],
+      ["pun transportul in pret?", "taxe-desprinse"],
+      ["raspuns automat sau scriu eu?", "viteza-raspunsului"],
+      ["zic eu prima suma sau il las pe el?", "cifra-indrazneata"],
+      ["pun fata mea pe thumbnail?", "produs-in-mana"],
+      ["sa pun poze cu clienti reali?", "produs-in-mana"],
+      ["cum incep un clip ca sa nu dea scroll?", "gol-curiozitate"],
+      ["clip de 15 secunde sau de un minut?", "pestisorul-auriu"],
+      ["m-am balbait in clip, mai filmez o data?", "pratfall"],
+      ["cum închei un documentar?", "varf-final"],
+      ["ce muzica pun la reel?", "coloana-sonora"],
+      ["spun ca e facut de mana?", "marcaj-artizanal"],
+    ] as const)
+      assert.equal(opened(ask)[0], law, `${ask} [${opened(ask)}]`);
+    // Câte întrebări nemaiauzite își găsesc legea chiar pe primul loc, nu doar între primele trei.
+    const first = probes.filter(({ law, ask }) => askedLaws(ask)[0] === law);
+    assert.ok(first.length >= 52, `${first.length} din ${probes.length}`);
   });
 
   it("cine întreabă de semnul exclamării află ce s-a măsurat despre el", () => {

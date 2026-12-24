@@ -14,6 +14,7 @@ export const askedAbout = {
     Ce buget pun pe zi la reclame?
     Cât costă o reclamă pe Google?
     Cât costă reclama la televizor?
+    Cât costă un spot TV?
     Cum fac cont de reclame?
     De ce mi-a respins Facebook reclama?
     Mi s-a blocat contul de Instagram. Ce fac?
@@ -40,11 +41,14 @@ export const askedAbout = {
     Câte clipuri pe zi postez?
     Cât de des să postez pe Facebook?
     Câte cadre pe secundă pun la filmare?
-    Câte cadre pe minut intră într-un montaj?
-    Cât de des schimb cadrul într-un clip?
+    La câte fps filmez un vlog sau un clip?
+    Filmez la 30 sau la 60 fps?
+    Câte cadre pe minut intră în montajul unui clip?
+    Cât de des schimb cadrul la montaj, într-un clip?
     La ce rezoluție salvez clipul?
     Cât costă un clip de prezentare?
-    Folosesc vocea mea sau o voce făcută de AI?
+    Cât cer pentru un montaj?
+    Folosesc în clip vocea mea sau o voce făcută de AI?
     Cum aleg subiectul unui clip?
     Cum scriu scenariul unui clip?
     Cum fac un documentar care să nu plictisească?
@@ -79,6 +83,7 @@ export const askedAbout = {
     Ce fac dacă îmi dă amendă ANPC?
     Cum îmi înregistrez marca?
     Ce trec în contractul cu un colaborator?
+    Cum fac un contract cu un client, pentru un clip?
     Cât cere un influencer pentru o postare?
     Angajez pe cineva la magazin?
     Ce firmă de curierat aleg?
@@ -89,6 +94,9 @@ export const askedAbout = {
     Fac fluturași și cărți de vizită?
     Merită un banner pe stradă sau reclamă la radio?
     Cum vând la piață sau la un târg?
+    Scriu alergenii și caloriile în meniu?
+    Meniu pe hârtie sau cu cod QR?
+    Traduc meniul în engleză?
     Pot să scriu că firma mea tratează clienții cu respect?`,
 
   /* ---------- cifrele unei reclame ---------- */
@@ -304,7 +312,9 @@ export const askedAbout = {
     Câte variante de pachet ofer și care stă în mijloc?
     De ce aleg oamenii pachetul de mijloc?
     Am trei prețuri. Pe care îl pun în centru?
-    Fac o variantă simplă, una bună și una premium?`,
+    Fac o variantă simplă, una bună și una premium?
+    Cum fac pachetele de preț?
+    Fac oferta cu trei variante?`,
   "plusul-afisat": `
     Scriu „+20 de lei” sau prețul întreg la pachetul mare?
     Cum conving clientul să ia setul mai mare?
@@ -368,7 +378,8 @@ export const askedAbout = {
     Mi-e frică să cresc prețurile, ca să nu-mi plece clienții.
     Dacă mă scumpesc, mă iau clienții mai în serios?
     Alții vând același lucru mai ieftin. Cum le explic oamenilor prețul meu?
-    Mi se spune că la supermarket e mult mai ieftin. Ce le răspund?`,
+    Mi se spune că la supermarket e mult mai ieftin. Ce le răspund?
+    Clientul zice că un clip costă prea mult. Ce îi răspund?`,
   "fara-bancnote": `
     Cumpără lumea mai mult dacă primesc plata cu cardul?
     Să iau POS la magazin?
@@ -479,6 +490,7 @@ export const askedAbout = {
     Pun „preț în privat” la postare?
     Aflu că oamenii pleacă la ultimul pas, când văd costul. Ce fac?
     Clienții intră pe site și nu cumpără nimic. Ce îi sperie?
+    Pun prețul pe Facebook sau îl dau în privat?
     Clienții vin pe site, pun în coș și nu cumpără.`,
   "pret-taiat": `
     E bine să pun prețul vechi tăiat?
@@ -500,7 +512,8 @@ export const askedAbout = {
     Reducerile prea dese strică magazinul?
     Am mai mult de jumătate din produse la promoție. E prea mult?
     Țin promoții lună de lună. Strică?
-    Pun „reducere” pe tot raftul?`,
+    Pun „reducere” pe tot raftul?
+    Fac reduceri de Black Friday la tot magazinul?`,
   "cifra-din-stanga": `
     99 de lei sau 100 de lei?
     Să scriu 99 lei sau 100 lei?
@@ -511,7 +524,8 @@ export const askedAbout = {
     299 sau 300 de lei?
     Contează dacă prețul are 9 la coadă?
     Trec 29,90 sau 30 pe etichetă?
-    Las prețul rotund sau cu 9 la final?`,
+    Las prețul rotund sau cu 9 la final?
+    Cum scriu prețurile în meniu?`,
   "zero-lei": `
     Merită să dau transport gratuit?
     Transport gratuit de la 200 de lei, e bine?
@@ -798,7 +812,10 @@ export const askedAbout = {
     Pun un selfie cu produsul?
     Arăt produsul în mână?
     Pun un om în poza de la reclamă?
-    Pozez produsul singur sau purtat de cineva?`,
+    Pozez produsul singur sau purtat de cineva?
+    Pun poze în meniu, la fiecare fel de mâncare?
+    Îmi pun fața pe miniatura clipului?
+    Pun poze cu oameni care chiar folosesc produsul?`,
   "marime-si-centru": `
     Unde se uită omul prima dată pe o poză?
     Unde pun textul pe imagine?
@@ -854,7 +871,8 @@ export const askedAbout = {
     Închei cu „comandă acum”?
     Îl las pe client să-și dea seama singur ce are de făcut?
     Pare agresiv un îndemn la cumpărare?
-    Cer like, comentariu și comandă, toate odată?`,
+    Cer like, comentariu și comandă, toate odată?
+    Ce spun la finalul clipului?`,
   "momeala-sexuala": `
     Să pun o femeie dezbrăcată în reclamă?
     Vinde o reclamă sexy?
@@ -985,7 +1003,8 @@ export const askedAbout = {
     Câte e-mailuri pe lună sunt prea multe?
     Mi-au plecat 50 de abonați după ultima ofertă, scriu prea des?
     La ce interval trimit mailuri cu promoții?
-    Lumea iese din lista de mail. De ce?`,
+    Lumea iese din lista de mail. De ce?
+    Trimit newsletterul zilnic?`,
   reamintirile: `
     De câte ori să-i reamintesc clientului de programare?
     Cum fac să nu mai lipsească clienții de la programări?
@@ -1182,7 +1201,8 @@ export const askedAbout = {
     Am glumit cu un client pe chat și s-a supărat. De ce?
     Răspund ironic unui hater?
     Fac glume când le scriu clienților?
-    Am scris ceva la mișto în comentarii și s-au supărat toți.`,
+    Am scris ceva la mișto în comentarii și s-au supărat toți.
+    Îi trimit clientului mesaj vocal sau îi scriu?`,
   "plangere-ascultata": `
     Ce scriu când un client se plânge public pe Facebook?
     Un client urlă la mine pe mesaj. Ce îi zic?
@@ -1222,6 +1242,9 @@ export const askedAbout = {
     Ce să spună influencerul despre crema mea?
     Cum fac să pară delicios în text?
     Cum descriu un fel de mâncare în meniu?
+    Cum numesc felurile din meniu?
+    Ce scriu în meniu sub fiecare fel?
+    descrierea mâncării în meniu
     Cum povestesc despre mâncare ca să-i simtă mirosul?
     Cum descriu textura unei creme?
     Îi dau influencerului textul gata scris?
@@ -1541,7 +1564,9 @@ export const askedAbout = {
     Las ceva nespus la începutul filmului, ca să se uite până la capăt?
     Cum fac suspans într-un documentar?
     Cum scriu prima frază dintr-un clip?
-    Cum țin lumea până la finalul filmului?`,
+    Cum țin lumea până la finalul filmului?
+    Cum încep o postare?
+    Cum încep reclama, cu ce propoziție?`,
   reciprocitate: `
     Dau ceva gratis înainte să cumpere clientul?
     Dacă îi fac clientului un cadou, cumpără apoi?
@@ -1790,7 +1815,8 @@ export const askedAbout = {
     Curăț canapele. La „înainte și după”, cu care încep?
     Fac recenzii de filme. Pot să zic cum se termină?
     Cât dezvălui în trailer?
-    În discurs zic din prima cum s-a încheiat întâmplarea sau păstrez surpriza?`,
+    În discurs zic din prima cum s-a încheiat întâmplarea sau păstrez surpriza?
+    Spun finalul de la început?`,
   "ghicitul-prealabil": `
     În clip pun o întrebare și răspund după două secunde. Țin minte mai ușor așa?
     Îi las să ghicească întâi câte ore arde lumânarea și abia apoi le zic?
@@ -1935,7 +1961,8 @@ export const askedAbout = {
     am auzit de niste litere strambe care te ajuta sa memorezi, le folosesc la discurs
     Regulamentul concursului îl scriu mic și înghesuit, ca să fie lumea atentă la el?
     Pun un scris de mână, tremurat, pe coperta filmului. Atrage sau obosește?
-    Litere groase sau subțiri pe clip?`,
+    Litere groase sau subțiri pe clip?
+    Cu ce font scriu meniul?`,
   "muchii-curbe": `
     Plac mai mult formele rotunde sau cele cu colțuri?
     Torn lumânările în pahare rotunde sau pătrate?
@@ -2071,7 +2098,8 @@ export const askedAbout = {
     Tai marginile unui clip lat sau îl trag din nou pentru Shorts?
     Cumpărătorii mei au peste 60 de ani. Tot în picioare țin camera?
     Chiar nu mai întoarce nimeni mobilul pe lat?
-    Am decupat mijlocul cadrului și mi-a rămas capul pe dinafară.`,
+    Am decupat mijlocul cadrului și mi-a rămas capul pe dinafară.
+    Filmez pe verticală sau pe orizontală?`,
   "poza-memorabila": `
     Ce ține minte lumea mai bine, o poză sau niște cuvinte?
     Cum fac să rețină clienții numele brutăriei?
