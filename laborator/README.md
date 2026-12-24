@@ -39,7 +39,7 @@ filtrul nu mai pornește și apar aceleași numere. În aplicație, 112 și lini
    ce faci ca să ajungi la el, iar la o poză, cu cifre puse chiar pe ea; ce poate face mai departe cu mâna lui; ce a făcut deja bine.
    Ce n-are ce spune nu apare. O face `hCard()` din documentul salvat de fiecare filtru, iar „Vezi tot” deschide rezultatul întreg.
    - Reducerea, graba, stocul și recenziile neconfirmate nu intră în varianta nouă: ea merge fără ele, iar fișa întreabă după.
-   - Legile de pe fișă țin la repetare sau ajută puțin; una contestată sau căzută nu apare. Nu se numesc părți din creier.
+   - Lângă fiecare lege de pe fișă scrie cât de sigură e; una contestată sau căzută nu apare. Nu se numesc părți din creier.
    - Cât se lucrează, pașii creierului apar primii, după vreo douăzeci de secunde. Varianta nouă apare imediat ce e gata, cu
      butonul ei de copiat, chiar dacă legile și cumpărătorii închipuiți mai merg.
    - Când Claude nu e sigur ce fel de text e, pagina merge pe cel mai apropiat, iar omul îl schimbă cu „Nu e asta”.

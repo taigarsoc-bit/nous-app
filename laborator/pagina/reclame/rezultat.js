@@ -18,7 +18,7 @@ const adTag = (t) =>
     ? "law"
     : /^(promisiune|spus)/.test(t)
       ? "bad"
-      : /efect mic|practic|orientare/.test(t)
+      : /efect mic|cercet|asemănător|practic|orientare/.test(t)
         ? "semn"
         : /^studiu|ține/.test(t)
           ? "ok"

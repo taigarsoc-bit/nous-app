@@ -1014,7 +1014,7 @@ function advicePromptF(ctx) {
   return `Ești editor de filme lungi de YouTube, pentru orice fel de conținut. FILMUL: ${filmLine(ctx)}. Spune ce să îmbunătățească autorul, ÎN ORDINEA DOVEZII, nu după gust:
 (1) fapte contrazise de o sursă, cifre care nu se leagă între ele sau lucruri riscante spuse ca sigure (lista FAPTE): o greșeală strică tot filmul;
 (2) reguli de platformă încălcate (YouTube);
-(3) legi din psihologie care lipsesc sau sunt folosite greșit (lista PSIHOLOGIA): întâi cele cu studii care țin („ține”), apoi „efect mic”; pe cele contestate sau moarte la replicare nu te sprijini;
+(3) legi din psihologie care lipsesc sau sunt folosite greșit (lista PSIHOLOGIA): întâi cele cu studii care țin („ține”), apoi cele cu sprijin mai slab („efect mic”, „o singură cercetare”, „doar câteva cercetări”); pe cele contestate sau moarte la replicare nu te sprijini;
 (4) harta filmului și regulile de practică: întrebarea mare, capitolele care se închid, firele neplătite, bucățile de tăiat.
 La fiecare punct scrie eticheta dovezii exact din ce ți-am dat; nu inventa cifre, studii sau fapte. Unde se poate, rescrie propoziția exactă, păstrând faptele și citatele; dacă rescrierea cere un fapt pe care nu-l ai, scrie [de verificat: ce anume].${ctx.pack ? " Dacă imaginile arată ceva de schimbat, spune ce și la ce minut." : ""} Cel mult 8 puncte, cele mai importante întâi. Română simplă.
 ${ctx.pack ? ctx.pack.note : "Nu ai imagini din film."}
@@ -1063,7 +1063,7 @@ ${
         .join("\n")}\n`
     : ""
 }${L.lines.length ? `CE AU ARĂTAT CIFRELE FILMELOR AUTORULUI (puține filme: semn, nu dovadă):\n${L.lines.map((l) => "- " + l).join("\n")}\n` : ""}${invatatPrompt("film")}Notă: nicio unealtă nu ghicește vizualizările; nicio regulă nu garantează nimic.
-Răspunde DOAR cu JSON: {"advice":[{"rank":1,"what":"ce e de schimbat, scurt","evidence":"eticheta dovezii (fapt contrazis / cifre care nu se leagă / fapt neverificat / regulă de platformă (YouTube) / psihologie, ține: <titlul legii> / psihologie, efect mic: <titlul legii> / practică, fără dovadă)","sentence":3,"original":"propoziția de acum sau null","rewrite":"propoziția rescrisă sau null","why":"de ce, o propoziție"}]}`;
+Răspunde DOAR cu JSON: {"advice":[{"rank":1,"what":"ce e de schimbat, scurt","evidence":"eticheta dovezii (fapt contrazis / cifre care nu se leagă / fapt neverificat / regulă de platformă (YouTube) / psihologie, ține: <titlul legii> / psihologie, <eticheta legii>: <titlul legii> / practică, fără dovadă)","sentence":3,"original":"propoziția de acum sau null","rewrite":"propoziția rescrisă sau null","why":"de ce, o propoziție"}]}`;
 }
 async function stepAdviceF(ctx) {
   const { A, F } = ctx;

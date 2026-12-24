@@ -46,6 +46,13 @@ Forma e în `../types.ts` (`Entry`); un exemplu bine scris e primul din `batch-s
 Statutul unei legi e cel al studiului ei cel mai bun. Dacă asta ar spune prea mult, îl cobori în `statut.ts`, fără să umbli la
 studiu: când efectul se repetă, dar e mic, sau când studiul acela a încercat altceva decât spune legea.
 
+La o lege `mic`, omul vede și de ce: „are efect mic”, „am găsit o singură cercetare”, „am găsit doar câteva cercetări” sau „s-a
+măsurat doar pe ceva asemănător”. Se socotește singur din studii (`smallBecause` în `../protocol.ts`). Ce nu iese singur, de
+exemplu un test pe un milion de oameni care a găsit o diferență mică, scrii în `deCeMic`, tot în `statut.ts`.
+
+O lege care stă pe un singur studiu e o invitație: caută dacă a mai încercat-o cineva. Ce găsești, și când a ieșit, și când nu,
+pui în `refaceri.ts`, sub numele legii, cel mai convingător studiu primul.
+
 Când nu ești sigur, alegi treapta mai joasă. Același studiu are același text la `cite` și același statut peste tot. Dacă
 schimbi statutul unei legi, scrii de ce în `invatat/decizii/`, cu `tema: lege:NUME` și `hotarare: statut-schimbat`; altfel
 verificarea oprește.

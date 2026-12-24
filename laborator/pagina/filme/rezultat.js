@@ -13,7 +13,7 @@ const dot = (t) => {
 const evCls = (t) =>
   /contrazis|nu se leag|mort|contestat/i.test(t)
     ? "bad"
-    : /\bsemn\b|efect mic|practic|orientativ|neverificat/i.test(t)
+    : /\bsemn\b|efect mic|cercet|asemănător|practic|orientativ|neverificat/i.test(t)
       ? "semn"
       : /platform|youtube|studiu|ține/i.test(t)
         ? "ok"

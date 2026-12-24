@@ -1205,7 +1205,7 @@ function secPsych(doc, live) {
  <h4>Ce lucrează deja (${da.length})</h4>${da.slice(0, 5).map(card).join("") || '<p class="small">Nimic găsit.</p>'}${more(da, 5)}
  ${na.length ? `<details><summary>Nu se aplică la acest ${W} (${na.length})</summary><p class="small">${na.map((o) => esc(o.e.title)).join(" · ")}</p></details>` : ""}
  ${Array.isArray(P.failed) && P.failed.length ? `<p class="small"><b>${P.failed.length === 1 ? "O parte din legi n-a primit răspuns" : P.failed.length + " părți din legi n-au primit răspuns"}.</b> O poți relua din butonul de sus.</p>` : ""}
- <p class="small">Eticheta („ține”, „efect mic”, „contestat”, „n-a ținut la refacere”) e despre studiile din atlas, nu despre ${film ? "filmele" : "clipurile"} tale. O lege care „ține” în studii nu garantează vizualizări.</p>`;
+ <p class="small">Eticheta („ține”, „efect mic”, „o singură cercetare”, „contestat”, „n-a ținut la refacere”) e despre studiile din atlas, nu despre ${film ? "filmele" : "clipurile"} tale. O lege care „ține” în studii nu garantează vizualizări.</p>`;
 }
 
 /* ---------- butonul de reluare ---------- */
