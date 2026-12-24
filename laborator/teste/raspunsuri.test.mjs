@@ -49,6 +49,56 @@ describe("răspunsul la întrebarea de pe fișă", () => {
         assert.match(home.fAnswer(adNew(), k, said).no, /doar un număr/, `${k}: ${said}`);
     assert.match(home.fAnswer(adNew(), "now", "  ").no, /Nu știu/);
   });
+  it("„nu știu” scris în căsuță trece mai departe la orice întrebare și nu ajunge în text", () => {
+    for (const said of [
+      "nu știu",
+      "Nu stiu.",
+      "nu",
+      "habar n-am",
+      "n-am măsurat",
+      "nu are",
+      "-",
+      "?",
+    ]) {
+      const doc = bare(),
+        before = text(doc),
+        asked = [];
+      for (let q; (q = home.fAsk(doc));) {
+        asked.push(q.k);
+        assert.ok(home.fApply(doc, q.k, said).ok, `${q.k}: ${said}`);
+        assert.ok(asked.length < 9, `${said}: ${asked}`);
+      }
+      assert.ok(asked.includes("now") && asked.includes("fapt"), asked.join());
+      assert.equal(text(doc), before, said);
+    }
+    // Cu o cifră lângă el nu se ghicește; un răspuns care începe la fel rămâne răspuns.
+    assert.match(home.fApply(adNew(), "fapt", "nu știu, cam 20").no, /doar răspunsul/);
+    const doc = adNew();
+    assert.ok(home.fApply(doc, "fapt", "numai 20 de litri").ok);
+    assert.match(text(doc), /Încap numai 20 litri\./);
+  });
+  it("rândul scris de model intră doar dacă n-aduce o laudă; ce a confirmat omul răspunzând, da", () => {
+    const ask = (q, rand) => {
+      const doc = claim({ body: "119 lei.", plus: [] });
+      doc.analysis.rewrite.fisa = { intreb: { q, rand, dupa: "" }, proba: "Cântărește-l." };
+      return home.fAsk(doc);
+    };
+    for (const [q, rand] of [
+      ["Cât cântărește?", "Cea mai bună lumânare de pe piață, testată în laborator: ___ grame."],
+      ["Câți litri are cel mai bun rucsac?", "Cel mai bun rucsac are ___ litri."],
+      ["Cât ține?", "Garantat ___ ani, iar dacă nu, banii înapoi."],
+      ["Câte buzunare are?", "Are ___ buzunare și 5.000 de clienți."],
+    ])
+      assert.equal(ask(q, rand), null, rand);
+    // Fără întrebare rămâne proba de acasă, iar varianta merge și așa.
+    for (const [q, rand] of [
+      ["Câte fire are cel mai mic buchet?", "Cel mai mic buchet are ___ fire."],
+      ["Câte luni garanție dai?", "Garanție ___ luni."],
+      ["Câte prăjituri intră într-o cutie mare?", "Într-o cutie mare intră ___ prăjituri."],
+      ["Câte grame de făină îi dai seara?", "Porția ei: ___ grame de făină."],
+    ])
+      assert.equal(ask(q, rand)?.k, "fapt", rand);
+  });
   it("livrarea, zilele și stocul", () => {
     const row = (k, v) => home.fAnswer(adNew(), k, v);
     assert.equal(row("ship", "0").rand, "Livrarea e gratuită.");

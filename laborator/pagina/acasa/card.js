@@ -525,6 +525,21 @@ const F_INTREB = {
   zile: { q: "În câte zile ajunge?", u: "zile", ex: "2–3" },
   stoc: { q: "Câte bucăți mai ai azi?", u: "bucăți" },
 };
+/* Rândul în care intră răspunsul e scris de model. Omul confirmă doar ce îl întreabă: „Garanție ___ luni” merge la „Câte luni
+   garanție dai?”, dar o laudă („cea mai bună, testată în laborator: ___ grame”) nu intră în text odată cu cifra lui. */
+const F_MARIMI =
+  /\bcel(?:e|or)? mai (?:mic|mare|mici|mari|scurt|lung|usor|greu)\b|\bcea mai (?:mica|mare|scurta|lunga|usoara|grea)\b/g;
+function fRandBun(doc, f) {
+  const src = adSource(doc),
+    wrote = [src.text, adAllText(hA(doc).rewrite.main || {})].join("\n"),
+    sizes = foldKeep(f.q).match(F_MARIMI) || [],
+    row = f.rand.replace(/___( de )?/g, " "),
+    praise = newInAd({ ...src, text: wrote }, row).claims;
+  return (
+    praise.every((t) => sizes.includes(foldKeep(t).trim())) &&
+    !adBrought(newInAd({ ...src, text: `${wrote}\n${f.q}` }, row)).length
+  );
+}
 function fAsk(doc) {
   const R = hA(doc).rewrite;
   if (!isAd(doc) || !isObj(R) || R.photo || (!fPieces(doc).length && !R.set)) return null;
@@ -555,7 +570,7 @@ function fAsk(doc) {
   const p = hObjs(R.main?.plus).find((x) => x.q);
   if (p) return { k: "plus", q: p.q, t: String(p.t).replace(/\s+\/\s+/g, " "), da: true };
   const f = fFisaOf(doc).intreb;
-  return f?.q && f.rand && !done.has("fapt")
+  return f?.q && f.rand && !done.has("fapt") && fRandBun(doc, f)
     ? { k: "fapt", q: f.q, rand: f.rand, dupa: f.dupa, cum: fFisaOf(doc).proba || "" }
     : null;
 }
@@ -620,11 +635,16 @@ function fAnswer(doc, k, said) {
             rand: n === 1 ? "Mai e o singură bucată." : `Mai sunt ${n} ${de(n)}bucăți.`,
           }
         : { no: "Dacă nu mai ai niciuna, nu o pune încă." };
-  const f = fFisaOf(doc).intreb;
+  if (/^(?:nu|n-|habar)(?![a-z])/.test(foldKeep(v)))
+    return { no: "Scrie doar răspunsul: un număr sau un cuvânt." };
+  const f = fFisaOf(doc).intreb,
+    unit = /___ (?:de )?(\p{L}+)/u.exec(f.rand)?.[1];
   /* „20 de litri”, nu „20 litri” */
   return {
     rand: f.rand.replace(/___( de )?/, (_, had) => {
-      const t = v.replace(/[.]+$/, "");
+      const said = v.replace(/[.]+$/, ""),
+        /* rândul are deja unitatea: „20 de litri” intră ca „20” */
+        t = (unit && said.replace(new RegExp(`\\s*(?:de\\s+)?${unit}$`, "iu"), "")) || said;
       return had
         ? `${t} de `
         : /^\d+$/.test(t) && de(+t) && /___ \p{L}/u.test(f.rand)
@@ -677,13 +697,20 @@ function fPlus(doc, yes) {
     R.fisa = fisaAcum({ ...R.fisa, pasi: Array.isArray(R.fisa.pasi) ? R.fisa.pasi : [] }, adNow(R));
   return { ok: true, spune: "Am scos-o." };
 }
+/* „Nu știu”, scris în căsuță, e același lucru cu butonul de lângă ea. Cu o cifră după el nu se ghicește ce a vrut. */
+const F_NUSTIU =
+  /^(?:(?:nu(?: mai)? (?:stiu|am|are|tin minte|sunt sigura?|conteaza|e cazul)|n-?a(?:m|re)|habar|nicio idee|nush)(?![a-z])\D*|nu|sar peste|[-–—−?.…\s]+)[.!…]*$/;
 /* Pune răspunsul în document. Regulile se numără din nou: un răspuns care ar opri publicarea nu intră. */
 function fApply(doc, k, said) {
+  const R = doc.analysis.rewrite;
   if (k === "plus") return fPlus(doc, said === "da");
+  if (F_NUSTIU.test(foldKeep(said).trim())) {
+    R.skip = [...(R.skip || []), k];
+    return { ok: true, spune: "" };
+  }
   const x = fAnswer(doc, k, said);
   if (x.no) return x;
-  const R = doc.analysis.rewrite,
-    was = structuredClone({ price: doc.price, confirm: doc.confirm, put: R.put, skip: R.skip });
+  const was = structuredClone({ price: doc.price, confirm: doc.confirm, put: R.put, skip: R.skip });
   if (x.price) doc.price = { ...doc.price, ...x.price };
   if (x.confirm) doc.confirm = { ...doc.confirm, ...x.confirm };
   const rows = fNew(doc)?.rows || [];
