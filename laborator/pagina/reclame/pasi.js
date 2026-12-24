@@ -1314,6 +1314,52 @@ async function stepFisa(ctx, R) {
     R.nofisa = errMsg(err);
   }
 }
+/* Bucățile de frază care spun vorba, cuvânt cu cuvânt: rest = despre ce o spune, nu = dacă o neagă. */
+function adSaying(text, said) {
+  const want = flatR(said).trim(),
+    parts = adSents(text).flatMap((s) => s.split(/(?<=[,;:])\s+/)),
+    size = want.split(" ").length,
+    out = [];
+  parts.forEach((_, i) => {
+    /* o vorbă lungă poate ține mai multe bucăți */
+    for (let n = 1; n <= size && i + n <= parts.length; n++) {
+      const flat = flatR(parts.slice(i, i + n).join(" ")),
+        at = flat.indexOf(` ${want} `);
+      if (at < 0) continue;
+      const before = flat.slice(0, at + 1),
+        after = flat.slice(at + want.length + 1);
+      if (n > 1 && flatR(parts.slice(i + 1, i + n).join(" ")).includes(` ${want} `)) break;
+      out.push({
+        rest: adStems(before).filter((w) => !/\d/.test(w)),
+        nu:
+          / (?:nu|n|nici|fara|niciun|nicio) /.test(before.split(/ (?:si|dar|iar|ci) /).at(-1)) ||
+          /^ nu (?:e|este|are|avem|vine|exista) /.test(after),
+      });
+      break;
+    }
+  });
+  return out;
+}
+/* Scrie chiar autorul asta? Nu, dacă la el e „nu e din piele adevărată” sau dacă vorbea de alt lucru de-al lui: buzunarul
+   rucsacului, mutat la geantă. */
+function adHisOwn(doc, piece, said) {
+  const his = adStems(adWrote(doc)),
+    own = adSaying(adWrote(doc), said),
+    near = (o, x) => comune(o.rest, x.rest).length;
+  return (
+    own.length > 0 &&
+    adSaying(adAllText(piece), said).every((x) => {
+      /* se compară cu fraza lui cea mai apropiată: „cel roșu ține la ploaie, cel verde nu” */
+      const best = Math.max(...own.map((o) => near(o, x)));
+      return own.some(
+        (o) =>
+          near(o, x) === best &&
+          o.nu === x.nu &&
+          (best > 0 || !o.rest.length || !comune(x.rest, his).length),
+      );
+    })
+  );
+}
 /* off adună ce s-a schimbat singur în varianta de sus */
 async function adSecondLook(ctx, R, off = []) {
   /* cele citite deja nu se mai citesc: omul poate să fi răspuns la întrebările lor */
@@ -1322,10 +1368,7 @@ async function adSecondLook(ctx, R, off = []) {
   /* limita sau „Oprește”: se spune care dintre ele */
   if (ctx.rl) return errMsg({ code: ctx.rl });
   ctx.st("rewrite", "run", "alt Claude caută ce spun variantele în plus față de tine…");
-  const src = adSource(ctx.doc),
-    wrote = flatR([src.what, src.head, src.text, src.proof].filter(Boolean).join("\n")),
-    mine = (t) => wrote.includes(flatR(t)),
-    onImage = R.main.onImage;
+  const onImage = R.main.onImage;
   try {
     const r = await askAd(ctx, "rewrite", extraPrompt(ctx, list), "Claude verifică variantele…");
     const rows = Array.isArray(r.v) ? r.v : r.v.variante;
@@ -1333,20 +1376,44 @@ async function adSecondLook(ctx, R, off = []) {
       const piece = isObj(x) ? list[(numIn(x.i) || 0) - 1] : null;
       if (!piece) continue;
       const has = (t) => flatR(adBare(adAllText(piece))).includes(flatR(t));
-      piece.plus = (Array.isArray(x.plus) ? x.plus : [])
-        /* ce scrie chiar la autor, cu aceleași cuvinte, nu e în plus: „la tine nu scrie” n-ar fi adevărat */
-        .filter(
-          (y) => isObj(y) && txtOf(y.ce) && has(y.ce) && !(words(y.ce).length > 2 && mine(y.ce)),
-        )
-        .slice(0, 6)
-        .filter((y) => !(adSwap(ctx, piece, y) && (piece !== R.main || off.push(y.ce))))
-        /* un schimb de mai sus poate să fi luat cu el și vorba asta */
-        .filter((y) => has(y.ce))
+      /* ce scrie chiar la autor, cu aceleași cuvinte, nu e în plus: „la tine nu scrie” n-ar fi adevărat */
+      const his = new Map(),
+        flags = (Array.isArray(x.plus) ? x.plus : [])
+          .filter((y) => isObj(y) && txtOf(y.ce) && has(y.ce))
+          .filter((y) => {
+            his.set(y, adHisOwn(ctx.doc, piece, y.ce));
+            return !(words(y.ce).length > 2 && his.get(y));
+          })
+          .slice(0, 6),
+        asks = new Set();
+      /* Întâi vorbele lungi: „din spate” scos singur din „buzunarul ascuns din spate” ar lua și întrebarea despre buzunar. */
+      for (const y of [...flags].sort((a, b) => b.ce.length - a.ce.length)) {
+        /* a plecat odată cu alta */
+        if (!has(y.ce)) continue;
+        const was = { ...piece };
+        if (adSwap(ctx, piece, y)) {
+          if ([...asks].every((o) => has(o.ce))) {
+            if (piece === R.main) off.push(y.ce);
+            continue;
+          }
+          Object.assign(piece, was);
+          /* se întreabă deja cu totul: o singură întrebare ajunge */
+          if (
+            [...asks].some(
+              (o) => !flatR(adAllText(piece)).replaceAll(flatR(o.ce), " ").includes(flatR(y.ce)),
+            )
+          )
+            continue;
+        }
+        asks.add(y);
+      }
+      piece.plus = flags
+        .filter((y) => asks.has(y))
         .map((y) => ({
           t: cut(y.ce, 240),
           w: cut(txtOf(y.de_ce) || "", 160),
           /* fără întrebarea ei, vorba ar rămâne în text fără ca omul să afle de ea */
-          ...(txtOf(y.intreb) || !mine(y.ce)
+          ...(txtOf(y.intreb) || !his.get(y)
             ? { q: cut(txtOf(y.intreb) || `Chiar e așa: ${y.ce.trim()}?`, 90) }
             : {}),
         }));
