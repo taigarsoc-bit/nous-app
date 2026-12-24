@@ -1402,6 +1402,15 @@ describe("într-un dialog, fiecare replică își ține omul", () => {
     ],
     ["Țuțu: Unde ești?\nBibi: Pe drum.\nȚuțu: De ieri?\nBibi: E lung.", "Țuțu Bibi Țuțu Bibi"],
     ["Eu: Am ajuns la medic.\nMama: Ți-am zis eu.\nEu: Da, mamă.", "Eu Mama Eu"],
+    // scris repede, cu literă mică după nume
+    [
+      "Mama: ai spălat vasele?\nIon: da.\nMama: pe toate?\nIon: aproape.\nMama: și tigaia?\nIon: tigaia e a tatei.",
+      "Mama Ion Mama Ion Mama Ion",
+    ],
+    [
+      "Mama: Ai spălat vasele?\nIon: da.\nTata: Lasă-l.\nMama: Pe toate?\nIon: aproape.",
+      "Mama Ion Tata Mama Ion",
+    ],
     ["MAMA:\nAi spălat?\nION:\nDa.\nMama:\nTot?", "MAMA ION MAMA"],
     [
       "Voce: Uite un pantof.\nMama: E rupt.\nIon: Îl duc eu.\nMama: Unde?\nVoce: La atelier.",
@@ -1429,6 +1438,8 @@ describe("într-un dialog, fiecare replică își ține omul", () => {
     "Bărbații: uită aniversarea.\nFemeile: țin minte și ora.\nBărbații: cumpără flori.\nFemeile: știu de ce.",
     "Varianta ieftină: Se strică?\nVarianta scumpă: Ține.\nVarianta ieftină: O arunci.\nVarianta scumpă: O repari.",
     "Mama zice: Pune-ți căciula.\nTata zice: Lasă-l.\nMama zice: Răcește.\nTata zice: Se călește.",
+    "Copii: 20 de lei.\nAdulți: 40 de lei.\nCopii: Intră gratis sub 3 ani.\nAdulți: Au nevoie de bilet.",
+    "Dimineața: Bei apă.\nSeara: Bei ceai.\nDimineața: Alergi?\nSeara: Dormi.",
     "Vocea mea: Uite ce a pățit talpa.\nVocea mea: O lipesc la cald.\nPreț: 45 de lei.\nPreț: 60 cu tot cu toc.",
   ])
     it(`nu e o discuție: ${raw.split("\n")[0]}`, () => {
@@ -1455,6 +1466,35 @@ describe("într-un dialog, fiecare replică își ține omul", () => {
     const script = ["Talpa cade.", "Pe ecran: 45 lei", "Vino cu ea."];
     const again = P.clipReadAgain({ script, by: ["", "Ora 10", ""], platforms: ["tiktok"] });
     assert.deepEqual([again.sents, again.by, again.n], [script, ["", "Ora 10", ""], 3]);
+  });
+});
+
+describe("ce scrie pe ecran nu se rostește", () => {
+  it("nici când eticheta stă singură pe rând sau e scrisă altfel", () => {
+    const c = P.checkScript(
+      "Mama: Cât costă reparația?\nPe ecran:\n45 lei\nIon: Puțin.\nMama: Unde e atelierul?\nPe ecran:\nStrada Morii 8\nIon: Aproape de tine.",
+    );
+    assert.deepEqual(c.sents, [
+      "Cât costă reparația?",
+      "Puțin.",
+      "Unde e atelierul?",
+      "Aproape de tine.",
+    ]);
+    assert.deepEqual(c.notes, ["Pe ecran: 45 lei", "Pe ecran: Strada Morii 8"]);
+    for (const label of ["Text ecran", "Pe ecran apare", "Pe ecran scrie"])
+      assert.deepEqual(P.checkScript(`Talpa cade.\n${label}: 45 lei\nVino cu ea.`).sents, [
+        "Talpa cade.",
+        "Vino cu ea.",
+      ]);
+    // Sub „Text:” stă de obicei tot scriptul, iar un rând gol desparte eticheta de ce urmează.
+    assert.deepEqual(P.checkScript("Text:\nTalpa cade.\nVino cu ea.").sents, [
+      "Talpa cade.",
+      "Vino cu ea.",
+    ]);
+    assert.deepEqual(P.checkScript("Talpa cade.\nPe ecran:\n\nVino cu ea.").sents, [
+      "Talpa cade.",
+      "Vino cu ea.",
+    ]);
   });
 });
 
@@ -1529,6 +1569,9 @@ describe("notele autorului sunt vorbele lui", () => {
       ["L-V 9-17", "Vino cu ea.", "Ușa. Pe ecran: „Luni–vineri, 9–17”"],
       ["45 lei", "Costă patruzeci și cinci de lei."],
       ["cod 4512 873", "Vino cu ea.", "Tu. Pe ecran: „cod 4512873”"],
+      ["1.500 lei", "Vino cu ea.", "Tu. Pe ecran: „1500 lei”"],
+      ["1500 lei", "Vino cu ea.", "Tu. Pe ecran: „1.500 lei”"],
+      ["1.500 lei", "Costă o mie cinci sute de lei."],
     ])
       assert.deepEqual(left(note, s, ce), [], note);
   });
@@ -1622,6 +1665,21 @@ describe("sfaturile, lângă varianta nouă", () => {
       ["Scoate cifra.", "Jumătate dintre voi greșesc.", "Unul din doi o pățește."],
       ["Scoate promisiunea că vindecă.", "Ceaiul vindecă tusea.", "Gâtul e ca nou."],
       ["Taie salutul.", "Salut prieteni, bine ați revenit!", "Bună ziua, dragilor!"],
+      // Cererea, jignirea și promisiunea spuse cu alte vorbe sunt tot acolo.
+      ["Scoate cererea de like.", "Dă like dacă ți-a plăcut.", "Un like mă ajută mult."],
+      ["Scoate îndemnul la like.", "Dă like dacă ți-a plăcut.", "Pune-mi un deget sus."],
+      ["Scoate cererea de comentarii.", "Scrie-mi în comentarii.", "Lasă-mi un DA mai jos."],
+      ["Scoate cererea de abonare.", "Abonează-te la canal.", "Rămâi aici, urmărește pagina."],
+      [
+        "Scoate formularea agresivă.",
+        "Ești prost dacă arunci pantofii.",
+        "Doar un fraier își aruncă încălțările.",
+      ],
+      [
+        "Scoate propoziția despre garanție.",
+        "Garantat ține toată viața.",
+        "Îți promit că rezistă cât trăiești.",
+      ],
     ])
       assert.equal(how(what, original, now), "", what);
     assert.equal(

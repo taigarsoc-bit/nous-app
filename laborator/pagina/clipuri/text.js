@@ -104,10 +104,14 @@ const CONTENT_LABELS = new Set([
   "motivul",
   "de ce",
 ]);
-/* „Pe ecran: 45 lei”: începutul rândului spune că e o notă */
+/* „Pe ecran: 45 lei”: începutul rândului spune că e o notă; ce apare pe ecran se scrie în multe feluri („Text ecran”, „Pe ecran
+   apare”) */
+const ON_SCREEN =
+    /^(?:(?:text|textul|scris|scrie|apare|pe|cta|titlu|titlul|subtitlu|mesaj|mesajul|sus|jos) )*ecran(?: (?:apare|scrie|scris))?$/,
+  noteLabel = (k) => NOTE_LABELS.has(k) || ON_SCREEN.test(k);
 const isNote = (t) => {
   const m = /^\s*([^:]{1,25}):/.exec(t);
-  return !!m && NOTE_LABELS.has(flatR(m[1]).trim());
+  return !!m && noteLabel(flatR(m[1]).trim());
 };
 /* „Mama: …”, „Doamna de la bancă: …”, „Vânzătorul (plictisit de tot): …”; vorbele pot sta și pe rândul de dedesubt */
 const CLIP_SAY =
@@ -124,34 +128,44 @@ const clipSayer = (l) => {
     : null;
 };
 /* Care etichete sunt oameni. Un rol, un prenume sau „eu” e om dacă revine sau dacă vorbește cu unul care revine; alt cuvânt
-   („Țuțu”, „Chelnerul”), doar dacă revine într-o discuție. „Aspiratorul 1”, „Ora 10”, „Preț” și ce nu e limpede rămân în
-   propoziție, cum le-a scris autorul: numele oamenilor nu se rostesc, ale lucrurilor da. */
+   („Țuțu”, „Chelnerul”), doar dacă revine lângă un om sigur ori când unul întreabă și altul răspunde. „Copii: 20 de lei”, „Dimineața: bei apă”, „Ora 10” și ce nu e
+   limpede rămân în propoziție, cum le-a scris autorul: numele oamenilor nu se rostesc, ale lucrurilor da. */
+const CLIP_MANY =
+    /(?:ii|ile|ele)$|^(?:noi|voi|ei|copii|adulti|barbati|femei|oameni|clienti|parinti|elevi|studenti)(?: |$)/,
+  CLIP_WHEN =
+    /^(?:dimineat|seara|noapte|pranz|amiaz|azi|ieri|maine|acum|atunci|vara|iarna|toamna|primavara|luni|marti|miercuri|joi|vineri|sambat|duminic|weekend)/;
 function clipTalkers(rows, known) {
   const by = new Map(),
     R = rows.filter(Boolean);
   for (const r of R) by.set(r.k, [...(by.get(r.k) || []), r]);
-  const sure = (r) => CLIP_ME.test(r.k) || (isWhoF(r.x) && (!/\d/.test(r.k) || F_ROLE.test(r.k))),
+  const all = [...by.values()],
+    asks = (r) => /\?\W*$/.test(r.t),
+    sure = (r) => CLIP_ME.test(r.k) || (isWhoF(r.x) && (!/\d/.test(r.k) || F_ROLE.test(r.k))),
+    one = (r) => sure(r) && (isFirst(r.k.split(" ")[0]) || !CLIP_MANY.test(r.k)),
+    /* doi oameni siguri care revin sau întreabă vorbesc între ei, și când cel care scrie nu pune literă mare */
+    chat = all.filter((l) => one(l[0]) && (l.length > 1 || l.some(asks))).length > 1,
     /* „Bărbații: uită. Femeile: țin minte.” spune ceva despre ei; o replică începe cu literă mare sau întreabă */
     loud = (L) =>
-      L.filter(({ x, t }) => !t || /^\p{Ll}/u.test(x) || !/^\p{Ll}/u.test(t) || /[!?]\W*$/.test(t))
-        .length *
+      L.filter((r) => !r.t || /^\p{Ll}/u.test(r.x) || !/^\p{Ll}/u.test(r.t) || asks(r)).length *
         2 >=
       L.length,
     name = ({ k, x }) =>
       /^\p{Lu}[^\d]*$/u.test(x) && !F_THING.test(k) && !F_LABEL.test(x) && !F_STAGE.test(k),
-    L = [...by.values()].filter((l) => loud(l) && !F_SAYS_END.test(l[0].k)),
-    back = L.filter((l) => l.length > 1),
-    talk = back.some((l) => sure(l[0])),
-    often = new Set(back.filter(([r]) => sure(r) || name(r)).map(([r]) => r.k)),
-    /* cineva întreabă și altcineva răspunde */
+    L = all.filter((l) => (loud(l) || (chat && one(l[0]))) && !F_SAYS_END.test(l[0].k)),
+    back = new Set(
+      L.filter(
+        ([r, ...more]) => more.length && name(r) && !CLIP_MANY.test(r.k) && !CLIP_WHEN.test(r.k),
+      ).map(([r]) => r.k),
+    ),
     asked = R.some(
-      (r, i) =>
-        /\?\W*$/.test(r.t) && often.has(r.k) && often.has(R[i + 1]?.k) && R[i + 1].k !== r.k,
-    );
+      (r, i) => asks(r) && back.has(r.k) && back.has(R[i + 1]?.k) && R[i + 1].k !== r.k,
+    ),
+    talk = known.size > 0 || asked || L.some((l) => l.length > 1 && one(l[0]));
   return new Set([
     ...known.keys(),
-    ...L.filter(([r]) => sure(r) && (talk || known.size)).map(([r]) => r.k),
-    ...(talk || asked || known.size ? often : []),
+    ...(talk ? L.filter(([r, ...more]) => sure(r) || (more.length && name(r))) : []).map(
+      ([r]) => r.k,
+    ),
   ]);
 }
 /* P: ce se rostește, rândurile, cine le spune, notele de imagine, dialogul. who = numele știute deja, când se citește un text
@@ -182,11 +196,19 @@ function prepScript(raw, who = []) {
     );
   const clean = [],
     voices = new Map();
+  let under = "";
   for (let l of t.split("\n").map((x) => x.trim())) {
     if (!l) {
+      under = "";
       clean.push("");
       continue;
     }
+    if (under && !CLIP_TAG.test(l)) {
+      notes.push(`${under}: ${l}`);
+      under = "";
+      continue;
+    }
+    under = "";
     {
       const h = l.replace(/[^\p{L}\p{N}_#\s]/gu, " ").trim();
       if (h && /^(#(?=[\p{N}_]*\p{L})[\p{L}\p{N}_]+\s*)+$/u.test(h)) continue;
@@ -206,9 +228,11 @@ function prepScript(raw, who = []) {
       const lab = foldR(lm[1])
         .replace(/[^a-z0-9]+/g, " ")
         .trim();
-      if (NOTE_LABELS.has(lab)) {
+      if (noteLabel(lab)) {
         /* eticheta rămâne: „Text pe ecran: 45 lei” și „Cadru: ușa” sunt lucruri diferite pentru cine scrie varianta nouă */
         if (lm[2].trim()) notes.push(`${lm[1].trim()}: ${lm[2].trim()}`);
+        /* „Pe ecran:” singur pe rând: textul lui e pe rândul de dedesubt. Sub „Text:” poate sta tot scriptul, deci acela nu. */
+        else if (ON_SCREEN.test(lab) || /^(?:sub)?titlu/.test(lab)) under = lm[1].trim();
         continue;
       }
       if (VOICE_LABELS.has(lab)) {

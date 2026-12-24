@@ -1051,18 +1051,25 @@ const ADV_OUT = /^(?:scoate|taie|elimina|sterge|renunta)(?![a-z])/,
   /* ce ține de imagine, de sunet sau de ritm, nu de vorbe */
   ADV_SEEN =
     /(?<![a-z])(?:ecran|cadr|imagin|poza|fata(?![a-z])|fetei|muzic|sunet|zgomot|voce|vocii|pauz|taietur|tranziti|montaj|ritm|secund|minut|durat|lungim|lumin|fundal|zoom|filtr|efect)/,
-  ADV_HELLO = /(?<![a-z])(?:salut|introducer|prezentarea|formul)/,
+  ADV_HELLO = /(?<![a-z])(?:salut|introducer|prezentarea|formula de (?:salut|inceput|deschidere))/,
   ADV_LIKE =
     /(?<![a-z])(?:like|inim|comentari|distribu|share|reacti|etichet|vot|abon|follow|urmari)/,
   ADV_NUM = /(?<![a-z])(?:cifr|numar|procent|statistic)|%/,
-  /* chiar propoziția; o bucată mai lungă, doar când sfatul îi scrie numerele */
-  ADV_LINE = /^[a-z]+ (?:tot |toata |complet |si )?(?:propozitia|randul|fraza|replica)(?![a-z])/,
+  /* cererea, spusă altfel: „un like mă ajută”, „lasă-mi un DA mai jos”, „urmărește pagina” */
+  ADV_ASKS =
+    /(?<![a-z])(?:like|inimioar|deget|abon|comentar|distribui|share|mai jos|pagina(?![a-z])|canalul|lasa mi|lasati mi)/,
+  /* chiar propoziția; o bucată mai lungă, doar când sfatul îi scrie numerele. O promisiune („propoziția despre garanție”) poate
+     fi spusă altfel, deci rămâne de văzut. */
+  ADV_LINE =
+    /^[a-z]+ (?:tot |toata |complet |si )?(?:propozitia|randul|fraza|replica)(?![a-z])(?!.*(?:garant|promi|asigur))/,
   ADV_PART =
     /^[a-z]+ (?:tot |toate |toata |complet |si )?(?:propoziti|randuri|fraze|replici|mijloc|pasaj|bucat|scen|part|fragment|sectiun|paragraf|inceput|final|sfarsit)/;
-/* „propozițiile 12, 53 și 54”, „propozițiile 28–34”: toate, pe număr */
+/* „propozițiile 12, 53 și 54”, „propozițiile 28–34”, „propoziția 1 și propoziția 3”: toate, pe număr */
 const advNamed = (what) =>
   [
-    ...foldR(what).matchAll(/propozitii(?:le|lor)? (\d+(?:(?: ?[,–—-] ?| si | si la | la )\d+)*)/g),
+    ...foldR(what).matchAll(
+      /(?:propozitii(?:le|lor)?|propozitia|randul) (\d+(?:(?: ?[,–—-] ?| si | si la | la )\d+)*)/g,
+    ),
   ].flatMap(([, t]) =>
     [...t.matchAll(/(\d+)(?: ?[–—-] ?(\d+)| la (\d+))?/g)].flatMap(([, a, b, c]) =>
       Array.from({ length: Math.min(80, Math.max(1, (b || c || a) - a + 1)) }, (_, i) => +a + i),
@@ -1113,7 +1120,13 @@ function adviceDone(a, was, near, all = near, at = () => null) {
   )
     return "";
   if (hello && all.slice(0, 3).some((t) => introFound(t))) return "";
-  if (like && (asks([...G10_A1, ...G10_B]) || (/abon|follow/.test(what) && asks(G10_U)))) return "";
+  if (
+    like &&
+    (asks([...G10_A1, ...G10_B]) ||
+      (/abon|follow/.test(what) && asks(G10_U)) ||
+      all.some((t) => ADV_ASKS.test(flatR(t))))
+  )
+    return "";
   if (num) {
     const now = numVals(all.join(" "));
     if (

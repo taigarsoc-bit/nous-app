@@ -1293,13 +1293,15 @@ function clipLeftOut(doc, it, seen) {
   });
   /* Ce scria pe ecran la el și acum nici nu mai scrie, nici nu se aude: prețul, orele sau adresa nu dispar pe tăcute. Cifrele
      se caută una câte una: „30 de lei” nu ține locul lui „45 lei”. */
-  const now = [...seen.map((x) => x.ce), ...it.map((x) => x.s)].join(" "),
+  /* „1.500” și „1500” sunt același preț */
+  const whole = (t) => t.replace(/(\d)[. ](?=\d{3}(?!\d))/g, "$1"),
+    now = whole([...seen.map((x) => x.ce), ...it.map((x) => x.s)].join(" ")),
     flat = flatR(now),
     tight = flat.replace(/ /g, ""),
     vals = numVals(now),
     roots = radacini(now);
   const signs = clipNotes(doc.notes).ecran.filter((t) => {
-    const f = flatR(t),
+    const f = flatR(whole(t)),
       nums = f.match(/\d+/g) || [],
       mine = radacini(t).filter((w) => !/\d/.test(w));
     if (!f.trim() || flat.includes(f)) return false;
