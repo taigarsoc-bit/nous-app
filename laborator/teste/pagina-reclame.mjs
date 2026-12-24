@@ -1047,7 +1047,10 @@ Scrieți „vin” aici.`,
     // Regula picată trimite la legea ei, cu titlul și cu cât de sigură e.
     const seen = await tab.evaluate(() => document.querySelector("#resCard").textContent);
     assert.match(seen, /„mrc”: scrie „mulțumesc”/);
-    assert.match(seen, /În atlas: „Mesajele prescurtate[^”]*” \((?:ține|efect mic|o singură cercetare|contestat)\)/);
+    assert.match(
+      seen,
+      /În atlas: „Mesajele prescurtate[^”]*” \((?:ține|efect mic|o singură cercetare|contestat)\)/,
+    );
     await done(tab);
   });
   check("altceva: un afiș se citește din imagine", async () => {
