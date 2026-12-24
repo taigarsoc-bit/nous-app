@@ -51,15 +51,18 @@ const editsAt = (doc, p) =>
   editsOf(doc).filter((e) => (e.op === "adauga" ? e.a === p : p >= e.a && p <= e.b));
 /* sfatul e făcut în textul nou doar dacă se vede acolo; tăiat sau schimbat pentru altceva nu ajunge. all = tot textul nou */
 function adviceDoneF(doc, a, all) {
-  const E = a.sentence && isObj(doc.analysis?.rewrite) ? editsAt(doc, a.sentence) : [];
-  return E.length
-    ? adviceDone(
-        a,
-        fx(doc).sents[a.sentence - 1],
-        checkScript(E.map((e) => e.t || "").join("\n")).sents,
-        all,
-      )
-    : "";
+  if (!a.sentence || !isObj(doc.analysis?.rewrite)) return "";
+  /* o propoziție și ce s-a pus în locul ei; null dacă a rămas neatinsă */
+  const at = (p) => {
+      const E = editsAt(doc, p);
+      return {
+        t: fx(doc).sents[p - 1],
+        near: checkScript(E.map((e) => e.t || "").join("\n")).sents,
+        same: !E.length,
+      };
+    },
+    x = at(a.sentence);
+  return x.same ? "" : adviceDone(a, x.t, x.near, all, at);
 }
 /* propoziția din sfat nu mai e la fel în textul nou sau a rămas cum era */
 const doneTag = (doc, a) => {
@@ -1286,9 +1289,7 @@ async function submitFilm() {
       if (ex.exists) {
         const o = ex.data() || {};
         if (!o.draft) delete doc.draft;
-        doc.real = isObj(o.real) ? o.real : {};
-        const ol = (Array.isArray(o.links) ? o.links : []).filter(isObj);
-        doc.links = ol.concat(doc.links.filter((l) => !ol.some((x) => x.url === l.url)));
+        Object.assign(doc, { real: {}, ...othersOf(o, lk.ok) });
         if (!doc.cover && o.cover) {
           doc.cover = o.cover;
           if (o.coverSize) doc.coverSize = o.coverSize;
@@ -1311,17 +1312,18 @@ async function submitFilm() {
     ctx = mkCtxF(doc, { pack, cover: coverFor(cp, lim), web: !!(lim?.webSearch && doc.web) });
     ctx.webAsked = doc.web;
     if (noOld) midSave(ctx, noOld);
+    const write = putFirst("films/" + slug, doc, lk.ok);
     if (ready)
-      ctx.keep = async () => {
+      ctx.keep = saveLine(async (more) => {
         try {
-          await S.db.doc("films/" + slug).set(halfFilm(doc));
+          await write(halfFilm(doc, more));
           half = HALF_OK;
           midSave(ctx);
         } catch (err) {
           if (half) half = PART_OK;
           midSave(ctx, err);
         }
-      };
+      });
     if (fr) renderResult(doc, true);
     await runFilm(ctx);
     ctx.st("save", "run");
@@ -1334,7 +1336,7 @@ async function submitFilm() {
         throw { message: "analiza e prea mare pentru baza de date" };
       }
       try {
-        await S.db.doc("films/" + slug).set(JSON.parse(JSON.stringify(doc)));
+        await write(doc);
       } catch (err) {
         A.state.save = null;
         throw err;
@@ -1441,10 +1443,10 @@ async function rerunFilm(src, mode) {
       }
     /* o reanaliză scrie peste cea dinainte abia când are un pas reușit */
     const began = () => RUN_F.some((k) => A.state[k]?.s === "ok");
-    ctx.keep = async () => {
+    ctx.keep = saveLine(async (more) => {
       if (all && old && !began()) return;
       try {
-        const h = halfFilm(doc);
+        const h = halfFilm(doc, more);
         /* reluarea unui pas nu face dintr-o analiză terminată una oprită la jumătate */
         if (!all && !old.partial) delete h.analysis.partial;
         await putWhole("films/" + doc.slug, {
@@ -1459,7 +1461,7 @@ async function rerunFilm(src, mode) {
         if (half) half = PART_OK;
         midSave(ctx, err);
       }
-    };
+    });
     if (all) {
       if (!A.state.frames) ctx.st("frames", "skip", "fără cadre salvate: se judecă scriptul");
       await runFilm(ctx);

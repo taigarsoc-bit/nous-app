@@ -14,26 +14,22 @@ const clipSents = (t) => checkScript(t).sents;
 /* Într-un dialog, fiecare replică își ține omul: în întrebare, în ce se salvează, pe ecran și la copiat. who = numele din textul
    autorului; un clip salvat mai demult, fără nume, merge ca până acum. */
 const clipWho = (chk) => [...new Set((chk?.by || []).filter(Boolean))];
-const clipNames = (who) =>
-  who
-    .flatMap((w) => [w, w.toUpperCase()].map((x) => x.replace(/[\\^$.*+?()[\]{}|/]/g, "\\$&")))
-    .join("|");
+/* Unde începe o replică: la început de rând sau după ce s-a încheiat o propoziție. „I-am zis lui Ion: spală tot!” e vorba altuia,
+   deci nu se taie acolo. */
+const clipStart = (who) =>
+  new RegExp(
+    `(^|\\n|[.!?…)\\]”»"]\\s)[\\s*_•–—-]*(${who
+      .map((w) => w.replace(/[\\^$.*+?()[\]{}|/]/g, "\\$&"))
+      .join("|")})\\s*(?:\\([^()\\n]{1,60}\\)\\s*)?[*_]{0,3}:[*_]{0,3}\\s*`,
+    "giu",
+  );
 /* fără numele din față: „Mama: Ai spălat vasele?” e ce se aude */
-const clipBare = (t, who = []) =>
-  who.length
-    ? String(t ?? "").replace(
-        new RegExp(`(?<![\\p{L}\\p{N}-])(?:${clipNames(who)}):\\s+`, "gu"),
-        "",
-      )
-    : t;
+const clipBare = (t, who = []) => (who.length ? String(t ?? "").replace(clipStart(who), "$1") : t);
 /* un text scris de Claude, pe propoziții, fiecare cu omul ei, chiar dacă replicile au venit toate pe un rând */
 function clipTurns(t, who = []) {
   if (!who.length) return clipSents(t).map((s) => ({ s }));
   const c = checkScript(
-    String(t ?? "").replace(
-      new RegExp(`\\s*(?<![\\p{L}\\p{N}-])(${clipNames(who)}):\\s+`, "gu"),
-      (_, n) => `\n${n}: `,
-    ),
+    String(t ?? "").replace(clipStart(who), (_, before, n) => `${before.trim()}\n${n}: `),
     { who },
   );
   return c.sents.map((s, i) => ({ s, ...(c.by?.[i] ? { by: c.by[i] } : {}) }));
@@ -49,12 +45,12 @@ const clipLines = (L) =>
 /* începe aici replica altcuiva? */
 const clipTurn = (L, i) => (L[i].by || "") !== (L[i - 1]?.by || "");
 /* Notele autorului, despărțite: ce scrie pe ecran și ce se vede. */
-const CLIP_ECRAN =
-  /^(?:(?:(?:text|textul|titlu|subtitlu|scris) )?(?:pe )?ecran|text|titlu|subtitlu|overlay|on screen)$/;
+const CLIP_ECRAN = /(?:^| )ecran$|^(?:text|titlu|subtitlu|overlay|on screen)$/;
 function clipNotes(notes) {
   const out = { vezi: [], ecran: [] };
   for (const t of (notes || []).filter(txtOf)) {
-    const m = /^([^:]{1,25}):\s*(.+)$/s.exec(t);
+    const m =
+      /^([^:]{1,25}):\s*(.+)$/s.exec(t) || /^((?:text |scris |titlu )?pe ecran)\s+(.+)$/is.exec(t);
     if (m && CLIP_ECRAN.test(flatR(m[1]).trim())) out.ecran.push(m[2].trim());
     else
       out.vezi.push(
@@ -937,9 +933,10 @@ async function clipFisa(ctx, R) {
       [...clipLines(R.items), ...(R.vazut || []).map((x) => x.ce)].join("\n"),
       [...clipLines(clipItems(ctx)), ...(ctx.chk.notes || [])].join(" "),
     );
+    /* fără „de ce prinde”, sau cu unul care citează vorbe ce nu sunt în text, fișa e încă datoare; restul ei se păstrează */
+    if (!f?.prinde) ctx.why = "n-a venit întreagă";
     /* toate câmpurile, ca peste o fișă salvată înainte să nu rămână ceva din ea */
-    if (!f) throw { message: "n-a venit întreagă" };
-    return { prinde: "", lege: "", intreb: null, ...f };
+    return f && { prinde: "", lege: "", intreb: null, ...f };
   } catch (err) {
     clipMiss(ctx, err);
     return null;
@@ -1101,11 +1098,24 @@ async function stepRewrite(ctx, rest = false) {
               ...R,
               earlier: [clipEarlier(had), ...(had.earlier || [])].slice(0, 3),
             },
-    /* după fiecare cerere, ce a venit se salvează: o pagină închisă nu mai cere a doua oară */
+    /* ce mai trebuie pus lângă o variantă gata */
+    lacks = (R) =>
+      R.due
+        ? []
+        : [
+            ...(hasNew(R.items) && !Array.isArray(R.plus) ? ["citire"] : []),
+            ...(R.fisa?.prinde ? [] : ["fisa"]),
+          ],
+    /* După fiecare cerere, ce a venit se salvează: o pagină închisă nu mai cere a doua oară. Și varianta de filmat, înainte de
+       cele două cereri de lângă ea. */
     keep = (R) => {
-      const x = clipSoFar(ctx, R);
+      const x = R.due ? clipSoFar(ctx, R) : R;
       return ctx.keep?.({
-        rewrite: place({ ...x, ...clipCount(ctx, clipCheck(ctx, x.items)), lack: [] }),
+        rewrite: place({
+          ...x,
+          ...(Array.isArray(x.plus) ? {} : clipCount(ctx, clipCheck(ctx, x.items))),
+          lack: lacks(R),
+        }),
       });
     };
   ctx.why = "";
@@ -1125,7 +1135,7 @@ async function stepRewrite(ctx, rest = false) {
       if (R.due === due && !why)
         try {
           Object.assign(R, await step(ctx, R, ask));
-          if (R.due) await keep(R);
+          await keep(R);
         } catch (err) {
           rlMark(ctx, err);
           why = errMsg(err);
@@ -1137,17 +1147,18 @@ async function stepRewrite(ctx, rest = false) {
     }
     if (ready && !owed.includes("citire")) ctx.st("rewrite", "run", "Claude spune de ce prinde…");
     else ctx.st("rewrite", "run", "alt Claude citește varianta nouă…");
-    const [seen, fisa] = await Promise.all([
-      ready && !owed.includes("citire") ? {} : clipMeasure(ctx, R.items),
-      ready && !owed.includes("fisa") ? R.fisa : clipFisa(ctx, R),
+    /* cele două vin deodată; cea sosită prima nu o așteaptă pe a doua ca să fie salvată */
+    const got = (x) => {
+        Object.assign(R, x);
+        return R.due || !lacks(R).length ? null : keep(R);
+      },
+      half = R.fisa || null;
+    await Promise.all([
+      ready && !owed.includes("citire") ? 0 : clipMeasure(ctx, R.items).then(got),
+      ready && !owed.includes("fisa") ? 0 : clipFisa(ctx, R).then((f) => got({ fisa: f || half })),
     ]);
-    Object.assign(R, seen, { fisa, at: new Date().toISOString() });
-    R.lack = R.due
-      ? []
-      : [
-          ...(hasNew(R.items) && !Array.isArray(R.plus) ? ["citire"] : []),
-          ...(fisa ? [] : ["fisa"]),
-        ];
+    R.at = new Date().toISOString();
+    R.lack = lacks(R);
     A.rewrite = place(R);
     const n = R.items.length,
       k = R.items.filter((x) => x.schimbat).length;
@@ -1280,10 +1291,26 @@ function clipLeftOut(doc, it, seen) {
       ![...G10_A1, ...G10_B, ...G10_U].some((p) => hasPh(flatR(s), p))
     );
   });
-  /* ce scria pe ecran la el și nu mai scrie nicăieri: prețul sau adresa nu dispar pe tăcute */
+  /* Ce scria pe ecran la el și acum nici nu mai scrie, nici nu se aude: prețul, orele sau adresa nu dispar pe tăcute. Cifrele
+     se caută una câte una: „30 de lei” nu ține locul lui „45 lei”. */
+  const now = [...seen.map((x) => x.ce), ...it.map((x) => x.s)].join(" "),
+    flat = flatR(now),
+    tight = flat.replace(/ /g, ""),
+    vals = numVals(now),
+    roots = radacini(now);
   const signs = clipNotes(doc.notes).ecran.filter((t) => {
-    const mine = radacini(t);
-    return mine.length && comune(mine, shown).length < mine.length / 2;
+    const f = flatR(t),
+      nums = f.match(/\d+/g) || [],
+      mine = radacini(t).filter((w) => !/\d/.test(w));
+    if (!f.trim() || flat.includes(f)) return false;
+    return (
+      (!nums.length && !mine.length) ||
+      nums.some(
+        (n) =>
+          !flat.includes(` ${n} `) && !vals.includes(+n) && !(n.length > 2 && tight.includes(n)),
+      ) ||
+      comune(mine, roots).length < mine.length / 2
+    );
   });
   return [...said, ...signs.map((t) => `Pe ecran: ${t}`)];
 }

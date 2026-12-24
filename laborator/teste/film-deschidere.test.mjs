@@ -82,9 +82,9 @@ const final = {
   final: { ...last, schimbat: ["Întrebarea stă prima."] },
   lipsesc: ["ce culoare avea caietul"],
 };
-/* fișa: un citat care chiar e în deschiderea nouă, unul care nu e, și bucata care se poate tăia */
+/* fișa: un citat care chiar e în textul lui, unul care nu e, și bucata care se poate tăia */
 const card = {
-  prinde: "Aude „Unde dispare un lac” și vrea răspunsul.",
+  prinde: "Vede că apa nu mai e și vrea răspunsul.",
   pasi: [],
   ramane: "lacul dispărut peste noapte",
   bun: ["„Apa nu mai era.” te pune pe mal.", "„Vorbe pe care nu le-a spus nimeni.”"],
@@ -922,6 +922,50 @@ describe("fișa filmului", () => {
       assert.ok(!page.failedF(one.doc).includes("open"));
     }
   });
+  it("o fișă fără „de ce prinde” nu trece drept venită; ce a adus rămâne până vine întreagă", async () => {
+    for (const bad of [
+      { ...card, prinde: undefined },
+      { ...card, prinde: "Aude „Vorbe care nu sunt în text” și rămâne." },
+      {},
+    ]) {
+      const one = lake();
+      await one.run("stepOpenF", { ...good, fișa: bad });
+      const had = one.A.open.main.t;
+      assert.equal(one.state("open").s, "err");
+      assert.equal(one.A.open.fisa.ramane, bad.ramane || "");
+      assert.ok(page.failedF(one.doc).includes("open"));
+      assert.deepEqual(await one.run("stepOpenF", { fișa: () => broken("") }), ["fișa"]);
+      assert.equal(one.A.open.fisa.ramane, bad.ramane || "");
+      assert.deepEqual(await one.run("stepOpenF", good), ["fișa"]);
+      assert.deepEqual(
+        [one.state("open").s, one.A.open.main.t, one.A.open.fisa.prinde, one.A.open.lack],
+        ["ok", had, card.prinde, undefined],
+      );
+    }
+  });
+  it("pagina închisă după orice cerere: cererile plătite nu se mai fac o dată", async () => {
+    const one = lake(),
+      saved = [];
+    one.keep = async () => void saved.push(JSON.parse(JSON.stringify(one.A)));
+    const steps = await one.run("stepOpenF", good);
+    assert.deepEqual(steps, ["variantele", "omul", "omul", "finala", "legătura", "fișa"]);
+    const left = [
+      ["omul", "omul", "finala", "legătura", "fișa"],
+      ["finala", "legătura", "fișa"],
+      ["legătura", "fișa"],
+      ["fișa"],
+    ];
+    assert.equal(saved.length, left.length);
+    for (const [i, A] of saved.entries()) {
+      const later = lake();
+      A.state.open = { s: "err", m: "x" };
+      Object.assign(later.A, A);
+      assert.ok(page.failedF(later.doc).includes("open"));
+      assert.deepEqual(await later.run("stepOpenF", good), left[i]);
+      assert.equal(later.state("open").s, "ok");
+      if (i > 1) assert.equal(later.A.open.main.t, one.A.open.main.t);
+    }
+  });
   it("un film salvat ca reușit, dar fără fișă, o poate cere; unul de dinainte de fișă e gata cum e", async () => {
     const one = lake();
     await one.run("stepOpenF", good);
@@ -1073,9 +1117,9 @@ describe("când se oprește pe drum", () => {
 });
 
 describe("deschiderea aleasă și restul textului", () => {
-  const ready = async () => {
+  const ready = async (fișa = card) => {
     const one = lake();
-    await one.run("stepOpenF", good);
+    await one.run("stepOpenF", { ...good, fișa });
     return one;
   };
   // „JOI” scrie doar în titlul capitolului: fără el, al doilea Claude credea că ziua e inventată și arunca deschiderea.
@@ -1170,7 +1214,7 @@ describe("deschiderea aleasă și restul textului", () => {
   it("dacă varianta aleasă schimba un fapt, îi ia locul cea dinainte, apoi alta curată, apoi textul autorului", async () => {
     const no = (from) => (prompt) =>
       `${same(prompt)}\n${lines(...from.map((i) => ({ i, v: "altfel", de_ce: "altă oră" })))}`;
-    const one = await ready();
+    const one = await ready({ ...card, prinde: "Aude „Unde dispare un lac” și vrea răspunsul." });
     await one.run("stepRewriteF", { textul: nothing, verificarea: no([1]) });
     assert.equal(one.A.open.main.t, pier.text);
     assert.equal(one.A.open.fell, "altă oră");

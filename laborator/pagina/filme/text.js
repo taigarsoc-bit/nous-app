@@ -159,15 +159,16 @@ const whoLine = (l) => {
   const c = l ? l.indexOf(":", /^\W*\d{1,2}:\d{2}(?::\d{2})?/.exec(l)?.[0].length) : -1;
   return c > 0 && c < 140 && !/\s{3}/.test(l.slice(0, c)) ? l.match(F_WHO) : null;
 };
+/* un rol sau un prenume știut: „Vecina”, „Maria”, „Maria de la pod” */
+const isWhoF = (n) =>
+  F_ROLE.test(keyR(n)) ||
+  [n.split(/\s+/)[0], n.split(/\s+/).at(-1)].some((w) => F_NAMES.has(keyR(w)));
 function filmSpeakers(L) {
   const at = new Map(),
     cnt = new Map(),
     talk = new Map(),
     add = (m, k) => m.set(k, (m.get(k) || 0) + 1);
   const link = (w) => /^(?:cu|din|de|la|lui|al|ai|pe|un|o)$/.test(foldR(w || ""));
-  const isWho = (n) =>
-    F_ROLE.test(keyR(n)) ||
-    [n.split(/\s+/)[0], n.split(/\s+/).at(-1)].some((w) => F_NAMES.has(keyR(w)));
   /* „MIHAI” sau „**Ion**”, singur pe rând, deasupra vorbelor lui: un nume revine, un titlu nu */
   const solo = L.map((l, i) => {
       const m =
@@ -181,7 +182,7 @@ function filmSpeakers(L) {
     times = new Map();
   for (const m of solo) if (m) add(times, keyR(m[2]));
   const back = (m) => times.get(keyR(m[2])) > 1,
-    play = solo.some((m) => m && back(m) && isWho(m[2]));
+    play = solo.some((m) => m && back(m) && isWhoF(m[2]));
   L.forEach((l, i) => {
     /* „MIHAI – Bună.”: cu linie, doar dacă numele e scris cu majuscule și revine */
     const dash =
@@ -189,7 +190,7 @@ function filmSpeakers(L) {
       m =
         whoLine(l) ||
         dash ||
-        (play && solo[i] && (back(solo[i]) || isWho(solo[i][2])) ? solo[i] : null);
+        (play && solo[i] && (back(solo[i]) || isWhoF(solo[i][2])) ? solo[i] : null);
     if (!m) return;
     const [, bold = "", n0, rest] = m,
       name = n0.replace(/\s+/g, " "),
@@ -198,7 +199,7 @@ function filmSpeakers(L) {
     if (!k || CONTENT_LABELS.has(k) || NOTE_LABELS.has(k) || F_LABEL.test(name)) return;
     if (F_STEP.test(name) || F_SAYS_END.test(k)) return;
     const role = F_ROLE.test(k),
-      sure = isWho(name);
+      sure = isWhoF(name);
     if (!role && (/\d$/.test(k) || (!sure && F_THING.test(k)))) return;
     /* „Baterie: ține o zi” e o etichetă, nu un om: cine vorbește începe cu literă mare */
     const big = !rest || /^[„“«"'(\[…–—*_-]*\s*\p{Lu}/u.test(rest);

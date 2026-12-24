@@ -107,7 +107,7 @@ function foldHtml(doc, id, title, body, key = "") {
 function mineHtml(doc) {
   const text = txtOf(doc.raw) || clipLines(clipOldLines(doc)).join("\n");
   return text
-    ? `<details data-raw><summary>Textul tău, așa cum l-ai pus</summary><div class="newscript" style="white-space:pre-wrap">${esc(text)}</div></details>`
+    ? `<details data-raw><summary>${doc.scriptFrom === "vidIQ" ? "Scriptul scos de Claude din descrierea vidIQ" : txtOf(doc.raw) ? "Textul tău, așa cum l-ai pus" : "Textul tău, pe propoziții"}</summary><div class="newscript" style="white-space:pre-wrap">${esc(text)}</div></details>`
     : "";
 }
 const clipOldLines = (doc) =>
@@ -733,11 +733,8 @@ async function submitClip() {
       const ex = await S.db.doc("clips/" + slug).get();
       if (ex.exists) {
         const o = ex.data() || {};
-        doc.real = isObj(o.real) ? o.real : {};
-        const ol = (Array.isArray(o.links) ? o.links : []).filter(isObj);
-        doc.links = ol.concat(doc.links.filter((l) => !ol.some((x) => x.url === l.url)));
+        Object.assign(doc, { real: {}, ...othersOf(o, lk.ok) });
         if (Array.isArray(o.analysisHistory)) doc.analysisHistory = o.analysisHistory;
-        if (o.lessons != null) doc.lessons = o.lessons;
         if (!doc.thumb && o.thumb) doc.thumb = o.thumb;
         if (doc.dur == null && o.dur != null) doc.dur = o.dur;
         kept = "; cifrele reale de dinainte au rămas";
@@ -754,19 +751,7 @@ async function submitClip() {
         };
       ready = true;
     };
-    /* După prima salvare, cifrele reale și lecțiile le poate scrie și altcineva cât încă se lucrează aici: nu le mai atinge. */
-    let there = false;
-    const write = async (d) => {
-      const { real, lessons, ...rest } = d;
-      if (there) await clipWrite(slug, rest);
-      else
-        await S.db
-          .doc("clips/" + slug)
-          .set(
-            JSON.parse(JSON.stringify({ ...rest, real, ...(lessons != null ? { lessons } : {}) })),
-          );
-      there = true;
-    };
+    const write = putFirst("clips/" + slug, doc, lk.ok);
     if (S.db)
       try {
         await before();
@@ -774,7 +759,7 @@ async function submitClip() {
         midSave(ctx, err);
       }
     if (ready)
-      ctx.keep = async (more) => {
+      ctx.keep = saveLine(async (more) => {
         /* peste o analiză dinainte se scrie abia când are ce să-i ia locul */
         if (over && !more && !clipBegan(A)) return;
         try {
@@ -785,7 +770,7 @@ async function submitClip() {
           if (half) half = PART_OK;
           midSave(ctx, err);
         }
-      };
+      });
     /* 2 regulile generale, 3 fișa (cu imaginile), 4 psihologia, 5 datele tale, 6 sfaturile, 7 spectatorii */
     await runClip(ctx);
     /* 8 salvarea (înainte de calibrare, ca o calibrare lungă să nu țină clipul nesalvat) */
@@ -847,7 +832,10 @@ async function runClip(ctx) {
   await keep();
   await stepPanel(ctx);
 }
-const clipBegan = (A) => RUN_C.some((k) => A.state?.[k]?.s === "ok");
+/* a venit ceva de păstrat, chiar dacă pasul n-a mers până la capăt */
+const clipBegan = (A) =>
+  RUN_C.some((k) => A.state?.[k]?.s === "ok") ||
+  [A.psych?.items, A.rewrite?.alts, A.panel?.personas].some((L) => L?.length);
 /* cadrele, salvate înainte de cererile lungi: o reluare are nevoie de ele, iar videoul nu se mai poate citi după ce închizi pagina */
 async function clipPics(doc, ctx) {
   if (!S.assets || !ctx.frames?.length) return;
@@ -887,6 +875,30 @@ async function putWhole(path, up) {
   await S.db.doc(path).set({ ...now.data(), ...JSON.parse(JSON.stringify(up)) });
 }
 const clipWrite = (slug, up) => putWhole("clips/" + slug, up);
+/* Cifrele reale, lecțiile și linkurile le poate scrie și altcineva (alt telefon, verificarea de fiecare zi) cât se lucrează aici. */
+const othersOf = (o, typed) => {
+  const L = hObjs(o.links);
+  return {
+    ...(isObj(o.real) ? { real: o.real } : {}),
+    ...(o.lessons != null ? { lessons: o.lessons } : {}),
+    links: L.concat(typed.filter((l) => !L.some((x) => x.url === l.url))),
+  };
+};
+/* Salvările unei analize noi. Prima scrie documentul întreg, iar ce e al altora se citește din bază chiar înainte, nu de la
+   începutul analizei; următoarele nu mai ating ce e al altora. doc = documentul de pe ecran, care le arată și el. */
+function putFirst(path, doc, typed) {
+  let there = false;
+  return async (d) => {
+    const { real, lessons, links, draft, ...rest } = JSON.parse(JSON.stringify(d)),
+      now = await S.db.doc(path).get();
+    if (there && now.exists) return S.db.doc(path).set({ ...now.data(), ...rest });
+    if (now.exists) Object.assign(doc, othersOf(now.data() || {}, typed));
+    const own = { real, lessons, links, draft, ...rest };
+    for (const k of ["real", "lessons", "links"]) if (doc[k] != null) own[k] = doc[k];
+    await S.db.doc(path).set(JSON.parse(JSON.stringify(own)));
+    there = true;
+  };
+}
 
 /* ---------- reluarea: ce a picat, sau o analiză veche refăcută cu versiunea nouă (fără să mai încarci clipul) ---------- */
 document.addEventListener("click", (e) => {
@@ -1005,7 +1017,7 @@ async function rerun(src, mode) {
           message: `Analiza n-a pornit: cea dinainte nu s-a putut pune la „Analize mai vechi” (${whyF(err)}), iar peste ea nu scriu. A rămas cum era.`,
         };
       }
-    ctx.keep = async (more) => {
+    ctx.keep = saveLine(async (more) => {
       if (all && old && !more && !clipBegan(A)) return;
       try {
         const h = halfClip(doc, more);
@@ -1018,7 +1030,7 @@ async function rerun(src, mode) {
         if (half) half = PART_OK;
         midSave(ctx, err);
       }
-    };
+    });
     if (all) {
       await runClip(ctx);
       if (old && !clipBegan(A))

@@ -118,8 +118,11 @@ export function film(raw, extra = {}) {
     answers = given;
     asked.length = 0;
     const ctx = page.mkCtxF(doc, { web: true });
+    ctx.keep = one.keep;
     await page[step](ctx, ...args);
     return asked.map((x) => x.step);
   };
-  return { doc, asked, run, A: doc.analysis, state: (k) => doc.analysis.state[k] };
+  /* keep = ce face pagina la fiecare salvare din mers */
+  const one = { doc, asked, run, A: doc.analysis, state: (k) => doc.analysis.state[k] };
+  return one;
 }

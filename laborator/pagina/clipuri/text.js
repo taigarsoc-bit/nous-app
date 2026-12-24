@@ -27,6 +27,15 @@ const NOTE_LABELS = new Set([
   "ecran",
   "text",
   "text pe ecran",
+  "textul pe ecran",
+  "pe ecran",
+  "scris pe ecran",
+  "scrie pe ecran",
+  "apare pe ecran",
+  "titlu pe ecran",
+  "titlul pe ecran",
+  "subtitlu pe ecran",
+  "cta pe ecran",
   "titlu",
   "subtitlu",
   "b roll",
@@ -95,6 +104,56 @@ const CONTENT_LABELS = new Set([
   "motivul",
   "de ce",
 ]);
+/* „Pe ecran: 45 lei”: începutul rândului spune că e o notă */
+const isNote = (t) => {
+  const m = /^\s*([^:]{1,25}):/.exec(t);
+  return !!m && NOTE_LABELS.has(flatR(m[1]).trim());
+};
+/* „Mama: …”, „Doamna de la bancă: …”, „Vânzătorul (plictisit de tot): …”; vorbele pot sta și pe rândul de dedesubt */
+const CLIP_SAY =
+    /^[*_]{0,3}(\p{L}[\p{L}\d.'’-]*(?:\s+[\p{L}\d.'’-]+){0,4})\s*(?:\(([^()]{1,60})\))?\s*[*_]{0,3}:[*_]{0,3}(?:\s+(.*))?$/u,
+  /* „Eu: …”, „Ea: …”, „Eu la 20 de ani: …” */
+  CLIP_ME = /^(?:eu|tu|el|ea|noi|voi|ei|ele)(?: |$)/,
+  /* orice etichetă scurtă, și una pe care n-o înțeleg */
+  CLIP_TAG = /^[^:.!?]{1,45}:(?:\s|$)/;
+const clipSayer = (l) => {
+  const m = CLIP_SAY.exec(l),
+    k = m && keyR(m[1]);
+  return k && !CONTENT_LABELS.has(k)
+    ? { k, x: m[1], how: m[2]?.trim() || "", t: (m[3] || "").trim() }
+    : null;
+};
+/* Care etichete sunt oameni. Un rol, un prenume sau „eu” e om dacă revine sau dacă vorbește cu unul care revine; alt cuvânt
+   („Țuțu”, „Chelnerul”), doar dacă revine într-o discuție. „Aspiratorul 1”, „Ora 10”, „Preț” și ce nu e limpede rămân în
+   propoziție, cum le-a scris autorul: numele oamenilor nu se rostesc, ale lucrurilor da. */
+function clipTalkers(rows, known) {
+  const by = new Map(),
+    R = rows.filter(Boolean);
+  for (const r of R) by.set(r.k, [...(by.get(r.k) || []), r]);
+  const sure = (r) => CLIP_ME.test(r.k) || (isWhoF(r.x) && (!/\d/.test(r.k) || F_ROLE.test(r.k))),
+    /* „Bărbații: uită. Femeile: țin minte.” spune ceva despre ei; o replică începe cu literă mare sau întreabă */
+    loud = (L) =>
+      L.filter(({ x, t }) => !t || /^\p{Ll}/u.test(x) || !/^\p{Ll}/u.test(t) || /[!?]\W*$/.test(t))
+        .length *
+        2 >=
+      L.length,
+    name = ({ k, x }) =>
+      /^\p{Lu}[^\d]*$/u.test(x) && !F_THING.test(k) && !F_LABEL.test(x) && !F_STAGE.test(k),
+    L = [...by.values()].filter((l) => loud(l) && !F_SAYS_END.test(l[0].k)),
+    back = L.filter((l) => l.length > 1),
+    talk = back.some((l) => sure(l[0])),
+    often = new Set(back.filter(([r]) => sure(r) || name(r)).map(([r]) => r.k)),
+    /* cineva întreabă și altcineva răspunde */
+    asked = R.some(
+      (r, i) =>
+        /\?\W*$/.test(r.t) && often.has(r.k) && often.has(R[i + 1]?.k) && R[i + 1].k !== r.k,
+    );
+  return new Set([
+    ...known.keys(),
+    ...L.filter(([r]) => sure(r) && (talk || known.size)).map(([r]) => r.k),
+    ...(talk || asked || known.size ? often : []),
+  ]);
+}
 /* P: ce se rostește, rândurile, cine le spune, notele de imagine, dialogul. who = numele știute deja, când se citește un text
    nou scris după un dialog: acolo ajunge ca un om să vorbească o singură dată. */
 function prepScript(raw, who = []) {
@@ -117,7 +176,9 @@ function prepScript(raw, who = []) {
       return " ";
     })
     .replace(/\(([^()]*)\)/g, (m, x) =>
-      words(x).length <= 2 && /^\s*\p{Ll}/u.test(x) ? (notes.push(x.trim()), " ") : m,
+      (words(x).length <= 2 && /^\s*\p{Ll}/u.test(x)) || isNote(x)
+        ? (notes.push(x.trim()), " ")
+        : m,
     );
   const clean = [],
     voices = new Map();
@@ -157,41 +218,23 @@ function prepScript(raw, who = []) {
     }
     clean.push(l.trim());
   }
-  const spk = (l) => {
-    /* și „Client 1:” sau „Dl. Pop:” */
-    const m = l.match(/^\s*(\p{Lu}[\p{L}\d.'-]*(?:\s+[\p{L}\d.'-]+){0,2})\s*:\s+(?=\S)/u);
-    return m ? m[1] : null;
-  };
-  const only = (l) => {
-    const m = l.match(/^(\p{Lu}[\p{L}\d.' -]{0,30}):$/u);
-    return m ? m[1] : null;
-  };
-  const isContent = (x) =>
-    CONTENT_LABELS.has(
-      foldR(x)
-        .replace(/[^a-z0-9]+/g, " ")
-        .trim(),
-    );
-  const cnt = {};
-  for (const l of clean) {
-    const x = spk(l) || only(l);
-    if (x && !isContent(x)) cnt[foldR(x)] = (cnt[foldR(x)] || 0) + 1;
-  }
+  const known = new Map(who.map((w) => [keyR(w), w])),
+    rows = clean.map((l) => l && clipSayer(l)),
+    people = clipTalkers(rows, known),
+    times = (k) => rows.filter((r) => r?.k === k).length,
+    /* același om scris „MAMA” și „Mama” rămâne unul */
+    named = (x, k = keyR(x)) => known.get(k) || rows.find((r) => r?.k === k)?.x || x;
+  /* unul singur cu numele în față nu e o discuție: rândurile rămân cum sunt */
+  if (!who.length && people.size + (voices.size ? 1 : 0) < 2) people.clear();
   const out = [],
-    /* by[i] = cine spune rândul out[i]; ține și la rândurile de sub el, până la alt nume sau la un rând gol */
-    by = [];
-  const names = new Map(),
-    known = new Map(who.map((w) => [foldR(w), w])),
-    isName = (x) => !isContent(x) && (known.has(foldR(x)) || cnt[foldR(x)] >= 2);
+    /* by[i] = cine spune rândul out[i]; ține și la rândurile de sub el, până la altă etichetă sau la un rând gol */
+    by = [],
+    /* rândurile care încep cu o etichetă ce revine: nu se lipesc de cel dinainte */
+    tag = [];
+  const names = new Set();
   let labeled = 0,
     now = "",
     said = false;
-  const turn = (x) => {
-    names.set(foldR(x), (names.get(foldR(x)) || 0) + 1);
-    labeled++;
-    now = known.get(foldR(x)) || x;
-    said = false;
-  };
   clean.forEach((l, i) => {
     if (!l) {
       out.push("");
@@ -199,26 +242,27 @@ function prepScript(raw, who = []) {
       if (said) now = "";
       return;
     }
-    if (voices.has(i)) now = known.get(foldR(voices.get(i))) || voices.get(i);
-    const o = only(l);
-    if (o && isName(o)) return turn(o);
-    const x = spk(l);
-    if (x && isName(x)) {
-      turn(x);
-      l = l.slice(l.indexOf(":") + 1).trim();
-    } else if ((x || o) && !isContent(x || o))
-      now = ""; /* un nume spus o dată rămâne în text, cu vorbele lui după el */
-    if (l) {
-      out.push(l);
-      by.push(now);
-      said = true;
-    }
+    if (voices.has(i)) now = named(voices.get(i));
+    const r = rows[i];
+    if (r && people.has(r.k)) {
+      names.add(r.k);
+      labeled++;
+      now = named(r.x);
+      said = false;
+      const how = r.how && `${now}: ${r.how}`;
+      if (how && !notes.includes(how)) notes.push(how);
+      l = r.t;
+      if (!l) return;
+    } else if (CLIP_TAG.test(l) && !CONTENT_LABELS.has(keyR(l.split(":")[0])))
+      now =
+        ""; /* nu știu sigur că e un om: rândul rămâne cum e scris, nu trece în gura celui dinainte */
+    tag[out.length] = !!r && times(r.k) > 1;
+    out.push(l);
+    by.push(now);
+    said = true;
   });
   const nonEmpty = out.filter(Boolean).length,
-    most = who.length ? 1 : 2;
-  const dialog =
-    [...names.values()].filter((v) => v >= most).length >= 2 &&
-    labeled >= Math.max(2, nonEmpty / 2);
+    dialog = names.size >= 2 && labeled >= Math.max(2, nonEmpty / 2);
   /* „Voce:” pusă la un text spus de un singur om nu e un nume de păstrat */
   if (!names.size && !who.length) by.fill("");
   /* lipirea rândurilor: un rând continuă pe următorul dacă nu se termină cu punct și următorul începe cu literă mică */
@@ -243,7 +287,7 @@ function prepScript(raw, who = []) {
       of = by[i];
       continue;
     }
-    if (ends(cur) || starts(l) || by[i] !== of) {
+    if (ends(cur) || starts(l) || tag[i] || by[i] !== of) {
       segs.push({ t: cur, j: joined, by: of });
       cur = l;
       of = by[i];
@@ -1120,10 +1164,15 @@ const PLATFORMS = [
 ];
 /* opts: {keyword, platforms:[...], dur} */
 function checkScript(raw, opts = {}) {
-  const P = prepScript(raw, opts.who);
-  const segs = P.segs.flatMap((sg) =>
-    splitLine(sg.t).map((s, i, a) => ({ s, j: sg.j && a.length === 1, by: sg.by })),
-  );
+  /* rows = propozițiile unei analize salvate, cu omul fiecăreia: rămân exact cele numerotate atunci */
+  const P = opts.rows
+      ? { notes: [], dialog: new Set(opts.rows.map((x) => x.by).filter(Boolean)).size > 1 }
+      : prepScript(raw, opts.who),
+    segs =
+      opts.rows ||
+      P.segs.flatMap((sg) =>
+        splitLine(sg.t).map((s, i, a) => ({ s, j: sg.j && a.length === 1, by: sg.by })),
+      );
   const sents = segs.map((x) => x.s),
     /* cine spune fiecare propoziție; lipsește când textul n-are nume în față */
     by = segs.some((x) => x.by) ? { by: segs.map((x) => x.by) } : {};

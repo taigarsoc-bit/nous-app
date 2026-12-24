@@ -3302,10 +3302,10 @@ function filmSlug(title, day) {
   const name = t.length > 80 ? `${t.slice(0, 72)}-${k.toString(36)}` : t || "fara-titlu";
   return `film-${name}-${day.replace(/-/g, "")}`;
 }
-/* copia salvată la jumătate: pașii nefăcuți sau neterminați rămân de reluat */
-const halfFilm = (doc) => {
+/* copia salvată la jumătate: pașii nefăcuți sau neterminați rămân de reluat; more = ce a venit deja dintr-un pas neterminat */
+const halfFilm = (doc, more) => {
   const d = JSON.parse(JSON.stringify(doc));
-  d.analysis.partial = true;
+  Object.assign(d.analysis, JSON.parse(JSON.stringify(more || {})), { partial: true });
   for (const k of RUN_F) {
     const x = d.analysis.state[k];
     if (!x || x.s === "run")

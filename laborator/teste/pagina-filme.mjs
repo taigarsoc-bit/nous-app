@@ -247,6 +247,50 @@ export function filmCases({ check, open, done, again, failed, analyse, film }) {
       await done(tab);
     },
   );
+  check(
+    "film lung: închis cât vine explicația deschiderii, se cere doar ea; cifrele scrise între timp rămân",
+    async () => {
+      const tab = await open("?ms=5"),
+        head = "Stai lângă cineva care a făcut filmul",
+        real = { ctr: 4.2 };
+      await tab.evaluate(
+        ([begin, r]) => {
+          window.__ANSWER = (p) => {
+            const [doc] = Object.values(window.__DB.films || {});
+            if (p.startsWith("Ești psiholog") && doc) doc.real = r;
+            return p.startsWith(begin) ? new Promise(() => {}) : undefined;
+          };
+        },
+        [head, real],
+      );
+      await tab.evaluate(() => (document.querySelector("#newBox").open = true));
+      await tab.locator(".seg label").nth(1).click();
+      await tab.fill("#nTitle", NAME);
+      if (await tab.locator("#nDay").isVisible()) await tab.fill("#nDay", "2026-01-15");
+      await tab.fill("#nScript", film);
+      await tab.click("#bGo");
+      await tab.waitForFunction(
+        (begin) => window.__PROMPTS.some((p) => p.startsWith(begin)),
+        head,
+        { timeout: 30000 },
+      );
+      await tab.waitForTimeout(150);
+      const db = await tab.evaluate(() => JSON.parse(JSON.stringify(window.__DB))),
+        [doc] = Object.values(db.films);
+      await tab.close();
+      assert.deepEqual(doc.real, real);
+      assert.deepEqual(doc.analysis.open.lack, ["de ce prinde textul nou"]);
+      const later = await open("?ms=5", true, { db });
+      await again(later, "failed");
+      const now = await later.evaluate(() => window.__PROMPTS.slice());
+      assert.ok(now[0].startsWith(head), now[0].slice(0, 80));
+      const A = await saved(later);
+      assert.deepEqual([A.open.main.t, A.partial], [doc.analysis.open.main.t, undefined]);
+      assert.ok(A.open.fisa.prinde);
+      assert.deepEqual(await failed(later, "films"), []);
+      await done(later);
+    },
+  );
   check("film lung: după „Continuă analiza”, filmul nu mai apare oprit la jumătate", async () => {
     const tab = await open("?ms=5");
     await tab.evaluate(() => {
