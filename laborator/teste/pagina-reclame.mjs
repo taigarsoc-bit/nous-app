@@ -440,6 +440,10 @@ export function adCases({ check, open, idle, done, again, failed, analyse, clip 
       await again(tab, "failed");
       assert.deepEqual(await failed(tab, "ads"), []);
       if (REST[mode]) assert.equal((await calls(tab)) - before, REST[mode]);
+      // Copiile de pe drum se scriu întregi: unite cu ce era, un pas terminat ar rămâne scris ca nefăcut.
+      assert.ok(
+        !(await tab.evaluate(() => window.__WRITES)).some((x) => x.startsWith("update ads/")),
+      );
       const { analysis } = await saved(tab);
       assert.equal(analysis.partial, undefined);
       assert.equal(analysis.panel.n, 100);
@@ -564,6 +568,7 @@ export function adCases({ check, open, idle, done, again, failed, analyse, clip 
     await again(tab, "all");
     assert.match(await tab.innerText("#resCard [role=alert]"), /a rămas analiza dinainte/);
     assert.equal(await tab.innerText("#sec-rewrite"), before);
+    assert.equal((await saved(tab)).analysis.partial, undefined);
     await tab.evaluate(() => (window.__LIMIT = false));
     await again(tab, "all");
     await tab.evaluate(() => (document.querySelector("details[data-old]").open = true));

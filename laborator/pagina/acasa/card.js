@@ -861,13 +861,14 @@ function fPlus(doc, yes) {
     Object.assign(x, next);
     R.alts = settled;
   } else if (alt) {
-    R.main = alt;
+    /* baza de date unește ce e nou cu ce era, deci ce nu mai e se scrie gol, nu se șterge */
+    R.main = { ...Object.fromEntries(Object.keys(x).map((k) => [k, null])), ...alt };
     R.alts = [
       ...settled.filter((y) => y !== alt),
       { ...x, no: [`„${p.t}”, iar tu ai spus că nu e așa`] },
     ];
     /* alegerea și schimbările erau despre varianta plecată */
-    for (const k of ["fisa", "omul", "changed"]) delete R[k];
+    Object.assign(R, { fisa: null, omul: null, changed: null });
   } else
     return {
       no: "Fără asta nu mai rămâne nimic din variantă. Scrie-mi cum e de fapt și o schimb.",
@@ -876,7 +877,11 @@ function fPlus(doc, yes) {
   R.zis = zis;
   /* fișa cita poate chiar vorbele plecate */
   if (isObj(R.fisa))
-    R.fisa = fisaAcum({ ...R.fisa, pasi: Array.isArray(R.fisa.pasi) ? R.fisa.pasi : [] }, adNow(R));
+    R.fisa = {
+      prinde: "",
+      lege: "",
+      ...fisaAcum({ ...R.fisa, pasi: Array.isArray(R.fisa.pasi) ? R.fisa.pasi : [] }, adNow(R)),
+    };
   return { ok: true, spune: "Am scos-o." };
 }
 /* „Nu știu”, scris în căsuță, e același lucru cu butonul de lângă ea. Cu o cifră după el nu se ghicește ce a vrut. */

@@ -187,6 +187,33 @@ describe("răspunsul la întrebarea de pe fișă", () => {
     assert.equal(noua.copie, "Pleci la birou?\nRucsac de oraș, 119 lei.");
     assert.deepEqual([noua.alte, intreb?.k === "plus"], [[], false]);
   });
+  it("ce a plecat nu se întoarce din baza de date, care unește ce e nou cu ce era", () => {
+    const merge = (was, now) => {
+      const whole = (v) => !!v && typeof v === "object" && !Array.isArray(v);
+      for (const [k, v] of Object.entries(now))
+        was[k] = whole(v) && whole(was[k]) ? merge(was[k], v) : v;
+      return was;
+    };
+    const wool = { t: "căptușit cu lână", q: "Are lână?" },
+      alt = { idea: "b", head: "Pleci la birou?", body: "119 lei." };
+    for (const head of ["Rucsac căptușit cu lână", "Pe umăr"]) {
+      const main = { idea: "a", head, body: "Rucsac căptușit cu lână. 119 lei.", plus: [wool] },
+        doc = claim({ ...main, why: "x", onImage: "119 lei" }, [alt]);
+      Object.assign(doc.analysis.rewrite, {
+        omul: { win: "autor", n: 3 },
+        changed: ["Am pus lâna sus."],
+        fisa: { prinde: "La „căptușit cu lână” se încălzește.", lege: "concret", pasi: [] },
+      });
+      const next = home.hTidy(structuredClone(doc));
+      assert.ok(home.fApply(next, "plus", "nu").ok);
+      const { price, confirm, analysis } = JSON.parse(JSON.stringify(next)),
+        saved = merge(structuredClone(doc), { price, confirm, analysis });
+      assert.deepEqual(home.hCard(saved), home.hCard(next));
+      assert.equal(home.hCard(saved).prinde, null);
+      assert.doesNotMatch(home.hCardText(home.hCard(saved)), /lână/);
+      assert.equal(home.secRewriteR(saved), home.secRewriteR(next));
+    }
+  });
   it("dacă textul lui a câștigat, dar i-a luat locul altă idee, fișa nu mai zice că e al lui", () => {
     const wool = { t: "Rucsac cu lână", q: "Are lână?" },
       doc = claim(
