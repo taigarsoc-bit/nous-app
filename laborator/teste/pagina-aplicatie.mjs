@@ -495,14 +495,18 @@ export function appCases({ check, open, browser, page, atlas, laws }) {
       };
       const kept = [];
       let refused = "";
-      for (let i = 0; i < 25; i++)
-        await db
-          .doc(`ads/d${i}`)
-          .set({ text: noise(200_000) })
-          .then(
-            () => kept.push(`ads/d${i}`),
-            (e) => (refused = e.code),
-          );
+      /* din ce în ce mai mici, până nu mai încape nici o discuție scurtă: altfel, ce rămâne liber ține de noroc */
+      for (const size of [200_000, 20_000, 2_000, 500])
+        for (let i = 0, fits = true; fits && i < 25; i++) {
+          const id = `ads/d${size}-${i}`;
+          fits = await db
+            .doc(id)
+            .set({ text: noise(size) })
+            .then(
+              () => kept.push(id) > 0,
+              (e) => ((refused = e.code), false),
+            );
+        }
       const seen = (await db.collection("ads").get()).docs.map((d) => `ads/${d.id}`);
       const { upload } = await window.claude.use("assets");
       const image = new Blob([new Uint8Array(4_000_000)], { type: "image/png" });
@@ -510,10 +514,10 @@ export function appCases({ check, open, browser, page, atlas, laws }) {
     });
     assert.equal(said.refused, "quota_exceeded");
     assert.equal(said.image, "quota_exceeded");
-    assert.ok(said.kept.length > 2 && said.kept.length < 25);
+    assert.ok(said.kept.length > 2 && said.kept.length < 60);
     assert.deepEqual(said.seen.sort(), said.kept.sort());
     const disk = Object.keys(await onDisk(tab, "documente")).filter((id) => /^ads\//.test(id));
-    assert.deepEqual(disk.sort(), said.kept);
+    assert.deepEqual(disk.sort(), said.kept.sort());
     assert.deepEqual(await onDisk(tab, "poze"), {});
     // Discuția nu se mai poate salva: pagina o spune, iar răspunsul rămâne pe ecran.
     await say(tab, ASK);
