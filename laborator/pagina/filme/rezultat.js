@@ -267,7 +267,7 @@ function secOpenF(doc, live) {
   const V = P.filter((p) => isObj(p.omul)),
     alts = P.flatMap((p) => hObjs(p.alts).map((v, k) => ({ p, v, k }))).filter((x) => x.v.t),
     miss = (Array.isArray(O.miss) ? O.miss : []).filter(Boolean),
-    cap = capF(O.cap),
+    cap = capF(O.cap) || fBrainIn(doc),
     no = hObjs(O.refused),
     tab = (p) => (p.a === 1 ? "Deschiderea" : "Finalul"),
     said = (p) =>
@@ -282,7 +282,7 @@ function secOpenF(doc, live) {
         ),
       ].join("");
   return `${Array.isArray(O.lack) && O.lack.length && !live ? halfNote(doc, live, `Nu e totul gata: lipsește ${esc(O.lack.join(", "))}.`) : ""}${P.map((p) => openPartHtml(doc, p, live, p === V[0])).join("")}
- ${cap ? `<h4>Ce se întâmplă în capul lui</h4>${cap}` : ""}
+ ${cap ? `${/^<section/.test(cap) ? "" : "<h4>Ce se întâmplă în capul lui</h4>"}${cap}` : ""}
  ${miss.length ? `<h4>Și mai tare, dacă e adevărat</h4><ul class="lessons">${miss.map((x) => `<li>${esc(x)}</li>`).join("")}</ul><p class="small">Le știi doar tu. Dacă ai una, pune-o în text și analizează din nou.</p>` : ""}
  ${alts.length ? `<details><summary>Celelalte variante (${alts.length})</summary>${alts.map(({ p, v, k }) => `<div class="adv"><b>${tab(p)}: ${dot(v.idea || "fără nume")}</b>${openTextF(v.t)}${v.q ? `<p class="small"><b>De verificat:</b> ${dot(v.q)}</p>` : ""}${openRowF(doc, `${p.a === 1 ? 0 : 1}-${k}`)}</div>`).join("")}</details>` : ""}
  <details><summary>${P.length > 1 ? "Deschiderea și finalul tău, așa cum erau" : `${tab(P[0])} de dinainte`}</summary>${P.map((p) => `<div class="adv"><b>${tab(p)}</b><p>${esc(p.old || "")}</p>${p.strong ? `<div class="small"><b>Rândul tău cel mai tare:</b> „${esc(p.strong)}”</div>` : ""}</div>`).join("")}</details>

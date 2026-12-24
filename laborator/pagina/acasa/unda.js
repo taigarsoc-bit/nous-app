@@ -35,7 +35,8 @@ function hWave(marks = new Map(), { cap = "", upTo = 0 } = {}) {
 const hWaveLaws = (ids, cap) => hWave(new Map(ids.map((id) => [id, "on"])), { cap });
 function hWaveDoc(doc) {
   const L = hObjs(hA(doc).psych?.items).filter((x) => atlasById.has(x.id)),
-    kind = (x) => (x.v === "da" ? (x.ok === false ? "bad" : "yes") : x.v === "nu" ? "on" : ""),
+    kind = (x) =>
+      x.v === "da" && x.ok !== false ? "yes" : x.v === "da" || x.v === "nu" ? "on" : "",
     say = (v, one, many) => {
       const n = L.filter((x) => kind(x) === v).length;
       return n ? [n === 1 ? `una ${one}` : `${n} ${many}`] : [];
@@ -43,8 +44,11 @@ function hWaveDoc(doc) {
   if (!L.length) return hWave();
   const parts = [
     ...say("yes", "lucrează aici (verde)", "lucrează aici (verde)"),
-    ...say("on", "lipsește (portocaliu)", "lipsesc (portocaliu)"),
-    ...say("bad", "e folosită greșit (roșu)", "sunt folosite greșit (roșu)"),
+    ...say(
+      "on",
+      "lipsește sau lucrează pe dos (portocaliu)",
+      "lipsesc sau lucrează pe dos (portocaliu)",
+    ),
   ];
   hWave(new Map(L.map((x) => [x.id, kind(x)])), {
     cap: `Din ${L.length} ${de(L.length)}legi: ${parts.join(", ") || "niciuna nu se potrivește aici"}.`,

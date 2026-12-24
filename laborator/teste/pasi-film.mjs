@@ -50,6 +50,7 @@ export const page = new Function(`
     "@unelte/simplu.mjs",
     "@src/lib/nous/data/arsenal.json",
     "comun/arsenal.js",
+    "comun/cap.js",
     "comun/invatat.js",
     "clipuri/text.js",
     "comun/spectatori.js",

@@ -426,7 +426,17 @@ Convenții: F1 = în primul cadru (0,3 s) se vede o față expresivă (uimire, e
 De pe imagini: progress_bar = 1 dacă se vede o bară de progres sau orice indicator de timp, altfel 0; text_over_face = 1 dacă ceva acoperă fața; seen = ce se vede, în cel mult 70 de cuvinte, în română: întâi primele 3 secunde, apoi ce se schimbă pe parcurs (oameni, locuri, text pe ecran, ritmul tăieturilor).
 SCRIPT:
 ${scriptBlock(ctx.chk.sents)}
-Răspunde DOAR cu JSON cu cheile: F1_face0, F2_relev_s1 (loc/zona/tu/om/altceva), F2_addr_you, F3_gap_s1 (mister/paradox/legenda/ghicitoare/legatura cu nume mare/destinul unui om/altceva), F3_bigname_s1, F4_socialproof_s, F5_promise_s, F5_paid_s, F6_fast_answer (ca "s5 -> q s8"), F7_twists, F7_twist_s (listă), F8_discoveries, F9_person_before_number, F10_guess, F11_emotion, F12_loss_frame, F13_we, F14_document, F15_humor, F16_peak_pos, F17_final_q_viewer, F18_next_concrete, F19_reactions, F20_fear_start, F20_requests, F21_follow_ask, F22_honest_no, progress_bar, text_over_face, seen, why (obiect cu aceleași chei F… și o explicație de cel mult 15 cuvinte, în română, pentru fiecare).`;
+${capCere({
+  ids: capLegi("clip"),
+  cum: "pe telefon, seara, când derulează",
+  clipe: "„secunda 1”, „secunda 4”, „pe la jumătate”, „la sfârșit”",
+  vezi: ctx.pack
+    ? "vorbele exacte din script, cel mult 8, sau „În imagine:” și ce se vede"
+    : "vorbele exacte din script, cel mult 8",
+  cati: "3 pași, cel mult 4",
+  ramas: "după ce a trecut mai departe",
+})}
+Răspunde DOAR cu JSON cu cheile: cap, ramane, F1_face0, F2_relev_s1 (loc/zona/tu/om/altceva), F2_addr_you, F3_gap_s1 (mister/paradox/legenda/ghicitoare/legatura cu nume mare/destinul unui om/altceva), F3_bigname_s1, F4_socialproof_s, F5_promise_s, F5_paid_s, F6_fast_answer (ca "s5 -> q s8"), F7_twists, F7_twist_s (listă), F8_discoveries, F9_person_before_number, F10_guess, F11_emotion, F12_loss_frame, F13_we, F14_document, F15_humor, F16_peak_pos, F17_final_q_viewer, F18_next_concrete, F19_reactions, F20_fear_start, F20_requests, F21_follow_ask, F22_honest_no, progress_bar, text_over_face, seen, why (obiect cu aceleași chei F… și o explicație de cel mult 15 cuvinte, în română, pentru fiecare).`;
 
 /* ---------- psihologia: trece prin FIECARE lege din atlasul Nous ---------- */
 const PSY_PARTS = 3;
@@ -539,8 +549,9 @@ const STEP_NAME = Object.fromEntries(STEPS);
 const clipStep = (doc, k) =>
   (k === "rewrite" && CLIP_DUE[doc.analysis?.rewrite?.due]) || STEP_NAME[k];
 /* Câte cereri face o analiză; un test o compară cu cele făcute de-adevăratelea. Fișa și regulile citite, legile, sfaturile,
-   apoi la varianta nouă trei variante, alegerea, varianta de filmat și a doua citire, iar la urmă spectatorii. */
-const clipCalls = () => 2 + PSY_PARTS + 1 + 4 + PERS.length / 20;
+   apoi la varianta nouă variantele, de două ori deodată, alegerea, varianta de filmat, a doua citire și fișa, iar la urmă
+   spectatorii. */
+const clipCalls = () => 2 + PSY_PARTS + 1 + 6 + PERS.length / 20;
 const setLive = (ctx, k, m) => {
   if (ctx.live) setStep(k, "run", m);
 };
@@ -645,6 +656,18 @@ async function stepSheet(ctx) {
       for (const k of ["F1_face0", "progress_bar", "text_over_face"]) sh[k] = null;
       sh.seen = null;
     } else sh.seen = typeof sh.seen === "string" && sh.seen.trim() ? cut(sh.seen, 700) : null;
+    const own = flatR(ctx.chk.sents.join(" ")),
+      cap = readCapPasi(sh.cap, (q) => {
+        const said = String(q ?? "").replace(/[„”"]/g, "").trim();
+        return ctx.pack && /^\W*(?:in|pe) (?:imagine|cadru|ecran)/.test(foldKeep(said))
+          ? said.length > 14
+          : !!said && own.includes(flatR(said));
+      }),
+      left = cut(txtOf(sh.ramane) || "", 90).replace(/[„”"]/g, "");
+    delete sh.ramane;
+    if (cap.length) sh.cap = cap;
+    else delete sh.cap;
+    if (left) sh.left1 = left;
     sh.words = ctx.chk.total;
     sh.sentences = ctx.chk.n;
     doc.sheet = sh;

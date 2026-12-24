@@ -699,6 +699,10 @@ function introFound(sentence) {
 /* g10: liste */
 const G10_B = [
   "da like",
+  "da un like",
+  "dati un like",
+  "da ne un like",
+  "dati ne un like",
   "dati like",
   "da i like",
   "dati i like",

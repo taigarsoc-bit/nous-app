@@ -528,7 +528,7 @@ const R_META = {
     citit: R_READ,
     fix: "Scoate afirmația sau spune doar ce poți dovedi: un fapt măsurat, în loc de „cel mai bun”.",
     why: "„Cel mai bun”, „nr. 1”, „garantat” sau „testat” fără hârtie se întorc împotriva ta.",
-    q: "Fă lista afirmațiilor care cer dovadă: superlative („cel mai”, „nr. 1”, „lider”), „garantat”, „testat”, „recomandat de medici”, cifre de rezultat, comparații cu alții. Pentru fiecare, vezi dacă dovada e scrisă la DOVEZILE AUTORULUI sau în text. O exagerare evidentă, pe care nimeni nu o ia la propriu, nu cere dovadă. DA dacă nu există astfel de afirmații ori toate au dovadă.",
+    q: "Fă lista afirmațiilor care cer dovadă: superlative („cel mai”, „nr. 1”, „lider”), „garantat”, „testat”, „recomandat de medici”, cifre de rezultat, comparații cu alții. Pentru fiecare, vezi dacă dovada e scrisă la DOVEZILE AUTORULUI sau în text. Nu cer dovadă aici: ce știe autorul din mâna lui despre lucrul lui (din ce e făcut, cum e lucrat, cât cântărește, cât încape, cât ține, cât arde) și o exagerare evidentă, pe care nimeni nu o ia la propriu. DA dacă nu există astfel de afirmații ori toate au dovadă.",
     fel: {
       altceva: {
         name: "Ce spui ca sigur are dovadă",
@@ -2489,6 +2489,16 @@ const R_LISTED = [
   ),
 ]);
 const R_LIST = /[^\s,.:;!?]+(?:, [^,.:;!?\n]{1,40}){1,7} (?:și|si|sau) [^\s,.:;!?]+/gu;
+/* „Toate trei, 35 de lei”, sub „ciorbă”, „șnițel” și „papanași”: numără ce e scris chiar deasupra, nu aduce o cifră nouă. */
+const R_TOATE = /(?<!\p{L})toate (?:cele )?(dou[ăa]|trei|patru|cinci|[2-5])(?!\p{L})/giu;
+const adAllOf = (text, old) =>
+  String(text).replace(R_TOATE, (m, n, at, all) => {
+    const above = all
+      .slice(0, at)
+      .split(/[,\n]| și /)
+      .filter((x) => x.trim() && old.includes(adFlat(x).trim()));
+    return above.length >= numVals(n)[0] ? " " : m;
+  });
 function adUncount(text, old) {
   const rows = String(text).split(/(?<=[.!?]\s+|\n\s*)(?=\S)/),
     /* șirurile din fiecare propoziție, dacă fiecare lucru din ele e la autor */
@@ -2559,6 +2569,25 @@ const R_WORKED = [
   [/ajung|ajunge|ajungem|devin|total|totul|impreuna/, (a, b) => a + b],
   [/imparte|impart|cate|una la|unul la|(?:o|un) [a-z]+ (?:la|pentru)/, (a, b) => a / b],
 ].map(([re, sum]) => [new RegExp(`(?<![a-z])(?:${re.source})(?![a-z])`), sum]);
+/* cât ține: „20 de seri, câte două ore” din 40 de ore. Trece doar dacă iese exact, iar numărul la care împarți stă în aceeași
+   propoziție. Clienți sau procente nu trec așa niciodată. */
+const R_LASTS =
+  /^(?:de )?(?:seri|nopti|dimineti|zile|saptamani|luni|ore|minute|cani|cesti|portii|mese|spalari|folosiri)(?![a-z])/;
+function adLasting(text, have) {
+  const out = new Set();
+  for (const s of String(text).split(/[!?]|\.(?!\d)|\n/)) {
+    const f = foldKeep(s),
+      said = [...new Set([...adDigits(s).map((x) => x.v), ...numVals(s)])].filter((v) => v > 1),
+      lasts = (v) =>
+        [...f.matchAll(/(?<![\d.,])\d+(?![\d.,]*\d)/g)].some(
+          (m) => Number(m[0]) === v && R_LASTS.test(f.slice(m.index + m[0].length).trimStart()),
+        );
+    for (const v of said)
+      for (const k of said)
+        if (v !== k && !have.has(v) && lasts(v) && have.has(v * k)) out.add(v).add(k);
+  }
+  return out;
+}
 function adWorked(text, have, prices, alone) {
   const flat = foldKeep(text),
     vals = (t) => [...adDigits(t).map((x) => x.v), ...numVals(t)].filter((v) => v > 1),
@@ -2715,7 +2744,17 @@ function newInAd(o, text) {
     ...(isObj(o.price) ? Object.values(o.price) : []),
   ].join("\n");
   const old = adFlat(src),
-    bare = adUncount(adBare(text).replace(R_FEAST_DAY, " ").replace(R_COUNTED, " "), old),
+    /* „1 = am o întrebare” e un răspuns numerotat, nu o cifră */
+    bare = adUncount(
+      adAllOf(
+        adBare(text)
+          .replace(R_FEAST_DAY, " ")
+          .replace(R_COUNTED, " ")
+          .replace(/^\s*\d{1,2}\s*[=)]\s*/gm, ""),
+        old,
+      ),
+      old,
+    ),
     now = adFlat(bare);
   const alike = (list) => {
       const given = new Set(list(src).map((x) => x.k));
@@ -2736,6 +2775,7 @@ function newInAd(o, text) {
       .map(moneyNum)
       .filter((v) => v != null),
   ];
+  for (const v of adLasting(bare, have)) have.add(v);
   for (const v of adWorked(bare, have, paid, isSearch(o.kind))) have.add(v);
   const digits = adDigits(bare).filter((x) => x.v > 1 && !have.has(x.v)),
     spelled = numVals(bare.replace(/\d[\d.,]*/g, " ")).filter((v) => v > 2 && !have.has(v));

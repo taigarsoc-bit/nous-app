@@ -612,8 +612,7 @@ ${OPEN_RED}
 ${arsenalPrompt(["clip", "text"], ["opreste", "pricepe", "ramane"])}
 
 Răspunde DOAR cu JSON; în texte, vorbele oamenilor stau între „ și ”, niciodată între ghilimele drepte:
-{${parts.map((i) => `"${OPEN_F[i].one}":{${form}}`).join(",")},"lipsesc":["cel mult 3 fapte pe care autorul le-ar putea adăuga și ar face filmul și mai tare, câte 8 cuvinte"],"cap":[]}
-${CAP_ASK}`;
+{${parts.map((i) => `"${OPEN_F[i].one}":{${form}}`).join(",")},"lipsesc":["cel mult 3 fapte pe care autorul le-ar putea adăuga și ar face filmul și mai tare, câte 8 cuvinte"]}`;
 }
 
 /* Deschiderea nouă și filmul de dinainte, auzite la rând: ce rămâne din vorbele autorului, un cuvânt de legătură și locul unde scena
@@ -647,6 +646,31 @@ Răspunde DOAR cu JSON; în texte, vorbele oamenilor stau între „ și ”, ni
 }
 const saidList = (F, L) => L.map((k) => F.sents[k - 1]).join(" ");
 
+/* ---------- fișa filmului: ce simte omul acum și ce face varianta nouă ---------- */
+function filmFisaPrompt(ctx) {
+  const F = ctx.F,
+    M = openMapF(ctx) || {},
+    O = ctx.A.open || {},
+    L = M.cap || [];
+  return `Stai lângă cineva care a făcut filmul lung de mai jos și îi arăți unde îl câștigă pe om și unde îl pierde. Ești de partea lui. Vorbești cu „tu”, ca un prieten care se pricepe: propoziții scurte, vorbe de toate zilele, nimic de specialist și nicio laudă goală.
+FILMUL: ${filmLine(ctx)}.
+${M.q?.t ? `ÎNTREBAREA CARE ȚINE FILMUL: ${M.q.t}\n` : ""}${M.a?.t ? `RĂSPUNSUL: ${M.a.t}\n` : ""}CAPITOLELE: ${F.parts.map((x, i) => `${i + 1}. ${chName(ctx.doc, i)} (${mmss(F.clock.at(x.from))})`).join("; ")}
+${capText(L, M.left1)}
+${O.main ? `${O.main.same ? "DESCHIDEREA LUI, rămasă cum era" : "DESCHIDEREA NOUĂ"}:\n${O.main.t}\n` : ""}${O.end?.main ? `\n${O.end.main.same ? "FINALUL LUI, rămas cum era" : "FINALUL NOU"}:\n${O.end.main.t}\n` : ""}
+CE ÎNTORCI
+- "prinde": de ce prinde mai tare deschiderea nouă, o singură propoziție, cel mult 22 de cuvinte: ce i se întâmplă omului în primele secunde, cu vorbe din ea între „ghilimele”.
+- "lege": legea care spune chiar asta, din lista de jos.
+- "pasi": câte un rând pentru fiecare pas de mai sus, în ordine: {"pas":1,"nou":"…","mana":false}. Unde deschiderea sau finalul nou schimbă clipa, "nou" = ce i se întâmplă acolo acum, la prezent, cel mult 16 cuvinte. Unde trebuie să lucreze autorul (o scenă de mutat, o bucată de tăiat, o întrebare de lăsat), "mana" e true, iar "nou" e un îndemn de cel mult 16 cuvinte, cu locul lui. null la pasul care lucrează deja.
+- "ramane": ce îi rămâne în minte a doua zi, cel mult 8 cuvinte.
+- "bun": cel mult două lucruri pe care autorul le face deja foarte bine, câte 16 cuvinte: vorbele lui între „ghilimele”, apoi ce fac cu omul.
+- "taie": bucata care se poate scoate fără să se piardă nimic: {"de_la":12,"pana_la":18,"de_ce":"cel mult 12 cuvinte"}; null dacă nu e niciuna.
+- "proba": ce poate încerca singur, în zece minute, ca să știe că prinde, cel mult 20 de cuvinte: „pune primele 30 de secunde cuiva și oprește: ce crede că urmează?”.
+LEGILE:
+${capLista(capLegi("film"))}
+Despre om spui ce face atenția, mintea, memoria, grija, curiozitatea lui. Nu numești părți din creier sau hormoni, nu pui procente și nu spui câte vizionări face.
+
+Răspunde DOAR cu JSON; vorbele oamenilor stau între „ și ”: {"prinde":"…","lege":"…","pasi":[{"pas":1,"nou":"…","mana":false}],"ramane":"…","bun":["…"],"taie":{"de_la":12,"pana_la":18,"de_ce":"…"},"proba":"…"}`;
+}
 /* ---------- ce s-a întors ---------- */
 /* textul curat: fără eticheta celui care vorbește, fără steluțe; paragrafele rămân */
 const proseF = (t) =>
@@ -1054,7 +1078,6 @@ async function stepOpenF(ctx) {
       }
       if (own) {
         T.miss = shortRows(r.lipsesc, 3, 120);
-        T.cap = readCap(r.cap);
       }
     } catch (err) {
       fail(err);
@@ -1089,6 +1112,28 @@ async function stepOpenF(ctx) {
     }
   }
   putOpenF(ctx, T);
+  if (openPartsF(ctx.A).length && !ctx.rl)
+    try {
+      const v = await askJSON(filmFisaPrompt(ctx), { modelTier: "default" }),
+        O = ctx.A.open,
+        f = readFisa(
+          v,
+          ctx.A.map?.cap || [],
+          [O.main?.t, O.end?.main?.t].filter(Boolean).join("\n"),
+          F.sents.join(" "),
+        ),
+        a = fnum(v?.taie?.de_la),
+        b = fnum(v?.taie?.pana_la);
+      if (f)
+        O.fisa = {
+          ...f,
+          ...(a >= 1 && b >= a && b <= F.n && b - a <= 40
+            ? { taie: { de_la: a, pana_la: b, de_ce: cut(txtOf(v.taie.de_ce) || "", 120) } }
+            : {}),
+        };
+    } catch (err) {
+      rlMark(ctx, err);
+    }
   const lack = openNeedF(T),
     won = [0, 1]
       .filter((i) => T.o[i])
@@ -1285,5 +1330,11 @@ function settleOpenF(A, F) {
       delete p.link;
       A.open.cap = [];
     }
+    if (A.open.fisa)
+      A.open.fisa = fisaAcum(
+        A.open.fisa,
+        [A.open.main?.t, A.open.end?.main?.t].filter(Boolean).join("\n"),
+        p.back !== "castig",
+      );
   }
 }

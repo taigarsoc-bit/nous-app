@@ -5,22 +5,22 @@ const H_LONG = 240;
 /* prima vizită: `out` spune ce primești; `fara`, ce primești fără Claude */
 const H_TRY = [
   {
-    ce: "Întreabă ceva",
-    t: "De ce lasă oamenii coșul plin și pleacă?",
-    out: "Primești un răspuns din legi, cu studiile lor și cu cât de sigur e.",
-    fara: "Primești legile care vorbesc despre asta, cu studiile lor.",
-  },
-  {
     ce: "Pune o reclamă",
     t: "Rucsac premium de oraș, acum la −40%! Doar azi. Cel mai bun de pe piață. Comandă de pe site.",
-    out: "Afli ce te oprește s-o publici, ce nu e bine și cum o scrii.",
-    fara: "Afli ce te oprește s-o publici și ce reguli nu trec.",
+    out: "Primești varianta mai puternică, gata de copiat, și vezi ce face creierul cu amândouă.",
+    fara: "Vezi ce trece și ce nu, numărat din text.",
   },
   {
     ce: "Pune textul unui clip",
     t: "Salut, azi vă arăt de ce cade frunza toamna. Pomul se pregătește de iarnă. Taie legătura cu frunza, ca să-și păstreze apa. Tu ai văzut vreodată locul acela?",
-    out: "Afli ce legi lucrează, ce lipsește și primești textul rescris.",
-    fara: "Afli ce reguli numărate din text nu trec.",
+    out: "Primești clipul cadru cu cadru, cu primele secunde refăcute.",
+    fara: "Vezi ce reguli numărate din text nu trec.",
+  },
+  {
+    ce: "Întreabă ceva",
+    t: "De ce lasă oamenii coșul plin și pleacă?",
+    out: "Primești răspunsul pe scurt, cu legea din spate și ce ai de făcut.",
+    fara: "Primești legile care vorbesc despre asta, cu studiile lor.",
   },
 ];
 const hNote = (t) => {
@@ -225,8 +225,47 @@ const H_DO = {
     hSend(ask, { fel: "intrebare", despre: b.dataset.hRef || "" });
   },
   hCopy(ref, b) {
-    const v = hCardOf(ref)?.varianta;
-    if (v) adCopy(b, v.copie || v.t, v.atentie[0] ? ` Atenție: ${v.atentie[0]}` : "");
+    const c = hCardOf(ref),
+      v = c?.noua;
+    if (!v) {
+      if (c?.varianta) adCopy(b, c.varianta.copie, "");
+      return;
+    }
+    const t =
+      b.dataset.ce === "final"
+        ? [v.film.inainte, v.film.final].filter(Boolean).join(" ")
+        : b.dataset.ce === "tot"
+          ? v.tot
+          : v.rows
+            ? fShown(c).copie
+            : v.copie;
+    adCopy(
+      b,
+      t,
+      c.stiut.some((x) => /deja pusă/.test(x)) ? " Dacă cea veche e deja pusă, schimb-o." : "",
+    );
+  },
+  /* fișa: altă idee, „nu știu” și poza adusă mai aproape */
+  fAlta(ref) {
+    fAles.set(ref, (fAles.get(ref) || 0) + 1);
+    renderHome();
+  },
+  fDa(ref) {
+    fSend(ref, "plus", "da");
+  },
+  fNu(ref) {
+    fSend(ref, "plus", "nu");
+  },
+  fNustiu(ref, b) {
+    fSend(ref, b.dataset.k, "", true);
+  },
+  fPoza(ref, b) {
+    const img = b.closest(".noua").querySelector(".decupat img"),
+      a = Object.assign(document.createElement("a"), {
+        href: img.src,
+        download: "poza-apropiata.jpg",
+      });
+    a.click();
   },
   hVcopy(at, b) {
     const { v } = hVariant(at),
@@ -327,6 +366,12 @@ const H_DO = {
 const H_SEL = Object.keys(H_DO)
   .map((k) => `[data-${k.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase())}]`)
   .join(",");
+document.addEventListener("submit", (e) => {
+  const f = e.target.closest?.("form[data-f-pune]");
+  if (!f) return;
+  e.preventDefault();
+  fSend(f.dataset.fPune, f.dataset.k, f.elements.v.value);
+});
 document.addEventListener("click", (e) => {
   const b = e.target.closest(H_SEL),
     k = b && Object.keys(H_DO).find((x) => b.dataset[x] != null);

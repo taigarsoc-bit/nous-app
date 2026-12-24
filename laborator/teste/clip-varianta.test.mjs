@@ -21,7 +21,7 @@ const P = fromPage([
   "failedParts",
   "judgePrompt",
   "mkCtx",
-  "readFinal",
+  "readClip",
   "readVariant",
   "rewritePrompt",
   "stepRewrite",
@@ -324,7 +324,7 @@ describe("ce aduce o variantă în plus", () => {
       clip(),
     );
     assert.deepEqual(scris, ["„Caldă” nu e „normal”", "Priză caldă", "Zici „a mers mult”"]);
-    const { vazut } = P.readFinal({ locuri: [] }, clip(), {
+    const { vazut } = P.readClip({ locuri: [] }, clip(), {
       base: { t: SCENE, cadru: "O priză.", scris: scris.slice(0, 1) },
     });
     assert.equal(vazut.at(-1).ce, "Tu, la cameră. Pe ecran: „«Caldă» nu e «normal»”");
@@ -869,7 +869,7 @@ describe("ce se citește din ultima mână", () => {
     scris: ["Caldă"],
   };
   it("fără cadrele ei rămân cele ale variantei alese, cu ce scrie pe ecran", () => {
-    const R = P.readFinal({ locuri: [] }, clip(), { base });
+    const R = P.readClip({ locuri: [] }, clip(), { base });
     assert.deepEqual([R.idea, R.items.length], ["x", 4]);
     assert.deepEqual(R.vazut, [
       { la: "început", ce: "O priză." },
@@ -878,7 +878,7 @@ describe("ce se citește din ultima mână", () => {
     ]);
   });
   it("ce scrie pe ecran stă lângă cadrul lui, iar o cifră inventată nu se scrie", () => {
-    const { vazut } = P.readFinal(
+    const { vazut } = P.readClip(
       {
         locuri: [],
         vazut: [
@@ -900,7 +900,7 @@ describe("ce se citește din ultima mână", () => {
   });
   it("un răspuns fără schimbări și fără idee nu e o variantă", () => {
     for (const v of [null, {}, { script: [] }, { locuri: "x", ideea: " " }])
-      assert.equal(P.readFinal(v, clip(), { base }), null);
+      assert.equal(P.readClip(v, clip(), { base }), null);
   });
   it("a doua citire primește și textul autorului, ca să vadă ce e în plus", () => {
     const ctx = clip();

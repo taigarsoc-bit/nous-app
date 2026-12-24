@@ -632,7 +632,7 @@ legislatie.just.ro sau întreabă un avocat.
 - **Cum repari:** Scoate afirmația sau spune doar ce poți dovedi: un fapt măsurat, în loc de „cel mai bun”.
 - **De unde:** Legea 363/2007, art. 11: la control, dovada pentru ce afirmi o aduci tu; dacă lipsește sau e slabă, afirmația se socotește inexactă. O’Keefe și Hoeken, Frontiers in Psychology, 2021: mai multe dovezi conving mai bine decât puține (r = 0,225, 31 de comparații). ([pagina citită la 2026-12-22](https://www.rubinian.com/legea-363-2007-combaterea-practicilor-incorecte-ale-comerciantilor))
 - **Poate opri publicarea.**
-- **Întrebarea pusă lui Claude:** Fă lista afirmațiilor care cer dovadă: superlative („cel mai”, „nr. 1”, „lider”), „garantat”, „testat”, „recomandat de medici”, cifre de rezultat, comparații cu alții. Pentru fiecare, vezi dacă dovada e scrisă la DOVEZILE AUTORULUI sau în text. O exagerare evidentă, pe care nimeni nu o ia la propriu, nu cere dovadă. DA dacă nu există astfel de afirmații ori toate au dovadă.
+- **Întrebarea pusă lui Claude:** Fă lista afirmațiilor care cer dovadă: superlative („cel mai”, „nr. 1”, „lider”), „garantat”, „testat”, „recomandat de medici”, cifre de rezultat, comparații cu alții. Pentru fiecare, vezi dacă dovada e scrisă la DOVEZILE AUTORULUI sau în text. Nu cer dovadă aici: ce știe autorul din mâna lui despre lucrul lui (din ce e făcut, cum e lucrat, cât cântărește, cât încape, cât ține, cât arde) și o exagerare evidentă, pe care nimeni nu o ia la propriu. DA dacă nu există astfel de afirmații ori toate au dovadă.
 - **Altfel la „altceva decât o reclamă”:**
   - **Se numește:** Ce spui ca sigur are dovadă
   - **De ce contează:** „Studiile arată” sau „nr. 1”, fără sursă, te fac greu de crezut.

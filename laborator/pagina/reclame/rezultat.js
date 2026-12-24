@@ -220,7 +220,7 @@ function adChoice(doc, R, live) {
     more = live ? "" : " Cu „Reia ce a picat”, de sus, se cere doar ce lipsește.";
   if (!O)
     return R.due === "omul"
-      ? `<p>${live ? "Acum un om închipuit de AI alege între ele și a ta, fără să știe care e a cui." : `E prima dintre cele trei: încă n-a ales nimeni între ele și a ta.${more}`}</p>`
+      ? `<p>${live ? "Acum un om închipuit de AI alege între ele și a ta, fără să știe care e a cui." : `E prima dintre ele: încă n-a ales nimeni între ele și a ta.${more}`}</p>`
       : "";
   const how =
       { clar: " clar", puțin: " la mică diferență", egal: " aproape la egalitate" }[O.how] || "",
@@ -332,7 +332,7 @@ function secRewriteG(doc, R) {
   return `<p class="small">Scrise de Claude, doar din ce ai pus tu, și numărate din nou de pagină. Citește-le pe toate ${rTalk(doc.kind).before}: tu știi ce e adevărat.${R.cap ? " Google alege singur pe care le arată, deci fiecare trebuie să prindă și fără celelalte." : ""}</p>${R.unread ? `<p class="honest small"><b>A doua citire n-a mers (${esc(R.unread)}).</b> Nimeni n-a căutat dacă rândurile spun ceva în plus față de tine, deci citește-le cu atenție.</p>` : ""}
  ${adPiece(doc, R.main, 0)}
  ${gMissing(R)}
- ${adCapHtml(R, "Ce se întâmplă în capul lui")}
+ ${adCapHtml(R, "Ce se întâmplă în capul lui") || fBrainIn(doc)}
  ${R.gone?.length ? `<details><summary>Ce am scos din materialul tău (${R.gone.length})</summary><ul class="lessons">${R.gone.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></details>` : ""}${gRefused(R)}`;
 }
 
@@ -373,7 +373,7 @@ function secRewriteR(doc, live) {
     miss = (R.miss || []).filter(txtOf);
   return `${first}
  ${adChoice(doc, R, live)}
- ${adCapHtml(R, "Ce se întâmplă în capul lui", adOwn({ doc }) ? "Cu a ta" : "Cu poza de acum")}
+ ${adCapHtml(R, "Ce se întâmplă în capul lui", adOwn({ doc }) ? "Cu a ta" : "Cu poza de acum") || fBrainIn(doc)}
  ${miss.length ? `<h4>Și mai tare, dacă e adevărat</h4>${adUl(miss)}<p class="small">Astea le știi doar tu. Pune-le în text, apoi verifică-l din nou.</p>` : ""}
  ${R.changed?.length ? `<h4>${own ? "Ce am schimbat la a ta" : "Ce are altfel decât a ta"}</h4>${adUl(R.changed)}` : ""}
  ${adMended(doc, R)}${unread}<p class="small">Scrisă de Claude, doar din ce ai pus tu. Citește-o ${before}: tu știi ce e adevărat.</p>
@@ -427,7 +427,7 @@ function secImageR(doc, live) {
  ${L?.left ? `<p class="honest small"><b>Nu a încăput tot ce ai pus.</b> Claude s-a uitat doar la ${L.pics === 1 ? "prima imagine" : `primele ${esc(L.pics)} imagini`}${R_PAGES.includes(doc.kind) ? ", de sus în jos" : ""}. Restul nu l-a văzut nimeni.</p>` : ""}
  ${L?.seen ? `<p class="small"><b>Ce a văzut Claude:</b> ${esc(L.seen)}</p>` : ""}
  ${tips || none}
- ${A.rewrite?.photo ? adCapHtml(A.rewrite, "Ce face ochiul lui", "La poza de acum") : ""}
+ ${A.rewrite?.photo ? adCapHtml(A.rewrite, "Ce face ochiul lui", "La poza de acum") || fBrainIn(doc) : ""}
  ${I?.text ? `<p><b>Pe imagine scrie:</b> „${esc(I.text)}”</p>` : ""}${I?.no ? `<p class="small">Textul propus pentru imagine a fost respins: aducea ${esc(I.no)}.</p>` : ""}
  ${adMeasures(doc)}`;
 }

@@ -48,7 +48,7 @@ function hPassed() {
   const L = hRows(),
     html = L.length
       ? L.slice(0, 6).map(hRowHtml).join("")
-      : `<p class="small">Încă nimic. Tot ce treci prin filtre apare aici, cu un cuvânt în față:</p><p class="words"><span class="w bine">bine</span> <span class="w repara">de reparat</span> <span class="w stop">nu o publica așa</span></p>`;
+      : `<p class="small">Încă nimic. Tot ce treci prin Nous apare aici, cu un cuvânt în față:</p><p class="words">${["bine", "repara", "confirma", "stop"].map((k) => `<span class="w ${k}">${H_WORD[k]}</span>`).join(" ")}</p>`;
   hPut(box, html);
   $("#hPassedAll").hidden = L.length <= 6;
   if (!$("#v-istoric").hidden) hHistory();

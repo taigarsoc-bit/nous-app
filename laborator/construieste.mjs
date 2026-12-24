@@ -116,6 +116,7 @@ const READERS = [
   "comun/invatat.js",
   "@src/lib/nous/data/arsenal.json",
   "comun/arsenal.js",
+  "comun/cap.js",
   "clipuri/text.js",
   "clipuri/rescriere.js",
   "clipuri/pasi.js",
@@ -135,7 +136,10 @@ const READERS = [
   "acasa/scris.js",
 ];
 export const fromPage = (names, files = READERS) =>
-  new Function(`${files.map(piece).join("\n")}\nreturn {${names.join(",")}};`)();
+  /* atlasul vine separat; aici e gol, ca întrebările care își aleg legile din el să se poată totuși face */
+  new Function(
+    `const ATLAS = [], atlasById = new Map();\n${files.map(piece).join("\n")}\nreturn {${names.join(",")}};`,
+  )();
 
 // Pagina întreagă, gata de deschis. Începutul e literă cu literă cel pus de claude.ai la o pagină urcată cu unealta
 // Artifact; așa, fișierul din gata/ merge urcat cu oricare unealtă, iar claude.ai nu-l îmbracă a doua oară.

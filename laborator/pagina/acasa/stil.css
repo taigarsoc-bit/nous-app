@@ -564,134 +564,262 @@ button.ref:hover {
   font-size: 18px;
   font-weight: 500;
 }
-/* ---------- fișa ---------- */
+/* ---------- fișa: varianta întâi, apoi ce face creierul ---------- */
 .fisa > section {
-  margin: 14px 0 20px;
+  margin: 16px 0 24px;
 }
 .fisa .k {
-  margin: 0 0 8px;
-  font-size: 17px;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-}
-.fisa .k::before {
-  content: "";
-  flex: none;
-  width: 10px;
-  height: 10px;
-  border-radius: 3px;
-  background: currentColor;
-}
-.k.stop {
-  color: var(--bad);
-}
-.k.bad {
-  color: var(--warn);
-}
-.k.good {
-  color: var(--ok);
-}
-.k.ask {
-  color: var(--warn);
-}
-.k.new {
-  color: var(--accink);
-}
-.fisa .stopbox {
-  background: var(--badbg);
-  border-radius: 12px;
-  padding: 14px;
-}
-.fisa .stopbox .k {
-  font-size: 20px;
-}
-/* ce știe doar omul, cu bifa lângă */
-.fisa .asks {
-  background: var(--warnbg);
-  border-radius: 12px;
-  padding: 14px;
-}
-.asks p {
   margin: 0 0 6px;
-}
-.asks .small {
-  margin: 10px 0 0;
-  color: var(--ink2);
-}
-.asks .tick {
-  margin: 4px 0 0;
-  padding: 6px 0;
-}
-.fisa .sworn {
-  background: var(--sf2);
-}
-.sworn .k {
   font-size: 16px;
+  font-weight: 650;
+}
+.fisa .k.new {
+  font-size: 19px;
+}
+.fisa .k.head {
+  font-size: 21px;
+  line-height: 1.25;
+}
+.fisa h4 {
+  margin: 14px 0 6px;
+  font-size: 15px;
 }
 .fisa ul,
 .fisa ol {
   margin: 0;
-  padding: 0 0 0 1.3em;
-}
-.fisa ul {
-  list-style: none;
   padding: 0;
+  list-style: none;
 }
 .fisa li + li {
-  margin-top: 14px;
+  margin-top: 16px;
 }
 .fisa li p {
-  margin: 4px 0 0;
+  margin: 3px 0 0;
 }
-.fisa .from {
-  font-size: 14px;
-  color: var(--ink2);
-}
-.fisa .now {
-  color: var(--ink2);
-  border-left: 3px solid var(--line);
-  padding-left: 10px;
-}
-.stopbox .now {
-  border-color: var(--bad);
-}
+/* textul nou: mare, pe rânduri, primul rând cel mai mare */
 .newtext {
   background: var(--sf2);
   border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 14px 16px;
-  margin: 8px 0;
-  font-size: 17px;
-  line-height: 1.55;
-  white-space: pre-wrap;
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin: 8px 0 10px;
+  font-size: 18px;
+  line-height: 1.45;
   overflow-wrap: anywhere;
 }
-.newtext mark,
-.fix mark {
-  background: var(--warnbg);
-  color: inherit;
-  border-radius: 4px;
-  padding: 0 3px;
+.newtext p {
+  margin: 0;
 }
-/* cuvântul din față, colorat: bine, de reparat, nu o publica așa */
-.w {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  padding: 3px 9px;
-  border-radius: 999px;
+.newtext p + p {
+  margin-top: 7px;
+}
+.newtext .big {
+  font-size: 22px;
+  line-height: 1.25;
+  font-weight: 650;
+}
+.newtext .pus {
+  border-radius: 6px;
+  background: var(--okbg);
+  box-shadow: 0 0 0 4px var(--okbg);
+}
+.newtext .pe {
   font-size: 13px;
-  font-weight: 600;
-  line-height: 1.35;
-  background: var(--sf2);
+  font-weight: 500;
   color: var(--ink2);
 }
-.w.stop {
-  background: var(--badbg);
-  color: var(--bad);
+.newtext .buton {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--sf);
+  font-size: 16px;
+  font-weight: 600;
 }
-.w.repara,
+.noua .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.noua .row .acc {
+  flex: 1 1 60%;
+  min-height: 48px;
+}
+/* reclama, cum o vede cine caută */
+.gad {
+  background: var(--sf2);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin: 8px 0;
+}
+.gad p {
+  margin: 0;
+}
+.gad .gt {
+  color: var(--blue);
+  font-size: 20px;
+  line-height: 1.3;
+}
+.gad .gd {
+  margin-top: 6px;
+  color: var(--ink2);
+}
+/* clipul, cadru cu cadru: ce se vede, ce se aude, ce scrie pe ecran */
+.fisa ol.cadre {
+  margin: 8px 0 10px;
+  counter-reset: cadru;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--sf2);
+  padding: 4px 16px;
+}
+.fisa .cadre li {
+  counter-increment: cadru;
+  position: relative;
+  padding: 12px 0 12px 32px;
+  margin: 0;
+}
+.cadre li + li {
+  border-top: 1px solid var(--line);
+}
+.cadre li::before {
+  content: counter(cadru);
+  position: absolute;
+  left: 0;
+  top: 12px;
+  font-weight: 650;
+  color: var(--ink3);
+}
+.cadre .vezi,
+.cadre .ecran {
+  font-size: 15px;
+  color: var(--ink2);
+}
+.cadre .spune {
+  font-size: 18px;
+  line-height: 1.35;
+}
+/* un rând pe care nu-l poți sări, dar care nu ceartă */
+.fisa .stiut {
+  border-left: 4px solid var(--warn);
+  padding: 2px 0 2px 14px;
+}
+.stiut p {
+  margin: 4px 0 0;
+}
+.fisa .intreb {
+  background: var(--sf2);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+.intreb label span {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 18px;
+}
+.intreb input {
+  font: inherit;
+  width: 100%;
+  min-height: 46px;
+  padding: 8px 12px;
+  border: 1px solid var(--ink3);
+  border-radius: 10px;
+  background: var(--sf);
+  color: var(--ink);
+}
+.intreb input.scurt {
+  width: 8.5em;
+}
+.intreb button {
+  margin: 10px 8px 0 0;
+  min-height: 44px;
+}
+.intreb .small {
+  margin: 10px 0 0;
+}
+/* pașii: cifra de pe poză e cifra pasului */
+.creier ol {
+  counter-reset: pas;
+}
+.creier li {
+  position: relative;
+  padding-left: 38px;
+}
+.creier li::before,
+.ochi .nr {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 700;
+  background: var(--ink);
+  color: var(--sf);
+}
+.creier li::before {
+  content: attr(value);
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+/* pasul de la „Încă un pas” nu are cifră: numărătoarea e a celor de sus */
+.creier li:not([value]) {
+  padding-left: 0;
+}
+.creier li:not([value])::before {
+  display: none;
+}
+.creier li.ok::before,
+.ochi .nr.ok {
+  background: var(--ok);
+}
+.creier .ramane {
+  margin: 10px 0 16px;
+}
+.creier .lege {
+  font-size: 14px;
+  color: var(--ink2);
+}
+.prinde .lege {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--ink2);
+}
+.creier details {
+  margin-top: 14px;
+}
+.creier summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.ochi {
+  position: relative;
+  margin: 12px 0;
+}
+.ochi img,
+.decupat img {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+}
+.ochi .nr {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 3px #fff;
+}
+.fisa figcaption {
+  margin-top: 6px;
+}
+.w.stop,
+.w.repara {
+  background: light-dark(#ffe9dd, #3a2216);
+  color: var(--accink);
+}
 .w.confirma {
   background: var(--warnbg);
   color: var(--warn);
@@ -699,6 +827,10 @@ button.ref:hover {
 .w.bine {
   background: var(--okbg);
   color: var(--ok);
+}
+.intreb .cer {
+  margin: 0;
+  font-size: 18px;
 }
 .words {
   display: flex;

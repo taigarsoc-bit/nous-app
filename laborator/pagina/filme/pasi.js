@@ -209,7 +209,16 @@ CE CAUȚI:
 - „fire” = lucruri puse într-un loc ca să conteze mai târziu (nu întrebarea mare): o promisiune spusă („ține minte asta”, „o să vezi”), o întrebare lăsată deschisă, un obiect sau un detaliu la care filmul se întoarce. „platit” = propoziția unde se întoarce la el; null DOAR dacă omul așteaptă ceva ce nu mai vine. Un detaliu pomenit o dată, fără nicio promisiune, nu e fir: nu-l pune. Cel mult 12, întâi cele neplătite.
 - „ghiceste” = locurile unde filmul îl pune pe om să ghicească sau să aleagă; „cinstit” false doar dacă dă variante și răspunsul adevărat nu e printre ele sau dacă întrebarea îl duce cu vorba; o întrebare fără variante e cinstită. [] dacă nu sunt.
 - „taie” = cel mult 10 bucăți care se pot scoate fără să se piardă ideea, povestea sau o surpriză: ocolișuri, recapitulări, repetări, liste de date. Alege bucăți care chiar scurtează filmul, de cel puțin 10 secunde (cam trei propoziții la rând); una singură doar dacă spune a doua oară același lucru. Nu pune aici întrebarea mare, răspunsul ei, pregătirea sau plata unui fir (nici „ține minte asta”), o frază repetată dinadins ca refren, o glumă bună sau un citat important. [] dacă nu e nimic de tăiat.${ctx.pack ? "\n- „vazut” = ce se vede în film, cel mult 120 de cuvinte: întâi primul minut, apoi restul (oameni, locuri, text pe ecran, cât de des se schimbă imaginea)." : ""}
-Răspunde DOAR cu JSON: {"intrebare":{"text":"...","p":5},"raspuns":{"text":"...","p":210},"miza":{"text":"...","p":12},"capitole":[{"c":1,${auto ? '"de_la":1,"pana_la":20,' : ""}"nume":"...","despre":"...","om":"...","concret":"...","ramane":"...","fel":"intrebare"}],"fire":[{"ce":"...","p":4,"platit":120}],"ghiceste":[{"p":33,"cinstit":true,"de_ce":"..."}],"taie":[{"de_la":50,"pana_la":54,"de_ce":"..."}]${ctx.pack ? ',"vazut":"..."' : ""}}`;
+- ${capCere({
+    ids: capLegi("film"),
+    cum: "seara, pe canapea, după ce a apăsat pentru titlu",
+    clipe: "numele capitolului sau „primele 30 de secunde”",
+    vezi: "vorbele exacte din script de la care pornește, cel mult 8",
+    cati: "4 sau 5 pași, doar clipele în care filmul îl câștigă sau îl pierde, de la început până la sfârșit",
+    ramas: "a doua zi",
+  })}
+   La fiecare pas adaugi "p": numărul propoziției din care ai citat.
+Răspunde DOAR cu JSON: {"cap":[…],"ramane":"…","intrebare":{"text":"...","p":5},"raspuns":{"text":"...","p":210},"miza":{"text":"...","p":12},"capitole":[{"c":1,${auto ? '"de_la":1,"pana_la":20,' : ""}"nume":"...","despre":"...","om":"...","concret":"...","ramane":"...","fel":"intrebare"}],"fire":[{"ce":"...","p":4,"platit":120}],"ghiceste":[{"p":33,"cinstit":true,"de_ce":"..."}],"taie":[{"de_la":50,"pana_la":54,"de_ce":"..."}]${ctx.pack ? ',"vazut":"..."' : ""}}`;
 }
 /* propozițiile fără de care filmul se rupe: întrebarea mare, răspunsul, miza, firele plătite */
 const keepOf = (M) =>
@@ -319,6 +328,17 @@ function readMap(r, F) {
     if (b - a > 40 || cuts.some((c) => a <= c.b && b >= c.a)) continue;
     cuts.push({ a, b, w: T(x.de_ce, 180) || "" });
   }
+  /* ce simte omul la clipele de cotitură; propoziția o găsește pagina, după vorbele citate */
+  const all = flatR(F.sents.join(" ")),
+    bareQ = (q) => flatR(String(q ?? "").replace(/[„”"]/g, "")).trim(),
+    cap = readCapPasi(r.cap, (q) => bareQ(q).length > 5 && all.includes(bareQ(q)));
+  for (const x of cap) {
+    const k = bareQ(x.see).split(" ").slice(0, 4).join(" "),
+      at = F.sents.findIndex((s) => flatR(s).includes(k));
+    if (at >= 0) x.p = at + 1;
+  }
+  if (cap.length) m.cap = cap;
+  if (T(r.ramane, 90)) m.left1 = T(r.ramane, 90).replace(/[„”"]/g, "");
   const keep = keepOf(m);
   m.cuts = cuts
     .filter((c) => ![...keep].some((p) => p >= c.a && p <= c.b))

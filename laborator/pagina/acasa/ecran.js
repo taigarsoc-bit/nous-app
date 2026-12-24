@@ -176,10 +176,13 @@ function hWroteHtml(t) {
 }
 
 /* ---------- un mesaj ---------- */
+/* pozele mesajului: cele din pagină sau, după reîncărcare, cele păstrate */
+function hPicsOf(t) {
+  const src = (H.files.get(t.n)?.imgs || []).map((x) => (x.url ||= URL.createObjectURL(x.blob)));
+  return src.length ? src : (t.poze || []).map(pozaLa);
+}
 function hPicsHtml(t) {
-  const mem = H.files.get(t.n),
-    src = (mem?.imgs || []).map((x) => (x.url ||= URL.createObjectURL(x.blob))),
-    L = src.length ? src : (t.poze || []).map(pozaLa);
+  const L = hPicsOf(t);
   return L.length
     ? `<div class="mini">${L.map((u, i) => `<img src="${esc(u)}" alt="Poza ${i + 1} pusă de tine">`).join("")}</div>`
     : t.cate
@@ -268,7 +271,7 @@ function hMaterial(t) {
   /* verdictul vine primul; doar legea reclamelor neverificată stă înaintea lui, ca „nimic de reparat” să nu păcălească */
   const also = hAlsoHtml(t),
     first = t.si === "reclama-video";
-  return `${c.half ? hHalted(t, d) : ""}${t.nota ? `<p class="warn">${esc(t.nota)}</p>` : ""}${first ? also : ""}${hCardHtml(own ? { ...c, intrebari: [own, ...c.intrebari].slice(0, 3) } : c, { chips: !!S.sample })}${first ? "" : also}`;
+  return `${c.half ? hHalted(t, d) : ""}${t.nota ? `<p class="warn">${esc(t.nota)}</p>` : ""}${first ? also : ""}${hCardHtml(own ? { ...c, intrebari: [own, ...c.intrebari].slice(0, 3) } : c, { chips: !!S.sample, poze: hPicsOf(t) })}${first ? "" : also}`;
 }
 /* un mesaj oprit la mijloc are totuși ceva de arătat: un răspuns început sau o analiză salvată pe jumătate */
 const hKeptWork = (t) =>
@@ -289,7 +292,7 @@ function hBody3(t) {
     return `<div class="ans" aria-busy="true">${L.text ? hAnswerHtml(t, L.text, L.ids || [], true) : ""}</div>${hProgressHtml(t)}`;
   if (t.vorba) return `<p>${esc(t.spus)}</p>`;
   if (t.stare === "cere")
-    return `<p>${esc(t.spus)}</p>${t.alege ? hKindChips(t) : ""}${t.scurt ? `<div class="row">${hBtn(`data-h-tot="${t.n}"`, "E tot, verifică așa", "ghost")}</div>` : ""}${t.vq ? `<div class="row">${hBtn(`data-h-vq="${t.n}"`, "Citește clipul cu vidIQ (10 credite)")}</div><p class="small">Creditele sunt din contul tău vidIQ. Se uită la clip și scrie ce se spune.</p>` : ""}`;
+    return `<p>${esc(t.spus)}</p>${t.alege ? hKindChips(t) : ""}${t.scurt ? `<div class="row">${hBtn(`data-h-tot="${t.n}"`, "E tot, lucrează cu atât", "ghost")}</div>` : ""}${t.vq ? `<div class="row">${hBtn(`data-h-vq="${t.n}"`, "Citește clipul cu vidIQ (10 credite)")}</div><p class="small">Creditele sunt din contul tău vidIQ. Se uită la clip și scrie ce se spune.</p>` : ""}`;
   if (t.stare === "gresit" || (t.stare === "oprit" && !hKeptWork(t)))
     return `<p class="warn">${esc(t.nota || "Nu s-a terminat: pagina s-a închis între timp sau lucrează încă pe alt ecran.")}</p>${t.refuzat ? "" : `<div class="row">${hBtn(`data-h-again="${t.n}"`, "Încearcă din nou")}</div>`}${t.local ? hLocal(t, true) : ""}`;
   if (t.minte) return `${hKeepHtml(t)}${t.nota ? `<p class="warn">${esc(t.nota)}</p>` : ""}`;
@@ -363,9 +366,18 @@ function hDrawTurn(t) {
   const body = e.querySelector(".body");
   if (H.live.has(t.n)) hWork(t, body);
   else hPut(body, hBody2(t));
+  fCrops(e);
   return e;
 }
 /* cât se lucrează se schimbă doar scrisul: butonul de oprit rămâne același */
+/* cât se scrie varianta nouă, omul vede deja ce face creierul cu cea de acum */
+function fWait(t) {
+  const doc = S.running && S.liveDoc ? hTidy(S.liveDoc) : null,
+    B = doc && fBrain(doc);
+  return B
+    ? `<p class="small">Scriu varianta nouă. Până atunci, uite ce face creierul cu cea de acum.</p>${fBrainHtml({ creier: B }, hPicsOf(t))}`
+    : "";
+}
 function hWork(t, body) {
   const L = H.live.get(t.n),
     work = body.querySelector(".work"),
@@ -380,7 +392,10 @@ function hWork(t, body) {
   )
     return hPut(body, hBody2(t));
   H_PUT.delete(body);
-  body.querySelector(".ans").innerHTML = L.text ? hAnswerHtml(t, L.text, L.ids || [], true) : "";
+  const ans = body.querySelector(".ans"),
+    now = L.text ? hAnswerHtml(t, L.text, L.ids || [], true) : fWait(t);
+  if (L.text || ans.fNow !== now) ans.innerHTML = now;
+  ans.fNow = now;
   work.querySelector(".txt").textContent = L.txt;
   if (bar) {
     bar.setAttribute("aria-valuenow", hDonePct(L));
