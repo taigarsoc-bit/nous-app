@@ -1608,6 +1608,12 @@ async function stepRewriteR(ctx, only) {
     }
   const R = A.rewrite;
   R.half = true;
+  /* setul cu prea puține rânduri: se cer doar cele care lipsesc, iar cele noi se citesc și ele a doua oară */
+  if (only && adFew(R)) {
+    const n = R.main.set.t.length + R.main.set.d.length;
+    await stepMore(ctx, R);
+    if (R.main.set.t.length + R.main.set.d.length > n) delete R.main.plus;
+  }
   let late = "";
   /* fără alegere, prima variantă curată rămâne cea principală; fără varianta finală, cea aleasă */
   if (R.due && adPieces(R).length) {
@@ -1652,7 +1658,7 @@ async function stepRewriteR(ctx, only) {
   const mute = R.nofisa ? `; „De ce prinde” n-a venit (${R.nofisa})` : "";
   if (R.set) {
     const n = { t: R.main.set.t.length, d: R.main.set.d.length },
-      few = n.t < G_GOOD.t || n.d < G_GOOD.d,
+      few = adFew(R),
       bad = R.refused.length;
     ctx.st(
       "rewrite",
@@ -1680,6 +1686,7 @@ async function stepRewriteR(ctx, only) {
   );
   updR(ctx, "rewrite", "image");
 }
+const adFew = (R) => !!R?.set && (R.main.set.t.length < G_GOOD.t || R.main.set.d.length < G_GOOD.d);
 /* ce a răspuns omul pe fișă: rândurile puse în text, întrebările sărite și „E adevărat?” */
 const AD_SPUSE = ["put", "skip", "zis"];
 const adGot = (R, k) => isObj(R) && !R.photo && Array.isArray(R[k]) && R[k].length > 0;
@@ -1805,16 +1812,46 @@ async function runAd(ctx) {
   await keep();
   if (!isPhoto(ctx.doc)) await stepPanelR(ctx);
 }
+/* promisiunile autorului pentru care i se poate cere dovada, spuse și într-o variantă */
+const adDaring = (doc, x) =>
+  adUnproven(doc).filter(
+    (c) => c.risc === "mare" && adRisky(c) && adTelling(adSents(adAllText(x)), c.ce, doc).size,
+  );
+/* Promisiunile aflate abia acum ies din varianta la care omul a și răspuns, iar răspunsurile lui rămân. false dacă pleacă și prețul
+   sau nu mai e întreagă: atunci se scrie alta. */
+function adSober({ doc, A }) {
+  const R = A.rewrite,
+    clean = (x) =>
+      x.no ? x : adDaring(doc, x).reduce((y, c) => adSettle(y, { t: c.ce, da: false }, doc), x),
+    main = clean(R.main),
+    gone = adDaring(doc, R.main).map((c) => c.ce),
+    sums = moneyIn(adAllText(main));
+  if (!adStands(R.main, main) || moneyIn(adAllText(R.main)).some((n) => !sums.includes(n)))
+    return false;
+  if (gone.length) {
+    if (isObj(R.image) && R.main.onImage !== main.onImage)
+      R.image = { ...R.image, text: main.onImage || null };
+    R.main = { ...main, score: adScore(doc, main) };
+    adForget(R, doc, gone);
+    if (isObj(R.fisa)) R.fisa = fisaAcum(R.fisa, adNow(R));
+    /* explicația era chiar despre ce a plecat: se scrie din nou */
+    if (R.fisa && !R.fisa.prinde) R.fisa = null;
+  }
+  R.alts = (R.alts || []).flatMap((x) => {
+    const y = clean(x);
+    return x.no || adStands(x, y) ? [y] : [];
+  });
+  return true;
+}
 /* „Ce e gata rămâne”: varianta pe care omul o văzuse stă mai departe la „Altă idee”, dacă ce s-a aflat acum n-o strică */
 function adStay({ doc, A }, was) {
   const R = A.rewrite,
     x = was?.main;
   if (R === was || !isObj(R) || R.set || !x?.idea || x.no || was.due) return;
-  const said = adSents(adWholePiece(x)),
-    risky = adUnproven(doc).some(
-      (c) => c.risc === "mare" && adRisky(c) && adTelling(said, c.ce, doc).size,
-    );
-  if (!risky && !adPieces(R).some((y) => flatR(adWholePiece(y)) === flatR(adWholePiece(x))))
+  if (
+    !adDaring(doc, x).length &&
+    !adPieces(R).some((y) => flatR(adWholePiece(y)) === flatR(adWholePiece(x)))
+  )
     R.alts = [...R.alts, x];
 }
 /* doar ce a picat și ce depinde de el */
@@ -1838,9 +1875,13 @@ async function resumeAd(ctx) {
   if (adv) await stepAdviceR(ctx);
   await keep();
   /* Dacă variantele au venit bine, se cere doar ce a lipsit după ele; se scriu din nou doar când a venit abia acum ceva din ce
-     se scriu. Una gata, la care omul a și răspuns, e a lui: nu se mai schimbă sub ochii lui. */
+     se scriu. Una gata, la care omul a și răspuns, e a lui: nu se mai schimbă sub ochii lui. „Nu știu” nu e un răspuns. */
   const R = A.rewrite,
-    kept = AD_SPUSE.some((k) => adGot(R, k)) && !R.due && adPieces(R).length > 0;
+    kept =
+      ["put", "zis"].some((k) => adGot(R, k)) &&
+      !R.due &&
+      adPieces(R).length > 0 &&
+      (!has("claims") || adSober(ctx));
   if (
     !kept &&
     (isSearch(doc.kind) ? adv && A.state.advice?.s === "ok" : ["look", "claims"].some(back))

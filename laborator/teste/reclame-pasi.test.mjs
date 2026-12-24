@@ -1426,6 +1426,65 @@ describe("pagina închisă cât se lucrează la varianta nouă", () => {
     assert.match(main(other), /^Altceva/);
     assert.ok(other.analysis.rewrite.alts.some((x) => `${x.head}\n${x.body}` === seen));
   });
+  it("promisiunile venite după ce omul a răspuns ies din varianta lui, cu răspunsurile la locul lor", async () => {
+    const lost = { code: "upstream_error", message: "x" },
+      late = {
+        afirmatii: [
+          { ce: "ține 10 ani", p: 1, fel: "rezultat", dovada_ceruta: "un test", risc: "mare" },
+        ],
+      },
+      raw = `${TEXT} El ține 10 ani.`,
+      body = "20 de litri. Ține 10 ani. 119 lei, livrarea 19 lei.",
+      put = [{ k: "fapt", v: "2", rand: "Are 2 buzunare." }],
+      start = async (more) => {
+        const doc = make({ raw });
+        await live(doc, runAd, { promisiuni: lost, final: final({ text: body }) });
+        Object.assign(doc.analysis.rewrite, more);
+        assert.equal(doc.analysis.rewrite.main.body, body);
+        return doc;
+      };
+    const mine = await start({ put }),
+      got = await live(mine, resumeAd, { promisiuni: late });
+    assert.ok(!got.asked.includes("varianta"), got.asked.join());
+    assert.equal(mine.analysis.rewrite.main.body, "20 de litri. 119 lei, livrarea 19 lei.");
+    assert.deepEqual(mine.analysis.rewrite.put, put);
+    assert.ok(mine.analysis.rewrite.fisa.prinde);
+    assert.ok(!mine.analysis.rewrite.alts.some((x) => /10 ani/.test(x.body)));
+    // „Nu știu” nu e un răspuns de păstrat: se scrie alta, fără promisiune, iar întrebarea tot nu se mai pune.
+    const other = await start({ skip: ["fapt"] }),
+      again = await live(other, resumeAd, { promisiuni: late });
+    assert.ok(again.asked.includes("varianta"));
+    assert.doesNotMatch(JSON.stringify(other.analysis.rewrite), /10 ani\\./);
+    assert.deepEqual(other.analysis.rewrite.skip, ["fapt"]);
+  });
+  it("la Google, setul cu puține rânduri le cere pe cele care lipsesc, și după un răspuns", async () => {
+    const row = (t) => ({ t, ideea: "x" }),
+      doc = make({ kind: "reclama-google", head: "", raw: "Rucsac", search: "rucsac laptop" }),
+      titles = ["Rucsac de 20 de litri", "Rucsac din poliester"],
+      set = { titluri: titles.map(row), descrieri: [row("Rucsac cu loc pentru laptop.")] },
+      more = {
+        titluri: ["Loc separat de laptop", "Rucsac pentru birou", "Mergi la birou cu el"]
+          .concat(["Laptopul în rucsac", "Rucsac de oraș", "Pentru drumul la birou"])
+          .map(row),
+        descrieri: ["Un rucsac de oraș, pentru drumul la birou.", "20 de litri, pentru oraș."].map(
+          row,
+        ),
+      };
+    for (const answered of [
+      { put: [{ k: "fapt", v: "2", rand: "Are 2 buzunare." }] },
+      { skip: ["fapt"] },
+    ]) {
+      await live(doc, runAd, { varianta: set, alta: {} });
+      Object.assign(doc.analysis.rewrite, { put: [], skip: [], ...answered });
+      assert.ok(failedR(doc).includes("rewrite"));
+      const { asked } = await live(doc, resumeAd, { varianta: set, alta: more });
+      assert.ok(!answered.put || !asked.includes("varianta"));
+      assert.ok(doc.analysis.rewrite.main.set.t.length > 5, JSON.stringify(doc.analysis.state));
+      assert.ok(titles.every((t) => doc.analysis.rewrite.main.set.t.some((x) => x.t === t)));
+      assert.ok(asked.includes("citire"), "rândurile noi se citesc și ele");
+      assert.deepEqual(doc.analysis.rewrite.put || [], answered.put || []);
+    }
+  });
   it("„Analizează din nou tot” scrie altă variantă, dar răspunsurile date trec la ea", async () => {
     const doc = make();
     await live(doc, runAd);
