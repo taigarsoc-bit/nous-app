@@ -388,6 +388,15 @@ const hThought = (t) =>
       ? m
       : `\n${q}\n`,
   );
+/* „Explică-mi de ce magazinele scriu că stocul e limitat” nu vinde nimic, deci vorbele alea pot sta în răspuns */
+const H_EXPLAINS =
+    /\b(?:explic\w*|de ce|despre cum|cum sa scap\w*|ce inseamna|articol\w*|eseu\w*|referat\w*|compuner\w*|lecti\w*)\b/,
+  H_ADS =
+    /\b(?:reclam\w*|anunt\w*|ofert\w*|promo\w*|vand|vindem|vinzi|vanzar\w*|inchiri\w*|client\w*|colet\w*|comand\w*|magazin\w*|atelier\w*|salon\w*|cofetari\w*|cafene\w*|brutari\w*|florari\w*|restaurant\w*|pensiun\w*|produs\w*|marf\w*|meniu\w*|comenzi\w*|livr\w*)\b/;
+const hSells = (own) => {
+  const t = simplu(own);
+  return adSells(own) || (!H_EXPLAINS.test(t) && (moneyIn(own).length > 0 || H_ADS.test(t)));
+};
 /* Ce aduce un text în plus față de ce a scris omul: cifre, nume, clienți, promisiuni. Numerele unei liste de răspunsuri și ce
    se vede într-o poză nu sunt fapte. la = când a fost scris mesajul */
 function hBrought(own, text, la) {
@@ -407,6 +416,7 @@ function hBrought(own, text, la) {
           ...hTotals(own, t),
           ...(H_NOPAY.test(simplu(own)) ? ["gratis, gratuit"] : []),
         ].join("\n"),
+        calm: !hSells(own),
       },
       t,
     ),

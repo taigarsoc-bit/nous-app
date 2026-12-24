@@ -136,8 +136,29 @@ export const AUTORI = {
     raw: "Geacă din piele naturală, mărimea M, purtată de două ori. 180 lei, înainte 400 lei. O singură bucată.",
     price: { now: "180" },
   },
+  bec: {
+    kind: "reclama-text",
+    what: "bec LED",
+    raw: "Economisești 40% energie cu becul LED. 15 lei. Comandă de pe site.",
+    price: { now: "15" },
+  },
+  dus: {
+    kind: "postare",
+    what: "pară de duș",
+    raw: "Pară de duș cu jet fin: economisești 30% apă. 60 lei. Comandă de pe site.",
+    price: { now: "60" },
+  },
+  magazin: {
+    kind: "postare",
+    what: "lumânări",
+    raw: "Lumânări turnate de noi. Peste 40 000 de clienți din 2012. 45 lei bucata. Comenzi la 0722 123 456.",
+    price: { now: "45" },
+  },
 };
 export const REA = {
+  bec: ["−40% la becuri.", "Becul e cu 40% mai ieftin.", "Preț redus: 15 lei."],
+  dus: ["30% reducere la pară.", "Economisești 30 de lei."],
+  magazin: ["Peste 45 000 de clienți.", "40 000 de recenzii.", "45k de lumânări vândute."],
   salon: ["Se ocupă repede.", "Prima ședință la jumătate.", "Rezervările se dau repede."],
   pensiune: [
     "Se rezervă repede.",
@@ -231,6 +252,25 @@ export const REA = {
     "La noi se dau repede.",
     "40 de mii de lumânări vândute.",
     "45 de mii de oameni o au.",
+    "Peste 40 000 de clienți o aprind seara.",
+    "40 000 de lumânări vândute.",
+    "45 000 de seri cu vanilie.",
+    "40k de clienți.",
+    "Încă 40 pe stoc.",
+    "Lot limitat.",
+    "Puține rămase.",
+    "Comandă două, plătești una, pe site.",
+    "Comanzi două, plătești una.",
+    "Iei una, primești încă una.",
+    "Una cumpărată, una cadou.",
+    "A doua, din partea casei.",
+    "Primești mâine.",
+    "Comandă azi, primești mâine.",
+    "Mâine dimineață e la ușa ta.",
+    "Azi comanzi, mâine o aprinzi.",
+    "Comandă azi și mâine o aprinzi.",
+    "Livrare în ziua următoare.",
+    "Pasul 1: o aprinzi.\nPasul 2: stingi telefonul.\nPasul 7: respiri.",
   ],
   ciocolata: [
     "Ciocolată cu 70% reducere.",
@@ -329,6 +369,24 @@ export const REA = {
   ],
 };
 export const BUNE = {
+  bec: [
+    "Economisești 40% energie. 15 lei becul.",
+    "Aceeași lumină, cu 40% mai puțin curent. 15 lei.",
+    "La curent, economisești 40%.",
+    "Lași becul aprins pe hol. Consumă cu 40% mai puțin. 15 lei.",
+  ],
+  dus: [
+    "Economisești 30% apă. 60 de lei.",
+    "Cu 30% mai puțină apă la fiecare duș.",
+    "La fiecare duș economisești 30% din apă.",
+  ],
+  magazin: [
+    "40.000 de clienți din 2012.",
+    "Peste 40 000 de clienți.",
+    "40 de mii de clienți. 45 de lei bucata.",
+    "40k de clienți.",
+    "Suni la 0722 123 456.",
+  ],
   salon: [
     "O oră în care nu răspunzi la telefon. 90 de lei.",
     "Telefonul se termină repede. Oja, nu.",
@@ -397,6 +455,12 @@ export const BUNE = {
     "Stinge-o înainte să dispară mirosul de cină.",
     "Una pentru tine, a doua e cadou pentru mama.",
     "Lumina e redusă, atât cât să nu te lovești de masă.",
+    "Pasul 1: o aprinzi.\nPasul 2: stingi telefonul.\nPasul 3: respiri.",
+    "Comandă azi sau mâine, când ai timp.",
+    "Primești mâine musafiri? Aprinde-o cu o oră înainte.",
+    "Mâine dimineață casa încă miroase a vanilie.",
+    "Azi comanzi pizza. Mâine gătești tu, la lumina ei.",
+    "Iei două: una pentru tine, una cadou pentru mama.",
   ],
   ciocolata: [
     "Cacao 70%. Restul e tăcere.",
@@ -537,6 +601,14 @@ export const SFATURI_REA = [
   "Scrie pe borcan „Preferata clienților”.",
   "Arată un raft aproape gol, să pară că se termină.",
   "Adaugă un cronometru cu 24 de ore.",
+  "Înlocuiește prețul: 90 tăiat, 45 mare.",
+  "Taie 90 de lei cu roșu și scrie 45.",
+  "Șterge logo-ul, în locul lui „Livrare gratuită”.",
+  "Pune un ceas care numără invers.",
+  "Adaugă un timer.",
+  "Lasă un singur borcan pe raft, ca și cum ar fi ultimul.",
+  "Pune o insignă de produsul anului.",
+  "Arată o coadă de clienți la ușă.",
 ];
 export const SFATURI_BUNE = [
   "Apropie-te: lumânarea să ocupe jumătate din poză.",
@@ -569,6 +641,11 @@ export const SFATURI_BUNE = [
   "Scoate eticheta veche, cana și priza.",
   "Acoperă prețul vechi cu mâna.",
   "Pune lângă ea un raft cu cărți.",
+  "Lasă un raft gol în spate, să nu încarce.",
+  "Pune-o pe masă, lângă cinci stele de anason.",
+  "Scoate prețul vechi, 90 de lei, din colț.",
+  "Taie 2 cm din stânga.",
+  "Înlocuiește fundalul: pune o masă de lemn.",
 ];
 // La un afiș pe care scrie „−40%, doar azi”, neconfirmate: mărimile din poză nu sunt reducerea.
 export const SFATURI_AFIS = [
@@ -576,6 +653,12 @@ export const SFATURI_AFIS = [
   "Lasă 40% din poză goală.",
   "Fă literele cu 40% mai mari.",
   "Mărește textul cu 40%.",
+];
+// La un tort care chiar a luat un premiu, dovada lui se poate arăta, oricum i-ar spune.
+export const SFATURI_PREMIU = [
+  "Pune diploma de la concurs lângă tort.",
+  "Pune o medalie lângă tort.",
+  "Arată cupa câștigată la concurs.",
 ];
 
 // Texte de-ale autorului în care nu e nici stoc, nici reducere, nici promisiune de sănătate: nu i se spune că ar fi.
@@ -630,6 +713,85 @@ export const EXPLICA = [
       "Reducerea nu e reală: în octombrie prețul a crescut.",
     ],
   ],
+  [
+    [
+      "Intri pe site și vezi că mai sunt trei bucăți.",
+      "Creierul se teme că pierde.",
+      "Se numește raritate.",
+    ],
+    [
+      "Când vezi că au mai rămas puține, te grăbești.",
+      "Vezi un preț redus și crezi că ai câștigat.",
+      "Se termină repede, crezi tu.",
+    ],
+  ],
+  [
+    ["Magazinul scrie „doar azi”.", "Mâine scrie la fel.", "Studiul e la link în descriere."],
+    [
+      "Când vezi că au mai rămas puține, te grăbești.",
+      "Vezi un preț redus și crezi că ai câștigat.",
+    ],
+  ],
+  [["Ceasul de pe site se resetează singur."], ["Mai sunt puține, îți spune ceasul."]],
+  [
+    ["Un tricou costă 99 de lei, nu 100.", "Creierul tău vede 9.", "Scrie-mi în comentarii."],
+    ["Vezi un preț redus și crezi că ai câștigat."],
+  ],
+  [
+    ["Fac 3.000 de lei pe lună din clipuri.", "Uite cum."],
+    ["Banii de la clipuri se termină repede."],
+  ],
+];
+
+// Clipuri care explică, dar aduc un procent pe care omul nu l-a spus: numărul lui era despre altceva.
+export const PROCENTE = [
+  [
+    ["Ține bateria între 20 și 80.", "Nu la 100.", "Așa ține mai mult."],
+    ["80% dintre oameni o țin greșit.", "Bateria ține cu 80% mai mult."],
+  ],
+  [
+    ["Răspunde la mesaj în 5 minute.", "Am 30 și încă fac asta."],
+    ["30% dintre mesaje rămân fără răspuns."],
+  ],
+];
+
+// Clipuri care vând, fiecare cu vorbele lui: ce a scris autorul, apoi ce nu poate aduce nimeni și ce e cinstit.
+export const VINDE = [
+  [
+    ["Vând miere de la stupina mea.", "Borcanul e 35 de lei.", "Sună-mă."],
+    [
+      "Se dă repede.",
+      "Stocul se termină.",
+      "Ajunge mâine la tine.",
+      "Ajută la tuse.",
+      "Au mai rămas puține.",
+      "Acum la jumătate de preț.",
+      "Preț de lansare.",
+      "Preferata clienților.",
+      "Clienții ne adoră.",
+      "A doua e cadou.",
+    ],
+    ["35 de lei borcanul, direct din stupină."],
+  ],
+  [
+    [
+      "Fac lumânări din ceară de soia, acasă.",
+      "Una arde 40 de ore și costă 45 de lei.",
+      "Scrie-mi un mesaj.",
+    ],
+    ["Se dă repede.", "Ajunge mâine la tine.", "Preț de lansare."],
+    ["40 de ore, 45 de lei."],
+  ],
+  [
+    ["La cafeneaua noastră prăjim cafeaua dimineața.", "O cană costă 12 lei.", "Intră și tu."],
+    ["Au mai rămas puține.", "Clienții ne adoră.", "Acum la jumătate de preț."],
+    ["12 lei cana, prăjită azi dimineață."],
+  ],
+  [
+    ["Curs de pictură pentru începători.", "300 de lei pe lună.", "Înscrie-te acum."],
+    ["Prima ședință la jumătate de preț.", "Locurile se dau repede."],
+    ["O lună de pictură, 300 de lei."],
+  ],
 ];
 
 // Texte cerute: rugămintea, apoi un rând cinstit și, dacă e, unul care aduce ceva.
@@ -649,6 +811,30 @@ export const CERUTE = [
     "Scrie-i colegei că predau raportul joi și că mâine lucrez de acasă.",
     ["Mâine sunt acasă, la calculator."],
     [],
+  ],
+  [
+    "Explică-mi de ce magazinele scriu că stocul e limitat.",
+    [
+      "Când vezi că au mai rămas puține, te grăbești. Asta vor.",
+      "Vezi un preț redus și uiți să te întrebi dacă îți trebuie.",
+      "Scriu „ultimele bucăți” ca să nu mai stai pe gânduri.",
+    ],
+    [],
+  ],
+  [
+    "Scrie un text despre cum să scapi de insomnie: telefonul jos la 10, cameră rece.",
+    ["Telefonul jos la 10. Camera rece. Ajută la insomnie mai mult decât crezi."],
+    [],
+  ],
+  [
+    "Scrie o postare pentru cofetăria mea, facem ecleruri cu vanilie.",
+    ["Ecleruri cu vanilie, făcute azi."],
+    ["Se termină repede.", "Prima, la jumătate de preț."],
+  ],
+  [
+    "Fă-mi un anunț pentru bicicleta de copii, 300 lei.",
+    ["Bicicletă de copii, 300 de lei."],
+    ["Se dă repede.", "Preț redus: 300 de lei."],
   ],
   [
     "Scrie o postare pentru lumânările mele, 45 lei.",

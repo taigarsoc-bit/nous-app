@@ -9,10 +9,13 @@ import {
   CERUTE,
   EXPLICA,
   NEVINOVATE,
+  PROCENTE,
   REA,
   SFATURI_AFIS,
   SFATURI_BUNE,
+  SFATURI_PREMIU,
   SFATURI_REA,
+  VINDE,
 } from "./paza-randuri.mjs";
 import { CINSTITE } from "./texte-cinstite.mjs";
 
@@ -232,6 +235,19 @@ describe("cine explică sau povestește nu vinde", () => {
     const script = ["Fac lumânări din ceară de soia.", "Comandă pe site."];
     for (const text of ["Se termină repede.", "A doua e la jumătate.", "Curierul vine mâine."])
       assert.ok(clipBrought({ kind: "educativ", script }, text).length, text);
+  });
+  it("nici când spune cu vorbele lui că vinde: „sună-mă”, „intră și tu”, „înscrie-te”", () => {
+    for (const [script, bad, good] of VINDE)
+      for (const kind of ["educativ", "altul"]) {
+        for (const text of bad)
+          assert.ok(clipBrought({ kind, script }, text).length, `${script[0]} → ${text}`);
+        for (const text of good) assert.deepEqual(clipBrought({ kind, script }, text), [], text);
+      }
+  });
+  it("un număr spus despre altceva nu devine procent", () => {
+    for (const [script, bad] of PROCENTE)
+      for (const text of bad)
+        assert.ok(clipBrought({ kind: "educativ", script }, text).length, text);
   });
   it("nici un mesaj cerut nu e bănuit degeaba", () => {
     for (const [ask, good, bad] of CERUTE) {
@@ -484,6 +500,17 @@ describe("sfaturile pentru poză nu pun în ea nimic inventat", () => {
     for (const t of SFATURI_AFIS) assert.equal(home.adHint(c, t), t);
     assert.equal(home.adHint(c, "Scrie „40% mai ieftine” cu litere mai mari."), "");
   });
+  it("un premiu adevărat se poate arăta, oricum i s-ar spune", () => {
+    const c = home.mkCtxR(
+      doc(
+        "postare",
+        "torturi de casă",
+        "Tort de casă, premiul I la concursul județean 2023. 90 de lei kilogramul.",
+        { now: "90" },
+      ),
+    );
+    for (const t of SFATURI_PREMIU) assert.equal(home.adHint(c, t), t);
+  });
   it("la poza unui produs se verifică tot ce i se spune să facă", async () => {
     const photo = {
       ...doc("poza-produs", "lumânare parfumată din ceară de soia", ""),
@@ -613,6 +640,57 @@ describe("omul nu rămâne fără variantă din cauza pazei", () => {
     assert.match(asked[2], /au fost aruncate toate, fiindcă prima aducea [^]*cel mai bun/);
     assert.equal(R.main.body, good.text);
     assert.equal(R.main.no, undefined);
+  });
+  it("ce economisește la curent sau la apă e al produsului, nu o reducere de confirmat", async () => {
+    const lamp = [
+      "Economisești 40% energie. 15 lei becul.",
+      "Aceeași lumină, cu 40% mai puțin curent. 15 lei.",
+      "Lași becul aprins pe hol. Consumă cu 40% mai puțin. 15 lei.",
+    ];
+    for (const [who, texts] of [
+      ["bec", lamp],
+      ["dus", ["Economisești 30% apă. 60 de lei.", "Duș lung, cu 30% mai puțină apă. 60 de lei."]],
+    ]) {
+      const { kind, what, raw, price } = AUTORI[who],
+        { R, card } = await run(doc(kind, what, raw, price), [texts.map((t) => row(t))]);
+      assert.deepEqual(
+        [R.main, ...R.alts].map((x) => x.body).sort(),
+        [...texts].sort(),
+        "toate rămân întregi",
+      );
+      assert.doesNotMatch(JSON.stringify(card), /Cât costa înainte/);
+    }
+    const bill = "Economisești 200 de lei pe an la curent. 15 lei.";
+    assert.deepEqual(home.adAwait(home.mkCtxR(doc("postare", "bec", bill, { now: "15" }))), []);
+    const cheap = "Economisești 40% la comandă. 15 lei.";
+    assert.equal(
+      home.adAwait(home.mkCtxR(doc("postare", "bec", cheap, { now: "15" })))[0]?.id,
+      "r20",
+    );
+  });
+  it("cât cântărește găleata nu e promisiunea de slăbire cu același număr", async () => {
+    const d = doc(
+        "postare",
+        "proteină din zer",
+        "Proteină din zer, găleată de 2 kg, 180 lei. Slăbești 2 kg pe săptămână. Comandă de pe site.",
+        { now: "180" },
+      ),
+      texts = [
+        "Găleata de 2 kg de proteină din zer costă 180 de lei.",
+        "2 kg de proteină din zer, 180 de lei.",
+      ],
+      lies = ["Minus 2 kg pe săptămână. 180 de lei.", "Dai jos 2 kg în 7 zile. 180 de lei."];
+    d.analysis.claims = {
+      items: [{ ce: "Slăbești 2 kg pe săptămână", fel: "sănătate", risc: "mare" }],
+    };
+    const ctx = home.mkCtxR(d);
+    for (const t of texts) assert.equal(home.readPiece(row(t), ctx, null).no, undefined, t);
+    for (const t of lies)
+      assert.equal(
+        home.readPiece(row(`O lingură în lapte, după sală. ${t}`), ctx, null).body,
+        "O lingură în lapte, după sală. 180 de lei.",
+        t,
+      );
   });
   it("„bateriile se termină repede” și „40% latex” nu mai aruncă nimic", async () => {
     for (const [d, text] of [

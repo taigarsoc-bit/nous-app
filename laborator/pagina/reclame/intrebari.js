@@ -590,6 +590,9 @@ const adMost = (flat) =>
   ].map(([, t, how, what = ""]) => ({ t, how: radacina(how), what: radacina(what) }));
 /* la o măsură contează și lucrul: „cel mai mic preț” nu e „cel mai mic buzunar” */
 const R_SIZES = /^(?:mic|mar|scurt|lung|usor|usoar|gre|nou|inalt)/;
+/* „Găleata de 2 kg” spune cât cântărește marfa; promisiunea are „minus”, „slăbești”, „dai jos” sau un termen lângă kilograme */
+const R_LOSE =
+  /(?<![a-z])(?:minus|mai putin|slab|(?:dai|dat|dau|da) jos|scapi|pierz|pierd|topes|arzi|(?:pe|in|la|intr-o) (?:\d+ |o |doua |trei |patru )?(?:zi|zile|saptaman[a-z]*|luna|luni)(?![a-z]))|(?<!\d ?)-\s?\d/;
 /* Vorba asta a autorului (said) e și în text, chiar cu alte terminații, cu numărul scris în litere sau întoarsă? Întoarce cum e
    scrisă acolo; "" dacă a plecat. */
 function adAgain(text, said) {
@@ -624,7 +627,7 @@ function adAgain(text, said) {
         const has = keys(s);
         return (
           (want.length > 1 && want.every((k) => has.includes(k))) ||
-          thin.some((k) => has.includes(k))
+          (R_LOSE.test(foldKeep(s)) && thin.some((k) => has.includes(k)))
         );
       });
   return at >= 0 ? rows[at] : "";

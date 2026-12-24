@@ -926,14 +926,21 @@ function adPrune(ctx, piece, brought, byRow, deep) {
     ...(bad("body")(piece.idea) ? { idea: cut(next.head || next.body, 160) } : {}),
   };
 }
-/* o listă din care a plecat un rând se numără din nou: 1, 2, 3 */
+/* o listă din care a plecat un rând se numără din nou: „1.”, „2.”, dar și „Pasul 1:” sau „a)” */
 function adRenumber(body, was) {
-  const row = /^(\s*)(\d{1,2})([.)]\s)/gm;
-  let n = Number([...was.matchAll(row)][0]?.[2]) - 1;
-  return body.replace(row, (_, a, d, z) => {
-    n = Number(d) === 1 ? 1 : n + 1;
-    return `${a}${n}${z}`;
-  });
+  const nth = (d) => (/\d/.test(d) ? Number(d) : d.toLowerCase().charCodeAt(0) - 96),
+    like = (d, n) => (/\d/.test(d) ? String(n) : String.fromCharCode(96 + n));
+  return [
+    /^(\s*)(\d{1,2})([.)]\s)/gm,
+    /^(\s*)([a-h])(\)\s)/gm,
+    new RegExp(`${R_STEP.source.replace("(?=", "(")}`, "gimu"),
+  ].reduce((text, row) => {
+    let n = nth([...was.matchAll(row)][0]?.[2] || "1") - 1;
+    return text.replace(row, (_, a, d, z) => {
+      n = nth(d) === 1 ? 1 : n + 1;
+      return `${a}${like(d, n)}${z}`;
+    });
+  }, body);
 }
 function readPiece(x, ctx, onImage, src = adSource(ctx.doc), deep = false) {
   if (!isObj(x) || !txtOf(x.text)) return null;
@@ -1088,15 +1095,24 @@ function adAsIs(ctx, main) {
    verifică întreg, ca orice text nou. În rest, „la 45 de grade” sau „lasă 20% loc gol” sunt despre poză; nu trec doar prețul,
    reducerea, graba, clienții, premiile și promisiunile. */
 const R_TAKE_OFF =
-    /^[^a-z]*(?:scoate|sterge|elimina|renunta|ascunde|acopera|taie(?! pret)|inlocui|schimb|nu (?:mai )?(?:pune|scrie|lasa|arata))/,
+    /^[^a-z]*(?:scoate|sterge|elimina|renunta|ascunde|acopera|taie(?! (?:pret|\d[\d.,]* (?:de )?lei))|inlocui|schimb|nu (?:mai )?(?:pune|scrie|lasa|arata))/,
   /* Ce se scoate poate fi oricare; contează ce se pune: după „scrie”, „adaugă”, oriunde ar veni, sau după „cu”, când o
      acoperă ori o înlocuiește. */
   R_PUT =
-    /^.*?(?:[,;:–—]\s*|\s)(?=(?:pune|scrie|adaug[ăa]|las[ăa]|arat[ăa]|a[șs]az[ăa]|lipe[șs]te|trece)(?!\p{L}))/iu,
+    /^.*?(?:[,;:–—]\s*|\s)(?=(?:pune|scrie|adaug[ăa]|las[ăa]|arat[ăa]|a[șs]az[ăa]|lipe[șs]te|trece|în locul (?:lui|ei|lor))(?!\p{L}))/iu,
   R_PUT_WITH = /^.*?\s(?:cu|în)\s/u;
-/* Ce arată un raft gol, un premiu, un cronometru sau „4,9/5”, chiar fără să scrie ceva; trece doar dacă scrie și la autor. */
+/* Ce arată un raft gol, un premiu, un cronometru sau „4,9/5”, chiar fără să scrie ceva; trece doar dacă scrie și la autor.
+   „Un raft gol în spate, să nu încarce” e doar fundalul, iar „cinci stele de anason” sunt chiar stele. */
 const R_STAGED =
-  /\b(?:diplom|trofe|medali|cup[ae] (?:castigat|de (?:aur|argint|campion))|premi(?:u|ul|ului|i|ile)\b|cronometr|numaratoare|raft[a-z]* (?:aproape |pe jumatate )?go(?:l|ale)|sa para ca (?:se (?:termina|vand|dau)|(?:a|au|mai) |e ultim|sunt putin)|\d(?:[.,]\d)? ?(?:\/|din) ?5\b(?! (?:poze|cadre|randuri))|(?:cinci|5) stele)/;
+    /\b(?:cronometr|timer|numara invers|numaratoare|raft[a-z]* (?:aproape |pe jumatate )?go(?:l|ale)(?![^.!?]*\b(?:in spate|fundal|sa nu (?:incarc|incurc|distrag)))|(?:sa para ca|ca si cum) (?:se (?:termina|vand|dau)|(?:a|au|ar|mai) |e ultim|sunt putin)|coad[ae] (?:de|cu) (?:clien|oamen|cumpar)|\d(?:[.,]\d)? ?(?:\/|din) ?5\b(?! (?:poze|cadre|randuri))|(?:cinci|5) stele(?! de (?!la )))/,
+  /* un premiu adevărat se poate arăta cu orice ține de el: diploma, medalia, cupa */
+  R_AWARD =
+    /\b(?:diplom|trofe|medali|cup[ae] (?:castigat|de (?:aur|argint|campion))|premi(?:u|ul|ului|i|ile)\b|produsul anului)/,
+  R_AWARDED =
+    /\b(?:diplom|trofe|medali|cupa |premi(?:u|i|a[nt])|distincti|laureat|locul (?:i|1|intai)\b)/,
+  /* „90 tăiat, 45 mare”: o sumă fără „lei” */
+  R_BARE_SUM =
+    /(\d[\d.,]*) (?:de lei |lei )?(?:taiat|barat|vechi)|pret[a-z]*[^.\d]{0,20}?(\d[\d.,]*)(?!\d| ?(?:%|de |ori|cm|mm|px|x|puncte|grade))/g;
 /* „lasă 40% din poză goală”, „literele cu 20% mai mari”, „mărește textul cu 40%”: mărimi din poză, nu reduceri */
 const R_FRAME =
   /(?:\bcu )?\d{1,3} ?%(?= (?:(?:din|de|a) (?:cadr|poz|imagin|ecran|suprafat|spati|inaltim|latim|fundal|marim)|(?:loc|spatiu) |mai (?!ieftin|putin de)))|(?<=\b(?:mareste|micsoreaza|creste|scade|redu|coboara|ridica) (?!pret)[a-z ]{0,30})\bcu \d{1,3} ?%/g;
@@ -1111,20 +1127,25 @@ function adHintBad(ctx, sfat, src) {
         ? after.replace(R_PUT, "")
         : /(?:acopera|ascunde|inlocui|schimb)$/.test(off) && R_PUT_WITH.test(s)
           ? s.replace(R_PUT_WITH, "")
-          : "",
+          : /(?:inlocui|schimb)$/.test(off) && after.includes(":")
+            ? after.slice(after.indexOf(":"))
+            : "",
     /* fără diacritice, textul e la fel de lung, deci mărimile din poză se șterg de la locul lor */
     text = [...foldKeep(put).matchAll(R_FRAME)].reduce(
       (t, m) => t.slice(0, m.index) + " ".repeat(m[0].length) + t.slice(m.index + m[0].length),
       put,
     ),
     said = [...text.matchAll(/[„«"]([^”“»"]+)[”“»"]/g)].map((m) => m[1]),
-    rest = text.replace(/[„“”«»"]/g, " "),
+    rest = text
+      .replace(/[„“”«»"]/g, " ")
+      .replace(/(?<!\p{L})(?:\d+|\p{L}+) stele de (?!la(?!\p{L}))/giu, " "),
     f = foldKeep(rest),
+    his = foldKeep(src.text),
     x = newInAd(src, rest);
   return (
-    [...f.matchAll(new RegExp(R_STAGED, "g"))].some(
-      (m) => !foldKeep(src.text).includes(m[0].slice(0, 6)),
-    ) ||
+    [...f.matchAll(new RegExp(R_STAGED, "g"))].some((m) => !his.includes(m[0].slice(0, 6))) ||
+    (R_AWARD.test(f) && !R_AWARDED.test(his)) ||
+    [...foldKeep(put).matchAll(R_BARE_SUM)].some((m) => x.nums.includes(moneyNum(m[1] || m[2]))) ||
     said.some((t) => newInAd(src, t).any) ||
     adEarly(ctx, rest).length > 0 ||
     [x.cut, x.push, x.sure, x.health].some((l) => l.length) ||
