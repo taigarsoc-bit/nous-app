@@ -228,7 +228,7 @@ const fPieces = (doc) => {
 };
 /* „Altă idee” se copiază fără nicio întrebare, deci intră fără ce a găsit a doua citire în plus; null dacă nu mai rămâne întreagă */
 function fClean(x, doc) {
-  const now = hObjs(x.plus).reduce((y, p) => (p.t ? adWithout(y, p.t, doc) : y), x);
+  const now = hObjs(x.plus).reduce((y, p) => (p.t ? adWithout(y, adAgainst(doc, p)) : y), x);
   return adStands(x, now) ? now : null;
 }
 function fRows(doc, x, image) {
@@ -263,17 +263,54 @@ function fHas(rows, p) {
   /* „119 lei. Husa costă 199 lei.” nu spune că prețul era 199 */
   if (["now", "old"].includes(p.k))
     return sums.length > 0 && L.some((t) => sums.every((v) => fSums(t).includes(v)));
+  if (p.k === "nume") return adKnows(adStems(L.join("\n")), adStems(p.rand)[0] || "");
   return p.k === "end" && !!p.v && flatR(L.join("\n")).includes(flatR(p.v));
 }
-/* Prețul și livrarea date de om, plecate odată cu o propoziție scoasă: se pun la loc, pe rândul lor. */
-function fLost(doc, was, now) {
+/* cum se cheamă ce vinde, dacă încape într-un rând și e scris și de el: „rucsac de oraș, pentru birou” → „Rucsac de oraș” */
+function fItemName(doc) {
+  const t = String(doc.what || "")
+      .split(/[,;:(]|\s(?:cu|pentru|la)\s/)[0]
+      .trim(),
+    his = adStems([doc.head, adSource(doc).text].join("\n")),
+    L = adStems(t);
+  return L.length && words(t).length < 5 && !fMany(doc) && L.every((w) => adKnows(his, w))
+    ? hUp(t)
+    : "";
+}
+/* Ce știe documentul și a plecat odată cu o propoziție scoasă se pune la loc, pe rândul lui: numele, prețul, cel dinainte,
+   livrarea, termenul. no: vorba la care a spus „nu”; aceea nu se întoarce. */
+function fLost(doc, was, now, no = null) {
+  if (was === now) return [];
   const P = isObj(doc.price) ? doc.price : {},
-    [had, has] = [was, now].map((x) => moneyIn(adWholePiece(x))),
-    put = hObjs(hA(doc).rewrite?.put).map((p) => p.k);
-  return ["now", "ship"]
-    .map((k) => ({ k, n: moneyNum(P[k]) }))
-    .filter(({ k, n }) => n > 0 && had.includes(n) && !has.includes(n) && !put.includes(k))
-    .map(({ k, n }) => ({ k, v: String(n), rand: fAnswer(doc, k, n).rand }));
+    own = foldKeep([doc.head, adSource(doc).text].join("\n")),
+    sums = [...new Set(fSums(own))],
+    [ship] = [...own.matchAll(F_LIVRARE)].map((m) => m[1] || m[2]),
+    price = P.now || (sums.length === 1 ? sums[0] : ""),
+    name = fItemName(doc),
+    euro = !/\b(?:lei|leu|ron)\b/.test(own) && /€|\beuro?\b/.test(own),
+    put = hObjs(hA(doc).rewrite?.put).map((p) => p.k),
+    rows = (x) => [{ t: [x.head, x.body, x.act].filter(Boolean).join("\n") }],
+    lost = Object.entries({
+      old: moneyNum(P.old) > (moneyNum(price) ?? Infinity) ? P.old : "",
+      now: price,
+      ship: P.ship || ship || (F_LIVRARE_ZERO.test(own) ? "0" : ""),
+      end: P.end,
+      nume: name,
+    })
+      .filter(([k, v]) => txtOf(String(v ?? "")) && !put.includes(k))
+      .map(([k, v]) => {
+        const rand = k === "nume" ? `${name}.` : fAnswer(doc, k, v).rand;
+        return { k, v: String(v), rand: euro ? rand?.replace(/(?:de )?lei/g, "euro") : rand };
+      })
+      .filter(
+        (p) =>
+          p.rand &&
+          fHas(rows(was), p) &&
+          !fHas(rows(now), p) &&
+          !(no && adTelling([p.rand], no.t).size),
+      );
+  /* rândul cu prețul dinainte îl spune și pe cel de acum */
+  return lost.filter((p) => p.k !== "now" || !lost.some((x) => x.k === "old"));
 }
 /* Ce a răspuns omul intră singur în text: prețul în locul celui vechi sau înaintea pasului, faptul măsurat după rândul lui.
    Niciodată înaintea primului rând sau după cerere. */
@@ -288,7 +325,8 @@ function fPut(rows, puts) {
       end = step < 0 ? L.length : step,
       after = p.dupa ? at(p.dupa) : -1,
       add = (i) => L.splice(Math.min(Math.max(i, L.findIndex((r) => r.big) + 1), end), 0, row);
-    if (["now", "old"].includes(p.k) && lei >= 0 && L[lei].nou) L[lei] = row;
+    if (p.k === "nume") add(0);
+    else if (["now", "old"].includes(p.k) && lei >= 0 && L[lei].nou) L[lei] = row;
     else if (["now", "old"].includes(p.k) && lei >= 0) add(lei);
     else if (["now", "old"].includes(p.k)) {
       /* „119 lei.” chiar sub „Facem și livrare.” s-ar citi ca prețul livrării */
@@ -797,9 +835,63 @@ function fAsk(doc) {
     rand = f?.q && f.rand && !done.has("fapt") ? fRand(doc, f) : "";
   return rand &&
     /* omul a spus că așa ceva nu are: nu se mai întreabă câte încap în el */
-    !(no.length && [f.q, rand].some(adEchoes(R, doc, no)))
+    !(no.length && [f.q, rand].some(adEchoes(doc, no)))
     ? { k: "fapt", q: f.q, rand, dupa: f.dupa, cum: fFisaOf(doc).proba || "" }
     : null;
+}
+/* unitățile, pe feluri: „20 kg” ia locul gramelor, dar nu pe al centimetrilor. Întâi cum se spune la una, apoi la mai multe. */
+const F_UNITATI = [
+  "gram grame g gr|kilogram kilograme kg kile kil|tonă tone t",
+  "mililitru mililitri ml|litru litri l",
+  "milimetru milimetri mm|centimetru centimetri cm|metru metri m|kilometru kilometri km|inch inch inci țoli",
+  "secundă secunde s sec|minut minute min|oră ore h|zi zile|săptămână săptămâni|lună luni|an ani",
+  "grad grade °c ° ºc",
+  "% % procente la~sută",
+].map((g) => g.split("|").map((u) => u.split(" ").map((w) => w.replace("~", " "))));
+const fUnitate = (t) => {
+  const has = (u) => u.some((w) => foldKeep(w) === foldKeep(t)),
+    kind = F_UNITATI.find((g) => g.some(has));
+  return kind && { kind, u: kind.find(has) };
+};
+/* locul răspunsului în rând, cu unitatea scrisă după el */
+const F_LOC = /___(?:\s*(?:de\s+)?(?:la sută|%|°\s?C|\p{L}+))?/u;
+const F_NUMAR = "Aici merge doar un număr.",
+  F_DOAR = "Scrie doar răspunsul: un număr sau un cuvânt.";
+/* ce poate sta pe lângă un număr fără să spună altceva; prescurtările se scriu fără „de” */
+const F_CAM =
+    /^(?:cam|circa|vreo|aprox|aproximativ|aproape|peste|sub|spre|minim|maxim|minimum|maximum|cel|putin|mult|mai|intre|pana|la|numai|doar|exact|fix|si|sau|de|x|[~±+-])$/,
+  F_SCURT = /^(?:g|gr|kg|kil|t|ml|l|mm|cm|m|km|s|sec|min|h)$|[^\p{L}]/iu;
+/* Răspunsul, cu tot cu unitatea din rând. La „Câte grame?”, în „___ grame” merge doar un număr: „20”, „20 g” și „20 de grame” dau
+   „20 de grame”; „2 kg” rămâne „2 kg”; orice altceva întoarce "". */
+function fCuUnitate(f, v) {
+  /* la „Husa e din ___.”, „din piele” nu mai pune un „din” */
+  const last = flatR(f.rand.split("___")[0]).trim().split(" ").at(-1),
+    said = last && flatR(v).startsWith(` ${last} `) ? v.replace(/^\S+\s+/, "") : v,
+    [spot] = F_LOC.exec(f.rand),
+    unit = spot.replace(/^___\s*(?:de\s+(?=.))?/, ""),
+    U = unit && fUnitate(unit);
+  if (!U && !(adStems(unit).length && /\bcat(?:i|e|a)?\b/.test(foldKeep(f.q))))
+    return spot.replace("___", () => said);
+  const L = said
+      .replace(/\s+la sut[ăa]$/i, "%")
+      .replace(/(\d)(?=[\p{L}°%])/gu, "$1 ")
+      .replace(/ x(?=\d)/g, " x ")
+      .split(" "),
+    fold = L.map((w) => foldKeep(w).replace(/[.,]+$/, "")),
+    number = (w) =>
+      /^\d[\d.,]*(?:[-–/]\d[\d.,]*)*$/.test(w) || Object.hasOwn(NUMV, w) || Object.hasOwn(NUMM, w),
+    end = fold.findLastIndex(number) + 1,
+    n = L.slice(0, end).join(" ").replace(/,$/, ""),
+    sum = numVals(n).at(-1),
+    own = L.slice(end)
+      .join(" ")
+      .replace(/^de (?=.)/i, ""),
+    V = own && fUnitate(own),
+    same = !own || (V ? V.u === U?.u : adStems(own).every((w) => adKnows(adStems(unit), w)));
+  if (sum == null || !fold.slice(0, end).every((w) => number(w) || F_CAM.test(w))) return "";
+  if (!same && !(U && V && U.kind === V.kind)) return "";
+  const word = !same ? own : sum === 1 && U && !F_SCURT.test(unit) ? U.u[0] : unit;
+  return `${n}${word === "%" ? "" : " "}${sum % 1 || F_SCURT.test(word) ? "" : de(sum)}${word}`;
 }
 /* Răspunsul, verificat: rândul gata de pus sau de ce nu merge. bucati = numărul scris; cu mai mult de o sută, graba nu se crede. */
 function fAnswer(doc, k, said) {
@@ -904,15 +996,32 @@ function fPlus(doc, yes) {
   }
   const was = { ...x },
     next = adSettle(x, z, doc),
-    /* o idee căreia i-a plecat primul rând nu mai e de folosit */
+    /* o idee care nu mai stă în picioare fără ce a plecat nu mai e de folosit */
     settled = alts.map((y) => {
       if (y.no) return y;
       const now = adSettle(y, z, doc);
       return adStands(y, now) ? now : { ...y, no: [`„${p.t}”, iar tu ai spus că nu e așa`] };
     }),
-    good = settled.filter((y) => !y.no),
-    alt = good.find((y) => !hObjs(y.plus).length) || good[0];
-  if (adStands(x, next) || (!alt && !x.set && (next.head || next.body))) {
+    /* ideile care nu spuneau deloc asta; întâi cele fără alte întrebări */
+    clean = settled
+      .filter((y, i) => !y.no && adAllText(y) === adAllText(alts[i]))
+      .sort((a, b) => !!hObjs(a.plus).length - !!hObjs(b.plus).length),
+    [alt] = clean;
+  if (adAllText(next) === adAllText(x)) {
+    Object.assign(x, next);
+    Object.assign(R, { zis, alts: settled });
+    /* n-a plecat nimic: ori vorba nu mai era, ori e propoziția lui, cuvânt cu cuvânt */
+    return {
+      ok: true,
+      spune: adTold(adAllText(x), p.t) ? "E chiar propoziția ta, așa că am lăsat-o." : "",
+    };
+  }
+  if (adMuch(x, next) || (!alt && !x.set && (next.head || next.body))) {
+    if (!x.set && x.head && !next.head) {
+      next.head = alt?.head || fItemName(doc);
+      /* cu titlul altei idei, nu mai e varianta care a câștigat */
+      if (alt) Object.assign(R, { omul: null, changed: null });
+    }
     Object.assign(x, next);
     R.alts = settled;
   } else if (alt) {
@@ -928,15 +1037,10 @@ function fPlus(doc, yes) {
     return {
       no: "Fără asta nu mai rămâne nimic din variantă. Scrie-mi cum e de fapt și o schimb.",
     };
-  if (isObj(R.image) && adTelling([R.image.text], p.t, doc).size)
-    R.image = { ...R.image, text: null };
+  if (isObj(R.image) && adEchoes(doc, [z])(R.image.text)) R.image = { ...R.image, text: null };
   R.zis = zis;
-  if (!x.set)
-    R.put = [
-      ...hObjs(R.put),
-      ...fLost(doc, was, R.main).filter((y) => !moneyIn(p.t).includes(moneyNum(y.v))),
-    ];
-  adForget(R, doc, adDenied(R));
+  if (!x.set) R.put = [...hObjs(R.put), ...fLost(doc, was, R.main, z)];
+  adForget(R, adEchoes(doc, adDenied(R)));
   /* fișa cita poate chiar vorbele plecate */
   if (isObj(R.fisa))
     R.fisa = {
