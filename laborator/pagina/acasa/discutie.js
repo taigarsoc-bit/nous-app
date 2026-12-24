@@ -90,7 +90,8 @@ const H_ALSO = {
 };
 /* o discuție citită din bază: doar ce are forma așteptată */
 const H_STARE = ["gata", "lucreaza", "cere", "gresit", "oprit"];
-const H_FLAGS = "scurtat alege local vq scurt tot vorba rupt refuzat motor ajutor".split(" ");
+const H_FLAGS =
+  "scurtat alege local vq scurt tot vorba rupt refuzat motor ajutor cap nescris".split(" ");
 function hReadTalk(d) {
   if (!isObj(d) || typeof d.id !== "string" || !Array.isArray(d.mesaje)) return null;
   const str = (v, n) => (typeof v === "string" ? v.slice(0, n) : ""),
@@ -112,6 +113,7 @@ function hReadTalk(d) {
         ...(Array.isArray(m.legi)
           ? { legi: m.legi.filter((x) => typeof x === "string").slice(0, 12) }
           : {}),
+        ...(m.scris ? { scris: hReadWrote(m.scris) || undefined } : {}),
         ...(typeof m.doc === "string" ? { doc: str(m.doc, 300) } : {}),
         ...(typeof m.despre === "string" ? { despre: str(m.despre, 300) } : {}),
         ...(typeof m.nota === "string" ? { nota: str(m.nota, 400) } : {}),
@@ -390,7 +392,7 @@ function hOutcome(t) {
   if (t.stare === "cere") return t.spus || "";
   if (t.ajutor && !t.fel) return "Ai mai jos numere de telefon la care răspunde un om chiar acum.";
   const d = t.doc && hDocOf(t.doc);
-  return d ? `Gata: ${H_WORD[hWord(d)]}.` : "Răspunsul e gata.";
+  return d ? `Gata: ${H_WORD[hWord(d)]}.` : t.scris ? "Textul e gata." : "Răspunsul e gata.";
 }
 
 /* ---------- ce e ---------- */
@@ -420,8 +422,9 @@ async function hKnow(t) {
     sign = hSigns(t.om, {
       video,
       pics,
-      card: before.some((m) => m.doc),
+      card: before.some((m) => m.doc || m.scris),
       said: (before.at(-1)?.fel === "intrebare" && before.at(-1).spus) || "",
+      scris: !!before.at(-1)?.scris,
       greu: hHurt(t),
     });
   if (sign && !(sign.poate && S.sample)) {
@@ -447,6 +450,13 @@ async function hKnow(t) {
       );
     if (simplu(said?.fel) === "pericol") return hHelp(t);
     v = hSorted(said, t.om, pics);
+    /* sub un text scris aici, „fac și prăjituri, 90 de lei” îl completează pe el; ce e de ținut minte se cere cu vorbele astea */
+    if (
+      v?.fel === "de-tinut-minte" &&
+      words(t.om).length <= 16 &&
+      (before.at(-1)?.scris || /\[\[\[/.test(before.at(-1)?.spus || ""))
+    )
+      v = { fel: "intrebare" };
   } catch (err) {
     if (H_STOP.includes(err?.code)) throw err;
     if (hHelps(err?.text)) return hHelp(t);
@@ -497,12 +507,13 @@ function hNeeds(t, what) {
 }
 
 /* ---------- chatul ---------- */
-/* materialul despre care vorbește omul: cel de pe cip, altfel ultimul din discuție, altfel ultimul trecut prin filtre */
+/* materialul despre care vorbește omul: cel de pe cip, altfel ultimul din discuție, altfel ultimul trecut prin filtre; după un
+   text scris aici, „fă-l mai scurt” e despre el, nu despre o fișă mai veche */
 function hAbout(t, asked) {
   if (t.despre) return hCardSource(t.despre);
   if (!asked) return null;
-  const last = hPrev(t).findLast((m) => m.doc);
-  if (last) return hCardSource(last.doc);
+  const last = hPrev(t).findLast((m) => m.doc || m.scris);
+  if (last) return last.doc ? hCardSource(last.doc) : null;
   const d = latestAnalyzed();
   return d ? hCardSource(`${hCol(d)}/${d.slug}`) : null;
 }
@@ -554,6 +565,8 @@ async function hChat(t) {
   }
   const { imgs = [] } = H.files.get(t.n) || {},
     card = hPrev(t).some((m) => m.doc);
+  /* un text rămas pe drum: cer doar ce lipsește */
+  if (t.scris?.rest) return hWriteOn(t, await hSmall(imgs));
   let pick = null,
     pics = [];
   hLive(t, `Caut în ${ATLAS.length} ${de(ATLAS.length)}legi…`);
@@ -573,6 +586,8 @@ async function hChat(t) {
       ATLAS,
       t.om,
     );
+    /* modelul mic se mai înșală; când omul cere limpede un text nou, îl cred pe el */
+    if (!pick.scrie && !pick.cap && hNewText(t.om)) pick.scrie = hWantLocal(t.om);
   } catch (err) {
     if (H_STOP.includes(err?.code)) {
       if (err.code !== "cancelled" && hHelpAgain(t)) return;
@@ -587,11 +602,21 @@ async function hChat(t) {
       throw err;
     }
     pick = hPicked({ legi: near(), reguli: hRules(t.om) }, ATLAS, t.om);
+    pick.scrie = hWantLocal(t.om);
   }
   const laws = pick.legi.map((id) => atlasById.get(id)).filter(Boolean),
     given = [...pick.legi, ...pick.reguli],
     back = card && H_BACK.test(simplu(t.om)),
-    about = hAbout(t, pick.material || back);
+    about = hAbout(t, pick.material || back || pick.scrie?.din);
+  if (about) t.despre = about.ref;
+  try {
+    if (pick.scrie && (await hWrite(t, pick.scrie, pics))) return;
+    /* a cerut un text care nu se scrie (unul care păcălește, de pildă): răspunsul îi spune de ce, deci nu e o părere */
+    if (pick.scrie) t.nescris = true;
+  } catch (err) {
+    return hNoAnswer(t, err, given, pick.legi);
+  }
+  if (pick.cap) t.cap = true;
   hWaveLaws(pick.legi, laws.length ? `Citesc: ${hTop(laws)}${laws.length > 3 ? "…" : ""}` : "");
   hLive(
     t,
@@ -601,7 +626,6 @@ async function hChat(t) {
         ? "Scriu…"
         : "Nicio lege nu se potrivește; văd ce pot spune cinstit…",
   );
-  if (about) t.despre = about.ref;
   const turns = [
     {
       role: "user",
@@ -612,12 +636,8 @@ async function hChat(t) {
         rules: pick.reguli,
         material: about?.txt || "",
         pics: pics.length,
-        azi: new Date().toLocaleDateString("ro-RO", {
-          weekday: "long",
-          day: "numeric",
-          month: "long",
-          year: "numeric",
-        }),
+        azi: hToday(),
+        cap: pick.cap,
       }),
     },
     ...hSaidBefore(t, 6).map((m) => ({
@@ -644,14 +664,7 @@ async function hChat(t) {
   } catch (err) {
     /* ce a apucat să scrie rămâne, însemnat ca neterminat */
     const got = err?.code === "refused" ? "" : err?.text || H.live.get(t.n)?.text || "";
-    if (!got.trim()) {
-      if (err?.code !== "cancelled" && hHelpAgain(t)) return;
-      const own = err?.code === "cancelled" ? null : `${hOops(err)} Am răspuns doar din legi.`;
-      if (own && (await hEngine(t, given, own))) return;
-      /* legile alese pentru întrebarea asta rămân de citit */
-      if (own && err?.code !== "refused") Object.assign(t, { legi: pick.legi, local: true });
-      throw err;
-    }
+    if (!got.trim()) return hNoAnswer(t, err, given, pick.legi);
     Object.assign(t, {
       spus: got.slice(0, 12000),
       rupt: true,
@@ -665,8 +678,172 @@ async function hChat(t) {
   t.stare = "gata";
   if (H.talk?.mesaje.at(-1) === t) hWaveTurn(t);
 }
-/* ca cut(), dar rândurile rămân rânduri */
-const cut2 = (t, n) => (String(t).length > n ? `${String(t).slice(0, n)}…` : String(t));
+/* Claude n-a răspuns deloc: în aplicație răspunde motorul din legi; altfel rămân de citit legile alese pentru întrebarea asta */
+async function hNoAnswer(t, err, given, legi) {
+  const own = err?.code === "cancelled" ? "" : `${hOops(err)} Am răspuns doar din legi.`;
+  if (own && hHelpAgain(t)) return;
+  if (own && (await hEngine(t, given, own))) return;
+  if (own && err?.code !== "refused") Object.assign(t, { legi, local: true });
+  throw err;
+}
+const hToday = () =>
+  new Date().toLocaleDateString("ro-RO", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+
+/* ---------- un text cerut de om ---------- */
+/* Pe lângă cererea care alege legile, vin patru: variantele, alegerea oarbă, varianta finală și citirea cu voce tare. Ce e gata se
+   salvează după fiecare; dacă se oprește pe drum, omul are un text bun, iar „Continuă” cere doar ce lipsește. */
+const H_WRITING = "Durează cam un minut. Lasă pagina deschisă.";
+const hWriting = (t, done, txt) => hLive(t, txt, { done, total: 4, note: H_WRITING, wait: false });
+/* ce a dat omul până aici: ce a scris, materialul lui și ce s-a citit din pozele lui; orice cifră sau nume din afara lor e
+   inventat */
+const hMine = (t) =>
+  [
+    ...(H.talk?.mesaje || [])
+      .filter((m) => m.n <= t.n)
+      .flatMap((m) => [
+        m.om,
+        m.scris?.seen,
+        m !== t && (m.cate || m.poze) && !m.scris ? m.spus : "",
+      ]),
+    t.despre ? hCardSource(t.despre)?.src : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
+/* Textul de la care se pornește: cel din mesaj, unul scris mai devreme în discuție sau cel de pe fișă. Titlurile și numele nu
+   pornesc dintr-un text întreg: din el își iau doar faptele. Dintr-un text lung se rescrie începutul. */
+const hFirstPart = (v) =>
+  v.length < 3000
+    ? { now: v }
+    : { now: /^[^]{0,1500}[.!?…](?=\s)/.exec(v)?.[0] || v.slice(0, 1500), part: true };
+function hTextNow(t, want) {
+  const small = want.cate > 1 || /\b(?:titlu|nume|slogan|subiect)/.test(simplu(want.ce));
+  if (want.acum || !want.din)
+    return want.acum && !(small && words(want.acum).length > 25)
+      ? { ...hFirstPart(want.acum), vs: !want.cum && !hNotLike(t.om.replace(want.acum, " ")) }
+      : { now: "" };
+  const at = t.despre
+      ? null
+      : hPrev(t).findLast((m) => m.doc || m.scris || /\[\[\[/.test(m.spus || "")),
+    said = at && !at.doc ? hParts(at.spus).parts.filter((x) => x.v) : [];
+  if (said.length) return { now: (said[want.din - 1] || said[0]).v, prev: true };
+  const about = small ? null : hAbout(t, true),
+    done = about?.card.varianta?.copie || about?.card.varianta?.t || "",
+    v = done || about?.src || "";
+  return { ...hFirstPart(v), prev: !!done, vs: !!v && !done && !want.cum && !hNotLike(t.om) };
+}
+const hAskJson = async (t, prompt, pics = []) => {
+  try {
+    return await S.sample.json(prompt, {
+      modelTier: "default",
+      cache: false,
+      signal: hStopper(t),
+      ...(pics.length ? { images: pics } : {}),
+    });
+  } catch (err) {
+    /* un răspuns cu vorbe în jur sau tăiat la capăt are, de obicei, textele întregi */
+    const v = err?.code === "invalid_json" && salvageJSON(err.text);
+    if (v) return v;
+    throw err;
+  }
+};
+const hBriefFor = (t, from, pics) => ({
+  /* textul lui stă o singură dată în cerere, la <acum>; din cel lung se văd aici și faptele de mai jos */
+  ask: hEnds(
+    (from.now && !from.part ? t.om.replace(from.now, () => "[textul din acum]") : t.om) ||
+      "(doar o poză)",
+    9000,
+    1500,
+  ),
+  before: hBefore(hSaidBefore(t, 4), 8, 1200),
+  ...from,
+  material: hAbout(t, false)?.txt || "",
+  lessons: hLessons(t.om, INVATAT, 4),
+  pics: pics.length,
+  azi: hToday(),
+});
+function hKeepWrote(t, W) {
+  t.scris = W;
+  t.spus = hWroteText(W);
+  hSave(t);
+}
+/* „fă-mi unul mai bun”, scris sub o poză, e despre poza de dinainte */
+const hPicsBefore = (t) => {
+  const last = hPrev(t).at(-1);
+  return last && (last.cate || last.poze) && !last.doc ? H.files.get(last.n)?.imgs || [] : [];
+};
+/* false: n-a ieșit niciun text, deci răspunde ca la o întrebare */
+async function hWrite(t, want, pics) {
+  if (!pics.length) pics = await hSmall(hPicsBefore(t));
+  const from = hTextNow(t, want),
+    n = hDraftsFor(want);
+  hWave(new Map(), { cap: "" });
+  hWriting(t, 0, `Scriu ${n === 3 ? "trei" : n} ${de(n)}variante, fiecare din alt loc al minții…`);
+  const v = await hAskJson(t, hDraftPrompt(want, hBriefFor(t, from, pics)), pics),
+    D = hDrafts(v, { want, now: from.now, own: hMine(t), la: t.la });
+  if (!D.list.length) return false;
+  hKeepWrote(t, hWroteStart(want, from, D));
+  await hWriteOn(t, pics);
+  return true;
+}
+async function hWriteOn(t, pics) {
+  let W = t.scris;
+  const { want, now, prev, vs, list } = W.rest,
+    rival = vs ? now : "",
+    own = hMine(t),
+    brief = () => hBriefFor(t, { now, prev, part: W.part, seen: W.seen, gone: W.gone }, pics),
+    keep = (next) => hKeepWrote(t, (W = next));
+  delete t.nota;
+  try {
+    /* un singur text n-are cu cine să se bată */
+    if (!W.rest.fin && !W.rest.o && list.length + !!rival > 1) {
+      hWriting(t, 1, "Un om închipuit de AI alege, fără să știe care e a cui…");
+      const L = hShuffle([rival, ...list.map((x) => x.t)]),
+        v = await hAskJson(t, hBlindPrompt(want, L, pics.length), pics),
+        o = hChosen(v, L);
+      if (!o) throw { code: "invalid_json" };
+      keep(hWroteChosen(W, o, hOrder(v, L, o.win)));
+    }
+    if (!W.rest.fin) {
+      hWriting(
+        t,
+        2,
+        W.omul?.win === "autor"
+          ? "A ales textul tău. Repar doar ce trebuie…"
+          : `${W.main.idea ? `A ales: „${cut(W.main.idea, 90)}”. ` : ""}Repar locurile slabe…`,
+      );
+      const v = await hAskJson(t, hFinalPrompt(want, brief(), hWroteTexts(W), W.rest.o)),
+        texts = hFinals(v, { want, base: [W.main, ...W.more], own, la: t.la });
+      if (!texts) throw { code: "invalid_json" };
+      keep(hWroteFinal(W, texts));
+    }
+    hWriting(t, 3, "Îl citesc cu voce tare, ca omul care îl primește…");
+    const texts = [W.main, ...W.more],
+      T = hTold(await hAskJson(t, hTellPrompt(want, brief(), texts, W.omul?.stop)), {
+        texts,
+        own,
+        la: t.la,
+      });
+    if (!T) throw { code: "invalid_json" };
+    W = hWroteDone(W, T);
+  } catch (err) {
+    t.nota = `${err?.code === "cancelled" ? "Ai oprit-o aici" : `Nu s-a terminat: ${err?.code === "invalid_json" ? "n-am înțeles ce a răspuns Claude" : errMsg(err)}`}. ${
+      W.rest.fin
+        ? "Textul de sus e gata; lipsește doar ce se întâmplă în capul omului."
+        : W.rest.o
+          ? "Textul de sus e cel ales; n-am apucat să-i repar locurile slabe."
+          : "Textul de sus e bun de folosit, dar n-am apucat să-l compar cu celelalte și să-l repar."
+    }`;
+  }
+  hKeepWrote(t, W);
+  t.legi = hWroteLaws(W);
+  t.stare = "gata";
+  if (H.talk?.mesaje.at(-1) === t) hWaveTurn(t);
+}
 /* pozele, micșorate cât primește Claude */
 async function hSmall(imgs) {
   if (!imgs.length) return [];
@@ -1003,6 +1180,9 @@ async function hRekind(t, fel) {
     "refuzat",
     "motor",
     "si",
+    "scris",
+    "cap",
+    "nescris",
   ])
     delete t[k];
   Object.assign(t, { fel, stare: "lucreaza", tot: true });
@@ -1012,10 +1192,10 @@ async function hRekind(t, fel) {
 }
 async function hAgain(t) {
   if (H.live.has(t.n)) return;
-  for (const k of ["spus", "legi", "nota", "alege", "local", "scurt", "rupt", "refuzat", "motor"])
+  for (const k of "spus legi nota alege local scurt rupt refuzat motor cap nescris".split(" "))
     delete t[k];
   t.stare = "lucreaza";
-  H.live.set(t.n, { txt: "Mai încerc o dată…" });
+  H.live.set(t.n, { txt: t.scris ? "Continui de unde a rămas…" : "Mai încerc o dată…" });
   hDraw();
   await hHandle(t);
 }

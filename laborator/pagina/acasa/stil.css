@@ -333,6 +333,50 @@ button.lnk {
 .ans .row {
   margin: 10px 0 16px;
 }
+/* un text scris la cerere: sub el, la o apăsare, de ce prinde și celelalte idei */
+.more1 {
+  margin: 10px 0;
+  padding: 0 14px;
+  background: var(--sf2);
+}
+.more1 > summary {
+  min-height: 48px;
+}
+.more1[open] {
+  padding-bottom: 12px;
+}
+.more1 .newtext {
+  background: var(--sf);
+}
+.more1 h4 {
+  margin: 18px 0 4px;
+}
+.ans .mom,
+.ans .wrote {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mom li {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.mom li:first-child {
+  border-top: 0;
+}
+.mom p {
+  margin: 4px 0 0;
+}
+.mom .now {
+  color: var(--ink2);
+}
+.mom .from {
+  font-size: 14px;
+  color: var(--ink2);
+}
+.halt span {
+  flex: 1 1 200px;
+}
 /* Numărul de lângă o idee: a câta lege sau regulă din lista de sub răspuns. E scris în rând, ca să nu treacă singur pe
    rândul următor; marginea lui face loc degetului. */
 .ref {

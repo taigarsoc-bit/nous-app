@@ -327,8 +327,8 @@ export function homeCases({ check, open, done, film, laws }) {
       /<material>[^]*TEXTUL OMULUI:[^]*−40%[^]*NU O PUBLICA AȘA:[^]*<\/material>/,
     );
     // Varianta scrisă în chat se poate copia sau trece prin filtre, iar locurile goale se văd.
-    assert.match(await last(tab).innerHTML(), /<mark>\[de completat: câți lei\]<\/mark>/);
-    await tab.click("[data-h-vrun]");
+    assert.match(await last(tab).innerHTML(), /<mark>\[de completat: în câte zile\]<\/mark>/);
+    await tab.locator("[data-h-vrun]").first().click();
     await quiet(tab);
     assert.equal(Object.keys((await base(tab)).ads).length, 2);
     // „Vezi tot” deschide rezultatul întreg, cel de până acum.

@@ -132,6 +132,7 @@ const READERS = [
   "reclame/pasi.js",
   "@src/lib/nous/pericol.ts",
   "acasa/text.js",
+  "acasa/scris.js",
 ];
 export const fromPage = (names, files = READERS) =>
   new Function(`${files.map(piece).join("\n")}\nreturn {${names.join(",")}};`)();

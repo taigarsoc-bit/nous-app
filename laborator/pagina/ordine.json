@@ -36,6 +36,7 @@
     "reclame/formular.js",
     "@src/lib/nous/pericol.ts",
     "acasa/text.js",
+    "acasa/scris.js",
     "acasa/card.js",
     "acasa/unda.js",
     "acasa/minte.js",

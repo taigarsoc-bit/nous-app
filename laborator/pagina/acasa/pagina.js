@@ -59,7 +59,7 @@ const hHint = () =>
     ? "Întreabă ceva sau pune un text."
     : H.talk?.mesaje.length && hPhone()
       ? "Pune altceva sau întreabă…"
-      : "Pune aici orice: un text, o poză, un link, un clip, o ofertă, o idee. Sau întreabă ceva.";
+      : "Pune aici orice: un text, o poză, un link, un clip, o ofertă, o idee. Întreabă ceva sau cere-mi un text.";
 /* cât ține videoul; bad = browserul nu-l poate deschide */
 const hVideo = (file) =>
   new Promise((done) => {
@@ -152,9 +152,11 @@ function hGo() {
    analiză întreagă. Ctrl și Enter trimit orice. */
 function hKey(e) {
   if (e.key !== "Enter" || e.isComposing || e.shiftKey) return;
+  /* după „fă-l mai tare:” vine textul, pe rândul următor */
   const ask =
     matchMedia("(pointer: fine)").matches &&
     !hIn.video &&
+    !/:\s*$/.test(e.target.value) &&
     hSigns(e.target.value, { pics: hIn.imgs.length, card: true })?.fel === "intrebare";
   if (e.ctrlKey || e.metaKey || ask) {
     e.preventDefault();
@@ -227,8 +229,15 @@ const H_DO = {
     if (v) adCopy(b, v.copie || v.t, v.atentie[0] ? ` Atenție: ${v.atentie[0]}` : "");
   },
   hVcopy(at, b) {
-    const { v } = hVariant(at);
-    if (v) adCopy(b, v, "");
+    const { v } = hVariant(at),
+      gaps = v?.match(/\[de completat[^\]]*\]/g)?.length;
+    /* un text trimis cu locurile goale în el face mai rău decât niciunul */
+    if (v)
+      adCopy(
+        b,
+        v,
+        gaps ? ` Mai ai ${adN(gaps, "un loc de completat", "locuri de completat")}.` : "",
+      );
   },
   /* varianta din chat trece prin același filtru ca materialul despre care s-a vorbit */
   hVrun(at) {

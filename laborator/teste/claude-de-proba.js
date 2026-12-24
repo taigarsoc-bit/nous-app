@@ -534,6 +534,108 @@
       };
     }
   };
+  /* Un text cerut în chat: trei variante (la „trei titluri”, mai multe), una cu fapte inventate; omul care alege orb o ia pe cea
+     cu întrebare, varianta finală o ascute și lasă un rând strâmb, iar cine o citește cu voce tare îl spune simplu. „Al meu e bun”
+     face să câștige textul autorului. */
+  const DRAFTS = [
+    ["Rucsacul care ține laptopul departe de haine.", "Laptopul stă separat de haine"],
+    ["Unde stă laptopul tău când plouă?", "Știi unde stă laptopul tău când plouă?"],
+    ["Peste 5.000 de clienți mulțumiți îl poartă.", "Îl poartă deja mulți"],
+    ["Ai mâinile libere până la birou.", "Pleci la birou cu mâinile libere"],
+    ["Scoți pixul fără să golești rucsacul.", "Scoți ce ai nevoie dintr-o mișcare"],
+    ["Încape un pulover și tot se închide.", "Încape și puloverul"],
+  ];
+  const wroteAnswer = (p) => {
+    /* cererile astea pomenesc și ele <material>, iar cine alege orb e întrebat la fel și în filtre: le recunosc înaintea lor */
+    if (
+      !/^Scrii în locul unui autor|^Faci varianta finală a textului cerut|; unde scrie „de completat”, autorul|^Citești (?:un text scris|\d+ (?:de )?texte scrise) pentru/.test(
+        p,
+      )
+    )
+      return undefined;
+    const said = (window.__SAY || []).find(([part]) => p.includes(part));
+    if (said) return said[1];
+    const hits = [...p.matchAll(/^- \[([a-z0-9-]+)\]/gm)].map((m) => m[1]);
+    if (p.startsWith("Scrii în locul unui autor")) {
+      if (down("draftfail")) throw { code: "upstream_error", message: "x" };
+      const n = +/"variante": exact (\d+)/.exec(p)[1],
+        has = p.includes("<acum>\n");
+      return {
+        om: "Om grăbit, care merge pe jos la birou și se teme de ploaie.",
+        tare: has ? "Laptopul stă separat de haine." : null,
+        variante: DRAFTS.slice(0, n).map(([text, ideea], i) => ({
+          ideea,
+          lovituri: [hits[i % hits.length], "lovitura-inventata"],
+          text: n > 3 ? text : `${text}\n119 lei, livrarea 19 lei.`,
+        })),
+        scos: /recenzii|mai sunt doar/.test(
+          p.slice(p.indexOf("<mesaj>\n"), p.indexOf("\n</mesaj>")),
+        )
+          ? "În loc de recenzii inventate ai o întrebare la care omul răspunde în gând: rămâi de crezut."
+          : null,
+      };
+    }
+    if (p.startsWith("Ești omul de mai jos")) {
+      if (down("omfail")) throw { code: "rate_limited", message: "limită" };
+      const L = [...p.matchAll(/<varianta litera="([A-Z])">\n([^]*?)\n<\/varianta>/g)],
+        by = (part) => L.find((x) => x[2].startsWith(part))?.[1],
+        win = by("Al meu e bun") || by("Unde stă laptopul") || "A",
+        rest = L.map((x) => x[1]).filter((x) => x !== win);
+      return {
+        castiga: win,
+        cat: "clar",
+        oprit: "Unde stă laptopul tău",
+        vreau: { litera: win, ce: "m-am văzut în ploaie" },
+        fura: [{ litera: rest[0], rand: L.find((x) => x[1] === rest[0])[2].split("\n")[0] }],
+        strambe: ["119 lei, livrarea 19 lei."],
+        moale: "nu știu cât încape",
+        ai_spune: "încape și un pulover",
+        nu_cred: [{ litera: rest.at(-1), ce: "sună a reclamă" }],
+        ...(p.includes('"ordinea"') ? { ordinea: [win, ...rest] } : {}),
+      };
+    }
+    const T = [...p.matchAll(/<text(?: nume="[^"]+")?>\n([^]*?)\n<\/text>/g)].map((m) => m[1]);
+    if (p.startsWith("Faci varianta finală a textului cerut")) {
+      if (down("finalfail")) throw { code: "upstream_error", message: "x" };
+      const first = /câștigat textul autorului/.test(p) ? T[0] : T.find((x) => /Unde stă/.test(x));
+      return /"texte": exact (\d+)/.test(p)
+        ? { texte: T.map((text) => ({ text, ideea: "" })) }
+        : {
+            text: `${first || T[0]}\nUn pulover și el încape.\nAjunge: [de completat: în câte zile].`,
+            ideea: "Știi unde stă laptopul tău când plouă?",
+          };
+    }
+    if (down("tellfail")) throw { code: "rate_limited", message: "limită" };
+    /* legile loviturii a doua, ca să se vadă că sub rând stă cea aleasă, nu prima */
+    const laws = (i) =>
+      [
+        ...(p.split("\n").find((l) => l.startsWith(`- [${hits[i]}]`)) || "").matchAll(
+          /(?:Legi: |; )([a-z0-9-]+) = /g,
+        ),
+      ].map((m) => m[1]);
+    return {
+      strambe: [
+        { rand: "Un pulover și el încape.", simplu: "Încape și un pulover." },
+        { rand: "un rând care nu e în text", simplu: "Altceva." },
+      ],
+      in_plus: [],
+      lovituri: [hits[1]],
+      face: "Se oprește la întrebarea din primul rând și își vede laptopul în ploaie",
+      schimbat: ["Începe cu o întrebare."],
+      lipsesc: ["câți ani ține", "din ce material e"],
+      cap: ["opreste", "vrea", "face"].map((moment, i) => ({
+        moment,
+        acum: p.includes("<acum>\n") && !i ? "Vede un preț și trece mai departe." : null,
+        nou: [
+          "Caută răspunsul în gând.",
+          "Se vede în ploaie, cu laptopul uscat.",
+          "Scrie un cuvânt.",
+        ][i],
+        lovitura: hits[i],
+        lege: laws(i).at(-1) ?? null,
+      })),
+    };
+  };
   /* acasă: ce e, care legi, răspunsul din chat, ce e de ținut minte. `ask` = ultimul mesaj al omului */
   const homeAnswer = (p, o, ask) => {
     const msg = p.slice(p.lastIndexOf("<mesaj>") + 7, p.lastIndexOf("</mesaj>")).trim();
@@ -564,11 +666,30 @@
           : [],
         reguli: /doar azi|am voie/i.test(msg) ? ["r22", "r999"] : [],
         material: /ai zis|mai scurt/.test(msg),
+        cap: /în capul/.test(msg),
+        ...(/scrie-mi|fă-l|titluri|mai scurtă|începutul/i.test(msg)
+          ? {
+              scrie: "text",
+              cate: /trei titluri/.test(msg) ? 3 : 1,
+              ce: /titluri/.test(msg) ? "titluri pentru o postare" : "o postare pentru rucsac",
+              cui: "om care merge pe jos la birou",
+              unde: "pe Facebook",
+              clipa: "deruleaza",
+              face: "Să comanzi",
+              ...(/:\s*Al meu/.test(msg)
+                ? { acum: "mesaj", de_la: "Al meu e", pana_la: "de haine." }
+                : {
+                    acum: /fă-l|începutul/i.test(msg) ? 1 : /scurtă/.test(msg) ? "material" : null,
+                  }),
+            }
+          : { scrie: null }),
       };
     if (p.startsWith("Ești Nous:")) {
       const ids = [...p.matchAll(/^<lege id="([^"]+)"/gm)].map((m) => m[1]);
       if (/^- \[regula:r22\]/m.test(p))
         return "Doar dacă oferta chiar se termină azi [regula:r22] [regula:r1].\n\nCât de sigur: e în lege.";
+      if (p.includes("CE CERE ACUM: ce se întâmplă în capul"))
+        return `Trece mai departe după o clipă.\n\n- **Ochiul:** merge la „119 lei”, cel mai mare lucru [lege:${ids[0]}].\n- **Ce înțelege:** că e o reducere, nu ce e lucrul (părerea mea).\n- **De ce rămâne sau pleacă:** pleacă la „livrarea 19 lei” [lege:${ids[1] || ids[0]}].\n- **Ce schimbi:** scrii totalul: „138 de lei cu tot cu livrare”.\n\nCât de sigur: legile țin, restul e ce văd eu aici.`;
       if (!ids.length)
         return "Nous nu are nicio lege despre asta. Ca practică, întreabă trei clienți.\n\nCât de sigur: e doar o părere.";
       return `Pleacă mai ales când suma crește la final [lege:${ids[0]}]. Livrarea apare târziu, iar omul se simte păcălit.\n\n- Scrie livrarea lângă preț${ids[1] ? ` [lege:${ids[1]}]` : ""}.\n- Arată **totalul** înainte de adresă.\n${/scrie|scurt|variant/i.test(ask) ? "\n[[[Rucsac de oraș, 20 de litri.\nLivrarea: [de completat: câți lei].]]]\n" : ""}\nCât de sigur: studiile sunt făcute pe magazine mari; la tine merită încercat.`;
@@ -1136,7 +1257,8 @@
       window.__TURNS.push(turns);
       if (window.__LIMIT) throw { code: "rate_limited", message: "limită" };
       if (o.images && MODE === "noimg") throw { code: "images_unavailable", message: "nu" };
-      const r = (await window.__ANSWER?.(p)) ?? answer(p, o, turns.at(-1).content);
+      const r =
+        (await window.__ANSWER?.(p)) ?? wroteAnswer(p) ?? answer(p, o, turns.at(-1).content);
       if (json) return r;
       const v = typeof r === "string" ? { text: r, truncated: false } : r;
       /* răspunsul din chat vine pe bucăți, ca să se vadă cum se scrie */

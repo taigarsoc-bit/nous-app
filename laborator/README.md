@@ -9,8 +9,8 @@ N”, ca în aplicație.
 
 ## Acasă: o căsuță și o discuție
 
-Pagina pornește acasă (`#acasa`), cu o singură căsuță în care omul pune orice: un text, o poză, un link, un video sau o
-întrebare. Tot ce urmează se întâmplă într-o discuție, sub ea.
+Pagina pornește acasă (`#acasa`), cu o singură căsuță în care omul pune orice: un text, o poză, un link, un video, o
+întrebare sau o rugăminte („scrie-mi o postare pentru…”). Tot ce urmează se întâmplă într-o discuție, sub ea.
 
 Dacă omul scrie că e în pericol, primește întâi numerele la care răspunde cineva (`src/lib/nous/pericol.ts`, același fișier ca
 în aplicație), înaintea oricărui filtru și fără să întrebe modelul. La fel la „Pas cu pas”: dacă era un text de verificat, apasă
@@ -37,8 +37,35 @@ filtrul nu mai pornește și apar aceleași numere. În aplicație, 112 și lini
 5. **O întrebare** face două cereri: una alege din lista tuturor legilor și regulilor, cealaltă răspunde cu cele alese, puse
    întregi. Legea din spatele unei idei e un număr mic, care o deschide pe loc; numele și cât ține stau sub răspuns. Când
    niciuna nu răspunde, pagina scrie asta. O variantă scrisă în chat e căutată de cifre, nume și promisiuni pe care omul nu
-   le-a scris. Întrebările trimise una după alta primesc răspuns pe rând, ca fiecare să știe ce s-a spus înainte.
-6. **„Ține minte”** arată întâi ce reține și cât de sigur e. După „da”, stă la „Ce a învățat” până o ia actualizarea zilnică.
+   le-a scris. Întrebările trimise una după alta primesc răspuns pe rând, ca fiecare să știe ce s-a spus înainte. La „ce se
+   întâmplă în capul lui când vede asta?”, cu un text sau cu o poză, răspunsul merge pe clipe, în ordine: unde se duce ochiul,
+   ce înțelege, ce simte, de ce rămâne sau pleacă, ce schimbi; lângă numărul fiecărei legi scrie și cât e de sigură.
+6. **Un text cerut** („scrie-mi…”, „dă-mi trei titluri”, „fă-l mai tare: …”, „ce răspund la recenzia asta?”) face cinci
+   cereri. Cea care alege legile spune și ce e de scris, pentru cine și în ce clipă îl prinde; apoi vin trei variante care
+   pornesc din locuri diferite, o alegere oarbă, varianta finală, făcută din cea aleasă, și o citire cu voce tare. Codul e în
+   `acasa/scris.js`, iar loviturile și întrebarea pusă celui care alege sunt cele din `comun/arsenal.js`, aceleași pentru toată
+   pagina.
+   - Regulile de scris țin de clipă (`H_CLIPA`): altfel se scrie pentru cine derulează, pentru cine caută chiar asta, pentru
+     cine primește un mesaj, pentru un afiș sau un titlu. Vin din probe cu oameni închipuiți care au ales orb între textele
+     noi și cele vechi: când un text pierde, cauza se repară acolo, nu în text.
+   - Ce îi trebuie cititorului și omul n-a scris rămâne în text ca loc gol, `[de completat: numărul]`. La copiere, pagina spune
+     câte mai sunt.
+   - Varianta care aduce cifre, clienți sau promisiuni pe care omul nu le-a scris iese înainte de alegere. Un total socotit din
+     prețurile lui, „gratis” în loc de „niciun ban” sau gândul cititorului pus între ghilimele nu sunt fapte noi.
+   - Cine alege e un om închipuit de model, nu unul adevărat, iar pagina o spune. Știe doar cui îi e adresat textul, nu și omul
+     imaginat de cel care l-a scris, și nu știe care text e al cui. Al omului intră și el la ales, dacă l-a pus în mesaj și îl
+     vrea doar mai tare; dacă el câștigă, rămâne, cu ce era de reparat. Unul pe care îl vrea altfel („mai scurt”, „e prea
+     rece”) nu intră: ar putea câștiga exact ce nu mai vrea.
+   - Cine îl citește la urmă nu l-a scris. Spune simplu rândurile pe care nu le-ar zice nimeni așa, dar numai dacă nu se pierde
+     nicio cifră și niciun fapt, arată ce spune textul și omul n-a scris („E adevărat?”) și ce se întâmplă în capul cititorului.
+   - Omul primește textul gata de copiat și un rând despre ce face el cu cine îl citește. La o apăsare: ce se întâmplă în capul
+     lui, fiecare rând cu legea lui, și celelalte idei. La „trei titluri” primește trei, cele mai tari întâi; cel mult zece
+     deodată. Dintr-un text lung se rescrie doar începutul.
+   - Cine cere ceva ce nu e cinstit (recenzii inventate, „mai sunt doar 3”) primește varianta cinstită care face același lucru
+     și un rând despre ce s-a pus în loc. Un text care ar păcăli pe cineva să dea bani sau date, ori ar trece drept trimis de
+     altcineva, nu se scrie: pagina o spune într-o propoziție și se oferă să-l scrie în numele omului.
+   - Ce e gata se salvează după fiecare cerere. Dacă se oprește pe drum, rămâne un text bun, iar „Continuă” cere doar restul.
+7. **„Ține minte”** arată întâi ce reține și cât de sigur e. După „da”, stă la „Ce a învățat” până o ia actualizarea zilnică.
    Din pagină, nimic nu intră mai sus de „semn”.
 
 Fără Claude sau la limita lui, legile se caută după cuvinte (`hLaws()`). Omul spune „coșul plin”, legile spun „livrare” și
@@ -267,7 +294,15 @@ ponderile de început.
   Semnele unui mesaj, puse doar când sunt adevărate: `scurtat` (aici e doar începutul textului), `alege` (omul alege ce e),
   `scurt` (e prea puțin) și `tot` (omul a zis că atât e), `vq` (se poate citi cu vidIQ), `vorba` (o politețe), `ajutor` (are
   numerele la care răspunde un om), `rupt` și `refuzat` (răspuns tăiat sau respins), `local` și `motor` (răspuns din legi, fără
-  model). `si` e celălalt filtru prin care mai poate trece un clip care vinde, iar `pereche`, mesajul din care a pornit al doilea.
+  model), `cap` (răspunsul merge pe clipe), `nescris` (a cerut un text care nu se scrie). `si` e celălalt filtru prin care mai poate trece un clip care vinde, iar `pereche`, mesajul din care a pornit al doilea.
+  Un text scris la cerere stă în `scris`: `fel` (`text`, `clip`, `poza`, `pagina`), `cate`, `ce`, `cui`, `unde`, apoi textele,
+  fiecare `{ t, idea, hits }`: `main` e cel de folosit, `more`, restul celor cerute, `alts`, ideile care au pierdut. `prev`: a
+  pornit de la un text scris tot de Nous; `part`: s-a rescris doar începutul. `om`, `strong`, `omul`, `cap`, `miss` și `changed`
+  au forma comună tuturor filtrelor (cine îl citește, rândul cel mai tare al omului, ce a zis cine a ales, ce se întâmplă în
+  capul lui, ce fapte l-ar face și mai tare, ce s-a schimbat); un rând din `cap` mai poate avea `law`, legea aleasă pentru el
+  dintre ale loviturii. `does` spune ce face textul cu omul, `gone`, ce s-a pus în locul a ceva necinstit, `extra`, ce spune
+  textul și omul n-a scris, iar `seen`, ce scria în poză. `rest` există doar cât mai e ceva de cerut; `rest.fin` înseamnă că
+  lipsește doar citirea. Același răspuns, ca text, stă în `spus`, cu fiecare variantă între `[[[` și `]]]`.
 - `treceri/<id>`: ce a trecut prin filtre în altă sesiune Claude a omului. Pagina doar citește de aici, verifică fiecare câmp
   și arată aceeași fișă. Forma: `{ data, fel, nume, de_unde, opreste, nu, merge, varianta, sigur }`. `data` e o dată ISO; `fel`
   e unul dintre felurile paginii (`clip`, `film`, `postare`, `pagina-produs`…) sau un cuvânt; `opreste` și `nu` sunt liste de
