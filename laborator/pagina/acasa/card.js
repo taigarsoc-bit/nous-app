@@ -1072,9 +1072,10 @@ const fRow = (r) =>
   `<p class="${[r.big && "big", r.nou && "pus", r.pas && !r.buton && "pas"].filter(Boolean).join(" ")}">${r.poza ? '<span class="pe">pe poză</span> ' : ""}${r.buton ? `<span class="buton">${esc(r.t)}</span>` : hGaps(r.t)}</p>`;
 function fNewHtml(c, poze) {
   const v = c.noua;
+  /* butonul „Continuă” stă doar în discuție; din listă se ajunge la reluare prin „Vezi tot” */
   if (!v)
     return c.half
-      ? `<section class="noua"><h3 class="k new">Mai am puțin</h3><p>Varianta nouă n-a apucat să vină. Apasă „Continuă” și o termin.</p></section>`
+      ? `<section class="noua"><h3 class="k new">Mai am puțin</h3><p>Varianta nouă n-a apucat să vină. Apasă ${c.continua ? "„Continuă” și o termin" : "„Vezi tot”, iar de acolo o termin cu o apăsare"}.</p></section>`
       : "";
   const ref = esc(c.ref),
     copy = (what, label = "Copiază", ghost) =>

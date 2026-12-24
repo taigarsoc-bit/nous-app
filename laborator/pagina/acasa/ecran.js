@@ -270,8 +270,10 @@ function hMaterial(t) {
     t.cerere && /\?\s*$/.test(t.cerere) && words(t.cerere).length > 2 ? cut(t.cerere, 90) : "";
   /* verdictul vine primul; doar legea reclamelor neverificată stă înaintea lui, ca „nimic de reparat” să nu păcălească */
   const also = hAlsoHtml(t),
-    first = t.si === "reclama-video";
-  return `${c.half ? hHalted(t, d) : ""}${t.nota ? `<p class="warn">${esc(t.nota)}</p>` : ""}${first ? also : ""}${hCardHtml(own ? { ...c, intrebari: [own, ...c.intrebari].slice(0, 3) } : c, { chips: !!S.sample, poze: hPicsOf(t) })}${first ? "" : also}`;
+    first = t.si === "reclama-video",
+    more = c.half ? hHalted(t, d) : "";
+  c.continua = !!more;
+  return `${more}${t.nota ? `<p class="warn">${esc(t.nota)}</p>` : ""}${first ? also : ""}${hCardHtml(own ? { ...c, intrebari: [own, ...c.intrebari].slice(0, 3) } : c, { chips: !!S.sample, poze: hPicsOf(t) })}${first ? "" : also}`;
 }
 /* un mesaj oprit la mijloc are totuși ceva de arătat: un răspuns început sau o analiză salvată pe jumătate */
 const hKeptWork = (t) =>
