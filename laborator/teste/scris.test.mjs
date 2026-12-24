@@ -174,6 +174,10 @@ describe("ce are de scris, din răspunsul celui care alege legile", () => {
       ],
       ["text de story pt cafenea, azi avem covrigi calzi", "text de story pt cafenea"],
       ["dau meditații, 80 lei ora. vreau un anunț, îl citesc părinții", "un anunț"],
+      ["vând nucă, 45 lei kg. minim 1 kg. anunț pt grupul comunei", "anunț pt grupul comunei"],
+      ["anunț olx: instalator, desfund chiuvete, vin în aceeași zi", "anunț olx"],
+      ["sunt mecanic. text de tiktok, scurt: de ce scârțâie frâna dimineața", "text de tiktok"],
+      ["strângem pături pt câini, până sâmbătă. mesaj pe facebook", "mesaj pe facebook"],
       [
         "sunt fierar, vreau un text pt tiktok: o poartă durează trei săptămâni",
         "un text pt tiktok",
@@ -211,6 +215,9 @@ describe("ce are de scris, din răspunsul celui care alege legile", () => {
       "Dați-ne un mesaj pentru rezervări. Masa e 350 de lei de persoană.",
       "Fac torturi la comandă, 120 de lei kilogramul. Scrie-mi un mesaj.",
       "Bicicletă de oraș, 200 de lei, fă-mi o ofertă.",
+      "vând bicicletă de oraș, 200 de lei. mesaj în privat",
+      "vând nucă, 45 lei kg. mesaj pt detalii",
+      "Clip TikTok: Știai că frâna scârțâie dimineața de la rugină? Trece după trei frâne.",
       "Torturi de casă, 120 de lei kilogramul, scrie-mi un mesaj pentru comenzi.",
       "Îți trebuie un afiș pentru nuntă? Îl desenez în două zile, 80 de lei.",
       "Anunț pentru locatari. Sâmbătă se oprește apa între 9 și 14. Mulțumim!",
@@ -276,6 +283,19 @@ describe("cele trei întrebări", () => {
     // Titlurile și numele au regulile lor, oriunde ar apărea.
     for (const p of of(want({ clipa: "cauta", ce: "5 titluri pentru un clip", cate: 5 })))
       assert.deepEqual(seen(p), ["titlu"]);
+    // O veste e ea însăși începutul, la orice text; ultima verificare lipsește doar unde n-are ce verifica.
+    for (const W of [want(), want({ clipa: "mesaj" }), want({ fel: "clip" })])
+      for (const p of of(W)) assert.match(p, /vestea e lovitura: primul rând o spune pe nume/);
+    for (const [W, there] of [
+      [want(), true],
+      [want({ fel: "clip" }), false],
+      [want({ ce: "3 titluri", cate: 3 }), false],
+    ])
+      for (const p of of(W)) assert.equal(/ÎNAINTE SĂ TRIMIȚI/.test(p), there);
+    // Regulile pe care Nous le-a ales pentru text ajung la cine scrie, iar una inventată nu.
+    const [rule] = Object.entries(home.R_META)[0];
+    for (const p of of(home.hPicked({ scrie: "text", reguli: [rule, "r999"] }, atlas, "x").scrie))
+      assert.ok(p.includes(`- ${home.R_META[rule].name}: `));
     // „Scrie «program» și îți spun” sună a parolă: ce are nevoie să știe stă în text sau rămâne gol.
     for (const p of of(want())) {
       assert.match(p, /cuvânt-parolă/);

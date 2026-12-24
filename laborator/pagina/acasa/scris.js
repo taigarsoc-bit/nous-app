@@ -22,7 +22,7 @@ const H_SCRIE = {
     unde: ["pagina"],
     cum: "textul paginii, de sus în jos: titlul, singur pe primul rând; sub el, o propoziție; apoi faptele și dovada, câte una pe rând; prețul cu ce intră în el; la capăt, [buton: ce scrie pe el]",
     asa: `- Omul a apăsat pe un link și compară. Titlul spune ce faci și ce necaz îi iei, cu vorbele lui; dacă autorul rezolvă două, le spune pe amândouă, altfel jumătate din oameni pleacă. Nu e o ghicitoare. Tot ce hotărăște încape în primul ecran.
-- Sub titlu, cel mult o scenă, într-o propoziție; restul sunt fapte.`,
+- Sub titlu, cel mult o scenă, într-o propoziție; restul sunt fapte. Printre ele, cu ce rămâne după ce plătește („la sfârșit, copilul [de completat: ce știe să facă]”): fără asta, pagina e doar o fișă.`,
   },
 };
 /* Clipa în care îl prinde textul pe om. Aceeași idee se scrie altfel pentru cine derulează, pentru cine caută chiar asta și
@@ -51,8 +51,9 @@ const H_CLIPA = {
     asa: `- Îi vine lui. În notificare vede primele două rânduri: cine îi scrie, dacă nu te are în telefon (clientei tale, vecinilor sau părinților din clasă nu li te prezinți), și chiar lucrul despre care e vorba, spus pe nume („Mai venim marți să montăm gardul?”). Nu o scenă, nu o ghicitoare și nici o întrebare despre cum se simte.
 - E scurt: trei-cinci propoziții, fiecare citită dintr-o privire. Scoți ce știe deja și propoziția care explică de ce îi scrii. Rămâne ce îi trebuie ca să răspundă fără să caute în altă parte: ce, când, unde, cât, cu ce intră în preț.
 - Îi ceri un singur lucru, cu un singur termen, și spui ce se întâmplă după el. Când aștepți o hotărâre de la unul singur, întrebi scurt („îl facem?”) și îi lași trei ieșiri în aceeași propoziție: „da”, „nu” sau ce îl ține pe loc, spus cum ar spune el („ne mai gândim”). „Da sau nu?” îl strânge de guler; la o ofertă, „e bine oricare” îl lasă să zică nu fără jenă.
+- Vorbești cum vă vorbiți voi: unui vecin sau unui client vechi nu-i scrii ca o firmă. Când îi ceri bani sau ceva greu, îi lași o ieșire fără rușine: altă zi, pe rând, „sună-mă dacă nu iese”.
 - Când îi refuzi ceva sau nu-i dai ce a cerut, o spui limpede, o singură dată, apoi ce îi dai în loc.
-- Pe un grup sau către mai mulți, primul rând spune ce, când, unde și cât costă, iar dacă nu te știu toți, și cine ești: acolo nimeni nu citește o poveste. Nu le ceri „da” sau „nu” în fața tuturor: le spui unde se înscriu („la [de completat: numărul sau linkul]”) sau, dacă au de ales, le ceri o cifră din două-trei rânduri, printre care și „nu pot”, cu ce primesc atunci.
+- Pe un grup sau către mai mulți, primul rând spune ce, când, unde și cât costă, iar dacă nu te știu toți, și cine ești, cu un număr la care pot întreba: acolo nimeni nu citește o poveste și nimeni nu crede un mesaj fără nume. Nu le ceri „da” sau „nu” în fața tuturor: le spui unde se înscriu („la [de completat: numărul sau linkul]”) sau, dacă au de ales, le ceri o cifră din două-trei rânduri, printre care și „nu pot”, cu ce primesc atunci.
 - Un anunț (o scumpire, un program nou) nu cere răspuns: spui ce se schimbă, cu cât, de când și de ce, apoi ce poate face omul până atunci.
 - Numărul tău îl are deja: îi scrii de pe el.
 - Nu-l înțeapă, nu-i amintește că a tăcut și nu începe cu banii.`,
@@ -69,7 +70,7 @@ const H_CLIPA = {
   titlu: {
     asa: `- Un titlu e ce i-ar spune omul unui vecin peste gard. Are în el ce vede sau ce vrea cititorul și ce zice autorul despre asta, cu amănuntul lui exact: „Îți mucegăiește pâinea? Uită-te dacă o pui caldă în pungă”. Vorbele pe care le-ar căuta sunt în el, legate cum le leagă lumea: „De ce mucegăiește pâinea așa repede?”, nu „Pâine mucegăită repede? De obicei, căldura”.
 - Din fiecare se pricepe singur, din prima, despre ce e și ce află dacă apasă. Cel la care stai să te gândești ce a vrut să zică nu e titlu. Nimic poetic, niciodată două întrebări la rând.
-- „De obicei” rămâne „de obicei”, iar pe cine are o grijă adevărată nu-l liniștești fără să-i spui ce să verifice. „Încearcă asta” și „nu o să crezi” nu spun nimic, iar „uite ce greșești” îl ceartă înainte să știi ce face.
+- „De obicei” rămâne „de obicei”, iar pe cine are o grijă adevărată nu-l liniștești fără să-i spui ce să verifice. „Încearcă asta” și „nu o să crezi” nu spun nimic. Nu-l cerți și nu-i dai ordine: „uite ce greșești”, „citește asta înainte să mai cumperi”.
 - Fiecare e alt gând, spus în alt fel: cel mult două sunt întrebare urmată de răspuns.`,
     una: "",
     scena: "",
@@ -93,7 +94,8 @@ ${hClipa(want)?.asa || H_SCRIE[want.fel].asa}
 ${H_SUNA}`;
 /* cum sună, la orice text: aici sar oamenii la „parcă e reclamă” și „parcă e tradus” */
 const H_SUNA = `CUM SUNĂ
-- O singură lovitură, la început. După ea vin faptele, spuse, nu tălmăcite: „gata în 40 de minute” ajunge, „nu-ți iei zi liberă pentru asta” sună a reclamă. Nicio altă scenă sau glumă și nicio întrebare la care răspunzi tot tu („Cât costă? 900 de lei.”). Dintre două la fel de tari câștigă cel scurt.
+- O singură lovitură, la început. Când autorul dă o veste (se mută, s-a pierdut, se oprește, se amână, se scumpește), vestea e lovitura: primul rând o spune pe nume, cu ziua și locul ei, fără nimic drăguț înainte.
+- După lovitură vin faptele, spuse, nu tălmăcite: „gata în 40 de minute” ajunge, „nu-ți iei zi liberă pentru asta” sună a reclamă. Nicio altă scenă sau glumă și nicio întrebare la care răspunzi tot tu („Cât costă? 900 de lei.”). Dintre două la fel de tari câștigă cel scurt.
 - Vorbești ca autorul la telefon: propoziții întregi și scurte, în ordinea obișnuită a cuvintelor, sau faptul cu numele în față („Program: 9–17”). „Știi cine ți-a cusut haina?”, nu „Haina știi cine ți-a cusut-o?”; „Adu bicicleta la revizie”, nu „Bicicleta pentru revizie o aduci la noi”. Fără emoji, dacă autorul n-a pus, fără propoziții rupte pentru efect („Ghetele, uitate la ușă.”), fără „fără X, fără Y”, fără întrebări de vânzător („Câți ați fi la masă dacă…?”).
 - Amănuntul autorului rămâne cu vorbele lui și rămâne fapt: „vine cu scara lui”, nu „vine echipat”; „culese miercuri”, nu „pot fi culese miercuri”. Prețul spune pentru ce e: „O tăviță pentru patru: [de completat: prețul]”, nu „O tăviță costă…”. Nu-i explici omului ce știe oricine, nu-i dai teme și nu te lauzi că ești cinstit: un defect îl spui direct („Are rugină la aripă.”), fără să explici de ce îl spui.
 - Pasul, dacă textul cere unul, e cel mai ușor pentru el, cerut firesc, cum ai ruga un vecin: „Sună sau scrie-mi la [de completat: numărul]”. Dacă autorul a spus cum, rămâne cum a spus. Nu-i ceri acte, un CV sau un formular pe care autorul nu le-a cerut, nu-l pui să scrie un cuvânt-parolă („scrie «program»”), nu-i dictezi ce să-i spună altcuiva și nu-l pui să te întrebe ca să afle prețul, programul, zona sau ce primește: astea stau în text. Îi ceri ceva doar când de asta depinde ce îi răspunzi („trimite-mi o poză cu fotoliul și îți spun cât costă”). Stă pe ultimul rând, cu locul unde se face, și nu repetă nimic: „Sună la [de completat: numărul]” ajunge. Un răspuns la o recenzie sau o scuză n-are pas.`;
@@ -220,9 +222,11 @@ const H_WRITE = new RegExp(
 const H_MEND = new RegExp(
   `\\b(?:(?:fa|faci) (?:(?:mi|ne) )?(?:(?:l|o|le) (?:sa|mai|cu|fara|pentru)|${H_NOUN} (?:(?:asta|acesta|aceasta|meu|mea) )?mai)|rescrie|scrie (?:l|o|le|mi l|mi o) (?:mai|altfel|din nou|cu|fara|pentru)|scrie mai|imbunatateste|scurteaz[a-z]* (?:l|o|le|${H_NOUN})|(?:inceputul|sfarsitul|finalul|titlul|textul|mesajul) (?:e|suna|pare) (?:prea |cam |putin )?(?:slab|moale|lung|sec|rece|banal|plictisitor|prost|scurt))\\b`,
 );
-/* „mesaj pe grupul blocului: sâmbătă curățăm curtea”, „afiș pt ziua satului, 15 august, vrem să vină și cei plecați”: numește
+/* „mesaj pe grupul blocului: sâmbătă curățăm curtea”, „anunț olx: instalator, desfund chiuvete”, „afiș pt ziua satului, 15 august, vrem să vină și cei plecați”: numește
    textul și dă faptele, pe fugă, cu literă mică. Un text gata scris începe cu literă mare și are propoziții. */
-const H_FACTS = new RegExp(`^(?:(?:un|o) )?${H_NOUN}(?: de [a-z]+)? (?:pe|pentru|catre|la|in) `);
+const H_FACTS = new RegExp(
+  `^(?:(?:un|o) )?${H_NOUN}(?:(?: de [a-z]+)? (?:pe|pentru|catre|la|in) | (?:de )?(?:olx|facebook|fb|tik ?tok|instagram|insta|whatsapp|story|reels|youtube|marketplace|booking|airbnb)\\b)`,
+);
 const hJotted = (t) =>
   /^[^:\n]{1,80}:\s*(?:\p{Ll}|\d)/u.test(t) || (/^\p{Ll}/u.test(t) && !/[.!?…]\s+\p{Lu}/u.test(t));
 /* „Scrie-mi un mesaj pentru detalii”, la capătul unei reclame, îi e spus clientului, nu lui Nous */
@@ -232,6 +236,13 @@ const H_CTA =
    „Scrie-mi un mesaj.” sau „Fă-mi o ofertă.” nu intră aici: așa se termină și o reclamă. */
 const H_LAST =
   /^(?:(?:te rog|hai|deci|asa ca|si|acum) )*(?:(?:vreau|as vrea|am nevoie de|as avea nevoie de|imi trebuie|mi trebuie|mi ar trebui|ma ajuti cu|ajuta ma cu) |(?:(?:i?mi|ne) )?(?:scrie|scrii|fa|faci|da|dai) (?!(?:(?:mi|ne) )?(?:un |o )?(?:mesaj|e ?mail|mail|sms|nume|ofert|recenzi|raspuns)))/;
+/* „…spartă de mână săptămâna asta. anunț pt grupul comunei”: la capăt stă doar ce text vrea. „mesaj în privat” e al cititorului. */
+const hNamed = (ask, f) =>
+  words(ask).length <= 8 &&
+  /^\p{Ll}/u.test(ask) &&
+  H_FACTS.test(f) &&
+  !H_CTA.test(f) &&
+  !/^(?:un )?mesaj(?:e)? (?:in|pe) (?:privat|pv|whatsapp|messenger|mess|telefon)\b/.test(f);
 /* Bucata în care omul cere un text nou, de la rugăminte până la capătul propoziției. Poate fi în orice propoziție și după o
    virgulă: „Avem o pensiune cu 6 camere. Scrie-ne o descriere pentru Booking.”, „sunt electrician, vreau un clip pt tiktok: …”,
    „sunt învățătoare. mesaj pt părinți: serbarea se mută”. Într-un text lung, una din mijloc e mai degrabă a unui personaj. */
@@ -246,7 +257,12 @@ function hAskNew(text) {
         f = hFlat(ask),
         first = !i && !at;
       if (!first && !short) break;
-      if (!first && H_FACTS.test(f) && /^[^:\n]{1,80}:\s*(?:\p{Ll}|\d)/u.test(ask)) return ask;
+      if (
+        !first &&
+        ((H_FACTS.test(f) && /^[^:\n]{1,80}:\s*(?:\p{Ll}|\d)/u.test(ask)) ||
+          (i === S.length - 1 && !at && hNamed(ask, f)))
+      )
+        return ask;
       if (
         H_WRITE.test(f) &&
         ((first && S.length < 2) || !H_CTA.test(f)) &&
@@ -415,7 +431,7 @@ ${now ? `<acum>\n${hSafe(now)}\n</acum>\nÎn <acum> e ${prev ? "textul scris mai
       : ""
   }${lessons?.length ? `Ce am învățat la noi („regulă” are dovadă, „semn” e de încercat):\n${lessons.map((x) => `- [${x.stare === "regula" ? "regulă" : "semn"}] ${invLine(x)}`).join("\n")}\n` : ""}
 FAPTELE sunt doar cele scrise de autor: în <mesaj>, în <acum>, la OMUL din <inainte> și la TEXTUL OMULUI din <material>. Nu aduci nicio cifră, oră, zi, nume, loc, client, garanție sau însușire în plus: pagina aruncă singură varianta care aduce una. Scena o faci din ce știe oricine despre viața omului, fără cifre. În numele autorului promiți doar ce face oricum: răspunde, trimite ce s-a hotărât, arată dovada a ceea ce a scris că are („vă arăt diploma de la curs”).
-CE LIPSEȘTE: ce îi trebuie omului ca să zică da și autorul n-a scris stă în text ca loc gol, lipit de faptul de care ține: „25 de lei borcanul de [de completat: câte grame]”, „În cutie ai acum [de completat: legumele]”, nu într-un rând făcut anume pentru el. E mai bun decât „scrie-mi și îți spun”. Cel mult șase în tot textul, câte un singur lucru în fiecare, în ordinea asta: cum te găsește, dacă nu știe deja (numărul sau linkul, adresa, numele locului), când, apoi ce primește de banii ăia (câte grame, câte ore, ce intră în preț), iar la ceva de mâncat sau de ținut în mână, cum e la gust ori la atins, cu vorbele autorului. Un loc gol nu aduce o veste rea la care omul nu se gândea („noaptea costă…”, „mai plătești și…”) și nici ceva ce nu-i schimbă hotărârea. Alte lipsuri nu se văd în text și nu te scuzi pentru ele.
+CE LIPSEȘTE: ce îi trebuie omului ca să zică da și autorul n-a scris stă în text ca loc gol, lipit de faptul de care ține: „25 de lei borcanul de [de completat: câte grame]”, „În cutie ai acum [de completat: legumele]”, nu într-un rând făcut anume pentru el. E mai bun decât „scrie-mi și îți spun”. Cel mult șase în tot textul, câte un singur lucru în fiecare, în ordinea asta: cum te găsește, dacă nu știe deja (numărul sau linkul, adresa, numele locului), când, apoi ce primește de banii ăia (câte grame, câte ore, ce intră în preț), iar la ceva de mâncat sau de ținut în mână, cum e la gust ori la atins, cu vorbele autorului. Un loc gol nu aduce o veste rea la care omul nu se gândea („noaptea costă…”, „mai plătești și…”) și nici ceva ce nu-i schimbă hotărârea. „La noi în oraș” sau „lângă piață” știe autorul, nu cititorul: pui numele locului. Alte lipsuri nu se văd în text și nu te scuzi pentru ele.
 Când autorul spune doar ziua („sâmbătă”), scrii și data ei, socotită de azi: textul se citește și mâine. Data scrisă de el rămâne cum e.`;
 function hDraftPrompt(want, data) {
   const n = hDraftsFor(want),

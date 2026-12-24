@@ -18,7 +18,7 @@ const hFmt = (k) =>
 /* Cum recunoaște Claude fiecare fel. */
 const H_WHAT = {
   intrebare:
-    "omul vorbește cu Nous: îl întreabă ceva, îi cere o părere, o explicație sau o idee, îi cere să scrie ori să schimbe un text („scrie-mi…”, „fă-l mai tare: …”, „afiș pt ziua satului, 15 august, vrem să vină lume”: spune ce text vrea și dă faptele pe scurt) sau răspunde la ce i-a scris Nous înainte. Un text făcut pentru alți oameni nu e întrebare, nici când începe cu una",
+    "omul vorbește cu Nous: îl întreabă ceva, îi cere o părere, o explicație sau o idee, îi cere să scrie ori să schimbe un text („scrie-mi…”, „fă-l mai tare: …”, „afiș pt ziua satului, 15 august, vrem să vină lume”, „vând nuci, 45 lei kg. anunț pt grupul comunei”: dă faptele pe scurt și spune ce text vrea) sau răspunde la ce i-a scris Nous înainte. Un text făcut pentru alți oameni nu e întrebare, nici când începe cu una",
   clip: "ce se spune într-un clip vertical scurt (TikTok, Reels, Shorts), când nu vinde un produs anume",
   film: "scriptul unui film lung de YouTube: ce povestește sau explică cineva cu voce, de obicei pe capitole",
   "reclama-imagine": "reclamă plătită: o imagine și textul de lângă ea",
