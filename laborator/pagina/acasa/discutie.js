@@ -101,25 +101,51 @@ async function hKinIn(id) {
   } catch {}
   return hKin(id);
 }
-/* Capătul șirului de discuții pornit dintr-una plină: acolo se scrie mai departe, ca să nu iasă două continuări. Dacă nu e
-   printre cele citite, se caută în bază; dacă baza nu răspunde, discuția merge oricum mai departe. */
-async function hTailOf(talk) {
+/* Capătul șirului de discuții pornit dintr-una plină: acolo se scrie mai departe, ca să nu iasă două continuări. Întâi din cele
+   citite de pagină. */
+function hTailOf(talk) {
   const seen = new Set([talk.id]);
   let end = null;
-  for (let id = talk.id; ; id = end.id) {
-    let next = hNextOf(id);
-    if (!next && S.db && H.deep)
-      try {
-        const c = S.db.collection("discutii"),
-          s = await (c.where ? c.where("dinainte", "==", id) : c).get(),
-          d = s.docs.map((x) => ({ ...x.data(), id: x.id })).find((x) => x.dinainte === id);
-        next = d ? hReadTalk(d) : null;
-      } catch {}
-    if (!next || seen.has(next.id)) return end;
-    seen.add(next.id);
-    end = hWake(next);
+  for (let x = hNextOf(talk.id); x && !seen.has(x.id); x = hNextOf(x.id)) {
+    seen.add(x.id);
+    end = hWake(x);
     H.kin.set(end.id, end);
   }
+  return end;
+}
+/* În bază poate fi o continuare pe care pagina n-a citit-o. Mesajul nu o așteaptă: e deja pe ecran și salvat în discuția nouă
+   (fresh), iar dacă se găsește, se mută lângă ea. Dacă baza nu răspunde, discuția merge oricum mai departe. */
+async function hJoinTail(fresh, after) {
+  const c = S.db.collection("discutii"),
+    seen = new Set([after.id, fresh.id]);
+  let end = null;
+  try {
+    for (let id = after.id; ; id = end.id) {
+      const s = await c.where("dinainte", "==", id).get(),
+        next = hReadTalk(
+          s.docs.map((x) => ({ ...x.data(), id: x.id })).find((x) => !seen.has(x.id)),
+        );
+      if (!next) break;
+      seen.add(next.id);
+      end = next;
+    }
+  } catch {}
+  /* cât s-a căutat, omul putea deschide alta */
+  if (!end || H.talk !== fresh) return;
+  end = hWake(end);
+  H.kin.set(end.id, end);
+  if (end.mesaje.length + fresh.mesaje.length > H_MAX || hTight(end, fresh.mesaje)) {
+    fresh.dinainte = end.id;
+    return void hSave(null, fresh);
+  }
+  end.mesaje.push(...fresh.mesaje);
+  H.talk = end;
+  hToSave.delete(fresh);
+  hDraw();
+  await hSave(null, end);
+  try {
+    await S.db.doc("discutii/" + fresh.id).delete();
+  } catch {}
 }
 const hToSave = new Set();
 let hSaving = null;
@@ -216,7 +242,7 @@ function hReadMsg(m, i, old = 0) {
     ...(m.scris ? { scris: hReadWrote(m.scris) || undefined } : {}),
     ...(typeof m.doc === "string" ? { doc: str(m.doc, 300) } : {}),
     ...(typeof m.despre === "string" ? { despre: str(m.despre, 300) } : {}),
-    ...(typeof m.nota === "string" ? { nota: str(m.nota, 400) } : {}),
+    ...(typeof m.nota === "string" && !m.nota.includes(H_TILL) ? { nota: str(m.nota, 400) } : {}),
     ...(typeof m.ce === "string" ? { ce: str(m.ce, 200) } : {}),
     ...(typeof m.sub === "string" ? { sub: str(m.sub, 40) } : {}),
     ...(H_ALSO[m.si] ? { si: m.si } : {}),
@@ -240,7 +266,9 @@ function hReadMsg(m, i, old = 0) {
           },
         }
       : {}),
-    ...(typeof m.ramas === "string" ? { ramas: str(m.ramas, 600) } : {}),
+    ...(typeof m.ramas === "string"
+      ? { ramas: str(m.ramas, 600).replace(new RegExp(`[^.]*${H_TILL}[^.]*\\.`), "") }
+      : {}),
     ...(Array.isArray(m.facute) || typeof m.incercat === "string"
       ? {
           facute: [m.incercat, ...(Array.isArray(m.facute) ? m.facute : [])]
@@ -362,8 +390,8 @@ async function hSend(
   { imgs = [], video = null, fel = "", despre = "", nume = "", pereche = 0 } = {},
 ) {
   hSay("Am primit. Mă uit ce e.");
-  /* discuția de dinainte poate să nu fi venit încă din bază */
-  if (!H.talk && !H.fresh && window.claude) {
+  /* discuția de dinainte poate să nu fi venit încă din bază; cine e în pericol n-o așteaptă */
+  if (!H.talk && !H.fresh && window.claude && !inDanger(foldA(text))) {
     hNote("Am primit. Deschid discuția…");
     await Promise.race([hTalksSeen, hSleep(2500)]);
     hNote("");
@@ -383,9 +411,6 @@ async function hSend(
     ...(despre ? { despre } : {}),
     ...(pereche ? { pereche } : {}),
   };
-  const tail = hFull(talk, t) ? await hTailOf(talk) : null;
-  /* cât s-a căutat, omul putea deschide alta */
-  talk = hTalkNow();
   /* mesajul care aștepta o completare e înlocuit de cel completat */
   const last = talk.mesaje.at(-1),
     swap =
@@ -394,11 +419,13 @@ async function hSend(
       ((last.om && text.includes(last.om)) ||
         (video && video.name === last.video) ||
         (!last.om && last.cate && imgs.length));
+  let after = null;
   if (swap) talk.mesaje.pop();
   if (hFull(talk, t)) {
     if (swap) talk.mesaje.push(last);
-    const end = tail && !hFull(tail, t) ? tail : null;
-    talk = hGoOn(talk, end, tail || talk);
+    const tail = hTailOf(talk);
+    after = tail || talk;
+    talk = hGoOn(talk, tail && !hFull(tail, t) ? tail : null, after);
     t.n = Math.max(t.n, ...talk.mesaje.map((m) => m.n + 1));
   } else if (swap) t.inloc = last.n;
   /* după un „mulțumesc”, răspunsul pentru care mulțumește rămâne deschis */
@@ -409,6 +436,7 @@ async function hSend(
   H.live.set(t.n, { txt: "Mă uit ce e…" });
   hDraw();
   hSave(t);
+  if (after && talk.mesaje.length === 1 && S.db && H.deep) hJoinTail(talk, after);
   await hHandle(t);
   return t;
 }
@@ -421,6 +449,8 @@ function hWithLink(text, last, fel) {
 }
 async function hHandle(t) {
   try {
+    /* numerele nu așteaptă după Claude și nici după bază */
+    if (!hHas(t.fel) && hInDanger(t)) return;
     await hCaps;
     await hBring(t);
     await hKinIn(hTalkOf(t)?.dinainte);
@@ -1201,9 +1231,13 @@ async function hRun(t) {
   const fmt = hFmt(t.fel),
     { imgs = [], video = null } = H.files.get(t.n) || {},
     { links, text } = hUnlink(hStrip(t.om, t.cerere), fmt),
-    /* Același text, trimis din nou ca același fel, trece peste analiza lui dinainte, iar aceea se păstrează la „Analize mai
-       vechi”. După „Nu e asta”, nicio analiză făcută nu-și pierde locul: cea nouă primește alt nume. */
-    same = (d) => !t.facute && hKindOf(d) === t.fel && simplu(hSource0(d)) === simplu(text),
+    /* Același text, trimis din nou ca același fel, trece peste o analiză rămasă la jumătate, iar aceea se păstrează la „Analize
+       mai vechi”. Una întreagă nu-și pierde locul, nici aici, nici după „Nu e asta”: cea nouă primește alt nume. */
+    same = (d) =>
+      !t.facute &&
+      hKindOf(d) === t.fel &&
+      !(hPaid(d) && hWholeDoc(d)) &&
+      simplu(hSource0(d)) === simplu(text),
     day = today(),
     /* ce s-a început sau n-a apucat să se salveze se duce la capăt; ce e gata nu se mai cere */
     made = t.facute && S.sample && S.db ? hMade(t, t.fel, t.om) : null,
@@ -1258,8 +1292,7 @@ async function hRun(t) {
   if (unseen.length) t.nota = unseen.join(" ");
   hTook(t, doc);
   if (S.unsaved === doc && S.db)
-    t.nota =
-      "Rezultatul nu s-a salvat: rămâne pe ecran până reîncarci pagina. La „Vezi tot” poți încerca din nou.";
+    t.nota = `Rezultatul nu s-a salvat: rămâne pe ecran ${H_TILL}. La „Vezi tot” poți încerca din nou.`;
 }
 /* mesajul primește analiza lui, făcută acum sau mai demult */
 function hTook(t, doc) {
@@ -1410,6 +1443,8 @@ function hGrade(t) {
   return !t.spus ? 0 : t.motor ? 1 : t.rupt ? 2 : 3;
 }
 const H_LEFT = "Analiza dinainte a rămas la „Ce a trecut”.";
+/* la redeschidere nu mai e adevărat, deci propoziția care o spune nu se mai citește (hReadMsg) */
+const H_TILL = "până reîncarci pagina";
 /* S-a terminat încercarea: rămâne ce a ieșit acum sau se pune la loc ce era. Analiza care nu se mai vede pe mesaj nu se șterge:
    stă la „Ce a trecut”. why = de ce s-a oprit, când se află abia la redeschidere. */
 function hSettle(t, why = "") {
@@ -1435,7 +1470,18 @@ function hSettle(t, why = "") {
   const text = was.spus && !was.motor && !t.spus ? was : was.inainte;
   if (text) t.inainte = text;
   else delete t.inainte;
-  if (was.doc && t.doc !== was.doc && hDocOf(was.doc)) t.ramas = H_LEFT;
+  const left = was.doc && t.doc !== was.doc && hDocOf(was.doc);
+  if (!left) return;
+  t.ramas = H_LEFT;
+  if (!S.db || hListIn(left) || !H.docs.has(was.doc)) return;
+  /* n-a ajuns în bază nici data trecută: se mai încearcă, iar până atunci se spune cât ține */
+  t.ramas = H_LEFT.replace(/\.$/, ` ${H_TILL}.`);
+  hKeepNow(left).then((kept) => {
+    if (kept === left || !t.ramas?.includes(H_TILL)) return;
+    t.ramas = H_LEFT;
+    hDraw();
+    hSave(t);
+  });
 }
 /* toți pașii au mers, doar că nicio variantă n-a trecut de verificare: nu e o analiză întreruptă */
 const hEnded = (d) =>
@@ -1451,7 +1497,7 @@ function hPutBack(t, why, lost) {
   for (const k of Object.keys(t)) delete t[k];
   Object.assign(t, was, {
     v,
-    ramas: `${why} A rămas ce aveai.${doc ? ` Ce a ieșit din analiza nouă e la „Ce a trecut”${lost ? " până reîncarci pagina" : ""}.` : ""}`,
+    ramas: `${why} A rămas ce aveai.${hPaid(doc && hDocOf(doc)) ? ` Ce a ieșit din analiza nouă e la „Ce a trecut”${lost ? ` ${H_TILL}` : ""}.` : ""}`,
     /* dacă omul alege iar același fel, merg de unde am rămas */
     ...(facute.length ? { facute } : {}),
   });

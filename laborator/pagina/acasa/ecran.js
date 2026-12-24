@@ -38,6 +38,8 @@ const hInline = (text, t, ids, live, sure = false) =>
   hCodes(hGaps(text).replace(/[\uE000\uE001]/g, ""), ids, (L) =>
     L.map((id) => `\uE000${ids.indexOf(id)}\uE001`).join(""),
   )
+    /* același cod, spus de două ori la rând: al doilea pleacă, cu virgula sau „și” dinaintea lui */
+    .replace(/(\uE000\d+\uE001)(?:(?:[\s,;]|și)*\1)+/g, "$1")
     .replace(/\uE000(\d+)\uE001(?=(?:(?:[\s,;]|și)*\uE000(\d+)\uE001)?)/g, (_, k, next, at, all) =>
       k === next
         ? ""
@@ -256,7 +258,7 @@ function hProgressHtml(t) {
 function hHalted(t, doc) {
   const saved = (Array.isArray(S[hCol(doc)]) ? S[hCol(doc)] : []).some((d) => d.slug === doc.slug);
   if (!saved || !S.sample || !S.db || !S.canEdit || S.unsaved === doc) return "";
-  return `<div class="halt"><b>${hA(doc).partial ? "Analiza s-a oprit la jumătate." : "Analiza nu e întreagă."}</b>${hBtn(`data-rerun="failed" data-slug="${esc(doc.slug)}" aria-label="Continuă analiza"${S.running ? " disabled" : ""}`, "Continuă", "acc")}</div>`;
+  return `<div class="halt"><b>${hA(doc).partial ? "Analiza s-a oprit la jumătate." : "Analiza nu e întreagă."}</b>${hA(doc).partial && !S.running ? '<span class="small">Dacă lucrează încă pe alt ecran, așteaptă să termine acolo.</span>' : ""}${hBtn(`data-rerun="failed" data-slug="${esc(doc.slug)}" aria-label="Continuă analiza"${S.running ? " disabled" : ""}`, "Continuă", "acc")}</div>`;
 }
 /* Al doilea filtru pornește doar la o apăsare, iar rezultatul lui vine ca mesaj nou: niciunul nu se pierde. */
 function hAlsoHtml(t) {

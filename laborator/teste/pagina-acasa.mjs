@@ -1671,6 +1671,47 @@ export function homeCases({ check, open, done, film, laws }) {
     assert.match(await last(again).innerText(), /Ultima mea întrebare, aici/);
     await done(again);
   });
+  check("acasă: un mesaj nou se vede și se salvează fără să aștepte după bază", async () => {
+    const now = Date.now(),
+      full = many("a", now - 9000000, 40),
+      discutii = { a: full, b: { ...many("b", now - 8900000, 2), dinainte: "a" } };
+    // a e deschisă, dar continuarea ei nu e printre cele citite.
+    full.data = full.mesaje.at(-1).la = new Date(now - 1000).toISOString();
+    for (let i = 0; i < 14; i++) discutii[`e${i}`] = many(`e${i}`, now - 900000 + i * 1000);
+    const start = async (ms) => {
+      const tab = await open("?ms=5#", true, { db: { discutii } });
+      assert.equal(await tab.locator("#hTalk > *").count(), 40);
+      await tab.evaluate((x) => (window.__SLOWGET = x), ms);
+      return tab;
+    };
+    const mute = await start(-1);
+    await say(mute, "De ce lasă oamenii coșul plin?");
+    assert.match(await last(mute).innerText(), /lasă oamenii coșul plin/);
+    assert.match(JSON.stringify((await base(mute)).discutii), /lasă oamenii coșul plin/);
+    await say(mute, "nu mai vreau să trăiesc");
+    assert.match(await last(mute).innerText(), /112[^]*0374 456 420/);
+    await done(mute);
+    // Când baza răspunde, mesajul se mută lângă continuarea lui, cu tot cu cel scris între timp.
+    const slow = await start(700);
+    await slow.fill("#hText", "Prima întrebare, aici?");
+    await slow.click("#hSend");
+    await slow.fill("#hText", "Și a doua?");
+    await slow.click("#hSend");
+    await quiet(slow);
+    await slow.waitForFunction(() => window.__DB.discutii.b.mesaje.length === 4);
+    await slow.waitForTimeout(300);
+    const db = (await base(slow)).discutii;
+    assert.deepEqual(Object.keys(db).sort(), Object.keys(discutii).sort());
+    assert.deepEqual(
+      db.b.mesaje.slice(2).map((m) => [m.om, m.stare]),
+      [
+        ["Prima întrebare, aici?", "gata"],
+        ["Și a doua?", "gata"],
+      ],
+    );
+    assert.equal(await slow.locator("#hTalk > *").count(), 4);
+    await done(slow);
+  });
   check("acasă: și o discuție cu texte lungi se păstrează întreagă", async () => {
     const old = many("grea", Date.now() - 86400000, 5);
     old.mesaje.forEach((m) => (m.om = `Întrebare lungă. ${"cuvânt ".repeat(5500)}`));
@@ -1928,6 +1969,57 @@ export function homeCases({ check, open, done, film, laws }) {
     const again = await open("?ms=5#", true, { db });
     assert.match(await last(again).innerText(), /reclamă doar cu text[^]*mai puternică/);
     await done(again);
+  });
+  check("acasă: o analiză nesalvată se salvează când îi ia alta locul", async () => {
+    const tab = await open("?ms=5#");
+    await asAd(tab);
+    await tab.evaluate(() => (window.__NOSAVE = (path, v) => v && path.startsWith("ads/")));
+    await say(tab, AD);
+    assert.match(await last(tab).innerText(), /nu s-a salvat: rămâne pe ecran până reîncarci/);
+    const old = await base(tab);
+    await tab.evaluate(() => (window.__NOSAVE = null));
+    await rekind(tab, "postare");
+    await quiet(tab);
+    await tab.waitForTimeout(200);
+    const db = await base(tab);
+    assert.deepEqual(
+      Object.values(db.ads)
+        .map((d) => [d.kind, !!d.analysis.rewrite])
+        .sort(),
+      [
+        ["postare", true],
+        ["reclama-text", true],
+      ],
+    );
+    assert.match(await last(tab).innerText(), /Analiza dinainte a rămas la „Ce a trecut”\./);
+    await done(tab);
+    const again = await open("?ms=5#", true, { db });
+    assert.equal(await again.locator("#hPassed [data-h-pass]").count(), 2);
+    await done(again);
+    // Ce ținea doar cât era pagina deschisă nu se mai spune după reîncărcare.
+    const lost = await open("?ms=5#", true, { db: old });
+    assert.doesNotMatch(await last(lost).innerText(), /până reîncarci/);
+    await done(lost);
+  });
+  check("acasă: același text trimis din nou nu ia locul analizei gata", async () => {
+    const tab = await open("?ms=5#");
+    await asAd(tab);
+    await say(tab, AD);
+    const [[slug, whole]] = Object.entries((await base(tab)).ads);
+    // Limita vine după prima cerere a celei noi.
+    await tab.evaluate(() => {
+      const last = window.__CALLS.length + 1;
+      window.__ANSWER = () => {
+        if (window.__CALLS.length > last) throw { code: "rate_limited", message: "limită" };
+      };
+    });
+    await say(tab, AD);
+    const { ads } = await base(tab);
+    assert.deepEqual(ads[slug], whole);
+    assert.equal(Object.keys(ads).length, 2);
+    await tab.locator("#hTalk details.old > summary").click();
+    assert.match(await tab.locator("#hTalk details.old").innerText(), /mai puternică/);
+    await done(tab);
   });
   check("acasă: fără Claude, „Nu e asta” nu ia locul unei analize plătite", async () => {
     const first = await open("?ms=5#");

@@ -1,5 +1,6 @@
 // window.claude de probă: o bază de date în memorie și răspunsuri inventate, ca pagina să poată fi testată fără Claude.
 // Un test poate pune un răspuns al lui cu window.__ANSWER(cerere) și poate face o scriere să pice cu window.__NOSAVE(cale, date).
+// window.__SLOWGET = câte milisecunde ține o căutare în baza de date; -1 = nu răspunde niciodată.
 {
   const Q = new URLSearchParams(location.search),
     MODE = Q.get("sm") || "ok",
@@ -32,10 +33,10 @@
     data: () => (DB[c]?.[i] ? freeze(clone(DB[c][i])) : undefined),
     metadata: { fromCache: false },
   });
-  /* q = ordinea și câte se cer; un document fără câmpul după care se ordonează vine la urmă */
+  /* q = ce se caută, ordinea și câte se cer; un document fără câmpul după care se ordonează vine la urmă */
   const all = (c, q = {}) => {
     const by = (i) => DB[c][i][q.by],
-      ids = Object.keys(DB[c] || {});
+      ids = Object.keys(DB[c] || {}).filter((i) => !q.has || DB[c][i][q.has[0]] === q.has[1]);
     if (q.by)
       ids.sort((a, b) =>
         by(a) == null || by(b) == null
@@ -91,6 +92,7 @@
   const collection = (c, q = {}) => ({
     orderBy: (by, dir) => collection(c, { ...q, by, dir }),
     limit: (n) => collection(c, { ...q, n }),
+    where: (k, _, v) => collection(c, { ...q, has: [k, v] }),
     onSnapshot: (cb, no) => {
       if (window.__NOREAD?.includes(c)) {
         setTimeout(() => no?.({ code: "permission_denied", message: "nu ai voie" }), 10);
@@ -101,7 +103,11 @@
       setTimeout(() => sub.cb(all(c, q)), 10);
       return () => void subs.splice(subs.indexOf(sub) >>> 0, 1);
     },
-    get: async () => all(c, q),
+    get: async () => {
+      const ms = window.__SLOWGET || 0;
+      if (ms) await new Promise((r) => ms > 0 && setTimeout(r, ms));
+      return all(c, q);
+    },
     add: async (v) => {
       const i = "x" + Object.keys(DB[c] || {}).length;
       await doc(c + "/" + i).set(v);
