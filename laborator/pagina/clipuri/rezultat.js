@@ -759,7 +759,7 @@ async function submitClip() {
         midSave(ctx, err);
       }
     if (ready)
-      ctx.keep = async (more) => {
+      ctx.keep = saveLine(async (more) => {
         /* peste o analiză dinainte se scrie abia când are ce să-i ia locul */
         if (over && !more && !clipBegan(A)) return;
         try {
@@ -770,7 +770,7 @@ async function submitClip() {
           if (half) half = PART_OK;
           midSave(ctx, err);
         }
-      };
+      });
     /* 2 regulile generale, 3 fișa (cu imaginile), 4 psihologia, 5 datele tale, 6 sfaturile, 7 spectatorii */
     await runClip(ctx);
     /* 8 salvarea (înainte de calibrare, ca o calibrare lungă să nu țină clipul nesalvat) */
@@ -832,7 +832,10 @@ async function runClip(ctx) {
   await keep();
   await stepPanel(ctx);
 }
-const clipBegan = (A) => RUN_C.some((k) => A.state?.[k]?.s === "ok");
+/* a venit ceva de păstrat, chiar dacă pasul n-a mers până la capăt */
+const clipBegan = (A) =>
+  RUN_C.some((k) => A.state?.[k]?.s === "ok") ||
+  [A.psych?.items, A.rewrite?.alts, A.panel?.personas].some((L) => L?.length);
 /* cadrele, salvate înainte de cererile lungi: o reluare are nevoie de ele, iar videoul nu se mai poate citi după ce închizi pagina */
 async function clipPics(doc, ctx) {
   if (!S.assets || !ctx.frames?.length) return;
@@ -1014,7 +1017,7 @@ async function rerun(src, mode) {
           message: `Analiza n-a pornit: cea dinainte nu s-a putut pune la „Analize mai vechi” (${whyF(err)}), iar peste ea nu scriu. A rămas cum era.`,
         };
       }
-    ctx.keep = async (more) => {
+    ctx.keep = saveLine(async (more) => {
       if (all && old && !more && !clipBegan(A)) return;
       try {
         const h = halfClip(doc, more);
@@ -1027,7 +1030,7 @@ async function rerun(src, mode) {
         if (half) half = PART_OK;
         midSave(ctx, err);
       }
-    };
+    });
     if (all) {
       await runClip(ctx);
       if (old && !clipBegan(A))

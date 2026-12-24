@@ -1169,7 +1169,10 @@
     }
     if (p.startsWith("Stai lângă cineva care a făcut clipul"))
       return {
-        prinde: "La „Tragi de o frunză” îți vezi mâna pe ea.",
+        /* citează doar ce e în varianta nouă, ca un răspuns bun */
+        prinde: /VARIANTA NOUĂ[^]*Tragi de o frunză/.test(p)
+          ? "La „Tragi de o frunză” îți vezi mâna pe ea."
+          : "Își vede mâna pe o frunză.",
         lege: "gol-curiozitate",
         pasi: [{ pas: 1, nou: "se uită după frunza lui", mana: true }],
         ramane: "pomul care strânge apă",
@@ -1179,7 +1182,9 @@
       };
     if (p.startsWith("Stai lângă cineva care a făcut filmul"))
       return {
-        prinde: "La „pune piciorul pe ponton” calci și tu în gol.",
+        prinde: /DESCHIDEREA NOUĂ[^]*pune piciorul pe ponton/.test(p)
+          ? "La „pune piciorul pe ponton” calci și tu în gol."
+          : "Vede lacul gol și vrea să știe unde s-a dus.",
         lege: "gol-curiozitate",
         pasi: [{ pas: 1, nou: "calcă și el pe ponton, în gol", mana: true }],
         ramane: "lacul dispărut peste noapte",

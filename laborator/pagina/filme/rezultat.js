@@ -1314,7 +1314,7 @@ async function submitFilm() {
     if (noOld) midSave(ctx, noOld);
     const write = putFirst("films/" + slug, doc, lk.ok);
     if (ready)
-      ctx.keep = async () => {
+      ctx.keep = saveLine(async (more) => {
         try {
           await write(halfFilm(doc, more));
           half = HALF_OK;
@@ -1323,7 +1323,7 @@ async function submitFilm() {
           if (half) half = PART_OK;
           midSave(ctx, err);
         }
-      };
+      });
     if (fr) renderResult(doc, true);
     await runFilm(ctx);
     ctx.st("save", "run");
@@ -1443,10 +1443,10 @@ async function rerunFilm(src, mode) {
       }
     /* o reanaliză scrie peste cea dinainte abia când are un pas reușit */
     const began = () => RUN_F.some((k) => A.state[k]?.s === "ok");
-    ctx.keep = async () => {
+    ctx.keep = saveLine(async (more) => {
       if (all && old && !began()) return;
       try {
-        const h = halfFilm(doc);
+        const h = halfFilm(doc, more);
         /* reluarea unui pas nu face dintr-o analiză terminată una oprită la jumătate */
         if (!all && !old.partial) delete h.analysis.partial;
         await putWhole("films/" + doc.slug, {
@@ -1461,7 +1461,7 @@ async function rerunFilm(src, mode) {
         if (half) half = PART_OK;
         midSave(ctx, err);
       }
-    };
+    });
     if (all) {
       if (!A.state.frames) ctx.st("frames", "skip", "fără cadre salvate: se judecă scriptul");
       await runFilm(ctx);

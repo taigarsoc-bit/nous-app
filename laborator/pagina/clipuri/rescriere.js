@@ -1097,11 +1097,24 @@ async function stepRewrite(ctx, rest = false) {
               ...R,
               earlier: [clipEarlier(had), ...(had.earlier || [])].slice(0, 3),
             },
-    /* după fiecare cerere, ce a venit se salvează: o pagină închisă nu mai cere a doua oară */
+    /* ce mai trebuie pus lângă o variantă gata */
+    lacks = (R) =>
+      R.due
+        ? []
+        : [
+            ...(hasNew(R.items) && !Array.isArray(R.plus) ? ["citire"] : []),
+            ...(R.fisa?.prinde ? [] : ["fisa"]),
+          ],
+    /* După fiecare cerere, ce a venit se salvează: o pagină închisă nu mai cere a doua oară. Și varianta de filmat, înainte de
+       cele două cereri de lângă ea. */
     keep = (R) => {
-      const x = clipSoFar(ctx, R);
+      const x = R.due ? clipSoFar(ctx, R) : R;
       return ctx.keep?.({
-        rewrite: place({ ...x, ...clipCount(ctx, clipCheck(ctx, x.items)), lack: [] }),
+        rewrite: place({
+          ...x,
+          ...(Array.isArray(x.plus) ? {} : clipCount(ctx, clipCheck(ctx, x.items))),
+          lack: lacks(R),
+        }),
       });
     };
   ctx.why = "";
@@ -1121,7 +1134,7 @@ async function stepRewrite(ctx, rest = false) {
       if (R.due === due && !why)
         try {
           Object.assign(R, await step(ctx, R, ask));
-          if (R.due) await keep(R);
+          await keep(R);
         } catch (err) {
           rlMark(ctx, err);
           why = errMsg(err);
@@ -1133,17 +1146,18 @@ async function stepRewrite(ctx, rest = false) {
     }
     if (ready && !owed.includes("citire")) ctx.st("rewrite", "run", "Claude spune de ce prinde…");
     else ctx.st("rewrite", "run", "alt Claude citește varianta nouă…");
-    const [seen, fisa] = await Promise.all([
-      ready && !owed.includes("citire") ? {} : clipMeasure(ctx, R.items),
-      ready && !owed.includes("fisa") ? R.fisa : clipFisa(ctx, R),
+    /* cele două vin deodată; cea sosită prima nu o așteaptă pe a doua ca să fie salvată */
+    const got = (x) => {
+        Object.assign(R, x);
+        return R.due || !lacks(R).length ? null : keep(R);
+      },
+      half = R.fisa || null;
+    await Promise.all([
+      ready && !owed.includes("citire") ? 0 : clipMeasure(ctx, R.items).then(got),
+      ready && !owed.includes("fisa") ? 0 : clipFisa(ctx, R).then((f) => got({ fisa: f || half })),
     ]);
-    Object.assign(R, seen, { fisa, at: new Date().toISOString() });
-    R.lack = R.due
-      ? []
-      : [
-          ...(hasNew(R.items) && !Array.isArray(R.plus) ? ["citire"] : []),
-          ...(fisa ? [] : ["fisa"]),
-        ];
+    R.at = new Date().toISOString();
+    R.lack = lacks(R);
     A.rewrite = place(R);
     const n = R.items.length,
       k = R.items.filter((x) => x.schimbat).length;

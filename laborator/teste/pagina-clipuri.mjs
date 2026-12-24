@@ -355,6 +355,69 @@ export function clipCases({ check, open, done, again, failed, analyse, clip }) {
       await done(later);
     }
   });
+  check(
+    "clip scurt: închis în mijlocul unui pas, cererile deja plătite nu se mai fac",
+    async () => {
+      // [ce cerere nu mai vine, a câta de felul ei, câte de felul ei se cer la reluare]
+      for (const [head, nth, left] of [
+        ["Ești psiholog", 3, 1],
+        ["Ești un simulator de public", 4, 2],
+        ["Stai lângă", 1, 1],
+      ]) {
+        const tab = await open("?ms=5");
+        await tab.evaluate(
+          ([begin, n]) => {
+            let k = 0;
+            window.__ANSWER = (p) =>
+              p.startsWith(begin) && ++k >= n ? new Promise(() => {}) : undefined;
+          },
+          [head, nth],
+        );
+        await start(tab);
+        await tab.waitForFunction(
+          ([begin, n]) => window.__PROMPTS.filter((p) => p.startsWith(begin)).length >= n,
+          [head, nth],
+          { timeout: 20000 },
+        );
+        await tab.waitForTimeout(250);
+        const db = await base(tab),
+          had = Object.values(db.clips)[0].analysis.rewrite?.items;
+        await done(tab);
+        const later = await open("?ms=5", true, { db });
+        await again(later, "failed");
+        const now = await later.evaluate(() => window.__PROMPTS.slice());
+        assert.equal(now.filter((p) => p.startsWith(head)).length, left, head);
+        if (had) {
+          assert.ok(!now.some((p) => /^(?:Scrii clipuri|Faci varianta)/.test(p)), head);
+          assert.deepEqual((await saved(later)).items, had);
+        }
+        const [after] = Object.values((await base(later)).clips);
+        assert.deepEqual([states(after), after.analysis.partial], [[], undefined], head);
+        await done(later);
+      }
+    },
+  );
+  check("clip scurt: titlul de deasupra textului spune de unde vine", async () => {
+    const tab = await open("?ms=5");
+    await analyse(tab, "clip", "Frunza", clip);
+    const db = await base(tab);
+    assert.match(await tab.innerText("[data-raw] summary"), /^Textul tău, așa cum l-ai pus$/);
+    await done(tab);
+    for (const [more, title] of [
+      [{ scriptFrom: "vidIQ" }, /^Scriptul scos de Claude din descrierea vidIQ$/],
+      [{ raw: undefined }, /^Textul tău, pe propoziții$/],
+    ]) {
+      const old = structuredClone(db);
+      Object.assign(Object.values(old.clips)[0], more);
+      const later = await open("?ms=5", true, { db: old });
+      await later.evaluate(() => (document.querySelector("[data-raw]").open = true));
+      assert.match(
+        await later.evaluate(() => document.querySelector("[data-raw] summary").textContent),
+        title,
+      );
+      await done(later);
+    }
+  });
   check("clip scurt: cifrele scrise de altcineva cât se lucrează rămân", async () => {
     const tab = await open("?ms=5");
     await tab.evaluate(() => {

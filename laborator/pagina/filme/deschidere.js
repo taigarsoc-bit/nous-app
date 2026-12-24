@@ -943,6 +943,12 @@ async function stepOpenF(ctx) {
     why = errMsg(err);
     rlMark(ctx, err);
   };
+  /* ce a venit se salvează după fiecare cerere: o pagină închisă nu mai cere a doua oară */
+  const put = async () => {
+    putOpenF(ctx, T);
+    updF(ctx, "open");
+    await ctx.keep?.();
+  };
   const names = (L) => L.map((i) => OPEN_F[i].name).join(" și ");
   let ask = need((i) => !T.vars[i].length);
   if (ask.length) {
@@ -1010,8 +1016,7 @@ async function stepOpenF(ctx) {
     } catch (err) {
       fail(err);
     }
-    putOpenF(ctx, T);
-    updF(ctx, "open");
+    await put();
   }
   ask = need((i) => T.vars[i].length && !T.o[i]);
   if (ask.length) {
@@ -1041,8 +1046,7 @@ async function stepOpenF(ctx) {
         }
       }),
     );
-    putOpenF(ctx, T);
-    updF(ctx, "open");
+    await put();
   }
   /* vorbele autorului, fără salut: aici nu mai e nimic de dus la capăt și nimic de legat */
   const cutWin = T.o[0] && !T.fin[0] && T.vars[0][T.o[0].win - 1];
@@ -1093,8 +1097,7 @@ async function stepOpenF(ctx) {
     } catch (err) {
       fail(err);
     }
-    putOpenF(ctx, T);
-    updF(ctx, "open");
+    await put();
   }
   /* cum se aude deschiderea lângă restul filmului; dacă locul unde scena revine n-a ieșit bine, încă o încercare */
   let miss = "";
@@ -1125,7 +1128,12 @@ async function stepOpenF(ctx) {
   putOpenF(ctx, T);
   let late = "";
   if (had && had.t === newOpenF(ctx.A.open)) ctx.A.open.fisa = had.fisa;
-  else if (openPartsF(ctx.A).length) late = await filmFisa(ctx);
+  else if (openPartsF(ctx.A).length) {
+    /* deschiderea gata se salvează înaintea fișei, cu fișa trecută la lipsuri */
+    ctx.A.open.lack = [...(ctx.A.open.lack || []), FISA_F];
+    await ctx.keep?.();
+    late = await filmFisa(ctx);
+  }
   const lack = openNeedF(T);
   ctx.st(
     "open",

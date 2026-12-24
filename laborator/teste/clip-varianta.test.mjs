@@ -88,7 +88,7 @@ const JUDGED = {
   ],
 };
 const FISA = {
-  prinde: "Aude „Aici se topește izolația.” și se uită la priza lui.",
+  prinde: "Vede firul care joacă și se uită la priza lui.",
   lege: "concret",
   pasi: [],
   ramane: "priza caldă",
@@ -1191,16 +1191,26 @@ describe("ce s-a plătit nu se cere a doua oară", () => {
       [
         [true, "err", "omul"],
         [true, "err", "final"],
+        [true, "err", ""],
+        [true, "err", ""],
       ],
     );
     assert.equal(saved[0].rewrite.items.map((x) => x.s).join(" "), SCENE);
     assert.ok(saved[0].rewrite.words && saved[0].rewrite.before);
+    // Și varianta de filmat, înaintea celor două cereri de lângă ea; dintre ele, cea venită prima se salvează și ea.
+    assert.deepEqual(saved[2].rewrite.lack, ["citire", "fisa"]);
+    assert.equal(saved[2].rewrite.items.at(-1).s, LAST);
+    assert.equal(saved[3].rewrite.lack.length, 1);
     for (const [i, asked] of [
       [0, ["omul", "final", "judecata", "fisa"]],
       [1, ["final", "judecata", "fisa"]],
+      [2, ["judecata", "fisa"]],
+      [3, saved[3].rewrite.lack.map((k) => ({ citire: "judecata", fisa: "fisa" })[k])],
     ]) {
       const later = clip();
       later.A.rewrite = JSON.parse(JSON.stringify(saved[i].rewrite));
+      later.A.state.rewrite = saved[i].state.rewrite;
+      assert.ok(P.failedParts(later.doc).includes("rewrite"));
       assert.deepEqual(await run(later, answers(), true), asked);
       assert.equal(later.A.rewrite.items.at(-1).s, LAST);
     }

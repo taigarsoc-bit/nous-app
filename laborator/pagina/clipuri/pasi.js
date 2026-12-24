@@ -593,6 +593,11 @@ const clipStep = (doc, k) =>
   STEP_NAME[k];
 /* numele butonului de reluare, același la clipuri și la filme */
 const AGAIN = (doc) => (doc.analysis?.partial ? "Continuă analiza" : "Reia ce a picat");
+/* Salvările din mers, una după alta: două cereri care vin deodată nu pot scrie una peste alta. */
+const saveLine = (save) => {
+  let last = Promise.resolve();
+  return (more) => (last = last.then(() => save(more)));
+};
 /* copia salvată la jumătate: pașii nefăcuți rămân de reluat; more = ce a venit deja dintr-un pas neterminat */
 const RUN_C = ["sheet", "judge", "psych", "advice", "rewrite", "panel"];
 function halfClip(doc, more) {
@@ -785,6 +790,22 @@ async function stepPsych(ctx, only) {
       .filter((x) => isObj(x) && x.id)
       .map((x) => [x.id, x]),
   );
+  const keepPrev = !!only && prev && (!ctx.pack || prev.images || prev.imagesNote),
+    /* cum stă lista acum; failed = părțile care încă lipsesc */
+    soFar = () => ({
+      total: ATLAS.length,
+      items: [...items.values()],
+      failed: parts
+        .map((c, i) => i)
+        .filter((i) => parts[i].filter((e) => items.has(e.id)).length < parts[i].length * 0.9),
+      images: keepPrev ? prev.images || 0 : ctx.pack?.frames || 0,
+      imagesNote: keepPrev
+        ? prev.imagesNote || ""
+        : ctx.pack && !ctx.pack.frames
+          ? packNote(ctx.pack)
+          : "",
+      at: new Date().toISOString(),
+    });
   let lastErr = "";
   const todo = parts.map((c, i) => i).filter((i) => !only || only.includes(i)),
     queue = [...todo],
@@ -814,34 +835,14 @@ async function stepPsych(ctx, only) {
       rlMark(ctx, err);
       if (ctx.rl) return;
     }
+    const now = soFar();
     if (ctx.live)
       upd(
         "psych",
-        secPsych(
-          {
-            ...ctx.doc,
-            analysis: {
-              ...A,
-              psych: {
-                total: ATLAS.length,
-                items: [...items.values()],
-                failed: [],
-                images:
-                  only && prev && (!ctx.pack || prev.images || prev.imagesNote)
-                    ? prev.images || 0
-                    : ctx.pack?.frames || 0,
-                imagesNote:
-                  only && prev && (!ctx.pack || prev.images || prev.imagesNote)
-                    ? prev.imagesNote || ""
-                    : ctx.pack && !ctx.pack.frames
-                      ? packNote(ctx.pack)
-                      : "",
-              },
-            },
-          },
-          true,
-        ),
+        secPsych({ ...ctx.doc, analysis: { ...A, psych: { ...now, failed: [] } } }, true),
       );
+    /* fiecare parte plătită se salvează cum vine; ultima, odată cu pasul */
+    if (!ctx.ad && now.items.length && now.failed.length) await ctx.keep?.({ psych: now });
   };
   /* Câte două părți deodată: cu una, omul așteaptă degeaba; cu toate, s-ar atinge mai repede limita. La o reclamă, varianta nouă
      se scrie în același timp, deci legile merg câte una. */
@@ -849,22 +850,8 @@ async function stepPsych(ctx, only) {
     while (queue.length && !ctx.rl) await part(queue.shift());
   };
   await Promise.all(ctx.ad ? [line()] : [line(), line()]);
-  const failed = parts
-    .map((c, i) => i)
-    .filter((i) => parts[i].filter((e) => items.has(e.id)).length < parts[i].length * 0.9);
-  const keepPrev = !!only && prev && (!ctx.pack || prev.images || prev.imagesNote);
-  A.psych = {
-    total: ATLAS.length,
-    items: [...items.values()],
-    failed,
-    images: keepPrev ? prev.images || 0 : ctx.pack?.frames || 0,
-    imagesNote: keepPrev
-      ? prev.imagesNote || ""
-      : ctx.pack && !ctx.pack.frames
-        ? packNote(ctx.pack)
-        : "",
-    at: new Date().toISOString(),
-  };
+  A.psych = soFar();
+  const { failed } = A.psych;
   const cnt = (v) => A.psych.items.filter((x) => x.v === v).length;
   const n = A.psych.items.length;
   if (!n) ctx.st("psych", "err", "psihologia n-a venit" + (lastErr ? ": " + lastErr : ""));
@@ -967,7 +954,15 @@ async function stepPanel(ctx, only) {
       .map((p) => [p.id, p]),
   );
   let lastErr = "";
-  const B = [0, 1, 2, 3, 4];
+  const B = [0, 1, 2, 3, 4],
+    soFar = () => ({
+      ...curveFrom([...all.values()], ctx.dur),
+      pers: PERS_VERSION,
+      personas: [...all.values()],
+      missing: B.filter(
+        (b) => PERS.slice(b * 20, b * 20 + 20).filter((p) => all.has(p.id)).length < 15,
+      ),
+    });
   const todo = B.filter((b) => !only || only.includes(b));
   ctx.st("panel", "run", `${all.size} din 100`);
   for (const b of todo) {
@@ -983,18 +978,15 @@ async function stepPanel(ctx, only) {
       if (ctx.rl) break;
     }
     ctx.st("panel", "run", `${all.size} din 100`);
+    if (all.size && b !== todo.at(-1)) await ctx.keep?.({ panel: soFar() });
   }
-  const missing = B.filter(
-    (b) => PERS.slice(b * 20, b * 20 + 20).filter((p) => all.has(p.id)).length < 15,
-  );
   if (all.size) {
-    const list = [...all.values()];
-    const cv = curveFrom(list, ctx.dur);
-    A.panel = { ...cv, pers: PERS_VERSION, personas: list, missing };
+    A.panel = soFar();
+    const { missing, n } = A.panel;
     ctx.st(
       "panel",
       missing.length ? "err" : "ok",
-      `${cv.n} din 100 de personaje${missing.length ? `; ${100 - cv.n} n-au răspuns${lastErr ? " (" + lastErr + ")" : ""}, îi poți relua` : ""}`,
+      `${n} din 100 de personaje${missing.length ? `; ${100 - n} n-au răspuns${lastErr ? " (" + lastErr + ")" : ""}, îi poți relua` : ""}`,
     );
   } else ctx.st("panel", "err", "panelul n-a răspuns" + (lastErr ? ": " + lastErr : ""));
   if (ctx.live) {
