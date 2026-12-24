@@ -902,7 +902,7 @@ async function stepOpenF(ctx) {
     O = openSpanF(F, openMapF(ctx)),
     spans = mine?.spans || [O, endSpanF(F, O?.b || 0)],
     /* la o reluare, fișa deja venită rămâne dacă deschiderea și finalul au rămas aceleași */
-    had = mine && A.open.fisa ? { fisa: A.open.fisa, t: newOpenF(A.open) } : null;
+    had = mine && A.open.fisa?.prinde ? { fisa: A.open.fisa, t: newOpenF(A.open) } : null;
   if (!spans[0] && !spans[1]) {
     if (!gotF(A, "open")) delete A.open;
     ctx.st(
@@ -1155,6 +1155,8 @@ async function filmFisa(ctx) {
         a = fnum(v?.taie?.de_la),
         b = fnum(v?.taie?.pana_la);
       if (!f) throw { message: "n-a venit întreagă" };
+      /* fără „de ce prinde” e încă datoare, dar restul ei se păstrează */
+      if (!f.prinde) why = "n-a venit întreagă";
       O.fisa = {
         prinde: "",
         lege: "",
@@ -1171,17 +1173,18 @@ async function filmFisa(ctx) {
     }
   /* scris lângă celelalte lipsuri, ca reluarea și butonul ei să știe ce cer */
   const L = (O.lack || []).filter((x) => x !== FISA_F);
-  if (!isObj(O.fisa)) L.push(FISA_F);
+  if (!O.fisa?.prinde) L.push(FISA_F);
   if (L.length) O.lack = L;
   else delete O.lack;
-  return isObj(O.fisa) ? "" : why;
+  return O.fisa?.prinde ? "" : why;
 }
 const FISA_F = "de ce prinde textul nou";
-/* Textul nou e aici, dar fișa lui n-a venit. Cele de dinainte de fișă aveau în locul ei rânduri în cap. */
+/* Textul nou e aici, dar fișa lui n-a venit sau a venit fără „de ce prinde”. Cele de dinainte de fișă aveau în locul ei rânduri
+   în cap. */
 const noFisaF = (A) =>
   openPartsF(A).length > 0 &&
-  !isObj(A.open.fisa) &&
-  !(Array.isArray(A.open.cap) && A.open.cap.length);
+  ((Array.isArray(A.open.lack) && A.open.lack.includes(FISA_F)) ||
+    (!isObj(A.open.fisa) && !(Array.isArray(A.open.cap) && A.open.cap.length)));
 /* cum s-a ales și ce mai lipsește, într-un rând; x = pasul neterminat sau deschiderea salvată */
 function openSaidF(x, lack, why) {
   const won = Array.isArray(x.o)

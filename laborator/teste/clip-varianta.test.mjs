@@ -747,6 +747,28 @@ describe("variantele din două cereri deodată și fișa clipului", () => {
     const asked = await run(clip(), answers({ final: { code: "cancelled" } }));
     assert.deepEqual(asked.slice(-2), ["omul", "final"]);
   });
+  it("o fișă fără „de ce prinde” nu trece drept venită; ce a adus rămâne până vine întreagă", async () => {
+    for (const bad of [
+      { ...FISA, prinde: undefined },
+      { ...FISA, prinde: "Aude „vorbe care nu sunt în text” și rămâne." },
+      {},
+    ]) {
+      const ctx = clip(),
+        given = answers();
+      await run(ctx, { ...given, fisa: bad });
+      const had = ctx.A.rewrite.items;
+      assert.deepEqual([ctx.A.state.rewrite.s, ctx.A.rewrite.lack], ["err", ["fisa"]]);
+      assert.ok(P.failedParts(ctx.doc).includes("rewrite"));
+      assert.deepEqual(await run(ctx, { fisa: { code: "upstream_error" } }, true), ["fisa"]);
+      assert.equal(ctx.A.rewrite.fisa.ramane, bad.ramane || "");
+      assert.deepEqual(await run(ctx, {}, true), ["fisa"]);
+      assert.deepEqual(
+        [ctx.A.state.rewrite.s, ctx.A.rewrite.lack, ctx.A.rewrite.fisa.prinde],
+        ["ok", [], FISA.prinde],
+      );
+      assert.deepEqual(ctx.A.rewrite.items, had);
+    }
+  });
 });
 
 describe("ce se întâmplă în capul omului, din fișa psihologică", () => {

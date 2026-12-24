@@ -933,9 +933,10 @@ async function clipFisa(ctx, R) {
       [...clipLines(R.items), ...(R.vazut || []).map((x) => x.ce)].join("\n"),
       [...clipLines(clipItems(ctx)), ...(ctx.chk.notes || [])].join(" "),
     );
+    /* fără „de ce prinde”, sau cu unul care citează vorbe ce nu sunt în text, fișa e încă datoare; restul ei se păstrează */
+    if (!f?.prinde) ctx.why = "n-a venit întreagă";
     /* toate câmpurile, ca peste o fișă salvată înainte să nu rămână ceva din ea */
-    if (!f) throw { message: "n-a venit întreagă" };
-    return { prinde: "", lege: "", intreb: null, ...f };
+    return f && { prinde: "", lege: "", intreb: null, ...f };
   } catch (err) {
     clipMiss(ctx, err);
     return null;
