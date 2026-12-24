@@ -563,6 +563,25 @@ describe("de la întrebare la lege", () => {
     );
   });
 
+  it("clientul care vrea clipul mai ieftin nu e ținut în fața ecranului", () => {
+    for (const [ask, law] of [
+      ["un client vrea clipul la jumatate de pret", "jumatatea-drumului"],
+      ["zice ca altul ii face clipul mai ieftin", "scump-si-bun"],
+      ["un client vrea pret mai mic la clip", "scump-si-bun"],
+      ["clientul vrea clipul gratis", "zero-lei"],
+      ["Dau marfa nevândută 1+1?", "zero-lei"],
+      ["marfa nevanduta, fac 1+1?", "zero-lei"],
+      ["marfa nevanduta la 2+1?", "zero-lei"],
+      ["Produsele care nu se vând le dau 1+1?", "zero-lei"],
+      ["stocul nevandut, il pun in set?", "plusul-afisat"],
+      ["stocul nevandut, il pun in set cu ce se vinde?", "plusul-afisat"],
+    ] as const)
+      assert.equal(opened(ask)[0], law, `${ask} [${opened(ask)}]`);
+    const rates = "un client vrea sa plateasca clipul in rate";
+    assert.deepEqual(opened(rates), []);
+    assert.match(readTurn(rates).reply, /nu am încă un răspuns cu dovezi/);
+  });
+
   it("o întrebare-model schimbă ordinea numai când vorbește de același lucru", () => {
     for (const [ask, law] of [
       ["zic pretul in public pe instagram?", "cost-ascuns"],

@@ -805,8 +805,17 @@ function pickDeskEntry(desk: (typeof desks)[number], cue: string, body: string) 
 const notUrgent =
   /\bultim[a-z]+ (?:data|oara|vreme|perioada|timp|an|\d* ?ani|luni|film[a-z]*|episod[a-z]*|om|clip[ae])\b|\bultim[a-z]+ (?:la|din|pe) |\b(?:a doua|vreo|nicio|ce|am|are|avea|exista) (?:alta |o )?sans[ae]\b/g;
 
+/* „Un client vrea clipul mai ieftin” vorbește de o lucrare și de bani, nu de un clip care ține ochii pe ecran. */
+const clipForSale = (folded: string) =>
+  /\b(?:client|pret|ieftin|scump|gratis|rate\b|platesc|plateas)/.test(folded);
+
 function runDesk(desk: (typeof desks)[number], folded: string, body: string): AgentReport {
-  const read = desk.id === "pierdere" ? folded.replace(notUrgent, " ") : folded;
+  const read =
+    desk.id === "pierdere"
+      ? folded.replace(notUrgent, " ")
+      : desk.id === "atentie" && clipForSale(folded)
+        ? folded.replace(/\b(?:clip|video)[a-z]*/g, " ")
+        : folded;
   const cues = desk.cues.filter((item) => cueHits(read, item));
   const cue = cues[0];
   if (!cue) {

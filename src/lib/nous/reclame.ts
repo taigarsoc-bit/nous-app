@@ -333,7 +333,7 @@ const saysI =
   /(?:^|[ ,.;:„"(])(?:eu|mi|mi-[a-z]+|imi|ma|(?:n|i|l|le|v|m|mi)-am|am|meu|mea|mei|mele|vreau|pun|scriu|dau|trimit|fac|vand|cer|las|spun|zic|raspund|arat|apar|trec|tac|sun|bag|iau|inchei|inchid|incep|sting|compar|propun|merg|ascult|intreb|rad|stau|schimb|cred|stiu|aleg|adaug|ofer|verific|modific|par|(?<![a-z]{3,}(?:ii|le) )[a-z]{3,}(?:esc|ez))(?=$|[ ,.;:”"!)])/;
 /** Alte semne că e magazinul lui: „mail scurt sau lung”, „clientul zice că e scump”, „chiar ajută”. */
 const ofMyShop =
-  /\b(?:sau|ori|client(?:ul|a|ului|ei)|chiar (?:aduc|merg|ajut|function|conteaz|vind)[a-z]*)\b/;
+  /^(?:imi )?(?:zice|spune) ca\b|\b(?:sau|ori|un client|client(?:ul|a|ului|ei)|chiar (?:aduc|merg|ajut|function|conteaz|vind)[a-z]*)\b/;
 const priced = /\d ?(?:de )?(?:lei|ron|euro)\b/;
 /** Banii pe care i-a dat el, nu un preț de reclamă: „am dat 300 de lei pe reclamă”. */
 const spentMoney = /\bam (?:dat|cheltuit|bagat|platit|investit|pus)\b/;
