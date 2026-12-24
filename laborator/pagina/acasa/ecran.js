@@ -381,7 +381,7 @@ function fEarly(ref = "") {
     ready = film
       ? A.state?.open?.s === "ok" || (!!A.open?.main && !A.open.todo)
       : isAd(doc)
-        ? A.state?.rewrite?.s === "ok" && !A.rewrite?.due
+        ? /^(?:ok|err)$/.test(A.state?.rewrite?.s) && !!A.rewrite && !A.rewrite.due
         : hObjs(A.rewrite?.items).length > 0 && !A.rewrite.due && !A.rewrite.next,
     c = ready ? hCard(doc) : null;
   if (!c?.noua) return null;

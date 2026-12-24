@@ -205,6 +205,13 @@ describe("fișa: ce e de știut", () => {
       /Vorbele le-am scos din descrierea clipului, deci poate lipsește sau e greșit vreunul/,
     );
   });
+  it("o reclamă: când a doua citire n-a mers, se spune lângă variantă, nu ca risc de lege", () => {
+    const doc = adNew();
+    assert.doesNotMatch(html(doc), /A doua citire/);
+    doc.analysis.rewrite.unread = "fără net";
+    assert.match(html(doc), /mai puternică<\/h3><p class="small">A doua citire n-a mers/);
+    assert.doesNotMatch(stiut(doc), /citire/);
+  });
   it("un clip: când a doua citire n-a venit, se spune și pe fișă", () => {
     const doc = clipNew();
     assert.doesNotMatch(stiut(doc), /N-am apucat să caut/);

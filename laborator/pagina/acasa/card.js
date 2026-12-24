@@ -495,6 +495,7 @@ function fNew(doc) {
     return T.length
       ? {
           titlu: `${name}, cum o vede cine caută`,
+          necitit: !!R.unread,
           google: { t: T, d: D, sus: fTop(T, gSearch(doc.search)) },
           copie: `Titluri:\n${T.join("\n")}\n\nDescrieri:\n${D.join("\n")}`,
         }
@@ -514,6 +515,7 @@ function fNew(doc) {
     titlu: own ? "A ta e deja tare" : fStrong(name),
     own,
     umblat: Array.isArray(R.changed) && R.changed.length > 0,
+    necitit: !!R.unread,
     ...all[0],
     alte: all.slice(1),
   };
@@ -769,8 +771,8 @@ function fAnswer(doc, k, said) {
     const pct = Math.round(((n - now) / n) * 100),
       had = Number(
         (adAwait({ doc, chk: { res: adRules(doc) } }).find((h) => h.id === "r20")?.t || "").match(
-          /\d+/,
-        )?.[0],
+          /(\d+) ?%/,
+        )?.[1],
       );
     return {
       price: { now: String(now), old: String(n), min30: String(n) },
@@ -1357,7 +1359,8 @@ function fNewHtml(c, poze, continua = false) {
   const ref = esc(c.ref),
     copy = (what, label = "Copiază", ghost) =>
       `<button type="button" class="${ghost ? "ghost" : "acc"}" data-h-copy="${ref}"${what ? ` data-ce="${what}"` : ""}>${label}</button>`,
-    note = v.own ? fOwnNote(v) : "";
+    /* a doua citire caută ce spune varianta în plus față de el; fără ea, omul se uită singur */
+    note = `${v.own ? fOwnNote(v) : ""}${v.necitit ? '<p class="small">A doua citire n-a mers, deci uită-te tu dacă n-am pus ceva ce n-ai spus.</p>' : ""}`;
   let body = "",
     acts = copy();
   if (v.google) {
