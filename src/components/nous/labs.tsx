@@ -277,7 +277,7 @@ function LabSource({ lab, trail }: { lab: LabId; trail?: string }) {
   const entry = getEntry(labEntry[lab]);
   if (!entry) return null;
   const named = entry.protocols?.find((item) => item.cite.toLowerCase().includes(metaSource(lab)));
-  const counted = leadProtocol(entry.protocols);
+  const counted = leadProtocol(entry.protocols, entry.statut);
   const protocol = named && hasCountedN(named.n) ? named : (counted ?? named);
   const uncountedNamed = named && !hasCountedN(named.n) ? named : undefined;
   return (

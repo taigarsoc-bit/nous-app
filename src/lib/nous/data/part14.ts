@@ -86,17 +86,17 @@ export const part14: Entry[] = [
     ],
     protocols: [
       {
-        cite: "Cialdini, Vincent, Lewis, Catalan, Wheeler & Darby, JPSP, 1975, exp. 1",
-        n: "72 de oameni, câte 24 pe condiție; nimeni nu a acceptat cererea de doi ani",
-        result:
-          "Zoo după refuz: 50%. Zoo după ce cererea mare fusese doar descrisă: 25%. Zoo singură: 16,7%.",
-        status: "ține",
-      },
-      {
         cite: "O’Keefe & Hale, Annals of the International Communication Association, 1998",
         n: "88 de perechi de cereri, 7.780 de participanți",
         result:
           "Media ponderată cu efecte aleatoare a fost r = 0,097, interval de 95% între 0,049 și 0,144.",
+        status: "ține",
+      },
+      {
+        cite: "Cialdini, Vincent, Lewis, Catalan, Wheeler & Darby, JPSP, 1975, exp. 1",
+        n: "72 de oameni, câte 24 pe condiție; nimeni nu a acceptat cererea de doi ani",
+        result:
+          "Zoo după refuz: 50%. Zoo după ce cererea mare fusese doar descrisă: 25%. Zoo singură: 16,7%.",
         status: "ține",
       },
       {

@@ -8,7 +8,7 @@ import {
   talksToNous,
 } from "@/lib/nous/intrebari";
 import { helpNow, inDanger } from "@/lib/nous/pericol";
-import { animalOnly, hasCountedN, leadProtocol, sampleNote } from "@/lib/nous/protocol";
+import { animalOnly, hasCountedN, lawStatus, leadProtocol, sampleNote } from "@/lib/nous/protocol";
 import {
   aboutLife,
   aboutSelling,
@@ -975,7 +975,7 @@ function stackLine(findings: Finding[]) {
 const statusLabel = {
   ține: "ține",
   mort: "nu s-a ținut",
-  mic: "efect mic",
+  mic: "efect mic sau nerepetat",
   contestat: "contestat",
 } as const;
 
@@ -1007,7 +1007,7 @@ function studyLine(entry: Entry, hint = "") {
     year ? [] : loose,
   );
   const namedCounted = matched.find((item) => hasCountedN(item.n));
-  const lead = leadProtocol(entry.protocols);
+  const lead = leadProtocol(entry.protocols, entry.statut);
   const row = year
     ? (namedCounted ?? matched[0] ?? lead)
     : (namedCounted ?? (lead && hasCountedN(lead.n) ? lead : undefined) ?? matched[0] ?? lead);
@@ -2353,7 +2353,7 @@ function findingOf(entry: Entry): Finding {
 
 function openFiches() {
   return entries.filter((entry) => {
-    const lead = leadProtocol(entry.protocols);
+    const lead = leadProtocol(entry.protocols, entry.statut);
     return !lead || !hasCountedN(lead.n);
   });
 }
@@ -2537,17 +2537,18 @@ function humanReply(text: string) {
 }
 const filterNote =
   "Nicio lege nu spune cât o să vinzi. Pune textul sau poza în căsuță și o trec prin filtru.";
+/* „Ține la repetare” ar fi prea mult: o lege poate ține și pe un singur test foarte mare. Iar „mic” înseamnă două lucruri
+   (data/README.md), deci le spune pe amândouă: altfel, un studiu cu efect mare, dar nerepetat, ar părea că mișcă puțin. */
 const sureWords = {
-  ține: "ține la repetare",
-  mic: "e adevărat, dar mișcă puțin",
+  ține: "ține în studii",
+  mic: "ajută puțin sau s-a văzut într-un singur studiu",
   contestat: "studii bune se contrazic",
   mort: "nu s-a confirmat",
 } as const;
 /* Întâi statutul legii, pe înțelesul oricui, apoi o limită care se înțelege și fără restul fișei. */
 function howSure(entry: Entry) {
-  const lead = leadProtocol(entry.protocols);
-  const status =
-    lead && hasCountedN(lead.n) ? sureWords[lead.status] : "nu are un studiu cu oameni numărați";
+  const known = lawStatus(entry);
+  const status = known ? sureWords[known] : "nu are un studiu cu oameni numărați";
   const start = clearLimit[entry.id];
   const limit =
     (start && proseSentences(entry.limits).find((line) => line.startsWith(start))) ||

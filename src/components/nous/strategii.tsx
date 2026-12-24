@@ -1,5 +1,5 @@
 import { entries } from "@/lib/nous/catalog";
-import { hasCountedN, leadProtocol } from "@/lib/nous/protocol";
+import { hasCountedN, lawStatus, leadProtocol, statusLabel } from "@/lib/nous/protocol";
 import type { NousSearch } from "@/lib/nous/types";
 import { Kicker, Panel } from "@/components/nous/ui";
 import { useMemo, useState } from "react";
@@ -34,8 +34,8 @@ export function Strategii(_props: { go: (next: NousSearch) => void }) {
         <Kicker>Strategii · recunoaștere, nu script</Kicker>
         <h1 className="mt-2 font-display text-2xl md:text-4xl">Cum se mișcă o alegere.</h1>
         <p className="nous-read mt-3 text-muted">
-          Fiecare carte are trei straturi: cum vezi mecanismul, cum îl folosești cu consimțământ,
-          și unde se oprește. Influența care moare dacă e mărturisită nu e strategie. E o capcană.
+          Fiecare carte are trei straturi: cum vezi mecanismul, cum îl folosești cu consimțământ, și
+          unde se oprește. Influența care moare dacă e mărturisită nu e strategie. E o capcană.
         </p>
       </header>
       <input
@@ -44,48 +44,49 @@ export function Strategii(_props: { go: (next: NousSearch) => void }) {
         placeholder="Caută: raritate, normă, angajament"
         className="min-h-11 w-full rounded-lg border border-line bg-surface px-4 text-base text-fg outline-none placeholder:text-subtle"
       />
-      {list.length === 0 && <p className="text-sm text-muted">Nicio strategie pentru „{query.trim()}”.</p>}
-      {list.map((entry) => (
-        <Panel key={entry.id}>
-          <Kicker>{entry.kicker}</Kicker>
-          <h2 className="mt-2 font-display text-2xl">{entry.title}</h2>
-          <p className="nous-read mt-2">{entry.summary}</p>
-          <p className="mt-2 border-l-2 border-line pl-3 text-sm text-muted">{entry.signature}</p>
-          {leadProtocol(entry.protocols) && (
-            <p className="mt-2 font-mono text-xs text-subtle">
-              {!hasCountedN(leadProtocol(entry.protocols)!.n)
-                ? "Fără N"
-                : leadProtocol(entry.protocols)!.status === "ține"
-                  ? "Ține"
-                  : leadProtocol(entry.protocols)!.status === "mort"
-                    ? "Nu s-a ținut"
-                    : leadProtocol(entry.protocols)!.status === "mic"
-                      ? "Efect mic"
-                      : "Contestat"}
-              {" · "}
-              {leadProtocol(entry.protocols)!.cite}
-              {hasCountedN(leadProtocol(entry.protocols)!.n) ? ` · ${leadProtocol(entry.protocols)!.n}` : ""}
-            </p>
-          )}
-          <dl className="mt-4 flex flex-col gap-3 text-sm">
-            <div>
-              <dt className="text-subtle">Recunoști</dt>
-              <dd className="nous-read mt-1">{entry.recognize}</dd>
-            </div>
-            <div>
-              <dt className="text-subtle">Proiectezi</dt>
-              <dd className="nous-read mt-1">{entry.design}</dd>
-            </div>
-            <div>
-              <dt className="text-subtle">Refuzi</dt>
-              <dd className="nous-read mt-1">{entry.refuse}</dd>
-            </div>
-          </dl>
-          <a href={`?view=strategii&id=${entry.id}`} className="mt-4 inline-flex min-h-11 items-center text-sm text-accent">
-            Fișa completă
-          </a>
-        </Panel>
-      ))}
+      {list.length === 0 && (
+        <p className="text-sm text-muted">Nicio strategie pentru „{query.trim()}”.</p>
+      )}
+      {list.map((entry) => {
+        const lead = leadProtocol(entry.protocols, entry.statut);
+        const status = lawStatus(entry);
+        return (
+          <Panel key={entry.id}>
+            <Kicker>{entry.kicker}</Kicker>
+            <h2 className="mt-2 font-display text-2xl">{entry.title}</h2>
+            <p className="nous-read mt-2">{entry.summary}</p>
+            <p className="mt-2 border-l-2 border-line pl-3 text-sm text-muted">{entry.signature}</p>
+            {lead && (
+              <p className="mt-2 font-mono text-xs text-subtle">
+                {status ? statusLabel[status] : "Fără N"}
+                {" · "}
+                {lead.cite}
+                {hasCountedN(lead.n) ? ` · ${lead.n}` : ""}
+              </p>
+            )}
+            <dl className="mt-4 flex flex-col gap-3 text-sm">
+              <div>
+                <dt className="text-subtle">Recunoști</dt>
+                <dd className="nous-read mt-1">{entry.recognize}</dd>
+              </div>
+              <div>
+                <dt className="text-subtle">Proiectezi</dt>
+                <dd className="nous-read mt-1">{entry.design}</dd>
+              </div>
+              <div>
+                <dt className="text-subtle">Refuzi</dt>
+                <dd className="nous-read mt-1">{entry.refuse}</dd>
+              </div>
+            </dl>
+            <a
+              href={`?view=strategii&id=${entry.id}`}
+              className="mt-4 inline-flex min-h-11 items-center text-sm text-accent"
+            >
+              Fișa completă
+            </a>
+          </Panel>
+        );
+      })}
     </div>
   );
 }

@@ -3,15 +3,7 @@ export type ViewId = (typeof views)[number];
 
 export type Domain = "creier" | "individ" | "masa" | "strategie" | "protocol";
 
-export type NodeId =
-  | "pfc"
-  | "acc"
-  | "dmn"
-  | "ins"
-  | "amy"
-  | "hip"
-  | "str"
-  | "hpa";
+export type NodeId = "pfc" | "acc" | "dmn" | "ins" | "amy" | "hip" | "str" | "hpa";
 
 export type Protocol = {
   cite: string;
@@ -38,6 +30,8 @@ export type Entry = {
   tags: string[];
   related: string[];
   protocols?: Protocol[];
+  /** Cât de sigură e legea, când e mai puțin decât spune studiul ei cel mai bun; vine din data/statut.ts. */
+  statut?: Exclude<Protocol["status"], "ține">;
 };
 
 export type LabId =
@@ -59,9 +53,7 @@ export type LabId =
   | "inca-unul"
   | "gol";
 
-export type TrailStep =
-  | { kind: "entry"; id: string }
-  | { kind: "lab"; id: LabId };
+export type TrailStep = { kind: "entry"; id: string } | { kind: "lab"; id: LabId };
 
 export type Trail = {
   id: string;

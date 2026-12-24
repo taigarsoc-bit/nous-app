@@ -35,10 +35,17 @@ const FIELDS = [
 ];
 
 // Statutul se socotește cu regula aplicației (src/lib/nous/protocol.ts), nu cu o copie a ei:
-//   st     statutul legii, după studiul care o reprezintă, dacă are un număr de oameni citit;
+//   st     cât de sigură e legea, dacă are un studiu cu un număr de oameni citit;
 //   faraN  studiile fără un astfel de număr; aplicația scrie la ele „Fără N”.
-function forLab(entry, { hasCountedN, leadProtocol }) {
+// O versiune mai veche a aplicației, cu care se compară legile, nu are lawStatus: acolo hotăra doar studiul.
+const statutVechi = (leadProtocol, hasCountedN) => (entry) => {
   const lead = leadProtocol(entry.protocols);
+  return lead && hasCountedN(lead.n) ? lead.status : null;
+};
+function forLab(
+  entry,
+  { hasCountedN, leadProtocol, lawStatus = statutVechi(leadProtocol, hasCountedN) },
+) {
   const fields = FIELDS.filter((key) => entry[key] !== undefined).map((key) => [key, entry[key]]);
   return {
     ...Object.fromEntries(fields),
@@ -47,7 +54,7 @@ function forLab(entry, { hasCountedN, leadProtocol }) {
         hasCountedN(item.n) ? item : { ...item, faraN: true },
       ),
     }),
-    st: lead && hasCountedN(lead.n) ? lead.status : null,
+    st: lawStatus(entry) ?? null,
   };
 }
 
