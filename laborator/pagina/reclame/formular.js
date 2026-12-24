@@ -589,9 +589,10 @@ async function rerunAd(src, mode) {
     const ctx = mkCtxR(doc, { pack, noImg });
     ctx.all = all;
     if (all && old && !old.partial) await adArchive({ ...src, slug: doc.slug });
+    /* „update” ar uni copia cu ce era: un pas terminat între timp (R.due, R.unread) ar rămâne scris ca nefăcut */
     ctx.keep = async () => {
       try {
-        await S.db.doc("ads/" + doc.slug).update({ analysis: halfAd(doc).analysis });
+        await S.db.doc("ads/" + doc.slug).set(halfAd(doc));
       } catch {}
     };
     if (all) {
@@ -619,7 +620,7 @@ async function rerunAd(src, mode) {
     if (err?.back) {
       back = true;
       try {
-        await S.db.doc("ads/" + doc.slug).update({ analysis: old });
+        await S.db.doc("ads/" + doc.slug).set({ ...adClone(doc), analysis: old });
       } catch {}
       S.flash = { slug: doc.slug, m: err.message };
     } else {
