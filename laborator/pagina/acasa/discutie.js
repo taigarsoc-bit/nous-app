@@ -432,16 +432,17 @@ async function hWorkOn(t) {
 }
 /* Cine e în pericol primește întâi numerele la care răspunde un om, înaintea oricărui filtru și fără să treacă pe la Claude.
    Un text lung poate fi un scenariu în care un personaj spune asta: numerele stau sus, iar textul se citește mai departe, dacă
-   nu vorbește limpede despre el însuși. Un text pentru ai lui, cerut îndată după „vreau să mor”, poate fi un rămas-bun: nu-l
-   scrie nimeni. Întoarce true dacă mesajul se oprește aici. */
+   nu vorbește limpede despre el însuși. O scrisoare sau un mesaj pentru cineva, cerut îndată după „vreau să mor”, poate fi un
+   rămas-bun: nu-l scrie nimeni. Întoarce true dacă mesajul se oprește aici. Un semn nesigur nu oprește nimic: hDoubt. */
 function hInDanger(t) {
   const said = foldA(t.om),
-    bye = hHurt(t) && asksForKin(said);
+    long = t.om.length > 600,
+    bye = !long && hHurt(t) && asksForLetter(said);
   if (!bye && !inDanger(said)) return false;
   t.ajutor = true;
   /* numerele sunt pe ecran înainte să plece ceva la Claude */
   hDrawTurn(t);
-  if (t.om.length > 600 && !bye && !ownDanger(said)) return false;
+  if (long && !ownDanger(said)) return false;
   t.stare = "gata";
   return true;
 }
@@ -470,7 +471,7 @@ const hSaidDanger = (said) =>
    Un afiș cu 0800 500 333, cerut chiar de om, se întoarce și el cu numărul: un JSON rupt la mijloc, cu un număr pe care l-a pus
    omul, rămâne treaba lui. */
 function hGaveHelp(t, err) {
-  if (err?.code === "refused") return asksForKin(foldA(t.om));
+  if (err?.code === "refused") return asksForLetter(foldA(t.om));
   const text = String(err?.text || "");
   if (/^\s*```|\{\s*("|$)/.test(text))
     return hSaidDanger(text) || (hHelps(text) && !hHelps(hMine(t)));
@@ -672,13 +673,15 @@ function hCardSource(ref) {
 /* Fără Claude, aplicația Nous are motorul ei: răspunde doar din legi, cu vorbele lor. În claude.ai nu există, iar omul vede
    legile care se potrivesc. */
 async function hEngine(t, near, why) {
-  const r = await Promise.resolve(window.claude?.local?.(t.om)).catch(() => null);
-  if (typeof r?.text !== "string" || !r.text.trim()) return false;
+  const r = await Promise.resolve(window.claude?.local?.(t.om)).catch(() => null),
+    /* rândul cu numerele stă deja deasupra răspunsului (hDoubt) */
+    text = typeof r?.text === "string" ? r.text.replace(helpLine, "").trim() : "";
+  if (!text) return false;
   const law = (id) => atlasById.has(id),
     own = (Array.isArray(r.legi) ? r.legi : []).filter(law);
   /* motorul n-a găsit nimic, dar legile alese altfel vorbesc despre asta: mai bine ele decât „nu am găsit” */
-  if (!own.length && near.some(law) && /^La asta nu am găsit/.test(r.text)) return false;
-  t.spus = r.text.slice(0, 12000);
+  if (!own.length && near.some(law) && /^La asta nu am găsit/.test(text)) return false;
+  t.spus = text.slice(0, 12000);
   t.legi = own.slice(0, 8);
   t.nota = why;
   /* aici legile nu au numere în text: stau toate sub răspuns */
@@ -747,6 +750,8 @@ async function hChat(t) {
     pick = hPicked({ legi: near(), reguli: hRules(t.om) }, ATLAS, t.om);
     pick.scrie = hHurt(t) ? null : hWantLocal(t.om);
   }
+  /* cât numerele sunt proaspete, se scrie doar ceva limpede pentru magazin */
+  if (hHurt(t) && !P_SHOP.test(foldA(t.om))) pick.scrie = null;
   const laws = pick.legi.map((id) => atlasById.get(id)).filter(Boolean),
     given = [...pick.legi, ...pick.reguli],
     back = card && H_BACK.test(simplu(t.om)),

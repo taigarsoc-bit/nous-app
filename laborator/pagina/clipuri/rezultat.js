@@ -511,11 +511,14 @@ $("#fNew").addEventListener("submit", (e) => {
 $("#bGo").addEventListener("click", (e) => helpFirst() && e.preventDefault());
 function helpFirst() {
   const box = $("#nHelp"),
-    said = [...document.querySelectorAll("#fNew textarea, #fNew input")]
+    all = [...document.querySelectorAll("#fNew textarea, #fNew input")]
       .filter((x) => /^text/.test(x.type))
-      .map((x) => x.value)
-      .find((v) => inDanger(foldA(v)));
+      .map((x) => foldA(x.value)),
+    said = all.find(inDanger);
   const again = said && box.dataset.said === said;
+  /* un semn nesigur nu oprește analiza: un rând cu numerele stă deasupra rezultatului */
+  $("#nLine").innerHTML = !said && all.some(maybeDanger) ? hLineHtml() : "";
+  $("#nLine").hidden = !$("#nLine").innerHTML;
   if (!said || again) {
     box.hidden = !said;
     return false;

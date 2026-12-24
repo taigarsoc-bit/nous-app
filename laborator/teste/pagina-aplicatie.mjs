@@ -352,6 +352,19 @@ export function appCases({ check, open, browser, page, atlas, laws }) {
     assert.ok((await tab.evaluate(() => window.seen)).every(Boolean));
     await done(tab);
   });
+  check("aplicația: un semn nesigur aduce un rând cu numerele, și textul cerut", async () => {
+    const tab = await openApp();
+    await say(
+      tab,
+      "sunt disperat, nu se vinde nimic: Rucsac 20 l, 119 lei. Scrie-mi o postare mai bună",
+    );
+    const said = await last(tab);
+    assert.match(said, /Dacă e despre tine[^\n]*0374 456 420[^\n]*112/);
+    assert.match(said, /Copiază/);
+    assert.doesNotMatch(said, HELP);
+    assert.ok(tab.asked > 0);
+    await done(tab);
+  });
   check("aplicația: la „Pas cu pas”, cine e în pericol primește întâi numerele", async () => {
     const tab = await openApp({ query: "#analiza" });
     for (const [i, field] of ["#nScript", "#nTitle", "#rWhat"].entries()) {
@@ -378,6 +391,15 @@ export function appCases({ check, open, browser, page, atlas, laws }) {
     await tab.fill("#nScript", "Rucsac de oraș, 119 lei.");
     await tab.click("#bGo");
     assert.equal(await tab.locator("#nHelp").isVisible(), false);
+    await tab.waitForFunction(() => !document.querySelector("#steps[data-live], #bGo:disabled"));
+    // Un semn nesigur nu oprește analiza: un rând cu numerele, din prima apăsare.
+    await tab.evaluate(() => (document.querySelector("#newBox").open = true));
+    const before = tab.asked;
+    await tab.fill("#nScript", "Sunt disperat, nu se vinde rucsacul de oraș, 119 lei.");
+    await tab.click("#bGo");
+    assert.match(await tab.innerText("#nLine"), /0374 456 420 sau la 112/);
+    await tab.waitForFunction(() => !document.querySelector("#steps[data-live], #bGo:disabled"));
+    assert.ok(tab.asked > before);
     await done(tab);
   });
   check(

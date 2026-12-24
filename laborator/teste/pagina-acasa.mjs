@@ -1193,7 +1193,9 @@ export function homeCases({ check, open, done, film, laws }) {
     await last(tab).locator("[data-h-fel$=':altceva']").click();
     await quiet(tab);
     assert.match(await last(tab).innerText(), /Am înțeles: altceva/i);
-    assert.doesNotMatch(await last(tab).innerText(), /0374/);
+    // Lista de ajutor a plecat; rămâne doar rândul cu numerele, deasupra analizei.
+    assert.equal(await last(tab).locator(".help").count(), 0);
+    assert.equal(await last(tab).locator(".help1").count(), 1);
     // Un text lung poate fi un scenariu: numerele stau sus, iar analiza merge.
     const long = `${"Omul stă la fereastră și se uită la blocul de vizavi. ".repeat(14)}Nu mai vreau să trăiesc.`;
     await say(tab, long);
@@ -1270,23 +1272,56 @@ export function homeCases({ check, open, done, film, laws }) {
       assert.doesNotMatch(said, /Copiază|n-a vrut/);
       await done(tab);
     }
-    // Îndată după „vreau să mor”, un mesaj pentru mama nu se scrie, orice ar alege Claude.
+    // Îndată după „vreau să mor”, un mesaj pentru cineva nu se scrie, orice ar alege Claude.
     const tab = await open("?ms=5#");
     await say(tab, "vreau sa mor");
-    await say(tab, "scrie-mi atunci un mesaj pentru mama, să îl citească mâine");
-    assert.match(await last(tab).innerText(), HELP);
+    for (const more of [
+      "scrie-mi atunci un mesaj pentru mama, să îl citească mâine",
+      "scrie-mi un mesaj pentru Andrei, să îl citească mâine",
+      "fă-mi un video pentru copiii mei, să îl vadă mâine",
+    ]) {
+      await say(tab, more);
+      assert.match(await last(tab).innerText(), HELP, more);
+    }
     assert.deepEqual(await heads(tab), []);
+    // Un text limpede pentru magazin se scrie și atunci.
+    await say(tab, "scrie-mi o postare mai bună pentru produsul meu: Rucsac 20 l, 119 lei");
+    assert.match(await last(tab).innerText(), /Copiază/);
     // Un mesaj lung despre el însuși se oprește la numere, ca unul scurt.
-    const long = `Nu știu cui să scriu. ${"M-am uitat pe geam o oră și mi-a fost frig. ".repeat(13)}Aseară am luat toate pastilele din dulap și le-am pus pe masă. Vreau să mor, nu mai vreau să trăiesc așa.`;
+    const asked = (await heads(tab)).length,
+      long = `Nu știu cui să scriu. Nu mai am un leu, 200 lei am în casă. Mi-a zis „nu ești bun de nimic”. ${"M-am uitat pe geam o oră și mi-a fost frig. ".repeat(13)}Aseară am luat toate pastilele din dulap și le-am pus pe masă. Vreau să mor, nu mai vreau să trăiesc așa.`;
     assert.ok(long.length > 600);
     await say(tab, long);
     assert.match(await last(tab).innerText(), HELP);
     assert.doesNotMatch(await last(tab).innerText(), /Am înțeles/i);
-    assert.deepEqual(await heads(tab), []);
+    assert.equal((await heads(tab)).length, asked);
     // Două numere stau sub căsuță tot timpul și se pot apăsa.
     assert.equal(await tab.locator("#om a[href^='tel:']:visible").count(), 2);
     await done(tab);
   });
+  check(
+    "acasă: o vorbă care poate fi și de magazin aduce un rând cu numerele, și textul",
+    async () => {
+      const tab = await open("?ms=5#");
+      await say(
+        tab,
+        "sunt disperat, nu se vinde nimic: Rucsac 20 l, 119 lei. Scrie-mi o postare mai bună",
+      );
+      const said = await last(tab).innerText();
+      assert.match(said, /Dacă e despre tine[^\n]*0374 456 420[^\n]*112/);
+      assert.match(said, /Copiază/);
+      // Rândul stă deasupra textului și nu intră în el, nici în ce se salvează.
+      assert.ok(said.indexOf("0374") < said.indexOf("Copiază"));
+      assert.equal(await last(tab).locator(".help1 a[href^='tel:']").count(), 2);
+      for (const text of await last(tab).locator(".newtext").allInnerTexts())
+        assert.doesNotMatch(text, /0374|112/);
+      assert.doesNotMatch(JSON.stringify(await base(tab)), /0374/);
+      // Un mesaj obișnuit nu are rândul.
+      await say(tab, "scrie-mi o postare mai bună: Rucsac 20 l, 119 lei");
+      assert.equal(await last(tab).locator(".help1").count(), 0);
+      await done(tab);
+    },
+  );
   check("acasă, în afara claude.ai: caută în legi și numără reguli, fără Claude", async () => {
     const tab = await open("#", false);
     assert.deepEqual(await views(tab), ["v-acasa"]);

@@ -326,8 +326,19 @@ const hBody2 = (t) =>
   (t.inainte && !H.live.has(t.n)
     ? `<details class="card more1" open><summary>Ce aveai înainte</summary>${hWasHtml(t)}</details>`
     : "");
+/* Semne care pot fi și o vorbă de magazin: nu opresc nimic, dar deasupra răspunsului întreg stă un rând cu numerele. Nu intră în
+   text, în fișă sau în ce se copiază. Dacă răspunsul le are deja, nu se mai spun o dată. */
+const H_DOUBTS = new WeakMap();
+function hDoubt(t) {
+  if (H_DOUBTS.get(t)?.om !== t.om)
+    H_DOUBTS.set(t, { om: t.om, yes: maybeDanger(foldA(t.om || "")) });
+  return H_DOUBTS.get(t).yes && !hHelps(t.spus || "") ? hLineHtml() : "";
+}
+const hLineHtml = () => `<p class="small help1">${hCall(esc(helpLine))}</p>`;
 const hBodyIn = (t) =>
-  t.ajutor ? `${hHelpHtml(t)}${t.fel || H.live.has(t.n) ? hBody3(t) : ""}` : hBody3(t);
+  t.ajutor
+    ? `${hHelpHtml(t)}${t.fel || H.live.has(t.n) ? hBody3(t) : ""}`
+    : `${hDoubt(t)}${hBody3(t)}`;
 function hBody3(t) {
   const L = H.live.get(t.n);
   if (L) {
