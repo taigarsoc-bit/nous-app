@@ -51,15 +51,18 @@ const editsAt = (doc, p) =>
   editsOf(doc).filter((e) => (e.op === "adauga" ? e.a === p : p >= e.a && p <= e.b));
 /* sfatul e făcut în textul nou doar dacă se vede acolo; tăiat sau schimbat pentru altceva nu ajunge. all = tot textul nou */
 function adviceDoneF(doc, a, all) {
-  const E = a.sentence && isObj(doc.analysis?.rewrite) ? editsAt(doc, a.sentence) : [];
-  return E.length
-    ? adviceDone(
-        a,
-        fx(doc).sents[a.sentence - 1],
-        checkScript(E.map((e) => e.t || "").join("\n")).sents,
-        all,
-      )
-    : "";
+  if (!a.sentence || !isObj(doc.analysis?.rewrite)) return "";
+  /* o propoziție și ce s-a pus în locul ei; null dacă a rămas neatinsă */
+  const at = (p) => {
+      const E = editsAt(doc, p);
+      return {
+        t: fx(doc).sents[p - 1],
+        near: checkScript(E.map((e) => e.t || "").join("\n")).sents,
+        same: !E.length,
+      };
+    },
+    x = at(a.sentence);
+  return x.same ? "" : adviceDone(a, x.t, x.near, all, at);
 }
 /* propoziția din sfat nu mai e la fel în textul nou sau a rămas cum era */
 const doneTag = (doc, a) => {

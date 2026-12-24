@@ -1052,20 +1052,50 @@ const isOldAnalysis = (doc) => {
 };
 
 /* Sfatul e deja făcut în varianta nouă? Se spune doar ce se vede din text: ori scrie acolo chiar cum cerea sfatul, ori ce
-   trebuia scos nu mai e nicăieri. O propoziție doar spusă altfel poate avea aceeași problemă, deci rămâne de văzut.
-   was = propoziția autorului, near = ce s-a pus în locul ei, all = tot textul nou; amândouă, propoziție cu propoziție. */
+   trebuia scos se poate recunoaște (un salut, o cerere de reacții, o cifră, chiar propoziția) și nu mai e nicăieri. O promisiune
+   sau o idee spusă altfel, o pauză, muzica sau durata nu se văd din vorbe, deci rămân de văzut. */
 const ADV_OUT = /^(?:scoate|taie|elimina|sterge|renunta)(?![a-z])/,
-  ADV_ALSO = /(?<![a-z])(?:adauga|pune|spune|scrie|inlocui[a-z]*|arata|muta)(?![a-z])/;
+  ADV_ALSO = /(?<![a-z])(?:adauga|pune|spune|scrie|inlocui[a-z]*|arata|muta)(?![a-z])/,
+  /* ce ține de imagine, de sunet sau de ritm, nu de vorbe */
+  ADV_SEEN =
+    /(?<![a-z])(?:ecran|cadr|imagin|poza|fata(?![a-z])|fetei|muzic|sunet|zgomot|voce|vocii|pauz|taietur|tranziti|montaj|ritm|secund|minut|durat|lungim|lumin|fundal|zoom|filtr|efect)/,
+  ADV_HELLO = /(?<![a-z])(?:salut|introducer|prezentarea|formul)/,
+  ADV_LIKE =
+    /(?<![a-z])(?:like|inim|comentari|distribu|share|reacti|etichet|vot|abon|follow|urmari)/,
+  ADV_NUM = /(?<![a-z])(?:cifr|numar|procent|statistic)|%/,
+  /* chiar propoziția; o bucată mai lungă, doar când sfatul îi scrie numerele */
+  ADV_LINE = /^[a-z]+ (?:tot |toata |complet |si )?(?:propozitia|randul|fraza|replica)(?![a-z])/,
+  ADV_PART =
+    /^[a-z]+ (?:tot |toate |toata |complet |si )?(?:propoziti|randuri|fraze|replici|mijloc|pasaj|bucat|scen|part|fragment|sectiun|paragraf|inceput|final|sfarsit)/;
+/* „propozițiile 12, 53 și 54”, „propozițiile 28–34”: toate, pe număr */
+const advNamed = (what) =>
+  [
+    ...foldR(what).matchAll(/propozitii(?:le|lor)? (\d+(?:(?: ?[,–—-] ?| si | si la | la )\d+)*)/g),
+  ].flatMap(([, t]) =>
+    [...t.matchAll(/(\d+)(?: ?[–—-] ?(\d+)| la (\d+))?/g)].flatMap(([, a, b, c]) =>
+      Array.from({ length: Math.min(80, Math.max(1, (b || c || a) - a + 1)) }, (_, i) => +a + i),
+    ),
+  );
+/* aceeași cifră spusă altfel: „90%”, „nouă din zece”, „jumătate” */
+const ADV_SHARE =
+  / (?:din (?:doi|doua|trei|patru|cinci|zece|\d+)|la suta|jumatate|sfert|treime) |%/;
 const advWords = (t) => flatR(t).trim().split(" ").filter(Boolean);
-function adviceDone(a, was, near, all = near) {
+/* was = propoziția autorului, near = ce s-a pus în locul ei, all = tot textul nou; amândouă, propoziție cu propoziție. at(p) = la
+   fel, pentru altă propoziție numită în sfat */
+function adviceDone(a, was, near, all = near, at = () => null) {
   const old = txtOf(a.original) || txtOf(was) || "",
     want = txtOf(a.rewrite) || "",
     whole = flatR(all.join(" ")),
     has = (t) => whole.includes(flatR(t)),
     O = advWords(old),
-    W = advWords(want);
-  /* un sfat care așteaptă un fapt de la autor nu poate fi făcut fără el */
-  if (!old || has(old) || /\[\s*de (?:verificat|completat)/i.test(want)) return "";
+    W = advWords(want),
+    more = advNamed(a.what)
+      .filter((p) => p !== a.sentence)
+      .map(at)
+      .filter((x) => x && txtOf(x.t));
+  /* un sfat care așteaptă un fapt de la autor nu poate fi făcut fără el; unul despre mai multe propoziții, cât una e neatinsă */
+  if (!old || [old, ...more.map((x) => x.t)].some(has)) return "";
+  if (/\[\s*de (?:verificat|completat)/i.test(want)) return "";
   if (W.length > 2) {
     const add = W.filter((w) => !O.includes(w)),
       out = O.filter((w) => !W.includes(w)),
@@ -1076,14 +1106,41 @@ function adviceDone(a, was, near, all = near) {
     if ((add.length || out.length) && here) return "scrie";
   }
   const what = foldR(a.what);
-  if (!ADV_OUT.test(what) || ADV_ALSO.test(what)) return "";
-  const roots = radacini(old),
-    left = near.some((t) => {
-      const same = comune(roots, radacini(t)).length;
-      return same >= Math.max(2, roots.length / 3);
-    }),
-    parts = checkScript(old).sents;
-  return left || !parts.length || parts.some(has) ? "" : "scos";
+  if (!ADV_OUT.test(what) || ADV_ALSO.test(what) || ADV_SEEN.test(what)) return "";
+  const hello = ADV_HELLO.test(what),
+    like = ADV_LIKE.test(what),
+    num = ADV_NUM.test(what),
+    asks = (L) => all.some((t) => L.some((p) => hasPh(flatR(t), p)));
+  if (
+    !hello &&
+    !like &&
+    !num &&
+    !ADV_LINE.test(what) &&
+    /* într-un film se vede și tăietura: propoziția a ieșit și nu s-a pus nimic în loc */
+    !(ADV_PART.test(what) ? more.length : !near.length)
+  )
+    return "";
+  if (hello && all.slice(0, 3).some((t) => introFound(t))) return "";
+  if (like && (asks([...G10_A1, ...G10_B]) || (/abon|follow/.test(what) && asks(G10_U)))) return "";
+  if (num) {
+    const now = numVals(all.join(" "));
+    if (
+      numVals(old).some((v) => now.includes(v)) ||
+      all.some((t) => ADV_SHARE.test(` ${foldR(t)} `))
+    )
+      return "";
+  }
+  /* nici propoziția, nici ceva care îi seamănă */
+  const gone = ({ t, near }) => {
+    const roots = radacini(t),
+      parts = checkScript(t).sents;
+    return (
+      parts.length > 0 &&
+      !parts.some(has) &&
+      !near.some((x) => comune(roots, radacini(x)).length >= Math.max(2, roots.length / 3))
+    );
+  };
+  return [{ t: old, near }, ...more].every(gone) ? "scos" : "";
 }
 /* sfaturile, despărțite: ce e deja făcut în varianta nouă și ce a rămas cu adevărat de văzut */
 function clipAdvice(doc) {
@@ -1101,7 +1158,7 @@ function clipAdvice(doc) {
       return {
         a,
         was,
-        how: adviceDone(a, was, all),
+        how: adviceDone(a, was, all, all, (p) => ({ t: doc.script?.[p - 1], near: all })),
         moved: !!txtOf(a.original) && !text.includes(flatR(was)),
       };
     });

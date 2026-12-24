@@ -1570,6 +1570,57 @@ describe("sfaturile, lângă varianta nouă", () => {
     ])
       assert.equal(how(a), "", a.what);
   });
+  it("ce nu se poate vedea din vorbe rămâne de văzut", () => {
+    const how = (what, original, ...now) => P.adviceDone(tip(what, original), "", now);
+    for (const [what, original, now] of [
+      [
+        "Scoate cererea de like.",
+        "Dă like și urmărește-mă pentru mai multe.",
+        "Apasă inimioara și rămâi pe aproape.",
+      ],
+      ["Taie pauzele lungi de la început.", "Bună, sunt eu din nou.", "Tragi de o frunză."],
+      ["Scoate textul care îți acoperă fața.", "Bună, sunt eu din nou.", "Tragi de o frunză."],
+      ["Taie clipul la 25 de secunde.", "Am mai pus și un strat de lac.", "Frunza cade."],
+      ["Renunță la muzica de sub propoziția asta.", "Bunica a plecat iarna.", "N-o mai avem."],
+      [
+        "Scoate cifra fără sursă.",
+        "90% din oameni greșesc asta.",
+        "Nouă din zece fac la fel și pățesc.",
+      ],
+      ["Scoate cifra.", "Jumătate dintre voi greșesc.", "Unul din doi o pățește."],
+      ["Scoate promisiunea că vindecă.", "Ceaiul vindecă tusea.", "Gâtul e ca nou."],
+      ["Taie salutul.", "Salut prieteni, bine ați revenit!", "Bună ziua, dragilor!"],
+    ])
+      assert.equal(how(what, original, now), "", what);
+    assert.equal(
+      how("Scoate cifra fără sursă.", "90% din oameni greșesc asta.", "Mulți o pățesc."),
+      "scos",
+    );
+    assert.equal(
+      how("Taie propoziția despre lac.", "Am mai pus un strat de lac.", "Frunza cade."),
+      "scos",
+    );
+  });
+  it("un sfat despre mai multe propoziții e făcut abia când toate au plecat", () => {
+    const script = [
+        "Primarul a găsit repede o soluție.",
+        "Porumbul a crescut frumos.",
+        "Plugul a căzut într-o gaură.",
+      ],
+      a = {
+        ...tip("Taie mijlocul cu primarul (propozițiile 1–2 și 3).", script[0]),
+        sentence: 1,
+      },
+      how = (...items) =>
+        P.clipAdvice({
+          script,
+          analysis: { advice: [a], rewrite: { items: items.map((s) => ({ s })) } },
+        }).done.length;
+    assert.equal(how("Lacul a plecat.", script[1], script[2]), 0);
+    assert.equal(how("Lacul a plecat.", script[2]), 0);
+    assert.equal(how("Lacul a plecat.", "Un plug mare a căzut."), 0);
+    assert.equal(how("Lacul a plecat."), 1);
+  });
   it("o contradicție rescrisă pe jumătate nu trece drept reparată", () => {
     const a = tip(
       "Repară contradicția.",
