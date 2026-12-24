@@ -61,6 +61,7 @@ export const askedAbout = {
     Ce vinde concurența?
     Unde vând, pe eMAG, pe Amazon sau pe site-ul meu?
     Cum îmi fac magazin online?
+    De unde încep ca să vând pe internet?
     Shopify sau WooCommerce pentru magazinul online?
     Unde țin site-ul și cum cumpăr un domeniu?
     Cum traduc magazinul în altă limbă?
@@ -78,6 +79,8 @@ export const askedAbout = {
     Ce fac dacă un client nu îmi plătește?
     Clienții plătesc târziu. Cum îi fac să plătească la timp?
     Un client îmi datorează bani și nu răspunde.
+    Clientul vrea să plătească clipul în rate. Accept?
+    Clientul cere modificări la clip și nu plătește în plus. Ce fac?
     Clientul anulează în ultima clipă. Ce fac?
     Ce scriu în termenii și condițiile magazinului?
     Ce fac dacă îmi dă amendă ANPC?
@@ -255,7 +258,8 @@ export const askedAbout = {
     Am schimbat prețul marți și de atunci vând mai mult. E de la preț?
     Săptămâna trecută am avut 40 de comenzi, acum 25, ce am stricat?
     De când am altă poză la produs am mai multe comenzi. Poza e cauza?
-    Vânzările sunt mai mici ca luna trecută. Reclama e problema?`,
+    Vânzările sunt mai mici ca luna trecută. Reclama e problema?
+    După reducere vând mai puțin ca înainte. De ce?`,
   "vizualizari-nu-vanzari": `
     De ce au clipurile multe vizualizări și nu vând?
     Am multe like-uri și zero vânzări.
@@ -330,7 +334,8 @@ export const askedAbout = {
     La pachetul mare arăt doar cât e în plus?
     Cum îl fac pe client să treacă la pachetul mai mare?
     La pachetul mare trec diferența sau suma întreagă?
-    Scriu doar cât mai adaugă la varianta mare?`,
+    Scriu doar cât mai adaugă la varianta mare?
+    Ce nu se vinde îl pun în set cu altceva?`,
   "lei-pe-zi": `
     E bine să scriu „doar 2 lei pe zi” în reclamă?
     Pot să spun „cât o cafea pe zi” la un abonament sau la o rată?
@@ -379,7 +384,8 @@ export const askedAbout = {
     Dacă mă scumpesc, mă iau clienții mai în serios?
     Alții vând același lucru mai ieftin. Cum le explic oamenilor prețul meu?
     Mi se spune că la supermarket e mult mai ieftin. Ce le răspund?
-    Clientul zice că un clip costă prea mult. Ce îi răspund?`,
+    Clientul zice că un clip costă prea mult. Ce îi răspund?
+    Le zic clienților că am crescut prețurile?`,
   "fara-bancnote": `
     Cumpără lumea mai mult dacă primesc plata cu cardul?
     Să iau POS la magazin?
@@ -441,7 +447,8 @@ export const askedAbout = {
     Cât de lungă fac proba gratuită la cursul meu?
     Cât folosește omul gratis aplicația până plătește?
     Cât timp las aplicația moca până cer bani?
-    Cât îl las pe om să folosească programul fără bani?`,
+    Cât îl las pe om să folosească programul fără bani?
+    Cât să dureze proba, ca să mi se aboneze lumea?`,
   "cod-pentru-cos": `
     Cui dau reducerea mare, clienților noi sau celor vechi?
     Dau voucher celor cu coșul abandonat?
@@ -491,7 +498,8 @@ export const askedAbout = {
     Aflu că oamenii pleacă la ultimul pas, când văd costul. Ce fac?
     Clienții intră pe site și nu cumpără nimic. Ce îi sperie?
     Pun prețul pe Facebook sau îl dau în privat?
-    Clienții vin pe site, pun în coș și nu cumpără.`,
+    Clienții vin pe site, pun în coș și nu cumpără.
+    Scriu prețul chiar în reclamă?`,
   "pret-taiat": `
     E bine să pun prețul vechi tăiat?
     Pot să pun „-50%” dacă am crescut prețul săptămâna trecută?
@@ -513,7 +521,10 @@ export const askedAbout = {
     Am mai mult de jumătate din produse la promoție. E prea mult?
     Țin promoții lună de lună. Strică?
     Pun „reducere” pe tot raftul?
-    Fac reduceri de Black Friday la tot magazinul?`,
+    Fac reduceri de Black Friday la tot magazinul?
+    Marfa veche o dau la jumătate de preț?
+    Cât timp țin o reducere?
+    Dau la jumătate de preț ce nu s-a vândut?`,
   "cifra-din-stanga": `
     99 de lei sau 100 de lei?
     Să scriu 99 lei sau 100 lei?
@@ -587,7 +598,11 @@ export const askedAbout = {
     Las omului trei modele sau douăzeci?
     Scot din sortiment ce se vinde greu?
     Clientul nu se hotărăște, are prea multe de ales.
-    Meniu lung sau meniu scurt?`,
+    Meniu lung sau meniu scurt?
+    Meniu cu 6 feluri sau cu 30?
+    Renunț la o parte din produse?
+    Câte lucruri bag într-un pachet?
+    Meniul site-ului are prea multe pagini?`,
 
   /* ---------- căutările, titlurile și pagina ---------- */
   "ecoul-interogarii": `
@@ -1254,7 +1269,8 @@ export const askedAbout = {
     Ce cuvinte să zică fata care îmi promovează crema?
     Ce vorbe îi dau influencerului pentru postare?
     Cum scriu despre mâncare ca să le fie poftă?
-    Ce scriu lângă poza cu plăcintă, ca să-i fie omului foame?`,
+    Ce scriu lângă poza cu plăcintă, ca să-i fie omului foame?
+    Ce nume pun la feluri în meniu?`,
   "emoji-si-hashtag": `
     Să pun întrebări la finalul postărilor?
     Câte hashtaguri și emoji să pun?
@@ -1306,7 +1322,8 @@ export const askedAbout = {
     Zic eu prețul primul sau îl las pe el?
     Mi-e greu să spun prețul cu voce tare. Cu ce încep?
     Cum aud prețul, nu mai răspund.
-    Pornesc de sus, ca să ajung la suma pe care o vreau?`,
+    Pornesc de sus, ca să ajung la suma pe care o vreau?
+    Spun prețul din prima sau abia la sfârșit?`,
   "jumatatea-drumului": `
     Ce contraofertă are cele mai mari șanse să fie acceptată?
     Furnizorul cere 1.000, eu vreau 900. Cu ce cifră încep?
@@ -1321,7 +1338,8 @@ export const askedAbout = {
     El zice 300, eu 400. Propun 350?
     Cum fac o contraofertă pe care s-o accepte?
     Furnizorul zice 1.000. Eu pot da 900. Ce spun prima dată?
-    Eu cer 900, el dă 600. Unde ne întâlnim?`,
+    Eu cer 900, el dă 600. Unde ne întâlnim?
+    Un client vrea să-i las la jumătate de preț.`,
   "trei-secunde": `
     După ce spun prețul, tac și aștept?
     Tac după ce zic prețul?
@@ -1450,7 +1468,8 @@ export const askedAbout = {
     Cu ce propoziție închei un răspuns către client?
     Râd sau stau serios în poza de pe pagina firmei?
     În poza de profil a magazinului zâmbesc sau nu?
-    Cum încep și cum închid discuția cu un om nemulțumit?`,
+    Cum încep și cum închid discuția cu un om nemulțumit?
+    Cum închei discuția cu un client?`,
   "apel-recitat": `
     Îmi scriu un scenariu pentru apelurile de vânzare?
     De ce îmi închid oamenii telefonul din primele secunde?
@@ -1478,7 +1497,8 @@ export const askedAbout = {
     Cu ce preț încep lista de produse?
     Îi arăt întâi varianta scumpă, apoi pe cea ieftină?
     Pun în capul listei ceva foarte scump, ca restul să pară ieftin?
-    Contează primul preț pe care îl aude clientul?`,
+    Contează primul preț pe care îl aude clientul?
+    Pun primul în listă produsul scump?`,
   "norme-dovada": `
     Scriu câți clienți am?
     Merge „peste 1.000 de oameni au cumpărat”?
@@ -1566,7 +1586,8 @@ export const askedAbout = {
     Cum scriu prima frază dintr-un clip?
     Cum țin lumea până la finalul filmului?
     Cum încep o postare?
-    Cum încep reclama, cu ce propoziție?`,
+    Cum încep reclama, cu ce propoziție?
+    Cum încep scenariul unui film?`,
   reciprocitate: `
     Dau ceva gratis înainte să cumpere clientul?
     Dacă îi fac clientului un cadou, cumpără apoi?
@@ -1665,7 +1686,8 @@ export const askedAbout = {
     Cei care mă susțin lunar pe YouTube mai plătesc doar fiindcă au uitat de mine?
     Le-a expirat cardul la câțiva și n-au mai revenit.
     Cutia mea lunară cu lumânări se reînnoiește automat. Scriu asta mare sau în josul paginii?
-    Câștig mai mult dacă uită să oprească plata?`,
+    Câștig mai mult dacă uită să oprească plata?
+    Cum fac să nu renunțe oamenii la abonament?`,
   "cooptarea-clientilor": `
     Clienții veniți printr-un prieten sunt mai buni decât cei din reclamă?
     Cine vine din vorbă în vorbă rămâne mai mult la mine?
@@ -2129,7 +2151,8 @@ export const askedAbout = {
     Clientul a așteptat mult, dar la plecare am fost foarte drăguți. Îl ajută cu ceva?
     Momentul cel mai tare îl pun la sfârșit?
     Repar întâi ce îl supără cel mai tare sau cum se termină vizita?
-    Cum termin un clip sau un film, ca să rămână lumea cu ceva?`,
+    Cum termin un clip sau un film, ca să rămână lumea cu ceva?
+    Cu ce închei clipul?`,
   zeigarnik: `
     De ce îmi rămâne în cap un lucru pe care nu l-am terminat?
     fac clipul in doua parti, revin sa vada partea a doua?

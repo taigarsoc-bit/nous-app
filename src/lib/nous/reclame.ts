@@ -333,7 +333,7 @@ const saysI =
   /(?:^|[ ,.;:„"(])(?:eu|mi|mi-[a-z]+|imi|ma|(?:n|i|l|le|v|m|mi)-am|am|meu|mea|mei|mele|vreau|pun|scriu|dau|trimit|fac|vand|cer|las|spun|zic|raspund|arat|apar|trec|tac|sun|bag|iau|inchei|inchid|incep|sting|compar|propun|merg|ascult|intreb|rad|stau|schimb|cred|stiu|aleg|adaug|ofer|verific|modific|par|(?<![a-z]{3,}(?:ii|le) )[a-z]{3,}(?:esc|ez))(?=$|[ ,.;:”"!)])/;
 /** Alte semne că e magazinul lui: „mail scurt sau lung”, „clientul zice că e scump”, „chiar ajută”. */
 const ofMyShop =
-  /\b(?:sau|ori|client(?:ul|a|ului|ei)|chiar (?:aduc|merg|ajut|function|conteaz|vind)[a-z]*)\b/;
+  /^(?:imi )?(?:zice|spune) ca\b|\b(?:mirii|mirele|mireasa|nasii|patronul|firma|scoala|primaria) (?:imi )?(?:vrea|vor|cere|cer|zice|zic)\b.{0,40}\b(?:clip|video|film|poze|pret|ieftin|scump|gratis|rate|bani)|\b(?:sau|ori|un client|client(?:ul|a|ului|ei)|chiar (?:aduc|merg|ajut|function|conteaz|vind)[a-z]*)\b/;
 const priced = /\d ?(?:de )?(?:lei|ron|euro)\b/;
 /** Banii pe care i-a dat el, nu un preț de reclamă: „am dat 300 de lei pe reclamă”. */
 const spentMoney = /\bam (?:dat|cheltuit|bagat|platit|investit|pus)\b/;
@@ -360,6 +360,9 @@ const tellsHowItWent =
   /\b(?:reclam[ae]|testul|postarea|clipul|vanzarile|comenzile|site-?ul meu|magazinul meu)\b.{0,60}\b(?:a mers|merge|mergea|s-au? oprit|au? scazut|scad|a picat|e deja|nu mai)\b/;
 /** „Clienții noștri nu așteaptă mai mult de o zi” o spune o reclamă, nu cineva care cere un sfat. */
 const shopBoasts = /\b(?:nostru|noastra|nostri|noastre|(?:de )?la noi)\b/;
+/** „Un client m-a jignit și plâng de o oră”: aici e de ascultat un om, nu de împăcat un client. */
+const upset =
+  /\b(?:plang|plans|tremur|m-?a (?:jignit|umilit|speriat|lovit)|tip(?:a|at) la mine|mi-?e (?:frica|rusine|rau)|sa ne vedem)\b/;
 /** Un mesaj scurt despre magazinul lui, fără semnul întrebării, fără preț și fără să-i vorbească cititorului. */
 function hintsAsk(folded: string) {
   // În „clienții spun că e cel mai bun” vorbesc alții, nu el.
@@ -376,6 +379,7 @@ function hintsAsk(folded: string) {
     !hasPrice &&
     !listed &&
     !callsReader(said) &&
+    !upset.test(said) &&
     !shopBoasts.test(said) &&
     ([saysI, ofMyShop, tellsHowItWent].some((sign) => sign.test(said)) || complains(said))
   );

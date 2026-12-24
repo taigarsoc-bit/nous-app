@@ -166,7 +166,9 @@ feluri_! felurile! sortiment!`
   .map((row) => row.split(" ").map((word) => ({ start: qStart(word), trade: word.endsWith("!") })));
 const Q_WORDS = Q_IDEAS.flat();
 /** Lucruri despre care avem legi, deși le spune și cine nu vinde. */
-const Q_COVERED = ["gratis", "gratuit", "moca_", "cadou", "scump", "ieftin", "%"].map(qStart);
+const Q_COVERED = "gratis gratuit moca_ cadou scump ieftin % set_ culoar incep_ inchei"
+  .split(" ")
+  .map(qStart);
 /** Spun unde se întâmplă, nu despre ce e întrebarea: „la magazin”, „pentru produsul meu”, „la comandă”. */
 const Q_SETTING =
   /^ (?:cump|coman|comen|vand|vind|vinz|vanz|incas|site|pagin|magazin|firm|afacer|produs)/;
@@ -178,9 +180,12 @@ const qSubjects = (text = "", said = text.replace(/%/g, " %")) =>
         (trade ? !Q_SETTING.test(start) : Q_COVERED.includes(start)) && said.includes(start),
     ),
   );
-/** O întrebare-model vorbește de tot ce pomenește omul. */
-const qCovers = (model = "", about = qSubjects()) =>
-  about.every((words) => words.some(({ start }) => model.includes(start)));
+/** Unde stă lucrul sau cui i se vorbește: „în clip”, „pe Facebook”, „clientului”. Despre orice poți întreba acolo. */
+const Q_PLACE =
+  /^ (?:clip|video|film|vlog|documentar|tutorial|episod|youtube|reels|shorts|mont|reclam|anunt|postar|mail|newsletter|facebook|meta|instagram|tiktok|platform|client|cumparator|abonat|produs|meni|prezentar|bani$)/;
+/** O întrebare-model pomenește ideea asta. */
+const qHas = (words = [{ start: "" }], model = "") =>
+  words.some(({ start }) => model.includes(start));
 
 /**
  * Cine vorbește: cineva care vinde sau cineva despre viața lui? „Card”, „programare” și „ofertă” spun amândoi, dar restul
@@ -244,6 +249,11 @@ export const qRead = (text = "") =>
     .replace(/\be[ -]?mail/g, "mail")
     .replace(/\btransport[a-z]* narativ[a-z]*/g, "poveste") // despre povești, nu despre curier
     .replace(/\ba ?\/ ?b\b/g, "ab")
+    // așa înțelege oricine „1+1”, dar nu la „apartament 2+1”, „familie 2+1” sau „mașina are 2+1 locuri”
+    .replace(
+      /(?<!\b(?:apartament(?:ul|e)?|garsoniera|camer[ae]|famili[ae]|casa|masina|are|clip(?:ul)?|abonament(?:ul)?) )\b([1-3]) ?\+ ?1\b(?! (?:gratis|locuri|camere|copii|copil|ani)\b)/g,
+      "$1+1 gratis",
+    )
     .replace(/[„"«] ?!+ ?[”"»]/g, " exclamare ")
     .replace(/[^a-z0-9%+]+/g, " ")
     .trim()
@@ -297,29 +307,65 @@ function qFixWord(word = "") {
 }
 const qFixed = (said = "") => ` ${said.trim().split(" ").map(qFixWord).join(" ")} `;
 
-/** Ce lucrează omul: un titlu, un subiect de e-mail, un început, un text. */
+/** Ce lucrează omul: un titlu, un subiect de e-mail, un început, un text. „Schimbăm subiectul” nu e o bucată de text. */
 const Q_PIECE =
-  /\b(?:titl[a-z]*|headline|subiect[a-z]*|slogan[a-z]*|inceputul|(?:il|o|le) incep[a-z]*|incep (?:cu|clip|video|film|mail|mesaj|postare|reclam|discurs|articol)[a-z]*|prim(?:a|ul) (?:fraza|propozitie|cadru|rand)|textul)\b/;
-/** Întrebarea lui, fără textul la care lucrează. În „E bun titlul ăsta: Ce fac dacă un client nu plătește?” el întreabă de
-    titlu. Pe dinafară rămân un text lung între ghilimele și, când vorbește de un titlu sau de un început, trei cuvinte sau
-    mai multe dintre ghilimele ori de după două puncte. „Scriu „gratuit” în titlu?” rămâne întreagă. */
-function qOwnWords(text = "") {
-  const asks = text.replace(/[„“"«][^„“”"»]{60,}[”"»]/g, " ");
-  if (asks.length > 600) return asks;
-  const ofPiece = (part = "") => Q_PIECE.test(qRead(part));
-  const bare = asks.replace(/[„“"«][^„“”"»]*[”"»]/g, " ");
-  // „Fac un clip despre cât costă o nuntă. Ce titlu pun?” tot de titlu întreabă.
-  const own = ofPiece(bare.replace(/:\s.*/s, " "))
-    ? asks
-        .replace(/\bdespre (?!asta)[^.!?:„“"«]*/gi, " ")
-        .replace(/[„“"«][^\s„“”"»]+(?:\s+[^\s„“”"»]+){2,}\s*[”"»]/g, " ")
-    : asks;
-  if (own !== asks) return own;
-  // „Titlul: scurt sau lung?” e chiar întrebarea.
-  return own.replace(
-    /([^.!?:]*):\s+(?!(?:\S+\s+){1,3}(?:sau|ori)\s)[^\s.!?]+(?:\s+[^\s.!?]+){2,}[.!?]*/g,
-    (all, head) => (ofPiece(head) ? `${head}. ` : all),
-  );
+  /\b(?:titl[a-z]*|headline|hook[a-z]*|subiect[a-z]* (?:(?:de|la|al|unui|pentru) )*(?:mail|newsletter|mesaj)[a-z]*|ce subiect|slogan[a-z]*|inceputul|deschiderea|(?:il|o|le) incep[a-z]*|incep (?:cu|clip|video|film|mail|mesaj|postare|reclam|discurs|articol)[a-z]*|prim(?:a|ul) (?:fraza|propozitie|cadru|rand)|(?:text|mesaj|mail|scenari)ul(?! (?:lui|ei|lor|de la))|fraza|descrierea)\b/;
+/** Cere o părere despre bucata aceea („ce zici de textul”, „titlu bun pentru clip”) sau cere una nouă („scrie un titlu”). */
+const Q_VERDICT =
+  /\b(?:bun[aei]?|ok|slaba?|bine asa|merge|ce (?:zici|crezi|parere)|parerea|cum (?:suna|ti se pare))\b/;
+const Q_ORDER = /\b(?:scrie|da mi|fa mi)\b/;
+/** Trei cuvinte sau mai multe între ghilimele, dar nu vorbele altcuiva: „clientul zice „mă mai gândesc””. */
+const Q_QUOTED =
+  /((?:zice|spune|întreabă|intreaba|\bau? (?:zis|spus|scris|răspuns|raspuns|întrebat|intrebat)):? ?)?[„“"«][^\s„“”"»]+(?:\s+[^\s„“”"»]+){2,}\s*[”"»]/gi;
+/** După „despre” stă ce are în clip sau în postare, nu ce întreabă. */
+const Q_ABOUT = /\bdespre (?!asta\b)[^,.!?:;]*/i;
+/** Întreabă dacă să scrie chiar vorbele dintre ghilimele sau de un text întreg: acolo contează ce spune textul. */
+const Q_CLAIMS =
+  /\b(?:scriu|pun|spun|zic|trec|adaug)\b[^„“"«,.!?]*[„“"«]|\b(?:(?:text|mesaj|mail)ul|fraza|descrierea)\b/i;
+/** „Textul e bun: cum fac să îl citească lumea?”: părerea e a lui, iar după două puncte vine întrebarea adevărată. */
+const Q_ALREADY =
+  /^ (?:(?:da|deci|ok) )*[a-z]+(?:ul|ea|ia) (?:[a-z]+ )?(?:e|este|merge|suna|iese) .*$/;
+const Q_ASKS_MORE =
+  /^\p{Ll}[^.!?]*\b(?:il|îl|o|le|i|sa|să|fac|trimit|pun|pot|las|scurtez|postez|schimb)\b[^.!?]*[?]\s*$/u;
+/** Ce spune chiar textul pus la judecat: câte locuri mai sunt, câți oameni au cumpărat, că e cel mai vândut. Legea despre
+    asta nu se pierde sub legile despre titluri, oricum ar fi scris lucrul: „locuri”, „oameni” sau „clienți”. */
+const Q_SAID = [
+  { law: "reducere-in-lei", sign: / (?:lei|ron|euro) .*%.* | .*% .*(?:lei|ron|euro) / },
+  {
+    law: "scarcitate",
+    sign: / (?:ultim[a-z]+|mai (?:sunt|avem|e|este)|doar|numai) (?:doar |numai )?(?:#+ )?(?:de )?(?:loc|locuri|bucata|bucati|produse|bilete|camere|exemplare) | se inchid inscrierile /,
+  },
+  {
+    law: "termen-limita",
+    sign: / ultim[a-z]+ (?:#+ )?(?:zi|zile|ore) | (?:doar|numai) (?:azi|astazi|maine) /,
+  },
+  { law: "cele-mai-cerute", sign: / cel(?:e|a)? mai (?:vandut|cumparat|cerut|comandat)/ },
+  {
+    law: "norme-dovada",
+    sign: / #+ (?:de )?(?:oameni|clienti|cliente|familii|persoane|mame|femei|firme|magazine) | (?:oameni|clienti|cliente|familii) (?:multumi|fericit)/,
+  },
+];
+/** Mesajul fără textul pe care l-a pus în el: cel dintre ghilimele și, când cere o părere, cel de după două puncte. În
+    „Titlul ofertei: scriu reducerea în lei sau în procente?” întrebarea e chiar după două puncte. */
+function qNoText(text = "") {
+  const asks = text.replace(Q_QUOTED, (quote, saying) => (saying ? quote : " "));
+  const [, head = "", after = ""] = asks.match(/^(.*?):\s(.*)$/s) ?? [];
+  const last = after.match(/[.!?]\s+([^.!?]+[.!?]*)\s*$/)?.[1] ?? "";
+  if (Q_ALREADY.test(qRead(head)) && Q_ASKS_MORE.test(after)) return asks;
+  const verdict = Q_VERDICT.test(qRead(`${head} ${last}`)) || Q_ORDER.test(qRead(head));
+  return verdict && Q_PIECE.test(qRead(head)) ? `${head}. ${last}` : asks;
+}
+/** Mesajul fără textul la care lucrează omul și fără subiectul lui. În „E bun titlul ăsta: Ce fac dacă un client nu
+    plătește?” și în „Fac un clip despre clienți, ce titlu pun?” el întreabă de titlu, nu de clienți. */
+export function ownWords(text = "") {
+  const asks = qNoText(text);
+  const bare = asks.split(Q_ABOUT).join(" ");
+  return Q_PIECE.test(qRead(bare)) ? bare : asks;
+}
+/** Cere o părere despre un text pe care l-a pus în mesaj: „e bun textul: …?”. */
+export function asksVerdict(text = "") {
+  const asks = qNoText(text);
+  return asks !== text && [Q_PIECE, Q_VERDICT].every((sign) => sign.test(qRead(asks)));
 }
 
 /** Din ce e făcută o întrebare: ideile, câte două idei care apar împreună și bucățile de patru litere. */
@@ -395,11 +441,11 @@ export function qLearn(models = askedAbout, home = askedInLife) {
         model: alone(law) ? name : "",
         close: !alone(law) && same.get(said) === law ? 1 : like(portrait),
         // Cât seamănă cu cea mai apropiată întrebare a legii, nu cu media lor.
-        nearest: (about = qSubjects()) =>
+        nearest: (fits = (_model = "") => true) =>
           Math.max(
             0,
             ...samples
-              .filter((sample) => sample.law === law && qCovers(sample.said, about))
+              .filter((sample) => sample.law === law && fits(sample.said))
               .map((sample) => like(sample.weights)),
           ),
       }))
@@ -415,7 +461,10 @@ const qRank = (said = "") => {
 
 /** Vorbește despre el, despre ai lui, despre școală, despre un doctor sau despre ce simte. */
 const Q_LIFE =
-  / (?:sot(?:ul|ia|iei|ului)|nevasta|barbatul meu|iubit(?:ul|a)|fata mea|fetita|fiica|fiul|baiatul|baietelul|copil(?:ul|ii|asul)?|mam(?:a|ei|ica)|tata|tatal|parinti(?:i|lor)|bunic(?:a|ul)|frate(?:le)?|sora|priete[a-z]*|sef(?:ul|a|ului)?|coleg[a-z]*|soacr[a-z]*|vecin[a-z]*|profesor[a-z]*|doctor[a-z]*|scoal[a-z]*|facultat[a-z]*|licenta|proiectul (?:de|la|pentru) (?:istorie|romana|geografie|biologie|scoala|facultate)|referat[a-z]*|eseu[a-z]*|compuner[a-z]*|poezi[a-z]*|diriginte|gradinit[a-z]*|examen[a-z]*|interviu[a-z]*|salari[a-z]*|medic(?:ul|ului)|dentist[a-z]*|nunta|botez[a-z]*|politi[ae]|chiri[ae][a-z]*|primari(?:a|ei)|buletin(?:ul)?|tinder|fost(?:ul|a|ei|ului)|ne certam|cearta|m am|ma simt|mi e|imi e|mi am cumparat|am emotii|am pierdut|am datorii|ma tem|ma sperie|slabesc|(?:tin|la|o) dieta|(?:meniu|mananc|manca|tin) (?:[a-z]+ ){0,3}#+ (?:de )?calorii) /;
+  / (?:sot(?:ul|ia|iei|ului)|nevasta|barbatul meu|iubit(?:ul|a)|fata mea|fetita|fiica|fiul|baiatul|baietelul|copil(?:ul|ii|asul)?|mam(?:a|ei|ica)|tata|tatal|parinti(?:i|lor)|bunic(?:a|ul)|frate(?:le)?|sora|priete[a-z]*|sef(?:ul|a|ului)?|coleg[a-z]*|soacr[a-z]*|vecin[a-z]*|profesor[a-z]*|doctor[a-z]*|scoal[a-z]*|facultat[a-z]*|licenta|proiectul (?:de|la|pentru) (?:istorie|romana|geografie|biologie|scoala|facultate)|referat[a-z]*|eseu[a-z]*|compuner[a-z]*|poezi[a-z]*|diriginte|gradinit[a-z]*|examen[a-z]*|interviu[a-z]*|salari[a-z]*|medic(?:ul|ului)|dentist[a-z]*|nunta|botez[a-z]*|politi[ae]|chiri[ae][a-z]*|primari(?:a|ei)|buletin(?:ul)?|tinder|fost(?:ul|a|ei|ului)|ne certam|cearta|m am|ma simt|mi e|imi e|mi am cumparat|am emotii|am pierdut|am datorii|ma tem|ma sperie) /;
+/** Dieta e a lui numai când nu face un clip sau o postare despre ea. */
+const Q_DIET =
+  /^(?!.* (?:clip|video|vlog|film|post|titl|reel|tutorial|reclam)).* (?:slabesc|(?:tin|la|o) dieta|(?:meniu|mananc|manca|tin) (?:[a-z]+ ){0,3}#+ (?:de )?calorii) /;
 /** Atunci numai un cuvânt de vânzător face din mesaj o întrebare despre vânzare: „mama mea vinde pe OLX”. */
 const Q_SELLER =
   / (?:client|reclam(?!at)|magazin|produsul|produse|vand |(?:am|au|s a) vandut|vandut (?:mai|nimic|doar|numai)|vind[ea] |vanz|comenzi|recenz|newsletter|campani|olx|furnizor|abonati|postare|pret(?:ul|uri)|reducer|oferta|livrar|colet|titlul |site ul meu|pagina mea)/;
@@ -464,7 +513,9 @@ const qBuys = (said = "") => Q_BUYER.test(said.replace(Q_NOT_TRADE, " "));
 const Q_TO_NOUS =
   /^ (?:(?:ok|super|gata|da|nu|bine|si|dar|te|rog|salut|salutare|buna|ziua|seara|multumesc|mersi|merci|iti|scuze|pentru|de|ajutor|raspuns|tot|am|n|inteles|inteleg|explic[ai]|imi|mi|spune|spui|zi|poti|sa|repeta|mai|pe|mult|multe|simplu|clar|scurt|frumos|altfel|inca|o|data|un|exemplu) )+$/;
 const qOwnLife = (said = "") =>
-  Q_LIFE.test(said) && !Q_MAKES.test(said) && !Q_SELLER.test(said.replace(Q_NOT_TRADE, " "));
+  (Q_LIFE.test(said) || Q_DIET.test(said)) &&
+  !Q_MAKES.test(said) &&
+  !Q_SELLER.test(said.replace(Q_NOT_TRADE, " "));
 
 /** Cât trag cuvintele, la un loc, înspre vânzare. Într-un mesaj lung sunt mai multe, deci fiecare contează mai puțin. */
 function qSide(said = "") {
@@ -486,12 +537,13 @@ function qWeigh(said = "") {
   // O întrebare fără răspuns câștigă numai dacă vorbește de tot ce pomenește omul: „cât de des schimb cadrul?” nu ține loc
   // de „cât de des schimb reclama?”, nici „ce fac cu stocul nevândut?” de „pun stocul nevândut la reducere?”.
   const about = qSubjects(said);
-  const honest = near.find(({ law = "", model = "" }) => !law && qCovers(model, about));
+  const covers = (model = "") => about.every((words) => qHas(words, model));
+  const honest = near.find(({ law = "", model = "" }) => !law && covers(model));
   const laws = near.filter(({ law = "" }) => law && law !== Q_HOME);
   // Și numai dacă nicio lege nu are o întrebare la fel de apropiată despre același lucru: media întrebărilor ei seamănă
   // mereu mai puțin decât o întrebare anume.
   let nearest = 0;
-  for (const law of laws.slice(0, 8)) nearest = Math.max(nearest, law.nearest(about));
+  for (const law of laws.slice(0, 8)) nearest = Math.max(nearest, law.nearest(covers));
   const unknown = honest && honest.close > nearest ? honest.close : 0;
   const home = near.find(({ law = "" }) => law === Q_HOME)?.close ?? 0;
   const best = laws[0]?.close ?? 0;
@@ -527,11 +579,9 @@ const qModel = (said = "") => {
   return close === 1 && law && law !== Q_HOME && !Q_HARD_TIMES.includes(law) ? law : "";
 };
 export const modelAsked = (text = "") => qModel(qRead(text)) !== "";
-/** Legile care răspund, cea mai apropiată întâi; niciuna, dacă întrebarea nu e despre vânzare sau nu seamănă cu nimic.
-    `least`: cât de mult trebuie să semene, măcar. Mai jos au ieșit numai legi pe lângă; mai sus se pierd și cele bune. */
-export function askedLaws(text = "", most = 3, least = 0.14) {
-  const model = qModel(qRead(text));
-  const said = qFixed(qRead(model ? text : qOwnWords(text)));
+/** Legile care se potrivesc cu o citire a mesajului și cât de bine; niciuna, dacă nu e despre vânzare. `known`: ce s-a citit
+    deja; din mesajul întreg contează atunci ce are în plus, adică despre ce e textul omului. `same`: e despre același lucru. */
+function qFits(said = "", least = 0, model = "", known = "") {
   if (said.length > 400) return [];
   const { laws, unknown, home, own: outside } = qWeigh(said);
   const own = outside && !model;
@@ -544,36 +594,76 @@ export function askedLaws(text = "", most = 3, least = 0.14) {
   // La fel când povestește ceva de acasă: „cum scap de un vânzător insistent?” nu cere întrebări pentru vânzători.
   if (own ? !forAnyone(first) || (home > best * 1.4 && !bargains) : unknown > best * 1.4) return [];
   const enough = Math.max(own && !bargains ? 0.24 : least, best * 0.55);
-  // Dintre ele, întâi cea care are și o întrebare apropiată, nu doar un subiect apropiat: la „pun prețul pe Facebook?” legea
-  // despre preț, nu cea despre testele de pe Facebook.
+  // Dintre ele, întâi cea care are și o întrebare apropiată despre același lucru: la „pun prețul pe Facebook?” legea despre
+  // preț, nu cea despre testele de pe Facebook. O întrebare care seamănă doar la formă („cu… sau cu…?”) nu schimbă ordinea.
+  const about = qSubjects(said)
+    .filter((words) => !qHas(words, known))
+    .map((words) => words.filter(({ start }) => !Q_PLACE.test(start)))
+    .filter((words) => qHas(words, said));
+  const shares = (sample = "") => !about.length || about.some((words) => qHas(words, sample));
   const fits = new Map();
-  for (const { law, close, nearest } of laws)
-    if (fits.size < 8 && close >= enough && (!own || forAnyone(law)))
-      fits.set(law, close === 1 ? 2 : close + nearest());
-  return [...fits]
+  for (const { law, close, nearest } of laws) {
+    if (fits.size === 8 || close < enough) break;
+    if (own && !forAnyone(law)) continue;
+    const near = close === 1 ? 1 : nearest(shares);
+    fits.set(law, { law, fit: close + 0.8 * near, same: about.length && near });
+  }
+  return [...fits.values()].sort((a, b) => b.fit - a.fit);
+}
+/** Legile care răspund, cea mai apropiată întâi; niciuna, dacă întrebarea nu e despre vânzare sau nu seamănă cu nimic.
+    `least`: cât de mult trebuie să semene, măcar. Mai jos au ieșit numai legi pe lângă; mai sus se pierd și cele bune.
+    Mesajul se citește de două ori, întreg și fără textul la care lucrează omul, iar fiecare lege rămâne cu locul mai bun:
+    „scriu „ultimele 3 bucăți” în titlu?” întreabă și de stoc, și de titlu. */
+export function askedLaws(text = "", most = 3, least = 0.14) {
+  const model = qModel(qRead(text));
+  const own = model ? text : ownWords(text);
+  // Despre bucata lui, cântăresc puțin mai mult legile despre ea; la „scriu „ultimele bucăți” în titlu?”, cele despre ce scrie.
+  const pull = Q_CLAIMS.test(text) ? 0.7 : Q_ABOUT.test(text) ? 1.3 : 1.1;
+  const fits = new Map();
+  const [all, bare] = [text, own].map((part) => qFixed(qRead(part)));
+  const known = bare === all ? "" : bare;
+  // Când cere o părere, vorbele textului deschid numai o lege despre același lucru, nu una care seamănă din întâmplare.
+  const judged = !model && asksVerdict(text);
+  const told = qFits(all, least, model, known).filter(({ same }) => same || !judged);
+  for (const { law, fit } of told) fits.set(law, fit);
+  for (const { law, fit } of known ? qFits(known, least) : [])
+    fits.set(law, Math.max(fits.get(law) ?? 0, fit * pull));
+  const first = [...fits]
     .sort(([, a], [, b]) => b - a)
     .slice(0, most)
     .map(([law]) => law);
+  // Legea despre ce scrie în text rămâne măcar ultima: la „e bun titlul „ultima zi de reducere”?”, că termenul e adevărat.
+  // Când întreabă chiar de un text („e bun textul: „au cumpărat 2000 de oameni”?”) sau compară leii cu procentele, e prima.
+  const said = judged ? Q_SAID.find(({ sign }) => sign.test(all))?.law : undefined;
+  if (said && (Q_CLAIMS.test(text) || said === "reducere-in-lei"))
+    return [...new Set([said, ...first])].slice(0, most);
+  const theirs = told.find((law) => known && law.same)?.law ?? said;
+  return !theirs || first.includes(theirs)
+    ? first
+    : [...(first.length < most ? first : first.slice(0, -1)), theirs];
 }
 
 /** Cineva întreabă sau povestește ceva; „preț livrare” sunt doar cuvinte de căutat. */
 const Q_SAYS =
-  /^ (?:si |dar )?(?:cum|de ce|ce|cat|cata|cate|cati|cand|unde|care|cine|pot|merita|trebuie|e bine|e ok|sa) |^ (?:salut|buna|multumesc|mersi|merci)(?: [a-z]+)? $| (?:eu|mie?|imi|ma?|mine|am|sunt|vreau|nu|meu|mea|mei|mele|ne|a fost|azi|ieri|stau|dorm|cred|simt|stiu|pot|plang|vad|fac|joc|cer|astept|merg|plec|dau|las|tin|iau|[a-z]{3,}(?:esc|ez)) /;
+  /^ (?:si |dar )?(?:cum|de ce|ce|cat|cata|cate|cati|cand|unde|care|cine|pot|merita|trebuie|e bine|e ok|sa|un client|client(?:ul|a|ii)) |^ (?:salut|buna|multumesc|mersi|merci)(?: [a-z]+)? $| (?:eu|mie?|imi|ma?|mine|am|sunt|vreau|nu|meu|mea|mei|mele|ne|a fost|azi|ieri|stau|dorm|cred|simt|stiu|pot|plang|vad|fac|joc|cer|astept|merg|plec|dau|las|tin|iau|[a-z]{3,}(?:esc|ez)) /;
 /** Întreabă sau povestește ceva; „telefonul la masă” sunt doar cuvinte de căutat. */
 const qSays = (text = "") => /[?]\s*$/.test(text) || Q_SAYS.test(qRead(text));
+/** „Ce e meniul algoritmic?” cere o lege pe nume. */
+const Q_BY_NAME = /^ (?:ce|cine) (?:e|este|inseamna) (?!mai |bine|rau |ok |de )(?:\S+ ){1,4}$/;
 /** Seamănă cu o întrebare la care știm că nu avem răspuns: „vânzare”, „acasă” sau nimic. Atunci spunem că nu știm, în loc să
     căutăm un cuvânt din ea prin titlurile legilor: „ce fac cu stocul nevândut?” ar deschide „ultimele bucăți”. */
 export function knownUnanswered(text = "") {
-  const said = qFixed(qRead(qOwnWords(text)));
-  if (said.length > 400) return "";
-  // „Ce e meniul algoritmic?” cere o lege pe nume.
-  if (/^ (?:ce|cine) (?:e|este|inseamna) (?!mai |bine|rau |ok |de )/.test(said)) return "";
-  const { laws, unknown, home, own } = qWeigh(said);
+  const own = ownWords(text);
+  const said = qFixed(qRead(own));
+  if (said.length > 400 || Q_BY_NAME.test(said) || asksVerdict(text)) return "";
+  // Dacă omul și-a pus textul în mesaj, „nu știu” iese numai când nici din text, nici din întrebare nu vine o lege.
+  if (own !== text && askedLaws(text).length) return "";
+  const { laws, unknown, home, own: outside } = qWeigh(said);
   const kind = unknown > home && !qOwnLife(said) ? "vânzare" : Q_HOME;
   if (Math.max(unknown, home) > 0.95) return kind;
   // Ce sună ca de acasă poate fi și un text de citit („Ultima șansă! Mai sunt 3 locuri.”): acolo trebuie semnul întrebării.
-  if (!(own ? /[?]\s*$/.test(text) : qSays(text))) return "";
-  const near = own ? Math.max(home, unknown) : unknown;
+  if (!(outside ? /[?]\s*$/.test(text) : qSays(text))) return "";
+  const near = outside ? Math.max(home, unknown) : unknown;
   return near >= 0.4 && near > (laws[0]?.close ?? 0) * 1.4 ? kind : "";
 }
 /** Meniul de mâncare sau al unui site, nu lista pe care ți-o alege un algoritm: legea cu numele ăsta nu răspunde la el. */
@@ -590,5 +680,8 @@ export function lawsFor(text = "", found = [""], most = 5) {
   const kept = found.filter(
     (law) => law && !(outside && sellersOnly(law)) && !(menu && law === "meniu-algoritmic"),
   );
-  return [...new Set([...askedLaws(text), ...kept])].slice(0, most);
+  const asked = kept.length && Q_BY_NAME.test(qRead(text)) ? [] : askedLaws(text);
+  // La „e bun textul: cât costă un clip?”, cuvintele din text ar aduce legi pe lângă.
+  if (!asked.length && text.length < 200 && asksVerdict(text)) return [];
+  return [...new Set([...asked, ...kept])].slice(0, most);
 }
