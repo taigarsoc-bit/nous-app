@@ -36,10 +36,14 @@ export function contul(dir) {
   return cont;
 }
 
+// Al cui e repo-ul. Contul vine de la GitHub, deci nimeni nu trece drept stăpân din greșeală; dacă nu se poate afla, e „nu”.
+export const eStapanul = (config, cont) =>
+  !!cont && !!config.repo && cont.toLowerCase() === config.repo.split("/")[0].toLowerCase();
+
 // Stăpânul repo-ului lucrează pe clipuri și filme, celălalt pe reclame. Întoarce primul lui segment sau null.
 export function segmentulLui(config, cont) {
   if (!cont || !config.repo) return null;
-  const om = cont.toLowerCase() === config.repo.split("/")[0].toLowerCase() ? 1 : 2;
+  const om = eStapanul(config, cont) ? 1 : 2;
   return Object.keys(config.segmente).find((name) => config.segmente[name].om === om) ?? null;
 }
 

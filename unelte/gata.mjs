@@ -3,13 +3,15 @@
 //   npm run gata -- --proba              doar spune ce ar urca și unde
 //   npm run gata -- --accept RAMURA      omul a zis „da” la o propunere a celuilalt; intră în main
 //   npm run gata -- --retrag RAMURA      îți retragi o propunere; o copie rămâne la tine
-// Ce e al tău și ce e comun ajunge direct în main. Ce e al celuilalt sau al amândurora pleacă separat, ca propunere, și
-// așteaptă „da”-ul lui; restul nu e ținut pe loc. Nu șterge munca nimănui și nu urcă niciodată cu forța.
+// Ce e al tău și ce e comun ajunge direct în main. La stăpânul repo-ului, totul: el nu cere „da”-ul nimănui. La celălalt, ce e
+// al stăpânului sau al amândurora pleacă separat, ca propunere, și așteaptă „da”-ul lui; restul nu e ținut pe loc. Nu șterge
+// munca nimănui și nu urcă niciodată cu forța.
 import { randomBytes } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { TRACKED } from "../laborator/construieste.mjs";
+import { contul, eStapanul } from "./acces.mjs";
 import {
   acelasiOm,
   aduceMain,
@@ -88,6 +90,18 @@ export const deCerut = (nume, segment, config, adaugate = new Set()) =>
         cui === "amandoi" ||
         (config.segmente[cui] && !acelasiOm(cui, segment, config) && !adaugate.has(name)),
     );
+// Ce ține pe loc urcarea și ce doar se spune. Stăpânul nu așteaptă pe nimeni, dar află dacă a umblat prin ce a scris celălalt.
+function impartite({ stapan, segment, config }, nume, adaugate) {
+  const cerut = deCerut(nume, segment, config, adaugate);
+  return stapan
+    ? { cerut: [], aleLui: cerut.filter(([, cui]) => cui !== "amandoi") }
+    : { cerut, aleLui: [] };
+}
+const spuneAleLui = (aleLui, spune) =>
+  aleLui.length &&
+  spune(
+    `Ai schimbat sau ai scos rânduri din partea celuilalt:\n${enumera(aleLui)}\nMunca lui nu se șterge. Agentule, uită-te cu git diff: dacă a dispărut ceva scris de el, pune-l înapoi, combinat cu ce ai făcut acum.`,
+  );
 // Al cui e fiecare dosar se citește din main: o împărțire schimbată aici nu e valabilă până nu primește „da”.
 function impartirea(dir, deAici) {
   const { ok, out } = git(dir, ["show", "origin/main:invatat/segmente.json"], { poatePica: true });
@@ -312,7 +326,8 @@ async function urcarea({
     );
   const adus = aduceMain(dir);
   const config = impartirea(dir, deAici);
-  const sesiune = { dir, segment, config, mesaj, private_, verifica, refa, spune };
+  const stapan = eStapanul(config, contul(dir));
+  const sesiune = { dir, segment, config, stapan, mesaj, private_, verifica, refa, spune };
   if (!proba && !retrag) {
     // Întâi se salvează, chiar dacă la GitHub nu se ajunge acum.
     if (["main", ""].includes(ramuraDeAcum(dir)) && (accept || areCeva(dir))) peRamura(sesiune);
@@ -381,10 +396,9 @@ async function urcarea({
       );
       return "pica";
     }
-    const cerut = deCerut(
+    const { cerut, aleLui } = impartite(
+      sesiune,
       schimbate.map(({ name }) => name).filter((name) => !acceptata?.fisiere.includes(name)),
-      segment,
-      config,
       doarAdaugate(dir, peste, "HEAD"),
     );
     const aleMele = schimbate.filter(({ name }) => !cerut.some(([other]) => other === name));
@@ -435,21 +449,24 @@ async function urcarea({
         ? "in-main-si-propunere"
         : "oprit";
     aduceMain(dir);
+    spuneAleLui(aleLui, spune);
     return "in-main";
   }
   return oprit("Celălalt urcă întruna. Munca ta e salvată; încearcă din nou peste câteva minute.");
 }
 
-function arataCeArUrca({ dir, segment, config, spune }) {
+function arataCeArUrca(sesiune) {
+  const { dir, spune } = sesiune;
   const salvate = git(dir, ["diff", "--name-only", "--no-renames", "origin/main...HEAD"], {
     poatePica: true,
   }).out.split("\n");
   const nume = [...new Set([...salvate, ...nesalvate(dir)])].filter(Boolean);
-  const cerut = deCerut(nume, segment, config, doarAdaugate(dir, "origin/main", "HEAD"));
+  const { cerut, aleLui } = impartite(sesiune, nume, doarAdaugate(dir, "origin/main", "HEAD"));
   const direct = nume.length - cerut.length;
   if (!nume.length) spune("Nimic de urcat.");
   if (direct) spune(`Ar ajunge direct în main: ${fisiere(direct)}.`);
   if (cerut.length) spune(`Ar aștepta „da”-ul celuilalt:\n${enumera(cerut)}`);
+  spuneAleLui(aleLui, spune);
   return "proba";
 }
 

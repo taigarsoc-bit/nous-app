@@ -184,6 +184,36 @@ describe("propunerile", () => {
     assert.equal(asteapta().length, 1);
   });
 
+  it("stăpânul repo-ului nu cere „da”-ul nimănui, dar află dacă a umblat prin munca celuilalt", async () => {
+    const { om, inMain, asteapta } = lume();
+    const [ana, dan] = [om("ana"), om("dan")];
+    const { repo } = JSON.parse(ana.citeste("invatat/segmente.json"));
+    git(ana.dir, ["config", "nous.cont", repo.split("/")[0].toUpperCase()]);
+    dan.incepe("reclame");
+    dan.scrie("laborator/pagina/reclame/text.js", "// de la Dan\n// încă un rând\n");
+    assert.equal((await dan.termina("O regulă.")).cum, "in-main");
+    ana.incepe("clipuri");
+    ana.scrie("REGULI-COMUNE.md", "Reguli mai scurte.\n");
+    ana.scrie("laborator/pagina/reclame/nou.js", "// de la Ana\n");
+    const doarAdauga = await ana.termina("Reguli mai scurte.");
+    assert.equal(doarAdauga.cum, "in-main");
+    assert.equal(inMain("REGULI-COMUNE.md").out, "Reguli mai scurte.");
+    assert.doesNotMatch(doarAdauga.spus, /partea celuilalt/);
+    // Intră și asta, însă agentul ei e trimis să pună la loc ce era scris de el.
+    ana.scrie("laborator/pagina/reclame/text.js", "// de la Dan\n");
+    assert.match((await ana.termina("x", { proba: true })).spus, /Ar ajunge direct[^]*text\.js/);
+    const umblat = await ana.termina("Mai scurt.");
+    assert.equal(umblat.cum, "in-main");
+    assert.match(umblat.spus, /partea celuilalt:[^]*reclame\/text\.js[^]*Munca lui nu se șterge/);
+    assert.equal(asteapta().length, 0);
+    // La celălalt rămâne cum era: regulile comune așteaptă „da”-ul ei.
+    dan.incepe("reclame");
+    dan.scrie("REGULI-COMUNE.md", "Regulile lui Dan.\n");
+    assert.equal((await dan.termina("Alte reguli.")).cum, "cere-ok");
+    assert.equal(inMain("REGULI-COMUNE.md").out, "Reguli mai scurte.");
+    assert.match(ana.incepe("clipuri"), /AȘTEAPTĂ „DA”-UL OMULUI TĂU/);
+  });
+
   it("clipurile și filmele sunt ale aceluiași om: între ele nu cere nimeni voie", async () => {
     const { om, inMain } = lume();
     const ana = om("ana");

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { describe, it } from "node:test";
-import { accesul, ceLipseste, poateUrca, segmentulLui } from "../acces.mjs";
+import { accesul, ceLipseste, eStapanul, poateUrca, segmentulLui } from "../acces.mjs";
 import { git, raspunsul, setare } from "../git.mjs";
 import { root } from "../invatat.mjs";
 import { lume } from "./lume.mjs";
@@ -16,6 +16,10 @@ describe("doar linkul", () => {
     assert.equal(segmentulLui(config, stapan.toUpperCase()), "clipuri");
     assert.equal(segmentulLui(config, "altcineva"), "reclame");
     assert.equal(segmentulLui(config, null), null);
+    assert.equal(eStapanul(config, stapan.toUpperCase()), true);
+    for (const cont of ["altcineva", "", null, `${stapan}2`])
+      assert.equal(eStapanul(config, cont), false);
+    assert.equal(eStapanul({}, stapan), false);
   });
 
   it("segmentul se ține minte; dacă nu se poate afla, agentul îl întreabă o dată", () => {

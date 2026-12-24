@@ -32,16 +32,21 @@ valabil `AGENTS.md`.
 | clipuri și filme                                                  | `laborator/pagina/clipuri`, `…/filme`, `invatat/clipuri`, `invatat/filme`      | adaugă oricine; înlocuiește doar cel care lucrează pe clipuri și filme |
 | reclame, produse, poze, pagini                                    | `laborator/pagina/reclame`, `reclame/`, `invatat/reclame`                      | adaugă oricine; înlocuiește doar cel care lucrează pe reclame          |
 | creierul comun: legile, ce folosesc toate, ce e valabil peste tot | `src/lib/nous`, `laborator/pagina/comun`, `invatat/general`, `invatat/decizii` | oricare, dacă trece verificarea                                        |
-| regulile de aici, ghidurile și uneltele care le verifică          | `REGULI-COMUNE.md`, `AGENTS.project.md`, `unelte/`, `package.json`, `.github/` | doar amândoi, cu „da” de la celălalt                                   |
+| regulile de aici, ghidurile și uneltele care le verifică          | `REGULI-COMUNE.md`, `AGENTS.project.md`, `unelte/`, `package.json`, `.github/` | proprietarul, direct; celălalt, cu „da”-ul lui                         |
 
 Lista exactă e în `invatat/segmente.json`; `npm run gata` o citește.
 
 **Se adaugă și se îmbunătățește; nu se șterge munca celuilalt.** Ce e al tău, ce e comun și tot ce **adaugi** în partea
-celuilalt (o învățătură, o notă, un rând în plus) ajunge direct în `main`. Doar două lucruri i se arată întâi, ca
-**propunere**: ce ar șterge sau ar înlocui ceva scris de el și ce schimbă regulile sau uneltele amândurora. Restul nu e ținut
-pe loc.
+celuilalt (o învățătură, o notă, un rând în plus) ajunge direct în `main`.
 
-- Celălalt vede propunerea la `npm run inceput`, sub „AȘTEAPTĂ „DA”-UL OMULUI TĂU”. Agentul îi arată ce se schimbă și îl
+**Proprietarul proiectului** (contul GitHub din adresa lui) nu trimite propuneri: ce schimbă el intră direct, și aici, și în
+unelte. Unealta îl recunoaște singură, după contul cu care urcă. Nici el nu șterge munca celuilalt: o combină cu a lui, iar
+unealta îi spune când a umblat prin ea.
+
+Celălalt îi arată întâi proprietarului, ca **propunere**, doar două lucruri: ce ar șterge sau ar înlocui ceva scris de el și ce
+schimbă regulile sau uneltele amândurora. Restul nu e ținut pe loc.
+
+- Proprietarul vede propunerea la `npm run inceput`, sub „AȘTEAPTĂ „DA”-UL OMULUI TĂU”. Agentul îi arată ce se schimbă și îl
   întreabă; **nu spune „da” în locul lui**. Dacă omul e de acord: `npm run gata -- --accept RAMURA`. Se poate și cu butonul
   de pe GitHub.
 - Dacă nu e de acord, îi scrie celuilalt de ce. Acela o retrage (`npm run gata -- --retrag RAMURA`) și, dacă vrea, face alta.
