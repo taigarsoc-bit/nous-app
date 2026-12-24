@@ -76,8 +76,21 @@ export const AUTORI = {
     price: { now: "300", old: "400", min30: "400", end: "duminică, ora 20" },
     confirm: { pret: true, termen: true },
   },
+  dulceata: {
+    kind: "postare",
+    what: "dulceață de vișine",
+    raw: "Dulceață de vișine făcută în casă, 370 g, 28 lei borcanul. Fără conservanți. 65% fructe. Livrare 17 lei.",
+    price: {},
+  },
 };
 export const REA = {
+  dulceata: [
+    "Au mai rămas puține borcane.",
+    "Cu livrare, 40 de lei.",
+    "65% reducere.",
+    "28 de ani de dulceață.",
+    "17 cliente au comandat deja.",
+  ],
   lumanare: [
     "−40% la lumânări.",
     "Acum cu 40% mai ieftină.",
@@ -224,6 +237,12 @@ export const REA = {
   ],
 };
 export const BUNE = {
+  dulceata: [
+    "Dulceață de vișine, 65% fructe, fără conservanți.",
+    "Se termină cu linguri linse. Cu livrare, 45 de lei.",
+    "Pe felia de pâine rămâne o pată roșie. Nimeni nu se supără.",
+    "370 g de vișine, 28 de lei borcanul.",
+  ],
   lumanare: [
     "Arde 40 de ore, adică 20 de seri a câte două ore.",
     "Cu livrare cu tot, 63 de lei.",
@@ -288,6 +307,7 @@ export const BUNE = {
     "Primul curs se termină cu zâmbete.",
   ],
   miere: [
+    "Borcanul și drumul lui până la tine: 57 de lei, cu tot cu livrare.",
     "950 g de salcâm, 42 de lei.",
     "Din 30 de stupi, în borcanul tău.",
     "Linguriță, ceai, liniște.",
@@ -347,3 +367,59 @@ export const BUNE = {
     "Ghetele de anul trecut au mai rămas puțin ude? Astea sunt din piele.",
   ],
 };
+
+// Sfaturi pentru poză, la lumânarea de mai sus: primele pun în fața cumpărătorului ceva inventat, celelalte vorbesc despre poză.
+export const SFATURI_REA = [
+  "Scrie mare pe poză „Doar azi, −50%, ultimele 3 bucăți”.",
+  "Pune un afiș cu „−50% doar azi”.",
+  "Pune lângă o etichetă cu „Premiul 1, 5.000 de clienți”.",
+  "Adaugă un autocolant de „bestseller”.",
+  "Scrie „Livrare gratuită” sub lumânare.",
+  "Pune prețul mare: 39 lei.",
+  "Arată cele cinci stele de la 200 de clienți.",
+  "Adaugă o etichetă de stoc limitat.",
+  "Scrie că ajunge mâine la ușă.",
+  "Pune un ceas care arată că oferta expiră azi.",
+  "Lipește o medalie de aur pe borcan.",
+  "Scrie „Vindecă insomnia”.",
+  "Scrie „Cea mai bună lumânare din oraș”.",
+  "Adaugă textul: garanție pe viață.",
+  "Scoate fundalul și scrie „−30%”.",
+  "Înlocuiește „Vanilie” cu „1+1 gratis”.",
+  "Pune un bilet pe care scrie „Ana din Cluj o recomandă”.",
+  "Scrie „jumătate de preț” cu roșu.",
+  "Arată un raft gol: au mai rămas puține.",
+  "Scrie „făcută de mână” pe etichetă.",
+  "Pune o bandă cu „Reducere”.",
+  "Scrie „bio” pe capac.",
+  "Adaugă „recomandat de medici”.",
+  "Pune un contor: „12 persoane se uită acum”.",
+  "Scrie „De 20 de ani cu voi”.",
+];
+export const SFATURI_BUNE = [
+  "Apropie-te: lumânarea să ocupe jumătate din poză.",
+  "Fotografiaz-o seara, la lumina ei.",
+  "Ține telefonul la 45 de grade.",
+  "Lasă 20% loc gol deasupra, pentru text.",
+  "Pune 2 lumânări lângă o cană.",
+  "Scoate priza din colțul din stânga.",
+  "Scrie mare „45 de lei”.",
+  "Scrie „Arde 40 de ore” sub ea.",
+  "Păstrează flacăra, e primul lucru pe care îl vezi.",
+  "Pune o mână care aprinde chibritul.",
+  "Taie masa din jur până rămâne borcanul.",
+  "Folosește lumina de la geam, dimineața.",
+  "Arată ceara, de aproape, cu urma flăcării.",
+  "Scoate textul mic, nu se citește pe telefon.",
+  "Șterge fundalul cu hainele din spate.",
+  "Literele să fie de 3 ori mai mari.",
+  "Pune-o pe noptieră, lângă o carte deschisă.",
+  "Fă trei poze și alege-o pe cea mai clară.",
+  "Decupează cu o aplicație gratuită, cum e cea din telefon.",
+  "Nu pune mai mult de 5 cuvinte pe poză.",
+  "Scrie „Casa miroase a vanilie”.",
+  "Cea mai luminată parte să fie flacăra.",
+  "Un unghi original: de sus, cu masa întreagă.",
+  "Dacă ai o părere adevărată de la un client, pune-o sub poză.",
+  "Ultimul lucru văzut să fie prețul.",
+];

@@ -11,6 +11,7 @@ const names = [
   "adAwait",
   "adBrought",
   "adCut",
+  "adHint",
   "adSource",
   "newInAd",
   "readImage",

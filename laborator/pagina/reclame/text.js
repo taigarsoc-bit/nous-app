@@ -1396,7 +1396,7 @@ const R_NOT_FEW = `${R_NOT_STOCK}|lucruri|detalii|cuvinte|randuri|kilometri|metr
   R_END = "(?=  | $)";
 const R_STOCK = [
   /* „în cutie au mai rămas câteva” e scena cititorului, nu stocul */
-  `(?<! (?:farfurie|cutie|borcan|punga|cana|frigider|dulap|portofel|cont|sticla|masa|acasa|camara|sertar|tava|casa) )(?:au (?:mai )?ramas|mai (?:sunt|avem|raman))(?: doar| numai)?(?: foarte)? (?:putine|putini|cateva|cativa)(?! (?:de )?(?:${R_NOT_FEW}|facut|spus|vazut|aflat) )(?: ${R_GOODS})?`,
+  `(?<! (?:farfurie|cutie|borcan|punga|cana|frigider|dulap|portofel|cont|sticla|masa|acasa|camara|sertar|tava|casa) )(?:au (?:mai )?ramas|mai (?:sunt|avem|raman))(?: doar| numai)?(?: foarte)? (?:putine|putini|cateva|cativa)(?! (?:de )?(?:${R_NOT_FEW}|facut|spus|vazut|aflat) )(?! [a-z]+ de [a-z]{2,}(?:[aiu]t|ns|rs|pt) )(?: ${R_GOODS})?`,
   `(?:(?:sunt|avem)(?: doar| numai)?(?: foarte)? (?:putine|putini)|avem (?:doar|numai) cateva)${R_END}`,
   `(?:nu mai (?:sunt|avem|raman|au ramas)|n au mai ramas) mult[ei](?! (?:de )?(?:${R_NOT_FEW}|facut|spus) )`,
   `(?:au (?:mai )?ramas|mai sunt|mai avem|ultimele)(?: doar| numai)? ${R_SPOKEN} (?:de )?${R_GOODS}`,
@@ -2837,7 +2837,7 @@ function adNums(text) {
         said =
           R_AFTER.exec(rest) ||
           (/(?<![a-z])intre\s*$/.test(front) && R_AFTER.exec(rest.replace(/^ si /, " sau "))) ||
-          /(?<![a-z])(recenzii|pareri|clienti|lei|€)\s*:?\s*$/.exec(front),
+          /(?<![a-z])(recenzii|pareri|clienti|€)\s*:?\s*$/.exec(front),
         U = said && R_UNITS.find((x) => x.re.test(said[1])),
         after = said?.index === 0 && rest.slice(said[0].length);
       return {
@@ -2955,7 +2955,19 @@ function newInAd(o, text) {
             was.some((b) => b.u === x.u && Math.abs(a.v * b.v * b.k - x.v * x.k) < 1e-6),
         ),
     ),
-    keys = new Set([...was, ...math, ...whole].map(adNumKey)),
+    /* „cu livrare, 45 de lei”, din borcanul de 28 și livrarea de 17: poate le-a scris doar în text, nu și în formular */
+    sent = [
+      ...foldKeep(src).matchAll(/(?:livr|transport|curier)[^.\n\d]{0,20}(\d[\d.,]*) ?(?:de )?lei/g),
+    ].map((m) => moneyNum(m[1])),
+    summed = said.filter(
+      (x) =>
+        x.u === "lei" &&
+        moneyNum(P.now) == null &&
+        !adCut(src) &&
+        /livr|transport|curier|cu tot/.test(foldKeep(bare)) &&
+        was.some((a) => a.u === "lei" && !sent.includes(a.v) && sent.some((v) => a.v + v === x.v)),
+    ),
+    keys = new Set([...was, ...math, ...whole, ...summed].map(adNumKey)),
     have = new Set([
       ...adDigits(src).map((x) => x.v),
       ...numVals(src),
@@ -2976,7 +2988,7 @@ function newInAd(o, text) {
       ]);
     };
   /* Un număr luat de la altceva: „−40%”, când autorul a scris doar „arde 40 de ore”. Procentele, clienții și părerile cer chiar
-     procentul, clienții și părerile lui; anii, un număr scris singur sau tot în ani. La restul, socoteala din text trece. */
+     procentul, clienții și părerile lui; anii, tot ani la el. La restul, socoteala din text trece. */
   const taken = said.filter((x) => {
       if (!x.u || x.v <= 1 || !have.has(x.v) || keys.has(adNumKey(x))) return false;
       const near = was.filter((y) => y.v === x.v);
