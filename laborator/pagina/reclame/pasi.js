@@ -700,12 +700,13 @@ function adAsWritten(text, hit) {
         .join(" ")
         .replace(/^[^\p{L}\p{N}−-]+|[^\p{L}\p{N}%]+$/gu, "");
 }
-/* Reducerea neconfirmată dintr-un text nou, și când din ea a rămas doar procentul: „40% la toate”; "" dacă nu e. „119 lei în
-   loc de 149 lei” trece totuși, dacă 149 e chiar cel mai mic preț din 30 de zile, scris de autor. */
+/* Reducerea neconfirmată dintr-un text nou, și când din ea a rămas doar procentul: „40% la toate”; "" dacă nu e. „40% latex”, scris
+   la fel de autor, nu e una. „119 lei în loc de 149 lei” trece totuși, dacă 149 e chiar cel mai mic preț din 30 de zile. */
 function adCutHeld(doc, text, off = []) {
-  const bare = [
-      ...foldKeep(text).matchAll(new RegExp(`(?<![\\d.,])(\\d{1,2})\\s?%${R_STUFF}`, "g")),
-    ].find((m) => off.includes(Number(m[1])))?.[0],
+  const fold = adMaterial(foldKeep(text), foldKeep(adSource(doc).text)),
+    bare = [...fold.matchAll(new RegExp(`(?<![\\d.,])(\\d{1,2})\\s?%${R_STUFF}`, "g"))].find((m) =>
+      off.includes(Number(m[1])),
+    )?.[0],
     said = adCut(text) || bare || "";
   if (!said) return "";
   const R = checkAd({ ...adInput(doc), head: "", text, price: adPiecePrice(doc.price, text) }).res,

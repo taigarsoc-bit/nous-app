@@ -536,6 +536,10 @@ const CLIP_ONE_MORE = /(?<!\p{L})(?:să (?:fie|fim|avem)|facem)(?!\p{L})[^.!?]{0
 const CLIP_LASTS = /^(?:doar|numai) (?:pentru )?\d+ (?:de )?minut/i;
 /* cele în care vorbele de vânzare („pe viață”, „original”) înseamnă altceva */
 const CLIP_TOLD = ["umor", "poveste", "opinie"];
+/* Clipul care vinde îi cere omului să cumpere, să comande sau să vină. Unul care explică un truc din magazin, o boală sau o
+   baterie folosește aceleași vorbe și nu promite nimic. */
+const CLIP_SELLS =
+  /(?<![a-z])(?:comand(?:a|ati)(?:-(?:l|o|le|ti|va)| (?:acum|azi|aici|online|de pe|pe|la|din))|comanzi (?:acum|aici|de pe|pe)|comenzi(?:le)? (?:la|pe|prin|in)|cumpar(?:a|ati)-(?:l|o|le|ti|va)|rezerv(?:a|ati)-(?:l|o|le|ti|va)|programeaza-te|vindem|(?:va|te) asteptam|(?:magazinul|atelierul|salonul|cabinetul) (?:meu|nostru)|link(?:ul)? in (?:bio|descriere)|cod(?:ul)? de reducere|pe site(?:-ul nostru)?)(?![a-z])/;
 /* Ce aduce o propoziție nouă și nu era în textul omului: cifre, nume, citate, păreri, laude, grabă, stoc, garanții,
    promisiuni de sănătate. O numără calculatorul; un sens schimbat îl vede doar cine citește. */
 function clipBrought(doc, s, opens = true) {
@@ -549,7 +553,8 @@ function clipBrought(doc, s, opens = true) {
       .flat()
       .filter((x) => typeof x === "string")
       .join("\n"),
-    x = newInAd({ text: src }, s),
+    calm = CLIP_TOLD.includes(doc.kind) || !CLIP_SELLS.test(foldKeep(src)),
+    x = newInAd({ text: src, calm }, s),
     old = adFlat(src),
     all = old + adFlat(s),
     given = new Set(numVals(src)),

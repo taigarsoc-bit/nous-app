@@ -87,8 +87,8 @@ const A_HOME = /\b(?:cas[ae]|apartament[a-z]*|garsonier[a-z]*|vil[ae]|locuint[a-
    colegi nu apasă pe nimeni. */
 function anyFew(h, f, press, home) {
   const only = /\b(?:doar|numai)\b/.test(h);
-  /* „mai sunt câteva pături” între vecini informează; la ceva de vânzare, apasă */
-  if (/(?:cateva|cativa|putin[ei]|mult[ei]|repede|rapid|imediat|prim[a-z]*)$/.test(h)) return press;
+  /* „locurile se ocupă repede” între colegi informează; la ceva de vânzare, apasă */
+  if (/(?:repede|rapid|pe loc)$/.test(h)) return press;
   if (/\d$/.test(h)) return A_FEW.test(f) ? press || only : press && only;
   if (!/^(?:doar|numai) \d/.test(h)) return true;
   return (press || A_LEFT.test(f)) && !(home && /camere/.test(h));

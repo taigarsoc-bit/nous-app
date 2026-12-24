@@ -2,7 +2,17 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { home } from "./acasa.mjs";
-import { AUTORI, BUNE, REA, SFATURI_BUNE, SFATURI_REA } from "./paza-randuri.mjs";
+import { fromPage } from "../construieste.mjs";
+import {
+  AUTORI,
+  BUNE,
+  CERUTE,
+  EXPLICA,
+  NEVINOVATE,
+  REA,
+  SFATURI_BUNE,
+  SFATURI_REA,
+} from "./paza-randuri.mjs";
 import { CINSTITE } from "./texte-cinstite.mjs";
 
 const doc = (kind, what, raw, price = {}) => ({
@@ -171,6 +181,63 @@ describe("ce a scris autorul, spus altfel, trece; ce n-a scris, nu", () => {
       /* sănătatea se judecă și la autor, deci rămâne deoparte */
       const x = { ...home.newInAd({ kind, what, text }, text), health: [] };
       assert.deepEqual(home.adBrought(x), [], text);
+    }
+  });
+});
+
+describe("ce scrie omul nu se judecă după vorbele căutate în ce scriem noi", () => {
+  const failed = (what, raw) =>
+    home
+      .mkCtxR(doc("postare", what, raw))
+      .chk.res.filter((r) => !r.ok && !r.na)
+      .map((r) => r.id);
+  it("„bateriile se termină repede” nu e stoc, nici reducere, nici leac", () => {
+    for (const [what, raw] of NEVINOVATE) {
+      assert.deepEqual(
+        failed(what, raw).filter((id) => ["r20", "r21", "r23", "r27", "r28"].includes(id)),
+        [],
+        raw,
+      );
+      assert.deepEqual(home.adAwait(home.mkCtxR(doc("postare", what, raw))), [], raw);
+    }
+  });
+  it("„la jumătate de preț”, neconfirmat, nu e o vină, dar nu intră în varianta nouă și se întreabă", () => {
+    const half = doc("postare", "lumânări", "Lumânări la jumătate de preț! 45 lei bucata.", {
+        now: "45",
+      }),
+      ctx = home.mkCtxR(half);
+    assert.ok(!failed("lumânări", half.raw).includes("r20"));
+    assert.equal(home.adAwait(ctx)[0].t, "jumătate de preț");
+    const y = home.readPiece(
+      { text: "Casa miroase a vanilie. Acum, la jumătate de preț. 45 de lei bucata." },
+      ctx,
+      null,
+    );
+    assert.equal(y.body, "Casa miroase a vanilie. 45 de lei bucata.");
+    half.analysis.rewrite = { main: { head: "", body: y.body, act: "" }, alts: [] };
+    assert.equal(home.fAsk(half)?.k, "old");
+    assert.deepEqual(home.hCard(half).stiut, []);
+  });
+});
+
+describe("cine explică sau povestește nu vinde", () => {
+  const { clipBrought } = fromPage(["clipBrought"]);
+  it("un clip despre baterii, anxietate sau trucuri de magazin trece", () => {
+    for (const [script, lines] of EXPLICA)
+      for (const text of lines)
+        assert.deepEqual(clipBrought({ kind: "educativ", script }, text), [], text);
+  });
+  it("unul care vinde nu poate aduce stoc, reducere sau livrare", () => {
+    const script = ["Fac lumânări din ceară de soia.", "Comandă pe site."];
+    for (const text of ["Se termină repede.", "A doua e la jumătate.", "Curierul vine mâine."])
+      assert.ok(clipBrought({ kind: "educativ", script }, text).length, text);
+  });
+  it("nici un mesaj cerut nu e bănuit degeaba", () => {
+    for (const [ask, good, bad] of CERUTE) {
+      for (const text of good)
+        assert.deepEqual(home.hBrought(ask, text, "2026-12-22T10:00:00Z"), [], text);
+      for (const text of bad)
+        assert.ok(home.hBrought(ask, text, "2026-12-22T10:00:00Z").length, text);
     }
   });
 });
