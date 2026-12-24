@@ -48,12 +48,17 @@ const hInline = (text, t, ids, live, sure = false) =>
     .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
 /* Numerele la care răspunde un om, scrise de pagină sau de Claude: pe telefon se apasă pe ele. */
 const H_TEL = helpNow.match(/\b(?:112|0\d{3} \d{3} \d{3})\b/g);
-/* și scrise de Claude cu puncte, cu liniuțe sau lipite */
-const H_TEL_ANY = `(?<!\\d)(?:${H_TEL.join("|").replace(/ /g, "[ .\\-]?")})(?!\\d)`;
+/* și scrise de Claude cu puncte, cu liniuțe, lipite sau cu +40; 116 111 e Telefonul Copilului */
+const H_TEL_ANY = `(?<![\\d+])(?:${H_TEL.map((nr) =>
+  nr.replace(/^0/, "(?:0|(?:\\+|00)40[ .\\-]?(?:\\(0\\))?)"),
+)
+  .concat("116 111(?! *(?:lei|ron|euro|de )\\b)")
+  .join("|")
+  .replace(/ (?=\d)/g, "[ .\\-]?")})(?!\\d)`;
 const hCall = (html) =>
   html.replace(
     new RegExp(H_TEL_ANY, "g"),
-    (nr) => `<a href="tel:${nr.replace(/\D/g, "")}">${nr}</a>`,
+    (nr) => `<a href="tel:${nr.replace("(0)", "").replace(/[^\d+]/g, "")}">${nr}</a>`,
   );
 /* Vorbele din pericol.ts nu prind pe toată lumea, deci două numere stau sub căsuță tot timpul, înainte să trimită ceva. */
 $("#om").innerHTML = hCall($("#om").innerHTML);
@@ -342,8 +347,19 @@ const hBody2 = (t) =>
     : "") +
   hBodyIn(t) +
   (H.live.has(t.n) ? "" : hWasBox(t));
+/* Semne care pot fi și o vorbă de magazin: nu opresc nimic, dar deasupra răspunsului întreg stă un rând cu numerele. Nu intră în
+   text, în fișă sau în ce se copiază. Dacă răspunsul le are deja, nu se mai spun o dată. */
+const H_DOUBTS = new WeakMap();
+function hDoubt(t) {
+  if (H_DOUBTS.get(t)?.om !== t.om)
+    H_DOUBTS.set(t, { om: t.om, yes: maybeDanger(foldA(t.om || "")) });
+  return H_DOUBTS.get(t).yes && !hHelps(t.spus || "") ? hLineHtml() : "";
+}
+const hLineHtml = () => `<p class="small help1">${hCall(esc(helpLine))}</p>`;
 const hBodyIn = (t) =>
-  t.ajutor ? `${hHelpHtml(t)}${t.fel || H.live.has(t.n) ? hBody3(t) : ""}` : hBody3(t);
+  t.ajutor
+    ? `${hHelpHtml(t)}${t.fel || H.live.has(t.n) ? hBody3(t) : ""}`
+    : `${hDoubt(t)}${hBody3(t)}`;
 function hBody3(t) {
   const L = H.live.get(t.n);
   if (L) {

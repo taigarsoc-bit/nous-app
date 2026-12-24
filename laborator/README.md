@@ -15,13 +15,16 @@ O discuție plină (40 de mesaje sau cât încape într-un document) merge mai d
 cea veche nu se șterge nimic, iar Claude știe și ce s-a spus acolo. Un mesaj scris într-una plină merge la capătul șirului, iar la
 redeschidere vine discuția în care omul a scris ultima dată.
 
-Dacă omul scrie că e în pericol, primește întâi numerele la care răspunde cineva (`src/lib/nous/pericol.ts`, același fișier ca
-în aplicație), înaintea oricărui filtru și fără să întrebe modelul. La fel la „Pas cu pas”: dacă era un text de verificat, apasă
-încă o dată „Pornește analiza”. Un text de peste 600 de semne se citește mai departe, sub numere, dacă nu vorbește limpede
-despre omul care scrie. Un text pentru ai lui, cerut îndată după „vreau să mor”, nu se scrie: apar iar numerele. Vorbele știute
-prind cam două treimi dintre felurile în care se spune asta. Restul îi mai poate recunoaște modelul, când se uită ce e mesajul: atunci
-filtrul nu mai pornește și apar aceleași numere. 112 și linia de ajutor stau tot timpul sub căsuță, și pe claude.ai, și în
-aplicație.
+Dacă omul spune limpede că e în pericol, primește întâi numerele la care răspunde cineva (`src/lib/nous/pericol.ts`, același
+fișier ca în aplicație), înaintea oricărui filtru și fără să întrebe modelul. La fel la „Pas cu pas”: dacă era un text de
+verificat, apasă încă o dată „Pornește analiza”. Un text de peste 600 de semne se citește mai departe, sub numere, dacă nu
+vorbește limpede despre omul care scrie. O scrisoare sau un mesaj pentru cineva, cerut îndată după „vreau să mor”, nu se scrie:
+apar iar numerele.
+Dacă vorba poate fi și o zicală, un scenariu sau un necaz de magazin („sunt disperat, nu se vinde nimic”), nu se oprește nimic:
+omul își primește răspunsul întreg, iar deasupra stă un rând cu numerele. O scuză coboară un mesaj doar de pe prima treaptă pe a
+doua, niciodată la nimic. Vorbele știute nu prind toate felurile în care se spune asta. Restul îi mai poate recunoaște modelul,
+când se uită ce e mesajul: atunci filtrul nu mai pornește și apar aceleași numere. 112 și linia de ajutor stau tot timpul sub
+căsuță, și pe claude.ai, și în aplicație.
 
 1. **Ce e.** Întâi semnele sigure, fără Claude: un fișier video, linkul unui clip, „Capitolul 1” și „Capitolul 2”, „ține minte”,
    o politețe. Dacă nu ajung, o singură întrebare scurtă către Claude, care are voie să spună că nu știe. Tot el spune dacă un

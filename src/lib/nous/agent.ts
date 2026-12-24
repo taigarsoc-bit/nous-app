@@ -8,7 +8,7 @@ import {
   sellersOnly,
   talksToNous,
 } from "@/lib/nous/intrebari";
-import { helpNow, inDanger } from "@/lib/nous/pericol";
+import { helpLine, helpNow, inDanger, maybeDanger } from "@/lib/nous/pericol";
 import {
   animalOnly,
   hasCountedN,
@@ -2616,16 +2616,18 @@ function adReply(findings: Finding[], text: string) {
 
 export const needsPerson = (raw: string) => inDanger(fold(raw));
 
-/* Un text lung poate fi un scenariu în care un personaj spune asta: ajutorul vine întâi, iar textul se citește mai departe. */
+/* Un text lung poate fi un scenariu în care un personaj spune asta: ajutorul vine întâi, iar textul se citește mai departe.
+   Un semn nesigur nu oprește nimic: răspunsul e cel obișnuit, sub un rând cu numerele. */
 export function readTurn(
   raw: string,
   previous = "",
 ): { reply: string; speech: string; task: string; findings: Finding[] } {
-  if (!inDanger(fold(raw))) return readText(raw, previous);
-  if (raw.trim().length <= 600)
+  const sure = inDanger(fold(raw));
+  if (sure && raw.trim().length <= 600)
     return { reply: helpNow, speech: "", task: raw.trim(), findings: [] };
   const turn = readText(raw, previous);
-  return { ...turn, reply: `${helpNow}\n\n${turn.reply}` };
+  if (!sure && !maybeDanger(fold(raw))) return turn;
+  return { ...turn, reply: `${sure ? helpNow : helpLine}\n\n${turn.reply}` };
 }
 
 /* „Cât de bun e textul meu?” și „ce notă dai reclamei?” vorbesc de un text pe care Nous trebuie să-l vadă. */
