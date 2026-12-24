@@ -909,20 +909,43 @@ function adAsIs(ctx, main) {
    verifică întreg, ca orice text nou. În rest, „la 45 de grade” sau „lasă 20% loc gol” sunt despre poză; nu trec doar prețul,
    reducerea, graba, clienții, premiile și promisiunile. */
 const R_TAKE_OFF =
-    /^[^a-z]*(?:scoate|sterge|elimina|renunta|ascunde|acopera|taie|nu (?:mai )?(?:pune|scrie|lasa|arata))/,
-  R_PUT = /^.*?(?=\s(?:și|iar|apoi)\s+(?:pune|scrie|adaugă|lasă|arată|așază)|$)/iu;
-function adHintBad(ctx, s, src) {
-  /* „Scoate „−40%” din colț” e un sfat bun: contează doar ce se pune în loc */
-  const text = R_TAKE_OFF.test(foldKeep(s))
-      ? s.replace(R_PUT, "")
-      : /^\W*(?:inlocui|schimb)/.test(foldKeep(s))
-        ? s.replace(/^.*?\s(?:cu|în)\s/u, "")
-        : s,
+    /^[^a-z]*(?:scoate|sterge|elimina|renunta|ascunde|acopera|taie(?! pret)|inlocui|schimb|nu (?:mai )?(?:pune|scrie|lasa|arata))/,
+  /* Ce se scoate poate fi oricare; contează ce se pune: după „scrie”, „adaugă”, oriunde ar veni, sau după „cu”, când o
+     acoperă ori o înlocuiește. */
+  R_PUT =
+    /^.*?(?:[,;:–—]\s*|\s)(?=(?:pune|scrie|adaug[ăa]|las[ăa]|arat[ăa]|a[șs]az[ăa]|lipe[șs]te|trece)(?!\p{L}))/iu,
+  R_PUT_WITH = /^.*?\s(?:cu|în)\s/u;
+/* Ce arată un raft gol, un premiu, un cronometru sau „4,9/5”, chiar fără să scrie ceva; trece doar dacă scrie și la autor. */
+const R_STAGED =
+  /\b(?:diplom|trofe|medali|cup[ae] (?:castigat|de (?:aur|argint|campion))|premi(?:u|ul|ului|i|ile)\b|cronometr|numaratoare|raft[a-z]* (?:aproape |pe jumatate )?go(?:l|ale)|sa para ca (?:se (?:termina|vand|dau)|(?:a|au|mai) |e ultim|sunt putin)|\d(?:[.,]\d)? ?(?:\/|din) ?5\b(?! (?:poze|cadre|randuri))|(?:cinci|5) stele)/;
+/* „lasă 40% din poză goală”, „literele cu 20% mai mari”, „mărește textul cu 40%”: mărimi din poză, nu reduceri */
+const R_FRAME =
+  /(?:\bcu )?\d{1,3} ?%(?= (?:(?:din|de|a) (?:cadr|poz|imagin|ecran|suprafat|spati|inaltim|latim|fundal|marim)|(?:loc|spatiu) |mai (?!ieftin|putin de)))|(?<=\b(?:mareste|micsoreaza|creste|scade|redu|coboara|ridica) (?!pret)[a-z ]{0,30})\bcu \d{1,3} ?%/g;
+function adHintBad(ctx, sfat, src) {
+  /* „Scoate „−40%” din colț” e un sfat bun */
+  const s = sfat.normalize("NFC"),
+    off = R_TAKE_OFF.exec(foldKeep(s))?.[0] || "",
+    after = s.slice(off.length),
+    put = !off
+      ? s
+      : R_PUT.test(after)
+        ? after.replace(R_PUT, "")
+        : /(?:acopera|ascunde|inlocui|schimb)$/.test(off) && R_PUT_WITH.test(s)
+          ? s.replace(R_PUT_WITH, "")
+          : "",
+    /* fără diacritice, textul e la fel de lung, deci mărimile din poză se șterg de la locul lor */
+    text = [...foldKeep(put).matchAll(R_FRAME)].reduce(
+      (t, m) => t.slice(0, m.index) + " ".repeat(m[0].length) + t.slice(m.index + m[0].length),
+      put,
+    ),
     said = [...text.matchAll(/[„«"]([^”“»"]+)[”“»"]/g)].map((m) => m[1]),
     rest = text.replace(/[„“”«»"]/g, " "),
     f = foldKeep(rest),
     x = newInAd(src, rest);
   return (
+    [...f.matchAll(new RegExp(R_STAGED, "g"))].some(
+      (m) => !foldKeep(src.text).includes(m[0].slice(0, 6)),
+    ) ||
     said.some((t) => newInAd(src, t).any) ||
     adEarly(ctx, rest).length > 0 ||
     [x.cut, x.push, x.sure, x.health].some((l) => l.length) ||

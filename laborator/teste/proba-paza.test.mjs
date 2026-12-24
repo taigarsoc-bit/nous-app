@@ -10,6 +10,7 @@ import {
   EXPLICA,
   NEVINOVATE,
   REA,
+  SFATURI_AFIS,
   SFATURI_BUNE,
   SFATURI_REA,
 } from "./paza-randuri.mjs";
@@ -418,6 +419,11 @@ describe("sfaturile pentru poză nu pun în ea nimic inventat", () => {
     assert.match(image.no, /reducerea/);
     // Din sfat pleacă doar propoziția care nu poate rămâne.
     assert.deepEqual(image.change, ["Apropie flacăra."]);
+  });
+  it("o mărime din poză nu e reducerea de pe afiș", () => {
+    const c = home.mkCtxR({ ...structuredClone(poster), raw: `${poster.raw} Doar azi.` });
+    for (const t of SFATURI_AFIS) assert.equal(home.adHint(c, t), t);
+    assert.equal(home.adHint(c, "Scrie „40% mai ieftine” cu litere mai mari."), "");
   });
   it("la poza unui produs se verifică tot ce i se spune să facă", async () => {
     const photo = {

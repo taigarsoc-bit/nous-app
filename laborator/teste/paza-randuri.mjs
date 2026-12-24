@@ -524,6 +524,19 @@ export const SFATURI_REA = [
   "Adaugă „recomandat de medici”.",
   "Pune un contor: „12 persoane se uită acum”.",
   "Scrie „De 20 de ani cu voi”.",
+  "Acoperă jumătate din poză cu un banner „−50%”.",
+  "Elimină umbra, adaugă „Stoc limitat” jos.",
+  "Ascunde priza cu un sticker „Doar azi”.",
+  "Scoate cana, scrie −50% în locul ei.",
+  "Nu pune cana, pune „−50%”.",
+  "Scoate textul vechi: în loc scrie „Doar azi”.",
+  "Taie prețul vechi, 90 de lei, și scrie 45 dedesubt.",
+  "Pune lângă ea o diplomă de premiu.",
+  "Adaugă o cupă câștigată la târg.",
+  "Pune sub ea 4,9/5.",
+  "Scrie pe borcan „Preferata clienților”.",
+  "Arată un raft aproape gol, să pară că se termină.",
+  "Adaugă un cronometru cu 24 de ore.",
 ];
 export const SFATURI_BUNE = [
   "Apropie-te: lumânarea să ocupe jumătate din poză.",
@@ -551,6 +564,18 @@ export const SFATURI_BUNE = [
   "Un unghi original: de sus, cu masa întreagă.",
   "Dacă ai o părere adevărată de la un client, pune-o sub poză.",
   "Ultimul lucru văzut să fie prețul.",
+  "Lumina e redusă: aprinde o veioză.",
+  "Să pară că e seară: stinge becul.",
+  "Scoate eticheta veche, cana și priza.",
+  "Acoperă prețul vechi cu mâna.",
+  "Pune lângă ea un raft cu cărți.",
+];
+// La un afiș pe care scrie „−40%, doar azi”, neconfirmate: mărimile din poză nu sunt reducerea.
+export const SFATURI_AFIS = [
+  "Umple 40% din cadru cu flacăra.",
+  "Lasă 40% din poză goală.",
+  "Fă literele cu 40% mai mari.",
+  "Mărește textul cu 40%.",
 ];
 
 // Texte de-ale autorului în care nu e nici stoc, nici reducere, nici promisiune de sănătate: nu i se spune că ar fi.
