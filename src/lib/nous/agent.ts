@@ -1,9 +1,11 @@
 import { entries, entryById } from "@/lib/nous/catalog";
 import {
+  asksVerdict,
   buyerSpeaks,
   knownUnanswered,
   maybeSells,
   ownLife,
+  ownWords,
   sellerAsks,
   sellersOnly,
   talksToNous,
@@ -801,7 +803,7 @@ function pickDeskEntry(desk: (typeof desks)[number], cue: string, body: string) 
 
 /* „Ultima dată când am fost fericit”, „mă simt ultimul om” și „i-am dat o a doua șansă” nu grăbesc pe nimeni. */
 const notUrgent =
-  /\bultim[a-z]+ (?:data|oara|vreme|perioada|timp|an|\d* ?ani|luni|film[a-z]*|episod[a-z]*|om)\b|\bultim[a-z]+ (?:la|din|pe) |\b(?:a doua|vreo|nicio|ce|am|are|avea|exista) (?:alta |o )?sans[ae]\b/g;
+  /\bultim[a-z]+ (?:data|oara|vreme|perioada|timp|an|\d* ?ani|luni|film[a-z]*|episod[a-z]*|om|clip[ae])\b|\bultim[a-z]+ (?:la|din|pe) |\b(?:a doua|vreo|nicio|ce|am|are|avea|exista) (?:alta |o )?sans[ae]\b/g;
 
 function runDesk(desk: (typeof desks)[number], folded: string, body: string): AgentReport {
   const read = desk.id === "pierdere" ? folded.replace(notUrgent, " ") : folded;
@@ -1957,6 +1959,7 @@ const everyday = new Set([
   "casa",
   "comportament",
   "consum",
+  "costa",
   "cred",
   "crede",
   "critica",
@@ -2306,7 +2309,7 @@ function lawAsked(text: string) {
   const folded = fold(text);
   if (/^(?:si |dar )?de ce\b/.test(folded)) return true;
   if (plainQuestion(folded))
-    return mayNameLaw(text) && Boolean(questionName(text) || entryAsked(text));
+    return mayNameLaw(text) && Boolean(questionName(ownWords(text)) || entryAsked(ownWords(text)));
   return entries.some((entry) => folded.includes(fold(entry.title)));
 }
 
@@ -2548,6 +2551,9 @@ function humanReply(text: string) {
 }
 const filterNote =
   "Nicio lege nu spune cât o să vinzi. Pune textul sau poza în căsuță și o trec prin filtru.";
+/* „E bun textul: …?”, când nicio lege nu seamănă cu el: spunem ce lipsește ca să-l judecăm, nu că nu știm. */
+const judgeNote =
+  "E prea puțin text ca să-l judec. Pune în căsuță tot ce scrie în jurul lui și spune-mi într-un cuvânt cine îl citește, de exemplu „mirese”.";
 const notKnownToSeller = `La asta nu am încă un răspuns cu dovezi, deci nu ghicesc.\n\n${filterNote}`;
 /* „Ține la repetare” ar fi prea mult: o lege poate ține și pe un singur test foarte mare. La „mic” se spune de ce: altfel,
    un studiu cu efect mare, dar nerepetat, ar părea că mișcă puțin. */
@@ -2675,9 +2681,11 @@ function readText(
   if (unanswered && !manipulation.test(fold(text)))
     return {
       reply:
-        unanswered === "vânzare" && !aboutClips.test(fold(text))
-          ? notKnownToSeller
-          : humanReply(text),
+        unanswered !== "vânzare"
+          ? humanReply(text)
+          : aboutClips.test(fold(text))
+            ? clipNote
+            : notKnownToSeller,
       speech: "",
       task: text,
       findings: [],
@@ -2693,7 +2701,9 @@ function readText(
       ? "inoculare"
       : askTopic(text);
   const textBefore = previous.trim().length > 40;
+  const judged = asksVerdict(text) && !ownLife(ownWords(text));
   if (
+    !judged &&
     (confiding(fold(text)) || (talksToNous(text) && !textBefore)) &&
     !topicOpen(askedTopic) &&
     !manipulation.test(fold(text)) &&
@@ -2713,7 +2723,7 @@ function readText(
         !aboutLife(fold(text)) &&
         !noTopic &&
         mayNameLaw(text)
-      ? questionName(text) || askedTopic
+      ? questionName(ownWords(text)) || askedTopic
       : askedTopic;
   const siblings = topic ? topicSiblings(topic) : [];
   const namedEntry = siblings.length > 1 ? undefined : topic ? resolveTopic(topic) : undefined;
@@ -2733,6 +2743,7 @@ function readText(
   // O întrebare de vânzător la care nu avem răspuns: se spune, nu se deschide o lege după un cuvânt din titlu.
   if (
     aboutSelling(fold(text)) &&
+    !judged &&
     sellerAsks(text) &&
     !buyerAsks(fold(text)) &&
     !buyerSpeaks(text) &&
@@ -2805,7 +2816,11 @@ function readText(
   }
   const job = splitJob(text);
   const questionOnly =
-    !job.draft && isQuestion(text) && !adHook && sentencesOf(text).length <= 2 && text.length < 500;
+    !job.draft &&
+    (judged || isQuestion(text)) &&
+    !adHook &&
+    sentencesOf(text).length <= 2 &&
+    text.length < 500;
   const speech = job.draft || (questionOnly ? "" : text);
   const task = job.draft ? job.task : questionOnly ? text : "";
   if (speech && looksCut(speech)) {
@@ -2813,9 +2828,16 @@ function readText(
   }
   const reading = speech ? consult("", speech) : consult(task, "");
   const read = reading.kind === "answer" || reading.kind === "guard" ? reading.findings : [];
-  const findings = questionOnly ? read.filter((item) => answersAsk(item, text)) : read;
+  // La „ce zici de textul: …” se citește textul, dar rămâne doar ce împinge în el: graba, frica, „toți au deja”. Cuvântul
+  // „clip” nu ține pe nimeni în fața ecranului.
+  const pushes = reading.kind === "answer" ? reading.agents : [];
+  const fits = (item: Finding) =>
+    judged
+      ? pushes.some(({ hit, id, entry }) => hit && id !== "atentie" && entry === item.entry)
+      : answersAsk(item, text);
+  const findings = questionOnly ? read.filter(fits) : read;
   if (questionOnly) {
-    const named = entryAsked(text);
+    const named = entryAsked(ownWords(text));
     if (named) {
       const hit: Finding = {
         entry: named,
@@ -2839,6 +2861,8 @@ function readText(
     return { reply: holdAnswer(), speech, task: task || text, findings };
   }
   if (reading.kind === "guard") return { reply: reading.text, speech, task, findings };
+  if (judged && questionOnly && findings.length === 0)
+    return { reply: judgeNote, speech: "", task: text, findings };
   if (convinceAsk(text) && findings.length === 0) {
     const picked = ["usa-in-usa", "reciprocitate", "norme-dovada"]
       .map((id) => entryById.get(id))

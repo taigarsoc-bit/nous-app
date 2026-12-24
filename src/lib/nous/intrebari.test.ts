@@ -479,6 +479,111 @@ describe("de la întrebare la lege", () => {
     );
   });
 
+  it("un subiect după „despre” nu ia locul întrebării, nici cu virgulă în loc de punct", () => {
+    for (const [ask, law] of [
+      ["Fac un clip despre cât costă un clip, ce titlu pun?", "titlu-simplu"],
+      ["Fac un clip despre cât costă o nuntă, cum îl încep?", "gol-curiozitate"],
+      ["fac un clip despre bunica mea, cum il incep?", "gol-curiozitate"],
+      ["fac un clip despre o drujba, cum il incep?", "gol-curiozitate"],
+      ["fac un video despre lacul care a plecat, ce titlu ii pun?", "titlu-simplu"],
+      ["Scriu un articol despre cât costă o reclamă pe Google, cum îl încep?", "gol-curiozitate"],
+      ["fac un clip despre o dieta, ce titlu pun?", "titlu-simplu"],
+      ["fac un clip despre cum slabesc, cum il incep?", "gol-curiozitate"],
+      ["Scriu o carte despre vânzări, ce titlu îi pun?", "titlu-simplu"],
+      ["Fac un vlog despre mutarea la țară, ce titlu îi dau?", "titlu-simplu"],
+      ["fac un documentar despre un sat, ce titlu ii pun?", "titlu-simplu"],
+      ["Fac o reclamă despre paturi din lemn, ce titlu pun?", "titlu-simplu"],
+      ["fac un tutorial despre cum postezi pe facebook, ce titlu ii dau?", "titlu-simplu"],
+      // Cine face un clip despre dietă nu vorbește de dieta lui.
+      ["clip cu un meniu de 1500 de calorii, cum il incep?", "gol-curiozitate"],
+      ["clip despre cum tin dieta, cum il inchei?", "varf-final"],
+      // „Subiect” înseamnă și temă.
+      ["alt subiect: clientul zice ca e prea scump, ce ii spun?", "scump-si-bun"],
+      ["alt subiect: cat de lung sa fie clipul?", "pestisorul-auriu"],
+      ["trec la alt subiect: pun muzica in clip?", "coloana-sonora"],
+      ["revin la subiectul de ieri: fac trei pachete de pret?", "pachetul-mediu"],
+      ["Schimbăm subiectul: cum cer bani în avans?", "pretext-gol"],
+    ] as const)
+      assert.equal(opened(ask)[0], law, `${ask} [${opened(ask)}]`);
+  });
+
+  it("ce scrie omul în text contează: după două puncte sau între ghilimele poate sta chiar întrebarea", () => {
+    for (const [ask, law] of [
+      ["Titlul ofertei: scriu reducerea în lei sau în procente?", "reducere-in-lei"],
+      ["Textul reclamei: scriu că e transport gratuit?", "zero-lei"],
+      ["Textul reclamei: scriu un defect al produsului?", "minus-recunoscut"],
+      ["textul reclamei: pun recenzii de la clienti?", "primele-recenzii"],
+      ["Titlul anunțului: scriu că sunt ultimele bucăți?", "scarcitate"],
+      ["titlul reclamei: pun pretul 49 de lei sau 50 de lei?", "cifra-din-stanga"],
+      ["textul mailului: ii dau un cod de reducere?", "cod-nefolosit"],
+      ["Titlu: scriu că oferta expiră vineri?", "termen-limita"],
+      ["Scriu „ultimele 3 bucăți rămase în stoc” în titlu, e bine?", "scarcitate"],
+      ["Scriu în titlu „mai sunt 3 bucăți”?", "scarcitate"],
+      ["Merge titlul „transport gratuit la orice comandă”?", "zero-lei"],
+      ["Titlul „peste 500 de clienți mulțumiți” ajută?", "norme-dovada"],
+      ["Scriu în textul reclamei „garanție 30 de zile, banii înapoi”?", "retur-usor"],
+      ["Clientul zice „mă mai gândesc și revin”. Cum încep mesajul?", "reamintire-grabita"],
+      ["Clientul a zis „e prea scump pentru mine”. Cum îi încep răspunsul?", "scump-si-bun"],
+    ] as const)
+      assert.equal(opened(ask)[0], law, `${ask} [${opened(ask)}]`);
+    // Întreabă de titlu, dar legea despre ce promite titlul nu lipsește.
+    assert.equal(opened("E bun titlul „Ultima zi de reducere”?")[0], "titlu-simplu");
+    assert.ok(opened("E bun titlul „Ultima zi de reducere”?").includes("termen-limita"));
+    assert.equal(
+      opened("Ce zici de textul: Doar azi, ultimele locuri, nu rata șansa?")[0],
+      "scarcitate",
+    );
+  });
+
+  it("un text de judecat nu deschide legea unui cuvânt din el; fără o lege, spune ce îi lipsește", () => {
+    for (const ask of lines(`
+      E bun textul: Cât costă un clip de prezentare?
+      Ce zici de textul „Cât costă un clip de prezentare?”?
+      E bună deschiderea: Știi cât costă un clip?
+      scriu textul unei reclame pentru un avocat: clientul nu iti plateste? e bun?
+      E bun textul: Clientul nu plătește?
+      E bun textul: La ce rezoluție salvez clipul?
+      E bun sloganul: Pâine ca la bunica?
+      ce zici de textul: Clientul anulează în ultima clipă. Ce fac?`)) {
+      assert.deepEqual(opened(ask), [], ask);
+      assert.match(readTurn(ask).reply, /^E prea puțin text ca să-l judec\./, ask);
+      assert.deepEqual(lawsFor(ask, ["inca-unul"]), [], ask);
+    }
+    assert.equal(
+      opened("Ce zici de hook-ul „Cât costă un clip de prezentare?”?")[0],
+      "titlu-simplu",
+    );
+    assert.equal(opened("E bun hook-ul: Cât costă o casă?")[0], "gol-curiozitate");
+    // „Costă” nu e cercetătorul Costa.
+    assert.deepEqual(opened("Cât costă o casă?"), []);
+    // Mesajul primit de la cineva apropiat nu e un text de corectat.
+    assert.doesNotMatch(
+      readTurn("Ce zici de mesajul lui: nu mai vreau să te văd?").reply,
+      /prea puțin text/,
+    );
+  });
+
+  it("o întrebare-model schimbă ordinea numai când vorbește de același lucru", () => {
+    for (const [ask, law] of [
+      ["zic pretul in public pe instagram?", "cost-ascuns"],
+      ["de ce sa scriu pretul in reclama pe facebook?", "cost-ascuns"],
+      ["oamenii intreaba pretul in comentarii, il scriu acolo?", "cost-ascuns"],
+      ["meniu cu 5 pizza sau cu 25?", "protocol-optiuni"],
+      ["Ce pun în meniul de pe site?", "protocol-optiuni"],
+      ["pun pretul la inceput sau la final?", "cifra-indrazneata"],
+      ["arat produsul scump primul?", "ancorare"],
+      ["ce culoare aleg pentru reclama?", "paleta-de-culori"],
+      ["cum opresc clientii sa plece de la abonament?", "letargia-abonatului"],
+      ["Cum inchei clipul: cu o intrebare sau cu un indemn?", "varf-final"],
+      ["spun un pret exact sau rotund la negociere", "suta-rotunda"],
+      ["Repet același mesaj în mai multe reclame?", "adevar-iluzoriu"],
+      ["Tai din produse?", "protocol-optiuni"],
+      ["cum raspund cand zic ca clipul e scump?", "scump-si-bun"],
+      ["Întrebare: pun prețul în postare?", "cost-ascuns"],
+    ] as const)
+      assert.equal(opened(ask)[0], law, `${ask} [${opened(ask)}]`);
+  });
+
   it("întâi vine legea care are o întrebare apropiată, nu una care vorbește doar de același subiect", () => {
     for (const [ask, law] of [
       ["cum cer recenzii?", "cerere-de-aproape"],
