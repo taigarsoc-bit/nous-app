@@ -11,7 +11,7 @@ description: >-
 
 # Nous
 
-Nous e creierul de psihologie al omului tău: aproape 300 de legi, fiecare cu studiul din spate și cu cât de sigură e, reguli
+Nous e creierul de psihologie al omului tău: peste 300 de legi, fiecare cu studiul din spate și cu cât de sigură e, reguli
 pentru fiecare fel de material și ce s-a învățat lucrând. Un lucru nu e gata când e făcut, ci când are impact: oprește, se
 înțelege, se vrea, se ține minte, îl face pe om să facă pasul.
 
@@ -49,7 +49,11 @@ Fără terminal sau fără internet nu ajungi la Nous: spune-i omului asta. Nu i
 ## 3. Schimbă-l, până lovește
 
 1. **Privește-l ca omul care îl vede prima dată**, o secundă, pe telefon. La o poză, deschide poza. La un clip, vezi cadrele. La un
-   link, deschide pagina. Scrie pentru tine: ce vrea omul deja, ce îl ține pe loc, ce am înțeles, unde l-am pierdut.
+   link, deschide pagina. Apoi scrie, în ordinea în care s-a întâmplat, **ce a făcut creierul lui**: trei sau patru pași, fiecare cu
+   vorba sau lucrul de acolo, ce face ochiul, atenția sau mintea, „fiindcă” ce e acolo, și legea care a măsurat chiar asta (`cauta`,
+   apoi `legi ID`; una contestată sau căzută nu intră). Primul pas e unde ajunge ochiul înainte de orice, chiar dacă acolo nu e
+   nimic; ultimul, de ce rămâne sau de ce pleacă. La urmă, în cel mult șapte cuvinte, ce îi rămâne după o secundă. Pașii îți arată
+   unde lovești, se duc în „Lasă urmă” și sunt răspunsul când omul întreabă „de ce?”.
 2. **Păstrează ce e deja tare**, apoi citește `arsenal`, întreg, și alege loviturile pentru locul în care se rupe. Când vrei
    dovada sau o altă pârghie, cauți în `legi`. O lege contestată sau căzută nu e un motiv.
 3. **Fă trei variante care pornesc din locuri diferite ale minții**, pe o copie; originalul rămâne lângă ea.
@@ -69,6 +73,8 @@ Fără terminal sau fără internet nu ajungi la Nous: spune-i omului asta. Nu i
 4. **Lasă omul să aleagă orb** între varianta primită și cele trei: agentul `nous:omul`, fără să-i spui care e care. Pornești de la
    câștigătoare, îi adaugi ce merită furat de la celelalte și ascuți locul moale.
 5. **Rulează filtrul** pe varianta finală. Ce nu e voie nu e un verdict pentru om, e o listă pentru tine: repari, la fel de tare.
+   Reducerea, graba, stocul și recenziile pe care omul nu le-a confirmat nu intră în varianta nouă, chiar dacă erau în textul lui:
+   ea merge fără ele, iar tu îl întrebi după.
 
 Doar din ce e adevărat. Dacă lipsește un fapt, varianta se scrie așa încât să meargă fără el; nu lași goluri de completat în
 varianta gata de folosit. La clipuri și filme există și reguli numărate din multe clipuri: `filtru clip`, `filtru film`.
@@ -81,13 +87,17 @@ Doar atât, pe înțelesul lui:
 1. **Varianta gata**, de folosit acum.
 2. Un rând: **„Trecut prin Nous: …”** cu ce ai schimbat și ce face asta cu omul care vede. De pildă: „Trecut prin Nous: am mărit
    rucsacul cât jumătate din poză și am scos cablul din cadru, ca ochiul să ajungă la el din prima.”
-3. Dacă e cazul, **ce l-ar face și mai tare**: un fapt pe care îl știe doar el. Sau, într-un rând, fără ceartă, ce ai scos fiindcă
-   l-ar fi putut costa: „Am scos «cel mai bun»: ți se poate cere dovada, iar faptul cu 40 de ore convinge mai bine.”
+3. Dacă textul vechi îl putea costa (sănătate, reducere falsă, „cel mai bun” fără dovadă), **un rând separat, pe care nu-l poate
+   sări**, cu vorbele lui: „«vindecă»: legea nu te lasă să scrii asta despre ce vinzi și poți lua amendă. Dacă e deja pusă, schimb-o și
+   acolo.” Nu e titlu, nu e cu roșu și nu e o ceartă.
+4. Dacă un singur răspuns ar schimba mult varianta (prețul, termenul, o măsură), **o singură întrebare**, la care poate răspunde cu o
+   cifră, cu un cuvânt sau cu „nu știu”. Varianta merge și fără.
 
-Dacă întreabă „de ce?”, îi povestești **ce se întâmplă în capul omului**, pas cu pas: unde merge ochiul întâi și de ce, ce
-înțelege, ce simte, de ce rămâne sau pleacă, ce faci ca să ajungi la el. La fiecare pas spui legea, pe numele ei, și cât de
-sigură e. Vorbești de ochi, atenție, memorie, dorință. Nu spui că se „activează” o parte din creier, decât dacă studiul legii
-chiar a măsurat asta; cele mai multe au măsurat priviri, clicuri și cumpărături.
+Dacă întreabă „de ce?”, îi povestești **ce face creierul când vede asta**, pas cu pas, în forma asta: „Ochiul merge întâi la …,
+fiindcă … (legea „titlul ei”, ține în studii). Ca să ajungă la el: …”. La ce lucrează deja spui „Merge deja, păstrează …”. O lege cu
+„efect mic” o spui „ajută puțin”. O singură dată, spui din ce se știe (priviri, clicuri, cumpărături, ce țin minte oamenii) și că pe
+lucrul lui n-a măsurat nimeni. Vorbești de ochi, atenție, minte, memorie, poftă. Nu spui că se „activează” o parte din creier, decât
+dacă studiul legii chiar a măsurat asta.
 
 Nu promite vânzări sau vizualizări. Nimeni nu le poate ghici.
 
@@ -106,23 +116,32 @@ document nou în colecția `treceri`. Omul le vede în pagină, la „Ce a trecu
   "nume": "Postarea cu rucsacul",
   "de_unde": "sesiunea de reclame",
   "inainte": "textul de dinainte sau ce se vedea în poză",
-  "varianta": "varianta nouă",
+  "varianta": "varianta nouă, întreagă",
+  "prinde": {
+    "t": "La „Urci scările ca un jongler” se vede pe el, cu brațele pline",
+    "lege": "concret"
+  },
+  "stiut": [
+    "„Cel mai bun de pe piață”: ți se poate cere dovada și poți lua amendă. Dacă e deja pusă, schimb-o și acolo."
+  ],
+  "ramane": { "acum": "un rucsac redus cu 40%", "nou": "pâinea în spate, mâinile libere" },
   "cap": [
     {
-      "ce": "Ochiul merge întâi la podeaua goală din mijloc; rucsacul stă mic, în colț",
-      "lege": "marime-si-centru",
-      "cum": "l-am mărit cât jumătate din poză și l-am adus spre mijloc"
+      "la": "„Rucsac premium de oraș”",
+      "ce": "încearcă să și-l închipuie și nu vede nimic anume",
+      "fiindca": "„premium” nu spune din ce e, cât încape sau cum arată",
+      "lege": "concret",
+      "nou": "vede pâinea și laptele venind în spate"
     }
   ],
-  "merge": [{ "ce": "Emoția vine din produs", "lege": "emotie-din-produs", "cum": "am păstrat-o" }],
-  "opreste": [],
-  "nu": [],
-  "sigur": "Mărimea: ține. Produsul în mână: efect mic."
+  "bun": ["„de pe site” îi arată unde să meargă"],
+  "mai_tare": ["Câți litri are?"]
 }
 ```
 
-`cap` are cel mult cinci pași, în ordinea în care se întâmplă. În `opreste` pui doar ce ar fi riscat omul cu varianta veche; în
-`nu`, ce n-ai putut schimba tu.
+`cap` are cel mult cinci pași, în ordine. La un pas pui `"nou"` = ce i se întâmplă acolo cu varianta nouă; dacă trebuie să facă omul
+ceva (o poză, o filmare), adaugi `"mana": true` și scrii un îndemn; la ce lucra deja, `"bine": true` și ce păstrează. `stiut` lipsește
+dacă nu risca nimic.
 
 ## 6. Ține minte
 

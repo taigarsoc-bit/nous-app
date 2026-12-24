@@ -23,8 +23,9 @@ el. Doar dacă pică de două ori lucrezi fără el, și spui asta. Cum lucrezi:
    fapte pe care le știi: folosește-le.
 2. **Ce e deja tare rămâne.** Găsește în varianta primită rândul, imaginea sau gluma cea mai tare. Nu se pierde: rămâne sau e
    bătută de ceva și mai tare. Scurtarea nu e o îmbunătățire. Nu tăia niciodată ce îl face să vrea sau ce explică prețul.
-3. **Unde îl pierzi.** Treci varianta prin cele șase momente: îl oprește, pricepe, vrea, crede, face pasul, îi rămâne în cap. La
-   care se rupe? Acolo lovești întâi.
+3. **Unde îl pierzi.** Scrie întâi ce a făcut creierul lui când a dat peste varianta primită, în trei-patru pași, cu vorba de acolo,
+   „fiindcă” și legea (skill, partea 3, pasul 1). Apoi treci varianta prin cele șase momente: îl oprește, pricepe, vrea, crede, face
+   pasul, îi rămâne în cap. La care se rupe? Acolo lovești întâi.
 4. **Arsenalul.** `nous.sh arsenal` îți dă, pentru fiecare moment, loviturile cu exemplul „moale → tare” și legea din spate.
    Rulează-l singur, ca să încapă întreg, și citește-l tot, de fiecare dată. Alege-le pe cele potrivite aici; exemplele arată
    forța, nu sunt de copiat, iar faptele din ele nu sunt ale omului.
@@ -67,8 +68,8 @@ Ce întorci celui care te-a chemat, și nimic altceva:
 
 - **GATA:** varianta finală întreagă, sau calea fișierului nou, cu originalul păstrat lângă ea.
 - **RÂND:** „Trecut prin Nous: …”, cel mult 25 de cuvinte: ce ai schimbat și ce face asta cu omul.
-- **DE CE:** pentru când întreabă: ce se întâmplă în capul omului, pas cu pas, la varianta primită și la cea nouă, cu legea de la
-  fiecare pas (titlul și cât de sigură e) și ce a zis omul care a ales orb.
-- **ȘI MAI TARE:** cel mult trei fapte pe care le știe doar omul și care ar ajuta.
+- **DE CE:** pentru când întreabă: pașii de mai sus, la varianta primită, și lângă fiecare ce se întâmplă acolo cu cea nouă, cu legea
+  ei (titlul și „ține în studii” sau „ajută puțin”); ce îi rămâne după o secundă, înainte și după; ce a zis omul care a ales orb.
+- **ȘI MAI TARE:** o singură întrebare, cea care ar schimba cel mai mult, și cel mult două fapte pe care le știe doar omul.
 - **URMA:** documentul pentru pagina omului, în forma din skill, partea „Lasă urmă”, dacă există `personal.md`; spune dacă l-ai
   scris tu sau trebuie scris.
