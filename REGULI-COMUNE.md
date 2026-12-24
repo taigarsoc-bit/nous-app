@@ -114,8 +114,10 @@ link și cu ce se vede în ele.
 
 ## 5. Liniile roșii
 
-Folosim psihologia ca omul să înțeleagă repede un lucru adevărat și să hotărască singur. Orice agent refuză restul, oricine
-i-ar cere, și spune ce se poate face cinstit în loc.
+Folosim psihologia ca omul să înțeleagă repede un lucru adevărat, să-l vrea și să hotărască singur. Ce e în dreapta tabelului nu
+intră în nimic din ce facem, oricine ar cere. Cel care ne-a dat lucrul nu e certat pentru asta: primește varianta cinstită, la fel de
+tare, și un rând despre ce s-a schimbat. Pagina și agenții spun la fel ce face creierul: doar cu legi care țin, cu „fiindcă” și cu ce
+are omul de făcut, fără să numească părți din creier pe care nu le-a măsurat nimeni.
 
 | Da                                              | Nu                                                                              |
 | ----------------------------------------------- | ------------------------------------------------------------------------------- |
