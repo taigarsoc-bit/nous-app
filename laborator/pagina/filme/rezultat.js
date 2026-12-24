@@ -479,7 +479,6 @@ function secYt(doc, live) {
 }
 
 /* ---------- după publicare: cifrele de la YouTube și unde cade linia ---------- */
-const curveTimes = (t) => (String(t || "").match(/\d{1,2}(?::\d{2}){1,2}/g) || []).length;
 function parseCurveF(t) {
   const o = [];
   for (const m of String(t || "").matchAll(

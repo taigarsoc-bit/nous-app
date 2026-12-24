@@ -36,17 +36,6 @@ atlasFrom("nous_atlas.json")
       '<div class="empty">Legile nu s-au încărcat. Reîncarcă pagina.</div>';
   })
   .finally(() => S.atlasReady());
-function atlasIndex() {
-  return ATLAS.filter(
-    (e) =>
-      e.domain !== "protocol" ||
-      /gol-curiozitate|kuleshov|o-singura-fata|protocol-generare|efect-adormit|inca-unul|protocol-fluenta|protocol-testare|amplificare-vizuala/.test(
-        e.id,
-      ),
-  )
-    .map((e) => `${e.id} | ${e.title} | ${e.kicker} | ${stOf(e)[0]}`)
-    .join("\n");
-}
 const studiesHtml = (e) =>
   (e.protocols || []).length
     ? `<div class="scroll"><table class="stack"><thead><tr><th>Studiul</th><th>Câți</th><th>Ce a ieșit</th><th>Statut</th></tr></thead><tbody>${e.protocols.map((p) => `<tr><td>${esc(p.cite)}</td><td>${esc(p.n)}</td><td>${esc(p.result)}</td><td><span class="${stStudy(p)[1]}">${esc(stStudy(p)[0])}</span></td></tr>`).join("")}</tbody></table></div>`

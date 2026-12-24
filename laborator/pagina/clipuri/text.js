@@ -17,10 +17,6 @@ const flatR = (s) =>
   " ";
 const hasPh = (f, p) => f.includes(flatR(p));
 const startsPh = (f, p) => f.startsWith(flatR(p));
-const findAny = (s, list) => {
-  const f = flatR(s);
-  return list.find((p) => hasPh(f, p)) || null;
-};
 const NOTE_LABELS = new Set([
   "vizual",
   "video",
@@ -510,7 +506,6 @@ function numbersIn0(sent) {
   }
   return found;
 }
-const countNumbers = (s) => numbersIn(s).length;
 /* g1: începutul */
 const G1_FILL = ["deci", "ok", "okay", "bun", "asa", "pai", "ei bine", "ei", "bine", "atunci"];
 const G1_ADDR = [
@@ -1088,22 +1083,6 @@ const G_META = {
   },
 };
 const G_JUDGE = ["g2", "g5", "g6", "g7", "g8", "g11", "g12", "g13"];
-const G_ALL = [
-  "g1",
-  "g2",
-  "g3",
-  "g4",
-  "g5",
-  "g6",
-  "g7",
-  "g8",
-  "g9",
-  "g10",
-  "g11",
-  "g12",
-  "g13",
-  "g14",
-];
 const PLATFORMS = [
   ["tiktok", "TikTok"],
   ["instagram", "Instagram"],

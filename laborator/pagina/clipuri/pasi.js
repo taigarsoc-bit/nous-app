@@ -417,9 +417,6 @@ async function contactSheet(frames) {
   imgs.forEach((im, i) => cx.drawImage(im, (i % cols) * w, Math.floor(i / cols) * h, w, h));
   return new Promise((r) => cv.toBlob(r, "image/jpeg", 0.7));
 }
-function thumbBlob(f) {
-  return f?.blob || null;
-}
 /* ---------- fișa psihologică, pentru orice fel de clip ---------- */
 const SHEET_PROMPT = (
   ctx,
