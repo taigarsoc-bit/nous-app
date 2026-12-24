@@ -55,17 +55,25 @@ function adStopItem(doc, r, { fix, mixed, live }) {
     ev = adLaw(r, doc.kind).ev;
   return `<li><b>${esc(M.bad)}</b>${mixed && ev !== "lege" ? ` <span class="tag">${esc(ev)}</span>` : ""}<div>${esc(upFirst(adDot(r.detail)))}${judged ? ' <span class="small">(citit de Claude)</span>' : ""}</div>${fix?.rewrite ? `<div><b>Mai bine:</b> ${esc(fix.rewrite)}</div>` : more ? `<div>${esc(more)}</div>` : ""}${k ? adTickHtml(doc, k, live) : ""}</li>`;
 }
+/* Ce mai pică la varianta nouă așa cum ajunge la oameni: cu răspunsurile puse în ea și cu ce scrie pe poză. Cât pe poză nu e
+   propus alt text, rămâne cel de acum. */
+function adLeft(doc) {
+  const R = doc.analysis?.rewrite,
+    x = adPieces(R)[0],
+    onImage = txtOf(R?.image?.text) || (adTexts(doc) || []).map((t) => t.t).join("\n");
+  return x ? adScore(doc, { ...(x === R.main ? adFilled(doc) : x), onImage }).left : null;
+}
 /* Spus liniștit: ce e, cum se repară și dacă varianta nouă l-a rezolvat deja. */
 function adStopBox(doc, live) {
   const bad = adStops(doc),
     n = bad.length,
-    next = adPieces(doc.analysis?.rewrite)[0]?.score,
-    /* se spune doar despre ce se poate număra din nou; ce judecă Claude nu s-a citit și în varianta nouă */
+    next = live ? null : adLeft(doc),
+    /* se spune doar despre ce se poate număra din nou; ce judecă Claude nu s-a citit și în varianta nouă, iar ce ține de toată
+       pagina (livrarea, returul, firma) nu se numără în bucata scrisă aici */
     done =
-      !live &&
       !!next &&
-      !(next.left || []).some((r) => r.stop) &&
-      bad.every((r) => rMeta(r.id, doc.kind).by !== "judecat" || r.num),
+      !next.some((r) => r.stop) &&
+      bad.every((r) => adHere(doc, r.id) && (rMeta(r.id, doc.kind).by !== "judecat" || r.num)),
     law = bad.filter((r) => adLaw(r, doc.kind).ev === "lege").length,
     mixed = law > 0 && law < n,
     from = mixed ? "lege sau de regula platformei" : law ? "lege" : "regula platformei",
@@ -190,8 +198,9 @@ function adPieceText(doc, x) {
 }
 /* legea din spatele unei variante: cea a primei lovituri; la analizele de dinainte, cea numită de Claude */
 const adPieceLaw = (x) => (x.hits || []).map(hitLaw).find(Boolean) || atlasById.get(x.law) || null;
-function adPiece(doc, x, i) {
+function adPiece(doc, own, i) {
   const R = doc.analysis.rewrite,
+    x = own === R.main ? adFilled(doc) : own,
     law = R.cap?.length && !i ? null : adPieceLaw(x),
     plus = x.plus || [],
     todo = adOpen(x),
@@ -239,13 +248,19 @@ function adChoice(doc, R, live) {
     blind = `A citit ${n}, fără să știe ${adOwn({ doc }) ? "care e a ta" : "cine le-a scris"}.`,
     /* vorbele lui sunt la persoana întâi: „m-am văzut la ușă” */
     stop = O.stop ? ` L-a oprit, cu vorbele lui: ${esc(adDot(adQuote(O.stop)))}` : "";
+  /* textul lui, întreg; la o pagină se poate să fi rămas doar primul ecran */
+  const mine = [[doc.head, adText(doc)].join("\n"), adWholePiece(adOwn({ doc }) || {})].map(flatR);
   if (O.win === "autor")
     return `<p><b>A câștigat varianta ta.</b> A ales-o${how} un om închipuit de AI. ${blind} ${
       R.due
         ? `Ce am fi ascuțit la ea n-a venit încă, deci mai sus e prima dintre cele noi.${more}`
-        : R.changed?.length
-          ? "Am păstrat-o și am schimbat doar ce scrie mai jos."
-          : "Am păstrat-o exact cum era."
+        : !adOwnKept(doc)
+          ? "Avea însă ceva care nu poate rămâne, deci cea de mai sus e scrisă din nou."
+          : R.changed?.length
+            ? "Am păstrat-o și am schimbat doar ce scrie mai jos."
+            : mine.includes(flatR(adWholePiece(R.main)))
+              ? "Am păstrat-o exact cum era."
+              : "Am păstrat-o și am umblat doar unde se putea strânge."
     }${stop}</p>`;
   return `<p>${
     R.due
@@ -273,9 +288,13 @@ function adCapHtml(R, title, now = "Acum") {
 /* Ce oprea varianta autorului și nu mai e în cea nouă. Se spune doar ce se poate vedea: o regulă numărată care acum trece sau,
    la una citită de Claude, cuvintele citate care au dispărut. */
 function adMended(doc, R) {
-  const x = R.main,
-    now = flatR(adWholePiece(x)),
-    left = new Set((x.score?.left || []).map((r) => r.id)),
+  const now = flatR(
+      [
+        adWholePiece(adFilled(doc)),
+        txtOf(R.image?.text) || (adTexts(doc) || []).map((t) => t.t).join("\n"),
+      ].join("\n"),
+    ),
+    left = new Set((adLeft(doc) || []).map((r) => r.id)),
     gone = (r) => {
       const q = [...adQuoted(r.detail).matchAll(/„([^”]*)”/g)].map((m) => flatR(m[1]));
       return q.length > 0 && q.every((t) => !now.includes(t));
@@ -380,7 +399,7 @@ function secRewriteR(doc, live) {
   if (!good.length)
     return `<p class="honest small"><b>Nicio variantă n-a trecut de verificare.</b> Toate spuneau lucruri pe care nu le-ai scris, deci nu ți le dau ca bune. Poți cere altele, sus, cu „Reia ce a picat”.</p>${adThrown(out)}`;
   const [first, ...others] = good.map(([x, i]) => adPiece(doc, x, i)),
-    own = R.omul?.win === "autor",
+    own = adOwnKept(doc),
     miss = (R.miss || []).filter(txtOf);
   return `${first}
  ${adChoice(doc, R, live)}
@@ -749,7 +768,14 @@ const adBar = (buttons) =>
 function adHalted(doc, steps) {
   const A = doc.analysis,
     limit = steps.some((k) => /limita de folosire/.test(A.state?.[k]?.m || "")),
-    names = steps.map((k) => rStep(k, doc.kind).toLowerCase()).join("; ");
+    names = steps
+      .map((k) =>
+        /* varianta e gata, a lipsit doar explicația ei */
+        k === "rewrite" && A.state?.rewrite?.s === "ok"
+          ? "de ce prinde varianta nouă"
+          : rStep(k, doc.kind).toLowerCase(),
+      )
+      .join("; ");
   return `<div class="gate ask"><b>${A.partial ? "Analiza s-a oprit la jumătate." : "Analiza nu e întreagă."}</b><div>${steps.length === 1 ? "N-a mers" : "N-au mers"} până la capăt: ${esc(names)}.${limit ? " Ai atins limita de folosire a lui Claude, deci continuă mai târziu." : ""} Ce e gata rămâne.</div>${adBar([`<button class="acc" data-rerun="failed" data-slug="${esc(doc.slug)}">${A.partial ? "Continuă analiza" : "Reia ce a picat"}</button>`])}</div>`;
 }
 function resumeBarR(doc) {

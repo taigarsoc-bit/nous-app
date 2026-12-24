@@ -760,7 +760,9 @@ document.addEventListener("click", async (e) => {
   const doc = findAd(k.slug);
   if (!doc) return;
   const R = doc.analysis?.rewrite,
-    piece = [R?.main, ...(R?.alts || [])][+(k.adCopy ?? k.adUse)];
+    at = +(k.adCopy ?? k.adUse),
+    /* cu răspunsurile de pe fișă, cum se și vede */
+    piece = at ? R?.alts?.[at - 1] : adFilled(doc);
   if (k.adCopy != null && piece) {
     const todo = adOpen(piece);
     return adCopy(
