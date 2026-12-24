@@ -51,7 +51,7 @@ function drawResult(doc, live) {
   if (!doc) {
     box.innerHTML = FARA()
       ? `<div class="card"><h2 style="margin-top:0">Aici apare rezultatul</h2><p class="small">După ce apeși „Pornește analiza”, vezi aici ce reguli numărate din text trec și ce reguli pică, fiecare cu explicația și sursa ei.</p></div>`
-      : `<div class="card"><h2 style="margin-top:0">Aici apare rezultatul</h2><p class="small">După ce apeși „Pornește analiza”, vezi aici, pe rând: scorul pe părți, varianta nouă, ce să schimbi întâi, psihologia lege cu lege (toate legile din atlas), ce a văzut în cadrele clipului, ce fac cei 100 de spectatori simulați, regulile generale și ce a învățat laboratorul. Detaliile stau strânse dedesubt.</p></div>`;
+      : `<div class="card"><h2 style="margin-top:0">Aici apare rezultatul</h2><p class="small">După ce apeși „Pornește analiza”, vezi aici, pe rând: varianta nouă, scorul pe părți, ce să schimbi întâi, psihologia lege cu lege (toate legile din atlas), ce a văzut în cadrele clipului, ce fac cei 100 de spectatori simulați, regulile generale și ce a învățat laboratorul. Detaliile stau strânse dedesubt.</p></div>`;
     return;
   }
   const A = isObj(doc.analysis) ? doc.analysis : {};
@@ -63,8 +63,8 @@ function drawResult(doc, live) {
   box.innerHTML = `<article class="card result" id="resCard" tabindex="-1">${live ? "" : switchHtml(doc)}<div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="margin:0">${esc(doc.name || doc.slug)}</h2><span class="small">${live ? "<b>analiza rulează acum</b>" : "ultima analiză"} · ${doc.draft ? "ciornă din" : "postat"} ${esc(doc.day || "")}${A.at ? " · analizat " + esc(A.at) : ""}</span></div>
  ${linksHtml(doc)}${doc.scriptFrom === "vidIQ" ? '<p class="honest small"><b>Scriptul a fost scos de Claude din descrierea vidIQ, nu lipit de tine.</b> Poate avea cuvinte greșite sau lipsă; verifică-l înainte să te iei după reguli.</p>' : ""}
  ${live ? stepsHtml(A) : oldBar(doc) + saveNote(A, doc) + retryBar(doc)}
- <div id="sec-score">${secScore(doc, live)}</div>
  <h3>Varianta nouă</h3><div id="sec-rewrite">${secRewrite(doc, live)}</div>
+ <div id="sec-score">${secScore(doc, live)}</div>
  <h3>Ce să schimbi întâi</h3><div id="sec-advice">${secAdvice(doc, live)}</div>
  <h3>Psihologia, lege cu lege (atlasul Nous)</h3><div id="sec-psych">${secPsych(doc, live)}</div>
  <h3>Ce a văzut în clip</h3><div id="sec-seen">${secSeen(doc, live)}</div>

@@ -160,7 +160,8 @@ describe("doi oameni pe același repo", () => {
     assert.equal((await dan.termina("Am notat o cerere.")).cum, "in-main");
     assert.equal(inMain("src/dan.txt").out, "O clientă.");
     const istoric = git(github, ["log", "-p", "--format=%an %ae %cn %ce%n%B", "main"]).out;
-    assert.doesNotMatch(istoric, /Numele Firmei|0722/);
+    // Numărul întreg: doar „0722” apare uneori din întâmplare în codurile lui Git.
+    assert.doesNotMatch(istoric, /Numele Firmei|0722 123/);
     assert.match(
       istoric,
       /^om 2 om2@nous\.invalid om 2 om2@nous\.invalid\nAm notat o cerere\.\n\n- Am scos numele\./m,
@@ -169,7 +170,7 @@ describe("doi oameni pe același repo", () => {
     assert.equal(git(dan.dir, ["log", "--format=%s", "origin/main..HEAD"]).out, "");
     dan.scrie("src/dan.txt", "Altă notă.\n");
     assert.equal((await dan.termina("Încă una.")).cum, "in-main");
-    assert.doesNotMatch(git(github, ["log", "-p", "main"]).out, /Numele Firmei|0722/);
+    assert.doesNotMatch(git(github, ["log", "-p", "main"]).out, /Numele Firmei|0722 123/);
   });
 
   it("nu urcă nimic până nu se știe ce nume nu au voie în repo", async () => {

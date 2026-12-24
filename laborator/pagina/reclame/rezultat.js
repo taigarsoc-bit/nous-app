@@ -765,7 +765,7 @@ const NUMS = (kind) => (isAny(kind) ? "După ce l-ai folosit: cifrele" : "După 
 function renderAdResult(doc, live) {
   if (!doc) {
     $("#resultBox").innerHTML =
-      `<div class="card"><h2 style="margin-top:0">Aici apare rezultatul</h2><p class="small">${FARA() ? "După ce apeși „Pornește analiza”, vezi aici ce nu e în regulă, după lege și după regulile platformelor, și ce repari întâi." : "După ce apeși „Pornește analiza”, vezi aici, pe rând: ce nu e în regulă și de ce, ce repari întâi, varianta nouă de copiat, ce schimbi la imagine și ce trebuie să poți dovedi. Detaliile stau strânse dedesubt."}</p></div>`;
+      `<div class="card"><h2 style="margin-top:0">Aici apare rezultatul</h2><p class="small">${FARA() ? "După ce apeși „Pornește analiza”, vezi aici ce merită schimbat, numărat din text: după lege, după regulile platformelor și după cum se citește." : "După ce apeși „Pornește analiza”, vezi aici, pe rând: varianta nouă de copiat, ce face creierul celui care o vede, ce schimbi la imagine, ce merită schimbat în cea de acum și ce trebuie să poți dovedi. Detaliile stau strânse dedesubt."}</p></div>`;
     return;
   }
   const A = isObj(doc.analysis) ? doc.analysis : {},

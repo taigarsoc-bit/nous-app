@@ -37,7 +37,7 @@ export function filmCases({ check, open, done, again, failed, analyse, film }) {
       const order = await tab.evaluate(() =>
         [...document.querySelectorAll("#resCard [id^=sec-]")].map((x) => x.id),
       );
-      assert.deepEqual(order.slice(0, 3), ["sec-score", "sec-open", "sec-advice"]);
+      assert.deepEqual(order.slice(0, 3), ["sec-open", "sec-score", "sec-advice"]);
       const seen = await tab.innerText("#sec-open");
       assert.match(
         seen,

@@ -26,13 +26,13 @@ const R_FORM = {
   name: ["Cum îi spui, ca s-o găsești mai târziu", "de ex. Rucsac, reclama de iarnă"],
   posted: "E deja publicată",
   intro:
-    "Spui ce vinzi, lipești textul, pui imaginea și apeși o singură dată. Afli dacă ceva te oprește s-o publici, ce repari întâi și primești varianta nouă, cu încă două, scrise doar din ce ai pus tu. Înainte să ți-o dea, o alege pe nevăzute un om închipuit de AI, între ele și a ta. Nu se publică nimic nicăieri. Textul și imaginile pleacă la Claude, din contul tău, și folosesc limitele tale: cam ",
+    "Spui ce vinzi, lipești textul, pui imaginea și apeși o singură dată. Primești întâi varianta mai puternică, gata de copiat, cu încă două idei, scrise doar din ce ai pus tu. O alege pe nevăzute un om închipuit de AI, dintre cele noi și a ta. Apoi vezi de ce prinde, ce face creierul celui care o vede și ce merită știut despre cea de acum. Nu se publică nimic nicăieri. Textul și imaginile pleacă la Claude, din contul tău, și folosesc limitele tale: cam ",
 };
 const R_FORM_G = {
   ...R_FORM,
   name: [R_FORM.name[0], "de ex. Rucsac, căutarea Google"],
   intro:
-    "Pui titlurile și descrierile pe care le ai, spui ce caută oamenii și ce pagină deschide reclama, apoi apeși o singură dată. Fiecare rând e numărat semn cu semn, afli ce nu primește Google și primești un set întreg: până la 15 titluri și 4 descrieri, fiecare în limita ei, scrise doar din ce ai pus tu. Nu se publică nimic nicăieri. Textul pleacă la Claude, din contul tău, și folosește limitele tale: cam ",
+    "Pui titlurile și descrierile pe care le ai, spui ce caută oamenii și ce pagină deschide reclama, apoi apeși o singură dată. Primești un set întreg, gata de copiat: până la 15 titluri și 4 descrieri, scrise doar din ce ai pus tu, fiecare numărat semn cu semn ca să încapă. Vezi și ce n-ar primi Google din cele de acum. Nu se publică nimic nicăieri. Textul pleacă la Claude, din contul tău, și folosește limitele tale: cam ",
 };
 const R_FORM_ANY = {
   what: [
@@ -47,7 +47,7 @@ const R_FORM_ANY = {
   name: ["Cum îi spui, ca să-l găsești mai târziu", "de ex. Mesajul pentru vecini"],
   posted: "L-am folosit deja",
   intro:
-    "Spui ce este și pentru cine, lipești textul sau pui imaginea și apeși o singură dată. Afli dacă ceva îl păcălește sau îl apasă pe om, ce nu se înțelege, ce repari întâi și primești varianta nouă, cu încă două, scrise doar din ce ai pus tu. Înainte să ți-o dea, o alege pe nevăzute un om închipuit de AI, între ele și a ta. Nu se trimite nimic nimănui. Textul și imaginile pleacă doar la Claude, din contul tău, și folosesc limitele tale: cam ",
+    "Spui ce este și pentru cine, lipești textul sau pui imaginea și apeși o singură dată. Primești întâi varianta mai puternică, gata de copiat, cu încă două idei, scrise doar din ce ai pus tu. O alege pe nevăzute un om închipuit de AI, dintre cele noi și a ta. Apoi vezi de ce prinde și ce face creierul celui care o primește. Nu se trimite nimic nimănui. Textul și imaginile pleacă doar la Claude, din contul tău, și folosesc limitele tale: cam ",
 };
 const rForm = (k) => (isAny(k) ? R_FORM_ANY : isSearch(k) ? R_FORM_G : R_FORM);
 const R_PICTURE = {
