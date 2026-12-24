@@ -712,15 +712,22 @@ function adCutHeld(doc, text, off = []) {
     real = ["r20", "r21"].every((id) => R.some((r) => r.id === id && r.ok && !r.na));
   return real ? "" : said;
 }
-/* ce așteaptă răspunsul autorului (reducerea, graba, stocul, recenziile) nu intră în varianta nouă, chiar dacă e în textul lui */
+/* ce așteaptă răspunsul autorului (reducerea, graba, stocul, recenziile) și ce trebuie să iasă, fiindcă n-are dovadă, nu intră în
+   varianta nouă, chiar dacă e în textul lui */
 function adEarly(ctx, text) {
   const list = { r22: R_HURRY, r23: R_STOCK, r29: R_VOICE };
-  return adAwait(ctx).flatMap((h) => {
+  const wait = adAwait(ctx).flatMap((h) => {
     const hit = h.id === "r20" ? adCutHeld(ctx.doc, text, h.off) : adPush(text, list[h.id])[0];
     return hit
       ? [`${h.name}, fără să fi spus tu dacă e așa: „${cut(adAsWritten(text, hit), 40)}”`]
       : [];
   });
+  return [
+    ...wait,
+    ...adStill(ctx, text).map(
+      (t) => `ce trebuia să iasă din textul tău, fără dovadă: „${cut(adAsWritten(text, t), 60)}”`,
+    ),
+  ];
 }
 /* O frază care aduce ceva în plus pleacă singură, dacă restul stă în picioare fără ea: omul are nevoie de o variantă, nu de un
    refuz. Nu pleacă un preț și nici o frază de care se leagă cea de după ea; dacă rămâne prea puțin, null. byRow: la un
@@ -729,7 +736,7 @@ const R_LEANS =
   /^[\s„"«]*(?:de aceea|asa ca|asa|asta|astea|ea|el|ele|ei|dar|iar|si|ori|sau|altfel|apoi|acolo|atunci|nici|doar ca|pentru ca|fiindca)(?![a-z])/;
 function adPrune(piece, brought, byRow) {
   const alone = (k, t) => brought({ head: "", body: "", act: "", [k]: t }).length > 0,
-    size = (x) => words(`${x.head} ${x.body}`).length,
+    size = (x) => words(x.body).length,
     rows = piece.body.split("\n").map((l) => (byRow ? [l] : splitLine(l))),
     all = rows.flatMap((parts, i) => parts.map((t, j) => ({ t, i, j }))).filter((x) => x.t.trim()),
     text = (gone) =>

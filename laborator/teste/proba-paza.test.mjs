@@ -218,3 +218,63 @@ describe("o frază care nu poate rămâne pleacă singură", () => {
     assert.equal(read(cake, { text }).no, undefined);
   });
 });
+
+describe("lauda autorului, fără dovadă, nu rămâne în varianta mai puternică", () => {
+  const RAW = "Cel mai bun rucsac din România. 20 de litri. 119 lei. Comandă de pe site.";
+  const praised = (raw = RAW, items = ["Cel mai bun rucsac din România"]) => {
+    const d = doc("reclama-text", "rucsac de oraș", raw, { now: "119" });
+    d.analysis.claims = { items: items.map((ce) => ({ ce, fel: "comparație", risc: "mare" })) };
+    return d;
+  };
+  const read = (d, text, titlu = "", cerere = "") =>
+    home.readPiece({ titlu, text, cerere }, home.mkCtxR(structuredClone(d)), null);
+  it("propoziția pleacă din variantă, iar restul rămâne", () => {
+    const y = read(
+      praised(),
+      "Cel mai bun rucsac din România. Mâinile rămân libere pentru chei. 119 lei.",
+    );
+    assert.equal(y.no, undefined);
+    assert.equal(y.body, "Mâinile rămân libere pentru chei. 119 lei.");
+    // Aceeași laudă, în titlu sau cu alte vorbe lângă ea.
+    const head = read(praised(), "Mâinile rămân libere. 119 lei.", "Cel mai bun rucsac de oraș");
+    assert.deepEqual([head.head, head.no], ["", undefined]);
+  });
+  it("dacă fără ea nu mai stă nimic în picioare, varianta cade", () => {
+    for (const text of [
+      "Cel mai bun rucsac, 119 lei.",
+      "Cel mai bun rucsac din România, 20 de litri.",
+    ])
+      assert.match(String(read(praised(), text).no), /fără dovadă: „Cel mai bun/, text);
+  });
+  it("faptele lui și lauda cu dovadă rămân", () => {
+    assert.equal(read(praised(), "20 de litri. Cel mult două drumuri. 119 lei.").no, undefined);
+    const sure = { ...praised(), confirm: { dovezi: true } };
+    assert.equal(read(sure, "Cel mai bun rucsac din România. 119 lei.").no, undefined);
+    // „100%” dintr-o laudă scoasă nu ia cu el bumbacul.
+    const pure = praised("Tricou 100% bumbac, cel mai bun, 100% garantat. 59 lei.", [
+      "cel mai bun, 100% garantat",
+    ]);
+    assert.equal(read(pure, "100% bumbac, moale. 59 lei.").no, undefined);
+  });
+  it("la „De știut” se spune, și mai ales dacă a rămas în varianta de copiat", () => {
+    const know = (body) => {
+      const d = praised();
+      d.analysis.rewrite = { main: { head: "", body, act: "" }, alts: [] };
+      return home.hCard(d).stiut;
+    };
+    const kept = know("Cel mai bun rucsac din România. 119 lei.");
+    assert.equal(kept.length, 1);
+    assert.match(kept[0], /„Cel mai bun rucsac din România”[^]*E și în varianta nouă: [^]*scoate/);
+    assert.match(know("Mâinile rămân libere. 119 lei.")[0], /Dacă e deja pusă, schimb-o/);
+  });
+  it("„−40%” nu trece drept rămas fiindcă arde 40 de ore", () => {
+    const d = structuredClone(candle);
+    d.raw += " Reducere 40%!";
+    const ctx = home.mkCtxR(d);
+    d.analysis.rules = ctx.chk.res.map((r) => ({ ...r, un: false, asks: undefined }));
+    d.analysis.rewrite = { main: { head: "", body: "Arde 40 de ore.", act: "" }, alts: [] };
+    const { stiut } = home.hCard(d);
+    assert.match(stiut.join(), /40%/);
+    assert.doesNotMatch(stiut.join(), /și în varianta nouă/);
+  });
+});

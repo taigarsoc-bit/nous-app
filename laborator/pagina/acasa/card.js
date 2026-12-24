@@ -459,9 +459,12 @@ function fKnow(doc) {
       .map((c) => adDot(c.ce).replace(/[.!\s]+$/, "")),
     ill = (t) => rFind(adFlat(t), R_HEALTH).length > 0,
     trade = fTrade(doc),
-    /* ce a rămas în varianta nouă e un fapt al lui, nu un risc */
+    /* o laudă rămasă în varianta nouă se spune cu atât mai mult: pe aceea o copiază */
     now = flatR(fNew(doc)?.copie || ""),
-    kept = (t) => now.includes(flatR(t).trim().split(" ").slice(0, 5).join(" ")),
+    /* „−40%” nu e în „arde 40 de ore”; ce așteaptă răspunsul lui n-a intrat oricum */
+    held = new Set(wait.values()),
+    kept = (t) =>
+      !held.has(t) && now.includes(` ${flatR(t).trim().split(" ").slice(0, 5).join(" ")} `),
     said = [];
   for (const t of [
     ...failed
@@ -472,7 +475,8 @@ function fKnow(doc) {
     if (
       trade &&
       !ill(t) &&
-      !kept(t) &&
+      /* o frază fără nicio laudă, rămasă în varianta nouă, e un fapt al lui, citat greșit de cine a judecat */
+      (!kept(t) || adLoud(t) || risky.some((r) => r.startsWith(t.replace(/…$/, "")))) &&
       ![...said, ...health].some((x) => flatR(x).includes(flatR(t)) || flatR(t).includes(flatR(x)))
     )
       said.push(t);
@@ -482,10 +486,19 @@ function fKnow(doc) {
     out.push(
       `${q(health.slice(0, 2))}: ${trade ? "legea nu te lasă să scrii asta despre ce vinzi. Poți lua amendă, iar un om bolnav ar putea amâna medicul." : "un om bolnav ar putea să creadă și să amâne medicul."}`,
     );
-  if (said.length)
+  if (said.length) {
+    const L = said.slice(0, 4),
+      one = L.length === 1,
+      still = L.filter(kept),
+      where = !still.length
+        ? now && (doc.kind === "altceva" || R_PAGES.includes(doc.kind))
+          ? `În varianta nouă nu ${one ? "mai e" : "mai sunt"}.`
+          : "Dacă e deja pusă, schimb-o și acolo."
+        : `${one ? "E" : still.length === L.length ? "Sunt" : `${q(still)} ${still.length === 1 ? "e" : "sunt"}`} și în varianta nouă: fără dovadă, scoate ${still.length === 1 ? "propoziția" : "propozițiile"}.`;
     out.push(
-      `${q(said.slice(0, 4))}: pentru ${said.length === 1 ? "asta" : "fiecare"} ți se poate cere dovada și poți lua amendă. ${now && (doc.kind === "altceva" || R_PAGES.includes(doc.kind)) ? `În varianta nouă nu ${said.length === 1 ? "mai e" : "mai sunt"}.` : "Dacă e deja pusă, schimb-o și acolo."}`,
+      `${q(L)}: pentru ${one ? "asta" : "fiecare"} ți se poate cere dovada și poți lua amendă. ${where}`,
     );
+  }
   const owes = (w) =>
     R_PAGES.includes(doc.kind) &&
     adFailed(A).some((r) => ["r19", "r36"].includes(r.id) && foldKeep(r.detail).includes(w));
