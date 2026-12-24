@@ -1,6 +1,10 @@
 // Filtrul din linia de comandă, pe texte inventate.
 import assert from "node:assert/strict";
-import { describe, it } from "node:test";
+import { spawnSync } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { after, describe, it } from "node:test";
 import { fromPage } from "../../laborator/construieste.mjs";
 import { raspunsuri, toate } from "../cauta.mjs";
 import { comune, radacini } from "../cuvinte.mjs";
@@ -18,6 +22,50 @@ const { askedInTests, sellersOnly } = fromPage(
     (name) => `@src/lib/nous/data/${name}`,
   ),
 );
+
+describe("ce primește filtrul", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "nous-filtru-"));
+  after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const unealta = path.join(import.meta.dirname, "../filtru.mjs");
+  const ruleaza = (args, input) =>
+    spawnSync(process.execPath, [unealta, "reclama-text", ...args], { input, encoding: "utf8" });
+  const cu = (nume, octeti, ...rest) => {
+    const file = path.join(dir, nume);
+    fs.writeFileSync(file, octeti);
+    return ruleaza([file, ...rest]);
+  };
+  const oprit = "Ceaiul nostru vindecă diabetul, garantat 100%! Doar azi, -70%.";
+  const mic = Buffer.from(`\uFEFF${oprit}`, "utf16le");
+  it("citește la fel textul salvat ca UTF-8 sau ca UTF-16", () => {
+    const bun = cu("utf8.txt", oprit);
+    assert.equal(bun.status, 0);
+    for (const id of ["r22", "r28"]) assert.match(bun.stdout, new RegExp(`^  ${id}\\. `, "m"));
+    const mare = Buffer.from(mic).swap16();
+    for (const [nume, octeti] of Object.entries({ mic, mare, semn: `\uFEFF${oprit}` }))
+      assert.equal(cu(`${nume}.txt`, octeti).stdout, bun.stdout, nume);
+    assert.equal(ruleaza(["-"], mic).stdout, bun.stdout, "de la intrare");
+  });
+  it("la un fișier care nu e text sau e gol o spune, nu numără reguli trecute", () => {
+    const png = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 13]);
+    for (const [nume, octeti, spune] of [
+      ["poza.png", png, /Nu pot citi fișierul ca text/],
+      ["fara-semn.txt", mic.subarray(2), /Nu pot citi fișierul ca text/],
+      ["taiat.txt", mic.subarray(0, 21), /Nu pot citi fișierul ca text/],
+      ["vechi.txt", Buffer.from([0x63, 0xe3, 0x72, 0xfe, 0x69]), /Nu pot citi fișierul ca text/],
+      ["gol.txt", "", /fișierul e gol/],
+      ["spatii.txt", "\uFEFF \n\n", /fișierul e gol/],
+    ]) {
+      const { status, stdout } = cu(nume, octeti);
+      assert.equal(status, 1, nume);
+      assert.match(stdout, spune, nume);
+      assert.doesNotMatch(stdout, /reguli trec/, nume);
+    }
+    // O poză fără niciun cuvânt pe ea are voie: ajunge ce s-a citit de pe ea.
+    const citit = path.join(dir, "citit.json");
+    fs.writeFileSync(citit, "[]");
+    assert.match(cu("gol.txt", "", "--imagine", citit).stdout, /reguli trec/);
+  });
+});
 
 describe("filtrul pentru agenți", () => {
   it("spune întâi ce oprește publicarea, apoi ce pică, și întreabă ce nu poate ști", () => {
