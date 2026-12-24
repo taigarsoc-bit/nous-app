@@ -400,9 +400,12 @@ const hSells = (own) => {
 /* Ce aduce un text în plus față de ce a scris omul: cifre, nume, clienți, promisiuni. Numerele unei liste de răspunsuri și ce
    se vede într-o poză nu sunt fapte. la = când a fost scris mesajul */
 function hBrought(own, text, la) {
-  const t = hThought(
+  const calm = !hSells(own),
+    t = hThought(
       String(text ?? "")
         .replace(/\[\s*(?:se vede|[îi]n poz[ăa])[^\]]*\]/gi, " ")
+        /* „Scriu „ultimele bucăți” ca să te grăbești”: cine explică trucul îl citează */
+        .replace(/[„«"]([^”“»"]*)[”“»"]/g, (m, q) => (calm && words(q).length < 5 ? " " : m))
         .replace(H_COMMON, "asta"),
     ),
     rows = [...t.matchAll(/^[^\S\n]*(\d)[^\S\n]*[.)=:–-]/gm)].map((m) => m[1]);
@@ -416,7 +419,7 @@ function hBrought(own, text, la) {
           ...hTotals(own, t),
           ...(H_NOPAY.test(simplu(own)) ? ["gratis, gratuit"] : []),
         ].join("\n"),
-        calm: !hSells(own),
+        calm,
       },
       t,
     ),
