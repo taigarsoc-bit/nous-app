@@ -377,7 +377,9 @@ describe("răspunsul la întrebarea de pe fișă", () => {
     for (const said of [
       ...["nustiu", "nuștiu", "pai nu stiu", "nici eu nu știu", "chiar nu știu", "sincer nu știu"],
       ...["încă nu știu", "hmm, nu știu", "n am idee", "depinde", "idk", "n/a", "nu știm"],
-      ...["nu-mi amintesc", "nu prea știu", "trebuie să măsor"],
+      ...["nu-mi amintesc", "nu prea știu", "trebuie să măsor", "nu  știu", "cine știe", "să văd"],
+      ...["am uitat", "de unde să știu", "n.a.", "skip", "pas", "nuj", "trebuie întrebat"],
+      ...["întreb furnizorul", "nimic", "altă întrebare"],
     ])
       for (const doc of [weight(), cloth()]) {
         const before = text(doc);
@@ -387,40 +389,128 @@ describe("răspunsul la întrebarea de pe fișă", () => {
       }
     for (const said of ["mult", "piele", "jumătate de kilogram"])
       assert.match(home.fApply(weight(), "fapt", said).no, /doar un număr/, said);
-    assert.match(home.fApply(weight(), "fapt", "sincer nu știu, 20?").no, /doar răspunsul/);
+    // Cu un răspuns lângă el, nu se sare pe tăcute și nici nu se ghicește.
+    for (const [doc, said] of [
+      [weight(), "sincer nu știu, 20?"],
+      [weight(), "nu știu, vreo douăzeci"],
+      [cloth(), "nu știu sigur, piele"],
+      [cloth(), "piele dar nu știu ce fel"],
+      [cloth(), "da"],
+    ]) {
+      assert.match(home.fApply(doc, "fapt", said).no, /doar răspunsul/, said);
+      assert.equal(home.fAsk(doc)?.k, "fapt", said);
+    }
     for (const [doc, said, row] of [
       [weight(), "cam 20", "Cântărește cam 20 de grame."],
       [weight(), "douăzeci", "Cântărește douăzeci de grame."],
       [weight(), "5", "Cântărește 5 grame."],
       [cloth(), "piele care nu are miros", "Husa e din piele care nu are miros."],
       [cloth(), "lână, nu poliester", "Husa e din lână, nu poliester."],
+      [cloth(), "din piele", "Husa e din piele."],
     ]) {
       assert.ok(home.fApply(doc, "fapt", said).ok, said);
       assert.ok(text(doc).includes(row), `${said}: ${text(doc)}`);
     }
   });
-  it("din rândul scris de model intră doar ce confirmă omul răspunzând", () => {
-    for (const [q, rand, row] of [
-      ["Cât cântărește?", "Verificată de medici: ___ grame.", "20 de grame."],
-      ["Câți litri are?", "___ litri, din piele adevărată.", "20 de litri."],
-      ["Câte ore arde?", "Arde ___ ore, de două ori mai mult decât altele.", "Arde 20 de ore."],
-      ["Câte ore arde?", "Arde ___ ore, fără fum și fără miros.", "Arde 20 de ore."],
-      ["Câte buzunare are?", "Unic în România: ___ buzunare.", "20 de buzunare."],
-      // Ce spune întrebarea, ce a scris el și numele măsurii rămân.
+  it("rândul scris de model se ia întreg sau deloc: nimic neconfirmat și nimic tăiat din el", () => {
+    // O vorbă pe care n-o confirmă nici întrebarea, nici autorul, nici varianta: nu se întreabă deloc.
+    for (const [q, rand] of [
+      ["Cât cântărește?", "Verificată de medici: ___ grame."],
+      ["Câți litri are?", "___ litri, din piele adevărată."],
+      ["Câte ore arde?", "Arde ___ ore, de două ori mai mult decât altele."],
+      ["Câte ore arde?", "Arde ___ ore, fără fum și fără miros."],
+      ["Câte buzunare are?", "Unic în România: ___ buzunare."],
+      ["Câte grame are?", "Are ___ grame. E din aluminiu de avion."],
+      ["Câte grame are?", "Are ___ grame deoarece e din aluminiu."],
+      ["Câte grame are?", "Are ___ grame din lână merinos pură."],
+      ["Câte ore ține?", "Ține ___ ore. Dublu față de altele."],
+      ["Câte ore ține?", "Nu se încinge. Ține ___ ore."],
+      ["Câte ore ține bateria?", "Bateria ține ___ ore! Nu se încinge."],
+      ["Câte ore ține?", "Ține ___ ore pe ploaie."],
+      ["Câte kilograme duce?", "Duce ___ kg, dar numai pe podea dreaptă."],
+      ["Câte ore ține?", "Ține ___ ore, iar dacă nu, banii înapoi."],
+      ["Câte mese sunt?", "___ mese și ___ scaune."],
+    ])
+      assert.equal(home.fAsk(asked(q, rand)), null, rand);
+    for (const [q, rand, said, row] of [
+      // Ce spune întrebarea, ce a scris el, numele rubricii și limita rămân.
       [
         "Cât de înalt e cel mai înalt brad?",
         "Cel mai înalt brad are ___ metri.",
+        "20",
         "Cel mai înalt brad are 20 de metri.",
       ],
-      ["Cât cântărește?", "Greutate: ___ grame.", "Greutate: 20 de grame."],
-      ["Câți litri încap?", "Rucsac de oraș, ___ litri.", "Rucsac de oraș, 20 de litri."],
-      ["Câte buzunare are?", "Vine cu ___ buzunare.", "Vine cu 20 de buzunare."],
+      ["Cât cântărește?", "Greutate: ___ grame.", "20", "Greutate: 20 de grame."],
+      ["Câți litri încap?", "Rucsac de oraș, ___ litri.", "20", "Rucsac de oraș, 20 de litri."],
+      ["Câte buzunare are?", "Vine cu ___ buzunare.", "20", "Vine cu 20 de buzunare."],
+      ["Din ce e făcută?", "Material: ___.", "bumbac", "Material: bumbac."],
+      ["Unde vă găsim?", "Adresa: ___.", "Strada Mare 5", "Adresa: Strada Mare 5."],
+      [
+        "Unde ridică?",
+        "Ridicare personală: ___.",
+        "din atelier",
+        "Ridicare personală: din atelier.",
+      ],
+      ["Când e gata?", "Termen de lucru: ___.", "două zile", "Termen de lucru: două zile."],
+      ["Ce are?", "Pachetul conține: ___.", "rucsac și husă", "Pachetul conține: rucsac și husă."],
+      [
+        "Câte zile rezistă florile?",
+        "Rezistă ___ zile, dacă schimbi apa.",
+        "7",
+        "Rezistă 7 zile, dacă schimbi apa.",
+      ],
+      ["Din ce e?", "___, din atelier.", "lână", null],
+      ["Din ce e?", "___.", "lână", "Lână."],
     ]) {
       const doc = asked(q, rand);
-      assert.equal(home.fAsk(doc)?.k, "fapt", rand);
-      assert.ok(home.fApply(doc, "fapt", "20").ok, rand);
+      assert.equal(home.fAsk(doc)?.k, row ? "fapt" : undefined, rand);
+      if (!row) continue;
+      assert.ok(home.fApply(doc, "fapt", said).ok, rand);
       assert.equal(text(doc), `Pe umăr\n${row}\nRucsac de oraș. 119 lei.`);
     }
+  });
+  it("numărul și unitatea: aceeași se scrie o dată, alta îi ia locul, orice altceva se cere din nou", () => {
+    const grams = ["Cât cântărește?", "Cântărește ___ grame."],
+      strap = ["Cât de lungă e cureaua?", "Cureaua are ___ cm."],
+      oven = ["Câte grade are?", "Are ___ de grade."],
+      wool = ["Cât la sută e lână?", "___% lână."],
+      years = ["Câți ani garanție?", "Garanție ___ ani."],
+      go = ([q, rand], said) => home.fApply(asked(q, rand), "fapt", said),
+      put = ([q, rand], said) => {
+        const doc = asked(q, rand);
+        home.fApply(doc, "fapt", said);
+        return doc.analysis.rewrite.put?.at(-1).rand;
+      };
+    for (const [f, said, row] of [
+      [grams, "20 g", "Cântărește 20 de grame."],
+      [grams, "20g", "Cântărește 20 de grame."],
+      [grams, "20 de grame.", "Cântărește 20 de grame."],
+      [grams, "20-30", "Cântărește 20-30 de grame."],
+      [grams, "peste 1.200", "Cântărește peste 1.200 de grame."],
+      [grams, "douăzeci și cinci", "Cântărește douăzeci și cinci de grame."],
+      [grams, "20 kg", "Cântărește 20 kg."],
+      [grams, "două kile", "Cântărește două kile."],
+      [grams, "2,5 kilograme", "Cântărește 2,5 kilograme."],
+      [strap, "120", "Cureaua are 120 cm."],
+      [strap, "1,2 metri", "Cureaua are 1,2 metri."],
+      [strap, "30x20", "Cureaua are 30 x 20 cm."],
+      [oven, "220 °C", "Are 220 de grade."],
+      [oven, "5", "Are 5 grade."],
+      [wool, "80%", "80% lână."],
+      [wool, "80 la sută", "80% lână."],
+      [years, "1", "Garanție 1 an."],
+      [years, "doi ani", "Garanție doi ani."],
+    ])
+      assert.equal(put(f, said), row, said);
+    for (const [f, said] of [
+      [grams, "20 grame fără husă"],
+      [grams, "20 cm"],
+      [grams, "20, cu tot cu husă"],
+      [strap, "2 kg"],
+      [years, "3 luni și ceva"],
+      [["Câte culori are?", "Vine în ___ culori."], "roșu și verde"],
+    ])
+      assert.match(go(f, said).no, /doar un număr/, said);
   });
   it("livrarea și prețurile răspunse se văd mereu; se tac doar când chiar scriu deja în variantă", () => {
     const put = (body, k, v, rand, act = "") => {
@@ -439,6 +529,7 @@ describe("răspunsul la întrebarea de pe fișă", () => {
       ["Cana e 19 lei, o livrăm oriunde în țară.", paid],
       ["Rucsac 119 lei. Husa costă 199 lei.", old],
       ["Rucsac de oraș. Livrarea costă 19 lei.", now],
+      ["Rucsac 119 lei. Livrare rapidă, cana 19 lei.", paid],
     ])
       assert.ok(put(body, ...p), body);
     for (const [body, p] of [
@@ -449,6 +540,9 @@ describe("răspunsul la întrebarea de pe fișă", () => {
       ["45 lei cana, 19 lei livrarea.", paid],
       ["Rucsac 119 lei, față de 199 de lei.", old],
       ["Cana, 19 lei, livrare inclusă.", now],
+      ["Cana e 45 lei. Livrare 19 RON.", paid],
+      ["45 lei, iar livrarea, 19 lei.", paid],
+      ["45 lei. Livrarea prin curier rapid, în toată țara, 19 lei.", paid],
     ])
       assert.ok(!put(body, ...p), body);
     // Costul livrării din variantă nu ține loc de preț.

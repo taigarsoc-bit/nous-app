@@ -244,8 +244,16 @@ function fRows(doc, x, image) {
   ].filter(Boolean);
 }
 /* Livrarea, cu suma ei: „livrarea 19 lei”, „19 lei livrarea”. „Cana e 19 lei, o livrăm oriunde” nu spune cât costă livrarea. */
-const F_LIVRARE =
-    /\b(?:livrar|transport|curier|livram (?:cu|la|pentru) )[^.!?;,\n\d]{0,25}(\d[\d.,]*) ?(?:de )?(?:lei|leu)\b|(\d[\d.,]*) ?(?:de )?(?:lei|leu) (?:e |costa |pentru )?(?:livrar|transport|curier)[a-z]*\b(?! (?:e |este |costa )?(?:gratu|inclus|\d))/g,
+const fLivrare = (gap) =>
+    new RegExp(
+      `\\b(?:livrar|transport|curier|livram (?:cu|la|pentru) )${gap}(\\d[\\d.,]*) ?(?:de )?(?:lei|leu|ron|euro?|€)(?![a-z])|(\\d[\\d.,]*) ?(?:de )?(?:lei|leu|ron|euro?|€) (?:e |costa |pentru )?(?:livrar|transport|curier)[a-z]*\\b(?! (?:e |este |costa )?(?:gratu|inclus|\\d))`,
+      "g",
+    ),
+  F_LIVRARE = fLivrare("[^.!?;,\\n\\d]{0,25}"),
+  /* „Livrarea prin curier, în toată țara, 19 lei”: când se caută chiar suma ei, poate sta și după virgule */
+  F_LIVRARE_LARG = fLivrare(
+    "(?:[^.!?;,\\n\\d]{0,25}|[^.!?;\\n\\d]{0,60}, ?(?:(?:doar|costa|e|la|cu|inca|plus) )?)",
+  ),
   F_LIVRARE_ZERO =
     /\b(?:(?:livrar|transport|curier)[^.!?;,\n\d]{0,20}\b(?:gratu|gratis|inclus)|gratuit[a-z]* (?:livrar|transport|curier))[a-z]*(?![^.!?\n]{0,25}\b(?:peste|de la|minim|daca|pentru comenz))/;
 /* sumele dintr-un rând, fără cea a livrării */
@@ -257,7 +265,7 @@ function fHas(rows, p) {
   if (p.k === "ship")
     return L.some((t) =>
       sums.length
-        ? [...foldKeep(t).matchAll(F_LIVRARE)].some((m) => moneyNum(m[1] || m[2]) === sums[0])
+        ? [...foldKeep(t).matchAll(F_LIVRARE_LARG)].some((m) => moneyNum(m[1] || m[2]) === sums[0])
         : F_LIVRARE_ZERO.test(foldKeep(t)),
     );
   /* „119 lei. Husa costă 199 lei.” nu spune că prețul era 199 */
@@ -741,39 +749,28 @@ const F_INTREB = {
 };
 /* Rândul în care intră răspunsul e scris de model. Omul confirmă doar ce îl întreabă: „Garanție ___ luni” merge la „Câte luni
    garanție dai?”, dar o laudă („cea mai bună, testată în laborator: ___ grame”) nu intră în text odată cu cifra lui. */
-const F_MARIMI =
-  /\b(?:cel(?:e|or)?|cea|cei) mai (?:mic|mar[ei]|scurt|lung|us(?:or|oar)|gre[ual]|inalt|scund|gros|groas|subtir|lat|ingust|adanc|vech|no[uia]|tanar|tiner|batran|cald|rece|departat|apropiat)[a-z]*/g;
-/* ce poate sta înaintea lui „:” fără să laude nimic: „Greutate: ___ grame” */
-const F_MASURA =
-  /^(?:greutat|lungim|latim|inaltim|adancim|grosim|capacitat|volum|durat|autonomi|marim|dimensiun|diametr|puter|porti|cantitat|temperatur|varst|vechim|continut|gramaj)[a-z]*(?: (?:ei|lui|total[a-z]*|net[a-z]*))?$/;
-/* Rândul, doar cu ce confirmă omul răspunzând: „Verificată de medici: ___ grame, fără miros” rămâne „___ grame”. "" dacă e o laudă. */
+const F_LAUDA =
+  /\b(?:cel(?:e|or)?|cea|cei) mai (?!mic|mar[ei]|scurt|lung|us(?:or|oar)|gre[ual]|inalt|scund|gros|groas|subtir|lat|ingust|adanc|vech|no[uia]|tanar|tiner|batran|cald|rece|departat|apropiat)/;
+/* cuvintele care nu promit nimic: numele măsurii sau al rubricii, verbele cu care se spune o cifră și limitele */
+const F_SIMPLE =
+  "greutate lungime latime inaltime adancime grosime capacitate volum util total net durata autonomie marime dimensiune diametru putere portie cantitate temperatura varsta vechime gramaj continut contine pachet material compozitie adresa program termen lucru ridicare personala culoare numar interior garantie gata copt inchis deschis incap incape intra cantareste tine dureaza arde duce rezista vine vin primesti iese ies costa coace gasesti ajunge numai putin aproximativ aproape circa vreo minim maxim"
+    .split(" ")
+    .map(radacina);
+/* Rândul, dacă tot ce spune el pe lângă răspuns e în întrebare, la autor sau în variantă ori nu promite nimic; altfel "", iar
+   întrebarea nu se mai pune. Nu se taie: „Verificată de medici: ___ grame” n-are ce căuta în text, dar nici „: ___ grame”. */
 function fRand(doc, f) {
-  const src = adSource(doc),
-    wrote = [src.text, adAllText(hA(doc).rewrite.main || {})].join("\n"),
-    sizes = foldKeep(f.q).match(F_MARIMI) || [],
-    row = f.rand.replace(/___( de )?/g, " "),
-    praise = newInAd({ ...src, text: wrote }, row).claims;
-  if (
-    !praise.every((t) => sizes.includes(foldKeep(t).trim())) ||
-    adBrought(newInAd({ ...src, text: `${wrote}\n${f.q}` }, row)).length
-  )
-    return "";
-  const known = adStems([adWrote(doc), wrote, f.q].join("\n")),
-    sure = (t) => {
-      const L = adStems(t);
-      return L.length > 0 && L.every((x) => comune([x], known).length);
-    },
-    end = /[.!?…]*$/.exec(f.rand)[0],
-    /* bucățile, fiecare cu semnul din fața ei */
-    bits = f.rand
-      .slice(0, f.rand.length - end.length)
-      .split(/(\s*[:,;]\s+|\s+[–—-]\s+|\s+(?:și|iar)\s+|(?<=___.*)\s+(?:cu|fără)\s+)/u),
-    at = bits.findIndex((t) => t.includes("___")),
-    left = bits
-      .map((t, i) => (i % 2 ? null : { t, sep: bits[i - 1] || "", i }))
-      .filter((x) => x && (x.i === at || sure(x.t) || (x.i < at && F_MASURA.test(foldKeep(x.t)))));
-  /* ce stă între două bucăți plecate nu se mai leagă de nimic */
-  return `${hUp(left.map((x, n) => (n ? x.sep : "") + x.t).join(""))}${end || "."}`;
+  /* „dacă schimbi apa” e o limită, nu o promisiune; „dacă nu, banii înapoi”, da */
+  const row = f.rand.replace(/___\s*(?:de\s+)?(?:\p{L}+)?|,?\s*dacă\s(?!nu\b)[^.!?,]*/giu, " "),
+    known = adStems(
+      [f.q, adAllText(hA(doc).rewrite?.main || {}), ...adSays(doc).map((x) => x.t)].join("\n"),
+    );
+  return f.rand.split("___").length === 2 &&
+    !/\d/.test(f.rand) &&
+    !F_LAUDA.test(foldKeep(row)) &&
+    (!R_NU.test(flatR(row)) || R_NU.test(flatR(f.q))) &&
+    adStems(row).every((w) => F_SIMPLE.includes(w) || adKnows(known, w))
+    ? f.rand
+    : "";
 }
 /* Lucrul la care e prețul: „−20% la ecler” → „ecler”. Se ia doar un cuvânt care e și în ce vinde omul: „−10% la casă” nu e. */
 const F_LA =
@@ -903,8 +900,7 @@ function fAnswer(doc, k, said) {
     bani = lei,
     item = ["now", "old"].includes(k) ? hUp(fItem(doc)) : "";
   if (!v) return { no: "Scrie răspunsul sau apasă „Nu știu”." };
-  if (["now", "old", "ship", "stoc"].includes(k) && !(n != null && n >= 0))
-    return { no: "Aici merge doar un număr." };
+  if (["now", "old", "ship", "stoc"].includes(k) && !(n != null && n >= 0)) return { no: F_NUMAR };
   if (k === "now")
     return n > 0
       ? { price: { now: String(n) }, rand: `${item ? `${item}: ` : ""}${bani(n)}.` }
@@ -957,26 +953,10 @@ function fAnswer(doc, k, said) {
             rand: n === 1 ? "Mai e o singură bucată." : `Mai sunt ${n} ${de(n)}bucăți.`,
           }
         : { no: "Dacă nu mai ai niciuna, nu o pune încă." };
-  if (/^(?:nu|n-)(?![a-z])/.test(foldKeep(v)) || F_NUSTIU.test(foldKeep(v)))
-    return { no: "Scrie doar răspunsul: un număr sau un cuvânt." };
+  if (/^(?:nu(?![a-z])|n-|(?:da|ok)\W*$)/.test(foldKeep(v))) return { no: F_DOAR };
   const f = fFisaOf(doc).intreb,
-    row = fRand(doc, f) || f.rand,
-    unit = /___ (?:de )?(\p{L}+)/u.exec(row)?.[1],
-    counted = adStems(unit || "").length > 0;
-  /* la „Câte grame?”, în „___ grame” merge doar un număr, scris cu cifre sau cu litere */
-  if (counted && /\bcat(?:i|e|a)?\b/.test(foldKeep(f.q)) && !numVals(v).length)
-    return { no: "Aici merge doar un număr." };
-  /* „20 de litri”, nu „20 litri”; „5 litri”, chiar dacă rândul are „de” */
-  return {
-    rand: row.replace(/___( de )?/, (_, had = "") => {
-      const said = v.replace(/[.]+$/, ""),
-        /* rândul are deja unitatea: „20 de litri” intră ca „20” */
-        t = (unit && said.replace(new RegExp(`\\s*(?:de\\s+)?${unit}$`, "iu"), "")) || said;
-      const many = counted ? numVals(t).at(-1) : null;
-      return many == null ? t + had : `${t} ${de(many)}`.trimEnd() + (had && " ");
-    }),
-    dupa: f.dupa,
-  };
+    t = fCuUnitate(f, v.replace(/[.!?\s]+$/, ""));
+  return t ? { rand: hUp(f.rand.replace(F_LOC, () => t)), dupa: f.dupa } : { no: F_NUMAR };
 }
 /* „Are buzunar cu fermoar?” Da: rămâne. Nu: pleacă propozițiile care o spun, din toate ideile; dacă era primul rând, îi ia locul
    altă idee. „Am scos-o” se spune doar după ce chiar nu mai e. */
@@ -1050,15 +1030,35 @@ function fPlus(doc, yes) {
     };
   return { ok: true, spune: "Am scos-o." };
 }
-/* „Nu știu”, scris în căsuță, e același lucru cu butonul de lângă ea, oriunde ar sta în răspuns: „păi nu știu”, „nustiu”. Cu o cifră
-   lângă el nu se ghicește ce a vrut. */
-const F_NUSTIU =
-  /\bnu? ?(?:(?:mai|prea|chiar|inca|exact) )?st(?:iu|im)\b|\bnush\b|\bidk\b|\bidee\b|\bhabar|\bnu (?:mai )?tin(?:em)? minte|\bnu[ -](?:imi|mi|ne)[ -](?:mai )?(?:amint|aduc)|\bnu(?: sunt| e|-s) sigur|\b(?:trebuie|o) sa (?:ma uit|vad|verific|masor|intreb)|\bmai tarziu\b|\bdepinde\b|^\W*(?:(?:pai|eu|inca|hmm?|sincer)\W+)*(?:nu (?:mai )?(?:am|avem|are|conteaza|e cazul)\b|n[- ]?(?:am|avem|are)\b|nici eu\b)|^(?:nu|sar peste|n ?\/ ?a|[-–—−?.…\s]+)[.!…]*$/;
+/* „Nu știu”, scris în căsuță, e același lucru cu butonul de lângă ea, oriunde ar sta în răspuns: „păi nu știu”, „nustiu”. */
+const F_NUSTIU = new RegExp(
+    [
+      "\\bnu? ?(?:(?:mai|prea|chiar|inca|exact) )?st(?:iu|im)\\b|\\bnu se stie\\b|\\b(?:cine|nu) stie(?: nimeni)?\\b|\\bde unde sa stiu\\b",
+      "\\b(?:nush|nuj|idk)\\b|\\b(?:nu|n)?[ -]?(?:am )?(?:nicio |nici o )?(?:idee|habar)\\b(?:[ -]*(?:nu|n)[ -]am)?|\\bam uitat\\b|\\bmai tarziu\\b|\\bdepinde\\b",
+      "\\bnu (?:mai )?tin(?:em)? minte\\b|\\bnu[ -](?:imi|mi|ne)[ -](?:mai )?(?:amint|aduc)[a-z]*(?: aminte)?|\\bnu(?: sunt| e|-s) sigur[a]?\\b",
+      "\\b(?:(?:o |trebuie )?sa (?:ma uit|vad|verific|masor|intreb|cantaresc)|trebuie (?:intreb|verific|masur|cantar)[a-z]*|intreb)\\b.*",
+      "^\\W*(?:(?:pai|eu|inca|hmm?|sincer)\\W+)*(?:nu (?:mai )?(?:am|avem|are|conteaza|e cazul)|n[- ]?(?:am|avem|are)|nici eu)\\b.*",
+      "^(?:nu|ns|pas|skip|nimic|(?:sar|sari|treci) peste.*|alta intrebare|necunoscut|nespecificat|las-o asa|n ?[./]? ?a|[-–—−?.…\\s]+)[.!…]*$",
+    ].join("|"),
+    "g",
+  ),
+  F_UMPLE = "pai eu inca hmm sincer sigur exact momentan acum nici deloc nimic scuze asta"
+    .split(" ")
+    .map(radacina);
+/* 0 = e un răspuns; 1 = nu știe; 2 = nu știe, dar a scris și altceva lângă („nu știu sigur, piele”): nu se ghicește ce a vrut */
+function fNuStie(said, q) {
+  const f = foldKeep(said).replace(/\s+/g, " ").trim(),
+    rest = f.replace(F_NUSTIU, " ");
+  if (rest === f) return 0;
+  return adStems(rest).some((w) => !F_UMPLE.includes(w) && !adKnows(adStems(q), w)) ? 2 : 1;
+}
 /* Pune răspunsul în document. Regulile se numără din nou: un răspuns care ar opri publicarea nu intră. */
 function fApply(doc, k, said) {
   const R = doc.analysis.rewrite;
   if (k === "plus") return fPlus(doc, said === "da");
-  if (!/\d/.test(said) && F_NUSTIU.test(foldKeep(said).trim())) {
+  const lost = fNuStie(said, F_INTREB[k]?.q || fFisaOf(doc).intreb?.q || "");
+  if (lost > 1) return { no: F_DOAR };
+  if (lost) {
     R.skip = [...(R.skip || []), k];
     return { ok: true, spune: "" };
   }
