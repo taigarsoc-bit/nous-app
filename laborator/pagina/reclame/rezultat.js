@@ -188,8 +188,9 @@ function adPieceText(doc, x) {
 }
 /* legea din spatele unei variante: cea a primei lovituri; la analizele de dinainte, cea numită de Claude */
 const adPieceLaw = (x) => (x.hits || []).map(hitLaw).find(Boolean) || atlasById.get(x.law) || null;
-function adPiece(doc, x, i) {
+function adPiece(doc, own, i) {
   const R = doc.analysis.rewrite,
+    x = own === R.main ? adFilled(doc) : own,
     law = R.cap?.length && !i ? null : adPieceLaw(x),
     plus = x.plus || [],
     todo = adOpen(x),

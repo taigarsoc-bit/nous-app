@@ -13,13 +13,14 @@ const paths = (v, at = []) =>
     : [];
 /* ce citește fișa; restul documentului îl păzește proba din acasa.test.mjs */
 const READ =
-  /^(?:sheet|analysis,(?:look|map|open|rewrite,(?:fisa|put|skip|poza|cutie|shots|items|main|alts|image|omul|set|vazut|plus|strong)))(?:,|$)/;
+  /^(?:sheet|analysis,(?:look|map|open|rewrite,(?:fisa|put|skip|zis|poza|cutie|shots|items|main|alts|image|omul|set|vazut|plus|strong)))(?:,|$)/;
 /* cu răspunsuri deja date, ca să fie și ele de stricat */
 const answered = () => {
   const doc = adNew();
   Object.assign(doc.analysis.rewrite, {
     put: [{ k: "fapt", v: "20", rand: "Încap 20 de litri.", dupa: "Laptopul are locul lui" }],
     skip: ["end"],
+    zis: [{ t: "fermoar", q: "Are fermoar?", da: true }],
     omul: { win: "nou" },
     plus: [{ t: "buzunar" }],
     strong: "Comandă de pe site.",
@@ -50,12 +51,14 @@ describe("un document stricat nu dărâmă fișa și nu devine HTML", () => {
               /* textul pentru chat nu e HTML: vorbele omului rămân cum sunt */
               home.hCardText(card).replaceAll(EVIL, "");
             /* răspunsul se pune pe documentul curățat, ca la apăsarea butonului */
-            if (card.intreb)
-              home.fApply(
-                home.hTidy(structuredClone(doc)),
-                card.intreb.k,
-                card.intreb.da ? "da" : "20",
-              );
+            for (const said of card.intreb
+              ? card.intreb.da
+                ? ["da", "nu"]
+                : ["20", "nu știu"]
+              : [])
+              home.fApply(home.hTidy(structuredClone(doc)), card.intreb.k, said);
+            /* varianta cu răspunsurile în ea, cum se copiază la „Vezi tot” */
+            if (doc.format === "ad") home.adFilled(doc);
           }, where);
           assert.doesNotMatch(seen, /<img src=x|undefined|\[object|NaN/, where);
         }

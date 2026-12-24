@@ -211,6 +211,56 @@ describe("răspunsul la întrebarea de pe fișă", () => {
     assert.equal(main.set.t[1].t, "Loc separat de haine");
     assert.doesNotMatch(main.body, /Livrare/);
   });
+  it("la „Vezi tot” varianta are aceleași răspunsuri în ea ca pe fișă", () => {
+    const doc = claim({ body: "Rucsac de oraș, 119 lei.", act: "Comandă de pe site.", plus: [] }),
+      R = doc.analysis.rewrite,
+      see = () => home.adPiece(doc, R.main, 0),
+      copied = () => {
+        const x = home.adFilled(doc);
+        return [x.head, x.body, x.act].filter(Boolean).join("\n");
+      };
+    assert.equal(copied(), text(doc));
+    R.put = [
+      { k: "ship", v: "19", rand: "Livrarea costă 19 lei." },
+      { k: "fapt", v: "20", rand: "Încap 20 de litri.", dupa: "Comandă de pe site." },
+    ];
+    assert.equal(copied(), text(doc));
+    assert.match(text(doc), /119 lei\.\nLivrarea costă 19 lei\.\nÎncap 20 de litri\.\nComandă/);
+    assert.match(see(), /Livrarea costă 19 lei\.<br>Încap 20 de litri\./);
+    // Celelalte idei și documentul rămân cum erau.
+    assert.equal(R.main.body, "Rucsac de oraș, 119 lei.");
+    // Dacă varianta spune deja livrarea, răspunsul nu se vede de două ori.
+    R.main.body = "Rucsac de oraș, 119 lei, livrarea 19 lei.";
+    assert.doesNotMatch(text(doc), /Livrarea costă/);
+    // Nimic nu urcă deasupra titlului, chiar dacă prețul e în el.
+    Object.assign(R.main, { head: "Rucsac, 119 lei", body: "Pentru oraș." });
+    R.put = [{ k: "old", v: "199", rand: "Acum 119 lei, înainte 199 de lei: −40%." }];
+    assert.match(text(doc), /^Rucsac, 119 lei\nAcum 119 lei/);
+  });
+  it("la o pagină, răspunsul și returul stau în primul ecran sau înaintea butonului, nu lipesc bucățile", () => {
+    const doc = claim({
+      body: "20 de litri.\n119 lei.\n\nHusa se scoate.\nSe spală.",
+      act: "Adaugă în coș",
+      idea: "x",
+      plus: [],
+    });
+    doc.kind = "pagina-produs";
+    doc.analysis.rewrite.put = [{ k: "ship", v: "19", rand: "Livrarea costă 19 lei." }];
+    assert.equal(
+      home.adFilled(doc).body,
+      "20 de litri.\n119 lei.\nLivrarea costă 19 lei.\n\nHusa se scoate.\nSe spală.",
+    );
+  });
+  it("la Google, setul de la „Vezi tot” are și el răspunsul, iar fixările rămân", () => {
+    const doc = googleDoc(),
+      { main } = doc.analysis.rewrite;
+    doc.analysis.rewrite.put = [{ k: "fapt", v: "20", rand: "Încap 20 de litri." }];
+    const full = home.adFilled(doc);
+    assert.equal(full.set.t.at(-1).t, "Încap 20 de litri");
+    assert.match(full.body, /\nÎncap 20 de litri\n\nDescrieri:/);
+    assert.equal(main.set.t.length, 3);
+    assert.match(home.hCard(doc).noua.copie, /^Titluri:\nÎncap 20 de litri\n/);
+  });
   it("la Google, răspunsul intră în set", () => {
     const doc = googleDoc();
     doc.price = {};

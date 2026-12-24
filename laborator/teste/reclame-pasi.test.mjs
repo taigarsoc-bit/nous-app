@@ -1238,6 +1238,49 @@ describe("pagina închisă cât se lucrează la varianta nouă", () => {
       ["citire", "fisa"],
     );
   });
+  it("varianta la care omul a răspuns nu se mai schimbă; altfel, cea văzută rămâne la „Altă idee”", async () => {
+    const lost = { code: "upstream_error", message: "x" },
+      put = [{ k: "ship", v: "19", rand: "Livrarea costă 19 lei." }],
+      start = async () => {
+        const doc = make();
+        await live(doc, runAd, { promisiuni: lost });
+        return doc;
+      };
+    const mine = await start(),
+      seen = main(mine);
+    mine.analysis.rewrite.put = put;
+    const kept = await live(mine, resumeAd, { final: final({ titlu: "Altceva" }) });
+    assert.ok(kept.asked.includes("promisiuni") && !kept.asked.includes("varianta"));
+    assert.deepEqual([main(mine), mine.analysis.rewrite.put], [seen, put]);
+    const other = await start(),
+      again = await live(other, resumeAd, { final: final({ titlu: "Altceva" }) });
+    assert.ok(again.asked.includes("varianta"));
+    assert.match(main(other), /^Altceva/);
+    assert.ok(other.analysis.rewrite.alts.some((x) => `${x.head}\n${x.body}` === seen));
+  });
+  it("„Analizează din nou tot” scrie altă variantă, dar răspunsurile date trec la ea", async () => {
+    const doc = make();
+    await live(doc, runAd);
+    Object.assign(doc.analysis.rewrite, {
+      put: [{ k: "fapt", v: "20", rand: "Încap 20 de litri." }],
+      skip: ["stoc"],
+      zis: [
+        { t: "fermoar ascuns", q: "Are fermoar ascuns?", da: false },
+        { t: "buzunar de ploaie", q: "Are buzunar de ploaie?", da: true },
+      ],
+    });
+    const plus = [
+      { ce: "fermoar ascuns", intreb: "Are fermoar ascuns?" },
+      { ce: "buzunar de ploaie", intreb: "Are buzunar de ploaie?" },
+    ];
+    await live(doc, runAd, {
+      final: final({ text: "Are fermoar ascuns. Are buzunar de ploaie. 119 lei." }),
+      citire: { variante: [1, 2, 3].map((i) => ({ i, plus: i > 1 ? [] : plus })) },
+    });
+    const R = doc.analysis.rewrite;
+    assert.deepEqual([R.put.length, R.skip], [1, ["stoc"]]);
+    assert.deepEqual([R.main.body, R.main.plus], ["Are buzunar de ploaie. 119 lei.", []]);
+  });
   it("fișa care n-a venit se cere și când omul continuă pentru altceva", async () => {
     const doc = make(),
       lost = { code: "upstream_error", message: "x" };

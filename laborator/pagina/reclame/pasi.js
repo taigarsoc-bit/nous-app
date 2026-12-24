@@ -1126,6 +1126,12 @@ async function adSecondLook(ctx, R) {
             ? { q: cut(txtOf(y.intreb) || `Chiar e așa: ${y.ce.trim()}?`, 90) }
             : {}),
         }));
+      /* la ce a răspuns deja omul nu se mai întreabă, nici într-o variantă scrisă din nou */
+      for (const z of (Array.isArray(R.zis) ? R.zis : []).filter((z) => isObj(z) && z.t)) {
+        const now = adSettle(piece, z);
+        if (z.da || adStands(piece, now))
+          Object.assign(piece, now, { score: adScore(ctx.doc, now) });
+      }
       /* la Google fiecare semn e numărat, iar dacă a câștigat a autorului, vorbele sunt ale lui */
       if (!piece.set && !(piece === R.main && R.omul?.win === "autor"))
         adRight(ctx, piece, x.gresit);
@@ -1289,6 +1295,8 @@ async function stepRewriteR(ctx, only) {
       /* dacă au venit toate trei, a lipsit doar lista cu ce s-a scos */
       stopped = r.cut && (search || R.alts.length < 2);
       R.half = true;
+      /* răspunsurile date pe fișă trec la varianta scrisă din nou: omul nu le mai scrie o dată */
+      for (const k of AD_SPUSE) if (adGot(A.rewrite, k)) R[k] = A.rewrite[k];
       A.rewrite = R;
       updR(ctx, "rewrite", "image");
       if (search && !stopped) await stepMore(ctx, R);
@@ -1366,6 +1374,9 @@ async function stepRewriteR(ctx, only) {
   );
   updR(ctx, "rewrite", "image");
 }
+/* ce a răspuns omul pe fișă: rândurile puse în text, întrebările sărite și „E adevărat?” */
+const AD_SPUSE = ["put", "skip", "zis"];
+const adGot = (R, k) => isObj(R) && !R.photo && Array.isArray(R[k]) && R[k].length > 0;
 /* De unde se reia varianta nouă; null = de la început. O variantă finală gata nu se mai scrie: i se cere doar ce-i lipsește, și
    dacă pagina s-a închis între timp (la copiile de dinainte de R.half se vede după a doua citire, care lipsește). */
 function rewriteFrom(R) {
@@ -1488,6 +1499,18 @@ async function runAd(ctx) {
   await keep();
   if (!isPhoto(ctx.doc)) await stepPanelR(ctx);
 }
+/* „Ce e gata rămâne”: varianta pe care omul o văzuse stă mai departe la „Altă idee”, dacă ce s-a aflat acum n-o strică */
+function adStay({ doc, A }, was) {
+  const R = A.rewrite,
+    x = was?.main;
+  if (R === was || !isObj(R) || R.set || !x?.idea || x.no || was.due) return;
+  const said = adSents(adWholePiece(x)),
+    risky = adUnproven(doc).some(
+      (c) => c.risc === "mare" && adRisky(c) && adTelling(said, c.ce).size,
+    );
+  if (!risky && !adPieces(R).some((y) => flatR(adWholePiece(y)) === flatR(adWholePiece(x))))
+    R.alts = [...R.alts, x];
+}
 /* doar ce a picat și ce depinde de el */
 async function resumeAd(ctx) {
   const { A, doc } = ctx,
@@ -1508,11 +1531,17 @@ async function resumeAd(ctx) {
   const adv = has("advice") || ["look", "psych", "claims"].some(back);
   if (adv) await stepAdviceR(ctx);
   await keep();
-  /* dacă variantele au venit bine, se cere doar ce a lipsit după ele; se scriu din nou doar când a venit abia acum ceva din ce
-     se scriu */
-  if (isSearch(doc.kind) ? adv && A.state.advice?.s === "ok" : ["look", "claims"].some(back))
+  /* Dacă variantele au venit bine, se cere doar ce a lipsit după ele; se scriu din nou doar când a venit abia acum ceva din ce
+     se scriu. Una gata, la care omul a și răspuns, e a lui: nu se mai schimbă sub ochii lui. */
+  const R = A.rewrite,
+    kept = AD_SPUSE.some((k) => adGot(R, k)) && !R.due && adPieces(R).length > 0;
+  if (
+    !kept &&
+    (isSearch(doc.kind) ? adv && A.state.advice?.s === "ok" : ["look", "claims"].some(back))
+  ) {
     await stepRewriteR(ctx);
-  else if (has("rewrite")) await stepRewriteR(ctx, rewriteFrom(A.rewrite));
+    adStay(ctx, R);
+  } else if (has("rewrite")) await stepRewriteR(ctx, rewriteFrom(R) || (kept ? "check" : null));
   /* după „Nu, scoate” poate sta sus altă idee, fără explicația ei: se scrie acum */
   else if (!ctx.rl && A.rewrite?.main?.idea && !A.rewrite.fisa && !A.rewrite.due)
     await stepRewriteR(ctx, "check");

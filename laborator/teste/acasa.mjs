@@ -74,6 +74,8 @@ const names = [
   "hWroteTexts",
   "hTidy",
   "hitLaw",
+  "adFilled",
+  "adPiece",
   "fAnswer",
   "fApply",
   "fAsk",
