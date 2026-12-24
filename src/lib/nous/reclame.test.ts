@@ -205,7 +205,7 @@ describe("întrebările despre reclame", () => {
       "să ofer retur gratuit?": "retur-usor",
       "să fac o glumă în reclamă?": "gluma-si-produsul",
       "să pun o femeie dezbrăcată în reclamă?": "momeala-sexuala",
-      "ce fac cu stocul nevândut?": "scarcitate",
+      "am patru bucăți în stoc, scriu asta?": "scarcitate",
     };
     for (const [text, id] of Object.entries(asked)) assert.equal(opened(text)[0], id, text);
   });

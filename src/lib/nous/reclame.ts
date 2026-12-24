@@ -1,6 +1,13 @@
 // Întrebările despre reclame, produse și magazine, cu legile care răspund la ele. Stau separat de agent.ts, ca să poată fi
 // completate fără să fie atins restul. Textul vine aici cu litere mici și fără diacritice.
-import { askedLaws, buyerSpeaks, ownLife, sellerAsks } from "@/lib/nous/intrebari";
+import {
+  askedLaws,
+  buyerSpeaks,
+  knownUnanswered,
+  modelAsked,
+  ownLife,
+  sellerAsks,
+} from "@/lib/nous/intrebari";
 
 /** Fără un cuvânt despre vânzare, o întrebare rămâne a celorlalte lentile: „m-am săturat”, „fata mea nu mă ascultă”. */
 const selling =
@@ -383,7 +390,7 @@ const withoutPasted = (folded: string) => folded.replace(/[„"«][^„”"»]{6
 /** Legile ale căror întrebări-model seamănă cu ce a întrebat omul; fără semnul întrebării cerem o asemănare mai mare. */
 function byQuestion(folded: string, question: boolean) {
   if (buyerAsks(folded) || defines.test(folded) || asksReader.test(folded)) return [];
-  if (question) return askedLaws(withoutPasted(folded));
+  if (question || modelAsked(folded)) return askedLaws(withoutPasted(folded));
   // Cuvântul „frică” e al lui, nu al reclamei: fără el nu mai seamănă cu o întrebare despre reclame care sperie.
   if (worries(folded)) return askedLaws(folded.replace(fear, " "));
   return hintsAsk(folded) ? askedLaws(folded, 3, 0.15) : [];
@@ -394,6 +401,7 @@ export function adLaws(folded: string, question: boolean): string[] {
   if (judgeMine.test(folded)) return forJudging;
   if (folded.length > 400 || aboutTheText.test(folded) || buyerSpeaks(folded)) return [];
   const first = brainMyth.test(folded) ? forMyth : [];
+  if (knownUnanswered(folded)) return first;
   const asks =
     !opensAnAd(folded) && (question || (folded.length <= 200 && asksWithoutSign.test(folded)));
   const asked = byQuestion(folded, asks);

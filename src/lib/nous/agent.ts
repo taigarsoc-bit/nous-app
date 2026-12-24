@@ -1,6 +1,7 @@
 import { entries, entryById } from "@/lib/nous/catalog";
 import {
   buyerSpeaks,
+  knownUnanswered,
   maybeSells,
   ownLife,
   sellerAsks,
@@ -2537,6 +2538,7 @@ function humanReply(text: string) {
 }
 const filterNote =
   "Nicio lege nu spune cât o să vinzi. Pune textul sau poza în căsuță și o trec prin filtru.";
+const notKnownToSeller = `La asta nu am încă un răspuns cu dovezi, deci nu ghicesc.\n\n${filterNote}`;
 /* „Ține la repetare” ar fi prea mult: o lege poate ține și pe un singur test foarte mare. Iar „mic” înseamnă două lucruri
    (data/README.md), deci le spune pe amândouă: altfel, un studiu cu efect mare, dar nerepetat, ar părea că mișcă puțin. */
 const sureWords = {
@@ -2656,6 +2658,18 @@ function readText(
     };
   const ads = adFindings(text);
   if (ads.length) return { reply: adReply(ads, text), speech: "", task: text, findings: ads };
+  // Întrebări la care știm că nu avem răspuns: se spune, nu se caută un cuvânt al lor prin titluri.
+  const unanswered = knownUnanswered(text);
+  if (unanswered && !manipulation.test(fold(text)))
+    return {
+      reply:
+        unanswered === "vânzare" && !aboutClips.test(fold(text))
+          ? notKnownToSeller
+          : humanReply(text),
+      speech: "",
+      task: text,
+      findings: [],
+    };
   // O reclamă care se deschide cu o întrebare se citește ca text: întrebarea ei nu îi e pusă lui Nous.
   const adHook = opensAnAd(fold(text));
   // Iar „explică mai simplu” e despre răspunsul dinainte, nu despre titlurile simple.
@@ -2721,7 +2735,7 @@ function readText(
     !splitJob(text).draft
   )
     return {
-      reply: `La asta nu am încă un răspuns cu dovezi, deci nu ghicesc.\n\n${filterNote}`,
+      reply: notKnownToSeller,
       speech: "",
       task: text,
       findings: [],

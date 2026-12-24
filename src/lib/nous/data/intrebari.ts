@@ -38,6 +38,12 @@ export const askedAbout = {
     Ce telefon sau ce cameră îmi trebuie ca să fac poze la produse?
     Cum fac un clip care prinde?
     Câte clipuri pe zi postez?
+    Cât de des să postez pe Facebook?
+    Câte cadre pe secundă pun la filmare?
+    Câte cadre pe minut intră într-un montaj?
+    Cât de des schimb cadrul într-un clip?
+    La ce rezoluție salvez clipul?
+    Cât costă un clip de prezentare?
     Folosesc vocea mea sau o voce făcută de AI?
     Cum aleg subiectul unui clip?
     Cum scriu scenariul unui clip?
@@ -63,6 +69,12 @@ export const askedAbout = {
     Îmi fac PFA sau SRL?
     Cum fac o factură?
     Cum țin contabilitatea și stocul?
+    Ce fac cu stocul nevândut?
+    Am rămas cu marfă nevândută. Cum scap de ea?
+    Ce fac dacă un client nu îmi plătește?
+    Clienții plătesc târziu. Cum îi fac să plătească la timp?
+    Un client îmi datorează bani și nu răspunde.
+    Clientul anulează în ultima clipă. Ce fac?
     Ce scriu în termenii și condițiile magazinului?
     Ce fac dacă îmi dă amendă ANPC?
     Cum îmi înregistrez marca?
@@ -74,7 +86,6 @@ export const askedAbout = {
     S-a pierdut un colet. Ce fac?
     În ce împachetez produsele ca să nu se spargă?
     Cum aranjez marfa în vitrină și pe rafturi?
-    Ce muzică dau în magazin?
     Fac fluturași și cărți de vizită?
     Merită un banner pe stradă sau reclamă la radio?
     Cum vând la piață sau la un târg?
@@ -343,9 +354,11 @@ export const askedAbout = {
     Un preț mare face produsul să pară de calitate?
     Cum justific un preț mai mare decât la alții?
     Dacă scad prețul, o să creadă că e o prostie?
+    Dacă fac des reduceri, pare marfa mai slabă?
     Cum explic că sunt mai scump ca ceilalți?
     Produsul ieftin pare de proastă calitate?
     Clientul zice că e prea scump. Ce îi spun?
+    Clienții mi se plâng că e prea scump. Ce le zic?
     Cât de scump trebuie să fiu ca să par serios?
     Un produs de lux trebuie să fie scump?
     Mi se pare că lumea nu are încredere fiindcă sunt prea ieftin. Ridic prețul?
@@ -460,6 +473,8 @@ export const askedAbout = {
     Cât să coste livrarea?
     E bine să arăt prețul în reclamă?
     Să pun prețul la vedere în postare?
+    Scriu prețul în anunț sau îl zic doar în privat?
+    Spun prețurile pe față sau scriu „detalii în mesaj privat”?
     Când îi spun omului cât costă transportul?
     Pun „preț în privat” la postare?
     Aflu că oamenii pleacă la ultimul pas, când văd costul. Ce fac?
@@ -471,6 +486,7 @@ export const askedAbout = {
     Am mărit prețul și acum pun reducere. E în regulă?
     Pot să scriu „reducere” dacă am mărit prețul înainte?
     Cum arăt prețul vechi și prețul nou?
+    Pun tăiat un preț pe care produsul nu l-a avut?
     De la ce preț socotesc reducerea?
     Cât de mare să fie reducerea ca să meargă?
     Arăt cât costa produsul înainte?
@@ -521,7 +537,6 @@ export const askedAbout = {
     Grăbesc oamenii cu o dată limită?
     Pun un termen la reducere sau o las deschisă?`,
   scarcitate: `
-    Ce fac cu stocul nevândut?
     Mai sunt doar 3 bucăți. Funcționează dacă scriu asta?
     Scriu „stoc limitat”?
     Pot să zic „ultimele bucăți” dacă mai am multe?
@@ -530,6 +545,7 @@ export const askedAbout = {
     Fac o serie limitată?
     Mai am patru locuri la curs. Le zic oamenilor?
     Scriu că au mai rămas puține?
+    Zic că mai sunt două locuri libere?
     Spun că fac doar zece bucăți pe lună?
     Anunț că e ultima pereche?
     Merge „locuri limitate”?`,
@@ -547,6 +563,8 @@ export const askedAbout = {
   "protocol-optiuni": `
     Câte produse să pun pe pagină?
     Prea multe variante încurcă omul?
+    Câte feluri trec în meniu?
+    Meniul are zeci de feluri. Tai din ele?
     Câte culori să am la același produs?
     Reduc numărul de produse din magazin?
     Câte modele de produs arăt?
@@ -935,6 +953,7 @@ export const askedAbout = {
     Ascund recenziile negative?
     Cineva a scris minciuni despre firma mea pe Google. Ce fac?
     Raportez o recenzie rea sau îi răspund?
+    Șterg comentariile urâte de la postare?
     Mi-a dat o stea fără să cumpere nimic.`,
   "replica-publica": `
     Să răspund la recenziile proaste?
@@ -1202,6 +1221,8 @@ export const askedAbout = {
     Ce cuvinte fac poftă?
     Ce să spună influencerul despre crema mea?
     Cum fac să pară delicios în text?
+    Cum descriu un fel de mâncare în meniu?
+    Cum povestesc despre mâncare ca să-i simtă mirosul?
     Cum descriu textura unei creme?
     Îi dau influencerului textul gata scris?
     Cum fac omul să simtă produsul din text?
@@ -1541,6 +1562,7 @@ export const askedAbout = {
     Îi dau 10 lei înapoi cuiva care a așteptat prea mult?
     Îi dau o reducere data viitoare, după ce am dat-o în bară cu comanda lui?`,
   "remedierea-ingrata": `
+    Am stricat haina unei cliente. Cum îndrept greșeala?
     Dacă repar repede o greșeală, o să mă placă mai mult clientul?
     I-am rezolvat omului problema pe loc și tot n-a mai comandat. De ce?
     Se zice că un om nemulțumit, dacă îi rezolvi problema, devine cel mai bun cumpărător. E adevărat?
@@ -2137,6 +2159,7 @@ export const askedAbout = {
   "o-singura-fata": `
     Strâng bani pentru un copil bolnav. Povestesc despre el sau spun câți copii sunt?
     la o strangere de fonduri arat un caine sau tot adapostul?
+    Scriu o postare pentru un caz umanitar. Cum o încep?
     Conving mai bine cifrele sau un singur om?
     De ce donează lumea pentru un copil și nu pentru o mie?
     Cum scriu o postare de donații fără să par că îi santajez?`,
@@ -2350,6 +2373,8 @@ export const askedInLife = `
   Mi-a venit cardul nou acasă.
   Cum comand o pizza?
   Ce comand la restaurant?
+  Ce gătesc diseară?
+  Ce mâncare fac la botez, ca să ajungă la toți?
   Mi-am comandat o rochie și e prea mare.
   Am comandat un telefon și a venit altceva.
   Nu mi-a venit comanda.
@@ -2365,6 +2390,8 @@ export const askedInLife = `
   Vânzătoarea a fost nepoliticoasă cu mine.
   Mi-e rușine să returnez ceva la magazin.
   Cum scap de un vânzător insistent?
+  Cum îi zic nu unui vânzător care bate la ușă?
+  Un agent de vânzări mă sună întruna.
   Mă bate la cap un agent de asigurări.
   Mă simt obligată să cumpăr când mă ajută cineva în magazin.
   Clientul din fața mea la coadă a țipat la casieră.
