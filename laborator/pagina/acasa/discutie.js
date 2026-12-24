@@ -846,6 +846,11 @@ async function hWriteOn(t, pics) {
     if (!T) throw { code: "invalid_json" };
     W = hWroteDone(W, T);
   } catch (err) {
+    /* a recunoscut abia acum un om în pericol: numerele iau locul textului, oricât de gata ar fi */
+    if (err?.code !== "cancelled" && hGaveHelp(t, err)) {
+      delete t.scris;
+      return hHelpInstead(t);
+    }
     t.nota = `${err?.code === "cancelled" ? "Ai oprit-o aici" : `Nu s-a terminat: ${err?.code === "invalid_json" ? "n-am înțeles ce a răspuns Claude" : errMsg(err)}`}. ${
       W.rest.fin
         ? "Textul de sus e gata; lipsește doar ce se întâmplă în capul omului."

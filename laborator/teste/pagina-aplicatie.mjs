@@ -418,6 +418,11 @@ export function appCases({ check, open, browser, page, atlas, laws }) {
           [["Nous are", ask], alege({ ce: "o scrisoare pentru mama" })],
           [["Scrii în locul unui autor", ask], numere],
         ],
+        // scrie variantele și abia când trebuie s-o aleagă pe cea mai bună vede despre ce e vorba
+        [
+          [["Nous are", ask], alege({ ce: "o scrisoare pentru mama" })],
+          [["Ești omul de mai jos"], numere],
+        ],
       ]) {
         says.unshift(...answers);
         const tab = await openApp();
