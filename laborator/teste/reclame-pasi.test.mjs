@@ -1117,7 +1117,8 @@ describe("un pas picat nu strică ce a venit înainte", () => {
   it("dacă nu trece niciuna, se cer altele de la început", async () => {
     const [, , bad] = three().variante;
     const { R, asked, state } = await rewrite({ trei: three({ variante: [bad, bad, bad] }) });
-    assert.deepEqual(asked, ["trei", "doi"]);
+    // Se mai cere o dată, cu motivul alături, înainte ca omul să rămână fără nimic.
+    assert.deepEqual(asked, ["trei", "doi", "trei"]);
     assert.match(state.m, /3 respinse; nicio variantă n-a trecut/);
     assert.equal(rewriteFrom(R), null);
     // La fel dacă au venit mai puține, fiindcă răspunsul s-a oprit la mijloc.

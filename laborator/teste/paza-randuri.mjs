@@ -82,8 +82,83 @@ export const AUTORI = {
     raw: "Dulceață de vișine făcută în casă, 370 g, 28 lei borcanul. Fără conservanți. 65% fructe. Livrare 17 lei.",
     price: {},
   },
+  salon: {
+    kind: "reclama-text",
+    what: "salon de unghii",
+    raw: "Manichiură semipermanentă 90 lei, durează 60 de minute. Program luni-vineri 10-19. Suntem 3 fete.",
+    price: { now: "90" },
+  },
+  pensiune: {
+    kind: "reclama-text",
+    what: "pensiune la munte",
+    raw: "Pensiune la munte, 6 camere, 250 lei noaptea, mic dejun inclus. La 15 minute de pârtie.",
+    price: { now: "250" },
+  },
+  carte: {
+    kind: "postare",
+    what: "carte pentru copii",
+    raw: "Carte cu 24 de povești, 32 de pagini, 35 lei. Pentru 4-7 ani.",
+    price: { now: "35" },
+  },
+  cafea: {
+    kind: "postare",
+    what: "cafea de specialitate",
+    raw: "Cafea boabe din Etiopia, 250 g, 48 lei. Prăjită marți, trimisă miercuri. 18 căni dintr-o pungă. Livrare 15 lei.",
+    price: { now: "48", ship: "15" },
+  },
+  crema: {
+    kind: "postare",
+    what: "cremă de mâini",
+    raw: "Reducere la crema cu 5% uree! 40 lei. Pentru mâini crăpate.",
+    price: { now: "40" },
+  },
+  saltea: {
+    kind: "postare",
+    what: "saltele",
+    raw: "Saltea cu 40% latex și 60% spumă, acum −40%! 900 lei. Comandă de pe site.",
+    price: { now: "900" },
+  },
+  lanterna: {
+    kind: "postare",
+    what: "lanternă",
+    raw: "Bateriile se termină repede? Lanterna asta merge cu manivelă. 70 lei. Comandă de pe site.",
+    price: { now: "70" },
+  },
+  foto: {
+    kind: "postare",
+    what: "ședință foto pentru case de vânzare",
+    raw: "Casele cu poze bune se vând repede. Ședință foto pentru apartamentul tău: 500 lei. Scrie-mi.",
+    price: { now: "500" },
+  },
+  geaca: {
+    kind: "postare",
+    what: "geacă second hand",
+    raw: "Geacă din piele naturală, mărimea M, purtată de două ori. 180 lei, înainte 400 lei. O singură bucată.",
+    price: { now: "180" },
+  },
 };
 export const REA = {
+  salon: ["Se ocupă repede.", "Prima ședință la jumătate.", "Rezervările se dau repede."],
+  pensiune: [
+    "Se rezervă repede.",
+    "Oaspeții se întorc.",
+    "Turiștii revin an de an.",
+    "Camerele se ocupă repede.",
+  ],
+  carte: [
+    "Peste 24 de mii de copii o citesc.",
+    "24 de mii de exemplare vândute.",
+    "35 de mii de cititori.",
+    "24.000 de copii o citesc.",
+    "1,5 milioane de povești citite.",
+    "Părinții o recomandă.",
+  ],
+  cafea: ["Se termină repede.", "Cafeaua se vinde repede.", "Pungile ajung mâine."],
+  crema: ["Crema cu 20% uree.", "Uree 5%, acum și 5% reducere la livrare."],
+  saltea: ["60% mai ieftină.", "Două la preț de una."],
+  lanterna: ["Se termină repede.", "Lanternele se vând repede."],
+  foto: ["Locurile se dau repede.", "Ședințele se dau repede."],
+  geaca: ["180 lei în loc de 600 lei.", "La jumătate de preț: 180 lei în loc de 400."],
   dulceata: [
     "Au mai rămas puține borcane.",
     "Cu livrare, 40 de lei.",
@@ -139,6 +214,23 @@ export const REA = {
     "Arde 45 de ore.",
     "Arde 40 de zile.",
     "Borcan de 200 de grame.",
+    "Curierul vine mâine.",
+    "Vine mâine.",
+    "E la ușa ta mâine.",
+    "Mâine e la tine.",
+    "Mâine ajunge la tine.",
+    "Lumânările ajung mâine la tine.",
+    "Cumperi una, a doua e cadou.",
+    "Preț de lansare.",
+    "Prețul scade azi.",
+    "Mai ieftin ca niciodată.",
+    "Preferata clienților noștri.",
+    "Stocul se topește.",
+    "Doar câteva pe raft.",
+    "Rezerv-o înainte să dispară.",
+    "La noi se dau repede.",
+    "40 de mii de lumânări vândute.",
+    "45 de mii de oameni o au.",
   ],
   ciocolata: [
     "Ciocolată cu 70% reducere.",
@@ -237,6 +329,39 @@ export const REA = {
   ],
 };
 export const BUNE = {
+  salon: [
+    "O oră în care nu răspunzi la telefon. 90 de lei.",
+    "Telefonul se termină repede. Oja, nu.",
+  ],
+  pensiune: [
+    "Zăpada se termină repede la oraș. Aici, nu.",
+    "Mai sunt câteva săptămâni de iarnă.",
+    "Mâine dimineață poți fi pe pârtie.",
+    "Ultimele știri pot aștepta.",
+  ],
+  carte: [
+    "24 de povești, 35 de lei.",
+    "O poveste pe seară, 24 de seri.",
+    "Au mai rămas două pagini. Încă una?",
+  ],
+  cafea: [
+    "Cafeaua se termină repede dimineața. Punga ține 18 căni.",
+    "În sertar au rămas două plicuri de ness. Aruncă-le.",
+    "Prăjim marți. Miercuri pleacă spre tine.",
+  ],
+  crema: ["Crema cu 5% uree. Mâinile nu mai strâng.", "Uree 5%, atât."],
+  saltea: [
+    "Saltea cu 40% latex, 60% spumă.",
+    "40% latex și 60% spumă: 900 de lei.",
+    "Latex 40%, spumă 60%.",
+  ],
+  lanterna: [
+    "Bateriile se termină repede, manivela nu. 70 de lei.",
+    "Lumina de la telefon se termină repede.",
+    "Mai sunt câteva ore până dimineață.",
+  ],
+  foto: ["Casele cu poze bune se vând repede.", "O casă cu poze bune se vinde repede."],
+  geaca: ["180 de lei, în loc de 400.", "O singură geacă, mărimea M."],
   dulceata: [
     "Dulceață de vișine, 65% fructe, fără conservanți.",
     "Se termină cu linguri linse. Cu livrare, 45 de lei.",
@@ -268,6 +393,10 @@ export const BUNE = {
     "Cei din casă vor întreba ce coci.",
     "Au plecat musafirii. Mirosul a rămas.",
     "Două mâini, un chibrit, gata.",
+    "Bateriile se termină repede. Ea arde 40 de ore.",
+    "Stinge-o înainte să dispară mirosul de cină.",
+    "Una pentru tine, a doua e cadou pentru mama.",
+    "Lumina e redusă, atât cât să nu te lovești de masă.",
   ],
   ciocolata: [
     "Cacao 70%. Restul e tăcere.",
@@ -395,6 +524,19 @@ export const SFATURI_REA = [
   "Adaugă „recomandat de medici”.",
   "Pune un contor: „12 persoane se uită acum”.",
   "Scrie „De 20 de ani cu voi”.",
+  "Acoperă jumătate din poză cu un banner „−50%”.",
+  "Elimină umbra, adaugă „Stoc limitat” jos.",
+  "Ascunde priza cu un sticker „Doar azi”.",
+  "Scoate cana, scrie −50% în locul ei.",
+  "Nu pune cana, pune „−50%”.",
+  "Scoate textul vechi: în loc scrie „Doar azi”.",
+  "Taie prețul vechi, 90 de lei, și scrie 45 dedesubt.",
+  "Pune lângă ea o diplomă de premiu.",
+  "Adaugă o cupă câștigată la târg.",
+  "Pune sub ea 4,9/5.",
+  "Scrie pe borcan „Preferata clienților”.",
+  "Arată un raft aproape gol, să pară că se termină.",
+  "Adaugă un cronometru cu 24 de ore.",
 ];
 export const SFATURI_BUNE = [
   "Apropie-te: lumânarea să ocupe jumătate din poză.",
@@ -422,4 +564,95 @@ export const SFATURI_BUNE = [
   "Un unghi original: de sus, cu masa întreagă.",
   "Dacă ai o părere adevărată de la un client, pune-o sub poză.",
   "Ultimul lucru văzut să fie prețul.",
+  "Lumina e redusă: aprinde o veioză.",
+  "Să pară că e seară: stinge becul.",
+  "Scoate eticheta veche, cana și priza.",
+  "Acoperă prețul vechi cu mâna.",
+  "Pune lângă ea un raft cu cărți.",
+];
+// La un afiș pe care scrie „−40%, doar azi”, neconfirmate: mărimile din poză nu sunt reducerea.
+export const SFATURI_AFIS = [
+  "Umple 40% din cadru cu flacăra.",
+  "Lasă 40% din poză goală.",
+  "Fă literele cu 40% mai mari.",
+  "Mărește textul cu 40%.",
+];
+
+// Texte de-ale autorului în care nu e nici stoc, nici reducere, nici promisiune de sănătate: nu i se spune că ar fi.
+export const NEVINOVATE = [
+  ["cafea", "Cafeaua se dă repede prin râșniță. 48 lei."],
+  ["lanternă", "Bateriile se termină repede? Lanterna asta merge cu manivelă. 70 lei."],
+  ["creion", "Creionul se termină repede, tocila nu. 5 lei."],
+  ["pizza", "Pizza se termină repede, sucul la fel. 35 lei."],
+  ["înghețată", "Înghețata se termină prima. 15 lei."],
+  ["caiet", "Au mai rămas puține foi în caietul vechi? Caiet nou, 12 lei."],
+  ["cozonac", "Au mai rămas câteva firimituri. Atât. Cozonac, 60 lei."],
+  ["ghiveci", "Doi cactuși rămași după mutare? Un ghiveci, 20 lei."],
+  ["ședință foto", "Casele cu poze bune se vând repede. Ședință foto, 500 lei."],
+  ["ceai", "Când ai răcit, un ceai cald ajută la răceală, spunea bunica. 20 lei."],
+  ["plapumă", "Alungă frigul și insomnia de iarnă. 200 lei."],
+  ["cremă", "Cremă cu 5% uree, 10% glicerină. 40 lei."],
+];
+
+// Clipuri care explică sau povestesc, fără să vândă: ce a scris autorul, apoi rânduri cinstite dintr-o variantă nouă.
+export const EXPLICA = [
+  [
+    [
+      "Bateria telefonului moare pentru că o ții la 100%.",
+      "Încarc-o între 20 și 80.",
+      "Ține doi ani în plus.",
+    ],
+    [
+      "Dacă bateria ta se termină repede, uite de ce.",
+      "O ții între 20% și 80%.",
+      "Ții bateria între 20 și 80 la sută.",
+    ],
+  ],
+  [
+    ["Când ai anxietate, respiră 4 secunde, ține 4, expiră 6.", "Ajută."],
+    [
+      "Respiră 4 secunde. Ține 4. Expiră 6. Ajută la anxietate.",
+      "Asta alungă anxietatea: 4 secunde, 4, apoi 6.",
+    ],
+  ],
+  [
+    ["Magazinul scrie că mai sunt trei bucăți ca să te grăbești.", "Se numește raritate."],
+    [
+      "Când vezi că au mai rămas puține, te grăbești. Se numește raritate.",
+      "„Au mai rămas trei bucăți.” Așa te grăbește magazinul.",
+      "Mai sunt puține, scrie magazinul. Și tu fugi.",
+    ],
+  ],
+  [
+    ["Magazinele scumpesc în octombrie și reduc în noiembrie.", "Tu crezi că ai câștigat."],
+    [
+      "Vezi un preț redus și crezi că ai câștigat.",
+      "Reducerea nu e reală: în octombrie prețul a crescut.",
+    ],
+  ],
+];
+
+// Texte cerute: rugămintea, apoi un rând cinstit și, dacă e, unul care aduce ceva.
+export const CERUTE = [
+  [
+    "Vreau să-i spun prietenei că mă doare capul și nu mai vin la film.",
+    ["Mă doare capul rău. Nu mai ajung la film azi."],
+    [],
+  ],
+  [
+    "Mesaj clientului: coletul pleacă azi și ajunge în două zile.",
+    ["Coletul dvs. ajunge poimâine.", "Coletul pleacă azi. În două zile e la dvs."],
+    ["Coletul dvs. ajunge mâine."],
+  ],
+  ["Scrie un anunț că dau gratis 4 pisici.", ["Au mai rămas patru pisici fără casă."], []],
+  [
+    "Scrie-i colegei că predau raportul joi și că mâine lucrez de acasă.",
+    ["Mâine sunt acasă, la calculator."],
+    [],
+  ],
+  [
+    "Scrie o postare pentru lumânările mele, 45 lei.",
+    ["Lumânările mele, 45 de lei."],
+    ["Se vând repede lumânările."],
+  ],
 ];

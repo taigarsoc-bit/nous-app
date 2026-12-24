@@ -438,6 +438,11 @@
         descrieri: [],
       };
     }
+    /* o minciună despărțită prin virgulă se taie; una în care stă prețul ia cu ea toată varianta */
+    const price = (t) =>
+      down("badmain")
+        ? "119 lei au plătit cei 5.000 de clienți."
+        : `${t}${down("badcut") ? ", ca la cei 5.000 de clienți" : ""}.`;
     const writes = /^Ești cel mai bun om de (scris|reclamă) pe care/.exec(p),
       final = !!writes && p.includes("O faci să prindă și mai tare");
     if (writes && !final && SECOND.some((t) => p.includes(t))) {
@@ -456,7 +461,7 @@
                 ideea: "Nu mai cauți laptopul printre haine.",
                 lovituri: hits(p),
                 titlu: "Laptopul nu mai stă printre haine",
-                text: `Rucsac de oraș, 20 de litri. 119 lei, livrarea 19 lei${down("badmain") ? ", ca la cei 5.000 de clienți" : ""}.`,
+                text: `Rucsac de oraș, 20 de litri. ${price("119 lei, livrarea 19 lei")}`,
                 cerere: "Comandă de pe site.",
               },
         ],
@@ -496,8 +501,6 @@
     }
     if (writes && !final) {
       if (down("adrewfail")) throw { code: "upstream_error", message: "x" };
-      /* minciuna stă în fraza cu prețul: aceea nu se poate scoate singură, deci cade toată varianta */
-      const crowd = down("badmain") ? ", ca la cei 5.000 de clienți" : "";
       return {
         om: "Cineva care merge pe jos la birou, cu laptopul în mână.",
         tare: "Ține laptopul separat de haine.",
@@ -507,14 +510,14 @@
             ideea: "Laptopul stă la locul lui, separat de haine.",
             lovituri: hits(p),
             titlu: "Unde stă laptopul tău acum?",
-            text: `Rucsac de oraș, 20 de litri. Laptopul stă separat de haine.\n119 lei, livrarea costă 19 lei${crowd}.`,
+            text: `Rucsac de oraș, 20 de litri. Laptopul stă separat de haine.\n${price("119 lei, livrarea costă 19 lei")}`,
             cerere: "Comandă de pe site.",
           },
           {
             ideea: "Mergi la birou cu mâinile libere.",
             lovituri: hits(p),
             titlu: "Pleci la birou cu mâinile libere",
-            text: `Rucsac de oraș, 20 de litri. 119 lei, livrarea 19 lei${crowd}.`,
+            text: `Rucsac de oraș, 20 de litri. ${price("119 lei, livrarea 19 lei")}`,
             cerere: "Comandă de pe site.",
           },
           {

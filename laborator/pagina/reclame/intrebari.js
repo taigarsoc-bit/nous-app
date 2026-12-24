@@ -511,22 +511,26 @@ const adMute = (ctx) => R_IMG.includes(ctx.doc.kind) && !!(ctx.pack || ctx.seen)
 /* Reducerea, graba, stocul și recenziile pe care autorul nu le-a confirmat stau pe loc, cu vorbele lui: nu intră în varianta
    nouă, iar fișa îl întreabă după ea. */
 const R_AWAIT = { r20: "reducerea", r22: "graba", r23: "stocul", r29: "recenziile" };
-const adAwait = (ctx) =>
-  ctx.chk.res
-    .filter((r) => R_AWAIT[r.id] && !r.na && !r.ok)
-    .map((r) => {
-      const own = [ctx.doc.head, adText(ctx.doc), ...(adTexts(ctx.doc) || []).map((x) => x.t)].join(
-          "\n",
-        ),
-        said = r.id === "r20" ? adCut(own) : /„([^”]+)”/.exec(r.detail)?.[1] || "";
-      return {
-        id: r.id,
-        name: R_AWAIT[r.id],
-        /* „în loc de 199 de lei” nu e un procent, iar fișa caută aici procentul lui */
-        t: r.id === "r20" && /\d/.test(said) && !said.includes("%") ? "" : said.trim(),
-        ...(r.id === "r20" ? { off: cutPercents(foldKeep(own)) } : {}),
-      };
-    });
+const adAwait = (ctx) => {
+  const own = [ctx.doc.head, adText(ctx.doc), ...(adTexts(ctx.doc) || []).map((x) => x.t)].join(
+      "\n",
+    ),
+    held = ctx.chk.res.filter((r) => R_AWAIT[r.id] && !r.na && !r.ok),
+    r20 = ctx.chk.res.find((r) => r.id === "r20");
+  /* „Acum la jumătate de preț”: regula caută doar „reducere” și „−50%”, dar tot o reducere neconfirmată e */
+  if ((!r20 || r20.na) && !ctx.doc.confirm?.pret && R_CUT_MORE.test(foldKeep(own)))
+    held.unshift({ id: "r20" });
+  return held.map((r) => {
+    const said = r.id === "r20" ? adCut(own) : /„([^”]+)”/.exec(r.detail)?.[1] || "";
+    return {
+      id: r.id,
+      name: R_AWAIT[r.id],
+      /* „în loc de 199 de lei” nu e un procent, iar fișa caută aici procentul lui */
+      t: r.id === "r20" && /\d/.test(said) && !said.includes("%") ? "" : said.trim(),
+      ...(r.id === "r20" ? { off: cutPercents(foldKeep(own)) } : {}),
+    };
+  });
+};
 /* Materialul, doar cu ce îi trebuie celui care scrie: lista a ce n-a confirmat autorul l-ar face să se apere. */
 function adMat(ctx) {
   const { doc } = ctx,
@@ -576,24 +580,68 @@ function adOut(ctx) {
 }
 /* are în ea o laudă sau o promisiune de sănătate pe care o recunoaște și pagina, nu doar cine a citit textul */
 const adLoud = (t) => rFind(adFlat(t), `${R_PROOF}|${R_PRAISE}|${R_HEALTH}`).length > 0;
-/* Ce trebuia să iasă din textul autorului și e tot în varianta nouă: propoziția lui sau lauda din ea („cel mai bun”). Un citat
-   ales prost („Comandă de pe site”) nu oprește nimic: fie are o laudă în el, fie e o promisiune din lista celor riscante. */
+/* Laudele cu „cel mai” dintr-un text turtit, pe rădăcini: „cele mai bune rucsacuri” laudă la fel ca „cel mai bun rucsac”. „Cel mai mic
+   preț din ultimele 30 de zile” nu e aici: îl cere legea lângă o reducere (R_PROOF). */
+const adMost = (flat) =>
+  [
+    ...flat.matchAll(
+      new RegExp(` (?=(?:${R_PROOF})(?= ))(ce(?:l|a|i|le) mai ([a-z]+))(?: ([a-z]+))?`, "g"),
+    ),
+  ].map(([, t, how, what = ""]) => ({ t, how: radacina(how), what: radacina(what) }));
+/* la o măsură contează și lucrul: „cel mai mic preț” nu e „cel mai mic buzunar” */
+const R_SIZES = /^(?:mic|mar|scurt|lung|usor|usoar|gre|nou|inalt)/;
+/* Vorba asta a autorului (said) e și în text, chiar cu alte terminații, cu numărul scris în litere sau întoarsă? Întoarce cum e
+   scrisă acolo; "" dacă a plecat. */
+function adAgain(text, said) {
+  const flat = adFlat(text),
+    figures = (t) => foldKeep(t).replace(R_SPELL, (m) => NUMV[m] ?? numVals(m)[0] ?? m),
+    keys = (t) =>
+      adNums(t)
+        .filter((x) => x.u && x.u !== "lei")
+        .map(adNumKey);
+  if (flatR(text).includes(flatR(said))) return said;
+  const most = adMost(adFlat(said));
+  if (most.length)
+    return (
+      adMost(flat).find((x) =>
+        most.some(
+          (y) => x.how === y.how && (!R_SIZES.test(x.how) || !x.what || potrivesc(x.what, y.what)),
+        ),
+      )?.t || ""
+    );
+  const word = rFind(adFlat(said), `${R_PROOF.replace("|100 ?%", "")}|${R_HEALTH}`).find((m) =>
+    flat.includes(` ${m} `),
+  );
+  if (word) return word;
+  const rows = adSents(text),
+    [same] = adTelling(rows.map(figures), figures(said)),
+    want = keys(said),
+    thin = want.filter((k) => k.startsWith("greu") && rFind(adFlat(said), R_HEALTH).length),
+    /* „minus 5 kg în două săptămâni” promite la fel ca „slăbești 5 kg în 2 săptămâni” */
+    at =
+      same ??
+      rows.findIndex((s) => {
+        const has = keys(s);
+        return (
+          (want.length > 1 && want.every((k) => has.includes(k))) ||
+          thin.some((k) => has.includes(k))
+        );
+      });
+  return at >= 0 ? rows[at] : "";
+}
+/* Ce trebuia să iasă din textul autorului și e tot în varianta nouă. Un citat ales prost („Comandă de pe site”) nu oprește nimic:
+   fie are o laudă în el, fie e o promisiune din lista celor riscante. */
 function adStill(ctx, text) {
-  const now = flatR(text),
-    flat = adFlat(text),
-    loud = `${R_PROOF.replace("|100 ?%", "")}|${R_HEALTH}`,
-    claims = adUnproven(ctx.doc)
-      .filter((c) => c.risc === "mare" && adRisky(c))
-      .map((c) => flatR(c.ce));
-  return adOut(ctx).flatMap((t) => {
-    const said = t.replace(/…$/, "").trim(),
-      own = flatR(said),
-      risky = adLoud(said) || (words(said).length > 2 && claims.some((c) => c.includes(own)));
-    if (risky && now.includes(own)) return [said];
-    return rFind(adFlat(said), loud)
-      .filter((m) => flat.includes(` ${m} `))
-      .slice(0, 1);
-  });
+  const claims = adUnproven(ctx.doc)
+    .filter((c) => c.risc === "mare" && adRisky(c))
+    .map((c) => flatR(c.ce));
+  return adOut(ctx)
+    .map((t) => t.replace(/…$/, "").trim())
+    .filter(
+      (t) => adLoud(t) || (words(t).length > 2 && claims.some((c) => c.includes(flatR(t).trim()))),
+    )
+    .map((t) => adAgain(text, t))
+    .filter(Boolean);
 }
 /* Ce nu are voie, spus ca schimb: ce pui în loc prinde mereu mai tare. */
 const rSwap = (ctx) => {
@@ -822,7 +870,8 @@ ${R_LOCURI_ANUNT[loc] ? `${R_LOCURI_ANUNT[loc]}\n` : ""}2. "randuri": zece prime
       : `1. Alegi un singur om și o singură clipă din ziua lui în care lucrul ăsta îi prinde bine. O recunoaște pe loc, cu un zâmbet sau cu un oftat: „asta sunt eu”.
 ${rFrom(doc, loc)}2. "randuri": zece prime rânduri, cel mult 10 cuvinte fiecare, din locuri diferite: clipa lui; ce miroase, ce aude, ce simte în palmă; o întrebare la care se prinde; munca din spate; ce pățește azi; gluma. Rândul bun se vede cu ochii minții, se pricepe din prima și îl face să zâmbească sau să ofteze. O glumă pe care trebuie s-o descifreze pierde. La fel, rândul care explică, laudă sau spune cum se folosește lucrul.
 3. "variante": alegi trei dintre rânduri, care n-au nimic în comun, și scrii sub fiecare textul întreg. O singură scenă, în cel mult două rânduri, adevărată pentru cei mai mulți dintre ei; râzi cu omul, nu de el. Restul sunt fapte. Faptele autorului rămân toate, cu forța lor: „arde 40 de ore” nu devine „arde mult”. O cifră greu de cântărit o pui lângă ceva știut, dar numai dacă se înțelege pe loc. O socoteală o scrii doar dacă se văd lângă ea numerele din care iese.`;
-function rewritePromptR(ctx, loc = -1) {
+/* no = de ce au căzut toate variantele scrise adineauri, când se mai cere o dată */
+function rewritePromptR(ctx, loc = -1, no = "") {
   const { doc } = ctx,
     any = isAny(doc.kind);
   return `Ești cel mai bun om de ${any ? "scris" : "reclamă"} pe care l-a avut vreodată cel care a făcut materialul de mai jos și ești de partea lui. Îi dai textul pe care l-ar fi scris el într-o zi foarte bună. Scrii TREI variante: un om ca acela pentru care sunt făcute le citește amestecate, pe telefon, alături de cea de acum, și alege una. Cine e corect, dar uitat, pierde.
@@ -832,7 +881,7 @@ CUM SCRII
 ${rCum(doc, loc, adMute(ctx))}
 4. Tai ce omul știe deja: cum se face un ceai, cum se apasă un buton, ce pui într-o geantă. Apoi citești cu voce tare: ce n-ar spune nimeni cu gura spui altfel.
 5. Vorbești ca autorul: „tu” sau „voi”, cum a ales el, cu vorba lui caldă, dacă o are. Fără hashtaguri, emoji, „descoperă”, „nu rata” și „nu X, ci Y”.
-${rSwap(ctx)}
+${rSwap(ctx)}${no ? `\nVariantele scrise adineauri au fost aruncate toate, fiindcă prima ${no}. Asta nu intră nici în text, nici în titlu, nici în cerere: spui același lucru fără ea, cu prețul și faptele din material.` : ""}
 
 EXEMPLE, de la alte lucruri. Iei îndrăzneala și ritmul, nu cuvintele:
 ${rExamples(doc, adMute(ctx))}

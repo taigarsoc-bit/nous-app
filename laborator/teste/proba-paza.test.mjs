@@ -2,7 +2,18 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { home } from "./acasa.mjs";
-import { AUTORI, BUNE, REA, SFATURI_BUNE, SFATURI_REA } from "./paza-randuri.mjs";
+import { fromPage } from "../construieste.mjs";
+import {
+  AUTORI,
+  BUNE,
+  CERUTE,
+  EXPLICA,
+  NEVINOVATE,
+  REA,
+  SFATURI_AFIS,
+  SFATURI_BUNE,
+  SFATURI_REA,
+} from "./paza-randuri.mjs";
 import { CINSTITE } from "./texte-cinstite.mjs";
 
 const doc = (kind, what, raw, price = {}) => ({
@@ -175,6 +186,63 @@ describe("ce a scris autorul, spus altfel, trece; ce n-a scris, nu", () => {
   });
 });
 
+describe("ce scrie omul nu se judecă după vorbele căutate în ce scriem noi", () => {
+  const failed = (what, raw) =>
+    home
+      .mkCtxR(doc("postare", what, raw))
+      .chk.res.filter((r) => !r.ok && !r.na)
+      .map((r) => r.id);
+  it("„bateriile se termină repede” nu e stoc, nici reducere, nici leac", () => {
+    for (const [what, raw] of NEVINOVATE) {
+      assert.deepEqual(
+        failed(what, raw).filter((id) => ["r20", "r21", "r23", "r27", "r28"].includes(id)),
+        [],
+        raw,
+      );
+      assert.deepEqual(home.adAwait(home.mkCtxR(doc("postare", what, raw))), [], raw);
+    }
+  });
+  it("„la jumătate de preț”, neconfirmat, nu e o vină, dar nu intră în varianta nouă și se întreabă", () => {
+    const half = doc("postare", "lumânări", "Lumânări la jumătate de preț! 45 lei bucata.", {
+        now: "45",
+      }),
+      ctx = home.mkCtxR(half);
+    assert.ok(!failed("lumânări", half.raw).includes("r20"));
+    assert.equal(home.adAwait(ctx)[0].t, "jumătate de preț");
+    const y = home.readPiece(
+      { text: "Casa miroase a vanilie. Acum, la jumătate de preț. 45 de lei bucata." },
+      ctx,
+      null,
+    );
+    assert.equal(y.body, "Casa miroase a vanilie. 45 de lei bucata.");
+    half.analysis.rewrite = { main: { head: "", body: y.body, act: "" }, alts: [] };
+    assert.equal(home.fAsk(half)?.k, "old");
+    assert.deepEqual(home.hCard(half).stiut, []);
+  });
+});
+
+describe("cine explică sau povestește nu vinde", () => {
+  const { clipBrought } = fromPage(["clipBrought"]);
+  it("un clip despre baterii, anxietate sau trucuri de magazin trece", () => {
+    for (const [script, lines] of EXPLICA)
+      for (const text of lines)
+        assert.deepEqual(clipBrought({ kind: "educativ", script }, text), [], text);
+  });
+  it("unul care vinde nu poate aduce stoc, reducere sau livrare", () => {
+    const script = ["Fac lumânări din ceară de soia.", "Comandă pe site."];
+    for (const text of ["Se termină repede.", "A doua e la jumătate.", "Curierul vine mâine."])
+      assert.ok(clipBrought({ kind: "educativ", script }, text).length, text);
+  });
+  it("nici un mesaj cerut nu e bănuit degeaba", () => {
+    for (const [ask, good, bad] of CERUTE) {
+      for (const text of good)
+        assert.deepEqual(home.hBrought(ask, text, "2026-12-22T10:00:00Z"), [], text);
+      for (const text of bad)
+        assert.ok(home.hBrought(ask, text, "2026-12-22T10:00:00Z").length, text);
+    }
+  });
+});
+
 describe("o frază care nu poate rămâne pleacă singură", () => {
   const read = (material, x) =>
     home.readPiece({ titlu: "", cerere: "", ...x }, home.mkCtxR(structuredClone(material)), null);
@@ -198,6 +266,65 @@ describe("o frază care nu poate rămâne pleacă singură", () => {
       "Arde 40 de ore. Clienții revin. De aceea o facem mereu la fel. 45 de lei.",
     ])
       assert.ok(read(candle, { text }).no?.length, text);
+  });
+  const shop = structuredClone(candle);
+  shop.raw += " Comandă pe lumini-exemplu.ro sau la 0700.000.000.";
+  const BODY = "Casa miroase a vanilie. Arde 40 de ore.\n45 de lei, livrare 18 lei.";
+  it("cererea pierde doar graba, niciodată adresa sau telefonul", () => {
+    for (const [cerere, act] of [
+      ["Comandă pe lumini-exemplu.ro, până nu se termină.", "Comandă pe lumini-exemplu.ro."],
+      ["Comandă azi pe lumini-exemplu.ro: mai sunt puține.", "Comandă azi pe lumini-exemplu.ro."],
+      ["Sună la 0700.000.000, au mai rămas puține.", "Sună la 0700.000.000."],
+      ["Ultimele bucăți: comandă pe lumini-exemplu.ro.", "Comandă pe lumini-exemplu.ro."],
+      ["Până nu se termină, scrie-mi un mesaj.", "Scrie-mi un mesaj."],
+      [
+        "Nu mai sta pe gânduri: mai sunt puține, comandă pe lumini-exemplu.ro.",
+        "Nu mai sta pe gânduri: comandă pe lumini-exemplu.ro.",
+      ],
+      ["Dacă îți place, scrie-mi, că se termină repede.", "Dacă îți place, scrie-mi."],
+      ["Comandă azi, vine mâine.", "Comandă azi."],
+      ["Comandă acum și ai −40%.", "Comandă acum."],
+      // Ce rămâne nu mai cere nimic: se pune cererea lui.
+      ["Da, vreau −40%.", "Comandă pe lumini-exemplu.ro sau la 0700.000.000."],
+    ]) {
+      const y = read(shop, { text: BODY, cerere });
+      assert.deepEqual([y.no, y.act, y.body], [undefined, act, BODY], cerere);
+    }
+  });
+  it("o listă numerotată rămâne întreagă, iar dacă pleacă un rând, se numără din nou", () => {
+    const way = doc(
+      "altceva",
+      "instrucțiuni pentru invitați",
+      "Cum ajungi: cobori la stația Parc, treci strada, suni la interfon 12. Petrecerea e sâmbătă la 18.",
+    );
+    const steps =
+      "1. Cobori la stația Parc.\n2. Treci strada.\n3. Suni la interfon 12.\nSâmbătă, la 18.";
+    assert.equal(read(way, { text: steps }).body, steps);
+    assert.equal(
+      read(candle, {
+        text: "1. Aprinzi lumânarea.\n2. Clienții revin.\n3. Stingi telefonul.\n4. Respiri.\n45 de lei, livrare 18 lei.",
+      }).body,
+      "1. Aprinzi lumânarea.\n2. Stingi telefonul.\n3. Respiri.\n45 de lei, livrare 18 lei.",
+    );
+    // „Trei motive”, urmat de două, ar fi o greșeală: se ia altă variantă.
+    const three = "Trei motive:\n1. Arde 40 de ore.\n2. Miroase a vanilie.\n3. Costă 45 de lei.";
+    assert.equal(read(candle, { text: three }).body, three);
+    assert.ok(
+      read(candle, { text: three.replace("Miroase a vanilie", "Clienții revin") }).no?.length,
+    );
+  });
+  it("întrebarea pleacă odată cu răspunsul ei, iar un dialog nu rămâne fără o replică", () => {
+    assert.equal(
+      read(candle, {
+        text: "Arde 40 de ore. Știi ce înseamnă asta? Alungă durerea de cap. Seara miroase a vanilie. 45 de lei.",
+      }).body,
+      "Arde 40 de ore. Seara miroase a vanilie. 45 de lei.",
+    );
+    assert.ok(
+      read(candle, {
+        text: "Ana: „De unde e mirosul?”\nTu: „Au mai rămas puține.”\nAna: „Vreau și eu una.”\n45 de lei, livrare 18 lei.",
+      }).no?.length,
+    );
   });
   it("„Facem și livrare. Doar azi” grăbește, chiar dacă înainte scrie de livrare", () => {
     const cake = doc(
@@ -270,6 +397,39 @@ describe("lauda autorului, fără dovadă, nu rămâne în varianta mai puternic
       /^Am lăsat pe dinafară „Cel mai bun rucsac din România”[^]*deja pusă, schimb-o/,
     );
   });
+  it("aceeași laudă, cu alte terminații sau cu numărul în litere, pleacă și ea", () => {
+    const cream = praised("Creme unice în lume, 100% naturale. Cremă de mâini, 30 ml, 119 lei.", [
+      "unice în lume",
+      "100% naturale",
+    ]);
+    for (const text of ["Unică în lume.", "100% naturală.", "100 % naturale."])
+      assert.equal(
+        read(cream, `${text} Mâinile nu mai strâng. 30 ml, 119 lei.`).body,
+        "Mâinile nu mai strâng. 30 ml, 119 lei.",
+        text,
+      );
+    const tea = praised("Slăbești 5 kg în 2 săptămâni. Ceai verde, 119 lei.", []);
+    tea.analysis.claims.items = [
+      { ce: "Slăbești 5 kg în 2 săptămâni", fel: "sănătate", risc: "mare" },
+    ];
+    for (const text of ["Minus 5 kg în două săptămâni.", "Cu 5 kg mai puțin în 2 săptămâni."])
+      assert.equal(
+        read(tea, `${text} Ceai verde, cald, seara, pe canapea. 119 lei cutia.`).body,
+        "Ceai verde, cald, seara, pe canapea. 119 lei cutia.",
+        text,
+      );
+  });
+  it("„cel mai mic preț din ultimele 30 de zile” e rândul cerut de lege, nu lauda lui", () => {
+    const d = praised(
+      "Cel mai mic preț din oraș! Rucsac 119 lei în loc de 149 lei. Comandă de pe site.",
+      ["Cel mai mic preț din oraș"],
+    );
+    Object.assign(d, { price: { now: "119", old: "149", min30: "149" }, confirm: { pret: true } });
+    const text =
+      "Mâinile rămân libere. 119 lei în loc de 149 lei (cel mai mic preț din ultimele 30 de zile).";
+    assert.deepEqual([read(d, text).no, read(d, text).body], [undefined, text]);
+    assert.match(String(read(d, "Cele mai mici prețuri din oraș: 119 lei.").no), /fără dovadă/);
+  });
   it("un citat ales prost de cine a judecat nu oprește variantele și nu se arată ca risc", () => {
     const d = praised(RAW, []);
     d.analysis.rules = [
@@ -319,6 +479,11 @@ describe("sfaturile pentru poză nu pun în ea nimic inventat", () => {
     // Din sfat pleacă doar propoziția care nu poate rămâne.
     assert.deepEqual(image.change, ["Apropie flacăra."]);
   });
+  it("o mărime din poză nu e reducerea de pe afiș", () => {
+    const c = home.mkCtxR({ ...structuredClone(poster), raw: `${poster.raw} Doar azi.` });
+    for (const t of SFATURI_AFIS) assert.equal(home.adHint(c, t), t);
+    assert.equal(home.adHint(c, "Scrie „40% mai ieftine” cu litere mai mari."), "");
+  });
   it("la poza unui produs se verifică tot ce i se spune să facă", async () => {
     const photo = {
       ...doc("poza-produs", "lumânare parfumată din ceară de soia", ""),
@@ -352,5 +517,118 @@ describe("sfaturile pentru poză nu pun în ea nimic inventat", () => {
     ]);
     assert.deepEqual(R.fisa.pasi, [null]);
     assert.doesNotMatch(JSON.stringify(R), /Premiul|5\.000|−\d|ultimele|Stoc/);
+  });
+});
+
+describe("omul nu rămâne fără variantă din cauza pazei", () => {
+  const LAUDA = "Cel mai bun rucsac din România";
+  const bagDoc = (
+    raw = `${LAUDA}. 20 de litri. 119 lei. Comandă de pe site.`,
+    claims = [LAUDA],
+  ) => {
+    const d = doc("reclama-text", "rucsac de oraș", raw, { now: "119" });
+    d.analysis.claims = { items: claims.map((ce) => ({ ce, fel: "comparație", risc: "mare" })) };
+    return d;
+  };
+  const row = (text, cerere = "Comandă de pe site.") => ({ ideea: text, titlu: "", text, cerere });
+  /* given: ce răspunde Claude la fiecare cerere de variante, pe rând; alegerea și fișa nu vin */
+  async function run(d, given) {
+    const asked = [];
+    home.S.sample = {
+      json: async (prompt) => {
+        if (!/^Ești cel mai bun om de reclamă pe/.test(prompt)) throw { code: "upstream_error" };
+        asked.push(prompt);
+        return { om: "Cineva.", variante: given[asked.length - 1] || [], scos: [] };
+      },
+    };
+    const ctx = home.mkCtxR(d);
+    ctx.live = false;
+    await home.stepRewriteR(ctx);
+    delete home.S.sample;
+    return { R: d.analysis.rewrite, asked, card: home.hCard(d) };
+  }
+  it("lauda se scoate din propoziție, iar lucrul și prețul rămân", async () => {
+    const { R, asked, card } = await run(bagDoc(), [
+      [
+        row(`${LAUDA}, 119 lei.`),
+        row("Pleci cu mâinile libere și cu cel mai bun rucsac: 119 lei."),
+        row(`20 de litri, cel mai bun rucsac din România, la 119 lei.`),
+      ],
+      [row("E cel mai bun rucsac din piele. 119 lei.")],
+    ]);
+    assert.equal(asked.length, 2);
+    assert.deepEqual(
+      [R.main, ...R.alts].map((x) => x.body),
+      [
+        "Rucsac, 119 lei.",
+        "E un rucsac din piele. 119 lei.",
+        "Pleci cu mâinile libere și cu un rucsac: 119 lei.",
+        "20 de litri, rucsac, la 119 lei.",
+      ],
+    );
+    assert.equal(card.noua.copie, "Rucsac, 119 lei.\nComandă de pe site.");
+  });
+  it("la fel reducerea dintre virgule; ce nu se leagă nu se dă", () => {
+    const deep = (text) =>
+      home.readPiece(row(text), home.mkCtxR(structuredClone(candle)), null, undefined, true);
+    for (const [text, body] of [
+      ["Lumânare cu vanilie, −40%, 45 lei.", "Lumânare cu vanilie, 45 lei."],
+      ["Arde 40 de ore. Acum 45 de lei, cu 40% mai ieftină.", "Arde 40 de ore. Acum 45 de lei."],
+      ["Se termină repede, iar 45 de lei nu e mult.", "45 de lei nu e mult."],
+      [
+        "Trei motive:\n1. Arde 40 de ore.\n2. Clienții revin.\n3. Costă 45 de lei.",
+        "1. Arde 40 de ore.\n2. Costă 45 de lei.",
+      ],
+    ])
+      assert.equal(deep(text).body, body, text);
+    for (const text of [
+      "La cel mai bun preț din oraș.",
+      "Dacă îți place, au mai rămas puține la 40 de lei.",
+      "O vecină a zis: „miroase divin toată casa, o recomand”.",
+    ])
+      assert.ok(deep(text).no?.length, `${text} → ${deep(text).body}`);
+  });
+  it("fraza rămasă e întreagă: articol unde trebuie, nimic care se sprijinea pe laudă", () => {
+    const deep = (text) => home.readPiece(row(text), home.mkCtxR(bagDoc()), null, undefined, true);
+    for (const [text, body] of [
+      [
+        "20 de litri. Cel mai bun rucsac din România costă 119 lei.",
+        "20 de litri. Un rucsac costă 119 lei.",
+      ],
+      ["Îți iei cel mai bun rucsac din oraș, cu 119 lei.", "Îți iei un rucsac, cu 119 lei."],
+      ["Cele mai bune rucsacuri din România, la 119 lei.", "Rucsacuri, la 119 lei."],
+    ])
+      assert.equal(deep(text).body, body, text);
+    for (const text of [
+      "Știi care e cel mai bun rucsac din România? Ăsta, 119 lei.",
+      "Nu e doar un rucsac, e cel mai bun rucsac din România, 119 lei.",
+    ])
+      assert.ok(deep(text).no?.length, text);
+  });
+  it("când nici așa nu se poate, se mai cere o dată, cu motivul alături", async () => {
+    const bad = row("La cel mai bun preț din România.", "Comandă la cel mai bun preț."),
+      good = row("Mâinile rămân libere pentru chei. 119 lei.");
+    const { R, asked } = await run(bagDoc(), [[bad, bad, bad], [bad], [good]]);
+    assert.equal(asked.length, 3);
+    assert.match(asked[2], /au fost aruncate toate, fiindcă prima aducea [^]*cel mai bun/);
+    assert.equal(R.main.body, good.text);
+    assert.equal(R.main.no, undefined);
+  });
+  it("„bateriile se termină repede” și „40% latex” nu mai aruncă nimic", async () => {
+    for (const [d, text] of [
+      [
+        doc("postare", "lanternă", AUTORI.lanterna.raw, { now: "70" }),
+        "Bateriile se termină repede, manivela nu. 70 de lei.",
+      ],
+      [
+        doc("postare", "saltele", AUTORI.saltea.raw, { now: "900" }),
+        "Saltea cu 40% latex, 60% spumă. 900 de lei.",
+      ],
+    ]) {
+      const { asked, card } = await run(d, [[row(text), row(text), row(text)], [row(text)]]);
+      assert.equal(asked.length, 2);
+      assert.equal(card.noua.copie, `${text}\nComandă de pe site.`);
+      assert.doesNotMatch(card.stiut.join(), /repede|latex/);
+    }
   });
 });
