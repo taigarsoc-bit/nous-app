@@ -25,6 +25,7 @@ const P = fromPage([
   "readVariant",
   "rewritePrompt",
   "stepRewrite",
+  "stepSheet",
   "variantsPrompt",
 ]);
 const hit = P.ARSENAL.find((x) => x.unde.includes("clip")).id;
@@ -78,6 +79,14 @@ const JUDGED = {
     { ce: "un rând care nu e în text", de_ce: "x" },
   ],
 };
+const FISA = {
+  prinde: "Aude „Aici se topește izolația.” și se uită la priza lui.",
+  lege: "concret",
+  pasi: [],
+  ramane: "priza caldă",
+  bun: [],
+  intreb: null,
+};
 /* ce cere pagina, pe rând, și cu ce model; un răspuns care e o eroare se aruncă */
 function run(ctx, answers, rest) {
   const asked = [],
@@ -85,17 +94,22 @@ function run(ctx, answers, rest) {
   const step = (p) =>
     p.startsWith("Scrii clipuri scurte")
       ? "variante"
-      : p.startsWith("Ești omul de mai jos")
-        ? "omul"
-        : p.startsWith("Faci varianta de filmat")
-          ? "final"
-          : "judecata";
+      : p.startsWith("Ești cel mai bun om de clipuri scurte")
+        ? "scurte"
+        : p.startsWith("Stai lângă cineva care a făcut clipul")
+          ? "fisa"
+          : p.startsWith("Ești omul de mai jos")
+            ? "omul"
+            : p.startsWith("Faci varianta de filmat")
+              ? "final"
+              : "judecata";
   P.S.sample = {
     json: async (p, o) => {
       const k = step(p);
       asked.push(k);
       tiers.push(o.modelTier);
-      const a = answers[k] ?? (k === "judecata" ? JUDGED : k === "final" ? NEW : undefined);
+      const a =
+        answers[k] ?? { judecata: JUDGED, final: NEW, fisa: FISA, scurte: { variante: [] } }[k];
       const v = typeof a === "function" ? a(p, o) : a;
       if (!v || v.code) throw v || { code: "upstream_error" };
       return v;
@@ -407,9 +421,16 @@ describe("omul alege orb, apoi se face varianta de filmat", () => {
         fura: [{ litera: rest[0], rand: "SE AUDE ÎNTÂI: un rând care nu e acolo" }],
       })),
     };
-    assert.deepEqual(await run(ctx, answers), ["variante", "omul", "final", "judecata"]);
+    assert.deepEqual(await run(ctx, answers), [
+      "variante",
+      "scurte",
+      "omul",
+      "final",
+      "judecata",
+      "fisa",
+    ]);
     // Scrisul și alegerea le face modelul cel mai bun; ultima mână și a doua citire, cel obișnuit.
-    assert.deepEqual(run.tiers, ["complex", "complex", "default", "default"]);
+    assert.deepEqual(run.tiers, ["complex", "complex", "complex", "default", "default", "default"]);
     const R = ctx.A.rewrite;
     assert.equal(ctx.A.state.rewrite.s, "ok");
     assert.deepEqual([R.omul.win, R.omul.how, R.omul.n], ["nou", "clar", 4]);
@@ -433,7 +454,7 @@ describe("omul alege orb, apoi se face varianta de filmat", () => {
     );
     assert.deepEqual([R.idea, R.hits, R.miss.length], [NEW.ideea, [hit], 1]);
     assert.deepEqual(R.vazut, [{ la: "început", ce: "Mâna pe priză." }]);
-    assert.deepEqual(R.cap, [{ m: "opreste", old: "Aude un salut.", now: "Se vede pe el.", hit }]);
+    assert.deepEqual([R.fisa.prinde, R.fisa.ramane, R.cap], [FISA.prinde, "priza caldă", null]);
     assert.deepEqual([R.changes, R.changed], [["Fără salut."], ["Fără salut."]]);
     assert.equal(R.strong, "Priza caldă nu e normală.");
     // A doua citire: rămâne doar ce chiar e în textul nou.
@@ -526,8 +547,9 @@ describe("omul alege orb, apoi se face varianta de filmat", () => {
     );
     assert.match(said, /CE NU ATINGI\n- Primele două rânduri[^]*O glumă, o imagine sau o vorbă/);
     assert.match(said, /Faptul din rândul cel mai tare al autorului: „Priza caldă nu e normală\.”/);
-    assert.match(said, /"vazut"[^]*"cap"/);
-    assert.doesNotMatch(said, /undefined|\[object|\[de verificat|Aici "acum" e mereu null/);
+    /* ce pățește omul se cere acum în fișă, nu la ultima mână */
+    assert.match(said, /"vazut"/);
+    assert.doesNotMatch(said, /undefined|\[object|\[de verificat|"cap"/);
   });
   it("proba arătată într-o variantă pierdută poate intra în cea aleasă, dacă n-are", async () => {
     let said = "";
@@ -566,7 +588,6 @@ describe("omul alege orb, apoi se face varianta de filmat", () => {
       ),
     });
     assert.match(said, /E chiar textul autorului, deci rămâne al lui\. [^\n]*cel mult 5 locuri/);
-    assert.match(said, /Aici "acum" e mereu null/);
     const R = ctx.A.rewrite;
     assert.deepEqual([R.omul.win, R.base, R.alts.length], ["autor", null, 3]);
     assert.deepEqual(
@@ -604,10 +625,92 @@ describe("omul alege orb, apoi se face varianta de filmat", () => {
     const bad = variant("Am schimbat 300 de prize.");
     assert.deepEqual(await run(ctx, { variante: { ...three, variante: [bad, bad, bad] } }), [
       "variante",
+      "scurte",
       "final",
       "judecata",
+      "fisa",
     ]);
     assert.deepEqual([ctx.A.state.rewrite.s, ctx.A.rewrite.omul], ["ok", null]);
+  });
+});
+
+describe("variantele din două cereri deodată și fișa clipului", () => {
+  const many = (...texts) => ({ ...three, variante: texts.map((t) => variant(t)) });
+  const short = many("Atinge priza de la frigider.", "Priza ta frige?");
+  const answers = (more) => ({ variante: VARIANTS, omul: picks("Uite cum joacă"), ...more });
+  it("la un „cum se face” se amestecă pe rând, cel mult cinci lângă a autorului", async () => {
+    const ctx = clip();
+    let said = "";
+    await run(
+      ctx,
+      answers({ scurte: short, omul: (p) => ((said = p), picks("Uite cum joacă")(p)) }),
+    );
+    assert.equal(shown(said).length, 6);
+    assert.equal(ctx.A.rewrite.omul.n, 6);
+    assert.deepEqual(
+      [ctx.A.rewrite.base, ...ctx.A.rewrite.alts].map((x) => x.t),
+      [PROOF, SCENE, short.variante[0].text, short.variante[1].text, DOUBT],
+    );
+  });
+  it("la o poveste și la o scenetă cererea e una", async () => {
+    for (const ctx of [clip(TEXT, { kind: "poveste" }), clip("— E caldă? — Da.", { kind: "umor" })])
+      assert.ok(!(await run(ctx, answers())).includes("scurte"));
+  });
+  it("dacă cererea lungă nu vine, merge cu cea scurtă", async () => {
+    const ctx = clip();
+    await run(ctx, {
+      variante: { code: "upstream_error" },
+      scurte: short,
+      omul: picks("frigider"),
+    });
+    assert.deepEqual([ctx.A.state.rewrite.s, ctx.A.rewrite.base.t], ["ok", short.variante[0].text]);
+  });
+  it("fișa vede cadrele clipului nou și doar după ce există", async () => {
+    let said = "";
+    const ctx = clip();
+    await run(ctx, answers({ fisa: (p) => ((said = p), FISA) }));
+    assert.match(
+      said,
+      /VARIANTA NOUĂ, cadru cu cadru:\n1\. \[Mâna pe priză\.\] „Uite cum[^\n]*Aici se topește izolația\.”\n/,
+    );
+    assert.equal(ctx.A.rewrite.fisa.ramane, FISA.ramane);
+  });
+  it("fără fișă clipul nou rămâne, iar la reluare nu se cere nimic în plus", async () => {
+    for (const code of ["upstream_error", "rate_limited"]) {
+      const ctx = clip();
+      await run(ctx, answers({ fisa: { code } }));
+      assert.deepEqual([ctx.A.state.rewrite.s, ctx.A.rewrite.fisa], ["ok", null], code);
+      assert.ok(!P.failedParts(ctx.doc).includes("rewrite"), code);
+    }
+  });
+  it("după „Oprește” fișa nu se mai cere", async () => {
+    const asked = await run(clip(), answers({ final: { code: "cancelled" } }));
+    assert.deepEqual(asked.slice(-2), ["omul", "final"]);
+  });
+});
+
+describe("ce se întâmplă în capul omului, din fișa psihologică", () => {
+  const step = (vezi, moment = "opreste") => ({
+    moment,
+    vezi,
+    ce: "ochiul cade pe priză",
+    fiindca: "e prima vorbă",
+    clipa: "secunda 1",
+  });
+  it("rămân doar pașii care pornesc din vorbele clipului", async () => {
+    const ctx = clip();
+    P.S.sample = {
+      json: async () => ({
+        cap: [step("„Priza caldă nu e normală.”"), step("„Am ars o casă.”"), step("")],
+        ramane: "„priza caldă”",
+      }),
+    };
+    await P.stepSheet(ctx);
+    assert.deepEqual(
+      ctx.doc.sheet.cap.map((c) => c.see),
+      ["„Priza caldă nu e normală.”"],
+    );
+    assert.deepEqual([ctx.doc.sheet.left1, ctx.doc.sheet.ramane], ["priza caldă", undefined]);
   });
 });
 
@@ -675,18 +778,21 @@ describe("ce lipsește se cere din nou, fără restul", () => {
     const ctx = clip();
     assert.deepEqual(await run(ctx, { variante: VARIANTS, omul: down }), [
       "variante",
+      "scurte",
       "omul",
       "judecata",
+      "fisa",
     ]);
     const R = ctx.A.rewrite;
     assert.equal(R.items.map((x) => x.s).join(" "), SCENE);
-    assert.deepEqual([R.due, R.omul, R.cap], ["omul", null, []]);
+    assert.deepEqual([R.due, R.omul], ["omul", null]);
     assert.match(ctx.A.state.rewrite.m, /mai lipsește alegerea și varianta de filmat/);
     assert.ok(P.failedParts(ctx.doc).includes("rewrite"));
     assert.deepEqual(await run(ctx, { omul: picks("Uite cum joacă") }, true), [
       "omul",
       "final",
       "judecata",
+      "fisa",
     ]);
     assert.deepEqual([ctx.A.state.rewrite.s, ctx.A.rewrite.due], ["ok", ""]);
     assert.equal(ctx.A.rewrite.base.t, PROOF);
@@ -700,14 +806,14 @@ describe("ce lipsește se cere din nou, fără restul", () => {
     await run(ctx, { variante: VARIANTS, omul: picks("Uite cum joacă"), final: down });
     assert.equal(ctx.A.rewrite.items.map((x) => x.s).join(" "), PROOF);
     assert.equal(ctx.A.rewrite.due, "final");
-    assert.deepEqual(await run(ctx, {}, true), ["final", "judecata"]);
+    assert.deepEqual(await run(ctx, {}, true), ["final", "judecata", "fisa"]);
     assert.equal(ctx.A.rewrite.items[2].s, LAST);
   });
   it("dacă a câștigat textul autorului, rămâne el, neatins", async () => {
     const ctx = clip();
     assert.deepEqual(
       await run(ctx, { variante: VARIANTS, omul: picks("Bună, prieteni"), final: down }),
-      ["variante", "omul", "final"],
+      ["variante", "scurte", "omul", "final", "fisa"],
     );
     assert.deepEqual(
       ctx.A.rewrite.items.map((x) => x.s),
@@ -723,15 +829,22 @@ describe("ce lipsește se cere din nou, fără restul", () => {
       };
     assert.deepEqual(
       await run(ctx, { variante: limit(VARIANTS), omul: limit(picks("Știi dacă")) }),
-      ["variante", "variante", "omul", "omul", "final", "judecata"],
+      ["variante", "scurte", "variante", "omul", "omul", "final", "judecata", "fisa"],
     );
-    assert.deepEqual(run.tiers.slice(0, 4), ["complex", "default", "complex", "default"]);
+    assert.deepEqual(run.tiers.slice(0, 5), [
+      "complex",
+      "complex",
+      "default",
+      "complex",
+      "default",
+    ]);
     assert.deepEqual([ctx.A.state.rewrite.s, ctx.rl], ["ok", undefined]);
   });
   it("la limita amândurora se oprește și păstrează ce are", async () => {
     const ctx = clip();
     assert.deepEqual(await run(ctx, { variante: VARIANTS, omul: { code: "rate_limited" } }), [
       "variante",
+      "scurte",
       "omul",
       "omul",
     ]);
@@ -762,8 +875,14 @@ describe("ce lipsește se cere din nou, fără restul", () => {
     save();
     assert.ok(!P.failedParts(base).includes("rewrite"));
     assert.deepEqual(base.analysis.rewrite, plain(ctx.A.rewrite));
-    // Și la o analiză luată de la capăt, în care câștigă textul autorului.
-    await run(ctx, { variante: VARIANTS, omul: picks("Bună, prieteni"), judecata: down });
+    // Și la o analiză luată de la capăt, în care câștigă textul autorului, iar fișa vine fără ce avea prima.
+    assert.ok(base.analysis.rewrite.fisa.prinde);
+    await run(ctx, {
+      variante: VARIANTS,
+      omul: picks("Bună, prieteni"),
+      judecata: down,
+      fisa: { pasi: [] },
+    });
     save();
     assert.deepEqual(base.analysis.rewrite, plain(ctx.A.rewrite));
     assert.deepEqual([base.analysis.rewrite.base, base.analysis.rewrite.plus], [null, null]);
@@ -838,13 +957,14 @@ describe("ce lipsește se cere din nou, fără restul", () => {
       [{ code: "invalid_json", text: "Sigur, iată variantele tale!" }, /n-a avut forma cerută/],
     ]) {
       const ctx = clip();
-      assert.deepEqual(await run(ctx, { variante: bad }), ["variante"]);
+      assert.deepEqual(await run(ctx, { variante: bad }), ["variante", "scurte"]);
       assert.match(ctx.A.state.rewrite.m, why);
       const later = clip();
       assert.deepEqual(await run(later, { variante: VARIANTS, omul: bad }), [
         "variante",
+        "scurte",
         "omul",
-        ...(bad.code === "cancelled" ? [] : ["judecata"]),
+        ...(bad.code === "cancelled" ? [] : ["judecata", "fisa"]),
       ]);
       assert.equal(later.A.rewrite.due, "omul");
       assert.match(later.A.state.rewrite.m, why);
@@ -853,7 +973,7 @@ describe("ce lipsește se cere din nou, fără restul", () => {
   it("fără variante nu se pierde ce era înainte", async () => {
     const ctx = clip();
     ctx.A.rewrite = { items: [{ s: "Textul de ieri.", din: [], schimbat: true }] };
-    assert.deepEqual(await run(ctx, { variante: down }), ["variante"]);
+    assert.deepEqual(await run(ctx, { variante: down }), ["variante", "scurte"]);
     assert.equal(ctx.A.rewrite.items[0].s, "Textul de ieri.");
     assert.equal(ctx.A.state.rewrite.s, "err");
   });

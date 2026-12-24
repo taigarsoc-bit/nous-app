@@ -863,6 +863,8 @@ function putOpenF(ctx, T) {
     om: T.om,
     miss: T.miss,
     cap: T.cap,
+    /* se cere la capătul pasului; scrisă goală, ca una veche salvată în bază să nu rămână lângă textul nou */
+    fisa: null,
     refused: T.no.slice(0, 8),
     ...(lack.length ? { lack, todo: T } : {}),
     at: new Date().toISOString(),
@@ -898,7 +900,9 @@ async function stepOpenF(ctx) {
   const mine =
       gotF(A, "open") && isObj(A.open.todo) ? JSON.parse(JSON.stringify(A.open.todo)) : null,
     O = openSpanF(F, openMapF(ctx)),
-    spans = mine?.spans || [O, endSpanF(F, O?.b || 0)];
+    spans = mine?.spans || [O, endSpanF(F, O?.b || 0)],
+    /* la o reluare, fișa deja venită rămâne dacă deschiderea și finalul au rămas aceleași */
+    had = mine && A.open.fisa ? { fisa: A.open.fisa, t: newOpenF(A.open) } : null;
   if (!spans[0] && !spans[1]) {
     if (!gotF(A, "open")) delete A.open;
     ctx.st(
@@ -1112,20 +1116,20 @@ async function stepOpenF(ctx) {
     }
   }
   putOpenF(ctx, T);
-  if (openPartsF(ctx.A).length && !ctx.rl)
+  if (had && had.t === newOpenF(ctx.A.open)) ctx.A.open.fisa = had.fisa;
+  else if (openPartsF(ctx.A).length && !ctx.rl)
     try {
       const v = await askJSON(filmFisaPrompt(ctx), { modelTier: "default" }),
         O = ctx.A.open,
-        f = readFisa(
-          v,
-          ctx.A.map?.cap || [],
-          [O.main?.t, O.end?.main?.t].filter(Boolean).join("\n"),
-          F.sents.join(" "),
-        ),
+        f = readFisa(v, ctx.A.map?.cap || [], newOpenF(O), F.sents.join(" ")),
         a = fnum(v?.taie?.de_la),
         b = fnum(v?.taie?.pana_la);
       if (f)
         O.fisa = {
+          prinde: "",
+          lege: "",
+          intreb: null,
+          taie: null,
           ...f,
           ...(a >= 1 && b >= a && b <= F.n && b - a <= 40
             ? { taie: { de_la: a, pana_la: b, de_ce: cut(txtOf(v.taie.de_ce) || "", 120) } }
@@ -1153,6 +1157,8 @@ async function stepOpenF(ctx) {
 }
 
 /* ---------- în textul nou ---------- */
+/* deschiderea și finalul noi, la rând: vorbele despre care vorbește fișa */
+const newOpenF = (o) => [o?.main?.t, o?.end?.main?.t].filter(Boolean).join("\n");
 const openPartsF = (A) =>
   [A?.open, A?.open?.end].filter(
     (p) => isObj(p) && isObj(p.main) && typeof p.main.t === "string" && p.a >= 1 && p.b >= p.a,
@@ -1330,11 +1336,6 @@ function settleOpenF(A, F) {
       delete p.link;
       A.open.cap = [];
     }
-    if (A.open.fisa)
-      A.open.fisa = fisaAcum(
-        A.open.fisa,
-        [A.open.main?.t, A.open.end?.main?.t].filter(Boolean).join("\n"),
-        p.back !== "castig",
-      );
+    if (A.open.fisa) A.open.fisa = fisaAcum(A.open.fisa, newOpenF(A.open), p.back !== "castig");
   }
 }

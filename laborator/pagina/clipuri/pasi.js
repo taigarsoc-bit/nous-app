@@ -658,7 +658,9 @@ async function stepSheet(ctx) {
     } else sh.seen = typeof sh.seen === "string" && sh.seen.trim() ? cut(sh.seen, 700) : null;
     const own = flatR(ctx.chk.sents.join(" ")),
       cap = readCapPasi(sh.cap, (q) => {
-        const said = String(q ?? "").replace(/[„”"]/g, "").trim();
+        const said = String(q ?? "")
+          .replace(/[„”"]/g, "")
+          .trim();
         return ctx.pack && /^\W*(?:in|pe) (?:imagine|cadru|ecran)/.test(foldKeep(said))
           ? said.length > 14
           : !!said && own.includes(flatR(said));

@@ -313,7 +313,7 @@ export function appCases({ check, open, browser, page, atlas, laws }) {
       await settle();
       assert.match(
         await tab.innerText("#sec-rewrite"),
-        /Cinci oameni închipuiți de AI au citit trei variante[^]*Ce se întâmplă în capul lui/,
+        /Cinci oameni închipuiți de AI au citit trei variante[^]*Ce face creierul, secundă cu secundă/,
       );
       // Deschisă din nou, de pe disc: tot întreagă, fără rămășițe din prima încercare.
       await reload(tab);
