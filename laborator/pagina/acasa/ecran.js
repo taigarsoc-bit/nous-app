@@ -377,7 +377,12 @@ function fEarly(ref = "") {
   if (!doc || (ref && `${hCol(doc)}/${doc.slug}` !== ref)) return null;
   const A = hA(doc),
     film = isFilm(doc),
-    ready = film ? A.state?.open?.s === "ok" : A.state?.rewrite?.s === "ok" && !A.rewrite?.due,
+    /* textul e gata și când i-a mai lipsit doar explicația sau a doua citire */
+    ready = film
+      ? A.state?.open?.s === "ok" || (!!A.open?.main && !A.open.todo)
+      : isAd(doc)
+        ? A.state?.rewrite?.s === "ok" && !A.rewrite?.due
+        : hObjs(A.rewrite?.items).length > 0 && !A.rewrite.due && !A.rewrite.next,
     c = ready ? hCard(doc) : null;
   if (!c?.noua) return null;
   /* la film, mijlocul se mai îmbunătățește: filmul întreg se copiază abia la sfârșit */

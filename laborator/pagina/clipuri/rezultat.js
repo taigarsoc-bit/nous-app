@@ -60,24 +60,48 @@ function drawResult(doc, live) {
  <div id="sec-score">${secScore(doc, live)}</div><h3>Regulile numărate din text</h3><div id="sec-rules">${secRules(doc, live)}</div>${S.liveDoc === doc && S.liveFrames?.length ? `<h3>Cadrele din clip</h3><div id="sec-frames">${secFrames(doc, live)}</div>` : ""}${FARA_NOTE}</article>`;
     return;
   }
+  /* cu varianta nouă venită, sus rămân ea, creierul și ce mai e de făcut; restul stă strâns, iar ce ține doar de textul vechi
+     într-un singur loc */
+  const ready = !live && clipAdvice(doc).nou,
+    part = (id, html) => `<div id="sec-${id}">${html}</div>`,
+    psy = hObjs(A.psych?.items),
+    has = (v) => psy.filter((x) => x.v === v).length,
+    fold = (id, title, body, key) => foldHtml(doc, id, title, body, key),
+    failed = hObjs(A.rules).filter((r) => !r.ok && !r.na).length,
+    rest = () => `<div class="folds">
+ ${fold("psych", "Psihologia, lege cu lege", part("psych", secPsych(doc, live)), psy.length ? `${adV(has("da"), "una lucrează", "lucrează")}, ${adV(has("nu"), "una lipsește", "lipsesc")}` : "")}
+ ${fold("panel", '100 de spectatori <span class="tag sim">simulați</span>', part("panel", secPanel(doc, live)), A.panel ? `${din100(A.panel.r2)} rămân după 2 secunde` : "")}
+ ${fold("acum", "Dacă păstrezi textul tău de acum", part("score", secScore(doc, live)) + part("rules", secRules(doc, live)), failed ? adV(failed, "o regulă care nu trece", "reguli care nu trec") : "")}
+ ${fold("seen", "Ce a văzut în clip", part("seen", secSeen(doc, live)))}
+ ${fold("evid", "Ce spun cifrele tale", part("evid", secEvid(doc, live)))}
+ ${fold("learn", "Ce am învățat până acum", part("lessons", secLessons()))}`;
   box.innerHTML = `<article class="card result" id="resCard" tabindex="-1">${live ? "" : switchHtml(doc)}<div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="margin:0">${esc(doc.name || doc.slug)}</h2><span class="small">${live ? "<b>analiza rulează acum</b>" : "ultima analiză"} · ${doc.draft ? "ciornă din" : "postat"} ${esc(doc.day || "")}${A.at ? " · analizat " + esc(A.at) : ""}</span></div>
  ${linksHtml(doc)}${doc.scriptFrom === "vidIQ" ? '<p class="honest small"><b>Scriptul a fost scos de Claude din descrierea vidIQ, nu lipit de tine.</b> Poate avea cuvinte greșite sau lipsă; verifică-l înainte să te iei după reguli.</p>' : ""}
  ${live ? stepsHtml(A) : oldBar(doc) + saveNote(A, doc) + retryBar(doc)}
- <h3>Varianta nouă</h3><div id="sec-rewrite">${secRewrite(doc, live)}</div>
- <div id="sec-score">${secScore(doc, live)}</div>
- <h3>${adviceHead(doc)}</h3><div id="sec-advice">${secAdvice(doc, live)}</div>
- <h3>Psihologia, lege cu lege (atlasul Nous)</h3><div id="sec-psych">${secPsych(doc, live)}</div>
- <h3>Ce a văzut în clip</h3><div id="sec-seen">${secSeen(doc, live)}</div>
- <h3>Cei 100 de spectatori <span class="tag sim">simulați, nu oameni reali</span></h3><div id="sec-panel">${secPanel(doc, live)}</div>
- <h3>Regulile generale</h3><div id="sec-rules">${secRules(doc, live)}</div>
- <h3>Filtrele din datele tale</h3><div id="sec-evid">${secEvid(doc, live)}</div>
- <h3>Ce a învățat laboratorul până acum</h3><div id="sec-lessons">${secLessons()}</div>
+ <h3>Varianta nouă</h3>${part("rewrite", secRewrite(doc, live))}
+ ${ready ? "" : part("score", secScore(doc, live))}
+ <h3>${adviceHead(doc)}</h3>${part("advice", secAdvice(doc, live))}
+ ${
+   ready
+     ? rest()
+     : `<h3>Psihologia, lege cu lege</h3>${part("psych", secPsych(doc, live))}
+ <h3>Ce a văzut în clip</h3>${part("seen", secSeen(doc, live))}
+ <h3>100 de spectatori <span class="tag sim">simulați, nu oameni reali</span></h3>${part("panel", secPanel(doc, live))}
+ <h3>Regulile generale</h3>${part("rules", secRules(doc, live))}
+ <h3>Ce spun cifrele tale</h3>${part("evid", secEvid(doc, live))}
+ <h3>Ce am învățat până acum</h3>${part("lessons", secLessons())}`
+ }
  ${mineHtml(doc)}
  <details><summary>Fișa psihologică completă (22 de filtre)</summary><div id="sec-sheet">${isObj(doc.sheet) ? sheetTable(doc.sheet) : '<p class="small">' + (live ? "se completează…" : "Fără fișă.") + "</p>"}</div></details>
  <details><summary>Cadrele din clip</summary><div id="sec-frames">${secFrames(doc, live)}</div></details>
- ${!live && isObj(A.state) ? `<details><summary>Cum a lucrat (pașii)</summary>${stepsHtml(A)}</details>` : ""}${oldBox(doc, live)}
+ ${!live && isObj(A.state) ? `<details><summary>Cum a lucrat (pașii)</summary>${stepsHtml(A)}</details>` : ""}${oldBox(doc, live)}${ready ? "</div>" : ""}
  </article>`;
   hookCurves();
+}
+/* O secțiune strânsă din rezultat. Ce a deschis omul rămâne deschis când pagina se redesenează. */
+function foldHtml(doc, id, title, body, key = "") {
+  const open = S.adFold?.slug === doc.slug && S.adFold.ids.has(id);
+  return `<details class="fold" data-fold="${id}"${open ? " open" : ""}><summary><span class="ft"><span>${title}</span>${key ? `<span class="small">${esc(key)}</span>` : ""}</span></summary>${body}</details>`;
 }
 /* textul întreg, așa cum l-a pus omul, cu notele lui; un clip mai vechi are doar propozițiile */
 function mineHtml(doc) {
@@ -136,14 +160,14 @@ function calLine() {
   const cal = latestCal();
   const sc = S.meta.selfCheck;
   const pr = isObj(sc) && isObj(sc.panel) ? sc.panel : null;
-  if (!cal) return "Panelul nu e încă verificat pe clipurile tale vechi, deci e doar orientativ.";
+  if (!cal) return "N-au fost încă încercate pe clipurile tale vechi, deci ia-le doar orientativ.";
   const R = isObj(cal.res) ? cal.res : {};
   const ok = ["r2", "r10", "r30"].filter((m) => calOk(R[m]));
   let t = ok.length
-    ? `A trecut verificarea pe clipurile vechi la ${ok.map((m) => ({ r2: "2 s", r10: "10 s", r30: "30 s" })[m]).join(", ")} (${esc(cal.date)}).`
-    : `N-a trecut verificarea pe clipurile vechi (rho la 2 s ${n2(R.r2?.rho)} pe ${cl(fnum(R.r2?.n))}, ${esc(cal.date)}): e doar orientativ și nu intră în nicio decizie.`;
+    ? `Pe clipurile vechi au ghicit destul de bine câți rămân după ${hJoin(ok.map((m) => ({ r2: "2", r10: "10", r30: "30" })[m]))} secunde (proba din ${esc(cal.date)}).`
+    : `Pe clipurile vechi n-au ghicit destul de bine (la 2 secunde, ${n2(R.r2?.rho)} din 1 pe ${cl(fnum(R.r2?.n))}, proba din ${esc(cal.date)}): sunt doar orientative și nu intră în nicio hotărâre.`;
   if (pr && pr.rho != null)
-    t += ` Pe clipurile noi, comparat cu rămașii reali la 2 s: rho ${n2(pr.rho)} pe ${cl(pr.n)} (0 = la întâmplare; semn, nu dovadă).`;
+    t += ` Pe clipurile noi, față de câți au rămas de-adevărat după 2 secunde: ${n2(pr.rho)} din 1, pe ${cl(pr.n)} (0 = ca la întâmplare; e un semn, nu o dovadă).`;
   return t;
 }
 function secPanel(doc, live) {
@@ -159,11 +183,11 @@ function secPanel(doc, live) {
         .filter(Boolean),
     ),
   ].slice(0, 3);
-  return `<div class="big3"><div><b>${pct(fnum(P.r2))}</b><span class="small">rămân la 2 s</span></div><div><b>${pct(fnum(P.r10))}</b><span class="small">la 10 s</span></div><div><b>${pct(fnum(P.r30))}</b><span class="small">la 30 s</span></div></div>
+  return `<div class="big3"><div><b>${pct(fnum(P.r2))}</b><span class="small">rămân după 2 secunde</span></div><div><b>${pct(fnum(P.r10))}</b><span class="small">după 10</span></div><div><b>${pct(fnum(P.r30))}</b><span class="small">după 30</span></div></div>
  <svg class="pc" data-slug="${esc(doc.slug)}" style="width:100%;height:180px" role="img" aria-label="Curba spectatorilor simulați"></svg>
- ${why.length ? `<p class="small"><b>De ce pleacă primii (în primele 3 s):</b> ${why.map((w) => "„" + esc(w) + "”").join(" · ")}</p>` : ""}
+ ${why.length ? `<p class="small"><b>De ce pleacă primii, în primele 3 secunde:</b> ${why.map((w) => "„" + esc(w) + "”").join(" · ")}</p>` : ""}
  <p class="small">${P.pers === PERS_VERSION ? calLine() : ""} Sunt ${esc(fnum(P.n) ?? ps.length)} ${de(fnum(P.n) ?? ps.length)}personaje inventate, nu oameni reali.</p>
- ${P.pers !== PERS_VERSION ? '<p class="small"><b>Panel făcut cu personajele de dinainte</b>; nu se compară cu calibrarea panelului de acum. „Analizează din nou” îl reface cu personajele noi.</p>' : ""}${
+ ${P.pers !== PERS_VERSION ? '<p class="small"><b>Au răspuns personajele de dinainte</b>, deci nu se compară cu cele de acum. „Analizează din nou” le întreabă pe cele noi.</p>' : ""}${
    ps.length
      ? `<details><summary>Toate cele ${ps.length} ${de(ps.length)}personaje</summary>${ps
          .slice()
@@ -202,7 +226,7 @@ function secRules(doc, live) {
       "",
     )}${nc.length ? `<p class="small" style="margin-top:10px"><b>Din bucla ta (ce ai hotărât să încerci), neîndeplinite:</b></p>${nc.map(row).join("")}` : ""}
  <details><summary>Toate regulile</summary>${R.map(row).join("")}</details>
- <p class="small">Reguli generale pentru clipuri scurte, valabile pentru orice fel de conținut. Eticheta arată de unde vine fiecare: ghidul unei platforme, un studiu sau doar practica creatorilor. Niciuna nu spune câte vizualizări iei<span class="cx">; laboratorul învață singur care contează la tine după ce destule clipuri analizate aici au cifre (cel puțin 10 care o trec și 10 care o pică)</span>.</p>`;
+ <p class="small">Reguli generale pentru clipuri scurte, valabile pentru orice fel de conținut. Eticheta arată de unde vine fiecare: ghidul unei platforme, un studiu sau doar practica creatorilor. Niciuna nu spune câte vizualizări iei<span class="cx">; care contează la tine se află după ce destule clipuri analizate aici au cifre (cel puțin 10 care o trec și 10 care o pică)</span>.</p>`;
 }
 function secEvid(doc, live) {
   const A = isObj(doc.analysis) ? doc.analysis : {};
@@ -212,31 +236,31 @@ function secEvid(doc, live) {
   const act = ev.rows.filter((r) => r.active);
   const lines = act.map(
     (r) =>
-      `<li><b>${esc(r.label)}</b>: clipul tău ${r.has == null ? "necunoscut" : r.has ? "îl are" : "nu îl are"}; în datele tale mediana ${fmt(r.s.ma)} cu, ${fmt(r.s.mb)} fără (${r.s.na} / ${r.s.nb} clipuri): ${esc(evidenceLabel(r.s)[0])}.</li>`,
+      `<li><b>${esc(r.label)}</b>: clipul tău ${r.has == null ? "necunoscut" : r.has ? "îl are" : "nu îl are"}; la tine, clipurile cu el au pe la ${fmt(r.s.ma)} vizualizări, cele fără pe la ${fmt(r.s.mb)} (${r.s.na} și ${r.s.nb} clipuri): ${esc(evidenceLabel(r.s)[0])}.</li>`,
   );
   if (curW()?.items?.words?.active)
     lines.push(
-      `<li><b>Text scurt (≤250 de cuvinte)</b>: clipul tău are ${words != null ? esc(words) : "un număr necunoscut de"} cuvinte; în datele tale, ${ev.words.rho == null ? "legătura dintre lungime și ținerea la 10 s nu se poate socoti încă" : `textul mai lung merge cu ținere mai ${ev.words.rho < 0 ? "slabă" : "bună"} la 10 s (rho ${n2(ev.words.rho)}; ${esc(wordsLabel(ev.words)[0])})`}.</li>`,
+      `<li><b>Text scurt (≤250 de cuvinte)</b>: clipul tău are ${words != null ? esc(words) : "un număr necunoscut de"} cuvinte; la tine, ${ev.words.rho == null ? "nu se poate socoti încă dacă lungimea contează" : `la clipurile cu text mai lung rămân mai ${ev.words.rho < 0 ? "puțini" : "mulți"} oameni după 10 secunde (${esc(wordsLabel(ev.words)[0])})`}.</li>`,
     );
-  return `<p>${isObj(A.evid) ? `<b>${esc(A.evid.hit)} din ${esc(A.evid.of)}</b> semne favorabile${A.weightsId ? ", după ponderile " + esc(String(A.weightsId).toUpperCase()) : ""}. ` : ""}În scor intră doar:</p><ul>${lines.join("") || "<li>niciun filtru acum</li>"}</ul><p class="small">${(() => {
+  return `${lines.length ? `<p>${fnum(A.evid?.of) ? `<b>${esc(A.evid.hit)} din ${esc(A.evid.of)}</b> semne bune la clipul ăsta. ` : ""}În scor intră doar:</p><ul>${lines.join("")}</ul>` : `<p>Nu știu încă ce contează la tine: ${fnum(ev.n) ? `am doar ${cl(ev.n)} cu cifre la 7 zile` : "niciun clip nu are încă cifre la 7 zile"}.</p>`}<p class="small">${(() => {
     const off = ev.rows.filter((r) => !r.active);
     if (!off.length) return "";
     const g = {};
     off.forEach((r) => {
       const l =
         r.s.time != null && Math.abs(r.s.time) >= 0.5
-          ? "se suprapun cu timpul"
+          ? "s-au schimbat odată cu luna, deci nu se știe ce a contat"
           : r.lab === "semn, nu dovadă"
             ? "au doar un semn, nu o dovadă"
             : r.lab === "destul de sigur"
-              ? "trec pragul, dar încă nu sunt puse în scor"
+              ? "au destulă dovadă, dar încă nu sunt puse în scor"
               : r.lab === "nu se poate ști"
-                ? "nu se pot calcula"
-                : "n-au despărțit clipurile";
+                ? "nu se pot socoti încă"
+                : "n-au făcut nicio diferență";
       g[l] = (g[l] || 0) + 1;
     });
     return (
-      `Celelalte ${off.length} filtre nu intră în scor: ` +
+      `${lines.length ? `Celelalte ${off.length} lucruri la care mă uit` : `Cele ${off.length} lucruri la care mă uit`} nu intră în scor: ` +
       Object.entries(g)
         .map(([l, n]) => `${n} ${l}`)
         .join("; ") +

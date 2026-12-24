@@ -13,14 +13,14 @@ sigură oprește, o lipsă care se repară doar pică. Ce n-a putut fi verificat
 - **Dovada:** regulă de platformă
 - **De ce contează:** În primele secunde omul hotărăște dacă rămâne, iar TikTok scrie că un salut sau o introducere lentă le irosesc.
 - **Cum repari:** Taie salutul și prezentarea. Începe direct cu lucrul care contează, în cel mult 15 cuvinte.
-- **De unde:** TikTok Creator Academy, „Your high-quality content checklist”: „Show a title or clear context within the first three seconds… What doesn’t work: a slow intro, a greeting, or dead air.” Pragul de 15 cuvinte e o regulă de mână.
+- **De unde:** TikTok Creator Academy, „Your high-quality content checklist”: „Arată un titlu sau un context limpede în primele trei secunde… Ce nu merge: o introducere lentă, un salut sau secunde moarte” (tradus de noi). Pragul de 15 cuvinte e o regulă de mână.
 
 ### g2. Se înțelege din prima propoziție
 
 - **Dovada:** regulă de platformă
 - **De ce contează:** Cei mai mulți văd clipul de la un cont pe care nu-l urmăresc, deci începutul trebuie să se înțeleagă fără tine.
 - **Cum repari:** Spune subiectul pe nume, din prima, ca pentru cineva care nu te-a mai văzut.
-- **De unde:** TikTok Creator Academy: „Show a title or clear context within the first three seconds so viewers know exactly what they’re watching.” Instagram: cele mai multe Reels sunt văzute de oameni care nu te urmăresc.
+- **De unde:** TikTok Creator Academy: „Arată un titlu sau un context limpede în primele trei secunde, ca oamenii să știe exact la ce se uită” (tradus de noi). Instagram: cele mai multe Reels sunt văzute de oameni care nu te urmăresc.
 - **Întrebarea pusă lui Claude:** Citește doar începutul: prima propoziție rostită (și a doua, dacă prima are cel mult 5 cuvinte), plus nota de imagine sau textul de pe ecran scris lângă ele, dacă există. Poate un om care nu-l cunoaște pe autor, n-a văzut alte clipuri de-ale lui și nu știe nimic despre subiect să spună, numai din atât, despre ce e clipul (ce subiect, ce întâmplare sau ce întrebare)? Răspunde NU doar dacă începutul se sprijină pe ceva nespus: un „el”, „ea”, „asta” sau „ăsta” fără să se știe la cine ori la ce se referă, un nume pe care publicul larg nu-l știe și din care nu se înțelege cine e, o glumă internă, „cum ziceam”, „partea a doua” ori „continuarea” fără subiect. Altfel răspunde DA.
 
 ### g3. Cuvântul căutat, în primele 15 cuvinte
@@ -58,14 +58,14 @@ sigură oprește, o lipsă care se repară doar pică. Ce n-a putut fi verificat
 - **Dovada:** regulă de platformă
 - **De ce contează:** TikTok le cere creatorilor să taie orice parte care nu duce clipul mai departe.
 - **Cum repari:** Scoate partea care nu duce povestea mai departe.
-- **De unde:** TikTok Creator Academy, checklist: „Cut every pause… If a section doesn’t move the video forward, remove it.” Sundararajan și Adesope, 2020: detaliile atrăgătoare, dar fără legătură, au scăzut ce s-a învățat.
+- **De unde:** TikTok Creator Academy, checklist: „Taie fiecare pauză… Dacă o bucată nu duce clipul mai departe, scoate-o” (tradus de noi). Sundararajan și Adesope, 2020: detaliile atrăgătoare, dar fără legătură, au scăzut ce s-a învățat.
 
 ### g8. Promisiunea de la început e plătită
 
 - **Dovada:** regulă de platformă
 - **De ce contează:** O promisiune neplătită e exact ce platformele numesc momeală (clickbait).
 - **Cum repari:** Dă în același clip exact ce promiți la început sau promite mai puțin.
-- **De unde:** TikTok Creator Academy: „Deliver on your opening. If you promise a finished cake, show how it comes together.” YouTube, politica despre spam și înșelăciune: miniatura sau titlul care promit altceva decât clipul.
+- **De unde:** TikTok Creator Academy: „Ține-te de ce ai promis la început. Dacă promiți un tort gata, arată cum se face” (tradus de noi). YouTube, politica despre spam și înșelăciune: miniatura sau titlul care promit altceva decât clipul.
 - **Întrebarea pusă lui Claude:** Promite scriptul, în primele 3 propoziții sau mai încolo, ceva pentru acest clip (un răspuns, un rezultat, o dezvăluire, o listă, un deznodământ, „la final îți spun…”) sau pune la început o întrebare ori un mister la care clipul pare să răspundă? Dacă nu, răspunde DA. Dacă da: dă scriptul exact acel lucru, limpede și întreg, până la ultima propoziție inclusiv? Răspunde NU dacă nu-l dă, dă altceva, dă doar o bucată sau îl trimite în altă parte („în partea a doua”, „pe profil”, „în comentarii”). Un anunț separat despre clipul următor, care nu fusese promis pentru acesta, nu se socotește, și nici o întrebare pusă omului despre el însuși („Tu ce-ai fi făcut?”). La NU citează promisiunea și spune ce lipsește.
 
 ### g9. Fără semne de final înainte de capăt
@@ -112,7 +112,7 @@ sigură oprește, o lipsă care se repară doar pică. Ce n-a putut fi verificat
 - **Dovada:** regulă de platformă
 - **De ce contează:** Instagram recomandă celor care nu te urmăresc doar reelurile de cel mult 3 minute, iar pe YouTube un Short are cel mult 3 minute.
 - **Cum repari:** Taie până încape în 3 minute sau fă două clipuri.
-- **De unde:** Instagram, „Finding success on reels in 2025”: reelurile de până la 3 minute pot fi recomandate celor care nu te urmăresc; pe YouTube un Short are cel mult 3 minute. Nu înseamnă că mai scurt e mai bine: TikTok scrie „Make the video as long as the idea needs, and no longer”.
+- **De unde:** Instagram, „Finding success on reels in 2025”: reelurile de până la 3 minute pot fi recomandate celor care nu te urmăresc; pe YouTube un Short are cel mult 3 minute. Nu înseamnă că mai scurt e mai bine: TikTok scrie să faci clipul cât cere ideea, nu mai lung.
 
 ## Filme lungi de YouTube
 
@@ -184,14 +184,14 @@ sigură oprește, o lipsă care se repară doar pică. Ce n-a putut fi verificat
 - **Dovada:** regulă de platformă
 - **De ce contează:** Pe telefon se vede doar începutul titlului.
 - **Cum repari:** Scurtează-l sub 70 de caractere și pune întâi cuvântul important.
-- **De unde:** YouTube Help (support.google.com/youtube), citit pe 22 dec. 2026, „Thumbnail & title tips”: „Viewers may only see part of your title. So aim to keep it short and put the most important words near the beginning… Limit ALL CAPS and emoji.” Pragul de 70 de caractere e o regulă de mână.
+- **De unde:** YouTube Help (support.google.com/youtube), citit pe 22 dec. 2026, „Thumbnail & title tips”: „Oamenii pot vedea doar o parte din titlu. Ține-l scurt și pune la început cuvintele cele mai importante… Folosește puțin MAJUSCULELE și emoji” (tradus de noi). Pragul de 70 de caractere e o regulă de mână.
 
 ### y11. Cuvântul căutat e în titlu și în primul minut
 
 - **Dovada:** regulă de platformă
 - **De ce contează:** Cine a căutat vrea să vadă și să audă repede că a nimerit bine.
 - **Cum repari:** Pune-l în titlu și spune-l în primul minut.
-- **De unde:** YouTube Help (support.google.com/youtube), citit pe 22 dec. 2026, „Tips for video descriptions”: „Identify 1-2 main words that describe your video and feature them prominently in both your description and title.” Primul minut e practică.
+- **De unde:** YouTube Help (support.google.com/youtube), citit pe 22 dec. 2026, „Tips for video descriptions”: „Alege unul-două cuvinte care spun despre ce e videoul și pune-le la vedere și în descriere, și în titlu” (tradus de noi). Primul minut e practică.
 
 ### y12. O întrebare mare, pusă în primul minut
 
@@ -254,7 +254,7 @@ sigură oprește, o lipsă care se repară doar pică. Ce n-a putut fi verificat
 - **Dovada:** regulă de platformă
 - **De ce contează:** Omul a apăsat pentru ce scria pe copertă; dacă nu-l găsește repede, pleacă.
 - **Cum repari:** Arată în primele 30 de secunde lucrul din titlu și de pe copertă.
-- **De unde:** YouTube Help (support.google.com/youtube), citit pe 22 dec. 2026, „Measure key moments for audience retention”: rămân mai mulți la început când „the content in the first 30 seconds matched the viewer’s expectation of the video’s thumbnail and title”.
+- **De unde:** YouTube Help (support.google.com/youtube), citit pe 22 dec. 2026, „Measure key moments for audience retention”: rămân mai mulți la început când primele 30 de secunde arată ce promiteau titlul și coperta.
 
 ### y21. Titlul și începutul promit doar ce dă filmul
 

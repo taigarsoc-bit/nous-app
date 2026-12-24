@@ -170,9 +170,9 @@ const hSaid = (doc) =>
       ]
         .filter(Boolean)
         .join("\n")
-    : isFilm(doc)
-      ? String(doc.raw || "")
-      : (Array.isArray(doc.script) ? doc.script : []).join("\n");
+    : /* la un clip, prețul sau adresa pot sta doar în notele lui, care nu se rostesc */
+      String(doc.raw || "") ||
+      (isFilm(doc) ? "" : (Array.isArray(doc.script) ? doc.script : []).join("\n"));
 
 /* ---------- fișa: întâi varianta mai puternică, apoi ce face creierul ---------- */
 /* Ordinea e a celui care citește: ce copiază, de ce prinde, ce trebuie să știe, o singură întrebare, ce face creierul, ce a făcut
@@ -468,6 +468,14 @@ function fNew(doc) {
                   !hObjs(R.items).some((x) => Array.isArray(x.din) && x.din.includes(i + 1)),
               )),
           cadre: L,
+          /* cine vorbește, într-un dialog */
+          by: [
+            ...new Set(
+              hObjs(R.items)
+                .map((x) => txtOf(x.by))
+                .filter(Boolean),
+            ),
+          ],
           copie: L.map((x) =>
             [x.vezi && `[${x.vezi}${x.ecran ? `; pe ecran: ${x.ecran}` : ""}]`, x.s]
               .filter(Boolean)
@@ -553,6 +561,9 @@ function fKnow(doc) {
         : []),
       ...(film
         ? [...doubt(A.open?.main, "începutul nou"), ...doubt(A.open?.end?.main, "ultimele cuvinte")]
+        : []),
+      ...(!film && clipOwed(A.rewrite).includes("citire")
+        ? ["N-am apucat să caut ce am pus în plus față de tine. Citește-l tu întâi."]
         : []),
       ...(!film && doc.scriptFrom === "vidIQ"
         ? [
@@ -1320,6 +1331,20 @@ const fRest = (continua) =>
       : continua
         ? "Apasă „Continuă” și o termin."
         : "Apasă „Vezi tot”, iar de acolo o termin cu o apăsare.";
+/* o vorbă din clip; într-un dialog, fiecare replică stă pe rândul ei, cu numele în față */
+function fSpune(s, by = []) {
+  const quote = (t) => (CLIP_DASH.test(t) ? t : `„${t.replace(/^„([^„”]*)”$/, "$1")}”`),
+    rows = String(s).split("\n"),
+    who = (row) => by.find((n) => row.startsWith(`${n}: `));
+  return rows.some(who)
+    ? rows
+        .map((row) => {
+          const n = who(row);
+          return n ? `<b>${esc(n)}:</b> ${esc(quote(row.slice(n.length + 2)))}` : esc(quote(row));
+        })
+        .join("<br>")
+    : esc(quote(String(s))).replace(/\n/g, "<br>");
+}
 function fNewHtml(c, poze, continua = false) {
   const v = c.noua,
     fara = c.fara ? `<p class="small">${esc(c.fara)}</p>` : "";
@@ -1342,7 +1367,7 @@ function fNewHtml(c, poze, continua = false) {
     body = `<div class="gad"><p class="gt">${[...new Set(three)].map(esc).join(" · ")}</p><p class="gd">${(d.length ? fTwo(d, n) : []).map(esc).join(" ")}</p></div><p class="small">${gMany("t", t.length)} și ${gMany("d", d.length)}. Google alege singur ce arată, deci fiecare merge și singur.</p>`;
     acts = `${copy("", "Copiază tot setul")}<button type="button" class="ghost" data-f-alta="${ref}">Altă îmbinare</button>`;
   } else if (v.cadre)
-    body = `<ol class="cadre">${v.cadre.map((x) => `<li>${x.vezi ? `<p class="vezi">${esc(x.vezi)}</p>` : ""}<p class="spune">${esc(CLIP_DASH.test(x.s) ? x.s : `„${x.s.replace(/^„([^„”]*)”$/, "$1")}”`).replace(/\n/g, "<br>")}</p>${x.ecran ? `<p class="ecran">pe ecran: ${esc(x.ecran)}</p>` : ""}</li>`).join("")}</ol>`;
+    body = `<ol class="cadre">${v.cadre.map((x) => `<li>${x.vezi ? `<p class="vezi">${esc(x.vezi)}</p>` : ""}<p class="spune">${fSpune(x.s, v.by)}</p>${x.ecran ? `<p class="ecran">pe ecran: ${esc(x.ecran)}</p>` : ""}</li>`).join("")}</ol>`;
   else if (v.film) {
     const X = v.film,
       S1 = X.incep.split(/(?<=[.!?…”])\s+(?=[\p{Lu}„])/u),

@@ -803,12 +803,15 @@ function actBarR(doc) {
       : "",
   ]);
 }
-/* secțiunile lungi stau strânse; cele deschise de om rămân deschise când pagina se redesenează */
-function adFold(doc, title, id, body) {
-  const open = S.adFold?.slug === doc.slug && S.adFold.ids.has(id),
-    key = adKey(doc, id);
-  return `<details class="fold" data-fold="${id}"${open ? " open" : ""}><summary><span class="ft"><span>${title}</span>${key ? `<span class="small">${esc(key)}</span>` : ""}</span></summary>${body ?? `<div id="sec-${id}">${R_SEC[id](doc, false)}</div>`}</details>`;
-}
+/* secțiunile lungi stau strânse, cu cifra lor la vedere */
+const adFold = (doc, title, id, body) =>
+  foldHtml(
+    doc,
+    id,
+    title,
+    body ?? `<div id="sec-${id}">${R_SEC[id](doc, false)}</div>`,
+    adKey(doc, id),
+  );
 /* are varianta nouă: atunci ea stă sus, iar ce ține doar de cea veche se strânge într-un singur loc */
 const adReady = (doc, live) =>
   !live &&

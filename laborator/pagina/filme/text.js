@@ -1116,7 +1116,7 @@ const Y_META = {
     ev: "regulă de platformă",
     src:
       YT +
-      ", „Thumbnail & title tips”: „Viewers may only see part of your title. So aim to keep it short and put the most important words near the beginning… Limit ALL CAPS and emoji.” Pragul de 70 de caractere e o regulă de mână.",
+      ", „Thumbnail & title tips”: „Oamenii pot vedea doar o parte din titlu. Ține-l scurt și pune la început cuvintele cele mai importante… Folosește puțin MAJUSCULELE și emoji” (tradus de noi). Pragul de 70 de caractere e o regulă de mână.",
     why: "Pe telefon se vede doar începutul titlului.",
     fix: "Scurtează-l sub 70 de caractere și pune întâi cuvântul important.",
   },
@@ -1126,7 +1126,7 @@ const Y_META = {
     ev: "regulă de platformă",
     src:
       YT +
-      ", „Tips for video descriptions”: „Identify 1-2 main words that describe your video and feature them prominently in both your description and title.” Primul minut e practică.",
+      ", „Tips for video descriptions”: „Alege unul-două cuvinte care spun despre ce e videoul și pune-le la vedere și în descriere, și în titlu” (tradus de noi). Primul minut e practică.",
     why: "Cine a căutat vrea să vadă și să audă repede că a nimerit bine.",
     fix: "Pune-l în titlu și spune-l în primul minut.",
   },
@@ -1203,7 +1203,7 @@ const Y_META = {
     ev: "regulă de platformă",
     src:
       YT +
-      ", „Measure key moments for audience retention”: rămân mai mulți la început când „the content in the first 30 seconds matched the viewer’s expectation of the video’s thumbnail and title”.",
+      ", „Measure key moments for audience retention”: rămân mai mulți la început când primele 30 de secunde arată ce promiteau titlul și coperta.",
     why: "Omul a apăsat pentru ce scria pe copertă; dacă nu-l găsește repede, pleacă.",
     fix: "Arată în primele 30 de secunde lucrul din titlu și de pe copertă.",
   },

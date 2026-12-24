@@ -205,6 +205,29 @@ describe("fișa: ce e de știut", () => {
       /Vorbele le-am scos din descrierea clipului, deci poate lipsește sau e greșit vreunul/,
     );
   });
+  it("un clip: când a doua citire n-a venit, se spune și pe fișă", () => {
+    const doc = clipNew();
+    assert.doesNotMatch(stiut(doc), /N-am apucat să caut/);
+    doc.analysis.rewrite.alts = [];
+    doc.analysis.rewrite.lack = ["citire"];
+    assert.match(
+      stiut(doc),
+      /N-am apucat să caut ce am pus în plus față de tine\. Citește-l tu întâi\./,
+    );
+  });
+  it("un dialog: fiecare replică pe rândul ei, cu numele în față; notele autorului sunt vorbele lui", () => {
+    const doc = clipNew();
+    doc.analysis.rewrite.vazut = [];
+    doc.analysis.rewrite.items = [
+      { s: "Atenție: cade frunza!", by: "Mama", din: [1] },
+      { s: "De ce cade?", by: "Ion", din: [2] },
+    ];
+    const h = html(doc);
+    assert.match(h, /<b>Mama:<\/b> „Atenție: cade frunza!”/);
+    assert.match(h, /<b>Ion:<\/b> „De ce cade\?”/);
+    doc.raw = "Mama: Atenție: cade frunza!\n[pe ecran: intrarea 25 de lei]";
+    assert.match(home.hSource(doc), /25 de lei/);
+  });
   it("un film: îndoielile celui de-al doilea cititor despre începutul și sfârșitul nou ajung pe fișă", () => {
     const doc = filmNew(),
       O = doc.analysis.open;

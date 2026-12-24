@@ -41,7 +41,7 @@ function secScoreF(doc, live) {
   return `<div class="meters"><div class="meter"><div class="lab">Reguli pentru filme lungi</div><div class="big">${esc(A.rulesPass)} din ${esc(A.rulesTotal)}</div><div class="bar"><i style="width:${Math.round((A.rulesPass / A.rulesTotal) * 100)}%"></i></div><div class="small">Cele mai multe sunt practică, nu dovadă, și nu spun câte vizualizări iei. ${naTxt(na)}${!live && miss.length ? ` Scorul e parțial: lipsesc ${esc(miss.join(" și "))}.` : ""}</div></div>
  ${isObj(A.psych) && Array.isArray(A.psych.items) ? `<div class="meter"><div class="lab">Psihologie (atlasul Nous)</div><div class="big">${A.psych.items.filter((x) => isObj(x) && x.v === "da").length}</div><div class="small">legi lucrează; alte ${A.psych.items.filter((x) => isObj(x) && x.v === "nu").length} s-ar potrivi, dar lipsesc. Din ${esc(A.psych.items.length)} trecute prin film.</div></div>` : ""}
  ${K ? `<div class="meter"><div class="lab">Fapte de verificat</div><div class="big">${K.length}</div><div class="small">${factsCut(A) ? "<b>lista e incompletă</b>; " : ""}${bad ? `${bad === 1 ? "unul nu se potrivește" : `${bad} nu se potrivesc`} cu ce s-a găsit pe internet` : seen ? `${seen === 1 ? "unul a fost căutat" : `${seen} au fost căutate`} pe internet; ${K.some((x) => isObj(x) && urlKey(x.url)) ? "linkurile sunt mai jos" : "n-a venit niciun link sigur, deci le verifici tu"}` : "le verifici înainte să filmezi; lista e mai jos"}</div></div>` : ""}
- ${P ? `<div class="meter"><div class="lab">Panel simulat <span class="tag sim">nu sunt oameni reali</span></div><div class="big">${esc(P.click)} din ${esc(P.n)}</div><div class="small">ar apăsa pe film. ${P.click ? `Dintre ei, ${pct(fnum(P.r30))} mai sunt la 0:30 și ${pct(fnum(P.end))} ajung la capăt.` : ""} Pe filme lungi panelul n-a fost verificat niciodată: nu te baza pe el.</div></div>` : ""}</div>`;
+ ${P ? `<div class="meter"><div class="lab">Spectatori simulați <span class="tag sim">nu sunt oameni reali</span></div><div class="big">${esc(P.click)} din ${esc(P.n)}</div><div class="small">ar apăsa pe film. ${P.click ? `Dintre ei, ${pct(fnum(P.r30))} mai sunt la 0:30 și ${pct(fnum(P.end))} ajung la capăt.` : ""} Pe filme lungi n-au fost încercați niciodată: nu te baza pe ei.</div></div>` : ""}</div>`;
 }
 /* ce n-a venit întreg se spune chiar unde se citește, nu doar la pași */
 const halfNote = (doc, live, t) =>
@@ -653,7 +653,7 @@ function filmLearn() {
       );
       if (s.rho != null)
         lines.push(
-          `regulile trecute față de ${l}: rho ${n2(s.rho)} pe ${s.n} filme (0 = la întâmplare)`,
+          `regulile trecute față de ${l}: ${n2(s.rho)} din 1, pe ${s.n} filme (0 = ca la întâmplare)`,
         );
     }
   if (L.length >= 6)
@@ -860,7 +860,15 @@ function drawFilmResult(doc, live) {
   const A = isObj(doc.analysis) ? doc.analysis : {},
     F = fx(doc);
   const h = (t, id) =>
-    `<h3>${t}</h3>${live ? "" : wasNote(doc, id)}<div id="sec-${id}">${F_SEC[id](doc, live)}</div>`;
+      `<h3>${t}</h3>${live ? "" : wasNote(doc, id)}<div id="sec-${id}">${F_SEC[id](doc, live)}</div>`,
+    /* cu un text nou venit, sus rămân el și ce mai e de făcut înainte de filmare; restul stă strâns, fiecare cu cifra lui */
+    ready = !live && (!!A.open?.main || editsOf(doc).length > 0),
+    part = (id) => `${wasNote(doc, id)}<div id="sec-${id}">${F_SEC[id](doc, live)}</div>`,
+    fold = (id, title, key, body = part(id)) => foldHtml(doc, id, title, body, key),
+    psy = hObjs(A.psych?.items),
+    has = (v) => psy.filter((x) => x.v === v).length,
+    failed = hObjs(A.rules).filter((r) => !r.ok && !r.na).length,
+    crowd = '100 de spectatori <span class="tag sim">simulați</span>';
   if (FARA() && !live) {
     box.innerHTML = `<article class="card result" id="resCard" tabindex="-1"><h2 style="margin:0">${esc(doc.title || doc.name)}</h2><p class="small">${F.clock.real ? "" : "cam "}${mmss(F.clock.total)} · ${fmt(F.total)} ${de(F.total)}cuvinte · ${F.parts.length === 1 ? "fără capitole" : `${F.parts.length} ${de(F.parts.length)}${F.auto ? "părți, împărțite de laborator" : "capitole"}`}</p>${openNote(F)}
  <div id="sec-score">${secScoreF(doc, live)}</div>${h("Regulile numărate din text", "rules")}${h("De pus pe YouTube", "yt")}${S.coverUrl ? h("Coperta", "pack") : ""}${S.liveDoc === doc && S.liveFrames?.length ? `<h3>Cadrele din film</h3><div id="sec-frames">${secFrames(doc, live)}</div>` : ""}${FARA_NOTE}</article>`;
@@ -870,10 +878,15 @@ function drawFilmResult(doc, live) {
  <p class="small">${esc(fKindLabel(doc.kind))} · ${F.clock.real ? "" : "cam "}${mmss(F.clock.total)} · ${fmt(F.total)} ${de(F.total)}cuvinte · ${F.parts.length === 1 ? "fără capitole" : `${F.parts.length} ${de(F.parts.length)}${F.auto ? "părți, împărțite de laborator" : "capitole"}`}</p>${linksHtml(doc)}
  ${live ? stepsHtml(A, STEPS_F) : oldBar(doc) + saveNote(A, doc) + openNote(F) + retryBarF(doc)}
  ${live || isObj(A.open) || isObj(A.state?.open) ? h("Deschiderea și finalul", "open") : ""}
- <div id="sec-score">${secScoreF(doc, live)}</div>
- ${h("Ce să schimbi întâi", "advice")}${h("Harta filmului", "map")}${h("Textul îmbunătățit", "rewrite")}${h("Titlul și coperta", "pack")}${h("Faptele de verificat", "facts")}${h("Psihologia, lege cu lege (atlasul Nous)", "psych")}${h('Cei 100 de spectatori <span class="tag sim">simulați, nu oameni reali</span>', "panel")}${h("Regulile pentru filme lungi", "rules")}${h("De pus pe YouTube", "yt")}${h("După ce îl publici", "real")}${h("Ce a învățat laboratorul din filmele tale", "learn")}
+ ${
+   ready
+     ? `${h("Textul îmbunătățit", "rewrite")}${h("Ce mai rămâne de văzut", "advice")}${h("Faptele de verificat", "facts")}${h("Titlul și coperta", "pack")}
+ <div class="folds">${fold("psych", "Psihologia, lege cu lege", psy.length ? `${adV(has("da"), "una lucrează", "lucrează")}, ${adV(has("nu"), "una lipsește", "lipsesc")}` : "")}${fold("map", "Harta filmului", "")}${fold("panel", crowd, isObj(A.panel) ? `${A.panel.click} din ${A.panel.n} ar apăsa pe el` : "")}${fold("acum", "Dacă păstrezi filmul cum e", failed ? adV(failed, "o regulă care nu trece", "reguli care nu trec") : "", `<div id="sec-score">${secScoreF(doc, live)}</div>${part("rules")}`)}${fold("yt", "De pus pe YouTube", "")}${fold("real", "După ce îl publici: cifrele", "")}${fold("learn", "Ce am învățat din filmele tale", "")}`
+     : `<div id="sec-score">${secScoreF(doc, live)}</div>
+ ${h("Ce să schimbi întâi", "advice")}${h("Harta filmului", "map")}${h("Textul îmbunătățit", "rewrite")}${h("Titlul și coperta", "pack")}${h("Faptele de verificat", "facts")}${h("Psihologia, lege cu lege", "psych")}${h('100 de spectatori <span class="tag sim">simulați, nu oameni reali</span>', "panel")}${h("Regulile pentru filme lungi", "rules")}${h("De pus pe YouTube", "yt")}${h("După ce îl publici", "real")}${h("Ce am învățat din filmele tale", "learn")}`
+ }
  ${doc.contactSheet || doc.seen || (live && S.liveFrames?.length) ? `<details><summary>Ce a văzut în film</summary><div id="sec-seen">${secSeenF(doc, live)}</div><div id="sec-frames">${secFrames(doc, live)}</div></details>` : ""}
- ${!live && isObj(A.state) ? `<details><summary>Cum a lucrat (pașii)</summary>${stepsHtml(A, STEPS_F)}</details>` : ""}${oldBox(doc, live)}</article>`;
+ ${!live && isObj(A.state) ? `<details><summary>Cum a lucrat (pașii)</summary>${stepsHtml(A, STEPS_F)}</details>` : ""}${oldBox(doc, live)}${ready ? "</div>" : ""}</article>`;
 }
 /* curba spectatorilor simulați și, dacă există, cea adevărată */
 function drawFilm(svg, doc) {

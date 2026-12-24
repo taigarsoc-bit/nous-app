@@ -1170,13 +1170,13 @@ const scLine = (k) => {
   const r = isObj(sc) && isObj(sc[k]) ? sc[k] : null;
   return r && r.rho != null
     ? `<div class="small"><b>Până acum, pe clipurile noi:</b> a ghicit ${n2(r.rho)} din 1, pe ${cl(r.n)}, față de ${k === "panel" ? "câți au rămas de-adevărat la 2 secunde" : "vizualizările adevărate"} (0 = ca la întâmplare; e un semn, nu o dovadă).</div>`
-    : `<div class="small cx">Cât a prezis: încă nu se știe; trebuie cel puțin 6 clipuri analizate aici, cu cifre reale.</div>`;
+    : `<div class="small cx">Cât de bine ghicește nu se știe încă: trebuie cel puțin 6 clipuri analizate aici, cu cifrele lor.</div>`;
 };
 function metersHtml(A, doc) {
   const r = A.rulesPass / A.rulesTotal;
   const cal = latestCal();
   const trusted = curW()?.panelTrusted;
-  return `<div class="meters"><div class="meter"><div class="lab">Reguli generale îndeplinite</div><div class="big">${esc(A.rulesPass)} din ${esc(A.rulesTotal)}</div><div class="bar"><i style="width:${Math.round(r * 100)}%"></i></div><div class="small">Reguli pentru orice clip scurt, fiecare cu eticheta dovezii. Nu spun câte vizualizări iei.${
+  return `<div class="meters"><div class="meter"><div class="lab">Reguli trecute de textul tău</div><div class="big">${esc(A.rulesPass)} din ${esc(A.rulesTotal)}</div><div class="bar"><i style="width:${Math.round(r * 100)}%"></i></div><div class="small">Reguli pentru orice clip scurt. Nu spun câte vizualizări iei.${
     A.version === "general-1" && A.state?.judge?.s !== "ok"
       ? (() => {
           const jg = (Array.isArray(A.rules) ? A.rules : []).filter(
@@ -1189,10 +1189,10 @@ function metersHtml(A, doc) {
       : ""
   }</div>${scLine("rules")}</div>
  ${isObj(A.psych) && Array.isArray(A.psych.items) ? `<div class="meter"><div class="lab">Psihologie (atlasul Nous)</div><div class="big">${A.psych.items.filter((x) => isObj(x) && x.v === "da").length}</div><div class="small">legi lucrează; alte ${A.psych.items.filter((x) => isObj(x) && x.v === "nu").length} s-ar potrivi, dar lipsesc. Din ${esc(A.psych.items.length)} trecute prin clip.</div></div>` : ""}
- <div class="meter cx"><div class="lab">Semne din datele tale</div>${
+ <div class="meter cx"><div class="lab">Semne din cifrele tale</div>${
    fnum(A.evid?.n)
-     ? `<div class="big">${esc(A.evid.hit)} din ${esc(A.evid.of)}</div><div class="bar"><i style="width:${A.evid.of ? Math.round((A.evid.hit / A.evid.of) * 100) : 0}%"></i></div><div class="small">Filtre cu „semn, nu dovadă” în ${esc(A.evid.n)} ${de(A.evid.n)}clipuri ale tale cu cifre. Niciunul nu e dovedit.${doc && sameKindRows(doc.kind) < 5 ? " Puține clipuri cu cifre de același fel cu acesta, deci aici sunt doar orientative." : ""}</div>${scLine("evid")}`
-     : `<div class="big">—</div><div class="small">Nu ai încă aici clipuri cu cifre la cel puțin 7 zile. După ce le adaugi, laboratorul compară ce au în comun cele care au mers.</div>`
+     ? `<div class="big">${esc(A.evid.hit)} din ${esc(A.evid.of)}</div><div class="bar"><i style="width:${A.evid.of ? Math.round((A.evid.hit / A.evid.of) * 100) : 0}%"></i></div><div class="small">Lucruri care par să conteze în ${esc(A.evid.n)} ${de(A.evid.n)}clipuri ale tale cu cifre. Sunt semne, niciunul nu e dovedit.${doc && sameKindRows(doc.kind) < 5 ? " Puține clipuri cu cifre de același fel cu acesta, deci aici sunt doar orientative." : ""}</div>${scLine("evid")}`
+     : `<div class="big">—</div><div class="small">Nu ai încă aici clipuri cu cifre la cel puțin 7 zile. După ce le adaugi, pagina compară ce au în comun cele care au mers.</div>`
  }</div>
- <div class="meter cx"><div class="lab">Panel simulat <span class="tag sim">nu sunt oameni reali</span></div><div class="big">${A.panel ? pct(A.panel.r2) + " · " + pct(A.panel.r10) + " · " + pct(A.panel.r30) : "—"}</div><div class="small">Rămași la 2 · 10 · 30 s, după ${esc(A.panel?.n || 0)} ${de(fnum(A.panel?.n) || 0)}personaje inventate. ${A.panel && A.panel.pers !== PERS_VERSION ? "Panel făcut cu personajele de dinainte: calibrarea de acum nu i se aplică, deci nu te baza pe el." : cal ? `Calibrare: rho ${n2(cal.res?.r2?.rho)} la 2 s pe ${esc(cal.res?.r2?.n || 0)} clipuri. ${trusted ? "" : "Nu e de încredere: nu intră în nicio decizie."}` : "Necalibrat încă: nu te baza pe el."}</div>${scLine("panel")}</div></div>`;
+ <div class="meter cx"><div class="lab">Spectatori simulați <span class="tag sim">nu sunt oameni reali</span></div><div class="big">${A.panel ? pct(A.panel.r2) + " · " + pct(A.panel.r10) + " · " + pct(A.panel.r30) : "—"}</div><div class="small">Câți mai rămân după 2, 10 și 30 de secunde, din ${esc(A.panel?.n || 0)} ${de(fnum(A.panel?.n) || 0)}personaje inventate. ${A.panel && A.panel.pers !== PERS_VERSION ? "Au răspuns personajele de dinainte, deci nu te baza pe ele." : cal ? `La proba pe ${esc(cal.res?.r2?.n || 0)} clipuri vechi au ghicit ${n2(cal.res?.r2?.rho)} din 1. ${trusted ? "" : "Nu te baza pe ele: nu intră în nicio hotărâre."}` : "N-au fost încă încercate pe clipurile tale: nu te baza pe ele."}</div>${scLine("panel")}</div></div>`;
 }
