@@ -128,10 +128,12 @@ describe("învățăturile care urcă singure", () => {
     });
     assert.equal(ana.urca(pe_dos).cum, "urcata");
     assert.ok(inMain(pe_dos.fisier).ok && inMain(pe_dos.hotarari[0].fisier).ok);
-    assert.match(
-      maria.incepe("reclame"),
-      /SEMNE[^\n]*\n {2}niciunul încă[^]*DE TESTAT[^]*livrarea ajută[^]*livrarea strică/,
-    );
+    // Care stă prima ține de numele fișierului, iar numele de data zilei: contează doar că sunt amândouă acolo.
+    const [, deTestat] = maria
+      .incepe("reclame")
+      .match(/SEMNE[^\n]*\n {2}niciunul încă[^]*DE TESTAT([^]*)/);
+    assert.match(deTestat, /livrarea ajută/);
+    assert.match(deTestat, /livrarea strică/);
   });
 
   it("spune dacă agentul nu e conectat sau dacă nu are voie", () => {
