@@ -165,6 +165,21 @@ export function homeCases({ check, open, done, film, laws }) {
     assert.match(await tab.innerText("#atlasOne"), /nu mai e în Nous/);
     await done(tab);
   });
+  check("acasă: „Trimite” apăsat înainte să se încarce tot nu pierde textul", async () => {
+    // Pe semnal slab, căsuța se vede înaintea scriptului mare. Fără grijă, browserul ar încărca pagina din nou, goală.
+    const tab = await open("?ms=5#", true, {
+      init: `new MutationObserver((_, watch) => {
+        if (!document.querySelector("#om")) return;
+        watch.disconnect();
+        document.querySelector("#hText").value = ${JSON.stringify(ASK)};
+        document.querySelector("#hSend").click();
+      }).observe(document, { childList: true, subtree: true });`,
+    });
+    await quiet(tab);
+    assert.equal(await tab.locator("#hTalk > *").count(), 1);
+    assert.match(await last(tab).innerText(), /Pleacă mai ales/);
+    await done(tab);
+  });
   check(
     "acasă: la o întrebare răspunde din legi, iar discuția rămâne după reîncărcare",
     async () => {

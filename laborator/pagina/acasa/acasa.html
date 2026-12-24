@@ -7,6 +7,26 @@
 <div class="askrow"><div class="pick cx"><input type="file" id="hFile" accept="image/jpeg,image/png,image/webp,video/*" multiple><label for="hFile">Poze sau video</label></div><button class="acc idle" type="submit" id="hSend">Trimite</button></div>
 <p class="small" id="hNote" role="status"></p>
 </form>
+<script>
+/* „Trimite”, apăsat înainte să fi venit toată pagina: pe semnal slab, căsuța se vede cu secunde bune înaintea scriptului mare.
+   Lăsat în seama lui, browserul ar încărca pagina din nou, iar textul omului ar dispărea fără o vorbă. Apăsarea se ține minte
+   și pleacă atunci când pagina e gata. */
+{
+  const form = document.querySelector("#hForm");
+  let pressed = false;
+  const early = (e) => {
+    e.preventDefault();
+    pressed = true;
+    document.querySelector("#hNote").textContent =
+      "Pagina încă se încarcă. Trimit textul imediat ce e gata.";
+  };
+  form.addEventListener("submit", early);
+  document.addEventListener("DOMContentLoaded", () => {
+    form.removeEventListener("submit", early);
+    if (pressed) form.requestSubmit();
+  });
+}
+</script>
 <p class="small" id="om">Ești în pericol? 112. Ți-e greu? 0374 456 420.</p>
 <figure id="hWave" class="wave"><svg role="img" aria-label="Legile din Nous" preserveAspectRatio="none"></svg><figcaption class="small" id="hWaveCap"></figcaption></figure>
 <p class="vh" id="hSay" role="status"></p>

@@ -34,12 +34,17 @@ async function main() {
       chromium.launch({ executablePath: process.env.CHROMIUM || "/opt/pw-browsers/chromium" }),
     );
   // db: ce găsește pagina deja salvat, ca atunci când o deschizi din nou.
-  const open = async (query = "", withClaude = true, { db = null, dark = false } = {}) => {
+  const open = async (
+    query = "",
+    withClaude = true,
+    { db = null, dark = false, init = "" } = {},
+  ) => {
     const tab = await browser.newPage({
       viewport: { width: 360, height: 800 },
       colorScheme: dark ? "dark" : "light",
     });
     if (db) await tab.addInitScript((data) => (window.__DB = data), db);
+    if (init) await tab.addInitScript(init);
     tab.errors = [];
     tab.on("pageerror", (error) => tab.errors.push(error.message));
     await tab.route("**/*", (route) => {

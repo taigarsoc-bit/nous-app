@@ -583,7 +583,7 @@ export function appCases({ check, open, browser, page, atlas, laws }) {
     },
   );
   check("aplicația: „Trimite” apăsat cât se încarcă pagina nu pierde textul", async () => {
-    // Apasă imediat ce a venit puntea, înaintea scriptului mare: așa e pe semnal slab.
+    // Apasă imediat ce se vede căsuța, înaintea scriptului mare: așa e pe semnal slab.
     const tab = await openApp({
       init: `new MutationObserver((_, watch) => {
         if (!document.querySelector("#om")) return;
