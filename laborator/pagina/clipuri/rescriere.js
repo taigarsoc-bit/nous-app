@@ -693,7 +693,6 @@ const clipUntil = (ctx, R) => ({
   changes: [],
   changed: [],
   miss: [],
-  cap: [],
 });
 /* Alegerea, în forma în care se salvează; at 0 e textul autorului. Toate câmpurile sunt scrise mereu: baza de date unește ce
    e nou cu ce era, deci unul lăsat pe dinafară ar rămâne cel de la alegerea dinainte. */
@@ -717,7 +716,8 @@ function clipPick(o, pool, n, vote) {
     zis: vote?.zis || [],
   };
 }
-const CLIP_BLANK = { base: null, omul: null, plus: null, fisa: null, due: "" };
+/* cap e de la analizele dinainte de fișă: rămas în bază, „Vezi tot” l-ar arăta în locul pașilor noi */
+const CLIP_BLANK = { base: null, omul: null, plus: null, fisa: null, cap: null, due: "" };
 
 /* ---------- pasul ---------- */
 /* Regulile numărate, pe textul nou. Un al doilea Claude răspunde la cele citite și caută ce spune textul nou și n-a spus
@@ -779,12 +779,14 @@ async function clipMeasure(ctx, items) {
 async function clipFisa(ctx, R) {
   if (ctx.rl) return null;
   try {
-    return readFisa(
+    const f = readFisa(
       await askJSON(clipFisaPrompt(ctx, R), { modelTier: "default" }),
       ctx.doc.sheet?.cap || [],
       [...R.items.map((x) => x.s), ...(R.vazut || []).map((x) => x.ce)].join("\n"),
       ctx.chk.sents.join(" "),
     );
+    /* toate câmpurile, ca peste o fișă salvată înainte să nu rămână ceva din ea */
+    return f && { prinde: "", lege: "", intreb: null, ...f };
   } catch (err) {
     rlMark(ctx, err);
     return null;
@@ -938,7 +940,7 @@ function clipQuote(t) {
 }
 /* cum s-a ales: oamenii sunt jucați de un AI și pagina o spune o dată, scurt; kept = ce s-a schimbat după aceea */
 const CLIP_COUNT = ["niciunul", "unul", "doi", "trei", "patru", "cinci"];
-const CLIP_COUNT_F = { 2: "două", 3: "trei", 4: "patru" };
+const CLIP_COUNT_F = { 2: "două", 3: "trei", 4: "patru", 5: "cinci", 6: "șase" };
 /* de ce n-au intrat unele la alegere, fiecare motiv o dată */
 const clipWhy = (R) => [...new Set((R.out || []).join("; ").split("; "))].join("; ");
 function clipChose(R, kept) {
