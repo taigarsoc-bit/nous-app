@@ -67,19 +67,19 @@ export const part9: Entry[] = [
     title: "Corecția nu îi face, de regulă, mai greșiți",
     kicker: "Nyhan & Reifler, 2010 · Wood & Porter, 2019",
     summary:
-      "Backfire-ul spune că un fapt care îți lovește tabăra te împinge și mai departe de fapt. Nyhan și Reifler, 2010, l-au văzut în unele condiții: 130 de studenți în 2005, apoi 197 în 2006. În 2006, corecția despre armele din Irak nu a mai inversat conservatorii ca grup. Wood și Porter au testat 52 de corecții pe peste 10.100 de oameni și nu au găsit niciuna care să dea backfire.",
+      "Se spunea că un fapt care îți lovește tabăra te împinge și mai departe de fapt (în engleză, backfire). Nyhan și Reifler, 2010, l-au văzut în unele condiții: 130 de studenți în 2005, apoi 197 în 2006. În 2006, corecția despre armele din Irak nu a mai inversat conservatorii ca grup. Wood și Porter au testat 52 de corecții pe peste 10.100 de oameni și niciuna nu i-a dus pe oameni în partea opusă.",
     mechanism:
       "Identitatea poate face corecția să doară și să fie respinsă. Asta nu e același lucru cu a te mișca în direcția opusă. În eșantioanele mari, oamenii se apropie de fapt, inclusiv când faptul le contrazice tabăra. Refuzul rămâne. Inversarea nu e legea.",
     substrate:
       "Nu e amigdala care „închide cortexul”. Este motivația de a proteja o identitate, măsurată pe atitudini, nu pe un scaner.",
     evidence:
-      "Wood și Porter, Political Behavior, 2019, 41:135–163. Cinci experimente, 10.257 de oameni, 52 de teme. Nicio corecție nu a produs backfire. Pe întrebarea originală despre armele din Irak, corecția a fost ignorată. Pe o întrebare mai simplă, liberalii au luat-o. Nyhan și Reifler, 2010, rămân cazul din care a plecat legenda.",
+      "Wood și Porter, Political Behavior, 2019, 41:135–163. Cinci experimente, 10.257 de oameni, 52 de teme. Nicio corecție nu s-a întors împotrivă. Pe întrebarea originală despre armele din Irak, corecția a fost ignorată. Pe o întrebare mai simplă, liberalii au luat-o. Nyhan și Reifler, 2010, rămân cazul din care a plecat legenda.",
     signature: "Sfatul „nu corecta, că se înrăutățește”, dat fără N.",
     recognize:
-      "Dacă după corecție media se mișcă spre fapt, nu ai backfire. Ai rezistență, poate, și totuși o mișcare.",
+      "Dacă după corecție media se mișcă spre fapt, corecția nu s-a întors împotrivă. Ai rezistență, poate, și totuși o mișcare.",
     design:
       "Corectează clar, o dată, cu sursa. Nu evita faptul de frica unei inversări pe care eșantionul mare nu o arată.",
-    refuse: "Nu folosi frica de backfire ca motiv să lași o minciună necitată.",
+    refuse: "Nu lăsa o minciună necorectată de teamă că faptul se întoarce împotriva ta.",
     limits:
       "Oamenii nu devin automat de acord. Se mișcă, în medie, spre enunțul factual. Încrederea, votul și identitatea sunt alte variabile. Un studiu vechi, mic, poate încă găsi inversarea. Nu e regula.",
     tags: ["backfire", "nyhan", "reifler", "wood", "porter", "corectie", "corectura", "fapt"],

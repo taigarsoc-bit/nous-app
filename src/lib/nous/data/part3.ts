@@ -163,8 +163,7 @@ export const part3: Entry[] = [
     kicker: "Anonimatul schimbă norma, nu șterge mintea",
     summary:
       "Când oamenii se simt anonimi, scade atenția la standardele personale și crește atenția la norma locală. Nu devin bestii. Devin foarte sensibili la norma grupului, oricare ar fi ea.",
-    mechanism:
-      "Zimbardo a pus accentul pe anonimat și arousal. Modelul SIDE, Reicher, corectează: anonimatul față de exterior face norma grupului mai puternică. Dacă grupul e pașnic, anonimatul poate crește ajutorul.",
+    mechanism: "Zimbardo a pus accentul pe anonimat și pe agitație. Reicher corectează: anonimatul față de cei din afară face norma grupului mai puternică. Dacă grupul e pașnic, anonimatul poate crește ajutorul.",
     substrate:
       "Automonitorizarea ține de atenție și de prefrontal. Când indiciile personale sunt slabe, modelul activ e cel de grup. Arousalul lasă doar indiciile tari și locale.",
     evidence:

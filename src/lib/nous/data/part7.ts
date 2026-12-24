@@ -378,7 +378,7 @@ export const part7: Entry[] = [
     substrate:
       "Baumeister, experimentul 1, N = 67. Hagger, 23 de laboratoare, protocol comun: tăiere de litere, apoi MSIT.",
     evidence:
-      "Carter și McCullough au arătat bias de publicare în meta-analiza mare. Estimarea corectată nu se deosebea de zero.",
+      "Carter și McCullough au arătat că în meta-analiza mare lipseau studiile nereușite, rămase nepublicate. Estimarea corectată nu se deosebea de zero.",
     signature: "„Nu mai am voință, mi s-a golit rezervorul”, spus după o reclamă.",
     recognize:
       "Dacă intervenția promite să-ți umple voința ca pe un rezervor, îți vinde modelul care a căzut.",
@@ -581,7 +581,8 @@ export const part7: Entry[] = [
     recognize: "Cere dacă cel care măsoară știa rezultatul dorit.",
     design:
       "Orbește măsurarea. Publică și nulul. Un efect care trăiește doar în laboratorul inventatorului nu e un mecanism.",
-    refuse: "Nu proiecta un produs pe un priming social care nu a trecut orbirea.",
+    refuse:
+      "Nu proiecta un produs pe un truc cu imagini ascunse care nu a trecut proba cu cercetători care nu știu ce se așteaptă.",
     limits:
       "Primingul perceptual, de milisecunde, pe cuvinte și fețe, este alt capitol și este real. Nu îl arunca odată cu holul.",
     tags: ["priming", "bargh", "doyen", "orbire", "mers"],
@@ -761,21 +762,21 @@ export const part7: Entry[] = [
     title: "Dopamina înseamnă diferența, nu plăcerea",
     kicker: "Schultz · Berridge",
     summary:
-      "Neuronii dopaminergici din mezencefal urcă când recompensa e mai mare decât predicția și cad când e mai mică. Plăcerea, „liking”, stă pe opioide, în puncte mici din striat și pallidum. Wanting-ul, urmărirea, stă pe dopamină. De aceea poți dori tare ceva care nu-ți mai place.",
+      "Neuronii cu dopamină, aflați adânc în creier, urcă atunci când recompensa e mai mare decât te așteptai și coboară când e mai mică. Plăcerea stă pe opioide, în puncte mici. Dorința, urmărirea, stă pe dopamină. De aceea poți dori tare ceva care nu-ți mai place.",
     mechanism:
-      "Schultz, Dayan și Montague, Science, 1997: semnalul fazic este o eroare de predicție, nu un semnal de plăcere. Berridge și Robinson au separat wanting de liking prin leziuni și prin agonisti. Un animal poate urmări un stimul pe care, măsurat pe reacția facială, nu îl place.",
+      "Schultz, Dayan și Montague, Science, 1997: semnalul scurt al dopaminei arată cât a greșit așteptarea, nu câtă plăcere ai. Berridge și Robinson au despărțit dorința de plăcere, la animale, cu leziuni și cu substanțe. Un animal poate alerga după un lucru care, după fața lui, nu îi place.",
     substrate:
       "Aria tegmentală ventrală și substantia nigra spre nucleul accumbens și striatul dorsal. Hedonic hotspots: porțiuni mici din accumbens și pallidumul ventral, opioide și endocanabinoide.",
     evidence:
       "Predicția învățată mută semnalul de pe recompensă pe semnalul care o anunță. De aceea tonul notificării poate trage mai tare decât mesajul, odată ce mesajul e așteptat. Surpriza reaprinde semnalul.",
     signature:
       "„Am nevoie de dopamină” spus despre o plăcere. Dacă ar fi plăcere, sațietatea te-ar opri. Wanting-ul nu se satură la fel.",
-    recognize: "Urmărești, dar fața nu arată plăcere când primești. Asta e wanting fără liking.",
+    recognize: "Urmărești, dar fața nu arată plăcere când primești. Asta e dorință fără plăcere.",
     design:
       "Fă recompensa previzibilă dacă vrei să stingi urmărirea. Surpriza este motorul, nu conținutul.",
     refuse: "Nu proiecta surpriză pe o recompensă care nu mai place, și nu numi asta fericire.",
     limits:
-      "Dopamina face și alte lucruri: mișcare, saliență, învățare. A reduce totul la RPE este tot un manual. Este însă manualul bun, nu cel cu rezervorul de plăcere.",
+      "Dopamina face și alte lucruri: mișcare, atenție la ce contează, învățare. A reduce totul la greșeala așteptării este tot un manual. Este însă manualul bun, nu cel cu rezervorul de plăcere.",
     tags: [
       "schultz",
       "dayan",

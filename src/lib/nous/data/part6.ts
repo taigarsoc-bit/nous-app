@@ -580,11 +580,11 @@ export const part6: Entry[] = [
     domain: "individ",
     node: "str",
     title: "Dependență, sau doar un obicei puternic",
-    kicker: "Nu orice wanting e o boală",
+    kicker: "Nu orice poftă e o boală",
     summary:
       "Folosirea intensă nu este automat dependență. Cadrul clinic cere pierdere de control, continuare în ciuda vătămării și o viață care se îngustează. Detoxifierea de dopamină nu e un tratament.",
     mechanism:
-      "Dependențele comportamentale, acolo unde sunt recunoscute, împart cu substanțele sensibilizarea wanting-ului și slăbirea controlului, nu o plăcere din ce în ce mai mare. OMS a introdus tulburarea de joc video cu praguri stricte și cu controversă. Social media nu are, acum, același statut. Kardefelt-Winther: o parte din folosire e compensare pentru o viață săracă în altă parte. Dacă tratezi compensația ca pe o boală de ecran, ratezi cauza.",
+      "Dependențele de un comportament, acolo unde sunt recunoscute, seamănă cu cele de substanțe: crește pofta și slăbește controlul, nu crește plăcerea. OMS a introdus tulburarea de joc video cu praguri stricte și cu controversă. Rețelele sociale nu au, acum, același statut. Kardefelt-Winther: o parte din folosire e compensare pentru o viață săracă în altă parte. Dacă tratezi compensația ca pe o boală de ecran, ratezi cauza.",
     substrate:
       "Sensibilizarea striatală de wanting, nu epuizarea unei rezerve de dopamină. Nu există o rezervă pe care scroll-ul o golește și abstinența o reumple ca pe un rezervor. Metafora detox este falsă.",
     evidence:

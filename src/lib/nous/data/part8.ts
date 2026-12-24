@@ -42,11 +42,11 @@ export const part8: Entry[] = [
     summary:
       "Aceeași față neutră, alt context. Frica mută judecata. Bucuria, în replicarea din 2017, nu se deosebește de contextul neutru. Legenda că orice tăietură rescrie orice emoție este mai mare decât datele.",
     mechanism:
-      "Pelicula originală a lui Kuleshov s-a pierdut. Protocolul modern arată o față neutră după o scenă și cere valență, arousal și o categorie. Barratt, 2016, cu 36 de oameni și 24 de secvențe pe 6 contexte, a găsit că categoria aleasă tinde să urmeze contextul. Eye-tracking-ul nu a arătat diferențele așteptate între emoții pe zonele feței. Calbi, 2017, a găsit efectul pe valență și arousal în condiția de frică, nu în cea de bucurie. EEG-ul din 2019 vede N170 și LPP sensibile la congruență, iar autorii citesc asta ca o așteptare pusă de context, nu ca o schimbare a perceptului feței.",
+      "Pelicula originală a lui Kuleshov s-a pierdut. Astăzi se arată o față neutră după o scenă și omul spune cât de plăcută i se pare starea ei, cât de agitată și ce emoție e. Barratt, 2016, cu 36 de oameni și 24 de secvențe pe 6 contexte, a găsit că emoția aleasă tinde să urmeze contextul. Urmărirea privirii nu a arătat diferențele așteptate între emoții pe zonele feței. Calbi, 2017, a găsit efectul la frică, nu și la bucurie. Undele creierului, măsurate în 2019, arată o așteptare pusă de context, după autori, nu o schimbare a felului în care se vede fața.",
     substrate:
       "Nu există un centru al tăieturii. Este atribuire: scena pregătește o categorie, fața ambiguă o primește. Nu s-a arătat că pixelii feței se schimbă în cortexul vizual.",
     evidence:
-      "Calbi și colegii, Frontiers in Psychology, 2017: 28 de adulți. Contextul de frică a urcat scorul mediu cu 1,29 puncte față de neutru (β = 1,29, SE = 0,2, t = 5,9, p < 0,0001). Contextul vesel: β = 0,33, t = 1,4, p = 0,17. Scientific Reports, 2019: valența în frică, −0,93 față de neutru (p = 0,0001); arousal, +0,79 (p = 0,005). Vesel contra neutru pe valență, p = 0,35.",
+      "Calbi și colegii, Frontiers in Psychology, 2017: 28 de adulți. Contextul de frică a urcat scorul mediu cu 1,29 puncte față de neutru (β = 1,29, SE = 0,2, t = 5,9, p < 0,0001). Contextul vesel: β = 0,33, t = 1,4, p = 0,17. Scientific Reports, 2019: după scene de frică, fața a părut mai neplăcută, −0,93 față de neutru (p = 0,0001), și mai agitată, +0,79 (p = 0,005). Vesel față de neutru, la cât de plăcută: p = 0,35.",
     signature:
       "Scoți cadrul de dinainte și emoția feței cade. Dacă scena era veselă, căderea e mică.",
     recognize:

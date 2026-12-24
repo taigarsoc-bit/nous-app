@@ -316,7 +316,7 @@ export const audit: { claim: string; id: string; verdict: string }[] = [
     claim: "Dopamina de dependență și detox-ul",
     id: "dependenta-dezbatere",
     verdict:
-      "Wanting-ul se sensibilizează. Nu există un rezervor de dopamină pe care scroll-ul îl golește.",
+      "Pofta poate crește cu timpul. Nu există un rezervor de dopamină pe care scroll-ul îl golește.",
   },
   {
     claim: "Streak, serie, flacără",
@@ -358,7 +358,7 @@ export const audit: { claim: string; id: string; verdict: string }[] = [
     claim: "Dopamina din cadru mă ține lipit",
     id: "orientare-ne",
     verdict:
-      "Prima smulgere e noradrenalină, un reset de atenție. Dopamina e wanting-ul de după, nu plăcerea din pixeli.",
+      "Prima smulgere e noradrenalină, un reset de atenție. Dopamina e pofta de după, nu plăcerea din pixeli.",
   },
   {
     claim: "Următorul video trebuie să fie mai tare",

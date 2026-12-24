@@ -431,9 +431,9 @@ export const part5: Entry[] = [
     title: "Somnul e împins, nu doar luminat",
     kicker: "Deplasare · lumina albastră e supra-vândută",
     summary:
-      "Telefonul strică somnul mai ales pentru că fură ora și ține arousal-ul, nu pentru că un pixel albastru îți oprește melatonina ca într-o reclamă.",
+      "Telefonul strică somnul mai ales pentru că fură ora și te ține agitat, nu pentru că un pixel albastru îți oprește melatonina ca într-o reclamă.",
     mechanism:
-      "Două căi, de puteri diferite. Lumina seara poate deplasa ceasul, dar doza unui ecran obișnuit e mică față de luminile camerei și față de soarele de dimineață. Calea mare e deplasarea: încă un episod în locul somnului, plus arousal din conflict, joc sau mesaj. Axa de stres nu coboară la comandă când închizi ecranul. Prefrontalul de a doua zi plătește datoria, și controlul slab de a doua zi redeschide telefonul.",
+      "Două căi, de puteri diferite. Lumina seara poate deplasa ceasul, dar doza unui ecran obișnuit e mică față de luminile camerei și față de soarele de dimineață. Calea mare e deplasarea: încă un episod în locul somnului, plus agitația din conflict, joc sau mesaj. Corpul nu se liniștește la comandă când închizi ecranul. A doua zi plătești datoria: te stăpânești mai greu și redeschizi telefonul.",
     substrate:
       "Nucleul suprachiasmatic pentru ceas. HPA și noradrenalina pentru starea de veghe. Somnul cu unde lente consolidează. Tăierea lui subțiază a doua zi exact controlul de care ai nevoie ca să nu tai din nou somnul.",
     evidence:

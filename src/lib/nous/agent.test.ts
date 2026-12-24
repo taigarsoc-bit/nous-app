@@ -288,7 +288,7 @@ describe("creierul", () => {
     const diffuse = readTurn("ce e difuziune");
     assert.match(diffuse.reply, /spectatorului|85%/);
     const fear = readTurn("ce e frica");
-    assert.match(fear.reply, /Saliență/);
+    assert.match(fear.reply, /Ce contează acum/);
     assert.doesNotMatch(fear.reply, /Apelul la frică/);
     const appeal = readTurn("ce e apelul la frica");
     assert.match(appeal.reply, /Apelul la frică/);
@@ -308,7 +308,7 @@ describe("creierul", () => {
     const dopamine = readTurn("ce e dopamina");
     assert.match(dopamine.reply, /Sunt mai multe/);
     assert.match(dopamine.reply, /Dorință fără plăcere/);
-    assert.match(dopamine.reply, /Eroarea de predicție/);
+    assert.match(dopamine.reply, /cât a greșit așteptarea/);
     const jam = readTurn("ce e gem");
     assert.match(jam.reply, /5.036|5036/);
     assert.match(jam.reply, /0,02/);

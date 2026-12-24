@@ -45,7 +45,7 @@ export const part1: Entry[] = [
     summary:
       "Prefrontalul nu e sediul personalității. Ține un scop activ în timp ce lumea împinge un răspuns mai ușor, mai vechi sau mai social.",
     mechanism:
-      "Trei operații: actualizarea memoriei de lucru, comutarea între seturi, inhibiția unui răspuns dominant. Un scop prefrontal înclină competiția din aval. Fără el câștigă asociația cea mai puternică. Miller și Cohen l-au descris ca un bias de sus în jos.",
+      "Trei operații: ții minte și împrospătezi ce ai de făcut, treci de la o sarcină la alta, oprești răspunsul care vine primul. Un scop limpede înclină balanța. Fără el câștigă legătura cea mai puternică. Miller și Cohen l-au descris ca o împingere de sus în jos.",
     substrate:
       "Dorsolateral pentru reguli. Ventromedial pentru valoarea pe termen lung contra impulsului. Cingulatul anunță conflictul. Ganglionii bazali execută sau frânează.",
     evidence:
@@ -90,7 +90,7 @@ export const part1: Entry[] = [
     id: "salienta",
     domain: "creier",
     node: "amy",
-    title: "Saliență și amenințare",
+    title: "Ce contează acum: amigdala și amenințarea",
     kicker: "Amigdală · nu centrul fricii",
     summary:
       "Amigdala, o zonă mică din creier, marchează ce contează acum și trage atenția și memoria spre acel lucru. Frica e doar unul dintre lucrurile care contează.",
@@ -196,10 +196,10 @@ export const part1: Entry[] = [
     id: "rpe",
     domain: "creier",
     node: "str",
-    title: "Eroarea de predicție a recompensei",
-    kicker: "Dopamină · Schultz, nu fericirea",
+    title: "Dopamina: cât a greșit așteptarea",
+    kicker: "Schultz · eroarea de predicție, nu fericirea",
     summary:
-      "Dopamina mezolimbică măsoară diferența dintre ce ai primit și ce te așteptai. Nu măsoară plăcerea. Surpriza învață. Previzibilul se stinge.",
+      "Dopamina măsoară diferența dintre ce ai primit și ce te așteptai. Nu măsoară plăcerea. Din surpriză înveți. Previzibilul se stinge.",
     mechanism:
       "Înainte de învățare, neuronii trag la recompensă. După, trag la semnalul care o prezice și tac dacă ea vine exact. Dacă lipsește, activitatea cade sub linia de bază. Acesta e semnalul pe care îl folosesc modelele de reinforcement learning.",
     substrate:
@@ -213,7 +213,7 @@ export const part1: Entry[] = [
       "Leagă o recompensă previzibilă de un efort real. Una întâmplătoare învață compulsiunea.",
     refuse: "Nu proiecta recompense variabile ca să ții oamenii agățați de un click gol.",
     limits:
-      "Dopamina face și mișcare, și efort, și saliență. Nu e nici fericire, nici doar o formulă.",
+      "Dopamina face și mișcare, și efort, și atenție la ce contează. Nu e nici fericire, nici doar o formulă.",
     tags: ["dopamina", "recompensa", "striatum", "rpe", "schultz", "dayan", "montague"],
     related: ["wanting-liking", "obicei", "frictiune"],
     protocols: [
@@ -231,21 +231,21 @@ export const part1: Entry[] = [
     domain: "creier",
     node: "str",
     title: "Dorință fără plăcere",
-    kicker: "Berridge · wanting nu este liking",
+    kicker: "Berridge · a dori nu e același lucru cu a-ți plăcea",
     summary:
-      "Poți dori puternic ceva care nu-ți mai place. Sistemele sunt separabile. Dependența și scroll-ul stau în această crăpătură.",
+      "Poți dori puternic ceva care nu-ți mai place. În creier, dorința și plăcerea merg pe drumuri diferite. Dependența și scroll-ul stau în crăpătura dintre ele.",
     mechanism:
-      "Wanting este saliență motivațională, sensibilă la dopamină: stimulul cere apropiere. Liking este impactul hedonic, mai degrabă opioid. Sensitizarea crește dorința fără să crească plăcerea. Adesea indiciul, nu obiectul, aprinde wanting-ul.",
+      "Dorința ține de dopamină: un semn, ca o notificare sau un miros, te împinge spre lucrul acela. Plăcerea, când îl ai, ține mai mult de opioidele din creier. Cu timpul, dorința poate crește fără să crească și plăcerea. Adesea semnul, nu lucrul, aprinde dorința.",
     substrate:
-      "Nucleus accumbens: microzone de liking, rețea largă de wanting. Prefrontalul poate ști că nu merită și tot pierde în fața indiciului. Robinson și Berridge: sensitizare motivațională.",
+      "Nucleus accumbens: câteva zone mici pentru plăcere, o rețea largă pentru dorință. Partea din față a creierului poate ști că nu merită și tot pierde în fața semnului. Robinson și Berridge îi spun sensibilizare.",
     evidence:
-      "La animale, dopamina crește apăsarea levierului fără să crească reacțiile faciale de plăcere. La oameni, craving-ul și plăcerea scăzută pot coexista.",
+      "La animale, dopamina crește apăsarea pe manetă fără să crească semnele de plăcere de pe față. La oameni, pofta mare și plăcerea scăzută pot sta împreună.",
     signature:
       "Urgență înainte, mai puțin decât promitea în timpul actului, ușurare scurtă, apoi indiciul următor.",
     recognize:
-      "Dacă vrei mai tare tocmai când îți place mai puțin, wanting s-a desprins de liking.",
+      "Dacă vrei mai tare tocmai când îți place mai puțin, dorința s-a desprins de plăcere.",
     design: "Taie indiciul, nu doar obiectul. Înlocuiește ritualul.",
-    refuse: "Nu aprinde indicii de craving și apoi vinde calmantul.",
+    refuse: "Nu aprinde pofta cu semne, ca apoi să vinzi calmantul.",
     limits: "Nu orice dorință intensă e dependență. Despărțirea e semnalul, nu intensitatea.",
     tags: ["wanting", "liking", "berridge", "robinson", "craving", "dependenta", "dopamina"],
     related: ["rpe", "obicei", "salienta"],
