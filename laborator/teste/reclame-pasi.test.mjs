@@ -912,6 +912,33 @@ describe("un pas picat nu strică ce a venit înainte", () => {
     assert.equal(R.fisa.prinde, fisa().prinde);
     assert.equal(asked.filter((x) => x === "fisa").length, 1);
   });
+  it("un schimb nu lasă în urmă un semn de listă gol, un „și” agățat sau vorba „null”", async () => {
+    const swap = async (text, ce, in_loc = "") => {
+      const plus = [{ ce, de_ce: "x", in_loc, intreb: "Are așa ceva?" }],
+        { R } = await rewrite({
+          final: final({ titlu: "Pe umăr", text }),
+          citire: { variante: [{ i: 1, plus }] },
+        });
+      return R.main.plus.length ? null : R.main.body;
+    };
+    for (const [text, ce, left] of [
+      ["• Fermoar ascuns\n• 20 de litri\n• 119 lei", "Fermoar ascuns", "• 20 de litri\n• 119 lei"],
+      ["- 20 de litri\n- Fermoar ascuns\n119 lei", "Fermoar ascuns", "- 20 de litri\n119 lei"],
+      [
+        "Are 20 de litri și fermoar ascuns. 119 lei.",
+        "fermoar ascuns",
+        "Are 20 de litri. 119 lei.",
+      ],
+      ["Rucsac cu fermoar ascuns. 119 lei.", "fermoar ascuns", "Rucsac. 119 lei."],
+      ["Rucsac, cu fermoar ascuns, 119 lei.", "cu fermoar ascuns", "Rucsac, 119 lei."],
+      ["Fermoar ascuns și 20 de litri. 119 lei.", "Fermoar ascuns", "20 de litri. 119 lei."],
+      ["Rucsac cu fermoar ascuns și husă. 119 lei.", "fermoar ascuns", "Rucsac cu husă. 119 lei."],
+    ])
+      assert.equal(await swap(text, ce), left, text);
+    // Fără vorba asta n-ar mai rămâne o propoziție, deci se întreabă; „null” nu e un text de pus în loc.
+    assert.equal(await swap("Rucsacul are fermoar ascuns. 119 lei.", "fermoar ascuns"), null);
+    assert.equal(await swap("Cu buzunar ascuns. 119 lei.", "Cu buzunar ascuns.", "null"), null);
+  });
   it("la o pagină, un schimb nu lipește primul ecran de rest", async () => {
     const doc = make({ kind: "pagina-produs", raw: `${TEXT}\nHusa se scoate.` }),
       { R } = await rewrite(

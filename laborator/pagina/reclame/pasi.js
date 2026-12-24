@@ -1177,13 +1177,43 @@ const adStands = (was, now) =>
   isObj(was.set)
     ? now.set.t?.length > 0
     : (!!now.head || !was.head) && (!!now.body || !was.body) && !!(now.head || now.body);
+/* Rândul din care a plecat o vorbă, curățat de ce a rămas agățat: „20 de litri și .” \uE002 = golul începea propoziția, \uE003 = era
+   mai încolo. null dacă rândul nu mai spune nimic; false dacă fraza a rămas ruptă („Are .”). */
+const R_VERB =
+  "(?:are|au|ai|am|aveți|e|este|sunt|vine|vin|ține|face|la|pe|în|un|o|care|mai|foarte|ca|să|nu)";
+function adMendRow(row) {
+  const t = row
+    .replace(/\uE002[\s,;:]*(?:(?:și|sau|iar|dar)\s+)?(\p{Ll}?)/gu, (_, c) => c.toUpperCase())
+    .replace(/(?<!\p{L})(cu|din|fără|pentru)\s+\uE003\s*(?:,|și|sau)\s+/giu, "$1 ")
+    .replace(
+      /(?:[\s,;:]+(?:și|sau|iar|dar|plus|cu|din|de|fără|pentru))*[\s,;:]*\uE003(?=\s*(?:[.,;!?…]|$))/giu,
+      "\uE003",
+    )
+    .replace(/[,;]\s*\uE003\s+(?=(?:și|sau)\s)/gu, " ");
+  if (
+    new RegExp(
+      `(?<!\\p{L})${R_VERB}\\s*\\uE003\\s*(?:[.,;!?…]|$|(?:cu|de|din|pentru|în|pe|la|care)\\s)`,
+      "iu",
+    ).test(t)
+  )
+    return false;
+  const left = t
+    .replaceAll("\uE003", "")
+    .replace(/[ \t]+/g, " ")
+    .replace(/ +([.,!?])/g, "$1")
+    /* o bucată scoasă lasă virgula ei în urmă: „litri, .” */
+    .replace(/[,;:]+(?=[.!?]|$)/g, "")
+    .replace(/^[ .,]+/, "")
+    .trim();
+  return /[\p{L}\p{N}]/u.test(left) ? left : null;
+}
 /* Ce spune varianta și nu scrie în material se schimbă pe loc cu ce a propus chiar cine a găsit-o, peste tot unde apare. Dacă nu
    se poate, fișa îl întreabă pe autor: „Are buzunar cu fermoar?”. */
 function adSwap(ctx, piece, y) {
   /* La Google se văd rândurile setului, deci acolo se întreabă. Ce a scris chiar autorul rămâne cum l-a scris. */
   const src = adSource(ctx.doc),
     said = y.ce.trim();
-  if (typeof y.in_loc !== "string" || piece.set) return false;
+  if (typeof y.in_loc !== "string" || /^\s*null\s*$/i.test(y.in_loc) || piece.set) return false;
   if (flatR(`${src.head || ""}\n${src.text}`).includes(flatR(y.ce))) return false;
   const to = y.in_loc.trim().replace(/\s+\/\s+/g, "\n"),
     find = new RegExp(
@@ -1197,26 +1227,17 @@ function adSwap(ctx, piece, y) {
   for (const k of AD_BITS) {
     if (!piece[k]) continue;
     left[k] = piece[k].replace(find, " ");
-    next[k] = piece[k]
+    const rows = piece[k]
       .replace(find, (m) => {
         const t = big(m) && !big(y.ce.trim()) ? to.replace(/^\p{Ll}/u, (c) => c.toUpperCase()) : to;
-        /* \uE001 = rând atins; \uE002 = aici începea propoziția, deci următoarea literă e mare */
-        return `\uE001${big(m) && !t ? "\uE002" : t.replaceAll("\n", "\n\uE001")}`;
+        /* \uE001 = rând atins */
+        return `\uE001${t ? t.replaceAll("\n", "\n\uE001") : big(m) ? "\uE002" : "\uE003"}`;
       })
       .split("\n")
-      .map((row) =>
-        row.includes("\uE001")
-          ? row
-              .replaceAll("\uE001", "")
-              .replace(/\uE002[\s,;:]*(\p{Ll}?)/gu, (_, c) => c.toUpperCase())
-              .replace(/[ \t]+/g, " ")
-              .replace(/ +([.,!?])/g, "$1")
-              /* o bucată scoasă lasă virgula ei în urmă: „litri, .” */
-              .replace(/[,;:]+(?=[.!?]|$)/g, "")
-              .replace(/^[ .,]+/, "")
-              .trim() || null
-          : row,
-      )
+      .map((row) => (row.includes("\uE001") ? adMendRow(row.replaceAll("\uE001", "")) : row));
+    /* fără vorba asta fraza nu mai stă în picioare: se întreabă */
+    if (rows.includes(false)) return false;
+    next[k] = rows
       .filter((row) => row !== null)
       .join("\n")
       .trim();
