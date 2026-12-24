@@ -7,14 +7,11 @@ export const part13: Entry[] = [
     node: "pfc",
     title: "Goebbels: repetiție și dușman comun",
     kicker: "Joseph Goebbels · 1897–1945",
-    summary:
-      "Ministrul propagandei naziste. A controlat presa, radioul și filmul. A mizat pe repetiție, pe un dușman comun și pe emoție în loc de argumente.",
-    mechanism:
-      "Repetă aceeași frază până devine fundal. Numește un dușman. Leagă totul de el. Emoția vine înaintea dovezii. Nu e o tehnică de învățat. E un avertisment despre ce face controlul total al canalelor.",
+    summary: "Ministrul propagandei naziste. A controlat presa, radioul și filmul. A mizat pe repetiție, pe un dușman comun și pe emoție în loc de argumente. Asta spune ce a făcut, nu cât a mers: la alegerile din martie 1933, radioul le-a adus naziștilor câteva puncte procentuale.",
+    mechanism: "Repetă aceeași temă, dar nu la nesfârșit: după jurnalul lui, credea că repetiția strică atunci când tema plictisește. Numește un dușman. Leagă totul de el. Emoția vine înaintea dovezii. Nu e o tehnică de învățat. E un avertisment despre controlul total al canalelor.",
     substrate:
       "Nu e un circuit. E monopol pe canale plus repetiție. Când un singur actor controlează radioul, presa și filmul, repetiția nu mai are contra-voce.",
-    evidence:
-      "Documentat în arhivele Ministerului Propagandei. Studiat ca exemplu de propagandă de stat, nu ca model. Ellul și alții l-au analizat ca să arate limitele și costurile.",
+    evidence: "Documentat în arhivele Ministerului Propagandei. Studiat ca exemplu de propagandă de stat, nu ca model. Ellul și alții l-au analizat ca să arate limitele și costurile. Doob, 1950, a citit aproape 6.800 de pagini din jurnalul atribuit lui: repetiția și dușmanul comun sunt acolo, iar o campanie antisemită a ținut săptămâni. Jurnalul poate să nu spună tot adevărul. Cât a mers s-a numărat mai târziu: radioul le-a adus naziștilor cam 2,9 puncte procentuale la alegerile din martie 1933, iar mesajul antisemit a avut efect invers unde antisemitismul era slab. Discursurile lui Hitler au schimbat foarte puțin voturile, cu o excepție: turul al doilea al prezidențialelor din 1932.",
     signature: "Aceeași frază, de multe ori, cu un dușman numit.",
     recognize: "Dacă un mesaj se repetă identic pe toate canalele și are un dușman clar, e tiparul. Nu înseamnă că e adevărat.",
     design: "Pentru a recunoaște: caută repetiția și dușmanul. Pentru a te apăra: cere sursa și contra-argumentul.",
@@ -159,19 +156,16 @@ export const part13: Entry[] = [
     id: "hare",
     domain: "individ",
     node: "pfc",
-    title: "Hare: psihopatia în viața de zi cu zi",
+    title: "Hare: psihopatia apare și în afara închisorii, dar rar",
     kicker: "Robert Hare · Snakes in Suits",
-    summary:
-      "A descris psihopatia nu doar în închisori, ci în corporații și în relații. Manipulatorii de zi cu zi folosesc charm, minciună și lipsă de empatie.",
-    mechanism:
-      "Charm la început. Minciună fără cost emoțional. Lipsă de remușcare. Folosirea celorlalți ca instrumente. Nu e o tehnică pe care o înveți. E un tipar de personalitate. Hare a construit o listă de criterii (PCL-R) pentru evaluare clinică.",
+    summary: "Trăsături psihopatice apar și în afara închisorii, dar rar, iar legătura lor cu funcțiile de conducere e slabă. Hare le-a descris în corporații și în relații: farmec, minciună și lipsă de empatie. Cei mai mulți oameni care mint nu sunt psihopați.",
+    mechanism: "Tiparul descris de Hare: farmec la început. Minciună fără cost emoțional. Lipsă de remușcare. Folosirea celorlalți ca instrumente. Nu e o tehnică pe care o înveți. E un tipar de personalitate. Hare a construit o listă de criterii (PCL-R) pentru evaluare clinică.",
     substrate:
       "Diferențe în procesarea emoțională și în controlul impulsurilor. Nu e un circuit pe care îl activezi. E o distribuție de trăsături.",
-    evidence:
-      "Snakes in Suits (2006, cu Paul Babiak). PCL-R e instrument clinic, nu test de internet. În normele ediției a 2-a, 5.408 bărbați deținuți au avut media 22,1, abatere 7,9. Nu lipesc un procent de populație pe care nu l-am citit aici.",
-    signature: "Charm, apoi folosire, apoi nicio remușcare.",
+    evidence: "Snakes in Suits (2006, cu Paul Babiak) descrie tiparul, nu îl numără. PCL-R e instrument clinic, nu test de internet. În normele ediției a 2-a, 5.408 bărbați deținuți au avut media 22,1, abatere 7,9. Alții au adunat apoi studiile din afara închisorii, în 2021: pe 11.497 de adulți, mulți dintre ei studenți, psihopatia măsurată cu instrumentul lui Hare apare la circa 1,2%, cu interval de la 0 la 3,7%. În organizații a ieșit 12,9%, dar din doar trei eșantioane, deci cifra e nesigură. O sinteză din 2019, pe 92 de eșantioane, găsește doar o legătură slabă între aceste trăsături și funcțiile de conducere.",
+    signature: "Farmec, apoi folosire, apoi nicio remușcare.",
     recognize: "Dacă cineva pare perfect la început și apoi folosește oamenii fără cost, e un semnal. Nu e diagnostic.",
-    design: "Pentru a recunoaște: uită-te la comportament pe termen lung, nu la prima impresie. Pentru apărare: verifică faptele, nu charm-ul.",
+    design: "Pentru a recunoaște: uită-te la comportament pe termen lung, nu la prima impresie. Pentru apărare: verifică faptele, nu te lua după farmec.",
     refuse: "Nu descriu cum să manipulezi. Descriu tiparul ca să-l recunoști.",
     limits: "PCL-R e pentru clinică, nu pentru etichetare pe internet. Majoritatea oamenilor care mint nu sunt psihopați. Tiparul e rar.",
     tags: ["hare", "psihopat", "manipulator", "charm", "pcl"],

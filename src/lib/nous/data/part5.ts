@@ -41,13 +41,13 @@ export const part5: Entry[] = [
     title: "Condiționarea operantă",
     kicker: "Skinner · programul, nu caracterul",
     summary:
-      "Ce urmează după o acțiune îi schimbă frecvența. Recompensa variabilă produce verificarea cea mai încăpățânată, rezistentă la dispariție.",
+      "Ce urmează după o acțiune îi schimbă frecvența. În laborator, ce e recompensat doar uneori se stinge mai greu decât ce e recompensat de fiecare dată.",
     mechanism:
       "Operant înseamnă că răspunsul e emis ca să schimbe mediul. Raportul variabil, ca la păcănele, dă multe răspunsuri pentru puține întăriri și nu învață animalul când să se oprească, pentru că oprirea nu e semnalată. Like-ul, mesajul, noutatea sunt întăriri sociale, nu peleți. Analogia e de program de întărire, nu de identitate între om și porumbel.",
     substrate:
       "Striatumul dorsal învață obiceiul. Eroarea de predicție dopaminergică marchează întărirea surprinzătoare, nu plăcerea. Vezi wanting, nu o supă de dopamină.",
     evidence:
-      "Ferster și Skinner, 1957, pe programe. La oameni, recompensele variabile cresc verificarea în sarcini de laborator. Cât din timpul pe telefon e pur VR, și cât e informație reală, nu e măsurat ca un singur procent cinstit.",
+      "Ferster și Skinner, 1957, pe programe de recompensă. În 2016, 122 de oameni au jucat la păcănele simulate: după ce câștigurile s-au oprit, cei care câștigaseră la 30% dintre încercări au continuat mai mult decât cei cu 70%. Alt grup a găsit același lucru în 2023, pe 99 de oameni: cine fusese recompensat doar uneori a renunțat mai încet. Cât din timpul pe telefon vine din recompensa imprevizibilă și cât din informație reală nu e măsurat ca un singur procent cinstit.",
     signature:
       "Deschizi aplicația fără să știi ce cauți. Golul de după nu te învață să te oprești.",
     recognize:
@@ -56,7 +56,7 @@ export const part5: Entry[] = [
       "Întărire previzibilă și rară, la o oră aleasă, nu la fiecare deschidere. Oprirea trebuie să aibă un semnal la fel de clar ca recompensa.",
     refuse: "Nu proiecta un raport variabil asupra atenției cuiva care nu a cerut să fie antrenat.",
     limits:
-      "Nu orice folos intens e condiționare. Oamenii mai au scopuri. Programul explică persistența, nu tot conținutul.",
+      "Avantajul e din laborator. O lucrare din 2013 (am citit rezumatul) spune că cercetările de pe teren nu l-au confirmat, iar într-un studiu a dispărut când aceiași oameni au avut ambele feluri de recompensă. Nu orice folos intens e condiționare. Oamenii mai au scopuri. Programul explică persistența, nu tot conținutul.",
     tags: ["skinner", "operant", "intarire", "pacanele", "variabil", "extinctie"],
     related: ["recompensa-variabila", "rpe", "wanting-liking", "obicei"],
     protocols: [
@@ -76,21 +76,21 @@ export const part5: Entry[] = [
     title: "Semnalul care sună înainte",
     kicker: "Pavlov · sunetul nu e mesajul",
     summary:
-      "Un sunet neutru, pus mereu înaintea unei vești, devine el însuși o tragere. Telefonul condiționează anticiparea, nu doar livrează știri.",
+      "Un sunet neutru, pus mereu înaintea unei vești, poate ajunge să-ți tragă puțin atenția, chiar dacă nu răspunzi. La telefon s-a măsurat că sunetul distrage. Nu s-a măsurat cum înveți să aștepți vestea.",
     mechanism:
-      "În condiționarea clasică, stimulul condiționat precedă pe cel necondiționat. Tonul notificării, vibrația, badge-ul roșu prezic posibilitatea unei recompense sociale. Corpul se pregătește înainte să știi cine a scris. Asta e Pavlov. Apăsarea ca să vezi ce e — aia e operant. Cele două se înlănțuie: semnalul trezește anticiparea, acțiunea o consumă.",
+      "În condiționarea clasică, un semnal neutru vine mereu înaintea a ceva important și ajunge să-l anunțe. Tonul notificării, vibrația și bulina roșie ar putea anunța la fel o veste de la cineva. La telefoane, asta e o explicație probabilă, nu una măsurată. Apăsarea ca să vezi ce e ține de alt mecanism, învățarea din rezultat (condiționarea operantă). Cele două se pot lega: semnalul trezește așteptarea, gestul o stinge.",
     substrate:
       "Amigdala și striatumul învață predicția. Nucleul accumbens răspunde la semnalul care anunță, adesea mai tare decât la recompensa deja așteptată.",
     evidence:
-      "Pavlov e solid la asociere. La telefoane, studiile arată arousal la propriul ton, nu la unul străin. Nu dovedește că sunetul te robește. Dovedește că a devenit predictor.",
+      "Că un semnal poate ajunge să anunțe altceva se știe de la Pavlov. La telefoane, Stothart și colegii, 2015, 166 de oameni analizați: un apel sau un mesaj la care omul nu răspundea a crescut greșelile la o sarcină de atenție. La mesaj, rezultatul e mai puțin clar decât la apel. Alt grup a măsurat în 2022, pe 69 de studenți: după vibrația unui telefon oarecare, nu după tonul lor, au răspuns în 432,97 milisecunde, față de 429,70 după alt sunet (d = 0,04, un efect foarte mic), iar greșelile nu au crescut. Niciunul dintre aceste studii nu a urmărit cum se învață așteptarea.",
     signature: "Tresari la un ton din altă cameră, apoi ești dezamăgit că nu era al tău.",
     recognize:
-      "Dacă inima urcă înainte să citești, semnalul a fost dresat. Conținutul nici n-a intrat.",
+      "Dacă sunetul îți fură atenția înainte să știi ce scrie, lucrează semnalul, nu mesajul.",
     design:
-      "Același sunet doar pentru oameni aleși. Restul, fără ton. Predicția se stinge dacă semnalul nu mai anunță nimic important.",
-    refuse: "Nu pune un ton pe orice ca să împrumuți urgenta unei vești reale.",
+      "Lasă sunet doar pentru câțiva oameni aleși. Restul, fără ton, mai ales când faci ceva care cere atenție.",
+    refuse: "Nu pune un ton pe orice ca să împrumuți urgența unei vești reale.",
     limits:
-      "Extincția merge dacă semnalul rămâne fără urmare. Dacă din când în când tot vine ceva mare, predicția se păstrează. Asta e intermitența, nu magie.",
+      "Un studiu a găsit o distragere clară la apel și mai puțin clară la mesaj, altul una foarte mică, iar niciunul nu arată că sunetul te robește. În teorie, un semnal după care nu mai vine nimic își pierde puterea, iar unul după care vine din când în când ceva mare și-o păstrează.",
     tags: ["pavlov", "clasic", "notificare", "sunet", "anticipare", "ton"],
     related: ["conditionare-operanta", "recompensa-variabila", "salienta", "incertitudine-mesaj"],
   },
@@ -201,21 +201,21 @@ export const part5: Entry[] = [
     title: "Mesajul văzut și tăcerea",
     kicker: "Incertitudine · nu e automat traumă",
     summary:
-      "Un răspuns care vine când vrea el ține verificarea trează. Asta seamănă cu un program variabil. Nu este, prin ea însăși, legătură traumatică.",
+      "Un mesaj citit și lăsat fără răspuns supără mai des și mai repede decât unul necitit. Că asta te face să verifici mai des e o presupunere. Tăcerea nu este, prin ea însăși, legătură traumatică.",
     mechanism:
-      "Intoleranța la incertitudine, descrisă de Dugas, face starea de nu știu încă mai greu de purtat decât un nu clar. Văzut-fără-răspuns e un semnal că ceva s-a întâmplat și rezultatul nu e închis. Verificarea reduce pe moment anxietatea și o antrenează pe termen lung, ca un comportament de siguranță. Răspunsul cald venit rar întărește mai tare decât răspunsul constant.",
+      "O explicație posibilă e intoleranța la incertitudine, descrisă de Dugas: starea de „nu știu încă” e mai greu de purtat decât un nu clar. Un mesaj văzut și fără răspuns spune că celălalt a citit, dar nu și ce urmează. Verificarea poate liniști pe moment și poate deveni un obicei. Un răspuns cald venit rar ar putea întări obiceiul ăsta, dar nu am găsit un studiu care să-l fi măsurat pe mesaje.",
     substrate:
       "Insula ține neliniștea interoceptivă. Amigdala marchează ambiguitatea socială ca posibilă amenințare. Atașamentul anxios îngustează pragul, nu inventează mecanismul.",
     evidence:
-      "Programele variabile și comportamentele de siguranță sunt bine studiate separat. Trauma bonding, Dutton și Painter, descrie legătura în abuz, cu frică și dependență de agresor. Să numești un mesaj necitit traumă bonding extinde un termen clinic până se rupe.",
+      "Hoyle și colegii, 2017, sondaj: când mesajul a fost citit și n-a venit răspuns, 42,8% au spus că s-au supărat, față de 30,3% când mesajul n-a fost citit. O echipă din Japonia a întrebat 317 studenți, în 2017, și 213 studente, în 2020: sentimentele neplăcute apăreau mai repede după un mesaj citit fără răspuns (am citit rezumatele). Toate sunt chestionare. Nu am găsit un experiment care să arate că un răspuns imprevizibil te ține să verifici. Dutton și Painter descriu legătura traumatică în abuz, cu frică și dependență de agresor. Să pui numele ăsta pe un mesaj fără răspuns întinde un termen clinic până se rupe.",
     signature: "Citești conversația pe care nu o deschizi, ca să nu rămână în aer.",
     recognize:
-      "Dacă verifici ca să stingi o senzație, nu ca să afli ceva nou, gestul a devenit siguranță.",
+      "Dacă verifici ca să stingi o senzație, nu ca să afli ceva nou, verificarea a devenit un fel de a te liniști.",
     design:
       "Răspunsuri cu orar sau tăceri explicite. Pentru tine: o fereastră de răspuns, nu o vigilență continuă.",
     refuse: "Nu dispărea și nu reveni ca tactică. Nu numi asta chimie.",
     limits:
-      "Oamenii au și vieți în care nu pot răspunde. Ambiguitatea doare fără să fie strategie. Nu diagnostica o relație dintr-un badge.",
+      "Sunt chestionare, iar cât de des verifici telefonul nu au măsurat. Oamenii au și vieți în care nu pot răspunde. Tăcerea poate durea fără să fie strategie. Nu judeca o relație după un semn de „văzut”.",
     tags: ["incertitudine", "vazut", "mesaj", "trauma", "atasament", "siguranta", "intermitent"],
     related: [
       "recompensa-variabila",
@@ -267,13 +267,13 @@ export const part5: Entry[] = [
     title: "Reziduul de atenție",
     kicker: "Leroy · comutarea nu e gratis",
     summary:
-      "Când sari dintr-o sarcină, o parte din ea rămâne aprinsă. Două lucruri făcute deodată sunt, de fapt, două lucruri făcute mai prost pe rând.",
+      "Când sari dintr-o sarcină neterminată, o parte din ea rămâne aprinsă în minte și te poate costa puțin la sarcina următoare. Dacă apuci s-o termini înainte să treci mai departe, costul dispare.",
     mechanism:
-      "Sophie Leroy: după o comutare, scopul vechi nu se stinge instant. Monsell: schimbarea de set are un cost măsurabil. Notificarea nu durează o secundă. Durează cât îi ia prefrontalului să reîncarce regula anterioară. Ophir, Nass și Wagner, 2009: din 262 de studenți, 19 multitaskeri grei și 22 ușori. La comutare, costul celor grei a fost cu 167 ms mai mare. Wiradhany și Nieuwenstein, 2017: din 14 teste, 5 au ieșit semnificative; meta-analiza pe 39 de mărimi a dat o legătură slabă, nesemnificativă după corecția pentru studii mici. Wiradhany, van Vugt și Nieuwenstein, 2019: 261 de oameni analizați, fără legătură între multitasking și distractibilitate. Replicările sunt amestecate.",
+      "Sophie Leroy: după o comutare, scopul vechi nu se stinge pe loc. Monsell: trecerea de la o regulă la alta are un cost măsurabil. O notificare poate cere mai mult decât secunda ei, pentru că trebuie să reiei firul de unde l-ai lăsat. Ophir, Nass și Wagner, 2009: din 262 de studenți, au fost comparați 19 care făceau foarte des mai multe lucruri deodată și 22 care făceau asta rar. La comutare, costul celor dintâi a fost cu 167 de milisecunde mai mare. Wiradhany și Nieuwenstein, 2017: din 14 teste, 5 au dat o diferență clară; sinteza pe 39 de rezultate a găsit o legătură slabă, care nu mai e sigură după corecția pentru studii mici. Wiradhany, van Vugt și Nieuwenstein, 2019: 261 de oameni analizați, fără legătură între obiceiul ăsta și cât de ușor își pierd atenția. Repetările dau rezultate amestecate.",
     substrate:
       "Prefrontalul ține un singur set dominant. Cingulatul plătește conflictul la fiecare salt. Nu există un modul de paralelism pentru două judecăți verbale.",
     evidence:
-      "Costurile de switch sunt printre cele mai sigure efecte din cognitiv. Cât de mult dăunează notificarea reală, în muncă reală, variază cu cât de neterminată era sarcina și cu anxietatea celui care sare.",
+      "Leroy, 2009, două experimente cu 84 și 78 de oameni: după o sarcină neterminată, cuvintele ei au rămas mai active în minte. Alt grup a încercat din nou, în 2020, cu 346 de oameni: cu cât se implicaseră mai mult în prima sarcină, cu atât le rămânea mai mult gândul la ea, mai ales când era neterminată. Costul asupra sarcinii următoare a fost însă foarte mic, −0,02, și a dispărut când prima fusese dusă la capăt. La 20 de membri de echipaj, urmăriți la 477 de treceri între sarcini, a fost și mai mic, −0,01. Cât costă o notificare reală, în muncă reală, studiile acestea nu măsoară.",
     signature: "Te întorci la text și recitești aceeași propoziție.",
     recognize:
       "Dacă ai nevoie de un minut ca să știi din nou ce făceai, secunda de ecran a fost un împrumut cu dobândă.",
@@ -281,7 +281,7 @@ export const part5: Entry[] = [
       "Loturi: mesaje de trei ori pe zi, nu la fiecare vibrație. O sarcină închisă lasă mai puțin reziduu decât una abandonată la mijloc.",
     refuse: "Nu întrerupe munca adâncă a cuiva cu un prompt care putea aștepta un lot.",
     limits:
-      "Unele comutări sunt necesare. Expertiza reduce costul, nu îl șterge. Un studiu vechi de multitasking nu e o sentință despre o generație.",
+      "Costul măsurat asupra sarcinii următoare e foarte mic și se vede mai ales când prima rămâne neterminată. Unele comutări sunt necesare. Expertiza reduce costul, nu îl șterge. Un studiu vechi despre făcut mai multe deodată nu e o sentință despre o generație.",
     tags: ["reziduu", "switch", "multitasking", "leroy", "notificare"],
     related: ["control-executiv", "conflict-acc", "zeigarnik", "aparare-feed"],
   },
@@ -290,23 +290,24 @@ export const part5: Entry[] = [
     domain: "individ",
     node: "pfc",
     title: "Ruta periferică",
-    kicker: "Petty & Cacioppo · când nu mai e bandă",
+    kicker: "Petty & Cacioppo · când subiectul te privește puțin",
     summary:
-      "Când ești grăbit, speriat sau obosit, nu cântărești argumentul. Cântărești semnele din jur: sursa, mulțimea, furia, frumusețea.",
+      "Când subiectul te privește puțin și n-ai încă o părere, semnele din jur pot cântări mai mult decât argumentul: cine vorbește, câți sunt de acord, cum arată. Studiile mari se contrazic în privința asta.",
     mechanism:
-      "Modelul probabilității de elaborare: ruta centrală cere motivație și abilitate ca să examinezi argumentele. Ruta periferică folosește indicii — câți au distribuit, cât de indignat e tonul, dacă pare un expert. Stresul și încărcarea mută oamenii pe periferic fără să le spună. Indignarea e un indiciu periferic excelent: simți că ai înțeles înainte să fi citit.",
+      "Modelul probabilității de elaborare: pe ruta centrală examinezi argumentele, iar pentru asta trebuie să vrei și să poți. Pe ruta periferică te iei după indicii: câți au distribuit, cât de indignat e tonul, dacă pare un expert. Modelul spune că indiciile cântăresc mai mult când îți pasă puțin sau când nu poți fi atent.",
     substrate:
       "Elaborarea centrală consumă prefrontal. Indiciile periferice sunt evaluări rapide de saliență și de normă, ieftine pentru amigdală și pentru citirea socială.",
     evidence:
-      "Petty, Cacioppo și Goldman, JPSP, 1981, 145 de studenți. Când examenul era anul următor, argumentul tare a bătut argumentul slab. Când era peste 10 ani, a contat dacă sursa părea expertă. Argumentele tari: acord mediu 0,36. Cele slabe: −0,36.",
+      "Petty, Cacioppo și Goldman, JPSP, 1981, 145 de studenți. Când examenul era anul următor, argumentul tare a bătut argumentul slab. Când era peste 10 ani, a contat dacă sursa părea expertă. Argumentele tari: acord mediu 0,36. Cele slabe: −0,36. O sinteză din 2015, cu 134 de rezultate, susține în general ideea că argumentul bun contează mai mult când oamenii chiar se gândesc la mesaj. Un test din 2016, pe 2.365 de oameni, nu a găsit asta la cei cărora le place să gândească, iar altul din 2017, în nouă locuri, a găsit un efect foarte mic. O sinteză din 2010, cu 53 de studii, arată că sursa credibilă cântărește mai mult la cei care n-au încă o părere, dar cam la fel fie că subiectul îi privește mult, fie că îi privește puțin.",
     signature: "Știi că e adevărat pentru că toți sunt furioși, nu pentru că ai văzut cifra.",
-    recognize: "Dacă poți numi emoția și nu poți numi propoziția, ai mers pe periferic.",
+    recognize:
+      "Dacă poți numi emoția și nu poți numi propoziția, poate că te-ai luat după semne, nu după argument.",
     design:
-      "Dă timp și o singură cifră verificabilă înainte de cor. Scade indiciile de turmă lângă o afirmație care se vrea judecată.",
+      "Pune argumentul cel mai tare la vedere: și în testul din 2016, argumentele tari au convins mai mult decât cele slabe. Dacă omul n-are încă o părere, spune și cine vorbește și de ce se pricepe. Dă timp și o singură cifră verificabilă înainte să arăți câți sunt de acord.",
     refuse:
       "Nu îngropa un argument slab sub indignare, sub o mulțime și sub o față. Asta e periferic folosit ca să nu existe central.",
     limits:
-      "Unele indicii periferice sunt informate: o instituție serioasă chiar prezice calitatea. Scurtătura nu e mereu eroare.",
+      "Studiul din 1981 a schimbat doar cât de mult îl privea subiectul pe student. Nu a încercat graba, frica sau oboseala. Unele indicii periferice sunt informate: o instituție serioasă chiar prezice calitatea. Scurtătura nu e mereu eroare.",
     tags: ["elm", "periferic", "elaborare", "petty", "oboseala", "indiciu"],
     related: ["sisteme-duale", "deturnare-amigdala", "autoritate", "norme-dovada"],
   },
@@ -317,21 +318,21 @@ export const part5: Entry[] = [
     title: "Adevărul prin repetare",
     kicker: "Hasher · fluent înseamnă familiar",
     summary:
-      "O propoziție repetată se simte mai adevărată, chiar când prima dată ai știut că e îndoielnică. Fluenta se deghizează în dovadă.",
+      "O propoziție repetată se simte puțin mai adevărată, chiar când prima dată ai știut că e îndoielnică. Faptul că sună cunoscut trece drept dovadă.",
     mechanism:
       "Efectul adevărului iluzoriu: repetiția crește ușurința de procesare, iar ușurința e citită, greșit, ca familiaritate verificată. Funcționează și pentru afirmații pe care omul le-ar putea contrazice, dacă nu e atent în clipa aia. Un feed care reia aceeași teză de cinci ori nu argumentează. Crește fluența.",
     substrate:
       "Familiaritatea are o semnătură de memorie, distinctă de recuperarea sursei. Hipocampul ține episodul. Dacă sursa cade și fluența rămâne, rămâne senzația de deja știut.",
     evidence:
-      "Hasher, Goldstein și Toppino, 1977: 40 de studenți. Enunțurile repetate au urcat de la 4,35 la 4,74 pe o scală de la 1 la 7, inclusiv cele false. Cele nereluate au rămas pe loc.",
+      "Hasher, Goldstein și Toppino, 1977: 40 de studenți. Enunțurile repetate au urcat de la 4,35 la 4,74 pe o scală de la 1 la 7, inclusiv cele false. Cele nereluate au rămas pe loc. O sinteză din 2026 a adunat 182 de studii cu 31.184 de oameni: efectul e sigur, dar mic (g = 0,37). Alt grup a urmărit 567 de oameni, în 2021 (am citit rezumatul): efectul se vedea și după o lună, dar scădea cu timpul.",
     signature: "A treia oară când o auzi, nu mai simți nevoia de sursă.",
     recognize:
       "Întreabă: de unde o știu, sau doar de câte ori. Dacă nu găsești prima sursă, ai fluență.",
     design:
-      "Nu repeta o teză ca s-o faci evidentă. Arată-o o dată, cu proba lângă. Pentru apărare: varianta prebunking spune mecanismul înainte de repetiție.",
+      "Pune proba lângă idee de fiecare dată când o reiei. O idee adevărată, auzită din nou, pare puțin mai adevărată, iar efectul scade cu timpul, deci n-o spune o singură dată. Nu te baza însă doar pe repetiție: ajută puțin. Ca să aperi pe cineva de o minciună, spune-i cum lucrează repetiția înainte s-o audă iar.",
     refuse: "Nu inunda un public cu aceeași propoziție ca să se simtă cercetată.",
     limits:
-      "Repetiția nu convertește orice. O credință puternică și opusă rezistă. Efectul e pe evaluarea de moment, mai ales la afirmații pe care nu le verifici.",
+      "Efectul e mic și scade cu timpul. Repetiția nu convertește orice. O credință puternică și opusă rezistă. Efectul e pe evaluarea de moment, mai ales la afirmații pe care nu le verifici.",
     tags: ["repetitie", "fluent", "hasher", "iluzoriu", "familiar", "minciuna"],
     related: ["disponibilitate", "influenta-continua", "memorie-falsa", "inoculare"],
   },
@@ -340,24 +341,24 @@ export const part5: Entry[] = [
     domain: "individ",
     node: "hip",
     title: "Influența care rămâne după corectare",
-    kicker: "Informația retrasă nu pleacă",
+    kicker: "Informația retrasă nu pleacă de tot",
     summary:
-      "O știre falsă, corectată, continuă să-ți miște judecata. Corectura spune că nu e așa. Modelul din cap încă o folosește.",
+      "O știre falsă, corectată, poate continua să-ți miște judecata, uneori doar puțin. Corectura spune că nu e așa. Povestea din cap o poate folosi mai departe.",
     mechanism:
-      "Efectul de influență continuă: odată integrată într-o poveste cauzală, informația nu se șterge prin negație. Creierul preferă o cauză, chiar retrasă, unui gol. Corecturile funcționează mai bine când oferă o cauză alternativă, nu doar un nu e adevărat. De aceea un dezmințit sec pierde în fața poveștii inițiale.",
+      "Efectul de influență continuă: odată intrată într-o poveste cu cauză și urmare, informația nu se șterge mereu de tot printr-o negație. Creierul pare să prefere o cauză, chiar retrasă, unui gol. Corecturile funcționează mai bine când oferă o cauză alternativă, nu doar un „nu e adevărat”. De aceea o dezmințire seacă poate lăsa în urmă ceva din povestea inițială.",
     substrate:
       "Memoria episodică poate marca sursa ca falsă în timp ce inferența, deja consolidată, rămâne disponibilă. Cele două nu se actualizează împreună.",
     evidence:
-      "Johnson și Seifert, 1994: 32 și 33 de studenți în primele două experimente. Corectura pusă imediat după faptul fals a lăsat tot atâtea inferențe greșite ca și corectura de la final. O cauză alternativă a redus efectul. O negație singură nu l-a șters.",
+      "Johnson și Seifert, 1994: 32 și 33 de studenți în primele două experimente. Corectura pusă imediat după faptul fals a lăsat tot atâtea concluzii greșite ca și corectura de la final. O cauză alternativă a redus efectul. O negație singură nu l-a șters. Alt grup a repetat primul experiment, în 2023, cu 44 de vorbitori de franceză, și rezultatul s-a confirmat. Că rămâne ceva e clar, cât rămâne nu: o sinteză cu 6.878 de oameni găsește un rest mare (d între 0,75 și 1,06), alta, cu 6.527 de oameni, unul foarte mic (r = −0,05). La cele trei studii noi am citit rezumatele.",
     signature: "Știi că s-a dezmințit și tot povestești varianta veche, cu un se zice.",
     recognize:
       "Dacă corectura ta e doar o negație, povestea inițială a rămas singura cauză din cameră.",
     design:
       "Înlocuiește cauza, nu o șterge. Spune ce s-a întâmplat de fapt, în aceeași lungime în care a circulat falsul.",
     refuse:
-      "Nu lansa o cauză falsă ca să câștigi ziua, știind că dezmințirea de mâine nu o scoate din modele.",
+      "Nu lansa o cauză falsă ca să câștigi ziua, știind că dezmințirea de mâine s-ar putea să nu o scoată de tot din mintea oamenilor.",
     limits:
-      "Oamenii motivați să verifice reduc efectul. Nu e o condamnare la minciună permanentă. E o inerție a poveștii.",
+      "Cele două sinteze dau răspunsuri diferite la cât rămâne: una spune mult, alta foarte puțin. Rămâne mai mult când falsul a fost repetat, vine dintr-o sursă de încredere sau corectura vine târziu. Oamenii motivați să verifice reduc efectul. Nu e o condamnare la minciună permanentă.",
     tags: [
       "dezmintire",
       "continua",
@@ -405,18 +406,18 @@ export const part5: Entry[] = [
     title: "Creierul încă sensibil la grup",
     kicker: "Blakemore · adolescența nu e un defect",
     summary:
-      "În adolescență, evaluarea socială cântărește mai greu, iar controlul pe termen lung e încă în construcție. Nu e o lipsă de morală. E o fereastră de sensibilitate.",
+      "În adolescență, părerea semenilor cântărește mai mult decât la adulți. Când doar privesc, semenii împing puțin spre risc; când arată că vor riscul, împing mai tare. Nu e o lipsă de morală. E o vârstă la care controlul pe termen lung e încă în construcție.",
     mechanism:
-      "Sarah-Jayne Blakemore și Eveline Crone: regiunile sociale se maturizează într-un ritm altul decât controlul prefrontal. Prezența semenilor crește asumarea de risc mai mult la adolescenți decât la adulți. Like-urile nu creează nevoia de statut. O găsesc la intensitate maximă și o cuantifică. Aceeași fereastră face posibil și învățatul social, nu doar rana.",
+      "Sarah-Jayne Blakemore și Eveline Crone: regiunile din creier legate de viața socială se maturizează în alt ritm decât cele care țin de control. Contează mai mult ce arată semenii că fac și cred decât simplul fapt că sunt de față. Like-urile nu creează nevoia de statut. O găsesc acolo și o pun în cifre. Aceeași vârstă face posibil și învățatul de la ceilalți, nu doar rana.",
     substrate:
       "Striatumul răspunde puternic la recompensa socială în acești ani. Prefrontalul își rafinează conexiunile mai lent. Nu e un frontal lipsă. E un frontal încă scump de folosit sub presiunea grupului.",
     evidence:
-      "Gardner și Steinberg: riscul crește cu semenii în mașină, mai ales la tineri. Meta-analizele pe ecrane și bunăstare, Orben și Przybylski, găsesc asocieri mici la nivel de populație. Mecanismul de sensibilitate socială e mai sigur decât sentința că telefoanele distrug o generație.",
-    signature: "O tăcere a grupului doare mai tare decât o pierdere privată.",
+      "Gardner și Steinberg, 2005, într-un joc de condus: cu doi semeni de față, oamenii au riscat mai mult, iar diferența a fost mai mare la adolescenți și la tineri decât la adulți. Alții au adunat apoi 53 de lucrări, în 2022: când semenii doar privesc, adolescenții riscă doar puțin mai mult, g = 0,16, un efect mic, clar doar când semenii arată că vor riscul. O sinteză din 2026, pe 79 de lucrări, găsește o influență mai mare, g = 0,47, mai ales când adolescentul află ce fac sau ce cred ceilalți, dar nu compară adolescenții cu adulții. Pe 563 de oameni, în 2015, influența părerii altora a scăzut cu vârsta. Despre ecrane și bunăstare, Orben și Przybylski găsesc legături mici la nivel de populație.",
+    signature: "„Ce o să zică ceilalți?” vine înaintea lui „ce cred eu?”.",
     recognize:
       "Dacă un adolescent verifică înainte să simtă, mediul a pus un contor pe o sensibilitate normală.",
     design:
-      "Spații fără metrici publice. Norme de grup care premiază și absența, nu doar prezența. Nu predici către un striat care tocmai a primit un like.",
+      "Arată-i ce fac bine cei de vârsta lui și ce cred ei: asta îl mișcă mai mult decât simplul fapt că îl privește cineva. Spații fără cifre publice. Norme de grup care premiază și absența, nu doar prezența.",
     refuse:
       "Nu exploata fereastra de statut a unui minor cu metrici, streak-uri și comparație publică.",
     limits:

@@ -1,4 +1,4 @@
-import type { Entry, NodeId, Trail } from "@/lib/nous/types";
+import type { Entry, NodeId, Trail, Protocol } from "@/lib/nous/types";
 import { part1 } from "@/lib/nous/data/part1";
 import { part2 } from "@/lib/nous/data/part2";
 import { part3 } from "@/lib/nous/data/part3";
@@ -28,6 +28,7 @@ import { batchLoyal } from "@/lib/nous/data/batch-loyal";
 import { batchStory } from "@/lib/nous/data/batch-story";
 import { batchSenses } from "@/lib/nous/data/batch-senses";
 import { deCeMic, lawStatusById } from "@/lib/nous/data/statut";
+import { refaceri } from "@/lib/nous/data/refaceri";
 import { researchById } from "@/lib/nous/research";
 
 export const nodes: { id: NodeId; label: string; role: string; x: number; y: number }[] = [
@@ -60,14 +61,17 @@ function protocolKey(cite: string, n: string) {
   return `${tokens[0] ?? ""}|${year}|${n.toLowerCase()}`;
 }
 
+/* Întâi refacerea cea mai bună, din care se vede cât de sigură e legea; apoi studiul de la care a pornit; apoi restul. */
 function attachResearch(list: Entry[]): Entry[] {
   return list.map((entry) => {
-    const extra = researchById[entry.id];
-    if (!extra?.length) return entry;
-    const have = new Set((entry.protocols ?? []).map((item) => protocolKey(item.cite, item.n)));
-    const added = extra.filter((item) => !have.has(protocolKey(item.cite, item.n)));
-    if (!added.length) return entry;
-    return { ...entry, protocols: [...(entry.protocols ?? []), ...added] };
+    const own = entry.protocols ?? [];
+    const have = new Set(own.map((item) => protocolKey(item.cite, item.n)));
+    const fresh = (items: Protocol[] = []) =>
+      items.filter((item) => !have.has(protocolKey(item.cite, item.n)));
+    const [best, ...others] = fresh(refaceri[entry.id]);
+    const after = fresh(researchById[entry.id]);
+    if (!best && !after.length) return entry;
+    return { ...entry, protocols: [...(best ? [best] : []), ...own, ...after, ...others] };
   });
 }
 
@@ -245,13 +249,13 @@ export const audit: { claim: string; id: string; verdict: string }[] = [
     claim: "Skinner, recompensa imprevizibilă",
     id: "conditionare-operanta",
     verdict:
-      "Ține. Raportul variabil e real. Omul nu e porumbelul: mai există și informație, nu doar peleți.",
+      "Ține, în laborator: ce e recompensat doar uneori se stinge mai greu. Pe teren, avantajul nu s-a confirmat. Omul nu e porumbelul: mai există și informație, nu doar peleți.",
   },
   {
     claim: "Pavlov pe relații și pe ton",
     id: "conditionare-clasica",
     verdict:
-      "Tonul devine predictor. Apăsarea e operant, nu Pavlov. Sunt două mecanisme înlănțuite.",
+      "Parțial. Sunetul telefonului distrage, uneori foarte puțin. Că te învață să aștepți vestea e o explicație probabilă, nu ceva măsurat.",
   },
   {
     claim: "Fogg, trigger intern și extern",
@@ -286,7 +290,7 @@ export const audit: { claim: string; id: string; verdict: string }[] = [
     claim: "Validarea tribală, like-ul",
     id: "sociometru",
     verdict:
-      "Sociometrul e real. Cifra publică îl externalizează. Nu orice like rănește pe termen lung.",
+      "Ține în parte. Stima de sine urcă atunci când ne simțim acceptați, dar și când avem statut. Like-ul face din asta o cifră publică. Nu orice like rănește pe termen lung.",
   },
   {
     claim: "Comparație și dismorfie de filtru",
@@ -298,7 +302,7 @@ export const audit: { claim: string; id: string; verdict: string }[] = [
     claim: "FOMO",
     id: "fomo",
     verdict:
-      "Definit de Przybylski. Verificarea nu poate să-l satureze, pentru că feed-ul produce mereu încă o absență.",
+      "Ține ca legătură: cei cu mai multă frică de a rămâne pe dinafară folosesc mai mult rețelele. Care o pornește pe cealaltă nu e lămurit.",
   },
   {
     claim: "Bias de negativitate în algoritm",
@@ -393,7 +397,7 @@ export const audit: { claim: string; id: string; verdict: string }[] = [
     claim: "Dunning-Kruger, proștii se cred genii",
     id: "protocol-dunning",
     verdict:
-      "Cvartila de jos era pe la percentila 12 și s-a estimat pe la 62. Graficul ține. Mecanismul special e contestat: regresia spre medie desenează și ea curba.",
+      "Contestat. Cei mai slabi erau pe la percentila 12 și s-au estimat pe la 62, dar o parte din grafic, poate cea mai mare, vine din felul în care e calculat. Studiile bune nu sunt de acord cât rămâne.",
   },
   {
     claim: "70% din studiile de creier sunt false",

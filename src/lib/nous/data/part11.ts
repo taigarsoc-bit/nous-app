@@ -14,7 +14,7 @@ export const part11: Entry[] = [
     substrate:
       "Nu există un organ al mulțimii. Contagiunea emoțională trece prin mimică, ritm și semnale autonome (insula, amigdală). Anonimatul și deindividualizarea reduc semnalele de răspundere personală. Modelul SIDE (identitate socială elaborată) arată că oamenii urmează norma grupului care e salient, nu se «transformă în bestie».",
     evidence:
-      "Psychologie des foules, 1895. Le Bon a lucrat din anecdote și din Revoluția Franceză, pe care istoria ulterioară a corectat-o. Zimbardo și Diener au arătat efecte de anonimat în lab. Reicher și Drury au arătat că mulțimile reale au norme și scopuri, nu doar impuls. Contagiunea e reală pe emoție scurtă; pe comportament riscant cere întărire repetată (Centola).",
+      "Psychologie des foules, 1895. Le Bon a lucrat din anecdote și din Revoluția Franceză, pe care istoria ulterioară a corectat-o. Zimbardo și Diener au arătat efecte de anonimat în lab. Reicher și Drury au arătat că mulțimile reale au norme și scopuri, nu doar impuls. Contagiunea e reală pe emoție scurtă; un comportament riscant se întinde mai greu și pare să prindă mai ușor când au început mai mulți (Centola, un singur experiment).",
     signature:
       "În sală se ridică tonul și se coboară pragul. Pe hol, același om e mai precaut. Sau: «toți strigau, așa că am strigat și eu».",
     recognize:

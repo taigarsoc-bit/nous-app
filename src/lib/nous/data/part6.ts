@@ -8,13 +8,13 @@ export const part6: Entry[] = [
     title: "Sociometrul",
     kicker: "Leary · apartenența măsurată",
     summary:
-      "Oamenii urmăresc cât de acceptați sunt, ca pe un instrument de supraviețuire. Like-ul nu inventează nevoia. O transformă într-o cifră publică.",
+      "Stima de sine se mișcă odată cu cât de acceptați ne simțim, dar și cu statutul pe care îl avem. Like-ul nu inventează nevoia. O transformă într-o cifră publică.",
     mechanism:
-      "Mark Leary: stima de sine funcționează ca un sociometru, un indicator al apartenenței, nu ca un trofeu interior. În grupurile mici, semnalul era rar și grosier. O platformă îl dă continuu, comparabil și vizibil și altora. Cuantificarea schimbă ținta: nu mai cauți să fii în regulă cu ai tăi, cauți să urci un contor. Contorul poate fi manipulat fără ca apartenența reală să se schimbe.",
+      "Mark Leary: stima de sine funcționează ca un sociometru, un indicator al apartenenței, nu ca un trofeu interior. Studiile din 2019 arată că urmărește și statutul, nu doar apartenența. În grupurile mici, semnalul era rar și grosier. O platformă îl dă continuu, comparabil și vizibil și altora. Cifra poate schimba ținta: nu mai cauți să fii în regulă cu ai tăi, cauți să urci un contor. Contorul poate fi manipulat fără ca apartenența reală să se schimbe.",
     substrate:
       "Recompensa socială recrutează striatumul, inclusiv la vedere de fețe aprobatoare. Durerea socială împărțește circuite cu durerea fizică în insulă și cingulat dorsal, fără să fie aceeași durere.",
     evidence:
-      "Teoria sociometrului prezice că respingerea coboară starea și că oamenii își reglează comportamentul ca să recupereze apartenența. Experimentele de excludere, Williams, o arată acut. Cât din like-ul zilnic mișcă stima pe termen lung e mai mic decât spune panica populară.",
+      "Teoria sociometrului prezice că respingerea coboară starea și că oamenii își reglează comportamentul ca să recupereze apartenența. Experimentele de excludere, Williams, arată pe loc că starea scade. Alt grup a încercat din nou, în 2019, cu 1.930 de oameni: acceptarea a crescut stima de sine, dar la fel a făcut și statutul. Despre respingere, sintezele din 2009 nu se înțeleg: una, pe 88 de studii, găsește că stima de sine scade, d = −0,70; alta, pe 192 de studii, nu găsește scăderea față de un grup neutru. Deci urcușul la acceptare e mai sigur decât căderea la respingere. Like-ul zilnic mișcă stima pe termen lung mai puțin decât spune panica populară.",
     signature: "O postare fără cifră pare nepublicată, chiar dacă oamenii potriviți au văzut-o.",
     recognize: "Dacă valoarea zilei urmărește un număr, sociometrul a fost externalizat.",
     design:
@@ -91,13 +91,13 @@ export const part6: Entry[] = [
     title: "Frica de a rămâne pe dinafară",
     kicker: "Przybylski · absența ca amenințare",
     summary:
-      "FOMO este teama că alții trăiesc ceva important fără tine și că vei regreta absența. Feed-ul face absența vizibilă în fiecare minut.",
+      "FOMO este teama că alții trăiesc ceva important fără tine și că vei regreta absența. Cei cu mai multă FOMO folosesc mai mult rețelele.",
     mechanism:
-      "Przybylski, 2013: FOMO stă pe nevoia de relație nemulțumită și pe teama de regret. Nu e doar curiozitate. Este o evaluare că a nu ști echivalează cu a pierde apartenența. Vizualizarea continuă a altora ține amenințarea activă, așa că deconectarea nu se simte ca odihnă, ci ca risc. Se leagă de verificare, nu pentru că știrea e bună, ci pentru că tăcerea e interpretată ca pierdere.",
+      "Przybylski, 2013: FOMO stă pe nevoia de relație nemulțumită și pe teama de regret. Nu e doar curiozitate. E impresia că, dacă nu știi, nu mai faci parte din grup. Probabil că, atunci când îi vezi mereu pe alții, amenințarea rămâne activă, așa că deconectarea nu se simte ca odihnă, ci ca risc. Verifici, probabil, nu pentru că știrea e bună, ci pentru că tăcerea pare o pierdere.",
     substrate:
       "Amigdala tratează excluderea posibilă ca saliență. Striatumul răspunde la șansa de a nu rata. Nu e un modul FOMO.",
     evidence:
-      "Scala lui Przybylski se leagă de folosirea mai mare a rețelelor și de o stare mai proastă. Direcția cauzală e în ambele sensuri: FOMO duce la scroll, scroll-ul oferă și mai multe ocazii de a te simți exclus.",
+      "Scala lui Przybylski se leagă de folosirea mai mare a rețelelor și de o stare mai proastă. Două sinteze din 2021 au găsit și ele legătura. Una, pe 21.473 de oameni: cei cu mai multă FOMO folosesc mai mult rețelele și au mai multă anxietate și depresie. Alta, pe 55.134: legătura cu folosirea internetului merge de la slabă la puternică (r între 0,11 și 0,63; 0 ar însemna nicio legătură). Direcția nu e lămurită. Un studiu din 2026, cu 1.596 de tineri întrebați de cinci ori, a găsit o influență mică în ambele sensuri; sinteza cea mare nu a găsit dovadă pentru asta.",
     signature: "Pui telefonul jos și îl iei imediat, nu din dor, din teama că s-a întâmplat ceva.",
     recognize: "Dacă întrebarea din minte e ce pierd, nu ce vreau, e FOMO.",
     design:
@@ -105,7 +105,7 @@ export const part6: Entry[] = [
     refuse:
       "Nu notifica pe cineva că prietenii lui sunt undeva fără el, ca să-l aduci înapoi în aplicație.",
     limits:
-      "Uneori chiar ratezi ceva relevant. Frica e adaptativă la doză mică. Devine buclă când verificarea nu mai poate, structural, să o satureze.",
+      "Uneori chiar ratezi ceva relevant. Frica e adaptativă la doză mică. Devine buclă când verificarea n-o mai liniștește. Studiile arată că frica și folosirea rețelelor merg împreună, nu care o pornește pe cealaltă.",
     tags: ["fomo", "przybylski", "exclus", "rata", "absenta", "regret"],
     related: ["sociometru", "aversiune-pierdere", "verificare-siguranta", "comparatie-sociala"],
   },
@@ -471,25 +471,25 @@ export const part6: Entry[] = [
     id: "grandstanding",
     domain: "masa",
     node: "str",
-    title: "Grandstanding moral",
+    title: "Morala spusă ca să fii văzut bine",
     kicker: "Tosi & Warmke · indignarea ca statut",
     summary:
-      "O parte din furia publică nu caută dreptatea. Caută să fie văzută ca dreaptă. Publicul transformă morala într-o licitație de puritate.",
+      "Unii oameni recunosc că vorbesc despre morală și ca să fie văzuți bine. Iar aprecierile publicului cresc puțin indignarea care urmează.",
     mechanism:
-      "Tosi și Warmke: grandstanding-ul folosește vorbirea morală ca să urce statutul în ochii unui public. Într-o licitație, poziția trebuie să fie mai tare decât a precedentului, altfel nu se vede. Asta împinge discursul către extreme, pedepsește nuanța și transformă rușinea altuia în monedă. Indignarea e ieftin de produs și scump de contestat, pentru că opoziția pare imoralitate.",
+      "Ideea lui Tosi și Warmke: unii folosesc vorbirea morală ca să urce în ochii unui public. Dacă fiecare vrea să fie văzut, poziția lui trebuie să fie mai tare decât a precedentului, iar asta ar împinge discuția spre extreme și ar pedepsi nuanța. Întrecerea asta nu a fost măsurată în studiile citite aici.",
     substrate:
       "Statutul social e recompensă striatală. Amenințarea morală e saliență de amigdală. Împreună: furie care se simte ca virtute și se întărește ca aprobare.",
     evidence:
-      "Scala de grandstanding prezice conflicte publice și o nevoie de recunoaștere morală. Nu spune că orice protest e vanitate. Spune că mediul cu aplauze vizibile selectează varianta de statut a moralei.",
+      "Echipa care a făcut chestionarul a găsit, în 2019, în șase studii, că oamenii care spun că vorbesc despre morală ca să fie admirați sau ca să domine raportează și mai multe conflicte. E ce spun oamenii despre ei, iar legătura cu certurile nu am găsit-o testată de altă echipă. Pe Twitter, la 7.331 de oameni, când aprecierile și distribuirile pentru indignare se dublau, indignarea de a doua zi creștea cu 2–3%. În 2026, 8.420 de oameni din patru țări au fost întrebați despre aceleași motive (am citit rezumatul): bărbații între 18 și 35 de ani au recunoscut cel mai des că vor să domine. Nimic de aici nu spune că orice protest e vanitate.",
     signature: "Poziția se înăsprește exact când e publică, nu când e doar adevărată.",
     recognize:
-      "Dacă ai pierde interesul pentru temă în clipa în care nimeni nu te vede susținând-o, miza era statutul.",
+      "Dacă ai pierde interesul pentru temă în clipa în care nimeni nu te vede susținând-o, poate că miza era și cum ești văzut.",
     design:
       "Deliberare fără contor de aplauze. Laudă acțiunea făcută în privat, nu formularea cea mai tare.",
     refuse:
       "Nu urca oamenii pe o scară de puritate ca să țină o audiență. Nu rușina ca să vinzi bilete la rușine.",
     limits:
-      "Mânia morală poate fi justă și necesară. Testul nu e intensitatea. E dacă ar rămâne în picioare fără spectatori.",
+      "Studiile arată că publicul întărește puțin indignarea, nu că ea e falsă. Mânia morală poate fi justă și necesară. Testul nu e intensitatea. E dacă ar rămâne în picioare fără spectatori.",
     tags: ["grandstanding", "indignare", "statut", "puritate", "tosi", "moral"],
     related: ["deturnare-amigdala", "negativitate", "fundamente-morale", "sociometru"],
   },

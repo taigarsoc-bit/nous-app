@@ -24,6 +24,38 @@ export const lawStatusById: Record<string, NonNullable<Entry["statut"]>> = {
   streak: "mic", // un card cu ștampile, nu șirul de zile dintr-o aplicație
   "meniu-algoritmic": "mic", // o căsuță bifată dinainte, nu lista aleasă de un algoritm
   "inca-unul": "mic", // bilete deja plătite, nu încă un clip
+  // Am căutat dacă a mai încercat cineva (decembrie 2026, refaceri.ts). Efectul e sigur, dar mic:
+  "adevar-iluzoriu": "mic", // 182 de studii: g = 0,37
+  "protocol-fluenta": "mic", // aceeași sinteză; la titluri de știri, și mai mic
+  "adancime-explicativa": "mic", // nota scade puțin, și la cei care n-au explicat nimic
+  "protocol-acuratete": "mic", // îndemnul ajută puțin, uneori deloc
+  "reziduu-atentie": "mic", // costul la sarcina următoare e foarte mic
+  "conditionare-clasica": "mic", // sunetul de telefon încetinește foarte puțin, d = 0,04
+  "dezvoltare-adolescent": "mic", // semenii care doar privesc împing puțin spre risc
+  // Sprijinul e subțire: aproape nimeni din afară n-a încercat chiar ce spune legea.
+  "fundamente-morale": "mic", // diferențe mici între tabere; „judecata vine prima” e disputată
+  grandstanding: "mic", // stă pe chestionarul echipei care a propus ideea
+  "protocol-vygotsky": "mic", // câte 10 oameni pe grupă de vârstă
+  "contagiune-complexa": "mic", // testul din Malawi se potrivește cu ideea, nu o dovedește
+  "protocol-centola": "mic", // comparația dintre rețele n-a mai fost făcută cu oameni
+  "incertitudine-mesaj": "mic", // două chestionare ale aceleiași echipe
+  "protocol-bandura": "mic", // repetări vechi, mai ales cu filme
+  hare: "mic", // trăsăturile se leagă slab de funcțiile de conducere
+  praguri: "mic", // un singur experiment, potrivit chiar pe datele lui
+  goebbels: "mic", // ce a făcut e istorie; cât a mers s-a numărat: radioul, cam 2,9 puncte la vot
+  // Studii bune se contrazic.
+  "protocol-bani": "contestat", // cu banii dați pe față, a ieșit invers
+  "protocol-halo": "contestat", // la repetare, oamenii și-au dat seama
+  "protocol-aronson": "contestat", // repetarea din 2012 nu l-a găsit
+  "amplificare-vizuala": "contestat", // alt studiu a găsit plusul și fără o amigdală
+  "protocol-schachter": "contestat", // repetarea din 1979 nu l-a găsit
+  "triada-intunecata": "contestat", // nu e limpede că sunt trei lucruri, nu două
+  "aproape-ratat": "contestat", // în Suedia, aproape-câștigul n-a schimbat pofta de joc
+  prebunking: "contestat", // jocurile fac oamenii mai bănuitori la toate, spune o reanaliză
+  "polarizare-grup": "contestat", // 29 de studii într-un sens, 31 în celălalt
+  "ruta-periferica": "contestat", // un test pe 2.365 de oameni n-a găsit partea principală
+  "model-euristic": "contestat", // la fel
+  "protocol-dunning": "contestat", // o parte din grafic iese din calcul, nu din oameni
   // Studiile mici de la început au ieșit; sinteza de mai târziu, după corectură, nu se mai desparte de zero.
   "protocol-stereotip": "contestat",
 };
@@ -48,6 +80,9 @@ export const deCeMic: Record<string, NonNullable<Entry["cum"]>> = {
   "cadenta-expedierii": "efect",
   rasturnari: "efect",
   "protocol-grit": "efect", // „Grit a explicat, în medie, 4% din rezultat”
+  goebbels: "efect",
+  "adancime-explicativa": "efect", // nota scade cu 0,2–0,4 puncte din 7
+  "protocol-bandura": "putine", // cele 20 de experimente vechi sunt numărate de un raport, nu adunate la un loc
   "eu-nu-noi": "putine", // „32.487 de teste” e arhiva din care vin titlurile, nu numărul cercetărilor
   // S-a măsurat altceva, asemănător.
   "sine-narativ": "asemanator",

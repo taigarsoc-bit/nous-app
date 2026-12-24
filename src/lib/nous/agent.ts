@@ -615,7 +615,7 @@ const desks: Array<{
     angle: "repetiție, fluență, fals",
     cues: ["repet", "auzit de", "toata lumea stie", "fluenta", "amintir", "fals", "deja stii"],
     entries: ["adevar-iluzoriu", "memorie-falsa", "influenta-continua", "expunere-mera"],
-    miss: "Nicio repetiție care să facă fraza adevărată.",
+    miss: "Nicio repetiție care să facă fraza să pară mai adevărată.",
   },
   {
     id: "decizie",
@@ -829,7 +829,7 @@ function runDesk(desk: (typeof desks)[number], folded: string, body: string): Ag
 }
 
 const said: Record<string, string> = {
-  Frica: "Te sperie. Când îți e frică, judeci mai prost.",
+  Frica: "Te sperie. Caută întâi dovada, apoi hotărăște.",
   Recompensă: "Îți dă un premiu din când în când, ca să mai stai.",
   Angajament: "Te pune să zici un da mic în public. După aia e greu să zici nu.",
   Normă: "Zice că toți au făcut-o. Pare normal, chiar dacă nu e.",
@@ -837,7 +837,7 @@ const said: Record<string, string> = {
   Pierdere: "Ultima șansă. Te grăbește ca să nu te mai gândești.",
   Identitate: "Noi contra ei. Dacă nu ești cu noi, ești împotriva noastră.",
   Atenție: "Te ține în clip. Încă unul, că nu s-a închis.",
-  Memorie: "O repetă până pare adevărată.",
+  Memorie: "O repetă, ca să pară ceva mai adevărată.",
   Decizie: "Îți aranjează alegerile. Ce vezi primul pare că l-ai ales tu.",
   Goebbels: "Repetă și dă un dușman. Emoția vine înaintea dovezii. Asta e avertisment, nu model.",
   "Ivy Lee":
@@ -847,7 +847,7 @@ const said: Record<string, string> = {
   Lifton: "Grupul controlează ce auzi și ce poți spune. Dacă nu poți pleca, e tiparul.",
   Schein: "Presiune de la cei din jur, apoi ușurare când cedezi. Nu e magie. E cost.",
   Ellul: "Nu îți spune ce să crezi. Îți dă o poveste în care ce crezi deja are sens.",
-  Hare: "Charm la început. Apoi folosire. Apoi nicio remușcare. Uită-te la timp, nu la prima impresie.",
+  Hare: "Hare descrie un tipar rar: farmec la început, apoi folosire, apoi nicio remușcare. Uită-te la ce face omul în timp, nu la prima impresie.",
   Bernays: "Nu vinzi produsul. Vinzi dorința. Omul crede că a ales.",
   Milgram:
     "Cineva cu halat a zis. Oameni obișnuiți au continuat. Autoritatea mută responsabilitatea.",
@@ -890,12 +890,12 @@ const stacks: Array<{ a: string; b: string; line: string }> = [
   {
     a: "frica",
     b: "pierdere",
-    line: "Te sperie și îți pune termen. Frica închide verificarea, graba o termină.",
+    line: "Te sperie și îți pune termen. Așa îți rămâne puțin timp să verifici.",
   },
   {
     a: "frica",
     b: "autoritate",
-    line: "Amenințarea vine cu ștampilă. Asculți eticheta cât timp îți e frică.",
+    line: "Amenințarea vine cu ștampilă. Întreabă care e dovada din spatele ei.",
   },
   { a: "frica", b: "identitate", line: "Frica are un ei. Dacă nu ești cu noi, ești amenințarea." },
   {
@@ -926,7 +926,7 @@ const stacks: Array<{ a: string; b: string; line: string }> = [
   {
     a: "memorie",
     b: "norma",
-    line: "Se repetă și se zice că toți o știu. Fluența trece drept adevăr.",
+    line: "Se repetă și se zice că toți o știu. Ce ai mai auzit pare ceva mai adevărat.",
   },
   {
     a: "identitate",

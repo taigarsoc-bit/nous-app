@@ -5,22 +5,22 @@ export const part8: Entry[] = [
     id: "amplificare-vizuala",
     domain: "protocol",
     node: "amy",
-    title: "Fața de frică primește plus vizual doar dacă amigdala e întreagă",
+    title: "Fața de frică primește un plus vizual, dar rolul amigdalei e disputat",
     kicker: "Vuilleumier, Nature Neuroscience, 2004",
     summary:
-      "Fețele de frică urcă activarea în cortexul vizual. Dacă amigdala e lezată, plusul dispare, deși cortexul vizual e intact. Fața tot se vede. Nu se vede mai tare.",
+      "Când vezi o față de frică, partea din creier care prelucrează ce vezi (cortexul vizual) lucrează mai tare. Într-un studiu, plusul a lipsit la pacienții cu amigdala lezată, deși cortexul vizual era întreg. Fața se vedea, dar nu mai tare. Alt studiu, cu scene emoționale, a găsit plusul și la oameni fără o amigdală.",
     mechanism:
-      "Protocolul pune fețe de frică sau neutre în poziție relevantă sau irelevantă pentru sarcină. Toți subiecții, inclusiv cei cu leziuni, au urcat fusiformul când fața era relevantă. Doar frica a mai adăugat un plus în fusiform și occipital, și doar dacă amigdala funcționa. Leziunea de hipocamp nu a șters plusul. Deci amigdala nu este ochiul și nu stinge judecata. Este câștigul pe care frica îl pune peste reprezentarea vizuală.",
+      "Studiul din 2004 a pus fețe de frică sau neutre în poziție importantă sau neimportantă pentru sarcină. Toți oamenii, inclusiv cei cu leziuni, au avut mai multă activare în zona pentru fețe când fața era importantă pentru sarcină. Frica a mai adăugat un plus, dar nu la cei cu amigdala lezată. Leziunea de hipocamp, altă zonă din creier, nu a șters plusul. De aici ideea că amigdala întărește ce se vede când apare frica. Un studiu din 2013 a găsit însă plusul și fără amigdala de pe o parte, deci explicația nu e închisă.",
     substrate:
       "Amigdală către cortex vizual, la distanță. Pacienții au scleroză de lob temporal medial. Cortexul vizual, structural, era întreg.",
     evidence:
-      "Vuilleumier, Richardson, Armony, Driver și Dolan, Nature Neuroscience, 2004, 7:1271–1278. 26 de pacienți și 13 controale. Relația a fost și parametrică: cu cât leziunea de amigdală era mai mare, cu atât plusul emoțional din fusiform era mai mic.",
+      "Vuilleumier, Richardson, Armony, Driver și Dolan, Nature Neuroscience, 2004, 7:1271–1278. 26 de pacienți și 13 oameni sănătoși. Cu cât leziunea de amigdală era mai mare, cu atât plusul pentru frică era mai mic. Alt grup a căutat plusul în 2013, la 18 pacienți cu amigdala scoasă pe o parte: la scene emoționale, a apărut și la ei, fără diferență sigură față de oamenii sănătoși. La 3 maimuțe cu amigdala lezată, în schimb, plusul pentru fețele cu emoție a fost puternic stricat. La ultimele două studii am citit rezumatele. Nu am găsit rezultatul din 2004 repetat cu fețe de frică la oameni.",
     signature: "Ții minte fața și nu ții minte cifra scrisă lângă ea.",
     recognize: "Dacă poți redesena cadrul și nu poți restabili propoziția, cadrul a primit banda.",
     design: "Cifra înaintea cadrului, la fel de mare. Nu în competiție cu o față de frică.",
     refuse: "Nu acoperi un dosar subțire cu o față care se prelucrează mai tare decât faptele.",
     limits:
-      "Sunt pacienți, fețe de frică, nu un flux de clipuri. Lucrarea nu măsoară o cale de 12 milisecunde și nu arată un cortex stins.",
+      "Nu e lămurit dacă plusul vizual are nevoie de amigdală. Sunt pacienți și imagini de laborator, nu un șir de clipuri. Studiul din 2004 nu măsoară o cale de 12 milisecunde și nu arată că frica stinge judecata.",
     tags: ["vuilleumier", "fusiform", "frica", "leziune", "vedere"],
     related: ["deturnare-amigdala", "protocol-sm", "salienta"],
     protocols: [
@@ -126,25 +126,25 @@ export const part8: Entry[] = [
     id: "aproape-ratat",
     domain: "protocol",
     node: "str",
-    title: "Aproape-câștigul e neplăcut și tot te face să mai joci",
+    title: "Aproape-câștigul poate da poftă de joc, dar nu în toate studiile",
     kicker: "Clark, Neuron, 2009",
     summary:
-      "La un slot, near-miss-ul se simte mai rău decât un ratat clar. Dorința de a continua urcă doar dacă tu ai aranjat jocul. Striatul răspunde ca la un câștig, fără câștig.",
+      "Când ai fost la un pas de câștig, uneori vrei să mai joci mai mult decât după un ratat clar. Unele studii găsesc pofta asta, altele nu. Nici dacă se simte mai rău sau mai bine decât un ratat clar nu e hotărât: rezultatele merg în ambele sensuri.",
     mechanism:
-      "Clark, Lawrence, Astley-Jones și Gray au comparat near-miss cu full-miss. Evaluarea afectivă și pofta de joc s-au despărțit: aproape-câștigul e mai puțin plăcut, dar crește dorința de a juca. Creșterea dorinței a fost limitată la încercările cu control personal. Fără control, pofta nu urcă la fel. Un clip tăiat înainte de răspuns nu este acest experiment. Împrumută doar structura: eșec aproape de țintă, plus senzația că tu ai tras.",
+      "Clark, Lawrence, Astley-Jones și Gray au comparat aproape-câștigul cu ratatul clar. La ei, plăcerea și pofta de joc s-au despărțit: aproape-câștigul era mai puțin plăcut, dar creștea dorința de a juca, și doar când omul aranja el jocul. În scanner, striatul, o zonă din creier, răspundea ca la un câștig, fără câștig. Condiția cu jocul aranjat de om am găsit-o repetată doar de același laborator, pe 33 de studenți. Un clip tăiat înainte de răspuns nu este acest experiment. Împrumută doar structura: un eșec aproape de țintă.",
     substrate:
       "Striat ventral și insulă anterioară, regiuni care răspund și la câștigul în bani. Cingulatul rostral a variat cu controlul personal. Nu rezultă că eroarea de predicție e pozitivă. Rezultă că un eșec apropiat recrutează circuite de câștig și, separat, e trăit urât.",
     evidence:
-      "Neuron, 2009, 61:481–490. Experimentul comportamental: 40 de voluntari. În scanner: 17 recrutați, 15 analizați. Mai puțin plăcut, mai multă dorință, doar cu control personal. Extensia la „aproape ai înțeles clipul” este analogie, marcată ca atare.",
+      "Neuron, 2009, 61:481–490: 40 de voluntari la joc; în scanner, 17 recrutați, 15 analizați. Aproape-câștigul a fost mai puțin plăcut, dar a dat mai multă poftă de joc, doar când omul aranja el jocul. Unul dintre autori a încercat din nou, în 2024, cu 659 de oameni: dorința de a continua a crescut iar, dar aproape-câștigul a fost simțit ca mai plăcut decât ratatul clar. Alt grup, din Suedia, nu a găsit în 2023, la 270 de tineri, nicio diferență sigură, nici la plăcere, nici la poftă. În 2020, la 178 de studenți, cei care văzuseră aproape-câștiguri nu au jucat mai mult decât ceilalți după ce câștigurile s-au oprit. În schimb, 60 de jucători de Candy Crush, în 2017, au fost cel mai frustrați și au vrut cel mai tare să continue exact când pierduseră la un pas. Extensia la „aproape ai înțeles clipul” este o comparație, nu un lucru măsurat.",
     signature:
       "Nu ai aflat nimic și tot simți că următoarea tragere e cea bună, pentru că tu ai apăsat.",
     recognize:
-      "Scrie propoziția pe care ai câștigat-o. Dacă e goală, nu ai progres. Ai un near-miss. Întreabă cine a tras.",
+      "Scrie ce ai câștigat de fapt. Dacă rândul rămâne gol, nu ai progres, ai doar un „aproape”. Întreabă și cine a aranjat jocul, tu sau altcineva.",
     design:
-      "Răspunsul în aceeași unitate în care a fost promis. Fără un buton de control care nu controlează nimic.",
+      "Dă răspunsul în același clip în care l-ai promis. Dacă vrei să-l ții pe om, arată-i un pas făcut cu adevărat: pe un „aproape” nu te poți baza. Fără un buton de control care nu controlează nimic.",
     refuse: "Nu tăia la 90 la sută și nu da un gest de control fals ca să crești pofta.",
     limits:
-      "Slot, voluntari, nu o sesiune de video. Dorința de a continua nu înseamnă că aproape-câștigul place.",
+      "Studiile sunt pe sloturi, adică păcănele, și pe un joc de telefon, nu pe clipuri. Cât spune omul că vrea să joace nu e același lucru cu cât joacă.",
     tags: ["clark", "near", "slot", "striat", "control", "insula"],
     related: ["gol-curiozitate", "rpe", "wanting-liking"],
     protocols: [

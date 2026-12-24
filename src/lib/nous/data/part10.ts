@@ -228,21 +228,22 @@ export const part10: Entry[] = [
     title: "Vaccinul: vezi tehnica înainte",
     kicker: "van der Linden · Foolproof",
     summary:
-      "Dacă îți arăt tehnica înainte, pe un exemplu slab, atacul adevărat prinde mai greu. Nu te fac imun. Te fac atent la tipar.",
+      "Dacă îți arăt tehnica înainte, pe un exemplu slab, s-ar putea s-o recunoști mai ușor când ești întrebat, deși studiile nu se înțeleg nici aici. Când dai din deget prin postări, efectul poate să dispară. Nu te fac imun. Îți arăt la ce să fii atent.",
     mechanism:
-      "Inocularea lui McGuire, mutată pe dezinformare: un avertisment, o doză mică din tehnică, o refutație. Recunoști scheletul data viitoare, nu doar exemplul.",
+      "Inocularea lui McGuire, mutată pe dezinformare: un avertisment, o doză mică din tehnică, apoi răspunsul la ea. Ideea e să recunoști scheletul data viitoare, nu doar exemplul.",
     substrate:
       "Nu e un vaccin biologic. E o schemă învățată: «asta e o tehnică, nu un fapt». Prefrontalul are un criteriu gata când vine atacul.",
     evidence:
-      "Roozenbeek și van der Linden, 2019, jocul Bad News: 14.266 de perechi înainte-după. Încrederea în știrile false a coborât de la 2,61 la 2,06. Știrile reale aproape nu s-au mișcat. Nu a fost un grup de control randomizat, iar jucătorii s-au oferit singuri. Nu măsoară săptămânile de după.",
+      "Roozenbeek și van der Linden, 2019, jocul Bad News: 14.266 de perechi de răspunsuri, dinainte și de după joc. Încrederea în știrile false a coborât de la 2,61 la 2,06. Știrile reale aproape nu s-au mișcat. Nu a existat un grup de comparație tras la sorți, iar jucătorii s-au oferit singuri. Apoi rezultatele s-au despărțit. O sinteză din 2026, pe 37.025 de oameni, spune că oamenii deosebesc mai bine știrile bune de cele îndoielnice; unul dintre autori a lucrat și la studiul din 2019. Alt grup a refăcut, în 2023, calculele din cinci studii: jucătorii spuneau mai des „fals” la toate știrile, și la cele adevărate. În 2025, pe 3.832 de oameni, într-un flux ca pe o rețea socială, clipul nu a schimbat reacția la postările reale.",
     signature: "După un exemplu, omul spune «asta e tehnica» înainte să spună «asta e adevărat».",
     recognize:
-      "Dacă poți numi tehnica dintr-o frază nouă, vaccinul a prins. Dacă doar repeți exemplul, nu.",
-    design: "Arată tehnica pe un caz neutru, apoi taci. Omul face legătura. Nu-i ține tu predica.",
+      "Dacă poți numi tehnica dintr-o frază nouă și nu strigi „fals” la o știre adevărată, ai învățat tiparul. Dacă doar repeți exemplul, nu.",
+    design:
+      "Arată tehnica pe un caz neutru și pune lângă el un exemplu adevărat, ca omul să învețe să deosebească, nu să se îndoiască de tot. Apoi taci. Omul face legătura.",
     refuse:
       "Nu numi «vaccin» o contra-poveste care e tot o manipulare. Prebunking-ul arată mecanismul. Nu îl înlocuiește cu altul.",
     limits:
-      "Efectul e pe recunoaștere, nu pe vot. Lucrarea din 2019 nu măsoară săptămânile de după. Nu bate o identitate amenințată.",
+      "Ce recunoști la un test nu e același lucru cu ce faci printre postări: acolo efectul a fost mic și a apărut doar când fluxul avea numai exemple făcute de cercetători. Efectul e pe recunoaștere, nu pe vot. Lucrarea din 2019 nu măsoară săptămânile de după. Nu bate o identitate amenințată.",
     tags: ["linden", "foolproof", "prebunking", "inoculare", "vaccin", "tehnica", "roozenbeek"],
     related: ["inoculare", "bernays", "ruta-periferica"],
   },

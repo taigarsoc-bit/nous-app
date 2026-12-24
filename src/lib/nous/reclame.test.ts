@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { readTurn } from "./agent.ts";
 import { entryById } from "./catalog.ts";
-import { lawStatusById } from "./data/statut.ts";
+import { refaceri } from "./data/refaceri.ts";
+import { deCeMic, lawStatusById } from "./data/statut.ts";
 import { hasCountedN, lawStatus, leadProtocol, smallBecause, smallWords } from "./protocol.ts";
 import { adLawIds, clearLimit } from "./reclame.ts";
 
@@ -295,6 +296,12 @@ describe("întrebările despre reclame", () => {
     assert.match(shown("autoritate"), /^Knoll/);
     assert.match(shown("reactanta"), /^Li & Shi/);
     assert.match(shown("usa-in-fata"), /^O’Keefe/);
+  });
+
+  it("ce au găsit alții stă în capul legii, iar motivul unei legi „mici” e scris doar la una mică", () => {
+    for (const [id, [best]] of Object.entries(refaceri))
+      assert.equal(entryById.get(id)?.protocols?.[0]?.cite, best?.cite, id);
+    for (const id of Object.keys(deCeMic)) assert.equal(lawStatus(entryById.get(id)!), "mic", id);
   });
 
   it("la o lege care nu ține sigur spun de ce: efect mic, o singură cercetare sau ceva asemănător", () => {

@@ -13,8 +13,7 @@ export const part3: Entry[] = [
       "Presiunea e informațională, poate ei știu, sau normativă, vreau să rămân. Când stimulul e clar și grupul e unanim, rămâne a doua. Un singur aliat prăbușește conformitatea. Efectul de mărime se saturează pe la trei-patru oameni.",
     substrate:
       "Dezacordul activează conflictul. La unii, conformitatea schimbă și relatările perceptive, nu doar vorba. Excluderea atinge cingulatul și insula. Prefrontalul poate susține răspunsul propriu, cu cost.",
-    evidence:
-      "Asch, 1951: 50 în grup, 37 de controale, 12 încercări critice. 68% din estimările critice au rămas corecte. Media: 3,84 greșeli din 12, față de 0,08 la control. Un sfert nu a cedat deloc. O treime a mers cu grupul la jumătate din încercări sau mai mult. Monografia din 1956 are 123 de studenți: media 4,41 greșeli din 12, adică 36,8% din estimările critice, față de 0,08 la control.",
+    evidence: "Asch, 1951: 50 în grup, 37 de controale, 12 încercări critice. 68% din estimările critice au rămas corecte. Media: 3,84 greșeli din 12, față de 0,08 la control. Un sfert nu a cedat deloc. O treime a mers cu grupul la jumătate din încercări sau mai mult. Monografia din 1956 are 123 de studenți: media 4,41 greșeli din 12, adică 36,8% din estimările critice, față de 0,08 la control. O sinteză din 1996 a adunat 133 de studii cu aceleași linii, din 17 țări: în medie, oamenii au mers cu grupul greșit în 29% din încercări (d = 0,92, un efect mare), iar în repetările cele mai fidele în 25%. Alt grup a încercat din nou, în 2023: 33% din încercări, aproape ca la Asch. Când răspunsul corect era plătit, greșelile au scăzut la 25%, dar nu au dispărut.",
     signature: "Adevărul spus pe hol, tăcere în sală. Sau o schimbare sinceră după ce toți au spus același lucru calm.",
     recognize: "Unanimitatea fără un dezacord înregistrat nu e dovadă. E un cost social neplătit.",
     design: "Protejează primul dezacord. Anonimitatea inițială scoate informația înainte ca norma să o mănânce.",
@@ -51,14 +50,12 @@ export const part3: Entry[] = [
     node: "dmn",
     title: "Identitatea socială",
     kicker: "Tajfel · grupul minim",
-    summary:
-      "Oamenii își iau o parte din sine din categorii. Ca să rămână categoria bună, își supraestimează grupul și îi văd pe ceilalți mai omogeni. Uneori ajunge o etichetă trasă la sorți.",
+    summary: "Oamenii își iau o parte din sine din categorii. Ca să rămână categoria bună, își favorizează grupul. Pentru asta ajunge uneori o etichetă trasă la sorți. La grupurile reale, îi văd și puțin mai asemănători între ei pe ceilalți.",
     mechanism:
       "Categorizare, identificare, comparație. Favorizarea ai-noștri apare fără istorie și fără câștig personal. Când identitatea e amenințată, comparația se ascute. Omul crede că gândește singur exact când recită grupul.",
     substrate:
       "Categoria se simulează în rețelele de mentalizare, acolo unde stă și povestea despre mine. Nu e un modul al tribului. E sinele extins la plural.",
-    evidence:
-      "Tajfel, Billig, Bundy și Flament, 1971: 64 de băieți, 54 au favorizat propriul grup. În al doilea experiment, 48 de băieți, 47 analizați, 34 au avut majoritatea alegerilor pentru grupul propriu. Ostilitatea crește la competiție, Sherif, și scade la un scop care nu poate fi atins decât împreună.",
+    evidence: "Tajfel, Billig, Bundy și Flament, 1971: 64 de băieți, 54 au favorizat propriul grup. În al doilea experiment, 48 de băieți, 47 analizați, 34 au avut majoritatea alegerilor pentru grupul propriu. Alții au adunat apoi multe studii, în 2016: pe 21.266 de oameni din 18 societăți, favorizarea a ieșit moderată. În experimentele de cooperare, adunate în 2014, avantajul celor din grup e mic spre mediu, d = 0,32, și crește când oamenii depind unii de alții. Că îi vedem pe ceilalți „toți la fel” e un efect mic, d = −0,20, și nu apare când grupul e doar o etichetă. Ostilitatea crește la competiție, Sherif, și scade la un scop care nu poate fi atins decât împreună.",
     signature: "Ei sunt toți la fel. Noi suntem nuanțați. Critica grupului se simte ca o rană personală.",
     recognize: "Dacă nu poți numi două dezacorduri serioase în tabăra ta, vezi o categorie, nu un grup.",
     design: "Scopuri comune concrete bat discursul despre unitate. Contactul între egali, pe o treabă reală, reduce omogenizarea.",
@@ -117,19 +114,16 @@ export const part3: Entry[] = [
     node: "str",
     title: "Modelul pragurilor",
     kicker: "Granovetter · mulțimea nu are suflet",
-    summary:
-      "Fiecare are un prag: câți alții trebuie să fi început înainte să încep și eu. Distribuția pragurilor decide dacă se întâmplă totul sau nimic. Media nu spune nimic.",
-    mechanism:
-      "Dacă există un lanț, cineva cu prag zero, apoi unu, apoi doi, cascada poate cuprinde grupul. Dacă lipsește o verigă, cascada moare, deși aproape toți ar fi participat dacă ar fi văzut destui. Două grupuri cu aceeași medie pot avea destine opuse.",
+    summary: "Modelul spune că fiecare are un prag: câți alții trebuie să fi început înainte să încep și eu. Felul în care sunt împărțite pragurile poate decide dacă se întâmplă totul sau nimic. Media singură nu ajunge ca să știi ce se va întâmpla.",
+    mechanism: "Dacă există un lanț, cineva cu prag zero, apoi unu, apoi doi, cascada poate cuprinde grupul. Dacă lipsește o verigă, cascada moare, deși aproape toți ar fi participat dacă ar fi văzut destui. Pe hârtie, două grupuri cu aceeași medie pot avea destine opuse.",
     substrate:
       "Nu e un organ al mulțimii. Fiecare prag e o decizie individuală sub informație locală: frica de a fi primul, dorința de a nu fi ultimul. Le Bon a descris sentimentul. Granovetter a descris mecanismul.",
-    evidence:
-      "Modelul formal s-a potrivit cu revolte, greve, adopții și cu plecarea de la petreceri. Contagiunea complexă, Centola, arată că unele comportamente cer întărire de la mai multe surse.",
+    evidence: "Granovetter, 1978, a arătat ideea pe hârtie, cu un model pentru revolte, greve, adopții și plecarea de la petreceri, nu cu o măsurătoare pe oameni. Centola, 2010, a încercat pe 1.528 de oameni o idee vecină, forma rețelei: unele comportamente prind mai bine când vin de la mai multe surse (53,77% în rețele grupate, 38,26% în rețele aleatorii). Alt grup a pus la încercare pragurile în laborator, în 2021, cu 1.020 de studenți: modelul a nimerit dacă grupul renunță la o normă dăunătoare în 23 din 24 de cazuri, dar fusese potrivit chiar pe datele acelui experiment. Că împărțirea pragurilor decide, nu media, n-am găsit încercat direct pe oameni.",
     signature: "Liniște lungă, apoi o schimbare pe care toți o declară evidentă. Sau o majoritate privată care nu pornește niciodată.",
     recognize: "Nu întreba ce vrea mulțimea ca persoană. Întreabă cine are pragul cel mai mic și cine nu-l vede.",
     design: "Coboară costul de a fi printre primii și fă primii vizibili local, nu doar celebri departe.",
     refuse: "Nu împinge o cascadă pe care nu o poți opri, doar ca să vezi mulțimea mișcându-se.",
-    limits: "Pragurile se mută. Modelul e o hartă, nu o prezicere de minut.",
+    limits: "Pragurile se mută: în laborator, doar ceva mai mult de 40% dintre oameni s-au purtat mereu ca și cum ar avea un singur prag fix. Modelul e o hartă, nu o prezicere de minut.",
     tags: ["prag", "granovetter", "cascada", "multime", "revolta"],
     related: ["contagiune-complexa", "cascada-informationala", "norme-dovada"],
   },
@@ -234,20 +228,17 @@ export const part3: Entry[] = [
     domain: "masa",
     node: "ins",
     title: "Fundamentele morale",
-    kicker: "Haidt · intuiția întâi",
-    summary:
-      "Judecata morală pornește adesea ca un fulger. Argumentele vin să-l apere. Oamenii diferă după ce familii de valori aud, nu doar după cât de buni sunt.",
-    mechanism:
-      "Grijă, corectitudine, loialitate, autoritate, sacralitate, libertate: un vocabular, nu o anatomie închisă. Rațiunea schimbă verdicte mai ales prin alți oameni. Cine aude doar grija îl va vedea pe cel alarmat de loialitate ca imoral, și invers.",
+    kicker: "Haidt · ce valori aude fiecare",
+    summary: "Oamenii diferă după ce familii de valori aud, nu doar după cât de buni sunt. Diferențele dintre tabere sunt reale, dar mici. Uneori judecata morală vine înaintea motivelor, dar cercetătorii nu sunt de acord cât de des; cei mai mulți oameni pot spune de ce.",
+    mechanism: "Grijă, corectitudine, loialitate, autoritate, sacralitate, libertate: un vocabular, nu o anatomie închisă. În teoria lui Haidt, rațiunea schimbă verdicte mai ales prin alți oameni. Cine aude mai ales grija îl poate vedea pe cel alarmat de loialitate ca imoral, și invers.",
     substrate:
       "Evaluările rapide implică insula, amigdala și prefrontalul ventromedial. Dilemele de calcul recrutează control dorsolateral. Fundamentele lui Haidt nu sunt module dovedite una câte una.",
-    evidence:
-      "Dumbfounding: condamnare imediată, apoi incapacitate de a explica, pe scenarii inofensive dar dezgustătoare. Chestionarul arată diferențe de grup, replicate parțial, și a fost criticat structural.",
+    evidence: "Ideea a pornit de la oameni care condamnau pe loc fapte dezgustătoare, dar fără victimă, și apoi nu puteau explica de ce. La o repetare mare, cu 6.966 de oameni, cei de dreapta au dat din nou mai multă greutate loialității, autorității și purității, dar diferența a fost mică (d = 0,29, față de 0,52 la început). O sinteză din 2021, cu 33.804 oameni (am citit rezumatul), confirmă diferențele și arată că se schimbă de la o țară la alta. În 2023, doar între 9% și 36% dintre oameni nu au putut spune de ce condamnă. O echipă din 2015 (am citit rezumatul) susține că, dacă ții cont de urmările la care se gândesc oamenii, aproape toți au un motiv.",
     signature: "Dezgust imediat, argument slab, enervare pe cine demontează argumentul fără să atingă sentimentul.",
     recognize: "Înainte să numești pe cineva rău, întreabă ce fundament aude și tu nu.",
-    design: "Tradu o cerere în mai mult decât un singur fundament dacă vrei să fii auzit dincolo de tabără.",
+    design: "Spune o cerere prin mai multe valori, nu doar prin cea care te mișcă pe tine, dacă vrei să fii auzit și dincolo de tabără. Diferențele dintre tabere sunt mici, deci nu scrie ca pentru două lumi.",
     refuse: "Nu folosi dezgustul ca argument și nu trata o intuiție diferită ca pe o boală.",
-    limits: "Lista nu e închisă. Nu îți dă dreptate. Îți dă o ipoteză despre ce nu a fost auzit.",
+    limits: "Diferențele dintre tabere sunt mici și se schimbă de la o țară la alta. Chestionarul care le măsoară a fost criticat pentru felul în care e construit. Lista nu e închisă. Nu îți dă dreptate. Îți dă o ipoteză despre ce nu a fost auzit.",
     tags: ["haidt", "morala", "intuitie", "fundamente", "dezgust"],
     related: ["interoceptie", "identitate-sociala", "reglare-emotie"],
     protocols: [
@@ -266,19 +257,17 @@ export const part3: Entry[] = [
     node: "dmn",
     title: "Ignoranța pluralistă",
     kicker: "Toți cred că doar ei gândesc altfel",
-    summary:
-      "O normă poate supraviețui pentru că fiecare o joacă în public crezând că ceilalți o cred în privat. Nimeni nu o crede. Toți se tem să fie primii.",
+    summary: "O normă poate supraviețui pentru că fiecare o joacă în public crezând că ceilalți o cred în privat. Mult mai puțini o cred decât pare, iar fiecare se crede excepția.",
     mechanism:
       "Oamenii își compară starea privată cu comportamentul public al celorlalți. Discrepanța e citită ca eu sunt excepția. Când cineva spune adevărul privat și nu e pedepsit, norma goală se poate prăbuși repede.",
     substrate:
       "E o eroare de mentalizare: modelul despre ceilalți e construit din fețe care joacă același joc. Frica de a fi deviant ține de saliență socială.",
-    evidence:
-      "Prentice și Miller, JPSP, 1993, studiul 1, N = 132: confortul propriu cu băutul a fost în medie 5,33, iar confortul atribuit studentului mediu 7,04. Corectarea normei percepute bate predica.",
+    evidence: "Prentice și Miller, JPSP, 1993, studiul 1, N = 132: confortul propriu cu băutul a fost în medie 5,33, iar confortul atribuit studentului mediu 7,04. Un studiu din 2024, cu aproape 130.000 de oameni din 125 de țări, a găsit același fel de greșeală: 69% au spus că ar da 1% din venit pentru climă, dar credeau că doar 43% dintre ceilalți ar face la fel. O sinteză din 2022, cu 79 de articole, arată că oamenii își corectează părerea despre ceilalți când văd cifra reală, dar felul în care se poartă se schimbă doar uneori. Într-un test din 2025, din 11 țări, nu s-a schimbat aproape deloc.",
     signature: "Aplauze în care fiecare aplaudă ca să nu se vadă că nu aplaudă.",
     recognize: "Acord unanim și entuziasm plat: întreabă în privat. Diferența e mărimea ignoranței.",
     design: "Arată distribuția reală, fără rușine. Protejează-l pe primul care vorbește.",
     refuse: "Nu întreține o normă pe care știi că nimeni nu o crede, doar pentru că tăcerea îți convine.",
-    limits: "Nu orice normă publică e goală. Testul e conversația privată, nu cinismul.",
+    limits: "Nu orice normă publică e goală. Testul e conversația privată, nu cinismul. Cifra reală îndreaptă ce cred oamenii despre ceilalți; ca să schimbe și ce fac, de obicei nu ajunge singură.",
     tags: ["ignoranta pluralista", "norma", "privat", "public", "prentice"],
     related: ["spirala-tacerii", "norme-dovada", "conformitate"],
   },
@@ -288,19 +277,16 @@ export const part3: Entry[] = [
     node: "pfc",
     title: "Cascada informațională",
     kicker: "Rațional să copiezi, chiar când toți se înșală",
-    summary:
-      "Dacă primii au ales public A, următorul poate ignora propriul semnal. De la el încolo nimeni nu mai aduce informație. Mulțimea pare sigură și e ecoul primilor.",
-    mechanism:
-      "Fiecare are un semnal privat slab. La un punct, semnalul public cântărește mai greu. Alegerea lui nu mai reflectă ce știe. Cascada e fragilă: o informație nouă, credibilă, o poate rupe, pentru că nu era cunoaștere acumulată.",
+    summary: "Dacă primii au ales public A, următorul poate ignora propriul semnal. De la el încolo mulți nu mai aduc informație, până când cineva rupe șirul. Mulțimea pare sigură și poate fi doar ecoul primilor.",
+    mechanism: "Fiecare știe câte ceva, dar nu e sigur. La un punct, ce au ales ceilalți poate cântări mai greu, iar alegerea lui nu mai arată ce știe el. Cascada e fragilă: o informație nouă, credibilă, o poate rupe, pentru că nu era cunoaștere acumulată.",
     substrate:
       "E un calcul, nu o regiune. Prefrontalul face ce trebuie cu informația vizibilă. Problema e că informația a încetat să fie independentă. Conformitatea normativă întărește cascada dincolo de calcul.",
-    evidence:
-      "Bikhchandani, Hirshleifer și Welch. Experimentele cu urne reproduc cascadele. Ele explică mode, zvonuri și prețuri citite ca dovezi.",
+    evidence: "Ideea vine de la Bikhchandani, Hirshleifer și Welch, iar cu ea se explică și mode, zvonuri sau prețuri citite ca dovezi. În jocurile cu urne, cascadele chiar apar: la Anderson și Holt, 1997, în 41 din 56 de perioade. Alt grup a încercat din nou, în 2007, cu oameni de la bursă și studenți: cascada a apărut în 262 din cele 466 de decizii în care se putea, iar una din patru a mers pe urna greșită. Adunate, 13 experimente arată că oamenii copiază mai puțin decât spune teoria: când era mai bine să-i urmeze pe ceilalți decât propriul semnal, au făcut-o în 44% din cazuri. În șirurile lungi, cascadele se rup și se refac.",
     signature: "Toată lumea citează pe toată lumea. Nimeni nu a văzut datele. Încrederea crește cu repetițiile, nu cu sursele independente.",
     recognize: "Numără sursele independente. Dacă lanțul se întoarce în trei pași la același om, e o cascadă.",
     design: "Colectează semnalele privat și simultan, înainte ca oamenii să se vadă. Ordinea de vorbire e arhitectură.",
-    refuse: "Nu pune martori falși la începutul unui lanț. Ceilalți vor fi raționali și tot se vor înșela.",
-    limits: "Nu orice consens e cascadă. Testul e independența semnalelor.",
+    refuse: "Nu pune martori falși la începutul unui lanț. Unii dintre ceilalți îi vor urma cu bun-simț și tot se vor înșela.",
+    limits: "Nu orice consens e cascadă. Testul e dacă semnalele sunt independente. În experimentele cu șiruri lungi, puține cascade au ținut până la capăt, deci cineva care spune ce știe el poate rupe șirul.",
     tags: ["cascada", "informatie", "zvon", "imitatie"],
     related: ["praguri", "conformitate", "disponibilitate"],
   },
@@ -309,20 +295,17 @@ export const part3: Entry[] = [
     domain: "masa",
     node: "dmn",
     title: "Contagiunea complexă",
-    kicker: "Centola · unele schimbări cer mai multe surse",
-    summary:
-      "Un zvon sare prin cunoștințe slabe. Un comportament cu cost social nu sare așa. Are nevoie ca mai mulți din cercul tău să fi început deja.",
-    mechanism:
-      "Contagiunea simplă: o expunere. Contagiunea complexă: o fracțiune din rețeaua locală. Legăturile slabe răspândesc informația și nu răspândesc comportamentul riscant. Clusterele dense, unde oamenii se văd, sunt mai bune pentru a doua.",
+    kicker: "Centola · unele schimbări par să ceară mai multe surse",
+    summary: "Un zvon sare prin cunoștințe slabe. Un comportament care te poate costa în ochii celorlalți se întinde mai greu și pare să prindă mai ușor când mai mulți din cercul tău au început deja.",
+    mechanism: "Contagiunea simplă: ajunge să auzi o dată. Contagiunea complexă: contează câți dintre cei apropiați au început. Legăturile slabe duc ușor informația și mai greu un comportament riscant. Grupurile strânse, unde oamenii se văd între ei, par mai bune pentru al doilea.",
     substrate:
       "Pragul e local. Creierul cântărește costul de a fi deviant între cei care te văd zilnic, nu în fața unui celebru de departe.",
-    evidence:
-      "Experimentele lui Centola: comportamentele care cer întărire merg mai departe în rețele clusterizate decât în cele aleatorii, invers decât boala sau știrea.",
+    evidence: "Experimentul lui Centola, 2010, 1.528 de oameni: înscrierea la un forum de sănătate a ajuns la 53,77% în rețelele grupate și la 38,26% în cele făcute la întâmplare. Nu am găsit experimentul repetat cu alți oameni. Alt grup a încercat ceva apropiat în 200 de sate din Malawi: fermierii legați de doi oameni instruiți auziseră mai des de o metodă nouă de plantat decât cei legați de unul singur. La folosirea ei, diferența dintre două legături și una poate fi și întâmplare (p = 0,16). În 176 de sate din Honduras, cunoștințele s-au întins mai ușor decât comportamentele (am citit rezumatul).",
     signature: "Toată lumea a auzit, nimeni din grup nu face. Sau un cerc întreg se schimbă dintr-odată, din aproape în aproape.",
-    recognize: "Dacă mesajul a ajuns peste tot și fapta nu s-a schimbat, nu ai o problemă de megafon. Ai un prag local neatins.",
+    recognize: "Dacă mesajul a ajuns peste tot și fapta nu s-a schimbat, poate că nu îți lipsește megafonul. Uită-te câți din jurul omului au început deja.",
     design: "Lucrează în cuiburi: câțiva care se văd și adoptă împreună, vizibil. Apoi cuibul următor.",
-    refuse: "Nu confunda reach-ul cu adoptarea și nu pretinde că impresia e deja o practică.",
-    limits: "O informație utilă, fără cost de identitate, poate merge pe legături slabe. Diagnosticul vine din risc.",
+    refuse: "Nu confunda câți oameni te-au văzut cu câți au început și nu pretinde că o vizualizare e deja o practică.",
+    limits: "Ideea că e nevoie de mai mulți deodată stă mai ales pe un singur experiment. O informație utilă, care nu te costă nimic în ochii altora, poate merge pe legături slabe. Întreabă întâi cât riscă omul dacă se schimbă.",
     tags: ["centola", "retea", "adoptie", "legaturi slabe", "prag"],
     related: ["praguri", "norme-dovada", "identitate-sociala"],
   },
@@ -332,14 +315,11 @@ export const part3: Entry[] = [
     node: "pfc",
     title: "Inocularea",
     kicker: "McGuire · un vaccin pentru persuasiune",
-    summary:
-      "O convingere niciodată atacată cade la primul argument puternic. O convingere întâlnită cu o versiune slabă a atacului, plus refutația, devine mai rezistentă.",
-    mechanism:
-      "Amenințarea motivează apărarea, refutația îi dă conținut. Inocularea modernă, van der Linden, învață tehnicile: emoție falsă, polarizare, impostor, urgență, conspirație. Recunoașterea tehnicii se transferă pe teme noi. De aceea e mai cinstită decât corectarea fiecărui fapt după ce cascada a plecat.",
+    summary: "O convingere care n-a fost niciodată atacată slăbește la primul argument puternic. Una care a întâlnit înainte o versiune slabă a atacului, împreună cu răspunsul la ea, rezistă mai bine.",
+    mechanism: "Amenințarea motivează apărarea, refutația, adică răspunsul la atac, îi dă conținut. Inocularea modernă, van der Linden, învață tehnicile: emoție falsă, polarizare, impostor, urgență, conspirație. Ideea e ca omul să recunoască tehnica și pe teme noi, nu să aștepte corectarea fiecărui fapt după ce cascada a plecat. Cât de bine reușesc jocurile și clipurile care învață tehnicile e încă în discuție; vezi legea despre vaccin.",
     substrate:
       "E o schemă prefrontală de detectare. Odată învățată, detectarea devine mai rapidă. Merită antrenată înainte, nu în mijlocul furiei.",
-    evidence:
-      "McGuire, Sociometry, 1961: 168 de studenți. Atacul singur a dus credința de la 12,44 la 9,94. Cu apărare, 11,32. Refutația a ținut când atacul repeta contraargumentele refutate și nu a ținut pe contraargumente noi. Lucrarea nu măsoară săptămânile de după. Prebunking-ul din 2019 e pe altă fișă.",
+    evidence: "McGuire, Sociometry, 1961: 168 de studenți. Atacul singur a dus credința de la 12,44 la 9,94. Cu apărare, 11,32. Atunci, răspunsul pregătit dinainte a ținut când atacul repeta argumentele deja combătute și nu a ținut pe argumente noi. Lucrarea nu măsoară săptămânile de după. Alții au adunat apoi studiile, în 2010, și au găsit mai mult: protecția a fost la fel de bună pe argumente noi, d = 0,48, ca pe cele deja combătute, d = 0,49. Pe 10.660 de oameni, cei inoculați au rezistat mai bine decât cei care nu primiseră nimic, d = 0,43. După două săptămâni protecția părea ceva mai slabă, dar diferența nu e sigură. Jocul din 2019 despre știri false e pe altă fișă.",
     signature: "Omul numește trucul înainte să se lase în conținut. Ăsta e scarcitate, nu o ofertă.",
     recognize: "Emoție înainte de fapt, un inamic caricaturizat, urgență să distribui: oprește-te la formă.",
     design: "Învață tehnicile pe exemple slabe, înainte de campanie, și arată că trucul poate fi și al taberei tale. Un vaccin într-un singur sens e recrutare.",

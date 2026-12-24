@@ -366,21 +366,21 @@ export const part9: Entry[] = [
   study({
     id: "protocol-fluenta",
     node: "hip",
-    title: "Știi că e fals și tot îl simți mai adevărat",
+    title: "Știi că e fals și tot îl simți puțin mai adevărat",
     kicker: "Fazio, Brashier, Payne & Marsh, 2015",
     summary:
-      "Repetiția urcă judecata de adevăr chiar când omul știe răspunsul corect. În primul experiment, 40 de oameni au dat falsurilor repetate o medie de 3,53, față de 3,26 la cele noi. Efectul a apărut și pe contradicțiile unor lucruri știute.",
+      "Repetiția urcă puțin judecata de adevăr, chiar când omul știe răspunsul corect. În primul experiment, 40 de oameni au dat falsurilor repetate o medie de 3,53, față de 3,26 la cele noi. Efectul a apărut și pe contradicțiile unor lucruri știute.",
     mechanism:
-      "Fluența este un indiciu ieftin. Cunoașterea există în memorie și nu e consultată de fiecare dată. Autorii numesc asta knowledge neglect: nu ignoranță, ci nefolosirea a ce știi, când procesarea curge ușor. De aceea o dezmințire care repetă fraza poate lăsa fraza mai netedă decât corecția.",
+      "Fluența, adică ușurința cu care îți trece o frază prin minte, este un indiciu ieftin. Cunoașterea există în memorie și nu e consultată de fiecare dată. Autorii spun că nu e ignoranță, ci nefolosirea a ce știi, când fraza curge ușor. De aceea o dezmințire care repetă fraza poate lăsa fraza mai netedă decât corecția.",
     substrate:
       "Nu e un centru al adevărului. Este familiaritate, probabil cortex și hipocamp de recunoaștere, folosită ca substitut când nu oprești să verifici.",
     evidence:
-      "Journal of Experimental Psychology: General, 2015, 144:993–1002. Experimentul 1, F(1,39) = 13,06, p = 0,001, ηp² = 0,25 pentru falsuri repetate (3,53) față de noi (3,26). Contradicții știute: repetat 2,93 față de nou 2,59, t(39) = 2,93, p = 0,006. Necunoscute: 4,13 față de 3,92, t(39) = 2,79, p = 0,008. Pe norme de cunoaștere: știute repetate 3,41 față de 2,94, t(39) = 5,02.",
+      "Journal of Experimental Psychology: General, 2015, 144:993–1002. Experimentul 1, F(1,39) = 13,06, p = 0,001, ηp² = 0,25 pentru falsuri repetate (3,53) față de noi (3,26). Contradicții știute: repetat 2,93 față de nou 2,59, t(39) = 2,93, p = 0,006. Necunoscute: 4,13 față de 3,92, t(39) = 2,79, p = 0,008. Pe norme de cunoaștere: știute repetate 3,41 față de 2,94, t(39) = 5,02. O sinteză din 2026, cu 182 de studii și 31.184 de oameni, arată că afirmațiile repetate par mai adevărate, dar puțin: g = 0,37 după corectarea pentru studiile mici, un efect mic, iar la titluri de știri g = 0,17. În 2020, aceeași autoare principală a încercat pe copii de 5 și 10 ani și pe adulți: repetiția a mers la toate vârstele, iar ce știau deja nu i-a protejat.",
     signature: "„Asta am mai auzit” tratat ca „asta am verificat”.",
     recognize:
       "Dacă încrederea crește după a doua vedere și nu după o sursă, e fluență. Inclusiv când ai știut, odată, că e fals.",
     design:
-      "Nu repeta minciuna în titlu ca s-o negi în subsol. Pune faptul adevărat în forma care va fi reluată. Fluenta lucrează pentru oricine o ocupă.",
+      "Nu repeta minciuna în titlu ca s-o negi în subsol. Pune faptul adevărat în forma care va fi reluată. Repetiția ajută puțin, dar îl ajută pe oricine o folosește, deci și adevărul.",
     refuse: "Nu satura un spațiu cu o frază falsă doar ca să o „combați” prin repetiție.",
     limits:
       "Primul experiment are 40 de oameni. Mișcarea e pe o scală de judecată, nu pe vot și nu pe convingere identitară. Cunoașterea tot trage media în jos: falsul știut rămâne mai jos decât cel necunoscut. Repetiția nu anulează știința. O sare, uneori.",
@@ -462,22 +462,22 @@ export const part9: Entry[] = [
     title: "Percentila 12, estimată ca 62",
     kicker: "Kruger & Dunning, 1999",
     summary:
-      "În patru studii, pe umor, gramatică și logică, cvartila de jos s-a plasat în jurul percentilei 62. Scorul real era în jurul percentilei 12. Hârtia spune că nepriceperea fură și abilitatea de a vedea nepriceperea. Graficul e real. Mecanismul special nu e închis.",
+      "În patru studii, pe umor, gramatică și logică, sfertul cu cele mai slabe scoruri s-a plasat în jurul percentilei 62, adică peste 62 de oameni din 100. Scorul real era în jurul percentilei 12. Autorii spun că nepriceperea îți ia și putința de a-ți vedea nepriceperea. Graficul e real, dar o parte din el, poate cea mai mare, vine din felul în care e calculat. Studiile bune nu sunt de acord cât rămâne.",
     mechanism:
-      "Ca să vezi o greșeală îți trebuie, uneori, aceeași competență care te face să n-o faci. Asta e teza. Critica din 2002 arată că regresia spre medie, plus tendința generală de a te crede peste medie, poate desena același tip de grafic fără un deficit metacognitiv separat. Cei foarte buni se subestimează și ei. Povestea populară păstrează doar jumătatea de jos și o transformă în insultă.",
+      "Ca să vezi o greșeală îți trebuie, uneori, aceeași competență care te face să n-o faci. Asta e teza. Critica din 2002 arată că regresia spre medie (cine are un scor foarte mic se estimează ușor mai sus), plus tendința generală de a te crede peste medie, poate desena același tip de grafic fără ca cei slabi să fie orbi la propria nepricepere. Cei foarte buni se subestimează și ei. Povestea populară păstrează doar jumătatea de jos și o transformă în insultă.",
     substrate:
       "Metacogniție prefrontală, acolo unde există. Experimentele sunt teste de performanță și estimări, nu scanări.",
     evidence:
-      "Journal of Personality and Social Psychology, 1999, 77:1121–1134. Patru studii. Cvartila de jos: performanță în jur de percentila 12, estimare în jur de 62. Antrenamentul care chiar urca priceperea i-a ajutat să își vadă limita. Nu cita un coeficient de corelație care nu e în această frază: articolul dă percentile, nu un r unic pentru toată lumea.",
+      "Journal of Personality and Social Psychology, 1999, 77:1121–1134. Patru studii. Cvartila de jos, adică sfertul cu cele mai slabe scoruri: performanță în jur de percentila 12, estimare în jur de 62. Antrenamentul care chiar urca priceperea i-a ajutat să își vadă limita. Nu cita un coeficient de corelație care nu e în această frază: articolul dă percentile, nu un r unic pentru toată lumea. Alt grup a încercat din nou, în 2021, cu circa 4.000 de oameni în fiecare din două studii: cei slabi își dădeau mai greu seama dacă au răspuns corect. Alte două echipe au ajuns la altceva. În 2020, pe 929 de oameni, cei slabi nu s-au judecat mai prost decât cei buni, iar în 2022, pe 151 de oameni, graficul venea aproape tot din scorurile la test.",
     signature: "„Dunning-Kruger” aruncat ca diagnostic către cineva care nu e de acord.",
     recognize:
-      "Dacă vrei fenomenul, compară cvartile de performanță cu estimarea, pe o sarcină cu răspuns corect. Dacă vrei insulta, nu e protocolul.",
+      "Ca să vezi dacă cineva își cunoaște nivelul, întreabă-l la fiecare răspuns dacă crede că l-a nimerit, pe o sarcină cu răspuns corect. Graficul pe grupe de scor nu ajunge singur: o parte din el iese din calcul. Dacă vrei insulta, nu e protocolul.",
     design:
-      "Arată oamenilor criteriul și rezultatul, nu eticheta. În datele lor, priceperea crescută a reparat calibrarea mai bine decât o predică despre umilință.",
+      "Arată oamenilor criteriul și rezultatul, nu eticheta. În studiul din 1999, oamenii și-au văzut mai bine limita după ce au învățat să facă mai bine sarcina.",
     refuse:
       "Nu folosi numele ca armă de statut. Nu decide competența cuiva din încrederea cu care vorbește.",
     limits:
-      "Percentilele sunt din sarcinile acelea, pe studenți. Nu sunt o lege a tuturor domeniilor. Mecanismul „dual burden” e contestat. Fenomenul de decalibrare la coadă rămâne de discutat cu regresia spre medie pe masă.",
+      "Percentilele sunt din sarcinile acelea, pe studenți. Nu sunt o lege a tuturor domeniilor. Explicația cu nepriceperea care te împiedică să-ți vezi nepriceperea e contestată. O parte din grafic apare din calcul: cine are un scor foarte mic la un test se estimează ușor mai sus, fiindcă mai jos aproape nu are unde.",
     tags: ["dunning", "kruger", "percentila", "calibrare", "1999", "metacognitie"],
     related: ["protocol-replicare", "atribuire", "protocol-numeracy"],
     protocols: [
@@ -663,22 +663,22 @@ export const part9: Entry[] = [
     title: "Distribuie fără să se uite la adevăr",
     kicker: "Pennycook, Epstein, Mosleh, Rand, Nature, 2021",
     summary:
-      "Adevărul unui titlu schimbă puțin intenția de a distribui și schimbă mult judecata de acuratețe. Oamenii spun că vor să distribuie doar ce e adevărat. Un îndemn scurt către acuratețe urcă discriminarea. În modelul lor, neatenția explică 51% din distribuire, confuzia 33%, preferința pentru fals 16%.",
+      "Că un titlu e adevărat sau fals schimbă mult nota pe care i-o dau oamenii când îi întrebi dacă e corect, dar schimbă puțin ce vor să distribuie. Ei spun că vor să distribuie doar ce e adevărat. Un îndemn scurt, „e corect?”, îi ajută puțin să aleagă mai bine, iar uneori deloc. Într-un singur model, al unei singure echipe, neatenția explică 51% din distribuire, confuzia 33%, preferința pentru fals 16%.",
     mechanism:
-      "Nu e, în primul rând, „oamenii își iubesc minciuna”. Este o atenție mutată pe identitate, pe amuzament, pe tabără. Preferința declarată pentru adevăr nu se aplică dacă adevărul nu e în cadru în secunda în care apeși. Întrebarea „e corect?” aduce preferința înapoi în act. De aceea partizanatul nu e singura poveste, și nici nu dispare.",
+      "În modelul autorilor, cauza principală nu e „oamenii își iubesc minciuna”. Este o atenție mutată pe identitate, pe amuzament, pe tabără. Preferința declarată pentru adevăr nu se aplică dacă adevărul nu e în cadru în secunda în care apeși. Întrebarea „e corect?” o poate aduce înapoi în act. De aceea partizanatul nu e singura poveste, și nici nu dispare.",
     substrate:
       "Control prefrontal pus pe criteriul care e activ acum. Dacă criteriul activ e grupul, adevărul rămâne disponibil și nefolosit. La fel ca fluența, doar că aici criteriul poate fi chemat înapoi cu o întrebare.",
     evidence:
-      "Nature, 2021, 592:590–595. Patru experimente de sondaj și unul de teren pe Twitter. Studiul 3, n = 727, interacțiunea adevăr × intervenție b = 0,053, CI [0,032, 0,074]. Studiul 4, n = 780, b = 0,065. Descompunere: neatenție 51,2% [38,4, 62,0], confuzie 33,1% [25,1, 42,4], preferință 15,8% [11,1, 21,5]. Nu am pus aici N-ul de pe Twitter: articolul îl are, iar rezumatul care nu inventează spune doar că și acolo calitatea a urcat.",
+      "Nature, 2021, 592:590–595. Patru experimente de sondaj și unul de teren pe Twitter. În studiul 3, cu 727 de oameni, îndemnul a ajutat puțin la alegerea între adevărat și fals: b = 0,053, între 0,032 și 0,074. În studiul 4, cu 780 de oameni, b = 0,065. Și pe Twitter calitatea a urcat; numărul de oameni de acolo nu e notat aici. Împărțirea din modelul lor: neatenție 51,2% (între 38,4 și 62,0), confuzie 33,1% (între 25,1 și 42,4), preferință 15,8% (între 11,1 și 21,5). Nu am găsit altă echipă care s-o fi verificat. Alt grup a repetat, în 2021, un studiu mai vechi al echipei, cu 1.583 de oameni: întâi nu s-a văzut nimic, apoi, cu toți adunați, un efect mic. În 2024, altă echipă a folosit chiar îndemnul din studiul 3, într-un test cu 4.900 de oameni, iar dorința de a distribui postări false nu a scăzut clar. Sinteza autorilor, cu 26.863 de oameni, găsește o scădere de 10%.",
     signature: "Concluzia că distribuirea dovedește credința. Articolul spune că nu o dovedește.",
     recognize:
-      "Dacă omul judecă bine când îl întrebi și distribuie prost când nu îl întrebi, problema e cadranul atenției, nu o convingere secretă.",
+      "Dacă omul judecă bine când îl întrebi și distribuie prost când nu îl întrebi, problema poate fi unde îi stă atenția, nu o convingere secretă.",
     design:
-      "Pune acuratețea în calea degetului, înainte de buton, nu într-un regulament pe care nu îl citește nimeni. Nu e suficient contra unei identități puternice. E un câștig măsurat.",
+      "Pune întrebarea „e corect?” în calea degetului, înainte de buton, nu într-un regulament pe care nu îl citește nimeni. Câștigul e mic, deci adaugă și un sfat de citire critică: într-un test cu 33.233 de oameni, încă neverificat de alți cercetători, astfel de sfaturi au mers mai bine decât îndemnul. Nu e suficient contra unei identități puternice.",
     refuse:
       "Nu folosi rezultatul ca să spui că dezinformarea e doar neatenție și deci inofensivă. 16% preferință tot e acolo. Și confuzia e reală.",
     limits:
-      "Titluri, nu conversații lungi. Intervenția e mică și depinde de un moment de atenție. Nu oprește pe cine caută activ o minciună utilă taberei.",
+      "Intervenția e mică, uneori nu se vede deloc și depinde de un moment de atenție. Împărțirea 51%, 33%, 16% vine dintr-un singur model al unei singure echipe. Sunt titluri, nu conversații lungi. Nu oprește pe cine caută activ o minciună utilă taberei.",
     tags: ["pennycook", "rand", "acuratete", "distribuit", "nature", "2021", "dezinformare"],
     related: ["protocol-fals", "protocol-fluenta", "protocol-backfire", "meniu-algoritmic"],
     protocols: [
@@ -703,13 +703,13 @@ export const part9: Entry[] = [
     title: "Căldura a mutat și fața, și accentul",
     kicker: "Nisbett & Wilson, JPSP, 1977",
     summary:
-      "Același profesor, două interviuri. Când a fost cald, studenții l-au plăcut mai mult și i-au găsit aspectul, gesturile și accentul mai plăcute. Când a fost rece, aceleași trăsături au devenit iritante. Mulți au crezut că impresia globală nu le-a mutat notele.",
+      "Același profesor, două interviuri. Când a fost cald, studenții l-au plăcut mai mult și i-au găsit aspectul, gesturile și accentul mai plăcute. Când a fost rece, aceleași trăsături au devenit iritante. În studiul din 1977, mulți au crezut că impresia generală nu le-a mutat notele. La o repetare din 1981, oamenii și-au dat seama de influență.",
     mechanism:
-      "Evaluarea globală colorează atributele pe care omul crede că le judecă separat. Nu e doar o medie a trăsăturilor. Este o lectură în care simpatia schimbă ce vezi la față, la gest și la accent. Omul poate raporta apoi că nota pe trăsătură a venit înaintea simpatiei, deși datele merg în sens invers.",
+      "Evaluarea globală colorează atributele pe care omul crede că le judecă separat. Nu e doar o medie a trăsăturilor. Este o lectură în care simpatia schimbă ce vezi la față, la gest și la accent. Uneori omul e convins că a judecat fiecare trăsătură separat, alteori își dă seama că l-a mutat simpatia.",
     substrate:
       "Nu e un scaner. Este o judecată pe scală, după un interviu filmat. Impresia de ansamblu intră în evaluarea detaliului înainte ca omul să poată spune de unde a venit.",
     evidence:
-      "Journal of Personality and Social Psychology, 1977, 35:250–256. 118 studenți de la Michigan, 62 bărbați și 56 femei. Pe scala de la 1 la 8, media de simpatie a fost 5,48 în condiția caldă și 3,18 în cea rece, t = 8,62, df = 117, p < 0,00001. Aspectul: t = 4,71. Gesturile: t = 4,06. Accentul: t = 3,78. Autorii spun că majoritatea celor din condiția caldă au găsit aspectul plăcut, iar majoritatea celor din condiția rece l-au găsit iritant. Nu pun aici procentele din figură: extrasul le dă aproximativ, nu ca cifre de tabel.",
+      "Journal of Personality and Social Psychology, 1977, 35:250–256. 118 studenți de la Michigan, 62 bărbați și 56 femei. Pe scala de la 1 la 8, media de simpatie a fost 5,48 în condiția caldă și 3,18 în cea rece, t = 8,62, df = 117, p < 0,00001. Aspectul: t = 4,71. Gesturile: t = 4,06. Accentul: t = 3,78. Autorii spun că majoritatea celor din condiția caldă au găsit aspectul plăcut, iar majoritatea celor din condiția rece l-au găsit iritant. Nu pun aici procentele din figură: extrasul le dă aproximativ, nu ca cifre de tabel. Alt grup a repetat studiul în 1981 (am citit rezumatul), cu 102 participanți în primul experiment: de data asta, oamenii și-au dat seama că impresia generală le-a influențat notele. Partea despre față a ieșit și într-un alt fel de studiu, în 2023, la 457 de adulți: aceeași față a părut mai atrăgătoare când omul fusese descris ca foarte cinstit.",
     signature: "„Nu m-a influențat simpatia. Doar aspectul lui era neplăcut.”",
     recognize:
       "Dacă după o impresie bună toate detaliile par bune, sau după una rea toate par rele, cere judecata pe fiecare detaliu înainte de verdict.",
@@ -718,7 +718,7 @@ export const part9: Entry[] = [
     refuse:
       "Nu folosi o singură trăsătură plăcută ca să vinzi restul, și nu trata o primă impresie ca pe o măsurătoare.",
     limits:
-      "Sunt studenți, un singur profesor filmat, un campus. Studiul arată că impresia globală mută notele pe atribute. Nu dă un procent universal pentru angajări sau pentru vot.",
+      "Că oamenii nu-și dau seama de influență s-a văzut în 1977, dar nu și la repetarea din 1981, iar autorii ei spun că datele nu hotărăsc cine are dreptate. În 1977 au fost studenți, un singur profesor filmat, un campus. Studiul arată că impresia globală mută notele pe atribute. Studiul din 2023 sprijină partea despre față; gesturile și accentul nu le măsoară. Nu dă un procent universal pentru angajări sau pentru vot.",
     tags: ["halo", "efectul halo", "nisbett", "wilson", "impresie", "1977"],
     related: ["confirmare", "protocol-dunning", "disponibilitate"],
     protocols: [
@@ -880,11 +880,11 @@ export const part9: Entry[] = [
     summary:
       "Câinii care puteau opri șocul au învățat apoi să sară în cutie. Cei care primiseră același șoc, fără să-l poată opri, au eșuat mai des. Șocul singur nu a fost diferența. Controlul a fost.",
     mechanism:
-      "Când oprirea nu depinde de ce faci, răspunsul de scăpare slăbește. În experiment, câinii din grupul fără control au încetat să mai apese panoul și, a doua zi, mulți nu au mai sărit bariera. Asta e un protocol pe câini, cu șoc. Nu e o măsură a depresiei la om.",
+      "Când oprirea nu depinde de ce faci, răspunsul de scăpare slăbește. În experiment, câinii din grupul fără control au încetat să mai apese panoul și, a doua zi, mulți nu au mai sărit bariera. Explicația s-a schimbat între timp: în 2016, chiar Maier și Seligman au scris că cea veche era pe dos. Pasivitatea vine de la sine după un rău lung, iar ce se învață e controlul. Experimentul nu e o măsură a depresiei la om.",
     substrate:
       "Nu e un studiu pe oameni. Sunt câini în hamac și apoi într-o cutie cu barieră. Nu mut rezultatul pe un feed, pe un job sau pe un diagnostic.",
     evidence:
-      "Journal of Experimental Psychology, 1967, 74:1–9. Experimentul 1: 30 de câini, 24 rămași după excluderi, câte 8 pe grup. Latența medie în cutie: 27,00 secunde la cei care putuseră opri șocul, 25,93 la controlul fără șoc, 48,22 la cei cu șoc de neoprit. Eșecuri medii de scăpare: 2,63, 2,25 și 7,25. Au eșuat la 9 sau mai multe din 10 încercări: 0%, 12,5% și 75%. Șase din cei 8 câini fără control au eșuat la 9 sau mai multe încercări.",
+      "Journal of Experimental Psychology, 1967, 74:1–9. Experimentul 1: 30 de câini, 24 rămași după excluderi, câte 8 pe grup. Timpul mediu până la scăpare, în cutie: 27,00 secunde la cei care putuseră opri șocul, 25,93 la cei fără șoc înainte, 48,22 la cei cu șoc de neoprit. Eșecuri medii de scăpare: 2,63, 2,25 și 7,25. Șase din cei 8 câini fără control au eșuat la 9 sau mai multe din 10 încercări. Alt cercetător a încercat cu oameni, în 1974: 96 de studenți și un zgomot puternic în loc de șoc. Cei care nu îl putuseră opri au eșuat apoi să scape de el în peste 50% din încercări, față de 13% la cei care îl putuseră opri. În 2020, un alt grup a găsit efectul doar în parte: într-un studiu deloc, în altul oamenii au scăpat mai puțin eficient, dar nu au devenit pasivi.",
     signature:
       "„Oricum nu contează ce fac”, spus după un protocol pe câini, ca și cum ar fi o lege clinică.",
     recognize:
@@ -893,7 +893,7 @@ export const part9: Entry[] = [
     refuse:
       "Nu folosi șocul, neputința sau umilința ca să „antrenezi” pe cineva, și nu numi omul neajutorat după un eșec.",
     limits:
-      "Sunt câini, șoc electric și o cutie de laborator. Experimentul arată că lipsa de control a stricat scăparea a doua zi. Nu dă un procent de oameni depresivi și nu se aplică direct la viața de zi cu zi.",
+      "Experimentul din 1967 e cu câini, șoc electric și o cutie de laborator. La oameni s-a văzut ceva asemănător cu un zgomot, dar nu de fiecare dată. Nu dă un procent de oameni depresivi și nu se aplică direct la viața de zi cu zi.",
     tags: ["neajutorare", "learned helplessness", "seligman", "maier", "control", "1967"],
     related: ["protocol-ego", "axa-stres", "reactanta"],
     protocols: [
@@ -909,16 +909,16 @@ export const part9: Entry[] = [
   study({
     id: "protocol-bandura",
     node: "amy",
-    title: "Copilul a copiat lovitura pe care a văzut-o",
+    title: "În 1961, copiii au copiat lovitura pe care au văzut-o",
     kicker: "Bandura, Ross & Ross, 1961",
     summary:
-      "După ce au văzut un adult lovind păpușa Bobo, copiii au repetat loviturile și vorbele. Cei care văzuseră un adult liniștit, și cei din control, aproape că nu au făcut asta.",
+      "În 1961, după ce au văzut un adult lovind păpușa Bobo, copiii au repetat loviturile și vorbele. Cei care văzuseră un adult liniștit, și cei din control, aproape că nu au făcut asta. Cât de des se întâmplă azi nu e clar.",
     mechanism:
-      "Imitația nu cere o recompensă dată copilului în timpul demonstrației. Modelul face un gest nou, iar copilul îl reproduce. Agresiunea fizică a fost imitată mai tare de băieți decât de fete. Nu e o dovadă că orice film produce un agresor.",
+      "Imitația nu cere o recompensă dată copilului în timpul demonstrației. Modelul face un gest nou, iar copilul îl poate reproduce. Dacă o și face depinde de situație, de reguli și de cei din jur. În 1961, agresiunea fizică a fost imitată mai tare de băieți decât de fete. Nu e o dovadă că orice film produce un agresor.",
     substrate:
       "Nu e un scaner. Este observația unui copil, după un adult, într-o cameră cu jucării. Păpușa nu e un om.",
     evidence:
-      "Journal of Abnormal and Social Psychology, 1961, 63:575–582. 72 de copii, 36 de băieți și 36 de fete, de la 37 la 69 de luni, media 52. Opt grupuri experimentale de câte 6 și un control de 24. În condiția agresivă, copiii au reprodus agresiunea fizică și verbală a modelului. În condiția neagresivă și în control, aproape deloc: circa 70% au avut scor zero. Cam o treime din condiția agresivă au repetat și vorbele neagresive ale modelului; nimeni din celelalte grupuri. Băieții au imitat mai multă agresiune fizică decât fetele, t = 2,50, p < 0,01. Fetele cu model neagresiv: medie 0,5 lovituri de ciocan spre alte obiecte, față de 18,0 la modelul agresiv și 13,1 la control.",
+      "Journal of Abnormal and Social Psychology, 1961, 63:575–582. 72 de copii, 36 de băieți și 36 de fete, de la 37 la 69 de luni, media 52. Opt grupuri experimentale de câte 6 și un control de 24. În condiția agresivă, copiii au reprodus agresiunea fizică și verbală a modelului. În condiția neagresivă și în control, aproape deloc: circa 70% au avut scor zero. Cam o treime din condiția agresivă au repetat și vorbele neagresive ale modelului; nimeni din celelalte grupuri. Băieții au imitat mai multă agresiune fizică decât fetele, t = 2,50, p < 0,01. Fetele cu model neagresiv: medie 0,5 lovituri de ciocan spre alte obiecte, față de 18,0 la modelul agresiv și 13,1 la control. Un raport oficial american din 1972 numără cam 20 de experimente și spune că toate arată că un copil mic poate imita agresiunea din film, iar uneori o și face. Alt grup, în 1972, le-a arătat la 57 de copii un adult care și lovea, și făcea gesturi pașnice: 43 au imitat mai ales gesturile agresive, 13 mai ales pe cele pașnice. Acolo toți copiii văzuseră modelul, deci lipsește grupul de comparație.",
     signature: "„A văzut, deci va face”, spus ca lege, fără camera și fără păpușa.",
     recognize:
       "Dacă un copil repetă un gest distinct, întreabă cine l-a făcut în fața lui. Nu pune diagnostic dintr-o imitație.",
@@ -927,7 +927,7 @@ export const part9: Entry[] = [
     refuse:
       "Nu folosi studiul ca rețetă de a învăța un copil să lovească, și nu numi un copil violent după o oră de joacă.",
     limits:
-      "Sunt copii de grădiniță, o singură ședință și o păpușă. Studiul arată imitația imediată a unor gesturi noi. Nu măsoară violența de mai târziu și nu se mută pe un film văzut acasă.",
+      "Sunt copii de grădiniță, o singură ședință și o păpușă. Repetările citite sunt din anii 1960 și 1970 și folosesc mai ales filme, nu un adult prezent în cameră. Studiul din 1961 arată imitația imediată a unor gesturi noi. Nu măsoară violența de mai târziu și nu spune ce face un film văzut acasă.",
     tags: ["bandura", "bobo", "imitatie", "agresivitate", "model", "1961"],
     related: ["protocol-halo", "contagiune", "protocol-priming"],
     protocols: [
@@ -952,7 +952,7 @@ export const part9: Entry[] = [
     substrate:
       "Nu e un centru al conformismului. Este o estimare fără reper obiectiv, spusă cu voce tare lângă alții.",
     evidence:
-      "A Study of Some Social Factors in Perception, 1935. În experimentul individual de rază au fost 19 subiecți. Medianele lor au mers de la 0,36 la 9,62 inci. În experimentele de grup au fost 40 de subiecți: 8 grupuri de câte 2 și 8 grupuri de câte 3. Cine începea singur avea mediane depărtate. În grup, medianele s-au apropiat. Cine începea în grup păstra norma și în sesiunea de după, făcută singur.",
+      "A Study of Some Social Factors in Perception, 1935. În experimentul individual de rază au fost 19 subiecți. Medianele lor au mers de la 0,36 la 9,62 inci. În experimentele de grup au fost 40 de subiecți: 8 grupuri de câte 2 și 8 grupuri de câte 3. Cine începea singur avea mediane depărtate. În grup, medianele s-au apropiat. Cine începea în grup păstra norma și în sesiunea de după, făcută singur. Alt grup a încercat, în 2022, cu altceva decât lumina: oamenii estimau câte puncte văd pe un ecran. După ce au judecat în perechi, partenerii au rămas mai asemănători și când au judecat din nou singuri (d = 0,61). În 1990, o altă echipă a folosit chiar lumina lui Sherif și a văzut că ceilalți din cameră influențează norma, mai puțin când se vede că sunt din alt grup.",
     signature: "„Toți văd la fel”, spus despre o lumină care nu se mișcă.",
     recognize: "Dacă nimeni nu poate verifica cifra, prima estimare spusă tare trage restul.",
     design: "Cere estimarea în scris, înainte de discuție, când răspunsul nu se poate vedea.",
@@ -974,23 +974,24 @@ export const part9: Entry[] = [
   study({
     id: "protocol-aronson",
     node: "acc",
-    title: "Inițierea grea a făcut grupul plictisitor să pară mai bun",
+    title: "În 1959, inițierea grea a făcut grupul plictisitor să pară mai bun",
     kicker: "Aronson & Mills, 1959",
     summary:
-      "Femeile care au citit un text jenant ca să intre în grup au notat discuția și membrii mai sus decât cele care nu citiseră nimic. Inițierea ușoară nu s-a despărțit de control.",
+      "Femeile care au citit un text jenant ca să intre în grup au notat discuția și membrii mai sus decât cele care nu citiseră nimic. Inițierea ușoară nu s-a despărțit de control. La o repetare din 2012 și în grupuri studențești reale, efectul nu a mai apărut clar.",
     mechanism:
-      "Efortul făcut de bunăvoie cere o justificare. Dacă grupul e banal, nota urcă. Nu e o dovadă că orice ritual dureros creează loialitate.",
+      "Explicația propusă: efortul făcut de bunăvoie cere o justificare, iar dacă grupul e banal, nota urcă. Nu e o dovadă că orice ritual dureros creează loialitate.",
     substrate:
       "Conflictul dintre jenă și apartenență se repară prin reevaluarea grupului. Nu e o leziune.",
     evidence:
-      "Journal of Abnormal and Social Psychology, 1959. 63 de studente, câte 21 pe condiție. Suma pe 17 scale: control 166,7, inițiere ușoară 171,1, inițiere severă 195,3. Sever față de control, t = 3,32, p < 0,01. Sever față de ușor, t = 2,33, p < 0,05. Ușor față de control, t = 0,49, nesemnificativ. Discuția fusese înregistrată și făcută anume plictisitoare.",
+      "Journal of Abnormal and Social Psychology, 1959. 63 de studente, câte 21 pe condiție. Suma pe 17 scale: control 166,7, inițiere ușoară 171,1, inițiere severă 195,3. Sever față de control, t = 3,32, p < 0,01. Sever față de ușor, t = 2,33, p < 0,05. Ușor față de control, t = 0,49, deci nicio diferență clară. Discuția fusese înregistrată și făcută anume plictisitoare. Alt grup a repetat studiul în 2012, cu 70 de oameni (am citit rezumatul): inițierea grea nu i-a mai legat de grup mai mult decât cea ușoară. Nici în două organizații studențești din Olanda, cu 138 de studenți, inițierea dură nu a făcut grupul mai plăcut. Într-o frăție studențească, cu 126 de candidați, asprimea s-a legat ușor de apropiere doar la cei care s-au distrat puțin.",
     signature: "„Dacă a fost greu să intru, grupul merită”, spus după o discuție goală.",
     recognize:
       "Dacă lauda crește după un ritual de intrare, întreabă ce a auzit omul, nu doar cât a plătit.",
-    design: "Nu pune un prag umilitor ca să legi oamenii de un grup.",
+    design:
+      "Fă intrarea în grup ușoară și pune o recompensă după ea. În repetarea din 2012, asta i-a legat pe oameni mai mult decât o intrare grea urmată de recompensă. Nu ai nevoie de un prag umilitor.",
     refuse: "Nu folosi jena sau durerea ca taxă de admitere și nu numi asta selecție.",
     limits:
-      "Sunt 63 de studente, o discuție înregistrată și un text citit. Studiul nu arată că inițierea ușoară schimbă nota. Nu se mută pe orice organizație.",
+      "Rezultatul din 1959 nu a mai ieșit la repetarea din 2012. Un studiu din 2022 notează că primele câteva repetări au reușit, iar cele de mai târziu au eșuat, total sau parțial. În 1959 au fost 63 de studente, o discuție înregistrată și un text citit. Studiul acela nu arată că inițierea ușoară schimbă nota. Nu se mută pe orice organizație.",
     tags: ["aronson", "mills", "initiere", "disonanta", "1959"],
     related: ["disonanta", "consistenta", "protocol-ikea"],
     protocols: [
@@ -1043,23 +1044,24 @@ export const part9: Entry[] = [
   study({
     id: "protocol-schachter",
     node: "ins",
-    title: "Aceeași agitație, două nume, după explicația pe care o ai",
+    title: "Aceeași agitație, două nume? Testul din 1962 nu a mai ieșit în 1979",
     kicker: "Schachter & Singer, 1962",
     summary:
-      "După o injecție cu adrenalină, oamenii care nu primiseră explicația au luat mai ușor starea celui de lângă ei. Cine știa ce urmează să simtă a fost mai puțin mutat de veselia sau de furia din cameră.",
+      "Într-un experiment din 1962, oamenii care primiseră adrenalină fără explicație au luat mai ușor starea celui de lângă ei. Cine știa ce urmează să simtă a fost mai puțin mutat de veselia sau de furia din cameră. La o repetare din 1979, efectul nu a mai apărut, iar adrenalina a făcut starea mai degrabă neplăcută.",
     mechanism:
-      "Agitația din corp nu vine cu o etichetă gata. Dacă nu ai o cauză, cauți una în situație. Dacă ți s-a spus că injecția face palpitații, aceeași agitație se leagă de injecție, nu de vecin.",
+      "Ideea autorilor: agitația din corp nu vine cu o etichetă gata. Dacă nu ai o cauză, cauți una în situație. Dacă ți s-a spus că injecția face palpitații, aceeași agitație se leagă de injecție, nu de vecin. Alt studiu a găsit asta la furie și la bucurie, dar nu la teamă.",
     substrate:
       "Adrenalina a urcat pulsul și palpitațiile față de placebo. Emoția raportată a depins de explicație și de comportamentul celuilalt din cameră.",
     evidence:
-      "Psychological Review, 1962, 69:379–399. 185 de studenți, toți bărbați. Unul a refuzat injecția. În condițiile de euforie, după excluderi, câte 25 în grupurile cu adrenalină și 26 la placebo. Autoevaluarea: informat 0,98, ignorant 1,78, informat greșit 1,90, placebo 1,61. Informat față de informat greșit, p < 0,01. În condiția de furie, informat 1,91 pe 22 de oameni, ignorant 1,39 pe 23.",
+      "Psychological Review, 1962, 69:379–399. 185 de studenți, toți bărbați. Unul a refuzat injecția. În partea cu veselia, după excluderi, au rămas câte 25 în grupurile cu adrenalină și 26 la placebo (injecție fără adrenalină). Cât de veseli s-au notat: 0,98 cei informați, 1,78 cei fără explicație, 1,90 cei informați greșit, 1,61 cei cu placebo. Diferența dintre cei informați și cei informați greșit e sigură (p < 0,01). Dar cei fără explicație sunt aproape de placebo, deci adrenalina însăși a schimbat puțin. În partea cu furia, nota a fost 1,91 la cei informați, pe 22 de oameni, și 1,39 la cei fără explicație, pe 23. Alt grup a repetat partea cu veselia, în 1979, cu 85 de oameni: niciun efect în direcția așteptată (citit printr-un curs universitar, nu direct). Un studiu din 1978, cu 72 de studenți, a găsit efectul la furie și la bucurie, dar nu la teamă (am citit rezumatul).",
     signature: "„Inima bate, deci sunt furios pe el”, când cauza poate fi alta.",
     recognize:
       "Dacă starea e mare și cauza e neclară, uită-te ce ți s-a spus și cine e lângă tine.",
-    design: "Dă explicația corporală înainte să ceri o judecată despre alt om.",
+    design:
+      "Dacă știi de unde vine agitația din corp, spune-o înainte să ceri o judecată despre alt om. E o precauție bună, nu un efect dovedit.",
     refuse: "Nu injecta pe nimeni și nu folosi agitația altuia ca să-i pui o emoție în gură.",
     limits:
-      "Sunt bărbați, o injecție și un actor în cameră. Diferențele sunt pe scale de autoevaluare. Studiul nu spune că orice emoție e doar o etichetă.",
+      "Studiile se contrazic: repetarea din 1979 nu a găsit efectul, iar un studiu din 1978 l-a găsit doar în parte. În 1962 au fost doar bărbați, o injecție și un actor în cameră, iar oamenii și-au notat singuri starea. Studiul nu spune că orice emoție e doar o etichetă.",
     tags: ["schachter", "singer", "adrenalina", "emotie", "1962", "atribuire"],
     related: ["reglare-emotie", "interoceptie", "emotii-construite"],
     protocols: [

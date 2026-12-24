@@ -44,11 +44,11 @@ export const part2: Entry[] = [
     summary:
       "Oamenii evaluează schimbări față de un punct de referință, nu valoarea finală. Pierderile dor mai tare decât bucură câștigurile egale. Probabilitățile mici sunt umflate.",
     mechanism:
-      "Curba e concavă pe câștiguri, deci preferi sigurul, și convexă pe pierderi, deci riști ca să eviți o pierdere sigură. Pierderile cântăresc mai greu decât câștigurile egale. De câte ori mai greu diferă de la un studiu la altul: vezi „Aversiunea la pierdere”. De aceea există și asigurări, și loterii.",
+      "Când e vorba de câștiguri, preferi de obicei sigurul. Când e vorba de pierderi, uneori riști ca să scapi de o pierdere sigură, dar partea asta iese cel mai slab la repetare. Pierderile cântăresc mai greu decât câștigurile egale. De câte ori mai greu diferă de la un studiu la altul: vezi „Aversiunea la pierdere”. De aceea există și asigurări, și loterii.",
     substrate:
       "Nu există un centru al prospectului. Referința e psihologică și se mută prin încadrare, fără să schimbi matematica. Striatul și prefrontalul medial poartă evaluarea relativă.",
     evidence:
-      "Tversky și Kahneman, Science, 1981, problema bolii asiatice. Rama de vieți salvate, N = 152: 72% au ales salvarea sigură a 200. Rama de vieți pierdute, N = 155: 22% au ales moartea sigură a 400, 78% riscul. Aceleași numere, preferințe inversate.",
+      "Tversky și Kahneman, Science, 1981, problema bolii asiatice. Rama de vieți salvate, N = 152: 72% au ales salvarea sigură a 200. Rama de vieți pierdute, N = 155: 22% au ales moartea sigură a 400, 78% riscul. Aceleași numere, preferințe inversate. Alte echipe au încercat din nou. În 2014, pe 6.271 de oameni, problema bolii a ieșit la fel, cu un efect cam la jumătate. În 2020, pe 4.098 de oameni din 19 țări, întrebările cu bani din 1979 au dat din nou același rezultat în 94% dintre cazuri, de obicei mai slab. Trecerea la risc când e vorba de pierderi a ieșit cel mai greu, iar un studiu din 2019, cu circa 1.800 de oameni (am citit rezumatul), nu a regăsit-o complet.",
     signature:
       "Refuzi un schimb cu valoare așteptată pozitivă doar pentru că există o pierdere pe masă.",
     recognize:
@@ -56,7 +56,8 @@ export const part2: Entry[] = [
     design:
       "Încadrează costul inacțiunii fără să minți cifrele. Spune ambele rame când decizia e a omului.",
     refuse: "Nu ascunde rama de pierdere ca să împingi un risc pe care nu ți l-ai asuma.",
-    limits: "Teoria descrie laboratorul mai bine decât viața, unde există țeluri și identitate.",
+    limits:
+      "La probleme simple cu bani, trecerea la risc când e vorba de pierderi iese slab sau deloc în multe țări. Teoria descrie laboratorul mai bine decât viața, unde există țeluri și identitate.",
     tags: ["prospect", "kahneman", "tversky", "pierdere", "risc", "referinta"],
     related: ["incadrare", "aversiune-pierdere", "sisteme-duale"],
   },
@@ -67,20 +68,21 @@ export const part2: Entry[] = [
     title: "Încadrarea",
     kicker: "Aceeași matematică, altă ramă",
     summary:
-      "Descrierea schimbă alegerea chiar și când numerele rămân identice. Rama e punctul de referință pe care îl bagi în calcul fără să-l vezi.",
+      "Descrierea schimbă des alegerea între sigur și risc, chiar și când numerele rămân identice. Rama e punctul de referință pe care îl bagi în calcul fără să-l vezi.",
     mechanism:
       "Rama de câștig îndeamnă la sigur. Rama de pierdere îndeamnă la risc. Ce nu e numit cântărește aproape zero. Traducerea unei rame în alta cere control și dispare sub presiune de timp.",
     substrate:
       "Prefrontalul face traducerea. Cuvintele emoționale modulează insula și amigdala înainte de calcul.",
     evidence:
-      "Tversky și Kahneman, Science, 1981. N = 152: 72% au ales programul sigur când rama era de vieți salvate. N = 155: 78% au ales riscul când rama era de vieți pierdute. Levin și colegii au separat rama de risc, rama de atribut și rama de scop. Efectele sunt mai tari când echivalența nu e vizibilă.",
+      "Tversky și Kahneman, Science, 1981. N = 152: 72% au ales programul sigur când rama era de vieți salvate. N = 155: 78% au ales riscul când rama era de vieți pierdute. Levin și colegii au separat rama de risc, rama de atribut și rama de scop. Efectele sunt mai tari când echivalența nu e vizibilă. Alte echipe au încercat din nou, în 2014, pe 6.271 de oameni: rama a schimbat iar alegerea, cu un efect cam la jumătate față de început (d = 0,60, față de 1,13). O sinteză din 2018 (am citit rezumatul) a găsit un efect apropiat, d = 0,52.",
     signature: "Două descrieri ale aceluiași obiect, alese diferit după verb.",
     recognize: "Rescrie propoziția cu semnul schimbat. Dacă preferința se răstoarnă, erai în ramă.",
     design:
       "Alege rama care face vizibil ce omul vrea să vadă la rece. Arată și cealaltă când miza e ireversibilă.",
     refuse:
       "Nu forța un da printr-o ramă de pierdere pe care întrebarea echivalentă nu l-ar primi.",
-    limits: "Cine vede ambele rame deodată e mai puțin captiv. Nu e o sentință asupra prostiei.",
+    limits:
+      "Dovezile de aici sunt despre alegerea între o variantă sigură și una riscantă. La mesajele care vor să convingă, „ce câștigi” față de „ce pierzi” schimbă foarte puțin: în jur de d = 0,10. Cine vede ambele rame deodată e mai puțin captiv. Nu e o sentință asupra prostiei.",
     tags: ["incadrare", "framing", "prospect", "limbaj"],
     related: [
       "prospect",
@@ -399,7 +401,7 @@ export const part2: Entry[] = [
     substrate:
       "Hipocampul leagă, nu ștampilează adevărul. Monitorizarea sursei e prefrontală și cedează când atenția e ocupată.",
     evidence:
-      "Loftus: presupozițiile schimbă relatările. Implantarea unui eveniment reușește la o minoritate, prin sugestie repetată. Destul cât să conteze.",
+      "Loftus: felul în care e pusă întrebarea schimbă relatarea. O întâmplare inventată prinde la o minoritate, prin sugestie repetată, destul de mare cât să conteze: în opt studii adunate în 2017, 30,4% din 423 de relatări au ajuns amintiri false, iar în alte 23% omul a acceptat într-o măsură întâmplarea. Alt grup a încercat din nou, în 2023, pe 123 de oameni, cu povestea copilului pierdut în mall: cercetătorii au numărat 35% amintiri false, dar, întrebați direct, doar 14% dintre oameni au spus că își amintesc. Că se poate întâmpla e sigur; cât de des, depinde de cine judecă. În 10 țări, în 2018, mulți au dat la test răspunsuri pe care le auziseră doar de la cel cu care vorbiseră.",
     signature:
       "Detalii senzoriale adăugate pe parcurs și certitudine care crește după repovestire.",
     recognize: "Întreabă de sursă înainte de detalii. Ce ai aflat mai târziu.",

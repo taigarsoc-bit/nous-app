@@ -79,14 +79,14 @@ export const part4: Entry[] = [
     title: "Angajamentul prealabil",
     kicker: "Ulise și catargul",
     summary:
-      "La rece știi ce vei vrea la cald și că nu vei putea. Angajamentul mută decizia în momentul rece și închide calea celui care vei fi, de comun acord cu el.",
+      "La rece știi ce vei vrea la cald și că nu vei putea. Angajamentul mută decizia în momentul rece și îngreunează calea celui care vei fi, de comun acord cu el.",
     mechanism:
       "Recompensa apropiată cântărește prea mult față de cea de mai târziu. În loc să speri că viitorul tău eu va fi înțelept, îi schimbi acum costurile: o sumă pusă în joc, o opțiune închisă, o mărire promisă dinainte.",
     substrate:
       "Planul e prefrontal. Tentația e striată. Un angajament bun nu cere striatului să fie virtuos. Îi ia indiciul din mână înainte.",
     // Ariely și Wertenbroch, 2002, despre termene impuse, nu se adaugă aici ca sursă: refacerea din 2026 nu l-a regăsit.
     evidence:
-      "Thaler și Benartzi, 2004, prima firmă: 315 eligibili. 162 din 207 cărora li s-a oferit planul au intrat. Rata a urcat de la 3,5% la 13,6% în patru măriri. 80% au rămas. Nu e un experiment randomizat.",
+      "Thaler și Benartzi, 2004, prima firmă: 315 eligibili. 162 din 207 cărora li s-a oferit planul au intrat. Rata a urcat de la 3,5% la 13,6% în patru măriri. 80% au rămas. Nu e un experiment randomizat. Alt grup a încercat în 2006, cu oferta dată la întâmplare: 710 clienți ai unei bănci din Filipine puteau deschide un cont blocat până la termen. 28,4% l-au deschis, iar după 12 luni economiile grupului cu ofertă crescuseră cu 81 de puncte procentuale mai mult decât ale celorlalți. În 2020, un alt test din Filipine, pe 913 oameni, a găsit și el, în medie, economii mult mai mari.",
     signature: "Mulțumești azi pentru o constrângere pe care mâine o vei detesta o oră.",
     recognize:
       "Dacă planul depinde de voi fi puternic vineri seara, e o speranță despre un străin.",
@@ -95,7 +95,7 @@ export const part4: Entry[] = [
     refuse:
       "Nu lega pe cineva de un angajament neînțeles la rece și nu folosi rușinea ca frânghie. Ulise a cerut singur să fie legat.",
     limits:
-      "Angajamentele prea dure sunt tăiate. O frânghie ocolită nu a fost un angajament. La planul de economisit oamenii s-au înscris singuri, deci o parte din creștere poate ține de ei. Pe termenele puse dinainte nu te baza: refăcut de altă echipă, experimentul cunoscut cu termene n-a mai ieșit, iar schimbarea termenelor aproape n-a contat (Hyndman și Bisin, Psychological Science, 2026; am citit rezumatul).",
+      "Angajamentele prea dure sunt tăiate. O frânghie ocolită nu a fost un angajament. Nici semnătura nu ajunge singură: în testul din 2020, 55% dintre cei care au semnat nu s-au ținut de plan și au pierdut bani. La contul blocat, cei mai mulți nu l-au deschis, iar după 32 de luni câștigul la economii nu mai era sigur. La planul de economisit oamenii s-au înscris singuri, deci o parte din creștere poate ține de ei. Pe termenele puse dinainte nu te baza: refăcut de altă echipă, experimentul cunoscut cu termene n-a mai ieșit, iar schimbarea termenelor aproape n-a contat (Hyndman și Bisin, Psychological Science, 2026; am citit rezumatul).",
     tags: ["angajament", "precommitment", "ulise", "amanare", "benartzi"],
     related: ["intentii-implementare", "obicei", "aversiune-pierdere"],
   },

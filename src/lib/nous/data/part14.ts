@@ -204,20 +204,20 @@ export const part14: Entry[] = [
     title: "Triada întunecată",
     kicker: "Paulhus & Williams, 2002",
     summary:
-      "Machiavelismul, narcisismul și psihopatia se suprapun și rămân distincte. Charmul, minciuna și folosirea celuilalt pot sta în același om fără o boală pe care s-o citești dintr-o conversație.",
+      "Machiavelismul, narcisismul și psihopatia se suprapun mult, iar cercetătorii nu sunt de acord dacă machiavelismul și psihopatia sunt cu adevărat două lucruri. Farmecul, minciuna și folosirea celuilalt pot sta în același om fără o boală pe care s-o citești dintr-o conversație.",
     mechanism:
-      "Machiavelismul este strategia: cinism, manipulare ca unealtă. Narcisismul este grandiozitatea și nevoia de admirare. Psihopatia, în sens subclinic, este impulsul și răceala. Corelează pentru că toate trei tratează pe celălalt ca mijloc. Nu sunt același scor.",
+      "Pe hârtie, machiavelismul este strategia: cinism, manipulare ca unealtă. Narcisismul este grandiozitatea și nevoia de admirare. Psihopatia, în forma ei din viața obișnuită, este impulsul și răceala. Merg împreună poate pentru că toate trei îl tratează pe celălalt ca mijloc. În chestionarele scurte, prima și ultima se despart greu.",
     substrate:
       "Nu e un centru al răului. Sunt trăsături de personalitate măsurate prin chestionar la oameni care nu sunt în închisoare. PCL-R-ul lui Hare e alt instrument, clinic, nu acest articol.",
     evidence:
-      "Paulhus și Williams, Journal of Research in Personality, 2002: 245 de studenți, 65% femei. Cea mai mare corelație dintre cele trei a fost 0,50, între psihopatie și narcisism. Autorii le-au tratat ca suprapuse și distincte.",
+      "Paulhus și Williams, Journal of Research in Personality, 2002: 245 de studenți, 65% femei. Cea mai mare legătură dintre cele trei a fost 0,50, între psihopatie și narcisism (1 ar însemna că merg perfect împreună). Autorii le-au tratat ca suprapuse și distincte. O sinteză din 2012, cu 43.907 oameni, le găsește și ea destul de diferite ca să stea separat (am citit rezumatul). Alt grup a verificat din nou, în 2024: în chestionarele scurte, machiavelismul și psihopatia se amestecă. O sinteză din 2017, citată de ei, pune legătura dintre cele două la 0,58, față de 0,38 și 0,34 la celelalte perechi.",
     signature: "Laudă, grabă, apoi un folos pe care doar tu îl plătești. Fără jenă după.",
     recognize:
       "Uită-te la trei momente, nu la prima impresie: ce face când nu e privit, ce rămâne la tine după ajutor, dacă povestea se schimbă când apar faptele.",
     design: "Contracte, martori, timp. Farmecul nu înlocuiește un termen scris.",
     refuse: "Nu îți scriu cum să folosești triada. Nu diagnostichez pe nimeni dintr-un mesaj.",
     limits:
-      "Chestionar pe populație obișnuită, nu un diagnostic. Un om fermecător nu e psihopat. Un psihopat clinic nu se citește din șapte mesaje. Hare rămâne instrumentul de teren, cu limitele lui.",
+      "Chestionar pe populație obișnuită, nu un diagnostic. Nu e lămurit dacă machiavelismul și psihopatia sunt două trăsături sau una. Un om fermecător nu e psihopat. Un psihopat clinic nu se citește din șapte mesaje. Hare rămâne instrumentul de teren, cu limitele lui.",
     tags: ["paulhus", "machiavel", "narcis", "psihopat", "triada", "dark"],
     related: ["hare", "consistenta", "simpatie"],
     protocols: [
@@ -293,21 +293,21 @@ export const part14: Entry[] = [
     title: "Polarizarea de grup",
     kicker: "Moscovici & Zavalloni, 1969",
     summary:
-      "Discuția nu trage grupul spre mijloc. Îl trage mai departe în direcția în care înclina deja.",
+      "Când oameni care gândesc la fel discută liber, fără reguli și fără cealaltă parte în cameră, grupul alunecă des mai departe în direcția în care înclina deja. Cu reguli și păreri diferite, alunecarea poate să dispară.",
     mechanism:
-      "Două motoare, ambele măsurate. Argumentele noi vin mai ales din partea deja populară, așa că balanța se înclină. Comparația socială împinge pe fiecare să fie puțin mai „al nostru” decât media pe care o ghicește. Riscul nu e nebunia. E amplificarea unei înclinații.",
+      "Când grupul alunecă, îl împing două motoare. Argumentele noi vin mai ales din partea deja populară, așa că balanța se înclină. Comparația cu ceilalți împinge pe fiecare să fie puțin mai „al nostru” decât media pe care o ghicește. Riscul nu e nebunia. E amplificarea unei înclinații.",
     substrate:
       "Nu e o mulțime care își pierde sinele. Este o cameră în care argumentele și statutul au aceeași direcție. Deindividualizarea e alt dosar.",
     evidence:
-      "Moscovici și Zavalloni, JPSP, 1969: 140 de liceeni din Paris, 18–19 ani, grupuri de 4. Consensul a fost mai extrem decât media individuală de dinainte, pe de Gaulle, pe americani și pe judecăți. Notele private de după au rămas lângă consens.",
+      "Moscovici și Zavalloni, JPSP, 1969: 140 de liceeni din Paris, 18–19 ani, grupuri de 4. Consensul a fost mai extrem decât media individuală de dinainte, pe de Gaulle, pe americani și pe judecăți. Notele private de după au rămas lângă consens. În 2007, în 10 grupuri de oameni cu vederi asemănătoare, 26 din 30 de discuții au dus grupul mai departe. Dar pe 80 de studii, adunate în 2023, rezultatele se împart: în 29 discuția a mărit polarizarea, în 31 a micșorat-o. Iar în 21 de sondaje cu discuții în grup, în 2022, doar 45,4% din cazuri s-au dus spre extremă.",
     signature: "Ieșiți mai siguri decât ați intrat, și nimeni nu a adus un fapt nou din afară.",
     recognize:
-      "Dacă după discuție nimeni nu e mai aproape de îndoială, camera a amplificat, nu a deliberat.",
+      "Dacă după discuție toți sunt mai siguri decât înainte și nimeni nu a plecat cu o îndoială, grupul probabil a alunecat, nu a cântărit.",
     design:
-      "Pune în cameră, înainte de rundă, argumentul cel mai bun al celeilalte părți, spus de cineva din grup.",
+      "Pune în cameră, înainte de rundă, argumentul cel mai bun al celeilalte părți, spus de cineva din grup. Adaugă câteva reguli și un om care conduce discuția: așa părerile se apropie mai des.",
     refuse: "Nu compun o cameră care să împingă un grup mai departe într-o tabără.",
     limits:
-      "Nu orice ședință polarizează. Un grup fără înclinație inițială nu are unde să alunece. Efectul nu este radicalizarea automată a internetului. Acolo se adaugă selecția publicului.",
+      "Nu orice discuție polarizează: cu reguli, moderator și informații din ambele părți, părerile se apropie mai des. Un grup fără înclinație inițială nu are unde să alunece. Efectul nu este radicalizarea automată a internetului. Acolo se adaugă selecția publicului.",
     tags: ["polarizare", "moscovici", "zavalloni", "grup", "discutie", "isenberg"],
     related: ["identitate-sociala", "gandire-grup", "camera-ecou"],
     protocols: [
@@ -362,13 +362,13 @@ export const part14: Entry[] = [
     title: "Consensul fals",
     kicker: "Ross, Greene & House, 1977",
     summary:
-      "Îți vezi alegerea ca pe una normală. Crezi că mai mulți ar face ca tine decât o fac de fapt. Cei care aleg invers ți se par ciudați, nu doar diferiți.",
+      "Îți vezi alegerea ca pe una normală. Crezi că mai mulți ar face ca tine decât o fac de fapt. În studiul din 1977, cei care alegeau invers păreau și mai ciudați.",
     mechanism:
-      "Disponibilitatea: îți vin în minte oamenii ca tine. Atribuirea: dacă eu am ales asta, trebuie să fie obiectul, nu caracterul meu, deci și alții o vor alege. Cine nu o alege pare să aibă un defect.",
+      "Disponibilitatea: îți vin în minte oamenii ca tine. Atribuirea: dacă eu am ales asta, trebuie să fie obiectul, nu caracterul meu, deci și alții o vor alege. De aici poate veni și impresia din studiul din 1977, că cine alege altfel e mai ciudat.",
     substrate:
       "Nu e narcisism. Este o eroare de eșantion și de atribuire, replicată pe alegeri mărunte. La identitate se îngroașă, nu se naște.",
     evidence:
-      "Ross, Greene și House, 1977. În studiul 4, cu panoul purtat pe campus, cei care au acceptat au estimat că 62,2% ar accepta; cei care au refuzat au estimat 33,0%. În studiul 1 au fost 320 de studenți, pe povești ipotetice.",
+      "Ross, Greene și House, 1977. În studiul 4, cu panoul purtat pe campus, cei care au acceptat au estimat că 62,2% ar accepta; cei care au refuzat au estimat 33,0%. În studiul 1 au fost 320 de studenți, pe povești ipotetice. Alte echipe au încercat din nou două dintre povești, în 2018, pe peste 7.000 de oameni la fiecare. La cea cu supermarketul, cine a ales prima variantă credea că 69,19% ar face la fel, iar ceilalți credeau că doar 43,35% ar alege-o. Efectele au fost mari la amândouă (d = 1,18 și d = 0,95).",
     signature: "„Toți oamenii normali ar face la fel.” Spus înainte de a întreba pe cineva.",
     recognize:
       "Numără. Dacă nu poți numi trei oameni apropiați care ar refuza, consensul tău e din cap, nu din cameră.",
@@ -376,7 +376,7 @@ export const part14: Entry[] = [
       "Arată distribuția reală, inclusiv refuzul. Nu lăsa estimarea vorbitorului să țină loc de numărătoare.",
     refuse: "Nu îți fabric o majoritate din felul în care tu ai alege.",
     limits:
-      "Uneori chiar ești în majoritate. Eroarea este încrederea fără numărătoare, nu faptul că oamenii seamănă. La decizii rare, estimarea e și mai departe de bază.",
+      "Uneori chiar ești în majoritate. Eroarea este încrederea fără numărătoare, nu faptul că oamenii seamănă. La decizii rare, estimarea e și mai departe de realitate. Efectul e despre oamenii din grupul tău; pe cei din afara lui îi crezi mai degrabă opusul tău.",
     tags: ["ross", "consens", "majoritate", "estimare", "fals"],
     related: ["norme-dovada", "ignoranta-pluralista", "disponibilitate"],
     protocols: [
@@ -396,21 +396,21 @@ export const part14: Entry[] = [
     title: "Iluzia adâncimii",
     kicker: "Rozenblit & Keil, 2002",
     summary:
-      "Crezi că înțelegi cum merge un lucru până când trebuie să-l explici. Atunci scorul coboară. Încrederea de dinainte era fluență, nu un model.",
+      "Crezi că înțelegi cum merge un lucru până când trebuie să-l explici. Atunci scorul coboară puțin. Poate că îți era doar cunoscut, nu înțeles.",
     mechanism:
-      "Familiaritatea cu piesele — un nume, o poză, un verb — se simte ca o înțelegere a mecanismului. Explicația forțată deschide golurile. Oamenii își revizuiesc singuri scorul după ce văd că nu pot face lanțul cauzal.",
+      "Familiaritatea cu piesele, adică un nume, o poză, un verb, se poate simți ca o înțelegere a mecanismului. Când încerci să explici, vezi golurile și îți cobori nota. Asta nu explică tot: nota scade și pentru lucruri pe care omul nu a încercat să le explice.",
     substrate:
       "Nu e Dunning-Kruger, care compară performanța cu estimarea pe un test. Aici obiectul este un sistem: closetul, politica, creierul. Nivelul de detaliu pe care îl ai e mai mic decât nivelul pe care îl simți.",
     evidence:
-      "Rozenblit și Keil, Cognitive Science, 2002. Studiul 1: 16 absolvenți. Studiul 2: 33 de studenți. După ce au încercat să explice mecanismul, scorul de înțelegere a coborât. Articolul arată căderea în figură, nu o pun eu în puncte.",
+      "Rozenblit și Keil, Cognitive Science, 2002. Studiul 1: 16 absolvenți. Studiul 2: 33 de studenți. După ce au încercat să explice mecanismul, scorul de înțelegere a coborât. Articolul arată căderea în figură, nu o pun eu în puncte. Alt grup a încercat din nou, în 2023, în trei experimente cu 240, 327 și 264 de oameni. Nota a scăzut de fiecare dată, dar puțin: în primul, de la 3,99 la 3,60 pe o scală de la 1 la 7. A scăzut și la cei care doar au copiat un text, de la 3,56 la 3,37.",
     signature: "„E simplu” spus înainte de a putea înșira trei cauze.",
     recognize:
       "Cere-ți explicația cu voce tare, fără notițe. Unde te oprești, acolo se termina modelul.",
     design:
-      "Învață mecanismul până la pasul la care se rupe, nu până la numele fenomenului. Numele e fluență.",
+      "Învață mecanismul până la pasul la care se rupe, nu până la numele fenomenului. Că îi știi numele nu înseamnă că știi cum merge.",
     refuse: "Nu folosesc încrederea ta că „ai înțeles” ca să trec un mecanism neverificat.",
     limits:
-      "Iluzia e despre explicație, nu despre inteligență. Experții adevărați tot supraestimează pe marginea domeniului lor. Un om care chiar poate explica nu cade în același loc.",
+      "Scăderea e mică, iar o parte din ea apare și fără nicio explicație. Iluzia e despre explicație, nu despre inteligență. Experții adevărați tot supraestimează pe marginea domeniului lor. Un om care chiar poate explica nu cade în același loc.",
     tags: ["rozenblit", "keil", "explicatie", "fluenta", "inteles", "simplu"],
     related: ["protocol-dunning", "sisteme-duale", "adevar-iluzoriu"],
     protocols: [

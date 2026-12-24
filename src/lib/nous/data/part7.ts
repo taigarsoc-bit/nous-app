@@ -28,13 +28,13 @@ export const part7: Entry[] = [
     title: "Pacienta SM și panica la CO₂",
     kicker: "Feinstein, Nature Neuroscience, 2013",
     summary:
-      "Trei oameni fără amigdală, inclusiv SM, nu se sperie de păianjeni, case bântuite sau filme. La 35% dioxid de carbon au făcut atac de panică. Amigdala nu este necesară pentru frică.",
+      "SM, o pacientă fără amigdală, aproape nu se sperie de pericole din afară: păianjeni, case bântuite, filme. La 35% dioxid de carbon, ea și alți doi pacienți fără amigdală au făcut atac de panică. Amigdala nu este necesară pentru frica pornită din corp, cum e sufocarea.",
     mechanism:
-      "Leziunea bilaterală din boala Urbach-Wiethe scoate detecția amenințării externe. Interocepția de sufocare, prin trunchi și insulă, rămâne. De aceea „centrul fricii” nu supraviețuiește probei care separă amenințarea din afară de alarma din corp.",
+      "La SM, leziunea pe ambele părți, din boala Urbach-Wiethe, scoate aproape de tot frica de amenințarea din afară. Interocepția de sufocare, adică semnalul din corp că nu ai aer, rămâne, prin trunchi și insulă. De aceea „centrul fricii” nu supraviețuiește probei care separă amenințarea din afară de alarma din corp.",
     substrate:
       "SM are amigdale distruse. Comparație: 12 femei fără leziune. Toți trei pacienții au panicat la prima inhalare și la repetări.",
     evidence:
-      "Feinstein, Buzza, Hurlemann și colaboratorii, 2013. Panică la toți trei pacienții. Grupul de comparație a panicat mult mai rar. Rezultatul desparte frica de stimul extern de panica internă.",
+      "Feinstein, Buzza, Hurlemann și colaboratorii, 2013. Panică la toți trei pacienții. Grupul de comparație a panicat mult mai rar. Rezultatul desparte frica de stimul extern de panica internă. Altă echipă, la Viena, descrisese în 2006 un pacient de 38 de ani cu ambele amigdale calcificate de aceeași boală, care făcea totuși atacuri de panică din senin. În 2016, echipa din 2013 a dat la două dintre paciente o substanță asemănătoare adrenalinei: amândouă au devenit anxioase, iar una a avut un atac de panică întreg.",
     signature:
       "Cine îți arată un desen cu cortexul „oprit” și amigdala „pornită” nu a citit cazul SM.",
     recognize:
@@ -335,11 +335,11 @@ export const part7: Entry[] = [
     summary:
       "Problema vorbește de 600 de vieți, nu de 600 de participanți. Din 152, 72% au ales „200 salvați sigur”. Din 155, 22% au ales „400 mor sigur”, același lucru. Restul au luat riscul.",
     mechanism:
-      "Nu e loss aversion, deși așa se predă. Este curbura: concavă pe câștiguri, deci se preferă siguranța; convexă pe pierderi, deci se preferă riscul care poate șterge pierderea. Rama mută punctul de referință. Numerele nu se mută.",
+      "Nu e aversiunea la pierdere, deși așa se predă. Explicația autorilor: când e vorba de câștiguri, preferi siguranța; când e vorba de pierderi, preferi riscul care poate șterge pierderea. Rama mută punctul de referință. Numerele nu se mută.",
     substrate:
       "Două grupuri independente. Nu aceiași oameni citind ambele forme. De aceea nu e o contradicție înăuntrul unui cap, ci o răsturnare între grupuri.",
     evidence:
-      "Programul A, 200 salvați: 72%. Programul B, riscul echivalent: 28%. Programul C, 400 mor: 22%. Programul D: 78%.",
+      "Programul A, 200 salvați: 72%. Programul B, riscul echivalent: 28%. Programul C, 400 mor: 22%. Programul D: 78%. Alte echipe au dat aceeași problemă din nou, în 2014, la 6.271 de oameni din 36 de eșantioane. Rama a schimbat iar alegerea, cu un efect cam la jumătate față de 1981 (d = 0,60, față de 1,13). În niciun eșantion nu a ieșit clar invers.",
     signature: "Aceeași politică, două procente, nici o mențiune că e același număr.",
     recognize: "Rescrie propoziția cu verbul opus. Dacă alegerea se răstoarnă, rama lucra.",
     design: "Arată ambele rame înainte de vot. Siguranța și riscul, în câștig și în pierdere.",
@@ -418,18 +418,18 @@ export const part7: Entry[] = [
     title: "66 de zile nu este o lege",
     kicker: "Lally, van Jaarsveld, Potts, Wardle, 2010",
     summary:
-      "96 de oameni și-au ales un comportament zilnic, 12 săptămâni. Mediana de 66 de zile se citează de pe cei la care curba s-a potrivit bine. Intervalul din lucrare este 18–254 de zile. O zi ratată nu strică formarea.",
+      "96 de oameni și-au ales un comportament zilnic, 12 săptămâni. Mediana de 66 de zile (jumătate au avut nevoie de mai puțin, jumătate de mai mult) se citează de pe cei la care curba s-a potrivit bine. Intervalul din lucrare este 18–254 de zile. În studiul acesta, o zi ratată nu a stricat formarea.",
     mechanism:
       "Automatitatea urcă în curbă spre o asimptotă, nu sare în ziua 21. 21 de zile vine dintr-o carte de chirurg estetician, Maxwell Maltz, 1960, nu dintr-un studiu. Abstractul: 82 au dat date suficiente, modelul s-a potrivit la 62, bine la 39. Consistența prezice potrivirea, nu un număr magic.",
     substrate:
       "Self-Report Habit Index, zilnic. Nu un scan al striatului. Comportamente alese de om: mâncare, băutură, o acțiune, în același context.",
     evidence:
-      "European Journal of Social Psychology, online 2009, tipar 2010. „66” este mediana până la 95% din asimptota personală, pe subsetul cu potrivire bună.",
+      "European Journal of Social Psychology, online 2009, tipar 2010. „66” este mediana zilelor până la 95% din nivelul la care obiceiul fiecăruia nu mai creștea, doar la cei cu potrivire bună. Alt grup a verificat în 2023, pe 30.110 oameni care merg la sală și 3.124 de angajați din spitale: sala a intrat în obicei în luni (mediana, între 122 și 226 de zile), spălatul pe mâini în săptămâni. O sinteză din 2024 a găsit, în patru studii, mediane de 59–66 de zile, dar de la om la om între 4 și 335. Unul dintre cele patru e chiar studiul lui Lally.",
     signature:
       "O aplicație care sărbătorește ziua 21 sau ziua 66 ca și cum creierul ar avea un calendar.",
     recognize: "Dacă ți se promite o zi fixă, ți se vinde Maltz sau un titlu, nu curba.",
     design:
-      "Același context, în fiecare zi, și răbdare pentru coda lungă. O ratare nu resetează nimic.",
+      "Același context, în fiecare zi, și răbdare: la unii durează mult. Dacă ai ratat o zi, reia a doua zi. În studiul lui Lally, o zi ratată nu a stricat formarea.",
     refuse: "Nu vinde un termen de formare. Nu rupe o serie ca pedeapsă pentru o zi.",
     limits:
       "Nu e un esantion clinic. Nu măsoară obiceiuri impuse de un produs cu recompensă variabilă. Acelea pot fi mai lipicioase sau mai goale.",
@@ -615,32 +615,34 @@ export const part7: Entry[] = [
     id: "protocol-numeracy",
     node: "pfc",
     title: "Cifra nu vindecă tabăra",
-    kicker: "Kahan, motivarea numeratiei",
+    kicker: "Kahan, 2017; încercat din nou în 2023 și 2025",
     summary:
-      "Oamenii mai buni la numere nu sunt, automat, mai aproape de fapt când faptul lovește tabăra. Pe o problemă identică, despre o cremă, numeratia ajută. Despre controlul armelor, numeratia mare polarizează mai tare.",
+      "Oamenii citesc mai bine cifrele care convin taberei lor. Cei buni la numere greșesc mai rar, dar părtinirea rămâne și la ei. Studiul din 2017 spunea și că priceperea la numere desparte mai tare taberele. Partea asta nu a ieșit la repetările mari.",
     mechanism:
-      "Kahan și colegii au dat aceeași tabelă de 2×2. Când concluzia corectă jignește grupul, cei mai numerati găsesc mai ușor citirea care îi salvează identitatea. Rațiunea nu e un judecător neutru pus peste identitate. Este, des, avocatul ei, și unul mai priceput.",
+      "Kahan și colegii au dat același tabel, cu două rânduri și două coloane, o dată despre o cremă și o dată despre controlul armelor. Ei au crezut că cei pricepuți la numere găsesc mai ușor citirea care le salvează tabăra. Repetările mari spun altceva: priceperea ajută la citit în ambele cazuri, dar nu scoate tabăra din joc. Rațiunea nu e un judecător neutru pus peste identitate.",
     substrate:
       "Nu e un lob special. Este performanță pe o sarcină de covariere, măsurată împreună cu identitatea culturală.",
     evidence:
-      "Lucrarea de referință este Kahan, Peters, Dawson și Slovic, „Motivated numeracy and enlightened self-government”, 2017. Direcția: abilitatea crește polarizarea pe tema identitară, nu o scade.",
-    signature: "„Dacă le arătăm datele, se liniștesc.” Pe tema de tabără, datele sunt muniție.",
+      "Lucrarea de pornire este Kahan, Peters, Dawson și Slovic, „Motivated numeracy and enlightened self-government”, 2017: acolo, abilitatea creștea polarizarea pe tema de identitate. Alt grup a încercat din nou, în 2023, pe 2.355 de oameni aleși să semene cu populația Statelor Unite: tabelul a fost citit mai bine când convenea taberei, dar priceperea la numere nu a mărit deloc diferența, 0,002, adică aproape zero. La fel a ieșit în 2025, pe 2.799 de oameni. O echipă din Australia a regăsit efectul din 2017, mai multe altele nu l-au găsit, iar unele au avut rezultate amestecate.",
+    signature:
+      "„Dacă le arătăm datele, se liniștesc.” Pe tema de tabără, fiecare citește mai bine cifra care îi convine.",
     recognize:
-      "Dă aceeași tabelă pe un subiect neutru și pe unul de identitate. Dacă doar a doua se rupe, ai motivare, nu analfabetism.",
+      "Dă același tabel pe un subiect neutru și pe unul care atinge tabăra. Dacă omul greșește doar la al doilea, îl trage tabăra, nu nepriceperea la cifre.",
     design:
-      "Schimbă sursa, nu doar cifra. O cifră spusă de ai lor intră. Aceeași cifră, spusă de dușman, antrenează avocatul.",
-    refuse: "Nu inunda o tabără cu tabele și numește asta informare. Ai crescut avocatul.",
+      "Schimbă sursa, nu doar cifra. O cifră spusă de ai lor intră mai ușor decât aceeași cifră spusă de dușman. Și fă-o ușor de citit: cine se descurcă bine cu numerele greșește mai rar, indiferent cui îi convine rezultatul.",
+    refuse:
+      "Nu inunda o tabără cu tabele și nu numi asta informare. Ce nu convine taberei tot se citește mai prost.",
     limits:
-      "Nu pe toate temele și nu la toți. Efectul nu spune că nimeni nu-și schimbă părerea. Spune că abilitatea nu e suficientă.",
+      "Nu pe toate temele și nu la toți. Legea nu spune că nimeni nu-și schimbă părerea. Spune că priceperea la numere nu ajunge ca să scapi de părtinire.",
     tags: ["kahan", "numeratie", "identitate", "polarizare", "tabela"],
     related: ["ratiune-identitara", "camera-ecou", "confirmare"],
     protocols: [
       {
-        cite: "Kahan, Peters, Dawson, Slovic, 2017",
-        n: "aceeași tabelă 2×2, două povești",
+        cite: "Kahan, Peters, Dawson & Slovic, Behavioural Public Policy, 2017",
+        n: "1.111 adulți",
         result:
-          "Pe cremă, numeratia ajută. Pe arme, numeratia mare se desparte și mai tare după tabără.",
-        status: "ține",
+          "La tabelul despre cremă, priceperea la numere a ajutat. La cel despre arme, cei pricepuți s-au despărțit și mai tare după tabără. Partea asta nu a ieșit la repetările mari.",
+        status: "contestat",
       },
     ],
   }),
@@ -680,24 +682,24 @@ export const part7: Entry[] = [
   study({
     id: "protocol-bani",
     node: "acc",
-    title: "Un dolar convinge mai tare decât douăzeci",
+    title: "În 1959, un dolar a convins mai tare decât douăzeci",
     kicker: "Festinger & Carlsmith, 1959",
     summary:
-      "După o sarcină plicticoasă, cine a fost plătit cu un dolar să spună că a fost interesantă a raportat, apoi, că chiar a fost mai interesantă decât cine a luat douăzeci. Minciuna ieftină nu avea o justificare externă. Atitudinea s-a mutat ca să închidă golul.",
+      "După o sarcină plicticoasă, cine a fost plătit cu un dolar să spună că a fost interesantă a raportat, apoi, că chiar a fost mai interesantă decât cine a luat douăzeci. Minciuna ieftină nu avea o justificare din afară, așa că părerea s-a mutat ca să închidă golul. În studii de mai târziu, în alte condiții, plata mare a convins mai tare.",
     mechanism:
-      "Disonanța: două cogniții care nu încap. „A fost plictisitor” și „am spus că a fost interesant”, fără bani care să explice vorba. Douăzeci de dolari, în 1959, explicau vorba. Un dolar nu. Atunci se schimbă ce spui că ai simțit. Nu se schimbă trecutul. Se schimbă relatarea, și uneori evaluarea.",
+      "Explicația autorilor e disonanța: două gânduri care nu încap împreună. „A fost plictisitor” și „am spus că a fost interesant”, fără bani care să explice vorba. Douăzeci de dolari, în 1959, explicau vorba. Un dolar nu. Atunci se schimbă ce spui că ai simțit. Nu se schimbă trecutul. Se schimbă relatarea, și uneori evaluarea.",
     substrate:
       "Nu e un circuit numit disonanță. Conflictul se vede în cingulat când oamenii sunt puși să susțină ce nu cred, în studiile ulterioare. Aici proba este comportamentală.",
     evidence:
-      "Festinger și Carlsmith, Journal of Abnormal and Social Psychology, 1959. 71 de studenți, 11 scoși, 20 de oameni în fiecare condiție. Pe scala de la −5 la +5, sarcina a luat −0,45 fără minciună, +1,35 după un dolar și −0,05 după 20 de dolari.",
+      "Festinger și Carlsmith, Journal of Abnormal and Social Psychology, 1959. 71 de studenți, 11 scoși, 20 de oameni în fiecare condiție. Pe scala de la −5 la +5, sarcina a luat −0,45 fără minciună, +1,35 după un dolar și −0,05 după 20 de dolari. Alt grup a văzut, în 1967 (am citit rezumatul), că plata mică schimbă părerea mai mult doar când omul se simte liber să refuze; altfel, câștigă plata mare. În 1980, în două experimente cu câte 80 de studenți, au apărut din nou ambele direcții, după cum erau oferiți banii.",
     signature: "Un angajament public mic, apoi entuziasm crescut pentru ce ai făcut.",
     recognize:
-      "Dacă lauda crește după ce ieșirea s-a închis și plata a fost simbolică, s-a închis disonanța.",
+      "Dacă omul a acceptat de bunăvoie, pe o plată simbolică, și apoi laudă lucrul mai mult decât înainte, poate și-a mutat părerea ca să se potrivească cu ce a spus.",
     design:
       "Nu cere unui om să-și laude propria capcană pe gratis. Dacă vrei o părere, plătește-i independența, nu rolul.",
     refuse: "Nu smulge un angajament mic ca să produci, apoi, convingerea.",
     limits:
-      "Studiile clasice au N mic și proceduri care azi nu ar trece un comitet fără modificări. Direcția s-a văzut de multe ori. Nu transforma un efect de laborator într-o tehnică de convertire.",
+      "Direcția depinde de condiții: s-a văzut și plata mică învingând, și plata mare. Contează dacă omul se simte liber să refuze și dacă banii sunt dați pe față ca să fie de acord. Studiile clasice au puțini oameni și proceduri care azi nu ar trece un comitet fără modificări. Nu transforma un efect de laborator într-o tehnică de convertire.",
     tags: ["festinger", "dolar", "disonanta", "1", "20", "carlsmith"],
     related: ["disonanta", "consistenta", "angajament-prealabil"],
     protocols: [
@@ -843,25 +845,25 @@ export const part7: Entry[] = [
   study({
     id: "protocol-centola",
     node: "dmn",
-    title: "Unele comportamente nu sar prin străini",
+    title: "Unele comportamente trec mai greu prin străini",
     kicker: "Centola, Science, 2010",
     summary:
-      "O informație simplă poate circula prin legături slabe. Un comportament costisitor, nu. Centola a arătat că adoptarea unui comportament de sănătate s-a întins mai bine în rețele grupate, unde același om primea semnalul de la mai mulți cunoscuți, decât în rețele întinse, la întâmplare.",
+      "O informație simplă poate circula prin legături slabe. Un comportament costisitor, mai greu. În experimentul lui Centola, înscrierea la un forum de sănătate s-a întins mai bine în rețele grupate, unde același om primea semnalul de la mai mulți, decât în rețele făcute la întâmplare.",
     mechanism:
-      "Contagiunea complexă: pragul nu e un singur contact. E redundanța. Granovetter explica de ce legăturile slabe aduc noutăți. Centola explică de ce noutatea nu ajunge ca să schimbi un comportament. Îți trebuie mai multe confirmări din oameni care seamănă între ei.",
+      "Ideea se numește contagiune complexă: un singur contact nu ajunge mereu, iar același semnal venit din mai multe părți poate cântări mai greu. Granovetter explica de ce legăturile slabe aduc noutăți. Centola propune de ce noutatea nu ajunge mereu ca să schimbi un comportament: s-ar putea să ai nevoie de confirmări de la mai mulți oameni.",
     substrate:
       "Experiment online pe rețele construite, nu pe un creier. Diferența este de topologie: clustering versus legături lungi.",
     evidence:
-      "Science, 2010. Rezultatul a fost replicat în alte comportamente și în modele. Nu spune că zvonul are nevoie de clustering. Spune că obiceiul da.",
+      "Science, 2010: 1.528 de oameni, șase perechi de rețele. Înscrierea a ajuns în medie la 53,77% în rețelele grupate și la 38,26% în cele făcute la întâmplare. Nu am găsit comparația asta repetată cu oameni. Alt grup a încercat-o pe calculator, în 2025: în cele mai multe situații, rețelele la întâmplare au dus comportamentul la fel de departe sau mai departe. Cele grupate au câștigat cu cel puțin 5% doar în 22% din situații, chiar în condițiile cele mai bune pentru ele. În 200 de sate din Malawi, legătura cu doi oameni instruiți a părut să ajute mai mult decât legătura cu unul, dar diferența nu e sigură.",
     signature:
       "Un mesaj trimis la cât mai mulți străini, și mirarea că nimeni nu și-a schimbat comportamentul.",
     recognize:
       "Dacă adopția apare doar după al doilea și al treilea semnal din același cerc, e contagiune complexă.",
     design:
-      "Pentru un comportament: densitate locală, nu reach. Pentru o știre: legătura slabă ajunge, și tocmai de aceea zvonul o ia înaintea obiceiului bun.",
+      "Pentru un comportament, poți începe cu un grup strâns, în care oamenii se văd între ei, dar măsoară dacă prinde. Pentru o știre, legătura slabă ajunge, și tocmai de aceea zvonul o poate lua înaintea obiceiului bun.",
     refuse: "Nu confunda impresia de audiență cu schimbarea unui comportament.",
     limits:
-      "Nu orice comportament are același prag. Unele se iau dintr-un singur model prestigios. Protocolul spune să măsori pragul, nu să-l presupui unu.",
+      "Am găsit un singur experiment cu oameni care compară cele două feluri de rețele. Nu orice comportament are același prag. Unele se iau dintr-un singur model prestigios. Măsoară pragul, nu-l presupune.",
     tags: ["centola", "complex", "clustering", "granovetter", "prag", "science"],
     related: ["contagiune-complexa", "praguri", "protocol-brady"],
     protocols: [

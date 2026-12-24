@@ -189,8 +189,7 @@ export const batchMemory: Entry[] = [
       "Se dau două bile de lut, egale. Una e alungită, turtită sau tăiată. Copilul spune dacă materia, greutatea și volumul au rămas aceleași. Autorii văd o ordine: întâi materia, apoi greutatea, apoi volumul. Greutatea, scriu ei, apare în medie spre zece-unsprezece ani. Volumul, spre unsprezece-doisprezece.",
     substrate:
       "Nu e un scaner și nu e un test de memorie. Este un interviu clinic, cu justificarea copilului. Lutul deformat nu e o măsură de inteligență.",
-    evidence:
-      "Le développement des quantités chez l’enfant, 1941, capitolul despre bila de lut. 180 de copii, 4–10 ani, trei orașe. 55 fără conservare. 67 cu materia, fără greutate și fără volum. 38 cu materia și greutatea, fără volum. Circa douăzeci, „une vingtaine”, cu toate trei. Articolul din 1939, Piaget și Szeminska, despre lichid turnat dintr-un pahar în altul, descrie trei stadii și exemple nominale. Textul citit aici nu dă un N pentru acel articol.",
+    evidence: "Le développement des quantités chez l’enfant, 1941, capitolul despre bila de lut. 180 de copii, 4–10 ani, trei orașe. 55 fără conservare. 67 cu materia, fără greutate și fără volum. 38 cu materia și greutatea, fără volum. Circa douăzeci, „une vingtaine”, cu toate trei. Articolul din 1939, Piaget și Szeminska, despre lichid turnat dintr-un pahar în altul, descrie trei stadii și exemple nominale. Textul citit aici nu dă un N pentru acel articol. Alt cercetător a încercat din nou, în 1964, pe 120 de copii de școală primară: ordinea a ieșit la fel, întâi materia, apoi greutatea, apoi volumul, cu fiecare material încercat. Și într-un studiu din 1961, pe copii de 5–11 ani, volumul a venit ultimul.",
     signature: "„S-a turtit, deci e mai puțină plastilină.” Copilul judecă după forma pe care o vede.",
     recognize: "Dacă egalitatea se rupe când forma se schimbă, întreabă ce cantitate judecă: materia, greutatea sau volumul.",
     design: "Cere justificarea, nu doar da sau nu. Identitatea („n-am luat nimic”) și reversibilitatea („dacă o fac iar bilă”) sunt argumentele pe care le notează autorii la stadiul de trecere.",
@@ -221,20 +220,17 @@ export const batchMemory: Entry[] = [
     node: "pfc",
     title: "Conceptul adevărat, în datele lor, se maturizează târziu",
     kicker: "Vygotsky, Thinking and Speech, 1934",
-    summary:
-      "Sakharov a început studiile, apoi Kotelova și Pashkovska. Au participat mai mult de 300 de copii, adolescenți și adulți tipici, plus câțiva oameni cu patologie de intelect și vorbire. Concluzia scrisă: procesele care duc la concept încep devreme și se maturizează în vârsta de trecere.",
+    summary: "Sakharov a început studiile, apoi Kotelova și Pashkovska. Au participat mai mult de 300 de copii, adolescenți și adulți tipici, plus câțiva oameni cu patologie de intelect și vorbire. Concluzia scrisă: procesele care duc la concept încep devreme și se maturizează în vârsta de trecere, adică în adolescență.",
     mechanism:
       "Pe o planșă stau obiecte care diferă prin culoare, formă și mărime. Sub fiecare e un cuvânt fără sens. Subiectul grupează obiectele, iar experimentatorul dezvăluie încă un nume după fiecare încercare. Cuvântul e mijlocul prin care omul își dirijează atenția și își sortează trăsăturile. Înainte de adolescență, autorul descrie formațiuni care seamănă cu conceptul și lucrează altfel.",
     substrate:
       "Nu e un scaner. Sunt obiecte pe o planșă, cuvinte fără sens și vârste comparate. Zona proximei dezvoltări e definită ca distanța dintre ce rezolvă copilul singur și ce rezolvă cu ajutor.",
-    evidence:
-      "Thinking and Speech, 1934, capitolul despre studiul experimental al conceptelor, în traducerea citită aici. Mai mult de 300 de participanți tipici. Textul nu dă un N exact și nu dă procente pe vârstă. Exemplul zonei proxime e introdus cu „Assume”: doi copii cu vârsta mentală opt; cu ajutor, unul ajunge la probleme de doisprezece ani, celălalt la probleme de nouă. Zona e 4 pentru primul și 1 pentru al doilea. E un exemplu, nu un tabel de eșantion.",
+    evidence: "Thinking and Speech, 1934, capitolul despre studiul experimental al conceptelor, în traducerea citită aici. Mai mult de 300 de participanți tipici. Textul nu dă un N exact și nu dă procente pe vârstă. Exemplul zonei proxime e introdus cu „Să presupunem”: doi copii cu vârsta mentală opt; cu ajutor, unul ajunge la probleme de doisprezece ani, celălalt la probleme de nouă. Zona e 4 pentru primul și 1 pentru al doilea. E un exemplu, nu un tabel de eșantion. Alt grup a repetat proba cu blocuri în 2009, pe 60 de oameni între 3 și 76 de ani: scorul a crescut cu vârsta, cu cel mai mare salt între 11 și 15 ani. În 2014, toți cei 20 de studenți testați au ajuns la un concept, dar nu prin aceiași pași.",
     signature: "„Are vârsta mentală opt, deci e la fel ca celălalt.” Exemplul din carte desparte tocmai doi copii cu aceeași vârstă mentală.",
     recognize: "Dacă măsori doar ce face copilul singur, măsori nivelul actual. Ajutorul arată cât de departe poate merge acum.",
     design: "Predă ce copilul poate face cu un prim pas arătat. Exemplul din carte spune că imitația are un plafon: nu orice demonstrație mută gândirea.",
     refuse: "Nu transforma „mai mult de 300” într-un procent pe vârstă, și nu trata exemplul cu 8, 12 și 9 ca pe un experiment numărat.",
-    limits:
-      "Cartea nu dă N-ul exact, nici câți erau copii, adolescenți sau adulți. Stadiile sunt descrise, fără un tabel de frecvențe în fragmentul citit. Exemplul zonei proxime e o presupunere didactică.",
+    limits: "Singura repetare modernă găsită care compară vârste are câte 10 oameni pe grupă. Ordinea fixă a pașilor nu a ieșit la fel la toți adulții. Cartea nu dă N-ul exact, nici câți erau copii, adolescenți sau adulți. Stadiile sunt descrise, fără un tabel de frecvențe în fragmentul citit. Exemplul zonei proxime e o presupunere didactică.",
     tags: ["vygotsky", "concept", "sakharov", "zona proxima", "1934", "adolescent"],
     related: ["dezvoltare-adolescent", "confirmare", "control-executiv"],
     protocols: [

@@ -61,22 +61,22 @@ export const part12: Entry[] = [
     title: "Euristic sau sistematic",
     kicker: "Chaiken · 1980",
     summary:
-      "Când ești implicat, cântărești argumentele. Când nu, folosești o regulă scurtă: cine vorbește, câți sunt de acord, cât de lung e mesajul. Ambele pot lucra în același timp.",
+      "Când ești implicat, tinzi să cântărești argumentele. Când nu ești implicat și n-ai încă o părere, te poți lua după o regulă scurtă: cine vorbește, câți sunt de acord, cât de lung e mesajul. Ambele pot lucra în același timp, iar testele mari nu sunt de acord cât de tare se vede diferența.",
     mechanism:
-      "Principiul efortului minim: preferi calea ieftină dacă ajunge. Pragul de suficiență: procesezi până ești destul de sigur. Motivația de acuratețe, de apărare sau de impresie schimbă ce procesezi.",
+      "Modelul pornește de la efortul minim: preferi calea ieftină dacă ajunge. Are și un prag de suficiență: te gândești până ești destul de sigur. Contează și de ce te gândești: ca să afli adevărul, ca să te aperi sau ca să faci impresie.",
     substrate:
       "Nu e un circuit. E o alocare de resurse. Implicarea ridicată recrutează elaborare. Implicarea joasă lasă indiciile de sursă.",
     evidence:
-      "Chaiken, JPSP, 1980, 39:752–766. Experimentul 1: 207 au început, 183 au rămas după eliminări. Implicare înaltă: mai multe argumente schimbă opinia, plăcerea vorbitorului nu. Implicare joasă: plăcerea schimbă, numărul de argumente nu. Experimentul 2: 80. După circa 10 zile, schimbarea pe implicare înaltă a rămas.",
+      "Chaiken, JPSP, 1980, 39:752–766. Experimentul 1: 207 au început, 183 au rămas după eliminări. Implicare înaltă: mai multe argumente schimbă opinia, plăcerea vorbitorului nu. Implicare joasă: plăcerea schimbă, numărul de argumente nu. Experimentul 2: 80. După circa 10 zile, schimbarea pe implicare înaltă a rămas. O sinteză din 2015, cu 134 de rezultate, susține în general ideea că argumentul bun contează mai mult când oamenii se gândesc la mesaj. Un test din 2016, pe 2.365 de oameni, nu a găsit asta la cei cărora le place să gândească, iar altul din 2017, în nouă locuri, a găsit un efect foarte mic. O sinteză din 2010, cu 53 de studii, arată că sursa credibilă cântărește mai mult la cei care n-au încă o părere, dar cam la fel fie că subiectul îi privește mult, fie că îi privește puțin.",
     signature: "Da-ul vine de la «pare expert» sau de la «e lung», nu de la propoziție.",
     recognize:
-      "Dacă poți spune de ce ești de acord fără să repeți un argument, ai mers pe euristic.",
+      "Dacă poți spune de ce ești de acord fără să repeți un argument, probabil te-ai luat după o regulă scurtă.",
     design:
-      "Pentru o decizie grea, ridică implicarea: o întrebare care cere răspunsul tău. Pentru una ușoară, un indiciu clar e suficient.",
+      "Pune întâi argumentul tare: și în testul din 2016 a convins mai mult decât cel slab. Pentru o decizie grea, ridică implicarea: o întrebare care cere răspunsul tău. Pentru una ușoară, la cineva fără o părere, un indiciu clar poate ajunge.",
     refuse:
       "Nu umfla lungimea sau statutul ca să înlocuiești argumentul. Euristica mincinoasă e o scurtătură falsă.",
     limits:
-      "Nu e identic cu ELM. Chaiken permite ambele moduri simultan. Efectele depind de pragul de încredere al omului.",
+      "N-am găsit o repetare a experimentelor lui Chaiken. Testele mari au încercat ideea generală, nu simpatia pentru vorbitor sau lungimea mesajului. Nu e identic cu modelul rutei centrale și periferice: Chaiken permite ambele moduri simultan. Efectele depind de pragul de încredere al omului.",
     tags: ["chaiken", "euristic", "sistematic", "implicare", "sursa"],
     related: ["ruta-periferica", "autoritate", "norme-dovada", "pretext-gol"],
   },
@@ -113,20 +113,20 @@ export const part12: Entry[] = [
     title: "Gândești spre concluzia dorită",
     kicker: "Kunda · 1990",
     summary:
-      "Motivația schimbă ce strategii folosești. Dacă vrei să fii corect, cauți ce e potrivit. Dacă vrei o concluzie anume, cauți ce o susține. Dar trebuie să poți justifica.",
+      "Motivația schimbă ce strategii folosești. Dacă vrei să fii corect, cauți ce e potrivit. Dacă vrei o concluzie anume, cauți ce o susține. Kunda adaugă o limită: te oprești unde nu mai poți justifica.",
     mechanism:
-      "Nu e auto-amăgire oarbă. E selecție de dovezi și de reguli care duc unde vrei, atâta timp cât justificarea pare rezonabilă. Când justificarea e prea slabă, motivația nu trece.",
+      "După Kunda, nu e auto-amăgire oarbă. E selecție de dovezi și de reguli care duc unde vrei, atâta timp cât justificarea pare rezonabilă. Când justificarea e prea slabă, motivația nu trece.",
     substrate:
       "Acces la memorie și evaluare de argumente, ambele părtinitoare de scop. Nu un circuit separat de «minciună».",
     evidence:
-      "Kunda, Psychological Bulletin, 1990, 108:480–498. Recenzie largă. Oamenii ajung mai des la concluzia dorită, dar sunt constrânși de capacitatea de a construi o justificare care arată rezonabilă. Distinge motivația de acuratețe de cea direcțională.",
+      "Kunda, Psychological Bulletin, 1990, 108:480–498. Recenzie largă. Oamenii ajung mai des la concluzia dorită, dar sunt opriți de cât pot să justifice în mod rezonabil. Deosebește dorința de a fi corect de dorința de a ajunge la o concluzie anume. O sinteză din 2019, cu 51 de experimente și peste 18.000 de oameni, a confirmat partea principală: aceeași informație e notată mai bine când îți susține tabăra. Efectul e modest (r = 0,245) și aproape la fel la liberali și la conservatori. În 2026 (am citit rezumatul), 1.411 adulți puși la întâmplare într-o tabără au acceptat și ei mai ușor ce îi convenea.",
     signature:
       "Argumentele apar după concluzie. Și par bune, pentru că au fost alese ca să pară bune.",
     recognize: "Dacă schimbi standardul de dovadă după ce afli concluzia, e raționament motivat.",
     design: "Pune standardul înainte de date. Sau cere justificarea înainte de vot.",
     refuse: "Nu oferi doar justificările care duc unde vrei tu. Asta e selecție, nu argument.",
     limits:
-      "Multe efecte pot fi recitite ca prioruri cognitive, nu ca motivație. Kunda argumentează că ambele există. Nu orice dezacord e motivat.",
+      "Efectul e modest și nu apare la orice subiect: în 2022, 1.500 de americani au citit cifre despre COVID-19 și nu s-a văzut niciun semn că le-ar fi răstălmăcit după tabără (am citit rezumatul). Partea cu „trebuie să poți justifica” vine din recenzia lui Kunda, nu din studiile adăugate aici. Uneori omul judecă după ce credea deja, nu după ce își dorește. Kunda spune că ambele există. Nu orice dezacord e motivat.",
     tags: ["kunda", "motivat", "justificare", "concluzie", "acuratete"],
     related: ["ratiune-identitara", "confirmare", "disonanta"],
     protocols: [

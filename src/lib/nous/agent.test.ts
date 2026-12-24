@@ -197,8 +197,9 @@ describe("creierul", () => {
     assert.match(stroop.reply, /110,3/);
     assert.match(stroop.reply, /Stroop/);
     const history = readTurn("ce e goebbels");
-    assert.match(history.reply, /Fără N de laborator/);
-    assert.match(history.reply, /Nu e un studiu despre minister/);
+    // Ce a făcut e istorie, fără oameni numărați; cât a mers s-a numărat la alegeri.
+    assert.match(history.reply, /Fără N de laborator: Doob/);
+    assert.match(history.reply, /2,9 puncte procentuale/);
     assert.doesNotMatch(history.reply, /„ce e goebbels”/);
     const loop = readTurn("ce e bucla deschisă");
     assert.match(loop.reply, /0,99/);
@@ -263,8 +264,9 @@ describe("creierul", () => {
     assert.match(echo.reply, /10,1/);
     assert.doesNotMatch(echo.reply, /15%/);
     const prospect = readTurn("ce e teoria prospectului");
-    assert.doesNotMatch(prospect.reply, /de două ori/);
-    assert.match(prospect.reply, /72%/);
+    // „De două ori” se spune doar cu cifra ei și cu sinteza care a găsit mai puțin.
+    assert.match(prospect.reply, /de două ori[^.]*: 1,955[^]*1,31/);
+    assert.match(prospect.reply, /4\.098 de oameni din 19 țări/);
     const asian = readTurn("ce e problema asiatica");
     assert.match(asian.reply, /600 de vieți/);
     assert.doesNotMatch(asian.reply, /600 de oameni/);
@@ -475,7 +477,7 @@ describe("creierul", () => {
     assert.match(pygmalionAsk.reply, /3,80|3.80/);
     assert.match(pygmalionAsk.reply, /0,11/);
     const helplessAsk = readTurn("ce e neajutorarea invatata");
-    assert.match(helplessAsk.reply, /48,22/);
+    assert.match(helplessAsk.reply, /96 de studenți, trei grupuri/);
     assert.match(helplessAsk.reply, /câini|caini/);
     const noceboAsk = readTurn("ce e nocebo");
     assert.match(noceboAsk.reply, /Wood/);
@@ -594,13 +596,14 @@ describe("creierul", () => {
     const wohl = readTurn("ce e wohl");
     assert.match(wohl.reply, /parasocial|Horton/);
     const warmke = readTurn("ce e warmke");
-    assert.match(warmke.reply, /Grandstanding/);
+    assert.match(warmke.reply, /Morala spusă ca să fii văzut bine/);
     const godden = readTurn("ce e godden");
     assert.match(godden.reply, /Memorie și context|Godden/);
     const mochon = readTurn("ce e mochon");
     assert.match(mochon.reply, /0,78/);
     const operant = readTurn("ce e conditionare operanta");
-    assert.match(operant.reply, /Matthews/);
+    // Întâi refacerea pe oameni, apoi studiul de la care a pornit.
+    assert.match(operant.reply, /James, O'Malley/);
     assert.match(operant.reply, /Ferster/);
     const limitSleep = readTurn("limita somn");
     assert.match(limitSleep.reply, /Sunt mai multe/);
@@ -842,9 +845,8 @@ describe("creierul", () => {
     assert.match(munzen.reply, /Fără N|nu e un studiu/);
     const goebbelsAsk = readTurn("ce e goebbels");
     assert.match(goebbelsAsk.reply, /Fără N/);
-    assert.match(goebbelsAsk.reply, /40 de studenți/);
-    assert.match(goebbelsAsk.reply, /3,53/);
-    assert.match(goebbelsAsk.reply, /Nu e un studiu despre minister/);
+    assert.match(goebbelsAsk.reply, /peste 850 de districte din Germania/);
+    assert.match(goebbelsAsk.reply, /Cât de sigur: are efect mic\./);
   });
 
   it("legile din manualul citit au fișă, cu cifra din sursă", () => {
