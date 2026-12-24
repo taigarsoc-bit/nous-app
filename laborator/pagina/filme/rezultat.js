@@ -44,7 +44,6 @@ function secScoreF(doc, live) {
  ${P ? `<div class="meter"><div class="lab">Panel simulat <span class="tag sim">nu sunt oameni reali</span></div><div class="big">${esc(P.click)} din ${esc(P.n)}</div><div class="small">ar apăsa pe film. ${P.click ? `Dintre ei, ${pct(fnum(P.r30))} mai sunt la 0:30 și ${pct(fnum(P.end))} ajung la capăt.` : ""} Pe filme lungi panelul n-a fost verificat niciodată: nu te baza pe el.</div></div>` : ""}</div>`;
 }
 /* ce n-a venit întreg se spune chiar unde se citește, nu doar la pași */
-const AGAIN = (doc) => (doc.analysis?.partial ? "Continuă analiza" : "Reia ce a picat");
 const halfNote = (doc, live, t) =>
   `<p class="honest small"><b>${t}</b>${!live && canRetry(doc) ? ` Se reia din butonul „${AGAIN(doc)}”, de sus.` : ""}</p>`;
 /* propoziția din sfat e schimbată în textul nou sau a rămas cum era */
@@ -757,7 +756,17 @@ const saveNote = (A, doc) => {
 /* analizele mai vechi ale aceluiași film sau clip: se citesc doar când omul le cere */
 const oldBar = (doc) =>
   doc.old
-    ? `<div class="honest small"><b>Asta e o analiză mai veche${doc.analysis?.at ? ", din " + esc(doc.analysis.at) : ""}.</b> ${isFilm(doc) && doc.analysis?.partial ? `S-a oprit la jumătate; n-a apucat: ${esc(againWhat(doc))}. ` : ""}${isFilm(doc) && typedF(doc) ? "Cifrele de la YouTube scrise și nesalvate te așteaptă la cea nouă. " : ""}<button class="ghost" data-old-close>Înapoi la cea nouă</button></div>`
+    ? `<div class="honest small"><b>Asta e o analiză mai veche${doc.analysis?.at ? ", din " + esc(doc.analysis.at) : ""}.</b> ${
+        doc.analysis?.partial && !isAd(doc)
+          ? `S-a oprit la jumătate; n-a apucat: ${esc(
+              isFilm(doc)
+                ? againWhat(doc)
+                : failedParts(doc)
+                    .map((k) => clipStep(doc, k))
+                    .join(", "),
+            )}. `
+          : ""
+      }${isFilm(doc) && typedF(doc) ? "Cifrele de la YouTube scrise și nesalvate te așteaptă la cea nouă. " : ""}<button class="ghost" data-old-close>Înapoi la cea nouă</button></div>`
     : "";
 const oldBox = (doc, live) =>
   live || doc.old || !S.db

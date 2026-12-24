@@ -589,7 +589,41 @@ const STEPS = [
 const STEP_NAME = Object.fromEntries(STEPS);
 /* ce se cere din nou, spus pe nume: la varianta nouă poate lipsi doar o parte */
 const clipStep = (doc, k) =>
-  (k === "rewrite" && CLIP_DUE[doc.analysis?.rewrite?.due]) || STEP_NAME[k];
+  (k === "rewrite" &&
+    clipOwed(doc.analysis?.rewrite)
+      .map((x) => CLIP_DUE[x] || CLIP_LACK[x])
+      .join(", ")) ||
+  STEP_NAME[k];
+/* numele butonului de reluare, același la clipuri și la filme */
+const AGAIN = (doc) => (doc.analysis?.partial ? "Continuă analiza" : "Reia ce a picat");
+/* copia salvată la jumătate: pașii nefăcuți rămân de reluat; more = ce a venit deja dintr-un pas neterminat */
+const RUN_C = ["sheet", "judge", "psych", "advice", "rewrite", "panel"];
+function halfClip(doc, more) {
+  const d = JSON.parse(JSON.stringify(doc));
+  Object.assign(d.analysis, JSON.parse(JSON.stringify(more || {})), { partial: true });
+  for (const k of RUN_C) {
+    const x = d.analysis.state[k];
+    if (!x || x.s === "run")
+      d.analysis.state[k] = { s: "err", m: "analiza s-a oprit înainte de pasul ăsta" };
+  }
+  delete d.analysis.state.save;
+  fitClip(d);
+  return d;
+}
+/* documentul are cel mult 256 KB: se scurtează întâi explicațiile, niciodată textul omului */
+function fitClip(doc) {
+  const A = doc.analysis,
+    size = () => new Blob([JSON.stringify(doc)]).size,
+    each = (list, f) => (Array.isArray(list) ? list : []).filter(isObj).forEach(f);
+  for (const trim of [
+    () => each(A.panel?.personas, (p) => (p.why = cut(p.why, 30))),
+    () => each(A.psych?.items, (x) => (x.cum = cut(x.cum, 60))),
+    () => A.panel && (A.panel.personas = []),
+  ]) {
+    if (size() < 240000) return;
+    trim();
+  }
+}
 /* Câte cereri face o analiză; un test o compară cu cele făcute de-adevăratelea. Fișa și regulile citite, legile, sfaturile,
    apoi la varianta nouă variantele, de două ori deodată, alegerea, varianta de filmat, a doua citire și fișa, iar la urmă
    spectatorii. */
@@ -1009,7 +1043,7 @@ function failedParts(doc) {
   if (isObj(A.psych) && Array.isArray(A.psych.failed) && A.psych.failed.length) o.push("psych");
   else if (s.psych?.s === "err" || (!isObj(A.psych) && s.psych?.s !== "skip")) o.push("psych");
   if (s.advice?.s === "err") o.push("advice");
-  if (s.rewrite?.s === "err") o.push("rewrite");
+  if (s.rewrite?.s === "err" || clipOwed(A.rewrite).length) o.push("rewrite");
   if (isObj(A.panel) && Array.isArray(A.panel.missing) && A.panel.missing.length) o.push("panel");
   else if (s.panel?.s === "err") o.push("panel");
   if (s.calib?.s === "err" && !latestCal()) o.push("calib");

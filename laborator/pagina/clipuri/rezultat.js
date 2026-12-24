@@ -577,7 +577,8 @@ async function submitClip() {
   renderResult(doc, true);
   toTop();
   let saved = false,
-    aborted = false;
+    aborted = false,
+    half = "";
   try {
     let lim = null;
     try {
@@ -687,45 +688,13 @@ async function submitClip() {
       setChk();
     }
     upd("seen", secSeen(doc, true));
-    /* 2 regulile generale, 3 fișa (cu imaginile), 4 psihologia, 5 datele tale, 6 sfaturile, 7 spectatorii */
-    stepRules(ctx);
-    await stepSheet(ctx);
-    await stepJudge(ctx);
-    applyLoop(ctx);
-    upd("rules", secRules(doc, true));
-    await stepPsych(ctx);
-    stepEvid(ctx);
-    await stepAdvice(ctx);
-    await stepRewrite(ctx);
-    await stepPanel(ctx);
-    /* 8 salvarea (înainte de calibrare, ca o calibrare lungă să nu țină clipul nesalvat) */
-    st("save", "run");
-    try {
-      if (S.assets && ctx.frames?.length) {
-        try {
-          const t = await S.assets.upload(ctx.frames[0].blob);
-          doc.thumb = t.id;
-        } catch {}
-        try {
-          const cs = await contactSheet(ctx.frames);
-          if (cs) {
-            const u = await S.assets.upload(cs);
-            doc.contactSheet = u.id;
-          }
-        } catch {}
-        if (ctx.pack) {
-          try {
-            const ids = [];
-            for (const b of ctx.pack.blobs) {
-              const u = await S.assets.upload(b);
-              ids.push(u.id);
-            }
-            doc.vision = { ids, frames: ctx.pack.frames, note: ctx.pack.note };
-          } catch {}
-        }
-      }
-      if (!S.db) throw { message: "baza de date nu e disponibilă" };
-      let kept = "";
+    await clipPics(doc, ctx);
+    /* Ce era sub același nume se pune deoparte înainte de prima salvare; de aici încolo, ce vine se salvează după fiecare pas, ca o
+       pagină închisă să nu piardă ce s-a plătit deja. */
+    let kept = "",
+      ready = false,
+      over = false;
+    const before = async () => {
       const ex = await S.db.doc("clips/" + slug).get();
       if (ex.exists) {
         const o = ex.data() || {};
@@ -733,59 +702,80 @@ async function submitClip() {
         const ol = (Array.isArray(o.links) ? o.links : []).filter(isObj);
         doc.links = ol.concat(doc.links.filter((l) => !ol.some((x) => x.url === l.url)));
         if (Array.isArray(o.analysisHistory)) doc.analysisHistory = o.analysisHistory;
+        if (o.lessons != null) doc.lessons = o.lessons;
         if (!doc.thumb && o.thumb) doc.thumb = o.thumb;
         if (doc.dur == null && o.dur != null) doc.dur = o.dur;
+        kept = "; cifrele reale de dinainte au rămas";
         if (isObj(o.analysis)) {
-          await S.db
-            .doc(
-              "analyses/" +
-                slug +
-                "-" +
-                String(o.analysis.atISO || Date.now())
-                  .replace(/[^0-9]/g, "")
-                  .slice(0, 14),
-            )
-            .set({
-              slug,
-              at: o.analysis.at || "",
-              atISO: o.analysis.atISO || "",
-              analysis: o.analysis,
-              sheet: o.sheet || null,
-              script: o.script || null,
-              savedAt: new Date().toISOString(),
-            });
-          kept = "; cifrele reale de dinainte au rămas, analiza veche e păstrată în istoric";
-        } else kept = "; cifrele reale de dinainte au rămas";
+          await clipArchive({ ...o, slug });
+          over = true;
+          kept += ", analiza veche e păstrată în istoric";
+        }
       } else
         doc.real = {
           note: posted
             ? "Așteaptă cifrele reale (48 h și 7 zile)."
             : "Ciornă: nu e postată, deci nu are cifre.",
         };
-      const prev = A.state.save;
+      ready = true;
+    };
+    /* După prima salvare, cifrele reale și lecțiile le poate scrie și altcineva cât încă se lucrează aici: nu le mai atinge. */
+    let there = false;
+    const write = async (d) => {
+      const { real, lessons, ...rest } = d;
+      if (there) await clipWrite(slug, rest);
+      else
+        await S.db
+          .doc("clips/" + slug)
+          .set(
+            JSON.parse(JSON.stringify({ ...rest, real, ...(lessons != null ? { lessons } : {}) })),
+          );
+      there = true;
+    };
+    if (S.db)
+      try {
+        await before();
+      } catch (err) {
+        midSave(ctx, err);
+      }
+    if (ready)
+      ctx.keep = async (more) => {
+        /* peste o analiză dinainte se scrie abia când are ce să-i ia locul */
+        if (over && !more && !clipBegan(A)) return;
+        try {
+          await write(halfClip(doc, more));
+          half = HALF_OK;
+          midSave(ctx);
+        } catch (err) {
+          if (half) half = PART_OK;
+          midSave(ctx, err);
+        }
+      };
+    /* 2 regulile generale, 3 fișa (cu imaginile), 4 psihologia, 5 datele tale, 6 sfaturile, 7 spectatorii */
+    await runClip(ctx);
+    /* 8 salvarea (înainte de calibrare, ca o calibrare lungă să nu țină clipul nesalvat) */
+    st("save", "run");
+    try {
+      if (!S.db) throw { message: "baza de date nu e disponibilă" };
+      if (!ready) await before();
+      fitClip(doc);
       A.state.save = { s: "ok", m: `salvat ca „${slug}”${kept}` };
       try {
-        await S.db.doc("clips/" + slug).set(doc);
+        await write(doc);
       } catch (err) {
-        A.state.save = prev;
+        A.state.save = null;
         throw err;
       }
       saved = true;
       setStep("save", "ok", A.state.save.m);
     } catch (err) {
-      st(
-        "save",
-        "err",
-        "nu s-a salvat: " +
-          (err.message || err.code || "") +
-          ". Rezultatul rămâne doar pe ecran, până reîncarci pagina.",
-      );
+      st("save", "err", notSaved(err, half));
     }
     /* 9 verificarea panelului, o singură dată pentru fiecare variantă de panel */
     await stepCalib(ctx);
     if (saved) {
       try {
-        await S.db.doc("clips/" + slug).update({ analysis: A });
+        await clipWrite(slug, { analysis: A });
       } catch (err) {}
     }
     upd("panel", secPanel(doc, true));
@@ -801,6 +791,67 @@ async function submitClip() {
     } else renderResult(doc, false);
   }
 }
+
+/* pașii la rând; după fiecare, ce e gata se salvează */
+async function runClip(ctx) {
+  const keep = () => ctx.keep?.();
+  stepRules(ctx);
+  await keep();
+  await stepSheet(ctx);
+  await keep();
+  await stepJudge(ctx);
+  applyLoop(ctx);
+  if (ctx.live) upd("rules", secRules(ctx.doc, true));
+  await keep();
+  await stepPsych(ctx);
+  stepEvid(ctx);
+  await keep();
+  await stepAdvice(ctx);
+  await keep();
+  await stepRewrite(ctx);
+  await keep();
+  await stepPanel(ctx);
+}
+const clipBegan = (A) => RUN_C.some((k) => A.state?.[k]?.s === "ok");
+/* cadrele, salvate înainte de cererile lungi: o reluare are nevoie de ele, iar videoul nu se mai poate citi după ce închizi pagina */
+async function clipPics(doc, ctx) {
+  if (!S.assets || !ctx.frames?.length) return;
+  try {
+    doc.thumb = (await S.assets.upload(ctx.frames[0].blob)).id;
+  } catch {}
+  try {
+    const cs = await contactSheet(ctx.frames);
+    if (cs) doc.contactSheet = (await S.assets.upload(cs)).id;
+  } catch {}
+  if (ctx.pack)
+    try {
+      const ids = [];
+      for (const b of ctx.pack.blobs) ids.push((await S.assets.upload(b)).id);
+      doc.vision = { ids, frames: ctx.pack.frames, note: ctx.pack.note };
+    } catch {}
+}
+/* analiza dinainte, cu textul ei, la „Analize mai vechi” */
+const clipArchive = (o) =>
+  S.db.doc("analyses/" + oldId(o.slug, o.analysis)).set({
+    slug: o.slug,
+    at: o.analysis.at || "",
+    atISO: o.analysis.atISO || "",
+    analysis: o.analysis,
+    sheet: o.sheet || null,
+    script: o.script || null,
+    raw: o.raw || "",
+    input: { by: o.by || null, notes: o.notes || null },
+    savedAt: new Date().toISOString(),
+  });
+/* Un update se unește cu ce era, și înăuntrul analizei: ce nu mai e în cea nouă (semnul că s-a oprit la jumătate, lista de lipsuri)
+   ar rămâne din cea veche. De aceea se citește documentul de acum și se scrie întreg, cu câmpurile astea înlocuite; cifrele reale și
+   lecțiile, scrise poate între timp de altcineva, rămân cum sunt în bază. */
+async function putWhole(path, up) {
+  const now = await S.db.doc(path).get();
+  if (!now.exists) throw { code: "not_found", message: "analiza nu mai e în bază" };
+  await S.db.doc(path).set({ ...now.data(), ...JSON.parse(JSON.stringify(up)) });
+}
+const clipWrite = (slug, up) => putWhole("clips/" + slug, up);
 
 /* ---------- reluarea: ce a picat, sau o analiză veche refăcută cu versiunea nouă (fără să mai încarci clipul) ---------- */
 document.addEventListener("click", (e) => {
@@ -893,70 +944,56 @@ async function rerun(src, mode) {
           ? "cadrele sunt salvate, dar aici Claude nu poate primi imagini: se judecă doar scriptul"
           : "n-am cadre salvate: se judecă doar scriptul",
     );
-  let ok = false;
+  const all = mode === "all" || !old,
+    /* ce se scrie în bază; restul documentului rămâne cum e acolo */
+    fields = (d) => ({
+      analysis: d.analysis,
+      sheet: d.sheet ?? null,
+      ...(Array.isArray(d.applied) ? { applied: d.applied } : {}),
+      ...(all
+        ? Object.fromEntries(
+            ["script", "s1", "words", "sentences", "by", "notes"].map((k) => [k, d[k] ?? null]),
+          )
+        : {}),
+    });
+  let ok = false,
+    back = false,
+    half = "";
   try {
     if (!chk.n) throw { message: "clipul nu are script salvat" };
-    if (mode === "all") {
-      stepRules(ctx);
-      await stepSheet(ctx);
-      applyLoop(ctx);
-      await stepJudge(ctx);
-      await stepPsych(ctx);
-      stepEvid(ctx);
-      await stepAdvice(ctx);
-      await stepRewrite(ctx);
-      await stepPanel(ctx);
-    } else {
-      const f = failedParts(doc);
-      if (f.includes("sheet")) await stepSheet(ctx);
-      if (f.includes("judge")) await stepJudge(ctx);
-      const sheetBack = f.includes("sheet") && A.state.sheet?.s === "ok";
-      if (sheetBack) applyLoop(ctx);
-      if (f.includes("psych"))
-        await stepPsych(
-          ctx,
-          isObj(A.psych) && Array.isArray(A.psych.failed) && A.psych.failed.length
-            ? A.psych.failed
-            : null,
-        );
-      const psyBack = f.includes("psych") && A.state.psych?.s === "ok";
-      if (sheetBack) stepEvid(ctx);
-      else ctx.evLines = evidenceFor(doc.sheet || null, doc.kind, chk.total).lines;
-      const advRan = f.includes("advice") || sheetBack || psyBack;
-      if (advRan) await stepAdvice(ctx);
-      if (f.includes("rewrite") || (advRan && A.state.advice?.s === "ok"))
-        await stepRewrite(ctx, !advRan);
-      if (f.includes("panel"))
-        await stepPanel(
-          ctx,
-          isObj(A.panel) &&
-            A.panel.pers === PERS_VERSION &&
-            Array.isArray(A.panel.missing) &&
-            A.panel.missing.length
-            ? A.panel.missing
-            : null,
-        );
-    }
+    if (all && old)
+      try {
+        await clipArchive({ ...src, slug: doc.slug, analysis: old });
+      } catch (err) {
+        throw {
+          back: true,
+          message: `Analiza n-a pornit: cea dinainte nu s-a putut pune la „Analize mai vechi” (${whyF(err)}), iar peste ea nu scriu. A rămas cum era.`,
+        };
+      }
+    ctx.keep = async (more) => {
+      if (all && old && !more && !clipBegan(A)) return;
+      try {
+        const h = halfClip(doc, more);
+        /* reluarea unui pas nu face dintr-o analiză terminată una oprită la jumătate */
+        if (!all && !old.partial) delete h.analysis.partial;
+        await clipWrite(doc.slug, fields(h));
+        half = HALF_OK;
+        midSave(ctx);
+      } catch (err) {
+        if (half) half = PART_OK;
+        midSave(ctx, err);
+      }
+    };
+    if (all) {
+      await runClip(ctx);
+      if (old && !clipBegan(A))
+        throw {
+          back: true,
+          message: `Claude n-a răspuns la niciun pas (${ctx.rl === "cancelled" ? "ai oprit-o tu" : ctx.rl ? "ai atins limita de folosire; încearcă mai târziu" : "legătura cu el nu merge acum"}), deci a rămas analiza dinainte.`,
+        };
+    } else await resumeClip(ctx);
     ctx.st("save", "run");
-    if (mode === "all" && old)
-      await S.db
-        .doc(
-          "analyses/" +
-            doc.slug +
-            "-" +
-            String(old.atISO || Date.now())
-              .replace(/[^0-9]/g, "")
-              .slice(0, 14),
-        )
-        .set({
-          slug: doc.slug,
-          at: old.at || "",
-          atISO: old.atISO || "",
-          analysis: old,
-          sheet: src.sheet || null,
-          script: src.script || null,
-          savedAt: new Date().toISOString(),
-        });
+    delete A.partial;
     A.state.save = {
       s: "ok",
       m:
@@ -964,39 +1001,59 @@ async function rerun(src, mode) {
           ? "analiza nouă e salvată; cea veche e păstrată în istoric"
           : "reluat și salvat",
     };
-    const up = { analysis: A, sheet: doc.sheet ?? null };
-    if (Array.isArray(doc.applied)) up.applied = doc.applied;
-    if (mode === "all")
-      Object.assign(up, {
-        script: doc.script,
-        s1: doc.s1,
-        words: doc.words,
-        sentences: doc.sentences,
-      });
-    await S.db.doc("clips/" + doc.slug).update(up);
+    fitClip(doc);
+    await clipWrite(doc.slug, fields(doc));
     ok = true;
     setStep("save", "ok", A.state.save.m);
-    if (mode === "all" || failedParts(src).includes("calib")) await stepCalib(ctx);
+    if (all || old.partial || failedParts(src).includes("calib")) await stepCalib(ctx);
     try {
-      await S.db.doc("clips/" + doc.slug).update({ analysis: A });
+      await clipWrite(doc.slug, { analysis: A });
     } catch {}
   } catch (err) {
-    ctx.st(
-      "save",
-      "err",
-      "nu s-a salvat: " +
-        (err.message || err.code || "") +
-        ". Rezultatul nou rămâne doar pe ecran, până reîncarci pagina; cel vechi a rămas salvat.",
-    );
+    if (err?.back) {
+      back = true;
+      S.flash = { slug: doc.slug, m: err.message };
+    } else ctx.st("save", "err", notSaved(err, half || OLD_OK));
   } finally {
     S.running = false;
     S.noCache = false;
     if (btn) btn.disabled = !S.canEdit;
     if (ok) S.clips = S.clips.map((c) => (c.slug === doc.slug ? { ...c, ...doc } : c));
-    S.unsaved = ok ? null : doc;
-    if (!ok) S.pick = null;
-    renderResult(doc, false);
+    S.unsaved = ok || back ? null : doc;
+    if (!ok) S.pick = back ? doc.slug : null;
+    renderResult(back ? src : doc, false);
   }
+}
+/* Doar ce a picat. Un pas gata nu se mai cere, chiar dacă lângă el a venit între timp altceva; sfaturile se refac doar dacă
+   pasul pe care se sprijină lipsea cu totul, iar varianta nouă doar dacă are și ea problema găsită abia acum. */
+async function resumeClip(ctx) {
+  const { A, doc, chk } = ctx,
+    f = failedParts(doc),
+    has = (k) => f.includes(k),
+    gone = (k) => (k === "sheet" ? !isObj(doc.sheet) : !A.psych?.items?.length),
+    lost = ["sheet", "psych"].filter((k) => has(k) && gone(k)),
+    keep = () => ctx.keep?.();
+  if (!(A.rules || []).length) stepRules(ctx);
+  if (has("sheet")) await stepSheet(ctx);
+  await keep();
+  if (has("judge")) await stepJudge(ctx);
+  const sheetBack = has("sheet") && A.state.sheet?.s === "ok";
+  if (sheetBack || A.partial) applyLoop(ctx);
+  await keep();
+  if (has("psych")) await stepPsych(ctx, A.psych?.failed?.length ? A.psych.failed : null);
+  if (sheetBack || A.partial) stepEvid(ctx);
+  else ctx.evLines = evidenceFor(doc.sheet || null, doc.kind, chk.total).lines;
+  await keep();
+  if (has("advice") || lost.some((k) => A.state[k]?.s === "ok" || !gone(k))) await stepAdvice(ctx);
+  await keep();
+  if (has("rewrite")) await stepRewrite(ctx, true);
+  if (clipStale(A) && !clipOwed(A.rewrite).length) await stepRewrite(ctx);
+  await keep();
+  if (has("panel"))
+    await stepPanel(
+      ctx,
+      A.panel?.pers === PERS_VERSION && A.panel.missing?.length ? A.panel.missing : null,
+    );
 }
 
 /* ---------- butoanele textului nou ---------- */
@@ -1131,6 +1188,6 @@ function retryBar(doc) {
   const f = failedParts(doc);
   const old = isOldAnalysis(doc);
   if (!f.length && !old) return "";
-  return `<div class="honest small"><div class="row">${old ? `<button class="acc" data-rerun="all" data-slug="${esc(doc.slug)}">Analizează din nou cu regulile generale și psihologia</button>` : `<button class="ghost" data-rerun="failed" data-slug="${esc(doc.slug)}">Reia ce a picat: ${esc(f.map((x) => clipStep(doc, x)).join(", "))}</button>`}</div>
- <p style="margin:6px 0 0">${old ? "Analiza asta e făcută cu versiunea veche: regulile de dinainte și fără psihologia lege cu lege. Reanalizarea folosește scriptul și cadrele salvate, deci nu trebuie să încarci clipul din nou; analiza veche rămâne în istoric. Folosește din limitele tale Claude, cam " + clipCalls() + " cereri" + (latestCal() ? "." : ", iar prima dată cu panelul nou încă vreo 10, pentru verificarea lui pe clipurile vechi.") : `Claude n-a răspuns la tot. Reluarea folosește același script${(isObj(doc.vision) && Array.isArray(doc.vision.ids) && doc.vision.ids.length) || doc.contactSheet ? (S.imgLim && !S.imgLim.images ? ", fără imagini (aici Claude nu poate primi imagini)" : " și imaginile salvate, cât încap aici") : ", fără imagini (n-au fost salvate)"} și cere din nou doar ce lipsește, plus pașii care depind de el.`}</p></div>`;
+  return `<div class="honest small"><div class="row">${old ? `<button class="acc" data-rerun="all" data-slug="${esc(doc.slug)}">Analizează din nou cu regulile generale și psihologia</button>` : `<button class="ghost" data-rerun="failed" data-slug="${esc(doc.slug)}">${AGAIN(doc)}: ${esc(f.map((x) => clipStep(doc, x)).join(", "))}</button>`}</div>
+ <p style="margin:6px 0 0">${old ? "Analiza asta e făcută cu versiunea veche: regulile de dinainte și fără psihologia lege cu lege. Reanalizarea folosește scriptul și cadrele salvate, deci nu trebuie să încarci clipul din nou; analiza veche rămâne în istoric. Folosește din limitele tale Claude, cam " + clipCalls() + " cereri" + (latestCal() ? "." : ", iar prima dată cu panelul nou încă vreo 10, pentru verificarea lui pe clipurile vechi.") : `${doc.analysis?.partial ? "Analiza s-a oprit la jumătate; ce era gata e aici." : "Claude n-a răspuns la tot."} Reluarea folosește același script${(isObj(doc.vision) && Array.isArray(doc.vision.ids) && doc.vision.ids.length) || doc.contactSheet ? (S.imgLim && !S.imgLim.images ? ", fără imagini (aici Claude nu poate primi imagini)" : " și imaginile salvate, cât încap aici") : ", fără imagini (n-au fost salvate)"} și cere doar ce lipsește; ce e gata rămâne.`}</p></div>`;
 }

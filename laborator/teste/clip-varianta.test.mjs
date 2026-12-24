@@ -16,12 +16,14 @@ const P = fromPage([
   "clipLeftOut",
   "clipMax",
   "clipOmul",
+  "clipOwed",
   "clipPlus",
   "clipPut",
   "clipReadAgain",
   "clipShow",
   "clipVote",
   "failedParts",
+  "halfClip",
   "judgePrompt",
   "mkCtx",
   "readClip",
@@ -678,13 +680,65 @@ describe("variantele din două cereri deodată și fișa clipului", () => {
     );
     assert.equal(ctx.A.rewrite.fisa.ramane, FISA.ramane);
   });
-  it("fără fișă clipul nou rămâne, iar la reluare nu se cere nimic în plus", async () => {
-    for (const code of ["upstream_error", "rate_limited"]) {
+  it("fără fișă clipul nou rămâne, pasul o spune, iar la reluare se cere doar ea", async () => {
+    for (const code of ["upstream_error", "rate_limited", "cancelled"]) {
       const ctx = clip();
       await run(ctx, answers({ fisa: { code } }));
-      assert.deepEqual([ctx.A.state.rewrite.s, ctx.A.rewrite.fisa], ["ok", null], code);
+      const had = JSON.stringify(ctx.A.rewrite.items);
+      assert.deepEqual([ctx.A.state.rewrite.s, ctx.A.rewrite.fisa], ["err", null], code);
+      assert.match(ctx.A.state.rewrite.m, /varianta nouă e gata; mai lipsește de ce prinde/);
+      assert.ok(P.failedParts(ctx.doc).includes("rewrite"), code);
+      delete ctx.rl;
+      assert.deepEqual(await run(ctx, answers(), true), ["fisa"]);
+      assert.equal(ctx.A.state.rewrite.s, "ok");
+      assert.equal(JSON.stringify(ctx.A.rewrite.items), had);
+      assert.deepEqual([ctx.A.rewrite.fisa.prinde, ctx.A.rewrite.lack], [FISA.prinde, []]);
       assert.ok(!P.failedParts(ctx.doc).includes("rewrite"), code);
     }
+  });
+  it("dacă a doua citire nu vine, varianta nu trece drept citită, iar reluarea cere doar citirea", async () => {
+    for (const judecata of [{ code: "upstream_error" }, "nu e JSON"]) {
+      const ctx = clip();
+      await run(ctx, answers({ judecata }));
+      const R = ctx.A.rewrite;
+      assert.deepEqual([ctx.A.state.rewrite.s, R.plus, R.lack], ["err", null, ["citire"]]);
+      assert.match(
+        P.clipPlus(R, new Map(), false),
+        /N-am apucat să caut ce am pus în plus față de tine\.<\/b> Citește-l tu întâi/,
+      );
+      assert.deepEqual(await run(ctx, answers(), true), ["judecata"]);
+      assert.equal(ctx.A.state.rewrite.s, "ok");
+      assert.deepEqual(
+        ctx.A.rewrite.plus.map((x) => x.t),
+        ["se topește izolația"],
+      );
+      assert.doesNotMatch(P.clipPlus(ctx.A.rewrite, new Map(), false), /N-am apucat/);
+    }
+  });
+  it("limita la a doua citire le lasă pe amândouă de cerut, nu și textul", async () => {
+    const ctx = clip(),
+      limit = { code: "rate_limited" };
+    await run(ctx, answers({ judecata: limit, fisa: limit }));
+    assert.deepEqual(ctx.A.rewrite.lack, ["citire", "fisa"]);
+    delete ctx.rl;
+    assert.deepEqual((await run(ctx, answers(), true)).sort(), ["fisa", "judecata"]);
+    assert.deepEqual(P.failedParts(ctx.doc).includes("rewrite"), false);
+  });
+  it("o analiză salvată ca reușită, dar fără fișă sau fără citire, le poate cere", () => {
+    const done = {
+      alts: [],
+      due: "",
+      items: [{ s: "x", schimbat: true }],
+      fisa: { pasi: [] },
+      plus: [],
+    };
+    assert.deepEqual(P.clipOwed(done), []);
+    assert.deepEqual(P.clipOwed({ ...done, fisa: null }), ["fisa"]);
+    assert.deepEqual(P.clipOwed({ ...done, plus: null, judged: false }), ["citire"]);
+    // Textul autorului, neschimbat, n-are ce citi; una de dinainte de fișă avea pași; una de dinainte de alegere e gata.
+    assert.deepEqual(P.clipOwed({ ...done, plus: null, items: [{ s: "x" }] }), []);
+    assert.deepEqual(P.clipOwed({ ...done, fisa: null, cap: [{ m: "opreste" }] }), []);
+    assert.deepEqual(P.clipOwed({ items: [{ s: "x" }] }), []);
   });
   it("după „Oprește” fișa nu se mai cere", async () => {
     const asked = await run(clip(), answers({ final: { code: "cancelled" } }));
@@ -1114,6 +1168,76 @@ describe("ce află omul despre alegere", () => {
       ),
       [script[2]],
     );
+  });
+});
+
+describe("ce s-a plătit nu se cere a doua oară", () => {
+  const answers = (more) => ({ variante: VARIANTS, omul: picks("Uite cum joacă"), ...more });
+  /* ce ar rămâne în bază dacă pagina s-ar închide după fiecare salvare */
+  const kept = (ctx) => {
+    const saved = [];
+    ctx.keep = (more) => void saved.push(P.halfClip(ctx.doc, more).analysis);
+    return saved;
+  };
+  it("variantele și alegerea se salvează imediat ce vin, iar de acolo se poate continua", async () => {
+    const ctx = clip(),
+      saved = kept(ctx);
+    await run(ctx, answers());
+    assert.deepEqual(
+      saved.map((A) => [A.partial, A.state.rewrite.s, A.rewrite.due]),
+      [
+        [true, "err", "omul"],
+        [true, "err", "final"],
+      ],
+    );
+    assert.equal(saved[0].rewrite.items.map((x) => x.s).join(" "), SCENE);
+    assert.ok(saved[0].rewrite.words && saved[0].rewrite.before);
+    for (const [i, asked] of [
+      [0, ["omul", "final", "judecata", "fisa"]],
+      [1, ["final", "judecata", "fisa"]],
+    ]) {
+      const later = clip();
+      later.A.rewrite = JSON.parse(JSON.stringify(saved[i].rewrite));
+      assert.deepEqual(await run(later, answers(), true), asked);
+      assert.equal(later.A.rewrite.items.at(-1).s, LAST);
+    }
+    // Pe ecran, varianta nealeasă încă nu trece drept gata: documentul viu nu o are.
+    assert.equal(ctx.A.rewrite.due, "");
+  });
+  it("cele aruncate, plătite și ele, nu se mai cer când pică varianta de filmat", async () => {
+    const ctx = clip(),
+      bad = variant("Am schimbat 300 de prize."),
+      given = { variante: { ...three, variante: [bad, bad, bad] } };
+    await run(ctx, { ...given, final: { code: "upstream_error" } });
+    assert.deepEqual(
+      [ctx.A.state.rewrite.s, ctx.A.rewrite.items, ctx.A.rewrite.due],
+      ["err", [], "final"],
+    );
+    assert.deepEqual(
+      P.failedParts(ctx.doc).filter((k) => k === "rewrite"),
+      ["rewrite"],
+    );
+    assert.deepEqual(await run(ctx, given, true), ["final", "judecata", "fisa"]);
+    assert.equal(ctx.A.state.rewrite.s, "ok");
+  });
+  it("o variantă terminată rămâne până e gata alta, iar apoi stă la celelalte", async () => {
+    const ctx = clip();
+    await run(ctx, answers());
+    const had = ctx.A.rewrite.items.map((x) => x.s).join("\n");
+    await run(ctx, { ...answers(), omul: { code: "rate_limited" } });
+    assert.equal(ctx.A.rewrite.items.map((x) => x.s).join("\n"), had);
+    assert.match(ctx.A.state.rewrite.m, /rămâne varianta dinainte; mai lipsește alegerea/);
+    assert.deepEqual(P.clipOwed(ctx.A.rewrite), ["omul"]);
+    delete ctx.rl;
+    assert.deepEqual(await run(ctx, answers({ omul: picks("Știi dacă") }), true), [
+      "omul",
+      "final",
+      "judecata",
+      "fisa",
+    ]);
+    const R = ctx.A.rewrite;
+    assert.deepEqual([R.next, R.earlier.map((x) => x.t)], [null, [had]]);
+    assert.match(R.items[0].s, /^Știi dacă/);
   });
 });
 
