@@ -171,6 +171,8 @@ function hVariant(at) {
     t = hTurnOf(n);
   return { t, v: t && hParts(t.spus).parts.filter((x) => x.v)[+i]?.v };
 }
+/* butonul rămâne același, deci cine nu vede ecranul află aici ce îl întreabă acum */
+const hNextAsk = (ref) => hSay(hCardOf(ref)?.intreb?.q || "Gata, nu mai am nimic de întrebat.");
 const H_DO = {
   hTry(i) {
     const box = $("#hText"),
@@ -251,13 +253,13 @@ const H_DO = {
     renderHome();
   },
   fDa(ref) {
-    fSend(ref, "plus", "da");
+    fSend(ref, "plus", "da").then(() => hNextAsk(ref));
   },
   fNu(ref) {
-    fSend(ref, "plus", "nu");
+    fSend(ref, "plus", "nu").then(() => hNextAsk(ref));
   },
   fNustiu(ref, b) {
-    fSend(ref, b.dataset.k, "", true);
+    fSend(ref, b.dataset.k, "", true).then(() => hNextAsk(ref));
   },
   fPoza(ref, b) {
     const img = b.closest(".noua").querySelector(".decupat img"),
@@ -339,8 +341,10 @@ const H_DO = {
   },
   hKeep(n, b) {
     const t = hTurnOf(n);
-    b.disabled = true;
-    if (t) hKeepIt(t, true);
+    /* oprit de tot, butonul ar pierde focusul; iar dacă salvarea pică, se mai apasă o dată */
+    if (!t || b.ariaDisabled) return;
+    b.ariaDisabled = "true";
+    hKeepIt(t, true).finally(() => (b.ariaDisabled = null));
   },
   hDrop(n) {
     const t = hTurnOf(n);
@@ -351,9 +355,31 @@ const H_DO = {
     hSwitch(null);
     $("#hText").focus({ preventScroll: true });
   },
-  hTalk(id) {
-    const x = H.talks.find((d) => d.id === id);
-    if (x) hSwitch(hWake(x));
+  async hTalk(id) {
+    const x = await hKinIn(id);
+    if (H.live.size) return;
+    if (x) {
+      hSwitch(hWake(x));
+      const top = $("#hTalk").firstElementChild;
+      if (!top) return;
+      top.tabIndex = -1;
+      top.focus({ preventScroll: true });
+    } else hNote("Discuția aceea nu se poate deschide acum. Mai încearcă o dată.");
+  },
+  /* de la „Ce a trecut” la discuții, cu lista celor vechi deschisă */
+  hTalks() {
+    location.hash = "#acasa";
+    route();
+    const old = $("#hBar .talks");
+    if (old) old.open = true;
+    (old || $("#hTalk")).scrollIntoView({ block: "center" });
+    (old?.querySelector("summary") || $("#hText")).focus({ preventScroll: true });
+  },
+  hOlder() {
+    if (H.wait) return;
+    H.wait = true;
+    hTalkBar();
+    hTalksOn(H.sub.n + H_PAGE);
   },
   hMore() {
     H.more += 20;
@@ -370,7 +396,8 @@ document.addEventListener("submit", (e) => {
   const f = e.target.closest?.("form[data-f-pune]");
   if (!f) return;
   e.preventDefault();
-  fSend(f.dataset.fPune, f.dataset.k, f.elements.v.value);
+  const ref = f.dataset.fPune;
+  fSend(ref, f.dataset.k, f.elements.v.value).then(() => hSay(fSpus.get(ref) || ""));
 });
 document.addEventListener("click", (e) => {
   const b = e.target.closest(H_SEL),
@@ -512,7 +539,7 @@ function hStart() {
         (s) => take(s.docs.map((d) => ({ ...d.data(), id: d.id }))),
         () => take([]),
       );
-  sub("discutii", 12, hTalksIn);
+  hTalksOn(H_PAGE);
   sub("treceri", 60, (L) => {
     S.passed = L;
     S.loaded.treceri = true;

@@ -3,7 +3,7 @@ const hSay = (t) => {
   const e = $("#hSay");
   if (e) e.textContent = t || "";
 };
-const hTurnOf = (n) => H.talk?.mesaje.find((m) => m.n === +n) || null;
+const hTurnOf = (n) => hShown().find((m) => m.n === +n) || null;
 const hBtn = (attr, text, cls = "") =>
   `<button type="button"${cls ? ` class="${cls}"` : ""} ${attr}>${text}</button>`;
 
@@ -22,12 +22,21 @@ const hHow = (id) => {
   const e = atlasById.get(id);
   return e ? hStWord(e.st) : hEvWord(hRule(id)?.ev);
 };
+/* Cât de sigură e legea se scrie lângă număr o singură dată: nu și când propoziția tocmai a spus-o cu aceleași vorbe, nici
+   după fiecare număr dintr-un șir la fel de sigur. */
+function hSureAt(L, i, before) {
+  const how = hHow(L[i]),
+    said = simplu(before.replace(H_CODE, "").replace(/<[^>]*>/g, " ")).trim();
+  return how === (L[i + 1] && hHow(L[i + 1])) || ` ${said}`.endsWith(` ${simplu(how).trim()}`)
+    ? ""
+    : ` <span class="small">${esc(how)}</span>`;
+}
 /* ce scrie Claude: întâi esc(), apoi doar semnele știute; sure = lângă număr scrie și cât de sigură e legea */
 const hInline = (text, t, ids, live, sure = false) =>
-  hCodes(hGaps(text), ids, (L) =>
+  hCodes(hGaps(text), ids, (L, before) =>
     L.map(
-      (id) =>
-        `\u00a0${hRefHtml(t, id, ids.indexOf(id) + 1, live)}${sure ? ` <span class="small">${esc(hHow(id))}</span>` : ""}`,
+      (id, i) =>
+        `\u00a0${hRefHtml(t, id, ids.indexOf(id) + 1, live)}${sure ? hSureAt(L, i, before) : ""}`,
     ).join(""),
   ).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
 /* Numerele la care răspunde un om, scrise de pagină sau de Claude: pe telefon se apasă pe ele. */
@@ -242,7 +251,8 @@ function hHalted(t, doc) {
 function hAlsoHtml(t) {
   const say = H_ALSO[t.si];
   if (!say) return "";
-  const other = H.talk.mesaje.findLast(
+  /* perechea poate fi și în discuția care o continuă pe asta */
+  const other = [...hPrev(t), ...hShown(), ...(hNextOf(hTalkOf(t).id)?.mesaje || [])].findLast(
     (m) =>
       m !== t &&
       m.fel === t.si &&
@@ -285,12 +295,42 @@ function hHelpHtml(t) {
     .join("");
   return `<div class="help">${lines}</div>${t.fel ? "" : `<p class="small">Era un text de verificat? ${hBtn(`data-h-not="${t.n}" aria-expanded="${H.asks.has(t.n)}"`, "Alege ce e", "lnk")}</p>${H.asks.has(t.n) ? hKindChips(t) : ""}`}`;
 }
+/* cât merge o încercare nouă, ce era rămâne la vedere, fără butoanele care ar porni altceva */
+function hWasHtml(t) {
+  const w = t.inainte,
+    c = w?.doc && hCardOf(w.doc);
+  return c
+    ? hCardHtml({ ...c, intreb: null }, { chips: false, poze: hPicsOf(t) })
+    : w?.scris
+      ? [w.scris.main, ...w.scris.more].map((x, k) => hCopyBox(w, x.t, k, { live: true })).join("")
+      : w?.motor
+        ? hEngineHtml(w.spus)
+        : w?.spus
+          ? hAnswerHtml(w, w.spus, hUsed(w.spus, w.legi || []), true)
+          : "";
+}
+/* ce se vede cât se lucrează: ce se scrie acum, varianta nouă de îndată ce e gata, altfel ce era */
+const hNowHtml = (t, L) =>
+  L.text
+    ? hAnswerHtml(t, L.text, L.ids || [], true)
+    : (H.run === t && (!t.inainte || fEarly()) && fWait(t)) ||
+      hWasHtml(t).replace(/^(?=.)/s, '<p class="small">Până termin, ai aici ce era.</p>');
 const hBody2 = (t) =>
+  (t.ramas && !H.live.has(t.n) ? `<p>${esc(t.ramas)}</p>` : "") +
+  hBodyIn(t) +
+  (t.inainte && !H.live.has(t.n)
+    ? `<details class="card more1" open><summary>Ce aveai înainte</summary>${hWasHtml(t)}</details>`
+    : "");
+const hBodyIn = (t) =>
   t.ajutor ? `${hHelpHtml(t)}${t.fel || H.live.has(t.n) ? hBody3(t) : ""}` : hBody3(t);
 function hBody3(t) {
   const L = H.live.get(t.n);
-  if (L)
-    return `<div class="ans" aria-busy="true">${L.text ? hAnswerHtml(t, L.text, L.ids || [], true) : ""}</div>${hProgressHtml(t)}`;
+  if (L) {
+    const now = `<div class="ans" aria-busy="true">${hNowHtml(t, L)}</div>`,
+      work = hProgressHtml(t);
+    /* ce era poate fi lung: cât s-a făcut stă deasupra lui */
+    return t.inainte ? work + now : now + work;
+  }
   if (t.vorba) return `<p>${esc(t.spus)}</p>`;
   if (t.stare === "cere")
     return `<p>${esc(t.spus)}</p>${t.alege ? hKindChips(t) : ""}${t.scurt ? `<div class="row">${hBtn(`data-h-tot="${t.n}"`, "E tot, lucrează cu atât", "ghost")}</div>` : ""}${t.vq ? `<div class="row">${hBtn(`data-h-vq="${t.n}"`, "Citește clipul cu vidIQ (10 credite)")}</div><p class="small">Creditele sunt din contul tău vidIQ. Se uită la clip și scrie ce se spune.</p>` : ""}`;
@@ -326,22 +366,49 @@ function hPut(e, html) {
   H_PUT.set(e, html);
   hKeepFocus(() => (e.innerHTML = html));
 }
-/* cine merge cu tastatura rămâne pe butonul lui și după ce acesta e desenat din nou */
+/* Cine merge cu tastatura rămâne pe butonul lui și după ce acesta e desenat din nou: același buton, în același mesaj sau pe
+   același rând din listă. Dacă nu mai e, focusul trece la ce i-a luat locul: fișa, mesajul sau lista, nu la capul paginii. */
+const H_BOXES = "#hTalk > [id], #hBar, #hPassed, #histPassed, #lnOut";
 function hKeepFocus(draw) {
   const a = document.activeElement,
-    key =
-      a?.closest?.("#hTalk") &&
-      [...a.attributes].find((x) => /^data-(?:h-|open|rerun)/.test(x.name));
+    id = a?.closest?.(H_BOXES)?.id,
+    row = a?.closest?.("[data-h-pass]")?.dataset.hPass,
+    /* câmpul și butonul „Pune în text” n-au nume: le știe întrebarea lor */
+    form = a?.closest?.("form[data-f-pune]"),
+    names = id ? [...a.attributes].filter((x) => x.name.startsWith("data-")) : [],
+    pick = (x) => `[${x.name}="${CSS.escape(x.value)}"]`,
+    /* ce a scris omul la o întrebare și încă n-a intrat în text */
+    typed = [...document.querySelectorAll("form[data-f-pune]")].filter((f) => f.elements.v.value);
   draw();
-  if (key && !a.isConnected)
-    document
-      .querySelector(`#hTalk [${key.name}="${CSS.escape(key.value)}"]`)
-      ?.focus({ preventScroll: true });
+  for (const f of typed) {
+    const { fPune, k } = f.dataset;
+    if (!f.isConnected)
+      for (const x of document.querySelectorAll(
+        `form[data-f-pune="${CSS.escape(fPune)}"][data-k="${CSS.escape(k)}"]`,
+      ))
+        x.elements.v.value ||= f.elements.v.value;
+  }
+  if (!id || a.isConnected) return;
+  const box = document.getElementById(id),
+    at = (row && box?.querySelector(`[data-h-pass="${CSS.escape(row)}"]`)) || box;
+  if (!at) return;
+  const same =
+      (names.length && at.querySelector(names.map(pick).join(""))) ||
+      (names.length && at.querySelector(pick(names[0]))) ||
+      (form && at.querySelector("form[data-f-pune] input")),
+    list = !row && !at.matches("#hTalk > *"),
+    to =
+      same ||
+      (list && [...at.querySelectorAll("button, summary")].at(-1)) ||
+      at.querySelector(".fisa") ||
+      at;
+  if (!to.matches("a, button, input, summary")) to.tabIndex = -1;
+  to.focus({ preventScroll: true });
 }
 const H_PARTS = '<div class="head"></div><div class="body"></div>';
 /* Un mesaj: cel mai nou și cele la care se lucrează stau întregi; restul, pe un rând care se deschide. */
 function hDrawTurn(t) {
-  if (!H.talk?.mesaje.includes(t)) return null;
+  if (!hShown().includes(t)) return null;
   const full = H.talk.mesaje.at(-1) === t || H.live.has(t.n),
     had = $("#hT" + t.n);
   let e = had;
@@ -414,8 +481,8 @@ function hWork(t, body) {
     return hPut(body, hBody2(t));
   H_PUT.delete(body);
   const ans = body.querySelector(".ans"),
-    now = L.text ? hAnswerHtml(t, L.text, L.ids || [], true) : fWait(t);
-  if (L.text || ans.fNow !== now) ans.innerHTML = now;
+    now = hNowHtml(t, L);
+  if (L.text || ans.fNow !== now) hKeepFocus(() => (ans.innerHTML = now));
   ans.fNow = now;
   work.querySelector(".txt").textContent = L.txt;
   if (bar) {
@@ -425,7 +492,7 @@ function hWork(t, body) {
 }
 function hDraw() {
   const box = $("#hTalk"),
-    L = (H.talk?.mesaje || []).slice().reverse(),
+    L = hShown().reverse(),
     ids = new Set(L.map((t) => "hT" + t.n));
   document.documentElement.classList.toggle("has-talk", L.length > 0);
   $("#hStart").hidden = L.length > 0;
@@ -469,9 +536,16 @@ function hWaveTurn(t) {
 function hTalkBar() {
   const box = $("#hBar");
   if (!box) return;
-  const old = H.talks.filter((x) => x.id !== H.talk?.id).slice(0, 10),
+  const old = H.talks.filter((x) => x.id !== H.talk?.id),
     busy = H.live.size ? " disabled" : "",
+    go = (say, id, label) =>
+      id
+        ? `<p class="small">${say}</p>${hBtn(`data-h-talk="${esc(id)}"${busy}`, label, "lnk")}`
+        : "",
     /* lista deschisă de om nu se strânge când se schimbă ceva prin pagină */
     open = box.querySelector(".talks")?.open ? " open" : "";
-  box.innerHTML = `${H.saveErr ? `<p class="warn">Discuția nu se salvează acum: ${esc(H.saveErr)}. Rămâne doar pe ecran.</p>` : ""}${H.talk?.mesaje.length ? `<div class="row">${hBtn(`data-h-new${busy}`, "Începe o discuție nouă", "lnk")}${busy ? '<span class="small">După ce termin ce e în lucru.</span>' : ""}</div>` : ""}${old.length ? `<details class="talks"${open}><summary>Discuții mai vechi (${old.length})</summary>${old.map((x) => hBtn(`data-h-talk="${esc(x.id)}"${busy}`, `<span class="nm">${esc(x.titlu || "Fără titlu")}</span><span class="small">${esc(hWhen(x.data))}</span>`, "pick1")).join("")}</details>` : ""}`;
+  hPut(
+    box,
+    `${H.saveErr ? `<p class="warn">Discuția nu se salvează acum: ${esc(H.saveErr)}. Rămâne doar pe ecran.</p>` : ""}${H.talk?.mesaje.length ? `<div class="row">${hBtn(`data-h-new${busy}`, "Începe o discuție nouă", "lnk")}${busy ? '<span class="small">După ce termin ce e în lucru.</span>' : ""}</div>` : ""}${go("Discuția s-a lungit, așa că merge mai departe aici. Ce era înainte e păstrat.", H.talk?.dinainte, "Vezi începutul")}${go("Discuția asta s-a umplut și merge mai departe în alta.", hNextOf(H.talk?.id)?.id, "Vezi continuarea")}${old.length ? `<details class="talks"${open}><summary>Discuții mai vechi (${H.deep ? "peste " : ""}${old.length})</summary>${old.map((x) => hBtn(`data-h-talk="${esc(x.id)}"${busy}`, `<span class="nm">${esc(x.titlu || "Fără titlu")}</span><span class="small">${esc(hWhen(x.data))}</span>`, "pick1")).join("")}${H.deep ? hBtn("data-h-older", H.wait ? "Se încarcă…" : "Arată încă…", "ghost") : ""}</details>` : ""}`,
+  );
 }

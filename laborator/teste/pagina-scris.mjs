@@ -189,13 +189,25 @@ export function writeCases({ check, open, done }) {
       const text = await last(tab).innerText();
       assert.match(text, /Unde stă laptopul[^]*În loc de recenzii inventate ai o întrebare/);
       assert.doesNotMatch(text, /nu ai voie|n-ai voie|interzis/i);
-      // Dacă nu voia un text, alege ce e, iar textul scris pleacă.
+      // Dacă nu voia un text, alege ce e. Aici nicio variantă nouă nu trece, deci textul scris rămâne sub analiză.
       await last(tab).locator("[data-h-not]").first().click();
       await tab.click("#hTalk [data-h-fel$=':postare']");
       await quiet(tab);
       assert.match(await last(tab).innerText(), /Am înțeles: postare/);
       assert.equal((await talk(tab))[0].scris, undefined);
+      const { doc } = (await talk(tab))[0];
+      assert.match(await last(tab).innerText(), /Ce aveai înainte[^]*Unde stă laptopul tău/);
+      // La limită nu se schimbă nimic: și analiza, și textul sunt tot acolo după reîncărcare.
+      await tab.evaluate(() => (window.__LIMIT = true));
+      await last(tab).locator("[data-h-not]").first().click();
+      await tab.click("#hTalk [data-h-fel$=':altceva']");
+      await quiet(tab);
+      const db = await base(tab);
+      assert.ok(db.ads[doc.split("/")[1]]);
       await done(tab);
+      const again = await open("?ms=5#", true, { db });
+      assert.match(await last(again).innerText(), /A rămas ce aveai[^]*Unde stă laptopul tău/);
+      await done(again);
     },
   );
   check(
