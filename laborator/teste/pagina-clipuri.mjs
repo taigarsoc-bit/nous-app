@@ -494,4 +494,47 @@ export function clipCases({ check, open, done, again, failed, analyse, clip }) {
     assert.match(await tab.inputValue("#nScript"), /^Mama: De ce cade frunza\?\nIon: Pomul/);
     await done(tab);
   });
+  check("clip scurt: sfaturile făcute deja în varianta nouă nu mai stau ca treabă", async () => {
+    const tab = await open("?ms=5");
+    const text = `Salut prieteni, bine ați revenit! ${clip}`;
+    await answer(tab, "Ești editor de scripturi", {
+      advice: [
+        {
+          rank: 1,
+          what: "Taie salutul.",
+          evidence: "practică",
+          sentence: 1,
+          original: "Salut prieteni, bine ați revenit!",
+          why: "x",
+        },
+        {
+          rank: 2,
+          what: "Spune în ce lună cade.",
+          evidence: "practică",
+          sentence: 2,
+          original: "Știi de ce cade frunza?",
+          why: "x",
+        },
+      ],
+    });
+    await analyse(tab, "clip", "Frunza", text);
+    const box = await tab.evaluate(() => {
+      const e = document.querySelector("#sec-advice");
+      return {
+        head: e.previousElementSibling.textContent,
+        open: [...e.children].map((x) => x.textContent),
+      };
+    });
+    assert.equal(box.head, "Ce mai rămâne de văzut");
+    assert.equal(box.open.length, 2);
+    assert.match(
+      box.open[0],
+      /^1\. Spune în ce lună cade\.[^]*nu mai e la fel, dar uită-te și la asta/,
+    );
+    assert.match(
+      box.open[1],
+      /^Rezolvat deja în varianta nouă \(1\)Taie salutul\. „Salut prieteni, bine ați revenit!” nu mai e în text\./,
+    );
+    await done(tab);
+  });
 }

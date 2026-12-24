@@ -9,6 +9,8 @@ const P = fromPage([
   "G_JUDGE",
   "LOVESTE",
   "checkScript",
+  "adviceDone",
+  "clipAdvice",
   "clipBrought",
   "clipCadre",
   "clipChose",
@@ -1430,5 +1432,78 @@ describe("cadrele de pe fișă", () => {
     assert.equal(one.length, 1);
     assert.match(one[0].ecran, /45 lei/);
     assert.deepEqual(P.clipCadre({ items: [], vazut }), []);
+  });
+});
+
+describe("sfaturile, lângă varianta nouă", () => {
+  const tip = (what, original, rewrite = null) => ({ what, original, rewrite });
+  it("spune că un sfat e făcut doar când se vede din text", () => {
+    const now = [
+        "Are cinci ani și o pun la masă.",
+        "Aluatul stă douăsprezece ore.",
+        "Apa îngheață repede.",
+      ],
+      how = (a) => P.adviceDone(a, "", now);
+    // Ce trebuia scos nu mai e.
+    assert.equal(how(tip("Scoate cererea de like.", "Dați un like și urmăriți pagina!")), "scos");
+    assert.equal(
+      how(tip("Taie salutul și intră direct.", "Salut prieteni, bine ați revenit!")),
+      "scos",
+    );
+    // Scrie chiar cum cerea.
+    assert.equal(
+      how(tip("Scurtează.", "Practic, apa îngheață foarte repede.", "Apa îngheață repede.")),
+      "scrie",
+    );
+    for (const a of [
+      // Propoziția a dispărut, dar sfatul cerea ceva în plus.
+      tip("Spune și unde s-a întâmplat.", "Într-o dimineață, satul s-a trezit fără lac."),
+      tip("Scoate salutul și adaugă prețul.", "Salut prieteni, bine ați revenit!"),
+      // Doar spusă altfel.
+      tip("Taie explicația despre aluat.", "Apoi aluatul stă la dospit douăsprezece ore întregi."),
+      // Așteaptă un fapt pe care îl știe doar autorul.
+      tip("Dă ora.", "Aluatul stă mult.", "Aluatul stă douăsprezece ore [de verificat: câte]."),
+      // A rămas cum era.
+      tip("Taie rândul.", "Apa îngheață repede."),
+      tip("Pune pâinea în primul cadru.", null),
+    ])
+      assert.equal(how(a), "", a.what);
+  });
+  it("o contradicție rescrisă pe jumătate nu trece drept reparată", () => {
+    const a = tip(
+      "Repară contradicția.",
+      "Omul îl auzise primul și îl scrisese, iar timp de 40 de ani nimeni nu citise a treia linie.",
+      "Omul îl auzise primul și îl scrisese, dar nimeni n-a legat a treia linie de peșteră.",
+    );
+    assert.equal(
+      P.adviceDone(a, "", [
+        "Omul îl auzise primul și îl scrisese.",
+        "Timp de 40 de ani, nimeni nu citise a treia linie.",
+      ]),
+      "",
+    );
+  });
+  it("cele făcute se despart de cele rămase; fără variantă nouă, toate rămân", () => {
+    const doc = {
+      script: ["Salut prieteni!", "Aluatul stă la dospit."],
+      analysis: {
+        advice: [
+          { rank: 1, what: "Taie salutul.", sentence: 1, original: "Salut prieteni!" },
+          {
+            rank: 2,
+            what: "Spune cât stă aluatul.",
+            sentence: 2,
+            original: "Aluatul stă la dospit.",
+          },
+        ],
+      },
+    };
+    assert.deepEqual([P.clipAdvice(doc).nou, P.clipAdvice(doc).left.length], [false, 2]);
+    doc.analysis.rewrite = { items: [{ s: "Aluatul stă și crește." }] };
+    const { nou, done, left } = P.clipAdvice(doc);
+    assert.deepEqual(
+      [nou, done.map((x) => x.a.rank), left.map((x) => [x.a.rank, x.moved])],
+      [true, [1], [[2, true]]],
+    );
   });
 });

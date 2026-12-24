@@ -46,13 +46,28 @@ function secScoreF(doc, live) {
 /* ce n-a venit întreg se spune chiar unde se citește, nu doar la pași */
 const halfNote = (doc, live, t) =>
   `<p class="honest small"><b>${t}</b>${!live && canRetry(doc) ? ` Se reia din butonul „${AGAIN(doc)}”, de sus.` : ""}</p>`;
-/* propoziția din sfat e schimbată în textul nou sau a rămas cum era */
+/* schimbările din textul nou care ating propoziția p */
+const editsAt = (doc, p) =>
+  editsOf(doc).filter((e) => (e.op === "adauga" ? e.a === p : p >= e.a && p <= e.b));
+/* sfatul e făcut în textul nou doar dacă se vede acolo; tăiat sau schimbat pentru altceva nu ajunge. all = tot textul nou */
+function adviceDoneF(doc, a, all) {
+  const E = a.sentence && isObj(doc.analysis?.rewrite) ? editsAt(doc, a.sentence) : [];
+  return E.length
+    ? adviceDone(
+        a,
+        fx(doc).sents[a.sentence - 1],
+        checkScript(E.map((e) => e.t || "").join("\n")).sents,
+        all,
+      )
+    : "";
+}
+/* propoziția din sfat nu mai e la fel în textul nou sau a rămas cum era */
 const doneTag = (doc, a) => {
   if (!a.sentence || !isObj(doc.analysis?.rewrite)) return "";
   const p = a.sentence,
     here = (e) => (e.op === "adauga" ? e.a === p : p >= e.a && p <= e.b);
-  if (editsOf(doc).some(here))
-    return '<span class="tag">propoziția e schimbată în textul nou</span>';
+  if (editsAt(doc, p).length)
+    return '<span class="tag">propoziția nu mai e la fel în textul nou, dar uită-te și la asta</span>';
   if (!a.rewrite) return "";
   /* o reparație care schimbă un fapt nu intră singură în text: hotărăște cel care știe faptul */
   const no = doc.analysis.rewrite.refused,
@@ -81,7 +96,16 @@ function secAdviceF(doc, live) {
   const A = doc.analysis,
     L = Array.isArray(A?.advice) ? A.advice.filter(isObj) : null;
   if (!L) return pendF(doc, "advice", live);
-  const f = adviceF(doc);
+  const f = adviceF(doc),
+    all = isObj(A.rewrite) ? checkScript(filmPlain(doc)).sents : [],
+    rows = L.map((a) => ({
+      a,
+      was: fx(doc).sents[a.sentence - 1] || "",
+      how: adviceDoneF(doc, a, all),
+    })),
+    left = rows
+      .filter((x) => !x.how)
+      .map((x, i, l) => (l.length < L.length ? { ...x.a, rank: i + 1 } : x.a));
   /* faptele venite după sfaturi nu sunt în ele, deși o greșeală de fapt trece înaintea tuturor */
   const late = A.adviceAt && A.facts?.at > A.adviceAt ? factBad(A) : [];
   return (
@@ -89,10 +113,14 @@ function secAdviceF(doc, live) {
     (late.length
       ? `<p class="honest small"><b>Întâi faptele:</b> sfaturile s-au făcut înainte ca lista de fapte să fie gata. O sursă spune altceva ${late.map((x) => `la ${mmss(fx(doc).clock.at(x.p))}`).join(", ")}; vezi „Faptele de verificat”.</p>`
       : "") +
-    L.slice(0, 3).map(f).join("") +
-    (L.length > 3
-      ? `<details><summary>Încă ${L.length - 3}</summary>${L.slice(3).map(f).join("")}</details>`
-      : "")
+    left.slice(0, 3).map(f).join("") +
+    (left.length > 3
+      ? `<details><summary>Încă ${left.length - 3}</summary>${left.slice(3).map(f).join("")}</details>`
+      : "") +
+    adviceDoneHtml(
+      rows.filter((x) => x.how),
+      "textul nou",
+    )
   );
 }
 function secMapF(doc, live) {

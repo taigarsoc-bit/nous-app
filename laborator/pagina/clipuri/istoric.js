@@ -346,7 +346,11 @@ function analysisSummary(c) {
       )
       .join("") || '<p class="small">Niciuna.</p>'
   }
- <h4>Sfaturi</h4>${hObjs(A.advice).map(adviceHtml).join("") || '<p class="small">Fără sfaturi salvate.</p>'}
+ <h4>Sfaturi</h4>${
+   hObjs(A.advice)
+     .map((a) => adviceHtml(a))
+     .join("") || '<p class="small">Fără sfaturi salvate.</p>'
+ }
  ${hObjs(A.laws).length ? `<h4>Legile din atlasul Nous</h4>${lawsHtml(hObjs(A.laws), c.script)}` : ""}
  ${A.panel ? `<h4>Panelul simulat (nu oameni reali)</h4><svg class="pc" data-slug="${esc(c.slug)}" style="width:100%;height:200px"></svg>` : ""}`;
 }

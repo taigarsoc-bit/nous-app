@@ -1054,8 +1054,75 @@ const isOldAnalysis = (doc) => {
   return A.version !== "general-1";
 };
 
-const adviceHtml = (a) =>
-  `<div class="adv"><div class="row"><b>${esc(a.rank)}. ${esc(a.what)}</b><span class="tag ${/mort|contestat|nu ține/i.test(a.evidence) ? "bad" : /\bsemn\b|efect mic|practic/i.test(a.evidence) ? "semn" : /platform|studiu care ține|decizi|hotăr/i.test(a.evidence) ? "ok" : ""}">${esc(a.evidence)}</span></div>${a.second != null ? `<div class="small">La ${esc(secTxt(fnum(a.second) || 0))}</div>` : ""}${a.original ? `<div class="small">Propoziția ${esc(a.sentence)}:</div><div class="o">${esc(a.original)}</div>` : ""}${a.rewrite ? `<div class="r">${esc(a.rewrite)}</div>` : ""}<div class="small">${esc(a.why)}</div></div>`;
+/* Sfatul e deja făcut în varianta nouă? Se spune doar ce se vede din text: ori scrie acolo chiar cum cerea sfatul, ori ce
+   trebuia scos nu mai e nicăieri. O propoziție doar spusă altfel poate avea aceeași problemă, deci rămâne de văzut.
+   was = propoziția autorului, near = ce s-a pus în locul ei, all = tot textul nou; amândouă, propoziție cu propoziție. */
+const ADV_OUT = /^(?:scoate|taie|elimina|sterge|renunta)(?![a-z])/,
+  ADV_ALSO = /(?<![a-z])(?:adauga|pune|spune|scrie|inlocui[a-z]*|arata|muta)(?![a-z])/;
+const advWords = (t) => flatR(t).trim().split(" ").filter(Boolean);
+function adviceDone(a, was, near, all = near) {
+  const old = txtOf(a.original) || txtOf(was) || "",
+    want = txtOf(a.rewrite) || "",
+    whole = flatR(all.join(" ")),
+    has = (t) => whole.includes(flatR(t)),
+    O = advWords(old),
+    W = advWords(want);
+  /* un sfat care așteaptă un fapt de la autor nu poate fi făcut fără el */
+  if (!old || has(old) || /\[\s*de (?:verificat|completat)/i.test(want)) return "";
+  if (W.length > 2) {
+    const add = W.filter((w) => !O.includes(w)),
+      out = O.filter((w) => !W.includes(w)),
+      here = near.some((_, i) => {
+        const N = advWords(near.slice(i, i + 2).join(" "));
+        return W.every((w) => N.includes(w)) && !out.some((w) => N.includes(w));
+      });
+    if ((add.length || out.length) && here) return "scrie";
+  }
+  const what = foldR(a.what);
+  if (!ADV_OUT.test(what) || ADV_ALSO.test(what)) return "";
+  const roots = radacini(old),
+    left = near.some((t) => {
+      const same = comune(roots, radacini(t)).length;
+      return same >= Math.max(2, roots.length / 3);
+    }),
+    parts = checkScript(old).sents;
+  return left || !parts.length || parts.some(has) ? "" : "scos";
+}
+/* sfaturile, despărțite: ce e deja făcut în varianta nouă și ce a rămas cu adevărat de văzut */
+function clipAdvice(doc) {
+  const R = doc.analysis?.rewrite,
+    L = (Array.isArray(doc.analysis?.advice) ? doc.analysis.advice : []).filter(isObj),
+    items = (Array.isArray(R?.items) ? R.items : []).filter((x) => isObj(x) && txtOf(x.s));
+  if (!items.length) return { nou: false, done: [], left: L.map((a) => ({ a })) };
+  const all = [
+      ...items.map((x) => x.s),
+      ...(Array.isArray(R.vazut) ? R.vazut : []).map((x) => txtOf(x?.ce) || "").filter(Boolean),
+    ],
+    text = flatR(items.map((x) => x.s).join(" ")),
+    rows = L.map((a) => {
+      const was = txtOf(a.original) || (a.sentence && doc.script?.[a.sentence - 1]) || "";
+      return {
+        a,
+        was,
+        how: adviceDone(a, was, all),
+        moved: !!txtOf(a.original) && !text.includes(flatR(was)),
+      };
+    });
+  return { nou: true, done: rows.filter((x) => x.how), left: rows.filter((x) => !x.how) };
+}
+const adviceDoneHtml = (rows, where) =>
+  rows.length
+    ? `<details><summary>Rezolvat deja în ${where} (${rows.length})</summary><ul>${rows
+        .map(
+          ({ a, was, how }) =>
+            `<li>${esc(a.what)} <span class="small">${how === "scos" ? `„${esc(cut(txtOf(a.original) || was, 120))}” nu mai e în text.` : `Acum scrie: „${esc(cut(a.rewrite, 160))}”`}</span></li>`,
+        )
+        .join("")}</ul></details>`
+    : "";
+
+/* moved = la varianta nouă propoziția nu mai e la fel: cea veche, tăiată cu roșu, ar părea încă de reparat */
+const adviceHtml = (a, moved) =>
+  `<div class="adv"><div class="row"><b>${esc(a.rank)}. ${esc(a.what)}</b><span class="tag ${/mort|contestat|nu ține/i.test(a.evidence) ? "bad" : /\bsemn\b|efect mic|practic/i.test(a.evidence) ? "semn" : /platform|studiu care ține|decizi|hotăr/i.test(a.evidence) ? "ok" : ""}">${esc(a.evidence)}</span></div>${a.second != null ? `<div class="small">La ${esc(secTxt(fnum(a.second) || 0))}</div>` : ""}${moved === true ? `<div class="small">${a.original ? `La tine era: „${esc(a.original)}” ` : ""}În varianta nouă nu mai e la fel, dar uită-te și la asta.</div>` : a.original ? `<div class="small">Propoziția ${esc(a.sentence)}:</div><div class="o">${esc(a.original)}</div>` : ""}${a.rewrite ? `<div class="r">${esc(a.rewrite)}</div>` : ""}<div class="small">${esc(a.why)}</div></div>`;
 function evidenceFor(sheet, kind, total) {
   const st = filterStats(),
     w = isObj(curW()?.items) ? curW().items : {};

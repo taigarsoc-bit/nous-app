@@ -65,7 +65,7 @@ function drawResult(doc, live) {
  ${live ? stepsHtml(A) : oldBar(doc) + saveNote(A, doc) + retryBar(doc)}
  <h3>Varianta nouă</h3><div id="sec-rewrite">${secRewrite(doc, live)}</div>
  <div id="sec-score">${secScore(doc, live)}</div>
- <h3>Ce să schimbi întâi</h3><div id="sec-advice">${secAdvice(doc, live)}</div>
+ <h3>${adviceHead(doc)}</h3><div id="sec-advice">${secAdvice(doc, live)}</div>
  <h3>Psihologia, lege cu lege (atlasul Nous)</h3><div id="sec-psych">${secPsych(doc, live)}</div>
  <h3>Ce a văzut în clip</h3><div id="sec-seen">${secSeen(doc, live)}</div>
  <h3>Cei 100 de spectatori <span class="tag sim">simulați, nu oameni reali</span></h3><div id="sec-panel">${secPanel(doc, live)}</div>
@@ -114,13 +114,24 @@ function secAdvice(doc, live) {
   const L = Array.isArray(A.advice) ? A.advice.filter(isObj) : null;
   if (!L) return pend(A, "advice", live);
   if (!L.length) return '<p class="small">Niciun sfat.</p>';
+  const { nou, done, left } = clipAdvice(doc),
+    /* cele rămase se numără de la unu: „3.” la început ar părea că lipsește ceva */
+    one = ({ a, moved, nr }) => adviceHtml(nou ? { ...a, rank: nr } : a, moved);
+  left.forEach((x, i) => (x.nr = i + 1));
   return (
-    L.slice(0, 3).map(adviceHtml).join("") +
-    (L.length > 3
-      ? `<details><summary>Încă ${L.length - 3}</summary>${L.slice(3).map(adviceHtml).join("")}</details>`
-      : "")
+    (nou && !left.length
+      ? '<p class="small">Nimic din ce era aici: varianta nouă le-a rezolvat.</p>'
+      : "") +
+    left.slice(0, 3).map(one).join("") +
+    (left.length > 3
+      ? `<details><summary>Încă ${left.length - 3}</summary>${left.slice(3).map(one).join("")}</details>`
+      : "") +
+    adviceDoneHtml(done, "varianta nouă")
   );
 }
+/* cu o variantă nouă deasupra, sfaturile nu mai sunt o listă de reparat la textul vechi */
+const adviceHead = (doc) =>
+  clipAdvice(doc).nou ? "Ce mai rămâne de văzut" : "Ce să schimbi întâi";
 function calLine() {
   const cal = latestCal();
   const sc = S.meta.selfCheck;
