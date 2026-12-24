@@ -467,6 +467,11 @@ async function hKnow(t) {
     t.nume ||= hNameFrom(t.om, t.fel);
     return;
   }
+  /* Claude ezită, dar mesajul e un text întreg: merg pe felul cel mai apropiat, iar omul îl schimbă cu „Nu e asta”. */
+  if (!v && !why && words(t.om).length >= 8) {
+    const near = hGuess(t.om, pics);
+    v = hSorted({ fel: near && near !== "clip" ? near : "altceva" }, t.om, pics);
+  }
   if (!v) return hWhich(t, `Nu-mi dau seama ce e${why ? ` (${why})` : ""}.`);
   Object.assign(t, { fel: v.fel, nume: t.nume || v.nume, ce: v.ce, sub: v.sub });
   for (const k of H_ASIDE) if (v[k]) t[k] = v[k];

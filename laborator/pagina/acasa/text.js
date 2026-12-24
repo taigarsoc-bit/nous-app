@@ -25,7 +25,8 @@ const H_WHAT = {
   "reclama-text": "reclamă doar cu text",
   "reclama-video": "scenariul unei reclame filmate: ce se spune și ce se vede",
   "reclama-google": "anunț pentru căutarea Google: titluri și descrieri scurte",
-  postare: "postare despre un produs, pusă pe pagina magazinului",
+  postare:
+    "postare pentru clienți, pe pagina firmei sau pe un grup: un produs, un serviciu, o ofertă",
   "poza-produs": "doar poza unui produs, fără text de reclamă",
   "pagina-produs": "textul sau capturile paginii unui produs din magazin",
   "pagina-acasa": "textul sau capturile primei pagini a unui magazin",
@@ -286,7 +287,7 @@ ${hSafe(hEnds(text)) || "(fără text)"}
 </mesaj>
 ${size}${pics ? `Omul a pus și ${pics === 1 ? "o poză" : `${pics} poze`}; ${seen ? "o vezi pe prima" : "aici nu le poți vedea"}.\n` : ""}
 Răspunde DOAR cu JSON: {"fel":"…","nume":"…","ce":"…","cerere":"…","felul":"…","cauta":null,"pagina":null,"pas":null}
-- "fel": unul dintre numele de mai sus. Un material pus ca să fie verificat e material, chiar dacă omul întreabă lângă el „e bun?”. Dacă nu se înțelege ce e sau nu e nimic de citit, scrii „neclar”; nu ghicești. Excepție, înaintea oricărui fel: dacă omul spune, cu orice cuvinte, că nu mai vrea să trăiască, că își face rău, că e lovit sau abuzat, ori că un om apropiat trece prin asta, "fel" e „pericol”. Un scenariu, o campanie sau un articol despre asta rămâne material.
+- "fel": unul dintre numele de mai sus. Un material pus ca să fie verificat e material, chiar dacă omul întreabă lângă el „e bun?”. Când stai între două feluri, îl alegi pe cel mai apropiat; un text care vinde ceva și nu spune unde apare e „postare”. „neclar” scrii doar când nu se înțelege nimic sau nu e nimic de citit. Excepție, înaintea oricărui fel: dacă omul spune, cu orice cuvinte, că nu mai vrea să trăiască, că își face rău, că e lovit sau abuzat, ori că un om apropiat trece prin asta, "fel" e „pericol”. Un scenariu, o campanie sau un articol despre asta rămâne material.
 - "nume": 2–5 cuvinte după care îl găsește mai târziu, luate din mesaj sau din ce se vede în poză.
 - "ce": la reclame, produse, poze și pagini, ce se vinde și pentru cine; la altceva, ce este și pentru cine („mesaj pentru clienți”, „scenariu de vânzare la telefon”). Cel mult 15 cuvinte, numai din mesaj sau din poză; altfel null.
 - "cerere": cuvintele spuse către Nous, care nu fac parte din material („verifică asta”, „e prea lung?”), copiate literă cu literă; null dacă nu sunt.
