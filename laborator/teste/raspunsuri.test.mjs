@@ -187,6 +187,70 @@ describe("răspunsul la întrebarea de pe fișă", () => {
     assert.equal(noua.copie, "Pleci la birou?\nRucsac de oraș, 119 lei.");
     assert.deepEqual([noua.alte, intreb?.k === "plus"], [[], false]);
   });
+  it("dacă textul lui a câștigat, dar i-a luat locul altă idee, fișa nu mai zice că e al lui", () => {
+    const wool = { t: "Rucsac cu lână", q: "Are lână?" },
+      doc = claim(
+        { idea: "a", head: "Rucsac cu lână", body: "Rucsac de oraș, 119 lei.", plus: [wool] },
+        [{ idea: "b", head: "Pleci la birou?", body: "119 lei." }],
+      ),
+      R = doc.analysis.rewrite;
+    Object.assign(R, { omul: { win: "autor", n: 3 }, changed: ["Am pus lâna sus."] });
+    assert.equal(home.hCard(doc).noua.own, true);
+    home.fApply(doc, "plus", "nu");
+    const c = home.hCard(doc);
+    assert.equal(c.noua.copie, "Pleci la birou?\n119 lei.");
+    assert.deepEqual([c.noua.own, /deja tare/.test(c.noua.titlu)], [false, false]);
+    assert.doesNotMatch(home.secRewriteR(doc), /A câștigat varianta ta|Am pus lâna/);
+  });
+  it("„A câștigat varianta ta” spune drept ce s-a schimbat la ea", () => {
+    const see = (body, changed) => {
+      const doc = claim({ idea: "a", head: "", body, plus: [] });
+      Object.assign(doc, {
+        head: "",
+        raw: "Rucsac de oraș. 20 de litri. 119 lei. Livrarea 19 lei.",
+      });
+      Object.assign(doc.analysis.rewrite, { omul: { win: "autor", n: 3 }, changed });
+      return home.secRewriteR(doc);
+    };
+    assert.match(see("Rucsac de oraș. 20 de litri. 119 lei. Livrarea 19 lei."), /exact cum era/);
+    assert.match(
+      see("Rucsac de oraș. 20 de litri. Doar 119 lei. Livrarea 19 lei."),
+      /se putea strânge/,
+    );
+    assert.match(see("Urci cu mâinile libere. 119 lei.", ["x"]), /e scrisă din nou/);
+  });
+  it("„sunt deja rezolvate” se spune doar când chiar sunt: nu la livrarea unei pagini, nici la ce scrie pe poză", () => {
+    const see = (more, main, rewrite = {}) => {
+      const doc = Object.assign(claim({ idea: "x", plus: [], ...main }), more);
+      doc.analysis.claims.items = [];
+      doc.analysis.look = more.look || {};
+      Object.assign(doc.analysis.rewrite, rewrite);
+      home.putRulesR(doc);
+      return home.secGate(doc, false) + home.adMended(doc, doc.analysis.rewrite);
+    };
+    const page = {
+      kind: "pagina-produs",
+      head: "Rucsac de oraș",
+      raw: "Rucsac din poliester. 20 de litri. 119 lei.\nAdaugă în coș",
+    };
+    const shop = see(page, { body: "Rucsac din poliester. 119 lei.", act: "Adaugă în coș" });
+    assert.match(shop, /De schimbat în varianta ta: 2 lucruri/);
+    assert.doesNotMatch(shop, /deja rezolvat|nu mai e aici/);
+    const tea = {
+        kind: "postare",
+        what: "ceai de casă",
+        raw: "Ceai de casă, 19 lei.",
+        pics: 1,
+        look: { pics: 1, texts: [{ i: 1, t: "Vindecă răceala în 2 zile" }] },
+      },
+      warm = { head: "Ceai cald", body: "Ceai de casă, 19 lei." };
+    const still = see(tea, warm, { image: { keep: [], change: [], text: null } });
+    assert.match(still, /De schimbat în varianta ta/);
+    assert.doesNotMatch(still, /deja rezolvat|nu mai e aici/);
+    // Cu alt text pe poză, chiar e rezolvat.
+    const fixed = see(tea, warm, { image: { keep: [], change: [], text: "Ceai de casă" } });
+    assert.match(fixed, /deja rezolvat[^]*nu mai e aici/);
+  });
   it("„Altă idee” vine fără ce a găsit a doua citire în plus; dacă nu mai e întreagă, nu vine", () => {
     const plus = [{ t: "Căptușit cu lână de merinos", w: "nu scrie" }],
       alte = (x) =>

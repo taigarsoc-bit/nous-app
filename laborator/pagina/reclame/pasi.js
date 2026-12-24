@@ -811,6 +811,13 @@ function adStayed(own, piece) {
     said = adSents(adWholePiece(own));
   return size(said.filter((t) => now.includes(flatR(t)))) / (size(said) || 1);
 }
+/* „A ta e deja tare” se spune doar despre un text care e chiar al lui: a câștigat, iar varianta de sus e tot ea. Când avea ceva
+   ce nu poate rămâne, finala poate fi scrisă cu totul altfel. */
+function adOwnKept(doc) {
+  const R = doc.analysis?.rewrite,
+    own = R?.omul?.win === "autor" && !R.due && isObj(R.main) && adOwn({ doc });
+  return !!own && adStayed(own, R.main) >= 0.6;
+}
 /* A câștigat varianta autorului: dacă modelul a rescris-o, iar nimic nu cerea asta, se întoarce exact cum era. La o pagină
    se bătuse doar primul ecran; înapoi vine toată. */
 function adAsWas(ctx, main) {
@@ -1133,8 +1140,7 @@ async function adSecondLook(ctx, R) {
           Object.assign(piece, now, { score: adScore(ctx.doc, now) });
       }
       /* la Google fiecare semn e numărat, iar dacă a câștigat a autorului, vorbele sunt ale lui */
-      if (!piece.set && !(piece === R.main && R.omul?.win === "autor"))
-        adRight(ctx, piece, x.gresit);
+      if (!piece.set && !(piece === R.main && adOwnKept(ctx.doc))) adRight(ctx, piece, x.gresit);
     }
     /* textul de pe poză se arată din R.image, deci se schimbă și acolo */
     if (onImage && R.main.onImage !== onImage && isObj(R.image))

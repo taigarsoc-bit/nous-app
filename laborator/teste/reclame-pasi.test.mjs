@@ -1146,8 +1146,23 @@ describe("ce ajunge pe fișă din răspunsurile de mai sus", () => {
       { doc: ad() },
     );
     assert.deepEqual([R.omul.win, R.due, fNew(doc).own], ["autor", "final", false]);
-    const done = await rewrite({ omul: pick("Doar azi, 119 lei") }, { doc: ad() });
-    assert.equal(fNew(done.doc).own, true);
+    const run = async (text) =>
+      (
+        await rewrite(
+          {
+            omul: pick("Doar azi, 119 lei"),
+            final: final({ titlu: "Laptopul are locul lui", text, cerere: null }),
+          },
+          { doc: ad() },
+        )
+      ).doc;
+    const kept = "Rucsac din poliester de 600D, 20 de litri. 119 lei. Comandă de pe site.";
+    assert.equal(fNew(await run(kept)).own, true);
+    // A lui avea ceva ce nu poate rămâne, iar finala a ieșit alt text: nu se mai spune că e a lui.
+    const other = await run("Urci scările cu mâinile libere. 119 lei.");
+    assert.equal(other.analysis.rewrite.omul.win, "autor");
+    assert.equal(fNew(other).own, false);
+    assert.doesNotMatch(fNew(other).titlu, /deja tare/);
   });
   it("la Google, „Nu” la o întrebare scoate rândul din set, nu doar din textul lipit", () => {
     const row = (t) => ({ t }),

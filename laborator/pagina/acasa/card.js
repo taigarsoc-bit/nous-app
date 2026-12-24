@@ -469,8 +469,8 @@ function fNew(doc) {
   }
   const P = fPieces(doc);
   if (!P.length) return null;
-  /* cât varianta finală n-a venit, cea de sus nu e a lui, deci nu se spune că e */
-  const own = R.omul?.win === "autor" && !R.due,
+  /* cât varianta finală n-a venit sau dacă a ieșit alt text, cea de sus nu e a lui, deci nu se spune că e */
+  const own = adOwnKept(doc),
     image = (R_IMG.includes(doc.kind) || doc.pics) && R.image?.text,
     all = [P[0], ...P.slice(1).map(fClean).filter(Boolean)].map((x, i) => {
       const rows = i ? fRows(doc, x) : fPut(fBack(doc, fRows(doc, x, image)), R.put);
@@ -760,7 +760,8 @@ function fPlus(doc, yes) {
       ...settled.filter((y) => y !== alt),
       { ...x, no: [`„${p.t}”, iar tu ai spus că nu e așa`] },
     ];
-    delete R.fisa;
+    /* alegerea și schimbările erau despre varianta plecată */
+    for (const k of ["fisa", "omul", "changed"]) delete R[k];
   } else
     return {
       no: "Fără asta nu mai rămâne nimic din variantă. Scrie-mi cum e de fapt și o schimb.",
@@ -993,7 +994,9 @@ function fState(doc, half) {
   if (isAd(doc) && fKnow(doc).length) return "stop";
   /* o întrebare despre bani, termen sau stoc; faptul care ar face-o și mai tare nu ține nimic pe loc */
   if (!["fapt", undefined].includes(fAsk(doc)?.k)) return "confirma";
-  return (isFilm(doc) ? R.own : R.omul?.win === "autor") ? "bine" : "repara";
+  return (isFilm(doc) ? R.own : isAd(doc) ? adOwnKept(doc) : R.omul?.win === "autor")
+    ? "bine"
+    : "repara";
 }
 /* Cuvântul din listă, fără restul fișei. La un film, întrebarea întreagă împarte din nou tot textul, prea mult pentru fiecare
    rând din listă; un pas picat se vede și din starea lui. */
