@@ -733,11 +733,8 @@ async function submitClip() {
       const ex = await S.db.doc("clips/" + slug).get();
       if (ex.exists) {
         const o = ex.data() || {};
-        doc.real = isObj(o.real) ? o.real : {};
-        const ol = (Array.isArray(o.links) ? o.links : []).filter(isObj);
-        doc.links = ol.concat(doc.links.filter((l) => !ol.some((x) => x.url === l.url)));
+        Object.assign(doc, { real: {}, ...othersOf(o, lk.ok) });
         if (Array.isArray(o.analysisHistory)) doc.analysisHistory = o.analysisHistory;
-        if (o.lessons != null) doc.lessons = o.lessons;
         if (!doc.thumb && o.thumb) doc.thumb = o.thumb;
         if (doc.dur == null && o.dur != null) doc.dur = o.dur;
         kept = "; cifrele reale de dinainte au rămas";
@@ -754,19 +751,7 @@ async function submitClip() {
         };
       ready = true;
     };
-    /* După prima salvare, cifrele reale și lecțiile le poate scrie și altcineva cât încă se lucrează aici: nu le mai atinge. */
-    let there = false;
-    const write = async (d) => {
-      const { real, lessons, ...rest } = d;
-      if (there) await clipWrite(slug, rest);
-      else
-        await S.db
-          .doc("clips/" + slug)
-          .set(
-            JSON.parse(JSON.stringify({ ...rest, real, ...(lessons != null ? { lessons } : {}) })),
-          );
-      there = true;
-    };
+    const write = putFirst("clips/" + slug, doc, lk.ok);
     if (S.db)
       try {
         await before();
@@ -887,6 +872,30 @@ async function putWhole(path, up) {
   await S.db.doc(path).set({ ...now.data(), ...JSON.parse(JSON.stringify(up)) });
 }
 const clipWrite = (slug, up) => putWhole("clips/" + slug, up);
+/* Cifrele reale, lecțiile și linkurile le poate scrie și altcineva (alt telefon, verificarea de fiecare zi) cât se lucrează aici. */
+const othersOf = (o, typed) => {
+  const L = hObjs(o.links);
+  return {
+    ...(isObj(o.real) ? { real: o.real } : {}),
+    ...(o.lessons != null ? { lessons: o.lessons } : {}),
+    links: L.concat(typed.filter((l) => !L.some((x) => x.url === l.url))),
+  };
+};
+/* Salvările unei analize noi. Prima scrie documentul întreg, iar ce e al altora se citește din bază chiar înainte, nu de la
+   începutul analizei; următoarele nu mai ating ce e al altora. doc = documentul de pe ecran, care le arată și el. */
+function putFirst(path, doc, typed) {
+  let there = false;
+  return async (d) => {
+    const { real, lessons, links, draft, ...rest } = JSON.parse(JSON.stringify(d)),
+      now = await S.db.doc(path).get();
+    if (there && now.exists) return S.db.doc(path).set({ ...now.data(), ...rest });
+    if (now.exists) Object.assign(doc, othersOf(now.data() || {}, typed));
+    const own = { real, lessons, links, draft, ...rest };
+    for (const k of ["real", "lessons", "links"]) if (doc[k] != null) own[k] = doc[k];
+    await S.db.doc(path).set(JSON.parse(JSON.stringify(own)));
+    there = true;
+  };
+}
 
 /* ---------- reluarea: ce a picat, sau o analiză veche refăcută cu versiunea nouă (fără să mai încarci clipul) ---------- */
 document.addEventListener("click", (e) => {

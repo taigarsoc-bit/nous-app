@@ -1289,9 +1289,7 @@ async function submitFilm() {
       if (ex.exists) {
         const o = ex.data() || {};
         if (!o.draft) delete doc.draft;
-        doc.real = isObj(o.real) ? o.real : {};
-        const ol = (Array.isArray(o.links) ? o.links : []).filter(isObj);
-        doc.links = ol.concat(doc.links.filter((l) => !ol.some((x) => x.url === l.url)));
+        Object.assign(doc, { real: {}, ...othersOf(o, lk.ok) });
         if (!doc.cover && o.cover) {
           doc.cover = o.cover;
           if (o.coverSize) doc.coverSize = o.coverSize;
@@ -1314,10 +1312,11 @@ async function submitFilm() {
     ctx = mkCtxF(doc, { pack, cover: coverFor(cp, lim), web: !!(lim?.webSearch && doc.web) });
     ctx.webAsked = doc.web;
     if (noOld) midSave(ctx, noOld);
+    const write = putFirst("films/" + slug, doc, lk.ok);
     if (ready)
       ctx.keep = async () => {
         try {
-          await S.db.doc("films/" + slug).set(halfFilm(doc));
+          await write(halfFilm(doc, more));
           half = HALF_OK;
           midSave(ctx);
         } catch (err) {
@@ -1337,7 +1336,7 @@ async function submitFilm() {
         throw { message: "analiza e prea mare pentru baza de date" };
       }
       try {
-        await S.db.doc("films/" + slug).set(JSON.parse(JSON.stringify(doc)));
+        await write(doc);
       } catch (err) {
         A.state.save = null;
         throw err;

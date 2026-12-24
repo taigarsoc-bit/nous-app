@@ -369,10 +369,24 @@ export function clipCases({ check, open, done, again, failed, analyse, clip }) {
     const [doc] = Object.values((await base(tab)).clips);
     assert.deepEqual([doc.real, doc.lessons], [{ h48: { fy: 900 } }, { a: "b" }]);
     assert.deepEqual([states(doc), doc.analysis.partial], [[], undefined]);
-    // Aceeași zi, același nume: cifrele și lecțiile trec la analiza nouă, iar cea dinainte se păstrează.
+    // Aceeași zi, același nume: cifrele și lecțiile trec la analiza nouă, iar cea dinainte se păstrează. Și cele scrise chiar cât
+    // vine primul răspuns, înainte de prima salvare.
+    const link = { url: "https://www.facebook.com/reel/1", platform: "facebook" };
+    await tab.evaluate((l) => {
+      window.__ANSWER = (p) => {
+        if (p.startsWith("Completezi fișa"))
+          Object.assign(Object.values(window.__DB.clips)[0], {
+            real: { h48: { fy: 900 }, d7: { fy: 5000 } },
+            links: [l],
+          });
+        return undefined;
+      };
+    }, link);
     await analyse(tab, "clip", "Frunza", clip);
-    const db = await base(tab);
-    assert.deepEqual(Object.values(db.clips)[0].lessons, { a: "b" });
+    const db = await base(tab),
+      [next] = Object.values(db.clips);
+    assert.deepEqual(next.real, { h48: { fy: 900 }, d7: { fy: 5000 } });
+    assert.deepEqual([next.lessons, next.links], [{ a: "b" }, [link]]);
     assert.equal(Object.values(db.analyses)[0].raw, clip);
     await done(tab);
   });
