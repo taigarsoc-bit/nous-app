@@ -710,6 +710,18 @@ describe("răspunsul la întrebarea de pe fișă", () => {
       /a rămas pe poză/,
     );
   });
+  it("o promisiune e „și în varianta nouă” doar dacă e toată acolo, cu cifrele ei", () => {
+    const boast = "Rucsac de 20 de litri care ține 10 ani",
+      know = (body) => {
+        const doc = claim({ body, plus: [] });
+        doc.raw = `${boast}. 119 lei.`;
+        doc.analysis.claims.items = [{ ce: boast, fel: "rezultat", risc: "mare" }];
+        return home.hCard(doc).stiut.join("\n");
+      };
+    assert.match(know("Rucsac de 20 de litri. Costă 119 lei."), /pe dinafară „Rucsac de 20/);
+    for (const body of [`${boast}. 119 lei.`, "Rucsac de 20 de litri. Ține 10 ani. 119 lei."])
+      assert.match(know(body), /e și în varianta nouă/, body);
+  });
   it("„Altă idee” vine fără ce a găsit a doua citire în plus; dacă nu mai e întreagă, nu vine", () => {
     const plus = [{ t: "Căptușit cu lână de merinos", w: "nu scrie" }],
       alte = (x) =>

@@ -664,12 +664,12 @@ function fKnow(doc) {
     trade = fTrade(doc),
     /* o laudă rămasă în varianta nouă se spune cu atât mai mult: pe aceea o copiază */
     noua = fNew(doc),
-    now = flatR(noua?.copie || ""),
+    now = noua?.copie || "",
     /* „−40%” nu e în „arde 40 de ore”; ce așteaptă răspunsul lui n-a intrat oricum */
     held = new Set(wait.values()),
-    within = (all, t) => all.includes(` ${flatR(t).trim().split(" ").slice(0, 5).join(" ")} `),
-    kept = (t) => !held.has(t) && within(now, t),
-    pics = flatR(adOnPhotos(doc)),
+    /* o promisiune e în varianta nouă doar dacă e toată, cu cifrele ei */
+    kept = (t) => !held.has(t) && adTold(now, t),
+    pics = adOnPhotos(doc),
     said = [];
   for (const t of [
     ...failed
@@ -694,7 +694,7 @@ function fKnow(doc) {
   /* ce a rămas pe dinafară se spune ca scos; ce a scăpat și în varianta nouă, ca de scos */
   const top = said.slice(0, 4),
     still = noua ? top.filter(kept) : [],
-    seen = noua ? top.filter((t) => !still.includes(t) && within(pics, t)) : [],
+    seen = noua ? top.filter((t) => !still.includes(t) && adTold(pics, t)) : [],
     gone = top.filter((t) => ![...still, ...seen].includes(t));
   if (gone.length)
     out.push(
