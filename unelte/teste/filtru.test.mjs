@@ -45,6 +45,23 @@ describe("ce primește filtrul", () => {
       assert.equal(cu(`${nume}.txt`, octeti).stdout, bun.stdout, nume);
     assert.equal(ruleaza(["-"], mic).stdout, bun.stdout, "de la intrare");
   });
+  it("citește un text bun chiar dacă are un emoji stricat sau un octet gol la coadă", () => {
+    const bun = cu("bun.txt", oprit);
+    for (const [nume, octeti] of Object.entries({
+      emoji: `${oprit} \uFFFD`,
+      coada: `${oprit}\0`,
+    })) {
+      const r = cu(`${nume}.txt`, octeti);
+      assert.equal(r.status, 0, nume);
+      for (const id of ["r22", "r28"])
+        assert.match(r.stdout, new RegExp(`^  ${id}\\. `, "m"), nume);
+      assert.doesNotMatch(r.stderr, /litere pierdute/, nume);
+    }
+    // O literă pierdută ascunde cuvântul de filtru: se spune, iar textul se citește mai departe.
+    const pierdut = cu("pierdut.txt", oprit.replace("diabetul", "diab\uFFFDtul"));
+    assert.equal(pierdut.status, bun.status);
+    assert.match(pierdut.stderr, /litere pierdute/);
+  });
   it("la un fișier care nu e text sau e gol o spune, nu numără reguli trecute", () => {
     const png = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 13]);
     for (const [nume, octeti, spune] of [
