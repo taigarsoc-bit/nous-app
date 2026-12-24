@@ -2909,6 +2909,8 @@ function adNums(text) {
 const adNumKey = (x) => (x.u ? `${x.u} ${Math.round(x.v * x.k * 1e4) / 1e4}` : "");
 /* când ajunge la om, dacă autorul n-a scris-o; „azi” și „în aceeași zi” sunt tot una */
 function adSoon(src, text) {
+  const hits = rFind(adFlatRows(text), R_SOON);
+  if (!hits.length) return hits;
   const days = (f) => [
       ...(/ (?:azi|astazi|aceeasi zi) /.test(f) ? ["azi"] : []),
       ...(/ (?:maine|a doua zi|peste noapte) /.test(f) ? ["maine", "zile 1"] : []),
@@ -2926,7 +2928,7 @@ function adSoon(src, text) {
   if (had.has("zile 1")) had.add("maine");
   /* „în două zile” și „poimâine” sunt aceeași zi */
   if (had.has("zile 2")) had.add("poimaine");
-  return rFind(adFlatRows(text), R_SOON).filter((hit) => {
+  return hits.filter((hit) => {
     /* la „comanzi azi, vine mâine” contează doar când vine */
     const when = ` ${hit.replace(/^(?:comanzi|comandati|comanda|platesti) (?:[a-z0-9]+ )*?(?=(?:vine|ajunge|o|il|le) )/, "")} `;
     return ![...keys(when), ...days(when)].every((k) => had.has(k));
@@ -3045,6 +3047,15 @@ function adScarce(o, text) {
 }
 /* fără vocale, „se vând repede” și „se vinde repede” sunt aceleași vorbe */
 const adThin = (flat) => flat.replace(/[aeiou]/g, "");
+/* Textul autorului se citește o dată, nu la fiecare propoziție încercată: o pagină de magazin are zeci de rânduri. */
+const adReadOnce = (read) => {
+  let last, got;
+  return (t) => {
+    if (t !== last || !got) [last, got] = [t, read(t)];
+    return got;
+  };
+};
+const [adHisVals, adHisNums] = [numVals, adNums].map(adReadOnce);
 /* o.calm: un text care nu vinde nimic. „Când vezi că au mai rămas puține, te grăbești” explică un truc, nu grăbește. */
 function newInAd(o, text) {
   const P = isObj(o.price) ? o.price : {},
@@ -3066,7 +3077,7 @@ function newInAd(o, text) {
   const math = adMath(P),
     was = [
       /* în formular, prețul stă fără „lei”; ziua până la care ține oferta e scrisă de mână */
-      ...adNums([...own, P.end].join("\n")),
+      ...adHisNums([...own, P.end].join("\n")),
       ...["now", "old", "min30", "ship"]
         .map((k) => ({ v: moneyNum(P[k]), u: "lei", k: 1 }))
         .filter((x) => x.v != null),
@@ -3098,7 +3109,7 @@ function newInAd(o, text) {
     keys = new Set([...was, ...math, ...whole, ...summed].map(adNumKey)),
     have = new Set([
       ...adDigits(src).map((x) => x.v),
-      ...numVals(src),
+      ...adHisVals(src),
       ...math.map((x) => x.v),
       ...said.filter((x) => x.u && keys.has(adNumKey(x))).map((x) => x.v),
     ]);
@@ -3156,7 +3167,7 @@ function newInAd(o, text) {
     heals = o.calm ? R_HEALTH : R_HEALS,
     scarce = o.calm ? [] : adScarce(o, bare),
     /* cine a confirmat câte bucăți mai are o poate spune cu alte vorbe; numărul se verifică oricum */
-    his = o.calm ? [] : adScarce(o, src).map(adThin),
+    his = scarce.length || o.confirm?.stoc ? adScarce(o, src).map(adThin) : [],
     few = o.confirm?.stoc && (adPush(src, R_STOCK).length || his.length);
   const freeShip = moneyNum(P.ship) === 0,
     given = rFind(old, R_NOPAY).length > 0;

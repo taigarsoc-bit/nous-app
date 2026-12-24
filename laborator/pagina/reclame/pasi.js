@@ -949,10 +949,17 @@ function readPiece(x, ctx, onImage, src = adSource(ctx.doc), deep = false) {
     };
   piece.idea = cut(txtOf(x.ideea) || head || body, 160);
   piece.hits = hitsOf(x.lovituri);
-  const brought = (y) => [
-      ...adBrought(newInAd(src, adUnquoted(ctx.doc, y))),
-      ...adEarly(ctx, [y.head, y.body, y.act, onImage].filter(Boolean).join("\n")),
-    ],
+  /* aceeași bucată se încearcă de mai multe ori până iese o variantă curată */
+  const tried = new Map(),
+    brought = (y) => {
+      const k = JSON.stringify([y.head, y.body, y.act]);
+      if (!tried.has(k))
+        tried.set(k, [
+          ...adBrought(newInAd(src, adUnquoted(ctx.doc, y))),
+          ...adEarly(ctx, [y.head, y.body, y.act, onImage].filter(Boolean).join("\n")),
+        ]);
+      return tried.get(k);
+    },
     first = (rows) => brought({ ...piece, body: whole(rows) });
   let below = page && txtOf(x.jos) ? calm(tidy(x.jos, "\n")).split("\n") : [],
     no = first(below);
