@@ -1,4 +1,5 @@
 // Răspunsurile omului la întrebarea de pe fișă: ce intră în text, ce nu intră și ce i se spune.
+import "./ziua.mjs";
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { home } from "./acasa.mjs";
@@ -42,6 +43,35 @@ describe("răspunsul la întrebarea de pe fișă", () => {
     assert.ok(say(doc, "20").ok);
     assert.match(text(doc), /^Laptopul are locul lui\nÎncap 20 de litri\./);
     assert.equal(home.fAsk(doc), null);
+  });
+  it("după o ofertă terminată, fișa întreabă doar cât costă acum", () => {
+    const doc = bare();
+    doc.raw = "Rucsac de oraș, −40% până pe 10 decembrie. Costă 119 lei. Comandă de pe site.";
+    doc.price = { now: "119", old: "199", min30: "199", end: "10 decembrie" };
+    assert.equal(home.fAsk(doc).k, "now");
+    assert.ok(say(doc, "199").ok);
+    assert.match(text(doc), /\n199 de lei\.\nComandă de pe site\.$/);
+    assert.deepEqual(doc.price, { now: "199", old: "", min30: "", end: "" });
+    assert.ok(!["old", "end"].includes(home.fAsk(doc)?.k));
+  });
+  it("o analiză veche, deschisă după ce s-a terminat oferta, spune că textul nu mai e bun de pus", () => {
+    const doc = bare();
+    doc.raw =
+      "Rucsac de oraș, 119 lei în loc de 149 lei, până pe 10 decembrie. Comandă de pe site.";
+    doc.price = { now: "119", old: "149", min30: "149", end: "10 decembrie" };
+    doc.analysis.version = "ad-2";
+    doc.analysis.rewrite.main.body =
+      "Rucsac de oraș.\n119 lei în loc de 149, până pe 10 decembrie.";
+    assert.match(
+      home.hCard(doc).stiut[0],
+      /s-a terminat pe 10 decembrie.*trimite-mi textul din nou/,
+    );
+    /* prețul nou s-ar lipi lângă cel vechi, deci nu se cere aici */
+    assert.notEqual(home.fAsk(doc)?.k, "now");
+    doc.raw = doc.raw.replace("10 decembrie", "10 ianuarie");
+    doc.price.end = "10 ianuarie";
+    doc.analysis.rewrite.main.body = "Rucsac de oraș.\n119 lei în loc de 149, până pe 10 ianuarie.";
+    assert.ok(!home.hCard(doc).stiut.some((t) => /s-a terminat/.test(t)));
   });
   it("vorbe în loc de număr nu trec: mai ales nu devin „Livrarea e gratuită.”", () => {
     for (const k of ["now", "old", "ship", "stoc"])

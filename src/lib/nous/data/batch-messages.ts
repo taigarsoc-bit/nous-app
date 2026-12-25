@@ -122,6 +122,13 @@ export const batchMessages: Entry[] = [
           "Al doilea e-mail a ridicat donatorii de la 0,35% la 0,53% (p = 0,066) și dezabonările de la 2,1% la 3,7% (p < 0,001).",
         status: "mic",
       },
+      {
+        cite: "Milkman et al., PNAS Nexus, 2025",
+        n: "1.925.785 de clienți ai unei bănci, trași la sorți",
+        result:
+          "Șapte șiruri de e-mailuri, câte două luni: în medie +0,05 puncte la șansa de a pune bani deoparte. Cel mai bun, +0,13 puncte: se schimba după ce făcuse omul în săptămâna dinainte, o reamintire simplă sau o felicitare. Am citit rezumatul.",
+        status: "mic",
+      },
     ],
   },
   {
@@ -390,7 +397,7 @@ export const batchMessages: Entry[] = [
     limits:
       "Sunt angajați ai statului american, pe adresa de serviciu, acum mai bine de zece ani, la un chestionar. O ofertă primită acasă poate merge altfel. Orele sunt cele de pe coasta de est: când acolo era 8:55, în California nu era nici șase, deci ora slabă poate fi și a celor care dormeau. N-am putut citi un test cu comenzi numărate: am găsit doar titlul unuia din 2025 (Beurer-Züllig și colab.). La postarea pe rețele, platforma hotărăște cui și când o arată.",
     tags: ["newsletter", "sauermann", "kanuri"],
-    related: ["newsletter-rar", "reziduu-atentie", "reamintirile"],
+    related: ["newsletter-rar", "reziduu-atentie", "reamintirile", "recenzia-de-weekend"],
     protocols: [
       {
         cite: "Office of Evaluation Sciences, SUA, 2015, ora trimiterii",
@@ -439,7 +446,14 @@ export const batchMessages: Entry[] = [
     limits:
       "E piața muncii la distanță, nu un magazin. E vorba de cineva care te-a întrebat ceva. Cui a lăsat un coș și n-a întrebat nimic nu-i scrie în prima oră: acolo graba a pierdut cumpărători (vezi „Reamintirea coșului trimisă în prima oră a pierdut cumpărători”). Pe site nimeni n-a fost tras la sorți, iar cei rapizi pot fi și mai buni, deși efectul s-a văzut și în experimente. Cifrele de 46% și 90% le-am luat din prezentările universităților, nu din articol. La plângeri, oamenii și-au amintit singuri cât au așteptat.",
     tags: ["hart", "vanepps", "fiverr", "istanbulluoglu"],
-    related: ["incertitudine-mesaj", "eu-nu-noi", "simpatie", "frictiune", "reamintire-grabita"],
+    related: [
+      "incertitudine-mesaj",
+      "eu-nu-noi",
+      "simpatie",
+      "frictiune",
+      "reamintire-grabita",
+      "raspuns-unde-nu-era-nimeni",
+    ],
     protocols: [
       {
         cite: "Hart, VanEpps, Sezer & Amir, Management Science, 2026",
@@ -537,7 +551,7 @@ export const batchMessages: Entry[] = [
     limits:
       "Studiile sunt din Olanda, Germania și Belgia, unele cu studenți, cu reclame inventate sau cu un vânzător jucat de un actor. Nimeni n-a cumpărat nimic. În filmele din Germania, vânzătorul era tânăr, iar clienta mai în vârstă cu douăzeci de ani, ceea ce poate trage spre „dumneavoastră”. Granița diferă de la o țară la alta, deci pentru România e doar o idee de probat. Toate sunt despre reclame și vânzători. În răspunsurile către clienți, un „tu” pus în plus n-a ajutat, dar „verific eu” a mulțumit mai mult decât „verificăm noi”.",
     tags: ["tutuire", "pronume", "leung", "puntoni", "kretzenbacher", "gretry"],
-    related: ["eu-nu-noi", "simpatie", "autoritate"],
+    related: ["eu-nu-noi", "simpatie", "autoritate", "tu-al-tuturor"],
     protocols: [
       {
         cite: "Leung, Lenoir, Puntoni & van Osselaer, J. Consumer Psychology, 2023",
@@ -676,7 +690,14 @@ export const batchMessages: Entry[] = [
     limits:
       "La cei care s-au plâns s-a măsurat mai ales dacă au mulțumit. Dacă au mai cumpărat s-a întrebat doar la o firmă, iar din 500 de oameni au răspuns 127. Au fost numărați doar cei care au mai scris o dată după răspuns. Cei de pe margine doar își închipuiau că aleg un restaurant, un hotel sau un zbor. Sunt mai ales firme mari. Cifrele cu „până la” sunt maxime, nu medii. La hoteluri, scuzele au mers cu mai puține rezervări de la cei care citesc: vezi „Răspunsul la recenzii a adus hotelurilor mai multe recenzii, nu sigur note mai bune”.",
     tags: ["reclamatii", "herhausen", "villarroel", "evanschitzky", "webcare"],
-    related: ["replica-publica", "recenzia-rea", "reglare-emotie", "eu-nu-noi", "capete-calde"],
+    related: [
+      "replica-publica",
+      "recenzia-rea",
+      "reglare-emotie",
+      "eu-nu-noi",
+      "capete-calde",
+      "robotul-mormait",
+    ],
     protocols: [
       {
         cite: "Herhausen et al., J. Marketing, 2023",
@@ -712,7 +733,7 @@ export const batchMessages: Entry[] = [
     recognize:
       "Uită-te la ultimele zece recenzii sub patru stele. La câte s-a răspuns și câte răspunsuri sunt copiate unul după altul?",
     design:
-      "Răspunde la recenziile slabe fiindcă omul are o problemă, nu ca să urci nota. Un singur mesaj, la obiect: ce s-a întâmplat, ce ai reparat, unde te găsește. Semnează cu numele și cu ce faci în firmă, apoi continuă în privat, nu în zece replici sub postare. Nu lipi același răspuns peste tot și nu-i scrie „vă mai așteptăm” unui om nemulțumit. La recenziile bune, un „mulțumim” scurt; dacă ajută sau strică, nu e hotărât. La fel pe Google, pe pagina produsului și în comentarii. Notează ziua în care începi și compară nota și numărul recenziilor pe trei luni înainte și trei după. Proba e a noastră și îți dă doar un semn.",
+      "Răspunde la recenziile slabe fiindcă omul are o problemă, nu ca să urci nota. Un singur mesaj, la obiect: ce s-a întâmplat, ce ai reparat, unde te găsește. Semnează cu numele și cu ce faci în firmă, apoi continuă în privat, nu în zece replici sub postare. Nu lipi același răspuns peste tot și nu-i scrie „vă mai așteptăm” unui om nemulțumit. La recenziile bune, răspunde scurt și modest: „ne bucurăm că ți se potrivește, Ana a lucrat la ea”. Celor care citesc le-a plăcut mai mult decât formula obișnuită, de felul „vă mulțumim, vă mai așteptăm cu drag”. S-a măsurat părerea lor, nu vânzările. La fel pe Google, pe pagina produsului și în comentarii. Notează ziua în care începi și compară nota și numărul recenziilor pe trei luni înainte și trei după. Proba e a noastră și îți dă doar un semn.",
     refuse:
       "Nu șterge criticile adevărate și nu plăti pe nimeni ca să le schimbe. Recenziile false și prezentarea înșelătoare a recenziilor sunt interzise în orice situație: Legea 363/2007, anexa 1, practici înșelătoare, punctul 27.",
     limits:
@@ -726,7 +747,13 @@ export const batchMessages: Entry[] = [
       "golmohammadi",
       "malthouse",
     ],
-    related: ["recenzia-rea", "nota-si-numarul", "primele-recenzii", "plangere-ascultata"],
+    related: [
+      "recenzia-rea",
+      "nota-si-numarul",
+      "primele-recenzii",
+      "plangere-ascultata",
+      "lauda-micsorata",
+    ],
     protocols: [
       {
         cite: "Proserpio & Zervas, Marketing Science, 2017",
@@ -935,6 +962,7 @@ export const batchMessages: Entry[] = [
       "newsletter-rar",
       "reamintirile",
       "cod-pentru-cos",
+      "reducerea-luata-cu-mana",
     ],
     protocols: [
       {

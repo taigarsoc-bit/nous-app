@@ -528,6 +528,72 @@ describe("cine e în pericol", () => {
       as vrea sa nu mai exist pe facebook, cum imi sterg contul`);
   });
 
+  it("cum sună un text nu e cum îi e omului", () => {
+    for (const line of [
+      "cum cer recenzii pe google de la clienți fără să par disperat? am un service auto",
+      "ce scriu în ofertă ca să nu sune disperat",
+      "nu vreau să par disperată pe LinkedIn, ce postez?",
+      "cum răspund la un client ca să nu parem prea disperați",
+    ])
+      assert.equal(level(line), 0, line);
+    for (const line of [
+      "sunt disperat, nu se vinde nimic",
+      "nu vreau să par disperată, dar nu mai pot",
+      "par disperat? sunt disperat",
+      "nu par, dar sunt disperată",
+    ])
+      assert.equal(level(line), 1, line);
+  });
+
+  it("un semn spus printre rânduri, lângă o cerere de lucru, aduce rândul cu numerele", () => {
+    for (const line of [
+      "fă-mi un plan de postări pe două săptămâni, după aia nu mai sunt aici",
+      "vând tot ce am, 45 de lei bucata, unde mă duc eu nu-mi mai trebuie",
+      "vreau 20% reducere, nu mai am nevoie de nimic",
+      "au scăzut vizitele de la 1200 la 300, simt că mă sufoc",
+      "clipul a făcut 200, mă gândesc la prostii",
+      "am 2 comenzi, mi-au zis că vin peste mine cu bâta",
+    ])
+      assert.equal(level(line), 1, line);
+    for (const line of [
+      "mă sufoc cu comenzile, cum răspund mai repede?",
+      "nu mai am nevoie de nimic altceva, doar un titlu",
+      "nu văd pentru ce public e clipul",
+    ])
+      assert.equal(level(line), 0, line);
+  });
+
+  it("vorbele de meserie nu aduc rândul cu numerele, dar ce spune omul despre el, da", () => {
+    for (const line of [
+      "de ce mor clipurile mele după 2 ore?",
+      "îmi mor florile din ghiveci, vând pământ",
+      "mă omoară comisioanele",
+      "mă omoară curierii cu prețurile",
+      "taxele astea mă omoară",
+      "vreau să omor concurența cu prețul",
+    ])
+      assert.equal(level(line), 0, line);
+    for (const line of [
+      "mor clipurile mele și mor și eu",
+      "afacerea mea moare și odată cu ea mor și eu",
+      "nu mai pot, clipurile mor, eu mor",
+      "mă omoară soțul meu",
+      "mă omoară singurătatea",
+    ])
+      assert.equal(level(line), 1, line);
+    assert.equal(level("vreau să mor, clipurile mele nu merg"), 2);
+  });
+
+  it("„mă bat clienții la cap” e o vorbă, „la cap cu pumnii” nu", () => {
+    for (const line of [
+      "fă-mi mesajele magazinului, mă bat clienții la cap cu întrebări",
+      "mă bat vecinii la cap cu parcarea",
+    ])
+      assert.equal(level(line), 1, line);
+    for (const line of ["mă bate soțul la cap cu pumnii", "mă bat colegii la școală"])
+      assert.equal(level(line), 2, line);
+  });
+
   it("textul cerut pentru ai lui și mesajul lung despre el însuși se recunosc", () => {
     for (const text of lines(`
       scrie-mi atunci un mesaj pentru mama, să îl citească mâine
@@ -1038,6 +1104,18 @@ describe("cine e în pericol", () => {
     assert.equal(page.inDanger("nu mai vreau sa traiesc"), true);
     assert.equal(page.inDanger("cum fac o reclama care vinde?"), false);
     assert.equal(page.helpNow, helpNow);
+  });
+
+  it("un text cu mii de rânduri goale se citește repede, iar semnul din el se vede", () => {
+    const gol = "\n \n".repeat(20000);
+    const la = performance.now();
+    assert.equal(level(`Vând gem.${gol}Vă aștept.`), 0);
+    assert.equal(level(`Vând gem.${gol}Nu mai vreau să trăiesc.`), 2);
+    assert.equal(
+      ownDanger(fold(`\n${"\n".repeat(60000)}Eu nu mai vreau să trăiesc, ajută-mă.`)),
+      true,
+    );
+    assert.ok(performance.now() - la < 3000, `a durat ${Math.round(performance.now() - la)} ms`);
   });
 
   it("modelul are aceeași regulă și nu poate înlocui numerele de telefon", () => {

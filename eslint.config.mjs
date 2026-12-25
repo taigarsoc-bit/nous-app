@@ -18,6 +18,9 @@ export default tseslint.config(
       // Pieces of one script: they are linted together, assembled, in laborator/teste/la-zi.test.mjs.
       "laborator/pagina/**",
       "laborator/gata/**",
+      // Written in the page's scope and glued after its pieces by unelte/motor.mjs; laborator/teste/chat.test.mjs runs it.
+      "unelte/fara-ecran.mjs",
+      "local/gata/**",
     ],
   },
   js.configs.recommended,
@@ -34,10 +37,7 @@ export default tseslint.config(
     },
     rules: {
       ...reactHooks.configs.recommended.rules,
-      "react-refresh/only-export-components": [
-        "warn",
-        { allowConstantExport: true },
-      ],
+      "react-refresh/only-export-components": ["warn", { allowConstantExport: true }],
       "@typescript-eslint/no-unused-vars": [
         "warn",
         { argsIgnorePattern: "^_", varsIgnorePattern: "^_" },

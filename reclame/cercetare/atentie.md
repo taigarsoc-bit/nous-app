@@ -1,6 +1,6 @@
 # Ce se vede într-o reclamă
 
-Cercetare făcută pe 22 decembrie 2026 pentru filtrul de reclame. 14 reguli și 10 mituri. Citatele sunt în limba sursei. Ce înseamnă etichetele și cum se folosesc: [README.md](README.md).
+Cercetare făcută pe 22 decembrie 2026 pentru filtrul de reclame, completată pe 25 decembrie. 15 reguli și 10 mituri. Citatele sunt în limba sursei. Ce înseamnă etichetele și cum se folosesc: [README.md](README.md).
 
 ## Regulile
 
@@ -135,6 +135,19 @@ Pe ecran, poza ține loc de produs. Pozele clare au mers cu mai multe vânzări.
   - [Li și Xie, Journal of Marketing Research, 2020, 57(1):1–19, doi 10.1177/0022243719881113](https://openalex.org/W2984184072). Pozele de calitate au primit mai multe reacții și pe Twitter, și pe Instagram. Am citit rezumatul. „high-quality and professionally shot pictures consistently lead to higher engagement on both platforms for both product categories”
   - [Nielsen Norman Group, studiu de urmărire a privirii, 2010, revizuit în 2026](https://www.nngroup.com/articles/photos-as-web-content/). Pozele de produs sunt cercetate atent. Pozele de decor sunt sărite. Sursă: firmă de consultanță. „users ignore stock photos of generic people”
 
+### Imaginea să nu pară făcută cu AI: fără culori foarte tari, tonuri reci și totul prea aranjat.
+
+**Cât de sigur:** ține · legătură observată, nu test. **Unde:** reclamă cu imagine, postare, poză de produs.
+
+Imaginile făcute cu AI n-au primit, în medie, mai puține clicuri. Au câștigat însă doar cele care nu păreau AI. Omul care bănuiește asta se poate îndoi și de produs.
+
+- **Cum verifici** (se judecă, cu citat): Privește ca un om care derulează. Ce te-ar face să zici „e AI”: culori prea vii, ton rece, prea frumos, mâini sau litere ciudate? Spune ce și unde. O poză clară, luminoasă sau cu o față mare nu e, singură, un semn. Nu ghicești cu ce a fost făcută. Nu se aplică la un desen sau la o grafică asumată. Ce schimbi: potolești culorile, lași lumina caldă, obișnuită, și un lucru nearanjat. Arat-o la cinci oameni: dacă trei zic „AI”, o refaci (prag de lucru).
+- **Limite:** S-au numărat clicuri, nu vânzări, pe Taboola, care vinde un generator de reclame cu AI. Regula nu interzice AI-ul și nu ține loc de etichetă: ce pare real și e făcut cu AI se declară.
+- **Nu așa:** Nu face produsul mai frumos decât e. Eticheta nu repară o poză care minte.
+- **Legi din Nous:** `cunoastere-persuasiunii`
+- **Surse:**
+  - [Exner, Hartmann, Ding, Zhang & Netzer, Marketing Science, 2026 (rezumat)](https://doi.org/10.1287/mksc.2025.0547); 4.633 de perechi de reclame ale acelorași firme, peste 369 de milioane de afișări. „Ads with AI-generated images outperform human-made ads when the AI images do not “look like AI.””
+
 ### Prețul, condiția și termenul care apar în imagine să fie scrise și în text, clar, lângă ofertă.
 
 **Cât de sigur:** obligatoriu · lege. **Unde:** reclamă cu imagine, postare, pagina produsului, pagina de acasă, preț și ofertă.
@@ -161,7 +174,7 @@ Pe ecran nu poți lua lucrul în mână. În teste, 42% dintre cumpărători au 
 - **Nu așa:** Nu folosi un obiect în miniatură, un unghi sau un fundal foarte neclar ca să umfli produsul.
 - **Legi din Nous:** `concret`
 - **Surse:**
-  - [Baymard Institute, test de folosire a paginilor de produs, 2017](https://baymard.com/blog/in-scale-product-images). 42% dintre oameni au căutat mărimea în poze. 28% dintre 60 de magazine mari nu aveau nicio astfel de poză. Sursă: firmă care vinde cercetare. „42% of users will attempt to gauge the overall scale and size of a product from its product images”
+  - [Baymard Institute, test de folosire a paginilor de produs, 2017](https://baymard.com/blog/in-scale-product-images). 42% dintre oameni au căutat mărimea în poze. 28% dintre 60 de magazine mari nu aveau nicio astfel de poză (cifră din 2017); în [evaluarea din martie 2026](https://baymard.com/blog/current-state-ecommerce-product-page-ux), pe peste 155 de magazine, 37%. Sursă: firmă care vinde cercetare. „42% of users will attempt to gauge the overall scale and size of a product from its product images”
   - [Dang și Satinover Nichols, Journal of Consumer Behaviour, 2023, 23(3):1493–1511, doi 10.1002/cb.2281](https://openalex.org/W4388961453). Trei experimente: recenziile cu un obiect de comparație lângă produs au fost mai utile. Am citit rezumatul. „photo‐enhanced reviews that include a size referent object can improve review helpfulness”
   - [Hartmann, Heitmann, Schamp și Netzer, Journal of Marketing Research, 2021, 58(6):1159–1177](https://research.wu.ac.at/ws/files/17018501/00222437211037258.pdf); 622 ads from 141 advertisers published across 58 countries. Reclamele cu produsul ținut în mână au avut cu circa 13% mai multe clicuri decât cele cu fața omului lângă produs. Față de poza simplă a produsului, diferența nu a fost sigură. „this finding translates into a sizable CTR uplift of approximately 13% for brand selfies relative to consumer selfies”
   - [Meng, Kou, Duan, Jiang și Lü, Psychology & Marketing, 2022, 39(8):1633–1645, doi 10.1002/mar.21676](https://openalex.org/W4280651479). Fundalul neclar a făcut produsul să pară mai mare decât e. Am citit rezumatul. „a clear product with a blurry background) increases consumers' product size perceptions”
@@ -311,7 +324,7 @@ CITIT DOAR CA REZUMAT, nu integral: Pieters și Wedel 2004; Pieters, Wedel și B
 
 NU S-A PUTUT DESCHIDE: articolul Meta despre textul din imagini și zona sigură (se încarcă doar titlul). Fraza lui veche, că imaginile cu sub 20% text merg mai bine, am văzut-o doar citată de alții, deci nu o folosesc. Paginile Meta și W3C au fost citite printr-un instrument care întoarce citate; nu am putut verifica textul brut. EUR-Lex și legislatie.just.ro nu s-au deschis. Am folosit copia oficială britanică a directivelor, înghețată la 31 decembrie 2020. Legile românești de transpunere trebuie confirmate de cercetătorul pe partea de lege. Postarea originală HubSpot despre butonul roșu nu mai există la adresa ei, deci nu o citez.
 
-NU AM GĂSIT: o metaanaliză despre fețe în reclame, una despre cât text încape pe imagine, un test mare despre cât de mare să fie produsul în cadru (cei 75–90% sunt recomandare Google). O metaanaliză din 2024 pe urmărirea privirii la cumpărături online (17 lucrări, 1.071 de oameni) a dat efect mediu zero pe timpul de privit, dar amestecă factori foarte diferiți; nu am folosit-o. Bugetul comun de căutări s-a terminat pe parcurs, deci pot lipsi studii noi, mai ales despre imagini făcute cu AI, numărul de poze și fundaluri. Două lucrări de urmărit, fără rezumat accesibil: Xia și colegii 2020 (doi 10.1016/j.dss.2019.113235) și Wang și colegii 2023 (doi 10.1016/j.dss.2023.114124), ambele despre poze de produs și interes sau vânzări.
+NU AM GĂSIT: o metaanaliză despre fețe în reclame, una despre cât text încape pe imagine, un test mare despre cât de mare să fie produsul în cadru (cei 75–90% sunt recomandare Google). O metaanaliză din 2024 pe urmărirea privirii la cumpărături online (17 lucrări, 1.071 de oameni) a dat efect mediu zero pe timpul de privit, dar amestecă factori foarte diferiți; nu am folosit-o. Bugetul comun de căutări s-a terminat pe parcurs, deci pot lipsi studii noi, mai ales despre numărul de poze și fundaluri. Două lucrări de urmărit, fără rezumat accesibil: Xia și colegii 2020 (doi 10.1016/j.dss.2019.113235) și Wang și colegii 2023 (doi 10.1016/j.dss.2023.114124), ambele despre poze de produs și interes sau vânzări.
 
 DE ȘTIUT: testele Facebook din Farace au rulat pe calculator, în SUA, cu câte o singură reclamă, iar platforma nu împarte oamenii perfect la întâmplare. Mult din cercetarea despre reclame tipărite vine de la aceeași echipă (Pieters și Wedel). Zonele libere Meta și regulile Google se schimbă; merită reverificate la câteva luni.
 

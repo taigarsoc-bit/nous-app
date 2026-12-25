@@ -1,6 +1,8 @@
 // Arsenalul: pentru fiecare moment din capul omului, loviturile care îl mișcă, cu exemplul „moale → tare” și legea din spate.
-//   npm run arsenal               toate, pe momente
-//   npm run arsenal -- vrea crede doar momentele astea
+//   npm run arsenal                    toate, pe scurt: ce faci și exemplul tare, ca să încapă într-o singură citire
+//   npm run arsenal -- clip            doar cele pentru un loc (text, clip, poza, pagina, discutie), tot pe scurt
+//   npm run arsenal -- vrea crede      momentele astea, întregi: exemplul moale, ce se întâmplă în capul lui, legea, grija
+//   npm run arsenal -- clip vrea       momentul întreg, doar pentru locul ăsta
 // Loviturile stau în src/lib/nous/data/arsenal.json; le folosesc pagina, aplicația și plugin-ul.
 import fs from "node:fs";
 import path from "node:path";
@@ -8,6 +10,7 @@ import { pathToFileURL } from "node:url";
 import { statut } from "./arata-legi.mjs";
 import { root } from "./invatat.mjs";
 import { legileDeAcum } from "./legi.mjs";
+import { comanda } from "./comanda.mjs";
 
 export const MOMENTE = {
   opreste: "ÎL OPREȘTE",
@@ -21,9 +24,22 @@ export const MOMENTE = {
 export const loviturile = () =>
   JSON.parse(fs.readFileSync(path.join(root, "src/lib/nous/data/arsenal.json"), "utf8"));
 
+export const LOCURI = ["text", "clip", "poza", "pagina", "discutie"];
+
+const peMomente = (lovituri, momente, una) =>
+  momente
+    .map((m) => [m, lovituri.filter((x) => x.moment === m)])
+    .filter(([, L]) => L.length)
+    .map(([m, L]) => [`${MOMENTE[m]} (${m})`, ...L.map(una)].join("\n"))
+    .join("\n\n");
+
+/* pe scurt: destul cât să alegi */
+export const peScurt = (lovituri, momente = Object.keys(MOMENTE)) =>
+  peMomente(lovituri, momente, (x) => `- ${x.miscare} [${x.unde.join(", ")}]\n  TARE: ${x.tare}`);
+
 export function pePagina(lovituri, legi, momente = Object.keys(MOMENTE)) {
   const dupa = new Map(legi.map((lege) => [lege.id, lege]));
-  const una = (x) => {
+  return peMomente(lovituri, momente, (x) => {
     const [lege] = x.legi.map((id) => dupa.get(id)).filter(Boolean);
     return [
       `- ${x.miscare} [${x.unde.join(", ")}]`,
@@ -34,18 +50,26 @@ export function pePagina(lovituri, legi, momente = Object.keys(MOMENTE)) {
     ]
       .filter(Boolean)
       .join("\n");
-  };
-  return momente
-    .map((m) => [MOMENTE[m], ...lovituri.filter((x) => x.moment === m).map(una)].join("\n"))
-    .join("\n\n");
+  });
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const cerute = process.argv.slice(2);
-  const strain = cerute.find((m) => !MOMENTE[m]);
+  const strain = cerute.find((c) => !MOMENTE[c] && !LOCURI.includes(c));
   if (strain) {
-    console.error(`Nu cunosc momentul „${strain}”. Am: ${Object.keys(MOMENTE).join(", ")}`);
+    console.error(
+      `Nu cunosc „${strain}”. Momente: ${Object.keys(MOMENTE).join(", ")}. Locuri: ${LOCURI.join(", ")}`,
+    );
     process.exit(1);
   }
-  console.log(pePagina(loviturile(), await legileDeAcum(), cerute.length ? cerute : undefined));
+  const momente = cerute.filter((c) => MOMENTE[c]);
+  const locuri = cerute.filter((c) => LOCURI.includes(c));
+  const lovituri = loviturile().filter(
+    (x) => !locuri.length || x.unde.some((u) => locuri.includes(u)),
+  );
+  console.log(
+    momente.length
+      ? pePagina(lovituri, await legileDeAcum(), momente)
+      : `${peScurt(lovituri)}\n\nÎntregi, cu legea și grija: ${comanda("arsenal")} ${[...locuri, Object.keys(MOMENTE).join(" sau ")].join(" ")}. Pe cele alese le citești întregi înainte să scrii.`,
+  );
 }

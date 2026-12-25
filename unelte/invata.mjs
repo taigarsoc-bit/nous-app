@@ -34,6 +34,7 @@ const ORDINE = [
   "unde",
   "cand",
   "stare",
+  "importanta",
   "dovada",
   "statut",
   "sursa",

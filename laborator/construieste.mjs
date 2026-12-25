@@ -128,11 +128,13 @@ const READERS = [
   "@src/lib/nous/intrebari.ts",
   "comun/baza.js",
   "comun/invatat.js",
+  "comun/lazi.js",
   "@src/lib/nous/data/arsenal.json",
   "comun/arsenal.js",
   "comun/cap.js",
   "comun/spectatori.js",
   "clipuri/text.js",
+  "clipuri/date.js",
   "clipuri/rescriere.js",
   "clipuri/pasi.js",
   "filme/text.js",
@@ -147,7 +149,9 @@ const READERS = [
   "reclame/intrebari.js",
   "reclame/pasi.js",
   "@src/lib/nous/pericol.ts",
+  "acasa/numere.js",
   "acasa/text.js",
+  "acasa/eu.js",
   "acasa/scris.js",
 ];
 export const fromPage = (names, files = READERS) =>
@@ -219,21 +223,54 @@ const VORBE = [
   [/(al doilea|alt) Claude/g, "$1 AI"],
   [/lui Claude/g, "AI-ului"],
   [/(de|la|după|[Ff]ără) Claude/g, "$1 AI"],
-  [/Claude/g, "AI-ul"],
+  // Numai cuvântul: rămân cum sunt numele din cod, roboții (ClaudeBot, Claude-User) și Claude numit lângă ChatGPT, ca unul
+  // dintre asistenți.
+  [/(?<![\w$-]|(?:nume|cine|pierzi): "|ChatGPT și )Claude(?![\w$-])/g, "AI-ul"],
 ];
-export const pentruAplicatie = (html) =>
-  VORBE.reduce((text, [ce, cu]) => text.replace(ce, cu), html);
+const cuVorbele = (vorbe, html) => vorbe.reduce((text, [ce, cu]) => text.replace(ce, cu), html);
+export const pentruAplicatie = (html) => cuVorbele(VORBE, html);
+
+// ---------- aceeași pagină, pe calculatorul omului (local/) ----------
+// Răspunde un AI instalat la el: nimic nu pleacă nicăieri și nu costă nimic, doar durează, după cât de bun e calculatorul.
+const VORBE_LOCALE = [
+  // Chemat din alt program, Nous nu scrie în carnet; pagina de pe același calculator, da.
+  [
+    /Aici nu am unde să țin carnetul, deci nu se păstrează nimic\. Merge pe claude\.ai\./g,
+    "De aici nu pot scrie în carnet, deci nu s-a păstrat nimic. Deschide pagina Nous și scrie acolo același lucru.",
+  ],
+  [
+    /la Claude pleacă doar câteva imagini, cu cadrele puse în grile/g,
+    "AI-ul de pe calculatorul tău primește textul și câteva imagini, cu cadrele puse în grile",
+  ],
+  [
+    /Folosește limitele tale din claude\.ai: cam/g,
+    "Nimic nu pleacă din calculator, doar durează: cam",
+  ],
+  [
+    /Pașii cu Claude folosesc limitele tale din claude\.ai/g,
+    "Pașii cu AI nu costă nimic, doar durează",
+  ],
+  [/Folosește (?:din )?limitele tale (?:din claude\.ai|Claude)/g, "Nu costă nimic, doar durează"],
+  [
+    /Textul( și imaginile)? pleacă( doar)? la Claude, din contul tău, și folose(?:sc|ște) limitele tale/g,
+    "Textul$1 rămân$2 pe calculatorul tău; nu costă nimic, doar durează",
+  ],
+  [/Textul rămân/g, "Textul rămâne"],
+  [/[Aa]i atins limita(?: de folosire)?(?: a lui Claude)?/g, "AI-ul e ocupat"],
+  [/Durează cam un minut\./g, "Durează câteva minute, după cât de bun e calculatorul."],
+];
+export const pentruLocal = (html) => pentruAplicatie(cuVorbele(VORBE_LOCALE, html));
 // Aplicația e întunecată toată (src/styles.css); pagina îi ia fundalul, ca trecerea de la un ecran la altul să nu clipească.
 const CULORI =
   "<style>html:root{color-scheme:dark;--bg:#090a0c;--sf:#121418;--sf2:#1a1d22;--line:#2c3036;--ink:#eceae4}</style>";
-const inAplicatie = () =>
-  document_(
-    pentruAplicatie(
-      pageSource(
-        `<script>\n${fs.readFileSync(at("laborator/aplicatie/punte.js"), "utf8")}</script>\n`,
-      ),
-    ),
-    CULORI,
+const punte = (inainte = "") =>
+  `<script>\n${inainte}${fs.readFileSync(at("laborator/aplicatie/punte.js"), "utf8")}</script>\n`;
+const inAplicatie = () => document_(pentruAplicatie(pageSource(punte())), CULORI);
+// Literele vin din Windows, nu de la Google: pagina se deschide la fel și fără internet, iar nimeni nu află când o deschizi.
+export const peCalculator = () =>
+  document_(pentruLocal(pageSource(punte("window.nousPeDisc = true;\n")))).replace(
+    /<link [^>]*fonts\.(?:googleapis|gstatic)\.com[^>]*>\n?/g,
+    "",
   );
 
 export function rulesDoc() {
@@ -318,7 +355,7 @@ ${table(R_META)}`;
 export function lessonsJson() {
   const date = citeste();
   const lines = deFolosit(date, null).map((nota) => {
-    const { titlu, tema, sens, la, cand, stare, dovada, segment, data, text } = nota;
+    const { titlu, tema, sens, la, cand, stare, importanta, dovada, segment, data, text } = nota;
     return JSON.stringify({
       titlu,
       tema,
@@ -327,15 +364,20 @@ export function lessonsJson() {
       unde: locuri(nota, date.segmente),
       cand: cand || undefined,
       stare,
+      importanta: Number(importanta) || undefined,
       dovada,
       /* cui îi aparține și povestea ei pe scurt: pagina arată de la cine vine, iar chatul o poate citi */
       segment,
       data,
-      text: text ? text.slice(0, 500) : undefined,
+      text: text ? text.slice(0, 620) : undefined,
     });
   });
   return `[\n${lines.join(",\n")}\n]\n`;
 }
+
+// Ce e adevărat acum la lege, rețele, reclame și unelte: un lucru pe rând, ca legile.
+export const laziJson = () =>
+  atlasJson(JSON.parse(fs.readFileSync(at("src/lib/nous/data/lazi.json"), "utf8")));
 
 // Ce stă în Git trebuie să fie la zi; restul doar se reface.
 export const TRACKED = ["laborator/REGULI.md"];
@@ -348,9 +390,11 @@ export async function outputs() {
     "public/laborator/index.html": inAplicatie(),
     "public/laborator/nous_atlas.json": atlas,
     "public/laborator/invatat.json": lessons,
+    "public/laborator/lazi.json": laziJson(),
     "laborator/gata/index.html": document_(page),
     "laborator/gata/nous_atlas.json": atlas,
     "laborator/gata/invatat.json": lessons,
+    "laborator/gata/lazi.json": laziJson(),
     "laborator/gata/verificare.py": fs.readFileSync(at("laborator/verificare.py"), "utf8"),
     "laborator/REGULI.md": rulesDoc(),
   };

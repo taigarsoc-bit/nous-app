@@ -158,12 +158,12 @@ describe("legile se găsesc după cuvintele omului", () => {
     assert.equal(gasite("ce scriu pe buton?").includes("presuasiune"), false);
     assert.equal(gasite("unde pun butonul?").includes("presuasiune"), false);
   });
-  it("întrebările despre răspunsul dat unui client ajung la „eu” și „noi”", () => {
-    for (const text of [
-      "Cum răspund ca să simtă clientul că mă ocup de el?",
-      "cum răspund unui client nervos?",
-      "ce îi scriu clientului când întârzie coletul?",
+  it("la răspunsul dat unui client, fiecare supărare își găsește legea ei", () => {
+    for (const [text, id] of [
+      ["Cum răspund ca să simtă clientul că mă ocup de el?", "eu-nu-noi"],
+      ["cum răspund unui client nervos?", "plangere-ascultata"],
+      ["ce îi scriu clientului când întârzie coletul?", "recunostinta-comerciala"],
     ])
-      assert.ok(gasite(text).includes("eu-nu-noi"), text);
+      assert.ok(gasite(text).includes(id), `${text} [${gasite(text)}]`);
   });
 });

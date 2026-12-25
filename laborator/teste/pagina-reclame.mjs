@@ -348,6 +348,62 @@ export function adCases({ check, open, idle, done, again, failed, analyse, clip 
     assert.match(await tab.innerText("#goNote"), /Pune sub ea restul textului/);
     await done(tab);
   });
+  check("reclamă: rețelele, reclama din care vine omul și „La zi” după felul ales", async () => {
+    const tab = await open("?ms=5");
+    const zi = {
+      id: "linkuri-de-proba",
+      tema: ["pinterest"],
+      unde: ["postare"],
+      cand: "la-publicare",
+      titlu: "Pinterest arată linkul altfel de azi",
+      ce: "Ce s-a schimbat.",
+      fa: "Pune linkul la locul lui.",
+      sigur: "regula",
+      sursa: "o pagină",
+      url: "https://example.com",
+      citit: "2026-12-20",
+      cuvinte: [],
+      intrebari: [],
+    };
+    await tab.route("**/lazi.json", (route) =>
+      route.fulfill({ contentType: "application/json", body: JSON.stringify([zi]) }),
+    );
+    await tab.reload();
+    await tab.waitForTimeout(600);
+    const on = () =>
+      tab.evaluate(() =>
+        [...document.querySelectorAll("#rPlats input")]
+          .filter((x) => x.checked && !x.closest("label").hidden)
+          .map((x) => x.value),
+      );
+    await fill(tab, { price: {} });
+    assert.deepEqual(await on(), ["meta"]);
+    assert.ok(!(await tab.isVisible("#rFrom")));
+    await tab.selectOption("#rKind", "pagina-produs");
+    assert.deepEqual(await on(), ["site"]);
+    assert.ok(await tab.isVisible("#rFrom"));
+    await tab.selectOption("#rKind", "postare");
+    assert.deepEqual(await on(), ["facebook", "instagram"]);
+    assert.ok(!(await tab.isVisible("#rPlats input[value=meta]")));
+    // Rețeaua numită de om se bifează singură.
+    await tab.fill("#rWhat", "postare pe Pinterest: rucsac de oraș");
+    await tab.waitForTimeout(400);
+    assert.deepEqual(await on(), ["pinterest"]);
+    await tab.click("#bGo");
+    await idle(tab);
+    assert.deepEqual((await saved(tab)).platforms, ["pinterest"]);
+    const fold = tab.locator("#resCard [data-fold=zi]");
+    assert.match(
+      await fold.textContent(),
+      /La zi despre Pinterest[^]*un lucru[^]*arată linkul altfel/,
+    );
+    assert.ok(
+      await tab.evaluate(() =>
+        window.__PROMPTS.some((x) => /LA ZI, pentru r85, despre Pinterest/.test(x)),
+      ),
+    );
+    await done(tab);
+  });
   check("reclamă: textul unei pagini se poate citi din capturi, tăiate în ecrane", async () => {
     const tab = await open("?ms=5");
     const image = await picture(tab, 1080, 5000);
@@ -876,6 +932,7 @@ export function adCases({ check, open, idle, done, again, failed, analyse, clip 
     );
     assert.match(rewrite, /Ce face creierul celui care caută[^]*Ochiul cade pe primul rând/);
     assert.match(rewrite, /„Rucsac de oraș, 20 de litri”, în „Poziția titlului 1”/);
+    assert.match(rewrite, /Ce mai pui lângă reclamă[^]*Livrare și plată/);
     assert.doesNotMatch(rewrite, /Rândul ăsta a fost aruncat|O descriere nu stă/);
     assert.match(rewrite, /Respinse de pagină \(\d+\)[^]*[Aa]duce cifra 5\.000/);
     // Varianta se întoarce în formular și, verificată din nou, încape.
@@ -1040,7 +1097,7 @@ Scrieți „vin” aici.`,
     await idle(tab);
     assert.match(
       await old(tab),
-      /au spus „da” dinainte sau, pe e-mail, .*iar la final apare cine scrie/,
+      /au spus „da” dinainte; pe e-mail .*iar la final apare cine scrie/,
     );
     await tab.locator("#resCard [data-ad-tick=iesire]").click();
     await tab.waitForFunction(() => !document.querySelector("#resCard [data-ad-tick=iesire]"));

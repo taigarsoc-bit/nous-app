@@ -22,7 +22,7 @@ export const part8: Entry[] = [
     limits:
       "Nu e lămurit dacă plusul vizual are nevoie de amigdală. Sunt pacienți și imagini de laborator, nu un șir de clipuri. Studiul din 2004 nu măsoară o cale de 12 milisecunde și nu arată că frica stinge judecata.",
     tags: ["vuilleumier", "fusiform", "frica", "leziune", "vedere"],
-    related: ["deturnare-amigdala", "protocol-sm", "salienta"],
+    related: ["deturnare-amigdala", "protocol-sm", "salienta", "fata-pe-langa"],
     protocols: [
       {
         cite: "Vuilleumier et al., Nat. Neurosci., 2004, 7:1271",
@@ -104,7 +104,14 @@ export const part8: Entry[] = [
     limits:
       "În reclame, ghicitoarea nu strică mereu: pierde la privirea scurtă și câștigă la cea lungă. Niciun studiu de aici nu e pe un titlu de rețea. La titluri de articole, misterul a ajutat doar până la un punct: vezi „Titlul cu mister ajută doar până la un punct”. „Doare” nu a fost măsurat cu o scală de durere.",
     tags: ["kang", "curiozitate", "caudat", "loewenstein", "informatie", "macac"],
-    related: ["zeigarnik", "rpe", "aproape-ratat", "titluri-vagi"],
+    related: [
+      "zeigarnik",
+      "rpe",
+      "aproape-ratat",
+      "titluri-vagi",
+      "pana-ghiceste",
+      "suspans-vazut",
+    ],
     protocols: [
       {
         cite: "Kang et al., Psychol. Sci., 2009",
@@ -221,7 +228,8 @@ export const part8: Entry[] = [
       "Psychological Bulletin, 2004, 130(1):143–172. 24 de rapoarte, 72 de seturi, 2.480 de oameni în condițiile cu indiciu de reducere. Persuasiunea a urcat în medie cu d+ = 0,08, interval 0,03–0,13. Când indiciul a venit după mesaj și oamenii au procesat, media acelor condiții a fost 0,25. Efectul nu e universal.",
     signature: "Peste zile repeți scena și nu mai știi de ce nu trebuia crezută.",
     recognize: "Dacă ții lovitura și ai pierdut reducerea, reducerea a fost pusă separat, după.",
-    design: "Limita în aceeași propoziție cu afirmația, nu în credits.",
+    design:
+      "Spune limita în aceeași propoziție cu afirmația, nu la sfârșitul filmului: „un studiu mic arată că…”, nu „apropo, studiul era mic”.",
     refuse: "Nu pune avertismentul unde se uită și lovitura unde se ține minte.",
     limits:
       "Meta-analiza e pe persuasiune de laborator, nu pe un montaj viral. Dacă indiciul nu a avut impact la început, nu are ce să se desprindă.",

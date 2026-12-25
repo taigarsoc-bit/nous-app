@@ -13,36 +13,99 @@ const arsById = new Map(ARSENAL.map((x) => [x.id, x]));
 /* unde: din text, clip, poza, pagina, discutie; momente: toate, dacă nu se cer doar unele */
 const arsFor = (unde, momente = Object.keys(ARS_MOM)) =>
   ARSENAL.filter((x) => momente.includes(x.moment) && x.unde.some((u) => unde.includes(u)));
-const arsenalPrompt = (unde, momente) => {
-  const L = arsFor(unde, momente);
-  return `ARSENALUL: pentru fiecare moment din capul omului, ce îl mișcă. Exemplele îți arată forța, nu sunt de copiat; faptele din ele nu sunt ale autorului.
-${Object.entries(ARS_MOM)
-  .map(([m, nume]) => {
-    const M = L.filter((x) => x.moment === m);
-    return M.length
-      ? `${nume}\n${M.map((x) => `- [${x.id}] ${x.miscare} Moale: „${x.moale}” Tare: „${x.tare}”${x.grija ? ` Grijă: ${x.grija}` : ""}`).join("\n")}`
-      : "";
-  })
-  .filter(Boolean)
+/* o lovitură într-un rând scurt: doar ce faci */
+const arsScurt = (x) => x.miscare.split(/[.:]/)[0];
+/* Exemplul întreg îl primesc doar câteva lovituri din fiecare moment: întâi cea care a câștigat des la alegerea oarbă în locul
+   ăsta (intai), apoi una care se potrivește cu materialul (cand = începuturi de cuvinte, fără diacritice), apoi altele, trase la
+   sorți de fiecare dată, ca variantele să nu iasă mereu din aceleași. Una cu „cand” nu primește loc dacă materialul nu vorbește
+   despre așa ceva; fără text, merge orice. */
+const arsCate = (x, t) => (x.cand || []).filter((w) => t.includes(` ${w}`)).length;
+const arsMerge = (x, text) => !x.cand || !text || !!arsCate(x, ` ${simplu(text)} `);
+function arsExemple(L, unde, cate, { text = "", rnd = Math.random } = {}) {
+  const t = ` ${simplu(text)} `,
+    sus = L.filter((x) => x.intai?.some((u) => unde.includes(u))),
+    bune = amesteca(
+      L.filter((x) => !sus.includes(x) && arsMerge(x, text)),
+      rnd,
+    )
+      .map(({ x }) => ({ x, n: arsCate(x, t) }))
+      .sort((a, b) => b.n - a.n)
+      .map(({ x }) => x),
+    [prima, ...rest] = bune;
+  return [...sus, ...(prima ? [prima, ...amesteca(rest, rnd).map(({ x }) => x)] : [])].slice(
+    0,
+    cate,
+  );
+}
+/* Un AI de pe calculatorul omului citește încet și are loc puțin: primește aceleași reguli în mai puține vorbe și doar câte o
+   lovitură pentru fiecare moment. În claude.ai, Claude le vede pe toate. */
+const aiMic = () => S.imgLim?.scurt === true;
+const arsCateva = (unde, momente = Object.keys(ARS_MOM), cere, cate = 1) =>
+  momente.flatMap((m) => arsExemple(arsFor(unde, [m]), unde, cate, cere));
+const arsPutine = (unde, momente, cere) =>
+  `LOVITURI din care poți alege una, după om și după fapte. Exemplele îți arată cât de tare se poate; nu le copiezi, iar faptele din ele nu sunt ale autorului.
+${arsCateva(unde, momente, cere)
+  .map(
+    (x) =>
+      `- [${x.id}] ${ARS_MOM[x.moment]}: ${x.miscare} Tare: „${x.tare}”${x.grija ? ` Grijă: ${x.grija}` : ""}`,
+  )
   .join("\n")}`;
+/* cere = { text: materialul omului, rnd: pentru probe } */
+const arsenalPrompt = (unde, momente, cere) => {
+  if (aiMic()) return arsPutine(unde, momente, cere);
+  const L = arsFor(unde, momente),
+    M = Object.entries(ARS_MOM)
+      .map(([m, nume]) => ({ nume, L: L.filter((x) => x.moment === m) }))
+      .filter((m) => m.L.length),
+    /* La poză sunt puține și cererea e scurtă: vin întregi toate cele fără „cand”. Tăiate, textele pierdeau la alegerea oarbă. */
+    poza = unde.every((u) => u === "poza"),
+    cate = M.length > 3 ? 2 : 3;
+  return `ARSENALUL: pentru fiecare moment din capul omului, ce îl mișcă. Alegi lovitura după om și după fapte, nu după exemplu. Exemplele îți arată cât de tare se poate, nu sunt de copiat; faptele din ele nu sunt ale autorului. La celelalte, exemplul „moale → tare” ți-l faci singur, în gând.
+${M.map(({ nume, L }) => {
+  const cu = arsExemple(
+    L,
+    unde,
+    poza ? Math.max(2, L.filter((x) => !x.cand).length) : Math.min(cate, Math.ceil(L.length / 2)),
+    cere,
+  );
+  return `${nume}\n${[
+    ...cu.map(
+      (x) =>
+        `- [${x.id}] ${x.miscare} Moale: „${x.moale}” Tare: „${x.tare}”${x.grija ? ` Grijă: ${x.grija}` : ""}`,
+    ),
+    ...amesteca(
+      L.filter((x) => !cu.includes(x)),
+      cere?.rnd,
+    ).map(({ x }) => `- [${x.id}] ${x.miscare}`),
+  ].join("\n")}`;
+}).join("\n")}`;
 };
 /* Regulile scrisului care lovește. Au ieșit din probe în care oameni care nu știau ce compară au ales între variante: unde a
    pierdut Nous, pierduse fiindcă înmuiase, tăiase motivul sau se apărase. */
 const LOVESTE = `CUM LOVEȘTI (asta contează cel mai mult; restul regulilor doar te țin cinstit)
 - Întâi omul: ce vrea el deja, ce îl ține pe loc, unde e când îi apare asta în față. Nu ce vrea autorul să vândă.
-- Rândul, imaginea sau gluma cea mai tare din varianta autorului rămâne sau e bătută de ceva și mai tare. Mai scurt nu înseamnă mai bun: nu tai ce îl face să vrea și nici ce explică prețul.
+- Rândul, imaginea sau gluma cea mai tare din varianta autorului rămâne sau e bătută de ceva și mai tare. Mai scurt nu e mai bun: nu tai ce îl face să vrea, nici ce explică prețul.
 - O singură idee, care încape într-o propoziție pe care omul ar spune-o altcuiva.
-- Prima propoziție e o scenă, un fapt sau o întrebare din viața lui, la prezent, fără „poate”, „cam” sau „uneori”. Nuanța adevărată vine în a doua.
-- Prima propoziție e despre el (grupul lui, săptămâna lui, drumul lui), nu despre alții și nici despre lucru; a doua spune ce e.
-- Lovitura nu e ghicitoare: din primele două rânduri se știe ce e și de la cine. Numele lucrului stă în aceeași frază cu scena sau imediat după ea; un mesaj începe cu salutul și cu cine scrie; un titlu are în el cuvântul pe care l-ar căuta cineva. Ce trebuie citit de două ori se spune altfel.
+- Prima propoziție e despre el (grupul, săptămâna, drumul lui), nu despre alții și nici despre lucru: o scenă, un fapt sau o întrebare, la prezent, fără „poate”, „cam” sau „uneori”. A doua spune ce e, cu nuanța adevărată.
+- Lovitura nu e ghicitoare: din primele două rânduri se știe ce e și de la cine. Numele lucrului stă în fraza cu scena sau imediat după; un mesaj începe cu salutul și cu cine scrie; un titlu are cuvântul pe care l-ar căuta cineva. Ce trebuie citit de două ori se spune altfel.
 - Explicația merge până la „și ce dacă?”: ce i se întâmplă lui.
-- Ideea e despre ce câștigă, simte sau scapă el, nu despre ce are de făcut pentru lucru. Un minus sau o condiție se spune o singură dată, la mijloc, lipită de binele care vine din ea.
+- Ideea e despre ce câștigă, simte sau scapă el, nu despre ce are de făcut pentru lucru. Un minus sau o condiție se spune o dată, la mijloc, lipită de binele care vine din ea.
 - Motivul stă înaintea prețului.
 - Cauți proba: un obiect, un gest sau o comparație care arată lucrul în loc să-l spună.
-- Nu te aperi: ce nu știi și ce nu promiți nu intră în text. O vorbă prea tare o schimbi cu un fapt pe care nu-l poate contrazice nimeni.
-- Ce-i trebuie ca să facă pasul rămâne întreg: ziua, ora, locul, adresa, până când, prețul cu tot ce intră în el. Datele multe stau jos, într-o listă scurtă.
-- La sfârșit, un singur pas, cel mai ușor, legat de cum ai început. Ultimul rând nu e o scuză și nici ușa de ieșire.
-- Vorbești cum vorbește autorul cu un prieten: fără adjective mari, fără înșirat de calități, fără „nu X, ci Y”, fără „descoperă” și „nu rata”.`;
+- Nu te aperi: ce nu știi și ce nu promiți nu intră în text. O vorbă prea tare o schimbi cu un fapt spus de autor, pe care nu-l contrazice nimeni. Un interval adevărat („2 până la 4 zile”) e fapt, nu ezitare.
+- Ce-i trebuie ca să facă pasul rămâne întreg: ziua, ora, locul, adresa, până când, prețul cu tot ce intră în el. Datele multe stau jos, într-o listă.
+- La sfârșit, un singur pas, cel mai ușor, legat de cum ai început, fără „trebuie”. Ultimul rând nu e o scuză și nici ușa de ieșire.
+- Vorbești cum vorbește autorul cu un prieten: fără adjective mari sau calități înșirate, fără „nu X, ci Y”, fără „descoperă” și „nu rata”.`;
+/* aceleași, pentru un AI de pe calculator */
+const LOVESTE_SCURT = `CUM LOVEȘTI
+- Întâi omul: ce vrea deja și ce îl ține pe loc, nu ce vrea autorul să vândă. O singură idee, pe care el ar spune-o altcuiva.
+- Prima propoziție e despre el: o scenă, un fapt sau o întrebare, la prezent, fără „poate” și „cam”. Din primele două rânduri se știe ce e și de la cine.
+- Rândul cel mai tare al autorului rămâne sau e bătut de unul și mai tare. Nu tai ce îl face să vrea, nici ce explică prețul; motivul stă înaintea prețului.
+- Arăți lucrul printr-un obiect, un gest sau o comparație și mergi până la ce i se întâmplă lui. Un minus îl spui o dată, la mijloc, lângă binele care vine din el.
+- O vorbă prea tare o schimbi cu un fapt spus de autor. Ce nu știi nu intră în text.
+- Ziua, ora, locul și prețul cu tot ce intră în el rămân întregi. La sfârșit, un singur pas, cel mai ușor.
+- Vorbești ca autorul cu un prieten: fără adjective mari, fără „nu X, ci Y”, „descoperă” și „nu rata”.`;
+const loveste = () => (aiMic() ? LOVESTE_SCURT : LOVESTE);
 
 /* ---------- omul care alege orb ---------- */
 /* Primește variantele amestecate, fără să știe care e a autorului. Cine le-a scris nu mai vede limpede care lovește. */

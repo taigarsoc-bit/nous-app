@@ -1,6 +1,6 @@
 # Dovada și încrederea
 
-Cercetare făcută pe 22 decembrie 2026 pentru filtrul de reclame. 14 reguli și 10 mituri. Citatele sunt în limba sursei. Ce înseamnă etichetele și cum se folosesc: [README.md](README.md).
+Cercetare făcută pe 22 decembrie 2026 pentru filtrul de reclame, completată pe 25 decembrie. 14 reguli și 11 mituri. Citatele sunt în limba sursei. Ce înseamnă etichetele și cum se folosesc: [README.md](README.md).
 
 ## Regulile
 
@@ -48,7 +48,7 @@ Trecerea de la zero la câteva recenzii contează cel mai mult. Un test real ara
 
 - **Cum verifici** (se numără): Numără recenziile publicate la fiecare produs. Trece: minimum 5 la produsele mai scumpe decât media magazinului și la cele puse în reclame, minimum 2 la restul. Pică: secțiune de recenzii vizibilă cu 0 recenzii, sau produs din reclamă fără nicio recenzie. Dacă produsul e nou: ascunde secțiunea goală, scrie „produs nou, încă fără recenzii” și arată altă dovadă (test, fișă, garanție). Pragurile 5 și 2 vin din datele unui singur magazin: sunt repere, nu legi.
 - **Limite:** Cei 270% sunt „până la”, dintr-un singur magazin, la oamenii care au deschis recenziile; nu promite nimănui cifra asta. În testul cu tragere la sorți, efectul s-a văzut mai ales la adăugarea în coș, nu la comandă. După primele recenzii, fiecare în plus aduce tot mai puțin.
-- **Nu așa:** Nu cumpăra primele cinci recenzii și nu le scrie tu. Dacă trimiți produsul gratuit pentru o părere, recenzia trebuie să spună asta.
+- **Nu așa:** Nu cumpăra primele cinci recenzii și nu le scrie tu. Dacă trimiți produsul gratuit pentru o părere, recenzia trebuie să spună asta; pe Google Maps nici așa nu e primită.
 - **Legi din Nous:** `norme-dovada`, `cascada-informationala`
 - **Surse:**
   - [Huang, Sun, Chen & Golden, Information Systems Research, 2019](https://econpapers.repec.org/RePEc:inm:orisre:v:30:y:2019:i:3:p:805-818); două versiuni ale paginii, cu și fără păreri. Test cu tragere la sorți pe un magazin american mare: părerile cumpărătorilor au ajutat peste un anumit număr și au stricat sub el. Rezumatul, singurul citit, nu spune pragul. „its effect is positive above a threshold of volume (measured by the number of comments) and negative below the threshold”
@@ -64,7 +64,7 @@ Trecerea de la zero la câteva recenzii contează cel mai mult. Un test real ara
 Doar cam unul din cinci vizitatori coboară până la recenzii. Oamenii cântăresc nota și numărul împreună, iar o notă fără număr ascunde cât de puțini au votat.
 
 - **Cum verifici** (se numără): Pe pagina de produs: nota, numărul de recenzii și legătura spre lista completă apar pe primul ecran, lângă titlu sau preț. În reclamă: dacă apare o notă sau niște stele, în același cadru apare și numărul de recenzii. Recalculează media din recenziile publicate: diferența permisă e 0,1. Pică: stele fără număr, număr fără notă, stele puse ca decor, note adunate de pe alte site-uri fără să spui. Pragul 0,1 e reper de lucru.
-- **Limite:** Numărul mare arată popularitate, nu calitate: pe Amazon, cercetătorii nu au găsit nicio legătură între notă și numărul de recenzii. Procentul celor care coboară la recenzii vine dintr-un singur magazin. Nu ai nevoie de 5,0: vezi mitul despre nota perfectă.
+- **Limite:** Numărul mare arată popularitate, nu calitate: pe Amazon, cercetătorii nu au găsit nicio legătură între notă și numărul de recenzii. Procentul celor care coboară la recenzii vine dintr-un singur magazin. Nu ai nevoie de 5,0: vezi mitul despre nota perfectă. Stelele despre propria firmă, puse pe site-ul tău, nu apar în Google, nici aduse cu un widget; cele la un produs pot apărea ([Google, Review snippet](https://developers.google.com/search/docs/appearance/structured-data/review-snippet), citită la 25 decembrie 2026).
 - **Nu așa:** Nu ascunde numărul când e mic, nu aduna recenziile de la produse diferite și nu scrie „4,9 stele” din trei păreri fără să spui că sunt trei.
 - **Legi din Nous:** `norme-dovada`, `principii-cialdini`, `goodhart`
 - **Surse:**
@@ -92,15 +92,17 @@ Să le ștergi e interzis. Una singură poate costa mult când vorbește despre 
   - [Proserpio & Zervas, Marketing Science, 2017](https://econpapers.repec.org/RePEc:inm:ormksc:v:36:y:2017:i:5:p:645-665); hoteluri. Răspunsurile publice au ridicat puțin nota și numărul de recenzii. Am citit rezumatul. „we find a 0.12-star increase in ratings and a 12% increase in review volume for responding hotels”
   - [Wang & Chaudhry, Journal of Marketing Research, 2018](https://doi.org/10.1509/jmr.15.0511); site-uri de turism. Răspunsul la obiect sub o recenzie negativă ajută; mulțumirile făcute pe tipar sub cele pozitive pot strica. Am citit doar rezumatul, din registrul Crossref. „manager responses to negative reviews (MR-N) can significantly influence subsequent opinion in a positive way”
   - [Chevalier, Dover & Mayzlin, Marketing Science, 2018](https://econpapers.repec.org/RePEc:inm:ormksc:v:37:y:2018:i:5:p:688-709); hoteluri. Rezultat contrar: când firma începe să răspundă, oamenii scriu mai mult, inclusiv mai multe recenzii negative. Am citit rezumatul. „reviewing activity and particularly negative reviewing is indeed stimulated by managerial response”
+  - [Baymard, 2026](https://baymard.com/blog/current-state-ecommerce-product-page-ux). 89% dintre magazinele mari verificate nu răspund la recenziile slabe de pe pagina produsului. Oamenii observați au spus că răspunsul arată că firmei îi pasă.
 
-### Cere recenzie tuturor cumpărătorilor, la fel și în același moment, fără premiu pentru note și fără să-i alegi doar pe cei mulțumiți.
+### Cere recenzie tuturor cumpărătorilor, la fel și în același moment; pe Google, fără nicio reducere sau cadou la schimb.
 
 **Cât de sigur:** obligatoriu · regulă de platformă. **Unde:** pagina produsului, postare, măsurare.
 
 Neîntrebați, scriu mai ales cei foarte încântați și cei furioși. Când îi întrebi pe toți, nota seamănă mai bine cu realitatea și, de obicei, nu scade.
 
-- **Cum verifici** (confirmă omul): Arată mesajul de cerere și regula după care pleacă. Trece: pleacă la toate comenzile livrate, o singură dată, la același număr de zile după livrare; cere „părerea ta”, nu „5 stele”; nu leagă nicio reducere, tombolă sau cadou de recenzie. Pică: întrebarea „ești mulțumit?” care îi trimite doar pe cei mulțumiți spre Google, text gata scris, angajați puși să adune un număr fix de recenzii, recompensă pentru notă mare.
-- **Limite:** Legea nu interzice orice recompensă pentru o părere sinceră dacă recenzia o spune clar; Google și Trustpilot o interzic. Nici recompensa corectă nu e magică: pe Airbnb, cuponul a adus recenzii în plus, dar nu mai multe vânzări. Și recenziile cerute ies, în medie, mai bune decât mulțumirea reală.
+- **Cum verifici** (confirmă omul): Arată mesajul de cerere și regula după care pleacă. Trece: pleacă la toate comenzile livrate, o singură dată, la același număr de zile după livrare; cere „părerea ta”, nu „5 stele”; nu leagă nicio reducere, tombolă sau cadou de recenzie. Pică: întrebarea „ești mulțumit?” care îi trimite doar pe cei mulțumiți spre Google, text gata scris, rugămintea de a scrie numele angajatului, angajați puși să adune un număr fix de recenzii, recompensă pentru notă mare. La o cerere pentru Google PICĂ orice recompensă, și pentru o părere sinceră. Pe site-ul tău, recompensa trece doar dacă recenzia scrie că a fost răsplătită.
+- **Limite:** Nici recompensa corectă nu e magică: pe Airbnb, cuponul a adus recenzii în plus, dar nu mai multe vânzări. Și recenziile cerute ies, în medie, mai bune decât mulțumirea reală.
+- **Ce poți scrie:** „Spune-ne cum a fost: ce a mers și ce nu.” Apoi linkul și atât. Același cod QR pentru toți, de folosit acasă.
 - **Nu așa:** E manipulare să întrebi întâi „ești mulțumit?” și să trimiți spre recenzie doar răspunsurile bune, să ceri 5 stele, să dai textul gata scris ori să presezi omul pe loc, în magazin.
 - **Legi din Nous:** `goodhart`, `reciprocitate`
 - **Surse:**
@@ -112,6 +114,7 @@ Neîntrebați, scriu mai ales cei foarte încântați și cei furioși. Când î
   - [Askalidis & Malthouse, 2016 (arXiv 1604.00417)](https://arxiv.org/pdf/1604.00417); patru magazine online. Cumpărătorii verificați, întrebați prin e-mail, au dat note cu până la o jumătate de stea mai mari decât cei care au scris din proprie inițiativă. „submit, on average, up to 0.5 star higher ratings than self-motivated web reviewers”
   - [Fradkin & Holtz, Marketing Science, 2023](https://econpapers.repec.org/RePEc:inm:ormksc:v:42:y:2023:i:5:p:853-865); experiment făcut de platformă. Pe Airbnb, un cupon pentru recenzii a adus mai multe recenzii, în medie mai negative, fără vânzări în plus. Am citit rezumatul. „these reviews did not affect the number of nights sold or total revenue”
   - [Cabral & Li, Management Science, 2015](https://econpapers.repec.org/RePEc:inm:ormnsc:v:61:y:2015:i:9:p:2052-2063); experimente pe eBay. Pe eBay, o recompensă pentru părere a redus notele negative chiar când livrarea era proastă: părerile plătite ies strâmbe. Am citit rezumatul. „such feedback is likely to be biased”
+  - [Google Maps, aceeași politică, partea „Rating manipulation”, citită la 25 decembrie 2026](https://support.google.com/contributionpolicy/answer/7400114?hl=en). Pot fi șterse și recenziile; pe profil poate apărea un [avertisment](https://support.google.com/business/answer/14114287?hl=en). „Offer incentives – such as payment, discounts, free goods and/or services - in exchange for posting any review”
 
 ### Scrie „cel mai vândut” sau „cumpărat de mulți” numai cu cifra reală, perioada și categoria, de exemplu „312 comenzi în noiembrie”.
 
@@ -177,7 +180,7 @@ Un retur ușor crește cumpărările mai mult decât retururile, mai ales la cli
 E obligatoriu, inclusiv pentru produse primite gratis, și răspunzi și tu, nu doar cel care postează. Costul e mic: o sinteză din 2025 nu a găsit un efect sigur al etichetei.
 
 - **Cum verifici** (se numără): Caută în primele 3 secunde ale clipului și în primele 80 de caractere ale textului un cuvânt clar: „Publicitate”, „Reclamă”, „Parteneriat plătit” sau eticheta platformei. Trece: apare acolo, în română, fără „vezi mai mult”, la fiecare postare. Pică: doar numele mărcii etichetat, „#ad” ori „colab” la coada șirului de hashtaguri, „mulțumesc X pentru cadou” fără cuvântul publicitate. Pragurile de 3 secunde și 80 de caractere sunt repere de lucru. Omul confirmă ce a primit cel care postează.
-- **Limite:** Dovezile despre cost sunt amestecate și depind de cum e pusă eticheta. Pentru anumite domenii (alcool, medicamente, jocuri de noroc) există reguli în plus, pe care nu le-am verificat aici.
+- **Limite:** Dovezile despre cost sunt amestecate și depind de cum e pusă eticheta. Pentru suplimente, medicamente și alcool există reguli în plus: [lege.md](lege.md).
 - **Nu așa:** Nu cere „fă să pară natural” fără etichetă și nu redistribui ca „părere de client” o postare plătită. O recomandare plătită prezentată ca părere spontană e publicitate ascunsă.
 - **Legi din Nous:** `cunoastere-persuasiunii`, `parasocial`
 - **Surse:**
@@ -197,7 +200,7 @@ Faima singură nu vinde: în medie, efectul vedetelor e aproape zero și depinde
 
 - **Cum verifici** (se judecă, cu citat): Pentru persoana din material răspunde cu citat sau cadru: 1) se vede ori se spune că folosește produsul? 2) are o legătură clară cu domeniul (meserie, experiență) sau cu cumpărătorul (aceeași nevoie, loc, situație)? 3) dacă nu ar fi cunoscută, ar mai avea sens să fie acolo? Trece: „da” la 1 și la măcar una dintre 2 și 3. Pică: e acolo doar pentru că e cunoscută sau arată bine. Omul confirmă că folosirea și meseria sunt adevărate.
 - **Limite:** Față de o reclamă fără nicio recomandare, vedeta ridică puțin părerea despre produs (d = 0,24), mai ales la produse necunoscute. Mărimea contează diferit: cei mari ridică mai mult intenția de cumpărare, cei mici ies mai ieftin la fiecare vânzare. Legătura „seamănă cu mine, deci cumpăr” vine mai ales din chestionare.
-- **Nu așa:** Nu îmbrăca un actor în halat alb, nu inventa un „client ca tine” și nu pune cuvinte în gura cuiva care nu a folosit produsul. La alimente și suplimente, sfatul unui singur doctor nu poate fi folosit pentru mențiuni de sănătate.
+- **Nu așa:** Nu îmbrăca un actor în halat alb, nu inventa un „client ca tine” și nu pune cuvinte în gura cuiva care nu a folosit produsul. La alimente și suplimente, sfatul unui singur doctor nu poate fi folosit pentru mențiuni de sănătate, iar în România nici un medic, nici o vedetă nu recomandă suplimente în reclame (vezi [lege.md](lege.md)).
 - **Legi din Nous:** `simpatie`, `autoritate`, `unitate`, `parasocial`
 - **Surse:**
   - [Knoll & Matthes, Journal of the Academy of Marketing Science, 2017 (copie cu acces liber)](https://scispace.com/pdf/the-effectiveness-of-celebrity-endorsements-a-meta-analysis-3fk0iksu20.pdf); 46 de studii, 10.357 de oameni. Efect mediu d = 0,04, adică aproape zero; merge de la foarte bun la foarte prost, după potrivirea cu produsul. Sigiliile și premiile au bătut vedetele la părerea despre produs (d = −0,44). „We observed no significant overall effect of the celebrity endorsements on participants’ responses”
@@ -331,6 +334,12 @@ Pozele cu pașii din mijloc au părut mai credibile și au convins mai bine dec�
 
 - [Portalul oficial Your Europe, pagina în română „Practici comerciale neloiale”](https://europa.eu/youreurope/citizens/consumers/unfair-treatment/unfair-commercial-practices/index_ro.htm). „Comercianții nu au dreptul să pretindă că vă acordă drepturi speciale, atâta timp cât beneficiați de acestea în baza legii.”
 - [InfoCons, „Ghidul de bune practici privind piața produselor și serviciilor comercializate online”](https://infocons.ro/08-infocons-te-informeaza-ghidul-de-bune-practici-privind-piata-produselor-si-serviciilor-comercializate-online-cumparaturi-online-in-siguranta/). „dreptul de retragere în cadrul termenului de 14 zile, o garanție legală de 2 ani”
+
+**Se spune:** Pot da 10% reducere pentru o recenzie pe Google, dacă omul scrie ce crede cu adevărat.
+
+**De fapt:** Google nu lasă nicio răsplată pentru o recenzie: nici bani, nici reducere, nici cadou, oricare ar fi nota. Poate șterge recenziile și poate scrie asta pe profil. Fără premiu, poți cere părerea tuturor. Pe site-ul tău răsplata merge numai dacă recenzia spune că a fost răsplătită.
+
+- [Google Maps, Fake engagement, citită la 25 decembrie 2026](https://support.google.com/contributionpolicy/answer/7400114?hl=en). „Content that has been posted due to an incentive offered by a business - such as payment, discounts, free goods and/or services.”
 
 ## Cum s-a citit și ce lipsește
 

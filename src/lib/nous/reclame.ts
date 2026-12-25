@@ -5,6 +5,7 @@ import {
   buyerSpeaks,
   knownUnanswered,
   modelAsked,
+  soundsAsked,
   ownLife,
   sellerAsks,
 } from "@/lib/nous/intrebari";
@@ -372,7 +373,7 @@ function hintsAsk(folded: string) {
   );
   const listed =
     /^(?:vand|de vanzare|inchiriez)\b/.test(said) &&
-    !/\b(?:nu|n-am|nimeni|nimic|vreau|as vrea|dar|cum|ce|cat)\b/.test(said);
+    !/\b(?:nu|n-am|nimeni|nimic|vreau|as vrea|dar|cum|ce|cat|mai bine daca)\b/.test(said);
   const hasPrice = priced.test(said) && !/\b(?:sau|ori)\b/.test(said) && !spentMoney.test(said);
   return (
     folded.length <= 200 &&
@@ -381,7 +382,9 @@ function hintsAsk(folded: string) {
     !callsReader(said) &&
     !upset.test(said) &&
     !shopBoasts.test(said) &&
-    ([saysI, ofMyShop, tellsHowItWent].some((sign) => sign.test(said)) || complains(said))
+    ([saysI, ofMyShop, tellsHowItWent].some((sign) => sign.test(said)) ||
+      complains(said) ||
+      soundsAsked(folded))
   );
 }
 /** „Mi-e frică de reacția clienților când le spun prețul” cere un sfat, ca o întrebare. */

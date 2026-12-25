@@ -4,3 +4,5 @@ laborator/gata/
 public/laborator/
 # Bucățile paginii: aranjate altfel, s-ar schimba și spațiile de pe ecran.
 laborator/pagina/**/*.html
+# Un fapt pe rând: așa se vede în Git exact ce s-a schimbat.
+src/lib/nous/data/lazi.json

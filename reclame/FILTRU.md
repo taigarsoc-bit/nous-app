@@ -16,6 +16,8 @@ reparată deja în varianta ta. Aceiași pași îi face și pagina Nous, cu buto
 - **Ce se vinde și pentru cine.** Dacă nu reiese, întreabă o dată.
 - **La Google, încă două lucruri:** ce cuvinte caută oamenii și ce pagină deschide reclama, cu prețul și livrarea scrise pe
   ea. Dacă omul n-are niciun titlu, ajunge numele produsului: restul setului îl scrii tu.
+- **La o postare, rețeaua pe care pleacă.** Linkul, hashtagurile și cererea au alte reguli pe fiecare; sunt într-un tabel, în
+  [cercetare/platforme.md](cercetare/platforme.md).
 - **La `altceva`:** ce este, pentru cine și ce ar trebui să facă omul după ce îl citește, îl vede sau îl aude. Poate să nu ceară
   nimic (o urare, un anunț). Prețul îl întrebi doar dacă apare unul.
 - **Ce știe doar omul:** prețul de acum, prețul tăiat, cel mai mic preț din ultimele 30 de zile dinaintea reducerii, costul
@@ -80,9 +82,35 @@ cineva; lipsește dacă nu contează. La un film, titlurile capitolelor stau pe 
 (partea 3), treci textul prin legi (partea 4) și îl faci să lovească (partea 5). Un text nou nu aduce fapte, nume sau cifre care
 nu erau. Nu spune câte vizualizări o să ia.
 
+La clipuri, șase reguli se uită la drumul întreg, nu doar la început. Sunt semne și practică, nu legi:
+
+- **g15, la început se vede ceva care cere o lămurire:** un lucru stricat, uriaș, unde n-are ce căuta, sau o faptă deja începută,
+  în primele 3 secunde. Un om care doar vorbește la cameră nu ajunge.
+- **g16, după început arăți, nu anunți ce urmează:** „O să vedeți” iese, faptul intră.
+- **g17, la jumătate, omul mai are ceva de aflat:** dacă răspunsul mare s-a dat deja, îl muți sau deschizi altă întrebare. La un
+  sfat spus direct nu se aplică.
+- **g18, cererea, dacă e, vine după ultimul lucru bun:** una singură și scurtă.
+- **g19, „cel mai”, „primul”, „singurul” spun de unde vin:** altfel scrii „printre cele mai”.
+- **g20, are cui să fie trimis:** poți spune „i-l trimit lui …, cu vorbele …”. Un clip făcut ca să fie salvat nu are nevoie.
+
 ## 3. Răspunde la întrebările de judecat
 
 La fiecare răspunzi DA, NU sau NU SE APLICĂ, cu un citat sau cu ce se vede. Fără citat, răspunsul e „nu știu”, nu DA.
+
+Zece reguli prind texte corecte, dar slabe, și scăpări care costă. DA înseamnă că e bine:
+
+| Regula                                                                 | La ce            | Ce întrebi                                                                                                                                                                                        |
+| ---------------------------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| r76, suplimentul se prezintă fără medic și fără vedetă                 | reclame, postări | E fără medic, farmacist sau om cunoscut care să-l laude, și fără marcă lângă un medic care dă sfaturi? Cel care își arată propriul produs e în regulă. La postări și poze e un sfat, nu o oprire. |
+| r77, robotul care stă de vorbă spune că e robot și cum ajungi la un om | mesaje           | Scrie asta în primul mesaj? Un „am primit mesajul, revenim” nu intră.                                                                                                                             |
+| r78, recenzia pe Google se cere la fel de la toți și fără premiu       | mesaje, postări  | Cere simplu o părere, fără reducere sau cadou, fără „5 stele”, fără numele angajatului?                                                                                                           |
+| r79, mesajul despre colet nu arată ca o înșelătorie                    | mesaje           | Scrie cine îl trimite și ce comandă e, fără grabă și fără plată prin link?                                                                                                                        |
+| r80, imaginea nu pare făcută cu AI                                     | poze, postări    | Pare o poză obișnuită, fără culori prea tari, ton rece și totul prea aranjat? Dacă nu, o refaci; nu renunți la AI.                                                                                |
+| r81, are un lucru pe care doar tu îl poți spune                        | aproape tot      | Acoperă numele firmei: e o propoziție pe care vecinul n-ar putea s-o scrie fără să mintă? Dacă nu, ceri omului un detaliu adevărat.                                                               |
+| r82, textul încape acolo unde îl pui                                   | reclame          | Intră fiecare rând în limita din tabelul din [cercetare/platforme.md](cercetare/platforme.md).                                                                                                    |
+| r83, nimic nu stă peste preț și butonul de cumpărare                   | pagini           | Pe telefon se văd libere, fără bulă, bandă sau fereastră peste ele?                                                                                                                               |
+| r84, titlul paginii spune lucrul cu vorbele clientului                 | pagini           | Un om care n-a auzit de tine ar fi putut scrie titlul într-o căutare?                                                                                                                             |
+| r85, postarea e făcută pentru rețeaua ei                               | postări          | Primele cuvinte, linkul, hashtagurile și cererea se potrivesc acolo?                                                                                                                              |
 
 ## 4. Trece-l prin legile din Nous
 
@@ -118,8 +146,9 @@ pierduse fiindcă înmuiase începutul, tăiase motivul sau se apărase.
    înțelege, ce simte, unde îl pierzi. Trei-patru pași, fiecare cu vorba sau lucrul de acolo și cu legea care a măsurat chiar asta.
    **Omul și clipa lui:** ce vrea el deja, ce îl ține pe loc, unde e când îi apare asta. Ce e deja tare în varianta primită
    rămâne sau e bătut de ceva și mai tare. Scurtarea nu e o îmbunătățire.
-2. **Arsenalul:** `npm run arsenal`, întreg. Pentru fiecare moment din capul omului (îl oprește, pricepe, vrea, crede, face pasul,
-   îi rămâne în cap), loviturile cu exemplul „moale → tare” și legea din spate. Exemplele arată forța, nu sunt de copiat.
+2. **Arsenalul:** `npm run arsenal`, tot. Pentru fiecare moment din capul omului (îl oprește, pricepe, vrea, crede, face pasul,
+   îi rămâne în cap), loviturile, pe scurt. Momentul la care se rupe îl citești întreg (`npm run arsenal -- vrea`), cu exemplul
+   „moale → tare”, legea din spate și grija. Exemplele arată forța, nu sunt de copiat.
 3. **Trei variante care se bat**, fiecare cu altă idee, din alt loc al minții: o scenă la prezent din viața lui, o întrebare la care
    nu știe să răspundă, munca din spate măsurată cu viața lui, o probă pe care o vede cu ochii lui. Prima frază e
    despre el, nu despre alții; până la sfârșitul celui de-al doilea rând se știe ce e și de la cine. Motivul stă înaintea prețului. Ce-i trebuie ca să facă pasul (ziua, locul, adresa, prețul întreg) rămâne.
@@ -134,7 +163,10 @@ Pe feluri:
   și 4 descrieri de cel mult 90, doar din faptele date, iar lângă fiecare scrii ideea sau legea pe care se sprijină. Un titlu e o
   promisiune („Întâi prețul, apoi plecăm”), nu o treabă pentru om („Aflați prețul la telefon”). Spui ce merită fixat (cel mult două
   rânduri) și ce se testează întâi. Ce nu încape se rescrie, nu se taie la mijloc. Dacă din fapte nu ies 15, dai mai puține și spui
-  ce fapte lipsesc.
+  ce fapte lipsesc. Din faptele care n-au încăput faci 6 linkuri (nume de cel mult 25 de semne, două descrieri de 35) și 4–6 texte
+  scurte de 25. Spune-i omului să se uite la **AI Max**: la campaniile noi vine pornit, iar atunci Google scrie și texte proprii,
+  poate alege altă pagină și nu mai ține cont de rândurile fixate. Dacă are preț sau condiții exacte, îl oprește ori scrie la
+  „text guidelines”, în română, ce nu are voie să spună.
 - **La poză, copertă, afiș** schimbi poza: lucrul important mare, spre mijloc, lumină, fără ce fură privirea; întâi de ce l-ar vrea,
   apoi, mai mic, cât costă.
 - **La `altceva`** păstrezi felul de a vorbi al omului și forma: un meniu rămâne meniu, un discurs se spune cu voce tare.
@@ -161,6 +193,10 @@ La `altceva`, trimite o variantă la jumătate din oameni și cealaltă la ceala
 Când sunt prea puțini, arată-l la trei-cinci oameni ca aceia pentru care e făcut și întreabă-i despre ce e vorba, ce au de făcut
 și ce n-au înțeles: nu spune ce variantă câștigă, dar prinde ce nu e limpede (practică, nu măsurătoare). La Google, nu compara
 titlurile între ele după cifrele din cont: folosește „Variante ale anunțurilor”.
+
+Dacă omul întreabă de buget, fă socoteala înainte să pornească: la Meta, 50 × cât îl costă un rezultat ÷ 7, pe zi. La 40 de lei pe
+comandă sunt vreo 285 de lei. TikTok, Google și ce faci cu mai puțin: regula despre buget din
+[cercetare/platforme.md](cercetare/platforme.md).
 
 O ofertă care ține câteva zile nu se poate testa: pui varianta bună și atât. Testul se face pe ceva care rămâne: poza
 principală, titlul, pagina, promisiunea.

@@ -1,4 +1,5 @@
 // Fișa, cazul cu cazul: ce spune când lipsește ceva, când a ales AI-ul, când n-are cine termina și unde intră un preț.
+import "./ziua.mjs";
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { home } from "./acasa.mjs";

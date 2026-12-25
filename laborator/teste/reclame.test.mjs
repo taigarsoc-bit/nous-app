@@ -1,4 +1,5 @@
 // Regulile numărate pentru reclame, produse și pagini. Toate textele sunt inventate.
+import "./ziua.mjs";
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { fromPage } from "../construieste.mjs";
@@ -129,6 +130,63 @@ describe("prețul și oferta", () => {
     fails("r23", "Mai sunt 7 bucăți.");
     passes("r23", "Mai sunt 7 bucăți.", { confirm: DA });
     skips("r23", "Rucsac de oraș, în trei culori.");
+  });
+  it("oferta a cărei dată a trecut iese întreagă, chiar dacă omul confirmase termenul", () => {
+    /* azi e 22 decembrie 2026: vezi ziua.mjs */
+    for (const value of [
+      "Reducere 20% la genți până pe 10 decembrie.",
+      "−20% la genți.\nPână pe 10 decembrie.",
+      "Oferta e valabilă 5–10 decembrie. Comandă de pe site.",
+      "Cod VARA10, expiră pe 31.08. Comandă de pe site.",
+      "Black Friday: −30%, valabil 27–29 noiembrie.",
+      "Preț redus până pe 21.12.2026.",
+      "Promoția de iarnă, 1–20 decembrie: cizme 149 lei.",
+      "Reduceri intre 1 si 20 decembrie la cizme",
+    ]) {
+      fails("r22", value, { confirm: DA });
+      assert.match(text(value).r22.detail, /^oferta s-a terminat pe \d+ \p{L}+: .*sau pune data/u);
+    }
+    /* data poate sta doar în formular */
+    fails("r22", "Geantă, 119 lei în loc de 149 lei.", { price: { end: "10 dec., ora 23" } });
+    for (const value of [
+      "Reducere 20% la genți până pe 10 ianuarie.",
+      "Reducere 20% până pe 22 decembrie.",
+      "Reducere din 5 decembrie până pe 5 ianuarie.",
+      "Prețul 12.05 lei e valabil până pe 24.12.",
+      "Reducerea a ținut până pe 10 decembrie. Acum costă 149 de lei.",
+      "Reducere la haine, până la 10 noi modele pe zi.",
+      "Comenzile puse până pe 20 decembrie ajung înainte de Crăciun.",
+      "Cu reducere. Lucrăm până la ora 20.10.",
+      /* aici se termină livrarea sau programul, nu oferta */
+      "Livrăm până pe 20 decembrie. Reducere 10% la globuri.",
+      "Reducere 10% la globuri. Comenzile puse până pe 20 decembrie au ajuns.",
+      "Promoție 20 decembrie – 10 ianuarie: cizme 149 lei.",
+    ])
+      assert.doesNotMatch(text(value).r22.detail, /s-a terminat/, value);
+    skips("r22", "Geantă, 149 lei.", { price: { end: "10 dec." } });
+    skips("r22", "Reducerea a ținut până pe 10 decembrie. Acum costă 149 de lei.");
+  });
+  it("la „130 pe 170 cm”, fiecare măsură e a lui; alta e o cifră nouă", () => {
+    const o = { kind: "reclama-text", text: "Pătură din lână, 130 pe 170 cm. 189 lei." };
+    assert.deepEqual(newInAd(o, "Lată de 130 cm, 130 × 170 cm în total.").nums, []);
+    assert.deepEqual(newInAd(o, "Lată de 150 cm.").nums, [150]);
+  });
+  it("plata amânată nu e o rată: se cere doar să știe omul că are condiții", () => {
+    for (const value of [
+      "Rucsac, 149 lei. Plătești în 30 de zile.",
+      "Îl plătești mai târziu.",
+      "Plătești în 30 de zile, fără dobândă.",
+      "Cumperi acum, plătești luna viitoare.",
+      "Plateste in 30 de zile.",
+    ]) {
+      const { r25 } = text(value);
+      assert.ok(!r25.ok && !r25.stop, value);
+      assert.match(r25.detail, /se face o verificare/);
+      assert.doesNotMatch(r25.detail, /dobând|rate/);
+    }
+    passes("r25", "Rucsac, 149 lei. Plătești mai târziu. Vezi condițiile.");
+    skips("r25", "Rucsac, 149 lei. Plătești la livrare.");
+    fails("r25", "Rucsac, 149 lei. Plătești în 3 rate.");
   });
   it("rata și abonamentul spun tot", () => {
     fails("r25", "Telefonul e al tău cu doar 49 lei/lună.");
@@ -294,13 +352,34 @@ describe("greșeli găsite pe texte adevărate", () => {
     assert.ok(page(fara).r36.ok);
     const cana = page("Cană\n49 lei\nLivrare 15 lei. Retur în 14 zile.");
     assert.ok(cana.r19.ok);
-    assert.match(cana.r36.detail, /în câte zile ajunge/);
+    assert.match(cana.r36.detail, /ziua în care ajunge.*câte zile/);
     const bun =
       "Covor\n1.290 lei\nPrimești covorul și un suport.\nLivrare 30 lei, ajunge în 3 zile. Retur în 14 zile.";
     for (const id of ["r19", "r36"]) assert.ok(page(bun)[id].ok, id);
     const randuri = page("Lampă\n199 lei\nLivrare\n19 lei\nAjunge în\n2 zile\nRetur în 14 zile");
     for (const id of ["r19", "r36"]) assert.ok(randuri[id].ok, `pe rânduri: ${id}`);
     assert.ok(page("Lampă\n199 lei + 19 lei livrare\nAjunge mâine. Retur în 14 zile.").r19.ok);
+  });
+  it("ziua în care ajunge comanda e chiar mai bună decât „în 2–3 zile”; programul curierului nu ajunge", () => {
+    const r36 = (livrarea) => page(`Geantă\n149 lei\n${livrarea}\nRetur în 14 zile.`).r36;
+    for (const da of [
+      "Livrare 15 lei, ajunge vineri, 8 ianuarie.",
+      "Livrare 15 lei, ajunge vineri.",
+      "Livrare 15 lei. Ajunge pe 08.01.",
+      "Livrarea costă 15 lei și primești coletul luni.",
+      "Livrare 15 lei. Curierul vine joi.",
+      "Livrare 15 lei, ajunge înainte de Crăciun.",
+    ])
+      assert.ok(r36(da).ok, da);
+    for (const nu of [
+      "Livrare 15 lei.",
+      "Livrare 15.10 lei.",
+      "Livrăm de luni până vineri, 15 lei.",
+      "Curier luni–vineri, 15 lei.",
+      "Livrare 15 lei. Garanție 24 de luni.",
+      "Livrare 15 lei, preț valabil până pe 8 ianuarie.",
+    ])
+      assert.ok(!r36(nu).ok, nu);
   });
   it("două prețuri lipite pe pagină sunt un preț tăiat, deci se întreabă de cele 30 de zile", () => {
     const geaca = page("Geacă\n199,00 lei 149,00 lei\nAdaugă în coș");

@@ -248,6 +248,7 @@ FILT = {
     "F20_requests": ("Cereri de reacții", gt0("F20_requests")),
     "F21_follow": ("Cere urmărire", eq1("F21_follow_ask")),
     "F22_honest_no": ("Răspuns cinstit „nu”", eq1("F22_honest_no")),
+    "V1_ciudat": ("Ceva neobișnuit, văzut în primele 3 secunde", eq1("V1_ciudat")),
 }
 
 
@@ -397,12 +398,10 @@ def ratio(a, b):
 
 
 def rules_ratio(A):
-    """Scorul regulilor, doar când e același set de reguli generale, întreg (g1–g14); altfel nu se compară."""
-    g = [r for r in (A.get("rules") or []) if is_obj(r) and re.match(r"^g\d+$", str(r.get("id")))]
-    ids = {str(r.get("id")) for r in g}
-    if len(ids) != 14 or len(g) != 14:
-        return None
-    return sum(1 for r in g if r.get("ok") is True) / 14
+    """Scorul regulilor g1–g14, când au venit toate. Regulile adăugate mai târziu nu intră: clipurile vechi nu le au."""
+    g = {str(r.get("id")): r.get("ok") is True for r in (A.get("rules") or []) if is_obj(r)}
+    core = [g.get(f"g{i}") for i in range(1, 15)]
+    return None if None in core else sum(core) / 14
 
 
 def ev_ratio(c):
@@ -425,7 +424,8 @@ def rule_stats(clips):
     groups, names = {}, {}
     for idx, c in enumerate(rows):
         for r in c["analysis"]["rules"]:
-            if is_obj(r) and isinstance(r.get("id"), str) and isinstance(r.get("ok"), bool):
+            # „nu se aplică” nu e nici trecut, nici picat
+            if is_obj(r) and isinstance(r.get("id"), str) and isinstance(r.get("ok"), bool) and not r.get("na"):
                 groups.setdefault(r["id"], []).append((fnum(h48(c)["fy"]), r["ok"], idx))
                 names[r["id"]] = str(r.get("name") or r["id"])[:120]
     out = {}

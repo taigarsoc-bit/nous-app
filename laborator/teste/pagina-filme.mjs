@@ -56,6 +56,26 @@ export function filmCases({ check, open, done, again, failed, analyse, film }) {
     },
   );
   check(
+    "film lung: harta arată clipele foarte tari; una salvată înainte de ele se deschide la fel",
+    async () => {
+      const tab = await run("?ms=1");
+      const map = await tab.textContent("#sec-map");
+      assert.match(map, /Clipele foarte tari: sub ponton e numai nămol \(\d+:\d\d\); plugul cade/);
+      assert.match(map, /▲ arată clipele foarte tari/);
+      assert.match(await tab.textContent("#sec-yt"), /în descriere și în genericul de început/);
+      const db = await tab.evaluate(() => window.__DB);
+      await done(tab);
+      const doc = Object.values(db.films)[0];
+      delete doc.analysis.map.peaks;
+      const old = await open("?ms=1", true, { db });
+      await old.waitForSelector("#resCard #sec-map", { state: "attached" });
+      const was = await old.textContent("#sec-map");
+      assert.match(was, /Întrebarea care ține filmul/);
+      assert.doesNotMatch(was, /foarte tari/);
+      await done(old);
+    },
+  );
+  check(
     "film lung: întâi deschiderea nouă, apoi cine a ales-o și ce se întâmplă în capul lui",
     async () => {
       const tab = await run("?ms=5");

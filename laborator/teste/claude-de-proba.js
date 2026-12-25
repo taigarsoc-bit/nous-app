@@ -1,5 +1,6 @@
 // window.claude de probă: o bază de date în memorie și răspunsuri inventate, ca pagina să poată fi testată fără Claude.
-// Un test poate pune un răspuns al lui cu window.__ANSWER(cerere) și poate face o scriere să pice cu window.__NOSAVE(cale, date).
+// Un test poate pune un răspuns al lui cu window.__ANSWER(cerere) și poate face o scriere să pice cu window.__NOSAVE(cale, date)
+// sau s-o întârzie cu window.__INCET milisecunde.
 // window.__SLOWGET = câte milisecunde ține o căutare în baza de date; -1 = nu răspunde niciodată.
 {
   const Q = new URLSearchParams(location.search),
@@ -56,10 +57,13 @@
     if (window.__NOSAVE?.(path, v)) throw { code: "unavailable", message: "fără net" };
   };
   const doc = (path) => {
-    const [c, i] = path.split("/");
+    /* „data/users/eu/carnet-2026-01”: documentul e ultima bucată, restul e colecția */
+    const at = path.lastIndexOf("/"),
+      [c, i] = [path.slice(0, at), path.slice(at + 1)];
     return {
       get: async () => one(c, i),
       set: async (v) => {
+        if (window.__INCET) await new Promise((r) => setTimeout(r, window.__INCET));
         if (MODE === "nosave" && c === "ads" && !window.__resume)
           throw { code: "unavailable", message: "baza de date nu răspunde" };
         if (new Blob([JSON.stringify(v)]).size > 262144)
@@ -432,6 +436,18 @@
         scos: ["„doar azi”: n-ai confirmat că oferta se termină"],
       };
     }
+    if (p.startsWith("Titlurile și descrierile unei reclame din căutarea Google sunt gata"))
+      return {
+        scurte: ["Buzunar pentru laptop", "Încape în 20 de litri", "Retur în 60 de zile"],
+        linkuri: [
+          {
+            t: "Mărimi și litri",
+            d: ["Are 20 de litri", "Laptopul stă separat"],
+            pagina: "mărimi",
+          },
+          { t: "Livrare și plată", d: ["Livrarea costă 19 lei", ""], pagina: "livrare" },
+        ],
+      };
     if (p.startsWith("Completezi setul de titluri")) {
       if (down("morefail")) throw { code: "upstream_error", message: "x" };
       return {
@@ -699,11 +715,11 @@
     if (down("tellfail")) throw { code: "rate_limited", message: "limită" };
     /* legile loviturii a doua, ca să se vadă că sub rând stă cea aleasă, nu prima */
     const laws = (i) =>
-      [
-        ...(p.split("\n").find((l) => l.startsWith(`- [${hits[i]}]`)) || "").matchAll(
-          /(?:Legi: |; )([a-z0-9-]+) = /g,
-        ),
-      ].map((m) => m[1]);
+      (/ Legi: ([a-z0-9, -]+)$/.exec(
+        p.split("\n").find((l) => l.startsWith(`- [${hits[i]}]`)) || "",
+      ) || ["", ""])[1]
+        .split(", ")
+        .filter(Boolean);
     return {
       strambe: [
         { rand: "Un pulover și el încape.", simplu: "Încape și un pulover." },
@@ -839,6 +855,10 @@
         fire: [
           { ce: "caietul", p: 12, platit: 60 },
           { ce: "felinarul", p: 30, platit: null },
+        ],
+        varfuri: [
+          { p: 20, ce: "sub ponton e numai nămol" },
+          { p: 34, ce: "plugul cade într-o gaură cât o casă" },
         ],
         ghiceste: [{ p: 20, cinstit: true, de_ce: "e printre variante" }],
         taie: [
@@ -1218,7 +1238,7 @@
     if (p.startsWith("Ești un cititor atent de scripturi pentru clipuri"))
       return {
         ...Object.fromEntries(
-          ["g2", "g5", "g6", "g7", "g8", "g11", "g12", "g13"].map((k, i) => [
+          [...p.matchAll(/^(g\d+): /gm)].map(([, k], i) => [
             k,
             { r: i || p.includes("TEXTUL AUTORULUI") ? "DA" : "NU", p: 1, de_ce: "motiv de probă" },
           ]),
@@ -1407,7 +1427,11 @@
   };
   const has = {
     db: MODE === "nodb" ? null : { doc, collection },
-    user: { canEdit: async () => MODE !== "viewer" },
+    /* window.__USER = cine e omul; fără el, pagina nu are unde să țină ceva numai pentru el */
+    user: {
+      canEdit: async () => MODE !== "viewer",
+      ...(window.__USER ? { id: async () => window.__USER } : {}),
+    },
     sample: MODE === "nosample" ? null : sample,
     assets,
     /* vidIQ descrie clipul din prima; fiecare apel costă credite, deci se numără */

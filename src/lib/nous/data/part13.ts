@@ -82,9 +82,9 @@ export const part13: Entry[] = [
     recognize: "Dacă vezi reclame foarte specifice pe teme politice și nu știi de ce ți se arată, e tiparul.",
     design: "Pentru apărare: limitează datele. Pentru transparență: cere să vezi de ce ți se arată un mesaj.",
     refuse: "Nu construiesc profiluri din date personale. Nu scriu variante de mesaj pe segmente psihologice.",
-    limits: "Eficacitatea pe comportament de vot e contestată. Ce e clar: colectarea de date a fost opacă. Tehnica de segmentare e mai veche decât firma.",
+    limits: "Că un profil ar fi mutat alegeri nu e dovedit, iar o sinteză din 2025, pe 41 de studii, găsește că mesajele potrivite pe personalitatea ghicită abia mișcă ce face omul: vezi „Reclama potrivită pe personalitatea ghicită de pe internet aproape că nu schimbă nimic”. Ce e clar: datele au fost strânse pe ascuns.",
     tags: ["cambridge", "microtargeting", "facebook", "date", "profil"],
-    related: ["identitate-sociala", "meniu-algoritmic"],
+    related: ["identitate-sociala", "meniu-algoritmic", "personalitatea-ghicita"],
   },
   {
     id: "lifton",

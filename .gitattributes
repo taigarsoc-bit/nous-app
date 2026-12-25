@@ -2,6 +2,7 @@
 /*.md text eol=lf
 /invatat/** text=auto eol=lf
 /laborator/** text=auto eol=lf
+/local/** text=auto eol=lf
 /reclame/** text=auto eol=lf
 /unelte/** text=auto eol=lf
 /src/lib/nous/** text=auto eol=lf

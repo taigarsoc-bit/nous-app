@@ -224,7 +224,7 @@ export const batchTalk: Entry[] = [
     limits:
       "E vorba de favoruri și donații, nu de vânzări. La vânzare refuzul e regula: într-un studiu încă nepublicat într-o revistă, pe 11.627 de apeluri ale unei firme de telefonie, doar 5,5% s-au încheiat cu o vânzare (Manzoor, Ascarza și Netzer, 2025). Cele mai multe studii sunt din SUA, multe cu studenți. Cu prietenii ghicim mai bine decât cu necunoscuții. Unii participanți au renunțat înainte să ceară, deci au rămas cei mai curajoși.",
     tags: ["flynn", "bohns", "epley"],
-    related: ["cerere-de-aproape", "libertate-rostita", "ignoranta-pluralista"],
+    related: ["cerere-de-aproape", "libertate-rostita", "ignoranta-pluralista", "pretextul-bun"],
     protocols: [
       {
         cite: "Flynn & Lake, JPSP, 2008",
@@ -415,7 +415,13 @@ export const batchTalk: Entry[] = [
     limits:
       "Grupurile din 1978 aveau 15–25 de oameni, toți la același copiator. La repetare, prea mulți spuneau da de la început, așa că un efect mic nu se poate exclude. O repetare mare și nouă n-am găsit. Rezultatul cu 92% vine dintr-o situație imaginată. E vorba de rugăminți. La un preț la care se negociază, „e un preț corect”, lipit de o cifră mare, a coborât oferta celuilalt: vezi „Cine cere mult la început ia adesea mai mult, dar pierde mai des înțelegerea”.",
     tags: ["langer", "folkes", "slugoski", "copiator", "xerox"],
-    related: ["dar-asa-ca", "model-euristic", "termen-limita", "cifra-indrazneata"],
+    related: [
+      "dar-asa-ca",
+      "model-euristic",
+      "termen-limita",
+      "cifra-indrazneata",
+      "scumpirea-explicata",
+    ],
     protocols: [
       {
         cite: "Langer, Blank & Chanowitz, JPSP, 1978, exp. 1",
@@ -506,7 +512,7 @@ export const batchTalk: Entry[] = [
     limits:
       "Sunt sondaje, nu vânzări, la care tu suni și ceri. Când te sună clientul cu o problemă, vorbele calde de la început și de la final au mers cu oameni mai mulțumiți: vezi „Cald la început și la final, la obiect la mijloc: așa au fost clienții mai mulțumiți”. Testul olandez l-am citit doar în rezumat. Datele din America arată o legătură, nu o cauză: poate că operatorii buni vorbesc natural și mai fac și altceva bine. Prima analiză a pauzelor nu ține cont că același operator a dat multe telefoane; autorii o spun singuri. Cele trei lucrări americane pornesc de la aceeași colecție de apeluri. La note s-au încercat douăsprezece însușiri și a ieșit una, deci poate fi și un pic de întâmplare. Cele 3,5 cuvinte pe secundă sunt în engleză și nu se mută la română.",
     tags: ["houtkoop", "benki", "conrad", "broome", "telemarketing"],
-    related: ["capete-calde", "urechea-si-argumentul", "cunoastere-persuasiunii"],
+    related: ["capete-calde", "urechea-si-argumentul", "cunoastere-persuasiunii", "glas-sigur"],
     protocols: [
       {
         cite: "Houtkoop-Steenstra & van den Bergh, Sociological Methods & Research, 2000",
@@ -555,7 +561,7 @@ export const batchTalk: Entry[] = [
     limits:
       "Sunt studenți americani, în negocieri de laborator, la o singură echipă; o repetare făcută de alții n-am întâlnit. Câștigul mare e din studiul mai mic; în celelalte e de 1–2%. Toate jocurile aveau mai multe lucruri de împărțit; la un preț și atât, nu știm. Dacă ai mai puțină putere decât celălalt, pauza n-a ajutat. Autorii avertizează că în alte țări tăcerea se poate citi altfel.",
     tags: ["curhan", "overbeck", "tocmeala"],
-    related: ["jumatatea-drumului", "cifra-indrazneata", "sisteme-duale"],
+    related: ["jumatatea-drumului", "cifra-indrazneata", "sisteme-duale", "glas-sigur"],
     protocols: [
       {
         cite: "Curhan et al., Journal of Applied Psychology, 2022, studiul 2",

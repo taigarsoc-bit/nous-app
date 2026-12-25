@@ -43,6 +43,19 @@ it("o tăietură nu scoate din film o cifră spusă o singură dată", () => {
   assert.equal(tires.cut("Anvelopa are patru").why, null);
   assert.equal(tires.cut("Ține minte cifrele").why, null);
 });
+// Cine sare direct la un capitol nu știe cine e „ea”.
+it("la începutul unui capitol, „ea” poate primi numele din capitolul dinainte; în altă parte, nu", () => {
+  const pad = "Omul merge pe drumul lung până seara. ".repeat(8);
+  const lamp = script(
+    `INTRODUCEREA\n\nTrenul trece rar pe aici. ${pad}\n\nCINE E LA FAR\n\nIlinca păzea farul. ${pad}\n\nNOAPTEA\n\nEa a urcat singură scara. ${pad}Ea a aprins lampa mare. ${pad}\n\nCAPĂTUL\n\nEa a închis ușa grea. ${pad}`,
+  );
+  assert.equal(lamp.change("Ea a urcat", "Ilinca a urcat singură scara.").why, null);
+  for (const [from, text] of [
+    ["Ea a aprins", "Ilinca a aprins lampa mare."],
+    ["Ea a închis", "Ilinca a închis ușa grea."],
+  ])
+    assert.match(lamp.change(from, text).why, /din altă parte a filmului \(Ilinca\)/);
+});
 // „Nu toate, dar sunt.” părea umplutură; fără ea, fraza dinainte spunea mai mult decât autorul.
 it("o tăietură nu scoate limita pe care o spune autorul", () => {
   const talk = script(

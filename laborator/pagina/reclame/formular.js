@@ -111,7 +111,10 @@ function adRead() {
       ? ["google"]
       : isAny(kind)
         ? []
-        : [...document.querySelectorAll("#rPlats input:checked")].map((x) => x.value),
+        : [...document.querySelectorAll("#rPlats input:checked")]
+            .map((x) => x.value)
+            .filter((id) => rPlats(kind).includes(id)),
+    ...(R_PAGES.includes(kind) ? { from: adField("#rFrom") } : {}),
   };
 }
 /* sub titlurile și descrierile pentru Google, cât scrie: câte sunt și care nu încap */
@@ -176,9 +179,8 @@ function adSync() {
   $("#rProofBox").hidden = photo;
   $("#rBaseBox").hidden = photo || any;
   $("#rImgBox").hidden = search || kind === "reclama-text" || kind === "reclama-video";
-  if (!S.adPlatTouched)
-    for (const x of document.querySelectorAll("#rPlats input"))
-      x.checked = x.value === (/^p(oza|agina)/.test(kind) ? "site" : "meta");
+  $("#rFromBox").hidden = !R_PAGES.includes(kind);
+  adPlatBox(o);
   const said = { ...o, text: o.raw.slice(0, R_LONG), confirm: {}, pics: adPics() },
     res = checkAd(said).res,
     cuts = res.some((r) => r.id === "r20" && !r.na),
@@ -203,6 +205,23 @@ function adSync() {
     any && cuts && !o.price.old ? "ai scris de o reducere: pune prețurile aici" : "";
   if (cuts && !o.price.old && !S.adPriceTouched && !any) $("#rPrice").open = true;
   if (!S.adImgs.length) adNote();
+}
+/* Locurile potrivite felului ales. Cât n-a bifat omul nimic, le ghicim: întâi rețeaua pe care o numește el, apoi cele
+   obișnuite. */
+function adPlatBox({ kind, what, raw }) {
+  const fit = rPlats(kind),
+    boxes = [...document.querySelectorAll("#rPlats input")];
+  for (const x of boxes) x.closest("label").hidden = !fit.includes(x.value);
+  if (S.adPlatTouched && boxes.some((x) => x.checked && fit.includes(x.value))) return;
+  const named = adNamed(kind, what, raw),
+    on = /^p(oza|agina)/.test(kind)
+      ? ["site"]
+      : named.length
+        ? named
+        : kind === "postare"
+          ? ["facebook", "instagram"]
+          : ["meta"];
+  for (const x of boxes) x.checked = on.includes(x.value);
 }
 /* la o reclamă nepublicată ziua e azi, deci nu mai întreb de ea; setFmt cheamă funcția la orice schimbare */
 function adDayBox() {
@@ -364,6 +383,7 @@ const adGiven = (d) =>
       "head",
       "search",
       "page",
+      "from",
       "then",
       "raw",
       "price",
@@ -678,6 +698,7 @@ async function adRefill(doc, piece) {
   put("#rHead", piece ? piece.head : doc.head);
   put("#rSearch", doc.search);
   put("#rPage", doc.page);
+  put("#rFrom", doc.from);
   put("#rThen", doc.then);
   put("#nScript", piece ? [piece.body, piece.act].filter(Boolean).join("\n") : doc.raw);
   for (const [id, k] of [
@@ -692,7 +713,7 @@ async function adRefill(doc, piece) {
   put("#rBase", doc.base);
   S.adPlatTouched = true;
   for (const x of document.querySelectorAll("#rPlats input"))
-    x.checked = (doc.platforms || []).includes(x.value);
+    x.checked = rPlatsOf(doc).includes(x.value);
   /* stocul de ieri nu mai e cel de azi */
   for (const x of document.querySelectorAll("#rConfirm input"))
     x.checked = !!doc.confirm?.[x.value] && !(x.value === "stoc" && doc.day !== today());

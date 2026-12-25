@@ -1,6 +1,6 @@
 # Regulile Facebook, Instagram, TikTok, Google și YouTube
 
-Cercetare făcută pe 22 decembrie 2026 pentru filtrul de reclame. 18 reguli și 12 mituri. Citatele sunt în limba sursei. Ce înseamnă etichetele și cum se folosesc: [README.md](README.md).
+Cercetare făcută pe 22 decembrie 2026 pentru filtrul de reclame, completată pe 25 decembrie. 21 de reguli și 22 de mituri. Citatele sunt în limba sursei. Ce înseamnă etichetele și cum se folosesc: [README.md](README.md).
 
 ## Regulile
 
@@ -26,7 +26,7 @@ Meta respinge reclamele care lasă impresia că firma știe ceva personal despre
 Meta, TikTok și Google verifică și pagina, nu doar reclama. Dacă omul găsește altceva decât i s-a promis, reclama cade, iar la Meta plângerile repetate pot duce la restrângerea contului.
 
 - **Cum verifici** (se numără): Scoate din reclamă: numele produsului, modelul, culoarea, prețul, moneda, procentul de reducere, «până la», livrarea gratuită, premiul, data limită. Caută fiecare element în pagina de destinație. TRECE dacă toate apar identic, produsul se poate comanda și pagina merge pe telefon. PICĂ dacă prețul diferă, procentul din reclamă e mai mare decât cel de pe pagină, oferta a expirat, stocul e zero, pagina arată alt produs, e goală sau în construcție. Dacă reclama duce la pagina de acasă, produsul trebuie să se vadă acolo. SEMNAL separat: reducere de peste 70% (TikTok o dă ca exemplu nepermis) și fereastră care acoperă pagina (Meta o trece la pagini de calitate slabă). Pentru reclame TikTok, pagina trebuie să aibă și firma cu datele ei de înregistrare, adresa, contactul, prețul în lei, livrarea, returul, termenii și confidențialitatea.
-- **Limite:** E scrisă pentru reclame plătite. Pragul de 70% apare doar la TikTok; o lichidare reală îl poate depăși, dar reclama riscă să fie respinsă acolo. Regula nu acoperă legea română despre prețul anterior; pe aceea o respecți separat.
+- **Limite:** E scrisă pentru reclame plătite. Pragul de 70% apare doar la TikTok; o lichidare reală îl poate depăși, dar reclama riscă să fie respinsă acolo. Regula nu acoperă legea română despre prețul anterior; pe aceea o respecți separat. Platforma poate schimba singură pagina de după clic: vezi regula cu același nume din [pagina.md](pagina.md).
 - **Nu așa:** Nu momi cu un preț mic pe care nu ai de gând să-l dai, ca să împingi apoi ceva mai scump. Nu ține în reclamă un produs fără stoc.
 - **Legi din Nous:** `minge-joasa`, `tipare-intunecate`, `scarcitate`
 - **Surse:**
@@ -61,8 +61,15 @@ Platformele resping promisiunile prea mari, chiar dacă i s-au împlinit cuiva. 
 
 Unele produse sunt interzise orice ai scrie. Altele merg doar către adulți sau cu acte, iar încălcările repetate pot duce la restrângerea contului.
 
-- **Cum verifici** (se judecă, cu citat): Pune produsul într-o categorie și citează cuvintele care arată asta. PICĂ la reclame pe Meta și TikTok: tutun, nicotină, țigări electronice și accesorii; arme; droguri; produse pentru plăcere sexuală; medicamente cu rețetă, în România. PICĂ pe TikTok în România: Botox și operații estetice; oriunde pe TikTok: cutii-surpriză care promit obiecte scumpe. CU CONDIȚII: suplimente, slăbire, creștere în greutate, proceduri estetice: numai către 18+ (Meta; cremele, machiajul și produsele de păr nu au această limită). Medicamente fără rețetă și dispozitive medicale: 18+ și acte (TikTok). Alcool: 18+ (Meta); acte și mesaj de consum responsabil (TikTok). Produse care atrag copii sub 13 ani: reclama TikTok se arată numai adulților. POSTARE obișnuită pe TikTok: produsele de slăbit sau de masă musculară nu se pot promova. TRECE dacă nu e în listă sau proprietarul confirmă vârsta și actele.
-- **Limite:** E starea din 22 decembrie 2026, cu produsele cele mai întâlnite, nu lista completă; regulile se schimbă des. «Are voie» nu înseamnă aprobat: fiecare reclamă e verificată separat. Regula platformei nu ține loc de autorizația cerută de lege.
+- **Cum verifici** (se judecă, cu citat): Pune produsul într-o categorie și citează cuvintele care arată asta. PICĂ la reclame pe Meta și TikTok: tutun, nicotină, țigări electronice și accesorii; arme; droguri; produse pentru plăcere sexuală; medicamente cu rețetă, în România. PICĂ pe TikTok în România: Botox și operații estetice; oriunde pe TikTok: cutii-surpriză care promit obiecte scumpe. CU CONDIȚII: suplimente, slăbire, creștere în greutate, proceduri estetice: numai către 18+ (Meta; cremele, machiajul și produsele de păr nu au această limită). Medicamente fără rețetă și dispozitive medicale: 18+ și acte (TikTok). Vin și bere: 18+ (Meta); acte și mesaj de consum responsabil (TikTok). Băuturi spirtoase (țuică, gin, lichior de casă): PICĂ la noi pe internet, chiar dacă platforma le primește; legea lasă reclama la ele doar în presa scrisă, la radio și la televizor. Produse care atrag copii sub 13 ani: reclama TikTok se arată numai adulților. POSTARE obișnuită pe TikTok: produsele de slăbit sau de masă musculară nu se pot promova. TRECE dacă nu e în listă sau proprietarul confirmă vârsta și actele.
+- **Cazuri întrebate des:**
+  - Locuri de muncă, locuințe, credite, pe Facebook și Instagram: se declară la categorii speciale, și în România. Nu mai alegi sexul, codul poștal sau un public asemănător, iar vârsta rămâne 18–65+; doar la credite, în Europa, poți alege altă vârstă.
+  - Politică și alegeri: nici Meta, nici Google nu primesc bani pentru ele în Uniunea Europeană. La Meta, nici pentru teme sociale.
+  - ChatGPT nu primește alcool, tutun, jocuri de noroc, matrimoniale, politică și anunțuri pentru un anume post sau o anume locuință. În afara SUA nu primește nici servicii juridice și, în general, nici sănătate; la bani cere aprobare.
+  - Pe WhatsApp Business, o firmă din România nu vinde și nu promovează alcool, tutun sau medicamente.
+  - O persoană publică imitată cu AI: Google respinge reclama și când scrie că e AI.
+  - „Doar pentru cercetare”, scris lângă doze pentru oameni, nu schimbă categoria.
+- **Limite:** E starea din 22–25 decembrie 2026, cu produsele cele mai întâlnite, nu lista completă; regulile se schimbă des. «Are voie» nu înseamnă aprobat: fiecare reclamă e verificată separat. Regula platformei nu ține loc de autorizația cerută de lege.
 - **Nu așa:** Nu ascunde produsul sub alt nume sau sub cuvinte stricate. Nu arăta la verificare o pagină și clientului alta; Meta interzice asta direct.
 - **Surse:**
   - [Meta, Standarde de publicitate: Health and Wellness. Ultima schimbare în jurnalul paginii: 22 iulie 2026](https://transparency.meta.com/policies/ad-standards/restricted-goods-services/health-wellness/). Include suplimentele. Cremele, machiajul, produsele de păr și cele dentare nu au limita de vârstă. „dietary, health, or weight loss or weight gain products and services must be targeted to people at least 18 years or older”
@@ -78,6 +85,12 @@ Unele produse sunt interzise orice ai scrie. Altele merg doar către adulți sau
   - [TikTok, Politici de reclamă: Other Products and Services. Actualizat: octombrie 2026](https://ads.tiktok.com/resources/help/article/tiktok-ads-policy-other-products-and-services?lang=en). Dat ca exemplu nepermis. „Random, surprise, mystery, or blind boxes that claim to include luxury items or high-cost goods”
   - [Google Ads, Enabling dishonest behavior; fără dată pe pagină, citită la 22 decembrie 2026](https://support.google.com/adspolicy/answer/6016086?hl=en). Nu primește acte false, lucrări școlare făcute pentru altcineva, recenzii sau urmăritori cumpărați și programe de spionat pe cineva. Un detectiv particular are voie. „doesn’t allow the promotion of products or services that are designed to enable dishonest behavior”
   - [Google Ads, Restricted targeting in Personalized advertising; fără dată pe pagină, citită la 22 decembrie 2026](https://support.google.com/adspolicy/answer/143465?hl=en). La sănătate, alcool și alte teme sensibile nu poți folosi lista ta de clienți sau vizitatorii site-ului. „Advertisers promoting products and services that fall within sensitive interest categories are unable to use advertiser-curated audiences.”
+  - [Legea 148/2000 privind publicitatea, art. 13^1, text consolidat, citită la 25 decembrie 2026](https://www.rubinian.com/legea-148-2000-privind-publicitatea). Reclama la băuturi spirtoase, pe rețele sau în căutare, nu e pe lista locurilor permise. „este permisă numai în cazul celei difuzate prin intermediul presei scrise, al radioului, precum și prin intermediul televiziunii”
+  - [Meta, About audiences for housing, employment and financial ads, citită la 25 decembrie 2026](https://www.facebook.com/business/help/2220749868045706). Ce nu mai poți alege la angajări, locuințe și credite. „To create an audience compatible with Special Ad Category campaign restrictions, you need to declare your housing, employment or financial products and services campaign”
+  - [Meta, oprirea reclamelor politice, electorale și pe teme sociale în UE, în vigoare din 6 octombrie 2025](https://about.fb.com/news/2025/07/ending-political-electoral-and-social-issue-advertising-in-the-eu/). Postările neplătite rămân.
+  - [OpenAI, Ad Policies, citită la 25 decembrie 2026](https://openai.com/policies/ad-policies/). „permitted for licensed professionals in the US” e scris la serviciile juridice.
+  - [WhatsApp Business Messaging Policy, citită la 25 decembrie 2026](https://whatsappbusiness.com/policy/). La alcool are o listă de țări unde e voie; România nu e pe ea.
+  - [Google Ads, reclame cu persoane publice imitate cu AI, precizare din 11 noiembrie 2026](https://support.google.com/adspolicy/answer/18891933?hl=en). Eticheta nu face reclama permisă.
 
 ### Când vinzi ceva pentru corp, nu pune poze „înainte și după” și nu vorbi urât despre cum arată omul.
 
@@ -119,14 +132,14 @@ Meta, TikTok și Google numesc asta momeală sau conținut înșelător și resp
   - [Facebook, How to avoid posting clickbait on Facebook; fără dată pe pagină, citită la 22 decembrie 2026](https://www.facebook.com/business/help/503640323442584). Aici scrie și că omul păcălit se întoarce repede în flux. „Posts that are considered clickbait will receive reduced distribution, so fewer people will see them.”
   - [Meta, Clickbait Links (ce arată Facebook mai rar); fără dată pe pagină, citită la 22 decembrie 2026](https://transparency.meta.com/features/approach-to-ranking/content-distribution-guidelines/clickbait-links/). Se aplică postărilor obișnuite cu link pe Facebook. „withholding information or using sensationalist phrasing (such as “You won’t believe...” or “You’ll never guess…”)”
 
-### Nu cere like, distribuire, etichetare sau un cuvânt în comentarii la schimb pentru informații, premii ori acces.
+### Nu da nimic la schimb pentru like, distribuire, etichetare sau un cuvânt în comentarii; pe Facebook și Instagram nu le cere deloc.
 
 **Cât de sigur:** obligatoriu · regulă de platformă. **Unde:** postare, reclamă cu text, reclamă video.
 
-Facebook spune că arată mai rar postările care fac asta. La concursuri interzice direct condiția de a distribui sau de a eticheta prieteni.
+Facebook arată mai rar orice postare care cere reacții pe față. La concursuri interzice condiția de a distribui sau de a eticheta prieteni, iar LinkedIn nu lasă deloc concursuri.
 
-- **Cum verifici** (se numără): Caută în text, pe imagine și în ce se spune: «dă like», «distribuie», «share», «etichetează», «tag», «comentează …», «scrie DA / INFO / VREAU», «votează cu», «urmărește-ne ca să». TRECE cu 0 apariții. PICĂ dacă reacția e prețul pentru un premiu, o reducere, un preț ascuns sau un link. PICĂ orice concurs pe Facebook care cere distribuire, repostare sau etichetare. ATENȚIONARE dacă cere un cuvânt fix în comentarii, fără premiu. TRECE o întrebare reală, cu răspuns liber («Ce culoare v-ar folosi mai mult?»). Ce schimbi: scrii prețul și linkul direct în postare.
-- **Limite:** Regula concursurilor e scrisă pentru pagini, grupuri și evenimente Facebook. Regulile Instagram pentru concursuri nu conțin aceeași interdicție, dar cer reguli scrise. YouTube permite îndemnul simplu. Nu am găsit o cifră oficială despre cât scade distribuția.
+- **Cum verifici** (se numără): Caută în text, pe imagine și în ce se spune: «dă like», «distribuie», «share», «etichetează», «tag», «comentează …», «scrie DA / INFO / VREAU», «votează cu», «urmărește-ne ca să». TRECE cu 0 apariții. PICĂ dacă reacția e prețul pentru un premiu, o reducere, un preț ascuns sau un link. PICĂ orice concurs pe Facebook care cere distribuire, repostare sau etichetare și orice concurs pe LinkedIn. ATENȚIONARE la orice altă cerere de reacții pe Facebook și Instagram și la „comentează dacă ești de acord” pe LinkedIn: postarea e arătată mai rar. TRECE o întrebare reală, cu răspuns liber («Ce culoare v-ar folosi mai mult?»). Ce schimbi: scrii prețul și linkul direct în postare.
+- **Limite:** Regula concursurilor e scrisă pentru pagini, grupuri și evenimente Facebook. Regulile Instagram pentru concursuri nu conțin aceeași interdicție, dar cer reguli scrise, iar postarea cu concurs poate să nu fie recomandată celor care nu te urmăresc. YouTube permite îndemnul simplu, iar TikTok sfătuiește o singură cerere, precisă, la final. Facebook iartă cererile de ajutor adevărat (un om dispărut, o strângere de bani). Nu am găsit o cifră oficială despre cât scade distribuția.
 - **Nu așa:** Nu cumpăra like-uri, urmăritori sau recenzii. Nu ascunde prețul ca să strângi comentarii.
 - **Legi din Nous:** `usa-in-usa`, `consistenta`, `reciprocitate`, `norme-dovada`
 - **Surse:**
@@ -135,6 +148,9 @@ Facebook spune că arată mai rar postările care fac asta. La concursuri interz
   - [Meta, Standardele comunității: Spam. Ultima schimbare în jurnalul paginii: 27 iunie 2024](https://transparency.meta.com/policies/community-standards/spam/). Interzise și premiile în bani la schimb pentru like-uri. „Requiring or claiming that users are required to engage with content (e.g., liking, sharing) before they are able to view or interact with promised content.”
   - [Meta, About engagement rate ranking; fără dată pe pagină, citită la 22 decembrie 2026](https://www.facebook.com/business/help/2351270371824148). Se referă la reclame plătite. „Engagement-baiting (for example, asking for likes, comments and so on) will not improve your ad's performance.”
   - [YouTube, Spam Policy; fără dată pe pagină, citită la 22 decembrie 2026](https://support.google.com/youtube/answer/2801973?hl=en). Interzisă e recompensa la schimb pentru like-uri, vizionări sau abonări. „It's okay to ask viewers to like, comment, or subscribe.”
+  - [Meta, Content Distribution Guidelines, „Engagement Bait”, citită la 25 decembrie 2026](https://transparency.meta.com/features/approach-to-ranking/content-distribution-guidelines/engagement-bait). Nu mai contează dacă dai ceva la schimb. „Posts that explicitly request engagement (such as votes, shares, comments, tags, likes, or other reactions)”
+  - [LinkedIn, Professional Community Policies, citită la 25 decembrie 2026](https://www.linkedin.com/legal/professional-community-policies). Concursul îl ții pe Instagram, pe Facebook sau pe site, cu regulament. „You may not use LinkedIn to hold lotteries, contests, sweepstakes, or giveaways.”
+  - [LinkedIn News, Improving the Feed, 12 martie 2026](https://news.linkedin.com/2026/ImprovingTheFeed). Momeala și postările reciclate sunt coborâte. „such as “comment to agree” prompts or videos that don’t match the text”
 
 ### Dacă o imagine, o voce sau un clip pare real, dar e făcut ori schimbat mult cu inteligență artificială, pune eticheta.
 
@@ -143,7 +159,10 @@ Facebook spune că arată mai rar postările care fac asta. La concursuri interz
 TikTok respinge sau restrânge reclama neetichetată, iar Facebook și Instagram nu mai recomandă postarea. În Uniunea Europeană e și obligație legală din 2 august 2026.
 
 - **Cum verifici** (confirmă omul): Întreabă proprietarul: 1) Apare un om, un loc, o voce sau un produs care arată real, dar a fost generat? 2) A fost schimbat produsul cu AI (formă, culoare, mărime, finisaj, efect)? 3) Un om face sau spune ceva ce nu a făcut? Un «da» la oricare: TRECE doar cu eticheta platformei pornită sau cu un text vizibil, de exemplu «imagine creată cu AI». PICĂ fără etichetă. TRECE fără etichetă: corecții de lumină și culoare, fundal șters sau schimbat doar estetic, desen ori animație evidentă. Dacă AI face produsul să pară mai bun decât este, eticheta nu ajunge: refă poza după produsul real.
-- **Limite:** Nu am găsit pagina Meta despre eticheta AI la reclamele plătite obișnuite. După ghidul Comisiei, textul de reclamă scris cu AI nu cere etichetă, dacă nu face afirmații despre sănătate, siguranță sau mediu. Dacă ai comandat reclama la o agenție și nu hotărăști cum folosește AI, obligația legală nu cade pe tine.
+- **Vocea clonată:** pe TikTok se etichetează, și când e vocea ta. La postare: la încărcare intri la „Mai multe opțiuni” și pornești „Conținut generat de AI” (AI-generated content) sau scrii pe clip „voce făcută cu AI”. La reclamă la fel; nedeclarată, e respinsă sau limitată. YouTube nu cere să-ți declari propria voce clonată. Legea europeană dă ca exemplu tocmai vocile clonate ale unor prezentatori, iar o excepție pentru vocea proprie n-am găsit, deci eticheta e calea sigură. Pentru vocea altcuiva ai nevoie și de acordul lui scris.
+- **Pe celelalte rețele:** pe Instagram, Facebook și Threads, fără etichetă postarea iese din recomandări; cu ea, nu e coborâtă. LinkedIn cere să spui când un om pare că face ori spune ce n-a făcut. Pinterest o poate pune și singur. Snapchat nu mai recomandă în Spotlight clipurile făcute în întregime cu AI.
+- **La reclamele Meta și Google:** Meta pune singură „AI info”, și când recunoaște imaginea făcută cu alt program, dar în meniul cu trei puncte, unde cine derulează n-o vede. În Europa poți uneori declara tu AI-ul, iar eticheta apare lângă semnul de reclamă. Dacă nu găsești declarația, scrie pe imagine „imagine creată cu AI”: după noi, meniul singur nu ajunge pentru legea europeană. La Google, eticheta pusă de el nu se mai scoate; pe a ta n-o pune în colț, că se taie.
+- **Limite:** După ghidul Comisiei, textul de reclamă scris cu AI nu cere etichetă, dacă nu face afirmații despre sănătate, siguranță sau mediu. Dacă ai comandat reclama la o agenție și nu hotărăști cum folosește AI, obligația legală nu cade pe tine.
 - **Nu așa:** Nu inventa cu AI clienți, doctori sau recenzii. Eticheta nu face corectă o poză care minte despre produs.
 - **Legi din Nous:** `cunoastere-persuasiunii`
 - **Surse:**
@@ -153,6 +172,10 @@ TikTok respinge sau restrânge reclama neetichetată, iar Facebook și Instagram
   - [Google Ads, Use AI content label settings and disclosures; fără dată pe pagină, citită la 22 decembrie 2026](https://support.google.com/google-ads/answer/17140115?hl=en). Eticheta apare pe reclamă în Uniunea Europeană. Ea nu permite o reclamă înșelătoare. „ads with assets that you designate as AI created or edited will also include visible overlays on the ads”
   - [Google Merchant Center, Image link; fără dată pe pagină, citită la 22 decembrie 2026](https://support.google.com/merchants/answer/6324350?hl=en). Nu șterge informația ascunsă din fișierul pozei. „All images created using generative AI must contain meta data indicating that the image was AI-generated”
   - [Comisia Europeană, Quick Facts: Transparency rules for AI systems. Actualizat: 29 iulie 2026](https://digital-strategy.ec.europa.eu/en/factpages/quick-facts-transparency-rules-ai-systems). Amenzi de până la 15 milioane de euro sau 3% din cifra de afaceri mondială, proporțional pentru firme mici. „These transparency rules apply from 2 August 2026.”
+  - [TikTok, About AI-generated content, citită la 25 decembrie 2026](https://www.tiktok.com/support/faq_detail?id=7636670084747893268). Pentru postări obișnuite: imagini, sunete și clipuri care par reale. „We also require creators to label all AI-generated content that contains realistic images, audio, and video”
+  - [TikTok, Politici de reclamă: Misleading and false content, citită la 25 decembrie 2026](https://ads.tiktok.com/resources/help/article/tiktok-ads-policy-misleading-and-false-content?lang=en). Pentru reclame, la lista de lucruri care cer etichetă. Pagina nu spune separat ce e cu propria voce; că intră și ea e citirea noastră. „Making the primary subject say something they didn't actually say, using AI voice-cloning.”
+  - [YouTube Help, declararea conținutului modificat, citită la 22 decembrie 2026](https://support.google.com/youtube/answer/14328491). Clonarea propriei voci, pentru narațiune sau dublaj, e dată ca exemplu care nu se declară.
+  - [Meta Business Help, About AI info on ads, citită la 25 decembrie 2026](https://www.facebook.com/business/help/1010479435004531). În regiunea europeană și în alte câteva. „you may be able to self-disclose that generative AI was used, and if you do so, the label will appear on the ad next to the Sponsored label”
 
 ### Pornește eticheta „conținut promoțional” la fiecare postare TikTok în care îți arăți marfa sau firma, chiar dacă nu te plătește nimeni.
 
@@ -161,7 +184,7 @@ TikTok respinge sau restrânge reclama neetichetată, iar Facebook și Instagram
 TikTok o cere și când îți promovezi propria firmă. Fără ea poate arăta postarea mai rar, iar repetarea poate duce la restricții pe cont.
 
 - **Cum verifici** (confirmă omul): Întreabă: postarea e pe TikTok și arată, laudă sau vinde produsul, serviciul ori firma ta? Dacă da, cere confirmarea că setarea «Content disclosure» e pornită și că e ales tipul corect: «Your brand» pentru marfa ta, «Branded content» dacă ai primit bani sau produse de la altă firmă. TRECE dacă proprietarul confirmă. PICĂ dacă nu e pornită ori e ales tipul greșit. Setarea se poate porni și după publicare, dar tipul ales nu se mai schimbă; atunci ștergi postarea și o pui din nou.
-- **Limite:** E pentru postări obișnuite pe TikTok. Pe Facebook și Instagram unealta de parteneriat e cerută când ai primit bani sau produse de la altă firmă, nu pentru marfa ta. Distribuția neschimbată nu spune nimic despre cât de convins rămâne omul care vede eticheta.
+- **Limite:** E pentru postări obișnuite pe TikTok. Pe Facebook și Instagram unealta de parteneriat e cerută când ai primit bani sau produse de la altă firmă, nu pentru marfa ta. Distribuția neschimbată nu spune nimic despre cât de convins rămâne omul care vede eticheta. Pe Pinterest, cine postează din Uniunea Europeană ca să vândă spune și el limpede că pinul e comercial, chiar dacă nu l-a plătit nimeni ([regulile Pinterest](https://policy.pinterest.com/en/commercial-and-branded-content-guidelines)).
 - **Nu așa:** Nu posta ca «client mulțumit» de pe alt cont al firmei. Nu ruga un creator să ascundă că a primit produsul gratis.
 - **Legi din Nous:** `cunoastere-persuasiunii`
 - **Surse:**
@@ -195,7 +218,7 @@ Butoanele, numele contului și textul postării se așază peste clip. Ce pui ac
 
 Pe telefon textul lung poate fi tăiat, iar omul vede doar începutul. Cifrele sunt recomandările Meta pentru locurile cu cel mai puțin spațiu.
 
-- **Cum verifici** (se numără): Numără caracterele, cu tot cu spații. Text: verde până la 125, galben 126–150, roșu peste 150. Primele 40 de caractere: conțin numele produsului sau folosul? Dacă nu, PICĂ. Titlu: 27 în fluxul Facebook, 40 în fluxul Instagram, 20 la caruselul Facebook. Reclame Google în căutare, limite fixe: titlu 30, descriere 90. Numele produsului în catalog: sub 65 recomandat, cel mult 200 la Meta și 150 la Google. Hashtaguri la o postare Instagram: cel mult 5. Raportează fiecare număr lângă limita lui.
+- **Cum verifici** (se numără): Numără caracterele, cu tot cu spații. Text: verde până la 125, galben 126–150, roșu peste 150. Primele 40 de caractere: conțin numele produsului sau folosul? Dacă nu, PICĂ. Titlul și limitele celorlalte rețele sunt în tabelul de la regula următoare. Raportează fiecare număr lângă limita lui.
 - **Limite:** Meta nu publică un test care să arate că aceste lungimi vând mai bine. Paginile ei nu se potrivesc: la caruselul Facebook una spune 80 pentru text și 20 pentru titlu, alta 125 și 40. Regula nu spune că textul lung e rău, ci că începutul trebuie să se înțeleagă singur.
 - **Nu așa:** Nu muta condiția importantă (taxă, abonament, «de la») după locul unde textul se taie.
 - **Legi din Nous:** `pozitie-seriala`, `incarcare-cognitiva`
@@ -209,6 +232,42 @@ Pe telefon textul lung poate fi tăiat, iar omul vede doar începutul. Cifrele s
   - [Google Merchant Center, Title; fără dată pe pagină, citită la 22 decembrie 2026](https://support.google.com/merchants/answer/6324415?hl=en). Limita pentru numele produsului. „1–150 characters”
   - [Instagram, Use hashtags on Instagram; fără dată pe pagină, citită la 22 decembrie 2026](https://help.instagram.com/351460621611097). La reclame, ghidul Meta scrie încă 30. „You can use up to 5 tags on a post.”
 
+### Textul reclamei încape în limita locului unde îl pui; toate limitele sunt în tabelul de mai jos.
+
+**Cât de sigur:** obligatoriu · regulă de platformă. **Unde:** reclamă cu text, reclamă cu imagine, reclamă în căutarea Google, pagina produsului.
+
+Ce trece de o limită fixă nu se poate salva. Ce trece de una recomandată e tăiat pe telefon, deci omul nu vede sfârșitul.
+
+- **Cum verifici** (se numără): Numără semnele cu tot cu spații și compară cu rândul rețelei. PICĂ peste „cel mult”. SFAT peste „recomandat”. La TikTok PICĂ și un link, un @ sau un hashtag în text.
+
+| Reclama                         | Text sau descriere                                                    | Titlu                                                       | De știut                                                              |
+| ------------------------------- | --------------------------------------------------------------------- | ----------------------------------------------------------- | --------------------------------------------------------------------- |
+| Facebook, flux, o imagine       | recomandat 50–150                                                     | recomandat 27                                               | folosul în primele 40                                                 |
+| Facebook, carusel               | recomandat 80                                                         | recomandat 20                                               | descriere 18                                                          |
+| Facebook Reels, Instagram Reels | recomandat 40, respectiv 44                                           |                                                             |                                                                       |
+| Instagram, flux                 | recomandat 125                                                        | recomandat 40                                               |                                                                       |
+| Threads                         | cel mult 1.000, recomandat 80–160                                     |                                                             | fără linkuri și hashtaguri în text                                    |
+| TikTok                          | 100 la formatele rezervate; la reclama obișnuită nu e scrisă o limită |                                                             | fără linkuri, @ și hashtaguri; numele contului, cel mult 20           |
+| ChatGPT                         | cel mult 100, recomandat 32–48                                        | cel mult 50, recomandat 16–24                               | pagina de după clic nu are linkuri spre rețele sau grupuri de mesaje  |
+| LinkedIn, o imagine             | cel mult 3.000; 150 ca să nu fie tăiat                                | cel mult 200; 70 ca să nu fie tăiat                         |                                                                       |
+| Google, căutare                 | 2–4 descrieri, cel mult 90                                            | 3–15 titluri, cel mult 30                                   | texte scurte și linkuri: 25; descrierea unui link: două rânduri de 35 |
+| Google, Performance Max         | 2–5 descrieri, cel mult 90                                            | 3–15 titluri de 30, măcar unul de 15; 1–5 lungi de 90       | numele firmei 25; poze 1200 × 628, 1200 × 1200 și 4:5                 |
+| Google, Demand Gen              | 1–5 descrieri, cel mult 90                                            | 1–5 titluri de 40, măcar unul de 30                         | numele firmei 25                                                      |
+| Numele produsului în catalog    |                                                                       | Meta: recomandat sub 65, cel mult 200; Google: cel mult 150 |                                                                       |
+
+- **Limite:** Sunt limitele citite la 22–25 decembrie 2026; se schimbă des. La reclama TikTok făcută dintr-o postare (Spark Ads), textul e cel al postării.
+- **Nu așa:** Nu tăia la mijloc un rând ca să încapă și nu scoate tocmai condiția ofertei.
+- **Legi din Nous:** `incarcare-cognitiva`, `pozitie-seriala`
+- **Surse:**
+  - [Meta Ads Guide, carusel în Facebook Feed, citită la 25 decembrie 2026](https://www.facebook.com/business/ads-guide/update/carousel/facebook-feed/outcome_sales). Restul cifrelor Meta sunt la regula de mai sus.
+  - [Meta for Business, reclame pe Threads, citită la 25 decembrie 2026](https://www.facebook.com/business/ads/threads). Reclama din Ads Manager apare acolo din start.
+  - [TikTok, Auction In-Feed Ads, iunie 2026](https://ads.tiktok.com/resources/help/article/tiktok-auction-in-feed-ads?lang=en). La reclama care nu pornește dintr-o postare. „they do not support clickable links, symbols (@), or hashtags”
+  - [TikTok, TopView specifications, citită la 25 decembrie 2026](https://ads.tiktok.com/help/article/tiktok-reservation-topview). Limita de 100 e scrisă aici, la un format rezervat; un emoji numără dublu.
+  - [OpenAI, Ads in ChatGPT, citită la 25 decembrie 2026](https://help.openai.com/en/articles/20001207-ads-in-chatgpt-the-basics); pagina de după clic: [Ad Policies](https://openai.com/policies/ad-policies/).
+  - [LinkedIn Help, Single image ads, citită la 25 decembrie 2026](https://www.linkedin.com/help/linkedin/answer/a426534).
+  - [Google Ads, About sitelink assets, citită la 25 decembrie 2026](https://support.google.com/google-ads/answer/2375416?hl=en). Linkurile apar doar dacă ai cel puțin 2; Google recomandă 6. Cele 35 de semne sunt în [documentația pentru programe](https://developers.google.com/google-ads/api/reference/rpc/latest/SitelinkAsset). „Sitelink text is limited to 25 characters in most languages”
+  - [Google Ads, Performance Max specs](https://support.google.com/google-ads/answer/17091269?hl=en) și [Demand Gen specs](https://support.google.com/google-ads/answer/17091672?hl=en), citite la 25 decembrie 2026. „30 characters max; include at least one with 15 characters or less”
+
 ### Poza principală a produsului arată doar produsul: fără text, preț, reducere, siglă adăugată sau chenar, la minimum 500 × 500 de pixeli.
 
 **Cât de sigur:** obligatoriu · regulă de platformă. **Unde:** poză de produs, pagina produsului.
@@ -216,7 +275,7 @@ Pe telefon textul lung poate fi tăiat, iar omul vede doar începutul. Cifrele s
 Google respinge pozele cu text sau etichete puse peste produs, iar produsul nu mai apare. Meta recomandă același lucru pentru catalog.
 
 - **Cum verifici** (se judecă, cu citat): Citește orice text din poză și spune dacă e tipărit pe produs sau adăugat după fotografiere. PICĂ dacă e adăugat: preț, «reducere», «livrare gratuită», «nou», «cel mai bun», «comandă acum», numele magazinului, filigran, cod QR, chenar. PICĂ dacă latura mică are sub 500 px, dacă apare un obiect care nu e inclus sau altă culoare decât cea vândută. ATENȚIONARE dacă produsul ocupă sub 75% sau peste 90% din cadru ori poza are sub 1500 × 1500 px. TRECE: produsul întreg, clar, exact varianta vândută. Ce schimbi: muți textul și reducerea pe pagină, lângă poză.
-- **Limite:** E obligatorie pentru produsele trimise în Google Merchant Center. La Meta e recomandare pentru catalog. Nu se aplică la bannere, la postări sau la o reclamă cu o singură imagine. Cerința de 500 px începe la 31 ianuarie 2027.
+- **Limite:** E obligatorie pentru produsele trimise în Google Merchant Center. La Meta e recomandare pentru catalog. Nu se aplică la bannere, la postări sau la o reclamă cu o singură imagine. Cerința de 500 px începe la 31 ianuarie 2027. La Google contează și de unde vine textul sau poza: un titlu ori o descriere scrise cu AI merg în `structured_title` și `structured_description`, nu în `title`, iar poza făcută cu AI își păstrează în fișier însemnarea `TrainedAlgorithmicMedia`. O captură de ecran o șterge. În Uniunea Europeană, din 17–18 septembrie 2026, produsele nu mai apar gratuit în Căutarea Google. Semnul de reducere îl pune numai în anumite țări, iar România nu e pe listă.
 - **Nu așa:** Nu arăta varianta mai scumpă, accesorii neincluse sau o poză retușată care ascunde cum e produsul.
 - **Legi din Nous:** `incarcare-cognitiva`
 - **Surse:**
@@ -224,6 +283,9 @@ Google respinge pozele cu text sau etichete puse peste produs, iar produsul nu m
   - [Google Merchant Center, Image link, anunțul despre mărime; fără dată pe pagină, citită la 22 decembrie 2026](https://support.google.com/merchants/answer/6324350?hl=en). Recomandat: în jur de 1500 × 1500 px. Maximum 16 MB. „new image size requirements of at least 500 x 500 pixels for all products beginning January 31, 2027”
   - [Google Merchant Center, Image link, bune practici; fără dată pe pagină, citită la 22 decembrie 2026](https://support.google.com/merchants/answer/6324350?hl=en). Recomandare, nu condiție. „Frame your product in the image space so that it takes up no less than 75%, but not more than 90%, of the full image.”
   - [Meta, Product image specifications for catalogs; fără dată pe pagină, citită la 22 decembrie 2026](https://www.facebook.com/business/help/686259348512056). La Meta e recomandare. În magazinul Meta poza apare pătrată, minimum 500 × 500 px. „Don't include text in your images that overlays the product, calls to action, promo codes, watermarks or time-sensitive information like temporary price drops.”
+  - [Google Merchant Center, AI-generated content, citită la 25 decembrie 2026](https://support.google.com/merchants/answer/14743464?hl=en). „For titles created using generative AI, use the structured title [structured_title] attribute.”
+  - [Search Engine Roundtable, produsele scoase din căutarea gratuită în UE, septembrie 2026](https://www.seroundtable.com/google-drops-free-product-listings-eea-42113.html). Sursă de presă, cu confirmarea Google. În Shopping, Imagini, Lens, Maps și YouTube spune că pot apărea încă.
+  - [Google Merchant Center, About sale price annotations, citită la 25 decembrie 2026](https://support.google.com/merchants/answer/9017019?hl=en). În țările de pe listă, prețul întreg trebuie să fi fost cerut 30 de zile din ultimele 200.
 
 ### Publică filmări și poze proprii, fără sigla altei aplicații, și folosește doar muzică permisă pentru reclame.
 
@@ -232,7 +294,7 @@ Google respinge pozele cu text sau etichete puse peste produs, iar produsul nu m
 Copiile și clipurile cu filigran nu mai sunt recomandate oamenilor noi. Licențele pentru muzica obișnuită din aplicații nu acoperă folosirea ca să vinzi.
 
 - **Cum verifici** (confirmă omul): Întreabă și verifică: 1) Cine a filmat? Dacă e de la furnizor sau de pe alt cont, există acord scris și ce ai adăugat tu (probă, explicație, comparație)? 2) Se vede sigla altei aplicații, a altui magazin sau un filigran? 3) De unde e muzica? TRECE dacă materialul e propriu sau are informație nouă, nu are sigle străine, iar sunetul e original, din biblioteca comercială TikTok, din Meta Sound Collection sau cu licență plătită. PICĂ dacă e doar reîncărcat cu chenar, subtitrare sau siglă proprie, dacă se vede filigranul ori dacă e o melodie cunoscută fără licență.
-- **Limite:** Instagram și Facebook vizează mai ales conturile care reîncarcă des munca altora; o singură poză de la furnizor nu e același lucru. Cei care te urmăresc văd în continuare postarea. La reclame plătite contează să ai dreptul de folosire.
+- **Limite:** Instagram și Facebook vizează mai ales conturile care reîncarcă des munca altora; o singură poză de la furnizor nu e același lucru. Cei care te urmăresc văd în continuare postarea. La reclame plătite contează să ai dreptul de folosire. Pe YouTube, un Short de peste un minut cu reclamație pe muzică e blocat; muzica din biblioteca YouTube nu primește reclamații.
 - **Nu așa:** Nu tăia filigranul altcuiva ca să pară filmarea ta. Nu folosi filmarea unui client fără acordul lui.
 - **Surse:**
   - [TikTok, Regulile comunității: Integrity and Authenticity. Publicate 25 august 2026, în vigoare din 24 septembrie 2026](https://www.tiktok.com/safety/en/policies-and-engagement/integrity-authenticity). Nu intră în fluxul «Pentru tine». „Reused or unoriginal content posted without creative edits, such as clips that show someone else’s watermark or logo”
@@ -269,7 +331,7 @@ Google și TikTok nu permit astfel de texte în reclame. Meta spune că oamenii 
 La fiecare căutare, Google alege singur cel mult trei titluri și două descrieri. Un rând mai lung nu se poate salva, iar din trei titluri nu are ce alege.
 
 - **Cum verifici** (se numără): Numără fiecare rând, cu tot cu spații; ă, â, î, ș și ț sunt câte un semn. PICĂ orice titlu peste 30 și orice descriere peste 90: spune câte semne sunt de scos. PICĂ sub 3 titluri sau 2 descrieri. ATENȚIONARE sub 8 titluri și 3 descrieri; pragul ăsta e al nostru. Ce schimbi: scoți întâi vorbele care nu spun nimic, apoi împarți ideea în două titluri.
-- **Limite:** Contează și lățimea: un titlu cu multe litere late poate fi scurtat pe ecran, chiar dacă încape la numărătoare. Cei 15% de mai jos sunt cifra lui Google, din conturile clienților lui, nu un test făcut de altcineva.
+- **Limite:** Contează și lățimea: un titlu cu multe litere late poate fi scurtat pe ecran, chiar dacă încape la numărătoare. Cei 15% de mai jos sunt cifra lui Google, din conturile clienților lui, nu un test făcut de altcineva. Pe lângă titluri poți da linkuri și texte scurte; mărimile lor sunt în tabelul cu toate limitele.
 - **Nu așa:** Nu tăia un rând la mijloc ca să încapă. Un text neterminat e respins.
 - **Legi din Nous:** `fluenta-adevar`, `incarcare-cognitiva`
 - **Surse:**
@@ -318,11 +380,68 @@ Omul se uită după vorbele pe care tocmai le-a scris. Dacă le găsește în fi
 Un rând fixat apare doar în locul lui, iar celelalte nu-i mai pot lua locul. Cifrele din cont pe fiecare titlu nu sunt un test: titlurile au fost arătate la alte căutări și de câte ori a vrut Google.
 
 - **Cum verifici** (confirmă omul): Întreabă ce trebuie să apară mereu (o condiție a ofertei, ce fel de produs e). Doar acela se fixează, în «Poziția titlului 1», «Poziția titlului 2» sau «Poziția descrierii 1»: celelalte locuri nu apar de fiecare dată. La test, se schimbă un singur lucru, iar o parte din căutări văd reclama veche.
-- **Limite:** La puține căutări pe zi, testul durează luni. Cât de mare trebuie să fie diferența scrie în [masurare.md](masurare.md).
+- **Limite:** La puține căutări pe zi, testul durează luni. Cât de mare trebuie să fie diferența scrie în [masurare.md](masurare.md). Când e pornit AI Max (la campaniile noi vine pornit), Google scrie și texte proprii și poate alege altă pagină de pe site; atunci rândurile fixate nu se mai folosesc. Ai o condiție care trebuie să apară mereu? Oprește „extinderea adresei finale” și „adresele incluse” sau pune condiția la textele obligatorii („text disclaimers”), unde există.
 - **Nu așa:** Nu fixa toate locurile: restul titlurilor nu se mai arată niciodată.
 - **Surse:**
   - [Google Ads, About responsive search ads; fără dată pe pagină, citită la 22 decembrie 2026](https://support.google.com/google-ads/answer/7684791?hl=en). „pinning isn't recommended for most advertisers and can affect ad strength”
   - [Google Ads, About ad variations; fără dată pe pagină, citită la 22 decembrie 2026](https://support.google.com/google-ads/answer/7438541?hl=en). În română, în cont: «Variante ale anunțurilor». „Choose important details like end date and percent of traffic to show the modified ads.”
+  - [Google Ads, How AI Max for Search campaigns works, citită la 25 decembrie 2026](https://support.google.com/google-ads/answer/15910187?hl=en). „If you've turned on the Final URL expansion setting, pinning of RSA assets will not be respected.”
+  - [Google Ads, Use text guidelines, citită la 25 decembrie 2026](https://support.google.com/google-ads/answer/16489313?hl=en). Îi poți spune, în română, ce să nu scrie: „garantat”, „cel mai ieftin”.
+
+### Socotește bugetul înainte să pornești: la Meta, reclama iese din învățare după vreo 50 de rezultate pe săptămână; la TikTok se liniștește după vreo 25 sau după 7 zile.
+
+**Cât de sigur:** practică · sfatul platformei. **Unde:** măsurare, preț și ofertă, reclamă cu text, reclamă cu imagine, reclamă video, reclamă în căutarea Google.
+
+La Meta, buget pe zi = 50 × cât te costă un rezultat ÷ 7. La 40 de lei pe comandă înseamnă vreo 285 de lei pe zi. Cu mai puțin, reclama merge, dar cifrele sar și rezultatul costă de obicei mai mult.
+
+- **Cum verifici** (se numără): Ia costul pe care îl ai azi la un rezultat și fă socoteala de mai sus. Nu ai atât? Strânge tot într-un singur set, cu 3–5 reclame foarte diferite (reperul e de la TikTok), și nu judeca primele zile; câte comenzi îți trebuie ca să tragi o concluzie scrie în [masurare.md](masurare.md). Poți urmări un pas mai des, de pildă adăugarea în coș, dar atunci Meta caută oameni care adaugă, nu neapărat care cumpără.
+- **Pe platforme:**
+  - Meta, când ceri un cost pe rezultat: bugetul zilnic e de cel puțin 5 ori acel cost.
+  - TikTok: campania cere peste 50 de dolari pe zi, grupul de reclame peste 20. Mărești cu cel mult 40% o dată cât învață și cu 30% după, nu mai des de două zile.
+  - Google, căutare și Performance Max: „Learning” ține cel mult 7 zile. La Performance Max judeci după două săptămâni sau, dacă omul se hotărăște mai greu, după de două ori timpul care trece de la clic la comandă.
+  - Google, Demand Gen: cel puțin de 10 ori costul dorit pe comandă, în fiecare zi. Sub asta, începe cu căutarea.
+- **Ce o ia de la capăt la Meta:** alt public, altă poză sau alt text, alt rezultat urmărit, alt fel de licitare, o reclamă nouă în set, setul oprit cel puțin 7 zile. Strânge schimbările și fă-le o dată. Un set nou în aceeași campanie nu le strică pe celelalte.
+- **Limite:** „Vreo 50” e cum scrie Meta, nu o garanție. „Learning limited” nu e o pedeapsă, ci semnul că sunt prea puține rezultate. Google poate cheltui într-o zi dublul bugetului, dar pe lună cel mult de 30,4 ori cât ai pus.
+- **Nu așa:** Nu pune bani pe care nu-i poți pierde doar ca să ieși din învățare. Scrie întâi suma maximă.
+- **Legi din Nous:** `pandirea-cifrei`, `saturatia-reclamei`
+- **Surse:**
+  - [Meta, About the learning phase, citită la 25 decembrie 2026](https://www.facebook.com/business/help/112167992830700). „This usually occurs after about 50 results in the week after the ad set’s last significant edit.”
+  - [Meta, Significant edits and the learning phase, citită la 25 decembrie 2026](https://www.facebook.com/business/help/316478108955072). Lista a ce reia învățarea. „An ad set paused for 7 days or longer”
+  - [Meta, Best practices for minimum budgets, citită la 25 decembrie 2026](https://www.facebook.com/business/help/203183363050448). „your daily budget should be at least 5 times the amount of your cost per result goal”
+  - [TikTok, About Budget](https://ads.tiktok.com/resources/help/article/budget?lang=en) și [Learning Phase](https://ads.tiktok.com/resources/help/article/learning-phase?lang=en), citite la 25 decembrie 2026. „volatility starts to decline after about 25 campaign results or 7 days”
+  - [Google Ads, Create a Performance Max campaign, citită la 25 decembrie 2026](https://support.google.com/google-ads/answer/10724896?hl=en). „Evaluate performance over 2 conversion cycles or 2 weeks (whichever is longer)”
+  - [Google Ads, About Smart Bidding learning, citită la 25 decembrie 2026](https://support.google.com/google-ads/answer/13020501?hl=en). „It never lasts more than 7 days.”
+  - [Google Ads, Demand Gen performance guide, citită la 25 decembrie 2026](https://support.google.com/google-ads/answer/16797388?hl=en). „Your budget should be at least 10 times your target CPA.”
+  - [Google Ads, bugetul zilnic, citită la 25 decembrie 2026](https://support.google.com/google-ads/answer/2375423?hl=en).
+
+### Fă postarea pentru rețeaua pe care pleacă: începutul, linkul, hashtagurile și cererea au alte reguli pe fiecare.
+
+**Cât de sigur:** practică. **Unde:** postare.
+
+Regulile rețelelor diferă, deci ce ajută pe una strică pe alta. Schimbi patru lucruri; restul poate rămâne la fel.
+
+- **Cum verifici** (se judecă, cu citat): Află întâi rețeaua. Compară primele cuvinte, linkul, hashtagurile și cererea cu rândul ei din tabel. TRECE dacă se potrivesc. PICĂ dacă unul strică acolo; scrii care și cum se mută. Dacă nu se știe rețeaua, întrebi.
+
+| Rețeaua                   | Linkul                                                                                                                                     | Hashtaguri și lungime                                 | Ce contează acolo                                                                          |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Facebook, pagină          | cel mult 8 postări cu link pe lună fără abonament; se numără și comentariul cu link; cele spre WhatsApp, Instagram și Threads nu se numără | 0–3                                                   | să se înțeleagă fără să te știe nimeni; clipul e văzut mult mai mult decât poza sau textul |
+| Instagram                 | în profil, în story și în mesaje; în postare doar cu abonament                                                                             | cel mult 5; se văd primele 125 de semne               | un motiv să fie trimisă cuiva; clip de cel mult 3 minute                                   |
+| TikTok                    | în profil                                                                                                                                  | cel mult 5, bune 3–4                                  | subiectul din prima secundă; în descriere, un fapt care nu e în clip                       |
+| YouTube Shorts            | „Related video”, spre alt clip al tău                                                                                                      | 1–3                                                   | titlul, prima vorbă și prima imagine spun același lucru                                    |
+| LinkedIn                  | în primul comentariu, fixat; dacă îl pui în text, ștergi caseta cu poza                                                                    | 0–3, nu te urcă; cel mult 3.000 de semne              | pentru cine e, din primul rând; ceva ce știi doar tu                                       |
+| Threads                   | cel mult 5                                                                                                                                 | o singură etichetă de subiect; 500 de semne           | o părere sau o pățanie; răspunsurile tale sunt recomandate și ele                          |
+| X                         | poate sta în postare                                                                                                                       | 1–2                                                   | ceva la care se poate răspunde                                                             |
+| Pinterest                 | întreg, spre pagina exactă din poză                                                                                                        | titlu de cel mult 100, se văd 20–25; poză 1000 × 1500 | cuvântul căutat, în primele trei                                                           |
+| Profilul Google al firmei | butonul postării                                                                                                                           | niciun hashtag, niciun telefon în text                | data, o poză proprie, oferta                                                               |
+
+- **Limite:** Sunt regulile și sfaturile rețelelor, citite la 22–25 decembrie 2026, și câteva repere de practică (numărul de hashtaguri). Limita de linkuri Facebook s-a schimbat de mai multe ori în toamnă și poate să nu fie la toate paginile. Pe LinkedIn, comentariul cu link a mers mai bine la puține conturi: un semn, nu o lege.
+- **Nu așa:** Nu pune aceeași postare la aceeași oră pe multe pagini și nu cumpăra reacții.
+- **Surse:**
+  - [Facebook Help, linkurile din postările paginilor, citită la 25 decembrie 2026](https://www.facebook.com/help/1929252614431792). „Links included in organic posts, reels and comments you've published on your Page count toward the monthly limit.”
+  - [Buffer, linkurile pe LinkedIn, 21 decembrie 2026](https://buffer.com/resources/data-linkedin-links/); peste 3 milioane de postări, fiecare cont comparat cu el însuși. Caseta: cu 28% mai puține afișări; adresa în text: cu 16% mai puține; linkul în comentariu: cu 15% mai multe, pe puține conturi.
+  - [Buffer, lungimea reelurilor, noiembrie 2026](https://buffer.com/resources/instagram-reels-length/); 2,7 milioane de reeluri. Sub 90 de secunde lungimea aproape nu contează; peste 3 minute ajung la cu 49,3% mai puțini oameni.
+  - [Socialinsider, 2026](https://www.socialinsider.io/blog/what-to-post-on-social-media/). Pe paginile mici de Facebook, reelul e văzut de câteva ori mai mult decât poza.
+  - [Meta for Developers, Threads](https://developers.facebook.com/docs/threads/posts/), [Pinterest, Product specs](https://help.pinterest.com/en/business/article/pinterest-product-specs), [Instagram Help, hashtaguri](https://help.instagram.com/351460621611097), [LinkedIn Help, postări](https://www.linkedin.com/help/linkedin/answer/a528176) și [Google Business Profile, postări](https://support.google.com/business/answer/7342169?hl=en), citite la 22–25 decembrie 2026.
 
 ## Mituri
 
@@ -341,7 +460,7 @@ Un rând fixat apare doar în locul lui, iar celelalte nu-i mai pot lua locul. C
 
 **Se spune:** „Scrie INFO în comentarii” face postarea să ajungă la mai mulți oameni.
 
-**De fapt:** Facebook numește asta momeală de comentarii și spune că astfel de postări sunt arătate mai puțin. La reclame, Meta spune că nu îmbunătățește rezultatul.
+**De fapt:** Facebook numește asta momeală de comentarii și arată mai puțin astfel de postări, iar LinkedIn face la fel cu „comentează dacă ești de acord”. La reclame, Meta spune că nu îmbunătățește rezultatul.
 
 - [Facebook, How to avoid posting engagement bait; fără dată pe pagină, citită la 22 decembrie 2026](https://www.facebook.com/business/help/259911614709806). „Comment baiting: Asking people to comment with specific answers: words, numbers, phrases or emojis.”
 - [Meta, About engagement rate ranking; fără dată pe pagină, citită la 22 decembrie 2026](https://www.facebook.com/business/help/2351270371824148). „Engagement-baiting (for example, asking for likes, comments and so on) will not improve your ad's performance.”
@@ -360,7 +479,7 @@ Un rând fixat apare doar în locul lui, iar celelalte nu-i mai pot lua locul. C
 
 **Se spune:** Dacă pornești eticheta comercială sau eticheta AI, TikTok îți taie distribuția.
 
-**De fapt:** TikTok scrie că niciuna nu schimbă distribuția, iar lipsa etichetei comerciale o poate reduce. E declarația platformei, nu un test independent.
+**De fapt:** TikTok scrie că niciuna nu schimbă distribuția, iar lipsa etichetei comerciale o poate reduce. Meta spune la fel despre eticheta AI: fără ea ieși din recomandări, cu ea nu ești coborât. Sunt declarațiile platformelor, nu teste independente.
 
 - [TikTok, Promoting a brand, product, or service; fără dată pe pagină, citită la 22 decembrie 2026](https://www.tiktok.com/support/faq_detail?id=7636670088170904085). „Turning on the content disclosure setting won't affect the distribution of your post in feeds on TikTok.”
 - [TikTok, About AI-generated content; fără dată pe pagină, citită la 22 decembrie 2026](https://www.tiktok.com/support/faq_detail?id=7636670084747893268). „Turning on the AI-generated content setting won't affect the distribution of your video as long as it doesn't violate our Community Guidelines.”
@@ -404,6 +523,71 @@ Un rând fixat apare doar în locul lui, iar celelalte nu-i mai pot lua locul. C
 
 - [Google Ads, About Ad Strength for responsive search ads; fără dată pe pagină, citită la 22 decembrie 2026](https://support.google.com/google-ads/answer/9921843?hl=en). „It isn't used to calculate Ad Rank, Quality Score, or auction wins.”
 
+**Se spune:** Vocea clonată e a mea, deci nu trebuie să spun că e făcută cu AI.
+
+**De fapt:** Pe TikTok o etichetezi, și la postare, și la reclamă: pagina pentru reclame pune la lucrurile de declarat chiar vocea clonată cu AI. Doar la YouTube am găsit scris că propria voce clonată nu se declară. O excepție în legea europeană n-am găsit.
+
+- [TikTok, Misleading and false content, citită la 25 decembrie 2026](https://ads.tiktok.com/resources/help/article/tiktok-ads-policy-misleading-and-false-content?lang=en). „Making the primary subject say something they didn't actually say, using AI voice-cloning.”
+
+**Se spune:** Mărește bugetul la Meta cu cel mult 20% pe zi, altfel o iei de la capăt.
+
+**De fapt:** Meta nu dă niciun procent. Spune doar că mărimea contează: de la 100 la 101 dolari nu se întâmplă nimic, de la 100 la 1.000 poate reîncepe învățarea. Praguri scrise are TikTok: 40% cât învață, 30% după, la două zile.
+
+- [Meta, Significant edits, citită la 25 decembrie 2026](https://www.facebook.com/business/help/316478108955072). „if you change your budget from $100 to $1000, one or more ad sets may reenter the learning phase”
+- [TikTok, About Budget, citită la 25 decembrie 2026](https://ads.tiktok.com/resources/help/article/budget?lang=en). „increase the budget by no more than 40% per adjustment”
+
+**Se spune:** Dacă schimbi bugetul la Performance Max, Google uită tot ce a învățat.
+
+**De fapt:** Google scrie că bugetul și ținta se aplică imediat, fără să șteargă ce a învățat. „Learning” apare la o campanie sau o strategie nouă, cel mult 7 zile. La Demand Gen e altfel: schimbări de cel mult 15% o dată.
+
+- [Google Ads, Create a Performance Max campaign, citită la 25 decembrie 2026](https://support.google.com/google-ads/answer/10724896?hl=en). „take effect immediately in the next auction without erasing historical data”
+
+**Se spune:** Dacă două reclame seamănă peste 60%, Meta le blochează.
+
+**De fapt:** Meta dă doar o notă, mare, medie sau mică, și spune că e o estimare încă în lucru. Nota compară imaginile și coperțile, nu textele: un titlu nou pe aceeași poză nu e o reclamă diferită.
+
+- [Meta, Creative diversity, citită la 25 decembrie 2026](https://www.facebook.com/business/help/2371176336684086). „calculated by comparing the images and video thumbnails in your ad set to each other”
+
+**Se spune:** Scor mare la recomandările Meta înseamnă reclame bune.
+
+**De fapt:** Meta scrie că scorul nu arată nici cum merg reclamele, nici cum vor merge. Întreabă la fiecare recomandare dacă îți aduce comenzi sau doar cheltuiește mai mult.
+
+- [Meta, About creative fatigue recommendations, citită la 25 decembrie 2026](https://www.facebook.com/business/help/1346816142327858). „Opportunity score (including a high score) itself does not reflect your actual or future performance.”
+
+**Se spune:** Din 20 noiembrie 2026 Meta te face singurul vinovat pentru ce scrie AI-ul ei în reclama ta.
+
+**De fapt:** Termenii noi n-au intrat în vigoare; Meta vrea să discute altă variantă la începutul lui 2027. Reclama o verifici tot tu, deci oprește ajutoarele AI care ating prețul, produsul sau promisiunea.
+
+- [Meta Business Help, termenii care nu intră în vigoare, citită la 25 decembrie 2026](https://www.facebook.com/business/help/2481113349080785)
+
+**Se spune:** Linkul îngroapă postarea: pune-l în primul comentariu și nu scrie „link în bio”.
+
+**De fapt:** Depinde de rețea. Pe Facebook și linkul din comentariu se numără la limita lunară. Pe Instagram, șeful rețelei spune că „link în bio” nu scade nimic. Pe X, în codul publicat nu se vede vreo pedeapsă. Totuși, pe LinkedIn și pe paginile de Facebook, postările cu link au fost văzute mai puțin decât celelalte; pe LinkedIn, cel mai rău merg cele cu caseta lipită. Pui linkul când chiar vrei clicuri, nu din obișnuință.
+
+- [Facebook Help, linkurile din postările paginilor, citită la 25 decembrie 2026](https://www.facebook.com/help/1929252614431792). „The following links do not count toward the limit: Additional links in the comments of a post where you've already included a link”
+- [Social Media Today, după șeful Instagram, 20 decembrie 2026](https://www.socialmediatoday.com/news/instagram-chief-says-adding-link-in-bio-wont-impact-reach/886394/)
+- [X, codul algoritmului, citit la 25 decembrie 2026](https://github.com/xai-org/x-algorithm)
+- [Buffer, linkurile pe LinkedIn, 21 decembrie 2026](https://buffer.com/resources/data-linkedin-links/)
+- [Socialinsider, 3 decembrie 2026](https://www.socialinsider.io/blog/what-to-post-on-social-media/); 36,8 milioane de postări de pagini Facebook. Linkul e printre cele mai puțin văzute.
+
+**Se spune:** Clipul e arătat întâi la 200–500 de oameni și trece mai departe doar cu 70% rămași.
+
+**De fapt:** Nicio platformă nu scrie un asemenea lot sau prag. La fel sunt inventate „like 1, share 3” și „un comentariu cât 30 de like-uri”. Meta și TikTok spun că nu publică ponderile. Compară-te cu tine, la aceeași vârstă a clipului.
+
+- [TikTok Help, How TikTok recommends content, citită la 22 decembrie 2026](https://www.tiktok.com/support/faq_detail?id=7655285288050104852)
+
+**Se spune:** Același clip pus pe mai multe rețele e pedepsit.
+
+**De fapt:** Regulile coboară sigla altei aplicații și repostarea pe aceeași rețea, nu publicarea în paralel. Exportă curat și schimbă măcar începutul: ce prinde pe una poate cădea pe alta.
+
+- [Facebook, Combating Unoriginal Content, 14 iulie 2025](https://creators.facebook.com/blog/combating-unoriginal-content). „Avoid using visible third party watermarks”
+
+**Se spune:** Există o oră magică la care trebuie să postezi.
+
+**De fapt:** Studiile mari se contrazic. YouTube spune că ora la care îți sunt activi oamenii poate ajuta la început, dar nu se știe să conteze pe termen lung. O oră fixă te ajută altfel: poți compara postările între ele.
+
+- [YouTube Help, întrebări despre recomandări, citită la 25 decembrie 2026](https://support.google.com/youtube/answer/141805?hl=en)
+
 ## Cum s-a citit și ce lipsește
 
-Am deschis paginile oficiale la 22 decembrie 2026; la cele foarte lungi (politica TikTok de sănătate, ghidul Comisiei Europene) am citit părțile relevante. Fiecare citat a fost comparat automat cu textul paginii. Limita de căutări pe web s-a terminat după primele căutări, așa că am mers direct la paginile oficiale și la linkurile din ele; pot lipsi pagini. NEGĂSITE: pagina Meta despre eticheta AI la reclame plătite obișnuite; un loc oficial, exact, unde se taie textul pe telefon; numărul maxim de caractere pentru textul reclamei TikTok; cifre oficiale despre cât scade distribuția la momeli. Pagina Instagram «Original content guidelines» cere autentificare și nu am citit-o. DATE: paginile Google și ghidurile Meta nu afișează data; am scris data citirii. La TikTok «Ad format and functionality» data apare în coreeană («2026 년 4 월»), adică aprilie 2026. CONTRADICȚII între paginile oficiale: Instagram Feed 4:5 sau 1:1; carusel Facebook 80/20 sau 125/40 de caractere; reclama TikTok 5–60 de secunde sau până la 10 minute; hashtaguri 5 la postare, 30 la reclamă. PAGINI VECHI: Centrul de ajutor Meta trimite încă la politici separate («Low quality or disruptive content», «Unrealistic outcomes», «Non-functional landing page») care nu mai apar ca pagini separate în lista actuală; am folosit textul care există azi. CALCULELE NOASTRE: zona liberă comună vine din procentele Meta, șablonul TikTok (720 × 1280) și șablonul vertical Google (1080 × 1920); marginile Google le-am măsurat noi din imagine. Secțiunea România din politica TikTok de sănătate nu are un rând pentru suplimente alimentare obișnuite; politica de greutate permite în România suplimentele de slăbit, ca reclamă, către 18+. NEACOPERITE: reclame politice, credite, locuințe, locuri de muncă, jocuri de noroc, legea română a reclamei și a prețurilor. Regulile platformelor se schimbă des: filtrul ar trebui să arate data verificării lângă fiecare regulă. CĂUTAREA GOOGLE: paginile despre titluri, descrieri, scris, momeli, oferte și pagina deschisă au fost citite separat, tot la 22 decembrie 2026, iar citatele au fost comparate automat cu textul lor. NEGĂSITE: un test independent care să spună câte titluri ajută și cât; o interdicție scrisă azi pentru un singur «!» în titlu. Pagina Google despre extensia cu texte scurte («callout») dă semnul exclamării ca exemplu de semn pus ca să atragă atenția, deci filtrul îl dă ca sfat, nu ca oprire. NEACOPERITE: extensiile reclamei (linkuri, imagini, locuri), numele altor mărci folosite în text sau la căutări, reclamele Google care nu sunt în căutare.
+Am deschis paginile oficiale la 22 decembrie 2026; la cele foarte lungi (politica TikTok de sănătate, ghidul Comisiei Europene) am citit părțile relevante. Fiecare citat a fost comparat automat cu textul paginii. Limita de căutări pe web s-a terminat după primele căutări, așa că am mers direct la paginile oficiale și la linkurile din ele; pot lipsi pagini. COMPLETAT LA 25 DECEMBRIE 2026: eticheta AI la reclamele Meta, vocea clonată, bugetul și învățarea, limitele de text pe toate rețelele, categoriile speciale, reclamele politice, reclamele din ChatGPT, extensiile reclamei Google, Performance Max, Demand Gen și regulile postărilor pe fiecare rețea. NEGĂSITE: un loc oficial, exact, unde se taie textul pe telefon; o limită scrisă la textul reclamei TikTok obișnuite; dacă lista de produse de după clic („product browsing”) e pornită de Meta și în România; ce firme trebuie să-și dovedească identitatea la Meta; cifre oficiale despre cât scade distribuția la momeli. Pagina Instagram «Original content guidelines» cere autentificare și nu am citit-o. DATE: paginile Google și ghidurile Meta nu afișează data; am scris data citirii. La TikTok «Ad format and functionality» data apare în coreeană («2026 년 4 월»), adică aprilie 2026. CONTRADICȚII între paginile oficiale: Instagram Feed 4:5 sau 1:1; carusel Facebook 80/20 sau 125/40 de caractere; reclama TikTok 5–60 de secunde sau până la 10 minute; hashtaguri 5 la postare, 30 la reclamă. PAGINI VECHI: Centrul de ajutor Meta trimite încă la politici separate («Low quality or disruptive content», «Unrealistic outcomes», «Non-functional landing page») care nu mai apar ca pagini separate în lista actuală; am folosit textul care există azi. CALCULELE NOASTRE: zona liberă comună vine din procentele Meta, șablonul TikTok (720 × 1280) și șablonul vertical Google (1080 × 1920); marginile Google le-am măsurat noi din imagine. Secțiunea România din politica TikTok de sănătate nu are un rând pentru suplimente alimentare obișnuite; politica de greutate permite în România suplimentele de slăbit, ca reclamă, către 18+. NEACOPERITE: jocurile de noroc; legea română e în [lege.md](lege.md). Regulile platformelor se schimbă des: filtrul ar trebui să arate data verificării lângă fiecare regulă. CĂUTAREA GOOGLE: paginile despre titluri, descrieri, scris, momeli, oferte și pagina deschisă au fost citite separat, tot la 22 decembrie 2026, iar citatele au fost comparate automat cu textul lor. NEGĂSITE: un test independent care să spună câte titluri ajută și cât; o interdicție scrisă azi pentru un singur «!» în titlu. Pagina Google despre extensia cu texte scurte («callout») dă semnul exclamării ca exemplu de semn pus ca să atragă atenția, deci filtrul îl dă ca sfat, nu ca oprire. NEACOPERITE: numele altor mărci folosite în text sau la căutări.

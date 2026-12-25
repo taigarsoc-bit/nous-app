@@ -108,7 +108,9 @@ const CONTENT_LABELS = new Set([
    apare”) */
 const ON_SCREEN =
     /^(?:(?:text|textul|scris|scrie|apare|pe|cta|titlu|titlul|subtitlu|mesaj|mesajul|sus|jos) )*ecran(?: (?:apare|scrie|scris))?$/,
-  noteLabel = (k) => NOTE_LABELS.has(k) || ON_SCREEN.test(k);
+  /* „Cadrul 1: …”, „Scena 2: …”: așa scriu cele mai multe scripturi făcute cu un AI */
+  SHOT = /^(?:cadru|cadrul|scena|imaginea|imagine|vizual)(?: \d{1,2})?$/,
+  noteLabel = (k) => NOTE_LABELS.has(k) || SHOT.test(k) || ON_SCREEN.test(k);
 const isNote = (t) => {
   const m = /^\s*([^:]{1,25}):/.exec(t);
   return !!m && noteLabel(flatR(m[1]).trim());
@@ -383,6 +385,8 @@ const ABBR_ONE = new Set([
 const ABBR_END = new Set(["d hr", "i hr", "s a m d", "etc"]);
 function splitLine(l) {
   const out = [];
+  /* cuvântul dinaintea punctului se caută doar aproape de el: o transcriere de o oră poate sta toată pe un singur rând */
+  const near = (to) => l.slice(Math.max(0, to - 120), to);
   let cur = "",
     last = 0,
     m;
@@ -398,7 +402,7 @@ function splitLine(l) {
     let keep = false;
     if (!hasEQ && next && nextLower && capsAny) keep = true;
     if (run === "." && !m[2]) {
-      const before = l.slice(0, m.index).match(/([\p{L}.-]+)$/u);
+      const before = near(m.index).match(/([\p{L}.-]+)$/u);
       const raw0 = before ? before[1].replace(/^[„«"']+/, "") : "";
       const wFull = foldR(raw0)
         .replace(/[^a-z]+/g, " ")
@@ -407,7 +411,7 @@ function splitLine(l) {
         .replace(/[^a-z]+/g, " ")
         .trim();
       const seg = raw0.split(".").pop();
-      const prevW = (l.slice(0, m.index - raw0.length).match(/(\S+)\s*$/) || [])[1] || "";
+      const prevW = (near(m.index - raw0.length).match(/(\S+)\s*$/) || [])[1] || "";
       const initial =
         wLast.length === 1 &&
         /^\p{Lu}$/u.test(seg) &&
@@ -603,6 +607,23 @@ function numbersIn0(sent) {
   }
   return found;
 }
+/* Notele autorului, despărțite: ce scrie pe ecran și ce se vede. */
+const CLIP_ECRAN = /(?:^| )ecran$|^(?:text|titlu|subtitlu|overlay|on screen)$/;
+function clipNotes(notes) {
+  const out = { vezi: [], ecran: [] };
+  for (const t of (notes || []).filter(txtOf)) {
+    const m =
+      /^([^:]{1,25}):\s*(.+)$/s.exec(t) || /^((?:text |scris |titlu )?pe ecran)\s+(.+)$/is.exec(t);
+    if (m && CLIP_ECRAN.test(flatR(m[1]).trim())) out.ecran.push(m[2].trim());
+    else
+      out.vezi.push(
+        m && (SHOT.test(flatR(m[1]).trim()) || flatR(m[1]).trim() === "video")
+          ? m[2].trim()
+          : t.trim(),
+      );
+  }
+  return out;
+}
 /* g1: începutul */
 const G1_FILL = ["deci", "ok", "okay", "bun", "asa", "pai", "ei bine", "ei", "bine", "atunci"];
 const G1_ADDR = [
@@ -788,6 +809,10 @@ function introFound(sentence) {
   }
   return null;
 }
+/* Începuturi care vorbesc despre cont, nu despre clip. Stau separat de G1_START: acolo se uită și filmele lungi, iar la ele „M-ați
+   întrebat…” poate fi chiar povestea. „Mi s-a cerut…” și „Mi-a cerut…” sunt întâmplări, deci nu intră. */
+const G1_ALTII =
+  /^ (?:(?:multi|multe|unii)(?: dintre voi)? |voi )?(?:(?:mi|m|ne) ati (?:tot )?(?:cerut|scris|rugat|intrebat)|ati votat|ieri v am (?:aratat|spus|povestit)) /;
 /* g10: liste */
 const G10_B = [
   "da like",
@@ -1040,6 +1065,27 @@ const G9_ANY = [
   "mersi ca ai ramas",
 ];
 const G9_START = ["cam atat", "pa", "pa pa"];
+/* g16: anunțuri în loc de fapte. „O să vezi”, „stai să vezi” și „ține-te bine” apar și în texte bune, deci nu sunt aici.
+   „La final îți spun că nu se poate” nu anunță: spune pe loc. */
+const G16 =
+  /(?: la (?:final|sfarsit|urma) (?:iti|va|ti|o sa (?:iti|ti|va)) (?:arat|spun|zic) (?!ca )| (?:iti|va|ti) (?:arat|spun|zic) la (?:final|sfarsit) | (?:stai|stati|ramai|ramaneti|asteapta|asteptati|uita te|uitati va) pana la (?:final|sfarsit|capat) | nu o sa (?:ti|iti|va) vina sa crez(?:i|eti) | n o sa (?:ti|va) vina sa crez(?:i|eti) | vine partea mea preferata | finalul nu e ce crezi | asta nu e tot $)/;
+/* g18: ce mai cere omul, pe lângă listele de la g10 */
+const G18_MORE = [
+  "urmareste pagina",
+  "urmariti pagina",
+  "urmareste contul",
+  "urmariti contul",
+  "urmareste canalul",
+  "urmariti canalul",
+  "link in bio",
+  "linkul din bio",
+  "linkul e in bio",
+  "intra pe profil",
+  "intrati pe profil",
+];
+/* g19: vorbele care cer o dovadă; care dintre ele o au judecă cine citește */
+const G19 =
+  /(?<![a-z])(?:ce(?:l|a|i|le|lui|lei|lor) mai |(?:prim(?:ul|a|ii|ele)|singur(?:ul|a|ii|ele)|numarul unu)(?![a-z])|record)/;
 const G3_STOP = new Set(
   "a acea aceasta aceea acei acel acela acele acest acesta aceste acestei acestor acestui acolo acum adica ai aici al ale alt alta alte alti am ar are as asa asta astazi astea astfel atat atata atatea atati atunci au avea avem aveti azi ba bine ca cam cand care cat cata cate cati catre ce cea cei cel cele celor ceva chiar ci cine cineva clip clipul cu cum da daca dar de deci deja desi despre din dintr dintre doar dupa ea ei el ele era erau este esti eu fara fi fie fiecare fost foarte iar ii il in inainte inca insa intr intre iti la le li lor lui ma mai mea mei mele meu mi mie mult multa multe multi ne nici nimic noastra noi nostru nu numai o ori orice pana pe pentru peste poate pot prea prin sa sau se si spre sub sunt suntem sunteti ta tale tau te ti tie tine toate tot toti totul tu un una unde unei unor unui unul va video videoul vom voi vor vrea vreau vrei".split(
     " ",
@@ -1059,11 +1105,11 @@ const sameRoot = (a, b) => a === b || a + "u" === b || b + "u" === a;
 const G_META = {
   g1: {
     name: "Începe direct, cu o propoziție scurtă",
-    bad: "Începutul e un salut sau e prea lung",
+    bad: "Începutul e un salut, o introducere sau e prea lung",
     ev: "regulă de platformă",
-    src: "TikTok Creator Academy, „Your high-quality content checklist”: „Arată un titlu sau un context limpede în primele trei secunde… Ce nu merge: o introducere lentă, un salut sau secunde moarte” (tradus de noi). Pragul de 15 cuvinte e o regulă de mână.",
+    src: "TikTok Creator Academy, „Your high-quality content checklist”: „Arată un titlu sau un context limpede în primele trei secunde… Ce nu merge: o introducere lentă, un salut sau secunde moarte” (tradus de noi). Pragul de 15 cuvinte ajută la înțeles și e o regulă de mână: la o comparație de clipuri publicate, un prag aproape la fel era ținut la fel de des de cele mari și de cele slabe.",
     why: "În primele secunde omul hotărăște dacă rămâne, iar TikTok scrie că un salut sau o introducere lentă le irosesc.",
-    fix: "Taie salutul și prezentarea. Începe direct cu lucrul care contează, în cel mult 15 cuvinte.",
+    fix: "Taie salutul, prezentarea și „mi-ați cerut”. Începe direct cu fapta sau cu lucrul cel mai tare care se și vede, în cel mult 15 cuvinte.",
   },
   g2: {
     name: "Se înțelege din prima propoziție",
@@ -1072,21 +1118,23 @@ const G_META = {
     src: "TikTok Creator Academy: „Arată un titlu sau un context limpede în primele trei secunde, ca oamenii să știe exact la ce se uită” (tradus de noi). Instagram: cele mai multe Reels sunt văzute de oameni care nu te urmăresc.",
     why: "Cei mai mulți văd clipul de la un cont pe care nu-l urmăresc, deci începutul trebuie să se înțeleagă fără tine.",
     q: "Citește doar începutul: prima propoziție rostită (și a doua, dacă prima are cel mult 5 cuvinte), plus nota de imagine sau textul de pe ecran scris lângă ele, dacă există. Poate un om care nu-l cunoaște pe autor, n-a văzut alte clipuri de-ale lui și nu știe nimic despre subiect să spună, numai din atât, despre ce e clipul (ce subiect, ce întâmplare sau ce întrebare)? Răspunde NU doar dacă începutul se sprijină pe ceva nespus: un „el”, „ea”, „asta” sau „ăsta” fără să se știe la cine ori la ce se referă, un nume pe care publicul larg nu-l știe și din care nu se înțelege cine e, o glumă internă, „cum ziceam”, „partea a doua” ori „continuarea” fără subiect. Altfel răspunde DA.",
-    fix: "Spune subiectul pe nume, din prima, ca pentru cineva care nu te-a mai văzut.",
+    fix: "Spune subiectul pe nume, din prima, ca pentru cineva care nu te-a mai văzut. Proba: citește unui străin doar prima frază și întreabă-l despre ce e clipul. Apoi arată-i primele 3 secunde fără sunet și întreabă-l la fel.",
   },
   g3: {
-    name: "Cuvântul căutat, în primele 15 cuvinte",
-    bad: "Cuvântul căutat vine prea târziu",
+    name: "Cuvântul căutat se aude în primele 15 cuvinte sau stă scris pe ecran",
+    bad: "Cuvântul căutat lipsește de la început",
     ev: "regulă de platformă",
-    src: "TikTok Creator Academy, „Getting discovered with Search”: spune limpede, și în voce, și în textul de pe ecran, despre ce e clipul. Pragul de 15 cuvinte e o regulă de mână; TikTok tratează umplutura cu cuvinte-cheie ca spam.",
-    why: "Cine a căutat vrea să audă repede că a nimerit bine.",
-    fix: "Spune cuvântul pe care l-ar căuta omul în primele 15 cuvinte, o singură dată.",
+    src: "TikTok Creator Academy, „Getting discovered with Search”: folosește descrierea, vocea, subtitrarea și textul de pe ecran ca să se înțeleagă despre ce e clipul. Cuvintele fără legătură pot fi luate drept spam. Pragul de 15 cuvinte e o regulă de mână.",
+    link: "https://www.tiktok.com/creator-academy/article/Getting-discovered-with-Search",
+    citit: "2026-12-25",
+    why: "Cine a căutat vrea să vadă repede că a nimerit bine, iar căutarea TikTok se uită la descriere, la voce, la subtitrare și la textul de pe ecran.",
+    fix: "Spune o dată, în primele 15 cuvinte, cuvântul pe care l-ar căuta omul. Dacă sună forțat, scrie-l pe ecran de la început.",
   },
   g4: {
     name: "Ușor de urmărit cu urechea (propoziții scurte, puține cifre)",
     bad: "E greu de urmărit cu urechea",
     ev: "doar orientativ",
-    src: "Cowan, 2001: memoria de lucru ține cam 4 bucăți deodată. Media de 20 de cuvinte vine din ghidul Comisiei Europene „How to write clearly”. Reguli de mână, nu legi.",
+    src: "Cowan, 2001: memoria de lucru ține cam 4 bucăți deodată. Media de 20 de cuvinte vine din ghidul Comisiei Europene „How to write clearly”. La 1.054 de clipuri de pe TikTok, propoziția obișnuită avea cam 13 cuvinte și la cele mari, și la cele mici: ajută înțelesul, nu aduce vizualizări. Reguli de mână, nu legi.",
     why: "Cine ascultă nu poate da înapoi să recitească, așa că o propoziție foarte lungă sau plină de cifre se pierde.",
     fix: "Împarte propozițiile lungi în două și lasă cel mult trei cifre într-o propoziție.",
   },
@@ -1121,26 +1169,28 @@ const G_META = {
     name: "Promisiunea de la început e plătită",
     bad: "Promisiunea de la început nu e plătită",
     ev: "regulă de platformă",
-    src: "TikTok Creator Academy: „Ține-te de ce ai promis la început. Dacă promiți un tort gata, arată cum se face” (tradus de noi). YouTube, politica despre spam și înșelăciune: miniatura sau titlul care promit altceva decât clipul.",
+    src: "TikTok Creator Academy: „Ține-te de ce ai promis la început. Dacă promiți un tort gata, arată cum se face” (tradus de noi). YouTube, politica despre spam și înșelăciune: miniatura sau titlul care promit altceva decât clipul. Un semn, la 70 de serii de pe YouTube: partea a doua a făcut 0,84 din vizualizările primei, a patra 0,59.",
     why: "O promisiune neplătită e exact ce platformele numesc momeală (clickbait).",
-    q: "Promite scriptul, în primele 3 propoziții sau mai încolo, ceva pentru acest clip (un răspuns, un rezultat, o dezvăluire, o listă, un deznodământ, „la final îți spun…”) sau pune la început o întrebare ori un mister la care clipul pare să răspundă? Dacă nu, răspunde DA. Dacă da: dă scriptul exact acel lucru, limpede și întreg, până la ultima propoziție inclusiv? Răspunde NU dacă nu-l dă, dă altceva, dă doar o bucată sau îl trimite în altă parte („în partea a doua”, „pe profil”, „în comentarii”). Un anunț separat despre clipul următor, care nu fusese promis pentru acesta, nu se socotește, și nici o întrebare pusă omului despre el însuși („Tu ce-ai fi făcut?”). La NU citează promisiunea și spune ce lipsește.",
-    fix: "Dă în același clip exact ce promiți la început sau promite mai puțin.",
+    q: "Promite clipul ceva, cu vorba, cu textul de pe ecran sau cu ce se vede la început (doar dacă știi ce se vede): un răspuns, un rezultat, o dezvăluire, o listă, un deznodământ, „la final îți spun…”, o întrebare ori un mister la care pare să răspundă? Dacă nu, răspunde DA. Dacă da: dă clipul exact acel lucru, limpede și întreg, până la ultima propoziție inclusiv? Răspunde NU dacă nu-l dă, dă altceva, dă doar o bucată, îl trimite în altă parte („în partea a doua”, „pe profil”, „în comentarii”) sau arată la început ceva fără legătură cu restul. Un anunț separat despre clipul următor, care nu fusese promis pentru acesta, nu se socotește, și nici o întrebare pusă omului despre el însuși („Tu ce-ai fi făcut?”). La NU citează promisiunea și spune ce lipsește.",
+    fix: "Dă în același clip exact ce promiți la început. Dacă nu încape, promite mai puțin, nu „partea a doua”.",
   },
   g9: {
     name: "Fără semne de final înainte de capăt",
     bad: "Sună a final înainte de capăt",
     ev: "practică",
-    src: "practica creatorilor; nemăsurat",
-    why: "O frază care sună a sfârșit îi spune omului că a primit tot, așa că poate pleca înainte de ultimul lucru bun.",
-    fix: "Scoate fraza care sună a încheiere sau mut-o la sfârșit.",
+    src: "Un semn, nu o lege: pe curbele de urmărire ale unui singur om, la cele mai multe clipuri oamenii pleacă brusc spre capăt, de obicei chiar la o cerere sau la o frază de încheiere.",
+    why: "O frază care sună a sfârșit îi spune omului că a primit tot, așa că pleacă înainte de ultimul lucru bun.",
+    fix: "Scoate fraza care sună a încheiere și rezumatul. Clipul se oprește pe ultimul lucru bun.",
   },
   g10: {
     name: "Fără momeală de reacții",
     bad: "Cere reacții doar ca să le umfle",
     ev: "regulă de platformă",
-    src: "Meta, Content Distribution Guidelines, „Engagement Bait”: postările care cer explicit voturi, distribuiri, comentarii, etichete sau like-uri primesc mai puțină distribuție. Instagram poate să nu le recomande. TikTok și YouTube nu acceptă schimbul de reacții și premiile pentru ele.",
-    why: "Facebook și Instagram dau mai puțină distribuție postărilor care cer reacții doar ca să le umfle.",
-    fix: "Scoate cererea de like, comentarii sau distribuiri. Dacă vrei răspunsuri, pune o întrebare la care omul chiar are ce spune.",
+    src: "Meta, Content Distribution Guidelines, „Engagement Bait”: postările care cer pe față voturi, distribuiri, comentarii, etichetări sau like-uri primesc mai puțină distribuție pe Facebook, iar Instagram poate să nu le recomande. Printre excepții sunt oamenii dispăruți, strângerile de bani și petițiile, nu și cererile de sfaturi. TikTok sfătuiește o singură cerere, precisă, la final. YouTube te lasă să ceri, dar nici el, nici TikTok nu acceptă schimbul de reacții și premiile pentru ele.",
+    link: "https://transparency.meta.com/features/approach-to-ranking/content-distribution-guidelines/engagement-bait",
+    citit: "2026-12-25",
+    why: "Facebook și Instagram dau mai puțină distribuție postărilor care cer reacții doar ca să le umfle. Iar la clipurile măsurate ale unui om, o cerere rostită a gonit oamenii de două-trei ori mai repede decât altă frază din același loc.",
+    fix: "Scoate cererea de like, comentarii sau distribuiri. Dacă vrei răspunsuri, pune o întrebare la care omul chiar are ce spune. Pe TikTok și pe YouTube poți lăsa o cerere, una singură, scurtă și precisă, la sfârșit.",
   },
   g11: {
     name: "Afirmațiile riscante au temei",
@@ -1174,12 +1224,125 @@ const G_META = {
     name: "Încape în 3 minute",
     bad: "E mai lung de 3 minute",
     ev: "regulă de platformă",
-    src: "Instagram, „Finding success on reels in 2025”: reelurile de până la 3 minute pot fi recomandate celor care nu te urmăresc; pe YouTube un Short are cel mult 3 minute. Nu înseamnă că mai scurt e mai bine: TikTok scrie să faci clipul cât cere ideea, nu mai lung.",
+    src: "Instagram, „Finding success on reels in 2025”: reelurile de până la 3 minute pot fi recomandate celor care nu te urmăresc; pe YouTube un Short are cel mult 3 minute. Buffer, noiembrie 2026, 2,7 milioane de reeluri, fiecare cont comparat cu el însuși: peste 3 minute au ajuns la 49% mai puțini oameni; sub 3 minute, lungimea a schimbat puțin. TikTok scrie să faci clipul cât cere ideea, nu mai lung.",
+    link: "https://buffer.com/resources/instagram-reels-length/",
+    citit: "2026-12-25",
     why: "Instagram recomandă celor care nu te urmăresc doar reelurile de cel mult 3 minute, iar pe YouTube un Short are cel mult 3 minute.",
-    fix: "Taie până încape în 3 minute sau fă două clipuri.",
+    fix: "Taie până încape în 3 minute sau fă două clipuri care se înțeleg fiecare singur. Sub 3 minute, nu tăia o poveste bună doar ca să fie mai scurtă.",
+  },
+  g15: {
+    name: "La început se vede ceva care cere o lămurire",
+    bad: "La început nu se vede nimic care să-l oprească",
+    ev: "practică",
+    src: "Un semn, nu o lege: 186 de perechi de clipuri TikTok, unul mare și unul obișnuit de la același cont, 48 de conturi, decembrie 2026. Ceva neobișnuit, văzut în primele 3 secunde, era doar la clipul mare de 66 de ori și doar la celălalt de 32 de ori; la restul, nicio diferență. Doar spus, nu s-a văzut diferența. Le-a însemnat un singur cititor, iar la conturi mici nu s-a probat.",
+    why: "Omul care derulează vede înainte să asculte. Un lucru care nu se potrivește cu ce știe îl face să se mai uite o clipă.",
+    fix: "Pune în primul cadru lucrul cel mai neobișnuit din clip: mare, singur, luminat. Dacă n-ai unul, începe cu gestul deja pornit, fără pregătire.",
+    q: "Uită-te doar la ce SE VEDE la început (primul cadru sau primele 3 secunde), nu la ce se spune și nici la ce scrie pe ecran. Vrei o lămurire doar din ce se vede: ceva neobișnuit (uriaș, stricat, văzut dinăuntru, unde n-are ce căuta), o faptă deja începută la care vrei să vezi cum iese sau cineva la necaz? Răspunde NU dacă se vede doar cineva care vorbește la cameră, un decor sau un produs așezat frumos, o siglă, un text ori pregătirea dinaintea faptei. Spune ce se vede; la NU, numește și lucrul din clip care ar putea sta în primul cadru.",
+  },
+  g16: {
+    name: "După început arăți, nu anunți ce urmează",
+    bad: "Anunță ce urmează în loc să arate",
+    ev: "practică",
+    src: "Un semn, nu o lege: pe curbele de urmărire ale clipurilor vorbite ale unui singur om, după primele zece secunde, la o promisiune spusă („la final îți arăt”) s-a plecat mai repede decât la un fapt simplu.",
+    why: "După primele secunde, omul stă pentru ce se întâmplă, nu pentru ce i se promite.",
+    fix: "Scoate anunțul și pune direct faptul. Lucrul de la final îl lași la vedere, neatins, de la început.",
+  },
+  g17: {
+    name: "La jumătate, omul mai are ceva de aflat",
+    bad: "La jumătate nu mai e nimic de aflat",
+    ev: "doar orientativ",
+    src: "50 de perechi de clipuri TikTok, unul uriaș și unul obișnuit de la același cont: răspunsul venea după jumătate la 67% din cele uriașe și la 49% din celelalte. Diferența e la limită, iar unele clipuri foarte mari răspund devreme.",
+    why: "Cine a primit tot ce voia să afle n-are de ce să mai stea.",
+    fix: "Dacă ai răspuns devreme, oprește clipul acolo sau adu după răspuns ceva nou, mai tare. Nu ține răspunsul doar ca să aștepte omul: la probele noastre, cu cititori jucați de un AI, așa a pierdut.",
+    repar:
+      "După răspuns nu mai vine nimic nou: oprești clipul acolo sau aduci după el ceva mai tare. Nu amâni răspunsul",
+    q: "Pune clipul la început o întrebare, un mister, o probă sau o întâmplare al cărei sfârșit vrei să-l afli? Dacă nu (un sfat spus direct, un anunț), răspunde NU SE APLICĂ. Dacă da: oprește-te la propoziția din mijlocul textului. Mai aștepți acolo răspunsul mare sau altă întrebare, mai tare? Răspunde DA dacă mai aștepți, chiar dacă explicația a început deja; NU doar dacă răspunsul întreg s-a dat și nimic nou nu s-a deschis. La NU citează propoziția care a dat tot.",
+  },
+  g18: {
+    name: "Cererea, dacă e, vine după ultimul lucru bun",
+    bad: "Cere ceva înainte să fi terminat de dat",
+    ev: "practică",
+    src: "Un semn, nu o lege: pe curbele de urmărire ale clipurilor vorbite ale unui singur om, la o cerere spusă în poveste („urmărește-mă”, „scrie-mi”) s-a plecat mult mai repede; în ultimele 3 secunde diferența aproape dispare.",
+    why: "O rugăminte pusă în poveste îi spune omului că s-a terminat, deci pleacă înainte de ce ai mai bun.",
+    fix: "Pune ultimul fapt înaintea cererii și lasă una singură, scurtă, la sfârșit sau în descriere.",
+  },
+  g19: {
+    name: "„Cel mai”, „primul”, „singurul” spun de unde vin",
+    bad: "Un „cel mai”, „primul” sau „singurul” nu spune de unde vine",
+    ev: "practică",
+    src: "Practica celor care fac clipuri cu explicații: sub un superlativ greșit, comentariile sunt corecturi. La reclame, dovada o cere legea.",
+    why: "Sub un superlativ greșit, primul comentariu e o corectură, iar restul clipului nu mai e crezut.",
+    fix: "Spune de unde știi. Dacă nu scrie nicăieri, spune „printre cele mai” sau „aproape toate”: ține la fel de bine și nu cade.",
+    q: "Are temei fiecare „cel mai…”, „primul”, „singurul” sau „numărul unu” spus ca fapt despre lume: se spune sau se vede de unde se știe? Nu socoti părerile, glumele, exagerările evidente, legendele spuse ca legende, ce știe autorul din casa sau din munca lui și ce alege dintre lucrurile din clip („camera cea mai caldă”). Răspunde DA dacă toate au temei sau dacă n-a mai rămas niciunul; NU dacă măcar unul n-are, și citează-l.",
+  },
+  g20: {
+    name: "Are cui să fie trimis",
+    bad: "Nu se vede cui i l-ar trimite cineva",
+    ev: "doar orientativ",
+    src: "Cosme și colab., PNAS Nexus, 2025, la articole de știri: oamenii dau mai departe ce îi privește pe ei sau pe cei pe care îi știu. La clipuri publicate, cele care aveau un destinatar limpede s-au trimis mai des pe TikTok, nu și pe Instagram: un semn, nu o lege.",
+    link: "https://doi.org/10.1093/pnasnexus/pgaf019",
+    citit: "2026-12-25",
+    why: "Un clip pleacă mai departe când omul se gândește la cineva anume. „E drăguț” nu ajunge.",
+    fix: "Completează „i-l trimit lui ___, cu vorbele ___”. Pune apoi în clip fraza în care omul acela se recunoaște. Nu cere tu trimiterea.",
+    q: "Îți vine în minte un om anume căruia cineva i-ar trimite clipul, și vorba cu care i l-ar trimite („ăsta ești tu”, „uite satul nostru”)? Dacă da, răspunde DA și scrie „celui care…”. Dacă ai putea spune doar „oricui” sau „e drăguț”, răspunde NU. La o informație de folos sau la niște pași, făcuți ca să fie salvați, răspunde NU SE APLICĂ.",
   },
 };
-const G_JUDGE = ["g2", "g5", "g6", "g7", "g8", "g11", "g12", "g13"];
+/* Cum i se spune celui care scrie ce e de reparat. La g17, numele singur l-ar face să țină răspunsul, iar așa a pierdut alegerea. */
+const ruleFix = (r) => G_META[r.id]?.repar || r.name;
+/* „Nu se aplică” nu e nici trecut, nici picat, deci nu intră la socoteală, la fel ca la filme și la reclame. */
+function clipScore(A) {
+  const on = A.rules.filter((r) => !r.na);
+  A.rulesPass = on.filter((r) => r.ok).length;
+  A.rulesTotal = on.length;
+}
+const G_JUDGE = ["g2", "g5", "g6", "g7", "g8", "g11", "g12", "g13", "g15", "g17", "g19", "g20"];
+/* începe textul cu o notă de imagine („[Cadru: o pâine tăiată]”, „Vizual: …”)? O notă pusă mai încolo nu spune ce se vede întâi */
+function clipOpens(raw) {
+  const first =
+      String(raw ?? "")
+        .split("\n")
+        .find((l) => l.trim()) || "",
+    l = first.replace(/^[\s*•–—-]*(?:\[?\d{1,2}:\d{2}[\]\s:–—-]*)*/, ""),
+    note = /^[[({]\s*([^\])}]+)/.exec(l)?.[1] || (isNote(l) ? l : "");
+  return !/^(?:sfx|muzica|sunet|nota|note|obs|descriere|hashtag\w*|caption|coperta) /.test(
+    flatR(note).trim() + " ",
+  ) &&
+    words(note).length > 2 &&
+    clipNotes([note]).vezi.length
+    ? note
+    : "";
+}
+/* Care reguli citite se întreabă despre textul ăsta. Ce nu se potrivește se știe dinainte și nu mai încarcă întrebarea:
+   ask = lista lor, na = de ce nu se aplică celelalte. Ce se vede la început nu se judecă dacă nu știm ce se vede: nici trecut,
+   nici picat. */
+function clipAsks({ chk, kind, seen, raw }) {
+  const na = {},
+    notes = (chk.notes || []).filter(txtOf),
+    /* Ce se spune și ce scrie pe ecran; „primul cadru” dintr-o notă de filmare nu e o laudă, nici „o singură cizmă”. */
+    f = foldR(
+      [
+        ...chk.sents,
+        ...clipNotes(notes).ecran,
+        ...notes.map((x) => x.split(/pe ecran: /i)[1] || ""),
+      ]
+        .join(" \n ")
+        .replace(/singură(?!\p{L})/giu, " "),
+    );
+  if (chk.total < 80 || chk.dialog || ["stire", "umor"].includes(kind))
+    na.g17 = "nu se aplică: la un text scurt, la o știre sau la o glumă nu se amână nimic";
+  if (!G19.test(f)) na.g19 = "nu se aplică: nu spui niciun „cel mai”, „primul” sau „singurul”";
+  return {
+    ask: G_JUDGE.filter((k) => !na[k] && (k !== "g15" || seen || clipOpens(raw))),
+    na,
+  };
+}
+/* răspunsul la o regulă citită: DA, NU sau „nu se aplică”, oricum ar fi scris; null dacă nu e niciunul */
+function clipSaidOf(x) {
+  const v = flatR(x?.r).trim();
+  if (/^(?:nu se aplica|na|n a)$/.test(v) || (v === "da" && / nu se aplica /.test(flatR(x?.de_ce))))
+    return "NA";
+  return v === "da" ? "DA" : v === "nu" ? "NU" : null;
+}
 const PLATFORMS = [
   ["tiktok", "TikTok"],
   ["instagram", "Instagram"],
@@ -1226,12 +1389,13 @@ function checkScript(raw, opts = {}) {
     intro = introFound(sents[0]);
     if (!intro && wc[0] <= 3 && sents[1]) intro = introFound(sents[1]);
   }
-  const long1 = wc[0] > 15;
+  const long1 = wc[0] > 15,
+    others = !intro && !P.dialog && G1_ALTII.exec(flatR(sents[0]))?.[0].trim();
   rule(
     "g1",
-    !intro && !long1,
-    intro
-      ? `începe cu o formulă de introducere („${intro}”)`
+    !intro && !others && !long1,
+    intro || others
+      ? `începe cu o formulă de introducere („${intro || cut(sents[0], 40)}”)`
       : long1
         ? `prima propoziție are ${wc[0]} cuvinte${segs[0].j ? "; dacă rândurile sunt bătăi separate, pune punct la capătul lor" : ""}`
         : `prima propoziție are ${wc[0]} ${de(wc[0])}cuvinte${P.dialog ? "; dialog: formulele nu se verifică" : ""}`,
@@ -1252,10 +1416,21 @@ function checkScript(raw, opts = {}) {
         break;
       }
     }
+    /* scris pe ecran e la fel de bun: acolo îl trimite chiar cererea de scris, când rostit sună forțat */
+    const seen =
+      !(at >= 1 && at <= 15) &&
+      words([...clipNotes(P.notes).ecran, ...(opts.ecran || [])].join(" ")).some((w) => {
+        const r = rootOf(w);
+        return r && targets.some((t) => sameRoot(r, t));
+      });
     rule(
       "g3",
-      at >= 1 && at <= 15,
-      at < 0 ? `„${kw}” nu apare deloc în ce se spune` : `apare la cuvântul ${at}`,
+      (at >= 1 && at <= 15) || seen,
+      seen
+        ? `„${kw}” stă scris pe ecran`
+        : at < 0
+          ? `„${kw}” nu apare deloc, nici spus, nici scris pe ecran`
+          : `se aude abia la cuvântul ${at}`,
     );
   }
   /* g4 */
@@ -1326,6 +1501,26 @@ function checkScript(raw, opts = {}) {
           : `„${B}”: cerere permisă pe TikTok și YouTube`
         : "",
   );
+  /* g16 și g18: în afara ghilimelelor; într-un dialog sau într-un text de câteva propoziții nu se aplică */
+  const few = P.dialog ? "dialog: nu se aplică" : n < 5 ? "sub 5 propoziții: nu se aplică" : "",
+    bare = sents.map((s) => flatR(s.replace(/[„«"][^”“»"]*[”“»"]/g, " ")));
+  if (few) rule("g16", true, few, { na: true });
+  else {
+    const i = bare.findIndex((f, k) => k >= 3 && G16.test(f));
+    rule("g16", i < 0, i < 0 ? "" : `propoziția ${i + 1}: „${cut(sents[i], 80)}”`);
+  }
+  /* aceeași cerere nu se spune de două ori: dacă o prinde g10, g18 tace */
+  const told = !res.find((r) => r.id === "g10").ok;
+  if (few || excAll || told)
+    rule("g18", true, few || (told ? "vezi „Fără momeală de reacții”" : "nu se aplică"), {
+      na: true,
+    });
+  else {
+    const i = bare.findIndex(
+      (f, k) => k < n - 2 && [...G10_B, ...G10_U, ...G18_MORE].some((p) => hasPh(f, p)),
+    );
+    rule("g18", i < 0, i < 0 ? "" : `propoziția ${i + 1}: „${cut(sents[i], 80)}”`);
+  }
   /* g14 */
   if (!plats.includes("instagram") && !plats.includes("youtube"))
     rule("g14", true, "nu se aplică: clipul nu merge pe Instagram sau YouTube", { na: true });
@@ -1359,7 +1554,8 @@ const judgeQ = (k, n) => {
 const judgePrompt = (
   ctx,
   was,
-) => `Ești un cititor atent de scripturi pentru clipuri verticale scurte (TikTok, Reels, Shorts), de orice fel. Clipul e „${kindLabel(ctx.kind)}”. Răspunde la fiecare întrebare cu DA sau NU, despre scriptul de mai jos, și spune propoziția care a decis (numărul ei) și, în cel mult 20 de cuvinte, de ce. Dacă o întrebare nu se potrivește deloc acestui fel de clip (de exemplu o glumă de o replică, o scenetă, un clip de atmosferă), răspunde DA și scrie „nu se aplică” în motiv. Nu inventa nimic despre clip.
+  ask = clipAsks({ ...ctx, raw: ctx.doc?.raw }).ask,
+) => `Ești un cititor atent de scripturi pentru clipuri verticale scurte (TikTok, Reels, Shorts), de orice fel. Clipul e „${kindLabel(ctx.kind)}”. Răspunde la fiecare întrebare cu DA, NU sau NU SE APLICĂ, despre scriptul de mai jos, și spune propoziția care a decis (numărul ei) și, în cel mult 20 de cuvinte, de ce. Dacă o întrebare nu se potrivește deloc acestui fel de clip (de exemplu o glumă de o replică, o scenetă, un clip de atmosferă), răspunde NU SE APLICĂ. Nu inventa nimic despre clip.
 SCRIPTUL (propozițiile rostite, numerotate):
 ${scriptBlock(ctx.chk.sents, ctx.chk.by)}
 ${
@@ -1370,7 +1566,7 @@ ${
         .join(" | ")}\n`
     : ""
 }${ctx.seen ? `CE SE VEDE ÎN CLIP (din cadre): ${ctx.seen}\n` : ""}ÎNTREBĂRI:
-${G_JUDGE.map((k) => `${k}: ${judgeQ(k, ctx.chk.n)}`).join("\n")}
+${ask.map((k) => `${k}: ${judgeQ(k, ctx.chk.n)}`).join("\n")}
 ${
   was
     ? `plus: Scriptul e rescris după textul autorului, de mai jos. Ce spune ca fapt și nu reiese din textul lui: un efect, o cauză, un material, o promisiune, un pas de făcut, o cifră pusă pe alt lucru? Nu socoti alt fel de a spune același lucru, ce face, simte sau gândește cel care privește, întrebările și ce doar se arată la cameră. Pentru fiecare, copiază cuvintele exacte din script, cel mult 12, și spune în cel mult 12 cuvinte ce nu scrie la autor. Cel mult cinci; [] dacă nu e nimic.
@@ -1378,7 +1574,7 @@ TEXTUL AUTORULUI:
 ${was.map((s) => `- ${s}`).join("\n")}
 `
     : ""
-}Răspunde DOAR cu JSON: {${G_JUDGE.map((k) => `"${k}":{"r":"<DA sau NU>","p":<numărul propoziției sau null>,"de_ce":"..."}`).join(",")}${was ? ',"plus":[{"ce":"...","de_ce":"..."}]' : ""}}`;
+}Răspunde DOAR cu JSON: {${ask.map((k) => `"${k}":{"r":"<DA, NU sau NU SE APLICĂ>","p":<numărul propoziției sau null>,"de_ce":"..."}`).join(",")}${was ? ',"plus":[{"ce":"...","de_ce":"..."}]' : ""}}`;
 async function stepJudge(ctx) {
   const A = ctx.A;
   if (!S.sample) {
@@ -1388,39 +1584,43 @@ async function stepJudge(ctx) {
   if (rlStop(ctx, "judge")) return;
   ctx.st("judge", "run", "Claude citește scriptul pentru celelalte reguli…");
   try {
-    const r = await askJSON(judgePrompt(ctx), { modelTier: "default" });
+    const { ask, na } = clipAsks({ ...ctx, raw: ctx.doc.raw }),
+      r = await askJSON(judgePrompt(ctx, null, ask), { modelTier: "default" });
     if (!isObj(r)) throw { message: "răspuns gol" };
     const got = [];
     for (const k of G_JUDGE) {
-      const x = isObj(r[k]) ? r[k] : null;
-      const v = String(x?.r || "")
-        .trim()
-        .toUpperCase();
-      if (v !== "DA" && v !== "NU") continue;
-      const p = fnum(x.p);
+      const x = isObj(r[k]) ? r[k] : null,
+        v = na[k] ? "NA" : ask.includes(k) ? clipSaidOf(x) : null;
+      if (!v) continue;
+      const p = fnum(x?.p);
       got.push({
         id: k,
         name: G_META[k].name,
-        ok: v === "DA",
-        detail: `${p ? `propoziția ${p}: ` : ""}${cut(x.de_ce || "", 160)}`,
+        ok: v !== "NU",
+        ...(v === "NA" ? { na: true } : {}),
+        detail: na[k] || `${p ? `propoziția ${p}: ` : ""}${cut(x.de_ce || "", 160)}`,
         ev: G_META[k].ev,
         src: G_META[k].src,
+        why: G_META[k].why,
         judge: true,
       });
     }
     A.rules = (A.rules || [])
       .filter((x) => !x.judge || !got.some((g) => g.id === x.id))
       .concat(got);
-    A.rulesPass = A.rules.filter((x) => x.ok).length;
-    A.rulesTotal = A.rules.length;
-    const have = A.rules.filter((x) => x.judge);
-    const all = G_JUDGE.every((k) => have.some((x) => x.id === k));
+    clipScore(A);
+    const have = A.rules.filter((x) => x.judge),
+      on = have.filter((x) => !x.na);
+    /* câte trebuiau să vină: se ține minte, fiindcă lista de reguli se mai lungește */
+    const due = [...ask, ...Object.keys(na)],
+      all = due.every((k) => have.some((x) => x.id === k));
+    A.asked = due.length;
     ctx.st(
       "judge",
       all ? "ok" : "err",
       all
-        ? `${have.filter((x) => x.ok).length} din ${have.length} trecute`
-        : `au venit ${have.length} din ${G_JUDGE.length}; le poți relua`,
+        ? `${on.filter((x) => x.ok).length} din ${on.length} trecute`
+        : `au venit ${have.length} din ${due.length}; le poți relua`,
     );
   } catch (err) {
     rlMark(ctx, err);

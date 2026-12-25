@@ -192,7 +192,6 @@ const synonyms: Record<string, string> = {
   acord: "consistenta norme dovada spirala",
   scrieti: "consistenta angajament",
   scrie: "consistenta",
-  vecin: "norma dovada",
   majoritate: "norma dovada",
   expert: "autoritate",
   specialist: "autoritate",
@@ -245,6 +244,7 @@ function expand(question: string) {
 }
 
 const stop = new Set([
+  "data",
   "sunt",
   "este",
   "fost",
@@ -532,7 +532,9 @@ const desks: Array<{
     name: "Normă",
     angle: "majoritate, spirală, conformitate",
     cues: [
-      "vecin",
+      "toti vecinii",
+      "vecinii tai",
+      "vecinii mei au",
       "majoritat",
       "toti au",
       "ceilalti",
@@ -1723,8 +1725,11 @@ function convinceAsk(text: string) {
   );
 }
 
+/* Ce s-a văzut la „cum îl conving?”. „Toți fac așa” nu mai e aici: singur, abia mișcă (norme-dovada). */
+const convinceLaws = ["usa-in-usa", "reciprocitate", "faptele-nu-trucurile"];
+
 function convinceAnswer() {
-  const picked = ["usa-in-usa", "reciprocitate", "norme-dovada"]
+  const picked = convinceLaws
     .map((id) => entryById.get(id))
     .filter((entry): entry is Entry => Boolean(entry));
   return [
@@ -2089,6 +2094,8 @@ const nameStop = new Set([
   ...listOf(`
     alexander david edgar edward jacques james john joseph kelly luca martin paul robert scott stephen todd vincent
     walter werner benito ursu varga`),
+  // „Data Colada” e un blog, iar „ultima dată” o vorbă; „ce e Jung?” întreabă de Carl Jung, nu de un studiu despre recenzii.
+  ...listOf(`data colada jung`),
 ]);
 
 function personNames(entry: Entry) {
@@ -2695,7 +2702,9 @@ function readText(
       findings: [],
     };
   const ads = adFindings(text);
-  if (ads.length) return { reply: adReply(ads, text), speech: "", task: text, findings: ads };
+  const broad = convinceAsk(text) && ads.every(({ entry }) => convinceLaws.includes(entry.id));
+  if (ads.length && !broad)
+    return { reply: adReply(ads, text), speech: "", task: text, findings: ads };
   // Întrebări la care știm că nu avem răspuns: se spune, nu se caută un cuvânt al lor prin titluri.
   const unanswered = knownUnanswered(text);
   if (unanswered && !manipulation.test(fold(text)))
@@ -2891,7 +2900,7 @@ function readText(
     return { reply, speech: "", task: text, findings };
   }
   if (convinceAsk(text) && findings.length === 0) {
-    const picked = ["usa-in-usa", "reciprocitate", "norme-dovada"]
+    const picked = convinceLaws
       .map((id) => entryById.get(id))
       .filter((entry): entry is Entry => Boolean(entry))
       .map((entry) => ({ entry, quote: entry.title, agent: entry.title, lens: lensFor(entry) }));

@@ -282,21 +282,48 @@ describe("întrebarea „ce e?”", () => {
 });
 
 describe("chatul știe toate legile", () => {
-  it("prima întrebare le arată pe toate, cu cât de sigure sunt, în cel mult 45 KB", () => {
+  it("prima întrebare le arată pe toate, cu cât de sigure sunt, în cel mult 60 KB", () => {
     const p = home.hPickPrompt("De ce pleacă oamenii?", atlas, "OMUL: salut");
     for (const law of atlas) assert.ok(p.includes(`${law.id} | `) && p.includes(law.title), law.id);
     for (const [id, rule] of Object.entries({ ...home.R_META, ...home.G_META, ...home.Y_META }))
       assert.ok(p.includes(`${id} | ${rule.name} | `), id);
-    assert.ok(new Blob([p]).size < 45000, `${new Blob([p]).size}`);
+    assert.ok(new Blob([p]).size < 60000, `${new Blob([p]).size}`);
     assert.match(p, /ține în studii/);
     assert.doesNotMatch(p, /undefined|NaN|\[object/);
     assert.doesNotMatch(p.slice(0, p.indexOf("Răspunde DOAR")), /null/);
+  });
+  it("unui AI de pe calculator îi dă doar legile și regulile care seamănă cu mesajul", () => {
+    const ask = "plătesc puțin pe un clic și totuși nu vând, unde greșesc?",
+      scurt = {
+        legi: home.hLaws(ask, atlas, 40, true),
+        reguli: new Set(home.hRules(ask, 20)),
+      },
+      p = home.hPickPrompt(ask, atlas, "", [], scurt),
+      lista = p.slice(p.indexOf("LEGILE"), p.indexOf("\n<mesaj>\n"));
+    assert.ok(scurt.legi.some(({ id }) => id === "clicuri-amagitoare"));
+    assert.equal(atlas.filter(({ id }) => lista.includes(`\n${id} | `)).length, scurt.legi.length);
+    assert.ok(p.includes(`Nous are ${atlas.length} `), "spune câte legi sunt cu totul");
+    assert.ok(new Blob([p]).size < 16000, `${new Blob([p]).size}`);
+    /* ce răspunde se citește la fel, din toate legile */
+    assert.ok(home.hPicked({ legi: [atlas[0].id] }, atlas, ask).legi.includes(atlas[0].id));
+    const gol = home.hPickPrompt("xyz", atlas, "", [], { legi: [], reguli: new Set() });
+    assert.match(gol, /niciuna nu seamănă/);
+    assert.doesNotMatch(gol, /undefined|La clipuri:/);
   });
   it("legile inventate cad, iar la miturile despre creier vine și legea care le corectează", () => {
     const [a, b] = atlas;
     assert.deepEqual(
       home.hPicked({ legi: [a.id, `[lege:${b.id}]`, "inventata", null, a.id] }, atlas, "text"),
-      { legi: [a.id, b.id], reguli: [], material: false, cap: false, scrie: null },
+      {
+        legi: [a.id, b.id],
+        reguli: [],
+        zi: [],
+        material: false,
+        cap: false,
+        treaba: null,
+        scrie: null,
+        idei: null,
+      },
     );
     assert.deepEqual(
       home.hPicked({ reguli: ["r22", "[regula:g1]", "r999", "constructor", 7] }, atlas, "text")
@@ -398,6 +425,26 @@ describe("chatul știe toate legile", () => {
       .map((line) => line.split(" | "))
       .filter(([law, ask]) => !home.hLaws(ask, atlas).some((e) => e.id === law));
     assert.ok(lost.length <= 6, lost.map((q) => q.join(": ")).join("\n"));
+  });
+  it("un AI de pe calculator are legea bună printre cele 40, și la o întrebare nemaiauzită", () => {
+    const { askedForEveryLaw } = fromPage(
+      ["askedForEveryLaw"],
+      ["@src/lib/nous/data/intrebari-de-proba.ts"],
+    );
+    const pairs = askedForEveryLaw
+        .trim()
+        .split(/\s*\n\s*/)
+        .map((line) => line.split(" | ")),
+      lost = pairs.filter(
+        ([law, ask]) => !home.hLaws(ask, atlas, 40, true).some((e) => e.id === law),
+      );
+    assert.equal(pairs.length, atlas.length);
+    assert.ok(lost.length <= 9, lost.map((q) => q.join(": ")).join("\n"));
+    /* mai puține ar ajunge pentru cele mai multe: între primele 12 */
+    const near = pairs.filter(([law, ask]) =>
+      home.hLaws(ask, atlas, 12, true).some((e) => e.id === law),
+    );
+    assert.ok(near.length >= 430, `${near.length} din ${pairs.length}`);
   });
   it("fără Claude, cui vorbește despre viața lui nu i se arată legi pentru vânzători", () => {
     for (const ask of [
@@ -719,7 +766,7 @@ describe("fișa, aceeași pentru orice a trecut prin filtre", () => {
     delete clip.analysis.rewrite;
     clip.analysis.rules = clip.analysis.rules.map((r) => ({ ...r, ok: r.id !== "g1", na: false }));
     const h = home.hCardHtml(home.hCard(clip));
-    assert.match(h, /Ce schimbi acum[^]*Taie salutul și prezentarea[^]*În primele secunde/);
+    assert.match(h, /Ce schimbi acum[^]*Taie salutul, prezentarea[^]*În primele secunde/);
     // Ce nu se aplică nu se cere, iar când există o variantă nouă lista nu mai are ce căuta.
     clip.analysis.rules.forEach((r) => (r.na = true));
     assert.deepEqual(home.hCard(clip).numar, []);

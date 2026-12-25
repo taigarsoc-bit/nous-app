@@ -19,7 +19,8 @@
     "tare": "Câte chei de la ușa ta umblă prin oraș? Gândește-te și la zugravi. Cei care au stat în casă înaintea ta le-au avut pe toate. Butucul se schimbă în zece minute.",
     "legi": ["gol-curiozitate", "auto-referinta"],
     "unde": ["text", "clip", "pagina", "discutie"],
-    "grija": "Ieșirea vine imediat. Dacă întrebarea e prea grea, unii pleacă."
+    "grija": "Ieșirea vine imediat. Dacă întrebarea e prea grea, unii pleacă.",
+    "intai": ["clip"]
   },
   {
     "id": "necazul-in-acelasi-cadru",
@@ -41,18 +42,29 @@
     "tare": "„Doar vârfurile”, ai zis. Te-ai uitat pe jos și era jumătate din păr. Eu îți arăt întâi, între degete, cât tai. Iau foarfeca abia când zici da.",
     "legi": ["negativitate", "auto-referinta"],
     "unde": ["text", "clip", "pagina", "discutie"],
-    "grija": "Auzită de la clienți. Fără numele altei firme, fără să râzi de om."
+    "grija": "Auzită de la clienți. Fără numele altei firme, fără să râzi de om.",
+    "cand": [
+      "servic",
+      "repar",
+      "salon",
+      "firma",
+      "mester",
+      "programar",
+      "montaj",
+      "instal",
+      "cabinet"
+    ]
   },
   {
     "id": "un-singur-lucru-nespus",
     "moment": "opreste",
-    "miscare": "În titlu spune limpede despre ce e și lasă pe dinafară un singur lucru. Dă-l în prima frază de după.",
+    "miscare": "În titlu spune limpede despre ce e și lasă pe dinafară un singur lucru. Într-un text îl dai în prima frază de după; într-un clip, după ce arăți de ce contează.",
     "in_cap": "Pricepe despre ce e, dar îi lipsește o bucată pe care simte că o poate afla. Probabil de asta intră.",
     "moale": "Sfaturi utile pentru prevenirea agresivității la câini.",
     "tare": "Titlul: „Câinele ăsta a mușcat trei oameni. Toți trei au făcut ce faci și tu când vezi un câine.” Prima frază: „S-au aplecat peste el.”",
     "legi": ["titluri-vagi", "gol-curiozitate"],
     "unde": ["text", "clip"],
-    "grija": "În reclamă nu ascunzi ce vinzi. Răspunsul e adevărat și vine imediat."
+    "grija": "În reclamă nu ascunzi ce vinzi. Răspunsul e adevărat și vine sigur."
   },
   {
     "id": "lucrul-mic-vinovat",
@@ -64,6 +76,42 @@
     "legi": ["viteza-bucuriei", "rasturnari"],
     "unde": ["clip", "text", "poza", "discutie"],
     "grija": "Întâmplarea e adevărată, iar omul din ea nu iese prost."
+  },
+  {
+    "id": "cade-sau-nu-cade",
+    "moment": "opreste",
+    "miscare": "Dacă în timp ce filmezi chiar se poate strica ceva, arată din primul cadru cum ar ieși bine și cum ar ieși rău. Se hotărăște abia la sfârșit.",
+    "in_cap": "Vede două sfârșituri și vrea să știe care vine. Cât timp lucrurile se mai pot întoarce, de obicei rămâne.",
+    "moale": "Tăiem copaci în spații înguste, în condiții de maximă siguranță.",
+    "tare": "Nucul e tăiat aproape de tot și încă stă în picioare. În stânga, grădina. În dreapta, casa. Drujba s-a oprit. „Acum trageți de frânghie. Încet.”",
+    "legi": ["suspans-vazut", "gol-curiozitate"],
+    "unde": ["clip"],
+    "grija": "Pericolul e cel din munca ta, nu unul făcut pentru clip, iar sfârșitul se vede. În reclamă, spui repede și ce faci.",
+    "cand": [
+      "echilibru",
+      "ridicam",
+      "caram",
+      "carat",
+      "coboram",
+      "urcam",
+      "risc",
+      "pericol",
+      "sa cada",
+      "rastoarn",
+      "rastorn",
+      "macara"
+    ]
+  },
+  {
+    "id": "ce-n-are-ce-cauta-acolo",
+    "moment": "opreste",
+    "miscare": "Ai un lucru ajuns unde n-are ce căuta? Începe cu el, singur în cadru. Prima vorbă nu îl explică: îl întreabă pe om de al lui.",
+    "in_cap": "Îl recunoaște dintr-o privire, dar ceva nu se leagă. Probabil rămâne ca să afle ce s-a întâmplat și dacă pățește și el.",
+    "moale": "Oferim servicii de dezinsecție pentru case și curți.",
+    "tare": "O cizmuliță de copil, pe prispă. Din ea iese o viespe. Apoi încă una. „Stă aici de sâmbătă. Pe ale tale când le-ai scuturat?”",
+    "legi": ["viteza-bucuriei", "o-privire"],
+    "unde": ["clip"],
+    "grija": "Lucrul e adevărat și contează în ce urmează. În reclamă se vede repede și ce vinzi."
   },
   {
     "id": "pana-la-si-ce-daca",
@@ -107,7 +155,43 @@
     "tare": "La 90 la oră, de când vezi căprioara până apeși frâna mai faci 25 de metri. Două autobuze, cap la cap. Tot cu 90.",
     "legi": ["etalon-familiar", "jargon"],
     "unde": ["text", "clip", "poza", "pagina"],
-    "grija": "O singură comparație, socotită de două ori."
+    "grija": "O singură comparație, socotită de două ori.",
+    "cand": [
+      "la suta",
+      "procent",
+      "metri",
+      "km",
+      "kilo",
+      "litri",
+      "tone",
+      "grade",
+      "kwh",
+      "watt",
+      "consum",
+      "grame"
+    ]
+  },
+  {
+    "id": "mainile-arata-cat",
+    "moment": "pricepe",
+    "miscare": "Când spui cât de mare e, ce formă are sau cum se mișcă, arăți cu mâinile. Te filmezi de la talie în sus, ca să se vadă.",
+    "in_cap": "Pricepe dintr-un gest cât e și cum merge, iar cine se face înțeles pare că se și pricepe.",
+    "moale": "Pentru plantarea pomilor fructiferi se recomandă o groapă suficient de adâncă.",
+    "tare": "„Groapa o faci până aici.” Palma, la genunchi. „Nu până aici.” Palma, la gleznă. „Și lată cât o îmbrățișare.” Deschide brațele.",
+    "legi": ["maini-care-arata", "concret"],
+    "unde": ["clip"],
+    "grija": "Gestul arată măsura adevărată. Unde n-ai ce arăta, lași mâinile în pace."
+  },
+  {
+    "id": "incercarea-care-nu-iese",
+    "moment": "pricepe",
+    "miscare": "Înainte de răspuns, arată varianta pe care ar încerca-o oricine, cu un motiv bun, și locul unde cedează. Abia apoi ce merge.",
+    "in_cap": "Ar fi făcut la fel, vede cum se strică și vrea să știe ce merge.",
+    "moale": "Adezivul pentru gresie trebuie ales în funcție de suprafață.",
+    "tare": "Am lipit gresia cu ce aveam în garaj. A doua zi am călcat pe ea și a venit după papuc. Uită-te la spatele ei: neted ca sticla. Asta de aici e lipită cu adeziv pentru așa ceva. Trag cu ranga și nu vine.",
+    "legi": ["rasturnari", "transport-narativ"],
+    "unde": ["text", "clip", "pagina"],
+    "grija": "Încercarea e făcută pe bune. Nimic periculos de copiat, iar omul nu iese prost."
   },
   {
     "id": "dintr-o-privire",
@@ -129,7 +213,8 @@
     "tare": "Un laptop cu tastatura în jos pe un prosop, lângă cafeaua vărsată. „Nu-l porni. Adu-l azi, mă uit la el cu 100 de lei. Din ultimele zece, șapte au pornit.” Dedesubt, adresa și butonul „Sună”.",
     "legi": ["o-privire", "cincizeci-de-milisecunde", "bannere-zvacnite"],
     "unde": ["pagina"],
-    "grija": "Aceleași vorbe ca în reclama din care vine. Nimic nu se mișcă singur."
+    "grija": "Aceleași vorbe ca în reclama din care vine. Nimic nu se mișcă singur.",
+    "cand": ["site", "pagin"]
   },
   {
     "id": "intrebarile-lui-sunt-titlurile",
@@ -143,6 +228,39 @@
     "grija": "La e-mail, la fel: subiectul e necazul lui, nu oferta ta."
   },
   {
+    "id": "numele-si-un-rand",
+    "moment": "pricepe",
+    "miscare": "Lângă un nume care nu spune nimic pune un rând cu ce faci. Pe acela îl schimbi ușor când faci mâine altceva.",
+    "in_cap": "Trece pe lângă firmă și pricepe într-o clipă dacă e pentru el. Iar un nume care arată la ce e bun lucrul îl ajută să țină minte chiar asta.",
+    "moale": "„Elenis”, cu litere aurii pe fundal mov.",
+    "tare": "„Elenis”. Dedesubt, la fel de mare: „Scurtăm pantaloni cât bei o cafea.”",
+    "legi": ["denumire-graitoare"],
+    "unde": ["text", "poza", "pagina"],
+    "grija": "Nu promite în nume ce lucrul nu face, mai ales la sănătate.",
+    "cand": [
+      "numele firmei",
+      "nume pentru",
+      "firma de pe strada",
+      "sigla",
+      "logo",
+      "carte de vizita",
+      "carti de vizita",
+      "se cheama",
+      "afis"
+    ]
+  },
+  {
+    "id": "camera-pe-umar",
+    "moment": "pricepe",
+    "miscare": "Când arăți cum se face, pune telefonul peste umăr sau pe piept: mâinile din cadru stau unde ar sta ale lui.",
+    "in_cap": "Vede ce ar vedea dacă ar face chiar el. Cine a privit așa un lucru de mână l-a refăcut mai corect decât cine l-a văzut din față.",
+    "moale": "Meșterul stă cu fața la cameră, ține bateria în mână și explică în ce parte se strânge piulița.",
+    "tare": "Vezi chiuveta de sus, cum o vezi când stai aplecat peste ea. Două mâini intră în cadru. „Cu mâna, până nu mai merge. Abia acum iei cheia.”",
+    "legi": ["din-ochii-lui"],
+    "unde": ["clip"],
+    "grija": "Nu da filmarea drept a unui client. Dacă tremură, sprijini telefonul."
+  },
+  {
     "id": "munca-inaintea-pretului",
     "moment": "vrea",
     "miscare": "Înaintea prețului pune motivul lui: cine l-a făcut, în câte zile, cât a ținut altul la fel. Prețul vine ultimul, fără „cam” și „doar”.",
@@ -151,7 +269,8 @@
     "tare": "Când s-a însurat, Costel și-a făcut un cuțit. Tot cu ăla taie pâinea și azi. La ăsta a stat două zile. 450 de lei.",
     "legi": ["marcaj-artizanal", "culise-operationale"],
     "unde": ["text", "clip", "pagina", "discutie"],
-    "grija": "„Făcut de mână” doar la ce chiar e, cu om și zile adevărate."
+    "grija": "„Făcut de mână” doar la ce chiar e, cu om și zile adevărate.",
+    "cand": ["pret", "lei", "euro", "manual", "facut de mana", "atelier", "lucrat", "mester"]
   },
   {
     "id": "nu-taia-ce-face-sa-vrea",
@@ -204,20 +323,81 @@
     "in_cap": "Vorbele astea îi spun că l-ai încercat cu adevărat. Într-un experiment, cine le-a citit a vrut mai tare să cumpere.",
     "moale": "Pâine artizanală cu maia, coaptă zilnic din ingrediente de calitate, cu gust autentic.",
     "tare": "Pâinea iese la șapte. O strângi și trosnește. O bagi sub geacă, să-ți țină de cald. Acasă ajunge fără colț.",
-    "legi": ["cuvant-cu-gust", "concret"],
+    "legi": ["cuvant-cu-gust", "eticheta-savuroasa", "concret"],
     "unde": ["text", "clip", "pagina"],
-    "grija": "Scrii doar ce ai simțit tu."
+    "grija": "Scrii doar ce ai simțit tu.",
+    "cand": [
+      "mancar",
+      "paine",
+      "prajit",
+      "cafea",
+      "miere",
+      "branz",
+      "vinul",
+      "vinuri",
+      "gust",
+      "miros",
+      "parfum",
+      "crem",
+      "ceai",
+      "fruct",
+      "legum",
+      "textil",
+      "lana",
+      "meniu",
+      "etichet"
+    ]
   },
   {
     "id": "pretul-langa-pierdere",
     "moment": "vrea",
-    "miscare": "Arată paguba pe care o plătește deja, cu ceva ce se vede sau se atinge, și pune prețul tău chiar lângă ea.",
-    "in_cap": "Judecăm un preț după ce stă lângă el. Iar o pagubă care nu se vede pare mică, până o prinde cu mâna lui.",
+    "miscare": "Arată paguba pe care o plătește deja, cu ceva ce se vede sau cu o socoteală pe care o face el, și pune prețul tău chiar lângă ea.",
+    "in_cap": "Judecăm un preț după ce stă lângă el. O pagubă nevăzută pare mică, până o prinde cu mâna lui, iar cifra pusă de el nu i se pare truc.",
     "moale": "Înlocuim garnituri de frigider. Reduceți consumul de energie și prelungiți viața aparatului.",
     "tare": "Prinde o hârtie de zece lei în ușa frigiderului și trage. A ieșit ușor? Pe acolo iese și frigul, pe banii tăi. Garnitura nouă: 70 de lei, o dată.",
-    "legi": ["prospect", "disponibilitate"],
+    "legi": ["prospect", "disponibilitate", "ancorare"],
     "unde": ["clip", "text", "poza", "pagina", "discutie"],
-    "grija": "Fă tu proba întâi. Nu scrii cât economisește dacă n-ai măsurat."
+    "grija": "Fă tu proba întâi. Nu scrii cât economisește dacă n-ai măsurat. Dacă îi iese mai ieftin fără tine, i-o spui.",
+    "cand": ["pret", "lei", "euro", "costa", "econom", "consum", "factur", "abonament"]
+  },
+  {
+    "id": "reparatia-care-strica",
+    "moment": "vrea",
+    "miscare": "Pornește de la un necaz mic din casa lui și lasă fiecare reparație să strice altceva. Între pași merge „tocmai de aceea”, nu „apoi”.",
+    "in_cap": "Își vede casa, râde și vrea să se oprească odată. De aici, pe cine cheamă vine de la sine.",
+    "moale": "Micile defecțiuni din instalație trebuie rezolvate la timp.",
+    "tare": "Picura robinetul. L-ai strâns bine și s-a dus garnitura. Ai închis apa pe toată casa, iar mașina de spălat s-a oprit plină, cu ușa blocată. Înăuntru e cămașa ta de mâine.",
+    "legi": ["rasturnari", "transport-narativ", "auto-referinta"],
+    "unde": ["text", "clip"],
+    "grija": "Doar ce chiar se poate întâmpla, fără să râzi de el. În reclamă, spui repede ce vinzi."
+  },
+  {
+    "id": "noi-doi-atunci",
+    "moment": "vrea",
+    "miscare": "La ceva de dăruit, leagă lucrul de o întâmplare pe care o au doi oameni împreună, nu de „ceva drăguț”. Un amănunt, nu tot trecutul.",
+    "in_cap": "Își aduce aminte de el și de celălalt. Are, în sfârșit, un motiv să-i scrie.",
+    "moale": "Cadoul perfect pentru cei dragi, cu ocazia sărbătorilor.",
+    "tare": "Cine trișa la „Nu te supăra, frate”, tu sau fratele tău? Trimite-i jocul acasă, fără bilet. Te sună el. O să zică tot că tu.",
+    "legi": ["dorul-de-altadata", "pretextul-bun"],
+    "unde": ["text", "clip", "poza", "discutie"],
+    "grija": "Nu faci pe nimeni să se simtă vinovat că n-a sunat.",
+    "cand": [
+      "cadou",
+      "darui",
+      "daruri",
+      "sarbator",
+      "craciun",
+      "aniversar",
+      "ziua de nastere",
+      "zi de nastere",
+      "martisor",
+      "amintir",
+      "felicitar",
+      "nunta",
+      "botez",
+      "de paste",
+      "la paste"
+    ]
   },
   {
     "id": "loc-gol-in-jur",
@@ -228,7 +408,52 @@
     "tare": "Un singur inel și nimic în jur. Lumina vine dintr-o parte și se văd urmele de ciocan. Dedesubt, mic, dar citeț: „Bătut de Ilie, la Sibiu. 120 de lei.”",
     "legi": ["vitrina-aerisita", "marime-si-centru"],
     "unde": ["poza", "pagina"],
-    "grija": "La lucruri scumpe sau de cadou. La cele ieftine, golul pare rămășiță."
+    "grija": "La lucruri scumpe sau de cadou. La cele ieftine, golul pare rămășiță.",
+    "cand": [
+      "bijuteri",
+      "cadou",
+      "de lux",
+      "design",
+      "colecti",
+      "lucrat manual",
+      "ceramic",
+      "un ceas",
+      "ceasuri"
+    ]
+  },
+  {
+    "id": "auzi-lucrul",
+    "moment": "vrea",
+    "miscare": "Taie muzica pe clipa în care se lucrează. Filmează o dată doar pentru sunet, cu telefonul la o palmă, și pune-l exact pe gest.",
+    "in_cap": "Aude coaja, fermoarul, capacul și parcă îl are în mână. La o reclamă lentă, cu sunetele lucrului, pofta de cumpărat a fost puțin mai mare.",
+    "moale": "Clip cu un sertar de bucătărie, melodie veselă, textul „Amortizoare de calitate”.",
+    "tare": "Liniște. Un deget împinge sertarul plin cu farfurii. Se aude un „fff” moale și niciun clinchet. Abia apoi vocea: „Doarme copilul.”",
+    "legi": ["sunetul-lucrului"],
+    "unde": ["clip"],
+    "grija": "Sunetul e al lucrului tău, nu unul mai plin, luat din altă parte. Fără șoaptă: în teste a plăcut mai puțin."
+  },
+  {
+    "id": "unul-scos-din-cutie",
+    "moment": "vrea",
+    "miscare": "Scoate unul din cutie și pune-l la înălțimea mâinii, cu un îndemn de trei vorbe. Pe internet, întreabă-l unde l-ar pune acasă.",
+    "in_cap": "Ce a ținut în mână, fie și în gând, i se pare un pic al lui.",
+    "moale": "Vă rugăm să nu atingeți produsele expuse.",
+    "tare": "Pe masă, în fața vitrinei, un singur castron. Lângă el, un bilețel: „Ridică-l. E mai greu decât pare.”",
+    "legi": ["pipaitul-marfii"],
+    "unde": ["discutie", "poza", "pagina"],
+    "grija": "Nu-l face dator fiindcă l-a atins. Pofta a crescut, dar la cumpărat pe bani adevărați diferența a dispărut.",
+    "cand": [
+      "targ",
+      "taraba",
+      "raft",
+      "vitrina",
+      "tejghea",
+      "ceramic",
+      "jucari",
+      "lemn",
+      "piata",
+      "magazinul nostru"
+    ]
   },
   {
     "id": "cuvantul-prea-tare",
@@ -237,9 +462,9 @@
     "in_cap": "O vorbă umflată, odată prinsă, poate trece drept minciună, iar după o minciună te crede mai greu, chiar dacă apoi te porți corect.",
     "moale": "Curs intensiv: vorbești engleza fluent în 30 de zile.",
     "tare": "După o lună te duci la recepție și spui în engleză că n-ai apă caldă. Omul te înțelege din prima. La telefon încă te încurci.",
-    "legi": ["remanenta-amagirii", "cunoastere-persuasiunii"],
+    "legi": ["remanenta-amagirii", "cunoastere-persuasiunii", "nu-stim-sigur"],
     "unde": ["text", "clip", "pagina", "discutie"],
-    "grija": "Cobori lauda, nu scena: „se poate” în prima frază înmoaie tot."
+    "grija": "Cobori lauda, nu scena: „se poate” în prima frază înmoaie tot. Un interval adevărat, „2 până la 4 zile”, nu e slăbiciune și rămâne întreg."
   },
   {
     "id": "proba-de-acasa",
@@ -261,7 +486,19 @@
     "tare": "Pe 3 martie am aprins zece becuri în atelier și nu le-am mai stins. Nouă ard și azi. Al zecelea e pe raft. Am scris pe el ziua în care s-a ars.",
     "legi": ["mai-multe-dovezi", "minus-recunoscut"],
     "unde": ["text", "clip", "poza", "pagina", "discutie"],
-    "grija": "Numai probe făcute. La studiul altuia, spui câți oameni și cine l-a făcut."
+    "grija": "Numai probe făcute. La studiul altuia, spui câți oameni și cine l-a făcut.",
+    "cand": ["test", "proba", "incerc", "masurat", "studi", "rezist", "garanti"]
+  },
+  {
+    "id": "proba-care-cedeaza",
+    "moment": "crede",
+    "miscare": "Fă aceeași probă de trei ori, tot mai grea. La fiecare treaptă se întâmplă altceva: ține, se lasă, crapă. Spune și unde cedează.",
+    "in_cap": "Pariază pe treapta următoare, iar când vede unde se rupe, te crede mai ușor la restul.",
+    "moale": "Raftul nostru este extrem de rezistent.",
+    "tare": "Un sac de ciment: raftul nici nu-l simte. Trei: s-a lăsat cât un deget. Șase: ai auzit? A plesnit șurubul. Tu pune pe el două și dormi liniștit.",
+    "legi": ["mai-multe-dovezi", "minus-recunoscut"],
+    "unde": ["clip", "text", "pagina"],
+    "grija": "Proba e făcută de-adevăratelea. Nu spui dinainte câte trepte sunt."
   },
   {
     "id": "minusul-spus-primul",
@@ -275,6 +512,17 @@
     "grija": "Aduce încredere, nu sigur și vânzări. Nu ascunde un minus mare după unul mic."
   },
   {
+    "id": "o-sa-ziceti-ca",
+    "moment": "crede",
+    "miscare": "Spune tu obiecția pe care o are deja în cap, cu vorbele lui, dă-i dreptate o clipă, apoi pune faptul lângă ea.",
+    "in_cap": "Era gata să se certe cu tine și i-ai luat vorba din gură. Acum ascultă ce răspunzi.",
+    "moale": "Casele noastre din lemn respectă toate normele de siguranță la incendiu.",
+    "tare": "„Casă de lemn? Arde.” Da, arde. Dar grinda groasă face întâi o coajă de cărbune, iar miezul ține acoperișul mai departe. Fierul, la aceeași căldură, se înmoaie.",
+    "legi": ["inoculare", "minus-recunoscut"],
+    "unde": ["clip", "pagina", "text", "discutie"],
+    "grija": "Obiecția e una pe care chiar ai auzit-o. Una inventată, ușoară, se simte."
+  },
+  {
     "id": "omul-care-era-acolo",
     "moment": "crede",
     "miscare": "Dă vorba celui care a fost acolo sau folosește lucrul zi de zi. Întreabă-l ce a ținut în mână, ce a auzit, ce a mirosit.",
@@ -283,7 +531,18 @@
     "tare": "Petrică are 78 de ani și încă ține fluierul în vestă. Cu el a dat plecarea la ultimul tren. Iese pe peron și suflă o dată. Se ridică doar un câine.",
     "legi": ["faima-singura", "cuvant-cu-gust"],
     "unde": ["clip", "text", "poza", "pagina"],
-    "grija": "Omul există și e de acord. Dacă e plătit, rudă sau angajat, spune de la început."
+    "grija": "Omul există și e de acord. Dacă e plătit, rudă sau angajat, spune de la început.",
+    "cand": [
+      "istori",
+      "batran",
+      "documentar",
+      "satul",
+      "satului",
+      "martor",
+      "amintir",
+      "pe vremuri",
+      "povestea"
+    ]
   },
   {
     "id": "cati-si-cine",
@@ -292,9 +551,10 @@
     "in_cap": "Când nu știe ce să aleagă, se uită la ce au ales alții: ei au încercat înaintea lui.",
     "moale": "Cea mai populară grupă de dans pentru adulți din oraș.",
     "tare": "Joia vin la dans 14 perechi. Nouă dintre ele nu mai dansaseră de la nunta lor. Voi de când n-ați mai dansat?",
-    "legi": ["cele-mai-cerute", "norme-dovada"],
+    "legi": ["cele-mai-cerute", "auto-referinta"],
     "unde": ["text", "pagina", "clip", "discutie"],
-    "grija": "Numărat pe bune. Dacă mulți greșesc, nu spune câți: greșeala ar părea normală."
+    "grija": "Numărat pe bune. Dacă vin doi-trei, nu spui câți. Dacă mulți greșesc, nici atât: greșeala ar părea normală.",
+    "cand": ["client", "cursant", "membri", "participant", "popular", "cautat", "comenzi", "abonat"]
   },
   {
     "id": "raspunsul-sub-recenzie",
@@ -305,7 +565,54 @@
     "tare": "Ați așteptat o oră, așa e. Îmi pare rău. Am luat un câine lovit de mașină peste programarea dumneavoastră și nu v-am spus. De luni țin ora 13 liberă pentru urgențe. Ana, medic veterinar",
     "legi": ["plangere-ascultata", "eu-nu-noi", "recenzia-rea"],
     "unde": ["pagina", "discutie"],
-    "grija": "Ca medic, nu confirmi public că cineva ți-e pacient."
+    "grija": "Ca medic, nu confirmi public că cineva ți-e pacient.",
+    "cand": ["recenzi", "review", "stele", "plange", "reclamati", "nemultumit"]
+  },
+  {
+    "id": "partea-ta-langa-ai",
+    "moment": "crede",
+    "miscare": "Când ai folosit AI, spune-o scurt și pune lângă ea ce ai făcut tu, cu mâna ta.",
+    "in_cap": "Vrea să știe că e un om acolo. Când îi vede munca, vorba „AI” îl răcește mai puțin.",
+    "moale": "Imagine generată cu inteligență artificială.",
+    "tare": "Fundalul e făcut cu AI. Cămașa, nu: am cusut-o eu, în unsprezece seri. La mâneca stângă se vede unde am adormit.",
+    "legi": ["efortul-din-spate", "eticheta-ai"],
+    "unde": ["poza", "clip", "text", "pagina"],
+    "grija": "Eticheta rămâne la vedere, unde o cere legea. Spui ce ai făcut, nu de ce ai folosit AI.",
+    "cand": [
+      "inteligenta artificiala",
+      "chatgpt",
+      "midjourney",
+      "facut cu ai",
+      "facuta cu ai",
+      "facute cu ai",
+      "generat cu",
+      "generata cu",
+      "generate cu",
+      "cu ajutorul ai"
+    ]
+  },
+  {
+    "id": "pasii-dintre",
+    "moment": "crede",
+    "miscare": "Între „înainte” și „după” pune doi pași de pe drum, din același loc, cu ora sau ziua scrisă pe fiecare.",
+    "in_cap": "Două poze i se par trucate. Când vede și drumul, crede mai ușor că s-a întâmplat.",
+    "moale": "Canapea: înainte și după curățare. Rezultat garantat.",
+    "tare": "Patru poze, același colț de canapea. „9:10, cafeaua.” „9:40, după prima trecere: încă se vede.” „11:00, udă.” „A doua zi, uscată.”",
+    "legi": ["etape-fotografiate"],
+    "unde": ["poza", "clip", "pagina", "text"],
+    "grija": "Pașii nu se fac din aceeași poză, cu filtre sau AI. La slăbit și la piele, multe rețele nu lasă „înainte și după”.",
+    "cand": [
+      "inainte si dupa",
+      "curat",
+      "renov",
+      "recondition",
+      "restaur",
+      "vopsi",
+      "tapit",
+      "gradin",
+      "transform",
+      "repar"
+    ]
   },
   {
     "id": "da-ul-care-porneste-ceva",
@@ -338,7 +645,8 @@
     "tare": "Bună, Irina. Ieri ai întrebat de ghetele maro. Sunt lângă raft acum. Ce număr să caut?",
     "legi": ["pozitie-seriala", "taie-randuri"],
     "unde": ["discutie", "text"],
-    "grija": "Doar după ce i-ai răspuns pe loc și a tăcut. La mesaje pentru mulți, dezabonarea rămâne, mai sus."
+    "grija": "Doar după ce i-ai răspuns pe loc și a tăcut. La mesaje pentru mulți, dezabonarea rămâne, mai sus.",
+    "cand": ["mesaj", "sms", "whatsapp", "mail", "raspun", "ofert", "client"]
   },
   {
     "id": "ultima-zi-buna",
@@ -349,7 +657,20 @@
     "tare": "De Crăciun, colindul îl cântă copilul sau îl pui tot de pe telefon? La pian se învață în șase lecții, una pe săptămână. Numără înapoi: începe până pe 10 noiembrie.",
     "legi": ["scarcitate", "auto-referinta"],
     "unde": ["text", "clip", "discutie"],
-    "grija": "Socoteala trebuie să iasă. Termenul inventat e interzis."
+    "grija": "Socoteala trebuie să iasă. Termenul inventat e interzis.",
+    "cand": [
+      "inscrier",
+      "inscri",
+      "termen",
+      "pana pe",
+      "ultima zi",
+      "ultimele",
+      "craciun",
+      "sezon",
+      "rezerv",
+      "de paste",
+      "la paste"
+    ]
   },
   {
     "id": "iesirea-langa-buton",
@@ -360,7 +681,8 @@
     "tare": "Ia blugii acasă și stai jos în ei. Te strâng? Ai o lună să-i bagi înapoi în pungă. Trimitem curierul, plătim noi, și în trei zile ai banii.",
     "legi": ["retur-usor", "aversiune-pierdere"],
     "unde": ["pagina", "text", "discutie"],
-    "grija": "Cele 14 zile sunt dreptul lui, nu le lăuda ca pe un cadou."
+    "grija": "Cele 14 zile sunt dreptul lui, nu le lăuda ca pe un cadou.",
+    "cand": ["retur", "garanti", "comand", "curier", "livrar", "magazin online"]
   },
   {
     "id": "cand-se-intampla-asta",
@@ -371,7 +693,8 @@
     "tare": "Pui apa de ceai și deschizi culegerea de mate. Un exercițiu, până fierbe. A fiert? Ai scăpat pe azi.",
     "legi": ["intentii-implementare", "obicei"],
     "unde": ["text", "clip", "discutie"],
-    "grija": "Doar la ce vrea și el. Planul bate uitarea, nu lipsa de chef."
+    "grija": "Doar la ce vrea și el. Planul bate uitarea, nu lipsa de chef.",
+    "cand": ["obicei", "zilnic", "in fiecare", "exerci", "antren", "invat", "rutin"]
   },
   {
     "id": "doua-si-o-intrebare",
@@ -382,7 +705,9 @@
     "tare": "Mergi cu mașina? Ia-l pe ăsta, stai în picioare în el. Îl cari în spate? Ăsta, are două kile. Celelalte 12 sunt pe site, de la cel mai ieftin.",
     "legi": ["protocol-optiuni"],
     "unde": ["discutie", "pagina", "poza"],
-    "grija": "Dacă îi ajunge cel ieftin, îi spui."
+    "grija": "Dacă îi ajunge cel ieftin, îi spui.",
+    "cand": ["model", "variant", "alege", "aleg", "tipuri", "feluri", "pachet", "marimi"],
+    "intai": ["poza"]
   },
   {
     "id": "dupa-pericol-gestul",
@@ -393,7 +718,21 @@
     "tare": "Ai băgat o cârpă în grila de la bucătărie, să nu tragă? Fără aer, flacăra scoate monoxid. N-are miros, nu-l simți. Du-te și scoate cârpa. Te aștept.",
     "legi": ["apel-frica"],
     "unde": ["text", "clip"],
-    "grija": "Doar un pericol adevărat, spus cât e. Nu vinde cu frica."
+    "grija": "Doar un pericol adevărat, spus cât e. Nu vinde cu frica.",
+    "cand": [
+      "pericol",
+      "atenti",
+      "risc",
+      "incendi",
+      "gaze",
+      "accident",
+      "siguranta",
+      "avertiz",
+      "otrav",
+      "inec",
+      "curentul",
+      "electrocut"
+    ]
   },
   {
     "id": "biletul-de-pe-clanta",
@@ -404,7 +743,39 @@
     "tare": "Un carton agățat de clanță: „La parter doarme Ilinca. Are doi ani. Închide încet.”",
     "legi": ["modelul-fogg", "control-executiv"],
     "unde": ["poza", "text"],
-    "grija": "Omul e adevărat și ai voie să-i pui numele. Rogi, nu cerți."
+    "grija": "Omul e adevărat și ai voie să-i pui numele. Rogi, nu cerți.",
+    "cand": [
+      "afis",
+      "rugam",
+      "va rog",
+      "nu lasa",
+      "blocul",
+      "la bloc",
+      "din bloc",
+      "scara blocului"
+    ]
+  },
+  {
+    "id": "ora-la-care-te-tii",
+    "moment": "face",
+    "miscare": "În locul lui „în cel mai scurt timp” scrie ora sau ziua la care te ții. Dacă se schimbă ceva, scrii tu primul.",
+    "in_cap": "Cu o oră în minte așteaptă, probabil, mai liniștit. Dar când timpul anunțat a fost prea lung, mai mulți au renunțat.",
+    "moale": "Vă vom contacta în cel mai scurt timp posibil.",
+    "tare": "„Vă scriu prețul până la două. Dacă nu l-am aflat până atunci, vă scriu la două că încă nu-l am.”",
+    "legi": ["asteptare-anuntata"],
+    "unde": ["text", "discutie", "pagina"],
+    "grija": "Spui timpul adevărat, nu unul mai scurt ca să rămână.",
+    "cand": [
+      "livr",
+      "termen",
+      "astept",
+      "revin cu",
+      "raspund",
+      "comand",
+      "programar",
+      "cat dureaza",
+      "gata"
+    ]
   },
   {
     "id": "caldura-adevarata",
@@ -415,7 +786,8 @@
     "tare": "Vara trecută ați zis că la masa 6 vă bate soarele în ochi. Aveați dreptate. Am pus umbrelă. Vă țin masa duminică?",
     "legi": ["concret", "capete-calde", "personalizare-vizibila"],
     "unde": ["discutie", "text"],
-    "grija": "Nu știi nimic despre el? „N-ați mai trecut din vară” e cald și adevărat."
+    "grija": "Nu știi nimic despre el? „N-ați mai trecut din vară” e cald și adevărat.",
+    "cand": ["client", "revin", "fidel", "multum"]
   },
   {
     "id": "locul-pe-nume",
@@ -448,7 +820,8 @@
     "tare": "„Câtă miere face o albină în toată viața ei? Zi.” Două secunde de liniște. Apoi o linguriță, de aproape, cu un strop pe fund. „Atât.”",
     "legi": ["ghicitul-prealabil"],
     "unde": ["clip", "text", "pagina", "discutie"],
-    "grija": "Ține prețul departe: ce stă lipit de întrebare se poate pierde."
+    "grija": "Ține prețul departe: ce stă lipit de întrebare se poate pierde.",
+    "intai": ["clip"]
   },
   {
     "id": "omul-arata-cat",
@@ -484,6 +857,17 @@
     "grija": "Trimis mai departe nu înseamnă vândut, deci spui și ce vinzi."
   },
   {
+    "id": "i-l-trimit-lui",
+    "moment": "ramane",
+    "miscare": "Alege omul care îl primește și pune în text fraza în care cel care trimite îl recunoaște. Nu cere tu trimiterea.",
+    "in_cap": "Îi vine în minte cineva anume, iar vorba e gata scrisă. Mai rămâne doar să apese.",
+    "moale": "Trimite acest clip unui prieten care are nevoie de el!",
+    "tare": "Tata nu merge la doctor. Merge „să vadă ce zice farmacista”. Dacă știi unul, farmacia din colț îi ia tensiunea joi, fără programare.",
+    "legi": ["cui-ii-pasa", "auto-referinta"],
+    "unde": ["clip", "text", "poza"],
+    "grija": "Tachinare cu drag, nu rușine. Facebook și Instagram arată mai rar ce cere distribuiri."
+  },
+  {
     "id": "amanuntul-care-revine",
     "moment": "ramane",
     "miscare": "La film, serie sau discurs, alege un amănunt mic și adu-l înapoi de două-trei ori, la distanță, de fiecare dată cu alt înțeles.",
@@ -492,6 +876,53 @@
     "tare": "Filmul începe la șase, cu sirena minei. La jumătate, mina e închisă și nea Ghiță tot la șase se trezește. La sfârșit e iar șase. Stă pe marginea patului și ascultă. Nu sună nimic.",
     "legi": ["protocol-spatiare", "saturatia-reclamei"],
     "unde": ["clip", "text"],
-    "grija": "Repeți un amănunt adevărat, nu o părere ca să pară dovedită."
+    "grija": "Repeți un amănunt adevărat, nu o părere ca să pară dovedită.",
+    "cand": ["film", "serie", "episod", "discurs", "documentar"]
+  },
+  {
+    "id": "numele-pe-rand",
+    "moment": "ramane",
+    "miscare": "În reclama pe care o poate sări, numele tău apare scurt, de mai multe ori, pe lucruri din cadru, nu mare, la sfârșit.",
+    "in_cap": "Cine pleacă devreme l-a văzut deja. Iar sigla ținută mult pe ecran îi face pe mai mulți să sară.",
+    "moale": "Treizeci de secunde de poveste, apoi ecran negru cu sigla și „Te așteptăm!”.",
+    "tare": "Numele pe cutia care se deschide, pe șorțul celui care toarnă, pe ușa la care bate curierul. De trei ori, câte o clipă. Nimeni nu-l strigă.",
+    "legi": ["sigla-pe-rand"],
+    "unde": ["clip"],
+    "grija": "Dacă e plătit, o spui de la început. La un clip făcut să fie trimis altora, numele vine la urmă.",
+    "cand": ["reclam", "spot", "campani", "brand"]
+  },
+  {
+    "id": "multumesc-ca-ai-asteptat",
+    "moment": "ramane",
+    "miscare": "După o întârziere mică, mulțumește-i că a avut răbdare și spune-i când e gata. „Scuze” păstrezi pentru ce l-a costat.",
+    "in_cap": "Mulțumirea vorbește de răbdarea lui, scuza, de greșeala ta. După o așteptare mică, oamenii au fost mai mulțumiți când li s-a mulțumit.",
+    "moale": "Ne cerem scuze pentru întârziere și pentru eventualele neplăceri create.",
+    "tare": "„Mulțumesc că ați avut răbdare până azi. Rochia e pe umeraș, călcată. Vă aștept până la șapte.”",
+    "legi": ["recunostinta-comerciala"],
+    "unde": ["text", "discutie"],
+    "grija": "Dacă a pierdut bani, timp mult sau sănătate, spui întâi că e vina ta și ce repari.",
+    "cand": ["intarzi", "rabdare", "scuze", "scuza", "amanat", "a asteptat", "asteptarea"]
+  },
+  {
+    "id": "numele-si-ceva-de-vazut",
+    "moment": "ramane",
+    "miscare": "În vorba de pe firmă sau de pe mașină pune numele tău și un lucru care se vede, nu o laudă.",
+    "in_cap": "Vorbele obișnuite plac și se uită. Numele, lângă un lucru pe care îl vede, se ține minte mai bine.",
+    "moale": "Calitate și tradiție din 1998.",
+    "tare": "Pe duba instalatorului: „Curge? Sună-l pe Nelu.”",
+    "legi": ["deviza-memorabila"],
+    "unde": ["text", "poza", "clip"],
+    "grija": "Când vrei un clic acum, scrie cu vorbele cele mai simple și lasă numele în siglă.",
+    "cand": [
+      "slogan",
+      "deviza",
+      "motto",
+      "duba",
+      "pe masina",
+      "firma de pe strada",
+      "radio",
+      "tricou",
+      "banner"
+    ]
   }
 ]

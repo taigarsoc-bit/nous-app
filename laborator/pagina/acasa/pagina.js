@@ -184,21 +184,30 @@ const hNextAsk = (ref) =>
       .filter(Boolean)
       .join(" "),
   );
+/* un exemplu sau o cerere din listă, în căsuță; nu șterge ce a scris omul. scrie = mai are de pus ceva el, deci tastatura e bună */
+function hPuneCerere(text, note, scrie) {
+  const box = $("#hText"),
+    own = box.value.trim(),
+    known = [...H_TRY.map((x) => x.t), ...STIE.flatMap((g) => g.ce.map((x) => stiePune(x).trim()))];
+  if (hIn.imgs.length || hIn.video || (own && !known.includes(own)))
+    hNote("Ai deja ceva în căsuță. Trimite-l sau șterge-l, apoi alege de aici.");
+  else {
+    box.value = text;
+    hFit();
+    hNote(note);
+  }
+  /* pe telefon, tastatura ar acoperi butonul „Trimite” */
+  if (scrie || matchMedia("(pointer: fine)").matches) {
+    box.focus({ preventScroll: true });
+    box.setSelectionRange(box.value.length, box.value.length);
+  }
+  hToTop();
+}
 const H_DO = {
-  hTry(i) {
-    const box = $("#hText"),
-      own = box.value.trim();
-    /* exemplul nu șterge ce a scris omul */
-    if (hIn.imgs.length || hIn.video || (own && !H_TRY.some((x) => x.t === own)))
-      hNote("Ai deja ceva în căsuță. Trimite-l sau șterge-l, apoi încearcă exemplul.");
-    else {
-      box.value = H_TRY[i].t;
-      hFit();
-      hNote("Apasă „Trimite” sau schimbă textul cum vrei.");
-    }
-    /* pe telefon, tastatura ar acoperi butonul „Trimite” */
-    if (matchMedia("(pointer: fine)").matches) box.focus({ preventScroll: true });
-    hToTop();
+  hTry: (i) => hPuneCerere(H_TRY[i].t, "Apasă „Trimite” sau schimbă textul cum vrei."),
+  hCere(at) {
+    const x = stieCare(at);
+    if (x) hPuneCerere(stiePune(x), stieNota(x), true);
   },
   hOut(i) {
     const x = i === "video" ? hIn.video : hIn.imgs.splice(+i, 1)[0];
@@ -236,6 +245,25 @@ const H_DO = {
     }
     hToTop();
     hSend(ask, { fel: "intrebare", despre: b.dataset.hRef || "" });
+  },
+  /* o treabă pornită dintr-un buton, cu materialul de lângă el */
+  hJob(at, b) {
+    const i = at.indexOf(":"),
+      fel = at.slice(0, i),
+      src = hJobSrc(at.slice(i + 1)),
+      x = src && H_TREBI.get(fel)?.din?.(src, b);
+    if (!x) return;
+    hToTop();
+    hSend(x.om, { fel: "intrebare", despre: src.despre, job: { fel, want: x.want } });
+  },
+  /* un buton din ce arată o treabă: rămâne în același mesaj */
+  tr: hTreabaApasa,
+  pub: pubAlege,
+  car: carFa,
+  pubCopy: (t, b) => adCopy(b, t, ""),
+  /* „Caută cine a mai făcut-o”, sub o idee */
+  hCauta(at) {
+    hIdeiCauta(at);
   },
   hCopy(ref, b) {
     const c = fEarly(ref) || hCardOf(ref),
@@ -290,6 +318,14 @@ const H_DO = {
         v,
         gaps ? ` Mai ai ${adN(gaps, "un loc de completat", "locuri de completat")}.` : "",
       );
+  },
+  /* ce n-are omul de completat iese din text, cu propoziția lui; încă o apăsare le aduce înapoi */
+  hGolFara(at) {
+    const [n, k] = at.split(":"),
+      t = hTurnOf(n);
+    if (!golPune(t, +k, (x) => (x.fara = !x.fara))) return;
+    hSave(t);
+    hKeepFocus(() => hDrawTurn(t));
   },
   /* varianta din chat trece prin același filtru ca materialul despre care s-a vorbit */
   hVrun(at, b) {
@@ -350,12 +386,45 @@ const H_DO = {
     hFit();
     hAgain(t);
   },
+  /* un clip fără vorbe se judecă după imagini */
+  hTacut(n) {
+    const t = hTurnOf(n),
+      box = $("#hText");
+    if (!t) return;
+    if (box.value.trim() === t.om) box.value = "";
+    /* videoul se întorsese în căsuță; acum se judecă acesta, deci nu mai așteaptă acolo */
+    if (hIn.video && hIn.video.file === H.files.get(t.n)?.video?.file) {
+      URL.revokeObjectURL(hIn.video.url);
+      hIn.video = null;
+      hThumbs();
+    }
+    hTacut(t);
+    hFit();
+    hAgain(t);
+  },
   hKeep(n, b) {
     const t = hTurnOf(n);
     /* oprit de tot, butonul ar pierde focusul; iar dacă salvarea pică, se mai apasă o dată */
     if (!t || b.ariaDisabled) return;
     b.ariaDisabled = "true";
     hKeepIt(t, true).finally(() => (b.ariaDisabled = null));
+  },
+  hMine(n, b) {
+    const t = hTurnOf(n);
+    if (!t || b.ariaDisabled) return;
+    b.ariaDisabled = "true";
+    hKeepIt(t, true, true).finally(() => (b.ariaDisabled = null));
+  },
+  eu(t, b) {
+    if (b.ariaDisabled) return;
+    b.ariaDisabled = "true";
+    euScoate(t)
+      .then(() => ($("#lnMsg").textContent = "Am scos-o."))
+      .catch((err) => {
+        b.ariaDisabled = null;
+        $("#lnMsg").textContent =
+          `Nu s-a scos: ${err?.message || err?.code || "baza nu răspunde"}.`;
+      });
   },
   hDrop(n) {
     const t = hTurnOf(n);
@@ -409,6 +478,20 @@ document.addEventListener("submit", (e) => {
   e.preventDefault();
   const ref = f.dataset.fPune;
   fSend(ref, f.dataset.k, f.elements.v.value).then(() => hNextAsk(ref));
+});
+/* cât scrie omul într-o căsuță de sub text, textul de deasupra se umple singur; se salvează când iese din ea */
+document.addEventListener("input", (e) => {
+  const b = e.target.closest?.("[data-h-gol]");
+  if (!b) return;
+  const [n, k] = b.dataset.hGol.split(":"),
+    x = golPune(hTurnOf(n), +k, (y) => {
+      y.pus = { ...y.pus, [b.dataset.loc]: golVal("", b.value) };
+    });
+  if (x) b.closest(".goluri").previousElementSibling.innerHTML = hGaps(x.t);
+});
+document.addEventListener("change", (e) => {
+  const t = e.target.closest?.("[data-h-gol]") && hTurnOf(e.target.dataset.hGol.split(":")[0]);
+  if (t) hSave(t);
 });
 document.addEventListener("click", (e) => {
   const b = e.target.closest(H_SEL),
@@ -523,13 +606,32 @@ function hTries() {
       "try",
     ),
   ).join("");
+  const stie = stieHtml();
+  $("#hStie").hidden = !stie;
+  $("#hStie > div").innerHTML = stie;
 }
 hTries();
 
 /* ---------- pornirea ---------- */
 /* boot() o cheamă când se știe ce are pagina: Claude, baza de date, amândouă sau nimic */
+/* Cât omul citește pagina, Nous învață ce i-ar cere prima întrebare: câte o bucată, între două atingeri. Sunt mii de
+   întrebări-model; luate toate deodată, ar ține telefonul pe loc câteva secunde. Dacă omul întreabă mai repede, restul se
+   învață atunci. */
+let hInvata = false;
+function hDinTimp() {
+  if (hInvata) return;
+  hInvata = true;
+  const amana = (f) =>
+      window.requestIdleCallback ? requestIdleCallback(f, { timeout: 500 }) : setTimeout(f, 50),
+    pas = () => {
+      if (qWarm() || (LAZI.length > 0 && lzElev().elev.step()) || hLegiDinTimp()) amana(pas);
+      else hInvata = false;
+    };
+  setTimeout(() => amana(pas), 700);
+}
 function hStart() {
   hBlind = !S.sample;
+  hDinTimp();
   $("#hFile").parentElement.hidden = hBlind;
   /* fără bază nu se ține minte nimic, deci n-are ce să se adune aici */
   $("#hPast").hidden = !S.db;
@@ -537,6 +639,9 @@ function hStart() {
   hTries();
   S.capsReady();
   if (!S.db) {
+    S.prb.venit = true;
+    /* fără bază nu e niciun carnet de așteptat: omul află pe loc că aici nu se păstrează */
+    S.car.gata();
     hTalksIn([]);
     return hPassed();
   }
@@ -551,6 +656,10 @@ function hStart() {
         () => take([]),
       );
   hTalksOn(H_PAGE);
+  S.eu.arata = renderLearned;
+  euStart();
+  carStart();
+  prbStart();
   sub("treceri", 60, (L) => {
     S.passed = L;
     S.loaded.treceri = true;

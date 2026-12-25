@@ -244,7 +244,8 @@ export const part1: Entry[] = [
       "Urgență înainte, mai puțin decât promitea în timpul actului, ușurare scurtă, apoi indiciul următor.",
     recognize:
       "Dacă vrei mai tare tocmai când îți place mai puțin, dorința s-a desprins de plăcere.",
-    design: "Taie indiciul, nu doar obiectul. Înlocuiește ritualul.",
+    design:
+      "Scoate din cale semnul care pornește pofta (iconița, sunetul, ora), nu doar lucrul. În locul vechiului gest pune altul.",
     refuse: "Nu aprinde pofta cu semne, ca apoi să vinzi calmantul.",
     limits: "Nu orice dorință intensă e dependență. Despărțirea e semnalul, nu intensitatea.",
     tags: ["wanting", "liking", "berridge", "robinson", "craving", "dependenta", "dopamina"],

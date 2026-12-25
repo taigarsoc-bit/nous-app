@@ -294,6 +294,7 @@ export const batchAdsMeasure: Entry[] = [
       "blestemul-castigatorului",
       "confirmare",
       "ghicitul-titlurilor",
+      "pe-hartie-si-pe-bune",
     ],
     protocols: [
       {

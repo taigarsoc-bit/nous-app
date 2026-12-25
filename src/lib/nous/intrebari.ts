@@ -160,7 +160,20 @@ tin_minte tina_minte tine_minte ramana_in_cap ramane_in_cap uita_tot
 obicei rutina reflex ma_tin_de aman_ amanat
 cafea_pe_zi! pe_zi_sau! pe_luna_sau! regula_lui! +! g_m_! in_cutie! la_set! gura_apa! inchid_oamenii! sunt_oamenii_pe!
 meniu! meniul! meniuri! bucatar!
-feluri_! felurile! sortiment!`
+feluri_! felurile! sortiment!
+genai! chatgpt! generat_ generata_ generate_ avatar
+live_! live_uri! in_direct! transmisiun! inregistrar
+maini_ mainile gestur gesticul
+amintiri copilari nostalg altadata alta_data odinioara traditi
+scumpir! scumpesc! scumpim! maresc_pret! mareste_pret! cresc_pret! cresc_tarif! cresc_abonament! pret_nou! urc_pret!
+personalitat introvert timid psihologic
+ambalaj! cutia! eticheta_produs!
+laud_ laude_ lauda_ laudat modest
+prefera_sa_pastreze pastreaza_produs! pastreze parte_din_bani! jumatate_din_bani!
+ghici ghiceas ghicest banui isi_da_seama
+urgent urgente important importante
+inspir_din promit promisiun interval depinde
+dezabonar! motivul_pentru! de_ce_pleaca! de_ce_renunta!`
   .trim()
   .split("\n")
   .map((row) => row.split(" ").map((word) => ({ start: qStart(word), trade: word.endsWith("!") })));
@@ -220,7 +233,10 @@ const Q_SIDES = `
 6 in_meniu_ din_meniu_ meniul_meu vitrina
 4 la_telefon libe le_ testat_ premium_ abonamente_ video_ filmez_ documentar episod miniatur subtitr naratiun scenari
 4 tiktok_ youtube reels shorts
+5 sa_pastreze ii_las_produsul il_las_sa
+5 genai thumbnail scumpesc scumpim ambalaj live_ cresc_tarif maresc_pret dezabonar
 3 o_reclam incep fac_ scump cu_# saptaman nicio_ doua_ primul_ sun_ cu_un_ mijloc ora_ zic_ca difer emoji reducere_
+4 pizzeri patiseri cofetari brutari florari frizeri cafene pensiun numele_la_ numele_pentru_
 3 facebook_ set_ sponsor rezervat_ intrebari_ simplu pe_poza_ in_cos_ la_curs_
 -3 sa_cumpar oras persoan mei_ dat_ m_a_ daca_am azi_ gasesc parint fata_ atunci cred_ca cum_sa sa_o_ aici_ niste_
 -3 doresc viata_ plec_ faci_ buletin pot_ tata_ am_o_ poti_ barbat medic primar sefului carte_ haine_ dorm_ restaurant
@@ -239,9 +255,47 @@ const Q_SIDES = `
     return { pull: Number(pull), starts: words.map(qStart) };
   });
 
+/** „AI” e și „ai” din „ce ai făcut”. Îl recunoaștem după litere mari, după „AI-ul” și după „făcută cu ai”; din toate iese un
+    singur cuvânt, „genai”. Un mesaj scris tot cu litere mari nu spune nimic despre asta. */
+const qGenAi = (text = "") =>
+  (/\p{Ll}/u.test(text)
+    ? text.replace(/(?<!\p{L})AI(?!\p{L})(?:-(?:ul|ului|uri))?/gu, " genai ")
+    : text
+  )
+    .replace(/inteligen[tț][aăe]i? artificial[aăe]/giu, " genai ")
+    .replace(/(?<!\p{L})ai-?(?:ul|ului)(?!\p{L})/giu, " genai ")
+    .replace(/chat ?gpt|gemini|copilot/giu, " genai chatgpt ")
+    .replace(
+      /(?<=(?:cu|de|prin|un|robot|asistent|generat[aăe]?) )ai(?=\s*(?:$|[?!.,;:)”"]| (?:sau|si|și|pentru|la|in|în|ca|că|e|pe|pare|merge)(?!\p{L})))/giu,
+      " genai ",
+    )
+    // „textele de la ai sună la fel”, „o imagine ai”, „să nu se vadă că e ai”; „de la ai mei” sunt părinții
+    .replace(
+      /(?<=(?:^|\s)de la )ai(?!\p{L})(?!\s+(?:mei|tai|tăi|sai|săi|lui|ei|lor|no[sș]tri|vo[sș]tri)(?!\p{L}))/giu,
+      " genai ",
+    )
+    .replace(
+      /(?<=(?:^|\s)(?:imagin[ei]|imaginil[eo]r?|poz[aăe]|pozele|clip|clipuri|text|texte|(?:c[aă]|mea|meu|mele) (?:e|sunt)) )ai(?=\s*(?:$|[?!.,;:)”"]| (?:de[sș]i|s[aă]|care|pare|arat[aă]|sun[aă])(?!\p{L})))/giu,
+      " genai ",
+    );
+
+/** Prescurtările de pe telefon care nu pot însemna altceva: „dak vb cu clientul”. */
+const Q_SHORT = {
+  vb: "vorbesc",
+  dak: "daca",
+  daka: "daca",
+  daq: "daca",
+  fb: "facebook",
+  msj: "mesaj",
+  nush: "nu stiu",
+  siteu: "site",
+};
+
+const Q_LONG = new Map(Object.entries(Q_SHORT));
+
 /** Textul fără litere mari, diacritice și semne. Un număr devine „##”: contează că e unul, nu cât e. */
 export const qRead = (text = "") =>
-  ` ${text
+  ` ${qGenAi(text)
     .toLowerCase()
     .normalize("NFD")
     .replace(/\p{M}/gu, "")
@@ -257,6 +311,8 @@ export const qRead = (text = "") =>
     .replace(/[„"«] ?!+ ?[”"»]/g, " exclamare ")
     .replace(/[^a-z0-9%+]+/g, " ")
     .trim()
+    .replace(/\bnici (un|o)\b/g, "nici$1")
+    .replace(/[a-z]+/g, (word) => Q_LONG.get(word) ?? word)
     .replace(/\d+/g, (number) => "#".repeat(Math.min(number.length, 4)))} `;
 
 /** Spre vorbele astea se repară o greșeală de tastare: cele de meserie, destul de lungi ca să nu fie confundate. */
@@ -368,12 +424,27 @@ export function asksVerdict(text = "") {
   return asks !== text && [Q_PIECE, Q_VERDICT].every((sign) => sign.test(qRead(asks)));
 }
 
-/** Din ce e făcută o întrebare: ideile, câte două idei care apar împreună și bucățile de patru litere. */
+/** Vorbele din Q_IDEAS, după litera cu care încep: la mii de întrebări-model, să fie căutate toate în fiecare durează prea mult. */
+const Q_BY_LETTER = new Map();
+Q_IDEAS.forEach((words, idea) => {
+  for (const { start } of words) {
+    const letter = start.slice(0, 2);
+    Q_BY_LETTER.set(letter, [...(Q_BY_LETTER.get(letter) ?? []), { start, idea }]);
+  }
+});
+/** Ideile dintr-un text, în ordinea rândurilor din Q_IDEAS. Orice vorbă de acolo începe după un spațiu. */
+function qIdeas(said = "") {
+  const found = new Map();
+  for (let at = said.indexOf(" "); at >= 0; at = said.indexOf(" ", at + 1))
+    for (const { start, idea } of Q_BY_LETTER.get(said.slice(at, at + 2)) ?? [])
+      if (said.startsWith(start, at)) found.set(idea, true);
+  return [...found.keys()].sort((a, b) => a - b);
+}
+/** Din ce e făcută o întrebare: ideile, câte două idei care apar împreună și bucățile de patru litere. Începuturile de cuvinte,
+    puse pe lângă ele, au adus abia câteva legi în plus la întrebări nemaiauzite și au încurcat altele, deci nu sunt aici. */
 function qParts(said = "") {
   const parts = new Map();
-  const ideas = Q_IDEAS.flatMap((words, i) =>
-    words.some(({ start }) => said.includes(start)) ? [i] : [],
-  );
+  const ideas = qIdeas(said);
   ideas.forEach((idea, i) => {
     parts.set(`${idea}`, 2);
     for (const other of ideas.slice(i + 1)) parts.set(`${idea}+${other}`, 1.5);
@@ -389,13 +460,39 @@ const qSize = (worths = [0]) =>
 const Q_HOME = "acasă";
 
 /** Învață întrebările-model și întoarce cât seamănă o întrebare cu ale fiecărei legi: 0 deloc, 1 la fel. */
-export function qLearn(models = askedAbout, home = askedInLife) {
-  const asked = Object.entries({ ...models, [Q_HOME]: home }).flatMap(([law, lines]) =>
+export const qLearn = (questions = askedAbout, home = askedInLife) => qPupil(questions, home).of();
+/** Același învățat, pe bucăți. `step()` mai învață o bucată și spune dacă mai are; `of()` dă ce a învățat, iar dacă n-a apucat
+    tot, termină pe loc. Sunt mii de întrebări: pe un telefon, luate toate la prima întrebare, l-ar ține câteva secunde. */
+export function qPupil(questions = askedAbout, home = askedInLife) {
+  const lessons = qLessons(questions, home);
+  const known = new Map();
+  const step = () => {
+    if (known.has("of")) return false;
+    const { value, done } = lessons.next();
+    if (done) known.set("of", value);
+    return !done;
+  };
+  return {
+    step,
+    of: () => {
+      while (step());
+      return known.get("of");
+    },
+  };
+}
+const Q_BITE = 120;
+function* qLessons(questions = askedAbout, home = askedInLife) {
+  const asked = Object.entries({ ...questions, [Q_HOME]: home }).flatMap(([law, lines]) =>
     lines
       .trim()
       .split(/\s*\n\s*/)
-      .map((line) => ({ law, said: qRead(line), parts: qParts(qRead(line)) })),
+      .map((line) => ({ law, said: line, parts: new Map() })),
   );
+  for (const [i, one] of asked.entries()) {
+    one.said = qRead(one.said);
+    one.parts = qParts(one.said);
+    if (i % Q_BITE === 0) yield;
+  }
   // Întrebările fără lege și cele despre viața cuiva n-au nimic în comun între ele, deci fiecare rămâne singură.
   const alone = (law = "") => !law || law === Q_HOME;
   const shop = asked.filter(({ law }) => law !== Q_HOME);
@@ -411,57 +508,77 @@ export function qLearn(models = askedAbout, home = askedInLife) {
     const size = qSize(heavy.map(({ worth }) => worth));
     return heavy.map(({ part, worth }) => ({ part, worth: worth / size }));
   };
-  // Portretul unei legi e media întrebărilor ei.
+  // Portretul unei legi e media întrebărilor ei; pe lângă el, fiecare întrebare a ei rămâne și singură.
   const portraits = new Map();
-  for (const { law, said, parts } of asked) {
+  const samples = new Map();
+  for (const [i, { law, said, parts }] of asked.entries()) {
+    if (i % Q_BITE === 0) yield;
     const name = alone(law) ? said : law;
     const { portrait } = portraits.get(name) ?? { portrait: new Map() };
-    for (const { part, worth } of weigh(parts))
-      portrait.set(part, (portrait.get(part) ?? 0) + worth);
+    const heavy = weigh(parts);
+    for (const { part, worth } of heavy) portrait.set(part, (portrait.get(part) ?? 0) + worth);
     portraits.set(name, { law, portrait });
+    if (law === Q_HOME) continue;
+    if (!samples.has(law)) samples.set(law, []);
+    samples
+      .get(law)
+      .push({ said, weights: new Map(heavy.map(({ part, worth }) => [part, worth])) });
   }
   for (const { portrait } of portraits.values()) {
     const size = qSize([...portrait.values()]);
     for (const [part, worth] of portrait) portrait.set(part, worth / size);
   }
-  const samples = shop.map(({ law, said, parts }) => ({
-    law,
-    said,
-    weights: new Map(weigh(parts).map(({ part, worth }) => [part, worth])),
-  }));
   const same = new Map(asked.map(({ law, said }) => [said, law]));
+  // Pentru fiecare bucată, în ce portrete apare: o întrebare are vreo șaizeci, deci restul nici nu se mai citesc.
+  const models = [...portraits].map(([name, { law }]) => ({ name, law }));
+  const where = new Map();
+  [...portraits.values()].forEach(({ portrait }, i) => {
+    for (const [part, worth] of portrait) {
+      if (!where.has(part)) where.set(part, []);
+      where.get(part).push([i, worth]);
+    }
+  });
   return (said = "") => {
     const parts = weigh(qParts(said));
+    const scores = models.map(() => 0);
+    for (const { part, worth } of parts)
+      for (const [i, weight] of where.get(part) ?? []) scores[i] += worth * weight;
     const like = (other = new Map()) =>
       parts.reduce((sum, { part, worth }) => sum + worth * (other.get(part) ?? 0), 0);
-    return [...portraits]
-      .map(([name, { law, portrait }]) => ({
+    return models
+      .map(({ name, law }, i) => ({
         law,
         // Întrebarea-model, la cele care n-au lege.
         model: alone(law) ? name : "",
-        close: !alone(law) && same.get(said) === law ? 1 : like(portrait),
+        close: !alone(law) && same.get(said) === law ? 1 : (scores[i] ?? 0),
         // Cât seamănă cu cea mai apropiată întrebare a legii, nu cu media lor.
-        nearest: (fits = (_model = "") => true) =>
-          Math.max(
-            0,
-            ...samples
-              .filter((sample) => sample.law === law && fits(sample.said))
-              .map((sample) => like(sample.weights)),
-          ),
+        nearest: (fits = (_model = "") => true) => {
+          let most = 0;
+          for (const { said: sample, weights } of samples.get(law) ?? [])
+            if (fits(sample)) most = Math.max(most, like(weights));
+          return most;
+        },
       }))
       .sort((a, b) => b.close - a.close);
   };
 }
-/** Se învață o singură dată, la prima întrebare: durează cât o clipită, dar nu la fiecare pornire. */
-const qLearned = new Map();
+/** Se învață o singură dată: din timp, câte puțin (`qWarm`), sau, dacă omul întreabă înainte, pe loc. */
+const qLaws = qPupil();
+/** Mai învață o bucată; spune dacă mai are. Pagina o cheamă cât stă degeaba. */
+export const qWarm = () => qLaws.step();
+/** Un mesaj e cântărit de mai multe ori până iese un răspuns, deci ultimele rămân ținute minte. */
+const qRanked = new Map();
 const qRank = (said = "") => {
-  if (!qLearned.has("legi")) qLearned.set("legi", qLearn());
-  return qLearned.get("legi")(said);
+  if (!qRanked.has(said)) {
+    if (qRanked.size > 40) qRanked.clear();
+    qRanked.set(said, qLaws.of()(said));
+  }
+  return qRanked.get(said);
 };
 
 /** Vorbește despre el, despre ai lui, despre școală, despre un doctor sau despre ce simte. */
 const Q_LIFE =
-  / (?:sot(?:ul|ia|iei|ului)|nevasta|barbatul meu|iubit(?:ul|a)|fata mea|fetita|fiica|fiul|baiatul|baietelul|copil(?:ul|ii|asul)?|mam(?:a|ei|ica)|tata|tatal|parinti(?:i|lor)|bunic(?:a|ul)|frate(?:le)?|sora|priete[a-z]*|sef(?:ul|a|ului)?|coleg[a-z]*|soacr[a-z]*|vecin[a-z]*|profesor[a-z]*|doctor[a-z]*|scoal[a-z]*|facultat[a-z]*|licenta|proiectul (?:de|la|pentru) (?:istorie|romana|geografie|biologie|scoala|facultate)|referat[a-z]*|eseu[a-z]*|compuner[a-z]*|poezi[a-z]*|diriginte|gradinit[a-z]*|examen[a-z]*|interviu[a-z]*|salari[a-z]*|medic(?:ul|ului)|dentist[a-z]*|nunta|botez[a-z]*|politi[ae]|chiri[ae][a-z]*|primari(?:a|ei)|buletin(?:ul)?|tinder|fost(?:ul|a|ei|ului)|ne certam|cearta|m am|ma simt|mi e|imi e|mi am cumparat|am emotii|am pierdut|am datorii|ma tem|ma sperie) /;
+  / (?:sot(?:ul|ia|iei|ului)|nevasta|barbatul meu|iubit(?:ul|a)|fata mea|fetita|fiica|fiul|baiatul|baietelul|copil(?:ul|ii|asul)?|mam(?:a|ei|ica)|tata|tatal|parinti(?:i|lor)|bunic(?:a|ul)|frate(?:le)?|sora|priete[a-z]*|sef(?:ul|a|ului)?|coleg[a-z]*|soacr[a-z]*|vecin[a-z]*|profesor[a-z]*|doctor[a-z]*|scoal[a-z]*|facultat[a-z]*|licenta|proiectul (?:de|la|pentru) (?:istorie|romana|geografie|biologie|scoala|facultate)|referat[a-z]*|eseu[a-z]*|compuner[a-z]*|poezi[a-z]*|diriginte|gradinit[a-z]*|examen[a-z]*|interviu[a-z]*|salari[a-z]*|medic(?:ul|ului)|dentist[a-z]*|nunta|(?<! (?:o|il|l|cum|sa) )botez[a-z]*|politi[ae]|chiri[ae][a-z]*|primari(?:a|ei)|buletin(?:ul)?|tinder|fost(?:ul|a|ei|ului)|ne certam|cearta|m am|ma simt|mi e|imi e|mi am cumparat|am emotii|am pierdut|am datorii|ma tem|ma sperie) /;
 /** Dieta e a lui numai când nu face un clip sau o postare despre ea. */
 const Q_DIET =
   /^(?!.* (?:clip|video|vlog|film|post|titl|reel|tutorial|reclam)).* (?:slabesc|(?:tin|la|o) dieta|(?:meniu|mananc|manca|tin) (?:[a-z]+ ){0,3}#+ (?:de )?calorii) /;
@@ -470,7 +587,7 @@ const Q_SELLER =
   / (?:client|reclam(?!at)|magazin|produsul|produse|vand |(?:am|au|s a) vandut|vandut (?:mai|nimic|doar|numai)|vind[ea] |vanz|comenzi|recenz|newsletter|campani|olx|furnizor|abonati|postare|pret(?:ul|uri)|reducer|oferta|livrar|colet|titlul |site ul meu|pagina mea)/;
 /** Ajută pe oricine, nu doar pe cine vinde: la ele ajunge și o întrebare despre viața cuiva. */
 const Q_FOR_ANYONE =
-  "o-singura-fata cerere-nerostita cerere-de-aproape presupunerea-defectului reactanta canvass-adanc protocol-backfire prebunking influenta-continua protocol-lally intentii-implementare obicei spectator ignoranta-pluralista conformitate protocol-testare protocol-spatiare protocol-dunning protocol-mbti protocol-mituri protocol-fals protocol-ego adevar-iluzoriu disponibilitate zeigarnik negativitate contagiune parasocial procente-nascocite".split(
+  "o-singura-fata cerere-nerostita cerere-de-aproape presupunerea-defectului reactanta canvass-adanc protocol-backfire prebunking influenta-continua protocol-lally intentii-implementare obicei spectator ignoranta-pluralista conformitate protocol-testare protocol-spatiare protocol-dunning protocol-mbti protocol-mituri protocol-fals protocol-ego adevar-iluzoriu disponibilitate zeigarnik negativitate contagiune parasocial procente-nascocite clipuri-si-atentie graba-parelnica pretextul-bun lauda-masinii om-sau-ai cu-masina-nu-te-certi faptele-nu-trucurile microfon-de-tinichea sisteme-duale control-executiv memorie-context predictie prospect confirmare disonanta memorie-falsa atribuire obedienta identitate-sociala gandire-grup praguri deindividualizare spirala-tacerii ratiune-identitara fundamente-morale cascada-informationala contagiune-complexa inoculare arhitectura-alegerii angajament-prealabil consistenta conditionare-operanta conditionare-clasica modelul-fogg plictiseala reziduu-atentie heuristica-afect camera-ecou streak dezinhibitie grandstanding tipare-intunecate goodhart aparare-feed protocol-brady protocol-orben protocol-kramer protocol-asch protocol-milgram protocol-stanford protocol-asian protocol-libet protocol-priming protocol-numeracy protocol-bani protocol-wason protocol-centola efect-adormit protocol-replicare protocol-latane protocol-loftus protocol-drm protocol-fmri protocol-fluenta protocol-prosop protocol-facebook protocol-acuratete protocol-halo protocol-marshmallow protocol-pygmalion protocol-sherif protocol-aronson protocol-ikea protocol-mindset stiri-false rationament-motivat minge-joasa polarizare-grup a-treia-persoana consens-fals adancime-explicativa ovsiankina fluenta-adevar tabara-cealalta protocol-contact protocol-flow protocol-grit protocol-generare protocol-ebbinghaus protocol-conservare protocol-vygotsky psihologia-multimilor principii-cialdini model-euristic".split(
     " ",
   );
 /** „Cum negociez salariul?” cere legile despre negociere și la cineva care nu vinde nimic; „mi-e frică de negocierea cu
@@ -479,7 +596,7 @@ const Q_BARGAINING = ["cifra-indrazneata", "jumatatea-drumului", "trei-secunde"]
 const Q_BARGAINS = /^ (?:si |dar )?(?:cum|cat|ce|cu (?:cat|ce)) .*(?:negoci|tocm|targui)/;
 /** Legi despre oameni, care au aici și întrebări despre reclame. Celelalte legi de aici sunt numai pentru cine vinde. */
 const Q_ABOUT_PEOPLE =
-  "ancorare norme-dovada autoritate apel-frica transport-narativ aversiune-pierdere expunere-mera restorff frictiune reciprocitate emotie-raspandire gol-curiozitate viteza-bucuriei pozitie-seriala varf-final incarcare-cognitiva auto-referinta valoare-impartire aproape-de-casa kuleshov pratfall simpatie unitate incadrare dar-asa-ca cunoastere-persuasiunii usa-in-usa usa-in-fata ruta-periferica rasturnari anecdota-si-procentul pestisorul-auriu deznodamant-dezvaluit ghicitul-prealabil amanuntul-savuros fraza-dublata semnalizare-vizuala blestemul-cunoasterii lectura-continuata etalon-familiar neuro-ornament poza-memorabila viteza-naratiei versuri-sub-text coloana-sonora comparatie-sociala fomo scroll-infinit recompensa-variabila".split(
+  "ancorare norme-dovada autoritate apel-frica transport-narativ aversiune-pierdere expunere-mera restorff frictiune reciprocitate emotie-raspandire gol-curiozitate viteza-bucuriei pozitie-seriala varf-final incarcare-cognitiva auto-referinta valoare-impartire aproape-de-casa kuleshov pratfall simpatie unitate incadrare dar-asa-ca cunoastere-persuasiunii usa-in-usa usa-in-fata ruta-periferica rasturnari anecdota-si-procentul pestisorul-auriu deznodamant-dezvaluit ghicitul-prealabil amanuntul-savuros fraza-dublata semnalizare-vizuala blestemul-cunoasterii lectura-continuata etalon-familiar neuro-ornament poza-memorabila viteza-naratiei versuri-sub-text coloana-sonora comparatie-sociala fomo scroll-infinit recompensa-variabila pana-ghiceste suspans-vazut cui-ii-pasa dorul-de-altadata tu-al-tuturor glas-sigur maini-care-arata fata-pe-langa stiu-ca-e-live pe-hartie-si-pe-bune nu-stim-sigur idei-gemene convingator-dar-gresit ai-cat-omul povestea-semnata-ai efortul-din-spate asistentul-impinge discutia-bate-textul departe-si-abstract motivul-cerut clipuri-legate taietura-pe-miscare ochiul-la-mijloc salt-intre-cadre filmat-de-sus obraz-de-aproape din-ochii-lui ochi-in-obiectiv pauza-la-capat-de-scena sunetul-lucrului desen-pe-loc glas-ingrosat rima-si-adevarul ezitare-sonora accentul-vorbitorului verzale-lungi prea-multi-urmaritori vorbe-aprinse costul-etichetei cearta-din-comentarii focul-din-comentarii gluma-la-atac ce-e-la-vedere tema-fierbinte conflict-acc salienta reconsolidare rpe wanting-liking interoceptie sine-narativ axa-stres reglare-emotie atasament deturnare-amigdala incertitudine-mesaj dezvoltare-adolescent somn-deplasare verificare-siguranta sociometru dismorfie-filtru meniu-algoritmic intermitenta-sociala contagiune-experiment phubbing dependenta-dezbatere protocol-sm protocol-ledoux protocol-rpe protocol-arnsten amplificare-vizuala aproape-ratat inca-unul protocol-burger protocol-somn-amigdala protocol-schiller protocol-zambet protocol-placebo protocol-neajutorare protocol-bandura protocol-schachter marker-somatic creier-politic presuasiune bernays mobilizare-fata energie-libera emotii-construite goebbels ivy-lee munzenberg cambridge-analytica lifton schein ellul hare triada-intunecata protocol-nocebo protocol-stereotip protocol-canetti protocol-harlow protocol-albert protocol-maslow".split(
     " ",
   );
 /** Sună a meserie și nu e: testul de la școală sau de la medic, coșul de pe față, vecinul care te reclamă. */
@@ -487,18 +604,18 @@ const Q_NOT_TRADE =
   / (?:(?:picat|luat|trecut|dau|dat|am un|pentru|invat|invatat|maine|are|avem) (?:[a-z#]+ ){0,2}test[a-z]*|test[a-z]* (?:de (?:sarcina|inteligenta|limba|personalitate)|la (?:mate|romana|scoala|istorie|engleza)|psihologic|auto|covid|maine)|cos(?:uri|ul|urile)? pe (?:fata|nas|frunte|barbie|spate|piele)|de la (?:magazin|firma|site)|(?:ma|ne) (?:mai )?reclama|(?:m|ne) a reclamat)(?= )/g;
 /** Întreabă din partea cealaltă: primește reclama, a cumpărat, vrea banii înapoi. */
 const Q_BUYER =
-  / (?:(?:cum|sa|vreau sa|pot sa) (?:ma |imi )?(?:dezabonez|anulez|returnez)|scap de (?:reclam|mail|mesaj|sms|apel)|vad (?:numai |doar |atatea |mereu )?reclame|primesc (?:atatea|prea multe|numai|zilnic)|am (?:platit|comandat|cumparat) (?:(?!reclam|promov|campani).)*nu (?:mi )?(?:a venit|a ajuns|merge)|(?:de ce|sa nu mai|opresc din) cumpar |(?:ce|care) (?:[a-z]+ ){1,4}(?:sa )?(?:imi|mi) (?:iau|cumpar) |mi au luat bani|mi a luat bani|mi s au luat|am luat teapa|(?:e|este) (?:de incredere|sigura?|seri[a-z]+|teapa) (?:site ul|magazinul|firma|pagina) (?!me[au] |nostru |noastra )|(?:e|este) (?:site ul|magazinul|firma|pagina) (?!me[au] |nostru |noastra )(?:[a-z#]+ ){0,4}(?:de incredere|sigura? |seri[a-z]+|teapa)) ?/;
+  / (?:(?:cum|sa|vreau sa|pot sa) (?:ma |imi )?(?:dezabonez|anulez|returnez)|(?:unde|cand|cat) (?:[a-z]+ ){1,3}(?:comanda mea|coletul meu|pachetul meu)|scap de (?:reclam|mail|mesaj|sms|apel)|vad (?:numai |doar |atatea |mereu )?reclame|primesc (?:atatea|prea multe|numai|zilnic)|am (?:platit|comandat|cumparat) (?:(?!reclam|promov|campani).)*nu (?:mi )?(?:a venit|a ajuns|merge)|(?:de ce|sa nu mai|opresc din) cumpar |(?:ce|care) (?:[a-z]+ ){1,4}(?:sa )?(?:imi|mi) (?:iau|cumpar) |mi au luat bani|mi a luat bani|mi s au luat|am luat teapa|(?:e|este) (?:de incredere|sigura?|seri[a-z]+|teapa) (?:site ul|magazinul|firma|pagina) (?!me[au] |nostru |noastra )|(?:e|este) (?:site ul|magazinul|firma|pagina) (?!me[au] |nostru |noastra )(?:[a-z#]+ ){0,4}(?:de incredere|sigura? |seri[a-z]+|teapa)) ?/;
 /** „El vrea 500, eu 700”, „300 pe lună sau 10 pe zi”: două sume puse una lângă alta. */
 const Q_TWO_SUMS = / #{2,} (?:.* )?(?:sau|ori|eu|el|ea) (?:.* )?#{2,} /;
 
 /** „Am o florărie”, „am un salon mic” sau „Vând lumânări. …”: spune singur că vinde. „Vând mașina” e despre lucrul lui. */
 const Q_OWN_SHOP =
-  / am (?:un|o) (?:mic[a]? |micut[a]? |nou[a]? )?(?:salon|atelier|magazin|restaurant|cabinet|studio|service|stand|butic|bar |chiosc|hotel|hostel|florari|frizeri|cofetari|patiseri|brutari|cafene|pensiun|firma |agenti|spalatori|vulcanizar|croitori|tipografi|stupin|plantati|tarab|afacere |pizzeri|teras|clinic|ferma )|^ (?:eu )?(?:vand|vindem) (?!(?:casa|masina|bicicleta|motocicleta|canapeaua|[a-z]+ul) )[a-z]+ /;
+  / (?:am|avem|deschid|deschidem) (?:un|o) (?:mic[a]? |micut[a]? |nou[a]? )?(?:salon|atelier|magazin|restaurant|cabinet|studio|service|stand|butic|bar |chiosc|hotel|hostel|florari|frizeri|cofetari|patiseri|brutari|cafene|pensiun|firma |agenti|spalatori|vulcanizar|croitori|tipografi|stupin|plantati|tarab|afacere |pizzeri|teras|clinic|ferma )|^ (?:eu )?(?:vand|vindem) (?!(?:casa|masina|bicicleta|motocicleta|canapeaua|[a-z]+ul) )[a-z]+ /;
 
 /** Face clipuri, filme sau are de vorbit în fața oamenilor: „filmez”, „primul cadru”, „personajul meu”, „am un discurs”. Cine doar
     se uită („îmi plac clipurile cu pisici”) nu spune așa. */
 const Q_MAKES =
-  / (?:filmez|filmam|montez|montaj(?:ul)?|(?:fac|faceam|facem|am facut|scot|pun|postez|public|am postat|am pus|am publicat|am filmat|incep|inchei|termin|scriu|tai) (?:[a-z]+ ){0,4}(?:clip|video|vlog|film|documentar|scurtmetraj|reel|short|tiktok|podcast|scenari|discurs|articol|slide|prezentare|tutorial|thumbnail|miniatur|subtitr)[a-z]*|(?:clipu|video|vlogu|filmu|documentaru|canalu|podcastu|scenariu|discursu|personaju)(?:l|rile|rilor|lui) (?:meu|mele|nostru)|clipurile mele|filmele mele|(?:primul|ultimul) cadru|cadrul|scenariul|(?:un|o|la un|pt un|pentru un|intr un) (?:spot|vlog|scurtmetraj|documentar|podcast|discurs|toast|slideshow)|(?:am|tin|de) (?:de )?(?:tinut |prezentat |vorbit )?(?:un discurs|o prezentare|in fata)|personajul (?:principal|meu)|actorul meu|am (?:un canal|o scena)|slide urile|din (?:sala|public)) /;
+  / (?:filmez|filmam|montez|montaj(?:ul)?|(?:fac|faceam|facem|am facut|scot|pun|postez|public|am postat|am pus|am publicat|am filmat|incep|inchei|termin|scriu|tai) (?:[a-z]+ ){0,4}(?:clip|video|vlog|film|documentar|scurtmetraj|reel|short|tiktok|podcast|scenari|discurs|articol|slide|prezentare|tutorial|thumbnail|miniatur|subtitr)[a-z]*|(?:clipu|video|vlogu|filmu|documentaru|canalu|podcastu|scenariu|discursu|personaju)(?:l|rile|rilor|lui) (?:meu|mele|nostru)|clipurile mele|filmele mele|(?:primul|ultimul) cadru|cadrul|scenariul|(?:un|o|la un|pt un|pentru un|intr un) (?:spot|vlog|scurtmetraj|documentar|podcast|discurs|toast|slideshow)|(?:am|tin|de) (?:de )?(?:tinut |prezentat |vorbit )?(?:un discurs|o prezentare|in fata)|personajul (?:principal|meu)|actorul meu|(?:vorbesc|vorbim|stau|apar|arat|cand sunt) (?:[a-z]+ )?la camera(?! (?:de|mea|copil|din|cu))|am (?:un canal|o scena)|slide urile|din (?:sala|public)) /;
 
 /** Are o vorbă de meserie. */
 function qAboutTrade(all = "") {
@@ -511,7 +628,7 @@ function qAboutTrade(all = "") {
 const qBuys = (said = "") => Q_BUYER.test(said.replace(Q_NOT_TRADE, " "));
 /** Îi vorbește lui Nous: îl salută, îi mulțumește sau îi cere să spună altfel. „Explică-mi mai simplu” nu întreabă de reclame. */
 const Q_TO_NOUS =
-  /^ (?:(?:ok|super|gata|da|nu|bine|si|dar|te|rog|salut|salutare|buna|ziua|seara|multumesc|mersi|merci|iti|scuze|pentru|de|ajutor|raspuns|tot|am|n|inteles|inteleg|explic[ai]|imi|mi|spune|spui|zi|poti|sa|repeta|mai|pe|mult|multe|simplu|clar|scurt|frumos|altfel|inca|o|data|un|exemplu) )+$/;
+  /^ (?:(?:ok|super|gata|da|nu|bine|si|dar|te|rog|salut|salutare|buna|ziua|seara|multumesc|mersi|merci|bravo|ajutat|m|ai|iti|scuze|pentru|de|ajutor|raspuns|tot|am|n|inteles|inteleg|explic[ai]|imi|mi|spune|spui|zi|poti|sa|repeta|mai|pe|mult|multe|simplu|clar|scurt|frumos|altfel|inca|o|data|un|exemplu) )+$/;
 const qOwnLife = (said = "") =>
   (Q_LIFE.test(said) || Q_DIET.test(said)) &&
   !Q_MAKES.test(said) &&
@@ -528,7 +645,10 @@ function qSide(said = "") {
 
 /** Întrebările-model ale acestor legi spun mai degrabă un greu decât o întrebare: „mă simt prost când văd ce vieți au alții”.
     Cui îi e greu nu-i ținem o lecție despre feeduri, nici când scrie chiar o întrebare-model. */
-const Q_HARD_TIMES = "comparatie-sociala fomo scroll-infinit recompensa-variabila".split(" ");
+export const Q_HARD_TIMES =
+  "comparatie-sociala fomo scroll-infinit recompensa-variabila atasament sociometru dismorfie-filtru intermitenta-sociala incertitudine-mesaj phubbing axa-stres protocol-neajutorare verificare-siguranta dependenta-dezbatere wanting-liking".split(
+    " ",
+  );
 
 /** Cu ce seamănă o întrebare: legile, cea mai apropiată întâi, întrebările fără răspuns și cele despre viața cuiva. Spune și
     dacă omul vorbește de viața lui (`own`): cuvintele trag într-acolo mai mult decât seamănă el cu un vânzător. */
@@ -551,11 +671,18 @@ function qWeigh(said = "") {
   // Fără nicio vorbă de meserie, trei cuvinte spun puțin, oricât ar semăna cu ceva: „cum activez amigdala?” nu e despre vânzare.
   const thin = trade ? 1 : Math.min(1, Math.sqrt(said.trim().split(" ").length / 6));
   const side = (qSide(said) + 15 * best) * thin - 8 * home;
+  // Fără vorbe de meserie, hotărăște cât seamănă cu întrebările unei legi și cât cu ce se spune acasă. Măsurile vin din 449 de
+  // întrebări despre legi și 249 de mesaje de zi cu zi, scrise de alții decât întrebările-model.
+  let closest = 0;
+  for (const law of laws.slice(0, 6)) closest = Math.max(closest, law.nearest());
+  const alike = Q_HARD_TIMES.includes(laws[0]?.law)
+    ? 0
+    : (3.4 * best + 1.65 * closest + 0.08 * qSide(said)) * thin - 3 * home;
   // „Îmi plac reclamele cu animale” spune „reclamă”, dar seamănă bine cu ce zice cineva care se uită la ele.
   const watches = home >= 0.4 && home > best * 1.5 && home > nearest;
   const outside = watches || Q_TO_NOUS.test(said) || qBuys(said) || qOwnLife(said);
   // Fără vorbe de meserie, restul trebuie să tragă mai tare: „țintesc oameni care apasă sau oameni care cumpără?”.
-  const own = outside || side < (trade ? 4.5 : 6);
+  const own = outside || (side < (trade ? 4.5 : 6) && alike < 1);
   return { laws, unknown, home, own, unsure: own && !outside && side >= 3.5 };
 }
 
@@ -579,6 +706,12 @@ const qModel = (said = "") => {
   return close === 1 && law && law !== Q_HOME && !Q_HARD_TIMES.includes(law) ? law : "";
 };
 export const modelAsked = (text = "") => qModel(qRead(text)) !== "";
+/** Seamănă mult cu întrebările unei legi, deși n-are semnul întrebării: „toate textele de la ai sună la fel”. */
+export const soundsAsked = (text = "") => {
+  const { laws, own, home } = qWeigh(qFixed(qRead(text)));
+  const close = laws[0]?.close ?? 0;
+  return !own && close >= 0.45 && close > home;
+};
 /** Legile care se potrivesc cu o citire a mesajului și cât de bine; niciuna, dacă nu e despre vânzare. `known`: ce s-a citit
     deja; din mesajul întreg contează atunci ce are în plus, adică despre ce e textul omului. `same`: e despre același lucru. */
 function qFits(said = "", least = 0, model = "", known = "") {
@@ -614,33 +747,38 @@ function qFits(said = "", least = 0, model = "", known = "") {
     `least`: cât de mult trebuie să semene, măcar. Mai jos au ieșit numai legi pe lângă; mai sus se pierd și cele bune.
     Mesajul se citește de două ori, întreg și fără textul la care lucrează omul, iar fiecare lege rămâne cu locul mai bun:
     „scriu „ultimele 3 bucăți” în titlu?” întreabă și de stoc, și de titlu. */
-export function askedLaws(text = "", most = 3, least = 0.14) {
+export const askedLaws = (text = "", most = 3, least = 0.14) => [
+  ...qAsked(text, most, least).keys(),
+];
+/** La fel, cu cât de bine se potrivește fiecare. */
+function qAsked(text = "", most = 3, least = 0.14) {
   const model = qModel(qRead(text));
   const own = model ? text : ownWords(text);
   // Despre bucata lui, cântăresc puțin mai mult legile despre ea; la „scriu „ultimele bucăți” în titlu?”, cele despre ce scrie.
   const pull = Q_CLAIMS.test(text) ? 0.7 : Q_ABOUT.test(text) ? 1.3 : 1.1;
   const fits = new Map();
-  const [all, bare] = [text, own].map((part) => qFixed(qRead(part)));
+  // O întrebare-model se recunoaște literă cu literă, deci nu i se mai repară nimic.
+  const [all, bare] = [text, own].map((part) => (model ? qRead(part) : qFixed(qRead(part))));
   const known = bare === all ? "" : bare;
   // Când cere o părere, vorbele textului deschid numai o lege despre același lucru, nu una care seamănă din întâmplare.
   const judged = !model && asksVerdict(text);
   const told = qFits(all, least, model, known).filter(({ same }) => same || !judged);
   for (const { law, fit } of told) fits.set(law, fit);
+  // „Scriu textul unei reclame: …. E bun?” cere o părere, nu legile despre textele de reclamă: acolo trebuie să semene mai mult.
   for (const { law, fit } of known ? qFits(known, least) : [])
-    fits.set(law, Math.max(fits.get(law) ?? 0, fit * pull));
-  const first = [...fits]
-    .sort(([, a], [, b]) => b - a)
-    .slice(0, most)
-    .map(([law]) => law);
+    if (!judged || fit > 0.4) fits.set(law, Math.max(fits.get(law) ?? 0, fit * pull));
+  const first = [...fits].sort(([, a], [, b]) => b - a).slice(0, most);
+  const [best, last] = [first[0]?.[1] ?? 0, first.at(-1)?.[1] ?? 0];
   // Legea despre ce scrie în text rămâne măcar ultima: la „e bun titlul „ultima zi de reducere”?”, că termenul e adevărat.
   // Când întreabă chiar de un text („e bun textul: „au cumpărat 2000 de oameni”?”) sau compară leii cu procentele, e prima.
   const said = judged ? Q_SAID.find(({ sign }) => sign.test(all))?.law : undefined;
-  if (said && (Q_CLAIMS.test(text) || said === "reducere-in-lei"))
-    return [...new Set([said, ...first])].slice(0, most);
+  const asked = new Map();
+  if (said && (Q_CLAIMS.test(text) || said === "reducere-in-lei")) asked.set(said, best + 0.5);
+  for (const [law, fit] of first) if (asked.size < most && !asked.has(law)) asked.set(law, fit);
   const theirs = told.find((law) => known && law.same)?.law ?? said;
-  return !theirs || first.includes(theirs)
-    ? first
-    : [...(first.length < most ? first : first.slice(0, -1)), theirs];
+  if (!theirs || asked.has(theirs)) return asked;
+  if (asked.size === most) asked.delete(first.at(-1)?.[0]);
+  return asked.set(theirs, last);
 }
 
 /** Cineva întreabă sau povestește ceva; „preț livrare” sunt doar cuvinte de căutat. */
@@ -671,17 +809,36 @@ const plainMenu = (text = "") =>
   /^(?! (?:ce (?:e|este|inseamna)|explica|limita|studiul) )(?!.*(?:algoritm| feed|aplicati|telefon))(?=.* meni(?:u|ul|ului|uri|urile) ) \S+ \S/.test(
     qRead(text),
   );
-/** Legile pentru o căutare: întâi cele la care duce întrebarea, așa cum e pusă, apoi cele în care apar cuvintele ei
-    (`found`). La cineva care nu vorbește de vânzare, cele numai pentru vânzători nu apar. */
-export function lawsFor(text = "", found = [""], most = 5) {
+/** Întrebările-model spun ce vrea omul; textul legii aduce și vorbele la care nu s-a gândit nimeni. Locul unei legi vine din
+    amândouă, dar textul cântărește puțin: pe 449 de întrebări nemaiauzite, cu 0,15 legea bună a ieșit cel mai des printre
+    primele șase. */
+function qBlend(fits = new Map(), found = [{ law: "", fit: 0 }]) {
+  const top = Math.max(8, found[0]?.fit ?? 0);
+  const all = new Map(fits);
+  for (const { law, fit } of found) all.set(law, (all.get(law) ?? 0) + (0.15 * fit) / top);
+  return [...all].sort(([, a], [, b]) => b - a).map(([law]) => law);
+}
+/** Legile pentru o căutare, după cum e pusă întrebarea și după cuvintele ei (`found`: cât seamănă cu textul fiecărei legi,
+    întâi cea mai apropiată). La cineva care nu vorbește de vânzare, cele numai pentru vânzători nu apar. */
+export function lawsFor(text = "", found = [{ law: "", fit: 0 }], most = 5) {
   if (knownUnanswered(text)) return [];
   const outside = ownLife(text) || (qSays(text) && !sellerAsks(text));
   const menu = plainMenu(text);
   const kept = found.filter(
-    (law) => law && !(outside && sellersOnly(law)) && !(menu && law === "meniu-algoritmic"),
+    ({ law }) => law && !(outside && sellersOnly(law)) && !(menu && law === "meniu-algoritmic"),
   );
-  const asked = kept.length && Q_BY_NAME.test(qRead(text)) ? [] : askedLaws(text);
+  const asked = kept.length && Q_BY_NAME.test(qRead(text)) ? new Map() : qAsked(text, most);
   // La „e bun textul: cât costă un clip?”, cuvintele din text ar aduce legi pe lângă.
-  if (!asked.length && text.length < 200 && asksVerdict(text)) return [];
-  return [...new Set([...asked, ...kept])].slice(0, most);
+  if (!asked.size && text.length < 200 && asksVerdict(text)) return [];
+  return qBlend(asked, kept).slice(0, most);
+}
+/** Toate legile care ar putea răspunde, pentru un AI care alege singur dintre ele: aici nu se mai judecă cine vorbește și nici
+    dacă avem răspuns, fiindcă o lege în plus o lasă el deoparte, iar una lipsă n-are de unde s-o ia. */
+export function lawsNear(text = "", found = [{ law: "", fit: 0 }], most = 40) {
+  const near = new Map();
+  for (const { law, close, nearest } of qRank(qFixed(qRead(text)))) {
+    if (near.size === 2 * most || !close) break;
+    if (law && law !== Q_HOME) near.set(law, close + 0.8 * nearest());
+  }
+  return qBlend(near, found).slice(0, most);
 }

@@ -14,7 +14,7 @@ export const part5: Entry[] = [
     substrate:
       "Studiile de aici nu au văzut un întrerupător. Unul a numărat redistribuiri de mesaje, fără scaner. Unul a urmărit trei pacienți fără amigdală. Două au scanat grupuri mici de oameni, ca să vadă ce prezice cumpărarea.",
     evidence:
-      "Brady și colegii, PNAS, 2017, n = 563.312 mesaje de pe Twitter: fiecare cuvânt moral și emoțional în plus a mers împreună cu circa 20% mai multe redistribuiri, media pe trei teme, IRR 1,20. Pe arme, studiul 1: IRR 1,19, circa 19%. Feinstein și colegii, 2013: trei pacienți fără amigdală au intrat în panică la aer cu 35% CO₂, deci frica nu stă doar acolo. La cumpărat, amigdala nu a spus nimic sigur: la 26 de oameni în scaner nu a prezis ce cumpără (Knutson și colegii, Neuron, 2007), iar la 26 de reclame TV nu a prezis vânzările, −0,164, eroare standard 0,253 (Venkatraman și colegii, Journal of Marketing Research, 2015).",
+      "Brady și colegii, PNAS, 2017, n = 563.312 mesaje de pe Twitter: fiecare cuvânt moral și emoțional în plus a mers împreună cu circa 20% mai multe redistribuiri, media pe trei teme, IRR 1,20. O sinteză din 2025 a coborât cifra la 13%. Pe arme, studiul 1: IRR 1,19, circa 19%. Feinstein și colegii, 2013: trei pacienți fără amigdală au intrat în panică la aer cu 35% CO₂, deci frica nu stă doar acolo. La cumpărat, amigdala nu a spus nimic sigur: la 26 de oameni în scaner nu a prezis ce cumpără (Knutson și colegii, Neuron, 2007), iar la 26 de reclame TV nu a prezis vânzările, −0,164, eroare standard 0,253 (Venkatraman și colegii, Journal of Marketing Research, 2015).",
     signature:
       "Pulsul crește, sentința e gata, iar argumentul îl cauți după. Să verifici sursa pare o trădare.",
     recognize:
@@ -354,7 +354,7 @@ export const part5: Entry[] = [
     recognize:
       "Dacă corectura ta e doar o negație, povestea inițială a rămas singura cauză din cameră.",
     design:
-      "Înlocuiește cauza, nu o șterge. Spune ce s-a întâmplat de fapt, în aceeași lungime în care a circulat falsul.",
+      "Înlocuiește cauza, nu o șterge. Spune ce s-a întâmplat de fapt, în aceeași lungime în care a circulat falsul. Nu te baza pe o etichetă: un clip fals, anunțat dinainte ca fals, tot a mișcat judecata oamenilor. De aceea nu pune pe nimeni să spună, într-un clip făcut cu AI, ce n-a spus.",
     refuse:
       "Nu lansa o cauză falsă ca să câștigi ziua, știind că dezmințirea de mâine s-ar putea să nu o scoată de tot din mintea oamenilor.",
     limits:
@@ -371,7 +371,13 @@ export const part5: Entry[] = [
       "corectie",
       "corectura",
     ],
-    related: ["adevar-iluzoriu", "memorie-falsa", "reconsolidare", "transport-narativ"],
+    related: [
+      "adevar-iluzoriu",
+      "memorie-falsa",
+      "reconsolidare",
+      "transport-narativ",
+      "om-sau-ai",
+    ],
   },
   {
     id: "heuristica-afect",
@@ -438,7 +444,7 @@ export const part5: Entry[] = [
     substrate:
       "Nucleul suprachiasmatic pentru ceas. HPA și noradrenalina pentru starea de veghe. Somnul cu unde lente consolidează. Tăierea lui subțiază a doua zi exact controlul de care ai nevoie ca să nu tai din nou somnul.",
     evidence:
-      "Chang și colegii, 2015, pe 12 adulți, au găsit că un cititor luminos, circa 4 ore seara, a suprimat melatonina și a întârziat adormirea față de cartea tipărită. Doza e de laborator. Nu dovedește că orice privire pe telefon face același lucru. Nu vinde ochelari galbeni ca soluție principală.",
+      "Chang și colegii, 2015, pe 12 adulți, au găsit că un cititor luminos, circa 4 ore seara, a suprimat melatonina și a întârziat adormirea față de cartea tipărită. Doza e de laborator. Agarwal și Ananthakrishnan, Management Science, 2026 (am citit rezumatul), pe aproape 7.000 de telefoane americane: cei care au ajuns să folosească mult TikTok au stat cu 221 de minute mai mult pe telefon pe săptămână, mai ales noaptea, s-au culcat mai târziu și au dormit ceva mai puțin. Nu dovedește că orice privire pe telefon face același lucru. Nu vinde ochelari galbeni ca soluție principală.",
     signature: "Promiți că asta e ultima și ora se mută de două ori.",
     recognize: "Dacă problema e ora, nu nuanța, filtrul de culoare e un ritual, nu o intervenție.",
     design:

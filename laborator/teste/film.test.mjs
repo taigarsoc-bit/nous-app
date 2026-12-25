@@ -171,6 +171,16 @@ describe("regulile numărate din textul unui film", () => {
     assert.equal(filmRules(`Ziarul avea 3.000 de abonați. ${filler(60)}`).y9.ok, true);
     assert.equal(filmRules(`Lacul a dispărut. Abonează-te la canal! ${filler(60)}`).y9.ok, false);
   });
+  it("prind și salutul care începe cu „bine”, dar nu o propoziție care doar începe așa", () => {
+    for (const hello of ["Bună și bine v-am găsit pe canal.", "Bine v-am regăsit!"])
+      assert.equal(filmRules(`${hello} ${filler(30)}`).y1.ok, false, hello);
+    for (const tale of [
+      "Bună era pâinea aceea.",
+      "Bine că a venit barca.",
+      "Bună și bine crescută, Ana n-a furat nimic până marți.",
+    ])
+      assert.equal(filmRules(`${tale} ${filler(30)}`).y1.ok, true, tale);
+  });
   it("prind semnul de final doar când nu e la final", () => {
     assert.equal(filmRules(`${filler(15)} Și cam asta a fost. ${filler(30)}`).y8.ok, false);
     assert.equal(filmRules(`${filler(45)} Și cam asta a fost.`).y8.ok, true);

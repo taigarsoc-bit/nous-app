@@ -1,10 +1,13 @@
 #!/bin/sh
 # Aduce Nous la zi și rulează o comandă din el, din orice dosar:
-#   sh nous.sh arsenal                   loviturile, pe momente din capul omului
+#   sh nous.sh arsenal text              loviturile pentru un loc (text, clip, poza, pagina, discutie), pe scurt
+#   sh nous.sh arsenal text vrea crede   momentele astea, întregi
 #   sh nous.sh legi                      toate legile, pe scurt
 #   sh nous.sh legi ID ID                legile întregi
-#   sh nous.sh cauta CUVINTE             reguli, legi și cercetare
+#   sh nous.sh cauta CUVINTE             reguli, legi, cercetare și ce e la zi
+#   sh nous.sh cauta la-zi CUVINTE       doar ce e la zi
 #   sh nous.sh filtru FEL FIȘIER …       ce se poate număra dintr-un material
+#   sh nous.sh treaba "CEREREA" FIȘIER   ce face chatul Nous de la zero: un plan, o campanie, o socoteală; singur, arată lista
 #   sh nous.sh unde                      dosarul în care stă copia
 # Copia stă în dosarul de memorie al omului, nu în proiectul lui, și ia din repo doar ce îi trebuie: vreo 50 MB, câteva secunde.
 set -eu
@@ -18,7 +21,9 @@ command -v git >/dev/null 2>&1 || { spune "Lipsește Git. Instalează-l tu, apoi
 
 if [ -e "$dir/.git" ]; then
   # O dată pe oră ajunge. Un dosar în care lucrează omul se folosește cum e: doar copia făcută aici se aduce la zi singură.
+  # Nici cât e o treabă începută: întrebările ei țin de copia cu care a pornit.
   if [ ! -f "$dir/.git/copie-nous" ]; then :
+  elif [ "${1:-}" = treaba ] && [ "${2:-}" = --dosar ]; then :
   elif [ -n "$(find "$dir/.git/FETCH_HEAD" -mmin -60 2>/dev/null)" ]; then :
   elif git -C "$dir" fetch -q --depth 1 origin main 2>/dev/null; then git -C "$dir" reset -q --hard FETCH_HEAD
   else spune "Nu ajung la GitHub acum: folosesc copia de data trecută."; fi
@@ -47,10 +52,12 @@ ce="${1:-unde}"
 [ $# -gt 0 ] && shift
 case "$ce" in
   legi) unealta="arata-legi" ;;
-  arsenal | cauta | filtru) unealta="$ce" ;;
+  arsenal | cauta | filtru | treaba) unealta="$ce" ;;
   unde) printf '%s\n' "$dir"; exit 0 ;;
-  *) spune "Nu cunosc „$ce”. Am: arsenal, legi, cauta, filtru, unde."; exit 1 ;;
+  *) spune "Nu cunosc „$ce”. Am: arsenal, treaba, legi, cauta, filtru, unde."; exit 1 ;;
 esac
+eu="$(cd "$(dirname "$0")" && pwd)/$(basename "$0")"
 cd "$dir"
+[ -f "unelte/$unealta.mjs" ] || { spune "Copia Nous din $dir e mai veche și nu știe „$ce”. Când ai internet, se aduce singură la zi; dacă lucrezi tu în ea, rulează acolo git pull."; exit 1; }
 # Căile date de om sunt din dosarul în care era, nu din copia lui Nous.
-INIT_CWD="$aici" exec node "unelte/$unealta.mjs" "$@"
+NOUS_SH="sh '$eu'" NOUS_COMANDA="sh '$eu' treaba" INIT_CWD="$aici" exec node "unelte/$unealta.mjs" "$@"

@@ -100,6 +100,7 @@ const FILT = {
   F20_requests: { label: "Cereri de reacții", f: gt0("F20_requests") },
   F21_follow: { label: "Cere urmărire", f: eq1("F21_follow_ask") },
   F22_honest_no: { label: "Răspuns cinstit „nu”", f: eq1("F22_honest_no") },
+  V1_ciudat: { label: "Ceva neobișnuit, văzut în primele 3 secunde", f: eq1("V1_ciudat") },
 };
 const d7 = (c) => {
   const r = c.real;

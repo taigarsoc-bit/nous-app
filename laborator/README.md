@@ -33,8 +33,8 @@ căsuță, și pe claude.ai, și în aplicație.
    „Ce a trecut”, iar dacă felul ales are deja una gata din același text, se pune aceea, fără nicio cerere. Cât se lucrează, și la
    „Încearcă din nou”, ce era rămâne pe ecran și în bază (`inainte`); dacă nu vine ceva mai bun, se pune la loc.
 2. **Are ce judeca?** Un filtru întreg costă la fel pe un cuvânt ca pe o pagină. De aceea un cuvânt, un link singur, o cerere
-   fără material („verifică reclama asta”) sau un clip în care nu vorbește nimeni nu pornesc nimic: omul află ce lipsește, iar
-   ce a scris i se întoarce în căsuță. Dacă spune „E tot”, filtrul pornește.
+   fără material („verifică reclama asta”) nu pornesc nimic: omul află ce lipsește, iar ce a scris i se întoarce în căsuță. Dacă
+   spune „E tot”, filtrul pornește. Un clip în care nu vorbește nimeni nu mai e gol: se judecă după imagini (`acasa/mut.js`).
 3. **Un material** trece prin filtrul care există deja. Formularul „Pas cu pas” e împrumutat: pagina îl completează, pornește
    filtrul, apoi pune la loc ce scrisese omul în el. Se poate opri și continua. Un clip care vinde are două fețe: întâi trece
    prin legea reclamelor, apoi, la o apăsare, prin filtrul de clipuri, care se uită la imagini. Fiecare fișă spune ce a ieșit în
@@ -61,6 +61,10 @@ căsuță, și pe claude.ai, și în aplicație.
    pornesc din locuri diferite, o alegere oarbă, varianta finală, făcută din cea aleasă, și o citire cu voce tare. Codul e în
    `acasa/scris.js`, iar loviturile și întrebarea pusă celui care alege sunt cele din `comun/arsenal.js`, aceleași pentru toată
    pagina.
+   - Cererea numește toate loviturile locului, dar exemplul întreg îl au doar una-două la fiecare moment, ca un model mic să aibă
+     loc de text. La poză, unde sunt puține, îl au toate cele fără `cand`. În `src/lib/nous/data/arsenal.json`, `cand` are începuturile de cuvinte din material la care exemplul se
+     potrivește, iar `intai`, locurile unde lovitura a câștigat des la alegerea oarbă și vine mereu. Restul se trag la sorți la
+     fiecare cerere, ca variantele să nu iasă mereu din aceleași.
    - Regulile de scris țin de clipă (`H_CLIPA`): altfel se scrie pentru cine derulează, pentru cine caută chiar asta, pentru
      cine primește un mesaj, pentru un afiș sau un titlu. Vin din probe cu oameni închipuiți care au ales orb între textele
      noi și cele vechi: când un text pierde, cauza se repară acolo, nu în text.
@@ -76,13 +80,23 @@ căsuță, și pe claude.ai, și în aplicație.
      nicio cifră și niciun fapt, arată ce spune textul și omul n-a scris („E adevărat?”) și ce se întâmplă în capul cititorului.
    - Omul primește textul gata de copiat și un rând despre ce face el cu cine îl citește. La o apăsare: ce se întâmplă în capul
      lui, fiecare rând cu legea lui, și celelalte idei. La „trei titluri” primește trei, cele mai tari întâi; cel mult zece
-     deodată. Dintr-un text lung se rescrie doar începutul.
+     deodată. La un nume sau un slogan cerut fără număr primește cinci, ca să aibă de unde alege, mai ales dacă primul e luat. Dintr-un text lung se rescrie doar începutul.
    - Cine cere ceva ce nu e cinstit (recenzii inventate, „mai sunt doar 3”) primește varianta cinstită care face același lucru
      și un rând despre ce s-a pus în loc. Un text care ar păcăli pe cineva să dea bani sau date, ori ar trece drept trimis de
      altcineva, nu se scrie: pagina o spune într-o propoziție și se oferă să-l scrie în numele omului.
+   - Când legea cere ceva la un text ca ăsta (bani înapoi, tragere la sorți, lichidare, oferte pe WhatsApp), cine scrie știe, iar
+     omul vede sub text „De știut înainte”, cu pagina de unde vine, fără să fi întrebat. Sunt doar lucrurile la zi scrise
+     în lege sau în regula unei meserii, alese pentru mesajul lui, cel mult două (`hStiut`).
    - Ce e gata se salvează după fiecare cerere. Dacă se oprește pe drum, rămâne un text bun, iar „Continuă” cere doar restul.
 7. **„Ține minte”** arată întâi ce reține și cât de sigur e. După „da”, stă la „Ce a învățat” până o ia actualizarea zilnică.
    Din pagină, nimic nu intră mai sus de „semn”.
+8. **Cifrele** („clipul a făcut 12.000, de obicei fac 800, e bine?”, „o las sau o opresc?”, „cât să pun pe zi?”) le citește și
+   le socotește pagina, în `acasa/cifre.js`, pe loc și fără Claude. El e chemat numai când mesajul e încâlcit sau numerele stau
+   într-o poză, și atunci doar le copiază: un număr care nu e în mesaj cade. Răspunsul are mereu trei părți: ce se poate spune,
+   ce nu se știe încă, un singur lucru de făcut mâine.
+   - Pragurile platformelor (cât cere Meta, TikTok sau Google înainte să judeci) stau într-un singur tabel, `HC_PRAG`, cu data
+     și adresa paginii citite. Când se schimbă la ele, se schimbă acolo.
+   - Se păstrează numerele, nu răspunsul: el se face din ele de fiecare dată.
 
 Fără Claude sau la limita lui, legile se caută după cuvinte (`hLaws()`). Omul spune „coșul plin”, legile spun „livrare” și
 „plată”: perechile stau în `H_SAYS`, din `acasa/text.js`, și se adaugă acolo când o întrebare obișnuită nu-și găsește legea.
@@ -90,11 +104,48 @@ Fără Claude sau la limita lui, legile se caută după cuvinte (`hLaws()`). Omu
 Unda de sub căsuță are câte o bară pentru fiecare lege, cu atât mai înaltă cu cât dovada e mai bună. Se aprind cele la care
 s-a sprijinit ultimul răspuns.
 
+## Ce mai știe să facă chatul
+
+Pe lângă filtre, întrebări și texte, chatul face câteva treburi întregi. Omul nu le caută într-un meniu: le cere cu vorbele lui sau
+apasă un buton de sub un text. Lista lor, cu câte o cerere gata scrisă, stă pe prima pagină, deasupra exemplelor, și vine și la „ce știi să
+faci?” (`stie.js`); una nouă se adaugă și acolo. Regula e aceeași la toate: AI-ul propune vorbe, iar pagina socotește, numără, pune datele și verifică.
+Un număr, un nume sau o promisiune pe care omul nu le-a scris nu intră în ce primește.
+
+| Omul spune                                                    | Primește                                                                                                                     | Fișierul din `acasa/` |
+| ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| „dă-mi idei”, „care din astea trei?”, „clipul a prins”        | idei scrise până la capăt, alese orb de cititori închipuiți; ce faci după un hit sau după o cădere                           | `idei.js`             |
+| „unde se plictisesc?”, sub un clip                            | harta așteptării: ce mai vrea să afle omul după fiecare frază, golurile, secunda răspunsului                                 | `harta.js`            |
+| un clip în care nu vorbește nimeni                            | ce pricepe un străin din imagini, clipa cea mai tare, un montaj mai strâns din secundele care există                         | `mut.js`              |
+| „scoate-mi clipuri din asta”, lângă o vorbire lungă           | până la cinci tăieturi, cu textul exact rostit, de unde până unde și titlul de pe ecran                                      | `taieturi.js`         |
+| „fă-l și pentru TikTok și LinkedIn”                           | același lucru, spus altfel pentru fiecare rețea, cu ce cere ea acum                                                          | `retele.js`           |
+| „fă-mi foaia de filmare”, „fă-mi cererea pentru imagine”      | tabelul de filmat, cadru cu cadru; cereri gata de lipit în uneltele de imagini, video, voce și muzică                        | `cereri.js`           |
+| bifele de sub un text sau de pe o fișă                        | ce etichetă pornești, ce scrii și ce oprești pe fiecare rețea; fără AI, din „La zi”                                          | `publicare.js`        |
+| „clipul a făcut 12.000, e bine?”, „o las sau o opresc?”       | ce se poate spune din cifrele lui, ce nu se știe încă, un singur lucru de făcut                                              | `cifre.js`            |
+| „vând lumânări, 45 de lei, am 100 de lei pe zi”               | campania întreagă: unde merg banii, reclama, pagina, postările, când te uiți din nou                                         | `campanie.js`         |
+| „fă-mi mesajele magazinului”                                  | toate mesajele pentru clienți, pe o singură voce, cu ziua în care pleacă fiecare; și instrucțiunile robotului                | `mesaje.js`           |
+| „cum fac să mă recomande ChatGPT?”, un `robots.txt`           | în câte răspunsuri apare, cine apare în locul lui, ce are de făcut; cine are voie pe site și ce se schimbă                   | `aivede.js`           |
+| „1.200 de vizite, 40 de coșuri, 2 comenzi”                    | treapta care se repară întâi și ce se verifică acolo; reclama pusă lângă pagina ei                                           | `drum.js`             |
+| „fă-mi un plan de postări pe două săptămâni”                  | ce postezi, în ce zi și pe ce rețea, cu zilele care contează pentru el; se schimbă din vorbe, iar ideile alese intră primele | `plan.js`             |
+| „am postat clipul cu ușa, mă aștept la 5.000”, „carnetul meu” | un rând pentru fiecare postare: la cât se aștepta, cât a făcut, și ce merge la el, spus abia de la 30 de postări             | `carnet.js`           |
+| „cum verific dacă merge?”, „pe care o aleg?”                  | cui i-o arată și ce îl întreabă fără să-i dea răspunsul; sau două variante, cu zilele trase la sorți                         | `proba.js`            |
+| „vând cu 45, mă costă 14, vreau 20% reducere”                 | cât îi rămâne la o vânzare și de câte vânzări are nevoie ca să fie la fel; socoteala pe care o face clientul                 | `socoteala.js`        |
+| „[de completat: prețul]” rămas într-un text                   | o căsuță mică sub text; ce scrie în ea intră singur la locul gol                                                             | `goluri.js`           |
+
+Ce ține de un singur om (gustul lui, ce a hotărât, cifrele lui) stă doar la el, în `data/users/<el>/`, și ajunge numai în
+întrebările puse pentru el (`eu.js`).
+
+O treabă nouă e un fișier care se termină cu `hTreaba("nume", { … })`. Câmpurile, cu ce face fiecare, sunt scrise la începutul
+lui `acasa/trebi.js`; `teste/trebi.test.mjs` le verifică pe toate. Rândul `alege` are cel mult 350 de semne, fiindcă îl plătește
+fiecare întrebare pusă în chat.
+
 ## Ce face la un clip scurt
 
 1. Se uită la cadrele clipului și citește textul.
 2. Verifică regulile generale: unele numărate din text, altele citite de Claude. Fiecare are eticheta dovezii și sursa
-   (vezi [REGULI.md](REGULI.md)).
+   (vezi [REGULI.md](REGULI.md)). Ce n-are rost la textul de acum nu se întreabă: despre ce se vede la început, doar dacă pagina
+   știe ce se vede (din cadre sau dintr-o notă pusă în fața textului); despre mijloc, nu la o știre, la o glumă sau sub 80 de
+   cuvinte; despre „cel mai” și „primul”, doar dacă scrie așa ceva. O regulă picată ajunge la cine scrie varianta nouă, ca de
+   reparat, iar varianta se judecă pe imaginile ei, nu pe ale textului vechi. O regulă care nu se aplică nu intră la socoteală.
 3. Trece textul prin toate legile din atlasul Nous, una câte una, și spune care lucrează, care lipsește și care e folosită
    într-un fel de evitat.
 4. Dă sfaturi în ordinea dovezii, apoi face varianta nouă. Întâi variante întregi, care pornesc din locuri diferite: mijlocul
@@ -106,6 +157,9 @@ s-a sprijinit ultimul răspuns.
    mai bine la toți. Urmează ultima mână: cel mult trei locuri schimbate în textul ales (cinci, dacă e chiar al autorului) și ce
    se vede la început, la mijloc și la sfârșit. La urmă, fișa: de ce prinde și ce se schimbă la fiecare clipă. Dacă e ales textul
    autorului, rămâne al lui.
+   - Cine scrie variantele primește și zece învățături care vorbesc despre clipul ăsta, plus cel mult cinci lucruri la zi de pe
+     rețelele unde merge. Rețeaua se ia din formular sau din ce a scris omul („clipul ăsta de TikTok”). Ultima mână nu le mai
+     citește: n-are voie să schimbe decât câteva rânduri.
    - Un clip ține o singură idee. Sfaturile celelalte, condițiile, prețurile pe rând și programul stau scrise pe ecran; ce nu
      încape nici acolo apare la „Ce a rămas pe dinafară”, ca să poată ieși alt clip din el.
    - Primele două cereri merg la modelul cel mai bun (`complex`), restul la cel obișnuit. Dacă cel mai bun e la limită, răspunde
@@ -120,7 +174,9 @@ s-a sprijinit ultimul răspuns.
    - De ce așa, din probele oarbe cu un model adevărat (oameni închipuiți, nu spectatori): rescris întreg la sfârșit, textul
      ales pierdea în fața lui însuși, de 21 de ori la 14; un singur om alegea aproape la întâmplare, iar cinci au nimerit de
      13 ori din 16 varianta pe care o alegeau judecătorii; un text lung căruia i se schimbau doar începutul și sfârșitul
-     pierdea toate voturile în fața unei rescrieri simple.
+     pierdea toate voturile în fața unei rescrieri simple. Un răspuns ținut
+     anume până după jumătate a pierdut la explicațiile scurte, deci cine scrie nu mai e pus să-l amâne; iar cu ceva de văzut la
+     fiecare propoziție, până la șase cadre în loc de patru, aceleași texte au câștigat 23 din 32.
 5. Simulează 100 de spectatori. Sunt personaje inventate, nu oameni reali, și nu intră în nicio decizie până nu trec
    verificarea pe clipurile vechi.
 6. După ce vin cifrele reale, își verifică singur propriile predicții și schimbă ponderile doar când dovada trece pragul.
@@ -135,7 +191,8 @@ Primește scriptul cu titlurile capitolelor pe rânduri separate (merge și îna
 1. Împarte filmul în capitole, socotește minutele și verifică regulile numărate din text. Arată separat ce a luat drept
    notă de imagine sau de scenă și nu a socotit rostit, ca o greșeală de citire să se vadă.
 2. Face harta filmului: întrebarea care îl ține, unde vine răspunsul, ce rămâne deschis după fiecare capitol, ce detalii
-   sunt puse și plătite, ce se poate tăia.
+   sunt puse și plătite, care sunt clipele foarte tari și cât ține cea mai lungă bucată fără niciuna, ce se poate tăia. O clipă
+   foarte tare nu se taie. Dacă are cadre din film, judecă după ele și dacă începutul arată ce promite titlul.
 3. Trece filmul prin aceleași legi din atlas.
 4. Scoate lista faptelor de verificat și cifrele din script care nu se leagă între ele. Unde e disponibilă căutarea pe
    internet, le caută pe cele riscante și pune linkurile găsite. O sursă se socotește doar dacă linkul ei e dintre paginile
@@ -167,7 +224,7 @@ Primește scriptul cu titlurile capitolelor pe rânduri separate (merge și îna
    doilea Claude compară fiecare text nou cu cel vechi: dacă deschiderea aleasă schimba un fapt, îi ia locul cea dinaintea
    ultimei mâini, apoi altă variantă curată, iar dacă nu e niciuna, textul autorului.
 7. Propune trei titluri cu coperta lor, se uită la coperta ta la mărimea de pe telefon și pregătește capitolele pentru
-   descriere.
+   descriere. Lângă ele stau lucrurile la zi de la YouTube care contează la publicare, cu ziua în care au fost citite.
 8. După publicare primește cifrele de la YouTube și arată unde cade linia de retenție și ce se aude acolo.
 9. Spune ce n-a ieșit. Un răspuns al lui Claude oprit la mijloc se păstrează, dar pagina scrie că e incomplet, iar
    reluarea cere doar pașii neterminați; la deschidere, la fapte și la verificarea schimbărilor, doar restul lor. Sfaturile
@@ -184,7 +241,9 @@ sunt de la clienți adevărați”).
 1. Numără regulile care ies din text și din prețuri: de exemplu dacă reducerea scrisă iese la socoteală față de cel mai mic
    preț din ultimele 30 de zile.
 2. Claude se uită la imagine, citește textul de pe ea și răspunde la restul regulilor. Ce s-a lămurit din numărătoare nu i se
-   mai cere. Un răspuns fără un citat care chiar e în material nu se socotește: regula rămâne „neverificată”.
+   mai cere. Un răspuns fără un citat care chiar e în material nu se socotește: regula rămâne „neverificată”. Regulile care
+   privesc doar un fel de lucru (un supliment, un robot care stă de vorbă, un mesaj despre un colet, o cerere de recenzie) se
+   întreabă doar când materialul e despre el.
 3. Ce pică dintre regulile de lege și de platformă se repară în varianta nouă, iar pe fișă stă un rând calm, la „De știut”. Lista
    întreagă e la „Vezi tot”.
 4. Trece materialul prin legile din atlas și scoate lista promisiunilor, cu dovada de care are nevoie fiecare.
@@ -198,6 +257,9 @@ sunt de la clienți adevărați”).
      ea nu mai stă în picioare, cade toată. Când ar cădea toate, se taie doar vorbele cu pricina („Cel mai bun rucsac din
      România, 119 lei” → „Rucsac, 119 lei”), iar dacă nici așa nu se poate, se mai cere o dată. O socoteală din numerele lui
      rămâne, dacă o poate face și cititorul: „8 lecții, 480 de lei, adică 60 de lei lecția”;
+   - **ce știm la zi.** Din `lazi.json`, cine scrie primește cel mult trei lucruri despre locul bifat, doar dintre cele care
+     schimbă textul (`rLazi`, din `reclame/intrebari.js`); la o pagină și la Google, niciunul. Omul le vede la „Vezi tot”. La o postare, fiecare rețea se bifează separat. Un supliment, o
+     haină, un vin sau un coș lăsat își aduc rândul lor (`R_FELURI`); la o geantă nu vine niciunul;
    - **un om alege orb.** Un AI îl joacă pe cel pentru care e făcut materialul, primește varianta autorului și pe cele
      curate, amestecate, și spune care l-a oprit, ce merită furat și unde l-a pierdut câștigătoarea. Pagina spune că e
      închipuit. La o pagină se compară primul ecran; o imagine fără text se bate doar cu cele noi între ele;
@@ -214,6 +276,10 @@ sunt de la clienți adevărați”).
 7. Socotește câți oameni trebuie să vadă două variante ca să se vadă o diferență. După ce rulează, din cifre iese un verdict
    cu pragurile din `unelte/invatat.mjs` și textul învățăturii pentru `invatat/reclame`.
 
+O ofertă a cărei dată a trecut iese întreagă din varianta nouă, cu tot cu prețul ei, iar fișa întreabă cât costă acum. Când termenul
+trece după analiză, fișa spune că textul nu mai e bun de pus. La o
+pagină poți scrie și reclama din care vine omul: primul ecran o duce mai departe.
+
 „Vezi tot” începe tot cu varianta nouă: ideea ei, cum s-a ales și ce face creierul, pas cu pas; la o poză, scena de făcut și cifrele
 puse pe poza ta. Ce ține doar de varianta veche (ce era de schimbat, scorul, propozițiile tăiate, promisiunile de dovedit) stă
 strâns într-un singur loc, „Dacă păstrezi varianta ta de acum”: cine o ia pe cea nouă nu mai are ce repara acolo. Dacă pică
@@ -223,10 +289,11 @@ alegerea sau varianta finală, rămâne ce e bun și se cere din nou doar ce lip
 lovească singur. Se numără fiecare titlu și fiecare descriere, semn cu semn, și se spune cât e de scos.
 Regulile verifică și dacă titlurile spun lucruri diferite, dacă au cuvintele căutate și dacă pagina deschisă are același
 preț. Varianta nouă e un set: până la 15 titluri și 4 descrieri, fiecare cu ideea sau legea ei, plus ce merită fixat și ce se
-testează întâi. Pagina numără setul din nou, scurtează doar la un capăt de propoziție și aruncă ce e prea lung, inventat,
-repetat sau strigat, cu motivul. Un rând cu o condiție („la comenzi peste 200 de lei”) nu se scurtează, iar rândurile autorului
-care n-ar trece de regulile de cinste nu se întorc în set. Dacă rămân goluri, mai cere o dată doar rândurile lipsă. Titlurile
-pot fi lipite dintr-un chat sau dintr-un tabel: steluțele, numerele din față și numărătoarea din coadă nu se socotesc.
+testează întâi. Lângă el vin textele scurte și linkurile spre alte pagini, cel mult 25 de semne. Pagina numără setul din nou,
+scurtează doar la un capăt de propoziție și aruncă ce e prea lung, inventat, repetat sau strigat, cu motivul. Un rând cu o
+condiție („la comenzi peste 200 de lei”) nu se scurtează, iar rândurile autorului care n-ar trece de regulile de cinste nu se
+întorc în set. Dacă rămân goluri, mai cere o dată doar rândurile lipsă. Titlurile pot fi lipite dintr-un chat sau dintr-un
+tabel: steluțele, numerele din față și numărătoarea din coadă nu se socotesc.
 
 **„Altceva”** e orice nu e reclamă, produs sau pagină: un e-mail, un mesaj, o ofertă, un meniu, un afiș, un discurs, un nume.
 Omul spune ce este, pentru cine și ce ar trebui să facă cel care îl primește. Se aplică doar regulile care țin la orice text sau
@@ -239,9 +306,27 @@ care omul plătește, câștigul garantat, promisiunea că vindecă, chiar dacă
 nu se opresc, se întreabă omul dacă are dovada. Pagina caută doar vorbele pe care le știe: când tace, nu înseamnă că e bine.
 
 O analiză face 16 cereri către Claude, plus una dacă varianta finală aducea ceva ce n-a scris autorul și a trebuit cerută din
-nou. La reclama Google sunt 12, plus una dacă lipsesc rânduri după numărătoare, iar la poza unui produs sunt 7, fiindcă acolo
+nou. La reclama Google sunt 14, plus una dacă lipsesc rânduri după numărătoare, iar la poza unui produs sunt 7, fiindcă acolo
 nu e text de rescris și nu se simulează cumpărători. Reclamele nu intră în statisticile
 clipurilor sau ale filmelor.
+
+## Chatul, fără pagină
+
+Tot ce face chatul de acasă merge și fără browser, cu același cod: `unelte/motor.mjs` lipește bucățile paginii, iar
+`unelte/fara-ecran.mjs` ține locul celor câteva funcții care desenează. O treabă înscrisă cu `hTreaba` e de găsit aici fără niciun rând
+în plus; ce arată ea pe ecran devine text (`local/chat.mjs`). Din el pornesc două lucruri:
+
+- `npm run treaba` (`unelte/treaba.mjs`), pentru sesiuni: modelul e agentul care rulează comanda. Întrebările și răspunsurile stau
+  într-un dosar trecător, iar fiecare rulare reface același drum, cu aceeași oră și aceleași zaruri;
+- `POST /api/chat`, pentru programe, la Nous de pe calculator (`local/server.mjs`).
+
+Un AI de pe calculator citește încet și are loc puțin (16.384 de bucăți de text). Pagina o află din `S.imgLim.scurt`, prin
+`aiMic()` din `comun/arsenal.js`, și îi dă aceleași reguli în mai puține vorbe: `loveste()`, `hRed()`, `H_RASPUNS_SCURT`, `hLawScurt`,
+`hPickMic`, cererea scurtă la clipuri. O regulă de cinste schimbată în varianta lungă se schimbă și în cea scurtă. Ce se vede din
+vorbe (`hLimpede`) nu se mai întreabă; cine poate fi la greu e citit mereu întâi de AI. Testul din `teste/local.test.mjs` pică
+dacă o cerere iese din loc: modelul s-ar încărca din nou la fiecare mesaj.
+
+De aceea o treabă nouă nu citește ecranul în `face()`, iar ora și întâmplarea le ia din `Date` și `Math.random`, nu din altă parte.
 
 ## Ce e la fel peste tot
 
@@ -326,7 +411,8 @@ ponderile de început.
   au forma comună tuturor filtrelor (cine îl citește, rândul cel mai tare al omului, ce a zis cine a ales, ce se întâmplă în
   capul lui, ce fapte l-ar face și mai tare, ce s-a schimbat); un rând din `cap` mai poate avea `law`, legea aleasă pentru el
   dintre ale loviturii. `does` spune ce face textul cu omul, `gone`, ce s-a pus în locul a ceva necinstit, `extra`, ce spune
-  textul și omul n-a scris, iar `seen`, ce scria în poză. `rest` există doar cât mai e ceva de cerut; `rest.fin` înseamnă că
+  textul și omul n-a scris, `zi`, lucrurile la zi care răspund la ce a mai întrebat, `stiut`, ce cere legea la un text ca ăsta, iar
+  `seen`, ce scria în poză. `rest` există doar cât mai e ceva de cerut; `rest.fin` înseamnă că
   lipsește doar citirea. Același răspuns, ca text, stă în `spus`, cu fiecare variantă între `[[[` și `]]]`.
 - `treceri/<id>`: ce a trecut prin Nous în altă sesiune Claude a omului. Pagina doar citește de aici, verifică fiecare câmp și arată
   aceeași fișă. Forma: `{ data, fel, nume, de_unde, inainte, varianta, prinde: { t, lege }, stiut: [text], ramane: { acum, nou },

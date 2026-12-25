@@ -47,6 +47,15 @@ export const refaceri: Record<string, Protocol[]> = {
       status: "mic",
     },
   ],
+  ancorare: [
+    {
+      cite: "Schley & Weingarten, Management Science, 2026",
+      n: "2.601 de rezultate, dintre care 1.280 de comparații între o cifră mare și una mică",
+      result:
+        "Prima cifră trage după ea estimarea: efect mare, cu intervalul 0,765–0,884, și după corecția pentru studii nepublicate. Scade mult sau dispare când cifra e la întâmplare, e despre altceva, trece doar pe lângă ochi sau când sunt bani în joc. Am citit rezumatul.",
+      status: "ține",
+    },
+  ],
   "angajament-prealabil": [
     {
       cite: "Ashraf, Karlan & Yin, Quarterly Journal of Economics, 2006",
@@ -91,6 +100,15 @@ export const refaceri: Record<string, Protocol[]> = {
       result:
         "După ce câștigurile au fost oprite, cei care văzuseră aproape-câștiguri nu au continuat să joace mai mult decât ceilalți, p = 0,148. Studiul măsoară cât joacă oamenii, nu cât spun că vor să joace.",
       status: "mort",
+    },
+  ],
+  autoritate: [
+    {
+      cite: "Hamer, Epton, Hamer & Armitage, PSPB, 2026",
+      n: "7.995 de oameni, 40 de rezultate din 34 de lucrări",
+      result:
+        "O sursă de încredere schimbă puțin ce fac oamenii: d = 0,14, interval 0,04–0,23. S-a văzut sigur când era cadru medical, vorbea față în față și cerea un singur gest, făcut pe loc. Am citit rezumatul.",
+      status: "mic",
     },
   ],
   "cascada-informationala": [
@@ -216,6 +234,15 @@ export const refaceri: Record<string, Protocol[]> = {
       n: "563 de participanți, din copilăria târzie până la vârsta adultă",
       result:
         "Toate vârstele și-au schimbat părerea despre cât de riscantă e o situație după ce au aflat părerea altora, iar schimbarea a scăzut cu vârsta. Doar adolescenții mici s-au luat mai mult după adolescenți decât după adulți.",
+      status: "ține",
+    },
+  ],
+  "fara-bancnote": [
+    {
+      cite: "Bechler, Catapano, Huang & Urminsky, Journal of Consumer Research, 2026",
+      n: "32.371 de oameni, 13 refaceri mari, 65 de produse",
+      result:
+        "Refaceri anunțate dinainte, la prețuri de la 1,09 la 400 de dolari. Plata cu bani gheață doare mai mult și azi, iar cu cardul se cheltuie ceva mai mult. Efectul e mai sigur la suma cheltuită decât la întrebarea „cât ai plăti?”. Am citit rezumatul.",
       status: "ține",
     },
   ],
@@ -420,6 +447,13 @@ export const refaceri: Record<string, Protocol[]> = {
         "În medie, corectura nu a șters complet efectul informației false, dar ce a rămas a fost puțin, r = −0,05, p = 0,045. A rămas mai mult când falsul fusese repetat, venea dintr-o sursă de încredere sau corectura a venit târziu.",
       status: "mic",
     },
+    {
+      cite: "Clark & Lewandowsky, Communications Psychology, 2026",
+      n: "175, 275 și 223 de oameni, trei experimente anunțate dinainte",
+      result:
+        "Oamenii avertizați dinainte că un clip e fals tot s-au luat după el când au judecat omul din clip: 53% în primul experiment, față de 12% la cei care văzuseră un clip fără mărturisire. În al doilea experiment, avertizarea a micșorat efectul, de la 86,5% la 47,1%, dar nu l-a șters. Autorii spun că și felul întrebării poate explica o parte.",
+      status: "mic",
+    },
   ],
   inoculare: [
     {
@@ -473,6 +507,22 @@ export const refaceri: Record<string, Protocol[]> = {
       n: "53 de studii, 4.502 oameni",
       result:
         "La oamenii fără o părere dinainte, sursa credibilă a cântărit mai mult când știau puțin despre subiect (0,75 față de 0,46). La cei cu părere formată, a contat cam la fel când subiectul îi privea puțin (0,31) și când îi privea mult (0,33).",
+      status: "contestat",
+    },
+  ],
+  "norme-dovada": [
+    {
+      cite: "Papakonstantinou et al., Nature Human Behaviour, 2025",
+      n: "85.759 de oameni, 89 de teste cu tragere la sorți",
+      result:
+        "Mesajul „majoritatea fac așa” a mișcat puțin obiceiurile de sănătate, d = 0,14, interval 0,09–0,19. După corecția pentru studii nepublicate, 0,01.",
+      status: "contestat",
+    },
+    {
+      cite: "Chapman, Spence, Dixon, Smith & Hornsey, Personality and Social Psychology Bulletin, 2025",
+      n: "100.469 de oameni, 113 eșantioane din 22 de țări",
+      result:
+        "La donații, ce fac și ce aprobă ceilalți se leagă puțin de cât dă omul, r = 0,18. Mai mult contează familia și prietenii, și mai mult ce aprobă ei decât ce fac. Efectul s-a văzut doar în studiile publicate și neanunțate dinainte. Am citit rezumatul.",
       status: "contestat",
     },
   ],
@@ -657,6 +707,15 @@ export const refaceri: Record<string, Protocol[]> = {
       status: "contestat",
     },
   ],
+  "protocol-brady": [
+    {
+      cite: "Brady, Rathje, Globig & Van Bavel, PNAS Nexus, 2025",
+      n: "4.821.006 mesaje, 27 de studii, cinci echipe; plus o refacere pe 849.266 de mesaje",
+      result:
+        "Fiecare cuvânt moral și emoțional: cu 13% mai multe distribuiri, interval 6–20%. Refacerea anunțată dinainte: +17%. Doi dintre autori sunt și ai studiului din 2017.",
+      status: "ține",
+    },
+  ],
   "protocol-centola": [
     {
       cite: "Wan, Riedl & Lazer, PNAS, 2025",
@@ -744,6 +803,15 @@ export const refaceri: Record<string, Protocol[]> = {
       status: "ține",
     },
   ],
+  "protocol-ikea": [
+    {
+      cite: "Pelled, Demetriades & Walter, Psychology & Marketing, 2025",
+      n: "5.454 de oameni, 55 de rezultate",
+      result:
+        "Ce faci tu ți se pare mai valoros: d = 0,57, la produse foarte diferite. Rezumatul nu spune cât rămâne după corecția pentru studii nepublicate.",
+      status: "ține",
+    },
+  ],
   "protocol-lally": [
     {
       cite: "Buyalskaya et al., PNAS, 2023",
@@ -805,6 +873,15 @@ export const refaceri: Record<string, Protocol[]> = {
       n: "2.799 de oameni în trei studii",
       result:
         "Când datele despre arme le conveneau politic, oamenii ajungeau mai des la concluzia corectă. Părtinirea asta nu a depins de cât de buni erau la numere.",
+      status: "ține",
+    },
+  ],
+  "protocol-replicare": [
+    {
+      cite: "Tyner et al., proiectul SCORE, Nature, 2026",
+      n: "274 de rezultate din 164 de lucrări, 54 de reviste, publicate între 2009 și 2018",
+      result:
+        "S-au repetat 49,3% dintre lucrări, interval 43,8–54,7. Efectul din mijloc a scăzut de la r = 0,25 la r = 0,10. Am citit rezumatul.",
       status: "ține",
     },
   ],
@@ -950,6 +1027,24 @@ export const refaceri: Record<string, Protocol[]> = {
       status: "contestat",
     },
   ],
+  "somn-deplasare": [
+    {
+      cite: "Agarwal & Ananthakrishnan, Management Science, 2026",
+      n: "aproape 7.000 de americani cu telefonul urmărit, cu acordul lor",
+      result:
+        "După ce și-au pus TikTok, cei care îl foloseau mult au stat cu 221 de minute mai mult pe telefon pe săptămână, mai ales noaptea. S-au culcat mai târziu și au dormit ceva mai puțin. La ceilalți, nicio schimbare. Comparație înainte și după, nu tragere la sorți. Am citit rezumatul.",
+      status: "mic",
+    },
+  ],
+  "transport-narativ": [
+    {
+      cite: "Rahmani, Montano, Groves & Green, Behavioural Public Policy, 2025",
+      n: "77 de experimente, 377 de rezultate",
+      result:
+        "Filmele, serialele și poveștile la radio schimbă păreri și fapte, 0,236 abateri, interval 0,139–0,332, iar efectul se vede și după săptămâni. Față de aceeași informație spusă direct, povestea n-a ieșit sigur mai bună: 0,231, interval de la −0,133 la 0,595.",
+      status: "ține",
+    },
+  ],
   "triada-intunecata": [
     {
       cite: "Knitter, Hoffmann, Eid & Koch, Frontiers in Psychology, 2024",
@@ -964,6 +1059,15 @@ export const refaceri: Record<string, Protocol[]> = {
       result:
         "Adunând studii din 1951 până în 2011, cele trei trăsături merg împreună, dar autorii le găsesc destul de diferite ca să fie tratate separat.",
       status: "ține",
+    },
+  ],
+  "valoare-impartire": [
+    {
+      cite: "Scholz et al., PNAS Nexus, 2025",
+      n: "572 de oameni scanați, 739 de mesaje, date brute din 16 studii",
+      result:
+        "Mesajele care au mers la mulți oameni au aprins mai tare, la cei scanați, zonele pentru răsplată și pentru gândul la ceilalți. Efect mic: d de circa 0,22. O legătură, nu o cauză.",
+      status: "mic",
     },
   ],
 };

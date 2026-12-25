@@ -1,6 +1,6 @@
 /* ---------- reclame, produse, poze, pagini și orice altceva: pașii ---------- */
 /* versiunea regulilor: crește când se adaugă reguli, ca o analiză salvată dinainte să spună că nu le-a avut */
-const RV = "ad-2";
+const RV = "ad-3";
 const STEPS_R = [
   ["rules", "Regulile numărate din text"],
   ["look", "Ce se vede și regulile citite de Claude"],
@@ -26,14 +26,14 @@ const R_PICS = 4;
 const isPhoto = (doc) => doc.kind === "poza-produs";
 /* Câte cereri face o analiză. Nota din formular ia cifra de aici, iar un test o compară cu cererile făcute de-adevăratelea.
    Întâi citirea, legile, promisiunile și sfaturile. Varianta nouă cere șase: variantele, de două ori deodată, alegerea pe
-   nevăzute, varianta finală, a doua citire și fișa. La Google sunt setul, rândurile care lipsesc după numărătoare, a doua citire
-   și fișa: acolo Google alege singur ce arată, deci nu alege nimeni orb. Poza unui produs nu are text de rescris, nici cumpărători simulați. */
+   nevăzute, varianta finală, a doua citire și fișa. La Google sunt setul, rândurile care lipsesc după numărătoare, a doua citire,
+   fișa și ce stă pe lângă reclamă: acolo Google alege singur ce arată, deci nu alege nimeni orb. Poza unui produs nu are text de rescris, nici cumpărători simulați. */
 const adCalls = (kind) =>
   1 +
   PSY_PARTS +
   1 +
   1 +
-  (kind === "poza-produs" ? 1 : (isSearch(kind) ? 4 : 6) + PERS.length / R_GROUP);
+  (kind === "poza-produs" ? 1 : (isSearch(kind) ? 5 : 6) + PERS.length / R_GROUP);
 
 /* ---------- materialul, cum îl citesc regulile ---------- */
 const adText = (doc) => String(doc.raw || doc.analysis?.look?.read || "");
@@ -49,6 +49,8 @@ const adInput = (doc) => ({
   pics: doc.pics,
   ...(isSearch(doc.kind) ? { search: doc.search, page: doc.page } : {}),
   ...(isAny(doc.kind) ? { then: doc.then } : {}),
+  /* reclama din care vine omul pe pagină e scrisă tot de autor: ce spune ea nu e nou */
+  ...(R_PAGES.includes(doc.kind) && doc.from ? { from: doc.from } : {}),
 });
 const adTexts = (doc) => {
   const T = doc.analysis?.look?.texts;
@@ -140,6 +142,7 @@ function adRules(doc) {
       ...(asks ? { asks } : {}),
       ...(r.num ? { num: true } : {}),
       ...(r.approx ? { approx: true } : {}),
+      ...(r.over ? { over: r.over } : {}),
       /* la o regulă numărată, verificarea știe dacă oprește sau doar lipsește ceva */
       ...((counted.has(id) && !r.na && !un && !asks && !r.ok ? r.stop : R_META[id].stop)
         ? { stop: true }
@@ -711,15 +714,16 @@ function adAsWritten(text, hit) {
         .replace(/^[^\p{L}\p{N}−-]+|[^\p{L}\p{N}%]+$/gu, "");
 }
 /* Reducerea neconfirmată dintr-un text nou, și când din ea a rămas doar procentul: „40% la toate”; "" dacă nu e. „40% latex”, scris
-   la fel de autor, nu e una. „119 lei în loc de 149 lei” trece totuși, dacă 149 e chiar cel mai mic preț din 30 de zile. */
-function adCutHeld(doc, text, off = []) {
+   la fel de autor, nu e una. „119 lei în loc de 149 lei” trece totuși, dacă 149 e chiar cel mai mic preț din 30 de zile, dar nu și
+   după ce s-a terminat oferta (over). */
+function adCutHeld(doc, text, off = [], over = false) {
   text = adUnsaved(text, adSource(doc).text);
   const fold = adMaterial(foldKeep(text), foldKeep(adSource(doc).text)),
     bare = [...fold.matchAll(new RegExp(`(?<![\\d.,])(\\d{1,2})\\s?%${R_STUFF}`, "g"))].find((m) =>
       off.includes(Number(m[1])),
     )?.[0],
     said = adCut(text) || bare || "";
-  if (!said) return "";
+  if (!said || over) return said;
   const R = checkAd({ ...adInput(doc), head: "", text, price: adPiecePrice(doc.price, text) }).res,
     real = ["r20", "r21"].every((id) => R.some((r) => r.id === id && r.ok && !r.na));
   return real ? "" : said;
@@ -727,11 +731,25 @@ function adCutHeld(doc, text, off = []) {
 /* ce așteaptă răspunsul autorului (reducerea, graba, stocul, recenziile) și ce trebuie să iasă, fiindcă n-are dovadă, nu intră în
    varianta nouă, chiar dacă e în textul lui */
 function adEarly(ctx, text) {
-  const list = { r22: R_HURRY, r23: R_STOCK, r29: R_VOICE };
+  const list = { r22: R_HURRY, r23: R_STOCK, r29: R_VOICE },
+    { doc } = ctx,
+    /* „119 lei”, fără nimic lângă el, pare prețul de azi */
+    dead = () => {
+      const L = adOverPrices(adSents([doc.head, adText(doc)].join("\n")), doc.price || {}),
+        n = moneyIn(adNoShip(text)).find((v) => L.includes(v));
+      return n == null ? "" : lei(n);
+    };
   const wait = adAwait(ctx).flatMap((h) => {
-    const hit = h.id === "r20" ? adCutHeld(ctx.doc, text, h.off) : adPush(text, list[h.id])[0];
+    const push = () => adPush(text, list[h.id])[0],
+      hit = h.over
+        ? adCutHeld(doc, text, h.off, true) || push() || dead()
+        : h.id === "r20"
+          ? adCutHeld(doc, text, h.off)
+          : push();
     return hit
-      ? [`${h.name}, fără să fi spus tu dacă e așa: „${cut(adAsWritten(text, hit), 40)}”`]
+      ? [
+          `${h.name}, ${h.over ? "care nu mai ține" : "fără să fi spus tu dacă e așa"}: „${cut(adAsWritten(text, hit), 40)}”`,
+        ]
       : [];
   });
   return [
@@ -1015,6 +1033,14 @@ function adRenumber(body, was) {
     });
   }, body);
 }
+/* „Sunați pentru programare.”, scrisă și la sfârșitul textului, și la cerere, s-ar citi de două ori */
+function adEndOnce(act, body) {
+  const L = body.split("\n"),
+    last = L.findLastIndex((l) => l.trim());
+  return act && last > 0 && adFlat(L[last]) === adFlat(act)
+    ? L.slice(0, last).join("\n").trim()
+    : body;
+}
 function readPiece(x, ctx, onImage, src = adSource(ctx.doc), deep = false) {
   if (!isObj(x) || !txtOf(x.text)) return null;
   const tidy = (t, gap) =>
@@ -1036,12 +1062,13 @@ function readPiece(x, ctx, onImage, src = adSource(ctx.doc), deep = false) {
             .replace(/ +$/gm, "")
             .trim(),
     head = calm(cut(txtOf(x.titlu) || "", 160)),
-    body = calm(adOnce(head, tidy(x.text, page ? "\n" : "\n\n"))),
+    act = calm(cut(txtOf(x.cerere) || "", 240)),
+    body = adEndOnce(act, calm(adOnce(head, tidy(x.text, page ? "\n" : "\n\n")))),
     whole = (rows) => [body, rows.join("\n")].filter(Boolean).join("\n\n").slice(0, 6000),
     piece = {
       head,
       body,
-      act: calm(cut(txtOf(x.cerere) || "", 240)),
+      act,
       ...(onImage ? { onImage } : {}),
     };
   piece.idea = cut(txtOf(x.ideea) || head || body, 160);
@@ -1873,6 +1900,16 @@ async function stepMore(ctx, R) {
     rlMark(ctx, err);
   }
 }
+/* ce mai stă pe lângă reclama din căutare; e în plus, deci dacă nu vine nu e o greșeală de reluat */
+async function stepBeside(ctx, R) {
+  if (!R.main.set?.t.length || ctx.rl) return;
+  try {
+    const r = await askAd(ctx, "rewrite", besidePromptG(ctx, R));
+    R.beside = readBeside(r.v, ctx, R);
+  } catch (err) {
+    rlMark(ctx, err);
+  }
+}
 /* Omul care alege orb: primește varianta autorului și pe cele curate, amestecate. Cea aleasă devine cea principală; dacă a
    câștigat a autorului, varianta finală pornește de la ea. */
 async function stepPick(ctx, R) {
@@ -2039,6 +2076,7 @@ async function stepRewriteR(ctx, only) {
     [unread] = await Promise.all([
       adSecondLook(ctx, R, off),
       R.fisa && !R.nofisa ? null : stepFisa(ctx, R),
+      search && !R.beside ? stepBeside(ctx, R) : null,
     ]);
   const told = !!R.fisa?.prinde,
     tidy = () => {

@@ -140,25 +140,31 @@ export const part4: Entry[] = [
     title: "Norme și dovadă socială",
     kicker: "Cialdini · ce se face, nu ce ar trebui",
     summary:
-      "Oamenii se uită la ceilalți ca să afle ce e adevărat și ce e acceptat. Când „ce fac ceilalți” stă lângă „ce e bine”, câștigă uneori primul.",
+      "Oamenii se uită la ceilalți ca să afle ce e adevărat și ce e acceptat. Dar dacă le spui doar „majoritatea fac așa”, se schimbă puțin sau deloc: așa arată cea mai mare sinteză, pe 89 de teste. Ajută mai sigur o listă adevărată care îi ușurează alegerea, cum sunt cele mai cerute cinci feluri dintr-un meniu.",
     mechanism:
       "Când nu știm ce să alegem, ce fac alții e, probabil, un semn la îndemână. Un mesaj care spune că mulți fac răul îl poate face să pară normal: într-un parc american a mers mai prost decât „te rog, nu lua”. Că oamenii „ca mine” cântăresc mai mult decât cei de departe nu s-a repetat curat.",
     substrate:
-      "Nu e o scanare a creierului. S-au măsurat fapte: ce au comandat oamenii, ce prosoape au refolosit, ce bucăți de lemn au luat și ce melodii au descărcat.",
+      "Nu e o scanare a creierului. S-au măsurat fapte: ce au comandat oamenii, ce prosoape au refolosit, ce bucăți de lemn au luat și ce melodii au descărcat. La sănătate și la donații s-au adunat și răspunsuri la chestionare.",
     evidence:
-      "Cai, Chen și Fang, American Economic Review, 2009 (am citit rezumatul și fișa datelor): într-un lanț de restaurante din Beijing, lista adevărată a celor mai cerute cinci feluri le-a crescut comenzile cu 13–20%. Goldstein, Cialdini și Griskevicius, 2008: când au citit că majoritatea oaspeților refolosesc prosopul, au făcut-o 44,1%, față de 35,1% la apelul pentru mediu, pe 433 de ocazii. În două hoteluri din Germania, cu 724 și 204 ocazii, mesajul despre ceilalți n-a mers mai bine decât cel obișnuit (Bohner și Schlüter, PLOS ONE, 2014). Puse la un loc, șapte experimente cu prosoape dau circa 6 puncte în plus, nu 9, cu interval de la 2,5 la 9,5 (van der Linden și Chryst, 2017), iar altă echipă contestă felul în care au fost adunate și nu vede nimic sigur (Carlsson și colegii, 2017). Cialdini și colegii, Social Influence, 2006: 2.655 de vizitatori într-un parc american, 1.140 de bucăți de lemn marcate. S-au furat 7,92% la mesajul „mulți au luat lemn” și 1,67% la „te rog, nu lua”. La mesajul că cei mai mulți au lăsat lemnul s-au furat 5,00%, dar diferența față de 7,92 nu e sigură, p = 0,166. Popularitatea falsă strică întregul: când un clasament de melodii a fost răsturnat pe ascuns, multe piese slabe au urcat, dar în total s-au descărcat 2.197 și 2.160, față de 2.898 cu clasamentul adevărat (Salganik și Watts, Social Psychology Quarterly, 2008).",
+      "Papakonstantinou și colab., Nature Human Behaviour, 2025, citit pe secțiuni: 89 de teste cu tragere la sorți, 85.759 de oameni. Mesajul „ceilalți fac așa” a mișcat puțin obiceiurile de sănătate, d = 0,14 [0,09; 0,19], iar după corecția pentru studiile nepublicate, aproape deloc: 0,01. Chapman și colab., Personality and Social Psychology Bulletin, 2025 (am citit rezumatul): la donații, 113 eșantioane, legătura e r = 0,18, dar numai în studiile publicate și neanunțate dinainte. Unde lista ajută la ales, rezultatul e mai bun. Cai, Chen și Fang, American Economic Review, 2009 (am citit rezumatul și fișa datelor): într-un lanț de restaurante din Beijing, lista adevărată a celor mai cerute cinci feluri le-a crescut comenzile cu 13–20%. Goldstein, Cialdini și Griskevicius, 2008: când au citit că majoritatea oaspeților refolosesc prosopul, au făcut-o 44,1%, față de 35,1% la apelul pentru mediu, pe 433 de ocazii. În două hoteluri din Germania, cu 724 și 204 ocazii, mesajul despre ceilalți n-a mers mai bine decât cel obișnuit (Bohner și Schlüter, PLOS ONE, 2014). Puse la un loc, șapte experimente cu prosoape dau circa 6 puncte în plus, nu 9, cu interval de la 2,5 la 9,5 (van der Linden și Chryst, 2017), iar altă echipă contestă felul în care au fost adunate și nu vede nimic sigur (Carlsson și colegii, 2017). Cialdini și colegii, Social Influence, 2006: 2.655 de vizitatori într-un parc american, 1.140 de bucăți de lemn marcate. S-au furat 7,92% la mesajul „mulți au luat lemn” și 1,67% la „te rog, nu lua”. La mesajul că cei mai mulți au lăsat lemnul s-au furat 5,00%, dar diferența față de 7,92 nu e sigură, p = 0,166. Popularitatea falsă strică întregul: când un clasament de melodii a fost răsturnat pe ascuns, multe piese slabe au urcat, dar în total s-au descărcat 2.197 și 2.160, față de 2.898 cu clasamentul adevărat (Salganik și Watts, Social Psychology Quarterly, 2008).",
     signature:
       "Omul alege altceva după ce vede ce au ales ceilalți, fără să poată spune alt motiv.",
     recognize:
       "Dacă un mesaj spune că un rău e peste tot, întreabă-te dacă nu tocmai l-a făcut să pară normal.",
     design:
-      "Arată ce fac ceilalți doar când e adevărat și numărat: de pildă, cele mai cerute cinci produse din comenzile de săptămâna trecută. În reclame, spune cifra, nu „numărul 1”: TikTok nu acceptă termeni absoluți. Dacă mulți fac răul, nu spune cât de mulți sunt, spune ce rogi.",
+      "„Toți fac asta” singur abia mișcă. Arată ce fac ceilalți când îl ajută pe om să aleagă: cele mai cerute cinci produse din comenzile de săptămâna trecută, ce au luat cei cu nevoia lui, nota cu numărul de recenzii. În reclame, spune cifra, nu „numărul 1”: TikTok nu acceptă termeni absoluți. Dacă mulți fac răul, nu spune cât de mulți sunt, spune ce rogi.",
     refuse:
       "Nu inventa o majoritate, un clasament sau recenzii: recenziile false sunt pe lista neagră din Legea 363/2007 (anexa 1, practici înșelătoare, punctul 27). Arată toate recenziile, nu doar pe cele bune, și spune dacă și cum le verifici (articolul 7 din aceeași lege).",
     limits:
       "La lucruri deja cunoscute, mulțimea pare să cântărească mai puțin: la filme știute, un loc umflat în clasament s-a corectat repede (Godinho de Matos și colegii, Management Science, 2016; am citit rezumatul). Creșterea de la restaurante vine dintr-un singur lanț. Nu miști așa un om care se simte străin de grupul pe care i-l arăți.",
     tags: ["norma", "cialdini", "dovada sociala", "descriptiv"],
-    related: ["conformitate", "ignoranta-pluralista", "contagiune-complexa", "cele-mai-cerute"],
+    related: [
+      "conformitate",
+      "ignoranta-pluralista",
+      "contagiune-complexa",
+      "cele-mai-cerute",
+      "primul-like",
+    ],
   },
   {
     id: "autoritate",
@@ -173,7 +179,7 @@ export const part4: Entry[] = [
     substrate:
       "Nu e o scanare a creierului. La Milgram s-a numărat câți oameni au dus până la capăt niște șocuri pe care le credeau adevărate. La reclame s-au strâns păreri despre mesaj și despre produs.",
     evidence:
-      "La convingere, o trecere în revistă a cinci decenii de studii spune că o sursă credibilă convinge de obicei mai bine, dar nu în orice condiții (Pornpitakpan, Journal of Applied Social Psychology, 2004; am citit rezumatul). Pe 145 de studenți, când lucrul nu îi privea direct, a contat mai ales expertul, nu argumentul (Petty, Cacioppo și Goldman, JPSP, 1981). La ascultare, Haslam, Loughnan și Perry, PLOS ONE, 2014, au strâns 21 de variante ale experimentului Milgram, 740 de oameni: 43,6% au ascultat până la capăt. Prestigiul locului nu a schimbat asta, iar autorii cred că rolul lui, și al titlului, a fost poate supraestimat. Faima nu e pricepere: Knoll și Matthes, Journal of the Academy of Marketing Science, 2017, pe 46 de studii și 10.357 de oameni, nu găsesc un efect mediu al vedetelor, d = 0,04, interval de la −0,09 la 0,17. La părerea despre produs, vedeta a ieșit mai slab decât un sigiliu de calitate sau un premiu, d = −0,44, interval de la −0,81 la −0,07. Între vedetă și expert nu s-a văzut o diferență sigură.",
+      "La convingere, o trecere în revistă a cinci decenii de studii spune că o sursă credibilă convinge de obicei mai bine, dar nu în orice condiții (Pornpitakpan, Journal of Applied Social Psychology, 2004; am citit rezumatul). Pe 145 de studenți, când lucrul nu îi privea direct, a contat mai ales expertul, nu argumentul (Petty, Cacioppo și Goldman, JPSP, 1981). La ascultare, Haslam, Loughnan și Perry, PLOS ONE, 2014, au strâns 21 de variante ale experimentului Milgram, 740 de oameni: 43,6% au ascultat până la capăt. Prestigiul locului nu a schimbat asta, iar autorii cred că rolul lui, și al titlului, a fost poate supraestimat. Faima nu e pricepere: Knoll și Matthes, Journal of the Academy of Marketing Science, 2017, pe 46 de studii și 10.357 de oameni, nu găsesc un efect mediu al vedetelor, d = 0,04, interval de la −0,09 la 0,17. La părerea despre produs, vedeta a ieșit mai slab decât un sigiliu de calitate sau un premiu, d = −0,44, interval de la −0,81 la −0,07. Între vedetă și expert nu s-a văzut o diferență sigură. Pe fapte, nu pe păreri: Hamer și colab., Personality and Social Psychology Bulletin, 2026 (am citit rezumatul), 40 de rezultate, 7.995 de oameni: o sursă de încredere schimbă puțin ce fac oamenii, d = 0,14 [0,04; 0,23], mai ales un cadru medical, față în față, pentru un gest făcut o singură dată și pe loc.",
     signature: "„A zis un profesor”, și nimeni nu mai întreabă dacă vorbește în meseria lui.",
     recognize:
       "Pune trei întrebări: se pricepe la asta, câștigă ceva din asta, pot verifica și fără el?",
@@ -211,13 +217,20 @@ export const part4: Entry[] = [
     recognize:
       "Dacă urgența a apărut odată cu cronometrul, întreabă dacă peste o săptămână lucrul mai există.",
     design:
-      "Spune termenul adevărat o singură dată, cu ce se întâmplă dacă omul așteaptă. Spune dacă limita e de timp sau de bucăți, cât ține și câte sunt; TikTok o cere la vânzările-fulger. Încearcă și un mesaj care ajută la ales, cum e „verifică mărimea”: după retururi, mesajele de felul ăsta au vândut cât presiunea (Ghose și colegii, Journal of Marketing Research, 2024; am citit rezumatul).",
+      "Spune termenul adevărat o singură dată, cu ce se întâmplă dacă omul așteaptă. Spune dacă limita e de timp sau de bucăți, cât ține și câte sunt; TikTok o cere la vânzările-fulger. Ai doar trei bucăți? Nu face o promoție mare pe ele. Spune motivul adevărat și când revine: „S-au cerut mai multe decât am primit. Mai vin pe 12, ți-o păstrăm.” Încearcă și un mesaj care ajută la ales, cum e „verifică mărimea”: după retururi, mesajele de felul ăsta au vândut cât presiunea (Ghose și colegii, Journal of Marketing Research, 2024; am citit rezumatul).",
     refuse:
       "Nu inventa stocuri, nu reseta cronometre, nu simula cozi. Termenul-limită mincinos e pe lista neagră din Legea 363/2007 (anexa 1, practici înșelătoare, punctul 7).",
     limits:
-      "Graba vinde ceva în plus, dar aduce și retururi: numără câștigul după ele. Online, oferta cu termen nu a bătut constant aceeași ofertă fără termen (Hmurovic și colegii, Journal of Marketing Research, 2023; am citit rezumatul). Cele mai multe studii măsoară ce spun oamenii că ar cumpăra. Unele lucruri chiar sunt rare: nu orice termen e o păcăleală.",
+      "Graba vinde ceva în plus, dar aduce și retururi: numără câștigul după ele. Când bucățile sunt mult mai puține decât se așteaptă omul la o promoție, i se pare că magazinul nu e sincer și cumpără mai rar (Jin, Xie și Zhang, Journal of Retailing, 2026; am citit rezumatul). Online, oferta cu termen nu a bătut constant aceeași ofertă fără termen (Hmurovic și colegii, Journal of Marketing Research, 2023; am citit rezumatul). Cele mai multe studii măsoară ce spun oamenii că ar cumpăra. Unele lucruri chiar sunt rare: nu orice termen e o păcăleală.",
     tags: ["scarcitate", "scaritate", "reactanta", "urgenta", "cialdini", "pierdere", "worchel"],
-    related: ["aversiune-pierdere", "wanting-liking", "inoculare", "termen-limita", "pus-deoparte"],
+    related: [
+      "aversiune-pierdere",
+      "wanting-liking",
+      "inoculare",
+      "termen-limita",
+      "pus-deoparte",
+      "graba-parelnica",
+    ],
   },
   {
     id: "consistenta",
@@ -257,7 +270,7 @@ export const part4: Entry[] = [
     substrate:
       "Nu e o scanare a creierului. S-au măsurat răspunsuri la chestionare: cât de prins a fost omul și ce crede după. Într-un studiu s-a numărat și câți și-au lăsat adresa de e-mail.",
     evidence:
-      "Green și Brock, JPSP, 2000. Experimentul 1, 97 de studenți: transportul mare a urcat estimarea violenței la 11,35, față de 10,26. Eticheta de ficțiune nu a stins efectul. Experimentele următoare au avut 69, 274 și 258 de oameni. van Laer, de Ruyter, Visconti și Wetzels, Journal of Consumer Research, 2014: meta-analiză pe 132 de mărimi de efect din 76 de articole. Transportul s-a legat de răspunsuri afective, ρ = 0,57, de gânduri narative, ρ = 0,20, de credințe, ρ = 0,26, de atitudini, ρ = 0,44, și de intenții, ρ = 0,31. Gândurile critice au scăzut, ρ = −0,20. Freling și colegii, Organizational Behavior and Human Decision Processes, 2020, 61 de articole (am citit rezumatul): cazul povestit câștigă la teme grave, de sănătate sau personale; la celelalte câștigă cifra.",
+      "Green și Brock, JPSP, 2000. Experimentul 1, 97 de studenți: transportul mare a urcat estimarea violenței la 11,35, față de 10,26. Eticheta de ficțiune nu a stins efectul. Experimentele următoare au avut 69, 274 și 258 de oameni. van Laer, de Ruyter, Visconti și Wetzels, Journal of Consumer Research, 2014: meta-analiză pe 132 de mărimi de efect din 76 de articole. Transportul s-a legat de răspunsuri afective, ρ = 0,57, de gânduri narative, ρ = 0,20, de credințe, ρ = 0,26, de atitudini, ρ = 0,44, și de intenții, ρ = 0,31. Gândurile critice au scăzut, ρ = −0,20. Freling și colegii, Organizational Behavior and Human Decision Processes, 2020, 61 de articole (am citit rezumatul): cazul povestit câștigă la teme grave, de sănătate sau personale; la celelalte câștigă cifra. Rahmani și colab., Behavioural Public Policy, 2025: 77 de experimente cu filme, seriale și povești la radio, 377 de rezultate. Schimbă păreri și fapte, 0,236 [0,139; 0,332], și după săptămâni. Față de aceeași informație spusă direct, povestea n-a ieșit sigur mai bună.",
     signature:
       "Omul repetă morala, dar nu poate repeta argumentul. Își amintește chipul, nu cifra.",
     recognize:
@@ -267,7 +280,7 @@ export const part4: Entry[] = [
     refuse:
       "Nu construi un personaj ca să lipești o vină pe un grup întreg. Nu ascunde un produs slab într-o poveste frumoasă.",
     limits:
-      "Povestea nu bate mereu cifra: câștigă la teme grave sau personale, iar un fapt tare poate convinge mai puțin îmbrăcat în poveste decât spus simplu. S-au măsurat mai ales păreri și intenții, nu vânzări. Nu orice emoție e manipulare: linia se trece când povestea ține loc de dovadă.",
+      "Povestea nu bate mereu cifra: câștigă la teme grave sau personale, iar un fapt tare poate convinge mai puțin îmbrăcat în poveste decât spus simplu. Avantajul ei pare să fie că omul stă s-o vadă. S-au măsurat mai ales păreri și intenții, nu vânzări. Nu orice emoție e manipulare: linia se trece când povestea ține loc de dovadă.",
     tags: [
       "narativ",
       "transport",
@@ -284,6 +297,7 @@ export const part4: Entry[] = [
       "inoculare",
       "urechea-si-argumentul",
       "canvass-adanc",
+      "povestea-continua",
     ],
     protocols: [
       {

@@ -137,10 +137,45 @@ describe("ce are de scris, din răspunsul celui care alege legile", () => {
       assert.deepEqual([W.fel, W.cate, W.ce], [fel, cate, ce], text);
     }
     assert.equal(home.hWantLocal("De ce lasă oamenii coșul plin?"), null);
+    /* un slogan e un rând, un nume e un nume; restul rămân cum erau */
+    for (const [ce, re] of [
+      ["un slogan pentru spălătoria auto", /între trei și opt cuvinte, și nimic altceva/],
+      ["nume pentru un magazin de săpunuri", /doar numele, pe un singur rând/],
+      ["3 titluri pentru articol", /Un titlu e ce i-ar spune omul unui vecin/],
+      ["un mesaj cu numele câștigătorului", /Îi vine lui/],
+    ])
+      assert.match(
+        home.hDraftPrompt(home.hWant({ scrie: "text", ce, clipa: "mesaj" }, "x"), { ask: "x" }),
+        re,
+        ce,
+      );
+    /* la plural și fără număr, de unde alege */
+    for (const [q, n] of [
+      ["dă-mi nume pentru un magazin de săpunuri", 5],
+      ["vreau niște sloganuri pentru spălătorie", 5],
+      ["dă-mi idei de nume pentru cofetărie", 5],
+      ["dă-mi un nume pentru magazin", 1],
+      ["dă-mi 3 titluri pentru articol", 3],
+      ["scrie-mi o postare", 1],
+    ])
+      assert.equal(home.hWant({ scrie: "text", cate: n === 3 ? 3 : 1, ce: "x" }, q).cate, n, q);
+    /* și la singular, un nume sau un slogan se alege dintre mai multe; nu când îl are deja sau cere chiar unul */
+    for (const [ce, q, more, n] of [
+      ["numele unui magazin de săpunuri", "cum să-i zic magazinului meu de săpunuri?", {}, 5],
+      ["nume pentru un magazin de săpunuri", "cum să-i zic magazinului meu de săpunuri?", {}, 5],
+      ["un slogan pentru spălătoria auto", "am nevoie de un slogan pentru spălătorie", {}, 5],
+      ["un slogan pentru spălătoria auto", "dă-mi un singur slogan", {}, 1],
+      ["un slogan pentru spălătorie", "fă-l mai scurt", { acum: "textul 1", cum: "mai scurt" }, 1],
+      ["o postare", "scrie-mi o postare", {}, 1],
+    ])
+      assert.equal(home.hWant({ scrie: "text", cate: 1, ce, ...more }, q).cate, n, `${ce}: ${q}`);
     // Un text nou, cerut limpede, se scrie și dacă modelul mic zice că nu; o părere sau o corectură rămâne cum zice el.
     for (const [text, want] of [
       ["mesaj pe grupul blocului: sâmbătă la 10 curățăm curtea", true],
       ["scrie-mi o postare pentru rucsac", true],
+      ["fă-mi un raport pentru client: 12 postări, 45.000 de vizualizări, 9 comenzi", true],
+      ["scrie newsletterul de luna asta pentru librărie", true],
+      ["fă-mi un meniu pentru cafenea: espresso 9 lei, limonadă 15", true],
       ["vreau o părere despre textul ăsta", false],
       ["dă-mi o idee de postare", false],
       ["fă-l mai scurt", false],
@@ -370,6 +405,9 @@ describe("cele trei întrebări", () => {
     assert.doesNotMatch(p(want(), "„14 lei bucata”"), moved);
     for (const clipa of ["cauta", "mesaj"])
       assert.doesNotMatch(p(want({ clipa }), "„când îți cauți cheile”"), moved);
+    // La anunțuri, titlul cu preț și loc a câștigat aproape mereu alegerea oarbă; ce n-a scris autorul nu apare.
+    assert.match(p(want({ clipa: "cauta" })), /apoi prețul și locul, dacă le-a scris autorul/);
+    assert.doesNotMatch(p(want({ clipa: "deruleaza" })), /apoi prețul și locul/);
   });
   it("la urmă îl citește cineva care nu l-a scris: rânduri strâmbe, ce spune în plus, capul omului", () => {
     const p = home.hTellPrompt(want(), data, [{ t: "Unde stă laptopul?" }], "„laptopul”");
@@ -385,7 +423,26 @@ describe("cele trei întrebări", () => {
     // Fiecare lovitură vine cu legile ei, cu tot cu nume, ca legea de sub un rând să fie chiar despre el.
     const law = atlas.find((e) => e.id === hit.legi.find((id) => atlas.some((x) => x.id === id)));
     assert.ok(p.includes(`${law.id} = ${law.title}`));
+    // Loviturile despre recenzii vin doar când e vorba de o recenzie sau când textul stă chiar pe ele; legea, o singură dată.
+    const review = "raspunsul-sub-recenzie",
+      tell = (ask, hits) =>
+        home.hTellPrompt(want(), { ...data, ask }, [{ t: "Vă așteptăm.", hits }]);
+    assert.ok(!tell("O postare pentru rucsac.").includes(`[${review}]`));
+    assert.ok(tell("Ce răspund la recenzia asta?").includes(`[${review}]`));
+    assert.ok(tell("O postare pentru rucsac.", [review]).includes(`[${review}]`));
+    assert.equal(tell("O postare pentru rucsac.").match(/^- auto-referinta = /gm).length, 1);
     const mend = home.hTellPrompt(want(), { ...data, now: own }, [{ t: "Unu." }, { t: "Doi." }]);
+    /* ce a scris autorul mai devreme e al lui: altfel ar fi întrebat dacă e adevărat */
+    const before = home.hTellPrompt(
+      want(),
+      { ...data, own: `Bunicul avea un ceas cu doi lei. ${data.ask}` },
+      [{ t: "Unu." }],
+    );
+    assert.match(before, /<autor>\nBunicul avea un ceas cu doi lei\.\n<\/autor>/);
+    assert.doesNotMatch(
+      home.hTellPrompt(want(), { ...data, own: data.ask }, [{ t: "Unu." }]),
+      /<autor>\n/,
+    );
     full(mend);
     assert.match(mend, /^Citești 2 texte scrise[^]*<text nume="textul 2">\nDoi\.[^]*"schimbat"/);
   });
@@ -412,6 +469,20 @@ describe("ce rămâne din răspunsuri", () => {
     for (const text of ["De la 300 de lei.", "O oră și drumul: 190 de lei."])
       assert.deepEqual(home.hBrought(move, text), [], text);
     assert.deepEqual(home.hBrought(own, "138 de lei cu tot cu livrare"), []);
+    /* anul unei date spuse de el e socotit, nu inventat; alt an rămâne de verificat */
+    const an = (text) =>
+      home.hBrought("cresc prețurile de la 1 februarie", text, Date.UTC(2026, 11, 25));
+    assert.deepEqual(an("De la 1 februarie 2027 prețurile cresc."), []);
+    assert.ok(an("De la 1 februarie 2028 prețurile cresc.").length);
+    assert.ok(an("De la 1 martie 2027 prețurile cresc.").length);
+    /* își numără întrebările, nu clienții */
+    const blog = "scrie-mi un articol despre cum alegi un parchet care nu scârțâie";
+    assert.deepEqual(
+      home.hBrought(blog, "Pune trei întrebări. Dacă răspunde la toate trei, cumperi."),
+      [],
+    );
+    assert.ok(home.hBrought(blog, "Trei clienți din Iași l-au ales.").length);
+    assert.ok(home.hBrought(blog, "Pune trei întrebări. Avem 40 de ani de meserie.").length);
     assert.ok(home.hBrought(move, "De la 250 de lei.").length);
     // La fel cu euro: chiria și „o lună garanție” fac 600 la început; fără garanție sau în alți bani, suma e inventată.
     const rent = "garsonieră, 300 euro, se cere o lună garanție";
@@ -868,4 +939,53 @@ describe("textul scris, ținut minte în discuție", () => {
     assert.match(parts[0].p, /^Am scris 3 texte: o postare, pentru om grăbit, pe Facebook\./);
     assert.match(parts[0].p, /Textul 1: „ideea unu” Textul 3: „ideea trei”/);
   });
+});
+
+it("ce a mai întrebat pe lângă text primește răspuns din lucrurile la zi, dar numai când e sigur", async () => {
+  const fs = await import("node:fs"),
+    L = JSON.parse(
+      fs.readFileSync(new URL("../../src/lib/nous/data/lazi.json", import.meta.url), "utf8"),
+    ),
+    ids = (...a) => home.hSiCe(...a).map((x) => x.id);
+  home.laziPune(L);
+  const q = "ce scriu la descriere și ce etichetă pun dacă vocea e făcută cu AI?";
+  assert.ok(ids(q).every((id) => /etichet|nedeclarat/.test(id)) && ids(q).length);
+  assert.deepEqual(ids(q, ["eticheta-ai-pe-fiecare-retea"]), ["eticheta-ai-pe-fiecare-retea"]);
+  /* ce cere legea la un text ca ăsta vine sub el și când omul n-a întrebat; restul lucrurilor la zi, nu */
+  assert.deepEqual(home.hStiut(["instagram-story", "retur-14-zile-fara-motiv", "nu-exista"]), [
+    "retur-14-zile-fara-motiv",
+  ]);
+  assert.deepEqual(home.hStiut(["retur-14-zile-fara-motiv"], ["retur-14-zile-fara-motiv"]), []);
+  assert.deepEqual(home.hStiut(), []);
+  assert.deepEqual(
+    home.hStiut(["propunere-abonamente-si-probe", "dentistul-si-reducerile-in-reclama"]),
+    ["dentistul-si-reducerile-in-reclama"],
+  );
+  /* la vedere stă propoziția despre ce a cerut el, nu doar titlul regulii */
+  const rand = (id, q) =>
+    home.hStiutRand(
+      L.find((x) => x.id === id),
+      q,
+    );
+  assert.match(rand("soldari-si-lichidare-au-reguli", "fă-mi un anunț de lichidare"), /primărie/);
+  assert.match(
+    rand("whatsapp-si-sms-doar-cu-da", "mesaj pe whatsapp pentru clienții vechi: avem ghete noi"),
+    /clienții/,
+  );
+  assert.equal(rand("retur-14-zile-fara-motiv", "zzz"), "");
+  /* „14 zile” e din lege, deci nu se mai cere de verificat */
+  const lege = home.hStiutSpus(["retur-14-zile-fara-motiv"]);
+  assert.deepEqual(home.hBrought(lege, "În 14 zile primiți toți banii."), []);
+  assert.ok(home.hBrought(lege, "În 30 de zile primiți toți banii.").length);
+  assert.equal(home.hStiutSpus(), "");
+  for (const alt of [
+    "scrie-mi o postare despre cursul de pictură",
+    "scrie-mi eticheta pentru borcanul de dulceață",
+    "scrie-mi o postare despre miere. am voie să spun că vindecă tusea?",
+    "cum răspund la recenzia asta?",
+    "",
+    null,
+  ])
+    assert.deepEqual(ids(alt), [], String(alt));
+  home.laziPune([]);
 });

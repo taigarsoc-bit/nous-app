@@ -8,14 +8,25 @@ const simplu = (text) =>
   String(text ?? "")
     .toLowerCase()
     .normalize("NFD")
-    .replace(/\p{M}/gu, "");
+    .replace(/\p{M}/gu, "")
+    .replace(/\bpt\b/g, "pentru");
 
 /** Lucruri făcute pentru ochii altora. */
 const PENTRU_OAMENI =
-  /\b(?:reclam[aeio]|postar[ei]|postez|postam|clip(?:ul|uri|urile)?|reels?|tik ?tok|shorts?|scenari[ui]|script(?:ul|uri)? (?:de|pentru|la)|voiceover|copert[aei]|thumbnail|titlu(?:l|ri|rile)?|slogan|afis(?:ul|e|ele)?|flyer|pliant|banner|landing|pagina de (?:vanzare|produs|prezentare|start)|site(?:-?ul)? (?:de|pentru|meu)|descriere(?:a)? (?:de|a|produs|pentru)|ofert[aei]|newsletter|e-?mail(?:ul|uri)? (?:catre|pentru|de)|mesaj(?:ul)? (?:catre|pentru|de)|anunt(?:ul|uri)?|meniu(?:l)?|prezentare(?:a)?|discurs(?:ul)?|invitati[ea]|brosur[aei]|catalog(?:ul)?|logo|nume(?:le)? (?:de|pentru) (?:firm|magazin|produs|brand|canal)|google ads|facebook ads|ads?|caption|story|documentar|film(?:ul)? (?:de|despre|lung)|poz[aei] (?:de|pentru|cu produs)|poza produsului|bio)\b/;
-/** „De ce nu merge postarea?” e tot treaba lui Nous; „repară butonul din pagina de vânzare” e treaba unui programator. */
+  /\b(?:reclam(?:a|e|ei|ele|elor)|campani(?:e|a|ei|i|ile)|postar(?:e|ea|ii|i|ile)|clip(?:ul|ului|uri|urile|urilor)?|teaser(?:ul)?|trailer(?:ul)?|storyboard(?:-?ul)?|intro(?:-?ul)?|jingle|filmulet(?:ul|e)?|reels?|tik ?tok|shorts?|scenari(?:u|ul|ului|i|ile)|voice ?over|spot(?:ul|uri)?|script(?:ul|uri)? (?:de|pentru|la|unui)(?: un| o)? (?:clip|film|video|reel|short|tik ?tok|youtube|podcast|reclam|voce)|voiceover|copert[aei]|thumbnail|titlu(?:l|ri|rile)?|slogan(?:ul|ului|uri)?|comunicat(?:ul)? de presa|pitch|portofoliu|carte(?:a)? de vizita|regulament(?:ul)?|notificari(?:le)?|numele (?:canalului|seriei|firmei|magazinului)|afis(?:ul|e|ele)?|flyer|fluturas(?:ul|i)?|carusel(?:ul)?|colaj(?:ul)?|etichet[aei](?:le)?|ambalaj(?:ul)?|vitrin[aei]|card(?:ul)? de fidelitate|felicitar[ei]|urar[ei]|toast(?:ul)?|live-?(?:ul)?|subtitrari(?:le)?|lista de preturi|concurs(?:ul|uri)?|pliant|banner|landing|pagina de (?:vanzare|produs|prezentare|start)|site(?:-?ul)? (?:de|pentru|meu)|despre noi|descrier(?:e|ea|i|ile) (?:de|a|asta|produs|pentru)|text(?:ul|e|ele)? (?:pe|de pe|de la|pentru|de vanzare|frumos)|ofert(?:a|e|ei|ele)|newsletter(?:ul)?|(?:e-?)?mail(?:ul|uri)? (?:catre|pentru|de)|sms(?:-?uri|-?ul)?|mesaj(?:ul|e|ele)?(?: \w+)? (?:catre|pentru|de|la|automat|magazin\w*|clien\w*)|anunt(?:ul|uri)?|meniu(?:l)?|prezentare(?:a)?|discurs(?:ul)?|invitati[ea]|brosur[aei]|catalog(?:ul)?|logo|nume(?:le)? (?:de|pentru)|ads?|caption|story|documentar|film(?:ul|ului)? (?:de|despre|lung)|poz[aei] (?:de|pentru|asta|cu produs)|poza produsului|recenzi[aei]|bio(?:-?ul)?)\b/;
+/** Se cere să fie făcut sau îmbunătățit, nu citit, căutat, socotit sau tradus. */
+const DE_FACUT =
+  /\b(?:fa(?:-(?:mi|o|l|le|i|ne))?|faci|sa faca|(?<!\bce )scri[ei](?:-(?:mi|o|l|le|i|ne))?|rescrie|refa(?:-(?:o|l))?|reformuleaz[aei]|modifica|schimba|pune|adauga|retuseaz[aei]|raspunde|imi faci|creeaz[aei]|genereaz[aei]|compune|redacteaz[aei]|propun[ei]|scoate-mi|pregateste|gandeste|proiecteaz[aei]|imbunatateste|adapteaz[aei]|corecteaz[aei]|scurteaz[aei]|gaseste-mi|(?:da|spune)-mi (?:\w+ )?(?:ide|nume|titl|slogan)\w*|dati-mi|ajuta-ma|(?:ce|cum) (?:ii |le )?raspund|vreau (?:un|o|niste|doua|trei|\d+)|am nevoie de|imi trebuie|(?<!\bce[la] )mai (?:bun|buna|tare|puternic|atragator)|cum fac sa|write|create|make|draft|improve|design)\b/;
+/** Uneori omul spune doar lucrul: „Un afiș pentru hram, te rog.” */
+const DOAR_LUCRUL = new RegExp(
+  `^\\W*(?:un|o|niste|\\d+|doua|trei)? ?(?:(?:idei|variante|propuneri) (?:de|pentru) (?:\\d+ )?)?${PENTRU_OAMENI.source}`,
+);
+/** „Fă butonul mai vizibil” poate fi treaba lui Nous; „repară butonul din pagina de vânzare” e treaba unui programator. */
 const TEHNIC =
-  /\b(?:bug|eroare|erori|repara (?:codul|linkul|butonul|formularul)|refactor|commit|deploy|server|baza de date|api|functia|testele|typescript|python|css|import|migra)/;
+  /\b(?:bug(?:ul|uri|urile)?|eroare|erori\w*|repara (?:codul|linkul|butonul|formularul)|refactor\w*|commit\w*|deploy\w*|server\w*|baza de date|api|functi[ae]|component[aei]?|variabil[aei]\w*|testele|typescript|javascript|python|bash|css|import|migra\w*|readme|claude\.md|backup\w*|redenum\w*|numele? (?:de )?fisier\w*|coloan[aei]|camp(?:ul)?|intr-un tabel|scrie(?:-mi)? cod)\b/;
+/** „Fă-mi un tabel cu cheltuielile”, „o listă de cumpărături pentru meniul de duminică”: pentru el, nu pentru ochii altora. */
+const PENTRU_EL =
+  /\b(?:fa|scrie|creeaza|genereaza)(?:-(?:mi|o))? (?:un |o )?(?:tabel|rezumat|raport|factura|contract|traducere|lista de (?:cumparaturi|cheltuieli|sarcini|fisiere))\b/;
 
 const SCRIS =
   /\.(?:html?|md|txt|docx?|pptx?|pdf|svg|png|jpe?g|webp|gif|mp4|mov|srt|vtt|psd|canvas)$/i;
@@ -51,11 +62,12 @@ export function tura(linii) {
 export function deTrecut({ cerere, unelte }, raspuns) {
   const cerut = simplu(cerere).replace(/<system-reminder>[\s\S]*?<\/system-reminder>/g, " ");
   const zis = simplu(raspuns);
-  if (!PENTRU_OAMENI.test(cerut) || TEHNIC.test(cerut)) return null;
+  if (!PENTRU_OAMENI.test(cerut) || TEHNIC.test(cerut) || PENTRU_EL.test(cerut)) return null;
+  if (!DE_FACUT.test(cerut) && !DOAR_LUCRUL.test(cerut)) return null;
   const trecut = unelte.some(({ name, input }) => {
     const cum = simplu(JSON.stringify(input ?? {}));
     if (/^(?:Skill|Agent|Task)$/.test(name)) return /\bnous\b/.test(cum);
-    return name === "Bash" && /nous\.sh|nous-app|npm run (?:-s )?(?:filtru|legi)/.test(cum);
+    return name === "Bash" && /nous\.sh|nous-app|npm run (?:-s )?(?:filtru|legi|treaba)/.test(cum);
   });
   if (trecut || /trecut prin nous/.test(zis)) return null;
   const facut = unelte.some(

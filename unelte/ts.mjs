@@ -2,7 +2,7 @@
 // JavaScript, deci merge la fel pe Linux, Mac și Windows, fără nimic de instalat.
 import fs from "node:fs";
 import path from "node:path";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import ts from "typescript";
 
 const compilerOptions = {
@@ -25,9 +25,15 @@ function fisierul(nume, dinFisier, base) {
   return gasit;
 }
 
-// Traduce fișierele date (căi din `base`) și tot ce importă ele în dosarul `out`; întoarce adresele de importat.
-export function traduce(fisiere, base, out) {
+// Traduce fișierele date (căi din `base`) și tot ce importă ele în dosarul `out`; întoarce adresele de importat. Cu `mutabil`,
+// fișierele se cheamă unul pe altul prin drumuri scurte, deci dosarul se poate muta pe alt calculator.
+export function traduce(fisiere, base, out, { mutabil = false } = {}) {
   const traduse = new Map();
+  const pentru = (adresa, tinta) => {
+    if (!mutabil) return adresa;
+    const drum = path.relative(path.dirname(tinta), fileURLToPath(adresa)).replaceAll("\\", "/");
+    return drum.startsWith(".") ? drum : `./${drum}`;
+  };
   const unul = (file) => {
     if (traduse.has(file)) return traduse.get(file);
     const tinta = path.join(out, path.relative(base, file).replace(/\.ts$/, ".mjs"));
@@ -37,7 +43,7 @@ export function traduce(fisiere, base, out) {
     for (const { fileName, pos } of ts.preProcessFile(cod, true, true).importedFiles.reverse()) {
       const local = fisierul(fileName, file, base);
       if (local)
-        cod = `${cod.slice(0, pos)}${JSON.stringify(unul(local))}${cod.slice(pos + fileName.length + 2)}`;
+        cod = `${cod.slice(0, pos)}${JSON.stringify(pentru(unul(local), tinta))}${cod.slice(pos + fileName.length + 2)}`;
     }
     fs.mkdirSync(path.dirname(tinta), { recursive: true });
     fs.writeFileSync(tinta, cod);

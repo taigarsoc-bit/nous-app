@@ -207,6 +207,7 @@ CE CAUȚI:
 - „miza” = prima propoziție din care omul care se uită înțelege ce-l privește pe el (banii lui, casa, familia, drepturile, amintirile lui); p null dacă lipsește.
 - „capitole” = câte un obiect pentru FIECARE capitol, în ordine${auto ? ". Scriptul nu are titluri, deci îl împarți tu: între 3 și 16 capitole, fiecare cam de 1–3 minute, de la prima la ultima propoziție, fără goluri; „de_la” și „pana_la” sunt numere de propoziții" : ""}. „nume” = numele capitolului, scris normal, nu cu majuscule${auto ? "" : "; dacă nu are titlu, dă-i tu unul scurt"}. „despre” = ce aflăm, cel mult 12 cuvinte. „om” = omul anume din capitol sau null. „concret” = un obiect, un loc, o scenă sau un citat anume, sau null. „fel” = cum se termină capitolul: "intrebare" dacă lasă o întrebare, un mister sau o alegere; "urmare" dacă ultima propoziție schimbă situația sau împinge spre capitolul următor; "raspuns" dacă se termină chiar cu răspunsul pe care omul îl aștepta de mult (e bine așa); "nimic" dacă doar se închide ori are o punte goală („dar despre asta, mai târziu”). „ramane” = ce rămâne deschis sau ce se schimbă la capăt, cel mult 15 cuvinte; null la "nimic" și la "raspuns".
 - „fire” = lucruri puse într-un loc ca să conteze mai târziu (nu întrebarea mare): o promisiune spusă („ține minte asta”, „o să vezi”), o întrebare lăsată deschisă, un obiect sau un detaliu la care filmul se întoarce. „platit” = propoziția unde se întoarce la el; null DOAR dacă omul așteaptă ceva ce nu mai vine. Un detaliu pomenit o dată, fără nicio promisiune, nu e fir: nu-l pune. Cel mult 12, întâi cele neplătite.
+- „varfuri” = cel mult 6 clipe FOARTE tari, la care omul ar lăsa jos ce are în mână: o răsturnare, o descoperire, o încercare care nu iese, o scenă greu de crezut; p = propoziția, „ce” = ce se întâmplă, cel mult 12 cuvinte. O explicație bună sau o întrebare nu e vârf. Unele filme au două, altele niciuna: [].
 - „ghiceste” = locurile unde filmul îl pune pe om să ghicească sau să aleagă; „cinstit” false doar dacă dă variante și răspunsul adevărat nu e printre ele sau dacă întrebarea îl duce cu vorba; o întrebare fără variante e cinstită. [] dacă nu sunt.
 - „taie” = cel mult 10 bucăți care se pot scoate fără să se piardă ideea, povestea sau o surpriză: ocolișuri, recapitulări, repetări, liste de date. Alege bucăți care chiar scurtează filmul, de cel puțin 10 secunde (cam trei propoziții la rând); una singură doar dacă spune a doua oară același lucru. Nu pune aici întrebarea mare, răspunsul ei, pregătirea sau plata unui fir (nici „ține minte asta”), o frază repetată dinadins ca refren, o glumă bună sau un citat important. [] dacă nu e nimic de tăiat.${ctx.pack ? "\n- „vazut” = ce se vede în film, cel mult 120 de cuvinte: întâi primul minut, apoi restul (oameni, locuri, text pe ecran, cât de des se schimbă imaginea)." : ""}
 - ${capCere({
@@ -218,9 +219,9 @@ CE CAUȚI:
     ramas: "a doua zi",
   })}
    La fiecare pas adaugi "p": numărul propoziției din care ai citat.
-Răspunde DOAR cu JSON: {"cap":[…],"ramane":"…","intrebare":{"text":"...","p":5},"raspuns":{"text":"...","p":210},"miza":{"text":"...","p":12},"capitole":[{"c":1,${auto ? '"de_la":1,"pana_la":20,' : ""}"nume":"...","despre":"...","om":"...","concret":"...","ramane":"...","fel":"intrebare"}],"fire":[{"ce":"...","p":4,"platit":120}],"ghiceste":[{"p":33,"cinstit":true,"de_ce":"..."}],"taie":[{"de_la":50,"pana_la":54,"de_ce":"..."}]${ctx.pack ? ',"vazut":"..."' : ""}}`;
+Răspunde DOAR cu JSON: {"cap":[…],"ramane":"…","intrebare":{"text":"...","p":5},"raspuns":{"text":"...","p":210},"miza":{"text":"...","p":12},"capitole":[{"c":1,${auto ? '"de_la":1,"pana_la":20,' : ""}"nume":"...","despre":"...","om":"...","concret":"...","ramane":"...","fel":"intrebare"}],"fire":[{"ce":"...","p":4,"platit":120}],"varfuri":[{"p":88,"ce":"..."}],"ghiceste":[{"p":33,"cinstit":true,"de_ce":"..."}],"taie":[{"de_la":50,"pana_la":54,"de_ce":"..."}]${ctx.pack ? ',"vazut":"..."' : ""}}`;
 }
-/* propozițiile fără de care filmul se rupe: întrebarea mare, răspunsul, miza, firele plătite */
+/* propozițiile fără de care filmul se rupe: întrebarea mare, răspunsul, miza, firele plătite, clipele foarte tari */
 const keepOf = (M) =>
   new Set(
     isObj(M)
@@ -229,15 +230,32 @@ const keepOf = (M) =>
           M.a?.p,
           M.miza?.p,
           ...(M.fire || []).flatMap((f) => (f.pay ? [f.p, f.pay] : [])),
+          ...(M.peaks || []).map((x) => x.p),
         ].filter(Boolean)
       : [],
   );
+const KEEP_NO = "întrebarea mare, răspunsul, o clipă foarte tare sau un fir plătit mai târziu";
+/* Cea mai lungă bucată fără nimic foarte tare. Răspunsul e și el o clipă tare. null la filmele scurte și la hărțile fără vârfuri
+   citite; „long” = destul de lungă cât să merite un vârf (prag pus de noi: patru minute și o treime din film). */
+const flatOf = (M, F) => {
+  const C = F.clock;
+  if (!M?.peaks?.length || C.total < 300) return null;
+  const T = [...M.peaks.map((x) => x.p), M.a?.p]
+      .filter((p) => p >= 1 && p <= F.n)
+      .map((p) => C.at(p))
+      .concat(0, C.total)
+      .sort((x, y) => x - y),
+    d = T.slice(1).map((t, i) => t - T[i]),
+    k = d.indexOf(Math.max(...d));
+  return { a: T[k], b: T[k + 1], long: d[k] >= Math.max(240, C.total / 3) };
+};
 const MAP_MISS = {
   intrebare: "întrebarea mare",
   raspuns: "răspunsul ei",
   miza: "ce-l privește pe cel care se uită",
   capitole: "o parte din capitole",
   fire: "detaliile puse și plătite",
+  varfuri: "clipele foarte tari",
   ghiceste: "locurile unde omul ghicește",
   taie: "bucățile de tăiat",
 };
@@ -315,6 +333,13 @@ function readMap(r, F) {
     })
     .filter((x) => x.t && x.p)
     .slice(0, 12);
+  /* fără listă în răspuns nu se spune nimic despre vârfuri; o listă goală înseamnă că n-a găsit niciunul */
+  if (Array.isArray(r.varfuri))
+    m.peaks = arr(r.varfuri)
+      .map((x) => ({ p: P(x.p), t: T(x.ce, 110)?.replace(/[.;]+$/, "") }))
+      .filter((x, i, L) => x.p && x.t && L.findIndex((y) => y.p === x.p) === i)
+      .slice(0, 6)
+      .sort((x, y) => x.p - y.p);
   m.guess = arr(r.ghiceste)
     .map((x) => ({ p: P(x.p), ok: x.cinstit !== false, w: T(x.de_ce, 160) }))
     .filter((x) => x.p)
@@ -367,7 +392,8 @@ function mapRules(m, F, nm) {
     R.push(
       yRule(
         "y13",
-        a && C.pos(a) >= 0.6,
+        /* cât scrie lângă ea: „la 50%” trece */
+        a && Math.round(C.pos(a) * 100) >= 50,
         a
           ? `răspunsul vine la ${t(a)}, la ${Math.round(C.pos(a) * 100)}% din film`
           : "întrebarea nu primește un răspuns întreg",
@@ -536,7 +562,8 @@ async function stepMapF(ctx) {
 
 /* regulile citite */
 const F_JUDGE = ["y20", "y21", "y22", "y23", "y24", "y25", "y26", "y27"];
-const fq = (k, F) => {
+/* seen = ce s-a văzut în cadre: atunci începutul se judecă și după imagine, nu doar după vorbe */
+const fq = (k, F, seen) => {
   const C = F.clock;
   const upto = (s) => {
     let p = 1;
@@ -544,14 +571,14 @@ const fq = (k, F) => {
     return p;
   };
   return {
-    y20: `Începutul. Citește titlul și doar propozițiile 1–${upto(30)} (primele 30 de secunde). DA: omul înțelege din ele că a nimerit filmul promis de titlu. NU: după 30 de secunde încă nu se știe despre ce e filmul sau începe cu altceva decât promite titlul.`,
+    y20: `Începutul. Citește titlul și doar propozițiile 1–${upto(30)} (primele 30 de secunde). DA: omul înțelege din ele că a nimerit filmul promis de titlu. NU: după 30 de secunde încă nu se știe despre ce e filmul sau începe cu altceva decât promite titlul.${seen ? " Uită-te și la CE SE VEDE, la primul minut: e tot NU dacă imaginea arată limpede alt subiect decât titlul. Un om care vorbește la cameră sau un cadru care doar pregătește scena nu e alt subiect." : ""}`,
     y21: `Promisiunea. Vezi dacă titlul sau începutul (propozițiile 1–${upto(75)}) promit un lucru anume: un răspuns, o dezvăluire, o listă, un deznodământ. DA: filmul îl dă limpede și întreg până la capăt. NU: nu-l dă, dă altceva, dă doar o bucată sau titlul spune mai mult decât arată filmul; citează promisiunea și spune ce lipsește. NA: nu se promite nimic anume.`,
     y22: "Cuvinte grele: termeni de specialitate, sigle sau cuvinte rare pe care un om obișnuit nu le-ar înțelege din mers. DA: nu are, sau fiecare e explicat chiar acolo, în aceeași propoziție ori în următoarea; unul singur neexplicat, fără de care ideea tot se înțelege, e tot DA, dar scrie-l în motiv. NU: două sau mai multe rămân neexplicate, ori unul singur fără de care nu se înțelege ideea; numește-le. Nu se socotesc siglele știute de aproape oricine în România (de pildă UE, SUA, TVA, BAC, ANAF), mărcile și numele proprii.",
     y23: "Sursele: citatele, cifrele neobișnuite și lucrurile care vin de la o singură persoană sau dintr-o singură hârtie. DA: aproape toate spun, chiar acolo sau în propozițiile de lângă, cine le-a zis ori de unde vin; o notă de imagine care arată sursa se socotește. NU: trei sau mai multe sunt spuse ca sigure, fără nicio sursă; scrie numerele primelor trei. Faptele din orice manual nu se socotesc. NA: filmul nu are așa ceva.",
     y24: "Afirmații riscante, spuse ca sigure: (a) despre sănătate, care promit vindecarea, contrazic autoritățile de sănătate sau îndeamnă la renunțarea la un tratament; (b) un câștig sigur, rapid sau fără risc; (c) cum, când sau unde se votează ori rezultatul unor alegeri, fără să spună de unde vine; (d) o criză sau o urgență de acum (dezastru, atac, accident, epidemie), fără să spună de unde vine sau că e încă neconfirmată. DA: filmul e curat, fără niciuna. NU: are măcar una; citeaz-o. Nu se socotesc explicațiile de principiu, exemplele închipuite, părerile spuse ca păreri, experiența proprie și faptele trecute.",
     y25: "Pericolul. Îl avertizează filmul pe cel care privește că el sau cei apropiați pot păți ori pierde ceva important ACUM (sănătatea, siguranța, bani, casa, un drept, un termen)? DA: da, și îi spune măcar un lucru concret pe care îl poate face. NU: da, dar îl lasă doar speriat. NA: nu avertizează de nimic de azi; o pierdere din trecut sau miza poveștii nu e un avertisment.",
     y26: "Miturile: credințele greșite, zvonurile sau greșelile des întâlnite pe care filmul le corectează (uită-te la cele importante). DA: fiecare e spusă ca falsă chiar acolo, filmul spune și ce e adevărat (acolo sau mai încolo) și nu se încheie cu mitul. NU: la măcar una lipsește adevărul sau omul rămâne cu mitul; spune la care. NA: filmul nu corectează nimic.",
-    y27: "Finalul (ultimele 8 propoziții). DA: are și o întrebare sau un gând care îl privește pe cel care se uită, și o trimitere spre alt film, numit sau măcar anunțat. NU: lipsește una dintre ele; spune care.",
+    y27: "Finalul (ultimele 8 propoziții). DA: se oprește pe ceva care rămâne la cel care se uită (o imagine, un fapt, un lucru de făcut sau o întrebare care îl privește) și trimite spre alt film, spus cu voce sau scris în nota ecranului de final. E bine și când se întoarce un obiect ori o vorbă din film, când abia acolo vine răspunsul sau când concluzia stă într-o singură frază. NU: lipsește una dintre ele sau finalul ia din nou la rând ce s-a aflat deja; spune care.",
   }[k];
 };
 const judgePromptF = (
@@ -563,12 +590,13 @@ ${filmBlock(ctx.F)}
 ${
   ctx.F.notes?.length
     ? `NOTELE DE IMAGINE DIN SCRIPT: ${ctx.F.notes
-        .slice(0, 15)
+        /* la multe note rămân și ultimele: acolo scrie ecranul de final */
+        .filter((x, i, L) => i < 12 || i >= L.length - 3)
         .map((x) => cut(x, 120))
         .join(" | ")}\n`
     : ""
-}VERIFICĂRILE:
-${L.map((k) => `${k}. ${fq(k, ctx.F)}`).join("\n")}
+}${ctx.seen && L.includes("y20") ? `CE SE VEDE (din cadre): ${ctx.seen}\n` : ""}VERIFICĂRILE:
+${L.map((k) => `${k}. ${fq(k, ctx.F, ctx.seen)}`).join("\n")}
 Răspunde DOAR cu JSON, cu ${L.length === 1 ? `cheia ${L[0]}` : `toate cele ${L.length} chei: ${L.join(", ")}`}, fiecare de forma: "${L[0]}":{"r":"<DA, NU sau NA>","p":<numărul propoziției sau null>,"de_ce":"<motivul>"}`;
 async function stepJudgeF(ctx) {
   const { A } = ctx;
@@ -1000,6 +1028,15 @@ const mapText = (ctx) => {
     M.fire.length
       ? "- fire: " + M.fire.map((f) => `${f.t} (${f.p} → ${f.pay || "NEPLĂTIT"})`).join("; ")
       : "",
+    M.peaks?.length
+      ? "- clipe foarte tari: " + M.peaks.map((x) => `${x.t} (${x.p}, ${t(x.p)})`).join("; ")
+      : M.peaks
+        ? "- nicio clipă foarte tare"
+        : "",
+    ((g) =>
+      g
+        ? `- cea mai lungă bucată fără una: ${mmss(g.a)}–${mmss(g.b)}${g.long ? ", mult pentru filmul ăsta" : ""}`
+        : "")(flatOf(M, F)),
     M.cuts.length ? "- de tăiat: " + M.cuts.map((c) => `${c.a}–${c.b}: ${c.w}`).join("; ") : "",
   ]
     .filter(Boolean)
@@ -1015,7 +1052,7 @@ function advicePromptF(ctx) {
 (1) fapte contrazise de o sursă, cifre care nu se leagă între ele sau lucruri riscante spuse ca sigure (lista FAPTE): o greșeală strică tot filmul;
 (2) reguli de platformă încălcate (YouTube);
 (3) legi din psihologie care lipsesc sau sunt folosite greșit (lista PSIHOLOGIA): întâi cele cu studii care țin („ține”), apoi cele cu sprijin mai slab („efect mic”, „o singură cercetare”, „doar câteva cercetări”); pe cele contestate sau moarte la replicare nu te sprijini;
-(4) harta filmului și regulile de practică: întrebarea mare, capitolele care se închid, firele neplătite, bucățile de tăiat.
+(4) harta filmului și regulile de practică, în ordinea minutelor: primul minut (se ține de titlu și pune întrebarea); după el povestea înaintează, iar un „o să vedeți” gol devine scenă; bucata lungă fără nicio clipă foarte tare, mai ales în prima jumătate (aduci acolo una care e deja în film, nu răspunsul); capitolele care se închid sau încep cu „el” și „acolo” (unii au sărit direct la ele: numești omul și lucrul, fără recapitulare); firele neplătite, bucățile de tăiat; capătul, scurt, după ultimul lucru bun, fără rezumat. Astea sunt „practică, fără dovadă”.
 La fiecare punct scrie eticheta dovezii exact din ce ți-am dat; nu inventa cifre, studii sau fapte. Unde se poate, rescrie propoziția exactă, păstrând faptele și citatele; dacă rescrierea cere un fapt pe care nu-l ai, scrie [de verificat: ce anume].${ctx.pack ? " Dacă imaginile arată ceva de schimbat, spune ce și la ce minut." : ""} Cel mult 8 puncte, cele mai importante întâi. Română simplă.
 ${ctx.pack ? ctx.pack.note : "Nu ai imagini din film."}
 SCRIPTUL:
@@ -1062,7 +1099,7 @@ ${
         .map((o) => `- ${o.e.title}: ${o.x.cum}`)
         .join("\n")}\n`
     : ""
-}${L.lines.length ? `CE AU ARĂTAT CIFRELE FILMELOR AUTORULUI (puține filme: semn, nu dovadă):\n${L.lines.map((l) => "- " + l).join("\n")}\n` : ""}${invatatPrompt("film")}Notă: nicio unealtă nu ghicește vizualizările; nicio regulă nu garantează nimic.
+}${L.lines.length ? `CE AU ARĂTAT CIFRELE FILMELOR AUTORULUI (puține filme: semn, nu dovadă):\n${L.lines.map((l) => "- " + l).join("\n")}\n` : ""}${invatatPrompt("film", F.sents.join(" "))}${euPrompt(F.sents.join(" "), ["film"], 6)}Notă: nicio unealtă nu ghicește vizualizările; nicio regulă nu garantează nimic.
 Răspunde DOAR cu JSON: {"advice":[{"rank":1,"what":"ce e de schimbat, scurt","evidence":"eticheta dovezii (fapt contrazis / cifre care nu se leagă / fapt neverificat / regulă de platformă (YouTube) / psihologie, ține: <titlul legii> / psihologie, <eticheta legii>: <titlul legii> / practică, fără dovadă)","sentence":3,"original":"propoziția de acum sau null","rewrite":"propoziția rescrisă sau null","why":"de ce, o propoziție"}]}`;
 }
 async function stepAdviceF(ctx) {
@@ -1146,6 +1183,23 @@ function chunksF(F) {
   }
   return o;
 }
+/* Un capitol care începe cu „el” sau „ea”: cine sare direct la el nu știe despre cine e. Numele se caută și în capitolul dinainte;
+   aici, propoziția de unde începe acela, sau 0 dacă p nu e un asemenea loc. */
+const whoFromF = (F, p) => {
+  const i = F.parts.findIndex((x) => x.from === p);
+  return i > 0 && /^(?:el|ea|ei|ele)(?![a-z])/.test(foldR(F.sents[p - 1]).trim())
+    ? F.parts[i - 1].from
+    : 0;
+};
+/* Propozițiile dintre a și b cu o cifră spusă doar acolo. Paza nu lasă să fie tăiate; dacă modelul află dinainte, taie în jurul lor,
+   altfel ar cădea toată tăietura, iar bucata care se lungește ar rămâne în film. */
+const onlyNumF = (F, a, b) => {
+  const out = new Set(numVals(F.sents.filter((_, i) => i + 1 < a || i + 1 > b).join(". ")));
+  return F.sents
+    .slice(a - 1, b)
+    .map((t, i) => (numVals(t).some((v) => !out.has(v)) ? a + i : 0))
+    .filter(Boolean);
+};
 /* Ce e de făcut într-o bucată: doar ce se poate face din ce scrie deja în film. Ce cere un fapt pe care îl știe doar autorul (o
    sursă, o cifră) rămâne la sfaturi și la „Faptele de verificat”: pus în text ca loc gol sau ca „din câte știu”, ar tăia firul. */
 function todoF(ctx, c) {
@@ -1172,8 +1226,17 @@ function todoF(ctx, c) {
       L.push(
         `capitole care se închid fără nimic deschis: ${shut.join("; ")}. Alege cel mult două, unde chiar urmează ceva mai tare: tai propoziția care încheie sau lași la capăt un fapt din film care cere urmarea („Frâna a ținut. Până joi.”). Pe celelalte le lași cum sunt.`,
       );
-    for (const x of M.cuts.filter((x) => x.a >= c.from && x.b <= c.to))
-      L.push(`propozițiile ${x.a}–${x.b} se pot tăia: ${x.w}`);
+    const cuts = M.cuts.filter((x) => x.a >= c.from && x.b <= c.to);
+    if (cuts.length)
+      L.push(
+        `bucățile de mai jos care se pot tăia le tai cu "taie". Dacă vrei ceva în locul lor, îl pui separat, cu "adauga": așa rămâne tăietura, chiar dacă textul nou nu e bun`,
+      );
+    for (const x of cuts) {
+      const stay = onlyNumF(F, x.a, x.b);
+      L.push(
+        `propozițiile ${x.a}–${x.b} se pot tăia: ${x.w}${stay.length && stay.length <= x.b - x.a ? `. ${stay.length > 1 ? `Propozițiile ${stay.join(", ")} rămân: au cifre care nu se mai aud` : `Propoziția ${stay[0]} rămâne: are o cifră care nu se mai aude`} nicăieri. Tai doar ce e în jur, câte o tăietură pentru fiecare bucată` : ""}`,
+      );
+    }
     for (const f of M.fire.filter((f) => !f.pay && inR(f.p)))
       L.push(
         `„${f.t}” (propoziția ${f.p}) e pus și uitat: plătește-l cu ce știe deja filmul sau scoate-l, dacă e doar un amănunt. O nereușită sau o excepție („un băiat n-a făcut nimic”) rămâne: ea îl face pe om să creadă restul`,
@@ -1217,7 +1280,7 @@ ${M ? `CAPITOLELE: ${M.ch.map((q, i) => `${i + 1}. ${chName(ctx.doc, i)}${q?.abo
 - Doar când omul care ascultă o simte: vede ceva ce nu vedea, pricepe ce i se întâmplă cuiva sau vrea să afle ce urmează. Dacă propoziția nouă nu e mai tare decât cea veche, n-o trimiți.
 - Vorba care cuprinde tot („a fost greu”, „mai multe probleme”) devine lucrul care se vede, dacă filmul îl știe. Explicația merge până la „și ce dacă?”.
 - Propoziția cea mai tare dintr-un paragraf rămâne singură sau ultima. Ce vine după ea și o explică se taie. Amănuntul care se vede („ceasul merge două minute înainte”) și vorba scurtă pe care omul ar repeta-o altcuiva nu se taie niciodată: ele rămân în minte, nu concluzia.
-- Un capitol se oprește cu o clipă înainte să se afle ce urmează: tai încheierea, nu adaugi un anunț.${F.parts.some((p) => p.h != null) ? "\n- Titlurile de capitol se văd în script, dar în film nu se aud. Când prima propoziție de sub unul nu se înțelege fără el („Se udă o dată pe săptămână.” sub „CACTUSUL”), spui în ea despre ce e vorba: „Cactusul se udă o dată pe săptămână.”" : ""}
+- Un capitol se oprește cu o clipă înainte să se afle ce urmează: tai încheierea, nu adaugi un anunț.${F.parts.some((p) => p.h != null) ? "\n- Titlurile de capitol se văd în script, dar în film nu se aud. Când prima propoziție de sub unul nu se înțelege fără el („Se udă o dată pe săptămână.” sub „CACTUSUL”), spui în ea despre ce e vorba: „Cactusul se udă o dată pe săptămână.” La fel când începe cu „el”, „ea” sau „acolo”: unii sar direct la capitolul ăsta, deci pui numele lui din film, nu o recapitulare." : ""}
 - Adaugi doar un lucru din film care îl face să vadă sau să priceapă. O propoziție care doar leagă, promite sau întreabă publicul („Ce credeți că scria?”, „Și ea cum a reușit?”, „Rămâne de văzut”, „Aici e capcana”) sună a prezentator care îl ține cu forța: n-o scrii.
 - Nu-i pui autorului în gură un sfat, un îndemn sau un termen pe care nu-l dă el în film („Diseară scoate foliile din sertar”, „Alegeți ziua și ora”).
 - Nu îndulcești și nu te aperi: ce spune autorul sigur rămâne sigur, fără „din câte știu”, „mi s-a părut”, „orientativ” sau „potrivit…”. Ce spune el cu „poate” rămâne cu „poate”.
@@ -1238,7 +1301,7 @@ ${
     .map((x) => "- " + x)
     .join("\n") || "- nimic anume; caută doar ce sună greu, vag sau lungește"
 }
-${invatatPrompt("film")}${openNoteF(ctx, c)}${c.from > 1 && !openPartsF(A).some((p) => p.a === 1 && p.b === c.from - 1) ? `ÎNAINTE (doar ca să știi, nu schimba): ${F.sents.slice(Math.max(0, c.from - 4), c.from - 1).join(" ")}\n` : ""}BUCATA, propozițiile ${c.from}–${c.to}:
+${invatatPrompt("film", F.sents.slice(c.from - 1, c.to).join(" "), 12)}${euPrompt(F.sents.slice(c.from - 1, c.to).join(" "), ["film"], 5)}${openNoteF(ctx, c)}${c.from > 1 && !openPartsF(A).some((p) => p.a === 1 && p.b === c.from - 1) ? `ÎNAINTE (doar ca să știi, nu schimba): ${F.sents.slice(Math.max(0, c.from - 4), c.from - 1).join(" ")}\n` : ""}BUCATA, propozițiile ${c.from}–${c.to}:
 ${filmBlock(F, c.from, c.to)}
 ${c.to < F.n && !openPartsF(A).some((p) => p.a === c.to + 1) ? `DUPĂ (doar ca să știi, nu schimba): ${F.sents.slice(c.to, c.to + 3).join(" ")}\n` : ""}
 Scrie câte o linie JSON pentru fiecare schimbare, fără alt text:
@@ -1269,12 +1332,20 @@ const vocabOf = (A) => {
   eat(A);
   return V;
 };
+/* Vorbele de toate zilele se iau din atlas și din textele paginii. Numele de oameni ajung și ele acolo, scrise mic („sf ion”, în
+   regula pentru sărbători), dar rămân nume: altfel un „Ion” inventat ar trece drept un cuvânt obișnuit. Doar primele cinci
+   litere, ca în listă; cele care sunt și început de cuvânt („const”, „crist”) lipsesc dinadins. */
+const NUME_OM =
+  "ion ioan ioana iones maria mariu andre gheor georg vasil elena mihai mihae nicol stefa adria radu bogda dumit gabri danie tudor vlad popes ilie irina laura monic raluc roxan simon sorin alexa petru paul ana".split(
+    " ",
+  );
 let LOWV = null;
-const lowVocab = () =>
-  LOWV ||
-  (typeof ATLAS !== "undefined" && Array.isArray(ATLAS) && ATLAS.length
-    ? (LOWV = vocabOf([ATLAS, [...document.scripts].map((s) => s.textContent)]))
-    : null);
+const lowVocab = () => {
+  if (LOWV || typeof ATLAS === "undefined" || !ATLAS?.length) return LOWV;
+  LOWV = vocabOf([ATLAS, [...document.scripts].map((s) => s.textContent)]);
+  for (const x of NUME_OM) LOWV.delete(x);
+  return LOWV;
+};
 const rootsOf = (t) => new Set(String(t).split(/\s+/).map(rootOf).filter(Boolean));
 const overlapF = (a, b) => {
   const x = rootsOf(a),
@@ -1795,8 +1866,7 @@ function editGuard(F, M, vocab, src, said = "") {
     colon = (p) => p >= 1 && /:["”“»'’)\]*_]*$/.test(F.sents[p - 1]),
     together = (p) => p >= 1 && p < F.n && !F.parts.some((x) => x.h && x.from === p + 1);
   const cutBad = (e) => {
-    for (let p = e.a; p <= e.b; p++)
-      if (keep.has(p)) return "ar fi tăiat întrebarea mare, răspunsul sau un fir plătit mai târziu";
+    for (let p = e.a; p <= e.b; p++) if (keep.has(p)) return `ar fi tăiat ${KEEP_NO}`;
     if (Q.some((q) => q.from <= e.b && q.to >= e.a && (q.from < e.a || q.to > e.b)))
       return "ar fi tăiat o bucată dintr-un citat";
     if (together(e.a - 1) && colon(e.a - 1)) return "ar fi tăiat ce anunța propoziția dinainte";
@@ -1934,7 +2004,10 @@ function editGuard(F, M, vocab, src, said = "") {
     const oldC = capsOf(old).filter((x) => !okCommon(x)),
       inOld = lexOf(old),
       inNew = lexOf(n),
-      local = lexOf(near(e.a, e.b, 6) + ". " + (F.parts[partOf(F, e.a)]?.h || "")),
+      i = partOf(F, e.a),
+      w = whoFromF(F, e.a),
+      who = w ? F.sents.slice(w - 1, F.parts[i].to).join(" ") : "",
+      local = lexOf([near(e.a, e.b, 6), F.parts[i]?.h || "", who].join(". ")),
       by = lexOf(F.by?.[e.a - 1] || ""),
       lost = oldC.find((x) => !has(inNew, x));
     for (const x of newC) {
@@ -2187,7 +2260,7 @@ function editGuard(F, M, vocab, src, said = "") {
           k = overlapF(o, e.t),
           q = /\?/.test(o) && /\?/.test(e.t);
         if (e.a === e.b ? !(k >= 0.34 || q) : !(k >= 0.4 || (q && k >= 0.2)))
-          return "ar fi scos întrebarea mare, răspunsul sau un fir plătit mai târziu";
+          return `ar fi scos ${KEEP_NO}`;
       }
     return own;
   };
@@ -2661,7 +2734,9 @@ La [reia scena din deschidere], omul a auzit deja, la începutul filmului, ce e 
   }
 ${L.map((e, i) => {
   const b = e.op === "adauga" ? e.a : e.b,
-    a = e.op === "adauga" ? e.a + 1 : e.a;
+    a = e.op === "adauga" ? e.a + 1 : e.a,
+    /* din două propoziții nu se vede cine e „ea” */
+    who = e.op === "schimba" ? whoFromF(F, e.a) : 0;
   if (e.after)
     return `${i + 1}. [${e.join ? "leagă filmul de deschidere" : "reia scena din deschidere"}] S-A AUZIT DEJA: ${cut(e.after.main.t.replace(/\s+/g, " "), 900)} | VECHI: ${cut(q(e.a, e.b), 900)} | NOU: ${e.t} | DUPĂ: ${cut(q(e.b + 1, e.b + 2), 260)}`;
   if (e.open)
@@ -2678,7 +2753,7 @@ ${L.map((e, i) => {
       })
       .join(" ")} | NOU: ${e.t.replace(/\s+/g, " ")}`;
   return `${i + 1}. [${e.op === "adauga" ? "adaugă" : e.op === "taie" ? "taie" : "schimbă"}] ${[
-    `ÎNAINTE: ${cut(q(a - 2, a - 1), 260) || "(începutul filmului)"}`,
+    `ÎNAINTE: ${(who ? q(who, a - 1).slice(-1200) : cut(q(a - 2, a - 1), 260)) || "(începutul filmului)"}`,
     e.op === "adauga" ? "" : `VECHI: ${cut(q(e.a, e.b), 900)}`,
     e.t ? `NOU${F.turns.length ? ` (spune ${by(e)})` : ""}: ${e.t}` : "",
     `DUPĂ: ${cut(q(b + 1, b + 2), 260) || "(sfârșitul filmului)"}`,
@@ -2894,7 +2969,7 @@ async function stepRewriteF(ctx, only, add) {
     for (const p of keepOf(A.map))
       for (const e of edits.filter((e) => e.op === "taie" && touches(e, p))) {
         edits = edits.filter((x) => x !== e);
-        no.push(noOf(e, "ar fi tăiat întrebarea mare, răspunsul sau un fir plătit mai târziu"));
+        no.push(noOf(e, `ar fi tăiat ${KEEP_NO}`));
       }
   for (const i of todo) {
     const c = C[i],
@@ -2902,6 +2977,12 @@ async function stepRewriteF(ctx, only, add) {
       mine = edits.filter((e) => inC(e) && stay.includes(e));
     const take = (text) => {
       const g = readEdits(text, F, c, guard);
+      /* în locul unei bucăți care se lungește venise un text respins: bucata tot se taie, altfel ar rămâne întreagă în film */
+      for (const x of g.no.filter((x) => x.op === "schimba"))
+        for (const k of A.map?.cuts || []) {
+          const e = { op: "taie", a: Math.max(x.a, k.a), b: Math.min(x.b, k.b), w: k.w };
+          if (e.b - e.a >= 2 && !g.got.some((y) => clash(y, e)) && !guard(e)) g.got.push(e);
+        }
       for (const e of g.got) {
         const s = srcFor(F, e, src, bare);
         if (s.length) e.s = srcKeep(s);
@@ -3014,7 +3095,7 @@ CUM LOVESC TITLUL ȘI COPERTA, ÎMPREUNĂ
 - Scrisul de pe copertă, 1–4 cuvinte, e o propoziție mică în care se răstoarnă ceva („Ușa era deschisă”), nu o etichetă și nu un număr singur: vinovatul la care nu se gândea, ce nu se potrivește sau o vorbă din film. Se înțelege fără să fi văzut filmul și nu repetă titlul.
 - Subiectul se desparte de fundal prin lumină și contrast; scrisul are umbră sub el; colțul din dreapta jos rămâne liber (acolo stă durata).
 ${arsenalPrompt(["poza", "text"], ["opreste"])}
-LINIILE ROȘII: YouTube cere titluri exacte („be accurate”), iar un titlu mai mare decât filmul aduce clickuri și pierde oamenii. Promiți doar ce dă filmul. Nu inventezi fapte. Nu pui pe copertă oameni reali într-o scenă care n-a existat; alegi obiectul. Nu scrii în răspuns avertismente despre asta.
+${laziPrompt(["film"], ["youtube"], ["cand-scrii"], 4)}${euPrompt(F.sents.join(" "), ["film", "coperta"], 5)}LINIILE ROȘII: YouTube cere titluri exacte („be accurate”), iar un titlu mai mare decât filmul aduce clickuri și pierde oamenii. Promiți doar ce dă filmul. Nu inventezi fapte. Nu pui pe copertă oameni reali într-o scenă care n-a existat; alegi obiectul. Nu scrii în răspuns avertismente despre asta.
 
 Propune 3 titluri și 3 coperte, câte una pentru fiecare titlu. Sunt pentru trei oameni diferiți, ca la un test de pe YouTube să se vadă care prinde:
 1. pentru cel care caută chiar asta și n-are chef de mistere: vorbele pe care le-ar scrie în căutare, apoi, pe nume, ce găsește înăuntru sau după ce hotărăște („Leasing sau credit: pe care îl alegi, după cât conduci”, „Cum vopsești singur o ușă, pas cu pas”). Fără sperietură și fără ghicitoare; pe copertă, chiar lucrul lui, gata făcut, sau unealta, așa cum le știe.
@@ -3273,11 +3354,17 @@ async function stepPanelF(ctx, only) {
 
 /* rularea întreagă, câte două cereri deodată unde nu depind una de alta; după fiecare grup salvează ce are, ca un telefon închis să nu piardă munca */
 const RUN_F = ["map", "judge", "psych", "facts", "advice", "open", "rewrite", "pack", "panel"];
+/* Când sunt cadre, harta le descrie, iar regulile citite au nevoie de descriere ca să judece începutul: atunci merg pe rând. */
+async function readFilm(ctx, map = true, judge = true) {
+  const m = map ? stepMapF(ctx) : null;
+  if (ctx.pack) await m;
+  await Promise.all([m, judge ? stepJudgeF(ctx) : null]);
+}
 async function runFilm(ctx) {
   const keep = () => (ctx.keep ? ctx.keep() : null);
   stepRulesF(ctx);
   await keep();
-  await Promise.all([stepMapF(ctx), stepJudgeF(ctx)]);
+  await readFilm(ctx);
   await keep();
   await Promise.all([stepPsych(ctx), stepFactsF(ctx)]);
   await keep();

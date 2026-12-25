@@ -1,6 +1,6 @@
 # Pagina produsului și pagina de acasă
 
-Cercetare făcută pe 22 decembrie 2026 pentru filtrul de reclame. 14 reguli și 10 mituri. Citatele sunt în limba sursei. Ce înseamnă etichetele și cum se folosesc: [README.md](README.md).
+Cercetare făcută pe 22 decembrie 2026 pentru filtrul de reclame, completată pe 25 decembrie. 15 reguli și 14 mituri. Citatele sunt în limba sursei. Ce înseamnă etichetele și cum se folosesc: [README.md](README.md).
 
 ## Regulile
 
@@ -10,8 +10,9 @@ Cercetare făcută pe 22 decembrie 2026 pentru filtrul de reclame. 14 reguli și
 
 Omul socotește totalul, nu doar prețul produsului. Dacă află costul abia la final, pleacă sau se simte păcălit.
 
-- **Cum verifici** (se judecă, cu citat): Fără să pui produsul în coș, cere trei citate de pe pagina produsului: (1) costul livrării în lei sau „gratuit” cu condiția lui; (2) o dată sau un interval de zile; (3) metodele de plată, inclusiv ramburs dacă există. Trece: toate trei, aproape de preț sau de buton. Atenție: apar, dar numai în subsol sau pe altă pagină. Pică: costul livrării sau altă taxă obligatorie apare prima dată la ultimul pas.
+- **Cum verifici** (se judecă, cu citat): Fără să pui produsul în coș, cere trei citate de pe pagina produsului: (1) costul livrării în lei sau „gratuit” cu condiția lui; (2) data la care ajunge („ajunge vineri, 8 ianuarie”), nu doar viteza („2–3 zile lucrătoare”), și ora până la care pleacă azi, dacă e adevărată; (3) metodele de plată, inclusiv ramburs dacă există. Trece: toate trei, aproape de preț sau de buton. Atenție: apar, dar numai în subsol sau pe altă pagină. Pică: costul livrării sau altă taxă obligatorie apare prima dată la ultimul pas.
 - **Limite:** Legea cere costul pe pagina care arată produsul și prețul; că stă chiar lângă preț e o recomandare din studii de utilizare. Pe termen scurt, un cost arătat din timp poate scădea vânzările. În 65 de teste adunate de Qubit, mesajele despre livrare gratuită au dat în medie −0,2% venit pe vizitator, adică nimic.
+- **În România:** plata la livrare e încă aleasă des, mai ales de teama fraudei sau ca omul să vadă întâi produsul; mulți ar plăti cu cardul la curier dacă le-ai spune că se poate. Un colet intern din patru ajunge la locker, deci îl pui lângă livrarea la ușă, nu în locul ei. Cea mai deasă supărare e livrarea mai lentă decât s-a promis.
 - **Nu așa:** Nu ascunde taxa de livrare, de ambalare sau de ramburs până la ultimul pas. Nu promite o zi pe care știi că n-o poți ține.
 - **Legi din Nous:** `minge-joasa`, `tipare-intunecate`
 - **Surse:**
@@ -23,6 +24,10 @@ Omul socotește totalul, nu doar prețul produsului. Dacă află costul abia la 
   - [Fisher, Gallino & Xu, Journal of Marketing Research, 2019, rezumatul de la AMA](https://www.ama.org/research-insights/research-insight-is-faster-delivery-worth-it-for-your-firms-bottom-line/); un magazin american de haine care a deschis un depozit nou. Fiecare zi lucrătoare de livrare mai rapidă a adus în medie 1,45% vânzări online, pornind de la 7 zile. „online store sales increased, on average, by 1.45% per business-day reduction in delivery time”
   - [Cui, Lu, Sun & Golden, M&SOM, 2024](https://ideas.repec.org/a/inm/ormsom/v26y2024i1p233-251.html); un magazin american de produse foto. O promisiune mai rapidă, fără livrare mai rapidă, a crescut vânzările, dar și retururile, și a scăzut revenirea clienților. „a faster promise increases sales and profits, but it also increases product returns and reduces customer retention”
   - [Lefkeli, Gurdamar-Okutur & Ordenes, Journal of Retailing, 2026](https://ideas.repec.org/a/eee/jouret/v102y2026i3p605-621.html); patru studii, pe teren și online. Metodele de plată puse la vedere pe pagina produsului cresc dorința de a cumpăra. Rezumatul nu spune cu cât. „making payment options salient on the product page increases purchase likelihood”
+  - [Baymard, comanda pe site, noiembrie 2026](https://baymard.com/blog/current-state-of-checkout-ux). 48% dintre magazinele mari arată doar viteza, nu data; 83% nu arată ora-limită.
+  - [Baymard, pagina de produs, martie 2026](https://baymard.com/blog/current-state-ecommerce-product-page-ux). 67% nu arată lângă butonul de cumpărare cât costă totul, cu livrare.
+  - [Cargus și Visa, sondaj, septembrie 2025](https://www.cargus.ro/wp-content/uploads/Cargus-whitepaper-Visa.pdf); 1.002 oameni, mai ales din orașe. 49% ar cumpăra la fel fără plata la livrare, 24% mult mai puțin. 39% ar vrea cardul la curier. Sunt vorbe, nu comenzi numărate.
+  - [Eurostat și INS, probleme la comenzile online, 2025](https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/isoc_ec_iprb21?format=JSON&geo=RO&geo=EU27_2020&sinceTimePeriod=2025&lang=en&ind_type=IND_TOTAL). 16,7% dintre cumpărătorii români din ultimele 3 luni au primit comanda mai târziu decât li s-a promis. Lockerele: [ANCOM, raportul pe 2025](https://www.economica.net/?p=989507).
 
 ### Scrie la fiecare produs o descriere cu fapte: ce este, la ce folosește, mărimi, material, ce primești în pachet; minimum 50 de cuvinte, pe puncte.
 
@@ -30,12 +35,12 @@ Omul socotește totalul, nu doar prețul produsului. Dacă află costul abia la 
 
 Pe internet, textul și pozele țin locul vânzătorului. Când lipsește un răspuns, omul pleacă să-l caute în altă parte.
 
-- **Cum verifici** (se numără): Numără cuvintele din descrierea produsului, fără recenzii și meniuri. Sub 50 = pică. Peste 50, caută faptele: dimensiuni sau greutate cu unitate de măsură, material sau compoziție, la ce se folosește, ce conține pachetul, pentru cine e. Trece: minimum 50 de cuvinte și minimum 4 fapte care se pot verifica, pe puncte sau în paragrafe scurte. Atenție: text lung, dar numai laude („premium”, „calitate superioară”) fără fapte.
+- **Cum verifici** (se numără): Numără cuvintele din descrierea produsului, fără recenzii și meniuri. Sub 50 = pică. Peste 50, caută faptele: dimensiuni sau greutate cu unitate de măsură, material sau compoziție, la ce se folosește, ce conține pachetul, pentru cine e. Trece: minimum 50 de cuvinte și minimum 4 fapte care se pot verifica, pe puncte sau în paragrafe scurte. Atenție: text lung, dar numai laude („premium”, „calitate superioară”) fără fapte. Adaugă trei întrebări luate din mesajele clienților, cu răspuns scurt, și cu „nu” unde e nu: „Intră laptop de 16 inch? Da.”
 - **Limite:** Câștigul a apărut la produsele aproape fără text, deci mai lung nu înseamnă mai bun. Diferența dintre produsele cu text scurt și cele cu text lung e la limita siguranței statistice. E o singură platformă uriașă, iar textele au fost scrise de un program și adăugate la cele vechi.
 - **Nu așa:** Nu umple textul cu calități inventate. O descriere scrisă de un program trebuie verificată de cineva care are produsul în mână.
 - **Legi din Nous:** `concret`
 - **Surse:**
-  - [Fang, Yuan, Zhang, Donati & Sarvary, versiunea publică din februarie 2026](https://arxiv.org/pdf/2510.12049v3); 4.772.937 de cumpărători, circa 45.000 de produse. Descrierile mai complete au crescut vânzările cu 2,1% în medie. La produsele cu text sub 50 de cuvinte, cu 6,1%. La cele cu text peste 50, nimic. Retururile au scăzut cu 3,9%. „Products with no or insufficient textual descriptions (fewer than 50 words) experience a 6.1% increase in sales following augmentation with AI-generated content”
+  - [Fang, Yuan, Zhang, Donati & Sarvary, versiunea publică din februarie 2026](https://arxiv.org/pdf/2510.12049v3); 4.772.937 de cumpărători, circa 45.000 de produse. Descrierile mai complete au crescut vânzările cu 2,1% în medie. La produsele cu text sub 50 de cuvinte, cu 6,1%. La cele cu text peste 50, nimic. Retururile au scăzut cu 3,9%. În același studiu, un răspuns dat înainte de cumpărare a crescut vânzările cu 16,3% acolo unde nu răspundea nimeni. „Products with no or insufficient textual descriptions (fewer than 50 words) experience a 6.1% increase in sales following augmentation with AI-generated content”
   - [Nielsen Norman Group, studii pe magazine online (firmă care vinde cursuri și consultanță)](https://www.nngroup.com/articles/product-descriptions/). 20% dintre cumpărăturile eșuate în teste au eșuat fiindcă informația despre produs lipsea sau era neclară. „could be attributed to incomplete or unclear product information”
   - [Gallino & Moreno, M&SOM, 2018](https://ideas.repec.org/a/inm/ormsom/v20y2018i4p767-787.html); experimente pe un magazin online de haine. Când oamenii au putut vedea ce mărime li se potrivește, au cumpărat mai des și au returnat mai puțin. Rezumatul nu dă procentele. „offering virtual fit information increases conversion rates and order value, and reduces fulfillment costs arising from returns and home try-on behavior”
 
@@ -52,9 +57,26 @@ Prima poză cântărește cel mai mult. Fără un reper, omul ghicește mărimea
 - **Surse:**
   - [Zhang, Lee, Singh & Srinivasan, Management Science, 2022](https://econpapers.repec.org/RePEc:inm:ormnsc:v:68:y:2022:i:8:p:5644-5666); 7.423 de proprietăți, 16 luni. Cazările cu poze făcute de fotografii Airbnb au avut un grad de ocupare cu 8,98% mai mare. „properties with verified images had 8.98% higher occupancy than properties without verified images (images taken by the host)”
   - [Li, Simchi-Levi, Wu & Zhu, Management Science, 2023](https://ideas.repec.org/a/inm/ormnsc/v69y2023i9p5209-5233.html). Prima poză a contat mult mai mult decât celelalte pentru rezervări. „the cover image has a significantly larger impact than noncover photos”
-  - [Baymard Institute, poze care arată mărimea](https://baymard.com/blog/in-scale-product-images); teste cu oameni observați; 60 de magazine mari. 42% dintre oameni au încercat să afle mărimea din poze. 28% dintre magazinele verificate nu aveau nicio poză potrivită. „42% of users will attempt to gauge the overall scale and size of a product from its product images”
+  - [Baymard Institute, poze care arată mărimea](https://baymard.com/blog/in-scale-product-images); teste cu oameni observați; 60 de magazine mari. 42% dintre oameni au încercat să afle mărimea din poze. 28% dintre magazinele verificate nu aveau nicio poză potrivită (cifră din 2017); în [evaluarea din martie 2026](https://baymard.com/blog/current-state-ecommerce-product-page-ux), 37%. „42% of users will attempt to gauge the overall scale and size of a product from its product images”
   - [De, Hu & Rahman, Information Systems Research, 2013](https://ideas.repec.org/a/inm/orisre/v24y2013i4p998-1010.html); o singură firmă de haine pentru femei. La o firmă de haine, folosirea lupei a mers împreună cu mai puține retururi, iar a pozelor alternative cu mai multe. „a higher use of alternative photos is associated with more returns and, perhaps more importantly, with lower net sales”
   - [Browne & Swarbrick Jones, Qubit, 2017 (firmă care vindea teste; metoda verificată de PwC)](https://gwern.net/doc/economics/advertising/2017-browne.pdf); 105 teste cu imagini din circa 6.700. În 105 teste cu imagini, efectul mediu a fost −0,2% venit pe vizitator, adică aproape zero. „cosmetic changes have a far smaller impact on revenue than treatments grounded in behavioural psychology”
+
+### Titlul mare al paginii spune ce e lucrul, cu vorbele pe care le-ar scrie clientul într-o căutare, nu numele colecției.
+
+**Cât de sigur:** efect mic · legătură observată, nu test. **Unde:** pagina produsului, pagina de acasă.
+
+Omul și asistenții AI caută după vorbele lor. „Rucsac pentru laptop de 15 inch, rezistent la ploaie” se găsește; „Colecția Urban”, nu.
+
+- **Cum verifici** (se judecă, cu citat): Citează titlul mare. Un om care n-a auzit de magazin ar înțelege ce e lucrul și ar fi putut scrie vorbele acelea? TRECE și când marca stă lângă ele. PICĂ dacă e doar un nume de colecție, o urare sau o laudă. Ce schimbi: ce e, pentru ce și un fapt, o singură dată, firesc.
+- **Ca să te găsească Google și ChatGPT:** prețul, stocul, livrarea și returul sunt text pe pagină, nu doar în poză. În `robots.txt`, `OAI-SearchBot` are voie; altfel ChatGPT nu te arată în căutarea lui. Pentru răspunsurile AI ale Google nu trebuie nimic special. Un loc anume nu garantează nimeni.
+- **Limite:** Contează mai mult să fii găsit decât cum sună titlul: în studiul din 2026, 32% din diferență ținea de căutare și 2,8% de aranjarea paginii. Studiul e în engleză, pe SUA, încă nerecenzat.
+- **Nu așa:** Nu îngrămădi cuvinte căutate și nu face zece pagini aproape la fel, câte una de fiecare întrebare: intră la spam.
+- **Legi din Nous:** `ecoul-interogarii`
+- **Surse:**
+  - [Chen & Koudas, arXiv 2610.15033, 2026](https://arxiv.org/abs/2610.15033); 468.037 de citări. Titlul și paragrafele care spun același lucru ca întrebarea ajută; întrebările puse pe pagină și codul „schema” nu aduc singure citări.
+  - [OpenAI, roboții lui, citită la 25 decembrie 2026](https://developers.openai.com/api/docs/bots) și [Shopping with ChatGPT Search](https://help.openai.com/en/articles/11128490-shopping-with-chatgpt-search). Produsele din răspuns nu sunt reclame: contează prețul, stocul, recenziile și cine vinde.
+  - [Google, ghidul pentru funcțiile AI din căutare, decembrie 2026](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide). Cere text pe care nu-l poate scrie oricine: ce ai trăit, ce ai testat, ce s-a stricat.
+  - [Google, regulile contra spamului](https://developers.google.com/search/docs/essentials/spam-policies)
 
 ### Trimite reclama direct la pagina produsului arătat, unde omul găsește imediat același produs, același preț și aceeași ofertă.
 
@@ -62,8 +84,9 @@ Prima poză cântărește cel mai mult. Fără un reper, omul ghicește mărimea
 
 Cine apasă pe o reclamă caută exact ce a văzut. Dacă dă de altceva, trebuie să caute singur sau se simte păcălit.
 
-- **Cum verifici** (se judecă, cu citat): Pune alături reclama și pagina la care duce. Citează din amândouă: numele produsului, prețul, reducerea cu condiția ei și acțiunea cerută. Trece: toate coincid și se văd în primele două ecrane de telefon. Atenție: produsul e corect, dar oferta apare abia în coș. Pică: linkul duce la pagina de start sau la o categorie, deși reclama arată un singur produs; prețul diferă; oferta a expirat; produsul nu e în stoc.
-- **Limite:** Obligatorie pentru reclamele Google; cerința paginii de produs e pentru anunțurile Shopping. Regulile Meta nu le-am putut deschide. Nu am găsit un experiment academic care să măsoare cât vinde în plus potrivirea. Dacă reclama arată o colecție, pagina colecției e corectă.
+- **Cum verifici** (se judecă, cu citat): Pune alături reclama și pagina la care duce. Citează din amândouă: numele produsului, prețul, reducerea cu condiția ei și acțiunea cerută. Trece: toate coincid și se văd în primele două ecrane de telefon. Atenție: produsul e corect, dar oferta apare abia în coș. Pică: linkul duce la pagina de start sau la o categorie, deși reclama arată un singur produs; prețul diferă; oferta a expirat; produsul nu e în stoc. Dacă reclama spune o poveste, primul ecran o continuă, cu același om.
+- **Limite:** Obligatorie la Google, Meta și TikTok (citatele, în [platforme.md](platforme.md)); cerința paginii de produs e pentru anunțurile Shopping. Cât vinde în plus potrivirea s-a măsurat o dată, la un asigurator, nu la un magazin. Dacă reclama arată o colecție, pagina colecției e corectă.
+- **Vezi unde duce reclama pornită:** platforma poate schimba singură pagina. Google o face când e pornit AI Max, ChatGPT din 30 octombrie 2026, iar Meta poate arăta întâi o listă de produse (în România n-am putut confirma). La ChatGPT, pagina de după clic nu are voie cu linkuri spre rețele sau spre un chat, deci nu trimiți reclama la profilul tău de Instagram.
 - **Nu așa:** Nu folosi un preț-momeală pe care omul nu îl mai găsește pe pagină.
 - **Legi din Nous:** `minge-joasa`
 - **Surse:**
@@ -72,6 +95,8 @@ Cine apasă pe o reclamă caută exact ce a văzut. Dacă dă de altceva, trebui
   - [Google Ads, regula „Dishonest pricing practices”](https://support.google.com/adspolicy/answer/15938375?hl=en). Momeala cu preț mic și costurile ascunse sunt interzise în reclame. „Deceptively advertising a product or service at an enticing, often unrealistic, low price to lure customers”
   - [Ghose & Yang, Management Science, 2009](https://pages.stern.nyu.edu/~aghose/paidsearch.pdf); câteva sute de cuvinte-cheie ale unui singur comerciant american. Paginile cu cea mai mare notă de calitate au avut o rată de cumpărare cu 22,5% mai mare decât cele cu nota cea mai mică. E o legătură, nu un test. „an increase in landing page quality scores is associated with an increase in conversion rates”
   - [Unbounce, studiu de caz (firmă care vinde pagini de destinație)](https://unbounce.com/landing-page-examples/built-using-unbounce/dynamic-text-a-b-test/); 1.274 de vizitatori, 77 de zile. Titlul paginii care repeta verbul căutat de om a adus cu 31,4% mai multe înscrieri. Un singur test, mic. „isn't a catch all or best practice to be applied blindly”
+  - [Bai, Wang, Ren & Grewal, Marketing Science, 2026 (rezumat)](https://doi.org/10.1287/mksc.2025.0168); 335 de reclame pe Douyin, 777.412 clicuri. Reclama cu povestea unui client și pagina care o continua au ridicat împreună cumpărarea de la 1,51% la 2,05%. „Neither element is effective in isolation.”
+  - [Google Ads, How AI Max works](https://support.google.com/google-ads/answer/15910187?hl=en), [OpenAI, Creative enhancements](https://help.openai.com/en/articles/20001614-creative-enhancements-for-chatgpt-ads), [OpenAI, Ad Policies](https://openai.com/policies/ad-policies/) și [PPC Land, lista de produse Meta](https://ppc.land/meta-will-turn-on-product-browsing-in-existing-ads-on-october-28/), citite la 25 decembrie 2026
 
 ### Pune la vedere numele firmei, adresa, telefonul și e-mailul, pe pagina de start, în subsolul fiecărei pagini și în pagina de contact.
 
@@ -132,7 +157,7 @@ Acolo se duce cea mai multă atenție. Cine nu înțelege unde a ajuns pleacă, 
 
 Contul obligatoriu și câmpurile în plus sunt muncă fără folos pentru cumpărător. Legea datelor personale cere oricum doar ce e necesar.
 
-- **Cum verifici** (se numără): Pornește o comandă până la ultimul pas. (1) Se poate termina fără parolă și fără cont? Nu = pică. (2) Numără câmpurile de completat: până la 8 trece, 9–12 atenție, peste 12 pică (reper: ajung de obicei 8, media magazinelor mari e 11,3). (3) Câmp obligatoriu fără rost pentru livrare sau factură, de pildă data nașterii, sexul sau al doilea telefon = pică. (4) Butonul final spune că urmează o plată, de pildă „Comandă cu obligație de plată”; dacă nu, pică.
+- **Cum verifici** (se numără): Pornește o comandă până la ultimul pas. (1) Se poate termina fără parolă și fără cont? Nu = pică. (2) Numără câmpurile de completat: până la 8 trece, 9–12 atenție, peste 12 pică (reper: ajung de obicei 8, media magazinelor mari e 11,3). (3) Câmp obligatoriu fără rost pentru livrare sau factură, de pildă data nașterii, sexul sau al doilea telefon = pică. (4) Butonul final spune că urmează o plată, de pildă „Comandă cu obligație de plată”; dacă nu, pică. (5) Sub câmpul de telefon scrie de ce îl ceri („doar ca să te sune curierul”). Lipsește = atenție.
 - **Limite:** Partea sigură din lege e „doar date necesare”. Recomandarea despre conturi era versiune pentru consultare și nu am găsit forma finală. Pe vânzări există sondaje, nu un test public curat. O invitație la cont care se poate închide nu a scăzut comenzile într-un experiment cu 75.914 vizitatori; obligația e problema, nu invitația.
 - **Nu așa:** Nu crea cont pe ascuns, nu bifa dinainte newsletterul și nu cere telefonul „pentru livrare” ca să trimiți apoi reclame.
 - **Legi din Nous:** `frictiune`, `arhitectura-alegerii`
@@ -144,6 +169,7 @@ Contul obligatoriu și câmpurile în plus sunt muncă fără folos pentru cump�
   - [Baymard Institute, sondaj despre coșuri abandonate, citit în decembrie 2026](https://baymard.com/lists/cart-abandonment-rate); cumpărători online din SUA; pagina nu dă numărul lor. 18% spun că au renunțat la o comandă pentru că li s-a cerut cont, iar 17% pentru că formularul era prea lung sau complicat. „The site wanted me to create an account”
   - [Huang, Mojumder, Sun, Lv & Golden, Information Systems Research, 2021](https://par.nsf.gov/servlets/purl/10330411); 75.914 vizitatori noi, 17 zile. O invitație la cont, afișată la intrare și ușor de sărit, nu a scăzut comenzile: 13,07% față de 13,05%. „approximately 12.75% of the new users left the website immediately upon receiving the ex-ante registration request in the treatment group”
   - [Unal & Park, Management Science, 2023](https://econpapers.repec.org/RePEc:inm:ormnsc:v:69:y:2023:i:12:p:7317-7334); un magazin online, 35 de luni. Clienții care au trecut la cumpărarea dintr-o apăsare au cumpărat mai des și mai multe produse. Asta cere cont, deci contul merită oferit, dar nu impus. „adopting one-click buying is effective in lifting customer purchases”
+  - [Baymard, comanda pe site, noiembrie 2026](https://baymard.com/blog/current-state-of-checkout-ux). 68% dau numărul de telefon fără plăcere; 47% dintre magazinele mari nu explică de ce îl cer.
 
 ### Fă pagina să se încarce repede pe telefon: imaginea principală în cel mult 2,5 secunde, cu poze micșorate și cât mai puține programe adăugate.
 
@@ -152,6 +178,7 @@ Contul obligatoriu și câmpurile în plus sunt muncă fără folos pentru cump�
 Fiecare întârziere pierde câțiva cumpărători. Pe zecime de secundă efectul e mic, dar se adună, mai ales la plată.
 
 - **Cum verifici** (se numără): Rulează PageSpeed Insights, varianta pentru telefon, pe pagina de start, pe un produs și pe pagina de comandă. Uită-te la LCP, adică momentul în care apare imaginea sau textul principal: până la 2,5 secunde trece, între 2,5 și 4 atenție, peste 4 pică. INP (cât de repede răspunde la apăsare) până la 200 de milisecunde și CLS (cât sare pagina în timp ce se încarcă) până la 0,1 trec. Dacă există date de la vizitatori reali, folosește-le pe acelea, nu nota din laborator.
+- **De unde începi:** 1) prima poză se încarcă prima, fără încărcare întârziată; 2) pozele se trimit la mărimea ecranului (800 și 1.200 de pixeli), nu cum ies din telefon; 3) scoți aplicațiile nefolosite și cântărești pagina după fiecare instalare; 4) rezervi locul pozelor și al literelor, ca butonul să nu sară; 5) fără ecran de încărcare peste produse.
 - **Limite:** Cifrele nu se mută de la un site la altul. Bing nu e magazin, iar testul Vodafone pornea de la o pagină foarte lentă și e publicat de Google, care promovează viteza. O pagină rapidă nu repară o ofertă neclară.
 - **Legi din Nous:** `frictiune`
 - **Surse:**
@@ -160,6 +187,7 @@ Fiecare întârziere pierde câțiva cumpărători. Pe zecime de secundă efectu
   - [Gallino, Karacaoglu & Moreno, Operations Research, 2023](https://ideas.repec.org/a/inm/oropre/v71y2023i3p876-894.html); mai multe magazine online, variații naturale de viteză. Încetinirile scad vânzările, cel mai tare la plată. Autorul spune că o viteză cu 10% mai mică înseamnă cu 4,2% mai puține vânzări. „Customers are more sensitive to slowdowns at the checkout stage.”
   - [Deloitte și Fifty-Five pentru Google, „Milliseconds Make Millions”, 2020](https://web.dev/case-studies/milliseconds-make-millions); 37 de branduri, peste 30 de milioane de vizite. O zecime de secundă mai repede a mers împreună cu 8,4% mai multe cumpărări în magazine. E observație, nu experiment, plătită de Google. „The study was commissioned by Google and conducted by 55 and Deloitte.”
   - [Google, praguri Core Web Vitals](https://web.dev/articles/lcp). Peste 4 secunde valoarea e considerată slabă. Se măsoară la 75% dintre vizite. „A good LCP value is 2.5 seconds or less.”
+  - [Google, notele CrUX, decembrie 2026](https://developer.chrome.com/docs/crux/release-notes). În noiembrie 2026, 57,5% dintre circa 18 milioane de site-uri treceau toate trei pragurile; 30% picau la imaginea principală.
 
 ### Fă textul ușor de citit pe telefon, cu contrast de minimum 4,5 la 1, nume scris la fiecare câmp și descriere la fiecare poză.
 
@@ -183,7 +211,7 @@ Dacă omul nu poate citi sau nu știe ce să scrie într-un câmp, nu cumpără.
 
 Omul a venit să vadă produsul, iar fereastra îi stă în cale. În medie, nici nu aduce bani în plus.
 
-- **Cum verifici** (se numără): Deschide pagina pe telefon ca vizitator nou și așteaptă 30 de secunde. Numără ferestrele apărute singure, fără cele cerute de lege (cookie-uri, vârstă). 0 = trece. 1 = trece doar dacă nu acoperă numele, prețul sau butonul, ocupă sub jumătate din ecran și are un X vizibil de minimum 24 pe 24 de pixeli. Două sau mai multe, ori una pe tot ecranul = pică. Fereastra care revine după ce a fost închisă = pică.
+- **Cum verifici** (se numără): Deschide pagina pe telefon ca vizitator nou și așteaptă 30 de secunde. Numără ferestrele apărute singure, fără cele cerute de lege (cookie-uri, vârstă). 0 = trece. 1 = trece doar dacă nu acoperă numele, prețul sau butonul, ocupă sub jumătate din ecran și are un X vizibil de minimum 24 pe 24 de pixeli. Două sau mai multe, ori una pe tot ecranul = pică. Fereastra care revine după ce a fost închisă = pică. Numără și bulele de chat, benzile și notificările: dacă stau peste preț sau peste butonul de cumpărare, pică. Butoanele au cel puțin 44 de pixeli. Apasă „înapoi” după ce ai venit dintr-o reclamă: dacă nu te duce de unde ai plecat, pică.
 - **Limite:** Nu orice fereastră strică vânzările. Cererea de cont din experiment a gonit mai ales oameni care oricum nu cumpărau. Oamenii spun că le urăsc, dar comenzile nu scad mereu. Dacă ai destui vizitatori, testează pe comenzi, nu pe adrese de e-mail strânse.
 - **Nu așa:** Nu ascunde butonul de închidere și nu scrie „Nu, nu vreau să economisesc” pe refuz.
 - **Legi din Nous:** `tipare-intunecate`, `reactanta`
@@ -193,6 +221,7 @@ Omul a venit să vadă produsul, iar fereastra îi stă în cale. În medie, nic
   - [Google Merchant Center, cerințe pentru pagina de destinație](https://support.google.com/merchants/answer/4752265?hl=en). Pentru anunțurile Shopping, fereastra trebuie să se poată închide și să nu acopere detaliile produsului. „a pop-up or download banner shouldn't cover important information for your customers”
   - [Google Search Central, ferestre și casete](https://developers.google.com/search/docs/appearance/avoid-intrusive-interstitials). Google recomandă benzi mici în locul ferestrelor pe tot ecranul. „Don't obscure the entire page with interstitials.”
   - [Fogg et al., Stanford, CHI 2001](https://credibility.stanford.edu/pdf/p61-fogg.pdf); 1.410 respondenți. Ferestrele cu reclame care apar singure au scăzut încrederea: −1,56 pe o scală de la −3 la +3. „The site automatically pops up new windows with ads.”
+  - [Google Search Central, butonul „înapoi”, aplicată din 15 iunie 2026](https://developers.google.com/search/blog/2026/04/back-button-hijacking). Paginile care strică butonul „înapoi” sunt pedepsite; aici intră și fereastra „stai, nu pleca” care îl oprește.
 
 ### Când propui produse, arată puține și spune cum să aleagă omul: „pentru începători”, „cel mai ieftin”, „cel mai rezistent”.
 
@@ -305,6 +334,31 @@ Cele mai multe schimbări nu mișcă vânzările deloc. Cu puține comenzi, noro
 
 - [Regulamentul (UE) 2024/3228](https://publications.europa.eu/resource/celex/32024R3228). „Regulamentul (UE) nr. 524/2013 se abrogă de la 20 iulie 2025.”
 
+**Se spune:** 70% dintre coșuri sunt abandonate, deci pierzi 70% din vânzări.
+
+**De fapt:** Media vine din 50 de studii foarte diferite, între 55% și 84%, iar mulți doar se uită. Urmărește-ți cifra ta și pasul la care pleacă cei mai mulți.
+
+- [Baymard, Cart Abandonment Rate, 28 octombrie 2026](https://baymard.com/lists/cart-abandonment-rate). „documented rates range from 55% to 84%, averaging 70.22%”
+
+**Se spune:** Pune FAQ schema, fișierul llms.txt și text tăiat în bucăți, ca să apari în Google și în ChatGPT.
+
+**De fapt:** Rândurile de întrebări de sub rezultat au fost oprite la 7 mai 2026. Google scrie că nu se uită la llms.txt și că nu trebuie să tai textul „pe limba AI-ului”. Întrebările pune-le pentru cumpărători, nu pentru robot.
+
+- [Google, jurnalul documentației](https://developers.google.com/search/updates#removing-faq-rich-result)
+- [Google, ghidul pentru funcțiile AI din căutare](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+
+**Se spune:** Pun stele pe site cu un widget și îmi apar în Google.
+
+**De fapt:** Stelele despre propria firmă, puse pe site-ul ei, nu apar. Cele la un produs pot apărea.
+
+- [Google, Review snippet, citită la 25 decembrie 2026](https://developers.google.com/search/docs/appearance/structured-data/review-snippet). „If the entity that's being reviewed controls the reviews about itself, their pages […] are ineligible for star review feature.”
+
+**Se spune:** Copiază un magazin mare și nu greșești.
+
+**De fapt:** 62% dintre magazinele mari au pagina de produs mediocră sau mai slabă pe telefon, iar 59% pagina de comandă. Uită-te mai bine la trei oameni care încearcă să cumpere de la tine.
+
+- [Baymard, pagina de produs, martie 2026](https://baymard.com/blog/current-state-ecommerce-product-page-ux) și [comanda pe site, noiembrie 2026](https://baymard.com/blog/current-state-of-checkout-ux)
+
 ## Cum s-a citit și ce lipsește
 
-Bugetul comun de căutări s-a terminat de două ori; o parte din surse le-am găsit răsfoind cuprinsul revistelor. Nu am putut deschide: legislatie.just.ro, anpc.ro, lege5.ro, gov.ro, avocatnet.ro și juridice.ro. De aceea OUG 34/2014, cu ce i-a schimbat OUG 18/2026, am citit-o în textul consolidat de pe rubinian.com (la zi pe 21 decembrie 2026, dar neoficial), iar Legea 232/2022 într-o copie publicată de o universitate, fără dată. Numele celor două butoane de retragere sunt luate din legea românească. Legea 363/2007 și ordinele ANPC despre pictogramele SAL și SOL sunt în [lege.md](lege.md). Nu am confirmat dacă Recomandările EDPB 2/2025 au primit o formă finală în 2026; am găsit doar versiunea pentru consultare. Paginile cu regulile Meta despre pagina de destinație nu s-au putut citi. Doar rezumatul, nu lucrarea întreagă, am citit la: Chernev 2015, Zhang 2022, Li 2023, De 2013, Gallino și Moreno 2018, Gallino et al. 2023, Fisher 2019, Cui 2024, Luo 2025, Aparicio 2025, Lefkeli 2026, Janakiraman 2016, Özpolat și Jank 2015, Unal și Park 2023, Huang 2019, Calvo 2023. La Gallino 2023, cifra de 4,2% vine dintr-un interviu cu autorul, pe site-ul Wharton (knowledge.wharton.upenn.edu). La Ghose și Yang 2009, procentul de 22,5% e explicat în două feluri în același articol (pe un punct de notă și de la nota minimă la cea maximă); am folosit varianta prudentă. La Fang 2026, câștigul pentru textele scurte e 6,1% în text și 6,5% în tabel. Nu am găsit experimente publice bune pentru: un singur buton față de mai multe, potrivirea dintre reclamă și pagină, efectul adresei afișate, efectul accesibilității asupra vânzărilor. Studiul eBay despre numărul de poze nu l-am deschis (am văzut doar rezumate de mâna a doua), deci nu dau un număr recomandat de poze. Pragurile din verificări care nu vin dintr-o sursă (cel mult 4 recomandări, 4 fapte în descriere, 9–12 câmpuri, numărul de butoane, 30 de secunde de așteptare, jumătate de ecran) sunt praguri de lucru propuse de mine. Lista de tipuri nu are „pagina de comandă”; regula despre contul obligatoriu se aplică de fapt acolo.
+Bugetul comun de căutări s-a terminat de două ori; o parte din surse le-am găsit răsfoind cuprinsul revistelor. Nu am putut deschide: legislatie.just.ro, anpc.ro, lege5.ro, gov.ro, avocatnet.ro și juridice.ro. De aceea OUG 34/2014, cu ce i-a schimbat OUG 18/2026, am citit-o în textul consolidat de pe rubinian.com (la zi pe 21 decembrie 2026, dar neoficial), iar Legea 232/2022 într-o copie publicată de o universitate, fără dată. Numele celor două butoane de retragere sunt luate din legea românească. Legea 363/2007 și ordinele ANPC despre pictogramele SAL și SOL sunt în [lege.md](lege.md). Nu am confirmat dacă Recomandările EDPB 2/2025 au primit o formă finală în 2026; am găsit doar versiunea pentru consultare. Doar rezumatul, nu lucrarea întreagă, am citit la: Chernev 2015, Zhang 2022, Li 2023, De 2013, Gallino și Moreno 2018, Gallino et al. 2023, Fisher 2019, Cui 2024, Luo 2025, Aparicio 2025, Lefkeli 2026, Janakiraman 2016, Özpolat și Jank 2015, Unal și Park 2023, Huang 2019, Calvo 2023. La Gallino 2023, cifra de 4,2% vine dintr-un interviu cu autorul, pe site-ul Wharton (knowledge.wharton.upenn.edu). La Ghose și Yang 2009, procentul de 22,5% e explicat în două feluri în același articol (pe un punct de notă și de la nota minimă la cea maximă); am folosit varianta prudentă. La Fang 2026, câștigul pentru textele scurte e 6,1% în text și 6,5% în tabel. Nu am găsit experimente publice bune pentru: un singur buton față de mai multe, efectul adresei afișate, efectul accesibilității asupra vânzărilor. Studiul eBay despre numărul de poze nu l-am deschis (am văzut doar rezumate de mâna a doua), deci nu dau un număr recomandat de poze. Pragurile din verificări care nu vin dintr-o sursă (cel mult 4 recomandări, 4 fapte în descriere, 9–12 câmpuri, numărul de butoane, 30 de secunde de așteptare, jumătate de ecran) sunt praguri de lucru propuse de mine. Lista de tipuri nu are „pagina de comandă”; regula despre contul obligatoriu se aplică de fapt acolo.

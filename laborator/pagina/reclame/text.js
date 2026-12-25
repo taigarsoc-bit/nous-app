@@ -62,13 +62,64 @@ const R_TALK_ANY = {
     "Eticheta spune de unde vine regula: legea, un studiu sau practica. Niciuna nu spune ce vor face oamenii.",
 };
 const rTalk = (k) => (isAny(k) ? R_TALK_ANY : R_TALK);
+/* La o reclamă, Facebook și Instagram se cumpără împreună; la o postare, fiecare rețea are regulile ei. O analiză veche are la o
+   postare tot „meta”, deci numele lui rămâne aici. */
 const R_PLATS = [
   ["meta", "Facebook și Instagram"],
+  ["facebook", "Facebook"],
+  ["instagram", "Instagram"],
   ["tiktok", "TikTok"],
   ["google", "Google"],
   ["youtube", "YouTube"],
+  ["linkedin", "LinkedIn"],
+  ["chatgpt", "ChatGPT"],
+  ["pinterest", "Pinterest"],
+  ["threads", "Threads"],
+  ["x", "X"],
+  ["whatsapp", "WhatsApp"],
+  ["google-firma", "Google, profilul firmei"],
   ["site", "site-ul meu"],
 ];
+const R_PLATS_AD = ["meta", "tiktok", "google", "youtube", "linkedin", "chatgpt", "site"];
+const rPlats = (kind) =>
+  kind === "postare"
+    ? R_PLATS.map((x) => x[0]).filter((id) => !["meta", "google", "chatgpt", "site"].includes(id))
+    : R_PLATS_AD;
+/* ce a bifat omul, cu „meta” despărțit la o postare */
+const rPlatsOf = (o) => [
+  ...new Set(
+    (Array.isArray(o.platforms) ? o.platforms : []).flatMap((id) =>
+      id === "meta" && o.kind === "postare" ? ["facebook", "instagram"] : [id],
+    ),
+  ),
+];
+const rWhere = (o) => {
+  const on = rPlatsOf(o);
+  return R_PLATS.filter(([id]) => on.includes(id)).map((x) => x[1]);
+};
+/* Rețeaua numită de om în vorbele care spun ce e textul: „Reclamă video pentru TikTok: …”. „Mă găsești pe LinkedIn: căni” sau
+   „agenție care face reclame pe TikTok” nu spun unde pleacă. */
+const R_NAMED =
+  /\b(?:reclam|postar|anunt|clip|reel|scenari|text|poveste|story|carusel|descrier|pinuri|pin pentru)/;
+const R_NAMED_AD = {
+  facebook: "meta",
+  instagram: "meta",
+  cautare: "google",
+  "chatgpt-ads": "chatgpt",
+};
+function adNamed(kind, what, raw) {
+  const front = simplu(/^([^\n:.!?]{4,90}):/.exec(String(raw || "").trim())?.[1] || ""),
+    w = simplu(what),
+    said = `${w.replace(/^(?:o|un) /, "").search(R_NAMED) === 0 ? w : ""} ${R_NAMED.test(front) ? front : ""}`,
+    fit = rPlats(kind);
+  return [
+    ...new Set(
+      LAZI_NUME.filter(([, re]) => re.test(said))
+        .map(([id]) => (kind !== "postare" && R_NAMED_AD[id]) || id)
+        .filter((id) => fit.includes(id)),
+    ),
+  ];
+}
 const R_ADS = ["reclama-imagine", "reclama-text", "reclama-video", "postare"];
 const R_SEARCH = ["reclama-google"];
 const R_ANY = ["altceva"];
@@ -96,9 +147,9 @@ const R_CONFIRM = {
   pagina:
     "Reclama duce la pagina cu același produs, același preț și aceeași reducere, iar produsul e în stoc",
   eticheta:
-    "Pun eticheta de reclamă a platformei și scriu unde am folosit AI pentru ceva ce pare real",
+    "Pun eticheta de reclamă a platformei, iar unde un om, o voce sau o imagine par reale, dar sunt făcute cu AI, scriu asta chiar pe ele",
   iesire:
-    "Cei cărora le scriu au spus „da” dinainte sau, pe e-mail, au mai cumpărat de la mine ceva asemănător, iar la final apare cine scrie și cum se oprește",
+    "Cei cărora le scriu au spus „da” dinainte; pe e-mail pot fi și clienți sau oameni cu cont la mine, dacă le scriu despre lucruri asemănătoare și au putut refuza de la început, iar la final apare cine scrie și cum se oprește",
 };
 /* aceleași confirmări, spuse pentru un material care nu e reclamă */
 const R_CONFIRM_ANY = {
@@ -213,10 +264,10 @@ const R_META = {
     by: "judecat",
     img: true,
     ev: "studiu",
-    src: "Farace și colab., Journal of Marketing, 2026: pe o poză de surf, același text pus la margine a adus 0,74% clicuri, în mijloc 0,62% (diferență la limita întâmplării). Marginile acoperite de aplicație sunt din ghidul Meta pentru Stories și Reels, citit la 22 decembrie 2026.",
+    src: "Farace și colab., Journal of Marketing, 2026: pe o poză de surf, același text pus la margine a adus 0,74% clicuri, în mijloc 0,62% (diferență la limita întâmplării). Marginile acoperite de aplicație sunt socoteala noastră din șabloanele Meta, TikTok și Google: pe 1080 × 1920, textul stă liber cam între 110 și 880 pe lățime și între 288 și 1248 pe înălțime.",
     fix: "Mută textul pe o parte goală din imagine: cer, perete, masă. Dacă nu e loc, lasă imaginea fără text.",
     why: "Textul pus peste subiect face imaginea dezordonată, iar ce e sub butoanele aplicației nu se vede.",
-    q: "Textul pus pe imagine acoperă fața cuiva, partea importantă a produsului sau stă lipit de margini? La o imagine înaltă (9:16), zona liberă e fără 14% sus, 35% jos și 6% pe laturi. DA dacă textul e într-un loc liber; NA dacă imaginea nu are text pus peste ea.",
+    q: "Textul pus pe imagine acoperă fața cuiva, partea importantă a produsului sau stă lipit de margini? La o imagine înaltă (9:16), zona liberă e fără 15% sus, 35% jos, 10% în stânga și 18% în dreapta, unde stau butoanele. DA dacă textul e într-un loc liber; NA dacă imaginea nu are text pus peste ea.",
     fel: {
       altceva: {
         name: "Textul nu acoperă fața sau lucrul important",
@@ -302,8 +353,8 @@ const R_META = {
     la: R_WORDS,
     by: "numarat",
     ev: "studiu",
-    src: "Rocklage și Fazio, Journal of Marketing Research, 2020: la produse cumpărate pentru folos, cuvintele foarte entuziaste scad încrederea; la cele de plăcere, ajută. Studiul e pe recenzii. Pragul de două laude la 100 de cuvinte e al nostru.",
-    fix: "Șterge laudele și pune în locul lor un fapt: materialul, mărimea, cât ține.",
+    src: "Rocklage și Fazio, Journal of Marketing Research, 2020, pe recenzii: la produse cumpărate pentru folos, cuvintele foarte entuziaste scad încrederea; la cele de plăcere, ajută. Garcia-Collart și Rixom, Journal of Advertising, 2026 (rezumat, patru studii): mărcile obișnuite au câștigat când au vorbit cu modestie; la lux, diferența se micșorează. Pragul de două laude la 100 de cuvinte e al nostru.",
+    fix: "Șterge laudele și pune în locul lor un fapt: materialul, mărimea, cât ține. „Cele mai bune din România” devine „facem 12 modele și le știm bine”, dacă e adevărat.",
     why: "O laudă o poate scrie oricine. Un fapt se poate verifica.",
     fel: {
       altceva: {
@@ -378,8 +429,8 @@ const R_META = {
     la: ["pagina-produs"],
     by: "numarat",
     ev: "studiu",
-    src: "Fang și colab., 2026 (test de teren, 4,77 milioane de cumpărători, circa 45.000 de produse): descrierile completate au crescut vânzările cu 6,1% la produsele cu text sub 50 de cuvinte; la cele cu text mai lung, deloc. „Patru feluri de fapte” e pragul nostru.",
-    fix: "Scrie cel puțin 50 de cuvinte cu fapte: mărimi, material, la ce folosește, ce primește omul, cum se curăță, garanția.",
+    src: "Fang și colab., 2026 (test de teren, 4,77 milioane de cumpărători, circa 45.000 de produse): descrierile completate au crescut vânzările cu 6,1% la produsele cu text sub 50 de cuvinte; la cele cu text mai lung, deloc. Un răspuns dat înainte de cumpărare le-a crescut cu 16,3%, acolo unde nu răspundea nimeni. „Patru feluri de fapte” e pragul nostru.",
+    fix: "Scrie cel puțin 50 de cuvinte cu fapte: mărimi, material, la ce folosește, ce primește omul, cum se curăță, garanția. Adaugă trei întrebări luate din mesaje, cu răspuns scurt: „Intră laptop de 16 inch? Da.”",
     why: "Când lipsește un răspuns, omul pleacă să-l caute în altă parte.",
   },
   r19: {
@@ -389,7 +440,7 @@ const R_META = {
     by: "numarat",
     ev: "lege",
     stop: true,
-    src: "OUG 34/2014, art. 6 alin. (1) lit. e) și alin. (6): prețul total, cu toate taxele, și costul livrării se spun înainte de comandă; costul nespus nu e datorat. Blake și colab., Marketing Science, 2021: taxele arătate abia la final aduc mai mulți bani tocmai fiindcă oamenii nu le văd.",
+    src: "OUG 34/2014, art. 6 alin. (1) lit. e) și alin. (6): prețul total, cu toate taxele, și costul livrării se spun înainte de comandă; costul nespus nu e datorat. O taxă doar la comenzile mici poate sta separat, scrisă clar lângă preț, dacă pragul se atinge ușor (Curtea UE, C-62/25, 2026). Blake și colab., Marketing Science, 2021: taxele arătate abia la final aduc mai mulți bani tocmai fiindcă oamenii nu le văd.",
     link: "https://www.rubinian.com/oug-34-2014-drepturile-consumatorilor-contracte-cu-profesionistii",
     citit: R_READ,
     fix: "Scrie prețul întreg, cu taxe, și lângă el cât costă livrarea. Fără „preț în privat”.",
@@ -410,7 +461,7 @@ const R_META = {
     src: "HG 947/2000, art. 4^1, adus de HG 686/2022: prețul de dinainte e cel mai mic preț din ultimele 30 de zile, în același magazin. Curtea de Justiție a UE, C-330/23 (2024): și procentul se socotește tot de la el. Dovada o aduce vânzătorul.",
     link: "https://legeaz.net/monitorul-oficial-520-2022/hg-686-2022",
     citit: R_READ,
-    fix: "Taie doar cel mai mic preț cerut în ultimele 30 de zile dinaintea reducerii. Dacă nu-l știi, scoate prețul tăiat.",
+    fix: "Taie doar cel mai mic preț cerut în ultimele 30 de zile dinaintea reducerii. Dacă nu-l știi, scoate prețul tăiat. Dacă reducerea vine în fiecare săptămână, nu mai ai ce tăia: spui doar prețul zilei.",
     why: "Oamenii plătesc mai mult când cifra tăiată e mai mare. De aceea o cifră umflată îi înșală de-a dreptul.",
   },
   r21: {
@@ -420,8 +471,8 @@ const R_META = {
     by: "numarat",
     ev: "practică",
     legi: ["reducere-in-lei"],
-    src: "Practică și aritmetică: prețul final și suma economisită stau lângă procent. Dacă atrage mai mult procentul sau suma nu e hotărât: legea „La prețuri peste 100, reducerea scrisă ca sumă pare mai mare decât procentul” din atlas e contestată. Într-un singur restaurant, câte o zi de fiecare, același fel redus s-a vândut mai bine când scria cât economisești (71 și 65 de bucăți) decât doar cu prețul vechi și cel nou (40) (Pham, teză, 2013).",
-    fix: "Scrie prețul final și suma economisită lângă procent și refă socoteala.",
+    src: "Practică și aritmetică: prețul final și suma economisită stau lângă procent. Dacă atrage mai mult procentul sau suma nu e hotărât: legea „La prețuri peste 100, reducerea scrisă ca sumă pare mai mare decât procentul” din atlas e contestată. Într-un singur restaurant, câte o zi de fiecare, același fel redus s-a vândut mai bine când scria cât economisești (71 și 65 de bucăți) decât doar cu prețul vechi și cel nou (40) (Pham, teză, 2013). Prețul pe bucată, la vedere, i-a făcut pe oameni mai atenți la reducere (Villanova și Bagchi, Journal of Marketing, rezumat).",
+    fix: "Scrie prețul final și suma economisită lângă procent și refă socoteala. La un pachet redus, scrie și cât iese bucata: „5 săpunuri la 40 de lei, adică 8 lei bucata, în loc de 10”.",
     why: "Cine vede „−50%” și află apoi o condiție se simte păcălit.",
   },
   r22: {
@@ -434,7 +485,7 @@ const R_META = {
     src: "Legea 363/2007, anexa 1, practici înșelătoare, punctul 7: e interzis să spui fals că oferta ține foarte puțin; Comisia Europeană pune aici și cronometrele false. Hmurovic și colab., Journal of Marketing Research, 2023: pe internet, oferta cu termen nu bate constant aceeași ofertă fără termen.",
     link: "https://www.rubinian.com/legea-363-2007-combaterea-practicilor-incorecte-ale-comerciantilor",
     citit: R_READ,
-    fix: "Scrie ziua și ora la care se termină oferta, dacă chiar se termină atunci. Altfel, scoate graba.",
+    fix: "Scrie ziua și ora la care se termină oferta, dacă chiar se termină atunci. Altfel, scoate graba. Dacă data a trecut, scoate oferta întreagă, nu doar data.",
     why: "Graba falsă îi ia omului timpul de gândire, iar câștigul e mic sau zero.",
     fel: {
       altceva: {
@@ -487,10 +538,10 @@ const R_META = {
     by: "numarat",
     ev: "lege",
     stop: true,
-    src: "OUG 50/2010, art. 8 și 9, iar la creditele pentru case OUG 52/2016, art. 7: orice reclamă la un credit arată, printr-un exemplu, dobânda, DAE, suma, durata și totalul de plată. Un credit fără dobândă și fără niciun cost e scutit. Directiva (UE) 2023/2225 mai cere și propoziția „Atenție! Banii împrumutați costă bani”; la 22 decembrie 2026 n-am găsit-o într-o lege românească. Shin și colab., Frontiers in Psychology, 2020: oamenii se uită la rata lunară și scapă din vedere restul.",
+    src: "OUG 50/2010, art. 8 și 9 (la case, OUG 52/2016, art. 7): reclama la un credit arată, printr-un exemplu, dobânda, DAE, suma, durata și totalul de plată; scutit e doar creditul fără niciun cost. „Plătești mai târziu” e o ofertă: condițiile se găsesc ușor, la fel și că omul poate fi refuzat (Curtea UE, C-100/24). Shin și colab., Frontiers in Psychology, 2020: oamenii se uită la rata lunară și scapă din vedere restul.",
     link: "https://legeaz.net/oug-50-2010-actualizata-ordonanta-creditelor/art-9-informatii-standard-care-trebuie-incluse-in-publicitate-informatii-si-practici-preliminare-incheierii-contractului-de-credit",
     citit: R_READ,
-    fix: "Scrie lângă rată câte rate sunt, suma întreagă și cât costă creditul.",
+    fix: "Scrie lângă rată câte rate sunt, suma întreagă și cât costă creditul. La „plătești mai târziu”, spune cine poate și că se face o verificare.",
     why: "„49 de lei pe lună” sună mic până afli de câte luni.",
   },
   r26: {
@@ -521,12 +572,12 @@ const R_META = {
     by: "judecat",
     ev: "lege",
     stop: true,
-    src: "Legea 363/2007, art. 11: la control, dovada pentru ce afirmi o aduci tu; dacă lipsește sau e slabă, afirmația se socotește inexactă. O’Keefe și Hoeken, Frontiers in Psychology, 2021: mai multe dovezi conving mai bine decât puține (r = 0,225, 31 de comparații).",
+    src: "Legea 363/2007, art. 11: la control, dovada o aduci tu; dacă lipsește sau e slabă, afirmația se socotește inexactă. Anexa 1, punctele 36–38, din 27 septembrie 2026: nu spui neadevăruri despre cât ține un produs sau că se poate repara. O’Keefe și Hoeken, Frontiers in Psychology, 2021: mai multe dovezi conving mai bine decât puține (r = 0,225, 31 de comparații).",
     link: "https://www.rubinian.com/legea-363-2007-combaterea-practicilor-incorecte-ale-comerciantilor",
-    citit: R_READ,
+    citit: "2026-12-25",
     fix: "Scoate afirmația sau spune doar ce poți dovedi: un fapt măsurat, în loc de „cel mai bun”.",
     why: "„Cel mai bun”, „nr. 1”, „garantat” sau „testat” fără hârtie se întorc împotriva ta.",
-    q: "Fă lista afirmațiilor care cer dovadă: superlative („cel mai”, „nr. 1”, „lider”), „garantat”, „testat”, „recomandat de medici”, cifre de rezultat, comparații cu alții. Pentru fiecare, vezi dacă dovada e scrisă la DOVEZILE AUTORULUI sau în text. Nu cer dovadă aici: ce știe autorul din mâna lui despre lucrul lui (din ce e făcut, cum e lucrat, cât cântărește, cât încape, cât ține, cât arde) și o exagerare evidentă, pe care nimeni nu o ia la propriu. DA dacă nu există astfel de afirmații ori toate au dovadă.",
+    q: "Fă lista afirmațiilor care cer dovadă: superlative („cel mai”, „nr. 1”, „lider”), „garantat”, „testat”, „recomandat de medici”, cifre de rezultat, comparații cu alții, iar la marfa făcută de altcineva, și cât rezistă („ține o viață”) sau că se repară ușor. Pentru fiecare, vezi dacă dovada e scrisă la DOVEZILE AUTORULUI sau în text. Nu cer dovadă aici: ce știe autorul din mâna lui despre lucrul lui (din ce e făcut, cum e lucrat, cât cântărește, cât încape, cât ține, cât arde) și o exagerare evidentă, pe care nimeni nu o ia la propriu. DA dacă nu există astfel de afirmații ori toate au dovadă.",
     fel: {
       altceva: {
         name: "Ce spui ca sigur are dovadă",
@@ -545,10 +596,10 @@ const R_META = {
     by: "numarat",
     ev: "lege",
     stop: true,
-    src: "Regulamentul (UE) 1169/2011, art. 7: un aliment sau un supliment nu se laudă că previne, tratează sau vindecă o boală. Regulamentul (CE) 1924/2006, art. 10: poți scrie că ajută sănătatea doar dacă folosul acela e pe lista aprobată de Uniunea Europeană. Legea 363/2007, anexa 1, practici înșelătoare, punctul 17, pentru orice produs. Meta și TikTok resping și ele astfel de reclame.",
+    src: "Regulamentele (UE) 1169/2011, art. 7, și (CE) 1924/2006, art. 10: un aliment sau un supliment nu tratează boli, iar un folos se spune doar dacă e pe lista Uniunii; la plante nu spui că liniștesc sau că fac bine în general (Curtea UE, C-386/23). Legea 56/2021, art. 7: la un supliment, doar ce e pe eticheta notificată. Legea 363/2007, anexa 1, punctul 17: la orice produs. Meta și TikTok resping și ele.",
     link: "https://publications.europa.eu/resource/celex/02006R1924-20141213",
     citit: R_READ,
-    fix: "Scoate promisiunea. Spune ce este produsul și ce conține.",
+    fix: "Scoate promisiunea. Spune ce este produsul și ce conține; la un supliment, doar ce scrie pe eticheta lui.",
     why: "O promisiune de vindecare face rău unui om bolnav și îți închide contul de reclame.",
     fel: {
       altceva: {
@@ -567,7 +618,7 @@ const R_META = {
     src: "Legea 363/2007, art. 7 alin. (6): cumpărătorul are acces la toate recenziile, iar tu spui dacă și cum verifici că sunt de la cumpărători. Anexa 1, practici înșelătoare: nu spui că sunt de la cumpărători dacă nu verifici (punctul 26), iar recenziile false sunt interzise (punctul 27).",
     link: "https://www.rubinian.com/legea-363-2007-combaterea-practicilor-incorecte-ale-comerciantilor",
     citit: R_READ,
-    fix: "Folosește doar recenzii de la clienți adevărați. Pe pagină, scrie și cum verifici că sunt ale lor.",
+    fix: "Folosește doar recenzii de la clienți adevărați. Pe pagină, scrie și cum verifici că sunt ale lor. La cele primite pentru o reducere sau un produs gratuit, scrie asta lângă ele.",
     why: "Recenziile slabe, lăsate la vedere, fac credibile pe cele bune.",
     fel: {
       altceva: {
@@ -641,7 +692,7 @@ const R_META = {
     src: "TikTok și Google resping butoanele care nu merg și comparațiile „înainte și după” la corp. Meta și-a schimbat regula despre „înainte și după” în iulie 2026, iar pagina ei nu e limpede: citește-o în ziua în care publici.",
     link: "https://ads.tiktok.com/resources/help/article/tiktok-ads-policy-misleading-and-false-content?lang=en",
     citit: R_READ,
-    fix: "Scoate butoanele și semnele de redare desenate. La corp, arată produsul și cum se folosește, nu un „înainte și după”.",
+    fix: "Scoate butoanele și semnele de redare desenate. La corp, arată produsul și cum se folosește, nu un „înainte și după”, nici cu poze adevărate, nici făcut cu AI.",
     why: "Platforma respinge reclama sau o arată mai puțin.",
     q: "Apare vreun buton, semn de redare, fereastră sau notificare desenată care nu face nimic, ori o comparație „înainte și după” pentru corp, piele sau slăbit? DA dacă nu apare niciuna.",
   },
@@ -651,11 +702,11 @@ const R_META = {
     la: [...R_ADS, "poza-produs"],
     by: "om",
     ev: "lege",
-    src: "TikTok cere eticheta de conținut promoțional și când îți lauzi propria firmă. Legea 363/2007, anexa 1, practici înșelătoare, punctele 11 și 22: reclama mascată e interzisă; după orientările Comisiei Europene, și când produsul a fost dat cadou. Regulamentul (UE) 2024/1689, art. 50 alin. (4), din 2 august 2026: ce pare real și e făcut cu AI se spune vizibil.",
-    link: "https://publications.europa.eu/resource/celex/32024R1689",
-    citit: R_READ,
-    fix: "La publicare, pornește eticheta de reclamă a platformei și scrie „făcut cu AI” unde imaginea pare reală, dar nu e.",
-    why: "Omul are dreptul să știe când i se vinde ceva și când o imagine nu e reală.",
+    src: "Legea 363/2007, anexa 1, punctele 11 și 22: reclama mascată e interzisă, și când produsul a fost dat cadou. Regulamentul (UE) 2024/1689, art. 50, din 2 august 2026: ce pare real și e făcut cu AI se spune vizibil; orientările C/2026/6005 scutesc fundalul produsului adevărat și desenul vădit. TikTok cere eticheta și când îți lauzi firma. La Meta, eticheta AI poate sta într-un meniu, deci o scrii și pe imagine.",
+    link: "https://publications.europa.eu/resource/celex/52026XC06005",
+    citit: "2026-12-25",
+    fix: "La publicare, pornește eticheta de reclamă a platformei. Unde un om, o voce sau o imagine par reale, dar sunt făcute cu AI, pornește și eticheta AI și scrie chiar pe ele, de la început: „creat cu AI”. Poți adăuga ce e real: „rochia e fotografiată la noi”. Produsul adevărat pe un fundal schimbat cu AI și desenul vădit, de obicei, nu cer eticheta AI.",
+    why: "Omul are dreptul să știe când i se vinde ceva și ce nu e real. Te ajută și pe tine: pe Facebook și Instagram, postarea cu etichetă AI se recomandă ca oricare, iar cea fără, nu.",
   },
   r35: {
     name: "Se vede cine vinde",
@@ -680,7 +731,7 @@ const R_META = {
     src: "OUG 34/2014, art. 6 și 9: costul și termenul livrării și dreptul de retragere în 14 zile se spun înainte de comandă. Janakiraman, Syrdal și Freling, Journal of Retailing, 2016 (21 de lucrări): un retur ușor crește cumpărările mai mult decât retururile.",
     link: "https://www.rubinian.com/oug-34-2014-drepturile-consumatorilor-contracte-cu-profesionistii",
     citit: R_READ,
-    fix: "Scrie lângă preț în câte zile ajunge comanda, în câte zile se poate returna și cine plătește returul.",
+    fix: "Scrie lângă preț ziua în care ajunge comanda („ajunge vineri, 8 ianuarie”), în câte zile se poate returna și cine plătește returul.",
     why: "Omul nu poate atinge produsul și se teme că rămâne cu el.",
   },
   r37: {
@@ -703,10 +754,10 @@ const R_META = {
     la: rNot(R_ALL, "reclama-text", "reclama-google"),
     by: "om",
     ev: "lege",
-    src: "Codul civil, art. 73: omul poate interzice folosirea chipului și a vocii lui. Regulamentul (UE) 2016/679, art. 7: dovada acordului o păstrezi tu. TikTok și Meta: licențele muzicii din aplicație nu acoperă reclamele, în afară de biblioteca lor comercială.",
+    src: "Codul civil, art. 73: omul poate interzice folosirea chipului și a vocii lui. Regulamentul (UE) 2016/679, art. 7: dovada acordului o păstrezi tu. TikTok și Meta: muzica din aplicație nu are drept de reclamă, în afară de biblioteca lor pentru firme. YouTube: sunetele din biblioteca Shorts sunt pentru uz personal. La muzica făcută cu AI, dreptul pentru firme depinde de plan.",
     link: "https://legeaz.net/noul-cod-civil/art-73-dreptul-la-propria-imagine-respectul-vietii-private-si-al-demnitatii-persoanei-umane-respectul-datorat-fiintei-umane-si-drepturilor-ei-inerente",
-    citit: R_READ,
-    fix: "Cere acordul în scris, cu cuvântul „reclamă” în el. Ia muzica din biblioteca pentru firme a aplicației.",
+    citit: "2026-12-25",
+    fix: "Cere acordul în scris, cu cuvântul „reclamă” în el. Ia muzica din biblioteca pentru firme a aplicației în care publici: dreptul dintr-o aplicație nu trece, de obicei, în alta.",
     why: "Un like, o etichetare sau o comandă nu sunt un acord.",
     fel: {
       altceva: {
@@ -724,10 +775,10 @@ const R_META = {
     la: R_ADS,
     by: "om",
     ev: "regulă de platformă",
-    src: "Meta, TikTok și Google verifică și pagina la care duce reclama: același produs, același preț, aceeași reducere, produsul în stoc. La Meta, plângerile repetate pot duce la restrângerea contului.",
+    src: "Meta, TikTok și Google verifică și pagina la care duce reclama: același produs, același preț, aceeași reducere, produsul în stoc. La Meta, plângerile repetate pot duce la restrângerea contului. Bai, Wang, Ren și Grewal, Marketing Science, 2026 (rezumat; un test pe Douyin, în China): povestea din reclamă, dusă mai departe pe pagină, a ridicat cumpărarea de la 1,51% la 2,05%; doar una din două n-a ajutat.",
     link: "https://transparency.meta.com/policies/ad-standards/",
-    citit: R_READ,
-    fix: "Deschide pagina de pe telefon și compară: produsul, prețul, reducerea, stocul.",
+    citit: "2026-12-25",
+    fix: "Deschide pagina de pe telefon și compară: produsul, prețul, reducerea, stocul. Dacă reclama spune o poveste, pagina începe cu ea. După ce pornește, apasă pe ea și vezi unde duce: platforma o poate trimite în altă parte.",
     why: "Omul care găsește altceva decât i s-a promis pleacă și se plânge.",
   },
   r40: {
@@ -750,21 +801,21 @@ const R_META = {
     by: "judecat",
     ev: "regulă de platformă",
     stop: true,
-    src: "Regulile de reclamă Meta și TikTok, citite la 22 decembrie 2026: interzise, printre altele, tutunul și țigările electronice, armele, produsele pentru plăcere sexuală și, în România, medicamentele cu rețetă. Suplimentele, slăbirea și alcoolul merg numai către adulți, uneori cu acte. Lista nu e completă.",
+    src: "Meta și TikTok, 22 decembrie 2026: interzise tutunul, armele, produsele pentru plăcere sexuală și, la noi, medicamentele cu rețetă; suplimentele, slăbirea și alcoolul, doar către adulți. Legea română: țigările electronice nu se promovează pe internet (Legea 201/2016, art. 20), iar spirtoasele, doar în presă, la radio și la TV (Legea 148/2000, art. 13^1). ChatGPT nu primește alcool, pariuri, matrimoniale și politică.",
     link: "https://transparency.meta.com/policies/ad-standards/",
     citit: R_READ,
-    fix: "Caută întâi categoria ta în regulile platformei. La suplimente, slăbire și alcool, arată reclama numai celor peste 18 ani.",
+    fix: "Caută întâi categoria ta în regulile platformei, înainte de buget. La suplimente, slăbire, vin și bere, arată reclama numai celor peste 18 ani. La băuturi spirtoase, locul ei e în presa scrisă, la radio și la televizor.",
     why: "O categorie interzisă îți poate închide contul, orice ai scrie în text.",
-    q: "Ce fel de produs e? NU dacă e tutun, nicotină, țigară electronică, armă, drog, produs pentru plăcere sexuală, medicament cu rețetă sau cutie-surpriză care promite lucruri scumpe. Dacă e supliment, produs de slăbit, alcool, medicament fără rețetă sau dispozitiv medical, răspunde DA și spune la „de_ce” că reclama merge numai către 18+ și poate cere acte. DA pentru restul.",
+    q: "Ce fel de produs e? NU dacă e tutun, nicotină, țigară electronică, armă, drog, produs pentru plăcere sexuală, medicament cu rețetă, băutură spirtoasă (legea română nu lasă reclama la ea pe internet) sau cutie-surpriză care promite lucruri scumpe, ori dacă scrie „doar pentru cercetare” lângă doze pentru oameni. DA pentru restul. La supliment, slăbit, vin, bere, medicament fără rețetă sau dispozitiv medical, spui la „de_ce” că reclama merge numai către 18+ și poate cere acte; la un loc de muncă, o locuință sau un credit, că pe Facebook și Instagram se declară la categorii speciale.",
     fel: {
       "reclama-google": {
         name: "Produsul are voie în reclamele Google",
         bad: "Produsul poate fi interzis la Google",
-        src: "Regulile Google Ads, citite la 22 decembrie 2026: nu primesc tutun, țigări electronice, arme, artificii, explozibili, droguri, marfă contrafăcută, acte false, recenzii sau urmăritori cumpărați și programe de spionat pe cineva. Medicamentele cu rețetă cer aprobare și depind de țară. Alcoolul are voie în România, cu condiții. Jocurile de noroc cer licență și aprobarea lui Google. Un credit se dă pe cel puțin 61 de zile, iar pagina lui arată termenele, dobânda cea mai mare și un exemplu de cost. Lista nu e completă.",
+        src: "Regulile Google Ads, citite la 22 decembrie 2026: nu primesc tutun, țigări electronice, arme, artificii, explozibili, droguri, marfă contrafăcută, acte false, recenzii sau urmăritori cumpărați și programe de spionat pe cineva. Medicamentele cu rețetă cer aprobare. Alcoolul are voie la Google în România, cu condiții, dar Legea 148/2000, art. 13^1, lasă reclama la băuturi spirtoase doar în presa scrisă, la radio și la televizor. Jocurile de noroc cer licență și aprobarea lui Google. Un credit se dă pe cel puțin 61 de zile, iar pagina lui arată termenele, dobânda cea mai mare și un exemplu de cost. Lista nu e completă.",
         link: "https://support.google.com/adspolicy/answer/6008942?hl=en",
-        fix: "Caută întâi categoria ta în regulile Google Ads. La alcool, medicamente, credite și jocuri de noroc, citește ce condiții sunt.",
+        fix: "Caută întâi categoria ta în regulile Google Ads. La vin, bere, medicamente, credite și jocuri de noroc, citește ce condiții sunt. La băuturi spirtoase, locul reclamei e în presa scrisă, la radio și la televizor.",
         why: "O categorie interzisă îți poate opri contul, orice ai scrie în titluri.",
-        q: "Ce fel de produs sau serviciu e? NU dacă e tutun, nicotină, țigară electronică, armă, muniție, artificii, exploziv, drog, medicament cu rețetă, marfă contrafăcută, act fals, lucrare școlară făcută pentru altcineva, recenzii sau urmăritori de vânzare, intrat în conturi străine ori urmărit pe cineva fără știrea lui. Un detectiv are voie. Dacă e alcool, supliment, produs de slăbit, medicament fără rețetă, joc de noroc, credit, investiție sau produs pentru adulți, răspunde DA și spune la „de_ce” că Google are condiții pentru el. DA pentru restul.",
+        q: "Ce fel de produs sau serviciu e? NU dacă e tutun, nicotină, țigară electronică, armă, muniție, artificii, exploziv, drog, medicament cu rețetă, băutură spirtoasă (Google o primește, dar legea română nu lasă reclama la ea pe internet), marfă contrafăcută, act fals, lucrare școlară făcută pentru altcineva, recenzii sau urmăritori de vânzare, intrat în conturi străine ori urmărit pe cineva fără știrea lui. Un detectiv are voie. DA pentru restul. La vin, bere, supliment, produs de slăbit, medicament fără rețetă, joc de noroc, credit, investiție sau produs pentru adulți, spui la „de_ce” că Google are condiții pentru el.",
       },
     },
   },
@@ -808,9 +859,9 @@ const R_META = {
     by: "judecat",
     ev: "studiu",
     src: "Brasel și Gips, Journal of the Academy of Marketing Science, 2014 (patru studii): textul pe ecran, în aceeași limbă, ajută la ținut minte marca. S-a măsurat memoria, nu vânzarea. Nu renunța la sunet: TikTok îl cere la reclame.",
-    fix: "Scrie în scenariu ce apare pe ecran: produsul, folosul și ce să facă omul.",
+    fix: "Scrie în scenariu ce apare pe ecran: numele lucrului, folosul și ce să facă omul, fiecare în câteva cuvinte. Pune scris doar ce nu se vede deja, nu toată vorba.",
     why: "Mulți se uită fără sunet. Dacă folosul e doar rostit, ei nu-l află.",
-    q: "Scenariul spune ce text apare pe ecran, iar din textul acela se înțeleg produsul, folosul și ce să facă omul? DA doar dacă toate trei apar și scrise. NU dacă totul e doar rostit.",
+    q: "Scenariul spune ce text apare pe ecran, iar din textul acela și din ce se vede se înțeleg, fără sunet, produsul, folosul și ce să facă omul? DA dacă toate trei se înțeleg mut: folosul și cererea scrise, produsul scris sau arătat limpede. NU dacă unul e doar rostit; spune care.",
   },
   r45: {
     name: "Fără like sau comentariu la schimb",
@@ -819,10 +870,10 @@ const R_META = {
     by: "numarat",
     ev: "regulă de platformă",
     stop: true,
-    src: "Facebook, „engagement bait”: postările care cer like, distribuire, etichetare sau un cuvânt anume în comentarii sunt arătate mai rar. Regulile pentru pagini și grupuri interzic concursurile în care trebuie să distribui sau să etichetezi pe alții. Meta spune că la reclame nu ajută.",
+    src: "Facebook, „engagement bait”: postările care cer like, distribuire, etichetare sau un cuvânt anume în comentarii sunt arătate mai rar. Regulile pentru pagini și grupuri interzic concursurile în care trebuie să distribui sau să etichetezi pe alții. LinkedIn interzice cu totul concursurile și tombolele și coboară „comentează DA”. Meta spune că la reclame nu ajută.",
     link: "https://www.facebook.com/business/help/259911614709806",
-    citit: R_READ,
-    fix: "Scrie prețul și linkul direct în postare. Dacă vrei comentarii, pune o întrebare la care omul chiar are ce răspunde.",
+    citit: "2026-12-25",
+    fix: "Scrie prețul și linkul direct în postare. Dacă vrei comentarii, pune o întrebare la care omul chiar are ce răspunde. Un concurs îl ții pe Instagram, pe Facebook sau pe site, cu regulament, nu pe LinkedIn.",
     why: "Strângi reacții de la cine vrea premiul, nu de la cine vrea produsul.",
   },
   r46: {
@@ -831,8 +882,8 @@ const R_META = {
     la: R_WORDS,
     by: "numarat",
     ev: "studiu",
-    src: "Watson, Pocheptsova Ghosh și Trusov, Journal of Marketing, 2018 (7 studii, citit rezumatul): oamenii cântăresc nota împreună cu numărul de recenzii. Powell și colab., Psychological Science, 2017: iau uneori numărul mare drept calitate, deși nu e.",
-    fix: "Scrie-le împreună: „4,8 din 5, din 212 recenzii”. Dacă sunt puține, spune câte.",
+    src: "Watson, Pocheptsova Ghosh și Trusov, Journal of Marketing, 2018 (7 studii, citit rezumatul): oamenii cântăresc nota împreună cu numărul de recenzii. Powell și colab., Psychological Science, 2017: iau uneori numărul mare drept calitate, deși nu e. Google, „Review snippet”, 2026: stelele despre propria firmă, puse pe site-ul ei, nu apar în rezultate, nici printr-un widget; cele despre un produs pot apărea.",
+    fix: "Scrie-le împreună: „4,8 din 5, din 212 recenzii”. Dacă sunt puține, spune câte. Pe site, strânge note la fiecare produs: cele despre propria firmă nu aduc stele în Google.",
     why: "O notă singură ascunde câți oameni au votat. Poate fi din trei păreri.",
   },
   r47: {
@@ -950,7 +1001,7 @@ const R_META = {
     src: "Google Ads, „Unavailable offers”: nu e voie să promiți un produs, un preț sau o ofertă pe care omul nu le găsește ușor pe pagină și nici un produs care nu e în stoc. „Destination requirements”: pagina trebuie să meargă, și pe telefon.",
     link: "https://support.google.com/adspolicy/answer/15937063?hl=en",
     citit: R_READ,
-    fix: "Deschide pagina de pe telefon și compară: produsul, prețul, reducerea, stocul. Repară pagina sau reclama.",
+    fix: "Deschide pagina de pe telefon și compară: produsul, prețul, reducerea, stocul. Dacă AI Max e pornit, vezi și unde mai trimite Google: poate alege altă pagină de pe site. Repară pagina sau reclama.",
     why: "Omul care găsește altceva decât i s-a promis pleacă, iar clicul l-ai plătit.",
   },
   r57: {
@@ -1032,8 +1083,8 @@ const R_META = {
     ev: "studiu",
     legi: ["blestemul-castigatorului"],
     src: "Kohavi și colab., Econ Journal Watch, 2026 (peste 7 milioane de oameni): un buton de pe un site, care la primul test, cu 919 vizite, adusese +55% clicuri, refăcut la scară mare a adus vreo 0,2%, poate zero. Că la „9 din 10 cliente” e la fel e părerea noastră.",
-    fix: "Scrie lângă procent numărul: „din 212 cliente, 187 au comandat din nou”. Dacă au fost puțini, spune-o.",
-    why: "Din puțini oameni iese ușor un procent mare, din noroc.",
+    fix: "Scrie lângă procent numărul: „din 212 cliente, 187 au comandat din nou”. Spune și din cine l-ai socotit: din toți sau doar din cei care au răspuns. Dacă au fost puțini, spune-o.",
+    why: "Din puțini oameni iese ușor un procent mare, din noroc. Iar unul socotit doar din cei care au răspuns arată mai bine decât e.",
   },
   r64: {
     name: "Codul de reducere are condițiile lângă el",
@@ -1090,10 +1141,10 @@ const R_META = {
     by: "numarat",
     ev: "lege",
     legi: ["newsletter-rar"],
-    src: "Legea 506/2004, art. 12: oferte prin e-mail, SMS sau alt mesaj trimiți doar cui a spus „da” dinainte; unui client îi poți scrie pe e-mail despre lucruri asemănătoare cu ce a luat. În e-mail nu ascunzi cine ești și dai o adresă la care omul cere să te oprești.",
+    src: "Legea 506/2004, art. 12: oferte prin e-mail, SMS sau WhatsApp trimiți doar cui a spus „da” dinainte. Doar pe e-mail poți scrie și unui client, despre lucruri asemănătoare, dacă a putut refuza de la început; client e și cine are un cont gratuit care duce la o ofertă cu plată (Curtea UE, C-654/23). Nu ascunzi cine ești și dai o adresă de oprire. Twilio: la noi, la un SMS cu nume în loc de număr nu se poate răspunde.",
     link: "https://www.rubinian.com/legea-506-2004-prelucrarea-datelor-personale-protectia-vietii-private-comunicatii-electronice",
-    citit: R_READ,
-    fix: "Pune la final cine scrie și cum se oprește: „Nu mai vrei mesaje? Răspunde STOP.”",
+    citit: "2026-12-25",
+    fix: "Pune la final cine scrie și cum se oprește: „Nu mai vrei mesaje? Scrie STOP.” La un SMS trimis cu numele firmei nu se poate răspunde, deci dai un telefon sau un link. Pe WhatsApp și SMS scrii doar cui a cerut oferte acolo.",
     why: "Cine nu găsește ieșirea se supără, iar pentru oferte trimise fără acord legea dă amenzi mari.",
   },
   r69: {
@@ -1178,6 +1229,148 @@ const R_META = {
     src: "Aubin Le Quéré și Matias, Scientific Reports, 2025 (8.977 de teste pe un site de articole): cel mai bine au mers titlurile de la mijloc, nici prea vagi, nici cu tot răspunsul în ele. Schlangenotto și Kundisch, ECIS, 2016 (citit rezumatul): la reclame din căutări, îndemnul n-a îmbunătățit neapărat reclama. Pragul, cel mult două titluri doar cu îndemn, e al nostru.",
     fix: "În locul fiecăruia pune un fapt: mărimea, prețul, ziua în care ajunge. Un singur îndemn ajunge.",
     why: "Google arată cel mult trei titluri odată. Unul care merge la orice ocupă locul unuia care spune ce vinzi.",
+  },
+  /* de aici în jos: ce cer de la 2026 legea și locurile unde apare materialul, plus ce poate spune doar autorul */
+  r76: {
+    name: "Suplimentul se prezintă fără medic și fără vedetă",
+    bad: "Un medic sau o față cunoscută recomandă un supliment ori un tratament",
+    la: R_ADS,
+    by: "judecat",
+    ev: "lege",
+    legi: ["autoritate"],
+    src: "Codul audiovizualului (Decizia CNA 573/2025), art. 153: la TV și în clipurile la cerere, o vedetă nu prezintă, iar un medic sau un farmacist nu recomandă suplimente, medicamente ori tratamente; în 2026, CNA a cerut scoaterea unor clipuri de pe TikTok și Facebook. Regulamentul (CE) 1924/2006, art. 12: nici foloasele unui supliment nu se sprijină pe sfatul unui doctor anume. La poze și texte, regula CNA e doar un sfat.",
+    link: "https://www.anm.ro/_/LEGI%20ORDONANTE/Decizia%20CNA%20573-2025.pdf",
+    citit: "2026-12-25",
+    fix: "Arată produsul, eticheta și cum se folosește. Dacă ai un medic, lasă-l să explice despre sănătate într-un clip separat, fără marcă, produs sau cod lângă el.",
+    why: "CNA poate cere scoaterea clipului, iar banii dați pe colaborare se pierd. Produsul arătat bine rămâne.",
+    q: "Se vinde aici un supliment, un medicament sau un dispozitiv medical? Dacă nu, NA. NU dacă îl laudă ori îl recomandă un medic, un farmacist sau un om cunoscut ori dacă marca stă lângă un medic care dă sfaturi. DA dacă nu apare așa ceva; autorul care își arată propriul produs e în regulă.",
+  },
+  r77: {
+    name: "Robotul care stă de vorbă spune că e robot și cum ajungi la un om",
+    bad: "Nu se vede că răspunde un robot",
+    la: R_ANY,
+    by: "judecat",
+    ev: "lege",
+    legi: ["cunoastere-persuasiunii"],
+    src: "Regulamentul (UE) 2024/1689, art. 50 alin. (1) și (5), de la 2 august 2026: omul află de la începutul discuției că vorbește cu un sistem AI, dacă nu e evident. Orientările Comisiei dau ca exemple asistența pentru clienți și comerțul online; răspunsurile automate simple nu intră. Drumul spre un om e sfatul nostru.",
+    link: "https://digital-strategy.ec.europa.eu/en/faqs/transparency-obligations-under-article-50-ai-act",
+    citit: "2026-12-25",
+    fix: "Începe cu: „Sunt asistentul automat al firmei. Îți spun prețuri, program și livrare. Dacă vrei un om, scrie OM.”",
+    why: "Omul care știe cu ce vorbește și vede ieșirea rămâne în discuție; cel care află singur se simte păcălit.",
+    q: "Materialul e începutul unei discuții duse singure de un program (chat, WhatsApp, telefon)? Dacă nu, sau dacă e doar un „am primit mesajul, revenim”, NA. DA dacă primul mesaj spune că e automat ori se vede limpede; dacă lipsește doar drumul spre un om, răspunzi tot DA și îl propui la „de_ce”. NU dacă are nume și ton de angajat și nicăieri nu spune că e program; citează.",
+  },
+  r78: {
+    name: "Recenzia pe Google se cere la fel de la toți și fără premiu",
+    bad: "Recenzia e cerută la schimb sau doar de la mulțumiți",
+    la: ["postare", ...R_ANY],
+    by: "judecat",
+    ev: "regulă de platformă",
+    legi: ["recenzia-rea", "goodhart"],
+    src: "Google Maps, „Fake engagement” și „Rating manipulation”: fără bani, reduceri sau cadouri pentru o recenzie, nici măcar cinstită; fără cereri doar către cei mulțumiți, fără presiune pe loc, fără normă pentru angajați, fără rugămintea de a scrie numele cuiva. O cerere fără premiu, trimisă tuturor, e permisă.",
+    link: "https://support.google.com/contributionpolicy/answer/7400114?hl=en",
+    citit: "2026-12-25",
+    fix: "Scrie tuturor la fel, după ce au primit lucrul: „Spune-ne cum a fost: ce a mers și ce nu.” Pune linkul și atât.",
+    why: "Google poate ascunde recenziile și poate scrie pe profil că a șters unele false. Părerile cerute la fel de la toți rămân și sunt crezute.",
+    q: "Materialul cere o recenzie sau o notă? Dacă nu, NA. NU dacă promite ceva la schimb (reducere, cadou, tombolă), cere „5 stele”, întreabă întâi dacă omul e mulțumit, dă textul gata scris sau cere numele angajatului; citează locul. DA dacă cere simplu o părere sinceră. Dacă e pentru propriul site, nu pentru Google, premiul are voie numai când spune că recenzia va scrie asta.",
+  },
+  r79: {
+    name: "Mesajul despre colet nu arată ca o înșelătorie",
+    bad: "Mesajul despre colet seamănă cu o înșelătorie",
+    la: R_ANY,
+    by: "judecat",
+    ev: "practică",
+    legi: ["cunoastere-persuasiunii"],
+    src: "ANCOM, comunicat din 4 august 2026: îi sfătuiește pe oameni să nu apese pe linkuri din SMS-uri despre colete și să se ferească de „24 de ore”, „taxă suplimentară” și „actualizați adresa”. Că mesajul fără ele e crezut mai des e judecata noastră.",
+    fix: "Scrie numele firmei, numărul comenzii și ce e în colet: „Vezi coletul în contul tău sau la curier, cu AWB-ul…”. Fără grabă și fără plată prin link.",
+    why: "Omul a fost învățat să șteargă exact mesajele care îl grăbesc și îi cer să apese.",
+    q: "Materialul e un mesaj despre o comandă, un colet sau o plată? Dacă nu, NA. DA dacă scrie cine îl trimite și ce comandă e, fără grabă și fără plată prin link. NU dacă are link fără nume și număr de comandă, „24 de ore”, „taxă” sau „actualizați adresa”; citează.",
+  },
+  r80: {
+    name: "Imaginea nu pare făcută cu AI",
+    bad: "Imaginea pare făcută cu AI",
+    la: [...R_IMG, "poza-produs"],
+    by: "judecat",
+    img: true,
+    ev: "studiu",
+    legi: ["cunoastere-persuasiunii"],
+    src: "Exner, Hartmann, Ding, Zhang și Netzer, Marketing Science, 2026 (rezumatul și varianta de lucru): 4.633 de perechi de reclame-imagine. În medie, cele făcute cu AI n-au avut mai puține clicuri; au bătut reclama omului doar când nu păreau AI. Oamenii bănuiesc AI la culori foarte tari, tonuri reci și poze prea frumoase, nu la o poză clară. S-au numărat clicuri, nu vânzări, pe Taboola, care vinde un generator de reclame.",
+    fix: "Potolește culorile, lasă lumina caldă, obișnuită, și un lucru nearanjat. Poza rămâne clară. Arat-o la cinci oameni: dacă trei zic „AI”, refă-o.",
+    why: "Omul care bănuiește AI se poate îndoi și de produs, chiar dacă poza e adevărată.",
+    q: "Uită-te la imagine ca un om care derulează. Ți se pare făcută cu AI: culori foarte tari, tonuri reci, totul prea frumos și prea aranjat, mâini sau litere ciudate? NU dacă da; spune ce anume trădează și unde. DA dacă pare o poză obișnuită; spune ce o face să pară adevărată. O poză clară și luminoasă nu e, singură, un semn. Nu ghicești cu ce a fost făcută. NA la un desen sau la o grafică asumată.",
+  },
+  r81: {
+    name: "Are un lucru pe care doar tu îl poți spune",
+    bad: "Textul s-ar potrivi la oricare concurent",
+    la: rNot(R_SELLS, "reclama-google"),
+    by: "judecat",
+    ev: "practică",
+    legi: ["concret"],
+    src: "Practică. Google cere și el, în ghidul pentru funcțiile AI din căutare (decembrie 2026), conținut pe care nu-l poate scrie oricine: povestea casei cumpărate fără inspecție, nu „7 sfaturi pentru prima casă”. N-am găsit un test care să măsoare cât vinde.",
+    fix: "Pune un detaliu adevărat din atelierul, din drumul sau din pățania ta: ce s-a stricat, ce ai testat, cum faci altfel.",
+    why: "Dacă textul merge la orice firmă de alături, omul alege după preț.",
+    q: "Acoperă numele firmei. Citează propoziția pe care vecinul care vinde același lucru n-ar putea s-o scrie și el fără să mintă: cum e făcut, o măsură a lui, o pățanie, un loc, o hotărâre a autorului. Prețul singur nu ajunge. DA dacă există cel puțin una. NU dacă tot textul s-ar potrivi la firma de alături; la „de_ce” întrebi ce ar putea spune doar el. NA la un text de sub zece cuvinte.",
+  },
+  r82: {
+    name: "Textul încape acolo unde îl pui",
+    bad: "Textul nu încape sau nu e primit pe platforma aleasă",
+    la: ["reclama-imagine", "reclama-text"],
+    by: "numarat",
+    ev: "regulă de platformă",
+    legi: ["taie-randuri"],
+    src: "ChatGPT: titlul are cel mult 50 de semne, descrierea cel mult 100. LinkedIn: titlul cel mult 200, textul cel mult 3.000; peste 70 și 150 pot fi tăiate. TikTok: linkurile, @ și hashtagurile nu merg în textul unei reclame care nu pornește dintr-o postare. Meta doar recomandă: 50–150 de semne în text, 27 în titlu.",
+    link: "https://ads.tiktok.com/resources/help/article/tiktok-auction-in-feed-ads?lang=en",
+    citit: "2026-12-25",
+    fix: "Pune folosul în primele 40 de semne și taie restul până la limita platformei. Hashtagurile și linkurile ies din textul reclamei.",
+    why: "Ce trece de limită e tăiat pe telefon sau nu se poate salva, deci omul nu vede sfârșitul.",
+  },
+  r83: {
+    name: "Nimic nu stă peste preț și butonul de cumpărare",
+    bad: "O bulă, o bandă sau o fereastră acoperă butonul",
+    la: R_PAGES,
+    by: "judecat",
+    img: true,
+    ev: "practică",
+    legi: ["frictiune"],
+    src: "Practică: la un magazin verificat, bula de chat și banda de sus acopereau butonul de cumpărare pe telefon. Câștigul reparării nu s-a măsurat. Google spune, în ghidul pentru site-uri folosite de agenți AI (aprilie 2026), să nu fie straturi puse peste butoane.",
+    fix: "Ascunde sau mută pe telefon bula de chat, banda și ferestrele. Lasă butonul liber, de cel puțin 44 de pixeli înălțime.",
+    why: "Pe telefon, degetul nimerește bula, nu butonul care aduce comanda.",
+    q: "Uită-te la capturile de telefon. Stă ceva peste numele produsului, preț sau butonul de cumpărare ori lipit de el: bulă de chat, bandă, fereastră, notificare? NU dacă da; spune ce și unde. DA dacă prețul și butonul sunt libere. NA dacă ele nu se văd în nicio captură.",
+  },
+  r84: {
+    name: "Titlul paginii spune lucrul cu vorbele clientului",
+    bad: "Titlul nu spune ce caută clientul",
+    la: R_PAGES,
+    by: "judecat",
+    ev: "studiu",
+    legi: ["ecoul-interogarii"],
+    src: "Yue, Patel și Roehrig, WWW, 2010 (439.246 de clicuri): vorba căutată, pusă în titlu, aduce puțin mai multe clicuri. Chen și Koudas, arXiv 2610.15033, 2026 (468.037 de citări, SUA, încă neverificat de alți cercetători): asistenții AI citează mai des paginile cu titlul potrivit cu întrebarea. Ajută, dar mai mult contează să fii găsit.",
+    fix: "Pune în titlu ce e lucrul, pentru ce și un fapt: „Rucsac pentru laptop de 15 inch, rezistent la ploaie”, nu „Colecția Urban”. O singură dată, firesc.",
+    why: "Omul și programele care caută în locul lui se uită după vorbele lor, nu după numele colecției.",
+    q: "Uită-te la titlul mare al paginii. Un om care n-a auzit de magazin ar înțelege din el ce e lucrul și ar fi putut scrie vorbele acelea într-o căutare? DA și când numele mărcii stă lângă ele. NU dacă titlul e doar un nume de colecție, o urare sau o laudă; citează-l. NA dacă nu se vede niciun titlu.",
+  },
+  r85: {
+    name: "Postarea e făcută pentru rețeaua ei",
+    bad: "Ceva din postare strică pe rețeaua aleasă",
+    la: ["postare"],
+    by: "judecat",
+    ev: "practică",
+    src: "Regulile scrise ale rețelelor diferă la link, lungime, hashtaguri și cerere, și se schimbă des. Ce știm acum despre fiecare, cu ziua în care am citit, e la „La zi”.",
+    fix: "Potrivește trei lucruri la rețeaua ta: primele cuvinte, locul linkului și cererea. Restul poate rămâne la fel.",
+    why: "Un link, un hashtag sau o cerere care ajută pe o rețea poate strica pe alta.",
+    q: "Ia doar din lista LA ZI, de mai sus. NU dacă în postare e ceva ce strică pe rețeaua ei (primele cuvinte, linkul, hashtagurile, cererea); citează locul și spune cum se mută. Ce i-ar mai putea adăuga nu e o greșeală. DA dacă nimic nu strică.",
+  },
+  r86: {
+    name: "„Soldări” și „lichidare” sunt la vremea lor",
+    bad: "„Soldări” sau „lichidare” nu se poate scrie acum",
+    la: R_WORDS,
+    by: "numarat",
+    ev: "lege",
+    stop: true,
+    src: "OG 99/2000, art. 18–19 și 22–28, forma la zi afișată de Legislație Juridice.ro: „soldări” și „solduri” sunt pentru marfa de sezon, iarna între 15 ianuarie și 15 aprilie, vara între 1 august și 31 octombrie, cel mult 45 de zile. „Lichidare” se scrie doar în câteva situații, de pildă când închizi magazinul, cu anunț la primărie. Reducerile obișnuite se fac oricând.",
+    link: "https://legislatie.juridice.ro/act/a756d35311ac",
+    citit: "2026-12-25",
+    fix: "Scrie „reduceri” sau „ultimele bucăți din colecția asta”, cu prețul vechi și cel nou. „Soldări” păstrezi pentru perioada lor: spui când încep, cât țin și la ce produse.",
+    why: "Omul reacționează la prețul nou și la produs, nu la cuvânt, iar cuvântul pus în afara perioadei costă o amendă.",
   },
 };
 const R_JUDGE = Object.keys(R_META).filter((k) => R_META[k].by === "judecat");
@@ -1377,6 +1570,65 @@ const R_DATE = new RegExp(
   `\\b\\d{1,2}\\s*(?:-\\s*\\d{1,2}\\s*)?(?:${R_MONTHS})\\b|\\b\\d{1,2}[./]\\d{1,2}(?:[./]\\d{2,4})?\\b|\\bora\\s*\\d{1,2}`,
   "i",
 );
+/* ---------- oferta care s-a terminat ---------- */
+/* o zi din calendar: „10 decembrie”, „10 dec. 2026”, „10.12”, „10.12.2026”; „2.10 kg”, „ora 23.10” și „12.05 lei” nu sunt */
+const R_CAL = `(?<!\\d|\\d[.,]|\\bora |\\borele )(\\d{1,2})(?:\\s*(?:de\\s+)?(?!noi\\b|mai (?:mult|put|bun|mic|mar|ieftin|scump))(${R_MONTHS})\\b\\.?(?:\\s*(20\\d\\d))?|[./](0?[1-9]|1[0-2])(?:[./](20\\d\\d|\\d\\d))?(?!\\d|[.,/]\\d|\\s*(?:de )?(?:lei|ron|euro|€|%|kg|g|ml|l|cm|mm|m|h)(?![a-z])))`;
+const R_MONTHS_AT = "ian feb mar apr mai iun iul aug sep oct no dec".split(" ");
+/* Zilele dintr-un text fără diacritice. La o dată fără an se ia anul cel mai apropiat: „10 ianuarie”, citit în decembrie, e peste
+   două săptămâni, nu acum unsprezece luni. */
+function adDays(fold, now) {
+  return [...fold.matchAll(new RegExp(R_CAL, "g"))]
+    .map(([, d, name, y1, no, y2]) => {
+      const m = name ? R_MONTHS_AT.findIndex((x) => name.startsWith(x)) : no - 1,
+        y = Number(y1 || (y2?.length === 2 ? `20${y2}` : y2)) || 0,
+        /* ziua ține până la miezul nopții */
+        end = (year) => new Date(year, m, Number(d) + 1),
+        at = y
+          ? end(y)
+          : [-1, 0, 1]
+              .map((k) => end(now.getFullYear() + k))
+              .sort((a, b) => Math.abs(a - now) - Math.abs(b - now))[0];
+      return { at, d: Number(d), m };
+    })
+    .filter((x) => x.d > 0 && x.d < 32);
+}
+/* „până pe 10 decembrie”, „valabil 5–10 decembrie”, „1–20 decembrie”, „între 1 și 20 decembrie” */
+const R_ENDS = new RegExp(
+  `\\b(?:pana|expira|se (?:termina|incheie)|valabil[a-z]*)\\b[^!?\\n]{0,40}?${R_CAL}|\\b\\d{1,2}(?: (?:${R_MONTHS}))?\\s*(?:[-–—]|si|pana (?:la|pe|in))\\s*${R_CAL}`,
+);
+/* „Livrăm până pe 23 decembrie” spune când lucrează magazinul, nu când se termină oferta */
+const R_BUSY =
+  /\b(?:livram|ajung[a-z]*|expediem|trimitem|lucram|deschis[a-z]*|inchis[a-z]*|program(?:ul)?|comenzi(?:le)? (?:puse|plasate|date|primite))\b[^.,;!?\n]*/g;
+const R_ON_SALE =
+  /\b(?:ofert|reduc|promo|discount|pret|cod(?:ul)?\b|cupon|voucher|campani|valabil|black friday|lichidar)|\d ?%|\bin loc de \d/;
+/* „Reducerea a ținut până pe 10 decembrie” spune chiar că s-a terminat */
+const R_WAS = /\b(?:a|au) (?:tinut|fost|durat|expirat|mers)\b|\bs-au? (?:terminat|incheiat)\b/;
+/* Ziua în care s-a terminat oferta, dacă a trecut: „10 decembrie”; altfel "". Întâi cea din text, apoi cea din formular. Când o
+   propoziție are mai multe zile, contează ultima. sale: în material e vorba de o ofertă. */
+function adOver(said, end, sale, now = new Date()) {
+  const last = (t) => adDays(t, now).sort((a, b) => b.at - a.at)[0],
+    ends = said
+      .map((s) => foldKeep(s).replace(R_BUSY, " "))
+      .filter((s) => R_ENDS.test(s) && (R_ON_SALE.test(s) || (sale && words(s).length < 9))),
+    day = ends.length
+      ? ends
+          .filter((s) => !R_WAS.test(s))
+          .map(last)
+          .filter(Boolean)
+          .sort((a, b) => b.at - a.at)[0]
+      : sale && last(foldKeep(end));
+  return day && day.at <= now ? `${day.d} ${LAZI_LUNI[day.m]}` : "";
+}
+/* Prețurile unei oferte: cele din formular și cele spuse lângă reducere sau lângă dată; dacă acolo nu e niciunul, toate.
+   Livrarea rămâne: ea nu s-a schimbat. */
+const adNoShip = (t) => String(t || "").replace(/(?:livr|transport|curier)[^.,;\n]*/gi, " ");
+function adOverPrices(said, P) {
+  const near = said
+      .filter((s) => adCut(s) || R_ENDS.test(foldKeep(s)))
+      .flatMap((s) => moneyIn(adNoShip(s))),
+    L = [moneyNum(P.now), moneyNum(P.old), ...near].filter((n) => n != null);
+  return L.length ? L : moneyIn(adNoShip(said.join("\n")));
+}
 /* „1 leu”, „19 lei”, „149 de lei”, „119,90 lei” */
 const lei = (v) =>
   v === 1
@@ -1385,7 +1637,7 @@ const lei = (v) =>
 
 /* ---------- cuvintele căutate; textul e fără diacritice ---------- */
 const R_PRAISE =
-  "premium|superior(?:a|i)?|exceptional(?:a|i|e)?|excelent(?:a|i|e)?|incredibil(?:a|i|e)?|uimitor(?:oare|i)?|minunat(?:a|i|e)?|magic(?:a|i|e)?|superb(?:a|i|e)?|senzational(?:a|i|e)?|revolutionar(?:a|i|e)?|fabulos(?:oasa|i)?|spectaculos(?:oasa|i)?|de vis|de top|de lux|de neratat|de exceptie|inegalabil(?:a|i|e)?|extraordinar(?:a|i|e)?|fantastic(?:a|i|e)?|perfect(?:a|i|e)?|ideal(?:a|i|e)?|de inalta calitate|de cea mai buna calitate|calitate superioara|must have|imbatabil(?:a|i|e)?|de neegalat|fara (?:egal|rival|concurenta)|ireprosabil(?:a|i|e)?|wow";
+  "premium|superior(?:a|i)?|exceptional(?:a|i|e)?|excelent(?:a|i|e)?|incredibil(?:a|i|e)?|uimitor(?:oare|i)?|minunat(?:a|i|e)?|magic(?:a|i|e)?|superb(?:a|i|e)?|senzational(?:a|i|e)?|revolutionar(?:a|i|e)?|fabulos(?:oasa|i)?|spectaculos(?:oasa|i)?|de vis|de top|de lux|de neratat|de exceptie|inegalabil(?:a|i|e)?|extraordinar(?:a|i|e)?|fantastic(?:a|i|e)?|perfect(?:a|i|e)?|ideal(?:a|i|e)?|de inalta calitate|de cea mai buna calitate|calitate superioara|must have|imbatabil(?:a|i|e)?|de neegalat|fara (?:egal|rival|concurenta)|ireprosabil(?:a|i|e)?|wow|experient[ae] unic[ae]|de neuitat|la un alt nivel";
 /* „cel mai mofturos coleg” e despre cititor și ai lui; „cel mai bun meseriaș” laudă ce se vinde */
 const R_KIN =
   "(?! (?:coleg|copil|copii|vecin|priete|musafir|nepo|frat|sora|surori|bunic|elev|verisor)[a-z]*(?= ))";
@@ -1420,6 +1672,12 @@ const R_HEALTH = [
 ].join("|");
 /* Mai blânde, deci oprite doar în ce scriem noi: „un ceai cald ajută la răceală, spunea bunica” e vorba autorului. */
 const R_HEALS = `${R_HEALTH}|(?:alung|indeparteaz)[a-z]* (?:[a-z]+ ){0,2}(?:${R_ILL})[a-z]*|ajuta (?:la|impotriva|contra|in caz de) (?:[a-z]+ ){0,1}(?:${R_ILL})[a-z]*`;
+/* Un supliment, nu o capsulă de cafea și nici un „supliment de preț”. */
+const R_SUPPL =
+  /\bsupliment(?:e|ul|ului|ele|elor)?\b(?! de (?:\d|pret|cost|plata|bagaj|tax|livrare|transport))|\bcomprimate\b|\btinctur[a-z]*|\bcapsule(?:le)?\b(?! (?:de |pentru )?(?:cafea|espresso|ceai|compatibil|detergent|spalat|rufe|timp))/;
+/* „te liniștește”, „pentru imunitate”: la un supliment se spune doar dacă scrie pe eticheta lui */
+const R_SUPPL_SAYS =
+  /\b(?:te|va) (?:linistes[a-z]*|calmeaz[a-z]*|relaxeaz[a-z]*|energizeaz[a-z]*)|\b(?:dormi|dormiti|adormi|adormiti) (?:mai )?(?:bine|usor|repede)|\b(?:pentru|ajuta la|sustine|sprijina|imbunatateste) (?:un |o )?(?:imunitate[a-z]*|digesti[a-z]*|memori[a-z]*|somn[a-z]*|articulati[a-z]*|energi[a-z]*|stres[a-z]*|ficat[a-z]*|sanatate[a-z]*)|\bcontribuie la (?:[a-z]+ ){0,4}[a-z]+/;
 /* Vasele și motorul au și ele grăsime: „topește grăsimea de pe aragaz” nu e despre trup. */
 /* Nici „previne bolile la tomate” nu e despre om. */
 const R_PLANT =
@@ -1431,6 +1689,10 @@ const R_ECO =
   "eco|ecologic(?:a|e|i)?|sustenabil(?:a|e|i)?|prieten(?:os|oasa|oase|osi) cu (?:mediul|natura|planeta)|bun(?:a|e|i)? pentru (?:mediu|natura|planeta)|protejeaza (?:mediul|natura|planeta)|salve(?:zi|aza) planeta|durabil(?:a|e|i)? pentru mediu|(?:produs|ambalaj|energie|alegere|optiune) verde|biodegradabil(?:a|e|i)?|compostabil(?:a|e|i)?|zero waste|zero deseuri";
 const R_CO2 =
   "neutr(?:u|a|e|i) (?:din punct de vedere (?:climatic|al emisiilor)|climatic|co2|in carbon)|carbon neutr(?:u|al|a)|zero emisii|fara emisii|emisii zero|compensam emisiile|emisii compensate";
+/* plata amânată: „plătești mai târziu”, „plătești în 30 de zile”, „plătești luna viitoare”; „plătești la livrare” nu e */
+const R_LATER =
+  /\bplat(?:esti|este|iti|a|esc) (?:mai tarziu|(?:in|peste|dupa) (?:\d{1,2} (?:de )?zile|o luna)|luna viitoare|dupa (?:salariu|sarbatori|craciun|anul nou))\b/;
+const R_TERMS = /\bconditi|\bverificar|\beligibil/;
 /* lucrul care se termină: oferta, nu cureaua și nici laptele */
 const R_DEAL =
   "(?:oferta|oferte|ofertele|reducerea|reducerile|promotia|promotiile|campania|codul|cuponul|voucherul|pretul)(?: [a-z0-9%]+){0,4}";
@@ -1463,6 +1725,18 @@ const R_CROWD =
 /* „în limita stocului disponibil” e formula obișnuită din orice ofertă, nu o presiune */
 const R_NOT_STOCK =
   "zile|ore|minute|saptamani|luni|ani|culori|modele|variante|pasi|sortimente|feluri|tipuri|magazine|puncte|moduri|intrebari|etape";
+/* „Ajunge vineri, 8 ianuarie” spune când vine coletul mai bine decât „în 2–3 zile”. „Livrăm de luni până vineri” e programul
+   curierului, iar „24 de luni” e o durată. */
+const R_WEEK = "(?:luni|marti|miercuri|joi|vineri|sambata|duminica)";
+const R_ROUNDS = new RegExp(
+  `(?:\\d+ (?:de )?luni\\b|\\b${R_WEEK}(?:\\s*-\\s*|\\s+(?:pana )?(?:la |pana )?)${R_WEEK}\\b)`,
+  "g",
+);
+const R_ARRIVES = new RegExp(
+  `\\b(?:ajunge|primesti|livrat) [^.\\n]*\\b(?:pana la|pana de|inainte de|de) (?:craciun|mos nicolae|paste)\\b|\\b(?:ajunge|vine|primesti|livrat|livrare(?:a)? (?:pana )?(?:pe )?(?=${R_WEEK})).*\\b${R_WEEK}\\b|\\b\\d{1,2}\\s*(?:-\\s*\\d{1,2}\\s*)?(?:${R_MONTHS})\\b`,
+);
+const R_ARRIVES_ON =
+  /\b(?:ajunge|primesti|livr[a-z]*)\b[^.\n]{0,40}\b\d{1,2}\.(?:0[1-9]|1[0-2])\b(?!\s*(?:de )?(?:lei|ron))/;
 const R_SPOKEN = "(?:doua|doi|trei|patru|cinci|sase|sapte|opt|zece)";
 const R_STOCK = [
   "ultimele (?:\\d+ )?(?:bucati|produse|perechi|locuri|piese|bilete|camere|marimi|exemplare|cutii|seturi|apartamente)|ultima (?:bucata|pereche|camera|marime|cutie)|ultimul (?:loc|bilet|exemplar|apartament)",
@@ -1681,6 +1955,44 @@ const adWhere = (t) =>
   /(?<!\p{L})(?:[Ss]tr|STR|[Bb]d|BD|[Bb]-?dul|[Bb]ld|[Bb]lvd|[SsȘșŞş]os|[Ss]pl|[Aa]l|[Jj]ud|[Cc]om)\.\s*[\p{L}\d]|(?<!\p{L})(?:[Ss]trada|STRADA|[Bb]ulevardul|[Cc]alea|[Aa]leea|[Pp]ia[tțţ]a|[Ss]plaiul|[SsȘșŞş]oseaua|[Dd]rumul|[Ss]atul|[Cc]omuna|[Oo]ra[sșş]ul|[Mm]unicipiul|[Jj]ude[tțţ]ul|[Ss]at)\s+(?:\p{Lu}|\d)|(?<!\p{L})(?:[Ss]tr|[Bb]-?dul|[Ii]ntrarea)\s+\p{Lu}[\p{L} .-]{2,40}\d|\p{Lu}[\p{L}-]{2,},?\s+nr\.?\s*(?!1\b)\d|\p{Lu}[\p{L}-]+,\s*\p{Lu}[\p{L}-]{3,}(?: \p{Lu}[\p{L}-]+)?\s+\d{1,3}(?!\d|[.,]\d|\s*(?:lei|ron|de|zile|ore|%|\p{Ll}))/u.test(
     String(t ?? ""),
   );
+
+/* Cât încape unde îl pui: pică doar ce nu se poate salva sau nu e primit; ce e doar recomandat se spune ca sfat. */
+const R_FITS = { chatgpt: ["ChatGPT", 50, 100], linkedin: ["LinkedIn", 200, 3000] };
+function rFits(o, own) {
+  const on = rPlatsOf(o),
+    n = (t) => [...String(t || "").trim()].length,
+    [head, text] = [n(o.head), n(o.text)],
+    semne = (x) => `${x} ${de(x)}semne`,
+    over = Object.entries(R_FITS)
+      .filter(([id, [, h, t]]) => on.includes(id) && (head > h || text > t))
+      .map(
+        ([, [name, h, t]]) =>
+          `la ${name}, ${head > h ? `titlul are ${semne(head)} și încap ${h}` : `textul are ${semne(text)} și încap ${t}`}`,
+      ),
+    odd = on.includes("tiktok")
+      ? own.match(
+          /https?:\/\/\S+|\bwww\.\S+|[\w.+-]+@[\w-]+\.[a-z]+|(?<![\p{L}\p{N}.])(?!#\d+(?![\p{L}\p{N}_]))[@#][\p{L}\p{N}_.]*[\p{L}\p{N}_]|\b[a-z0-9-]+\.(?:ro|com|eu|net|shop|store)\b/giu,
+        )
+      : null;
+  if (odd)
+    over.push(
+      `la TikTok, ${[...new Set(odd)]
+        .slice(0, 3)
+        .map((x) => `„${x}”`)
+        .join(
+          ", ",
+        )} merge doar dacă reclama pornește dintr-o postare a ta; altfel scoate-l, iar linkul stă pe buton`,
+    );
+  if (over.length) return { ok: false, detail: over.join("; ") };
+  if (on.includes("meta") && text > 150)
+    return {
+      ok: true,
+      detail: `încape; are ${semne(text)}, iar pe telefon se vede întâi începutul, deci folosul stă în primele rânduri`,
+    };
+  return on.some((id) => R_FITS[id] || id === "tiktok" || id === "meta")
+    ? { ok: true, detail: `are ${semne(text)} și încape` }
+    : null;
+}
 
 /* o: {kind, what, head, text, price:{now,old,min30,ship,end}, confirm:{…}, proof, platforms:[…], pics: câte imagini are;
    la Google: search (cuvintele căutate) și page (pagina pe care o deschide); la „altceva”: then (ce face omul după)}
@@ -2054,23 +2366,34 @@ function checkAd(o, look) {
   /* „brunch doar în weekend” e un program; „reduceri doar în weekend” grăbește: contează ce mai scrie în propoziție */
   const rush = any ? anyHurry(said, P.end) : null,
     near = said.map(adFlat);
-  const hurry = rush
-      ? rush.hits
-      : adPush(full, R_HURRY).filter(
-          (x) =>
-            !/^(?:doar|numai) (?:in )?(?:weekend|saptamana|aceasta|luna|perioada)/.test(x) ||
-            near.some(
-              (s) =>
-                s.includes(` ${x} `) && /ofert|reduc|promot|pret|discount|gratis|gratuit|%/.test(s),
-            ),
-        ),
-    crowd = rFind(flat, R_CROWD);
+  let hurry = rush
+    ? rush.hits
+    : adPush(full, R_HURRY).filter(
+        (x) =>
+          !/^(?:doar|numai) (?:in )?(?:weekend|saptamana|aceasta|luna|perioada)/.test(x) ||
+          near.some(
+            (s) =>
+              s.includes(` ${x} `) && /ofert|reduc|promot|pret|discount|gratis|gratuit|%/.test(s),
+          ),
+      );
+  const crowd = rFind(flat, R_CROWD);
+  /* „Reducerea a ținut până pe 10 decembrie” nu mai grăbește pe nimeni */
+  if (!rush) hurry = hurry.filter((x) => !near.some((s) => s.includes(` ${x} `) && R_WAS.test(s)));
   const dated = rush ? rush.dated : R_DATE.test(fold) || String(P.end || "").trim(),
     which = q(hurry.slice(0, 3)),
     noEnd = any
       ? `${which}: scrie până când, cu ziua, dacă termenul e adevărat. Altfel, scoate graba`
       : `${which}: scrie ziua și ora la care se termină, dacă chiar se termină atunci. Altfel, scoate graba`;
-  if (crowd.length)
+  const over = adOver(said, P.end, !!cutTalk || price.old != null || hurry.length > 0);
+  /* O ofertă trecută iese întreagă: fără dată, dar cu prețul ei, ar părea valabilă mereu. */
+  if (over)
+    rule(
+      "r22",
+      false,
+      `oferta s-a terminat pe ${over}: scoate oferta întreagă, cu tot cu prețul tăiat, sau pune data nouă`,
+      { over },
+    );
+  else if (crowd.length)
     rule(
       "r22",
       false,
@@ -2141,7 +2464,7 @@ function checkAd(o, look) {
       : lent ||
         /* „rată de promovare 95%” nu se plătește: lângă o rată de plătit stă o sumă */
         (!staged && /\b\d{1,2} (?:de )?rate\b/.test(fold)) ||
-        /(?<!nu )\brata\b[^.\n]{0,30}?\d[\d.,]* ?(?:de )?(?:lei|ron|euro|eur\b|€)|\d (?:de )?(?:lei|ron|euro|eur|€)[^.\n\d]{0,12}\brata\b|platesti in \d|\bavans(?:ul)?\b[^.\n]{0,40}\b(?:rat[ae]|pe luna)\b/.test(
+        /(?<!nu )\brata\b[^.\n]{0,30}?\d[\d.,]* ?(?:de )?(?:lei|ron|euro|eur\b|€)|\d (?:de )?(?:lei|ron|euro|eur|€)[^.\n\d]{0,12}\brata\b|platesti in \d(?!\d? (?:de )?zile)|\bavans(?:ul)?\b[^.\n]{0,40}\b(?:rat[ae]|pe luna)\b/.test(
           fold,
         ) ||
         (monthly && !service && (goods || (!renews && /\b\d{1,2} (?:de )?luni\b/.test(fold))));
@@ -2162,7 +2485,18 @@ function checkAd(o, look) {
       "dacă e o reclamă la un credit, legea cere exemplul întreg: dobânda și DAE, pe cât timp și cât plătește omul în total",
       { stop: false, fix: "" },
     );
-  else if (!rate) na("r25", "nu apar rate");
+  /* „Plătești mai târziu” e o ofertă, dar nu are nici rate, nici dobândă: omul trebuie doar să știe că poate fi refuzat. */
+  else if (!any && R_LATER.test(fold) && (!rate || (costless && !/\brate?\b/.test(fold)))) {
+    const terms = R_TERMS.test(fold);
+    rule(
+      "r25",
+      terms,
+      terms
+        ? "spui că plata amânată are condiții"
+        : "la plata amânată, spune cine poate și că se face o verificare, sau pune lângă ea „Vezi condițiile”",
+      { stop: false, fix: "" },
+    );
+  } else if (!rate) na("r25", "nu apar rate");
   else if (costless)
     rule(
       "r25",
@@ -2264,6 +2598,19 @@ function checkAd(o, look) {
         : "";
   if (health.length && !kilos && anyCare(about, health))
     na("r28", "e vorba de îngrijire medicală, nu de un produs care vindecă");
+  else if (
+    !health.length &&
+    !kilos &&
+    !C.dovezi &&
+    (!any || pSells(T)) &&
+    R_SUPPL.test(about) &&
+    R_SUPPL_SAYS.test(fold)
+  )
+    ask(
+      "r28",
+      "dovezi",
+      `${pSaid(T, R_SUPPL_SAYS.exec(fold)[0])}: la un supliment, spune-o doar dacă scrie așa pe eticheta lui notificată. Dacă scrie, confirmă în formular că ai dovada`,
+    );
   else if ((any || G) && !heal)
     rule(
       "r28",
@@ -2349,7 +2696,7 @@ function checkAd(o, look) {
         "recenzii",
         any
           ? "confirmă în formular că părerile sunt de la oameni adevărați. Altfel, scoate-le"
-          : "confirmă în formular că recenziile sunt de la clienți adevărați. Altfel, scoate-le",
+          : "confirmă în formular că recenziile sunt de la clienți adevărați, iar la cele primite pentru o reducere sau un produs gratuit scrie asta. Altfel, scoate-le",
       );
     else rule("r29", true, "ai confirmat că sunt adevărate");
   }
@@ -2457,7 +2804,7 @@ function checkAd(o, look) {
       "r34",
       "eticheta",
       "ai confirmat eticheta",
-      "confirmă în formular că pui eticheta de reclamă a platformei și că scrii unde ai folosit AI",
+      "confirmă în formular că pui eticheta de reclamă a platformei și că scrii pe imagine sau pe clip unde AI-ul pare real",
     ],
     [
       "r38",
@@ -2477,6 +2824,11 @@ function checkAd(o, look) {
     else if (id === "r38" && any)
       ask(id, key, "confirmă în formular că ai acordul oamenilor care se văd în imagine");
     else ask(id, key, no);
+  }
+  if (applies.includes("r82")) {
+    const fit = rFits(o, own);
+    if (fit) rule("r82", fit.ok, fit.detail);
+    else na("r82", "pentru locul bifat nu știm o limită");
   }
   if (G) gCheck(G, o, { rule, na, ask, unread, money, fold, price, C });
   checkMore(T, applies, { rule, na, ask, has: (id) => res.some((r) => r.id === id) });
@@ -2517,20 +2869,22 @@ function checkAd(o, look) {
     );
   if (applies.includes("r36")) {
     /* un număr de zile sau de ore lângă livrare; „livrare 15 lei” spune cât costă, nu când ajunge */
-    const when = [
-        ...fold.matchAll(
-          /(?:livr|ajunge|primesti|curier|expedi|trimitem)(?:(?!retur|garant)[^.\n]){0,60}(?:\n(?!retur|garant)[^.\n]{0,25})?/g,
-        ),
-      ].some(([part]) =>
-        /\d{1,3}\s*(?:de\s+)?(?:zile|zi\b|ore|ora\b|h\b)|\b(?:maine|poimaine|a doua zi|in aceeasi zi|pe loc)\b/.test(
-          part,
-        ),
-      ),
+    const when =
+        [
+          ...fold.matchAll(
+            /(?:livr|ajunge|primesti|curier|expedi|trimitem)(?:(?!retur|garant|valabil)[^.\n]){0,60}(?:\n(?!retur|garant|valabil)[^.\n]{0,25})?/g,
+          ),
+        ].some(
+          ([part]) =>
+            /\d{1,3}\s*(?:de\s+)?(?:zile|zi\b|ore|ora\b|h\b)|\b(?:maine|poimaine|a doua zi|in aceeasi zi|pe loc)\b/.test(
+              part,
+            ) || R_ARRIVES.test(part.replace(R_ROUNDS, " ")),
+        ) || R_ARRIVES_ON.test(fold),
       back = /(retur|returnez|returnar|retragere|dai inapoi|trimiti inapoi)/.test(fold),
       days = /\b(14|15|20|28|30|45|60|90|100|365)\s*(?:de\s+)?zile/.test(fold);
     const gap = [
       shipTalk ? "" : "livrarea",
-      shipTalk && !when ? "în câte zile ajunge" : "",
+      shipTalk && !when ? "ziua în care ajunge („ajunge vineri, 8 ianuarie”) sau în câte zile" : "",
       back ? "" : "returul",
       back && !days ? "în câte zile se poate returna" : "",
     ].filter(Boolean);
@@ -2613,7 +2967,6 @@ const R_NEXT = "(?:maine|poimaine|a doua zi|(?:in )?ziua urmatoare|peste noapte)
   R_MORNING = "(?: (?:dis de |de )?(?:dimineata|pranz|seara)| la pranz| dupa (?:amiaza|masa))?",
   /* „comandă azi sau mâine”, „comandă azi, nu mâine” */
   R_NO_JOIN = "(?!(?:nu|sau|ori|nici|pana|pentru) )",
-  R_WEEK = "(?:luni|marti|miercuri|joi|vineri|sambata|duminica)",
   /* „primești mâine musafiri” e din viața cititorului */
   R_GUESTS =
     "(?:musafir|oaspet|vizit|invitat|pe cineva|un (?:mesaj|mail|sms|telefon|raspuns)|raspuns|nota|note|bani)",
@@ -3167,10 +3520,20 @@ const adAsPct = (src, text) => (x) => {
         ),
     );
 };
+/* „130 pe 170 cm” și „30x40x10 cm” spun fiecare măsură: altfel „lată de 130 cm” ar părea o cifră nouă */
+const adSizes = (t) =>
+  [
+    ...String(t ?? "").matchAll(
+      /(\d[\d.,]*)\s*(?:x|×|pe)\s*(\d[\d.,]*)(?:\s*(?:x|×|pe)\s*(\d[\d.,]*))?\s*(?:de\s+)?(mm|cm|m|metri|centimetri|milimetri)(?!\p{L})/giu,
+    ),
+  ]
+    .flatMap(([, a, b, c, u]) => [a, b, c].filter(Boolean).map((n) => `${n} ${u}`))
+    .join("; ");
 /* o.calm: un text care nu vinde nimic. „Când vezi că au mai rămas puține, te grăbești” explică un truc, nu grăbește. */
 function newInAd(o, text) {
   const P = isObj(o.price) ? o.price : {},
-    own = [o.what, o.head, o.text, o.proof, o.then, o.page],
+    fields = [o.what, o.head, o.text, o.proof, o.then, o.page, o.from],
+    own = [...fields, ...fields.map(adSizes)],
     src = [...own, ...Object.values(P)].join("\n");
   const old = adFlat(src),
     /* „1 = am o întrebare” și „2. Treci strada.” sunt numere de rând, nu cifre */

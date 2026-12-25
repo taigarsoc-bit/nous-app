@@ -28,6 +28,7 @@ Citește `REGULI-COMUNE.md` înainte de orice schimbare; ce urmează e doar ordi
    | „de ce merge…?”, „ce știm despre…?”                            | cauți întâi: `npm run cauta -- cuvinte`                                     |
    | cifrele unui test, „asta a mers”, „asta n-a mers”              | `npm run invata`, cu câmpurile din `invatat/README.md`                      |
    | „fă-mi o reclamă, o postare, un text”                          | îl scrii, îl faci să lovească la fel și îi dai varianta finală              |
+   | „dă-mi idei”, „fă-mi un plan”, „o campanie”, „cât îmi lasă?”   | `npm run treaba -- "cererea lui"`: tu răspunzi la întrebări, iese gata      |
    | „vreau Nous în toate sesiunile mele”                           | îi dai plugin-ul din `unelte/skill-nous`; cum, scrie în README-ul lui       |
    | „vreau pagina cu butoane”                                      | `laborator/PUBLICARE.md`                                                    |
    | „arată-mi Nous”, „cum arată aplicația?”                        | `npm run laborator`, apoi îi trimiți o poză din `laborator/gata/index.html` |

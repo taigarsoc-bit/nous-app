@@ -242,6 +242,7 @@ export const batchAdsTrust: Entry[] = [
       "cunoastere-persuasiunii",
       "tipare-intunecate",
       "cod-pentru-cos",
+      "graba-parelnica",
     ],
     protocols: [
       {
@@ -352,6 +353,7 @@ export const batchAdsTrust: Entry[] = [
       "cele-mai-cerute",
       "norme-dovada",
       "replica-publica",
+      "recenzia-de-weekend",
     ],
     protocols: [
       {
@@ -390,12 +392,12 @@ export const batchAdsTrust: Entry[] = [
     substrate:
       "S-au numărat vizite, cumpărături și colete întoarse în magazine reale. Oamenii nu au fost împărțiți la întâmplare; cercetătorii s-au folosit de faptul că recenziile noi le împing în jos pe cele vechi. Nu e o scanare a creierului.",
     evidence:
-      "Varga și Albuquerque, Journal of Marketing Research, 2024, 61:803–820 (am citit versiunea acceptată), un magazin online mare din Regatul Unit, februarie și martie 2015: 68.960 de vizite la produse, 37.032 de oameni, 1.775 de cumpărări. Cine a văzut măcar o recenzie de cel mult 3 stele printre cele cinci de pe pagină a cumpărat cu 41,8% mai rar, adică cu 1,16 puncte procentuale. Doar unul din cinci vizitatori cobora până la recenzii, deci pe toți scăderea e de circa 8,4%. Șansa de a căuta alt produs a crescut cu 9,7%. Criticile despre gust nu au contat. La produsele practice cu notă mare, o recenzie proastă în plus a costat 2,9 puncte procentuale când recenziile erau puține și 1,4 când erau multe. La cărți, pe Amazon și Barnes & Noble, o recenzie de o stea a cântărit de obicei mai mult decât una de cinci (Chevalier și Mayzlin, Journal of Marketing Research, 2006, 43:345–354; am citit rezumatul). Sahoo, Dellarocas și Srinivasan, Information Systems Research, 2018, 29:723–738 (am citit rezumatul), doi ani la un comerciant din America de Nord: nota afișată peste cea reală a mers cu mai multe retururi, iar mai multe recenzii cu mai puține. Minnema, Bijmolt, Gensler și Wiesel, Journal of Retailing, 2016, 92:253–267 (am citit rezumatul): la electronice și mobilă, notele prea bune aduc și cumpărături, și retururi, iar numărul de recenzii aproape nu schimbă retururile. Excepție, Berger, Sorensen și Rasmussen, Marketing Science, 2010, 29:815–827 (am citit rezumatul): o cronică proastă în New York Times a crescut vânzările cărților puțin cunoscute și le-a scăzut pe ale autorilor cunoscuți.",
+      "Varga și Albuquerque, Journal of Marketing Research, 2024, 61:803–820 (am citit versiunea acceptată), un magazin online mare din Regatul Unit, februarie și martie 2015: 68.960 de vizite la produse, 37.032 de oameni, 1.775 de cumpărări. Cine a văzut măcar o recenzie de cel mult 3 stele printre cele cinci de pe pagină a cumpărat cu 41,8% mai rar, adică cu 1,16 puncte procentuale. Doar unul din cinci vizitatori cobora până la recenzii, deci pe toți scăderea e de circa 8,4%. Șansa de a căuta alt produs a crescut cu 9,7%. Criticile despre gust nu au contat. La produsele practice cu notă mare, o recenzie proastă în plus a costat 2,9 puncte procentuale când recenziile erau puține și 1,4 când erau multe. La cărți, pe Amazon și Barnes & Noble, o recenzie de o stea a cântărit de obicei mai mult decât una de cinci (Chevalier și Mayzlin, Journal of Marketing Research, 2006, 43:345–354; am citit rezumatul). Sahoo, Dellarocas și Srinivasan, Information Systems Research, 2018, 29:723–738 (am citit rezumatul), doi ani la un comerciant din America de Nord: nota afișată peste cea reală a mers cu mai multe retururi, iar mai multe recenzii cu mai puține. Minnema, Bijmolt, Gensler și Wiesel, Journal of Retailing, 2016, 92:253–267 (am citit rezumatul): la electronice și mobilă, notele prea bune aduc și cumpărături, și retururi, iar numărul de recenzii aproape nu schimbă retururile. Excepție, Berger, Sorensen și Rasmussen, Marketing Science, 2010, 29:815–827 (am citit rezumatul): o cronică proastă în New York Times a crescut vânzările cărților puțin cunoscute și le-a scăzut pe ale autorilor cunoscuți. Recenzia lucrează și după cumpărare. Yadin, Munichor, Williams și Stockheim, Journal of Marketing Research, 2026 (am citit rezumatul), cinci studii cu recenzii și produse adevărate: cine a citit o recenzie proastă s-a bucurat apoi mai puțin de produs, fiindcă vedea mai tare defectul. Recenziile bune n-au făcut produsul să pară mai bun.",
     signature: "„4,8, dar uite ce scrie aici: s-a stricat după o lună.”",
     recognize:
       "Caută ce lipsește: nicio părere proastă la zeci de recenzii sau niciun buton spre toate? Semn de întrebare. Dacă vezi una, uită-te despre ce e: defect, servire sau gust.",
     design:
-      "Lasă recenzia la vedere, scrie scurt sub ea ce ai schimbat și repară cauza: o critică despre funcționare sau servire costă, una despre culoare aproape deloc. Cere păreri tuturor cumpărătorilor: cu multe recenzii în jur, una proastă a costat pe jumătate. Dacă arată o limită adevărată, pune limita în descriere. Numără câte păreri de 1–3 stele ai primit și câte se văd: trebuie să fie tot atâtea, în afară de cele dovedit false.",
+      "Lasă recenzia la vedere, scrie scurt sub ea ce ai schimbat și repară cauza: o critică despre funcționare sau servire costă, una despre culoare aproape deloc. Cere păreri tuturor cumpărătorilor: cu multe recenzii în jur, una proastă a costat pe jumătate. Dacă arată o limită adevărată, pune limita în descriere. În colet pune un rând: „Încearcă-l și fă-ți singur o părere.” În studiu, omul prevenit și îndemnat să judece singur a fost mai puțin influențat de recenzia proastă. Pe bilet nu pomeni defectul, ca să nu-l scoți tu în față; biletul e adaptarea noastră. Numără câte păreri de 1–3 stele ai primit și câte se văd: trebuie să fie tot atâtea, în afară de cele dovedit false.",
     refuse:
       "Nu ascunde și nu șterge recenziile proaste reale: legea cere acces la toate. Așa scrie în Legea 363/2007, articolul 7, alineatul 6, unde ți se cere să spui și dacă verifici că vin de la cumpărători. Lipsa lor e omisiune înșelătoare, cu amendă de la 20.000 la 100.000 de lei, dublă dacă sunt afectați peste 100 de consumatori. Nu da bani sau reduceri ca omul să-și schimbe părerea.",
     limits:
@@ -424,6 +426,13 @@ export const batchAdsTrust: Entry[] = [
           "Când nota afișată era mai mare decât cea reală, oamenii au returnat mai mult. Când erau mai multe recenzii, au returnat mai puțin.",
         status: "mic",
       },
+      {
+        cite: "Yadin, Munichor, Williams & Stockheim, Journal of Marketing Research, 2026",
+        n: "nu e un experiment cu N citit aici. Cinci studii; rezumatul nu spune câți oameni",
+        result:
+          "Cine a citit o recenzie proastă înainte să folosească produsul s-a bucurat mai puțin de el. Recenziile bune n-au schimbat nimic sigur. Cei preveniți și îndemnați să-și facă singuri o părere au fost mai puțin influențați. Am citit rezumatul.",
+        status: "mic",
+      },
     ],
   },
   {
@@ -450,7 +459,14 @@ export const batchAdsTrust: Entry[] = [
     limits:
       "Restaurantul e un singur lanț, în China, unde o masă împarte felurile. Lista a mutat comenzile spre felurile din ea, nu a mărit nota de plată. În magazinele online, efectul mediu pare mult mai mic. Un test independent pe eticheta „cel mai vândut” dintr-un magazin online nu am găsit.",
     tags: ["bestseller", "popularitate", "salganik", "godinho"],
-    related: ["norme-dovada", "cascada-informationala", "conformitate", "protocol-optiuni"],
+    related: [
+      "norme-dovada",
+      "cascada-informationala",
+      "conformitate",
+      "protocol-optiuni",
+      "primul-like",
+      "pachet-din-cosuri",
+    ],
     protocols: [
       {
         cite: "Cai, Chen & Fang, American Economic Review, 2009",
@@ -499,7 +515,14 @@ export const batchAdsTrust: Entry[] = [
     limits:
       "Sinteza se oprește în 2016 și măsoară mai ales păreri, nu vânzări. Comparația dintre mici și mari vine de la o singură firmă. O sinteză mai nouă spune că cei mari ridică mai mult intenția de cumpărare, iar la sportivi s-au văzut și vânzări mai mari. Deci faima nu e inutilă, doar nu ajunge singură.",
     tags: ["vedeta", "influencer", "celebritate", "knoll", "beichert"],
-    related: ["autoritate", "simpatie", "parasocial", "protocol-halo", "cuvant-cu-gust"],
+    related: [
+      "autoritate",
+      "simpatie",
+      "parasocial",
+      "protocol-halo",
+      "cuvant-cu-gust",
+      "personaj-virtual",
+    ],
     protocols: [
       {
         cite: "Knoll & Matthes, J. Academy of Marketing Science, 2017",
@@ -596,6 +619,7 @@ export const batchAdsTrust: Entry[] = [
       "mai-multe-dovezi",
       "recenzia-rea",
       "presupunerea-defectului",
+      "modestia-marcii",
     ],
     protocols: [
       {
@@ -651,6 +675,7 @@ export const batchAdsTrust: Entry[] = [
       "model-euristic",
       "minus-recunoscut",
       "brelocul-din-pachet",
+      "faptele-nu-trucurile",
     ],
     protocols: [
       {

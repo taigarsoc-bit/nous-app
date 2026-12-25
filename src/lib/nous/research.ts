@@ -182,6 +182,13 @@ export const researchById: Record<string, Protocol[]> = {
         "Magazinul arăta stocul doar la ultimele cinci bucăți. Vânzările pe oră au crescut cu 13,6%, rata de retur cu 17,0%, iar vânzările rămase după retururi cu 12,5%. Nu e un test cu tragere la sorți; am citit rezumatul. Într-un astfel de test, cu aproape 6.000 de clienți, mesajele de presiune au adus vânzări puțin mai mari și multe retururi (Ghose și colegii, 2024).",
       status: "ține",
     },
+    {
+      cite: "Jin, Xie & Zhang, Journal of Retailing, 2026",
+      n: "nu e un experiment cu N citit aici. Patru experimente și un studiu pe teren; rezumatul nu spune câți oameni",
+      result:
+        "Când promoția avea mult mai puține bucăți decât se așteptau oamenii, magazinul li se părea mai puțin sincer și cumpărau mai rar. Au ajutat promisiunea că produsul revine și un motiv din afara magazinului. Am citit rezumatul.",
+      status: "mic",
+    },
   ],
   prospect: [
     {
@@ -742,6 +749,13 @@ export const researchById: Record<string, Protocol[]> = {
       n: "1.963 de oameni din SUA, 1.762 în calcul",
       result:
         "Au acceptat un serviciu îndoielnic 11,3% la o întrebare simplă, 25,8% cu tipare blânde și 41,9% cu tipare agresive. Cu cei plecați pe drum socotiți la refuz: 25% și 37%. Cele agresive i-au supărat pe oameni, cele blânde nu. Și alte echipe au văzut că tiparele cresc acceptarea (Utz și colegii, 2019; Zac și colegii, 2025; am citit rezumatele).",
+      status: "ține",
+    },
+    {
+      cite: "Bogliacino et al., Journal of Economic Behavior and Organization, 2026",
+      n: "7.430 de oameni din șase țări ale Uniunii Europene, apoi 409 într-un experiment",
+      result:
+        "Tiparele i-au făcut pe oameni să aleagă cu 6–12 puncte mai des împotriva a ce voiau. Cel mai tare înșală informația ascunsă: +42 de puncte în experiment. O întrebare „confirmi?” la final n-a ajutat sigur. Citit pe secțiuni.",
       status: "ține",
     },
   ],

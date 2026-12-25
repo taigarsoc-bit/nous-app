@@ -65,6 +65,7 @@ roT.observe($("#timeline"));
 const DIFF = [
   ["kind", "felul"],
   ["F1_face0", "față în cadrul 0"],
+  ["V1_ciudat", "ceva neobișnuit la vedere"],
   ["F2_addr_you", "adresare directă"],
   ["F3_gap_s1", "felul golului"],
   ["F3_bigname_s1", "nume mare în propoziția 1"],
@@ -320,6 +321,7 @@ const SHEET_LAB = {
   F20_requests: "F20 cereri",
   F21_follow_ask: "F21 cere urmărire",
   F22_honest_no: "F22 răspuns cinstit „nu”",
+  V1_ciudat: "V1 ceva neobișnuit la vedere, în primele 3 secunde",
 };
 function sheetTable(s) {
   if (!s) return '<p class="small">Fără fișă.</p>';

@@ -8,7 +8,7 @@ import path from "node:path";
 import { after, before, beforeEach, describe, it } from "node:test";
 import vm from "node:vm";
 import { traduce } from "../../unelte/ts.mjs";
-import { pageSource, pentruAplicatie } from "../construieste.mjs";
+import { pageSource, peCalculator, pentruAplicatie, pentruLocal } from "../construieste.mjs";
 
 const root = path.resolve(import.meta.dirname, "../..");
 const temp = fs.mkdtempSync(path.join(os.tmpdir(), "nous-punte-"));
@@ -417,10 +417,16 @@ describe("vorbele paginii din aplicație", () => {
     for (const text of formulare) assert.match(text, /Grok, de la xAI/);
     assert.equal(vorbe.match(/intro:\s+"[^"]*Grok, de la xAI/g).length, 3);
   });
+  it("se schimbă fără să strice codul, aici și pe calculator, iar roboții lui Claude își țin numele", () => {
+    for (const html of [pentruAplicatie(pageSource()), pentruLocal(pageSource())]) {
+      for (const [, cod] of html.matchAll(/<script>([^]*?)<\/script>/g)) new vm.Script(cod);
+      assert.match(html, /User-agent: ClaudeBot/);
+    }
+  });
   it("nu promit ce nu se întâmplă acolo", () => {
     assert.doesNotMatch(
-      vorbe,
-      /Claude|limitele tale|[Aa]i atins limita|limita de folosire|actualizarea? zilnic|în fiecare zi|În fiecare zi, verific|nu ești conectat/,
+      vorbe.replace(/(?:nume|cine|pierzi): "Claude|ChatGPT și Claude/g, ""),
+      /(?<![\w$-])Claude(?![\w$-])|limitele tale|[Aa]i atins limita|limita de folosire|actualizarea? zilnic|(?:ruleaz|verific|actualiz|adun)[^.\n]{0,60}în fiecare zi|În fiecare zi, verific|nu ești conectat/,
     );
     // Codul care recunoaște limita după vorbe o recunoaște și cu vorbele de aici, și cu ale serverului.
     const [, semn] = /limit = steps\.some\(\(k\) => \/(.+?)\/\.test/.exec(vorbe);
@@ -432,4 +438,23 @@ describe("vorbele paginii din aplicație", () => {
     ])
       assert.match(spus, new RegExp(semn), spus);
   });
+});
+
+describe("vorbele schimbate pentru alt AI", () => {
+  const pagini = {
+    "în aplicație": () => pentruAplicatie(pageSource("")),
+    "pe calculator": peCalculator,
+  };
+  for (const [unde, face] of Object.entries(pagini))
+    it(`${unde}, codul paginii rămâne întreg, iar roboții își păstrează numele`, () => {
+      const html = face(),
+        bucati = [...html.matchAll(/<script>([^]*?)<\/script>/g)].map((m) => m[1]);
+      assert.ok(bucati.length > 2);
+      /* un nume din cod cu „Claude” în el, schimbat în „AI-ul”, oprea toată pagina */
+      for (const cod of bucati) assert.doesNotThrow(() => new vm.Script(cod));
+      for (const nume of ["ClaudeBot", "Claude-User", "Claude-SearchBot"])
+        assert.ok(html.includes(nume), nume);
+      assert.doesNotMatch(html, /AI-ul(?:Bot|-User|-SearchBot)/);
+      assert.match(html, /AI-ul/);
+    });
 });

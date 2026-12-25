@@ -887,6 +887,15 @@ describe("fișa filmului", () => {
     assert.match(prompt(one), /DESCHIDEREA NOUĂ:\n[^\n]*[^]*FINALUL NOU:\n/);
     assert.deepEqual([one.A.open.fisa.taie, one.A.open.fisa.ramane], [null, card.ramane]);
   });
+  it("nu-i spune să taie ce a înlocuit deja deschiderea nouă", async () => {
+    const one = lake();
+    await one.run("stepOpenF", {
+      ...good,
+      fișa: { ...card, taie: { de_la: 1, pana_la: 3, de_ce: "salutul" } },
+    });
+    assert.ok(one.A.open.b >= 3 && !one.A.open.main.same);
+    assert.equal(one.A.open.fisa.taie, null);
+  });
   it("dacă nu vine, deschiderea rămâne, iar cea salvată înainte nu stă lângă textul nou", async () => {
     const one = lake();
     await one.run("stepOpenF", good);
@@ -1157,7 +1166,9 @@ describe("deschiderea aleasă și restul textului", () => {
     const one = await ready();
     await one.run("stepRewriteF", { textul: nothing, verificarea: same });
     const asked = one.asked.find((x) => x.step === "textul").prompt;
-    assert.ok(asked.includes(page.arsenalPrompt(["clip", "text"], ["pricepe", "ramane"])));
+    const there = (x) => asked.includes(`- [${x.id}] ${x.miscare}`);
+    for (const x of page.ARSENAL.filter((y) => y.unde.includes("clip")))
+      assert.equal(there(x), ["pricepe", "ramane"].includes(x.moment), x.id);
     assert.doesNotMatch(asked, /ÎL OPREȘTE|FACE PASUL/);
   });
   it("bucățile primesc doar ce se poate face din film: fără goluri, fără întrebări puse publicului", async () => {

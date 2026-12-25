@@ -486,9 +486,9 @@ export function clipCases({ check, open, done, again, failed, analyse, clip }) {
       const judge = (mine, fresh) =>
         tab.evaluate(
           ([a, b]) => {
-            const all = (r) =>
+            const all = (p, r) =>
               Object.fromEntries(
-                ["g2", "g5", "g6", "g7", "g8", "g11", "g12", "g13"].map((k) => [
+                [...p.matchAll(/^(g\d+): /gm)].map(([, k]) => [
                   k,
                   { r: k === "g5" ? r : "DA", p: 1, de_ce: "x" },
                 ]),
@@ -496,9 +496,9 @@ export function clipCases({ check, open, done, again, failed, analyse, clip }) {
             window.__ANSWER = (p) => {
               if (!p.startsWith("Ești un cititor atent de scripturi pentru clipuri"))
                 return undefined;
-              if (p.includes("TEXTUL AUTORULUI")) return { ...all(b), plus: [] };
+              if (p.includes("TEXTUL AUTORULUI")) return { ...all(p, b), plus: [] };
               if (!a) throw { code: "upstream_error", message: "x" };
-              return all(a);
+              return all(p, a);
             };
           },
           [mine, fresh],

@@ -10,6 +10,7 @@ const P = fromPage([
   "CAP_ASK",
   "arsFor",
   "arsenalPrompt",
+  "arsScurt",
   "amesteca",
   "omulPrompt",
   "readOmul",
@@ -37,6 +38,100 @@ describe("arsenalul în întrebări", () => {
     const text = P.arsenalPrompt(["text"], ["vrea", "face"]);
     assert.match(text, /VREA\n- \[/);
     assert.doesNotMatch(text, /ÎL OPREȘTE|undefined|\[object/);
+  });
+  const cu = (p) => [...p.matchAll(/^- \[([\w-]+)\].* Tare: „/gm)].map((m) => m[1]),
+    LOC = { text: ["text", "discutie"], clip: ["clip"], poza: ["poza"], pagina: ["pagina"] };
+  it("le numește pe toate, dar doar câteva vin cu exemplul întreg, ca cererea să rămână scurtă", () => {
+    for (const [nume, unde] of Object.entries(LOC)) {
+      const p = P.arsenalPrompt(unde),
+        L = P.arsFor(unde);
+      for (const x of L) assert.ok(p.includes(`- [${x.id}] ${x.miscare}`), x.id);
+      const pline = L.map((x) => `[${x.id}] ${x.miscare} Moale: „${x.moale}” Tare: „${x.tare}”`);
+      if (nume !== "poza") assert.ok(p.length < pline.join("\n").length * 0.8, nume);
+      assert.ok(p.length < 12_500, `${nume}: ${p.length}`);
+      for (const m of Object.keys(P.ARS_MOM)) {
+        const cate = cu(p).filter((id) => L.find((x) => x.id === id).moment === m).length;
+        assert.ok(
+          (cate <= 2 || nume === "poza") && (cate || !L.some((x) => x.moment === m)),
+          `${nume}, ${m}: ${cate}`,
+        );
+      }
+    }
+    // la poză sunt puține: vin întregi toate cele care se potrivesc, nu și cele despre altceva
+    const poza = cu(P.arsenalPrompt(LOC.poza, undefined, { text: "Avem burlane." }));
+    for (const x of P.arsFor(LOC.poza))
+      assert.equal(poza.includes(x.id), !x.cand || !!x.intai?.includes("poza"), x.id);
+    // oricât de multe s-ar potrivi, cererea nu crește fără măsură
+    const plin = P.ARSENAL.flatMap((x) => x.cand || []).join(" ");
+    assert.ok(P.arsenalPrompt(LOC.poza, undefined, { text: plin }).length < 7_100);
+    // la un singur moment e loc de mai multe
+    assert.equal(cu(P.arsenalPrompt(["text"], ["vrea"])).length, 3);
+  });
+  it("exemplul merge întâi la ce se potrivește cu materialul, iar ce nu are legătură nu primește loc", () => {
+    const de = (text) =>
+        Array.from({ length: 25 }, () => cu(P.arsenalPrompt(LOC.text, undefined, { text }))),
+      recenzie = de("Ce răspund la recenzia asta? «Am așteptat o oră, nota 1.»"),
+      cadou = de("O postare pentru cine caută un cadou de Crăciun.");
+    assert.ok(recenzie.every((L) => L.includes("raspunsul-sub-recenzie")));
+    assert.ok(cadou.every((L) => L.includes("noi-doi-atunci")));
+    for (const L of cadou)
+      for (const id of ["raspunsul-sub-recenzie", "partea-ta-langa-ai", "dupa-pericol-gestul"])
+        assert.ok(!L.includes(id), id);
+    // „ai” din „ce mai ai de făcut” nu înseamnă AI.
+    assert.ok(
+      de("Ai o mașină și ai de făcut revizia.").every((L) => !L.includes("partea-ta-langa-ai")),
+    );
+    assert.ok(de("Poza e făcută cu AI.").some((L) => L.includes("partea-ta-langa-ai")));
+    // Vorbele cu două înțelesuri nu aduc un exemplu despre altceva.
+    for (const [cere, id] of [
+      ["Biletele la concert costă 60 de lei.", "biletul-de-pe-clanta"],
+      ["Avem paste făcute în casă, 38 de lei porția.", "noi-doi-atunci"],
+      ["Avem program nou: luni–vineri, 9–17.", "cand-se-intampla-asta"],
+      ["Mâine oprim apa curentă între 9 și 13.", "dupa-pericol-gestul"],
+    ])
+      assert.ok(
+        de(cere).every((L) => !L.includes(id)),
+        id,
+      );
+  });
+  it("ce a câștigat des la alegerea oarbă vine mereu cu exemplul lui, la clip și la poză", () => {
+    for (const loc of ["clip", "poza"]) {
+      const sus = P.ARSENAL.filter((x) => x.intai?.includes(loc));
+      assert.ok(sus.length, loc);
+      for (let i = 0; i < 25; i++) {
+        const p = P.arsenalPrompt(LOC[loc], undefined, { text: "Ceva despre un pod." });
+        for (const x of sus) assert.ok(cu(p).includes(x.id), x.id);
+      }
+      // în alt loc intră la sorți, ca toate celelalte
+      const altundeva = Array.from({ length: 40 }, () => cu(P.arsenalPrompt(LOC.pagina)));
+      for (const x of sus)
+        assert.ok(
+          altundeva.some((L) => !L.includes(x.id)),
+          x.id,
+        );
+    }
+  });
+  it("de la o cerere la alta se schimbă, iar cu aceiași sorți iese la fel", () => {
+    const text = "O postare pentru un curs de tir cu arcul.",
+      toate = new Set(
+        Array.from({ length: 40 }, () => cu(P.arsenalPrompt(LOC.text, undefined, { text }))).flat(),
+      ),
+      sorti = () => {
+        let k = 7;
+        return () => (k = (k * 16807) % 2147483647) / 2147483647;
+      };
+    // orice lovitură fără „cand” ajunge pe rând în față
+    for (const x of P.arsFor(LOC.text).filter((y) => !y.cand)) assert.ok(toate.has(x.id), x.id);
+    assert.equal(
+      P.arsenalPrompt(LOC.text, undefined, { text, rnd: sorti() }),
+      P.arsenalPrompt(LOC.text, undefined, { text, rnd: sorti() }),
+    );
+  });
+  it("numele scurt al fiecărei lovituri se înțelege singur", () => {
+    for (const x of P.ARSENAL) {
+      const t = P.arsScurt(x);
+      assert.ok(t.length > 20 && t.length < 140 && !/[„(]$/.test(t), `${x.id}: ${t}`);
+    }
   });
 });
 
@@ -107,5 +202,7 @@ describe("ce se întâmplă în capul omului", () => {
   it("nu cere vorbe despre creier pe care nu le-a măsurat nimeni", () => {
     assert.match(P.CAP_ASK, /Fără părți din creier/);
     assert.match(P.LOVESTE, /fără „poate”/);
+    // „2 până la 4 zile” e un fapt, nu o ezitare de scos.
+    assert.match(P.LOVESTE, /interval adevărat[^\n]*e fapt/);
   });
 });

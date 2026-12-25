@@ -1,4 +1,5 @@
 // Cum se citesc răspunsurile lui Claude la reclame și ce se face cu ele. Toate textele sunt inventate.
+import "./ziua.mjs";
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { fromPage, pieces } from "../construieste.mjs";
@@ -1263,6 +1264,59 @@ describe("întrebările puse lui Claude", () => {
     assert.doesNotMatch(prompt, /Spune dinainte|Spune unde vii|de completat: |Taie 149/);
     // Imaginea și restul paginii se scriu o singură dată, la varianta finală.
     assert.doesNotMatch(prompt, /text_pe_imagine|"cap"/);
+  });
+  it("cererea scrisă și la sfârșitul textului rămâne o singură dată", () => {
+    const R = readRewrite(
+      {
+        variante: [
+          {
+            titlu: "Laptopul are locul lui",
+            text: "Rucsac de 20 de litri. 119 lei.\nComandă de pe site!",
+            cerere: "Comandă de pe site.",
+          },
+        ],
+      },
+      context(make({ raw: "Rucsac de 20 de litri, 119 lei. Comandă de pe site." })),
+    );
+    assert.equal(R.main.body, "Rucsac de 20 de litri. 119 lei.");
+    assert.equal(R.main.act, "Comandă de pe site.");
+  });
+  it("„130 pe 170 cm” spune și 130 de centimetri: titlul și rândul cu mărimea rămân", () => {
+    const doc = make({ raw: "Pătură din lână, 130 pe 170 cm. Cutie de 20x30x10 cm. 189 lei." }),
+      read = (titlu, text) =>
+        readRewrite({ variante: [{ titlu, text, cerere: "" }] }, context(doc)).main;
+    const x = read("Pătură din lână, 130 × 170 cm", "Lată de 130 cm.\nCutia are 20 cm pe 30 cm.");
+    assert.equal(x.head, "Pătură din lână, 130 × 170 cm");
+    assert.match(x.body, /Lată de 130 cm\.\nCutia are 20 cm/);
+  });
+  it("o ofertă terminată nu mai dă prețul nimănui: nici celui care scrie, nici variantei", () => {
+    const doc = make({
+        raw: "Rucsac din poliester de 600D, 20 de litri. 119 lei în loc de 149 lei, până pe 10 decembrie. Comandă de pe site.",
+        price: { now: "119", old: "149", min30: "149", ship: "19", end: "10 decembrie" },
+        confirm: { termen: true, pret: true },
+      }),
+      ctx = context(doc),
+      prompt = rewritePromptR(ctx);
+    assert.match(prompt, /oferta care s-a terminat pe 10 decembrie → iese cu totul/);
+    assert.doesNotMatch(prompt, /Prețul de acum|Prețul dinainte|Oferta ține până/);
+    assert.match(prompt, /Livrarea: 19/);
+    const read = (text) =>
+      readRewrite({ variante: [{ titlu: "Laptopul are locul lui", text, cerere: "" }] }, ctx).main;
+    assert.ok(!read("Rucsac din poliester de 600D, 20 de litri.").no);
+    assert.match(
+      read("Rucsac din poliester de 600D, 20 de litri.\n119 lei în loc de 149 lei.").no.join(),
+      /oferta terminată, care nu mai ține: „în loc de 149/,
+    );
+    /* prețul redus, rămas singur, ar părea prețul de azi; livrarea nu s-a schimbat */
+    assert.match(
+      read("Rucsac din poliester de 600D.\n119 lei.").no.join(),
+      /oferta terminată[^]*119/,
+    );
+    assert.ok(!read("Rucsac din poliester de 600D.\nLivrarea costă 19 lei.").no);
+    /* cu o dată viitoare, aceeași ofertă rămâne */
+    const next = { ...doc, raw: doc.raw.replace("10 decembrie", "10 ianuarie") };
+    next.price = { ...doc.price, end: "10 ianuarie" };
+    assert.match(rewritePromptR(context(next)), /Prețul de acum: 119\nPrețul dinainte: 149/);
   });
   it("la imagine, varianta finală cere întâi motivul, apoi prețul", () => {
     const ctx = context(make({ kind: "reclama-imagine" }));

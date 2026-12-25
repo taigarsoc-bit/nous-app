@@ -207,6 +207,34 @@
 .try:hover {
   border-color: var(--acc);
 }
+#hStie {
+  margin: 14px 0 18px;
+}
+/* „Ce știi să faci?”: fiecare rând e o cerere; o atingere o pune în căsuță */
+.stie h4 {
+  margin: 14px 0 6px;
+  font-size: 15px;
+}
+.stie .cere {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  margin: 6px 0;
+  text-align: start;
+  font-weight: 400;
+  line-height: 1.4;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.stie .cere:hover {
+  border-color: var(--acc);
+}
+.stie .cere .small {
+  display: block;
+}
 /* ---------- discuția ---------- */
 .turn {
   padding: 14px 16px 16px;
@@ -616,6 +644,10 @@ button.ref:hover {
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
+/* un text gata de copiat se vede cum se lipește: cu rândurile lui */
+.newtext.asa {
+  white-space: pre-line;
+}
 .newtext p {
   margin: 0;
 }
@@ -710,6 +742,46 @@ button.ref:hover {
 .cadre .spune {
   font-size: 18px;
   line-height: 1.35;
+}
+/* foaia de filmare: fiecare rând cu secundele lui; cel la care nu e nimic de văzut iese în evidență */
+.ans .foaie {
+  margin: 8px 0 12px;
+  padding: 0;
+  list-style: none;
+  counter-reset: rand;
+}
+.foaie li {
+  counter-increment: rand;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.foaie li.gol {
+  margin: 0 -10px;
+  padding: 12px 10px;
+  border-radius: 10px;
+  background: var(--warnbg);
+}
+.foaie p {
+  margin: 2px 0;
+}
+.foaie .cand {
+  font-size: 14px;
+  color: var(--ink2);
+}
+.foaie .cand::before {
+  content: counter(rand) ". ";
+  font-weight: 650;
+  color: var(--ink);
+}
+.foaie .spune {
+  font-size: 17px;
+  line-height: 1.35;
+}
+.cer > summary {
+  padding: 10px 0;
+}
+.newtext.cerere {
+  font-size: 16px;
 }
 /* un rând pe care nu-l poți sări, dar care nu ceartă */
 .fisa .stiut {
@@ -951,6 +1023,51 @@ button.ref:hover {
   align-items: center;
   min-height: 44px;
 }
+.idei {
+  display: grid;
+  gap: 12px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.idee h4 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  line-height: 1.35;
+}
+.idee p {
+  margin: 0 0 8px;
+}
+.idee ol {
+  margin: 0 0 8px;
+  padding-left: 1.3em;
+}
+.idee > .row {
+  margin-bottom: 4px;
+}
+.idee [data-h-web] a {
+  overflow-wrap: anywhere;
+}
+.sw {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+.sw a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.sw a[aria-current] {
+  border-color: var(--acc);
+  font-weight: 650;
+}
 .back {
   margin: 0 0 6px;
 }
@@ -1009,4 +1126,903 @@ button.ref:hover {
   .spin {
     animation: none;
   }
+}
+
+/* ce mai face Nous dintr-un text: butoane mici, sub el */
+.jobs {
+  margin-top: 12px;
+  align-items: center;
+}
+.jobs summary {
+  min-height: 44px;
+  padding: 10px 4px;
+  color: var(--ink2);
+  cursor: pointer;
+}
+.jobs details {
+  border: 0;
+}
+.jobs details[open] {
+  flex-basis: 100%;
+}
+/* clipul fără vorbe: fiecare bucată din montaj pe rândul ei, cu scrisul de pe ecran dedesubt */
+.fara .montaj {
+  margin: 8px 0 10px;
+  padding: 14px 16px 14px 40px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--sf2);
+}
+.fara .montaj li + li {
+  margin-top: 10px;
+}
+.fara .montaj p {
+  margin: 2px 0 0;
+}
+/* „Harta așteptării”: clipul ca o bandă; portocaliu = omul nu mai așteaptă nimic, linia = aici află răspunsul */
+.harta .intai,
+.fara .intai {
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.harta .bara {
+  position: relative;
+  display: flex;
+  gap: 1px;
+  height: 18px;
+  margin-top: 14px;
+}
+.harta .bara i {
+  background: var(--ok);
+  min-width: 2px;
+}
+.harta .bara i.gol {
+  background: var(--acc);
+}
+.harta .bara i:first-child {
+  border-radius: 9px 0 0 9px;
+}
+.harta .bara i:last-of-type {
+  border-radius: 0 9px 9px 0;
+}
+.harta .bara b {
+  position: absolute;
+  inset-block: -5px;
+  width: 4px;
+  margin-inline-start: -2px;
+  border-radius: 2px;
+  background: var(--ink);
+}
+.harta .capete {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+}
+.harta .zi {
+  margin: 4px 0 0;
+  font-weight: 600;
+}
+.harta .trei {
+  display: grid;
+  grid-template-columns: minmax(0, 7.5em) minmax(0, 1fr);
+  gap: 8px 12px;
+  margin: 8px 0 0;
+}
+.harta .trei dt {
+  color: var(--ink2);
+}
+.harta .trei dd {
+  margin: 0;
+}
+.harta .rand {
+  list-style: none;
+  padding: 0;
+}
+.harta .rand li {
+  padding: 8px 0 8px 10px;
+  border-inline-start: 4px solid var(--ok);
+  margin-block: 6px;
+}
+.harta .rand li.gol {
+  border-color: var(--acc);
+}
+.harta .rand p {
+  margin: 2px 0 0;
+}
+/* „Pregătit de publicare”: ce bifezi și ce ai de făcut */
+.pubin .k {
+  margin: 14px 0 0;
+}
+.pubin .chips {
+  margin: 8px 0 0;
+}
+.pubin .chips button[aria-pressed="true"] {
+  background: var(--okbg);
+  border-color: var(--ok);
+  color: var(--ink);
+  font-weight: 650;
+}
+.pub {
+  margin: 16px 0 6px;
+  padding-inline-start: 20px;
+}
+.pub li {
+  margin-block: 12px;
+}
+.lipsit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-block: 6px;
+}
+.lipsit q {
+  quotes: none;
+  background: var(--sf);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-weight: 650;
+}
+/* cifre citite: întâi răspunsul, mare; seturile de reclame și locurile pentru bani, câte unul pe rând */
+.ans .cif-h {
+  font-size: 19px;
+  line-height: 1.35;
+  font-weight: 600;
+  margin: 2px 0 6px;
+}
+.ans .cif-l {
+  list-style: none;
+  padding: 0;
+}
+.cif-l li {
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.cif-v {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--sf2);
+  font-size: 14px;
+  white-space: nowrap;
+}
+/* mesajele pentru clienți și instrucțiunile robotului: rândurile închise arată, dintr-o privire, când pleacă fiecare */
+.mesaje .more1 > summary {
+  padding-block: 10px;
+}
+.mesaje .more1 > p.small {
+  margin: 8px 0 0;
+}
+/* rândurile din mesaj și din instrucțiuni rămân rânduri */
+.mesaje .newtext {
+  white-space: pre-line;
+}
+.mesaje .instr {
+  font-size: 15px;
+}
+.mesaje .probe {
+  padding-inline-start: 22px;
+}
+.mesaje .probe li {
+  margin-block: 12px;
+}
+.mesaje .probe p {
+  margin: 4px 0 0;
+}
+/* „Clipuri dintr-o vorbire lungă”: fiecare tăietură e un card; întâi titlul de pe ecran și de unde până unde se taie */
+.taieturi .intai {
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.taieturi ol.cx {
+  list-style: none;
+  padding: 0;
+}
+.taie h4 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.3;
+}
+.taie p {
+  margin: 8px 0 0;
+}
+.taie .unde {
+  margin-top: 4px;
+}
+.taie .ore {
+  font-variant-numeric: tabular-nums;
+}
+.taie .spus {
+  margin-top: 4px;
+}
+.taie .newtext {
+  white-space: pre-line;
+}
+.taie .row {
+  margin-top: 8px;
+}
+/* „Drumul până la plată”: câți sunt la fiecare pas și cât trece între ei; pasul de reparat are chenar */
+.drum .intai,
+.legat .intai {
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.drum .cale {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+}
+.drum .nod b {
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.drum .trec {
+  margin: 4px 0 4px 8px;
+  padding: 4px 0 6px 12px;
+  border-inline-start: 3px solid var(--line);
+  color: var(--ink2);
+  font-size: 14px;
+}
+.drum .trec.aici {
+  border-color: var(--acc);
+  color: var(--ink);
+}
+.drum .trec.aici b {
+  color: var(--accink);
+}
+.drum .bara {
+  display: block;
+  height: 10px;
+  margin-bottom: 4px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--acc) 28%, var(--sf2));
+  overflow: hidden;
+}
+.drum .putini .bara {
+  background: var(--line);
+}
+.drum .bara i {
+  display: block;
+  height: 100%;
+  background: var(--ok);
+}
+.drum .stai,
+.drum .bun {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--warnbg);
+}
+.drum .bun {
+  background: var(--okbg);
+}
+/* „Reclama lângă pagină”: două coloane scurte; rândul portocaliu e locul în care se rupe drumul */
+.legat .doua {
+  margin-top: 14px;
+}
+.legat .doua > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2px 14px;
+}
+.legat .doua .cap {
+  padding-inline-start: 13px;
+  color: var(--ink2);
+}
+.legat .rupt {
+  margin-top: 8px;
+  padding: 6px 0 8px 10px;
+  border-inline-start: 3px solid var(--acc);
+}
+.legat .rupt p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.legat .rupt .ce,
+.legat .rupt .cum {
+  grid-column: 1 / -1;
+}
+.legat .rupt .ce {
+  font-weight: 650;
+}
+.legat .rupt .cum {
+  color: var(--ink2);
+  font-size: 14px;
+}
+/* locurile goale ale unui text: numele locului lângă căsuța lui; pe telefon, deasupra ei */
+.goluri {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 8px 12px;
+  align-items: center;
+  margin: 8px 0 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--sf2);
+}
+.goluri > p,
+.goluri > button {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.goluri > button {
+  justify-self: start;
+}
+.goluri input {
+  width: 100%;
+  min-height: 44px;
+  font-size: 16px;
+}
+@media (max-width: 480px) {
+  .goluri {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .goluri input {
+    margin-bottom: 6px;
+  }
+}
+/* cum te vede AI-ul, robots.txt, vizitele din Google */
+.aiv .intai {
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.aiv .k {
+  margin: 20px 0 6px;
+  font-size: 16px;
+  font-weight: 650;
+}
+.aiv .cx {
+  margin: 0 0 10px;
+  padding-inline-start: 22px;
+}
+.aiv .cx li {
+  margin-block: 10px;
+}
+.aiv .cx li > p {
+  margin: 4px 0 0;
+}
+.aiv .cx .zi {
+  display: block;
+  margin-top: 4px;
+  font-weight: 600;
+}
+.aiv code,
+.aiv .cod {
+  font-family: ui-monospace, monospace;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.aiv code {
+  background: var(--sf2);
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+.aiv .cod {
+  white-space: pre-wrap;
+  background: var(--sf2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 8px 0;
+  max-height: 340px;
+  overflow-y: auto;
+}
+.more1 .cod {
+  background: var(--sf);
+}
+/* cine apare și de câte ori: numele, cifra și o dungă */
+.aiv .bare {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 12px;
+}
+.bare li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 12px;
+  align-items: baseline;
+  margin-block: 8px;
+  overflow-wrap: anywhere;
+}
+.bare i {
+  grid-column: 1 / -1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--acc);
+}
+.incerc {
+  margin: 18px 0;
+  padding: 4px 14px 4px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.incerc .k {
+  margin-top: 10px;
+}
+.camp {
+  display: block;
+  margin: 10px 0;
+}
+.camp > span {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 15px;
+  color: var(--ink2);
+}
+.camp input,
+.camp textarea {
+  font: inherit;
+  font-size: 16px;
+  width: 100%;
+  min-height: 46px;
+  padding: 8px 12px;
+  border: 1px solid var(--ink3);
+  border-radius: 10px;
+  background: var(--sf);
+  color: var(--ink);
+}
+.camp textarea {
+  max-height: 200px;
+}
+.cifre4 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 12px;
+}
+.cifre4 .zi1 {
+  grid-column: 1 / -1;
+}
+.cif {
+  border-collapse: collapse;
+  margin: 8px 0 10px;
+}
+.cif th,
+.cif td {
+  text-align: end;
+  padding: 6px 0 6px 18px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  font-variant-numeric: tabular-nums;
+}
+.cif th[scope="row"] {
+  text-align: start;
+  padding-left: 0;
+  font-weight: 500;
+}
+.cif td:last-child {
+  font-weight: 650;
+}
+a.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--sf2);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+}
+a.btn.on {
+  border-color: var(--ink);
+}
+/* carnetul: rândul calm de acasă, căsuțele pentru cifre și banda „cât te așteptai, cât a făcut” */
+#hCar:not(:empty) {
+  margin: 14px 0;
+  padding: 10px 14px;
+  background: var(--sf);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+#hCar p {
+  margin: 0;
+}
+.carf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-block: 8px;
+}
+.carf input {
+  flex: 0 1 120px;
+  min-height: 44px;
+}
+.carr h4 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.carr p {
+  margin: 4px 0 0;
+}
+.carr .row {
+  margin-top: 8px;
+}
+.carb {
+  position: relative;
+  height: 14px;
+  margin: 10px 7px 8px;
+  border-radius: 7px;
+  background: var(--sf2);
+}
+.carb i {
+  position: absolute;
+  inset-block: 0;
+  min-width: 6px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--ink3) 45%, transparent);
+}
+.carb b {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: var(--acc);
+  box-shadow: 0 0 0 2px var(--sf);
+}
+.carl i,
+.carl b {
+  display: inline-block;
+  height: 12px;
+  margin-right: 5px;
+  vertical-align: -1px;
+}
+.carl i {
+  width: 26px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--ink3) 45%, transparent);
+}
+.carl b {
+  width: 12px;
+  margin-left: 12px;
+  border-radius: 50%;
+  background: var(--acc);
+}
+.carnet > .small {
+  margin-block: 8px;
+}
+.carnet ol.cx {
+  list-style: none;
+  padding: 0;
+}
+[data-car-msg]:empty {
+  display: none;
+}
+#hCar .carf {
+  flex-wrap: nowrap;
+}
+#hCar .carf input {
+  flex: 1 1 70px;
+  max-width: 130px;
+}
+#hCar .carf .lnk {
+  white-space: nowrap;
+}
+/* „Planul de postări”: o zi pe card; ce e făcut se stinge, dar rămâne pe loc, ca degetul să nu nimerească altceva */
+.plan .intai {
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.plan .film {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--sf2);
+}
+.plan ol.zile {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+.plan .pl {
+  margin: 0;
+  padding: 14px 16px 8px;
+}
+.pl h4 {
+  margin: 6px 0 0;
+  font-size: 17px;
+  line-height: 1.35;
+}
+.pl p {
+  margin: 6px 0 0;
+}
+.pl .cand {
+  margin: 0;
+}
+.pl .ziua {
+  color: var(--ink);
+}
+.pl .row {
+  align-items: center;
+  margin: 8px 0 0;
+}
+.pl .bifa {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-inline: 8px;
+  cursor: pointer;
+}
+.pl .bifa input {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--ok);
+}
+.pl.gata h4,
+.pl.gata p {
+  color: var(--ink2);
+}
+.pl.gata h4 {
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+.plan summary .small {
+  margin-inline-start: 8px;
+}
+/* „Îmi rămâne ceva din oferta asta?”: tabelul celor trei oferte și căsuțele în care omul schimbă orice număr */
+.soc-t {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  font-variant-numeric: tabular-nums;
+}
+.soc-t th,
+.soc-t td {
+  padding: 9px 0 9px 10px;
+  border-top: 1px solid var(--line);
+  text-align: right;
+  vertical-align: top;
+  font-weight: 650;
+}
+.soc-t th:first-child {
+  padding-left: 0;
+  text-align: left;
+  font-weight: 400;
+}
+.soc-t td:nth-child(2) {
+  white-space: nowrap;
+}
+.soc-t thead th {
+  border-top: 0;
+  padding-block: 0 4px;
+  font-size: 14px;
+  font-weight: 400;
+}
+.soc-t thead:not(:has(th:not(:empty))) {
+  display: none;
+}
+.soc-in {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+  gap: 10px 12px;
+  margin: 12px 0;
+}
+.soc-in label {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  margin: 0;
+  font-weight: 400;
+  font-size: 14px;
+}
+.soc-in .lat {
+  grid-column: 1 / -1;
+}
+.soc-in :is(input, select) {
+  min-height: 46px;
+  margin-top: 4px;
+  border-color: var(--ink3);
+  background: var(--sf);
+}
+.soc-in input[aria-invalid="true"] {
+  border-color: var(--warn, var(--acc));
+}
+.soc .newtext {
+  white-space: pre-line;
+}
+.soc li {
+  overflow-wrap: anywhere;
+}
+/* „Proba cinstită”: calendarul tras la sorți, foaia cu încasări și ecranul întreg pentru omul căruia îi dai telefonul */
+.proba .intai {
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.proba .chips button[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--sf);
+}
+.proba .prb-zis {
+  margin: 4px 0 0;
+  padding-inline-start: 22px;
+}
+.prz-cal {
+  width: 100%;
+  max-width: 420px;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 4px;
+  margin: 12px 0 0 -4px;
+}
+.prz-cal th {
+  padding: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink2);
+  text-align: center;
+}
+.prz-cal abbr {
+  text-decoration: none;
+}
+.prz-cal td {
+  height: 42px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  text-align: center;
+  vertical-align: middle;
+  line-height: 1.1;
+  color: var(--ink3);
+}
+.prz-cal td i {
+  display: block;
+  font-size: 11px;
+  font-style: normal;
+}
+.prz-cal .fara {
+  border-color: var(--ink3);
+  color: var(--ink);
+}
+.prz-cal .cu,
+.prz-leg .cu,
+.prz-r .cu {
+  background: var(--accb);
+  color: #fff;
+  font-weight: 650;
+}
+.prz-cal .plin {
+  box-shadow: inset 0 -4px 0 var(--ok);
+}
+.prz-cal .azi {
+  outline: 3px solid var(--ink);
+  outline-offset: 1px;
+}
+.prz-cal .scos {
+  text-decoration: line-through;
+}
+.prz-leg span,
+.prz-r .cu {
+  display: inline-block;
+  padding: 1px 8px;
+  border: 1px solid var(--accb);
+  border-radius: 6px;
+}
+.prz-leg .fara {
+  border-color: var(--ink3);
+  color: var(--ink);
+}
+.prz-l {
+  display: grid;
+  gap: 8px;
+  max-width: 420px;
+}
+.prz-r {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 128px;
+  gap: 10px;
+  align-items: center;
+  font-weight: 500;
+}
+.prz-r .cu {
+  font-size: 13px;
+}
+.prz-r input {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+.prz-r input[aria-invalid] {
+  border-color: var(--bad);
+}
+#prbAzi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin: 12px 0;
+  max-width: none;
+}
+#prbEcran {
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--sf);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+#prbEcran .in3 {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 18px;
+  max-width: 560px;
+  min-height: 100%;
+  margin: 0 auto;
+  padding: 28px 20px 40px;
+}
+#prbEcran form {
+  display: grid;
+  gap: 18px;
+}
+#prbEcran .mare {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 650;
+  line-height: 1.25;
+}
+#prbEcran textarea {
+  min-height: 130px;
+  font-size: 18px;
+}
+#prbEcran .in3 > button,
+#prbEcran form > button {
+  min-height: 54px;
+  font-size: 18px;
+}
+#prbEcran .prb-flux {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 12px;
+  font-size: 18px;
+}
+#prbEcran .prb-flux .cap {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--line);
+}
+#prbEcran .prb-flux .txt {
+  margin: 0;
+  white-space: pre-line;
+}
+#prbEcran .prb-clip {
+  margin: auto 0;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+}
+#prbEcran .prb-fraze {
+  display: grid;
+  gap: 8px;
+}
+#prbEcran .prb-fraze button {
+  text-align: start;
+  font-weight: 400;
+  line-height: 1.4;
+}
+#prbEcran .prb-poza {
+  display: block;
+  width: 100%;
+  height: 100dvh;
+  object-fit: contain;
 }

@@ -56,6 +56,8 @@ const H_STOP =
 function hBody(talk) {
   const d = JSON.parse(JSON.stringify(talk));
   delete d.id;
+  /* cât se încearcă din nou, textul lipit de om stă o singură dată: o vorbire de o oră, pusă de două ori, n-ar mai încăpea */
+  for (const m of d.mesaje) if (m.inainte?.om === m.om) delete m.inainte.om;
   return d;
 }
 const hBytes = (x) => new Blob([JSON.stringify(x)]).size;
@@ -226,7 +228,7 @@ function hTalksOn(n) {
 /* o discuție citită din bază: doar ce are forma așteptată */
 const H_STARE = ["gata", "lucreaza", "cere", "gresit", "oprit"];
 const H_FLAGS =
-  "scurtat alege local vq scurt tot vorba rupt refuzat motor ajutor cap nescris".split(" ");
+  "scurtat alege local vq scurt tacut tot vorba rupt refuzat motor ajutor cap nescris".split(" ");
 const hCutStr = (v, n) => (typeof v === "string" ? v.slice(0, n) : "");
 /* câte analize ține minte un mesaj că s-au făcut din el */
 const H_MADE = 20;
@@ -249,6 +251,11 @@ function hReadMsg(m, i, old = 0) {
       ? { legi: m.legi.filter((x) => typeof x === "string").slice(0, 12) }
       : {}),
     ...(m.scris ? { scris: hReadWrote(m.scris) || undefined } : {}),
+    ...(m.idei ? { idei: hReadIdei(m.idei) || undefined } : {}),
+    ...(m.treaba ? { treaba: hReadTreaba(m.treaba) || undefined } : {}),
+    ...(isObj(m.job) && H_TREBI.has(m.job.fel) && isObj(m.job.want)
+      ? { job: { fel: m.job.fel, want: m.job.want } }
+      : {}),
     ...(typeof m.doc === "string" ? { doc: str(m.doc, 300) } : {}),
     ...(typeof m.despre === "string" ? { despre: str(m.despre, 300) } : {}),
     ...(typeof m.nota === "string" && !m.nota.includes(H_TILL) ? { nota: str(m.nota, 400) } : {}),
@@ -271,7 +278,7 @@ function hReadMsg(m, i, old = 0) {
             cat_de_sigur: str(m.minte.cat_de_sigur, 20),
             de_ce: str(m.minte.de_ce, 200),
             contra: str(m.minte.contra, 90) || null,
-            hotarare: ["da", "nu"].includes(m.minte.hotarare) ? m.minte.hotarare : "",
+            hotarare: ["da", "nu", "eu"].includes(m.minte.hotarare) ? m.minte.hotarare : "",
           },
         }
       : {}),
@@ -285,7 +292,9 @@ function hReadMsg(m, i, old = 0) {
             .slice(-H_MADE),
         }
       : {}),
-    ...(old < 2 && isObj(m.inainte) ? { inainte: hReadMsg(m.inainte, i, old + 1) } : {}),
+    ...(old < 2 && isObj(m.inainte)
+      ? { inainte: hReadMsg({ om: m.om, ...m.inainte }, i, old + 1) }
+      : {}),
   };
 }
 function hReadTalk(d) {
@@ -396,7 +405,17 @@ function hLive(t, txt, more = {}) {
 }
 async function hSend(
   text,
-  { imgs = [], video = null, fel = "", despre = "", nume = "", pereche = 0 } = {},
+  /* ales = ce s-ar fi ales din legi, știut dinainte de cine cheamă chatul fără pagină */
+  {
+    imgs = [],
+    video = null,
+    fel = "",
+    despre = "",
+    nume = "",
+    pereche = 0,
+    job = null,
+    ales = null,
+  } = {},
 ) {
   hSay("Am primit. Mă uit ce e.");
   /* discuția de dinainte poate să nu fi venit încă din bază; cine e în pericol n-o așteaptă */
@@ -419,6 +438,8 @@ async function hSend(
     ...(imgs.length ? { cate: imgs.length } : {}),
     ...(despre ? { despre } : {}),
     ...(pereche ? { pereche } : {}),
+    ...(job ? { job } : {}),
+    ...(ales ? { ales } : {}),
   };
   /* mesajul care aștepta o completare e înlocuit de cel completat */
   const last = talk.mesaje.at(-1),
@@ -643,7 +664,7 @@ function hOutcome(t) {
     ? `Gata: ${H_WORD[hWord(d)]}.${t.ramas ? ` ${t.ramas}` : ""}`
     : t.scris
       ? "Textul e gata."
-      : "Răspunsul e gata.";
+      : hTreabaOf(t)?.gata || "Răspunsul e gata.";
 }
 
 /* ---------- ce e ---------- */
@@ -655,9 +676,27 @@ function hPrev(t) {
     (m) => m.n < t.n,
   );
 }
-/* ultimele mesaje, pe scurt, cu cine a vorbit */
-function hSaidBefore(t, k = 3) {
-  return hPrev(t)
+/* Cine e și ce face spune omul la început; după câteva mesaje, vorbele acelea nu mai sunt printre ultimele. Rămân pe scurt, doar ale
+   lui: primul mesaj, apoi cele mai noi, cât încap. */
+function hDemult(t, k) {
+  const L = hPrev(t)
+    .slice(0, -k)
+    /* un necaz spus demult a primit deja numerele; altfel le-ar primi din nou la fiecare întrebare despre muncă */
+    .filter((m) => !m.ajutor)
+    .map((m) => m.om && `„${hCut(m.om.replace(/\s+/g, " ").trim(), 160)}”`)
+    .filter(Boolean);
+  let left = (S.imgLim?.scurt === true ? 320 : 800) - (L[0]?.length || 0);
+  const noi = L.slice(1)
+    .reverse()
+    .filter((x) => (left -= x.length) > 0)
+    .reverse();
+  return L.length
+    ? [{ rol: "om", vechi: true, t: `(mai devreme) ${[L[0], ...noi].join("; ")}` }]
+    : [];
+}
+/* ultimele mesaje, pe scurt, cu cine a vorbit; demult: și ce a spus omul înaintea lor */
+function hSaidBefore(t, k = 3, demult = true) {
+  const L = hPrev(t)
     .slice(-k)
     .flatMap((m) => {
       const c = m.doc && hCardOf(m.doc);
@@ -665,28 +704,40 @@ function hSaidBefore(t, k = 3) {
         { rol: "om", t: m.om || `(o poză${m.nume ? `: ${m.nume}` : ""})` },
         {
           rol: "nous",
-          t: [m.ajutor ? helpNow : "", m.spus || (c ? hCardText(c) : m.minte ? "am notat" : "")]
+          t: [
+            m.ajutor ? helpNow : "",
+            hTreabaOf(m)?.acum?.(m.treaba.out, m.treaba.want) ||
+              m.spus ||
+              (c ? hCardText(c) : m.minte ? "am notat" : ""),
+          ]
             .filter(Boolean)
             .join("\n\n"),
         },
       ].filter((x) => x.t);
     });
+  return demult ? [...hDemult(t, k), ...L] : L;
 }
 async function hKnow(t) {
   const { video, imgs = [] } = H.files.get(t.n) || {},
     pics = hPics(t),
     before = hPrev(t),
-    sign = hSigns(t.om, {
-      video,
-      pics,
-      card: before.some((m) => m.doc || m.scris),
-      said: (before.at(-1)?.fel === "intrebare" && before.at(-1).spus) || "",
-      scris: !!before.at(-1)?.scris,
-      greu: hHurt(t),
-    });
+    lunga = S.sample && !video && !pics && hTreabaLunga(t.om);
+  if (lunga) return void Object.assign(t, { fel: "intrebare", job: lunga });
+  /* o treabă limpede sau urmarea ei e o cerere către Nous, nu un material, chiar dacă are rânduri multe */
+  if (!video && hTreabaPeLoc(t)) return void (t.fel = "intrebare");
+  const sign = hSigns(t.om, {
+    video,
+    pics,
+    card: before.some((m) => m.doc || m.scris),
+    said: (before.at(-1)?.fel === "intrebare" && before.at(-1).spus) || "",
+    scris: !!before.at(-1)?.scris,
+    greu: hHurt(t),
+  });
   if (sign && !(sign.poate && S.sample)) {
     t.fel = hReal(sign.fel, pics) || "";
     if (sign.spune) return void Object.assign(t, { spus: sign.spune, vorba: true, stare: "gata" });
+    /* fără vorbe rămân imaginile: la ele se uită altcineva decât filtrul de text */
+    if (sign.cere === "mut" && (await mtPoate(video))) return hTacut(t);
     if (sign.cere) return hNeeds(t, sign.cere);
     if (hFmt(t.fel)) t.nume ||= hNameFrom(t.om, t.fel);
     return;
@@ -697,16 +748,21 @@ async function hKnow(t) {
     else hWhich(t, "Fără Claude nu-mi dau seama singur ce e.");
     return;
   }
+  /* un AI de pe calculator nu mai citește o dată mesajul doar ca să spună că e o întrebare */
+  if (aiMic() && !video && !pics && !hPoateGreu(t) && hIntreabaEl(t.om))
+    return void (t.fel = "intrebare");
   let v = null,
     why = "";
   try {
     const send = await hSmall(imgs.slice(0, 1)),
       said = await S.sample.json(
-        hSortPrompt(t.om, { pics, seen: send.length, before: hBefore(hSaidBefore(t)) }),
+        hSortPrompt(t.om, { pics, seen: send.length, before: hBefore(hSaidBefore(t, 3, false)) }),
         { modelTier: "quick", signal: hStopper(t), ...(send.length ? { images: send } : {}) },
       );
     if (hSaidDanger(said)) return hHelp(t);
     v = hSorted(said, t.om, pics);
+    /* ce a văzut în poză, cu vorbele lui: după asta se alege treaba; nu se arată nicăieri */
+    if (pics) t.vede = cut(txtOf(said?.ce) || "", 200);
     /* sub un text scris aici, „fac și prăjituri, 90 de lei” îl completează pe el; ce e de ținut minte se cere cu vorbele astea */
     if (
       v?.fel === "de-tinut-minte" &&
@@ -733,7 +789,10 @@ async function hKnow(t) {
   Object.assign(t, { fel: v.fel, nume: t.nume || v.nume, ce: v.ce, sub: v.sub });
   for (const k of H_ASIDE) if (v[k]) t[k] = v[k];
   if (v.cerere) t.cerere = v.cerere;
+  const job = hTreabaLanga(t.cerere, t.fel, hTextLanga(t.om, t.cerere));
+  if (job) Object.assign(t, { fel: "intrebare", job });
 }
+const hTacut = (t) => void Object.assign(t, { fel: "intrebare", job: { fel: "mut", want: {} } });
 function hWhich(t, why) {
   t.stare = "cere";
   t.alege = true;
@@ -756,11 +815,12 @@ function hNeeds(t, what) {
       : "Nu pot deschide linkul, deci nu știu ce se spune acolo. Pune în căsuță, lângă link, și textul, apoi trimite din nou.",
     pagina: `Nu pot deschide linkuri. Copiază aici textul paginii, de sus până jos${hBlind ? "" : ", sau pune capturi de pe telefon"}.`,
     material: `Am înțeles ce vrei, dar nu văd materialul. Pune aici textul întreg${hBlind ? "" : " sau o poză cu el"}, apoi trimite.`,
-    mut: "Un clip fără vorbe nu-l pot judeca încă. Fă 2–4 capturi din el și pune-le aici ca poze, cu un rând despre ce arăți: la ele mă uit.",
+    mut: "Aici nu pot vedea clipul. Fă 2–4 capturi din el și pune-le ca poze, cu un rând despre ce arăți: la ele mă uit.",
     vorba: `N-am înțeles. Pune un text${hBlind ? "" : ", o poză"} sau o întrebare.`,
     scurt: H_SHORT[t.fel] || "E prea puțin ca să am ce judeca. Pune textul întreg.",
   }[what === "link" ? (seen ? "vorbe" : "pagina") : what];
   if (what === "scurt") t.scurt = true;
+  if (what === "vorbe" && video && !video.bad && S.sample) t.tacut = true;
   if (S.mcp && kind === "clip" && !video && ["vorbe", "link"].includes(what)) {
     t.fel ||= "clip";
     if (t.fel === "clip") t.vq = true;
@@ -793,17 +853,23 @@ function hCardSource(ref) {
 }
 /* Fără Claude, aplicația Nous are motorul ei: răspunde doar din legi, cu vorbele lor. În claude.ai nu există, iar omul vede
    legile care se potrivesc. */
+const H_DOAR_ZI =
+  "Aici nu e vorba de o lege a minții, ci de ce cer acum legea, rețelele sau Google. Apasă pe fiecare rând de mai jos: scrie ce e adevărat acum și ce faci tu.";
 async function hEngine(t, near, why) {
   const r = await Promise.resolve(window.claude?.local?.(t.om)).catch(() => null),
     /* rândul cu numerele stă deja deasupra răspunsului (hDoubt) */
     text = typeof r?.text === "string" ? r.text.replace(helpLine, "").trim() : "";
   if (!text) return false;
   const law = (id) => atlasById.has(id),
-    own = (Array.isArray(r.legi) ? r.legi : []).filter(law);
+    own = (Array.isArray(r.legi) ? r.legi : []).filter(law),
+    zi = hLaZi(t.om, 5).map((x) => x.id),
+    none = !own.length && /^La asta nu am găsit/.test(text),
+    /* „fac o tombolă, trebuie s-o anunț?”: motorul doar ascultă, dar la zi avem răspunsul */
+    asculta = !own.length && /^Te ascult/.test(text) && /\?\s*$/.test(t.om);
   /* motorul n-a găsit nimic, dar legile alese altfel vorbesc despre asta: mai bine ele decât „nu am găsit” */
-  if (!own.length && near.some(law) && /^La asta nu am găsit/.test(text)) return false;
-  t.spus = text.slice(0, 12000);
-  t.legi = own.slice(0, 8);
+  if (none && near.some(law)) return false;
+  t.spus = (none || asculta) && zi.length ? H_DOAR_ZI : text.slice(0, 12000);
+  t.legi = [...own.slice(0, 8), ...zi];
   t.nota = why;
   /* aici legile nu au numere în text: stau toate sub răspuns */
   t.motor = true;
@@ -821,8 +887,14 @@ async function hChat(t) {
     hPicked({ legi: hLaws(t.om, ATLAS, k).map((e) => e.id) }, ATLAS, t.om).legi;
   if (!S.sample) {
     if (hHelpAgain(t)) return;
+    let job = hTreabaPeLoc(t) || hTreabaCeruta(null, t.om);
+    /* cine pare la greu nu primește o numărătoare */
+    if (job && !t.job && H_TREBI.get(job.fel).direct && !H_TREBI.get(job.fel).lung && hPoateGreu(t))
+      job = null;
+    if (job && H_TREBI.get(job.fel).fara && (await hTreabaRun(t, job))) return;
+    if (hIdeiFara(t)) return;
     if (await hEngine(t, near(4), "Acum răspund doar din legi, fără Claude.")) return;
-    t.legi = near(4);
+    t.legi = [...near(4), ...hLaZi(t.om, 4).map((x) => x.id)];
     t.stare = "gata";
     t.local = true;
     return;
@@ -831,27 +903,58 @@ async function hChat(t) {
     card = hPrev(t).some((m) => m.doc);
   /* un text rămas pe drum: cer doar ce lipsește */
   if (t.scris?.rest) return hWriteOn(t, await hSmall(imgs));
+  /* pornită dintr-un buton sau limpede din vorbe: se știe deja ce e de făcut */
+  const now = hTreabaPeLoc(t);
+  if (now) {
+    const small = await hSmall(imgs);
+    if (!t.job) await hKeepPics(t, small);
+    try {
+      if (await hTreabaRun(t, now, small)) return;
+    } catch (err) {
+      /* a văzut abia citind textul că omul e în pericol: numerele, nu „n-a mers” */
+      if (err?.code !== "cancelled" && hGaveHelp(t, err, true)) return hHelpInstead(t);
+      throw err;
+    }
+  }
   let pick = null,
     pics = [];
   hLive(t, `Caut în ${ATLAS.length} ${de(ATLAS.length)}legi…`);
   hWave(new Map(), { cap: `Caut în ${ATLAS.length} ${de(ATLAS.length)}legi…`, upTo: ATLAS.length });
   if (imgs.length) {
     pics = await hSmall(imgs);
-    if (pics.length) await hKeepPics(t, pics);
+    if (pics.length) await (t.poze || hKeepPics(t, pics));
     else t.nota = "Aici Claude n-a putut primi poza: răspunsul e doar după text.";
   }
   try {
-    const said = await S.sample.json(
-        hPickPrompt(t.om || "(doar o poză)", ATLAS, hBefore(hSaidBefore(t))),
-        { modelTier: "quick", cache: false, signal: hStopper(t) },
-      ),
+    const inainte = hBefore(hSaidBefore(t)),
+      deCurand = hBefore(hSaidBefore(t, 3, false)),
+      peScurt = S.imgLim?.scurt === true || S.legiPeScurt,
+      said =
+        t.ales ||
+        /* cine pare la greu e citit întâi de AI: el vede ce nu văd cuvintele */
+        (peScurt &&
+          !imgs.length &&
+          !hPoateGreu(t) &&
+          (aiMic() ? hLimpede : hDoarIntreaba)(t.om) &&
+          hAlesDeAici(t.om, deCurand)) ||
+        (await S.sample.json(
+          hPickPrompt(
+            t.om || "(doar o poză)",
+            ATLAS,
+            inainte,
+            lzRank(t.om).map((o) => o.x),
+            peScurt ? hPeScurt(t.om, deCurand) : null,
+          ),
+          { modelTier: "quick", cache: false, signal: hStopper(t) },
+        )),
       rau = hSaidDanger(said);
     /* Prima dată vin numerele; cine le-a primit deja primește un răspuns cald, dar niciun text scris. */
     if (rau && !t.ajutor && !hHurt(t)) return hHelpInstead(t);
     pick = hPicked(said, ATLAS, t.om);
-    if (rau) pick.scrie = null;
+    if (rau) pick.scrie = pick.idei = pick.treaba = null;
     /* modelul mic se mai înșală; când omul cere limpede un text nou, îl cred pe el */
-    if (!rau && !pick.scrie && !pick.cap && hNewText(t.om)) pick.scrie = hWantLocal(t.om);
+    if (!rau && !pick.scrie && !pick.idei && !pick.treaba && !pick.cap && hNewText(t.om))
+      pick.scrie = hWantLocal(t.om);
   } catch (err) {
     if (H_STOP.includes(err?.code)) {
       if (err.code !== "cancelled" && hHelpAgain(t)) return;
@@ -869,16 +972,20 @@ async function hChat(t) {
     pick = hPicked({ legi: near(), reguli: hRules(t.om) }, ATLAS, t.om);
     pick.scrie = hWantLocal(t.om);
   }
-  /* Îndată după ce a spus că e la greu, un „mesaj pentru mama” poate fi un rămas-bun: se scrie doar ceva limpede pentru muncă,
+  /* Îndată după ce a spus că e la greu, un „mesaj pentru mama” sau o voce AI care îl spune poate fi un rămas-bun: se scrie doar ceva limpede pentru muncă,
      altfel vede din nou numerele, nu un răspuns rece. */
-  if (pick.scrie && hHurt(t) && !hForWork(t.om)) return hHelpInstead(t);
+  if ((pick.scrie || pick.treaba) && hHurt(t) && !hForWork(t.om)) return hHelpInstead(t);
   const laws = pick.legi.map((id) => atlasById.get(id)).filter(Boolean),
-    given = [...pick.legi, ...pick.reguli],
+    /* întâi cele alese de Claude; când n-a ales niciunul, cele care se potrivesc sigur */
+    zi = pick.zi.length ? pick.zi.map((id) => laziById.get(id)) : hLaZi(t.om, aiMic() ? 3 : 4),
+    given = [...pick.legi, ...pick.reguli, ...zi.map((x) => x.id)],
     back = card && H_BACK.test(simplu(t.om)),
     about = hAbout(t, pick.material || back || pick.scrie?.din);
   if (about) t.despre = about.ref;
   try {
-    if (pick.scrie && (await hWrite(t, pick.scrie, pics))) return;
+    if (pick.treaba && (await hTreabaRun(t, pick.treaba, pics))) return;
+    if (pick.idei && (await hIdeiRun(t, pick.idei))) return;
+    if (pick.scrie && (await hWrite(t, pick.scrie, pics, pick.zi))) return;
     /* a cerut un text care nu se scrie (unul care păcălește, de pildă): răspunsul îi spune de ce, deci nu e o părere */
     if (pick.scrie) t.nescris = true;
   } catch (err) {
@@ -900,12 +1007,16 @@ async function hChat(t) {
       content: hAnswerPrompt({
         laws,
         total: ATLAS.length,
-        lessons: hLessons(t.om, INVATAT, 6),
+        lessons: hLessons(t.om, INVATAT, aiMic() ? 3 : 6),
+        lazi: zi,
+        socotit: [hSocotit(t.om), socPentruSfat(t.om)].filter(Boolean).join("\n"),
+        despre: euPrompt(t.om),
         rules: pick.reguli,
         material: about?.txt || "",
         pics: pics.length,
         azi: hToday(),
         cap: pick.cap,
+        scurt: aiMic(),
       }),
     },
     ...hSaidBefore(t, 6).map((m) => ({
@@ -975,6 +1086,10 @@ const hMine = (t) =>
     ...[...hPrev(t), t].flatMap((m) => [
       m.om,
       m.scris?.seen,
+      /* ce a completat el sub un text sunt faptele lui */
+      ...(m.scris ? hWroteAll(m.scris).map(golSpus) : []),
+      hStiutSpus(m.scris?.stiut),
+      m.treaba ? hTreabaOf(m)?.dat?.(m.treaba.out) : "",
       m !== t && (m.cate || m.poze) && !m.scris ? m.spus : "",
     ]),
     t.despre ? hCardSource(t.despre)?.src : "",
@@ -1003,6 +1118,14 @@ function hTextNow(t, want) {
     v = done || about?.src || "";
   return { ...hFirstPart(v), prev: !!done, vs: !!v && !done && !want.cum && !hNotLike(t.om) };
 }
+/* „Iese și mai bine dacă îmi spui: te gândești să-ți iei viața? Sună la…”: a văzut că e greu și a scris-o la întrebarea de la
+   coada planului. Acolo n-o citește nimeni la timp. */
+const hAskedIfSafe = (q) =>
+  typeof q === "string" &&
+  (hHelps(q) ||
+    /\b(?:sa ti iei viata|sa ti faci rau|sa mori|(?:esti|te simti) in siguranta|cineva te (?:loveste|bate|ameninta))\b/.test(
+      simplu(q),
+    ));
 const hAskJson = async (t, prompt, pics = []) => {
   try {
     const said = await S.sample.json(prompt, {
@@ -1012,7 +1135,8 @@ const hAskJson = async (t, prompt, pics = []) => {
       ...(pics.length ? { images: pics } : {}),
     });
     /* a văzut abia acum că omul e în pericol: merge pe același drum ca numerele scrise în loc de text */
-    if (hSaidDanger(said)) throw { code: "invalid_json", text: '{"pericol":true}' };
+    if (hSaidDanger(said) || hAskedIfSafe(said?.intreb))
+      throw { code: "invalid_json", text: '{"pericol":true}' };
     return said;
   } catch (err) {
     if (hSaidDanger(err?.text)) throw err;
@@ -1022,7 +1146,15 @@ const hAskJson = async (t, prompt, pics = []) => {
     throw err;
   }
 };
-const hBriefFor = (t, from, pics) => ({
+/* felul textului cerut, pe limba materialelor: după el se aleg hotărârile omului care țin aici */
+const H_PENTRU = {
+  clip: ["clip"],
+  film: ["film"],
+  poza: ["reclama-imagine", "poza-produs"],
+  pagina: ["pagina-produs", "pagina-acasa"],
+  reclama: ["reclama-text"],
+};
+const hBriefFor = (t, want, from, pics) => ({
   /* textul lui stă o singură dată în cerere, la <acum>; din cel lung se văd aici și faptele de mai jos */
   ask: hEnds(
     (from.now && !from.part ? t.om.replace(from.now, () => "[textul din acum]") : t.om) ||
@@ -1034,8 +1166,22 @@ const hBriefFor = (t, from, pics) => ({
   ...from,
   material: hAbout(t, false)?.txt || "",
   lessons: hLessons(t.om, INVATAT, 4),
+  /* întâi ce cere legea la un text ca ăsta, apoi ce e la zi despre locul unde apare */
+  lazi: [
+    ...new Set([
+      ...(from.stiut || []).map((id) => laziById.get(id)),
+      ...hLaZi(`${want.unde || ""} ${t.om}`, 5),
+    ]),
+  ]
+    .filter(Boolean)
+    .slice(0, 5),
+  despre: euPrompt(
+    `${want.ce || ""} ${want.despre || ""} ${want.unde || ""} ${t.om}`,
+    H_PENTRU[want.fel || want.de] || ["postare"],
+  ),
   pics: pics.length,
   azi: hToday(),
+  ziua: plZiGresita(t.om || "", plAzi(t.la)),
 });
 function hKeepWrote(t, W) {
   t.scris = W;
@@ -1048,16 +1194,31 @@ const hPicsBefore = (t) => {
   return last && (last.cate || last.poze) && !last.doc ? H.files.get(last.n)?.imgs || [] : [];
 };
 /* false: n-a ieșit niciun text, deci răspunde ca la o întrebare */
-async function hWrite(t, want, pics) {
+async function hWrite(t, want, pics, alese = []) {
   if (!pics.length) pics = await hSmall(hPicsBefore(t));
   const from = hTextNow(t, want),
     n = hDraftsFor(want);
   hWave(new Map(), { cap: "" });
   hWriting(t, 0, `Scriu ${n === 3 ? "trei" : n} ${de(n)}variante, fiecare din alt loc al minții…`);
-  const v = await hAskJson(t, hDraftPrompt(want, hBriefFor(t, from, pics)), pics),
-    D = hDrafts(v, { want, now: from.now, own: hMine(t), la: t.la });
+  const zi = hSiCe(t.om, alese).map((x) => x.id),
+    stiut = hStiut(alese, zi);
+  const v = await hAskJson(
+      t,
+      hDraftPrompt(want, hBriefFor(t, want, { ...from, stiut }, pics)),
+      pics,
+    ),
+    D = hDrafts(v, {
+      want,
+      now: from.now,
+      own: [hMine(t), hStiutSpus(stiut)].join("\n"),
+      la: t.la,
+    });
   if (!D.list.length) return false;
-  hKeepWrote(t, hWroteStart(want, from, D));
+  hKeepWrote(t, {
+    ...hWroteStart(want, from, D),
+    ...(zi.length ? { zi } : {}),
+    ...(stiut.length ? { stiut } : {}),
+  });
   await hWriteOn(t, pics);
   return true;
 }
@@ -1066,7 +1227,13 @@ async function hWriteOn(t, pics) {
   const { want, now, prev, vs, list } = W.rest,
     rival = vs ? now : "",
     own = hMine(t),
-    brief = () => hBriefFor(t, { now, prev, part: W.part, seen: W.seen, gone: W.gone }, pics),
+    brief = () =>
+      hBriefFor(
+        t,
+        want,
+        { now, prev, part: W.part, seen: W.seen, gone: W.gone, stiut: W.stiut },
+        pics,
+      ),
     keep = (next) => hKeepWrote(t, (W = next));
   delete t.nota;
   try {
@@ -1094,7 +1261,7 @@ async function hWriteOn(t, pics) {
     }
     hWriting(t, 3, "Îl citesc cu voce tare, ca omul care îl primește…");
     const texts = [W.main, ...W.more],
-      T = hTold(await hAskJson(t, hTellPrompt(want, brief(), texts, W.omul?.stop)), {
+      T = hTold(await hAskJson(t, hTellPrompt(want, { ...brief(), own }, texts, W.omul?.stop)), {
         texts,
         own,
         la: t.la,
@@ -1115,6 +1282,12 @@ async function hWriteOn(t, pics) {
           : "Textul de sus e bun de folosit, dar n-am apucat să-l compar cu celelalte și să-l repar."
     }`;
   }
+  /* o zi greșită pe afiș lasă sala goală: o spune pagina, din calendar */
+  const ziua = plZiGresita(t.om || "", plAzi(t.la));
+  /* și n-o mai spune o dată cine a citit textul */
+  if (ziua && W.miss)
+    W = { ...W, miss: W.miss.filter((x) => !PL_WRE.some((re) => simplu(x).search(re) >= 0)) };
+  if (ziua && !t.nota) t.nota = `${ziua} Verifică în text ziua și data, înainte să-l pui.`;
   hKeepWrote(t, W);
   t.legi = hWroteLaws(W);
   t.stare = "gata";
@@ -1233,7 +1406,10 @@ async function hFill(t, text, { imgs, video, links }) {
   hFileIn("#nVideo", video?.file);
   if (fmt === "clip") {
     put("#nKind", KINDS.some((k) => k[0] === t.sub) ? t.sub : "altul");
-    for (const x of document.querySelectorAll("input[name=plat]")) x.checked = true;
+    /* „clipul ăsta de TikTok”: se judecă după rețelele spuse de om; dacă n-a spus niciuna, după toate */
+    const nets = clipNets(t.cerere);
+    for (const x of document.querySelectorAll("input[name=plat]"))
+      x.checked = nets.includes(x.value);
     $("#nVidiq").checked = H.vq.has(t.n);
   } else {
     put("#nFKind", F_KINDS.some((k) => k[0] === t.sub) ? t.sub : "altul");
@@ -1463,7 +1639,8 @@ const hWhole = (t) => {
 /* ---------- încă o încercare: ce era rămâne până vine ceva mai bun ---------- */
 /* Cât ține o încercare nouă, mesajul poartă în `inainte` tot ce avea. Așa ajunge și în bază, deci nu se pierde nici dacă se
    închide pagina la mijloc. */
-const H_WORK = "spus legi doc minte nota local scris rupt motor cap nescris ramas".split(" ");
+const H_WORK =
+  "spus legi doc minte nota local scris idei treaba rupt motor cap nescris ramas".split(" ");
 function hSnap(t) {
   const has = ["gata", "oprit"].includes(t.stare) && !t.vorba;
   if (!has || !(t.doc || t.spus || t.scris || t.minte)) return null;
@@ -1628,7 +1805,7 @@ async function hRekind(t, fel) {
   if (hFmt(fel)) delete t.ajutor;
   for (const k of [
     ...H_WORK,
-    ..."alege despre scurtat vq cerere scurt tot vorba refuzat si".split(" "),
+    ..."alege despre scurtat vq cerere scurt tacut tot vorba refuzat si".split(" "),
   ])
     delete t[k];
   Object.assign(t, {
@@ -1653,13 +1830,19 @@ async function hRekind(t, fel) {
 }
 async function hAgain(t) {
   if (H.live.has(t.n)) return;
-  const was = hSnap(t);
-  for (const k of "spus legi nota alege local scurt rupt refuzat motor cap nescris ramas".split(
+  const was = hSnap(t),
+    /* o campanie oprită la mijloc merge mai departe din ce are gata */
+    gata = hTreabaOf(t)?.continua ? t.treaba : null;
+  for (const k of "spus legi idei treaba nota alege local scurt tacut rupt refuzat motor cap nescris ramas".split(
     " ",
   ))
     delete t[k];
-  Object.assign(t, { stare: "lucreaza", ...(was ? { inainte: was } : {}) });
-  H.live.set(t.n, { txt: t.scris ? "Continui de unde a rămas…" : "Mai încerc o dată…" });
+  Object.assign(t, {
+    stare: "lucreaza",
+    ...(gata ? { treaba: gata } : {}),
+    ...(was ? { inainte: was } : {}),
+  });
+  H.live.set(t.n, { txt: t.scris || gata ? "Continui de unde a rămas…" : "Mai încerc o dată…" });
   hDraw();
   await hHandle(t);
 }

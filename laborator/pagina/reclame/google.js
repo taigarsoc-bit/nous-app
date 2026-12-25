@@ -720,6 +720,53 @@ function readSet(v, ctx) {
     at: new Date().toISOString(),
   };
 }
+/* ce stă pe lângă reclamă: texte scurte (s) și linkuri, cu nume (t) și două rânduri (d) */
+const G_BESIDE = { s: 25, t: 25, d: 35 };
+/* Ce nu încape, ce repetă un titlu sau ce spune ceva nescris de autor cade fără nicio vorbă: sunt în plus, nu lipsesc nimănui. */
+function readBeside(v, ctx, R) {
+  const { doc } = ctx,
+    src = adSource(doc),
+    known = gKnown(doc),
+    /* faptul poate fi și într-un titlu, că se văd doar trei; rândul copiat, nu */
+    set = [...R.main.set.t, ...R.main.set.d].map((x) => flatR(x.t)),
+    seen = [],
+    good = (raw, max) => {
+      const t = gClean(txtOf(raw) || "").replace(/[.\s]+$/, "");
+      return t &&
+        gLen(t) <= max &&
+        !gOdd(t, "t", known).hard.length &&
+        !newInAd(src, t).any &&
+        !adEarly(ctx, t).length &&
+        !gUnfair(doc, t, "t").length
+        ? t
+        : "";
+    },
+    fresh = (t) => t && !set.includes(flatR(t)) && !seen.some((y) => gSame(y, t)) && seen.push(t),
+    short = (Array.isArray(v?.scurte) ? v.scurte : [])
+      .slice(0, 12)
+      .map((x) => good(x, G_BESIDE.s))
+      .filter(fresh)
+      .slice(0, 6),
+    links = (Array.isArray(v?.linkuri) ? v.linkuri : [])
+      .slice(0, 10)
+      .filter(isObj)
+      .map((x) => {
+        const d = (Array.isArray(x.d) ? x.d : []).slice(0, 2).map((t) => good(t, G_BESIDE.d));
+        return {
+          t: good(x.t, G_BESIDE.t),
+          /* Google cere amândouă rândurile sau niciunul */
+          d: d.length === 2 && d.every(Boolean) ? d : [],
+          page: cut(txtOf(x.pagina) || "", 90),
+        };
+      })
+      .filter((x) => fresh(x.t))
+      .slice(0, 6);
+  /* de la două în sus: unul singur nu apare */
+  return {
+    short: short.length > 1 ? short : [],
+    links: links.length > 1 ? links : [],
+  };
+}
 /* rândurile venite la a doua cerere intră după cele dintâi, deci fixările rămân la locul lor; ale autorului, la urmă */
 function growSet(R, v, ctx) {
   const { set } = R.main;

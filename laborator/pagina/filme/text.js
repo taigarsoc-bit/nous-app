@@ -1031,6 +1031,11 @@ function filmClock(F, dur) {
   };
 }
 const YT = "YouTube Help (support.google.com/youtube), citit pe 22 dec. 2026";
+/* manualul scris de un creator uriaș pentru echipa lui; singura sursă scrisă, cu minute, despre filme lungi */
+const F_MANUAL = {
+  link: "https://gwern.net/doc/economics/advertising/2024-mrbeast-howtosucceedinmrbeastproduction.pdf",
+  citit: "2026-12-25",
+};
 const Y_META = {
   y1: {
     name: "Începe direct, cu subiectul",
@@ -1047,8 +1052,9 @@ const Y_META = {
     name: "Deschiderea e scurtă (până la primul capitol, cel mult 75 de secunde)",
     bad: "Deschiderea e prea lungă",
     ev: "practică",
-    src: "practică; pragul de 75 de secunde e o regulă de mână.",
-    why: "Deschiderea trebuie doar să pună întrebarea și să pornească filmul.",
+    src: "practică; pragul de 75 de secunde e o regulă de mână. Manualul de producție al unui creator uriaș (2024): din 60 de milioane de oameni care au apăsat pe un film, 21 de milioane au plecat în primul minut.",
+    ...F_MANUAL,
+    why: "De obicei, primul minut pierde cei mai mulți oameni. În el arăți că filmul se ține de titlu, pui întrebarea și pornești.",
     fix: "Scurteaz-o la cel mult 75 de secunde: întrebarea, apoi primul capitol.",
   },
   y3: {
@@ -1081,7 +1087,7 @@ const Y_META = {
     name: "Fără suspans gol și fără „nu e X, e Y” în lanț",
     bad: "Are suspans gol sau „nu e X, e Y” în lanț",
     ev: "practică",
-    src: "practica editorilor; nemăsurat",
+    src: "practica editorilor. La clipurile scurte ale unui singur om, după primele secunde s-a plecat mai repede la o promisiune goală decât la un fapt spus simplu: un semn. Pe filme lungi, nemăsurat.",
     why: "„Și asta nu e tot” promite fără să spună nimic, iar „nu e X, e Y” repetat sună a text făcut de o mașină.",
     fix: "Spune direct ce urmează, în loc de „și asta nu e tot”.",
   },
@@ -1097,7 +1103,8 @@ const Y_META = {
     name: "Fără semne de final înainte de capăt",
     bad: "Sună a final înainte de capăt",
     ev: "practică",
-    src: "practica creatorilor; nemăsurat",
+    src: "practică. Manualul de producție al unui creator uriaș (2024): „Nu da niciodată de înțeles că vine finalul, decât ca să crească așteptarea pentru plată” (tradus de noi).",
+    ...F_MANUAL,
     why: "O frază care sună a sfârșit îi spune omului că a primit tot.",
     fix: "Scoate fraza care sună a încheiere sau mut-o la sfârșit.",
   },
@@ -1107,7 +1114,7 @@ const Y_META = {
     ev: "practică",
     src:
       YT +
-      ", „Spam Policy”: „It’s okay to ask viewers to like, comment, or subscribe”, dar nu în schimbul unor premii. Locul și numărul lor sunt practică.",
+      ", „Spam Policy”: „It’s okay to ask viewers to like, comment, or subscribe”, dar nu în schimbul unor premii. Locul și numărul lor sunt practică; la clipurile scurte ale unui singur om, la o cerere pusă în mijlocul poveștii s-a plecat mai repede decât la o frază obișnuită, iar în ultimele secunde diferența aproape a dispărut: un semn.",
     why: "O cerere în primul minut întrerupe exact când omul se hotărăște dacă rămâne.",
     fix: "Las-o o singură dată, după ce ai dat ceva bun, nu în primul minut.",
   },
@@ -1135,17 +1142,19 @@ const Y_META = {
     name: "O întrebare mare, pusă în primul minut",
     bad: "Nu are o întrebare mare la început",
     ev: "practică",
-    src: "practica documentarelor. În atlasul Nous: că ții minte mai bine ce a rămas neterminat (Zeigarnik) n-a ținut la replicare; că omul reia ce i-a fost întrerupt (Ovsiankina) a ținut, dar la sarcini, nu la filme.",
+    src: "practica documentarelor. Hsiung și colab., PNAS, 2023: 2.043 de oameni s-au uitat, câte 20–30 de secunde, la desene făcute linie cu linie. Cei mai curioși au ales mai des să continue, iar cine ghicise deja desenul s-a oprit mai des. În atlasul Nous: că ții minte mai bine ce a rămas neterminat (Zeigarnik) n-a ținut la replicare; că omul reia ce i-a fost întrerupt (Ovsiankina) a ținut, dar la sarcini, nu la filme.",
+    link: "https://doi.org/10.1073/pnas.2301974120",
+    citit: "2026-12-25",
     why: "O singură întrebare, la care omul vrea răspunsul, leagă toate capitolele între ele.",
     fix: "Pune în primul minut o singură întrebare, la care răspunzi spre final.",
   },
   y13: {
-    name: "Răspunsul întreg vine târziu (după 60% din film)",
+    name: "Răspunsul întreg vine târziu (după jumătatea filmului)",
     bad: "Răspunsul întreg vine prea devreme",
     ev: "practică",
-    src: "practică; pragul de 60% e o regulă de mână.",
+    src: "practică; pragul de jumătate e o regulă de mână, nemăsurată pe filme lungi. Înainte era 60%, dar la clipurile scurte cele foarte văzute s-au deosebit de celelalte la jumătate, nu la 60%: un semn slab.",
     why: "După răspuns, omul nu mai are de ce să stea.",
-    fix: "Mută răspunsul în ultima parte a filmului și lasă până acolo doar indicii.",
+    fix: "Mută răspunsul întreg după jumătate și lasă până acolo indicii și răspunsuri mici. Dacă îl dai devreme, deschide pe loc o întrebare mai mare.",
   },
   y14: {
     name: "Capitolele se termină cu ceva deschis sau cu o urmare",
@@ -1227,12 +1236,12 @@ const Y_META = {
     fix: G_META.g5.fix,
   },
   y23: {
-    name: "Sursele se aud",
-    bad: "Nu se aude de unde știi",
+    name: "Se spune sau se vede de unde știi",
+    bad: "Nu se spune de unde știi",
     ev: "practică",
-    src: "practica documentariștilor",
+    src: "practica documentariștilor. La clipurile scurte ale unui singur om, la vorba despre metodă („am căutat, am numărat”) s-a plecat mai repede decât la faptul spus simplu: un semn. Pe filme lungi, nemăsurat.",
     why: "„Povestește X” e cinstit și sună mai viu; un lucru spus ca sigur și greșit strică tot filmul.",
-    fix: "Spune sursa cu voce, chiar lângă faptul important.",
+    fix: "Lângă faptul important, spune sursa ca pe un om care povestește („paznicul povestește că…”) sau scrie-o pe ecran.",
   },
   y24: {
     name: "Afirmațiile riscante au temei",
@@ -1262,15 +1271,16 @@ const Y_META = {
     fix: G_META.g13.fix,
   },
   y27: {
-    name: "Finalul lasă un gând și duce la alt film",
-    bad: "Finalul nu lasă un gând și nu duce la alt film",
+    name: "Finalul lasă ceva în minte, nu rezumă și duce la alt film",
+    bad: "Finalul rezumă, nu lasă nimic în minte sau nu duce la alt film",
     ev: "practică",
     src:
-      "practică. " +
+      "practică. Manualul de producție al unui creator uriaș (2024): filmul se termină brusc, după o plată bună. E felul lui de lucru, nemăsurat pe alte filme. " +
       YT +
       ", „Add end screens to videos”: ecranul de final se pune pe ultimele 5–20 de secunde.",
+    ...F_MANUAL,
     why: "Cine a ajuns la capăt e gata să mai vadă unul; dacă nu-i spui care, pleacă.",
-    fix: "Încheie cu un gând și spune ce film urmează.",
+    fix: "Oprește-te pe o imagine, un fapt, un lucru de făcut sau o întrebare care îl privește pe om, fără „deci” și fără rezumat. Peste ea vine ecranul cu alt film.",
   },
   y28: {
     name: "Faptele căutate pe internet nu sunt contrazise",
@@ -1290,6 +1300,14 @@ const F_START = [
   "in documentarul de azi",
   "in documentarul asta",
   "in acest documentar",
+  "buna si bine v am",
+  "buna si bine v ati",
+  "buna si bine te am",
+  "buna si bine te ai",
+  "buna si bine ai",
+  "buna si bine ati",
+  "bine v am regasit",
+  "bine te am regasit",
   "bun venit pe canal",
   "bine ai venit pe canal",
   "bine ati venit pe canal",
@@ -1724,5 +1742,5 @@ const LOVESTE_F = `CUM LOVEȘTE UN FILM (asta contează cel mai mult; restul reg
 - O singură întrebare, cea la care răspunde filmul, pusă când îl mănâncă deja s-o afle. Uneori nici nu trebuie pusă: se aude singură. Răspunsul nu-l dai.
 - Ce-l privește pe el are nume: cuptorul lui, drumul lui, copilul lui; nu „noi toți”.
 - Propozițiile sunt de spus cu voce: una mai lungă, apoi una scurtă. Cea mai scurtă stă unde doare. Omul le aude o singură dată: la fiecare „ea”, „a mea”, „acolo” știe pe loc despre cine și ce vorbești.
-- Finalul nu rezumă filmul. Lasă un lucru pe care omul îl vede și mâine (un obiect, un loc, o vorbă din film) și, dacă a venit să învețe ceva, ce face cu lucrul acela. Dacă filmul s-a terminat deja frumos cu o propoziție înainte, câteva cuvinte ajung.
+- Finalul nu rezumă filmul și nu anunță că se termină („deci”, „asta a fost”, „în încheiere”). Lasă un lucru pe care omul îl vede și mâine (un obiect, un loc, o vorbă din film) și, dacă a venit să învețe ceva, ce face cu lucrul acela. Dacă filmul s-a terminat deja frumos cu o propoziție înainte, câteva cuvinte ajung.
 - Vorbești ca autorul, cu vorbele lui, cu „tu” sau cu „voi”, cum zice și el: fără adjective mari, fără „nu e X, e Y”, fără „nu o să-ți vină să crezi”, fără morală.`;

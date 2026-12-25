@@ -80,7 +80,7 @@ export const batchMemory: Entry[] = [
     limits:
       "Meta-analiza e pe recall verbal. Studiul din 2008 e pe 32 de fapte obscure, online, cu abandon mai mare la intervalele lungi. Pauzele interpolate din spline sunt aproximări ale autorilor. Un studiu cu 43 de participanți nu închide retenția de peste o lună.",
     tags: ["spatiere", "spacing", "cepeda", "pashler", "pauza", "2006", "2008", "practica distribuita"],
-    related: ["memorie-context", "protocol-lally", "obicei"],
+    related: ["memorie-context", "protocol-lally", "obicei", "clipuri-legate"],
     protocols: [
       {
         cite: "Cepeda et al., Psychol. Bull., 2006, masat față de spațiat",

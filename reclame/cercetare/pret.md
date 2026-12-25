@@ -1,6 +1,6 @@
 # Prețul și oferta
 
-Cercetare făcută pe 22 decembrie 2026 pentru filtrul de reclame. 14 reguli și 10 mituri. Citatele sunt în limba sursei. Ce înseamnă etichetele și cum se folosesc: [README.md](README.md).
+Cercetare făcută pe 22 decembrie 2026 pentru filtrul de reclame, completată pe 25 decembrie. 14 reguli și 10 mituri. Citatele sunt în limba sursei. Ce înseamnă etichetele și cum se folosesc: [README.md](README.md).
 
 ## Regulile
 
@@ -28,7 +28,7 @@ Costul apărut la final îl face pe om să plătească mai mult decât voia sau 
 Oamenii plătesc mai mult când cifra tăiată e mai mare. De aceea o cifră inventată îi înșală de-a dreptul.
 
 - **Cum verifici** (confirmă omul): Pentru fiecare preț tăiat, proprietarul arată istoricul de preț. Trece dacă cifra tăiată este cel mult egală cu cel mai mic preț practicat în cele 30 de zile dinaintea reducerii. Codul verifică apoi procentul: (preț tăiat − preț nou) / preț tăiat; cel afișat nu poate fi mai mare. Pică dacă nu există istoric sau dacă apare «valoare X lei» fără nicio vânzare la X.
-- **Limite:** Cei 77 de cenți vin din datele unui singur lanț de outlet, nu dintr-un test. Cine îți știe prețurile e mai greu de mișcat. Nu știm din aceste surse cât aduce, în lei, o reducere cinstită la un magazin mic.
+- **Limite:** Cei 77 de cenți vin din datele unui singur lanț de outlet, nu dintr-un test. Cine îți știe prețurile e mai greu de mișcat. Nu știm din aceste surse cât aduce, în lei, o reducere cinstită la un magazin mic. La o ofertă care se repetă în fiecare săptămână nu mai ai ce tăia: spui doar prețul zilei.
 - **Nu așa:** Preț urcat câteva zile ca reducerea să pară mare. «Preț recomandat» pe care nu l-a cerut nimeni. Când oamenii află, îl socotesc pe vânzător necinstit, iar în UE practica e interzisă.
 - **Legi din Nous:** `ancorare`, `prospect`
 - **Surse:**
@@ -123,6 +123,7 @@ Un prag îi face pe unii să mai adauge ceva în coș. Alții renunță, iar tra
   - [Shehu, Papies & Neslin, «Free Shipping Promotions and Product Returns», Journal of Marketing Research 57(4), 2020](https://research-api.cbs.dk/ws/files/67886147/edlira_shehu_et_al_free_shipping_promotions_and_product_returns_acceptedversion.pdf); 760.395 de clienți în testul de teren. Livrarea gratuită fără prag a crescut cumpărările și retururile. În calculul autorilor, volumul comenzilor a urcat cu 11%, iar profitul a scăzut cu 0,7%. „higher product returns and lost shipping revenue render these promotions unprofitable”
   - [Lewis, Singh & Fay, «Nonlinear Shipping and Handling Fees», Marketing Science 25(1), 2006 (citit rezumatul)](https://ideas.repec.org/a/inm/ormksc/v25y2006i1p51-64.html); un magazin online cu multe variante de taxe. Livrarea gratuită, cu sau fără prag, a adus vânzări în plus, dar la acel magazin nu a fost profitabilă. „consumers are very sensitive to shipping charges and that shipping fees influence order incidence and basket size”
   - [Browne & Swarbrick Jones, «What works in e-commerce», Qubit, 2017 (sursă din industrie, metodă verificată de PwC)](https://gwern.net/doc/economics/advertising/2017-browne.pdf); 65 de variante testate. Mesajele despre livrare gratuită au avut în medie −0,2% venit pe vizitator, cu interval între −0,8% și 0,4%: practic zero. „free delivery: treatments that offer or message free delivery”
+  - [Cargus și iVox, sondaj, februarie 2026](https://www.cargus.ro/en/blog/how-romanians-shop-online-2026-price-delivery-experience/); 1.013 români, mai ales din orașe. Aproape 38% spun că mai pun ceva în coș ca să ajungă la livrarea gratuită; 66% renunță când produsul li se pare prea scump. Sunt vorbe, nu cumpărături.
 
 ### Când arăți rata, pune lângă ea, la fel de vizibil: prețul întreg, numărul de rate, totalul de plată și costul creditului.
 
@@ -131,7 +132,7 @@ Un prag îi face pe unii să mai adauge ceva în coș. Alții renunță, iar tra
 Oamenii se uită la rata lunară și scapă din vedere totalul. Ratele cresc vânzările, dar pe unii îi împing la datorii.
 
 - **Cum verifici** (se numără): Dacă apare «lei/lună», «rate», «plătești în 3» sau «4 plăți», caută în același bloc: prețul cu plata pe loc, numărul de rate, suma totală, costul creditului (dobândă, comisioane, DAE sau «0 lei cost»). Verifică: avans + rată × număr de rate = total. Trece cu toate patru și cu totalul scris cel puțin la fel de mare ca rata. Pică dacă lipsește totalul sau calculul nu se potrivește.
-- **Limite:** Cât cresc vânzările depinde de magazin: 6% la unul, 20% la altul. Despre datorii studiile se împart, unele găsesc necazuri, altele nu. Un credit fără dobândă și fără alte costuri e scutit de exemplul întreg (OUG 50/2010, art. 2, lit. c).
+- **Limite:** Cât cresc vânzările depinde de magazin: 6% la unul, 20% la altul. Despre datorii studiile se împart, unele găsesc necazuri, altele nu. Un credit fără dobândă și fără alte costuri e scutit de exemplul întreg (OUG 50/2010, art. 2, lit. c). „Plătești mai târziu” e și ea o ofertă: condițiile se găsesc ușor, împreună cu faptul că omul poate fi refuzat după o verificare.
 - **Nu așa:** «Doar 49 lei!» cu «pe lună» scris mic. Rate împinse la cumpărături de zi cu zi sau către oameni strâmtorați. Reclamă care promite că ratele îți cresc nivelul de trai.
 - **Legi din Nous:** `incadrare`, `varf-final`
 - **Surse:**
@@ -142,7 +143,8 @@ Oamenii se uită la rata lunară și scapă din vedere totalul. Ratele cresc vâ
   - [Guttman-Kenney & Zhang, «Buy Now, Pay Later: Academic Insights and Open Policy Questions», 2026](https://arxiv.org/pdf/2609.09323); trecere în revistă a studiilor. Ratele cresc clar cheltuielile. Despre datorii, studiile se împart: unii oameni sunt ajutați, alții ajung în dificultate. „BNPL is neither clearly good nor clearly bad for consumers”
   - [OUG 50/2010 privind contractele de credit pentru consumatori, art. 2, 8 și 9; copie neoficială, citită la 22 decembrie 2026](https://legeaz.net/oug-50-2010-actualizata-ordonanta-creditelor/art-9-informatii-standard-care-trebuie-incluse-in-publicitate-informatii-si-practici-preliminare-incheierii-contractului-de-credit). Legea românească cere un exemplu întreg (dobânda, DAE, suma, durata, ratele și totalul) în orice reclamă la un credit, nu doar în cea cu cifre. „Orice formă de publicitate referitoare la contractele de credit trebuie să cuprindă informaţii potrivit prevederilor prezentei secţiuni”
   - [OUG 52/2016 privind creditele pentru bunuri imobile, art. 7; copie neoficială, citită la 22 decembrie 2026](https://legeaz.net/monitorul-oficial-727-2016/oug-56-2016-privind-creditele-imobiliare). La creditele pentru case cere același exemplu și un avertisment scurt despre riscuri. „în orice formă de publicitate, creditorii includ o avertizare concisă şi proporţionată privind riscurile specifice asociate contractelor de credit”
-  - [Directiva (UE) 2023/2225 privind creditele de consum, art. 8 și 48](https://publications.europa.eu/resource/celex/32023L2225). Reclama la credit poartă un avertisment. Dacă dă cifre, arată și costul, durata, suma totală și ratele. Statele UE aplică regulile din 20 noiembrie 2026. „„Atenție! Banii împrumutați costă bani” sau o formulare echivalentă”. În legea românească n-am găsit-o la 22 decembrie 2026; pe 30 ianuarie 2026, Comisia deschisese [o procedură împotriva României](https://adevarul.ro/economie/creditele-de-consum-aduc-romania-in-vizorul-2504881.html), fiindcă nu o trecuse în lege.
+  - [Directiva (UE) 2023/2225 privind creditele de consum, art. 8 și 48](https://publications.europa.eu/resource/celex/32023L2225). Reclama la credit poartă un avertisment. Dacă dă cifre, arată și costul, durata, suma totală și ratele. Statele UE aplică regulile din 20 noiembrie 2026. „„Atenție! Banii împrumutați costă bani” sau o formulare echivalentă”. În legea românească n-am găsit-o nici la 25 decembrie 2026; pe 30 ianuarie 2026, Comisia deschisese [o procedură împotriva României](https://adevarul.ro/economie/creditele-de-consum-aduc-romania-in-vizorul-2504881.html), fiindcă nu o trecuse în lege.
+  - [Curtea de Justiție a UE, C-100/24 bonprix, 15 mai 2025](https://publications.europa.eu/resource/celex/62024CJ0100). Un avantaj de plată pus în reclamă e ofertă promoțională.
 
 ### La abonament, scrie lângă preț cât iei, cât de des, când începe plata întreagă și cum se oprește. Oprirea are cel mult tot atâția pași cât pornirea.
 
@@ -318,4 +320,4 @@ CITATE. Citatele din câmpul «says» au fost comparate cu textul sursei, cu un 
 
 LEGE. Am citit doar textele UE, în română, de la Oficiul pentru Publicații: Directivele 98/6, 2005/29, 2011/83, 2023/2225 și cauza C-330/23. Versiunile consolidate au scop informativ. Dintre legile românești, aici am citit doar ce ține de rate și credite (OUG 50/2010 și OUG 52/2016, copii neoficiale); restul, cu tot cu butonul de retragere cerut din 19 iunie 2026, e în [lege.md](lege.md).
 
-BANI. Aproape toate sumele sunt în dolari sau euro; niciun test citit nu e în lei.
+BANI. Aproape toate sumele sunt în dolari sau euro; niciun test citit nu e în lei. Singura cifră din România e un sondaj despre livrarea gratuită.

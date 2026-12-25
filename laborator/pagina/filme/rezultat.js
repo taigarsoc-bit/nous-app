@@ -19,9 +19,9 @@ const evCls = (t) =>
         ? "ok"
         : "";
 const naOf = (A) => (Array.isArray(A.rules) ? A.rules : []).filter((r) => isObj(r) && r.na).length;
-const naTxt = (n) =>
+const naTxt = (n, w = "filmul") =>
   n
-    ? `${n === 1 ? "O regulă nu se aplică" : `${n} ${de(n)}reguli nu se aplică`} la filmul ăsta și nu intră la socoteală.`
+    ? `${n === 1 ? "O regulă nu se aplică" : `${n} ${de(n)}reguli nu se aplică`} la ${w} ăsta și nu intră la socoteală.`
     : "";
 function secScoreF(doc, live) {
   const A = isObj(doc.analysis) ? doc.analysis : {};
@@ -152,7 +152,9 @@ function secMapF(doc, live) {
     p
       ? `<span style="left:${ps(p)}%;transform:translateX(-${ps(p)}%)">${l} ${mmss(C.at(p))}</span>`
       : "";
-  const no = (k) => M.miss?.includes(k);
+  const no = (k) => M.miss?.includes(k),
+    tops = M.peaks || [],
+    flat = flatOf(M, F);
   return `${M.miss?.length ? halfNote(doc, live, `Harta e incompletă: ${CUT_F}. Lipsesc sau nu sunt complete: ${M.miss.map((k) => MAP_MISS[k]).join(", ")}.`) : ""}<div class="tl" aria-hidden="true">${F.parts
     .map((p, i) => {
       const c = M.ch[i],
@@ -160,11 +162,18 @@ function secMapF(doc, live) {
       return `<i class="${k}" style="flex:${Math.max(1, Math.round(C.end(p.to) - C.at(p.from)))} 1 0">${i + 1}</i>`;
     })
     .join("")}</div>
- <div class="tlm">${mark(M.q?.p, "întrebarea")}</div><div class="tlm">${mark(M.a?.p, "răspunsul")}</div>
- <p class="small">Fiecare bucată e un capitol, cât ține de lung. Portocaliu: se închide fără nimic deschis, deci e un loc bun de plecat. Minutele sunt ${C.real ? "întinse pe durata adevărată a filmului" : `socotite la ${FILM_WPM} de cuvinte pe minut`}.</p>
+ <div class="tlm">${mark(M.q?.p, "întrebarea")}</div><div class="tlm">${mark(M.a?.p, "răspunsul")}</div>${tops.length ? `<div class="tlm" aria-hidden="true">${tops.map((x) => `<span style="left:${ps(x.p)}%;transform:translateX(-${ps(x.p)}%)">▲</span>`).join("")}</div>` : ""}
+ <p class="small">Fiecare bucată e un capitol, cât ține de lung. Portocaliu: se închide fără nimic deschis, deci e un loc bun de plecat.${tops.length ? " ▲ arată clipele foarte tari." : ""} Minutele sunt ${C.real ? "întinse pe durata adevărată a filmului" : `socotite la ${FILM_WPM} de cuvinte pe minut`}.</p>
  <p><b>Întrebarea care ține filmul:</b> ${M.q?.p ? `${esc(M.q.t || F.sents[M.q.p - 1])} <span class="small">(${esc(whenF(doc, M.q.p))})</span>` : no("intrebare") ? "n-a apucat să vină." : "nu are una. Un film lung fără o întrebare mare e o listă de capitole."}</p>
  ${M.q?.p ? `<p><b>Răspunsul întreg:</b> ${M.a?.p ? `${esc(M.a.t || F.sents[M.a.p - 1])} <span class="small">(${esc(whenF(doc, M.a.p))}, la ${Math.round(C.pos(M.a.p) * 100)}% din film)</span>` : no("raspuns") ? "n-a apucat să vină." : "nu vine."}</p>` : ""}
  ${M.miza?.p ? `<p><b>Ce-l privește pe cel care se uită:</b> ${esc(M.miza.t || "")} <span class="small">(${esc(whenF(doc, M.miza.p))})</span></p>` : ""}
+ ${
+   tops.length
+     ? `<p><b>Clipele foarte tari:</b> ${tops.map((x) => `${esc(x.t)} <span class="small">(${mmss(C.at(x.p))})</span>`).join("; ")}.</p>`
+     : Array.isArray(M.peaks)
+       ? "<p><b>Clipele foarte tari:</b> n-am găsit niciuna. Caută în film o răsturnare, o descoperire sau o încercare care nu iese și las-o să se vadă.</p>"
+       : ""
+ }${flat ? `<p class="small">Cea mai lungă bucată fără una: ${mmss(flat.a)}–${mmss(flat.b)}.${flat.long ? " E mult: adu acolo o clipă tare care e deja în film, nu răspunsul, sau scurtează drumul până la ea. Un creator uriaș pune una pe la un sfert din film și alta înainte de jumătate; e practica lui, nu un studiu." : ""}</p>` : ""}
  ${(() => {
    const L = F.parts
      .map((p, i) => i)
@@ -498,6 +507,18 @@ function chaptersText(doc) {
   };
   return o.map((x) => `${f(x.t)} ${x.n}`);
 }
+/* Ce s-a schimbat de curând la YouTube și contează abia la publicare. Regulile despre Shorts nu sunt pentru un film lung. */
+const laZiYt = () => {
+  const L = laziFor(["film"], ["youtube"], ["la-publicare"], 40)
+    .filter((x) => x.tema.includes("youtube") && !/shorts/i.test(x.titlu))
+    .slice(0, 6);
+  return L.length
+    ? `<details><summary>La zi, înainte să publici (${L.length})</summary><ul class="lessons">${L.map(
+        (x) =>
+          `<li><b>${esc(x.titlu)}.</b> ${esc(x.fa)} <span class="small">(${esc(LAZI_SIGUR[x.sigur])}, citit la ${esc(lzZi(x.citit))}${lzVechi(x) ? "; poate s-a schimbat" : ""})</span></li>`,
+      ).join("")}</ul></details>`
+    : "";
+};
 function secYt(doc, live) {
   const L = chaptersText(doc),
     P = doc.analysis?.pack;
@@ -505,7 +526,7 @@ function secYt(doc, live) {
   const txt = (P?.desc ? P.desc + "\n\n" : "") + (L.length >= 3 ? L.join("\n") : "");
   return `${L.length >= 3 ? `<p class="small">Capitolele merg în descriere exact așa: primul la 00:00, cel puțin trei, fiecare de cel puțin 10 secunde.${F.clock.real ? " Minutele sunt întinse pe durata filmului, deci verifică-le după montaj." : ` <b>Minutele sunt socotite din textul tău de acum.</b>${((d) => (Math.abs(d) >= 5 ? ` Cu textul nou, spre final vin cu cam ${mmss(Math.abs(d))} mai ${d > 0 ? "devreme" : "târziu"}.` : ""))((fnum(doc.analysis?.rewrite?.secsBefore) || 0) - (fnum(doc.analysis?.rewrite?.secs) || 0))} După montaj, scrie durata adevărată în formular sau pune-le de mână.`}</p>` : '<p class="small">Pentru capitole în descriere îți trebuie cel puțin trei titluri de capitol.</p>'}
  ${txt ? `<pre class="yt" id="ytText">${esc(txt)}</pre><div class="row"><button class="ghost" data-copy-film="yt" data-slug="${esc(doc.slug)}">Copiază descrierea și capitolele</button><span class="small" data-copy-msg></span></div>` : ""}
- <ul class="lessons"><li>Dacă filmul are scene realiste făcute cu AI (oameni sau locuri adevărate, întâmplări care n-au fost filmate), la încărcare bifezi „AI use”. YouTube cere asta și scrie că eticheta singură nu-ți micșorează publicul.</li><li>YouTube oprește canalele care scot pe bandă filme aproape la fel, cu aceeași muzică, imagini repetate făcute cu AI și un text citit peste ele. Fiecare film trebuie să aducă ceva nou și ceva al tău.</li><li>Pune ecranul de final pe ultimele 5–20 de secunde, cu filmul următor. În script lasă-le libere.</li><li>Rata de clic se compară cu filmele tale, după ce s-au strâns destule afișări. La jumătate dintre canale și filme e între 2% și 10%.</li></ul><p class="small">Din ${esc(YT)}: „Video Chapters”, „Disclosing use of GenAI content”, „Spam Policy”, „Add end screens to videos”, „Impressions & click-through-rate FAQs”.</p>`;
+ <ul class="lessons"><li>Dacă filmul are scene realiste făcute cu AI (oameni sau locuri adevărate, întâmplări care n-au fost filmate), la încărcare bifezi „AI use”. YouTube cere asta și scrie că eticheta singură nu-ți micșorează publicul. Legea europeană cere să afle și cel care se uită. La un documentar sau la alt film care informează, scrii pe imagine, chiar la scena aceea; la unul vădit artistic ajunge s-o spui în descriere și în genericul de început.</li><li>YouTube oprește canalele care scot pe bandă filme aproape la fel, cu aceeași muzică, imagini repetate făcute cu AI și un text citit peste ele. Fiecare film trebuie să aducă ceva nou și ceva al tău.</li><li>Pune ecranul de final pe ultimele 5–20 de secunde, cu filmul următor. În script lasă-le libere.</li><li>Rata de clic se compară cu filmele tale, după ce s-au strâns destule afișări. La jumătate dintre canale și filme e între 2% și 10%.</li></ul><p class="small">Din ${esc(YT)}: „Video Chapters”, „Disclosing use of GenAI content”, „Spam Policy”, „Add end screens to videos”, „Impressions & click-through-rate FAQs”. Mențiunea pe film: Comisia Europeană, Orientări privind art. 50 din Regulamentul IA, C/2026/6005, și Codul de bune practici, Angajamentul 3.</p>${laZiYt()}`;
 }
 
 /* ---------- după publicare: cifrele de la YouTube și unde cade linia ---------- */
@@ -1488,7 +1509,7 @@ async function rerunFilm(src, mode) {
       if (!(A.rules || []).some((r) => r.by === "text")) stepRulesF(ctx);
       /* analizele mai vechi puneau aici și surse fără link, iar de aici ajungeau la sfaturi */
       webRule(ctx);
-      await Promise.all([has("map") ? stepMapF(ctx) : 0, has("judge") ? stepJudgeF(ctx) : 0]);
+      await readFilm(ctx, has("map"), has("judge"));
       await ctx.keep();
       await Promise.all([
         has("psych")

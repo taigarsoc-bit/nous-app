@@ -39,7 +39,7 @@ export const part9: Entry[] = [
     recognize:
       "Dacă fișa nu spune ce s-a întâmplat la replicare, nu ai un mecanism. Ai un număr norocos.",
     design:
-      "Învață mărimea care a supraviețuit, nu steaua din articolul întâi. Cere preregistrarea când decizia contează.",
+      "Învață mărimea care a rămas după refacere, nu pe cea din primul articol. Când citești „crește vânzările cu 30%”, întreabă dacă a mai încercat cineva, plănuiește cu mai puțin de jumătate din câștigul promis și fă proba ta.",
     refuse: "Nu vinde un efect de laborator din 1996 ca pe o constantă a omului.",
     limits:
       "36% nu înseamnă că 64% din psihologie e fals. Înseamnă că pragul de semnificație, singur, nu călătorește. Unele eșecuri sunt de protocol, nu de idee.",
@@ -50,6 +50,7 @@ export const part9: Entry[] = [
       "protocol-mituri",
       "castigatori-intamplatori",
       "blestemul-castigatorului",
+      "departe-si-abstract",
     ],
     protocols: [
       {
@@ -655,6 +656,13 @@ export const part9: Entry[] = [
           "Bunăstare +0,09 SD. Cam o oră pe zi eliberată. Mai puține știri, mai puțină polarizare pe evenimente. Disponibilitatea de a plăti după, până la −14%.",
         status: "mic",
       },
+      {
+        cite: "Allcott et al., American Economic Journal: Economic Policy, 2026",
+        n: "19.857 de utilizatori de Facebook și 15.585 de Instagram",
+        result:
+          "Șase săptămâni fără Facebook: starea mai bună cu 0,060 abateri; fără Instagram, cu 0,041. Comparați cu oameni care au făcut o săptămână de pauză. Am citit rezumatul.",
+        status: "mic",
+      },
     ],
   }),
   study({
@@ -1019,12 +1027,13 @@ export const part9: Entry[] = [
       "Journal of Consumer Psychology, 2012. Experimentul 1A: 52 de participanți. Constructorii au licitat 0,78 dolari, ceilalți 0,48, t(50) = 2,12. Plăcerea: 3,81 față de 2,50. Experimentul 2: 118 studenți, seturi Lego. Cine a construit a licitat 0,84 pe setul propriu și 0,42 pe al partenerului. La setul gata făcut: 0,32 și 0,26. După construire și desfacere: 0,43 și 0,29. Experimentul 3: 39 de participanți. Cutia terminată: 1,46 dolari. Cutia oprită înainte de ultimii doi pași: 0,59, t(37) = 2,35.",
     signature: "„Am muncit, deci valorează”, spus și când lucrul a rămas neterminat.",
     recognize: "Dacă prețul urcă doar pentru că e al tău, separă munca de calitate.",
-    design: "Lasă omul să termine. Nu confunda efortul cu valoarea pentru altcineva.",
+    design:
+      "Lasă-i omului o parte mică și sigură: alege culoarea, compune setul, pune ultima piesă. Să fie ușor de terminat, fiindcă ce rămâne neterminat nu ajută. Nu confunda munca lui cu valoarea pentru altcineva.",
     refuse: "Nu umfla prețul unui lucru doar pentru că clientul a asamblat o parte.",
     limits:
       "Sunt studenți, cutii ieftine și origami. Plusul de 63% e pe o medie de 0,78 față de 0,48. Nu e o lege a oricărui produs.",
     tags: ["ikea", "norton", "ariely", "efort", "2012"],
-    related: ["aversiune-pierdere", "protocol-aronson", "disonanta"],
+    related: ["aversiune-pierdere", "protocol-aronson", "disonanta", "reducerea-luata-cu-mana"],
     protocols: [
       {
         cite: "Norton, Mochon & Ariely, J. Consum. Psychol., 2012, exp. 1A",

@@ -113,10 +113,10 @@ export const part7: Entry[] = [
   study({
     id: "protocol-brady",
     node: "amy",
-    title: "20% în plus la fiecare cuvânt moral-emoțional",
+    title: "Un cuvânt moral și emoțional duce o postare politică mai departe, cam cu 13%",
     kicker: "Brady, Wills, Jost, Tucker, Van Bavel, PNAS, 2017",
     summary:
-      "Nu „algoritmul iubește ura”. Pe 563.312 mesaje despre arme, căsătorie și climă, un cuvânt care e și moral, și emoțional a urcat retweet-ul cu circa 19–20%. Efectul e mai tare în interiorul taberei decât între tabere.",
+      "Nu „algoritmul iubește ura”. Pe 563.312 mesaje despre arme, căsătorie și climă, un cuvânt care e și moral, și emoțional a urcat retweet-ul cu circa 19–20%. Pe toate studiile adunate până în 2025, plusul a ieșit mai mic: 13%. Efectul e mai tare în interiorul taberei decât între tabere.",
     mechanism:
       "Limbajul doar moral sau doar emoțional nu a prezis la fel de stabil. Combinația da. Contagiunea morală e mărginită de grup: îți inflamează pe ai tăi mai mult decât îi convertește pe ceilalți.",
     substrate:
@@ -130,7 +130,7 @@ export const part7: Entry[] = [
       "Scoate adjectivul moral din titlu dacă vrei ca propoziția să fie judecată, nu transportată.",
     refuse: "Nu adăuga cuvinte moral-emoționale ca să cumperi difuzia.",
     limits:
-      "Trei teme, o platformă, o perioadă. 20% e pe retweet, nu pe schimbarea unei credințe. Nu spune că furia închide cortexul.",
+      "Mesaje politice, pe rețele. Sinteza din 2025 a coborât cifra de la 20% la 13%, iar o parte dintre autori sunt aceiași. E pe distribuit, nu pe schimbarea unei credințe și nici pe cumpărat: la un magazin, furia aduce ochi, nu clienți.",
     tags: ["brady", "pnas", "moral", "retweet", "contagiune", "20"],
     related: ["negativitate", "grandstanding", "deturnare-amigdala"],
     protocols: [
@@ -496,7 +496,7 @@ export const part7: Entry[] = [
     title: "Cimitirul pe scurt",
     kicker: "Ce se predă încă și nu are protocol",
     summary:
-      "O mână de propoziții circulă pentru că sunt simetrice, nu pentru că au supraviețuit. 10% din creier. Creierul stâng și dreptul ca personalități. Creierul triun, cu șopârla la subsol. Stiluri de învățare. Mozart care urcă IQ-ul. Pozarea de putere care urcă hormonii.",
+      "O mână de propoziții circulă pentru că sunt simetrice, nu pentru că au supraviețuit. 10% din creier. Creierul stâng și dreptul ca personalități. Creierul triun, cu șopârla la subsol. Stiluri de învățare. Mozart care urcă IQ-ul. Pozarea de putere care urcă hormonii. „55% corp, 38% voce, 7% cuvinte”, care e doar despre sentimente spuse pe un ton ce contrazice vorbele.",
     mechanism:
       "Fiecare a avut un sâmbure: imagistica folosește o parte din creier într-o sarcină, emisferele sunt specializate pentru unele funcții, Maltz și MacLean au scris cărți memorabile, Rauscher a găsit un efect scurt pe o sarcină spațială, Carney a raportat hormoni pe un eșantion mic. Replicarea și anatomia nu au ținut forma populară.",
     substrate:
@@ -728,7 +728,8 @@ export const part7: Entry[] = [
     signature: "O bibliografie formată doar din cazuri care se potrivesc.",
     recognize:
       "Scrie tripleta care, dacă iese, te face să arunci ipoteza. Dacă nu există, nu testezi.",
-    design: "Dă-i cuiva, ca sarcină, cartea care ucide. Nu ca drept.",
+    design:
+      "Dă-i cuiva din echipă sarcina să caute dovada care ți-ar strica ideea. Nu ajunge să aibă voie: să fie treaba lui.",
     refuse: "Nu-i arăta omului doar cărțile care confirmă și spune că a verificat.",
     limits:
       "Rata de pe proba abstractă nu e o constantă. Regulile sociale se descurcă mai bine. Textul din 1970 spune care sunt cele mai frecvente răspunsuri și care e răspunsul corect. Nu dă, în fraza aceea, câți au ales răspunsul corect.",

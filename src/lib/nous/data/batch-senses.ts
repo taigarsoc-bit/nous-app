@@ -35,6 +35,7 @@ export const batchSenses: Entry[] = [
       "marime-si-centru",
       "experimente-nereusite",
       "procente-din-neant",
+      "armonia-produsului",
     ],
     protocols: [
       {
@@ -176,7 +177,13 @@ export const batchSenses: Entry[] = [
     limits:
       "Pentru trucurile din imagini e o singură refacere, pe alt public și în alte condiții; autorii spun și ei că n-au făcut copii exacte. Un truc poate ține în altă parte: o carte mai grea a părut mai importantă când omul se gândea deja la importanță (Hauser și Schwarz, 2021, am citit rezumatul), iar un ambalaj mai greu a făcut mâncarea mai dorită (Kampfer și colab., PLOS ONE, 2017, am citit rezumatul). Forma și culoarea pot conta; doar că nu te poți baza pe un singur studiu mic.",
     tags: ["motoki", "iseki", "hagtvedt", "jostmann", "rabelo"],
-    related: ["protocol-replicare", "produs-in-mana", "paleta-de-culori", "muchii-curbe"],
+    related: [
+      "protocol-replicare",
+      "produs-in-mana",
+      "paleta-de-culori",
+      "muchii-curbe",
+      "departe-si-abstract",
+    ],
     protocols: [
       {
         cite: "Motoki & Iseki, Frontiers in Communication, 2022",
@@ -275,7 +282,12 @@ export const batchSenses: Entry[] = [
     limits:
       "E o preferință, nu o cumpărătură, și e o medie peste lucruri foarte diferite: unora le plac colțurile, iar la unele obiecte forma curbă ar fi ciudată. Participanții aveau în medie 28 de ani. Despre specialiști sunt puține rezultate, numai 18.",
     tags: ["chuquichambi", "curbura", "border-radius"],
-    related: ["blestemul-castigatorului", "trucuri-retestate", "cincizeci-de-milisecunde"],
+    related: [
+      "blestemul-castigatorului",
+      "trucuri-retestate",
+      "cincizeci-de-milisecunde",
+      "armonia-produsului",
+    ],
     protocols: [
       {
         cite: "Chuquichambi et al., Annals of the New York Academy of Sciences, 2022",
@@ -665,7 +677,7 @@ export const batchSenses: Entry[] = [
     limits:
       "Sunt lecții urmate de un test, mai ales cu studenți, nu reclame privite cu un ochi. Viteza a fost mărită din program, nu vorbind omul mai repede. Cine pornește deja repede are mai puțină rezervă. La condiții s-au încercat reclame doar auzite, tot cu studenți, de o singură echipă; oamenii au spus ce ar cumpăra, n-au cumpărat. Sinteza mare n-am citit-o întreagă.",
     tags: ["tharumalingam", "risko", "playback", "voiceover", "herbst"],
-    related: ["incarcare-cognitiva", "versuri-sub-text", "cost-ascuns", "jargon"],
+    related: ["incarcare-cognitiva", "versuri-sub-text", "cost-ascuns", "jargon", "glas-sigur"],
     protocols: [
       {
         cite: "Tharumalingam et al., Educational Psychology Review, 2025",

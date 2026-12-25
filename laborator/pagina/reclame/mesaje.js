@@ -368,10 +368,79 @@ function mTiers(T) {
   return names.size > 1 && !P_MENU.test(T.about) ? undefined : null;
 }
 
+/* ---------- regulile care privesc doar un fel de lucru: un supliment, un robot, o recenzie, un colet ---------- */
+/* La un brutar nu se întreabă de medici, iar la un anunț între vecini, de colete: întrebarea pleacă doar când materialul e despre
+   asta. O poză trimisă fără nicio vorbă nu spune încă ce e, deci acolo se uită Claude. */
+const mOn = (T, re) => (re.test(T.about) || (!T.about.trim() && T.o.pics) ? undefined : null);
+const M_PILL =
+  /\bmedicament|\bdispozitiv[a-z]* medical|\bvitamin[ae] [a-z]\d?\b|\bmultivitamin|\bprobiotic/;
+const mPill = (T) => (R_SUPPL.test(T.about) ? undefined : mOn(T, M_PILL));
+/* Un text spus chiar de program, nu unul despre roboți: „primul mesaj al robotului”, „chatbot”, „sunt asistentul virtual” */
+const M_BOT_SAYS =
+  /\b(?:mesaj|raspuns|salut|replic|scenari|intampinar|bun venit)[a-z]* (?:[a-z]+ ){0,3}(?:robotul(?:ui)?|robot|chat ?bot(?:ul|ului)?|(?:asistent|agent)[a-z]* (?:virtual|automat|digital|vocal))\b|\bsunt (?:robotul|(?:asistent|agent)[a-z]* (?:virtual|automat|digital|vocal))|(?:mesaj|raspuns)[a-z]* automat|^chat ?bot(?:ul)?\b(?! pentru)/;
+/* „AI” se caută cu litere mari: „ai” e și verb. Un chat poate fi și al blocului, deci acolo doar se întreabă. */
+const M_BOT =
+  /\b(?:robot[a-z]*\b(?! de (?:bucat|tuns|aspir))|chat ?bot|(?:asistent|agent)[a-z]* (?:virtual|automat|digital|vocal)|(?:mesaj|raspuns)[a-z]* automat)/;
+const M_CHATS = new RegExp(
+  `${M_BOT.source}|\\bchat(?:ul)?\\b|\\bmesaj[a-z]* de (?:bun venit|intampinare)`,
+);
+const mBot = (T) =>
+  pPrivate(T) || !(M_CHATS.test(T.about) || /(?<!\p{L})AI(?!\p{L})/u.test(`${T.o.what} ${T.full}`))
+    ? null
+    : undefined;
+/* se cere o recenzie, nu doar se arată una */
+/* „hotel de 4 stele” nu e o notă cerută, iar „spune-mi o părere” e o recenzie doar când are și unde s-o scrie */
+const M_RATE =
+  "(?:recenzi|review|(?<!(?:hotel|pensiune|restaurant|vila)[a-z]* (?:de |cu )?\\d )stele\\b|stelute|nota\\b|evaluar)";
+const M_ASK =
+  "(?:las[ai]|lasati|scri[eiu]|scrieti|da|dati|spune|spuneti|acord[ai]|acordati|ajut[ai]|ajutati|pune|puneti|astept[a-z]*|cer|cerem)";
+const M_RATES = new RegExp(
+  `\\b${M_ASK}(?:[ -][a-z0-9]+){0,6}[ -]${M_RATE}|\\bparere(?:a)?\\b[^.!?\\n]{0,40}\\b(?:aici|link|google|facebook|profil|site)|\\b${M_RATE}[^.!?\\n]{0,40}\\b(?:aici|link|google|pentru (?:noi|firma))`,
+);
+const mRate = (T) => (pPrivate(T) ? null : mOn(T, M_RATES));
+const M_PARCEL =
+  /\b(?:colet|curier|awb|expediat|easybox|locker)|\bcomanda (?:ta|dvs|dumneavoastra|voastra|nr|numarul)\b/;
+const mParcel = (T) => (pPrivate(T) ? null : mOn(T, M_PARCEL));
+
 /* ---------- toate la un loc ---------- */
 /* Regula, funcția care îi răspunde și ce scrie când nu e cazul. Motivul îl citește omul, deci trebuie să fie adevărat și când
    regula tace dinadins: „10 lei pe zi de buzunar” chiar e o sumă pe zi, doar că nu ascunde niciun preț. „N-am găsit” spune și
    că am căutat doar după vorbe. */
+/* ---------- „soldări” și „lichidare”: vorbe cu calendar ---------- */
+/* „pe șolduri” și „soldul contului” sunt altceva, la fel „lichidarea firmei” ca serviciu */
+const M_SOLD =
+    /\bsoldari(?:le|lor)?\b|\bperioada (?:de )?soldur(?:i|ilor)\b|(?<!\b(?:pe|peste|sub|din|de|si|la) )\bsoldur(?:i|ile)\b(?= (?:de (?:iarna|vara|sezon)|finale|masive|mari|pana|cu|\d)|\s*(?:[!:%–—]|$))/,
+  M_LICHID =
+    /\blichidar(?:e|ea|i|ile)\b(?= (?:de )?(?:stoc|total|final|magazin|colecti)|\s*[!:]|$)/;
+const mSoldAzi = (d) => {
+  const k = (d.getMonth() + 1) * 100 + d.getDate();
+  return (k >= 115 && k <= 415) || (k >= 801 && k <= 1031);
+};
+function mSold(T, now = new Date()) {
+  const f = foldKeep([T.o.head, T.o.text].join("\n").replace(/[șş]old\p{L}*/giu, " "));
+  if (M_SOLD.test(f)) {
+    /* o zi scrisă în text spune când vor fi; fără ea, se judecă după azi */
+    const days = adDays(f, now).map((x) => new Date(x.at - 864e5 / 2));
+    return (days.length ? days : [now]).every(mSoldAzi)
+      ? {
+          ok: true,
+          detail: "„soldări”, în perioada lor: spune când încep, cât țin și la ce produse",
+        }
+      : {
+          ok: false,
+          detail:
+            "„soldări” se scrie iarna doar între 15 ianuarie și 15 aprilie, vara între 1 august și 31 octombrie; în rest, scrie „reduceri”",
+        };
+  }
+  return M_LICHID.test(f)
+    ? {
+        ok: false,
+        detail:
+          "„lichidare” se scrie doar când închizi, te muți sau schimbi ce vinzi, cu anunț la primărie; altfel, scrie „ultimele bucăți” sau „reduceri”",
+        x: { stop: false },
+      }
+    : null;
+}
 const N_RULES = [
   ["r24", pFree, "nu apare nimic gratuit"],
   ["r31", mPity, ""],
@@ -390,6 +459,16 @@ const N_RULES = [
   ["r71", mWho, "n-am găsit o promisiune că revii la un client"],
   ["r73", mUpset, "n-ai spus că răspunde unei plângeri"],
   ["r74", mTiers, "n-am găsit pachete din care să aleagă omul"],
+  ["r76", mPill, "nu e un supliment sau un medicament"],
+  ["r77", mBot, "nu e o discuție dusă de un program"],
+  ["r78", mRate, "nu ceri nicio recenzie"],
+  ["r79", mParcel, "nu e un mesaj despre un colet"],
+  ["r86", mSold, "nu scrii „soldări” sau „lichidare”"],
+  [
+    "r85",
+    (T) => (rLaziPost(T.o).length ? undefined : null),
+    "n-ai spus rețeaua sau nu știm încă nimic la zi despre ea",
+  ],
 ];
 /* ce a găsit deja checkAd (un premiu plătit la r24, o vină spusă pe față la r31) rămâne așa cum e */
 function checkMore(T, applies, { rule, na, ask, has }) {

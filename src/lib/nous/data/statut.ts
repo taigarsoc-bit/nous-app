@@ -18,12 +18,16 @@ export const lawStatusById: Record<string, NonNullable<Entry["statut"]>> = {
   "muchii-curbe": "mic", // „preferă puțin formele curbe”
   "efect-adormit": "mic", // d = 0,08 pe toate studiile
   reamintirile: "mic", // cam doi oameni în plus la sută
-  autoritate: "mic", // Milgram a măsurat ascultarea; despre convins e studiul cu vedetele, iar acolo efectul e mic
+  autoritate: "mic", // Milgram a măsurat ascultarea; pe convins și pe fapte, efectul e mic (d = 0,14 pe 40 de rezultate)
+  "fara-bancnote": "mic", // sigur, dar mic: g = 0,135; refacerea din 2026 îl găsește și azi
+  "emotie-raspandire": "mic", // uimirea și folosul se trimit; la furie și tristețe studiile se contrazic, iar diferențele sunt mici
   // Studiul a încercat altceva decât spune legea (vezi și „deCeMic”, mai jos).
   "sine-narativ": "mic", // s-a măsurat oxigenul din creier în repaus, nu ce crede omul despre el
   streak: "mic", // un card cu ștampile, nu șirul de zile dintr-o aplicație
   "meniu-algoritmic": "mic", // o căsuță bifată dinainte, nu lista aleasă de un algoritm
   "inca-unul": "mic", // bilete deja plătite, nu încă un clip
+  "suspans-vazut": "mic", // găsit de mai multe echipe, dar la sport și la jocuri; noi îl folosim la clipuri și povești
+  "robotul-mormait": "mic", // oamenii se plâng de robot, dar cumpără cam la fel
   // Am căutat dacă a mai încercat cineva (decembrie 2026, refaceri.ts). Efectul e sigur, dar mic:
   "adevar-iluzoriu": "mic", // 182 de studii: g = 0,37
   "protocol-fluenta": "mic", // aceeași sinteză; la titluri de știri, și mai mic
@@ -55,6 +59,7 @@ export const lawStatusById: Record<string, NonNullable<Entry["statut"]>> = {
   "polarizare-grup": "contestat", // 29 de studii într-un sens, 31 în celălalt
   "ruta-periferica": "contestat", // un test pe 2.365 de oameni n-a găsit partea principală
   "model-euristic": "contestat", // la fel
+  "norme-dovada": "contestat", // lista celor mai cerute lucruri ajută, dar mesajul „ceilalți fac așa” ajunge la 0,01 după corecție
   "protocol-dunning": "contestat", // o parte din grafic iese din calcul, nu din oameni
   // Studiile mici de la început au ieșit; sinteza de mai târziu, după corectură, nu se mai desparte de zero.
   "protocol-stereotip": "contestat",
@@ -81,6 +86,11 @@ export const deCeMic: Record<string, NonNullable<Entry["cum"]>> = {
   rasturnari: "efect",
   "protocol-grit": "efect", // „Grit a explicat, în medie, 4% din rezultat”
   goebbels: "efect",
+  "protocol-facebook": "efect", // 0,06 abateri la aproape 20.000 de oameni
+  "fara-bancnote": "efect",
+  "emotie-raspandire": "efect",
+  "pe-hartie-si-pe-bune": "o-data", // un singur articol, cu 20 de experimente în el
+  "ai-cat-omul": "putine", // o sinteză, dar numai din șapte studii
   "adancime-explicativa": "efect", // nota scade cu 0,2–0,4 puncte din 7
   "protocol-bandura": "putine", // cele 20 de experimente vechi sunt numărate de un raport, nu adunate la un loc
   "eu-nu-noi": "putine", // „32.487 de teste” e arhiva din care vin titlurile, nu numărul cercetărilor
@@ -89,4 +99,10 @@ export const deCeMic: Record<string, NonNullable<Entry["cum"]>> = {
   streak: "asemanator",
   "meniu-algoritmic": "asemanator",
   "inca-unul": "asemanator",
+  "povestea-semnata-ai": "efect",
+  "recenzia-de-weekend": "efect",
+  "suspans-vazut": "asemanator",
+  "tu-al-tuturor": "efect",
+  "robotul-mormait": "efect",
+  "o-parte-din-bani-fara-retur": "efect",
 };

@@ -3,11 +3,28 @@ import fs from "node:fs";
 import { describe, it } from "node:test";
 import { readTurn } from "./agent.ts";
 import { entryById } from "./catalog.ts";
-import { askedInTests } from "./data/intrebari-de-proba.ts";
+import {
+  askedAtHome,
+  askedForEveryLaw,
+  askedInTests,
+  askedOfLatestLaws,
+  askedOfNewLaws,
+  askedOnThePhone,
+} from "./data/intrebari-de-proba.ts";
 import { askedAbout, askedInLife } from "./data/intrebari.ts";
-import { askedLaws, knownUnanswered, lawsFor, qRead, sellersOnly } from "./intrebari.ts";
+import {
+  askedLaws,
+  knownUnanswered,
+  lawsFor,
+  lawsNear,
+  Q_HARD_TIMES,
+  qRead,
+  sellersOnly,
+} from "./intrebari.ts";
 
 const lines = (text: string) => text.trim().split(/\s*\n\s*/);
+/** Legile pentru o căutare, când cuvintele ei apar doar în textul legii `law`. */
+const byWords = (text: string, law: string) => lawsFor(text, [{ law, fit: 9 }]);
 const opened = (text: string) => readTurn(text).findings.map((item) => item.entry.id);
 /** Din viața de zi cu zi, cu vorbe care sună a magazin. Niciuna nu e printre cele din askedInLife. */
 const everyday = lines(`
@@ -181,6 +198,7 @@ describe("de la întrebare la lege", () => {
       mulțumesc
       multumesc mult
       mersi frumos
+      mulțumesc, m-ai ajutat mult
       explică-mi
       explică-mi mai simplu
       nu înțeleg, explică-mi mai clar
@@ -222,12 +240,30 @@ describe("de la întrebare la lege", () => {
       assert.deepEqual(opened(text).filter(sellersOnly), [], text);
   });
 
+  it("cine deschide o patiserie și caută un nume e vânzător, nu cineva care merge la un botez", () => {
+    for (const text of [
+      "Deschid o patiserie și nu știu cum s-o botez.",
+      "Cum aleg numele la o pizzerie?",
+    ])
+      assert.ok(askedLaws(text).includes("denumire-graitoare"), text);
+    for (const text of [
+      "Ce meniu aleg la botezul fetiței?",
+      "Care e cea mai bună pizzerie din zonă?",
+      "Ce comand de la cofetărie pentru ziua fetei?",
+    ])
+      assert.deepEqual(askedLaws(text), [], text);
+  });
+
   it("când nu e limpede că omul vinde ceva, îl roagă să spună ce vinde, iar atunci găsește legea", () => {
     const asksWhat =
       /Dacă întrebi pentru ceva ce vinzi, scrie întrebarea din nou și începe cu ce vinzi/;
-    const ask = "mai pun și o carte poștală în cutie, sau strică?";
-    assert.match(readTurn(ask).reply, asksWhat);
-    assert.equal(opened(`Vând lumânări. ${ask}`)[0], "brelocul-din-pachet");
+    assert.match(readTurn("mai pun și ceva pe lângă?").reply, asksWhat);
+    // Când se vede din ce spune, nu mai întreabă.
+    for (const ask of ["", "Vând lumânări. "])
+      assert.equal(
+        opened(`${ask}mai pun și o carte poștală în cutie, sau strică?`)[0],
+        "brelocul-din-pachet",
+      );
     // Cine vorbește despre viața lui nu e luat la întrebări despre ce vinde.
     for (const text of lines(`
       cum mă împac cu șeful?
@@ -312,28 +348,102 @@ describe("de la întrebare la lege", () => {
       ["strâng bani pentru spital, arăt un copil sau cifrele?", "o-singura-fata"],
     ] as const)
       assert.equal(opened(ask)[0], law, `${ask} [${opened(ask)}]`);
-    // Trei legi sunt despre un greu al omului: acolo ascultăm, nu ținem lecții.
-    const heavy = "comparatie-sociala fomo scroll-infinit recompensa-variabila".split(" ");
+    // Câteva legi sunt despre un greu al omului: acolo ascultăm, nu ținem lecții.
     const lost = Object.entries(askedAbout)
-      .filter(([law]) => law && !heavy.includes(law))
+      .filter(([law]) => law && !Q_HARD_TIMES.includes(law))
       .flatMap(([law, text]) => lines(text).map((ask) => ({ law, ask })))
       .filter(({ law, ask }) => askedLaws(ask)[0] !== law);
     assert.deepEqual(lost, []);
   });
 
+  it("legile despre AI, clipuri și cumpărat răspund la întrebări pe care nu le-au mai auzit", () => {
+    const asked = lines(askedOfNewLaws).map((line) => line.split(" | ") as [string, string]);
+    const models = new Set(Object.values(askedAbout).flatMap((text) => lines(text).map(qRead)));
+    for (const [law, ask] of asked) {
+      assert.ok(entryById.has(law), law);
+      assert.ok(!models.has(qRead(ask)), `e și printre modele: ${ask}`);
+    }
+    for (const write of [(ask: string) => ask, (ask: string) => plain(ask).toLowerCase()]) {
+      const first = asked.filter(([law, ask]) => askedLaws(write(ask))[0] === law);
+      const lost = asked.filter(([law, ask]) => !opened(write(ask)).includes(law));
+      assert.ok(first.length >= 46, `${first.length} din ${asked.length}`);
+      assert.ok(lost.length <= 3, lost.map((pair) => pair.join(": ")).join("\n"));
+    }
+  });
+
+  it("fiecare lege are întrebări-model, iar cineva care n-a văzut-o o găsește de cele mai multe ori", () => {
+    const pairs = lines(askedForEveryLaw).map((line) => line.split(" | ") as [string, string]);
+    const models = new Set(Object.values(askedAbout).flatMap((text) => lines(text).map(qRead)));
+    assert.deepEqual([...entryById.keys()].filter((law) => !askedAbout[law as never]).sort(), []);
+    assert.deepEqual(
+      [...entryById.keys()].sort(),
+      pairs.map(([law]) => law).sort(),
+      "fiecare lege are și o întrebare de probă",
+    );
+    assert.deepEqual(
+      pairs.filter(([, ask]) => models.has(qRead(ask))),
+      [],
+    );
+    // Unui AI care alege singur îi ajung toate cele care ar putea răspunde.
+    const near = pairs.filter(([law, ask]) => lawsNear(ask, [], 40).includes(law));
+    assert.ok(near.length >= 438, `${near.length} din ${pairs.length} printre primele 40`);
+    // Fără un AI, omul vede trei. La o întrebare despre viața lui, Nous mai degrabă ascultă, deci aici se pierd mai multe.
+    const shown = pairs.filter(([law, ask]) => askedLaws(ask).includes(law));
+    assert.ok(shown.length >= 330, `${shown.length} din ${pairs.length} printre primele trei`);
+    const latest = lines(askedOfLatestLaws).map((line) => line.split(" | ") as [string, string]);
+    const kept = latest.filter(([law, ask]) => lawsNear(ask, [], 40).includes(law));
+    assert.ok(kept.length >= 53, `${kept.length} din ${latest.length} la legile cele mai noi`);
+  });
+
+  it("un mesaj despre viața de zi cu zi nu deschide o lege", () => {
+    const opens = lines(askedAtHome).filter((text) => askedLaws(text).length);
+    assert.ok(opens.length <= 6, opens.join("\n"));
+  });
+
+  it("o întrebare scrisă la repezeală pe telefon își găsește legea pe primul loc", () => {
+    const asked = lines(askedOnThePhone).map((line) => line.split(" | ") as [string, string]);
+    const models = new Set(Object.values(askedAbout).flatMap((text) => lines(text).map(qRead)));
+    for (const [law, ask] of asked) {
+      assert.ok(entryById.has(law), law);
+      assert.ok(!models.has(qRead(ask)), `e și printre modele: ${ask}`);
+    }
+    const lost = asked.filter(([law, ask]) => opened(ask)[0] !== law);
+    assert.ok(lost.length <= 3, lost.map((pair) => pair.join(": ")).join("\n"));
+    // Un text de citit, fără întrebare, rămâne text, chiar dacă vorbește de lucruri despre care avem legi.
+    for (const text of [
+      "am fost la mare cu ai mei și a plouat",
+      "textele de la ai mei mă enervează",
+    ])
+      assert.deepEqual(opened(text), [], text);
+  });
+
+  it("„AI” e un program, nu „ai” din „ce ai făcut”", () => {
+    for (const ask of [
+      "ce ai mâncat azi?",
+      "ai grijă de tine",
+      "de ce ai plecat?",
+      "CE AI FĂCUT AZI?",
+    ])
+      assert.doesNotMatch(qRead(ask), / genai /, ask);
+    for (const ask of ["o poză făcută cu ai?", "AI-ul minte?", "inteligența artificială ajută?"])
+      assert.match(qRead(ask), / genai /, ask);
+    for (const ask of ["ai grijă de tine", "mama are un robot de bucătărie", "mi-e dor de bunica"])
+      assert.deepEqual(askedLaws(ask), [], ask);
+  });
+
   it("la o întrebare despre meniu răspund legile despre câte feluri și despre poftă", () => {
     for (const [ask, law] of [
       ["cate feluri sa pun in meniu?", "protocol-optiuni"],
-      ["cum scriu un meniu care sa faca pofta?", "cuvant-cu-gust"],
+      ["cum scriu un meniu care sa faca pofta?", "eticheta-savuroasa"],
       ["am o cafenea, cate feluri sa pun in meniu?", "protocol-optiuni"],
       ["meniu scurt sau lung la restaurant?", "protocol-optiuni"],
       ["Meniul meu are 80 de feluri, e prea lung?", "protocol-optiuni"],
       ["descrierea mancarii in meniu", "cuvant-cu-gust"],
-      ["Cum denumesc felurile din meniu?", "cuvant-cu-gust"],
-      ["cum denumesc pizza in meniu?", "cuvant-cu-gust"],
+      ["Cum denumesc felurile din meniu?", "eticheta-savuroasa"],
+      ["cum denumesc pizza in meniu?", "eticheta-savuroasa"],
       ["Pun poze în meniu?", "produs-in-mana"],
-      ["Pun prețurile în meniu?", "cifra-din-stanga"],
-      ["scriu preturile fara lei in meniu?", "cifra-din-stanga"],
+      ["Pun prețurile în meniu?", "moneda-nescrisa"],
+      ["scriu preturile fara lei in meniu?", "moneda-nescrisa"],
       ["Marchez în meniu „cel mai comandat”?", "cele-mai-cerute"],
       ["Ce font pun în meniu?", "font-chinuit"],
     ] as const)
@@ -356,12 +466,10 @@ describe("de la întrebare la lege", () => {
       "ce poze pun în meniu?",
     ]) {
       assert.ok(!opened(ask).includes("meniu-algoritmic"), ask);
-      assert.ok(!lawsFor(ask, ["meniu-algoritmic"]).includes("meniu-algoritmic"), ask);
+      assert.ok(!byWords(ask, "meniu-algoritmic").includes("meniu-algoritmic"), ask);
     }
     assert.equal(opened("ce e meniul algoritmic?")[0], "meniu-algoritmic");
-    assert.deepEqual(lawsFor("ce e meniul algoritmic?", ["meniu-algoritmic"]), [
-      "meniu-algoritmic",
-    ]);
+    assert.deepEqual(byWords("ce e meniul algoritmic?", "meniu-algoritmic"), ["meniu-algoritmic"]);
   });
 
   it("când știm că nu avem răspuns, o spune, nu deschide o lege pe lângă", () => {
@@ -418,7 +526,7 @@ describe("de la întrebare la lege", () => {
       ["Ce reducere pun la marfa nevândută?", "cel-mult-cateva-reduceri"],
       ["marfa nevanduta, o dau cu 1+1 gratis?", "zero-lei"],
       ["Dau gratis marfa nevândută?", "zero-lei"],
-      ["Pun marfa nevândută la pachet cu alta?", "plusul-afisat"],
+      ["Pun marfa nevândută la pachet cu alta?", "pachet-din-cosuri"],
       // „Cât costă un clip?” nu ține loc de „clientul zice că un clip e scump”.
       ["Clientul zice că un clip de prezentare e prea scump", "scump-si-bun"],
       ["Clientul zice că un clip de prezentare e prea scump. Ce îi spun?", "scump-si-bun"],
@@ -543,17 +651,18 @@ describe("de la întrebare la lege", () => {
       scriu textul unei reclame pentru un avocat: clientul nu iti plateste? e bun?
       E bun textul: Clientul nu plătește?
       E bun textul: La ce rezoluție salvez clipul?
-      E bun sloganul: Pâine ca la bunica?
       ce zici de textul: Clientul anulează în ultima clipă. Ce fac?`)) {
       assert.deepEqual(opened(ask), [], ask);
       assert.match(readTurn(ask).reply, /^E prea puțin text ca să-l judec\./, ask);
-      assert.deepEqual(lawsFor(ask, ["inca-unul"]), [], ask);
+      assert.deepEqual(byWords(ask, "inca-unul"), [], ask);
     }
     assert.equal(
       opened("Ce zici de hook-ul „Cât costă un clip de prezentare?”?")[0],
-      "titlu-simplu",
+      "gol-curiozitate",
     );
     assert.equal(opened("E bun hook-ul: Cât costă o casă?")[0], "gol-curiozitate");
+    // Despre sloganuri știe ceva: ce rămâne în minte.
+    assert.equal(opened("E bun sloganul: Pâine ca la bunica?")[0], "deviza-memorabila");
     // „Costă” nu e cercetătorul Costa.
     assert.deepEqual(opened("Cât costă o casă?"), []);
     // Mesajul primit de la cineva apropiat nu e un text de corectat.
@@ -670,7 +779,7 @@ describe("de la întrebare la lege", () => {
       ["oamenii intreaba pretul in comentarii, il scriu acolo?", "cost-ascuns"],
       ["meniu cu 5 pizza sau cu 25?", "protocol-optiuni"],
       ["Ce pun în meniul de pe site?", "protocol-optiuni"],
-      ["pun pretul la inceput sau la final?", "cifra-indrazneata"],
+      ["pun pretul la inceput sau la final?", "minge-joasa"],
       ["arat produsul scump primul?", "ancorare"],
       ["ce culoare aleg pentru reclama?", "paleta-de-culori"],
       ["cum opresc clientii sa plece de la abonament?", "letargia-abonatului"],
@@ -691,7 +800,7 @@ describe("de la întrebare la lege", () => {
       ["cum raspund la o stea", "recenzia-rea"],
       ["cum scriu un mail de reamintire", "reamintirile"],
       ["de ce au scazut vanzarile dupa reducere", "fluctuatii-saptamanale"],
-      ["cum cresc pretul fara sa pierd clienti?", "scump-si-bun"],
+      ["cum cresc pretul fara sa pierd clienti?", "scumpirea-explicata"],
       ["un comentariu urat la postare, il sterg sau raspund?", "recenzia-rea"],
       ["trimit newsletter zilnic?", "newsletter-rar"],
       ["trei pachete sau doua?", "pachetul-mediu"],
@@ -702,7 +811,7 @@ describe("de la întrebare la lege", () => {
       ["raspuns automat sau scriu eu?", "viteza-raspunsului"],
       ["zic eu prima suma sau il las pe el?", "cifra-indrazneata"],
       ["pun fata mea pe thumbnail?", "produs-in-mana"],
-      ["sa pun poze cu clienti reali?", "produs-in-mana"],
+      ["sa pun poze cu clienti reali?", "recenzie-cu-poza"],
       ["cum incep un clip ca sa nu dea scroll?", "gol-curiozitate"],
       ["clip de 15 secunde sau de un minut?", "pestisorul-auriu"],
       ["m-am balbait in clip, mai filmez o data?", "pratfall"],

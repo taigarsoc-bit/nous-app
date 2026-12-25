@@ -212,8 +212,10 @@ function setFara() {
   route();
 }
 if (!window.claude) setTimeout(setFara, 0);
-const VIEWS = "acasa analiza istoric spectatori bucla atlas auto invatat mai-multe".split(" ");
-const VIEWS_FARA = ["acasa", "analiza", "atlas", "invatat"];
+const VIEWS = "acasa analiza istoric spectatori bucla atlas la-zi auto invatat mai-multe".split(
+  " ",
+);
+const VIEWS_FARA = ["acasa", "analiza", "atlas", "la-zi", "invatat"];
 /* părțile de la „Mai multe”: când ești în una, butonul ei e cel aprins */
 const VIEWS_MORE = ["analiza", "spectatori", "bucla", "auto"];
 const scrolled = {};
@@ -228,7 +230,7 @@ function route() {
   if (key !== viewNow) scrolled[viewNow] = scrollY;
   S.law = law;
   document.querySelectorAll("[data-view]").forEach((s) => (s.hidden = s.id !== "v-" + v));
-  const tab = VIEWS_MORE.includes(v) && !FARA() ? "mai-multe" : v;
+  const tab = v === "la-zi" ? "atlas" : VIEWS_MORE.includes(v) && !FARA() ? "mai-multe" : v;
   document.querySelectorAll("#tabs a").forEach((a) => {
     a.removeAttribute("aria-current");
     if (a.getAttribute("href") === "#" + tab) a.setAttribute("aria-current", "page");
@@ -237,7 +239,7 @@ function route() {
   if (v === "istoric") hHistory();
   if (key === viewNow) return;
   /* înapoi acasă sau la o listă, ajungi unde rămăseseși; în rest, sus */
-  const back = ["acasa", "istoric", "atlas"].includes(key) ? scrolled[key] || 0 : 0;
+  const back = ["acasa", "istoric", "atlas", "la-zi"].includes(key) ? scrolled[key] || 0 : 0;
   if (viewNow) scrollTo({ top: back, behavior: "instant" });
   viewNow = key;
 }

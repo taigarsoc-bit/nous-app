@@ -27,6 +27,13 @@ import { batchTalk } from "@/lib/nous/data/batch-talk";
 import { batchLoyal } from "@/lib/nous/data/batch-loyal";
 import { batchStory } from "@/lib/nous/data/batch-story";
 import { batchSenses } from "@/lib/nous/data/batch-senses";
+import { batchBuying } from "@/lib/nous/data/batch-buying";
+import { batchWatching } from "@/lib/nous/data/batch-watching";
+import { batchAi } from "@/lib/nous/data/batch-ai";
+import { batchNames } from "@/lib/nous/data/batch-names";
+import { batchStore } from "@/lib/nous/data/batch-store";
+import { batchFilming } from "@/lib/nous/data/batch-filming";
+import { batchPeople } from "@/lib/nous/data/batch-people";
 import { deCeMic, lawStatusById } from "@/lib/nous/data/statut";
 import { refaceri } from "@/lib/nous/data/refaceri";
 import { researchById } from "@/lib/nous/research";
@@ -111,6 +118,13 @@ export const entries: Entry[] = withStatus(
     ...batchLoyal,
     ...batchStory,
     ...batchSenses,
+    ...batchBuying,
+    ...batchWatching,
+    ...batchAi,
+    ...batchNames,
+    ...batchStore,
+    ...batchFilming,
+    ...batchPeople,
     ...batchMemory,
   ]),
 );

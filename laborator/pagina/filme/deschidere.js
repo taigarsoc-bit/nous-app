@@ -1153,7 +1153,9 @@ async function filmFisa(ctx) {
       const v = await askJSON(filmFisaPrompt(ctx), { modelTier: "default" }),
         f = readFisa(v, A.map?.cap || [], newOpenF(O), F.sents.join(" ")),
         a = fnum(v?.taie?.de_la),
-        b = fnum(v?.taie?.pana_la);
+        b = fnum(v?.taie?.pana_la),
+        /* ce stă în locul deschiderii sau al finalului nou nu se mai aude oricum */
+        gone = openPartsF(A).some((p) => !p.main.same && a >= p.a && b <= p.b);
       if (!f) throw { message: "n-a venit întreagă" };
       /* fără „de ce prinde” e încă datoare, dar restul ei se păstrează */
       if (!f.prinde) why = "n-a venit întreagă";
@@ -1163,7 +1165,7 @@ async function filmFisa(ctx) {
         intreb: null,
         taie: null,
         ...f,
-        ...(a >= 1 && b >= a && b <= F.n && b - a <= 40
+        ...(a >= 1 && b >= a && b <= F.n && b - a <= 40 && !gone
           ? { taie: { de_la: a, pana_la: b, de_ce: cut(txtOf(v.taie.de_ce) || "", 120) } }
           : {}),
       };

@@ -174,11 +174,7 @@ const CAP_LEGI = {
     "memorie",
     "pricepe ramane",
   ],
-  "emotie-raspandire": [
-    "mai departe pleacă uimirea, furia și ce e folositor; tristețea, mai rar",
-    "fapte",
-    "ramane",
-  ],
+  "emotie-raspandire": ["mai departe pleacă uimirea, hazul și ce e folositor", "fapte", "ramane"],
   "aproape-de-casa": ["ce e de la noi se trimite mai des", "fapte", "ramane"],
 };
 /* legile din care se povestește, pe feluri de material */

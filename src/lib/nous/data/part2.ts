@@ -166,7 +166,7 @@ export const part2: Entry[] = [
     recognize:
       "Scrie-ți singur un interval înainte să vezi cifra lor. Dacă apoi îl muți spre ea, te-a tras după ea.",
     design:
-      "Primul număr pe care îl arăți poate trage estimarea spre el, așa că pune unul adevărat. La un preț tăiat, legea cere ca prețul vechi să fie, de regulă, cel mai mic preț al tău din ultimele 30 de zile dinaintea reducerii (HG 947/2000, articolul 4¹).",
+      "Prima cifră pe care o arăți să fie adevărată și din aceeași măsură cu prețul tău: varianta mare, costul făcut separat sau, și mai bine, cât îl costă azi pe om problema, socotit cu cifrele lui. O cifră fără legătură nu ajută. La un preț tăiat, legea cere ca prețul vechi să fie, de regulă, cel mai mic preț al tău din ultimele 30 de zile dinaintea reducerii (HG 947/2000, articolul 4¹).",
     refuse:
       "Nu inventa prețuri vechi sau statistici de deschidere ca să muți estimarea. Un preț vechi umflat e și ilegal (HG 947/2000).",
     limits:
@@ -227,7 +227,13 @@ export const part2: Entry[] = [
     limits:
       "Perseverența e uneori corectă. Biasul începe când standardul se schimbă după direcție.",
     tags: ["confirmare", "wason", "ipoteza", "polarizare", "lord"],
-    related: ["ratiune-identitara", "predictie", "gandire-grup", "castigatori-intamplatori"],
+    related: [
+      "ratiune-identitara",
+      "predictie",
+      "gandire-grup",
+      "castigatori-intamplatori",
+      "lauda-masinii",
+    ],
     protocols: [
       {
         cite: "Lord, Ross & Lepper, JPSP, 1979",

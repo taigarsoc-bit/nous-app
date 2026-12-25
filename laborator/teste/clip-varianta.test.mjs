@@ -6,16 +6,20 @@ import { fromPage } from "../construieste.mjs";
 const P = fromPage([
   "S",
   "ARSENAL",
+  "INVATAT",
   "G_JUDGE",
+  "G_META",
   "LOVESTE",
   "checkScript",
   "adviceDone",
+  "advicePrompt",
   "clipAdvice",
   "clipBrought",
   "clipCadre",
   "clipChose",
   "clipKept",
   "clipLeftOut",
+  "clipNets",
   "clipNotes",
   "clipMax",
   "clipOmul",
@@ -28,6 +32,10 @@ const P = fromPage([
   "failedParts",
   "halfClip",
   "judgePrompt",
+  "laziPune",
+  "psyPrompt",
+  "SHEET_PROMPT",
+  "stepJudge",
   "mkCtx",
   "readClip",
   "readVariant",
@@ -1747,5 +1755,227 @@ describe("sfaturile, lângă varianta nouă", () => {
       [nou, done.map((x) => x.a.rank), left.map((x) => [x.a.rank, x.moved])],
       [true, [1], [[2, true]]],
     );
+  });
+});
+
+/* Fapte inventate, doar pentru probă. */
+const ZI = (id, tema, more = {}) => ({
+  id,
+  tema: [tema],
+  unde: ["clip"],
+  cand: "cand-scrii",
+  titlu: `Titlul ${id}`,
+  fa: `Fă ce spune ${id}.`,
+  sigur: "regula",
+  ...more,
+});
+describe("lecțiile și ce e la zi ajung la cine scrie", () => {
+  const with_ = (list, f) => {
+    P.laziPune(list);
+    try {
+      return f();
+    } finally {
+      P.laziPune([]);
+    }
+  };
+  it("doar ce schimbă scrisul, doar de pe rețelele clipului, câte una pe rând", () => {
+    const list = [
+      ...[1, 2, 3, 4, 5, 6].map((i) => ZI(`tt-${i}`, "tiktok")),
+      ZI("fb-1", "facebook"),
+      ZI("yt-1", "youtube"),
+      ZI("tt-alege", "tiktok", { cand: "cand-alegi" }),
+      ZI("tt-semn", "tiktok", { sigur: "semn" }),
+      ZI("tt-mit", "tiktok", { sigur: "cazut" }),
+      ZI("ig-mit", "instagram", { sigur: "cazut" }),
+      ZI("tt-film", "tiktok", { unde: ["film"] }),
+    ];
+    with_(list, () => {
+      const ids = (platforms) =>
+        [...P.variantsPrompt(clip(TEXT, { platforms })).matchAll(/Fă ce spune ([\w-]+)\./g)].map(
+          (m) => m[1],
+        );
+      assert.deepEqual(ids(["tiktok"]), ["tt-1", "tt-2", "tt-3", "tt-4", "tt-5"]);
+      assert.deepEqual(ids(["tiktok", "facebook"]), ["tt-1", "fb-1", "tt-2", "tt-3", "tt-4"]);
+      /* fără o rețea aleasă, câte ceva de la fiecare */
+      assert.deepEqual(ids([]), ["tt-1", "fb-1", "yt-1", "tt-2", "tt-3"]);
+      assert.deepEqual(ids(["instagram"]), []);
+    });
+    assert.doesNotMatch(P.variantsPrompt(clip()), /LA ZI/);
+  });
+  it("ce a hotărât omul despre clipurile lui ajunge la cine scrie, la ultima mână și la sfaturi", () => {
+    P.S.eu.L = [
+      { t: "În clipurile lui nu se cere nimic.", tema: "", unde: ["clip"], mereu: true },
+      { t: "Pagina lui e verde.", tema: "", unde: ["pagina-acasa"], mereu: true },
+    ];
+    try {
+      const ctx = clip();
+      ctx.A = { rules: [], psy: [] };
+      for (const p of [P.variantsPrompt(ctx), P.rewritePrompt(ctx, {})]) {
+        assert.match(p, /DESPRE OMUL ĂSTA[^]*- În clipurile lui nu se cere nimic\./);
+        assert.doesNotMatch(p, /Pagina lui e verde/);
+      }
+    } finally {
+      P.S.eu.L = [];
+    }
+    assert.doesNotMatch(P.variantsPrompt(clip()), /DESPRE OMUL ĂSTA/);
+  });
+  it("rețeaua se ia din rugămintea omului; dacă n-a spus-o, merg toate", () => {
+    assert.deepEqual(P.clipNets("Verifică clipul ăsta de TikTok:"), ["tiktok"]);
+    assert.deepEqual(P.clipNets("e pentru Reels și Shorts"), ["instagram", "youtube"]);
+    for (const t of ["Verifică clipul ăsta", "", undefined, "îl pun pe LinkedIn"])
+      assert.equal(P.clipNets(t).length, 4);
+    /* cea lăsată pe dinafară nu devine tocmai ea singura */
+    assert.deepEqual(P.clipNets("Clipul merge peste tot, fără Facebook"), [
+      "tiktok",
+      "instagram",
+      "youtube",
+    ]);
+    assert.deepEqual(P.clipNets("nu-l pun pe TikTok, doar pe Facebook"), ["facebook"]);
+    assert.deepEqual(P.clipNets("De ce nu prinde pe TikTok?"), ["tiktok"]);
+  });
+  it("lecțiile stau la variante și la sfaturi, nu la ultima mână", () => {
+    P.INVATAT.push(
+      ...Array.from({ length: 40 }, (_, i) => ({
+        titlu: `Lecția ${i}`,
+        tema: `t-${i}`,
+        sens: "ajuta",
+        la: "tinere",
+        unde: ["clip"],
+        stare: "semn",
+      })),
+    );
+    try {
+      const ctx = clip(),
+        n = (p) => (p.match(/- \[semn\] Lecția/g) || []).length;
+      assert.equal(n(P.variantsPrompt(ctx)), 10);
+      assert.equal(n(P.rewritePrompt(ctx, { base: null, alts: [] })), 0);
+      assert.equal(n(P.advicePrompt(ctx)), 24);
+    } finally {
+      P.INVATAT.length = 0;
+    }
+  });
+});
+
+describe("legătura dintre rânduri, primul cadru și destinatarul", () => {
+  it("cine scrie le hotărăște înaintea textului; la o glumă, la o știre și la o poveste nu se cere un lanț", () => {
+    const p = P.variantsPrompt(clip());
+    assert.match(p, /"cadru":"…","proba":"…","cui":"…","text":"…"/);
+    assert.match(p, /un gest deja început ori lucrul din subiect care nu se potrivește/);
+    assert.match(p, /dacă poți schimba două între ele[^\n]*ai o listă/);
+    // Cerut anume după jumătate, răspunsul pierdea alegerea oarbă: „măcar zice repede cine-i de vină, nu mă fierbe”.
+    assert.doesNotMatch(p, /după jumătate/);
+    for (const kind of ["umor", "stire", "poveste"])
+      assert.doesNotMatch(
+        P.variantsPrompt(clip(TEXT, { kind })),
+        /dacă poți schimba două între ele/,
+      );
+  });
+  it("sfaturile știu rețeaua și nu vând ce a căzut la comparații", () => {
+    const p = P.advicePrompt(clip(TEXT, { platforms: ["tiktok"] }));
+    assert.match(p, /; merge pe TikTok\. Spune ce/);
+    assert.match(p, /pe TikTok și pe YouTube merge una singură, precisă, la final/);
+    assert.match(p, /NU LE DA CA MOTIV DE VIZUALIZĂRI[^\n]*mai multe tăieturi/);
+    assert.doesNotMatch(p, /ritmul tăieturilor|undefined/);
+  });
+  it("fișa spune întâi ce se vede în primele 3 secunde", async () => {
+    assert.match(P.SHEET_PROMPT(clip()), /V1_ciudat = 1[^\n]*Începe cu „Primele 3 secunde:”/);
+    const ctx = clip();
+    P.S.sample = { json: async () => ({ V1_ciudat: 1, F1_face0: 1, seen: "o priză" }) };
+    await P.stepSheet(ctx);
+    assert.deepEqual([ctx.doc.sheet.V1_ciudat, ctx.doc.sheet.seen], [null, null]);
+  });
+});
+
+describe("regulile citite, înainte și după", () => {
+  const NOTE = `[Cadru: o priză neagră, topită pe jumătate]\n${TEXT}`,
+    answers = (r) => (p) =>
+      Object.fromEntries(
+        [...p.matchAll(/^(g\d+): /gm)].map(([, k]) => [k, { r: r[k] || "DA", p: 1, de_ce: "x" }]),
+      );
+  const judge = async (ctx, r = {}) => {
+    ctx.A.rules = [];
+    P.S.sample = { json: async (p) => answers(r)(p) };
+    await P.stepJudge(ctx);
+  };
+  it("se întreabă doar ce are sens; restul se scrie singur ca „nu se aplică”", async () => {
+    const ctx = clip();
+    await judge(ctx, { g20: "NU SE APLICĂ" });
+    const by = Object.fromEntries(ctx.A.rules.map((r) => [r.id, r]));
+    assert.equal(ctx.A.state.judge.s, "ok");
+    /* fără nicio notă de imagine nu se știe ce se vede: nici trecut, nici picat */
+    assert.equal(by.g15, undefined);
+    for (const k of ["g17", "g19", "g20"]) assert.deepEqual([by[k].ok, by[k].na], [true, true], k);
+    assert.equal(ctx.A.asked, 11);
+    /* ce nu se aplică nu umflă scorul */
+    const on = ctx.A.rules.filter((r) => !r.na);
+    assert.deepEqual([ctx.A.rulesPass, ctx.A.rulesTotal], [on.length, on.length]);
+    assert.ok(on.length < ctx.A.rules.length);
+    ctx.doc.raw = NOTE;
+    await judge(ctx, { g15: "NU" });
+    assert.equal(ctx.A.rules.find((r) => r.id === "g15").ok, false);
+    assert.ok(
+      P.variantsPrompt(ctx).includes(
+        "- La început se vede ceva care cere o lămurire (propoziția 1: x)",
+      ),
+    );
+  });
+  it("varianta nouă se judecă pe imaginea ei, iar totalurile rămân aceleași", async () => {
+    const ctx = clip(TEXT);
+    ctx.doc.raw = NOTE;
+    ctx.seen = "Primele 3 secunde: un om salută la cameră.";
+    await judge(ctx, { g15: "NU", g8: "NU" });
+    let asked = "";
+    await run(ctx, {
+      variante: VARIANTS,
+      omul: picks("Uite cum joacă firul"),
+      judecata: (p) => ((asked = p), answers({ g8: "NU" })(p)),
+    });
+    const R = ctx.A.rewrite;
+    assert.match(asked, /DE PE ECRAN, DIN SCRIPT: început: Mâna pe priză\./);
+    assert.doesNotMatch(asked, /un om salută la cameră/);
+    assert.equal(R.judged, true);
+    assert.equal(R.before.total, R.after.total);
+    assert.deepEqual([R.fixed, R.left], [["g15"], ["g8"]]);
+  });
+  it("fără primul cadru, la varianta nouă nu se întreabă ce se vede la început", async () => {
+    const ctx = clip(TEXT);
+    ctx.doc.raw = NOTE;
+    await judge(ctx, { g15: "NU" });
+    let asked = "";
+    await run(ctx, {
+      variante: VARIANTS,
+      omul: picks("Uite cum joacă firul"),
+      final: { ...NEW, vazut: [{ la: "Mijloc", ce: "Mâna pe priză." }] },
+      judecata: (p) => ((asked = p), answers({})(p)),
+    });
+    assert.match(asked, /^g8: /m);
+    assert.doesNotMatch(asked, /^g15: /m);
+    const { before, after, judged } = ctx.A.rewrite;
+    assert.deepEqual([judged, before.total], [true, after.total]);
+  });
+  it("când răspunsul vine devreme, cine scrie nu e pus să-l amâne", () => {
+    const ctx = clip();
+    ctx.A.rules = [{ id: "g17", name: P.G_META.g17.name, ok: false, detail: "propoziția 2: x" }];
+    for (const p of [P.variantsPrompt(ctx), P.advicePrompt(ctx)]) {
+      assert.match(p, /oprești clipul acolo sau aduci după el ceva mai tare\. Nu amâni răspunsul/);
+      assert.ok(!p.includes(P.G_META.g17.name));
+    }
+  });
+  it("o analiză de când erau opt reguli citite își ține socoteala", async () => {
+    const ctx = clip(TEXT),
+      OLD = ["g2", "g5", "g6", "g7", "g8", "g11", "g12", "g13"];
+    ctx.A.state.judge = { s: "ok" };
+    ctx.A.rules = [
+      { id: "g1", name: "x", ok: false },
+      ...OLD.map((id) => ({ id, name: "x", ok: true, judge: true })),
+    ];
+    await run(ctx, {
+      variante: VARIANTS,
+      omul: picks("Uite cum joacă firul"),
+      judecata: (p) => answers({ g20: "NU" })(p),
+    });
+    const { before, after, judged, left } = ctx.A.rewrite;
+    assert.deepEqual([before, after, judged], [{ pass: 8, total: 9 }, { pass: 9, total: 9 }, true]);
+    assert.ok(left.includes("g20"));
   });
 });

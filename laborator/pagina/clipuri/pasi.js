@@ -53,6 +53,7 @@ function clipReadAgain(doc, fresh) {
       keyword: doc.keyword || "",
       platforms: Array.isArray(doc.platforms) ? doc.platforms : null,
       dur: fnum(doc.dur),
+      ecran: clipNotes(doc.notes).ecran,
     },
     said = (Array.isArray(doc.script) ? doc.script : []).filter((s) => typeof s === "string"),
     by = Array.isArray(doc.by) && doc.by.length === said.length ? doc.by : [],
@@ -460,9 +461,9 @@ async function contactSheet(frames) {
 const SHEET_PROMPT = (
   ctx,
 ) => `Completezi fișa psihologică a unui clip vertical scurt (TikTok, Reels, Shorts), din scriptul de mai jos${ctx.pack ? " și din imaginile din clip" : ""}. Felul clipului: ${kindLabel(ctx.kind)}. Durata: ${ctx.dur ? Math.round(ctx.dur) + " s" : "necunoscută"}.
-${ctx.pack ? ctx.pack.note : "Nu ai imagini din clip: tot ce ține de imagine (F1_face0, progress_bar, text_over_face, seen) pune null."}
+${ctx.pack ? ctx.pack.note : "Nu ai imagini din clip: tot ce ține de imagine (F1_face0, V1_ciudat, progress_bar, text_over_face, seen) pune null."}
 Convenții: F1 = în primul cadru (0,3 s) se vede o față expresivă (uimire, emoție puternică) a cuiva din clip; zâmbet obișnuit, poză neutră sau fără față = 0. F9 = un om CU NUME apare înaintea primului număr sau an. F17 strict: doar dacă ultima propoziție e o întrebare deschisă către cel care privește, despre el. F16_peak_pos = propoziția vârfului / numărul de propoziții. F12: 0 nimic, 1 ceva pierdere, 2 pierderea e centrală. F13 = „noi” care leagă privitorul de un grup. F14: 1 sursă pomenită, 2 document arătat ca dovadă. Pozițiile = numărul propoziției (de la 1); 0 dacă lucrul lipsește din clip. Pune null doar dacă nu se poate spune deloc; nu ghici.
-De pe imagini: progress_bar = 1 dacă se vede o bară de progres sau orice indicator de timp, altfel 0; text_over_face = 1 dacă ceva acoperă fața; seen = ce se vede, în cel mult 70 de cuvinte, în română: întâi primele 3 secunde, apoi ce se schimbă pe parcurs (oameni, locuri, text pe ecran, ritmul tăieturilor).
+De pe imagini: progress_bar = 1 dacă se vede o bară de progres sau orice indicator de timp, altfel 0; text_over_face = 1 dacă ceva acoperă fața; V1_ciudat = 1 dacă în primele 3 secunde se vede, fără să citești nimic, ceva la care un om obișnuit nu se așteaptă (uriaș, stricat, văzut dinăuntru, unde n-are ce căuta, cineva la necaz), altfel 0; seen = ce se vede, în cel mult 80 de cuvinte, în română. Începe cu „Primele 3 secunde:” și spune ce lucru, ce om și ce gest se văd, ce e neobișnuit și ce scrie pe ecran; apoi ce se schimbă pe parcurs (oameni, locuri, text pe ecran).
 SCRIPT:
 ${scriptBlock(ctx.chk.sents, ctx.chk.by)}
 ${noteLine(ctx.chk)}${capCere({
@@ -475,7 +476,7 @@ ${noteLine(ctx.chk)}${capCere({
   cati: "3 pași, cel mult 4",
   ramas: "după ce a trecut mai departe",
 })}
-Răspunde DOAR cu JSON cu cheile: cap, ramane, F1_face0, F2_relev_s1 (loc/zona/tu/om/altceva), F2_addr_you, F3_gap_s1 (mister/paradox/legenda/ghicitoare/legatura cu nume mare/destinul unui om/altceva), F3_bigname_s1, F4_socialproof_s, F5_promise_s, F5_paid_s, F6_fast_answer (ca "s5 -> q s8"), F7_twists, F7_twist_s (listă), F8_discoveries, F9_person_before_number, F10_guess, F11_emotion, F12_loss_frame, F13_we, F14_document, F15_humor, F16_peak_pos, F17_final_q_viewer, F18_next_concrete, F19_reactions, F20_fear_start, F20_requests, F21_follow_ask, F22_honest_no, progress_bar, text_over_face, seen, why (obiect cu aceleași chei F… și o explicație de cel mult 15 cuvinte, în română, pentru fiecare).`;
+Răspunde DOAR cu JSON cu cheile: cap, ramane, F1_face0, F2_relev_s1 (loc/zona/tu/om/altceva), F2_addr_you, F3_gap_s1 (mister/paradox/legenda/ghicitoare/legatura cu nume mare/destinul unui om/altceva), F3_bigname_s1, F4_socialproof_s, F5_promise_s, F5_paid_s, F6_fast_answer (ca "s5 -> q s8"), F7_twists, F7_twist_s (listă), F8_discoveries, F9_person_before_number, F10_guess, F11_emotion, F12_loss_frame, F13_we, F14_document, F15_humor, F16_peak_pos, F17_final_q_viewer, F18_next_concrete, F19_reactions, F20_fear_start, F20_requests, F21_follow_ask, F22_honest_no, V1_ciudat, progress_bar, text_over_face, seen, why (obiect cu aceleași chei F… și o explicație de cel mult 15 cuvinte, în română, pentru fiecare).`;
 
 /* ---------- psihologia: trece prin FIECARE lege din atlasul Nous ---------- */
 const PSY_PARTS = 3;
@@ -502,7 +503,7 @@ Pentru FIECARE lege scrie EXACT o linie JSON, în ordinea listei, fără alt tex
 - v "nu": s-ar potrivi acestui clip, dar lipsește sau e slabă; în „cum” spui concret ce ar trebui schimbat.
 - v "na": nu are legătură cu acest clip; „cum” gol, p și s null.
 - ok false doar dacă felul în care clipul o folosește intră la „ce refuză atlasul” (sperie fără ieșire, minte, presează); altfel true.
-Nu inventa fapte despre clip. Română simplă.`;
+Nu inventa fapte despre clip și nu scrie că o lege aduce vizualizări: spui ce clipă repară. Română simplă.`;
 }
 function parsePsy(text, chunk) {
   const ids = new Set(chunk.map((e) => e.id));
@@ -544,12 +545,15 @@ function advicePrompt(ctx) {
   const loop = String(ctx.kind || "").startsWith("explicativ")
     ? (S.loop || []).filter((l) => String(l.status).startsWith("de aplicat")).map((l) => l.text)
     : [];
-  return `Ești editor de scripturi pentru clipuri verticale scurte (TikTok, Reels, Shorts), pentru orice fel de conținut. Clipul e „${kindLabel(ctx.kind)}”${ctx.dur ? `, ${Math.round(ctx.dur)} s` : ""}. Spune ce să îmbunătățească autorul, ÎN ORDINEA DOVEZII, nu după gust:
-(1) reguli ale platformelor încălcate (de exemplu cereri de like, comentarii sau distribuiri, pe care platformele le tratează ca momeală de interacțiune);
+  const where = PLATFORMS.filter(([id]) => (ctx.doc.platforms || []).includes(id)).map((x) => x[1]);
+  return `Ești editor de scripturi pentru clipuri verticale scurte (TikTok, Reels, Shorts), pentru orice fel de conținut. Clipul e „${kindLabel(ctx.kind)}”${ctx.dur ? `, ${Math.round(ctx.dur)} s` : ""}${where.length ? `; merge pe ${where.join(", ")}` : ""}. Spune ce să îmbunătățească autorul, ÎN ORDINEA DOVEZII, nu după gust:
+(1) reguli ale platformelor încălcate (de exemplu cereri de like, comentarii sau distribuiri: Facebook și Instagram le coboară; pe TikTok și pe YouTube merge una singură, precisă, la final);
 (2) legi din psihologie cu studii care țin („ține”) care lipsesc sau sunt folosite greșit (lista PSIHOLOGIA);
 (3) semne din clipurile autorului de până acum${same ? "" : " (puține sau niciunul de același fel cu acesta, deci sunt doar orientative)"};
 (4) reguli generale care au picat (practică, nu dovadă).
-La fiecare punct scrie eticheta dovezii exact din ce ți-am dat; nu inventa cifre, studii sau fapte. Rescrie propoziția exactă, păstrând faptele adevărate; dacă rescrierea cere un fapt pe care nu-l ai, scrie [de verificat]. Dacă imaginile arată ceva de schimbat (primul cadru, textul de pe ecran, fața, ritmul tăieturilor), spune ce și la ce secundă. Cel mult 6 puncte. Română simplă.
+La dovezi egale, întâi ce se vede în primele 3 secunde, apoi primele două propoziții, apoi locul în care se dă răspunsul și fraza care sună a sfârșit.
+Doar dacă un clip care explică sau povestește n-are nicio întâmplare și niciun om sau lucru cu care să ții, primul sfat e ideea: același subiect, spus ca întâmplare („ce pățești tu când faci X”, în loc de „cum funcționează X”), cu dovada „semn din comparații de clipuri”.
+La fiecare punct scrie eticheta dovezii exact din ce ți-am dat; nu inventa cifre, studii sau fapte. Rescrie propoziția exactă, păstrând faptele adevărate; dacă rescrierea cere un fapt pe care nu-l ai, scrie [de verificat]. Dacă imaginile arată ceva de schimbat (întâi primul cadru: se vede, fără text, ceva neobișnuit? apoi textul de pe ecran, un cadru prea întunecat, propoziția la care nu se vede nimic), spune ce și la ce secundă. Cel mult 6 puncte. Română simplă.
 ${ctx.pack ? ctx.pack.note : "Nu ai imagini din clip."}
 SCRIPTUL:
 ${scriptBlock(ctx.chk.sents, ctx.chk.by)}
@@ -557,15 +561,16 @@ ${noteLine(ctx.chk)}${ctx.seen ? `CE SE VEDE: ${ctx.seen}\n` : ""}REGULI GENERAL
 ${
   (A.rules || [])
     .filter((r) => !r.ok)
-    .map((r) => `- ${r.name}${r.detail ? ` (${r.detail})` : ""}${r.ev ? ` [${r.ev}]` : ""}`)
+    .map((r) => `- ${ruleFix(r)}${r.detail ? ` (${r.detail})` : ""}${r.ev ? ` [${r.ev}]` : ""}`)
     .join("\n") || "- niciuna"
 }
 PSIHOLOGIA, legi care s-ar potrivi dar lipsesc (statutul studiilor din atlas):
 ${miss.map((o) => `- ${o.e.title} [${stT(o.e)}]: ${o.x.cum}`).join("\n") || "- niciuna găsită"}
 ${bad.length ? `PSIHOLOGIA, legi folosite într-un fel pe care atlasul îl refuză:\n${bad.map((o) => `- ${o.e.title}: ${o.x.cum}`).join("\n")}\n` : ""}SEMNE DIN CLIPURILE AUTORULUI (${A.evid?.n || 0} clipuri cu cifre la 7 zile, din care ${sameKindRows(ctx.kind)} de același fel cu acesta):
 ${(ctx.evLines || []).join("\n") || "- niciunul"}
-${Array.isArray(S.meta.lessons) && S.meta.lessons.length ? `CE A ÎNVĂȚAT LABORATORUL DIN CIFRELE AUTORULUI:\n${S.meta.lessons.map((l) => "- " + l).join("\n")}\n` : ""}${loop.length ? `CE A HOTĂRÂT AUTORUL SĂ ÎNCERCE LA ACEST FEL DE CLIP: ${loop.join(" | ")}\n` : ""}${invatatPrompt("clip")}Notă: nicio unealtă nu ghicește bine vizualizările; nicio lege luată singură nu garantează nimic.
-Răspunde DOAR cu JSON: {"advice":[{"rank":1,"what":"ce e de schimbat, scurt","evidence":"eticheta dovezii (regulă de platformă / studiu care ține: <titlul legii> / semn din clipurile tale, n clipuri / practică, fără dovadă)","sentence":3,"second":null,"original":"propoziția de acum sau null","rewrite":"propoziția rescrisă sau null","why":"de ce, o propoziție"}]}`;
+${Array.isArray(S.meta.lessons) && S.meta.lessons.length ? `CE A ÎNVĂȚAT LABORATORUL DIN CIFRELE AUTORULUI:\n${S.meta.lessons.map((l) => "- " + l).join("\n")}\n` : ""}${loop.length ? `CE A HOTĂRÂT AUTORUL SĂ ÎNCERCE LA ACEST FEL DE CLIP: ${loop.join(" | ")}\n` : ""}${invatatPrompt("clip", ctx.doc.raw || "")}NU LE DA CA MOTIV DE VIZUALIZĂRI; la comparații n-au deosebit clipul mare de cel obișnuit: mai multe tăieturi, „ceva nou la două secunde”, pauza sau lovitura de sunet dinaintea răspunsului, muzica la modă, bucla, un anumit număr de secunde sau de cuvinte, viteza vocii, fața mirată, întrebarea sau cifra din prima frază, forma titlului. Le propui doar dacă ajută la înțeles și spui asta.
+${euPrompt(ctx.doc.raw || "", ["clip"], 6)}Notă: nicio unealtă nu ghicește bine vizualizările; nicio lege luată singură nu garantează nimic.
+Răspunde DOAR cu JSON: {"advice":[{"rank":1,"what":"ce e de schimbat, scurt","evidence":"eticheta dovezii (regulă de platformă / studiu care ține: <titlul legii> / semn din clipurile tale, n clipuri / semn din comparații de clipuri / practică, fără dovadă)","sentence":3,"second":null,"original":"propoziția de acum sau null","rewrite":"propoziția rescrisă sau null","why":"de ce, o propoziție"}]}`;
 }
 
 /* ---------- pașii analizei (aceiași la prima rulare și la reluare) ---------- */
@@ -685,8 +690,7 @@ function stepRules(ctx) {
       ev: "practică",
     },
   ]);
-  A.rulesPass = A.rules.filter((r) => r.ok).length;
-  A.rulesTotal = A.rules.length;
+  clipScore(A);
   A.nextClip = loopChecks(chk, ctx.dur, doc.sheet || null, ctx.kind).filter((x) => !x.quiet);
   ctx.st("rules", "ok", `${A.rulesPass} din ${A.rulesTotal} trecute`);
   if (ctx.live) {
@@ -726,12 +730,12 @@ async function stepSheet(ctx) {
     if (!isObj(sh)) throw { message: "răspuns gol" };
     const TXT = ["F2_relev_s1", "F3_gap_s1", "F6_fast_answer", "F11_emotion"];
     for (const k of Object.keys(sh)) {
-      if (/^F\d/.test(k) && !TXT.includes(k) && k !== "F7_twist_s") sh[k] = fnum(sh[k]);
+      if (/^[FV]\d/.test(k) && !TXT.includes(k) && k !== "F7_twist_s") sh[k] = fnum(sh[k]);
       if (k === "F7_twist_s" && !Array.isArray(sh[k])) sh[k] = [];
     }
     if (!isObj(sh.why)) sh.why = {};
     if (!ctx.pack) {
-      for (const k of ["F1_face0", "progress_bar", "text_over_face"]) sh[k] = null;
+      for (const k of ["F1_face0", "V1_ciudat", "progress_bar", "text_over_face"]) sh[k] = null;
       sh.seen = null;
     } else sh.seen = typeof sh.seen === "string" && sh.seen.trim() ? cut(sh.seen, 700) : null;
     /* numele din fața replicii nu se aude: fără el, vorba copiată de Claude se găsește în text */
@@ -1242,7 +1246,7 @@ function metersHtml(A, doc) {
             (x) => isObj(x) && x.judge,
           ).length;
           return jg
-            ? ` Atenție: au venit doar ${jg} din ${G_JUDGE.length} reguli citite de Claude; scorul e parțial.`
+            ? ` Atenție: au venit doar ${jg} din ${fnum(A.asked) || 8} reguli citite de Claude; scorul e parțial.`
             : " Atenție: regulile citite de Claude n-au venit, deci aici sunt doar cele numărate din text.";
         })()
       : ""

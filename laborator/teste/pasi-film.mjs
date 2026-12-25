@@ -40,6 +40,9 @@ const names = [
   "restF",
   "arsenalPrompt",
   "ARSENAL",
+  "readFilm",
+  "flatOf",
+  "laziPune",
 ];
 // Atlasul și ecranul nu sunt aici: pașii merg și fără ele.
 export const page = new Function(`
@@ -48,16 +51,22 @@ export const page = new Function(`
   ${[
     "comun/baza.js",
     "@unelte/simplu.mjs",
+    "@unelte/cuvinte.mjs",
     "@src/lib/nous/data/arsenal.json",
     "comun/arsenal.js",
     "comun/cap.js",
     "comun/invatat.js",
+    "comun/lazi.js",
     "clipuri/text.js",
     "comun/spectatori.js",
     "clipuri/pasi.js",
     "filme/text.js",
     "filme/pasi.js",
     "filme/deschidere.js",
+    "@src/lib/nous/pericol.ts",
+    "acasa/numere.js",
+    "acasa/text.js",
+    "acasa/eu.js",
   ]
     .map(piece)
     .join("\n")}
@@ -91,8 +100,8 @@ export const broken = (text) => {
   throw { code: "upstream_error", message: "x", text };
 };
 
-/** Un film pe care se pot rula pașii; `answers` = { pas: răspuns sau funcție(cerere) }. */
-export function film(raw, extra = {}) {
+/** Un film pe care se pot rula pașii; `answers` = { pas: răspuns sau funcție(cerere) }; `pack` = cadrele trimise, dacă sunt. */
+export function film(raw, { pack = null, ...extra } = {}) {
   const asked = [];
   let answers = {};
   const reply = (prompt) => {
@@ -117,7 +126,7 @@ export function film(raw, extra = {}) {
   const run = async (step, given, ...args) => {
     answers = given;
     asked.length = 0;
-    const ctx = page.mkCtxF(doc, { web: true });
+    const ctx = page.mkCtxF(doc, { web: true, pack });
     ctx.keep = one.keep;
     await page[step](ctx, ...args);
     return asked.map((x) => x.step);

@@ -31,6 +31,7 @@ const FLAGS = [
   "F20_requests",
   "F21_follow_ask",
   "F22_honest_no",
+  "V1_ciudat",
 ];
 const KINDS = ["explicativ local", "explicativ judet", "poveste", "umor", "promo"];
 
@@ -148,5 +149,35 @@ describe("pagina și verificare.py dau aceleași cifre", () => {
       cases.some((one) => page(one).props.length),
       "măcar un laborator trebuie să dea o propunere",
     );
+  });
+  it("scorul regulilor se compară și când lista s-a lungit", options, async () => {
+    const reguli = (n, more = []) => ({
+      rules: [
+        ...Array.from({ length: n }, (_, i) => ({ id: `g${i + 1}`, ok: i > 0 })),
+        { id: "R", ok: false },
+        ...more,
+      ],
+    });
+    const one = lab(2, 7, { fresh: true });
+    one.analize = [
+      reguli(14),
+      reguli(14, [
+        { id: "g15", ok: false },
+        { id: "g20", ok: false },
+      ]),
+      reguli(13),
+      {},
+    ];
+    one.clips = [true, false, true].map((ok, i) => ({
+      ...one.clips[i],
+      source: "app",
+      kind: "educativ",
+      noStats: false,
+      real: { h48: { fy: 100, age_h: 48 } },
+      analysis: { rules: [{ id: "g19", name: "x", ok, ...(i ? {} : { na: true }) }] },
+    }));
+    const [{ scor, reguli: numar }] = await python([one]);
+    assert.deepEqual(scor, [13 / 14, 13 / 14, null, null]);
+    assert.deepEqual(numar.g19, [1, 1], "„nu se aplică” nu e nici trecut, nici picat");
   });
 });

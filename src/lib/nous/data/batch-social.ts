@@ -155,7 +155,7 @@ export const batchSocial: Entry[] = [
     limits:
       "Pittenger e o critică, nu un experiment nou. Cifra de 50% e un maxim relatat, nu un N citit aici din articolul de retest. Nu am deschis manualul MBTI. Unele studii regăsesc cele patru scale, altele mai puțin. Critica lovește folosirea tipului ca verdict, nu orice descriere vagă de preferință.",
     tags: ["mbti", "myers", "briggs", "pittenger", "tip", "personalitate", "1993"],
-    related: ["protocol-halo", "confirmare", "protocol-dunning"],
+    related: ["protocol-halo", "confirmare", "protocol-dunning", "personalitatea-ghicita"],
     protocols: [
       {
         cite: "Pittenger, J. Career Plan. Employ., 1993",

@@ -44,19 +44,38 @@ function hKeepHtml(t) {
     e = m.contra ? atlasById.get(m.contra) : null,
     sure = H_SURE[m.cat_de_sigur] || H_SURE.ipoteza;
   if (m.hotarare === "nu") return "<p>Bine, n-am notat nimic.</p>";
+  if (m.hotarare === "eu")
+    return `<p><b>Am notat, doar pentru tine.</b></p>${m.pe_scurt ? `<p class="keep">„${esc(m.pe_scurt)}”</p>` : ""}<p class="small">Țin cont de asta când îți răspund și când scriu pentru tine. ${m.pe_scurt ? "O" : "Aici nu mai scrie ce e. O"} vezi și o scoți la <a href="#invatat">Ce a învățat</a>.</p>`;
   const what = `<p class="keep">„${esc(m.pe_scurt)}”</p><p class="small">Pentru ${esc(H_SEG[m.segment] || H_SEG.general)}. Cât de sigur: ${esc(sure)}${m.de_ce ? `, fiindcă ${esc(lowFirst(m.de_ce).replace(/[.\s]+$/, ""))}` : ""}.</p>`;
   if (m.hotarare === "da")
     return `<p><b>Am notat.</b></p>${what}<p class="small">${H_KEEP_NOTE} Până atunci o vezi la <a href="#invatat">Ce a învățat</a>.</p>`;
   return `<p>Țin minte așa?</p>${what}${e ? `<p class="warn">Atenție: Nous știe altceva. Vezi legea ${hLawLink(hLawRef(e))}, ${esc(hLawWord(e))}.</p>` : ""}${
     S.db && S.canEdit
-      ? `<div class="row"><button type="button" class="acc" data-h-keep="${t.n}">Da, ține minte</button><button type="button" class="ghost" data-h-drop="${t.n}">Nu</button></div>`
+      ? `<div class="row"><button type="button" class="acc" data-h-keep="${t.n}">Da, ține minte</button>${S.eu.cale ? `<button type="button" class="ghost" data-h-mine="${t.n}">Doar pentru mine</button>` : ""}<button type="button" class="ghost" data-h-drop="${t.n}">Nu</button></div>`
       : '<p class="warn">Aici nu pot salva: fără bază de date, ce ții minte se pierde. Merge pe claude.ai.</p>'
   }<p class="small">${H_KEEP_NOTE}</p>`;
 }
-async function hKeepIt(t, yes) {
+/* Ce e numai al lui a ajuns în partea lui din bază; discuția o poate deschide și altcineva, deci din ea se șterge. */
+function hDoarLaEl(t) {
+  const talk = hTalkOf(t),
+    was = hTitle(hLinks(t.om).rest || t.om, 60);
+  t.om = "Ține minte ceva, doar pentru mine";
+  Object.assign(t.minte, { pe_scurt: "", de_ce: "" });
+  if (talk?.titlu === was) talk.titlu = "Ceva de ținut minte";
+}
+/* mine = doar pentru el: rămâne în partea lui din bază și nu ajunge în creierul comun */
+async function hKeepIt(t, yes, mine = false) {
   const m = t.minte;
   if (!m || m.hotarare) return;
-  if (yes) {
+  if (mine)
+    try {
+      await euAdauga(m.pe_scurt, { unde: [] });
+    } catch (err) {
+      t.nota = `Nu s-a salvat (${err?.message || err?.code || "baza nu răspunde"}). Mai apasă o dată.`;
+      hDrawTurn(t);
+      return;
+    }
+  else if (yes) {
     const id = `p-${hStamp()}`;
     try {
       await S.db.doc("sesiuni/" + id).set({
@@ -75,7 +94,8 @@ async function hKeepIt(t, yes) {
     }
   }
   delete t.nota;
-  m.hotarare = yes ? "da" : "nu";
+  m.hotarare = mine ? "eu" : yes ? "da" : "nu";
+  if (mine) hDoarLaEl(t);
   hDrawTurn(t);
   hSave(t);
 }
@@ -115,12 +135,13 @@ function renderLearned() {
     sign = INVATAT.filter((x) => x.stare !== "regula");
   hPut(
     box,
-    list(
-      "Așteaptă răspunsul tău",
-      "Le-a găsit altă sesiune a ta. Spune tu dacă le ține minte.",
-      ask,
-      kept,
-    ) +
+    euHtml() +
+      list(
+        "Așteaptă răspunsul tău",
+        "Le-a găsit altă sesiune a ta. Spune tu dacă le ține minte.",
+        ask,
+        kept,
+      ) +
       list("Așteaptă actualizarea zilnică", H_KEEP_NOTE, wait, kept) +
       list("Învățat, cu dovadă", "Se respectă la fiecare filtru.", rule, known) +
       list("Semne", "Nu sunt dovezi. Se încearcă, nu se cred.", sign, known) ||

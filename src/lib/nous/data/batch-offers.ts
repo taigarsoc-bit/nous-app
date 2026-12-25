@@ -75,7 +75,14 @@ export const batchOffers: Entry[] = [
     limits:
       "Sinteza adună experimente, nu vânzări, iar rezumatul nu spune cât de mare e efectul mediu. La spital au donat doar 241 de oameni, deci cifrele stau pe puțini. Când răspunsul bun se putea calcula, mijlocul a fost ales mai rar, nu mai des (Crosetto și Gaudeul, 2024, am citit rezumatul). N-am găsit un test pe pagina unui magazin. O variantă mai proastă, pusă doar ca să scoată alta în față, e altceva, iar la cumpărături nu ajută sigur: vezi „Varianta-momeală ajută pe hârtie, la cumpărături e nesigură”. Ales mai des nu înseamnă câștig mai mare: depinde cât îți rămâne din fiecare variantă.",
     tags: ["neumann", "ekstrom", "simonson", "pinger"],
-    related: ["momeala-pe-raft", "ancorare", "arhitectura-alegerii", "plusul-afisat"],
+    related: [
+      "momeala-pe-raft",
+      "ancorare",
+      "arhitectura-alegerii",
+      "plusul-afisat",
+      "pachet-din-cosuri",
+      "pretul-pe-bucata",
+    ],
     protocols: [
       {
         cite: "Neumann, Böckenholt & Sinha, J. Consumer Psychology, 2016",
@@ -125,7 +132,7 @@ export const batchOffers: Entry[] = [
     limits:
       "Testul mare e la un singur magazin, din Germania, două săptămâni, pe seturi din același produs. Câștigul e mic: 16 cenți pe vizitator. Unii autori lucrează la o agenție, nu la universitate. Articolul nu spune câte seturi mari s-au întors ca retur. La variante de alt fel, ca un zbor direct sau un disc mai încăpător, avem doar experimente.",
     tags: ["kocher", "allard", "hardisty", "upgrade"],
-    related: ["pachetul-mediu", "cifra-din-stanga", "lei-pe-zi", "ancorare"],
+    related: ["pachetul-mediu", "cifra-din-stanga", "lei-pe-zi", "ancorare", "mai-intreb-o-data"],
     protocols: [
       {
         cite: "Köcher et al., Marketing Letters, 2024",
@@ -168,7 +175,13 @@ export const batchOffers: Entry[] = [
     limits:
       "Testul mare e despre bani puși deoparte pentru tine, nu dați unui magazin, și n-a schimbat doar cuvintele: și banii se luau zilnic, nu o dată pe lună. A fost pe oameni care tocmai depuseseră ceva, deci mai dornici decât restul; o spun și autorii. După trei luni nu mai știm. Firma de mâncare și-a oprit testul după cinci săptămâni în loc de trei luni, în parte pentru că rezultatul îi plăcea, iar asta poate umfla diferența. Nu se știe câți au rămas clienți. N-am găsit un test în lei.",
     tags: ["gourville", "hershfield", "acorns", "benartzi"],
-    related: ["incadrare", "taxe-desprinse", "plusul-afisat", "tipare-intunecate"],
+    related: [
+      "incadrare",
+      "taxe-desprinse",
+      "plusul-afisat",
+      "tipare-intunecate",
+      "pretul-pe-bucata",
+    ],
     protocols: [
       {
         cite: "Hershfield, Shu & Benartzi, Marketing Science, 2020",
@@ -203,7 +216,7 @@ export const batchOffers: Entry[] = [
     limits:
       "Am citit doar rezumate, deci nu știm cât de mare e efectul mediu, câte rezultate sunt cumpărături și nici cum s-a ținut seama de studiile rămase nepublicate. Condițiile de mai sus vin din compararea unor studii între ele, nu dintr-un singur experiment. N-am găsit un test în lei.",
     tags: ["morwitz", "greenleaf", "partitionat"],
-    related: ["cost-ascuns", "lei-pe-zi", "incadrare"],
+    related: ["cost-ascuns", "lei-pe-zi", "incadrare", "scumpirea-explicata"],
     protocols: [
       {
         cite: "Abraham & Hamilton, J. Marketing Research, 2018",
@@ -279,11 +292,11 @@ export const batchOffers: Entry[] = [
     summary:
       "Când plătesc fără bani gheață, oamenii cheltuie puțin mai mult. Așa arată 71 de lucrări puse la un loc. Diferența e mică, se schimbă mult de la un studiu la altul și a slăbit cu anii, poate pentru că ne-am obișnuit cu cardul. E mai mare la lucruri cumpărate ca să fie văzute și nu se vede la donații.",
     mechanism:
-      "Banii gheață îi numeri și îi dai din mână, așa că plata se simte. La card se simte mai puțin. E explicația obișnuită, dar sinteza n-a găsit diferențe clare între felurile de plată fără numerar, deși la unele se vede mai bine decât la altele cât dai. Deci cauza rămâne o presupunere.",
+      "Banii gheață îi numeri și îi dai din mână, așa că plata se simte. La card se simte mai puțin. Refacerea mare din 2026 a găsit chiar asta: plata care doare mai puțin duce la sume mai mari. Sinteza n-a găsit însă diferențe clare între felurile de plată fără numerar.",
     substrate:
       "Nu e o scanare a creierului. S-a numărat cât au cheltuit oamenii, câte lucruri au luat sau cât ar fi dat pe ele.",
     evidence:
-      "Schomburgk, Belli și Hoffmann, Journal of Retailing, 2024, 100:382–403, citit: 392 de rezultate din 71 de lucrări, 11.257 de oameni și 338.513 plăți, din 17 țări. Efectul mediu e g = 0,135 [0,068; 0,203], adică mic, iar rezultatele merg de la −1,51 la +1,85. Autorii au căutat semne că lipsesc studii nepublicate și cred că e puțin probabil. Efectul e mai puternic la cumpărături făcute ca să fie văzute și în ani buni pentru economie; la donații și bacșiș nu se mai vede. Bounie și Camara, Journal of Banking & Finance, 2020, 119:105938 (am citit rezumatul variantei de lucru): 275.580 de comercianți din Franța, 2018. Cei care primeau plata fără atingere au avut încasări pe card cu 15,3% mai mari decât alții asemănători. E o comparație, nu o tragere la sorți, și nu știm câți dintre bani ar fi venit oricum în numerar.",
+      "Schomburgk, Belli și Hoffmann, Journal of Retailing, 2024, 100:382–403, citit: 392 de rezultate din 71 de lucrări, 11.257 de oameni și 338.513 plăți, din 17 țări. Efectul mediu e g = 0,135 [0,068; 0,203], adică mic, iar rezultatele merg de la −1,51 la +1,85. Autorii au căutat semne că lipsesc studii nepublicate și cred că e puțin probabil. Efectul e mai puternic la cumpărături făcute ca să fie văzute și în ani buni pentru economie; la donații și bacșiș nu se mai vede. Bounie și Camara, Journal of Banking & Finance, 2020, 119:105938 (am citit rezumatul variantei de lucru): 275.580 de comercianți din Franța, 2018. Cei care primeau plata fără atingere au avut încasări pe card cu 15,3% mai mari decât alții asemănători. E o comparație, nu o tragere la sorți, și nu știm câți dintre bani ar fi venit oricum în numerar. Bechler, Catapano, Huang și Urminsky, Journal of Consumer Research, 2026 (am citit rezumatul): 13 refaceri mari anunțate dinainte, 32.371 de oameni, 65 de produse, de la 1,09 la 400 de dolari. Plata cu bani gheață doare mai mult, iar cu cardul se cheltuie ceva mai mult și azi, la oameni cu portofel în telefon. Efectul e mai sigur la suma cheltuită decât la „cât ai plăti?” și ține de cât de des plătește omul cu bani gheață.",
     signature: "„Am dat cu cardul, nici n-am simțit.”",
     recognize:
       "Fără să te uiți în aplicație, spune cât ai cheltuit ieri cu cardul. Apoi verifică. Diferența e ce nu s-a simțit.",
@@ -292,7 +305,7 @@ export const batchOffers: Entry[] = [
     refuse:
       "Nu ascunde suma la plată și nu păstra cardul cuiva ca să iei bani fără ca el să confirme. Nu folosi plata fără numerar ca să vinzi mai mult tocmai celor care se luptă cu datoriile.",
     limits:
-      "Media e mică, iar la tine poate fi zero: rezultatele merg în ambele direcții. Unele studii sunt cu situații închipuite, dar acolo efectul n-a ieșit altfel decât la cumpărături adevărate. Pentru că a slăbit cu anii, azi e probabil mai mic decât media. Nu știm câte studii sunt din România. Sinteza spune cât se cheltuie, nu dacă omul a fost mai mulțumit sau a luat ce îi trebuia.",
+      "Media e mică, iar la tine poate fi zero: rezultatele merg în ambele direcții. Unele studii sunt cu situații închipuite, dar acolo efectul n-a ieșit altfel decât la cumpărături adevărate. Efectul a slăbit cu anii, dar o refacere mare din 2026 l-a găsit și azi. Nu știm câte studii sunt din România. Sinteza spune cât se cheltuie, nu dacă omul a fost mai mulțumit sau a luat ce îi trebuia.",
     tags: ["schomburgk", "contactless", "bounie", "cashless"],
     related: ["frictiune", "cost-ascuns", "tipare-intunecate"],
     protocols: [
@@ -329,7 +342,7 @@ export const batchOffers: Entry[] = [
     limits:
       "La târg au fost cam 35 de oameni pe grup și sume de câțiva dolari. Restul sunt păreri, iar unii n-au găsit nicio scădere. Nici câștigul setului mare, văzut alături, n-a ieșit la fiecare refacere. N-am găsit un test într-un magazin online. E vorba de lucruri dintr-un pachet, nu de argumente: acolo mai multe ajută puțin, vezi „Mai multe dovezi ajută puțin, dar aproape mereu”. Nici dacă un cadou vinde mai bine decât o reducere de aceeași valoare nu știm: o echipă spune că produsul dat gratis pare apoi mai ieftin (Raghubir, 2004), alta că nu (Palmeira și Srivastava, 2013); am citit rezumatele.",
     tags: ["weaver", "hsee", "bundle", "brough", "raghubir"],
-    related: ["mai-multe-dovezi", "zero-lei", "plusul-afisat"],
+    related: ["mai-multe-dovezi", "zero-lei", "plusul-afisat", "pachet-din-cosuri"],
     protocols: [
       {
         cite: "List, American Economic Review, 2002",
@@ -378,7 +391,13 @@ export const batchOffers: Entry[] = [
     limits:
       "E contestat: studiile nu spun toate același lucru, iar cele mai multe măsoară păreri și intenții, nu vânzări. În restaurant a fost un singur fel de mâncare, câte o zi pentru fiecare variantă, deci ziua poate explica o parte. N-am găsit un test mare cu vânzări și niciunul în lei.",
     tags: ["gonzalez", "gendall", "pham"],
-    related: ["pret-taiat", "cifra-din-stanga", "cel-mult-cateva-reduceri", "incadrare"],
+    related: [
+      "pret-taiat",
+      "cifra-din-stanga",
+      "cel-mult-cateva-reduceri",
+      "incadrare",
+      "pretul-pe-bucata",
+    ],
     protocols: [
       {
         cite: "González, Esteva, Roggeveen & Grewal, J. Business Research, 2016",

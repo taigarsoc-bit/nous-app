@@ -220,9 +220,9 @@ describe("întrebările despre reclame", () => {
       "cât de mare să fie reducerea ca să meargă?": "pret-taiat,cel-mult-cateva-reduceri",
       "ce fac dacă nu am nicio recenzie?": "primele-recenzii,nota-si-numarul",
       "pot să îmi scriu singur câteva recenzii la început?": "primele-recenzii,nota-si-numarul",
-      // Prima e venită între timp: a măsurat chiar culoarea butonului.
+      // Primele două au venit între timp: una a măsurat chiar culoarea butonului, cealaltă, ce fac culorile într-o reclamă.
       "ce culoare să aibă butonul de cumpărare?":
-        "cincizeci-de-milisecunde,marime-si-centru,cere-pasul",
+        "cincizeci-de-milisecunde,paleta-de-culori,marime-si-centru",
       "am 3.000 de like-uri la reclamă și zero comenzi, e bună?":
         "vizualizari-nu-vanzari,cere-pasul",
       "cum fac o reclamă care vinde?": "o-privire,emotie-din-produs,mai-multe-dovezi",
@@ -241,10 +241,10 @@ describe("întrebările despre reclame", () => {
       "ce e scarcitatea?": "scarcitate",
       "ce e milgram": "protocol-milgram",
       "compară asch și milgram": "protocol-asch,protocol-milgram",
-      "cum sa ii conving sa semneze": "usa-in-usa,reciprocitate,norme-dovada",
+      "cum sa ii conving sa semneze": "usa-in-usa,faptele-nu-trucurile,cunoastere-persuasiunii",
       "de ce nu mă pot opri din scroll?": "scroll-infinit",
-      "cum îmi fac un obicei nou?": "obicei,protocol-lally",
-      "de ce cred oamenii știri false?": "stiri-false",
+      "cum îmi fac un obicei nou?": "intentii-implementare,obicei,modelul-fogg",
+      "de ce cred oamenii știri false?": "protocol-acuratete,stiri-false,protocol-fals",
     };
     for (const [text, ids] of Object.entries(kept)) assert.equal(opened(text).join(), ids, text);
   });
@@ -296,7 +296,7 @@ describe("întrebările despre reclame", () => {
       const entry = entryById.get(id)!;
       return leadProtocol(entry.protocols, entry.statut)!.cite;
     };
-    assert.match(shown("autoritate"), /^Knoll/);
+    assert.match(shown("autoritate"), /^Hamer/);
     assert.match(shown("reactanta"), /^Li & Shi/);
     assert.match(shown("usa-in-fata"), /^O’Keefe/);
   });
@@ -457,7 +457,7 @@ describe("întrebările despre reclame", () => {
     // Legea care poartă subiectul întrebării se deschide mai departe, și un text lipit se citește mai departe.
     for (const [text, id] of [
       ["de ce mă sperie știrile?", "negativitate"],
-      ["de ce nu pot să las un lucru neterminat?", "zeigarnik"],
+      ["de ce nu pot să las un lucru neterminat?", "ovsiankina"],
       ["cum îmi schimb un obicei prost?", "obicei"],
       ["cum îmi dau seama că sunt manipulat?", "inoculare"],
       ["cum mă apăr de manipulare?", "inoculare"],

@@ -3,6 +3,7 @@
 //   npm run legi -- ancorare text-mediu  legile astea, cu tot ce trebuie ca să le aplici
 import { pathToFileURL } from "node:url";
 import { legileDeAcum } from "./legi.mjs";
+import { comanda } from "./comanda.mjs";
 import { cate } from "./simplu.mjs";
 
 const SIGUR = {
@@ -51,7 +52,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const legi = await legileDeAcum();
   if (!cerute.length) {
     console.log(
-      `${cate(legi.length, "lege", "legi")}. Treci materialul prin fiecare: lucrează, lipsește, e folosită greșit sau nu se aplică. Apoi citește-le întregi pe cele alese: npm run legi -- nume nume\n`,
+      `${cate(legi.length, "lege", "legi")}. Treci materialul prin fiecare: lucrează, lipsește, e folosită greșit sau nu se aplică. Apoi citește-le întregi pe cele alese: ${comanda("legi")} nume nume\n`,
     );
     for (const lege of legi) console.log(peScurt(lege));
   } else {
@@ -59,7 +60,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     console.log(
       gasite
         .map(([id, lege]) =>
-          lege ? intreaga(lege) : `Nu există legea „${id}”. Caută: npm run cauta -- ${id}`,
+          lege ? intreaga(lege) : `Nu există legea „${id}”. Caută: ${comanda("cauta")} ${id}`,
         )
         .join("\n\n"),
     );

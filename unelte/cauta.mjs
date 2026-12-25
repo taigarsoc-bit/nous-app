@@ -1,20 +1,22 @@
-// Ce știm despre ceva? Caută în legi, în regulile filtrului, în ce s-a învățat și în cercetare. Înțelege cuvintele după
+// Ce știm despre ceva? Caută în legi, în regulile filtrului, în ce e la zi, în ce s-a învățat și în cercetare. Înțelege cuvintele după
 // rădăcină și după sens: „discount” găsește și „reducere” (lista e în cuvinte.mjs).
 //   npm run cauta -- pret livrare          cele mai potrivite răspunsuri, cu statutul lor
 //   npm run cauta -- cum raspund unui client suparat          la fel, cu o întrebare întreagă
-//   npm run cauta -- lege:ancorare         o lege întreagă; la fel clip:g3, film:y15, reclama:r20
+//   npm run cauta -- la-zi whatsapp oferte      doar ce spun acum legea, rețelele, reclamele și uneltele, cu ziua citirii
+//   npm run cauta -- lege:ancorare         o lege întreagă; la fel clip:g3, film:y15, reclama:r20, zi:facebook-linkuri-pe-luna
 // De rulat înainte să scrii ceva nou: poate există deja sau spune pe dos.
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { fromPage } from "../laborator/construieste.mjs";
-import { potrivesc, radacini } from "./cuvinte.mjs";
+import { potrivesc, radacini, seamana } from "./cuvinte.mjs";
 import { citeste, root } from "./invatat.mjs";
 import { legileDeAcum } from "./legi.mjs";
+import { comanda } from "./comanda.mjs";
 
 // Aceleași întrebări-model ca în aplicație și în pagină, ca o întrebare să ducă peste tot la aceleași legi.
-const { lawsFor } = fromPage(
-  ["lawsFor"],
+const { lawsFor, lawsNear } = fromPage(
+  ["lawsFor", "lawsNear"],
   ["@src/lib/nous/data/intrebari.ts", "@src/lib/nous/intrebari.ts"],
 );
 
@@ -23,6 +25,7 @@ const CERCETARE = "reclame/cercetare";
 const FELURI = [
   ["CE AM ÎNVĂȚAT NOI", (id) => id.startsWith("invatat/")],
   ["REGULI DIN FILTRU", (id) => /^(clip|film|reclama):/.test(id)],
+  ["LA ZI (legea, rețelele, reclamele, uneltele)", (id) => id.startsWith("zi:")],
   ["LEGI", (id) => id.startsWith("lege:")],
   ["CERCETARE", (id) => id.startsWith(CERCETARE)],
 ];
@@ -58,7 +61,27 @@ export async function toate(base = root) {
       greu: nota.tema,
       tot: nota,
     }));
-  return [...invatat, ...reguli, ...legi, ...dinCercetare(base)];
+  return [...invatat, ...reguli, ...legi, ...laZi(base), ...dinCercetare(base)];
+}
+
+const SIGUR = {
+  lege: "e în lege",
+  regula: "o scrie platforma",
+  masurat: "măsurat",
+  semn: "un semn",
+  cazut: "se mai spune, dar nu e așa",
+};
+function laZi(base) {
+  const fisier = path.join(base, "src/lib/nous/data/lazi.json");
+  if (!fs.existsSync(fisier)) return [];
+  return JSON.parse(fs.readFileSync(fisier, "utf8")).map((x) => ({
+    id: `zi:${x.id}`,
+    titlu: x.titlu,
+    cat: `${SIGUR[x.sigur] ?? x.sigur}, citit la ${x.citit}`,
+    scurt: `${x.ce}\n      Ce faci: ${x.fa}\n      De unde: ${x.sursa}${x.url ? ` (${x.url})` : ""}`,
+    greu: `${x.cuvinte.join(" ")} ${x.tema.join(" ")}`,
+    tot: x,
+  }));
 }
 
 function dinCercetare(base) {
@@ -69,7 +92,9 @@ function dinCercetare(base) {
     .filter((name) => name.endsWith(".md") && name !== "README.md")
     .flatMap((name) => {
       const text = fs.readFileSync(path.join(dir, name), "utf8");
+      // Ultima regulă se oprește la mituri: altfel le-ar lua cu ea și ar ieși la orice întrebare.
       const reguli = text
+        .split(/^## Mituri$/m)[0]
         .split(/^### /m)
         .slice(1)
         .map((bloc) => {
@@ -144,22 +169,48 @@ export function potrivite(intrebare, lucruri, cate = 12) {
     .slice(0, cate);
 }
 
-// Legile, întâi după cum e pusă întrebarea, apoi după cuvintele ei: „cine spune primul prețul” nu are niciun cuvânt din
-// titlul legii care îi răspunde.
-function legile(intrebare, dupaCuvinte, lucruri) {
-  const nume = (item) => item.id.replace("lege:", "");
-  return lawsFor(intrebare, dupaCuvinte.map(nume))
-    .map((id) => lucruri.find((item) => item.id === `lege:${id}`))
-    .filter(Boolean);
+// Legile, după cum e pusă întrebarea și după cuvintele ei: „cine spune primul prețul” nu are niciun cuvânt din titlul legii care
+// îi răspunde. `si`: altele care ar putea răspunde, doar cu titlul; cine caută poate fi un AI, iar el alege singur.
+const legiDin = new WeakMap();
+const texteLege = ({ tot: x }) => [
+  x.title,
+  x.tags.join(" "),
+  x.summary,
+  [x.kicker, x.recognize, x.design, x.limits, x.mechanism].join(" "),
+];
+function legile(intrebare, lucruri) {
+  if (!legiDin.has(lucruri))
+    legiDin.set(
+      lucruri,
+      lucruri.filter((item) => item.id.startsWith("lege:")),
+    );
+  const legi = legiDin.get(lucruri),
+    toate = seamana(intrebare, legi, texteLege),
+    gasite = (lista) =>
+      lista.map(({ lucru, s: fit }) => ({ law: lucru.id.replace("lege:", ""), fit })),
+    lucrul = (id) => legi.find((item) => item.id === `lege:${id}`),
+    bune = toate.filter(({ s, bine }) => bine && s >= toate[0].s / 3),
+    parte = lawsFor(intrebare, gasite(bune), 5).map(lucrul).filter(Boolean),
+    si = lawsNear(intrebare, gasite(toate), 15).map(lucrul).filter(Boolean);
+  return { parte, si: si.filter((item) => !parte.includes(item)).slice(0, 10) };
 }
 
 // Răspunsurile, pe feluri: din fiecare, doar ce se potrivește aproape la fel de bine ca primul.
+const DOAR_ZI = /^la[- ]zi\s+/i;
 export function raspunsuri(intrebare, lucruri) {
+  if (DOAR_ZI.test(intrebare)) {
+    const zile = lucruri.filter(({ id }) => id.startsWith("zi:"));
+    const parte = potrivite(intrebare.replace(DOAR_ZI, ""), zile, 6);
+    return parte.length
+      ? [{ nume: FELURI[2][0], parte: parte.filter((x) => x.puncte >= parte[0].puncte / 3) }]
+      : [];
+  }
   const gasite = potrivite(intrebare, lucruri, 60);
   return FELURI.map(([nume, potrivit]) => {
+    if (nume === "LEGI") return { nume, ...legile(intrebare, lucruri) };
     const parte = gasite.filter((item) => potrivit(item.id) && item.puncte >= gasite[0].puncte / 3);
-    return { nume, parte: nume === "LEGI" ? legile(intrebare, parte, lucruri) : parte.slice(0, 5) };
-  }).filter(({ parte }) => parte.length);
+    return { nume, parte: parte.slice(0, 5) };
+  }).filter(({ parte, si }) => parte.length || si?.length);
 }
 
 // Un câmp, scris ca să se poată citi: listele pe rânduri, golurile spuse pe nume.
@@ -180,7 +231,7 @@ function frumos(valoare) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const intrebare = process.argv.slice(2).join(" ").trim();
   if (!intrebare) {
-    console.log("Folosire: npm run cauta -- cuvinte   sau   npm run cauta -- lege:ancorare");
+    console.log(`Folosire: ${comanda("cauta")} cuvinte   sau   ${comanda("cauta")} lege:ancorare`);
     process.exit(1);
   }
   const lucruri = await toate();
@@ -191,15 +242,22 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       if (camp !== "st") console.log(`${camp}: ${frumos(valoare)}`);
   } else {
     const gasite = raspunsuri(intrebare, lucruri);
-    for (const { nume, parte } of gasite) {
-      console.log(`${nume}\n`);
+    for (const { nume, parte, si } of gasite) {
+      if (parte.length) console.log(`${nume}\n`);
       for (const item of parte)
         console.log(`[${item.cat}] ${item.titlu}  (${item.id})\n      ${item.scurt}\n`);
+      if (si?.length)
+        console.log(
+          `POATE ȘI (doar titlurile; alege tu care răspund)\n\n${si.map((item) => `[${item.cat}] ${item.titlu}  (${item.id})`).join("\n")}\n`,
+        );
     }
-    console.log(
-      gasite.length
-        ? "Întreg: npm run cauta -- lege:NUME. O lege „contestată” sau „moartă” nu e un motiv; un semn se încearcă, nu se crede."
-        : "N-am găsit nimic cu cuvintele astea. Încearcă unul mai obișnuit (preț, poză, titlu, recenzii, grabă, emoție) sau spune altfel. Dacă tot nu iese nimic, nu știm încă: spune-i omului asta, nu ghici. Ce afli cu dovadă scrii cu npm run invata.",
-    );
+    /* un fapt la zi se vede întreg din prima */
+    const intregi = gasite.length && DOAR_ZI.test(intrebare);
+    if (!intregi)
+      console.log(
+        gasite.length
+          ? `Întreg: ${comanda("cauta")} lege:NUME. O lege „contestată” sau „moartă” nu e un motiv; un semn se încearcă, nu se crede.`
+          : "N-am găsit nimic cu cuvintele astea. Încearcă unul mai obișnuit (preț, poză, titlu, recenzii, grabă, emoție) sau spune altfel. Dacă tot nu iese nimic, nu știm încă: spune-i omului asta, nu ghici. Ce afli cu dovadă scrii cu npm run invata.",
+      );
   }
 }

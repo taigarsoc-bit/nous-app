@@ -129,7 +129,14 @@ export const batchStory: Entry[] = [
     limits:
       "La cursuri erau mulți oameni care voiau o diplomă, iar la Guo filmele scurte puteau fi și mai bine gândite: e o observație, nu un test. Că un film rulează nu înseamnă că se uită cineva la el. Despre clipurile de sub un minut și despre filmele de pe paginile de magazin n-am găsit un studiu la fel de mare. Scurt rămâne bun când ai puțin de spus.",
     tags: ["lungime", "goldfish", "guo", "parker", "edx", "mooc"],
-    related: ["procente-nascocite", "ovsiankina", "viteza-bucuriei", "inca-unul"],
+    related: [
+      "procente-nascocite",
+      "ovsiankina",
+      "viteza-bucuriei",
+      "inca-unul",
+      "clipuri-si-atentie",
+      "clipuri-legate",
+    ],
     protocols: [
       {
         cite: "Microsoft Canada, „Attention Spans”, 2015",
@@ -173,13 +180,19 @@ export const batchStory: Entry[] = [
     recognize:
       "Scrie firul pe hârtie și pune plus sau minus la fiecare scenă. Dacă ai cinci plusuri la rând, acolo povestea stă pe loc.",
     design:
-      "Unde ai multe plusuri sau multe minusuri la rând, mută o scenă, taie sau spune ce a mers prost. La un film de 20 de minute fă asta pentru fiecare capitol. La un clip de un minut ajunge o întoarcere adevărată: „Am crezut că e de la baterie. Nu era.” Pe pagina „Despre noi”, spune și ce n-a ieșit din prima, dacă așa a fost. Când explici ceva, mergi pas cu pas și întoarce-te la ideea principală. Pentru clipuri scurte, pagini și explicații, sfaturile sunt ale noastre; s-au măsurat filme, romane, podcasturi și articole.",
+      "Unde ai multe plusuri sau multe minusuri la rând, mută o scenă, taie sau spune ce a mers prost. La un film de 20 de minute fă asta pentru fiecare capitol. La un clip de un minut ajung una până la trei întoarceri mici, adevărate și legate între ele: „Am crezut că e de la baterie. Nu era.” Pe pagina „Despre noi”, spune și ce n-a ieșit din prima, dacă așa a fost. Când explici ceva, mergi pas cu pas și întoarce-te la ideea principală. Pentru clipuri scurte, pagini și explicații, sfaturile sunt ale noastre; s-au măsurat filme, romane, podcasturi și articole.",
     refuse:
       "Nu inventa un necaz, un faliment sau o boală ca să ai o răsturnare. Dacă dai povestea drept adevărată, adevărate trebuie să fie și întorsăturile.",
     limits:
       "Câștigul e mic la filme și foarte mic la episoade. Experimentele citite sunt ale unei singure echipe, cu puțini oameni și cu scene scrise, nu filmate. În rest sunt legături: cine scrie bine face multe lucruri deodată. S-a măsurat mai ales cât place povestea, nu cât se uită omul și nici cât cumpără. Programul citește cuvinte, nu imagini.",
     tags: ["peripetie", "rasturnare", "knight", "rocklage", "toubia", "imdb", "gofundme"],
-    related: ["transport-narativ", "viteza-bucuriei", "dar-asa-ca", "deznodamant-dezvaluit"],
+    related: [
+      "transport-narativ",
+      "viteza-bucuriei",
+      "dar-asa-ca",
+      "deznodamant-dezvaluit",
+      "suspans-vazut",
+    ],
     protocols: [
       {
         cite: "Knight, Rocklage & Bart, Science Advances, 2024",
@@ -229,7 +242,7 @@ export const batchStory: Entry[] = [
     limits:
       "Studiile se contrazic, iar diferențele sunt mici. Cele mai multe sunt cu povestiri scurte, la care oamenii au dat o notă imediat după citit. Partea cu drumul spus dinainte vine dintr-un singur experiment, pe care îl știm din rezumat. Nimeni n-a măsurat aici cât se uită omul la un clip și nici dacă cumpără.",
     tags: ["spoiler", "deznodamant", "leavitt", "christenfeld", "rosenbaum"],
-    related: ["rasturnari", "gol-curiozitate", "o-privire", "titluri-vagi"],
+    related: ["rasturnari", "gol-curiozitate", "o-privire", "titluri-vagi", "suspans-vazut"],
     protocols: [
       {
         cite: "Leavitt & Christenfeld, Psychological Science, 2011",
@@ -284,6 +297,7 @@ export const batchStory: Entry[] = [
       "gol-curiozitate",
       "emoji-si-hashtag",
       "anecdota-si-procentul",
+      "pana-ghiceste",
     ],
     protocols: [
       {
@@ -371,16 +385,16 @@ export const batchStory: Entry[] = [
     substrate:
       "Nu e un scaner al creierului. La reclame, unora li s-a urmărit privirea, iar ceilalți au spus ce mărci și ce amănunte țin minte. La lecții s-au dat teste despre ce s-a înțeles.",
     evidence:
-      "Adesope și Nesbit, Journal of Educational Psychology, 2012, 104:250–263 (am citit rezumatul, iar mărimea efectelor la Noetel și colab., Review of Educational Research, 2022): 57 de studii, mai ales cu studenți. Textul adăugat la voce a ajutat puțin (g = 0,29), mai ales când nu era imagine; vocea adăugată la text, deloc. Cuvintele-cheie au mers mai bine decât textul întreg. Brasel și Gips, Journal of the Academy of Marketing Science, 2014, 42:322–336, citit: reclame TV văzute de studenți în limba lor. Cu subtitrare, marca a fost ținută minte de 65% față de 31% la o reclamă și de 52% față de 25% la alta (63 de oameni). Alți 61 au văzut șapte reclame: și-au amintit 3,9 mărci cu subtitrarea întreagă, 3,5 cu una scurtată, 2,5 fără. Amănuntele văzute, mai prost: 5,7 și 6,1 din 14, față de 7,1 fără text. Când marca era doar pe siglă, nu și rostită, subtitrarea a stricat. Mayer, Heiser și Lonn, Journal of Educational Psychology, 2001, 93:187–198 (am citit rezumatul): la un desen animat explicat cu voce, textul pus pe ecran a scăzut și memoria, și înțelegerea, chiar când doar rezuma. Mayer și Johnson, aceeași revistă, 2008, 100:380–386 (am citit rezumatul): două-trei cuvinte puse chiar lângă partea potrivită a desenului au ajutat memoria (d = 0,47 și 0,70), dar nu și folosirea ideii în alt loc. Gernsbacher, Policy Insights from the Behavioral and Brain Sciences, 2015, citit: peste o sută de studii; subtitrarea ajută mai ales pe cine nu aude bine, învață să citească sau nu stăpânește limba.",
+      "Adesope și Nesbit, Journal of Educational Psychology, 2012, 104:250–263 (am citit rezumatul, iar mărimea efectelor la Noetel și colab., Review of Educational Research, 2022): 57 de studii, mai ales cu studenți. Textul adăugat la voce a ajutat puțin (g = 0,29), mai ales când nu era imagine; vocea adăugată la text, deloc. Cuvintele-cheie au mers mai bine decât textul întreg. Brasel și Gips, Journal of the Academy of Marketing Science, 2014, 42:322–336, citit: reclame TV văzute de studenți în limba lor. Cu subtitrare, marca a fost ținută minte de 65% față de 31% la o reclamă și de 52% față de 25% la alta (63 de oameni). Alți 61 au văzut șapte reclame: și-au amintit 3,9 mărci cu subtitrarea întreagă, 3,5 cu una scurtată, 2,5 fără. Amănuntele văzute, mai prost: 5,7 și 6,1 din 14, față de 7,1 fără text. Când marca era doar pe siglă, nu și rostită, subtitrarea a stricat. Mayer, Heiser și Lonn, Journal of Educational Psychology, 2001, 93:187–198 (am citit rezumatul): la un desen animat explicat cu voce, textul pus pe ecran a scăzut și memoria, și înțelegerea, chiar când doar rezuma. Mayer și Johnson, aceeași revistă, 2008, 100:380–386 (am citit rezumatul): două-trei cuvinte puse chiar lângă partea potrivită a desenului au ajutat memoria (d = 0,47 și 0,70), dar nu și folosirea ideii în alt loc. Gernsbacher, Policy Insights from the Behavioral and Brain Sciences, 2015, citit: peste o sută de studii; subtitrarea ajută mai ales pe cine nu aude bine, învață să citească sau nu stăpânește limba. Szarkowska și colab., PLOS ONE, 2024, citit pe bucăți: 161 de oameni din trei țări au văzut clipuri cu subtitrare, cu și fără sunet. Fără sunet au înțeles puțin mai slab (77,7 față de 81,3%), dar cu mai mult efort, și le-a plăcut mai puțin (4,47 față de 5,52 din 7).",
     signature: "„Citeam ce scria și am pierdut ce arăta.”",
     recognize:
       "Pe ecran e aceeași frază pe care o auzi, iar lângă ea se mișcă ceva important. La final știi textul, dar nu și ce s-a arătat.",
     design:
-      "Când vrei să rămână vorbele și marca, pune subtitrare, jos, pe rânduri scurte, și rostește numele mărcii: ce nu se aude nu ajunge în subtitrare. Când imaginea e cea care convinge, lasă pe ecran doar două-trei cuvinte, lângă lucrul despre care vorbești și în clipa în care îl spui: „cusătură dublă”, chiar lângă cusătură. Nu pune și subtitrare, și încă un text cu aceeași frază. Într-un film lung cu planșe, nu citi planșa: lasă pe ea termenul și desenul, restul spune-l. Pentru cine se uită fără sunet, subtitrarea duce tot mesajul, deci n-o scoate. Locul subtitrării, sfatul cu un singur text și exemplul sunt ale noastre.",
+      "Când vrei să rămână vorbele și marca, pune subtitrare, jos, pe rânduri scurte, și rostește numele mărcii: ce nu se aude nu ajunge în subtitrare. La clipul vertical, un singur rând când contează ce se vede: pe două rânduri, ochii stau mai mult pe text, chiar la același număr de semne. Când imaginea e cea care convinge, lasă pe ecran doar două-trei cuvinte, lângă lucrul despre care vorbești și în clipa în care îl spui: „cusătură dublă”, chiar lângă cusătură. Nu pune și subtitrare, și încă un text cu aceeași frază. Într-un film lung cu planșe, nu citi planșa: lasă pe ea termenul și desenul, restul spune-l. Pentru cine se uită fără sunet, subtitrarea duce tot mesajul, deci n-o scoate. Locul subtitrării, sfatul cu un singur text și exemplul sunt ale noastre.",
     refuse:
       "Nu pune pe ecran, mărunt și în fugă, o condiție pe care vocea n-o spune sau o spune altfel.",
     limits:
-      "S-a măsurat memoria, nu vânzarea. Reclamele erau la televizor, văzute de grupuri mici de studenți; restul sunt lecții scurte. Nimeni n-a încercat aici clipuri pe telefon. La o reclamă deja plină de imagini și de vorbe, subtitrarea n-a mai ajutat și a plăcut mai puțin. Numărul de două-trei cuvinte vine dintr-un singur articol.",
+      "S-a măsurat memoria, nu vânzarea. Reclamele erau la televizor, văzute de grupuri mici de studenți; restul sunt lecții scurte. Pe clip vertical am găsit un singur studiu, despre unde se uită oamenii, nu despre memorie sau vânzare. La o reclamă deja plină de imagini și de vorbe, subtitrarea n-a mai ajutat și a plăcut mai puțin. Numărul de două-trei cuvinte vine dintr-un singur articol.",
     tags: ["subtitrari", "redundanta", "adesope", "nesbit", "mayer", "gernsbacher", "brasel"],
     related: ["semnalizare-vizuala", "incarcare-cognitiva", "text-mediu", "amanuntul-savuros"],
     protocols: [
@@ -432,7 +446,13 @@ export const batchStory: Entry[] = [
     limits:
       "Sunt lecții cu imagini, nu reclame: s-a măsurat ce înțeleg oamenii, nu ce cumpără. Cele trei sinteze au probabil și studii comune, deci nu sunt trei dovezi separate, iar noi am citit rezumate și o prezentare. Dacă semnele îi ajută sau îi încurcă pe cei pricepuți, nu cad de acord. Pe o imagine simplă, cu un singur produs, un semn probabil nu aduce nimic.",
     tags: ["semnalizare", "evidentiere", "alpizar", "richter", "infografic"],
-    related: ["fraza-dublata", "marime-si-centru", "restorff", "incarcare-cognitiva"],
+    related: [
+      "fraza-dublata",
+      "marime-si-centru",
+      "restorff",
+      "incarcare-cognitiva",
+      "maini-care-arata",
+    ],
     protocols: [
       {
         cite: "Schneider, Beege, Nebel & Rey, Educational Research Review, 2018",

@@ -261,6 +261,7 @@ export const part14: Entry[] = [
       "ruta-periferica",
       "mentiunea-sponsorizat",
       "personalizare-vizibila",
+      "eticheta-ai",
     ],
     protocols: [
       {
@@ -378,7 +379,7 @@ export const part14: Entry[] = [
     limits:
       "Uneori chiar ești în majoritate. Eroarea este încrederea fără numărătoare, nu faptul că oamenii seamănă. La decizii rare, estimarea e și mai departe de realitate. Efectul e despre oamenii din grupul tău; pe cei din afara lui îi crezi mai degrabă opusul tău.",
     tags: ["ross", "consens", "majoritate", "estimare", "fals"],
-    related: ["norme-dovada", "ignoranta-pluralista", "disponibilitate"],
+    related: ["norme-dovada", "ignoranta-pluralista", "disponibilitate", "lauda-masinii"],
     protocols: [
       {
         cite: "Ross, Greene & House, JESP, 1977",

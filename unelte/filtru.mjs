@@ -15,7 +15,8 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { fromPage } from "../laborator/construieste.mjs";
 import { peScurt } from "./inceput.mjs";
-import { citeste, deFolosit } from "./invatat.mjs";
+import { citeste, deFolosit, locuri } from "./invatat.mjs";
+import { comanda } from "./comanda.mjs";
 
 const page = fromPage([
   "checkScript",
@@ -24,7 +25,7 @@ const page = fromPage([
   "judgeQ",
   "fq",
   "G_META",
-  "G_JUDGE",
+  "clipAsks",
   "Y_META",
   "F_JUDGE",
   "R_META",
@@ -35,11 +36,22 @@ const page = fromPage([
   "G_MAX",
   "adEv",
   "adQuoted",
+  "invatatAlese",
   "rConfirm",
   "rMeta",
+  "rPlaces",
 ]);
 export const FELURI = ["clip", "film", ...page.R_KINDS.map(([name]) => name)];
-const SEGMENT = (fel) => (fel === "clip" ? "clipuri" : fel === "film" ? "filme" : "reclame");
+// S-au strâns sute de învățături: ca în pagină, vin doar cele care vorbesc despre materialul ăsta.
+function invatatDespre(fel, text, price) {
+  const date = citeste();
+  return page.invatatAlese(
+    ["clip", "film"].includes(fel) ? [fel] : page.rPlaces({ kind: fel, price }),
+    text,
+    undefined,
+    deFolosit(date).map((nota) => ({ ...nota, unde: locuri(nota, date.segmente) })),
+  );
+}
 
 const GOOGLE = "reclama-google";
 const ALTCEVA = "altceva";
@@ -85,7 +97,10 @@ export function filtreaza(fel, text, o = {}, imagine = null) {
   if (fel === "clip") {
     const check = page.checkScript(text, { keyword: o.cuvant });
     res = check.res;
-    intrebari = page.G_JUDGE.map((id) => [id, page.G_META[id], page.judgeQ(id, check.n)]);
+    // Doar cele care au sens la textul ăsta: despre ce se vede se întreabă dacă începe cu o notă de imagine.
+    intrebari = page
+      .clipAsks({ chk: check, raw: text })
+      .ask.map((id) => [id, page.G_META[id], page.judgeQ(id, check.n)]);
   } else if (fel === "film") {
     const film = page.checkFilm(text, { title: o.titlu, keyword: o.cuvant });
     res = film.res;
@@ -188,7 +203,11 @@ export function filtreaza(fel, text, o = {}, imagine = null) {
         .replaceAll("DOVEZILE AUTORULUI", "--dovezi")
         .replaceAll("CE VREA AUTORUL", "--pas"),
     })),
-    invatat: deFolosit(citeste(), SEGMENT(fel)).map((nota) => ({
+    invatat: invatatDespre(
+      fel,
+      [o.ce ?? o.vand, o.titlu, text].filter(Boolean).join(" "),
+      o["pret-acum"] ? { now: o["pret-acum"] } : {},
+    ).map((nota) => ({
       stare: nota.stare,
       text: peScurt(nota),
     })),
@@ -203,16 +222,16 @@ const DE_CE = {
 };
 const OBISNUIT = "legea sau platforma nu lasă";
 const LOVESTE = `CUM ÎL FACI SĂ LOVEASCĂ
-  1. npm run arsenal: pentru fiecare moment din capul omului, ce îl mișcă, cu exemplul „moale → tare” și legea din spate.
+  1. ${comanda("arsenal")}: pentru fiecare moment din capul omului, ce îl mișcă, pe scurt; cu „vrea” la sfârșit, momentul întreg.
   2. Trei variante, fiecare cu altă idee și din alt loc al minții, cu tot ce e mai sus deja reparat.
   3. Un agent nou, în locul omului căruia i se adresează, alege orb între ele și cea veche: unelte/skill-nous/agents/omul.md.
   4. Din câștigătoare faci varianta finală, cu ce merită furat de la celelalte, apoi o treci iar prin filtru.
   Omului îi dai varianta gata și un rând despre ce face cu cel care o vede. Ce ai scos îi spui liniștit, într-un rând, nu ca pe
-  o interdicție. Legile întregi: npm run legi -- nume nume. Pașii: reclame/FILTRU.md.`;
+  o interdicție. Legile întregi: ${comanda("legi")} nume nume. Pașii: reclame/FILTRU.md.`;
 
 export function arata(r, log = console.log) {
   const rand = (rule) =>
-    `  ${rule.id}. ${rule.name}: ${rule.detail}${rule.fix ? `\n      cum repari: ${rule.fix}` : ""}\n      de ce: ${rule.why}\n      dovada: ${rule.ev}. ${rule.src}${rule.link ? `\n      citit la ${rule.citit}: ${rule.link}` : ""}${rule.legi ? `\n      în atlas: npm run legi -- ${rule.legi.join(" ")}` : ""}`;
+    `  ${rule.id}. ${rule.name}: ${rule.detail}${rule.fix ? `\n      cum repari: ${rule.fix}` : ""}\n      de ce: ${rule.why}\n      dovada: ${rule.ev}. ${rule.src}${rule.link ? `\n      citit la ${rule.citit}: ${rule.link}` : ""}${rule.legi ? `\n      în atlas: ${process.env.NOUS_SH ? "legi" : comanda("legi")} ${rule.legi.join(" ")}` : ""}`;
   log(`NUMĂRAT DIN TEXT: ${r.trec} din ${r.din} reguli trec`);
   if (r.randuri.length) {
     log("\nTITLURILE ȘI DESCRIERILE, CU SEMNELE NUMĂRATE:");
@@ -287,7 +306,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     // O poză poate să nu aibă niciun text: ajunge ce s-a citit de pe ea.
     if (!FELURI.includes(fel) || !(fisier || imagine)) {
       console.log(
-        `Folosire: npm run filtru -- FEL FIȘIER [opțiuni]\nFeluri: ${FELURI.join(", ")}\n${Object.entries(
+        `Folosire: ${comanda("filtru")} FEL FIȘIER [opțiuni]\nFeluri: ${FELURI.join(", ")}\n${Object.entries(
           OPTIUNI,
         )
           .map(([name, ce]) => `  --${name}: ${ce}`)

@@ -48,7 +48,13 @@ export const part6: Entry[] = [
     limits:
       "Comparația în jos și cea cu oameni apropiați poate și ajuta. Nu orice tristețe după internet e acest mecanism.",
     tags: ["comparatie", "festinger", "invidie", "highlight", "insta", "bine"],
-    related: ["sociometru", "dismorfie-filtru", "sine-narativ", "disponibilitate"],
+    related: [
+      "sociometru",
+      "dismorfie-filtru",
+      "sine-narativ",
+      "disponibilitate",
+      "corpul-ca-tema",
+    ],
   },
   {
     id: "dismorfie-filtru",
@@ -73,7 +79,13 @@ export const part6: Entry[] = [
     limits:
       "Joaca cu imaginea nu e boală. Termenul Snapchat dysmorphia e jurnalistic. Nu îl trata ca pe un cod medical.",
     tags: ["filtru", "snapchat", "dismorfie", "selfie", "higgins", "fata", "rușine"],
-    related: ["comparatie-sociala", "sine-narativ", "dezvoltare-adolescent", "sociometru"],
+    related: [
+      "comparatie-sociala",
+      "sine-narativ",
+      "dezvoltare-adolescent",
+      "sociometru",
+      "corpul-ca-tema",
+    ],
     protocols: [
       {
         cite: "McLean, Paxton, Wertheim & Masters, Int. J. Eat. Disord., 2015",
@@ -107,7 +119,13 @@ export const part6: Entry[] = [
     limits:
       "Uneori chiar ratezi ceva relevant. Frica e adaptativă la doză mică. Devine buclă când verificarea n-o mai liniștește. Studiile arată că frica și folosirea rețelelor merg împreună, nu care o pornește pe cealaltă.",
     tags: ["fomo", "przybylski", "exclus", "rata", "absenta", "regret"],
-    related: ["sociometru", "aversiune-pierdere", "verificare-siguranta", "comparatie-sociala"],
+    related: [
+      "sociometru",
+      "aversiune-pierdere",
+      "verificare-siguranta",
+      "comparatie-sociala",
+      "graba-parelnica",
+    ],
   },
   {
     id: "negativitate",
@@ -122,7 +140,7 @@ export const part6: Entry[] = [
     substrate:
       "Nu e o scanare a creierului. S-au măsurat bătăile inimii și umezeala pielii la vederea unor știri, clicurile pe titluri și mesajele trimise mai departe.",
     evidence:
-      "Soroka, Fournier și Nir, PNAS, 2019, citit pe secțiuni: 1.156 de oameni din 17 țări s-au uitat la câte șapte știri BBC, cu senzori pe degete. În medie, corpul a reacționat mai tare la cele negative. Luate una câte una, diferența e sigură în 9 țări la umezeala pielii și doar în 5 la bătăile inimii, iar oamenii diferă mult între ei. Robertson și colegii, Nature Human Behaviour, 2023, citit pe secțiuni: 22.743 de teste de pe site-ul Upworthy, din 2013–2015, în care aceeași știre primea titluri diferite; socoteala principală are 12.448 de teste. La un titlu de vreo 15 cuvinte, un cuvânt negativ în plus a adus cu 2,3% mai multe clicuri, adică de la 1,39 la 1,42 la suta de afișări, după calculul nostru; unul pozitiv, cu 1% mai puține. Pe emoții, la o abatere standard în plus: tristețea +0,7% șanse de clic, bucuria −0,9%, teama −0,7%, furia nimic sigur. Brady și colegii, PNAS, 2017, 563.312 mesaje de pe Twitter despre arme, căsătorie și climă: fiecare cuvânt care e și moral, și emoțional a mers cu circa 20% mai multe redistribuiri (IRR 1,20), mai ales în interiorul taberei. Nu rezultă că oamenii și-au pierdut calmul. Rezultă că meniul e înclinat.",
+      "Soroka, Fournier și Nir, PNAS, 2019, citit pe secțiuni: 1.156 de oameni din 17 țări s-au uitat la câte șapte știri BBC, cu senzori pe degete. În medie, corpul a reacționat mai tare la cele negative. Luate una câte una, diferența e sigură în 9 țări la umezeala pielii și doar în 5 la bătăile inimii, iar oamenii diferă mult între ei. Robertson și colegii, Nature Human Behaviour, 2023, citit pe secțiuni: 22.743 de teste de pe site-ul Upworthy, din 2013–2015, în care aceeași știre primea titluri diferite; socoteala principală are 12.448 de teste. La un titlu de vreo 15 cuvinte, un cuvânt negativ în plus a adus cu 2,3% mai multe clicuri, adică de la 1,39 la 1,42 la suta de afișări, după calculul nostru; unul pozitiv, cu 1% mai puține. Pe emoții, la o abatere standard în plus: tristețea +0,7% șanse de clic, bucuria −0,9%, teama −0,7%, furia nimic sigur. Brady și colegii, PNAS, 2017, 563.312 mesaje de pe Twitter despre arme, căsătorie și climă: fiecare cuvânt care e și moral, și emoțional a mers cu circa 20% mai multe redistribuiri (IRR 1,20; o sinteză din 2025 a coborât cifra la 13%), mai ales în interiorul taberei. Nu rezultă că oamenii și-au pierdut calmul. Rezultă că meniul e înclinat.",
     signature: "Din douăzeci de titluri, mâna alege pe cel care acuză.",
     recognize:
       "Dacă după ce ai derulat o vreme poți numi trei dușmani și nicio cifră, răul a ocupat tot locul.",
@@ -242,6 +260,7 @@ export const part6: Entry[] = [
       "frictiune",
       "ruta-periferica",
       "sortare-algoritmica",
+      "asistentul-impinge",
     ],
     protocols: [
       {
@@ -316,7 +335,13 @@ export const part6: Entry[] = [
     limits:
       "Unii vor flux continuu și îl folosesc ca pe un radio. Implicitul e problema, nu existența opțiunii.",
     tags: ["scroll", "autoplay", "infinit", "oprire", "feed", "margine"],
-    related: ["recompensa-variabila", "frictiune", "somn-deplasare", "modelul-fogg"],
+    related: [
+      "recompensa-variabila",
+      "frictiune",
+      "somn-deplasare",
+      "modelul-fogg",
+      "clipuri-si-atentie",
+    ],
     protocols: [
       {
         cite: "Monge Roffarello & De Luca, CHI EA, 2026",
@@ -456,6 +481,7 @@ export const part6: Entry[] = [
       "sine-narativ",
       "transport-narativ",
       "faima-singura",
+      "personaj-virtual",
     ],
     protocols: [
       {
@@ -555,16 +581,16 @@ export const part6: Entry[] = [
     substrate:
       "Nu e o scanare a creierului. În teste cu tragere la sorți s-au numărat acceptări, cumpărături și bani cheltuiți. În controale s-au numărat tipare găsite pe site-uri.",
     evidence:
-      "Un control al autorităților europene, publicat în 2023, a găsit măcar unul din trei tipare la 148 din 399 de magazine online. Blake și colegii, Marketing Science, 2021, câteva milioane de vizitatori ai unui site de bilete: cine a văzut taxele abia la final a cheltuit cu aproape 21% mai mult. Luguri și Strahilevitz, Journal of Legal Analysis, 2021, 1.963 de oameni, 1.762 în calcul: un serviciu îndoielnic a fost acceptat de 11,3% la o întrebare simplă, de 25,8% cu tipare blânde și de 41,9% cu tipare agresive. Dacă îi socotești la refuz și pe cei care au plecat pe drum, rămân 25% și 37%.",
+      "Un control al autorităților europene, publicat în 2023, a găsit măcar unul din trei tipare la 148 din 399 de magazine online. Blake și colegii, Marketing Science, 2021, câteva milioane de vizitatori ai unui site de bilete: cine a văzut taxele abia la final a cheltuit cu aproape 21% mai mult. Luguri și Strahilevitz, Journal of Legal Analysis, 2021, 1.963 de oameni, 1.762 în calcul: un serviciu îndoielnic a fost acceptat de 11,3% la o întrebare simplă, de 25,8% cu tipare blânde și de 41,9% cu tipare agresive. Dacă îi socotești la refuz și pe cei care au plecat pe drum, rămân 25% și 37%. O măsurătoare mare din Europa: Bogliacino și colegii, Journal of Economic Behavior and Organization, 2026 (citit pe secțiuni), 7.430 de oameni din Spania, Italia, Germania, Polonia, Bulgaria și Suedia. Tiparele i-au făcut să aleagă împotriva a ce voiau cu 6–12 puncte mai des. Într-un experiment separat, cu 409 oameni, informația ascunsă a adăugat 42 de puncte, iar butonul și cuvintele care împing, 18. O întrebare „confirmi?” pusă la final n-a schimbat sigur nimic. Aceleași mijloace, întoarse spre alegerea bună, au tăiat 15 puncte.",
     signature: "Ieșirea cere cinci ecrane. Intrarea cere unul. Ți se spune că ești liber.",
     recognize:
       "Numără pașii până la „nu”. Dacă sunt mai mulți decât până la „da”, cineva a desenat drumul așa.",
     design:
-      "Fă refuzul la fel de scurt și de vizibil ca acceptarea, fără rușine în textul butonului. Arată prețul întreg de la început. La bani și la date, lasă căsuța goală.",
+      "Fă refuzul la fel de scurt și de vizibil ca acceptarea, fără rușine în textul butonului. Arată de la început prețul întreg și orice altă informație care ar schimba hotărârea omului: ascunderea ei înșală cel mai tare. Un „confirmi?” la final nu repară un buton înșelător. La bani și la date, lasă căsuța goală.",
     refuse:
       "Nu ascunde ieșirea și nici costul. Nu scrie pe butonul de refuz ceva ca „nu, vreau să rămân ignorant”. Căsuța bifată dinainte nu ține loc de acord, nici la o plată în plus (OUG 34/2014, articolul 22), nici la cookie-uri (Legea 506/2004, articolul 4).",
     limits:
-      "Cifrele despre bani vin din SUA, de la bilete și de la un serviciu inventat pentru test. Tiparele agresive i-au și supărat pe oameni. Nu orice pas în plus e un tipar întunecat: unul care îl apără pe om și e explicat e protecție.",
+      "Cifrele despre bani vin din SUA, de la bilete și de la un serviciu inventat pentru test; cele din Europa sunt despre date personale și cumpărături de probă. Tiparele agresive i-au și supărat pe oameni. Nu orice pas în plus e un tipar întunecat: unul care îl apără pe om și e explicat e protecție.",
     tags: ["dark", "brignull", "confirmshaming", "roach", "preselectie", "iesire", "pattern"],
     related: [
       "frictiune",

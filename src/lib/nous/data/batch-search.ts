@@ -15,18 +15,24 @@ export const batchSearch: Entry[] = [
     substrate:
       "Nu e un scaner. S-au numărat clicuri pe rezultatele din căutări și pe reclame. Niciun studiu de aici n-a legat cuvintele din titlu de vânzări.",
     evidence:
-      "Yue, Patel și Roehrig, World Wide Web Conference, 2010, p. 1011–1018, citit: 439.246 de clicuri pe Google, din august 2009. Rezultatele vecine își schimbau locul la întâmplare. Fiecare cuvânt căutat în plus în titlu a crescut șansele de clic de 1,06 ori; în descriere, de cel mult 1,01 ori. Locul în listă a contat mult mai mult: de 1,75 ori, primul față de al doilea. Apoi, la 1.118 perechi, niște oameni au judecat separat care pagină e mai bună. La aceeași calitate și pe același loc, un cuvânt în plus în titlu a crescut șansele de 1,16 ori, dar adevărul poate fi oriunde între 1,03 și 1,31. Clarke, Agichtein, Dumais și White, SIGIR, 2007, p. 135–142, citit pe secțiuni: aproape 5.000 de perechi de pe motorul Microsoft în care rezultatul de jos era apăsat mai des decât cel de deasupra lui. Când cele două titluri nu aveau la fel de multe cuvinte căutate, cel de jos avea mai multe în 58,8% din cazuri, față de 48,5% la perechile obișnuite (p < 0,0001). Aici nu s-a ținut cont de cât de bună era pagina. Rutz și Trusov, Marketing Science, 2011, 30:789–800, citit pe secțiuni: reclamele Google ale unui vânzător de tonuri de apel, 80 de cuvinte-cheie, adică de căutări pe care plătea, 20 de zile din 2007, în medie 3.555 de afișări și 487 de clicuri pe zi. Fiecare căutare avea reclama ei, deci e o legătură, nu un test. Vorba căutată pusă în titlu a mers cu 7,9% mai multe clicuri; pusă sub titlu, cu nimic sigur. Un cuvânt mai puțin în titlu a mers cu 2,2% mai multe clicuri. Reisenbichler, Reutterer și Schweidel, Marketing Science, 2026, 45:123–141 (citită varianta de lucru din 2023): două luni de reclame Google, 151.089 de afișări, 9.201 clicuri, la o școală de afaceri și la o firmă de IT. La școală, reclamele scrise de oameni pentru fiecare căutare în parte au strâns în total mai multe clicuri decât cele făcute pentru toate la un loc (1.802 față de 1.418) și au costat mai puțin pe clic (0,49 față de 0,56 euro). Au fost însă arătate mult mai des, iar la o sută de afișări au fost apăsate mai rar (10,4 față de 14,0, socoteala noastră). Numele de „miros” vine de la Pirolli și Card; am citit doar rezumatul unui studiu al lor, cu opt vizite pe site-uri filmate (CHI, 2001).",
+      "Yue, Patel și Roehrig, World Wide Web Conference, 2010, p. 1011–1018, citit: 439.246 de clicuri pe Google, din august 2009. Rezultatele vecine își schimbau locul la întâmplare. Fiecare cuvânt căutat în plus în titlu a crescut șansele de clic de 1,06 ori; în descriere, de cel mult 1,01 ori. Locul în listă a contat mult mai mult: de 1,75 ori, primul față de al doilea. Apoi, la 1.118 perechi, niște oameni au judecat separat care pagină e mai bună. La aceeași calitate și pe același loc, un cuvânt în plus în titlu a crescut șansele de 1,16 ori, dar adevărul poate fi oriunde între 1,03 și 1,31. Clarke, Agichtein, Dumais și White, SIGIR, 2007, p. 135–142, citit pe secțiuni: aproape 5.000 de perechi de pe motorul Microsoft în care rezultatul de jos era apăsat mai des decât cel de deasupra lui. Când cele două titluri nu aveau la fel de multe cuvinte căutate, cel de jos avea mai multe în 58,8% din cazuri, față de 48,5% la perechile obișnuite (p < 0,0001). Aici nu s-a ținut cont de cât de bună era pagina. Rutz și Trusov, Marketing Science, 2011, 30:789–800, citit pe secțiuni: reclamele Google ale unui vânzător de tonuri de apel, 80 de cuvinte-cheie, adică de căutări pe care plătea, 20 de zile din 2007, în medie 3.555 de afișări și 487 de clicuri pe zi. Fiecare căutare avea reclama ei, deci e o legătură, nu un test. Vorba căutată pusă în titlu a mers cu 7,9% mai multe clicuri; pusă sub titlu, cu nimic sigur. Un cuvânt mai puțin în titlu a mers cu 2,2% mai multe clicuri. Reisenbichler, Reutterer și Schweidel, Marketing Science, 2026, 45:123–141 (citită varianta de lucru din 2023): două luni de reclame Google, 151.089 de afișări, 9.201 clicuri, la o școală de afaceri și la o firmă de IT. La școală, reclamele scrise de oameni pentru fiecare căutare în parte au strâns în total mai multe clicuri decât cele făcute pentru toate la un loc (1.802 față de 1.418) și au costat mai puțin pe clic (0,49 față de 0,56 euro). Au fost însă arătate mult mai des, iar la o sută de afișări au fost apăsate mai rar (10,4 față de 14,0, socoteala noastră). Numele de „miros” vine de la Pirolli și Card; am citit doar rezumatul unui studiu al lor, cu opt vizite pe site-uri filmate (CHI, 2001). La răspunsurile AI: Chen și Koudas, arXiv 2610.15033, octombrie 2026, citit, încă nerecenzat: 158.099 de răspunsuri ale asistenților AI și 468.037 de citări, în engleză, despre piața din SUA. Paginile cu titlul și paragrafele potrivite cu întrebarea sunt citate mai des, chiar și față de alte pagini din același site. Dar ce găsește căutarea lui ChatGPT explică 32% din diferențe, iar cum e făcută pagina, 2,8%.",
     signature: "„Asta căutam.”",
     recognize:
       "Scrie în Google ce ar scrie cumpărătorul tău și citește doar titlurile. În care îți vezi vorbele? Dacă reclama ta spune „Calitate superioară” și nimic din ce ai scris, semnul lipsește.",
     design:
-      "La o reclamă Google ai până la 15 titluri, fiecare de cel mult 30 de caractere. În câteva dintre ele pune exact ce scrie omul: „Rucsac laptop 15 inch” are 21. În celelalte spune altceva: prețul, livrarea, dovada. Google le amestecă singur, deci fiecare trebuie să se înțeleagă și fără celelalte. Căutările care cer lucruri diferite au nevoie de titluri diferite. Pagina la care duce reclama să înceapă cu aceleași vorbe. Când răspunzi la un e-mail, pune în subiect vorbele din întrebarea omului. Câte titluri de fiecare fel, pagina și e-mailul sunt practica noastră, nu rezultatul studiilor.",
+      "La o reclamă Google ai până la 15 titluri, fiecare de cel mult 30 de caractere. În câteva dintre ele pune exact ce scrie omul: „Rucsac laptop 15 inch” are 21. În celelalte spune altceva: prețul, livrarea, dovada. Google le amestecă singur, deci fiecare trebuie să se înțeleagă și fără celelalte. Căutările care cer lucruri diferite au nevoie de titluri diferite. Pagina la care duce reclama să înceapă cu aceleași vorbe. Pe pagina produsului, titlul spune lucrul cu vorbele clientului: „Rucsac pentru laptop de 15 inch, rezistent la ploaie”, nu „Colecția Urban”. Așa te poate cita și un asistent AI. Când răspunzi la un e-mail, pune în subiect vorbele din întrebarea omului. Câte titluri de fiecare fel, pagina și e-mailul sunt practica noastră, nu rezultatul studiilor.",
     refuse:
       "Nu pune în titlu un produs pe care nu îl ai, ca să prinzi căutarea. A anunța un produs la un preț și a refuza apoi să-l vinzi, ca să împingi altul, e pe lista neagră: Legea 363/2007, anexa 1, practici înșelătoare, punctul 6. Nu lăsa să se creadă că produsul tău e al altui producător: punctul 13 din aceeași listă.",
     limits:
       "Sunt clicuri, nu comenzi, iar câștigul e mic. Cuvintele din titlu n-au fost trase la sorți în niciunul dintre studii. Datele Google sunt din 2009 și sunt rezultate obișnuite, nu reclame; pe atunci vorbele căutate apăreau și îngroșate, iar asta putea să tragă ochiul. La reclame, dovada vine de la o singură firmă, din 2007. Dacă toate reclamele din listă repetă căutarea, nu știm ce te mai scoate în față.",
     tags: ["adwords", "keyword", "serp", "headline", "yue", "clarke", "rutz", "trusov", "pirolli"],
-    related: ["cernerea-clicurilor", "ghicitul-titlurilor", "titluri-vagi", "o-privire"],
+    related: [
+      "cernerea-clicurilor",
+      "ghicitul-titlurilor",
+      "titluri-vagi",
+      "o-privire",
+      "raspunsul-de-deasupra",
+    ],
     protocols: [
       {
         cite: "Yue, Patel & Roehrig, World Wide Web Conference, 2010",
@@ -49,6 +55,13 @@ export const batchSearch: Entry[] = [
           "Când rezultatul de jos îl bătea pe cel de sus, titlul lui avea mai des mai multe cuvinte căutate: 58,8% din cazuri, față de 48,5% la perechile obișnuite.",
         status: "mic",
       },
+      {
+        cite: "Chen & Koudas, arXiv 2610.15033, 2026",
+        n: "158.099 de răspunsuri ale asistenților AI, cu 468.037 de citări",
+        result:
+          "Paginile cu titlul și paragrafele potrivite cu întrebarea au fost citate mai des, și în același site. Cum e făcută pagina explică însă puțin din diferențe: 2,8% la ChatGPT. O legătură; document încă nerecenzat.",
+        status: "mic",
+      },
     ],
   },
   {
@@ -69,7 +82,7 @@ export const batchSearch: Entry[] = [
     recognize:
       "Citește titlul singur, fără poză și fără text. Nu poți spune despre ce e: prea vag. Poți povesti deja tot ce urmează: n-ai lăsat niciun motiv să intre cineva.",
     design:
-      "La un articol, un clip sau un e-mail, spune limpede despre ce e vorba și lasă pe dinafară un singur lucru, pe care îl dai imediat după clic: „Am spălat rucsacul de 30 de ori. Iată ce a cedat primul”, dacă chiar ai făcut proba. Într-o reclamă Google nu lăsa nimic pe dinafară: produsul, prețul și termenul să se vadă din titluri. Proba: arată titlul cuiva și întreabă „Despre ce e?”. Dacă nu știe, mai pune un cuvânt concret. Partea despre Google și proba sunt ale noastre, nu din studiu.",
+      "La un articol, un clip sau un e-mail, spune limpede despre ce e vorba și lasă pe dinafară un singur lucru: „Am spălat rucsacul de 30 de ori. Iată ce a cedat primul”, dacă chiar ai făcut proba. La articol și la e-mail îl dai imediat după clic; la un clip poate veni mai târziu, dar vine sigur. Când eziți, scoate întâi răspunsul din titlu: pe site-ul studiat, un titlu mai vag ar fi ajutat în 50,9% dintre teste, unul mai concret în 8,7%. Într-o reclamă Google nu lăsa nimic pe dinafară: produsul, prețul și termenul să se vadă din titluri. Proba: arată titlul cuiva și întreabă „Despre ce e?”. Dacă nu știe, mai pune un cuvânt concret. Partea despre clip, cea despre Google și proba sunt ale noastre, nu din studiu.",
     refuse:
       "Nu ascunde ce vinzi ca să obții clicul și nu promite un răspuns care nu vine. Google nu acceptă reclame de felul „Apasă ca să afli” sau „Nu o să-ți vină să crezi”. Un titlu care îl păcălește pe cumpărător despre produs sau despre preț e acțiune înșelătoare chiar dacă fiecare cuvânt e adevărat: Legea 363/2007, articolul 6.",
     limits:
@@ -113,12 +126,12 @@ export const batchSearch: Entry[] = [
     substrate:
       "Nu e un scaner. S-au numărat clicuri pe titluri de articole și câte titluri câștigătoare au nimerit oamenii și programele. Nu s-au numărat cumpărături.",
     evidence:
-      "Shulman, Markowitz și Rogers, Science Advances, 2024, 10(23):eadn2555, citit pe secțiuni: 249 de oameni care scriu pentru public, cam jumătate ziariști, înscriși la un curs despre scris. La ghicit au răspuns 147: din șase perechi de titluri de la The Washington Post au nimerit în medie 3,09, adică la noroc (p = 0,43). Tot acolo, la 30.035 de teste de la ziar și de la Upworthy, titlurile mai simple au strâns ceva mai multe clicuri, dar legătura e foarte slabă (r = 0,055 și 0,022). Ye, Yoganarasimhan și Zheng, Marketing Science, 2025, 44:995–1016, citit pe secțiuni într-o variantă din decembrie 2024: 541 de studenți, peste 8.000 de răspunsuri, pe perechi de la Upworthy în care un titlu îl bătuse sigur pe celălalt. Au nimerit 45% într-un sondaj și 52% în al doilea, niciuna sigur diferită de 50%. Programele aveau de găsit câștigătorul dintre toate titlurile unui test: cel mai bun, învățat pe mii de teste, l-a găsit în 47% din cazuri; la noroc ar fi fost 33%. GPT-4, întrebat direct, cel mult 40%. Gligorić, Lifchits, West și Anderson, PLOS ONE, 2023, 18:e0281682, citit pe secțiuni: un program care știa lungimea, tonul și felul cuvintelor a ghicit 54% din 24.333 de perechi. Cât de ușor se citește titlul n-a contat sigur (0,02, p = 0,17). Un raport din 2026 al firmei Squoosh, care vinde programe pentru asta (arXiv 2608.07517, neverificat de alți cercetători): 15 oameni care fac teste de cel puțin doi ani au nimerit 48,5% dintre câștigători, la 50 de teste cu pagini. Kuiken, Schuth, Spitters și Marx, Digital Journalism, 2017 (am citit rezumatul): din trucurile folosite în titlu nu se poate ghici cât de bine merge.",
+      "Shulman, Markowitz și Rogers, Science Advances, 2024, 10(23):eadn2555, citit pe secțiuni: 249 de oameni care scriu pentru public, cam jumătate ziariști, înscriși la un curs despre scris. La ghicit au răspuns 147: din șase perechi de titluri de la The Washington Post au nimerit în medie 3,09, adică la noroc (p = 0,43). Tot acolo, la 30.035 de teste de la ziar și de la Upworthy, titlurile mai simple au strâns ceva mai multe clicuri, dar legătura e foarte slabă (r = 0,055 și 0,022). Ye, Yoganarasimhan și Zheng, Marketing Science, 2025, 44:995–1016, citit pe secțiuni într-o variantă din decembrie 2024: 541 de studenți, peste 8.000 de răspunsuri, pe perechi de la Upworthy în care un titlu îl bătuse sigur pe celălalt. Au nimerit 45% într-un sondaj și 52% în al doilea, niciuna sigur diferită de 50%. Programele aveau de găsit câștigătorul dintre toate titlurile unui test: cel mai bun, învățat pe mii de teste, l-a găsit în 47% din cazuri; la noroc ar fi fost 33%. GPT-4, întrebat direct, cel mult 40%. Gligorić, Lifchits, West și Anderson, PLOS ONE, 2023, 18:e0281682, citit pe secțiuni: un program care știa lungimea, tonul și felul cuvintelor a ghicit 54% din 24.333 de perechi. Cât de ușor se citește titlul n-a contat sigur (0,02, p = 0,17). Un raport din 2026 al firmei Squoosh, care vinde programe pentru asta (arXiv 2608.07517, neverificat de alți cercetători): 15 oameni care fac teste de cel puțin doi ani au nimerit 48,5% dintre câștigători, la 50 de teste cu pagini. Kuiken, Schuth, Spitters și Marx, Digital Journalism, 2017 (am citit rezumatul): din trucurile folosite în titlu nu se poate ghici cât de bine merge. Nici la clipuri: Roder și Hartmann, Marketing Science, 2026 (am citit rezumatul), 75 de campanii video pentru muzică, peste 11 milioane de afișări. Nici specialiștii, nici publicul n-au ghicit reclama câștigătoare; un program învățat pe rezultatele trecute, da.",
     signature: "„Ăsta sigur merge.” Apoi a câștigat celălalt.",
     recognize:
       "Cineva alege titlul după gust și nimeni nu spune ce se va număra. Sau toate cele 15 titluri zic același lucru cu alte vorbe.",
     design:
-      "Scrie mai multe titluri cu adevărat diferite, nu unul șlefuit o săptămână: unul cu ce caută omul, unul cu prețul, unul cu ziua livrării, unul cu o dovadă, unul cu necazul care trece. Apoi lasă cifrele să aleagă și numără comenzile, nu doar clicurile. Sub 30 de comenzi la o variantă, răspunsul e „nu știm”; pragul e regula casei. La un e-mail, trimite două subiecte la două bucăți din listă, trase la sorți, și pe cel mai bun la restul. Un program îți poate da idei de titluri, nu verdictul. Cele cinci feluri de titluri sunt propunerea noastră; studiile au numărat clicuri la articole.",
+      "Scrie mai multe titluri cu adevărat diferite, nu unul șlefuit o săptămână: unul cu ce caută omul, unul cu prețul, unul cu ziua livrării, unul cu o dovadă, unul cu necazul care trece. Apoi lasă cifrele să aleagă și numără comenzile, nu doar clicurile. Sub 30 de comenzi la o variantă, răspunsul e „nu știm”; pragul e regula casei. La un e-mail, trimite două subiecte la două bucăți din listă, trase la sorți, și pe cel mai bun la restul. Un program îți poate da idei de titluri, nu verdictul. La fel la clipuri: fă mai multe variante ieftine și păstrează cifrele fiecăreia, din ele înveți ce merge la tine. Cele cinci feluri de titluri sunt propunerea noastră; studiile au numărat clicuri la articole.",
     refuse:
       "Nu da clientului un titlu „câștigător” sau un scor făcut de un program ca pe o certitudine. Nu păstra o minciună fiindcă aduce clicuri: rămâne acțiune înșelătoare, Legea 363/2007, articolul 6.",
     limits:
@@ -152,6 +165,13 @@ export const batchSearch: Entry[] = [
         n: "24.333 de perechi de titluri de pe Upworthy",
         result:
           "După lungime, ton și felul cuvintelor, câștigătorul s-a ghicit în 54% din cazuri. Cât de ușor se citește titlul n-a contat sigur.",
+        status: "mic",
+      },
+      {
+        cite: "Roder & Hartmann, Marketing Science, 2026",
+        n: "peste 11 milioane de afișări, 75 de campanii pentru 33 de piese",
+        result:
+          "Nici specialiștii, nici publicul n-au ghicit care reclamă video va câștiga. Un program învățat pe rezultatele trecute a ghicit mai bine. Clipurile făcute cu AI: +26% clicuri pe TikTok, nicio diferență sigură pe Facebook și Instagram. Am citit rezumatul.",
         status: "mic",
       },
     ],
@@ -232,7 +252,7 @@ export const batchSearch: Entry[] = [
     refuse:
       "Nu vinde cuiva „locul 1” ca pe o garanție de vânzări. Nu plăti pentru un loc mai sus într-o listă de rezultate care nu spune că e plătit. Legea îi cere celui care arată rezultatele să scrie limpede care sunt plătite: Legea 363/2007, anexa 1, practici înșelătoare, punctul 24.",
     limits:
-      "Cele mai multe date sunt de acum peste zece ani, când reclamele stăteau și în dreapta paginii. Sunt mai ales magazine mari, din SUA și Germania; la hoteluri, lista nu era de reclame. Dacă rata de cumpărare se schimbă cu locul nu e lămurit. Testul german are prea puține comenzi ca să fie sigur. Locul de sus aduce totuși cei mai mulți oameni, deci nu e inutil.",
+      "Cele mai multe date sunt de acum peste zece ani, când reclamele stăteau și în dreapta paginii. Azi, deasupra multor căutări stă și un rezumat scris de AI, care taie clicurile spre site-uri: vezi „Un răspuns gata dat deasupra rezultatelor taie clicurile spre site-uri”. În 2026, primul rezultat neplătit lua 15,2 clicuri la suta de afișări pe telefon și 2,1 pe calculator, în cinci țări fără România (SE Ranking, care vinde programe pentru asta); o parte din diferență vine din felul în care numără Google. Tabelele vechi, cu 30% pentru primul loc, nu mai sunt bune. Sunt mai ales magazine mari, din SUA și Germania; la hoteluri, lista nu era de reclame. Dacă rata de cumpărare se schimbă cu locul nu e lămurit. Testul german are prea puține comenzi ca să fie sigur. Locul de sus aduce totuși cei mai mulți oameni, deci nu e inutil.",
     tags: [
       "serp",
       "adwords",
@@ -244,7 +264,13 @@ export const batchSearch: Entry[] = [
       "expedia",
       "jeziorski",
     ],
-    related: ["brand-licitat", "ecoul-interogarii", "marime-si-centru", "pozitie-seriala"],
+    related: [
+      "brand-licitat",
+      "ecoul-interogarii",
+      "marime-si-centru",
+      "pozitie-seriala",
+      "raspunsul-de-deasupra",
+    ],
     protocols: [
       {
         cite: "Narayanan & Kalyanam, Marketing Science, 2015",
@@ -304,7 +330,13 @@ export const batchSearch: Entry[] = [
       "beknazarova",
       "adwords",
     ],
-    related: ["incrementalitate", "treapta-licitata", "ecoul-interogarii", "mentiunea-sponsorizat"],
+    related: [
+      "incrementalitate",
+      "treapta-licitata",
+      "ecoul-interogarii",
+      "mentiunea-sponsorizat",
+      "raspunsul-de-deasupra",
+    ],
     protocols: [
       {
         cite: "Simonov, Nosko & Rao, Marketing Science, 2018",
@@ -353,7 +385,13 @@ export const batchSearch: Entry[] = [
     limits:
       "E contestat: doar două teste au schimbat chiar eticheta și au ieșit pe dos. La restaurante, câștigul stă pe puține apeluri, într-o singură aplicație, iar un apel nu e o comandă. Celălalt test e mic, vechi de peste zece ani și abia sigur. Pe motorul de căutare s-a măsurat cât îl folosesc oamenii, nu cât cumpără. Pe Google, eticheta o pune Google; tu nu o poți schimba. Cum lucrează eticheta la postările plătite vezi la „Cunoașterea persuasiunii”.",
     tags: ["sponsorizat", "zomato", "sahni", "nair", "edelman", "gilchrist", "disclosure"],
-    related: ["cunoastere-persuasiunii", "brand-licitat", "treapta-licitata"],
+    related: [
+      "cunoastere-persuasiunii",
+      "brand-licitat",
+      "treapta-licitata",
+      "asistentul-impinge",
+      "eticheta-ai",
+    ],
     protocols: [
       {
         cite: "Sahni & Nair, Review of Economic Studies, 2020",
@@ -500,6 +538,7 @@ export const batchSearch: Entry[] = [
       "cunoastere-persuasiunii",
       "reactanta",
       "prenume-lipit",
+      "personalitatea-ghicita",
     ],
     protocols: [
       {

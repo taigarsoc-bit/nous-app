@@ -11,7 +11,8 @@ const hBtn = (attr, text, cls = "") =>
    apeși. Titlurile legilor sunt propoziții întregi și, puse în text, l-ar face de necitit. */
 function hRefHtml(t, id, k, live) {
   const e = atlasById.get(id),
-    name = esc(e ? `Legea „${e.title}”` : `Regula „${hRule(id)?.name}”`),
+    m = e ? null : hRule(id),
+    name = esc(e ? `Legea „${e.title}”` : m?.zi ? `La zi: ${m.name}` : `Regula „${m?.name}”`),
     go = `class="ref" data-h-see="${t.n}:${esc(id)}" title="${name}" aria-label="${name}"`;
   if (live) return `<span class="ref">${k}</span>`;
   return e
@@ -20,7 +21,7 @@ function hRefHtml(t, id, k, live) {
 }
 const hHow = (id) => {
   const e = atlasById.get(id);
-  return e ? hLawWord(e) : hEvWord(hRule(id)?.ev);
+  return e ? hLawWord(e) : hRuleWord(hRule(id));
 };
 /* Cât de sigură e legea se scrie lângă număr o singură dată: nu și când propoziția tocmai a spus-o cu aceleași vorbe, nici
    după fiecare număr dintr-un șir la fel de sigur. */
@@ -67,9 +68,9 @@ const hHelps = (text) =>
 /* o variantă scrisă în chat nu are voie să aducă pe ascuns fapte noi: calculatorul caută cifre, nume, clienți, promisiuni */
 const hBrings = (t, text) => hBrought(hMine(t), text, t.la);
 /* un text de copiat; k = al câtelea din răspuns, pentru butoanele lui */
-function hCopyBox(t, text, k, { live = false, run = true } = {}) {
-  const more = live ? [] : hBrings(t, text);
-  return `<div class="newtext">${hGaps(text)}</div>${more.length ? `<p class="warn">Verifică înainte s-o folosești: aduce ${esc(more.slice(0, 3).join("; "))}.</p>` : ""}${live ? "" : `<div class="row">${hBtn(`data-h-vcopy="${t.n}:${k}"`, "Copiază")}${run ? hBtn(`data-h-vrun="${t.n}:${k}"`, "Trece-o prin filtre", "ghost") : ""}<span class="small" data-copy-msg role="status"></span></div>`}`;
+function hCopyBox(t, text, k, { live = false, run = true, x = null, adus = null } = {}) {
+  const more = live ? [] : adus || hBrings(t, text);
+  return `<div class="newtext asa">${hGaps(text)}</div>${x ? golHtml(t, k, x) : ""}${more.length ? `<p class="warn">Verifică înainte s-o folosești: aduce ${esc(more.slice(0, 3).join("; "))}.</p>` : ""}${live ? "" : `<div class="row">${hBtn(`data-h-vcopy="${t.n}:${k}"`, "Copiază")}${run ? hBtn(`data-h-vrun="${t.n}:${k}"`, "Verifică-l", "ghost") : ""}<span class="small" data-copy-msg role="status"></span></div>`}`;
 }
 function hAnswerHtml(t, text, given, live) {
   const { parts, sure } = hParts(text),
@@ -124,8 +125,8 @@ const hRuleRow = (id, m, k) =>
     id,
     k,
     m.name,
-    hEvWord(m.ev),
-    `${m.why ? `<p>${esc(m.why)}</p>` : ""}${m.fix ? `<p><b>Cum o respecți:</b> ${esc(m.fix)}</p>` : ""}<p class="small"><b>De unde:</b> ${/^https:\/\//.test(m.link || "") ? `<a href="${esc(m.link)}" target="_blank" rel="noopener noreferrer">${esc(m.src)}</a>` : esc(m.src)}</p>`,
+    hRuleWord(m),
+    `${m.why ? `<p>${esc(m.why)}</p>` : ""}${m.fix ? `<p><b>${m.zi ? "Ce faci" : "Cum o respecți"}:</b> ${esc(m.fix)}</p>` : ""}<p class="small"><b>De unde:</b> ${/^https:\/\//.test(m.link || "") ? `<a href="${esc(m.link)}" target="_blank" rel="noopener noreferrer">${esc(m.src)}</a>` : esc(m.src)}</p>`,
   );
 function hLawList(ids, title, count = true) {
   const L = ids.map((id, i) => {
@@ -143,7 +144,7 @@ function hLocal(t, failed) {
   const ids = Array.isArray(t.legi) ? t.legi : [];
   if (!ATLAS.length) return "<p>Se încarcă legile…</p>";
   if (failed) return hLawList(ids, "Până atunci, legile care se potrivesc cu vorbele tale:", false);
-  return `${ids.length ? "<p>Fără Claude nu pot să-ți răspund, dar legile astea vorbesc despre ce ai întrebat. Apasă pe una ca s-o citești.</p>" : "<p>N-am găsit nicio lege cu vorbele astea. Încearcă un cuvânt mai obișnuit: preț, poză, titlu, recenzii, grabă, emoție.</p>"}${hLawList(ids, "", false)}<p class="small">Răspunsul pe înțelesul tău, pozele și filtrele întregi le face Claude: merg pe claude.ai.</p>`;
+  return `${ids.length ? "<p>Fără Claude nu pot să-ți răspund, dar uite ce știu despre ce ai întrebat. Apasă pe un rând ca să-l citești.</p>" : "<p>N-am găsit nicio lege cu vorbele astea. Încearcă un cuvânt mai obișnuit: preț, poză, titlu, recenzii, grabă, emoție.</p>"}${hLawList(ids, "", false)}<p class="small">Răspunsul pe înțelesul tău, pozele și filtrele întregi le face Claude: merg pe claude.ai.</p>`;
 }
 
 /* ---------- un text scris la cerere ---------- */
@@ -158,22 +159,44 @@ function hChoiceHtml(W) {
   if (!o) return "";
   const own = o.win === "autor",
     how = { clar: ", clar", egal: ", dar la egalitate" }[o.how] || ", cu puțin";
-  return `<p class="small">Un om închipuit de AI le-a citit amestecate, fără să știe care e a cui. ${own ? `Al tău a ieșit primul${how}` : `${W.cate > 1 ? "Le-a pus în ordinea asta" : `L-a ales pe cel de sus${how}`}`}.${o.stop ? ` L-a oprit: ${esc(hDot(hQuoted(o.stop)))}` : ""}</p>`;
+  return `<p class="small">Un om închipuit de AI le-a citit amestecate, fără să știe care e a cui. ${own ? `Al tău a ieșit primul${how}` : `${W.cate > 1 ? "Le-a pus în ordinea asta" : `L-a ales pe cel de sus${how}`}`}.${o.stop ? ` L-a oprit: ${esc(hDot(hQuoted(o.stop)))}` : ""} Arată care e mai tare, nu câți ar cumpăra.</p>`;
 }
 /* „vorba care l-a oprit” vine uneori deja între ghilimele */
 const hQuoted = (t) => (/[„"«]/.test(t) ? t : `„${t}”`);
+/* ce a mai întrebat pe lângă text („ce etichetă pun?”): răspunsul întâi, cu pagina de unde vine */
+const hZiDin = (x) =>
+  `<span class="small">(${esc(LAZI_SIGUR[x.sigur])}, citit la ${esc(lzZi(x.citit))}${/^https:\/\//.test(x.url || "") ? `; <a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.sursa)}</a>` : ""})</span>`;
+const hSiCeHtml = (ids) =>
+  (ids || [])
+    .map((id) => laziById.get(id))
+    .filter(Boolean)
+    .map(
+      (x, i) =>
+        `<p>${i ? "" : "<b>Și la ce ai mai întrebat:</b> "}${esc(hDot(x.titlu))} ${esc(x.fa)} ${hZiDin(x)}</p>`,
+    )
+    .join("");
+/* ce cere legea la un text ca ăsta, când omul n-a întrebat: pe scurt, iar ce are de făcut, la o apăsare */
+const hStiutHtml = (ids, om = "") =>
+  (ids || [])
+    .map((id) => laziById.get(id))
+    .filter(Boolean)
+    .map(
+      (x, i) =>
+        `<p>${i ? "" : "<b>De știut înainte:</b> "}${esc(hDot(x.titlu))} ${esc(hStiutRand(x, om))}</p><details class="small"><summary>Pe larg și ce faci tu</summary><p>${esc(x.ce)}</p><p>${esc(x.fa)}</p><p>${hZiDin(x)}</p></details>`,
+    )
+    .join("");
 /* go = se mai poate continua de aici */
 function hWroteHtml(t, go = true) {
   const W = t.scris,
     many = W.cate > 1,
     run = W.fel !== "poza" && !many,
     first = [W.main, ...W.more],
-    boxes = first.map((x, k) => hCopyBox(t, x.t, k, { run })),
+    boxes = first.map((x, k) => hCopyBox(t, x.t, k, { run, x: go && !W.rest ? x : null })),
     fold = (title, body, open = false) =>
       body
         ? `<details class="card more1"${open ? " open" : ""}><summary>${title}</summary>${body}</details>`
         : "";
-  return `${W.omul?.win === "autor" ? `<p><b>${many ? "Al tău a ieșit primul. Astea vin după el." : "A câștigat textul tău. L-am păstrat și am reparat doar ce trebuia."}</b></p>` : ""}${many ? `<ol class="wrote">${boxes.map((b) => `<li>${b}</li>`).join("")}</ol>` : boxes[0]}${W.rest ? `<div class="halt"><span>${esc(t.nota || "Pagina s-a închis înainte să termin. Textul de sus e bun de folosit.")}</span>${go && S.sample ? hBtn(`data-h-again="${t.n}"`, "Continuă", "acc") : ""}</div>` : t.nota ? `<p class="warn">${esc(t.nota)}</p>` : ""}${W.does ? `<p><b>Ce face cu omul:</b> ${esc(hDot(W.does))}</p>` : ""}${W.gone ? `<p>${esc(hDot(W.gone))}</p>` : ""}${W.extra?.length ? `<p><b>E adevărat?</b> N-ai scris asta: ${esc(hDot(W.extra.map((x) => `„${x.replace(/[.\s]+$/, "")}”`).join("; ")))}</p>` : ""}${W.part ? '<p class="small">Textul e lung, așa că am rescris doar începutul: de el depinde dacă e citit restul.</p>' : ""}${
+  return `${W.omul?.win === "autor" ? `<p><b>${many ? "Al tău a ieșit primul. Astea vin după el." : "A câștigat textul tău. L-am păstrat și am reparat doar ce trebuia."}</b></p>` : ""}${many ? `<ol class="wrote">${boxes.map((b) => `<li>${b}</li>`).join("")}</ol>` : boxes[0]}${W.rest ? `<div class="halt"><span>${esc(t.nota || "Pagina s-a închis înainte să termin. Textul de sus e bun de folosit.")}</span>${go && S.sample ? hBtn(`data-h-again="${t.n}"`, "Continuă", "acc") : ""}</div>` : t.nota ? `<p class="warn">${esc(t.nota)}</p>` : ""}${W.does ? `<p><b>Ce face cu omul:</b> ${esc(hDot(W.does))}</p>` : ""}${hSiCeHtml(W.zi)}${hStiutHtml(W.stiut, t.om)}${W.gone ? `<p>${esc(hDot(W.gone))}</p>` : ""}${W.extra?.length ? `<p><b>E adevărat?</b> N-ai scris asta: ${esc(hDot(W.extra.map((x) => `„${x.replace(/[.\s]+$/, "")}”`).join("; ")))}</p>` : ""}${W.part ? '<p class="small">Textul e lung, așa că am rescris doar începutul: de el depinde dacă e citit restul.</p>' : ""}${
     W.miss?.length
       ? `<p class="small"><b>Și mai tare, dacă e adevărat:</b> ${esc(
           hDot(
@@ -184,7 +207,7 @@ function hWroteHtml(t, go = true) {
           ),
         )}</p>`
       : ""
-  }${fold(
+  }${go && !W.rest ? hJobsHtml(hSrcWrote(t)) : ""}${fold(
     "Ce se întâmplă în capul lui",
     W.cap?.length || W.changed?.length
       ? `${W.cap?.length ? `<ol class="mom">${W.cap.map(hMomHtml).join("")}</ol>` : ""}${W.changed?.length ? `<p class="small"><b>Ce s-a schimbat față de textul ${W.prev ? "de dinainte" : "tău"}:</b> ${esc(W.changed.map(hDot).join(" "))}</p>` : ""}`
@@ -194,7 +217,7 @@ function hWroteHtml(t, go = true) {
     many
       ? hChoiceHtml(W)
       : W.alts.length
-        ? `${hChoiceHtml(W)}${W.alts.map((x, i) => `${x.idea ? `<h4>${esc(hDot(x.idea))}</h4>` : ""}${hCopyBox(t, x.t, first.length + i, { run })}`).join("")}`
+        ? `${hChoiceHtml(W)}${W.alts.map((x, i) => `${x.idea ? `<h4>${esc(hDot(x.idea))}</h4>` : ""}${hCopyBox(t, x.t, first.length + i, { run, x: go ? x : null })}`).join("")}`
         : "",
     /* a câștigat textul lui: ce e nou sunt ideile astea */
     W.omul?.win === "autor",
@@ -232,7 +255,7 @@ function hYou(t) {
   const who = `Tu${hWhen(t.la) ? `, ${esc(hWhen(t.la))}` : ""}`,
     /* la o întrebare, ce am înțeles încape pe rândul cu ora: răspunsul începe mai sus */
     head = hAsk1(t)
-      ? `<div class="got">${`<span>${who} · am înțeles: <b>${t.scris ? "un text de scris" : "întrebare"}</b></span>`}${hNotBtn(t)}</div>`
+      ? `<div class="got">${`<span>${who} · am înțeles: <b>${hTreabaOf(t)?.nume || (t.idei ? hIdeiNume(t.idei) : t.scris ? "un text de scris" : "întrebare")}</b></span>`}${hNotBtn(t)}</div>`
       : `<span class="small">${who}</span>`;
   return `<div class="you">${head}${text}${t.video ? `<p class="small">Videoul „${esc(t.video)}”</p>` : ""}${hPicsHtml(t)}</div>`;
 }
@@ -251,12 +274,15 @@ function hGot(t) {
     : `<div class="got"><span>Am înțeles: <b>${esc(hSaidKind(t.fel))}</b>${t.nume && hFmt(t.fel) ? `, „${esc(t.nume)}”` : ""}</span>${hBlocked() && hFmt(t.fel) ? "" : hNotBtn(t)}</div>`;
   return `${said}${H.asks.has(t.n) ? hKindChips(t) : ""}`;
 }
+/* un AI de pe calculator citește minute întregi înainte de primul cuvânt; fără rândul ăsta, pagina pare blocată */
+const H_INCET =
+  "AI-ul de pe calculator întâi citește, apoi scrie. Fără o placă video bună, primul cuvânt vine abia după câteva minute. Lasă pagina deschisă.";
 const hStopWord = (L) => (L.wait ? "Renunță" : "Oprește");
 const hDonePct = (L) => (L.total ? Math.round((L.done / L.total) * 100) : 0);
 function hProgressHtml(t) {
   const L = H.live.get(t.n),
     k = hDonePct(L);
-  return `<div class="work"><span class="spin" aria-hidden="true"></span><span class="txt">${esc(L.txt)}</span>${L.stopped ? "" : hBtn(`data-h-stop="${t.n}"`, hStopWord(L), "lnk")}</div>${L.total ? `<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${k}" aria-label="Cât s-a făcut"><i style="width:${Math.max(3, k)}%"></i></div><p class="small">${L.note || "Durează câteva minute. Lasă pagina deschisă; între timp poți întreba orice."}</p>` : ""}`;
+  return `<div class="work"><span class="spin" aria-hidden="true"></span><span class="txt">${esc(L.txt)}</span>${L.stopped ? "" : hBtn(`data-h-stop="${t.n}"`, hStopWord(L), "lnk")}</div>${L.total ? `<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${k}" aria-label="Cât s-a făcut"><i style="width:${Math.max(3, k)}%"></i></div><p class="small">${L.note || "Durează câteva minute. Lasă pagina deschisă; între timp poți întreba orice."}</p>` : aiMic() && !L.stopped ? `<p class="small">${H_INCET}</p>` : ""}`;
 }
 /* o analiză neterminată se continuă cu butonul care există deja la „Pas cu pas” */
 function hHalted(t, doc) {
@@ -369,11 +395,14 @@ function hBody3(t) {
   }
   if (t.vorba) return `<p>${esc(t.spus)}</p>`;
   if (t.stare === "cere")
-    return `<p>${esc(t.spus)}</p>${t.alege ? hKindChips(t) : ""}${t.scurt ? `<div class="row">${hBtn(`data-h-tot="${t.n}"`, "E tot, lucrează cu atât", "ghost")}</div>` : ""}${t.vq ? `<div class="row">${hBtn(`data-h-vq="${t.n}"`, "Citește clipul cu vidIQ (10 credite)")}</div><p class="small">Creditele sunt din contul tău vidIQ. Se uită la clip și scrie ce se spune.</p>` : ""}`;
+    return `<p>${esc(t.spus)}</p>${t.alege ? hKindChips(t) : ""}${t.scurt ? `<div class="row">${hBtn(`data-h-tot="${t.n}"`, "E tot, lucrează cu atât", "ghost")}</div>` : ""}${t.tacut ? `<div class="row">${hBtn(`data-h-tacut="${t.n}"`, "Nu se vorbește în el", "ghost")}</div>` : ""}${t.vq ? `<div class="row">${hBtn(`data-h-vq="${t.n}"`, "Citește clipul cu vidIQ (10 credite)")}</div><p class="small">Creditele sunt din contul tău vidIQ. Se uită la clip și scrie ce se spune.</p>` : ""}`;
   if (t.stare === "gresit" || (t.stare === "oprit" && !hKeptWork(t)))
     return `<p class="warn">${esc(t.nota || "Nu s-a terminat: pagina s-a închis între timp sau lucrează încă pe alt ecran.")}</p>${t.refuzat ? "" : `<div class="row">${hBtn(`data-h-again="${t.n}"`, "Încearcă din nou")}</div>`}${t.local ? hLocal(t, true) : ""}`;
   if (t.minte) return `${hKeepHtml(t)}${t.nota ? `<p class="warn">${esc(t.nota)}</p>` : ""}`;
   if (t.doc) return hMaterial(t);
+  if (t.treaba)
+    return `${t.nota ? `<p class="warn">${esc(t.nota)}</p>` : ""}<div class="ans">${hTreabaOf(t).arata(t.treaba.out, t.treaba.want, t)}</div>`;
+  if (t.idei) return `<div class="ans">${hIdeiHtml(t)}</div>`;
   if (t.scris) return `<div class="ans">${hWroteHtml(t)}</div>`;
   if (t.local) return hLocal(t, false);
   if (t.motor)
@@ -409,7 +438,23 @@ const H_PUT = new WeakMap();
 function hPut(e, html) {
   if (H_PUT.get(e) === html) return;
   H_PUT.set(e, html);
-  hKeepFocus(() => (e.innerHTML = html));
+  hKeepFocus(() => hInner(e, html));
+}
+/* Ce a deschis omul rămâne deschis și când s-a schimbat ceva în jur: o bifă pusă la săptămâna a doua nu i-o închide sub deget.
+   Un rând se recunoaște după titlul lui, fără cifre: „Au trecut (3)” devine „Au trecut (4)”. */
+const hFolds = (e) => {
+  const seen = new Map();
+  return [...e.querySelectorAll("details")].map((d) => {
+    const name = (d.querySelector("summary")?.textContent || "").replace(/\d+/g, ""),
+      k = seen.get(name) || 0;
+    seen.set(name, k + 1);
+    return [`${name}|${k}`, d];
+  });
+};
+function hInner(e, html) {
+  const open = new Set(hFolds(e).flatMap(([k, d]) => (d.open ? [k] : [])));
+  e.innerHTML = html;
+  if (open.size) for (const [k, d] of hFolds(e)) if (open.has(k)) d.open = true;
 }
 /* Cine merge cu tastatura rămâne pe butonul lui și după ce acesta e desenat din nou: același buton, în același mesaj sau pe
    același rând din listă. Dacă nu mai e, focusul trece la ce i-a luat locul: fișa, mesajul sau lista, nu la capul paginii. */
@@ -421,6 +466,10 @@ function hKeepFocus(draw) {
     /* câmpul și butonul „Pune în text” n-au nume: le știe întrebarea lor */
     form = a?.closest?.("form[data-f-pune]"),
     names = id ? [...a.attributes].filter((x) => x.name.startsWith("data-")) : [],
+    /* cine tocmai scrie într-o căsuță își păstrează vorbele și locul: altfel litera următoare ar cădea la început */
+    scris = id && a.matches("input, textarea") && !/^(?:checkbox|radio|file|button)$/.test(a.type),
+    carnet = scris && a.name && a.closest("form[data-car-f]")?.dataset.carF,
+    [v, de, la] = scris ? [a.value, a.selectionStart, a.selectionEnd] : [],
     pick = (x) => `[${x.name}="${CSS.escape(x.value)}"]`,
     /* ce a scris omul la o întrebare și încă n-a intrat în text */
     typed = [...document.querySelectorAll("form[data-f-pune]")].filter((f) => f.elements.v.value);
@@ -440,15 +489,23 @@ function hKeepFocus(draw) {
   const same =
       (names.length && at.querySelector(names.map(pick).join(""))) ||
       (names.length && at.querySelector(pick(names[0]))) ||
-      (form && at.querySelector("form[data-f-pune] input")),
+      (form && at.querySelector("form[data-f-pune] input")) ||
+      (carnet &&
+        at.querySelector(
+          `form[data-car-f="${CSS.escape(carnet)}"] [name="${CSS.escape(a.name)}"]`,
+        )),
     list = !row && !at.matches("#hTalk > *"),
     to =
       same ||
       (list && [...at.querySelectorAll("button, summary")].at(-1)) ||
       at.querySelector(".fisa") ||
       at;
-  if (!to.matches("a, button, input, summary")) to.tabIndex = -1;
+  if (!to.matches("a, button, input, textarea, select, summary")) to.tabIndex = -1;
   to.focus({ preventScroll: true });
+  if (!scris || to !== same || to.type !== a.type) return;
+  /* celelalte căsuțe își țin singure minte vorbele; una golită dinadins rămâne goală */
+  if (a.dataset.hGol != null || (carnet && !to.value)) to.value = v;
+  if (de != null && to.value === v) to.setSelectionRange(de, la);
 }
 const H_PARTS = '<div class="head"></div><div class="body"></div>';
 /* Un mesaj: cel mai nou și cele la care se lucrează stau întregi; restul, pe un rând care se deschide. */
@@ -527,7 +584,7 @@ function hWork(t, body) {
   H_PUT.delete(body);
   const ans = body.querySelector(".ans"),
     now = hNowHtml(t, L);
-  if (L.text || ans.fNow !== now) hKeepFocus(() => (ans.innerHTML = now));
+  if (L.text || ans.fNow !== now) hKeepFocus(() => hInner(ans, now));
   ans.fNow = now;
   work.querySelector(".txt").textContent = L.txt;
   if (bar) {
@@ -550,6 +607,7 @@ function hDraw() {
     if (box.children[i] !== e) box.insertBefore(e, box.children[i] || null);
   });
   hTalkBar();
+  carAcasa();
   if (L[0] && !H.live.has(L[0].n)) hWaveTurn(L[0]);
   else if (!L.length) hWave();
 }

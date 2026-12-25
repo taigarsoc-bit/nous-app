@@ -1,6 +1,7 @@
 // Cele două feluri care fac filtrul bun pentru orice: reclama din căutarea Google și „altceva” (un mesaj, un meniu, un
 // discurs). Toate textele, oamenii și firmele sunt inventate. Fiecare verdict de mai jos a fost citit: un mesaj cinstit
 // trece, unul care înșală sau apasă pe om e oprit, iar propozițiile făcute de pagină trebuie să sune bine și la un meniu.
+import "./ziua.mjs";
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { fromPage } from "../construieste.mjs";

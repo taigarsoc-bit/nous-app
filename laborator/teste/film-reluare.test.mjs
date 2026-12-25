@@ -252,7 +252,7 @@ describe("ceilalți pași, când răspunsul se oprește la mijloc", () => {
     const one = lake();
     await one.run("stepMapF", { harta: upTo(map, '"c":5') });
     assert.equal(one.state("map").s, "err");
-    assert.deepEqual(one.A.map.miss, ["capitole", "fire", "ghiceste", "taie"]);
+    assert.deepEqual(one.A.map.miss, ["capitole", "fire", "varfuri", "ghiceste", "taie"]);
     assert.deepEqual(rules(one), ["y12", "y13", "y17"]);
     await one.run("stepMapF", { harta: upTo(map, '"c":3') });
     assert.match(one.state("map").m, /a rămas cea dinainte/);

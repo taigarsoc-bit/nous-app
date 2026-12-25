@@ -82,7 +82,14 @@ export const batchAdsSeen: Entry[] = [
     limits:
       "Arată unde se uită omul, nu ce cumpără. Cele mai multe rezultate vin din alegeri de produse; nu știm câte sunt cu reclame pe telefon. Ce îi place deja omului îi trage privirea cam la fel de tare. Peschel și Orquin amintesc două studii de mai târziu, pe reclame, care n-au mai găsit că textul mai mare e privit mai mult. Într-o listă citită pe rând, mijlocul se ține minte cel mai greu; acolo lucrează poziția serială.",
     tags: ["eye-tracking", "orquin", "stojic", "peschel", "pieters"],
-    related: ["o-privire", "text-mediu", "restorff", "pozitie-seriala"],
+    related: [
+      "o-privire",
+      "text-mediu",
+      "restorff",
+      "pozitie-seriala",
+      "fata-pe-langa",
+      "un-singur-gest",
+    ],
     protocols: [
       {
         cite: "Orquin, Lahm & Stojić, Psychological Bulletin, 2021",
@@ -179,7 +186,14 @@ export const batchAdsSeen: Entry[] = [
     limits:
       "Comparația cu fața vine de la o singură echipă și de pe poze, nu de pe clipuri. Postările erau ale unor oameni obișnuiți, nu ale magazinelor, și n-au fost trase la sorți, deci acolo e o legătură, nu o cauză. În test, fața n-a crescut dorința de a aprecia poza, iar câștigul mâinii e de vreo jumătate de punct din șapte. S-au încercat mâncarea, băutura și electronicele; la frumusețe, spun autorii, fața poate fi necesară ca să se vadă folosul. O idee vecină, că ajută și produsul întors spre mâna cu care îl iei, n-a mai ieșit la 823 de oameni din Japonia (Motoki și Iseki, 2022).",
     tags: ["selfie", "hartmann", "luangrath", "bharadwaj"],
-    related: ["auto-referinta", "simpatie", "emotie-din-produs", "vizualizari-nu-vanzari"],
+    related: [
+      "auto-referinta",
+      "simpatie",
+      "emotie-din-produs",
+      "vizualizari-nu-vanzari",
+      "ai-pe-nevazute",
+      "maini-care-arata",
+    ],
     protocols: [
       {
         cite: "Hartmann, Heitmann, Schamp & Netzer, JMR, 2021",
@@ -200,6 +214,13 @@ export const batchAdsSeen: Entry[] = [
         n: "99.451 de prezentări de vânzare în direct, la un singur magazin de pe internet",
         result:
           "Orice emoție pe fața vânzătorului, chiar și bucuria, a mers împreună cu vânzări mai mici, mai ales la mijlocul prezentării. E o legătură, nu o cauză.",
+        status: "mic",
+      },
+      {
+        cite: "Klostermann, Meißner, Musalem & Decker, J. Academy of Marketing Science, 2026",
+        n: "nu e un experiment cu N citit aici. Postări de pe Instagram despre ceasuri și pantofi; rezumatul nu spune câte",
+        result:
+          "Când influencerul abia arată produsul, postarea lui strânge mai multe aprecieri și comentarii. Când produsul se vede bine, oamenii reacționează apoi mai mult la postările mărcii. O legătură. Am citit rezumatul.",
         status: "mic",
       },
     ],
@@ -228,7 +249,14 @@ export const batchAdsSeen: Entry[] = [
     limits:
       "E o singură echipă, cu studenți din SUA, Turcia și Olanda, mărci inventate și intenții, nu cumpărături. O echipă din Belgia (Geuens și colab., 2010, vreo 390 de oameni) a găsit ceva mai blând: la produse luate fără multă gândire a ajutat și o emoție fără legătură, la cele alese cu grijă aproape deloc, și n-a stricat nicăieri. Vânzările de pe TikTok sunt din China și au crescut mai ales la produse ieftine, luate din impuls. N-am găsit un test făcut de un magazin mic.",
     tags: ["emotie", "akpinar", "berger", "teixeira"],
-    related: ["produs-in-mana", "emotie-raspandire", "heuristica-afect", "vizualizari-nu-vanzari"],
+    related: [
+      "produs-in-mana",
+      "emotie-raspandire",
+      "heuristica-afect",
+      "vizualizari-nu-vanzari",
+      "tonul-schimbat-live",
+      "povestea-continua",
+    ],
     protocols: [
       {
         cite: "Akpinar & Berger, JMR, 2017",
@@ -501,7 +529,7 @@ export const batchAdsSeen: Entry[] = [
     limits:
       "S-au măsurat păreri după reclamă, nu cumpărături. Din rezumate nu reiese cum e la produsele legate de corp, ca parfumul sau lenjeria. O altă sinteză (Hornik și colab., 2017) pune reclamele sexuale și cele amuzante în fruntea celor convingătoare; i-am citit doar rezumatul, care nu spune nimic despre ținerea de minte a mărcii.",
     tags: ["momeala", "nuditate", "sexy", "erotic", "wirtz", "lull", "bushman"],
-    related: ["salienta", "restorff", "gluma-si-produsul", "produs-in-mana"],
+    related: ["salienta", "restorff", "gluma-si-produsul", "produs-in-mana", "corpul-ca-tema"],
     protocols: [
       {
         cite: "Wirtz, Sparks & Zimbres, Int. J. Advertising, 2018",

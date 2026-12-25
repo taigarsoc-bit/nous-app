@@ -38,6 +38,7 @@ export const VALORI = {
   statut: ["tine", "mic", "contestat", "mort"],
   hotarare: ["raman-amandoua", "castiga-prima", "castiga-a-doua", "se-testeaza", "statut-schimbat"],
   cifre: ["publice"],
+  importanta: ["1", "2", "3", "4", "5"],
 };
 const TREAPTA = { ipoteza: 0, semn: 1, regula: 2 };
 const ZI = 86400000;
@@ -364,6 +365,7 @@ const CAMPURI = [
   "unde",
   "cand",
   "stare",
+  "importanta",
   "dovada",
   "statut",
   "sursa",
@@ -425,7 +427,7 @@ export function verifica(
         rau(nota, `nu cunosc câmpul „${camp}”`);
     for (const camp of ["titlu", "tema", "sens", "la", "stare", "dovada", "data"])
       if (!nota[camp]) rau(nota, `lipsește „${camp}”`);
-    for (const camp of ["sens", "la", "stare", "dovada", "statut", "cifre"])
+    for (const camp of ["sens", "la", "stare", "dovada", "statut", "cifre", "importanta"])
       if (nota[camp] && !VALORI[camp].includes(nota[camp]))
         rau(nota, `„${camp}: ${nota[camp]}” nu se poate; alege din: ${VALORI[camp].join(", ")}`);
     if (nota.data && (!eZi(nota.data) || nota.data > azi))
@@ -612,7 +614,12 @@ export function deFolosit(date, segment) {
   return invataturi
     .filter((nota) => activa(nota) && !scoase.has(nota.id))
     .filter((nota) => locuri(nota, segmente).some((loc) => locul.includes(loc)))
-    .sort((a, b) => TREAPTA[b.stare] - TREAPTA[a.stare] || b.data.localeCompare(a.data));
+    .sort(
+      (a, b) =>
+        TREAPTA[b.stare] - TREAPTA[a.stare] ||
+        (Number(b.importanta) || 3) - (Number(a.importanta) || 3) ||
+        b.data.localeCompare(a.data),
+    );
 }
 
 // Ce așteaptă cifre: ideile de încercat și cele care spun pe dos. Ce a fost înlocuit de o variantă mai bună nu mai așteaptă.

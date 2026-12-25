@@ -44,7 +44,7 @@ function adFixes(doc) {
 /* bifa uitată în formular se pune chiar aici, fără o analiză nouă */
 function adTickHtml(doc, k, live) {
   if (live || !adMine(doc)) return "";
-  return `<label class="tick"><input type="checkbox" data-ad-tick="${k}" data-slug="${esc(doc.slug)}"><span>${esc(rConfirm(k, doc.kind))}.</span></label>`;
+  return `<label class="tick"><input type="checkbox" data-ad-tick="${esc(k)}" data-slug="${esc(doc.slug)}"><span>${esc(rConfirm(k, doc.kind))}.</span></label>`;
 }
 /* reparația din tabel apare doar dacă nu există deja o propoziție gata scrisă */
 function adStopItem(doc, r, { fix, mixed, live }) {
@@ -246,7 +246,9 @@ function adChoice(doc, R, live) {
     n = { 2: "două", 3: "trei", 4: "patru" }[O.n] || `${O.n}`,
     blind = `A citit ${n}, fără să știe ${adOwn({ doc }) ? "care e a ta" : "cine le-a scris"}.`,
     /* vorbele lui sunt la persoana întâi: „m-am văzut la ușă” */
-    stop = O.stop ? ` L-a oprit, cu vorbele lui: ${esc(adDot(adQuote(O.stop)))}` : "";
+    stop = O.stop ? ` L-a oprit, cu vorbele lui: ${esc(adDot(adQuote(O.stop)))}` : "",
+    /* alegerea lui nu e o cifră de vânzări */
+    only = ` Alegerea arată care e mai tare, nu ${isAny(doc.kind) ? "ce vor face oamenii" : "câți ar cumpăra"}.`;
   /* textul lui, întreg; la o pagină se poate să fi rămas doar primul ecran */
   const mine = [[doc.head, adText(doc)].join("\n"), adWholePiece(adOwn({ doc }) || {})].map(flatR);
   if (O.win === "autor")
@@ -260,11 +262,11 @@ function adChoice(doc, R, live) {
             : mine.includes(flatR(adWholePiece(R.main)))
               ? "Am păstrat-o exact cum era."
               : "Am păstrat-o și am umblat doar unde se putea strânge."
-    }${stop}</p>`;
+    }${stop}${only}</p>`;
   return `<p>${
     R.due
       ? `Pe asta a ales-o${how} un om închipuit de AI. ${blind}${stop} Varianta finală, făcută după ce a zis el, n-a venit încă.${more}`
-      : `Am făcut-o din varianta pe care a ales-o${how} un om închipuit de AI. ${blind}${stop}`
+      : `Am făcut-o din varianta pe care a ales-o${how} un om închipuit de AI. ${blind}${stop}${only}`
   }</p>`;
 }
 /* Legea se arată doar dacă lovitura numită lucrează chiar în clipa aceea: altfel, sub „vede că prețul a stat pe loc” ar sta
@@ -352,10 +354,26 @@ function gMissing(R) {
     return more ? `<p class="small"><b>Ies titluri și mai bune dacă adaugi:</b> ${more}.</p>` : "";
   return `<p class="small"><b>Google primește până la 15 titluri și 4 descrieri.</b> ${more ? `Mai ies câteva dacă adaugi: ${more}.` : "Din ce ai scris n-au ieșit mai multe fără să inventăm ceva."}</p>`;
 }
+/* textele scurte și linkurile de lângă reclamă */
+function gBeside(R) {
+  const { short = [], links = [] } = isObj(R.beside) ? R.beside : {},
+    n = (t, max) => ` <span class="gn">${gLen(t)}/${max}</span>`;
+  if (!short.length && !links.length) return "";
+  return `<details><summary>Ce mai pui lângă reclamă (${short.length + links.length})</summary><p class="small">În contul Google le pui la „Assets”. Reclama ocupă mai mult loc pe ecran și spune fapte care n-au încăput în titluri.</p>${
+    short.length
+      ? `<h4>Texte scurte („callout”)</h4><ul class="lessons">${short.map((t) => `<li>${esc(t)}${n(t, G_BESIDE.s)}</li>`).join("")}</ul>`
+      : ""
+  }${
+    links.length
+      ? `<h4>Linkuri spre alte pagini („sitelink”)</h4><ul class="lessons">${links.map((x) => `<li><b>${esc(x.t)}</b>${n(x.t, G_BESIDE.t)}${x.d?.length ? `<br>${x.d.map((t) => esc(t) + n(t, G_BESIDE.d)).join("<br>")}` : ""}${x.page ? `<br><span class="small">Îți trebuie pagina: ${esc(x.page)}</span>` : ""}</li>`).join("")}</ul>`
+      : ""
+  }</details>`;
+}
 function secRewriteG(doc, R) {
   return `<p class="small">Scrise de Claude, doar din ce ai pus tu, și numărate din nou de pagină. Citește-le pe toate ${rTalk(doc.kind).before}: tu știi ce e adevărat.${R.cap ? " Google alege singur pe care le arată, deci fiecare trebuie să prindă și fără celelalte." : ""}</p>${R.unread ? `<p class="honest small"><b>A doua citire n-a mers (${esc(R.unread)}).</b> Nimeni n-a căutat dacă rândurile spun ceva în plus față de tine, deci citește-le cu atenție.</p>` : ""}
  ${adPiece(doc, R.main, 0)}
  ${gMissing(R)}
+ ${gBeside(R)}
  ${adCapHtml(R, "Ce se întâmplă în capul lui") || fBrainIn(doc)}
  ${R.gone?.length ? `<details><summary>Ce am scos din materialul tău (${R.gone.length})</summary><ul class="lessons">${R.gone.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></details>` : ""}${gRefused(R)}`;
 }
@@ -710,6 +728,9 @@ function secNumsR(doc) {
 const secLearnR = (doc) =>
   invatatHtml(...rPlaces(doc)) ||
   '<p class="small">Încă nimic pentru felul ăsta de material. Când pui cifrele unui test, ce iese ajunge aici, pentru amândoi.</p>';
+/* ce s-a schimbat de curând acolo unde îl pune, cu ziua în care am citit */
+const secZi = (doc) =>
+  `<p class="small">Se schimbă des, de aceea scrie la fiecare când am citit pagina lui. Restul e la „La zi”.</p>${rLaziOm(doc).map(lzHtml).join("")}`;
 const R_SEC = {
   gate: secGate,
   asks: secAsks,
@@ -725,6 +746,7 @@ const R_SEC = {
   learn: secLearnR,
   test: secTestR,
   nums: secNumsR,
+  zi: secZi,
 };
 /* cifra care se vede fără să deschizi secțiunea */
 function adKey(doc, id) {
@@ -748,6 +770,7 @@ function adKey(doc, id) {
     const long = gLong(gRead(adText(doc)));
     return long ? adV(long, "unul nu încape", "nu încap") : "încap toate";
   }
+  if (id === "zi") return adN(rLaziOm(doc).length, "un lucru", "lucruri");
   if (id === "rules" && A.rulesTotal) return `${A.rulesPass} din ${A.rulesTotal}`;
   if (id === "nums" && adTests(doc).length) return adN(adTests(doc).length, "un test", "teste");
   return "";
@@ -827,10 +850,7 @@ function renderAdResult(doc, live) {
     part = (id) => `<div id="sec-${id}">${R_SEC[id](doc, live)}</div>`,
     T = rTalk(doc.kind),
     /* la Google și la „altceva” locul e spus deja de felul materialului */
-    where =
-      isSearch(doc.kind) || isAny(doc.kind)
-        ? []
-        : R_PLATS.filter(([id]) => (doc.platforms || []).includes(id)).map((x) => x[1]);
+    where = isSearch(doc.kind) || isAny(doc.kind) ? [] : rWhere(doc);
   const head = `<div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="margin:0">${esc(doc.name || doc.slug)}</h2>${live ? '<span class="small"><b>analiza rulează acum</b></span>' : ""}</div>`;
   if (FARA() && !live) {
     $("#resultBox").innerHTML =
@@ -849,6 +869,13 @@ function renderAdResult(doc, live) {
     fix = h(`Ce repari ${!live && adStops(doc).length ? "după aceea" : "întâi"}`, "advice"),
     now = `${part("gate")}${part("asks")}${part("score")}${live ? "" : actBarR(doc)}${fix}`,
     count = isSearch(doc.kind),
+    zi =
+      !live && rLaziOm(doc).length
+        ? fold(
+            `La zi despre ${where.length ? where.join(", ") : isSearch(doc.kind) ? "Google" : "magazine"}`,
+            "zi",
+          )
+        : "",
     laws = "Psihologia, lege cu lege",
     crowd = (tag) => `100 de ${rPeople(doc.kind)} <span class="tag sim">${tag}</span>`,
     /* ce e de citit despre varianta veche: cine o ia pe cea nouă nu mai are ce repara acolo */
@@ -868,7 +895,7 @@ function renderAdResult(doc, live) {
  <div${live ? "" : ' class="folds"'}>${live ? `${count ? h(COUNT, "count") : ""}${h(T.claims, "claims")}` : ready ? "" : `${count ? fold(COUNT, "count") : ""}${fold(T.claims, "claims")}`}
  ${live ? h(laws, "psych") : fold(laws, "psych")}
  ${photo ? "" : live ? h(crowd(isAny(doc.kind) ? "simulați, nu adevărați" : "simulați, nu oameni reali"), "panel") : fold(crowd("simulați"), "panel")}
- ${ready && adToTick(doc).length ? fold(upFirst(T.before), "asks") : ""}${keep}
+ ${ready && adToTick(doc).length ? fold(upFirst(T.before), "asks") : ""}${zi}${keep}
  ${live ? h("Toate regulile", "rules") : fold("Toate regulile", "rules") + fold("Ce am învățat până acum", "learn") + fold(isAny(doc.kind) ? "Cum îl testezi" : "Cum o testezi", "test") + fold(NUMS(doc.kind), "nums")}
  ${!live && isObj(A.state) ? `<details><summary>Cum a lucrat (pașii)</summary>${stepsHtml(A, rSteps(doc.kind))}</details>` : ""}${oldBox(doc, live)}</div></article>`;
   fCrops($("#resultBox"));

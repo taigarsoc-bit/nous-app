@@ -35,6 +35,7 @@ export const part15: Entry[] = [
       "protocol-testare",
       "prenume-lipit",
       "personalizare-vizibila",
+      "tu-al-tuturor",
     ],
     protocols: [
       {
@@ -128,7 +129,13 @@ export const part15: Entry[] = [
     limits:
       "Puțini oameni și liste de silabe și cifre, nu imagini sau clipuri. Legea spune ce rămâne în minte, nu ce atrage privirea și nici ce se cumpără: în magazine online, un buton schimbat sau o altă culoare nu a adus, în medie, venit în plus. Nu am citit articolul german din 1933. Cifrele sunt cele tipărite de Hunt.",
     tags: ["restorff", "izolare", "distinct", "hunt", "memorie"],
-    related: ["pozitie-seriala", "amplificare-vizuala", "concret", "marime-si-centru"],
+    related: [
+      "pozitie-seriala",
+      "amplificare-vizuala",
+      "concret",
+      "marime-si-centru",
+      "idei-gemene",
+    ],
     protocols: [
       {
         cite: "von Restorff, 1933, cifre tipărite de Hunt, 1995",
@@ -381,7 +388,7 @@ export const part15: Entry[] = [
     summary:
       "Articolele din New York Times care stârneau furie sau uimire, ori care erau utile, au intrat mai des pe lista celor mai trimise. Cele triste, mai rar. La articole e o legătură, nu o cauză. Trei experimente mici au mers în aceeași direcție.",
     mechanism:
-      "Autorii cred că nu contează doar dacă emoția e plăcută, ci și cât de tare te pune în mișcare. Furia, teama și uimirea te agită, deci trimiți. Tristețea te încetinește. În medie, textele pozitive au fost trimise mai des.",
+      "Autorii cred că nu contează doar dacă emoția e plăcută, ci și cât de tare te pune în mișcare. După ei, furia, teama și uimirea te agită, deci trimiți, iar tristețea te încetinește. Studiile de după se contrazic aici. În medie, textele pozitive au fost trimise mai des.",
     substrate:
       "Niște cititori au notat câtă furie, teamă, uimire sau tristețe stârnește un articol. Lista celor mai trimise a fost citită la fiecare 15 minute. Nu e o scanare a creierului.",
     evidence:
@@ -394,9 +401,15 @@ export const part15: Entry[] = [
       "Un moment trist poate fi bun într-o poveste, dar nu te aștepta să fie trimis mai departe. Într-o reclamă, leagă emoția de produs, nu de altceva.",
     refuse: "Nu fabrica furie ca să urci o listă de trimiteri.",
     limits:
-      "O publicație, trei luni din 2008, lista celor mai trimise, nu un clip. Experimentele sunt mici și întreabă doar de dorința de a trimite. La reclame video, cu trimiterea au mers emoțiile plăcute: amuzament, entuziasm, inspirație, căldură. Legea spune ce se trimite, nu ce se deschide și nici ce se cumpără.",
+      "O publicație, trei luni din 2008, lista celor mai trimise, nu un clip. Că „emoțiile cu energie mare se trimit, cele liniștite nu” nu e o lege. Pe WeChat, furia a scăzut trimiterile, iar neliniștea le-a crescut. Pe Facebook, la politică, hazul și uimirea au mers cât furia. Nici despre tristețe studiile nu se înțeleg: minus la articole, un mic plus la postările politice. La reclame video au mers emoțiile plăcute. Legea spune ce se trimite, nu ce se deschide și nici ce se cumpără.",
     tags: ["berger", "milkman", "furie", "uimire", "tristete", "viral"],
-    related: ["protocol-brady", "negativitate", "tabara-cealalta", "emotie-din-produs"],
+    related: [
+      "protocol-brady",
+      "negativitate",
+      "tabara-cealalta",
+      "emotie-din-produs",
+      "cui-ii-pasa",
+    ],
     protocols: [
       {
         cite: "Berger & Milkman, JMR, 2012",
@@ -404,6 +417,20 @@ export const part15: Entry[] = [
         result:
           "O abatere standard: furie +34%, uimire +30%, utilitate +30%, surpriză +14%, tristețe −16%.",
         status: "ține",
+      },
+      {
+        cite: "Paletz et al., Science Advances, 2023",
+        n: "5.582 de postări de Facebook (3.648 din Polonia, 1.934 din Lituania), de la conturi care vorbesc despre politică și societate",
+        result:
+          "Mai multe distribuiri la haz, uimire, duioșie, mândrie, furie, dispreț, teamă și tristețe; mai puține la bucuria simplă. Hazul (0,018) și uimirea (0,017) au mers cât furia (0,017), tristețea ceva mai puțin (0,009). Explicația „emoțiile cu energie mare se trimit” a ieșit mai slabă decât fiecare emoție luată pe rând.",
+        status: "contestat",
+      },
+      {
+        cite: "Yu, Huang, Liu & Tan, arXiv 2011.09003, 2020",
+        n: "387.486 de articole trimise pe WeChat de peste șase milioane de oameni",
+        result:
+          "Articolele cu mai multe cuvinte de neliniște au ajuns la mai mulți oameni; cele cu furie și cele triste, la mai puțini. S-au căutat doar emoțiile neplăcute. Rezumatul dă direcția, nu cât de mult; e un document de lucru.",
+        status: "contestat",
       },
     ],
   }),
@@ -464,7 +491,7 @@ export const part15: Entry[] = [
     limits:
       "41 și 39 de oameni tineri, 80 de articole de sănătate, o publicație. Predicția neurală nu e o cauză măsurată pe fiecare cititor.",
     tags: ["scholz", "impartire", "valoare", "sine", "fmri"],
-    related: ["auto-referinta", "emotie-raspandire", "sine-narativ"],
+    related: ["auto-referinta", "emotie-raspandire", "sine-narativ", "cui-ii-pasa"],
     protocols: [
       {
         cite: "Scholz et al., PNAS, 2017",
@@ -497,7 +524,7 @@ export const part15: Entry[] = [
     limits:
       "Șase site-uri olandeze, ianuarie–august 2014, Twitter și Facebook. Nu e România și nu e un clip. Cifrele sunt rapoarte de rată, nu procente de oameni.",
     tags: ["trilling", "acasa", "olanda", "proximitate", "distribuire"],
-    related: ["auto-referinta", "valoare-impartire", "emotie-raspandire"],
+    related: ["auto-referinta", "valoare-impartire", "emotie-raspandire", "cui-ii-pasa"],
     protocols: [
       {
         cite: "Trilling, Tolochko & Burscher, JMCQ, 2017",

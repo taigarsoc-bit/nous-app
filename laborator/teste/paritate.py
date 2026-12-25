@@ -14,4 +14,7 @@ for case in json.load(sys.stdin):
     pros = v.prospective(clips)
     props = v.compute_props(stats, case["weights"], case["calibration"], case["date"], pros)
     out.append({"stats": stats, "props": props, "pros": pros})
+    if "analize" in case:
+        out[-1]["scor"] = [v.rules_ratio(a) for a in case["analize"]]
+        out[-1]["reguli"] = {k: [r["na"], r["nb"]] for k, r in v.rule_stats(clips)[0].items()}
 print(json.dumps(out, ensure_ascii=False))

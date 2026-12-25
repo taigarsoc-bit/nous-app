@@ -792,6 +792,64 @@ export function homeCases({ check, open, done, film, laws }) {
       await done(tab);
     },
   );
+  check(
+    "acasă: de pe fișa unui film, „Clipuri din el” taie din textul întreg al filmului",
+    async () => {
+      const tab = await open("?ms=5#");
+      await say(tab, film);
+      await tab.evaluate(() => {
+        window.__CALLS = [];
+        window.__ANSWER = (p) =>
+          p.startsWith("Cineva are o vorbire lungă")
+            ? { clipuri: [{ asteapta: "", raspuns: 12, de: 6, la: 12 }] }
+            : undefined;
+      });
+      await last(tab).locator('[data-h-job^="taieturi:"]').click();
+      await quiet(tab);
+      const [p] = (await tab.evaluate(() => window.__PROMPTS)).filter((x) => /^Cineva are/.test(x)),
+        text = await last(tab).innerText();
+      assert.match(p, /<vorbire>[^]*\n30 \[/, "filmul întreg, nu doar începutul lui");
+      assert.match(text, /Scoate-mi clipuri din filmul ăsta[^]*Un clip din cam/);
+      assert.match(text, /Copiază\s+(?:Unde se|Trece)/);
+      await done(tab);
+    },
+  );
+  check(
+    "acasă, clipuri dintr-o vorbire: „mai dă-mi” ia alte bucăți din aceeași vorbire, nu din filmul de dinainte",
+    async () => {
+      const tab = await open("?ms=5#"),
+        live = Array.from(
+          { length: 60 },
+          (_, i) => `Găleata ${i + 1} a fost scoasă din fântâna satului cu mâna.`,
+        ).join(" ");
+      await say(tab, film);
+      await tab.evaluate(() => {
+        window.__ANSWER = (p) =>
+          p.startsWith("Cineva are o vorbire lungă")
+            ? {
+                clipuri: [
+                  { raspuns: 12, de: 5, la: 12 },
+                  { raspuns: 37, de: 30, la: 37 },
+                ],
+              }
+            : p.startsWith("Trei străini foarte")
+              ? { oameni: [{ ordine: /<A>\nÎncepe: Găleata 5 /.test(p) ? "AB" : "BA" }] }
+              : /^Ești la intrarea[^]*mai scoate-mi/.test(p)
+                ? { fel: "intrebare" }
+                : undefined;
+      });
+      await say(tab, `scoatemi 1 clip din asta\n${live}`);
+      assert.match(await last(tab).innerText(), /1\. Găleata 5 a fost/);
+      await tab.evaluate(() => (window.__PROMPTS.length = 0));
+      await say(tab, "mai scoate-mi clipuri din el");
+      const [p] = (await tab.evaluate(() => window.__PROMPTS)).filter((x) => /^Cineva are/.test(x)),
+        text = await last(tab).innerText();
+      assert.match(p, /\n1 \[0\] Găleata 1 a/, "vorbirea din discuție, fără cerere, nu filmul");
+      assert.match(text, /Un clip din[^]*1\. Găleata 30 a fost/);
+      assert.doesNotMatch(text, /Găleata 5 a/, "o dă iar");
+      await done(tab);
+    },
+  );
   check("acasă: un clip și un film pe capitole își găsesc singure filtrul", async () => {
     const tab = await open("?ms=5#");
     await say(tab, CLIP);
@@ -902,17 +960,49 @@ export function homeCases({ check, open, done, film, laws }) {
     await put(clip);
     await say(tab, "");
     assert.match(await last(tab).innerText(), /nu pot auzi clipul/);
-    // Videoul așteaptă în căsuță; „e doar muzică” nu e ce se spune în el.
+    // Videoul așteaptă în căsuță. Dacă nu vorbește nimeni în el, se judecă după imagini, dintr-un buton sau din vorbe.
     assert.equal(await tab.locator("#hThumbs video").count(), 1);
-    await say(tab, "nu se vorbește, e doar muzică");
-    assert.match(await last(tab).innerText(), /Un clip fără vorbe nu-l pot judeca încă/);
     assert.deepEqual(await heads(tab), []);
+    await tab.evaluate(() => {
+      window.__SAY = [
+        [
+          "Un om derulează pe telefon și dă peste un clip în care nu vorbește nimeni",
+          {
+            pricepe: "o culoare care se schimbă",
+            clipa: { s: 0.4, ce: "culoarea sare" },
+            montaj: [
+              { de_la: 0.4, pana_la: 0.8, se_vede: "culoarea sare", ecran: "Stai așa" },
+              { de_la: 0, pana_la: 0.4, se_vede: "culoarea de la început", ecran: "" },
+              { de_la: 300, pana_la: 400, se_vede: "ce nu există", ecran: "" },
+            ],
+            legi: [{ id: "gol-curiozitate", aici: "Vrea să vadă ce urmează." }],
+          },
+        ],
+      ];
+    });
+    await last(tab).locator("[data-h-tacut]").click();
+    await quiet(tab);
+    const mute =
+      /un clip fără vorbe[^]*Începe cu secunda 0,4[^]*Montajul mai tare[^]*Stai așa[^]*De ce prinde[^]*Imaginea e mică/;
+    assert.match(await last(tab).innerText(), mute);
+    assert.doesNotMatch(await last(tab).innerText(), /ce nu există/);
+    assert.equal(await tab.locator("#hThumbs video").count(), 0);
+    await put(clip);
+    await say(tab, "nu se vorbește, e doar muzică");
+    assert.match(await last(tab).innerText(), mute);
+    assert.equal(Object.keys((await base(tab)).clips || {}).length, 0);
     await put(clip);
     await say(tab, CLIP);
     assert.match(await last(tab).innerText(), /Am înțeles: clip scurt/);
     const doc = Object.values((await base(tab)).clips)[0];
     assert.equal(doc.analysis.state.frames.s, "ok");
     assert.ok(doc.contactSheet);
+    // Fișierul însuși se măsoară aici, în browser: e mic pentru un telefon, iar fișa o spune.
+    assert.match(JSON.stringify(doc.fisier), /Imaginea e mică: 180 × 320/);
+    assert.match(
+      await last(tab).innerText(),
+      /Ce repari la fișierul video[^]*Exportă la 1080 × 1920/,
+    );
     // Un clip care vinde trece întâi prin legea reclamelor; la imagini se uită doar dacă apasă omul, iar fișele rămân două.
     await put(clip);
     await say(tab, AD);
@@ -1471,6 +1561,9 @@ export function homeCases({ check, open, done, film, laws }) {
     "acasă: fără bază de date, fără Claude sau doar cu privitul, merge ce se poate",
     async () => {
       const nodb = await open("?ms=5&sm=nodb#");
+      /* carnetul spune pe loc că aici nu se păstrează, nu „mai trimite o dată” */
+      await say(nodb, "carnetul meu");
+      assert.match(await last(nodb).innerText(), /Aici nu am unde să țin carnetul/);
       await say(nodb, ASK);
       assert.match(await last(nodb).innerText(), /Pleacă mai ales/);
       await say(nodb, AD);

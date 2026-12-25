@@ -92,7 +92,7 @@ function drawResult(doc, live) {
  <h3>Ce am învățat până acum</h3>${part("lessons", secLessons())}`
  }
  ${mineHtml(doc)}
- <details><summary>Fișa psihologică completă (22 de filtre)</summary><div id="sec-sheet">${isObj(doc.sheet) ? sheetTable(doc.sheet) : '<p class="small">' + (live ? "se completează…" : "Fără fișă.") + "</p>"}</div></details>
+ <details><summary>Fișa psihologică completă</summary><div id="sec-sheet">${isObj(doc.sheet) ? sheetTable(doc.sheet) : '<p class="small">' + (live ? "se completează…" : "Fără fișă.") + "</p>"}</div></details>
  <details><summary>Cadrele din clip</summary><div id="sec-frames">${secFrames(doc, live)}</div></details>
  ${!live && isObj(A.state) ? `<details><summary>Cum a lucrat (pașii)</summary>${stepsHtml(A)}</details>` : ""}${oldBox(doc, live)}${ready ? "</div>" : ""}
  </article>`;
@@ -218,7 +218,11 @@ function secRules(doc, live) {
     const m = curW()?.rules?.[r.id]?.mode;
     return m === "semn+" ? 0 : m === "nimic" ? 2 : 1;
   };
-  return `<p><b>${esc(A.rulesPass)} din ${esc(A.rulesTotal)}</b> reguli trecute.${bad.length ? " Au picat:" : ""}</p>${bad
+  /* ce a reparat deja varianta nouă nu mai e de făcut */
+  const mended = clipAdvice(doc).nou
+    ? bad.filter((r) => (A.rewrite.fixed || []).includes(r.id)).length
+    : 0;
+  return `<p><b>${esc(A.rulesPass)} din ${esc(A.rulesTotal)}</b> reguli trecute.${naOf(A) && A.rulesTotal < R.length ? ` ${naTxt(naOf(A), "clipul")}` : ""}${mended ? ` Varianta nouă repară deja ${mended === bad.length ? "tot ce a picat" : `${mended} din cele ${bad.length} picate`}.` : ""}${bad.length ? " Au picat:" : ""}</p>${bad
     .slice()
     .sort((a, b) => rank(a) - rank(b))
     .map(row)
@@ -720,6 +724,16 @@ async function submitClip() {
           ? "fără fișier video: vidIQ a descris clipul"
           : "fără fișier video: se judecă doar scriptul",
       );
+    /* proba fișierului (lumină, clipiri, sunet) merge pe lângă pașii cu Claude, ca să nu țină pe nimeni în loc */
+    ctx.fisier = file
+      ? pbMasoara(file, S.halt?.signal)
+          .then((v) => {
+            if (!v) return;
+            doc.fisier = v;
+            upd("seen", secSeen(doc, true));
+          })
+          .catch(() => {})
+      : null;
     if (ctx.dur) {
       chk = checkScript(raw, { ...copts, dur: ctx.dur });
       ctx.chk = chk;
@@ -776,6 +790,7 @@ async function submitClip() {
       });
     /* 2 regulile generale, 3 fișa (cu imaginile), 4 psihologia, 5 datele tale, 6 sfaturile, 7 spectatorii */
     await runClip(ctx);
+    await ctx.fisier;
     /* 8 salvarea (înainte de calibrare, ca o calibrare lungă să nu țină clipul nesalvat) */
     st("save", "run");
     try {
@@ -1176,7 +1191,7 @@ function secSeen(doc, live) {
       .map((i) => im(esc(pozaLa(i))))
       .join("");
   else if (sent && doc.contactSheet) imgs = im(esc(pozaLa(doc.contactSheet)));
-  return `${isObj(f) ? `<p class="small">${esc(f.m || "")}</p>` : ""}${seen ? `<p><b>Ce a văzut Claude în cadre:</b> ${esc(seen)}</p>` : `<p class="small">${live ? "Claude se uită la cadre la pasul fișei…" : "Claude n-a descris imaginile (fără cadre sau fără răspuns)."}</p>`}
+  return `${pbHtml(doc.fisier)}${isObj(f) ? `<p class="small">${esc(f.m || "")}</p>` : ""}${seen ? `<p><b>Ce a văzut Claude în cadre:</b> ${esc(seen)}</p>` : `<p class="small">${live ? "Claude se uită la cadre la pasul fișei…" : "Claude n-a descris imaginile (fără cadre sau fără răspuns)."}</p>`}
  ${imgs ? `<details><summary>Imaginile primite de Claude</summary>${imgs}</details>` : ""}${typeof A.walkthrough === "string" && A.walkthrough ? `<details><summary>Descrierea vidIQ (cadru cu cadru)</summary><div class="stream">${esc(cut(A.walkthrough, 8000))}</div></details>` : ""}
  <p class="small">Claude vede cadre, nu filmul: fără sunet și fără mișcare între cadre. Pentru o vizionare adevărată, cu sunet, pune linkul postării și bifează vidIQ.</p>`;
 }

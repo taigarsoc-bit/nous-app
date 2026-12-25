@@ -653,6 +653,13 @@ const fTrade = (doc) =>
   (!isSale(doc) && (F_NEGOT.test(foldKeep(doc.what)) || A_SALE.test(foldKeep(adText(doc)))));
 /* fără ghilimele și fără punct la capăt: le pune fraza în care intră */
 const fBare = (t) => String(t || "").replace(/^[„"«\s]+|[.”"»\s]+$/g, "");
+/* O analiză făcută cât oferta mai ținea, deschisă după: varianta nouă o spune încă. Ziua în care s-a terminat sau "". */
+const fLate = (doc) => {
+  const x = hA(doc).rewrite?.main;
+  return isObj(x) && !x.set && !isAny(doc.kind)
+    ? adOver(adWholePiece(x).split("\n"), "", true)
+    : "";
+};
 const F_LEGAL = { r20: 1, r21: 1, r22: 1, r23: 1, r27: 1, r29: 1 };
 function fKnow(doc) {
   const A = hA(doc);
@@ -707,6 +714,7 @@ function fKnow(doc) {
         : []),
     ];
   }
+  const late = fLate(doc);
   const failed = adFailed(A).filter((r) => adHere(doc, r.id)),
     quotes = (t) => [...String(t).matchAll(/„([^„”]+)”/g)].map((m) => m[1].replace(/[.!\s]+$/, "")),
     wait = new Map(adAwait({ doc, chk: { res: adRules(doc) } }).map((h) => [h.id, h.t])),
@@ -740,7 +748,11 @@ function fKnow(doc) {
     )
       said.push(t);
   const q = (L) => hJoin(L.map((t) => `„${t}”`)),
-    out = [];
+    out = late
+      ? [
+          `Oferta din text s-a terminat pe ${late}. Nu o mai pune așa: trimite-mi textul din nou, cu prețul de acum.`,
+        ]
+      : [];
   if (health.length)
     out.push(
       `${q(health.slice(0, 2))}: ${trade ? "legea nu te lasă să scrii asta despre ce vinzi. Poți lua amendă, iar un om bolnav ar putea amâna medicul." : "un om bolnav ar putea să creadă și să amâne medicul."}`,
@@ -852,7 +864,10 @@ function fAsk(doc) {
   if (!isAd(doc) || !isObj(R) || R.photo || (!fPieces(doc).length && !R.set)) return null;
   const P = isObj(doc.price) ? doc.price : {},
     done = new Set([...(R.skip || []), ...hObjs(R.put).map((p) => p.k)]),
-    held = new Set(adAwait({ doc, chk: { res: adRules(doc) } }).map((h) => h.id)),
+    wait = adAwait({ doc, chk: { res: adRules(doc) } }),
+    held = new Set(wait.map((h) => h.id)),
+    /* oferta s-a terminat, deci prețul din text nu mai e cel de acum */
+    over = wait.some((h) => h.over),
     own = [doc.head, adText(doc)].join("\n"),
     lei = String(P.now ?? "").trim() || moneyIn(own).length > 0,
     sells = !isAny(doc.kind) && !isSearch(doc.kind),
@@ -861,9 +876,9 @@ function fAsk(doc) {
     ),
     ship = String(P.ship ?? "").trim(),
     L = [
-      sells && !lei && (!fMany(doc) || fItem(doc)) && "now",
+      sells && (over ? !fLate(doc) : !lei) && (!fMany(doc) || fItem(doc)) && "now",
       held.has("r20") && lei && !isSearch(doc.kind) && "old",
-      held.has("r22") && "end",
+      held.has("r22") && !over && "end",
       sells && owes && !ship && "ship",
       R_PAGES.includes(doc.kind) &&
         adFailed(hA(doc)).some(
@@ -984,7 +999,17 @@ function fAnswer(doc, k, said) {
   if (["now", "old", "ship", "stoc"].includes(k) && !(n != null && n >= 0)) return { no: F_NUMAR };
   if (k === "now")
     return n > 0
-      ? { price: { now: String(n) }, rand: `${item ? `${item}: ` : ""}${bani(n)}.` }
+      ? {
+          price: {
+            now: String(n),
+            ...(adOver([doc.head, adText(doc)].join("\n").split("\n"), P.end, true) && {
+              old: "",
+              min30: "",
+              end: "",
+            }),
+          },
+          rand: `${item ? `${item}: ` : ""}${bani(n)}.`,
+        }
       : { no: "Prețul nu poate fi zero." };
   if (k === "old") {
     const now = moneyNum(P.now) ?? moneyIn([doc.head, adText(doc)].join("\n"))[0];
@@ -1429,11 +1454,15 @@ function hCard(raw) {
     intreb: ask,
     creier: fBrain(doc),
     mana: fHand(doc, ask),
-    bun: F.bun?.length
-      ? F.bun
-      : strong && flatR(now).includes(flatR(strong).trim())
-        ? [`„${strong.replace(/[.\s]+$/, "")}” a rămas: e rândul tău cel mai tare.`]
-        : [],
+    fisier: pbCitit(raw.fisier)?.repara.map((x) => `${x.ce} ${x.fa}`) || [],
+    bun: [
+      ...(F.bun?.length
+        ? F.bun
+        : strong && flatR(now).includes(flatR(strong).trim())
+          ? [`„${strong.replace(/[.\s]+$/, "")}” a rămas: e rândul tău cel mai tare.`]
+          : []),
+      ...(pbCurat(raw.fisier) ? ["Fișierul e curat: lumina și sunetul merg pe telefon."] : []),
+    ],
     /* fără variantă nouă n-a ieșit nimic din textul lui */
     scos: !noua || noua.own ? [] : fGone(doc, now, stiut),
     taie: isFilm(doc) ? F.taie || null : null,
@@ -1750,6 +1779,7 @@ ${fNewHtml(c, poze, continua)}
 ${c.prinde ? `<section class="prinde"><h3 class="k">De ce prinde</h3><p>${esc(fEnd(c.prinde.t))}</p>${fLege(c.prinde.lege)}</section>` : ""}
 ${c.stiut.length ? `<section class="stiut"><h3 class="k">De știut</h3>${c.stiut.map((t) => `<p>${esc(t)}</p>`).join("")}</section>` : ""}
 ${fList("Ce schimbi acum", "mana", c.numar || [])}
+${fList("Ce repari la fișierul video", "mana", c.fisier || [])}
 ${fNesalvat.get(c.ref) ? `<p class="warn" role="status">${esc(hUp(hDot(fNesalvat.get(c.ref))))}</p>` : ""}
 ${fAskHtml(c)}
 ${fBrainHtml(c, poze)}
@@ -1757,6 +1787,7 @@ ${fList("Și mai tare, cu mâna ta", "mana", c.mana)}
 ${fList("Asta ai făcut bine", "bine", c.bun)}
 ${c.scos.length ? `<p class="small scos">N-au mai intrat: ${esc(c.scos.map((t) => `„${t}”`).join(", "))}. Vrei vreuna înapoi? Scrie-mi.</p>` : ""}
 ${c.taie?.de_la && c.taie.pana_la ? `<p class="small scos">Poți tăia fără să pierzi nimic: propozițiile ${esc(c.taie.de_la)}–${esc(c.taie.pana_la)}.${c.taie.de_ce ? ` ${esc(hUp(hDot(c.taie.de_ce)))}` : ""}</p>` : ""}
+${chips && !c.half ? hJobsHtml(hSrcCard(c)) : ""}
 ${chips && c.intrebari.length ? `<div class="chips" role="group" aria-label="Întreabă-mă"><span class="small">Întreabă-mă:</span>${c.intrebari.map((q) => `<button type="button" data-h-ask="${esc(q)}" data-h-ref="${esc(c.ref)}">${esc(q)}</button>`).join("")}</div>` : ""}
 ${c.tot ? `<div class="row"><button type="button" class="ghost" data-open="${esc(slug)}">Vezi tot</button></div>` : c.de_unde ? `<p class="small">A trecut prin Nous în altă parte: ${esc(c.de_unde)}.</p>` : ""}
 </div>`;
@@ -1849,6 +1880,7 @@ function hCardText(c) {
       ? `CE FACE CREIERUL ACUM, cu textul lui:\n${[...B.pasi, ...B.rest].map((x) => `${x.nr ? `${x.nr}.` : "-"} ${x.unde ? `${x.unde}: ` : ""}${x.ce}${x.fiindca ? `, fiindcă ${x.fiindca}` : ""}${law(x.lege)}.${x.nou ? ` ${x.tine || (x.mana ? "Ca să ajungă la el" : "În varianta nouă")}: ${lowFirst(x.nou)}.` : ""}`).join("\n")}${B.ramane.acum ? `\n${B.cand} îi rămâne: „${B.ramane.acum}”${B.ramane.nou ? `; cu varianta nouă: „${B.ramane.nou}”` : ""}.` : ""}`
       : "",
     list("DE FĂCUT DE MÂNA LUI", c.mana),
+    list("DE REPARAT LA FIȘIERUL VIDEO (măsurat de pagină)", c.fisier),
     list("A FĂCUT DEJA BINE", c.bun),
     list("N-AU MAI INTRAT ÎN VARIANTA NOUĂ", c.scos),
   ]

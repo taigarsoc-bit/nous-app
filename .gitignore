@@ -17,3 +17,5 @@ lucru/
 # Copiile de lucru ale altor sesiuni, pe care Claude Code le ține aici.
 .claude/worktrees/
 unelte/skill-nous/skills/nous/personal.md
+# „Nous pe calculatorul tău”, făcut cu `npm run local`.
+local/gata/

@@ -32,6 +32,7 @@ export const batchLoyal: Entry[] = [
       "remedierea-ingrata",
       "asimetria-sosirii",
       "remanenta-amagirii",
+      "o-parte-din-bani-fara-retur",
     ],
     protocols: [
       {
@@ -131,7 +132,13 @@ export const batchLoyal: Entry[] = [
     limits:
       "Întârzierile n-au fost trase la sorți, deci comenzile întârziate pot fi altfel decât celelalte. Despre coletul venit devreme studiile se contrazic. O stea în minus nu e o vânzare pierdută. La mâncare contează minutele, la un colet zilele. Din cele mai multe lucrări am citit doar rezumatul. N-am găsit cifre din România.",
     tags: ["nozari", "harter", "ravula", "gneezy", "epley", "curier", "expediere"],
-    related: ["aversiune-pierdere", "cupon-reparator", "cadenta-expedierii", "termen-limita"],
+    related: [
+      "aversiune-pierdere",
+      "cupon-reparator",
+      "cadenta-expedierii",
+      "termen-limita",
+      "nu-stim-sigur",
+    ],
     protocols: [
       {
         cite: "Nozari & Alavi, Production and Operations Management, 2026",
@@ -181,7 +188,13 @@ export const batchLoyal: Entry[] = [
     limits:
       "Pe site-uri așteptarea a fost de cel mult un minut, iar oamenii au dat note sau au ales, n-au plătit. În cantine grupurile au fost mici, iar nota mai bună poate veni din mâncare mai bună, fiindcă și bucătarii vedeau pentru cine gătesc. Toate testele sunt ale aceleiași echipe. La zilele de așteptat un colet nu știm.",
     tags: ["buell", "norton", "tsay"],
-    related: ["cadenta-expedierii", "marcaj-artizanal", "latenta-paginii", "viteza-raspunsului"],
+    related: [
+      "cadenta-expedierii",
+      "marcaj-artizanal",
+      "latenta-paginii",
+      "viteza-raspunsului",
+      "efortul-din-spate",
+    ],
     protocols: [
       {
         cite: "Buell & Norton, Management Science, 2011",
@@ -363,7 +376,14 @@ export const batchLoyal: Entry[] = [
     limits:
       "E un singur ziar, online, în 2018, iar abonați au ajuns sub 1% dintre cititori. Lucrarea e încă manuscris; o variantă mai veche dădea −24% și −10%. Nu e dovedit că oprirea automată aduce mai mulți bani: încasările au rămas mereu puțin mai mari cu prelungire, doar că diferența n-a mai fost sigură. La o sală sau la o cutie lunară nu știm. Creșterea plecărilor din telefonie vine de la o singură firmă.",
     tags: ["strulov", "einav", "ascarza", "sahni", "autorenew"],
-    related: ["trial-abonament", "frictiune", "tipare-intunecate", "obicei"],
+    related: [
+      "trial-abonament",
+      "frictiune",
+      "tipare-intunecate",
+      "obicei",
+      "motivul-cerut",
+      "mai-intreb-o-data",
+    ],
     protocols: [
       {
         cite: "Miller, Sahni & Strulov-Shlain, manuscris, 2026",
@@ -512,7 +532,13 @@ export const batchLoyal: Entry[] = [
     limits:
       "E un singur experiment, în pandemie, cu afaceri din Rwanda care nu-și întrebaseră niciodată clienții pe îndelete; la cine întreabă deja, câștigul va fi probabil mult mai mic. Au avut și un om care le amintea. Cifrele vin din răspunsurile patronilor, nu din casa de marcat. Care dintre schimbări a vândut nu se știe. Testele în care simpla întrebare n-a făcut nimic sunt despre sănătate, nu despre cumpărături.",
     tags: ["kaul", "chintagunta", "vilcassim", "rwanda", "chestionar"],
-    related: ["plangere-ascultata", "primele-recenzii", "experimente-nereusite", "taie-randuri"],
+    related: [
+      "plangere-ascultata",
+      "primele-recenzii",
+      "experimente-nereusite",
+      "taie-randuri",
+      "pe-hartie-si-pe-bune",
+    ],
     protocols: [
       {
         cite: "Kaul, Anderson, Chintagunta & Vilcassim, Marketing Science, 2025",
@@ -612,7 +638,13 @@ export const batchLoyal: Entry[] = [
     limits:
       "S-a măsurat ce spun oamenii și ce oferte mici fac, nu vânzări. Obiectele erau ieftine: căni, fulare, săpunuri. Că efectul se întoarce la cei fără sentiment de control a găsit o singură echipă. Munca multă, spusă ca laudă, nu ridică sigur prețul.",
     tags: ["fuchs", "schreier", "osselaer", "handmade", "artizanal", "ziano"],
-    related: ["protocol-ikea", "culise-operationale", "emotie-din-produs", "scump-si-bun"],
+    related: [
+      "protocol-ikea",
+      "culise-operationale",
+      "emotie-din-produs",
+      "scump-si-bun",
+      "efortul-din-spate",
+    ],
     protocols: [
       {
         cite: "Fuchs, Schreier & van Osselaer, J. Marketing, 2015",
@@ -661,7 +693,14 @@ export const batchLoyal: Entry[] = [
     limits:
       "Sunt jocuri cu câțiva dolari, mai ales cu studenți, nu un magazin. În primul au fost cam 30–40 de oameni în fiecare grup, iar „pe termen lung” e o socoteală a autorilor din șapte runde, nu ani. O repetare a lui n-am găsit. În al doilea, cine s-a scuzat a și promis mai mult, deci nu știm ce a ajutat.",
     tags: ["schweitzer", "bradlow", "schniter", "poortinga", "pidgeon", "slovic"],
-    related: ["cupon-reparator", "remedierea-ingrata", "minus-recunoscut", "negativitate"],
+    related: [
+      "cupon-reparator",
+      "remedierea-ingrata",
+      "minus-recunoscut",
+      "negativitate",
+      "calitatea-taiata-pe-ascuns",
+      "convingator-dar-gresit",
+    ],
     protocols: [
       {
         cite: "Schweitzer et al., OBHDP, 2006",

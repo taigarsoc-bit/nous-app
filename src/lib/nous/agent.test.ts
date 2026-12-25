@@ -74,7 +74,7 @@ describe("creierul", () => {
     assert.doesNotMatch(buy.reply, /Nu văd o împingere/);
     const sign = readTurn("cum sa ii conving sa semneze");
     assert.doesNotMatch(sign.reply, /Nu îți scriu/);
-    assert.match(sign.reply, /Freedman/);
+    assert.match(sign.reply, /^Piciorul în ușă/);
     assert.doesNotMatch(sign.reply, /Nu văd o împingere/);
     const cut = readTurn("Impozitul pe casa a crescut si oamenii trebuie sa");
     assert.match(cut.reply, /aceeași căsuță/);
@@ -963,12 +963,16 @@ describe("creierul", () => {
       "cum schimb becul din baie?",
       "ce cadou mic îi iau învățătoarei?",
       "cât durează până vine răspunsul de la angajator?",
-      "de câte ori repet lecția până o știu?",
     ]) {
       const { reply, findings } = readTurn(text);
       assert.deepEqual(findings, [], text);
       assert.match(reply, /^La asta nu am găsit un răspuns cu dovezi\./, text);
     }
+    // Despre învățat știe ceva: repetarea la distanță.
+    assert.equal(
+      readTurn("de câte ori repet lecția până o știu?").findings[0]?.entry.id,
+      "protocol-spatiare",
+    );
     // Când chiar e vorba de un text, Nous îl cere sau îl citește.
     assert.match(readTurn("cât de bun e textul meu?").reply, /^Lipește textul întreg/);
     assert.doesNotMatch(readTurn("Notă 4,9 din 5!").reply, /Lipește textul/);
@@ -996,6 +1000,13 @@ describe("creierul", () => {
     ] as const)
       assert.match(readTurn(ask).reply, answer, ask);
     assert.doesNotMatch(readTurn("cum fac site-ul mai frumos?").reply, /n-au mișcat încasările/);
+  });
+
+  it("câinele vecinului nu e „toată lumea face așa”, dar „toți vecinii au semnat” da", () => {
+    const laws = (text: string) => readTurn(text).findings.map((item) => item.entry.id);
+    for (const text of ["Câinele vecinului latră toată ziua.", "Se aude muzică la vecini noaptea."])
+      assert.deepEqual(laws(text), [], text);
+    assert.ok(laws("Toți vecinii tăi au semnat deja.").length);
   });
 
   it("„explică mai simplu” e despre textul dinainte, nu despre titlurile simple", () => {

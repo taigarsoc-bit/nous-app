@@ -1,10 +1,12 @@
 /* ---------- puntea din aplicația Nous ---------- */
 /* În claude.ai, pagina primește un AI, o bază de date și un loc pentru poze. Aici nu există claude.ai, așa că puntea îi dă
    aceleași unelte: modelul aplicației, prin server, și memoria browserului. Intră doar în varianta din aplicație
-   (public/laborator), înaintea paginii; în claude.ai nu ajunge. Formele sunt cele descrise acolo, cât folosește pagina din
-   ele. */
+   (public/laborator) și în cea de pe calculatorul omului (local/), înaintea paginii; în claude.ai nu ajunge. Formele sunt
+   cele descrise acolo, cât folosește pagina din ele. */
 (() => {
   if (window.claude) return;
+  /* pe calculatorul omului, tot ce face se ține în fișiere, prin serverul lui, nu în browser */
+  const PE_DISC = window.nousPeDisc === true;
   const adresa = (cale) => new URL(cale, location.href).href;
   const API = adresa("../api/nous");
   const rau = (code, message, text) => ({ code, message, ...(text ? { text } : {}) });
@@ -73,7 +75,13 @@
       const r = await fetch(API, {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ messages, images, tier: o.modelTier || "default" }),
+        body: JSON.stringify({
+          messages,
+          images,
+          tier: o.modelTier || "default",
+          /* un model mic se rătăcește mai rar când știe de la început că trebuie doar un obiect JSON */
+          ...(o.obiect ? { obiect: true } : {}),
+        }),
         signal: o.signal,
       });
       if (!r.ok) {
@@ -111,7 +119,13 @@
       if (o.signal?.aborted) throw oprit(text);
       throw e?.code && typeof e.code === "string"
         ? e
-        : rau("upstream_error", "legătura cu aplicația s-a întrerupt", text);
+        : PE_DISC
+          ? rau(
+              "unavailable",
+              "Nous s-a oprit; pornește-l din nou cu porneste.cmd, apoi încearcă iar",
+              text,
+            )
+          : rau("upstream_error", "legătura cu aplicația s-a întrerupt", text);
     } finally {
       liber();
     }
@@ -131,14 +145,21 @@
     return null;
   }
   sample.json = async (input, o) => {
-    const { text, truncated } = await sample(input, o),
+    const { text, truncated } = await sample(input, { ...o, obiect: true }),
       r = truncated ? null : json(text);
     if (!r) throw rau("invalid_json", "răspunsul n-are forma cerută", text);
     return r.v;
   };
+  /* unele modele instalate pe calculator nu văd poze: pagina află de aici și judecă doar textul; toate citesc încet, deci
+     primesc doar legile care se potrivesc cu întrebarea, nu toată lista */
+  let vede = true,
+    scurt = false;
   sample.limits = async () => ({
     maxPromptBytes: 120_000,
-    images: { maxCount: 4, maxInputBytes: 20_000_000, mediaTypes: [...POZE, "image/gif"] },
+    scurt,
+    images: vede
+      ? { maxCount: 4, maxInputBytes: 20_000_000, mediaTypes: [...POZE, "image/gif"] }
+      : null,
     modelTiers: ["quick", "default", "complex"],
   });
 
@@ -197,7 +218,10 @@
         if (ture.get(p) === tura) aseaza(p, vechi);
         throw e?.name === "QuotaExceededError"
           ? rau("quota_exceeded", "browserul nu mai are loc să țină minte")
-          : rau("unavailable", "browserul n-a putut salva");
+          : rau(
+              "unavailable",
+              PE_DISC ? "Nous n-a putut salva; e pornit?" : "browserul n-a putut salva",
+            );
       }
     }
     const asculta = (p, f, cb) => {
@@ -289,9 +313,36 @@
       r.onsuccess = () => gata(r.result);
       r.onerror = () => nu(r.error);
     });
+  /* aceeași memorie, ținută de serverul de pe calculator în dosarul „date” */
+  const laDisc = async (method, cale, body, fel = "application/json") => {
+    const r = await fetch(adresa(`../api/tine${cale}`), {
+      method,
+      ...(body === undefined ? {} : { body, headers: { "content-type": fel } }),
+    });
+    if (!r.ok) throw rau("unavailable", "nu s-a putut salva");
+    return r.json();
+  };
+  const pozaPeDisc = (id) => adresa(`../api/tine/poza?id=${encodeURIComponent(id)}`);
+  const disc = {
+    async tot(nume) {
+      const { documente, poze } = await laDisc("GET", "");
+      return nume === "documente" ? documente : poze.map((id) => [id, pozaPeDisc(id)]);
+    },
+    async una(nume, k) {
+      return (await disc.tot(nume)).find(([p]) => p === k)?.[1];
+    },
+    async pune(nume, k, v, parte) {
+      const cine = encodeURIComponent(k);
+      if (nume === "poze") return void (await laDisc("PUT", `/poza?id=${cine}`, v, v.type));
+      const cale = `/document?p=${cine}`;
+      if (v === undefined) return void (await laDisc("DELETE", cale));
+      return laDisc(parte ? "PATCH" : "PUT", cale, JSON.stringify(parte || v));
+    },
+  };
   let deschisa;
   const memoria = () =>
     (deschisa ??= (async () => {
+      if (PE_DISC) return disc;
       const cerere = indexedDB.open("nous", 1);
       cerere.onupgradeneeded = () => {
         for (const nume of ["documente", "poze"]) cerere.result.createObjectStore(nume);
@@ -339,7 +390,8 @@
         return ramas;
       });
     /* pozele se citesc înaintea documentelor care le pomenesc */
-    for (const [id, blob] of await m.tot("poze")) pozele.set(id, URL.createObjectURL(blob));
+    for (const [id, poza] of await m.tot("poze"))
+      pozele.set(id, typeof poza === "string" ? poza : URL.createObjectURL(poza));
     primeste = ({ poza, doc: p }) => {
       if (poza) pozele.set(poza[0], URL.createObjectURL(poza[1]));
       else
@@ -349,7 +401,12 @@
         );
     };
     venite.forEach(primeste);
-    unde("tine", "Discuțiile se păstrează doar pe aparatul ăsta.");
+    unde(
+      "tine",
+      PE_DISC
+        ? "Tot ce faci se păstrează în dosarul „date”, lângă Nous."
+        : "Discuțiile se păstrează doar pe aparatul ăsta.",
+    );
     return db;
   }
   /* Fără memorie pe disc, ca la unele ferestre private, merge tot, dar nimic nu rămâne: omul află de la început. */
@@ -397,6 +454,12 @@
   const unelte = {
     db: () => deschide().catch(faraMemorie),
     assets: () => assets,
+    /* pe aparatul ăsta e un singur om; ce ține Nous numai pentru el stă lângă restul */
+    user: () => ({
+      id: async () => "eu",
+      isOwner: async () => true,
+      canEdit: async () => true,
+    }),
     /* pagina nu pornește până nu știe dacă are un AI, deci nu-l așteaptă la nesfârșit */
     sample: () =>
       fetch(API, {
@@ -405,8 +468,12 @@
       })
         .then((r) => (r.ok ? r.json() : null))
         .then((x) => {
+          /* serverul de pe calculator spune ce model răspunde sau de ce nu răspunde niciunul */
+          if (x?.cine) unde("cine", x.cine);
           if (!x?.are) return null;
-          unde("cine", "Ce trimiți citește Grok, AI-ul de la xAI.");
+          if (!x.cine) unde("cine", "Ce trimiți citește Grok, AI-ul de la xAI.");
+          vede = x.images !== false;
+          scurt = x.scurt === true;
           return sample;
         }),
   };
@@ -445,6 +512,7 @@
   }
 
   /* ----- celelalte ecrane ale aplicației, la „Mai multe” ----- */
+  if (PE_DISC) return;
   const ECRANE = [
     [
       "creier",
