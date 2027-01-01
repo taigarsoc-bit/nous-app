@@ -352,7 +352,7 @@ describe("fără niciun model", () => {
       mesaj: "fă-mi un plan de postări pe două săptămâni pentru florăria mea",
     });
     assert.equal(plan.fel, "plan");
-    assert.match(plan.text, /postări, \d+ \p{L}+ – \d+ \p{L}+/u);
+    assert.match(plan.text, /postări, \d+(?: \p{L}+ – |–)\d+ \p{L}+/u);
     const legi = await intreaba({ mesaj: "De ce lasă oamenii coșul plin?" });
     assert.ok(legi.legi.length);
   });

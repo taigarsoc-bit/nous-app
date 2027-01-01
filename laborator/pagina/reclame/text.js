@@ -671,6 +671,7 @@ const R_META = {
   },
   r32: {
     name: "Nu îi spui omului ceva despre el",
+    platit: true,
     bad: "Îi spui omului ceva despre el",
     la: R_ADS,
     by: "numarat",
@@ -684,6 +685,7 @@ const R_META = {
   },
   r33: {
     name: "Fără butoane false și fără „înainte și după” la corp",
+    platit: true,
     bad: "Are un buton fals sau un „înainte și după” la corp",
     la: R_ADS,
     by: "judecat",

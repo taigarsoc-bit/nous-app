@@ -397,6 +397,11 @@ describe("chatul știe toate legile", () => {
     assert.deepEqual(home.hRules("xyzw qwrt"), []);
     const p = home.hAnswerPrompt({ rules: ["r22"], total: 231 });
     assert.match(p, /\[regula:r22\] Graba e adevărată\. .*De unde: e în lege; Legea 363\/2007/);
+    // O regulă făcută doar pentru reclame plătite nu schimbă o postare obișnuită care a mers.
+    for (const id of ["r32", "r33"])
+      assert.match(home.hAnswerPrompt({ rules: [id], total: 231 }), /DOAR LA RECLAMA PLĂTITĂ/);
+    assert.doesNotMatch(p, /DOAR LA RECLAMA PLĂTITĂ/);
+    assert.match(p, /nu-i schimbi tocmai titlul/);
     const lessons = [
       { titlu: "Pozele cu omul aduc întrebări", tema: "poze", text: "" },
       { titlu: "Începutul cu o cifră oprește derularea", tema: "inceput", text: "" },
